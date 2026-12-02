@@ -19025,3 +19025,15 @@ split into R-120 and R-1191; this row keeps the part on its new line
 split off R-120; the line it was split from
 
 | 120 | `test` functions run under `fortress test`, in declaration order, and a failing `assert` aborts the run; the `test` modifier also works on a top-level variable and on an object | POSITIVE-VERIFIED | — | `basic/tests.tex`, "Tests and Properties" (its note on the limited form the interpreter supports), "Other Test Constructs" | none | run-b2 | `fortress test g1c_testfn.fss` prints `[testDoubleSmall running]` / `[testDoubleZero running]`; the same file under plain `fortress` runs `run()` only. A failed assert prints `FAIL: double(3) should have been 7` and aborts with `FailCalled` (`Library/FortressLibrary.fss:56`). `test goldenInputs: Range[\ZZ32\] = 0#5` and `test object Golden(v: ZZ32)` both work, the workaround for R-121. Probes `explorations/run-b2/probes/g1c_testfn.fss`, `g1c_testmods.fss`, `g1c_testgen.fss`, `g1c_testfail.fss`, `g1c_plainrun.fss`, in the parent of `22ea0cd90`; full text: history, R-120 |
+
+### Row 134
+
+split into R-134 and R-1192; this row keeps the part on its new line
+
+| 134 | `Map.union(f, other)` with a three-argument combining function works, including over matrix-valued maps; bare `UNION` keeps the left value | POSITIVE-VERIFIED | — | silent | none | run-b2 | The overlapping key holds the matrix sum, non-overlapping keys pass through, `\|u\| = 3`. The combiner is `(k: String, a: T, b: T) -> T` (`Library/Map.fsi:66`) — the key is passed and may be ignored. A fold of `union` over a list of maps sums many gradient environments, which is how run-b2 builds a parameter record around R-96. Probe `explorations/run-b2/probes/g1e_union.fss`, in the parent of `22ea0cd90`. |
+
+### Row 1192
+
+split off R-134; the line it was split from
+
+| 134 | `Map.union(f, other)` with a three-argument combining function works, including over matrix-valued maps; bare `UNION` keeps the left value | POSITIVE-VERIFIED | — | silent | none | run-b2 | The overlapping key holds the matrix sum, non-overlapping keys pass through, `\|u\| = 3`. The combiner is `(k: String, a: T, b: T) -> T` (`Library/Map.fsi:66`) — the key is passed and may be ignored. A fold of `union` over a list of maps sums many gradient environments, which is how run-b2 builds a parameter record around R-96. Probe `explorations/run-b2/probes/g1e_union.fss`, in the parent of `22ea0cd90`. |
