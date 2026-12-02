@@ -18,7 +18,7 @@ Check passes. Its note, not a failure: walk's text (`Evaluator.java:1132-1135`, 
 Check passes.
 
 ## R-7 (rewrite): apply, corrected
-Correction (check 1): claim restored to the spec's rule, "an all-uppercase word with at least two different letters (`BOS`, `GPT`, `BLK`) is an **operator word** by the specification, not an identifier", so the row stays the design limit and R-193 keeps the parser's looser test; notes as written (they already say the parser's test is looser). Dropping "apl gaps R-78" upheld.
+Correction (check 1): claim restored to the spec's rule, "an all-uppercase word with at least two different letters (`BOS`, `GPT`, `BLK`) is an **operator word** by the specification, not an identifier", so the row stays the design limit and R-193 keeps the parser's looser test; notes as written (they already say the parser's test is looser). Dropping "apl gaps row 78" upheld.
 
 ## R-133 (rewrite): apply, corrected
 Corrections (check 1): the API rule now "`(Op / ExponentOp caret …)`, no `/` before `caret`"; `^T^` now "`opr (m: …)^T^` (an `ExponentOp` then a caret) parses and is refused later". To fit 700 characters of notes: "The component rule has" to "The component rule:", the column-1 sentence moved beside the syntax error it locates, and the clause on the comments at `Parameter.rats:115`, `:159` dropped (home: the history and the spec cell, which cites the alternation).

@@ -36,7 +36,7 @@ Written by the coordinating session itself, the same day, in the common format o
 
 8. **19:47 to 19:56, the checks end.** Pool size 1: 40 of 40, 873 s. Read against C2's re-run on this host (941 s, `reviews/run-c2-review-probes/`), this is C2's cost, and Phase 2's "1.45×" for the rank-3 attention is found to have mixed hosts; on one host it is 2.1×. Pool size 4 started under a monitor, 40 of 40, 396 s, values identical. The numbers filled into the design note, the addendum and the handover; the probe worker launched.
 
-9. **After 19:56, Pavol's questions.** The type-annotation probe (delegation 4) answers the question of which annotations are necessary. Pavol's remark that the typed hyperparameter lines and the tuple trick were both ugly leads to a ten-second probe of six untyped declarations to a line, semicolon-separated (`probes/semicolon`), adopted into the model, smoke-tested to the same losses and put through the check; then set aside when Pavol recalls that the APL sub-language expands a strand assignment to a tuple binding, which is C2's form, so the model is reverted to it (byte-identical to the checked source) and the semicolon variant's own check output is kept as evidence beside its probe. The finding stays as gap R-175.
+9. **After 19:56, Pavol's questions.** The type-annotation probe (delegation 4) answers the question of which annotations are necessary. Pavol's remark that the typed hyperparameter lines and the tuple trick were both ugly leads to a ten-second probe of six untyped declarations to a line, semicolon-separated (`probes/semicolon`), adopted into the model, smoke-tested to the same losses and put through the check; then set aside when Pavol recalls that the APL sub-language expands a strand assignment to a tuple binding, which is C2's form, so the model is reverted to it (byte-identical to the checked source) and the semicolon variant's own check output is kept as evidence beside its probe. The finding stays as gap row 175.
 
 ## Dead ends
 
@@ -47,7 +47,7 @@ Written by the coordinating session itself, the same day, in the common format o
 | a `setsid nohup` script detached from the tool call | died when the tool call ended; the harness reclaims what a call leaves behind | `threads1.txt` with only the header, 19:31 |
 | a Bash `run_in_background` run of both checks | the tool's ten-minute ceiling is under the pool-size-1 run's 14 min | stopped at 19:31 before it could be cut off |
 | C2's five-column table page for C4's tour | the renders shrink below legibility; Pavol's feedback at 19:41 | the first `tour.html`, commit 74514646f, superseded by d7d98231c |
-| the hyperparameters as six untyped semicolon-separated declarations to a line | binds and passes the check, but the APL sub-language expands a strand assignment to a tuple binding, so the tuple form is the target's; kept as gap R-175 | `run-c4/probes/semicolon/`, its `threads1.txt` |
+| the hyperparameters as six untyped semicolon-separated declarations to a line | binds and passes the check, but the APL sub-language expands a strand assignment to a tuple binding, so the tuple form is the target's; kept as gap row 175 | `run-c4/probes/semicolon/`, its `threads1.txt` |
 | the always-light render panel of C3's page | it defeats the dark theme; the strokes carry no colour of their own, so `currentColor` does it | `run-c3/probes/tour/build_tour.py` before and after |
 
 ## Delegations
@@ -57,7 +57,7 @@ Written by the coordinating session itself, the same day, in the common format o
 | 1 | run the check at pool sizes 1 and 4, sequentially, report verdicts, timings and whether the values agree | opus | 59,749 | nothing usable: the run died with the worker; the main thread ran both checks (`checks/`) |
 | 2 | render the 28-row tour, confirm 56 SVGs, check id uniqueness, screenshot and read every row against its ASCII source | opus | 81,252 | 56 SVGs in `tour/`, 1,686 distinct ids, 28 of 28 clean; its per-row table is in Recovered reports |
 | 3 | give C2's tour page C4's page section, rebuild without re-rendering, verify ids and every row in both themes | opus | 112,686 | `run-c/tour/mktour.py` and `run-c/tour.html`, screenshots in `run-c/tour/`, 28 of 28 clean, the eight flagged rows fixed; its table in Recovered reports |
-| 4 | the type-annotation probe: seven variants of the model with one category of annotation removed each, run the driver, report compiles/runs/losses/time | opus | 81,120 | `run-c4/probes/types/` with `REPORT.md` and nine variant trees with their outputs: every annotation but the mutable locals' declared type is redundant to the interpreter; its paragraph on overload resolution overclaims and is corrected at the report's end; gap R-176, R-177, R-178 |
+| 4 | the type-annotation probe: seven variants of the model with one category of annotation removed each, run the driver, report compiles/runs/losses/time | opus | 81,120 | `run-c4/probes/types/` with `REPORT.md` and nine variant trees with their outputs: every annotation but the mutable locals' declared type is redundant to the interpreter; its paragraph on overload resolution overclaims and is corrected at the report's end; gap rows 176–178 |
 
 ## Delegation and its cost
 
@@ -65,7 +65,7 @@ The merge needed no probes, so delegation bought only the check runs (which it f
 
 ## Gaps found
 
-`run-c4/gaps.md`: R-175, semicolon-separated untyped top-level declarations (from Pavol's remark that the typed hyperparameter lines and the tuple trick were both ugly; a ten-second probe in the thread), plus the type probe's findings from `run-c4/probes/types/REPORT.md`. None from the merge itself. To be entered into `explorations/fortress-gap-ledger.md` by the next ledger merge.
+`run-c4/gaps.md`: row 175, semicolon-separated untyped top-level declarations (from Pavol's remark that the typed hyperparameter lines and the tuple trick were both ugly; a ten-second probe in the thread), plus the type probe's findings from `run-c4/probes/types/REPORT.md`. None from the merge itself. To be entered into `explorations/fortress-gap-ledger.md` by the next ledger merge.
 
 ## Findings
 

@@ -269,7 +269,7 @@ view of a preallocated result; (c) a list comprehension over the rows and a
 builder that stacks the list. The APL base's variant of (a), which reads the
 result's rank off the first row's result by overloading, needs the function's
 result type open — `Any` — and `Any` in a `nat`-generic signature is an
-interpreter bug (`q02d_rankbyresult.fss`, gap R-157); it was dropped, and
+interpreter bug (`q02d_rankbyresult.fss`, gap row 157); it was dropped, and
 the model needs no scalar-valued row function anyway. All three forms read
 the same at the call, `xp = rows(rmsn, x)`, so the choice was made on cost
 and on what four threads do: (b) is the cheapest at one thread and at four in
@@ -301,7 +301,7 @@ A third form, the APL base's per-rank spelling (one declaration per operator
 per rank), was read and not tried: (i) subsumes it with a third of the lines
 (gap row 162). Two things (i) could not do: a row-scaling `×` on
 (vector, matrix) beside the generic `×` is rejected at declaration (gap
-R-159) — the model spells it `diag(v) m`, which is the formula's spelling
+row 159) — the model spells it `diag(v) m`, which is the formula's spelling
 anyway; and the postfix `^T` cannot be exported through an API (R-133), so
 the two `^T` declarations live in the model over the vocabulary's
 `transpose`.
@@ -346,7 +346,7 @@ step is 30 against the Dyalog's 16 and the rest 52 against 9. What stops the
 rest shrinking, by line:
 
 - the two `^T` declarations: an API cannot declare a postfix operator (ledger
-  R-133, gap R-166), so they cannot live in the vocabulary;
+  R-133, gap row 166), so they cannot live in the vocabulary;
 - `matName`, 3 lines: the Dyalog reads files by index (`⎕NREAD ⍵`); the
   names are the honest price of a real loader;
 - `matShape`, 2 lines, instead of the Dyalog's one-line `SHP`: a typed array
@@ -374,7 +374,7 @@ none: the layout is functions of the index and the head loops are gone.
 ### What the language gave, what had to be built this time
 
 Given by the library, used unchanged: everything round one listed, and in
-addition the prefix reduction `SUM v` over a vector (gap R-160), varargs
+addition the prefix reduction `SUM v` over a vector (gap row 160), varargs
 functions over runtime-typed matrices (row 161), top-level tuple bindings of
 the hyperparameters (row 163), `fail` as a non-zero exit (row 164),
 `map`/`ivmap` on every rank as the two skeletons of the algebra, `assign` on

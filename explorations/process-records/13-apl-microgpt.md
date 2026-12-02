@@ -69,7 +69,7 @@ Four workers, 1.10 million tokens between them, against the main thread's 1.2e+0
 
 ## Gaps found
 
-`apl/gaps.md` rows 86–93, all new (the closed-set spellings, the tuple assembly and its type, the dynamic dispatch of an adapter, the tuple-returning block, the nine-expander limit, keywords and imported names, chained indexing from a library, the fold order, the frame stack under implicit parallelism). Row 92 is the ledger's R-1 reached from a library. Entered as ledger R-257, R-258, R-259, R-260, R-261, R-262, R-263, R-264 the same day, plus R-94 (the frame stack under parallelism) as 265.
+`apl/gaps.md` rows 86–93, all new (the closed-set spellings, the tuple assembly and its type, the dynamic dispatch of an adapter, the tuple-returning block, the nine-expander limit, keywords and imported names, chained indexing from a library, the fold order, the frame stack under implicit parallelism). Row 92 is the ledger's R-1 reached from a library. Entered as ledger R-257, R-258, R-259, R-260, R-261, R-262, R-263, R-264 the same day, plus row 94 (the frame stack under parallelism) as 265.
 
 ## Findings
 

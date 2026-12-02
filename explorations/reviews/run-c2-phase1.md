@@ -109,7 +109,7 @@ FAIL: MicroGptFlat checks: 1 FAIL
 ```
 
 and exits **1** (`failcheck/fail_exit.txt`). This is what round one lacked and
-what the brief asked for; gap R-164 states it correctly.
+what the brief asked for; gap row 164 states it correctly.
 
 **Timing, round two against round one, as the tree records it.** Both rounds'
 checks do the same work (round one also ran the four single-document steps,
@@ -144,7 +144,7 @@ reviewer used. See §5 R-165 and §8.
 | 5. line budget before and after | yes, and exact | my own count (blank and comment-only lines excluded, a trailing comment counted): model 82, vocabulary 163, loaders 101, check 87, total 433; round one 273 + 151 = 424. Identical to `design.md`'s table to the line. (The brief's own "283" for round one is 10 higher than this rule gives.) The model is 82 against the target of 50, with nine named reasons, each traceable. One decomposition inside it is wrong: `design.md` says "the step is 30 … and the rest 52"; the step (`:56-81`) is 24 code lines and the rest 58. The Dyalog side of that sentence, 16 and 9, is right |
 | 6. the tour with three columns | yes | `tour.md` and `tour.html`: 28 rows for the Dyalog's 25 lines (L7 and L8 split into their five dfns), each with formula in TeX, the Dyalog line, the Fortress line(s) as Fortify SVG with the ASCII beneath, and a note. See §7 |
 | the survey table with line numbers | yes | `design.md` "The shipped array algebra, surveyed before design": 16 rows with line numbers, plus an "Absent" table of 11 rows. Spot-checked against `Library/FortressLibrary.fss`: `Vector` 2189, `scale` 2197, `pmul` 2198, `dot` 2200, `DOT` 2261, `Matrix` 2497, `scale` 2505, `mul` 2506, `t()` 2559, matrix products 2621-2653, `map`/`ivmap` 2135/2137 — all correct |
-| the alternatives, two forms each, with probes, renders and a recorded rejection | yes | row lift: three forms in `probes/q02_rowlift.fss` (+ `q02b`–`q02d`), (b) shipped, (a)/(c) rejected on cost, the APL base's rank-by-result form rejected on gap R-157. Elementwise: operators (`q01_algebra.fss`) against a wrapper (`q01b_wrapper.fss`), wrapper rejected. Attention: rank-3 views (`q03_heads.fss` and four variants) against round one's block loops, rank-3 shipped despite being dearer on the block. Renders in `probes/render/` (`r01_lines.png`, `r02_names.png`, `r05_forms.png`). Each rejection is in `design.md` with its reason |
+| the alternatives, two forms each, with probes, renders and a recorded rejection | yes | row lift: three forms in `probes/q02_rowlift.fss` (+ `q02b`–`q02d`), (b) shipped, (a)/(c) rejected on cost, the APL base's rank-by-result form rejected on gap row 157. Elementwise: operators (`q01_algebra.fss`) against a wrapper (`q01b_wrapper.fss`), wrapper rejected. Attention: rank-3 views (`q03_heads.fss` and four variants) against round one's block loops, rank-3 shipped despite being dearer on the block. Renders in `probes/render/` (`r01_lines.png`, `r02_names.png`, `r05_forms.png`). Each rejection is in `design.md` with its reason |
 | the two outputs under the required names | yes | `checks/round2_threads1.txt`, `checks/round2_threads4.txt`; round one's `threads1.txt`/`threads4.txt` kept |
 | reading restricted to the allowed list | yes, with one procedural violation | §6 |
 
@@ -187,10 +187,10 @@ Departures, and whether they are recorded:
 | 5 | `dX1 = dQ wq + dK wk + dV wv` groups left, `((a+b)+c)`; the Dyalog's `(dQ+.×wq)+(dK+.×wk)+dV+.×wv` groups right | no. Below every tolerance here (the gradient agrees with the numpy golden to 1.1e-16), and numpy's own grouping is the left one, so the program is right and the Dyalog line is the odd one; it is still an undeclared difference in an arithmetic order, in the one place the Dyalog parenthesises explicitly |
 | 6 | the views are more than the Dyalog's (`v←{…⍴P[…]}` copies; `viewAt` does not) | yes — `tour.md` row 9, `design.md` |
 | 7 | the reductions are the library's parallel `SUM`/`BIG MAX` where round one and the Dyalog wrote index sums | yes — `design.md` "Numerics and cost" |
-| 8 | `gWTE`/`gWPE` spell the transpose `transpose(onehot(…))` and not `^T` | yes — `tour.md` R-25, gap R-144/R-158 |
+| 8 | `gWTE`/`gWPE` spell the transpose `transpose(onehot(…))` and not `^T` | yes — `tour.md` row 25, gap rows 144/158 |
 
 Nothing else differs. The tour's note column is accurate on every row I
-checked; the one row whose note is silent where it should not be is R-21
+checked; the one row whose note is silent where it should not be is row 21
 (§7).
 
 ## 4. Code quality against the run's own design
@@ -439,7 +439,7 @@ over two six-line views to build;
 the second is the discipline of the tour, whose every snippet is verbatim
 source and whose 28 rows are a claim a reader can check by eye in ten minutes.
 
-The weakest point is the cost story: gap R-165 and the design note's cost
+The weakest point is the cost story: gap row 165 and the design note's cost
 paragraph state a 1.1× slowdown that follows only from an unmarked assumption
 about which host the run had, while the four check outputs sitting in the same
 commit, compared with each other, say round two is 1.4× faster — and the probe

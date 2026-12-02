@@ -41,7 +41,7 @@ and no "already declared" error was produced by any operator declaration.
 | 25 | `opr MAX[\nat r,c,p,q\](Matrix, Matrix)` | yes | `mx MAX nx = 2.0 ×4` |
 | 26 | `opr >[\nat r,c\](Matrix, RR64) : Array[\RR64,(ZZ32,ZZ32)\]` | yes | `mx > 0.0 = 0.0 0.0 1.0 1.0` (a 0/1 matrix) |
 | 27 | `opr =[\nat r,c\](Matrix, RR64) : Array[\RR64,(ZZ32,ZZ32)\]` | yes | `mx = 1.0 = 0.0 0.0 1.0 0.0` |
-| 28 | `opr (m: Matrix[\RR64,r,c\])^T[\nat r, nat c\]` (gap R-149) | yes | `mx^T = -1.0 1.0 0.0 2.0` |
+| 28 | `opr (m: Matrix[\RR64,r,c\])^T[\nat r, nat c\]` (gap row 149) | yes | `mx^T = -1.0 1.0 0.0 2.0` |
 
 The library's own scalar operators are untouched by all of this — the last line of
 `alg_a2.out` is `3.0 / 2.0 = 1.5  SQRT 9.0 = 3.0  2.0 MAX 5.0 = 5.0  1.0 > 0.0 =

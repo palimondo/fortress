@@ -488,7 +488,7 @@ explorations/compile-ladder/rung-boolean-equivalence/REPORT.md:184-189, 1437 byt
 
 - R-184, walk's InterpreterBug at `≡`, the library's missing declarations: home 1, repaired; `BooleanEquivalenceWalk` and `OneLibraryBooleanEquivalence` assert it. The row is rewritten, then closed.
 - 1118, walk loads an undeclared chaining operator, and a call meets the InterpreterBug: home 2, deferred, the specification settles it (`Specification/basic/declarations.tex:416-419`); `ProjectFortress/tests/XXXUndeclaredChainOperatorWalk`.
-- The cold-cache refusal of AplCore's `<`: not new, R-342 (R-97 and R-98; the APL experiments' gaps R-82).
+- The cold-cache refusal of AplCore's `<`: not new, R-342 (rows 97 and 98; the APL experiments' gaps row 82).
 - The seeding tool copies `ProjectFortress/build` and not `ProjectFortress/build-one` (`explorations/coordinator/tools/seed-worktree.sh:86-93`): in the seeded worktree a compiled run under `FORTRESS_LIBRARY=one` stopped, 'java.lang.Error: The type ZZ of the library that the compiled path reads is not compiled over com.sun.fortress.compiler.runtimeValues.FZZ of the run-time classes on the class path', and the first `ant` target printed 'Sources and build as the last build left them? no', rebuilt the Scala and emptied both seeded caches ('Caches .../default_repository/caches started again, empty', the same for `caches-one`), since the implementation's stamp covers `build-one` (`build.xml:400-402`, `:469-470`). A defect of a coordinator tool, not of the tree: no ledger row; handed over for FACTS in `record.md`, and a question for the curator.
 ~~~~
 
