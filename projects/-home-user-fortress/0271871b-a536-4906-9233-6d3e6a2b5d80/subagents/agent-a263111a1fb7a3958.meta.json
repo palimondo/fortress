@@ -1,1 +1,1 @@
-{"agentType":"general-purpose","isBuiltIn":true,"description":"S07 specification row mentions scout","toolUseId":"toolu_01F2btja8rXb41Ur4Gdfv6B8","spawnDepth":1,"requestShape":"background","requestNonInteractive":true,"model":"sonnet","pickedEffortModel":"claude-opus-5-5"}
+{"agentType":"general-purpose","isBuiltIn":true,"description":"S07 specification row mentions scout","toolUseId":"toolu_01F2btja8rXb41Ur4Gdfv6B8","spawnDepth":1,"requestShape":"background","requestNonInteractive":true,"model":"sonnet","pickedEffortModel":"claude-opus-5-5","finished":true}
