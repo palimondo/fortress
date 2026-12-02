@@ -678,7 +678,7 @@ An Opus check of the five drafts (overnight step S27, `explorations/coordinator/
 
 - **The map's item.** Adjustment 11's search for what a landing makes false (`sort.md:42`, unchanged) gets a sibling rule for the skill at line 43, which reads the new parts of `cites.md`; line 19 names them, and line 52 names the found passages among "the skill sentences that the batch made false". Nothing else of the sort changes: its weights (`sort.md:32`, adjustment 7) stay.
 - **The route.** A found passage goes to "For the coordinator" by its path, as `.claude/skills/fortress-repo/references/revival-changes.md:112`. `skills.sh:47`, `re.compile(r'skill|fortress-repo|\.claude/', re.I)`, passes such a bullet to the skill writer's task, so the draft needs no change of `skills.sh`, which is out of scope.
-- **The curator's decisions that it touches.** P-180 ("the `fortress-repo` skill drops each passage that taught a worker to live with one"): the rule counts a passage that teaches a defect whose row the range closed as made false. His point on a closed row (held list, 2026-12-01, 07:4x: "a fix or a removal must reach the input of the skills' rewrite"): this is that route. The sort's rule that it reads no record file of the main tree (`sort.md:20`) stays: the new `git grep` runs in `WORKTREE`.
+- **The curator's decisions that it touches.** P-180 ("the `fortress-repo` skill drops each passage that taught a worker to live with one"): the rule counts a passage that teaches a defect whose row the range closed as made false. His point on a closed row (held list, 2026-12-01, 07:4x: "a fix or a removal must reach the input of the skills' rewrite"): this is that route. The sort's rule that it reads no record file of the main tree (`sort.md:21`) stays: the new `git grep` runs in `WORKTREE`.
 
 ### Draft 3, `admission.md` (`a547372be`): holds
 
@@ -697,7 +697,7 @@ An Opus check of the five drafts (overnight step S27, `explorations/coordinator/
 ### Draft 4, `skill-fixes.md` (`f13312077`): holds
 
 - **The map's item, Part B, step 9.** "a fix to `revival-changes.md` that adds a sentence must pass the admission test": line 9's added sentences, bound to `revival-changes.md` only (Decision 13). "A passage that teaches a workaround is deleted, and its row is named, as `skill-task.md` step 2 already says for a new trap": the new line 11, whose last words follow `skill-task.md:16` ("name the row in your report, for the coordinator, who plans its fix (P-180: a defect is fixed, not taught as a workaround)"). "Do not turn a flag into such a passage" answers Part C's R-1052 case, `8952ab629`.
-- **The curator's decisions that it touches.** P-180: kept. The redesign's admission (the plan, question 3): the fix round now applies it. The round's own limit, "Edit only the files that your first task changed" (`skill-fixes.md:13`), stays.
+- **The curator's decisions that it touches.** P-180: kept. The redesign's admission (the plan, question 3): the fix round now applies it. The round's own limit, "Edit only the files that your first task changed" (`skill-fixes.md:14`), stays.
 
 ### Draft 5, `entries.md`, `check.md` and `judge.md` (`f211abe77`): holds
 
