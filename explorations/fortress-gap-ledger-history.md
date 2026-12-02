@@ -19013,3 +19013,15 @@ split off R-115; the line it was split from
 its citation of R-115 repointed to R-1190 at R-115's split
 
 | 118 | function and method contracts are implemented and enforced: `requires`, `ensures … provided …` and `invariant` on one header, with `CallerViolation` and `CalleeViolation` catchable as ordinary exceptions | POSITIVE-VERIFIED | — | `basic/functions.tex`, "Function Contracts"; `basic/traits.tex`, "Method Contracts" | none | run-b2, run-b | `caught CallerViolation from f(-1)`, `caught CalleeViolation from g(5)`, `h(3) = 3   (provided-guard false, ensures skipped)`, and a method `requires { n > 0 }` throwing on the second `pop`. The contract sits after the return type, on the header line (`ProjectFortress/src/com/sun/fortress/parser/NoNewlineHeader.rats:213-215`). The note at the head of `basic/traits.tex` ("Traits") that method contracts are not yet supported is stale, as R-115 says of value traits. Probes `explorations/run-b2/probes/g1b_{ok,requires_bad,catch,method}.fss`, in the parent of `22ea0cd90`; `explorations/run-b/probes/c07_contracts_tests.fss`, in the parent of `ed6dafb52`; full text: history, R-118 |
+
+### Row 120
+
+split into R-120 and R-1191; this row keeps the part on its new line
+
+| 120 | `test` functions run under `fortress test`, in declaration order, and a failing `assert` aborts the run; the `test` modifier also works on a top-level variable and on an object | POSITIVE-VERIFIED | — | `basic/tests.tex`, "Tests and Properties" (its note on the limited form the interpreter supports), "Other Test Constructs" | none | run-b2 | `fortress test g1c_testfn.fss` prints `[testDoubleSmall running]` / `[testDoubleZero running]`; the same file under plain `fortress` runs `run()` only. A failed assert prints `FAIL: double(3) should have been 7` and aborts with `FailCalled` (`Library/FortressLibrary.fss:56`). `test goldenInputs: Range[\ZZ32\] = 0#5` and `test object Golden(v: ZZ32)` both work, the workaround for R-121. Probes `explorations/run-b2/probes/g1c_testfn.fss`, `g1c_testmods.fss`, `g1c_testgen.fss`, `g1c_testfail.fss`, `g1c_plainrun.fss`, in the parent of `22ea0cd90`; full text: history, R-120 |
+
+### Row 1191
+
+split off R-120; the line it was split from
+
+| 120 | `test` functions run under `fortress test`, in declaration order, and a failing `assert` aborts the run; the `test` modifier also works on a top-level variable and on an object | POSITIVE-VERIFIED | — | `basic/tests.tex`, "Tests and Properties" (its note on the limited form the interpreter supports), "Other Test Constructs" | none | run-b2 | `fortress test g1c_testfn.fss` prints `[testDoubleSmall running]` / `[testDoubleZero running]`; the same file under plain `fortress` runs `run()` only. A failed assert prints `FAIL: double(3) should have been 7` and aborts with `FailCalled` (`Library/FortressLibrary.fss:56`). `test goldenInputs: Range[\ZZ32\] = 0#5` and `test object Golden(v: ZZ32)` both work, the workaround for R-121. Probes `explorations/run-b2/probes/g1c_testfn.fss`, `g1c_testmods.fss`, `g1c_testgen.fss`, `g1c_testfail.fss`, `g1c_plainrun.fss`, in the parent of `22ea0cd90`; full text: history, R-120 |
