@@ -1,4 +1,4 @@
-(* A type parameter only the result mentions takes its declared bound under what the expected type requires of the result; ledger row 505. *)
+(* A type parameter only the result mentions takes its declared bound under what the expected type requires of the result; R-447. *)
 component InferResultOnlyAny
 export Executable
 

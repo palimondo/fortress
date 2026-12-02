@@ -1,4 +1,4 @@
-(* A generic function applied to a call whose argument sits between two closed traits takes the call's type, the intersection of its candidates' return types, for its type parameter, and its instance at that intersection runs; ledger row 541. *)
+(* A generic function applied to a call whose argument sits between two closed traits takes the call's type, the intersection of its candidates' return types, for its type parameter (R-541), and its instance at that intersection runs (R-559: the run dies, which XXXCoverageReturnInferred.test expects). *)
 component CoverageReturnInferred
 export Executable
 

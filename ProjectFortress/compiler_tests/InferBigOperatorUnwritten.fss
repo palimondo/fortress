@@ -1,4 +1,4 @@
-(* A generic big operator's clause form whose static argument is not written instantiates the operator at its bound; ledger row 425. *)
+(* A generic big operator's clause form whose static argument is not written instantiates the operator at its bound; R-731. *)
 component InferBigOperatorUnwritten
 export Executable
 
