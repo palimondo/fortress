@@ -1,0 +1,142 @@
+F-12	c6	mechanism	stays	why the loop pays a check per element
+F-18	c3	mechanism	stays	how the made class is named
+F-18	c5	evidence	stays	the team's plan, evidence of its intent
+F-18	c6	evidence	stays	
+F-18	c8	condition	stays	limits the claim to the compiled path
+F-20	c1	claim	stays	the opening's claim
+F-20	c2	condition	stays	
+F-21	c4	requirement	stays	why the form is not built
+F-24	c4	requirement	stays	what the raise means at a zero divisor, with its pointers
+F-25	c5	evidence	stays	the gate runs it
+F-29	c3	condition	stays	what the load check allows
+F-351	c6	mechanism	stays	the handler order that a restart relies on
+F-34	c4	condition	stays	the measure's limit
+F-36	c3	mechanism	stays	
+F-38	c2	condition	stays	
+F-41	c3	condition	stays	
+F-49	c2	condition	stays	limits the claim to walk
+F-51	c2	requirement	stays	goes with the merge
+F-52	c2	evidence	stays	
+F-52	c3	condition	stays	
+F-57	c2	requirement	stays	goes with the merge
+F-64	c4	condition	stays	the specification's reading that the refusal departs from
+F-70	c4	evidence	stays	why no test holds it
+F-73	c3	claim	moves	
+F-73	c5	claim	moves	
+F-75	c5	evidence	stays	the source of the claim's limit
+F-81	c3	requirement	stays	why `String`'s juxtaposition is top-level
+F-84	c3	mechanism	stays	why an unbounded result-only parameter works
+F-94	c3	claim	moves	
+F-251	c2	requirement	stays	the library's use of the opening
+F-251	c6	condition	stays	
+F-254	c4	condition	stays	goes with the merge
+F-255	c8	requirement	stays	the library's use of the reading
+F-266	c2	requirement	stays	
+F-267	c2	condition	stays	
+F-281	c4	claim	moves	
+F-281	c5	claim	moves	
+F-281	c6	claim	moves	
+F-281	c7	claim	moves	
+F-281	c8	claim	moves	
+F-293	c2	condition	stays	
+F-298	c4	mechanism	stays	
+F-322	c2	condition	stays	the contrast that claim 3 needs
+F-328	c1	condition	stays	the binding that claim 2's mapping replaces
+F-328	c3	claim	moves	
+F-328	c4	claim	moves	
+F-333	c4	claim	moves	
+F-333	c5	mechanism	stays	
+F-333	c6	mechanism	stays	
+F-335	c1	claim	stays	half of the opening
+F-335	c2	claim	stays	half of the opening
+F-344	c2	requirement	stays	
+F-344	c6	condition	stays	
+F-352	c8	claim	moves	
+F-364	c5	requirement	stays	
+F-365	c7	claim	moves	
+F-376	c4	evidence	stays	
+F-390	c8	mechanism	stays	
+F-390	c9	evidence	stays	
+F-390	c10	condition	stays	
+F-391	c4	claim	moves	
+F-391	c5	claim	moves	
+F-104	c1	claim	moves	
+F-104	c2	mechanism	stays	why the exception reaches the harness
+F-108	c4	requirement	stays	what the varying order means for the gate
+F-203	c5	condition	stays	
+F-118	c1	mechanism	stays	why few numerals reach the fallback
+F-118	c7	claim	moves	
+F-119	c4	condition	stays	
+F-122	c3	condition	stays	
+F-123	c5	requirement	stays	what the printed type shows
+F-123	c6	requirement	stays	what the printed type shows
+F-124	c2	claim	moves	
+F-124	c4	claim	moves	
+F-124	c5	claim	moves	
+F-131	c3	condition	stays	a pointer to the checker's side
+F-131	c4	condition	stays	a pointer to walk's side
+F-131	c9	claim	moves	
+F-131	c10	claim	moves	
+F-135	c4	condition	stays	limits the claim to the compiled path
+F-140	c3	condition	stays	the contrast with walk
+F-140	c4	claim	moves	
+F-140	c8	claim	moves	
+F-140	c11	claim	moves	
+F-141	c6	claim	moves	
+F-141	c7	claim	moves	
+F-143	c2	claim	moves	
+F-143	c3	claim	moves	
+F-144	c1	claim	moves	
+F-144	c4	claim	moves	
+F-145	c6	condition	stays	both paths cover alike
+F-145	c7	condition	stays	
+F-228	c6	requirement	stays	
+F-252	c17	claim	moves	
+F-258	c4	mechanism	stays	
+F-258	c6	condition	stays	
+F-259	c4	claim	moves	
+F-259	c5	claim	moves	
+F-259	c6	claim	moves	
+F-261	c2	claim	moves	
+F-261	c3	evidence	moves	
+F-262	c1	claim	stays	the opening's claim
+F-262	c2	evidence	stays	
+F-262	c3	mechanism	stays	
+F-274	c5	condition	stays	both paths refuse the pair
+F-275	c6	evidence	stays	
+F-304	c4	evidence	stays	goes with the merge
+F-326	c5	requirement	stays	
+F-347	c6	condition	stays	
+F-347	c7	condition	stays	walk's side
+F-349	c2	evidence	stays	
+F-362	c7	requirement	stays	what the claim means for the model's lines
+F-366	c7	claim	moves	
+F-366	c11	requirement	stays	what the claim means for the model's lines
+F-378	c4	mechanism	stays	
+F-384	c2	claim	stays	half of the opening
+F-384	c7	condition	stays	
+F-386	c2	condition	stays	where such types come from
+F-386	c7	condition	stays	
+F-400	c4	claim	moves	
+F-400	c6	condition	moves	
+F-400	c7	condition	moves	
+F-402	c2	evidence	stays	
+F-402	c4	condition	stays	
+F-406	c7	claim	moves	
+F-229	c4	condition	stays	
+F-229	c6	condition	stays	
+F-317	c2	claim	stays	
+F-174	c5	condition	stays	how an implementation follows the specification's rule
+F-174	c7	condition	stays	how an implementation follows the specification's rule
+F-174	c9	condition	stays	a departure that the specification's entry names
+F-223	c2	condition	stays	how an implementation follows the specification's rule
+F-223	c3	condition	stays	how an implementation follows the specification's rule
+F-223	c4	condition	stays	how an implementation follows the specification's rule
+F-223	c5	condition	stays	how an implementation follows the specification's rule
+F-273	c6	condition	stays	
+F-319	c7	condition	stays	the restart differs
+F-359	c3	evidence	stays	evidence of the team's intent, goes with the merge
+F-359	c4	evidence	stays	evidence of the team's intent, goes with the merge
+F-359	c5	evidence	stays	evidence of the team's intent, goes with the merge
+F-371	c3	evidence	stays	
+F-371	c4	evidence	stays	

@@ -1,0 +1,275 @@
+F-9	c3	mechanism	keep
+F-11	c4	evidence	keep
+F-12	c1	claim	keep
+F-12	c2	condition	keep
+F-12	c7	mechanism	keep
+F-17	c2	requirement	keep
+F-18	c4	mechanism	keep
+F-18	c7	history	cut	plan: P-85 holds the open array decision
+F-20	c7	evidence	keep
+F-21	c5	requirement	keep	a pointer to P-90, not a plan of the entry
+F-22	c4	mechanism	cut	R-320's cause and message, to the row
+F-22	c7	history	cut	the repairs are R-320's
+F-23	c2	mechanism	keep
+F-24	c2	evidence	keep
+F-25	c2	requirement	keep	why the lock stays
+F-25	c4	history	cut
+F-28	c2	mechanism	keep
+F-29	c7	history	cut	plan
+F-269	c3	history	cut
+F-269	c4	evidence	cut	F-155 holds it
+F-291	c4	evidence	keep
+F-291	c6	condition	keep	a present property; drop the fixed row
+F-291	c7	evidence	keep	what was not run, the limit of the evidence
+F-291	c10	evidence	keep
+F-302	c1	claim	keep	the opening's claim
+F-302	c3	mechanism	keep
+F-302	c4	evidence	keep	the configuration the depth was measured in
+F-302	c5	evidence	keep
+F-302	c9	evidence	keep
+F-348	c7	claim	keep	the measured cost of the claim
+F-348	c8	history	cut
+F-351	c8	mechanism	keep	the files are the route; the lines are the writer's to drop
+F-355	c2	claim	keep	the opening's claim
+F-355	c4	evidence	keep
+F-355	c6	claim	keep
+F-355	c9	evidence	keep
+F-357	c2	mechanism	keep
+F-357	c5	evidence	keep
+F-358	c3	claim	keep	the opening's numbers
+F-395	c2	mechanism	keep
+F-32	c3	history	cut
+F-32	c4	history	cut
+F-32	c7	condition	keep	which 28 still name glue classes
+F-34	c2	evidence	keep
+F-34	c5	condition	keep
+F-34	c7	evidence	keep
+F-40	c1	history	cut
+F-40	c3	history	cut	a design not built
+F-40	c4	history	cut	a design not built
+F-40	c6	claim	keep	the built dispatcher's cost, goes with the merge
+F-40	c7	claim	keep	the built dispatcher's cost, goes with the merge
+F-41	c2	evidence	keep
+F-41	c5	evidence	keep
+F-46	c2	requirement	keep	what the route not built would need
+F-46	c3	evidence	keep
+F-46	c4	requirement	keep
+F-46	c6	requirement	keep
+F-48	c6	evidence	keep	the team's own TODO, evidence of its intent
+F-52	c4	evidence	keep
+F-56	c2	requirement	keep
+F-58	c1	claim	keep	the opening's count
+F-58	c2	condition	keep
+F-58	c3	evidence	keep
+F-58	c4	evidence	cut	line numbers
+F-58	c5	condition	keep
+F-58	c7	condition	keep	the other model program, bounded to its day
+F-58	c8	history	cut
+F-58	c9	evidence	keep
+F-61	c1	history	cut
+F-61	c2	history	cut	status
+F-61	c4	history	cut
+F-65	c2	mechanism	keep
+F-65	c4	evidence	keep
+F-65	c5	requirement	keep	why the memo matters
+F-66	c3	condition	keep
+F-68	c2	requirement	keep
+F-73	c2	mechanism	keep
+F-74	c5	history	cut
+F-77	c3	condition	keep	which exclusions
+F-81	c5	history	cut	F-278 holds it
+F-81	c6	history	cut
+F-84	c2	history	cut
+F-84	c7	condition	keep	the prelude's form; drop the commit
+F-94	c2	history	cut
+F-227	c5	history	cut
+F-231	c2	requirement	keep	why the walker is split
+F-231	c3	evidence	keep
+F-231	c4	history	cut
+F-235	c3	mechanism	keep
+F-235	c4	evidence	keep
+F-236	c3	condition	keep
+F-237	c7	mechanism	keep
+F-242	c5	requirement	keep	the team's commented text would not help
+F-242	c7	history	cut
+F-243	c1	history	cut
+F-243	c4	condition	keep	a present cast, goes with the merge
+F-243	c6	history	cut
+F-244	c5	history	cut	plan: P-151 holds it
+F-245	c1	history	cut
+F-245	c3	history	cut
+F-245	c4	history	cut
+F-245	c6	history	cut	F-142 holds it
+F-250	c5	history	cut
+F-251	c7	history	cut
+F-254	c5	history	cut
+F-254	c6	evidence	keep
+F-255	c9	history	cut
+F-256	c9	history	cut
+F-265	c5	condition	keep
+F-265	c7	evidence	keep
+F-266	c3	history	cut
+F-266	c7	evidence	keep
+F-267	c3	mechanism	keep
+F-267	c4	evidence	keep	no row holds it
+F-277	c5	mechanism	keep
+F-277	c6	history	cut
+F-278	c3	history	cut
+F-281	c3	mechanism	keep
+F-289	c2	mechanism	keep
+F-289	c3	history	cut
+F-290	c1	claim	keep	the opening's count, bounded to its day
+F-290	c2	condition	keep
+F-290	c4	requirement	keep	what it means for microGPT's imports
+F-290	c5	claim	keep
+F-290	c6	condition	keep
+F-290	c7	evidence	keep
+F-292	c1	history	cut	the suites gate it now
+F-292	c2	history	cut
+F-292	c3	history	cut
+F-293	c3	condition	keep
+F-296	c2	mechanism	keep
+F-309	c5	evidence	keep
+F-309	c6	evidence	keep
+F-320	c5	evidence	keep
+F-322	c4	requirement	keep
+F-322	c5	evidence	keep
+F-333	c2	condition	keep	a present property of the api
+F-334	c2	mechanism	keep
+F-334	c5	evidence	keep
+F-337	c4	evidence	keep
+F-338	c2	mechanism	keep
+F-338	c3	history	cut
+F-344	c3	mechanism	keep
+F-352	c1	history	cut
+F-352	c3	history	cut
+F-352	c4	history	cut
+F-352	c5	history	cut
+F-352	c6	history	cut
+F-352	c10	history	cut
+F-352	c11	history	cut
+F-364	c9	evidence	keep
+F-364	c10	mechanism	keep
+F-365	c8	evidence	keep	what no test compiles
+F-370	c8	evidence	keep
+F-376	c5	mechanism	keep
+F-390	c11	mechanism	keep
+F-393	c2	history	cut
+F-393	c3	evidence	keep	the run that c4 was measured on
+F-393	c4	claim	keep	a measurement bounded to its day, with R-1054
+F-393	c6	evidence	cut	line numbers
+F-409	c3	mechanism	keep
+F-409	c5	evidence	keep
+F-97	c4	history	cut
+F-97	c5	condition	keep	step 7 holds none of microGPT's components
+F-98	c5	evidence	keep
+F-100	c2	mechanism	keep
+F-102	c5	evidence	keep
+F-107	c7	history	cut
+F-111	c3	claim	keep
+F-111	c6	evidence	keep
+F-112	c4	evidence	keep
+F-112	c5	history	cut
+F-203	c4	mechanism	keep
+F-234	c3	claim	keep
+F-234	c5	evidence	keep
+F-283	c2	condition	keep
+F-283	c6	evidence	keep
+F-295	c2	mechanism	keep
+F-354	c4	evidence	keep
+F-354	c6	evidence	keep
+F-404	c3	requirement	keep	why the copy matters
+F-404	c4	evidence	keep
+F-121	c6	condition	keep	a present property
+F-121	c7	requirement	keep	the P-151 pointer; its "open question" is the writer's to drop
+F-122	c5	evidence	keep
+F-124	c6	mechanism	move F-132	multiplication's overflow is F-132's subject
+F-126	c4	requirement	keep
+F-131	c7	condition	keep	a gap that names no row
+F-136	c8	history	cut
+F-137	c3	requirement	keep
+F-140	c10	history	cut	no decision is held in an entry
+F-141	c14	history	cut	the curator's to decide; plan
+F-142	c5	evidence	keep
+F-143	c5	evidence	keep
+F-144	c7	evidence	keep
+F-148	c2	mechanism	keep
+F-228	c7	condition	keep	a present property; drop the fixed row
+F-230	c3	mechanism	keep
+F-248	c4	evidence	keep
+F-249	c6	history	cut
+F-258	c3	mechanism	keep
+F-258	c5	evidence	keep
+F-259	c7	evidence	keep	the team test; the counts are the writer's to drop
+F-262	c8	evidence	keep
+F-263	c7	requirement	keep
+F-304	c2	mechanism	keep
+F-304	c3	mechanism	keep
+F-318	c5	history	cut
+F-326	c2	mechanism	keep
+F-331	c2	condition	keep
+F-339	c2	mechanism	keep
+F-340	c3	mechanism	keep
+F-340	c4	mechanism	keep
+F-347	c2	mechanism	keep
+F-349	c6	mechanism	keep	the file is the route; the lines are the writer's to drop
+F-362	c8	requirement	keep	what the claims mean for the model's lines
+F-362	c9	evidence	keep
+F-366	c16	mechanism	keep
+F-372	c3	requirement	keep
+F-372	c7	claim	keep	a present property; drop the fixed row
+F-373	c2	mechanism	keep
+F-373	c7	requirement	keep
+F-375	c10	history	cut
+F-384	c3	claim	keep	a present property; drop the fixed rows
+F-384	c5	evidence	keep
+F-385	c2	requirement	keep
+F-386	c6	evidence	keep
+F-389	c2	condition	keep
+F-389	c4	evidence	keep
+F-400	c3	mechanism	keep
+F-402	c3	mechanism	keep
+F-402	c6	history	cut
+F-406	c6	evidence	keep
+F-154	c4	evidence	keep
+F-155	c4	evidence	keep
+F-156	c3	requirement	keep
+F-156	c4	evidence	keep
+F-157	c3	evidence	keep
+F-158	c6	condition	keep
+F-159	c1	evidence	keep
+F-159	c3	history	cut
+F-159	c4	requirement	keep	the cast the checker needs
+F-159	c5	evidence	keep
+F-159	c6	condition	keep
+F-159	c7	evidence	keep
+F-159	c9	requirement	keep	the pointer to P-85
+F-159	c10	evidence	keep
+F-229	c7	requirement	keep	why the witness is of the result type, which may now change
+F-284	c3	evidence	keep
+F-317	c4	requirement	keep
+F-317	c5	evidence	keep
+F-361	c1	history	cut
+F-361	c2	history	cut
+F-361	c3	history	cut
+F-361	c4	history	cut
+F-361	c5	history	cut
+F-361	c7	history	cut
+F-165	c1	claim	keep	the opening's claim
+F-165	c2	claim	keep
+F-165	c5	requirement	keep
+F-165	c6	claim	keep
+F-166	c2	claim	keep
+F-170	c5	evidence	keep
+F-176	c10	evidence	keep
+F-272	c4	evidence	keep
+F-272	c6	evidence	keep
+F-319	c8	condition	keep
+F-359	c1	claim	keep	the team's design history, evidence of its intent
+F-359	c2	claim	keep	the team's design history, evidence of its intent
+F-359	c7	evidence	keep
+F-371	c7	evidence	keep
+F-182	c4	evidence	keep
+F-184	c2	evidence	keep
+F-185	c2	evidence	keep
+F-185	c5	claim	keep

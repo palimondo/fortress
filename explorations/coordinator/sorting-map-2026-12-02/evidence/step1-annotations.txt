@@ -1,0 +1,1458 @@
+## F-19
+home: S-par
+shape: several subjects
+disp: split
+title: the specification's implicit parallelism (c1); the body's c4 to c11 state how each path forks, which is F-350's subject, not a condition of the specification's rule
+verdict: split. The specification's rule (c1 to c3, its sources c13 and what it means for the programs, c12) stays as the owner of a new subject, "the specification: implicit parallelism"; how each path forks and splits a range (c4 to c11) is a claim of its own on "the code generator: forking and the range grain" and moves to its owner F-350, with its R-982 and R-987
+c1 | property | S-par | claim | stays | =
+c2 | property | S-par | condition:1 | stays | =
+c3 | property | S-par | condition:1 | stays | =
+c4 | property | G-forks | claim | move F-350 | =
+c5 | property | G-forks | claim | move F-350 | =
+c6 | defect | G-forks | condition:5 | move F-350; row R-982 R-987 | =
+c7 | property | G-forks | claim | move F-350 | =
+c8 | property | G-forks | condition:7 | move F-350 | =
+c9 | property | G-forks | condition:7 | move F-350 | =
+c10 | property | G-forks | condition:7 | move F-350 | =
+c11 | pointer | G-forks | mechanism:7 | move F-350 | =
+c12 | property | S-par | requirement:1 | stays | =
+c13 | detail | S-par | evidence:1 | stays | =
+## F-301
+home: G-native
+shape: several subjects
+disp: split
+title: the wrapper call and its inlining (c1, c5); the body serves it, with the allocation of boxes (c6, c7) F-11's
+c1 | property | G-native | claim | stays | =
+c2 | property | G-native | condition:1 | stays | =
+c3 | property | G-native | mechanism:1 | stays | =
+c4 | history | G-native | history | cut | =
+c5 | property | G-native | claim | stays | =
+c6 | property | R-box | claim | move F-11 | =
+c7 | property | R-box | condition:6 | move F-11 | =
+c8 | detail | G-native | evidence:5,6 | stays; copy F-11 | =
+check: settled at the base: the wrapper is cited at `FortressMethodAdapter.generateNewBody`.
+
+## F-356
+home: G-forks
+shape: one subject
+disp: stays
+title: the Java model's fork/join cost at microGPT's sizes, at both grains (c1, c2); the body serves it
+c1 | property | G-forks | claim | stays | =
+c2 | detail | G-forks | claim | stays | =
+c3 | property | G-forks | condition:1 | stays | =
+c4 | property | G-forks | requirement:1 | stays | =
+c5 | detail | G-forks | condition:6 | stays | =
+c6 | property | G-forks | requirement:1 | stays | =
+c7 | detail | G-forks | evidence:1,2 | stays | =
+## F-35
+home: L-deadsize
+shape: one subject
+disp: rewritten
+title: the 9 api declarations with a dead size (c1); the body serves it
+c1 | property | L-deadsize | claim | stays | =
+c2 | detail | L-deadsize | condition:1 | stays | =
+c3 | property | L-deadsize | condition:1 | stays | =
+c4 | property | L-deadsize | requirement:1 | stays | =
+c5 | history | L-deadsize | history | cut | =
+c6 | defect | L-deadsize | requirement:1 | stays; newrow | =
+note: c4 states the checker's rule only as it applies to these 9 (they check clean, P-40); F-67 owns the rule. c6 is the export check's defect as it bears on these declarations; no row holds it (searched "dead size", "export static parameter length").
+## F-418
+home: W-spawn
+shape: one subject
+disp: stays
+title: walk's deferral of a spawned thread's exception (c1); the body serves it
+c1 | property | W-spawn | claim | stays | Under walk a spawned thread that completes abruptly defers its exception: its `ready` answers `true`, its `wait` returns and its `val` throws, as the specification gives.
+c2 | detail | W-spawn | mechanism:1 | stays | `SpawnTask.compute` keeps the body's exception and marks the result ready, and `result()` throws it.
+c3 | defect | W-spawn | condition:1 | stays; row R-82 | On the compiled path `spawn` does not compile, and `Thread`'s four methods raise `FailCalled` until it does (F-335, R-82).
+c4 | tests | W-spawn | evidence:1 | stays | Test `tests/SpawnAbruptCompletionWalk.fss`, which ends at one thread and at four.
+c5 | pointer |  | evidence:1 | stays | Detail in `rung-walk-load-coercion-spawn/REPORT.md`, "What changed and why".
+check: R-82's claim (a thread handle with no methods) disagrees with its own notes and with c3 (`FailCalled`), as found on 2026-11-30; c3 is sound by F-335.
+overlap: c1: none found (searched `SpawnTask`, "abruptly", "defers"); F-19 states the specification's parallelism, F-335 the compiled `Thread` (c3). c3: F-335 ("`Thread`'s four raise `FailCalled` ... until `spawn` compiles (R-82)").
+## F-39
+home: B-opr
+shape: one subject
+disp: rewritten
+title: an opr static argument is a name substituted at instantiation (c1); the body serves it
+c1 | property | B-opr | claim | stays | =
+c2 | property | B-opr | mechanism:1 | stays | =
+c3 | property | B-opr | claim | stays | =
+c4 | detail | B-opr | condition:3 | stays | =
+c5 | defect | B-opr | gone | gone | =
+c6 | plan | B-opr | gone | gone | =
+c7 | property | B-opr | condition:1 | stays | An operator static parameter is declared `opr`, as in `object Op[\opr ODOT\]() end`, and walk and the specification substitute its name into the declaring type's methods.
+c8 | property | B-opr | claim | stays | Compiled, `Op[\+\]()` prints `Op[\+\]` as walk does: where no static argument is left after the `opr` ones, `MethodInstantiater.rttiReference` reads the RTTI class's singleton (`OprParamOnlyObjectCompiled`).
+c9 | defect | B-opr | condition:1 | stays; row R-1157 | Walk dies on an object whose `opr` names its own operator method, which the compiled path runs (R-1157, `XXXOprParamMethodWalk`).
+c10 | pointer |  | evidence:1 | stays | Detail in `perf-probes/nat/opr-kind-history.md` sections 2 and 3.
+note: c5 (R-366) and c6 (its fix, then a plan) are gone at the base: R-366 is FIXED and c8 states the fixed behaviour.
+overlap: c8: none found (searched `rttiReference`, `OprParamOnly`). c9: none found (searched "R-1157", `XXXOprParamMethod`).
+check: settled at the base: the skeptic's probe that was gone is no longer cited. Open: "nine test files declare one" (c4) was not reproduced (a loose grep gives 15, a strict one 2), so a writer counts them before c4 stays.
+
+## F-43
+home: C-speed
+shape: one subject
+disp: stays
+title: the overloading memo reuses a verdict only between contexts of one key, and the gate runs with it off (c5, c4); the body serves it
+c1 | defect | C-speed | gone | gone | =
+c2 | property | C-speed | gone | gone | =
+c3 | defect | C-speed | gone | gone | =
+c4 | property | C-speed | requirement:5 | stays | The JVM property `-Dfortress.analyzer.overload.cache=false` turns the memo off, and the gate's count and distance stages set it.
+c5 | property | C-speed | claim | stays | The overloading checker's memo reuses a "valid" verdict only between contexts with the same key.
+c6 | property | C-speed | mechanism:5 | stays | The key holds the pair's two signatures as instantiated, their `self` positions, every signature of the context, whether they are dotted methods and the static parameters in scope, which fix each context's oracle (R-562, fixed).
+c7 | property | C-speed | condition:5 | stays | The exclusion test also reads a self-typed trait's own signatures, which the key does not hold; no run has shown a wrong hit from it.
+c8 | property | C-speed | condition:5 | stays | The memo is on by default (`OverloadingChecker.scala:79`).
+c9 | history | C-speed | evidence:5 | stays | At the fix the count stage gave the same errors with the memo on and off, in one run; no run has compared them since.
+c10 | tests | C-speed | evidence:5 | stays | Gated by `XXXFunctionalMethodMeetJoinOfClosedTraits`, which the harness compiles with the memo on.
+c11 | pointer |  | evidence:5 | stays | Detail in `rung-overloading-checker/REPORT.md` section 7 and the post-mortem's `pilot-2/f43-settled.md` section 2.
+note: c1 to c3 are gone at the base: the memo no longer hides errors (R-562 is FIXED). c4 was cut on 2026-11-24 as a copied gate value; at the base it is half of the opening and tells how the gate's stages read the checker, so it stays.
+overlap: c5, c6: none found beyond F-65's memos (searched "memo", "overload.cache"). c4: F-111 states how the stages run (searched "overload.cache": F-43 alone).
+## F-44
+home: C-excl
+shape: one subject
+disp: rewritten
+title: the checker enforces and relies on the exclusion rule, and the one library meets it (c1, c6); every body claim serves it
+verdict: kept whole. Each claim that the claims file labels with another subject serves the opening: walk's lack of the rule (c4, R-416) limits it to the compiled path; the JVM type mapping (c3) is why the rule cannot be relaxed; the library's three changes (c6) are now the opening's second half, and the walk defect that one of them causes (c7, R-458) and the distance's zero (c8) are what they mean and their evidence. The defect descriptions go to R-416 and R-458; the bare verdicts stay.
+c1 | property | C-excl | claim | stays | =
+c2 | property | C-excl | evidence:1 | stays | =
+c3 | property | C-excl | requirement:1 | stays | =
+c4 | defect | C-excl | condition:1 | stays; row R-416 | =
+c5 | pointer | C-excl | requirement:1 | stays | =
+c6 | history | C-excl | claim | stays | The one library meets the rule by the flat number types and three changes: `TotalComparison`, `AnyMaybe` and `andCondCombine`.
+c7 | defect | C-excl | requirement:6 | stays; row R-458 | =
+c8 | pointer | C-excl | evidence:6 | stays | =
+note: c6 lost its commit at the base and is now the opening's second claim, so it is no longer history. W-twoinst ("walk: two instantiations of one trait") needs no entry of its own: it is R-416's defect, which F-44, F-91, F-129 and F-252 name as a condition.
+## F-53
+home: H-values
+shape: one subject
+disp: rewritten
+title: the distance and the count at the last landed gate (c1); the body serves it
+c1 | detail | H-values | claim | stays | At the last landed gate, climb batch 37b's, the distance to the switch-over is 0 errors and the checker count is 0.
+c2 | property | H-values | condition:1 | stays | =
+c3 | property | H-values | condition:1 | stays | =
+c4 | pointer | H-values | condition:1 | stays | =
+c5 | property | H-values | condition:1 | stays | =
+c6 | pointer | H-values | requirement:1 | stays | =
+c7 | detail | H-values | requirement:1 | stays | =
+note: c1 is the count's current value, which this entry holds for the record (the coordinator skill's record part: one entry holds a count that each landing changes); c7 tells a rung where its starting values are.
+check: open: "nothing crashes (F-233)" is beyond its support; the support is the count table's '#crash none' line, not F-233.
+
+## F-63
+home: L-apialign
+shape: one subject
+disp: rewritten
+title: the four api declarations (c1 to c4); the body serves it
+c1 | property | L-apialign | claim | stays | =
+c2 | property | L-apialign | claim | stays | =
+c3 | property | L-apialign | claim | stays | =
+c4 | property | L-apialign | claim | stays | =
+c5 | history | L-apialign | evidence:1,2 | stays | =
+c6 | choice | L-apialign | claim | stays | =
+c7 | history | L-apialign | evidence:3 | stays | =
+c8 | property | L-apialign | requirement:4 | stays | =
+note: c8 tells what closing `QQ` by `...` means (F-64's refusal does not arise), so it goes with c4; c5 and c7 are the measured and the inferred evidence of c1 to c3.
+## F-79
+home: L-numtypes
+shape: several subjects
+disp: split
+title: the numeral types of the interpreter's library and their coercions (c1 to c3); c4 is the checker's
+c1 | property | L-numtypes | claim | stays | =
+c2 | property | L-numtypes | condition:1 | stays | =
+c3 | property | L-numtypes | claim | stays | =
+c4 | property | C-num | claim | move F-342 | =
+c5 | pointer | W-num | requirement:3 | stays | =
+c6 | tests | L-numtypes | evidence:1,3 | stays | =
+## F-85
+home: L-reduce
+shape: one subject
+disp: rewritten
+title: the rung's repairs are in forms the library uses, and the fused branch's cast (c1, c2); the body serves it
+c1 | choice | L-reduce | claim | stays | =
+c2 | property | L-reduce | claim | stays | =
+c3 | pointer | L-reduce | evidence:2 | stays | =
+c4 | property | L-reduce | claim | stays | =
+c5 | history | L-reduce | history | cut | =
+c6 | tests | L-reduce | evidence:2,4 | stays | =
+## F-80
+home: C-over
+shape: one subject
+disp: rewritten
+title: the Meet Rule for Functional Methods in each type that provides both (c1); the body serves it
+c1 | property | C-over | claim | stays | =
+c2 | pointer | C-over | condition:1 | stays | =
+c3 | property | C-over | claim | stays | =
+c4 | defect | C-over | condition:1 | stays; row R-570 | =
+c5 | pointer | C-over | condition:1 | stays | =
+c6 | property | C-over | condition:1 | stays | The overloading memo keys a verdict on whether the pair is of dotted methods (F-43), so a pair accepted at the top level is not reused unchecked in a trait that provides it.
+c7 | tests | C-over | evidence:1,3 | stays | =
+note: at the base c6 says only what the memo means for the Meet Rule, pointing to F-43 for the memo, so it no longer moves to F-65.
+## F-82
+home: L-meets
+shape: several subjects
+disp: split
+title: the range types' meets (c1); c2 and c3 are its conditions, and c4, the mapped range's reverse, is a claim on ranges
+c1 | property | L-meets | claim | stays | =
+c2 | property | L-meets | condition:1 | stays | Among the meets are `CAP` at each rank and `FullRange`'s abstract `IN`, so a numeral `IN` a `#` or `:` range type-checks.
+c3 | pointer | L-meets | condition:1 | stays | =
+c4 | defect | L-ranges | claim | move F-133 | The full sequential ranges' `map` answers a `SimpleMappedSeqIndexed`, whose `reverse` is a `SimpleMappedIndexed` over the range's reverse, so `seq(0:6:2).map(fn x => x + 1).reverse.asString` prints `mapped(7,5,3,1)`.
+c5 | tests | L-ranges | evidence:1,4 | stays; copy F-133 | =
+note: at the base c4 states a property, not R-603's defect (R-603 is fixed), and c2's fixed row is gone. With c2 a condition of the title's claim, the entry's home is the title's subject, "the library: declarations on the meet", and the ranges' claim moves to F-133; on 2026-11-24 it was the reverse.
+## F-83
+home: L-strings
+shape: one subject
+disp: rewritten
+title: the string components hold no site of the distance and their repairs are in the library's forms (c1, c2); the body serves it
+c1 | property | L-strings | claim | stays | =
+c2 | choice | L-strings | claim | stays | =
+c3 | property | L-strings | condition:1 | stays | =
+c4 | pointer | L-strings | condition:1 | stays | `String`'s api matches its component (F-286).
+c5 | property | L-strings | claim | stays | =
+c6 | defect | L-strings | claim | stays | `FlatString.rangeContains` finds the character at any index of the range, and `CatString`'s `rangeContains` and `SubString`'s `IN` answer through it.
+c7 | defect | L-strings | claim | stays; row R-609 | =
+c8 | tests | L-strings | evidence:6,7 | stays | `StringPieces.fss` asserts that `rangeContains` and `IN` answer `true` where only a later occurrence is in the range; `XXXSubscriptImplicitStridedRange.fss` holds the specification's answer to c7.
+note: c6 is a property at the base (R-607 is fixed).
+## F-90
+home: L-bound
+shape: several subjects
+disp: split
+title: several array and matrix declarations and `SUFFIX_SUM` are written so that the checker accepts them (c1 to c6); c7 and c8 are other declarations of the same change
+verdict: split. What unites c1 to c8 is the batch that wrote them, not one subject. The array and matrix declarations (c1 to c5) stay on "the library: the array element bound and algebra", beside F-151; `SUFFIX_SUM`'s loop, which rests on a strided range being no generator (c6, R-661), moves to F-133 (ranges); `String`'s `left` and `right` (c7) to F-83 (strings); `QQ`'s `ceiling` and `truncate` at infinities (c8) to F-131 (the flat number types), its plan half cut. Each part takes its own test.
+c1 | pointer | L-bound | claim | stays | =
+c2 | property | L-bound | claim | stays | =
+c3 | property | L-bound | claim | stays | =
+c4 | property | L-bound | claim | stays | =
+c5 | property | L-bound | claim | stays | =
+c6 | defect | L-ranges | claim | move F-133; row R-661 | =
+c7 | history | L-strings | claim | move F-83 | `String`'s `left` and `right` answer `Just(c)` (P-53).
+c8 | plan | L-flat | claim | move F-131 | `QQ`'s `ceiling` and `truncate` raise `DivisionByZero` at +∞, −∞ and 0/0, P-54's present rule; its later change is P-54's to state, and is cut here.
+c9 | pointer | L-bound | evidence:2,3,4,5,6 | stays; copy F-133 | =
+c10 | tests | L-bound | evidence:2,3,4,5,6,7,8 | stays; copy F-133 F-83 F-131 | Under walk `TransposedMatrixAndFreeze.fss` checks c2 to c5 and `IntegerOrderNumerals.fss` c6; no test covers the bound; `StringPieces.fss` and `NumberOrderListDeclarations.fss` check c7 and c8.
+## F-225
+home: C-self
+shape: several subjects
+disp: split
+title: the checker's typing of `self` in a self-typed trait (c1 to c3); the body serves it, with the compiled bodies that run (c11, c12) F-377's
+c1 | property | C-self | claim | stays | =
+c2 | property | C-self | condition:1 | stays | =
+c3 | property | C-self | claim | stays | =
+c4 | pointer | C-self | requirement:1 | stays | =
+c5 | defect | C-self | condition:2 | stays; row R-1094 | =
+c6 | pointer | C-self | condition:2 | stays | =
+c7 | choice | C-self | claim | stays | =
+c8 | choice | C-self | claim | stays | =
+c9 | property | C-self | requirement:1 | stays | =
+c10 | property | C-self | condition:1 | stays | =
+c11 | property | G-selfcast | claim | move F-377 | A compiled default body that returns `self` at the self-type parameter runs, also at an object type, with F-377's cast at a conditional's arm and a closure's result.
+c12 | property | G-selfcast | claim | move F-377 | A default body that calls a method on a value of the self-type parameter runs, also where the object lists the trait first; F-385 gives how.
+c13 | defect | C-self | gone | gone | =
+c14 | property | C-self | claim | stays | =
+c15 | tests | C-self | evidence:1,3,11,12 | stays; copy F-377 | =
+c16 | pointer | C-self | evidence:1 | stays | =
+note: c9 (what the rule means for the library) and c10 (walk has no such rule, which limits the claim to the compiled path) serve c1 and stay; on 2026-11-24 they moved to F-377 and F-148. c13 (R-355) is gone at the base.
+## F-240
+home: H-stages
+shape: one subject
+disp: rewritten
+title: the two stages' times at the last landed gate (c1); the body serves it, with its history of past gates to cut
+c1 | detail | H-stages | claim | stays | The checker's count stage takes about 110 s and its distance stage 199 s at the last landed gate, climb batch 37b's.
+c2 | history | H-stages | history | cut | =
+c3 | history | H-stages | history | cut | =
+c4 | detail | H-stages | history | cut | =
+c5 | history | H-stages | history | cut | =
+c6 | property | H-stages | evidence:1 | stays | The count table records no seconds, so the times are the file times of the gate's log; the distance stage ran under `testFast`'s load, against 196 s at a lighter load at climb batch 37's.
+c7 | property | H-stages | requirement:1 | stays | =
+c8 | pointer | H-stages | evidence:1 | stays | =
+note: c1, the opening's claim, was put "out" as detail on 2026-11-24; it is the entry's present value. c8 keeps only the sources of c1, c6 and c7: the gate's log, `climb-batch-37b/gate/distance.txt` and the review that states the load rule.
+## F-268
+home: R-loader
+shape: one subject
+disp: rewritten
+title: the code generator emits `Any` as a static argument, but crashes on a nested tuple or arrow (c1, c3); the body serves it
+c1 | property | R-loader | claim | stays | The code generator emits `Any` as a static argument in an `extends` clause, also as an element of a tuple or an arrow static argument.
+c2 | detail | R-loader | mechanism:1 | stays | It emits `GETSTATIC fortress/AnyType$Any$RTTIc.ONLY` (`CodeGen.generateAnyTypeReference`, read in the code).
+c3 | defect | R-loader | claim | stays; row R-1158 | On a tuple or arrow element that is itself a tuple or an arrow it stops with a null `id_or_op` (R-1158).
+c4 | tests | R-loader | evidence:1,3 | stays | Tests: `ExtendsGenericAtAnyCompiled.test`, `ExtendsGenericAtTupleOfAny.test`, `XXXExtendsGenericAtNestedTuple.test`.
+c5 | pointer |  | evidence:1 | stays | Detail in the `rung-codegen-walls` and `rung-codegen-runtime-small-defects` reports.
+c6 | property | R-loader | evidence:1 | stays | `Holder[\(Any, ZZ32)\]` and `Holder[\Any -> ZZ32\]` compile and run.
+note: R-889 (the crash at `(Any, ZZ32)`) is fixed at the base; c3 is R-1158's narrower case.
+check: settled at the base: the code is cited by `generateAnyTypeReference`, not by stale lines.
+
+## F-276
+home: L-strings
+shape: one subject
+disp: rewritten
+title: the four concatenation families as three top-level operators each (c1); its second half, the 54 errors that the known fixes removed on climb batch 21's base, is history
+c1 | property | L-strings | claim | stays | =
+c2 | property | L-strings | mechanism:1 | stays | =
+c3 | history | H-values | history | cut | =
+c4 | detail | L-strings | history | cut | =
+c5 | defect | L-strings | requirement:1 | stays; row R-342 | =
+c6 | tests | L-strings | evidence:1,2 | stays | =
+c7 | pointer | L-strings | evidence:1 | stays | =
+## F-282
+home: C-export
+shape: several subjects
+disp: split
+title: how the export check matches members (c1 to c4), and the `FortressLibrary` component matches its api (c5 to c8); the second is F-286's subject
+c1 | property | C-export | claim | stays | =
+c2 | defect | C-export | condition:1 | stays | It matches a field by its name, its modifiers other than `var` and its type, and an object's value parameters by their names in order, their modifiers and their types; a function's parameter names do not count.
+c3 | property | C-export | condition:1 | stays | It matches a top-level variable by its type, its mutability (`var` or `:=`) and its other modifiers.
+c4 | property | C-export | claim | stays | It asks the component to declare each api member written `abstract`, at its header, with or without a body, and an abstract getter also by a field (F-297); it compares the component's abstract members against the api's.
+c5 | property | L-apialign | claim | move F-286 | =
+c6 | property | L-apialign | condition:5 | move F-286 | =
+c7 | property | L-apialign | condition:5 | move F-286 | =
+c8 | property | L-apialign | evidence:5 | move F-286 | So the export check finds no difference among the members it reads, and the distance holds no export error, with every api member counted.
+c9 | pointer | C-export | condition:1 | stays | =
+c10 | tests | C-export | evidence:1,2,3,4,12,13,5 | stays; copy F-286 | Gated by twenty `compiler_tests` of the export check, the distance stage's per-site list, and `ExportAlignedMembersWalk.fss` for walk's values of the moved members.
+c11 | pointer | C-export | evidence:1,5 | stays; copy F-286 | =
+c12 | property | C-export | condition:1 | stays | An api field that is not `hidden` is also met by a component getter of its name and type, and a `settable` or `var` one by that getter and a setter; a `hidden` field by a field only.
+c13 | property | C-export | condition:1 | stays; row R-26 | Two `bool` static arguments match by value or by name, two `opr` ones by their operator; two `dim` or `unit` ones never match (R-26).
+note: c2 is a property at the base (R-839 is fixed). c8, cut on 2026-11-24 as a copied gate value, is at the base the evidence of the opening's second half and moves with it.
+## F-285
+home: L-reduce
+shape: one subject
+disp: rewritten
+title: the library writes the static argument of every such clause form and list comprehension, and the fused arm's cast (c1, c2); the body serves it
+c1 | property | L-reduce | claim | stays | =
+c2 | property | L-reduce | claim | stays | =
+c3 | pointer | L-reduce | requirement:1 | stays | =
+c4 | detail | L-reduce | evidence:1 | cut | =
+c5 | property | L-reduce | condition:1 | stays | =
+c6 | property | L-reduce | mechanism:2 | stays | =
+c7 | property | L-reduce | evidence:1,2 | stays | =
+c8 | pointer | L-reduce | condition:1 | stays | =
+c9 | property | L-reduce | requirement:1 | stays | =
+c10 | defect | L-reduce | condition:9 | stays; row R-1159 | Under walk `PureList`'s strided subscript writes the argument too and answers a `List[\E\]`; compiled under the one library a pure list's range subscript is refused, since `PureList`'s api declares none (R-1159).
+c11 | tests | L-reduce | evidence:1,9,10 | stays | =
+c12 | pointer | L-reduce | evidence:1 | stays | =
+note: c9 and c10 say what the written argument means under walk, so they serve c1 and no longer move to F-228; R-824 is fixed at the base, and c10's compiled half is R-1159. c4's site list is cut: the distance stage (c7) gates the claim. c7, cut on 2026-11-24 as a copied gate value, is the claim's gate.
+check: settled at the base: "the twelve components ... beside `List`'s two imports" are the fourteen.
+
+## F-286
+home: L-apialign
+shape: one subject
+disp: rewritten
+title: the api's `String` writes `abstract` on its bodiless members, and every string object defines them (c1, c2); the body serves it
+c1 | property | L-apialign | claim | stays | =
+c2 | property | L-apialign | claim | stays | =
+c3 | property | L-apialign | condition:1 | stays | =
+c4 | property | L-apialign | evidence:1 | stays | =
+c5 | defect | L-apialign | gone | gone | =
+c6 | tests | L-apialign | evidence:1,2 | stays | =
+c7 | pointer | L-apialign | evidence:1 | stays | =
+note: c5 (R-607) is gone at the base. c4 is the claim's evidence by the export check (F-282), not a copied gate value.
+check: open: `List.fsi:55` is a comment line; `AnyList`'s exclusion is at `:57`.
+
+## F-287
+home: C-export
+shape: several subjects
+disp: split
+title: the export check reads every top-level operator under its declared name (c1), and the 157 operator declarations match their components (c2), F-286's subject
+c1 | property | C-export | claim | stays | =
+c2 | property | L-apialign | claim | move F-286 | =
+c3 | detail | C-export | mechanism:1 | stays | =
+c4 | history | L-apialign | condition:2 | move F-286 | The 9 that differed are stated once on both sides, by the library's rule: the component's `#` and `:` at the api's `CompactFullRange` types, the api's `BIG ||` and `BIG |||` generic, and `List`'s api at its component's comprehension type.
+c5 | defect | C-export | condition:1 | stays; row R-834 | =
+c6 | defect | C-export | condition:1 | stays; row R-835 R-836 | =
+c7 | tests | C-export | evidence:1,2 | stays; copy F-286 | =
+c8 | pointer | C-export | evidence:1,2 | stays; copy F-286 | =
+## F-288
+home: H-stages
+shape: several subjects
+disp: split
+title: the fourteen components are closed under import (c1), and the checker finds no error in them (c2, F-53's value)
+c1 | property | H-stages | claim | stays | =
+c2 | property | H-values | evidence:1 | cut | =
+c3 | detail | H-stages | evidence:1 | stays | =
+c4 | property | L-apialign | claim | move F-286 | =
+c5 | defect | L-apialign | condition:4 | move F-286 | The export check matches an object's value parameters as F-282 gives.
+c6 | property | H-stages | requirement:1 | stays | =
+c7 | tests | H-stages | evidence:1,4 | stays; copy F-286 | =
+c8 | pointer | H-stages | evidence:1,4 | stays; copy F-286 | =
+note: c3 is the evidence of c1, not detail. c6 says why the two imports matter after the switch-over, so it stays with c1. c4, `CovariantCollection`'s api against its component, is F-286's subject: with it there and c6 staying, F-288 gives nothing to "the library: AnyList and List". c2 repeats F-53's value: the opening keeps a pointer to F-53.
+## F-294
+home: S-export
+shape: one subject
+disp: stays
+title: the specification's export rule (c1); the body gives its copies and the compiled check's two departures
+c1 | property | S-export | claim | stays | =
+c2 | history | S-export | condition:1 | stays | =
+c3 | property | S-export | condition:1 | stays | =
+c4 | defect | S-export | condition:1 | stays; row R-844 | =
+c5 | defect | S-export | gone | gone | =
+c6 | defect | S-export | gone | gone | =
+c7 | defect | S-export | condition:1 | stays; row R-834 | =
+c8 | detail | S-export | evidence:1 | stays | =
+note: c2 tells which copy of the specification holds the rule (the Working Draft asked no declaration of an abstract method), so it is a condition, not history. c4 and c7 are the departures that the Appendix I entry names, as bare verdicts. c5 and c6 are gone (R-839 and R-842 fixed).
+## F-297
+home: C-export
+shape: several subjects
+disp: split
+title: the export check asks each abstract api member at its header (c1), and the component declares them all (c2), F-286's subject
+c1 | property | C-export | claim | stays | =
+c2 | property | L-apialign | claim | move F-286 | =
+c3 | detail | C-export | mechanism:1 | stays | =
+c4 | property | C-export | condition:1 | stays | =
+c5 | defect | C-export | condition:4 | stays | F-282 gives how a component's getter meets an api's field.
+c6 | detail | L-apialign | history | cut | =
+c7 | defect | C-export | condition:1 | stays; row R-841 | =
+c8 | tests | C-export | evidence:1,2,4 | stays; copy F-286 | =
+c9 | pointer | C-export | evidence:1 | stays | =
+note: c5 is a pointer at the base (R-842 fixed).
+## F-299
+home: W-natives
+shape: several subjects
+disp: split
+title: walk loads a binding that names a helper (c1), and 373 of the 401 live bindings name one (c2), F-32's count
+c1 | property | W-natives | claim | stays | =
+c2 | property | L-natcount | claim | move F-32 | =
+c3 | pointer | W-natives | requirement:1 | stays | =
+c4 | property | W-natives | mechanism:1 | stays | =
+c5 | property | W-natives | condition:1 | stays | =
+c6 | property | W-natives | condition:1 | stays | =
+c7 | property | W-natives | condition:1 | stays | =
+c8 | pointer | W-natives | condition:1 | stays | =
+c9 | detail | L-natcount | evidence:2 | cut | =
+c10 | pointer | L-natcount | condition:2 | move F-32 | =
+c11 | tests | W-natives | evidence:1 | stays | =
+c12 | pointer | W-natives | evidence:1,2 | stays; copy F-32 | =
+note: c9, the 373 by type with an entry for each family, is cut: each family's entry gives its own count, and the count's report holds the table.
+## F-303
+home: L-natnum
+shape: one subject
+disp: rewritten
+title: walk carries `RR64` in a `double`, so `RR64`'s bindings load and name `simpleDoubleArith`'s helpers (c1, c3, c4); the body serves it
+c1 | property | L-natnum | mechanism:3 | stays | =
+c2 | property | L-natnum | condition:1 | stays | =
+c3 | property | L-natnum | claim | stays | =
+c4 | property | L-natnum | claim | stays | =
+c5 | detail | L-natnum | evidence:3 | cut | =
+c6 | pointer | L-natnum | condition:3 | stays | =
+c7 | tests | L-natnum | evidence:1,3,4 | stays | =
+c8 | pointer | L-natnum | evidence:3 | stays | =
+note: c1 is why these bindings load, the carrier that the claim rests on, so it stays with c3 and no longer moves to F-299.
+## F-306
+home: L-natnum
+shape: several subjects
+disp: split
+title: `ZZ64`'s and `ZZ`'s bindings name helpers and keep the glue's values (c1, c2), and their `DIV` by zero throws (c3), F-312's subject
+c1 | property | L-natnum | claim | stays | =
+c2 | property | L-natnum | claim | stays | =
+c3 | property | L-div | claim | move F-312 | =
+c4 | detail | L-natnum | condition:1 | stays | =
+c5 | defect | L-natnum | condition:1 | stays; row R-348 | =
+c6 | detail | L-div | mechanism:3 | move F-312 | =
+c7 | property | L-natnum | mechanism:1 | stays | =
+c8 | tests | L-natnum | evidence:1,2,3 | stays; copy F-312 | =
+c9 | pointer | L-natnum | evidence:1,3 | stays; copy F-312 | =
+note: c7, how a `ZZ` helper gets its value, is the mechanism of c1 for `ZZ` and stays; c6 goes with c3, which it explains.
+## F-307
+home: L-natnum
+shape: one subject
+disp: rewritten
+title: the small rest's eight bindings name helpers with walk's values unchanged (c1); the body serves it
+c1 | property | L-natnum | claim | stays | =
+c2 | detail | L-natnum | mechanism:1 | stays | =
+c3 | property | L-natnum | mechanism:1 | stays | =
+c4 | property | L-natnum | condition:1 | stays | =
+c5 | defect | L-natnum | condition:1 | stays; row R-857 | =
+c6 | property | L-natnum | claim | cut | =
+c7 | tests | L-natnum | evidence:1 | stays | =
+c8 | pointer | L-natnum | evidence:1 | stays | =
+note: c3 says why four of the strings name special names; it serves c1 and no longer moves to F-321. c6 repeats F-299's string family and is cut, so this entry gives nothing to "the library: native bindings of strings".
+check: settled at the base: `NamingCzar.java:372-383`.
+
+## F-308
+home: G-native
+shape: several subjects
+disp: split
+title: the transfers compile bindings over `NN32`, `NN64` and `Char` (c1), and those types' bindings name helpers (c2), F-323's subject
+c1 | property | G-native | claim | stays | =
+c2 | detail | L-natnum | claim | move F-323 | =
+c3 | defect | G-native | condition:1 | stays; row R-885 R-886 | =
+c4 | property | G-native | requirement:1 | stays | =
+c5 | property | L-natnum | evidence:2 | move F-323 | =
+c6 | property | L-div | claim | move F-312 | =
+c7 | property | L-natnum | condition:2 | move F-323 | All 100 bindings over these types name helpers, `NN64`'s getter `asRR64` among them; `Char`'s `asExprString` names `charToExprString` (F-329).
+c8 | pointer | G-native | mechanism:1 | stays | =
+c9 | tests | G-native | evidence:1,2,6 | stays; copy F-323 F-312 | =
+c10 | pointer | G-native | evidence:1,2 | stays; copy F-323 | =
+note: c2, the opening's second claim, was put "out" as detail on 2026-11-24; it is a claim and goes with c5 and c7 to F-323. c4, what the identity transfers let through, serves c1 and no longer moves to F-321.
+## F-310
+home: L-natnum
+shape: one subject
+disp: rewritten
+title: each of `RR32`'s 51 bindings names a helper, with walk's values (c1); the body serves it
+c1 | property | L-natnum | claim | stays | =
+c2 | property | L-natnum | mechanism:1 | stays | =
+c3 | property | L-natnum | evidence:2 | stays | =
+c4 | detail | L-natnum | mechanism:1 | cut | =
+c5 | pointer | L-natnum | condition:1 | stays | The 51st, the getter `asRR64`, names `floatToDouble` at `RR64` (F-311).
+c6 | property | L-natnum | condition:1 | stays | =
+c7 | pointer | L-natnum | condition:1 | stays | =
+c8 | tests | L-natnum | evidence:1 | stays | =
+c9 | pointer | L-natnum | evidence:1 | stays | =
+note: c2 (why each fits as a bare string) and c6 (the prelude uses none of these helpers) serve c1, so they no longer move to F-299 and F-293; c3 is c2's gate, not a copied gate value.
+## F-311
+home: L-natnum
+shape: one subject
+disp: rewritten
+title: the five types' getters `asRR64` answer `RR64` and name helpers (c1, c2); the body serves it
+c1 | property | L-natnum | claim | stays | The five types' getters `asRR64` answer `RR64`, as each type's api declares (F-324).
+c2 | property | L-natnum | claim | stays | =
+c3 | pointer | L-natnum | evidence:1 | stays | The specification writes the conversion `x.asRR64` (`numbers.tex:61`).
+c4 | history | L-natnum | history | cut | =
+c5 | detail | L-natnum | mechanism:2 | cut | =
+c6 | tests | L-natnum | evidence:1,2 | stays | =
+c7 | pointer | L-natnum | evidence:1 | stays | =
+## F-312
+home: L-div
+shape: several subjects
+disp: split
+title: `REM` and `MOD` name helpers and keep the glue's values (c1), F-323's subject, and throw at a zero divisor (c2)
+c1 | property | L-natnum | claim | move F-323 | =
+c2 | property | L-div | claim | stays | =
+c3 | detail | L-natnum | mechanism:1 | move F-323 | =
+c4 | property | L-div | claim | stays | =
+c5 | property | L-div | mechanism:2 | stays | =
+c6 | detail | L-natnum | evidence:1 | move F-323 | =
+c7 | tests | L-div | evidence:1,2 | stays; copy F-323 | =
+c8 | pointer | L-div | evidence:1,2 | stays; copy F-323 | =
+note: c5, how the throw is raised on each path, serves c2 and no longer moves to F-336; c3 and c6 go with c1.
+## F-313
+home: L-conv
+shape: one subject
+disp: stays
+title: the compiled path prints `NN32` and `NN64` unsigned and negates `NN64` by wrapping, so those bindings name helpers (c1, c2); the body serves it
+c1 | property | L-conv | claim | stays | =
+c2 | property | L-conv | mechanism:1 | stays | So `NN64`'s `asString`, `asExprString`, getter `asRR64` and prefix `DOTMINUS` and `NN32`'s `CHOOSE` name helpers.
+c3 | detail | L-conv | mechanism:1 | stays | =
+c4 | detail | L-conv | mechanism:1 | stays | =
+c5 | defect | L-conv | condition:4 | stays; row R-886 | =
+c6 | property | L-conv | condition:1 | stays | =
+c7 | tests | L-conv | evidence:1 | stays | =
+c8 | pointer | L-conv | evidence:1 | stays | =
+note: c2 names the bindings by which c1 holds, its mechanism, so it no longer moves to F-323; c3 and c4 are the route a worker needs.
+## F-314
+home: L-natnum
+shape: one subject
+disp: stays
+title: the 18 new helpers of the divisors, `nanoTime` and `cmp` keep the glue's values but `ZZ`'s `CHOOSE` out of range (c1); the body serves it
+c1 | property | L-natnum | claim | stays | Under walk, `GCD` and `LCM` on the five integer types, `partitionL` on the fixed widths, `CHOOSE` on `NN64` and `ZZ`, `ZZ`'s `cmp` and `nanoTime` name 18 new helpers, which share no state and keep the glue's values, but for `ZZ`'s `CHOOSE` out of range.
+c2 | pointer | L-natnum | requirement:1 | stays | =
+c3 | detail | L-natnum | mechanism:1 | stays | =
+c4 | defect | L-natnum | condition:1 | stays; row R-75 | =
+c5 | defect | L-natnum | condition:1 | stays | Out of range, `ZZ`'s `CHOOSE` answers as F-316 states for the five integer types.
+c6 | tests | L-natnum | evidence:1 | stays | =
+c7 | pointer | L-natnum | evidence:1 | stays | =
+note: c5 is a pointer at the base (R-887 fixed).
+## F-315
+home: G-try
+shape: several subjects
+disp: split
+title: the code generator compiles a trait extending a generic trait at `Any`, a `try` with `forbid`, and the `test` modifier (c1, c2, c5); the first is F-268's
+c1 | property | R-loader | claim | cut | =
+c2 | property | G-try | claim | stays | =
+c3 | defect | G-try | condition:2 | stays; row R-890 | =
+c4 | detail | G-try | mechanism:5 | stays | =
+c5 | property | G-try | claim | stays | =
+c6 | defect | R-loader | condition:1 | move F-268 | `Bottom`, `Self` or an abbreviated type as that static argument is refused; F-268 gives `Any` inside a tuple or an arrow.
+c7 | pointer | G-try | condition:5 | stays | =
+c8 | pointer | G-try | requirement:5 | stays | =
+c9 | pointer | G-try | requirement:2 | stays | =
+c10 | tests | G-try | evidence:1,2,3,5 | stays; copy F-268 | =
+c11 | pointer | G-try | evidence:2 | stays | =
+note: c1 repeats F-268's c1, which states the same emission; its limit c6 goes to F-268, beside F-268's own tuple and arrow cases, not to F-18.
+## F-321
+home: C-native
+shape: several subjects
+disp: split
+title: against the interpreter's prelude the checker reads the whole helper class, so a `systemOps` binding fails it (c1); the body serves it, with `CompilerSystem`'s imports (c5) F-293's
+c1 | property | C-native | claim | stays | =
+c2 | defect | C-native | mechanism:1 | stays | =
+c3 | property | C-native | requirement:1 | stays | =
+c4 | property | C-native | requirement:1 | stays | =
+c5 | property | P-compsys | claim | move F-293 | =
+c6 | detail | C-native | evidence:4 | stays | =
+c7 | detail | C-native | evidence:1 | stays | =
+c8 | history | C-native | evidence:1 | stays | =
+c9 | pointer | C-native | evidence:1 | stays | =
+check: R-895, the row of a `systemOps` binding that stops its component, is FIXED by `8ff5cb7ff`, which moved `System`'s strings to `stringOps`; the checker's reading of the whole class (c1, c2) has no open row, so a writer checks whether it is the team's design before c2 is called a defect.
+note: c3 and c4 say what c1 means for the library's bindings, so they stay and give nothing to "the library: native bindings of strings". c8 is the command and output that show c1, which no test checks, so it is evidence.
+## F-323
+home: L-natnum
+shape: one subject
+disp: stays
+title: the floats' natives over `Number` and `AnyIntegral` are at `RR64` or convert in Fortress, and six others name one-line helpers (c1, c2); the body serves it
+c1 | property | L-natnum | claim | stays | =
+c2 | property | L-natnum | claim | stays | Six others name one-line helpers.
+c3 | property | L-natnum | condition:1 | stays | `random`, `atan2`, `printThreadInfo` and `^` take an `RR64`, which coercion reaches from `ZZ32`, `RR32` or a numeral; another number type writes the conversion with its getter, `x.asRR64` (P-165).
+c4 | defect | L-natnum | gone | gone | =
+c5 | property | L-natnum | mechanism:1 | stays | `RR64`'s power over `AnyIntegral` converts its exponent by each type's getter `asRR64` around a public bare `^` at `ZZ32` on `doublePowInt` (P-162).
+c6 | property | L-natnum | condition:2 | stays | The mixed powers, the floor and ceiling brackets, and `FlatString`'s `=` and `flatConcat` at a `Char` name new helpers that compute as their glue did, except that `flatConcat` past U+FFFF follows F-420.
+c7 | defect | L-natnum | gone | gone | =
+c8 | property | L-natnum | condition:1 | stays | =
+c9 | pointer | L-natnum | condition:1 | stays | =
+c10 | tests | L-natnum | evidence:1,2 | stays | =
+c11 | pointer | L-natnum | evidence:1 | stays | =
+note: c4 and c7 are gone at the base (P-165's getter exists; R-872's low bits are F-420's fix).
+## F-325
+home: B-asif
+shape: one subject
+disp: rewritten
+title: where the code generator compiles a type assumption and which partial calls stay refused (c1 to c7); the body serves it, with walk's side
+c1 | property | B-asif | claim | stays | =
+c2 | property | B-asif | claim | stays | =
+c3 | property | B-asif | claim | stays | =
+c4 | detail | B-asif | mechanism:3 | stays | =
+c5 | property | B-asif | claim | stays | =
+c6 | defect | B-asif | condition:3 | stays; row R-818 | =
+c7 | defect | B-asif | condition:3 | stays; row R-818 | =
+c8 | defect | B-asif | claim | stays; row R-919 R-922 | Under walk an assumption stays on a bound value (R-919), a binding takes a tuple under one apart into its plain elements, and a generic method on an assumed receiver stops (R-922).
+c9 | property | B-asif | claim | stays | =
+c10 | detail | B-asif | mechanism:1,2,3 | stays | =
+c11 | tests | B-asif | evidence:1,2,3,8,9 | stays | =
+c12 | pointer | B-asif | evidence:1 | stays | =
+note: c4 and c10 are the route and the classes a worker searches for, so they stay; the refused forms and messages of c6 and c7 go to R-818, the verdict stays.
+## F-327
+home: L-natnum
+shape: one subject
+disp: stays
+title: the integers' shifts and powers over `AnyIntegral` convert in Fortress around bare bindings (c1); the body serves it
+c1 | property | L-natnum | claim | stays | =
+c2 | property | L-natnum | mechanism:1 | stays | =
+c3 | detail | L-natnum | mechanism:2 | stays | =
+c4 | history | L-natnum | evidence:1 | stays | =
+c5 | detail | L-natnum | requirement:1 | stays | =
+c6 | property | L-natnum | requirement:1 | stays | =
+c7 | pointer | L-natnum | requirement:1 | stays | =
+c8 | tests | L-natnum | evidence:1 | stays | =
+c9 | pointer | L-natnum | evidence:1 | stays | =
+note: on 2026-11-24 the label "the library: native helper bindings" was joined to "the library: native bindings and their counts", which sent c1, c2 and c6 to F-32; they are a family's bindings, F-323's subject, like F-303's to F-314's, so the entry stays beside F-323. c4's second half, every value of the walk guard is the glue's, is the evidence of c1; its first half is history for the writer to drop.
+## F-330
+home: L-io
+shape: one subject
+disp: merged F-332
+why: the writer's twin of F-332's reader, one case of its subject; its two mechanism claims go with it
+title: walk carries `JavaBufferedWriter` in a Java writer, and the writers are plain Fortress objects over it (c1); the body serves it
+c1 | property | L-io | claim | move F-332 | =
+c2 | property | L-io | mechanism:1 | move F-332 | =
+c3 | property | L-io | mechanism:1 | move F-332 | =
+c4 | property | L-io | condition:1 | move F-332 | =
+c5 | property | L-io | claim | move F-332 | =
+c6 | choice | L-io | claim | move F-332 | A worker chose the unbuffered `BufferedWriter`, since a buffer in a `var` field would need `atomic` around I/O.
+c7 | property | L-io | claim | move F-332 | =
+c8 | detail | L-io | evidence:1 | cut | =
+c9 | tests | L-io | evidence:1,4,5 | move F-332 | =
+c10 | pointer |  | evidence:1 | move F-332 | =
+note: c2 and c3 say how walk and the checker carry the writer, the mechanism of c1, so they go with the merge, not to F-299 and F-321.
+## F-332
+home: L-io
+shape: one subject
+disp: stays
+title: walk carries `JavaBufferedReader` in a Java reader, and the streams are plain Fortress objects (c1); the body serves it
+c1 | property | L-io | claim | stays | =
+c2 | property | L-io | mechanism:1 | stays | =
+c3 | property | L-io | condition:1 | stays | =
+c4 | property | L-io | condition:1 | stays | =
+c5 | property | L-io | claim | stays | =
+c6 | choice | L-io | claim | stays | =
+c7 | property | L-io | claim | stays | =
+c8 | pointer | L-io | condition:7 | stays | =
+c9 | tests | L-io | evidence:1,7 | stays | =
+c10 | pointer |  | evidence:1,6 | stays | =
+## F-336
+home: B-raise
+shape: one subject
+disp: stays
+title: a compiled helper's raise builds the exception of the library in use (c1, c2); the body serves it
+c1 | property | B-raise | claim | stays | =
+c2 | property | B-raise | condition:1 | stays | =
+c3 | defect | B-raise | condition:2 | stays | An exception object without value parameters and without that constructor, under either library, is the object itself, the class's field `ONLY`, without the message.
+c4 | property | B-raise | requirement:1 | stays | =
+c5 | property | B-raise | condition:1 | stays | =
+c6 | detail | B-raise | evidence:3 | stays | `Utility.java:40-70`.
+c7 | tests | B-raise | evidence:1,3,4 | stays | Four tests, from `HelperRaiseMessageCompiled` to `OneLibraryRunHelperRaiseSingleton.test`.
+c8 | pointer | B-raise | evidence:1,3 | stays | Detail in three reports, the third for the field `ONLY`.
+note: c3 is a property at the base (R-1103 fixed).
+## F-342
+home: C-num
+shape: several subjects
+disp: split
+title: the checker's numeral defaults, range refusals and the written-only numeral types (c1, c3, c5); the body serves it, with sizes read as values (c6) F-67's
+c1 | property | C-num | claim | stays | =
+c2 | property | C-num | condition:1 | stays | =
+c3 | property | C-num | claim | stays | =
+c4 | property | C-num | condition:3 | stays | =
+c5 | property | C-num | claim | stays | =
+c6 | property | C-sizes | claim | move F-67 | =
+c7 | property | C-num | condition:1 | stays | =
+c8 | pointer | C-num | requirement:1 | stays | =
+c9 | defect | C-num | condition:1 | stays; row R-963 | =
+c10 | detail | C-num | mechanism:6,7 | stays; copy F-67 | =
+c11 | tests | C-num | evidence:1,3,5,6 | stays; copy F-67 | =
+c12 | pointer | C-num | evidence:1 | stays | =
+c13 | property | C-num | requirement:1 | stays | So a getter on a numeral or on a folded quotient of numerals is its default type's getter: `(2.5).asRR64` is `RR64`'s and `(1/256).asRR64` is `QQ`'s.
+## F-353
+home: R-one
+shape: mostly history or plan
+disp: merged F-381
+why: a probe in a scratch tree whose present half F-381 and F-396 own; what stays true goes to F-381
+title: one build can serve either library, shown in a scratch tree (c1); history of a probe, with a present half
+c1 | history | R-one | history | cut | =
+c2 | property | R-one | claim | move F-381 | =
+c3 | history | R-one | history | cut | =
+c4 | history | R-one | history | cut | =
+c5 | history | R-one | history | cut | =
+c6 | detail | R-one | mechanism:8 | move F-381 | =
+c7 | property | B-raise | claim | cut | =
+c8 | property | R-one | claim | move F-381 | =
+c9 | property | R-one | condition:8 | move F-381 | =
+c10 | defect | R-one | condition:8 | move F-381 | The second set's `FValue` types the `asString` bridge that compiled generic code calls at the one library's `String` (F-410).
+c11 | history | R-one | history | cut | =
+c12 | pointer |  | evidence:2,6 | move F-381 | =
+note: c7 repeats F-336's c1 and is cut, not moved. c10 is a property at the base (R-1101 fixed by F-410's work). c6, which classes link to a prelude class by name, is the mechanism a worker needs to build a second set.
+## F-396
+home: R-one
+shape: several subjects
+disp: split
+title: the one library compiles to jars over a second set of run-time classes, and programs run against them (c1 to c3); the body gives its objects and its departures at rows
+c1 | property | R-one | claim | stays | =
+c2 | property | R-one | claim | stays | =
+c3 | property | R-one | mechanism:1 | stays | =
+c4 | property | R-one | condition:2 | stays | =
+c5 | property | R-one | condition:4 | stays | =
+c6 | property | B-raise | mechanism:3 | cut | =
+c7 | defect | R-one | condition:2 | stays; row R-1098 | =
+c8 | defect | R-one | gone | gone | =
+c9 | defect | R-one | gone | gone | =
+c10 | defect | R-one | gone | gone | =
+c11 | defect | R-one | condition:2 | stays; row R-1137 | =
+c12 | defect | R-one | condition:2 | stays; row R-643 R-1138 | =
+c13 | defect | R-one | condition:2 | stays; row R-1140 | =
+c14 | property | C-choice | claim | move F-408 | =
+c15 | tests | R-one | evidence:1,2 | stays | Nine `one_library_tests`, from `OneLibraryComponents.test` to `OneLibraryRunHelperRaiseSingleton.test`.
+c16 | pointer | R-one | evidence:1 | stays | =
+c17 | defect | R-one | condition:2 | stays; row R-1149 | A string subscripted by a range open at its right end, as `s[2:]`, dies with an `AbstractMethodError` (R-1149).
+c18 | defect | R-one | condition:2 | stays; row R-1151 | An array literal of radix-point numerals bound at a declared `RR64` array type is refused by the checker (R-1151).
+note: c5, which of those objects are value objects, is half of c4's sentence and stays with it, no longer moving to F-379. c6 repeats F-336's c1 and is cut. c8 to c10 are gone at the base (R-1101, R-1102 and R-1103 fixed; F-410 and F-336 hold what they became).
+check: settled at the base: R-1103 is fixed and gone from the entry. Open: "`=` of two lists" (R-1137) and the vector operators' tie to R-643 are beyond their support (the pilot's findings).
+
+## F-106
+home: G-native
+shape: one subject
+disp: stays
+title: which methods the native-wrapper generator wraps and skips, and its refusal of the whole import (c1 to c3); the body serves it
+c1 | property | G-native | claim | stays | The native-wrapper generator wraps every public, protected and package method, static or instance, of a class that `import java` names.
+c2 | property | G-native | claim | stays | It skips private methods, constructors, static initializers and every method with a Java `byte`, `short` or array type.
+c3 | defect | G-native | claim | stays; row R-368 | =
+c4 | property | G-native | requirement:1 | stays | So a method of a helper class that a library component names in `import java` needs a signature that maps to Fortress, unless it is private or skipped.
+c5 | detail | G-native | condition:4 | stays | =
+c6 | history | G-native | evidence:1,2,3 | stays | The refusal of the whole import was observed in a rebuild; the skips are read in `FortressMethodAdapter.visitMethod` and `SignatureParser.unsayable`, and `NativeHelperPrivateUnmappedCompiled` gates the skip of a private method.
+## F-109
+home: G-walls
+shape: one subject
+disp: stays
+title: two gated walk tests are refused against the prelude until the switch-over, for spellings the prelude lacks (c1); the body serves it
+c1 | property | G-walls | claim | stays | =
+c2 | property | G-walls | condition:1 | stays | =
+c3 | property | G-walls | condition:1 | stays | `expTest.fss` writes `QQ`'s getter, `(1/256).asRR64`, and the prelude declares `asRR64()` on `ZZ32` and `NN32` only.
+c4 | detail | G-walls | requirement:1 | stays | =
+c5 | property | G-walls | requirement:1 | stays | Both files are in the list of the gate's step 7 under the one library.
+note: c5 says what the refusal means for the gate, so it stays with c1 and no longer moves to F-97.
+check: settled at the base: both files are in step 7's list under the one library, and the opening says "against its prelude".
+
+## F-114
+home: H-specex
+shape: one subject
+disp: rewritten
+title: `testSpecData` runs 130 of the 135 examples under walk, and all pass (c1); the body serves it
+c1 | property | H-specex | claim | stays | `ant testSpecData` runs 130 of the specification's 135 extracted examples under walk, as a gate step, and all 130 pass.
+c2 | property | H-specex | condition:1 | stays | `SpecDataJUTest` runs `basic`, `preliminaries` and `advanced`, not `library/`'s five, and `testFast` excludes it.
+c3 | pointer | H-specex | requirement:1 | stays | =
+c4 | property | H-specex | condition:1 | stays | =
+c5 | pointer | H-specex | evidence:1 | stays | =
+note: c4 limits c1's "all pass" (five pass only because walk leaves a parameter open), so it stays and no longer moves to F-141.
+check: settled at the base: the counts 135 and five. Open: whether the five examples of c4 pass by walk's open parameter or by F-228's join.
+
+## F-383
+home: H-xxx
+shape: one subject
+disp: stays
+title: what walk's harness counts as a refusal at load, and how a refusal or a library failure is asserted (c1, c3, c5); the body serves it
+c1 | property | H-xxx | claim | stays | Walk's harness counts a static error that a phase after the parse raises before the run as a refusal at load, so a walk `.test` whose `load_` keys expect one passes on it; a refusal of the parser's syntax check is reported 'Failed after load'.
+c2 | tests | H-xxx | mechanism:1 | stays; row R-1160 | `InterpreterTest.thrownAtLoad` counts a `StaticError` in the cause chain or a frame of `Driver.evalComponent`; the syntax check's refusal reaches it as a `ProgramError` of the parse (R-1160).
+c3 | property | H-xxx | claim | stays | =
+c4 | property | H-xxx | requirement:1 | stays | So no plain walk test asserts such a refusal; a compiled test does, as `XXXObjectMethodAfterObjectExpr.test`.
+c5 | property | H-xxx | claim | stays | A failure that the library raises with `fail` prints `FAIL:` before it throws, and the harness fails a plain test whose output holds `FAIL`; so a walk test asserts such a failure only as a stop at load, with `load_exception_contains=FailCalled`.
+c6 | tests | H-xxx | evidence:1 | stays | Test `tests/TypecaseUndefinedArmWalk.test`.
+c7 | pointer |  | evidence:1,5 | stays | Detail in the `rung-typecase-unbound-arm` and `rung-library-arrays-strings` reports.
+## F-129
+home: R-sizes
+shape: several subjects
+disp: split
+title: a size is carried as a descriptor, and a program with sizes known at compile time runs compiled, apart from open cases (c1, c2); the body serves it, with a dispatched arm's bound (c10) F-136's
+c1 | property | R-sizes | claim | stays | =
+c2 | property | R-sizes | claim | stays | =
+c3 | pointer | R-sizes | requirement:1 | stays | =
+c4 | property | R-sizes | claim | stays | =
+c5 | defect | R-sizes | condition:4 | stays; row R-962 | Beyond 31 bits it is `FZZ32.makeSize`, a `java.lang.Error` that no `catch` sees (R-962; `MethodInstantiater.java`, by reading).
+c6 | property | R-sizes | condition:2 | stays | =
+c7 | defect | R-sizes | condition:2 | stays; row R-1173 | A size that `reflect` makes from a run-time number runs compiled, read back or dispatched on; a generic declaration called on such a size through the opening of `NatParam` (F-270) dies, since the code generator writes the opened size's name into the template (R-1173).
+c8 | tests | R-sizes | evidence:1,2,4 | stays | =
+c9 | defect | R-sizes | condition:2 | stays; row R-408 | =
+c10 | defect | G-tmpl | claim | move F-136 | A dispatched overload arm whose static parameter has a concrete generic bound, sized or a type instance, dispatches compiled (`NatBoundDisp`, `TypeBoundDisp`).
+c11 | defect | R-sizes | condition:2 | stays; row R-414 | =
+c12 | defect | R-sizes | condition:2 | stays; row R-416 | Walk refuses at load `g(b: Tg[\3\])` beside `g(b: Tg[\4\])`, which the compiled run dispatches (R-416).
+c13 | pointer | R-sizes | evidence:1 | stays | =
+note: c6 points to F-135, which holds the capture, so it stays as a pointer; the old map sent it to F-136. c7 is a property at the base with R-1173's defect (R-307 split on 2026-11-30); c10 is a property (R-413 fixed) and goes to F-136 with its two tests.
+## F-130
+home: L-wrap
+shape: one subject
+disp: stays
+title: the wrapping operators are declared in the interpreter's library and its wrapping bodies use them (c1); every body claim serves it
+verdict: kept whole. The prelude's saturating operators (c3, R-348) and the one wrong use (c4, R-700) limit c1, each as a bare verdict at its row; `LinearCongruential` (c5, c6) is one of the bodies c1 names, and the condition under which its wrapping is right, with what the library builds. No claim answers another subject's question.
+c1 | property | L-wrap | claim | stays | =
+c2 | pointer | L-wrap | requirement:1 | stays | =
+c3 | defect | L-wrap | condition:1 | stays; row R-348 | =
+c4 | defect | L-wrap | condition:1 | stays; row R-700 | =
+c5 | property | L-wrap | condition:1 | stays | =
+c6 | property | L-wrap | requirement:5 | stays | =
+c7 | tests | L-wrap | evidence:1 | stays | =
+c8 | pointer | L-wrap | evidence:1,5 | stays | =
+## F-270
+home: C-compr
+shape: several subjects
+disp: split
+title: the compiled checker opens a value of a trait that comprises a type at a `where`-clause size (c1); the body serves it, with walk's reading (c4) F-29's
+c1 | property | C-compr | claim | stays | =
+c2 | detail | C-compr | mechanism:1 | stays | =
+c3 | property | C-compr | condition:1 | stays | =
+c4 | property | W-compr | claim | move F-29 | =
+c5 | plan | C-compr | requirement:1 | stays | This is way 4a of fork 3 of the array design: the checker reads such a size as fixed for the call; P-85 leaves the design's three questions open, and way 4a is the one way built on this ground.
+c6 | defect | C-compr | condition:1 | stays; row R-1173 | The code generator compiles such a trait, and a compiled call that opens its value dies at load, since it writes the opened size's name into the call's classes (R-1173; `XXXNatOpenRun`, `NatOpenRunLink.test`).
+c7 | defect | C-compr | condition:1 | stays; row R-682 | =
+c8 | pointer | C-compr | condition:1 | stays | =
+c9 | tests | C-compr | evidence:1,4 | stays; copy F-29 | =
+c10 | pointer | C-compr | evidence:1 | stays | =
+note: c5 says which open design question this behaviour builds on (P-85), what it means for a worker, not a plan; c2 is the mechanism.
+## F-305
+home: L-gcd
+shape: one subject
+disp: stays
+title: `CHOOSE` on `ZZ32` and `ZZ64` names its helper, which is exact, raises `IntegerOverflow` where the result does not fit and shares no state (c1, c4, c5); the body serves it
+c1 | property | L-gcd | claim | stays | =
+c2 | pointer | L-gcd | requirement:1 | stays | =
+c3 | property | L-gcd | condition:1 | stays | =
+c4 | property | L-gcd | claim | stays | =
+c5 | history | L-gcd | claim | stays | Each slow-path call has its own scratch array, so calls in parallel share no state.
+c6 | detail | L-gcd | evidence:4 | stays | =
+c7 | tests | L-gcd | evidence:1,4 | stays | =
+c8 | pointer | L-gcd | evidence:1 | stays | =
+note: c5 is the opening's third claim (no state shared between calls), stated as a repair; c6 is the sweep that shows c4, observed.
+## F-316
+home: L-gcd
+shape: one subject
+disp: rewritten
+title: under walk `GCD` and `LCM` are nonnegative, `0 LCM 0` is 0, and `CHOOSE` out of range answers 0 (c1, c2); the body serves it
+c1 | property | L-gcd | claim | stays | =
+c2 | property | L-gcd | claim | stays | On the five integer types `n CHOOSE k` answers 0 for `k < 0`, or `k > n` at a natural `n`; `ChooseZZOutOfRangeWalk.fss` gates `ZZ`'s case.
+c3 | defect | L-gcd | gone | gone | =
+c4 | property | L-gcd | condition:1 | stays | =
+c5 | property | L-gcd | requirement:1 | stays | =
+c6 | property | L-gcd | requirement:5 | stays | =
+c7 | tests | L-gcd | evidence:1,2 | stays | =
+c8 | pointer | L-gcd | evidence:1 | stays | =
+c9 | plan | L-gcd | history | cut | What `ZZ`'s `CHOOSE` should answer at a negative `n` is an open question, review-queue item 333.
+note: c4 (a result its type cannot hold overflows) limits c1, and c6 bounds what c5 means; both stay and no longer move to F-132 and F-133. c9 names a review-queue item, which an entry does not hold; c2's "at a natural `n`" already gives the limit. R-887 is fixed and c3 is gone.
+## F-324
+home: L-flat
+shape: several subjects
+disp: split
+title: the one library's `Number` declares nothing, and each number type declares its own getter `asRR64` (c1, c9); its `=` pairs (c4, c5) are F-280's
+c1 | property | L-flat | claim | stays | =
+c2 | pointer | L-flat | requirement:1 | stays | =
+c3 | defect | L-flat | gone | gone | =
+c4 | property | L-equal | claim | move F-280 | =
+c5 | property | L-equal | condition:4 | move F-280 | Otherwise they compare by the fallback `a SEQV b` or a written `x.asRR64 = y`; a program's own number type by its own `=` or the fallback.
+c6 | property | L-flat | requirement:1 | stays | =
+c7 | tests | L-flat | evidence:1,9,4 | stays; copy F-280 | Nine tests, from `AsRR64GetterWalk` to the team's `ReflectiveQuickCheckTest`.
+c8 | pointer | L-flat | evidence:1 | stays | Detail in `rung-number-open/REPORT.md` and, for the getter, `rung-as-rr64-getter/REPORT.md`.
+c9 | property | L-flat | claim | stays | The eight types declare `getter asRR64(): RR64` in their apis, abstract in `QQ`, and no type declares `asFloat`.
+## F-329
+home: B-char
+shape: one subject
+disp: stays
+title: a `Char`'s `asExprString` writes one text on both paths, which the parser reads back (c1); the body serves it
+c1 | property | B-char | claim | stays | =
+c2 | detail | B-char | condition:1 | stays | =
+c3 | property | B-char | condition:1 | stays | =
+c4 | defect | B-char | condition:3 | stays | F-420 gives how the parser reads a character past U+FFFF written as itself.
+c5 | tests | B-char | evidence:1 | stays | `NativeHelperFamilyCharWalk`, `NativeHelperFamilyCharCompiled`, `CharExprStringReadBack`, `CharLiteralSupplementary`.
+c6 | pointer | B-char | evidence:1 | stays | =
+note: c2 is the text that c1 says is one, which a reader needs to read it back; c4 is a pointer at the base (R-924 fixed).
+## F-341
+home: W-num
+shape: one subject
+disp: stays
+title: walk's numeral is its default, carrying its four numbers, and converts where its place fixes a type (c1, c2); the body serves it
+c1 | property | W-num | claim | stays | =
+c2 | property | W-num | claim | stays | =
+c3 | property | W-num | condition:2 | stays | =
+c4 | property | W-num | condition:2 | stays | =
+c5 | property | W-num | claim | stays | =
+c6 | property | W-num | condition:5 | stays | =
+c7 | detail | W-num | requirement:2 | stays | =
+c8 | property | W-num | claim | stays | At load walk refuses a numeral type written as an extended or listed type, a static argument, a return, variable, field or value-parameter type, a static parameter's bound or a `typecase` arm's type.
+c9 | tests | W-num | evidence:1,2,4,8 | stays | =
+c10 | pointer | W-num | evidence:1 | stays | =
+note: c6 (several numerals fixing a type parameter) is half of c5's sentence on how dispatch fits a numeral, and stays; c7 gives what the conversion means, with its test.
+## F-343
+home: B-strlit
+shape: one subject
+disp: stays
+title: two string literals of one text are one object, and a concatenation of literals is one literal before the checker (c1, c3); every body claim serves it
+verdict: kept whole. The two halves of the opening are one subject, string literals at the fold and at run time, and `("foo" || "bar") SEQV "foobar"` needs both. The labels of other subjects mark the claim's parts: the two paths' mechanisms (c1, c2), the fold's exception for two characters (c4) with the worker's choice to leave it (c5), the consequences (c6) and what the fold means for a test that needs a rope (c7).
+c1 | property | B-strlit | claim | stays | =
+c2 | property | B-strlit | mechanism:1 | stays | =
+c3 | property | B-strlit | claim | stays | =
+c4 | defect | B-strlit | condition:3 | stays | =
+c5 | choice | B-strlit | claim | stays | =
+c6 | property | B-strlit | requirement:1,3 | stays | =
+c7 | property | B-strlit | requirement:3 | stays | =
+c8 | tests | B-strlit | evidence:1,3 | stays | =
+c9 | pointer | B-strlit | evidence:1 | stays | =
+check: c4 names no row, and a worker chose to leave it (c5); before c4 is called a defect, a writer checks whether `||` on two characters is the specification's or the team's design.
+## F-363
+home: B-mathitems
+shape: one subject
+disp: rewritten
+title: a superscript follows a dotted access and a parenthesised call on both paths (c1, c2); the body serves it
+c1 | property | B-mathitems | claim | stays | =
+c2 | property | B-mathitems | claim | stays | =
+c3 | property | B-mathitems | condition:1 | stays | =
+c4 | property | B-mathitems | mechanism:1 | stays | =
+c5 | property | B-mathitems | condition:4 | stays | =
+c6 | history | B-mathitems | mechanism:1 | stays | =
+c7 | property | B-mathitems | mechanism:2 | stays | =
+c8 | property | B-mathitems | requirement:1 | stays | =
+c9 | defect | B-mathitems | condition:1 | stays | =
+c10 | pointer | B-mathitems | condition:1 | stays | =
+c11 | property | B-mathitems | condition:1 | stays | =
+c12 | tests | B-mathitems | evidence:1,2,3,14 | stays | =
+c13 | pointer | B-mathitems | evidence:1 | stays | =
+c14 | defect | B-mathitems | claim | stays; row R-1163 | Without parentheses a postfix operator after an exponentiation applies to the power under walk as compiled, so `n^2!` runs; after a subscripted element, `a[1]^2!`, walk still refuses it, though it compiles (R-1163).
+check: c9 names no row; a writer checks whether the grammar allows a selector after a superscript before it is called a defect.
+note: c8, what c1 lets a model line write, serves c1 and stays: this entry gives nothing to "the model program: its lines on both paths". c6's first half (the parser builds the parenthesised spelling's node) is the mechanism a worker needs; its "neither changed" is history for the writer to drop. c14's workaround goes to R-1163.
+## F-367
+home: W-genval
+shape: one subject
+disp: rewritten
+title: under walk a generic function is a value, received at the arrow type of its parameter or variable (c1, c2); the body serves it
+c1 | property | W-genval | claim | stays | =
+c2 | property | W-genval | claim | stays | A parameter of a function or a constructor, a local variable with an arrow type, a top-level variable of arrow type, mutable or not, and a variable of arrow type at an assignment receive the instance that a direct call with the arrow's domain types runs.
+c3 | property | W-genval | condition:2 | stays | =
+c4 | property | W-genval | condition:2 | stays | =
+c5 | defect | W-genval | condition:4 | stays; row R-1021 R-1012 | The compiled checker refuses those forms (R-1021, walk's departure), except at `Any`, where it accepts the reference and the compiled run dies (R-1012; F-365).
+c6 | property | W-genval | claim | stays | =
+c7 | defect | W-genval | gone | gone | =
+c8 | defect | W-genval | condition:2 | stays; row R-1018 | =
+c9 | defect | W-genval | condition:1 | stays; row R-1020 | =
+c10 | detail | W-genval | mechanism:2 | stays | =
+c11 | tests | W-genval | evidence:1,2 | stays | Tests: four walk tests.
+c12 | pointer | W-genval | evidence:1 | stays | =
+note: c7 is gone at the base (R-1019 fixed; c2 holds the top-level variable). c10 is the route a worker needs.
+## F-369
+home: B-tuples
+shape: one subject
+disp: rewritten
+title: a top-level tuple binding compiles, each name a top-level variable, the right side evaluated once at the first read (c1); the body serves it
+c1 | property | B-tuples | claim | stays | =
+c2 | property | B-tuples | mechanism:1 | stays | =
+c3 | property | B-tuples | condition:1 | stays | =
+c4 | property | B-tuples | mechanism:1 | stays | =
+c5 | property | B-tuples | condition:1 | stays | =
+c6 | defect | B-tuples | condition:5 | stays; row R-1011 | =
+c7 | property | B-tuples | requirement:1 | stays | =
+c8 | detail | B-tuples | requirement:7 | cut | =
+c9 | pointer | B-tuples | condition:1 | stays | Under walk the same right side runs once too: a tuple expression binds each name to its own element, any other right side a temporary at the names' types (F-398).
+c10 | history | B-tuples | condition:3 | stays | =
+c11 | history | B-tuples | condition:1 | stays | =
+c12 | tests | B-tuples | evidence:1,10 | stays | =
+c13 | pointer | B-tuples | evidence:1 | stays | =
+note: c7, what c1 means for the model's lines, stays; this entry gives nothing to "the model program: its lines on both paths". c8, a checker site of the model, is F-58's to hold and is cut. c10 and c11 state present properties with their tests; only their "(row N, fixed)" is history.
+## F-374
+home: R-cells
+shape: several subjects
+disp: split
+title: a compiled object's `var` field lives in a cell (c1), and an atomic expression is its body in an atomic block (c7), F-351's subject
+c1 | property | R-cells | claim | stays | =
+c2 | property | R-cells | mechanism:1 | stays | =
+c3 | choice | R-cells | claim | stays | =
+c4 | history | R-cells | requirement:1 | stays | So an `atomic` block tracks a `var` field.
+c5 | defect | R-cells | requirement:1 | stays; row R-641 | =
+c6 | property | R-cells | condition:1 | stays | =
+c7 | property | R-tx | claim | move F-351; row R-322 | `atomic e` is compiled by `CodeGen.forAtomicBlock` on the block that holds `e`, with the block's limits (R-322).
+c8 | defect | R-tx | condition:7 | move F-351 | F-380 gives how a numeral in an atomic expression's value or body converts.
+c9 | property | R-cells | requirement:1 | stays | =
+c10 | defect | R-cells | condition:1 | stays; row R-112 | =
+c11 | detail | R-cells | requirement:10 | stays | =
+c12 | tests | R-cells | evidence:1,2,7 | stays; copy F-351 | =
+c13 | pointer | R-cells | evidence:1,7 | stays; copy F-351 | =
+note: c4 lost its fixed row at the base and states what the cell means for `atomic`, so it stays. c11 (the one library's `Lazy` is such an object) says where c10 bites; on 2026-11-24 it went "to the report", which the rules no longer allow, and it stays. c8 is a pointer at the base (R-1043 fixed).
+## F-377
+home: G-selfcast
+shape: one subject
+disp: rewritten
+title: the compiled code casts `self` where the checker reads it as a listed type or the self-type parameter (c1); the body serves it
+c1 | property | G-selfcast | claim | stays | =
+c2 | detail | G-selfcast | condition:1 | stays | =
+c3 | history | G-selfcast | evidence:1 | stays | =
+c4 | property | G-selfcast | requirement:1 | stays | =
+c5 | property | G-selfcast | condition:1 | stays | =
+c6 | property | G-selfcast | condition:1 | stays | =
+c7 | property | G-selfcast | condition:1 | stays | =
+c8 | defect | G-selfcast | condition:1 | stays; row R-1070 | =
+c9 | defect | G-selfcast | condition:1 | stays; row R-1173 | A trait that lists a type at a `where`-clause variable gets no cast (R-1173).
+c10 | pointer | G-selfcast | condition:1 | stays | =
+c11 | property | G-selfcast | condition:1 | stays | =
+c12 | choice | G-selfcast | claim | stays | =
+c13 | tests | G-selfcast | evidence:1 | stays | =
+c14 | pointer | G-selfcast | evidence:1 | stays | =
+note: c7's "only `self` gets the reading" limits c1, so the sentence stays and no longer moves to F-225. c2 is where the cast applies, a condition a worker needs; c3 is the cases that now verify and run, its "(rows ..., fixed)" history for the writer to drop.
+## F-380
+home: C-num
+shape: one subject
+disp: stays
+title: on the compiled path a numeral at the end of a block, a `case`, an atomic expression, a `try` without `finally`, or in a tuple, converts where it stands (c1); the body serves it
+c1 | property | C-num | claim | stays | At a declared type the compiled checker converts a numeral that ends a block after a local declaration, and each numeral element of a tuple, by the type's own coercion, so the code generator folds it into a constant.
+c2 | property | C-num | condition:1 | stays | =
+c3 | property | C-num | claim | stays | =
+c4 | defect | C-num | condition:3 | stays | So do the numerals that end a `try` without a `finally` clause, after a local declaration too.
+c5 | defect | C-num | condition:3 | stays | So does each element of a `case`'s, a `try`'s or an atomic expression's numeral tuples at an untyped tuple binding.
+c6 | tests | C-num | evidence:1,3,8 | stays | Tests: fourteen compiled tests, from `NumeralEndsBlockAfterDeclarationCompiled` to `TryAtomicExprNumeralArms`.
+c7 | pointer | C-num | evidence:1 | stays | Detail in the `rung-numeral-block-end` report and skeptic's file, and `rung-checker-small-defects`'s, for the four numeral joins.
+c8 | property | C-num | claim | stays; row R-353 | At a declared type a numeral that is an `atomic` or `tryatomic` expression's value, or in its body's result positions, converts inside the transaction; the code generator stops at `tryatomic` (R-353).
+c9 | property | C-num | condition:3 | stays; row R-1156 | A `try` with a `finally` clause is typed with the finally block's `()` (R-1156).
+note: c4 and c5 are properties at the base (R-1074 and R-1075 fixed).
+## F-388
+home: L-valobj
+shape: one subject
+disp: stays
+title: the compiler's prelude declares its seven number types as value objects over the run time's payload classes (c1, c2); every body claim serves it
+verdict: kept whole. The claims labelled by path are the parts of one design: c2 to c5 are its mechanism (payload classes, descriptors, the receiver's cast, `make` under each library), which a worker on either needs; c6 to c9 are what it means for a program, two of them bare verdicts at R-1081 and R-1082. No claim answers a question apart from the design.
+c1 | property | L-valobj | claim | stays | =
+c2 | property | L-valobj | claim | stays | =
+c3 | property | L-valobj | mechanism:2 | stays | =
+c4 | property | L-valobj | mechanism:2 | stays | =
+c5 | property | L-valobj | mechanism:2 | stays | =
+c6 | property | L-valobj | requirement:1 | stays | =
+c7 | property | L-valobj | requirement:1 | stays | =
+c8 | defect | L-valobj | requirement:1 | stays; row R-1081 | =
+c9 | defect | L-valobj | requirement:1 | stays; row R-1082 | =
+c10 | tests | L-valobj | evidence:1,6 | stays | =
+c11 | pointer | L-valobj | evidence:1 | stays | =
+## F-397
+home: B-fold
+shape: one subject
+disp: stays
+title: a radix-point numeral keeps its digits as written, so `n` counts its leading zeros (c1); the body serves it
+c1 | property | B-fold | claim | stays | =
+c2 | pointer | B-fold | requirement:1 | stays | =
+c3 | detail | B-fold | mechanism:1 | stays | =
+c4 | property | B-fold | condition:1 | stays | =
+c5 | property | B-fold | claim | stays | =
+c6 | choice | B-fold | claim | stays | =
+c7 | property | B-fold | condition:5 | stays | =
+c8 | tests | B-fold | evidence:1 | stays | =
+c9 | pointer | B-fold | evidence:1 | stays | =
+note: c3 names the two methods a worker changes, the route the rules keep.
+## F-398
+home: B-tuples
+shape: several subjects
+disp: merged F-369
+why: walk's twin of F-369's tuple binding; its math-item claim and that claim's mechanism go to F-363
+title: walk applies a subscript that is a math item with all its indices (c1), and binds a tuple binding's names from one run of its right side (c3)
+c1 | property | B-mathitems | claim | move F-363 | =
+c2 | detail | B-mathitems | mechanism:1 | move F-363 | =
+c3 | property | B-tuples | claim | move F-369 | =
+c4 | detail | B-tuples | mechanism:3 | move F-369 | =
+c5 | pointer | B-tuples | condition:3 | move F-369 | =
+c6 | property | B-tuples | condition:3 | move F-369 | =
+c7 | property | B-tuples | condition:3 | move F-369 | =
+c8 | choice | B-tuples | claim | move F-369 | =
+c9 | defect | B-tuples | condition:3 | move F-369; row R-1105 | =
+c10 | property | B-tuples | requirement:1,3 | move F-369; copy F-363 | =
+c11 | tests | B-tuples | evidence:1,3 | move F-369; copy F-363 | =
+c12 | pointer | B-tuples | evidence:1,3 | move F-369; copy F-363 | =
+note: c2, the mechanism of c1, now goes with it to F-363; on 2026-11-24 it was "out".
+## F-399
+home: G-classes
+shape: one subject
+disp: rewritten
+title: a functional method's dispatch method reads each argument at its own local, wherever self stands (c1, c2); the body serves it
+c1 | property | G-classes | claim | stays | =
+c2 | property | G-classes | mechanism:1 | stays | =
+c3 | detail | G-classes | evidence:2 | cut | =
+c4 | property | G-classes | condition:1 | stays | =
+c5 | defect | G-classes | condition:4 | stays; row R-724 | =
+c6 | defect | G-classes | condition:4 | stays; row R-594 | =
+c7 | property | G-classes | requirement:1 | stays | =
+c8 | tests | G-classes | evidence:1 | stays | =
+c9 | pointer | G-classes | evidence:1 | stays | =
+note: c3 holds only line numbers in a file whose method c2 names; it is cut.
+## F-401
+home: R-tx
+shape: one subject
+disp: rewritten
+title: an exit out of an `atomic` block commits its transaction and keeps its writes, on both paths (c1); the body serves it
+c1 | property | R-tx | claim | stays | =
+c2 | detail | R-tx | mechanism:1 | stays | =
+c3 | property | R-tx | condition:1 | stays | =
+c4 | property | R-tx | condition:1 | stays | =
+c5 | defect | R-tx | condition:1 | stays; row R-1041 | =
+c6 | defect | R-tx | claim | stays | Under walk a `tryatomic` block that no `atomic` block encloses runs the same `doItOnce` and passes an exit and a Fortress exception out as they are, so the exit reaches its label with the writes kept and a `catch` takes the exception with them discarded.
+c7 | property | R-tx | requirement:1 | stays | =
+c8 | tests | R-tx | evidence:1,6 | stays | Tests: two for the exit on each path, two for `tryatomic` under walk.
+c9 | pointer | R-tx | evidence:1,6 | stays | =
+note: c6 is a property at the base (R-1110 and R-1111 fixed). c2 names the two handlers, the route a worker needs.
+## F-403
+home: L-equal
+shape: several subjects
+disp: split
+title: the one library declares `EQV` and `NEQV` over two booleans, which both paths run, and on a program's objects each is a type error (c1, c2); the `AplCore` overload set (c7) is F-26's
+c1 | property | L-equal | claim | stays | =
+c2 | property | L-equal | claim | stays | =
+c3 | detail | L-equal | mechanism:1 | stays | =
+c4 | property | L-equal | condition:1 | stays | =
+c5 | choice | L-equal | claim | stays | =
+c6 | detail | L-equal | evidence:2 | stays | =
+c7 | property | W-domains | claim | move F-26 | =
+c8 | detail | W-domains | requirement:7 | move F-26 | =
+c9 | pointer | W-domains | requirement:7 | move F-26 | =
+c10 | defect | L-equal | condition:1 | cut | An equivalence operator that nothing declares, as `APPROX`, is refused at load under walk (F-416).
+c11 | defect | L-equal | gone | gone | =
+c12 | tests | L-equal | evidence:1,2,7 | stays; copy F-26 | =
+c13 | pointer | L-equal | evidence:1,7 | stays; copy F-26 | =
+note: c10 is a pointer at the base to F-416, which holds it, and is cut; c11 is gone (R-1121 is fixed; F-411 holds the four declarations). c6, the two observed messages, is c2's evidence.
+## F-405
+home: W-pairs
+shape: one subject
+disp: stays
+title: walk runs the generic dotted methods of one name, each as its instance at symbolic static arguments (c1); the body gives its rules and its open defects as bare verdicts
+c1 | property | W-pairs | claim | stays | =
+c2 | property | W-pairs | mechanism:1 | stays | =
+c3 | property | W-pairs | requirement:2 | stays | =
+c4 | defect | W-pairs | condition:3 | stays; row R-1134 | =
+c5 | property | W-pairs | claim | stays | =
+c6 | defect | W-pairs | condition:5 | stays; row R-1133 | =
+c7 | defect | W-pairs | condition:5 | stays; row R-780 | =
+c8 | defect | W-pairs | condition:5 | stays; row R-1139 | =
+c9 | property | W-pairs | claim | stays | =
+c10 | property | W-pairs | claim | stays | =
+c11 | defect | W-pairs | condition:9 | stays; row R-1126 | =
+c12 | defect | W-pairs | condition:10 | stays; row R-744 | =
+c13 | defect | W-pairs | condition:9 | stays; row R-1123 | =
+c14 | tests | W-pairs | evidence:1,5,9,10 | stays | Tests: four walk tests, and `XXXGenericMethodBoundsInheritedNoMeetWalk.fss`, which asserts the refusal of R-1139's set that walk misses.
+c15 | pointer | W-pairs | evidence:1 | stays | =
+## F-410
+home: R-one
+shape: one subject
+disp: rewritten
+title: against the one library the run time answers `asString` at the library's `String`, and reports an uncaught exception by its own `asString` (c1, c2); the body serves it
+c1 | property | R-one | claim | stays | Against the one library, the run time answers `asString` at the library's `String`.
+c2 | property | R-one | claim | stays | It reports an uncaught exception by the exception's own `asString`.
+c3 | property | R-one | mechanism:1 | stays | The second set's `FValue.asString` is typed at `fortress.FortressLibrary.String`, through an interface added to the stub traits of `src-one/fortress/FortressLibrary.java`, so a generic body's `asString` on a payload class runs the object's getter.
+c4 | property | R-one | mechanism:1 | stays | `FValue.toString` reads `asFlatString` for a string whose `asString` is itself, as a `CatString`.
+c5 | property | R-one | mechanism:2 | stays | `FException` takes the report's text when the report first asks for it, never at the throw, and outside the task pool in a root task of its own.
+c6 | pointer | B-raise | condition:2 | cut | On the compiled path a helper's raise of an object without value parameters gives the object itself, under either library (F-336).
+c7 | tests | R-one | evidence:1,2 | stays | Tests: five `one_library_tests`, from `OneLibraryRunGenericAsString.test` to `OneLibraryThrowRunsNoAsString.test`.
+c8 | pointer |  | evidence:1,2 | stays | Detail in `rung-one-library-run-time-names/REPORT.md`, items 1 and 2, and its `SKEPTIC.md` for when `FException` takes the text.
+overlap: c1: F-396 (its departures at R-1101 and R-1102 were these), F-353 (c10: the second set's `FValue` types the bridge, F-410). Searched `asString`, `FException`, "uncaught". c2: none found beyond F-396's former R-1102. c6: F-336 (c3, the field `ONLY`), which holds it.
+## F-411
+home: L-bool
+shape: one subject
+disp: stays
+title: the one library declares `OPLUS`, `NAND`, `NOR` and `majority` over booleans as top-level declarations, which both paths run (c1, c2); the body serves it
+c1 | property | L-bool | claim | stays | The one library declares `OPLUS`, `NAND` and `NOR` over two booleans and `majority` over three, as top-level declarations beside `<->`, `EQV` and `NEQV`.
+c2 | property | L-bool | claim | stays | Walk and the compiled path under the one library run them.
+c3 | property | L-bool | mechanism:1 | stays | `OPLUS`'s body is `XOR`'s, `NAND` and `NOR` are `NOT` of `AND` and `OR`, properties of the specification's trait `Boolean`, and `majority` is true where two or three of its arguments are.
+c4 | choice | L-bool | condition:1 | stays | The specification writes the four as methods of `Boolean` and the prelude the three operators; the one library keeps F-403's top-level form, a default that the curator has not decided.
+c5 | property | L-bool | condition:3 | stays | `NOR` follows the trait's property `(a NOR b) = NOT (a OR b)`, not its entry's typeset sentence, which describes `OR`.
+c6 | property | L-bool | requirement:1 | stays | The prelude declares no `majority`, so a program that calls it compiles only under the one library.
+c7 | tests | L-bool | evidence:1,2 | stays | Tests: `BooleanOplusNandNorMajorityWalk.fss`, `OneLibraryBooleanOplusNandNorMajority.test`.
+c8 | pointer |  | evidence:1,5 | stays | Detail in `rung-boolean-operators-one-library/REPORT.md`.
+overlap: c1, c4: F-403 (the top-level form, its default, c4 and c5 there). Searched `OPLUS`, `NAND`, `majority`, "top-level form". c5: none found (searched "typeset", `NOR`): a sentence of the specification's trait `Boolean` that disagrees with its property, which no ledger row holds (searched `ledger-find:NOR`).
+## F-414
+home: G-classes
+shape: several subjects
+disp: split
+title: the compiled path loads an object whose `extends` names one trait twice (c1), and runs a local `var` of a tuple type (c3)
+c1 | property | G-classes | claim | stays | The compiled path loads an object whose `extends` clause names one trait twice, as `object Twice extends { Tr, Tr }`, as a `Tr`.
+c2 | property | G-classes | mechanism:1 | stays | The code generator drops a repeated name of the clause and keeps the first in its place.
+c3 | property | R-cells | claim | move F-117 | The compiled path runs a local `var` of a tuple type: `var m: (Wide, ZZ32)` holds an assigned tuple and reads it back.
+c4 | tests | G-classes | evidence:1,3 | stays; copy F-117 | Tests: `DuplicateExtendsEntry`, `TupleLocalVarCompiled`.
+c5 | pointer |  | evidence:1,3 | stays; copy F-117 | Detail in `rung-codegen-runtime-small-defects/REPORT.md`, "1. What changed, and why".
+overlap: c1: none found (searched "twice", `DuplicateExtends`, "repeated name"). c3: F-117 (a compiled mutable variable's cell holds `Any`, so an arrow-typed variable runs; the tuple type is the same cell). Searched `TupleLocalVar`, "local `var`".
+note: the two claims share only the rung that fixed them. c3 goes to F-117, the entry of the same subject that states the cell's type, rather than the subject's owner F-374, which holds `var` fields.
+## F-416
+home: B-objexpr
+shape: several subjects
+disp: split
+title: four repairs of one rung: a `dim` without its default (c1), an object expression's own members (c3 to c6), an undeclared operator in a chain under walk (c7), the parser folder at exit (c8)
+c1 | property | C-unbuilt | claim | move F-182 | The front end accepts a `dim` without its `default` clause: `dim Length` gives the declaration no default unit.
+c2 | defect | C-unbuilt | condition:1 | move F-182; row R-26 | The compiled checker refuses any `dim` (R-26).
+c3 | property | B-objexpr | claim | stays | An object expression's getter at the end of a `do` block is checked as the object's getter, not as a local function, and its fields are its own names, not top-level ones.
+c4 | property | B-objexpr | claim | stays | The members that an object declaration holds after a method whose body is an object expression are checked as the object's.
+c5 | property | B-objexpr | claim | stays | An object expression in a trait's method may declare a `var` field, as an object may.
+c6 | property | B-objexpr | claim | stays | A local function after a nested block is checked as a local function, so `private f()` there is refused, as before any nested block.
+c7 | property | W-load | claim | move F-419 | Under walk `x APPROX y` with no `APPROX` declared is refused at load, as the compiled path refuses it statically: 'Operator APPROX is not defined.'
+c8 | property | T-build | claim | move F-100 | `RatsUtil.getTempDir` deletes its `fortress<random>rats` folder by a shutdown hook, so only a JVM killed without its hooks, as by `timeout -k`, leaves one.
+c9 | tests | B-objexpr | evidence:1,3,4,5,6,7,8 | stays; copy F-182 F-419 F-100 | Eight tests, each part's own: `DimWithoutDefaultWalk`; the four object-expression tests and `XXXLocalFnModifierAfterNestedBlock`; `UndeclaredChainOperatorWalk`; `RatsTempDirJUTest`.
+c10 | pointer |  | evidence:1,3,7,8 | stays; copy F-182 F-419 F-100 | Detail in `rung-front-end-build/REPORT.md`, "What changed and why, row by row", and its `SKEPTIC.md` for the `inTrait` save and the `forBlock` test.
+overlap: c1, c2: F-282 (c13: two `dim` static arguments never match, R-26), F-182 (declarations neither path builds). Searched `dim`, "R-26". c3 to c6: none found (searched "object expression", `inTrait`, "nested block"); F-320 holds local functions on the compiled path. c7: F-403 (c10, its pointer here). Searched `APPROX`. c8: none found (searched `getTempDir`, "rats").
+note: the four claims share only the rung that made them. The entry keeps the object expressions' scope, its largest part, as a new subject; the others go to their subjects' owners, each with its own test.
+## F-417
+home: B-typecase
+shape: one subject
+disp: rewritten
+title: under walk a typecase tuple pattern binds by position (c1); the body serves it
+c1 | property | B-typecase | claim | stays | Under walk, where a `typecase` clause's pattern is a tuple of two or more bindings and the value a tuple, each plain name binds its own element, as compiled (F-384), a type pattern binds no name and a nested pattern binds inside its element; elsewhere a single name takes the whole value.
+c2 | property | B-typecase | requirement:1 | stays | So `(s: String, ZZ32) => s` gives the string and `(first, ZZ32) => first` gives `"s"` for `("s", 3)`.
+c3 | defect | B-typecase | condition:1 | stays; row R-1164 | Two `_` names in one pattern still stop, 'Redefinition of Var/value _' (R-1164).
+c4 | detail | B-typecase | mechanism:1 | stays | Source: `Evaluator.java`, `forTypecase`, `bindByPosition`, `bindNested`.
+c5 | tests | B-typecase | evidence:1 | stays | Tests: `TypecaseTypeOnlyElementWalk.fss`, `TypecaseTupleArmMixedBinderWalk.fss`.
+c6 | pointer |  | evidence:1 | stays | Detail in `rung-walk-evaluator-small-defects/REPORT.md`.
+overlap: c1: F-384 (the compiled path binds a tuple pattern's names), F-382 (only an element of a tuple of names still binds). Searched "tuple pattern", `bindByPosition`, "tuple of names". c3: none found (searched "R-1164").
+## F-419
+home: W-load
+shape: one subject
+disp: stays
+title: walk refuses a cyclic type hierarchy at load (c1); the body serves it
+c1 | property | W-load | claim | stays | Walk refuses a cyclic type hierarchy at load: two traits that extend each other, two generic traits that extend each other's instances, or a trait that extends its own instance stop with the checker's message, once an instance's supertypes are computed.
+c2 | detail | W-load | mechanism:1 | stays | Source: `FTraitOrObject.java`, `visitTrait`.
+c3 | property | W-load | condition:1 | stays | A generic pair that no object instantiates still loads.
+c4 | tests | W-load | evidence:1 | stays | Three walk tests, from `CyclicTraitHierarchyWalk.fss` to `CyclicSelfInstanceTraitHierarchyWalk.fss`.
+c5 | pointer |  | evidence:1 | stays | Detail in `rung-walk-load-coercion-spawn/REPORT.md`.
+overlap: c1: none found (searched "Cyclic type hierarchy", "cyclic", `visitTrait`).
+## F-420
+home: B-char
+shape: one subject
+disp: stays
+title: a character past U+FFFF is one code point on both paths (c1); the body serves it
+c1 | property | B-char | claim | stays | A character past U+FFFF is one code point on both paths.
+c2 | property | B-char | condition:1 | stays | The parser reads it written as itself, alone or followed by its code, and reads a short name that begins with two hexadecimal digits, as `'BETA'`, as the name.
+c3 | property | B-char | claim | stays | `Char`'s `asString`, `||` of a string and such a `Char`, and a `Writer`'s `write` of it give the whole character at every valid code point on both paths; at a value that is no valid code point each keeps the low 16 bits.
+c4 | defect | B-char | condition:1 | stays; row R-912 R-931 | Strings still index by 16-bit units (R-912), and a reader still splits such a character (R-931).
+c5 | tests | B-char | evidence:1,2,3 | stays | Observed in five walk tests, among them `CharLiteralSupplementary.fss`, and their compiled twins.
+c6 | pointer |  | evidence:1 | stays | Detail, with the grammar rules, the helpers and each test, in `rung-characters-past-ffff/REPORT.md`.
+overlap: c2: F-329 (c4, its pointer here). c3: F-323 (c6, `flatConcat` past U+FFFF follows F-420). Searched "U+FFFF", "code point", "16 bits". c4: none found beyond the rows (searched "R-912", "R-931").
+## F-421
+home: L-div
+shape: several subjects
+disp: split
+title: `CMP`, `LEXICO`, `DIVREM`, `DIVMOD` and `isNothing` follow the specification (c1 to c4); one rung's repairs, on three subjects
+c1 | property | L-tuples | claim | move F-92 | The one library's `CMP` agrees with `<`, and `LEXICO` at `Unordered` follows the specification's table: a total comparison gives itself, `EqualTo` gives `Unordered`.
+c2 | property | L-div | claim | stays | `Integral` defines `DIVREM` and `DIVMOD` with their bodies, as the specification gives.
+c3 | property | L-div | mechanism:2 | stays | `DIVMOD` computes the floor quotient as the truncating quotient stepped down by one where `MOD` and `REM` differ, so it raises `IntegerOverflow` only where the pair does not fit, as at `ZZ32`'s least value `DIVMOD -1`.
+c4 | property | B-nothing | claim | move F-21 | `Maybe` has the getter `isNothing`, as the specification gives.
+c5 | property | L-div | condition:2 | stays | Both pairs throw `DivisionByZero` at a zero divisor, as `DIV` does.
+c6 | pointer | L-div | condition:2 | stays | The compiler's prelude declares neither pair (P-37).
+c7 | detail | L-div | evidence:1,2,4 | stays; copy F-92 F-21 | Source: `Library/FortressLibrary.fss`, `Integral`; the specification's `comparison.tex` and `opr-overview.tex` sections.
+c8 | tests | L-div | evidence:1,2,4 | stays; copy F-92 F-21 | Four tests, each part's own: `ExclusionRemainderRungH.fss` and `DivRemDivModWalk.fss`, `LexicoUnorderedWalk.fss`, `MaybeIsNothingWalk.fss`.
+c9 | pointer |  | evidence:2,3 | stays; copy F-92 | Detail in `rung-library-numbers-comparisons/REPORT.md` and, for `DIVMOD`'s body, its `SKEPTIC.md`.
+overlap: c1: F-92 (`CMP` on tuples gives `Unordered`). Searched `CMP`, `LEXICO`, `Unordered`. c2, c3: F-312 (`REM`, `MOD`), F-306 (`DIV` by zero). Searched `DIVMOD`, `DIVREM`. c4: none found (searched `isNothing`); F-21 holds `Maybe`'s `Nothing`.
+note: the opening joins five declarations by the rung that repaired them. The entry keeps `DIVREM` and `DIVMOD`, its largest part, beside F-312; `CMP` and `LEXICO` go to F-92, whose subject is then "the library: order on tuples and comparison values"; `isNothing` has no subject of its own and goes to F-21, the entry of `Maybe`'s `Nothing`.
+## F-151
+home: L-bound
+shape: one subject
+disp: stays
+title: `Vector`, `Matrix`, their factories and operators bound their element type by `T extends { Number, MultiplicativeRing[\T\] }` (c1); the body serves it
+c1 | property | L-bound | claim | stays | =
+c2 | property | L-bound | mechanism:1 | stays | =
+c3 | property | L-bound | condition:1 | stays | =
+c4 | property | L-bound | condition:1 | stays | =
+c5 | plan | L-bound | evidence:4 | stays | =
+c6 | property | L-bound | condition:1 | stays | The vector norm is declared at each of the eight number types, and converts by its element type's getter `asRR64`, save at `RR64` (F-324).
+c7 | property | L-bound | condition:1 | stays | =
+c8 | property | L-bound | requirement:7 | stays | =
+c9 | property | L-bound | condition:1 | stays | =
+c10 | pointer | L-bound | condition:1 | stays | =
+c11 | tests | L-bound | evidence:1 | stays | =
+c12 | history | L-bound | claim | stays | =
+c13 | pointer | L-bound | evidence:1 | stays | =
+note: c8 (`Number` gets no branch in `array1` and `array2`) is the consequence of c7 that a worker meets, so it stays and no longer moves to F-229. c5 says what no run measured, the limit of c4's evidence. c12 marks the bound as a recommended default, not the curator's decision, so it stays as a choice.
+## F-152
+home: L-bound
+shape: one subject
+disp: stays
+title: `Vector` and `Matrix` are the only array traits with an algebra, and their element is a `Number` (c1); the body serves it
+c1 | property | L-bound | claim | stays | =
+c2 | property | L-bound | condition:1 | stays | =
+c3 | defect | L-bound | condition:1 | stays; row R-292 | =
+c4 | property | L-bound | condition:1 | stays | `×` reaches no array, by design: juxtaposition is the inner product (R-293); the elementwise product is `pmul`, on `Vector` and `Matrix`.
+c5 | defect | L-bound | requirement:1 | stays; row R-371 | =
+c6 | defect | L-bound | condition:1 | stays; row R-24 | =
+c7 | pointer | L-bound | evidence:1 | stays | =
+## F-264
+home: L-casts
+shape: one subject
+disp: rewritten
+title: ten operators, three factory branches and two subscripts get their declared type through `cast` (c1); the body serves it
+c1 | property | L-casts | claim | stays | Ten `Vector` and `Matrix` operators, three factory branches and the `Array2` column and row subscripts get their declared type through `cast`.
+c2 | property | L-casts | mechanism:1 | stays | =
+c3 | detail | L-casts | condition:1 | stays | =
+c4 | property | L-casts | mechanism:1 | stays | =
+c5 | property | L-casts | mechanism:1 | stays | =
+c6 | property | L-casts | condition:1 | stays | =
+c7 | property | L-casts | evidence:1 | stays | =
+c8 | property | L-casts | claim | stays | =
+c9 | property | L-casts | requirement:1 | stays | A `Vector` or `Matrix` whose `replica` answers another kind raises `CastError` at the ten operators.
+c10 | history | L-casts | evidence:8 | cut | =
+c11 | tests | L-casts | evidence:8 | stays | =
+c12 | pointer | L-casts | evidence:1 | stays | =
+note: c6 (which bodies need no cast) limits c1 and stays, no longer moving to F-158; c7 is the claim's gate, the distance stage, not a copied value; c10, the comparison made when the casts landed, is cut, since c8 has its test.
+## F-279
+home: L-views
+shape: one subject
+disp: rewritten
+title: under walk an `Array2` or `Array3` based above zero, and a shifted `Array2`, slice like a 0-based one (c1, c3); the body serves it
+c1 | property | L-views | claim | stays | =
+c2 | detail | L-views | evidence:1 | cut | =
+c3 | defect | L-views | claim | stays | `SubArray2`'s own `subarray` subtracts its own base, so a slice of a shifted `Array2` reads the right elements.
+c4 | defect | L-views | claim | stays | So does the `shift` of a slice, of a column, of a row or of a shifted `Array2`.
+c5 | tests | L-views | evidence:1,3,4 | stays | Tests: `Array2SliceAtNonzeroBase`, `Array3SliceAtNonzeroBase`, `Array2ShiftedSlice`.
+c6 | pointer | L-views | evidence:1 | stays | Detail in the `rung-slices-list-equality` and `rung-library-arrays-strings` reports.
+c7 | defect | L-views | condition:4 | stays; row R-1161 | Compiled under the one library, a column or row subscript of a shifted `Array2` is refused, since `shift` answers the unsized `Array` (R-1161).
+note: c3 and c4 are properties at the base (R-808 fixed). c2 holds only line numbers and is cut.
+## F-368
+home: W-arrlit
+shape: one subject
+disp: stays
+title: under walk a top-level array literal with a declared type is built into the library array, in the variable's cell (c1); the body serves it
+c1 | property | W-arrlit | claim | stays | =
+c2 | property | W-arrlit | mechanism:1 | stays | =
+c3 | detail | W-arrlit | mechanism:1 | stays | =
+c4 | property | W-arrlit | requirement:1 | stays | =
+c5 | defect | W-arrlit | condition:4 | stays | =
+c6 | defect | W-arrlit | condition:1 | stays | The declared size is checked at the top level by `forVarDecl4` and in a block by `LHSEvaluator.forLValue`, with one message.
+c7 | property | W-arrlit | condition:1 | stays | =
+c8 | defect | W-arrlit | condition:1 | stays; row R-49 | =
+c9 | defect | W-arrlit | condition:1 | stays; row R-1025 | A `var` bound in a block to a literal is mutable, and a literal assigned to a variable is not built (R-1025).
+c10 | tests | W-arrlit | evidence:1,6,9 | stays | Six tests, from `ObjectFieldArrayLiteral` to `ArrayLiteralLocalVar`.
+c11 | pointer | W-arrlit | evidence:1 | stays | =
+note: c6 and c9's first half are properties at the base (R-1022 and R-1024 fixed). c3 names the route a worker needs. c5 points to the skill's list of what the code generator refuses, as the condition of c4.
+## F-379
+home: L-valobj
+shape: several subjects
+disp: split
+title: the one library and walk declare five number types as value objects, and a program's object below one is refused at load (c1, c6); walk's load check of pairs over them (c7, c8) is F-252's
+c1 | property | L-valobj | claim | stays | =
+c2 | property | L-valobj | mechanism:1 | stays | =
+c3 | detail | L-valobj | mechanism:2 | stays | =
+c4 | property | L-valobj | condition:1 | stays | =
+c5 | property | L-valobj | requirement:1 | stays | =
+c6 | property | L-valobj | claim | stays | =
+c7 | property | W-pairs | claim | move F-252 | =
+c8 | defect | W-pairs | condition:7 | move F-252; row R-1044 R-697 | =
+c9 | property | L-valobj | condition:1 | stays | =
+c10 | pointer | L-valobj | requirement:1 | stays | =
+c11 | tests | L-valobj | evidence:1,6 | stays | =
+c12 | pointer | L-valobj | evidence:1,7 | stays; copy F-252 | =
+note: c6 is the opening's second claim (a program's object below a number type is refused at load); on 2026-11-24 it went to F-252 with c7 and c8, which left the opening without its evidence. c3's route (the table in `BuildEnvironments`) stays; its line numbers are the writer's to drop.
+## F-163
+home: S-copies
+shape: one subject
+disp: stays
+title: which copy of the specification to search and change, and what each copy is (c1 to c3); every body claim serves it
+verdict: kept whole, and about the tree. The claims put under other labels serve the opening: Appendix I (c5) is what differs between the two copies, the draft build (c6) is a property of one of them, and the restart (c7) is a pointer to F-166 on which text governs. c2, c3, c5 and c6 are properties of the tree's two copies, shown by a command (c2's `git diff --quiet`, with c4's commit as its evidence); c1 is what they mean for the work, and the skill's citing rule (c8) builds on them. On 2026-11-24 the map called the entry "not about the tree".
+c1 | property | S-copies | requirement:2 | stays | =
+c2 | property | S-copies | claim | stays | =
+c3 | property | S-copies | claim | stays | =
+c4 | detail | S-copies | evidence:2 | stays | =
+c5 | property | S-copies | condition:1 | stays | =
+c6 | property | S-copies | condition:1 | stays | =
+c7 | pointer | S-copies | condition:1 | stays | =
+c8 | pointer | S-copies | requirement:1 | stays | =
+c9 | pointer | S-copies | evidence:2 | stays | =
+## F-168
+home: S-numbers
+shape: one subject
+disp: stays
+title: the number chapters describe the flat library, and the advanced chapter stays under a callout (c1, c2); the body serves it
+c1 | property | S-numbers | claim | stays | =
+c2 | property | S-numbers | claim | stays | =
+c3 | pointer | S-numbers | condition:1 | stays | =
+c4 | property | S-numbers | condition:1 | stays | They convert by the library's coercions (P-74), and every other conversion is explicit, such as `x.asRR64`.
+c5 | property | S-numbers | condition:1 | stays | =
+c6 | property | S-numbers | condition:1 | stays | =
+c7 | property | S-numbers | condition:1 | stays | =
+c8 | pointer | S-numbers | condition:1 | stays | =
+c9 | pointer | S-numbers | evidence:1 | stays | =
+## F-175
+home: S-compr
+shape: one subject
+disp: merged F-171
+why: the same value-level reading as F-171; Appendix I's three departures go with it as bare verdicts
+title: the specification reads a `comprises` clause at the level of values in every passage (c1); the body serves it
+c1 | property | S-compr | claim | move F-171 | =
+c2 | pointer | S-compr | requirement:1 | move F-171 | =
+c3 | property | S-compr | condition:1 | move F-171 | =
+c4 | property | S-compr | condition:3 | move F-171 | =
+c5 | defect | S-compr | condition:1 | move F-171; row R-487 | =
+c6 | defect | S-compr | condition:1 | move F-171; row R-546 | =
+c7 | defect | S-compr | condition:1 | cut | =
+c8 | pointer | S-compr | evidence:1 | move F-171 | =
+check: c7 is false today: R-547 is FIXED (`ec01be9f5`), as the plan's list of 2026-11-30 found. F-175 is corrected tonight apart from this map; the writer of its chunk reads the corrected entry, and its merge into F-171 stands.
+## F-345
+home: S-numerals
+shape: one subject
+disp: stays
+title: the specification states the static numerals and P-171's string literals in the revision form (c1); the body serves it
+c1 | property | S-numerals | claim | stays | =
+c2 | property | S-numerals | condition:1 | stays | =
+c3 | property | S-numerals | condition:1 | stays | =
+c4 | property | S-numerals | condition:1 | stays | =
+c5 | property | S-numerals | condition:1 | stays | The numbers chapter gives the coercions, with no `=` pairs and no conversion into `RR64` on a numeral type (`numbers.tex:47-71`).
+c6 | property | S-numerals | condition:1 | stays | =
+c7 | property | S-numerals | mechanism:1 | stays | =
+c8 | tests | S-numerals | evidence:1 | stays | =
+c9 | pointer | S-numerals | evidence:1 | stays | =
+note: c7, the Appendix I entries, is the revision form that c1 names, so it stays and no longer moves to F-163.
+## F-180
+home: W-java
+shape: one subject
+disp: rewritten
+title: `import java` is wired on walk, but four gaps stop it and no test uses it (c1); the body serves it
+c1 | defect | W-java | claim | stays | =
+c2 | history | W-java | evidence:1 | stays | =
+c3 | property | W-java | condition:1 | stays | =
+c4 | defect | W-java | condition:1 | stays; row R-845 | =
+c5 | pointer | W-java | requirement:1 | stays | =
+c6 | property | B-raise | condition:7 | cut | =
+c7 | property | W-java | condition:1 | stays | =
+c8 | property | W-java | condition:1 | stays | =
+c9 | detail | W-java | evidence:8 | cut | =
+c10 | pointer | W-java | condition:8 | stays | =
+c11 | pointer | W-java | evidence:1 | stays | =
+check: c6 may be stale: F-336 says a helper passes the exception's simple name, which `LibraryNames` maps to the library in use, where c6 has it name a class of the compiled prelude. Cut here; F-336 holds the subject.
+note: c3 (gap 1 closed) and c7 (gap 5 under a written `import java`) are the state of c1's gaps, so they stay and no longer move to F-321 and F-336. c2, the probe that closed the five gaps, is the evidence of what c1's gaps are and where the patches are. c9's count of 50 was read before a deletion and is cut.
+## F-181
+home: G-wherecg
+shape: several subjects
+disp: split
+title: the code generator compiles a declaration with a `where` clause in its header and refuses every contract (c1, c2); the body serves it, with an array comprehension (c8) F-34's
+c1 | property | G-wherecg | claim | stays | =
+c2 | defect | G-wherecg | claim | stays; row R-701 | =
+c3 | property | G-wherecg | mechanism:1 | stays | =
+c4 | defect | G-wherecg | condition:2 | stays; row R-781 | =
+c5 | pointer | G-wherecg | condition:1 | stays | =
+c6 | property | G-wherecg | condition:2 | stays | =
+c7 | pointer | G-wherecg | condition:2 | stays | =
+c8 | defect | G-walls | claim | move F-34; row R-50 | =
+c9 | property | G-local | claim | cut | =
+c10 | property | G-wherecg | claim | stays | =
+c11 | defect | G-wherecg | condition:10 | stays; row R-1173 | A call that opens its value to the size dies at load (R-1173).
+c12 | property | G-wherecg | condition:10 | stays | =
+c13 | defect | G-wherecg | condition:1 | stays; row R-867 | =
+c14 | tests | G-wherecg | evidence:1,2,10,13 | stays | =
+c15 | pointer | G-wherecg | evidence:1 | stays | =
+note: c3 (the clause's constraints are the checker's) is why the code generator emits nothing, so it stays and no longer moves to F-250. c9 points to F-320, which holds local functions, and is cut. c8 named no row on 2026-11-24; R-50 holds array comprehensions under walk, and the code generator's lack of a case is F-34's subject: a writer checks whether R-50 covers the compiled path.

@@ -1,0 +1,49 @@
+F-9	c6	claim	move F-7	walk's running of the checker is F-7's subject, with c7
+F-9	c7	condition	move F-7	with c6
+F-291	c8	condition	keep	
+F-37	c3	claim	move F-382	a typecase defect of the code generator, not a limit of the sized typecase
+F-62	c3	condition	keep	limits the claim to the compiled checker
+F-62	c4	claim	move F-29	the compiler library's idiom under walk is F-29's subject
+F-67	c4	condition	keep	what the checker does not compare
+F-76	c6	claim	move F-377	a run-time death at an intersection, F-377's subject
+F-76	c7	claim	move F-72	R-487 is F-72's subject
+F-77	c4	requirement	keep	why the library uses exclusions, not marker traits
+F-78	c6	condition	keep	
+F-91	c2	requirement	keep	why the checks are named by rank
+F-92	c3	condition	keep	
+F-221	c5	condition	keep	
+F-227	c6	condition	keep	
+F-255	c6	condition	keep	
+F-256	c7	condition	keep	
+F-277	c8	condition	keep	
+F-392	c3	condition	keep	
+F-394	c3	condition	keep	
+F-394	c5	condition	keep	
+F-132	c6	condition	keep	
+F-139	c3	condition	keep	
+F-140	c6	condition	keep	
+F-140	c9	condition	keep	
+F-146	c6	condition	keep	
+F-146	c7	condition	keep	
+F-222	c4	condition	keep	
+F-252	c11	condition	keep	
+F-318	c8	condition	keep	
+F-372	c6	condition	keep	
+F-400	c8	condition	keep	
+F-167	c6	condition	keep	a departure that the specification's entry names
+F-167	c8	condition	keep	a departure that the specification's entry names
+F-167	c9	condition	keep	a departure that the specification's entry names
+F-171	c7	condition	keep	a departure that the specification's entry names
+F-171	c8	condition	keep	a departure that the specification's entry names
+F-171	c9	condition	keep	a departure that the specification's entry names
+F-171	c10	condition	keep	a departure that the specification's entry names
+F-173	c7	condition	keep	a departure that the specification's entry names
+F-173	c8	condition	keep	a departure that the specification's entry names
+F-174	c10	condition	keep	a departure that the specification's entry names
+F-174	c11	condition	keep	a departure that the specification's entry names
+F-174	c12	condition	keep	a departure that the specification's entry names
+F-176	c9	condition	keep	
+F-273	c7	condition	keep	a departure that the specification's entry names
+F-273	c8	condition	keep	a departure that the specification's entry names
+F-371	c5	requirement	keep	
+F-183	c5	condition	keep	why the vectors are hand-written
