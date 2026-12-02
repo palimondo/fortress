@@ -18,11 +18,18 @@ A row's status `POSITIVE-VERIFIED` marks a finding that the tree does something 
 
 ## One defect or several
 
-A defect is one thing broken or missing that one change to the tree repairs.
+The curator's test: a row holds several defects when it names two things that can each be fixed, tested and closed apart. Ask of each wrong behaviour that the row names: could a change repair it, and a test of it pass, while another behaviour of the row still fails its own test? If so, they are two defects, however the claim words them.
 
-- One defect: several symptoms, programs, cases or error messages of one cause; one behaviour that fails under both walk and the compiled path, since a row names the paths that show its defect; a note that adds a fact, a measure or a workaround about the same defect; a part already fixed, told as history.
-- Several defects: two or more things that separate changes would repair, so that a fix of one leaves the other open. Signs: two areas (for example the checker and the code generator), two constructs whose failures have different causes, or a second defect that the notes record beside the first.
-- Unsure: the text allows both readings. Say which two.
+- Several defects, whenever the row names any of these, in its claim or in its notes:
+  - two areas, for example the checker and the code generator, or walk and the checker;
+  - two constructs, positions or binding sites that fail at different places in the code, even where the claim states them as one limitation ("a name can be read only as a call argument", "stays generic at a return type or a field"); a row that names two error sites, two methods or two error messages from different code, names two defects;
+  - two missing declarations, for example two operators or two types missing from the prelude: each can be added apart;
+  - a defect beside an open question of design or orientation in another area, as a CONTESTED row can hold;
+  - a case that the row's reproducer or `XXX` test leaves out and that only a probe shows: a fix can turn the test green and leave it failing.
+- One defect: symptoms, programs or error messages that one change necessarily repairs together, because they fail at one place in the code; one behaviour that fails under both walk and the compiled path, since a row names the paths that show its defect; a note that adds a fact, a measure or a workaround about the same defect; a part already fixed, told as history.
+- Not a defect of the row: a reading that the row itself calls "not a row" or "a reading"; a behaviour that the row itself gives as a documented rule of walk or the checker; a cross-reference to a sibling row, which has its own row. Do not count these.
+- "Closes at the switch-over" or one shared fix in the future does not make two defects one: judge whether each can be fixed and tested apart.
+- Unsure: the text does not say whether two behaviours fail at one place in the code. Say which two, and what would settle it.
 
 ## The output line
 
