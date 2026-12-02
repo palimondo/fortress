@@ -19529,3 +19529,15 @@ rewritten
 rewritten
 
 | 624 | the code generator does not compile a function or a method with a varargs parameter: a top-level function stops with "Can't compile VarArgs yet", a … | FIXED | implementation gap (codegen) | `Specification/basic/functions.tex`, "Function Declarations", "Function Applications" | `ProjectFortress/one_library_tests/OneLibraryVarargsCount.test` | climb batch 10 rung C and its first skeptic | fixed `e9bc2ed3e`; under the selection; OneLibraryVarargsOverloaded, OneLibraryVarargsMethod, OneLibraryVarargsOperator and OneLibraryVarargsLocalFunction beside it. Against the compiler's prelude, which declares no ImmutableArray (P-37), the code generator still refuses a varargs declaration, 'Can't compile VarArgs yet: the library in use, CompilerLibrary, declares no ImmutableArray, the type of a varargs parameter' (compiler_tests/XXXVarargsCodeGeneration.test, XXXVarargsMethodCodeGeneration.test). Under the selection, an overloaded varargs method, or a generic varargs function, beside another of its name with as many parameters still stops (R-1086); full text: history, R-624 |
+
+### Row 262
+
+split into R-262 and R-1235; this row keeps the part on its new line
+
+| 262 | `wrapped` and `at` are **keywords** and cannot name a declaration, and a **local whose spelling is an imported name** is "Variable rows is already declared" — the unusable spellings in a component are the host's keywords plus every name it imports | NEGATIVE-VERIFIED | design limit (parser) | `basic/lexical-structure.tex`, "Reserved Words"; `basic/declarations.tex`, "Reach and Scope of Declarations" (no shadowing) | none | apl microgpt rung | siblings: R-8. The keywords are deliberate, `wrapped` being listed in `ProjectFortress/src/com/sun/fortress/parser/Keyword.rats:48`; the bar on shadowing an import is a design limit (`rows`: `explorations/apl/microgpt/checks/model_run.out.0`). Workaround: rename; the component's locals are `nr nc`. Probe `explorations/apl/microgpt/probes/x02_host.out.0`, in the parent of `1ee3b0bc5`. |
+
+### Row 1235
+
+split off R-262; the line it was split from
+
+| 262 | `wrapped` and `at` are **keywords** and cannot name a declaration, and a **local whose spelling is an imported name** is "Variable rows is already declared" — the unusable spellings in a component are the host's keywords plus every name it imports | NEGATIVE-VERIFIED | design limit (parser) | `basic/lexical-structure.tex`, "Reserved Words"; `basic/declarations.tex`, "Reach and Scope of Declarations" (no shadowing) | none | apl microgpt rung | siblings: R-8. The keywords are deliberate, `wrapped` being listed in `ProjectFortress/src/com/sun/fortress/parser/Keyword.rats:48`; the bar on shadowing an import is a design limit (`rows`: `explorations/apl/microgpt/checks/model_run.out.0`). Workaround: rename; the component's locals are `nr nc`. Probe `explorations/apl/microgpt/probes/x02_host.out.0`, in the parent of `1ee3b0bc5`. |
