@@ -6,8 +6,9 @@ A cold reader read your commits of the first task as a worker new to the reposit
 
 ## Each flag
 
-- **Fix it** if the passage would send a worker wrong or make it search. Take the fix that the flag proposes, or a better one. Before you state a fact in a fix, check it in its source: the entry (`explorations/coordinator/tools/facts-extract.sh 'F-315'`), the row (`git grep -n '^| 889 ' -- explorations/fortress-gap-ledger.md`) or the code.
+- **Fix it** if the passage would send a worker wrong or make it search. Take the fix that the flag proposes, or a better one. Before you state a fact in a fix, check it in its source: the entry (`explorations/coordinator/tools/facts-extract.sh 'F-315'`), the row (`git grep -n '^| 889 ' -- explorations/fortress-gap-ledger.md`) or the code. A fix in `references/revival-changes.md` that adds a sentence must pass the orientation's admission test, its three homes (`explorations/coordinator/tools/orientation/admission.md`): only a correction of a model's picture of Fortress, for workers in every area, with evidence of the mistake. Add no sentence that fails it: name its home in your report, a part and its section or a ledger row.
 - **Delete** a passage that names a question, item, batch, rung, review or record file as a rule's source, or gives a decision's status, as the cold-read brief proposes. Do the same for a lint hit.
+- **Delete** a passage that teaches a worker to live with a defect: a workaround, or a check to make before relying on a construct that a defect can break. Do not turn a flag into such a passage. Name the defect's row in your report, for the coordinator, who plans its fix, or say that no row holds it (P-180: a defect is fixed, not taught as a workaround).
 - **Leave it**, with its reason in your report, if the record does not settle it, if the flag is wrong, or if its fix would change what a rule means. A change of meaning is a decision not taken: name its alternatives.
 
 Take every flag of high or medium confidence. Take a low one where its fix is clear. Edit only the files that your first task changed, and another sentence only where your fix makes it false.
