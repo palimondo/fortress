@@ -18947,3 +18947,27 @@ split into R-65 and R-1185; this row keeps the part on its new line
 split off R-65; the line it was split from
 
 | 65 | Fortify typesets `SUM[m <- g] body` as `\sum\limits_{m \leftarrow g}` and `DOT` as `\cdot` | POSITIVE-VERIFIED | — | `Specification-1.0-frozen/basic/lexical-structure.tex:1466-1476`, "Rendering of Fortress Programs" | none | ours, astra, blinded | This is why R-5 (no Unicode `∑`) does not affect the rendered result. Probe `explorations/gap-ledger-probes/g14.fss`, output `g14.tex`, in the parent of `e879b6a44`. |
+
+### Row 99
+
+split into R-99 and R-1186, R-1187; this row keeps the part on its new line
+
+| 99 | the Meet Rule accepts four overload shapes: the library's `Vector[\RR64,n\]` beside `Matrix[\RR64,n,p\]` with `nat` parameters (through `Rank1 excludes Rank2`), a user trait declared `excludes { List[\ZZ32\] }`, a parameter of a user object type, and one `opr[k: Object]` with a `typecase` | POSITIVE-VERIFIED | — | `Specification-1.0-frozen/advanced/overloading.tex:258-262`, "Meet Rule"; `Specification-1.0-frozen/basic/trait-parameters.tex:339`, "Where Clauses" | none | run-b, run-b2 | siblings: R-33, R-214. The `nat` parameters are written after the operator. `x^T` and `M^T` both dispatch, on runtime-sized arrays, from one pair of declarations; the object-typed parameter works because walk counts an all-object-instance overload as distinct (`OverloadedFunction.java:486` at `052a7c3fe`); the `typecase` route is the only one that leaves both library types unchanged. Extends R-33 from user objects to the library's own generics. Probes `explorations/run-b/probes/worker/w01_transpose.fss` (parent of `ed6dafb52`), `explorations/run-b2/probes/g4e_excludes.fss`, `g4e_objwrap.fss`, `g4e_typecase.fss` (parent of `22ea0cd90`); full text: history, R-99 |
+
+### Row 1186
+
+split off R-99; the line it was split from
+
+| 99 | the Meet Rule accepts four overload shapes: the library's `Vector[\RR64,n\]` beside `Matrix[\RR64,n,p\]` with `nat` parameters (through `Rank1 excludes Rank2`), a user trait declared `excludes { List[\ZZ32\] }`, a parameter of a user object type, and one `opr[k: Object]` with a `typecase` | POSITIVE-VERIFIED | — | `Specification-1.0-frozen/advanced/overloading.tex:258-262`, "Meet Rule"; `Specification-1.0-frozen/basic/trait-parameters.tex:339`, "Where Clauses" | none | run-b, run-b2 | siblings: R-33, R-214. The `nat` parameters are written after the operator. `x^T` and `M^T` both dispatch, on runtime-sized arrays, from one pair of declarations; the object-typed parameter works because walk counts an all-object-instance overload as distinct (`OverloadedFunction.java:486` at `052a7c3fe`); the `typecase` route is the only one that leaves both library types unchanged. Extends R-33 from user objects to the library's own generics. Probes `explorations/run-b/probes/worker/w01_transpose.fss` (parent of `ed6dafb52`), `explorations/run-b2/probes/g4e_excludes.fss`, `g4e_objwrap.fss`, `g4e_typecase.fss` (parent of `22ea0cd90`); full text: history, R-99 |
+
+### Row 1187
+
+split off R-99; the line it was split from
+
+| 99 | the Meet Rule accepts four overload shapes: the library's `Vector[\RR64,n\]` beside `Matrix[\RR64,n,p\]` with `nat` parameters (through `Rank1 excludes Rank2`), a user trait declared `excludes { List[\ZZ32\] }`, a parameter of a user object type, and one `opr[k: Object]` with a `typecase` | POSITIVE-VERIFIED | — | `Specification-1.0-frozen/advanced/overloading.tex:258-262`, "Meet Rule"; `Specification-1.0-frozen/basic/trait-parameters.tex:339`, "Where Clauses" | none | run-b, run-b2 | siblings: R-33, R-214. The `nat` parameters are written after the operator. `x^T` and `M^T` both dispatch, on runtime-sized arrays, from one pair of declarations; the object-typed parameter works because walk counts an all-object-instance overload as distinct (`OverloadedFunction.java:486` at `052a7c3fe`); the `typecase` route is the only one that leaves both library types unchanged. Extends R-33 from user objects to the library's own generics. Probes `explorations/run-b/probes/worker/w01_transpose.fss` (parent of `ed6dafb52`), `explorations/run-b2/probes/g4e_excludes.fss`, `g4e_objwrap.fss`, `g4e_typecase.fss` (parent of `22ea0cd90`); full text: history, R-99 |
+
+### Row 697
+
+its citation of R-99 repointed to R-1187 at R-99's split
+
+| 697 | walk's load check counts two parameter lists as excluding when every parameter at which one differs is an object type, even an object below the other's type: `f(x: B): C` beside `f(x: C): B`, with `object C extends B`, loads and runs | NEGATIVE-VERIFIED | implementation gap (walk) | `advanced/overloading.tex`, "Subtype Rule" | `ProjectFortress/tests/XXXReturnRuleObjectParamWalk.fss` | POPL 2019 examples sorting | siblings: R-99, R-785, R-788. The team's `distinct \|= unequal && (allObjInstance1 \|\| allObjInstance2)` (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java:511` at c124c6b65; not for instances of one generic object that may coincide, `:439-444`) calls the pair excluding though `C` extends `B`, so return types go unchecked. The checker refuses it. The talk's slide 4 (`explorations/reviews/popl2019-examples.md`); with `trait C`, walk refuses. So `f(x: Number): ZZ32` beside `f(x: ZZ64): String` loads, `ZZ64` being an object. Removing the shortcut alone makes walk refuse the library's pairs whose more specific declaration writes no return type (R-785). |
