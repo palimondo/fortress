@@ -308,7 +308,7 @@ Moved here word for word at climb batch 22's landing, which brought phase 3 to i
 Rows on phase 3's road with no batch named, each row its own home:
 
 - R-487: the compiled checker checks a `comprises` clause at the closed trait's immediate subtypes only, the closure climb batch 7b's coverage proof assumes; F-72 states the checker's reading of such a clause for a generic subtrait, and this hole.
-- `where` clauses: only the forms the team wrote down are built (P-151, his answer of 16:42 UTC on 2026-10-16). Left, each in its row or item: R-773, with where an object's value parameters fall (review-queue item 177); R-774, R-777, R-470, R-868, R-869, R-870 and R-701; `Maybe`'s bare `Nothing` (P-90; R-331); and the text's `HasIdentity`, until which an empty `SUM` or `PROD` over another algebra fails under walk (P-78; R-436).
+- `where` clauses: only the forms the team wrote down are built (P-151, his answer of 16:42 UTC on 2026-10-16). Left, each in its row or item: R-773, with where an object's value parameters fall (review-queue item 177); R-774, R-777, R-470, R-868, R-1220, R-869, R-870 and R-701; `Maybe`'s bare `Nothing` (P-90; R-331); and the text's `HasIdentity`, until which an empty `SUM` or `PROD` over another algebra fails under walk (P-78; R-436).
 - Keyword parameters on both paths, parked beside `where` clauses as a language feature not built: R-652.
 - R-404, the `covariant` keyword's hole: the compiled checker accepts declaration-site variance, and neither path carries it to run time. Its two expected-failure tests, one compiled and one under walk, are owed in a batch rung; the keyword itself is future work, off microGPT's path (P-62).
 
