@@ -1,1 +1,1 @@
-{"agentType":"general-purpose","isBuiltIn":true,"description":"S26 workflow correction drafts","toolUseId":"toolu_01HXiPo8ePMuLXXGw7qnGn5R","spawnDepth":1,"requestShape":"background","requestNonInteractive":true,"model":"opus","effort":"xhigh","pickedEffortModel":"claude-opus-5-5"}
+{"agentType":"general-purpose","isBuiltIn":true,"description":"S26 workflow correction drafts","toolUseId":"toolu_01HXiPo8ePMuLXXGw7qnGn5R","spawnDepth":1,"requestShape":"background","requestNonInteractive":true,"model":"opus","effort":"xhigh","pickedEffortModel":"claude-opus-5-5","finished":true}

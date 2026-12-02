@@ -1,0 +1,1 @@
+{"agentType":"general-purpose","isBuiltIn":true,"description":"S22 cold read of fortress-repo changes","toolUseId":"toolu_01KocSQLYw2h9pRMxmcPZmAX","spawnDepth":1,"requestShape":"background","requestNonInteractive":true,"model":"opus","effort":"high","pickedEffortModel":"claude-opus-5-5"}
