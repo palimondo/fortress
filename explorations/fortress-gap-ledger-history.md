@@ -18875,3 +18875,9 @@ split off R-529; the line it was split from
 split off R-529; the line it was split from
 
 | 529 | on the compiled path `RR32` with `RR32` answers an `RR64`: `a + b`, `a - b`, `a / b`, `a MIN b`, `a MAX b`, `SQRT a` and `a^2` for two `RR32` values are `RR64`, where walk on the one library answers `RR32` | NEGATIVE-VERIFIED | library gap vs spec (prelude) | silent | none | climb batch 6.5b rung V | siblings: R-528. At c124c6b65 the prelude's `RR32` declares no arithmetic, order or `MIN`/`MAX` (`LibraryBuiltin/CompilerBuiltin.fss:992-994`), so both convert by `RR64`'s `coerce(x: RR32)` (`:933`) and its operator runs. Mixed `RR32` and `RR64` agree. `a MINMAX f`, `f` an `RR64`, does not compile, `MINMAX` being declared only on the integer types; walk answers `(1.5, 3.0) : RR64`. `e: RR32 = -0.0` is refused, the prelude's `FloatLiteral` declaring no prefix `-` (`CompilerBuiltin.fsi:479`). Closes at the switch-over. Probes `explorations/compile-ladder/rung-rr32-sibling/probes/comp/RR32Comp.comp.txt`, `probes/skeptic/SkDiffC.comp.txt`, in the parent of ab067d9b6; full text: history, R-529 |
+
+### Row 1175
+
+rewritten
+
+| 1175 | under walk, `SUM` over a user `Number` `W` runs the library's `SumReduction` at `W`, outside its bound `AdditiveGroup[\W\]`, and no check of the bound refuses it | CONTESTED | implementation gap (walk) | `Specification/basic/trait-parameters.tex`, "Type Parameters" | none | ours | siblings: R-30. R-30 recorded it as a reading, not a row, so whether it is a defect is unsettled. R-30's probe fails inside `SumReduction`'s `join(a: T, b: T): T = a + b` (`Library/FortressLibrary.fss:3448` at c124c6b65), 'Failed to find any matching overload, args = (W,W)', so walk ran it at `W`. Probe `explorations/gap-ledger-probes/g10.fss`, in the parent of e879b6a44. |

@@ -15,7 +15,7 @@ At a call of a generic function, walk infers the static arguments from the run-t
 
 A generic function passed as a value takes its instance from the arrow type that receives it: a parameter, a local variable declared with the type, or an assignment. So `app(half, v)` runs for `half[\nat n\](x: Vector[\RR64,n\]): Vector[\RR64,n\]` and `app(f: Vector[\RR64,3\] -> Vector[\RR64,3\], v: Vector[\RR64,3\])`. Where no arrow type receives it, or the arrow type leaves a static parameter open, the value stays generic. Walk then infers the static arguments at each application. The checker refuses such a program, so do not rely on this in a program for both paths (ledger R-1021). Walk departs from this in three cases:
 
-- An immutable top-level variable of arrow type, an object's field of arrow type and a declared arrow return type keep the generic value. So for a top-level `g: Vector[\RR64,3\] -> Vector[\RR64,3\] = half`, `g(w)` runs for a `w: Vector[\RR64,2\]` (ledger R-1019, R-1036).
+- An immutable top-level variable of arrow type, an object's field of arrow type and a declared arrow return type keep the generic value. So for a top-level `g: Vector[\RR64,3\] -> Vector[\RR64,3\] = half`, `g(w)` runs for a `w: Vector[\RR64,2\]` (ledger R-1019, R-1176, R-1036).
 - For `appT[\T\](f: T -> T, x: T)`, `appT(half, v)` is refused, 'Unification error': `v` fixes `T` by its run-time type. Write the static argument, as `appT(half[\3\], v)` (ledger R-1018).
 - A generic function declared inside a block stops at its declaration, whether it is passed or not: 'Missing type T' (ledger R-1020). Declare it at the top level.
 
