@@ -14,8 +14,11 @@ plan.md's stale list is cut:
                sections that it cites, each printed once at the end and cut at SECTION_BYTES
   rows.md      each gap-ledger row that the range opened, closed, rewrote or noted, with its claim
   cites.md     each other entry, review-queue item and INDEX line that names a changed entry or row, with
-               its file, its line and the sentence that names it; then, linked or not, the entries that
-               share terms with each changed entry (code spans and rows), for the sort's search by subject
+               its file, its line and the sentence that names it; each passage of the fortress-repo skill
+               (a line of SKILL.md or of a part under references/) and each line of its references/sources.md
+               that names one, with each row's change; then, linked or not, the skill's passages and the
+               entries that share terms with each changed entry (code spans and rows), for the sort's search
+               by subject, the entries last
   plan.md      PLAN.md's headings, the PLAN lines that the batch added, the other PLAN lines that name
                a changed entry or row, and the lines that look stale at AT: plan-moves.py --stale-at AT, each
                line whose own review-queue item is settled, each list of items that disagrees with the
@@ -394,7 +397,7 @@ def queue_items(text):
 
 
 def cites_md():
-    out = ['<!-- The record-landing workflow\'s evidence of what names a changed entry or row: each other FACTS or POSITIONS entry, review-queue item and INDEX line at %s that names an entry or a gap-ledger row that %s..%s changed, and the entries that share terms with a changed entry, linked or not, written by evidence.py. -->' % (AT, BASE, AT), '',
+    out = ['<!-- The record-landing workflow\'s evidence of what names a changed entry or row: each other FACTS or POSITIONS entry, review-queue item and INDEX line, and each passage of the fortress-repo skill and line of its sources.md, at %s that names an entry or a gap-ledger row that %s..%s changed, and the skill\'s passages and the entries that share terms with a changed entry, linked or not, written by evidence.py. -->' % (AT, BASE, AT), '',
            '# What names a changed entry or row', '',
            'The changed entries are those of `entries.md`, the changed rows those of `rows.md`. PLAN.md\'s lines are in `plan.md`. '
            'Each line below: the file and line, what it names, then each sentence that names it.', '']
@@ -431,7 +434,89 @@ def cites_md():
             out.append('- INDEX.md:%d, `%s`, names %s: %s' % (i, m.group(1) if m else '?', describe(ents, rows), ' | '.join(sentences_at(ln, spans))))
     if not n:
         out.append('None.')
-    return '\n'.join(out + shared())
+    live, terms, links, df = term_index()
+    return '\n'.join(out + skill_parts() + skill_shared(terms, df) + shared(live, terms, links, df))
+
+
+# ---------------------------------------------------------------- the fortress-repo skill
+
+SKILL = '.claude/skills/fortress-repo/'
+SKILL_SOURCES = 'references/sources.md'
+
+
+def skill_files():
+    """The fortress-repo skill's Markdown files at AT, from its folder: SKILL.md, the parts, then sources.md."""
+    r = git('ls-tree', '-r', '--name-only', AT, '--', SKILL)
+    files = [f[len(SKILL):] for f in r.stdout.split('\n') if f.endswith('.md')]
+    return sorted(files, key=lambda f: (f == SKILL_SOURCES, f != 'SKILL.md', f))
+
+
+def describe_rows(ents, rows):
+    """describe(), with each row's change from rows.md: R-5 (closed as FIXED), R-6 (rewritten: claim)."""
+    parts = [', '.join(ents)] if ents else []
+    if rows:
+        parts.append(', '.join('R-%d (%s)' % (n, ROW_CHANGES[n].replace(' (', ': ').rstrip(')')) for n in rows))
+    return ' and '.join(parts)
+
+
+def skill_parts():
+    """cites.md's parts on the skill: each passage of SKILL.md and of a part under references/, and each line of
+    references/sources.md, that names a changed entry or row."""
+    passages, src = [], []
+    for rel in skill_files():
+        head = None
+        for i, ln in enumerate(show(AT, SKILL + rel).split('\n'), 1):
+            if ln.startswith('## '):
+                head = ln[3:].strip()
+            ents, rows, spans = names(ln)
+            if not (ents or rows):
+                continue
+            said = ' | '.join(sentences_at(ln, spans))
+            if rel == SKILL_SOURCES:
+                src.append('- `%s:%d`, under "%s", names %s: %s' % (rel, i, head or 'no heading', describe_rows(ents, rows), said))
+            else:
+                passages.append('- `%s:%d` names %s: %s' % (rel, i, describe_rows(ents, rows), said))
+    return (['', "## The fortress-repo skill's passages", '',
+             'Each passage of the `fortress-repo` skill at %s (`%s`), one line of `SKILL.md` or of a part under `references/`, '
+             'that names a changed entry or row: the part and line, what it names, with each row\'s change as `rows.md` gives it, '
+             'then each sentence that names it.' % (AT, SKILL), '']
+            + (passages or ['None.'])
+            + ['', "## The skill's sources, `references/sources.md`", '',
+               'Each line of the skill\'s source map at %s that names a changed entry or row, under its heading. Under a heading '
+               'that names a part, such as "revival-changes.md", a line gives the sources of that part\'s passages; under a dated '
+               'heading, a line records a change and names its part. The passage that rests on the entry or row is in that part.' % AT, '']
+            + (src or ['None.']))
+
+
+def skill_shared(terms, df):
+    """cites.md's part on the skill's passages that share terms with a changed entry, linked or not."""
+    out = ['', "## The skill's passages that share terms with a changed entry, linked or not", '',
+           'For each entry of `entries.md` that stands at %s: each passage of the skill\'s `SKILL.md` and parts, not '
+           '`references/sources.md`, that shares with it one term that at most %d entries hold, a term as in the last part. '
+           '"linked" marks a passage that names the entry. At most %d for each entry, those with the most shared terms first. '
+           'Search further with `git grep -n -w WORD -- %s`.' % (AT, COMMON, SHARE_MAX, SKILL), '']
+    passages = []
+    for rel in skill_files():
+        if rel != SKILL_SOURCES:
+            for i, ln in enumerate(show(AT, SKILL + rel).split('\n'), 1):
+                ts = terms_of(ln)
+                if ts:
+                    passages.append(('%s:%d' % (rel, i), ts, {k for k, _ in entries_named(ln, KEYS)}))
+    n = 0
+    for k in CHANGED:
+        if k not in terms:
+            continue
+        mine = {t for t in terms[k] if df[t] <= COMMON}
+        hits = [(-len(mine & ts), j, where, sorted(mine & ts), k in named) for j, (where, ts, named) in enumerate(passages) if mine & ts]
+        if not hits:
+            continue
+        n += 1
+        hits.sort()
+        out.append('- %s: %s' % (k, '; '.join('`%s` (%s%s)' % (where, clip(', '.join(s), 160), '; linked' if linked else '')
+                                              for _, _, where, s, linked in hits[:SHARE_MAX])))
+    if not n:
+        out.append('None.')
+    return out
 
 
 # ---------------------------------------------------------------- the entries that share terms, linked or not
@@ -446,11 +531,16 @@ def terms_of(text):
     return {'`%s`' % s.strip() for s in SPAN.findall(text)} | {'R-%d' % n for n, _ in rows_named(text)}
 
 
-def shared():
+def term_index():
+    """(the entries at AT, each entry's terms, each entry's pointers, how many entries hold each term)"""
     live = [e for k, name in R.FILES.items() for e in R.RecordFile(k, name, show(AT, COORD + name)).entries if e.key]
     terms = {e.key: terms_of(e.line) for e in live}
     links = {e.key: {'%s-%s' % (m.group(1), m.group(2)) for m in R.POINTER.finditer(e.line)} for e in live}
     df = collections.Counter(t for ts in terms.values() for t in ts)
+    return live, terms, links, df
+
+
+def shared(live, terms, links, df):
     out = ['', '## The entries that share terms with a changed entry, linked or not', '',
            'For each entry of `entries.md` that stands at %s: each other entry that shares with it two terms, one gap-ledger row, '
            'or one term that at most three entries hold. A term is a code span of four characters or more, or a row that the '
