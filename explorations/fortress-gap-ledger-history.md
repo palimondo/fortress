@@ -18881,3 +18881,15 @@ split off R-529; the line it was split from
 rewritten
 
 | 1175 | under walk, `SUM` over a user `Number` `W` runs the library's `SumReduction` at `W`, outside its bound `AdditiveGroup[\W\]`, and no check of the bound refuses it | CONTESTED | implementation gap (walk) | `Specification/basic/trait-parameters.tex`, "Type Parameters" | none | ours | siblings: R-30. R-30 recorded it as a reading, not a row, so whether it is a defect is unsettled. R-30's probe fails inside `SumReduction`'s `join(a: T, b: T): T = a + b` (`Library/FortressLibrary.fss:3448` at c124c6b65), 'Failed to find any matching overload, args = (W,W)', so walk ran it at `W`. Probe `explorations/gap-ledger-probes/g10.fss`, in the parent of e879b6a44. |
+
+### Row 8
+
+split into R-8 and R-1180; this row keeps the part on its new line
+
+| 8 | `value`, `at`, `type`, `unit`, `of`, `most`, `label` … are reserved words | NEGATIVE-VERIFIED | design limit (parser) | `basic/lexical-structure.tex`, "Reserved Words" (86 reserved words, `label` among them; the list is generated at the specification's build from `SpecData/tables/fortress-keywords`) | none | blinded, run-c | siblings: R-262. `value = 3` → `Syntax Error`. Workaround: rename (`tag`). A *parameter* named `label` is rejected twice with `Missing label from a label expression.`, at the parameter's own position (`5:6-9`) and at its use (`5:44-47`), a message about the `label` expression rather than about the name: that diagnostic is an implementation gap (`explorations/run-c/probes/g148_label.fss`). Run C's row 148 is merged here, so the numbering skips 148 and `run-c/gaps.md`'s row 148 resolves to this row. Probe `explorations/gap-ledger-probes/g08.fss`, in the parent of `e879b6a44`. full text: history, R-8 |
+
+### Row 1180
+
+split off R-8; the line it was split from
+
+| 8 | `value`, `at`, `type`, `unit`, `of`, `most`, `label` … are reserved words | NEGATIVE-VERIFIED | design limit (parser) | `basic/lexical-structure.tex`, "Reserved Words" (86 reserved words, `label` among them; the list is generated at the specification's build from `SpecData/tables/fortress-keywords`) | none | blinded, run-c | siblings: R-262. `value = 3` → `Syntax Error`. Workaround: rename (`tag`). A *parameter* named `label` is rejected twice with `Missing label from a label expression.`, at the parameter's own position (`5:6-9`) and at its use (`5:44-47`), a message about the `label` expression rather than about the name: that diagnostic is an implementation gap (`explorations/run-c/probes/g148_label.fss`). Run C's row 148 is merged here, so the numbering skips 148 and `run-c/gaps.md`'s row 148 resolves to this row. Probe `explorations/gap-ledger-probes/g08.fss`, in the parent of `e879b6a44`. full text: history, R-8 |
