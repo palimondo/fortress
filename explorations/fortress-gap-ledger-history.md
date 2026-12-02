@@ -19091,3 +19091,15 @@ split into R-175 and R-1196; this row keeps the part on its new line
 split off R-175; the line it was split from
 
 | 175 | top-level declarations may be written untyped and several to a line, separated by semicolons: `nEmbd = 16; blockSize = 16; nHead = 4` and `epsilon = 10.0^(-5); lr0 = 0.01` bind, each with its literal's type (`ZZ32`, `RR64`), and compose in arithmetic | POSITIVE-VERIFIED | — | `basic/declarations.tex`, "Kinds of Declarations"; `basic/expressions/blocks.tex`, "Do Expressions" (the semicolon as a separator) | none | run-c4 | Output (`run.txt` beside the probe): `ints 16 16 4 4 27 26 product 256` / `floats 1.0E-5 0.01 0.85 0.99 1.0E-8 1000 sqrt 2.0 lr 0.00997` / `typed use 16 0.6141249999999999`, so `nEmbd blockSize` is 256, `SQRT (1.0 headDim)` is 2.0 and `beta1^3` is a float. An alternative to tuple bindings (R-152), set aside in the model because the APL sub-language expands a strand assignment to a tuple binding (`explorations/run-c4/design.md`). The model in this form passes its 40 checks with the same losses (`threads1.txt` and `smoke.txt` beside the probe). Probe `explorations/run-c4/probes/semicolon/SemiTop.fss`, in the parent of `11bf69c39`. full text: history, R-175 |
+
+### Row 178
+
+split into R-178 and R-1197; this row keeps the part on its new line
+
+| 178 | a component need not repeat the parameter types of the functions its api declares: `matName(i) = …`, `step(p, b) = …`, `adam(p, m, v, g, t, lr) = …` beside an api that types them compile and run, as does `corpus = loadCorpus(…)` beside `corpus: Corpus` in the api | POSITIVE-VERIFIED | — | `basic/components/components.tex`, "Components and APIs" (api and component correspondence) | none | run-c4 | Variants `F` and `D` (beside it, output in each `run.txt`) print the typed control's five losses to the last digit. The api carries the contract once. R-173 is the neighbour on the same boundary: there an api-declared object is constructed and used through the api; here the component's own definitions are checked against the api's types without repeating them. Probe `explorations/run-c4/probes/types/F`, in the parent of `11bf69c39`. |
+
+### Row 1197
+
+split off R-178; the line it was split from
+
+| 178 | a component need not repeat the parameter types of the functions its api declares: `matName(i) = …`, `step(p, b) = …`, `adam(p, m, v, g, t, lr) = …` beside an api that types them compile and run, as does `corpus = loadCorpus(…)` beside `corpus: Corpus` in the api | POSITIVE-VERIFIED | — | `basic/components/components.tex`, "Components and APIs" (api and component correspondence) | none | run-c4 | Variants `F` and `D` (beside it, output in each `run.txt`) print the typed control's five losses to the last digit. The api carries the contract once. R-173 is the neighbour on the same boundary: there an api-declared object is constructed and used through the api; here the component's own definitions are checked against the api's types without repeating them. Probe `explorations/run-c4/probes/types/F`, in the parent of `11bf69c39`. |
