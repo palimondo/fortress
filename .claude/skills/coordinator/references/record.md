@@ -21,12 +21,12 @@ An entry reads on its own. A reader who knows the language, or can look it up in
 - Give as an entry's reason the ground of its own case, such as the specification's text, the library's code or a measurement. Never give a rule that holds for every decision, such as the team's later word (P-26).
 - POSITIONS holds only the curator's decisions. A choice that a worker made and landed without the curator's word is a fact about the tree. Its FACTS entry says that a worker chose it. If the choice is consequential, its review-queue item names that entry.
 - An entry states the present, or what holds for all time. It holds no plan and no status: no state words such as "Built." or "Still to build:", no PLAN phase or item, no review-queue item, and no words that it waits for the curator's review. PLAN and the review queue name the entries that their items concern.
-- If the tree does not yet do what a decision or the team's design asks, the missing part is a row of the gap ledger. The entry may name it as "row N", with a few words on what the row holds. In an entry, "row N" always names a row of the gap ledger.
+- If the tree does not yet do what a decision or the team's design asks, the missing part is a row of the gap ledger. The entry may cite the row as `R-307`, with a few words on what the row holds.
 - A pointer that stays in an entry carries a few words on what it holds, such as a ledger row's subject. A bare list of numbers goes to the history.
 - A handle that only made sense in a past conversation, such as "answer 9", goes to the history.
 - Quote the curator only where the exact words are the decision. Otherwise condense the words into the position, keeping the part of the rule that cuts. Check the condensed text against the words before you write it. The dictated words go to the history, with their time.
 - A count that each landing changes has one entry with its current value, what it counts, the kinds with the largest share, and how to read a move. Other entries give its number. A count from one measurement says so.
-- An entry holds one claim that can be kept up to date on its own, with its conditions, exceptions and evidence. Split an entry when its claims answer different questions and change apart. Before you split, look for an entry that already holds the claim, and move the text there. After a split, grep the record for the old number, and repoint each pointer that meant the claim that moved.
+- An entry holds one claim that can be kept up to date on its own, with its conditions, exceptions and evidence. Add a claim on another subject as an entry of its own, never into an existing entry. Split an entry when its claims answer different questions and change apart. Before you split, look for an entry that already holds the claim, and move the text there. Split with `record.py split`: it lists each pointer to the entry for you to judge, as `fortress-repo`'s records part says for a row, and repoints them.
 - If several entries together establish a conclusion that workers keep working out again, make it a sentence of the entry that owns its subject, with pointers to the entries it rests on. The pass updates it when one of them changes. Add a new entry only if no entry owns it. Leave a conclusion nobody has checked in its report, out of the entries.
 - Keep an entry near 600 characters. This is a check, not a cap, and no reason to split: an entry may pass it if a question below keeps a sentence.
 - Write halfway to ASD-STE100.
@@ -62,7 +62,7 @@ Before you write or check the first entries of a consolidation, read the five wo
 
 - `git log -S'F-87' --oneline -- explorations/coordinator/FACTS.md` lists the commits that touched an entry.
 - To read a history in depth, or a report's passage, send a Sonnet scout. The provenance lines tell it where to dig.
-- `record.py`'s header gives its usage. `add`, `set`, `merge`, `remove` and `apply` write; each needs `--from PATH#HEADING` or `--note WHY`. The tool stamps the time and copies the earlier line to the history.
+- `record.py`'s header gives its usage. `add`, `set`, `merge`, `split`, `remove` and `apply` write; each needs `--from PATH#HEADING` or `--note WHY`. The tool stamps the time and copies the earlier line to the history.
 - Before every commit, run `record.py check --base <the commit before your edits>`. It shows that nothing was lost, and reports each entry over 600 characters.
 - Commit the record file and its history together.
 - Write a decision into POSITIONS in the next commit after the curator states it. A proposal of yours enters only at the curator's yes.
@@ -99,7 +99,14 @@ A consolidation runs the pass over whole sections. After a batch lands, the reco
 
 ## The consolidation tools
 
-Four Workflow scripts keep the record and the worker skill current and readable. Each one's README says how to run it and what to do with its output. Give a run only its arguments and the input files that its README names. Add no rules of your own over the tool's briefs, and change the briefs only where its README says to, such as their paths. If the briefs do not fit the job, propose their change to the curator. Decide the open questions of the runs as any decision: only a consequential one goes in the review queue.
+Four Workflow scripts keep the record and the worker skill current and readable. Each one's README says how to run it and what to do with its output. Give a run only its arguments and the input files that its README names. Add no rules of your own over the tool's briefs, and change the briefs only where its README says to, such as their paths. If a tool fails its job, correct it in this order:
+
+1. Find out why it fails, by a systematic analysis of its runs.
+2. Propose the correction to the curator, and prove it in a pilot.
+3. Run the corrected tool over the whole record, as a batch.
+4. Run the same pieces at every landing after that.
+
+Decide the open questions of the runs as any decision: only a consequential one goes in the review queue.
 
 Pick the tool by the job:
 
@@ -113,6 +120,6 @@ Pick the tool by the job:
 
 - Give each new note under `explorations/` one line in INDEX, from its header comment's first sentence.
 - Put a run's working files in an `evidence/` folder beside its results file: its briefs, chunks and checks, and the worker reports that the results draw on. Move them there with `git mv` once the results are judged. Only the results file gets an INDEX line. `check-index.sh` skips evidence folders. Do not add a folder's name to its list to let the folder pass.
-- The gap ledger keeps its rows in topic sections. A row keeps its number for good. `explorations/coordinator/tools/ledger.py` is the only way to write it. Other views, such as `explorations/apl/lessons.md`, are derived from it.
+- The gap ledger keeps its rows in topic sections. A row keeps its number for good. `explorations/coordinator/tools/ledger.py` is the only way to write it, and its `split` divides a row (`fortress-repo`'s records part). Other views, such as `explorations/apl/lessons.md`, are derived from it.
 - Split a rewrite of the ledger among small workers, each with a slice of rows that it can hold. Run a duplicate search first, as its own step.
 - Ask the curator before you regroup the ledger's rows or derive its views again.

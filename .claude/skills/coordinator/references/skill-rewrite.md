@@ -12,7 +12,7 @@ The skills are written for a reader new to the repository, which every agent is.
 
 1. Draft the outline first, with a home for every rule that moves.
 2. Have the writer write each part whole, by the seven principles of `explorations/reviews/skills-writing-principles.md`. A rewrite is never longer than the text that it replaces.
-3. Run a cold read. Review its flags, and have the writer fix them. Only then have a worker put a change that waits for the curator's yes on the page of skill drafts (step 4).
+3. Run a cold read. Review its flags. If a flag's fix would be a list of cases, decline the flag, or meet it with a principle that covers the cases. Have the writer fix the flags that you keep. Only then have a worker put a change that waits for the curator's yes on the page of skill drafts (step 4).
 4. Land the change after its cold read, unless it waits for the curator's yes (`SKILL.md`, "The curator's role and decisions"). Put a change that waits under "Proposed changes" on the page of skill drafts: one item for each section that it rewrites, a whole part included, each with its new text whole, in the form of `SKILL.md`, "Pages".
 5. Brief each comment of the curator to the writer, rather than rewrite it yourself. A comment marks a problem area: the writer fixes its paragraph or section, with the whole skill in mind.
 6. Settle the writer's minor decisions from the record. `SKILL.md`, "The curator's role and decisions", says which changes wait for the curator, and how a new rule is named.
