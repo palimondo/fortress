@@ -116,7 +116,7 @@ identity beyond its name: a `+$RTTIc` beside `3$RTTIc`, answering
 `runtimeSupertypeOf` for a symbol never compared to another symbol at run
 time. It looks buildable (an `RTTI` subclass with an unused `javaRep`,
 like `VoidRTTI`), but it would add a class per operator literal for a value
-nothing reads, undoing `isOprKind` for no measured gain — R-366's own
+nothing reads, undoing `isOprKind` for no measured gain — row 366's own
 fix, design A's three `ONLY` lines (FACTS, 2026-09-24), is smaller. The
 opposite move, giving `nat` the name-only treatment `opr` has had since
 2011, is what design A in the size probes already is — and needs less
@@ -125,7 +125,7 @@ machinery than `opr` once did, because a size's use in value position
 
 Nothing on the microGPT path, and neither library, declares an `opr`
 static parameter (established fact, not re-checked here); deferring the
-unification question costs nothing. It reads as a ledger row — R-366's
+unification question costs nothing. It reads as a ledger row — row 366's
 own fix, plus a note that `isOprKind` is the run time's only kind
 predicate and that no general "kind of static parameter" abstraction was
 ever built on either path — rather than a decision to take now.
