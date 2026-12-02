@@ -1,0 +1,118 @@
+row	section	found_by	added_commit	added_date	disposition	target	reason	needs_run	entries_citing	open_rows_citing	living_file_lines	other_file_lines
+16	1	review	b9c8ee33e	2026-09-08	RETIRE	no consumer	a past run checked that ordinary numerals and subscripted names lex; not a gap; numerals are F-304, F-397 and the suites'	no	-	-	-	35
+34	1	ours, review	b9c8ee33e	2026-09-08	COVERED	tests/transposition.fss	the team's gated test declares `opr (x:Number)^T` and runs it	no	-	-	-	15
+93	1	run-b2	6f97fe3af	2026-09-09	COVERED	tests/setterTest.fss	the team's gated test binds the prime-marked name `tuple'`	no	-	-	-	18
+149	1	run-c	ab3507e17	2026-09-14	COVERED	model program	both model programs declare `opr (m: Matrix[\RR64,r,c\])^T[\nat r, nat c\]` (run-c4/src/FlatArrays.fss:50, apl/mg/MicroGptApl.fss:35); checked by mg-run.sh, by hand, not gated	no	-	R-150, R-166	-	12
+175	1	run-c4	0c9e52f66	2026-09-14	RETIRE	no consumer	semicolon-separated untyped top-level bindings: the specification's syntax, not a gap; the model chose tuple bindings	no	-	-	-	32
+176	1	run-c4	0c9e52f66	2026-09-14	RETIRE	no consumer	walk takes untyped parameters as the specification allows; the open half is the compiled refusal, R-405 and F-266	no	-	R-177, R-300	-	15
+178	1	run-c4	0c9e52f66	2026-09-14	COVERED	F-370, F-254	a component takes the types its declaration leaves out from the exported api; the entries state it for the compiled checker, walk ran it in C4	no	-	R-177	-	12
+301	1	run-c4 vocabulary	b176a4b79	2026-09-16	COVERED	F-363	a superscript after a dotted access or a parenthesised call parses on both paths; R-144 names the workaround	no	-	R-144	-	13
+28	2	ours	b9c8ee33e	2026-09-08	COVERED	F-20	sizes are values at run time that check shapes; a user `nat`-parameter object is the plain case	no	-	-	-	37
+300	2	run-c4 vocabulary	b176a4b79	2026-09-16	RETIRE	untrue in part	its `fill` half is false since `fill` takes a value (F-158); the functional method as a `map` argument rests on a September run, and F-367 now states functions as values	yes	-	-	-	4
+613	2	climb batch 9 rung W's second skeptic; batch 10 rung W	833420ce4	2026-10-03	LEDGER	own row, status CONTESTED	D5's reach is open (PLAN, "Climb batch 9, listed for his review"); a gated test pins today's answer; the template calls an unsettled row CONTESTED	no	-	-	-	22
+115	3	run-b2	6f97fe3af	2026-09-09	COVERED	F-375; tests/NonValueBelowValueTypeWalk.fss	walk's value-type check refuses a reference object below a value trait; its other half, the stale note at the head of Specification/basic/traits.tex:15-16, needs its own row or a revision before the close	no	-	R-112, R-118	-	29
+116	3	run-b2	6f97fe3af	2026-09-09	RETIRE	no consumer	a settable field of a value object rebuilds it: run-b2's route to a complex type, which no work now needs (complex numbers are not built)	yes	-	-	-	7
+117	3	run-b2	6f97fe3af	2026-09-09	RETIRE	no consumer	run-b2's own `Mat` carrier; superseded by the library's `Vector` and `Matrix` (F-152)	no	-	-	-	3
+129	3	run-b	6f97fe3af	2026-09-09	RETIRE	no consumer	run-b's lazily allocated adjoint, a technique of a retired engine	no	-	-	-	1
+130	3	run-b, run-c2	6f97fe3af	2026-09-09	RETIRE	no consumer	a trailing varargs parameter under walk; the compiled reading is F-86; no work builds on the walk run	no	-	R-106	-	16
+131	3	run-b2	6f97fe3af	2026-09-09	RETIRE	no consumer	untyped lambda parameters, as the specification allows; R-164 holds the open half	no	-	R-164, R-176, R-177, R-300	-	14
+132	3	run-b2	6f97fe3af	2026-09-09	LEDGER	fold into R-30	R-30's notes name it as the api counterpart that crosses the boundary; its words go into R-30's notes	no	-	R-30, R-83, R-173, R-215	-	20
+151	3	run-c	ab3507e17	2026-09-14	LEDGER	fold into R-83	one of the runs that did not reproduce CONTESTED R-83, whose notes already name it	no	-	R-83, R-173	-	17
+152	3	run-c, run-c2	ab3507e17	2026-09-14	COVERED	F-398, F-369; tests/TopLevelTupleBindingOnceWalk	a top-level tuple binding runs its right side once, on both paths	no	-	R-150, R-175, R-1011	explorations/coordinator/review-queue.md:944	62
+173	3	run-c3	2d1b4a792	2026-09-14	COVERED	model program; F-120	C4's api declares `object Corpus` (run-c4/src/FlatData.fsi:12) and the top-level `corpus: Corpus` (MicroGptFlat.fsi:16); F-120 holds the compiled half	no	-	R-178	-	5
+31	4	ours (the merge)	b9c8ee33e	2026-09-08	LEDGER	fold into R-30	R-30's workaround: a functional method crosses the boundary	yes	-	R-30	explorations/apl/mg/AplMgSyntax.fsi:55	57
+33	4	ours, blinded, review	b9c8ee33e	2026-09-08	RETIRE	no consumer	two unrelated or excluding carriers take both juxtaposition directions; the exclusion rule is F-44 and F-258	no	-	R-99	-	32
+36	4	ours	b9c8ee33e	2026-09-08	RETIRE	unconfirmed	what `AdditiveGroup` and `MultiplicativeRing` give a user type was run before the flat tower (F-131); F-152 holds what `Vector` and `Matrix` inherit	yes	-	R-37	-	20
+38	4	ours	b9c8ee33e	2026-09-08	RETIRE	untrue	`Number` declares nothing now (F-324), so there is no `Number.SQRT` to coexist with	no	-	-	-	10
+99	4	run-b, run-b2	6f97fe3af	2026-09-09	RETIRE	unconfirmed	four shapes accepted by walk's Meet Rule check at 052a7c3fe; that check was rewritten since (F-252, F-257, F-274, F-375); the library route is R-214's	yes	-	R-33, R-149, R-214, R-697	-	20
+161	4	run-c2	2d1b4a792	2026-09-14	RETIRE	unconfirmed	user `+ - MAX` between an array and a scalar now meet the library's own scalar extension (F-119, P-88), and C4 dropped its `MAX` pair when the check refused it (F-269)	yes	-	R-172, R-292, R-293, R-294, R-295	explorations/apl/mg/FlatArrays2.fsi:11	40
+171	4	run-c3	2d1b4a792	2026-09-14	LEDGER	fold into R-164	R-164's notes call it the positive half; its workaround is to type the lambda	no	-	R-164, R-176, R-285	explorations/apl/lessons.md:89, explorations/apl/mg/AplMgSyntax.fsi:10, explorations/apl/mg/DESIGN.md:15	30
+172	4	run-c3	2d1b4a792	2026-09-14	RETIRE	unconfirmed	twenty-four user operators beside the library's; the library now declares the scalar `+ - MIN MAX` (F-119) and walk checks two or more declarations against it (F-269)	yes	-	R-161, R-295	-	13
+185	4	apl rung 1	0c9e52f66	2026-09-14	RETIRE	unconfirmed	verified on the retired first library; the one library now declares `EQV` and `NEQV` over booleans (F-403)	yes	-	R-278	-	8
+214	4	apl redesign	0c9e52f66	2026-09-14	COVERED	F-20; compiler_tests/NatRtDisp.test	sizes inferred from a runtime-built array dispatch by rank, gated on the compiled path; F-20 cites the row	no	F-20	R-97, R-99, R-225	explorations/apl/lessons.md:95, explorations/apl/mg/elemwise_rank_probe.fss:3	65
+215	4	apl redesign	0c9e52f66	2026-09-14	LEDGER	fold into R-30	R-30's notes name it: a user call site sees an api's top-level `opr`	yes	-	R-30	explorations/apl/lessons.md:117	9
+218	4	apl redesign	0c9e52f66	2026-09-14	RETIRE	held by apl/lessons.md	an APL-base technique; the numbers' `=` changed since (F-324), so its library side is unconfirmed	yes	-	R-237, R-255	explorations/apl/lessons.md:73	22
+219	4	apl redesign	0c9e52f66	2026-09-14	LEDGER	own row, status FIXED	a defect the ledger pass found gone and rewrote as POSITIVE-VERIFIED (4af0c03c6) because its fix is not bisected; it is a fixed row	no	-	R-199, R-214, R-223	explorations/apl/lessons.md:97, explorations/apl/lessons.md:111	56
+225	4	apl rung 2	0c9e52f66	2026-09-14	RETIRE	held by apl/lessons.md	an APL-base technique (one overload per index rank); the excluding pair is the library's own	no	-	R-214	explorations/apl/lessons.md:95, explorations/apl/lessons.md:97	5
+233	4	apl rung 3	0c9e52f66	2026-09-14	RETIRE	held by apl/lessons.md	an inventory of APL glyphs the operator table takes, a technique of the APL base	no	-	R-232, R-278	explorations/apl/lessons.md:73	8
+234	4	apl rung 3	0c9e52f66	2026-09-14	RETIRE	held by apl/lessons.md	an untyped lambda dispatches on its arguments at the call: run-time dispatch on every argument, as the skill states	no	-	-	explorations/apl/lessons.md:85	1
+248	4	apl rung 4	0c9e52f66	2026-09-14	RETIRE	held by apl/lessons.md	an APL-base technique (result rank by overload resolution)	no	-	-	-	4
+249	4	apl rung 4	0c9e52f66	2026-09-14	RETIRE	untrue	`RR64` declares `opr TIMES` (Library/FortressLibrary.fsi:342), `TIMES` being `×`; the row says it was not re-run	no	-	R-254	-	5
+252	4	apl rung 5	0c9e52f66	2026-09-14	RETIRE	held by apl/lessons.md	an APL-base technique (tuples as strands)	no	-	R-258	explorations/apl/lessons.md:107	10
+259	4	apl microgpt rung	2d695efa4	2026-09-14	RETIRE	no consumer	the retired `apl/microgpt` program's host call; the model's APL program is `apl/mg`	no	-	-	-	2
+295	4	run-c4 vocabulary	b176a4b79	2026-09-16	RETIRE	unconfirmed	a user `+` generic in the element type beside the library's; the library now declares that `+` itself (F-119)	yes	-	R-161, R-292	-	23
+296	4	run-c4 vocabulary	b176a4b79	2026-09-16	COVERED	F-269, F-155	walk checks one program declaration of a library operator name against nothing; two are checked	no	-	R-298	-	13
+615	5	climb batch 10 rung W's skeptic	833420ce4	2026-10-03	LEDGER	own row, status CONTESTED	whether "overridden" excludes a declaration inherited by another path is open for the curator (PLAN, "Climb batch 10"); a gated test pins today's answer	no	-	-	ProjectFortress/tests/FunctionalMethodOverrideOtherPathWalk.fss:4, explorations/coordinator/PLAN.md:401	49
+174	7	run-c3	2d1b4a792	2026-09-14	COVERED	skill	revival-changes.md:116 states that `/` on two integers answers a `QQ`, `7 / 2` is `7/2`, and how to get a float; still declared (Library/FortressLibrary.fsi:503, :639)	no	-	-	-	28
+189	7	apl rung 1	0c9e52f66	2026-09-14	RETIRE	no consumer	APL integer display, verified on the retired first library	no	-	-	-	3
+41	8	ours, astra, blinded	b9c8ee33e	2026-09-08	LEDGER	fold into R-40	Σ extended by replacement is R-39 and R-40's workaround; the library's `SUM` changed since (F-59), so its words need a run first	yes	-	R-42, R-103, R-137, R-814	explorations/coordinator/PLAN.md:90, explorations/coordinator/PLAN.md:187, explorations/coordinator/PLAN.md:250, explorations/coordinator/review-queue.md:24, explorations/coordinator/review-queue.md:439, explorations/coordinator/review-queue.md:440, explorations/coordinator/review-queue.md:444	125
+43	8	review	b9c8ee33e	2026-09-08	LEDGER	fold into R-40	extension by addition works for `BIG MAX`: R-40's contrast	yes	-	-	explorations/coordinator/review-queue.md:1291	73
+46	8	ours	b9c8ee33e	2026-09-08	RETIRE	no consumer	a user reduction through `__generate`, alike at 1 and 4 threads, a past run's check	no	-	-	explorations/coordinator/review-queue.md:1291	16
+47	8	ours, blinded	b9c8ee33e	2026-09-08	LEDGER	fold into R-100	what `ZeroIndexed` and `DelegatedIndexed` give a carrier is the context of R-100's caveat	yes	-	R-221	-	44
+48	8	ours	b9c8ee33e	2026-09-08	RETIRE	no consumer	comprehensions keep natural order, as the specification says	no	-	-	explorations/coordinator/review-queue.md:1291	22
+103	8	run-b	6f97fe3af	2026-09-09	LEDGER	fold into R-40	one dispatching nullary `SUM` serves numbers and user objects: sharpens R-40's workaround	yes	-	-	-	3
+160	8	run-c2	2d1b4a792	2026-09-14	RETIRE	no consumer	the prefix `SUM v` works; its contrast, R-102, is FIXED	no	-	-	-	7
+264	8	apl microgpt rung	2d695efa4	2026-09-14	RETIRE	no consumer	two retired programs' last digits differ by fold order; not a gap	no	-	-	-	1
+52	9	ours	b9c8ee33e	2026-09-08	RETIRE	unconfirmed	P-160 holds the decision (a program's number type below `Number`); the arrays' bound is now `Number` and `MultiplicativeRing` (F-151), which the probe's `Value` may not meet	yes	-	-	-	32
+55	9	ours	b9c8ee33e	2026-09-08	COVERED	F-157	a view object extending `Vector` is the language's view idiom; R-54 names it as the workaround	no	-	R-54, R-150, R-226	explorations/apl/lessons.md:95	36
+57	9	ours	b9c8ee33e	2026-09-08	COVERED	F-229	`array1` and `array2` give a vector and a matrix at the number types	no	-	-	-	14
+105	9	run-b	6f97fe3af	2026-09-09	RETIRE	no consumer	vector pasting at run-time sizes, a run-b check	yes	-	-	-	7
+110	9	run-b	6f97fe3af	2026-09-09	LEDGER	fold into R-56	R-56's notes name it as the workaround	no	-	R-56	-	6
+150	9	run-c	ab3507e17	2026-09-14	COVERED	F-157	a six-line `Matrix` view over a slice: the view idiom F-157 states, which C4 uses	no	-	R-25, R-149, R-170	-	39
+170	9	run-c3	2d1b4a792	2026-09-14	COVERED	F-157	`assign` writes through the view's `put`; F-157's get-and-put idiom	no	-	R-169	-	9
+224	9	apl rung 2	0c9e52f66	2026-09-14	COVERED	skill	an array parameter is the caller's object, written through `put` (SKILL.md, "The compiled runtime" and "Parallelism and mutable state")	no	-	-	explorations/apl/lessons.md:53	4
+226	9	apl rung 2	0c9e52f66	2026-09-14	COVERED	F-157	a user row view keeps the vector algebra; R-54 names the workaround	no	-	R-54, R-298	explorations/apl/lessons.md:95	18
+246	9	apl rung 4	0c9e52f66	2026-09-14	RETIRE	held by apl/lessons.md	rank-3 views of the APL base; R-292 holds the gap	no	-	-	explorations/apl/lessons.md:95	12
+281	9	apl feasibility	dcf6084ac	2026-09-15	RETIRE	no consumer	the APL feasibility study's array library, superseded by apl/base and apl/mg	no	-	R-280, R-282	-	10
+134	10	run-b2	6f97fe3af	2026-09-09	RETIRE	no consumer	`Map.union` with a combiner, a library api run-b2 used	no	-	R-96	-	3
+136	10	run-b2	6f97fe3af	2026-09-09	RETIRE	no consumer	a `Map` is a generator of pairs, as its api declares	no	-	-	-	6
+137	10	run-b2	6f97fe3af	2026-09-09	LEDGER	fold into R-40	R-40's notes name it: a user big operator in the two-declaration form	no	-	R-40	-	8
+138	10	run-b2	6f97fe3af	2026-09-09	RETIRE	no consumer	`indexOf` answers a `Maybe`, as `Indexed` declares	no	-	-	-	17
+192	10	apl rung 1	0c9e52f66	2026-09-14	RETIRE	held by apl/lessons.md	APL matrix display from `BIG |||`, verified on the retired first library	no	-	R-281	-	1
+60	11	ours	b9c8ee33e	2026-09-08	RETIRE	no consumer	reductions alike at 1 and 4 threads in three runs: the specification's reduction rule, which the skill states; a run proves no absence of a race	no	-	R-59	-	26
+61	11	ours	b9c8ee33e	2026-09-08	COVERED	tests/Spawn5.fss	`spawn` and `.val()` under walk are gated; the compiled half is R-82	no	-	R-82	-	10
+155	11	run-c, run-c3	ab3507e17	2026-09-14	COVERED	skill	tasks may write different elements of one array (SKILL.md, "Parallelism and mutable state"; memory-model.tex); a past check of the model	no	-	-	-	33
+70	12	ours	b9c8ee33e	2026-09-08	COVERED	F-351, F-374, F-401	compiled transactions and atomic blocks; the open halves are R-322 and R-324	no	-	-	-	17
+310	12	prelude probe	b176a4b79	2026-09-16	COVERED	F-288, F-53	the compiled checker finds no error in the one library's fourteen components; the row's finding is superseded	no	-	R-305	-	54
+179	13	apl rung 1	0c9e52f66	2026-09-14	FACTS	F-new: whitespace in a production	a property of the macro translator (ComposingSyntaxDefTranslator.java:147) that the APL model program's grammar rests on	yes	-	R-198, R-212, R-282	explorations/apl/lessons.md:11, explorations/apl/lessons.md:69	11
+180	13	apl rung 1	0c9e52f66	2026-09-14	RETIRE	no consumer	one production for every glyph, measured on the retired first library; the current base writes one rule per glyph	no	-	R-274	explorations/apl/lessons.md:31	5
+194	13	apl rung 2	0c9e52f66	2026-09-14	RETIRE	held by apl/lessons.md	spelling a name as terminals, an APL-base technique	no	-	-	explorations/apl/lessons.md:47	2
+195	13	apl rung 2	0c9e52f66	2026-09-14	RETIRE	no consumer	the retired first library's workspace design, superseded by R-206's	no	-	R-196	-	4
+197	13	apl rung 2	0c9e52f66	2026-09-14	RETIRE	held by apl/lessons.md	an index list by a repeated gap; the splice itself goes to the terminals entry (R-272)	no	-	R-272, R-274	explorations/apl/lessons.md:31	7
+198	13	apl rung 2	0c9e52f66	2026-09-14	RETIRE	held by apl/lessons.md	scatter indexing absorbed by the grammar, an APL-base technique; cited nowhere	no	-	-	-	0
+201	13	apl rung 2b	0c9e52f66	2026-09-14	FACTS	F-new: hygiene and name resolution	a gap-bound binder is not renamed (Transform.java:115-118)	yes	-	R-204	explorations/apl/lessons.md:29, explorations/apl/lessons.md:37	5
+204	13	apl rung 2b	0c9e52f66	2026-09-14	FACTS	F-new: hygiene and name resolution	a binder written in a template is renamed fresh (Transform.java:110-118)	yes	-	R-270, R-285	explorations/apl/lessons.md:37, explorations/apl/lessons.md:79, explorations/apl/lessons.md:85, explorations/apl/lessons.md:109, explorations/apl/mg/AplMgSyntax.fsi:12, explorations/apl/mg/DESIGN.md:7	15
+205	13	apl rung 2b	0c9e52f66	2026-09-14	LEDGER	fold into R-186	R-186's notes name it: a literal name on the left of `:=` assigns	no	-	R-186	explorations/apl/lessons.md:43, explorations/apl/lessons.md:79	3
+206	13	apl rung 2b	0c9e52f66	2026-09-14	RETIRE	held by apl/lessons.md	host-declared sub-language variables, an APL-base design	no	-	R-204, R-224	explorations/apl/lessons.md:37, explorations/apl/lessons.md:39	2
+208	13	apl rung 2b	0c9e52f66	2026-09-14	FACTS	F-new: whitespace in a production	a line break in a production becomes `br` (ComposingSyntaxDefTranslator.java:152-153)	yes	-	R-227, R-244	explorations/apl/lessons.md:71	10
+209	13	apl rung 2b	0c9e52f66	2026-09-14	FACTS	F-new: whitespace in a production	`NEWLINE` and `AND NEWLINE` end a form at a line's end	yes	-	R-210, R-239	explorations/apl/lessons.md:71	9
+212	13	apl rung 2b	0c9e52f66	2026-09-14	FACTS	F-new: whitespace in a production	`#` deletes the optional whitespace; nothing requires a space (WhitespaceElimination.java:26-38)	yes	-	-	explorations/apl/lessons.md:69	1
+222	13	apl redesign	0c9e52f66	2026-09-14	FACTS	F-new: terminals and templates	a template body is parsed as Fortress, its operators unescaped	yes	-	-	explorations/apl/lessons.md:75, explorations/apl/lessons.md:79	2
+227	13	apl rung 2	0c9e52f66	2026-09-14	FACTS	F-new: whitespace in a production	a line-bounded tail needs `#` on every symbol	yes	-	R-208, R-210	explorations/apl/lessons.md:71, explorations/apl/lessons.md:117	10
+232	13	apl rung 3	0c9e52f66	2026-09-14	FACTS	F-new: terminals and templates	the glyphs usable as terminals, and the backtick escape	yes	-	R-276	-	0
+260	13	apl microgpt rung	2d695efa4	2026-09-14	RETIRE	no consumer	a function of the retired `apl/microgpt` program	no	-	-	-	1
+266	13	apl feasibility	dcf6084ac	2026-09-15	COVERED	skill; syntax_abstraction_tests/ForUse.fss	a grammar in an api adds an `Expr` form; the gate's misc track runs ForUse (tests-running.md:81, build-and-caches.md:35)	no	-	-	explorations/apl/lessons.md:23, explorations/apl/lessons.md:101, explorations/apl/lessons.md:117	14
+270	13	apl feasibility	dcf6084ac	2026-09-15	FACTS	F-new: hygiene and name resolution	free identifiers of a template resolve at the use site	yes	-	R-282, R-285, R-291	explorations/apl/lessons.md:39, explorations/apl/lessons.md:89, explorations/apl/mg/AplMgSyntax.fsi:9, explorations/apl/mg/DESIGN.md:15	33
+272	13	apl feasibility	dcf6084ac	2026-09-15	FACTS	F-new: terminals and templates	`*` and `+` splice with `**`	yes	-	R-273	explorations/apl/lessons.md:31, explorations/apl/lessons.md:79	14
+276	13	apl feasibility	dcf6084ac	2026-09-15	FACTS	F-new: terminals and templates	terminals and character classes take any character but the macro specials (Syntax.rats:369-397)	yes	-	R-277, R-278	explorations/apl/lessons.md:73	7
+277	13	apl feasibility	dcf6084ac	2026-09-15	FACTS	F-new: terminals and templates	`⦇` `⦈` are free; any glyph run without a special serves as a delimiter	yes	-	-	explorations/apl/lessons.md:21	1
+282	13	apl feasibility	dcf6084ac	2026-09-15	RETIRE	no consumer	the feasibility study's first sub-language, superseded by apl/base and apl/mg	no	-	R-270, R-275, R-280, R-281, R-291	explorations/apl/lessons.md:33, explorations/apl/lessons.md:65	12
+285	13	apl rung 4b	59c430a51	2026-09-15	FACTS	F-new: hygiene and name resolution	a lambda written whole in one template keeps its binder and references together	yes	-	R-291	explorations/apl/lessons.md:43, explorations/apl/lessons.md:79, explorations/apl/lessons.md:89, explorations/apl/mg/REPORT.md:196	31
+289	13	grammar-compile probe	b176a4b79	2026-09-16	LEDGER	fold into R-288	the shims' run is the boundary of R-288, R-290 and R-291, whose notes cite it	no	-	R-290, R-884	explorations/apl/mg/FlatArrays2.fsi:89, explorations/apl/mg/NOTES-swap.md:49, explorations/apl/mg/NOTES-swap.md:60, explorations/apl/mg/NOTES-swap.md:190	20
+64	14	ours	b9c8ee33e	2026-09-08	RETIRE	no consumer	Fortify typesets a postfix declaration; probe gone	no	-	R-63, R-1002	-	16
+65	14	ours, astra, blinded	b9c8ee33e	2026-09-08	RETIRE	no consumer	Fortify typesets `SUM` and `DOT`; probe gone	no	-	-	explorations/apl/mg/REPORT.md:196	15
+118	14	run-b2, run-b	6f97fe3af	2026-09-09	COVERED	tests/contracts1.fss; F-181	walk enforces `requires` with `CallerViolation`; the compiled refusal is F-181; the stale note at Specification/basic/traits.tex:15-16 needs its own row before the close	no	-	R-781	-	20
+120	14	run-b2	6f97fe3af	2026-09-09	COVERED	F-182; tests/TestModifierWalk.fss	a `test` function runs under `fortress test`; F-182 cites the row	no	F-182	R-121, R-123, R-892	-	38
+162	14	run-c2, run-c3	2d1b4a792	2026-09-14	FACTS	F-new: `fail` exits 1	the model programs' quick checks end in `fail` (run-c4/src/MicroGptFlatQuick.fss:58, apl/mg/MicroGptAplQuick.fss:60) and their verdict is the exit status	yes	-	-	-	11
+190	14	apl rung 1	0c9e52f66	2026-09-14	COVERED	skill	build-and-caches.md, "Name resolution" gives the source path's order; the run directory comes first	no	-	R-269	explorations/apl/lessons.md:19	6
+191	14	apl rung 1	0c9e52f66	2026-09-14	FACTS	F-new: `fortress parse` and grammars	the one quick check of a grammar api; it fails on a component that uses an expander (Shell.java:431)	yes	-	R-266	explorations/apl/lessons.md:23, explorations/apl/lessons.md:101	2
+220	14	apl redesign	0c9e52f66	2026-09-14	RETIRE	held by apl/lessons.md	a contract fires through a macro expansion: contracts (tests/contracts1.fss) through an APL-base call	no	-	R-231	explorations/apl/lessons.md:95	5
+231	14	apl rung 2	0c9e52f66	2026-09-14	RETIRE	held by apl/lessons.md	APL index errors as contracts, an APL-base technique	no	-	R-220	explorations/apl/lessons.md:95	4
+139	15	run-b	6f97fe3af	2026-09-09	RETIRE	no consumer	an algorithmic cost of a backprop shape, not a property of the tree	no	-	-	-	6
+154	15	run-c	ab3507e17	2026-09-14	RETIRE	unconfirmed	walk's matrix-product cost at 4ebf80aec; walk changed since; F-157 holds the later view costs	yes	-	R-163, R-299, R-306	-	15
+163	15	run-c2	2d1b4a792	2026-09-14	RETIRE	unconfirmed	rank-3 views against a loop, timed at 4ebf80aec for a retired design	yes	-	R-167	-	19
+245	15	apl rung 4	0c9e52f66	2026-09-14	RETIRE	held by apl/lessons.md	the APL base's frame stack and its cost	no	-	R-256, R-265	explorations/apl/lessons.md:85, explorations/apl/lessons.md:87, explorations/apl/lessons.md:101, explorations/apl/mg/DESIGN.md:7	11
+256	15	apl rung 6	0c9e52f66	2026-09-14	RETIRE	held by apl/lessons.md	a direct grammar rule against the frame stack, an APL-base cost	no	-	R-254	explorations/apl/lessons.md:87, explorations/apl/lessons.md:101	17
+298	15	run-c4 vocabulary	b176a4b79	2026-09-16	COVERED	F-157	F-157 states the measurement and cites the row	no	F-157	-	-	64
+299	15	run-c4 vocabulary	b176a4b79	2026-09-16	COVERED	F-157	F-157 states the measurement and cites the row; P-88 cites it too	no	F-157, P-88	R-798	explorations/apl/mg/FlatArrays2.fsi:24	131
+306	15	ours (kernels probe)	b176a4b79	2026-09-16	COVERED	F-11, F-358	boxing is the main representational cost, 6 to 7 times	no	-	-	-	31
