@@ -12250,3 +12250,9 @@ pointers to F-360 rewritten to F-379 in: F-361
 2026-12-02 00:58Z · rewritten: its row citations written R-N by rewrite-row-citations.py (the curator's decision of 2026-12-01)
 
 - F-184 **A generic object referenced without its static arguments is a static error on the compiled path, and the checker never consults the expected type for it.** `b: Box[\ZZ32\] = Box` fails as an ill-formed type, and a bare `Empty` as an argument or a field's default as an internal error, `T is not in the kind env`. Walk fails on both. Writing the static argument avoids both. So a bare `Nothing` compiles only against the compiled prelude's own `Nothing` (row 331, P-90). Detail: `compiler-probes/maybe-inference/inference.md`.
+
+### F-92
+
+2026-12-02 02:10Z · rewritten: R-511 split into R-511 and R-1211; this citation repointed
+
+- F-92 **The one library's order operators on pairs and triples bound each element by `StandardPartialOrder`, so walk refuses at the call a tuple with an element of another type.** It refuses it also where earlier elements decide, as `(1,()) < (2,())`, and for numbers of two run-time types at one position, whose join it takes (R-511), as `(1,2) < (1,2.5)`. Operands declared with one type convert and compare. Unordered deciding elements give `false`, or `Unordered` for `CMP`. Gated by `tests/TupleOrder*`. Detail: `compile-ladder/rung-tuple-orders/REPORT.md` sections 1 and 6.

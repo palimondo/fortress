@@ -1272,7 +1272,7 @@ The orientation workflow's update of `revival-changes.md` for climb batch 30 (`e
 - "Numbers", "`Number` declares nothing": `u = 0` is the rule, `false` under walk the departure (R-973), the binding the way round; `asFloat` named as a functional method (`FortressLibrary.fsi:322`).
 - The opening: a sentence with a ledger row states a departure or an open question (R-663, R-713, R-923 and R-973 are open questions); the pointer "Read the part whole" cut, which `SKILL.md` gives.
 - "Dispatch and overloading": the instance of the Return Type Rule (P-45); the equalities of P-152 in two sentences; R-780 "at each call, not at load" (`interpreter.md`, "What walk checks"); the abstract functional method as an overload.
-- "Traits and objects": the joint cover of a meet (P-60); `override` and a compiled program (R-650); the two cases where walk refuses a valid self-typed pair (F-318); the indexed type's definition; the prelude's limit beside the instruction to write the bound; R-511 as walk's departure.
+- "Traits and objects": the joint cover of a meet (P-60); `override` and a compiled program (R-650); the two cases where walk refuses a valid self-typed pair (F-318); the indexed type's definition; the prelude's limit beside the instruction to write the bound; R-1211 as walk's departure.
 - "Reductions and comprehensions": the bold sentence is a rule, and "every clause form" is limited to the four reductions.
 - "Implementation limits" and "Numbers", cut: "So walk runs programs that the checker refuses"; the `||` chain over character literals; the `bitsAs…` getters; the pointer to `compiler.md`.
 
