@@ -10,7 +10,7 @@ The rewrite of every gap-ledger row citation to the form `R-N`, reviewed and wit
 
 ## The checks
 
-1. Run again, on the branch, the checks a to j of `explorations/coordinator/overnight-2026-12-02/briefs/16-rewrite-reverts.md`, "The checks", and compare your verdict lines with those in `REVIEW.md`. A difference is a failure.
+1. Run again, on the branch, the checks a to j of `explorations/coordinator/overnight-2026-12-02/briefs/16-rewrite-reverts.md`, "The checks", and compare each check's verdict with that in `REVIEW.md`: pass or fail, and its counts (failures, findings, reports, tests run). A different verdict or count is a failure; a difference of times, paths or order is not.
 2. A second reading: take 100 kept and 100 reverted places at random from the verdict files under `evidence/` (a fixed seed; name it), and judge each again by `explorations/coordinator/overnight-2026-12-02/briefs/15-rewrite-review.md`. More than two disagreements among the kept, or among the reverted, is a failure.
 3. `git -C /home/user/fortress status --porcelain -uno` prints nothing, and `main` is at the branch's base.
 

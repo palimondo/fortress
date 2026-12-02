@@ -20,13 +20,13 @@ The rewrite of every gap-ledger row citation to the form `R-N` is applied on the
 ## The checks
 
 - a. `python3 explorations/coordinator/tools/ledger.py check`, and `ledger.py landing-check <base>`.
-- b. `python3 explorations/coordinator/tools/record.py check --base <base>`.
+- b. `python3 explorations/coordinator/tools/record.py check --base <base>`. Besides its failures, compare its count of `from` reports with the base's: a heading that the rewrite changed breaks each pointer that quotes the heading's words (on a trial, the count rose from 34 to 68). For each new report, revert the rewrite in the heading that it quotes, and list it.
 - c. The tools' own tests: `python3 -m unittest` on every `test_*.py` under `explorations/coordinator/tools/`.
 - d. `python3 explorations/coordinator/tools/skills-lint.py` on each changed file under `.claude/skills/`.
 - e. `explorations/coordinator/check-index.sh | head -30`.
 - f. The tools worker's own check of the rewrite, if its report gives one.
 - g. `git diff --stat <base>..row-citations-2` touches no file under `Specification/` and no `*-history.md`.
-- h. Every changed line in a file that is not Markdown lies in a comment or a docstring: list them with a script and read each.
+- h. Every changed line in a code file (`.fss`, `.fsi`, `.java`, `.scala`, `.py`, `.js`, `.sh`, `.rats`, `.test`) lies in a comment: list them with a script and read each. Data and text files (`.txt`, `.csv`, `.tsv`, `.json`, `.apply`, `.rewrite`, `.html`, `.patch`) were judged by the review.
 - i. `explorations/coordinator/tools/facts-extract.sh 'R-307+'` prints R-307 and the entries that cite it.
 - j. Each tool under `explorations/coordinator/tools/` whose code reads row citations: does it read the `R-N` form now? List those that read only the old form; tonight's drafts of the workflow corrections take up `record-landing/evidence.py` if it is one. A tool that reads only the old form blocks the landing only if check a or i needs it.
 

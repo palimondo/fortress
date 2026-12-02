@@ -12,10 +12,10 @@ The skill writer changed the skills in the worktree `/home/user/fortress-skills`
 - each change: `git -C /home/user/fortress-skills diff <base> HEAD -- <part>`;
 - the lint: `cd /home/user/fortress-skills && python3 explorations/coordinator/tools/skills-lint.py <parts>`.
 
-If `/home/user/fortress/tmp/overnight/skills/drafts.md` exists, it holds drafts of sections that wait for the curator's yes: read each draft of your skill as the new text of its section, and flag it as you flag a changed part.
+If `/home/user/fortress-skills/tmp/overnight/skills/drafts.md` exists, it holds drafts of sections that wait for the curator's yes: read each draft of your skill as the new text of its section, and flag it as you flag a changed part.
 
 Read your skill as its reader does: `fortress-repo` as a worker new to the repository, `coordinator` as the coordinating session that uses it.
 
 ## Your report
 
-Write it, in the order that your standing brief gives, to `/home/user/fortress/tmp/overnight/skills/cold-read-<your skill>.md`; that file is the one that you write. Your final message: its path, and the count line of the report's last item.
+Write it, in the order that your standing brief gives, to `/home/user/fortress-skills/tmp/overnight/skills/cold-read-<your skill>.md`; that file is the one that you write. Your final message: its path, and the count line of the report's last item.

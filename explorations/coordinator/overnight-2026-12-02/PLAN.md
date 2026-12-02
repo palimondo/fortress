@@ -34,8 +34,8 @@ Written at 00:1x UTC on 2026-12-02, at `main` `20c0865d0`, while the tools worke
 
 - **S11, the small fixes** (item 9 and addition 2): F-175, R-82, R-746 into the review queue with F-239, the times, `test_merge` if it still fails. Agent, Opus, high, in a worktree on the local branch `small-fixes-2026-12-02`. Waits on: G0 and S02. Verifier: S12. About 0.3M.
 - **S12, the small fixes verified and landed.** Agent, Opus, medium; its launch message adds S11's final message. Waits on: S11. It lands the branch only when every check holds. About 0.15M.
-- **S13, the rewrite's review prepared** (item 3), in two parts. Agent, Opus, high. Part A waits on G0; part B on G1. Part B starts the freeze and re-applies the rewrite on `main`'s head, as the branch `row-citations-2`. Verifier: S16 and S17 run the scripts' result through the checks. About 0.45M.
-- **S14, the split texts** (item 4). Fan-out, Opus, high, by `make-args.py`: `split-first7` (one chunk, R-30, R-343, R-675, R-854, R-1036, R-202, R-529) waits on G0; `split-rest` (chunks of 10, every row that S01 marked several or unsure but the seven) waits on G0 and S01. Verifier: S20 for the seven; the split command's own checks and S19's checks for the rest. About 0.2M and 1.0M (for about 100 rows; the sample's rate gives 45 to 170).
+- **S13, the rewrite's review prepared** (item 3), in two parts. Agent, Opus, high. Part A waits on G0; part B on G1. The tools worker commits the rewrite's dry run, not the rewrite (its brief said so), so part A applies it on its own local branch `row-citations` to try its scripts. Part B starts the freeze and re-applies the rewrite on `main`'s head, as the branch `row-citations-2`. Verifier: S16 and S17 run the scripts' result through the checks. About 0.45M.
+- **S14, the split texts** (item 4). Fan-out, Opus, high, by `make-args.py`: `split-first7` (one chunk, R-30, R-343, R-675, R-854, R-1036, R-202, R-529) waits on G0; `split-rest` (chunks of 10, every row that S01 marked several or unsure but the seven) waits on G0 and S01. Verifier: S20 for the seven; the split command's own checks and S19's checks for the rest. About 0.2M and 1.7M: the second find marked 157 rows several and 21 unsure, so about 172 rows beyond the seven.
 
 ### Phase 2: the rewrite lands, alone, under the freeze
 
@@ -48,8 +48,8 @@ No suite run is due for the rewrite: it changes only comments in test files, whi
 
 ### Phase 3: after G2, the rewrite on `main`
 
-- **S18, the repoints** (item 4). Fan-out, Sonnet, by `make-args.py`: `repoint-first7` waits on G2 and S14's first seven; `repoint-rest` (chunks of 5) waits on G3. Verifier: S20 for the seven; S19's check of who cites each number for the rest. About 0.1M and 0.5M.
-- **S19, the splits applied** (item 4). Agent, Sonnet; its launch message says `first7` or `rest`. `first7` waits on S18's first seven; `rest` on S18's rest. Verifier: its stated checks (`ledger.py check` and `landing-check`, `record.py check`, and who cites each old and new number against the repoint file). About 0.08M and 0.15M.
+- **S18, the repoints** (item 4). Fan-out, Sonnet, by `make-args.py`: `repoint-first7` waits on G2 and S14's first seven; `repoint-rest` (chunks of 5) waits on G3. Each agent judges the split command's own list of citations (`split-row.py draft`) and writes labels (`keep N`, `NEW1`, ...), since the new numbers and some line numbers are known only when each split runs. Verifier: S20 for the seven; S19's check of who cites each number for the rest. About 0.1M and 0.9M (about 172 rows).
+- **S19, the splits applied** (item 4). Agent, Sonnet; its launch message says `first7` or `rest`. `first7` waits on S18's first seven; `rest` on S18's rest. It runs `split-row.py run`, which for each row maps the judged labels onto the split's numbers and lines of the moment, applies the split, checks, commits and pushes, or restores and marks the row `REFUSED`. Verifier: `ledger.py check` and `record.py check` after each split (the script), then `landing-check`, `record.py check --base`, and who cites each old and new number against the repoint file. About 0.08M and 0.15M.
 - **S20, the first seven checked once** (item 4). Agent, Opus, high. Waits on: S19 `first7`. It repairs a failed split and proposes changes to the briefs of S14 and S18. About 0.3M.
 - **S21, the skill writer** (item 8). Writer, in the worktree `/home/user/fortress-skills` on the local branch `skills-2026-12-02`, made from `main` at G2. Waits on: G2. Verifier: S22. About 0.5M.
 - **S22, the cold reads** (item 8). Two Agents, Opus, high, one per skill; the launch message names the skill and G2 as the base. Waits on: S21. About 0.35M for both.
@@ -60,7 +60,7 @@ No suite run is due for the rewrite: it changes only comments in test files, whi
 - **S27, the drafts checked against the map.** Agent, Opus, high. Waits on: S26. About 0.25M.
 - **S28, the last sweep of the old citation form** (item 3). Agent, Sonnet; its launch message gives G2. Waits on: G5. Verifier: its stated checks. About 0.1M.
 
-The total: about 11M tokens written. Phase 0 about 4.3M, phase 1 about 2.1M, phase 2 about 1.25M, phase 3 about 3.7M. The fan-outs carry the excess over the boot note's 6M: S14's rest and S15 are the largest, and their size rests on counts that the night measures. If the spend must come down, S04 (0.9M) and S10 with S09 (0.6M) wait best for the morning: no later step of the night reads them.
+The total: about 12M tokens written. Phase 0 about 4.3M, phase 1 about 2.8M, phase 2 about 1.25M, phase 3 about 4.1M. The fan-outs carry the excess over the boot note's 6M: S14's rest and S15 are the largest, and their size rests on counts that the night measures. If the spend must come down, S04 (0.9M) and S10 with S09 (0.6M) wait best for the morning: no later step of the night reads them.
 
 ## The gates, and the coordinator's action at each
 
@@ -73,10 +73,11 @@ The total: about 11M tokens written. Phase 0 about 4.3M, phase 1 about 2.1M, pha
 - **S13 part B ends.** Launch S15, one Workflow run per arguments file that it names.
 - **S15 ends.** Resume any run whose result names a failed chunk; then launch S16 with S13's part-B final message.
 - **S16 ends.** If it names new chunk files, run S15 on them and send S16 a message to go on; if it names a blocker, fix nothing yourself: bring S16 its cause by SendMessage. Otherwise launch S17.
-- **G2: S17 says `PASS`.** Write G2 into the boot note, commit and push; run `git -C /home/user/fortress worktree add -b skills-2026-12-02 /home/user/fortress-skills main`, then start S21 from `/home/user/fortress-skills/explorations/coordinator/tools/skill-writer.sh new` on `briefs/21-skill-writer-task.md`; launch S26; run `make-args.py repoint-first7` and launch S18's first seven. On `FAIL`, keep the freeze and send S16 the failures.
+- **G2: S17 says `PASS`.** Write G2 into the boot note, commit and push; run `git -C /home/user/fortress worktree add -b skills-2026-12-02 /home/user/fortress-skills main`, then start S21 in the background, its output to a log under `/home/user/fortress-skills/tmp/`: `/home/user/fortress-skills/explorations/coordinator/tools/skill-writer.sh new /home/user/fortress/explorations/coordinator/overnight-2026-12-02/briefs/21-skill-writer-task.md` (S23 the same way, with `resume` and `briefs/23-skill-writer-fixes.md`); launch S26; run `make-args.py repoint-first7` and launch S18's first seven. On `FAIL`, keep the freeze and send S16 the failures.
 - **S18's first seven end.** Launch S19 `first7`. **S19 `first7` ends.** Launch S20.
 - **G3: S20 says `HOLD 6 of 7` or `HOLD 7 of 7`.** Put its proposed changes into `briefs/14-split-texts.md` and `briefs/18-repoint.md`, commit and push them, then run `make-args.py repoint-rest` and launch S18's rest. With 5 or fewer holding, the rest waits for the curator: write so in the boot note.
 - **S18's rest ends.** Launch S19 `rest`.
+- **S19 `rest` ends with rows refused because their citations moved** (an earlier split rewrote a line that cites them; the script removed their `REPOINTED`). Run `make-args.py repoint-rest` and S18 once more, then S19 `rest` once more. A row refused again, or refused for another reason, waits for the morning.
 - **G4: S19 `rest` says `CHECKS PASS`.** Write its head into the boot note.
 - **S21 ends.** Launch S22, one per skill. **Both S22 end.** Resume the writer with `briefs/23-skill-writer-fixes.md`. **S23 ends and G4 holds.** Launch S24. **S24 says `LANDED`.** Launch S25.
 - **S26 ends.** Launch S27.
@@ -102,7 +103,7 @@ Each is the planner's, not the curator's; the coordinator may take another befor
 7. **The skills' mechanical changes take no cold read**: the citation form and the splits' repoints change no rule. Each gets one item per skill on the pages (S25).
 8. **The find and the positive-rows analysis cover all 650 open rows**, the 117 positive rows read as findings.
 9. **The refreshed sorting map is a new folder**, `explorations/coordinator/sorting-map-2026-12-02/`, beside the old map, which stays as the post-mortem's evidence.
-10. **The rewrite is applied again on `main`'s head at G1**, as `row-citations-2`, rather than reviewed on the tools worker's branch `row-citations`: the small fixes and the reports committed before G1 then carry the new form, the landing is a fast-forward, and the review reads the diff that lands. S13 tries its scripts on `row-citations` first, so part B takes minutes.
+10. **The rewrite is applied again on `main`'s head at G1**, as `row-citations-2`, rather than reviewed on part A's trial branch `row-citations`: the small fixes and the reports committed before G1 then carry the new form, the landing is a fast-forward, and the review reads the diff that lands. S13 tries its scripts on `row-citations` first, so part B takes minutes.
 11. **The briefs in `briefs/` have no INDEX lines of their own**: this plan's line covers them, so `check-index.sh` lists them as notes without a line.
 
 ## Files
@@ -110,4 +111,5 @@ Each is the planner's, not the curator's; the coordinator may take another befor
 - `briefs/00-common.md` and `briefs/01-` to `28-`: the briefs, numbered as the steps. S14, S15 and S18 are fan-outs on one brief; S21 and S23 are the skill writer's tasks; S22 is the cold readers' task, appended to `explorations/coordinator/skill-cold-read-brief.md`.
 - `fanout.js`: the fan-out script, checked by the planner as the Workflow harness parses it, and run once with stubs.
 - `make-args.py`: the later fan-outs' arguments.
+- `split-row.py`: the bridge between the repoint judged in advance and the split command: `draft` writes the command's list of citations for S18 to judge with labels, `run` applies the prepared splits one by one for S19. Tried on a clone at `97c998ac4` with the tools of that hour: a second split found its moved ledger lines and took the next free number.
 - `args/01-find-a.json`, `args/01-find-b.json`: S01's arguments.

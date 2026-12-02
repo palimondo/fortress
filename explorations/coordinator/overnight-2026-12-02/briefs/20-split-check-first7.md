@@ -17,7 +17,7 @@ The curator's rule: one defect per gap-ledger row, and a split repoints every re
 
 Read the find's results too: `python3 explorations/coordinator/overnight-2026-12-02/make-args.py find` prints its counts, and its "sample" line gives how the Sonnet reader did on the sample of 50 rows.
 
-A row of the seven that its writer rejected, as holding one defect after all, has `REJECTED` in its folder: judge the rejection as you judge a split.
+A row of the seven that its writer rejected, as holding one defect after all, has `REJECTED` in its folder: judge the rejection as you judge a split. A row that the applier's script refused (`REFUSED` in its folder, with the reason) fails: repair it by finishing its split, and say whether the refusal came from a brief or from the script `split-row.py` beside the briefs.
 
 ## When a split fails
 

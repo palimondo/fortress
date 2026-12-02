@@ -4,13 +4,13 @@
 
 ## Where you work
 
-This task runs in the worktree `/home/user/fortress-skills`, on its local branch `skills-2026-12-02`, made from `main` after tonight's rewrite of row citations landed. Edit and commit the skill files there, under `/home/user/fortress-skills/.claude/skills/`, never in `/home/user/fortress`: other workers commit on `main` there meanwhile. The branch lands after its cold read and your fixes. Read the record files in the worktree too; they match `main` at the branch's base.
+This task runs in the worktree `/home/user/fortress-skills`, on its local branch `skills-2026-12-02`, made from `main` after tonight's rewrite of row citations landed. Edit and commit the skill files there, under `/home/user/fortress-skills/.claude/skills/`, never in `/home/user/fortress`: other workers commit on `main` there meanwhile. The branch lands after its cold read and your fixes. Read the record files in the worktree too; they match `main` at the branch's base. Write every file that is not a skill file under the worktree's `tmp/` (git ignores it), as the drafts below: a headless session may not write outside its worktree.
 
 ## The background
 
 While the curator is away, the coordinator brings into the skills the rules that he stated in conversation, which wait on the held list, `explorations/coordinator/HELD.md`, until a skill holds them. Each held line is in the coordinator's words, with the UTC time of his message; where a line says "the coordinator's reading, not his words", the reading is the coordinator's and the rule is his only as far as his quoted words go. A rule held in conversation is not his yes to a skill's wording.
 
-The rules of the `coordinator` skill that wait for his yes to their exact words: its `SKILL.md`, "The curator's role and decisions", says which (that section itself, the asks, the held list, the review queue, the landing's one line for each decision, the register at the head of "Talking to the curator", and every rewrite of `SKILL.md` or of a whole part). If a change below touches one of those, do not make it in the skill: write its draft, the section's new text whole, into `/home/user/fortress/tmp/overnight/skills/drafts.md`, and say why it waits. If you are unsure whether a change touches them, it waits.
+The rules of the `coordinator` skill that wait for his yes to their exact words: its `SKILL.md`, "The curator's role and decisions", says which (that section itself, the asks, the held list, the review queue, the landing's one line for each decision, the register at the head of "Talking to the curator", and every rewrite of `SKILL.md` or of a whole part). If a change below touches one of those, do not make it in the skill: write its draft, the section's new text whole, into `/home/user/fortress-skills/tmp/overnight/skills/drafts.md`, and say why it waits. If you are unsure whether a change touches them, it waits.
 
 ## The changes
 
