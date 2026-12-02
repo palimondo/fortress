@@ -14,7 +14,7 @@ Your brief says whether you commit and push, and on which branch. If it says not
 - Do not commit `.claude/worktrees/` or `.claude/agents/`, which show as untracked in a fresh clone.
 - Keep a copyrighted PDF or deck in `research/decks/`, also gitignored. Cite it by its Wayback URL. Notes on it go in `research/extracts/`: your own summary, with brief attributed quotations.
 - Put provenance and rationale in commit messages and reports, not in source comments.
-- Name a model by its tier (Opus, Sonnet, Fable) in any text that you commit, commit messages included. Never write its model identifier, the API's name for the model, which starts with `claude-`, except in a script that must run one version of a model. There, select the version by its identifier, and name it in full in a comment, such as Claude Fable 5.1.
+- Name a model by its tier (Opus, Sonnet, Fable) in any text that you commit, commit messages included. Never write its model identifier, the API's name for the model, which starts with `claude-`, except in a script that your brief says must run one version of a model. There, select the version by its identifier, and name it in full in a comment, such as Claude Fable 5.1.
 
 ## How to commit
 

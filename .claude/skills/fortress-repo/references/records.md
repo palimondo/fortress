@@ -37,7 +37,7 @@ Put each of these that you have in your report, in this form, whatever else your
 
 POSITIONS and FACTS describe the present: no dates, no names of who found what, no "corrected" or "superseded" notes. The history of each entry is in `POSITIONS-history.md` and `FACTS-history.md`, beside them. When your work needs the detail of an entry, print the report section that it cites (`$T 'doc:PATH#HEADING'`, below). Read its history only when the tree disagrees with the entry.
 
-Each entry is one line that starts with its permanent number: `F-87` in FACTS, `P-48` in POSITIONS. An entry holds one subject. Write a fact on another subject as an entry of its own, never into an existing entry. A FACTS entry is the fact as it stands now, what it means for the work, and the test that fails if the fact stops holding, under a bold title. If no test checks the fact, the entry gives the command and the output that show it. It points to the report section that holds the detail. Cite an entry by its number. If the reader must know what the entry says without printing it, add the first words of its title in quotes: F-87, "The first words ...".
+Each entry is one line that starts with its permanent number: `F-87` in FACTS, `P-48` in POSITIONS. An entry holds one subject: its claims answer one question and change together. Never add a fact to an entry on another subject. A FACTS entry is the fact as it stands now, what it means for the work, and the test that fails if the fact stops holding, under a bold title. If no test checks the fact, the entry gives the command and the output that show it. It points to the report section that holds the detail. Cite an entry by its number. If the reader must know what the entry says without printing it, add the first words of its title in quotes: F-87, "The first words ...".
 
 ## The gap ledger
 
@@ -45,7 +45,7 @@ The ledger's rows are the bug reports that the work fixes. A fix of a row starts
 
 A row is one line of eight cells, at most 1,200 characters, in the table of a topic section. It keeps its number for good.
 
-A row holds one defect. A new defect gets a new row, also where it sits in the code of another row's defect. If a row holds more than one defect, split it with `split` (below).
+A row holds one gap. A new gap gets a new row, even when it is in the same code as another row's gap: never add it to that row as a note. If a row that your brief gives you holds more than one gap, split it with `split` (below). Report any other such row under "Defects".
 
 Cite a row as `R-307`, as an entry is cited as `F-87`. Write a list of rows out in full, `R-523, R-524, R-525`, never as a range: a search for `R-524` does not find a range.
 
@@ -65,12 +65,12 @@ Read only the slice of the record that you need. This tool prints whole entries,
 
     T=explorations/coordinator/tools/facts-extract.sh
 
-- `$T 'F-87'` prints one entry by its number, and `$T 'P-48'` one of POSITIONS. `$T 'F-87+'` adds each entry and row that F-87 cites. It also adds each entry, row and line of another file that cites F-87. `$T 'history:F-87'` prints its history. Run one when your brief or a note cites an entry by its number.
+- `$T 'F-87'` prints one entry by its number, and `$T 'P-48'` one of POSITIONS. `$T 'F-87+'` adds each entry and row that F-87 cites. It also adds each entry and row that cites F-87, and each line of every other tracked file that cites it, but counts only the lines in the history files and transcripts. `$T 'history:F-87'` prints its history. Run one when your brief or a note cites an entry by its number.
 - `$T 'positions:WORDS OF A TITLE'` prints one of the curator's decisions. Run it before you choose among ways to do something. If several titles hold the words, it names them.
 - `$T 'WORDS OF A TITLE'` prints each FACTS entry whose bold title holds them, and `$T 'section:HEADING'` every entry of a FACTS section. Run one before you investigate a behaviour of the tree, and when your brief or a note names an entry. These queries and `positions:` read titles only: before you write that the record does not hold something, also grep FACTS and POSITIONS for its words.
 - `$T 'index:WORDS'` prints the INDEX lines that hold the words. Run it to find the notes on a topic.
 - `$T 'ledger-find:WORDS'` prints one line for each ledger row that holds every word. Run it when you meet a defect, before you investigate it.
-- `$T 'R-307'` prints one row whole. Run it for each row that you need from a find, your brief or a note. `$T 'R-307+'` adds what `F-87+` adds for an entry, so it lists every place that cites the row. `$T 'history:R-307'` prints the row's earlier lines.
+- `$T 'R-307'` prints one row whole. Run it for each row that you need from a find, your brief or a note. `$T 'R-307+'` adds what `F-87+` adds for an entry, so it lists every place that cites the row. `$T 'history:R-307'` prints the row's earlier lines. An older text's `ledger:307` still works, and its "row 307" means R-307.
 - `$T 'doc:PATH#HEADING'` prints a section of any note, or of a `.tex` chapter, and `$T 'map:FILE#HEADING'` a section of a note under `explorations/coordinator/map/`. Run one when your brief or a note names a section. `#HEADING@WORDS` prints only the table rows and list items of that section that hold every one of WORDS.
 - `$T --check QUERY ...` prints only where each query matches and its size. Run it before a query whose size you do not know. `--part N` prints part N of a long output, and `--help` gives the rest.
 
@@ -82,7 +82,7 @@ Before you edit a file of the original tree, list the ledger rows that cite it, 
 
 ## Writing to the record
 
-- Write FACTS and POSITIONS only with `explorations/coordinator/tools/record.py`, never by hand. `add` gives a new entry its number, and `set` rewrites an entry. `split` divides an entry that holds more than one subject, in the steps that `split` of a row takes (below). The tool writes the entry to `FACTS.md` or `POSITIONS.md`, and its earlier text to the history file beside it. It commits nothing: commit both files in one commit. Its header gives its usage.
+- Write FACTS and POSITIONS only with `explorations/coordinator/tools/record.py`, never by hand. `add` gives a new entry its number, and `set` rewrites an entry. `split F-87 KEPT NEW... --note WHY` divides an entry that holds more than one subject. F-87 keeps the line in KEPT, and each NEW file holds a new entry's line, without a number. Take the steps of a row's `split` (below). The tool writes the entry to `FACTS.md` or `POSITIONS.md`, and its earlier text to the history file beside it. It commits nothing: commit both files in one commit. Its header gives its usage.
 - If your brief lets you write FACTS, add each fact as a new entry in the section of its topic, in the commit that establishes it. Put its detail in a section of your report: the file:line citations, the commands with their output, and the measured numbers. Point the entry to that section, by your report's file and the section's heading. If your report is only your final message, hand the fact over instead. Spend no effort on the entry's wording: it is rewritten to the record's form after your work.
 - If your brief does not let you write FACTS, hand each fact over in the "For FACTS" item of your report, with:
   - the fact as it stands now, in one sentence;
@@ -108,10 +108,10 @@ To change a row:
 
 - `$L note N TEXT` adds TEXT to the notes of row N. It refuses a note that takes the row past 1,200 characters, or its notes cell past 700 characters. `$L note N TEXT --check` writes nothing. It says whether TEXT fits, and how many characters the notes and the row have left now and would have left with TEXT. These counts include the separator that the tool adds. It exits 0 if TEXT fits, and 1 if not. Run it before a long note, or before a note on a row near its limits. If TEXT does not fit, shorten it, or cut the notes with `rewrite` (below).
 - `$L rewrite N FILE` replaces row N with the whole line in FILE, a file under your tree's `tmp/`, with N or `?` in its number cell. Use it to correct the claim, cut the notes or change the reproducer. The tool checks the line against the template and keeps the old line in the history file.
-- `$L split N KEPT NEW...` divides row N. Row N keeps the line in file KEPT. Each NEW file holds one line, with `?` in its number cell, which becomes a new row. The steps:
-  1. Run it with `--dry-run`, and save what it prints as a repoint file. The file lists each citation of R-N in the tracked files, one line each, with the new rows' numbers in its head.
-  2. Each line ends `keep N`. If its citation means a new row, write that row's number in place of `keep N`. Leave `keep N` on each citation in a past report, its evidence or a record of a decision: they cite the ledger as it stood.
-  3. Run it again with `--repoint FILE`. It writes nothing until the file judges every citation. Then it writes the rows, their history and every repointed citation in one step.
+- `$L split N KEPT NEW...` divides row N. Row N becomes the line in file KEPT, with N or `?` in its number cell. Each NEW file holds one line, with `?` in its number cell, which becomes a new row. Write the files under your tree's `tmp/`. The steps, for row 307:
+  1. Run it with `--dry-run`, and save what it prints in a file under `tmp/`: the repoint file. Its first lines give the new rows' numbers. Then each citation of R-307 has a line, `FILE:LINE keep 307`, under its text.
+  2. Repoint a citation in a text that describes the tree as it is now: FACTS, POSITIONS, the ledger, the skills, the tests, the tools and the briefs. If it means a new row, such as 1173, make its line `FILE:LINE 1173`. Keep a citation in a text that records a past moment, such as a finished report or its evidence: it cites the ledger as it stood.
+  3. Run `$L split 307 KEPT NEW... --repoint FILE`, without `--dry-run`. It refuses a file that does not judge each citation once, but a file that you left unedited repoints nothing. It writes the rows, their history and every repointed citation in one step, and commits nothing. Its last line names the files that it wrote: commit those, with the history files beside the record files, in one commit.
 - `$L duplicate N --of M` makes row N a pointer to row M.
 - `$L close N --commit HASH --test NAME` marks row N `FIXED`, by the commit HASH and its test NAME. Run it once that commit is in `HEAD`, and commit the close after it. NAME can also be a file under `explorations/coordinator/tools/`, or `none` with `--note REASON`. For a `CONTESTED` row, add `--settled TEXT`, which names what settled its question.
 - `$L landing-check BASE` prints each problem, and exits 1 on any. Run it when your brief asks for it. It checks the whole ledger against the template, so a broken row that BASE already had counts too. The problems are a row that breaks the template, an `XXX` test deleted or renamed while a row that is not closed names it, a row that is not closed though a commit says it fixed it, and a FACTS or POSITIONS entry that disagrees with a row's status.
