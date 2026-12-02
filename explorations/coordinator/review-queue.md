@@ -1226,7 +1226,7 @@ Each with the ground that settles it: a decision of his, a landed fix, a row tha
 - **115, `lift`'s api and component disagree after batch 8's device.**
 - **119, `uncheckedSubstring` stays unguarded against a strided range.**
 - **149, R-587's expected failure asserts only a supertype, leaving the typed…**
-- **153, R-693's second shape, a generic object, owes an expected failure beside the…**
+- **153, R-1214's second shape, a generic object, owes an expected failure beside the…**
 - **156, Why `PowChooseLcmRungE` has 50 checks: an answer owed.**
 - **163, A project agent type per role.**
 - **168, `checkDeclComprises`'s header comment lists three cases, not the fourth.**
