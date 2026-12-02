@@ -18935,3 +18935,15 @@ split off R-35; the line it was split from
 split off R-35; the line it was split from
 
 | 35 | the library ships none of the three matrix operators the specification promises: transpose `M^T`, power `M^k` and norm `‖M‖` | NEGATIVE-VERIFIED | library gap vs spec (library) | `Specification-1.0-frozen/basic/operators/opr-overview.tex:56-57, 75-81, 87-91`, "Enclosing Operators", "Exponentiation", "Superscript Operators" | none | ours | The trait `Matrix` declares `+`, `-`, `scale`, `mul`, `rmul`, `lmul` and the method `t()`, and no `^` and no norm (`Library/FortressLibrary.fsi:1893-1906` at 5657631793); the only norms are the vector's (`Library/FortressLibrary.fsi:1835-1842`). The errors under walk, in that order: `Operator postfix ^T is not defined.`; `Failed to find any matching overload … (__DefaultMatrix,2)`; `Cannot unify __DefaultMatrix with Vector[\T,k\]`. Workaround: `M.t()` for the transpose, the product `M M` for a power. Probes `explorations/libvector-probes/p25_spec_gaps.fss` and `explorations/libvector-probes/p26_matrix_norm.fss`, in the parent of `e879b6a44`. |
+
+### Row 65
+
+split into R-65 and R-1185; this row keeps the part on its new line
+
+| 65 | Fortify typesets `SUM[m <- g] body` as `\sum\limits_{m \leftarrow g}` and `DOT` as `\cdot` | POSITIVE-VERIFIED | — | `Specification-1.0-frozen/basic/lexical-structure.tex:1466-1476`, "Rendering of Fortress Programs" | none | ours, astra, blinded | This is why R-5 (no Unicode `∑`) does not affect the rendered result. Probe `explorations/gap-ledger-probes/g14.fss`, output `g14.tex`, in the parent of `e879b6a44`. |
+
+### Row 1185
+
+split off R-65; the line it was split from
+
+| 65 | Fortify typesets `SUM[m <- g] body` as `\sum\limits_{m \leftarrow g}` and `DOT` as `\cdot` | POSITIVE-VERIFIED | — | `Specification-1.0-frozen/basic/lexical-structure.tex:1466-1476`, "Rendering of Fortress Programs" | none | ours, astra, blinded | This is why R-5 (no Unicode `∑`) does not affect the rendered result. Probe `explorations/gap-ledger-probes/g14.fss`, output `g14.tex`, in the parent of `e879b6a44`. |
