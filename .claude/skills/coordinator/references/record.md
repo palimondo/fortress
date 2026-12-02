@@ -26,7 +26,7 @@ An entry reads on its own. A reader who knows the language, or can look it up in
 - A handle that only made sense in a past conversation, such as "answer 9", goes to the history.
 - Quote the curator only where the exact words are the decision. Otherwise condense the words into the position, keeping the part of the rule that cuts. Check the condensed text against the words before you write it. The dictated words go to the history, with their time.
 - A count that each landing changes has one entry with its current value, what it counts, the kinds with the largest share, and how to read a move. Other entries give its number. A count from one measurement says so.
-- An entry holds one claim that can be kept up to date on its own, with its conditions, exceptions and evidence. Add a claim on another subject as an entry of its own, never into an existing entry. Split an entry when its claims answer different questions and change apart. Before you split, look for an entry that already holds the claim, and move the text there. Split with `record.py split`: it lists each pointer to the entry for you to judge, as `fortress-repo`'s records part says for a row, and repoints them.
+- An entry holds one claim that can be kept up to date on its own, with its conditions, exceptions and evidence. Never write a claim into an entry on another subject. Split an entry when its claims answer different questions and change apart. Before you split, look for an entry that already holds the claim, and move the text there. Split with `record.py split`: it lists each pointer to the entry for you to judge, as `fortress-repo`'s records part says for a row, and repoints them.
 - If several entries together establish a conclusion that workers keep working out again, make it a sentence of the entry that owns its subject, with pointers to the entries it rests on. The pass updates it when one of them changes. Add a new entry only if no entry owns it. Leave a conclusion nobody has checked in its report, out of the entries.
 - Keep an entry near 600 characters. This is a check, not a cap, and no reason to split: an entry may pass it if a question below keeps a sentence.
 - Write halfway to ASD-STE100.
@@ -99,12 +99,12 @@ A consolidation runs the pass over whole sections. After a batch lands, the reco
 
 ## The consolidation tools
 
-Four Workflow scripts keep the record and the worker skill current and readable. Each one's README says how to run it and what to do with its output. Give a run only its arguments and the input files that its README names. Add no rules of your own over the tool's briefs, and change the briefs only where its README says to, such as their paths. If a tool fails its job, correct it in this order:
+Four Workflow scripts keep the record and the worker skill current and readable. Each one's README says how to run it and what to do with its output. Give a run only its arguments and the input files that its README names. Add no rules of your own over the tool's briefs, and change the briefs only where its README says to, such as their paths. If one of these tools fails its job, correct it in this order:
 
-1. Find out why it fails, by a systematic analysis of its runs.
-2. Propose the correction to the curator, and prove it in a pilot.
-3. Run the corrected tool over the whole record, as a batch.
-4. Run the same pieces at every landing after that.
+1. Have a worker find out why it fails, from the records of its runs and its post-mortems (`references/analysis.md`).
+2. Prove the correction in a pilot, and propose it to the curator with the pilot's result.
+3. Run the corrected tool over the whole record, not only the entries of one landing.
+4. Make every later landing run the same corrected briefs and checks that the pilot proved.
 
 Decide the open questions of the runs as any decision: only a consequential one goes in the review queue.
 

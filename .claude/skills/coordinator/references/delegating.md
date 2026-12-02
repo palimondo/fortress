@@ -18,8 +18,8 @@
 ## Which tier runs what
 
 - Name an Opus or Sonnet worker's tier by its alias: `model: 'opus'` or `'sonnet'`.
-- Run every Fable worker on Fable 5.1 until a Fable newer than 5.2 is released. Run Fable 5.2 only when the curator asks for it by name.
-- The alias `'fable'` selects Fable 5.2. So a script that runs Fable names Fable 5.1 in full, as the batch, landing and orientation scripts and `tier-mode.sh` do. The Agent tool's `model` option takes only the aliases: run a Fable worker as a Workflow agent or a headless session.
+- Run every Fable worker on Fable 5.1 until a Fable newer than 5.2 is released. Run Fable 5.2 only when the curator asks for it by name. When a newer Fable is released, this rule lapses: put the alias `'fable'` back in the scripts.
+- The alias `'fable'` selects Fable 5.2. So a script that runs Fable selects Fable 5.1 by its model identifier, with its full name in a comment, as the batch, landing and orientation scripts and `tier-mode.sh` do. Copy the identifier from one of them. The Agent tool's `model` option takes only the aliases: run a Fable worker as a Workflow agent or a headless session.
 - `explorations/coordinator/tools/tier-mode.sh fable` puts every agent of the workflow scripts and the headless writers on Fable. `regular` puts them back on this section's tiers, and `status` prints the setting. Switch only at the curator's word, and only while no workflow runs. Under the `fable` setting every worker runs on Fable, and this section's rules on which tier runs what do not apply.
 - Run on Sonnet each small judgement on a small context, such as whether one hunk of a diff is right, or what one reference or one ledger row means. Run archaeology and the fetch of exact words on Sonnet too.
 - Have an Opus worker turn evidence into a report, and condense a long report into a summary or the exact quotes that you need.
@@ -48,7 +48,7 @@ A brief holds what only you know: the problem, the question, what the answer is 
 - For an update of a document: a length cap against the version before. The update adds what landed.
 - No second reader named in the brief, since that reframes the document.
 - No request to measure or cap its own token spend. The spend is yours to watch.
-- No order to commit nothing. The worker commits and pushes its own report and work, as `fortress-repo`'s committing part says, so that no commit of its files costs your context.
+- No order to commit nothing. The worker commits and pushes its own report and work, as `fortress-repo`'s committing part says, unless the workflow that runs it or this skill sets who commits and pushes. So no commit of its files costs your context.
 - For an Agent-tool worker: every wait under 240 s. A long run is polled in steps, or handed to a script while the agent ends its turn.
 
 `fortress-repo` tells a worker on the repository which choices are its own. A worker loads no part of this skill by itself. If it does part of your work, such as an analysis, name the parts of this skill that the work needs.
