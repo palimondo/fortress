@@ -18983,3 +18983,15 @@ split into R-101 and R-1188; this row keeps the part on its new line
 split off R-101; the line it was split from
 
 | 101 | `BIG UNION` cannot be used in a component that imports both `Set.{...}` and `Map.{...}`: each declares a nullary `opr BIG CUP()`, and one nullary declaration per name is allowed (R-40) | NEGATIVE-VERIFIED | library bug (library) | `Specification-1.0-frozen/basic/overloading.tex:99-105`, "Principles of Overloading" | none | run-b | siblings: R-39, R-40. Walk refuses at load: `Overloading of BIG CUP[\Key,Val\]():…/Library/Map.fss:197 and BIG CUP[…]():…/Library/Set.fss:115 fails because…`. The same pair stands for `Map` with `IntMap` (`Library/IntMap.fss:738`), and inside `PrefixMap`, which imports `PrefixSet.{...}` (`Library/PrefixMap.fss:32`; `:419` against `Library/PrefixSet.fss:425`), refused at 3aea3da53, so no program importing it loads; no gated test does. Workarounds: import one library by name, `import Set.{...} except { opr BIG CUP }`, or fold with `add`. Probes `explorations/run-b/probes/c19_bigunion_collision.fss` and `explorations/run-b/probes/worker/w17_bigunion_except.fss`, parent of `ed6dafb52`. |
+
+### Row 103
+
+split into R-103 and R-1189; this row keeps the part on its new line
+
+| 103 | with `except { opr BIG + }`, one user nullary `opr SUM(): BigReduction[\Any,Any\]` whose `join` dispatches on its arguments serves numbers and user objects alike, and a user prefix `opr SUM(x: T): U` on an object type coexists with it | POSITIVE-VERIFIED | — | `Specification-1.0-frozen/basic/expressions/reductions.tex:27-34, 82-91`, "Summations and Other Reduction Expressions" | none | run-b | `(a) SUM[t <- 0#3] nums[t] = 6.0`, `(b) SUM e over a Vec node = 10.0`, `(c) numeric SUM[i <- 1:4] i = 10`, in one component. Sharpens R-41: the replacement Σ need not be typed to a single carrier. The empty-Σ identity is still the numeral `0` (R-45). Probe `explorations/run-b/probes/c13_sum_protocol.fss`, in the parent of `ed6dafb52`. |
+
+### Row 1189
+
+split off R-103; the line it was split from
+
+| 103 | with `except { opr BIG + }`, one user nullary `opr SUM(): BigReduction[\Any,Any\]` whose `join` dispatches on its arguments serves numbers and user objects alike, and a user prefix `opr SUM(x: T): U` on an object type coexists with it | POSITIVE-VERIFIED | — | `Specification-1.0-frozen/basic/expressions/reductions.tex:27-34, 82-91`, "Summations and Other Reduction Expressions" | none | run-b | `(a) SUM[t <- 0#3] nums[t] = 6.0`, `(b) SUM e over a Vec node = 10.0`, `(c) numeric SUM[i <- 1:4] i = 10`, in one component. Sharpens R-41: the replacement Σ need not be typed to a single carrier. The empty-Σ identity is still the numeral `0` (R-45). Probe `explorations/run-b/probes/c13_sum_protocol.fss`, in the parent of `ed6dafb52`. |
