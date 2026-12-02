@@ -19037,3 +19037,15 @@ split into R-134 and R-1192; this row keeps the part on its new line
 split off R-134; the line it was split from
 
 | 134 | `Map.union(f, other)` with a three-argument combining function works, including over matrix-valued maps; bare `UNION` keeps the left value | POSITIVE-VERIFIED | — | silent | none | run-b2 | The overlapping key holds the matrix sum, non-overlapping keys pass through, `\|u\| = 3`. The combiner is `(k: String, a: T, b: T) -> T` (`Library/Map.fsi:66`) — the key is passed and may be ignored. A fold of `union` over a list of maps sums many gradient environments, which is how run-b2 builds a parameter record around R-96. Probe `explorations/run-b2/probes/g1e_union.fss`, in the parent of `22ea0cd90`. |
+
+### Row 136
+
+split into R-136 and R-1193; this row keeps the part on its new line
+
+| 136 | a `Map` is a generator of `(key, value)` pairs in `for`, in a list comprehension and in a map comprehension, and `dom` is a functional method on it | POSITIVE-VERIFIED | — | `Specification/basic/expressions/comprehensions.tex`, "Comprehensions" | none | run-b2 | `for (k,v) <- seq(e1) do …`, `<\|[\String\] k \| (k,v) <- e1 \|>` and `{[\String,RR64\] k \|-> v[0,0] \| (k,v) <- e1 }` all work; `dom(bu)` prints `{W,b,c}`. `Map` extends `Generator[\(Key,Val)\]` and declares `dom(self)` (`Library/Map.fsi`). The generator is parallel unless wrapped in `seq` (R-111). Probe `explorations/run-b2/probes/g1e_gen.fss`, in the parent of `22ea0cd90`. |
+
+### Row 1193
+
+split off R-136; the line it was split from
+
+| 136 | a `Map` is a generator of `(key, value)` pairs in `for`, in a list comprehension and in a map comprehension, and `dom` is a functional method on it | POSITIVE-VERIFIED | — | `Specification/basic/expressions/comprehensions.tex`, "Comprehensions" | none | run-b2 | `for (k,v) <- seq(e1) do …`, `<\|[\String\] k \| (k,v) <- e1 \|>` and `{[\String,RR64\] k \|-> v[0,0] \| (k,v) <- e1 }` all work; `dom(bu)` prints `{W,b,c}`. `Map` extends `Generator[\(Key,Val)\]` and declares `dom(self)` (`Library/Map.fsi`). The generator is parallel unless wrapped in `seq` (R-111). Probe `explorations/run-b2/probes/g1e_gen.fss`, in the parent of `22ea0cd90`. |
