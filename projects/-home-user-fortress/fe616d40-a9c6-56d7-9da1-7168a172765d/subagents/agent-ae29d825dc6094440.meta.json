@@ -1,1 +1,1 @@
-{"agentType":"general-purpose","isBuiltIn":true,"description":"S19 apply the rest of the splits","toolUseId":"toolu_01D9py2yd1kVRGs25GRQGdhb","spawnDepth":1,"requestShape":"background","requestNonInteractive":true,"model":"sonnet","pickedEffortModel":"claude-opus-5-5"}
+{"agentType":"general-purpose","isBuiltIn":true,"description":"S19 apply the rest of the splits","toolUseId":"toolu_01D9py2yd1kVRGs25GRQGdhb","spawnDepth":1,"requestShape":"background","requestNonInteractive":true,"model":"sonnet","pickedEffortModel":"claude-opus-5-5","finished":true}
