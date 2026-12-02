@@ -4560,3 +4560,9 @@ pointer words refreshed in: F-27, F-76, F-175
 2026-12-02 00:58Z · rewritten: its row citations written R-N by rewrite-row-citations.py (the curator's decision of 2026-12-01)
 
 - P-98 **`TotalComparison` extends `StandardMinMax[\TotalComparison\]`, so that the library's `BIG MIN` and `BIG MAX` work over total comparisons.** It does so in the library's api and component, `Library/FortressLibrary.fsi` and `.fss`. It keeps the five members that it restates by hand: `MIN`, `MAX`, `MINMAX`, `<=` and `>=`. Without the parent, walk finds no overload of `BIG MIN` or `BIG MAX` that takes total comparisons (row 461). Why: it is the library's own device, which its other ordered types use. The curator took it on the coordinator's recommendation. It stands and blocks no work.
+
+### P-76
+
+2026-12-02 02:20Z · rewritten: R-511 split: R-1211 added beside R-511 (brief 19, "Added at G3")
+
+- P-76 **An integer numeral has the Working Draft's type `NaturalNumeral` (P-174), which each of the eight number types converts from: exactly into the five integer types and `QQ`, and with one rounding into `RR64` and `RR32`.** Where nothing fixes a type it is a `ZZ32`, or a `ZZ64` or `ZZ` when its value does not fit (P-173). `NaturalNumeral` takes the place of `IntLiteral`, the name that the compiler's prelude and the interpreter's library gave the type, and `IntLiteral`'s own arithmetic goes, since an expression of numerals alone folds before the checker (P-173). Walk, before it runs the checker (P-12), converts an integer numeral from its exact value at each place that fixes a type, and elsewhere evaluates it at its default, which walk already gives it by its value (F-74). Walk gaps: coercion through tuple and varargs parameters (R-395 and R-511).
