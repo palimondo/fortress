@@ -1,0 +1,387 @@
+c052032	keep	
+c052033	keep	
+c052034	keep	
+c052035	keep	
+c052036	keep	
+c052037	keep	
+c052038	keep	
+c052039	keep	
+c052040	keep	
+c052228	keep	
+c052266	keep	
+c052270	keep	
+c052293	revert	table row of vocabulary report, not ledger
+c052294	revert	rows of the report table, not ledger
+c052301	keep	
+c052304	keep	
+c052305	keep	
+c052306	keep	
+c052307	keep	
+c052308	keep	
+c052309	keep	
+c052310	keep	
+c052311	keep	
+c052312	keep	
+c052313	keep	
+c052314	keep	
+c052315	keep	
+c052316	keep	
+c052317	keep	
+c052318	keep	
+c052422	keep	
+c052431	revert	row of the report table, not ledger
+c052432	revert	rows of the report table, not ledger
+c052502	keep	
+c052503	keep	
+c052504	keep	
+c052505	keep	
+c052506	keep	
+c052507	keep	
+c052508	keep	
+c052509	keep	
+c052510	keep	
+c052511	keep	
+c052512	keep	
+c052513	keep	
+c052514	keep	
+c052529	keep	
+c052572	keep	
+c052591	keep	
+c052673	keep	
+c052699	keep	
+c052780	keep	
+c052781	keep	
+c052782	keep	
+c052783	keep	
+c052784	keep	
+c052785	keep	
+c052786	keep	
+c052787	keep	
+c052788	keep	
+c052789	keep	
+c052790	keep	
+c052791	keep	
+c052792	keep	
+c052793	keep	
+c052794	keep	
+c052795	keep	
+c052796	keep	
+c052797	keep	
+c052798	keep	
+c052799	keep	
+c052800	keep	
+c052801	keep	
+c052802	keep	
+c052803	keep	
+c052804	keep	
+c052805	keep	
+c052806	keep	
+c052807	keep	
+c052808	keep	
+c052873	keep	
+c053076	keep	
+c053107	keep	
+c053108	keep	
+c053109	keep	
+c053110	keep	
+c053111	keep	
+c053112	keep	
+c053113	keep	
+c053114	keep	
+c053115	revert	list half-rewritten: 551, 597 and 598 left bare
+c053116	keep	
+c053117	keep	
+c053118	keep	
+c053119	keep	
+c053205	keep	
+c053280	revert	candidate row never entered ledger, not a ledger row
+c053281	revert	candidate row never entered ledger, not a ledger row
+c053324	keep	
+c053325	keep	
+c053326	keep	
+c053327	keep	
+c053328	keep	
+c053329	keep	
+c053330	keep	
+c053331	keep	
+c053332	keep	
+c053333	keep	
+c053334	keep	
+c053335	keep	
+c053336	keep	
+c053337	keep	
+c053398	revert	candidate row never entered ledger
+c053399	revert	candidate row never entered ledger
+c053428	keep	
+c053441	revert	candidate row never entered ledger
+c053442	revert	candidate row never entered ledger
+c053539	keep	
+c053542	keep	
+c053543	keep	
+c053544	keep	
+c053545	keep	
+c053546	keep	
+c053547	keep	
+c053548	keep	
+c053549	keep	
+c053550	keep	
+c053551	keep	
+c053552	keep	
+c053553	keep	
+c053554	keep	
+c053614	keep	
+c053644	keep	
+c053672	keep	
+c053761	keep	
+c053762	keep	
+c053763	keep	
+c053764	keep	
+c053765	keep	
+c053766	keep	
+c053767	keep	
+c053768	keep	
+c053769	keep	
+c053770	keep	
+c053771	keep	
+c053772	keep	
+c053773	keep	
+c053774	keep	
+c053775	keep	
+c053776	keep	
+c053777	keep	
+c053778	keep	
+c053779	keep	
+c053780	keep	
+c053781	keep	
+c053782	keep	
+c053783	keep	
+c053784	keep	
+c053855	keep	
+c053916	keep	
+c053955	keep	
+c054109	keep	
+c054110	keep	
+c054111	keep	
+c054112	keep	
+c054113	keep	
+c054114	keep	
+c054115	keep	
+c054116	keep	
+c054117	keep	
+c054118	keep	
+c054119	keep	
+c054120	keep	
+c054121	keep	
+c054122	keep	
+c054123	keep	
+c054124	keep	
+c054125	keep	
+c054126	keep	
+c054127	keep	
+c054128	keep	
+c054129	keep	
+c054130	keep	
+c054131	keep	
+c054132	keep	
+c054133	keep	
+c054448	keep	
+c054465	keep	
+c054466	keep	
+c054467	keep	
+c054468	keep	
+c054469	keep	
+c054470	keep	
+c054471	keep	
+c054472	keep	
+c054473	keep	
+c054505	keep	
+c054606	keep	
+c054644	keep	
+c054645	keep	
+c054646	keep	
+c054647	keep	
+c054648	keep	
+c054649	keep	
+c054650	keep	
+c054651	keep	
+c054652	keep	
+c054653	keep	
+c054654	keep	
+c054655	keep	
+c054656	keep	
+c054691	keep	
+c054697	keep	
+c054804	keep	
+c054839	keep	
+c054840	keep	
+c054841	keep	
+c054842	keep	
+c054843	keep	
+c054844	keep	
+c054845	keep	
+c054846	keep	
+c054847	keep	
+c054848	keep	
+c054877	keep	
+c054902	keep	
+c054933	keep	
+c054983	keep	
+c055118	revert	row of preserve.md list, not ledger
+c055148	revert	row of preserve.md list, not ledger
+c055171	revert	row of preserve.md list, not ledger
+c055185	keep	
+c055365	keep	
+c055461	revert	row 41 of re-approval table, not ledger
+c055462	revert	row 41 of that table, not ledger
+c055463	keep	
+c055464	keep	
+c055523	revert	APL gaps list row, not gap ledger
+c055540	keep	
+c055541	keep	
+c055542	keep	
+c055543	keep	
+c055544	keep	
+c055545	keep	
+c055546	keep	
+c055632	keep	
+c055633	keep	
+c055634	keep	
+c055635	keep	
+c055636	keep	
+c055637	keep	
+c055670	keep	
+c055689	keep	
+c055715	keep	
+c055716	keep	
+c055717	keep	
+c055718	keep	
+c055719	keep	
+c055798	keep	
+c055799	keep	
+c055800	keep	
+c055801	keep	
+c055802	keep	
+c055803	keep	
+c055804	keep	
+c055805	keep	
+c055902	revert	concepts.md table row, not ledger
+c055905	revert	concepts.md table row, not ledger
+c055907	revert	concepts.md table row, not ledger
+c055915	revert	row of curator approval table, not ledger
+c055916	revert	row of curator approval table, not ledger
+c055918	keep	
+c055919	keep	
+c055920	keep	
+c055921	keep	
+c055922	keep	
+c055923	keep	
+c055924	keep	
+c055925	keep	
+c055926	keep	
+c055927	keep	
+c055928	keep	
+c055929	keep	
+c055998	keep	
+c056026	revert	quoted row of approval table, not ledger
+c056039	revert	concepts.md table row, not ledger
+c056096	keep	
+c056097	keep	
+c056098	keep	
+c056099	keep	
+c056100	keep	
+c056101	keep	
+c056102	keep	
+c056191	keep	
+c056203	keep	
+c056204	keep	
+c056205	keep	
+c056207	keep	
+c056228	keep	
+c056232	keep	
+c056290	keep	
+c056420	revert	form quoted as example of a bare label
+c056515	revert	row of experiment comparison table, not ledger
+c056521	revert	row of experiment comparison table, not ledger
+c056522	revert	row of experiment comparison table, not ledger
+c056523	revert	row of experiment comparison table, not ledger
+c056524	revert	row of experiment comparison table, not ledger
+c056527	revert	row of experiment comparison table, not ledger
+c056528	revert	row of experiment comparison table, not ledger
+c056530	revert	row of experiment comparison table, not ledger
+c056531	revert	row of experiment comparison table, not ledger
+c056534	revert	row of experiment comparison table, not ledger
+c056535	revert	row of experiment comparison table, not ledger
+c056536	revert	row of experiment comparison table, not ledger
+c056537	revert	row of experiment comparison table, not ledger
+c056539	revert	row of experiment comparison table, not ledger
+c056544	revert	row of experiment comparison table, not ledger
+c056545	revert	row of experiment comparison table, not ledger
+c056546	revert	row of experiment comparison table, not ledger
+c056547	revert	row of experiment comparison table, not ledger
+c056548	revert	row of experiment comparison table, not ledger
+c056549	revert	row of experiment comparison table, not ledger
+c056550	revert	row of experiment comparison table, not ledger
+c056551	revert	row of experiment comparison table, not ledger
+c056552	revert	row of experiment comparison table, not ledger
+c056553	revert	row of experiment comparison table, not ledger
+c056554	revert	row of experiment comparison table, not ledger
+c056555	revert	row of experiment comparison table, not ledger
+c056556	revert	row of experiment comparison table, not ledger
+c056557	revert	row of experiment comparison table, not ledger
+c056558	revert	row of experiment comparison table, not ledger
+c056559	revert	row of experiment comparison table, not ledger
+c056560	revert	row of experiment comparison table, not ledger
+c056561	revert	row of experiment comparison table, not ledger
+c056562	revert	row of experiment comparison table, not ledger
+c056563	revert	row of experiment comparison table, not ledger
+c056564	revert	row of experiment comparison table, not ledger
+c056565	revert	row of experiment comparison table, not ledger
+c056566	revert	row of experiment comparison table, not ledger
+c056567	revert	row of experiment comparison table, not ledger
+c056568	revert	row of experiment comparison table, not ledger
+c056569	revert	row of experiment comparison table, not ledger
+c056570	revert	row of experiment comparison table, not ledger
+c056571	revert	row of experiment comparison table, not ledger
+c056572	revert	row of experiment comparison table, not ledger
+c056573	revert	row of experiment comparison table, not ledger
+c056574	revert	row of experiment comparison table, not ledger
+c056575	revert	row of experiment comparison table, not ledger
+c056576	revert	row of experiment comparison table, not ledger
+c056577	revert	row of experiment comparison table, not ledger
+c056578	revert	row of experiment comparison table, not ledger
+c056579	revert	row of experiment comparison table, not ledger
+c056580	revert	row of experiment comparison table, not ledger
+c056581	revert	row of experiment comparison table, not ledger
+c056582	revert	row of experiment comparison table, not ledger
+c056583	revert	row of experiment comparison table, not ledger
+c056584	revert	row of experiment comparison table, not ledger
+c056585	revert	row of experiment comparison table, not ledger
+c056586	revert	row of experiment comparison table, not ledger
+c056587	revert	row of experiment comparison table, not ledger
+c056588	revert	row of experiment comparison table, not ledger
+c056589	revert	row of experiment comparison table, not ledger
+c056590	revert	row of experiment comparison table, not ledger
+c056591	revert	row of experiment comparison table, not ledger
+c056592	revert	row of experiment comparison table, not ledger
+c056593	revert	row of experiment comparison table, not ledger
+c056594	revert	row of experiment comparison table, not ledger
+c056595	revert	row of experiment comparison table, not ledger
+c056596	revert	row of experiment comparison table, not ledger
+c056597	revert	row of experiment comparison table, not ledger
+c056598	revert	row of experiment comparison table, not ledger
+c056599	revert	row of experiment comparison table, not ledger
+c056600	revert	row of experiment comparison table, not ledger
+c056601	revert	row of experiment comparison table, not ledger
+c056602	revert	row of experiment comparison table, not ledger
+c056603	revert	row of experiment comparison table, not ledger
+c056604	revert	row of experiment comparison table, not ledger
+c056605	revert	row of experiment comparison table, not ledger
+c056606	revert	row of experiment comparison table, not ledger
+c056607	revert	row of experiment comparison table, not ledger
+c056608	revert	row of experiment comparison table, not ledger
+c056609	revert	row of experiment comparison table, not ledger
+c056610	revert	row of experiment comparison table, not ledger
+c056611	revert	row of experiment comparison table, not ledger
+c056612	revert	row of experiment comparison table, not ledger
+c056613	revert	row of experiment comparison table, not ledger
+DONE

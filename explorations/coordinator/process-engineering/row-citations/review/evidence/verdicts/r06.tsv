@@ -1,0 +1,387 @@
+c022892	keep	
+c022893	keep	
+c022894	keep	
+c022895	keep	
+c022896	keep	
+c022897	keep	
+c022898	keep	
+c022899	keep	
+c022900	keep	
+c022901	keep	
+c022936	keep	
+c022937	keep	
+c022938	keep	
+c022939	keep	
+c022940	keep	
+c022941	keep	
+c022942	keep	
+c022943	keep	
+c022944	keep	
+c022945	keep	
+c022946	keep	
+c022947	keep	
+c022948	keep	
+c022949	keep	
+c022991	keep	
+c023128	keep	
+c023227	keep	
+c023243	keep	
+c023288	keep	
+c023400	keep	
+c023532	keep	
+c023593	keep	
+c023595	keep	
+c023649	keep	
+c023735	keep	
+c023807	keep	
+c023826	keep	
+c024063	keep	
+c024064	keep	
+c024084	keep	
+c024085	keep	
+c024086	keep	
+c024087	keep	
+c024088	keep	
+c024089	keep	
+c024090	keep	
+c024091	keep	
+c024092	keep	
+c024093	keep	
+c024094	keep	
+c024095	keep	
+c024096	keep	
+c024097	keep	
+c024098	keep	
+c024099	keep	
+c024100	keep	
+c024101	keep	
+c024102	keep	
+c024103	keep	
+c024104	keep	
+c024105	keep	
+c024106	keep	
+c024107	keep	
+c024108	keep	
+c024109	keep	
+c024110	keep	
+c024111	keep	
+c024112	keep	
+c024113	keep	
+c024114	keep	
+c024115	keep	
+c024116	keep	
+c024117	keep	
+c024118	keep	
+c024119	keep	
+c024120	keep	
+c024121	keep	
+c024122	keep	
+c024123	keep	
+c024124	keep	
+c024125	keep	
+c024126	keep	
+c024127	keep	
+c024128	keep	
+c024129	keep	
+c024130	keep	
+c024131	keep	
+c024132	keep	
+c024133	keep	
+c024134	keep	
+c024135	keep	
+c024136	keep	
+c024137	keep	
+c024138	keep	
+c024139	keep	
+c024140	keep	
+c024141	keep	
+c024142	keep	
+c024143	keep	
+c024144	keep	
+c024145	keep	
+c024146	keep	
+c024147	keep	
+c024148	keep	
+c024149	keep	
+c024150	keep	
+c024243	keep	
+c024244	keep	
+c024245	keep	
+c024246	keep	
+c024247	keep	
+c024248	keep	
+c024249	keep	
+c024250	keep	
+c024251	keep	
+c024252	keep	
+c024253	keep	
+c024254	keep	
+c024255	keep	
+c024256	keep	
+c024257	keep	
+c024258	keep	
+c024259	keep	
+c024260	keep	
+c024261	keep	
+c024262	keep	
+c024516	keep	
+c024760	keep	
+c024822	keep	
+c024877	keep	
+c024878	keep	
+c024879	keep	
+c024880	keep	
+c025330	keep	
+c025350	keep	
+c025352	keep	
+c025362	keep	
+c025364	keep	
+c025411	keep	
+c025412	keep	
+c025413	keep	
+c025414	keep	
+c025415	keep	
+c025416	keep	
+c025417	keep	
+c025418	keep	
+c025419	keep	
+c025420	keep	
+c025421	keep	
+c025422	keep	
+c025423	keep	
+c025435	keep	
+c025436	keep	
+c025437	keep	
+c025438	keep	
+c025439	keep	
+c025440	keep	
+c025441	keep	
+c025442	keep	
+c025443	keep	
+c025444	keep	
+c025445	keep	
+c025446	keep	
+c025447	keep	
+c025500	keep	
+c025708	keep	
+c025818	keep	
+c025913	keep	
+c025914	keep	
+c025915	keep	
+c025916	keep	
+c025917	keep	
+c025918	keep	
+c025919	keep	
+c025920	keep	
+c025921	keep	
+c025922	keep	
+c025923	keep	
+c025924	keep	
+c025925	keep	
+c025926	keep	
+c025927	keep	
+c025928	keep	
+c025929	keep	
+c025930	keep	
+c025931	keep	
+c025932	keep	
+c025933	keep	
+c025934	keep	
+c025935	keep	
+c025936	keep	
+c025960	keep	
+c025961	keep	
+c025962	keep	
+c025963	keep	
+c025964	keep	
+c025965	keep	
+c025966	keep	
+c025967	keep	
+c026071	keep	
+c026175	unsure	ledger row 8, or item numbered Row 8 of report's own list
+c026536	keep	
+c026689	keep	
+c026745	keep	
+c026774	keep	
+c026775	keep	
+c026809	keep	
+c026810	keep	
+c026811	keep	
+c026812	keep	
+c026813	keep	
+c026814	keep	
+c026815	keep	
+c026816	keep	
+c026817	keep	
+c026818	keep	
+c026819	keep	
+c026820	keep	
+c026821	keep	
+c026822	keep	
+c026828	keep	
+c026840	keep	
+c026841	keep	
+c026842	keep	
+c026843	keep	
+c026844	keep	
+c026845	keep	
+c026846	keep	
+c026847	keep	
+c026848	keep	
+c026989	revert	matrix row of expected checker counts, not ledger
+c027021	unsure	ledger row 1, or rung report's own row 1 (fork W1)
+c027139	keep	
+c027140	keep	
+c027211	keep	
+c027344	keep	
+c027398	keep	
+c027492	revert	quotes assertion messages in test code; they stay as written
+c027493	revert	quotes assertion messages in test code; they stay as written
+c027494	revert	quotes assertion messages in test code; they stay as written
+c027508	keep	
+c027625	keep	
+c027629	keep	
+c027663	keep	
+c027672	keep	
+c027793	revert	data output of distance tool; class names read by program
+c027794	revert	data output of distance tool; class names read by program
+c027810	keep	
+c027842	keep	
+c027851	keep	
+c027867	keep	
+c027911	revert	data output of distance tool; class names read by program
+c027912	revert	data output of distance tool; class names read by program
+c027920	keep	
+c027921	keep	
+c028023	revert	recommended row N: batch-local numbering, not ledger row
+c028150	keep	
+c028162	revert	recommended row N: batch-local numbering, not ledger row
+c028163	revert	recommended row N: batch-local numbering, not ledger row
+c028165	revert	recommended row N: batch-local numbering, not ledger row
+c028166	revert	recommended row N: batch-local numbering, not ledger row
+c028167	revert	recommended row N: batch-local numbering, not ledger row
+c028169	keep	
+c028170	keep	
+c028177	revert	recommended row N: batch-local numbering, not ledger row
+c028204	keep	
+c028229	keep	
+c028235	keep	
+c028287	keep	
+c028288	revert	data output of distance tool; class names read by program
+c028289	revert	data output of distance tool; class names read by program
+c028290	revert	data output of distance tool; class names read by program
+c028291	revert	data output of distance tool; class names read by program
+c028319	keep	
+c028345	unsure	quoted entry text 'row~487': ledger row, or TeX-form text
+c028430	revert	data output of distance tool; class names read by program
+c028431	revert	data output of distance tool; class names read by program
+c028468	keep	
+c028473	revert	recommended row N: batch-local numbering, not ledger row
+c028475	keep	
+c028477	revert	recommended row N: batch-local numbering, not ledger row
+c028485	keep	
+c028499	revert	row of decision-record table, not ledger row
+c028543	revert	row of decision-record table, not ledger row
+c028594	revert	data output of distance tool; class names read by program
+c028595	revert	data output of distance tool; class names read by program
+c028604	keep	
+c028605	keep	
+c028652	keep	
+c028653	keep	
+c028654	keep	
+c028707	revert	data output of distance tool; class names read by program
+c028708	revert	data output of distance tool; class names read by program
+c028722	keep	
+c028772	revert	data output of distance tool; class names read by program
+c028773	revert	data output of distance tool; class names read by program
+c028774	revert	data output of distance tool; class names read by program
+c028813	keep	
+c028860	revert	data output of distance tool; class names read by program
+c028861	revert	data output of distance tool; class names read by program
+c028878	keep	
+c028889	keep	
+c029021	revert	data output of distance tool; class names read by program
+c029022	revert	data output of distance tool; class names read by program
+c029023	revert	data output of distance tool; class names read by program
+c029024	revert	data output of distance tool; class names read by program
+c029025	revert	data output of distance tool; class names read by program
+c029026	keep	
+c029027	revert	inside a patch applied by a program
+c029028	revert	inside a patch applied by a program
+c029036	revert	inside a patch applied by a program
+c029040	keep	
+c029041	keep	
+c029042	keep	
+c029043	keep	
+c029044	keep	
+c029045	keep	
+c029046	keep	
+c029047	keep	
+c029048	keep	
+c029066	revert	data line of a tsv that a program reads
+c029067	revert	data line of a tsv that a program reads
+c029068	revert	data line of a tsv that a program reads
+c029069	revert	data line of a tsv that a program reads
+c029070	revert	data line of a tsv that a program reads
+c029071	revert	data line of a tsv that a program reads
+c029075	keep	
+c029077	revert	data line of a tsv that a program reads
+c029078	revert	data line of a tsv that a program reads
+c029079	revert	data line of a tsv that a program reads
+c029080	revert	data line of a tsv that a program reads
+c029081	revert	data line of a tsv that a program reads
+c029082	revert	data line of a tsv that a program reads
+c029083	revert	data line of a tsv that a program reads
+c029084	revert	data line of a tsv that a program reads
+c029085	revert	data line of a tsv that a program reads
+c029086	revert	data line of a tsv that a program reads
+c029087	revert	data line of a tsv that a program reads
+c029088	revert	data line of a tsv that a program reads
+c029089	revert	data line of a tsv that a program reads
+c029090	revert	data line of a tsv that a program reads
+c029091	revert	data line of a tsv that a program reads
+c029092	revert	data line of a tsv that a program reads
+c029093	revert	data line of a tsv that a program reads
+c029094	revert	data line of a tsv that a program reads
+c029095	revert	data line of a tsv that a program reads
+c029096	revert	data line of a tsv that a program reads
+c029097	revert	data line of a tsv that a program reads
+c029098	revert	data line of a tsv that a program reads
+c029099	revert	data line of a tsv that a program reads
+c029100	revert	data line of a tsv that a program reads
+c029101	revert	data line of a tsv that a program reads
+c029102	revert	data line of a tsv that a program reads
+c029103	revert	data line of a tsv that a program reads
+c029121	revert	inside a patch applied by a program
+c029154	revert	inside a patch applied by a program
+c029165	keep	
+c029171	keep	
+c029187	keep	
+c029188	keep	
+c029197	revert	Drafted row N: the report's own draft numbering
+c029200	revert	Drafted row N: the report's own draft numbering
+c029206	revert	Drafted row N: the report's own draft numbering
+c029209	revert	Drafted row N: the report's own draft numbering
+c029210	revert	Drafted row N: the report's own draft numbering
+c029220	keep	
+c029227	revert	inside a patch applied by a program
+c029228	revert	inside a patch applied by a program
+c029229	revert	inside a patch applied by a program
+c029230	revert	inside a patch applied by a program
+c029231	revert	inside a patch applied by a program
+c029232	revert	inside a patch applied by a program
+c029233	revert	inside a patch applied by a program
+c029234	revert	inside a patch applied by a program
+c029235	revert	inside a patch applied by a program
+c029236	revert	inside a patch applied by a program
+c029237	revert	inside a patch applied by a program
+c029238	revert	inside a patch applied by a program
+c029296	revert	inside a patch applied by a program
+c029297	revert	inside a patch applied by a program
+c029298	revert	inside a patch applied by a program
+c029299	revert	inside a patch applied by a program
+c029300	revert	inside a patch applied by a program
+c029301	revert	inside a patch applied by a program
+c029302	revert	inside a patch applied by a program
+c029303	revert	inside a patch applied by a program
+DONE

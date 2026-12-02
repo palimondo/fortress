@@ -1,0 +1,387 @@
+c039215	keep	
+c039354	revert	phase-table row of a table, not a ledger row
+c039430	keep	
+c039434	keep	
+c039435	keep	
+c039516	keep	
+c039517	keep	
+c039519	keep	
+c039523	keep	
+c039674	keep	
+c039705	revert	recommended row: rung-local numbering of proposed new rows
+c039706	revert	recommended row: rung-local numbering of proposed new rows
+c039707	keep	
+c039712	revert	recommended row: rung-local numbering of proposed new rows
+c039716	revert	recommended row: rung-local numbering of proposed new rows
+c039749	keep	
+c039773	keep	
+c039843	revert	recommended row: rung-local numbering of proposed new rows
+c039846	revert	recommended row: rung-local numbering of proposed new rows
+c039954	keep	
+c039961	keep	
+c039962	keep	
+c039996	keep	
+c039997	keep	
+c040033	keep	
+c040059	keep	
+c040233	revert	recommended row: rung-local numbering of proposed new rows
+c040240	revert	recommended row: rung-local numbering of proposed new rows
+c040241	revert	recommended row: rung-local numbering of proposed new rows
+c040244	revert	recommended row: rung-local numbering of proposed new rows
+c040247	revert	recommended row: rung-local numbering of proposed new rows
+c040250	revert	recommended row: rung-local numbering of proposed new rows
+c040252	revert	recommended row: rung-local numbering of proposed new rows
+c040311	keep	
+c040321	keep	
+c040381	keep	
+c040409	keep	
+c040497	keep	
+c040543	keep	
+c040550	keep	
+c040605	keep	
+c040606	keep	
+c040607	keep	
+c040608	keep	
+c040609	keep	
+c040610	keep	
+c040611	keep	
+c040612	keep	
+c040613	keep	
+c040614	keep	
+c040615	keep	
+c040616	keep	
+c040617	keep	
+c040618	keep	
+c040619	keep	
+c040620	keep	
+c040621	keep	
+c040622	keep	
+c040623	keep	
+c040624	keep	
+c040625	keep	
+c040626	keep	
+c040627	keep	
+c040628	keep	
+c040629	keep	
+c040630	keep	
+c040631	keep	
+c040632	keep	
+c040633	keep	
+c040634	keep	
+c040635	keep	
+c040636	keep	
+c040637	keep	
+c040638	keep	
+c040639	keep	
+c040640	keep	
+c040641	keep	
+c040642	keep	
+c040643	keep	
+c040644	keep	
+c040645	keep	
+c040646	keep	
+c040647	keep	
+c040648	keep	
+c040649	revert	quotes a test assertion message that says row 159
+c040650	keep	
+c040651	keep	
+c040652	keep	
+c040653	keep	
+c040654	keep	
+c040655	keep	
+c040656	keep	
+c040657	keep	
+c040658	keep	
+c040659	keep	
+c040660	keep	
+c040661	keep	
+c040662	keep	
+c040663	keep	
+c040664	keep	
+c040665	keep	
+c040666	keep	
+c040667	keep	
+c040668	keep	
+c040669	keep	
+c040689	keep	
+c040776	revert	recommended row: rung-local numbering of proposed new rows
+c040780	revert	recommended row: rung-local numbering of proposed new rows
+c040782	revert	recommended row: rung-local numbering of proposed new rows
+c040793	revert	recommended row: rung-local numbering of proposed new rows
+c040881	keep	
+c040908	keep	
+c040975	keep	
+c040976	keep	
+c041105	keep	
+c041197	keep	
+c041489	keep	
+c041521	keep	
+c041648	keep	
+c041650	keep	
+c041651	keep	
+c041653	keep	
+c041657	keep	
+c041660	keep	
+c041664	keep	
+c041672	keep	
+c041851	keep	
+c041867	keep	
+c041877	keep	
+c041981	keep	
+c042003	revert	row of a matrix, not a ledger row
+c042121	keep	
+c042159	keep	
+c042711	keep	
+c042745	keep	
+c042985	keep	
+c043084	keep	
+c043114	keep	
+c043116	revert	probe-local proposed rows, not ledger rows
+c043137	revert	probe-local proposed rows, not ledger rows
+c043138	revert	probe-local proposed rows, not ledger rows
+c043337	keep	
+c043361	keep	
+c043540	keep	
+c043602	keep	
+c043667	keep	
+c043784	keep	
+c043962	keep	
+c043973	keep	
+c044140	keep	
+c044188	keep	
+c044285	keep	
+c044368	keep	
+c044398	keep	
+c044518	keep	
+c044519	keep	
+c044520	keep	
+c044521	keep	
+c044522	keep	
+c044523	keep	
+c044524	keep	
+c044525	keep	
+c044526	keep	
+c044647	keep	
+c044771	keep	
+c044808	keep	
+c044853	keep	
+c044911	keep	
+c044963	keep	
+c045141	revert	row of the checker-count table, not a ledger row
+c045142	keep	
+c045143	keep	
+c045144	keep	
+c045145	keep	
+c045146	keep	
+c045147	revert	row of the checker-count table, not a ledger row
+c045148	revert	row of the checker-count table, not a ledger row
+c045149	keep	
+c045429	keep	
+c045469	keep	
+c045470	keep	
+c045544	keep	
+c045545	keep	
+c045546	keep	
+c045547	keep	
+c045575	keep	
+c045578	keep	
+c045582	keep	
+c045615	keep	
+c045657	keep	
+c045660	keep	
+c045693	keep	
+c045866	keep	
+c045871	keep	
+c045872	keep	
+c045927	keep	
+c045968	keep	
+c045989	keep	
+c045996	keep	
+c046000	keep	
+c046002	keep	
+c046007	keep	
+c046075	keep	
+c046077	keep	
+c046078	keep	
+c046079	keep	
+c046145	keep	
+c046146	keep	
+c046158	keep	
+c046351	keep	
+c046380	keep	
+c046415	keep	
+c046426	keep	
+c046445	keep	
+c046452	keep	
+c046604	keep	
+c046605	keep	
+c046606	keep	
+c046621	keep	
+c046622	keep	
+c046623	keep	
+c046754	keep	
+c046755	keep	
+c046756	keep	
+c046757	keep	
+c046969	keep	
+c046999	keep	
+c047056	keep	
+c047172	keep	
+c047218	keep	
+c047348	keep	
+c047399	keep	
+c047434	keep	
+c047495	keep	
+c047731	revert	row of the checker-count table, not a ledger row
+c047750	keep	
+c047752	revert	row of the checker-count table, not a ledger row
+c047892	keep	
+c047917	keep	
+c047926	keep	
+c048067	keep	
+c048422	keep	
+c048465	keep	
+c048513	keep	
+c048757	keep	
+c048843	keep	
+c048894	keep	
+c048969	revert	row of the re-approval table, not the gap ledger
+c049009	keep	
+c049137	keep	
+c049191	keep	
+c049203	keep	
+c049217	keep	
+c049461	keep	
+c049768	keep	
+c049769	keep	
+c049774	keep	
+c049878	keep	
+c049881	revert	row 40 of the re-approval table; ledger row 40 unrelated
+c049882	revert	row 40 of the re-approval table; ledger row 40 unrelated
+c049883	revert	row 40 of the re-approval table; ledger row 40 unrelated
+c049884	revert	row 40 of the re-approval table; ledger row 40 unrelated
+c049885	revert	row 40 of the re-approval table; ledger row 40 unrelated
+c049886	revert	row 40 of the re-approval table; ledger row 40 unrelated
+c049887	revert	row 40 of the re-approval table; ledger row 40 unrelated
+c049888	revert	row 40 of the re-approval table; ledger row 40 unrelated
+c049889	revert	row 40 of the re-approval table; ledger row 40 unrelated
+c049890	revert	row 40 of the re-approval table; ledger row 40 unrelated
+c049891	unsure	ledger row 20 or a row of the re-approval table
+c049892	unsure	ledger row 29 or a row of the re-approval table
+c050024	keep	
+c050389	keep	
+c050435	keep	
+c050583	keep	
+c050586	keep	
+c050596	keep	
+c050602	keep	
+c050612	keep	
+c050650	keep	
+c050652	keep	
+c050653	keep	
+c050654	keep	
+c050660	keep	
+c050715	keep	
+c050744	keep	
+c050856	keep	
+c050879	keep	
+c050931	keep	
+c051000	keep	
+c051001	keep	
+c051002	keep	
+c051087	revert	quotes the old wording "row N" that the reader read
+c051088	revert	quotes the old wording "row N" that the reader read
+c051089	revert	quotes the old wording "row N" that the reader read
+c051103	keep	
+c051104	keep	
+c051105	keep	
+c051106	keep	
+c051107	keep	
+c051113	revert	quotes the old wording "row N" that the reader read
+c051114	revert	quotes the old wording "row N" that the reader read
+c051115	revert	quotes the old wording "row N" that the reader read
+c051122	keep	
+c051123	revert	quotes the old wording "row N" that the reader read
+c051124	revert	quotes the old wording "row N" that the reader read
+c051125	revert	quotes the old wording "row N" that the reader read
+c051141	keep	
+c051157	keep	
+c051173	keep	
+c051193	keep	
+c051194	keep	
+c051195	keep	
+c051209	keep	
+c051312	keep	
+c051313	keep	
+c051314	keep	
+c051315	keep	
+c051316	keep	
+c051317	keep	
+c051318	keep	
+c051319	keep	
+c051320	keep	
+c051321	keep	
+c051322	keep	
+c051323	keep	
+c051324	keep	
+c051325	keep	
+c051326	keep	
+c051327	keep	
+c051328	keep	
+c051329	keep	
+c051330	keep	
+c051331	keep	
+c051332	keep	
+c051333	keep	
+c051334	keep	
+c051335	keep	
+c051455	keep	
+c051658	keep	
+c051659	keep	
+c051660	keep	
+c051661	keep	
+c051662	keep	
+c051663	keep	
+c051664	keep	
+c051665	keep	
+c051666	keep	
+c051667	keep	
+c051668	keep	
+c051669	keep	
+c051670	keep	
+c051671	keep	
+c051672	keep	
+c051673	keep	
+c051674	keep	
+c051675	keep	
+c051676	keep	
+c051677	keep	
+c051678	keep	
+c051679	keep	
+c051680	keep	
+c051681	keep	
+c051682	keep	
+c051683	keep	
+c051684	keep	
+c051685	keep	
+c051686	keep	
+c051687	keep	
+c051889	keep	
+c051913	keep	
+c051995	keep	
+c052017	keep	
+c052018	keep	
+c052019	keep	
+c052020	keep	
+c052021	keep	
+c052022	keep	
+c052023	keep	
+c052024	keep	
+c052025	keep	
+c052026	keep	
+c052027	keep	
+c052028	keep	
+c052029	keep	
+c052030	keep	
+c052031	keep	
+DONE

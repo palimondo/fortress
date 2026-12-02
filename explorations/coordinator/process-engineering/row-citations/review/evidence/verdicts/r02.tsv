@@ -1,0 +1,387 @@
+c001051	keep	
+c001054	keep	
+c001055	keep	
+c001057	keep	
+c001061	revert	rows of ../gaps.md, the apl gap list
+c001062	keep	
+c001063	revert	apl gap row 65 (juxtaposed expander), not merged ledger row 65
+c001064	revert	apl gap row 98 of ../gaps.md
+c001066	keep	
+c001067	keep	
+c001068	keep	
+c001069	keep	
+c001070	keep	
+c001071	revert	apl gaps.md row 70 (free identifiers)
+c001072	revert	apl gaps.md row 78 (capital names)
+c001073	revert	apl gaps.md row 80 (tuple strand)
+c001074	revert	apl gaps.md row 67 (Any result type)
+c001075	keep	
+c001076	revert	apl gaps.md rows (line-break continuation)
+c001077	revert	apl gaps.md row 85 (3.8x cost)
+c001078	revert	apl/gaps.md row, continuing its numbering
+c001079	revert	apl gaps.md row 67
+c001080	revert	gaps.md row of apl list
+c001081	revert	gaps.md row of apl list
+c001082	revert	INVENTORY row of apl list
+c001083	revert	INVENTORY row of apl list
+c001084	revert	INVENTORY row of apl list
+c001085	revert	gaps.md row of apl list
+c001086	revert	INVENTORY row of apl list (system name)
+c001087	revert	gaps.md row of apl list
+c001088	revert	INVENTORY table row 55 reference
+c001089	revert	gaps.md row of apl list
+c001090	revert	gaps.md row of apl list
+c001091	revert	gaps.md row of apl list
+c001092	revert	gaps.md row of apl list
+c001093	revert	gaps.md row of apl list
+c001094	revert	gaps.md row of apl list
+c001095	revert	gaps.md row of apl list
+c001096	revert	gaps.md row of apl list
+c001097	revert	apl gap row 78 cited in base comment
+c001098	revert	gaps.md row of apl list
+c001099	revert	gaps.md row of apl list
+c001100	revert	gaps.md row of apl list
+c001101	revert	gaps.md row of apl list
+c001102	revert	gaps.md row of apl list
+c001103	revert	apl gaps.md row 72
+c001104	revert	apl gaps.md row 85
+c001105	revert	apl gaps.md row 72
+c001106	revert	apl gap row 78
+c001107	revert	apl gap rows 52, 63, 68, 81
+c001108	revert	apl gap row 94 (ledger 265 is the merged number)
+c001109	revert	apl gap row 94
+c001110	revert	rows of ../gaps.md, the apl gap list
+c001111	revert	apl gap row 78
+c001112	revert	apl gap row 69
+c001113	revert	apl gap row 77
+c001114	revert	apl gap row 77
+c001115	revert	apl gap row 3
+c001116	revert	apl gap row 69
+c001117	revert	apl gap row 75
+c001118	revert	apl gap row 67
+c001119	revert	plane row of an output, not a ledger row
+c001120	revert	apl gap row 67
+c001121	revert	apl gap row 67
+c001123	keep	
+c001124	keep	
+c001125	keep	
+c001126	keep	
+c001127	keep	
+c001130	keep	
+c001131	keep	
+c001132	keep	
+c001133	revert	matrix row 7 of wpe, not a ledger row
+c001134	revert	matrix row 7 of wpe
+c001135	revert	matrix row 7 of wpe
+c001136	keep	
+c001137	keep	
+c001139	keep	
+c001140	keep	
+c001141	revert	apl gap row 10
+c001142	revert	apl gap row 11
+c001143	keep	
+c001144	revert	apl gap row 21
+c001145	keep	
+c001146	keep	
+c001147	keep	
+c001148	keep	
+c001149	revert	apl gap row 3
+c001150	revert	apl gap row 3
+c001151	revert	apl gap row 9
+c001152	revert	apl gap rows 4, 5
+c001153	revert	apl gap rows 17 and 23
+c001154	keep	
+c001156	keep	
+c001158	keep	
+c001159	revert	apl gap rows 17, 23, 27 of rung 2
+c001160	keep	
+c001161	keep	
+c001162	keep	
+c001163	keep	
+c001164	keep	
+c001165	keep	
+c001166	keep	
+c001167	revert	apl gap row 32
+c001168	revert	apl gap row 29
+c001169	revert	apl gap row 47 (reshape rank)
+c001171	keep	
+c001172	revert	apl gap row 24
+c001173	revert	apl gap row 25
+c001174	revert	apl gap row 32
+c001175	revert	apl gap row 35
+c001176	revert	apl gap row 29
+c001177	revert	apl gap row 29
+c001178	revert	apl gap row 32
+c001179	revert	apl gap row 29
+c001180	keep	
+c001181	keep	
+c001182	revert	apl gap row 29
+c001183	revert	apl gap row 47
+c001184	revert	apl gap row 41 (comparison glyph)
+c001185	revert	apl gap row 17
+c001186	revert	apl gap row 59
+c001187	revert	apl gap row 58
+c001188	revert	apl gap row 39
+c001189	revert	apl gap row 64
+c001190	revert	apl gap row 58
+c001191	revert	apl gap row 40
+c001192	revert	apl gap row 56
+c001193	revert	apl gap row 59
+c001194	revert	apl gap row 60
+c001195	revert	apl gap row 61
+c001196	revert	apl gap row 57
+c001197	revert	apl gap row 63
+c001198	revert	apl gap row 15
+c001199	revert	apl gap row 65
+c001200	revert	apl gap row 56
+c001201	revert	apl gap row 61
+c001202	revert	apl gap row 35
+c001203	revert	apl gap row 63
+c001204	revert	apl gap row 66
+c001205	revert	apl gap row 53
+c001206	revert	apl gap row 62
+c001207	revert	apl gap rows 47, 60
+c001208	revert	apl gap row 63
+c001209	revert	apl gap row 52
+c001210	revert	apl gap rows 60 and 61
+c001211	revert	apl gap row 52
+c001212	revert	apl gap row 3
+c001213	revert	apl gap row 3
+c001214	revert	apl gap row 3
+c001215	revert	apl gap row 40
+c001216	revert	apl gap row 52
+c001217	revert	apl gap row 52
+c001218	revert	apl gap row 53
+c001219	revert	apl gap row 31
+c001220	revert	apl gap row 53
+c001221	revert	apl gap row 29
+c001222	revert	apl gap row 29
+c001223	revert	apl gap row 17
+c001224	revert	apl gap row 60
+c001225	revert	apl gap row, not merged ledger
+c001226	revert	apl gap row, not merged ledger
+c001227	revert	apl gap row, not merged ledger
+c001228	revert	apl gap row, not merged ledger
+c001229	revert	apl gap row, not merged ledger
+c001230	revert	apl gap row, not merged ledger
+c001231	revert	apl gap row, not merged ledger
+c001232	revert	apl gap row, not merged ledger
+c001233	revert	apl gap row, not merged ledger
+c001234	revert	apl gap row, not merged ledger
+c001235	revert	apl gap row, not merged ledger
+c001236	revert	apl gap row, not merged ledger
+c001237	revert	apl gap row, not merged ledger
+c001238	revert	apl gap row, not merged ledger
+c001239	revert	apl gap row, not merged ledger
+c001240	revert	apl gap row, not merged ledger
+c001241	revert	apl gap row, not merged ledger
+c001242	revert	apl gap row, not merged ledger
+c001243	revert	apl gap row, not merged ledger
+c001244	revert	apl gap row, not merged ledger
+c001245	revert	apl gap row, not merged ledger
+c001246	revert	apl gap row, not merged ledger
+c001247	revert	apl gap row, not merged ledger
+c001248	revert	apl gap row, not merged ledger
+c001249	revert	apl gap row, not merged ledger
+c001250	revert	apl gap row, not merged ledger
+c001251	revert	apl gap row, not merged ledger
+c001252	revert	apl gap row, not merged ledger
+c001253	revert	apl gap row, not merged ledger
+c001254	revert	apl gap row, not merged ledger
+c001255	revert	apl gap row, not merged ledger
+c001256	revert	apl gap row, not merged ledger
+c001257	revert	apl gap row, not merged ledger
+c001258	revert	apl gap row, not merged ledger
+c001259	revert	apl gap row, not merged ledger
+c001260	revert	apl gap row, not merged ledger
+c001261	revert	apl gap row, not merged ledger
+c001262	revert	apl gap row, not merged ledger
+c001263	revert	apl gap row, not merged ledger
+c001264	revert	apl gap row, not merged ledger
+c001265	revert	apl gap row, not merged ledger
+c001266	revert	apl gap row, not merged ledger
+c001267	revert	apl gap row, not merged ledger
+c001268	revert	apl gap row, not merged ledger
+c001269	revert	apl gap row, not merged ledger
+c001270	revert	apl gap row, not merged ledger
+c001271	revert	apl gap row, not merged ledger
+c001272	revert	apl gap row, not merged ledger
+c001273	revert	apl gap row, not merged ledger
+c001274	revert	apl gap row, not merged ledger
+c001275	revert	apl gap row, not merged ledger
+c001276	revert	apl gap row, not merged ledger
+c001277	revert	apl gap row, not merged ledger
+c001278	revert	apl gap row, not merged ledger
+c001279	revert	apl gap row, not merged ledger
+c001280	revert	apl gap row, not merged ledger
+c001281	revert	apl gap row, not merged ledger
+c001282	revert	apl gap row, not merged ledger
+c001283	revert	apl gap row, not merged ledger
+c001284	revert	apl gap row, not merged ledger
+c001285	revert	apl gap row, not merged ledger
+c001286	revert	apl gap row, not merged ledger
+c001287	revert	apl gap row, not merged ledger
+c001288	revert	apl gap row, not merged ledger
+c001289	revert	apl gap row, not merged ledger
+c001290	revert	apl gap row, not merged ledger
+c001291	revert	apl gap row, not merged ledger
+c001292	revert	apl gap row, not merged ledger
+c001293	revert	apl gap row, not merged ledger
+c001294	revert	apl gap row, not merged ledger
+c001295	revert	apl gap row, not merged ledger
+c001296	revert	apl gap row, not merged ledger
+c001297	revert	apl gap row, not merged ledger
+c001298	keep	
+c001299	revert	apl gap row, not merged ledger
+c001300	revert	apl gap row, not merged ledger
+c001301	revert	apl gap row, not merged ledger
+c001302	revert	apl gap row, not merged ledger
+c001303	revert	apl gap row, not merged ledger
+c001304	revert	apl gap row, not merged ledger
+c001305	revert	apl gap row, not merged ledger
+c001306	revert	apl gap row, not merged ledger
+c001307	revert	apl gap row, not merged ledger
+c001308	revert	apl gap row, not merged ledger
+c001309	revert	apl gap row, not merged ledger
+c001310	revert	apl gap row, not merged ledger
+c001311	revert	apl gap row, not merged ledger
+c001312	revert	apl gap row, not merged ledger
+c001313	revert	apl gap row, not merged ledger
+c001314	revert	apl gap row, not merged ledger
+c001315	revert	apl gap row, not merged ledger
+c001316	revert	apl gap row, not merged ledger
+c001317	revert	apl gap row, not merged ledger
+c001318	revert	apl gap row, not merged ledger
+c001319	revert	apl gap row, not merged ledger
+c001320	revert	apl gap row, not merged ledger
+c001321	revert	apl gap row, not merged ledger
+c001322	revert	apl gap row, not merged ledger
+c001323	revert	apl gap row, not merged ledger
+c001324	revert	apl gap row, not merged ledger
+c001325	revert	apl gap row, not merged ledger
+c001326	revert	apl gap row, not merged ledger
+c001327	revert	apl gap row, not merged ledger
+c001328	revert	apl gap row, not merged ledger
+c001329	revert	apl gap row, not merged ledger
+c001330	revert	apl gap row, not merged ledger
+c001331	revert	apl gap row, not merged ledger
+c001332	revert	apl gap row, not merged ledger
+c001333	revert	apl gap row, not merged ledger
+c001334	revert	apl gap row, not merged ledger
+c001335	keep	
+c001336	keep	
+c001371	keep	
+c001394	keep	
+c001418	revert	data file read by compare.sh, not prose
+c001419	revert	data file read by compare.sh, not prose
+c001481	keep	
+c001509	revert	data file read by compare.sh, not prose
+c001510	revert	data file read by compare.sh, not prose
+c001585	revert	data file read by compare.sh, not prose
+c001586	revert	data file read by compare.sh, not prose
+c001587	revert	data file read by compare.sh, not prose
+c001626	keep	
+c001683	revert	data file read by compare.sh, not prose
+c001684	revert	data file read by compare.sh, not prose
+c001692	revert	data file read by compare.sh, not prose
+c001693	revert	data file read by compare.sh, not prose
+c001785	keep	
+c001789	revert	data file read by compare.sh, not prose
+c001790	revert	data file read by compare.sh, not prose
+c001913	revert	data file read by compare.sh, not prose
+c001928	keep	
+c001930	keep	
+c001931	revert	data file read by compare.sh, not prose
+c001942	keep	
+c001950	keep	
+c001951	keep	
+c002006	keep	
+c002044	keep	
+c002092	revert	data file read by compare.sh, not prose
+c002195	keep	
+c002215	keep	
+c002286	revert	data file read by compare.sh, not prose
+c002394	keep	
+c002414	keep	
+c002415	keep	
+c002416	keep	
+c002417	keep	
+c002418	keep	
+c002440	keep	
+c002720	keep	
+c002907	keep	
+c002913	keep	
+c002914	keep	
+c002915	revert	character count '869 characters', not a ledger row
+c002916	keep	
+c002976	keep	
+c003006	keep	
+c003007	keep	
+c003008	keep	
+c003009	keep	
+c003010	keep	
+c003060	keep	
+c003214	keep	
+c003286	unsure	quoted pdftotext output: keep if spec tex rewritten too, else row form
+c003287	unsure	quoted pdftotext output: keep if spec tex rewritten too, else row form
+c003288	unsure	quoted pdftotext output: keep if spec tex rewritten too, else row form
+c003412	keep	
+c003802	keep	
+c003803	keep	
+c003804	keep	
+c003805	keep	
+c003806	keep	
+c003807	keep	
+c003808	keep	
+c003809	keep	
+c003810	keep	
+c003811	keep	
+c003812	keep	
+c003813	keep	
+c003814	keep	
+c003815	keep	
+c003816	keep	
+c003817	keep	
+c003818	keep	
+c003819	keep	
+c003820	keep	
+c003821	keep	
+c003822	keep	
+c003823	keep	
+c003824	keep	
+c003825	keep	
+c003826	keep	
+c003853	keep	
+c003854	keep	
+c003855	keep	
+c003856	keep	
+c003857	keep	
+c003858	keep	
+c003966	keep	
+c004090	keep	
+c004098	keep	
+c004222	keep	
+c004310	keep	
+c004419	keep	
+c004482	keep	
+c004483	keep	
+c004484	keep	
+c004485	keep	
+c004486	keep	
+c004487	keep	
+c004488	keep	
+c004489	keep	
+c004490	keep	
+c004491	keep	
+c004492	keep	
+c004493	keep	
+c004494	keep	
+c004495	keep	
+c004496	keep	
+c004497	keep	
+c004498	keep	
+c004499	keep	
+c004500	keep	
+c004501	keep	
+c004502	keep	
+DONE

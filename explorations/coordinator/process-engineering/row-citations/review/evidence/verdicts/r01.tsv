@@ -1,0 +1,386 @@
+c000001	keep	
+c000116	keep	
+c000620	keep	
+c000621	keep	
+c000627	keep	
+c000661	keep	
+c000662	keep	
+c000663	keep	
+c000664	keep	
+c000665	keep	
+c000666	keep	
+c000667	keep	
+c000668	keep	
+c000669	keep	
+c000670	keep	
+c000671	keep	
+c000672	keep	
+c000673	keep	
+c000674	keep	
+c000675	keep	
+c000676	keep	
+c000677	keep	
+c000678	keep	
+c000679	keep	
+c000680	keep	
+c000681	keep	
+c000682	keep	
+c000683	keep	
+c000684	keep	
+c000685	keep	
+c000686	keep	
+c000687	keep	
+c000688	keep	
+c000689	keep	
+c000690	keep	
+c000691	keep	
+c000692	keep	
+c000693	keep	
+c000694	keep	
+c000695	keep	
+c000696	keep	
+c000697	keep	
+c000698	keep	
+c000699	keep	
+c000700	keep	
+c000701	keep	
+c000702	keep	
+c000703	keep	
+c000704	keep	
+c000705	keep	
+c000706	keep	
+c000707	keep	
+c000708	keep	
+c000709	keep	
+c000710	revert	row of tour.md table, not ledger
+c000711	keep	
+c000712	revert	matrix row
+c000713	revert	matrix row
+c000714	revert	matrix row
+c000715	revert	matrix row
+c000716	revert	matrix row
+c000717	revert	matrix row
+c000718	revert	matrix row
+c000719	keep	
+c000720	keep	
+c000721	revert	matrix row index
+c000722	revert	matrix row index
+c000723	revert	matrix row index
+c000724	revert	matrix row index
+c000725	revert	matrix row index
+c000726	revert	matrix row index
+c000727	revert	matrix row index
+c000728	revert	matrix row index
+c000729	revert	matrix row index
+c000730	revert	matrix row index
+c000731	revert	matrix row index
+c000732	revert	matrix row index
+c000733	revert	matrix row index
+c000734	revert	matrix row index
+c000735	revert	matrix row index
+c000736	revert	matrix row index
+c000737	revert	matrix row index
+c000738	revert	matrix row index
+c000739	revert	matrix row index
+c000740	revert	matrix row index
+c000741	revert	matrix row index
+c000742	revert	matrix row index
+c000743	keep	
+c000744	keep	
+c000745	keep	
+c000746	keep	
+c000747	keep	
+c000748	keep	
+c000749	keep	
+c000750	keep	
+c000751	keep	
+c000752	keep	
+c000753	revert	matrix row
+c000754	keep	
+c000755	revert	matrix row
+c000756	revert	matrix row
+c000757	revert	matrix row
+c000758	keep	
+c000759	keep	
+c000761	keep	
+c000765	keep	
+c000766	keep	
+c000767	keep	
+c000768	revert	apl gaps.md row, own numbering
+c000769	revert	apl gaps.md row, own numbering
+c000770	revert	apl gaps.md row, own numbering
+c000771	revert	apl gaps.md row, own numbering
+c000773	revert	apl gaps.md row, own numbering
+c000774	revert	apl gaps.md row, own numbering
+c000775	keep	
+c000776	keep	
+c000777	keep	
+c000778	keep	
+c000779	revert	apl gaps.md row, own numbering
+c000780	revert	apl gaps.md row, own numbering
+c000781	revert	apl gaps.md row, own numbering
+c000782	revert	apl gaps.md row, own numbering
+c000783	revert	apl gaps.md row, own numbering
+c000784	revert	apl gaps.md row, own numbering
+c000785	keep	
+c000786	revert	apl gaps.md row, own numbering
+c000787	revert	apl gaps.md row, own numbering
+c000788	revert	apl gaps.md row, own numbering
+c000789	keep	
+c000790	keep	
+c000791	keep	
+c000792	revert	apl gaps.md row, own numbering
+c000793	keep	
+c000794	keep	
+c000795	revert	apl gaps.md row, own numbering
+c000796	revert	apl gaps.md row, own numbering
+c000797	revert	apl gaps.md row, own numbering
+c000798	revert	apl gaps.md row, own numbering
+c000799	revert	apl gaps.md row, own numbering
+c000800	revert	apl gaps.md row, own numbering
+c000801	revert	apl gaps.md row, own numbering
+c000802	revert	apl gaps.md row, own numbering
+c000803	revert	apl gaps.md row, own numbering
+c000804	revert	apl gaps.md row, own numbering
+c000805	revert	apl gaps.md row, own numbering
+c000806	revert	apl gaps.md row, own numbering
+c000807	revert	apl gaps.md row, own numbering
+c000808	revert	apl gaps.md row, own numbering
+c000809	revert	apl gaps.md row, own numbering
+c000810	revert	apl gaps.md row, own numbering
+c000811	revert	apl gaps.md row, own numbering
+c000812	revert	apl gaps.md row, own numbering
+c000813	revert	apl gaps.md row, own numbering
+c000814	revert	apl gaps.md row, own numbering
+c000815	revert	apl gaps.md row, own numbering
+c000816	revert	apl gaps.md row, own numbering
+c000817	revert	apl gaps.md row, own numbering
+c000818	revert	apl gaps.md row, own numbering
+c000819	revert	apl gaps.md row, own numbering
+c000820	revert	apl gaps.md row, own numbering
+c000821	revert	apl gaps.md row, own numbering
+c000822	revert	apl gaps.md row, own numbering
+c000823	revert	apl gaps.md row, own numbering
+c000824	revert	apl gaps.md row, own numbering
+c000825	revert	apl gaps.md row, own numbering
+c000826	revert	apl gaps.md row, own numbering
+c000827	revert	apl gaps.md row, own numbering
+c000828	revert	apl gaps.md row, own numbering
+c000829	revert	apl gaps.md row, own numbering
+c000830	revert	apl gaps.md row, own numbering
+c000831	revert	apl gaps.md row, own numbering
+c000832	revert	apl gaps.md row, own numbering
+c000833	revert	apl gaps.md row, own numbering
+c000834	revert	apl gaps.md row, own numbering
+c000835	revert	apl gaps.md row, own numbering
+c000836	revert	apl gaps.md row, own numbering
+c000837	revert	apl gaps.md row, own numbering
+c000838	revert	apl gaps.md row, own numbering
+c000839	keep	
+c000840	revert	apl gaps.md row, own numbering
+c000841	keep	
+c000842	keep	
+c000843	keep	
+c000844	revert	apl gaps.md row, own numbering
+c000845	keep	
+c000846	keep	
+c000847	keep	
+c000848	revert	apl gaps.md row, own numbering
+c000849	revert	apl gaps.md row, own numbering
+c000850	revert	apl gaps.md row, own numbering
+c000851	revert	apl gaps.md row, own numbering
+c000852	revert	apl gaps.md row, own numbering
+c000853	keep	
+c000854	keep	
+c000855	revert	apl gaps.md row, own numbering
+c000856	revert	apl gaps.md row, own numbering
+c000857	revert	apl gaps.md row, own numbering
+c000858	revert	apl gaps.md row, own numbering
+c000859	revert	apl gaps.md row, own numbering
+c000860	revert	apl gaps.md row, own numbering
+c000861	revert	apl gaps.md row, own numbering
+c000862	revert	apl gaps.md row, own numbering
+c000863	revert	apl gaps.md row, own numbering
+c000864	revert	apl gaps.md row, own numbering
+c000865	revert	apl gaps.md row, own numbering
+c000866	revert	apl gaps.md row, own numbering
+c000867	revert	apl gaps.md row, own numbering
+c000868	revert	apl gaps.md row, own numbering
+c000869	revert	apl gaps.md row, own numbering
+c000870	revert	apl gaps.md row, own numbering
+c000871	revert	apl gaps.md row, own numbering
+c000872	revert	apl gaps.md row, own numbering
+c000873	revert	apl gaps.md row, own numbering
+c000874	revert	apl gaps.md row, own numbering
+c000875	revert	apl gaps.md row, own numbering
+c000876	revert	apl gaps.md row, own numbering
+c000877	revert	apl gaps.md row, own numbering
+c000878	revert	apl gaps.md row, own numbering
+c000879	revert	apl gaps.md row, own numbering
+c000880	revert	apl gaps.md row, own numbering
+c000881	revert	apl gaps.md row, own numbering
+c000882	revert	apl gaps.md row, own numbering
+c000883	revert	apl gaps.md row, own numbering
+c000884	revert	apl gaps.md row, own numbering
+c000885	revert	apl gaps.md row, own numbering
+c000886	keep	
+c000887	revert	apl gaps.md row, own numbering
+c000888	revert	apl gaps.md row, own numbering
+c000893	keep	
+c000894	revert	APL array row in code or comment
+c000895	revert	APL array row in code or comment
+c000896	revert	APL array row in code or comment
+c000897	revert	APL array row in code or comment
+c000898	revert	APL array row in code or comment
+c000899	revert	APL array row in code or comment
+c000900	revert	APL array row in code or comment
+c000901	revert	APL array row in code or comment
+c000902	revert	APL array row in code or comment
+c000903	revert	APL array row in code or comment
+c000904	keep	
+c000905	keep	
+c000906	keep	
+c000907	keep	
+c000908	keep	
+c000909	keep	
+c000910	keep	
+c000911	keep	
+c000912	keep	
+c000913	keep	
+c000914	keep	
+c000915	keep	
+c000916	keep	
+c000917	keep	
+c000918	keep	
+c000919	keep	
+c000920	keep	
+c000921	keep	
+c000922	keep	
+c000923	keep	
+c000924	keep	
+c000925	keep	
+c000926	keep	
+c000927	keep	
+c000928	keep	
+c000929	keep	
+c000930	keep	
+c000931	keep	
+c000932	keep	
+c000933	keep	
+c000934	keep	
+c000935	keep	
+c000936	keep	
+c000937	keep	
+c000938	keep	
+c000939	keep	
+c000940	keep	
+c000941	keep	
+c000942	keep	
+c000943	keep	
+c000944	keep	
+c000945	keep	
+c000946	keep	
+c000947	keep	
+c000948	keep	
+c000949	keep	
+c000950	keep	
+c000951	keep	
+c000952	keep	
+c000953	keep	
+c000954	keep	
+c000955	keep	
+c000956	keep	
+c000957	keep	
+c000958	keep	
+c000959	keep	
+c000960	keep	
+c000961	keep	
+c000962	keep	
+c000963	keep	
+c000964	keep	
+c000965	keep	
+c000966	keep	
+c000967	keep	
+c000968	keep	
+c000969	keep	
+c000970	keep	
+c000971	keep	
+c000972	keep	
+c000973	keep	
+c000974	keep	
+c000975	keep	
+c000976	keep	
+c000977	keep	
+c000978	keep	
+c000979	keep	
+c000980	keep	
+c000981	keep	
+c000982	keep	
+c000983	keep	
+c000984	keep	
+c000985	keep	
+c000986	keep	
+c000987	keep	
+c000988	keep	
+c000989	keep	
+c000990	keep	
+c000991	keep	
+c000992	keep	
+c000993	keep	
+c000994	keep	
+c000995	keep	
+c000996	keep	
+c000997	keep	
+c000998	keep	
+c000999	keep	
+c001000	keep	
+c001001	keep	
+c001002	keep	
+c001003	keep	
+c001004	keep	
+c001005	keep	
+c001006	keep	
+c001007	keep	
+c001008	keep	
+c001009	keep	
+c001010	keep	
+c001011	keep	
+c001012	keep	
+c001013	keep	
+c001014	keep	
+c001015	keep	
+c001016	keep	
+c001017	keep	
+c001018	keep	
+c001019	keep	
+c001020	keep	
+c001021	keep	
+c001022	keep	
+c001023	keep	
+c001024	keep	
+c001025	revert	apl gaps.md row, own numbering
+c001026	revert	apl gaps.md row, own numbering
+c001027	revert	apl gaps.md row, own numbering
+c001028	revert	apl gaps.md row, own numbering
+c001029	revert	apl gaps.md row, own numbering
+c001030	revert	apl gaps.md row, own numbering
+c001031	revert	apl gaps.md row, own numbering
+c001033	keep	
+c001034	keep	
+c001035	keep	
+c001036	keep	
+c001037	keep	
+c001038	keep	
+c001039	keep	
+c001040	keep	
+c001041	keep	
+c001042	keep	
+c001043	keep	
+c001044	keep	
+c001045	keep	
+c001046	keep	
+c001047	revert	apl gaps.md row, own numbering
+c001048	keep	
+c001049	keep	
+c001050	keep	
+DONE

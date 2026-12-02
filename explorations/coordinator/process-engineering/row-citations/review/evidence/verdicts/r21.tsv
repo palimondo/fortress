@@ -1,0 +1,387 @@
+c088559	keep	
+c088697	keep	
+c088774	keep	
+c088890	keep	
+c088980	keep	
+c088982	unsure	article.md table row 4, or ledger row 4
+c088983	revert	gaps.md is run-b's own list
+c088984	keep	
+c088985	keep	
+c088986	keep	
+c088993	keep	
+c088994	revert	run-b gaps.md row
+c089005	revert	run-b gaps.md row
+c089010	revert	run-b gaps.md row
+c089011	revert	run-b gaps.md row
+c089012	revert	run-b gaps.md row
+c089014	revert	run-b gaps.md row
+c089016	revert	run-b gaps.md row
+c089018	revert	run-b gaps.md row
+c089030	revert	run-b gaps.md row
+c089031	revert	run-b gaps.md row
+c089032	revert	run-b gaps.md row
+c089000	revert	mechanisms.md row
+c089015	keep	
+c089036	keep	
+c089037	revert	run's own gaps.md row
+c089038	revert	run's own gaps.md row
+c089052	revert	run-c gaps.md row
+c089053	revert	run-c gaps.md row
+c089058	revert	run-c gaps.md row
+c089067	revert	tour.md row
+c089085	revert	table row of pairs table
+c089086	revert	table row of pairs table
+c089087	revert	table row of pairs table
+c089088	revert	table row of pairs table
+c089089	revert	table row of pairs table
+c089090	revert	table row of pairs table
+c089091	revert	table row of pairs table
+c089092	revert	table row of pairs table
+c089093	revert	table row of pairs table
+c089094	revert	table row of pairs table
+c089095	revert	table row of pairs table
+c089096	revert	table row of pairs table
+c089097	revert	table row of pairs table
+c089098	revert	table row of pairs table
+c089099	revert	table row of pairs table
+c089100	revert	table row of pairs table
+c089101	revert	table row of pairs table
+c089102	revert	table row of pairs table
+c089103	revert	table row of pairs table
+c089130	keep	
+c089212	revert	candidate row, not ledger row
+c089229	revert	candidate row, not ledger row
+c089276	unsure	PC section table row, or ledger row 4
+c089385	keep	
+c089457	keep	
+c089458	keep	
+c089459	keep	
+c089460	keep	
+c089461	keep	
+c089462	keep	
+c089463	keep	
+c089464	keep	
+c089465	keep	
+c089466	keep	
+c089467	keep	
+c089468	keep	
+c089469	keep	
+c089470	keep	
+c089471	keep	
+c089472	keep	
+c089473	keep	
+c089474	keep	
+c089475	keep	
+c089641	keep	
+c089642	keep	
+c089643	keep	
+c089701	keep	
+c089704	keep	
+c089792	revert	run-b gaps.md row, not ledger
+c089794	revert	run-b gaps.md row, not ledger
+c089798	revert	run-b gaps.md row, not ledger
+c089799	revert	run-b gaps.md row, not ledger
+c089803	revert	run-b gaps.md row, not ledger
+c089804	revert	run-b gaps.md row, not ledger
+c089805	revert	run-b gaps.md row, not ledger
+c089806	revert	run-b gaps.md row, not ledger
+c089808	revert	run-b gaps.md row, not ledger
+c089810	revert	run-b gaps.md row, not ledger
+c089812	revert	run-b gaps.md row, not ledger
+c089814	revert	run-b gaps.md row, not ledger
+c089820	revert	run-b gaps.md row, not ledger
+c089821	revert	run-b gaps.md row, not ledger
+c089823	revert	run-b gaps.md row, not ledger
+c089824	revert	run-b gaps.md row, not ledger
+c089825	revert	run-b gaps.md row, not ledger
+c089826	revert	run-b gaps.md row, not ledger
+c089827	revert	run-b gaps.md row, not ledger
+c089829	revert	run-b gaps.md row, not ledger
+c089830	revert	run-b gaps.md row, not ledger
+c089831	revert	run-b gaps.md row, not ledger
+c089832	revert	run-b gaps.md row, not ledger
+c089833	revert	run-b gaps.md row, not ledger
+c089834	revert	run-b gaps.md row, not ledger
+c089835	revert	run-b gaps.md row, not ledger
+c089836	revert	run-b gaps.md row, not ledger
+c089837	revert	run-b gaps.md row, not ledger
+c089795	keep	
+c089801	keep	
+c089811	keep	
+c089815	keep	
+c089828	keep	
+c089843	keep	
+c089844	keep	
+c089845	keep	
+c089849	keep	
+c089865	revert	run-b gaps.md row
+c089867	keep	
+c089868	revert	run-b2 gaps.md row
+c089871	keep	
+c089873	keep	
+c089874	keep	
+c089875	keep	
+c089877	keep	
+c089880	keep	
+c089882	keep	
+c089883	keep	
+c089888	keep	
+c089889	revert	run-b2 own gaps.md row
+c089890	revert	run-b2 own gaps.md row
+c089891	revert	run-b2 own gaps.md row
+c089892	revert	run-b2 own gaps.md row
+c089893	revert	run-b2 own gaps.md row
+c089894	revert	run-b2 own gaps.md row
+c089895	revert	run-b2 own gaps.md row
+c089896	revert	run-b2 own gaps.md row
+c089898	revert	run-b2 own gaps.md row
+c089899	revert	run-b2 own gaps.md row
+c089902	revert	run-b2 own gaps.md row
+c089905	keep	
+c089906	keep	
+c089909	revert	run-b2 own gaps.md row
+c089910	revert	run-b2 own gaps.md row
+c089911	keep	
+c089913	revert	run-b2 own gaps.md row
+c089914	revert	run-b2 own gaps.md row
+c089915	keep	
+c089916	revert	run-b2 own gaps.md row
+c089919	revert	run-b2 own gaps.md row
+c089922	keep	
+c089923	keep	
+c089924	revert	run-b2 own gaps.md rows
+c089925	revert	run-b2 own gaps.md rows
+c089926	revert	run-b2 own gaps.md rows
+c089927	revert	run-b2 own gaps.md rows
+c089928	revert	run-b2 own gaps.md rows
+c089929	keep	
+c089930	keep	
+c089931	keep	
+c089932	keep	
+c089933	keep	
+c089934	keep	
+c089935	keep	
+c089936	keep	
+c089937	keep	
+c089938	keep	
+c089939	keep	
+c089940	keep	
+c089941	keep	
+c089942	keep	
+c089943	keep	
+c089944	keep	
+c089945	keep	
+c089946	keep	
+c089947	keep	
+c089948	keep	
+c089949	keep	
+c089950	keep	
+c089951	keep	
+c089952	keep	
+c089953	keep	
+c089954	keep	
+c089955	keep	
+c089956	keep	
+c089957	keep	
+c089958	keep	
+c089959	keep	
+c089960	keep	
+c089961	keep	
+c089962	keep	
+c089963	keep	
+c089964	keep	
+c089965	keep	
+c089966	keep	
+c089967	keep	
+c089968	keep	
+c089969	keep	
+c089970	keep	
+c089971	keep	
+c089972	keep	
+c089973	keep	
+c089975	keep	
+c089976	keep	
+c089977	keep	
+c089978	keep	
+c089979	keep	
+c089980	revert	new row of run-b2 gaps.md, not ledger
+c089981	keep	
+c089983	keep	
+c089984	keep	
+c089985	keep	
+c089986	keep	
+c089987	keep	
+c089988	keep	
+c089989	keep	
+c089990	keep	
+c089991	keep	
+c089992	keep	
+c089993	revert	run-c local gaps row, differs from ledger
+c089994	keep	
+c089995	keep	
+c089996	revert	run-c local gaps row, differs from ledger
+c089999	keep	
+c090000	keep	
+c090001	keep	
+c090002	revert	run-c local gaps row, differs from ledger
+c090003	revert	run-c local gaps row, differs from ledger
+c090004	revert	run-c local gaps row, differs from ledger
+c090005	keep	
+c090006	revert	run-c local gaps row, differs from ledger
+c090007	keep	
+c090008	keep	
+c090009	keep	
+c090010	keep	
+c090011	keep	
+c090012	keep	
+c090013	keep	
+c090014	keep	
+c090015	keep	
+c090016	keep	
+c090017	keep	
+c090018	keep	
+c090019	keep	
+c090020	keep	
+c090021	keep	
+c090022	keep	
+c090023	keep	
+c090024	keep	
+c090025	keep	
+c090026	keep	
+c090027	keep	
+c090028	keep	
+c090029	keep	
+c090030	keep	
+c090031	keep	
+c090034	keep	
+c090035	keep	
+c090036	keep	
+c090039	keep	
+c090040	keep	
+c090043	keep	
+c090045	keep	
+c090046	keep	
+c090047	keep	
+c090051	keep	
+c090052	keep	
+c090058	keep	
+c090062	keep	
+c090064	keep	
+c090065	keep	
+c090067	keep	
+c090068	keep	
+c090069	keep	
+c090070	keep	
+c090071	keep	
+c090072	keep	
+c090073	keep	
+c090074	keep	
+c090075	keep	
+c090076	keep	
+c090077	revert	run-c3 gaps.md local row 166, not ledger
+c090078	keep	
+c090079	revert	run-c3 gaps.md local row 158, not ledger
+c090080	keep	
+c090081	keep	
+c090082	revert	output matrix row, not ledger
+c090083	revert	output matrix row, not ledger
+c090084	keep	
+c090091	revert	output matrix row, not ledger
+c090093	keep	
+c090094	keep	
+c090095	keep	
+c090096	keep	
+c090097	keep	
+c090098	keep	
+c090101	revert	Dyalog source row of pairs table
+c090102	revert	Dyalog source row of pairs table
+c090103	revert	Dyalog source row of pairs table
+c090105	revert	Dyalog source row of pairs table
+c090108	keep	
+c090109	keep	
+c090110	keep	
+c090111	keep	
+c090112	keep	
+c090113	revert	apl gaps.md row, other list
+c090116	keep	
+c090117	keep	
+c090118	keep	
+c090119	keep	
+c090120	keep	
+c090122	keep	
+c090124	keep	
+c090128	keep	
+c090129	keep	
+c090130	keep	
+c090131	keep	
+c090135	keep	
+c090140	keep	
+c090144	keep	
+c090145	keep	
+c090146	keep	
+c090147	keep	
+c090148	keep	
+c090149	keep	
+c090150	keep	
+c090151	keep	
+c090152	keep	
+c090153	keep	
+c090154	keep	
+c090155	keep	
+c090156	keep	
+c090157	keep	
+c090158	keep	
+c090159	keep	
+c090160	keep	
+c090161	keep	
+c090162	keep	
+c090163	keep	
+c090164	keep	
+c090165	keep	
+c090166	keep	
+c090167	keep	
+c090168	keep	
+c090169	keep	
+c090170	keep	
+c090171	keep	
+c090172	keep	
+c090173	keep	
+c090174	keep	
+c090175	keep	
+c090176	keep	
+c090177	keep	
+c090178	keep	
+c090179	keep	
+c090180	keep	
+c090181	keep	
+c090182	keep	
+c090183	keep	
+c090184	keep	
+c090185	keep	
+c090186	keep	
+c090187	keep	
+c090188	revert	row of re-approval table, other list
+c090189	keep	
+c090190	keep	
+c090191	keep	
+c090192	keep	
+c090193	keep	
+c090196	revert	row of output matrix, not ledger
+c090197	revert	row of output matrix, not ledger
+c090198	revert	row of output matrix, not ledger
+c090199	revert	row of output matrix, not ledger
+c090200	revert	row of output matrix, not ledger
+c090201	keep	
+c090202	keep	
+c090203	keep	
+c090204	keep	
+c090205	keep	
+c090206	keep	
+c090208	keep	
+c090212	keep	
+c090213	keep	
+c090214	keep	
+c090219	revert	gaps.md of syntax-extension work, not ledger
+c090220	revert	gaps.md of syntax-extension work, not ledger
+c090221	revert	gaps.md of syntax-extension work, not ledger
+DONE

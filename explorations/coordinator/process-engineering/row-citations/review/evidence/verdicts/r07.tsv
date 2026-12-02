@@ -1,0 +1,387 @@
+c029304	keep	
+c029305	keep	
+c029306	keep	
+c029307	keep	
+c029314	keep	
+c029315	keep	
+c029317	keep	
+c029325	keep	
+c029326	revert	partial: "and 966" left bare, list broken across line
+c029328	keep	
+c029334	revert	removed line of a patch; must match target tree
+c029335	revert	removed line of a patch; must match target tree
+c029336	revert	removed line of a patch; must match target tree
+c029337	revert	removed line of a patch; must match target tree
+c029364	keep	
+c029365	keep	
+c029366	keep	
+c029367	keep	
+c029368	keep	
+c029369	keep	
+c029370	keep	
+c029371	keep	
+c029372	keep	
+c029373	keep	
+c029374	keep	
+c029375	keep	
+c029376	keep	
+c029377	keep	
+c029378	keep	
+c029379	keep	
+c029380	keep	
+c029381	keep	
+c029382	keep	
+c029383	keep	
+c029384	keep	
+c029385	keep	
+c029386	keep	
+c029387	keep	
+c029388	keep	
+c029389	keep	
+c029390	keep	
+c029391	keep	
+c029392	keep	
+c029393	keep	
+c029394	keep	
+c029395	keep	
+c029396	keep	
+c029397	keep	
+c029402	keep	
+c029409	keep	
+c029428	keep	
+c029439	keep	
+c029456	keep	
+c029513	keep	
+c029702	keep	
+c029703	keep	
+c029714	keep	
+c029843	keep	
+c029885	keep	
+c029900	keep	
+c029904	keep	
+c029926	revert	string literal in Python patch, outside a comment
+c029927	revert	string literal in Python patch, outside a comment
+c029928	keep	
+c029929	keep	
+c029930	revert	partial: "and 505" left bare, list broken
+c030160	keep	
+c030175	keep	
+c030235	keep	
+c030285	keep	
+c030289	revert	quotes spec tex source "row~425"; must match source
+c030292	keep	
+c030380	revert	row of the landed list, not ledger row
+c030386	revert	row of the landed list, not ledger row
+c030450	keep	
+c030561	keep	
+c030568	keep	
+c030576	keep	
+c030577	revert	row of apl/gaps.md, not gap ledger
+c030578	revert	rows of apl/gaps.md, not gap ledger
+c030585	keep	
+c030636	keep	
+c030673	keep	
+c030882	keep	
+c030883	keep	
+c031033	keep	
+c031076	keep	
+c031178	keep	
+c031544	keep	
+c031597	keep	
+c031598	keep	
+c031605	keep	
+c031614	keep	
+c031627	keep	
+c031628	keep	
+c031629	keep	
+c031630	keep	
+c031633	keep	
+c031637	keep	
+c031639	keep	
+c031693	keep	
+c031706	keep	
+c031707	keep	
+c031715	keep	
+c031756	keep	
+c031861	keep	
+c031890	keep	
+c032102	keep	
+c032146	keep	
+c032191	revert	row of count-stage table, not ledger row
+c032314	keep	
+c032366	keep	
+c032384	keep	
+c032429	keep	
+c032532	revert	skeptic's own recommended-row numbering, not ledger
+c032534	revert	skeptic's own recommended-row numbering, not ledger
+c032571	keep	
+c032807	revert	quotes spec tex source "row~1062"; must match source
+c032808	revert	quotes spec tex source "row~1091"; must match source
+c032881	keep	
+c032927	keep	
+c032938	revert	skeptic's recommended row numbering, not ledger
+c032941	keep	
+c032944	revert	skeptic's recommended row numbering, not ledger
+c032960	keep	
+c033001	keep	
+c033024	keep	
+c033262	revert	partial: rest of list (628...633) left bare
+c033313	keep	
+c033315	keep	
+c033387	revert	skeptic's recommended row numbering, not ledger
+c033388	revert	skeptic's recommended row numbering, not ledger
+c033389	revert	skeptic's recommended row numbering, not ledger
+c033390	revert	skeptic's recommended row numbering, not ledger
+c033406	keep	
+c033417	revert	skeptic's recommended row numbering, not ledger
+c033418	revert	skeptic's recommended row numbering, not ledger
+c033420	revert	skeptic's recommended row numbering, not ledger
+c033422	revert	skeptic's recommended row numbering, not ledger
+c033423	revert	skeptic's recommended row numbering, not ledger
+c033597	revert	"rows (8" is a count of 8 rows, not row 8
+c033605	revert	skeptic's recommended row numbering, not ledger
+c033614	revert	skeptic's recommended row numbering, not ledger
+c033617	revert	skeptic's recommended row numbering, not ledger
+c033624	revert	skeptic's recommended row numbering, not ledger
+c033679	keep	
+c033680	revert	skeptic's recommended row numbering, not ledger
+c033856	keep	
+c034228	revert	skeptic's recommended row numbering, not ledger
+c034231	revert	skeptic's recommended row numbering, not ledger
+c034235	revert	skeptic's recommended row numbering, not ledger
+c034261	revert	skeptic's recommended row numbering, not ledger
+c034265	revert	skeptic's recommended row numbering, not ledger
+c034267	revert	skeptic's recommended row numbering, not ledger
+c034330	keep	
+c034353	unsure	quote of file's own body text "Row 329": keep vs match body
+c034354	keep	
+c034355	unsure	quote of file's own body text "row 330": keep vs match body
+c034356	keep	
+c034357	unsure	quote of file's own body text "row 331": keep vs match body
+c034358	keep	
+c034385	unsure	ledger row 19, or form of existing tests' assert strings
+c034400	keep	
+c034449	keep	
+c034455	keep	
+c034527	keep	
+c034620	keep	
+c034693	keep	
+c034699	keep	
+c034816	keep	
+c034831	revert	skeptic's recommended row numbering, not ledger
+c034835	keep	
+c034841	keep	
+c034864	keep	
+c034877	keep	
+c034880	revert	skeptic's recommended row numbering, not ledger
+c034881	revert	skeptic's recommended row numbering, not ledger
+c034882	revert	skeptic's recommended row numbering, not ledger
+c034886	revert	skeptic's recommended row numbering, not ledger
+c034887	keep	
+c034893	revert	skeptic's recommended row numbering, not ledger
+c034895	revert	skeptic's recommended row numbering, not ledger
+c034897	revert	skeptic's recommended row numbering, not ledger
+c035059	keep	
+c035060	keep	
+c035061	keep	
+c035094	keep	
+c035095	keep	
+c035096	keep	
+c035097	keep	
+c035110	keep	
+c035111	keep	
+c035112	keep	
+c035113	keep	
+c035114	keep	
+c035115	keep	
+c035116	keep	
+c035117	keep	
+c035118	keep	
+c035119	keep	
+c035120	keep	
+c035121	keep	
+c035122	keep	
+c035123	keep	
+c035124	keep	
+c035125	keep	
+c035126	keep	
+c035127	keep	
+c035128	keep	
+c035129	keep	
+c035130	keep	
+c035131	keep	
+c035132	keep	
+c035133	keep	
+c035134	keep	
+c035135	keep	
+c035136	keep	
+c035137	keep	
+c035138	keep	
+c035139	keep	
+c035140	keep	
+c035141	keep	
+c035142	keep	
+c035143	keep	
+c035144	keep	
+c035145	keep	
+c035146	keep	
+c035147	keep	
+c035148	keep	
+c035149	revert	partial: "457 (qXcTwd), 140..." left bare, list broken
+c035150	keep	
+c035151	keep	
+c035152	keep	
+c035211	keep	
+c035309	keep	
+c035310	keep	
+c035377	keep	
+c035433	keep	
+c035434	keep	
+c035435	keep	
+c035436	keep	
+c035437	keep	
+c035451	revert	skeptic's recommended row numbering, not ledger
+c035452	revert	skeptic's recommended row numbering, not ledger
+c035453	revert	skeptic's recommended row numbering, not ledger
+c035454	keep	
+c035455	keep	
+c035456	keep	
+c035517	keep	
+c035795	keep	
+c035876	keep	
+c035946	keep	
+c036164	keep	
+c036234	keep	
+c036338	keep	
+c036339	keep	
+c036340	keep	
+c036341	keep	
+c036342	keep	
+c036343	keep	
+c036344	keep	
+c036356	keep	
+c036357	keep	
+c036358	keep	
+c036359	keep	
+c036360	keep	
+c036361	keep	
+c036362	keep	
+c036393	keep	
+c036394	keep	
+c036395	keep	
+c036396	keep	
+c036397	keep	
+c036398	keep	
+c036399	keep	
+c036457	keep	
+c036643	revert	skeptic's recommended row numbering, not ledger
+c036718	keep	
+c036746	keep	
+c036812	keep	
+c036823	keep	
+c036882	keep	
+c036889	keep	
+c036914	keep	
+c036927	keep	
+c036929	keep	
+c036932	keep	
+c036937	keep	
+c036942	keep	
+c036955	keep	
+c036965	keep	
+c037047	keep	
+c037086	keep	
+c037295	revert	skeptic's recommended row numbering, not ledger
+c037297	keep	
+c037299	revert	skeptic's recommended row numbering, not ledger
+c037301	revert	skeptic's recommended row numbering, not ledger
+c037305	revert	skeptic's recommended row numbering, not ledger
+c037306	revert	skeptic's recommended row numbering, not ledger
+c037308	revert	count of crash rows in a table, not ledger row 9
+c037309	revert	skeptic's recommended row numbering, not ledger
+c037315	keep	
+c037316	keep	
+c037317	revert	skeptic's recommended row numbering, not ledger
+c037319	revert	skeptic's recommended row numbering, not ledger
+c037320	revert	skeptic's recommended row numbering, not ledger
+c037321	revert	skeptic's recommended row numbering, not ledger
+c037324	revert	skeptic's recommended row numbering, not ledger
+c037335	revert	count of crash rows in a table, not ledger row 9
+c037434	keep	
+c037468	revert	skeptic's recommended row numbering, not ledger
+c037472	revert	skeptic's recommended row numbering, not ledger
+c037484	revert	skeptic's recommended row numbering, not ledger
+c037486	revert	skeptic's recommended row numbering, not ledger
+c037527	keep	
+c037531	keep	
+c037537	keep	
+c037556	keep	
+c037557	keep	
+c037617	keep	
+c037655	keep	
+c037671	keep	
+c037872	keep	
+c037942	keep	
+c038056	keep	
+c038175	keep	
+c038190	keep	
+c038221	keep	
+c038244	keep	
+c038340	revert	partial: ", 451" left bare inside quoted note text
+c038361	keep	
+c038442	keep	
+c038447	keep	
+c038449	keep	
+c038592	keep	
+c038711	keep	
+c038898	keep	
+c038935	keep	
+c038943	keep	
+c038944	keep	
+c038945	keep	
+c038946	keep	
+c038947	keep	
+c038948	keep	
+c038949	keep	
+c038950	keep	
+c038951	keep	
+c038952	keep	
+c038953	keep	
+c038954	keep	
+c038955	keep	
+c038956	keep	
+c038957	keep	
+c038958	keep	
+c038959	keep	
+c038960	keep	
+c038961	keep	
+c038962	keep	
+c038963	keep	
+c038964	keep	
+c038965	keep	
+c038987	keep	
+c038988	keep	
+c039033	keep	
+c039036	keep	
+c039039	keep	
+c039040	keep	
+c039041	keep	
+c039043	keep	
+c039078	keep	
+c039081	revert	skeptic's recommended row numbering, not ledger
+c039082	revert	skeptic's recommended row numbering, not ledger
+c039086	revert	skeptic's recommended row numbering, not ledger
+c039087	revert	skeptic's recommended row numbering, not ledger
+c039095	revert	skeptic's recommended row numbering, not ledger
+c039096	revert	skeptic's recommended row numbering, not ledger
+c039105	revert	skeptic's recommended row numbering, not ledger
+c039133	revert	row of the decision record's section 6, not ledger
+c039142	keep	
+c039143	keep	
+c039144	keep	
+c039145	keep	
+c039154	revert	row of the decision record's section 6, not ledger
+c039194	revert	skeptic's recommended row numbering, not ledger
+c039196	revert	skeptic's recommended row numbering, not ledger
+c039198	revert	skeptic's recommended row numbering, not ledger
+DONE

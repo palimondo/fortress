@@ -1,0 +1,387 @@
+c060659	keep	
+c060730	keep	
+c061024	keep	
+c061025	keep	
+c061027	revert	apl gaps row, not ledger
+c061028	keep	
+c061029	keep	
+c061030	revert	apl gaps row, not ledger
+c061031	keep	
+c061042	keep	
+c061046	keep	
+c061048	keep	
+c061051	keep	
+c061052	revert	apl gaps row, not ledger
+c061053	keep	
+c061056	keep	
+c061058	keep	
+c061073	keep	
+c061074	keep	
+c061079	keep	
+c061081	keep	
+c061086	keep	
+c061087	keep	
+c061088	keep	
+c061097	revert	data file read by apply script
+c061099	revert	data file read by apply script
+c061101	revert	data file read by apply script
+c061118	keep	
+c061120	keep	
+c061121	keep	
+c061122	keep	
+c061123	keep	
+c061125	keep	
+c061131	keep	
+c061138	keep	
+c061145	keep	
+c061152	keep	
+c061170	keep	
+c061175	revert	data file read by apply script
+c061177	revert	data file read by apply script
+c061209	keep	
+c061221	keep	
+c061341	keep	
+c061395	keep	
+c061412	revert	data file read by reconcile script
+c061413	revert	data file read by reconcile script
+c061455	revert	data file read by reconcile script
+c061456	revert	data file read by reconcile script
+c061457	revert	data file read by reconcile script
+c061458	revert	data file read by reconcile script
+c061512	keep	
+c061513	keep	
+c061541	keep	
+c061542	keep	
+c061545	keep	
+c061546	keep	
+c061547	revert	run-c3 gaps.md row, other list
+c061552	keep	
+c061553	revert	run-c3 gaps.md row, other list
+c061570	keep	
+c061586	revert	data file read by apply script
+c061587	revert	data file read by apply script
+c061593	revert	data file read by apply script
+c061594	revert	data file read by apply script
+c061602	keep	
+c061603	keep	
+c061607	keep	
+c061608	keep	
+c061609	revert	run-c3 gaps.md row, other list
+c061610	keep	
+c061611	keep	
+c061619	keep	
+c061630	keep	
+c061641	keep	
+c061643	keep	
+c061652	keep	
+c061857	keep	
+c062027	keep	
+c062031	keep	
+c062055	keep	
+c062259	revert	apl gaps.md row, other list
+c062332	keep	
+c062363	keep	
+c062399	revert	data file read by reconcile script
+c062400	revert	data file read by reconcile script
+c062447	revert	data file read by reconcile script
+c062448	revert	data file read by reconcile script
+c062660	keep	
+c062744	keep	
+c062818	revert	data file read by reconcile script
+c062852	revert	data file read by reconcile script
+c062899	revert	data file read by reconcile script
+c062900	keep	
+c062901	keep	
+c062902	keep	
+c062904	keep	
+c062905	keep	
+c062906	keep	
+c062910	keep	
+c062915	keep	
+c062916	keep	
+c062920	keep	
+c062921	keep	
+c062922	keep	
+c062932	keep	
+c062935	keep	
+c062937	keep	
+c062938	keep	
+c062939	keep	
+c062943	revert	data file read by apply script
+c062944	revert	data file read by apply script
+c062947	keep	
+c062948	keep	
+c062949	keep	
+c062959	keep	
+c062962	keep	
+c062965	keep	
+c062968	keep	
+c062971	keep	
+c062972	keep	
+c062974	revert	data file read by apply script
+c062975	revert	data file read by apply script
+c062990	keep	
+c063028	keep	
+c063086	keep	
+c063148	revert	data file read by reconcile script
+c063219	revert	data file read by reconcile script
+c063378	keep	
+c063467	keep	
+c063475	revert	data file read by reconcile script
+c063476	revert	data file read by reconcile script
+c063496	revert	data file read by reconcile script
+c063497	revert	data file read by reconcile script
+c063544	revert	data file read by reconcile script
+c063545	revert	data file read by reconcile script
+c063567	revert	data file read by reconcile script
+c063568	revert	data file read by reconcile script
+c063699	keep	
+c063701	keep	
+c063777	keep	
+c063811	keep	
+c063902	keep	
+c063919	keep	
+c063920	keep	
+c064004	keep	
+c064005	keep	
+c064006	keep	
+c064011	revert	re-approval table row, not ledger
+c064012	revert	re-approval table row, not ledger
+c064015	keep	
+c064039	revert	form quoted as example
+c064040	revert	form quoted as example
+c064100	keep	
+c064101	revert	re-approval table row, not ledger
+c064119	keep	
+c064178	keep	
+c064179	keep	
+c064180	keep	
+c064181	keep	
+c064182	keep	
+c064183	keep	
+c064184	keep	
+c064185	keep	
+c064188	keep	
+c064189	keep	
+c064534	keep	
+c064550	keep	
+c064557	revert	verbatim quote of old commit or entry text
+c064564	revert	re-approval table row, not ledger
+c064581	revert	re-approval table row, not ledger
+c064610	revert	re-approval table row, not ledger
+c064611	keep	
+c064613	revert	re-approval table row, not ledger
+c064614	revert	re-approval table row, not ledger
+c064623	revert	verbatim quote of old commit or entry text
+c064624	revert	verbatim quote of old commit or entry text
+c064625	revert	verbatim quote of old commit or entry text
+c064635	revert	re-approval table row, not ledger
+c064638	revert	re-approval table row, not ledger
+c064639	revert	re-approval table row, not ledger
+c064640	revert	re-approval table row, not ledger
+c064644	revert	verbatim quote of old commit or entry text
+c064645	revert	verbatim quote of old commit or entry text
+c064646	revert	verbatim quote of old commit or entry text
+c064658	revert	re-approval table row, not ledger
+c064660	revert	re-approval table row, not ledger
+c064668	revert	verbatim quote of old commit or entry text
+c064669	revert	verbatim quote of old commit or entry text
+c064676	revert	verbatim quote of old commit or entry text
+c064688	keep	
+c064730	revert	apl gaps row, other list
+c064731	revert	apl gaps row, other list
+c064732	keep	
+c064740	keep	
+c064741	revert	re-approval table row, not ledger
+c064811	revert	apl gaps row, other list
+c064849	keep	
+c064970	keep	
+c065057	revert	re-approval table row, not ledger
+c065085	keep	
+c065121	revert	re-approval table row, not ledger
+c065129	revert	re-approval table row, not ledger
+c065159	revert	re-approval table row, not ledger
+c065272	revert	re-approval table row, not ledger
+c065326	keep	
+c065369	keep	
+c065428	revert	re-approval table row, not ledger
+c065434	revert	re-approval table row, not ledger
+c065515	revert	re-approval table row, not ledger
+c065516	keep	
+c065517	keep	
+c065518	keep	
+c065519	keep	
+c065520	keep	
+c065521	keep	
+c065522	keep	
+c065523	keep	
+c065524	keep	
+c065525	keep	
+c065526	keep	
+c065527	keep	
+c065528	keep	
+c065529	keep	
+c065530	keep	
+c065531	keep	
+c065532	keep	
+c065533	keep	
+c065534	keep	
+c065535	keep	
+c065536	keep	
+c065537	keep	
+c065538	keep	
+c065539	keep	
+c065540	keep	
+c065541	keep	
+c065542	keep	
+c065543	keep	
+c065544	keep	
+c065545	keep	
+c065546	keep	
+c065547	keep	
+c065548	keep	
+c065549	keep	
+c065550	keep	
+c065551	keep	
+c065552	keep	
+c065553	keep	
+c065554	keep	
+c065555	keep	
+c065556	keep	
+c065557	keep	
+c065558	keep	
+c065559	keep	
+c065560	keep	
+c065561	keep	
+c065562	keep	
+c065563	keep	
+c065615	revert	re-approval table row, not ledger
+c065627	revert	row of a review table, not ledger
+c065628	revert	verbatim quote of old commit or entry text
+c065629	revert	verbatim quote of old commit or entry text
+c065630	keep	
+c065631	keep	
+c065632	keep	
+c065633	keep	
+c065634	keep	
+c065635	keep	
+c065637	revert	verbatim quote of old commit or entry text
+c065643	revert	re-approval table row, not ledger
+c065644	revert	re-approval table row, not ledger
+c065645	revert	re-approval table row, not ledger
+c065646	revert	re-approval table row, not ledger
+c065647	revert	re-approval table row, not ledger
+c065648	revert	re-approval table row, not ledger
+c065649	revert	re-approval table row, not ledger
+c065650	revert	re-approval table row, not ledger
+c065651	revert	re-approval table row, not ledger
+c065659	revert	re-approval table row, not ledger
+c065660	revert	re-approval table row, not ledger
+c065668	revert	verbatim quote of old commit or entry text
+c065669	revert	verbatim quote of old commit or entry text
+c065670	revert	verbatim quote of old commit or entry text
+c065671	revert	re-approval table row 39, not ledger
+c065672	revert	verbatim quote of old commit or entry text
+c065719	keep	
+c065722	revert	re-approval table row, not ledger
+c065723	keep	
+c065724	revert	re-approval table row, not ledger
+c065739	revert	transcript tsv data, verbatim log
+c065740	revert	transcript tsv data, verbatim log
+c065741	revert	transcript tsv data, verbatim log
+c065742	revert	transcript tsv data, verbatim log
+c065827	revert	re-approval table row, not ledger
+c065834	keep	
+c065859	revert	transcript tsv data, verbatim log
+c065860	revert	transcript tsv data, verbatim log
+c065861	revert	transcript tsv data, verbatim log
+c065862	revert	transcript tsv data, verbatim log
+c065863	revert	transcript tsv data, verbatim log
+c065864	revert	transcript tsv data, verbatim log
+c065865	revert	transcript tsv data, verbatim log
+c065866	revert	transcript tsv data, verbatim log
+c065867	revert	transcript tsv data, verbatim log
+c065868	revert	transcript tsv data, verbatim log
+c065869	revert	transcript tsv data, verbatim log
+c065870	revert	transcript tsv data, verbatim log
+c065871	revert	transcript tsv data, verbatim log
+c065872	revert	transcript tsv data, verbatim log
+c065873	revert	transcript tsv data, verbatim log
+c065874	revert	transcript tsv data, verbatim log
+c065875	revert	transcript tsv data, verbatim log
+c065876	revert	transcript tsv data, verbatim log
+c065877	revert	transcript tsv data, verbatim log
+c065878	revert	transcript tsv data, verbatim log
+c065879	revert	transcript tsv data, verbatim log
+c065880	revert	transcript tsv data, verbatim log
+c065881	revert	transcript tsv data, verbatim log
+c065882	revert	transcript tsv data, verbatim log
+c065883	revert	transcript tsv data, verbatim log
+c065884	revert	transcript tsv data, verbatim log
+c065885	revert	transcript tsv data, verbatim log
+c065886	revert	transcript tsv data, verbatim log
+c065887	revert	transcript tsv data, verbatim log
+c065888	revert	transcript tsv data, verbatim log
+c065889	revert	transcript tsv data, verbatim log
+c065890	revert	transcript tsv data, verbatim log
+c065891	revert	transcript tsv data, verbatim log
+c065892	revert	transcript tsv data, verbatim log
+c065893	revert	transcript tsv data, verbatim log
+c065894	revert	transcript tsv data, verbatim log
+c065895	revert	transcript tsv data, verbatim log
+c065896	revert	transcript tsv data, verbatim log
+c065897	revert	transcript tsv data, verbatim log
+c065935	keep	
+c065966	keep	
+c066040	keep	
+c066123	keep	
+c066124	keep	
+c066125	keep	
+c066126	keep	
+c066127	revert	verbatim quote of old commit or entry text
+c066128	keep	
+c066129	revert	verbatim quote of old commit or entry text
+c066130	keep	
+c066131	keep	
+c066132	keep	
+c066133	keep	
+c066134	revert	verbatim quote of old commit or entry text
+c066135	keep	
+c066136	keep	
+c066137	keep	
+c066145	keep	
+c066160	revert	re-approval table row, not ledger
+c066195	keep	
+c066196	revert	re-approval table row, not ledger
+c066210	revert	verbatim quote of old commit or entry text
+c066211	revert	verbatim quote of old commit or entry text
+c066212	revert	verbatim quote of old commit or entry text
+c066219	revert	re-approval table row, not ledger
+c066227	keep	
+c066228	revert	re-approval table row, not ledger
+c066231	revert	row of p58-answers.md, not ledger
+c066232	revert	row of p58-answers.md, not ledger
+c066237	keep	
+c066366	revert	row of p58-answers.md, not ledger
+c066396	revert	form quoted in brief as example
+c066397	revert	form quoted in brief as example
+c066398	revert	form quoted in brief as example
+c066544	keep	
+c066794	keep	
+c066817	keep	
+c066830	keep	
+c066887	revert	regex form described
+c067125	revert	verbatim quote of old commit or entry text
+c067293	keep	
+c067302	keep	
+c067405	keep	
+c067467	keep	
+c067506	keep	
+c067926	keep	
+c068051	keep	
+c068463	keep	
+c068518	keep	
+c068760	keep	
+c068781	keep	
+c069014	keep	
+DONE

@@ -1,0 +1,387 @@
+c080608	keep	
+c080609	keep	
+c080631	keep	
+c080690	keep	
+c080713	keep	
+c080714	keep	
+c080729	keep	
+c080736	keep	
+c080741	keep	
+c080742	keep	
+c080747	keep	
+c080748	keep	
+c080749	keep	
+c080750	keep	
+c080751	keep	
+c080752	keep	
+c080753	keep	
+c080754	keep	
+c080755	keep	
+c080756	keep	
+c080757	keep	
+c080758	keep	
+c080759	keep	
+c080763	keep	
+c080765	keep	
+c080841	revert	row 1 of the distance-sites.tsv data file, not a ledger row
+c080866	keep	
+c080867	keep	
+c080963	keep	
+c080996	keep	
+c081099	keep	
+c081121	keep	
+c081122	keep	
+c081228	keep	
+c081229	keep	
+c081230	keep	
+c081231	keep	
+c081232	revert	row of run's notes/gaps.md, not the ledger
+c081233	revert	row of run's notes/gaps.md, not the ledger
+c081234	revert	row of the blinded run's own gaps list, not the ledger
+c081236	revert	row of the blinded run's own gaps list, not the ledger
+c081237	keep	
+c081238	revert	row of the blinded run's own gaps list, not the ledger
+c081239	keep	
+c081240	revert	row of the blinded run's own gaps list, not the ledger
+c081241	keep	
+c081242	revert	row of the blinded run's own gaps list, not the ledger
+c081243	keep	
+c081244	revert	row of the blinded run's own gaps list, not the ledger
+c081245	keep	
+c081246	revert	row of the blinded run's own gaps list, not the ledger
+c081247	keep	
+c081248	revert	row of the blinded run's own gaps list, not the ledger
+c081249	keep	
+c081250	revert	row of the blinded run's own gaps list, not the ledger
+c081251	keep	
+c081252	revert	row of the blinded run's own gaps list, not the ledger
+c081253	keep	
+c081254	revert	row of the blinded run's own gaps list, not the ledger
+c081255	keep	
+c081256	revert	row of the blinded run's own gaps list, not the ledger
+c081257	keep	
+c081258	revert	row of the blinded run's own gaps list, not the ledger
+c081259	keep	
+c081260	revert	row of the blinded run's own gaps list, not the ledger
+c081261	keep	
+c081262	revert	row of the blinded run's own gaps list, not the ledger
+c081263	revert	row of the blinded run's own gaps list, not the ledger
+c081265	keep	
+c081266	keep	
+c081267	keep	
+c081268	keep	
+c081269	keep	
+c081270	keep	
+c081271	keep	
+c081272	keep	
+c081273	keep	
+c081274	keep	
+c081275	keep	
+c081276	keep	
+c081277	keep	
+c081278	keep	
+c081279	keep	
+c081280	keep	
+c081281	keep	
+c081282	keep	
+c081283	keep	
+c081284	keep	
+c081285	keep	
+c081286	keep	
+c081287	keep	
+c081288	keep	
+c081289	keep	
+c081290	keep	
+c081291	keep	
+c081292	keep	
+c081293	keep	
+c081294	keep	
+c081295	keep	
+c081296	keep	
+c081297	keep	
+c081298	keep	
+c081299	keep	
+c081300	keep	
+c081301	keep	
+c081302	keep	
+c081303	keep	
+c081304	keep	
+c081305	keep	
+c081306	keep	
+c081307	keep	
+c081308	keep	
+c081309	keep	
+c081310	keep	
+c081311	keep	
+c081312	keep	
+c081313	keep	
+c081314	keep	
+c081315	keep	
+c081316	keep	
+c081317	keep	
+c081318	keep	
+c081319	keep	
+c081320	keep	
+c081321	keep	
+c081322	keep	
+c081323	keep	
+c081324	keep	
+c081325	keep	
+c081326	keep	
+c081327	keep	
+c081329	keep	
+c081330	keep	
+c081331	keep	
+c081332	keep	
+c081333	keep	
+c081335	keep	
+c081336	keep	
+c081337	keep	
+c081338	keep	
+c081340	keep	
+c081341	keep	
+c081343	keep	
+c081345	keep	
+c081346	keep	
+c081347	keep	
+c081348	keep	
+c081349	keep	
+c081350	keep	
+c081351	keep	
+c081353	keep	
+c081354	keep	
+c081355	keep	
+c081356	keep	
+c081357	keep	
+c081358	keep	
+c081359	keep	
+c081360	keep	
+c081361	keep	
+c081362	keep	
+c081363	keep	
+c081365	keep	
+c081367	keep	
+c081368	keep	
+c081369	keep	
+c081370	keep	
+c081371	revert	row of the 28-row tour table, not the ledger
+c081372	revert	row of the 28-row tour table, not the ledger
+c081373	revert	row of the 28-row tour table, not the ledger
+c081374	revert	row of the 28-row tour table, not the ledger
+c081375	revert	row of the 28-row tour table, not the ledger
+c081376	revert	row of the 28-row tour table, not the ledger
+c081377	revert	row of the 28-row tour table, not the ledger
+c081378	revert	row of the 28-row tour table, not the ledger
+c081379	revert	row of the 28-row tour table, not the ledger
+c081380	revert	row of the 28-row tour table, not the ledger
+c081381	revert	row of the 28-row tour table, not the ledger
+c081382	revert	row of the 28-row tour table, not the ledger
+c081383	revert	row of the 28-row tour table, not the ledger
+c081384	revert	row of the 28-row tour table, not the ledger
+c081385	revert	row of the 28-row tour table, not the ledger
+c081386	revert	row of apl/gaps.md, not the main ledger
+c081387	revert	row of apl/gaps.md, not the main ledger
+c081388	revert	row of apl/gaps.md, not the main ledger
+c081389	revert	row of apl/gaps.md, not the main ledger
+c081390	keep	
+c081391	keep	
+c081392	revert	row of apl/gaps.md, not the main ledger
+c081393	revert	row of apl/gaps.md, not the main ledger
+c081394	revert	row 92 of apl/gaps.md, not the main ledger
+c081395	keep	
+c081398	keep	
+c081399	keep	
+c081400	revert	row of apl/gaps.md, not the main ledger
+c081403	keep	
+c081408	revert	row of apl/gaps.md, not the main ledger
+c081433	revert	row 2 of a captured count file, not a ledger row
+c081444	revert	row 2 of a captured count file, not a ledger row
+c081576	revert	row of a matrix in A[1,0], not a ledger row
+c081776	keep	
+c081852	keep	
+c081872	keep	
+c082090	keep	
+c082217	keep	
+c082218	keep	
+c082330	keep	
+c082462	keep	
+c082598	keep	
+c082805	keep	
+c082806	keep	
+c082953	keep	
+c082981	keep	
+c083172	keep	
+c083197	keep	
+c083271	keep	
+c083333	keep	
+c083843	keep	
+c083903	keep	
+c083904	keep	
+c083905	keep	
+c083906	keep	
+c084019	keep	
+c084020	keep	
+c084021	keep	
+c084022	keep	
+c084023	keep	
+c084024	keep	
+c084075	keep	
+c084080	keep	
+c084162	keep	
+c084208	keep	
+c084233	keep	
+c084234	keep	
+c084325	keep	
+c084350	keep	
+c084364	keep	
+c084365	keep	
+c084430	keep	
+c084633	keep	
+c084644	keep	
+c084659	keep	
+c084670	keep	
+c084684	keep	
+c084776	keep	
+c084821	keep	
+c084991	keep	
+c085165	keep	
+c085215	keep	
+c085272	keep	
+c085349	keep	
+c085420	keep	
+c085537	keep	
+c085595	keep	
+c085804	keep	
+c085903	keep	
+c085951	keep	
+c086005	keep	
+c086063	revert	row of the vocabulary review's table, not the ledger
+c086075	revert	rows of apl/gaps.md, not the main ledger
+c086095	keep	
+c086101	keep	
+c086118	keep	
+c086119	keep	
+c086138	keep	
+c086150	keep	
+c086168	keep	
+c086311	unsure	ledger row 335, or a row of the decisions table
+c086579	keep	
+c086784	keep	
+c086786	keep	
+c086788	keep	
+c086812	keep	
+c086827	keep	
+c086838	keep	
+c086839	keep	
+c086966	keep	
+c086995	keep	
+c086996	keep	
+c086997	keep	
+c087013	revert	candidate rows of vocabulary/REPORT.md, not yet ledger rows
+c087049	revert	evidence data file (clean.txt) read by a tool; keep recorded text
+c087050	revert	evidence data file (clean.txt) read by a tool; keep recorded text
+c087051	revert	evidence data file (clean.txt) read by a tool; keep recorded text
+c087090	keep	
+c087115	revert	evidence data file read by a tool; keep recorded text
+c087116	revert	evidence data file read by a tool; keep recorded text
+c087117	revert	evidence data file read by a tool; keep recorded text
+c087118	revert	evidence data file read by a tool; keep recorded text
+c087119	revert	evidence data file read by a tool; keep recorded text
+c087120	revert	evidence data file read by a tool; keep recorded text
+c087121	revert	evidence data file read by a tool; keep recorded text
+c087199	keep	
+c087208	revert	evidence data file read by a tool; keep recorded text
+c087209	revert	evidence data file read by a tool; keep recorded text
+c087210	revert	evidence data file read by a tool; keep recorded text
+c087211	revert	evidence data file read by a tool; keep recorded text
+c087212	revert	evidence data file read by a tool; keep recorded text
+c087213	revert	evidence data file read by a tool; keep recorded text
+c087214	revert	evidence data file read by a tool; keep recorded text
+c087215	revert	evidence data file read by a tool; keep recorded text
+c087216	revert	evidence data file read by a tool; keep recorded text
+c087217	revert	evidence data file read by a tool; keep recorded text
+c087218	revert	evidence data file read by a tool; keep recorded text
+c087219	revert	evidence data file read by a tool; keep recorded text
+c087273	revert	evidence data file read by a tool; keep recorded text
+c087304	revert	evidence data file read by a tool; keep recorded text
+c087305	revert	evidence data file read by a tool; keep recorded text
+c087306	revert	evidence data file read by a tool; keep recorded text
+c087307	revert	evidence data file read by a tool; keep recorded text
+c087308	revert	evidence data file read by a tool; keep recorded text
+c087363	revert	evidence data file read by a tool; keep recorded text
+c087364	revert	evidence data file read by a tool; keep recorded text
+c087365	revert	evidence data file read by a tool; keep recorded text
+c087366	revert	evidence data file read by a tool; keep recorded text
+c087373	keep	
+c087374	keep	
+c087377	keep	
+c087387	revert	proposals.apply is a data file read by a tool; keep recorded text
+c087418	keep	
+c087477	keep	
+c087589	keep	
+c087721	keep	
+c087737	revert	row 1 of a table of four checks, not a ledger row
+c087828	keep	
+c087829	keep	
+c087830	keep	
+c087831	keep	
+c087832	keep	
+c087833	keep	
+c087834	keep	
+c087835	keep	
+c087836	keep	
+c087837	keep	
+c087838	keep	
+c087839	keep	
+c087840	keep	
+c087841	keep	
+c087842	keep	
+c087843	keep	
+c087844	keep	
+c087845	keep	
+c087846	keep	
+c087847	keep	
+c087848	keep	
+c087849	keep	
+c087850	keep	
+c087851	revert	csv data file read by a program; keep recorded text
+c087852	revert	counts of rows closed, rewritten to R-29 and R-28 wrongly
+c087853	keep	
+c087854	keep	
+c087855	keep	
+c087856	keep	
+c087857	keep	
+c087858	keep	
+c087859	keep	
+c087860	keep	
+c087861	keep	
+c087862	keep	
+c087863	keep	
+c087864	keep	
+c087865	keep	
+c087866	keep	
+c087867	keep	
+c087868	keep	
+c087869	keep	
+c087870	keep	
+c087871	keep	
+c087872	keep	
+c087873	keep	
+c087874	keep	
+c087875	keep	
+c087876	keep	
+c087877	keep	
+c087878	keep	
+c087879	keep	
+c087880	keep	
+c087881	keep	
+c087882	keep	
+c087883	keep	
+c088048	keep	
+c088059	keep	
+c088117	keep	
+c088162	keep	
+c088169	keep	
+c088287	keep	
+c088536	keep	
+DONE
