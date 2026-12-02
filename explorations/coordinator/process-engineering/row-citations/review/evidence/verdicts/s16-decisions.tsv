@@ -1,8 +1,29 @@
+c000772	keep	a ledger row (S17 reread)	s17-reread
+c000793	keep	a ledger row (S17 reread)	s17-reread
+c000839	keep	a ledger row (S17 reread)	s17-reread
+c000841	keep	a ledger row (S17 reread)	s17-reread
+c000842	keep	a ledger row (S17 reread)	s17-reread
+c000843	keep	a ledger row (S17 reread)	s17-reread
+c000845	keep	a ledger row (S17 reread)	s17-reread
+c000846	keep	a ledger row (S17 reread)	s17-reread
+c000847	keep	a ledger row (S17 reread)	s17-reread
+c000853	keep	a ledger row (S17 reread)	s17-reread
+c000854	keep	a ledger row (S17 reread)	s17-reread
+c000886	keep	a ledger row (S17 reread)	s17-reread
+c000889	keep	a ledger row (S17 reread)	s17-reread
+c000890	keep	a ledger row (S17 reread)	s17-reread
+c000891	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c000892	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c000893	revert	a run's own list, not the ledger (S17 reread)	s17-reread
 c000899	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c000900	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c000901	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c000902	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c000903	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
+c001048	keep	a ledger row (S17 reread)	s17-reread
+c001049	keep	a ledger row (S17 reread)	s17-reread
+c001062	keep	a ledger row (S17 reread)	s17-reread
+c001160	keep	a ledger row (S17 reread)	s17-reread
 c001418	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c001419	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c001509	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
@@ -210,6 +231,9 @@ c004871	revert	data file: the coordinator's ruling, revert everywhere in it	ruli
 c004872	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c004873	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c004874	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
+c005026	keep	a ledger row (S17 reread)	s17-reread
+c005027	keep	a ledger row (S17 reread)	s17-reread
+c005028	keep	a ledger row (S17 reread)	s17-reread
 c005456	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c005457	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c005458	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
@@ -654,6 +678,7 @@ c007245	revert	data file: the coordinator's ruling, revert everywhere in it	ruli
 c007246	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c007247	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c007248	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
+c007277	keep	a ledger row (S17 reread)	s17-reread
 c007365	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c007366	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c007367	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
@@ -2899,6 +2924,9 @@ c022946	revert	data file: the coordinator's ruling, revert everywhere in it	ruli
 c022947	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c022948	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c022949	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
+c023103	keep	a ledger row (S17 reread)	s17-reread
+c023104	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c023105	revert	a run's own list, not the ledger (S17 reread)	s17-reread
 c023109	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c023110	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c023111	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
@@ -3687,6 +3715,10 @@ c029396	revert	data file: the coordinator's ruling, revert everywhere in it	ruli
 c029397	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c029926	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c029927	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
+c030576	keep	a ledger row (S17 reread)	s17-reread
+c030590	keep	a ledger row (S17 reread)	s17-reread
+c030591	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c030592	revert	a run's own list, not the ledger (S17 reread)	s17-reread
 c032272	revert	quotes test assertion strings, which keep "ledger row N"	unsure
 c034353	revert	header quotes the body's provisional "Row 329"	unsure
 c034354	revert	provisional numbers 329-331 landed as 333-335 (header note); body left as written	whole-file
@@ -6267,6 +6299,8 @@ c059957	revert	data file: the coordinator's ruling, revert everywhere in it	ruli
 c059958	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c059974	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c059981	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
+c060017	keep	a ledger row (S17 reread)	s17-reread
+c060018	keep	a ledger row (S17 reread)	s17-reread
 c060023	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c060024	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c060025	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
@@ -6473,6 +6507,12 @@ c061016	revert	data file: the coordinator's ruling, revert everywhere in it	ruli
 c061017	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c061018	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c061019	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
+c061026	keep	a ledger row (S17 reread)	s17-reread
+c061028	keep	a ledger row (S17 reread)	s17-reread
+c061029	keep	a ledger row (S17 reread)	s17-reread
+c061031	keep	a ledger row (S17 reread)	s17-reread
+c061051	keep	a ledger row (S17 reread)	s17-reread
+c061053	keep	a ledger row (S17 reread)	s17-reread
 c061095	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c061096	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c061097	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
@@ -6493,6 +6533,9 @@ c061111	revert	data file: the coordinator's ruling, revert everywhere in it	ruli
 c061112	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c061113	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c061114	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
+c061121	keep	a ledger row (S17 reread)	s17-reread
+c061122	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c061123	keep	a ledger row (S17 reread)	s17-reread
 c061173	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c061174	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c061175	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
@@ -6577,6 +6620,12 @@ c061508	revert	data file: the coordinator's ruling, revert everywhere in it	ruli
 c061509	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c061510	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c061511	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
+c061544	keep	a ledger row (S17 reread)	s17-reread
+c061545	keep	a ledger row (S17 reread)	s17-reread
+c061546	keep	a ledger row (S17 reread)	s17-reread
+c061552	keep	a ledger row (S17 reread)	s17-reread
+c061554	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c061555	keep	a ledger row (S17 reread)	s17-reread
 c061586	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c061587	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c061588	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
@@ -6593,6 +6642,11 @@ c061598	revert	data file: the coordinator's ruling, revert everywhere in it	ruli
 c061599	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c061600	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c061601	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
+c061607	keep	a ledger row (S17 reread)	s17-reread
+c061608	keep	a ledger row (S17 reread)	s17-reread
+c061610	keep	a ledger row (S17 reread)	s17-reread
+c061611	keep	a ledger row (S17 reread)	s17-reread
+c061612	keep	a ledger row (S17 reread)	s17-reread
 c061663	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c061664	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c061665	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
@@ -7272,6 +7326,7 @@ c064239	revert	data file: the coordinator's ruling, revert everywhere in it	ruli
 c064240	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c064241	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c064242	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
+c064732	keep	a ledger row (S17 reread)	s17-reread
 c064810	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c064814	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c064815	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
@@ -7459,6 +7514,7 @@ c065739	revert	data file: the coordinator's ruling, revert everywhere in it	ruli
 c065740	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c065741	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c065742	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
+c065834	keep	a ledger row (S17 reread)	s17-reread
 c065859	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c065860	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c065861	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
@@ -7864,6 +7920,8 @@ c069785	revert	data file: the coordinator's ruling, revert everywhere in it	ruli
 c069786	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c069787	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c069788	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
+c072349	keep	a ledger row (S17 reread)	s17-reread
+c072350	keep	a ledger row (S17 reread)	s17-reread
 c072356	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c072357	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c072358	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
@@ -8237,6 +8295,7 @@ c072725	revert	data file: the coordinator's ruling, revert everywhere in it	ruli
 c072726	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c072727	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c072728	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
+c073486	keep	a ledger row (S17 reread)	s17-reread
 c074002	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c074003	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c074004	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
@@ -10382,11 +10441,26 @@ c077280	revert	data file: the coordinator's ruling, revert everywhere in it	ruli
 c077281	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c077282	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c077283	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
+c078703	keep	a ledger row (S17 reread)	s17-reread
+c078716	keep	a ledger row (S17 reread)	s17-reread
+c078752	keep	a ledger row (S17 reread)	s17-reread
+c078754	keep	a ledger row (S17 reread)	s17-reread
+c080376	keep	a ledger row (S17 reread)	s17-reread
+c080377	keep	a ledger row (S17 reread)	s17-reread
+c080378	keep	a ledger row (S17 reread)	s17-reread
+c080425	keep	a ledger row (S17 reread)	s17-reread
+c080426	keep	a ledger row (S17 reread)	s17-reread
+c080459	keep	a ledger row (S17 reread)	s17-reread
+c080460	keep	a ledger row (S17 reread)	s17-reread
+c080466	keep	a ledger row (S17 reread)	s17-reread
+c080480	keep	a ledger row (S17 reread)	s17-reread
 c080505	revert	quotes a report's old candidate numbering	unsure
 c080507	revert	quotes a report's old candidate numbering	unsure
 c080510	revert	quotes FACTS text before the renumbering	unsure
 c080512	revert	quotes FACTS text before the renumbering	unsure
 c080516	revert	quotes FACTS text before the renumbering	unsure
+c080552	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c080553	revert	a run's own list, not the ledger (S17 reread)	s17-reread
 c080556	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c080866	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c080867	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
@@ -10394,7 +10468,148 @@ c081121	revert	data file: the coordinator's ruling, revert everywhere in it	ruli
 c081122	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c081228	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c081229	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
+c081230	keep	a ledger row (S17 reread)	s17-reread
+c081231	keep	a ledger row (S17 reread)	s17-reread
+c081235	keep	a ledger row (S17 reread)	s17-reread
+c081237	keep	a ledger row (S17 reread)	s17-reread
+c081239	keep	a ledger row (S17 reread)	s17-reread
+c081241	keep	a ledger row (S17 reread)	s17-reread
+c081243	keep	a ledger row (S17 reread)	s17-reread
+c081245	keep	a ledger row (S17 reread)	s17-reread
+c081247	keep	a ledger row (S17 reread)	s17-reread
+c081249	keep	a ledger row (S17 reread)	s17-reread
+c081251	keep	a ledger row (S17 reread)	s17-reread
+c081253	keep	a ledger row (S17 reread)	s17-reread
+c081255	keep	a ledger row (S17 reread)	s17-reread
+c081257	keep	a ledger row (S17 reread)	s17-reread
+c081259	keep	a ledger row (S17 reread)	s17-reread
+c081261	keep	a ledger row (S17 reread)	s17-reread
+c081264	keep	a ledger row (S17 reread)	s17-reread
+c081265	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081266	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081267	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081268	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081269	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081270	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081271	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081272	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081273	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081274	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081275	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081276	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081277	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081278	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081279	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081280	keep	a ledger row (S17 reread)	s17-reread
+c081281	keep	a ledger row (S17 reread)	s17-reread
+c081282	keep	a ledger row (S17 reread)	s17-reread
+c081283	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081284	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081285	keep	a ledger row (S17 reread)	s17-reread
+c081286	keep	a ledger row (S17 reread)	s17-reread
+c081287	keep	a ledger row (S17 reread)	s17-reread
+c081288	keep	a ledger row (S17 reread)	s17-reread
+c081289	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081290	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081291	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081292	keep	a ledger row (S17 reread)	s17-reread
+c081293	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081294	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081295	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081296	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081297	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081298	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081299	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081300	keep	a ledger row (S17 reread)	s17-reread
+c081301	keep	a ledger row (S17 reread)	s17-reread
+c081302	keep	a ledger row (S17 reread)	s17-reread
+c081303	keep	a ledger row (S17 reread)	s17-reread
+c081304	keep	a ledger row (S17 reread)	s17-reread
+c081305	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081306	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081307	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081308	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081309	keep	a ledger row (S17 reread)	s17-reread
+c081310	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081311	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081312	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081313	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081314	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081315	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081316	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081317	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081318	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081319	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081320	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081321	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081322	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081323	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081324	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081325	keep	a ledger row (S17 reread)	s17-reread
+c081326	keep	a ledger row (S17 reread)	s17-reread
+c081327	keep	a ledger row (S17 reread)	s17-reread
+c081328	keep	a ledger row (S17 reread)	s17-reread
+c081329	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081330	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081331	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081332	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081333	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081334	keep	a ledger row (S17 reread)	s17-reread
+c081335	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081336	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081337	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081338	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081339	keep	a ledger row (S17 reread)	s17-reread
+c081340	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081341	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081342	keep	a ledger row (S17 reread)	s17-reread
+c081343	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081344	keep	a ledger row (S17 reread)	s17-reread
+c081345	keep	a ledger row (S17 reread)	s17-reread
+c081346	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081347	keep	a ledger row (S17 reread)	s17-reread
+c081348	keep	a ledger row (S17 reread)	s17-reread
+c081349	keep	a ledger row (S17 reread)	s17-reread
+c081350	keep	a ledger row (S17 reread)	s17-reread
+c081351	keep	a ledger row (S17 reread)	s17-reread
+c081352	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081353	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081354	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081355	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081356	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081357	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081358	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081359	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081360	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081361	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081362	keep	a ledger row (S17 reread)	s17-reread
+c081363	keep	a ledger row (S17 reread)	s17-reread
+c081364	keep	a ledger row (S17 reread)	s17-reread
+c081365	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081366	keep	a ledger row (S17 reread)	s17-reread
+c081367	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081368	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081369	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081370	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081390	keep	a ledger row (S17 reread)	s17-reread
+c081391	keep	a ledger row (S17 reread)	s17-reread
+c081395	keep	a ledger row (S17 reread)	s17-reread
+c081396	keep	a ledger row (S17 reread)	s17-reread
+c081397	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081398	keep	a ledger row (S17 reread)	s17-reread
+c081399	keep	a ledger row (S17 reread)	s17-reread
+c081401	keep	a ledger row (S17 reread)	s17-reread
+c081402	keep	a ledger row (S17 reread)	s17-reread
+c081403	keep	a ledger row (S17 reread)	s17-reread
+c081404	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081405	keep	a ledger row (S17 reread)	s17-reread
+c081406	keep	a ledger row (S17 reread)	s17-reread
+c081407	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c081409	keep	a ledger row (S17 reread)	s17-reread
 c086311	keep	ledger row 335 (LSHIFT/RSHIFT), as the section heading D8	unsure
+c086769	keep	a ledger row (S17 reread)	s17-reread
+c086932	keep	a ledger row (S17 reread)	s17-reread
+c086966	keep	a ledger row (S17 reread)	s17-reread
 c087049	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c087050	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c087051	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
@@ -10479,4 +10694,114 @@ c087388	revert	data file: the coordinator's ruling, revert everywhere in it	ruli
 c087389	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c087851	revert	data file: the coordinator's ruling, revert everywhere in it	ruling
 c088982	revert	a row of article.md section 7.2's table	unsure
+c088984	keep	a ledger row (S17 reread)	s17-reread
+c088985	keep	a ledger row (S17 reread)	s17-reread
+c088986	keep	a ledger row (S17 reread)	s17-reread
+c088993	keep	a ledger row (S17 reread)	s17-reread
+c089013	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c089015	keep	a ledger row (S17 reread)	s17-reread
+c089028	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c089036	keep	a ledger row (S17 reread)	s17-reread
+c089040	keep	a ledger row (S17 reread)	s17-reread
+c089060	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c089062	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c089068	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c089069	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c089070	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c089084	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c089117	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c089118	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c089119	keep	a ledger row (S17 reread)	s17-reread
 c089276	revert	a row of the PC report's section 2 table	unsure
+c089515	keep	a ledger row (S17 reread)	s17-reread
+c089516	keep	a ledger row (S17 reread)	s17-reread
+c089807	keep	a ledger row (S17 reread)	s17-reread
+c089809	keep	a ledger row (S17 reread)	s17-reread
+c089811	keep	a ledger row (S17 reread)	s17-reread
+c089815	keep	a ledger row (S17 reread)	s17-reread
+c089819	keep	a ledger row (S17 reread)	s17-reread
+c089822	keep	a ledger row (S17 reread)	s17-reread
+c089840	keep	a ledger row (S17 reread)	s17-reread
+c089841	keep	a ledger row (S17 reread)	s17-reread
+c089842	keep	a ledger row (S17 reread)	s17-reread
+c089843	keep	a ledger row (S17 reread)	s17-reread
+c089844	keep	a ledger row (S17 reread)	s17-reread
+c089845	keep	a ledger row (S17 reread)	s17-reread
+c089846	keep	a ledger row (S17 reread)	s17-reread
+c089847	keep	a ledger row (S17 reread)	s17-reread
+c089848	keep	a ledger row (S17 reread)	s17-reread
+c089849	keep	a ledger row (S17 reread)	s17-reread
+c089897	keep	a ledger row (S17 reread)	s17-reread
+c089900	keep	a ledger row (S17 reread)	s17-reread
+c089901	keep	a ledger row (S17 reread)	s17-reread
+c089903	keep	a ledger row (S17 reread)	s17-reread
+c089904	keep	a ledger row (S17 reread)	s17-reread
+c089905	keep	a ledger row (S17 reread)	s17-reread
+c089906	keep	a ledger row (S17 reread)	s17-reread
+c089907	keep	a ledger row (S17 reread)	s17-reread
+c089908	keep	a ledger row (S17 reread)	s17-reread
+c089911	keep	a ledger row (S17 reread)	s17-reread
+c089912	keep	a ledger row (S17 reread)	s17-reread
+c089915	keep	a ledger row (S17 reread)	s17-reread
+c089917	keep	a ledger row (S17 reread)	s17-reread
+c089918	keep	a ledger row (S17 reread)	s17-reread
+c089920	keep	a ledger row (S17 reread)	s17-reread
+c089921	keep	a ledger row (S17 reread)	s17-reread
+c089922	keep	a ledger row (S17 reread)	s17-reread
+c089923	keep	a ledger row (S17 reread)	s17-reread
+c089991	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c089994	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c089997	keep	a ledger row (S17 reread)	s17-reread
+c089998	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c090001	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c090007	keep	a ledger row (S17 reread)	s17-reread
+c090008	keep	a ledger row (S17 reread)	s17-reread
+c090009	keep	a ledger row (S17 reread)	s17-reread
+c090010	keep	a ledger row (S17 reread)	s17-reread
+c090011	keep	a ledger row (S17 reread)	s17-reread
+c090012	keep	a ledger row (S17 reread)	s17-reread
+c090013	keep	a ledger row (S17 reread)	s17-reread
+c090014	keep	a ledger row (S17 reread)	s17-reread
+c090015	keep	a ledger row (S17 reread)	s17-reread
+c090016	keep	a ledger row (S17 reread)	s17-reread
+c090017	keep	a ledger row (S17 reread)	s17-reread
+c090018	keep	a ledger row (S17 reread)	s17-reread
+c090019	keep	a ledger row (S17 reread)	s17-reread
+c090020	keep	a ledger row (S17 reread)	s17-reread
+c090021	keep	a ledger row (S17 reread)	s17-reread
+c090022	keep	a ledger row (S17 reread)	s17-reread
+c090023	keep	a ledger row (S17 reread)	s17-reread
+c090024	keep	a ledger row (S17 reread)	s17-reread
+c090031	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c090035	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c090037	keep	a ledger row (S17 reread)	s17-reread
+c090038	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c090039	keep	a ledger row (S17 reread)	s17-reread
+c090040	keep	a ledger row (S17 reread)	s17-reread
+c090064	keep	a ledger row (S17 reread)	s17-reread
+c090065	keep	a ledger row (S17 reread)	s17-reread
+c090066	keep	a ledger row (S17 reread)	s17-reread
+c090067	keep	a ledger row (S17 reread)	s17-reread
+c090068	keep	a ledger row (S17 reread)	s17-reread
+c090069	keep	a ledger row (S17 reread)	s17-reread
+c090070	keep	a ledger row (S17 reread)	s17-reread
+c090071	keep	a ledger row (S17 reread)	s17-reread
+c090072	keep	a ledger row (S17 reread)	s17-reread
+c090073	keep	a ledger row (S17 reread)	s17-reread
+c090074	keep	a ledger row (S17 reread)	s17-reread
+c090075	keep	a ledger row (S17 reread)	s17-reread
+c090076	keep	a ledger row (S17 reread)	s17-reread
+c090078	keep	a ledger row (S17 reread)	s17-reread
+c090080	keep	a ledger row (S17 reread)	s17-reread
+c090081	keep	a ledger row (S17 reread)	s17-reread
+c090084	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c090114	keep	a ledger row (S17 reread)	s17-reread
+c090124	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c090130	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c090133	keep	a ledger row (S17 reread)	s17-reread
+c090134	keep	a ledger row (S17 reread)	s17-reread
+c090135	keep	a ledger row (S17 reread)	s17-reread
+c090136	keep	a ledger row (S17 reread)	s17-reread
+c090207	keep	a ledger row (S17 reread)	s17-reread
+c090208	revert	a run's own list, not the ledger (S17 reread)	s17-reread
+c090213	revert	a run's own list, not the ledger (S17 reread)	s17-reread

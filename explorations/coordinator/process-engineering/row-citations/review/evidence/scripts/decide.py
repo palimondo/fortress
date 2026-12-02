@@ -53,6 +53,15 @@ UNSURE = {
  'c032272': ('revert', 'quotes test assertion strings, which keep "ledger row N"'),
 }
 
+# S17's second reading found kept places citing a run's own gaps.md rows. S16 read again every place in
+# explorations/process-records/, in a gaps.md file, or within 200 characters of "gaps.md", "gap row(s)",
+# "gaps row(s)" or "gap list" (s17-sent.txt: 90 unread, 235 kept). The rule: a citation that names a run's own
+# list (its gaps.md row, "gap row N", the run's own new row, the APL's own ledger) is reverted, whatever its
+# number; one that names the ledger, or an existing ledger row the run cites, is kept. Two list rewrites that
+# took a count as a row ("rows 156-163, 3 folded") are reverted too.
+S17_SENT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 's17-sent.txt')
+S17_REVERT = set(['c000891', 'c000892', 'c000893', 'c023104', 'c023105', 'c030591', 'c030592', 'c061122', 'c061554', 'c080552', 'c080553', 'c081265', 'c081266', 'c081267', 'c081268', 'c081269', 'c081270', 'c081271', 'c081272', 'c081273', 'c081274', 'c081275', 'c081276', 'c081277', 'c081278', 'c081279', 'c081283', 'c081284', 'c081289', 'c081290', 'c081291', 'c081293', 'c081294', 'c081295', 'c081296', 'c081297', 'c081298', 'c081299', 'c081305', 'c081306', 'c081307', 'c081308', 'c081310', 'c081311', 'c081312', 'c081313', 'c081314', 'c081315', 'c081316', 'c081317', 'c081318', 'c081319', 'c081320', 'c081321', 'c081322', 'c081323', 'c081324', 'c081329', 'c081330', 'c081331', 'c081332', 'c081333', 'c081335', 'c081336', 'c081337', 'c081338', 'c081340', 'c081341', 'c081343', 'c081346', 'c081352', 'c081353', 'c081354', 'c081355', 'c081356', 'c081357', 'c081358', 'c081359', 'c081360', 'c081361', 'c081365', 'c081367', 'c081368', 'c081369', 'c081370', 'c081397', 'c081404', 'c081407', 'c089013', 'c089028', 'c089060', 'c089062', 'c089068', 'c089069', 'c089070', 'c089084', 'c089117', 'c089118', 'c089991', 'c089994', 'c089998', 'c090001', 'c090031', 'c090035', 'c090038', 'c090084', 'c090124', 'c090130', 'c090208', 'c090213'])
+
 def main(lst, sort, vdir, out):
     reason = {l.split('\t')[0]: l.split('\t')[1] for l in open(sort, encoding='utf-8')}
     V = {}
@@ -62,11 +71,17 @@ def main(lst, sort, vdir, out):
             if len(p) > 1: V[p[0]] = p[1]
     unsure_left = [i for i, v in V.items() if v == 'unsure' and i not in UNSURE]
     if unsure_left: raise SystemExit('decide: unsure places not settled: %s' % ', '.join(sorted(unsure_left)))
+    s17 = {l.split('\t')[0] for l in open(S17_SENT, encoding='utf-8')} if os.path.exists(S17_SENT) else set()
+    assert S17_REVERT <= s17, S17_REVERT - s17
     rows, cnt, files = [], collections.Counter(), collections.defaultdict(collections.Counter)
     for l in open(lst, encoding='utf-8'):
         r = json.loads(l); i, f = r['id'], r['file']
         ext = os.path.splitext(f)[1]
-        if i in UNSURE:
+        if i in s17:
+            v = 'revert' if i in S17_REVERT else 'keep'
+            why = 'a run\'s own list, not the ledger (S17 reread)' if v == 'revert' else 'a ledger row (S17 reread)'
+            src = 's17-reread'
+        elif i in UNSURE:
             v, why = UNSURE[i]; src = 'unsure'
         elif f in WHOLE_FILE:
             v, why, src = 'revert', WHOLE_FILE[f], 'whole-file'

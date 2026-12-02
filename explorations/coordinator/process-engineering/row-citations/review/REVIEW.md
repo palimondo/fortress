@@ -2,7 +2,7 @@
 
 # The rewrite's review: counts, reverts and checks
 
-Branch `row-citations-2`, base `849f96dc5`. The rewrite is `a02c7396a`; the reverts are `7fb5e256d` and `706ff3e6a`. This file is committed on the same branch. The briefs are `explorations/coordinator/overnight-2026-12-02/briefs/15-rewrite-review.md` (the reviewers) and `16-rewrite-reverts.md` (this step, S16). The verdict files and the scripts are in `evidence/`.
+Branch `row-citations-2`, base `849f96dc5`. The rewrite is `a02c7396a`; the reverts are `7fb5e256d`, `706ff3e6a` and `3878c04e2`. This file is committed on the same branch. The briefs are `explorations/coordinator/overnight-2026-12-02/briefs/15-rewrite-review.md` (the reviewers) and `16-rewrite-reverts.md` (this step, S16). The verdict files and the scripts are in `evidence/`.
 
 ## Counts
 
@@ -13,7 +13,8 @@ Branch `row-citations-2`, base `849f96dc5`. The rewrite is `a02c7396a`; the reve
 | read by the review, second sort (chunks r22 to r27) | 2,024 |
 | settled whole by the coordinator's data-file ruling, unread | 5,865 |
 | settled whole as one file of provisional numbers, unread | 16 |
-| unread and unsettled | 74,211 |
+| read again by S16 after S17's second reading (all unread or kept places near a run's `gaps.md`) | 325, of them 90 unread |
+| unread and unsettled | 74,121 |
 
 Reviewers' verdicts, 10,129:
 - r01 to r21: 4,582 keep, 3,502 revert, 21 unsure.
@@ -44,13 +45,23 @@ S16's verdicts (`evidence/verdicts/s16-decisions.tsv`), which override the revie
     - `postmortem-2026-10-19-haiku/timeline.txt`
   - Mixed code files and reader pages keep their per-place verdicts: the APL `.fss` and `.fsi` files, `tools/ledger.py`, and three `docs/microgpt/*.html`.
 - **`explorations/compile-ladder/rung-integral-ops/SKEPTIC.md`, whole:** 19 places beyond its three unsure ones. Its row numbers are rung N's provisional 329 to 331, which landed as 333 to 335; its header says so.
+- **Read again after S17's second reading** (`evidence/verdicts/s17-reread.tsv`): 325 places, 110 revert, 215 keep.
+  - S17 read 100 kept places again and found 3 wrong, all of one kind: in `explorations/process-records/`, a run's own `gaps.md` rows cited as ledger rows (c081272, c081284, c081357).
+  - The run-folder sign had sent that folder, so the reviewers read those places and kept them wrongly: a reviewer's miss, not the sort's.
+  - S16 read again every place in `explorations/process-records/`, in a `gaps.md` file, or within 200 characters of "gaps.md", "gap row(s)", "gaps row(s)" or "gap list". That is 90 unread and 235 kept.
+  - The rule: a citation that names a run's own list is reverted, whatever its number. That covers a `gaps.md` row, "gap row N", a run's own new row, and the APL's own ledger in `apl/gaps.md` and the rung records.
+  - The merge kept some runs' numbers (run-c's 140 to 155, run-c2's 156 to 160, C4's 175 to 178) and renumbered others (run-b's, run-b2's, run-c3's, run-c2's 165 and 166), so a run's number names a ledger row only by chance.
+  - A citation that names the ledger, or an existing ledger row that the run cites, is kept.
+  - Reverted 110: 85 kept by reviewers, 25 unread. Among them are two list rewrites that took a count as a row: "rows 156–163, 3 folded into …", which the rewrite made into R-3.
+  - Kept 215. Among them is c090078, which S17 found doubtful: `run-c3/gaps.md:17`, "`basic/traits.tex:231-235` (row 55)". That file numbers its own rows from 156, and ledger row 55 is the unsealed-`Vector` finding, cited with the same lines of the specification.
 
 Final, merged by `merge-verdicts.py` (`evidence/verdicts/final.tsv`):
-- 16,010 places hold a verdict: 4,284 keep and 11,726 revert.
-- `revert-citations.py` put the 11,726 back in 736 files, 0 refused. 5 of them were citations broken over two lines.
+- 16,100 places hold a verdict: 4,264 keep and 11,836 revert.
+- `revert-citations.py` put back the first 11,726 in 736 files (`7fb5e256d`), 0 refused. 5 of them were citations broken over two lines.
+- The 110 of the second reading went back in `3878c04e2`. The script took 105. Five sat on lines that an earlier revert had changed, so the script refused them, and they were put back by their text: c061554, c080552, c080553, c081397, c089013.
 - `--drop-history 849f96dc5` dropped no history block. The only two reverts in the ledger (c078753, a row of `run-c3/gaps.md`; c079785, an output's row 1) leave their rows with other R-N citations.
 - Check g then put back 8 more places, in five reports named `*-history.md` (below).
-- Put back in all: 11,734 places in 741 files. The rewrite stands at 78,487 citations.
+- Put back in all: 11,844 places in 753 files. The rewrite stands at 78,377 citations.
 
 ## The sample
 
@@ -61,9 +72,10 @@ Final, merged by `merge-verdicts.py` (`evidence/verdicts/final.tsv`):
   - by the new signs: 7;
   - by S16's own reading: 2 (c011593, c028345).
 - **What stays unread.** 358 of the sample's places fall under no sign and no ruling, and none of them is wrong.
-  - The estimate of wrong places left among the 74,211 unread and unsettled is therefore 0.
-  - The 95% upper bound is about 620 (rule of three: 3/358 × 74,211).
+  - The estimate of wrong places left among the 74,121 unread and unsettled is therefore 0.
+  - The 95% upper bound is about 620 (rule of three: 3/358 × 74,121).
   - The estimate is in-sample, since the signs were drawn from this sample.
+  - It measures the unread places only. The reviewers' own error on the places they read is measured by S17's second reading: 3 of 100 kept places wrong, and 0 of 100 reverted places. All 3 were of the kind that S16 then read again.
 
 ## The sort's signs
 
@@ -127,6 +139,11 @@ The record tools' inputs are left out of these signs: the ruling settles them wh
 - `compile-ladder/climb-batch-3/RECORD.md:30`: "**Provisional row 354 is row 359.**"
 - `compile-ladder/climb-batch-3.5/RECORD.md:67`: "said "row 382 closed", which in that text's own numbering is ...".
 
+**A run's own `gaps.md` row, or another run's list, read again after S17: 110.**
+- `process-records/07-run-b.md:53`: "`gaps.md` rows 98, 104".
+- `process-records/11-run-c3.md:53`: "gap rows 163, 164", where run-c3's 163 and 164 landed as R-92 and others.
+- `reviews/run-c2-vs-run-c3.md:105`: "8 entered as ledger rows 156–163, 3 folded into 130, 152, 133", where the rewrite had made the count 3 into R-3.
+
 **A report named `*-history.md`, by check g: 8.**
 - `compile-ladder/rung-integral-ops/shift-history.md`: "ledger row 335".
 - `coordinator/postmortem-2026-11-24-record-regrowth/evidence/rules-text-history.md`: a rule's words quoted as they stood, "the old reader missed row 680".
@@ -136,15 +153,17 @@ The kinds after the ruling are sorted from the reviewers' reason words, so their
 
 ## The checks
 
-Each check was run on the branch at `706ff3e6a` and on the base `849f96dc5` (a detached worktree). Outputs are in `tmp/overnight/s16/checks/`, which is not committed.
+Each check was run on the branch at `706ff3e6a` and on the base `849f96dc5` (a detached worktree). Checks a, b, e, f, g, h and i were run again on the branch at `3878c04e2`. That commit and the one before it change only `.md` files outside `.claude/` and `explorations/coordinator/tools/`, so c, d and j stand from the first run. Outputs are in `tmp/overnight/s16/checks/` and `checks2/`, which are not committed.
 
 - **a.** `python3 explorations/coordinator/tools/ledger.py check`
   - Branch and base: "ledger.py check: fortress-gap-ledger.md, 1173 rows, 0 fail the template".
   - `ledger.py landing-check 849f96dc5`, branch and base: "no finding". **Pass.**
+  - At `3878c04e2`: the same two lines.
 - **b.** `python3 explorations/coordinator/tools/record.py check --base 849f96dc5`
   - Branch: "FACTS.md 348 entries, POSITIONS.md 107 entries; 0 failures; reported: from 34, size 2".
   - Base: the same, plus "row-form 1", the 250 entries that the rewrite makes R-N.
   - The 34 `from` reports are the same set on both sides, so no heading needed reverting. **Pass.**
+  - At `3878c04e2`: the same line, and the same 34 `from` reports.
 - **c.** `python3 -m unittest` on each `test_*.py` under `explorations/coordinator/tools/`, branch and base:
   - `checker-count/test_run.py` 5 OK; `distance/test_classify.py` 13 OK;
   - `suite-compiled/test_judge.py` exit 0 (its own runner);
@@ -153,28 +172,34 @@ Each check was run on the branch at `706ff3e6a` and on the base `849f96dc5` (a d
   - One finding, `coordinator/references/sources.md:473`. The base has the same finding, so it is not the rewrite's. **Pass.**
 - **e.** `explorations/coordinator/check-index.sh | head -30`
   - Branch and base print the same output past the commit line: 659 notes in scope, 723 index entries, 30 notes missing (tonight's briefs). The base has them. **Pass.**
-  - This record's own INDEX line is added with it.
+  - At `3878c04e2`: 660 notes and 724 entries, this record and its INDEX line; the same 30 missing.
 - **f.** The tools worker's check: a second dry run, `python3 explorations/coordinator/tools/rewrite-row-citations.py --out DIR`.
-  - Branch: "11734 citations in 741 files would be rewritten (dry run)". These are exactly the 11,726 places reverted in 736 files and the 8 in the five history reports.
+  - Branch at `706ff3e6a`: "11734 citations in 741 files would be rewritten (dry run)". These are exactly the 11,726 places reverted in 736 files and the 8 in the five history reports.
+  - At `3878c04e2`: "11844 citations in 753 files", the 11,734 and the 110 of the second reading.
   - On the rewrite alone, the worker's report says the second dry run found nothing.
   - **Pass, as expected.** A later `--write` run would undo the review.
 - **g.** `git diff --stat 849f96dc5..row-citations-2`
   - 0 files under `Specification/` or `docs/specification/`.
-  - After `706ff3e6a`, three `*-history.md` files: `fortress-gap-ledger-history.md`, `coordinator/FACTS-history.md` and `coordinator/POSITIONS-history.md`. Each holds the base's text as an exact prefix and gains only the rewrite's blocks at its end (3,210, 630 and 120 lines), which `ledger.py` and `record.py` require for each rewritten row and entry.
+  - After `706ff3e6a`, three `*-history.md` files: `fortress-gap-ledger-history.md`, `coordinator/FACTS-history.md` and `coordinator/POSITIONS-history.md`. Each holds the base's text as an exact prefix and gains only the rewrite's blocks at its end, which `ledger.py` and `record.py` require for each rewritten row and entry.
+  - The counts are 6,420, 1,260 and 240 lines (`git diff --numstat`). Half of them are blank: each block is a heading, a note and the row's or entry's earlier line, each after a blank line.
+  - The ledger history gains 1,070 `### Row` blocks: 3,210 lines of text and 3,210 blank lines.
+  - The first version of this record gave the non-blank lines only (`grep '^+[^+]'`), 3,210, 630 and 120. There is no doubling.
   - The five reports named `*-history.md` are back to their base text. **Pass, with the three record histories explained.**
 - **h.** Every changed line of a `.fss`, `.fsi`, `.java`, `.scala`, `.py`, `.js`, `.sh`, `.rats` or `.test` file (`git diff -U0`), read one by one: 142 lines in 104 files.
   - Each lies in a comment: Fortress `(* *)` blocks, `#` and `//` comments. No code changed.
+  - At `3878c04e2`, the same 142 lines. The scripts committed under `review/evidence/scripts/` are left out: they are this record's evidence, not the rewrite's edits.
   - The APL sources' "merged ledger R-57", "R-54" and "R-133" name this ledger's rows on those topics (checked against the rows). **Pass.**
 - **i.** `explorations/coordinator/tools/facts-extract.sh 'R-307+'`
   - Branch: R-307 at `fortress-gap-ledger.md:122`; points to F-129 and R-761, R-763, R-764, R-1173; pointed to by R-21, R-764, R-310 and no entry; cited on 714 lines of 307 other files.
   - Base: the same, with 91 rather than 96 lines in the history files. **Pass.**
+  - At `3878c04e2`: 716 lines of 308 files. The two new lines are this record's own report of check i.
 - **j.** The tools whose code reads row citations, all of which read R-N through `citations.py`: `citations.py`, `facts-extract.py`, `ledger.py`, `record.py`, `rewrite-row-citations.py`, `ledger-pass/common.py` (with `evidence.py`, `mech.py` and `apply.py`), `record-landing/evidence.py` and `plan-consolidate/plan-consolidate.py`.
   - The other files that a search for "row" finds use the word for a table's row or a list's item.
   - **Tools that read only the old form: none.**
 
 ## Open points
 
-- **The rewrite tool would undo this review.** `rewrite-row-citations.py --write` on this tree rewrites the 11,734 places put back. It has no list of places to leave.
+- **The rewrite tool would undo this review.** `rewrite-row-citations.py --write` on this tree rewrites the 11,844 places put back. It has no list of places to leave.
 - **The list-left places.** The 380 places of `list-left` keep their first number as R-N and the rest bare, as "R-356 (`split`'s return types) and 369 (...)". Reviewers kept all 380: the sentence reads. But the later numbers are not found by an R-N search. Two of the sample's places of this shape were reverted by their reviewers (c033262, c038340).
 - **What the review cannot catch.** These stand as S13 listed them:
   - places the rewrite left alone;

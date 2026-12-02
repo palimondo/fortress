@@ -116,6 +116,7 @@ c000768	revert	apl gaps.md row, own numbering
 c000769	revert	apl gaps.md row, own numbering
 c000770	revert	apl gaps.md row, own numbering
 c000771	revert	apl gaps.md row, own numbering
+c000772	keep	a ledger row (S17 reread)
 c000773	revert	apl gaps.md row, own numbering
 c000774	revert	apl gaps.md row, own numbering
 c000775	keep	
@@ -136,7 +137,7 @@ c000789	keep
 c000790	keep	
 c000791	keep	
 c000792	revert	apl gaps.md row, own numbering
-c000793	keep	
+c000793	keep	a ledger row (S17 reread)
 c000794	keep	
 c000795	revert	apl gaps.md row, own numbering
 c000796	revert	apl gaps.md row, own numbering
@@ -182,22 +183,22 @@ c000835	revert	apl gaps.md row, own numbering
 c000836	revert	apl gaps.md row, own numbering
 c000837	revert	apl gaps.md row, own numbering
 c000838	revert	apl gaps.md row, own numbering
-c000839	keep	
+c000839	keep	a ledger row (S17 reread)
 c000840	revert	apl gaps.md row, own numbering
-c000841	keep	
-c000842	keep	
-c000843	keep	
+c000841	keep	a ledger row (S17 reread)
+c000842	keep	a ledger row (S17 reread)
+c000843	keep	a ledger row (S17 reread)
 c000844	revert	apl gaps.md row, own numbering
-c000845	keep	
-c000846	keep	
-c000847	keep	
+c000845	keep	a ledger row (S17 reread)
+c000846	keep	a ledger row (S17 reread)
+c000847	keep	a ledger row (S17 reread)
 c000848	revert	apl gaps.md row, own numbering
 c000849	revert	apl gaps.md row, own numbering
 c000850	revert	apl gaps.md row, own numbering
 c000851	revert	apl gaps.md row, own numbering
 c000852	revert	apl gaps.md row, own numbering
-c000853	keep	
-c000854	keep	
+c000853	keep	a ledger row (S17 reread)
+c000854	keep	a ledger row (S17 reread)
 c000855	revert	apl gaps.md row, own numbering
 c000856	revert	apl gaps.md row, own numbering
 c000857	revert	apl gaps.md row, own numbering
@@ -229,11 +230,14 @@ c000882	revert	apl gaps.md row, own numbering
 c000883	revert	apl gaps.md row, own numbering
 c000884	revert	apl gaps.md row, own numbering
 c000885	revert	apl gaps.md row, own numbering
-c000886	keep	
+c000886	keep	a ledger row (S17 reread)
 c000887	revert	apl gaps.md row, own numbering
 c000888	revert	apl gaps.md row, own numbering
-c000889	keep	
-c000893	keep	
+c000889	keep	a ledger row (S17 reread)
+c000890	keep	a ledger row (S17 reread)
+c000891	revert	a run's own list, not the ledger (S17 reread)
+c000892	revert	a run's own list, not the ledger (S17 reread)
+c000893	revert	a run's own list, not the ledger (S17 reread)
 c000894	revert	APL array row in code or comment
 c000895	revert	APL array row in code or comment
 c000896	revert	APL array row in code or comment
@@ -387,15 +391,15 @@ c001044	keep
 c001045	keep	
 c001046	keep	
 c001047	revert	apl gaps.md row, own numbering
-c001048	keep	
-c001049	keep	
+c001048	keep	a ledger row (S17 reread)
+c001049	keep	a ledger row (S17 reread)
 c001050	keep	
 c001051	keep	
 c001054	keep	
 c001055	keep	
 c001057	keep	
 c001061	revert	rows of ../gaps.md, the apl gap list
-c001062	keep	
+c001062	keep	a ledger row (S17 reread)
 c001063	revert	apl gap row 65 (juxtaposed expander), not merged ledger row 65
 c001064	revert	apl gap row 98 of ../gaps.md
 c001066	keep	
@@ -486,7 +490,7 @@ c001154	keep
 c001156	keep	
 c001158	keep	
 c001159	revert	apl gap rows 17, 23, 27 of rung 2
-c001160	keep	
+c001160	keep	a ledger row (S17 reread)
 c001161	keep	
 c001162	keep	
 c001163	keep	
@@ -992,6 +996,9 @@ c004941	keep
 c004942	keep	
 c004949	keep	
 c004963	keep	
+c005026	keep	a ledger row (S17 reread)
+c005027	keep	a ledger row (S17 reread)
+c005028	keep	a ledger row (S17 reread)
 c005032	keep	
 c005101	keep	
 c005123	keep	
@@ -1514,7 +1521,7 @@ c007246	revert	data file: the coordinator's ruling, revert everywhere in it
 c007247	revert	data file: the coordinator's ruling, revert everywhere in it
 c007248	revert	data file: the coordinator's ruling, revert everywhere in it
 c007260	keep	
-c007277	keep	
+c007277	keep	a ledger row (S17 reread)
 c007365	revert	data file: the coordinator's ruling, revert everywhere in it
 c007366	revert	data file: the coordinator's ruling, revert everywhere in it
 c007367	revert	data file: the coordinator's ruling, revert everywhere in it
@@ -4304,6 +4311,9 @@ c023015	keep
 c023017	keep	
 c023077	keep	
 c023078	keep	
+c023103	keep	a ledger row (S17 reread)
+c023104	revert	a run's own list, not the ledger (S17 reread)
+c023105	revert	a run's own list, not the ledger (S17 reread)
 c023109	revert	data file: the coordinator's ruling, revert everywhere in it
 c023110	revert	data file: the coordinator's ruling, revert everywhere in it
 c023111	revert	data file: the coordinator's ruling, revert everywhere in it
@@ -5418,10 +5428,13 @@ c030487	keep
 c030543	keep	
 c030561	keep	
 c030568	keep	
-c030576	keep	
+c030576	keep	a ledger row (S17 reread)
 c030577	revert	row of apl/gaps.md, not gap ledger
 c030578	revert	rows of apl/gaps.md, not gap ledger
 c030585	keep	
+c030590	keep	a ledger row (S17 reread)
+c030591	revert	a run's own list, not the ledger (S17 reread)
+c030592	revert	a run's own list, not the ledger (S17 reread)
 c030636	keep	
 c030637	revert	quotes specification tex text; breaks quoted sentence
 c030639	revert	quotes specification tex text; breaks quoted sentence
@@ -9506,8 +9519,8 @@ c059974	revert	data file: the coordinator's ruling, revert everywhere in it
 c059981	revert	data file: the coordinator's ruling, revert everywhere in it
 c060000	keep	
 c060008	keep	
-c060017	keep	
-c060018	keep	
+c060017	keep	a ledger row (S17 reread)
+c060018	keep	a ledger row (S17 reread)
 c060023	revert	data file: the coordinator's ruling, revert everywhere in it
 c060024	revert	data file: the coordinator's ruling, revert everywhere in it
 c060025	revert	data file: the coordinator's ruling, revert everywhere in it
@@ -9734,17 +9747,18 @@ c061018	revert	data file: the coordinator's ruling, revert everywhere in it
 c061019	revert	data file: the coordinator's ruling, revert everywhere in it
 c061024	keep	
 c061025	keep	
+c061026	keep	a ledger row (S17 reread)
 c061027	revert	apl gaps row, not ledger
-c061028	keep	
-c061029	keep	
+c061028	keep	a ledger row (S17 reread)
+c061029	keep	a ledger row (S17 reread)
 c061030	revert	apl gaps row, not ledger
-c061031	keep	
+c061031	keep	a ledger row (S17 reread)
 c061042	keep	
 c061046	keep	
 c061048	keep	
-c061051	keep	
+c061051	keep	a ledger row (S17 reread)
 c061052	revert	apl gaps row, not ledger
-c061053	keep	
+c061053	keep	a ledger row (S17 reread)
 c061056	keep	
 c061058	keep	
 c061060	keep	
@@ -9780,9 +9794,9 @@ c061113	revert	data file: the coordinator's ruling, revert everywhere in it
 c061114	revert	data file: the coordinator's ruling, revert everywhere in it
 c061118	keep	
 c061120	keep	
-c061121	keep	
-c061122	keep	
-c061123	keep	
+c061121	keep	a ledger row (S17 reread)
+c061122	revert	a run's own list, not the ledger (S17 reread)
+c061123	keep	a ledger row (S17 reread)
 c061125	keep	
 c061131	keep	
 c061138	keep	
@@ -9883,11 +9897,14 @@ c061512	keep
 c061513	keep	
 c061541	keep	
 c061542	keep	
-c061545	keep	
-c061546	keep	
+c061544	keep	a ledger row (S17 reread)
+c061545	keep	a ledger row (S17 reread)
+c061546	keep	a ledger row (S17 reread)
 c061547	revert	run-c3 gaps.md row, other list
-c061552	keep	
+c061552	keep	a ledger row (S17 reread)
 c061553	revert	run-c3 gaps.md row, other list
+c061554	revert	a run's own list, not the ledger (S17 reread)
+c061555	keep	a ledger row (S17 reread)
 c061561	keep	
 c061570	keep	
 c061586	revert	data file: the coordinator's ruling, revert everywhere in it
@@ -9908,11 +9925,12 @@ c061600	revert	data file: the coordinator's ruling, revert everywhere in it
 c061601	revert	data file: the coordinator's ruling, revert everywhere in it
 c061602	keep	
 c061603	keep	
-c061607	keep	
-c061608	keep	
+c061607	keep	a ledger row (S17 reread)
+c061608	keep	a ledger row (S17 reread)
 c061609	revert	run-c3 gaps.md row, other list
-c061610	keep	
-c061611	keep	
+c061610	keep	a ledger row (S17 reread)
+c061611	keep	a ledger row (S17 reread)
+c061612	keep	a ledger row (S17 reread)
 c061619	keep	
 c061630	keep	
 c061641	keep	
@@ -10819,7 +10837,7 @@ c064722	keep
 c064728	keep	
 c064730	revert	apl gaps row, other list
 c064731	revert	apl gaps row, other list
-c064732	keep	
+c064732	keep	a ledger row (S17 reread)
 c064733	keep	
 c064734	revert	docket row of decisions-for-reapproval, not ledger row
 c064736	keep	
@@ -11214,7 +11232,7 @@ c065830	revert	docket row of decisions-for-reapproval, not ledger row
 c065831	revert	docket row of decisions-for-reapproval, not ledger row
 c065832	revert	docket row of decisions-for-reapproval, not ledger row
 c065833	revert	docket row of decisions-for-reapproval, not ledger row
-c065834	keep	
+c065834	keep	a ledger row (S17 reread)
 c065844	revert	docket row of decisions-for-reapproval, not ledger row
 c065851	revert	docket row of decisions-for-reapproval, not ledger row
 c065859	revert	data file: the coordinator's ruling, revert everywhere in it
@@ -12113,7 +12131,8 @@ c072337	keep
 c072341	keep	
 c072345	keep	
 c072346	keep	
-c072350	keep	
+c072349	keep	a ledger row (S17 reread)
+c072350	keep	a ledger row (S17 reread)
 c072351	keep	
 c072356	revert	data file: the coordinator's ruling, revert everywhere in it
 c072357	revert	data file: the coordinator's ruling, revert everywhere in it
@@ -12523,6 +12542,7 @@ c073477	keep
 c073478	keep	
 c073479	revert	quotes a commit subject; commit message cannot change
 c073480	keep	
+c073486	keep	a ledger row (S17 reread)
 c073488	keep	
 c073489	keep	
 c073490	keep	
@@ -14849,7 +14869,7 @@ c078698	revert	row of a fixture ledger in a test, not the gap ledger
 c078699	revert	row of a fixture ledger in a test, not the gap ledger
 c078700	revert	fixture ledger rows in a test; range also rewritten long
 c078701	revert	row of a fixture ledger in a test, not the gap ledger
-c078703	keep	
+c078703	keep	a ledger row (S17 reread)
 c078704	keep	
 c078705	keep	
 c078706	keep	
@@ -14858,7 +14878,7 @@ c078708	keep
 c078709	keep	
 c078711	keep	
 c078714	keep	
-c078716	keep	
+c078716	keep	a ledger row (S17 reread)
 c078718	keep	
 c078719	keep	
 c078723	keep	
@@ -14868,8 +14888,9 @@ c078728	keep
 c078735	keep	
 c078737	keep	
 c078744	keep	
-c078752	keep	
+c078752	keep	a ledger row (S17 reread)
 c078753	revert	row of run-c3/gaps.md, another list
+c078754	keep	a ledger row (S17 reread)
 c078776	keep	
 c078777	keep	
 c078784	keep	
@@ -14895,9 +14916,9 @@ c080372	keep
 c080373	keep	
 c080374	keep	
 c080375	keep	
-c080376	keep	
-c080377	keep	
-c080378	keep	
+c080376	keep	a ledger row (S17 reread)
+c080377	keep	a ledger row (S17 reread)
+c080378	keep	a ledger row (S17 reread)
 c080379	keep	
 c080380	keep	
 c080381	keep	
@@ -14943,8 +14964,8 @@ c080420	keep
 c080421	keep	
 c080422	keep	
 c080423	keep	
-c080425	keep	
-c080426	keep	
+c080425	keep	a ledger row (S17 reread)
+c080426	keep	a ledger row (S17 reread)
 c080427	keep	
 c080428	keep	
 c080429	keep	
@@ -14976,14 +14997,14 @@ c080455	keep
 c080456	keep	
 c080457	keep	
 c080458	keep	
-c080459	keep	
-c080460	keep	
+c080459	keep	a ledger row (S17 reread)
+c080460	keep	a ledger row (S17 reread)
 c080461	revert	apl/gaps.md row, another list
 c080462	keep	
 c080463	revert	apl gaps row 82, another list
 c080464	keep	
 c080465	revert	apl gaps rows, another list
-c080466	keep	
+c080466	keep	a ledger row (S17 reread)
 c080467	revert	apl gaps row 67, another list
 c080468	keep	
 c080469	keep	
@@ -14997,7 +15018,7 @@ c080476	revert	apl source table row, not ledger row
 c080477	revert	apl source table row, not ledger row
 c080478	revert	apl source table row, not ledger row
 c080479	revert	row of run-c4/gaps.md, another list
-c080480	keep	
+c080480	keep	a ledger row (S17 reread)
 c080481	revert	apl gaps row 15, another list
 c080482	keep	
 c080483	keep	
@@ -15049,6 +15070,8 @@ c080530	revert	matrix row in code example
 c080531	revert	gaps.md rows of a run, another list
 c080535	keep	
 c080551	revert	gaps.md rows of a run, another list
+c080552	revert	a run's own list, not the ledger (S17 reread)
+c080553	revert	a run's own list, not the ledger (S17 reread)
 c080556	revert	data file: the coordinator's ruling, revert everywhere in it
 c080559	revert	matrix row of a worked example
 c080560	revert	matrix row of a worked example
@@ -15126,137 +15149,147 @@ c081121	revert	data file: the coordinator's ruling, revert everywhere in it
 c081122	revert	data file: the coordinator's ruling, revert everywhere in it
 c081228	revert	data file: the coordinator's ruling, revert everywhere in it
 c081229	revert	data file: the coordinator's ruling, revert everywhere in it
-c081230	keep	
-c081231	keep	
+c081230	keep	a ledger row (S17 reread)
+c081231	keep	a ledger row (S17 reread)
 c081232	revert	row of run's notes/gaps.md, not the ledger
 c081233	revert	row of run's notes/gaps.md, not the ledger
 c081234	revert	row of the blinded run's own gaps list, not the ledger
+c081235	keep	a ledger row (S17 reread)
 c081236	revert	row of the blinded run's own gaps list, not the ledger
-c081237	keep	
+c081237	keep	a ledger row (S17 reread)
 c081238	revert	row of the blinded run's own gaps list, not the ledger
-c081239	keep	
+c081239	keep	a ledger row (S17 reread)
 c081240	revert	row of the blinded run's own gaps list, not the ledger
-c081241	keep	
+c081241	keep	a ledger row (S17 reread)
 c081242	revert	row of the blinded run's own gaps list, not the ledger
-c081243	keep	
+c081243	keep	a ledger row (S17 reread)
 c081244	revert	row of the blinded run's own gaps list, not the ledger
-c081245	keep	
+c081245	keep	a ledger row (S17 reread)
 c081246	revert	row of the blinded run's own gaps list, not the ledger
-c081247	keep	
+c081247	keep	a ledger row (S17 reread)
 c081248	revert	row of the blinded run's own gaps list, not the ledger
-c081249	keep	
+c081249	keep	a ledger row (S17 reread)
 c081250	revert	row of the blinded run's own gaps list, not the ledger
-c081251	keep	
+c081251	keep	a ledger row (S17 reread)
 c081252	revert	row of the blinded run's own gaps list, not the ledger
-c081253	keep	
+c081253	keep	a ledger row (S17 reread)
 c081254	revert	row of the blinded run's own gaps list, not the ledger
-c081255	keep	
+c081255	keep	a ledger row (S17 reread)
 c081256	revert	row of the blinded run's own gaps list, not the ledger
-c081257	keep	
+c081257	keep	a ledger row (S17 reread)
 c081258	revert	row of the blinded run's own gaps list, not the ledger
-c081259	keep	
+c081259	keep	a ledger row (S17 reread)
 c081260	revert	row of the blinded run's own gaps list, not the ledger
-c081261	keep	
+c081261	keep	a ledger row (S17 reread)
 c081262	revert	row of the blinded run's own gaps list, not the ledger
 c081263	revert	row of the blinded run's own gaps list, not the ledger
-c081265	keep	
-c081266	keep	
-c081267	keep	
-c081268	keep	
-c081269	keep	
-c081270	keep	
-c081271	keep	
-c081272	keep	
-c081273	keep	
-c081274	keep	
-c081275	keep	
-c081276	keep	
-c081277	keep	
-c081278	keep	
-c081279	keep	
-c081280	keep	
-c081281	keep	
-c081282	keep	
-c081283	keep	
-c081284	keep	
-c081285	keep	
-c081286	keep	
-c081287	keep	
-c081288	keep	
-c081289	keep	
-c081290	keep	
-c081291	keep	
-c081292	keep	
-c081293	keep	
-c081294	keep	
-c081295	keep	
-c081296	keep	
-c081297	keep	
-c081298	keep	
-c081299	keep	
-c081300	keep	
-c081301	keep	
-c081302	keep	
-c081303	keep	
-c081304	keep	
-c081305	keep	
-c081306	keep	
-c081307	keep	
-c081308	keep	
-c081309	keep	
-c081310	keep	
-c081311	keep	
-c081312	keep	
-c081313	keep	
-c081314	keep	
-c081315	keep	
-c081316	keep	
-c081317	keep	
-c081318	keep	
-c081319	keep	
-c081320	keep	
-c081321	keep	
-c081322	keep	
-c081323	keep	
-c081324	keep	
-c081325	keep	
-c081326	keep	
-c081327	keep	
-c081329	keep	
-c081330	keep	
-c081331	keep	
-c081332	keep	
-c081333	keep	
-c081335	keep	
-c081336	keep	
-c081337	keep	
-c081338	keep	
-c081340	keep	
-c081341	keep	
-c081343	keep	
-c081345	keep	
-c081346	keep	
-c081347	keep	
-c081348	keep	
-c081349	keep	
-c081350	keep	
-c081351	keep	
-c081353	keep	
-c081354	keep	
-c081355	keep	
-c081356	keep	
-c081357	keep	
-c081358	keep	
-c081359	keep	
-c081360	keep	
-c081361	keep	
-c081362	keep	
-c081363	keep	
-c081365	keep	
-c081367	keep	
-c081368	keep	
-c081369	keep	
-c081370	keep	
+c081264	keep	a ledger row (S17 reread)
+c081265	revert	a run's own list, not the ledger (S17 reread)
+c081266	revert	a run's own list, not the ledger (S17 reread)
+c081267	revert	a run's own list, not the ledger (S17 reread)
+c081268	revert	a run's own list, not the ledger (S17 reread)
+c081269	revert	a run's own list, not the ledger (S17 reread)
+c081270	revert	a run's own list, not the ledger (S17 reread)
+c081271	revert	a run's own list, not the ledger (S17 reread)
+c081272	revert	a run's own list, not the ledger (S17 reread)
+c081273	revert	a run's own list, not the ledger (S17 reread)
+c081274	revert	a run's own list, not the ledger (S17 reread)
+c081275	revert	a run's own list, not the ledger (S17 reread)
+c081276	revert	a run's own list, not the ledger (S17 reread)
+c081277	revert	a run's own list, not the ledger (S17 reread)
+c081278	revert	a run's own list, not the ledger (S17 reread)
+c081279	revert	a run's own list, not the ledger (S17 reread)
+c081280	keep	a ledger row (S17 reread)
+c081281	keep	a ledger row (S17 reread)
+c081282	keep	a ledger row (S17 reread)
+c081283	revert	a run's own list, not the ledger (S17 reread)
+c081284	revert	a run's own list, not the ledger (S17 reread)
+c081285	keep	a ledger row (S17 reread)
+c081286	keep	a ledger row (S17 reread)
+c081287	keep	a ledger row (S17 reread)
+c081288	keep	a ledger row (S17 reread)
+c081289	revert	a run's own list, not the ledger (S17 reread)
+c081290	revert	a run's own list, not the ledger (S17 reread)
+c081291	revert	a run's own list, not the ledger (S17 reread)
+c081292	keep	a ledger row (S17 reread)
+c081293	revert	a run's own list, not the ledger (S17 reread)
+c081294	revert	a run's own list, not the ledger (S17 reread)
+c081295	revert	a run's own list, not the ledger (S17 reread)
+c081296	revert	a run's own list, not the ledger (S17 reread)
+c081297	revert	a run's own list, not the ledger (S17 reread)
+c081298	revert	a run's own list, not the ledger (S17 reread)
+c081299	revert	a run's own list, not the ledger (S17 reread)
+c081300	keep	a ledger row (S17 reread)
+c081301	keep	a ledger row (S17 reread)
+c081302	keep	a ledger row (S17 reread)
+c081303	keep	a ledger row (S17 reread)
+c081304	keep	a ledger row (S17 reread)
+c081305	revert	a run's own list, not the ledger (S17 reread)
+c081306	revert	a run's own list, not the ledger (S17 reread)
+c081307	revert	a run's own list, not the ledger (S17 reread)
+c081308	revert	a run's own list, not the ledger (S17 reread)
+c081309	keep	a ledger row (S17 reread)
+c081310	revert	a run's own list, not the ledger (S17 reread)
+c081311	revert	a run's own list, not the ledger (S17 reread)
+c081312	revert	a run's own list, not the ledger (S17 reread)
+c081313	revert	a run's own list, not the ledger (S17 reread)
+c081314	revert	a run's own list, not the ledger (S17 reread)
+c081315	revert	a run's own list, not the ledger (S17 reread)
+c081316	revert	a run's own list, not the ledger (S17 reread)
+c081317	revert	a run's own list, not the ledger (S17 reread)
+c081318	revert	a run's own list, not the ledger (S17 reread)
+c081319	revert	a run's own list, not the ledger (S17 reread)
+c081320	revert	a run's own list, not the ledger (S17 reread)
+c081321	revert	a run's own list, not the ledger (S17 reread)
+c081322	revert	a run's own list, not the ledger (S17 reread)
+c081323	revert	a run's own list, not the ledger (S17 reread)
+c081324	revert	a run's own list, not the ledger (S17 reread)
+c081325	keep	a ledger row (S17 reread)
+c081326	keep	a ledger row (S17 reread)
+c081327	keep	a ledger row (S17 reread)
+c081328	keep	a ledger row (S17 reread)
+c081329	revert	a run's own list, not the ledger (S17 reread)
+c081330	revert	a run's own list, not the ledger (S17 reread)
+c081331	revert	a run's own list, not the ledger (S17 reread)
+c081332	revert	a run's own list, not the ledger (S17 reread)
+c081333	revert	a run's own list, not the ledger (S17 reread)
+c081334	keep	a ledger row (S17 reread)
+c081335	revert	a run's own list, not the ledger (S17 reread)
+c081336	revert	a run's own list, not the ledger (S17 reread)
+c081337	revert	a run's own list, not the ledger (S17 reread)
+c081338	revert	a run's own list, not the ledger (S17 reread)
+c081339	keep	a ledger row (S17 reread)
+c081340	revert	a run's own list, not the ledger (S17 reread)
+c081341	revert	a run's own list, not the ledger (S17 reread)
+c081342	keep	a ledger row (S17 reread)
+c081343	revert	a run's own list, not the ledger (S17 reread)
+c081344	keep	a ledger row (S17 reread)
+c081345	keep	a ledger row (S17 reread)
+c081346	revert	a run's own list, not the ledger (S17 reread)
+c081347	keep	a ledger row (S17 reread)
+c081348	keep	a ledger row (S17 reread)
+c081349	keep	a ledger row (S17 reread)
+c081350	keep	a ledger row (S17 reread)
+c081351	keep	a ledger row (S17 reread)
+c081352	revert	a run's own list, not the ledger (S17 reread)
+c081353	revert	a run's own list, not the ledger (S17 reread)
+c081354	revert	a run's own list, not the ledger (S17 reread)
+c081355	revert	a run's own list, not the ledger (S17 reread)
+c081356	revert	a run's own list, not the ledger (S17 reread)
+c081357	revert	a run's own list, not the ledger (S17 reread)
+c081358	revert	a run's own list, not the ledger (S17 reread)
+c081359	revert	a run's own list, not the ledger (S17 reread)
+c081360	revert	a run's own list, not the ledger (S17 reread)
+c081361	revert	a run's own list, not the ledger (S17 reread)
+c081362	keep	a ledger row (S17 reread)
+c081363	keep	a ledger row (S17 reread)
+c081364	keep	a ledger row (S17 reread)
+c081365	revert	a run's own list, not the ledger (S17 reread)
+c081366	keep	a ledger row (S17 reread)
+c081367	revert	a run's own list, not the ledger (S17 reread)
+c081368	revert	a run's own list, not the ledger (S17 reread)
+c081369	revert	a run's own list, not the ledger (S17 reread)
+c081370	revert	a run's own list, not the ledger (S17 reread)
 c081371	revert	row of the 28-row tour table, not the ledger
 c081372	revert	row of the 28-row tour table, not the ledger
 c081373	revert	row of the 28-row tour table, not the ledger
@@ -15276,17 +15309,26 @@ c081386	revert	row of apl/gaps.md, not the main ledger
 c081387	revert	row of apl/gaps.md, not the main ledger
 c081388	revert	row of apl/gaps.md, not the main ledger
 c081389	revert	row of apl/gaps.md, not the main ledger
-c081390	keep	
-c081391	keep	
+c081390	keep	a ledger row (S17 reread)
+c081391	keep	a ledger row (S17 reread)
 c081392	revert	row of apl/gaps.md, not the main ledger
 c081393	revert	row of apl/gaps.md, not the main ledger
 c081394	revert	row 92 of apl/gaps.md, not the main ledger
-c081395	keep	
-c081398	keep	
-c081399	keep	
+c081395	keep	a ledger row (S17 reread)
+c081396	keep	a ledger row (S17 reread)
+c081397	revert	a run's own list, not the ledger (S17 reread)
+c081398	keep	a ledger row (S17 reread)
+c081399	keep	a ledger row (S17 reread)
 c081400	revert	row of apl/gaps.md, not the main ledger
-c081403	keep	
+c081401	keep	a ledger row (S17 reread)
+c081402	keep	a ledger row (S17 reread)
+c081403	keep	a ledger row (S17 reread)
+c081404	revert	a run's own list, not the ledger (S17 reread)
+c081405	keep	a ledger row (S17 reread)
+c081406	keep	a ledger row (S17 reread)
+c081407	revert	a run's own list, not the ledger (S17 reread)
 c081408	revert	row of apl/gaps.md, not the main ledger
+c081409	keep	a ledger row (S17 reread)
 c081433	revert	row 2 of a captured count file, not a ledger row
 c081444	revert	row 2 of a captured count file, not a ledger row
 c081557	keep	
@@ -15433,6 +15475,7 @@ c086311	keep	ledger row 335 (LSHIFT/RSHIFT), as the section heading D8
 c086331	keep	
 c086471	keep	
 c086579	keep	
+c086769	keep	a ledger row (S17 reread)
 c086784	keep	
 c086786	keep	
 c086788	keep	
@@ -15440,7 +15483,8 @@ c086812	keep
 c086827	keep	
 c086838	keep	
 c086839	keep	
-c086966	keep	
+c086932	keep	a ledger row (S17 reread)
+c086966	keep	a ledger row (S17 reread)
 c086995	keep	
 c086996	keep	
 c086997	keep	
@@ -15624,30 +15668,39 @@ c088890	keep
 c088980	keep	
 c088982	revert	a row of article.md section 7.2's table
 c088983	revert	gaps.md is run-b's own list
-c088984	keep	
-c088985	keep	
-c088986	keep	
-c088993	keep	
+c088984	keep	a ledger row (S17 reread)
+c088985	keep	a ledger row (S17 reread)
+c088986	keep	a ledger row (S17 reread)
+c088993	keep	a ledger row (S17 reread)
 c088994	revert	run-b gaps.md row
 c089000	revert	mechanisms.md row
 c089005	revert	run-b gaps.md row
 c089010	revert	run-b gaps.md row
 c089011	revert	run-b gaps.md row
 c089012	revert	run-b gaps.md row
+c089013	revert	a run's own list, not the ledger (S17 reread)
 c089014	revert	run-b gaps.md row
-c089015	keep	
+c089015	keep	a ledger row (S17 reread)
 c089016	revert	run-b gaps.md row
 c089018	revert	run-b gaps.md row
+c089028	revert	a run's own list, not the ledger (S17 reread)
 c089030	revert	run-b gaps.md row
 c089031	revert	run-b gaps.md row
 c089032	revert	run-b gaps.md row
-c089036	keep	
+c089036	keep	a ledger row (S17 reread)
 c089037	revert	run's own gaps.md row
 c089038	revert	run's own gaps.md row
+c089040	keep	a ledger row (S17 reread)
 c089052	revert	run-c gaps.md row
 c089053	revert	run-c gaps.md row
 c089058	revert	run-c gaps.md row
+c089060	revert	a run's own list, not the ledger (S17 reread)
+c089062	revert	a run's own list, not the ledger (S17 reread)
 c089067	revert	tour.md row
+c089068	revert	a run's own list, not the ledger (S17 reread)
+c089069	revert	a run's own list, not the ledger (S17 reread)
+c089070	revert	a run's own list, not the ledger (S17 reread)
+c089084	revert	a run's own list, not the ledger (S17 reread)
 c089085	revert	table row of pairs table
 c089086	revert	table row of pairs table
 c089087	revert	table row of pairs table
@@ -15667,6 +15720,9 @@ c089100	revert	table row of pairs table
 c089101	revert	table row of pairs table
 c089102	revert	table row of pairs table
 c089103	revert	table row of pairs table
+c089117	revert	a run's own list, not the ledger (S17 reread)
+c089118	revert	a run's own list, not the ledger (S17 reread)
+c089119	keep	a ledger row (S17 reread)
 c089130	keep	
 c089188	keep	
 c089189	keep	
@@ -15693,6 +15749,8 @@ c089472	keep
 c089473	keep	
 c089474	keep	
 c089475	keep	
+c089515	keep	a ledger row (S17 reread)
+c089516	keep	a ledger row (S17 reread)
 c089528	keep	
 c089641	keep	
 c089642	keep	
@@ -15711,14 +15769,18 @@ c089803	revert	run-b gaps.md row, not ledger
 c089804	revert	run-b gaps.md row, not ledger
 c089805	revert	run-b gaps.md row, not ledger
 c089806	revert	run-b gaps.md row, not ledger
+c089807	keep	a ledger row (S17 reread)
 c089808	revert	run-b gaps.md row, not ledger
+c089809	keep	a ledger row (S17 reread)
 c089810	revert	run-b gaps.md row, not ledger
-c089811	keep	
+c089811	keep	a ledger row (S17 reread)
 c089812	revert	run-b gaps.md row, not ledger
 c089814	revert	run-b gaps.md row, not ledger
-c089815	keep	
+c089815	keep	a ledger row (S17 reread)
+c089819	keep	a ledger row (S17 reread)
 c089820	revert	run-b gaps.md row, not ledger
 c089821	revert	run-b gaps.md row, not ledger
+c089822	keep	a ledger row (S17 reread)
 c089823	revert	run-b gaps.md row, not ledger
 c089824	revert	run-b gaps.md row, not ledger
 c089825	revert	run-b gaps.md row, not ledger
@@ -15734,10 +15796,16 @@ c089834	revert	run-b gaps.md row, not ledger
 c089835	revert	run-b gaps.md row, not ledger
 c089836	revert	run-b gaps.md row, not ledger
 c089837	revert	run-b gaps.md row, not ledger
-c089843	keep	
-c089844	keep	
-c089845	keep	
-c089849	keep	
+c089840	keep	a ledger row (S17 reread)
+c089841	keep	a ledger row (S17 reread)
+c089842	keep	a ledger row (S17 reread)
+c089843	keep	a ledger row (S17 reread)
+c089844	keep	a ledger row (S17 reread)
+c089845	keep	a ledger row (S17 reread)
+c089846	keep	a ledger row (S17 reread)
+c089847	keep	a ledger row (S17 reread)
+c089848	keep	a ledger row (S17 reread)
+c089849	keep	a ledger row (S17 reread)
 c089865	revert	run-b gaps.md row
 c089867	keep	
 c089868	revert	run-b2 gaps.md row
@@ -15758,21 +15826,33 @@ c089893	revert	run-b2 own gaps.md row
 c089894	revert	run-b2 own gaps.md row
 c089895	revert	run-b2 own gaps.md row
 c089896	revert	run-b2 own gaps.md row
+c089897	keep	a ledger row (S17 reread)
 c089898	revert	run-b2 own gaps.md row
 c089899	revert	run-b2 own gaps.md row
+c089900	keep	a ledger row (S17 reread)
+c089901	keep	a ledger row (S17 reread)
 c089902	revert	run-b2 own gaps.md row
-c089905	keep	
-c089906	keep	
+c089903	keep	a ledger row (S17 reread)
+c089904	keep	a ledger row (S17 reread)
+c089905	keep	a ledger row (S17 reread)
+c089906	keep	a ledger row (S17 reread)
+c089907	keep	a ledger row (S17 reread)
+c089908	keep	a ledger row (S17 reread)
 c089909	revert	run-b2 own gaps.md row
 c089910	revert	run-b2 own gaps.md row
-c089911	keep	
+c089911	keep	a ledger row (S17 reread)
+c089912	keep	a ledger row (S17 reread)
 c089913	revert	run-b2 own gaps.md row
 c089914	revert	run-b2 own gaps.md row
-c089915	keep	
+c089915	keep	a ledger row (S17 reread)
 c089916	revert	run-b2 own gaps.md row
+c089917	keep	a ledger row (S17 reread)
+c089918	keep	a ledger row (S17 reread)
 c089919	revert	run-b2 own gaps.md row
-c089922	keep	
-c089923	keep	
+c089920	keep	a ledger row (S17 reread)
+c089921	keep	a ledger row (S17 reread)
+c089922	keep	a ledger row (S17 reread)
+c089923	keep	a ledger row (S17 reread)
 c089924	revert	run-b2 own gaps.md rows
 c089925	revert	run-b2 own gaps.md rows
 c089926	revert	run-b2 own gaps.md rows
@@ -15838,50 +15918,54 @@ c089987	keep
 c089988	keep	
 c089989	keep	
 c089990	keep	
-c089991	keep	
+c089991	revert	a run's own list, not the ledger (S17 reread)
 c089992	keep	
 c089993	revert	run-c local gaps row, differs from ledger
-c089994	keep	
+c089994	revert	a run's own list, not the ledger (S17 reread)
 c089995	keep	
 c089996	revert	run-c local gaps row, differs from ledger
+c089997	keep	a ledger row (S17 reread)
+c089998	revert	a run's own list, not the ledger (S17 reread)
 c089999	keep	
 c090000	keep	
-c090001	keep	
+c090001	revert	a run's own list, not the ledger (S17 reread)
 c090002	revert	run-c local gaps row, differs from ledger
 c090003	revert	run-c local gaps row, differs from ledger
 c090004	revert	run-c local gaps row, differs from ledger
 c090005	keep	
 c090006	revert	run-c local gaps row, differs from ledger
-c090007	keep	
-c090008	keep	
-c090009	keep	
-c090010	keep	
-c090011	keep	
-c090012	keep	
-c090013	keep	
-c090014	keep	
-c090015	keep	
-c090016	keep	
-c090017	keep	
-c090018	keep	
-c090019	keep	
-c090020	keep	
-c090021	keep	
-c090022	keep	
-c090023	keep	
-c090024	keep	
+c090007	keep	a ledger row (S17 reread)
+c090008	keep	a ledger row (S17 reread)
+c090009	keep	a ledger row (S17 reread)
+c090010	keep	a ledger row (S17 reread)
+c090011	keep	a ledger row (S17 reread)
+c090012	keep	a ledger row (S17 reread)
+c090013	keep	a ledger row (S17 reread)
+c090014	keep	a ledger row (S17 reread)
+c090015	keep	a ledger row (S17 reread)
+c090016	keep	a ledger row (S17 reread)
+c090017	keep	a ledger row (S17 reread)
+c090018	keep	a ledger row (S17 reread)
+c090019	keep	a ledger row (S17 reread)
+c090020	keep	a ledger row (S17 reread)
+c090021	keep	a ledger row (S17 reread)
+c090022	keep	a ledger row (S17 reread)
+c090023	keep	a ledger row (S17 reread)
+c090024	keep	a ledger row (S17 reread)
 c090025	keep	
 c090026	keep	
 c090027	keep	
 c090028	keep	
 c090029	keep	
 c090030	keep	
-c090031	keep	
+c090031	revert	a run's own list, not the ledger (S17 reread)
 c090034	keep	
-c090035	keep	
+c090035	revert	a run's own list, not the ledger (S17 reread)
 c090036	keep	
-c090039	keep	
-c090040	keep	
+c090037	keep	a ledger row (S17 reread)
+c090038	revert	a run's own list, not the ledger (S17 reread)
+c090039	keep	a ledger row (S17 reread)
+c090040	keep	a ledger row (S17 reread)
 c090043	keep	
 c090045	keep	
 c090046	keep	
@@ -15890,26 +15974,27 @@ c090051	keep
 c090052	keep	
 c090058	keep	
 c090062	keep	
-c090064	keep	
-c090065	keep	
-c090067	keep	
-c090068	keep	
-c090069	keep	
-c090070	keep	
-c090071	keep	
-c090072	keep	
-c090073	keep	
-c090074	keep	
-c090075	keep	
-c090076	keep	
+c090064	keep	a ledger row (S17 reread)
+c090065	keep	a ledger row (S17 reread)
+c090066	keep	a ledger row (S17 reread)
+c090067	keep	a ledger row (S17 reread)
+c090068	keep	a ledger row (S17 reread)
+c090069	keep	a ledger row (S17 reread)
+c090070	keep	a ledger row (S17 reread)
+c090071	keep	a ledger row (S17 reread)
+c090072	keep	a ledger row (S17 reread)
+c090073	keep	a ledger row (S17 reread)
+c090074	keep	a ledger row (S17 reread)
+c090075	keep	a ledger row (S17 reread)
+c090076	keep	a ledger row (S17 reread)
 c090077	revert	run-c3 gaps.md local row 166, not ledger
-c090078	keep	
+c090078	keep	a ledger row (S17 reread)
 c090079	revert	run-c3 gaps.md local row 158, not ledger
-c090080	keep	
-c090081	keep	
+c090080	keep	a ledger row (S17 reread)
+c090081	keep	a ledger row (S17 reread)
 c090082	revert	output matrix row, not ledger
 c090083	revert	output matrix row, not ledger
-c090084	keep	
+c090084	revert	a run's own list, not the ledger (S17 reread)
 c090091	revert	output matrix row, not ledger
 c090093	keep	
 c090094	keep	
@@ -15927,18 +16012,22 @@ c090110	keep
 c090111	keep	
 c090112	keep	
 c090113	revert	apl gaps.md row, other list
+c090114	keep	a ledger row (S17 reread)
 c090116	keep	
 c090117	keep	
 c090118	keep	
 c090119	keep	
 c090120	keep	
 c090122	keep	
-c090124	keep	
+c090124	revert	a run's own list, not the ledger (S17 reread)
 c090128	keep	
 c090129	keep	
-c090130	keep	
+c090130	revert	a run's own list, not the ledger (S17 reread)
 c090131	keep	
-c090135	keep	
+c090133	keep	a ledger row (S17 reread)
+c090134	keep	a ledger row (S17 reread)
+c090135	keep	a ledger row (S17 reread)
+c090136	keep	a ledger row (S17 reread)
 c090140	keep	
 c090144	keep	
 c090145	keep	
@@ -16001,9 +16090,10 @@ c090203	keep
 c090204	keep	
 c090205	keep	
 c090206	keep	
-c090208	keep	
+c090207	keep	a ledger row (S17 reread)
+c090208	revert	a run's own list, not the ledger (S17 reread)
 c090212	keep	
-c090213	keep	
+c090213	revert	a run's own list, not the ledger (S17 reread)
 c090214	keep	
 c090219	revert	gaps.md of syntax-extension work, not ledger
 c090220	revert	gaps.md of syntax-extension work, not ledger
