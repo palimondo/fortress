@@ -82,7 +82,7 @@ The checker reads an `extends` entry with any other `where` clause as unconditio
 
 **Sizes are compared by their written form (P-55).** The checker checks sizes against their kind, and the runtime carries each as a descriptor. Two sizes are equal when they are written alike after numeral arithmetic: `2 3` is `6`, but `s0 s1` is not `s1 s0`. A static parameter is not known to differ from a numeral, so in `typecase N[\b0\] of N[\0\] => ...` the arm is reachable. The checker refuses a size power above the exponent 4096, except of 0, 1 or -1. Walk refuses a negative exponent. The class loader computes a size without checking its kind, and stops on a negative exponent with a Java exception (R-675).
 
-**A size known only at run time comes from `reflect` in `NatReflect.fsi`.** Its value, a `NatParam`, passed where the object type `N[\n\]` is expected, binds `n` at the call. Such a call runs only under walk, also after the switch-over. `NatParam` is declared `comprises { N[\n\] } where [\nat n\]`, which lists a type at a `where`-clause size. A compiled call fails the JVM's verification if it passes a value of such a trait where a listed type is expected (R-307). This holds for a program's own trait too.
+**A size known only at run time comes from `reflect` in `NatReflect.fsi`.** Its value, a `NatParam`, passed where the object type `N[\n\]` is expected, binds `n` at the call. Such a call runs only under walk, also after the switch-over. `NatParam` is declared `comprises { N[\n\] } where [\nat n\]`, which lists a type at a `where`-clause size. A compiled call fails the JVM's verification if it passes a value of such a trait where a listed type is expected (R-1173). This holds for a program's own trait too.
 
 ## Numbers
 
