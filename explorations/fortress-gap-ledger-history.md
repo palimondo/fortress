@@ -18995,3 +18995,21 @@ split into R-103 and R-1189; this row keeps the part on its new line
 split off R-103; the line it was split from
 
 | 103 | with `except { opr BIG + }`, one user nullary `opr SUM(): BigReduction[\Any,Any\]` whose `join` dispatches on its arguments serves numbers and user objects alike, and a user prefix `opr SUM(x: T): U` on an object type coexists with it | POSITIVE-VERIFIED | — | `Specification-1.0-frozen/basic/expressions/reductions.tex:27-34, 82-91`, "Summations and Other Reduction Expressions" | none | run-b | `(a) SUM[t <- 0#3] nums[t] = 6.0`, `(b) SUM e over a Vec node = 10.0`, `(c) numeric SUM[i <- 1:4] i = 10`, in one component. Sharpens R-41: the replacement Σ need not be typed to a single carrier. The empty-Σ identity is still the numeral `0` (R-45). Probe `explorations/run-b/probes/c13_sum_protocol.fss`, in the parent of `ed6dafb52`. |
+
+### Row 115
+
+split into R-115 and R-1190; this row keeps the part on its new line
+
+| 115 | value traits work, and a reference object extending a value trait is rejected: the trait rule is the one valueness rule that is enforced | POSITIVE-VERIFIED | — | `basic/traits.tex`, "Value Traits" | `ProjectFortress/tests/NonValueBelowValueTypeWalk.fss` | run-b2 | The good case runs (`a.area + b.area = 18.0`, `Sq(3.0) SEQV Sq(3.0) = true`), though both instances print as `Shape(area=9.0)`, the inherited getter's rendering; `object Bad(s: RR64) extends Shape` gives `Bad: non-value subtype of value type Shape`. The check passes only the symbolic type of a type parameter (`FTraitOrObject.enforceValueness`, at fcdf7bc2da). The note at the head of `basic/traits.tex` ("Traits") that value traits are not yet supported is stale for this tree. Object valueness is not enforced (R-112). full text: history, R-115 |
+
+### Row 1190
+
+split off R-115; the line it was split from
+
+| 115 | value traits work, and a reference object extending a value trait is rejected: the trait rule is the one valueness rule that is enforced | POSITIVE-VERIFIED | — | `basic/traits.tex`, "Value Traits" | `ProjectFortress/tests/NonValueBelowValueTypeWalk.fss` | run-b2 | The good case runs (`a.area + b.area = 18.0`, `Sq(3.0) SEQV Sq(3.0) = true`), though both instances print as `Shape(area=9.0)`, the inherited getter's rendering; `object Bad(s: RR64) extends Shape` gives `Bad: non-value subtype of value type Shape`. The check passes only the symbolic type of a type parameter (`FTraitOrObject.enforceValueness`, at fcdf7bc2da). The note at the head of `basic/traits.tex` ("Traits") that value traits are not yet supported is stale for this tree. Object valueness is not enforced (R-112). full text: history, R-115 |
+
+### Row 118
+
+its citation of R-115 repointed to R-1190 at R-115's split
+
+| 118 | function and method contracts are implemented and enforced: `requires`, `ensures … provided …` and `invariant` on one header, with `CallerViolation` and `CalleeViolation` catchable as ordinary exceptions | POSITIVE-VERIFIED | — | `basic/functions.tex`, "Function Contracts"; `basic/traits.tex`, "Method Contracts" | none | run-b2, run-b | `caught CallerViolation from f(-1)`, `caught CalleeViolation from g(5)`, `h(3) = 3   (provided-guard false, ensures skipped)`, and a method `requires { n > 0 }` throwing on the second `pop`. The contract sits after the return type, on the header line (`ProjectFortress/src/com/sun/fortress/parser/NoNewlineHeader.rats:213-215`). The note at the head of `basic/traits.tex` ("Traits") that method contracts are not yet supported is stale, as R-115 says of value traits. Probes `explorations/run-b2/probes/g1b_{ok,requires_bad,catch,method}.fss`, in the parent of `22ea0cd90`; `explorations/run-b/probes/c07_contracts_tests.fss`, in the parent of `ed6dafb52`; full text: history, R-118 |
