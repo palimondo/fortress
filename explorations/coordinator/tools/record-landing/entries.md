@@ -35,7 +35,7 @@ His words: "you don't need my approval to bring the record in line with reality"
 
 - An entry keeps the commit or the code state that bounds a one-time measurement, as in "measured once on `2bff2fe23`", and its sentence on what the fact blocks or means for the work. Only how the fact came about goes to the history: the date, the batch or the run that found it, a correction.
 - A change that extends a claim to the landing's batch, as in "from climb batch 22's gate to climb batch 24's", brings that batch's figures into the sentence that the claim rests on, and their source into the entry's Detail. A claim whose figures stop at an earlier batch says more than its evidence.
-- Ask questions 3 to 5 of "What an entry is" of every sentence of each FACTS entry that you write. They move a sentence; they do not lose it: to the history, to the report section that the entry names, or to the number of another entry that says it. Only questions 1 and 2 keep a sentence past 600 characters. Detail that belongs in the skill, and that the skill does not hold, goes to your report, for the skill writer.
+- Ask questions 3 to 5 of "What an entry is" of every sentence of each FACTS entry that you write. A sentence that they take out is cut, or replaced by the number of another entry that says it. A cut loses nothing: its home is the entry's history, where `record.py` keeps the whole earlier line when `checks.sh` applies your file. The report section that the entry names is the entry's source and holds the detail already, so it is no home for a cut. Only questions 1 and 2 keep a sentence past 600 characters. Detail that belongs in the skill, and that the skill does not hold, goes to your report, for the skill writer.
 
 ## Your files, in the run's folder
 

@@ -21,7 +21,7 @@ Which changes land? For each change: apply, or hold, once. Then make the branch'
 
 ## The verdicts
 
-Apply a change when its final text keeps the meaning of its ground, the checks that bear on it pass, and what the cold reader still raises changes no action. Hold it when it says more or less than its ground, drops a condition, or fails a check, and nothing in the folder settles it. A cut is not less than its ground when the home that its provenance line names holds the cut text. Where `check.md` named a failure and the fix round claims to settle it, read the sentence and its source yourself. You do not rewrite a text: you judge it as it stands.
+Apply a change when its final text keeps the meaning of its ground, the checks that bear on it pass, and what the cold reader still raises changes no action. Hold it when it says more or less than its ground, drops a condition, or fails a check, and nothing in the folder settles it. A cut that keeps every condition is not less than its ground: its home is the entry's history, where `record.py` keeps the whole earlier line. Where `check.md` named a failure and the fix round claims to settle it, read the sentence and its source yourself. You do not rewrite a text: you judge it as it stands.
 
 POSITIONS follows the curator's rule of 2026-10-31. His words: "you don't need my approval to bring the record in line with reality" (`explorations/coordinator/HELD.md`, "Held in chat (2026-10-31)", 08:1x UTC). A sentence that the tree made false changes by the fewest words and lands without his yes, and the landing report names it with its old and its new words. Any change of what he decided, where it applies or what it requires is held, with its question for him.
 
