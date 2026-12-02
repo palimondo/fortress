@@ -19,3 +19,7 @@ Your rows: for `first7`, R-30, R-343, R-675, R-854, R-1036, R-202 and R-529; for
 ## Your final message
 
 First line `APPLIED <n> REFUSED <n> CHECKS PASS|FAIL`, then the pushed head, then each refused row with its message, one line each, the rows refused because their citations moved first.
+
+## Added at G3 (S20's check, `84fd29ef5`)
+
+After `split-row.py run` for a row, take each `add NEW<k>: FILE:LINE` line of that row's repoint worker's final message (in its chunk output under `/home/user/fortress/tmp/overnight/splits/runs/`), add the new row's number beside `R-N` on that line, and commit those lines as one commit for the row, with only those paths.

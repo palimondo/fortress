@@ -27,3 +27,7 @@ Your output file: one line per row, `N: written into K rows`, or `N: rejected, <
 ## Your final message
 
 Its first line: `DONE <chunk> written=<n> rejected=<n> not-done=<n>`. Then each rejected or not-done row, one line.
+
+## Added at G3 (S20's check of the first seven, `84fd29ef5`), to step 2
+
+A reading, lead or question that the row's notes keep as no row of its own (as "a reading, not a row", or "by reading, not run" beside a measured defect) is not a second defect: it stays in the notes of the part that it serves. Before you make a part of a behaviour, search FACTS for it: a behaviour that FACTS states as built is no defect.
