@@ -19541,3 +19541,15 @@ split into R-262 and R-1235; this row keeps the part on its new line
 split off R-262; the line it was split from
 
 | 262 | `wrapped` and `at` are **keywords** and cannot name a declaration, and a **local whose spelling is an imported name** is "Variable rows is already declared" — the unusable spellings in a component are the host's keywords plus every name it imports | NEGATIVE-VERIFIED | design limit (parser) | `basic/lexical-structure.tex`, "Reserved Words"; `basic/declarations.tex`, "Reach and Scope of Declarations" (no shadowing) | none | apl microgpt rung | siblings: R-8. The keywords are deliberate, `wrapped` being listed in `ProjectFortress/src/com/sun/fortress/parser/Keyword.rats:48`; the bar on shadowing an import is a design limit (`rows`: `explorations/apl/microgpt/checks/model_run.out.0`). Workaround: rename; the component's locals are `nr nc`. Probe `explorations/apl/microgpt/probes/x02_host.out.0`, in the parent of `1ee3b0bc5`. |
+
+### Row 1020
+
+split into R-1020 and R-1236; this row keeps the part on its new line
+
+| 1020 | under walk, a function declared in a block with static parameters of its own stops where it is declared, 'Missing type T': `loc[\T\](x: T): T = x` in the body of `run`, whether it is then called or passed | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/functions.tex`, "Local Function Declarations" | `ProjectFortress/tests/XXXLocalGenericFunctionWalk.fss` | climb batch 32 rung F (skeptic) | siblings: R-156, R-304. The error names the position of the declared return type, before any call: 'XXXLocalGenericFunctionWalk.fss:8:21: Missing type T'. The same on the base `db352c1776`. R-304's note "Walk runs local functions" holds for a local function without static parameters only. Workaround: declare the function at the top level. With T only in the body, as kind[\T\](v: Any): String = typecase v of T => ... end, the declaration loads and the call stops: 'Unexpected _RewriteFnRef value' (climb batch 33 rung D's skeptic, on 1609258002's code and after). |
+
+### Row 1236
+
+split off R-1020; the line it was split from
+
+| 1020 | under walk, a function declared in a block with static parameters of its own stops where it is declared, 'Missing type T': `loc[\T\](x: T): T = x` in the body of `run`, whether it is then called or passed | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/functions.tex`, "Local Function Declarations" | `ProjectFortress/tests/XXXLocalGenericFunctionWalk.fss` | climb batch 32 rung F (skeptic) | siblings: R-156, R-304. The error names the position of the declared return type, before any call: 'XXXLocalGenericFunctionWalk.fss:8:21: Missing type T'. The same on the base `db352c1776`. R-304's note "Walk runs local functions" holds for a local function without static parameters only. Workaround: declare the function at the top level. With T only in the body, as kind[\T\](v: Any): String = typecase v of T => ... end, the declaration loads and the call stops: 'Unexpected _RewriteFnRef value' (climb batch 33 rung D's skeptic, on 1609258002's code and after). |
