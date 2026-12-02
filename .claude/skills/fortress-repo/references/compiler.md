@@ -52,7 +52,7 @@ Against the one library, a compiled program fails where walk runs these construc
 
 Write none of these in a one-library run test. A test of one is an `XXX` test that names its row (`tests-writing.md`).
 
-It compiles a local function as a closure, also one that calls itself or another local function of its block. It refuses these forms (ledger R-304):
+It compiles a local function as a closure, also one that calls itself or another local function of its block. It refuses these forms (ledger R-304, R-1203, R-1204):
 
 - a local function with static parameters of its own: 'Can't compile a local function with static parameters of its own yet';
 - two local functions of one name in a block: 'Can't compile overloaded local functions yet';
