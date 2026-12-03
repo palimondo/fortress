@@ -2,7 +2,7 @@
 
 # Boot note
 
-**State at 02:4x UTC on 2026-12-02** (03:4x his time). The night's work is done. Nothing runs: no worker, no workflow, no check-in (the remaining overnight check-ins were deleted). Everything is pushed. The VM restarted at 02:03 UTC; the commits and `tmp/overnight/` survived, and the transcript backup was run by hand (`push=ok` at 02:05). The platform's next stop comes at about 15:00 UTC. The session runs on Opus. Both skills changed tonight (`9b01c52ca` to `bfbc8cf6a`): reload `fortress-repo`, then `coordinator`, before the next work.
+**State at 23:3x UTC on 2026-12-03** (00:3x on 12-04 his time). The VM restarted at 23:14 UTC; the backup ran by hand, `push=ok` at 23:19. The next process stop comes at about 12:15 UTC on 12-04; his weekly reset at 10:00 UTC (46% of his budget left, his word at 23:1x). At 23:1x he asked whether the pilot taught how to make the consolidation good for the project, and whether it can run on the whole of FACTS. Running: one Opus worker (xhigh) that corrects the existing consolidation tool for the re-sort and prepares a pilot chunk with the test of decisions (report `process-engineering/resort-pilot-prep-2026-12-03.md`); estimate about 1M tokens written. Then: the pilot run and the test; the rest of FACTS only on his go. The coordinator reloaded `coordinator`; reload `fortress-repo` before briefing work on the tree.
 
 He went to sleep at 23:4x UTC on 2026-12-01 with "continue autonomously. See you in the morning." His points of that evening: HELD.md, the 23:4x item of 2026-12-01 (delegate planning, review and verification to workers; the rewrite and the splits need no review of his; the rewrite's diff reviewed by a worker, on Sonnet).
 
