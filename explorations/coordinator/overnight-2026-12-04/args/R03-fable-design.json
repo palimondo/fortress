@@ -1,0 +1,12 @@
+{
+ "name": "R03-fable",
+ "brief": "/home/user/fortress/explorations/coordinator/overnight-2026-12-04/briefs/R03-fable-design.md",
+ "out": "/home/user/fortress/explorations/coordinator/overnight-2026-12-04/judge/",
+ "model": "fable",
+ "effort": "high",
+ "ext": "md",
+ "chunks": [
+  {"name": "R03-reader", "items": ["reader"]},
+  {"name": "R03-upkeep", "items": ["upkeep"]}
+ ]
+}

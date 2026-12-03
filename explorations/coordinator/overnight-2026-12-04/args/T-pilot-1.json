@@ -1,0 +1,14 @@
+{
+ "name": "pilot-1",
+ "dir": "/home/user/fortress/explorations/coordinator/overnight-2026-12-04/tests/pilot-1/",
+ "p": "5efc43139",
+ "apply": "/home/user/fortress/explorations/coordinator/resort-pilot-2026-12-03/evidence/inference/",
+ "readers": 2,
+ "openings": true,
+ "questions": [
+  "/home/user/fortress/explorations/coordinator/process-engineering/record-test/2026-12-03/questions.md"
+ ],
+ "key": [
+  "/home/user/fortress/explorations/coordinator/process-engineering/record-test/2026-12-03/key.md"
+ ]
+}

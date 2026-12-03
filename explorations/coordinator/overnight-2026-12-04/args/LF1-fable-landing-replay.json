@@ -1,0 +1,16 @@
+{
+ "name": "LF1-fable-landing-replay",
+ "brief": "/home/user/fortress/explorations/coordinator/overnight-2026-12-04/briefs/LF1-fable-landing-replay.md",
+ "out": "/home/user/fortress/explorations/coordinator/overnight-2026-12-04/judge/",
+ "model": "fable",
+ "effort": "high",
+ "ext": "md",
+ "chunks": [
+  {
+   "name": "LF1-landing",
+   "items": [
+    "climb batch 37b replay"
+   ]
+  }
+ ]
+}
