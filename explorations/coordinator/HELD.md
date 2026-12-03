@@ -2,6 +2,10 @@
 
 # Held list
 
+## Held in chat (2026-12-03)
+
+- 23:2x **His go for the night of 2026-12-04: iterate on the record's consolidation autonomously, judge the pilot with Fable and let it design the best form going forward, and spend the quota left before the reset at 10:00 UTC on the record and the landing process; the coordinator chooses Fable or Opus per step.** His words: "Use Fable to judge the pilot results, and improve it by designing the best possible form for our project going forward. Do you have good enough goal definition to iterate on the record consolidation autonomously overnight? You should use up all of the token quota until the reset to improve the record and the landing process. Choose freely what needs fable and what opus. Can you do that?" (46% of the quota left at 23:1x). It answers the coordinator's ask of 23:2x, whether the rest of FACTS may run if the pilot's test holds: yes, autonomously. Fable on Fable 5.1, by his rule of 2026-11-30.
+
 ## Held in chat (2026-12-01)
 
 - 23:4x **His point on the overnight work: the coordinator delegates planning, plan reviews, implementation and verification to workers and keeps its context for high-level decisions; the row-citation rewrite and the row splits need no review of his; the rewrite's output is a git diff that a worker reviews; and that review is "a mechanical job that Sonnet can do".** The same frame as his point of 08:3x on a Sonnet stage of the landing. The coordinator's reading, not his words: a small judgement on a small context, such as whether one hunk's "row" names a ledger row, runs on Sonnet; the coordinator's tier rule ("Use Sonnet only for archaeology and to fetch exact words") yields to it. For the skill writer: `coordinator` `references/delegating.md`, "Which tier runs what", and `SKILL.md`, "The standing goal" (delegate planning and verification too).
