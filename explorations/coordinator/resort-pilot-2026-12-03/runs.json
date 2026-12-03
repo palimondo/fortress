@@ -1,0 +1,22 @@
+{
+ "what": "The re-sort pilot of FACTS: the clarity workflow in its re-sort mode (tools/record-clarity/README.md, \"The re-sort of FACTS\") on the sorting map's chunk inference, 30 entries; its plan in evidence/inference/plan.md. Nothing is applied to the record by the run. Prepared on 2026-12-03 (process-engineering/resort-pilot-prep-2026-12-03.md); add the run's ID below after the launch.",
+ "script": "/home/user/fortress/explorations/coordinator/tools/record-clarity/record-clarity.js",
+ "base": "the commit of main at the launch; the entries of the chunk changed since the map's base 274357bd3 only in their row citations",
+ "runs": [
+  {
+   "runId": null,
+   "args": {
+    "kind": "facts",
+    "out": "/home/user/fortress/explorations/coordinator/resort-pilot-2026-12-03/evidence/",
+    "stream": "resort-inference",
+    "chunks": [
+     {
+      "name": "inference",
+      "entries": ["F-28", "F-51", "F-55", "F-56", "F-59", "F-60", "F-73", "F-78", "F-85", "F-87", "F-220", "F-221", "F-242", "F-243", "F-285", "F-344", "F-364", "F-365", "F-114", "F-137", "F-141", "F-143", "F-144", "F-228", "F-248", "F-367", "F-173", "F-271", "F-273", "F-300"]
+     }
+    ]
+   }
+  }
+ ],
+ "test": "process-engineering/record-test/2026-12-03/README.md: the test of decisions on the old chunk and the new one, after the run"
+}
