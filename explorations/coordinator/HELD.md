@@ -4,6 +4,7 @@
 
 ## Held in chat (2026-12-03)
 
+- 23:2x **His rule for the consolidation: remove a claim or a whole entry that changes nothing for the coordinator or a worker.** His words: "Don't forget that you can also remove unnecessary claims/entries from the records if they change nothing for the coordinator and workers." For the skill writer: `coordinator` `references/record.md`, "What an entry is", its questions on each sentence.
 - 23:2x **His go for the night of 2026-12-04: iterate on the record's consolidation autonomously, judge the pilot with Fable and let it design the best form going forward, and spend the quota left before the reset at 10:00 UTC on the record and the landing process; the coordinator chooses Fable or Opus per step.** His words: "Use Fable to judge the pilot results, and improve it by designing the best possible form for our project going forward. Do you have good enough goal definition to iterate on the record consolidation autonomously overnight? You should use up all of the token quota until the reset to improve the record and the landing process. Choose freely what needs fable and what opus. Can you do that?" (46% of the quota left at 23:1x). The coordinator's reading, not his words: it answers the coordinator's ask of 23:2x, whether the rest of FACTS may run if the pilot's test holds, with yes, autonomously. Fable on Fable 5.1, by his rule of 2026-11-30.
 
 ## Held in chat (2026-12-01)
