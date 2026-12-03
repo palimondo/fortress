@@ -11,7 +11,8 @@ Fix them:
 2. **Wording.** Fix every point marked as wording, and every reading that the cold reader found ambiguous.
 3. **Concepts.** Define a concept in the entry only where `check.md` says it belongs to the entry; list the others in `concepts.md`.
 4. **Pointers,** as your first brief's step 6 says.
+5. **Re-sort.** If your folder holds `plan.md`, fix every point that `check.md` marks as coverage or rule, by `explorations/coordinator/tools/record-clarity/resort.md`.
 
-Update `proposals.md`, `clean.txt`, `proposals.apply` and `concepts.md` in place. Keep each entry's "Meaning" line true. Commit nothing.
+Update `proposals.md`, `clean.txt`, `proposals.apply` and `concepts.md` in place, and in a re-sort the other files that `resort.md` names. Keep each entry's "Meaning" line true. Commit nothing.
 
 Your final message: one line per entry on what you changed, and any question that remains for the curator.

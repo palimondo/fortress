@@ -16,3 +16,5 @@ Mark each criterion pass, fail or unresolved, with a short reason, and a quoted 
 Do not mark an entry for a rewrite to make its surface like the others. Age is not a criterion.
 
 Write `assessment.md` in your folder: one row per entry, its six marks with their reasons, its disposition, and for each fail the quoted passage. Your structured result: the entries to rewrite (those marked reword or reorganize), and a summary with the counts by disposition and the investigate questions.
+
+If your folder holds `plan.md`, the chunk is part of the re-sort of FACTS: read `explorations/coordinator/tools/record-clarity/resort.md` before your entries, and follow it. Its section "The assessor's part" says which entries go to rewrite in that case, and adds the entries outside the chunk that take a claim.

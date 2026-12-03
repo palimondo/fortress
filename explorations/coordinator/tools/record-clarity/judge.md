@@ -16,4 +16,6 @@ Write in your folder:
 - `final.apply`: the blocks of `proposals.apply` for the entries you apply, copied exactly, in the same order.
 - `queue.md`: one item per held entry, and one per question for the curator that `proposals.md` writes for an applied entry, in the form of `explorations/coordinator/review-queue.md` (read a few of its items): what is asked, the entry, the default that stands (the entry as the record holds it), the other way, and its sources. Plain short sentences; no handle of a past conversation.
 
+If your folder holds `plan.md`, the chunk is part of the re-sort of FACTS: read `explorations/coordinator/tools/record-clarity/resort.md`, its rules and "The judge's part", which rules a merge, a split, a removal or a move as one and names the files you write beside these. Check the length of each row line that you apply with `wc -c`.
+
 Your final message: the counts of apply and hold, and the held entries with one line each.

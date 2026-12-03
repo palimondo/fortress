@@ -35,3 +35,25 @@ The coordinator's part is mechanical:
 - merge `concepts.md` into the concepts list that the orientation workflow reads.
 
 POSITIONS entries need the provenance audit's evidence first: for entries it has not traced, run the mining workflow (`positions-audit/README.md`).
+
+## The re-sort of FACTS
+
+The re-sort of FACTS that the curator ordered on 2026-12-01 (`../../record-consolidation-plan.md`, "The order he set", step 3, with the openings of step 4 in the same pass) runs through this workflow, one chunk of the sorting map at a time, with `kind: 'facts'`. A chunk is in re-sort mode when its folder holds `plan.md`: then every role reads `resort.md`, the rules of the re-sort, and the writer writes the files that it names beside its own. The chunks are the twelve of the map's section 6 (`../../sorting-map-2026-12-02/MAP.md`), in its order of application.
+
+**Before the run**, for each chunk, write its `plan.md` in `out` + its name:
+
+1. A head, by hand: the chunk's name; its receivers, each entry outside the chunk that takes a claim from an entry of the chunk, with the claims (the map's section 6, "Order and the parts that cross chunks", and `map.json`'s `cross_chunk_parts`, the rows whose `from_chunk` is the chunk); its givers, each entry outside the chunk that sends one (the rows whose `to_chunk` is the chunk); and each part that an earlier chunk's run already wrote into a receiver of this chunk, so that it is not written twice.
+2. The map's lines for the chunk's entries, by the helper of the batch mode's draft, which keeps the head: `python3 -I ../../postmortem-2026-11-24-record-regrowth/adjustments/record-batch/map-lines.py ../../sorting-map-2026-12-02/ OUT/NAME/plan.md F-n ...` (paths from this folder), with the chunk's entries in the map's order.
+
+Then launch as above, `kind: 'facts'`, one run for each stream. In the run, the assessor adds the receivers to the entries to rewrite.
+
+**After a chunk of the re-sort**, besides "After a chunk" above, in this order, first in a copy of the tree (a detached worktree of `main`, with `--root` for `record.py` and `ledger.py`), then on `main`:
+
+1. `final.add`: for each row line, `ledger.py add ROWFILE --section TITLE`, its title from the `## ` line above it; then replace its label (`R-?1`, from the comment line above it) by the row's number in `final.apply`, `final.rewrite`, `final-splits/` and `final-repoint.md`.
+2. `final.rewrite`: `python3 ../ledger-clarity/apply.py CHUNK_FOLDER`.
+3. `final.apply`: `record.py apply` with `--by 'the re-sort, chunk NAME'`.
+4. Each folder of `final-splits/`: `record.py split F-N kept.md new-1.md ... [--section TITLE] --dry-run > repoint.txt`; every line of `repoint.txt` is `keep`; for each line of the folder's `repoint.md`, found in `repoint.txt` by its file and its words (its line number may have moved in step 3), write the number that the dry run gives to `new-1.md` for `NEW1`, and so on; then the same command with `--repoint repoint.txt` in place of `--dry-run`.
+5. `final-repoint.md`: change each line that it lists, in place.
+6. `record.py check --base`, `ledger.py check` and `ledger.py landing-check BASE`; and the chunk's openings, `facts-extract.sh 'titles:'`, measured against the base for its entries.
+
+Commit the record files, the ledger and their histories, the repointed files and the chunk's folder in one commit, and push. A chunk that takes a claim from a chunk applied later leaves the claim in both entries until that chunk runs; a chunk that gives one to a receiver has written the receiver, which the receiver's own chunk then finds done (step 1 of "Before the run").

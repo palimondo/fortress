@@ -3,12 +3,18 @@
 
 The batch workflow (record-batch.js) runs it after each chunk's scout, so that the clarity workflow's
 assessor and writer, which read scout.md, have the map's disposition of each entry beside the scout's
-evidence. MAPDIR holds map.json and the claims files that it names (the map stage's sorting/ folder). For
+evidence. The clarity workflow's re-sort takes the same lines as its chunk's plan.md (record-clarity's
+README.md): SCOUT is then that file. MAPDIR holds map.json and the claims files that it names (the map
+stage's sorting/ folder); a claims file that is not there is looked for in the folder of the map.json that
+the map's first source names, as the refreshed map of 2026-12-02 names the claims files of 2026-11-24. For
 each entry the script adds, as data: the map's line (its disposition), the subjects of its claims with
 their owners, the parts that go to other entries, the claims to move out, the defects and their rows,
-the checks, the groups of overlap that hold it, the parts that other entries send to it, and its block
-of the claims file, word for word. It marks each other entry as in this chunk or not. It writes nothing
-else; a second call replaces the section that the first added. With no map.json in MAPDIR it adds nothing and says so; exit 0 either way, 2 on a wrong call.
+the checks, the groups of overlap that hold it, the parts that other entries send to it, each claim as
+the map judges it (every field of the map's claim_fields beyond the number, the kind, the subject and the
+rows, such as the refreshed map's role and fate), and its block of the claims file, word for word. It
+marks each other entry as in this chunk or not. It writes nothing else; a second call replaces the
+section that the first added. With no map.json in MAPDIR it adds nothing and says so; exit 0 either way,
+2 on a wrong call.
 """
 import json, os, re, sys
 
@@ -24,9 +30,23 @@ chunk = set(entries)
 where = lambda e: e + (' (in this chunk)' if e in chunk else ' (not in this chunk' + (', chunk ' + E[e]['chunk'] if e in E else '') + ')')
 label = lambda k: '"' + S[k]['label'] + '"' + (', owner ' + S[k]['owner'] if S.get(k, {}).get('owner') else ', no owner: a new entry') if k in S else k
 
+src = next((s for s in m.get('sources', []) if s.endswith('map.json')), None)
+dirs = [mapdir] + ([os.path.normpath(os.path.join(mapdir, os.path.dirname(src)))] if src else [])
+FIELDS = m.get('claim_fields', [])
+extra = [i for i, k in enumerate(FIELDS) if k not in ('n', 'kind', 'subject', 'rows')]
+
+def judged(c):
+    """A claim's fields beyond its number, kind, subject and rows, as `role claim, fate move F-228`."""
+    def show(v):
+        if isinstance(v, list):
+            return ', '.join(map(str, v)) or None
+        return None if v is None else str(v)
+    parts = [FIELDS[i] + ' ' + show(c[i]) for i in extra if i < len(c) and show(c[i])]
+    return 'claim ' + str(c[0]) + ': ' + (', '.join(parts) if parts else 'no field beyond its kind and subject')
+
 def block(e):
-    f = os.path.join(mapdir, E[e]['claims_file'])
-    if not os.path.exists(f):
+    f = next((p for p in (os.path.join(d, E[e]['claims_file']) for d in dirs) if os.path.exists(p)), None)
+    if not f:
         return '(claims file ' + E[e]['claims_file'] + ' not found)'
     lines, out, level = open(f).read().split('\n'), [], None
     for l in lines:
@@ -77,6 +97,9 @@ for e in entries:
             out.append('- Group of overlap ' + g['id'] + ', "' + g['name'] + '": ' + g['shared'] + '; with ' + ', '.join(where(o) for o in g['entries'] if o != e) + '.')
     for i in incoming.get(e, []):
         out.append('- Sent here by the map: ' + i + '.')
+    if extra:
+        out.append('- Each claim as the map judges it (' + ', '.join(FIELDS[i] for i in extra) + '):')
+        out += ['  - ' + judged(c) for c in x['claims']]
     out += ['- Its claims, from ' + x['claims_file'] + ', word for word:', '', '~~~', block(e), '~~~', '']
 HEAD = '\n## The sorting map\'s lines for these entries\n'
 old = open(scout).read() if os.path.exists(scout) else ''

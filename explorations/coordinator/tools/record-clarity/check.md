@@ -7,6 +7,7 @@ A writer has rewritten record entries for clarity, keeping their meaning (`propo
 The sources:
 - positions: `python3 -I explorations/coordinator/tools/record-clarity/entries.py N...` prints each entry as the record holds it now and the provenance audit's evidence of what the curator said: the scout's report, with his exact quotes, and the audit's judgement and corrections. `explorations/coordinator/curator-profile/show.py TIME` prints any message of his. If your folder holds `findings.md`, each finding's ground is also a source: open it at its line, or with `git show -s` for a commit. A change that its finding's ground holds is no fidelity failure. A change that no finding names is one, and so is a changed decision, growth beyond what the corrections need, or a sentence that tells how the decision came about. So is a new sentence that carries a date, a count, a commit or a file path, unless it is a pointer to an entry or a report section.
 - facts: `explorations/coordinator/tools/facts-extract.sh 'F-N+'` and `'history:F-N'`, the report sections that each entry cites, and the code or test it names; `assessment.md` in your folder.
+- re-sort: if your folder holds `plan.md`, read `explorations/coordinator/tools/record-clarity/resort.md`, its rules and "The checker's part", and check the files that it names too. A claim that left an entry for the destination that `proposals.md` names, or that a rule there cuts, is no fidelity failure; check it at its destination. Its two classes, coverage and rule, join the three below.
 
 For each entry:
 
