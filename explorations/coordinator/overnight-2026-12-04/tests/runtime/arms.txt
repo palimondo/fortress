@@ -1,0 +1,5 @@
+# test runtime: answer letter -> reader
+A: copy p (old entries), reader 1, whole entries; worktree /home/user/rt-runtime-p
+B: copy q (new entries), reader 2, whole entries; worktree /home/user/rt-runtime-q
+C: copy q (new entries), reader 1, whole entries; worktree /home/user/rt-runtime-q
+D: copy p (old entries), reader 2, whole entries; worktree /home/user/rt-runtime-p
