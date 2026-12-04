@@ -1,0 +1,5 @@
+# test overloading: answer letter -> reader
+A: copy p (old entries), reader 2, whole entries; worktree /home/user/rt-overloading-p
+B: copy p (old entries), reader 1, whole entries; worktree /home/user/rt-overloading-p
+C: copy q (new entries), reader 1, whole entries; worktree /home/user/rt-overloading-q
+D: copy q (new entries), reader 2, whole entries; worktree /home/user/rt-overloading-q
