@@ -1,0 +1,6 @@
+# The test of decisions, chunk "export": which answer file is which reader. Not for the grader.
+# Copy p (old entries, 832988d7c): /home/user/rt-export-p; copy q (new entries, 832988d7c + chunk export applied): /home/user/rt-export-q
+B	copy p	whole entries	reader p1	questions /home/user/fortress/tmp/overnight-12-04/tests/export/questions-p.md
+D	copy p	whole entries	reader p2	questions /home/user/fortress/tmp/overnight-12-04/tests/export/questions-p.md
+A	copy q	whole entries	reader q1	questions /home/user/fortress/tmp/overnight-12-04/tests/export/questions-q.md
+C	copy q	whole entries	reader q2	questions /home/user/fortress/tmp/overnight-12-04/tests/export/questions-q.md
