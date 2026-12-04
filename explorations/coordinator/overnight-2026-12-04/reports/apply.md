@@ -178,3 +178,56 @@
   - after: `FACTS bytes=434351 chars=434204 entries=339 titles_bytes=59405 bold_chars=57097`
 - **Refusals.** None.
 - **Step 5.** `concepts.md` merged into `overnight-2026-12-04/CONCEPTS.md`, its section "For the skill writer", if any, to `tmp/overnight-12-04/for-skill-writer.md`; `queue.md` appended to `overnight-2026-12-04/QUEUE.md`; in the commit after this one.
+
+## numerals
+
+- **Verdict and ruling.** `tests/numerals/gate.md`: PASS WITH HOLDS F-345, R-327, FABLE yes. `judge/FJ-numerals.md`: LAND WITH HOLDS F-345, R-327; one ruling differs from the checker's, on two step-7 repoints of `sources.md`.
+- **Holds.** F-345 (gate 5), R-327 (gates 4 and 5; so the ledger and its history are not written), and the judge's G1, F-79 and F-342 (gate 5), left out of `final.apply`. F-120 and F-420 keep their lines. Their old lines stand.
+- **Adjusted.** `tests/numerals/apply.sh`'s step-7 repoints, to the Fable ruling (section 3): `sources.md:795` takes F-366 beside F-73 ("F-55, F-73, F-366, F-128, ..."), not in F-73's place; `:1190` ("folded in: F-57, F-73, F-74, ...", a provenance list) stays as written, its line cut from the script. Tried again on a scratch worktree of `main` at `1d80e0170` (removed after): guard passed, 4 step-7 repoints, `record.py check --base` 0 failures, `landing-check` no finding. Nothing else: K had tried the script after the pilot landed.
+- **Step 7**, in the script: F-366's claim 7 cut (F-280 states `Equality`'s own `=/=`, integers' line) and `compiler_tests/InferNumeralTie` added; F-73's claim 5 cut (F-366 states the tied numeral, the pilot's line, home F-366 by this chunk's judge since F-342 is held); review-queue items 470 and 209 and `sources.md:795` and `:810` repointed. Waiting: sizes (F-342's claim 6, held), arrays (F-259's two `||` sentences), natives (F-328's claims 3 and 4).
+- **The chain** (head before `1a9daf5c6`): `apply.sh`, `record.py check --base`, `ledger.py landing-check`, `check-index.sh` (no line gained by the apply). The output:
+
+    guard: held F-345 (and G1: F-79, F-342) and rows R-327; 22 entries and 0 rows as at 832988d7c; 8 repoint lines once; 14 pointers resolve; step 7: F-280 holds F-366's claim 7, F-73 holds its claim 5, 5 citing lines once
+    apply.py: 0 changes
+    F-348: rewritten
+    F-57: rewritten
+    F-74: merged into F-341
+    F-341: F-74 merged in, rewritten
+    F-118: rewritten
+    F-122: rewritten
+    F-123: rewritten
+    F-259: rewritten
+    F-262: rewritten
+    F-329: rewritten
+    F-339: rewritten
+    F-304: merged into F-340
+    F-340: F-304 merged in, rewritten
+    F-343: rewritten
+    F-347: rewritten
+    F-349: rewritten
+    F-366: rewritten
+    F-380: rewritten
+    F-397: rewritten
+    F-402: rewritten
+    F-407: rewritten
+    F-272: rewritten
+    F-74: pointers rewritten in F-263, P-76
+    written: 8 repoints in 2 files
+    F-366: rewritten
+    F-73: rewritten
+    written: 4 step-7 repoints (review-queue items 470 and 209, sources.md two lines)
+    ledger.py check: fortress-gap-ledger.md, 1240 rows, 0 fail the template
+    step 7, the rest: nothing owed yet
+    apply.sh: done. Paths to commit, with the chunk folder (no logs, no *.done) and tests/numerals/:
+      explorations/coordinator/FACTS.md explorations/coordinator/FACTS-history.md
+      explorations/coordinator/POSITIONS.md (P-76: the merge repoints it; POSITIONS-history.md is not written)
+      explorations/fortress-gap-ledger.md explorations/fortress-gap-ledger-history.md (only where HOLD_ROWS is lifted)
+      explorations/coordinator/review-queue.md explorations/coordinator/tools/orientation/regression/key.md
+      .claude/skills/fortress-repo/references/sources.md
+      explorations/coordinator/overnight-2026-12-04/runs/chunks/numerals/ explorations/coordinator/overnight-2026-12-04/tests/numerals/
+
+- **Measures**, before and after (FACTS bytes, characters and entries; the openings' bytes by `facts-extract.sh 'titles:'`, and the bold openings' characters):
+  - before: `FACTS bytes=434351 chars=434204 entries=339 titles_bytes=59405 bold_chars=57097`
+  - after: `FACTS bytes=432963 chars=432816 entries=337 titles_bytes=58276 bold_chars=55981`
+- **Refusals.** The first run of the chain, from `1d80e0170`, stopped at `check-index.sh` and restored every file: its lists gained only their first line, "INDEX.md check — <head>", whose commit had moved while the chain ran (another worker's commit). The chain now ignores that line; the second run is the one above.
+- **Step 5.** `concepts.md` merged into `overnight-2026-12-04/CONCEPTS.md`, its section "For the skill writer", if any, to `tmp/overnight-12-04/for-skill-writer.md`; `queue.md` appended to `overnight-2026-12-04/QUEUE.md`; in the commit after this one.

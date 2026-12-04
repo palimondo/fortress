@@ -49,12 +49,13 @@ explorations/coordinator/tools/orientation/regression/key.md	**Evidence.** P-173
 TSV
 # Step 7's repoints, by their words in ROOT: item 470 (integers' line), then item 209 and the three lines of
 # sources.md that cite F-73 for the tied numeral (the pilot's line and this chunk's judge's, home F-366).
+# Adjusted by the applier to the Fable ruling (judge/FJ-numerals.md, section 3): sources.md:795 takes F-366
+# beside F-73, not in its place, and :1190 ("folded in: F-57, F-73, ...", a provenance list) stays as written.
 cat > "$WORK/step7.tsv" <<'TSV'
 explorations/coordinator/review-queue.md	T.worker.1; R-966 and R-973; F-366.	T.worker.1; R-966 and R-973; F-366; F-280 for `Equality`'s own `=/=`.
 explorations/coordinator/review-queue.md	the line on rung I's reading of the default; F-73.	the line on rung I's reading of the default; F-366.
-.claude/skills/fortress-repo/references/sources.md	P-153; F-55, F-73, F-128, F-131, F-229, F-262, F-263;	P-153; F-55, F-366, F-128, F-131, F-229, F-262, F-263;
+.claude/skills/fortress-repo/references/sources.md	P-153; F-55, F-73, F-128, F-131, F-229, F-262, F-263;	P-153; F-55, F-73, F-366, F-128, F-131, F-229, F-262, F-263;
 .claude/skills/fortress-repo/references/sources.md	the numeral tie, F-73 (R14)	the numeral tie, F-366 (R14)
-.claude/skills/fortress-repo/references/sources.md	folded in: F-57, F-73, F-74, F-128, F-131, F-140, F-229;	folded in: F-57, F-366, F-74, F-128, F-131, F-140, F-229;
 TSV
 
 # 0. The apply file without the held entries, F-366's and F-73's step-7 lines; then the guard, before
@@ -175,7 +176,7 @@ for line in open(rp):
     t = open(f'{root}/{f}').read()
     assert t.count(old) == 1, (f, old)
     open(f'{root}/{f}', 'w').write(t.replace(old, new)); n += 1
-print(f'written: {n} step-7 repoints (review-queue items 470 and 209, sources.md three lines)')
+print(f'written: {n} step-7 repoints (review-queue items 470 and 209, sources.md two lines)')
 PY
 python3 $T/ledger.py check --root "$ROOT"
 # The other lines of judgement.md's "For the chunks that follow" wait for chunks not landed: sizes (F-342's
