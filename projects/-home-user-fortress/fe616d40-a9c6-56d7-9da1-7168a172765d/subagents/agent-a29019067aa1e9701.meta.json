@@ -1,0 +1,1 @@
+{"agentType":"general-purpose","isBuiltIn":true,"description":"X01: close the night and write REPORT.md","toolUseId":"toolu_01MX7HQsmd3Fw9sPdunwq3b1","spawnDepth":1,"requestShape":"background","requestNonInteractive":true,"model":"opus","effort":"high","pickedEffortModel":"claude-opus-5-5"}
