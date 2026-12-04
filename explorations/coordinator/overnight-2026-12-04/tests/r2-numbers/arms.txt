@@ -1,0 +1,4 @@
+A	reader p1	copy p (/home/user/rt-r2-numbers-p), the old entries	whole entries	answers-A.md
+B	reader p2	copy p (/home/user/rt-r2-numbers-p), the old entries	whole entries	answers-B.md
+D	reader q1	copy q (/home/user/rt-r2-numbers-q), the new entries	whole entries	answers-D.md
+C	reader q2	copy q (/home/user/rt-r2-numbers-q), the new entries	whole entries	answers-C.md
