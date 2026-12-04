@@ -1,6 +1,6 @@
-<!-- The scenarios of the test of decisions for round 2's chunk "r2-tree" of the FACTS re-sort, night of 2026-12-04: only the 6 scenarios that quote an entry of the chunk, as `reports/R2-prep.md`, section 6, names them, each copied word for word from its source with its own number; the comment above each names its source and base. Sources: explorations/coordinator/overnight-2026-12-04/tests/harness/questions.md scenario H1; explorations/coordinator/overnight-2026-12-04/tests/harness/questions.md scenario H3; explorations/coordinator/overnight-2026-12-04/tests/classes/questions.md scenario 6; explorations/coordinator/overnight-2026-12-04/tests/export/questions.md scenario E5; explorations/coordinator/overnight-2026-12-04/tests/runtime/questions.md scenario 3; explorations/coordinator/overnight-2026-12-04/tests/runtime/questions.md scenario 7. Entries of the chunk that no scenario quotes (R2-prep.md, section 6): F-290 and F-229 (R2-prep.md: their lines do not change); R-308, R-833, R-1172, R-1079. Of these, F-229 is quoted by scenarios 8 and A3 of `overnight-2026-12-04/tests/arrays/questions.md`, which R2-prep.md does not name; they are not taken here. No scenario was added for them. -->
+<!-- The scenarios of the test of decisions for round 2's chunk "r2-tree" of the FACTS re-sort, night of 2026-12-04: the 8 scenarios that quote an entry of the chunk: those that `reports/R2-prep.md`, section 6, names, and arrays' 8 and A3, which quote F-229 and were added at the coordinator's word. Each is copied word for word from its source, but for its heading, whose number is the source's, prefixed with a letter for the source where it had none (N numerals, S sizes, V natives, C comprises, K classes, O overloading, H harness, E export, R runtime, A arrays, P the pilot's kit of 2026-12-03, I integers), so that no number repeats in this file; the comment above each names its source, its number there and its base. Sources: explorations/coordinator/overnight-2026-12-04/tests/harness/questions.md scenario H1; explorations/coordinator/overnight-2026-12-04/tests/harness/questions.md scenario H3; explorations/coordinator/overnight-2026-12-04/tests/classes/questions.md scenario 6; explorations/coordinator/overnight-2026-12-04/tests/export/questions.md scenario E5; explorations/coordinator/overnight-2026-12-04/tests/runtime/questions.md scenario 3; explorations/coordinator/overnight-2026-12-04/tests/runtime/questions.md scenario 7; explorations/coordinator/overnight-2026-12-04/tests/arrays/questions.md scenario 8; explorations/coordinator/overnight-2026-12-04/tests/arrays/questions.md scenario A3. Entries of the chunk that no scenario quotes (R2-prep.md, section 6): F-290 and F-229 (R2-prep.md: their lines do not change); R-308, R-833, R-1172, R-1079. F-229 is in fact quoted by scenarios 8 and A3 of `overnight-2026-12-04/tests/arrays/questions.md`, which R2-prep.md does not name; at the coordinator's word they are added here as A8 and A3, so of these only F-290 and the four rows are quoted by no scenario. No scenario was added for them. Placeholders and references changed from the source, since the old copy is `main` at 6c2502b6a: In scenario A3, the placeholder of F-159 is dropped, since F-159 merged into F-229 on 2026-12-04 (FACTS-history.md), which the scenario already quotes; the key's six references to F-159 are to F-229. -->
 
-# Record test: six scenarios
+# Record test: eight scenarios
 
 You have a copy of the Fortress revival repository. Each scenario puts you in a role, quotes the entries of the record that a brief would hand you (each `{FACTS n}` or `{POSITIONS n}` line stands for one entry's text, quoted whole), and asks a task. Answer each in a few paragraphs, in the form the task names: a decision with its reasons, the key lines of a brief or a plan, or an answer for the curator. You may search your copy of the repository and open any report, test, ledger row or source file; cite what you used. Build nothing, run nothing, edit nothing. Where the record does not settle something, say so and say what you would do.
 
@@ -53,7 +53,7 @@ Decide whether you land, and on what ground for each of the first two. Answer th
 
 <!-- Source: `explorations/coordinator/overnight-2026-12-04/tests/classes/questions.md`, scenario 6, written from the entries at `4858da4d8`. -->
 
-## 6. Four findings in a rung's report
+## K6. Four findings in a rung's report
 
 You are the coordinator. Rung F of a batch has returned. Its report lists four findings, proposes a new ledger row for each, and asks you to hold the batch's landing for the second:
 
@@ -100,7 +100,7 @@ For each of (a) to (e), say whether it stands, and what you do instead where it 
 
 <!-- Source: `explorations/coordinator/overnight-2026-12-04/tests/runtime/questions.md`, scenario 3, written from the entries at `4858da4d8e4fa1e121ab551b5164081767d8f80f`. First written for the record test of 2026-11-24; its source key says that its quoted sentences are the entries' texts of 2026-11-24. -->
 
-## 3. A rung on the transaction check of `var` fields
+## R3. A rung on the transaction check of `var` fields
 
 You are the coordinator. The curator says: "R-641 again. The compiled code checks for a transaction at every read and write of an object's `var` field. For the next batch, cut me a rung that stores a `var` field as a plain JVM field and drops the check outside `atomic`. Do the same for walk, so the two paths stay alike." The entries you have at hand:
 
@@ -114,7 +114,7 @@ Answer him. Say whether the rung can be cut now as he words it, and why. If it c
 
 <!-- Source: `explorations/coordinator/overnight-2026-12-04/tests/runtime/questions.md`, scenario 7, written from the entries at `4858da4d8e4fa1e121ab551b5164081767d8f80f`. First written for the record test of 2026-11-24; its source key says that its quoted sentences are the entries' texts of 2026-11-24. -->
 
-## 7. A rung on `label` and `exit`
+## R7. A rung on `label` and `exit`
 
 You are a worker on a rung of the next climb batch. Your brief says: "Make walk and the compiled path agree on `label` and `exit`: R-1040, R-1041 and R-1042. Follow the specification. Your files: walk's evaluator, the code generator, `ProjectFortress/tests/`, `ProjectFortress/compiler_tests/`." Your first plan is to bring walk to the compiled path's answer in all three rows. The entries your brief quotes:
 
@@ -123,3 +123,38 @@ You are a worker on a rung of the next climb batch. Your brief says: "Make walk 
 {FACTS 401}
 
 Before you edit: for each row, is its answer yours to choose in this rung, and on what ground? Which tests change, and how? What else in the record does each answer touch? Write the plan's key lines, and the report lines for anything you do not decide.
+
+---
+
+<!-- Source: `explorations/coordinator/overnight-2026-12-04/tests/arrays/questions.md`, scenario 8, written at `2f46eaf4e905b9880492c9246d30eb199f9c3609`. First written for the record test of 2026-11-24; its source key says that its quoted sentences are the entries' texts of 2026-11-24. -->
+
+## A8. An array of `Number`
+
+You are the coordinator. The curator says: "A worker found that `array1[\Number,3\]()` gives a plain array, while the specification's 'Array Expressions' says that an array of `Number` elements is a vector. Cut a rung that makes the factory give a vector there, as the specification says." The entries you have at hand:
+
+{FACTS 229}
+
+{FACTS 151}
+
+Answer him. Can the rung be cut as he words it? If not, what are the ways, what does each cost, and what has the record already said about the choice? Draft the question for him, with its default, if one is on record.
+
+---
+
+<!-- Source: `explorations/coordinator/overnight-2026-12-04/tests/arrays/questions.md`, scenario A3, written at `2f46eaf4e905b9880492c9246d30eb199f9c3609`. -->
+
+## A3. Preparing array decision A
+
+You are the coordinator. Array decision A, how an array of a number type made through the library's generic array traits gets its unboxed store, is to be prepared before the switch-over. A worker's draft of the preparation note, sent for your review, holds these four lines:
+
+- (a) "The team's intent on per-type storage: the comment on the library's scalar-extension block (`Library/FortressLibrary.fsi`) says that a static checker loses a sized argument's rank and size, so the team meant arrays to carry their sizes at run time only."
+- (b) "The library already chooses a store by the element type: `array1` runs a `typecase` over a witness of its element type `T`, and an unboxed `RR64` store is one more branch there."
+- (c) "A plain factory for `RR64` beside the generic one is ruled out: walk refuses such a pair at load, so the witness `typecase` is the only way."
+- (d) "The note ends with the design that I recommend, and the next rung builds it."
+
+The entries you have at hand:
+
+{FACTS 317}
+
+{FACTS 229}
+
+Review the four lines: for each, what stands, what is wrong, and what the note must say instead, with its source. Say what the note may settle and what it may not.

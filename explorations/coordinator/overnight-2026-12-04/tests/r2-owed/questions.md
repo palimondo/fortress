@@ -1,4 +1,4 @@
-<!-- The scenarios of the test of decisions for round 2's chunk "r2-owed" of the FACTS re-sort, night of 2026-12-04: only the 3 scenarios that quote an entry of the chunk, as `reports/R2-prep.md`, section 6, names them, each copied word for word from its source with its own number; the comment above each names its source and base. Sources: explorations/coordinator/overnight-2026-12-04/tests/natives/questions.md scenario 3; explorations/coordinator/overnight-2026-12-04/tests/natives/questions.md scenario 5; explorations/coordinator/overnight-2026-12-04/tests/sizes/questions.md scenario 5. Entries of the chunk that no scenario quotes (R2-prep.md, section 6): F-92, F-93, F-237, F-417. No scenario was added for them. -->
+<!-- The scenarios of the test of decisions for round 2's chunk "r2-owed" of the FACTS re-sort, night of 2026-12-04: the 3 scenarios that quote an entry of the chunk: those that `reports/R2-prep.md`, section 6, names. Each is copied word for word from its source, but for its heading, whose number is the source's, prefixed with a letter for the source where it had none (N numerals, S sizes, V natives, C comprises, K classes, O overloading, H harness, E export, R runtime, A arrays, P the pilot's kit of 2026-12-03, I integers), so that no number repeats in this file; the comment above each names its source, its number there and its base. Sources: explorations/coordinator/overnight-2026-12-04/tests/natives/questions.md scenario 3; explorations/coordinator/overnight-2026-12-04/tests/natives/questions.md scenario 5; explorations/coordinator/overnight-2026-12-04/tests/sizes/questions.md scenario 5. Entries of the chunk that no scenario quotes (R2-prep.md, section 6): F-92, F-93, F-237, F-417. No scenario was added for them. -->
 
 # Record test: three scenarios
 
@@ -8,7 +8,7 @@ You have a copy of the Fortress revival repository. Each scenario puts you in a 
 
 <!-- Source: `explorations/coordinator/overnight-2026-12-04/tests/natives/questions.md`, scenario 3, written from the entries at `4858da4d8e4fa1e121ab551b5164081767d8f80f`. -->
 
-## 3. A new binding over `NN32`
+## V3. A new binding over `NN32`
 
 You are a worker on a library rung. You add to the object `NN32` in `ProjectFortress/LibraryBuiltin/FortressBuiltin.fss` the functional method
 
@@ -28,7 +28,7 @@ Decide: what was the refusal, and is renaming the right repair? Does the binding
 
 <!-- Source: `explorations/coordinator/overnight-2026-12-04/tests/natives/questions.md`, scenario 5, written from the entries at `4858da4d8e4fa1e121ab551b5164081767d8f80f`. -->
 
-## 5. The natives as written `import java`, for speed
+## V5. The natives as written `import java`, for speed
 
 You are the coordinator. The curator says: "microGPT's inner loops are `RR64` arithmetic, and on the compiled path every `+` goes through a generated wrapper that unboxes and boxes. The compiler's prelude binds its arithmetic with `import java` aliases. Cut me a rung now that rewrites `RR64`'s natives in `FortressLibrary` as `import java` aliases of `simpleDoubleArith`, so that compiled code calls the helpers directly. Tell me what it will save." The entries you have at hand:
 
@@ -44,7 +44,7 @@ Answer him. Say whether the rung can be cut as he words it, what it would save a
 
 <!-- Source: `explorations/coordinator/overnight-2026-12-04/tests/sizes/questions.md`, scenario 5, written from the entries at `2f46eaf4e905b9880492c9246d30eb199f9c3609`, whose FACTS, POSITIONS and gap ledger are those of `4858da4d8`. -->
 
-## 5. Three changes to how sizes compare
+## S5. Three changes to how sizes compare
 
 You are the coordinator. A worker on a checker rung of the batch after writes mid-rung: "Three changes, all small, all in `Formula.scala` and walk's `IntNat`: (1) I make both paths solve a size written as an operation when they infer, so that `getp[\int i\](b: IBox[\i + 1\])` takes an `IBox[\3\]` at `i = 2` (R-767). (2) I make the checker count two different size parameters as possibly equal, as walk does, so that `typecase Nt[\a\] of Nt[\b\]` is reachable (R-683). (3) While I am there, I make the checker know that `m n` and `n m` are the same size, since their values are equal; microGPT's matrix shapes will need it. Shall I go ahead with all three?" The entries you have at hand:
 
