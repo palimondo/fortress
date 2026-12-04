@@ -19811,3 +19811,21 @@ rewritten
 rewritten
 
 | 572 | the compiled checkers accept an object that inherits an abstract functional method from one trait and a concrete one of the same name and parameter … | FIXED | implementation gap (checker) | `Specification-1.0-frozen/basic/traits.tex:511`, "Method Declarations"; `Specification/advanced/overloading.tex`, "Meet Rule" | `ProjectFortress/compiler_tests/XXXFunctionalMethodMeetAbstractSibling.test` | climb batch 8 rung O's second skeptic | fixed `c23b85fdc`; climb batch 16 rung K (branch `96c441771`): refused by the Meet Rule, 'Invalid overloading of pick in trait O'; walk refuses the shape at load (F-142), not by R-100's mechanism; full text: history, R-572 |
+
+### Row 1211
+
+split into R-1211 and R-1249; this row keeps the part on its new line
+
+| 1211 | under `walk`, a generic call over mixed widths through a tuple parameter `(T, T)` is not promoted: `tupS[\T\](p: (T, T))` with `(z, w)` runs at the join, unconverted, as does a lone `T` over tuples of mixed widths | NEGATIVE-VERIFIED | implementation gap (walk) | silent | `ProjectFortress/tests/TupleOrderMixedRefused.test` | climb batch N rung K's skeptic | siblings: R-511, R-395. The first pass unifies a tuple type holding `T` unpromoted (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/EvaluatorBase.java:634-637`, at d4d454f9d). A lone `T` over tuples of mixed widths stays at the join (`firstR(a: T, b: T)` with `((z, z), (w, w))`): `Coercions.coercionTargets` finds no coercion of a tuple (`values/Coercions.java:199-219`). So the pair order refuses mixed numbers at a position, `(1,2) < (1,2.5)`, which `TupleOrderMixedRefused` asserts; R-511's test covers only the varargs shape. Compiled, the tuple runs at the join. |
+
+### Row 1249
+
+split off R-1211; the line it was split from
+
+| 1211 | under `walk`, a generic call over mixed widths through a tuple parameter `(T, T)` is not promoted: `tupS[\T\](p: (T, T))` with `(z, w)` runs at the join, unconverted, as does a lone `T` over tuples of mixed widths | NEGATIVE-VERIFIED | implementation gap (walk) | silent | `ProjectFortress/tests/TupleOrderMixedRefused.test` | climb batch N rung K's skeptic | siblings: R-511, R-395. The first pass unifies a tuple type holding `T` unpromoted (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/EvaluatorBase.java:634-637`, at d4d454f9d). A lone `T` over tuples of mixed widths stays at the join (`firstR(a: T, b: T)` with `((z, z), (w, w))`): `Coercions.coercionTargets` finds no coercion of a tuple (`values/Coercions.java:199-219`). So the pair order refuses mixed numbers at a position, `(1,2) < (1,2.5)`, which `TupleOrderMixedRefused` asserts; R-511's test covers only the varargs shape. Compiled, the tuple runs at the join. |
+
+### Row 395
+
+rewritten
+
+| 395 | under `walk`, an overloaded function's tuple-typed parameter, and an assignment to a tuple-typed field, are not converted by coercion: `over((NarrowOf(3), 4))` for `over(p: (Wide, ZZ32))` beside `over(s: String)` is "Failed to find any matching overload", where the compiled run converts | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/conversions-coercions.tex`, "Principles of Coercion"; "Coercions for Tuple and Arrow Types" | `ProjectFortress/tests/XXXCoercionTupleOverloadRungC.fss` | climb batch 4 rung C | siblings: R-397, R-1211. `OverloadedFunction.bestMatchWithCoercion` (`interpreter/evaluator/values/OverloadedFunction.java:2311` at c124c6b65) asks `Coercions.coercionFor` (`values/Coercions.java:58`) for each position, and it finds only a trait's or object's lifted `coerce_` functions, so a tuple-typed position is never applicable with coercion; `Coercions.moreSpecific` (`:329`) has no tuple rule. A field's setter is an overloaded method, so `h.pair := (NarrowOf(10), 11)` for `var pair: (Wide, ZZ32)` fails the same way. A single function's, a local's, a top-level's and a field initialiser's tuple sites convert. full text: history, R-395 |
