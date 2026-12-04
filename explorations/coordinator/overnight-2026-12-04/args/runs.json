@@ -1,0 +1,56 @@
+{
+ "base": "b12d2112b",
+ "note": "The night of 2026-12-04's Workflow runs: name, ID, arguments file, launch time (UTC) and main's head at launch (PLAN.md, 'How to read this plan').",
+ "runs": [
+  {
+   "name": "R01 pilot-1",
+   "runId": "wf_d0496fe7-a2a",
+   "args": "../resort-pilot-2026-12-03/runs.json",
+   "launched": "2026-12-03 23:49",
+   "main": "5efc43139"
+  },
+  {
+   "name": "S01 scen-a",
+   "runId": "wf_1a5711d4-e01",
+   "args": "args/S01-a.json",
+   "launched": "2026-12-03 23:59",
+   "main": "4858da4d8"
+  },
+  {
+   "name": "S01 scen-b",
+   "runId": "wf_082cf3db-295",
+   "args": "args/S01-b.json",
+   "launched": "2026-12-03 23:59",
+   "main": "4858da4d8"
+  },
+  {
+   "name": "S01 scen-c",
+   "runId": "wf_f20f8576-9ee",
+   "args": "args/S01-c.json",
+   "launched": "2026-12-03 23:59",
+   "main": "4858da4d8"
+  },
+  {
+   "name": "P01 plans-a",
+   "runId": "wf_f5ab16a8-ed5",
+   "args": "args/P01-a.json",
+   "launched": "2026-12-03 23:59",
+   "main": "4858da4d8"
+  },
+  {
+   "name": "P01 plans-b",
+   "runId": "wf_7c72ad05-789",
+   "args": "args/P01-b.json",
+   "launched": "2026-12-03 23:59",
+   "main": "4858da4d8"
+  }
+ ],
+ "agents": [
+  {
+   "name": "L01",
+   "brief": "briefs/L01-landing-one-run.md",
+   "launched": "2026-12-03 23:59",
+   "tier": "opus xhigh"
+  }
+ ]
+}

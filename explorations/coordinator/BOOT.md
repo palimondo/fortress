@@ -2,7 +2,7 @@
 
 # Boot note
 
-**State at 23:3x UTC on 2026-12-03** (00:3x on 2026-12-04 his time). Rewritten whole before a compaction that he offered at 23:3x. He is asleep until about 10:00 UTC (11:00 his time), the weekly reset. The session runs on Opus. The VM restarted at 23:14 UTC; the backup ran by hand, `push=ok` at 23:19. The next process stop comes at about 12:15 UTC on 2026-12-04.
+**State at 00:00 UTC on 2026-12-04** (01:00 his time). Rewritten whole before the compaction of 23:3x; the running section rewritten at 00:00. He is asleep until about 10:00 UTC (11:00 his time), the weekly reset. The session runs on Opus. The VM restarted at 23:14 UTC; the backup ran by hand, `push=ok` at 23:19. The next process stop comes at about 12:15 UTC on 2026-12-04.
 
 **Boot after the compaction:** load `fortress-repo`, then `coordinator` (both changed on 2026-12-02, `9b01c52ca` to `bfbc8cf6a`); take the boot's steps light: model, backup, this note, the held list's section "Held in chat (2026-12-03)", `git log --oneline -15`, and `coordinator` `references/delegating.md` and `references/record.md`. No calibration message: he is asleep (Quiet times). Reply "." at check-ins.
 
@@ -13,12 +13,11 @@
 - 23:2x: "After pilot, improve the whole facts record. Right?" The coordinator answered yes: every chunk of FACTS, each landing only if it passes the gates.
 - Fable runs as Fable 5.1, `claude-fable-5-1`, as a Workflow agent or a headless session (the Agent tool cannot select it). Fable writes no record text: it judges and designs; Opus words its design into briefs and entries.
 
-## Running (Agent-tool workers, background)
+## Running (the night's plan: `overnight-2026-12-04/PLAN.md`, goal `GOAL.md`, every run's ID in `args/runs.json`)
 
-1. **The pilot's preparation** (Opus, xhigh, from 23:2x): corrects the existing consolidation tool (most likely `tools/record-clarity/`) for the re-sort by his rules of 2026-12-01, with the refreshed sorting map (`sorting-map-2026-12-02/`) and the fixes from the rules test (`resort-rule-test-2026-12-02/REPORT.md`); picks a pilot chunk of 25 to 32 entries; sets up the test of decisions on the old and the new chunk. Report: `process-engineering/resort-pilot-prep-2026-12-03.md` (or its final message, if the harness refuses the file). It runs no pilot and edits no record file.
-2. **The night's planner** (Opus, xhigh, from 23:2x): writes `overnight-2026-12-04/GOAL.md` (the goal as gates: the test of decisions at least the old score; no claim lost except a removal that changes no decision; one subject per entry; no restated ledger row; no false claim; `record.py check` passes), `PLAN.md` (the loop: pilot, test, Fable 5.1 judge and form design, Opus rewording, pilot again, then every chunk in parallel runs, applied one at a time and gated; and the landing track: the five drafts trialled on the three replays, the landing one run again, the form folded into it) and `briefs/`. It was sent his removal rule at 23:2x.
+At 00:00 UTC on 2026-12-04: R01, the pilot's first run (`wf_d0496fe7-a2a`, out `resort-pilot-2026-12-03/evidence/`); S01, the chunks' tests written (three fan-out runs); P01, the chunks' plans (two fan-out runs); L01, the landing as one run and its trial (Agent, Opus xhigh). Next, by PLAN: at R01's end, R02 (test `args/T-pilot-1.json`) and K for pilot-1; at L01's end, L02 from its final message. Follow PLAN step by step, its gates and its stop (no launch after 08:30, FINISH at 09:30).
 
-When both end: launch the plan's first steps from its briefs as written, gate by gate. Stop new launches in time that nothing is half-applied at 10:00 UTC. At the end: rewrite this note for his morning, push, and send one push notification.
+The coordinator's rulings on the planner's ten decisions (PLAN, "The planner's decisions"): all taken but 7. On 7, the landing's branch does not land tonight: L09's launch lines say "Land the skills' branch on L08's ruling; leave the landing's branch ready for the curator's yes." The applier worker (6) stands for "the coordinator applies": one applier at a time keeps that rule's reason. Tell him both in the morning, one line each.
 
 ## Check-ins
 
