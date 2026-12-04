@@ -15,32 +15,38 @@ How workers read the record, and edit it when a brief asks, is `fortress-repo`'s
 
 An entry reads on its own. A reader who knows the language, or can look it up in the `fortress-repo` skill, can tell what it says without the conversation or the batch behind it. The entry lets a worker or you act right without opening the report, and says when the report is needed. Its number is permanent and never reused. Its title and text are rewritten freely, since the number is the key.
 
-- A FACTS entry holds, after its number and a bold title that states the fact: what is established now, and under which conditions; what it means for the work, such as what it blocks or which row or decision it bears on; its evidence: the test that gates it, or its source, and whether it was observed, read in the code or inferred; the decision it builds, by number and subject; and the report section that holds the detail.
+- The opening, an entry's bold title, is one sentence: its main claim, or what all its claims share. It names the thing by the words that a search for it uses: the construct, the operator, the class, the test, the path. It holds no example, limit, defect, second claim or number. Readers find an entry by its opening and read it whole before they act.
+- A FACTS entry's body never restates the opening. It holds, in this order, only the parts that the entry has: further claims on the subject; limits, such as conditions, exceptions and what no run or test covers; how it works; what it means for the work, only where a reader would act otherwise without it, and only from a source; open defects; a worker's choice, or the decision that it builds, as "It builds P-48", with its subject; its evidence; the report section that holds the detail.
+- Every FACTS entry states its evidence and, in words, its kind: observed in a run or a test, read in the code, read in the history, or inferred. A claim says no more than that kind shows. That a form runs, or that a program gives a value, needs a run or a test.
 - A POSITIONS entry holds, after its number and a bold title: what the curator decided about the project, and why, in one or two sentences; where it applies; and what it requires of the work. It may point to a fact that it rests on, in the sentence that needs it. `P-48+` finds every fact that points to it.
 - A POSITIONS entry states the curator's meaning in the record's register, and every fact in it is correct. It is the smallest text from which a fresh worker or coordinator, with the skills loaded, decides right. Workers and you decide by it where the curator is not asked, so a wrong premise in it spreads to each of those decisions.
 - Give as an entry's reason the ground of its own case, such as the specification's text, the library's code or a measurement. Never give a rule that holds for every decision, such as the team's later word (P-26).
-- POSITIONS holds only the curator's decisions. A choice that a worker made and landed without the curator's word is a fact about the tree. Its FACTS entry says that a worker chose it. If the choice is consequential, its review-queue item names that entry.
+- POSITIONS holds only the curator's decisions. A choice that a worker made and landed without the curator's word is a fact about the tree. Its FACTS entry marks it with a few words and a pointer, not with the reasoning: "the coordinator's choice (`rung-walk-elements/REPORT.md` section 1)", or its row of class `deliberate`. If the choice is consequential, its review-queue item names that entry.
 - An entry states the present, or what holds for all time. It holds no plan and no status: no state words such as "Built." or "Still to build:", no PLAN phase or item, no review-queue item, and no words that it waits for the curator's review. PLAN and the review queue name the entries that their items concern.
-- If the tree does not yet do what a decision or the team's design asks, the missing part is a row of the gap ledger. The entry may cite the row as `R-307`, with a few words on what the row holds.
-- A pointer that stays in an entry carries a few words on what it holds, such as a ledger row's subject. A bare list of numbers goes to the history.
+- If the tree does not yet do what a decision or the team's design asks, the missing part is a row of the gap ledger. The entry gives the defect as a bare verdict with the row: "refused (R-507)". The row's message, cause and workaround stay in the row. No row names an entry, `F-N` or `P-N`: a row that needs a decision says its substance in words.
+- A pointer that stays in an entry carries a few words on what it holds for the reader, its subject and not its status: "the identity's fallback (F-59)". A bare list of numbers goes to the history.
+- An entry names no skill, or part of one, in its text, its source or its detail. Text runs one way, from the record into the skills, so no claim is cut because a skill holds it.
 - A handle that only made sense in a past conversation, such as "answer 9", goes to the history.
 - Quote the curator only where the exact words are the decision. Otherwise condense the words into the position, keeping the part of the rule that cuts. Check the condensed text against the words before you write it. The dictated words go to the history, with their time.
-- A count that each landing changes has one entry with its current value, what it counts, the kinds with the largest share, and how to read a move. Other entries give its number. A count from one measurement says so.
+- A count that each landing changes has one entry with its current value, what it counts, the kinds with the largest share, and how to read a move. Other entries give its number. A count from one measurement says so. Name the kind of each count.
 - An entry holds one claim that can be kept up to date on its own, with its conditions, exceptions and evidence. Never write a claim into an entry on another subject. Split an entry when its claims answer different questions and change apart. Before you split, look for an entry that already holds the claim, and move the text there. Split with `record.py split`: it lists each pointer to the entry for you to judge, as `fortress-repo`'s records part says for a row, and repoints them.
 - If several entries together establish a conclusion that workers keep working out again, make it a sentence of the entry that owns its subject, with pointers to the entries it rests on. The pass updates it when one of them changes. Add a new entry only if no entry owns it. Leave a conclusion nobody has checked in its report, out of the entries.
-- Keep an entry near 600 characters. This is a check, not a cap, and no reason to split: an entry may pass it if a question below keeps a sentence.
+- A term that a reader of the skills lacks goes to the concepts list that the orientation workflow reads, not into the entry. An entry defines a term only where the term belongs to that entry alone.
+- An entry is as long as its claims need. No size is a target.
 - Write halfway to ASD-STE100.
 
-Ask of each sentence, and act on the answer:
+Ask of each sentence and each claim, and act on the answer:
 
-1. Would the reader do otherwise without it? Keep it.
+1. Would a worker or you act otherwise without it: what to change, which path, call form or value to use, which test to write or trust, which row to file or fix, what to ask the curator? Keep it.
 2. Would the reader misread another sentence without it? Keep it.
-3. Does it tell how the fact came about: a date, a batch, a correction? Move it to the history.
-4. Is it detail needed only while doing the work: a line number, a list of sites, a timing? Leave it in the report, and name the section.
-5. Does another entry say it? Give that entry's number.
-6. Can a reader new to the project follow every word? Name the kind of each count.
+3. Does it give the entry's evidence or its report section? Keep it.
+4. Does a row, a POSITIONS entry, a test or another entry hold what the reader acts on? Give its number, with a few words on what it holds.
+5. Is it detail needed only while doing the work: a line number, a list of sites, a timing? Leave it in the report, and name the section.
+6. Does no question above keep it? Remove it. This holds for a whole entry too. The history keeps its whole text, so judge a removal by these questions, never as a loss. History (a date, a batch, a correction), a plan and a count's earlier values usually end here.
 
-In a consolidation of FACTS, judge each entry by six checks. Mark each one pass, fail, or unresolved where evidence is still needed, and quote the passage that fails:
+Before you remove a claim or an entry, search for what cites it: `facts-extract.sh 'F-87+'`, and the claim's own words. If a skill, a test, a tool, PLAN or the review queue cites or restates it, move the claim and repoint that line, or keep the claim. In each removal's provenance, name the task in which a reader meets the claim, and why the reader acts the same without it.
+
+In a consolidation of FACTS, judge each entry by six checks. Write each check that fails, or that is unresolved where evidence is still needed, with the passage quoted. A check that passes needs no line:
 
 - Scope: the title and the text agree on the path, the conditions and the limits, and claim no more than the evidence shows.
 - Present meaning: a reader can tell the current property, or a measurement bounded to its day, without rebuilding a batch's work.
@@ -72,7 +78,7 @@ Before you write or check the first entries of a consolidation, read the five wo
 
 Run the pass when a worker finishes, and before the next boot or batch reads FACTS. In a batch, the commit stage runs it, with this part quoted in its prompt. After a lone worker, you run it.
 
-The pass owns each entry's final wording. A rung writes its findings as draft entries: the claim, its conditions, its evidence and what it means.
+The pass owns each entry's final wording. A rung writes its findings as draft entries, in the hand-over form of `fortress-repo`'s records part.
 
 1. Write each new fact as an entry, or rewrite in place the entry that it changes. A rung writes its entries in a file `record.md` in its worktree, and the gather folds them in with `record.py apply`.
 2. Give each change its provenance: the report section, the commit, and why.
@@ -80,8 +86,9 @@ The pass owns each entry's final wording. A rung writes its findings as draft en
    - The cited report section holds what the entry left out.
    - The entry keeps the source's scope: the path (walk or the compiled path), the call form (a dotted method call against a top-level call), the range of values and the conditions. Ask: does the entry let a reader conclude more than the evidence shows?
    - If a behaviour changed, grep FACTS for it, linked or not. Each entry that states it is updated, or says how it differs.
+   - Each removal passes the questions above, and nothing live cites the removed claim.
 4. Cut any plan or status from each entry (above). If the cut text named a PLAN item or a review-queue item, check that the item names the entry.
-5. Report each entry over 600 characters, with the question that keeps its extra sentence.
+5. For each entry that grew, report each added sentence with the question that keeps it. Remove a sentence that no question keeps.
 
 Run the same pass on POSITIONS at each landing, and when the curator replaces a decision.
 
@@ -90,12 +97,10 @@ Run the same pass on POSITIONS at each landing, and when the curator replaces a 
 A consolidation runs the pass over whole sections. After a batch lands, the record-landing workflow consolidates its entries (`references/batch.md`, "The landing").
 
 - In a consolidation, by hand or by the clarity or mining workflow, run a pilot of three or four entries first. Show their new texts to the curator as a page, each with its old text (`SKILL.md`, "Pages"). Run the rest on the curator's go. The pilot shows the curator the form: the length, the register, and what belongs in the history. The other checks, the pass's step 3, the tools' cold readers and the quiz, test only the meaning. The record-landing workflow takes no pilot, since it lands with no step of yours.
-- Split each section into chunks of 20 to 32 entries.
-- For each chunk, a Sonnet scout gathers each entry's report sections, its commits and the curator's dated words.
-- An Opus writer reads this part, the chunk and the scout's file, and writes an apply file. It runs `apply` and `check --base` in its own worktree.
-- You apply each file on `main`, run `check --base`, commit and push.
-- Have Opus workers check each new entry by the pass's step 3. Run no Fable review of the entries.
-- Have a fresh Opus worker answer a small quiz of decisions from the new entries, on the records at hand, without the curator. The decisions must stay as good, and the worker must follow the pointers when needed. If something critical is lost, find the middle ground entry by entry.
+- Split each section into chunks of 20 to 32 entries, and run each chunk through the clarity workflow (below). Run no Fable review of the entries.
+- Chunks may run side by side, each in a run of its own that writes only its own entries. A claim that moves into another chunk stays in its old entry until that chunk lands with it. Meanwhile two entries may hold it, never none.
+- Apply each chunk on `main` by the steps of the workflow's README, and commit and push.
+- Test each chunk: fresh Opus workers answer one quiz of the work's choices, from the old entries and from the new, without the curator. The new entries score at least what the old ones score. Trace each lost point. A loss that the new text causes holds the chunk.
 
 ## The consolidation tools
 
@@ -112,7 +117,7 @@ Pick the tool by the job:
 
 - To bring the record in line with a landing: the record-landing workflow (`references/batch.md`, "The landing"). Its README: `explorations/coordinator/tools/record-landing/README.md`.
 - To find whether a POSITIONS entry comes from the curator's words or from an agent's summary or default: the mining workflow. Its writer changes only a sentence that is false, stale or not the curator's. Run it on the entries that it has not traced, before the clarity workflow rewrites them. Its README: `explorations/coordinator/positions-audit/README.md`.
-- To make entries read on their own, with their meaning kept: the clarity workflow. For FACTS, it first judges every entry by the six checks of "What an entry is", and rewrites only those marked reword or reorganize. Its README: `explorations/coordinator/tools/record-clarity/README.md`.
+- To make entries read on their own, with their meaning kept: the clarity workflow. For FACTS, it first judges every entry by the six checks of "What an entry is", and rewrites only those marked reword or reorganize. A chunk whose folder holds a plan from a sorting map also moves each claim to its owner. Its README: `explorations/coordinator/tools/record-clarity/README.md`.
 - To correct the entries that a review's findings name: the clarity workflow, with `findings.md` in each chunk's folder, in the form that its README gives. An entry changes only where a finding names it, and grows only by what the correction needs.
 - To keep `fortress-repo`'s revival part short enough to read whole: the orientation workflow. Its update mode runs after each landing. Run its consolidate mode when a cold read or the regression quiz shows that the part no longer reads whole, or when an update cannot keep it within the README's budget. Its README: `explorations/coordinator/tools/orientation/README.md`.
 
