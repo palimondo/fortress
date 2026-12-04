@@ -13,7 +13,11 @@
 - 23:2x: "After pilot, improve the whole facts record. Right?" The coordinator answered yes: every chunk of FACTS, each landing only if it passes the gates.
 - Fable runs as Fable 5.1, `claude-fable-5-1`, as a Workflow agent or a headless session (the Agent tool cannot select it). Fable writes no record text: it judges and designs; Opus words its design into briefs and entries.
 
-## Running (nothing runs)
+## Running
+
+He went to sleep at 22:2x UTC on 2026-12-04 ("we'll have to finish this another day"). Quiet times: reply "." at check-ins. Running: a worker that moves the three runs' working files into `evidence/` folders (the "Owed" line below), launched 22:2x.
+
+His asks, in order, when he is back: (1) the lean landing edits, three, about 70 words (sort.md one bullet; entries.md "No claim is cut because the skill holds it, or should." becomes "No fact of the tree is cut because a skill holds it. A rule of work is cut as "What an entry is" says."; check.md direction: "So does an entry that holds a rule of work."), which replace the long draft at his word "verbose as hell"; (2) a fix for the page of `fortress-repo` changes; (3) to (6) REPORT.md section 5's asks 3, 6, 8, 10; (7) the specification cleanup's ask from the night of 2026-12-02 (below). R-442's risk answered; its note added (`dde6ea931`), unless he says no.
 
 - Put to him at 22:0x, not answered: may the record-landing briefs take his two rules of today, in the words of `process-engineering/landing-rules-of-work-draft-2026-12-04.md` (option 1: as drafted, plus one clause in `judge.md` so that the writer's new section "For a worker to run" reaches the coordinator; option 2: also a check line that fails a row filed from reading). Recommended 1. On his yes: apply to `tools/record-landing/sort.md`, `entries.md`, `check.md`, `judge.md`, then drop the two lines of HELD.md, "Held in chat (2026-12-04)".
 - Then propose a fix for the page of `fortress-repo` changes: at 790 KB no worker reads it whole before a publish; its version 42 (items 218 to 221, fold of 216) waits at the scratchpad's `pages/fortress-repo-changes.html`. The skill drafts page is at version 36 (items 126 to 129). Told him in one line.
