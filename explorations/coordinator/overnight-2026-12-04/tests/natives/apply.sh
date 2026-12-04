@@ -10,8 +10,8 @@
 # sources.md's F-330. The judge's own hold, F-322, keeps its old line (final.apply leaves it out). The
 # claims kept for unapplied chunks stay in their givers: F-301's two sentences for F-11 (runtime), F-328's
 # for F-123 (numerals), F-333's for F-351 (runtime), F-421's for F-92 (arrays); F-421's sentence on
-# `isNothing` has no taker and stays. Tried by K on scratch worktrees of main at f59dbae34, both ways, and
-# at 1d80e0170 (after the pilot landed), held; the applier runs it on main.
+# `isNothing` has no taker and stays. Tried by K on scratch worktrees of main at f59dbae34, both ways, and,
+# held, at 1d80e0170 (the pilot landed) and 8d84e9994 (numerals, harness, classes); the applier runs it on main.
 #
 #   usage: apply.sh [ROOT]     ROOT: the checkout to write, default /home/user/fortress (main)
 #
@@ -19,8 +19,9 @@
 # run's start commit 832988d7c, or if a pointer of the new lines names an entry that is gone from ROOT's
 # FACTS (a chunk landed since retired it): then adjust the judge's files to main as A-apply.md, step 2,
 # and the README's step 0 say. It warns, and goes on, where a receiver changed since. Step 7: it acts on
-# F-331's pointer (chunk integers has landed), and prints each other line of judgement.md's "For the
-# chunks that follow" whose other chunk has landed by then. It runs no check that needs a commit: the
+# F-331's pointer (chunk integers has landed) and, once chunk numerals has landed, cuts F-328's claims 3
+# and 4, which F-123 then holds, by the judge's words; it prints each other line of judgement.md's "For
+# the chunks that follow" whose other chunk has landed by then. It runs no check that needs a commit: the
 # applier's chain runs record.py check --base <head before>, ledger.py landing-check <head before> and
 # check-index.sh after it. It commits nothing; the paths to commit are printed last.
 set -euo pipefail
@@ -137,6 +138,13 @@ gone = sorted((p for p in cited if p not in merged and entry(facts_now, p) is No
 bad += [f'{p} (cited, gone from FACTS: repoint by the landed chunk\'s judge)' for p in gone]
 if bad:
     sys.exit('apply.sh: changed since ' + start + ', adjust as A-apply.md step 2 says: ' + '; '.join(bad))
+if '`Object.asString` is `self.ilkName`' in (entry(facts_now, 'F-123') or ''):   # numerals landed: step 7 cuts F-328
+    for f, old in [('explorations/coordinator/PLAN.md', "prints by `ilkName` (R-321; F-328)"),
+                   ('.claude/skills/fortress-repo/references/sources.md', "say `Int`. F-328, P-167,")]:
+        if open(f'{root}/{f}').read().count(old) != 1:
+            bad.append(f'the line "{old}" in {f} (step 7, F-328)')
+    if bad:
+        sys.exit('apply.sh: changed since ' + start + ', adjust as A-apply.md step 2 says: ' + '; '.join(bad))
 warn = [n for n in ('F-11', 'F-123', 'F-351', 'F-92', 'F-21') if entry(facts_then, n) != entry(facts_now, n)]
 if warn:
     print('apply.sh: warning: receivers changed since ' + start + ' (a chunk landed; see step 7 below): ' + ', '.join(warn))
@@ -227,6 +235,39 @@ assert line.count('F-299 counts the bindings.') == 1
 open(f'{work}/f331.md', 'w').write(line.replace('F-299 counts the bindings.', 'F-32 counts the bindings.') + '\n')
 PY
 python3 $T/record.py set F-331 "$WORK/f331.md" --by "$BY" --note 'the count of the bindings moved from F-299 to F-32 (the chunk natives); the pointer repointed, nothing else' --root "$ROOT"
+#    Where chunk numerals has landed and F-123 holds F-328's claims 3 and 4 (numerals' judgement, G7, and this
+#    chunk's judgement, "For the chunks that follow"): cut claim 3's sentence and claim 4's words from F-328,
+#    keep claim 5 in the frame that this chunk's judge gives, and repoint the two live lines that cite F-328
+#    for them (PLAN.md:85, the one library's Object printing by ilkName; sources.md:1089, walk's ilk naming).
+python3 -I - "$ROOT" "$WORK" <<'PY'
+import re, sys
+root, work = sys.argv[1:3]
+facts = open(f'{root}/explorations/coordinator/FACTS.md').read()
+def entry(n):
+    m = re.search(rf'^- {n} .*$', facts, re.M)
+    return m.group(0) if m else ''
+if not ('`Object.asString` is `self.ilkName`' in entry('F-123') and 'ilk names each type by its own name' in entry('F-123')):
+    open(f'{work}/f328.wait', 'w').write('numerals')
+    sys.exit(0)
+old3 = '`Object.asString` is `self.ilkName`. '
+old4 = ("Walk's ilk names each type by its own name, also inside static arguments, tuples and arrows "
+        "(`interpreter/glue/prim/ObjectPrims.java`): `ZZ32`, `ZZ64`, `ZZ`, `NN64` and `RR64` are objects of those names "
+        "(F-379), and a string object keeps its own name, though walk instantiates a generic at its trait (F-344).")
+new5 = ("Walk's ilk gives `ZZ32`, `ZZ64`, `ZZ`, `NN64` and `RR64`, objects of those names (F-379), their own names, "
+        "and a string object its own name, though walk instantiates a generic at its trait (F-344).")
+line = entry('F-328')
+assert line.count(old3) == 1 and line.count(old4) == 1, 'F-328 is not as final.apply writes it'
+open(f'{work}/f328.md', 'w').write(line.replace(old3, '').replace(old4, new5) + '\n')
+for f, old, new in [('explorations/coordinator/PLAN.md', "prints by `ilkName` (R-321; F-328)", "prints by `ilkName` (R-321; F-123)"),
+                    ('.claude/skills/fortress-repo/references/sources.md', "say `Int`. F-328, P-167,", "say `Int`. F-123, P-167,")]:
+    t = open(f'{root}/{f}').read()
+    assert t.count(old) == 1, (f, old)
+    open(f'{root}/{f}', 'w').write(t.replace(old, new))
+print('step 7: F-328\'s claims 3 and 4 cut (F-123 holds them), claim 5 kept; PLAN.md:85 and sources.md:1089 repointed to F-123')
+PY
+if [ ! -f "$WORK/f328.wait" ]; then
+    python3 $T/record.py set F-328 "$WORK/f328.md" --by "$BY" --note 'claims 3 and 4 (Object.asString is self.ilkName; the ilk names each type by its own name) cut, since F-123 holds them (the chunk numerals); claim 5 kept in the frame of natives judgement.md' --root "$ROOT"
+fi
 #    Every other line waits for its other chunk: report each whose receiver now holds the claim.
 python3 -I - "$ROOT" <<'PY'
 import re, sys
@@ -254,5 +295,5 @@ echo '  explorations/coordinator/PLAN.md explorations/coordinator/review-queue.m
 echo '  explorations/coordinator/tools/plan-consolidate/brief-A.md explorations/coordinator/tools/plan-consolidate/brief-common.md'
 echo '  explorations/coordinator/tools/revival-page/update.py explorations/coordinator/tools/revival-page/README.md'
 echo '  .claude/skills/fortress-repo/references/interpreter.md'
-if [ "$HOLD_G3" != 1 ]; then echo '  .claude/skills/fortress-repo/references/sources.md'; fi
+if [ "$HOLD_G3" != 1 ] || [ ! -f "$WORK/f328.wait" ]; then echo '  .claude/skills/fortress-repo/references/sources.md'; fi
 echo '  explorations/coordinator/overnight-2026-12-04/runs/chunks/natives/ explorations/coordinator/overnight-2026-12-04/tests/natives/'
