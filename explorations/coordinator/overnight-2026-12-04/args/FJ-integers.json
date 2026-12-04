@@ -1,0 +1,16 @@
+{
+ "name": "fj-integers",
+ "brief": "/home/user/fortress/explorations/coordinator/overnight-2026-12-04/briefs/FJ-fable-chunk-judge.md",
+ "out": "/home/user/fortress/explorations/coordinator/overnight-2026-12-04/judge/",
+ "model": "fable",
+ "effort": "medium",
+ "ext": "md",
+ "chunks": [
+  {
+   "name": "FJ-integers",
+   "items": [
+    "integers"
+   ]
+  }
+ ]
+}
