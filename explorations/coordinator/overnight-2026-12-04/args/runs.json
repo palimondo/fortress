@@ -133,7 +133,8 @@
    "runId": "wf_873f8fd2-d16",
    "args": "args/R05-pilot-2.json",
    "launched": "2026-12-04 01:57",
-   "main": "832988d7c"
+   "main": "832988d7c",
+   "ended": "03:21"
   },
   {
    "name": "C-run-A",
@@ -176,6 +177,13 @@
    "runId": "wf_6ff769f5-bb2",
    "args": "args/T-comprises.json",
    "launched": "2026-12-04 03:10",
+   "main": "832988d7c (p)"
+  },
+  {
+   "name": "R06 test pilot-2",
+   "runId": "wf_426596df-339",
+   "args": "args/T-pilot-2.json (no openings readers)",
+   "launched": "2026-12-04 03:22",
    "main": "832988d7c (p)"
   }
  ],
@@ -234,6 +242,11 @@
    "name": "K comprises",
    "brief": "briefs/K-chunk-gate.md",
    "launched": "2026-12-04 03:10"
+  },
+  {
+   "name": "K pilot-2",
+   "brief": "briefs/K-chunk-gate.md",
+   "launched": "2026-12-04 03:22"
   }
  ]
 }
