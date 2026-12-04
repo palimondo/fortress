@@ -1,0 +1,26 @@
+99	several	4	Vector/Matrix nat overload via Rank1 excludes Rank2 || user trait excludes List[ZZ32] || parameter of user object type || opr[k: Object] with typecase	Four overload shapes, each routed through a different part of the Meet Rule check and testable apart.
+100	one	1	-	Single documentation omission about ZeroIndexed carrier; walk's refusal is correct.
+101	several	3	Set vs Map BIG CUP collision || Map vs IntMap BIG CUP collision || PrefixMap vs PrefixSet BIG CUP collision	Each pair of nullary declarations is a separate library collision, fixable and testable apart.
+103	several	2	nullary user opr SUM with dispatching join serving numbers and objects || user prefix opr SUM(x: T) coexisting with it	Two separate findings: the nullary protocol works, and the prefix declaration coexists; each can be tested apart.
+104	one	1	-	LHSEvaluator.forLValue lacks an arm for runtime-sized Array types; single place.
+105	one	1	-	One finding: vector pasting with literal-sized left-hand type works.
+106	one	1	-	Single row or column grids fail at one place, IUOTuple.finish/extentSums.
+107	one	1	-	Non-square block paste fails from IndexedArrayWrapper's index swap; one place.
+108	one	1	-	Both spellings hit the same parser stub message at LocalDecl.rats:241.
+110	one	1	-	One finding: user opr with TrivialOpenRange and Range subscripts works.
+111	one	1	-	for over String is a parallel generator; one behaviour with workaround.
+112	several	2	walk accepts var field in value object and aliases it || compiled SEQV compares cell fields by identity so V(1) === V(1) is false	Walk and compiled path fail in different code; each fixable and testable apart.
+115	several	2	value trait works and reference object extending it rejected || spec note at head of traits.tex stale about value traits	Positive row: the enforced rule and a stale specification note in another area are separate findings.
+116	one	1	-	One finding: settable on a value object works.
+117	one	1	-	One finding: value object with array field and functional operator methods works.
+118	several	3	function contracts requires/ensures/provided enforced with violations catchable || method contracts enforced || stale spec note on method contracts	Function and method contracts are different constructs; stale spec note is a separate area.
+120	several	3	test functions run in order under fortress test and failing assert aborts || test modifier on top-level variable || test modifier on an object	Different constructs handled at different places; each tested apart.
+121	several	2	TestDecl generator form unimplemented in walk (fatal) || test generator declaration as object member fails to parse	Evaluator stub and parser rejection fail at different places.
+122	several	2	top-level PropertyDecl not implemented at IndexBuilder.scala:189 || object-member property uncaught Error at IndexBuilder.scala:349	Two distinct error sites with different messages.
+123	one	1	-	TestSuite object missing from the library; single declaration.
+124	one	1	-	Single ordering check in NodeUtil.checkMembers covers field, getter and setter.
+125	one	1	-	Single defect: isFieldLike counts PropertyDecl, so ordering check rejects it after a method.
+126	one	1	-	Naked getter name unreachable in a method; one behaviour with workaround self.g.
+129	one	1	-	One finding: lazily allocated adjoint with getter and setter accumulates.
+130	one	1	-	One finding: trailing varargs of trait type after closure parameter works; array-type case is same mechanism.
+DONE

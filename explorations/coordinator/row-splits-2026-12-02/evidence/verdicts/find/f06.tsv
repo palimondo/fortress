@@ -1,0 +1,26 @@
+167	one	1	-	One checker message at one declaration site; siblings are separate rows.
+169	one	1	-	One missing overload family for index-plus-range assignment; workaround is a note.
+170	one	1	-	Row view and flat view both write through the inherited assign and put; one finding.
+171	one	1	-	One finding: overload resolution on arrow-typed parameters.
+172	one	1	-	One finding: user operator overloads do not overlap the library's number operators.
+173	several	2	api-declared object constructed in component, used through api by importers || top-level mutable x: ZZ32 := 0 updated by component function	Two constructs (api object, mutable top-level variable) that each could be tested apart.
+174	one	1	-	One library behaviour, ZZ32 division yields QQ; workaround is a note.
+175	several	2	untyped top-level declarations bind with literal types || several top-level declarations per line separated by semicolons	Untyped binding and semicolon separation are different constructs, fixed and tested apart.
+176	several	2	untyped named function at top level accepted for arrow parameter || untyped local named function accepted for arrow parameter	Top-level and local declarations are different binding sites.
+177	one	1	-	The var half is the gap; the := half is stated as the grammar's rule, not counted.
+178	several	2	component functions omit parameter types its api declares || component top-level value omits type its api declares	Functions and top-level values are different constructs checked at different places.
+179	one	1	-	Literal space and SPACE both map to w in one translator place.
+180	one	1	-	One finding: reduce is one rule for every glyph; slash and ⌿ forms are the same finding.
+181	one	1	-	One preparser defect: backtick escape read as opening quote; rest is workaround.
+183	one	1	-	One greedy-gap mechanism; the operators are examples of the same defect.
+185	one	1	-	One finding: ≡ and ≢ are in the operator table; ⊃ is a correction.
+186	several	2	bare or parenthesised Expr gap on left of := gives Syntax Error || Id gap on left of := gives IdOrOp null-parameter error	Two different error messages from different code, per the brief's test.
+187	one	1	-	One parser defect: NOT in repetition group does not bound it.
+189	one	1	-	One finding: integers print as integers via ZZ64 floor bracket.
+190	one	1	-	One packaging finding about the source path default; the failures are consequences.
+191	one	1	-	One finding: parse checks fast and skips syntax abstraction; the failure follows from that.
+192	one	1	-	One finding: matrix display falls out of BIG operators.
+193	one	1	-	One defect: operator-word rule rejects uppercase nonterminal names; the spec mismatch is the same rule.
+194	one	1	-	One finding: a bare identifier terminal can be spelled by character classes.
+195	unsure	2	assignment arrow binds and persists across blocks via workspace call || indexed assignment v[3] ← x rebuilds the array	Indexed assignment may fail apart from scalar assignment; probe whether v[3] ← works.
+DONE

@@ -1,0 +1,26 @@
+1081	one	1	-	One checker refusal of an excluded typecase clause; the walk note is a comparison.
+1082	one	1	-	One codegen refusal at forVarRef; walk behaviour and history are context.
+1083	one	1	-	One walk defect: arrow argument not coerced; compiled path works, row 1084 is a sibling.
+1084	one	1	-	One codegen defect at the zero-parameter arrow coercion; walk refusal is row 1083.
+1085	several	2	walk's Evaluator drops spread argument || compiled checker's getArgList drops spread argument	Walk (Evaluator.java:1471) and the checker (Functionals.scala:87) fail at different code; each can be fixed and tested apart.
+1086	several	2	method form of varargs overload stops at overloadedParamType || generic function form stops at sParamTaggedTypeFromParam	Two failure sites named (:918 method, :912 generic function), each with its own reproducer; fixable apart.
+1087	one	1	-	One checker crash on the Array2 name missing from the prelude.
+1088	one	1	-	Call form and dotted form fail in the same body lookup; one defect.
+1089	one	1	-	One prelude defect: placeholder string comparisons returning false.
+1092	several	3	RR32 lacks exp || RR32 lacks log || RR32 lacks trigonometric functions	Each missing declaration can be added and tested apart in the one library.
+1093	several	2	checker refuses method call through type-variable bound chain || codegen typeVariableMethodOwner reads only trait-type bounds	Checker refusal and a second, code-generator limit that appears once the checker accepts; different areas.
+1094	one	1	-	Self-typed and comprises cases fail in the same toMethodArrows/checkOverridingReturnType path.
+1095	several	2	Sparse's indexValuePairs getter return type vs Generator || Random proxies' getters vs Maybe	Different library components with different declarations to fix; each can be fixed and checked apart.
+1096	several	3	Format crash in toFunctionArrows || Generator2 crash in toMethodArrows || PureList crash in domainApart	Three crashes at three different code sites with different exceptions.
+1097	one	1	-	Getter and dotted method fail at one place: the per-provider loop skips object expressions.
+1098	one	1	-	One export-check defect; the open question concerns the same behaviour.
+1104	one	1	-	One codegen site assigns the whole tuple to each field.
+1105	one	1	-	Both programs fail in Coercions.coerceTuple on an array literal in a tuple.
+1106	several	2	override of or by method with own static parameters refused || override in generic trait or object refused	Two refusal messages from checkOverrideCompilable for different constructs, plus a ClassFormatError case; fixable apart.
+1107	one	1	-	One checker defect: conditional extension's bound not read by the overloading and override checks.
+1108	one	1	-	One checker gap: object expressions skipped by the per-provider loop.
+1109	one	1	-	One walk defect in Constructor hiding inherited overloads; dotted form is the same.
+1113	several	2	getter selection by partial order in Common.scala:69 || setter selection by partial order in Common.scala:82	Getters and setters are chosen at two separate lines; each could be fixed and tested apart.
+1114	one	1	-	Both forms fail in one grammar rule, PrimaryItem.
+1115	several	2	integers chapter presents ZZ as a trait || booleans chapter presents Boolean as a trait	Two chapters, two types, each can be corrected apart.
+DONE

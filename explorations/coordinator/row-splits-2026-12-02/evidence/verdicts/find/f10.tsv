@@ -1,0 +1,26 @@
+281	one	1	-	One finding: APL library runs on walk; the other notes are cross-references and workarounds.
+282	one	1	-	One finding: the APL sub-language grammar works; row 280 and 270 are cross-references.
+285	several	2	typed lambda written whole in a template hygiene-renames and dispatches || template free identifier naming typed host function resolves at use site	Two findings (lambda binder renaming and free-identifier resolution) are separate template behaviours, each testable apart.
+286	one	1	-	One defect: the template translator drops the caret's right operand; the rest is consequence and workaround.
+287	one	1	-	One limit: PEG commits to the first alternative inside a nonterminal; the workaround and probe caveat are notes.
+288	one	1	-	One defect: grammar api graph reaches the interpreter library so compile dies in DISAMBIGUATE.
+289	one	1	-	One finding: a user grammar compiles and runs with shims; later rows hold the failures.
+290	one	1	-	One defect: template expansion loses parenthesization; checker error site is a symptom of it.
+291	several	2	template naming a using-component function crashes post-typecheck assertion (STypesUtil) || typed lambda in template is Unbound type ZZ32 (TypeWellFormedChecker)	Two failures at different code sites, with different causes, each fixable and testable apart.
+292	one	1	-	One gap: Array3 has no algebraic trait; failed t+t and not-AnyVector/AnyMatrix follow from it.
+293	one	1	-	One design limit: the AnyMultiplicativeRing exclusions on Vector and Matrix; the rest is consequence and workaround.
+294	several	3	mul allocates a bare library matrix by name || rmul and lmul allocate by name || t() builds a TransposedMatrix, shedding the carrier	mul, rmul/lmul and t() are different methods at different lines of the library, each fixable apart.
+295	one	1	-	One positive finding: element-generic declaration serves all element types and ranks; fixed parts are history.
+296	several	2	generic juxtaposition beside the library's dispatches by specificity || generic DOT beside the library's Vector DOT serves Row view	Two operators with separate declarations and separate probes; each can be verified apart.
+298	one	1	-	One finding: library row view costs more than a user view; the other numbers are measures of the same.
+299	one	1	-	One finding: diagonal-as-Matrix product costs 13-54 times a row-scaling operator; workaround is a note.
+300	several	2	library scalar function as value taken by map || array fill takes untyped lambdas at rank 1, 2 and 3	Two findings: functional method as a value, and untyped lambdas in fill; the second cites older rows 131 and 176.
+301	one	1	-	One finding: a dotted method call may follow a call; the parenthesized form is a workaround.
+304	several	3	local function with static parameters refused || two local functions of one name refused || atomic modifier on local function refused	Three separate throws in CodeGen.forLetFn with their own XXX tests; each can be fixed apart.
+305	several	3	Array, Array1/2/3 types undefined in compiled path || Vector undefined (only ZZ32Vector, StringVector) || no generic array constructor	Missing declarations in the prelude that can each be added apart.
+306	several	2	boxing costs against primitive double[] in the runtime's box shape || walk runs kernels thousands of times slower than Java, with profile	Runtime boxing cost and the walk interpreter's slowdown are different areas, fixed and tested apart.
+307	unsure	3	bool parameter inference refused || dim parameter inference refused || unit parameter inference refused	makeInferenceArg may refuse all three in one case or one throw per kind; reading STypesUtil.scala:585-606 would settle it.
+310	one	1	-	One finding: FlatArrays type-checks with no errors of its own; the rest is attribution to other rows.
+313	one	1	-	One defect: singleton object field initializer is lazy in compiled and eager in walk.
+314	several	2	comparing assert missing from compiled prelude beyond three types || deny missing from compiled prelude beyond three types	assert and deny are separate missing declarations in CompilerLibrary.fsi, each addable apart.
+DONE

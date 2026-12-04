@@ -1,0 +1,26 @@
+643	one	1	-	One NoSuchMethodError from one linking shape; walk passes.
+652	several	3	Checker refuses call omitting keyword argument || Checker 'Missing parameter type' for typed-less default || Walk parameter-count InterpreterBug	Two checker error sites and a separate walk failure each fixable apart.
+659	unsure	2	Rank-2 combine2D mixed-stride failure || Rank-3 mixed-stride failure	Notes cite only combine2D; whether rank 3 fails in a separate combine3D would settle it.
+661	one	1	-	Library declares strided Range as non-Generator; one declaration change.
+663	several	2	Function overload pick with tuple type on open param || Method overload sj with inherited abstract not chosen	Probe on methods measured a different construct than the function reproducer; may fail in different dispatch code.
+665	several	2	Load check skips generic objects || Load check skips object expressions in generic functions	Two constructs; the row says a separate XXX test gates the object expression.
+675	several	2	Computed size beyond nat/int kind unchecked (-1, above 2^32) || Size power uncomputable stops run with NumberFormatException	Kind check and power-computation failure are distinct behaviours with distinct tests.
+682	unsure	2	Checker duplicate-declaration refusal for open nat trait overload || Same refusal for type where variable overload	Separate XXX test for where-variable case; settle by whether one TypeAnalyzer opening change fixes both.
+683	one	1	-	One checker size-difference rule; contested reading is the same defect.
+691	several	3	Generic function call with extra arguments drops them || Tight juxtaposition runs ternary opr on first three || Bound Any/Object binds pair or drops tuple element	Different call forms and inference behaviours, each fixable and testable apart.
+693	several	2	Override check misses object expressions with static parameters || Override check misses generic declaration extending under where clause	Two constructs, each with own XXX test and own code site.
+694	one	1	-	One ambiguous-coercion choice in the checker.
+697	one	1	-	One shortcut in the load check's exclusion test.
+699	one	1	-	One codegen dispatcher return-type fault.
+700	one	1	-	random and perturbed share one wrap-then-reduce flaw.
+701	one	1	-	One codegen guard on contracts; others are cross-references.
+705	one	1	-	One walk inference limit for call-as-argument.
+706	one	1	-	One walk limit: instance at bound not static type.
+712	one	1	-	One checker subtype failure on normalized union bounds.
+713	one	1	-	One walk Meet Rule check refusal; checker acceptance is the contrast.
+714	one	1	-	One checker inference gap for unfixed self-bounded parameter.
+716	several	2	Empty reduction SUM instantiated at bound gives Int zero || Empty list comprehension is List[Any]	Different code: additiveIdentity typecase versus comprehension bound; pinned by separate tests.
+717	one	1	-	One walk inner-comprehension instantiation fault.
+719	one	1	-	One deep Append chain overflows the stack.
+723	several	2	Object overload of generic with plain method stops 'Missing type T' || Trait-extended pair stops with Top Level InterpreterBug	Two different error messages from different code sites, one in object, one in extended trait.
+DONE

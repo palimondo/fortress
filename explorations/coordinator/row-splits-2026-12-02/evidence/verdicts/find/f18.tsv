@@ -1,0 +1,26 @@
+776	one	1	-	Report keyed by shared message and span; one filter in TypeWellFormedChecker.
+777	one	1	-	One walk gap: dotted call ignores method where clause; body failures are sibling rows.
+778	one	1	-	One scope capture of comprises where-variable; variants are the same cause.
+779	one	1	-	One genericPairValid refusal; compiled ClassCastException is sibling row 724.
+780	one	1	-	One walk refusal at an extending object's instance; siblings have own rows.
+781	several	2	TypeDisambiguator drops a trait's throws clause and contract || TypeDisambiguator drops an object's throws clause and contract	Trait header (:112-113) and object header (:137-138) are rebuilt at different places; each fixable and testable apart.
+785	one	1	-	One walk load-check refusal of an unwritten return type; rest is trace and workaround.
+786	one	1	-	One walk/checker disagreement on excluding bounds; which path moves is the same defect's open choice.
+787	one	1	-	One walk check (domainsExcludeTogether) fails on where clause.
+788	one	1	-	One walk exclusion reading of object types over parameters; bound variant is same cause.
+789	one	1	-	One wrong checker message for an overlapping pair.
+792	one	1	-	One spec listing names a nonexistent exception, repeated at three places in one chapter.
+795	one	1	-	One decided change of QQ floor and ceiling return type and infinity behaviour.
+797	several	4	BOXPLUS missing || BOXMINUS missing || BOXDOT missing || BOXTIMES missing	Four operators each declarable and testable apart.
+798	one	1	-	One missing ReadableArray2 trait.
+799	unsure	2	addLeft in wrong trait || addRight in wrong trait	One respelling and one question, but each method could move apart; text does not say whether one test covers both.
+803	one	1	-	One non-terminating recursion in solver; sibling reached-from notes are the same loop.
+805	one	1	-	Both call forms fail at one zip in checkApplicableWithoutInference.
+806	one	1	-	One walk load check skips lists of different lengths.
+807	several	2	opr =/= compares by identity without own = || three-argument assert compares by identity without own =	Two functions at different library lines (:98, :307), each fixable apart.
+813	one	1	-	One importsOnDemand reading in OverloadingChecker; codegen note is a consequence of the same fix.
+814	one	1	-	One except-listed operator stays imported by the disambiguator; effects follow from it.
+817	several	5	generator calls typed ZZ32->List[\Any\] || assign to immutable approx || Missing parameter type crashes || TryChecker untyped expr crash || OptionUnwrapException in overloading stage	Row itself says causes not each established; many distinct errors in different checker places.
+818	several	5	functional method dispatch with partial assumption || dotted receiver/argument assumption || generic declaration below resolved || another component's overloaded function or self not first || generic method/function assumption	Same message at several constructs plus own messages elsewhere; each has own XXX test.
+825	one	1	-	Comprehension and range subscript fail at the same upward cast.
+DONE

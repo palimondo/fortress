@@ -1,0 +1,26 @@
+254	one	1	-	Mismatched sizes match no overload in every rank pair; one cause (shared size parameters).
+255	one	1	-	Scalar comparison returns Boolean not 0/1; workaround noted for same defect.
+256	one	1	-	One measured finding: direct rule versus aplCall cost; DOT ratio is a supporting figure.
+257	several	2	bare [_] character class is a Syntax Error || closed-set name with underscore must stand above its prefix	Two different constructs: class parsing in the macro language versus NOT-predicate ordering of closed-set names.
+258	unsure	2	walk accepts tuple returned where Object declared (spec contested) || vector cell nested array result stays CallerViolation	Contested design question beside a second behaviour; a probe of Y20 versus the tuple rule would settle whether they share a place.
+259	one	1	-	One positive finding: host lambda dispatches at run time onto C4 function.
+260	one	1	-	One positive finding: tuple-result function with apl block body; AplName condition is part of it.
+261	one	1	-	Nine expander uses fail to parse; workaround and position remark same defect.
+262	several	2	wrapped and at are keywords and cannot name a declaration || local spelled as imported name is already declared	Keyword reservation and no-shadowing-of-imports are separate rules in separate code.
+264	one	1	-	One positive finding: last-digit float difference, not a defect.
+265	one	1	-	One race on the shared frame stack; aplEachT2/T3 are a workaround.
+266	one	1	-	One positive finding: user grammar in an api adds an Expr form.
+267	one	1	-	The syntax declaration form is not implemented; one failure.
+268	several	2	nine transformer Use programs use a dead spelling and fail to parse || build never runs them: testsyntax only from testNightly	Fixing the spelling and wiring the suite into a gated run are separate, each testable apart.
+269	one	1	-	Grammar declaration is accepted only in an api; ExternalSyntax is a cross-reference to row 267.
+270	one	1	-	One positive finding: template free identifiers resolve at use site; hygiene remark is context.
+271	one	1	-	Missing FortressAst import gives undefined AST types and no diagnostic; one behaviour.
+272	one	1	-	One positive finding: repetition splice works, typed or untyped list.
+273	one	1	-	Unspliced repeated gap hits one cast in forListDepth.
+274	one	1	-	Bound ? gap unimplemented at forOptionDepth; unbound form works, a positive contrast.
+275	several	2	extendWithCaseBindings recognises only Cons and Empty, throws on other constructors || Transform.matchClause implements only Cons and Empty	Two methods in different classes named as error sites; each can be extended and tested apart.
+276	several	2	terminals may be any characters, the APL block included || character classes with intervals accept those characters	Two constructs, ItemText and CharacterClass, in different Syntax.rats productions, each tested apart.
+277	one	1	-	One positive finding: the two codepoints are free and serve as delimiters.
+278	several	2	APL functional-symbol block is not an operator character set || the glyph is not an identifier character either	Operator gate (singleOp, PrecedenceMap) and identifier lexing are different code; each fixed apart.
+280	several	2	prefix form opr ⌈(x) fails as unmatched delimiter || parenthesised bracketing form opr ⌈(b: Box)⌉ is a bare Syntax Error	Two error messages from different code; one design limit but two failing forms.
+DONE

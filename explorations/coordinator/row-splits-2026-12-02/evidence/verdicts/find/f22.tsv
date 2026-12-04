@@ -1,0 +1,26 @@
+995	one	1	-	Two names for one type at run time, one cause; the listed types are instances of the same defect.
+996	one	1	-	One cause: method and test order follows identity hashes; the 18 classes are its symptom.
+999	several	2	Trait self-typed only via an extended self-typed trait is refused || Method with own static parameters is refused	Two cases read at different places: selfTypeParameter versus traitMethod; each can be fixed and tested apart.
+1000	one	1	-	One missing api declaration of round; helper type and ambiguity messages follow from it; ZZ question is row 330's.
+1001	one	1	-	One codegen failure at forLocalVarDecl; missing definite-assignment check is sibling row 1154.
+1002	one	1	-	One typesetting rule for static parameters in the exponent.
+1004	one	1	-	One race in one test's expected failure.
+1007	one	1	-	One checker rule: static arguments written only for a one-parameter big operator; later error is its symptom.
+1008	several	4	Method return type does not instantiate reduction || Field does not || Assigned variable does not || Top-level variable stops the load	Walk reads declared type only at local and function return sites; each other position fails at a different place, and the top-level one fails differently.
+1009	one	1	-	One checker site, instantiatedReference; code generator gap for overloaded values is row 448.
+1010	several	2	Checker stops 'F is not in the kind env' at unapplied binding || Applied g refused with a different message from other code	Two error messages from different code (well-formedness pass versus application check); fix at binding may leave the application message.
+1011	one	1	-	One behaviour: initialiser runs at first read; the notes are a probe of the same defect.
+1012	one	1	-	One checker acceptance of a generic reference at a non-arrow type; the run-time death is its symptom.
+1013	one	1	-	One codegen failure of a generic trait's functional method as value.
+1015	one	1	-	One checker site drops body errors in reductionBodyType.
+1016	one	1	-	One walk design limit: numeral converted by run-time type.
+1017	several	2	Checker's open() does not go below generic declaration for a numeral || Walk's belowByNumerals does the same	Same behaviour on two paths but fixed in two code places (Functionals.scala:827 and OverloadedFunction:2378), each tested apart.
+1018	one	1	-	One walk unification at an arrow type over the callee's type parameter.
+1020	several	2	Local generic function stops at declaration, 'Missing type T' || Body-only T declaration loads but call stops 'Unexpected _RewriteFnRef'	Two errors from different code, at declaration and at call; each can be fixed and tested apart.
+1021	several	2	Untyped or open generic reference is instantiated at each application || useTag stops at application, 'undefined variable [k]'	Second is a different failure at application, a distinct error site; fixing instantiation need not fix it.
+1023	one	1	-	One cause: plain reference passes the unforced lazy cell; the variants are symptoms.
+1025	one	1	-	One cause: assignment compares the paste with the variable's type; top-level and local are the same.
+1027	one	1	-	One cause: thunk of later mutable variable reaches the operator via a call; typed form is row 1023.
+1032	one	1	-	One exception at constructor type; the design question concerns the same behaviour.
+1033	several	5	upgrade and upgradeAll missing || remove and removeApi missing || extract missing || install and uninstall missing || hide, constrain and compound components missing	Each operation can be added and tested apart.
+DONE

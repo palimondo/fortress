@@ -1,0 +1,26 @@
+440	one	1	-	QQ 0/0 comparisons all derive from one = in the library; one fix.
+441	one	1	-	Both symptoms come from simpleIntArith.intExp's cast of Math.pow; one place.
+442	several	5	ZZ32 into RR64 coercion missing || NN32 into ZZ64 coercion missing || RR64 check/check_star missing || ^ on ZZ64 and shifts missing || GCD/LCM on NN32/NN64 missing	Many missing declarations in the prelude, each addable and testable apart.
+444	one	1	-	One OverloadedMethod comparison omits the receiver; both prints follow.
+446	one	1	-	One behaviour, a sized arm run without size; both paths show it.
+448	one	1	-	Both uses of hh fail in forFnRef's paramCount choice.
+453	several	2	range generators split at lo+hi overflow in six places || # raises on MAX # 1 and MIN # 0 at line 444	Splits and # are different code with separate tests (# has its own XXX test).
+458	one	1	-	One cause: relational reads a declared arrow type, and ANDCOND lost its element type.
+460	several	2	compiled checker does not narrow typecase variable in shorthand form || binding form typecase x = e of accepted by neither path	Narrowing is a checker defect; binding form is a parked design question in the parser.
+462	one	1	-	One disagreement between walk library and prelude over comparison with Unordered.
+463	several	2	if with generator clause refused, __cond undeclared || while with generator clause refused, __whileCond undeclared	Two desugared calls, two missing declarations, separate tests exist for each.
+465	one	1	-	One behaviour: component overloads taken beside the api's.
+466	several	2	walk library init0 discards init00 Boolean, second init ignored || compiled Object[] store and transactions ignore second init	Library init0 in NativeArray.fss and the Java array stores are different code, fixable apart.
+470	one	1	-	One gap: staticInstantiation checks kinds only at top-level calls.
+471	one	1	-	One meetPut ordering gives empty meet for Object and Index bounds alike.
+479	one	1	-	One wrong IN in GeneratorZZ32 explains both range forms and the case guard.
+480	one	1	-	One rule in Functionals.scala answers false for non-trait types; union and type variable together.
+481	one	1	-	One inherited identity = on GeneratorZZ32.
+482	several	2	checker's makeTotalOperatorOrder is NI.nyi() || CaseExprDesugarer throws for a case with no condition expression	Two different code sites; fixing the checker alone leaves the desugarer failing.
+487	one	1	-	One check, everyKnownSubtypeListed, sees only immediate extenders.
+489	one	1	-	One capture of the subtrait's variable names at TypeHierarchyChecker :333.
+490	one	1	-	One name-text match at line 410, refusing and accepting alike.
+495	several	2	generic dotted method arms that rename static parameters die ClassCastException || a pair reached at ZZ32 dies on the run time's ZZ32 spelling	Row names two separate causes, renaming versus ZZ32 spelling, each with its own failure.
+496	several	2	generic declaration beside plain one dies at static Any, dispatcher not a template || k(ZZ64) beside k[\T\] called at ZZ32 dies VerifyError	Different failures at different places: dispatcher arms versus return-type conversion.
+498	one	1	-	One unbound pattern name in typecase clause on both paths.
+DONE

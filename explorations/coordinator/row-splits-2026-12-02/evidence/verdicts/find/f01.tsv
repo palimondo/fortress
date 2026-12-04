@@ -1,0 +1,26 @@
+4	one	1	-	Single spec-mandated static error; workaround and sibling are history or cross-reference.
+6	one	1	-	One parser limit: reduction as FlowExpr operand.
+7	several	2	Operator-word rule makes BOS/GPT identifiers fail in Fortress code || Same names fail inside APL sub-language names, a different grammar	Two constructs fail at different places (core parser name test vs APL sub-language); AAA looseness is sibling 193.
+8	several	2	Reserved words such as value or label rejected as identifiers (design limit) || Parameter named label gets misleading 'Missing label' diagnostic twice	Spec-mandated reservation versus an implementation-gap diagnostic from the label expression code; fixable and testable apart.
+9	unsure	2	Trailing || at end of first line: Unmatched delimiter error || Leading || at start of second line: Syntax Error at the operator	Two forms give different errors; unsure whether one lexer change repairs both. A probe of each form after a lexer fix would settle it.
+11	one	1	-	One error production for object varargs.
+12	one	1	-	One walk gap: static arguments of array literal ignored; other form is not the spec's.
+13	several	2	Spec's as form for import aliasing is a parse error || The => form parses but binds nothing (name undefined)	Parser rule versus binding of alias; each can be fixed and tested apart.
+14	one	1	-	One lexer rule rejecting letters in numerals.
+15	one	1	-	One radix-specifier reading of _1.
+16	one	1	-	Positive finding: numeral and name forms all work, one lexical area.
+18	one	1	-	One unimplemented TypeAlias in the index builder, both paths.
+23	one	1	-	One walk unification failure of T[n] with runtime array.
+24	several	2	Walk reads T^n as own aggregate type, refuses library arrays || Compiled path desugars only T^(n BY m), other T^n not supported	Walk and compiled checker are two areas with separate code and fixes.
+25	one	1	-	One design limit; reflect escape and row 1173 are workaround and sibling.
+26	several	3	Walk cannot evaluate dimension types (EvalType) || Walk lacks the in operator for units || Compiled checker throws on dim declaration	Two areas and two separate missing pieces in walk; each fixable and testable apart.
+28	one	1	-	One positive finding on a nat-parameter object.
+29	several	2	Walk applies n-ary infix operator pairwise, no multifix dispatch || Tight juxtaposition of three items runs binary ones, differs from compiled multifix	Operator evaluation and juxtaposition are separate evaluator paths, and walk versus compiled differ; a fix of one can leave the other.
+30	one	1	-	One walk scoping limit of top-level opr; reading excluded.
+31	one	1	-	One positive finding: methods cross the component boundary.
+33	one	1	-	One positive finding on both juxtaposition directions.
+34	one	1	-	One positive finding: postfix ^T runs.
+35	several	3	Matrix transpose M^T operator missing || Matrix power M^k missing || Matrix norm missing	Three missing library declarations, each addable and testable apart.
+36	one	1	-	One positive finding: inheriting the two traits supplies the operators.
+37	several	3	Monoid and Group traits not shipped || Ring and Field traits not shipped || Lattice and other algebraic traits not shipped	Many missing trait declarations, each addable apart; library commented out wholesale.
+DONE

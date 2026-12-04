@@ -1,0 +1,26 @@
+369	several	2	walk renders tuple elements with ',' not ', ' (library || seven-element tuple ends in CastError via opr ||(String,Any) overload	Separator text in the two-to-six overloads and the seven-element fallthrough to a cast fail at different declarations; each can be fixed and tested apart.
+371	one	1	-	Walk skips TypeHierarchyChecker; extends/excludes forms (generic, size) all fail at that one missing check.
+374	several	2	walk: println of function value ends in CastError (library cast to Object) || compiled checker refuses println(fn): Object vs arrow-type design conflict	Walk library cast failure and compiled println(x:Object) refusal fail at different code; compiled half rests on an open spec conflict.
+375	one	1	-	CodeGen has no forObjectExpr; the single throw is the defect. Two-trait case is sibling row 570.
+376	one	1	-	Parser reads arrow-domain static arg as IMPLIES; both paths' errors come from the one parse.
+377	one	1	-	One code generator failure at visitMaxs with many values; the probe shows no single value is the cause.
+381	several	2	ZZ32 receiver with ZZ64 count picks ZZ64's method by coercing receiver, differs from walk || ZZ, NN32, NN64 counts refused compiled	Wrong-method choice for ZZ64 count and missing overloads for other count types are separate prelude declarations, each fixable and testable apart.
+383	one	1	-	Prelude declares no shift; compiled undefined name and local binding allowed both follow from that one absence.
+384	one	1	-	One eager toString of the self argument in EvaluatorBase's error message; measure and probe are about the same defect.
+387	one	1	-	Walk's return check is switched off in Simple_fcn; every example follows from that one line.
+391	unsure	2	scala_src/overloading OverloadingChecker ignores coercion || scala_src/typechecker OverloadingChecker ignores coercion	Text says neither compiled OverloadingChecker, in two directories, reads a coercion; unclear whether one change fixes both. Reading the two checkers would settle it.
+392	one	1	-	Typed subexpression checked as expected type builds a coercion in the checker; one place.
+393	one	1	-	Cycle check missing in compiled checker; walk has no checker, so same gap on both paths.
+395	one	1	-	bestMatchWithCoercion finds no coercion for tuple-typed positions; the field setter is an overloaded method failing at the same place.
+400	several	2	compiled checker drops overload arm whose size is in a parameter type instead of refusing || walk runs sized arm with n unbound	Compiled checker's Functionals.scala candidate and walk's overload run are different areas; each can be fixed and tested apart.
+404	one	1	-	Variance not carried to run time; the checker accepting it and the IncompatibleClassChangeError are one gap, fix is future work.
+405	several	2	compiled: untyped value parameter refused, Missing parameter type || walk: method implementing abstract one fails (generic object stops at first call)	Compiled checker refusal and walk's abstract-method failure are different areas and code; fixable and testable apart.
+406	several	2	checker cP ignores boolean arguments in instantiation exclusion || code generation BoolArg branch throws and needs decision for one boolean instantiation	Notes name a checker fix and a separate code generator decision that a checker-only fix leaves open; the test could pass while codegen still throws.
+407	one	1	-	One infinite recursion in excludesOther over a comprises clause naming its own type variable.
+408	one	1	-	Descriptor named RTTIv but loader asks for RTTIc; one mismatch.
+414	one	1	-	definitelyExcludes used where the declaration rule needs another check; the Odd/name-capture case is the same gap.
+416	one	1	-	Walk's overload refusal lacks instantiation exclusion at one site; all pairs listed fail there.
+429	several	3	unary ∔ (DOTPLUS) missing from the library || unary + missing || unary ⊞ missing (saturating, row 797)	Each unary operator is a separate missing declaration, addable and testable apart.
+430	one	1	-	Nondeterministic hash order of Constructor's method map; the listed hash sources are causes of one ordering defect.
+436	several	2	empty or filtered SUM casts numeral 0 to group (additiveIdentity :3663) || PROD's multiplicativeIdentity casts numeral 1 (:3680)	Two identity fallbacks at different library lines; either can be repaired while the other still fails its own test.
+DONE

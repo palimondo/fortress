@@ -1,0 +1,26 @@
+131	one	1	-	Untyped function-expression parameters work, including a stored closure; one finding.
+132	one	1	-	Operators declared in an API reach the importer; one export mechanism.
+134	several	2	Map.union with three-argument combiner works over matrices || bare UNION keeps left value	Two different operations (method union vs operator UNION) each testable apart.
+136	several	2	Map is a generator in for, list and map comprehensions || dom is a functional method on Map	Generator behaviour and dom declaration are separate findings, testable apart.
+137	one	1	-	One user big operator over maps works.
+138	one	1	-	indexOf returning Maybe and its idioms; one library method.
+139	one	1	-	Not a defect; a measure of one shape.
+141	one	1	-	One library behaviour, split on flat string.
+143	one	1	-	Wildcard not an assignment target; working forms are contrast.
+144	one	1	-	One refusal of call followed by postfix; compiled path noted as contrast.
+145	one	1	-	Strict AND/OR overload choice; one library behaviour.
+147	several	2	Method parameter t collides with inherited method t() || local big collides with functional method big	Different binding sites (method parameter vs local in top-level function), can be tested apart; same check may cover both.
+149	one	1	-	Postfix operator static parameter placement and its prefix refusal are one grammar rule.
+150	one	1	-	One finding: a user Matrix object over a vector slice is a full Matrix.
+151	several	2	Two export lines Executable plus own API work || importer calls runtime-typed API functions over nat generics at two sizes	Export declaration and cross-component generic calls are separate findings.
+152	one	1	-	Top-level initialisation in declaration order; tuple bindings are variants of it.
+154	one	1	-	One performance measure of matrix product cost.
+155	one	1	-	Parallel for result equality across threads; extra shapes are the same finding.
+160	one	1	-	Prefix SUM equals comprehension form; one finding.
+161	one	1	-	One generic operator body serving several ranks and operators.
+162	one	1	-	fail exit behaviour; one finding.
+163	one	1	-	One measure of rank-3 versus loop cost.
+164	one	1	-	Untyped lambda overload resolution; one defect.
+165	one	1	-	Operator not a function value; sibling rows cover other messages.
+166	one	1	-	Trailing static parameters on ordinary function; one parser refusal.
+DONE

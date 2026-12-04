@@ -1,0 +1,26 @@
+830	one	1	-	Getter calls without receiver in one library file; one file fix, one binding failure.
+831	one	1	-	Lifted coercion self type names variable outside trait; one site.
+833	several	2	walk runs with checker and Scala off, so no checker run || walk has no case for CoercionInvocation nodes	Enabling the checker in walk and evaluating static coercions are separate fixes and tests.
+834	one	1	-	Export check return type equality at one place; contested rule.
+835	one	1	-	uncoveredDeclarations ignores functional methods; one site.
+836	one	1	-	equalStaticParams compares by name; one check.
+837	several	2	Checker refuses untyped object field 'Must provide type for initializer' || Distance stage leaves object unchecked 'Cannot handle (LValue'	Two error messages from different code (Thunker vs distance stage).
+838	one	1	-	SyntaxChecker refuses var on api object parameter; one site.
+841	one	1	-	Walk lacks any export comparison; missing method and other header both follow.
+843	one	1	-	Walk cannot infer map's static argument from tuple function; one inference failure.
+844	one	1	-	equalParams drops var modifier; one site.
+845	one	1	-	Imported nativeHelpers name unresolved under walk; printed lines are a side effect.
+846	one	1	-	Glue getString on non-flat string returns type text; one site.
+849	one	1	-	Rewriter skips varargs declarations; one site.
+850	one	1	-	checkP treats parameters invariant; extends and overload exclusion fail at same place.
+851	one	1	-	Dispatcher passes invariance for arrow domain; one site.
+852	several	2	Duplicate value parameter names accepted || Duplicate static parameter names accepted	Different constructs; parameter and static-parameter duplicates checked at different places, each fixable apart.
+853	one	1	-	subEDsolution leaves open variable as Bottom; one site.
+854	several	2	Checker lacks Binding-Step earlier-parameter bound check || Dispatch inference orientation of Y extends X opposite to paper	Checker gap and codegen design question in another area; fixable apart.
+857	one	1	-	char helper passes out-of-range code points; both ends one site.
+863	one	1	-	Float division by zero versus spec sentence; one contested question.
+864	one	1	-	Check of self runs only at instance creation; one site.
+865	one	1	-	Rewriter does not reach local declarations; one site.
+867	one	1	-	Template lacks where-variable static parameters; function and method fail at one place.
+868	several	2	Walk method where-clause variable stops 'Missing type n' at clause || Walk top-level function where variable fails at first body use	Different failure places: clause versus body use; named in notes.
+DONE

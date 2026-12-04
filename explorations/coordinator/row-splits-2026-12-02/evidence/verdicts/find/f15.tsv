@@ -1,0 +1,26 @@
+559	one	1	-	Intersection-instance dies at one runtime site (no class for intersection); four routes are ways to reach it, all fixed together.
+564	one	1	-	One compiled failure, NoSuchFieldError for inherited generic functional method; untraced but single symptom.
+565	one	1	-	Both forms fail at the same wrapper naming in CodeGen.functionalMethodWrapper, duplicate entry.
+570	one	1	-	Checker per-provider loop skips object expressions; codegen stop is told as row 375's cross-reference.
+575	one	1	-	One conflict: RR64 coerce(NN32) makes operators ambiguous; contested design of that single point.
+579	several	2	Brackets and truncate refused as ambiguous coercion QQ/RR32 || even of natural numeral not applicable to Integral	Two different error messages from different checker code: ambiguous coercion versus not applicable; each fixable apart.
+587	one	1	-	Elided function-expression return type gives BOTTOM under walk; thunkF is the same defect.
+589	one	1	-	Generic not applicable at dispatch without bound in unification; choice and load comparison share the one repair.
+591	several	2	Unmeetable two-bound parameter instantiated at BottomType where unfixed or bounded only above || lone two-bound parameter call stops 'Cannot unify Red with Round'	Two distinct behaviours and error outcomes (silent BottomType versus unification error), through different paths: instanceOf/rechecks versus unification; each testable apart.
+592	one	1	-	One deliberate walk departure on bound-mentioned parameters; compiled difference and open question are about the same behaviour.
+594	one	1	-	One compiled NoSuchMethodError for self not first; location untraced but single behaviour.
+595	one	1	-	Single library breach: Reflect not below any listed type of Type's comprises.
+596	one	1	-	Five programs share one defect, extending Exception directly; one repair kind.
+597	one	1	-	Walk's ComprisesCheck ignores object expression extends; both described cases fail at that one place.
+598	one	1	-	One missing half of walk's ComprisesCheck; compiled checker refusal is comparison.
+604	one	1	-	All four uses refused by the one VarRef rule over missing ImmutableArray; codegen is F-390, a separate row.
+609	one	1	-	One completion flaw of :b:c in RangeInternals; array and string inherit it.
+611	one	1	-	Walk's Meet Rule check skips symbolic operators via validOp; other mentions are context.
+612	one	1	-	One walk inference gap: rechecks parameter not given its bound; workaround is a note.
+613	one	1	-	Positive finding pinning one behaviour; open question concerns the same joint-solving behaviour.
+615	one	1	-	One pinned walk behaviour about override across paths; open question is the same point.
+616	one	1	-	One walk unification failure on two upper bounds; compiled death is row 559's.
+639	one	1	-	One harness rule blocks failing-message tests; assert, deny, fail all through it.
+640	one	1	-	One stack overflow of forked operands at default stacks; call-argument case is the same fork mechanism.
+641	one	1	-	One defect: inATransaction check emitted outside atomic; variable kinds are sites of the same cost.
+DONE

@@ -1,0 +1,26 @@
+1117	one	1	-	One behaviour at one place, or one mechanism; notes add facts, sites or workarounds.
+1119	one	1	-	One behaviour at one place, or one mechanism; notes add facts, sites or workarounds.
+1120	one	1	-	One behaviour at one place, or one mechanism; notes add facts, sites or workarounds.
+1123	one	1	-	One behaviour at one place, or one mechanism; notes add facts, sites or workarounds.
+1126	one	1	-	One behaviour at one place, or one mechanism; notes add facts, sites or workarounds.
+1128	one	1	-	One behaviour at one place, or one mechanism; notes add facts, sites or workarounds.
+1130	one	1	-	One behaviour at one place, or one mechanism; notes add facts, sites or workarounds.
+1131	one	1	-	One behaviour at one place, or one mechanism; notes add facts, sites or workarounds.
+1132	one	1	-	One behaviour at one place, or one mechanism; notes add facts, sites or workarounds.
+1133	one	1	-	One behaviour at one place, or one mechanism; notes add facts, sites or workarounds.
+1134	one	1	-	One behaviour at one place, or one mechanism; notes add facts, sites or workarounds.
+1136	one	1	-	One behaviour at one place, or one mechanism; notes add facts, sites or workarounds.
+1137	one	1	-	One behaviour at one place, or one mechanism; notes add facts, sites or workarounds.
+1138	one	1	-	One behaviour at one place, or one mechanism; notes add facts, sites or workarounds.
+1139	one	1	-	One behaviour at one place, or one mechanism; notes add facts, sites or workarounds.
+1140	one	1	-	One behaviour at one place, or one mechanism; notes add facts, sites or workarounds.
+1141	one	1	-	One behaviour at one place, or one mechanism; notes add facts, sites or workarounds.
+1142	one	1	-	One behaviour at one place, or one mechanism; notes add facts, sites or workarounds.
+1143	one	1	-	One behaviour at one place, or one mechanism; notes add facts, sites or workarounds.
+1144	one	1	-	One behaviour at one place, or one mechanism; notes add facts, sites or workarounds.
+1145	one	1	-	One behaviour at one place, or one mechanism; notes add facts, sites or workarounds.
+1146	one	1	-	One behaviour at one place, or one mechanism; notes add facts, sites or workarounds.
+1147	one	1	-	One behaviour at one place, or one mechanism; notes add facts, sites or workarounds.
+1148	several	2	Library and test coercion bodies call methods against P-174 || Checker and walk accept method calls in coercion bodies	Library bodies can be rewritten apart from adding a static refusal; each fixes and tests separately.
+1149	unsure	2	LeftScalarRange left() answers Just only (the reproducer's case) || CompactFullParScalarRange left() failure in StrictEquivalenceRuleWalk	Note adds a second class's left() failing; whether one codegen bridge site repairs both is untraced. Tracing the AbstractMethodError source would settle it.
+DONE

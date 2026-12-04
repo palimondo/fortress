@@ -1,0 +1,26 @@
+38	one	1	-	One finding: user and library SQRT coexist.
+39	one	1	-	One defect: desugarer emits nullary reference; one place.
+40	one	1	-	One design limit; consequences are cross-referenced sibling rows.
+41	one	1	-	One finding: replacement route works.
+42	one	1	-	Both spellings fail at the import SimpleName grammar; one grammar fix.
+43	one	1	-	One finding: BIG MAX extension works.
+46	one	1	-	One finding: user reduction protocol is parallel-safe.
+47	one	1	-	One finding; the caveat is a cross-reference to row 100.
+48	one	1	-	One finding: natural order preserved.
+49	several	2	untyped binding fails in LHSEvaluator.forLValue || argument-position literal stays IUOTuple paste in Evaluator.forArrayElements	Two different error sites in different methods; each fixable and testable apart.
+50	several	3	ExprDisambiguator binds no generator variable for ArrayComprehension || walk forArrayComprehension is NI || no library big operator for array comprehension	Names three places: disambiguator, evaluator, library; each fixable apart.
+52	one	1	-	One finding: library Vector/Matrix carry user element types.
+53	several	2	+, scale, pmul throw CastError on ring-only element type || v DOT v fails overload dispatch	Cast failure in library methods and a dispatch failure for DOT are different places; DOT is also past the test's stop.
+54	one	1	-	One design limit: views extend Array1/Array2 not Vector/Matrix.
+55	one	1	-	One finding: user view extending Vector works.
+56	several	3	pair-of-ranges m[r0,r1] block commented out || mixed m[i,r] commented out || mixed m[r,j] commented out	Separate dead blocks in Array2; each can be enabled and tested apart.
+57	one	1	-	One finding: runtime-sized arrays dispatch as Vector/Matrix.
+58	one	1	-	One design limit in scale overload typing; workaround is a note.
+59	one	1	-	One defect on both paths: no reduction-variable semantics for parallel for.
+60	one	1	-	One finding: reduction expressions and generate are parallel-safe.
+61	one	1	-	One finding: spawn and val work under walk.
+62	one	1	-	Both are double-subscript output from the same underscore-subscript rendering rule.
+63	one	1	-	One defect: superscript swallows parameter list.
+64	one	1	-	One finding: postfix declaration renders correctly.
+65	several	2	SUM[m <- g] typeset as sum with limits || DOT typeset as cdot	Two constructs rendered by different typesetter rules; each finding checkable apart.
+DONE

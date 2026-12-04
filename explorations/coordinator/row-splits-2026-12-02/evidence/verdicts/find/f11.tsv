@@ -1,0 +1,26 @@
+316	several	3	left-hand Object form of || and ||| missing on compiled String || juxtaposition with a left non-String operand refused || compiled // inserts makeCharacter(10), walk uses lineSeparator	Operators are separate prelude declarations, and the // newline mismatch is a distinct behaviour needing its own test.
+320	several	2	codegen resolves api references to a class no component emits || Linker.whoIsImplementingMyAPI returns api name, so link and walk refuse	CodeGen/NamingCzar naming and Linker/GraphRepository lookup fail at different code sites and can be fixed and tested apart.
+321	one	1	-	Single recursion through defaultAsString/FValue.toString; one change repairs it.
+322	several	3	atomic block as later argument fails verification || try-catch as later argument fails verification || label block as later argument fails verification	forAtomicBlock, forTry and forLabel are separate methods, each fixable apart.
+323	one	1	-	One walk failure on singleton field initializer reading a later mutable; controls and row 1023 are siblings.
+327	one	1	-	One test line fails to bind the constant at ZZ64; fix is one edit.
+330	several	2	float floor and ceiling return float, spec says integer || brackets are ZZ64 under walk and RR64 compiled	Library signatures versus a cross-path mismatch of the brackets; each can be fixed and tested apart.
+331	one	1	-	Prelude declares non-parametric Nothing only; one prelude change repairs the refusal.
+339	one	1	-	One codegen naming defect (NamingCzar writes the same name for no parameter and for ()) behind the AbstractMethodError.
+340	several	5	typecase body coerced numerals crashes close method scope || if argument coerced to overloaded method parameter || named tuple clause spread into call || try then r = -1 compare coercion || label block joining numeral with ZZ32	Row lists many constructs with separate XXX tests failing at different codegen paths; each fixable apart.
+342	one	1	-	One defect: overload check not run on cache hit, caching order is its cause.
+343	several	2	walk leaves exported api variable undefined when library declares same name || no static error for two declarations of one name in one namespace	Walk binding in BuildApiEnvironment versus a missing checker error; separate areas and tests.
+344	several	3	compiler prelude lacks shared || compiler prelude lacks isShared || compiler prelude lacks localize	Three missing declarations, each addable apart.
+348	several	2	BOX and DOT spellings inverted on four fixed-size integer types || DOTTIMES not declared	Respelling existing operators and adding a missing operator are separate changes and tests.
+349	several	3	checked getters missing: 8 of 25 present, none on ZZ || no big || narrow widen signed unsigned returning argument missing	Distinct missing declarations, each addable and testable apart.
+350	one	1	-	IntegerOverflow carries no value; one constructor change at the throw sites, both paths.
+352	one	1	-	One missing checker test, throws-clause static check; codegen notes are context.
+353	one	1	-	Single missing forTryAtomicExpr in CodeGen.
+354	one	1	-	Single isApi/ellipsis test in TypeHierarchyChecker refuses the forms.
+357	one	1	-	One library api declaration against the ellipsis rule; repair waits on 354 sibling.
+359	one	1	-	One span defect: createSpan includes trailing comments; names derive from the span.
+363	several	2	asDebugString differs between paths || asExprString differs between paths	Two different methods with different outputs and separate prelude code, each fixable and testable apart.
+365	one	1	-	One codegen defect: union return descriptor with Object on stack; one VerifyError.
+367	one	1	-	One checker NYI in traitTypesCallable for union receivers.
+368	one	1	-	One refusal in native-wrapper generator; message wording is the same site.
+DONE

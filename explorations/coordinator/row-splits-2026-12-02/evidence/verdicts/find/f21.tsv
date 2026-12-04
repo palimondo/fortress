@@ -1,0 +1,26 @@
+919	unsure	2	Walk keeps FAsIf wrapper at local binding and if-branch value || NonPrimitive strips only top-level arguments, wrapper reaches varargs tuples	Binding/if-value site (Evaluator 109-116) and NonPrimitive strip site are different code; unclear if the tuple case is still open after row 921's fix. Probe a nested tuple.
+922	one	1	-	Single failure of a generic method call on an assumed receiver; compiled refusal is the same call.
+923	unsure	2	Library declares = only on pairs and triples, longer tuples compare by SEQV || Compiled prelude declares no tuple =	Compiled-prelude note may be a second missing declaration or just a history fact; settle by testing a compiled 4-tuple compare.
+928	several	2	JavaBufferedWriter lacks a comprises clause naming its native object || JavaBufferedReader lacks one	Two traits each need their own declaration and test; each can be fixed and closed apart.
+931	one	1	-	readChar and characters both fail through jbrRead's 16-bit read; one change repairs both.
+936	one	1	-	One load-check refusal from the cover cut by clauses of P and Q only; compiled run noted is correct.
+941	one	1	-	One internal error choosing an abstract functional method for assumed-type arguments.
+948	one	1	-	Plain writes not synchronised with atomic blocks on the compiled path; one mechanism, walk given as contrast.
+952	one	1	-	Walk's tryatomic runs flat inside atomic; one site, compiled is a cross-reference to row 353.
+953	one	1	-	ZZ32Vector element writes bypass the transaction; one mechanism, with a future note about unboxed stores.
+956	several	2	Fold leaves expression when the component writes no prefix minus or quotient operator || Fold leaves p.0/d, powers and CHOOSE beyond size limits	Operator-absent case and size-limit cases are different conditions in the folder; each can be fixed and tested apart.
+957	one	1	-	Numeral at a place typed by a type parameter is coerced at each evaluation; one site.
+962	one	1	-	One failure: size of 2^31 or more read as a ZZ32 value; open question is the same behaviour's fix.
+963	one	1	-	Typecase selector numeral checked without default; the 964 effects are consequences of fixing it.
+964	one	1	-	One getType throw on untyped binders; nested tuple case fails at the same place, both paths.
+965	one	1	-	One missing declaration of || with a Character first in the prelude.
+977	unsure	2	Walk generic call does not promote radix-point numeral beside QQ || Walk does not promote numeral beside a program's own number type	QQ and a user type with numeral coercion may fail at different places in walk's promotion; trace walk's inference code.
+978	one	1	-	Checker instantiates at a union and converts nothing; single behaviour.
+980	one	1	-	One behaviour: overflowing radix numeral defaults to Infinity with no check, same on both paths; open design question concerns it.
+982	one	1	-	Analyzer skips prelude-file calls; one test of the path produces all symptoms.
+983	one	1	-	One collection of static-parameter names as free variables; a repaired part told as history.
+984	one	1	-	One read-validation gap in nested atomic blocks on the compiled path.
+985	one	1	-	Nested reads recorded against the ended nested transaction; write and throw variants share this cause.
+986	one	1	-	One demo overflow on random data; the PROD overflow note is the same behaviour.
+987	one	1	-	Analyzer's name set never shrinks; both symptoms come from the same declaration-order test.
+DONE

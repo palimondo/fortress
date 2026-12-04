@@ -1,0 +1,26 @@
+1150	one	1	-	Both operators fail at one codegen overload check; walk departure is sibling row 237.
+1151	one	1	-	Checker types literal at union of numeral types; the QQ[3] note is the same rule.
+1152	several	2	Nullary-large QQ to RR64 conversion yields NaN || Open question: how a QQ should round (spec silent)	CONTESTED: a library bug beside an open design question on rounding.
+1153	several	2	Compiled .test harness ignores unknown check keys || Walk load_ key reader ignores misspelt keys	Two different readers in FileTests (generalTestFailed vs loadRefusalKeys), fixable and testable apart.
+1154	several	2	Compiled checker lacks definite-assignment check || Walk NPE on read of unassigned var	Checker and walk are two areas, each fixable apart.
+1155	one	1	-	Walk applies operator to no arguments; one site, sibling row cited.
+1156	one	1	-	One join at Misc.scala:822-826 explains both examples.
+1157	one	1	-	One walk NPE at instantiation of generic object.
+1158	several	2	Tuple-branch null name in generateTypeReference (:6758) || Arrow-branch null name in generateTypeReference (:6787)	Two separate error sites in different branches of CodeGen.
+1159	one	1	-	Both subscripts missing from one api List declaration; one fix.
+1160	one	1	-	One thrownAtLoad check misses ProgramError.
+1161	one	1	-	Shift declared at unsized Array type; one limit.
+1162	one	1	-	Checker does not bind outcome; codegen refusal is sibling row 701.
+1163	one	1	-	One refusal in Evaluator.forMathPrimary.
+1164	one	1	-	One bindByPosition binding of _.
+1165	one	1	-	One reachability decision in the checker.
+1166	one	1	-	One verifier failure of the try frame.
+1167	one	1	-	One missing getDefault declaration in Condition api.
+1168	several	2	GenGenerator generate return type not subtype of Gen's || Random's ill-formed types at its bounds	Two distinct library components' errors, each fixable apart; Random is also row 1095's area.
+1169	one	1	-	SUM and BIG MAX share one codegen path for nullary big operators.
+1170	one	1	-	map and ivmap share one missing narrowed method at Array's schema.
+1171	several	2	Read w[i,j] on object below Matrix calls missing subscript method || Write m[i,j] := reaches offset at boxed pair, missing	Read and write fail at different methods and sites, fixable and testable apart.
+1172	one	1	-	One declared return type mismatch in FileSupport.
+1173	unsure	2	Codegen writes opened size name n#k into classes || MethodInstantiater NumberFormatException parsing n#1	Likely one cause; unsure whether MethodInstantiater failure needs its own fix; trace it to settle.
+1174	one	1	-	One checker arity mismatch on rank-2 put.
+DONE

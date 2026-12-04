@@ -1,0 +1,26 @@
+1034	several	3	api prints and writes no file without -out || replaces existing file without error || declares what another exported api declares	Three tool behaviours, each departing from the Working Draft; each can be changed and tested apart.
+1035	one	1	-	One codegen defect: the importer's call names a class the component does not emit.
+1036	several	2	walk: generic function at declared arrow return type stays generic || walk: generic function bound to arrow-typed object field stays generic	Return form and field form fail at different binding sites; test holds only the return form, field is a probe.
+1037	one	1	-	One checker defect on the generic diamond; the open question is whether it is a defect at all, same place.
+1040	one	1	-	One walk behaviour: catch clause takes an exit; compiled behaviour is the reference.
+1041	one	1	-	One question: whether a stale exit is a catchable LabelException; both paths' behaviours turn on it.
+1042	one	1	-	One difference in which label evaluation an exit leaves; contested reading, one behaviour.
+1044	one	1	-	One walk load-check defect where an unwritten return type reads as Any; ZZ64 variants are the same place.
+1048	one	1	-	One checker defect in meetingInstances for tuple domains.
+1049	one	1	-	One walk load-check defect over arrow-type domains.
+1054	one	1	-	One codegen defect in the dispatch method for a pair parameter.
+1055	one	1	-	One codegen defect in constructor/factory tuple parameter passing.
+1056	one	1	-	One codegen defect in the call of a generic operator at a tuple operand.
+1059	several	2	prelude RR32 declares no =/= || prelude RR64 declares no =/=	Two missing prelude declarations on two types; each can be added and tested apart.
+1063	one	1	-	One checker crash on an Id gap bound as a parameter.
+1064	unsure	2	disambiguator binds undefined names in tuple typecase arm over Any || compiled checker refuses that arm as unreachable with Any selector	Second behaviour is checker refusal; unclear whether it is a separate defect or part of the contested form. Settle by testing a fix of binding.
+1067	several	2	single-name typecase clause stored at guard type (bindAndGenerateClauseBody) || tuple-pattern element stored at guard type (bindElementsAndGenerateClauseBody)	Two methods store the name wrongly; each can be fixed apart, and the XXX test covers only one form.
+1069	one	1	-	One flaky test under load.
+1070	one	1	-	One codegen defect: typecase arms not cast to the union's common type.
+1071	one	1	-	One checker defect: self typed Q & {R} has no getter; the conditional form fails at the same place.
+1072	one	1	-	One checker defect in traitTypesCallable dropping VarType conjunct; codegen repair noted as the same fix.
+1073	several	2	checker accepts object inheriting two same-name getters of different types || compiled typecase receiver picks first owner with getter, differing from walk	Checker overloading omission versus codegen owner choice in a typecase arm; different areas, fixable apart.
+1077	one	1	-	One walk defect: matrix type subtypeOf bug at println; compiled refusal is row 24.
+1079	one	1	-	One library design limit: array1 typecase loads classes of all arms.
+1080	one	1	-	One codegen failure on a tuple argument at an Any parameter.
+DONE

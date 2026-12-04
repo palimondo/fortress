@@ -1,0 +1,26 @@
+66	one	1	-	One identifier-rendering rule guard; workaround and probes are notes.
+67	one	1	-	One hard-coded flag pair in bin/fortress.
+68	one	1	-	One parser check on component name versus file name.
+69	unsure	2	typecheck uses CompilerLibrary so interpreter programs fail || typecheck-old dead mode stops at 'Java type checker is gone'	Second is stated only 'by reading'; running typecheck-old would show if it is a separate defect.
+70	one	1	-	Positive finding; the uncovered cases are cross-referenced to other rows, history is fixed part.
+71	several	8	prelude lacks ZeroIndexed || LexicographicOrder || Comprehension || BigReduction || MonoidReduction || Indexed || ImmutableArray || Array	Each missing prelude declaration can be added and tested apart.
+74	several	2	no generic BIG operator over Generator[\T\] at any T || no user-declared reduction object at own element type	Two missing facilities, each fixable and testable apart.
+75	one	1	-	One declaration mismatch, RR64 versus ZZ64, in the prelude.
+76	one	1	-	One token in CompilerBuiltin.fss; row says so.
+77	one	1	-	One checker subtype failure at three calls; overload case is sibling row 78.
+78	one	1	-	One checker applicability failure at three calls; method case is sibling row 77.
+82	several	2	compiler prelude declares no Thread object, so t.val() is refused || Thread's runtime helpers raise FailCalled 'spawn is not compiled yet'	Declaration gap (checker) and runtime helper gap are separate; row says switch-over does not close it.
+83	unsure	2	nat-generic mis-unify through exported API under walk, unreproduced || compiled path: Array1 is undefined in the prelude	Settled by whether the compiled Array1 gap has its own row; the walk claim is contested, no reproducer.
+85	one	1	-	One parser limit on prefix operator as second juxtaposition operand.
+86	one	1	-	One lexer rule taking /| as one token.
+88	one	1	-	One tight-infix resolution of the first bar; row 87 and row 9 separate.
+89	one	1	-	One precedence check at Resolver.java:598-601; MOD/+ is same check.
+90	one	1	-	One lexing of !: after postfix operator declaration.
+91	one	1	-	One walk bug report for b.f(3); the gap is the diagnostic.
+92	one	1	-	One shadowing check, checkForShadowingVar; api parameter meets the same rule.
+93	one	1	-	Positive finding: prime identifiers are legal; one finding.
+94	several	2	bare pi missing from default library, only Constants RR64, not RationalValueTimesPi || Unicode pi name undefined	Missing name versus missing Unicode spelling fail at different places and can be fixed apart.
+95	several	2	no Unicode infinity token, Syntax Error || INFINITY, INF and bare infinity names undefined in default library	Lexer/parser gap and library declaration gap are different areas.
+96	one	1	-	Map and list comprehension both fail at CovariantCollection.fss:43; one place.
+97	several	2	walk's Meet Rule check refuses unrelated non-excluding overloads at declaration || the meet's declaration cannot be written, BottomType undefined	Refusal and inability to write the meet can be fixed and tested apart.
+DONE

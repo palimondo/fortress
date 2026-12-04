@@ -1,0 +1,26 @@
+724	one	1	-	Single cast failure in OverloadSet.getFunctionToCall; one change repairs it, including the trait case.
+725	one	1	-	All symptoms come from coveredByParts not splitting where static parameters exist; the extra refused-object case is the same code.
+728	one	1	-	Walk's Constructor.checkForDef/definedBelow refusal; compiled-path refusals are the cross-referenced row 725.
+729	several	2	array1 factory builds plain array at non-number element types || array2 factory builds plain array at non-number element types	Two factories at different library places (FortressLibrary.fss:2597 and :2984), plus an unsettled spec/bound design question.
+735	one	1	-	Both symptoms come from one keyed putIfAbsent in Constructor; extends order decides; DelegatedIndexed is a consequence.
+744	one	1	-	One walk refusal in DottedMethodApplication.typeApply; the rest is notes and workaround.
+745	one	1	-	One failure message in one suite run, at Set.fss:124; the two tests share it and pass alone.
+746	one	1	-	One deliberate walk reading in forIf/maybeType of if on a Maybe.
+747	one	1	-	One checker typing of fail's result-only T in a reduction body's else branch.
+751	one	1	-	One opening in pSubInner's trait case through the arrow range; the types and sizes forms are one fix.
+752	one	1	-	One checker decision not to open a comprises-where parent through a subtrait.
+754	one	1	-	One load check in BuildEnvironments reads the where variable without its bound.
+755	one	1	-	Type and size faces both fail in BuildTraitEnvironment.forFnDecl3 not seeing where variables.
+756	one	1	-	One crash in TypeAnalyzer.staticParam on an unopened where variable; the size face is accepted.
+757	one	1	-	One staleness test in GraphRepository takes analysis cache as done and never checks the jar.
+760	several	2	object declares generic dotted method beside plain one: Missing type T in GenericMethod.finishInitializing || same pair declared in a trait the object extends: InterpreterBug, no Top Level environment	Two error messages from different code: own-object pair and inherited-trait pair; a fix of the first can leave the second.
+762	one	1	-	One evaluation of the bound without the trait's static parameters in createSymbolicInstantiation, at load or first instance.
+763	unsure	2	bool static argument at an instance type names true as a class || written bool static argument at a generic function call	Same missing-descriptor cause is likely, but the written-argument path is untraced; tracing RTTI creation would settle it.
+764	one	1	-	One ClassCastException in FnNameInfo.normalizedSchema; 763 is a sibling row.
+767	several	2	checker does not infer a size written inside an operation (TypeAnalyzer.pEqv) || walk does not unify it either (IntNat.unifyStaticArg)	Two areas with separate code and separate tests, checker and walk.
+769	unsure	2	export check demands one equal-header declaration, not a set covering the type || left-out return type of a set member is not taken	Second may be the same existsMatching code, or a separate return-type rule; reading the return-type code would settle it.
+770	one	1	-	One export-check mismatch of a trait's and an object's functional method; the no-comprises variant fails alike.
+772	one	1	-	One missing coerce from ZZ32 in the prelude's RR64; function and trait-method cases both follow.
+773	one	1	-	One checker defect: a conditional extension's condition is not checked at a dotted call.
+774	several	2	walk reads extends entry under where as holding at every instance || compiled run time type test does the same	Walk (Constructor.boundsUnread) and the compiled run time are two areas, each fixed and tested apart.
+DONE

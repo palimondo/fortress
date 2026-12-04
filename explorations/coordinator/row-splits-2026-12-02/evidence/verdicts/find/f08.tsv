@@ -1,0 +1,26 @@
+221	unsure	2	matrix generator flattens, so +/m reduces over cells || reproducer r13_generator stops at AplCore.fss:42 after rename	Second stop after the rename is unexplained: unclear whether it is a separate defect; reading the failing line would settle it.
+222	one	1	-	One finding: template may hold unescaped host operators; caret is a sibling row.
+223	one	1	-	Computed shape unparsable follows from fixed-rank grammar productions; repair note is one design.
+224	one	1	-	One finding: parameter arrays are mutable through the parameter; narrowing notes are consequences.
+225	one	1	-	One finding: overloading on index rank is accepted via the excluding pair; declaration count is cost.
+226	one	1	-	One finding: row view object is an AnyVector; library half is a sibling row, aliasing is a cost.
+227	one	1	-	One rule: every symbol of a bounded comment tail needs the hash; same cause.
+229	one	1	-	One defect: unmatched expander use is read as identifier; partial-match behaviour is contrast.
+231	one	1	-	Both INDEX and LENGTH ERROR are the same requires-contract mechanism; rank error is a sibling row.
+232	one	1	-	One finding: remaining glyphs are plain terminals; the bar escape and delimiter non-collision are same parser behaviour.
+233	several	3	relational and boolean glyph infix declarations returning arrays || dyadic declaration for circle-bar beside monadic || prefix declaration for star beside infix	Three separate operator declarations accepted; each can be tested and fail apart.
+234	one	1	-	One finding: untyped lambda dispatches on argument rank at the call.
+235	one	1	-	One defect: gap greediness inside delimited rule; workaround is a note.
+236	one	1	-	One defect: rule order, parenthesised rule must stand above the plain one.
+237	several	2	component opr with library parameter types but other result type wins under walk || postfix colon component opr not reached beside library one	Different behaviours: the first component wins, the second library wins; each fixable and testable apart.
+239	one	1	-	One defect: expander use cannot be a juxtaposition operand; diagnostic is a sibling row.
+242	one	1	-	One defect: Id gap rejects underscore; Identifier.rats lacks it.
+244	one	1	-	One cause: newline becomes required line break in translator; both seen cases fail there.
+245	one	1	-	One finding: zero-parameter lambdas over a frame stack; cost is a measure.
+246	one	1	-	One finding: rank 3 joins rank dispatch family with view objects; the missing Vector analogue is a sibling row.
+248	one	1	-	One finding: result rank read off first cell by overload resolution.
+249	one	1	-	One finding: no scalar times operator declared; the later TIMES declaration is an unrun note.
+250	one	1	-	Both characters fail at one place: not in the macro language SpecialChars list.
+251	one	1	-	One defect: tuple pattern in a parameter list is a syntax error.
+252	several	3	overload family dispatches on tuple arity and tuple result type || tuple holds values of three APL ranks || lambda of several parameters binds one tuple-valued argument	Dispatch, result typing and lambda binding are different mechanisms; each tested apart.
+DONE

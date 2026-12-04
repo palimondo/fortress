@@ -1,0 +1,26 @@
+869	several	2	Object whose where clause introduces variable refused under walk || Trait with where-variable refused under walk at S[\O\](O)	Object and trait forms are separate constructs that load at different places; each can be fixed and tested apart.
+870	one	1	-	Same cast in SingleFcn.createSymbolicInstantiation via Constructor.finishInitializing; generic object method is the same failure.
+871	one	1	-	Overloading check ignores where bounds; the h-pair note is a cross-reference to row 537.
+876	one	1	-	Drawing advances pedigree of an unrestored current task; one runtime defect.
+877	one	1	-	FlatString and JavaString share one site, StaticNativeApp.javaFor.
+878	one	1	-	One linker NPE from the component name clash.
+880	unsure	2	nextUp of -0.0 wrong in double path || nextDown of 0.0 wrong in float twin	Double and float twins sit at different lines of DirectedRounding; unsure whether one shared fix. Check if float code is a separate copy.
+882	one	1	-	One static flag set by repository; parse and api both suffer from it.
+883	one	1	-	Repeated parsing of one component by one parser path; a cost.
+884	one	1	-	macroParse via parseWithGrammars applies no rewrite; one site.
+885	one	1	-	NN32, NN64 and Char all fail at soleMethod in one rewrite.
+886	one	1	-	Own Char and UnsignedLong fail at the same simpleName/transfer matching.
+890	several	2	finally skipped when uncaught or forbid exception leaves try || finally skipped when exit leaves try to enclosing label	Exception paths fail at the forTry rethrow site; exit out of the try is a different mechanism.
+891	one	1	-	One handler without rethrow in forTry causes the VerifyError.
+892	several	2	Compiled checker accepts non-test calling test || Walk accepts non-test calling test	Checker and walk are two areas; each can be fixed and tested apart.
+893	one	1	-	Walk load check misses extender rule; the self-parameter reading is the same cause.
+894	one	1	-	One checkFancyRule refusal; contested whether it is a rule.
+896	one	1	-	Empty key, string or EmptyString, reaches one binding and one Java exception.
+904	one	1	-	Helpers print through System.out with the platform encoding; one cause.
+908	one	1	-	RR64 and RR32 declared on adjacent lines of one prelude, same defect.
+912	one	1	-	Size, index, slice and iterate all rest on FlatString units; one root.
+913	several	3	FlatString cmp orders by units via compareTo || trait String CMP compares get units || compiled JavaString < via jCompareTo	Three separate declarations at different places, plus contested design; each can be fixed apart.
+914	several	2	Walk upto and beyond raise EmptyReduction past U+FFFF || Compiled prelude beyond cuts one unit early	Walk library code and compiled prelude are two areas with separate fixes.
+917	one	1	-	One codegen failure of a native binding in a juxtaposition.
+918	one	1	-	One checker acceptance of an unexcluded pair.
+DONE

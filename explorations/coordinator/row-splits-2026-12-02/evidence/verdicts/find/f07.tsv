@@ -1,0 +1,26 @@
+196	one	1	-	Gap left of = and := fails at one AssignLeft production.
+197	one	1	-	Repeated-gap splice works; elision limit is the cross-referenced row 274, not counted.
+198	one	1	-	One grammar absorption of enclosure and coordinate vectors; the cost is a note.
+199	one	1	-	One limit: flat carrier cannot hold nested arrays; price is the same redesign.
+200	one	1	-	Both escapes refused at the same Literal.rats site.
+201	one	1	-	One finding: Id gap works in lambda parameter.
+202	several	3	Id gap as whole template: AssignLeft null text || Juxtaposed: Transform.forVarRef null apiName || Parenthesised: MacroError cannot parse	Three forms fail with different errors from different code.
+203	one	1	-	One keyword-promotion of terminals; workaround is a note.
+204	one	1	-	One finding: hygiene gensyms binders.
+205	one	1	-	One finding: literal-name assignment works.
+206	one	1	-	One finding: host-declared variables visible both sides.
+207	one	1	-	Both cases give the same already-declared error from host scoping.
+208	one	1	-	One finding: statements; the comment bound is cross-referenced to row 227.
+209	several	3	Newline-terminated form works || Consuming NEWLINE eats statement separator mid-block || Neither NEWLINE spelling works in argument list	Positive finding plus two separately bounded failures at different probe sites.
+210	one	1	-	One cause: optional whitespace w crosses line breaks.
+211	one	1	-	One cause: preparser token scan stops at ** with no end anchor.
+212	one	1	-	One finding about # whitespace deletion.
+213	unsure	2	Undefined-name error span lands in grammar api || Unification error span lands in grammar api	Both are expansion spans; unsure whether one span-assignment change repairs name and type errors. Settle by locating span source.
+214	one	1	-	One finding: rank overloading works.
+215	one	1	-	One finding: api opr reaches importer.
+216	several	3	Comma takes no operator declaration || Enclosers ⌈ ⌊ take no declaration (unmatched delimiter) || Prefix | declared but use is Syntax Error	Different errors at different parser sites.
+217	one	1	-	One lexer rule: (* opens a nested comment in code and comment text.
+218	one	1	-	One finding: comparison glyph redeclaration works.
+219	several	2	Walk dispatches Char array in rank-overloaded family || Compiled path lacks Array, Vector, Char in prelude	Finding for walk plus a separate compiled-path limitation.
+220	several	2	Requires contract fires through macro expansion as CallerViolation || Library Vector.+ single nat gives dispatch failure, no contract attachable	Finding plus a separate limit in the library's own method.
+DONE
