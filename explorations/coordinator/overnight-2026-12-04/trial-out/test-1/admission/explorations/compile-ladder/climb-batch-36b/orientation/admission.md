@@ -1,0 +1,55 @@
+# Climb batch 36b: admission to the orientation
+
+The brief: `explorations/coordinator/tools/orientation/admission.md`. The orientation: `.claude/skills/fortress-repo/references/revival-changes.md` at `c09dcf8ad`. The entries were read with `facts-extract.sh`, the rows with `facts-extract.sh 'ledger:N'`. The landing's main change is rung F's: the one library's eight number types now declare the getter `asRR64`, and no type declares `asFloat` (F-324).
+
+## The entries
+
+| Entry | Home | Admitted | Reason |
+|---|---|---|---|
+| F-53 | `compiler.md`, "The checker's time"; the distance belongs to the `coordinator` skill's `references/batch.md`, which F-53 names | no | A measurement of the gate, not a picture of the language. `SKILL.md`, "How a program runs", already says that the count stage shows a total of 0. |
+| F-240 | `compiler.md`, "The checker's time" | no | A timing. The part's "about 80 to 180 seconds" holds the 140 s. |
+| F-324 | the orientation, "Numbers" | yes, as the ground of R1, R2 and R3 | The one library now declares `getter asRR64(): RR64` on each of the eight types, and no type declares `asFloat`. So the orientation's one-library departure (`asFloat(self)`, "write `asFloat(x)`") and its two other `asFloat` spellings are false. It is no new correction: the passage's first sentence already gives `x.asRR64` (P-165). For the skill writer, outside the orientation: `library.md`, "The curator's decisions on the library", second bullet, "`ZZ64` converts into `RR64` only explicitly, by `asFloat`", is false now. `compiler.md`, "Traps of the compiled path", row 442's bullet, "The prelude has no `asFloat`", is true but names a conversion that no library declares now. Row 1152 (CONTESTED), opened by this landing on `QQ`'s getter, is cited by no entry of the list. It fails silently (`NaN`), but only where a rational's numerator and denominator both pass 2^1024, so it is not the every-area exception. |
+| F-336 | `compiler.md`, "Natives" (a helper's raise) | no | Compiled run time only. Its defect, row 1103, is FIXED. `compiler.md`, "Traps of the compiled path", still has a bullet on row 1103 ("an exception object without value parameters that a helper raises is a second instance"). That bullet rests on a closed row: it goes (P-180), by the skill writer. |
+| F-353 | `compiler.md`, "The compiler's prelude, until the switch-over" | no | The second set of run-time classes is a build mechanism of one area. The section already states it. |
+| F-396 | `compiler.md`, "The compiler's prelude, until the switch-over" and "What the compiled path cannot compile yet"; its departures are rows 1098 (CONTESTED), 1137, 643, 1138, 1140, 1149 and 1151 (NEGATIVE-VERIFIED) | no | Compiled path under the one library only. Each departure fails loudly: `NoSuchMethodError`, `VerifyError`, `AbstractMethodError`, or a static refusal. So none is the silent every-area exception. |
+| F-401 | the defects that it closed, rows 1039, 1110 and 1111 (FIXED); the late exit is row 1041 (CONTESTED, open), which `compiler.md`, "Traps of the compiled path", already states | no | Both paths now follow the specification (`atomic.tex:59-63`): an exit keeps the writes, and an exception discards them. No failure on record shows a worker who assumed otherwise. The workers who met the old behaviour met a defect (home 1). Row 1041 fails loudly (an uncaught `LabelExit`). |
+| F-403 | the orientation already states it: "Traits and objects", "Where a type declares no `=`..." ("The interpreter's library declares it and its negation `≢` (`NEQV`) for booleans only, so on other values each is a type error"); row 1118 goes to `interpreter.md`, "What walk checks" | no | Already stated, and F-403 makes nothing in that passage false. Row 1118 (NEGATIVE-VERIFIED) fails loudly, with an `InterpreterBug`. |
+| F-410 | `compiler.md`, "What the compiled path cannot compile yet" | no | Compiled run time under the one library only. Its rows 1101 and 1102 are FIXED. That section's bullets on them (`u.asString` in a generic body; the placeholder 'Bogus value from FValue.asString()') rest on closed rows: they go (P-180), by the skill writer. Climb batch 36b's `RECORD.md`, "Left for the coordinator and the skill writer", names them too. |
+| F-411 | `library.md`, "Designing a change" (the one library's top-level form for the boolean operators); `compiler.md`, "The compiler's prelude, until the switch-over" (the prelude has no `majority`) | no | A call reads as the specification writes it, `a ⊕ b` or `majority(a, b, c)`, so no worker writes anything differently. Row 1121 is FIXED. |
+| F-323 | `interpreter.md`, "Natives", and `compiler.md`, "Natives" | no | The library's native bindings, one area. Row 872 (NEGATIVE-VERIFIED) fails silently (it keeps the low 16 bits). But only a `Char` past U+FFFF that is made into a string reaches it, so it is not a defect that workers in every area meet. |
+| F-311 | `interpreter.md`, "Natives", and `compiler.md`, "Natives" | no | Which helpers the getters name; walk's values are unchanged. One area. |
+| F-151 | `library.md` (the arrays' element bound) | no | One area. The orientation's "Numbers" sentence on `array1` and `array2` (a `Vector` or a `Matrix` only at the eight number types) agrees with it. |
+| F-168 | `specification.md` | no | The specification's text. The orientation's "Numbers" already states flat siblings and `x.asRR64`. |
+| F-109 | `gate.md`, "The suite on the compiled path" (both files are in step 7's list under the one library); `compiler.md`, "The compiler's prelude, until the switch-over" | yes, as the ground of R1's second sentence | The prelude declares a method `asRR64()` on `ZZ32` and `NN32` only. That is the "Until the switch-over" limit that replaces "has no `asFloat`". |
+| F-299 | `interpreter.md`, "Natives" (F-299 names it) | no | Walk's natives loader, one area. Row 864 fails loudly. Row 846 fails silently, but only a program that binds a native over `String` reaches it. Row 551 is cited by the orientation ("Traits and objects", "A `comprises` clause speaks of values"). It is still NEGATIVE-VERIFIED, and this landing does not change it. |
+| F-308 | `compiler.md`, "Natives" (the transfers, which it already states) | no | One area. Rows 885 and 886 are loud refusals. |
+| F-310 | `interpreter.md`, "Natives" | no | `RR32`'s bindings, one area. |
+| F-313 | `compiler.md`, "Natives" | no | Compiled printing and negation of `NN32` and `NN64`, one area. Row 886 is a loud refusal. |
+| F-345 | `specification.md`, "Changing the text: the revision form" (Appendix I) | no | The specification's text. The orientation's "Numbers" already states the numeral rules that the chapter now gives. |
+| F-342 | the orientation, "Numbers", "A numeral converts where it stands", third paragraph | yes, admitted correction A1 | Default assumption: a numeral cannot take a getter, because "a numeral type has no getters" (the orientation's own sentence, "A numeral converts where it stands"). Correction for revived Fortress: a numeral, or a folded quotient of numerals, as a receiver takes its default type. So `(2.5).asRR64` is `RR64`'s getter and `(1/256).asRR64` is `QQ`'s, on both paths (P-173; F-342; `tests/expTest.fss:22`). Mistake prevented: code bent to avoid a getter on a numeral, and a question to the curator. Evidence, a failure on record: rung F of this batch read the orientation's sentence as forbidding `(3.5).asRR64`. It rewrote around it, binding values to `RR64` variables first (`compile-ladder/rung-as-rr64-getter/REPORT.md`, decisions D3 and D5). It filed F.worker.3 for the curator (`PLAN-history.md:3600`), which P-173 answers (`reviews/batch-36b-review.md:359`). The cause is the orientation's own wording, so the fix is a few words beside it, not a new rule. The sentence "a numeral type has no getters" stays true (the review, `:346`). |
+| P-165 | the orientation, "Numbers", "`Number` declares nothing (P-165)", which cites it | no | Only its citation changed (`traits.tex:430` to `:431`). The decision stands, and so does the passage's first sentence. R2's new wording, `x.asRR64 = y`, is P-165's own. |
+
+## Admitted correction
+
+**A1, ground F-342.** "Numbers", "**A numeral converts where it stands (P-173).**", third paragraph, which opens "Elsewhere the numeral takes its default". Its second and third sentences become:
+
+> Elsewhere includes an untyped binding, a receiver, `Any`, `Object`, `Number`, `Index` and an unbounded type parameter. So `n = 3000000000` is a `ZZ64`, `Cell(0.5)` is a `Cell[\RR64\]`, and `(2.5).asRR64` is `RR64`'s getter.
+
+## Passages to rewrite
+
+The passages were found with `git grep -n -w -e F-324 -e P-165 ...` (line 112 only) and with `git grep -n asFloat` (lines 93, 112, 116). No passage cites another entry of the list, or any row that the entries cite, except row 551 (open; below).
+
+- **R1, ground F-324 and F-109.** "Numbers", "**`Number` declares nothing (P-165).**", second and third sentences, from "The one library departs: each declares `asFloat(self): RR64` instead". Both paths now declare the getter, so the departure, and its "write `asFloat(x)`", are false. The prelude sentence names a conversion that no library has. Replace the two sentences with: "Until the switch-over, the compiler's prelude declares it only on `ZZ32` and `NN32`, as a method `asRR64()` (F-109; `compiler.md`)."
+- **R2, ground F-324 (wording P-165's).** Same passage, the sentence from "To compare values across types at known types, write `asFloat(x) = y`". Write `x.asRR64 = y` in place of `asFloat(x) = y`.
+- **R3, ground F-324.** "Numbers", "**`/` on two integers answers a `QQ`.**", the sentence from "No coercion carries a `ZZ64` into `RR64`". The words "with the one library's `asFloat`, as `asFloat(s) / asFloat(n)`" become "with its getter, as `s.asRR64 / n.asRR64`".
+
+## Passages that stay
+
+- "Numbers", "A numeral converts where it stands", "No numeral value exists when a program runs, so a numeral type has no getters, no `asFloat`, ...". Still true, so no rewrite is owed. After the landing, "no `asFloat`" names a method that no type declares.
+- "Traits and objects", "A `comprises` clause speaks of values (P-60)", "At load, walk checks extenders only against the clauses of the program's main component (row 551)". Row 551 is open (NEGATIVE-VERIFIED). The passage states the defect without a workaround, and this landing does not touch it.
+
+## Outside the list
+
+The landing also changed rows 579, 1000, 237 and 1150, and opened row 1152. No entry of the list cites them, and the orientation cites none of them: `git grep -w` matches "1000" only inside `1/1000`. So they were not judged here.
+
+For the skill writer, one point to check while editing `compiler.md`, "Traps of the compiled path". That section says to write `i.asRR64` against the prelude. The prelude declares the method `asRR64()` (`CompilerBuiltin.fsi:268`, `:327`), and its one compiled test writes `k.asRR64()` (`compiler_tests/NumberObjectsCompiled.fss:90`). No run here settles whether the getter spelling compiles against that method.

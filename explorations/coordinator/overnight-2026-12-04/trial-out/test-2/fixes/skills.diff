@@ -1,0 +1,192 @@
+diff --git a/.claude/skills/fortress-repo/SKILL.md b/.claude/skills/fortress-repo/SKILL.md
+index 8ef17d62a..73825c777 100644
+--- a/.claude/skills/fortress-repo/SKILL.md
++++ b/.claude/skills/fortress-repo/SKILL.md
+@@ -77,7 +77,7 @@ Walk then interprets the tree. The tree has no static types, so walk finds a typ
+ 
+ `fortress compile` runs the same phases with the static type checker, in Scala, switched on. After the phases, the code generator writes JVM bytecode into a jar. A type error stops the compile.
+ 
+-Each path has its own library today. With `FORTRESS_LIBRARY=one`, `fortress compile` reads the one library instead, and a program compiled so does not run yet (`references/build-and-caches.md`, "The caches"). At the switch-over, the compiled path moves onto the interpreter's library, and the compiler's prelude, three files of its library, is deleted (`references/compiler.md`). The compiled checker already finds no error in the interpreter's library. For the `FortressLibrary` component, the count stage shows this as a total of 0 (`references/compiler.md`). The switch-over waits for walk's natives: each function that the interpreter's library binds with `builtinPrimitive` (`references/interpreter.md`, "Natives") must first have a binding that the compiled path runs.
++Each path has its own library today. With the environment variable `FORTRESS_LIBRARY=one`, `fortress compile` reads the one library instead, and a program compiled so does not run yet (`references/build-and-caches.md`, "The caches"). At the switch-over, the compiled path moves onto the interpreter's library, and the compiler's prelude, three files of its library, is deleted (`references/compiler.md`). The compiled checker already finds no error in the interpreter's library. For the `FortressLibrary` component, the count stage shows this as a total of 0 (`references/compiler.md`). The switch-over waits for walk's natives: each function that the interpreter's library binds with `builtinPrimitive` (`references/interpreter.md`, "Natives") must first have a binding that the compiled path runs.
+ 
+ ### The compiled runtime
+ 
+diff --git a/.claude/skills/fortress-repo/references/build-and-caches.md b/.claude/skills/fortress-repo/references/build-and-caches.md
+index 177ab9332..54fca52e7 100644
+--- a/.claude/skills/fortress-repo/references/build-and-caches.md
++++ b/.claude/skills/fortress-repo/references/build-and-caches.md
+@@ -70,7 +70,7 @@ All the caches are gitignored. A caches folder also holds:
+ 
+ Only these runs read `default_repository/caches`: `fortress compile`, `fortress run`, `fortress junit` (and `junit.sh`), `ant testOnly`, and a direct walk run. These runs use private caches (`-Dfortress.caches` and `FORTRESS_CACHES`), and need neither the library order nor warm caches: `harness-one.sh`, the gate's ladder regression (`gate.md`) and both ant suites. `harness-one.sh` keeps its private cache beside its scratch folder between calls (`tests-running.md`).
+ 
+-With `FORTRESS_LIBRARY=one`, a run that names no private caches folder uses `default_repository/caches-one` in place of `default_repository/caches`, because a caches folder holds one library's jars. Set the variable, not the property `-Dfortress.library=one` alone: the class path scripts read only the variable, so the compile writes to `caches-one` and the run reads `caches`: 'Could not load P'. No compile writes the one library's jars yet, so a program compiled with the variable dies at its first library class: 'NoClassDefFoundError: fortress/FortressLibrary$String' (ledger row 1062).
++With the environment variable `FORTRESS_LIBRARY=one`, each run that names no private caches folder, walk's too, uses `default_repository/caches-one` in place of `default_repository/caches`, because a caches folder holds the jars of a single library. Set the variable, not only the property `-Dfortress.library=one`. `bin/fortress_classpath` and `bin/run_classpath`, which build the class paths, read only the variable. So with the property alone, the compile writes to `caches-one`, and the run looks in `caches` and prints 'Could not load P'. No compile writes the one library's jars yet, so a program compiled with the variable dies at its first library class: 'NoClassDefFoundError: fortress/FortressLibrary$String' (ledger row 1062). Run the library order without the variable: its jars belong in `caches`.
+ 
+ ## The library order
+ 
+diff --git a/.claude/skills/fortress-repo/references/compiler.md b/.claude/skills/fortress-repo/references/compiler.md
+index 951379677..463ecf7f3 100644
+--- a/.claude/skills/fortress-repo/references/compiler.md
++++ b/.claude/skills/fortress-repo/references/compiler.md
+@@ -29,7 +29,7 @@ The phases differ too: walk turns off some desugarings that the compiled path ru
+ 
+ ## The compiler's prelude, until the switch-over
+ 
+-The compiled path uses the compiler's own prelude, unless `FORTRESS_LIBRARY=one` selects the one library: `LibraryBuiltin/CompilerBuiltin.fss`, `Library/CompilerLibrary.fss` and `Library/CompilerAlgebra.fss`. `Library/CompilerSystem.fss` is the compiled path's `System`.
++The compiled path uses the compiler's own prelude: `LibraryBuiltin/CompilerBuiltin.fss`, `Library/CompilerLibrary.fss` and `Library/CompilerAlgebra.fss`. With `FORTRESS_LIBRARY=one`, it reads the one library in their place. `Library/CompilerSystem.fss` is the compiled path's `System`.
+ 
+ Do not add a declaration to the three prelude files: the switch-over deletes them, and their tests stay. Two exceptions (P-37): its numeral types and coercions follow `revival-changes.md`, "Numbers", and a brief may ask to declare each built-in number type as one `value object`, the form that both libraries are to take. If a helper of `nativeHelpers/` that the one library binds is wrong, fix the helper's Java, even if the prelude binds it, and leave the prelude's text: its binding gives the fix. Change with it a compiled test that pinned the old result.
+ 
+@@ -71,7 +71,7 @@ Until the switch-over, a compiled test uses none of these. If a test needs one,
+ 
+ ## The runtime
+ 
+-- The class loader is `runtimeSystem/InstantiatingClassloader.java`. The revival has changed it for sizes, for the lock on a class's first load (ledger row 417), and to choose a call's opcode from the owner's class file without loading the owner (F-385). Before you investigate a failure while a class loads, read ledger rows 408 and 559, which name it (`records.md`, "Reading the record").
++- The class loader is `runtimeSystem/InstantiatingClassloader.java`. The revival has changed it for sizes, for the lock on a class's first load (ledger row 417), and to choose the opcode of a template's call from the called class's class file, without loading that class (`MethodInstantiater.java`, beside it). Before you investigate a failure while a class loads, read ledger rows 408 and 559, which name it (`records.md`, "Reading the record").
+ - The compiled code keeps each mutable variable in a cell (`compiler/runtimeValues/MutableFValue.java`), and an object's `var` field in a cell that the object holds. Before each read and write of the cell, the generated code asks `BaseTask.inATransaction()` (`runtimeSystem/`). Inside an `atomic` block, the access goes through the transaction. So the transaction tracks the variables that the block touches. From the switch-over, it also tracks each element of the one library's arrays, by array and index: `compiler/runtimeValues/FortressArrayStore.java` calls the transaction's methods `TXReadSlot` and `TXWriteSlot`. Walk does not run this class, so test an edit of it with `ArrayStoreJUTest`, beside it.
+ 
+ ## Natives
+@@ -114,7 +114,7 @@ The wrapper generator wraps every method of a class that it is given, the privat
+ - Numerals and sizes depart from `revival-changes.md`, "Numbers", in these ways:
+   - At a place whose type names a type parameter of its generic declaration, a numeral's coercion runs at each evaluation (ledger row 957). If the body needs the value at one instance only, bind it once, at a top-level variable whose type names no type parameter.
+   - Until the switch-over, `RR64` converts only an `RR32` and a numeral, and `RR32` only a numeral. So a `ZZ32` value where an `RR64` is expected is refused (ledger row 442). Write `i.asRR64` for a `ZZ32` value `i`.
+-  - At a binding without a declared type, the checker refuses a `try` whose block and `catch` clause end in numerals, as `x = try 4 catch e Exception => 5 end` (ledger row 1074). It also refuses a tuple binding to a `case` or a `try` whose branches are numeral tuples, as `(a, b) = case k of 1 => (1, 2) else => (3, 4) end` (ledger row 1075). Declare the types, as `(a, b): (ZZ32, ZZ32) = case ...`.
++  - At a binding without a declared type, the checker refuses a `try` whose block and `catch` clause end in numerals, as `x = try 4 catch e Exception => 5 end`: 'NaturalNumeral cannot be written in a program except as a parameter's type.' (ledger row 1074). It also refuses a tuple binding to a `case` or a `try` whose branches are numeral tuples, as `(a, b) = case k of 1 => (1, 2) else => (3, 4) end`: 'Right-hand side has type OR(...), but left-hand side is a tuple of 2 variables.' (ledger row 1075).
+   - A numeral with a radix point at a place that fixes no type, which rounds to an infinity at `RR64`, gives `Infinity`, as under walk (ledger row 980). Assert no value for it in a test.
+   - A `nat` or `int` parameter of 2^31 or more, used as a value, raises a `java.lang.Error` that no `catch` sees (ledger row 962). Assert no value for it in a test.
+   - As a `typecase`'s selector, a numeral keeps its own type, as `NaturalNumeral[\1,10,7\]`, so `typecase 7 of ZZ32 => ...` is refused as unreachable (ledger row 963). Bind the selector to a variable first, as `x = 7`, then write `typecase x of ...`.
+@@ -125,11 +125,12 @@ The wrapper generator wraps every method of a class that it is given, the privat
+ - On the compiled path, two `value` objects with a `var` field, built alike, are not strictly equivalent: `V(1) === V(1)` is `false` (ledger row 112).
+ - A reference to a generic function with one declaration, as `count[\F extends Object\](b: Box[\F\]): ZZ32`, takes its instance from the arrow type that receives it. Where the receiving type is not an arrow type, as in `p(count)` for `p(x: Any)`, the compile passes and the run dies with `NoClassDefFoundError` (ledger row 1012). Write the static argument there, as `p(count[\ZZ32\])`. The checker refuses a reference to a name with several declarations of which one is generic, unless one without static parameters fits the receiving arrow type (ledger row 1009). Pass a function of one declaration that calls the name.
+ - Where the initialiser of a top-level variable `b` assigns to a top-level `var a`, a compiled read of `a` before the first read of `b` gives the old value (ledger row 1011). Read `b` before you read `a`.
+-- A `typecase` tuple pattern with an untyped binder, as `(x, y: ZZ32)`, stops the code generator: 'typcase match failure!' (ledger row 964). Walk stops on it too when it runs. Give each binder a type.
+-- A `typecase` clause's name bound at a trait above the selector's object type fails the JVM's verification at a method call on it, as `typecase a of x: Shape => x.nm()` for `a: Sq` and `object Sq extends Shape` (ledger row 1067). Call the method on the selector, as `a.nm()`.
+-- The checker refuses a method of a type parameter's bound, called on a clause's name whose type meets that parameter with a trait: `x'.name()` in an arm `x': Marked` over `x: X`, `X extends Shape` (ledger row 1072). Call it on the selector, as `x.name()`.
++- A `typecase` tuple pattern with an untyped binder, as `(x, y: ZZ32)`, stops the code generator: 'typcase match failure!' (ledger row 964). Walk stops too, with 'typecase match failure!', when it evaluates the clause.
++- Where a `typecase` clause types its binder at a trait above the selector's object type, a method call on the binder fails the JVM's verification, as `typecase a of x: Shape => x.nm()` for `a: Sq` and `object Sq extends Shape` (ledger row 1067).
++- In a `typecase` over a value `x` of a type parameter `X`, as `X extends Shape`, a clause `x': Marked =>` gives its binder the intersection type of `X` and `Marked`. The checker refuses a call on `x'` of a method of `X`'s bound, as `x'.name()` (ledger row 1072).
+ - In a trait with a `comprises` clause, the checker refuses a getter of a listed type read on `self`: `self.d` in `trait Q comprises { R }`, `d` a field of `R`, gives '(Q & {R}) has no getter called d' (ledger row 1071). Bind `self` at the listed type first, as `r: R = self`, and read `r.d`.
+-- A function expression whose type is an intersection dies when its closure is made: 'Unable to read serialized data for Intersection??' (ledger row 559). Write none in a compiled program.
++- In a trait with a `comprises` clause, a `typecase` with `self` in one arm and a value of a listed type in another fails the JVM's verification when its class loads, as `typecase x of s: String => self else => R(0, 0) end` in `trait Q comprises { R }` (ledger row 1070).
++- A function expression whose result type is an intersection dies when its closure is made: 'Unable to read serialized data for Intersection??' (ledger row 559).
+ - An api and the component that implements it must have the same name. If there is none, the link fails ("Could not find an implementation for API"), and the run dies with `NoClassDefFoundError`.
+ - The compiled dispatch ignores the contravariance of a parameter of arrow type. The property `fortress.disable.contravariance` is true by default, so `OverloadSet` passes no variance. If a compiled call with function arguments picks another declaration than walk does, look here first.
+ - A clean link does not prove that every call has its method. These die at run time with `NoSuchMethodError`:
+diff --git a/.claude/skills/fortress-repo/references/interpreter.md b/.claude/skills/fortress-repo/references/interpreter.md
+index 91d83e715..17a72ca30 100644
+--- a/.claude/skills/fortress-repo/references/interpreter.md
++++ b/.claude/skills/fortress-repo/references/interpreter.md
+@@ -54,7 +54,7 @@ An edit of a phase that both paths run, or of the desugaring switches, can chang
+ 
+ ## What walk checks
+ 
+-Walk does not check static types (`SKILL.md`, "The phases"). The commands that stop after a phase, and `unparse`, use the compiled path's desugaring switches, and the compiler's prelude unless `FORTRESS_LIBRARY=one` selects the one library (`compiler.md`, "The `fortress` commands"). So by default `fortress typecheck` does not check a walk program, and `desugar` or `unparse` does not print the tree that walk runs. That tree is the component's entry in `interpreter_cache/` (`SKILL.md`, "The caches").
++Walk does not check static types (`SKILL.md`, "The phases"). The commands that stop after a phase, and `unparse`, use the compiled path's desugaring switches, and the compiler's prelude unless `FORTRESS_LIBRARY=one` selects the one library (`compiler.md`, "The `fortress` commands"). So `fortress typecheck` checks a walk program against the one library only with `FORTRESS_LIBRARY=one`, and even then after the compiled path's desugarings. `desugar` or `unparse` does not print the tree that walk runs. That tree is the component's entry in `interpreter_cache/` (`SKILL.md`, "The caches").
+ 
+ Under walk, the disambiguator, the phase that binds names, refuses a program's own top-level type that has the name of a type of `FortressLibrary`, such as `Index` or `Indexed`: "Type name may refer to: Index, FortressLibrary.Index". Give such a type another name.
+ 
+diff --git a/.claude/skills/fortress-repo/references/library.md b/.claude/skills/fortress-repo/references/library.md
+index 69dec8d16..6df16ad11 100644
+--- a/.claude/skills/fortress-repo/references/library.md
++++ b/.claude/skills/fortress-repo/references/library.md
+@@ -30,7 +30,7 @@ These functions work on the library's generators and reductions: `trait Generato
+ 
+ - Put into this library a general declaration that a program had to write for itself. The plainest case is an operation that the library has for one number type, array rank or sibling trait and lacks for another. A declaration of the program's own domain stays in the program. Move a declaration out of the model program only if your brief asks: the move changes model lines.
+ - Fix a gap in the library, not by a workaround in the program that meets it. Take the design from the library's practice as well as from the specification's text. If the two disagree, do as `specification.md`, "When the text and an implementation disagree", says.
+-- If a rule of the language or the checker refuses the way that you want, find how the library writes that kind of thing, and do the same. The checker's refusals of this library reach you through your brief, or through a run of the count stage (`compiler.md`): by default, `fortress typecheck` checks against the compiler's prelude.
++- If a rule of the language or the checker refuses the way that you want, find how the library writes that kind of thing, and do the same. The checker's refusals of this library reach you through your brief, or through a run of the count stage (`compiler.md`).
+ - When you add a method, make it dotted or functional as its family in the library does. If the family shows no practice, follow the team's unfinished collection design (`Library/incomplete/Collection.fss`): an updater, a getter or a setter, indexing included, is dotted, and every other method is functional.
+ - A new functional method reserves its name: the phase that binds names then refuses each program that names a variable or a parameter after it.
+ - A `fail` without a static argument has the result type `Any`. Where it must have a type, write the static argument, as `strToInt` calls `fail[\ZZ32\]`.
+diff --git a/.claude/skills/fortress-repo/references/revival-changes.md b/.claude/skills/fortress-repo/references/revival-changes.md
+index 0a845e9fd..332bada67 100644
+--- a/.claude/skills/fortress-repo/references/revival-changes.md
++++ b/.claude/skills/fortress-repo/references/revival-changes.md
+@@ -38,7 +38,7 @@ The Meet Rule asks for a declaration that covers the meet of two overloads that
+ - `T` has no `comprises` clause, or one that lists only `...`;
+ - `T` has a parameter `X` bounded by `T` itself, as `trait T[\X extends T[\X\]\]` (P-146), or by a self-typed trait `U[\X\]` that `T` extends, as `trait T[\X extends U[\X\]\] extends U[\X\]`.
+ 
+-In `T`'s bodies, `self` has the intersection type of `T[\X\]` and `X`. So `floor(self): I = self` in `Integral[\I extends Integral[\I\]\]` is valid without a cast. The checker refuses a type that extends `T[\A\]` and is not an `A`. A compiled body of `T` that returns `self` at `X` runs, also from an arm of a conditional or a `case` expression, a function expression or a local function. One shape fails the JVM's verification when its class loads: a `typecase` with `self` in one arm and another value in the other (row 1070). The row's test returns `self` at `R`, the type that its trait's `comprises { R }` lists. In that arm, bind `self` at the returned type, as `do r: R = self; r end`. A compiled body that `T` gives one of its methods can call a method on a value of type `X`. For a generic object that lists `T` first in its `extends` clause, no test runs such a body, and it may fail when the class loads (row 1052).
++In `T`'s bodies, `self` has the intersection type of `T[\X\]` and `X`. So `floor(self): I = self` in `Integral[\I extends Integral[\I\]\]` is valid without a cast. The checker refuses a type that extends `T[\A\]` and is not an `A`. A compiled body of `T` that returns `self` at `X` runs. A compiled body that `T` gives one of its methods can call a method on a value of type `X`.
+ 
+ When the checker applies the overloading rules to a method of `T`, `self` has the type `T[\X\]`, except in its test of whether two domains exclude each other. There `self` has the intersection type of `T[\X\]` and `X` (P-157). With this reading and the bounds that the test reads ("Dispatch and overloading"), the library's generic `+` and `-` between an array and a number are valid beside `AdditiveGroup`'s own. Walk reads `self` in the same way, so it loads such a pair in the library and in a program's own component. In two cases walk does not read `self` so, and its load check refuses the valid pair (row 999):
+ 
+@@ -88,7 +88,7 @@ The checker reads an `extends` entry with any other `where` clause as unconditio
+ 
+ **The number types are flat siblings (P-43).** In the interpreter's library, seven are value objects (P-178): `ZZ32`, `ZZ64`, `ZZ`, `NN32`, `NN64`, `RR32` and `RR64`. `QQ` is a trait, and its values are the value object `Ratio` (P-166). Do not extend a number type in a program. Declare a program's own number type below `Number` (P-160). Such a type runs on both paths. Walk refuses an object below one of the seven at load, as `object Mine extends ZZ32`: 'Attempt to extend object type ZZ32'. The compiler's prelude declares no `QQ`, and still declares the other seven as traits that a type can extend (row 1003). So the checker accepts such an object, and the object dies when its class loads (row 866). The record calls this design route A, and still calls the number types "the tower", though they do not nest.
+ 
+-**The team's `Int`, `Long`, `Float`, `BigNum` and `UnsignedLong` do not exist.** No library declares them. On both paths, each is undefined as a type: 'Float is undefined.' A `typecase` arm at such a name, or at any name that names no type in scope, gets the same message. Write an arm over every value as `x: Any =>`, not as the team's `x =>`. An undefined name in a tuple arm still binds on both paths, with no message (row 1064). So under walk `(NoSuchType, ZZ32) =>` takes `("s", 3)`. Compiled, with an `Any` selector, the checker refuses that arm: 'The typecase clause, Pattern at ..., is unreachable.' In their place, write `ZZ32` for `Int`, `ZZ64` for `Long`, `RR64` for `Float`, `ZZ` for `BigNum` and `NN64` for `UnsignedLong`.
++**The team's `Int`, `Long`, `Float`, `BigNum` and `UnsignedLong` do not exist.** No library declares them. On both paths, each is undefined as a type: 'Float is undefined.' In their place, write `ZZ32` for `Int`, `ZZ64` for `Long`, `RR64` for `Float`, `ZZ` for `BigNum` and `NN64` for `UnsignedLong`. A `typecase` arm at any name that names no type in scope gets the same message. The team's arm over every value, `x =>`, is such an arm: write `x: Any =>`. An undefined name in a tuple arm binds any element on both paths, and no message calls it undefined (row 1064). So under walk `(NoSuchType, ZZ32) =>` takes `("s", 3)`. Compiled, with an `Any` selector, the checker refuses that arm: 'The typecase clause, Pattern at ..., is unreachable.'
+ 
+ **A numeral converts where it stands (P-173).** A numeral's own type is `NaturalNumeral[\n, r, v\]`, or `RadixPointNumeral[\n, m, r, v\]` with a radix point (P-174). Its static arguments are the numeral's numbers: `n` the digit count, `m` the count of digits after the point, `r` the radix, and `v` the digits read as one integer in that radix, so `3.125` is a `RadixPointNumeral[\4, 3, 10, 3125\]`. Both lie below `Numeral`, a sibling of the number types under `Number`. No numeral value exists when a program runs, so a numeral type has no getters, no `asFloat`, no `asString` and no `=` with a number type. The compiler's prelude follows the same design (P-37).
+ 
+diff --git a/.claude/skills/fortress-repo/references/sources.md b/.claude/skills/fortress-repo/references/sources.md
+index b6518efb8..9b9145a85 100644
+--- a/.claude/skills/fortress-repo/references/sources.md
++++ b/.claude/skills/fortress-repo/references/sources.md
+@@ -1434,3 +1434,18 @@ The landing of climb batch 33, run 1, on `main` made area parts false or incompl
+ - `tests-writing.md`: `x[5]^2` compiles, walk still fails (F-387; rows 1005, fixed, and 1); a static error of a phase counts as a refusal at load (F-383; `tests/unit_tests/FileTests.java:875-878`); the folder `one_library_tests/` (F-381).
+ - `tests-running.md`: five tracks, about 2,560 tests, the onelibrary track, the misc track without `OneLibraryJUTest`, and `ant testOneLibrary` (`build.xml:1146-1156`, `:1262`, `:1277-1279`; the review, Part 3).
+ - `build-and-caches.md`, "The caches" and "Building": `caches-one`, the variable and not the property alone (the review's section 2, S1; `bin/fortress_classpath:27`, `bin/run_classpath:27`), no library jars (row 1062); the build's stamp and `ant cleanCache` over both folders (`build.xml:363-377`, `:553-565`, `:863`).
++
++## The cold read of climb batch 33's skill changes, 2026-11-18
++
++From the cold read of `77a3dcd55b` and `09adb04dfa` (`explorations/compile-ladder/climb-batch-33/skills/cold-read.md`); settled by the record-landing workflow's writer task. Each fact checked at `09adb04dfa`. The workarounds and the check cut below go by that task's rule that a defect is fixed, not taught as a workaround (P-180, as the task names it).
++
++- `SKILL.md`, "The phases": `FORTRESS_LIBRARY` named an environment variable (F-381; `repository/ProjectProperties.java:290-291`).
++- `build-and-caches.md`, "The caches": walk's runs use `caches-one` too (`ProjectProperties.java:299-302`, one value for the JVM; `explorations/compile-ladder/rung-library-selector/REPORT.md`, "What changed and why"); "the jars of a single library", so that "one library" keeps its one meaning; the two scripts named, and the property's wrong pairing restated (`bin/fortress_classpath:25-31`, `bin/run_classpath:25-31`; the same report, "Wrong pairings, and the run under the selection"); the library order without the variable, since its jars are the prelude's, which compiled tests link from `caches`.
++- `compiler.md`, "The compiler's prelude": the prelude's three files before the selection, so that the list cannot read as the one library's (wording).
++- `compiler.md`, "The runtime": "the owner" and "(F-385)" replaced by the called class and the file that chooses the opcode (`runtimeSystem/MethodInstantiater.java:268-317`, `interfaceByClassFile`).
++- `compiler.md`, "Traps of the compiled path": the checker's messages of rows 1074 and 1075, from the rows; walk's stop on row 964's clause, with its message, from the row's note; rows 1067 and 1072 restated with the clause's binder and its intersection type ('AND(Marked,X)', row 1072); row 1070 moved here from `revival-changes.md`, since the row holds at a type that a `comprises` clause lists (`compiler_tests/XXXComprisesValueAtTypecaseArmRun.fss`); row 559's "result type", from the row's fourth route (`compiler_tests/XXXIntersectionClosureResult.fss`). Cut: the workarounds of rows 1074 and 1075, 964, 1067 and 1072, and row 559's "Write none in a compiled program" (P-180).
++- `interpreter.md`, "What walk checks": `fortress typecheck` checks a walk program against the one library only with the variable, and after the compiled path's desugarings (F-9; row 69's note; `Shell.java:377-398`).
++- `library.md`, "Designing a change": the clause on `fortress typecheck` cut, since no run of it under the variable on a library component is on record.
++- `revival-changes.md`, "Traits and objects": the forms that run from an arm, a function expression or a local function cut as repair history (rows 1050, 1051, fixed); row 1070 moved to `compiler.md`, its workaround cut (P-180); row 1052's limit for a generic object cut, since the row is fixed and the limit gives no action (F-385 keeps it). "Numbers": the replacements put after the message; `x =>` named as an arm at a name that names no type (F-382); a tuple arm's undefined name "binds any element", and no message calls it undefined (row 1064).
++- `tests-running.md`: `ant testOneLibrary` after `ant testQuick` for the checker, since the onelibrary track compiles with the checker (`OneLibraryJUTest.java`); one or a few tests of `one_library_tests/` with the variable and a private caches folder, not with `junit.sh`, which cleans only `default_repository/caches` (the rung's report, "Commands worked out"); no library order for them (`build.xml:1146-1156`, whose private caches start empty).
++- `tests-writing.md`, "Where a test goes": what goes in `one_library_tests/`, from its tests (`OneLibraryHalf.test`, `OneLibraryPrintBig.test`) and F-381.
+diff --git a/.claude/skills/fortress-repo/references/tests-running.md b/.claude/skills/fortress-repo/references/tests-running.md
+index 12f7775ed..9b04f2e8b 100644
+--- a/.claude/skills/fortress-repo/references/tests-running.md
++++ b/.claude/skills/fortress-repo/references/tests-running.md
+@@ -67,7 +67,7 @@ Put a `-D` switch on the `java` line of a run by hand; the `java` line in `harne
+ 
+ - The gate runs every suite once, on the tree that lands (`gate.md`). Your brief says whether you run the gate.
+ - If your edit changes the Java or Scala of the checker, of walk, of a phase that both paths share or of such a class under `nativeHelpers/`, run all the tests that it reaches. Run them once, after your last edit of code. The run needs no commit.
+-  - For the checker, run `ant testQuick`: the compiler, othercompiler and library tracks at once (below).
++  - For the checker, run `ant testQuick`, the compiler, othercompiler and library tracks at once, then `ant testOneLibrary` (below).
+   - For walk, run `ant testSystem`. It is the same as its four shards run by hand.
+   - For a shared phase (under `compiler/`: name binding, DSL grammars, desugaring, the marking of overloaded calls in `OverloadRewriter`), the parser or such a class, run both.
+ - Quote the verdict lines and the command in your report, with the commit if your code is committed.
+@@ -113,7 +113,7 @@ The direct run and the harness use different heaps (`interpreter.md`, "Running a
+ 
+ ### Compiled tests
+ 
+-Compiled tests are the `.test` files in `compiler_tests/`, `library_tests/` and `other_compiler_tests/`. They link with the library's jars in the tree's `default_repository/caches`. If a build started the caches again, or the tree's caches are empty, run the library order first (`build-and-caches.md`). The tests of `one_library_tests/` compile against the one library: run them with `ant testOneLibrary`.
++Compiled tests are the `.test` files in `compiler_tests/`, `library_tests/` and `other_compiler_tests/`. They link with the library's jars in the tree's `default_repository/caches`. If a build started the caches again, or the tree's caches are empty, run the library order first (`build-and-caches.md`). The tests of `one_library_tests/` compile against the one library and need no library order (below).
+ 
+ The script is `explorations/compile-ladder/climb-batch-N/merged-tests/junit.sh`. `climb-batch-N` is the folder's real name, not a placeholder. Run your own tree's copy: it runs the tree that it is in.
+ 
+@@ -131,6 +131,11 @@ To run the same list in one JVM without the script, and without its removal of c
+ 
+     cd ProjectFortress && ../bin/fortress junit compiler_tests/X.test compiler_tests/Y.test
+ 
++Run the tests of `one_library_tests/` in this way, with `FORTRESS_LIBRARY=one` and a private caches folder, because the script removes entries only from `default_repository/caches`:
++
++    cd ProjectFortress && FORTRESS_LIBRARY=one FORTRESS_CACHES=<tree>/tmp/<folder> \
++        ../bin/fortress junit one_library_tests/X.test one_library_tests/Y.test
++
+ Run all the new files of one test folder together, in one JVM, as the suite does. A test that passes alone can fail beside others.
+ 
+ ## One unit-test class, or one track
+diff --git a/.claude/skills/fortress-repo/references/tests-writing.md b/.claude/skills/fortress-repo/references/tests-writing.md
+index 57c25006b..a1f06e089 100644
+--- a/.claude/skills/fortress-repo/references/tests-writing.md
++++ b/.claude/skills/fortress-repo/references/tests-writing.md
+@@ -49,7 +49,7 @@ Compiled: write `Name.fss` and `Name.test` in the compiled test folder that hold
+ - `library_tests/`: the compiler's library. A test of the interpreter's library is an interpreter test (above).
+ - `parser_tests/`: the parser.
+ - `compiler_tests/`: the rest, beside the team's numbered `CompiledN` tests.
+-- `one_library_tests/`: a wall that only the one library shows. Its tests compile with `FORTRESS_LIBRARY=one`, and `ant testOneLibrary` and `testFast` run them.
++- `one_library_tests/`: the compiled path against the one library, as a program that binds a `QQ`, which the prelude does not declare. Its tests compile with `FORTRESS_LIBRARY=one`, and `ant testOneLibrary` and `testFast` run them.
+ - `other_compiler_tests/`: the team's compiled tests that do not fit the `CompiledN` series. Put no new test there.
+ 
+ The `.test` files are the whole list of tests: a `.fss` that no `.test` file names never runs. A `.test` file is a Java property file. It names the commands to run and the checks on their output, as lit's RUN and CHECK lines do:

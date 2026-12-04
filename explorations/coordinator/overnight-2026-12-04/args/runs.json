@@ -148,7 +148,8 @@
    "runId": "wf_6a765b5a-a59",
    "args": "args/C-run-B.json",
    "launched": "2026-12-04 01:57",
-   "main": "832988d7c"
+   "main": "832988d7c",
+   "ended": "03:42, numerals, classes, arrays judged"
   },
   {
    "name": "C-run-C",
@@ -218,6 +219,27 @@
    "runId": "wf_64f164cf-cfa",
    "args": "args/T-harness.json",
    "launched": "2026-12-04 03:41",
+   "main": "832988d7c (p)"
+  },
+  {
+   "name": "T numerals",
+   "runId": "wf_20e9c81d-9f1",
+   "args": "args/T-numerals.json",
+   "launched": "2026-12-04 03:43",
+   "main": "832988d7c (p)"
+  },
+  {
+   "name": "T classes",
+   "runId": "wf_f0469316-81e",
+   "args": "args/T-classes.json",
+   "launched": "2026-12-04 03:43",
+   "main": "832988d7c (p)"
+  },
+  {
+   "name": "T arrays",
+   "runId": "wf_26fed0b7-45a",
+   "args": "args/T-arrays.json",
+   "launched": "2026-12-04 03:43",
    "main": "832988d7c (p)"
   }
  ],
@@ -305,6 +327,21 @@
    "name": "K harness",
    "brief": "briefs/K-chunk-gate.md",
    "launched": "2026-12-04 03:41"
+  },
+  {
+   "name": "K numerals",
+   "brief": "briefs/K-chunk-gate.md",
+   "launched": "2026-12-04 03:43"
+  },
+  {
+   "name": "K classes",
+   "brief": "briefs/K-chunk-gate.md",
+   "launched": "2026-12-04 03:43"
+  },
+  {
+   "name": "K arrays",
+   "brief": "briefs/K-chunk-gate.md",
+   "launched": "2026-12-04 03:43"
   }
  ]
 }

@@ -1,0 +1,1 @@
+- **The front end accepts a `dim` declaration without its `default` clause.** So walk loads `dim Length`, which gives the declaration no default unit. The compiled checker refuses any `dim` (R-26, dimensions and units not built). Test: `tests/DimWithoutDefaultWalk.fss`. Detail: `compile-ladder/rung-front-end-build/REPORT.md`, "What changed and why, row by row".
