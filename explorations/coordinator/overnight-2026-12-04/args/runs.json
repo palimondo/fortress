@@ -7,7 +7,8 @@
    "runId": "wf_d0496fe7-a2a",
    "args": "../resort-pilot-2026-12-03/runs.json",
    "launched": "2026-12-03 23:49",
-   "main": "5efc43139"
+   "main": "5efc43139",
+   "ended": "2026-12-04 01:02"
   },
   {
    "name": "S01 scen-a",
@@ -71,6 +72,13 @@
    "args": "trial/replay-37b.json, script tmp/overnight-12-04/L02/replay-landing.js",
    "launched": "2026-12-04 00:33",
    "main": "d984b9eed"
+  },
+  {
+   "name": "R02 test pilot-1",
+   "runId": "wf_9dfb1e78-2eb",
+   "args": "args/T-pilot-1.json",
+   "launched": "2026-12-04 01:03",
+   "main": "fd3d640c2"
   }
  ],
  "agents": [
@@ -80,6 +88,12 @@
    "launched": "2026-12-03 23:59",
    "tier": "opus xhigh",
    "ended": "2026-12-04, report reports/L01-landing.md"
+  },
+  {
+   "name": "K pilot-1",
+   "brief": "briefs/K-chunk-gate.md",
+   "launched": "2026-12-04 01:03",
+   "tier": "opus xhigh"
   }
  ]
 }
