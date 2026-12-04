@@ -673,3 +673,81 @@
   - after: `FACTS bytes=432082 chars=431932 entries=331 titles_bytes=50692 bold_chars=48433`
 - **Refusals.** None.
 - **Step 5.** `concepts.md` merged into `overnight-2026-12-04/CONCEPTS.md`, its section "For the skill writer", if any, to `tmp/overnight-12-04/for-skill-writer.md`; `queue.md` appended to `overnight-2026-12-04/QUEUE.md`; in the commit after this one.
+
+## overloading
+
+- **Verdict and ruling.** `tests/overloading/gate.md`: PASS WITH HOLDS F-277, F-375, FABLE yes. `judge/FJ-overloading.md`: LAND WITH HOLDS F-277, F-375; no ruling differs from the checker's (each hold gains a ground: the choice each marks is an item at its default on the curator's list); F-75 lands, by R07's exception.
+- **Holds.** F-277 and F-375 (gate 1, R07 item 5). Their old lines stand; F-379 keeps its load-check sentence, F-375 being held.
+- **Adjusted.** Nothing: `apply.sh` ran as K wrote it (`HOLD='F-277 F-375'`); tried again on a scratch worktree of `main` at `b2ff3bd0b` (removed after), with every other chunk landed: guard passed (28 entries and 5 rows as at `832988d7c`, F-253, F-296 with the numbers that the pilot, export and classes retired, 6 repointed lines once each), `record.py check --base` 0 failures, `landing-check` no finding. The two new rows take R-1247 and R-1248; the split of F-281 takes F-429 and the new entry F-430. Runtime, the one chunk landed after K's last try, has no line for this chunk, nor this chunk for it.
+- **Step 7, in the script:** comprises' lines (F-76's claims 6 and 7, F-281's claim 8 cut; `sources.md`'s self-type line to F-251); arrays' (F-245 merged into F-281, so its "(F-276)" is moot); classes' (F-416's claim 7 to the chain operator's new entry; F-292 merged into F-296, its "(F-400)" made F-88); integers' (F-403's old line, held there, cites the chain operator's new entry for `APPROX`; its `AplCore` sentences stay until integers' hold on F-403 is released); the pilot's (F-253's "(F-248)" made F-242); export's (F-281's claim 4, F-282 holding it).
+- **Owed, not done here:** F-142's "on the tree of `d212b2c1f`" should read `d19ade2fb` (the checker's one-phrase correction, which the ruling leaves owed); in `QUEUE.md`.
+- **The chain** (head before `b2ff3bd0b`): `apply.sh`, `record.py check --base`, `ledger.py landing-check`, `check-index.sh` (no line gained by the apply). The output:
+
+    guard: 28 entries and 5 rows as at 832988d7c, F-253 with F-248 made F-242, F-296 with F-289 made F-111, F-296 with F-400 made F-88; 6 repointed lines once each; held: F-277, F-375
+    row 1247, in "4. Operators and overloading under walk" (R-?1)
+    row 1248, in "4. Operators and overloading under walk" (R-?2)
+    row 416: rewritten (1177 characters); its earlier line is in fortress-gap-ledger-history.md
+    row 539: rewritten (1154 characters); its earlier line is in fortress-gap-ledger-history.md
+    row 936: rewritten (984 characters); its earlier line is in fortress-gap-ledger-history.md
+    row 499: rewritten (1123 characters); its earlier line is in fortress-gap-ledger-history.md
+    row 572: rewritten (709 characters); its earlier line is in fortress-gap-ledger-history.md
+    apply.py: 5 changes
+    split repoint file: sources.md (R-814) -> F-429; 879 citations of F-281 kept
+    F-281: F-429 split off, rewritten
+    F-429: added, split off F-281
+    F-281: split; F-429 new; 1 pointer repointed, 879 kept; written: .claude/skills/fortress-repo/references/sources.md
+    F-26: rewritten
+    F-27: rewritten
+    F-269: rewritten
+    F-291: rewritten
+    F-49: rewritten
+    F-50: rewritten
+    F-75: rewritten
+    F-76: rewritten
+    F-77: rewritten
+    F-80: rewritten
+    F-245: merged into F-281
+    F-281: F-245 merged in
+    F-265: rewritten
+    F-292: merged into F-296
+    F-296: F-292 merged in, rewritten
+    F-142: rewritten
+    F-145: rewritten
+    F-147: rewritten
+    F-252: rewritten
+    F-253: rewritten
+    F-257: rewritten
+    F-258: rewritten
+    F-274: rewritten
+    F-275: rewritten
+    F-318: rewritten
+    F-155: rewritten
+    F-174: rewritten
+    F-223: rewritten
+    F-430: added
+    written: 5 repoints in 2 files
+    ledger.py check: fortress-gap-ledger.md, 1247 rows, 0 fail the template
+    step 7, done:
+      F-76: rewritten
+      F-76: rewritten
+      F-281: rewritten
+      sources.md: "the self type read as the trait type outside the trait", F-281 made F-251
+      F-281: rewritten
+      F-403: rewritten
+      F-379: keeps its load-check sentence, F-375 being held
+      F-416: rewritten
+      F-403: rewritten
+    step 7, waiting or owed:
+      F-81 changed since 832988d7c (chunk arrays landed): owed: nothing: the arrays apply wrote F-81, F-276 and F-278 without "F-245", and its line on F-245's pointer to F-276 is moot with F-245 merged (runs/chunks/arrays/judgement.md, "For the chunks that follow")
+      F-403: when integers' hold on F-403 is released, its new line drops the three AplCore sentences and cites the chain operator's new entry, as its old line does after this step
+    apply.sh: done. Paths to commit, with the chunk folder (no logs) and tests/overloading/:
+      explorations/coordinator/FACTS.md explorations/coordinator/FACTS-history.md
+      explorations/fortress-gap-ledger.md explorations/fortress-gap-ledger-history.md
+      explorations/coordinator/tools/orientation/regression/key.md .claude/skills/fortress-repo/references/sources.md
+      explorations/coordinator/overnight-2026-12-04/runs/chunks/overloading/ explorations/coordinator/overnight-2026-12-04/tests/overloading/
+
+- **Measures**, before and after (FACTS bytes, characters and entries; the openings' bytes by `facts-extract.sh 'titles:'`, and the bold openings' characters):
+  - before: `FACTS bytes=432082 chars=431932 entries=331 titles_bytes=50692 bold_chars=48433`
+  - after: `FACTS bytes=429533 chars=429383 entries=331 titles_bytes=49238 bold_chars=46979`
+- **Refusals.** None.
+- **Step 5.** `concepts.md` merged into `overnight-2026-12-04/CONCEPTS.md`, its section "For the skill writer", if any, to `tmp/overnight-12-04/for-skill-writer.md`; `queue.md` appended to `overnight-2026-12-04/QUEUE.md`; in the commit after this one.

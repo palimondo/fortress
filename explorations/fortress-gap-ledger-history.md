@@ -19781,3 +19781,33 @@ rewritten
 rewritten
 
 | 1076 | the code generator stops on a generic method called on a receiver typed by a type variable, 'ClassCastException: VarType to TraitType': the one … | FIXED | implementation gap (codegen) | `basic/expressions/method-invocation.tex`, "Dotted Method Invocations" | `ProjectFortress/compiler_tests/TypeVariableReceiverGenericMethod.test` | climb batch 33 run 1's F-34 measure | fixed `8e4cc0c16`; full text: history, R-1076 |
+
+### Row 416
+
+rewritten
+
+| 416 | **walk's overloading check applies no instantiation exclusion**: it refuses `g(b: Tg[\3\])` beside `g(b: Tg[\4\])`, "first parameters b:[Tg[\4\]] and b:[Tg[\3\]] are unrelated", and refuses overloads on two traits extending `Tg[\3\]` and `Tg[\4\]`; the compiled run prints 3 and 4 | NEGATIVE-VERIFIED | implementation gap (walk) | `Specification/basic/types-vals-vars.tex`, "Trait Types" | `ProjectFortress/tests/XXXNatSizeExclusionWalk.fss` | climb batch 5 rung Z | siblings: R-97. Instantiation exclusion makes the pair valid. Walk refuses alike R-97's `Array[\RR64,ZZ32\]` beside `Array[\RR64,(ZZ32,ZZ32)\]`; the compiled checker accepts and dispatches `Tag[\ZZ32\]` beside `Tag[\String\]` (`explorations/compile-ladder/rung-exclusion-relax/REPORT.md`, "The three homes", item 5). The refusal is raised in `OverloadedFunction.java:589-604` at c124c6b65; by reading, `FType.excludesOther` (`FType.java:197-210`) has no case for two instances of one generic type. Generic pairs load (F-155). The refusal over `Range[\ZZ32\]` and `Range[\(ZZ32,ZZ32)\]` is why `checkSelection` is named by rank (`Library/RangeInternals.fss:125-172`; F-91). full text: history, R-416 |
+
+### Row 539
+
+rewritten
+
+| 539 | walk refuses at load the POPL 2019 paper's valid overload set, `m[\P\](x: ArraySeq[\P\])`, `m[\Q extends Num\](y: Seq[\Q\])` and `m[\R extends Num\](z: ArraySeq[\R\])`: the first two are refused, 'fails the Meet Rule', though the third holds their overlap | NEGATIVE-VERIFIED | implementation gap (walk) | `Specification/advanced/overloading.tex`, "Declarations with Static Parameters" | `ProjectFortress/tests/XXXOverloadExistentialMeetWalk.fss` | climb batch 7b rung C's walk differential | siblings: R-416, R-550, R-779. For the Meet Rule walk seeks a third declaration on a generic pair's overlap only where `matchApart` matches each position as equal types, a static parameter or instances of one generic type (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java:1374`, called from `genericMeetCovered` at `:1251`, at c124c6b65). It reads no supertype, so `ArraySeq[\P\]` against `Seq[\Q\]` matches nothing, and `domainsExcludeTogether` (`:1006`) finds no exclusion. The other two pairs load (F-252). Appendix I's 'Overloading with static parameters' names it. Compiled, the checker accepts it and the run dies (R-537). full text: history, R-539 |
+
+### Row 936
+
+rewritten
+
+| 936 | walk's load check refuses two overloads on closed traits whose overlap declarations below both cover only through a further `comprises` clause: `f(x: P)` beside `f(x: Q)`, with `P comprises { X, Pv }`, `Q comprises { X, Qv }`, `X extends { P, Q } comprises { Xa, Xb }`, `f(x: Xa)` and `f(x: Xb)` | NEGATIVE-VERIFIED | implementation gap (walk) | `advanced/overloading.tex`, "The Meet Rule for Functions" | `ProjectFortress/tests/XXXComprisesCoverNestedWalk.fss` | climb batch 28 rung K | siblings: R-492, R-539. At `157323e51` walk refuses it at load, 'first parameters x:[Q] and x:[P] are unrelated (neither subtype, excludes, nor equal) and no excluding pair is present', and loads it where `P` and `Q` list `Xa` and `Xb` themselves, or with `f(x: X)` declared: its cover cuts the overlap by the clauses of `P` and `Q` only (F-27). The compiled checker accepts the set, and the compiled run gives `f(Xa)`'s value for an `X` that holds an `Xa`, on the base's code and on rung K's. |
+
+### Row 499
+
+rewritten
+
+| 499 | the compiled checker accepts generic overloads in the more-specific relation that do not agree position by position, and the dispatcher answers at the call's instantiation: through `viaT[\T\](x: T) = f(x)`, a `Box` runs `f[\T\](x: T)`, not `f[\U\](x: Box[\U\])` | NEGATIVE-VERIFIED | design limit (checker) | `Specification/basic/overloading.tex`, "Overloading Resolution" | `ProjectFortress/compiler_tests/XXXGenericPositionalBox.test` | climb batch 6.5 rung G's skeptic | siblings: R-538. The dispatcher reads an arm with as many static parameters as the template at the template's parameters by position, not checking the arm's kinds (`OverloadSet.java:1342-1353` at c124c6b65). F-75's positional rule compares kinds and return types; both pairs return `String`. `XXXGenericPositionalFixed` (`grab` on `Tag[\X\]` and on `Fixed[\Y\] extends Tag[\Blue\]`) answers `tag` for `fixed`; walk's answer since R-159's fix is not measured. The direct call `f(b)` answers `box`, the declaration more specific by its declared parameter types (`compiler_tests/GenericTiesDeclaredCompiled`); full text: history, R-499 |
+
+### Row 572
+
+rewritten
+
+| 572 | the compiled checkers accept an object that inherits an abstract functional method from one trait and a concrete one of the same name and parameter … | FIXED | implementation gap (checker) | `Specification-1.0-frozen/basic/traits.tex:511`, "Method Declarations"; `Specification/advanced/overloading.tex`, "Meet Rule" | `ProjectFortress/compiler_tests/XXXFunctionalMethodMeetAbstractSibling.test` | climb batch 8 rung O's second skeptic | fixed `c23b85fdc`; climb batch 16 rung K (branch `96c441771`): refused by the Meet Rule, 'Invalid overloading of pick in trait O'; walk refuses the shape at load (F-142), not by R-100's mechanism; full text: history, R-572 |
