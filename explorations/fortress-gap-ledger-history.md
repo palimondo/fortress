@@ -19649,3 +19649,27 @@ rewritten
 rewritten
 
 | 716 | under walk, an empty reduction or comprehension with no static argument, whose value no declared type directs, is instantiated at its big operator's bound: `e = SUM[j <- 0#0] (j / 2.0)` is `0 : Int`, not `RR64`'s `0.0`, and `<\| 2 k \| k <- 0#0 \|>` is a `List[\Any\]`, not a `List[\ZZ32\]` | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/expressions/reductions.tex`, "Summations and Other Reduction Expressions" | `ProjectFortress/tests/XXXUnwrittenEmptyFloatSumUntypedWalk.fss` | climb batch 15 rung B | siblings: R-731, R-825. With no declared type and no element, `SUM`'s F-bounded `T` stays open (F-143) and `additiveIdentity`'s typecase takes its first clause, `() -> ZZ32` (`Library/FortressLibrary.fss:3395` at c124c6b65); a list comprehension's `T` takes its bound `Any`. The desugaring by the type `N` gives `SUM[\RR64\]` and `BIG <\|[\ZZ32\]\|>`; walk has no static type for `N` there. `UnwrittenComprehensionElementsWalk` pins the list half, `List[\Any\]`, as walk's answer. Workaround: write the static argument, or declare the value's type. |
+
+### Row 18
+
+rewritten
+
+| 18 | a `type` alias stops its component on both paths: `type Idx = ZZ32` at top level gives `** bug! Not yet implemented: TypeAlias`, though the specification defines aliases | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/types-vals-vars.tex`, "Type Aliases"; `Specification-1.0-frozen/fortress/preamble.tex:81` | none | ours | The index builder that both paths run refuses the declaration (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/IndexBuilder.scala:187`); the checker's expansion of an alias is written but unreachable (`TypeAnalyzer.scala:703`, `TypeAliasIndex`). F-182 holds it. Walk, `typecheck` and `compile` on `type Idx = ZZ32`: `** bug! Not yet implemented: TypeAlias at …:8.1` (`explorations/aliases-units-report.md:97-101`). Workaround: a carrier object (a *new* type) or a comment. Probe `explorations/alias-units-probes/p2_alias_minimal.fss`, in the parent of `e879b6a44`. |
+
+### Row 122
+
+rewritten
+
+| 122 | `property` declarations are unimplemented, at top level and inside an object | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/tests.tex`, "Property Declarations" | none | run-b2, run-b | siblings: R-125. At top level, named or not: `** bug! Not yet implemented: PropertyDecl at …:11.1`, from `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/IndexBuilder.scala:189` at c124c6b65. In an object, an uncaught `java.lang.Error: Not yet implemented` from `NI.nyi` at `IndexBuilder.scala:349`, with no source span. Seen under walk, which runs the checker's index builder, and by reading on the compiled path (F-182). Workaround: a Boolean function that a `test` function `assert`s. Probes `explorations/run-b2/probes/g1c_property{,_anon,_plain,_obj}.fss` (parent of `22ea0cd90`), `explorations/run-b/probes/c07_contracts_tests.fss` (parent of `ed6dafb52`); full text: history, R-122 |
+
+### Row 440
+
+rewritten
+
+| 440 | under `walk`, `QQ` answers 0/0 compared with itself with `true` for `=`, `<=` and `>=`, and with `EqualTo` for `CMP`, where the specification makes 0/0 unordered with itself, so that the five comparisons are false and `CMP` answers `Unordered` | NEGATIVE-VERIFIED | library gap vs spec (library) | `Specification/basic-lib/numbers.tex`, "Rational Numbers"; `basic/operators/opr-overview.tex`, "Comparisons Operators" | `ProjectFortress/tests/XXXRationalUnorderedRungP.fss` | climb batch 6 rung T and its skeptic | `QQ`'s `opr =` (`Library/FortressLibrary.fss:597-598` at c124c6b65) compares numerators and denominators, under the team's comment "0/0 = 0/0 is supposed to be true (//unlike// the behavior of floating-point NaN)" (`:596`); its `<=` and `>=` (`:605`, `:607`) and `StandardPartialOrder`'s `CMP` (`:224-229`) answer from it, while `0/0 < 0/0` is `false` and `0/0 CMP 1` `Unordered`. `MIN`, `MAX` and `MINMAX` (`:610-619`), `MINNUM` and `MAXNUM` (`:658-661`) find 0/0 by `=`. The prelude has no `QQ`. 0/0 against a finite value is gated by `ProjectFortress/tests/ComparisonAtNaNWalk.fss` (F-319). Full text: history, R-440 |
+
+### Row 746
+
+rewritten
+
+| 746 | walk's `if` takes a clause without a binding whose value is a `Just` or a `Nothing` of a trait named `Maybe` as true or false, where the chapter says such a clause "must be an expression of type Boolean"; every other value that is not a `Boolean` is refused | NEGATIVE-VERIFIED | deliberate (walk) | `Specification/basic/expressions/if.tex`, "If Expressions" | `ProjectFortress/tests/maybeTest.fss` | climb batch 16 rung W | The reproducer asserts walk's reading, which departs from the chapter (`Specification/basic/expressions/if.tex:54`). `forIf` and `maybeType` test the names `Just`, `Nothing` and `Maybe` (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/Evaluator.java:595`, `:617-621`, at c124c6b65). The team's `maybeTest` and `naturalsTest` (their lines 21-22, at 5a68404fd) write `if` on a `Maybe`. The reading is the coordinator's choice, not a decision of the curator (F-239). No gated test asserts the chapter's rule, and `if.tex` has no `\revision` box for this reading. |

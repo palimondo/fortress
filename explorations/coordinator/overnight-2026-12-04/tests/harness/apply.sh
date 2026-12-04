@@ -6,7 +6,8 @@
 # keeps its old line, as final.apply already leaves it out; F-107 stands as it is, with no line. The claims
 # that come in from the givers outside the chunk, F-9's claims 6 and 7 (chunk runtime) into F-7 and F-416's
 # claim 8 (chunk classes) into the new entry, stay in their givers until those chunks land; the givers are not
-# written here. HOLD below takes out the blocks of an entry that a later ruling holds (none now); a held
+# written here. HOLD below takes out the blocks of an entry that a later ruling holds (F-112 and F-162, by the
+# Fable ruling, judge/FJ-harness.md, set by the applier; with both held, the five repoints are skipped); a held
 # F-17 takes its new row out with it. Tried by K on a scratch worktree of main at f59dbae34 (the chunks
 # integers and comprises landed); the applier runs it on main.
 #
@@ -26,7 +27,7 @@ ROOT=$(cd "${1:-/home/user/fortress}" && pwd)
 MAIN=/home/user/fortress
 CHUNK=$MAIN/explorations/coordinator/overnight-2026-12-04/runs/chunks/harness
 START=832988d7c
-HOLD=''                      # entries held by a ruling on this chunk, space-separated, e.g. 'F-17 F-383'
+HOLD='F-112 F-162'           # entries held by a ruling on this chunk: the Fable ruling's (judge/FJ-harness.md), set by the applier
 WORK=$MAIN/tmp/overnight-12-04/apply-harness.$$
 mkdir -p "$WORK"; trap 'rm -rf "$WORK"' EXIT
 cd "$ROOT"
@@ -41,6 +42,8 @@ $S	- Citing: FACTS "The test corpora cite ..."; the manual "Shared prefix".	- Ci
 $S	the test corpora cite by section, never by line (FACTS).	the test corpora cite by section, never by line (commit \`dc0eee2fe\`).
 $S	so cite the \`.fsi\` file: FACTS "Citing \`Specification/library/apis/*.tex\` as an independent standard is circular."; \`Specification/library/default-libraries.tex:27,39\`	so cite the \`.fsi\` file: \`Specification/library/default-libraries.tex:27,39\`
 TSV
+# The five repoints serve only the removals of F-112 and F-162: with both held (judge/FJ-harness.md), none applies.
+case " $HOLD " in *' F-112 '*) case " $HOLD " in *' F-162 '*) : > "$WORK/repoints.tsv" ;; esac ;; esac
 
 # 0. The apply file without the held entries; then the guard, before anything is written.
 python3 -I - "$CHUNK" "$ROOT" "$START" "$WORK" "$HOLD" <<'PY'
@@ -152,7 +155,7 @@ for line in open(rp):
     texts[f] = t.replace(old, new)
 for f, t in texts.items():
     open(f'{root}/{f}', 'w').write(t)
-print(f'written: 5 repoints in {len(texts)} file')
+print(f'written: {sum(1 for _ in open(rp))} repoints in {len(texts)} file')
 PY
 # 6. The checks that need no commit.
 python3 $T/ledger.py check --root "$ROOT"

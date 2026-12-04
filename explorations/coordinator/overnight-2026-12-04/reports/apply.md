@@ -231,3 +231,58 @@
   - after: `FACTS bytes=432963 chars=432816 entries=337 titles_bytes=58276 bold_chars=55981`
 - **Refusals.** The first run of the chain, from `1d80e0170`, stopped at `check-index.sh` and restored every file: its lists gained only their first line, "INDEX.md check — <head>", whose commit had moved while the chain ran (another worker's commit). The chain now ignores that line; the second run is the one above.
 - **Step 5.** `concepts.md` merged into `overnight-2026-12-04/CONCEPTS.md`, its section "For the skill writer", if any, to `tmp/overnight-12-04/for-skill-writer.md`; `queue.md` appended to `overnight-2026-12-04/QUEUE.md`; in the commit after this one.
+
+## harness
+
+- **Verdict and ruling.** `tests/harness/gate.md`: PASS WITH HOLDS F-283, FABLE yes (the removals of F-112 and F-162). `judge/FJ-harness.md`: LAND WITH HOLDS F-283, F-112, F-162; the removals ruled the other way: both held, their old lines stay, and the five repoints of `final-repoint.md` (the skill's `sources.md`), which serve only the removals, are not applied.
+- **Holds.** F-283 (the judge's, gate 4), F-112 and F-162 (the Fable ruling). Their old lines stand.
+- **Adjusted.** `tests/harness/apply.sh`: `HOLD='F-112 F-162'` (it was empty), and with both held the five repoints are skipped (the repoints file emptied, so the guard checks none and step 5 writes none); its head comment says so. Tried again on a scratch worktree of `main` at `753ccdcc4` (removed after): guard passed (21 entries, 4 rows as at `832988d7c`, 13 pointers resolve), `record.py check --base` 0 failures, `landing-check` no finding; `sources.md` not written. No step 7 is owed with the chunks landed (integers, comprises, the pilot, numerals): none has a line for this chunk, nor this chunk for them.
+- **The new entry.** `final.apply`'s F-?1 (F-416's claim 8, the parser's folder) takes F-423 on `main`, since the pilot's split took F-422. The chunk classes' line for F-416's claim 8 ("the new entry F-?1 of the chunk harness") reads it as F-423.
+- **Waiting (step 7):** runtime (F-9's sentence kept for F-7; P-12's pointer to F-7) and classes (F-416's claim 8 and its test clause, now F-423's).
+- **The chain** (head before `619bd7b09`): `apply.sh`, `record.py check --base`, `ledger.py landing-check`, `check-index.sh` (no line gained by the apply). The output:
+
+    guard: held F-112, F-162; 21 entries, 4 rows and 0 repoints as at 832988d7c; 13 pointers resolve; one row to add
+    row 1242, in "14. Contracts, tests and tools"
+    rows that cite the same files: 1071
+    row 18: rewritten (905 characters); its earlier line is in fortress-gap-ledger-history.md
+    row 122: rewritten (899 characters); its earlier line is in fortress-gap-ledger-history.md
+    row 440: rewritten (1135 characters); its earlier line is in fortress-gap-ledger-history.md
+    row 746: rewritten (998 characters); its earlier line is in fortress-gap-ledger-history.md
+    apply.py: 4 changes
+    F-7: rewritten
+    F-17: rewritten
+    F-237: rewritten
+    F-98: rewritten
+    F-99: rewritten
+    F-100: rewritten
+    F-102: rewritten
+    F-104: rewritten
+    F-113: rewritten
+    F-203: rewritten
+    F-234: rewritten
+    F-383: rewritten
+    F-404: rewritten
+    F-239: rewritten
+    F-163: rewritten
+    F-166: rewritten
+    F-169: rewritten
+    F-319: rewritten
+    F-371: rewritten
+    F-182: rewritten
+    F-185: rewritten
+    F-423: added
+    apply.sh: the new entry F-?1 is F-423: in judgement.md's lines and the classes chunk's line for F-416's claim 8, F-?1 means F-423
+    written: 0 repoints in 0 file
+    ledger.py check: fortress-gap-ledger.md, 1241 rows, 0 fail the template
+    step 7: nothing owed yet (runtime and classes have not landed)
+    apply.sh: done. Paths to commit, with the chunk folder (no logs, no *.done) and tests/harness/:
+      explorations/coordinator/FACTS.md explorations/coordinator/FACTS-history.md
+      explorations/fortress-gap-ledger.md explorations/fortress-gap-ledger-history.md
+      .claude/skills/fortress-repo/references/sources.md
+      explorations/coordinator/overnight-2026-12-04/runs/chunks/harness/ explorations/coordinator/overnight-2026-12-04/tests/harness/
+
+- **Measures**, before and after (FACTS bytes, characters and entries; the openings' bytes by `facts-extract.sh 'titles:'`, and the bold openings' characters):
+  - before: `FACTS bytes=432963 chars=432816 entries=337 titles_bytes=58276 bold_chars=55981`
+  - after: `FACTS bytes=435761 chars=435614 entries=338 titles_bytes=58036 bold_chars=55734`
+- **Refusals.** None.
+- **Step 5.** `concepts.md` merged into `overnight-2026-12-04/CONCEPTS.md`, its section "For the skill writer", if any, to `tmp/overnight-12-04/for-skill-writer.md`; `queue.md` appended to `overnight-2026-12-04/QUEUE.md`; in the commit after this one.
