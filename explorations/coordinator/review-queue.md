@@ -607,7 +607,7 @@ The consequential items that stay after the triage of 2026-11-23, grouped by the
    - Needed by: no planned work.
 
 593. **Should the specification state the names inside a `typecase` clause?** V.worker.1 and V.skeptic.1 of climb batch 33's rung V. The chapter's `typecase` grammar has no names inside a clause (`Specification/basic/expressions/typecase.tex:66-67`), and its note defers patterns to the pattern-matching proposal (`:15`). Yet the parser, the checker, walk and the code generator bind a tuple pattern's names, and the one library writes them, as `(a': List[\T\], b': List[\T\]) =>` (`Library/List.fss:94`). V.skeptic.1's question, whether R-1068's expected-failure walk test stands, is answered: climb batch 37b fixed R-1068 and promoted the test (`6fdfb985d`).
-   - Landed: The chapter's text as it is; the code generator binds the names (`5073eb2aaf`; F-384), and walk binds each name to its element (`6fdfb985d`; R-1068, closed). No default on record.
+   - Landed: The chapter's text as it is; the code generator binds the names (`5073eb2aaf`; F-417), and walk binds each name to its element (`6fdfb985d`; R-1068, closed). No default on record.
    - The other way: The specification states the typed names inside a clause, which the library writes, in an Appendix I entry; or the chapter is held silent, as R-498 has it.
    - Its cost: A passage of the chapter and an Appendix I entry; not sized on record.
    - Home: PLAN, "Climb batch 33, listed for his review", V.worker.1; `compile-ladder/rung-kind-env-generic/REPORT.md:4`; `compile-ladder/rung-kind-env-generic/SKEPTIC.md:64`; `reviews/batch-33-review.md`, section 2, V1, and Part 1, finding 1; R-1068 and R-498; item 592

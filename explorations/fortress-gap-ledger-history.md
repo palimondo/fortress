@@ -19733,3 +19733,33 @@ rewritten
 rewritten
 
 | 885 | on the compiled path, a binding over `NN32`, `NN64` or `Char` to a helper with two methods of one name and arity gets no transfer, and the checker refuses it: `bazN(n: NN32): JavaString` on `simpleOverload.baz`, 'ZZ32->JavaString is not applicable to an argument of type NN32.', walk prints 'baz -1' | NEGATIVE-VERIFIED | implementation gap (parser) | silent | `ProjectFortress/compiler_tests/XXXNativeHelperOverloadedNN32Compiled.test` | climb batch 25 rung U | siblings: R-849. The transfers are composed only where `BuiltinPrimitiveRewriter.soleMethod` finds one method (`ProjectFortress/src/com/sun/fortress/compiler/BuiltinPrimitiveRewriter.java:135-145`, `:196-206`); `simpleOverload.baz` takes a `String` or an `int`. Walk takes the overload whose Java types carry the declared types (F-299). The same declaration over `ZZ32` compiles (`NativeHelperBindingCompiled`). An open limit of the rewrite beside R-882, R-883, R-884 and R-886, as F-308 states it. No library binding names an overloaded helper. |
+
+### Row 307
+
+rewritten
+
+| 307 | **the compiled checker refuses by name to infer a `bool`, `dim` or `unit` static parameter** | NEGATIVE-VERIFIED | implementation gap (checker) | `Specification/basic/trait-parameters.tex`, "Bool Parameters"; `Specification/basic/inference.tex`, "Type Inference" | `ProjectFortress/compiler_tests/XXXNatBoolChecker.test` | ours (prelude probe) | siblings: R-761, R-763, R-764. `makeInferenceArg` throws '… bool static parameter b is not supported by the type checker.' (`STypesUtil.scala:585-606` at `63e420a33`) at the declaration's parameter, not the call, hiding the component's other errors; `nat` and `int` ones are inferred. Walk does not unify a `bool` one. A size that `reflect` makes at run time runs compiled (F-129); a call that opens one is R-1173. full text: history, R-307 |
+
+### Row 763
+
+rewritten
+
+| 763 | on the compiled path, a value whose type has a `bool` static argument does not run: `unflagTrue(Flag[\true\](8))`, for `unflagTrue(f: Flag[\true\])` and `object Flag[\bool b\](v: ZZ32)`, compiles and stops at run time, 'NoClassDefFoundError: true$RTTIc' | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/trait-parameters.tex`, "Bool Parameters" | `ProjectFortress/compiler_tests/XXXBoolStaticArgRun.test` | climb batch 17 rung W | siblings: R-406, R-761, R-764. The instance `Flag[\true\]` names `true` as a class, where a size takes its descriptor from `RTTIsize.of` (F-129); the code generator gives a `bool` static parameter a type argument (F-36). The same in a method's parameter type and at a generic function's written `[\true\]`, `unflagF[\true\](Flag[\true\](7))`. Not traced further. Walk runs the test's program. |
+
+### Row 764
+
+rewritten
+
+| 764 | the compiled checker stops on a method's own `bool` static parameter written at the call, 'ClassCastException: TraitType cannot be cast to BoolExpr': `O.unflag[\true\](Flag[\true\](7))` for `unflag[\bool b\](f: Flag[\b\])` in `object O` | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/trait-parameters.tex`, "Bool Parameters" | `ProjectFortress/compiler_tests/XXXBoolStaticArgMethodWritten.test` | climb batch 17 rung W | siblings: R-307, R-761, R-763. `FnNameInfo.normalizedSchema` (`ProjectFortress/src/com/sun/fortress/compiler/codegen/FnNameInfo.java:185-206` at c124c6b65), called from `Functionals.checkExprFunctionals` (`scala_src/typechecker/impls/Functionals.scala:1735`), replaces each static parameter by `boundsFor`, a type argument for a `bool` parameter (`FnNameInfo.java:168-182`, F-36), so the `BoolRef` `b` in `Flag[\b\]` becomes a `TraitType` (`compiler/typechecker/StaticTypeReplacer.java:121-131`). A generic function's written `[\true\]` passes the checker (763). |
+
+### Row 962
+
+rewritten
+
+| 962 | on the compiled path a `nat` or `int` parameter of size 2^31 or more read as a value raises `java.lang.Error`, 'Not in range for ZZ32', at run time, which no `catch` sees: `sz64[\nat k\](b: Box[\k\]): ZZ64 = k` dies at `Box[\2147483648\](0)`, since a size read as a value is a `ZZ32` (P-173, P-40) | CONTESTED | implementation gap (codegen) | `basic/trait-parameters.tex`, "Nat and Int Parameters" | none | climb batch 29 rung C | siblings: R-675, R-325. The class loader stamps a size read as a value as `FZZ32.makeSize` of its digits (`runtimeSystem/MethodInstantiater.java`, `natMethod`), which throws for more than 31 bits (`compiler/runtimeValues/FZZ32.java:26-30` at 8ec860f0b7). A numeral coercion's four numbers are not sizes at run time: its method takes them as `ZZ` values. Open: whether such a read is refused where the class loads, raises `IntegerOverflow`, or is not a `ZZ32`. Workaround: read the size through its type, by dispatch on `Box[\n\]`. Walk reads such a size as a ZZ64 (F-140). |
+
+### Row 1052
+
+rewritten
+
+| 1052 | a compiled default body of a trait with a self-type parameter that calls a method on a value of that parameter dies at load, `ClassCircularityError`, … | FIXED | implementation gap (runtime) | `basic/traits.tex`, "Trait Declarations" | `ProjectFortress/compiler_tests/SelfTypeParameterReceiverRun.test` | climb batch 31 rung K | fixed `1f6c166b0`; by reading, not run: a class that the loader generates, such as a generic object's, has no class file, so the loader loads it as before, and a generic object that lists a self-typed trait first may still meet the circularity; no test holds it (F-385); full text: history, R-1052 |
