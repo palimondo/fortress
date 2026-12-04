@@ -191,6 +191,12 @@
    "runId": "wf_c7f078fb-16a",
    "args": "args/FJ-integers.json",
    "launched": "2026-12-04 03:34"
+  },
+  {
+   "name": "FJ comprises",
+   "runId": "wf_2a7afe1f-8dd",
+   "args": "args/FJ-comprises.json",
+   "launched": "2026-12-04 03:37"
   }
  ],
  "agents": [
@@ -248,12 +254,19 @@
   {
    "name": "K comprises",
    "brief": "briefs/K-chunk-gate.md",
-   "launched": "2026-12-04 03:10"
+   "launched": "2026-12-04 03:10",
+   "ended": "PASS; FABLE yes"
   },
   {
    "name": "K pilot-2",
    "brief": "briefs/K-chunk-gate.md",
    "launched": "2026-12-04 03:22"
+  },
+  {
+   "name": "A applier 1",
+   "brief": "briefs/A-apply.md",
+   "launched": "2026-12-04 03:37",
+   "lines": "Wait for more; pilot first when ready; integers, comprises now; concepts' For the skill writer to tmp/overnight-12-04/for-skill-writer.md; remove test copies after landing"
   }
  ]
 }
