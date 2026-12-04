@@ -751,3 +751,34 @@
   - after: `FACTS bytes=429533 chars=429383 entries=331 titles_bytes=49238 bold_chars=46979`
 - **Refusals.** None.
 - **Step 5.** `concepts.md` merged into `overnight-2026-12-04/CONCEPTS.md`, its section "For the skill writer", if any, to `tmp/overnight-12-04/for-skill-writer.md`; `queue.md` appended to `overnight-2026-12-04/QUEUE.md`; in the commit after this one.
+
+# Round 2
+
+The six chunks of round 2 of the re-sort (`runs/round2/`), at the curator's go of 13:4x UTC, applied in the order in which each became ready; their verdicts in `tests/<chunk>/gate.md`, their Fable rulings, where due, in `judge/FJ-<chunk>.md`.
+
+## r2-owed
+
+- **Verdict and ruling.** `tests/r2-owed/gate.md` (14:45 UTC): PASS, FABLE no. No ruling due.
+- **Holds.** None.
+- **Adjusted.** Nothing: `apply.sh` ran as K wrote and tried it at `1f068ba65`. Since then no chunk had landed and `git diff 1f068ba65 9eb235e1e` over FACTS, POSITIONS and the ledger is empty; the script's guard passed on `main` as it stood. The chunk writes no row, split or repoint, and no judge's line "For the chunks that follow" names it, so step 7 has nothing.
+- **The chain** (head before `9eb235e1e`): `apply.sh`, `record.py check --base`, `ledger.py landing-check`, `check-index.sh` (no line gained by the apply). The output:
+
+    guard: 7 entries as at 6c2502b6a; 7 pointers resolve (F-140, F-146, F-180, F-222, F-301, F-308, F-386)
+    F-92: rewritten
+    F-93: rewritten
+    F-237: rewritten
+    F-298: rewritten
+    F-417: rewritten
+    F-146: rewritten
+    F-176: rewritten
+    ledger.py check: fortress-gap-ledger.md, 1251 rows, 0 fail the template
+    apply.sh: the seven entries stand as final.apply writes them
+    apply.sh: done. Paths to commit, with the chunk folder (no logs, no *.done) and tests/r2-owed/:
+      explorations/coordinator/FACTS.md explorations/coordinator/FACTS-history.md
+      explorations/coordinator/overnight-2026-12-04/runs/round2/r2-owed/ explorations/coordinator/overnight-2026-12-04/tests/r2-owed/
+
+- **Measures**, before and after (FACTS bytes, characters and entries; the openings' bytes by `facts-extract.sh 'titles:'`, and the bold openings' characters):
+  - before: `FACTS bytes=429594 chars=429444 entries=331 titles_bytes=49238 bold_chars=46979`
+  - after: `FACTS bytes=430173 chars=430023 entries=331 titles_bytes=49238 bold_chars=46979`
+- **Refusals.** None.
+- **Step 5.** `concepts.md` merged into `overnight-2026-12-04/CONCEPTS.md`, its section "For the skill writer" ("None found") appended to `tmp/overnight-12-04/for-skill-writer.md`; `queue.md` ("None") appended to `overnight-2026-12-04/QUEUE.md`; in the commit after this one.
