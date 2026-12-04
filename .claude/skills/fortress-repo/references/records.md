@@ -89,7 +89,7 @@ Before you edit a file of the original tree, list the ledger rows that cite it, 
   - its limits: the conditions, the exceptions, and the cases that neither your runs nor a test cover;
   - the choice that a later worker would get wrong without it. If you can name none, leave the fact out;
   - the number that a decision rests on, if any, with what it counts; if its parts belong to different ledger rows, the part of each row;
-  - each defect that is not fixed, by its ledger row as `R-307`, or by its `XXX` test if it has no row, with a few words, and whose decision its repair is where the row says so;
+  - each defect that is not fixed, by its ledger row as `R-307`, or by its `XXX` test if it has no row, with a few words. If the row's notes say whose decision its repair is, say whose, as "its repair the curator's to decide". If POSITIONS holds that decision, cite its `P-` number instead;
   - its evidence and its kind: the test that fails if the fact stops holding, or the command and the output that show it. If you read the fact in the code or inferred it, say so, and say that no run shows it;
   - the section of your report that holds the detail.
 - In an entry or a hand-over, cite the code, the specification, a test or a command, never this skill or its parts.
