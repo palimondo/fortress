@@ -105,3 +105,10 @@ Each is the planner's, not the curator's; the coordinator may take another befor
 - R06 runs without `--openings`: R04's briefs no longer ask for each entry's "opening with its main limit", which arm B needs (R04's report, "For you").
 - The applier's launch lines add: "Step 5: a chunk's `concepts.md` section 'For the skill writer' goes to `tmp/overnight-12-04/for-skill-writer.md`, not into the concepts list."
 - R04's six points for the curator are in its report, "Waits for the curator"; the morning report names them.
+
+## The coordinator's notes at G3 (03:55 UTC)
+
+- R07: PROVEN. Its section 5 sent to the six running Ks; the running applier told that the pilot is ready.
+- L06b runs (R07's sections 2, 3 and 6 correct the form), then L05 on each skill it changed, then L06; L08 waits for them, so that it rules on the skills as they will land.
+- R04 a second time, on R07's corrections to the clarity tool's briefs, waits until C-run-A ends: its chunks read those briefs at each stage.
+- Integers and comprises landed before R07's item 5.1 (a pointer's few words that say whose a decision is). Integers held F-403 and F-411 for it; comprises's landed entries get the same check after the night (X01 names it).

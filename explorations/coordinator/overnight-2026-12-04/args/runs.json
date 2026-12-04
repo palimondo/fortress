@@ -247,7 +247,8 @@
    "name": "R07 Fable pilot gate",
    "runId": "wf_777316c2-caa",
    "args": "args/R07-fable-pilot-gate.json",
-   "launched": "2026-12-04 03:44"
+   "launched": "2026-12-04 03:44",
+   "ended": "03:54, PROVEN; APPLY WITH HOLDS F-141, F-60, F-51, F-55, F-73, F-78, F-137, F-85, F-285, F-271"
   }
  ],
  "agents": [
@@ -349,6 +350,12 @@
    "name": "K arrays",
    "brief": "briefs/K-chunk-gate.md",
    "launched": "2026-12-04 03:43"
+  },
+  {
+   "name": "L06b skill writer",
+   "brief": "briefs/L06b-skill-writer-proven-form.md",
+   "launched": "2026-12-04 03:55",
+   "tier": "headless opus, skills worktree, log tmp/L06b-writer.log"
   }
  ]
 }
