@@ -3,7 +3,8 @@
 # record of the tree ROOT, as the clarity workflow's README says ("After a chunk of the re-sort"), with the K
 # check's verdict (gate.md beside this file): the judge's final.rewrite, final-splits/F-144 and final-repoint.md
 # as written, and its final.apply without F-60's line, which K holds (gate 5: its added example states a
-# conversion that its source measured on the compiled path only). The judge's holds keep their old lines, as
+# conversion that its source measured on the compiled path only). The applier holds F-141 as well, by R07's ruling
+# (judge/R07-pilot-2.md, gate 1: its new end drops R-589's "the curator's to decide"), its old line staying. The judge's holds keep their old lines, as
 # final.apply, final.rewrite and final-repoint.md already leave them out: F-51, F-55, F-73, F-78, F-137 with
 # R-510 and sources.md:795 (G1), F-85 and F-285 (G4), F-271, and the rows R-717 and R-1008. The claims bound for
 # the chunks export (F-365's memo sentence; F-73's ranking, held) and comprises (F-243's one line) stay in their
@@ -39,7 +40,7 @@ import re, subprocess, sys
 chunk, root, start, work = sys.argv[1:5]
 def at(path):
     return subprocess.run(['git', '-C', root, 'show', f'{start}:{path}'], capture_output=True, text=True, check=True).stdout
-HOLD = {'F-60'}                      # K's hold (gate.md); a Fable ruling on the pilot overrides it
+HOLD = {'F-60', 'F-141'}             # K's hold F-60 (gate.md) and R07's F-141 (judge/R07-pilot-2.md, gate 1), the applier's adjustment
 res, skip = [], False
 for l in open(f'{chunk}/final.apply').read().split('\n'):
     m = re.match(r'- (F-\d+) ', l)

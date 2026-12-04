@@ -109,3 +109,72 @@
   - after: `FACTS bytes=436573 chars=436426 entries=343 titles_bytes=60643 bold_chars=58308`
 - **Refusals.** The first run of the chain, from `2f58ea4d1`, stopped at `check-index.sh` and restored every file with `git checkout`: its lists gained `runs/chunks/natives/queue.md` among the notes without a line (and the two counts with it), a file that the natives run wrote while the chain ran, not the apply. Decision: the chain now counts a gained line against the chunk only where it names a path that the apply wrote, or is not a count line; the second run is the one above.
 - **Step 5.** `concepts.md` merged into `overnight-2026-12-04/CONCEPTS.md` (its section "For the skill writer" says none found, and goes to `tmp/overnight-12-04/for-skill-writer.md` as such); `queue.md` appended to `overnight-2026-12-04/QUEUE.md`; in the commit after this one.
+
+## the pilot (inference, second run)
+
+- **Verdict and ruling.** `tests/pilot-2/gate.md`: OPEN, gates 2 to 7 PASS WITH HOLDS F-60, F-51, F-55, F-73, F-78, F-137, F-85, F-285, F-271, FABLE yes. `judge/R07-pilot-2.md`: PROVEN, second line of its final message "APPLY WITH HOLDS F-141, F-60, F-51, F-55, F-73, F-78, F-137, F-85, F-285, F-271". So the second run (`runs/pilot-2/inference/`) lands and the first does not.
+- **Holds.** F-141 (R07, gate 1: its new end drops R-589's "the curator's to decide"), F-60 (K, gate 5), and the judge's F-51, F-55, F-73, F-78, F-137 with R-510 and `sources.md:795` (G1), F-85 and F-285 (G4), F-271, and the rows R-717 and R-1008. Their old lines stand.
+- **Adjusted.** `tests/pilot-2/apply.sh`: `HOLD = {'F-60', 'F-141'}` (it was `{'F-60'}`), and its head comment says so; tried again on a scratch worktree of `main` at `f0dc9a47a` (removed after): guard passed (22 entries and 6 rows as at `832988d7c`, 5 repointed lines once each), F-141's line unchanged, `record.py check --base` 0 failures, `ledger.py check` and `landing-check` clean. No entry or row that the pilot writes had changed on `main` since `832988d7c`, though integers and comprises had landed. The split of F-144 takes the next number on `main` (the script's dry run gives it and repoints F-85's pointer).
+- **Step 7, owed with integers and comprises landed, done in the same chain** (`tmp/overnight-12-04/A-apply/step7-pilot.sh`, after `apply.sh`), by the lines of `runs/pilot-2/inference/judgement.md` and `runs/chunks/integers/judgement.md`, "For the chunks that follow", and R07 section 4:
+  - F-131: its sentence "Under walk `SUM <|1, 2, 3|>` ... dies (R-436)" cut by its words (`record.py set`); F-59 states it. No live line cites F-131 for that sentence (`grep` of FACTS, POSITIONS, PLAN, the review queue and the skills: F-61, F-168, item of `review-queue.md:286` and `sources.md:795`, `:1090`, `:1190` cite F-131 for the tower, its coercions or numerals), so none is repointed.
+  - F-243: retired as merged into F-242 (`record.py merge`, F-242 kept), since comprises' F-251 holds its one line; review-queue item 188 changed by hand, its three lines from F-243 to F-251 ("and F-251 holds climb batch 17's departure"; "`AnyListElementTypeWalk` and F-251"; "Home: POSITIONS, P-151; FACTS F-251; R-799").
+  - F-250: cites F-59 for the casts at the identities' fallbacks. Decision: the pointer is split, "and F-59's (`additiveIdentity`'s ... `cast[\T\](1)`) and F-85's (`embiggen` typed `BigReduction[\T,T\]`)", so that the casts cite F-59 (R07: "nothing else in its line") while `embiggen` keeps its pointer as it stands (the pilot judge: "`embiggen` keeps its pointers as they stand"); nothing else in the line changed.
+  - Still waiting: F-73's lines for export and numerals and F-365's for export (their chunks have not landed); F-253's repoint to F-242 is done by `record.py merge` of F-248.
+- **The chain** (head before `f0dc9a47a`): `apply.sh` and step 7, `record.py check --base`, `ledger.py landing-check`, `check-index.sh` (no line gained by the apply). The output:
+
+    guard: 22 entries and 6 rows as at 832988d7c; 5 repointed lines once each; held: F-141, F-60; the split's new entry goes to "The checker and the one library"
+    row 592: rewritten (1139 characters); its earlier line is in fortress-gap-ledger-history.md
+    row 825: rewritten (1093 characters); its earlier line is in fortress-gap-ledger-history.md
+    row 589: rewritten (1191 characters); its earlier line is in fortress-gap-ledger-history.md
+    row 1175: rewritten (848 characters); its earlier line is in fortress-gap-ledger-history.md
+    row 663: rewritten (968 characters); its earlier line is in fortress-gap-ledger-history.md
+    row 716: rewritten (1065 characters); its earlier line is in fortress-gap-ledger-history.md
+    apply.py: 6 changes
+    F-28: rewritten
+    F-56: merged into F-87
+    F-87: F-56 merged in, rewritten
+    F-221: rewritten
+    F-59: rewritten
+    F-220: merged into F-228
+    F-228: F-220 merged in, rewritten
+    F-248: merged into F-242
+    F-242: F-248 merged in, rewritten
+    F-243: rewritten
+    F-344: rewritten
+    F-364: rewritten
+    F-365: rewritten
+    F-114: rewritten
+    F-143: rewritten
+    F-367: rewritten
+    F-173: rewritten
+    F-273: rewritten
+    F-300: removed
+    F-248: pointers rewritten in F-253
+    split repoint file: F-85 -> F-422; 528 citations of F-144 kept
+    F-144: F-422 split off, rewritten
+    F-422: added, split off F-144
+    F-144: pointers repointed to F-422 in F-85
+    F-144: split; F-422 new; 1 pointer repointed, 528 kept
+    written: 4 repoints in 3 files
+    ledger.py check: fortress-gap-ledger.md, 1240 rows, 0 fail the template
+    step 7: owed:
+      F-251 changed since 832988d7c (chunk comprises landed?): retire F-243 as merged into F-242 (its one line is F-251's R-799 claim); repoint review-queue item 188: cut F-243 from "F-243 and F-251" (two lines) and cite F-251 for "FACTS F-243"; and in F-250 cite F-59, not F-85, for the casts at the identities' fallbacks
+      F-131 changed since 832988d7c (chunk integers landed?): cut from F-131 its sentence "Under walk `SUM <|1, 2, 3|>`, with no static argument, is 6, ... dies (R-436)", which F-59 now states, and repoint each line that cites F-131 for it to F-59
+    apply.sh: done. Paths to commit, with the chunk folder (no logs) and tests/pilot-2/:
+      explorations/coordinator/FACTS.md explorations/coordinator/FACTS-history.md
+      explorations/fortress-gap-ledger.md explorations/fortress-gap-ledger-history.md
+      explorations/coordinator/review-queue.md explorations/coordinator/tools/orientation/regression/key.md
+      .claude/skills/fortress-repo/references/sources.md
+      explorations/coordinator/overnight-2026-12-04/runs/pilot-2/inference/ explorations/coordinator/overnight-2026-12-04/tests/pilot-2/
+    step 7: review-queue item 188, 3 lines repointed from F-243 to F-251
+    F-131: rewritten
+    F-243: merged into F-242
+    F-242: F-243 merged in
+    F-250: rewritten
+    0
+
+- **Measures**, before and after (FACTS bytes, characters and entries; the openings' bytes by `facts-extract.sh 'titles:'`, and the bold openings' characters):
+  - before: `FACTS bytes=436573 chars=436426 entries=343 titles_bytes=60643 bold_chars=58308`
+  - after: `FACTS bytes=434351 chars=434204 entries=339 titles_bytes=59405 bold_chars=57097`
+- **Refusals.** None.
+- **Step 5.** `concepts.md` merged into `overnight-2026-12-04/CONCEPTS.md`, its section "For the skill writer", if any, to `tmp/overnight-12-04/for-skill-writer.md`; `queue.md` appended to `overnight-2026-12-04/QUEUE.md`; in the commit after this one.

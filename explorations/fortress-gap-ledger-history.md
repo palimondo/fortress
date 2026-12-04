@@ -19613,3 +19613,39 @@ rewritten
 rewritten
 
 | 1173 | compiled, **a call that opens a value of a `comprises { N[\n\] } where [\nat n\]` trait to its size dies at load**: the code generator writes the checker's opened size name into the call's classes. Cases: the factory `array[\ZZ32\](20000)`, `XXXNatOpenRun`, `size(reflect(t))` | NEGATIVE-VERIFIED | implementation gap (codegen) | `Specification/basic/trait-parameters.tex`, "Nat and Int Parameters" | explorations/coordinator/experiment-2026-11-30-unskilled-fable/probes/reduction/VecLitC.fss | unskilled-fable experiment | siblings: R-25, R-305, R-867. The checker opens the value to a fresh size `n#k` (`Formula.openedSizeName`, F-270), which the code generator writes as a static argument (at a4bca9f38): `__arr1⟦E,n#75⟧` in `FortressLibrary`'s `array` template (`Library/FortressLibrary.fss:2499-2503`), `size⟦n#3⟧` in `XXXNatOpenRun$Opener`. Where it is read sets the message: 'NoClassDefFoundError: n#75$RTTIc' (one library; rank 2 and a `ZZ32` size alike); a `VerifyError`, `NatParamT` not assignable to `Nt⟦n#3⟧`; 'NumberFormatException: n#1' in `MethodInstantiater`. Test: `compiler_tests/XXXNatOpenRun.test`. Walk runs the factory. full text: history, R-1173 |
+
+### Row 592
+
+rewritten
+
+| 592 | under walk, a type parameter that only another fixed parameter's bound mentions takes that parameter's instance, not its own bound: `ap[\T, A extends T\](a: A): BoxU[\T\]` called `ap(Apple)` is a `BoxU[\Apple\]` under walk and a `BoxU[Any]` compiled | NEGATIVE-VERIFIED | deliberate (walk) | `basic/inference.tex`, "The Static Arguments of a Call" | `ProjectFortress/tests/XXXInferThroughBoundWalk.fss` | climb batch 9 rung W, its skeptic | `apF[\T extends Fruit, A extends T\](Apple)` is a `BoxU[\Apple\]` under walk and a `BoxU[Fruit]` compiled. `fixedThroughBounds` counts `T` as fixed (`interpreter/evaluator/EvaluatorBase.java:458-473` at c124c6b65), and the recheck unifies `A`'s instance with its bound `T` (`:699-703`, `:1024-1043`). A deliberate departure from P-48 (F-141): `APPCOV[\T, A extends T, B extends T\]` (`Library/CovariantCollection.fss:30`) builds its result at `T`, at `Any`, and the tests `tests/booleanGuard.fss` and `tests/RangePrototype.fss` then fail; walk has no expected type. Open for the curator: whether walk moves once it has one. full text: history, R-592 |
+
+### Row 825
+
+rewritten
+
+| 825 | under walk, a list comprehension written at a self-bounded type parameter that nothing fixed ends in `CastError` at `upward`'s cast (`Library/CovariantCollection.fss:17`), and so does `List`'s range subscript at a stride other than 1 on a list of that open element type | CONTESTED | implementation gap (walk) | silent | `ProjectFortress/tests/OpenParameterListComprehensionWalk.fss` | climb batch 22 rung R | siblings: R-663, R-716, R-824. With `emptyOf[\T extends SelfBound[\T\]\](): List[\T\] = <\|[\T\] \|>` and `xs = emptyOf().addRight(Leaf)`, `<\|[\T\] x \| x <- xs \|>` over `T` stops at `upward`'s `cast[\CovariantCollection[\R\]\](s)`. The subscript is such a comprehension: it writes `<\|[\E\] self[i] \| i <- r \|>` (`Library/List.fss:151`); stride 1 runs through `drop` and `take`. Unsettled: the `revival-inference` callout of `basic/inference.tex` has walk admit every value checked against the open type, and is silent on a generic type that holds it, as `CovariantCollection[\OPEN\]`; the checker refuses the call that leaves it open (F-59). Workaround: `emptyOf[\Leaf\]()`. |
+
+### Row 589
+
+rewritten
+
+| 589 | under walk, a generic declaration is not applicable at dispatch where its arguments have several minimal common supertypes: `g[\T extends Fruit\](a: T, b: T)` beside `g(a: Any, b: Any)` runs the plain one for `g(Apple, Cherry)`, two objects below `Red` and `Round`, each below `Fruit` | NEGATIVE-VERIFIED | implementation gap (walk) | `Specification/basic/inference.tex`, "The Static Arguments of a Call" | `ProjectFortress/tests/XXXDispatchTwoCommonParentsWalk.fss` | climb batch 9 rung W | siblings: R-555, R-591. The choice's unification (`bestMatchInternal`, `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java:2309`) and the load comparison's (`instanceHolding`, `:2497`) call `EvaluatorBase.inferByUnification` without the bound (`EvaluatorBase.java:841`), at d4d454f9d. P-46 makes the generic applicable, at `T = Fruit`, and so the one to run; F-141 holds the repair for the curator, as it also changes what `declaredBelow` answers at load. Where no declaration applies without coercion the generic runs (`tests/InferTwoCommonParentsWalk.fss`). With `T` unbounded walk refuses the pair at load as duplicates. full text: history, R-589 |
+
+### Row 1175
+
+rewritten
+
+| 1175 | "under walk, `SUM` over a user `Number` `W` runs the library's `SumReduction` at `W`, outside its bound `AdditiveGroup[\W\]`, and no check of the bound refuses it" | RETIRED | — | `Specification/basic/trait-parameters.tex`, "Type Parameters" | none | ours | siblings: R-30. Not a defect, and not at `W`: `Number` extends `AnyAdditiveGroup` and `AnyMultiplicativeRing` only (`Library/FortressLibrary.fsi:291`), so the elements' join `W` does not fit `SUM`'s F-bound, and walk runs the reduction with its parameter open, which every value passes (F-228, F-143), P-48's instance as built. Split from R-30's note "a reading, not a row" in error: the ledger pass left that lead no row (`explorations/coordinator/ledger-pass/evidence/c-run3/c-run3-probe/queue.md`). R-30's probe `explorations/gap-ledger-probes/g10.fss`, in the parent of e879b6a44. |
+
+### Row 663
+
+rewritten
+
+| 663 | under walk, a tuple of values is not below a tuple type over a self-bounded type parameter that nothing fixed when overloads are compared: in a `Holder[\OPEN\]`, `pick((1, 2))` runs `pick(x: Any)` beside `pick(x: (T,T))`, while a lone `one(x: (T,T))` runs | CONTESTED | implementation gap (walk) | silent | `ProjectFortress/tests/OpenTupleDispatchWalk.fss` | climb batch 12 rung G's skeptic | siblings: R-825. Unsettled: the `revival-inference` callout of `basic/inference.tex` says the open parameter admits every value where walk checks a value against that type, and nothing of a tuple or generic type that holds it; F-143 records the rule. The library holds no such pair: `AssociativeReduction`'s abstract `simpleJoin` is typed at `R` (F-144). A probe measured it with methods: `sj(a: (T,T), b: (T,T))` beside an inherited abstract `sj(a: Any, b: Any): Any` is not chosen for two pairs (`compile-ladder/rung-walk-open-param/REPORT.md`, section 5). Workaround: write the static argument. |
+
+### Row 716
+
+rewritten
+
+| 716 | under walk, an empty reduction or comprehension with no static argument, whose value no declared type directs, is instantiated at its big operator's bound: `e = SUM[j <- 0#0] (j / 2.0)` is `0 : Int`, not `RR64`'s `0.0`, and `<\| 2 k \| k <- 0#0 \|>` is a `List[\Any\]`, not a `List[\ZZ32\]` | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/expressions/reductions.tex`, "Summations and Other Reduction Expressions" | `ProjectFortress/tests/XXXUnwrittenEmptyFloatSumUntypedWalk.fss` | climb batch 15 rung B | siblings: R-731, R-825. With no declared type and no element, `SUM`'s F-bounded `T` stays open (F-143) and `additiveIdentity`'s typecase takes its first clause, `() -> ZZ32` (`Library/FortressLibrary.fss:3395` at c124c6b65); a list comprehension's `T` takes its bound `Any`. The desugaring by the type `N` gives `SUM[\RR64\]` and `BIG <\|[\ZZ32\]\|>`; walk has no static type for `N` there. `UnwrittenComprehensionElementsWalk` pins the list half, `List[\Any\]`, as walk's answer. Workaround: write the static argument, or declare the value's type. |
