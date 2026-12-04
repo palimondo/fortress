@@ -19763,3 +19763,21 @@ rewritten
 rewritten
 
 | 1052 | a compiled default body of a trait with a self-type parameter that calls a method on a value of that parameter dies at load, `ClassCircularityError`, … | FIXED | implementation gap (runtime) | `basic/traits.tex`, "Trait Declarations" | `ProjectFortress/compiler_tests/SelfTypeParameterReceiverRun.test` | climb batch 31 rung K | fixed `1f6c166b0`; by reading, not run: a class that the loader generates, such as a generic object's, has no class file, so the loader loads it as before, and a generic object that lists a self-typed trait first may still meet the circularity; no test holds it (F-385); full text: history, R-1052 |
+
+### Row 604
+
+rewritten
+
+| 604 | the compiled checker's varargs: under the compiled library, which declares no `ImmutableArray`, every use of a varargs parameter, in a body, a contract or a function expression, is refused | NEGATIVE-VERIFIED | implementation gap (checker) | `Specification/basic/functions.tex`, "Function Declarations", "Function Applications" | `ProjectFortress/compiler_tests/XXXVarargsBodyIterates.test` | ours (climb batch 9, rung S) | siblings: R-314. 'The varargs parameter rest is used, whose type ImmutableArray[\ZZ32,ZZ32\] the libraries do not declare.', the `VarRef` rule (`scala_src/typechecker/impls/Misc.scala:629-640` at c124c6b65); it is bound at `ImmutableArray[\T, ZZ32\]` of the library in use (`staticenv/STypeEnv.scala:191-193`). A call with no varargs argument passes (`VarargsNoTrailingArgument`), as do the one library's `assert` calls with five and six (`Library/String.fss:446-447`, `:486`). Also `XXXVarargsParamNotItsElement`, `XXXVarargsContractUse`, `XXXVarargsFunctionExpressionUse`; all four go red at the switch-over, whose library declares `ImmutableArray`. Codegen: F-390. full text: history, R-604 |
+
+### Row 1017
+
+rewritten
+
+| 1017 | on both paths a numeral beside a declaration whose parameter is a type parameter without a bound does not go to a more specific one that its own coercion reaches: `g(5)` for `g[\T\](x: T)` beside `g(x: NN32)` runs the generic declaration at `ZZ32`, where beside `k(x: Any)` it runs `k(x: NN32)` | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/conversions-coercions.tex`, "Principles of Coercion" | `ProjectFortress/tests/XXXNumeralBesideTypeParameterWalk.fss` | climb batch 32 rung N's skeptic | siblings: R-973. Both paths seek a declaration below the fitting one only where that one has the numeral at a parameter not of its default type, and read the instance's type, `ZZ32`, not the declared `T` (`open`, `scala_src/typechecker/impls/Functionals.scala:827-831`; `OverloadedFunction.belowByNumerals`, `:2378-2385`, at 5e436b5b19). Walk and the compiled run on the prelude print `generic` (compiled: a probe, not kept). Under walk `va(5)` for `va(xs: Any...)` beside `va(x: NN32)` prints `anys` (compiled: F-390; under the selection it does not run yet, R-1091). The repair reaches every numeral at a generic declaration (P-148). Workaround: `n: NN32 = 5`, then `g(n)`. |
+
+### Row 1076
+
+rewritten
+
+| 1076 | the code generator stops on a generic method called on a receiver typed by a type variable, 'ClassCastException: VarType to TraitType': the one … | FIXED | implementation gap (codegen) | `basic/expressions/method-invocation.tex`, "Dotted Method Invocations" | `ProjectFortress/compiler_tests/TypeVariableReceiverGenericMethod.test` | climb batch 33 run 1's F-34 measure | fixed `8e4cc0c16`; full text: history, R-1076 |

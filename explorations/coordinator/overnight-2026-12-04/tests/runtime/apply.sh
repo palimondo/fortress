@@ -121,6 +121,11 @@ pos_now = open(f'{root}/explorations/coordinator/POSITIONS.md').read()
 names = set(re.findall(r'^- (F-\d+) ', apply, re.M)) | {a for pr in re.findall(r'^merge (F-\d+) into (F-\d+)', apply, re.M) for a in pr} \
       | {'F-352'}   # retired into F-396 at step 7, from its line at the start
 bad = [n for n in sorted(names, key=lambda x: int(x[2:])) if entry(facts_then, n) != entry(facts_now, n)]
+# Adjusted by the applier: the chunk sizes landed first and cut F-12's pointer to F-40 (merged into F-129), the
+# cut that this chunk's F-12 line also makes (sizes' gate.md, "For the applier"); F-12 so changed passes.
+F12CUT = ' (F-40, what a size costs at run time, whose sized loop pays the same check)'
+if 'F-12' in bad and entry(facts_now, 'F-12') == entry(facts_then, 'F-12').replace(F12CUT, ''):
+    bad.remove('F-12')
 led_then, led_now = at('explorations/fortress-gap-ledger.md'), open(f'{root}/explorations/fortress-gap-ledger.md').read()
 rows = re.findall(r'^\| *(\d+) *\|', open(f'{chunk}/final.rewrite').read(), re.M)
 bad += [f'R-{n}' for n in rows if row(led_then, n) != row(led_now, n)]

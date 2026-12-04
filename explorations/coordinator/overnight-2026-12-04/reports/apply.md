@@ -600,3 +600,76 @@
   - after: `FACTS bytes=433297 chars=433152 entries=333 titles_bytes=52217 bold_chars=49944`
 - **Refusals.** None.
 - **Step 5.** `concepts.md` merged into `overnight-2026-12-04/CONCEPTS.md`, its section "For the skill writer", if any, to `tmp/overnight-12-04/for-skill-writer.md`; `queue.md` appended to `overnight-2026-12-04/QUEUE.md`; in the commit after this one.
+
+## runtime
+
+- **Verdict and ruling.** `tests/runtime/gate.md`: PASS, FABLE no. No Fable ruling is due.
+- **Holds.** None (F-373, F-374 and F-352 weighed and lifted by the check).
+- **Adjusted.** `tests/runtime/apply.sh`'s guard: the chunk sizes landed first and cut F-12's pointer "(F-40, what a size costs at run time, whose sized loop pays the same check)", F-40 being merged into F-129, the cut that this chunk's F-12 line also makes (sizes' gate, "For the applier"); the guard now passes F-12 when its line is the start's with that pointer cut, and this chunk's F-12 line stands. Tried again on a scratch worktree of `main` at `2747a9e7e` (removed after), with step 7 below: guard passed (29 entries, 3 rows and 11 repoints as at the start, 38 pointers resolve, the script's step 7 cuts found), `record.py check --base` 0 failures, `landing-check` no finding. The new row takes R-1246.
+- **Step 7, in the script** (harness, classes and export landed): F-9's sentence cut (F-7) and P-12's pointer to F-7; F-414's claim 3 cut (F-117); F-181's claim 8 cut (the new row); F-396's claim 14 cut (F-408); F-352 retired into F-396 (classes' line: its claim 8 is in F-391), P-33 repointed.
+- **Step 7, owed with natives landed, done in the same chain** (`tmp/overnight-12-04/A-apply/step7-runtime.sh`, after `apply.sh`), by the natives judge's words: F-301's claims 6 and 7 cut ("Escape analysis then removes every temporary box, ..." and "The library's form and the prelude's allocate the same."), F-11 holding them; F-333's claim 4 cut ("The compiled transaction keys an element of `FortressArrayStore` by array and index (`TXReadSlot`, `TXWriteSlot`)."), F-351 holding it; `sources.md:1147` and `:1158` cite F-351 beside F-333, as `final-repoint.md` ("Once the givers' chunks land") allows. F-40's "(F-301)", which the judge's line repoints to F-11, is gone: sizes merged F-40 into F-129 and removed that claim. The new F-11 no longer cites F-301.
+- **The chain** (head before `2747a9e7e`): `apply.sh` and step 7, `record.py check --base`, `ledger.py landing-check`, `check-index.sh` (no line gained by the apply). The output:
+
+    apply.sh: warning: changed since 832988d7c (natives landed? its lines are owed at step 7; see gate.md): F-301, F-333, F-40
+    guard: held none; 29 entries, 3 rows and 11 repoints as at the start; the new row not in the ledger; 38 pointers resolve; step 7's 4 cuts found, their receivers hold them
+    row 1246, in "12. The compiled path: constructs, crashes and the switch-over" (R-?1)
+    row 604: rewritten (1111 characters); its earlier line is in fortress-gap-ledger-history.md
+    row 1017: rewritten (1195 characters); its earlier line is in fortress-gap-ledger-history.md
+    row 1076: rewritten (431 characters); its earlier line is in fortress-gap-ledger-history.md
+    apply.py: 3 changes
+    F-9: rewritten
+    F-11: rewritten
+    F-12: rewritten
+    F-19: rewritten
+    F-350: rewritten
+    F-302: rewritten
+    F-351: rewritten
+    F-355: rewritten
+    F-356: rewritten
+    F-357: rewritten
+    F-358: rewritten
+    F-418: rewritten
+    F-34: rewritten
+    F-58: rewritten
+    F-61: rewritten
+    F-86: rewritten
+    F-335: rewritten
+    F-381: rewritten
+    F-390: rewritten
+    F-353: merged into F-396
+    F-396: F-353 merged in, rewritten
+    F-410: rewritten
+    F-97: rewritten
+    F-109: rewritten
+    F-117: rewritten
+    F-373: rewritten
+    F-374: rewritten
+    F-401: rewritten
+    written: 11 repoints in 4 files
+    F-352: merged into F-396
+    F-396: F-352 merged in
+    F-352: pointers rewritten in P-33
+    F-9: rewritten
+    F-396: rewritten
+    F-414: rewritten
+    F-181: rewritten
+    P-12: rewritten
+    ledger.py check: fortress-gap-ledger.md, 1245 rows, 0 fail the template
+    step 7, F-301: owed now (chunk natives landed?): cut F-301's claims 6 and 7 (escape analysis removes the temporary boxes; one box stays per assignment, 16 and 24 bytes; the library's form and the prelude's allocate the same), F-11's now, which copies claim 8; F-40's "(F-301)" for the boxes of its mutable variables then cites F-11
+    step 7, F-333: owed now (chunk natives landed?): cut F-333's claim 4 (the compiled FortressArrayStore's elements keyed by array and index, TXReadSlot, TXWriteSlot), F-351's now; sources.md:1147 and :1158 then cite F-351 for it
+    apply.sh: done. Paths to commit, with the chunk folder (no logs, no *.done) and tests/runtime/:
+      explorations/coordinator/FACTS.md explorations/coordinator/FACTS-history.md
+      explorations/coordinator/POSITIONS.md explorations/coordinator/POSITIONS-history.md
+      explorations/fortress-gap-ledger.md explorations/fortress-gap-ledger-history.md
+      explorations/coordinator/PLAN.md explorations/coordinator/review-queue.md
+      .claude/skills/fortress-repo/references/sources.md explorations/coordinator/tools/orientation/regression/key.md
+      explorations/coordinator/overnight-2026-12-04/runs/chunks/runtime/ explorations/coordinator/overnight-2026-12-04/tests/runtime/
+    step 7: sources.md:1147 and :1158 cite F-351 beside F-333
+    F-301: rewritten
+    F-333: rewritten
+
+- **Measures**, before and after (FACTS bytes, characters and entries; the openings' bytes by `facts-extract.sh 'titles:'`, and the bold openings' characters):
+  - before: `FACTS bytes=433297 chars=433152 entries=333 titles_bytes=52217 bold_chars=49944`
+  - after: `FACTS bytes=432082 chars=431932 entries=331 titles_bytes=50692 bold_chars=48433`
+- **Refusals.** None.
+- **Step 5.** `concepts.md` merged into `overnight-2026-12-04/CONCEPTS.md`, its section "For the skill writer", if any, to `tmp/overnight-12-04/for-skill-writer.md`; `queue.md` appended to `overnight-2026-12-04/QUEUE.md`; in the commit after this one.
