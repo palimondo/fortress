@@ -1,0 +1,31 @@
+{
+ "name": "test-3-l04w",
+ "out": "/home/user/fortress-trial-L02/test-3-l04w/",
+ "sort": {
+  "batch": "37b",
+  "base": "fc9b75abb",
+  "landing": "fc9b75abb",
+  "at": "b4ebc0adf"
+ },
+ "admission": {
+  "batch": "37b",
+  "at": "b4ebc0adf",
+  "facts": [
+   "F-129",
+   "F-181",
+   "F-270",
+   "F-314",
+   "F-316",
+   "F-323",
+   "F-329",
+   "F-363",
+   "F-367",
+   "F-377",
+   "F-417",
+   "F-418",
+   "F-420",
+   "F-421",
+   "P-174"
+  ]
+ }
+}
