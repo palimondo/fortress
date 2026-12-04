@@ -50,28 +50,32 @@
    "runId": "wf_8674fc3e-bcd",
    "args": "trial/test-1.json (worktree fortress-workflow-drafts; script copied to tmp/overnight-12-04/L02/)",
    "launched": "2026-12-04 00:33",
-   "main": "d984b9eed"
+   "main": "d984b9eed",
+   "ended": "by 01:19"
   },
   {
    "name": "L02 test-2",
    "runId": "wf_ca3b55a4-46e",
    "args": "trial/test-2.json",
    "launched": "2026-12-04 00:33",
-   "main": "d984b9eed"
+   "main": "d984b9eed",
+   "ended": "by 01:19"
   },
   {
    "name": "L02 test-3",
    "runId": "wf_8ae0e52a-157",
    "args": "trial/test-3.json",
    "launched": "2026-12-04 00:33",
-   "main": "d984b9eed"
+   "main": "d984b9eed",
+   "ended": "by 01:19"
   },
   {
    "name": "L02 replay-37b",
    "runId": "wf_4e180cec-ff2",
    "args": "trial/replay-37b.json, script tmp/overnight-12-04/L02/replay-landing.js",
    "launched": "2026-12-04 00:33",
-   "main": "d984b9eed"
+   "main": "d984b9eed",
+   "ended": "by 01:19"
   },
   {
    "name": "R02 test pilot-1",
@@ -79,6 +83,13 @@
    "args": "args/T-pilot-1.json",
    "launched": "2026-12-04 01:00",
    "main": "fd3d640c2"
+  },
+  {
+   "name": "LF1 Fable landing replay judge",
+   "runId": "wf_88a82796-d6f",
+   "args": "args/LF1-fable-landing-replay.json",
+   "launched": "2026-12-04 01:19",
+   "main": "d15bfb12b"
   }
  ],
  "agents": [
@@ -93,7 +104,8 @@
    "name": "K pilot-1",
    "brief": "briefs/K-chunk-gate.md",
    "launched": "2026-12-04 01:00",
-   "tier": "opus xhigh"
+   "tier": "opus xhigh",
+   "ended": "01:1x, tests/pilot-1/gate.md: OPEN, PASS WITH HOLDS, FABLE yes"
   }
  ]
 }
