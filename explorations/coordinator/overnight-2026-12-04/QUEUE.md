@@ -213,3 +213,10 @@ Added by the applier, from `judge/FJ-harness.md` ("For the coordinator"): **Do F
    - The other way: the final text in this folder's `proposals.apply`. A later pass can apply it with "and" in place of "so", which settles the item without a decision of the curator.
    - Sources: R-359; `compile-ladder/rung-library-comments/REPORT.md` section 6, D1; this folder's `cold-read-2.md`, F-23, and `judgement.md`, F-23.
    - Needed by: no planned work; the next re-sort run of F-23.
+
+## From the chunk "export" (`runs/chunks/export/queue.md`)
+
+No item.
+
+- No entry of the chunk is held.
+- The writer's one question for the curator, whether `File`'s one error on `832f7d0d91` is R-1172's `characters` error, is settled by a read, not by his word. The probe that F-290 cites gives `File`'s error as the export check's: "the export check: `FileReadStream` at `File.fsi:19`, "different extends clauses, missing members"" (`compile-ladder/plan-31/probes/model-closure-check.md`, "1. The counts"). R-1172's error is another, a return type against the declaration that it overrides, which the rehearsal met in `FlatData` (`compile-ladder/plan-31/probes/switch-rehearsal.md`, "4. How far each program got"). F-290 is right as written. R-1172's sentence "F-290 counts it as `File`'s one error" is the one that the read contradicts; `judgement.md`, "For the coordinator", gives it to the next ledger pass.
