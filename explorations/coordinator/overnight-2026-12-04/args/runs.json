@@ -276,7 +276,8 @@
    "name": "L08 Fable landing judge",
    "runId": "wf_0fbc2efc-a05",
    "args": "args/L08-fable-landing-judge.json, items widened: the branch heads and the second replay",
-   "launched": "2026-12-04 04:00"
+   "launched": "2026-12-04 04:00",
+   "ended": "04:09, LAND AFTER CORRECTIONS for both branches"
   },
   {
    "name": "FJ harness",
@@ -438,6 +439,12 @@
    "launched": "2026-12-04 03:57",
    "lines": "R07 sections 2, 3, 6 into the clarity briefs; report R04-tool-writer-2.md",
    "ended": "353318745, reports/R04-tool-writer-2.md"
+  },
+  {
+   "name": "L09",
+   "brief": "briefs/L09-land.md",
+   "launched": "2026-12-04 04:10",
+   "lines": "skills' branch lands; landing's branch worded, left for the curator's yes"
   }
  ]
 }
