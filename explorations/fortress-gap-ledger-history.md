@@ -19853,3 +19853,15 @@ split into R-1217 and R-1251; this row keeps the part on its new line
 split off R-1217; the line it was split from
 
 | 1217 | the code generator refuses a type assumption at a call of a generic method or of an overloaded generic function: "Can't compile a type assumption at the receiver of a generic method yet", and "... at a call of an overloaded generic function yet" | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/expressions/type-annotation.tex`, "Type Assumption" | XXXAsIfGenericMethodCompiled | the code generator's distance probe | The generic method's: XXXAsIfGenericMethodCompiled; the overloaded generic function's: XXXAsIfGenericFunctionCompiled. Both messages are thrown by `refuseGenericAssumption` (`ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java` at b0a9108f1), by reading. |
+
+### Row 1240
+
+split into R-1240 and R-1252; this row keeps the part on its new line
+
+| 1240 | the compiled checker's readers of a type's `extends` clause, other than its subtype relation, ignore a conditional parent's `where` clause: the ancestors see the parent at no instance, and the inherited `excludes` clauses apply at every instance | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/trait-parameters.tex`, "Where Clauses" | none | climb batch 18 rung X | The revised paragraph: the type "extends the entry's type exactly where the constraints hold". Through `parents`: `TypeAnalyzer.ancestors`, read by instantiation exclusion's `checkP` and the overloading checker's `above`, which lets a concrete method implement an abstract one. Reading the clause itself: `TypeAnalyzer.excludesClause` and `ExclusionOracle.transitivelyExcludes`, and `TypeHierarchyChecker`'s checks. Listed, not changed, and none moved a result on the library: `explorations/compile-ladder/rung-checker-conditional-extension/REPORT.md` section 10. By reading. |
+
+### Row 1252
+
+split off R-1240; the line it was split from
+
+| 1240 | the compiled checker's readers of a type's `extends` clause, other than its subtype relation, ignore a conditional parent's `where` clause: the ancestors see the parent at no instance, and the inherited `excludes` clauses apply at every instance | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/trait-parameters.tex`, "Where Clauses" | none | climb batch 18 rung X | The revised paragraph: the type "extends the entry's type exactly where the constraints hold". Through `parents`: `TypeAnalyzer.ancestors`, read by instantiation exclusion's `checkP` and the overloading checker's `above`, which lets a concrete method implement an abstract one. Reading the clause itself: `TypeAnalyzer.excludesClause` and `ExclusionOracle.transitivelyExcludes`, and `TypeHierarchyChecker`'s checks. Listed, not changed, and none moved a result on the library: `explorations/compile-ladder/rung-checker-conditional-extension/REPORT.md` section 10. By reading. |
