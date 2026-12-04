@@ -204,3 +204,12 @@ Added by the applier, from `judge/R07-pilot-2.md` (section 1, gate 1; section 4)
    - Needed by: no planned work. Not consequential by this file's test; the coordinator may keep it in the row alone.
 
 Added by the applier, from `judge/FJ-harness.md` ("For the coordinator"): **Do F-112 and F-162 leave FACTS?** The Fable ruling held both at the landing, against the checker's and the judge's removals: the ground given, that the skill holds each rule, is the one `HIS-WORDS.md` 5.3 refuses. The default that stands: both old lines, and the skill's `sources.md` lines that cite them by title. The other way: the removals with the five repoints of `runs/chunks/harness/final-repoint.md`, one `record.py` pass at the curator's yes. The question beneath, for the curator with the morning report: whether a rule of work whose grounds are facts of the tree stays in FACTS as the skill's source (5.3) or leaves it (the map's "not about the tree"), which six other entries' disposition also turns on.
+
+## From the chunk "classes" (`runs/chunks/classes/queue.md`)
+
+1. **Does F-23 take the re-sort's rewrite?** The final text says: "The parser's `createSpan` steps back over spaces only, so a declaration that ends in `end` is unaffected". The old text joins the two halves with "and". The sources give `createSpan`'s stepping over spaces only as the cause of the comment that stays in the span, not as the cause of the exemption of a declaration that ends in `end`: "steps back over spaces only, so a comment consumed at the end of a production stays in the span; which productions consume it was not traced" (R-359). The final text's own evidence sentence says the same. So the "so" states a cause that no source gives. The rest of the final text is right: it adds the evidence and its kind from R-359 and makes the pointer to R-359 say what the row holds.
+   - Entry: F-23.
+   - The default that stands: F-23 as the record holds it, with "and", and without the evidence sentence.
+   - The other way: the final text in this folder's `proposals.apply`. A later pass can apply it with "and" in place of "so", which settles the item without a decision of the curator.
+   - Sources: R-359; `compile-ladder/rung-library-comments/REPORT.md` section 6, D1; this folder's `cold-read-2.md`, F-23, and `judgement.md`, F-23.
+   - Needed by: no planned work; the next re-sort run of F-23.
