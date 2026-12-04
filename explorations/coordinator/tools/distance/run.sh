@@ -30,7 +30,7 @@
 # desugaring on, as the compile path does. Answer 11 names the compile path's setting. That
 # line sets the switch off, the implicit bound Any of P-42 (R-412), so the default runs as
 # "any", which fixes the switch off whatever Shell.java says; with the switch on, the compile
-# setting gave 685 errors on climb batch 22's code, 580 on the bound Object (F-289). "any"
+# setting gave 685 errors on climb batch 22's code, 580 on the bound Object (F-111). "any"
 # differs from walk's setting by the compiled-expression desugaring: on the tree of 2026-09-27
 # 1,746 to 1,747 errors against 1,737 to 1,738 (FACTS.md, "The true distance to the
 # switch-over"). The third argument, any or walk, runs another setting, for a comparison

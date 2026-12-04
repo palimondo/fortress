@@ -727,7 +727,7 @@ Each fix is the cold read's (`tmp/skill-writer/coldread-18-fortress-repo.md`), s
 - `revival-changes.md`, "`SUM` and `PROD`", and `library.md`, the `SUM` bullet: walk's results of 2026-10-19, ledger R-436 and R-716 (flag 34, the coordinator's rulings 7 and 8).
 - `revival-changes.md`, "The fusion of `SUM` with `MAX` and `MIN`": `distribute` and the pair, `Library/FortressLibrary.fss:3230-3238`, `Library/Generator2.fss:73-75`; the `Any` method removed, F-242 (flags 35, 36).
 - `revival-changes.md`, "`embiggen`, and the maps' `BIG UNION` and `BIG UPLUS`": the 2008 note deleted, not found by two searches of `Library/`; `ProjectFortress/demos/BirdCount1s.fss:153-154`, `Library/FortressLibrary.fsi:2013` (flags 37, 38).
-- `revival-changes.md`, "A function whose return type is left out, in a component": built; some runs; several declarations, F-254 (flags 39 to 41).
+- `revival-changes.md`, "A function whose return type is left out, in a component": built; some runs; several declarations, F-370 (flags 39 to 41).
 - `compiler.md`, "What the compiled path cannot compile yet": methods, `CodeGen.java:2901-2976`, `FnDecl` covering methods; the contract dropped for both paths, ledger R-781; the blank line (flags 42 to 44).
 - `interpreter.md`, "What walk checks", the first bullet: restated, F-252 and ledger R-780 (flags 45, 46).
 
@@ -794,7 +794,7 @@ From the cold read of `0cf48c7b2` (`tmp/skill-writer/coldread-20.md`), each fix 
 - "Static parameters, `where` clauses and sizes": entries 21, 23, 24, 27 to 32 (here 422-423, 430, 434, 439, 504, 540, 569, 572, 636-637, 649-650, 700-702, 712-714, 723-725); P-48, P-51, P-55, P-151; F-78, F-129, F-141, F-143, F-176, F-221, F-222, F-250, F-251, F-255, F-256, F-270; R-587, R-591, R-612, R-675, R-701, R-705, R-774, R-777.
 - "Numbers": entries 34, 35, 36, 38, 39 and 45 (here 424-426, 570, 652, 758-759, 766-767); P-43, P-46, P-59, P-74, P-76, P-153; F-55, F-73, F-366, F-128, F-131, F-229, F-262, F-263; R-364, R-395, R-441, R-511, R-523, R-578, R-721.
 - "Reductions and comprehensions": entries 24, 25, 44 and 48 (here 230, 429, 434, 436, 555, 649-651, 658, 671, 683, 700, 726); P-78; F-59, F-144, F-228; R-20, R-436, R-716, R-717, R-731; `Library/FortressLibrary.fsi:2011`.
-- "Implementation limits": entries 20, 50, 53 and 54 (here 421, 431, 682, 702, 729); P-12; F-239, F-254, F-266; R-405.
+- "Implementation limits": entries 20, 50, 53 and 54 (here 421, 431, 682, 702, 729); P-12; F-239, F-266, F-370; R-405.
 - Left the skill as history, with their current facts in FACTS and POSITIONS: entries 14 to 16, 19, 26, 41 to 43, 46, 47, 49, 51 and 52. Entry 18 went to the FACTS pass. Entries 7, 20, 37 and 40 were already in the core or an area part.
 - Moves into the area parts, from the old entries, each checked on 2026-10-22:
   - `interpreter.md`, "What walk checks": walk's refusal messages, the four kinds of pair that keep the team's check, and the departures with R-416, R-539, R-779, R-780, R-787 and R-788 (entries 5 and 6); the forced instance's reading (entry 6); the lifted object expression and the stand-in, `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/BuildEnvironments.java:1050-1089` (entry 10); R-754, R-755 and R-778 (entry 32). R-755 went to this part, not to `compiler.md` as `disposition.md` R-32 said: `preserve.md` P15.
@@ -856,7 +856,7 @@ From the admission's homes (`climb-batch-21b/orientation/admission.md`, "Notes f
 - `compiler.md`, "The checker's gaps": the self type read as the trait type outside the trait, F-281, `climb-batch-21b/RECORD.md`, "Revival changes, for the skill writer", C; R-812 and R-701. The imports, R-813 and R-814.
 - `compiler.md`, "Traps of the compiled path": the two `NoSuchMethodError`s after a clean link, R-815 and R-816, as the tree behaves.
 - `compiler.md`, "The checker's time": the count stage about 90 to 100 s, from 96.8 s and 98.3 s on rung C's head and about 90 s at the gate (`batch-21b-review.md`, "2. The stages' times").
-- `library.md`, "Designing a change": the api's members and `abstract` (F-282), and the export check, `RECORD.md`, "Revival changes, for the skill writer", E; `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala`, `equalListMembers` and `equalLValue`; `Specification/basic/components/apis.tex:252-256`.
+- `library.md`, "Designing a change": the api's members and `abstract` (F-282, F-286), and the export check, `RECORD.md`, "Revival changes, for the skill writer", E; `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala`, `equalListMembers` and `equalLValue`; `Specification/basic/components/apis.tex:252-256`.
 - `tests-running.md`, "Outside the gate": the team demos, F-283, P-79; the driver and its criterion, `explorations/compile-ladder/rung-team-demos/REPORT.md`, sections 3 and 13; `ant testDemos`, `build.xml`.
 
 ## The cold read of climb batch 21b's install, 2026-10-24
@@ -878,7 +878,7 @@ From climb batch 22's landing at `2bff2fe23` and its review (`explorations/revie
 - `SKILL.md`, "The phases": the checker accepts the interpreter's library, F-53; the switch-over waits for the natives, P-33 and P-58.
 - `compiler.md`, the count stage: a clean check read as 0, `explorations/coordinator/tools/checker-count/run.sh`, since `36ec68cab`; the component reaches the export check only after its type errors are gone, F-53 and `batch-22-review.md`, section 2.
 - `compiler.md`, "The checker's time": the count stage about 150 s with the component's check run to its end, from 149 s on rung R's tree, 151 s on the merged tree and about 150 s at climb batch 22's gate (`batch-22-review.md`, section 2).
-- `library.md`, "Designing a change": the component at the api's header where the api's type is the contract, F-282; `RR64`'s `truncate`, `|\self/|` and `|/self\|` at `ZZ64` in `Library/FortressLibrary.fsi:379-382` and `Library/FortressLibrary.fss:498-501`, over `Float`'s natives at `ProjectFortress/LibraryBuiltin/FortressBuiltin.fss:184-191`; rung E, `8dd64e8fc`.
+- `library.md`, "Designing a change": the component at the api's header where the api's type is the contract, F-286; `RR64`'s `truncate`, `|\self/|` and `|/self\|` at `ZZ64` in `Library/FortressLibrary.fsi:379-382` and `Library/FortressLibrary.fss:498-501`, over `Float`'s natives at `ProjectFortress/LibraryBuiltin/FortressBuiltin.fss:184-191`; rung E, `8dd64e8fc`.
 
 ## The cold read of climb batch 22's skill change, 2026-10-24
 
@@ -888,7 +888,7 @@ From the cold read of `3ba95468d` (`tmp/cold-read-b22/report.md`). All 18 flags 
 - `SKILL.md`, "The caches": the span dropped (flag 6).
 - `compiler.md`, the count stage: the glossary entry cut to the term and what it counts; the component and its apis, F-53 and `run.sh`'s `TARGET` (flags 7, 8, 12).
 - `compiler.md`, "The checker's time": the 120 s limit, `session.md` (flag 13); apis before the component, `run.sh:115-117` and `compiler/phases/TypeCheckPhase.java:43-49`; the stages and their stops, `compiler/StaticChecker.java`, `checkCompilationUnit`, `:187-285`; the rows `#total`, `#stopped` and `#crash`, and the run with no table, `run.sh:19-20`, `:52-63`, `:99-108`, `:153` (flags 9 to 11).
-- `library.md`, "Designing a change": the three cases and their reasons, `explorations/compile-ladder/rung-export-last/REPORT.md`, the table of section 1 and the forks 3, 10 and 11, and F-282; the lines `Library/FortressLibrary.fss:498-501`, `:2102`, `:2657`, `:2745`, `:3065`, `:3147`, `Library/RangeInternals.fsi:520-521`, `Library/FlatString.fss:43` (flags 14 to 18).
+- `library.md`, "Designing a change": the three cases and their reasons, `explorations/compile-ladder/rung-export-last/REPORT.md`, the table of section 1 and the forks 3, 10 and 11, and F-286; the lines `Library/FortressLibrary.fss:498-501`, `:2102`, `:2657`, `:2745`, `:3065`, `:3147`, `Library/RangeInternals.fsi:520-521`, `Library/FlatString.fss:43` (flags 14 to 18).
 
 ## Climb batch 22c, 2026-10-30
 

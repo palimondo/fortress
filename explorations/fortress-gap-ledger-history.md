@@ -19691,3 +19691,27 @@ rewritten
 rewritten
 
 | 1171 | compiled against the one library, `w[i,j]` read on a program's object below `Matrix`, as FlatArrays' `PView`, dies, 'NoSuchMethodError: ...PView⟦12,2,3⟧.\=_\{_\}(FZZ32, FZZ32)'; with the verifier off the library's `Matrix` dies alike | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/expressions/method-invocation.tex`, "Dotted Method Invocations" | explorations/compile-ladder/plan-38/probes/ladder/V17bViewSized.fss | plan-38 ladder probe | siblings: R-992, R-1054. The read calls the subscript at the pair's two elements (F-378) on the object's class, which has no such method. With the verifier on, the library's matrices stop first at R-1054. Walk prints the elements. Workaround: `m.get((i,j))`, which runs. The write `m[i,j] :=`, at `offset` of a pair, was split off to its own row. |
+
+### Row 430
+
+rewritten
+
+| 430 | under walk, the overload check's ambiguity message names its two declarations in an order that is not a property of the program: it varies from run to run, and with the JVM's flags and the library's contents | NEGATIVE-VERIFIED | implementation gap (walk) | silent | `ProjectFortress/tests/XXXInheritedOverload.fss` | climb batch 5 rung D | By default the test named `a(x:Sub1,y:Base)` first in 11 of 16 runs; `XXXCoercionTupleOverloadRungC.fss` varies too; F-108's three JVM flags fix it per library; verdicts never change. By reading (d4d454f9d): `Constructor` keys methods by signature in a `GHashMap`, iterated in hash order (`interpreter/evaluator/values/Constructor.java:348-349`); a signature hashes its domain `FType`s (`values/SingleFcn.java:87-95`), hashed from a global counter (`types/FType.java:96-101`); `FunctionClosure.hashCode` adds `System.identityHashCode(getEnv())` (`values/FunctionClosure.java:130-131`). `_WrappedFValue` can hash by identity (F-232). Workaround: compare without the order; full text: history, R-430 |
+
+### Row 399
+
+rewritten
+
+| 399 | six declarations of `Library/FortressLibrary.fss` that the compiled checker passed clean each gained one error once it reached sizes: `__builtinFactory2`, `array2(v)` and the one-argument `BIG LEXICO`, `BIG SQCUP`, `BIG MINNUM`, `BIG MAXNUM` | FIXED | library bug (library) | `Specification/advanced/overloading.tex`, "Overloaded Functional Declarations" | `explorations/coordinator/tools/distance/run.sh` | the nat shadow; climb batch 4 rung N | fixed `e487cec2d`; `BIG SQCUP`, `BIG MINNUM` and `BIG MAXNUM` declare their return types (`a9b9933e6`), `BIG LEXICO` takes its from the api (`091ec54df`, F-254), and climb batch 20's rung A casts `__builtinFactory2`'s `then` branch to its declared type (`Library/FortressLibrary.fss:2973-2978`); from climb batch 20's gate on the distance holds no array site, its five at climb batch 21b's gate are none of the six (F-53), and it reads 0 since (`reviews/phase3-exit/zero-audit.md`, A.1); full text: history, R-399 |
+
+### Row 1113
+
+rewritten
+
+| 1113 | the compiled checker takes a field's getter, or its setter, by `min(Ordering.fromLessThan(smaller))` over the subtyping of their self types, a partial order, so where two of them have unrelated self types the one taken, and the field's type, follows the order of their list | CONTESTED | implementation gap (checker) | `basic/expressions/field-access.tex`, "Dotted Field Accesses" | none | climb batch 28 rung K | siblings: R-935. `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Common.scala:69` (getters) and `:82` (setters), at `e03ad90feb`: `grep -n fromLessThan` over `scala_src/` prints only these two lines. `min` is a fold and cannot throw; the checker's other orders by a partial order use `scala_src/useful/PartialOrder.scala` (F-334). By reading, not run; no program shows a consequence. The section types a field access by "its getter", and overloading resolution takes any of the most specific declarations (`basic/overloading.tex`, "Overloading Resolution"). Settles it: a program whose receiver has a field's getters on unrelated self types at different types. |
+
+### Row 308
+
+rewritten
+
+| 308 | the compiled checker refuses the interpreter's library made the compiler's prelude: the type checker reports errors in the library's own apis, 92 at 95 locations at the prelude probe | FIXED | library bug (library) | `Specification/basic/traits.tex`, "Trait Declarations" | `explorations/coordinator/tools/distance/run.sh` | prelude probe | fixed `2bff2fe23`; climb batch 22's landing cleared the last: the distance stage reads `#total 0` and `#crash none` over the twelve apis and components under the bound `Any` (F-53; `reviews/phase3-exit/zero-audit.md`, A.1). Under the compile command's bound `Object` they give 685 (R-412, F-289); `List`'s two imports are R-828 and R-829, and the library's other components F-290; full text: history, R-308 |

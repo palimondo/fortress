@@ -45,7 +45,7 @@ The skill was written from scratch on 2026-10-13 by the skill writer, from the w
 
 - The standing go: P-121. The workflow in scope: P-135. The yardstick: P-122. Weighing each rule: P-114.
 - The base built once and seeded worktrees: P-104. The mission briefing: P-109. The skeptic: P-104, P-102's clause. The judge: P-118. No comparison and no baseline: P-103's clause.
-- The checker count and the distance: P-39 (cited), P-110, F-66's clause, F-111's clause, P-134. Masked differences and respelled lines: P-123's clause.
+- The checker count and the distance: P-39 (cited), P-110, F-53's clause, F-111's clause, P-134. Masked differences and respelled lines: P-123's clause.
 - Stops and repairs: P-111, P-113, P-114, P-106.
 - What a branch holds: P-115, P-116. The usage limit: P-136.
 - The landing: P-131, P-120, P-112; `climb-batch-workflow.md`, "After the landing: the coordinator's routing".

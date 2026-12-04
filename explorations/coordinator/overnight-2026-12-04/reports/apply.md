@@ -350,3 +350,70 @@
   - after: `FACTS bytes=434738 chars=434589 entries=338 titles_bytes=57123 bold_chars=54816`
 - **Refusals.** None.
 - **Step 5.** `concepts.md` merged into `overnight-2026-12-04/CONCEPTS.md`, its section "For the skill writer", if any, to `tmp/overnight-12-04/for-skill-writer.md`; `queue.md` appended to `overnight-2026-12-04/QUEUE.md`; in the commit after this one.
+
+## export
+
+- **Verdict and ruling.** `tests/export/gate.md`: PASS WITH HOLDS F-235, R-308, FABLE yes. `judge/FJ-export.md`: LAND WITH HOLDS F-235, R-308; no ruling differs from the checker's (one reading of R-308's later repair: the next pass may cut its 685 sentence rather than reword it, F-111 owning the measurement).
+- **Holds.** F-235 (gate 5), R-308 (gate 5, R07 item 3; its old line kept, its pointer to the retired F-289 repointed to F-111 inside it), and the judge's R-833 and R-1172. Their old lines stand.
+- **Adjusted.** Nothing: `apply.sh` ran as K wrote it; tried again on a scratch worktree of `main` at `8d84e9994` (removed after), since classes, harness and numerals had landed after K's try: guard passed (28 entries, 3 rows, R-308, P-39 and 13 repoints as at `832988d7c`, 22 pointers resolve), `record.py check --base` 0 failures, `landing-check` no finding. None of the chunks landed since K's try has a line for this one, nor this one for them.
+- **Step 7, in the script.** Comprises' line: F-94 retired as merged into F-227. The pilot's line: F-73's claim 3 cut, with "and the refusal of a tie by `XXXInferAmbiguousCoercion`" (F-408 holds both). The pilot's line for F-365's memo sentence does not apply: F-235 is held, so no entry of this chunk took it, and F-365 keeps it. Waiting: F-281's claim 4 (overloading; F-282 holds it), F-396's claim 14 (runtime; F-408 holds it).
+- **Written beyond the record**, by `final-repoint.md` as the judge applies it: P-39's pointer (F-66 to F-53, with its history block), `PLAN.md`, `review-queue.md`, `climb-batch-workflow.md`, `tools/distance/run.sh` (a comment's pointer), and the two skills' `references/sources.md`.
+- **The chain** (head before `3d606b0e2`): `apply.sh`, `record.py check --base`, `ledger.py landing-check`, `check-index.sh` (no line gained by the apply). The output:
+
+    guard: 28 entries, 3 rows and R-308, P-39 and 13 repoints as at 832988d7c; 22 pointers resolve
+    row 430: rewritten (1045 characters); its earlier line is in fortress-gap-ledger-history.md
+    row 399: rewritten (956 characters); its earlier line is in fortress-gap-ledger-history.md
+    row 1113: rewritten (1095 characters); its earlier line is in fortress-gap-ledger-history.md
+    apply.py: 3 changes
+    row 308: rewritten (757 characters); its earlier line is in fortress-gap-ledger-history.md
+    P-39: rewritten
+    F-42: rewritten
+    F-43: rewritten
+    F-54: merged into F-53
+    F-53: F-54 merged in, rewritten
+    F-66: removed
+    F-63: rewritten
+    F-65: rewritten
+    F-231: rewritten
+    F-232: rewritten
+    F-236: rewritten
+    F-240: rewritten
+    F-254: merged into F-370
+    F-370: F-254 merged in, rewritten
+    F-266: rewritten
+    F-282: rewritten
+    F-286: rewritten
+    F-287: rewritten
+    F-288: rewritten
+    F-289: merged into F-111
+    F-111: F-289 merged in, rewritten
+    F-290: rewritten
+    F-294: rewritten
+    F-297: rewritten
+    F-334: rewritten
+    F-408: rewritten
+    F-108: rewritten
+    F-295: rewritten
+    F-354: rewritten
+    F-289: pointers rewritten in F-296
+    written: 13 repoints in 6 files
+    ledger.py check: fortress-gap-ledger.md, 1244 rows, 0 fail the template
+    F-94: merged into F-227
+    F-227: F-94 merged in
+    F-73: rewritten
+    step 7: F-365 keeps its memo sentence: F-235 is held, so no entry of this chunk took it; the pilot's own step-7 line ("cut it from F-365 ... to F-65") does not apply
+    step 7, waiting for their chunks: F-281's claim 4 (chunk overloading; F-282 holds it), F-396's claim 14 (chunk runtime; F-408 holds it)
+    apply.sh: done. Paths to commit, with the chunk folder (no logs, no *.done) and tests/export/:
+      explorations/coordinator/FACTS.md explorations/coordinator/FACTS-history.md
+      explorations/coordinator/POSITIONS.md explorations/coordinator/POSITIONS-history.md
+      explorations/fortress-gap-ledger.md explorations/fortress-gap-ledger-history.md
+      explorations/coordinator/PLAN.md explorations/coordinator/review-queue.md explorations/coordinator/climb-batch-workflow.md
+      explorations/coordinator/tools/distance/run.sh
+      .claude/skills/coordinator/references/sources.md .claude/skills/fortress-repo/references/sources.md
+      explorations/coordinator/overnight-2026-12-04/runs/chunks/export/ explorations/coordinator/overnight-2026-12-04/tests/export/
+
+- **Measures**, before and after (FACTS bytes, characters and entries; the openings' bytes by `facts-extract.sh 'titles:'`, and the bold openings' characters):
+  - before: `FACTS bytes=434738 chars=434589 entries=338 titles_bytes=57123 bold_chars=54816`
+  - after: `FACTS bytes=432204 chars=432055 entries=333 titles_bytes=55644 bold_chars=53369`
+- **Refusals.** None.
+- **Step 5.** `concepts.md` merged into `overnight-2026-12-04/CONCEPTS.md`, its section "For the skill writer", if any, to `tmp/overnight-12-04/for-skill-writer.md`; `queue.md` appended to `overnight-2026-12-04/QUEUE.md`; in the commit after this one.
