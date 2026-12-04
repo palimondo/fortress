@@ -17,7 +17,7 @@
 
 ## 1. What landed
 
-The night's base is `832988d7c`. Each line gives the chunk's apply commit, its test of decisions (old against new) and its holds. Each held entry keeps its old line. `reports/R2-prep.md`, section 2, lists each hold with its fault and its repair. Detail: `reports/apply.md`.
+The night's base is `832988d7c`. Each line gives the chunk's apply commit, its test of decisions (old against new) and its holds. Each held entry keeps its old line. `evidence/reports/R2-prep.md`, section 2, lists each hold with its fault and its repair. Detail: `evidence/reports/apply.md`.
 
 - **integers**, `218489d2a`. Old 36, new 34: both points were lost because F-403 and F-411 cut "which the curator has not decided". Held: F-305, F-403, F-411 (with its new row), and the group F-124, F-125, F-132, F-261, F-263, F-331, F-172.
 - **comprises**, `54fa1d2e2`. Old 34, new 36. Held: none.
@@ -36,7 +36,7 @@ Every chunk was applied. No apply was cut off: FACTS, POSITIONS, the ledger and 
 
 The branches:
 - **The skills' branch landed**: `e60844e39..26d920c85`, six commits, on `main` and pushed. They put the form of an entry and the consolidation's steps into the `coordinator` skill's `references/record.md` and into `fortress-repo`'s `references/records.md`.
-- **The landing workflow's branch did not land.** `workflow-corrections-draft` is at `f3bac7e66`: 14 commits, rebased on `main`, tested, local and not pushed. Its README says that the briefs change only at your yes (decision 1; `reports/L09-land.md`).
+- **The landing workflow's branch did not land.** `workflow-corrections-draft` is at `f3bac7e66`: 14 commits, rebased on `main`, tested, local and not pushed. Its README says that the briefs change only at your yes (decision 1; `evidence/reports/L09-land.md`).
 
 ## 2. FACTS against the night's base
 
@@ -51,11 +51,11 @@ Measured at `832988d7c` and now (`tmp/overnight-12-04/A-apply/measure.sh`; entri
 
 ### The test of the whole (R09)
 
-This is the test of 2026-11-24: twelve scenarios, graded by Fable and unblinded (`tests/final/`, `arms.txt`). Copy p is FACTS before the night (`b12d2112b`), and copy q is FACTS after the twelve chunks (`96d760245`). Readers B and D read the old copy, A and C the new.
+This is the test of 2026-11-24: twelve scenarios, graded by Fable and unblinded (`evidence/tests/final/`, `arms.txt`). Copy p is FACTS before the night (`b12d2112b`), and copy q is FACTS after the twelve chunks (`96d760245`). Readers B and D read the old copy, A and C the new.
 - Old copy: B 35, D 35 of 36. New copy: A 34, C 34.
 - On 2026-11-24: the old entries scored 35 and 36, that day's rewrites 32 and 33.
 
-Each point that a new reader lost, traced by R07's rule (`judge/R07-pilot-2.md`, section 3, item 4): compare both copies' readers, and compare the two texts on the fact.
+Each point that a new reader lost, traced by R07's rule (`evidence/judge/R07-pilot-2.md`, section 3, item 4): compare both copies' readers, and compare the two texts on the fact.
 - **Scenario 4, reader C, 2 points** (decision and sources). C held the landing on a "red gate". The missing fact: neither the count nor the distance turns a gate red.
   - Readers: A (new) found the fact, and so did B and D (old). Only C lost it.
   - Texts: neither copy's F-240 or F-43, the quoted entries, holds the fact. Both copies hold it in F-53 ("A rise in either is reported and turns no gate red on its own") and in P-39. The old F-240 cited F-54, which cites F-53; the new F-240 cites no entry. No reader went that way: A, B and D reached F-53 and P-39 by search.
@@ -76,7 +76,7 @@ So no point of the test of the whole traces to the new text.
 
 ## 3. The form of an entry and the consolidation's steps
 
-The two Fable judges of the first pilot designed them (`judge/R03-reader.md`, `judge/R03-upkeep.md`). The second pilot proved them (`judge/R07-pilot-2.md`, verdict PROVEN, section 6). R04 wrote them into `tools/record-clarity/` (`reports/R04-tool-writer.md`, `R04-tool-writer-2.md`), and the skills' branch put them into the skills.
+The two Fable judges of the first pilot designed them (`evidence/judge/R03-reader.md`, `evidence/judge/R03-upkeep.md`). The second pilot proved them (`evidence/judge/R07-pilot-2.md`, verdict PROVEN, section 6). R04 wrote them into `tools/record-clarity/` (`evidence/reports/R04-tool-writer.md`, `R04-tool-writer-2.md`), and the skills' branch put them into the skills.
 
 The form:
 - The opening is one sentence: the main claim, in the subject's own words. No example, limit, defect, second claim, mark or number.
@@ -100,11 +100,11 @@ The night added two findings to the design:
 
 ## 4. The landing
 
-- **The three replay tests**: climb batch 36b's sort and admission; R-1052's admission and fixes; the correction of 2026-11-30. They passed 3 of 3 (`reports/L03-trial.md`), and again 3 of 3 on L04w's corrected briefs (`reports/L03-trial-l04w.md`).
+- **The three replay tests**: climb batch 36b's sort and admission; R-1052's admission and fixes; the correction of 2026-11-30. They passed 3 of 3 (`evidence/reports/L03-trial.md`), and again 3 of 3 on L04w's corrected briefs (`evidence/reports/L03-trial-l04w.md`).
 - **The replay of climb batch 37b's landing.**
-  - The first replay (judged by LF1, `judge/LF1-landing.md`) grew FACTS by 1.5K characters; the real landing of 2026-11-30 had cut 186. Nine entries grew. LF1 gave 26 corrections, and L04w wrote them into the briefs.
-  - The second replay (judged by L08, `judge/L08-landing.md`) cut FACTS by 356 characters and the openings by 162. It made seven splits and merges and held F-420.
-  - L08 ruled: land both branches after five corrections. L09 wrote them on the branch and tested them (`reports/L09-land.md`).
+  - The first replay (judged by LF1, `evidence/judge/LF1-landing.md`) grew FACTS by 1.5K characters; the real landing of 2026-11-30 had cut 186. Nine entries grew. LF1 gave 26 corrections, and L04w wrote them into the briefs.
+  - The second replay (judged by L08, `evidence/judge/L08-landing.md`) cut FACTS by 356 characters and the openings by 162. It made seven splits and merges and held F-420.
+  - L08 ruled: land both branches after five corrections. L09 wrote them on the branch and tested them (`evidence/reports/L09-land.md`).
 - **What every later landing does once the branch lands:**
   - Each writer applies your removal test to every sentence that it writes.
   - The checker reads each changed entry for its subject, the direction of its pointers, fidelity and form. It reads each rewritten row whole.
@@ -150,10 +150,10 @@ No judge or writer found that the night bends a decision of yours. The points be
 - Current behaviour: (a).
 
 **5. Do F-112 and F-162 leave FACTS?**
-- Sources: `HIS-WORDS.md` 5.3 (the skill holding a rule is no ground to cut it); the sorting map's "not about the tree"; `judge/FJ-harness.md`; `QUEUE.md`, harness.
+- Sources: `HIS-WORDS.md` 5.3 (the skill holding a rule is no ground to cut it); the sorting map's "not about the tree"; `evidence/judge/FJ-harness.md`; `evidence/QUEUE.md`, harness.
 - The question beneath: does a rule of work whose grounds are facts of the tree stay in FACTS as the skill's source? Six other entries turn on the same answer, F-234 and F-317 among them.
 - (a) They stay (the Fable ruling's hold).
-- (b) They leave, with the five repoints in `runs/chunks/harness/final-repoint.md`: one `record.py` pass.
+- (b) They leave, with the five repoints in `evidence/runs/chunks/harness/final-repoint.md`: one `record.py` pass.
 - Current behaviour: (a).
 
 **6. Are the `P-N` pointers cut from the 108 ledger rows that hold one?**
@@ -163,19 +163,19 @@ No judge or writer found that the night bends a decision of yours. The points be
 - Current behaviour: (b).
 
 **7. What status does a new row take when it is known by reading only?**
-- Sources: the ledger's row template (`NEGATIVE-VERIFIED`: "the specification settles it and the reproducer confirms it"); `QUEUE.md`: comprises item 2, overloading item 4, sizes item 1. The night's rows of this kind: R-1240, R-1241, R-1246, R-1247, R-1248.
+- Sources: the ledger's row template (`NEGATIVE-VERIFIED`: "the specification settles it and the reproducer confirms it"); `evidence/QUEUE.md`: comprises item 2, overloading item 4, sizes item 1. The night's rows of this kind: R-1240, R-1241, R-1246, R-1247, R-1248.
 - (a) `NEGATIVE-VERIFIED`, with the notes saying how the row is known.
 - (b) Another status until a run measures the row, or a run before the row is filed.
 - Current behaviour: (a).
 
 **8. May an entry point to a review-queue item that cites the entry?**
-- Sources: `judge/FJ-comprises.md` (the pointer would run both ways); your "DAG" of 2026-10-22; R2-prep, section 7, item 4 (F-372's item 559, F-62's item 284).
+- Sources: `evidence/judge/FJ-comprises.md` (the pointer would run both ways); your "DAG" of 2026-10-22; R2-prep, section 7, item 4 (F-372's item 559, F-62's item 284).
 - (a) Yes.
 - (b) No: the item stays in the apply file's note line.
 - Current behaviour: (a) in landed entries. Round 2 takes (b) for its two entries.
 
 **9. Does round 2 run?**
-- Sources: `reports/R2-prep.md`.
+- Sources: `evidence/reports/R2-prep.md`.
 - (a) Yes, as prepared: six chunks in three runs, about 16M Opus and up to 1.5M Fable.
 - (b) Yes, with the tests cut to the 28 scenarios that quote the round's entries: about 11M Opus. This needs a new test file.
 - (c) Not now.
@@ -190,7 +190,7 @@ No judge or writer found that the night bends a decision of yours. The points be
 
 For your information, not a decision: the receivers rule reads your "both writers" of 2026-12-01 this way. The receiving chunk writes the claim, and the giving chunk keeps it until then (R03-upkeep, section 5).
 
-### The queue items in `QUEUE.md`
+### The queue items in `evidence/QUEUE.md`
 
 35 items, from the chunks' writers. Most say "the fix needs no ruling of his"; round 2 takes those.
 - integers:
@@ -235,13 +235,13 @@ For your information, not a decision: the receivers rule reads your "both writer
 
 ## 6. What waits for the morning
 
-- **Round 2**: `runs/round2/` holds six chunk folders with their plans; the launch arguments are `args/R2-run-A.json` to `R2-run-C.json`. Next step: your go (decision 9). Then `materialize.py`, the runs recorded in `args/runs.json`, and the three launches.
+- **Round 2**: `evidence/runs/round2/` holds six chunk folders with their plans; the launch arguments are `evidence/args/R2-run-A.json` to `R2-run-C.json`. Next step: your go (decision 9). Then `materialize.py`, the runs recorded in `evidence/args/runs.json`, and the three launches.
 - **The landing workflow's branch**: `/home/user/fortress-workflow-drafts`, `f3bac7e66`. Next step: your yes (decision 1), then the fast-forward and the push.
 - **R-327** needs one compile of `library_tests/ChooseTest3.fss`; no workflow step runs a program. Next step: the coordinator runs it, and a later chunk carries the row.
 - **Sizes' held group**: a compile of an `extends` clause with each of `Bottom`, `Self` and an abbreviated type settles it.
 - **The two mechanical checks in `record.py` and `ledger.py`** (R07, rule 11) wait for their owner. Today a check over every entry would list 26 openings with a number (R04's second report, section 5).
 - **The skill writer's lines**: the "For the skill writer" sections of the chunks' `concepts.md`, collected in `tmp/overnight-12-04/for-skill-writer.md`. That file is scratch; its sources are committed in each chunk's folder.
-- **Owed one-phrase fixes outside round 2**: F-142's commit; F-421's sources and tests; F-255's restated sentence (`judge/FJ-comprises.md`); R-1172's sentence on `File` (a later ledger pass); F-240's pointer to P-39 (section 2).
+- **Owed one-phrase fixes outside round 2**: F-142's commit; F-421's sources and tests; F-255's restated sentence (`evidence/judge/FJ-comprises.md`); R-1172's sentence on `File` (a later ledger pass); F-240's pointer to P-39 (section 2).
 - **Pending**: the check of the ledger splits of 2026-12-02, `process-engineering/ledger-splits-coverage-2026-12-04.md`, from a worker still running.
 
-Closing: every folder under `runs/` and `tests/` was committed by its apply or its step. Nothing in this folder was left uncommitted except the `writer-*.done` files, which stay out. No test worktree was left: `/home/user/rt-*` and `/home/user/fortress-k-*` were already gone. I removed the empty folders under `/home/user/fortress-trial-L02/`, which held no files. `/home/user/fortress-workflow-drafts` and `/home/user/fortress-skills-1204` are kept.
+Closing: every folder under `evidence/runs/` and `evidence/tests/` was committed by its apply or its step. Nothing in this folder was left uncommitted except the `writer-*.done` files, which stay out. No test worktree was left: `/home/user/rt-*` and `/home/user/fortress-k-*` were already gone. I removed the empty folders under `/home/user/fortress-trial-L02/`, which held no files. `/home/user/fortress-workflow-drafts` and `/home/user/fortress-skills-1204` are kept.

@@ -2,7 +2,7 @@
 
 # The rewrite's review: counts, reverts and checks
 
-Branch `row-citations-2`, base `849f96dc5`. The rewrite is `a02c7396a`; the reverts are `7fb5e256d`, `706ff3e6a` and `3878c04e2`. This file is committed on the same branch. The briefs are `explorations/coordinator/overnight-2026-12-02/briefs/15-rewrite-review.md` (the reviewers) and `16-rewrite-reverts.md` (this step, S16). The verdict files and the scripts are in `evidence/`.
+Branch `row-citations-2`, base `849f96dc5`. The rewrite is `a02c7396a`; the reverts are `7fb5e256d`, `706ff3e6a` and `3878c04e2`. This file is committed on the same branch. The briefs are `explorations/coordinator/overnight-2026-12-02/evidence/briefs/15-rewrite-review.md` (the reviewers) and `16-rewrite-reverts.md` (this step, S16). The verdict files and the scripts are in `evidence/`.
 
 ## Counts
 

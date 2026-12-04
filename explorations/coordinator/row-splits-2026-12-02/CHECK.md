@@ -2,7 +2,7 @@
 
 # The first seven splits, checked once
 
-Base of the check: `main` at `e2feea586` (S19's head; before the splits, `d62c4a360`). The applier's list is `evidence/applied-first7.md` beside this file. Brief: `overnight-2026-12-02/briefs/20-split-check-first7.md`.
+Base of the check: `main` at `e2feea586` (S19's head; before the splits, `d62c4a360`). The applier's list is `evidence/applied-first7.md` beside this file. Brief: `overnight-2026-12-02/evidence/briefs/20-split-check-first7.md`.
 
 **Verdict: HOLD 6 of 7.** R-30's split fails and is repaired. The other three splits and the three rejections hold. The repoint reader followed the coordinator's rulings, but the whole-row ruling left three live lines without the number of a part that moved. Those lines are repaired, and decision 1 below says why they do not count as failed splits.
 
@@ -79,7 +79,7 @@ A search of the live texts for the four numbers in other forms ("row N", "rows N
 ## The find on the sample
 
 ```
-$ python3 explorations/coordinator/overnight-2026-12-02/make-args.py find
+$ python3 explorations/coordinator/overnight-2026-12-02/evidence/make-args.py find
 find: 26 files, 0 unfinished, 650 rows judged: one 472, several 157, unsure 21
 sample: 6 of the 7 marked several (343 675 854 1036 202 529), 0 unsure (); of the other 43, 6 marked several (510 252 1059 729 71 285), 0 unsure ()
 ```

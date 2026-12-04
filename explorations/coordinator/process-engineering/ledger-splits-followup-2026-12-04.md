@@ -6,7 +6,7 @@ The ground is `process-engineering/ledger-splits-coverage-2026-12-04.md` (the co
 
 ## 1. Four rows split
 
-Each split followed brief 14 (`overnight-2026-12-02/briefs/14-split-texts.md`) with its section "Added at G3". Brief 14b's check was then made on each split, and brief 18's rulings decided the repoints. Then came `ledger.py split --dry-run`, the repoint file, and `ledger.py split --repoint`. Under brief 14, step 4, the old row keeps the defect that its reproducer reproduces. Where it has no reproducer, the old row keeps the defect that its claim names first.
+Each split followed brief 14 (`overnight-2026-12-02/evidence/briefs/14-split-texts.md`) with its section "Added at G3". Brief 14b's check was then made on each split, and brief 18's rulings decided the repoints. Then came `ledger.py split --dry-run`, the repoint file, and `ledger.py split --repoint`. Under brief 14, step 4, the old row keeps the defect that its reproducer reproduces. Where it has no reproducer, the old row keeps the defect that its claim names first.
 
 | Row | It keeps | New row | The new row holds | Commit |
 |---|---|---|---|---|

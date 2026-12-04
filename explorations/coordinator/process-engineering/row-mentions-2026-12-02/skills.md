@@ -2,7 +2,7 @@
 
 # The skills' mentions of ledger rows, 2026-12-02
 
-Brief: `explorations/coordinator/overnight-2026-12-02/briefs/05-skills-row-mentions.md`. Tree: `main` at `51095d839`, before tonight's rewrite of row citations. The full list, one line per mention with its judgement, is `evidence/skills-mentions.tsv` beside this file.
+Brief: `explorations/coordinator/overnight-2026-12-02/evidence/briefs/05-skills-row-mentions.md`. Tree: `main` at `51095d839`, before tonight's rewrite of row citations. The full list, one line per mention with its judgement, is `evidence/skills-mentions.tsv` beside this file.
 
 ## The counts
 

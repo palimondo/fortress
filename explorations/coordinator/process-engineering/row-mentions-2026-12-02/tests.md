@@ -4,7 +4,7 @@ tests.md: Where the test files under ProjectFortress/ mention gap-ledger rows, 5
 
 # The tests' mentions of ledger rows
 
-Brief: `explorations/coordinator/overnight-2026-12-02/briefs/06-tests-row-mentions.md`. Tree: `main` at `cf57f7037`, before the move to the `R-N` form: every mention found has the form "row N" or "rows N and M"; none has the form `R-N`.
+Brief: `explorations/coordinator/overnight-2026-12-02/evidence/briefs/06-tests-row-mentions.md`. Tree: `main` at `cf57f7037`, before the move to the `R-N` form: every mention found has the form "row N" or "rows N and M"; none has the form `R-N`.
 
 ## The counts
 

@@ -19,7 +19,7 @@ The curator asked whether the ledger splits were forgotten, and what a row that 
 
 ### How the candidates were found
 
-The find (step S01, brief `overnight-2026-12-02/briefs/01-find-several-defects.md`) read the whole open ledger and no closed row. Its 26 chunks (`args/01-find-a.json`, `args/01-find-b.json`) list exactly the 650 rows that were open at `d62c4a360`, the commit before the first split:
+The find (step S01, brief `overnight-2026-12-02/evidence/briefs/01-find-several-defects.md`) read the whole open ledger and no closed row. Its 26 chunks (`args/01-find-a.json`, `args/01-find-b.json`) list exactly the 650 rows that were open at `d62c4a360`, the commit before the first split:
 
     $ (script over git show d62c4a360:explorations/fortress-gap-ledger.md and the two args files)
     open at d62c4a360 650 find 650 open-not-read [] read-not-open []
@@ -27,7 +27,7 @@ The find (step S01, brief `overnight-2026-12-02/briefs/01-find-several-defects.m
 - Sonnet judged each row from the row's own text alone ("Open nothing else", brief 01, step 2).
 - The find ran twice: the boot note at `91a454afa` says the corrected brief "runs again on all 650 rows". The second run's result:
 
-      $ python3 explorations/coordinator/overnight-2026-12-02/make-args.py find
+      $ python3 explorations/coordinator/overnight-2026-12-02/evidence/make-args.py find
       find: 26 files, 0 unfinished, 650 rows judged: one 472, several 157, unsure 21
       sample: 6 of the 7 marked several (343 675 854 1036 202 529), 0 unsure (); of the other 43, 6 marked several (510 252 1059 729 71 285), 0 unsure ()
 
@@ -83,7 +83,7 @@ Brief 13 is not part of the splits. It prepares the review of the `R-N` citation
 |---|---|---|---|---|---|
 | Not read by the find: the rows that the splits made, R-1176 to R-1236 | 61 | all | 2 | 3 | 1 |
 | Not read by the find: the rows that tonight's re-sort added, R-1237 to R-1248 | 12 | all | 1 | 1 | 0 |
-| Open rows that the re-sort rewrote (`overnight-2026-12-04/reports/apply.md` rewrote 43 rows; 6 of them are closed) | 37 | all | 1 | 2 | 2 |
+| Open rows that the re-sort rewrote (`overnight-2026-12-04/evidence/reports/apply.md` rewrote 43 rows; 6 of them are closed) | 37 | all | 1 | 2 | 2 |
 | Marked one by the find, not in the rows above | 447 | 50 sampled | 1 | 1 | 0 |
 | Marked, then rejected by a writer or by S14b, not in the rows above | 117 | 25 sampled | 0 | 6 | 2 |
 | Kept rows of the splits, not in the rows above | 49 | 15 sampled | 0 | 1 | 0 |
@@ -229,7 +229,7 @@ None. These findings are about the record and its tools, not the tree.
 
       python3 explorations/coordinator/tools/ledger.py heads | awk -F'\t' '$2!="FIXED" && $2!="DUPLICATE" && $2!="RETIRED"{print $1}'
 
-  This list is compared with the `items` of `overnight-2026-12-02/args/01-find-{a,b}.json`.
+  This list is compared with the `items` of `overnight-2026-12-02/evidence/args/01-find-{a,b}.json`.
 - The samples:
 
       random.Random(20261204).sample(sorted(pool), k)

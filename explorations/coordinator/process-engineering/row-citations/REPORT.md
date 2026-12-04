@@ -75,7 +75,7 @@ Shorthands: `T=explorations/coordinator/tools/facts-extract.sh`, `L="python3 exp
 - By directory: `explorations` 89,442; `.claude` 660; `docs` 54; `ProjectFortress` 49; `research` 6.
 - Rows written by directory, with each row of a range written out: `explorations` 115,159, `.claude` 872, `docs` 74, `ProjectFortress` 49, `research` 6.
 
-**Left as they stand** (`left.tsv` lists the 1,103 citations outside the history files and transcripts, and why):
+**Left as they stand** (`evidence/left.tsv` lists the 1,103 citations outside the history files and transcripts, and why):
 - In history files: 13,722.
 - In transcripts: 387.
 - In the specification and its HTML: 440.
@@ -84,7 +84,7 @@ Shorthands: `T=explorations/coordinator/tools/facts-extract.sh`, `L="python3 exp
 - A range wider than 12 rows, or reversed: 134.
 - The colon form `rows: N`: 92.
 - A number that is no row: 71.
-- The row would pass a length limit of the template: 25, in 15 rows (listed in `left.tsv`).
+- The row would pass a length limit of the template: 25, in 15 rows (listed in `evidence/left.tsv`).
 - In the rewrite's own output folder and its two defining files: 2,521.
 
 **The branch `row-citations`** (`d70493f93`):
@@ -93,7 +93,7 @@ Shorthands: `T=explorations/coordinator/tools/facts-extract.sh`, `L="python3 exp
 - On it these pass: `ledger.py check --base main`; `record.py check --base main` (0 failures); `ledger.py landing-check main` (no finding).
 - A second dry run on it finds nothing left to rewrite.
 
-**The reviewer's aid, `aid.tsv`:** 230 rewrites where "row" may not mean a gap-ledger row, each with file, line, why and the line's text: 95 `row N of X`, where X is not the ledger; 55 in files that speak of a matrix's row 0 (the microGPT tour, `explorations/microgpt-walk/src/` and `docs/microgpt/`, and `CLIMB-BATCH-3.md`); 64 with "table", "matrix" or "column" just before or after it; 24 right after another file's name; 7 followed by a unit; 4 old forms quoted in a comment of `ledger.py`.
+**The reviewer's aid, `evidence/aid.tsv`:** 230 rewrites where "row" may not mean a gap-ledger row, each with file, line, why and the line's text: 95 `row N of X`, where X is not the ledger; 55 in files that speak of a matrix's row 0 (the microGPT tour, `explorations/microgpt-walk/src/` and `docs/microgpt/`, and `CLIMB-BATCH-3.md`); 64 with "table", "matrix" or "column" just before or after it; 24 right after another file's name; 7 followed by a unit; 4 old forms quoted in a comment of `ledger.py`.
 
 ## Brief and skill passages that tell an agent to write "row N" (listed, not changed)
 
@@ -126,7 +126,7 @@ Shorthands: `T=explorations/coordinator/tools/facts-extract.sh`, `L="python3 exp
 
 ## For FACTS
 
-At `35f5cd47b` the tracked files hold 90,211 prose citations of gap-ledger rows in 3,275 files, which `rewrite-row-citations.py` writes as R-N, and 13,722 more in the history files. Shown by `python3 explorations/coordinator/tools/rewrite-row-citations.py --out DIR` (see `counts.md`).
+At `35f5cd47b` the tracked files hold 90,211 prose citations of gap-ledger rows in 3,275 files, which `rewrite-row-citations.py` writes as R-N, and 13,722 more in the history files. Shown by `python3 explorations/coordinator/tools/rewrite-row-citations.py --out DIR` (see `evidence/counts.md`).
 
 ## Commands worked out
 
@@ -136,5 +136,5 @@ To commit the branch's 3,278 paths by name, without `git add -A`: `git add --pat
 
 - New: `explorations/coordinator/tools/citations.py`, `explorations/coordinator/tools/rewrite-row-citations.py`.
 - Changed: `ledger.py`, `record.py`, `facts-extract.py`, `test_ledger.py`, `test_record.py`, `ledger-pass/common.py`, `ledger-pass/apply.py`, `record-landing/evidence.py`, `plan-consolidate/plan-consolidate.py`, all under `explorations/coordinator/tools/`.
-- Dry-run output: `explorations/coordinator/process-engineering/row-citations/` (`counts.md`, `aid.tsv`, `left.tsv`, `files.tsv`).
+- Dry-run output: `explorations/coordinator/process-engineering/row-citations/evidence/` (`counts.md`, `aid.tsv`, `left.tsv`, `files.tsv`).
 - Worktree: `/home/user/fortress-rowcite`, on branch `row-citations`.

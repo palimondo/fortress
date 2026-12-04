@@ -640,7 +640,7 @@ None.
 
 ## The check
 
-An Opus check of the five drafts (overnight step S27, `explorations/coordinator/overnight-2026-12-02/briefs/27-workflow-drafts-check.md`), on the branch at `f211abe77` against its base `e0864b6fa`. Each draft holds: 5 of 5. Nothing in the drafts was changed.
+An Opus check of the five drafts (overnight step S27, `explorations/coordinator/overnight-2026-12-02/evidence/briefs/27-workflow-drafts-check.md`), on the branch at `f211abe77` against its base `e0864b6fa`. Each draft holds: 5 of 5. Nothing in the drafts was changed.
 
 ### What holds for all five
 
