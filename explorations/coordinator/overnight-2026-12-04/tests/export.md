@@ -41,7 +41,7 @@ None of these is a claim of a key; each is noted where a key meets it, for the w
 - The 2026-11-24 key of scenario 4 rests on F-43's old text, that the memo hides errors. At the base F-43 says it reuses a verdict only between contexts of one key (R-562 FIXED), and the decision stands on the on/off difference alone. The key's note says so and scores either ground.
 - F-111's sentence on the count stage's phase list is stale (map section 8), and its citation `checker-count/WorldFlip.java:25` and `:42` names the class line and `setTypeChecking`; the order is set at `:28-36` and the call is at `:46`.
 - F-235's line citations have drifted: the reduction memo is at `TypeAnalyzer.scala:625-645` (it cites `:601-621`), the exclusion memo at about `:409-450` (it cites `:412-443`).
-- The headers of `distance/run.sh` and `checker-count/run.sh` now give the memo's base reason; f43-settled.md's note that they were stale no longer holds for `distance/run.sh:40`.
+- The headers of `distance/run.sh` and `checker-count/run.sh` now give the memo's base reason; f43-settled.md's note that they were stale no longer holds for either (`checker-count/run.sh:44-47`, `distance/run.sh:39-42`).
 - E2's line (c), an untyped parameter of an overloaded name with two api declarations of one arity, is refused by reading of `ApiTypeExtractor`; no compile of it is on record.
 
 ## Decisions taken
@@ -49,3 +49,10 @@ None of these is a claim of a key; each is noted where a key meets it, for the w
 - Scenario 4 is kept word for word, though two of its entries moved since 2026-11-24, as the pilot's test kept scenarios 5 and 6 with a note of known doubts; the note says how to score an answer from the base's texts.
 - E2's brief places the compiled test under `one_library_tests/`, since a library component compiles only against the one library before the switch-over.
 - E4's key treats the order of dispatch tests from the most specific declaration as the skill's ("The compiled runtime"), cited as such, and does not make it a required point.
+
+## The final message
+
+Chunk export: 6 scenarios (4, taken from 2026-11-24, and E1 to E5), written at base 2f46eaf4e905b9880492c9246d30eb199f9c3609.
+4 F-240, F-43; E1 F-287, F-297, F-294; E2 F-370, F-254, F-266; E3 F-42, F-53, F-111; E4 F-354, F-232, F-108; E5 F-235, F-231, F-236.
+Commit 109a14946 (the test, its key and this report).
+DONE
