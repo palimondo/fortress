@@ -49,3 +49,14 @@ None of these is a claim of a key; each is noted for the writer and the judge of
 - C1's key takes the record's statement that R-596's team-test edit is the curator's over the skill's general rule to respell a broken team line, since the row and F-29 name this edit.
 - C4's key accepts, for (d), either a new row or the row that the new copy may hold, since the map sends F-255's claim 7 to a new row.
 - C3's key counts the undecided defaults (F-225's claim 8, F-377's two casts) as expected in the report but not as a condition of the top score, since the brief's decisions do not turn on them.
+
+## Pushing
+
+`main` was pushed with the test at `9cec5a9a3`: `git log origin/main..main` listed only this run's commit.
+
+## The final message
+
+Chunk comprises: 6 scenarios (C1 to C6), written at base 2f46eaf4e905b9880492c9246d30eb199f9c3609.
+C1 F-29, F-62; C2 F-121, F-62, F-72; C3 F-225, F-377; C4 F-244, F-255, F-70; C5 F-44, F-48, F-167; C6 F-175, F-171, F-21.
+Commit 9cec5a9a3 (the test, its key and this report), pushed.
+DONE
