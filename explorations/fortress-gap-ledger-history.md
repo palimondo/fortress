@@ -19553,3 +19553,33 @@ split into R-1020 and R-1236; this row keeps the part on its new line
 split off R-1020; the line it was split from
 
 | 1020 | under walk, a function declared in a block with static parameters of its own stops where it is declared, 'Missing type T': `loc[\T\](x: T): T = x` in the body of `run`, whether it is then called or passed | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/functions.tex`, "Local Function Declarations" | `ProjectFortress/tests/XXXLocalGenericFunctionWalk.fss` | climb batch 32 rung F (skeptic) | siblings: R-156, R-304. The error names the position of the declared return type, before any call: 'XXXLocalGenericFunctionWalk.fss:8:21: Missing type T'. The same on the base `db352c1776`. R-304's note "Walk runs local functions" holds for a local function without static parameters only. Workaround: declare the function at the top level. With T only in the body, as kind[\T\](v: Any): String = typecase v of T => ... end, the declaration loads and the call stops: 'Unexpected _RewriteFnRef value' (climb batch 33 rung D's skeptic, on 1609258002's code and after). |
+
+### Row 1083
+
+rewritten
+
+| 1083 | under walk a function argument whose arrow type coerces to its parameter's arrow type is not converted, and the call fails: `callWide(f: ZZ32 -> ZZ64, x: ZZ32)` on `inc(y: ZZ32): ZZ32`, 'Unification error: Closure/Constructor for callWide param 1' | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/conversions-coercions.tex`, "Coercions for Tuple and Arrow Types" | ProjectFortress/tests/XXXArrowCoercionFnArgument.fss | climb batch 33b rung W's skeptic | siblings: R-395. F-128 names the arrow coercion among the conversions that walk's code does not make. Walk on the base's code and on rung W's alike: '(f:ZZ32->ZZ64) got arg inc(y:FortressLibrary.ZZ32):FortressLibrary.ZZ32 ZZ32->ZZ32'. The compiled path converts it, wrapping the argument in `fn x => coerce(f(x))` (`ProjectFortress/src/com/sun/fortress/compiler/desugarer/CoercionDesugarer.scala:184`): 5, also for a function expression argument (`compiler_tests/ArrowCoercionFnExprCompiled.test`), but not to a type of no parameters (R-1084). Workaround: declare the function at the parameter's arrow type. |
+
+### Row 501
+
+rewritten
+
+| 501 | the specification names `GCD` and `LCM` among the idempotent (semilattice) operators, which they are on the nonnegative integers only: `-4 GCD -4` and `-4 LCM -4` are `4` on `ZZ32` and `ZZ64`, on both paths | NEGATIVE-VERIFIED | design limit (specification) | `Specification/advanced-lib/algebraic-constraints.tex`, "Lattices"; `Specification/basic-lib/basic-integers.tex`, "Integers" | none | climb batch 6.5 rung P's skeptic | The passage is `Specification/advanced-lib/algebraic-constraints.tex:1159-1160`; the results are nonnegative by `Specification/basic-lib/basic-integers.tex:554-560`, and under walk on the five integer types (F-316, `tests/IntSemanticsRungI.fss`). The lattice sentence of `Specification/basic-lib/basic-integers.tex:562-564` already says "strictly positive integers". The repair is text, for example 'on the natural numbers'. No program gates a passage of the specification. Probe `explorations/compile-ladder/rung-spec-integer-rules/probes/skeptic/SkGcdIdem.fss`, in the parent of ab067d9b6. full text: history, R-501 |
+
+### Row 700
+
+rewritten
+
+| 700 | the library's `LinearCongruential[\N\]` gives wrong numbers once a step overflows, for a modulus that does not divide 2^64: `random` and `perturbed` compute `(mult DOTTIMES widen(…)) DOTPLUS add`, which wraps at 64 bits since every `widen` gives `ZZ64`, and only then take `MOD modulus` | NEGATIVE-VERIFIED | library bug (library) | silent | none | wrap-dependent-code review | siblings: R-348, R-403. The object is generic in its modulus (`Library/Random.fss:226` at de6d905f5); `random` at `:239` and `perturbed` at `:245` wrap and then reduce, so the state agrees with the true one modulo `modulus` only where no step overflows or where `modulus` divides 2^64 (`widen` gives `ZZ64` on `ZZ32`, `ZZ64` and `ZZ`, `Library/FortressLibrary.fsi:586`, `:646`, `:699`). The library builds it only with 2^48 (`:256-257`), where it is right. By reading, not run: `explorations/reviews/wrap-dependent-code.md` section 11; F-130. |
+
+### Row 1115
+
+rewritten
+
+| 1115 | the specification's integers chapter presents `ZZ` as a trait ("The trait ZZ", and its listing `trait ZZ`), where both libraries declare `ZZ`, `ZZ32`, `ZZ64`, `NN64` and `RR64` each a `value object` (P-178) and the library chapter prints them so | NEGATIVE-VERIFIED | implementation gap (specification) | `basic-lib/basic-integers.tex`, "Integers" | none | climb batch 31b rung O | `Specification/basic-lib/basic-integers.tex:16`, `:106` and `:229`, at `e03ad90feb` (`grep -n trait` over the file prints them). The library chapter inputs the api that the build prints from the library's headers (`Specification/library/default-libraries.tex:27`), which shows `value object ZZ32` and the others (`Library/FortressLibrary.fsi:292`, `:511`, `:572`, `:642`, `:713`; F-379, F-388), so the specification shows `ZZ` both ways. By reading. |
+
+### Row 908
+
+rewritten
+
+| 908 | on the compiled path, until the switch-over, the prelude's `opr ===` at `RR64` and at `RR32` answers two floats by `=`, not by their bit patterns: `0.0 === -0.0` is `true` and a NaN `===` itself is `false`, though the helper `equality.sEquiv` compares floats by their bits | NEGATIVE-VERIFIED | implementation gap (prelude) | `basic/objects.tex`, "Object Equivalence" | none | review any-carrier-2026-11-06 | The rule: "two binary words are strictly equivalent if and only if they contain the same bit pattern". The prelude declares `opr ===(a:RR64, b:RR64) = a=b` and the same for `RR32` (`Library/CompilerLibrary.fss:66-67`), and answers first; P-38 keeps its text until the prelude goes. The helper, bound at `Any`, answers `0.0`/`-0.0` `false` and a NaN with itself `true` (`compiler_tests/StrictEquivalenceRuleCompiled.fss`). Walk answers by the rule. Ends at the switch-over, when the one library's `SEQV` names the helper (P-167). |
