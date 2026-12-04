@@ -82,14 +82,23 @@
    "runId": "wf_9dfb1e78-2eb",
    "args": "args/T-pilot-1.json",
    "launched": "2026-12-04 01:00",
-   "main": "fd3d640c2"
+   "main": "fd3d640c2",
+   "ended": "01:30; old copy 20+20, new copy 19+19, openings 19, 19, 20 (of 21)"
   },
   {
    "name": "LF1 Fable landing replay judge",
    "runId": "wf_88a82796-d6f",
    "args": "args/LF1-fable-landing-replay.json",
    "launched": "2026-12-04 01:19",
-   "main": "d15bfb12b"
+   "main": "d15bfb12b",
+   "ended": "01:28, LAND AFTER CORRECTIONS"
+  },
+  {
+   "name": "R03 Fable design (reader, upkeep)",
+   "runId": "wf_1730c456-e18",
+   "args": "args/R03-fable-design.json",
+   "launched": "2026-12-04 01:31",
+   "main": "0fd21f12f"
   }
  ],
  "agents": [
@@ -106,6 +115,12 @@
    "launched": "2026-12-04 01:00",
    "tier": "opus xhigh",
    "ended": "01:1x, tests/pilot-1/gate.md: OPEN, PASS WITH HOLDS, FABLE yes"
+  },
+  {
+   "name": "L04w",
+   "brief": "briefs/L04w-landing-corrections.md",
+   "launched": "2026-12-04 01:29",
+   "tier": "opus xhigh"
   }
  ]
 }

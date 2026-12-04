@@ -1,0 +1,7 @@
+A	copy p, whole entries, reader 1
+C	copy p, whole entries, reader 2
+G	copy q, whole entries, reader 1
+F	copy q, whole entries, reader 2
+E	copy q, openings without a mark
+D	copy q, openings with a mark
+B	copy q, openings with the main limit
