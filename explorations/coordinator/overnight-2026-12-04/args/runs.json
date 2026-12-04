@@ -314,6 +314,12 @@
    "runId": "wf_1d118946-38f",
    "args": "args/FJ-natives.json",
    "launched": "2026-12-04 04:17"
+  },
+  {
+   "name": "FJ sizes",
+   "runId": "wf_48fcd9d3-c66",
+   "args": "args/FJ-sizes.json",
+   "launched": "2026-12-04 04:20"
   }
  ],
  "agents": [
@@ -445,7 +451,8 @@
    "name": "K sizes",
    "brief": "briefs/K-chunk-gate.md",
    "launched": "2026-12-04 03:57",
-   "lines": "R07 section 5"
+   "lines": "R07 section 5",
+   "ended": "PASS WITH HOLDS F-67, F-140; FABLE yes; new 36 vs old 34"
   },
   {
    "name": "L05b two cold reads",
