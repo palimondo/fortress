@@ -13,11 +13,13 @@
 # coordinator files it). The routing writer's
 # edits of PLAN, PLAN-history, the review queue, INDEX and other notes stay as they are. Then it runs every
 # check on the worktree: record.py check --base AT; ledger.py check; ledger.py landing-check BASE;
-# check-index.sh; plan-moves.py; queue-check.py; and the length of each changed entry, lengths.py.
+# check-index.sh; plan-moves.py; queue-check.py; the length of each changed entry, lengths.py; and the
+# bold opening of each entry line of the applied file, grepped for R-N, P-N and F-N, which only informs:
+# the judge holds an entry that mech-final.md lists there.
 # record.py writes each history block "by climb batch N landing workflow (Opus)", the tier of the agents that
 # wrote the text. It writes RUN/mech-ROUND.md: one line per check, pass or fail, with the PLAN lines that
 # plan-moves.py lists to look at, the entries over 600 that grew and FACTS's measures at AT and now
-# (lengths.py), then each check's command and output.
+# (lengths.py), the line "openings with a number: F-N, ..." (or "none"), then each check's command and output.
 # Exit 0 when every check passes (the length table only informs), 1 otherwise. The record files stay as
 # applied, so the worktree's git diff shows the round's whole change.
 set -uo pipefail
@@ -125,6 +127,21 @@ grew=$(printf '%s\n' "$last" | sed -n 's/^lengths: [0-9]* already over 600 grew:
 [ -n "$grew" ] && summary+=("  - lengths.py: already over 600, and grew: $grew")
 meas=$(printf '%s\n' "$last" | sed -n 's/^lengths: FACTS\.md, //p')
 [ -n "$meas" ] && summary+=("  - lengths.py: FACTS.md, $meas")
+if [ -s "$apply" ]; then
+  # the bold opening of each entry line of the applied file, grepped for R-N, P-N and F-N (the pilot's rule 11)
+  step "openings with a number, $(basename "$apply")" 0 python3 -c '
+import re, sys
+hit = []
+for ln in open(sys.argv[1], encoding="utf-8"):
+    m = re.match(r"- ([FP]-\d+) \*\*(.+?)\*\*", ln)
+    if m and re.search(r"\b[RPF]-\d+", m.group(2)):
+        hit.append(m.group(1)); print("%s: %s" % (m.group(1), m.group(2)))
+print("openings with a number: " + (", ".join(hit) if hit else "none"))
+sys.exit(1 if hit else 0)' "$apply"
+  summary+=("  - $(printf '%s\n' "$last" | tail -1)")
+else
+  summary+=("- openings with a number: no $(basename "$apply"), no opening to check")
+fi
 step "git diff --stat $AT" 0 git diff --stat "$AT" -- explorations/
 
 { printf '<!-- The record-landing workflow'"'"'s mechanical checks, round %s, in the worktree %s at %s: one line per check, then each command with its output, written by checks.sh. -->\n\n# The mechanical checks, round %s\n\n' "$ROUND" "$WT" "$AT" "$ROUND"

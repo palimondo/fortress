@@ -27,6 +27,8 @@ POSITIONS follows the curator's rule of 2026-10-31. His words at 08:19 UTC that 
 
 A held entry keeps its text: its block stays out of `final.apply`. A merge or a split is ruled as one: apply all of its blocks (a merge's `merge` line and its target's new line; a split's two entries and each repointed entry) or hold them all, since a part applied alone loses the moved claim or leaves it in two entries. A held row keeps its line: it stays out of `final.rewrite`. A held routing change is undone in the worktree: put back the lines that it changed, from `git -C WORKTREE show AT:PATH`, and take out what it added.
 
+An entry that `mech-final.md` lists on its line "openings with a number" is held, with the merge or the split that it is part of. Its bold opening names a row, a POSITIONS entry or another entry, where the opening states the entry's main claim in words; an agent's check has passed such openings before, so this check is mechanical and the judge does not overrule it. Take its blocks out of `final.apply`, and run `checks.sh RUN final` again.
+
 ## Your files, in the run's folder
 
 - `final.apply`: the blocks of `record.apply` for the entries that you apply, copied exactly, in the same order. `final.rewrite`: the lines of `rows.rewrite` that you apply.

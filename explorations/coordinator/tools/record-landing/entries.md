@@ -27,7 +27,7 @@ His words at 08:19 UTC on 2026-10-31: "you don't need my approval to bring the r
 
 ## What stays as it is
 
-- The gate's figures in F-53 and F-240, which the commit stage wrote. A sentence of these entries changes only where `owed.md` says that the commit stage named it false.
+- The gate's figures in F-53 and F-240, which the commit stage wrote, and the sentences that carry them. Such a sentence changes only where `owed.md` says that the commit stage named it false. A pointer to a skill, or an account of earlier gates, in these entries is the pass's to cut: its change of kind "the pass" makes that cut alone.
 - A row's status. The gather closes rows; you close none.
 - An entry that the pass finds right: no line for it, and "keep" with its reason in your report.
 
