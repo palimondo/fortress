@@ -334,3 +334,10 @@ Added by the judge, from the second cold read (`cold-read-2.md`):
 - **the skeptic; the skeptic's capture**: the worker of a rung who checks its change after it, and the output that its probes recorded in its `SKEPTIC.md`. Used by F-253 and R-?1. Added by the judge from the second cold read. Define in: the short orientation, with rung and batch.
 - **a choice at a default**: a worker's or the coordinator's choice where no decision of the curator rules, marked so in an entry with its record; it binds until he decides. Used by F-75, F-277, F-375. Added by the judge from the second cold read. Define in: the short orientation, with rung and batch.
 - **the five number types**: `ZZ32`, `ZZ64`, `ZZ`, `NN64` and `RR64`, the built-in number types merged with their objects (P-178, F-379). Used by F-375. Added by the judge from the second cold read. Define in: `library.md`, with the number types.
+
+## From the chunk "r2-owed" (`runs/round2/r2-owed/concepts.md`)
+
+- **default that the curator has not decided**: a choice that is built and gated while the curator's answer is pending; it can be undone if he decides otherwise. Used by F-92, F-93, F-237, F-298, F-417, F-146, F-176. Define it in the `fortress-repo` core, beside "worker's choice", since every worker meets it in FACTS and must not treat it as a settled rule.
+- **judgement** (as in "the tuple-comparisons judgement", "the generator-size judgement"): a review under `explorations/reviews/` that compares ways to build one thing and recommends one. Used by F-92, F-93. Define it in the short orientation that replaces the revival part.
+- **coordinator**: the coordinating session, which plans the batches, briefs the workers and keeps the record. Used by F-237 ("the coordinator's choice"). Already listed for the short orientation (`runs/pilot-2/inference/concepts.md`); add F-237 to its users.
+- **contested** (a row's status, `CONTESTED`): a ledger row whose behaviour no decision settles. No entry of this chunk uses it after the fix round (F-146's use was cut). Already listed by the sizes chunk (`runs/chunks/sizes/concepts.md`); define it with the gap ledger's statuses in the `fortress-repo` core.

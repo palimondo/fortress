@@ -290,3 +290,7 @@ No item. No entry of the chunk is held, and `proposals.md` writes no question fo
    - Needed by: no planned work.
 
 Added by the applier, from `tests/overloading/gate.md` and `judge/FJ-overloading.md`: F-142's "on the tree of `d212b2c1f`" should read `d19ade2fb` (`perf-probes/symbolic-operators/REPORT.md:9`), one `record.py set` with that source, owed since the landing.
+
+## From the chunk "r2-owed" (`runs/round2/r2-owed/queue.md`)
+
+None. No entry is held, and `proposals.md` writes no question for the curator: each added word restates what its source already holds. Each default that the words name already has its record: review-queue item 39 (F-93); `PLAN.md`'s lines for climb batches 13, 16, 17 and 23 (F-146's R-683, F-237, F-146's and F-176's R-767, F-298); learning item 213 (F-92); `CLIMB-BATCH-37.md`, section 3, fork W1 (F-417).
