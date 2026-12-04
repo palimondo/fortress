@@ -1,0 +1,13 @@
+{
+ "name": "r2-inference",
+ "dir": "/home/user/fortress/explorations/coordinator/overnight-2026-12-04/tests/r2-inference/",
+ "p": "6c2502b6a",
+ "apply": "/home/user/fortress/explorations/coordinator/overnight-2026-12-04/runs/round2/r2-inference/",
+ "readers": 2,
+ "questions": [
+  "/home/user/fortress/explorations/coordinator/overnight-2026-12-04/tests/r2-inference/questions.md"
+ ],
+ "key": [
+  "/home/user/fortress/explorations/coordinator/overnight-2026-12-04/tests/r2-inference/key.md"
+ ]
+}

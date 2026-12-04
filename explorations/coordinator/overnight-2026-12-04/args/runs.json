@@ -347,7 +347,8 @@
    "runId": "wf_468ce5f3-465",
    "args": "args/R2-run-B.json",
    "launched": "2026-12-04 13:42",
-   "main": "6c2502b6a"
+   "main": "6c2502b6a",
+   "ended": "r2-inference and r2-whose judged"
   },
   {
    "name": "R2 run C",
@@ -383,6 +384,20 @@
    "runId": "wf_5cfb775d-46b",
    "args": "args/T-r2-numbers.json",
    "launched": "2026-12-04 14:36",
+   "main": "6c2502b6a (p)"
+  },
+  {
+   "name": "T r2-inference",
+   "runId": "wf_cd13f33a-db4",
+   "args": "args/T-r2-inference.json",
+   "launched": "2026-12-04 14:37",
+   "main": "6c2502b6a (p)"
+  },
+  {
+   "name": "T r2-whose",
+   "runId": "wf_bbbb2f5f-022",
+   "args": "args/T-r2-whose.json",
+   "launched": "2026-12-04 14:37",
    "main": "6c2502b6a (p)"
   }
  ],
@@ -572,6 +587,19 @@
   {
    "name": "K r2-numbers",
    "launched": "2026-12-04 14:36"
+  },
+  {
+   "name": "K r2-inference",
+   "launched": "2026-12-04 14:37"
+  },
+  {
+   "name": "K r2-whose",
+   "launched": "2026-12-04 14:37"
+  },
+  {
+   "name": "A applier round 2",
+   "launched": "2026-12-04 14:38",
+   "lines": "Wait for more; NO-MORE-CHUNKS removed at 14:38"
   }
  ],
  "note_limit": "The weekly limit stopped every run at about 04:20 UTC; reset 10:00. Resumed at 10:18: FJ natives and sizes (same run IDs), K runtime and K overloading, the applier, the page worker, round 2 prep.",
