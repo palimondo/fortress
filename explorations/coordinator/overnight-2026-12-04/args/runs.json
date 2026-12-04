@@ -161,7 +161,22 @@
    "runId": "wf_b829933c-cd1",
    "args": "args/C-run-D.json",
    "launched": "2026-12-04 01:57",
-   "main": "832988d7c"
+   "main": "832988d7c",
+   "ended": "03:09, integers and comprises judged"
+  },
+  {
+   "name": "T integers",
+   "runId": "wf_79a49329-584",
+   "args": "args/T-integers.json",
+   "launched": "2026-12-04 03:10",
+   "main": "832988d7c (p)"
+  },
+  {
+   "name": "T comprises",
+   "runId": "wf_6ff769f5-bb2",
+   "args": "args/T-comprises.json",
+   "launched": "2026-12-04 03:10",
+   "main": "832988d7c (p)"
   }
  ],
  "agents": [
@@ -209,6 +224,16 @@
    "name": "L07",
    "brief": "briefs/L07-landing-fold-in.md",
    "ended": "local branch workflow-corrections-l07 at 43771ba62 (worktree /home/user/fortress-l07); after the replay wf_cc6c8bc9-21b ends: git -C /home/user/fortress-workflow-drafts merge --ff-only workflow-corrections-l07, then remove that worktree and branch; it lands with or after skills-2026-12-04"
+  },
+  {
+   "name": "K integers",
+   "brief": "briefs/K-chunk-gate.md",
+   "launched": "2026-12-04 03:10"
+  },
+  {
+   "name": "K comprises",
+   "brief": "briefs/K-chunk-gate.md",
+   "launched": "2026-12-04 03:10"
   }
  ]
 }
