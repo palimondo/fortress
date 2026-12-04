@@ -919,3 +919,38 @@ The six chunks of round 2 of the re-sort (`runs/round2/`), at the curator's go o
   - after: `FACTS bytes=433328 chars=433178 entries=331 titles_bytes=47628 bold_chars=45367`
 - **Refusals.** None.
 - **Step 5.** `concepts.md` merged into `overnight-2026-12-04/CONCEPTS.md`, its section "For the skill writer" (none false in a skill; one tool file, `orientation/regression/key.md:661`, for the coordinator) appended to `tmp/overnight-12-04/for-skill-writer.md`; `queue.md` (seven items, one per entry of G1) appended to `overnight-2026-12-04/QUEUE.md`; in the commit after this one.
+
+## r2-whose
+
+- **Verdict and ruling.** `tests/r2-whose/gate.md` (15:04 UTC): PASS, FABLE no. No ruling due.
+- **Holds.** None.
+- **Adjusted.** Nothing: `apply.sh` ran as K wrote it (`HOLD` unset). K tried it on scratch worktrees of `main` at `fccd4f961` and again at `4fa42ffd3`, after every other round-2 chunk had landed; between `4fa42ffd3` and `c5c7d34a9` FACTS, POSITIONS, the ledger and the review queue did not change. The split's new entry takes the next number on `main`, which the script reads from the split's dry run and writes into review-queue items 517 and 578.
+- **Step 7, in the script.** F-379 (chunk integers) loses its load-check sentence, which F-375's kept line now states, gated on F-375's words.
+- **The chain** (head before `c5c7d34a9`): `apply.sh`, `record.py check --base`, `ledger.py landing-check`, `check-index.sh` (no line gained by the apply). The output:
+
+    guard: held none; 10 entries as at the start (F-62, F-75, F-225, F-277, F-372, F-375, F-377, F-379, F-391, F-406); the review-queue lines once each; 27 entry and decision pointers and 12 row pointers resolve
+    F-62: rewritten
+    F-225: rewritten
+    F-377: rewritten
+    F-391: rewritten
+    F-372: rewritten
+    F-406: rewritten
+    F-75: rewritten
+    F-277: rewritten
+    split: the new entry is F-432; every citation of F-375 kept
+    F-375: F-432 split off, rewritten
+    F-432: added, split off F-375
+    F-375: split; F-432 new; 0 pointers repointed, 658 kept
+    review-queue.md: items 517 (twice) and 578 now name F-432 beside F-375
+    ledger.py check: fortress-gap-ledger.md, 1252 rows, 0 fail the template
+    step 7: F-379: rewritten
+    apply.sh: done. Paths to commit, with the chunk folder (no logs, no *.done) and tests/r2-whose/:
+      explorations/coordinator/FACTS.md explorations/coordinator/FACTS-history.md
+      explorations/coordinator/review-queue.md
+      explorations/coordinator/overnight-2026-12-04/runs/round2/r2-whose/ explorations/coordinator/overnight-2026-12-04/tests/r2-whose/
+
+- **Measures**, before and after (FACTS bytes, characters and entries; the openings' bytes by `facts-extract.sh 'titles:'`, and the bold openings' characters):
+  - before: `FACTS bytes=433328 chars=433178 entries=331 titles_bytes=47628 bold_chars=45367`
+  - after: `FACTS bytes=434548 chars=434398 entries=332 titles_bytes=47584 bold_chars=45316`
+- **Refusals.** None.
+- **Step 5.** `concepts.md` merged into `overnight-2026-12-04/CONCEPTS.md` with its section "For the coordinator"; its section "For the skill writer" (`SKILL.md:113` on value objects, `exploring.md`'s "The choices that are yours") appended to `tmp/overnight-12-04/for-skill-writer.md`; `queue.md` ("None") appended to `overnight-2026-12-04/QUEUE.md`; in the commit after this one.
