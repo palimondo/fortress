@@ -890,3 +890,32 @@ The six chunks of round 2 of the re-sort (`runs/round2/`), at the curator's go o
   - after: `FACTS bytes=432879 chars=432729 entries=331 titles_bytes=47969 bold_chars=45708`
 - **Refusals.** None.
 - **Step 5.** `concepts.md` merged into `overnight-2026-12-04/CONCEPTS.md`, its section "For the skill writer" ("None found") appended to `tmp/overnight-12-04/for-skill-writer.md`; `queue.md` (one item, F-137's numeral case, for a worker's probe) appended to `overnight-2026-12-04/QUEUE.md`; in the commit after this one.
+
+## r2-integers
+
+- **Verdict and ruling.** `tests/r2-integers/gate.md` (14:58 UTC): PASS WITH HOLDS F-124, F-125, F-132, F-261, F-263, F-331, F-172, FABLE no. No ruling due.
+- **Holds.** The judge's group G1, confirmed by K (gate 5, F-263's added sentence): F-124, F-125, F-132, F-261, F-263, F-331 and F-172 keep their lines; `final.apply` already leaves them out, so the script's `HOLD` stays empty. Their release is `queue.md` items 1 to 7.
+- **Adjusted.** Nothing: `apply.sh` ran as K wrote it. K tried it on scratch worktrees of `main` at `cd78ee5c8` and `1a9be5f47`. Since then r2-tree, r2-numbers and r2-inference landed; none writes F-305, F-326, F-403 or F-411, and none retires an entry or decision that the new lines cite (F-341, F-343, F-403, P-37, P-38, P-73); inference's one retirement, F-55, is cited by no line of this chunk. The guard passed on `main` as it stood. The new row takes the next number on `main`.
+- **Step 7.** Nothing owed: the judge's lines "For the chunks that follow" wait with G1 or name landed chunks whose lines are met (F-313's `CHOOSE` binding, F-403's claims in F-429 and F-430).
+- **The chain** (head before `9bfc455e4`): `apply.sh`, `record.py check --base`, `ledger.py landing-check`, `check-index.sh` (no line gained by the apply). The output:
+
+    guard: held nothing; 4 entries as at 6c2502b6a; 6 pointers resolve (F-341, F-343, F-403, P-37, P-38, P-73); one row to add in "4. Operators and overloading under walk"
+    row 1253, in "4. Operators and overloading under walk"
+    rows that cite the same files: 184, 1121, 1231
+    F-305: rewritten
+    F-326: rewritten
+    F-403: rewritten
+    F-411: rewritten
+    ledger.py check: fortress-gap-ledger.md, 1252 rows, 0 fail the template
+    apply.sh: the 4 entries stand as the apply file writes them
+    step 7: nothing owed
+    apply.sh: done. Paths to commit, with the chunk folder (no logs, no *.done) and tests/r2-integers/:
+      explorations/coordinator/FACTS.md explorations/coordinator/FACTS-history.md
+      explorations/fortress-gap-ledger.md
+      explorations/coordinator/overnight-2026-12-04/runs/round2/r2-integers/ explorations/coordinator/overnight-2026-12-04/tests/r2-integers/
+
+- **Measures**, before and after (FACTS bytes, characters and entries; the openings' bytes by `facts-extract.sh 'titles:'`, and the bold openings' characters):
+  - before: `FACTS bytes=432879 chars=432729 entries=331 titles_bytes=47969 bold_chars=45708`
+  - after: `FACTS bytes=433328 chars=433178 entries=331 titles_bytes=47628 bold_chars=45367`
+- **Refusals.** None.
+- **Step 5.** `concepts.md` merged into `overnight-2026-12-04/CONCEPTS.md`, its section "For the skill writer" (none false in a skill; one tool file, `orientation/regression/key.md:661`, for the coordinator) appended to `tmp/overnight-12-04/for-skill-writer.md`; `queue.md` (seven items, one per entry of G1) appended to `overnight-2026-12-04/QUEUE.md`; in the commit after this one.
