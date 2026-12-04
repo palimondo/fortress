@@ -37,7 +37,7 @@ Put each of these that you have in your report, in this form, whatever else your
 
 POSITIONS and FACTS describe the present: no dates, no names of who found what, no "corrected" or "superseded" notes. The history of each entry is in `POSITIONS-history.md` and `FACTS-history.md`, beside them. When your work needs the detail of an entry, print the report section that it cites (`$T 'doc:PATH#HEADING'`, below). Read its history only when the tree disagrees with the entry.
 
-Each entry is one line that starts with its permanent number: `F-87` in FACTS, `P-48` in POSITIONS. An entry holds one subject: its claims answer one question and change together. Never add a fact to an entry on another subject. A FACTS entry opens with a bold title: the fact as it stands now, named by the words that a search for it uses. Its body gives the fact's limits, the rows of its defects, its evidence and the report section that holds the detail. An entry holds only what changes a later choice of a worker or the coordinator. Cite an entry by its number. If the reader must know what the entry says without printing it, add the first words of its title in quotes: F-87, "The first words ...".
+Each entry is one line that starts with its permanent number: `F-87` in FACTS, `P-48` in POSITIONS. An entry holds one subject: its claims answer one question and change together. Never add a fact to an entry on another subject. A FACTS entry opens with a bold title: the fact as it stands now, in the words that a title query for it (`$T 'WORDS'`, below) would use. The rest of its line gives the fact's limits, the rows of its defects, its evidence and the report section that holds the detail. Cite an entry by its number. If the reader must know what the entry says without printing it, add the first words of its title in quotes: F-87, "The first words ...".
 
 ## The gap ledger
 
@@ -83,16 +83,16 @@ Before you edit a file of the original tree, list the ledger rows that cite it, 
 ## Writing to the record
 
 - Write FACTS and POSITIONS only with `explorations/coordinator/tools/record.py`, never by hand. `add` gives a new entry its number, and `set` rewrites an entry. `split F-87 KEPT NEW... --note WHY` divides an entry that holds more than one subject. F-87 keeps the line in KEPT, and each NEW file holds a new entry's line, without a number. Take the steps of a row's `split` (below). The tool writes the entry to `FACTS.md` or `POSITIONS.md`, and its earlier text to the history file beside it. It commits nothing: commit both files in one commit. Its header gives its usage.
-- If your brief lets you write FACTS, add each fact as a new entry in the section of its topic, in the commit that establishes it. Put its detail in a section of your report: the file:line citations, the commands with their output, and the measured numbers. Point the entry to that section, by your report's file and the section's heading. If your report is only your final message, hand the fact over instead. Spend no effort on the entry's wording: it is rewritten to the record's form after your work.
+- If your brief lets you write FACTS, add each fact as a new entry in the section of its topic, in the commit that establishes it. Put its detail in a section of your report: the file:line citations, the commands with their output, and the measured numbers. Point the entry to that section, by your report's file and the section's heading. If your report is only your final message, hand the fact over instead. Give the entry what the hand-over below lists. Spend no effort on the rest of its wording: it is rewritten to the record's form after your work.
 - If your brief does not let you write FACTS, hand each fact over in the "For FACTS" item of your report, with:
-  - the fact as it stands now, in one sentence that names the construct, the operator, the class, the test or the path;
-  - its limits: the conditions, the exceptions, and what no run or test covers;
-  - the choice that a later worker would make otherwise without it;
+  - the fact as it stands now, in one sentence that names the construct, the operator, the class, the test or the file, and the path (walk or the compiled path) where it holds;
+  - its limits: the conditions, the exceptions, and the cases that neither your runs nor a test cover;
+  - the choice that a later worker would get wrong without it. If you can name none, leave the fact out;
   - the number that a decision rests on, if any, with what it counts; if its parts belong to different ledger rows, the part of each row;
-  - each open defect, by its row as `R-307`, with a few words;
-  - its evidence and its kind: the test that fails if the fact stops holding, or the command and the output that show it; or that you read it in the code, or inferred it. Claim no more than that kind shows;
+  - each defect that is not fixed, by its ledger row as `R-307`, or by its `XXX` test if it has no row, with a few words;
+  - its evidence and its kind: the test that fails if the fact stops holding, or the command and the output that show it. If you read the fact in the code or inferred it, say so, and say that no run shows it;
   - the section of your report that holds the detail.
-- Hand over only a fact that changes a later choice. Name no skill in it.
+- In an entry or a hand-over, cite the code, the specification, a test or a command, never this skill or its parts.
 - If your brief lets you write FACTS, rewrite a wrong entry in place. Otherwise say in your hand-over that the entry is wrong, with the evidence.
 - POSITIONS holds each of the curator's decisions, in one place. Everything else points there. Write a decision there only if your brief gives it to you to record. If you have evidence against one, do as `exploring.md` says.
 - Put new files of the work under `explorations/`. If you add a note directly in `explorations/` or `explorations/reviews/`, add its line to INDEX: ``- `PATH`: `` and the first sentence of the note's header comment.
