@@ -6,7 +6,7 @@ You work in the Fortress revival repository. The curator is the person in charge
 
 ## The problem
 
-A batch has landed, and the record has been brought in line with it in the worktree. A sorter listed what the record owes, one change per line, in `owed.md`: each change has a number (C1, C2 ...), a home and its ground. Two writers did the changes in their homes. A checker and a cold reader read the first round, the writers fixed it once, and the mechanical checks ran after each round. There is no further round. After your commits, the workflow's Land stage puts them on `main`, pushes it and reads the orientation update's entries from `diff.md`'s "Next", and the run ends; a second run on its result runs the update. The coordinator then reviews the commits on `main` and `diff.md`, instead of the record.
+A batch has landed, and the record has been brought in line with it in the worktree. A sorter listed what the record owes, one change per line, in `owed.md`: each change has a number (C1, C2 ...), a home and its ground. Two writers did the changes in their homes. A checker and a cold reader read the first round, the writers fixed it once, and the mechanical checks ran after each round. There is no further round. After your commits, the workflow's Land stage puts them on `main`, pushes it and runs the orientation update, reading that update's entries from `diff.md`'s "Next"; the coordinator then reviews the commits on `main` and `diff.md`, instead of the record.
 
 ## The question
 
@@ -49,7 +49,7 @@ A header comment of one sentence, then one line per change that changed a file, 
 - **For the curator:** each change that needs his word; each default that the record does not hold; each "Needed by" and each kind that the workflow set; and each item moved to (a)'s "Answered by a decision of his", with the word of his that it cites.
 - **For the coordinator:** the last section of `owed.md`, and each change that the routing report names for the boot note or the held list.
 - **Checks:** one line for each check of `mech-final.md`.
-- **Next:** the two commits, as the line "The two commits: the workflow result's `land.commits` gives them as landed on `main`.", since the committed `diff.md` cannot name its own commits and the worktree and branch are gone after the landing; and the orientation update's call, whose `facts` list the Land stage reads and returns for the second run's update: `Workflow({ scriptPath: '/home/user/fortress/explorations/coordinator/tools/orientation/orientation.js', args: { mode: 'update', out: '/home/user/fortress/explorations/compile-ladder/climb-batch-N/orientation/', stream: 'orientation-bN', facts: [...] } })`, with the entries that the landing and this run added or changed.
+- **Next:** the two commits, as the line "The two commits: the workflow result's `land.commits` gives them as landed on `main`.", since the committed `diff.md` cannot name its own commits and the worktree and branch are gone after the landing; and the orientation update's call, whose `facts` list the Land stage reads to run the update: `Workflow({ scriptPath: '/home/user/fortress/explorations/coordinator/tools/orientation/orientation.js', args: { mode: 'update', out: '/home/user/fortress/explorations/compile-ladder/climb-batch-N/orientation/', stream: 'orientation-bN', facts: [...] } })`, with the entries that the landing and this run added or changed.
 
 The form of three such lines, with the angle brackets filled:
 
