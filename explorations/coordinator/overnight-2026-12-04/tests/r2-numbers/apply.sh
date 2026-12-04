@@ -7,7 +7,8 @@
 # .claude/skills/fortress-repo/references/sources.md), without the entries named in HOLD. The chunk has no
 # final.rewrite and no final.add: it writes no row. Step 7: no line of a judge is owed at this apply (gate.md,
 # gate 7).
-# Tried by K on a scratch worktree of main at 5549ddbcd; the applier runs it on main.
+# Tried by K on a scratch worktree of main at 5549ddbcd, and again at a86a51944, after r2-tree landed; the applier
+# runs it on main.
 #
 #   usage: [HOLD='F-n ...'] apply.sh [ROOT]     ROOT: the checkout to write, default /home/user/fortress (main)
 #
