@@ -2,3 +2,4 @@
 {"type":"started","key":"v2:741d1724bb46782232e4c0a01fb01b7ec4faae988011905a41f926ecf236a8d5","agentId":"a32d143987af92bf3","label":"fj-natives FJ-natives","phase":"Chunks"}
 {"type":"failed","key":"v2:741d1724bb46782232e4c0a01fb01b7ec4faae988011905a41f926ecf236a8d5","agentId":"a32d143987af92bf3"}
 {"type":"started","key":"v2:741d1724bb46782232e4c0a01fb01b7ec4faae988011905a41f926ecf236a8d5","agentId":"accdee567fd0dc23f","label":"fj-natives FJ-natives","phase":"Chunks"}
+{"type":"result","key":"v2:741d1724bb46782232e4c0a01fb01b7ec4faae988011905a41f926ecf236a8d5","agentId":"accdee567fd0dc23f","result":"LAND\nG3 (F-330 merged into F-332): land, not hold; the two lost points of scenario 4 are readers' slips with decision 8 in hand, the fact (Java buffering) being in neither copy; apply.sh runs with HOLD_G3=0\nDONE","remoteControlDeviceReport":false,"toolsUsed":["Bash","Read","Write","SubagentHandback"],"sessionId":"fe616d40-a9c6-56d7-9da1-7168a172765d"}
