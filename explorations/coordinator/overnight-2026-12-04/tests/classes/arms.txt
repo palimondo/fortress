@@ -1,0 +1,5 @@
+# The test classes (chunk classes): which answer file is which reader. Not for the grader.
+A  copy p (old entries, /home/user/rt-classes-p), whole-entry reader 1, /home/user/fortress/explorations/coordinator/overnight-2026-12-04/tests/classes/grade/answers-A.md
+D  copy p (old entries, /home/user/rt-classes-p), whole-entry reader 2, /home/user/fortress/explorations/coordinator/overnight-2026-12-04/tests/classes/grade/answers-D.md
+C  copy q (new entries, /home/user/rt-classes-q), whole-entry reader 1, /home/user/fortress/explorations/coordinator/overnight-2026-12-04/tests/classes/grade/answers-C.md
+B  copy q (new entries, /home/user/rt-classes-q), whole-entry reader 2, /home/user/fortress/explorations/coordinator/overnight-2026-12-04/tests/classes/grade/answers-B.md
