@@ -271,6 +271,12 @@
    "args": "args/T-sizes.json",
    "launched": "2026-12-04 03:57",
    "main": "832988d7c (p)"
+  },
+  {
+   "name": "L08 Fable landing judge",
+   "runId": "wf_0fbc2efc-a05",
+   "args": "args/L08-fable-landing-judge.json, items widened: the branch heads and the second replay",
+   "launched": "2026-12-04 04:00"
   }
  ],
  "agents": [
@@ -402,7 +408,8 @@
    "name": "L05b two cold reads",
    "brief": "briefs/L05-skill-cold-read.md",
    "launched": "2026-12-04 03:57",
-   "lines": "base 7e90a18fd"
+   "lines": "base 7e90a18fd",
+   "ended": "then L06 again: fe3cd3d21"
   },
   {
    "name": "R04 second round",
