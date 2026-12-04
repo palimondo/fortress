@@ -320,6 +320,12 @@
    "runId": "wf_48fcd9d3-c66",
    "args": "args/FJ-sizes.json",
    "launched": "2026-12-04 04:20"
+  },
+  {
+   "name": "FJ overloading",
+   "runId": "wf_74f7abbb-7d3",
+   "args": "args/FJ-overloading.json",
+   "launched": "2026-12-04 10:23"
   }
  ],
  "agents": [
@@ -445,7 +451,8 @@
    "name": "K overloading",
    "brief": "briefs/K-chunk-gate.md",
    "launched": "2026-12-04 03:57",
-   "lines": "R07 section 5"
+   "lines": "R07 section 5",
+   "ended": "10:22, PASS WITH HOLDS F-277, F-375; FABLE yes; new 29 vs old 30"
   },
   {
    "name": "K sizes",
@@ -485,5 +492,6 @@
    "launched": "2026-12-04 04:18",
    "lines": "round 2: the held entries and the whose-decision sweep, by the clarity findings mode; reports/R2-prep.md"
   }
- ]
+ ],
+ "note_limit": "The weekly limit stopped every run at about 04:20 UTC; reset 10:00. Resumed at 10:18: FJ natives and sizes (same run IDs), K runtime and K overloading, the applier, the page worker, round 2 prep."
 }
