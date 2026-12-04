@@ -1,0 +1,5 @@
+Test r2-inference: which answer letter is which reader. Not for the grader.
+D: reader p1, copy p (old entries, /home/user/rt-r2-inference-p), whole entries
+C: reader p2, copy p (old entries, /home/user/rt-r2-inference-p), whole entries
+A: reader q1, copy q (new entries, /home/user/rt-r2-inference-q), whole entries
+B: reader q2, copy q (new entries, /home/user/rt-r2-inference-q), whole entries
