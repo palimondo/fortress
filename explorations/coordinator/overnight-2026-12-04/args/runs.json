@@ -333,6 +333,27 @@
    "args": "args/T-final.json",
    "launched": "2026-12-04 10:32",
    "main": "96d760245"
+  },
+  {
+   "name": "R2 run A",
+   "runId": "wf_60bb176b-ddf",
+   "args": "args/R2-run-A.json",
+   "launched": "2026-12-04 13:42",
+   "main": "6c2502b6a"
+  },
+  {
+   "name": "R2 run B",
+   "runId": "wf_468ce5f3-465",
+   "args": "args/R2-run-B.json",
+   "launched": "2026-12-04 13:42",
+   "main": "6c2502b6a"
+  },
+  {
+   "name": "R2 run C",
+   "runId": "wf_d768593d-933",
+   "args": "args/R2-run-C.json",
+   "launched": "2026-12-04 13:42",
+   "main": "6c2502b6a"
   }
  ],
  "agents": [
@@ -500,7 +521,13 @@
    "name": "R2 prep",
    "launched": "2026-12-04 04:18",
    "lines": "round 2: the held entries and the whose-decision sweep, by the clarity findings mode; reports/R2-prep.md"
+  },
+  {
+   "name": "R2 cut tests",
+   "launched": "2026-12-04 13:42",
+   "lines": "tests/<r2-chunk>/questions.md and key.md, 28 scenarios"
   }
  ],
- "note_limit": "The weekly limit stopped every run at about 04:20 UTC; reset 10:00. Resumed at 10:18: FJ natives and sizes (same run IDs), K runtime and K overloading, the applier, the page worker, round 2 prep."
+ "note_limit": "The weekly limit stopped every run at about 04:20 UTC; reset 10:00. Resumed at 10:18: FJ natives and sizes (same run IDs), K runtime and K overloading, the applier, the page worker, round 2 prep.",
+ "note_r2": "Round 2 at the curator's \"2\" (13:4x UTC by the clock at 13:43): option 2, tests cut to the 28 scenarios that quote a round-2 entry; about 11M Opus and up to 1.5M Fable."
 }
