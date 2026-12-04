@@ -37,6 +37,10 @@ The coordinator's rulings on the planner's ten decisions (PLAN, "The planner's d
 
 The `R-N` citation form and its tools (`3f67b6e21` to `1ba39d8f7`) and the rewrite (`cc54e4009`, 78K citations); 51 ledger rows split, one defect per row, new rows up to R-1236 (`38a6ea0d1`); small fixes (`b3b864c41`); both skills with his held rules of 2026-11-19 to 2026-12-01 (`9b01c52ca` to `bfbc8cf6a`); reports: the workflow-correction map, the rules test, the sorting map refresh, the row mentions, the positive rows, the five landing drafts (local branch `workflow-corrections-draft`, worktree `/home/user/fortress-workflow-drafts`, head `f211abe77`, every word in `process-engineering/workflow-correction-drafts-2026-12-02.md`).
 
+## Decisions taken in the morning of 2026-12-04
+
+- 11:3x: his "OK" to option 1: the corrected landing workflow landed on main (fast-forward to a30f08e8e, pushed; the stub check 0 problems); the README's "the briefs change only at the curator's yes" stays. With it, his removal rule of 2026-12-03 runs at every landing (REPORT.md, decision 2, settled by this yes: the ask named it). The coordinator's proposal, not his word: put option 3 (drop the README clause) back to him after the first one or two live landings on the new chain, with how they went.
+
 ## Owed by the coordinator, small
 
 - `writer.md`'s sentence that stops new positive rows needs his yes (the ledger pass's README).
