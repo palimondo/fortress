@@ -1,1 +1,1 @@
-{"agentType":"general-purpose","isBuiltIn":true,"description":"K: gate check of runtime","toolUseId":"toolu_01UjhHUrCSRBtJjftcjnXbtJ","spawnDepth":1,"requestShape":"background","requestNonInteractive":true,"model":"opus","effort":"xhigh","pickedEffortModel":"claude-opus-5-5"}
+{"agentType":"general-purpose","isBuiltIn":true,"description":"K: gate check of runtime","toolUseId":"toolu_01UjhHUrCSRBtJjftcjnXbtJ","spawnDepth":1,"requestShape":"background","requestNonInteractive":true,"model":"opus","effort":"xhigh","pickedEffortModel":"claude-opus-5-5","finished":true}
