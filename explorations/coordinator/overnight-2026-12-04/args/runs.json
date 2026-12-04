@@ -289,6 +289,12 @@
    "runId": "wf_5a15683f-491",
    "args": "args/FJ-numerals.json",
    "launched": "2026-12-04 04:06"
+  },
+  {
+   "name": "FJ classes",
+   "runId": "wf_88f52f01-c88",
+   "args": "args/FJ-classes.json",
+   "launched": "2026-12-04 04:07"
   }
  ],
  "agents": [
@@ -386,7 +392,8 @@
   {
    "name": "K classes",
    "brief": "briefs/K-chunk-gate.md",
-   "launched": "2026-12-04 03:43"
+   "launched": "2026-12-04 03:43",
+   "ended": "PASS WITH HOLDS F-23, F-372, F-406; FABLE yes; new 36 vs old 34"
   },
   {
    "name": "K arrays",
@@ -429,7 +436,8 @@
    "name": "R04 second round",
    "brief": "briefs/R04-tool-writer.md",
    "launched": "2026-12-04 03:57",
-   "lines": "R07 sections 2, 3, 6 into the clarity briefs; report R04-tool-writer-2.md"
+   "lines": "R07 sections 2, 3, 6 into the clarity briefs; report R04-tool-writer-2.md",
+   "ended": "353318745, reports/R04-tool-writer-2.md"
   }
  ]
 }
