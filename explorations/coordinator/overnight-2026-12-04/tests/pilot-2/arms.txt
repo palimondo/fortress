@@ -1,0 +1,5 @@
+# The test pilot-2 (chunk inference, second run): which answer file is which reader. Not for the grader.
+D  copy p (old entries, /home/user/rt-pilot-2-p), whole-entry reader 1, /home/user/fortress/explorations/coordinator/overnight-2026-12-04/tests/pilot-2/grade/answers-D.md
+A  copy p (old entries, /home/user/rt-pilot-2-p), whole-entry reader 2, /home/user/fortress/explorations/coordinator/overnight-2026-12-04/tests/pilot-2/grade/answers-A.md
+C  copy q (new entries, /home/user/rt-pilot-2-q), whole-entry reader 1, /home/user/fortress/explorations/coordinator/overnight-2026-12-04/tests/pilot-2/grade/answers-C.md
+B  copy q (new entries, /home/user/rt-pilot-2-q), whole-entry reader 2, /home/user/fortress/explorations/coordinator/overnight-2026-12-04/tests/pilot-2/grade/answers-B.md

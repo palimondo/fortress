@@ -186,7 +186,8 @@
    "runId": "wf_426596df-339",
    "args": "args/T-pilot-2.json (no openings readers)",
    "launched": "2026-12-04 03:22",
-   "main": "832988d7c (p)"
+   "main": "832988d7c (p)",
+   "ended": "old 20+20, new 19+19 (of 21); both lost points scenario 5, readers with P-48 in hand"
   },
   {
    "name": "FJ integers",
@@ -241,6 +242,12 @@
    "args": "args/T-arrays.json",
    "launched": "2026-12-04 03:43",
    "main": "832988d7c (p)"
+  },
+  {
+   "name": "R07 Fable pilot gate",
+   "runId": "wf_777316c2-caa",
+   "args": "args/R07-fable-pilot-gate.json",
+   "launched": "2026-12-04 03:44"
   }
  ],
  "agents": [
