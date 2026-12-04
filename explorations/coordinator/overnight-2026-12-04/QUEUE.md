@@ -254,3 +254,7 @@ Added by the applier, at natives' landing: F-421's claim 1 was cut by the judges
    - Sources: `CodeGen.generateTypeReference`; `Specification/basic/types-vals-vars.tex`, "Kinds of Types" ("`BottomType` ... cannot be written in a program"); `compile-ladder/rung-codegen-walls/REPORT.md`, "1. What changed, and why"; the ledger's row template, "status"; in `overnight-2026-12-04/runs/chunks/sizes/`: `proposals.apply` (F-268), `splits/F-315/`, `proposals.add`, `proposals.md` ("Questions", R-?1), `check.md` (F-268) and `judgement.md` (G5). The chunk comprises' queue item 2 asks the same of the status of every row known by reading.
    - What settles it: a compile of an `extends` clause with each of the three forms, and a sentence of the specification that admits each as a static argument there.
    - Needed by: no planned work.
+
+## From the chunk "runtime" (`runs/chunks/runtime/queue.md`)
+
+No item. No entry of the chunk is held, and `proposals.md` writes no question for the curator on an applied entry. Its three questions (F-58's count on today's `main`, `PLAN.md:112`'s present tense, and P-148's words in R-1017) are the coordinator's: `judgement.md`, "For the coordinator". The status of a new row known by reading only, R-?1, is the question that the chunk comprises' queue item 2 already asks.
