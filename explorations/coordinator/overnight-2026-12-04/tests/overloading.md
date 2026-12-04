@@ -37,3 +37,8 @@ Section 8 of the map: no key rests on a claim it lists as unsettled. Kept out: F
 - Five scenarios, not six: see "Not covered" above.
 - New scenarios numbered 18 to 21, after the 12 of 2026-11-24 and the pilot's 13 to 17, so that scenario 2 keeps its number.
 - The head of `questions.md` names the base in a sentence without a placeholder, since the kit's `fill.py` refuses any `{FACTS` left in the text.
+
+## Final message
+
+Chunk overloading (run scen-b): 5 scenarios, total 15 points. Scenario 2 (of 2026-11-24, word for word): F-145, F-147. Scenario 18, a rung on R-611: F-142, F-245, F-269. Scenario 19, a rung on R-1048: F-75, F-174. Scenario 20, a compiled test of generics at tuples: F-296, F-292, F-291. Scenario 21, walk and the checker on the same pairs: F-258, F-277. Base 4858da4d8e. Files: explorations/coordinator/overnight-2026-12-04/tests/overloading/questions.md, key.md; report explorations/coordinator/overnight-2026-12-04/tests/overloading.md. Commit 42b42a8ab.
+DONE
