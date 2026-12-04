@@ -1,0 +1,13 @@
+{
+ "name": "r2-tree",
+ "dir": "/home/user/fortress/explorations/coordinator/overnight-2026-12-04/tests/r2-tree/",
+ "p": "6c2502b6a",
+ "apply": "/home/user/fortress/explorations/coordinator/overnight-2026-12-04/runs/round2/r2-tree/",
+ "readers": 2,
+ "questions": [
+  "/home/user/fortress/explorations/coordinator/overnight-2026-12-04/tests/r2-tree/questions.md"
+ ],
+ "key": [
+  "/home/user/fortress/explorations/coordinator/overnight-2026-12-04/tests/r2-tree/key.md"
+ ]
+}
