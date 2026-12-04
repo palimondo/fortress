@@ -220,3 +220,9 @@ No item.
 
 - No entry of the chunk is held.
 - The writer's one question for the curator, whether `File`'s one error on `832f7d0d91` is R-1172's `characters` error, is settled by a read, not by his word. The probe that F-290 cites gives `File`'s error as the export check's: "the export check: `FileReadStream` at `File.fsi:19`, "different extends clauses, missing members"" (`compile-ladder/plan-31/probes/model-closure-check.md`, "1. The counts"). R-1172's error is another, a return type against the declaration that it overrides, which the rehearsal met in `FlatData` (`compile-ladder/plan-31/probes/switch-rehearsal.md`, "4. How far each program got"). F-290 is right as written. R-1172's sentence "F-290 counts it as `File`'s one error" is the one that the read contradicts; `judgement.md`, "For the coordinator", gives it to the next ledger pass.
+
+## From the chunk "arrays" (`runs/chunks/arrays/queue.md`)
+
+No item. Every entry of the chunk applies (`judgement.md`), so no entry is held and no question waits for the curator. `proposals.md` ends with "None remains": its first round's two questions were settled in the fix round from their sources (`MatchFailure` by the re-sort's rule, F-249's condition by `perf-probes/symbolic-operators/REPORT.md` section 2.4).
+
+The points that the coordinator owns, not the curator, are in `judgement.md`, "For the coordinator": the two `POSITIVE-VERIFIED` rows to close (R-298, R-299), R-416, which the chunk overloading rewrites, and F-151's pointer to F-227.
