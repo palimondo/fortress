@@ -4,7 +4,7 @@
     python3 explorations/coordinator/tools/revival-page/update.py [--check] [--landing N] [--run-start T]
 
 Reads every value from the record (PLAN.md's "Where we stand" and phase lines, the
-batch's gate summary, FACTS' F-299, POSITIONS' P-33), rewrites the block between <!-- stand:begin -->
+batch's gate summary, FACTS' F-32, POSITIONS' P-33), rewrites the block between <!-- stand:begin -->
 and <!-- stand:end --> in revival-story.md and revival-story.html in its fixed form,
 adds to record-growth/landings.csv each missing row, the landing's and that of each
 landing that PLAN.md's phases name before it, runs record-growth/measure.py and
@@ -165,16 +165,16 @@ def read_values(landing):
     one(r'On the compiled path,? microGPT\'s \d+ components stop at name resolution until the switch-over', runs,
         'PLAN.md, the runs\' compiled path')
 
-    # the native bindings: F-299's headline sentence
-    r = subprocess.run([FACTS_TOOL, 'F-299'], cwd=ROOT, capture_output=True, text=True)
+    # the native bindings: F-32's count, in its body
+    r = subprocess.run([FACTS_TOOL, 'F-32'], cwd=ROOT, capture_output=True, text=True)
     if r.returncode:
-        stop('facts-extract.sh F-299 failed: ' + r.stderr.strip())
-    entry = one(r'^- F-299 \*\*(.*?)\*\*(.*)$', r.stdout, 'FACTS F-299, its entry', re.M)
-    m = one(r'\band (\d+) of the one library\'s (\d+) live bindings name one\.$', entry.group(1), 'FACTS F-299, its headline sentence')
+        stop('facts-extract.sh F-32 failed: ' + r.stderr.strip())
+    entry = one(r'^- F-32 \*\*(.*?)\*\*(.*)$', r.stdout, 'FACTS F-32, its entry', re.M)
+    m = one(r'\b(\d+) of the one library\'s (\d+) live bindings name a helper\.', entry.group(2), 'FACTS F-32, its count of the bindings')
     v['bindings'], v['bindings_of'] = int(m.group(1)), int(m.group(2))
-    glue = one(r'[Tt]he other (\d+) name glue classes', entry.group(2), 'FACTS F-299, its glue classes')
+    glue = one(r'[Tt]he other (\d+) name glue classes', entry.group(2), 'FACTS F-32, its glue classes')
     if v['bindings'] + int(glue.group(1)) != v['bindings_of']:
-        stop('F-299: %d helpers and %s glue classes do not make %d' % (v['bindings'], glue.group(1), v['bindings_of']))
+        stop('F-32: %d helpers and %s glue classes do not make %d' % (v['bindings'], glue.group(1), v['bindings_of']))
 
     # PLAN's batch lines under "The phases", in its order: a line in the landed form is a landing; any other plans a batch
     lines = re.findall(r'^- \*\*Climb batch (\S+)\*\*, (.*)$', section(plan, r'The phases', 2), re.M)
@@ -431,7 +431,7 @@ def main():
           % (v['phase'], v['phases'], v['phase_name'], v['phase_since'], v['phase']))
     print('  checker count    %d (%s, COUNT; PLAN.md)' % (v['count'], v['summary_rel']))
     print('  distance         %d, %s (%s, DISTANCE; PLAN.md; phase 3\'s reading)' % (v['distance'], 'one open reading' if v.get('reading_open', True) else 'its one reading landed', v['summary_rel']))
-    print('  native bindings  %d of %d (FACTS F-299, its headline sentence)' % (v['bindings'], v['bindings_of']))
+    print('  native bindings  %d of %d (FACTS F-32, its count of the bindings)' % (v['bindings'], v['bindings_of']))
     print('  microGPT walk    both quick checks pass (%s, # microgpt-walk)' % v['summary_rel'])
     print('  next             %s' % ('batch %s (PLAN.md, "The phases", %s)' % (v['next']['batch'], v['next']['source']) if v['next']
                                      else 'none planned (PLAN.md, "The phases"); %s (POSITIONS P-33, its headline)' % v['order']))

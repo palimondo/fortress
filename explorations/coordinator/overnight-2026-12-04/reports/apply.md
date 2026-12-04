@@ -471,3 +471,80 @@
   - after: `FACTS bytes=433140 chars=432997 entries=333 titles_bytes=53919 bold_chars=51647`
 - **Refusals.** None.
 - **Step 5.** `concepts.md` merged into `overnight-2026-12-04/CONCEPTS.md`, its section "For the skill writer", if any, to `tmp/overnight-12-04/for-skill-writer.md`; `queue.md` appended to `overnight-2026-12-04/QUEUE.md`; in the commit after this one.
+
+## natives
+
+- **Verdict and ruling.** `tests/natives/gate.md`: PASS WITH HOLDS F-330, F-332 (G3, F-330's merge into F-332), FABLE yes. `judge/FJ-natives.md`: LAND; the hold of G3 lifted (the two lost points of scenario 4 are readers' slips with the fact in neither copy, gate 1's "recorded, not failed"); F-421 lands as written, its `isNothing` sentence a carried claim whose home the coordinator decides; the judge's hold of F-322 stands.
+- **Holds.** F-322 (the judge's, gate 5), out of `final.apply`. Its old line stands.
+- **Decision on the wait.** The verdict came at 04:12 UTC; the weekly usage limit stopped the night at about 04:20, and the coordinator relaunched the Fable rulings after the reset at 10:00. I read the brief's 30 minutes as counting from that relaunch, not across the stop, and applied by the ruling, which came at 10:24.
+- **Adjusted.** `tests/natives/apply.sh`: `HOLD_G3=0` (it was 1), by the ruling: F-330 merged into F-332 with the judge's files whole and K's added repoint (`sources.md:1096` to F-332). Tried again on a scratch worktree of `main` at `f9ce17087` (removed after), with eight chunks landed: guard passed (30 entries, P-162, P-164, 2 rows and 29 lines as at `832988d7c`, 41 pointers resolve), `record.py check --base` 0 failures, `landing-check` no finding. The splits take F-427 (off F-299) and F-428 (off F-308) on `main`.
+- **Step 7.** In the script: numerals' line, F-328's claims 3 and 4 cut (F-123 holds them), claim 5 kept, `PLAN.md:85` and `sources.md:1089` repointed to F-123; F-331 repointed. Owed with arrays landed, done in the same chain (`tmp/overnight-12-04/A-apply/step7-natives.sh`, after `apply.sh`): F-421's claim 1 cut by the natives judge's words ("The one library's `CMP` agrees with `<`, and `LEXICO` at `Unordered` follows the specification's table: ..."), F-92 holding it with its source and test. Decision: only the sentence is cut, as the judges' lines word it; F-421 keeps `comparison.tex` among its sources and `tests/LexicoUnorderedWalk.fss` among its tests, which now serve only F-92's claim: owed to F-421's next pass. No live line cites F-421 for the claim. F-421's claim 4 (`isNothing`) stays, no taker (the ruling). Waiting: runtime (F-301's two sentences into F-11, F-333's one into F-351).
+- **Written beyond the record**, by `final-repoint.md` and the script: P-162 and P-164's pointers, `PLAN.md`, `review-queue.md`, `tools/plan-consolidate/brief-A.md` and `brief-common.md`, `tools/revival-page/update.py` (it reads the count from F-32's body once F-299 is split) and its `README.md`, the skill's `references/interpreter.md` and `references/sources.md`.
+- **The chain** (head before `f9ce17087`): `apply.sh` and step 7, `record.py check --base`, `ledger.py landing-check`, `check-index.sh` (no line gained by the apply). The output:
+
+    apply.sh: warning: receivers changed since 832988d7c (a chunk landed; see step 7 below): F-123, F-92, F-21
+    guard: G3 applied; 30 entries, P-162, P-164, 2 rows and 29 lines as at 832988d7c; 41 pointers resolve
+    row 845: rewritten (1029 characters); its earlier line is in fortress-gap-ledger-history.md
+    row 885: rewritten (990 characters); its earlier line is in fortress-gap-ledger-history.md
+    apply.py: 2 changes
+    F-24: rewritten
+    F-301: rewritten
+    F-395: rewritten
+    F-32: rewritten
+    F-293: rewritten
+    F-298: rewritten
+    F-303: rewritten
+    F-306: rewritten
+    F-307: rewritten
+    F-309: rewritten
+    F-310: rewritten
+    F-311: rewritten
+    F-312: rewritten
+    F-314: rewritten
+    F-321: rewritten
+    F-323: rewritten
+    F-327: rewritten
+    F-328: rewritten
+    F-330: merged into F-332
+    F-332: F-330 merged in, rewritten
+    F-333: rewritten
+    F-336: rewritten
+    F-337: rewritten
+    F-106: rewritten
+    F-421: rewritten
+    F-180: rewritten
+    F-183: rewritten
+    F-330: pointers rewritten in F-299, P-164
+    written: 20 repoints in 8 files
+    F-299: the new entry is F-427; 6 citations repointed to it, every other kept
+    F-299: F-427 split off, rewritten
+    F-427: added, split off F-299
+    F-299: pointers repointed to F-427 in P-162
+    F-299: split; F-427 new; 6 pointers repointed, 1942 kept; written: explorations/coordinator/PLAN.md, explorations/coordinator/review-queue.md
+    F-308: the new entry is F-428; 3 citations repointed to it, every other kept
+    F-308: F-428 split off, rewritten
+    F-428: added, split off F-308
+    F-308: split; F-428 new; 3 pointers repointed, 794 kept; written: explorations/coordinator/PLAN.md, explorations/coordinator/review-queue.md, explorations/coordinator/tools/plan-consolidate/brief-A.md
+    P-164: rewritten
+    F-331: rewritten
+    step 7: F-328's claims 3 and 4 cut (F-123 holds them), claim 5 kept; PLAN.md:85 and sources.md:1089 repointed to F-123
+    F-328: rewritten
+    step 7: F-331 repointed; nothing else owed yet
+    ledger.py check: fortress-gap-ledger.md, 1244 rows, 0 fail the template
+    apply.sh: done. Paths to commit, with the chunk folder (no logs, no *.done) and tests/natives/:
+      explorations/coordinator/FACTS.md explorations/coordinator/FACTS-history.md
+      explorations/coordinator/POSITIONS.md explorations/coordinator/POSITIONS-history.md
+      explorations/fortress-gap-ledger.md explorations/fortress-gap-ledger-history.md
+      explorations/coordinator/PLAN.md explorations/coordinator/review-queue.md
+      explorations/coordinator/tools/plan-consolidate/brief-A.md explorations/coordinator/tools/plan-consolidate/brief-common.md
+      explorations/coordinator/tools/revival-page/update.py explorations/coordinator/tools/revival-page/README.md
+      .claude/skills/fortress-repo/references/interpreter.md
+      .claude/skills/fortress-repo/references/sources.md
+      explorations/coordinator/overnight-2026-12-04/runs/chunks/natives/ explorations/coordinator/overnight-2026-12-04/tests/natives/
+    F-421: rewritten
+
+- **Measures**, before and after (FACTS bytes, characters and entries; the openings' bytes by `facts-extract.sh 'titles:'`, and the bold openings' characters):
+  - before: `FACTS bytes=433140 chars=432997 entries=333 titles_bytes=53919 bold_chars=51647`
+  - after: `FACTS bytes=432218 chars=432075 entries=334 titles_bytes=52973 bold_chars=50694`
+- **Refusals.** None.
+- **Step 5.** `concepts.md` merged into `overnight-2026-12-04/CONCEPTS.md`, its section "For the skill writer", if any, to `tmp/overnight-12-04/for-skill-writer.md`; `queue.md` appended to `overnight-2026-12-04/QUEUE.md`; in the commit after this one.

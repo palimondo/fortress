@@ -29,7 +29,7 @@ ROOT=$(cd "${1:-/home/user/fortress}" && pwd)
 MAIN=/home/user/fortress
 CHUNK=$MAIN/explorations/coordinator/overnight-2026-12-04/runs/chunks/natives
 START=832988d7c
-HOLD_G3=1    # K's hold of F-330's merge into F-332 (gate.md, gate 1); 0 applies the judge's files whole
+HOLD_G3=0    # K's hold of F-330's merge into F-332 (gate.md, gate 1), lifted by the Fable ruling (judge/FJ-natives.md, LAND), set by the applier; 1 holds it
 WORK=$MAIN/tmp/overnight-12-04/apply-natives.$$
 mkdir -p "$WORK"; trap 'rm -rf "$WORK"' EXIT
 cd "$ROOT"

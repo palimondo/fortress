@@ -21,7 +21,7 @@ Write one file, `/home/user/fortress-plan-3/tmp/plan-consolidate/chunk-X.lines`,
 The file holds one entry for each line of your chunk, in the order of the chunk brief. An entry is two lines:
 
     @51
-      - N1 and N2, A's 154 and B's 59: ... (F-299; review-queue items 327 and 310).
+      - N1 and N2, A's 154 and B's 59: ... (F-32; review-queue items 327 and 310).
 
 The first line is `@` and the line's number. The second line is the new line, whole, as it will stand in PLAN, with no marker. For a line that the chunk brief drops as a duplicate, the second line is empty: the old line leaves PLAN, and its text is already in PLAN-history.
 
