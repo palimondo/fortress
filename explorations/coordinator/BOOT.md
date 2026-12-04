@@ -2,7 +2,7 @@
 
 # Boot note
 
-**State at 00:00 UTC on 2026-12-04** (01:00 his time). Rewritten whole before the compaction of 23:3x; the running section rewritten at 00:00. He is asleep until about 10:00 UTC (11:00 his time), the weekly reset. The session runs on Opus. The VM restarted at 23:14 UTC; the backup ran by hand, `push=ok` at 23:19. The next process stop comes at about 12:15 UTC on 2026-12-04.
+**State at 01:42 UTC on 2026-12-04** (02:42 his time). Rewritten whole before the compaction of 23:3x; the running section rewritten at 00:00. He is asleep until about 10:00 UTC (11:00 his time), the weekly reset. The session runs on Opus. The VM restarted at 23:14 UTC; the backup ran by hand, `push=ok` at 23:19. The next process stop comes at about 12:15 UTC on 2026-12-04.
 
 **Boot after the compaction:** load `fortress-repo`, then `coordinator` (both changed on 2026-12-02, `9b01c52ca` to `bfbc8cf6a`); take the boot's steps light: model, backup, this note, the held list's section "Held in chat (2026-12-03)", `git log --oneline -15`, and `coordinator` `references/delegating.md` and `references/record.md`. No calibration message: he is asleep (Quiet times). Reply "." at check-ins.
 
@@ -15,7 +15,7 @@
 
 ## Running (the night's plan: `overnight-2026-12-04/PLAN.md`, goal `GOAL.md`, every run's ID in `args/runs.json`)
 
-At 00:00 UTC on 2026-12-04: R01, the pilot's first run (`wf_d0496fe7-a2a`, out `resort-pilot-2026-12-03/evidence/`); S01, the chunks' tests written (three fan-out runs); P01, the chunks' plans (two fan-out runs); L01, the landing as one run and its trial (Agent, Opus xhigh). Next, by PLAN: at R01's end, R02 (test `args/T-pilot-1.json`) and K for pilot-1; at L01's end, L02 from its final message. Follow PLAN step by step, its gates and its stop (no launch after 08:30, FINISH at 09:30).
+At 01:42 UTC on 2026-12-04. Done: R01 (the pilot's first run), S01 (eleven tests written), P01 (eleven plans), R02 (the pilot's test: old copy 20 and 20 of 21, new copy 19 and 19, openings 19, 19, 20), K pilot-1 (`tests/pilot-1/gate.md`: gates 2 to 7 pass with holds F-408, F-342, F-65), R03 (both Fable judges: APPLY WITH HOLDS, gate 1 pass, both lost points traced to readers), L01, L02 (the landing's trial), L03 (PASS 3 of 3), LF1 (Fable: LAND AFTER CORRECTIONS). Running: R04 (the design worded into the tool, then G2's arguments for R05 and C-run-A to D; Agent), L04w (LF1's corrections worded; Agent). Next, by PLAN: at R04's end, G2: R05 and C-run-A to C-run-D side by side, and L04 (the skill writer); at L04w's end, the failed tests again if any, then L07 after L06. The container restarted at 00:17; the runs were resumed, nothing lost.
 
 The coordinator's rulings on the planner's ten decisions (PLAN, "The planner's decisions"): all taken but 7. On 7, the landing's branch does not land tonight: L09's launch lines say "Land the skills' branch on L08's ruling; leave the landing's branch ready for the curator's yes." The applier worker (6) stands for "the coordinator applies": one applier at a time keeps that rule's reason. Tell him both in the morning, one line each.
 
