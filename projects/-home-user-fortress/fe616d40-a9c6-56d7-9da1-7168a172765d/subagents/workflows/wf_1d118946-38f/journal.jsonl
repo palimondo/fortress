@@ -1,2 +1,3 @@
 {"type":"launched"}
 {"type":"started","key":"v2:741d1724bb46782232e4c0a01fb01b7ec4faae988011905a41f926ecf236a8d5","agentId":"a32d143987af92bf3","label":"fj-natives FJ-natives","phase":"Chunks"}
+{"type":"failed","key":"v2:741d1724bb46782232e4c0a01fb01b7ec4faae988011905a41f926ecf236a8d5","agentId":"a32d143987af92bf3"}
