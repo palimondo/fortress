@@ -283,6 +283,12 @@
    "runId": "wf_65e74c51-69b",
    "args": "args/FJ-harness.json",
    "launched": "2026-12-04 04:05"
+  },
+  {
+   "name": "FJ numerals",
+   "runId": "wf_5a15683f-491",
+   "args": "args/FJ-numerals.json",
+   "launched": "2026-12-04 04:06"
   }
  ],
  "agents": [
@@ -374,7 +380,8 @@
   {
    "name": "K numerals",
    "brief": "briefs/K-chunk-gate.md",
-   "launched": "2026-12-04 03:43"
+   "launched": "2026-12-04 03:43",
+   "ended": "PASS WITH HOLDS F-345, R-327; FABLE yes; new 34 vs old 32"
   },
   {
    "name": "K classes",
