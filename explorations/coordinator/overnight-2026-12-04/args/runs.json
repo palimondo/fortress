@@ -308,6 +308,12 @@
    "runId": "wf_ecaf7009-ac1",
    "args": "args/FJ-arrays.json",
    "launched": "2026-12-04 04:12"
+  },
+  {
+   "name": "FJ natives",
+   "runId": "wf_1d118946-38f",
+   "args": "args/FJ-natives.json",
+   "launched": "2026-12-04 04:17"
   }
  ],
  "agents": [
@@ -383,7 +389,8 @@
   {
    "name": "K natives",
    "brief": "briefs/K-chunk-gate.md",
-   "launched": "2026-12-04 03:41"
+   "launched": "2026-12-04 03:41",
+   "ended": "PASS WITH HOLDS F-330, F-332; FABLE yes; new 34 vs old 36, traced to the merge, held"
   },
   {
    "name": "K export",
@@ -458,7 +465,18 @@
    "name": "L09",
    "brief": "briefs/L09-land.md",
    "launched": "2026-12-04 04:10",
-   "lines": "skills' branch lands; landing's branch worded, left for the curator's yes"
+   "lines": "skills' branch lands; landing's branch worded, left for the curator's yes",
+   "ended": "skills landed e60844e39..26d920c85; landing branch at f3bac7e66, unlanded"
+  },
+  {
+   "name": "page worker",
+   "launched": "2026-12-04 04:17",
+   "lines": "skill drafts and fortress-repo pages, tonight's skill changes"
+  },
+  {
+   "name": "R2 prep",
+   "launched": "2026-12-04 04:18",
+   "lines": "round 2: the held entries and the whose-decision sweep, by the clarity findings mode; reports/R2-prep.md"
   }
  ]
 }
