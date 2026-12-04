@@ -1,0 +1,5 @@
+# test arrays: answer letter -> reader
+A: copy p (old entries), reader 2, whole entries; worktree /home/user/rt-arrays-p
+B: copy p (old entries), reader 1, whole entries; worktree /home/user/rt-arrays-p
+C: copy q (new entries), reader 1, whole entries; worktree /home/user/rt-arrays-q
+D: copy q (new entries), reader 2, whole entries; worktree /home/user/rt-arrays-q
