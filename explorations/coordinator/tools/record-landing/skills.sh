@@ -6,9 +6,14 @@
 # skill writer on it (../skill-writer.sh new). The data, all from the main tree after the landing:
 #   - the skill sentences that the landing made false: the landed diff.md's section "For the skill writer", if it
 #     has one, and the bullets of its "For the coordinator" that name the skill; the same bullets of owed.md, the
-#     sort's fuller list; and each "For the skill writer" section of the two writers' reports;
+#     sort's fuller list; and each "For the skill writer" section of the two writers' reports, a section that
+#     holds only "None." left out; where a report has no section of that heading, the one whose heading names
+#     the skill writer is taken in its place;
 #   - diff.md's "POSITIONS", the changed words of the curator's decisions;
 #   - the orientation update's folder: judgement.md, if its judge ran, and admission.md.
+# A report whose section was taken under another heading, and an entries-report.md that lacks the section (its
+# brief asks for it in every run), are named first in the output, one NOTE line each, and in the task's data, so
+# that the writer reads that report itself.
 # If no line names the skill and the orientation's judge did not run, it starts no writer and prints NOTHING.
 # Round 2 writes task-2.md from skill-fixes.md and the cold read's report, cold-read.md, and resumes the same
 # writer (../skill-writer.sh resume). Each round saves the writer's report as writer-ROUND.md and its errors as
@@ -33,28 +38,47 @@ if [ -f "$SK/base.txt" ]; then BASE=$(cat "$SK/base.txt")
 else BASE=$(git -C "$repo" rev-parse --short=9 main); [ "$DRY" = --dry-run ] || echo "$BASE" > "$SK/base.txt"; fi
 
 # The landing's data for round 1, as Markdown; empty when nothing names the skill and the judge did not run.
+# Its fourth argument is a file that it fills with the lines for the NOTE lines of the output.
 data() {
-  python3 - "$N" "$RL" "$OUT" <<'EOF'
+  python3 - "$N" "$RL" "$OUT" "$1" <<'EOF'
 import os, re, sys
-n, rl, out = sys.argv[1:4]
+n, rl, out, notes = sys.argv[1:5]
 def read(p):
     return open(p).read() if os.path.exists(p) else ''
 def section(text, title):
     m = re.search(r'^## ' + title + r'[^\n]*\n(.*?)(?=^## |\Z)', text, re.M | re.S)
     return m.group(1).strip() if m else ''
+def for_writer(text):
+    """A report's sections for the skill writer, as [(heading, text)]: the section headed "For the skill
+    writer", else each whose heading names the skill writer; a text of "None." as ''."""
+    found = [(m.group(1).strip(), m.group(2).strip()) for m in re.finditer(r'^## ([^\n]*)\n(.*?)(?=^## |\Z)', text, re.M | re.S)]
+    for want in (lambda h: h.startswith('For the skill writer'), lambda h: 'skill writer' in h.lower()):
+        hits = [(h, '' if re.fullmatch(r'(?i)none\.?', s) else s) for h, s in found if want(h)]
+        if hits:
+            return hits[:1] if hits[0][0].startswith('For the skill writer') else hits
+    return []
 def bullets(text):
     return [b.rstrip() for b in re.split(r'\n(?=- )', '\n' + text) if b.startswith('- ')]
 skill = re.compile(r'skill|fortress-repo|\.claude/', re.I)
 diff, owed = read(rl + '/diff.md'), read(rl + '/owed.md')
-parts = []
+parts, lack = [], []
 own = section(diff, 'For the skill writer')
 if own: parts.append(('diff.md, "For the skill writer"', own))
 for name, text in (('diff.md', diff), ('owed.md', owed)):
     hits = [b for b in bullets(section(text, 'For the coordinator')) if skill.search(b)]
     if hits: parts.append((name + ', "For the coordinator", its bullets that name the skill', '\n'.join(hits)))
 for rep in ('entries-report.md', 'routing-report.md'):
-    s = section(read(rl + '/' + rep), 'For the skill writer')
-    if s: parts.append((rep + ', "For the skill writer"', s))
+    p = rl + '/' + rep
+    secs = for_writer(read(p))
+    if not secs:
+        if rep == 'entries-report.md':
+            lack.append('`%s` has no section "For the skill writer", which its brief asks for: a passage of the skill that it names under another heading is not in this data' % p)
+        continue
+    if not secs[0][0].startswith('For the skill writer'):
+        lack.append('`%s` has no section "For the skill writer"; its sections %s are taken in its place' % (p, ', '.join('"%s"' % h for h, s in secs)))
+    for h, s in secs:
+        if s: parts.append((rep + ', "' + h + '"', s))
+open(notes, 'w').write(''.join(l + '\n' for l in lack))
 judged = os.path.exists(out + '/judgement.md')
 if not parts and not judged:
     sys.exit(0)
@@ -66,6 +90,9 @@ if parts:
         print('From `%s`:\n\n%s\n' % (name, text))
 else:
     print('None is listed.\n')
+if lack:
+    print('Where the data may be short: read each report below yourself for passages of the skill.\n')
+    print('\n'.join('- ' + l for l in lack) + '\n')
 pos = section(diff, 'POSITIONS')
 print('### The changed decisions of the curator, from `diff.md`, "POSITIONS"\n')
 print((pos or 'None.') + '\n')
@@ -84,7 +111,9 @@ EOF
 task=$SK/task-$ROUND.md
 if [ ! -s "$task" ]; then
   if [ "$ROUND" = 1 ]; then
-    d=$(data) || { echo "skills.sh: the data script failed" >&2; exit 1; }
+    nf=$(mktemp); trap 'rm -f "$nf"' EXIT
+    d=$(data "$nf") || { echo "skills.sh: the data script failed" >&2; exit 1; }
+    sed 's/^/NOTE /' "$nf"
     if [ -z "$d" ]; then [ "$DRY" = --dry-run ] || rm -f "$SK/base.txt"; rmdir "$SK" 2>/dev/null; echo "NOTHING: no line of diff.md, owed.md or the writers' reports names the skill, and the orientation's judge did not run"; echo "BASE $BASE"; exit 0; fi
     body=$(cat "$here/skill-task.md"; printf '\n%s\n' "$d")
   else

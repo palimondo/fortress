@@ -16,8 +16,8 @@
 # check-index.sh; plan-moves.py; queue-check.py; and the length of each changed entry, lengths.py.
 # record.py writes each history block "by climb batch N landing workflow (Opus)", the tier of the agents that
 # wrote the text. It writes RUN/mech-ROUND.md: one line per check, pass or fail, with the PLAN lines that
-# plan-moves.py lists to look at and the entries over 600 that grew (lengths.py), then each check's command
-# and output.
+# plan-moves.py lists to look at, the entries over 600 that grew and FACTS's measures at AT and now
+# (lengths.py), then each check's command and output.
 # Exit 0 when every check passes (the length table only informs), 1 otherwise. The record files stay as
 # applied, so the worktree's git diff shows the round's whole change.
 set -uo pipefail
@@ -123,6 +123,8 @@ step "queue-check.py" 1 python3 "$here/queue-check.py" --root "$WT" --base "$AT"
 step "lengths.py" 0 python3 "$here/lengths.py" --root "$WT" --base "$AT"
 grew=$(printf '%s\n' "$last" | sed -n 's/^lengths: [0-9]* already over 600 grew: //p')
 [ -n "$grew" ] && summary+=("  - lengths.py: already over 600, and grew: $grew")
+meas=$(printf '%s\n' "$last" | sed -n 's/^lengths: FACTS\.md, //p')
+[ -n "$meas" ] && summary+=("  - lengths.py: FACTS.md, $meas")
 step "git diff --stat $AT" 0 git diff --stat "$AT" -- explorations/
 
 { printf '<!-- The record-landing workflow'"'"'s mechanical checks, round %s, in the worktree %s at %s: one line per check, then each command with its output, written by checks.sh. -->\n\n# The mechanical checks, round %s\n\n' "$ROUND" "$WT" "$AT" "$ROUND"
