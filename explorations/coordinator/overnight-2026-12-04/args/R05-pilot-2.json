@@ -1,0 +1,42 @@
+{
+ "kind": "facts",
+ "out": "/home/user/fortress/explorations/coordinator/overnight-2026-12-04/runs/pilot-2/",
+ "stream": "pilot-2",
+ "chunks": [
+  {
+   "name": "inference",
+   "entries": [
+    "F-28",
+    "F-51",
+    "F-55",
+    "F-56",
+    "F-59",
+    "F-60",
+    "F-73",
+    "F-78",
+    "F-85",
+    "F-87",
+    "F-220",
+    "F-221",
+    "F-242",
+    "F-243",
+    "F-285",
+    "F-344",
+    "F-364",
+    "F-365",
+    "F-114",
+    "F-137",
+    "F-141",
+    "F-143",
+    "F-144",
+    "F-228",
+    "F-248",
+    "F-367",
+    "F-173",
+    "F-271",
+    "F-273",
+    "F-300"
+   ]
+  }
+ ]
+}

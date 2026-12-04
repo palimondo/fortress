@@ -2,7 +2,7 @@
 
 # The plan of the chunk "comprises"
 
-The chunk is the sorting map's "Comprises, where clauses, self types and exclusion" (`explorations/coordinator/sorting-map-2026-12-02/MAP.md`, section 6), 29 entries, third in the map's order of application. Tonight, 2026-12-04, the twelve chunks run side by side, so no other chunk's run has written a part into this chunk or into its receiver, and none will before this run ends; the pilot's chunk, `inference`, neither gives a claim to this chunk nor takes one from it. Each part that crosses chunks is therefore written once, by the chunk that holds the receiver (`explorations/coordinator/overnight-2026-12-04/briefs/P01-chunk-plans.md`, "The problem"). For this chunk's receiver this rule replaces `resort.md`'s "Entries outside the chunk", "A receiver": the writer does not write it.
+The chunk is the sorting map's "Comprises, where clauses, self types and exclusion" (`explorations/coordinator/sorting-map-2026-12-02/MAP.md`, section 6), 29 entries, third in the map's order of application. Tonight, 2026-12-04, the twelve chunks run side by side, so no other chunk's run has written a part into this chunk or into its receiver, and none will before this run ends; by the map, the pilot's chunk, `inference`, neither gives a claim to this chunk nor takes one from it (but see "From the pilot's first run"). Each part that crosses chunks is therefore written once, by the chunk that holds the receiver (`explorations/coordinator/overnight-2026-12-04/briefs/P01-chunk-plans.md`, "The problem"). The tool's `resort.md`, "Entries outside the chunk", now states this rule: the writer does not write this chunk's receiver.
 
 ## Changed since the map's base, `274357bd3`
 
@@ -34,6 +34,13 @@ Add each claim to its taking entry, from the giver's words below, which are its 
 - **F-406**, "A compiled setter's call passes its value at the field's type, and a compiled call of several declarations names an overload method that the class holds" (chunk classes; the owner of its kept subject is F-372), sends its claim 7 to F-225. F-406's words: "A comprised object's functional method at a narrower return type than its trait's type checks, since the signatures read `self` at the trait (F-408)." The map copies no test; F-406's tests (claim 8) include `compiler_tests/FunctionalMethodComprisedObject`, whose name fits the claim, and the same rule applies to it.
 
 The claim numbers are the map's (`map.json`, `cross_chunk_parts`). The claims blocks of the givers are in the claims files that the map names (`claims-arrays.md` of 2026-12-02 for F-421; `claims-checker-2.md`, `claims-checker-4.md` and `claims-landed-3.md` of 2026-11-24 for F-76, F-281 and F-406), and the entry's own text is the source.
+
+## From the pilot's first run
+
+The pilot's first run on the chunk `inference` (`explorations/coordinator/resort-pilot-2026-12-03/evidence/inference/`) wrote two entries of this chunk, which its judges named for this chunk (`overnight-2026-12-04/judge/R03-upkeep.md`, section 4). That run is not applied; its second run, beside this one, writes no entry outside its chunk. So this chunk's writer settles both here, by `resort.md`:
+
+- F-250 points to F-85 for the casts at the identities' fallbacks (`additiveIdentity`'s and `multiplicativeIdentity`'s), which F-85 never stated. At the base F-243 states them (its claim 4), and the chunk `inference` moves them (the first run to F-59, the map to F-242). Keep the pointer as it stands here. The applier changes its number by the line of the inference chunk's judge, once both chunks have landed.
+- F-251: the first run added one sentence, R-799's claim as a bare verdict: `addLeft` and `addRight` stay in `AnyList`, a departure from P-151 (R-799, `CONTESTED`). It is F-251's subject, and the point of the map's section 8 on F-251's claim 2 below asks the same.
 
 ## Inside the chunk
 

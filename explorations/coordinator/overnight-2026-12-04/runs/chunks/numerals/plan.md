@@ -2,7 +2,7 @@
 
 # The plan of the chunk "numerals"
 
-The chunk is the sorting map's "Numerals: their defaults, folds, constants and places" (`explorations/coordinator/sorting-map-2026-12-02/MAP.md`, section 6), 27 entries, fifth in the map's order of application. Tonight the chunks run side by side, so no other chunk's run has written a part into this chunk or into its receivers, and none will: each part that crosses chunks is written once, by the chunk that holds the receiver (`explorations/coordinator/overnight-2026-12-04/briefs/P01-chunk-plans.md`, "The problem"). This rule replaces `resort.md`'s "Entries outside the chunk" for a receiver: the writer writes no entry outside the chunk.
+The chunk is the sorting map's "Numerals: their defaults, folds, constants and places" (`explorations/coordinator/sorting-map-2026-12-02/MAP.md`, section 6), 27 entries, fifth in the map's order of application. Tonight the chunks run side by side, so no other chunk's run has written a part into this chunk or into its receivers, and none will: each part that crosses chunks is written once, by the chunk that holds the receiver (`explorations/coordinator/overnight-2026-12-04/briefs/P01-chunk-plans.md`, "The problem"). The tool's `resort.md`, "Entries outside the chunk", now states this rule: the writer writes no entry outside the chunk.
 
 Since the map's base, `274357bd3`, these 27 entries, their two receivers and their two givers changed only in their row citations, written `R-N` now (a word diff of each entry's line). F-123's R-363 is now two rows, R-363 (`asDebugString`) and R-1206 (`asExprString`), by the ledger's split of R-363 (`f8f0d57b5`). The map's claims hold as it gives them.
 

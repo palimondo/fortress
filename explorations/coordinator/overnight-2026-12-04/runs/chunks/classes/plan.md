@@ -2,7 +2,7 @@
 
 # The plan of the chunk "classes"
 
-The chunk is the sorting map's "The code generator's classes and the shared syntax" (`explorations/coordinator/sorting-map-2026-12-02/MAP.md`, section 6), 30 entries, fourth in the map's order of application. Tonight the chunks run side by side, so no other chunk's run has written a part into this chunk or into its receivers, and none will: each part that crosses chunks is written once, by the chunk that holds the receiver (`explorations/coordinator/overnight-2026-12-04/briefs/P01-chunk-plans.md`, "The problem"). This rule replaces `resort.md`'s "Entries outside the chunk" for a receiver: the writer writes no entry outside the chunk.
+The chunk is the sorting map's "The code generator's classes and the shared syntax" (`explorations/coordinator/sorting-map-2026-12-02/MAP.md`, section 6), 30 entries, fourth in the map's order of application. Tonight the chunks run side by side, so no other chunk's run has written a part into this chunk or into its receivers, and none will: each part that crosses chunks is written once, by the chunk that holds the receiver (`explorations/coordinator/overnight-2026-12-04/briefs/P01-chunk-plans.md`, "The problem"). The tool's `resort.md`, "Entries outside the chunk", now states this rule: the writer writes no entry outside the chunk.
 
 Since the map's base, `274357bd3`, a word diff of each entry's line finds that F-88, F-233, F-267, F-338, F-387, F-389, F-406, F-409 and F-414 did not change, and that the others changed only in their row citations, written `R-N` now, but for three, where the ledger split a row (one defect per row) and the entry now names the new rows:
 
