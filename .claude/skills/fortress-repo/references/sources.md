@@ -179,7 +179,7 @@ The part `checker-measurements.md` and its lines in the other parts were removed
 ## interpreter.md
 
 - Layout: `explorations/repo-internals.md:49, :97-110`.
-- Heaps, 256 MB claims: FACTS "Three heaps run the interpreter". The flags for a run at 256 MB (the cold read's small points): `bin/fortress:28-29` (`-Xmx256m -Xss32m` when `JAVA_FLAGS` is empty), with the temporary directory of `build-and-caches.md`'s setup added.
+- Heaps: FACTS "Three heaps run the interpreter". 256 MB claims: `bin/fortress`'s default heap is the smallest of the three, and `explorations/compile-ladder/rung-int-semantics-walk/REPORT.md` sections 3 and 4.4 (a test that passed at 4 GB and at 768 MB died at 256 MB). The flags for a run at 256 MB (the cold read's small points): `bin/fortress:28-29` (`-Xmx256m -Xss32m` when `JAVA_FLAGS` is empty), with the temporary directory of `build-and-caches.md`'s setup added.
 - Threads and implicit parallelism: FACTS "The gate's thread count is pinned ..." (floor(nproc/2)); Execution model, "Implicit parallelism".
 - Walk times: brief-machine:20; exploration § 1 (4.0 s), § 2 (walk re-reads, 13.7 s then 3.7 s).
 - claude_demo.fss red: `explorations/fortress-gap-ledger.md` R-424 (its F-bounded half NEGATIVE-VERIFIED, the plain-bound half fixed); `explorations/coordinator/PLAN-history.md:102`; exploration § 1. The row's half no longer named in the part (the cold read, finding 3): the reader needs only that the program dies and why. BooleanOps: exploration § 5. hello.fss: the old `CLAUDE.md`. mandelbrot_canonical.fss as the smoke test: the old `CLAUDE.md` (Build and run), kept at the curator's choice on the skill page (`6c9dcd89e`).
