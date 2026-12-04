@@ -1,0 +1,5 @@
+# test natives: answer letter -> reader
+A: copy q (new entries), reader 1, whole entries; worktree /home/user/rt-natives-q
+B: copy q (new entries), reader 2, whole entries; worktree /home/user/rt-natives-q
+C: copy p (old entries), reader 1, whole entries; worktree /home/user/rt-natives-p
+D: copy p (old entries), reader 2, whole entries; worktree /home/user/rt-natives-p
