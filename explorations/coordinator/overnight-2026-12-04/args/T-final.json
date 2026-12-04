@@ -1,0 +1,14 @@
+{
+ "name": "final",
+ "dir": "/home/user/fortress/explorations/coordinator/overnight-2026-12-04/tests/final/",
+ "p": "b12d2112b",
+ "q": "96d760245",
+ "readers": 2,
+ "questions": [
+  "/home/user/fortress/explorations/coordinator/process-engineering/record-test/2026-11-24/questions.md"
+ ],
+ "key": [
+  "/home/user/fortress/explorations/coordinator/process-engineering/record-test/2026-11-24/key.md"
+ ],
+ "grader": "fable"
+}
