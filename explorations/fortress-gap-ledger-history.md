@@ -19715,3 +19715,9 @@ rewritten
 rewritten
 
 | 308 | the compiled checker refuses the interpreter's library made the compiler's prelude: the type checker reports errors in the library's own apis, 92 at 95 locations at the prelude probe | FIXED | library bug (library) | `Specification/basic/traits.tex`, "Trait Declarations" | `explorations/coordinator/tools/distance/run.sh` | prelude probe | fixed `2bff2fe23`; climb batch 22's landing cleared the last: the distance stage reads `#total 0` and `#crash none` over the twelve apis and components under the bound `Any` (F-53; `reviews/phase3-exit/zero-audit.md`, A.1). Under the compile command's bound `Object` they give 685 (R-412, F-289); `List`'s two imports are R-828 and R-829, and the library's other components F-290; full text: history, R-308 |
+
+### Row 729
+
+rewritten
+
+| 729 | `array1` and `array2` at an element type that is not one of the eight number types, `Number` and `AnyIntegral` among them, give a plain array where the specification makes an array whose elements are a subtype of `Number` a vector or a matrix: `array1[\Number,2\]()` is no `AnyVector` | CONTESTED | library gap vs spec (library) | `basic/expressions/aggregate.tex`, "Array Expressions" | `ProjectFortress/tests/ArrayFactoryAbstractNumber.fss` | climb batch 15 rung L | siblings: R-721, R-685, R-54. Unsettled: the text cannot hold at `Number` under the library's bound `T extends { Number, MultiplicativeRing[\T\] }` on `Vector` and `Matrix` (`Library/FortressLibrary.fsi:1645`, `:1757`; F-151), under which `Vector[\Number,n\]` is not well-formed, and no decision says which gives way (PLAN, L.worker.1). The factories' `typecase` over a witness of their result type builds a vector or a matrix at the eight number types only (`Library/FortressLibrary.fss:2597-2608`, `:2984-2995`); any other element type takes the `else` branch, a plain array. The test pins today's plain array. Views are plain too (R-54). |

@@ -417,3 +417,57 @@
   - after: `FACTS bytes=432204 chars=432055 entries=333 titles_bytes=55644 bold_chars=53369`
 - **Refusals.** None.
 - **Step 5.** `concepts.md` merged into `overnight-2026-12-04/CONCEPTS.md`, its section "For the skill writer", if any, to `tmp/overnight-12-04/for-skill-writer.md`; `queue.md` appended to `overnight-2026-12-04/QUEUE.md`; in the commit after this one.
+
+## arrays
+
+- **Verdict and ruling.** `tests/arrays/gate.md`: PASS WITH HOLDS R-1079, FABLE yes (gate 1, one point short, every loss traced away from the new text). `judge/FJ-arrays.md`: LAND WITH HOLDS R-1079; no ruling differs from the checker's.
+- **Holds.** R-1079 (gates 4 and 5). No entry is held.
+- **Adjusted.** Nothing: `apply.sh` ran as K wrote it; tried again on a scratch worktree of `main` at `d2cf1f313` (removed after), with integers, comprises, the pilot, numerals, harness, classes and export landed: guard passed (27 entries and 1 row as at `832988d7c`, 18 pointers resolve), `record.py check --base` 0 failures, `landing-check` no finding. The split of F-84 takes F-426 on `main`.
+- **Step 7, in the script.** Integers' line: F-90's claim 8 cut (P-54 and R-795 hold it). F-421's claim 1 (`CMP` and `LEXICO` at `Unordered`, now in F-92) stays in F-421 until natives lands; natives' applier cuts it then. Numerals' two `||` sentences stay in F-259: this chunk's plan did not take them into F-276 (its judgement, "Waiting for a later pass of F-276"), so nothing is owed. Comprises' question on F-151's pointer to F-227: it stands (arrays' judge). The pilot's F-51 claim 2 is held with the pilot's G1. Waiting: overloading (F-245's "(F-276)").
+- **The chain** (head before `dd84a56a4`): `apply.sh`, `record.py check --base`, `ledger.py landing-check`, `check-index.sh` (no line gained by the apply). The output:
+
+    guard: held no entry and R-1079; 27 entries and 1 rows as at 832988d7c; 18 pointers resolve; F-90's QQ sentence cut (integers landed)
+    row 729: rewritten (1161 characters); its earlier line is in fortress-gap-ledger-history.md
+    apply.py: 1 changes
+    F-81: rewritten
+    F-82: rewritten
+    F-83: rewritten
+    F-89: rewritten
+    F-90: rewritten
+    F-91: rewritten
+    F-92: rewritten
+    F-93: rewritten
+    F-276: rewritten
+    F-278: rewritten
+    F-119: rewritten
+    F-133: rewritten
+    F-230: rewritten
+    F-249: rewritten
+    F-152: rewritten
+    F-154: rewritten
+    F-156: rewritten
+    F-157: rewritten
+    F-158: rewritten
+    F-159: merged into F-229
+    F-229: F-159 merged in, rewritten
+    F-264: rewritten
+    F-279: rewritten
+    F-284: rewritten
+    F-317: rewritten
+    F-170: rewritten
+    # record.py split F-84: F-84 keeps the line of /home/user/fo
+    F-84: F-426 split off, rewritten
+    F-426: added, split off F-84
+    F-84: split; F-426 new; 0 pointers repointed, 371 kept
+    ledger.py check: fortress-gap-ledger.md, 1244 rows, 0 fail the template
+    step 7: F-421 owes nothing now (natives not landed, or F-92 held)
+    apply.sh: done. Paths to commit, with the chunk folder (no logs, no *.done) and tests/arrays/:
+      explorations/coordinator/FACTS.md explorations/coordinator/FACTS-history.md
+      explorations/fortress-gap-ledger.md explorations/fortress-gap-ledger-history.md
+      explorations/coordinator/overnight-2026-12-04/runs/chunks/arrays/ explorations/coordinator/overnight-2026-12-04/tests/arrays/
+
+- **Measures**, before and after (FACTS bytes, characters and entries; the openings' bytes by `facts-extract.sh 'titles:'`, and the bold openings' characters):
+  - before: `FACTS bytes=432204 chars=432055 entries=333 titles_bytes=55644 bold_chars=53369`
+  - after: `FACTS bytes=433140 chars=432997 entries=333 titles_bytes=53919 bold_chars=51647`
+- **Refusals.** None.
+- **Step 5.** `concepts.md` merged into `overnight-2026-12-04/CONCEPTS.md`, its section "For the skill writer", if any, to `tmp/overnight-12-04/for-skill-writer.md`; `queue.md` appended to `overnight-2026-12-04/QUEUE.md`; in the commit after this one.
