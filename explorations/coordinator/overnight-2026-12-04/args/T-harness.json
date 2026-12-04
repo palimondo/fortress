@@ -1,0 +1,7 @@
+{
+ "name": "harness",
+ "dir": "/home/user/fortress/explorations/coordinator/overnight-2026-12-04/tests/harness/",
+ "p": "832988d7c",
+ "apply": "/home/user/fortress/explorations/coordinator/overnight-2026-12-04/runs/chunks/harness/",
+ "readers": 2
+}

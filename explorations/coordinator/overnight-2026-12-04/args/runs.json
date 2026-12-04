@@ -155,7 +155,8 @@
    "runId": "wf_224f6b3c-8e6",
    "args": "args/C-run-C.json",
    "launched": "2026-12-04 01:57",
-   "main": "832988d7c"
+   "main": "832988d7c",
+   "ended": "03:40, natives, export, harness judged"
   },
   {
    "name": "C-run-D",
@@ -197,6 +198,27 @@
    "runId": "wf_2a7afe1f-8dd",
    "args": "args/FJ-comprises.json",
    "launched": "2026-12-04 03:37"
+  },
+  {
+   "name": "T natives",
+   "runId": "wf_17e043cd-a83",
+   "args": "args/T-natives.json",
+   "launched": "2026-12-04 03:41",
+   "main": "832988d7c (p)"
+  },
+  {
+   "name": "T export",
+   "runId": "wf_c163bd75-23c",
+   "args": "args/T-export.json",
+   "launched": "2026-12-04 03:41",
+   "main": "832988d7c (p)"
+  },
+  {
+   "name": "T harness",
+   "runId": "wf_64f164cf-cfa",
+   "args": "args/T-harness.json",
+   "launched": "2026-12-04 03:41",
+   "main": "832988d7c (p)"
   }
  ],
  "agents": [
@@ -260,13 +282,29 @@
   {
    "name": "K pilot-2",
    "brief": "briefs/K-chunk-gate.md",
-   "launched": "2026-12-04 03:22"
+   "launched": "2026-12-04 03:22",
+   "ended": "OPEN, 2-7 PASS WITH HOLDS F-60, F-51, F-55, F-73, F-78, F-137, F-85, F-285, F-271; FABLE yes"
   },
   {
    "name": "A applier 1",
    "brief": "briefs/A-apply.md",
    "launched": "2026-12-04 03:37",
    "lines": "Wait for more; pilot first when ready; integers, comprises now; concepts' For the skill writer to tmp/overnight-12-04/for-skill-writer.md; remove test copies after landing"
+  },
+  {
+   "name": "K natives",
+   "brief": "briefs/K-chunk-gate.md",
+   "launched": "2026-12-04 03:41"
+  },
+  {
+   "name": "K export",
+   "brief": "briefs/K-chunk-gate.md",
+   "launched": "2026-12-04 03:41"
+  },
+  {
+   "name": "K harness",
+   "brief": "briefs/K-chunk-gate.md",
+   "launched": "2026-12-04 03:41"
   }
  ]
 }
