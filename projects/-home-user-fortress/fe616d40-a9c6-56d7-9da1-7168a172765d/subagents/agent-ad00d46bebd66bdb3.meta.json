@@ -1,1 +1,1 @@
-{"agentType":"general-purpose","isBuiltIn":true,"description":"A: apply the checked chunks","toolUseId":"toolu_0187v1KpUH9JZDddiQwvi8i1","spawnDepth":1,"requestShape":"background","requestNonInteractive":true,"model":"opus","effort":"high","pickedEffortModel":"claude-opus-5-5","finished":true}
+{"agentType":"general-purpose","isBuiltIn":true,"description":"A: apply the checked chunks","toolUseId":"toolu_0187v1KpUH9JZDddiQwvi8i1","spawnDepth":1,"requestShape":"background","requestNonInteractive":true,"model":"opus","effort":"high","pickedEffortModel":"claude-opus-5-5"}
