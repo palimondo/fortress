@@ -815,3 +815,39 @@ The six chunks of round 2 of the re-sort (`runs/round2/`), at the curator's go o
   - after: `FACTS bytes=430909 chars=430759 entries=331 titles_bytes=49243 bold_chars=46984`
 - **Refusals.** None.
 - **Step 5.** `concepts.md` merged into `overnight-2026-12-04/CONCEPTS.md`, its section "For the skill writer" (three lines: `sources.md:238`, `library.md:62`, `tests-running.md:62`) appended to `tmp/overnight-12-04/for-skill-writer.md`; `queue.md` (three items; its item 3 is QUEUE.md's "Do F-112 and F-162 leave FACTS?", to be filed once) appended to `overnight-2026-12-04/QUEUE.md`; in the commit after this one.
+
+## r2-numbers
+
+- **Verdict and ruling.** `tests/r2-numbers/gate.md` (14:58 UTC): PASS, FABLE no. No ruling due.
+- **Holds.** None.
+- **Adjusted.** Nothing: `apply.sh` ran as K wrote it (`HOLD` unset). K tried it on scratch worktrees of `main` at `5549ddbcd` and again at `a86a51944`, after r2-tree landed; between `a86a51944` and `2b2126e5d` FACTS, POSITIONS, the ledger and `sources.md` did not change. The split's new entry takes the next number on `main`, which the script reads from the split's dry run.
+- **Step 7.** Nothing owed: every round-1 chunk landed before the run's start, the chunk keeps no claim for a receiver, and its two crossings (F-342 and F-67, F-268 and the split of F-315) land inside it. Its five `sources.md` repoints are in the script.
+- **The chain** (head before `2b2126e5d`): `apply.sh`, `record.py check --base`, `ledger.py landing-check`, `check-index.sh` (no line gained by the apply). The output:
+
+    guard: held none; 9 entries as at 6c2502b6a; F-20, F-129, F-48 hold their claims; 5 sources.md lines found once; 29 entry and decision pointers and 9 row pointers resolve
+    F-79: rewritten
+    F-342: rewritten
+    F-345: rewritten
+    F-67: rewritten
+    F-140: rewritten
+    F-268: rewritten
+    F-322: rewritten
+    F-332: rewritten
+    split repoint file: sources.md (the `test` modifier) -> F-431; 748 citations of F-315 kept
+    F-315: F-431 split off, rewritten
+    F-431: added, split off F-315
+    F-315: split; F-431 new; 1 pointer repointed, 748 kept; written: .claude/skills/fortress-repo/references/sources.md
+    written: 5 repoints in .claude/skills/fortress-repo/references/sources.md
+    ledger.py check: fortress-gap-ledger.md, 1251 rows, 0 fail the template
+    apply.sh: 8 entries stand as final.apply writes them
+    step 7: none owed
+    apply.sh: done. Paths to commit, with the chunk folder (no logs, no *.done) and tests/r2-numbers/:
+      explorations/coordinator/FACTS.md explorations/coordinator/FACTS-history.md
+      .claude/skills/fortress-repo/references/sources.md
+      explorations/coordinator/overnight-2026-12-04/runs/round2/r2-numbers/ explorations/coordinator/overnight-2026-12-04/tests/r2-numbers/
+
+- **Measures**, before and after (FACTS bytes, characters and entries; the openings' bytes by `facts-extract.sh 'titles:'`, and the bold openings' characters):
+  - before: `FACTS bytes=430909 chars=430759 entries=331 titles_bytes=49243 bold_chars=46984`
+  - after: `FACTS bytes=432549 chars=432399 entries=332 titles_bytes=48759 bold_chars=46493`
+- **Refusals.** None.
+- **Step 5.** `concepts.md` merged into `overnight-2026-12-04/CONCEPTS.md`, its section "For the skill writer" (four lines: `compiler.md:109`, `compiler.md:84` twice, `tests-writing.md:12-13`) appended to `tmp/overnight-12-04/for-skill-writer.md`; `queue.md` ("No item"; it answers numerals' items 1 and 2, natives' 1 and sizes' 1 of `QUEUE.md`) appended to `overnight-2026-12-04/QUEUE.md`; in the commit after this one.

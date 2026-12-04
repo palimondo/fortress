@@ -1004,7 +1004,7 @@ From the cold read of `453898c32`, `53a84b2e6` and `ca542e07e`, flags 1 to 24 as
 
 The landing of climb batch 25 on `main` (`11d2d8764`) made area parts false; settled by the coordinator's task. Each claim checked on `main` at `cf63661a4`.
 
-- `compiler.md`, "What the compiled path cannot compile yet": `test` among the admitted modifiers, F-315, `CodeGen.java:2947-2949`; `override` still refused, R-650; a generic trait extended at `Any`, and not at `Bottom`, `Self` or an abbreviated type, F-315; the crash at a tuple that holds `Any`, F-268, R-889.
+- `compiler.md`, "What the compiled path cannot compile yet": `test` among the admitted modifiers, F-431, `CodeGen.java:2947-2949`; `override` still refused, R-650; a generic trait extended at `Any`, and not at `Bottom`, `Self` or an abbreviated type, F-268; the crash at a tuple that holds `Any`, F-268, R-889.
 - `compiler.md`, "The compiler's prelude, until the switch-over": a helper that the one library binds is fixed for it, and the prelude's value moves with it, P-38 "The compiler prelude's own text is not repaired", F-313.
 - `compiler.md`, "Natives": the `NN64` transfer for a parameter or `self` of `UnsignedLong`, F-313, F-308, `BuiltinPrimitiveRewriter.java:189-192`; the rewrite switched by the JVM's newest repository, so `parse` and `api` rewrite only after a compile, R-882, F-298.
 - `compiler.md`, "Traps of the compiled path": the `finally` clause skipped when an exception leaves the `try` block, R-890, F-315, `CodeGen.java:2075-2085`.
@@ -1020,7 +1020,7 @@ From the cold read of `597537f2e` and `59cc13881`, eleven of its 22 flags as the
 - `SKILL.md`, "The parts" and the description: the scope as the original tree (its Java and Scala, the library, the tests, the specification) or a review of a change to it, and a failing test's source; `revival-changes.md` in the walk-fix example.
 - `session.md`: the `timeout` only guards the call, and `wait_for` returns by 240 s, from the function's own clamp.
 - `compiler.md`, the prelude part: fix the helper's Java, not the prelude's text, and change a compiled test that pinned the old result, P-38, F-313.
-- `compiler.md`, the `extends` sentence: a refusal at `Bottom`, `Self` or an abbreviated type, `CodeGen.java:5833-5857` (the `CompilerError` 'Only handling some static args of generic types in extends clause'), `rung-codegen-walls/REPORT.md:13`, F-315; the crash at a tuple that holds `Any`, F-268, R-889; the abbreviated type, `Specification/basic/expressions/aggregate.tex:136-137`, the AST's `AbbreviatedType` (`ProjectFortress/astgen/Fortress.ast:1084`).
+- `compiler.md`, the `extends` sentence: a refusal at `Bottom`, `Self` or an abbreviated type, `CodeGen.java:5833-5857` (the `CompilerError` 'Only handling some static args of generic types in extends clause'), `rung-codegen-walls/REPORT.md:13`, F-315, F-268; the crash at a tuple that holds `Any`, F-268, R-889; the abbreviated type, `Specification/basic/expressions/aggregate.tex:136-137`, the AST's `AbbreviatedType` (`ProjectFortress/astgen/Fortress.ast:1084`).
 - `compiler.md`, "Natives": the rewrite in a JVM with a repository of the compiled path, `BuiltinPrimitiveRewriter.java:46-48`, `Shell.specificRepository` (`Shell.java:101-107`); `compile`, `disambiguate`, `grammar`, `desugar` and `typecheck` through `Shell.compilerPhases` (`:957`); `parse` and `api` through `Parser.parseFileConvertExn` alone (`:561`, `:702`); R-882. No transfer for a result declared `UnsignedLong`, `BuiltinPrimitiveRewriter.java:190`, and none declared in `ProjectFortress/LibraryBuiltin/FortressBuiltin.fss:475-484`.
 - `compiler.md`, "Traps of the compiled path": the `forbid` clause, F-315; R-888, R-890 and R-891.
 - `interpreter.md`, "Natives", and `library.md`: the counts removed; `interpreter.md`'s divisions by zero, F-24, F-312.
@@ -1202,7 +1202,7 @@ The orientation workflow's update of `revival-changes.md` for climb batch 29 (`e
 The landing of climb batch 29 on `main` made area parts false, from the list in the record-landing run's `owed.md` (`explorations/compile-ladder/climb-batch-29/record-landing/`) and the orientation judgement's install, step 3; settled by the record-landing workflow's writer task. Each claim checked on `main` at `523a69054b`.
 
 - `SKILL.md`, "The phases": a new phase 4, the fold of an expression of numerals alone, on both paths; the sentence "Before the checker, it folds integer literals" cut from the compile's paragraph. F-339; `compiler/phases/PhaseOrder.java:125-148`.
-- `SKILL.md`, "Static parameters": "`nat` is an `NN32` value, `int` a `ZZ32`" became "a `nat` or `int` parameter used as a value is a `ZZ32`". P-173, P-40; F-342.
+- `SKILL.md`, "Static parameters": "`nat` is an `NN32` value, `int` a `ZZ32`" became "a `nat` or `int` parameter used as a value is a `ZZ32`". P-173, P-40; F-67.
 - `SKILL.md`, "Numbers are siblings": a pointer to the fold beside `IntegerOverflow`. F-339; the orientation judgement's install, step 3.
 - `interpreter.md`, "How walk evaluates a program": the list of walk's departures, R-943, R-944, R-945, R-364 and R-721, and the paragraph on R-578, replaced by the open R-958, R-960, R-962, R-966, R-967, R-968 and R-387, with their workarounds from the rows. R-943, R-944, R-578 closed by `3de571bac`, 945 by `e53480fc6`, 364 and 721 by `12292add2`; F-341, F-344.
 - `interpreter.md`, "Natives": a `||` of literals is one flat literal, so a test that needs a `CatString` joins a literal with a variable. F-343.
@@ -1244,7 +1244,7 @@ The orientation workflow's update of `revival-changes.md` for climb batch 29b (`
 
 The landing of climb batch 29b on `main` made area parts false, from the list in the record-landing run's `owed.md` and `diff.md`, "For the coordinator" (`explorations/compile-ladder/climb-batch-29b/record-landing/`), and the orientation judgement's install, step 3; settled by the record-landing workflow's writer task. Each claim checked on `main` at `27cb304a2a`.
 
-- `SKILL.md`, "Static parameters": "a `nat` or `int` parameter that is a size, used as a value, is a `ZZ32`", since a numeral coercion reads its four numbers as `ZZ`. P-173, P-174, P-40; F-342.
+- `SKILL.md`, "Static parameters": "a `nat` or `int` parameter that is a size, used as a value, is a `ZZ32`", since a numeral coercion reads its four numbers as `ZZ`. P-173, P-174, P-40; F-67, F-342.
 - `interpreter.md`, "How walk evaluates a program": R-960 by the digit count that a coercion reads, the getters being deleted; R-966's workaround `z: NN32 = 0`, then `u =/= z`, in place of `NOT (u = 0)`, which is `true` for a zero `u` since `u = 0` is `false` (R-973); the bullet on R-968 deleted (fixed `a26e74f5c`); R-974 added, from the orientation judgement's install, step 3.
 - `compiler.md`, "The compiler's prelude, until the switch-over": the numerals' exception. P-37.
 - `compiler.md`, "What the code generator does": "except where the place's type names a type parameter" in place of "except at a generic type". R-957; `compiler/codegen/CodeGen.java`, `numeralCoercionSiteDesc`.
@@ -1256,7 +1256,7 @@ The landing of climb batch 29b on `main` made area parts false, from the list in
 
 From the cold read of `27cb304a2a` and `1bcb6fac1c` (`explorations/compile-ladder/climb-batch-29b/skills/cold-read.md`); settled by the record-landing workflow's writer task; each checked on `main` at `1bcb6fac1c`.
 
-- `SKILL.md`, "Static parameters", and `revival-changes.md`, "Numbers": a `nat` or `int` parameter used as a value is a `ZZ32`, but a `ZZ` where it is one of a numeral type's numbers, in place of "that is a size". P-173, P-40; F-342 (`scala_src/typechecker/staticenv/KindEnv.scala`, `getType`).
+- `SKILL.md`, "Static parameters", and `revival-changes.md`, "Numbers": a `nat` or `int` parameter used as a value is a `ZZ32`, but a `ZZ` where it is one of a numeral type's numbers, in place of "that is a size". P-173, P-40; F-67, F-342 (`scala_src/typechecker/staticenv/KindEnv.scala`, `getType`).
 - `compiler.md`, "The compiler's prelude": the numerals' exception names the prelude's numeral types and its coercions from them. P-37.
 - `compiler.md`, "Traps of the compiled path": R-957's workaround bounded to one instance; R-971's workaround as one statement per call, since a tuple's elements run at once (`SKILL.md`, "Parallelism"); R-442 as the one statement of its numeral half, with a `ZZ32` value and `asRR64` (`LibraryBuiltin/CompilerBuiltin.fsi:268`, `:401-403`, `:443-444`). Its copies cut from `revival-changes.md`, "Numbers", and `library.md`.
 - `interpreter.md`, "How walk evaluates a program": R-960 by the coercion's `n`; R-973 joined to R-966, moved from `revival-changes.md`, "Numbers", with `RR32` and `QQ` from the row; R-974 with the compiled checker's message (`compiler_tests/LiteralTypeUnwritable.fss`; F-342).
