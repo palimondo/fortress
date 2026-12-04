@@ -156,3 +156,26 @@
    - Needed by: no planned work.
 
 Added by the applier, from `judge/R07-pilot-2.md` (section 1, gate 1; section 4): **Does F-141 take the second run's rewrite?** R07 held it at the landing: its new end "(R-589)." drops "whose repair changes which declaration runs, the curator's to decide", and both new-copy readers lost scenario 5's point with it. The default that stands: F-141's old line. The other way: the new line in `runs/pilot-2/inference/final.apply` with R-589's pointer given back its few words ("its repair the curator's"). Needed by: the next pass on F-141.
+
+## From the chunk "numerals" (`runs/chunks/numerals/queue.md`)
+
+1. **Does F-342 take the re-sort's rewrite?** The final text says "`(1/256).asRR64` is `QQ`'s, since a folded quotient of numerals is a `QQ`". That holds for a quotient of integer numerals only. A quotient with a radix-point operand folds to a decimal numeral or to `p.0 / d`, which defaults to `RR64`: `0.1 / 3` is `1.0 / 30`. A reader of the final text takes `0.1 / 3` as an exact `QQ`. The rest of the rewrite holds, with F-79's claim 4 taken in.
+   - Entry: F-342.
+   - The default that stands: F-342 as the record holds it, with "`(1/256).asRR64` is `QQ`'s (`tests/expTest.fss:22`)" and no reason given.
+   - The other way: the final text in this folder's `proposals.apply`, with the clause bounded to integer numerals, as "since a folded quotient of integer numerals is a `QQ`".
+   - Sources: `compile-ladder/rung-literal-fold/REPORT.md`, "What changed and why", the forms of a folded result; `ProjectFortress/src/com/sun/fortress/compiler/desugarer/IntegerLiteralFoldingVisitor.java`, `written`; this folder's `check.md` and `cold-read-2.md`, F-342 and F-339; `judgement.md`, group G1.
+   - Needed by: no planned work; the next re-sort run of group G1.
+
+2. **Does F-79 take the re-sort's rewrite?** It is held with F-342 (item 1). Its final text gives its claim 4, that the compiled checker's `Types.INT_LITERAL` and `FLOAT_LITERAL` name the numeral types under both libraries, to F-342. Applied alone, it would drop that claim from FACTS. The final text holds otherwise.
+   - Entry: F-79.
+   - The default that stands: F-79 as the record holds it, with claim 4 and its line numbers.
+   - The other way: the final text in this folder's `proposals.apply`.
+   - Sources: `judgement.md`, group G1; `check.md`, F-79.
+   - Needed by: no planned work; the next re-sort run of group G1.
+
+3. **Does R-327's compiled reading still hold?** R-327 says that, compiled, `verifyChoose(3037000500+j, 2)` in `library_tests/ChooseTest3.fss` stops with `Not in range for ZZ32: 3037000500`, "not run on this file". The notes predate the checker's static range refusal and the numeral tie rule, under which the call may now resolve at `ZZ64` or be refused statically. One compile of the file settles it.
+   - Entry: R-327, and F-118, which the rewrite no longer names in it.
+   - The default that stands: R-327's notes as they are, without "(F-118)".
+   - The other way: the notes say what a compile of `ChooseTest3.fss` gives today.
+   - Sources: R-327; F-342 (the range refusal); F-366 (a numeral at a call); this folder's `proposals.md`, F-118, and `assessment.md`, settlement 15.
+   - Needed by: no planned work.
