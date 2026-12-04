@@ -6,7 +6,7 @@ Your brief says where your report goes: a file that it names, your final message
 
 A finding is something that your work learned about the tree or the language, and that the record does not hold yet. Examples: a defect, a behaviour that departs from the specification or from a decision of the curator, a measurement. What you did along the way is not a finding, for example the files that you read or edited. Your transcript keeps that.
 
-A fact is a finding that is an established property of the tree, the language, the library or their tools, and that later work builds on. A defect also gets its ledger row, and a fact about it may cite the row.
+A fact is a finding that is an established property of the tree, the language, the library or their tools, or a measurement of them, and that later work builds on. A defect also gets its ledger row, and a fact about it may cite the row.
 
 A point to report is a kind of change or finding that the curator wants to review. Your brief names its points to report. Examples: a changed line of a test that the team wrote, a checker edit inside a change to the library, a changed line of the model program.
 
@@ -16,7 +16,7 @@ Put each of these that you have in your report, in this form, whatever else your
 - **Sentences of the specification made false.** Each sentence of the specification that your change makes false, quoted with its file and line. Such a sentence says what walk or the compiled path does. It is in the effect of an Appendix I entry (`Specification/appendices/changes.tex`), or in a `\revision` or `\note{}` box beside a passage.
 - **Decisions.** Each choice that you made among alternatives, as a decision apart from the findings: what you chose, the alternatives, and the evidence, cited. If no decision of the curator covers it, say so, and say which reading you acted on. A decision left as a line inside the findings counts as not made.
 - **Points to report.** Each point that your brief names and the work reached, with its evidence, also one that only part of the work reached.
-- **For FACTS.** Each fact that your work established, in the hand-over form of "Writing to the record". If your brief let you write FACTS, give instead the number of each entry that you added or rewrote. If your work established no fact, write "none".
+- **For FACTS.** Each fact that your work established, in the hand-over form of "Writing to the record". If your brief let you write FACTS, give instead the number of each entry that you added or rewrote. If your work established no fact, write "none". A rule of how the work is done, such as how to cite or what to check before a run, is not a fact: write it elsewhere in your report, as a rule for the skills.
 - **Commands.** Each command that you had to work out because this skill does not give it, with what it does.
 - **Questions for the curator.** If something needs the curator's decision, list it as a decision not taken, in the form that `exploring.md` gives. The reader of your report brings it to the curator. Do not choose which of your items anyone reviews.
 
@@ -100,6 +100,8 @@ Before you edit a file of the original tree, list the ledger rows that cite it, 
 Write the gap ledger only with `ledger.py`, which checks each line that it writes against the row template.
 
     L="python3 explorations/coordinator/tools/ledger.py"
+
+Add a row only for a gap that a run shows: a test, a probe or a command that your work ran. If you know a gap only from reading the code, run a reproducer first. If you cannot run one, report the gap under "Defects", as read in the code, and add no row.
 
 To add a row:
 

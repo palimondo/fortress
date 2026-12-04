@@ -14,5 +14,6 @@
 - If a probe can answer a known fork, run it while you plan, before the batch is briefed, so that the worker gets a task with the decision made. If the fork is consequential, put the probe's result to the curator as an ask.
 - Answer each fork by the nine steps. Seek one global rule from type theory, and from the peers' implementations where the peers weigh (`SKILL.md`, "The curator's role and decisions"), not a rule on a rule.
 - Put re-approval rows to the curator one theme per message, each row in detail, with the ask's short primer (`SKILL.md`, "An ask", item 2) and what makes sense in a high-performance language. The count of reversals is not the measure.
+- To make the workers' Fortress commands faster, make the checker faster (P-148). Plan no resident compiler, a background JVM that serves Fortress commands as Scala 2's `fsc` did: it would save at most 1.8 % of the workers' time (P-150).
 - Give idle time to the parked research in PLAN. It needs no go, but a new deliverable does: discuss it with the curator before you make it.
 - Park what needs the curator's machine; do not simulate it.
