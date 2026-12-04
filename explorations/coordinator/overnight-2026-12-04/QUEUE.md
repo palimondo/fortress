@@ -387,3 +387,11 @@ The seven entries below land as one group: F-125 merges into F-124, F-261 into F
    - Needed by: no planned work; the next re-sort run of these seven entries.
 
 No question for the curator: `proposals.md` writes none for F-305, F-326, F-403 or F-411. The defaults that F-403's and F-411's words name already have their records: fork E1 in `coordinator/CLIMB-BATCH-35.md`, section 3; fork B1 in `coordinator/PLAN-history.md`, B.worker.2 of climb batch 36b; the `NOR` text in `coordinator/PLAN.md`, E.skeptic.3 of climb batch 35b's rung E.
+
+## From the chunk "r2-whose" (`runs/round2/r2-whose/queue.md`)
+
+None.
+
+- No entry is held, so no entry's question goes to the queue.
+- `proposals.md`, "Questions for the curator", writes five questions. None asks the curator for a decision. Each names its own reader: the coordinator (questions 1, 3, 4 and 5) or the ledger pass (question 2). `judgement.md`, "For the coordinator", lists them.
+- The defaults that this chunk's words name already have their items on the queue: item 284 (F-62), items 212 and 621 (F-225, F-277), item 559 (F-372), item 564 (F-375), item 60 (F-75), item 9 (F-277's R-786), and `PLAN.md`, "Climb batch 15, listed for his review" (F-277's R-713). The forks that left the lists are in items 571, 578 and 604 and in `reviews/batch-35b-review.md`, "Record defaults".
