@@ -141,7 +141,8 @@
    "runId": "wf_c27186ca-f33",
    "args": "args/C-run-A.json",
    "launched": "2026-12-04 01:57",
-   "main": "832988d7c"
+   "main": "832988d7c",
+   "ended": "03:55, runtime, overloading, sizes judged"
   },
   {
    "name": "C-run-B",
@@ -249,6 +250,27 @@
    "args": "args/R07-fable-pilot-gate.json",
    "launched": "2026-12-04 03:44",
    "ended": "03:54, PROVEN; APPLY WITH HOLDS F-141, F-60, F-51, F-55, F-73, F-78, F-137, F-85, F-285, F-271"
+  },
+  {
+   "name": "T runtime",
+   "runId": "wf_aee48480-0e6",
+   "args": "args/T-runtime.json",
+   "launched": "2026-12-04 03:57",
+   "main": "832988d7c (p)"
+  },
+  {
+   "name": "T overloading",
+   "runId": "wf_90dee872-b45",
+   "args": "args/T-overloading.json",
+   "launched": "2026-12-04 03:57",
+   "main": "832988d7c (p)"
+  },
+  {
+   "name": "T sizes",
+   "runId": "wf_a3dd21b5-9ca",
+   "args": "args/T-sizes.json",
+   "launched": "2026-12-04 03:57",
+   "main": "832988d7c (p)"
   }
  ],
  "agents": [
@@ -355,7 +377,38 @@
    "name": "L06b skill writer",
    "brief": "briefs/L06b-skill-writer-proven-form.md",
    "launched": "2026-12-04 03:55",
-   "tier": "headless opus, skills worktree, log tmp/L06b-writer.log"
+   "tier": "headless opus, skills worktree, log tmp/L06b-writer.log",
+   "ended": "cd3e05acb"
+  },
+  {
+   "name": "K runtime",
+   "brief": "briefs/K-chunk-gate.md",
+   "launched": "2026-12-04 03:57",
+   "lines": "R07 section 5"
+  },
+  {
+   "name": "K overloading",
+   "brief": "briefs/K-chunk-gate.md",
+   "launched": "2026-12-04 03:57",
+   "lines": "R07 section 5"
+  },
+  {
+   "name": "K sizes",
+   "brief": "briefs/K-chunk-gate.md",
+   "launched": "2026-12-04 03:57",
+   "lines": "R07 section 5"
+  },
+  {
+   "name": "L05b two cold reads",
+   "brief": "briefs/L05-skill-cold-read.md",
+   "launched": "2026-12-04 03:57",
+   "lines": "base 7e90a18fd"
+  },
+  {
+   "name": "R04 second round",
+   "brief": "briefs/R04-tool-writer.md",
+   "launched": "2026-12-04 03:57",
+   "lines": "R07 sections 2, 3, 6 into the clarity briefs; report R04-tool-writer-2.md"
   }
  ]
 }
