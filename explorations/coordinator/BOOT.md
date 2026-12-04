@@ -2,7 +2,7 @@
 
 # Boot note
 
-**State at 15:07 UTC on 2026-12-04** (16:07 his time). He is back since 10:16 UTC. Rewritten whole before the compaction of 23:3x; the running section rewritten at 00:00. He is asleep until about 10:00 UTC (11:00 his time), the weekly reset. The session runs on Opus. The VM restarted at 23:14 UTC; the backup ran by hand, `push=ok` at 23:19. The next process stop comes at about 12:15 UTC on 2026-12-04.
+**State at 22:1x UTC on 2026-12-04** (23:1x his time). He is here. The session runs on Opus. The machine started at 21:17 UTC (a VM restart; commits intact, the backup re-run by hand, `push=ok` at 21:58). Compacted at about 21:5x; booted after it.
 
 **Boot after the compaction:** load `fortress-repo`, then `coordinator` (both changed on 2026-12-02, `9b01c52ca` to `bfbc8cf6a`); take the boot's steps light: model, backup, this note, the held list's section "Held in chat (2026-12-03)", `git log --oneline -15`, and `coordinator` `references/delegating.md` and `references/record.md`. No calibration message: he is asleep (Quiet times). Reply "." at check-ins.
 
@@ -13,11 +13,13 @@
 - 23:2x: "After pilot, improve the whole facts record. Right?" The coordinator answered yes: every chunk of FACTS, each landing only if it passes the gates.
 - Fable runs as Fable 5.1, `claude-fable-5-1`, as a Workflow agent or a headless session (the Agent tool cannot select it). Fable writes no record text: it judges and designs; Opus words its design into briefs and entries.
 
-## Running (nothing runs; the night's report is `overnight-2026-12-04/REPORT.md`; every run and agent in `args/runs.json`)
+## Running (nothing runs)
 
-At 15:07 UTC on 2026-12-04. Round 1 landed whole (twelve chunks); round 2 landed whole (six chunks, 14:42 to 15:05; reports/apply.md, "Round 2"), about 13.7M tokens written. Still held: integers' group G1 (F-124, F-125, F-132, F-261, F-263, F-331, F-172; F-263's added sentence false: tests/NativeHelperFloatMixedWalk.fss asserts RR64 2.0^-2 = 0.25) and F-235 (its "the arrow memo is the team's" false: the revival added the memo). FACTS from the night's base: 440,812 to 434,398 characters, 348 to 332 entries, openings 64,021 to 47,584 bytes. The ledger split follow-up landed (R-1249 to R-1252; P-76's pointer changed, told him). His asks in REPORT.md, section 5: 1, 2 and 9 answered (below); ask 4 put at 14:4x, its default (words restored) landed with round 2, and r2-whose's test showed the restored words in F-75 win a point both old readers lost; then 5, 8, 6, 7, 3, 10, and the three rows R-908, R-442, R-463 (one row per declaration or per family at the switch-over).
-
-The coordinator's rulings on the planner's ten decisions (PLAN, "The planner's decisions"): all taken but 7. On 7, the landing's branch does not land tonight: L09's launch lines say "Land the skills' branch on L08's ruling; leave the landing's branch ready for the curator's yes." The applier worker (6) stands for "the coordinator applies": one applier at a time keeps that rule's reason. Tell him both in the morning, one line each.
+- Put to him at 22:0x, not answered: may the record-landing briefs take his two rules of today, in the words of `process-engineering/landing-rules-of-work-draft-2026-12-04.md` (option 1: as drafted, plus one clause in `judge.md` so that the writer's new section "For a worker to run" reaches the coordinator; option 2: also a check line that fails a row filed from reading). Recommended 1. On his yes: apply to `tools/record-landing/sort.md`, `entries.md`, `check.md`, `judge.md`, then drop the two lines of HELD.md, "Held in chat (2026-12-04)".
+- Then propose a fix for the page of `fortress-repo` changes: at 790 KB no worker reads it whole before a publish; its version 42 (items 218 to 221, fold of 216) waits at the scratchpad's `pages/fortress-repo-changes.html`. The skill drafts page is at version 36 (items 126 to 129). Told him in one line.
+- The rows filed by reading were run (`3b4d8cfef`; `process-engineering/rows-by-reading-run-2026-12-04.md`): 12 of 15 confirmed, R-1244 and R-1246 contested, R-1237 rewritten, new rows R-1254 to R-1256; FACTS' four stale sentences fixed (`cc6425f4c`). R-50 is left for the next pass (its compiled path now tried, by R-1246's runs).
+- Owed: move the two nights' working files (`overnight-2026-12-02/`, `overnight-2026-12-04/`, 580 notes without an INDEX line) and `process-engineering/row-citations/counts.md` into `evidence/` folders, repointing the live texts (`record.md`, "INDEX and the gap ledger").
+- Later, from the night's report: the held integer entries (G1: F-124, F-125, F-132, F-261, F-263, F-331, F-172) and F-235; REPORT.md section 5's asks 3, 6, 8, 10; the facts of the revival's own tools left in FACTS (F-234, F-404) under his rule of 21:3x.
 
 ## Check-ins
 
