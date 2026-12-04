@@ -851,3 +851,42 @@ The six chunks of round 2 of the re-sort (`runs/round2/`), at the curator's go o
   - after: `FACTS bytes=432549 chars=432399 entries=332 titles_bytes=48759 bold_chars=46493`
 - **Refusals.** None.
 - **Step 5.** `concepts.md` merged into `overnight-2026-12-04/CONCEPTS.md`, its section "For the skill writer" (four lines: `compiler.md:109`, `compiler.md:84` twice, `tests-writing.md:12-13`) appended to `tmp/overnight-12-04/for-skill-writer.md`; `queue.md` ("No item"; it answers numerals' items 1 and 2, natives' 1 and sizes' 1 of `QUEUE.md`) appended to `overnight-2026-12-04/QUEUE.md`; in the commit after this one.
+
+## r2-inference
+
+- **Verdict and ruling.** `tests/r2-inference/gate.md` (14:58 UTC): PASS, FABLE no. No ruling due.
+- **Holds.** None.
+- **Adjusted.** Nothing: `apply.sh` ran as K wrote it (`HOLD` unset). K tried it on scratch worktrees of `main` at `cd78ee5c8` and `b734102c8`, and read r2-tree's landing against its guard. Since then r2-numbers landed (`338a78a25`): it rewrote F-342, which F-73 cites for the numeral default, and five other lines of `sources.md`. The script's guard checks both, F-342's claim and `sources.md:795` by its words, and passed on `main` as it stood, so no adjustment was owed and no second try was needed.
+- **Step 7, in the script.** F-250 (chunk comprises) loses "F-85's" before `embiggen`'s type, the words staying its own. F-51's claim 2 waits for a later pass on F-119 or F-151; F-51 keeps it as its whole line until then.
+- **The chain** (head before `60070048b`): `apply.sh`, `record.py check --base`, `ledger.py landing-check`, `check-index.sh` (no line gained by the apply). The output:
+
+    guard: held none; 10 entries, F-228, F-250 and 3 rows as at the start; sources.md:795 and F-250's pointer once each; F-342 holds the numeral default; 23 entry and decision pointers and 20 row pointers resolve
+    row 510: rewritten (1198 characters); its earlier line is in fortress-gap-ledger-history.md
+    row 717: rewritten (1160 characters); its earlier line is in fortress-gap-ledger-history.md
+    row 1008: rewritten (1192 characters); its earlier line is in fortress-gap-ledger-history.md
+    apply.py: 3 changes
+    F-51: rewritten
+    F-55: merged into F-73
+    F-73: F-55 merged in, rewritten
+    F-78: rewritten
+    F-137: rewritten
+    F-60: rewritten
+    F-85: rewritten
+    F-285: rewritten
+    F-141: rewritten
+    F-271: rewritten
+    written: 1 repoint(s) outside the record
+    ledger.py check: fortress-gap-ledger.md, 1251 rows, 0 fail the template
+    F-250: rewritten
+    step 7: F-51 keeps its claim 2 (the array-scalar and matrix-scalar operators under walk) as its whole line until a later pass on F-119 and F-151 takes it; then retire F-51 as merged into the entry that holds it
+    apply.sh: done. Paths to commit, with the chunk folder (no logs, no *.done) and tests/r2-inference/:
+      explorations/coordinator/FACTS.md explorations/coordinator/FACTS-history.md
+      explorations/fortress-gap-ledger.md explorations/fortress-gap-ledger-history.md
+      .claude/skills/fortress-repo/references/sources.md
+      explorations/coordinator/overnight-2026-12-04/runs/round2/r2-inference/ explorations/coordinator/overnight-2026-12-04/tests/r2-inference/
+
+- **Measures**, before and after (FACTS bytes, characters and entries; the openings' bytes by `facts-extract.sh 'titles:'`, and the bold openings' characters):
+  - before: `FACTS bytes=432549 chars=432399 entries=332 titles_bytes=48759 bold_chars=46493`
+  - after: `FACTS bytes=432879 chars=432729 entries=331 titles_bytes=47969 bold_chars=45708`
+- **Refusals.** None.
+- **Step 5.** `concepts.md` merged into `overnight-2026-12-04/CONCEPTS.md`, its section "For the skill writer" ("None found") appended to `tmp/overnight-12-04/for-skill-writer.md`; `queue.md` (one item, F-137's numeral case, for a worker's probe) appended to `overnight-2026-12-04/QUEUE.md`; in the commit after this one.
