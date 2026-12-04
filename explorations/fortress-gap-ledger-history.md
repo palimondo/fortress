@@ -19673,3 +19673,21 @@ rewritten
 rewritten
 
 | 746 | walk's `if` takes a clause without a binding whose value is a `Just` or a `Nothing` of a trait named `Maybe` as true or false, where the chapter says such a clause "must be an expression of type Boolean"; every other value that is not a `Boolean` is refused | NEGATIVE-VERIFIED | deliberate (walk) | `Specification/basic/expressions/if.tex`, "If Expressions" | `ProjectFortress/tests/maybeTest.fss` | climb batch 16 rung W | The reproducer asserts walk's reading, which departs from the chapter (`Specification/basic/expressions/if.tex:54`). `forIf` and `maybeType` test the names `Just`, `Nothing` and `Maybe` (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/Evaluator.java:595`, `:617-621`, at c124c6b65). The team's `maybeTest` and `naturalsTest` (their lines 21-22, at 5a68404fd) write `if` on a `Maybe`. The reading is the coordinator's choice, not a decision of the curator (F-239). No gated test asserts the chapter's rule, and `if.tex` has no `\revision` box for this reading. |
+
+### Row 701
+
+rewritten
+
+| 701 | the code generator refuses a function or method declaration with a contract (`requires`, `ensures`, `invariant`): `forFnDecl` stops with "Don't know how to compile this kind of FnDecl"; walk runs the contract, and a broken `requires` raises `CallerViolation` | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/functions.tex`, "Function Contracts" | `ProjectFortress/compiler_tests/XXXFunctionContractCodeGeneration.test` | territory map (spec-to-implementation) | siblings: R-304, R-352, R-650, R-781, R-867. Guard: `header.getContract().isNone()` in `forFnDecl` (`ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:3023` at c124c6b65); the object and trait guards hold the same condition (`:4384`, `:5303`), which no program reaches, as the disambiguator drops a trait's or object's contract (R-781). A declaration whose own header carries a `where` clause compiles, and nothing is emitted for its constraints, which only the checker enforces (`compiler_tests/WhereBound*Compiled`, `ComprisesWhereFunctionalMethodCompiled`); a `where`-clause variable's call dies (R-867). F-181. |
+
+### Row 1089
+
+rewritten
+
+| 1089 | on the compiled path under the compiler's prelude, a comparison of two strings at an assumption of `String` answers `false`: `("ab" asif String) < ("cd" asif String)` runs the prelude's placeholder `opr <(self, b: String): Boolean = false` | NEGATIVE-VERIFIED | implementation gap (prelude) | `basic/operators/opr-overview.tex`, "Comparisons Operators" | none | climb batch 33b rung R's skeptic | The prelude's `trait String` gives `<`, `=`, `>`, `<=`, `>=` and `=/=` the body `false` (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:393-398` at 8c13a52ec6), and a call at an assumption runs the assumed trait's body (`CodeGen.hasBodyInItsTrait`, since `90ee716db`; F-391). The skeptic's `progs7/SkPreS1.fss`, described at `explorations/compile-ladder/rung-api-method-index/SKEPTIC.md:26` and not in the tree, printed `S1: true` on the base's code (c799851472), from `JavaString`'s body, and prints `S1: false` since. The specification orders strings lexicographically. Until the switch-over (P-38). |
+
+### Row 1171
+
+rewritten
+
+| 1171 | compiled against the one library, `w[i,j]` read on a program's object below `Matrix`, as FlatArrays' `PView`, dies, 'NoSuchMethodError: ...PView⟦12,2,3⟧.\=_\{_\}(FZZ32, FZZ32)'; with the verifier off the library's `Matrix` dies alike | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/expressions/method-invocation.tex`, "Dotted Method Invocations" | explorations/compile-ladder/plan-38/probes/ladder/V17bViewSized.fss | plan-38 ladder probe | siblings: R-992, R-1054. The read calls the subscript at the pair's two elements (F-378) on the object's class, which has no such method. With the verifier on, the library's matrices stop first at R-1054. Walk prints the elements. Workaround: `m.get((i,j))`, which runs. The write `m[i,j] :=`, at `offset` of a pair, was split off to its own row. |

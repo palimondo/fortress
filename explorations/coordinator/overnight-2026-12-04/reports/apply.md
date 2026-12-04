@@ -286,3 +286,67 @@
   - after: `FACTS bytes=435761 chars=435614 entries=338 titles_bytes=58036 bold_chars=55734`
 - **Refusals.** None.
 - **Step 5.** `concepts.md` merged into `overnight-2026-12-04/CONCEPTS.md`, its section "For the skill writer", if any, to `tmp/overnight-12-04/for-skill-writer.md`; `queue.md` appended to `overnight-2026-12-04/QUEUE.md`; in the commit after this one.
+
+## classes
+
+- **Verdict and ruling.** `tests/classes/gate.md`: PASS WITH HOLDS F-23, F-372, F-406, FABLE yes. `judge/FJ-classes.md`: LAND WITH HOLDS F-23, F-372, F-406; no ruling differs from the checker's.
+- **Holds.** F-23 (the judge's, gate 5), F-372 and F-406 (gate 2, R07 item 5: "a worker's choice" for a default the curator has not decided). Their old lines stand, F-406's less its claim 7 (step 7, F-225 states it).
+- **Adjusted.** `apply.sh` ran as K tried it (`HOLD = {'F-372', 'F-406'}`); tried again on a scratch worktree of `main` at `6084d7f76` (removed after), since numerals and harness had landed after K's try: guard passed (26 entries, 3 rows and 12 repoints as at `832988d7c`, 11 pointers resolve), with the script's warning that F-182 and F-100 changed since the start, the harness chunk's lines, which take nothing of this chunk (harness's judgement, G3 and G4: F-416's claims 1 and 2 stay out of F-182, claim 8 goes to its new entry, not F-100). New numbers on `main`: rows R-1243 to R-1245; F-424 (split off F-362) and F-425 (split off F-416).
+- **Step 7.** In the script: F-406's claim 7 cut from its held old line (comprises landed; F-225 states it). Owed with harness landed, done in the same chain (`tmp/overnight-12-04/A-apply/step7-classes.sh`, after `apply.sh`): F-416's claim 8 ("`RatsUtil.getTempDir` deletes its `fortress<random>rats` folder by a shutdown hook, ...") and its test clause ("; for the parser's folder, `syntax_abstractions/rats/RatsTempDirJUTest.java`") cut by their words with `record.py set`; harness's new entry F-423 holds both. No live line cites F-416 for that claim (F-403 cites it for `APPROX`), so none is repointed. Waiting: overloading (F-416's claim 7 to its new entry; F-292's "(F-400)" to F-88; F-403's pointer to F-416), runtime (F-414's claim 3, F-181's claim 8, F-352's claim 8).
+- **The chain** (head before `6084d7f76`): `apply.sh` and step 7, `record.py check --base`, `ledger.py landing-check`, `check-index.sh` (no line gained by the apply). The output:
+
+    apply.sh: warning: changed since 832988d7c (a giver, a receiver or a pointer of the chunk; see gate.md, "For the applier"): F-182, F-100
+    guard: held F-372, F-406 (and F-23 by the judge); 26 entries, 3 rows and 12 repoints as at 832988d7c; 3 new rows not in the ledger; 11 pointers resolve
+    row 1243, in "2. Types: generics, static parameters, inference and coercion" (R-?1)
+    row 1244, in "12. The compiled path: constructs, crashes and the switch-over" (R-?2)
+    row 1245, in "12. The compiled path: constructs, crashes and the switch-over" (R-?3)
+    row 701: rewritten (1107 characters); its earlier line is in fortress-gap-ledger-history.md
+    row 1089: rewritten (1098 characters); its earlier line is in fortress-gap-ledger-history.md
+    row 1171: rewritten (868 characters); its earlier line is in fortress-gap-ledger-history.md
+    apply.py: 3 changes
+    F-22: rewritten
+    F-39: rewritten
+    F-88: rewritten
+    F-226: rewritten
+    F-267: rewritten
+    F-320: rewritten
+    F-325: rewritten
+    F-338: rewritten
+    F-391: rewritten
+    F-392: rewritten
+    F-393: rewritten
+    F-394: rewritten
+    F-409: rewritten
+    F-387: merged into F-363
+    F-363: F-387 merged in, rewritten
+    F-398: merged into F-369
+    F-369: F-398 merged in, rewritten
+    F-378: rewritten
+    F-399: rewritten
+    F-400: rewritten
+    F-414: rewritten
+    F-368: rewritten
+    F-181: rewritten
+    F-362: F-424 split off, rewritten
+    F-424: added, split off F-362
+    F-362: split; F-424 new; 0 pointers repointed, 220 kept
+    F-416: F-425 split off, rewritten
+    F-425: added, split off F-416
+    F-416: split; F-425 new; 0 pointers repointed, 315 kept
+    written: 12 repoints in 3 files
+    ledger.py check: fortress-gap-ledger.md, 1244 rows, 0 fail the template
+    F-406: rewritten
+    step 7: F-406's claim 7 cut; nothing else owed yet
+    apply.sh: done. Paths to commit, with the chunk folder (no logs, no *.done) and tests/classes/:
+      explorations/coordinator/FACTS.md explorations/coordinator/FACTS-history.md
+      explorations/fortress-gap-ledger.md explorations/fortress-gap-ledger-history.md
+      explorations/coordinator/review-queue.md explorations/coordinator/tools/orientation/regression/key.md
+      .claude/skills/fortress-repo/references/sources.md
+      explorations/coordinator/overnight-2026-12-04/runs/chunks/classes/ explorations/coordinator/overnight-2026-12-04/tests/classes/
+    F-416: rewritten
+
+- **Measures**, before and after (FACTS bytes, characters and entries; the openings' bytes by `facts-extract.sh 'titles:'`, and the bold openings' characters):
+  - before: `FACTS bytes=435761 chars=435614 entries=338 titles_bytes=58036 bold_chars=55734`
+  - after: `FACTS bytes=434738 chars=434589 entries=338 titles_bytes=57123 bold_chars=54816`
+- **Refusals.** None.
+- **Step 5.** `concepts.md` merged into `overnight-2026-12-04/CONCEPTS.md`, its section "For the skill writer", if any, to `tmp/overnight-12-04/for-skill-writer.md`; `queue.md` appended to `overnight-2026-12-04/QUEUE.md`; in the commit after this one.
