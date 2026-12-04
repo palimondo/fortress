@@ -317,3 +317,9 @@ None. No entry is held, and `proposals.md` writes no question for the curator: e
    - The other way: both removed, with the repoints of `runs/chunks/harness/final-repoint.md`.
    - Sources: `overnight-2026-12-04/QUEUE.md`, "Do F-112 and F-162 leave FACTS?"; `judge/FJ-harness.md`, section 1; `postmortem-2026-11-24-record-regrowth/HIS-WORDS.md`, 5.3; the sorting map's lines for F-112 and F-162 (this folder's `plan.md`).
    - Needed by: no planned work.
+
+## From the chunk "r2-numbers" (`runs/round2/r2-numbers/queue.md`)
+
+No item.
+
+This chunk answers four items of the night's `QUEUE.md`, which are then not filed: numerals' 1 and 2 (F-342's folded quotient, now "of integer numerals", and F-79, held with it), natives' 1 (F-322's last sentence, cut) and sizes' 1 (the refusal of `Bottom`, `Self` or an abbreviated type as an `extends` clause's static argument: a limit in F-268, with R-26 for a type with a dimension or a unit, and no new row).
