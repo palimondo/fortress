@@ -1,0 +1,5 @@
+# test sizes: answer letter -> reader
+A: copy q (new entries), reader 2, whole entries; worktree /home/user/rt-sizes-q
+B: copy p (old entries), reader 2, whole entries; worktree /home/user/rt-sizes-p
+C: copy q (new entries), reader 1, whole entries; worktree /home/user/rt-sizes-q
+D: copy p (old entries), reader 1, whole entries; worktree /home/user/rt-sizes-p
