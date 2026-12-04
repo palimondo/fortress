@@ -302,6 +302,12 @@
    "runId": "wf_88834042-d66",
    "args": "args/FJ-export.json",
    "launched": "2026-12-04 04:11"
+  },
+  {
+   "name": "FJ arrays",
+   "runId": "wf_ecaf7009-ac1",
+   "args": "args/FJ-arrays.json",
+   "launched": "2026-12-04 04:12"
   }
  ],
  "agents": [
@@ -406,7 +412,8 @@
   {
    "name": "K arrays",
    "brief": "briefs/K-chunk-gate.md",
-   "launched": "2026-12-04 03:43"
+   "launched": "2026-12-04 03:43",
+   "ended": "PASS WITH HOLDS R-1079; FABLE yes; new 34 vs old 35"
   },
   {
    "name": "L06b skill writer",
