@@ -1,0 +1,5 @@
+# test numerals: answer letter -> reader
+A: copy q (new entries), reader 1, whole entries; worktree /home/user/rt-numerals-q
+B: copy p (old entries), reader 2, whole entries; worktree /home/user/rt-numerals-p
+C: copy p (old entries), reader 1, whole entries; worktree /home/user/rt-numerals-p
+D: copy q (new entries), reader 2, whole entries; worktree /home/user/rt-numerals-q
