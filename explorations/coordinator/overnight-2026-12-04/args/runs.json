@@ -197,7 +197,18 @@
    "name": "L04 skill writer",
    "brief": "briefs/L04-skill-writer-task.md",
    "launched": "2026-12-04 01:57",
-   "tier": "headless opus, worktree /home/user/fortress-skills-1204 on skills-2026-12-04 at 832988d7c, log tmp/L04-writer.log there"
+   "tier": "headless opus, worktree /home/user/fortress-skills-1204 on skills-2026-12-04 at 832988d7c, log tmp/L04-writer.log there",
+   "ended": "02:0x: L04 4a9930a31, 12cbe7e29; L05 two cold reads; L06 fixes 7e90a18fd"
+  },
+  {
+   "name": "L03 again",
+   "brief": "briefs/L03-trial-check.md",
+   "ended": "PASS 3 of 3, reports/L03-trial-l04w.md"
+  },
+  {
+   "name": "L07",
+   "brief": "briefs/L07-landing-fold-in.md",
+   "ended": "local branch workflow-corrections-l07 at 43771ba62 (worktree /home/user/fortress-l07); after the replay wf_cc6c8bc9-21b ends: git -C /home/user/fortress-workflow-drafts merge --ff-only workflow-corrections-l07, then remove that worktree and branch; it lands with or after skills-2026-12-04"
   }
  ]
 }
