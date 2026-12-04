@@ -19841,3 +19841,15 @@ split into R-368 and R-1250; this row keeps the part on its new line
 split off R-368; the line it was split from
 
 | 368 | the native-wrapper generator refuses an imported Java class if any of its public methods has a parameter or result type with no Fortress counterpart, and its message names no method | NEGATIVE-VERIFIED | implementation gap (codegen) | silent | none | climb batch 3 rung S, repair round | siblings: R-895, R-874. A private method no longer counts: `FortressMethodAdapter.visitMethod` skips a method whose access has `ACC_PRIVATE`, as it skips `<init>`, `<clinit>` and unsayable descriptors (`ProjectFortress/src/com/sun/fortress/compiler/nativeInterface/FortressMethodAdapter.java:257-275`); `compiler_tests/NativeHelperPrivateUnmappedCompiled` binds a helper whose class holds a private `Class<?>` method. A public method with an unmapped type still fails the whole import: `toImplFFFF` throws 'No Fortress type (yet) for foreign Java type descriptor ...', which names the type and not the method it is given (`:295-302`). Workaround: give each public helper a mappable signature. |
+
+### Row 1217
+
+split into R-1217 and R-1251; this row keeps the part on its new line
+
+| 1217 | the code generator refuses a type assumption at a call of a generic method or of an overloaded generic function: "Can't compile a type assumption at the receiver of a generic method yet", and "... at a call of an overloaded generic function yet" | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/expressions/type-annotation.tex`, "Type Assumption" | XXXAsIfGenericMethodCompiled | the code generator's distance probe | The generic method's: XXXAsIfGenericMethodCompiled; the overloaded generic function's: XXXAsIfGenericFunctionCompiled. Both messages are thrown by `refuseGenericAssumption` (`ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java` at b0a9108f1), by reading. |
+
+### Row 1251
+
+split off R-1217; the line it was split from
+
+| 1217 | the code generator refuses a type assumption at a call of a generic method or of an overloaded generic function: "Can't compile a type assumption at the receiver of a generic method yet", and "... at a call of an overloaded generic function yet" | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/expressions/type-annotation.tex`, "Type Assumption" | XXXAsIfGenericMethodCompiled | the code generator's distance probe | The generic method's: XXXAsIfGenericMethodCompiled; the overloaded generic function's: XXXAsIfGenericFunctionCompiled. Both messages are thrown by `refuseGenericAssumption` (`ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java` at b0a9108f1), by reading. |
