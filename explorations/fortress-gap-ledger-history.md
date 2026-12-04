@@ -19883,3 +19883,27 @@ rewritten
 rewritten
 
 | 300 | **a library scalar function is a value that `map` takes**: `v.map[\RR64\](exp)`, `v.map[\RR64\](log)` and `m.map[\RR64\](exp)` apply the library's functional methods `exp(self)`, `log(self)` elementwise; and `array[\T\](…).fill` takes untyped lambdas at rank 1, 2 and 3 | POSITIVE-VERIFIED | — | `basic/functions.tex`, "Functions" (functional methods are functions); `basic/expressions/function.tex`, "Function Expressions" | none | run-c4 vocabulary | R-131 and R-176 for the untyped lambdas; new here for the functional method as a value — the contrast is R-156, the `nat`-generic function that is *not* one. `explorations/run-c4/probes/vocabulary/FlatArrays2.fss` uses `exp`, `log`. Output: `(2) v.map[\RR64\](exp) = [0#3][ 2.718281828459045 7.38905609893065 20.085536923187668 ]`. Probe `explorations/run-c4/probes/vocabulary/v09_mapfn.fss`, in the parent of `11bf69c39`. full text: history, R-300 |
+
+### Row 308
+
+rewritten
+
+| 308 | the compiled checker refuses the interpreter's library made the compiler's prelude: the type checker reports errors in the library's own apis, 92 at 95 locations at the prelude probe | FIXED | library bug (library) | `Specification/basic/traits.tex`, "Trait Declarations" | `explorations/coordinator/tools/distance/run.sh` | prelude probe | fixed `2bff2fe23`; climb batch 22's landing cleared the last: the distance stage reads `#total 0` and `#crash none` over the twelve apis and components under the bound `Any` (F-53; `reviews/phase3-exit/zero-audit.md`, A.1). Under the compile command's bound `Object` they give 685 (R-412, F-111); `List`'s two imports are R-828 and R-829, and the library's other components F-290; full text: history, R-308 |
+
+### Row 833
+
+rewritten
+
+| 833 | walk cannot run the compiled checker on its programs, as P-12's step after the switch-over needs: walk runs with type checking and the Scala checker off, the Java checker is gone, and walk has no case for the checker's `CoercionInvocation` nodes, so it cannot take the static coercions | NEGATIVE-VERIFIED | implementation gap (walk) | `Specification/basic/conversions-coercions.tex`, "Coercion Resolution" | `ProjectFortress/tests/XXXCoercionStaticRungC.fss` | the foundations review's tenets evidence | siblings: 69. `walk` calls `setScala(false)` and leaves `fortress.compile.typecheck` false (`ProjectFortress/src/com/sun/fortress/Shell.java:422-424`, `:1277` at c124c6b65). With type checking on and Scala off, `StaticChecker.checkCompilationUnit` throws 'The Java version of the type checker is gone now.' (`ProjectFortress/src/com/sun/fortress/compiler/StaticChecker.java:229`). `grep -rl CoercionInvocation` over `interpreter/` finds no file. By reading; not run. With the checker on, walk would also meet its open departures (rows 470, 731) and the other components' errors (F-290). The reproducer: walk calls `f(B)` for `c: C = D`, not the static coercion's `f(A)` (P-59's limit). |
+
+### Row 1172
+
+rewritten
+
+| 1172 | `FileSupport`'s `ReadStream` declares `characters(): Generator[\String\]` where `File`'s `FileReadStream` gives `Generator[\Char\]`, so the compiled checker refuses every program that imports `File`, as microGPT's loader `FlatData` does; walk runs it | NEGATIVE-VERIFIED | library bug (library) | `basic/traits.tex`, "Method Declarations" | explorations/compile-ladder/plan-38/probes/ladder/W02FileRead.fss | plan-38 ladder probe | 'the return type of File.FileReadStream->Generator[\Char\] @ Library/File.fsi:84:5-90:8 should be a subtype of the return type of FileSupport.ReadStream->Generator[\String\] @ Library/FileSupport.fsi:100:5-106:8', the one error of the reproducer under `FORTRESS_LIBRARY=one` at f9aca7fa2d. The doc comment above `FileSupport.fsi:100` says characters, as `characters(n:ZZ32):Generator[\Char\]` beside it. F-290 counts it as `File`'s one error; the rehearsal met it in `FlatData` (`compile-ladder/plan-31/probes/switch-rehearsal.md`, section 4). |
+
+### Row 1079
+
+rewritten
+
+| 1079 | compiled, `array1[\RR64,n\]` makes the `Array1` classes of all eight number types at each new size `n`, since its `typecase` tests one arm after another, `RR64` last, and each test loads its arm's classes: 269 classes made for the arrays page's `Dot`, 153 for `Arr` | NEGATIVE-BOUNDED | design limit (library) | silent | explorations/reviews/arrays-primer-2026-11-17.md | the arrays teaching page's workers | Seen once, in the page's scratch tree (the reproducer, sections 6 and 11), by the loader's flag `fortress.bytecodes.expanded.directory`, which saves the classes it makes. `array1` (`Library/FortressLibrary.fss:2845-2856`; F-229) tests `__thrower[\Array1[\T,0,s0\]\]` against `() -> Array1[\X,0,s0\]` for the eight number types in turn, `ZZ32` first. `Dot`, over `Array1[\RR64,0,1000\]`, made `Array1⟦X,0,1000⟧` for all eight; `Arr`, at `ZZ32`, only `Array1⟦FZZ32,0,8⟧`. A size is part of an instance class's name, so each new size pays again. Its time is not measured. Not reproducible on main yet, where `Arr` and `Dot` stop at R-994 and R-1091 against the one library. The compiled path only. |

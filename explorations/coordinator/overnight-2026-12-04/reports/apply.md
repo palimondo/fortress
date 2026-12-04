@@ -782,3 +782,36 @@ The six chunks of round 2 of the re-sort (`runs/round2/`), at the curator's go o
   - after: `FACTS bytes=430173 chars=430023 entries=331 titles_bytes=49238 bold_chars=46979`
 - **Refusals.** None.
 - **Step 5.** `concepts.md` merged into `overnight-2026-12-04/CONCEPTS.md`, its section "For the skill writer" ("None found") appended to `tmp/overnight-12-04/for-skill-writer.md`; `queue.md` ("None") appended to `overnight-2026-12-04/QUEUE.md`; in the commit after this one.
+
+## r2-tree
+
+- **Verdict and ruling.** `tests/r2-tree/gate.md` (14:53 UTC): PASS WITH HOLDS F-235, FABLE no. No ruling due.
+- **Holds.** F-235 (the judge's, confirmed by K: gate 5, "The arrow memo is the team's" says more than its source), with F-365's claim 7 on the arrow memo, which stays in F-365. `final.apply` already leaves F-235 out, so `HOLD` stays empty. Its old line stands; its release is `queue.md` item 1.
+- **Adjusted.** Nothing: `apply.sh` ran as K wrote it. K tried it on scratch worktrees of `main` at `1f068ba65` and again at `33342640b`, after r2-owed landed; between `33342640b` and `12a09d823` FACTS, POSITIONS and the ledger did not change. The guard passed on `main` as it stood.
+- **Step 7.** Nothing owed: every round-1 chunk landed before the run's start, no other round-2 chunk writes an entry or a row of this one, and the plan's line that cuts F-365's claim 7 into F-235 lapses with F-235's hold.
+- **The chain** (head before `12a09d823`): `apply.sh`, `record.py check --base`, `ledger.py landing-check`, `check-index.sh` (no line gained by the apply). The output:
+
+    guard: held none; 6 entries, F-235, F-365 and 4 rows as at the start; F-365 holds its arrow-memo claim; 9 entry and decision pointers and 17 row pointers resolve
+    row 308: rewritten (825 characters); its earlier line is in fortress-gap-ledger-history.md
+    row 833: rewritten (1177 characters); its earlier line is in fortress-gap-ledger-history.md
+    row 1172: rewritten (947 characters); its earlier line is in fortress-gap-ledger-history.md
+    row 1079: rewritten (1108 characters); its earlier line is in fortress-gap-ledger-history.md
+    apply.py: 4 changes
+    F-373: rewritten
+    F-374: rewritten
+    F-112: rewritten
+    F-162: rewritten
+    F-283: rewritten
+    F-23: rewritten
+    ledger.py check: fortress-gap-ledger.md, 1251 rows, 0 fail the template
+    step 7: none owed; F-365's claim 7 on the arrow memo stays in F-365 while F-235 is held (queue.md, item 1)
+    apply.sh: done. Paths to commit, with the chunk folder (no logs, no *.done) and tests/r2-tree/:
+      explorations/coordinator/FACTS.md explorations/coordinator/FACTS-history.md
+      explorations/fortress-gap-ledger.md explorations/fortress-gap-ledger-history.md
+      explorations/coordinator/overnight-2026-12-04/runs/round2/r2-tree/ explorations/coordinator/overnight-2026-12-04/tests/r2-tree/
+
+- **Measures**, before and after (FACTS bytes, characters and entries; the openings' bytes by `facts-extract.sh 'titles:'`, and the bold openings' characters):
+  - before: `FACTS bytes=430173 chars=430023 entries=331 titles_bytes=49238 bold_chars=46979`
+  - after: `FACTS bytes=430909 chars=430759 entries=331 titles_bytes=49243 bold_chars=46984`
+- **Refusals.** None.
+- **Step 5.** `concepts.md` merged into `overnight-2026-12-04/CONCEPTS.md`, its section "For the skill writer" (three lines: `sources.md:238`, `library.md:62`, `tests-running.md:62`) appended to `tmp/overnight-12-04/for-skill-writer.md`; `queue.md` (three items; its item 3 is QUEUE.md's "Do F-112 and F-162 leave FACTS?", to be filed once) appended to `overnight-2026-12-04/QUEUE.md`; in the commit after this one.
