@@ -47,7 +47,7 @@ The `R-N` citation form and its tools (`3f67b6e21` to `1ba39d8f7`) and the rewri
 
 - 21:2x: his word on ask 4: "So ask 4 is better with the option 1 and that's what landed. So we are good, right?" The coordinator confirmed: the few words of whose a decision is stay beside a pointer in every entry, F-75, F-373 and F-374 included (REPORT.md, decision 4, option 1).
 
-- 21:5x: his word on ask 7 (one ledger row per part, or per family, for parts that only the switch-over closes): "I don't really care… What's less work and what the rush is until they get deleted at a switchover?" The coordinator's answer, taken: the least work; R-908, R-442 and R-463 stay as they are, and no exception is written into the one-defect rule.
+- 21:5x: his word on ask 7 (one ledger row per part, or per family, for parts that only the switch-over closes): "I don't really care… What's less work and what the risk is until they get deleted at a switchover?" ("risk" by his correction at 22:2x; the swipe keyboard wrote "Andreu" and "rush") The coordinator's answer, taken: the least work; R-908, R-442 and R-463 stay as they are, and no exception is written into the one-defect rule.
 
 ## Owed by the coordinator, small
 
