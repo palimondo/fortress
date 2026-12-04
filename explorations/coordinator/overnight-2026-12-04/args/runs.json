@@ -277,6 +277,12 @@
    "runId": "wf_0fbc2efc-a05",
    "args": "args/L08-fable-landing-judge.json, items widened: the branch heads and the second replay",
    "launched": "2026-12-04 04:00"
+  },
+  {
+   "name": "FJ harness",
+   "runId": "wf_65e74c51-69b",
+   "args": "args/FJ-harness.json",
+   "launched": "2026-12-04 04:05"
   }
  ],
  "agents": [
@@ -362,7 +368,8 @@
   {
    "name": "K harness",
    "brief": "briefs/K-chunk-gate.md",
-   "launched": "2026-12-04 03:41"
+   "launched": "2026-12-04 03:41",
+   "ended": "PASS WITH HOLDS F-283; FABLE yes; new 36 vs old 36"
   },
   {
    "name": "K numerals",
