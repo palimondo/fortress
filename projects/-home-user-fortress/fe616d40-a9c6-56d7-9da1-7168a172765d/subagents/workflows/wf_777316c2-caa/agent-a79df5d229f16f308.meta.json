@@ -1,0 +1,1 @@
+{"agentType":"workflow-subagent","isBuiltIn":true,"description":"R07-fable-pilot-gate R07-pilot-2","workflowPhase":"Chunks","spawnDepth":1,"requestShape":"foreground","requestNonInteractive":true,"model":"claude-fable-5-1","pickedEffortModel":"claude-opus-5-5","inWorkflowRun":true}
