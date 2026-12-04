@@ -210,7 +210,7 @@ Give each decision a default, the option that stands unless the curator picks an
 
 Under `explorations/coordinator/`:
 
-- `FACTS.md`: what is true of the project now.
+- `FACTS.md`: facts of the language and of the original tree as the revival changes it, and measurements of them. Facts of the platform and of the revival's own process belong in the skills.
 - `POSITIONS.md`: the curator's decisions about the project.
 - `FACTS-history.md` and `POSITIONS-history.md`: each entry's provenance and earlier lines.
 - `INDEX.md`: one line for each note.
@@ -272,7 +272,7 @@ At session start and after each compaction, take these steps in order. If the cu
 
 - `references/delegating.md`: before you brief, launch, watch or resume any worker.
 - `references/batch.md`: for a batch, from its preparation to its review.
-- `references/road.md`: for the order of the curator's questions, a fork, or idle time.
+- `references/road.md`: for the order of the curator's questions, a fork, idle time, or a plan to make the workers' commands faster.
 - `references/record.md`: before you edit FACTS, POSITIONS, INDEX, `FACTS-history.md` or `POSITIONS-history.md`.
 - `references/skill-rewrite.md`: when a skill is to change.
 - `references/analysis.md`: to measure the work, or find out what happened.
