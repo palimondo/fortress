@@ -1,0 +1,37 @@
+{
+ "kind": "facts",
+ "out": "/home/user/fortress/explorations/coordinator/overnight-2026-12-04/runs/round2/",
+ "stream": "r2-run-A",
+ "chunks": [
+  {
+   "name": "r2-integers",
+   "entries": [
+    "F-124",
+    "F-125",
+    "F-132",
+    "F-261",
+    "F-263",
+    "F-305",
+    "F-326",
+    "F-331",
+    "F-403",
+    "F-411",
+    "F-172"
+   ]
+  },
+  {
+   "name": "r2-numbers",
+   "entries": [
+    "F-79",
+    "F-342",
+    "F-345",
+    "F-67",
+    "F-268",
+    "F-315",
+    "F-140",
+    "F-322",
+    "F-332"
+   ]
+  }
+ ]
+}

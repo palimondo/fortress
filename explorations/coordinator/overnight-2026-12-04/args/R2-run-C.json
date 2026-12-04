@@ -1,0 +1,33 @@
+{
+ "kind": "facts",
+ "out": "/home/user/fortress/explorations/coordinator/overnight-2026-12-04/runs/round2/",
+ "stream": "r2-run-C",
+ "chunks": [
+  {
+   "name": "r2-tree",
+   "entries": [
+    "F-373",
+    "F-374",
+    "F-112",
+    "F-283",
+    "F-162",
+    "F-23",
+    "F-235",
+    "F-290",
+    "F-229"
+   ]
+  },
+  {
+   "name": "r2-owed",
+   "entries": [
+    "F-92",
+    "F-93",
+    "F-237",
+    "F-298",
+    "F-417",
+    "F-146",
+    "F-176"
+   ]
+  }
+ ]
+}
