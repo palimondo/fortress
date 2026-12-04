@@ -198,6 +198,23 @@ class EvidenceTest(unittest.TestCase):
         heads = re.findall(r'(?m)^## (.*)$', self.cites)
         self.assertTrue(heads and heads[-1].startswith('The entries that share terms'), heads)
 
+    # ---- a replay at a commit whose tools have no citations.py (written on 2026-12-02)
+
+    def test_worktree_without_citations(self):
+        old = tempfile.mkdtemp(prefix='test-evidence-old-')
+        try:
+            wt = os.path.join(old, 'wt')
+            shutil.copytree(self.dir, wt, ignore=shutil.ignore_patterns('run', '__pycache__'))
+            os.remove(os.path.join(wt, 'explorations/coordinator/tools/citations.py'))
+            out = os.path.join(old, 'run')
+            p = subprocess.run([sys.executable, EVIDENCE, '--root', wt, '--batch', BATCH, '--base', self.base, '--landing', self.landing,
+                                '--at', self.at, '--out', out], capture_output=True, text=True)
+            self.assertEqual(p.returncode, 0, (p.stdout + p.stderr)[-3000:])
+            with open(os.path.join(out, 'cites.md'), encoding='utf-8') as f:
+                self.assertEqual(f.read(), self.cites)
+        finally:
+            shutil.rmtree(old)
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -58,9 +58,13 @@ OUT = os.path.abspath(A.out)
 TOOLS = os.path.join(WT, 'explorations/coordinator/tools')
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, TOOLS)
+# A replay at a commit before citations.py was written (2026-12-02) finds it beside this script: the worktree's
+# own tools come first, and this one module, which only reads text, comes from the tree that runs the script.
+if not os.path.exists(os.path.join(TOOLS, 'citations.py')):
+    sys.path.append(os.path.dirname(HERE))
 import record as R      # noqa: E402  the worktree's own record.py: the form of FACTS, POSITIONS and their histories
 import ledger as L      # noqa: E402  the worktree's own ledger.py: the ledger's rows and cells
-import citations        # noqa: E402  the worktree's own citations.py: R-N and the prose forms of a row's citation
+import citations        # noqa: E402  the worktree's own citations.py (or, before it existed, this tree's): R-N and the prose forms of a row's citation
 
 COORD = 'explorations/coordinator/'
 LEDGER = 'explorations/fortress-gap-ledger.md'
