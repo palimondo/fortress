@@ -1,0 +1,4 @@
+A	copy q, whole entries, reader 1
+B	copy q, whole entries, reader 2
+C	copy p, whole entries, reader 2
+D	copy p, whole entries, reader 1
