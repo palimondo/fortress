@@ -296,6 +296,12 @@
    "runId": "wf_88f52f01-c88",
    "args": "args/FJ-classes.json",
    "launched": "2026-12-04 04:07"
+  },
+  {
+   "name": "FJ export",
+   "runId": "wf_88834042-d66",
+   "args": "args/FJ-export.json",
+   "launched": "2026-12-04 04:11"
   }
  ],
  "agents": [
@@ -376,7 +382,8 @@
   {
    "name": "K export",
    "brief": "briefs/K-chunk-gate.md",
-   "launched": "2026-12-04 03:41"
+   "launched": "2026-12-04 03:41",
+   "ended": "PASS WITH HOLDS F-235, R-308; FABLE yes; new 36 vs old 36"
   },
   {
    "name": "K harness",
