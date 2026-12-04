@@ -1,0 +1,5 @@
+Test r2-owed: which answer letter is which reader. Not for the grader.
+A: reader p1, copy p (old entries, /home/user/rt-r2-owed-p), whole entries
+D: reader p2, copy p (old entries, /home/user/rt-r2-owed-p), whole entries
+B: reader q1, copy q (new entries, /home/user/rt-r2-owed-q), whole entries
+C: reader q2, copy q (new entries, /home/user/rt-r2-owed-q), whole entries
