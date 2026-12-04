@@ -1,0 +1,5 @@
+Test r2-integers: which answer letter is which reader. Not for the grader.
+A: reader p1, copy p (old entries, /home/user/rt-r2-integers-p), whole entries
+C: reader p2, copy p (old entries, /home/user/rt-r2-integers-p), whole entries
+D: reader q1, copy q (new entries, /home/user/rt-r2-integers-q), whole entries
+B: reader q2, copy q (new entries, /home/user/rt-r2-integers-q), whole entries
