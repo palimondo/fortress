@@ -39,7 +39,7 @@ The `R-N` citation form and its tools (`3f67b6e21` to `1ba39d8f7`) and the rewri
 
 ## Decisions taken in the morning of 2026-12-04
 
-- 11:3x: his "OK" to option 1: the corrected landing workflow landed on main (fast-forward to a30f08e8e, pushed; the stub check 0 problems); the README's "the briefs change only at the curator's yes" stays. With it, his removal rule of 2026-12-03 runs at every landing (REPORT.md, decision 2, settled by this yes: the ask named it). The coordinator's proposal, not his word: put option 3 (drop the README clause) back to him after the first one or two live landings on the new chain, with how they went.
+- 13:2x: his "OK" to option 1 of the ask on the landing workflow (land as tested; the README's "the briefs change only at the curator's yes" stays): landed on main (fast-forward to a30f08e8e, pushed; the stub check 0 problems). The coordinator's reading, not his word: the branch runs his removal rule of 2026-12-03 at every landing (REPORT.md, decision 2), which the ask named in its context; his short OK accepts the gist, so confirm decision 2 with him in one line. The coordinator's proposal, not his word: put option 3 (drop the README clause) back to him after the first one or two live landings on the new chain, with how they went.
 
 ## Owed by the coordinator, small
 
