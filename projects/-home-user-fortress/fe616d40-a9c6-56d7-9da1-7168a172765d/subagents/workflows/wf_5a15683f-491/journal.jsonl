@@ -1,2 +1,3 @@
 {"type":"launched"}
 {"type":"started","key":"v2:1395996c3cc7975e8b2493f5489972042fc6d427e6bf446ca3b0d9c519ea2495","agentId":"a68a48293bb22de53","label":"fj-numerals FJ-numerals","phase":"Chunks"}
+{"type":"result","key":"v2:1395996c3cc7975e8b2493f5489972042fc6d427e6bf446ca3b0d9c519ea2495","agentId":"a68a48293bb22de53","result":"LAND WITH HOLDS F-345, R-327\nStep 7's repoints for F-73's claim 5: `sources.md:1190` stays as written (a provenance list, by final-repoint.md's own rule) and `sources.md:795` takes F-366 beside F-73, not in its place; item 209 and `sources.md:810` go to F-366 as the checker has them.\nDONE","remoteControlDeviceReport":false,"toolsUsed":["Bash","Read","Write","SubagentHandback"],"sessionId":"fe616d40-a9c6-56d7-9da1-7168a172765d"}
