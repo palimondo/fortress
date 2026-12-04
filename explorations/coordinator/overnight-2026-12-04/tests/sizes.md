@@ -46,3 +46,14 @@ Each by a bounded read at the base.
 - The record's own pointers the keys rest on: `review-queue.md` item 461 (R-962, no default) and item 592 (R-1064, default 1a); PLAN's lists of climb batch 6.5b (R-527, default as landed), 13 (R-683, default kept, gated; R-675, default no refusal), 17 (R-767, "Plan a solver of sizes, or leave the case deferred? Default: deferred") and 29 (R-962); P-40, P-55, P-85, P-87, P-173, P-180.
 
 One finding while checking, which changed a key: PLAN's list of climb batch 13 settles R-675 at "default no refusal, a test asserting today's value", so scenario 1's key does not offer R-675 as a row the rung could fix without a decision.
+
+## Pushing
+
+`main` was pushed with `git push origin main`. The atomic push of the three refs that `fortress-repo`'s committing part gives (`main`, `claude/worker-brief-fable-vnnuv8`, `blinded-fable`) was refused by the session's permission check, so the two mirror refs were not updated by this run.
+
+## The final message
+
+Chunk sizes: 6 scenarios (1 to 6), written at base 2f46eaf4e905b9880492c9246d30eb199f9c3609.
+1 F-140, F-129; 2 F-40, F-18; 3 F-136, F-376; 4 F-71, F-382, F-37; 5 F-146, F-176; 6 F-35, F-68, with P-40.
+Commit 1d85229b3 (the test, its key and this report), pushed to main; the mirror refs claude/worker-brief-fable-vnnuv8 and blinded-fable not pushed (the permission check refused the atomic push).
+DONE
