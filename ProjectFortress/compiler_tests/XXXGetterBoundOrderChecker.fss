@@ -1,0 +1,16 @@
+(* The type of a field read on a value whose bound has the field's getters at unrelated self types does not depend on the order in which the bound lists them; expressions/field-access.tex, section "Dotted Field Accesses". *)
+component XXXGetterBoundOrderChecker
+export Executable
+
+trait A
+  fld: ZZ32
+end
+trait B
+  fld: String
+end
+readAB[\X extends { A, B }\](x: X): ZZ32 = x.fld
+readBA[\X extends { B, A }\](x: X): ZZ32 = x.fld
+
+run(): () = println("PASS")
+
+end

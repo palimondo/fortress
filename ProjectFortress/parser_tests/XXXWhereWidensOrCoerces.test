@@ -1,0 +1,3 @@
+tests=XXXWhereWidensOrCoerces
+compile
+compile_err_contains=Syntax Error

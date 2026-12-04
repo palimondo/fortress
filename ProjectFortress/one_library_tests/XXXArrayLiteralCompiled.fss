@@ -1,0 +1,10 @@
+(* An array literal in a block compiles against the one library; expressions/aggregate.tex, section "Array Expressions". *)
+component XXXArrayLiteralCompiled
+export Executable
+
+run(): () = do
+  a = [1 2 3]
+  println("PASS")
+end
+
+end

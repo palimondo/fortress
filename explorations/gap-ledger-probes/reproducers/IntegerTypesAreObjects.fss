@@ -1,0 +1,9 @@
+(* ZZ is an object type in the library of either path, not a trait: a program's object cannot extend it. *)
+component IntegerTypesAreObjects
+export Executable
+
+object Mine extends ZZ end
+
+run(): () = println("ran")
+
+end

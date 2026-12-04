@@ -1,0 +1,11 @@
+(* A generic object may declare a coercion, with its own static parameter, from another instantiation of itself; conversions-coercions.tex, section "Coercion Declarations". *)
+component XXXGenericCoercionBetweenInstancesChecker
+export Executable
+
+object C[\T\](v: T)
+  coerce[\S extends T\](c: C[\S\]) = C[\T\](c.v)
+end
+
+run(): () = println("PASS")
+
+end

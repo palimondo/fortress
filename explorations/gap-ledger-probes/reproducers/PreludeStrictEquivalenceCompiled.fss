@@ -1,0 +1,17 @@
+(* Compiled under the compiler's prelude, === on RR64 and String answers by =: 0.0 === -0.0, a NaN === itself, and two equal strings built apart. *)
+component PreludeStrictEquivalenceCompiled
+export Executable
+
+run(): () = do
+  z: RR64 = 0.0
+  nz: RR64 = -z
+  nan: RR64 = z / z
+  a: String = "a"
+  x = a || "b"
+  y = a || "b"
+  println("zero " (z === nz))
+  println("nan " (nan === nan))
+  println("strings " (x === y))
+end
+
+end

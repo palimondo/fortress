@@ -1,0 +1,9 @@
+(* A component may declare a property at top level; tests.tex, section "Property Declarations". *)
+component XXXPropertyDeclTopLevel
+export Executable
+
+property squaresNonnegative = FORALL (x: ZZ32) x x >= 0
+
+run(): () = println("loaded")
+
+end

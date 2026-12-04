@@ -1,0 +1,15 @@
+(* Under walk, a generic method that an object declares, called with an argument outside its bound, stops with an InterpreterBug; declared in a trait, as in GenericMethodBoundTraitWalk, it gives a type error. *)
+component GenericMethodBoundObjectWalk
+export Executable
+
+trait Shape end
+object Holder()
+  pick[\T extends Shape\](x: T): ZZ32 = 1
+end
+
+run(): () = do
+  n: ZZ32 = 3
+  println(Holder().pick(n))
+end
+
+end

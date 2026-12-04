@@ -1,0 +1,3 @@
+tests=XXXGetterBoundOrderChecker
+compile
+compile_err_contains=File XXXGetterBoundOrderChecker.fss has 1 error.

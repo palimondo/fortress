@@ -1,0 +1,11 @@
+(* A coercion's where clause takes the constraint "T widens or coerces U"; conversions-coercions.tex, section "Coercion Declarations". *)
+component XXXWhereWidensOrCoerces
+export Executable
+
+object Wd[\T extends Number\]()
+  coerce(x: ZZ32) where { T widens or coerces ZZ32 } widens = Wd[\T\]()
+end
+
+run(): () = println("PASS")
+
+end

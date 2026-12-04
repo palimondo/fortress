@@ -1,0 +1,20 @@
+(* Two traits that extend different instantiations of one generic trait exclude each other, also where one extends its instantiation under a where clause that holds: overloads on them are valid; trait-parameters.tex, section "Where Clauses". *)
+component XXXConditionalParentExclusionChecker
+export Executable
+
+trait Fine end
+object Yes extends Fine end
+trait G[\T\] end
+trait P[\E\] extends { G[\ZZ32\] where { E extends Fine } } end
+trait Q[\E\] extends G[\String\] end
+object Pv extends P[\Yes\] end
+object Qv extends Q[\Yes\] end
+f(x: P[\Yes\]): ZZ32 = 1
+f(x: Q[\Yes\]): ZZ32 = 2
+
+run(): () = do
+  assert(f(Pv) + f(Qv), 3, "each object runs its own declaration")
+  println("PASS")
+end
+
+end

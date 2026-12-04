@@ -1,0 +1,3 @@
+tests=XXXConditionalParentExcludesChecker
+compile
+compile_err_contains=Types P[\\String\\] and B exclude each other.

@@ -1,0 +1,3 @@
+tests=XXXWideningCoercionModifier
+compile
+compile_err_contains=widens cannot modify a method, coerce

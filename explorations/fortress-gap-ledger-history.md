@@ -19925,3 +19925,99 @@ rewritten
 rewritten
 
 | 1008 | under walk, a reduction that writes no static argument is not instantiated by the declared type of a method's return, a field, a top-level variable or an assigned variable, as the checker instantiates it: `meth(): RR64 = SUM[j <- 0#4] huge(j)` over `ZZ32` elements of 2^30 raises `IntegerOverflow` | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/expressions/reductions.tex`, "Summations and Other Reduction Expressions" | `ProjectFortress/tests/XXXReductionDeclaredTypeMethodWalk.fss` | climb batch 32 rung C | siblings: R-716, R-717. Walk reads a declared type only at a local variable and a top-level or local function's return type (F-228), where the sum gives 4.294967296E9; elsewhere it sums at its elements' join, `ZZ32`, and converts after. The checker gives the reduction its expected type in each of these places and sums in `RR64` (`reductionApplication`, `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala:634` at e5c519a425). A call's argument is summed in the body's type on both. Under walk a getter, a field and an assignment overflow too, and a top-level variable stops the load. Workaround: write `SUM[\RR64\]`. |
+
+### Row 1254
+
+rewritten
+
+| 1254 | the parser refuses the `where` constraint `T widens or coerces U`, 'Syntax Error' at `coerces`, on both paths: its alternative `Type widens Type` comes first and takes `or` as the second type, so the alternative written for the form is never reached | NEGATIVE-VERIFIED | implementation gap (parser) | `basic/conversions-coercions.tex`, "Coercion Declarations" | `ProjectFortress/parser_tests/XXXWhereWidensOrCoerces.test` | the rows-by-reading run | `WhereConstraint` in `ProjectFortress/src/com/sun/fortress/parser/MayNewlineHeader.rats` lists `a1:Type w widens w a2:Type` before `a1:Type w widens w or w coerces w a2:Type`, at eb486e094. `bin/fortress compile` and walk on the test's program both give 'Syntax Error' at the column of `coerces`. The specification's own example, `Vector[\T\]`'s `coerce[\S extends Number\](x: Vector[\S\]) where {T widens or coerces S}`, stops there too. That `or` is read as a type is inferred from the column, not traced. |
+
+### Row 1240
+
+rewritten
+
+| 1240 | the compiled checker's readers of a type's parents, other than its subtype relation, ignore a conditional parent's `where` clause and see the parent at no instance: `TypeAnalyzer.ancestors`, read by `checkP` and the overloading checker's `above` | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/trait-parameters.tex`, "Where Clauses" | none | climb batch 18 rung X | The revised paragraph: the type "extends the entry's type exactly where the constraints hold". Through `parents`: `TypeAnalyzer.ancestors`, read by instantiation exclusion's `checkP` and the overloading checker's `above`, which lets a concrete method implement an abstract one. The readers of the clause itself, which apply the inherited `excludes` at every instance, are another row's. Listed, not changed, and none moved a result on the library: `explorations/compile-ladder/rung-checker-conditional-extension/REPORT.md` section 10. By reading. |
+
+### Row 1252
+
+rewritten
+
+| 1252 | the compiled checker's readers of a type's `extends` clause itself ignore a conditional parent's `where` clause and apply the inherited `excludes` clauses at every instance: `TypeAnalyzer.excludesClause`, `ExclusionOracle.transitivelyExcludes`, `TypeHierarchyChecker` | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/trait-parameters.tex`, "Where Clauses" | none | climb batch 18 rung X | siblings: R-1240. The revised paragraph: the type "extends the entry's type exactly where the constraints hold". Reading the clause itself: `TypeAnalyzer.excludesClause` and `ExclusionOracle.transitivelyExcludes`, and `TypeHierarchyChecker`'s checks. Listed, not changed, and none moved a result on the library: `explorations/compile-ladder/rung-checker-conditional-extension/REPORT.md` section 10. By reading. |
+
+### Row 1241
+
+rewritten
+
+| 1241 | Appendix I still says that the compiled checker's verdict on a trait between two closed traits that provides both declarations of a functional method can depend on the components it compiled before, a departure whose row is fixed | NEGATIVE-VERIFIED | implementation gap (specification) | `appendices/changes.tex`, "The Meet Rule for traits with comprises clauses" | none | FACTS re-sort | The sentence is `Specification/appendices/changes.tex:3785-3787`, "(row~547)", at 832988d7c. R-547 is fixed (`ec01be9f5`): the checker refuses `SkFnBetween` alone and after `CoverageReturnGood` in one JVM. The repair is text: cut the sentence, keeping the subsection's two departures that hold, R-487 and R-546. By reading. |
+
+### Row 1246
+
+rewritten
+
+| 1246 | the code generator has no case for an array comprehension `[ i \|-> e \| i <- g ]`: no file of `compiler/codegen/` names `ArrayComprehension`, so a comprehension that passed name resolution would not compile | NEGATIVE-VERIFIED | implementation gap (codegen) | `Specification/appendices/grammars/concrete-syntax.tex`, "Expressions Enclosed by Keywords or Symbols"; `Specification/preliminaries/overview.tex`, "Comprehensions" | none | the spec-to-implementation map | siblings: R-50. By reading, not run: `git grep -l ArrayComprehension -- ProjectFortress/src/com/sun/fortress/compiler/codegen/` is empty at b621bf97ad. No program reaches the code generator with one: the disambiguator has no case for `ArrayComprehension` and stops it first, on both paths (R-50). The preamble lists array comprehensions among the not-yet-supported features. Workaround: `array[\T\](n).tabulate(fn (i: ZZ32): T => e)`. |
+
+### Row 1247
+
+rewritten
+
+| 1247 | under walk, a generic method that an object declares, called with an argument outside its written bound, stops with an `InterpreterBug`, '** bug! Meet(Int, Shape) not a singleton: []', not a type error; declared in a trait, it fails with walk's type error, 'Cannot unify' | NEGATIVE-VERIFIED | implementation gap (walk) | `Specification-1.0-frozen/basic/types-vals-vars.tex:135-136`, "Relationships between Types" | none | climb batch 18 rung W's skeptic | siblings: R-471. The skeptic's probes `SkFail*`, not kept, captured both messages on both codes (`explorations/compile-ladder/rung-walk-trait-method-bounds/SKEPTIC.md`, `SkFail*`). Where the inference with conversion finds no instance, walk falls back to unification; for a trait's method it reads the trait's member environment and not the bound, the team's form. The object's message has R-471's form, an empty meet of the argument's type and a written bound, so its route is likely `abm.meetPut` (`interpreter/evaluator/EvaluatorBase.java`), by reading, not traced. The verdict, a refusal, is right; the message is an internal bug's. |
+
+### Row 1248
+
+rewritten
+
+| 1248 | under walk, two generic overloads of one name whose static parameters agree in name, kind and bounds share one symbolic instantiation, though their `where` clauses differ | NEGATIVE-VERIFIED | implementation gap (walk) | `Specification/advanced/overloading.tex`, "Declarations with Static Parameters" | none | climb batch 7b rung W | siblings: R-478. By reading, not run. The team's TODO marks it: "we risk identifying two functions whose where clauses are interpreted differently in two different environments" (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/FGenericFunction.java:49-51`, `getSymbolic`; the same in `GenericConstructor.java:172`, at a8e937ab8). No test or library declaration has such a pair. R-478's fix left this case, and its notes held it: a `where` clause is still not in the cache key. |
+
+### Row 700
+
+rewritten
+
+| 700 | the library's `LinearCongruential[\N\]` gives wrong numbers once a step overflows, for a modulus that does not divide 2^64: `random` and `perturbed` compute `(mult DOTTIMES widen(…)) DOTPLUS add`, which wraps at 64 bits since every `widen` gives `ZZ64`, and only then take `MOD modulus` | NEGATIVE-VERIFIED | library bug (library) | silent | none | wrap-dependent-code review | siblings: R-348, R-403. The object is generic in its modulus (`Library/Random.fss:226` at de6d905f5); `random` at `:239` and `perturbed` at `:245` wrap and then reduce, so the state agrees with the true one modulo `modulus` only where no step overflows or where `modulus` divides 2^64 (`widen` gives `ZZ64` on `ZZ32`, `ZZ64` and `ZZ`, `Library/FortressLibrary.fsi:586`, `:646`, `:699`). The library builds it only with 2^48 (`:256-257`), where it is right. By reading, not run: `explorations/reviews/wrap-dependent-code.md` section 11. |
+
+### Row 1113
+
+rewritten
+
+| 1113 | the compiled checker takes a field's getter, or its setter, by `min(Ordering.fromLessThan(smaller))` over the subtyping of their self types, a partial order, so where two of them have unrelated self types the one taken, and the field's type, follows the order of their list | CONTESTED | implementation gap (checker) | `basic/expressions/field-access.tex`, "Dotted Field Accesses" | none | climb batch 28 rung K | siblings: R-935. `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Common.scala:69` (getters) and `:82` (setters), at `e03ad90feb`: `grep -n fromLessThan` over `scala_src/` prints only these two lines. `min` is a fold and cannot throw; the checker's other orders by a partial order use `scala_src/useful/PartialOrder.scala`. By reading, not run; no program shows a consequence. The section types a field access by "its getter", and overloading resolution takes any of the most specific declarations (`basic/overloading.tex`, "Overloading Resolution"). Settles it: a program whose receiver has a field's getters on unrelated self types at different types. |
+
+### Row 1115
+
+rewritten
+
+| 1115 | the specification's integers chapter presents `ZZ` as a trait ("The trait ZZ", and its listing `trait ZZ`), where both libraries declare `ZZ`, `ZZ32`, `ZZ64`, `NN64` and `RR64` each a `value object`, as the curator decided, and the library chapter prints them so | NEGATIVE-VERIFIED | implementation gap (specification) | `basic-lib/basic-integers.tex`, "Integers" | none | climb batch 31b rung O | `Specification/basic-lib/basic-integers.tex:16`, `:106` and `:229`, at `e03ad90feb` (`grep -n trait` over the file prints them). The library chapter inputs the api that the build prints from the library's headers (`Specification/library/default-libraries.tex:27`), which shows `value object ZZ32` and the others (`Library/FortressLibrary.fsi:294`, `:518`, `:579`, `:649`, `:720`, at 832988d7c), so the specification shows `ZZ` both ways. By reading. |
+
+### Row 1253
+
+rewritten
+
+| 1253 | the specification's method entry for `⊽` (`NOR`) on `Boolean` describes `OR`, "returns false if both arguments are false; otherwise it returns true", against its own "(not or)" and the trait's property `(a NOR b) = NOT (a OR b)`, which the one library follows | NEGATIVE-VERIFIED | design limit (specification) | `basic-lib/booleans.tex`, "Booleans and Boolean Intervals" | none | climb batch 35b rung E's skeptic | The entry is `Specification/basic-lib/booleans.tex:293-294`, and the property `:76` and `:138`, at 832988d7c. The one library's `NOR` is `NOT (a OR b)` (`tests/BooleanOplusNandNorMajorityWalk.fss`). The repair is text: whether to correct the entry in the revision form is the curator's question, E.skeptic.3 of climb batch 35b's rung E in PLAN, with no default on record. No program gates a passage of the specification. By reading. |
+
+### Row 1245
+
+rewritten
+
+| 1245 | the code generator has no case for an array literal, as `[1 2 3]`, so a program with one does not compile, at the top level, in a block or as a field; walk builds a typed literal into a library array | CONTESTED | implementation gap (codegen) | `basic/expressions/aggregate.tex`, "Array Expressions" | none | the top-level array literal rung | By reading at a8e937ab8: `CodeGen` has no `forArrayElements` case, so its `defaultCase` throws 'Can't compile ...' (`sayWhat`); the `fortress-repo` skill's `references/compiler.md` lists the construct. No program in the tree compiles one, and the message was not observed. The checker side is its own row (R-1151, a numerals' literal at a declared number array type against the one library). |
+
+### Row 1244
+
+rewritten
+
+| 1244 | a class instantiated from a template that the code generator writes may hold one method twice, where two methods' descriptors differ in the template and become equal only at the instance: the class writer's check by name and descriptor does not see that case | CONTESTED | implementation gap (codegen) | `basic/traits.tex`, "Method Declarations" | none | the one-library run walls rung's skeptic | Unobserved: a limit that the worker and the skeptic named (`explorations/compile-ladder/rung-one-library-run-walls/SKEPTIC.md`, "The failure-mode question"), not a failure; no program in the tree shows it. The class writer keeps the record of each method's name and descriptor (`compiler/codegen/CodeGenClassWriter.java`). The specification asks that a valid program whose two declarations meet at an instance loads. |
+
+### Row 122
+
+rewritten
+
+| 122 | `property` declarations are unimplemented, at top level and inside an object | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/tests.tex`, "Property Declarations" | none | run-b2, run-b | siblings: R-125. At top level, named or not: `** bug! Not yet implemented: PropertyDecl at …:11.1`, from `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/IndexBuilder.scala:189` at c124c6b65. In an object, an uncaught `java.lang.Error: Not yet implemented` from `NI.nyi` at `IndexBuilder.scala:349`, with no source span. Seen under walk, which runs the checker's index builder, and by reading on the compiled path. Workaround: a Boolean function that a `test` function `assert`s. Probes `explorations/run-b2/probes/g1c_property{,_anon,_plain,_obj}.fss` (parent of `22ea0cd90`), `explorations/run-b/probes/c07_contracts_tests.fss` (parent of `ed6dafb52`); full text: history, R-122 |
+
+### Row 908
+
+rewritten
+
+| 908 | on the compiled path, until the switch-over, the prelude's `opr ===` answers floats and strings by `=`: at `RR64` and `RR32` `0.0 === -0.0` is `true` and a NaN `===` itself is `false`, and at `String` two equal strings built apart are `===` | NEGATIVE-VERIFIED | implementation gap (prelude) | `basic/objects.tex`, "Object Equivalence" | none | review any-carrier-2026-11-06 | The rule: "two binary words are strictly equivalent if and only if they contain the same bit pattern", and a string, a reference object, only with itself. The prelude declares `opr ===` at `RR64`, `RR32` and `String` as `a=b` (`Library/CompilerLibrary.fss:66-68`, at 832988d7c), and these answer before the one at `Any`; its text stays until the prelude goes. The helper `equality.sEquiv`, bound at `Any`, answers `0.0`/`-0.0` `false` and a NaN with itself `true` (`compiler_tests/StrictEquivalenceRuleCompiled.fss`). The string half is by reading. Walk answers both by the rule. Ends at the switch-over, when the one library's `SEQV` names the helper. |
+
+### Row 1237
+
+rewritten
+
+| 1237 | the compiled checker refuses a coercion with its own static parameter between two instantiations of one generic, `coerce[\S extends T\](c: C[\S\])` in `C[\T\]`, as a cyclic hierarchy: its acyclicity check reads the coercion's source by trait name only | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/conversions-coercions.tex`, "Coercion Declarations" | none | spec-refused-examples review | `TypeHierarchyChecker.checkAcyclicity` records a coercion's parameter type by its trait's name and drops its static arguments, so `C[\T\]`'s coercion from `C[\S\]` reads as `C` coercing from `C`: 'Cyclic type hierarchy: Type C transitively extends/coerces to itself.' (probe `AltCovariantCoerce`, gone, measured in `explorations/reviews/spec-refused-examples.md`, Idea 2, item 4, "A generic coercion between instantiations"). By that code the checker refuses the specification's own example, `Vector[\T\]` coercing from `Vector[\S\]` (inferred, not run). No team comment states the rule. Walk refuses the binding (R-513). |

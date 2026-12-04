@@ -1,0 +1,3 @@
+tests=XXXGenericCoercionBetweenInstancesChecker
+compile
+compile_err_contains=Cyclic type hierarchy: Type C transitively extends/coerces to itself.

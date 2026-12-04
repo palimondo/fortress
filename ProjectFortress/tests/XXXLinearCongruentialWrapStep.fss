@@ -1,0 +1,19 @@
+(* A step of LinearCongruential is (mult state + add) MOD modulus also where the product does not fit in 64 bits and the modulus does not divide 2^64; Random.fsi, object LinearCongruential. *)
+component XXXLinearCongruentialWrapStep
+export Executable
+import Random.{...}
+
+run(): () = do
+  m: ZZ64 = 1000003
+  a: ZZ64 = 4611686018427387903
+  c: ZZ64 = 11
+  s: ZZ64 = 999999
+  g = LinearCongruential[\ZZ64\](s, a, c, m)
+  got: ZZ64 = g.random()
+  za: ZZ = a.asZZ
+  zs: ZZ = s.asZZ
+  want: ZZ = (za zs + c.asZZ) MOD m.asZZ
+  assert(got.asZZ, want, "one step is (mult state + add) MOD modulus, computed in ZZ")
+end
+
+end

@@ -1,0 +1,16 @@
+(* Under walk, a generic method that a trait declares, called with an argument outside its bound, gives a type error, "Cannot unify"; declared in an object, as in GenericMethodBoundObjectWalk, it stops with an InterpreterBug. *)
+component GenericMethodBoundTraitWalk
+export Executable
+
+trait Shape end
+trait Picks
+  pick[\T extends Shape\](x: T): ZZ32 = 1
+end
+object Holder() extends Picks end
+
+run(): () = do
+  n: ZZ32 = 3
+  println(Holder().pick(n))
+end
+
+end
