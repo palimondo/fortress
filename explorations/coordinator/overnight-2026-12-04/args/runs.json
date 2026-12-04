@@ -99,6 +99,34 @@
    "args": "args/R03-fable-design.json",
    "launched": "2026-12-04 01:31",
    "main": "0fd21f12f"
+  },
+  {
+   "name": "L04w test-1 again",
+   "runId": "wf_6768af3b-073",
+   "args": "trial/test-1-l04w.json",
+   "launched": "2026-12-04 01:59",
+   "main": "e01ee29b2"
+  },
+  {
+   "name": "L04w test-2 again",
+   "runId": "wf_2c99904a-0a1",
+   "args": "trial/test-2-l04w.json",
+   "launched": "2026-12-04 01:59",
+   "main": "e01ee29b2"
+  },
+  {
+   "name": "L04w test-3 again",
+   "runId": "wf_a4461cf7-b53",
+   "args": "trial/test-3-l04w.json",
+   "launched": "2026-12-04 01:59",
+   "main": "e01ee29b2"
+  },
+  {
+   "name": "L04w replay-37b again",
+   "runId": "wf_cc6c8bc9-21b",
+   "args": "trial/replay-37b.json; the first replay moved to fortress-trial-L02/landing-37b-replay-L02",
+   "launched": "2026-12-04 01:59",
+   "main": "e01ee29b2"
   }
  ],
  "agents": [
@@ -120,6 +148,13 @@
    "name": "L04w",
    "brief": "briefs/L04w-landing-corrections.md",
    "launched": "2026-12-04 01:29",
+   "tier": "opus xhigh",
+   "ended": "01:5x, reports/L04w-landing.md; branch workflow-corrections-draft at 67f00894a"
+  },
+  {
+   "name": "R04",
+   "brief": "briefs/R04-tool-writer.md",
+   "launched": "2026-12-04 01:41",
    "tier": "opus xhigh"
   }
  ]
