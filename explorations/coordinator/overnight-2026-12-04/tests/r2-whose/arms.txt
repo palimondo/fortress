@@ -1,0 +1,5 @@
+Test r2-whose: which answer file is which reader. Not for the grader.
+A: copy p (old entries), whole-entry reader 2, /home/user/rt-r2-whose-p, /home/user/fortress/explorations/coordinator/overnight-2026-12-04/tests/r2-whose/grade/answers-A.md
+B: copy q (new entries), whole-entry reader 1, /home/user/rt-r2-whose-q, /home/user/fortress/explorations/coordinator/overnight-2026-12-04/tests/r2-whose/grade/answers-B.md
+C: copy q (new entries), whole-entry reader 2, /home/user/rt-r2-whose-q, /home/user/fortress/explorations/coordinator/overnight-2026-12-04/tests/r2-whose/grade/answers-C.md
+D: copy p (old entries), whole-entry reader 1, /home/user/rt-r2-whose-p, /home/user/fortress/explorations/coordinator/overnight-2026-12-04/tests/r2-whose/grade/answers-D.md
