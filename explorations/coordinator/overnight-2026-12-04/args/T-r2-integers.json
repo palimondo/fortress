@@ -1,0 +1,13 @@
+{
+ "name": "r2-integers",
+ "dir": "/home/user/fortress/explorations/coordinator/overnight-2026-12-04/tests/r2-integers/",
+ "p": "6c2502b6a",
+ "apply": "/home/user/fortress/explorations/coordinator/overnight-2026-12-04/runs/round2/r2-integers/",
+ "readers": 2,
+ "questions": [
+  "/home/user/fortress/explorations/coordinator/overnight-2026-12-04/tests/r2-integers/questions.md"
+ ],
+ "key": [
+  "/home/user/fortress/explorations/coordinator/overnight-2026-12-04/tests/r2-integers/key.md"
+ ]
+}

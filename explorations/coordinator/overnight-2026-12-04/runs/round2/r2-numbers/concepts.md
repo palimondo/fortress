@@ -1,0 +1,30 @@
+<!-- The terms that the entries of the re-sort's round-2 chunk "r2-numbers" use and that a reader needs defined for every worker, with where each should be defined; and the skill sentences that the chunk finds false. -->
+
+# Concepts
+
+- **numeral type** and **the four numbers**: the compile-time type of a numeral, `NaturalNumeral[\n, r, v\]` or `RadixPointNumeral[\n, m, r, v\]`. Its static arguments are the digit count `n`, the digits after the radix point `m`, the radix `r`, and the digits read as one integer `v`. `NaturalNumeral` has no `m`, so it has three of the four. Each is a `nat` parameter. Used by F-79, F-342, F-345 and F-67. Define in the `fortress-repo` core, "Numbers".
+- **static numerals**: the numeral design of P-174 and P-176, with the numeral types. Used by F-345. Define with "numeral type".
+- **bounded number type**: a number type of fixed range: `ZZ32`, `ZZ64`, `NN32`, `NN64`, `RR32` and `RR64`, not `ZZ` or `QQ`. Used by F-342. Define in the `fortress-repo` core, "Numbers".
+- **a numeral's conversion in ranking**: how the checker counts a numeral's conversion into its default when it ranks declarations at a call (as no coercion). Used by F-342. Define in the `fortress-repo` core, "Numbers", beside the numeral exception that it already states.
+- **rung** and **a rung's judge**: one unit of the revival's work, with its report under `compile-ladder/rung-*/`, and the reviewer that rules on it. Used by F-345 and F-332. Define in the short orientation that replaces the revival part.
+- **walk's world**: the checker checking the interpreter's library, in the count and distance stages and in a compile under the one library's selection; its table reads Java types as that library's. Used by F-322 and F-332. Define in `compiler.md`, "Natives".
+- **an `XXX` test whose program is refused by design**: a test that passes because the right answer is a refusal, and that stays when no defect is fixed. Used by F-140. Define in `tests-writing.md`, "`XXX` test".
+- **the `test` modifier**: what a function or method declared `test` is, and how `fortress test` runs it. Used by F-315's new entry. Define where the skill names `fortress test`.
+- **fold** (a folded constant, a folded quotient): the desugarer's computation of a static expression of numerals alone into one constant before the checker runs. An integer quotient folds to `n / d`, a `QQ` by default; a quotient with a radix-point operand folds to a decimal numeral or `p.0 / d`, an `RR64` by default. Used by F-342 and F-345. Define in the `fortress-repo` core, "Numbers".
+- **default** (a numeral's default type): the type that a numeral takes where no place fixes a type: `ZZ32`, `ZZ64` or `ZZ` by value, `RR64` with a radix point. Used by F-342, F-345 and F-140. Define in the `fortress-repo` core, "Numbers".
+- **size**: a `nat` or `int` static parameter, or a static argument for one. Used by F-67 and F-140. Define in the `fortress-repo` core, "Static parameters".
+- **the switch-over**: the planned change by which the one library becomes the compiled path's prelude and the compiler's own prelude files are deleted. Used by F-322. Define in the short orientation that replaces the revival part.
+- **the count and distance stages**: the measures that check the one library with the compiled checker and count its refusals. Used by F-322. Define in the short orientation that replaces the revival part.
+- **native helper** and **binding**: a static Java method in `nativeHelpers` that a library declaration binds to, and that declaration. Used by F-322 and F-332. Define in the `fortress-repo` area part on natives (`interpreter.md` and `compiler.md`, "Natives").
+- **the one library's selection**: the compiled path's mode that reads the one library in place of the compiler's prelude. Used by F-332 and F-315's new entry. Define in the `fortress-repo` core, beside "one library".
+- **RTTI class**: the run-time class that the code generator emits for each type, with an `ONLY` field for a type with no static arguments. Used by F-268. Define in `compiler.md`.
+- **"reaches a type, a name or a value"** (added by the judge, from the second cold read): P-40's words for where a size that inference leaves unknown becomes an error. A declaration may declare a size that none of its types uses, and pass; a call that cannot fix a size of the declaration that it would choose is refused (P-40). Used by F-67. Define with P-40's rule in the core's "Static parameters".
+- **`consume`** (added by the judge, from the second cold read): the method of the library's trait `Consumable` (`Library/Stream.fsi`) that marks a reader consumed; any later operation on it raises `IOFailure`, 'Performed operation on consumed reader' (`FortressBufferedReader.whenUnconsumed`). Used by F-332. Define in `library.md`, beside the I/O streams.
+
+## For the skill writer
+
+- `.claude/skills/fortress-repo/references/compiler.md:109`: "In a compile, it reads ... `String` as `JavaString`". That holds against the prelude only. Under the one library's selection a compile reads a helper's Java `String` as the one library's `String`, as the count and distance stages do (`NamingCzar.fortressTypeForForeignJavaType`, `Shell.useCompilerLibraries`; F-322).
+- `.claude/skills/fortress-repo/references/tests-writing.md:12-13`: "`XXX` test ... fails today ... red when the defect is fixed". The record also gates a refusal that is the right answer by an `XXX` test that stays (F-140).
+
+- `.claude/skills/fortress-repo/references/compiler.md:84`: "An abbreviated type is a short form, such as `RR64[3]` for an array type." An array type reaches the code generator as `Array1` to `Array3` or `Matrix`, so the abbreviated type that the code generator refuses in an `extends` clause is one with a dimension or a unit (F-268, R-26).
+- `.claude/skills/fortress-repo/references/compiler.md:84`: "With a tuple that holds `Any` there, the code generator crashes (ledger R-889)." R-889 is fixed; `Holder[\(Any, ZZ32)\]` compiles and runs, and the open crash is an element that is itself a tuple or an arrow (F-268, R-1158).

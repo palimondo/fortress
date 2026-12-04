@@ -1,0 +1,13 @@
+{
+ "name": "r2-numbers",
+ "dir": "/home/user/fortress/explorations/coordinator/overnight-2026-12-04/tests/r2-numbers/",
+ "p": "6c2502b6a",
+ "apply": "/home/user/fortress/explorations/coordinator/overnight-2026-12-04/runs/round2/r2-numbers/",
+ "readers": 2,
+ "questions": [
+  "/home/user/fortress/explorations/coordinator/overnight-2026-12-04/tests/r2-numbers/questions.md"
+ ],
+ "key": [
+  "/home/user/fortress/explorations/coordinator/overnight-2026-12-04/tests/r2-numbers/key.md"
+ ]
+}
