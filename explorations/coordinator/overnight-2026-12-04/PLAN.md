@@ -99,3 +99,9 @@ Each is the planner's, not the curator's; the coordinator may take another befor
 - `make-args.py`: the arguments of the scenario authors, the plans, the tests, the test of the whole and the Fable chunk judges; its `VALUE` orders the chunks by citations of their entries in the skills, the briefs of climb batches 30 to 37b, PLAN and the review queue.
 - `args/`: S01, P01, the pilot's test, R03, R07, LF1 and L08 written; R04 writes R05's and the chunk runs'; `runs.json`, the coordinator's.
 - The briefs and the other files of this folder have no INDEX lines of their own: this plan's line covers them.
+
+## The coordinator's notes at G2 (01:59 UTC)
+
+- R06 runs without `--openings`: R04's briefs no longer ask for each entry's "opening with its main limit", which arm B needs (R04's report, "For you").
+- The applier's launch lines add: "Step 5: a chunk's `concepts.md` section 'For the skill writer' goes to `tmp/overnight-12-04/for-skill-writer.md`, not into the concepts list."
+- R04's six points for the curator are in its report, "Waits for the curator"; the morning report names them.

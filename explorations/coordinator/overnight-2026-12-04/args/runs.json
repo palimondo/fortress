@@ -127,6 +127,41 @@
    "args": "trial/replay-37b.json; the first replay moved to fortress-trial-L02/landing-37b-replay-L02",
    "launched": "2026-12-04 01:47",
    "main": "e01ee29b2"
+  },
+  {
+   "name": "R05 pilot-2",
+   "runId": "wf_873f8fd2-d16",
+   "args": "args/R05-pilot-2.json",
+   "launched": "2026-12-04 01:57",
+   "main": "832988d7c"
+  },
+  {
+   "name": "C-run-A",
+   "runId": "wf_c27186ca-f33",
+   "args": "args/C-run-A.json",
+   "launched": "2026-12-04 01:57",
+   "main": "832988d7c"
+  },
+  {
+   "name": "C-run-B",
+   "runId": "wf_6a765b5a-a59",
+   "args": "args/C-run-B.json",
+   "launched": "2026-12-04 01:57",
+   "main": "832988d7c"
+  },
+  {
+   "name": "C-run-C",
+   "runId": "wf_224f6b3c-8e6",
+   "args": "args/C-run-C.json",
+   "launched": "2026-12-04 01:57",
+   "main": "832988d7c"
+  },
+  {
+   "name": "C-run-D",
+   "runId": "wf_b829933c-cd1",
+   "args": "args/C-run-D.json",
+   "launched": "2026-12-04 01:57",
+   "main": "832988d7c"
   }
  ],
  "agents": [
@@ -155,7 +190,14 @@
    "name": "R04",
    "brief": "briefs/R04-tool-writer.md",
    "launched": "2026-12-04 01:41",
-   "tier": "opus xhigh"
+   "tier": "opus xhigh",
+   "ended": "832988d7c, reports/R04-tool-writer.md"
+  },
+  {
+   "name": "L04 skill writer",
+   "brief": "briefs/L04-skill-writer-task.md",
+   "launched": "2026-12-04 01:57",
+   "tier": "headless opus, worktree /home/user/fortress-skills-1204 on skills-2026-12-04 at 832988d7c, log tmp/L04-writer.log there"
   }
  ]
 }
