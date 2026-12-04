@@ -1,0 +1,5 @@
+# test integers: answer letter -> reader
+A: copy q (new entries), reader 2, whole entries; worktree /home/user/rt-integers-q
+B: copy q (new entries), reader 1, whole entries; worktree /home/user/rt-integers-q
+C: copy p (old entries), reader 1, whole entries; worktree /home/user/rt-integers-p
+D: copy p (old entries), reader 2, whole entries; worktree /home/user/rt-integers-p
