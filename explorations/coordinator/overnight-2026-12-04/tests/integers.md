@@ -48,3 +48,14 @@ None of these is a claim of a key; each is noted where a key meets it, for the w
 - The scenarios are numbered I1 to I6, not continuing the record test's 13 to 17, since six chunks write tests tonight.
 - I3's key keeps the line (c) in the walk test, with its message corrected, because F-261 says no test checks it; it does not rest on the reading that `zero^unsigned(k)` is 0, which the key states only as a note.
 - I5's key treats the specification's `NOR` slip as the coordinator's to record for a specification rung, since no row holds it and an APL rung does not edit the specification; either a row or a line on the specification's list scores.
+
+## Pushing
+
+`main` was not pushed: `git log origin/main..main` listed other workers' commits of the night beside this run's, twice, and the committing rule pushes only one's own commits.
+
+## The final message
+
+Chunk integers: 6 scenarios (I1 to I6), written at base 4858da4d8e4fa1e121ab551b5164081767d8f80f.
+I1 F-124, F-125, F-132; I2 F-131, F-139, F-324; I3 F-263, F-261, F-172; I4 F-280, F-324, F-326; I5 F-403, F-411; I6 F-379, F-388.
+Commit 5d477cb37 (the test, its key and this report), not pushed: other workers' unpushed commits were on main.
+DONE
