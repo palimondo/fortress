@@ -55,3 +55,5 @@ None of these is a claim of a key; each is noted for the writer and the judge of
 
 Chunk arrays: 6 scenarios (8, 9, A1 to A4), written at base 2f46eaf4e905b9880492c9246d30eb199f9c3609.
 8 F-229, F-151; 9 F-279, F-264; A1 F-90, F-133, F-170; A2 F-156, F-157, F-152; A3 F-317, F-159, F-229; A4 F-276, F-249, F-83.
+Commit f7a705afc (the test, its key and this report), pushed.
+DONE
