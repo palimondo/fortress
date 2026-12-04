@@ -43,6 +43,8 @@ The `R-N` citation form and its tools (`3f67b6e21` to `1ba39d8f7`) and the rewri
 - 13:3x: his "1" to the ask on his removal rule: it runs at every landing, as the landed branch and the skills (`coordinator` `references/record.md`) word it (REPORT.md, decision 2).
 - 13:4x: his "2" to the ask on round 2: it runs with its tests cut to the 28 scenarios that quote a round-2 entry (about 11M Opus, up to 1.5M Fable). Runs and IDs: `overnight-2026-12-04/args/runs.json`. Per chunk when it is judged: its test (`make-args.py test <chunk> 6c2502b6a runs/round2/<chunk>/ --questions tests/<chunk>/questions.md --key tests/<chunk>/key.md`), its K (lines as at night, with R07's section 5), FJ where K says FABLE yes, then an applier (A-apply.md, Wait for more). The coordinator's proposal, not his word: put option 3 (drop the README clause) back to him after the first one or two live landings on the new chain, with how they went.
 
+- 15:1x: his word on ask 4: "So ask 4 is better with the option 1 and that's what landed. So we are good, right?" The coordinator confirmed: the few words of whose a decision is stay beside a pointer in every entry, F-75, F-373 and F-374 included (REPORT.md, decision 4, option 1).
+
 ## Owed by the coordinator, small
 
 - `writer.md`'s sentence that stops new positive rows needs his yes (the ledger pass's README).
