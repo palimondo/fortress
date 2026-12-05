@@ -202,3 +202,12 @@ The compiled path prints two spaces because the prelude joins the two strings wi
 - *Way B*: the plain declaration stays a candidate beside the instances, and the most specific runs. Sources: the chapter's applicability rules, which ignore static arguments (`:135-136`, `:191-192`, `:232-234`); the dispatch paragraph (`:312-315`); the compiled run time (section 4); the library's commented call of 2008 (`Library/Generator2.fss:73-84`). It changes walk's top-level factory and its dotted call. The checker's static type stays the generic instance's, which the Return Type Rule keeps above the plain one's.
 - *Which keeps today's behaviour*: neither. As landed, walk stops at the dotted call and the two paths differ at the top-level call.
 - *microGPT*: no model line changes under either way (section 2, "What follows", item 5).
+
+## 7. Applied
+
+On the coordinator's word, the coordinator took way A for R-744 and this report's reading of R-1120; neither is the curator's question. The record changes landed in the commit after this report's first one:
+
+- **The gap ledger.** R-1257 was added, the compiled run time's dispatch to the plain declaration, in section 5 of the ledger. R-744 and R-1120 were rewritten in section 2's and section 3's words. In the rows, the words "P-26" became the substance in words ("the team's stated rule", "the team's later word"), since a row names no entry, and `R-NEW` became `R-1257`. The new row's notes also give walk's file by its full path.
+- **FACTS.** F-433, "A call that writes static arguments reaches only the declarations of its name whose static parameters take those arguments, in number and kinds", is new in "Landed semantics". No entry owned the subject: F-253 and F-405 hold walk's calls that write no static argument and its generic dotted methods.
+- **PLAN.** The two items under "Climb batch 35b, listed for his review" are each one line, a default that informs him. Their earlier texts are in `PLAN-history.md`, "The owed checks of climb batch 35b, 2026-12-05".
+- **The two points by reading only** (the overview's `XOR`, `Literal.rats:440-442`; section 5, "Defects") have no row. A worker reproduces them.
