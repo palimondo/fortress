@@ -6,7 +6,7 @@
 # passes compiled by its own verdict: the program as a path under ProjectFortress/, the library "one"
 # (FORTRESS_LIBRARY=one) or "prelude" (the compiler's own). The gate's list is
 # explorations/compile-ladder/gate/suite-compiled.tsv. Each listed program whose file exists is compiled and run
-# under its library. Each program of ProjectFortress/tests/ that git diff --diff-filter=AM <base> HEAD names and
+# under its library. Each program of ProjectFortress/tests/ that git diff --diff-filter=AMR <base> HEAD names and
 # the list does not hold, a candidate, is tried under both libraries; with "-" for <base> there is none.
 # judge.py beside this script judges each by its own verdict, as the suite's harness judges it under walk, never
 # against an earlier run, writes <out-dir>/verdicts.tsv and <out-dir>/list.tsv (the list after this run, which
@@ -39,9 +39,10 @@ export JAVA_HOME=/usr/lib/jvm/java-25-openjdk-amd64 PATH="/usr/lib/jvm/java-25-o
 unset JAVA_TOOL_OPTIONS FORTRESS_LIBRARY FORTRESS_CACHES
 mkdir -p "$W/prelude/root" "$W/one/root" "$O"
 
-# The candidates: the programs of ProjectFortress/tests/ added or changed since <base> that the list does not
-# hold, less the files the harness does not run as tests (FileTests.interpreterSuite).
-{ [ "$BASE" = - ] || git diff --name-only --diff-filter=AM "$BASE" HEAD -- ProjectFortress/tests ; } \
+# The candidates: the programs of ProjectFortress/tests/ added, changed or renamed since <base>, a rename by its
+# new name, so that a program promoted with git mv is tried again, that the list does not hold, less the files the
+# harness does not run as tests (FileTests.interpreterSuite).
+{ [ "$BASE" = - ] || git diff --name-only --diff-filter=AMR "$BASE" HEAD -- ProjectFortress/tests ; } \
     | sed -n 's|^ProjectFortress/\(tests/[^/]*\.fss\)$|\1|p' \
     | grep -v -E '(Syntax|DynamicSemantics|Satisfiability)\.fss$|GenomeUtil' \
     | grep -v -x -F -f <(grep -v '^#' "$LIST" | cut -f1) > "$W/candidates.txt"
