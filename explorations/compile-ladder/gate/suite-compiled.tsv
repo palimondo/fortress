@@ -19,6 +19,7 @@ tests/AnyNativesIntrinsicWalk.fss	one
 tests/AsExprSimple.fss	prelude
 tests/AsIfCallsWalk.fss	prelude
 tests/AsIfOverloadedMethodWalk.fss	one
+tests/AsIfTupleWalk.fss	one
 tests/AsRR64GetterWalk.fss	one
 tests/BadEncloser.fss	one
 tests/BooleanEquivalenceWalk.fss	one
@@ -147,6 +148,7 @@ tests/OverloadWithSuperExcludes.fss	one
 tests/OverloadZZ32BesideUserTraitWalk.fss	prelude
 tests/OverloadedGenericValueBoundWalk.fss	prelude
 tests/OverrideInTraitWalk.fss	prelude
+tests/PostfixAfterExponentiation.fss	one
 tests/PowChooseLcmRungE.fss	one
 tests/QQPowerExponent.fss	one
 tests/RR32MixedRungF.fss	one
