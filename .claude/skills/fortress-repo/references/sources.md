@@ -1740,3 +1740,13 @@ The other parts, brought in line with the same landing by the writer from the la
 - `library.md`, the `SUM` bullet: "or a declared type" added beside the written static argument, so that it agrees with `revival-changes.md`'s R-436 bullet. R-436's claim; climb batch 37's orientation judgement, "Conditions of the install", item 3.
 - `tests-writing.md`, "Where a test goes", the refusal at load: "a phase before the run" became "a phase after the parse and before the run". F-383 as narrowed at the landing; R-1160.
 - `build-and-caches.md`, the parser directory: a run deletes it when its JVM exits, and a JVM killed with SIGKILL leaves it, so the removal stays. Ledger R-702, fixed by `e3623bfec`; `RatsUtil.getTempDir`'s shutdown hook (`RatsUtil.java:141-143`); F-203; the review's Part 1, finding 3.
+
+The cold read of these changes, 2026-12-05 (`explorations/compile-ladder/climb-batch-37/skills/cold-read.md`), its flags settled by the writer.
+
+- `build-and-caches.md`: the parser directory's term keeps only where the run makes it; the deletion at exit and the SIGKILL case stated once, before the removal; the history of the full disk cut. `RatsUtil.java:141-143`; R-702.
+- `compiler.md`, "What the compiled path cannot compile yet": R-1158's crash named by a tuple's element type and an arrow's parameter or result type, with the row's example. `CodeGen.java:6750-6759`, `:6773-6788`; R-1158.
+- `compiler.md`, "Natives": the skip is of a method declared `private`; package-private and protected methods are wrapped. `FortressMethodAdapter.visitMethod` (`compiler/nativeInterface/FortressMethodAdapter.java:262`), which tests `ACC_PRIVATE` only; F-106.
+- `compiler.md`: the blank line before "The checker's gaps" restored.
+- `library.md`, "Designing a change": "value parameter" defined at its first use, since its definition went with the deleted trap; `hidden` and `settable` defined; "its place" became "its position in the parameter list". `Specification/basic/traits.tex:736-745`; F-282.
+- `library.md`, the `SUM` bullet, and `revival-changes.md`, R-436's bullet: "written or declared" made to modify the static argument; `library.md`'s "that declared type" points to the type that walk reads, named in the sentence before. R-436; `revival-changes.md`, "Where a reduction's bound names its parameter".
+- `revival-changes.md`, "Implementation limits": the bold sentence states the specification's rule for `[:b:c]`, and walk's departure follows it with its row. `Specification/basic/expressions/ranges.tex:123-126`; R-609.

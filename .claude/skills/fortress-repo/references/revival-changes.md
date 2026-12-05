@@ -125,7 +125,7 @@ At a method's return type, a field, a top-level variable and an assignment, the 
 
 - with no declared type, an empty `SUM` gives the integer 0 (R-716);
 - a comprehension inside another clause form is built at its elements' run-time types (R-717);
-- at a group that is not a number type, written or declared, an empty or filtered `SUM` ends in `CastError` (R-436).
+- where the static argument, written or declared, is not a number type, an empty or filtered `SUM` ends in `CastError` (R-436).
 
 **A reduction without an identity lifts its elements to `Maybe[\R\]` inside the reduction.** `BIG MIN`, `BIG MAX` and the string reduction `BIG //` extend `AssociativeReduction[\R\]`, whose `simpleJoin` takes and answers `R`. `BIG MAX` over a generator still answers `R`. Walk refuses at load a reduction without static parameters that declares `simpleJoin` at `Any` or untyped. A generic one fails at its first join. The team's tests declare `simpleJoin` so: do not copy them.
 
@@ -135,4 +135,4 @@ At a method's return type, a field, a top-level variable and an assignment, the 
 
 **Write every parameter type.** The compiled checker refuses a parameter without a type, "Missing parameter type for", unless the exported api's declaration gives the type. Walk runs it, except in a method that implements an abstract one (R-405). A component's function that leaves out its return type takes the api's declaration at its parameter types. With none or several, the checker types the body.
 
-**An implicit strided subscript `[:b:c]` takes the wrong elements under walk, with no error (R-609).** On an array, a list or a string, the interpreter's library completes `:b:c` by counting back from `b` in steps of `c`. The specification counts from the left end of the subscripted axis, as `l:b:c`. So `"abcdef"[:3:2]` is `"bd"`, not `"ac"`.
+**An implicit strided subscript `[:b:c]` counts from the left end of the subscripted axis, as `l:b:c`.** So `"abcdef"[:3:2]` is `"ac"`. On an array, a list or a string, the interpreter's library counts back from `b` in steps of `c` instead, with no error, so walk gives `"bd"` (R-609).
