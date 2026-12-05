@@ -44,6 +44,10 @@ His asks, in order: (1) a fix for the page of `fortress-repo` changes; (2) to (5
 
 The `R-N` citation form and its tools (`3f67b6e21` to `1ba39d8f7`) and the rewrite (`cc54e4009`, 78K citations); 51 ledger rows split, one defect per row, new rows up to R-1236 (`38a6ea0d1`); small fixes (`b3b864c41`); both skills with his held rules of 2026-11-19 to 2026-12-01 (`9b01c52ca` to `bfbc8cf6a`); reports: the workflow-correction map, the rules test, the sorting map refresh, the row mentions, the positive rows, the five landing drafts (local branch `workflow-corrections-draft`, worktree `/home/user/fortress-workflow-drafts`, head `f211abe77`, every word in `process-engineering/workflow-correction-drafts-2026-12-02.md`).
 
+## Decisions of 2026-12-05
+
+- About 13:5x UTC: no go for climb batch 38 yet. His words: "No go for the batch ... yet. ... I'm now back and want to supervise you more closely." And: "the record has to be brought up to date before the next batch goes." He believes the skill's update was paused for more than the last batch ("at least 3 runs across 2 batches"); a scout checks which landings' after-steps are owed.
+
 ## Decisions taken in the morning of 2026-12-04
 
 - 13:2x: his "OK" to option 1 of the ask on the landing workflow (land as tested; the README's "the briefs change only at the curator's yes" stays): landed on main (fast-forward to a30f08e8e, pushed; the stub check 0 problems). The coordinator's reading, not his word: the branch runs his removal rule of 2026-12-03 at every landing (REPORT.md, decision 2), which the ask named in its context; his short OK accepts the gist, so confirm decision 2 with him in one line.
