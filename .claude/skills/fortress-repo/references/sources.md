@@ -1750,3 +1750,11 @@ The cold read of these changes, 2026-12-05 (`explorations/compile-ladder/climb-b
 - `library.md`, "Designing a change": "value parameter" defined at its first use, since its definition went with the deleted trap; `hidden` and `settable` defined; "its place" became "its position in the parameter list". `Specification/basic/traits.tex:736-745`; F-282.
 - `library.md`, the `SUM` bullet, and `revival-changes.md`, R-436's bullet: "written or declared" made to modify the static argument; `library.md`'s "that declared type" points to the type that walk reads, named in the sentence before. R-436; `revival-changes.md`, "Where a reduction's bound names its parameter".
 - `revival-changes.md`, "Implementation limits": the bold sentence states the specification's rule for `[:b:c]`, and walk's departure follows it with its row. `Specification/basic/expressions/ranges.tex:123-126`; R-609.
+
+## Climb batch 37b's landing, 2026-12-05
+
+The orientation update of climb batch 37b admitted no entry, so nothing was installed in `revival-changes.md`. The other parts, brought in line with the landing:
+
+- `interpreter.md`, "How walk evaluates a program", a generic function as a value: a top-level variable declared with the arrow type now receives the instance, beside a local one; the departure's bullet keeps the field and the return type, with R-1036's example `pick()`. F-367; R-1019, fixed at `7ae58b5ef`; `tests/GenericFunctionTopLevelVariableWalk.fss`.
+- The same section, walk's departures on numbers: the bullet on a numeral type as a static parameter's bound or a `typecase` arm's type cut, since walk now refuses both at load. R-1135, fixed at `7ae58b5ef`; F-341; `interpreter/evaluator/BuildEnvironments.java:1229-1239`; `tests/NumeralTypeBoundWalk.fss`, `NumeralTypeTypecaseWalk.fss`.
+- The same section, walk's departures at bindings: the bullet on a block's `var` bound to an array literal, and its workaround, cut, since the `var` is now mutable; R-1025's bullet became the paragraph's one sentence. F-368; R-1024, fixed at `6fdfb985d`; `tests/ArrayLiteralLocalVar.fss`.

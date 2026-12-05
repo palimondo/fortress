@@ -13,9 +13,9 @@ After the phases (`SKILL.md`, "The phases"), walk rewrites each component in `in
 
 At a call of a generic function, walk infers the static arguments from the run-time types of the arguments (`interpreter/evaluator/EvaluatorBase.java`, `inferAndInstantiateGenericFunction`). Each static parameter gets an interval, from a lower to an upper bound, in a `LatticeIntervalMap` (`useful/`). A type in the domain of an arrow type, such as `T` in `T -> ZZ32`, is contravariant. So its bounds go into the dual map, `LatticeIntervalMapDual`: the same table, with the order reversed. `MakeInferenceSpecific` then makes the inferences more specific, in practice only in the dual map.
 
-A generic function passed as a value takes its instance from the arrow type that receives it: a parameter, a local variable declared with the type, or an assignment. So `app(half, v)` runs for `half[\nat n\](x: Vector[\RR64,n\]): Vector[\RR64,n\]` and `app(f: Vector[\RR64,3\] -> Vector[\RR64,3\], v: Vector[\RR64,3\])`. Where no arrow type receives it, or the arrow type leaves a static parameter open, the value stays generic. Walk then infers the static arguments at each application. The checker refuses such a program, so do not rely on this in a program for both paths (ledger R-1021). Walk departs from this in three cases:
+A generic function passed as a value takes its instance from the arrow type that receives it: a parameter, a local or top-level variable declared with the type, or an assignment. So `app(half, v)` runs for `half[\nat n\](x: Vector[\RR64,n\]): Vector[\RR64,n\]` and `app(f: Vector[\RR64,3\] -> Vector[\RR64,3\], v: Vector[\RR64,3\])`. Where no arrow type receives it, or the arrow type leaves a static parameter open, the value stays generic. Walk then infers the static arguments at each application. The checker refuses such a program, so do not rely on this in a program for both paths (ledger R-1021). Walk departs from this in three cases:
 
-- An immutable top-level variable of arrow type, an object's field of arrow type and a declared arrow return type keep the generic value. So for a top-level `g: Vector[\RR64,3\] -> Vector[\RR64,3\] = half`, `g(w)` runs for a `w: Vector[\RR64,2\]` (ledger R-1019, R-1176, R-1036).
+- An object's field of arrow type and a declared arrow return type keep the generic value. So for `pick(): Vector[\RR64,3\] -> Vector[\RR64,3\] = half`, `pick()(w)` runs for a `w: Vector[\RR64,2\]` (ledger R-1176, R-1036).
 - For `appT[\T\](f: T -> T, x: T)`, `appT(half, v)` is refused, 'Unification error': `v` fixes `T` by its run-time type. Write the static argument, as `appT(half[\3\], v)` (ledger R-1018).
 - A generic function declared inside a block stops at its declaration, whether it is passed or not: 'Missing type T' (ledger R-1020). Declare it at the top level.
 
@@ -26,13 +26,9 @@ Walk departs from the rules of `revival-changes.md`, "Numbers", in these ways, u
 - A `nat` or `int` parameter of 2^31 or more, used as a value, is a `ZZ64` (ledger R-962). Assert no value for it in a test.
 - A numeral in a call whose other argument is a variable declared `Any` converts by that value's run-time type, not to its default. So `a = 0` is `true` for `a: Any` that holds a zero `NN32`, where the rules' answer is `false` (ledger R-1016). To compare as the rules do, bind the numeral first, as `z = 0`, then write `a = z`.
 - A numeral with a radix point at a place that fixes no type, which rounds to an infinity at `RR64`, its default, gives `Infinity`, with no error, on both paths (ledger R-980). The rules do not say whether it is an error, so assert no value for it in a test.
-- A numeral type written as a static parameter's bound or a `typecase` arm's type loads and runs, as in `bnd[\T extends NaturalNumeral[\1, 10, 3\]\](x: ZZ32): ZZ32 = x` (ledger R-1135). The rules refuse it, as the compiled checker does. Walk refuses it at load as a return type, a variable's, a field's or an object's value parameter's type, in an `extends` or `comprises` clause, and as a static argument: 'NaturalNumeral cannot be written in a program except as a parameter's type.'
 - A body with a declared return type is not converted by coercion, except a numeral: `r(): Wide = NarrowOf(3)` returns the `NarrowOf` (ledger R-387). Write the value at the declared type.
 
-Walk also departs from the rules at these bindings:
-
-- A `var` declared in a block with an array type and bound to an array literal, as `var t: ZZ32[2] = [5 6]`, is immutable: 'Cannot assign to immutable t' (ledger R-1024). Bind the literal to an immutable name, and initialize the `var` from it.
-- An array literal assigned to a variable, as `t := [7 8]`, is not built into an array: 'Type mismatch assigning' (ledger R-1025). Bind the literal to an immutable name of the array type, and assign the name.
+Walk also departs from the rules at an assignment. An array literal assigned to a variable, as `t := [7 8]`, is not built into an array: 'Type mismatch assigning' (ledger R-1025). Bind the literal to an immutable name of the array type, and assign the name.
 
 ## Where a fix of walk belongs
 
