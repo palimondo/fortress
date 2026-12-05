@@ -17,6 +17,8 @@
 # in every briefing once, as a check.
 # KEY_FIXES: a key of the record that this file holds in another form, each with the reason; check38.js reads the
 # record's key through it. None in this record: no key of section 1 holds a backtick, a backslash or a double quote.
+# At the record's second check (2026-12-05, main at 67c779b2c) V's and D's briefings gained F-433, M's ledger:1258,
+# F-417 and R-1258's site, and C's ledger:1259, Value Traits and checkDeclComprises, as the record's section 1 has them.
 # Each run's lists are read again on the tree that run is cut from: run 1's on main, run 2's on run 1's landed tree,
 # run 3's on run 2's (the record's section 6, "Before the launch").
 # lists(ids) gives the lists of the rungs ids; LISTS and REASONS are lists(IDS).
@@ -152,6 +154,7 @@ V_BRIEFING = [
   ('F-400', 'The modifier override as the code generator compiles it, and R-1109.'),
   ('F-405', "Walk's generic dotted methods, and R-1123 and R-1126.", CHECK),
   ('F-429', "An import adds an api's declarations to the unit's overload set.", CHECK),
+  ('F-433', 'A call that writes static arguments reaches only the declarations whose static parameters take them, and R-744.', CHECK),
   ('P-26', "The team's later decision, here its checker's rule for written static arguments.", CHECK),
   ('doc:explorations/coordinator/process-engineering/owed-checks-35b-2026-12-05.md#2. L.worker.1 (R-744)', "Why a call's written static arguments leave a plain declaration out, and R-744's way.", CHECK),
   (SPEC + 'basic/components/source-code.tex#Import Statements', 'One overload set from the declarations declared and imported.', CHECK),
@@ -165,12 +168,15 @@ M_BRIEFING = [
   ('ledger:1158', 'A nested tuple or arrow static argument in an extends clause, which closes.', CHECK),
   ('ledger:1166', "A try that ignores a pair, failing verification, which closes.", CHECK),
   ('ledger:1250', "The wrapper generator's message that names no method, which closes.", CHECK),
+  ('ledger:1258', "A name inside a typecase clause's nested tuple pattern read as a top-level variable, which closes.", CHECK),
   ('ledger:368', 'The public half, which stays: its way is not settled.'),
   ('P-180', 'A defect fixed as the work goes, and its workaround dropped.'),
   ('F-399', "The dispatch method of a functional method, and R-724.", CHECK),
   ('F-268', "Any in an extends clause's static argument, the precedent of R-1158's fix.", CHECK),
+  ('F-417', "A typecase pattern's names bound by position, and what the compiled path binds."),
   (SPEC + 'basic/objects.tex#Field Declarations', 'A field declaration is a variable declaration.'),
   ('code:' + SRC + 'compiler/codegen/CodeGen.java#private void generateTypeReference(CodeGenMethodVisitor mv2,', "R-1158's method.", CHECK),
+  ('code:' + SRC + 'compiler/codegen/CodeGen.java#private void bindElementsAndGenerateClauseBody(Pattern p, TupleType typ, Block body) {', "R-1258's site, the top-level names bound."),
   (FORKS_SECTION, 'The defaults you build.', CHECK),
 ]
 
@@ -183,6 +189,7 @@ D_BRIEFING = [
   ('P-180', 'A defect fixed as the work goes, and its workaround dropped.'),
   ('F-408', "The checker's choice, and the order of places that names the head.", CHECK),
   ('F-429', "An import adds an api's declarations to the unit's overload set."),
+  ('F-433', 'A call that writes static arguments reaches only the declarations whose static parameters take them, and R-1257.', CHECK),
   ('doc:explorations/coordinator/process-engineering/owed-checks-35b-2026-12-05.md#2. L.worker.1 (R-744)', "The compiled run time's dispatch to the plain declaration, the new row of section 2, What follows."),
   ('doc:explorations/reviews/tie-rule-2026-11-24.md#(9) The decisions', "The way taken for case B, a dispatch at the call over the set's members.", CHECK),
   (SPEC + 'basic/components/source-code.tex#Cross-Component Overloading', 'One overload set across components.', CHECK),
@@ -193,12 +200,15 @@ D_BRIEFING = [
 C_BRIEFING = [
   ('ledger:1240', "The readers of a type's parents that ignore a conditional parent's where clause, which closes.", CHECK),
   ('ledger:1252', 'The inherited excludes clauses read at every instance, which closes.', CHECK),
+  ('ledger:1259', 'A reference object below a value trait accepted, which closes.', CHECK),
   ('P-151', 'Conditional extension, one of the three where forms built.', CHECK),
   ('P-180', 'A defect fixed as the work goes, and its workaround dropped.'),
   ('F-255', 'The subtype relation reads conditional extension; the other readers do not.', CHECK),
   (SPEC + 'basic/trait-parameters.tex#Where Clauses', 'A type extends the entry exactly where the constraints hold.', CHECK),
+  (SPEC + 'basic/traits.tex#Value Traits', 'Every subtrait and every object below a value trait is a value type.', CHECK),
   ("doc:explorations/compile-ladder/rung-checker-conditional-extension/REPORT.md#10. The other readers of a type's extends clause, and what each does with a conditional parent", 'Each reader, and what it does today.', CHECK),
   ('code:' + SRC + 'scala_src/types/TypeAnalyzer.scala#def ancestors(t: TraitType): Set[BaseType] =', "R-1240's reader."),
+  ('code:' + SRC + 'scala_src/typechecker/TypeHierarchyChecker.scala#def checkDeclComprises(decl: Id,', "The check of each extends entry, R-1252's and R-1259's."),
   (FORKS_SECTION, 'The defaults you build.', CHECK),
 ]
 
