@@ -4747,3 +4747,747 @@ seq,utc,commit,ledger_rows,ledger_chars,facts_chars,positions_chars,index_chars,
 4745,2026-11-24 09:23:06Z,536bc3821,1147,918533,427301,120631,393243,920965,427454,120699,393366,,"Review queue and PLAN: item 419 answered by P-181; the fixes it asks listed for the batch after climb batch 36, not plan"
 4746,2026-11-24 09:23:25Z,aa132e4fc,1147,918533,427301,120631,393243,920965,427454,120699,393366,,"Boot note: his order to find what the landing workflow lacks of the October consolidation, to fix it and to compress FAC"
 4747,2026-11-24 09:23:33Z,569914db5,1147,918533,427301,120631,393243,920965,427454,120699,393366,,Boot note: the sequence of his three orders marked as the coordinator's
+4748,2026-11-24 09:24:57Z,8c33c0e01,1147,918533,427301,120631,393243,920965,427454,120699,393366,,Boot note: the record in line with P-181; row 1148 for the numerals review; the revival page's update running; the conte
+4749,2026-11-24 09:25:07Z,6ce3e45bd,1147,918533,427301,120631,393243,920965,427454,120699,393366,,Boot note: three times corrected to the clock
+4750,2026-11-24 09:25:59Z,a5ea53056,1147,918533,427301,120631,393243,920965,427454,120699,393366,,"Revival page: where it stands at the landing of climb batch 36, the record chart regenerated"
+4751,2026-11-24 09:27:13Z,307c9bdff,1147,918533,427301,120631,393243,920965,427454,120699,393366,,Boot note: the revival page at version 45; the context's growth measured by kind
+4752,2026-11-24 09:29:48Z,d1262e5cb,1147,918533,427301,120631,393243,920965,427454,120699,393366,,Held list: his rule on when the boot note is written
+4753,2026-11-24 09:37:19Z,4ba53509c,1147,918533,427301,120631,393243,920965,427454,120699,393366,,"The record's regrowth, evidence: the record-landing workflow traced, stage by stage and entry by entry"
+4754,2026-11-24 09:38:54Z,906bf0c81,1147,918533,427301,120631,393243,920965,427454,120699,393366,,"coordinator skill: write the boot note at a compaction ask or a session end, not at every step"
+4755,2026-11-24 09:39:14Z,81e917dc3,1147,918533,427301,120631,393243,920965,427454,120699,393366,,"The record's regrowth, evidence: how the consolidation of October cut FACTS, step by step, with its briefs' words"
+4756,2026-11-24 09:42:54Z,74420aa89,1147,918533,427301,120631,393243,920965,427454,120699,393366,,coordinator skill: the boot note written for readers without the context
+4757,2026-11-24 09:45:13Z,40a608622,1147,918533,427301,120631,393243,920965,427454,120699,393366,,"Boot note written whole for his compaction; held list: the boot note's rule in the skill, and the unchecked premise for "
+4758,2026-11-24 10:03:53Z,642b87f88,1147,918533,427301,120631,393243,920965,427454,120699,393366,,"coordinator skill: land drafts 70, 71, 73, 74, 75 and 76, one home for a question"
+4759,2026-11-24 10:17:54Z,8940d9429,1147,918533,427301,120631,393243,920965,427454,120699,393366,,"coordinator skill: the one line for a decision that lands, as the curator approved it"
+4760,2026-11-24 10:19:20Z,1b5fad796,1147,918533,427301,120631,393243,920965,427454,120699,393366,,"The held list, line by line: one verdict per line with its evidence, in three files"
+4761,2026-11-24 10:21:51Z,fd83b2761,1147,918533,427301,120631,393243,920965,427454,120699,393366,,"The held list's origin: the curator's words on its purpose, its rules' history and how lines left it, a scout's evidence"
+4762,2026-11-24 11:33:46Z,c900f09b8,1147,918533,427301,120631,393243,920965,427454,120699,393366,,"coordinator skill: the boot note bullet in ""The record: what goes where"" restored to its words before 906bf0c81a"
+4763,2026-11-24 11:34:03Z,bc90e68e3,1147,918533,427301,120631,393243,920965,427454,120699,393366,,coordinator skill: the one line for a landed decision stated once
+4764,2026-11-24 11:34:39Z,e514909ea,1147,918533,427301,120631,393243,920965,427454,120699,393366,,"coordinator skill: the boot note bullet in ""The boot"", in the curator's approved words"
+4765,2026-11-24 11:39:11Z,b9f1cb04d,1147,918533,427301,120631,393243,920965,427454,120699,393366,,"coordinator skill: cut the bullet on compaction and unpushed work from ""The facts of this environment"""
+4766,2026-11-24 11:43:58Z,16772155a,1147,918533,427301,120631,393243,920965,427454,120699,393366,,"coordinator skill: one sentence for a landed decision, as the curator approved it"
+4767,2026-11-24 11:46:22Z,e24fb504b,1147,918533,427301,120631,393243,920965,427454,120699,393366,,"coordinator skill: delete the sentence on a waiting branch as boot-note state from ""Quiet times"""
+4768,2026-11-24 12:02:04Z,b687029d6,1147,918533,427301,120631,393243,920965,427454,120699,393366,,"coordinator skill: draft 72, the boot note names one question by its number"
+4769,2026-11-24 12:04:03Z,62860f087,1147,918533,427301,120631,393243,920965,427454,120699,393366,,"Held list: settled lines removed, the curator's open questions moved to the review queue"
+4770,2026-11-24 12:08:04Z,13d7a32cf,1147,918533,427301,120631,393243,920965,427454,120699,393366,,coordinator skill: a comment marks the items above it read; held-list lines leave only when addressed
+4771,2026-11-24 12:09:35Z,61de5ec8b,1147,918533,427301,120631,393243,920965,427454,120699,393366,,"review queue: item 630, the scope of his rule to launch a batch at the planner's defaults"
+4772,2026-11-24 12:10:28Z,24e3299ab,1147,918533,427301,120631,393243,920965,427454,120699,393366,,"PLAN: what comes before run 2 of climb batch 36, the landing workflow's fix and FACTS compressed; held list: his plan to"
+4773,2026-11-24 12:11:21Z,09c760c83,1147,918533,427301,120631,393243,920965,427454,120699,393366,,"Held list: four lines leave, each shown as addressed from the transcript; PLAN: the pilot marked as the skill's rule"
+4774,2026-11-24 12:26:57Z,d3c9644d0,1147,918533,427301,120631,393243,920965,427454,120699,393366,,Boot note written whole at his compaction ask
+4775,2026-11-24 12:27:20Z,bdf476fa0,1147,918533,427301,120631,393243,920965,427454,120699,393366,,Boot note: the VM's restart at 12:25 and the cleared page's version
+4776,2026-11-24 12:33:08Z,fcccf1fe2,1147,918533,427301,120631,393243,920965,427454,120699,393366,,Boot note: the section of his words of today deleted at his word
+4777,2026-11-24 13:04:44Z,92056a787,1147,918533,427301,120631,393243,920965,427454,120699,393366,,Record regrowth: the pilot of four FACTS entries rewritten by the October method
+4778,2026-11-24 13:04:56Z,675781c53,1147,918533,427301,120631,393662,920965,427454,120699,393785,,INDEX: the FACTS pilot's line
+4779,2026-11-24 13:11:37Z,f33bbf554,1147,918533,427301,120631,393974,920965,427454,120699,394097,,"Record regrowth: one FACTS section judged by the six checks, with its INDEX line"
+4780,2026-11-24 13:26:16Z,b1149bfbd,1147,918533,413150,120631,393974,920965,413303,120699,394097,,"FACTS: the section ""The harness and the gate"" consolidated by the method of 2026-10-13, the pilot chunk"
+4781,2026-11-24 13:26:53Z,d259134fe,1147,918533,413150,120631,393974,920965,413303,120699,394097,,"Record regrowth: the consolidation's chunk list, briefs, ten scout files and the pilot chunk's apply file, as evidence"
+4782,2026-11-24 13:27:01Z,ecc5b9c24,1147,918533,413150,120631,393974,920965,413303,120699,394097,,Record regrowth: the last scout file of the consolidation
+4783,2026-11-24 13:45:57Z,9c3a9fe03,1147,918533,393537,120631,393974,920965,393678,120699,394097,,FACTS: chunk checker-1 consolidated by the method of 2026-10-13
+4784,2026-11-24 13:46:20Z,b54d1d6c5,1147,918533,393537,120631,393974,920965,393678,120699,394097,,"Record regrowth: the consolidation's follow-ups, chunks harness and checker-1"
+4785,2026-11-24 13:46:32Z,dcb017e04,1147,918533,371680,120631,393974,920965,371808,120699,394097,,FACTS: chunk exec consolidated by the method of 2026-10-13
+4786,2026-11-24 13:46:51Z,b7c584d37,1147,918533,371680,120624,393974,920965,371808,120692,394097,,"POSITIONS: P-162's pointer to F-301, doubled by a merge, written once"
+4787,2026-11-24 13:46:53Z,4955ba9c9,1147,918533,371680,120624,393974,920965,371808,120692,394097,,"Record regrowth: the consolidation's follow-ups, chunk exec"
+4788,2026-11-24 13:47:12Z,a8fe49436,1147,918533,346129,120624,393974,920965,346253,120692,394097,,FACTS: chunk checker-3 consolidated by the method of 2026-10-13
+4789,2026-11-24 13:47:16Z,55e16e7bf,1147,918533,346129,120624,393974,920965,346253,120692,394097,,Record regrowth: the writers' brief asks each chunk's follow-ups as a file
+4790,2026-11-24 13:47:38Z,2a48a61f0,1147,918533,346129,120624,393974,920965,346253,120692,394097,,"Record regrowth: the consolidation's follow-ups, chunk checker-3"
+4791,2026-11-24 13:47:55Z,888be7038,1147,918533,346129,120624,393974,920965,346253,120692,394097,,FACTS: chunk checker-2 consolidated by the method of 2026-10-13
+4792,2026-11-24 13:47:58Z,49629354d,1147,918533,346129,120624,393974,920965,346253,120692,394097,,"Record regrowth: the consolidation's follow-ups, chunk checker-2"
+4793,2026-11-24 13:48:11Z,8b547a227,1147,918533,330450,120625,393974,920965,330568,120693,394097,,FACTS: chunk checker-2 consolidated by the method of 2026-10-13
+4794,2026-11-24 13:48:29Z,81027c006,1147,918533,330450,120625,393974,920965,330568,120693,394097,,Record regrowth: the writers' brief has each writer check its pointers against main before it hands back
+4795,2026-11-24 13:54:34Z,d52210a04,1147,918533,427301,120631,393974,920965,427454,120699,394097,,FACTS and POSITIONS restored to their state before the consolidation's five chunks
+4796,2026-11-24 14:01:10Z,f0a9679df,1147,918533,427301,120763,393974,920965,427454,120831,394097,,P-180: each rung fixes the open rows of the files that it edits; review-queue item 622 decided
+4797,2026-11-24 14:09:33Z,43555e0c2,1147,918533,427301,120763,393974,920965,427454,120831,394097,,Record regrowth: the original briefings of 10-13 and 10-22 compared with today's
+4798,2026-11-24 14:11:45Z,ff70c70c7,1147,918533,427301,120763,393974,920965,427454,120831,394097,,"Record regrowth: F-63 traced to its rung, and a sample of 40 entries by kind"
+4799,2026-11-24 14:16:56Z,97b2d7fb3,1147,918533,427301,120763,394304,920965,427454,120831,394427,,"Record regrowth: the coordinator's restatement after the refused pilot, for the curator's correction"
+4800,2026-11-24 14:17:06Z,a42ba9cd7,1147,918533,427301,120763,394304,920965,427454,120831,394427,,Record regrowth: the restatement's time corrected to the clock
+4801,2026-11-24 14:35:53Z,9622c5628,1147,918533,427301,120763,394304,920965,427454,120831,394427,,"Record regrowth: his comments on the pilot page, word for word, and the brief of the scouts that gather his words on the"
+4802,2026-11-24 14:36:23Z,7ec69c7b6,1147,918533,427301,120763,394304,920965,427454,120831,394427,,"Record regrowth: his correction of the restatement, in his words"
+4803,2026-11-24 14:41:22Z,5d434e798,1147,918533,427301,120763,394304,920965,427454,120831,394427,,"Record regrowth: his words on the record, three parts of the transcript"
+4804,2026-11-24 14:43:02Z,cce80d48b,1147,918533,427301,120763,394304,920965,427454,120831,394427,,"Record regrowth: his words on the record, the transcript's first part"
+4805,2026-11-24 14:47:48Z,5476928c8,1147,918533,427301,120763,394304,920965,427454,120831,394427,,"Record regrowth: his orders for the record-landing workflow, word for word, with the briefs and the design note's lines"
+4806,2026-11-24 14:58:25Z,398bd272d,1147,918533,427301,120763,394304,920965,427454,120831,394427,,"Boot note written whole at his compaction ask: the record's post-mortem, the refused pilot, the one worker that runs"
+4807,2026-11-24 14:59:23Z,e139792b1,1147,918533,427301,120763,394304,920965,427454,120831,394427,,"Boot note: the scout that gathers today's stale claims into one list, and what of the aborted consolidation is reused"
+4808,2026-11-24 15:03:20Z,0b8aa0fef,1147,918533,427301,120763,394304,920965,427454,120831,394427,,"Record regrowth: one list of today's stale, false and unsettled claims of FACTS, by entry, with each finding's source"
+4809,2026-11-24 15:08:05Z,6660542a0,1147,918533,427301,120763,395009,920965,427454,120831,395132,,"Record regrowth: his rules for the record by subject, in his words, and a draft brief for the record-landing workflow's "
+4810,2026-11-24 15:09:34Z,37252fe66,1147,918533,427301,120763,395009,920965,427454,120831,395132,,"Boot note: after the compaction's boot, the two measurements that run, the draft brief and his words pushed, the ask on "
+4811,2026-11-24 15:10:23Z,791c37c85,1147,918533,427301,120763,395009,920965,427454,120831,395132,,Boot note: a worker commits and pushes its own report; no brief says commit nothing for a report file
+4812,2026-11-24 15:14:08Z,23d4c2eed,1147,918533,427301,120763,395009,920965,427454,120831,395132,,Review-queue item 630 withdrawn: the skill's three ways and his words of 11-17 answer it; the coordinator's narrowing dr
+4813,2026-11-24 15:17:43Z,84a1a0ab8,1147,918533,427301,120763,395009,920965,427454,120831,395132,,Evidence: whether the reports that FACTS entries cite name the entries' tests
+4814,2026-11-24 15:26:33Z,c1390d576,1147,918533,427301,120763,395009,920965,427454,120831,395132,,Evidence: how climb-batch workers use the test names of FACTS entries
+4815,2026-11-24 15:27:40Z,744c3bf89,1147,918533,427301,120763,395009,920965,427454,120831,395132,,"Landing-fix brief draft: the measurement of test names, in entries and in the cited reports, with the coordinator's read"
+4816,2026-11-24 15:40:55Z,bf8e946da,1147,918533,427301,120763,395009,920965,427454,120831,395132,,coordinator skill and boot note: three contradictions struck at the curator's order
+4817,2026-11-24 15:43:10Z,ee833940a,1147,918533,427301,120763,395009,920965,427454,120831,395132,,"Landing-fix brief draft: the marks removed; his words stand in quotes, the rest is the coordinator's, and each section's"
+4818,2026-11-24 16:16:13Z,b2dfc85f3,1147,918533,427301,120763,395009,920965,427454,120831,395132,,"wtf-chart.py: the curator's swear rate at the coordinator, by day and by model version"
+4819,2026-11-24 16:27:12Z,d42a45f38,1147,918533,427301,120763,395009,920965,427454,120831,395132,,"wtf-chart.py: per-version, worst-day, hour, comment, session and day figures as tables"
+4820,2026-11-24 20:47:39Z,fd394d33d,1147,918533,427301,120763,395009,920965,427454,120831,395132,,"Save the briefs of the 2026-10-13 record consolidation, copied from the transcript"
+4821,2026-11-24 20:56:58Z,1cd713f5d,1147,918533,427301,120763,395403,920965,427454,120831,395526,,"Post-mortem of the record's regrowth: the diff of the October method against the record-landing workflow, step by step"
+4822,2026-11-24 21:15:18Z,1d68bb53b,1147,918533,427301,120763,395403,920965,427454,120831,395526,,"Evidence: the regroupings of the record by topic (FACTS 09-24, POSITIONS 09-30, the ledger 10-08), the 10-13 chunk cut, "
+4823,2026-11-24 21:38:44Z,459b04152,1147,918533,427301,120763,395403,920965,427454,120831,395526,,"Evidence: an inventory of the work on the record, 2026-09-19 to 10-24, from the transcripts and git"
+4824,2026-11-24 21:55:05Z,cbb19da53,1147,918533,427301,120763,395403,920965,427454,120831,395526,,"Evidence: the change history of the clarity and record-landing workflows after their first good run (25 changes, each wi"
+4825,2026-11-24 22:05:17Z,88637ff0a,1147,918533,427301,120763,395441,920965,427454,120831,395564,,"Post-mortem of the record's regrowth: the workflow diff's second pass, the process in its two modes against today's tool"
+4826,2026-11-24 22:11:21Z,fef3af200,1147,918533,427301,120763,395441,920965,427454,120831,395564,,Sorting map: the brief of the workers that list each entry's claims by subject and kind
+4827,2026-11-24 22:13:09Z,a193b934e,1147,918533,427301,120763,395441,920965,427454,120831,395564,,"Boot note, written once for the night: the record's process as one workflow with two modes, the eight workers that run, "
+4828,2026-11-24 22:16:39Z,4bed61693,1147,918533,427301,120763,395441,920965,427454,120831,395564,,"Sorting map: the claims of chunk checker-3, by subject and kind"
+4829,2026-11-24 22:18:38Z,3bb48064b,1147,918533,427301,120763,395441,920965,427454,120831,395564,,"Sorting map: the claims of each entry of the chunk exec, by subject and kind"
+4830,2026-11-24 22:18:38Z,beb940de1,1147,918533,427301,120763,395441,920965,427454,120831,395564,,"Sorting map: the claims of each entry of the chunk harness, by subject and kind"
+4831,2026-11-24 22:19:03Z,5158494e9,1147,918533,427301,120763,395441,920965,427454,120831,395564,,"Sorting map: the claims of chunk checker-1's entries, by subject and kind"
+4832,2026-11-24 22:19:03Z,ef6b3a28d,1147,918533,427301,120763,395441,920965,427454,120831,395564,,"Sorting map: the claims of chunk checker-2's entries, by subject and kind"
+4833,2026-11-24 22:19:38Z,d6c5e9717,1147,918533,427301,120763,395441,920965,427454,120831,395564,,"Sorting map, step 1: the claims of chunk checker-5 by subject and kind"
+4834,2026-11-24 22:19:38Z,6d16a3d28,1147,918533,427301,120763,395441,920965,427454,120831,395564,,"Sorting map, step 1: the claims of chunk arrays by subject and kind"
+4835,2026-11-24 22:19:51Z,d6173b16e,1147,918533,427301,120763,395441,920965,427454,120831,395564,,"Sorting map: the claims of chunk checker-4, by subject and kind"
+4836,2026-11-24 22:21:12Z,af31a2cd3,1147,918533,427301,120763,395441,920965,427454,120831,395564,,"Sorting map, step 1: the claims of chunk landed-3 (F-349 to F-407), by subject and kind"
+4837,2026-11-24 22:21:13Z,a29c01034,1147,918533,427301,120763,395441,920965,427454,120831,395564,,"Sorting map, step 1: the claims of chunk spec (F-162 to F-371), by subject and kind"
+4838,2026-11-24 22:21:41Z,71583b36c,1147,918533,427301,120763,395699,920965,427454,120831,395822,,Record test: twelve scenarios and their key for FACTS of 2026-11-24
+4839,2026-11-24 22:22:03Z,8ec6b279e,1147,918533,427301,120763,395699,920965,427454,120831,395822,,Sorting map: the claims of the chunk landed-1 (F-117 to F-148)
+4840,2026-11-24 22:22:03Z,be8de73e3,1147,918533,427301,120763,395699,920965,427454,120831,395822,,Sorting map: the claims of the chunk landed-2 (F-222 to F-347)
+4841,2026-11-24 22:34:49Z,95ae93fdf,1147,918533,427301,120763,396070,920965,427454,120831,396193,,"Post-mortem of the record's regrowth: the adjustments of the record-landing and clarity tools, as a patch for the curato"
+4842,2026-11-24 22:36:35Z,ac217e658,1147,918533,427301,120763,396070,920965,427454,120831,396193,,Boot note written whole at his word before a compaction; his words of the night for the public record
+4843,2026-11-24 22:48:56Z,43e8cdcbf,1147,918533,427301,120763,396528,920965,427454,120831,396651,,"Post-mortem of the record's regrowth: the batch mode as one workflow, a draft for the curator's review"
+4844,2026-11-24 22:49:59Z,aecaa1ecd,1147,918533,427301,120763,396528,920965,427454,120831,396651,,Boot note: his correction on the pilot; the replay stopped; both rounds of the batch mode's pilot tonight; the batch mod
+4845,2026-11-24 22:50:46Z,52a959b77,1147,918533,427301,120763,396528,920965,427454,120831,396651,,"Sorting map, step 2: FACTS by subject, its groups of overlap, each entry's disposition, the chunks and the pilot"
+4846,2026-11-24 22:52:01Z,92f2e628d,1147,918533,427301,120763,396528,920965,427454,120831,396651,,"Sorting map: the brief of the writers of the consolidation's pilot, rounds 1 and 2"
+4847,2026-11-24 22:53:50Z,2d1614aae,1147,918533,427301,120763,396528,920965,427454,120831,396651,,"Boot note: at his order the pilot runs through the batch mode's workflow, in a clone; the map is done; the hand writers'"
+4848,2026-11-24 23:00:58Z,410a91c03,1147,918533,427301,120763,396528,920965,427454,120831,396651,,Batch workflow draft: the sorting map's lines reach the clarity writer through scout.md
+4849,2026-11-24 23:05:06Z,d80c8ced2,1147,918533,427301,120763,397059,920965,427454,120831,397182,,"The pilot's two Workflow runs, with their arguments and IDs; INDEX lines for the record test of 2026-11-24"
+4850,2026-11-24 23:14:45Z,96fbe36b9,1147,918533,427301,120763,397059,920965,427454,120831,397182,,"Consolidation pilot, round 1: six cases of the sorting map rewritten, with each claim's new place"
+4851,2026-11-24 23:16:30Z,96e1ba51c,1147,918533,427301,120763,397059,920965,427454,120831,397182,,"Consolidation pilot, round 2: the chunk ""inference"" of the sorting map, 30 entries to 23, with each claim's new place"
+4852,2026-11-24 23:17:33Z,6da147aa0,1147,918533,427301,120763,397059,920965,427454,120831,397182,,Sorting map: the brief of the pilot's two checkers
+4853,2026-11-24 23:20:36Z,8945a9ecc,1147,918533,427301,120763,397059,920965,427454,120831,397182,,Consolidation pilot: the cold reader's check of rounds 1 and 2
+4854,2026-11-24 23:22:22Z,c42979412,1147,918533,427301,120763,397059,920965,427454,120831,397182,,"Consolidation pilot: the checker's report on rounds 1 and 2, 49 entries, 7 failures"
+4855,2026-11-24 23:25:35Z,870a5eae7,1147,918533,427301,120763,397059,920965,427454,120831,397182,,"Consolidation pilot, round 1, after its checks: seven failures fixed by the smallest change"
+4856,2026-11-24 23:27:29Z,1cf33ba03,1147,918533,427301,120763,397059,920965,427454,120831,397182,,"Consolidation pilot, round 2, after the checks: nine failures of the cold reader and the checker fixed"
+4857,2026-11-24 23:27:40Z,b05d24bbc,1147,918533,427301,120763,397059,920965,427454,120831,397182,,"The pilot's round 1 as the batch mode's workflow wrote it, copied from the clone: 10 entries proposed, nothing applied o"
+4858,2026-11-24 23:28:36Z,eac6d7461,1147,918533,427301,120763,397059,920965,427454,120831,397182,,"The pilot's runs: round 1's end, and the test of decisions on the hand writers' rounds"
+4859,2026-11-24 23:28:44Z,e09cb7a63,1147,918533,427301,120763,397059,920965,427454,120831,397182,,The pilot's runs: the test's launch time corrected to the clock's
+4860,2026-11-24 23:33:55Z,1c3b5aed3,1147,918533,427301,120763,397059,920965,427454,120831,397182,,"The pilot's round 2 as the batch mode's workflow wrote it, copied from the clone: 13 entries rewritten and 4 merges prop"
+4861,2026-11-24 23:34:58Z,4a5ca4a30,1147,918533,427301,120763,397059,920965,427454,120831,397182,,Sorting map: the brief of the worker that builds the pilot's page
+4862,2026-11-24 23:46:34Z,fb98e9265,1147,918533,427301,120763,397059,920965,427454,120831,397182,,"The test of decisions on the hand writers' pilot, copied from the clone: the new entries 33 of 36, the old 36 of 36; the"
+4863,2026-11-24 23:47:00Z,10d7b4730,1147,918533,427301,120763,397059,920965,427454,120831,397182,,"The pilot's runs: the first test's result, and the second test, on the workflow's rounds"
+4864,2026-11-24 23:55:23Z,63be76051,1147,918533,427301,120763,397059,920965,427454,120831,397182,,"The test of decisions on the hand pilot: what the new entries lost in scenarios 3, 6 and 7, traced; nothing that the old"
+4865,2026-11-24 23:57:36Z,ab2937327,1147,918533,427301,120763,397059,920965,427454,120831,397182,,"F-43 settled: the overloading memo's key on main, against the two rewrites of F-43 and F-80"
+4866,2026-11-25 00:02:59Z,537933a13,1147,918533,427301,120763,397059,920965,427454,120831,397182,,"The test of decisions on the workflow's pilot, copied from the clone: the old entries 35 of 36, the new 32 of 36"
+4867,2026-11-25 00:12:33Z,800a9023e,1147,918533,427301,120763,397059,920965,427454,120831,397182,,"The test of decisions on the workflow's pilot: what the new entries lost in scenarios 5 and 8, traced; scenario 8 a cont"
+4868,2026-11-25 00:13:27Z,c793f10a7,1147,918533,427301,120763,397059,920965,427454,120831,397182,,Sorting map: the brief of the last update of the pilot's page
+4869,2026-11-25 00:26:42Z,77bd82519,1147,918533,427301,120763,397059,920965,427454,120831,397182,,"Boot note: the night's stages are done; the pilot's page, both ways, both tests and what waits for him"
+4870,2026-11-25 00:26:50Z,fc0f91049,1147,918533,427301,120763,397059,920965,427454,120831,397182,,Boot note: the state's time corrected to the clock's
+4871,2026-11-29 16:32:09Z,d267fcb9e,1147,918533,427301,120763,397059,920965,427454,120831,397182,,Pilot review: the briefs of the analyses after the curator's reading of the pilot
+4872,2026-11-29 16:33:09Z,cbb90b3fc,1147,918533,427301,120763,397059,920965,427454,120831,397182,,Pilot review: the briefs of the entry-by-entry review and of the scout for his words on pointers
+4873,2026-11-29 16:41:12Z,cccb2ccd1,1147,918533,427301,120763,397059,920965,427454,120831,397182,,"Pilot review brief A: the curator's words on links between facts and decisions, and the tools"
+4874,2026-11-29 16:41:17Z,9b7082ad2,1147,918533,427301,120763,397059,920965,427454,120831,397182,,"Pilot review, brief B: where the pilot's characters went, the two instructions side by side, the sorting's promise in ch"
+4875,2026-11-29 16:41:34Z,2a279e124,1147,918533,427301,120763,397059,920965,427454,120831,397182,,"Pilot review: part 2 of brief E for round 2's chunk on inference, first fifteen entries"
+4876,2026-11-29 16:44:18Z,a6c87bec3,1147,918533,427301,120763,397059,920965,427454,120831,397182,,Pilot review: part 2 of brief E for round 1's twelve unread entries
+4877,2026-11-29 16:48:22Z,24f290d56,1147,918533,427301,120763,397059,920965,427454,120831,397182,,"Pilot review: part 2 of brief E for round 2's second share, fifteen entries on inference"
+4878,2026-11-29 16:48:47Z,27f617df5,1147,918533,427301,120763,397059,920965,427454,120831,397182,,"Pilot review, brief D: how FACTS is read in climb batches 34 to 36 and what its size costs"
+4879,2026-11-29 16:49:25Z,319a2cd4e,1147,918533,427301,120763,397059,920965,427454,120831,397182,,"Pilot review: brief C's report, the defects that FACTS carries as text"
+4880,2026-11-29 16:50:14Z,96a00d33c,1147,918533,427301,120763,397059,920965,427454,120831,397182,,"Pilot review, brief E part 1: the seven entries that the curator read, his questions answered from the source, each with"
+4881,2026-11-29 16:51:02Z,21084d311,1147,918533,427301,120763,397059,920965,427454,120831,397182,,"Pilot review: the brief of a probe, the pilot's entries as index lines"
+4882,2026-11-29 16:58:50Z,d4bdea1fe,1147,918533,427301,120763,397059,920965,427454,120831,397182,,"Pilot review, brief E: Part 3, the totals of the verdicts on the pilot's 49 entries, and the page ""Pilot entries reviewe"
+4883,2026-11-29 17:01:23Z,ecccdb29e,1147,918533,427301,120763,397059,920965,427454,120831,397182,,"Pilot review, brief F: the pilot's 49 entries as index lines, and the probe's report"
+4884,2026-11-29 17:13:59Z,f9d6b4051,1147,918533,427301,120763,397059,920965,427454,120831,397182,,The briefs of run 2's preparation for climb batch 36 and of the triage of the ledger's open rows for the batch of small 
+4885,2026-11-29 17:20:40Z,9cf18c91f,1147,918533,427301,120763,397059,920965,427454,120831,397182,,Boot note: the consolidation paused at his word; his go for run 2 of climb batch 36 and for the batch of small fixes; wh
+4886,2026-11-29 17:21:33Z,120f21792,1147,918533,427301,120763,397059,920965,427454,120831,397182,,Triage of the gap ledger's section 2 by the size of each open row's fix
+4887,2026-11-29 17:21:56Z,7644b4685,1147,918533,427301,120763,397059,920965,427454,120831,397182,,"Triage of the gap ledger's open rows, slice 6: section 12's 82 open rows sorted by the size of their fix"
+4888,2026-11-29 17:23:39Z,b9cf5b27e,1147,918533,427301,120763,397059,920965,427454,120831,397182,,"The probe's test of decisions on the pilot's entries as index lines, copied from the clone: the old entries 35 of 36, th"
+4889,2026-11-29 17:23:41Z,c8a86a2aa,1147,918533,427301,120763,397059,920965,427454,120831,397182,,"Triage of the gap ledger's open rows, slice 1: sections 1, 13, 14 and 15's 97 open rows sorted by the size of their fix"
+4890,2026-11-29 17:23:41Z,5521aca6d,1147,918533,427301,120763,397059,920965,427454,120831,397182,,"Batch workflow: climb batch 36's process findings 1 to 5 and 7, before run 2"
+4891,2026-11-29 17:23:44Z,dcc31c47b,1147,918533,427301,120763,397059,920965,427454,120831,397182,,"Plan 37 triage, slice 4: the open rows of the ledger's sections 5, 6 and 7 sorted by the size of their fix"
+4892,2026-11-29 17:23:56Z,0fda08734,1147,918533,427301,120763,397059,920965,427454,120831,397182,,"Plan 37 triage, slice 3: the open rows of the ledger's sections 3 and 4 sorted by the size of their fix"
+4893,2026-11-29 17:27:27Z,873f470f6,1147,918533,427301,120763,397059,920965,427454,120831,397182,,"Plan 37 triage, slice 5: the open rows of the ledger's sections 8, 9, 10 and 11 sorted by the size of their fix"
+4894,2026-11-29 17:27:41Z,11c64539a,1147,918533,427301,120763,397059,920965,427454,120831,397182,,Plan 37: the planner's brief for the batch of small defects
+4895,2026-11-29 17:28:19Z,a58edf89b,1147,918544,427301,120763,397059,920976,427454,120831,397182,,The Both set out of GenericMethodBoundsDifferWalk into an expected failure of walk's load check (row 1139)
+4896,2026-11-29 17:29:22Z,e444203b2,1147,918544,427301,120763,397059,920976,427454,120831,397182,,"PLAN: climb batch 36's list for his review says it holds one pointer, item 621's"
+4897,2026-11-29 17:37:18Z,42d2ea546,1147,918544,427301,120763,397059,920976,427454,120831,397182,,"Climb batch 36b: run 2's sections read again on run 1's landed tree, and its manifest block spliced"
+4898,2026-11-29 17:40:59Z,5766728fc,1147,918544,427301,120763,397059,920976,427454,120831,397182,,"PLAN: ""Next"" brought to his word of 2026-11-29: the record's consolidation paused, run 2 of climb batch 36 and climb bat"
+4899,2026-11-29 17:57:31Z,557de08c7,1147,918544,427301,120763,397059,920976,427454,120831,397182,,"Climb batch 36b: the check of run 2's record before its launch, on run 1's landed tree"
+4900,2026-11-29 17:59:05Z,211c48a40,1147,918544,427301,120763,397059,920976,427454,120831,397182,,"Boot note: run 2 of climb batch 36 launched; its run, base and check-in file"
+4901,2026-11-29 18:06:47Z,5c0776421,1147,918544,427301,120763,398216,920976,427454,120831,398339,,"CLIMB-BATCH-37.md: the record of climb batch 37, the batch of small defects, two runs of four rungs, 55 of the triage's "
+4902,2026-11-29 18:08:04Z,0c1ee941e,1147,918544,427301,120763,398216,920976,427454,120831,398339,,"CLIMB-BATCH-37.md: P-180's sentence on the rows that cite a rung's files settled in fork X3, and a point to report for i"
+4903,2026-11-29 18:34:32Z,08f132b64,1147,918544,427301,120763,398798,920976,427454,120831,398921,,"Climb batch 37: the check of its record before the launch; row 125 out of rung P, row 938's test, and eighteen other cor"
+4904,2026-11-29 20:03:12Z,dad1b1c96,1148,919507,427548,120763,398798,921939,427701,120831,398921,,"Convert each number type into RR64 by its own getter asRR64, in place of asFloat"
+4905,2026-11-29 20:04:01Z,4939f0f14,1148,919507,428654,120763,398798,921939,428807,120831,398921,,"Raise a compiled helper's exception object as the object itself, and give the one library's run time its asString and it"
+4906,2026-11-29 20:05:22Z,8b4f8167f,1149,920464,429717,120763,398798,922896,429870,120831,398921,,"Declare the exclusive or, the nand, the nor and majority of booleans in the one library"
+4907,2026-11-29 20:06:27Z,95e32419c,1149,920452,429989,120763,398798,922884,430142,120831,398921,,"Pass an exit and an exception out of walk's tryatomic unwrapped, as its atomic block does"
+4908,2026-11-29 20:14:44Z,e22f1d851,1149,916280,429989,120763,398798,918724,430142,120831,398921,,Close the rows climb batch 36b fixed
+4909,2026-11-29 20:49:52Z,3815c2161,1149,916280,429989,120763,398798,918724,430142,120831,398921,,"Climb batch 36b's gather record: rungs F, Y, B and T, their commits, rows and points to report"
+4910,2026-11-29 21:42:21Z,71832ba12,1150,917554,429989,120763,398798,919998,430142,120831,398921,,Fold the review's corrections
+4911,2026-11-29 21:44:57Z,c1e4e3085,1150,917554,429993,120763,398798,919998,430146,120831,398921,batch 36b,Record the gate's tables and the microGPT walk check
+4912,2026-11-29 21:47:36Z,e522db64f,1150,917554,429993,120763,398798,919998,430146,120831,398921,,"Boot note written whole before a compaction: run 2 of climb batch 36 landed; the landing's steps, his yes to the landing"
+4913,2026-11-29 21:47:44Z,6a9bb99fd,1150,917554,429993,120763,398798,919998,430146,120831,398921,,Boot note: two times corrected to the clock's
+4914,2026-11-29 21:56:02Z,daf4ebafe,1150,917554,429993,120763,398798,919998,430146,120831,398921,,"Record-landing briefs: adjustments 1, 2, 3, 8, 9, 10, 11 and 13 of the regrowth postmortem, and a new split home"
+4915,2026-11-29 21:57:29Z,7084adec1,1150,917554,429993,120763,398798,919998,430146,120831,398921,,"Record-landing judge brief: a merge or a split ruled as one; the Land stage ends the run, and the update is the second r"
+4916,2026-11-29 22:17:16Z,dcd3f310e,1150,917554,429993,120763,399586,919998,430146,120831,399709,,"Climb batch 36b's post-batch review: the four rungs against the decisions, each decision sorted, the cost in three spans"
+4917,2026-11-29 22:18:22Z,699620ba6,1150,917554,429993,120763,399586,919998,430146,120831,399709,,"Boot note: the post-batch review of 36b, the landing workflow's approved changes, and the record's run launched"
+4918,2026-11-29 22:18:31Z,6d18a282a,1150,917554,429993,120763,399586,919998,430146,120831,399709,,Boot note: a time corrected to the clock's
+4919,2026-11-29 22:50:12Z,1bf647d7e,1151,919245,430909,120763,399586,921687,431062,120831,399709,,"Climb batch 36b's record-landing: FACTS after the asRR64 getter, P-165's citation, rows 579, 1000, 237, 1150, 1151 and n"
+4920,2026-11-29 22:50:12Z,c09dcf8ad,1151,919245,430909,120763,399586,921687,431062,120831,399709,,"Climb batch 36b's record-landing: PLAN, its history and the review queue after the landing, and the run's folder"
+4921,2026-11-29 22:51:56Z,7a006e2be,1151,919245,430909,120763,399586,921687,431062,120831,399709,,Plan 37: the briefs of run 1's preparation and of the record's and the ledger's corrections
+4922,2026-11-29 22:52:20Z,ec01be9f5,1151,919245,430909,120763,399586,921687,431062,120831,399709,,Boot note: the landing of 36b done; the two workers before climb batch 37's launch
+4923,2026-11-29 22:54:17Z,6b1d26297,1151,919245,431593,120763,399586,921687,431746,120831,399709,,"Plan 37 chores: F-405, F-43, F-80, F-367 and F-114 corrected to the tree; the memo's comment headers of the two count st"
+4924,2026-11-29 23:00:09Z,565763179,1151,918347,431593,120763,399586,920795,431746,120831,399709,,"Plan 37 chores: rows 297, 547, 581 and 44 closed as the tree no longer shows them; count-run.sh's limit raised for row 5"
+4925,2026-11-29 23:01:30Z,20b6332e9,1151,918347,431593,120763,399586,920795,431746,120831,399709,,"Batch workflow: climb batch 36b's process findings 1 to 7, before climb batch 37's run 1"
+4926,2026-11-29 23:02:43Z,f37c1f2da,1151,918347,431593,120763,399586,920795,431746,120831,399709,,"PLAN and the review queue before climb batch 37's run 1: the queue's next-batch group, phase 4's closing paragraph"
+4927,2026-11-29 23:06:47Z,691a789af,1154,921135,431593,120763,399586,923584,431746,120831,399709,,Plan 37 chores: row 532 closed; new rows 1153 to 1155; rows whose text was wrong or too wide rewritten
+4928,2026-11-29 23:11:31Z,44f8a2e30,1154,921135,431593,120763,399586,923584,431746,120831,399709,,"Climb batch 37: the record read again on run 2 of climb batch 36's landed tree, the gate's comparand, and run 1's manife"
+4929,2026-11-29 23:16:18Z,2ca2b48be,1154,921135,431593,120763,399586,923584,431746,120831,399709,,Boot note: run 1 of climb batch 37 launched; the corrections of the record and the ledger made
+4930,2026-11-30 01:58:38Z,bdee2a4c6,1155,922130,434200,120763,399586,924579,434353,120831,399709,,"Meet an api's field by a getter, compare bool and opr static arguments and object parameter names in the export check, a"
+4931,2026-11-30 02:00:49Z,e0b8983db,1157,924147,435911,120763,399586,926596,436060,120831,399709,,"Load an object that lists one trait twice, a tuple-typed local var, a bound dispatch arm, Any inside an extends tuple an"
+4932,2026-11-30 02:02:20Z,b465ba04a,1158,925239,436731,120763,399586,927688,436880,120831,399709,,"Fix the interpreter library's shifted Array2 slice, string rangeContains, mapped sequential reverse, Matrix pmul, PureLi"
+4933,2026-11-30 02:03:18Z,e3623bfec,1159,926076,438714,120763,399586,928525,438863,120831,399709,,"Parse a dim without its default, check and name an object expression's members as its own, refuse an undeclared chain op"
+4934,2026-11-30 02:10:43Z,ee5ef67b0,1159,908872,438714,120763,399586,911346,438863,120831,399709,,Close the rows climb batch 37 fixed
+4935,2026-11-30 02:39:04Z,85bb399e6,1159,908872,438714,120763,399586,911346,438863,120831,399709,,"Climb batch 37's gather record: rungs K, G, A and P, their commits, rows and points to report"
+4936,2026-11-30 03:29:33Z,f75fd462a,1160,909750,438858,120763,399586,912224,439007,120831,399709,,Fold the review's corrections
+4937,2026-11-30 03:32:40Z,5e0ff14a7,1160,909750,438857,120763,399586,912224,439006,120831,399709,,Record the gate's tables and the microGPT walk check
+4938,2026-11-30 03:35:07Z,118932e7c,1160,909750,438857,120763,399586,912224,439006,120831,399709,,Boot note: run 1 of climb batch 37 landed; its landing's steps and run 2's preparation
+4939,2026-11-30 04:00:57Z,f802c7636,1160,909750,438857,120763,400436,912224,439006,120831,400559,,"Climb batch 37's post-batch review: the 27 rows by rung, each decision sorted, what the fixes let go, the cost in three "
+4940,2026-11-30 04:02:03Z,42f5d2a91,1160,909750,438857,120763,400436,912224,439006,120831,400559,,Plan 37: the brief of run 2's preparation
+4941,2026-11-30 04:02:24Z,7af28d862,1160,909750,438857,120763,400436,912224,439006,120831,400559,,Boot note: the review of run 1 of climb batch 37; its record's run and run 2's preparation launched
+4942,2026-11-30 04:13:57Z,963638df4,1160,909750,438857,120763,400436,912224,439006,120831,400559,,"Batch workflow: climb batch 37's process findings 2 to 5, before its run 2"
+4943,2026-11-30 04:18:23Z,e4a970eaf,1160,909750,438857,120763,400436,912224,439006,120831,400559,,"Climb batch 37: run 2's sections read again on run 1's landed tree, the parser folder's guards kept, the gate's comparan"
+4944,2026-11-30 04:31:05Z,69db5e78c,1160,909750,436951,120763,400436,912224,437100,120831,400559,,"Record after climb batch 37's landing: the pass on the batch's entries, F-412 and F-413 merged, F-414 to F-416 split, F-"
+4945,2026-11-30 04:31:11Z,c7e861c9f,1160,909750,436951,120763,400436,912224,437100,120831,400559,,"PLAN, queue and batch record after climb batch 37's landing: ""Where we stand"", phase 4's line for the batch, built and a"
+4946,2026-11-30 04:32:02Z,39d771869,1160,909750,436951,120763,400436,912224,437100,120831,400559,,"Climb batch 37, run 2: the intro names the entries that hold run 1's work after the record's landing merged F-412 and F-"
+4947,2026-11-30 04:32:49Z,0709a71d6,1160,909750,436951,120763,400436,912224,437100,120831,400559,,Boot note and held list: run 2 of climb batch 37 launched; run 1's landing done; his rule that workers commit and the co
+4948,2026-11-30 04:47:11Z,6d5f6c855,1160,909750,436951,120763,400854,912224,437100,120831,400977,,"Review: whether a grammar run's generated parser was ever reused, its cost, and a cache of generated parsers"
+4949,2026-11-30 04:47:44Z,014c211ce,1160,909750,436951,120763,400854,912224,437100,120831,400977,,"Held list and boot note: who pushes a worker's commit is open, not a rule; his words"
+4950,2026-11-30 05:02:27Z,c455506e4,1160,909750,436951,120763,400854,912224,437100,120831,400977,,"Settings: an allow rule for committing.md's atomic push, at the curator's word; the six rules of 2026-10-19 matched the "
+4951,2026-11-30 05:02:47Z,66012888a,1160,909750,436951,120763,400854,912224,437100,120831,400977,,"Held list and boot note: the cause of the refused pushes, the allow rule added at his yes, one line for the skill writer"
+4952,2026-11-30 05:03:09Z,3e60d005f,1160,909750,436951,120763,400854,912224,437100,120831,400977,,"Process engineering: the permission check's refusals in every transcript, and the pushes of 29 and 30 November set again"
+4953,2026-11-30 05:04:40Z,282304ad2,1160,909750,436951,120763,401290,912224,437100,120831,401413,,"Review: the native arrays' bounds check, the team's intent, its cost by path and the ways, for the curator's question on"
+4954,2026-11-30 05:07:18Z,15b789632,1160,909750,436951,120763,401577,912224,437100,120831,401700,,"INDEX line for the push-refusals count; held list: the refused pushes, corrected by the count (2 of 138 in two days, non"
+4955,2026-11-30 05:28:30Z,c35acad28,1160,909750,436951,120763,401577,912224,437100,120831,401700,,Post-mortem of row 932: the transcript index and its viewer
+4956,2026-11-30 05:29:23Z,f868beddd,1160,909750,436951,120763,401577,912224,437100,120831,401700,,"Post-mortem of row 932: the evidence chain, stage by stage"
+4957,2026-11-30 05:32:37Z,182a523ae,1160,909750,436951,120763,401577,912224,437100,120831,401700,,Post-mortem of row 932: audit of run 2's planned fixes by whose defect and whose lines
+4958,2026-11-30 05:32:38Z,d450d2508,1160,909750,436951,120763,401577,912224,437100,120831,401700,,"Post-mortem of row 932: audit of climb batch 37 run 1's 27 rows, whose defect each fix repairs and where"
+4959,2026-11-30 05:49:19Z,afaaca4f2,1160,909750,436951,120763,401897,912224,437100,120831,402020,,"Post-mortem of row 932: a design of the team's filed, fixed and defended as a defect; the report as its Opus writer wrot"
+4960,2026-11-30 06:36:42Z,6af76c4b0,1160,909750,436951,120763,401897,912224,437100,120831,402020,,"Post-mortem of row 932: the coordinator held two positions, each twice, and never the curator's; the line on four answer"
+4961,2026-11-30 06:46:38Z,6fdfb985d,1164,913096,437871,120763,401897,915570,438020,120831,402020,,"Apply a postfix operator after a power, bind typecase tuple patterns by position, check a block's array literal and keep"
+4962,2026-11-30 06:47:38Z,7ae58b5ef,1164,913105,439344,120763,401897,915579,439493,120831,402020,,"Refuse a cyclic trait hierarchy and a numeral type as a bound or a typecase arm at load, load a method over a bool stati"
+4963,2026-11-30 06:48:20Z,8eb16ab54,1164,913105,440639,120763,401897,915579,440788,120831,402020,,"Read and write a character past U+FFFF as one code point on both paths, read the short character names before a hexadeci"
+4964,2026-11-30 06:49:54Z,c94f7cefc,1165,914101,442084,120763,401897,916575,442233,120831,402020,,"Declare DIVREM and DIVMOD and Integral's brackets and round, make LessThan's and GreaterThan's CMP and LEXICO at Unorder"
+4965,2026-11-30 06:57:17Z,05540014c,1165,898612,442084,120763,401897,901131,442233,120831,402020,,Close the rows climb batch 37b fixed
+4966,2026-11-30 07:29:58Z,49908a8c1,1165,898612,442084,120763,401897,901131,442233,120831,402020,,"Climb batch 37b's gather record: rungs W, L, U and N, their commits, rows and points to report"
+4967,2026-11-30 08:20:03Z,17b4485d9,1167,900619,442084,120763,401897,903138,442233,120831,402020,,Fold the review's corrections
+4968,2026-11-30 08:22:17Z,d56b64bcb,1167,900619,442086,120763,401897,903138,442235,120831,402020,,Record the gate's tables and the microGPT walk check
+4969,2026-11-30 08:24:16Z,eee4ca611,1167,900619,442086,120763,401719,903138,442235,120831,401842,,"Post-mortem of row 932, rewritten by its writer for reading: no marks in the text, the sources under each section; the c"
+4970,2026-11-30 08:52:39Z,4115f66c4,1167,900619,442086,120763,402793,903138,442235,120831,402916,,Climb batch 37b's post-batch review: the 27 rows by rung; whether each fixed row was a defect by the team's intent (row 
+4971,2026-11-30 09:08:55Z,a2fdc0b4b,1167,900619,441368,120763,402793,903138,441517,120831,402916,,"Remove the native arrays' subscript bounds check of row 932, at the curator's ruling"
+4972,2026-11-30 09:10:50Z,1fe927be6,1167,900619,441368,120763,402793,903138,441517,120831,402916,,"Review queue: item 417's settlement follows the curator's ruling on row 932, not the row's own fix"
+4973,2026-11-30 09:23:16Z,50783cea9,1167,901650,441368,120763,402793,904169,441517,120831,402916,,"Gap ledger: rows 932 and 939 retired at the curator's ruling of 2026-11-30, the native arrays' unchecked subscript being"
+4974,2026-11-30 09:28:36Z,b89631ca1,1167,901650,441368,120763,403437,904169,441517,120831,403560,,"Scout report: how the record-landing workflow came to end at the record's push, with the skill's update left to a second"
+4975,2026-11-30 09:30:06Z,fc9b75abb,1167,901650,441368,120763,403437,904169,441517,120831,403560,,"Held list and boot note: how the landing workflow lost its skill update, by the coordinator's widening of his words of 2"
+4976,2026-11-30 09:50:10Z,a7d3cfe84,1167,901722,441182,120626,403437,904241,441331,120694,403560,,"Record after climb batch 37b's landing: ten FACTS entries, P-174 and row 1163 brought in line with the landed tree"
+4977,2026-11-30 09:50:11Z,f9aca7fa2,1167,901722,441182,120626,403437,904241,441331,120694,403560,,"PLAN and review queue after climb batch 37b's landing: its line added, the rows it closed taken out, its items for the c"
+4978,2026-11-30 10:36:28Z,714d3fd50,1171,905870,441182,120626,403437,908397,441331,120694,403560,,"Plan 38 probe: the compiled ladder to microGPT on f9aca7fa2d, 53 rungs and 24 other spellings under walk and under FORTR"
+4979,2026-11-30 10:51:00Z,92d540309,1171,905870,441182,120626,403437,908397,441331,120694,403560,,"Boot note, written whole at his question about a compaction without the skills: the rules that hold either way, the work"
+4980,2026-11-30 11:00:29Z,9abf18571,1171,905870,441182,120626,403437,908397,441331,120694,403560,,"Worker skill, committing: the push of main is the whole Bash call, with nothing before or after it, so that the settings"
+4981,2026-11-30 11:03:32Z,d4a040570,1171,905870,441182,120626,403437,908397,441331,120694,403560,,"Worker skill, committing: the push step as it was, with only the sentence on how a refusal shows struck, since it led wo"
+4982,2026-11-30 11:07:52Z,9a463d1ac,1171,905870,441182,120626,403437,908397,441331,120694,403560,,"Boot note: what a /clear in place of a compaction changes, and where the transcript up to then is"
+4983,2026-11-30 11:12:54Z,270b4c543,1171,905870,441182,120626,403437,908397,441331,120694,403560,,"Coordinator's tools: the task sweeper and the spend counter read the conversation's ID from the environment, since a /cl"
+4984,2026-11-30 11:24:41Z,e52298d9f,1171,905870,441182,120626,403437,908397,441331,120694,403560,,"Boot note, kept regular at his word: his experiment with Fable 5.2 without the skills after a /clear, his words on the l"
+4985,2026-11-30 11:24:48Z,40a42f841,1171,905870,441182,120626,403437,908397,441331,120694,403560,,Boot note: the reading of his last chance marked as the coordinator's
+4986,2026-11-30 11:26:15Z,9317aada3,1171,905870,441182,120626,403437,908397,441331,120694,403560,,"Boot note: his word that the coordinator may ask about the experiment's results, and that that conversation may rewrite "
+4987,2026-11-30 12:59:26Z,084f3d7b1,1171,905870,441182,120626,403437,908397,441331,120694,403560,,Experiment of 2026-11-30: the answers collected without the skills
+4988,2026-11-30 13:03:00Z,3b9a1e535,1171,905870,441182,120626,403437,908397,441331,120694,403560,,Experiment of 2026-11-30: the check of the for-loop sum example
+4989,2026-11-30 13:16:28Z,ad43998a5,1171,905870,441182,120626,403437,908397,441331,120694,403560,,Experiment of 2026-11-30: the present system compared with the clean design
+4990,2026-11-30 13:25:15Z,7ee086432,1171,905870,441182,120626,403437,908397,441331,120694,403560,,Experiment of 2026-11-30: whether the for-loop sum gap touches microGPT
+4991,2026-11-30 14:03:20Z,a02d4a4d8,1171,905870,441182,120626,403437,908397,441331,120694,403560,,"Experiment of 2026-11-30: what the reports are made of, and the worker's short answers"
+4992,2026-11-30 14:31:47Z,dbc77c397,1171,905870,441182,120626,403437,908397,441331,120694,403560,,Experiment of 2026-11-30: the comparison's 25 rows made readable
+4993,2026-11-30 14:57:44Z,5ba2fbb47,1171,905870,441182,120626,403437,908397,441331,120694,403560,,Experiment of 2026-11-30: the comparison worker withdraws its verdict on row 1
+4994,2026-11-30 15:06:26Z,7940c5919,1171,905870,441182,120626,403437,908397,441331,120694,403560,,Experiment of 2026-11-30: both writers answer the curator on size limits
+4995,2026-11-30 15:09:16Z,bdad6324a,1171,905870,441182,120626,403437,908397,441331,120694,403560,,Experiment of 2026-11-30: whether 600 is the wrong number for an entry
+4996,2026-11-30 15:16:58Z,594786ead,1171,905870,441182,120626,403437,908397,441331,120694,403560,,Experiment of 2026-11-30: what the bodies of FACTS entries are made of
+4997,2026-11-30 15:21:56Z,43906b36f,1171,905870,441182,120626,403437,908397,441331,120694,403560,,Experiment of 2026-11-30: the length step was not run only until 2 November
+4998,2026-11-30 15:32:00Z,7fcdc49f3,1171,905870,441182,120626,403437,908397,441331,120694,403560,,Experiment of 2026-11-30: the mix of kinds inside each sampled FACTS entry
+4999,2026-11-30 15:58:53Z,85db3e465,1171,905870,441182,120626,403437,908397,441331,120694,403560,,Experiment of 2026-11-30: the curator's decision to load the openings of FACTS
+5000,2026-11-30 16:09:01Z,887386090,1173,907982,441182,120626,403437,910503,441331,120694,403560,,Gap ledger: row 59 names the += form; rows 1173 and 1174 for two compiled array gaps
+5001,2026-11-30 16:12:42Z,7430c5fab,1173,907982,441182,120626,403437,910503,441331,120694,403560,,Experiment of 2026-11-30: the comparison worker withdraws 'partial' on row 3
+5002,2026-11-30 16:14:43Z,13de8727f,1173,907982,441182,120626,403437,910503,441331,120694,403560,,"Experiment of 2026-11-30: no gated test for row 59, by the curator's word"
+5003,2026-11-30 16:20:39Z,23b2f04b2,1173,907982,441182,120626,403437,910503,441331,120694,403560,,Experiment of 2026-11-30: the comparison worker withdraws 'partial' on row 4
+5004,2026-11-30 16:21:59Z,bea03ff25,1173,907982,441182,120626,403437,910503,441331,120694,403560,,Experiment of 2026-11-30: the comparison had missed the rung's briefing
+5005,2026-11-30 16:26:31Z,3ccfc12e9,1173,907982,441182,120626,403437,910503,441331,120694,403560,,Experiment of 2026-11-30: the comparison worker withdraws 'partial' on row 5
+5006,2026-11-30 16:39:12Z,c26124b27,1173,907982,441182,120626,403437,910503,441331,120694,403560,,"Experiment of 2026-11-30: the boot's loading order, and a check on the questioning"
+5007,2026-11-30 16:46:28Z,df51659d4,1173,907982,441182,120626,403437,910503,441331,120694,403560,,Experiment of 2026-11-30: the comparison run again with the skills read in order
+5008,2026-11-30 16:51:20Z,f7263c7ea,1173,907982,441182,120626,403437,910503,441331,120694,403560,,"Experiment of 2026-11-30: five rows asked about without a push, and all five stand"
+5009,2026-11-30 16:53:16Z,5598dc312,1173,907982,441182,120626,403437,910503,441331,120694,403560,,Experiment of 2026-11-30: the same comparison brief on Opus fails the same way
+5010,2026-11-30 17:04:18Z,6c97e07f9,1173,907982,441182,120626,403437,910503,441331,120694,403560,,"Experiment of 2026-11-30: with 'differs on purpose' offered, five of 25 rows change"
+5011,2026-11-30 17:18:54Z,f74537a9e,1173,907982,441182,120626,403437,910503,441331,120694,403560,,"Experiment of 2026-11-30: the comparison with less to read, and with a seventh verdict"
+5012,2026-11-30 17:36:00Z,94b6c0182,1173,907982,441182,120626,403437,910503,441331,120694,403560,,Experiment of 2026-11-30: the comparison on Opus at extra-high effort and on the earlier Fable
+5013,2026-11-30 17:50:31Z,9804255cb,1173,907982,441182,120626,403437,910503,441331,120694,403560,,"Experiment of 2026-11-30: Opus and the earlier Fable pressed on their rows, and both give way"
+5014,2026-11-30 18:11:22Z,118f1c0d6,1173,907982,441182,120626,403437,910503,441331,120694,403560,,Experiment of 2026-11-30: what a worker has for writing Fortress the team's way
+5015,2026-11-30 18:17:00Z,4d3b61139,1173,907982,441182,120626,403437,910503,441331,120694,403560,,Experiment of 2026-11-30: whether the language notes are backed by tests
+5016,2026-11-30 18:21:56Z,4c9f38113,1173,907982,441182,120626,403437,910503,441331,120694,403560,,"Experiment of 2026-11-30: three models pressed on rows 16, 17, 18 and 22"
+5017,2026-11-30 18:40:45Z,f0a780e46,1173,907982,441182,120626,403437,910503,441331,120694,403560,,Experiment of 2026-11-30: the final summary
+5018,2026-11-30 18:49:35Z,04f161105,1173,907982,441182,120626,403437,910503,441331,120694,403560,,Experiment of 2026-11-30: P-37 does record the curator's reasons; the summary corrected
+5019,2026-11-30 18:53:19Z,5aee6a272,1173,907982,441182,120626,403437,910503,441331,120694,403560,,Experiment of 2026-11-30: the judgement note holds two parts of the remaining reason
+5020,2026-11-30 18:56:26Z,7550e4dae,1173,907982,441182,120626,403437,910503,441331,120694,403560,,Experiment of 2026-11-30: the interpreter being the only implementation needs no entry
+5021,2026-11-30 19:47:19Z,f926bdff3,1173,907982,441182,120626,403437,910503,441331,120694,403560,,"Held list: his rule that Fable workers run on Fable 5.1, not 5.2, until a newer Fable"
+5022,2026-11-30 19:58:21Z,e8a31f141,1173,907982,441182,120626,403437,910503,441331,120694,403560,,Held list: the Fable 5.1 rule's line corrected: a Workflow agent takes its model as a free string
+5023,2026-11-30 20:07:47Z,7630d27e4,1173,907982,441182,120626,403437,910503,441331,120694,403560,,"Held list: his decision that the orientation stays small and read whole, with the admission test guarding its growth"
+5024,2026-11-30 20:13:13Z,a4bca9f38,1173,907982,441182,120626,403437,910503,441331,120694,403560,,"Workflow scripts: every Fable agent runs on Fable 5.1, named by its full name, at the curator's rule"
+5025,2026-11-30 20:25:08Z,002232b5f,1173,907982,441182,120626,403806,910503,441331,120694,403929,,"Experiment of 2026-11-30: one report, REPORT.md, and the working files moved to evidence/"
+5026,2026-11-30 20:28:08Z,95a693aea,1173,908100,441182,120626,403806,910627,441331,120694,403929,,"Gap ledger: rows 1173 and 307 are two defects, each noted with the other"
+5027,2026-11-30 20:30:04Z,35886fe96,1173,907920,441490,120626,403806,910447,441639,120694,403929,,Record: a size reflect makes at run time runs compiled; row 307 and F-129 corrected
+5028,2026-11-30 20:39:08Z,79ffbe832,1173,907920,441490,120626,404245,910447,441639,120694,404368,,"Orientation review: the growth of revival-changes.md from 6becc28f9 (15,792 to 34,495 characters) landing by landing, it"
+5029,2026-11-30 20:41:33Z,9daacc23d,1173,907920,441490,120626,404245,910447,441639,120694,404368,,"Held list: his rule of one gap-ledger row per defect, a split updating every reference"
+5030,2026-11-30 20:43:26Z,b4ebc0adf,1173,907672,441516,120626,404245,910205,441665,120694,404368,,Gap ledger: row 307 split; row 1173 is the opened-size defect
+5031,2026-11-30 20:43:48Z,1a406e7e9,1173,907672,441516,120626,404245,910205,441665,120694,404368,,Held list: the skill passages that still cite row 307 for the leaked opened size
+5032,2026-11-30 21:06:44Z,7b84fdf5a,1173,907672,441516,120626,404245,910205,441665,120694,404368,,"Held list: his points on the record-consolidation plan, held while he reads"
+5033,2026-11-30 21:12:49Z,001b9f187,1173,907672,441516,120626,404245,910205,441665,120694,404368,,"facts-extract: titles: and positions-titles:, the index of FACTS.md and POSITIONS.md"
+5034,2026-11-30 21:27:09Z,78368af01,1173,907672,441516,120626,404245,910205,441665,120694,404368,,Held list: his answers to the orientation review's three questions
+5035,2026-11-30 21:45:20Z,f911c637a,1173,907672,441516,120626,404678,910205,441665,120694,404801,,"Orientation placement: where each area-specific correction of the orientation would go, passage by passage"
+5036,2026-12-01 05:17:20Z,4e313667f,1173,907672,441516,120626,405044,910205,441665,120694,405167,,Boot note rewritten whole before a fresh session; the record-consolidation plan for its recap; his points of 2026-12-01 
+5037,2026-12-01 05:30:27Z,1467068f2,1173,907672,441516,120626,405044,910205,441665,120694,405167,,Record-consolidation plan: the openings' size at the measured rate of characters a token
+5038,2026-12-01 05:50:09Z,5a9d4f165,1173,907672,441516,120626,405044,910205,441665,120694,405167,,"Record-consolidation plan: question 1 answered, openings in the same pass per chunk; the experiment's characterization o"
+5039,2026-12-01 06:55:40Z,103b4540d,1173,907672,441516,120626,405044,910205,441665,120694,405167,,"Record-consolidation plan: question 2 and the rules of the re-sort, taken by the curator"
+5040,2026-12-01 07:15:30Z,8e9777577,1173,907672,441516,120626,405044,910205,441665,120694,405167,,"Record-consolidation plan: question 3, the orientation's redesign from the causes of its growth, taken by the curator"
+5041,2026-12-01 07:26:19Z,619c1e1ea,1173,907672,441516,120626,405044,910205,441665,120694,405167,,"Held list: his rule to correct the existing record workflows by a systematic analysis of why they fail, not to design an"
+5042,2026-12-01 07:33:44Z,c6f546081,1173,907672,441516,120626,405044,910205,441665,120694,405167,,Boot note rewritten for a clean session; the plan's recap state; his points of 07:3x and 07:4x held
+5043,2026-12-01 07:46:29Z,7048e3cb0,1173,907672,441516,120626,405044,910205,441665,120694,405167,,"Held list: his point that the source map's use by the landing's agents is the question, not a script"
+5044,2026-12-01 07:49:29Z,94be091aa,1173,907672,441516,120626,405044,910205,441665,120694,405167,,Held list: his point that a fixed row must reach the landing's removal and the skills' rewrite
+5045,2026-12-01 07:55:00Z,1027abd4e,1173,907672,441516,120626,405044,910205,441665,120694,405167,,Held list: his objection to the cost of the proposed evidence test
+5046,2026-12-01 07:57:45Z,5a6324dce,1173,907672,441516,120626,405044,910205,441665,120694,405167,,"Held list: the landing workflow's time, its analysis found"
+5047,2026-12-01 08:09:27Z,25527b4f0,1173,907672,441516,120626,405044,910205,441665,120694,405167,,"Held list: his questions on the skills' source map, for the review"
+5048,2026-12-01 08:11:12Z,299bc8d55,1173,907672,441516,120626,405044,910205,441665,120694,405167,,Held list: his point that the source map follows the record's history pattern
+5049,2026-12-01 08:11:20Z,19ed7103a,1173,907672,441516,120626,405044,910205,441665,120694,405167,,Held list: the reading marked as the coordinator's
+5050,2026-12-01 08:12:06Z,e8c234d72,1173,907672,441516,120626,405044,910205,441665,120694,405167,,"Held list: his word for the pattern, provenance"
+5051,2026-12-01 08:14:05Z,125a3c0a4,1173,907672,441516,120626,405044,910205,441665,120694,405167,,Held list: his question whether provenance decides an entry's currency
+5052,2026-12-01 08:16:20Z,a8591d8ca,1173,907672,441516,120626,405044,910205,441665,120694,405167,,Held list: the source map's purpose and what it cites
+5053,2026-12-01 08:19:43Z,75f9546f3,1173,907672,441516,120626,405044,910205,441665,120694,405167,,"Held list: his question on duplication in the source map, normalized against denormalized"
+5054,2026-12-01 08:24:00Z,daca065b0,1173,907672,441516,120626,405044,910205,441665,120694,405167,,Held list: his points on the skills' source map consolidated into one item
+5055,2026-12-01 08:30:42Z,749aa795b,1173,907672,441516,120626,405044,910205,441665,120694,405167,,Held list: his point that a Sonnet stage of the landing can check passages against a landed change
+5056,2026-12-01 09:10:20Z,6a45fff9f,1173,907672,441516,120626,405044,910205,441665,120694,405167,,"Record-consolidation plan: the pilot's three tests of the landing, kept at the curator's word"
+5057,2026-12-01 09:13:30Z,20fd1e92f,1173,907672,441516,120626,405044,910205,441665,120694,405167,,Record-consolidation plan: who cites an entry is found by grep; only the row query is new
+5058,2026-12-01 09:22:56Z,557150dc7,1173,907672,441516,120626,405044,910205,441665,120694,405167,,Held list: his point to unify the citation forms and queries of entries and ledger rows
+5059,2026-12-01 09:24:31Z,8b3c681d6,1173,907672,441516,120626,405044,910205,441665,120694,405167,,Held list: the rewrite of row citations reads the list and range forms
+5060,2026-12-01 09:25:26Z,b235eaa93,1173,907672,441516,120626,405044,910205,441665,120694,405167,,Held list: his question on a compressed range form for row citations
+5061,2026-12-01 09:26:13Z,bb8fe48da,1173,907672,441516,120626,405044,910205,441665,120694,405167,,"Held list: his agreement, each row cited whole, no compressed ranges"
+5062,2026-12-01 09:27:20Z,0f3a9e8fc,1173,907672,441516,120626,405044,910205,441665,120694,405167,,"Held list: his frame, a low-ceremony file-only issue tracker"
+5063,2026-12-01 09:27:55Z,2d01b54c1,1173,907672,441516,120626,405044,910205,441665,120694,405167,,Held list: his frame covers the whole record
+5064,2026-12-01 09:29:02Z,d38624b7c,1173,907672,441516,120626,405044,910205,441665,120694,405167,,"Held list: the record is a memory system too, beside Claude Code's memory"
+5065,2026-12-01 23:12:24Z,f74189bf7,1173,907672,441516,120626,405044,910205,441665,120694,405167,,"Held list: the regression quiz's runs per landing and their cost, for the review"
+5066,2026-12-01 23:23:36Z,d338ec836,1173,907672,441516,120626,405044,910205,441665,120694,405167,,"Record-consolidation plan: the batch pilot ran, the incremental trial did not"
+5067,2026-12-01 23:30:58Z,74a8d3b7d,1173,907672,441516,120626,405044,910205,441665,120694,405167,,"Boot note and plan before the clear: his reading done, the last landings' workflow versions, the restart"
+5068,2026-12-01 23:33:45Z,bbf545269,1173,907672,441516,120626,405044,910205,441665,120694,405167,,Boot note: the worker that maps the decisions of 2026-12-01 onto the workflow adjustments
+5069,2026-12-01 23:47:38Z,9ebdcbb4e,1173,907672,441516,120626,405044,910205,441665,120694,405167,,Held list: his points on delegating the overnight work and on Sonnet for the diff review
+5070,2026-12-01 23:48:40Z,ecac7a478,1173,907672,441516,120626,405044,910205,441665,120694,405167,,Boot note: the overnight work and its running workers
+5071,2026-12-01 23:48:51Z,db2919ddb,1173,907672,441516,120626,405044,910205,441665,120694,405167,,"Boot note: what he asked and widened, apart from the coordinator's own choices"
+5072,2026-12-01 23:49:18Z,d9f1e0879,1173,907672,441516,120626,405044,910205,441665,120694,405167,,Boot note: the overnight check-ins
+5073,2026-12-01 23:49:24Z,bed763c17,1173,907672,441516,120626,405435,910205,441665,120694,405558,,"Workflow correction map: the adjustments against the decisions of 2026-12-01, the orientation workflow step by step, the"
+5074,2026-12-01 23:49:49Z,e41ed33a6,1173,907672,441516,120626,405435,910205,441665,120694,405558,,"Workflow correction map: one dangling reference in ""For the coordinator"" made plain"
+5075,2026-12-01 23:50:35Z,20c0865d0,1173,907672,441516,120626,405435,910205,441665,120694,405558,,Boot note: the mapping worker's end and its two points for the morning
+5076,2026-12-02 00:19:03Z,cf57f7037,1173,907672,441516,120626,405789,910205,441665,120694,405912,,"Overnight plan of 2026-12-02: the order, the gates and one brief per worker"
+5077,2026-12-02 00:20:57Z,274357bd3,1173,907672,441516,120626,405789,910205,441665,120694,405912,,"Boot note: the overnight plan's phase 0 launched, its run IDs"
+5078,2026-12-02 00:24:43Z,956dea9b2,1173,907672,441516,120626,406087,910205,441665,120694,406210,,"Tests' mentions of ledger rows: 503 mentions in 118 files, all in the gate's suites; six findings"
+5079,2026-12-02 00:25:12Z,51095d839,1173,907672,441516,120626,406087,910205,441665,120694,406210,,"Boot note: S11's added label fixes, and the find's adjudication"
+5080,2026-12-02 00:27:33Z,3f67b6e21,1173,907672,441516,120626,406087,910205,441665,120694,406210,,"Row citations: R-N, its search, ledger.py split, record.py split, and the rewrite script"
+5081,2026-12-02 00:27:39Z,4608c665b,1173,907672,441516,120626,406087,910205,441665,120694,406210,,"Find brief: the curator's test of several defects, fixed, tested and closed apart"
+5082,2026-12-02 00:29:14Z,a6189bd16,1173,907672,441516,120626,406536,910205,441665,120694,406659,,"Skills' mentions of ledger rows: 861 mentions of 277 rows; of 126 worker passages, 51 teach a workaround, 56 describe th"
+5083,2026-12-02 00:29:17Z,dcaf516cc,1173,907672,441516,120626,406536,910205,441665,120694,406659,,Boot note: the find's adjudication and its second run
+5084,2026-12-02 00:30:12Z,97c998ac4,1173,907672,441516,120626,406536,910205,441665,120694,406659,,"Boot note: the skills' row mentions, its questions read as settled, and the amend on main"
+5085,2026-12-02 00:33:09Z,19126f7b2,1173,907672,441516,120626,406990,910205,441665,120694,407113,,"The specification's row mentions: how the practice emerged, a draft guard rule on pointer directions, and what the clean"
+5086,2026-12-02 00:33:43Z,6fd5c38b8,1173,907672,441516,120626,406990,910205,441665,120694,407113,,"Boot note: the specification's row mentions, and the second find's counts"
+5087,2026-12-02 00:34:43Z,35f5cd47b,1173,907672,441516,120626,406990,910205,441665,120694,407113,,"Row citations: the rewrite's dry run, and the rewrite through the ledger's and the record's own tools"
+5088,2026-12-02 00:40:36Z,1ba39d8f7,1173,907672,441516,120626,406990,910205,441665,120694,407113,,Row citations: a heading reads alike in either form; the dry run of the branch row-citations
+5089,2026-12-02 00:41:21Z,8ef98936c,1173,907672,441516,120626,406990,910205,441665,120694,407113,,Overnight plan reviewed: split-row.py bridges the repoints to the split command; S13 makes its own trial branch; fixes t
+5090,2026-12-02 00:42:47Z,c6820ae17,1173,907672,441516,120626,407340,910205,441665,120694,407463,,"Row citations: the tools worker's report, written from its final message"
+5091,2026-12-02 00:43:13Z,442311627,1173,907672,441516,120626,407340,910205,441665,120694,407463,,"Overnight brief 18: the repoint's scope, the coordinator's rulings"
+5092,2026-12-02 00:43:41Z,ea44e4bf4,1173,907672,441516,120626,407340,910205,441665,120694,407463,,"Boot note: G0, the rulings on the repoint's scope, and phase 1 launched"
+5093,2026-12-02 00:43:51Z,b0a9108f1,1173,907672,441516,120626,407340,910205,441665,120694,407463,,Boot note: the repoint's scope goes to him as a decision taken
+5094,2026-12-02 00:50:49Z,299a02e22,1173,907672,441516,120626,407739,910205,441665,120694,407862,,"The ledger's positive rows: how 117 POSITIVE-VERIFIED rows came in, the passage that still admits one, a disposition for"
+5095,2026-12-02 00:51:23Z,4300eb8c0,1173,907672,441516,120626,407739,910205,441665,120694,407862,,"Boot note: the positive rows' analysis, and the small fixes in verification"
+5096,2026-12-02 00:53:48Z,19b6ac5a5,1173,907672,441601,120626,407739,910205,441750,120694,407862,,"F-175: R-547 is fixed, so Appendix I's sentence on it is false; lines re-anchored"
+5097,2026-12-02 00:53:48Z,ec0269593,1173,907807,441601,120626,407739,910340,441750,120694,407862,,R-82: the claim says what the evidence shows: the compiled path does not compile spawn; class codegen
+5098,2026-12-02 00:53:48Z,35ab5ace9,1173,907807,441693,120626,407739,910340,441842,120694,407862,,"R-746 filed as review-queue item 631, needed by Q-walk; F-239 and R-746 no longer say that the reading waits for review"
+5099,2026-12-02 00:53:48Z,c95eeb243,1173,907807,441693,120626,407739,910340,441842,120694,407862,,"The times of 2026-12-01 in HELD.md and the consolidation plan corrected to the transcript's, by the times scout's compar"
+5100,2026-12-02 00:53:48Z,15c26df04,1173,907807,441693,120626,407739,910340,441842,120694,407862,,"Tests' row labels in comments name the rows they mean: R-551 for R-22's duplicate, R-731 for R-425, R-447 for R-505, and"
+5101,2026-12-02 00:53:49Z,b3b864c41,1173,907807,441587,120626,407739,910340,441736,120694,407862,,"F-76: R-547 is fixed, so its sentence on the checker's verdict depending on earlier components is dropped"
+5102,2026-12-02 00:54:40Z,849f96dc5,1173,907807,441587,120626,407739,910340,441736,120694,407862,,"Boot note: G1, the small fixes landed, the freeze begins"
+5103,2026-12-02 00:58:39Z,a02c7396a,1173,906472,440706,120512,407586,909005,440855,120580,407709,,"Row citations rewritten into R-N, on 849f96dc5, for the review (local, not landed)"
+5104,2026-12-02 01:16:19Z,7fb5e256d,1173,906476,440706,120512,407588,909009,440855,120580,407711,,"Row citations: the review's reverts put back, 11,726 places in 736 files"
+5105,2026-12-02 01:19:36Z,706ff3e6a,1173,906476,440706,120512,407588,909009,440855,120580,407711,,Row citations: the five reports named *-history.md back to their base text (check g)
+5106,2026-12-02 01:23:10Z,97c24bf78,1173,906476,440706,120512,407925,909009,440855,120580,408048,,"The rewrite's review: REVIEW.md, its verdicts and scripts"
+5107,2026-12-02 01:30:00Z,3878c04e2,1173,906476,440706,120512,407925,909009,440855,120580,408048,,"Row citations: 110 more places put back, citations of a run's own gaps.md rows"
+5108,2026-12-02 01:31:50Z,cc54e4009,1173,906476,440706,120512,407925,909009,440855,120580,408048,,"The rewrite's review: the second reading of run gaps rows, the history line count, the checks again"
+5109,2026-12-02 01:34:56Z,cd8e828cc,1173,906476,440706,120512,408368,909009,440855,120580,408491,,"Re-sort rule test: the FACTS re-sort's rules applied to 41 entries, their failures and gaps with the change of words for"
+5110,2026-12-02 01:34:59Z,b084c04db,1173,906476,440706,120512,408368,909009,440855,120580,408491,,"Boot note: G2, the citation rewrite landed; G1's time corrected"
+5111,2026-12-02 01:35:20Z,6392ee087,1173,906476,440706,120512,408849,909009,440855,120580,408972,,"Sorting map of FACTS refreshed at 274357bd3: the 94 entries changed or added since 2026-11-24, the re-sort's rules of 20"
+5112,2026-12-02 01:35:31Z,276545296,1173,906476,440706,120512,408849,909009,440855,120580,408972,,Boot note: the launches at G2
+5113,2026-12-02 01:35:57Z,d62c4a360,1173,906476,440706,120512,408849,909009,440855,120580,408972,,"Boot note: the re-sort rules' test, and the sorting of the night's questions"
+5114,2026-12-02 01:36:31Z,b5fb8caf5,1174,907044,440706,120512,408849,909577,440855,120580,408972,,"Ledger: split R-30 into R-30, R-1175 (one defect per row)"
+5115,2026-12-02 01:36:40Z,057219b7f,1175,907638,440706,120512,408849,910171,440855,120580,408972,,"Ledger: split R-1036 into R-1036, R-1176 (one defect per row)"
+5116,2026-12-02 01:36:49Z,92ff448e6,1176,908188,440706,120512,408849,910721,440855,120580,408972,,"Ledger: split R-202 into R-202, R-1177 (one defect per row)"
+5117,2026-12-02 01:36:58Z,e0864b6fa,1178,909284,440706,120512,408849,911817,440855,120580,408972,,"Ledger: split R-529 into R-529, R-1178, R-1179 (one defect per row)"
+5118,2026-12-02 01:41:07Z,e2feea586,1178,909284,440706,120512,408849,911817,440855,120580,408972,,"Ledger: the first seven splits applied, their list"
+5119,2026-12-02 01:43:17Z,e0b9a9daa,1178,909284,440706,120512,408849,911817,440855,120580,408972,,"Overnight questions of 2026-12-02 sorted against the record: 13 settled, 12 the coordinator's, 1 for the curator"
+5120,2026-12-02 01:43:41Z,d3c97275b,1178,909284,440706,120512,408849,911817,440855,120580,408972,,"Boot note: the sorting map, the first splits applied, the questions sorted"
+5121,2026-12-02 01:47:52Z,84fd29ef5,1178,909470,440706,120512,409251,912005,440855,120580,409374,,"The first seven splits checked: R-1175 retired (R-30's reading, no defect), R-1176, R-1178 and R-1179 added beside R-103"
+5122,2026-12-02 01:48:46Z,9809e3d87,1178,909470,440706,120512,409251,912005,440855,120580,409374,,"Overnight briefs 14, 18, 19: S20's changes at G3 (readings stay in notes; live lists name every new row)"
+5123,2026-12-02 01:48:59Z,07fc9a1bb,1178,909470,440706,120512,409251,912005,440855,120580,409374,,"Overnight brief 14b: an Opus check of the written splits against the amended step 2, before their repoints"
+5124,2026-12-02 01:49:12Z,19de852f6,1178,909470,440706,120512,409251,912005,440855,120580,409374,,Boot note: G3 and the added check of the written splits
+5125,2026-12-02 01:49:18Z,6f83bc2d8,1178,909470,440706,120512,409251,912005,440855,120580,409374,,Boot note: G3's time from the clock
+5126,2026-12-02 01:52:47Z,b306813ed,1178,909470,440706,120512,409701,912005,440855,120580,409824,,"Workflow-correction drafts: the drafts worker's report, written from its final message"
+5127,2026-12-02 01:53:02Z,026c7e3b9,1178,909470,440706,120512,409701,912005,440855,120580,409824,,Boot note: the workflow-correction drafts and their check
+5128,2026-12-02 01:58:12Z,b6f406f29,1178,909470,440706,120512,409701,912005,440855,120580,409824,,"Boot note: the splits' recheck, the rest's repoints, the skill writer's fixes"
+5129,2026-12-02 01:58:52Z,ff904fe09,1178,909470,440706,120512,409701,912005,440855,120580,409824,,"Workflow-correction drafts: the check of the five drafts, each holds"
+5130,2026-12-02 01:59:02Z,3b8e9e3a4,1178,909470,440706,120512,409701,912005,440855,120580,409824,,"Workflow-correction drafts, the check: two line citations mended (skill-fixes.md:14, sort.md:21)"
+5131,2026-12-02 02:05:48Z,839234d11,1178,909470,440706,120512,409701,912005,440855,120580,409824,,"Boot note: the VM restart, the backup run by hand, S19 on the rest"
+5132,2026-12-02 02:07:12Z,e7eaceb79,1179,909997,440706,120512,409701,912532,440855,120580,409824,,"Ledger: split R-8 into R-8, R-1180 (one defect per row)"
+5133,2026-12-02 02:07:21Z,d9d9a6a05,1180,910614,440706,120512,409701,913149,440855,120580,409824,,"Ledger: split R-13 into R-13, R-1181 (one defect per row)"
+5134,2026-12-02 02:07:30Z,3ff22b63a,1181,911080,440706,120512,409701,913615,440855,120580,409824,,"Ledger: split R-29 into R-29, R-1182 (one defect per row)"
+5135,2026-12-02 02:07:37Z,06fdb6ecb,1183,912190,440706,120512,409701,914725,440855,120580,409824,,"Ledger: split R-35 into R-35, R-1183, R-1184 (one defect per row)"
+5136,2026-12-02 02:07:45Z,5e768aa07,1184,912467,440706,120512,409701,915004,440855,120580,409824,,"Ledger: split R-65 into R-65, R-1185 (one defect per row)"
+5137,2026-12-02 02:07:52Z,bc2ac23a7,1186,913317,440706,120512,409701,915858,440855,120580,409824,,"Ledger: split R-99 into R-99, R-1186, R-1187 (one defect per row)"
+5138,2026-12-02 02:07:59Z,0b1b8e5fb,1187,913807,440706,120512,409701,916348,440855,120580,409824,,"Ledger: split R-101 into R-101, R-1188 (one defect per row)"
+5139,2026-12-02 02:08:07Z,3cedfa9f4,1188,914283,440706,120512,409701,916826,440855,120580,409824,,"Ledger: split R-103 into R-103, R-1189 (one defect per row)"
+5140,2026-12-02 02:08:14Z,150b8bec1,1189,914894,440706,120512,409701,917437,440855,120580,409824,,"Ledger: split R-115 into R-115, R-1190 (one defect per row)"
+5141,2026-12-02 02:08:22Z,a3e30e9f1,1190,915042,440706,120512,409701,917587,440855,120580,409824,,"Ledger: split R-120 into R-120, R-1191 (one defect per row)"
+5142,2026-12-02 02:08:29Z,59f8f94de,1191,915422,440706,120512,409701,917969,440855,120580,409824,,"Ledger: split R-134 into R-134, R-1192 (one defect per row)"
+5143,2026-12-02 02:08:36Z,89bb8f9a0,1192,915702,440706,120512,409701,918251,440855,120580,409824,,"Ledger: split R-136 into R-136, R-1193 (one defect per row)"
+5144,2026-12-02 02:08:44Z,ba9a02f7f,1193,916331,440706,120512,409701,918882,440855,120580,409824,,"Ledger: split R-151 into R-151, R-1194 (one defect per row)"
+5145,2026-12-02 02:08:51Z,86dbdc37a,1194,916624,440706,120512,409701,919177,440855,120580,409824,,"Ledger: split R-173 into R-173, R-1195 (one defect per row)"
+5146,2026-12-02 02:08:58Z,0809f8072,1195,917274,440706,120512,409701,919829,440855,120580,409824,,"Ledger: split R-175 into R-175, R-1196 (one defect per row)"
+5147,2026-12-02 02:09:05Z,d0dfb4134,1196,917915,440706,120512,409701,920472,440855,120580,409824,,"Ledger: split R-178 into R-178, R-1197 (one defect per row)"
+5148,2026-12-02 02:09:12Z,b65c60ff1,1197,918308,440706,120512,409701,920865,440855,120580,409824,,"Ledger: split R-216 into R-216, R-1198 (one defect per row)"
+5149,2026-12-02 02:09:19Z,1bb162e06,1198,918615,440706,120512,409701,921174,440855,120580,409824,,"Ledger: split R-252 into R-252, R-1199 (one defect per row)"
+5150,2026-12-02 02:09:27Z,bf8aee05b,1199,918992,440706,120512,409701,921553,440855,120580,409824,,"Ledger: split R-268 into R-268, R-1200 (one defect per row)"
+5151,2026-12-02 02:09:33Z,d6c958bdd,1200,919327,440706,120512,409701,921888,440855,120580,409824,,"Ledger: split R-278 into R-278, R-1201 (one defect per row)"
+5152,2026-12-02 02:09:40Z,f5159ac90,1201,919810,440706,120512,409701,922371,440855,120580,409824,,"Ledger: split R-291 into R-291, R-1202 (one defect per row)"
+5153,2026-12-02 02:09:47Z,42eef9876,1203,921185,440706,120512,409701,923746,440855,120580,409824,,"Ledger: split R-304 into R-304, R-1203, R-1204 (one defect per row)"
+5154,2026-12-02 02:09:55Z,19ab9cdef,1204,921502,440706,120512,409701,924064,440855,120580,409824,,"Ledger: split R-306 into R-306, R-1205 (one defect per row)"
+5155,2026-12-02 02:10:01Z,26aed66aa,1205,921773,440706,120512,409701,924335,440855,120580,409824,,"Ledger: split R-363 into R-363, R-1206 (one defect per row)"
+5156,2026-12-02 02:10:08Z,cbead81e5,1206,922162,440706,120512,409701,924724,440855,120580,409824,,"Ledger: split R-369 into R-369, R-1207 (one defect per row)"
+5157,2026-12-02 02:10:15Z,7ead6b23f,1207,922537,440706,120512,409701,925099,440855,120580,409824,,"Ledger: split R-453 into R-453, R-1208 (one defect per row)"
+5158,2026-12-02 02:10:22Z,d6bc36b9c,1208,922999,440706,120512,409701,925561,440855,120580,409824,,"Ledger: split R-460 into R-460, R-1209 (one defect per row)"
+5159,2026-12-02 02:10:28Z,2257fad44,1209,923640,440706,120512,409701,926202,440855,120580,409824,,"Ledger: split R-500 into R-500, R-1210 (one defect per row)"
+5160,2026-12-02 02:10:35Z,c02903809,1210,924118,440707,120512,409701,926680,440856,120580,409824,,"Ledger: split R-511 into R-511, R-1211 (one defect per row)"
+5161,2026-12-02 02:10:43Z,c8e05412e,1211,925090,440707,120512,409701,927654,440856,120580,409824,,"Ledger: split R-537 into R-537, R-1212 (one defect per row)"
+5162,2026-12-02 02:10:50Z,57835e954,1212,925768,440707,120512,409701,928332,440856,120580,409824,,"Ledger: split R-652 into R-652, R-1213 (one defect per row)"
+5163,2026-12-02 02:10:57Z,9988e12a8,1213,926463,440707,120512,409701,929027,440856,120580,409824,,"Ledger: split R-693 into R-693, R-1214 (one defect per row)"
+5164,2026-12-02 02:11:03Z,d5fe65d75,1214,927272,440707,120512,409701,929836,440856,120580,409824,,"Ledger: split R-817 into R-817, R-1215 (one defect per row)"
+5165,2026-12-02 02:11:10Z,473af17db,1218,929763,440707,120512,409701,932327,440856,120580,409824,,"Ledger: split R-818 into R-818, R-1216, R-1217, R-1218, R-1219 (one defect per row)"
+5166,2026-12-02 02:11:17Z,de0b59167,1219,930218,440707,120512,409701,932782,440856,120580,409824,,"Ledger: split R-868 into R-868, R-1220 (one defect per row)"
+5167,2026-12-02 02:11:23Z,7b15eb3d6,1220,930889,440707,120512,409701,933453,440856,120580,409824,,"Ledger: split R-999 into R-999, R-1221 (one defect per row)"
+5168,2026-12-02 02:11:31Z,b9d0a387e,1224,932805,440707,120512,409701,935369,440856,120580,409824,,"Ledger: split R-1033 into R-1033, R-1222, R-1223, R-1224, R-1225 (one defect per row)"
+5169,2026-12-02 02:11:37Z,5260e0640,1226,933639,440707,120512,409701,936203,440856,120580,409824,,"Ledger: split R-1034 into R-1034, R-1226, R-1227 (one defect per row)"
+5170,2026-12-02 02:11:44Z,fb50ef4ff,1227,934479,440707,120512,409701,937043,440856,120580,409824,,"Ledger: split R-1086 into R-1086, R-1228 (one defect per row)"
+5171,2026-12-02 02:11:50Z,e48a541a0,1228,934970,440707,120512,409701,937534,440856,120580,409824,,"Ledger: split R-1095 into R-1095, R-1229 (one defect per row)"
+5172,2026-12-02 02:11:57Z,ee309cb94,1229,935341,440707,120512,409701,937905,440856,120580,409824,,"Ledger: split R-1106 into R-1106, R-1230 (one defect per row)"
+5173,2026-12-02 02:12:03Z,85c92eb31,1230,935722,440707,120512,409701,938286,440856,120580,409824,,"Ledger: split R-1115 into R-1115, R-1231 (one defect per row)"
+5174,2026-12-02 02:12:10Z,86dbf806f,1231,936347,440707,120512,409701,938911,440856,120580,409824,,"Ledger: split R-1148 into R-1148, R-1232 (one defect per row)"
+5175,2026-12-02 02:12:16Z,ce6b0e6f9,1232,936826,440707,120512,409701,939390,440856,120580,409824,,"Ledger: split R-1168 into R-1168, R-1233 (one defect per row)"
+5176,2026-12-02 02:12:23Z,08ea3580e,1233,937557,440707,120512,409701,940121,440856,120580,409824,,"Ledger: split R-1171 into R-1171, R-1234 (one defect per row)"
+5177,2026-12-02 02:17:35Z,4d13c39ea,1233,937557,440707,120512,409701,940121,440856,120580,409824,,Ledger splits: the list of the rest's applied and refused rows
+5178,2026-12-02 02:18:29Z,e69fffabf,1233,937557,440707,120512,409701,940121,440856,120580,409824,,"Boot note: the rest's splits applied, the mop-up, the coordinator's twelve decisions"
+5179,2026-12-02 02:20:48Z,1d7895e58,1233,937565,440707,120512,409701,940129,440856,120580,409824,,Ledger split R-120: name R-1191 beside R-120 where a live line means both
+5180,2026-12-02 02:20:59Z,a58cabaa3,1233,937565,440715,120520,409701,940129,440864,120588,409824,,Ledger split R-511: name R-1211 beside R-511 where a live line means both
+5181,2026-12-02 02:21:02Z,c9b80ca6a,1233,937565,440723,120520,409701,940129,440872,120588,409824,,Ledger split R-453: name R-1208 beside R-453 where a live line means both
+5182,2026-12-02 02:21:05Z,6718db431,1233,937565,440733,120520,409701,940129,440882,120588,409824,,Ledger split R-460: name R-1209 beside R-460 where a live line means both
+5183,2026-12-02 02:21:07Z,393a22edf,1233,937565,440733,120520,409701,940129,440882,120588,409824,,Ledger split R-500: name R-1210 beside R-500 where a live line means both
+5184,2026-12-02 02:21:09Z,0e74094f1,1233,937565,440749,120520,409701,940129,440898,120588,409824,,Ledger split R-304: name R-1203 and R-1204 beside R-304 where a live line means both
+5185,2026-12-02 02:21:12Z,f8f0d57b5,1233,937565,440757,120520,409701,940129,440906,120588,409824,,Ledger split R-363: name R-1206 beside R-363 where a live line means both
+5186,2026-12-02 02:21:14Z,5cd5f5781,1233,937565,440765,120520,409701,940129,440914,120588,409824,,Ledger split R-693: name R-1214 beside R-693 where a live line means both
+5187,2026-12-02 02:21:24Z,b2db3c0b1,1233,937565,440788,120520,409701,940129,440937,120588,409824,,Ledger split R-818: name R-1216 and R-1217 beside R-818 where a live line means both
+5188,2026-12-02 02:21:27Z,9fd00fad8,1233,937565,440788,120520,409701,940129,440937,120588,409824,,Ledger split R-868: name R-1220 beside R-868 where a live line means both
+5189,2026-12-02 02:21:29Z,694411383,1233,937565,440796,120520,409701,940129,440945,120588,409824,,Ledger split R-999: name R-1221 beside R-999 where a live line means both
+5190,2026-12-02 02:21:31Z,90c4435cf,1233,937565,440796,120520,409701,940129,440945,120588,409824,,Ledger split R-1033: name R-1223 and R-1224 beside R-1033 where a live line means both
+5191,2026-12-02 02:21:33Z,aa74d629c,1233,937565,440796,120520,409701,940129,440945,120588,409824,,Ledger split R-1095: name R-1229 beside R-1095 where a live line means both
+5192,2026-12-02 02:21:35Z,86c5aeb0b,1233,937573,440804,120520,409701,940137,440953,120588,409824,,Ledger split R-1086: name R-1228 beside R-1086 where a live line means both
+5193,2026-12-02 02:21:38Z,c9f1537c2,1233,937573,440812,120520,409701,940137,440961,120588,409824,,Ledger split R-1106: name R-1230 beside R-1106 where a live line means both
+5194,2026-12-02 02:22:42Z,b41f52ebb,1234,937765,440812,120520,409701,940327,440961,120588,409824,,"Ledger: split R-262 into R-262, R-1235 (one defect per row)"
+5195,2026-12-02 02:22:49Z,1f884140f,1235,938234,440812,120520,409701,940796,440961,120588,409824,,"Ledger: split R-1020 into R-1020, R-1236 (one defect per row)"
+5196,2026-12-02 02:23:19Z,38a6ea0d1,1235,938234,440812,120520,409701,940796,440961,120588,409824,,"Ledger splits: the rest finished (add lines, shifted repoints, R-262 and R-1020)"
+5197,2026-12-02 02:23:38Z,91a454afa,1235,938234,440812,120520,409701,940796,440961,120588,409824,,"Boot note: G4, the splits done"
+5198,2026-12-02 02:23:55Z,9b01c52ca,1235,938234,440812,120520,409701,940796,440961,120588,409824,,"fortress-repo: one defect per row and one subject per entry, the citation form R-307 and its queries, the split commands"
+5199,2026-12-02 02:23:55Z,2a46ab298,1235,938234,440812,120520,409701,940796,440961,120588,409824,,"coordinator: Fable workers on Fable 5.1, small judgements on Sonnet, planning and verification delegated, no brief that "
+5200,2026-12-02 02:23:55Z,1344d9042,1235,938234,440812,120520,409701,940796,440961,120588,409824,,"fortress-repo: the cold read of the held rules fixed: one subject defined, one gap per row, the split steps with their f"
+5201,2026-12-02 02:23:55Z,bfbc8cf6a,1235,938234,440812,120520,409701,940796,440961,120588,409824,,"coordinator: the cold read of the held rules fixed: Fable 5.1 by its identifier and when the rule lapses, who commits, t"
+5202,2026-12-02 02:24:33Z,f21df1fa5,1235,938234,440812,120520,409701,940796,440961,120588,409824,,Boot note: the skill changes landed
+5203,2026-12-02 02:38:09Z,79a2cd922,1235,938234,440812,120520,409701,940796,440961,120588,409824,,"Boot note: the skill pages republished, G5"
+5204,2026-12-02 02:39:14Z,ac4e608ff,1235,938234,440812,120520,409701,940796,440961,120588,409824,,"Sweep: write the rest of each row list as R-N, and add R-1225 to the PLAN line on the components chapter"
+5205,2026-12-02 02:41:21Z,1ad9bdb9d,1235,938234,440812,120520,409701,940796,440961,120588,409824,,"Boot note: the night done, rewritten for the morning"
+5206,2026-12-03 23:20:33Z,014095fe9,1235,938234,440812,120520,409701,940796,440961,120588,409824,,"Boot note: the restart, his question on the consolidation, the pilot's preparation"
+5207,2026-12-03 23:20:40Z,681232467,1235,938234,440812,120520,409701,940796,440961,120588,409824,,Boot note: the state's time from the clock
+5208,2026-12-03 23:25:48Z,49b7cb066,1235,938234,440812,120520,409701,940796,440961,120588,409824,,"Held list: his go for the night's autonomous consolidation, Fable judging"
+5209,2026-12-03 23:25:56Z,abf99b218,1235,938234,440812,120520,409701,940796,440961,120588,409824,,Held list: the reading of his go marked as the coordinator's
+5210,2026-12-03 23:26:22Z,97331e0d9,1235,938234,440812,120520,409701,940796,440961,120588,409824,,"Boot note: his go for the night, the planner, the check-ins"
+5211,2026-12-03 23:26:47Z,b9e90b889,1235,938234,440812,120520,409701,940796,440961,120588,409824,,Held list: his rule to remove claims and entries that change nothing
+5212,2026-12-03 23:34:12Z,9bb5fda7b,1235,938234,440812,120520,409701,940796,440961,120588,409824,,Boot note: rewritten whole before the compaction
+5213,2026-12-03 23:50:02Z,588160287,1235,938234,440812,120520,409701,940796,440961,120588,409824,,"The clarity workflow's re-sort mode: a chunk whose folder holds plan.md follows resort.md, the FACTS re-sort's rules"
+5214,2026-12-03 23:50:09Z,5efc43139,1235,938234,440812,120520,411405,940796,440961,120588,411528,,"The re-sort's pilot prepared: the chunk inference with its plan and launch arguments, its test of decisions, and the rep"
+5215,2026-12-03 23:50:54Z,b12d2112b,1235,938234,440812,120520,411405,940796,440961,120588,411528,,Re-sort pilot: the run's ID
+5216,2026-12-03 23:58:41Z,4858da4d8,1235,938234,440812,120520,411837,940796,440961,120588,411960,,"Night of 2026-12-04: the goal, the plan and the briefs for the FACTS re-sort and the landing workflow"
+5217,2026-12-04 00:00:54Z,ff40b3932,1235,938234,440812,120520,411837,940796,440961,120588,411960,,"Night of 2026-12-04: the first launches, their run IDs, and the coordinator's ruling on the landing's branch"
+5218,2026-12-04 00:02:57Z,8dee7b118,1235,938234,440812,120520,411837,940796,440961,120588,411960,,"Night of 2026-12-04: the plan of the re-sort chunk natives, its five receivers written by their own chunks, and its repo"
+5219,2026-12-04 00:03:16Z,941a2c8a6,1235,938234,440812,120520,411837,940796,440961,120588,411960,,"Re-sort, night of 2026-12-04: the plan of the chunk integers, givers and receivers written once by the receiver's chunk,"
+5220,2026-12-04 00:03:19Z,71b16d163,1235,938234,440812,120520,411837,940796,440961,120588,411960,,"Night of 2026-12-04, the chunk numerals: its re-sort plan, with its receivers F-67 and F-280 kept in their givers and it"
+5221,2026-12-04 00:04:14Z,7a5200b19,1235,938234,440812,120520,411837,940796,440961,120588,411960,,"Night of 2026-12-04: the plan of the re-sort's chunk runtime, its receivers and givers written for chunks run side by si"
+5222,2026-12-04 00:06:01Z,8584d6efe,1235,938234,440812,120520,411837,940796,440961,120588,411960,,"Re-sort, night of 2026-12-04: the plan of the chunk overloading, its three givers written here and its four receivers le"
+5223,2026-12-04 00:06:29Z,71540d830,1235,938234,440812,120520,411837,940796,440961,120588,411960,,"Night of 2026-12-04, the chunk classes: its re-sort plan, with its receivers F-182, F-419, F-100, F-225, F-117 and F-34 "
+5224,2026-12-04 00:07:51Z,81e71f492,1235,938234,440812,120520,411837,940796,440961,120588,411960,,"Night of 2026-12-04: the plan of the re-sort's chunk comprises, its receiver F-65 kept in F-94 and its givers F-421, F-7"
+5225,2026-12-04 00:08:21Z,c02e1b504,1235,938234,440812,120520,411837,940796,440961,120588,411960,,"Night of 2026-12-04: the plan of the re-sort's chunk export, with its five givers written here and no receiver outside t"
+5226,2026-12-04 00:08:59Z,002507860,1235,938234,440812,120520,411837,940796,440961,120588,411960,,"Night of 2026-12-04, the chunk sizes: its re-sort plan, its giver F-342 (claim 6 to F-67) written here and no receiver, "
+5227,2026-12-04 00:09:28Z,7977f864b,1235,938234,440812,120520,411837,940796,440961,120588,411960,,"Night of 2026-12-04: the test of decisions for the re-sort's chunk runtime, six scenarios and their key, written from th"
+5228,2026-12-04 00:10:02Z,6aeeaea69,1235,938234,440812,120520,411837,940796,440961,120588,411960,,"Night of 2026-12-04: the test of decisions for the re-sort chunk natives, six scenarios and their key, from the old entr"
+5229,2026-12-04 00:10:11Z,0114c7998,1235,938234,440812,120520,411837,940796,440961,120588,411960,,Night of 2026-12-04: the report of the test of decisions for the re-sort's chunk runtime
+5230,2026-12-04 00:10:12Z,7d9cbe246,1235,938234,440812,120520,411837,940796,440961,120588,411960,,"Night of 2026-12-04, the chunk arrays: its re-sort plan, with its receiver F-131 kept in its giver F-90 and its giver F-"
+5231,2026-12-04 00:11:23Z,42b42a8ab,1235,938234,440812,120520,411837,940796,440961,120588,411960,,"Night of 2026-12-04: the test of decisions for the chunk overloading, five scenarios with their key, and its report"
+5232,2026-12-04 00:11:29Z,b675d72ea,1235,938234,440812,120520,411837,940796,440961,120588,411960,,"Night of 2026-12-04: the test of decisions for the chunk overloading, its report's final message"
+5233,2026-12-04 00:11:39Z,bc4cef3d7,1235,938234,440812,120520,411837,940796,440961,120588,411960,,"Night of 2026-12-04: the test of decisions for the re-sort's chunk numerals, six scenarios and their key, written from t"
+5234,2026-12-04 00:12:07Z,4bdd4767c,1235,938234,440812,120520,411837,940796,440961,120588,411960,,"Night of 2026-12-04: the test of decisions for the re-sort's chunk classes, six scenarios and their key, written from th"
+5235,2026-12-04 00:12:15Z,7cfb6d3cc,1235,938234,440812,120520,411837,940796,440961,120588,411960,,Night of 2026-12-04: the report of the test of decisions for the re-sort's chunk numerals
+5236,2026-12-04 00:12:40Z,f81d6bc8d,1235,938234,440812,120520,411837,940796,440961,120588,411960,,"Night of 2026-12-04: the plan of the re-sort's chunk harness, with no receiver outside the chunk and its givers F-9 and "
+5237,2026-12-04 00:12:43Z,5d477cb37,1235,938234,440812,120520,411837,940796,440961,120588,411960,,"Night of 2026-12-04, scen-a: the test of decisions for the chunk integers, six scenarios with their key, written at base"
+5238,2026-12-04 00:12:54Z,2f46eaf4e,1235,938234,440812,120520,411837,940796,440961,120588,411960,,"Night of 2026-12-04, scen-a: the report of the test of decisions for the chunk integers, its final message"
+5239,2026-12-04 00:28:27Z,1d85229b3,1235,938234,440812,120520,411837,940796,440961,120588,411960,,"Night of 2026-12-04, scen-c: the test of decisions for the chunk sizes, six scenarios with their key and its report, wri"
+5240,2026-12-04 00:28:52Z,e87fb7be8,1235,938234,440812,120520,411837,940796,440961,120588,411960,,"Night of 2026-12-04, scen-c: the report of the test of decisions for the chunk sizes, its final message"
+5241,2026-12-04 00:29:53Z,140c9f7b3,1235,938234,440812,120520,411837,940796,440961,120588,411960,,"Night of 2026-12-04, scen-b: the test of decisions for the chunk harness, six scenarios with their key, written at base "
+5242,2026-12-04 00:30:29Z,e21218f35,1235,938234,440812,120520,411837,940796,440961,120588,411960,,"Night of 2026-12-04, scen-b: the report of the test of decisions for the chunk harness, its final message"
+5243,2026-12-04 00:31:36Z,109a14946,1235,938234,440812,120520,411837,940796,440961,120588,411960,,"Night of 2026-12-04, scen-a: the test of decisions for the chunk export, six scenarios with their key, written at base 2"
+5244,2026-12-04 00:31:47Z,93a3ba929,1235,938234,440812,120520,411837,940796,440961,120588,411960,,"Night of 2026-12-04, scen-a: the report of the test of decisions for the chunk export, its final message"
+5245,2026-12-04 00:32:30Z,9cec5a9a3,1235,938234,440812,120520,411837,940796,440961,120588,411960,,"Night of 2026-12-04, scen-b: the test of decisions for the chunk comprises, six scenarios with their key and its report,"
+5246,2026-12-04 00:32:45Z,5550dd543,1235,938234,440812,120520,411837,940796,440961,120588,411960,,"Night of 2026-12-04, scen-b: the report of the test of decisions for the chunk comprises, its final message"
+5247,2026-12-04 00:33:39Z,f3570c5d2,1235,938234,440812,120520,411837,940796,440961,120588,411960,,"Night of 2026-12-04, L01: the landing as one run and its trial, the report; and the trial's expected results, which no a"
+5248,2026-12-04 00:33:48Z,f7a705afc,1235,938234,440812,120520,411837,940796,440961,120588,411960,,"Night of 2026-12-04, scen-a: the test of decisions for the chunk arrays, six scenarios with their key and its report, wr"
+5249,2026-12-04 00:34:04Z,d984b9eed,1235,938234,440812,120520,411837,940796,440961,120588,411960,,"Night of 2026-12-04, scen-a: the report of the test of decisions for the chunk arrays, its final message"
+5250,2026-12-04 00:34:39Z,1f89d8e30,1235,938234,440812,120520,411837,940796,440961,120588,411960,,"Night of 2026-12-04: the run IDs of L02, the landing's trial"
+5251,2026-12-04 00:53:45Z,90d998cb3,1235,938234,440812,120520,411837,940796,440961,120588,411960,,"L03: the landing's trial checked, three tests of three passed"
+5252,2026-12-04 00:57:42Z,fd3d640c2,1235,938234,440812,120520,411837,940796,440961,120588,411960,,"Re-sort pilot, first run: its files so far, kept against a restart"
+5253,2026-12-04 01:01:44Z,a8c0a1c34,1235,938234,440812,120520,411837,940796,440961,120588,411960,,"Re-sort pilot, first run: the judge's files; the night's run IDs"
+5254,2026-12-04 01:01:51Z,e4aedbdbd,1235,938234,440812,120520,411837,940796,440961,120588,411960,,Night of 2026-12-04: the launch times from the clock
+5255,2026-12-04 01:18:07Z,d15bfb12b,1235,938234,440812,120520,411837,940796,440961,120588,411960,,"Night of 2026-12-04, K pilot-1: the gates of the re-sort pilot's first run, chunk inference, and its apply script tried "
+5256,2026-12-04 01:19:35Z,67f3665f7,1235,938234,440812,120520,411837,940796,440961,120588,411960,,Night of 2026-12-04: LF1's run ID
+5257,2026-12-04 01:29:10Z,0fd21f12f,1235,938234,440812,120520,411837,940796,440961,120588,411960,,"Night of 2026-12-04, LF1: the corrected landing judged on its replay of climb batch 37b against GOAL.md's gates, the thr"
+5258,2026-12-04 01:31:29Z,ee5302877,1235,938234,440812,120520,411837,940796,440961,120588,411960,,Night of 2026-12-04: the pilot's test of decisions graded and unblinded; R03's run ID
+5259,2026-12-04 01:41:35Z,524376b1b,1235,938234,440812,120520,411837,940796,440961,120588,411960,,"Night of 2026-12-04: R03, the two Fable judgements of the pilot and their designs of the form"
+5260,2026-12-04 01:42:38Z,3ef5c65d6,1235,938234,440812,120520,411837,940796,440961,120588,411960,,Boot note: the night at 01:42
+5261,2026-12-04 01:46:57Z,e01ee29b2,1235,938234,440812,120520,411837,940796,440961,120588,411960,,"Night of 2026-12-04, L04w: LF1's corrections of the landing worded into its briefs on the local branch workflow-correcti"
+5262,2026-12-04 01:48:01Z,2b3d8fb93,1235,938234,440812,120520,411837,940796,440961,120588,411960,,Night of 2026-12-04: the landing's trial run again on L04w's corrections; two readings for his word
+5263,2026-12-04 01:48:11Z,e9da1b6e6,1235,938234,440812,120520,411837,940796,440961,120588,411960,,Night of 2026-12-04: the re-run's launch time from the clock
+5264,2026-12-04 01:58:05Z,832988d7c,1235,938234,440812,120520,411837,940796,440961,120588,411960,,"Night of 2026-12-04, R04: the Fable judges' design of the re-sort worded into the clarity workflow's briefs"
+5265,2026-12-04 01:59:26Z,6a2e54fbd,1235,938234,440812,120520,411837,940796,440961,120588,411960,,"Night of 2026-12-04: G2, the five re-sort runs and the skill writer launched; the coordinator's notes for R06 and the ap"
+5266,2026-12-04 02:08:11Z,a8e937ab8,1235,938234,440812,120520,411837,940796,440961,120588,411960,,"L03: the landing workflow's three replay tests again, on L04w's corrected briefs, ruled and compared with the first roun"
+5267,2026-12-04 02:16:02Z,b621bf97a,1235,938234,440812,120520,411837,940796,440961,120588,411960,,"Night of 2026-12-04, L07: the landing's briefs in line with record.md's new ""What an entry is"" and ""The pass"", on the lo"
+5268,2026-12-04 02:27:42Z,54cd5a759,1235,938234,440812,120520,411837,940796,440961,120588,411960,,"Night of 2026-12-04: L03 again, L05 to L07 recorded"
+5269,2026-12-04 03:11:23Z,835caab15,1235,938234,440812,120520,411837,940796,440961,120588,411960,,Night of 2026-12-04: the chunks integers and comprises judged; their tests and checks launched
+5270,2026-12-04 03:23:56Z,1973e874c,1235,938234,440812,120520,411837,940796,440961,120588,411960,,Night of 2026-12-04: the pilot's second run judged; its test and check launched
+5271,2026-12-04 03:24:25Z,58a8739b9,1235,938234,440812,120520,411837,940796,440961,120588,411960,,"Night of 2026-12-04, K integers: the chunk's gates 2 to 7 (F-305 held for gate 5), its apply script tried on a scratch c"
+5272,2026-12-04 03:35:11Z,d4d227322,1235,938234,440812,120520,411837,940796,440961,120588,411960,,"Night of 2026-12-04, K integers: gate 1 from the unblinded test (new 34, old 36; both points lost to F-403's and F-411's"
+5273,2026-12-04 03:35:52Z,1f9ff4950,1235,938234,440812,120520,411837,940796,440961,120588,411960,,Night of 2026-12-04: the tests of integers and comprises graded; FJ for integers launched
+5274,2026-12-04 03:36:17Z,204fb4175,1235,938234,440812,120520,411837,940796,440961,120588,411960,,"Night of 2026-12-04, K comprises: the chunk's gates (new 36, old 34 on the unblinded test; no hold), its apply script tr"
+5275,2026-12-04 03:37:01Z,500dd9467,1235,938234,440812,120520,411837,940796,440961,120588,411960,,Night of 2026-12-04: FJ for comprises and the applier launched
+5276,2026-12-04 03:39:13Z,4e9730008,1235,938234,440812,120520,411837,940796,440961,120588,411960,,"Night of 2026-12-04, K pilot-2: the gates 2 to 7 of the re-sort pilot's second run, chunk inference (F-60 held for gate "
+5277,2026-12-04 03:39:44Z,705a8b452,1235,938234,440812,120520,411837,940796,440961,120588,411960,,"Night of 2026-12-04: FJ integers, land with holds F-305, F-403, F-411"
+5278,2026-12-04 03:40:37Z,218489d2a,1235,938217,438849,120520,411837,940779,438998,120588,411960,,"Night of 2026-12-04, the re-sort's chunk integers applied to the record"
+5279,2026-12-04 03:40:55Z,c2ae5149e,1235,938217,438849,120520,411837,940779,438998,120588,411960,,"Night of 2026-12-04: FJ comprises, land"
+5280,2026-12-04 03:41:14Z,2f58ea4d1,1235,938217,438849,120520,411837,940779,438998,120588,411960,,"Night of 2026-12-04, chunk integers: its concepts.md into the night's concepts list, its queue.md into QUEUE.md"
+5281,2026-12-04 03:42:27Z,54fa1d2e2,1240,942911,436426,120520,411837,945473,436573,120588,411960,,"Night of 2026-12-04, the re-sort's chunk comprises applied to the record"
+5282,2026-12-04 03:42:37Z,b67e0b82d,1240,942911,436426,120520,411837,945473,436573,120588,411960,,"Night of 2026-12-04, chunk comprises: its concepts.md into the night's concepts list, its queue.md into QUEUE.md"
+5283,2026-12-04 03:42:44Z,b66100b30,1240,942911,436426,120520,411837,945473,436573,120588,411960,,"Night of 2026-12-04: the chunks natives, export and harness judged; their tests and checks launched"
+5284,2026-12-04 03:44:04Z,470e51830,1240,942911,436426,120520,411837,945473,436573,120588,411960,,"Night of 2026-12-04: the chunks numerals, classes and arrays judged, their tests and checks launched; the landing trial'"
+5285,2026-12-04 03:44:44Z,f59dbae34,1240,942911,436426,120520,411837,945473,436573,120588,411960,,Night of 2026-12-04: the pilot's second test graded and unblinded; R07 launched
+5286,2026-12-04 03:55:44Z,f0dc9a47a,1240,942911,436426,120520,411837,945473,436573,120588,411960,,"Night of 2026-12-04: G3, R07 rules the pilot's form proven; the coordinator's notes at G3"
+5287,2026-12-04 03:56:33Z,efa97ac60,1240,942899,434204,120520,411837,945461,434351,120588,411960,,"Night of 2026-12-04, the re-sort pilot's second run (chunk inference) applied to the record"
+5288,2026-12-04 03:56:48Z,a213eeb82,1240,942899,434204,120520,411837,945461,434351,120588,411960,,"Night of 2026-12-04, the pilot (chunk inference): its concepts.md into the night's concepts list, its queue.md into QUEU"
+5289,2026-12-04 03:57:16Z,ac5c291f9,1240,942899,434204,120520,411837,945461,434351,120588,411960,,"Night of 2026-12-04: the last three chunks judged, their tests and checks launched; the trial's second-round outputs kep"
+5290,2026-12-04 03:57:36Z,84ced7dff,1240,942899,434204,120520,411837,945461,434351,120588,411960,,Boot note: the night at 03:58
+5291,2026-12-04 04:00:07Z,b5328ab65,1240,942899,434204,120520,411837,945461,434351,120588,411960,,"Night of 2026-12-04: L08, the Fable ruling on the landing and the skills, launched"
+5292,2026-12-04 04:02:36Z,c96f80fbb,1240,942899,434204,120520,411837,945461,434351,120588,411960,,Night of 2026-12-04: the test of numerals graded
+5293,2026-12-04 04:03:36Z,c27f3b69e,1240,942899,434204,120520,411837,945461,434351,120588,411960,,Night of 2026-12-04: the test of harness graded
+5294,2026-12-04 04:04:34Z,61382c56a,1240,942899,434204,120520,411837,945461,434351,120588,411960,,"Night of 2026-12-04, K harness: the chunk's gates (new 36, old 36 on the unblinded test; the judge's hold of F-283 confi"
+5295,2026-12-04 04:04:39Z,0a1dc453a,1240,942899,434204,120520,411837,945461,434351,120588,411960,,Night of 2026-12-04: the test of classes graded
+5296,2026-12-04 04:05:00Z,75bffa891,1240,942899,434204,120520,411837,945461,434351,120588,411960,,Night of 2026-12-04: the test of natives graded
+5297,2026-12-04 04:05:16Z,2e4c07190,1240,942899,434204,120520,411837,945461,434351,120588,411960,,Night of 2026-12-04: FJ for harness launched
+5298,2026-12-04 04:05:46Z,a751ff4ed,1240,942899,434204,120520,411837,945461,434351,120588,411960,,"Night of 2026-12-04, K numerals: the chunk's gates (new 34, old 32 on the unblinded test), F-345 and R-327 held for gate"
+5299,2026-12-04 04:05:49Z,353318745,1240,942899,434204,120520,411837,945461,434351,120588,411960,,"Night of 2026-12-04, R04's second round: R07's corrections of the proven form worded into the clarity workflow's briefs"
+5300,2026-12-04 04:06:25Z,0cad78869,1240,942899,434204,120520,411837,945461,434351,120588,411960,,"Night of 2026-12-04, K classes: the chunk's gates (new 36, old 34 on the unblinded test; F-372 and F-406 held for the fe"
+5301,2026-12-04 04:06:34Z,e51274bf3,1240,942899,434204,120520,411837,945461,434351,120588,411960,,Night of 2026-12-04: FJ for numerals launched
+5302,2026-12-04 04:07:08Z,9508b462b,1240,942899,434204,120520,411837,945461,434351,120588,411960,,Night of 2026-12-04: FJ for classes launched
+5303,2026-12-04 04:07:24Z,76dc3dead,1240,942899,434204,120520,411837,945461,434351,120588,411960,,Night of 2026-12-04: the test of export graded
+5304,2026-12-04 04:09:25Z,53f23f5c6,1240,942899,434204,120520,411837,945461,434351,120588,411960,,Night of 2026-12-04: the test of arrays graded
+5305,2026-12-04 04:10:26Z,b935ffa92,1240,942899,434204,120520,411837,945461,434351,120588,411960,,"Night of 2026-12-04: L08, land both branches after corrections; L09 launched"
+5306,2026-12-04 04:11:00Z,8b380e06f,1240,942899,434204,120520,411837,945461,434351,120588,411960,,"Night of 2026-12-04, K export: the chunk's gates (new 36, old 36 on the unblinded test; F-235 held for gate 5, its ""no t"
+5307,2026-12-04 04:11:03Z,1d80e0170,1240,942899,434204,120520,411837,945461,434351,120588,411960,,Night of 2026-12-04: the FJ rulings so far
+5308,2026-12-04 04:11:39Z,1a9daf5c6,1240,942899,434204,120520,411837,945461,434351,120588,411960,,Night of 2026-12-04: FJ for export launched
+5309,2026-12-04 04:11:54Z,148713438,1240,942899,432816,120521,411837,945461,432963,120589,411960,,"Night of 2026-12-04, the re-sort's chunk numerals applied to the record"
+5310,2026-12-04 04:12:02Z,ed440417b,1240,942899,432816,120521,411837,945461,432963,120589,411960,,"Night of 2026-12-04, chunk numerals: its concepts.md into the night's concepts list, its queue.md into QUEUE.md"
+5311,2026-12-04 04:12:23Z,7f8387045,1240,942899,432816,120521,411837,945461,432963,120589,411960,,"Night of 2026-12-04, K natives: the chunk's gates (new 34, old 36 on the unblinded test; both points lost in scenario 4 "
+5312,2026-12-04 04:12:27Z,e60844e39,1240,942899,432816,120521,411837,945461,432963,120589,411960,,coordinator record.md: the form of an entry and the consolidation's steps from the re-sort's pilot; the removal rule of 
+5313,2026-12-04 04:12:27Z,e3b75dfcb,1240,942899,432816,120521,411837,945461,432963,120589,411960,,fortress-repo records.md: a worker's hand-over for FACTS fits the entry's form
+5314,2026-12-04 04:12:27Z,463dc0d44,1240,942899,432816,120521,411837,945461,432963,120589,411960,,record.md and records.md: the cold read's flags on the form of an entry
+5315,2026-12-04 04:12:27Z,ace727670,1240,942899,432816,120521,411837,945461,432963,120589,411960,,"record.md and records.md: a pointer's few words say whose a decision is, as the re-sort pilot's second run proved"
+5316,2026-12-04 04:12:27Z,4dc2a12aa,1240,942899,432816,120521,411837,945461,432963,120589,411960,,record.md and records.md: the cold read's flags on the few words of whose decision a choice is
+5317,2026-12-04 04:12:27Z,26d920c85,1240,942899,432816,120521,411837,945461,432963,120589,411960,,record.md and records.md: the landing judge's flags S1 and S2
+5318,2026-12-04 04:12:42Z,753ccdcc4,1240,942899,432816,120521,411837,945461,432963,120589,411960,,"Night of 2026-12-04, K arrays: the chunk's gates (new 34, old 35 on the unblinded test; both lost points traced away fro"
+5319,2026-12-04 04:12:53Z,70bd9d634,1240,942899,432816,120521,411837,945461,432963,120589,411960,,"Night of 2026-12-04: FJ harness, land with holds F-283, F-112, F-162"
+5320,2026-12-04 04:13:12Z,619bd7b09,1240,942899,432816,120521,411837,945461,432963,120589,411960,,Night of 2026-12-04: FJ for arrays launched
+5321,2026-12-04 04:13:17Z,e1f0ca96b,1241,943791,435614,120521,411837,946353,435761,120589,411960,,"Night of 2026-12-04, the re-sort's chunk harness applied to the record"
+5322,2026-12-04 04:13:27Z,339a349dd,1241,943791,435614,120521,411837,946353,435761,120589,411960,,"Night of 2026-12-04, chunk harness: its concepts.md into the night's concepts list, its queue.md into QUEUE.md"
+5323,2026-12-04 04:13:29Z,2e30241f2,1241,943791,435614,120521,411837,946353,435761,120589,411960,,Night of 2026-12-04: FJ rulings
+5324,2026-12-04 04:13:37Z,6084d7f76,1241,943791,435614,120521,411837,946353,435761,120589,411960,,"Night of 2026-12-04, QUEUE.md: the Fable ruling's question on harness's F-112 and F-162"
+5325,2026-12-04 04:14:43Z,78012a770,1244,946581,434589,120521,411837,949143,434738,120589,411960,,"Night of 2026-12-04, the re-sort's chunk classes applied to the record"
+5326,2026-12-04 04:14:43Z,be5e8d5c6,1244,946581,434589,120521,411837,949143,434738,120589,411960,,Night of 2026-12-04: the test of sizes graded
+5327,2026-12-04 04:14:50Z,8d84e9994,1244,946581,434589,120521,411837,949143,434738,120589,411960,,"Night of 2026-12-04, chunk classes: its concepts.md into the night's concepts list, its queue.md into QUEUE.md"
+5328,2026-12-04 04:15:26Z,fa74e7ec2,1244,946581,434589,120521,411837,949143,434738,120589,411960,,Night of 2026-12-04: FJ rulings
+5329,2026-12-04 04:15:51Z,3d606b0e2,1244,946581,434589,120521,411837,949143,434738,120589,411960,,"Night of 2026-12-04, L09: L08's corrections worded; the skills landed, the landing's branch ready for his yes"
+5330,2026-12-04 04:16:00Z,ca0d11e17,1244,946556,432055,120521,411837,949118,432204,120589,411960,,"Night of 2026-12-04, the re-sort's chunk export applied to the record"
+5331,2026-12-04 04:16:11Z,d2cf1f313,1244,946556,432055,120521,411837,949118,432204,120589,411960,,"Night of 2026-12-04, chunk export: its concepts.md into the night's concepts list, its queue.md into QUEUE.md"
+5332,2026-12-04 04:16:22Z,d06bfc0a3,1244,946556,432055,120521,411837,949118,432204,120589,411960,,"Night of 2026-12-04, K natives: apply.sh tried again on main at 8d84e9994, after numerals, harness and classes landed; s"
+5333,2026-12-04 04:17:11Z,0f529ea02,1244,946556,432055,120521,411837,949118,432204,120589,411960,,"Night of 2026-12-04: FJ natives, the page worker and round 2's preparation launched"
+5334,2026-12-04 04:17:28Z,5a2a5c04c,1244,946556,432055,120521,411837,949118,432204,120589,411960,,Night of 2026-12-04: the test of overloading graded
+5335,2026-12-04 04:18:48Z,dd84a56a4,1244,946556,432055,120521,411837,949118,432204,120589,411960,,Night of 2026-12-04: FJ rulings
+5336,2026-12-04 04:19:19Z,63c3f1451,1244,946598,432997,120521,411837,949160,433140,120589,411960,,"Night of 2026-12-04, the re-sort's chunk arrays applied to the record"
+5337,2026-12-04 04:19:30Z,6c758d5a6,1244,946598,432997,120521,411837,949160,433140,120589,411960,,"Night of 2026-12-04, chunk arrays: its concepts.md into the night's concepts list, its queue.md into QUEUE.md"
+5338,2026-12-04 04:20:01Z,d2fa31092,1244,946598,432997,120521,411837,949160,433140,120589,411960,,Night of 2026-12-04: the test of runtime graded
+5339,2026-12-04 04:20:11Z,f4a3b2778,1244,946598,432997,120521,411837,949160,433140,120589,411960,,"Night of 2026-12-04, K sizes: the chunk's gates (new 36, old 34 on the unblinded test; no point lost by a new reader), R"
+5340,2026-12-04 04:20:53Z,728f85df4,1244,946598,432997,120521,411837,949160,433140,120589,411960,,Night of 2026-12-04: FJ for sizes launched
+5341,2026-12-04 10:23:23Z,46461ce65,1244,946598,432997,120521,411837,949160,433140,120589,411960,,"Night of 2026-12-04, K overloading: the chunk's gates (old 30, new 29 on the unblinded test; the one point lost traced t"
+5342,2026-12-04 10:23:59Z,dcb9de5c1,1244,946598,432997,120521,411837,949160,433140,120589,411960,,Night of 2026-12-04: resumed after the weekly limit; FJ for overloading launched
+5343,2026-12-04 10:24:23Z,f9ce17087,1244,946598,432997,120521,411837,949160,433140,120589,411960,,"Night of 2026-12-04: FJ natives, land"
+5344,2026-12-04 10:25:47Z,824d9a791,1244,946493,432075,120514,411837,949055,432218,120582,411960,,"Night of 2026-12-04, the re-sort's chunk natives applied to the record"
+5345,2026-12-04 10:26:01Z,ebee794e8,1244,946493,432075,120514,411837,949055,432218,120582,411960,,"Night of 2026-12-04, chunk natives: its concepts.md into the night's concepts list, its queue.md into QUEUE.md"
+5346,2026-12-04 10:26:28Z,7351ed867,1244,946493,432075,120514,411837,949055,432218,120582,411960,,"Night of 2026-12-04: FJ sizes, land with holds F-67, F-140"
+5347,2026-12-04 10:26:45Z,a58310f5d,1244,946493,432075,120514,411837,949055,432218,120582,411960,,"Night of 2026-12-04, K runtime: the chunk's gates (new 36, old 35 on the unblinded test; no point lost by a new reader),"
+5348,2026-12-04 10:26:57Z,c6645d778,1244,946496,433152,120514,411837,949058,433297,120582,411960,,"Night of 2026-12-04, the re-sort's chunk sizes applied to the record"
+5349,2026-12-04 10:27:04Z,fdf4d5318,1244,946496,433152,120514,411837,949058,433297,120582,411960,,"Night of 2026-12-04, chunk sizes: its concepts.md into the night's concepts list, its queue.md into QUEUE.md"
+5350,2026-12-04 10:30:12Z,2747a9e7e,1244,946496,433152,120514,411837,949058,433297,120582,411960,,"Night of 2026-12-04: FJ overloading, land with holds F-277, F-375"
+5351,2026-12-04 10:31:30Z,eaa08de31,1245,947398,431932,120514,411837,949960,432082,120582,411960,,"Night of 2026-12-04, the re-sort's chunk runtime applied to the record"
+5352,2026-12-04 10:31:37Z,b2ff3bd0b,1245,947398,431932,120514,411837,949960,432082,120582,411960,,"Night of 2026-12-04, chunk runtime: its concepts.md into the night's concepts list, its queue.md into QUEUE.md"
+5353,2026-12-04 10:32:18Z,9d1a7992c,1247,949340,429383,120514,411837,951902,429533,120582,411960,,"Night of 2026-12-04, the re-sort's chunk overloading applied to the record"
+5354,2026-12-04 10:32:26Z,96d760245,1247,949340,429383,120514,411837,951902,429533,120582,411960,,"Night of 2026-12-04, chunk overloading: its concepts.md into the night's concepts list, its queue.md into QUEUE.md"
+5355,2026-12-04 10:33:03Z,6dd6c4518,1247,949340,429383,120514,411837,951902,429533,120582,411960,,"Night of 2026-12-04: all twelve chunks applied; R09, the test of the whole, launched"
+5356,2026-12-04 10:40:42Z,8ba8abb24,1247,949340,429383,120514,411837,951902,429533,120582,411960,,"Night of 2026-12-04: round 2 of the re-sort prepared, not run: every hold with its fault and repair, the sweep of landed"
+5357,2026-12-04 10:57:54Z,2f0269685,1247,949340,429383,120514,411837,951902,429533,120582,411960,,"Night of 2026-12-04: R09, the test of the whole, graded by Fable 5.1 and unblinded"
+5358,2026-12-04 11:05:05Z,f309ac1a9,1247,949340,429383,120514,412227,951902,429533,120582,412350,,Night of 2026-12-04: the closing report for the curator
+5359,2026-12-04 11:05:19Z,ef37bd6ad,1247,949340,429383,120514,412227,951902,429533,120582,412350,,"Boot note: the night closed, his decisions waiting"
+5360,2026-12-04 11:07:11Z,bb4aaba70,1247,949340,429383,120514,412616,951902,429533,120582,412739,,"Ledger splits coverage: the 2026-12-02 splits ran over all 650 open rows (51 split, 128 rejected); 7 rows still hold sev"
+5361,2026-12-04 11:11:09Z,6cf554cb6,1248,949950,429383,120514,412616,952512,429533,120582,412739,,"Ledger: split R-1211 into R-1211, R-1249 (one defect per row)"
+5362,2026-12-04 11:11:37Z,e11bf5e28,1249,950430,429383,120514,412616,952992,429533,120582,412739,,"Ledger: split R-368 into R-368, R-1250 (one defect per row)"
+5363,2026-12-04 11:12:00Z,6a30f1843,1250,950865,429393,120514,412616,953427,429543,120582,412739,,"Ledger: split R-1217 into R-1217, R-1251 (one defect per row)"
+5364,2026-12-04 11:12:17Z,926a0c77f,1251,951658,429402,120514,412616,954220,429552,120582,412739,,"Ledger: split R-1240 into R-1240, R-1252 (one defect per row)"
+5365,2026-12-04 11:12:44Z,6e77e1658,1251,951658,429402,120514,412616,954220,429552,120582,412739,,"Re-sort tool: one defect per ledger row, for the writer and the checker"
+5366,2026-12-04 11:15:18Z,9cfb420db,1251,951748,429444,120514,412616,954306,429594,120582,412739,,"Ledger: R-495, R-496 and R-300 rewritten to say only what holds; F-136's pointer to R-495 reworded"
+5367,2026-12-04 11:16:07Z,9eb8f6886,1251,951748,429444,120514,412616,954306,429594,120582,412739,,Ledger splits of 2026-12-02: the night's verdicts copied from scratch into evidence
+5368,2026-12-04 11:16:54Z,d6090000c,1251,951748,429444,120514,413016,954306,429594,120582,413139,,"Ledger splits follow-up: the report, with its INDEX line"
+5369,2026-12-04 13:23:27Z,58d774c1e,1251,951748,429444,120514,413016,954306,429594,120582,413139,,"Proposal of the coordinator, not approved: the landing's citation search reaches the fortress-repo skill"
+5370,2026-12-04 13:23:29Z,4f4e17a7b,1251,951748,429444,120514,413016,954306,429594,120582,413139,,"Proposal of the coordinator, not approved: the sort's search for what a landing makes false reads the skill's part of ci"
+5371,2026-12-04 13:23:29Z,a97c2762a,1251,951748,429444,120514,413016,954306,429594,120582,413139,,"Proposal of the coordinator, not approved: the orientation's admission by home"
+5372,2026-12-04 13:23:30Z,498d7fb91,1251,951748,429444,120514,413016,954306,429594,120582,413139,,"Proposal of the coordinator, not approved: the landing's skill fixes add no orientation sentence past admission and dele"
+5373,2026-12-04 13:23:31Z,47f495003,1251,951748,429444,120514,413016,954306,429594,120582,413139,,"Proposal of the coordinator, not approved: no cut goes to the report; its home is the entry's history"
+5374,2026-12-04 13:23:31Z,92fe2a2da,1251,951748,429444,120514,413016,954306,429594,120582,413139,,"Proposal of the coordinator, not approved: the threshold of 600 falls with the cut to 600"
+5375,2026-12-04 13:23:32Z,f8cb6419b,1251,951748,429444,120514,413016,954306,429594,120582,413139,,Record-landing evidence: a replay at a commit before citations.py finds it beside the script
+5376,2026-12-04 13:23:32Z,3c6a58624,1251,951748,429444,120514,413016,954306,429594,120582,413139,,"Proposal of the coordinator, not approved: the landing is one run again, and its late stages can run alone"
+5377,2026-12-04 13:23:32Z,77265ab64,1251,951748,429444,120514,413016,954306,429594,120582,413139,,"Proposal of the coordinator, not approved: the sort's example of a false skill passage names no passage of a replay test"
+5378,2026-12-04 13:23:33Z,ea7472988,1251,951748,429444,120514,413016,954306,429594,120582,413139,,"Night of 2026-12-04, L01: the trial of the landing's corrections on the curator's three replay tests, and the replay of "
+5379,2026-12-04 13:23:34Z,4b162aa01,1251,951748,429444,120514,413016,954306,429594,120582,413139,,"Proposal of the coordinator, not approved: the landing keeps the gates on what it writes, by the Fable judgement of its "
+5380,2026-12-04 13:23:34Z,433d92e1f,1251,951748,429444,120514,413016,954306,429594,120582,413139,,"Night of 2026-12-04, L04w: the three replay tests' arguments again, under new names, to try the corrected sort and admis"
+5381,2026-12-04 13:23:34Z,126adb7c9,1251,951748,429444,120514,413016,954306,429594,120582,413139,,"Proposal of the coordinator, not approved: the landing's briefs judge an entry by record.md's new ""What an entry is"" and"
+5382,2026-12-04 13:23:35Z,a30f08e8e,1251,951748,429444,120514,413016,954306,429594,120582,413139,,"Proposal of the coordinator, not approved: the landing's briefs and checks.sh take L08's five corrections"
+5383,2026-12-04 13:24:07Z,8bcf477ce,1251,951748,429444,120514,413016,954306,429594,120582,413139,,Boot note: his yes to the corrected landing workflow
+5384,2026-12-04 13:24:19Z,7b75bcd5d,1251,951748,429444,120514,413016,954306,429594,120582,413139,,"Boot note: his yes recorded by its gist, the removal rule at every landing marked as the coordinator's reading"
+5385,2026-12-04 13:39:31Z,e599652ba,1251,951748,429444,120514,413016,954306,429594,120582,413139,,"Boot note: his removal rule runs at every landing, by his word"
+5386,2026-12-04 13:43:12Z,6c2502b6a,1251,951748,429444,120514,413016,954306,429594,120582,413139,,"Round 2 of the re-sort: the six chunks' findings files, written by materialize.py from R2-prep.md, at the curator's go"
+5387,2026-12-04 13:43:39Z,5bbef4b5d,1251,951748,429444,120514,413016,954306,429594,120582,413139,,"Round 2 launched at the curator's go: three runs, the cut tests being written"
+5388,2026-12-04 13:46:28Z,1ad236be2,1251,951748,429444,120514,413016,954306,429594,120582,413139,,"Round 2 of the FACTS re-sort: cut tests of decisions, one per chunk"
+5389,2026-12-04 13:49:31Z,c8f927bd1,1251,951748,429444,120514,413016,954306,429594,120582,413139,,"Round 2 cut tests: prefixed headings, arrays 8 and A3 in r2-tree, retired entries renamed"
+5390,2026-12-04 14:28:56Z,1f068ba65,1251,951748,429444,120514,413016,954306,429594,120582,413139,,Round 2: r2-tree and r2-owed judged; their tests and checks launched
+5391,2026-12-04 14:36:15Z,5549ddbcd,1251,951748,429444,120514,413016,954306,429594,120582,413139,,Round 2: r2-integers and r2-numbers judged; their tests and checks launched
+5392,2026-12-04 14:38:13Z,cd78ee5c8,1251,951748,429444,120514,413016,954306,429594,120582,413139,,"Round 2: r2-inference and r2-whose judged, their tests and checks launched; round 2's applier launched"
+5393,2026-12-04 14:42:46Z,fccd4f961,1251,951748,429444,120514,413016,954306,429594,120582,413139,,Round 2: the test of r2-owed graded
+5394,2026-12-04 14:45:15Z,9eb235e1e,1251,951748,429444,120514,413016,954306,429594,120582,413139,,"K check of round 2's chunk r2-owed: PASS, no holds; its apply script and the test's arms"
+5395,2026-12-04 14:47:06Z,a28d02111,1251,951748,430023,120514,413016,954306,430173,120582,413139,,"Night of 2026-12-04, round 2: the re-sort's chunk r2-owed applied to the record"
+5396,2026-12-04 14:47:22Z,8fa2484ff,1251,951748,430023,120514,413016,954306,430173,120582,413139,,"Night of 2026-12-04, round 2, chunk r2-owed: its concepts.md into the night's concepts list, its queue.md into QUEUE.md"
+5397,2026-12-04 14:52:03Z,33342640b,1251,951748,430023,120514,413016,954306,430173,120582,413139,,Round 2: the test of r2-tree graded
+5398,2026-12-04 14:53:58Z,4b814adce,1251,951748,430023,120514,413016,954306,430173,120582,413139,,"K check of round 2's chunk r2-tree: PASS WITH HOLDS F-235 (the judge's), FABLE no; new 46, old 46 on the unblinded test;"
+5399,2026-12-04 14:54:17Z,b734102c8,1251,951748,430023,120514,413016,954306,430173,120582,413139,,Round 2: the test of r2-numbers graded
+5400,2026-12-04 14:54:27Z,1a9be5f47,1251,951748,430023,120514,413016,954306,430173,120582,413139,,Round 2: the test of r2-inference graded
+5401,2026-12-04 14:55:37Z,12a09d823,1251,951748,430023,120514,413016,954306,430173,120582,413139,,Round 2: the test of r2-integers graded
+5402,2026-12-04 14:55:43Z,9626318d6,1251,951748,430759,120514,413016,954306,430909,120582,413139,,"Night of 2026-12-04, round 2: the re-sort's chunk r2-tree applied to the record"
+5403,2026-12-04 14:55:57Z,b9cbfdb05,1251,951748,430759,120514,413016,954306,430909,120582,413139,,"Night of 2026-12-04, round 2, chunk r2-tree: its concepts.md into the night's concepts list, its queue.md into QUEUE.md"
+5404,2026-12-04 14:57:23Z,a86a51944,1251,951748,430759,120514,413016,954306,430909,120582,413139,,"Round 2, K r2-numbers: the chunk's gates (new 30, old 29 on the unblinded test; no point lost by a new reader), each rep"
+5405,2026-12-04 14:58:05Z,69ca03ff8,1251,951748,430759,120514,413016,954306,430909,120582,413139,,"Round 2, K r2-numbers: apply.sh tried again at a86a51944, after r2-tree landed: the guard and the checks pass"
+5406,2026-12-04 14:58:09Z,e9e8b9bc9,1251,951748,430759,120514,413016,954306,430909,120582,413139,,"K check of round 2's chunk r2-inference: PASS, no holds, FABLE no; new 24, old 23 on the unblinded test, F-141's restore"
+5407,2026-12-04 14:58:52Z,2b2126e5d,1251,951748,430759,120514,413016,954306,430909,120582,413139,,"K check of round 2's chunk r2-integers: PASS WITH HOLDS F-124, F-125, F-132, F-261, F-263, F-331, F-172 (the judge's gro"
+5408,2026-12-04 15:00:21Z,338a78a25,1251,951748,432399,120514,413016,954306,432549,120582,413139,,"Night of 2026-12-04, round 2: the re-sort's chunk r2-numbers applied to the record"
+5409,2026-12-04 15:00:34Z,60070048b,1251,951748,432399,120514,413016,954306,432549,120582,413139,,"Night of 2026-12-04, round 2, chunk r2-numbers: its concepts.md into the night's concepts list, its queue.md into QUEUE."
+5410,2026-12-04 15:00:58Z,4714ba8a6,1251,951773,432729,120514,413016,954331,432879,120582,413139,,"Night of 2026-12-04, round 2: the re-sort's chunk r2-inference applied to the record"
+5411,2026-12-04 15:01:07Z,9bfc455e4,1251,951773,432729,120514,413016,954331,432879,120582,413139,,"Night of 2026-12-04, round 2, chunk r2-inference: its concepts.md into the night's concepts list, its queue.md into QUEU"
+5412,2026-12-04 15:01:29Z,b2d80b145,1252,952633,433178,120514,413016,955193,433328,120582,413139,,"Night of 2026-12-04, round 2: the re-sort's chunk r2-integers applied to the record"
+5413,2026-12-04 15:01:38Z,c9a23c382,1252,952633,433178,120514,413016,955193,433328,120582,413139,,"Night of 2026-12-04, round 2, chunk r2-integers: its concepts.md into the night's concepts list, its queue.md into QUEUE"
+5414,2026-12-04 15:02:34Z,4fa42ffd3,1252,952633,433178,120514,413016,955193,433328,120582,413139,,Round 2: the test of r2-whose graded
+5415,2026-12-04 15:04:41Z,c5c7d34a9,1252,952633,433178,120514,413016,955193,433328,120582,413139,,"Round 2, chunk r2-whose: the K check, PASS, no hold; its apply script and the test's arms"
+5416,2026-12-04 15:05:41Z,d5fba17b2,1252,952633,434398,120514,413016,955193,434548,120582,413139,,"Night of 2026-12-04, round 2: the re-sort's chunk r2-whose applied to the record"
+5417,2026-12-04 15:05:52Z,11a71978c,1252,952633,434398,120514,413016,955193,434548,120582,413139,,"Night of 2026-12-04, round 2, chunk r2-whose: its concepts.md into the night's concepts list, its queue.md into QUEUE.md"
+5418,2026-12-04 15:06:28Z,7dad93906,1252,952633,434398,120514,413016,955193,434548,120582,413139,,"Boot note: round 2 landed, the asks that remain"
+5419,2026-12-04 21:26:02Z,2875ad866,1252,952633,434398,120514,413016,955193,434548,120582,413139,,"Boot note: ask 4 settled, option 1"
+5420,2026-12-04 21:26:11Z,5a551c8aa,1252,952633,434398,120514,413016,955193,434548,120582,413139,,"Boot note: the time of his word on ask 4, from the clock"
+5421,2026-12-04 21:39:04Z,342a9a7e8,1252,952633,434398,120514,413016,955193,434548,120582,413139,,"Held list: his rule that FACTS holds facts of the language and its tree, not rules of work"
+5422,2026-12-04 21:44:13Z,4d09ee58b,1252,952633,432701,120514,413016,955193,432851,120582,413139,,"FACTS: F-112 and F-162 removed, rules of citing that the fortress-repo skill states"
+5423,2026-12-04 21:45:06Z,5c2a79bbc,1252,952633,431885,120514,413016,955193,432035,120582,413139,,FACTS: the rules of work cut from eight entries that keep their facts
+5424,2026-12-04 21:46:07Z,65400b920,1252,952633,431885,120514,413016,955193,432035,120582,413139,,Held list: his decision that a ledger row known only by reading gets a run reproducer first
+5425,2026-12-04 21:46:41Z,eb486e094,1252,952633,431885,120514,413438,955193,432035,120582,413561,,"Report: FACTS sorted by the curator's rule, facts of the tree against rules of work"
+5426,2026-12-04 21:55:30Z,95cbd1b58,1252,952633,431885,120514,413438,955193,432035,120582,413561,,"Boot note: ask 7, the three prelude rows stay as they are"
+5427,2026-12-04 21:55:36Z,7af7f398a,1252,952633,431885,120514,413438,955193,432035,120582,413561,,Boot note: the time from the clock
+5428,2026-12-04 21:56:08Z,f69dbb49e,1252,952633,431885,120514,413438,955193,432035,120582,413561,,"Skills and the re-sort: FACTS holds facts of the tree, a rule of work goes to a skill; a ledger row only for a gap that "
+5429,2026-12-04 21:56:08Z,a7476a4f9,1252,952633,431885,120514,413438,955193,432035,120582,413561,,"Skills: the cold reads of 2bd2a75b5 fixed; what FACTS holds and a rule of work, by the coordinator's rulings"
+5430,2026-12-04 21:56:26Z,3edc90114,1252,952633,431885,120514,413756,955193,432035,120582,413879,,Draft for the curator's yes: the landing briefs take today's two rules (rules of work to the skills; a ledger row only f
+5431,2026-12-04 22:03:52Z,3b4d8cfef,1255,957496,431885,120514,414213,960056,432035,120582,414336,,"Ledger: rows filed by reading, run; reproducers for 16 rows, three new rows"
+5432,2026-12-04 22:05:01Z,cc6425f4c,1255,957496,432111,120514,414213,960056,432261,120582,414336,,"FACTS: four sentences the ledger runs made stale (F-253, F-130, F-182, F-409)"
+5433,2026-12-04 22:05:23Z,0e06f3dcc,1255,957496,432111,120514,414213,960056,432261,120582,414336,,"Boot note: state after the compaction, the landing ask, the rows run"
+5434,2026-12-04 22:20:49Z,d27c2b456,1255,957496,432111,120514,414213,960056,432261,120582,414336,,"Boot note: his word on ask 7 as he corrected it (risk, not rush)"
+5435,2026-12-04 22:27:10Z,dde6ea931,1255,957565,432111,120514,414213,960125,432261,120582,414336,,"Ledger: R-442 closes part by part at the switch-over, each gap by a passing test"
+5436,2026-12-04 22:27:40Z,7b57cc292,1255,957565,432111,120514,414213,960125,432261,120582,414336,,Boot note: he is asleep; the asks for his return; the evidence move running
+5437,2026-12-04 22:27:48Z,781dd81e2,1255,957565,432111,120514,414213,960125,432261,120582,414336,,Boot note: the lean edits and the R-442 note marked as the coordinator's
+5438,2026-12-04 22:36:56Z,07ef56f50,1255,957565,432111,120514,414513,960125,432261,120582,414636,,"Evidence folders: the working files of three judged runs moved, the live texts repointed"
+5439,2026-12-04 22:37:36Z,8a2673946,1255,957565,432111,120514,414513,960125,432261,120582,414636,,Boot note: the evidence move landed; nothing runs
+5440,2026-12-05 09:20:45Z,b2602039f,1255,957565,432111,120514,414513,960125,432261,120582,414636,,"Held list: his clarification, a reproducer test encouraged, a defect read in the code not kept out of FACTS"
+5441,2026-12-05 09:25:55Z,f178729d7,1255,957565,432111,120514,414513,960125,432261,120582,414636,,"Landing briefs: his two rules of 2026-12-04, at his yes (a rule of work to the skills; a defect read in the code kept, w"
+5442,2026-12-05 09:26:19Z,7ad972ce0,1255,957565,432111,120514,414513,960125,432261,120582,414636,,"positions-facts.sh --titles: only the openings of the entries that POSITIONS cites, about 2K tokens against 35K whole"
+5443,2026-12-05 09:27:50Z,7a3f49430,1255,957565,432111,120514,414513,960125,432261,120582,414636,,positions-facts.sh: its header names --titles as the boot's read
+5444,2026-12-05 09:30:09Z,5e335f6f8,1255,957565,432111,120514,414513,960125,432261,120582,414636,,"coordinator skill, The boot: step 1 reads only the openings of the cited FACTS entries; an entry is printed whole before"
+5445,2026-12-05 09:33:02Z,8ff9c214a,1255,957565,432111,120514,414513,960125,432261,120582,414636,,"Boot note: the morning of 2026-12-05, what settled and the asks left"
+5446,2026-12-05 11:11:27Z,fff9c360b,1255,957565,432111,120514,414513,960125,432261,120582,414636,,"Revert the boot's openings-only read (5e335f6f8): it bent the curator's word of 2026-11-17, 06:14 UTC, that the position"
+5447,2026-12-05 11:11:38Z,060a596f0,1255,957565,432111,120514,414513,960125,432261,120582,414636,,Boot note: the boot change reverted
+5448,2026-12-05 11:11:44Z,89e78c681,1255,957565,432111,120514,414513,960125,432261,120582,414636,,"Boot note: the time of his doubt, from the clock"
+5449,2026-12-05 11:28:07Z,4fab5e3f2,1255,957565,432111,120514,414513,960125,432261,120582,414636,,Pages: the sources of the new fortress-repo changes page and of the skill drafts page kept in the repository; boot note:
+5450,2026-12-05 11:30:26Z,85d948cc7,1255,957565,432111,120514,414513,960125,432261,120582,414636,,Plan 38: the planner's brief
+5451,2026-12-05 11:30:59Z,1af3337ab,1255,957565,432111,120514,414513,960125,432261,120582,414636,,Boot note: he is driving; the planner of climb batch 38 and two workers run
+5452,2026-12-05 11:34:03Z,ad0facbc2,1255,957565,432111,120514,414513,960125,432261,120582,414636,,Pages: the skill drafts page's source at version 38 (item 130 reverted)
+5453,2026-12-05 11:34:03Z,0920e46a3,1255,957565,432111,120514,414513,960125,432261,120582,414636,,Boot note: the drafts page at version 38
+5454,2026-12-05 11:53:30Z,2d0c4ada7,1255,957565,432111,120514,414934,960125,432261,120582,415057,,"Owed checks of climb batch 35b's review: L.worker.1 holds in part, E.skeptic.2 does not"
+5455,2026-12-05 11:57:06Z,7f19e9915,1256,958759,434009,120514,414934,961319,434159,120582,415057,,"Owed checks of climb batch 35b applied: R-1257 added, R-744 and R-1120 rewritten, F-433 added, two PLAN items made defau"
+5456,2026-12-05 11:57:30Z,46bcf2a89,1256,958759,434009,120514,414934,961319,434159,120582,415057,,PLAN: the owed checks of climb batch 35b's review done; R-744 and R-1120 settled
+5457,2026-12-05 11:57:38Z,0b178ecde,1256,958759,434009,120514,414934,961319,434159,120582,415057,,Boot note: the lines owed him on his return
+5458,2026-12-05 12:02:42Z,13cf5acb8,1256,958759,434009,120514,414934,961319,434159,120582,415057,,"Climb batch 38's record and its generator: three runs, eleven rungs, 57 rows"
+5459,2026-12-05 12:03:37Z,bdd40c642,1256,958759,434009,120514,415287,961319,434159,120582,415410,,INDEX: the record of climb batch 38
+5460,2026-12-05 12:04:48Z,e145a0bdb,1256,958759,434009,120514,415287,961319,434159,120582,415410,,Boot note: the batch 38 preparation in flight
+5461,2026-12-05 12:11:16Z,72bb0f818,1256,958759,434009,120514,415287,961319,434159,120582,415410,,"gate-functions.sh: last_landed_summary finds the summary a gate added, not one an edit touched"
+5462,2026-12-05 12:11:21Z,193be9b97,1256,958759,434009,120514,415287,961319,434159,120582,415410,,"suite-compiled/run.sh: a test renamed since the base is a candidate, by its new name"
+5463,2026-12-05 12:11:28Z,a46708ebd,1256,958759,434009,120514,415287,961319,434159,120582,415410,,Step 7's list: AsIfTupleWalk and PostfixAfterExponentiation back under their new names
+5464,2026-12-05 12:14:02Z,6b27ad02c,1256,958759,434009,120514,415287,961319,434159,120582,415410,,ledger-pass/evidence.py: the newest gate is the newest summary a gate added
+5465,2026-12-05 12:14:28Z,5c4a27063,1256,958759,434009,120514,415287,961319,434159,120582,415410,,fortress-repo: find the last landed gate by the commit that added its summary
+5466,2026-12-05 12:14:33Z,606df52eb,1256,958759,434009,120514,415287,961319,434159,120582,415410,,fortress-repo sources: the line for the last landed gate's command
+5467,2026-12-05 12:18:02Z,c33682c93,1256,958759,434009,120514,415287,961319,434159,120582,415410,,Pages: the fortress-repo changes page's source at version 2 (item 222); boot note
+5468,2026-12-05 12:18:09Z,c2b22b723,1256,958759,434009,120514,415287,961319,434159,120582,415410,,Boot note: the fixes owed him in one line on his return
+5469,2026-12-05 12:19:07Z,0a7514778,1258,960828,434009,120514,415287,963388,434159,120582,415410,,"Ledger: R-1258 (a nested typecase pattern's name read as a top-level variable, compiled) and R-1259 (the compiled checke"
+5470,2026-12-05 12:19:56Z,086ac4675,1258,960828,434009,120514,415287,963388,434159,120582,415410,,Boot note: two new rows for climb batch 38's record
+5471,2026-12-05 12:29:04Z,52047b29d,1258,960828,434009,120514,416155,963388,434159,120582,416278,,Climb batch 38's record checked before its launch: the review and its corrections
+5472,2026-12-05 12:29:45Z,d1329c0ae,1258,960828,434009,120514,416155,963388,434159,120582,416278,,Plan 38: D's briefing names R-1257 (the review's correction)
+5473,2026-12-05 12:30:18Z,9f8affdc1,1258,960828,434009,120514,416155,963388,434159,120582,416278,,"Climb batch 38's record: free the disk from old scratch, never the transcript backup's worktree"
+5474,2026-12-05 12:30:18Z,afa4bd1b9,1258,960828,434009,120514,416155,963388,434159,120582,416278,,"Boot note: climb batch 38 reviewed, ready but for the disk and his go"
+5475,2026-12-05 13:09:15Z,ba2b48dcf,1258,960828,434009,120514,416155,963388,434159,120582,416278,,"Held list: his rule, the boot reads every FACTS opening and the cited entries whole"
+5476,2026-12-05 13:09:29Z,3ef5b88ea,1258,960828,434009,120514,416155,963388,434159,120582,416278,,"Held list: the time of his rule, from the clock"
+5477,2026-12-05 13:09:36Z,3c8b240c8,1258,960828,434009,120514,416155,963388,434159,120582,416278,,"positions-facts.sh --boot: every FACTS entry by its opening, and each entry that POSITIONS cites whole, in parts; the bo"
+5478,2026-12-05 13:16:02Z,9c3c9299e,1258,960828,434009,120514,416155,963388,434159,120582,416278,,"positions-facts.sh --boot: slices of 28000 bytes that the Bash tool shows whole, its hint names --boot, its header (the "
+5479,2026-12-05 13:16:02Z,c3e01466e,1258,960828,434009,120514,416155,963388,434159,120582,416278,,"coordinator skill, The boot: step 1 reads every FACTS opening and the cited entries whole; reading FACTS whole means the"
+5480,2026-12-05 13:16:16Z,34bc27841,1258,960828,434009,120514,416155,963388,434159,120582,416278,,"Boot note: the boot after the compaction takes every step, step 1 the openings; held list: his rule of 13:0x now in the "
+5481,2026-12-05 13:21:23Z,da69c29d0,1258,960828,434009,120514,416155,963388,434159,120582,416278,,"Pages: the skill drafts page's source at version 39 (items 130 and 131, the openings boot); boot note"
+5482,2026-12-05 15:41:33Z,83106205c,1258,960828,434009,120514,416155,963388,434159,120582,416278,,"Boot note: no go for climb batch 38 yet; the record caught up first, his word"
+5483,2026-12-05 15:41:44Z,31bbfbc1c,1258,960828,434009,120514,416155,963388,434159,120582,416278,,"Boot note: the time of his word, from the clock"
+5484,2026-12-05 15:46:23Z,e55b7bc8c,1258,960828,434009,120514,416155,963388,434159,120582,416278,,"PLAN and boot note: the consolidation ran; the skill, orientation and page steps of 36b, 37 and 37b owed"
+5485,2026-12-05 19:47:59Z,67201a0b2,1258,960828,434009,120514,416155,963388,434159,120582,416278,,"Boot note: the late landing of 36b running, the three in order; climb batch 38's state kept"
+5486,2026-12-05 19:48:18Z,6895901c3,1258,960828,434009,120514,416155,963388,434159,120582,416278,,"Boot note: the times of his go and the launch, from the clock"
+5487,2026-12-05 20:17:38Z,6c7e64563,1258,960828,434009,120514,416519,963388,434159,120582,416642,,"Review: the export rule of item 616 and R-1098, the probe's measurements"
+5488,2026-12-05 20:41:51Z,895766882,1258,960828,434009,120514,416519,963388,434159,120582,416642,,fortress-repo: install the orientation update of climb batch 36b's landing
+5489,2026-12-05 20:42:12Z,d83f01607,1258,960828,434009,120514,416519,963388,434159,120582,416642,,fortress-repo: bring compiler.md and library.md in line with climb batch 36b's landing
+5490,2026-12-05 20:48:07Z,8a4a42aa1,1258,960828,434009,120514,416519,963388,434159,120582,416642,,fortress-repo: the cold read of climb batch 36b's landing
+5491,2026-12-05 20:59:45Z,67d5e2e7c,1258,960828,434009,120514,416519,963388,434159,120582,416642,,"Climb batch 36b's skill update after its landing: the writer's tasks and reports, the cold read, and the orientation upd"
