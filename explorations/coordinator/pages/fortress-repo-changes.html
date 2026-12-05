@@ -1,0 +1,224 @@
+<title>Worker skill changes 2</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Version 1, 5 December 2026: the landed changes to the fortress-repo skill that the curator has not read, going on from the frozen page of fortress-repo changes. It starts with changes 218 to 221, each a new rule from the curator&#39;s words of the evening of 4 December, and with the same evening&#39;s change to the passage of change 216, as an item of its own. Each item is a diff of the skill&#39;s text with its reason.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* House style: the CSS and the Select button's script of the plan's page. One reading column; a section with its Select button and its references at the bottom; each item with its own Select button. */
+:root {
+  --bg: #f6f7f6; --surface: #ffffff; --fg: #1d2421; --muted: #5b6661; --rule: #d8dedb;
+  --accent: #1f6f5c; --code-bg: #eef1ef; --note-bg: #fbf4e4; --note-rule: #d9b45c;
+  --cut-bg: #f6e0da; --cut-rule: #a8453a; --add-bg: #dcefe5; --add-rule: #1f6f5c;
+  --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #141917; --surface: #1b211f; --fg: #e3e8e5; --muted: #9aa6a0; --rule: #2d3632;
+  --accent: #6cc4a8; --code-bg: #222a27; --note-bg: #2a2518; --note-rule: #8a7333;
+  --cut-bg: #3b2621; --cut-rule: #e08a7d; --add-bg: #1d3a2f; --add-rule: #6cc4a8; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #141917; --surface: #1b211f; --fg: #e3e8e5; --muted: #9aa6a0; --rule: #2d3632;
+  --accent: #6cc4a8; --code-bg: #222a27; --note-bg: #2a2518; --note-rule: #8a7333;
+  --cut-bg: #3b2621; --cut-rule: #e08a7d; --add-bg: #1d3a2f; --add-rule: #6cc4a8; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.55; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 64px; }
+.page { max-width: 46rem; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+h1 { font-size: 1.9rem; line-height: 1.2; margin: 0; text-wrap: balance; }
+h2 { font-size: 1.35rem; margin: 0 0 .6rem; text-wrap: balance; }
+p { margin: 0 0 .8rem; }
+p, li { max-width: 65ch; }
+ol, ul { margin: 0 0 .9rem; padding-left: 1.3rem; }
+li { margin-bottom: .45rem; }
+li > ul { margin: .3rem 0 .2rem; padding-left: 1.1rem; }
+li > ul > li { margin-bottom: .25rem; }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+code { font-family: var(--mono); font-size: .86em; background: var(--code-bg); padding: .08em .3em; border-radius: 3px; overflow-wrap: anywhere; }
+strong { font-weight: 700; }
+
+header.masthead { display: flex; flex-direction: column; gap: .4rem; }
+.eyebrow { font-family: var(--mono); font-size: .78rem; color: var(--muted); letter-spacing: .02em; margin: 0; }
+.standfirst { color: var(--muted); margin: 0; }
+
+nav.parts { border-top: 1px solid var(--rule); padding-top: 14px; }
+nav.parts h2 { font-size: 1rem; margin: 0 0 .3rem; }
+nav.parts ol { margin: 0; }
+nav.parts li { margin-bottom: .2rem; }
+
+.intro { background: var(--note-bg); border: 1px solid var(--note-rule); border-radius: 8px; padding: 14px 18px; }
+.intro > p { margin: 0 0 .4rem; font-weight: 700; }
+dl.gloss { margin: 0; }
+dl.gloss dt { font-weight: 700; margin-top: .5em; }
+dl.gloss dd { margin: .1em 0 0 1.5em; max-width: 65ch; }
+
+section.part { border-top: 1px solid var(--rule); padding-top: 18px; min-width: 0; }
+section.part > ol > li::marker { font-family: var(--mono); font-size: .9em; color: var(--muted); }
+
+.refs { font-size: .85rem; color: var(--muted); border-top: 1px dashed var(--rule); padding-top: .6rem; margin-top: 1rem; }
+.refs-title { font-weight: 700; margin: 0 0 .3rem; }
+.refs ul { margin: 0; padding-left: 0; list-style: none; }
+.refs li { margin-bottom: .3rem; max-width: none; }
+.refs code { background: none; padding: 0; }
+
+footer.colophon { border-top: 1px solid var(--rule); padding-top: 12px; font-size: .88rem; color: var(--muted); }
+button.sel { font-family: var(--mono); font-size: .72rem; font-weight: 600; color: var(--accent); background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; padding: .2em .6em; margin-left: .6rem; vertical-align: .15em; cursor: pointer; -webkit-user-select: none; user-select: none; }
+button.sel::before { content: "Select"; }
+button.sel:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+/* The landed item: its new text whole in a box, the words that went struck through, the words that came in underlined, then its reason. */
+section.part.item { border-top-style: dashed; margin-top: 22px; }
+section.part h3 { font-size: 1.15rem; margin: 0 0 .6rem; text-wrap: balance; }
+section.part h3 .num { display: block; font-family: var(--mono); font-size: .78rem; font-weight: 400; color: var(--muted); letter-spacing: .02em; }
+.where-in { font-family: var(--mono); font-size: .76rem; color: var(--muted); margin: 0 0 .25rem; }
+.change { margin: .3rem 0 .5rem; }
+.change > div { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: .55rem .75rem; min-width: 0; }
+.change .side { display: block; font-family: var(--mono); font-size: .72rem; font-weight: 600; color: var(--muted); letter-spacing: .02em; margin-bottom: .3rem; }
+.change p, .change li { font-size: .95rem; max-width: none; }
+.change p { margin: 0 0 .4rem; }
+.change ul { margin: 0 0 .4rem; }
+.cut { background: var(--cut-bg); text-decoration: line-through; text-decoration-color: var(--cut-rule); }
+.add { background: var(--add-bg); text-decoration: underline; text-decoration-color: var(--add-rule); text-underline-offset: .15em; }
+.note { background: var(--note-bg); border-left: 3px solid var(--note-rule); padding: .5rem .75rem; margin: 0 0 .8rem; border-radius: 0 4px 4px 0; max-width: 65ch; }
+.note p { margin: 0; }
+.elsewhere { color: var(--muted); font-size: .95rem; }
+</style>
+
+<div class="page">
+<header class="masthead">
+<p class="eyebrow">Fortress revival &middot; fortress-repo skill &middot; worker skill changes 2 &middot; version 1 &middot; 5 December 2026</p>
+<h1>Worker skill changes 2</h1>
+<p class="standfirst">What changed in the workers&rsquo; skill that the curator has not read, going on from the frozen page of <code>fortress-repo</code> changes: four new changes and one change folded into an earlier item, all from the evening of 4 December, each as a diff of the skill&rsquo;s current text with its reason.</p>
+</header>
+
+<nav class="parts" aria-label="Sections and items">
+<h2>Sections and items</h2>
+<ol>
+<li><a href="#about">What this page is</a></li>
+<li><a href="#s1">Landed changes</a>: <a href="#l216">216</a>, <a href="#l218">218</a>, <a href="#l219">219</a>, <a href="#l220">220</a>, <a href="#l221">221</a></li>
+</ol>
+</nav>
+
+<div class="intro">
+<p>Words used here:</p>
+<dl class="gloss">
+<div><dt>coordinator</dt><dd>Coordinating session.</dd></div>
+<div><dt>skill writer</dt><dd>Headless session that makes every edit of the project skills.</dd></div>
+<div><dt>cold read</dt><dd>Reading of a change by a worker new to the repository, which flags each passage that would send a worker wrong or make it search.</dd></div>
+<div><dt>frozen page</dt><dd>Earlier page of <code>fortress-repo</code> changes, kept unchanged at its version 41.</dd></div>
+<div><dt>folded change</dt><dd>Later change to the passage of an item that the curator has not read, shown in that item with its own reason, in place of a new item.</dd></div>
+<div><dt>FACTS</dt><dd>Record&rsquo;s list of facts about the language and the original tree, each entry cited by its <code>F-</code> number.</dd></div>
+<div><dt>POSITIONS</dt><dd>Record&rsquo;s list of the curator&rsquo;s decisions, each cited by its <code>P-</code> number.</dd></div>
+<div><dt>hand-over</dt><dd>Fact as a worker gives it in the &ldquo;For FACTS&rdquo; item of its report, when its brief does not let it write FACTS.</dd></div>
+<div><dt>re-sort</dt><dd>Rewrite of FACTS that the curator ordered, which moves each claim to the entry that owns its subject and removes each claim that changes no decision. Its pilot tried its rules before the whole file.</dd></div>
+<div><dt>ledger row</dt><dd>Numbered entry of the gap ledger, the list of the known gaps of the tree, cited as <code>R-307</code>.</dd></div>
+<div><dt><code>XXX</code> test</dt><dd>Gated expected failure: test that asserts the answer that the specification gives and fails today, reported green while it fails.</dd></div>
+<div><dt>probe</dt><dd>Program or change that a worker runs to answer a question, and does not land.</dd></div>
+<div><dt>walk</dt><dd>Fortress interpreter, which runs a program from its syntax tree.</dd></div>
+<div><dt>compiled path</dt><dd>Way of running a program through the compiled checker, the code generator and the runtime, as against walk.</dd></div>
+<div><dt>original tree</dt><dd>Team&rsquo;s code as the revival changed it: its Java and Scala, the library, the tests and the specification.</dd></div>
+<div><dt>Fable judgement</dt><dd>Review of a question or a branch by an agent of Fable, the highest model tier.</dd></div>
+</dl>
+</div>
+
+<section id="about" class="part">
+<h2>What this page is</h2>
+<p>The <code>fortress-repo</code> skill holds the rules that bind every worker in the repository. This page shows each change that landed in it and that the curator has not read, as a diff with its reason, so that the curator can check what the workers are now told at any time. To reverse a change, send a comment to Claude on its item, or say so in chat.</p>
+<p>This page continues <a href="https://claude.ai/artifact/4MiaAx2EmfK59E8d4DP9J3">the page of <code>fortress-repo</code> changes</a>. That page grew to 790 KB, too large for a worker to read whole before a publish. So on 5 December the curator froze it as it stands, at its version 41, and this page takes the landed changes from then on. The frozen page holds changes 42 to 217, none of them read since the curator&rsquo;s last reading, of 22 and 23 November. It stays at its link, unchanged.</p>
+<p>The items keep their numbers. This page starts with changes 218 to 221, which landed after the frozen page&rsquo;s last version, and its next new change will be change 222. Change 216 is on the frozen page. The change that landed later in its passage is here, as an item of its own with the same number.</p>
+<p>Each item shows the skill&rsquo;s current text, as it stands on <code>main</code>, against the text before the item&rsquo;s first commit. The words that came in are underlined, and the words that went are struck through. When a later commit changes the passage of an item that the curator has not read, the change is folded into that item, with its own reason, and does not become a new item. When the curator says, here or in chat, that the reading has reached an item, the next update removes that item and every older one.</p>
+</section>
+
+<section id="s1" class="part">
+<h2>Landed changes</h2>
+<p>On the evening of 4 December, the skill writer put the curator&rsquo;s two rules of that day into <code>records.md</code>, in two commits, the second with the fixes after a cold read, which landed on <code>main</code> at 21:56 UTC. The first rule, of 21:3x UTC: FACTS holds facts of the language and of its tree, and a rule of how the revival works goes only to a skill. So a worker now hands over a rule of how to do a task as a rule for the skills, not as a fact. The second, the curator&rsquo;s decision of 21:4x UTC: a gap-ledger row is filed only for a gap that a run shows, and a gap known only from the code is first shown by a run.</p>
+<p>Changes 218 to 221 are the new items. Each is a new rule, and its reason says so first. The change to the hand-over&rsquo;s list touches the passage of change 216, which the curator has not read, so it is folded into that item; since change 216 is on the frozen page, the fold stands here first, as item 216. Each item shows the net change of both commits.</p>
+
+<section id="l216" class="part item">
+<h3><span class="num">Change 216 &middot; records.md, &ldquo;Writing to the record&rdquo; &middot; the fold of the evening of 4 December</span>A hand-over names a defect read only in the code by its file:line, and gives a measurement&rsquo;s commit and machine</h3>
+<p class="elsewhere">The earlier part of change 216, the change of the night of 4 December, is on the frozen page, with its reason.</p>
+<div class="change"><div><span class="side">New text; underlined, every word that came in on the evening of 4 December; no word went</span>
+<p class="where-in">records.md, &ldquo;Writing to the record&rdquo;, lines 88 to 95, the bullet on a hand-over and its list</p>
+<ul><li>If your brief does not let you write FACTS, hand each fact over in the &ldquo;For FACTS&rdquo; item of your report, with:<ul><li>the fact as it stands now, in one sentence that names the construct, the operator, the class, the test or the file, and the path (walk or the compiled path) where it holds;</li><li>its limits: the conditions, the exceptions, and the cases that neither your runs nor a test cover;</li><li>the choice that a later worker would get wrong without it. If you can name none, say so: the rewrite after your work decides whether the fact stays;</li><li>the number that a decision rests on, if any, with what it counts; if its parts belong to different ledger rows, the part of each row;</li><li>each defect that is not fixed, by its ledger row as <code>R-307</code>, or by its <code>XXX</code> test if it has no row,<span class="add"> or by its file:line if you only read it in the code,</span> with a few words. If the row&rsquo;s notes say whose decision its repair is, say whose, as &ldquo;its repair the curator&rsquo;s to decide&rdquo;. If POSITIONS holds that decision, cite its <code>P-</code> number instead;</li><li>its evidence and its kind: the test that fails if the fact stops holding, or the command and the output that show it;<span class="add"> for a measurement, also the commit and the machine that it measured.</span> If you read the fact in the code or inferred it, say so, and say that no run shows it;</li><li>the section of your report that holds the detail.</li></ul></li></ul>
+</div></div>
+<div class="note"><p><strong>Why, the evening of 4 December.</strong> A new rule, folded into change 216, since the curator has not read that item. Two of the hand-over&rsquo;s parts changed, both after the cold read of the curator&rsquo;s two rules of that day. By his decision of 21:4x UTC, a defect that a worker only read in the code gets no ledger row until a run shows it (change 221), so it has neither a row nor an <code>XXX</code> test by which the hand-over could name it: it is now named by its file:line. And a fact may now be a measurement (change 218), but a measurement handed over without what it measured cannot be checked or repeated, and a later worker cannot tell whether it still holds after the tree changes: its evidence now gives the commit and the machine that it measured.</p></div>
+</section>
+
+<section id="l218" class="part item">
+<h3><span class="num">Change 218 &middot; records.md, &ldquo;What every report holds&rdquo;</span>A fact is a property of the language or of the original tree, or a measurement of them</h3>
+<div class="change"><div><span class="side">New text; struck through, what went; underlined, what came in</span>
+<p class="where-in">records.md, &ldquo;What every report holds&rdquo;, line 9, the definition of a fact</p>
+<p>A fact is a finding that is an established property of the <span class="cut">tree, the language,</span><span class="add">language or of</span> the <span class="cut">library</span><span class="add">original tree, such as its specification, library, implementation, build</span> or <span class="cut">their tools,</span><span class="add">test harness, or a measurement of them,</span> and that later work builds on. A defect also gets its ledger row, and a fact about it may cite the row.</p>
+</div></div>
+<div class="note"><p><strong>Why.</strong> A new rule, the curator&rsquo;s, in chat at 21:3x UTC on 4 December: FACTS holds facts about the language and its tree, and a rule of how the revival works belongs only in a skill. He asked of entries that told the workers how to work: &ldquo;are these really facts about a Fortress repo (language spec and implementation), or more like encoding of our way of work?&rdquo; The definition said that a fact is a property of &ldquo;the tree, the language, the library or their tools&rdquo;, so a worker could hand over, as a fact for FACTS, a property of one of the revival&rsquo;s own tools or a way of working. It now names the language and the original tree, with its specification, library, implementation, build and test harness, and a measurement of them. After the cold read, the coordinator ruled from the curator&rsquo;s words that the build and the test harness belong to the tree, and that the revival&rsquo;s own tools do not.</p></div>
+</section>
+
+<section id="l219" class="part item">
+<h3><span class="num">Change 219 &middot; records.md, &ldquo;What every report holds&rdquo;</span>A report lists a defect read in the code and not reproduced, with its file:line and &ldquo;no run shows it&rdquo;</h3>
+<div class="change"><div><span class="side">New text; struck through, what went; underlined, what came in</span>
+<p class="where-in">records.md, &ldquo;What every report holds&rdquo;, line 15, the item &ldquo;Defects&rdquo;</p>
+<ul><li><strong>Defects.</strong> Each defect that you measured, and the test or ledger row that records it (<code>tests-writing.md</code>, &ldquo;How a defect is recorded&rdquo;). <span class="add">Also each defect that you read in the code and could not reproduce, with its file:line and the words &ldquo;no run shows it&rdquo;.</span></li></ul>
+</div></div>
+<div class="note"><p><strong>Why.</strong> A new rule, from the curator&rsquo;s decision in chat at 21:4x UTC on 4 December: a gap known only by reading the code is not filed as known, and a worker runs a reproducer first. A worker now adds a ledger row only for a gap that a run shows (change 221). The report&rsquo;s item listed only the defects that the worker measured, so a defect that it read in the code and could not reproduce had no place in the report: it would have been lost, or filed as a row against the rule. It now goes under &ldquo;Defects&rdquo; with its file:line and the words &ldquo;no run shows it&rdquo;, so that the reader of the report can have a worker run it. The cold read found that such a defect had no form in the report.</p></div>
+</section>
+
+<section id="l220" class="part item">
+<h3><span class="num">Change 220 &middot; records.md, &ldquo;What every report holds&rdquo;</span>A rule of how to do a task is not a fact: it goes under a new item, &ldquo;Rules for the skills&rdquo;</h3>
+<div class="change"><div><span class="side">New text; struck through, what went; underlined, what came in</span>
+<p class="where-in">records.md, &ldquo;What every report holds&rdquo;, lines 19 and 21, the item &ldquo;For FACTS&rdquo; and a new item after &ldquo;Commands&rdquo;</p>
+<ul><li><strong>For FACTS.</strong> Each fact that your work established, in the hand-over form of &ldquo;Writing to the record&rdquo;. If your brief let you write FACTS, give instead the number of each entry that you added or rewrote. If your work established no fact, write &ldquo;none&rdquo;. <span class="add">A rule of how to do a task, such as how to cite or what to check before a run, is not a fact: list it under &ldquo;Rules for the skills&rdquo;. If a property of the tree implies such a rule, hand over the property here, and the rule there.</span></li>
+<li>...</li>
+<li><span class="add"><strong>Rules for the skills.</strong> Each rule of how to do a task that your work learned, with its evidence.</span></li></ul>
+</div></div>
+<div class="note"><p><strong>Why.</strong> A new rule, the curator&rsquo;s, in chat at 21:3x UTC on 4 December: a rule of how the revival works belongs only in a skill, not in FACTS. A worker handed over under &ldquo;For FACTS&rdquo; whatever its work had established, ways of working among them, and so such rules entered FACTS as entries: the sort that the curator&rsquo;s rule called for removed two entries and cut rules of work from eight more. &ldquo;For FACTS&rdquo; now says that a rule of how to do a task, such as how to cite or what to check before a run, is not a fact. A new item of the report, &ldquo;Rules for the skills&rdquo;, takes each such rule with its evidence, for the skill writer. Where a property of the tree implies a rule, the worker hands over the property as a fact and the rule as a rule. After the cold read, two fixes: the first wording sent the rule &ldquo;elsewhere in your report&rdquo;, where the report had no place for it, so the new item gives it one; and a worker could not tell what to do with a fact that implies a check before a run, so the last sentence now splits the two.</p></div>
+</section>
+
+<section id="l221" class="part item">
+<h3><span class="num">Change 221 &middot; records.md, &ldquo;Writing to the record&rdquo;</span>A ledger row only for a gap that a run shows, and a gap known only from the code is first shown by a test or a probe</h3>
+<div class="change"><div><span class="side">New text; struck through, what went; underlined, what came in</span>
+<p class="where-in">records.md, &ldquo;Writing to the record&rdquo;, line 105, a new paragraph before the steps to add a row</p>
+<p><span class="add">Add a row, or write one into your report, only for a gap that a run shows: a test, a probe or a command that your work ran, or whose output your brief cites. A command whose output shows the gap counts, also where no program can observe it (<code>tests-writing.md</code>, &ldquo;How a defect is recorded&rdquo;, item 3). If you know a gap only from reading the code, first write and run a test or a probe that shows it. If you cannot, report the gap under &ldquo;Defects&rdquo; and add no row.</span></p>
+</div></div>
+<div class="note"><p><strong>Why.</strong> A new rule, the curator&rsquo;s decision in chat at 21:4x UTC on 4 December, his answer to the coordinator&rsquo;s ask: a gap-ledger row known only by reading the code is not filed as known, and a worker runs a reproducer first. A row filed from reading alone states a gap that no run has shown, and a later worker takes it as measured. Now a worker adds a row, or writes one into its report, only for a gap that a test, a probe or a command shows: one that its work ran, or whose output its brief cites. A gap known only from the code first gets a test or a probe that shows it. A worker that cannot write one reports the gap under &ldquo;Defects&rdquo; (change 219) and adds no row. After the cold read, four fixes, one of them by the coordinator&rsquo;s ruling. A run whose output the brief cites counts, so a worker need not run it again. A row that a worker writes into its report, where its brief does not let it write the ledger, falls under the rule too. &ldquo;Reproducer&rdquo;, which a reader could take for the row&rsquo;s cell of that name, is now a test or a probe that shows the gap. And the part on tests already lets a worker record, with a row alone, a gap that no program can observe, from a command and its output; the rule said nothing of that case, and the coordinator ruled that such a command counts as the run, since the curator&rsquo;s rule is against filing from reading alone.</p></div>
+</section>
+
+<div class="refs"><p class="refs-title">References</p>
+<ul>
+<li>The frozen page: <code>https://claude.ai/artifact/4MiaAx2EmfK59E8d4DP9J3</code>, version 41, frozen at the curator&rsquo;s decision of about 11:2x UTC on 5 December. The curator&rsquo;s last reading of it: 22 and 23 November; in chat at 08:3x UTC on 23 November, the curator said that the reading had reached change 41.</li>
+<li>Changes 218 to 221, and the fold into change 216: <code>f69dbb49e</code>, &ldquo;Skills and the re-sort: FACTS holds facts of the tree, a rule of work goes to a skill; a ledger row only for a gap that a run shows&rdquo;, written at 21:50 UTC; and <code>a7476a4f9</code>, &ldquo;Skills: the cold reads of 2bd2a75b5 fixed; what FACTS holds and a rule of work, by the coordinator&rsquo;s rulings&rdquo;, written at 21:55 UTC; both landed on <code>main</code> at 21:56 UTC on 4 December. Shown against <code>7af7f398a</code>. The curator&rsquo;s words, 21:3x and 21:4x UTC on 4 December: <code>git show 65400b920:explorations/coordinator/HELD.md</code>, &ldquo;Held in chat (2026-12-04)&rdquo;. The skill writer&rsquo;s reports and the cold read, in the worktree <code>/home/user/fortress-skills-1204b</code>, not in the repository: <code>tmp/rules-of-work-writer.log</code>, <code>tmp/rules-fixes-writer.log</code> and <code>tmp/overnight-12-04/cold-read-fortress-repo-rules.md</code>.</li>
+<li>Change 216: the fold is all in <code>a7476a4f9</code>; <code>f69dbb49e</code> did not touch the hand-over. The earlier part of change 216: <code>e3b75dfcb</code> to <code>26d920c85</code>, landed on <code>main</code> at 04:12 UTC on 4 December, shown on the frozen page.</li>
+<li>Change 218: the words &ldquo;or a measurement of them&rdquo; came in <code>f69dbb49e</code>; the original tree and its parts, by the coordinator&rsquo;s ruling after the cold read, in <code>a7476a4f9</code>.</li>
+<li>Change 219: all in <code>a7476a4f9</code>, the cold read&rsquo;s fix.</li>
+<li>Change 220: the sort, <code>explorations/coordinator/process-engineering/facts-rules-of-work-2026-12-04.md</code>; its commits to FACTS, <code>4d09ee58b</code>, &ldquo;FACTS: F-112 and F-162 removed, rules of citing that the fortress-repo skill states&rdquo;, 21:44 UTC, and <code>5c2a79bbc</code>, &ldquo;FACTS: the rules of work cut from eight entries that keep their facts&rdquo;, 21:45 UTC, on 4 December.</li>
+<li>Change 221: <code>tests-writing.md</code>, &ldquo;How a defect is recorded&rdquo;, item 3; the curator&rsquo;s &ldquo;2&rdquo; to the coordinator&rsquo;s ask, in the same section of <code>HELD.md</code>.</li>
+<li>Provenance, not items: <code>references/sources.md</code> gained a section, &ldquo;Facts of the tree and rules of work, 2026-12-04&rdquo;, and its citations of F-17 there now give the entry&rsquo;s present title. Then <code>07ef56f50</code>, at 22:36 UTC on 4 December, repointed two lines of <code>sources.md</code> to the judgements&rsquo; new folder, <code>explorations/coordinator/overnight-2026-12-04/evidence/judge/</code>. The skills&rsquo; lint found no hit in the changed lines.</li>
+</ul>
+</div>
+</section>
+
+<footer class="colophon">
+<p>The page worker made version 1 of this page on 5 December 2026. Its source is <code>explorations/coordinator/pages/fortress-repo-changes.html</code> in the repository&rsquo;s working tree, not committed.</p>
+<p>Version 1: changes 218 to 221 added, from the evening of 4 December: <code>f69dbb49e</code> and <code>a7476a4f9</code>; their change to the passage of change 216, whose earlier part is on the frozen page, given as an item of its own, numbered 216, with a reason headed &ldquo;Why, the evening of 4 December&rdquo;. The frozen page, version 41, holds changes 42 to 217. The next new change is change 222.</p>
+</footer>
+</div>
+
+<script>
+document.querySelectorAll('section.part').forEach(function (sec) {
+  var h = sec.querySelector(':scope > h2, :scope > h3');
+  if (!h) return;
+  var b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'sel';
+  b.setAttribute('aria-label', sec.classList.contains('item') ? 'Select this item to have it read aloud' : 'Select this section to have it read aloud');
+  h.appendChild(b);
+  b.addEventListener('click', function (e) {
+    e.preventDefault();
+    var r = document.createRange();
+    r.setStart(h, 0);
+    var refs = sec.querySelector(':scope > .refs');
+    if (refs) r.setEndBefore(refs); else r.setEnd(sec, sec.childNodes.length);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(r);
+  });
+});
+</script>

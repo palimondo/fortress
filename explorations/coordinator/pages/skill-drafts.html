@@ -1,0 +1,550 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Held rule drafts</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Version 37, 5 December 2026: thirty-five landed changes of the coordinator skill, none read. New on 5 December, a changed rule: the boot reads only the opening of each FACTS entry that POSITIONS cites, and the coordinator prints an entry whole before acting on it. No draft waits for the curator&#39;s yes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root {
+  --bg: #f6f7f6; --surface: #ffffff; --fg: #1d2421; --muted: #5b6661; --rule: #d8dedb;
+  --accent: #1f6f5c; --code-bg: #eef1ef; --note-bg: #fbf4e4; --note-rule: #d9b45c;
+  --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #141917; --surface: #1b211f; --fg: #e3e8e5; --muted: #9aa6a0; --rule: #2d3632;
+  --accent: #6cc4a8; --code-bg: #222a27; --note-bg: #2a2518; --note-rule: #8a7333; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #141917; --surface: #1b211f; --fg: #e3e8e5; --muted: #9aa6a0; --rule: #2d3632;
+  --accent: #6cc4a8; --code-bg: #222a27; --note-bg: #2a2518; --note-rule: #8a7333; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.55; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 64px; }
+.page { max-width: 46rem; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+h1 { font-size: 1.9rem; line-height: 1.2; margin: 0; text-wrap: balance; }
+h2 { font-size: 1.35rem; margin: 0 0 .6rem; text-wrap: balance; }
+h3 { font-size: 1.08rem; margin: 1.3rem 0 .3rem; text-wrap: balance; }
+p { margin: 0 0 .8rem; }
+p, li { max-width: 65ch; }
+ul, ol { margin: 0 0 .9rem; padding-left: 1.2rem; }
+li { margin-bottom: .35rem; }
+li > ul, li > ol { margin: .35rem 0 .2rem; }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+code { font-family: var(--mono); font-size: .86em; background: var(--code-bg); padding: .08em .3em; border-radius: 3px; overflow-wrap: anywhere; }
+strong { font-weight: 700; }
+
+header.masthead { display: flex; flex-direction: column; gap: .4rem; }
+.eyebrow { font-family: var(--mono); font-size: .78rem; color: var(--muted); letter-spacing: .02em; margin: 0; }
+.standfirst { color: var(--muted); margin: 0; }
+
+nav.parts { border-top: 1px solid var(--rule); padding-top: 14px; }
+nav.parts h2 { font-size: 1rem; margin: 0 0 .3rem; }
+nav.parts ol { columns: 2 16rem; margin: 0; }
+nav.parts li { break-inside: avoid; }
+
+section.part { border-top: 1px solid var(--rule); padding-top: 18px; min-width: 0; }
+section.part h2 .num { display: block; font-family: var(--mono); font-size: .78rem; font-weight: 400; color: var(--muted); letter-spacing: .02em; }
+
+.sources { font-size: .85rem; color: var(--muted); border-top: 1px dashed var(--rule); padding-top: .6rem; margin-top: 1rem; }
+.sources .label { font-weight: 700; display: block; margin-bottom: .25rem; }
+.sources ul { list-style: none; padding: 0; margin: 0; }
+.sources li { margin-bottom: .3rem; max-width: none; }
+.sources code { background: none; padding: 0; }
+
+footer.colophon { border-top: 1px solid var(--rule); padding-top: 12px; font-size: .88rem; color: var(--muted); }
+button.sel { font-family: var(--mono); font-size: .72rem; font-weight: 600; color: var(--accent); background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; padding: .2em .6em; margin-left: .6rem; vertical-align: .15em; cursor: pointer; -webkit-user-select: none; user-select: none; }
+button.sel::before { content: "Select"; }
+button.sel:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+
+<style>
+:root { --cut-bg: #f6e0da; --cut-rule: #a8453a; --add-bg: #dcefe5; --add-rule: #1f6f5c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --cut-bg: #3b2621; --cut-rule: #e08a7d; --add-bg: #1d3a2f; --add-rule: #6cc4a8 } }
+:root[data-theme="dark"] { --cut-bg: #3b2621; --cut-rule: #e08a7d; --add-bg: #1d3a2f; --add-rule: #6cc4a8 }
+nav.parts ul { columns: 2 16rem; margin: 0 0 .6rem; padding-left: 0; list-style: none; }
+nav.parts ul li { break-inside: avoid; }
+nav.parts h3 { font-size: .9rem; margin: .7rem 0 .2rem; color: var(--muted); }
+ol.points { padding-left: 1.6rem; }
+ol.points > li { margin-bottom: .7rem; }
+ol.points > li > p { margin: 0 0 .35rem; }
+dl.gloss { margin: 0; }
+dl.gloss dt { font-weight: 700; margin-top: .5em; }
+dl.gloss dd { margin: .1em 0 0 1.5em; max-width: 65ch; }
+blockquote.held { margin: .3rem 0 .5rem; padding: .1rem 0 .1rem .8rem; border-left: 3px solid var(--rule); }
+blockquote.held p { margin: 0 0 .3rem; }
+blockquote.held .when { display: block; font-family: var(--mono); font-size: .76rem; color: var(--muted); }
+.note { background: var(--note-bg); border-left: 3px solid var(--note-rule); padding: .5rem .75rem; margin: 0 0 .8rem; border-radius: 0 4px 4px 0; max-width: 65ch; }
+.where-in { font-family: var(--mono); font-size: .76rem; color: var(--muted); margin: .7rem 0 .25rem; }
+.where-in .since { color: var(--accent); font-weight: 600; }
+.change { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: .3rem 0 .5rem; }
+.change.solo { grid-template-columns: minmax(0, 1fr); }
+.change > div { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: .55rem .75rem; min-width: 0; }
+.change .side { display: block; font-family: var(--mono); font-size: .72rem; font-weight: 600; color: var(--muted); letter-spacing: .02em; margin-bottom: .3rem; }
+.change p, .change li { font-size: .95rem; max-width: none; }
+.change p { margin: 0 0 .4rem; }
+.change ul, .change ol { margin: 0 0 .4rem; }
+.change pre { font-family: var(--mono); font-size: .8rem; background: var(--code-bg); padding: .4rem .5rem; border-radius: 4px; white-space: pre-wrap; overflow-wrap: anywhere; margin: .3rem 0 .5rem; }
+.cut { background: var(--cut-bg); text-decoration: line-through; text-decoration-color: var(--cut-rule); }
+.add { background: var(--add-bg); text-decoration: underline; text-decoration-color: var(--add-rule); text-underline-offset: .15em; }
+@media (max-width: 40rem) { .change { grid-template-columns: minmax(0, 1fr); } }
+section.part.item { border-top-style: dashed; }
+section.part h3 { font-size: 1.15rem; margin: 0 0 .6rem; text-wrap: balance; }
+section.part h3 .num { display: block; font-family: var(--mono); font-size: .78rem; font-weight: 400; color: var(--muted); letter-spacing: .02em; }
+details.prior { margin: .3rem 0 .5rem; background: var(--surface); border: 1px dashed var(--rule); border-radius: 6px; min-width: 0; }
+details.prior > summary { cursor: pointer; padding: .4rem .75rem; font-family: var(--mono); font-size: .74rem; font-weight: 600; color: var(--accent); letter-spacing: .02em; }
+details.prior[open] > summary { border-bottom: 1px dashed var(--rule); }
+details.prior > div { padding: .55rem .75rem; }
+details.prior p, details.prior li { font-size: .95rem; max-width: none; }
+details.prior p { margin: 0 0 .4rem; }
+details.prior ul, details.prior ol { margin: 0 0 .4rem; }
+.change .where-in, details.prior .where-in { margin: .6rem 0 .2rem; }
+.change .where-in:first-child, details.prior .where-in:first-child { margin-top: 0; }
+.reasons { margin-top: .5rem; }
+.reasons p { margin: 0 0 .4rem; }
+.reasons ol, .reasons ul { margin: 0 0 .2rem; }
+.reasons li { max-width: none; }
+section.part > section.part.item { margin-top: 22px; }
+section.part > .sources { margin-top: 1.4rem; }
+.outcome { border-left: 3px solid var(--accent); padding: .3rem 0 .3rem .75rem; margin: 0 0 .7rem; max-width: 65ch; }
+.outcome strong { color: var(--accent); }
+section.part > section.part.group { margin-top: 30px; border-top-width: 2px; }
+section.part.group > h3 { font-size: 1.25rem; }
+section.part h4 { font-size: 1.05rem; margin: 0 0 .6rem; text-wrap: balance; }
+section.part h4 .num { display: block; font-family: var(--mono); font-size: .78rem; font-weight: 400; color: var(--muted); letter-spacing: .02em; }
+section.part.group > details.beside { margin-top: 22px; }
+</style>
+
+<div class="page">
+<header class="masthead">
+<p class="eyebrow">Fortress revival &middot; coordinator skill &middot; skill drafts &middot; version 37 &middot; 5 December 2026</p>
+<h1>Held rule drafts, version 37</h1>
+<p class="standfirst">This page shows the curator each change of the coordinator skill: a landed change waits here until he has read it, and a draft until he says yes. An item shows a passage of the skill as it stands, against its earlier text: struck through, the words that went; underlined, the words that came in.</p>
+</header>
+
+<nav class="parts" aria-label="Sections">
+<h2>Sections</h2>
+<ul>
+<li><a href="#s1">Landed since the curator&rsquo;s last approval</a></li>
+<li><a href="#s2">Proposed changes</a></li>
+<li><a href="#words">Words used on this page</a></li>
+</ul>
+<h3>Landed: the night of 2 December</h3>
+<ul>
+<li><a href="#l96">sources.md, the one citation of a ledger row, now R-818 and R-733: change 96</a></li>
+<li><a href="#l97">SKILL.md, workers do the planning, the reviews of plans, the implementation and the verification: change 97</a></li>
+<li><a href="#l98">SKILL.md, improve a tool that exists, never design a new one: change 98</a></li>
+<li><a href="#l99">SKILL.md, the queries R-307, R-307+ and history:R-307: change 99</a></li>
+<li><a href="#l100">delegating.md, every Fable worker on Fable 5.1: change 100</a></li>
+<li><a href="#l101">delegating.md, small judgements on Sonnet: change 101</a></li>
+<li><a href="#l102">delegating.md, no order to commit nothing: change 102</a></li>
+<li><a href="#l103">record.md, an entry names a defect with its row as R-307: change 103, folded on 4 December</a></li>
+<li><a href="#l104">record.md, one subject per entry, a claim moved to the entry whose opening leads to it, and record.py split: change 104, folded on 4 December</a></li>
+<li><a href="#l105">record.md, split among record.py&rsquo;s writes: change 105</a></li>
+<li><a href="#l106">record.md, a failing record tool corrected in four steps: change 106</a></li>
+<li><a href="#l107">record.md, ledger.py split divides a row: change 107</a></li>
+<li><a href="#l108">skill-rewrite.md, a flag whose fix would be a list of cases: change 108</a></li>
+</ul>
+<h3>Landed: the night of 4 December</h3>
+<ul>
+<li><a href="#l109">record.md, the glossary&rsquo;s pointer: change 109</a></li>
+<li><a href="#l110">record.md, a FACTS entry&rsquo;s opening, body and evidence: change 110</a></li>
+<li><a href="#l111">record.md, a worker&rsquo;s choice marked by a few words and a pointer: change 111</a></li>
+<li><a href="#l112">record.md, whose decision a choice is, not status: change 112</a></li>
+<li><a href="#l113">record.md, a pointer&rsquo;s few words, never a row&rsquo;s status: change 113</a></li>
+<li><a href="#l114">record.md, an entry names no skill: change 114, folded on the evening of 4 December</a></li>
+<li><a href="#l115">record.md, what each count counts: change 115</a></li>
+<li><a href="#l116">record.md, terms to the skill, and no size target: change 116</a></li>
+<li><a href="#l117">record.md, a claim that no question keeps is removed: change 117</a></li>
+<li><a href="#l118">record.md, the search before a removal: change 118, folded on the evening of 4 December</a></li>
+<li><a href="#l119">record.md, only the checks that fail are written: change 119</a></li>
+<li><a href="#l120">record.md, record.py check&rsquo;s list is a measure: change 120</a></li>
+<li><a href="#l121">record.md, a rung&rsquo;s draft entries in the hand-over&rsquo;s form: change 121</a></li>
+<li><a href="#l122">record.md, the pass checks each removal: change 122</a></li>
+<li><a href="#l123">record.md, the pass reports each sentence that it added: change 123</a></li>
+<li><a href="#l124">record.md, a consolidation chunk by chunk, tested on its decisions: change 124</a></li>
+<li><a href="#l125">record.md, the clarity workflow&rsquo;s re-sort mode: change 125</a></li>
+</ul>
+<h3>Landed: the evening of 4 December</h3>
+<ul>
+<li><a href="#l126">SKILL.md, what FACTS holds: change 126</a></li>
+<li><a href="#l127">SKILL.md, road.md read for a plan to make the workers&rsquo; commands faster: change 127</a></li>
+<li><a href="#l128">record.md, FACTS holds facts of the tree, and a rule of work goes only to a skill: change 128</a></li>
+<li><a href="#l129">road.md, a faster checker, and no resident compiler: change 129</a></li>
+</ul>
+<h3>Landed: the morning of 5 December</h3>
+<ul>
+<li><a href="#l130">SKILL.md, the boot reads only the openings of the cited FACTS entries: change 130</a></li>
+</ul>
+</nav>
+
+<section id="s1" class="part">
+<h2>Landed since the curator&rsquo;s last approval</h2>
+<p>Thirty-five items, not yet read, oldest first. The curator cleared this page at 12:20 UTC on 24 November, having read every item up to 95, so the first item is 96. On the night of 2 December, while the curator slept, two kinds of change landed in this skill. Change 96 is the rewrite of every citation of a ledger row into the form R-307, by the curator&rsquo;s decision of 1 December; in this skill it changed one line of provenance. The splits of rows that held several defects repointed no passage of this skill. Changes 97 to 108 are the skill writer&rsquo;s, in two commits, the second with the fixes after a cold read, which landed on <code>main</code> at 02:23 UTC. They put in the curator&rsquo;s rules that waited for the skill, and the new form&rsquo;s queries and split commands. None of them waited for the curator&rsquo;s yes, so none stands under &ldquo;Proposed changes&rdquo;. Nine are new rules or change a rule&rsquo;s meaning: changes 97, 98, 100 to 104, 106 and 108. Changes 96, 99, 105 and 107 change only citations and the names of commands. Each item shows the net change of both commits.</p>
+<p>On the night of 4 December, while the curator slept, the skill writer changed <code>references/record.md</code> in five commits, written from 02:02 to 04:11 UTC, which landed on <code>main</code> at 04:12 UTC. They put into the skill the form of a FACTS entry that the night&rsquo;s re-sort of FACTS proved in its pilot, the steps of a consolidation that the re-sort ran, and the curator&rsquo;s rule of 3 December that a claim or an entry that changes no decision is removed. The second and fourth commits fixed what two cold reads found, and the last took two corrections from a Fable judgement of the branch before it landed. Changes 109 to 125 are the new items. Two of the changes touch passages of items that the curator has not read, so they are folded into changes 103 and 104, each with a second reason headed &ldquo;Why, 4 December&rdquo;. None waited for the curator&rsquo;s yes. New rules, or changes of a rule&rsquo;s meaning: changes 110 to 114, 116 to 118 and 120 to 124, and the folds into 103 and 104. Changes 109, 115, 119 and 125 change no rule. Each item shows the net change of the five commits. In the skill&rsquo;s own words, quoted in each item, &ldquo;you&rdquo; is the coordinator.</p>
+<p>On the evening of 4 December, the skill writer put the curator&rsquo;s two rules of that day into the skills, in two commits, the second with the fixes after a cold read, which landed on <code>main</code> at 21:56 UTC. The first rule, of 21:3x UTC: FACTS holds facts of the language and of its tree, and a rule of how the revival works goes only to a skill. The second, of 21:4x UTC, that a gap-ledger row is filed only for a gap that a run shows, binds the workers and changed only their skill. Changes 126 to 129 are the new items. Two of the changes touch passages of items that the curator has not read, so they are folded into changes 114 and 118, each with a reason headed &ldquo;Why, the evening of 4 December&rdquo;. None waited for the curator&rsquo;s yes. Each is a new rule, and its reason says so first. Each item shows the net change of both commits.</p>
+<p>On the morning of 5 December, one change of this skill landed on <code>main</code>, committed at 09:30 UTC: the coordinator&rsquo;s proposal after the curator&rsquo;s question in chat, to which he did not object. Change 130 is its item. It touches no passage of an item that the curator has not read, so it stands as an item of its own. It did not wait for the curator&rsquo;s yes. It changes a rule&rsquo;s meaning, and its reason says so first.</p>
+<section id="l96" class="part item">
+<h3><span class="num">Change 96 &middot; references/sources.md, &ldquo;What a batch takes, 2026-11-07&rdquo;, line 399</span>The one citation of a ledger row in this skill now reads R-818 and R-733</h3>
+<div class="change solo"><div><span class="side">New text; struck through, what went; underlined, what came in</span>
+<p class="where-in">references/sources.md, &ldquo;What a batch takes, 2026-11-07&rdquo;, line 399, the provenance line of &ldquo;The go&rdquo;: one passage, two citations, the only citations of a ledger row in this skill</p>
+<ul><li>... The curator's words in chat at 05:2x UTC on 2026-11-07, of the two code-generator rungs (gap-ledger <span class="cut">rows 818 and 733</span><span class="add">R-818 and R-733</span>) that climb batch 27's record had left for climb batch 28: ...</li></ul>
+</div></div>
+<div class="note"><p><strong>Why.</strong> Not a new rule: a citation&rsquo;s form, and nothing else. On 1 December the curator decided that a ledger row is cited as R-307, as a FACTS entry is cited as F-87, so that a search finds every citation of a row: the old form, &ldquo;row 307&rdquo;, came also as &ldquo;rows 818 and 733&rdquo; and in ranges, and a search for one number missed it. On the night of 2 December a tool rewrote every citation of a ledger row in the tree, a worker reviewed the diff, and it landed at 01:31 UTC. In this skill it changed one passage, a line of provenance, with its two citations, &ldquo;rows 818 and 733&rdquo;, now R-818 and R-733. The same night, 51 ledger rows were split, each defect into a row of its own, and the citations of a split row were repointed; no passage of this skill cited a split row, so none changed. The skill&rsquo;s own rule on the new form is change 103.</p></div>
+</section>
+<section id="l97" class="part item">
+<h3><span class="num">Change 97 &middot; SKILL.md, &ldquo;The standing goal&rdquo;, line 81</span>The coordinator gives workers the planning, the reviews of plans, the implementation and the verification</h3>
+<div class="change solo"><div><span class="side">New text; struck through, what went; underlined, what came in</span>
+<ul><li>Keep your context for <span class="add">high-level </span>decisions. Give <span class="cut">exploration, tracing, transcripts, ledger rows, source and long reports to workers</span><span class="add">workers the planning, the reviews of plans, the implementation and the verification, except a step that a part gives to you by name. Give them also exploration, tracing, transcripts, ledger rows, source and long reports</span>, and act on their summaries.</li></ul>
+</div></div>
+<div class="note"><p><strong>Why.</strong> A new rule, the curator&rsquo;s, in chat at 23:4x UTC on 1 December, as at 10:39 UTC on 28 October: the coordinator keeps its context for high-level decisions, and workers do the planning, the reviews of plans, the implementation and the verification. The skill gave workers only exploration and reading, so the coordinator planned and checked work itself, and filled its context with it. The night of 2 December ran this way: a planner wrote the night&rsquo;s order and its briefs, and workers checked each step. After the cold read, one fix: a step that a part of the skill gives to the coordinator by name, such as the pass over the record after a lone worker, could have read as delegated too, so the text now keeps such a step with the coordinator. The cold read also asked to define &ldquo;high-level&rdquo;; the skill writer kept the curator&rsquo;s own word, since any definition would change what the rule means.</p></div>
+</section>
+<section id="l98" class="part item">
+<h3><span class="num">Change 98 &middot; SKILL.md, &ldquo;The standing goal&rdquo;, line 85</span>Improve a tool or a workflow that exists; never design a new one in its place</h3>
+<div class="change solo"><div><span class="side">New text; struck through, what went; underlined, what came in</span>
+<ul><li><span class="add">Improve a tool or a workflow that exists. Never design a new one in its place. Before you propose a change to one, have a worker read what it does, the reports of its trial and its post-mortems, found with <code>facts-extract.sh &#39;index:NAME&#39;</code>, and act on its summary.</span></li></ul>
+</div></div>
+<div class="note"><p><strong>Why.</strong> A new rule, the curator&rsquo;s, in chat at 07:2x UTC on 1 December: improve a tool or a workflow that exists, and never design a new one in its place. The skill said to check a tool&rsquo;s README before choosing it, but nothing kept the coordinator from proposing a new tool where one fell short. The last sentence, to read the tool, its trial and its post-mortems before a proposal, is the coordinator&rsquo;s reading of the curator&rsquo;s words. After the cold read, one fix: the first wording did not say where the trial and the post-mortems are, or who reads them, so the text now has a worker read them, found with the record&rsquo;s query of the INDEX, and the coordinator act on its summary. Change 106 gives the steps of such a correction for the record&rsquo;s tools.</p></div>
+</section>
+<section id="l99" class="part item">
+<h3><span class="num">Change 99 &middot; SKILL.md, &ldquo;The record: what goes where&rdquo;, line 227</span>The record&rsquo;s queries: R-307, R-307+ and history:R-307</h3>
+<div class="change solo"><div><span class="side">New text; struck through, what went; underlined, what came in</span>
+<ul><li>Search the record with <code>explorations/coordinator/tools/facts-extract.sh</code><span class="cut">: <code>&#39;F-87&#39;</code> prints an entry, <code>&#39;F-87+&#39;</code> adds its linked entries, <code>&#39;history:F-87&#39;</code> its history, <code>&#39;index:WORDS&#39;</code> INDEX lines.</span><span class="add">. <code>&#39;F-87&#39;</code> prints an entry, and <code>&#39;R-307&#39;</code> a ledger row. <code>&#39;F-87+&#39;</code> and <code>&#39;R-307+&#39;</code> add what it cites and every entry, row and file line that cites it. <code>&#39;history:F-87&#39;</code> and <code>&#39;history:R-307&#39;</code> print its history, and <code>&#39;index:WORDS&#39;</code> INDEX lines.</span></li></ul>
+</div></div>
+<div class="note"><p><strong>Why.</strong> Not a new rule: the queries of the new form. The night&rsquo;s tools worker taught the record&rsquo;s query tool to read R-307 as it reads F-87: one row, the row with every place that cites it, and the row&rsquo;s history. And the query F-87+ now adds, beside the entries that an entry cites and that cite it, the rows and the lines of other tracked files. The bullet named only the queries of an entry, so the coordinator would have looked for a row by hand.</p></div>
+</section>
+<section id="l100" class="part item">
+<h3><span class="num">Change 100 &middot; references/delegating.md, &ldquo;Which tier runs what&rdquo;, lines 20 to 22</span>Every Fable worker runs on Fable 5.1, until a Fable newer than 5.2 is released</h3>
+<div class="change solo"><div><span class="side">New text; struck through, what went; underlined, what came in</span>
+<ul><li><span class="cut">Name each worker&rsquo;s tier by its alias only: <code>model: &#39;opus&#39;</code>, <code>&#39;sonnet&#39;</code> or <code>&#39;fable&#39;</code>.</span><span class="add">Name an Opus or Sonnet worker&rsquo;s tier by its alias: <code>model: &#39;opus&#39;</code> or <code>&#39;sonnet&#39;</code>.</span></li>
+<li><span class="add">Run every Fable worker on Fable 5.1 until a Fable newer than 5.2 is released. Run Fable 5.2 only when the curator asks for it by name. When a newer Fable is released, this rule lapses: put the alias <code>&#39;fable&#39;</code> back in the scripts.</span></li>
+<li><span class="add">The alias <code>&#39;fable&#39;</code> selects Fable 5.2. So a script that runs Fable selects Fable 5.1 by its model identifier, with its full name in a comment, as the batch, landing and orientation scripts and <code>tier-mode.sh</code> do. Copy the identifier from one of them. The Agent tool&rsquo;s <code>model</code> option takes only the aliases: run a Fable worker as a Workflow agent or a headless session.</span></li></ul>
+</div></div>
+<div class="note"><p><strong>Why.</strong> A new rule, the curator&rsquo;s, in chat at 19:4x UTC on 30 November: every Fable worker runs on Fable 5.1, and Fable 5.2 only when the curator asks for it by name; and at 20:1x UTC, that a script names the model in full. The skill said to name every tier by its alias, and the alias &lsquo;fable&rsquo; selects Fable 5.2, so a worker launched by the skill ran the version that the curator does not want. The batch, landing and orientation scripts already select Fable 5.1. The Agent tool takes only the aliases, so a Fable worker runs as a Workflow agent or a headless session. After the cold read, two fixes. The rule did not say when it ends: it now lapses when a newer Fable is released, and the alias goes back in the scripts, from the scripts&rsquo; own comments. And &ldquo;names it in full&rdquo; could mean the full name alone: a script now selects Fable 5.1 by its model identifier, copied from one of the scripts, with its full name in a comment. The skill writer left one line as it is, on Fable&rsquo;s text, which could hold for every Fable version or only for 5.1: each fix that the cold read offered would change the rule&rsquo;s meaning. The worker skill&rsquo;s side of this rule is change 213 of the page of <code>fortress-repo</code> changes.</p></div>
+</section>
+<section id="l101" class="part item">
+<h3><span class="num">Change 101 &middot; references/delegating.md, &ldquo;Which tier runs what&rdquo;, lines 24 and 25</span>Small judgements on a small context run on Sonnet</h3>
+<div class="change solo"><div><span class="side">New text; struck through, what went; underlined, what came in</span>
+<ul><li><span class="cut">Use Sonnet only for archaeology and to fetch exact words. Have an Opus worker turn the evidence into a report, and condense a long report into a summary or the exact quotes that you need.</span><span class="add">Run on Sonnet each small judgement on a small context, such as whether one hunk of a diff is right, or what one reference or one ledger row means. Run archaeology and the fetch of exact words on Sonnet too.</span></li>
+<li><span class="add">Have an Opus worker turn evidence into a report, and condense a long report into a summary or the exact quotes that you need.</span></li></ul>
+</div></div>
+<div class="note"><p><strong>Why.</strong> A change of a rule&rsquo;s meaning, from the coordinator&rsquo;s reading of the curator&rsquo;s point in chat at 23:4x UTC on 1 December, with the same frame at 08:3x UTC that day: a small judgement on a small context runs on Sonnet. The skill kept Sonnet for archaeology and the fetch of exact words only. On the night of 2 December, Sonnet judged the rewrite&rsquo;s diff one hunk at a time, and each citation of a split row. The rule that Sonnet writes nothing that the curator reads stays in <code>SKILL.md</code>, &ldquo;The facts of this environment&rdquo;, stated there once. The cold read found nothing to fix here.</p></div>
+</section>
+<section id="l102" class="part item">
+<h3><span class="num">Change 102 &middot; references/delegating.md, &ldquo;What a brief holds&rdquo;, line 51</span>No brief tells a worker to commit nothing</h3>
+<div class="change solo"><div><span class="side">New text; struck through, what went; underlined, what came in</span>
+<ul><li><span class="add">No order to commit nothing. The worker commits and pushes its own report and work, as <code>fortress-repo</code>&rsquo;s committing part says, unless the workflow that runs it or this skill sets who commits and pushes. So no commit of its files costs your context.</span></li></ul>
+</div></div>
+<div class="note"><p><strong>Why.</strong> A new rule, the curator&rsquo;s, in chat at 15:2x UTC on 24 November: a worker commits and pushes its own report and work. Briefs that told a worker to commit nothing left its files for the coordinator to commit, which cost the coordinator&rsquo;s context. After the cold read, one fix: a workflow, such as the batch&rsquo;s, or another part of this skill can set who commits and pushes, and the rule now gives way to them.</p></div>
+</section>
+<section id="l103" class="part item">
+<h3><span class="num">Change 103 &middot; references/record.md, &ldquo;What an entry is&rdquo;, line 26</span>An entry names a defect in a few words of what the reader meets, with its row as R-307, and no row names an entry</h3>
+<div class="change solo"><div><span class="side">New text; struck through, what went before change 103; underlined, every word that came in since</span>
+<ul><li>If the tree does not yet do what a decision or the team&rsquo;s design asks, the missing part is a row of the gap ledger. The entry <span class="cut">may name it as &ldquo;row N&rdquo;, with a few words on what the row holds. In an entry, &ldquo;row N&rdquo; always names a row of the gap ledger.</span><span class="add">names the defect in a few words of what the reader meets, with its row: &ldquo;refused (R-507)&rdquo;. The row&rsquo;s message, cause and workaround stay in the row. No row names an entry, <code>F-N</code> or <code>P-N</code>: a row that needs a decision says its substance in words.</span></li></ul>
+</div></div>
+<div class="note"><p><strong>Why.</strong> A new rule, the curator&rsquo;s decision in chat at 09:2x UTC on 1 December: a ledger row is cited as R-307, as an entry is cited as F-87. The sentence that said what &ldquo;row N&rdquo; names in an entry went with the old form, since R-307 can name nothing but a ledger row. The cold read found nothing to fix here.</p></div>
+<div class="note"><p><strong>Why, 4 December.</strong> A change of the rule&rsquo;s meaning, from the re-sort&rsquo;s pilot, folded into this item since the curator has not read it. The words &ldquo;cite the row as R-307, with a few words on what the row holds&rdquo; went: the citation form stays, in the example. In the pilot, entries that restated a row&rsquo;s message, cause and workaround grew, and went stale when the row changed; readers found the rows they needed from a bare verdict and the row&rsquo;s number. So the entry now names only what the reader meets, as &ldquo;refused&rdquo;, with the row, and the row keeps the rest. And pointers run one way, by the curator&rsquo;s rule of 22 October: a row names no entry and no decision, since such a number goes stale when the entry is rewritten, and a row that needs a decision says it in words. The first pilot run had written four rows with a <code>P-</code> number, and the second wrote them in words. After the cold read, the defect&rsquo;s few words are tied to what the reader meets.</p></div>
+</section>
+<section id="l104" class="part item">
+<h3><span class="num">Change 104 &middot; references/record.md, &ldquo;What an entry is&rdquo;, line 32</span>Never write a claim into an entry on another subject, move a claim to the entry whose opening leads to it, and split an entry with record.py split</h3>
+<div class="change solo"><div><span class="side">New text; struck through, what went before change 104; underlined, every word that came in since</span>
+<ul><li>An entry holds one claim that can be kept up to date on its own, with its conditions, exceptions and evidence. <span class="add">Never write a claim into an entry on another subject. </span>Split an entry when its claims answer different questions and change apart. Before you split, <span class="cut">look for an entry that already holds the claim, and</span> move the <span class="cut">text</span><span class="add">claim to the entry whose opening would lead a searcher for it</span> there. <span class="add">Where no opening would, the claim gets a new entry. </span><span class="cut">After a split, grep the record for the old number, and repoint each pointer that meant the claim that moved.</span><span class="add">Split with <code>record.py split</code>: it lists each pointer to the entry for you to judge, as <code>fortress-repo</code>&rsquo;s records part says for a row, and repoints them.</span></li></ul>
+</div></div>
+<div class="note"><p><strong>Why.</strong> A new rule, the curator&rsquo;s, in chat at 20:3x and 21:0x UTC on 30 November: an entry holds one subject, as a row holds one defect. The part said when to split an entry, but nothing stopped a writer from adding a claim on another subject to an entry. And a split was followed by a grep for the old number, which missed citations in lists and ranges; the night&rsquo;s tools worker made <code>record.py split</code>, which lists each citation for the coordinator to judge and repoints them. After the cold read, one fix: the first wording forbade writing a claim into any existing entry, which contradicted the next sentence, to move the text into the entry that already holds the claim. It now forbids only an entry on another subject.</p></div>
+<div class="note"><p><strong>Why, 4 December.</strong> A change of the rule&rsquo;s meaning, folded into this item since the curator has not read it. &ldquo;Look for an entry that already holds the claim&rdquo; let a claim join an entry that mentions it without owning it, as one replay of the landing did. The re-sort&rsquo;s pilot proved a narrower rule on three entries: a claim moves only to the entry whose opening would lead someone who searches for that claim to it, and where no opening would, the claim gets an entry of its own. A Fable judgement of the skills&rsquo; branch, before it landed, asked for this wording, and the skill writer wrote it with no second cold read, as such fixes go.</p></div>
+</section>
+<section id="l105" class="part item">
+<h3><span class="num">Change 105 &middot; references/record.md, &ldquo;Reading and writing&rdquo;, line 71</span>record.py&rsquo;s writes include split</h3>
+<div class="change solo"><div><span class="side">New text; struck through, what went; underlined, what came in</span>
+<ul><li><code>record.py</code>&rsquo;s header gives its usage. <code>add</code>, <code>set</code>, <code>merge</code>, <span class="add"><code>split</code>, </span><code>remove</code> and <code>apply</code> write; each needs <code>--from PATH#HEADING</code> or <code>--note WHY</code>.</li></ul>
+</div></div>
+<div class="note"><p><strong>Why.</strong> Not a new rule: the list of the tool&rsquo;s writes now names the command of change 104. The cold read found nothing to fix here.</p></div>
+</section>
+<section id="l106" class="part item">
+<h3><span class="num">Change 106 &middot; references/record.md, &ldquo;The consolidation tools&rdquo;, lines 107 to 114</span>A record tool that fails its job is corrected in four steps</h3>
+<div class="change solo"><div><span class="side">New text; struck through, what went; underlined, what came in</span>
+<p>Four Workflow scripts keep the record and the worker skill current and readable. ... Add no rules of your own over the tool&rsquo;s briefs, and change the briefs only where its README says to, such as their paths. <span class="cut">If the briefs do not fit the job, propose their change to the curator.</span><span class="add">If one of these tools fails its job, correct it in this order:</span></p>
+<ol><li><span class="add">Have a worker find out why it fails, from the records of its runs and its post-mortems (<code>references/analysis.md</code>).</span></li>
+<li><span class="add">Prove the correction in a pilot, and propose it to the curator with the pilot&rsquo;s result.</span></li>
+<li><span class="add">Run the corrected tool over the whole record, not only the entries of one landing.</span></li>
+<li><span class="add">Make every later landing run the same corrected briefs and checks that the pilot proved.</span></li></ol>
+<p>Decide the open questions of the runs as any decision: only a consequential one goes in the review queue.</p>
+</div></div>
+<div class="note"><p><strong>Why.</strong> A new rule, the curator&rsquo;s, in chat at 07:2x UTC on 1 December: correct a tool that exists, in steps, before anything new is designed (change 98). The part said only to propose a change of the briefs to the curator. The four steps now say who finds the cause, that a pilot proves the correction before the curator sees it, that the corrected tool then runs over the whole record, and that every later landing runs it. After the cold read, five fixes: the steps now bind these four tools, not every tool; a worker finds the cause; the pilot comes before the proposal; and &ldquo;batch&rdquo; and &ldquo;pieces&rdquo;, which read two ways, are now &ldquo;the whole record, not only the entries of one landing&rdquo; and &ldquo;the same corrected briefs and checks&rdquo;.</p></div>
+</section>
+<section id="l107" class="part item">
+<h3><span class="num">Change 107 &middot; references/record.md, &ldquo;INDEX and the gap ledger&rdquo;, line 128</span>ledger.py split divides a row</h3>
+<div class="change solo"><div><span class="side">New text; struck through, what went; underlined, what came in</span>
+<ul><li>The gap ledger keeps its rows in topic sections. A row keeps its number for good. <code>explorations/coordinator/tools/ledger.py</code> is the only way to write it<span class="add">, and its <code>split</code> divides a row (<code>fortress-repo</code>&rsquo;s records part)</span>. Other views, such as <code>explorations/apl/lessons.md</code>, are derived from it.</li></ul>
+</div></div>
+<div class="note"><p><strong>Why.</strong> Not a new rule here: a pointer to the split of a row, which <code>fortress-repo</code>&rsquo;s records part now gives in three steps, by the curator&rsquo;s rule of 30 November that a row holds one defect. The rule is stated once, in the worker skill, which the coordinator also loads at its boot. The cold read found nothing to fix here.</p></div>
+</section>
+<section id="l108" class="part item">
+<h3><span class="num">Change 108 &middot; references/skill-rewrite.md, &ldquo;The method&rdquo;, step 3, line 15</span>A cold read&rsquo;s flag whose fix would be a list of cases is declined, or met by a principle</h3>
+<div class="change solo"><div><span class="side">New text; struck through, what went; underlined, what came in</span>
+<ol start="3"><li>Run a cold read. Review its flags. <span class="add">If a flag&rsquo;s fix would be a list of cases, decline the flag, or meet it with a principle that covers the cases. </span>Have the writer fix the flags<span class="add"> that you keep</span>. Only then have a worker put a change that waits for the curator&rsquo;s yes on the page of skill drafts (step 4).</li></ol>
+</div></div>
+<div class="note"><p><strong>Why.</strong> A new rule, from the coordinator&rsquo;s reading of the curator&rsquo;s words in chat at 06:2x UTC on 19 November, the objection to lists of cases in a rule. The method stated the principle in its opening paragraph, but at the step where the coordinator reviews a cold read&rsquo;s flags it had the writer fix every flag, and a fix often added a case to a list. Step 3 now says to decline such a flag or to meet it with a principle. The cold read found nothing to fix here.</p></div>
+</section>
+<section id="l109" class="part item">
+<h3><span class="num">Change 109 &middot; references/record.md, the glossary, &ldquo;pointer&rdquo;, line 9</span>A pointer carries the few words that &ldquo;What an entry is&rdquo; asks for, and a row&rsquo;s number is a pointer too</h3>
+<div class="change solo"><div><span class="side">New text; struck through, what went; underlined, what came in</span>
+<p><strong>pointer</strong>: <span class="cut">Another</span><span class="add">An</span> entry&rsquo;s <span class="add">or a row&rsquo;s </span>number in the sentence that needs it, with <span class="cut">a</span><span class="add">the</span> few words <span class="cut">on its subject:</span><span class="add">that &ldquo;What an entry is&rdquo; asks for:</span> &ldquo;It builds P-48, on a type parameter that a call does not fix.&rdquo;</p>
+</div></div>
+<div class="note"><p><strong>Why.</strong> Not a new rule: the definition now follows the rule on pointers, change 113. The glossary said that a pointer&rsquo;s few words give its subject. The rule now asks for more in some cases, such as whose decision a choice is, so the definition points to the rule and does not state a second, shorter version of it. A ledger row&rsquo;s number is a pointer as an entry&rsquo;s is, and the old definition named entries only. A cold read found both points.</p></div>
+</section>
+<section id="l110" class="part item">
+<h3><span class="num">Change 110 &middot; references/record.md, &ldquo;What an entry is&rdquo;, lines 18 to 20</span>A FACTS entry opens with one sentence that a search finds, its body holds its parts in a fixed order, and it states the kind of its evidence</h3>
+<div class="change solo"><div><span class="side">New text; struck through, what went; underlined, what came in</span>
+<ul><li><span class="cut">A FACTS entry holds, after its number and a bold title that states the fact: what is established now, and under which conditions; what it means for the work, such as what it blocks or which row or decision it bears on; its evidence: the test that gates it, or its source, and whether it was observed, read in the code or inferred; the decision it builds, by number and subject; and the report section that holds the detail.</span></li>
+<li><span class="add">A FACTS entry&rsquo;s opening, its bold title, is one sentence: its main claim, or what all its claims share. It names the thing by the words that a search for it uses: the construct, the operator, the class, the test, the path. It holds no example, limit, defect or second claim, and no number of a row or an entry. Readers find an entry by its opening and read it whole before they act.</span></li>
+<li><span class="add">A FACTS entry&rsquo;s body never restates the opening. It holds, in this order, only the parts that the entry has: further claims on the subject; limits, such as conditions, exceptions and what no run or test covers; how it works; what it means for the work, only where a reader would act otherwise without it, and only as its report or its hand-over states it; open defects; a choice made without the curator&rsquo;s word, marked as below, or the decision that it builds, as &ldquo;It builds P-48&rdquo;, with its subject; its evidence; the report section that holds the detail.</span></li>
+<li><span class="add">Every FACTS entry states its evidence and, in words, its kind: observed in a run or a test, read in the code, read in the git history, or inferred. A claim says no more than that kind shows. That a form runs, or that a program gives a value, needs a run or a test.</span></li></ul>
+</div></div>
+<div class="note"><p><strong>Why.</strong> A change of a rule&rsquo;s meaning: the form of a FACTS entry that the night&rsquo;s re-sort of FACTS proved in its pilot, which ran twice. The old bullet listed what an entry holds, in no fixed order, and asked only that the title state the fact. In both pilot runs, every reader found an entry by its opening and then read the entry whole before acting, so the opening now has one job: to be found. It is one sentence in the words that a search uses, and an example, a limit, a defect or a row&rsquo;s number in it would only mislead the search or mix subjects. The body holds its parts in the order that the curator gave on 1 December. &ldquo;What it means for the work&rdquo; stays only where a reader would act otherwise without it, and only as the report or the hand-over states it, so that the rewrite adds no consequence that no source states. The evidence bullet is new: the judgement of the landing&rsquo;s drafts asked that an entry state in words the kind of its evidence, and claim no more than that kind shows, so that a claim read in the code never reads as a run. After the cold read: the opening&rsquo;s rule is bound to FACTS, since POSITIONS keeps its own form; &ldquo;no number&rdquo; means no number of a row or an entry, so a measured value may stand; and &ldquo;read in the git history&rdquo; joined the kinds of evidence.</p></div>
+</section>
+<section id="l111" class="part item">
+<h3><span class="num">Change 111 &middot; references/record.md, &ldquo;What an entry is&rdquo;, line 24</span>A worker&rsquo;s choice is marked in its entry by a few words and a pointer, not by its reasoning</h3>
+<div class="change solo"><div><span class="side">New text; struck through, what went; underlined, what came in</span>
+<ul><li>POSITIONS holds only the curator&rsquo;s decisions. A choice that a worker made and landed without the curator&rsquo;s word is a fact about the tree. Its FACTS entry <span class="cut">says that a worker chose it.</span><span class="add">marks it with a few words and a pointer, not with the reasoning: &ldquo;a worker&rsquo;s choice, which the curator has not decided (<code>rung-walk-elements/REPORT.md</code> section 1)&rdquo;, or its gap-ledger row whose kind is <code>deliberate</code>.</span> If the choice is consequential, its review-queue item names that entry.</li></ul>
+</div></div>
+<div class="note"><p><strong>Why.</strong> A change of a rule&rsquo;s meaning. The bullet said only that the entry says a worker chose it, so an entry could carry the worker&rsquo;s reasoning at length. The pilot&rsquo;s form marks the choice with a few words and a pointer to the report section, or to the ledger row whose kind is <code>deliberate</code>, and leaves the reasoning in the report. The few words say that the curator has not decided the choice: the second pilot run showed that a reader who loses those words takes a worker&rsquo;s choice as settled. After the cold read, the row of kind <code>deliberate</code> was named as the second way to mark it.</p></div>
+</section>
+<section id="l112" class="part item">
+<h3><span class="num">Change 112 &middot; references/record.md, &ldquo;What an entry is&rdquo;, line 25</span>The words that say whose decision a choice is are not status, and give way to &ldquo;It builds P-N&rdquo; when the curator decides</h3>
+<div class="change solo"><div><span class="side">New text; struck through, what went; underlined, what came in</span>
+<ul><li>An entry states the present, or what holds for all time. It holds no plan and no status: no state words such as &ldquo;Built.&rdquo; or &ldquo;Still to build:&rdquo;, no PLAN phase or item, no review-queue item, and no words that it waits for the curator&rsquo;s review. PLAN and the review queue name the entries that their items concern. <span class="add">The few words that say whose decision a choice is, such as &ldquo;the curator&rsquo;s to decide&rdquo;, are not status. When the curator decides such a choice, replace them by &ldquo;It builds P-N&rdquo;, with its subject, in each entry that a <code>git grep</code> of the words or <code>facts-extract.sh &#39;R-589+&#39;</code> finds.</span></li></ul>
+</div></div>
+<div class="note"><p><strong>Why.</strong> A new rule, from the second run of the re-sort&rsquo;s pilot. The bullet forbade status in an entry, and the writers of both pilot runs read &ldquo;the curator&rsquo;s to decide&rdquo; as status and cut it from an entry; a chunk of the re-sort did the same to two more. In the test of decisions, every reader of the new entries then lost that the choice waited for the curator, and every reader of the old entries kept it. The text now sets these words apart from status, and says how they end: when the curator decides, they become &ldquo;It builds P-N&rdquo; in every entry that a search for the words or for the row finds, so that no entry keeps saying that a settled choice is open. The cold read asked for that ending, which the first wording did not give.</p></div>
+</section>
+<section id="l113" class="part item">
+<h3><span class="num">Change 113 &middot; references/record.md, &ldquo;What an entry is&rdquo;, line 27</span>A pointer carries the words that the reader&rsquo;s choice turns on, whose decision it is among them, and never a row&rsquo;s status</h3>
+<div class="change solo"><div><span class="side">New text; struck through, what went; underlined, what came in</span>
+<ul><li>A pointer that stays in an entry carries <span class="cut">a few words on what it holds, such as a ledger row&rsquo;s subject.</span><span class="add">the few words that the reader&rsquo;s choice turns on: the pointee&rsquo;s subject, as &ldquo;the identity&rsquo;s fallback (F-59)&rdquo;. A pointer to a choice or a gap that a decision settles also says whose decision it is, as &ldquo;its repair the curator&rsquo;s to decide (R-589)&rdquo;, or &ldquo;deliberate (R-N)&rdquo; for a row whose kind is <code>deliberate</code>. It never carries a row&rsquo;s status, such as <code>NEGATIVE-VERIFIED</code>, which changes when the row does.</span> A bare list of numbers goes to the history.</li></ul>
+</div></div>
+<div class="note"><p><strong>Why.</strong> A change of a rule&rsquo;s meaning, from the second run of the re-sort&rsquo;s pilot. &ldquo;A few words on what it holds&rdquo; let writers copy a row&rsquo;s message and cause into the entry, and let them cut the words that mattered. The pilot showed which words matter: the pointee&rsquo;s subject, and, for a choice or a gap that a decision settles, whose decision it is. Where &ldquo;the curator&rsquo;s to decide&rdquo; was cut from one entry in both runs, every reader of the new entry lost the point and no reader of the old one did; and readers found the rows they needed from a bare verdict and the row&rsquo;s number alone. A row&rsquo;s status word goes stale in an entry as soon as the row changes, so it is barred. After the cold read, the rule stands in two sentences, &ldquo;deliberate (R-N)&rdquo; covers a row of that kind, and the status word is named by example.</p></div>
+</section>
+<section id="l114" class="part item">
+<h3><span class="num">Change 114 &middot; references/record.md, &ldquo;What an entry is&rdquo;, line 30</span>An entry names no skill, and cites none as its ground, and no fact of the tree is cut because a skill holds it</h3>
+<div class="change solo"><div><span class="side">New text; struck through, what went before change 114; underlined, every word that came in since</span>
+<ul><li><span class="add">An entry&rsquo;s text names no skill or part of one, and cites none as its ground or for its detail. Text runs one way, from the record into the skills, so no fact of the tree is cut because a skill holds it.</span></li></ul>
+</div></div>
+<div class="note"><p><strong>Why.</strong> A new rule in this part, from the curator&rsquo;s words of 24 November at 13:41 UTC, in the post-mortem of the record&rsquo;s regrowth: text runs one way, from the record into the skills. So the record never leans on a skill for a fact, and no claim leaves FACTS because a skill states it. The corrections of the landing workflow, worded tonight, asked that the rule be written here, where the pass reads it. After the cold read, it binds both the entry&rsquo;s text and what it cites as its ground or its detail.</p></div>
+<div class="note"><p><strong>Why, the evening of 4 December.</strong> A new rule, folded into this item since the curator has not read it. By the curator&rsquo;s rule of 21:3x UTC on 4 December, a rule of how the revival works goes only to a skill (change 128). The coordinator read his rule of 24 November, that a skill holding a claim is no ground to cut it from FACTS, as protecting facts of the tree only. The sentence said that no claim is cut because a skill holds it, so a rule of work that a skill states would have stayed in FACTS beside the skill. It now says that no fact of the tree is cut for that reason. The cold read found the sentence clear.</p></div>
+</section>
+<section id="l115" class="part item">
+<h3><span class="num">Change 115 &middot; references/record.md, &ldquo;What an entry is&rdquo;, line 31</span>Say what each count counts</h3>
+<div class="change solo"><div><span class="side">New text; struck through, what went; underlined, what came in</span>
+<ul><li>A count that each landing changes has one entry with its current value, what it counts, the kinds with the largest share, and how to read a move. Other entries give its number. A count from one measurement says so. <span class="add">Say what each count counts, such as checker errors or failing tests.</span></li></ul>
+</div></div>
+<div class="note"><p><strong>Why.</strong> Not a new rule: a rule that moved. The last of the old questions asked of each sentence, &ldquo;Can a reader new to the project follow every word? Name the kind of each count.&rdquo; The questions now decide only whether a sentence stays (change 116), so the instruction on counts moved to the bullet on counts. The cold read asked for the examples.</p></div>
+</section>
+<section id="l116" class="part item">
+<h3><span class="num">Change 116 &middot; references/record.md, &ldquo;What an entry is&rdquo;, lines 34 and 35</span>A term that a reader lacks goes to the skill, not into the entry, and an entry is as long as its claims need</h3>
+<div class="change solo"><div><span class="side">New text; struck through, what went; underlined, what came in</span>
+<ul><li><span class="cut">Keep an entry near 600 characters. This is a check, not a cap, and no reason to split: an entry may pass it if a question below keeps a sentence.</span></li>
+<li><span class="add">A term that a reader of the skills lacks is not explained in the entry. List it in the pass&rsquo;s report, or in a chunk&rsquo;s <code>concepts.md</code>, for the orientation workflow&rsquo;s next consolidate run, which brings such terms into <code>fortress-repo</code>. An entry defines a term only where the term belongs to that entry alone.</span></li>
+<li><span class="add">An entry is as long as its claims need. No size is a target.</span></li></ul>
+</div></div>
+<div class="note"><p><strong>Why.</strong> Two changes. A change of a rule&rsquo;s meaning: on 30 November the curator dropped the cut to 600 characters, so the length is no longer a check that an entry must answer to. It is measured, and an entry is as long as its claims need: the first pilot run had added 835 characters to six entries that took no new claim. A new rule: a term that a reader lacks is listed for the orientation workflow, which brings it into the worker skill, and is not explained in the entry. In the first pilot run, writers glossed such terms inside entries; in the second, fifteen terms went to the chunk&rsquo;s list of concepts, and no applied entry glossed one. After the cold read, the text names how such a term reaches <code>fortress-repo</code>.</p></div>
+</section>
+<section id="l117" class="part item">
+<h3><span class="num">Change 117 &middot; references/record.md, &ldquo;What an entry is&rdquo;, the questions, lines 38 to 45</span>A sentence or a claim that no question keeps is removed, a whole entry too</h3>
+<div class="change solo"><div><span class="side">New text; struck through, what went; underlined, what came in</span>
+<p>Ask of each sentence<span class="add"> and each claim</span>, and act on the answer:</p>
+<p><span class="cut">1. Would the reader do otherwise without it? Keep it.</span></p>
+<p><span class="cut">2. Would the reader misread another sentence without it? Keep it.</span></p>
+<p><span class="cut">3. Does it tell how the fact came about: a date, a batch, a correction? Move it to the history.</span></p>
+<p><span class="cut">4. Is it detail needed only while doing the work: a line number, a list of sites, a timing? Leave it in the report, and name the section.</span></p>
+<p><span class="cut">5. Does another entry say it? Give that entry&rsquo;s number.</span></p>
+<p><span class="cut">6. Can a reader new to the project follow every word? Name the kind of each count.</span></p>
+<p><span class="add">1. Does a row, a POSITIONS entry, a test or another entry already hold it? Replace it by that row&rsquo;s or entry&rsquo;s number, or the test&rsquo;s name, with a few words on what it holds.</span></p>
+<p><span class="add">2. Otherwise, would a worker or you act otherwise without it: what to change, which path, call form or value to use, which test to write or trust, which row to file or fix, what to ask the curator? Keep it.</span></p>
+<p><span class="add">3. Would the reader misread another sentence without it? Keep it.</span></p>
+<p><span class="add">4. Does it give the entry&rsquo;s evidence or its report section? Keep it.</span></p>
+<p><span class="add">5. Is it detail needed only while doing the work: a line number, a list of sites, a timing? Leave it in the report, and name the section.</span></p>
+<p><span class="add">6. Does no question above keep it? Remove it. This holds for a whole entry too. The history keeps its whole text, so a removal that these questions allow is no loss of meaning. History (a date, a batch, a correction), a plan and a count&rsquo;s earlier values usually end here.</span></p>
+
+</div></div>
+<div class="note"><p><strong>Why.</strong> A new rule, the curator&rsquo;s, in chat at 23:2x UTC on 3 December: a claim or an entry that changes no decision of the coordinator or a worker is removed. The old questions kept every sentence that a reader might use, and moved only a sentence of history to the history file. Now a sentence or a claim that something else already holds becomes a pointer to it; one that changes a decision, keeps another sentence from being misread, or gives the evidence or the report section stays; and one that no question keeps is removed, a whole entry included. The history file keeps the removed text whole, so a removal loses no meaning. The second question now names the kinds of choice that count as a decision, so that a writer can test a sentence against them. In the two pilot runs, 14 and 18 removals were judged by this test, and none was judged a loss. After the cold read, the question on a pointer comes first, since a claim that another entry holds should be pointed to before it is weighed.</p></div>
+</section>
+<section id="l118" class="part item">
+<h3><span class="num">Change 118 &middot; references/record.md, &ldquo;What an entry is&rdquo;, line 49</span>Before a removal, search for what cites the claim, keep or move a fact of the tree that a line cites, and repoint a line that cites a rule of work that is cut</h3>
+<div class="change solo"><div><span class="side">New text; struck through, what went before change 118; underlined, every word that came in since</span>
+<p><span class="add">Before you remove a claim or an entry, search for what cites it: <code>facts-extract.sh &#39;F-87+&#39;</code>, and <code>git grep -n -F</code> of the claim&rsquo;s own words. If a row, a skill, a test, a tool, PLAN or the review queue cites or restates a fact of the tree, move the claim into the entry that owns its subject and repoint that line, or keep the claim. If a line cites a rule of work that you cut, repoint it: a skill&rsquo;s text or a tool to the skill passage that states the rule, and a <code>sources.md</code> line to where the rule came from, as the entry&rsquo;s history names it (the curator&rsquo;s words with their time, a POSITIONS entry or a report section). A skill&rsquo;s line changes only by the skill writer&rsquo;s method (<code>references/skill-rewrite.md</code>). In each removal&rsquo;s provenance, name the task in which a reader meets the claim, and why the reader acts the same without it.</span></p>
+</div></div>
+<div class="note"><p><strong>Why.</strong> A new rule that goes with the removal of change 117: a claim that another text still relies on must not disappear from under it. Before a removal, the writer searches for what cites the claim, by its number and by its own words, and moves or keeps it where a row, a skill, a test, a tool, the plan or the review queue still cites it. A skill&rsquo;s line is never changed in passing by a record writer. The provenance of each removal names where a reader would meet the claim and why the reader acts the same without it, so that the curator or a later writer can check the removal. The re-sort&rsquo;s brief holds the same steps, and the pilot ran them. After the cold read, the search by the claim&rsquo;s words and the rows were added, and the skill&rsquo;s line was sent to the skill writer.</p></div>
+<div class="note"><p><strong>Why, the evening of 4 December.</strong> A new rule, folded into this item since the curator has not read it, from the curator&rsquo;s rule of 21:3x UTC on 4 December that a rule of how the revival works goes only to a skill (change 128). The paragraph had the writer keep or move any claim that a row, a skill, a test, a tool, PLAN or the review queue cites or restates, so a rule of work that a skill restates could never be cut from FACTS. It now keeps or moves only a fact of the tree. Where the writer cuts a rule of work, each line that cites it is repointed: a skill&rsquo;s text or a tool to the skill passage that now states the rule, and a line of a skill&rsquo;s <code>sources.md</code> to where the rule came from, as the entry&rsquo;s history names it. After the cold read, two fixes: the first wording repointed only a <code>sources.md</code> line, so a skill&rsquo;s text or a tool that cited the cut rule would have pointed at text that is gone; and it sent that line to &ldquo;the rule&rsquo;s primary source&rdquo;, which a reader could not tell apart from the held list, the report or the skill that now states the rule, so the text now names where it came from.</p></div>
+</section>
+<section id="l119" class="part item">
+<h3><span class="num">Change 119 &middot; references/record.md, &ldquo;What an entry is&rdquo;, the six checks, line 49</span>A consolidation writes only the checks that fail</h3>
+<div class="change solo"><div><span class="side">New text; struck through, what went; underlined, what came in</span>
+<p>In a consolidation of FACTS, judge each entry by six checks. <span class="cut">Mark</span><span class="add">Write</span> each <span class="cut">one pass, fail,</span><span class="add">check that fails,</span> or <span class="add">that is </span>unresolved where evidence is still needed, <span class="cut">and quote</span><span class="add">with</span> the passage <span class="cut">that fails:</span><span class="add">quoted. A check that passes needs no line:</span></p>
+</div></div>
+<div class="note"><p><strong>Why.</strong> Not a new rule: less to write. The judgement of the pilot&rsquo;s upkeep asked that only a failing or unresolved check be written, with its passage, so that a judgement holds only what needs action.</p></div>
+</section>
+<section id="l120" class="part item">
+<h3><span class="num">Change 120 &middot; references/record.md, &ldquo;Reading and writing&rdquo;, line 72</span>record.py check&rsquo;s list of long entries is a measure</h3>
+<div class="change solo"><div><span class="side">New text; struck through, what went; underlined, what came in</span>
+<ul><li>Before every commit, run <code>record.py check --base &lt;the commit before your edits&gt;</code>. It shows that nothing was <span class="cut">lost, and reports each entry</span><span class="add">lost. Its list of entries</span> over 600 <span class="cut">characters.</span><span class="add">characters is a measure, and asks for no action.</span></li></ul>
+</div></div>
+<div class="note"><p><strong>Why.</strong> A change of a rule&rsquo;s meaning, with the cut to 600 characters dropped (change 116): the tool still lists the entries over 600 characters, and the list now measures the record&rsquo;s length; it no longer asks the coordinator to report or shorten each entry on it. The cold read asked that the bullet say so.</p></div>
+</section>
+<section id="l121" class="part item">
+<h3><span class="num">Change 121 &middot; references/record.md, &ldquo;The pass&rdquo;, line 81</span>A rung&rsquo;s draft entries carry the parts of the worker skill&rsquo;s hand-over</h3>
+<div class="change solo"><div><span class="side">New text; struck through, what went; underlined, what came in</span>
+<p>The pass owns each entry&rsquo;s final wording. A rung writes its findings as draft <span class="cut">entries: the claim, its conditions, its evidence and what it means.</span><span class="add">entry lines for <code>record.py apply</code>, each with the parts that <code>fortress-repo</code>&rsquo;s hand-over lists.</span></p>
+</div></div>
+<div class="note"><p><strong>Why.</strong> A change of a rule&rsquo;s meaning. A rung&rsquo;s draft entries now carry the same parts as the hand-over in the worker skill: the fact in a sentence that names it, its limits, the choice that it changes, its open defects by row, its evidence and the kind of it, and the report section. These are the parts that the new form of an entry needs (change 110), so the pass no longer has to dig them out of the report. The page of <code>fortress-repo</code> changes shows the hand-over. After the cold read, the drafts are named as lines for <code>record.py apply</code>, the form in which they are gathered.</p></div>
+</section>
+<section id="l122" class="part item">
+<h3><span class="num">Change 122 &middot; references/record.md, &ldquo;The pass&rdquo;, step 3, line 89</span>The pass checks each removal</h3>
+<div class="change solo"><div><span class="side">New text; struck through, what went; underlined, what came in</span>
+<ol start="3"><li>Check each entry against its source, with bounded <code>grep</code>s: ...<ul><li><span class="add">Each removal passes the questions above, and the search before a removal finds no line that still cites the claim.</span></li></ul></li></ol>
+</div></div>
+<div class="note"><p><strong>Why.</strong> A new rule, the check of the removal of changes 117 and 118: the pass, which owns each entry&rsquo;s wording, now checks that each removal passed the questions and that no line still cites what was removed.</p></div>
+</section>
+<section id="l123" class="part item">
+<h3><span class="num">Change 123 &middot; references/record.md, &ldquo;The pass&rdquo;, step 5, line 91</span>The pass reports each sentence that it added, with the question that keeps it</h3>
+<div class="change solo"><div><span class="side">New text; struck through, what went; underlined, what came in</span>
+<ol start="5"><li><span class="cut">Report</span><span class="add">For</span> each <span class="cut">entry over 600 characters,</span><span class="add">entry, report each sentence that the pass added,</span> with the question that keeps <span class="cut">its extra sentence.</span><span class="add">it. Remove a sentence that no question keeps.</span></li></ol>
+</div></div>
+<div class="note"><p><strong>Why.</strong> A change of a rule&rsquo;s meaning. With no cut to 600 characters, a long entry is no longer the sign of a sentence too many; a sentence that the pass adds is. The first pilot run added sentences that took no new claim to six entries. So the pass now names every sentence that it added, with the question that keeps it, and removes any that no question keeps, whatever the entry&rsquo;s length. The cold read asked that the step cover every added sentence, not only those of long entries.</p></div>
+</section>
+<section id="l124" class="part item">
+<h3><span class="num">Change 124 &middot; references/record.md, &ldquo;A consolidation&rdquo;, lines 100 to 103</span>A consolidation of FACTS runs chunk by chunk through the clarity workflow, each chunk tested on its decisions before it is applied</h3>
+<div class="change solo"><div><span class="side">New text; struck through, what went; underlined, what came in</span>
+<p>A consolidation runs the pass over whole sections. ... In a consolidation, by hand or by the clarity or mining workflow, run a pilot of three or four entries first. ...</p>
+<ul><li><span class="cut">Split each section into chunks of 20 to 32 entries.</span></li>
+<li><span class="cut">For each chunk, a Sonnet scout gathers each entry&rsquo;s report sections, its commits and the curator&rsquo;s dated words.</span></li>
+<li><span class="cut">An Opus writer reads this part, the chunk and the scout&rsquo;s file, and writes an apply file. It runs <code>apply</code> and <code>check --base</code> in its own worktree.</span></li>
+<li><span class="cut">You apply each file on <code>main</code>, run <code>check --base</code>, commit and push.</span></li>
+<li><span class="cut">Have Opus workers check each new entry by the pass&rsquo;s step 3. Run no Fable review of the entries.</span></li>
+<li><span class="cut">Have a fresh Opus worker answer a small quiz of decisions from the new entries, on the records at hand, without the curator. The decisions must stay as good, and the worker must follow the pointers when needed. If something critical is lost, find the middle ground entry by entry.</span></li>
+<li><span class="add">For FACTS, split each section into chunks of 20 to 32 entries, and run each chunk through the clarity workflow (below). Run no Fable review of the entries.</span></li>
+<li><span class="add">Chunks may run side by side, each in a run of its own that writes only its own entries. A claim that moves into another chunk stays in its old entry until that chunk lands with it. The README&rsquo;s steps after that landing cut it from the old entry. Meanwhile two entries may hold it, never none.</span></li>
+<li><span class="add">Before you apply a chunk, test its decisions. A worker writes a quiz of the choices that the chunk&rsquo;s entries bear on, with its key. Fresh Opus workers answer it, at least two from the old entries and two from the new, without the curator. The new entries score at least what the old ones score. For each question that the new entries&rsquo; readers scored lower on, compare the old and the new sentences on it. The loss is the new text&rsquo;s where its sentences drop or change what the readers needed, even if each reader had the fact elsewhere. A point that every reader of the new entries lost and every reader of the old kept points to such a change. A loss that the new text causes keeps the chunk off <code>main</code> until its text is corrected and passes the test again.</span></li>
+<li><span class="add">Apply each chunk that passes on <code>main</code> by the steps of the workflow&rsquo;s README, and commit and push.</span></li>
+</ul>
+</div></div>
+<div class="note"><p><strong>Why.</strong> A change of the rule: the steps of a consolidation that the re-sort ran tonight. The old steps were a pipeline that the coordinator ran by hand: a scout, a writer, the coordinator&rsquo;s own apply, checkers, and a small quiz whose answer to a loss was to &ldquo;find the middle ground&rdquo;, which gave no test of what was lost. Now each chunk of FACTS goes through the clarity workflow, whose README holds the steps that the pilot proved. Chunks may run side by side; a claim that moves into another chunk stays in its old entry until that chunk lands, so that for a while two entries may hold it, but never none. Before a chunk is applied, its decisions are tested: readers of the old entries and of the new answer a quiz of the choices that the entries bear on, and the new must score at least what the old score. A lower score is traced to the sentences on that question. The second pilot run showed the sign of a loss that the new text causes: a point that every new reader lost and every old reader kept. Such a loss keeps the chunk off <code>main</code> until it is corrected and passes again. After the cold read: the steps are bound to FACTS; the cut of a claim that moved follows the README; the test comes before the apply; and each side has at least two readers, as in both pilot runs.</p></div>
+</section>
+<section id="l125" class="part item">
+<h3><span class="num">Change 125 &middot; references/record.md, &ldquo;The consolidation tools&rdquo;, line 120</span>The clarity workflow&rsquo;s re-sort mode moves each claim to the entry that owns it</h3>
+<div class="change solo"><div><span class="side">New text; struck through, what went; underlined, what came in</span>
+<ul><li>To make entries read on their own, with their meaning kept: the clarity workflow. For FACTS, it first judges every entry by the six checks of &ldquo;What an entry is&rdquo;, and rewrites only those marked reword or reorganize. Its <span class="add">re-sort mode, for a chunk whose folder holds <code>plan.md</code>, also moves each claim to the entry that owns it. The README says how to write the plan. Its </span>README: <code>explorations/coordinator/tools/record-clarity/README.md</code>.</li></ul>
+</div></div>
+<div class="note"><p><strong>Why.</strong> Not a new rule: the tool&rsquo;s new mode, named where the coordinator picks a tool. The clarity workflow gained a re-sort mode for tonight&rsquo;s re-sort of FACTS, proven by its pilot: it moves each claim to the entry that owns it, by a plan in the chunk&rsquo;s folder. The bullet named only the mode that rewrites entries in place, so the coordinator would not have known the re-sort mode was there. The cold read asked that the bullet say what starts the mode.</p></div>
+</section>
+<section id="l126" class="part item">
+<h3><span class="num">Change 126 &middot; SKILL.md, &ldquo;The record: what goes where&rdquo;, line 213</span>FACTS holds facts of the language and of the original tree, and measurements of them</h3>
+<div class="change solo"><div><span class="side">New text; struck through, what went; underlined, what came in</span>
+<ul><li><code>FACTS.md</code>: <span class="cut">what is true</span><span class="add">facts</span> of the <span class="cut">project now.</span><span class="add">language and of the original tree as the revival changes it, and measurements of them. Facts of the platform and of the revival&rsquo;s own process belong in the skills.</span></li></ul>
+</div></div>
+<div class="note"><p><strong>Why.</strong> A new rule, the curator&rsquo;s, in chat at 21:3x UTC on 4 December: FACTS holds facts about the language and its tree, and a rule of how the revival works belongs only in a skill. He asked of entries that told the workers how to work: &ldquo;are these really facts about a Fortress repo (language spec and implementation), or more like encoding of our way of work?&rdquo; The line said that FACTS holds what is true of the project now, and so let in rules of how the coordinator and the workers do their work. The sort that his rule called for removed two such entries, and cut rules of work from eight more that keep their facts. The line now names what FACTS holds, and sends facts of the platform and of the revival&rsquo;s own process to the skills. A cold read found that this line and the part on the record (change 128) said different things. The coordinator ruled from the curator&rsquo;s words, and both now say the same.</p></div>
+</section>
+<section id="l127" class="part item">
+<h3><span class="num">Change 127 &middot; SKILL.md, &ldquo;The parts&rdquo;, line 275</span>The coordinator reads road.md also for a plan to make the workers&rsquo; commands faster</h3>
+<div class="change solo"><div><span class="side">New text; struck through, what went; underlined, what came in</span>
+<ul><li><code>references/road.md</code>: for the order of the curator&rsquo;s questions, a fork,<span class="cut"> or</span> idle <span class="cut">time.</span><span class="add">time, or a plan to make the workers&rsquo; commands faster.</span></li></ul>
+</div></div>
+<div class="note"><p><strong>Why.</strong> A new rule: when the coordinator reads <code>road.md</code>. Change 129 put into that part the rule on how to make the workers&rsquo; commands faster. The list of the parts sent the coordinator there only for the order of the curator&rsquo;s questions, a fork or idle time, so a coordinator that weighed a plan to speed up the workers&rsquo; builds would not have read the part, and would not have met the rule. A cold read found this.</p></div>
+</section>
+<section id="l128" class="part item">
+<h3><span class="num">Change 128 &middot; references/record.md, &ldquo;What an entry is&rdquo;, lines 18 and 19</span>FACTS holds facts of the tree, and a rule of work is cut from its entry and goes only to a skill</h3>
+<div class="change solo"><div><span class="side">New text; struck through, what went; underlined, what came in</span>
+<ul><li><span class="add">FACTS holds facts of the tree: facts of the language and of the original tree as the revival changes it. These are the specification, the papers, the library, the implementation with its build and its test harness, and measurements of them. A fact about the cloud platform belongs in the <code>cloud-container</code> skill. A fact or a rule about the revival&rsquo;s own process, such as its tools under <code>explorations/coordinator/tools/</code>, its hooks and its workflows, belongs in this skill or in <code>fortress-repo</code>.</span></li>
+<li><span class="add">In FACTS, a rule of work is a rule of how to do a task, which holds whatever the facts are: how to build, test, brief, record or plan. Cut it from its entry, and keep the entry&rsquo;s facts: it belongs only in a skill. What a fact means for the work, such as what it blocks or makes wrong, is not a rule of work, and question 2 keeps it. If no skill states a rule of work, keep it, and list it in the pass&rsquo;s report for the skill writer. Cut it once a skill states it.</span></li></ul>
+</div></div>
+<div class="note"><p><strong>Why.</strong> A new rule, the curator&rsquo;s, in chat at 21:3x UTC on 4 December, the rule of change 126, written where the record&rsquo;s writers read it. The part said how an entry is written, but not what may be an entry, so rules of how to build, brief or record had entered FACTS as entries, and no writer cut them. The first bullet now says what FACTS holds, and where a fact that is not of the tree goes: a fact of the cloud platform to the <code>cloud-container</code> skill, and a fact or a rule of the revival&rsquo;s own tools, hooks and workflows to this skill or to <code>fortress-repo</code>. The second says what a rule of work is: a rule of how to do a task, which holds whatever the facts are. It is cut from its entry, and the entry keeps its facts. What a fact means for the work, such as what it blocks or makes wrong, stays in the entry. A rule that no skill states yet stays in its entry, and the pass lists it in its report for the skill writer; once a skill states it, it is cut. After the cold read, four fixes, two of them by the coordinator&rsquo;s rulings from the curator&rsquo;s words. The first wording named the implementation without its build and its test harness, and did not say where a fact of the platform or of the revival&rsquo;s own tools goes, so a writer could have cut such a fact or left it with no home. It did not draw the line between a rule of work and what a fact means for the work, which an entry&rsquo;s body keeps. It could be read to bind POSITIONS too, so it now opens &ldquo;In FACTS&rdquo;. And a rule kept for want of a skill had no way to reach the skill writer, so it would have stayed in FACTS for good.</p></div>
+</section>
+<section id="l129" class="part item">
+<h3><span class="num">Change 129 &middot; references/road.md, &ldquo;Procedures&rdquo;, line 17</span>Make the workers&rsquo; commands faster by a faster checker, and plan no resident compiler</h3>
+<div class="change solo"><div><span class="side">New text; struck through, what went; underlined, what came in</span>
+<ul><li><span class="add">To make faster the commands that workers type, such as <code>bin/fortress</code>, <code>harness-one.sh</code> and <code>junit.sh</code>, make the checker faster (P-148). Plan no resident compiler, a background JVM that serves these commands as Scala 2&rsquo;s <code>fsc</code> did (P-150): the JVM&rsquo;s start-up is a small share of the workers&rsquo; time (F-234).</span></li></ul>
+</div></div>
+<div class="note"><p><strong>Why.</strong> A new rule in this skill, from the curator&rsquo;s decisions P-150, that no resident compiler is built, and P-148, that the speed work goes to the checker itself. The sort of FACTS by the curator&rsquo;s rule of 21:3x UTC on 4 December found that P-150 is a rule of how to plan the revival&rsquo;s tooling, and that no skill stated it: only a FACTS entry, F-234, carried it, beside its measurement of the workers&rsquo; time over 267 transcripts. The sort&rsquo;s report placed the rule here, where the coordinator plans such work, next to P-148. F-234 keeps the measurement. After the cold read, two fixes. The first wording gave the saving as at most 1.8 % of the workers&rsquo; time: one measurement, which no reader of the skill could check, and which a faster checker would make stale. The line now says that the start-up is a small share, and points to the entry that holds the number. And &ldquo;the workers&rsquo; Fortress commands&rdquo; now names the commands that it means.</p></div>
+</section>
+<section id="l130" class="part item">
+<h3><span class="num">Change 130 &middot; SKILL.md, &ldquo;The boot&rdquo;, step 1, line 239, and the paragraph after the steps, line 248</span>The boot reads only the opening of each FACTS entry that POSITIONS cites, and the coordinator prints an entry whole before acting on it</h3>
+<div class="change solo"><div><span class="side">New text; struck through, what went; underlined, what came in</span>
+<p class="where-in">SKILL.md, &ldquo;The boot&rdquo;, step 1, line 239</p>
+<ol start="1"><li>Run <code>explorations/coordinator/tools/positions-facts.sh<span class="add"> --titles</span></code>. It prints the <span class="cut">FACTS entries that POSITIONS cites in numbered slices: with no argument, slice 1 and the number of slices. Print each later slice with <code>--part N</code>, to the last.</span><span class="add">opening of each FACTS entry that POSITIONS cites, one a line. Each opening states its entry&rsquo;s main claim.</span> Then read <code>POSITIONS.md</code> whole, in pages: it exceeds one page of the Read tool. So you read the decisions with the <span class="cut">facts</span><span class="add">claims</span> that they rest on.</li></ol>
+<p class="where-in">SKILL.md, &ldquo;The boot&rdquo;, the paragraph after the steps, line 248</p>
+<p><code>FACTS.md</code>, apart from step 1&rsquo;s <span class="cut">entries</span><span class="add">openings</span>, and <code>INDEX.md</code> stay unread. Before you state a fact, or put anything to the curator, search them with <code>facts-extract.sh</code>. <span class="add">Step 1 read only openings: before you act on an entry, print it whole with <code>facts-extract.sh F-&lt;n&gt;</code>. </span>Never read INDEX whole. Read FACTS whole only at a batch landing: ...</p>
+</div></div>
+<div class="note"><p><strong>Why.</strong> A change of a rule&rsquo;s meaning, the coordinator&rsquo;s proposal, to which the curator did not object. Step 1 read whole each of the 49 FACTS entries that POSITIONS cites. After a compaction, that cost about 35K tokens of a context that stood at about 285K. The curator asked in chat at about 09:2x UTC on 5 December: &ldquo;285k shortly after compaction seems high. Aren&rsquo;t you loading the new Compressed FACTS by only their openings?&rdquo; On the night of 4 December, the re-sort of FACTS rewrote each entry&rsquo;s opening to state its main claim, in the form of change 110. So step 1 now reads only the openings, about 2K tokens, and the coordinator still reads the decisions with the claims that they rest on. An opening holds no limit, exception or defect, so the paragraph after the steps now says to print an entry whole before acting on it, as the record&rsquo;s part already asks of every reader of FACTS (change 110). The full boot, and the reading of FACTS whole at the first batch landing after a boot, do not change.</p></div>
+</section>
+<div class="sources"><span class="label">References</span>
+<ul>
+<li>The citation form, change 96: the rewrite <code>a02c7396a</code>, 00:58 UTC on 2 December, made on <code>849f96dc5</code>; its review&rsquo;s put-backs, <code>7fb5e256d</code>, <code>706ff3e6a</code> and <code>3878c04e2</code>; and the review, <code>cc54e4009</code>, 01:31 UTC, with which it landed. Shown against <code>b3b864c41</code>. The review: <code>explorations/coordinator/process-engineering/row-citations/review/REVIEW.md</code>. The splits&rsquo; repoints, <code>84fd29ef5</code> to <code>86c5aeb0b</code>, changed no file of this skill.</li>
+<li>Changes 97 to 108: <code>2a46ab298</code>, &ldquo;coordinator: Fable workers on Fable 5.1, small judgements on Sonnet, planning and verification delegated, no brief that commits nothing, correct a tool before redesigning it, cold-read flags met by a principle, R-307 and the split tools&rdquo;, written at 01:39 UTC; and <code>bfbc8cf6a</code>, &ldquo;coordinator: the cold read of the held rules fixed&rdquo;, written at 01:58 UTC; both landed on <code>main</code> at 02:23 UTC on 2 December. Base: <code>91a454afa</code>. The skill writer&rsquo;s reports and the cold read, in the worktree <code>/home/user/fortress-skills</code>, not in the repository: <code>tmp/skill-writer/20261202T013511Z-new.json</code>, <code>tmp/skill-writer/20261202T015639Z-resume.json</code> and <code>tmp/overnight/skills/cold-read-coordinator.md</code>.</li>
+<li>The curator&rsquo;s words: in chat on 28 October, 10:39 UTC (change 97); 19 November, 06:2x UTC (change 108); 24 November, 15:2x UTC (change 102); 30 November, 19:4x and 20:1x UTC (change 100), and 20:3x and 21:0x UTC (change 104); 1 December, 07:2x UTC (changes 98 and 106), 08:3x and 23:4x UTC (changes 97 and 101), and 09:2x UTC (changes 96 and 103). The tools: <code>explorations/coordinator/process-engineering/row-citations/REPORT.md</code>, &ldquo;Commands&rdquo;; <code>facts-extract.py:76-91</code>. The scripts&rsquo; <code>FABLE_MODEL</code>: <code>climb-batch-workflow.js:53</code>, <code>record-landing.js:24</code>, <code>orientation.js:18</code>; <code>tier-mode.sh:51</code>.</li>
+<li>Provenance, not items: <code>references/sources.md</code> gained a section, &ldquo;The curator&#39;s held rules, 2026-12-02&rdquo;, with a line for each change and one for the cold read&rsquo;s fixes.</li>
+<li>The skills&rsquo; lint, <code>explorations/coordinator/tools/skills-lint.py</code>: two hits, both in lines that these commits did not write: <code>SKILL.md:219</code>, &ldquo;not yet answered&rdquo;, in the bullet on the boot note, words of a draft that the curator approved, and the same words quoted in <code>references/sources.md:473</code>. The skill writer left both, and the coordinator declined the cold read&rsquo;s flags on them.</li>
+<li>Points that the skill writer left as they were, and passed to the coordinator: the line on Fable&rsquo;s text in <code>delegating.md</code>, which could hold for every Fable version or for 5.1 only (change 100); the pass after a lone worker, kept as the coordinator&rsquo;s step by the exception of change 97; the word &ldquo;high-level&rdquo;, kept as the curator&rsquo;s (change 97); the route of an Agent-tool worker on Fable 5.1 through an agent type file, left out, since a file written during the session is found only after a process stop (change 100); and the coordinator&rsquo;s rule against model identifiers in pushed files, which stands beside the scripts that select Fable 5.1 by its identifier.</li>
+<li>Changes 109 to 125, and the folds into changes 103 and 104: <code>e60844e39</code>, &ldquo;coordinator record.md: the form of an entry and the consolidation&rsquo;s steps from the re-sort&rsquo;s pilot; the removal rule of 2026-12-03&rdquo;; <code>463dc0d44</code>, the first cold read&rsquo;s fixes; <code>ace727670</code>, &ldquo;a pointer&rsquo;s few words say whose a decision is, as the re-sort pilot&rsquo;s second run proved&rdquo;; <code>4dc2a12aa</code>, the second cold read&rsquo;s fixes; <code>26d920c85</code>, the landing judgement&rsquo;s two corrections; landed on <code>main</code> by fast-forward at 04:12 UTC on 4 December. Shown against <code>e60844e39^</code>. The night&rsquo;s report: <code>explorations/coordinator/overnight-2026-12-04/reports/L09-land.md</code>. The judgements: <code>overnight-2026-12-04/judge/R03-reader.md</code>, <code>R03-upkeep.md</code>, <code>R07-pilot-2.md</code>, <code>LF1-landing.md</code> and <code>L08-landing.md</code>; the re-sort&rsquo;s brief, <code>explorations/coordinator/tools/record-clarity/resort.md</code>, at <code>832988d7c</code>. The cold reads, in the worktree <code>/home/user/fortress-skills-1204</code>, not in the repository: <code>tmp/overnight-12-04/skills/cold-read-coordinator.md</code> and <code>cold-read-coordinator-2.md</code>. The curator&rsquo;s words: 22 October (pointers run one way); 24 November, 13:41 UTC (change 114), in <code>explorations/coordinator/postmortem-2026-11-24-record-regrowth/HIS-WORDS.md</code>; 30 November (the cut to 600 dropped, changes 116, 120 and 123); 1 December (the order of an entry&rsquo;s parts, change 110); 3 December, 23:2x UTC (the removal, changes 117, 118 and 122), in <code>git show b9e90b889:explorations/coordinator/HELD.md</code>, &ldquo;Held in chat (2026-12-03)&rdquo;. Provenance, not items: <code>references/sources.md</code> gained a section, &ldquo;The form of an entry from the re-sort&#39;s pilot, 2026-12-04&rdquo;; the skills&rsquo; lint found no hit in the changed lines.</li>
+<li>Changes 126 to 129, and the folds into changes 114 and 118: <code>f69dbb49e</code>, &ldquo;Skills and the re-sort: FACTS holds facts of the tree, a rule of work goes to a skill; a ledger row only for a gap that a run shows&rdquo;, written at 21:50 UTC; and <code>a7476a4f9</code>, &ldquo;Skills: the cold reads of 2bd2a75b5 fixed; what FACTS holds and a rule of work, by the coordinator&rsquo;s rulings&rdquo;, written at 21:55 UTC; both landed on <code>main</code> at 21:56 UTC on 4 December. Shown against <code>7af7f398a</code>. The curator&rsquo;s words, 21:3x and 21:4x UTC on 4 December: <code>git show 65400b920:explorations/coordinator/HELD.md</code>, &ldquo;Held in chat (2026-12-04)&rdquo;. The sort: <code>explorations/coordinator/process-engineering/facts-rules-of-work-2026-12-04.md</code>, with F-234 and its &ldquo;Decisions not taken&rdquo;. The skill writer&rsquo;s reports and the cold read, in the worktree <code>/home/user/fortress-skills-1204b</code>, not in the repository: <code>tmp/rules-of-work-writer.log</code>, <code>tmp/rules-fixes-writer.log</code> and <code>tmp/overnight-12-04/cold-read-coordinator-rules.md</code>. Provenance, not items: <code>references/sources.md</code> gained a section, &ldquo;Facts of the tree and rules of work, 2026-12-04&rdquo;. The same commits changed the re-sort tool&rsquo;s brief, <code>explorations/coordinator/tools/record-clarity/resort.md</code>, which is not part of this skill. The skills&rsquo; lint found no hit in the changed lines.</li>
+<li>Change 130: <code>5e335f6f8</code>, &ldquo;coordinator skill, The boot: step 1 reads only the openings of the cited FACTS entries; an entry is printed whole before it is acted on&rdquo;, written at 09:27 UTC and committed at 09:30 UTC on 5 December, on <code>main</code>. Shown against <code>5e335f6f8^</code>. The tool that step 1 runs: <code>7ad972ce0</code>, &ldquo;positions-facts.sh --titles: only the openings of the entries that POSITIONS cites, about 2K tokens against 35K whole&rdquo;, and <code>7a3f49430</code>, the script&rsquo;s header; neither is part of this skill. <code>positions-facts.sh --titles</code> printed 49 lines on 5 December. The curator&rsquo;s words: in chat, about 09:2x UTC on 5 December, as <code>references/sources.md</code> quotes them. Provenance, not items: <code>references/sources.md</code> gained a line in its section &ldquo;The curator&#39;s reading of the page of skill drafts, 2026-11-17&rdquo;.</li>
+<li>Not on this page: <code>bf8e946da</code>, 15:40 UTC on 24 November, after the page was cleared at 12:20 UTC, which struck three contradictions in <code>references/batch.md</code> and <code>references/record.md</code> at the curator&rsquo;s order in chat, with no skill writer and no cold read.</li>
+</ul>
+</div>
+</section>
+
+<section id="s2" class="part">
+<h2>Proposed changes</h2>
+<p>No draft waits for the curator&rsquo;s yes: none of the night&rsquo;s changes needed one.</p>
+</section>
+
+<section id="words" class="part">
+<h2>Words used on this page</h2>
+<dl class="gloss">
+<dt>coordinator</dt><dd>Coordinating session.</dd>
+<dt>cold read</dt><dd>Reading of a change by a worker new to the repository, which flags each passage that would send a reader wrong or make it search.</dd>
+<dt>skill writer</dt><dd>Headless session that makes every edit of the project skills.</dd>
+<dt>ledger row, <code>R-</code> number</dt><dd>Numbered entry of the gap ledger, the list of the known gaps of the tree; and the number by which a row is cited, as R-307.</dd>
+<dt>FACTS entry, POSITIONS entry</dt><dd>Entry of the record&rsquo;s list of facts about the tree, cited by its <code>F-</code> number; and entry of its list of the curator&rsquo;s decisions, cited by its <code>P-</code> number.</dd>
+<dt>split, repoint</dt><dd>Division of a ledger row or an entry that holds more than one defect or subject, each into a row or entry of its own; and change of a citation of the old number to the number that it means after the split.</dd>
+<dt>tier, alias</dt><dd>Family of Claude models that a worker runs on, as Opus, Sonnet or Fable; and short name of a tier that selects its newest version, as <code>&#39;fable&#39;</code>.</dd>
+<dt>model identifier</dt><dd>API&rsquo;s name for one version of a model, which starts with <code>claude-</code>.</dd>
+<dt>Workflow agent, headless session</dt><dd>Worker that a Workflow script runs; and Claude Code session that a script starts with no person at it, as the skill writer.</dd>
+<dt>pilot</dt><dd>Trial of a corrected tool on a small part of the record, whose result goes to the curator with the proposal.</dd>
+<dt>lint</dt><dd>Script <code>skills-lint.py</code>, which flags wording in a skill that goes stale or states a status.</dd>
+<dt>draft</dt><dd>Item under &ldquo;Proposed changes&rdquo; that waits for the curator&rsquo;s yes.</dd>
+<dt>fact of the tree, rule of work</dt><dd>Fact of the language or of the original tree as the revival changes it, or a measurement of them; and rule of how to do a task, which holds whatever the facts are.</dd>
+<dt>resident compiler</dt><dd>Background JVM that stays running and serves each compile, as Scala 2&rsquo;s <code>fsc</code> did.</dd>
+</dl>
+</section>
+<footer class="colophon">
+<p>Version 37, 5 December 2026: change 130 added, from the morning of 5 December: <code>5e335f6f8</code>; no comment since the clearing marks an item read, and none is newer than 12:25 UTC on 24 November; the next item is 131.</p>
+<p>Version 36, 4 December 2026: changes 126 to 129 added, from the evening of 4 December: <code>f69dbb49e</code> and <code>a7476a4f9</code>; two changes folded into changes 114 and 118, each with a reason headed &ldquo;Why, the evening of 4 December&rdquo;; no comment since the clearing marks an item read; the next item is 130.</p>
+<p>Version 35, 4 December 2026: changes 109 to 125 added, from the night of 4 December: the skill writer&rsquo;s five commits to <code>references/record.md</code>, <code>e60844e39</code> to <code>26d920c85</code>; two changes folded into changes 103 and 104, each with a reason headed &ldquo;Why, 4 December&rdquo;; no comment since the clearing marks an item read; the next item is 126.</p>
+<p>Version 34, 2 December 2026: changes 96 to 108 added, from the night of 2 December: the citation form, <code>cc54e4009</code>, and the skill writer&rsquo;s <code>2a46ab298</code> and a cold read&rsquo;s fixes, <code>bfbc8cf6a</code>; no comment since the clearing marks an item read; the next item is 109.</p>
+<p>Version 33, 24 November 2026: cleared at the curator&rsquo;s word.</p>
+</footer>
+</div>
+
+
+<script>
+document.querySelectorAll('section.part').forEach(function (sec) {
+  var h = sec.querySelector(':scope > h2, :scope > h3, :scope > h4');
+  if (!h) return;
+  var b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'sel';
+  b.setAttribute('aria-label', 'Select this section to have it read aloud');
+  h.appendChild(b);
+  b.addEventListener('click', function (e) {
+    e.preventDefault();
+    var r = document.createRange();
+    r.setStart(h, 0);
+    var src = sec.querySelector(':scope > details.old, :scope > .reasons, :scope > .sources');
+    if (src) r.setEndBefore(src); else r.setEnd(sec, sec.childNodes.length);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(r);
+  });
+});
+</script>
+
+</body></html>
