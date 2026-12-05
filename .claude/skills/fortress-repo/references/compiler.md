@@ -46,9 +46,7 @@ Against the compiler's prelude, it refuses a varargs parameter: 'Can't compile V
 
 Against the one library, a compiled program fails where walk runs these constructs:
 
-- `println` of a number or a boolean: 'NoSuchMethodError' (ledger R-1098);
-- `u.asString` in a generic body, for `u` of a type parameter bounded by `ZZ32`: 'NoSuchMethodError' (ledger R-1101);
-- an uncaught exception: the run reports it with a placeholder, 'Bogus value from FValue.asString()', not with its `asString` (ledger R-1102).
+- `println` of a number or a boolean: 'NoSuchMethodError' (ledger R-1098).
 
 Write none of these in a one-library run test. A test of one is an `XXX` test that names its row (`tests-writing.md`).
 
@@ -141,7 +139,7 @@ The wrapper generator wraps every method of a class that it is given, the privat
 - An `atomic` block (`atomic do ... end`) or atomic expression (`atomic e`, as `atomic 1`), a `try` or a `label` block as a call's argument after the first, as `f(k, atomic do ... end)`, fails with a `VerifyError` at class load, unless the arguments fork (ledger R-322). So does a `try` as an operator's operand after the first (ledger R-526). Bind its value in a statement of its own.
 - Numerals and sizes depart from `revival-changes.md`, "Numbers", in these ways:
   - At a place whose type names a type parameter of its generic declaration, a numeral's coercion runs at each evaluation (ledger R-957). If the body needs the value at one instance only, bind it once, at a top-level variable whose type names no type parameter.
-  - Until the switch-over, `RR64` converts only an `RR32` and a numeral, and `RR32` only a numeral. So a `ZZ32` value where an `RR64` is expected is refused (ledger R-442). Write `i.asRR64` for a `ZZ32` value `i`. The prelude has no `asFloat`, and no `isInfinite`.
+  - Until the switch-over, `RR64` converts only an `RR32` and a numeral, and `RR32` only a numeral. So a `ZZ32` value where an `RR64` is expected is refused (ledger R-442). Write `i.asRR64()` for a `ZZ32` value `i`. The prelude has no `isInfinite`.
   - At a binding without a declared type, the checker refuses a `try` whose block and `catch` clause end in numerals, as `x = try 4 catch e Exception => 5 end`: 'NaturalNumeral cannot be written in a program except as a parameter's type.' (ledger R-1074). It also refuses a tuple binding to a `case` or a `try` whose branches are numeral tuples, as `(a, b) = case k of 1 => (1, 2) else => (3, 4) end`: 'Right-hand side has type OR(...), but left-hand side is a tuple of 2 variables.' (ledger R-1075). Declare the types, as `(a, b): (ZZ32, ZZ32) = case ...`.
   - A numeral with a radix point at a place that fixes no type, which rounds to an infinity at `RR64`, gives `Infinity`, as under walk (ledger R-980). Assert no value for it in a test.
   - A `nat` or `int` parameter of 2^31 or more, used as a value, raises a `java.lang.Error` that no `catch` sees (ledger R-962). Assert no value for it in a test.
@@ -150,7 +148,6 @@ The wrapper generator wraps every method of a class that it is given, the privat
   - At a place that fixes a type (`revival-changes.md`, "Numbers"), the checker refuses an atomic expression whose value is a numeral, as `atomic if c then 1 else 0 end`, and `atomic 1` fails the JVM's verification (ledger R-1043). Write `atomic do ... end`.
 - An `exit` that runs after its `label` block has completed, from a function made in the block, ends a compiled program with the Java exception `LabelExit`, which no `catch` clause takes. Under walk, a `catch` clause of the library's `LabelException` takes it. The rules do not settle which is right (ledger R-1041).
 - On the compiled path, two `value` objects with a `var` field, built alike, are not strictly equivalent: `V(1) === V(1)` is `false` (ledger R-112).
-- On the compiled path, against either library, an exception object without value parameters that a helper raises is a second instance of the object. So in `catch e IntegerOverflow => e SEQV IntegerOverflow`, the comparison is `false`. Walk gives `true` (ledger R-1103). Test which exception was raised by the type of the `catch` clause that takes it.
 - A reference to a generic function with one declaration, as `count[\F extends Object\](b: Box[\F\]): ZZ32`, takes its instance from the arrow type that receives it. Where the receiving type is not an arrow type, as in `p(count)` for `p(x: Any)`, the compile passes and the run dies with `NoClassDefFoundError` (ledger R-1012). Write the static argument there, as `p(count[\ZZ32\])`. The checker refuses a reference to a name with several declarations of which one is generic, unless one without static parameters fits the receiving arrow type (ledger R-1009). Pass a function of one declaration that calls the name.
 - Where the initialiser of a top-level variable `b` assigns to a top-level `var a`, a compiled read of `a` before the first read of `b` gives the old value (ledger R-1011). Read `b` before you read `a`.
 - A `typecase` tuple pattern with an untyped binder, as `(x, y: ZZ32)`, stops the code generator: 'typcase match failure!' (ledger R-964). Walk stops on the same clause when it evaluates the `typecase`, with the same message. Give each binder a type.
