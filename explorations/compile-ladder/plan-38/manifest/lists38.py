@@ -177,6 +177,7 @@ M_BRIEFING = [
 D_BRIEFING = [
   ('ledger:1141', "A compiled call that never runs another component's more specific declaration, which closes.", CHECK),
   ('ledger:1143', "A covered tie across components decided by the apis' file names, which closes.", CHECK),
+  ('ledger:1257', 'A compiled call that writes static arguments running the plain declaration its checker left out, which closes.', CHECK),
   ('P-181', 'A compiled call dispatches over every visible declaration that its arguments can reach.', CHECK),
   ('P-60', "The tie that a comprises clause covers, and the call's type.", CHECK),
   ('P-180', 'A defect fixed as the work goes, and its workaround dropped.'),
