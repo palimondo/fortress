@@ -1711,3 +1711,10 @@ The other parts, brought in line with the same landing by the writer from the la
 - `compiler.md`, "Traps of the compiled path": `i.asRR64()` for a `ZZ32` value against the prelude, in place of `i.asRR64`, which the prelude refuses ('ZZ32 has no getter called asRR64'); the clause on `asFloat` cut. `ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:268`, `:327`; `explorations/coordinator/climb-batch-36-review.md`, "Run 2", rung F. Supersedes the `asFloat` of the curator's comments of 2026-11-22 on this trap.
 - `compiler.md`, the constructs that fail against the one library: the generic body's `u.asString` and the uncaught exception's placeholder, deleted. Ledger R-1101 and R-1102, fixed by `4939f0f14`.
 - `compiler.md`, "Traps of the compiled path": the helper's raise of an exception object without value parameters as a second instance, deleted. Ledger R-1103, fixed by `4939f0f14` in `Utility`, which both libraries share; `compiler_tests/HelperRaiseSingletonCompiled.test`.
+
+The cold read of these changes, 2026-12-05, its flags settled by the writer.
+
+- `compiler.md`, the constructs that fail against the one library: the list of one item restated as one sentence on `println`. Ledger R-1098.
+- `revival-changes.md`, the coercion paragraph: "Such a static argument", so that the `ZZ` rule reads as one for a numeral coercion's static arguments only. P-174.
+- `revival-changes.md`, "`Number` declares nothing": the prelude's `asRR64()` named as a method called with parentheses; the instruction `i.asRR64()` left to `compiler.md`, "Traps of the compiled path". `ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:268`, `:327`.
+- `revival-changes.md`, `/` on two integers: "the one library's" cut before the getter `asRR64`, which "`Number` declares nothing" scopes. F-324.

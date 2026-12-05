@@ -44,11 +44,7 @@ For a construct that it cannot compile yet, the code generator calls `sayWhat` o
 
 Against the compiler's prelude, it refuses a varargs parameter: 'Can't compile VarArgs yet: the library in use, CompilerLibrary, declares no ImmutableArray, ...'. With `FORTRESS_LIBRARY=one`, it compiles a varargs parameter. There it stops with `OptionUnwrapException` on a varargs method, or a generic varargs function, where another declaration of its name has the same number of parameters, the varargs parameter counted as one (ledger R-1086, R-1228). Give the varargs declaration its own name.
 
-Against the one library, a compiled program fails where walk runs these constructs:
-
-- `println` of a number or a boolean: 'NoSuchMethodError' (ledger R-1098).
-
-Write none of these in a one-library run test. A test of one is an `XXX` test that names its row (`tests-writing.md`).
+Against the one library, a compiled `println` of a number or a boolean fails with 'NoSuchMethodError', where walk runs it (ledger R-1098). Write no such `println` in a one-library run test. A test of it is an `XXX` test that names the row (`tests-writing.md`).
 
 It compiles a local function as a closure, also one that calls itself or another local function of its block. It refuses these forms (ledger R-304, R-1203, R-1204):
 
