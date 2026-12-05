@@ -10,7 +10,7 @@
 : `grammar` declaration in an api, which adds syntax for a domain-specific language.
 
 **parser directory**
-: New `fortress<random>rats` folder of 5.8 MB, in which a program that imports a DSL grammar gets a Rats! parser generated when it runs. The run makes it in its JVM's temporary directory and never deletes it.
+: New `fortress<random>rats` folder of 5.8 MB, in which a program that imports a DSL grammar gets a Rats! parser generated when it runs. The run makes it in its JVM's temporary directory, and deletes it when the JVM exits. A JVM killed with SIGKILL leaves it.
 
 ## Setting up each call
 
@@ -34,7 +34,7 @@ If your brief tells you to run `source env.sh` and then to point `TMPDIR` and `J
 
 The library and microGPT import no DSL grammar, and of the gated tests only `ProjectFortress/syntax_abstraction_tests/ForUse.fss` does. The ungated tests beside it import one, and so do the APL experiments under `explorations/apl/`.
 
-With the lines above, your runs that import a DSL grammar put their parser directories in `<tree>/tmp/`. Hundreds of them once filled the disk allowance. So:
+With the lines above, your runs that import a DSL grammar put their parser directories in `<tree>/tmp/`. Hundreds of them once filled the disk allowance, before a run deleted its own. A run killed with SIGKILL still leaves its directory. So:
 
 - When no run of yours is live, remove yours: `rm -rf <tree>/tmp/fortress*rats`.
 - Before a long run, check `df -h /`. How to read it: the `cloud-container` skill.
