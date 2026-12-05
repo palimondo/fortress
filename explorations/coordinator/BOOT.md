@@ -4,7 +4,7 @@
 
 **State at 22:1x UTC on 2026-12-04** (23:1x his time). He is here. The session runs on Opus. The machine started at 21:17 UTC (a VM restart; commits intact, the backup re-run by hand, `push=ok` at 21:58). Compacted at about 21:5x; booted after it.
 
-**Boot after the compaction:** load `fortress-repo`, then `coordinator` (both changed on 2026-12-02, `9b01c52ca` to `bfbc8cf6a`); take the boot's steps light: model, backup, this note, the held list's section "Held in chat (2026-12-03)", `git log --oneline -15`, and `coordinator` `references/delegating.md` and `references/record.md`. No calibration message: he is asleep (Quiet times). Reply "." at check-ins.
+**Boot after the compaction:** load `fortress-repo`, then `coordinator`, with the Skill tool, and take every step of the coordinator skill's "The boot" as it stands: its step 1 is `positions-facts.sh --boot`, each slice to the last (every FACTS entry by its opening, the 49 that POSITIONS cites whole), by his rule of 13:0x UTC on 2026-12-05; then POSITIONS whole. The calibration check if he is not away.
 
 ## His go for tonight (HELD.md, "Held in chat (2026-12-03)", quoted here until the skills hold it)
 

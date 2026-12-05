@@ -2,10 +2,6 @@
 
 # Held list
 
-## Held in chat (2026-12-05)
-
-- 13:0x **His rule: the boot reads every FACTS entry by its opening, and the entries that POSITIONS cites whole; "reading FACTS whole" means reading the whole set of openings.** His words: "why the fuck do you think we've invested so many millions of tokens into rewriting the facts so that the openings can be read as a compressed version of the facts? That was the whole fucking point. So change the skill description to mean reading the facts whole means loading the whole fucking opening set. And this is also what we get on each boot now. Only the subset where the positions are grounded, it gets read in full, and all the rest needs to be read through the openings." He wants it landed before he compacts the session, so that the boot after the compaction reads so. For the skill writer: `coordinator` `SKILL.md`, "The boot" and the reads of FACTS after it.
-
 ## Held in chat (2026-12-03)
 
 - 23:2x **His rule for the consolidation: remove a claim or a whole entry that changes nothing for the coordinator or a worker.** His words: "Don't forget that you can also remove unnecessary claims/entries from the records if they change nothing for the coordinator and workers." For the skill writer: `coordinator` `references/record.md`, "What an entry is", its questions on each sentence.
