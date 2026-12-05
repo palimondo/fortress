@@ -88,7 +88,7 @@ for blk in C.git('log', '--format=%h%x09%ad%x09%s%x09%b%x1e', '--date=short', 'a
 order = {h[:7]: i for i, (h, _, _, _) in enumerate(commits)}
 
 # The newest gate, and whether it holds for the base (fortress-repo gate.md, "When to run it").
-GATE = C.git('log', '-1', '--format=%h', BASE, '--', 'explorations/compile-ladder/climb-batch-*/gate/summary.txt').strip()
+GATE = C.git('log', '-1', '--diff-filter=A', '--format=%h', BASE, '--', 'explorations/compile-ladder/climb-batch-*/gate/summary.txt').strip()
 changed = [p for p in C.git('diff', '--name-only', GATE, BASE, '--', 'ProjectFortress', 'Library', 'build.xml').split('\n')
            if p and not re.match(r'^ProjectFortress/([^/]*_)?tests/[^/]*\.(fss|fsi|test)$', p)] if GATE else ['no gate']
 GATE_HOLDS = not changed
