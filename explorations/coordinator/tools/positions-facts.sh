@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Print the FACTS.md entries that POSITIONS.md cites, each whole, in the order of their numbers, in the parts of facts-extract.sh: the coordinator's first read at a boot, before POSITIONS.md whole, so that the decisions are read with the facts that they rest on (the coordinator skill, "The boot").
+# Print the FACTS.md entries that POSITIONS.md cites, in the order of their numbers: each whole, in the parts of facts-extract.sh, or with --titles only each opening, the coordinator's first read at a boot, before POSITIONS.md whole, so that the decisions are read with the claims that they rest on (the coordinator skill, "The boot").
 #
 #   positions-facts.sh            part 1, with the size of the whole output and the numbers not found
 #   positions-facts.sh --part N   part N
