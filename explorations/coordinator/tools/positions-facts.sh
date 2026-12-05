@@ -4,6 +4,7 @@
 #   positions-facts.sh            part 1, with the size of the whole output and the numbers not found
 #   positions-facts.sh --part N   part N
 #   positions-facts.sh --list     only the cited numbers, one a line
+#   positions-facts.sh --titles   only each cited entry's number and bold opening, one a line
 #
 # The numbers are every F-<n> that POSITIONS.md holds today, so the set follows the record with no list to keep.
 set -euo pipefail
@@ -15,4 +16,17 @@ if [[ "${1:-}" == "--list" ]]; then
   exit 0
 fi
 cd "$root"
+if [[ "${1:-}" == "--titles" ]]; then
+  printf '%s\n' "${nums[@]}" | python3 -c '
+import re, sys
+want = set(sys.stdin.read().split())
+for line in open("explorations/coordinator/FACTS.md", encoding="utf-8"):
+    m = re.match(r"- (F-[0-9]+) \*\*(.+?)\*\*", line)
+    if m and m.group(1) in want:
+        print(m.group(1), m.group(2)); want.discard(m.group(1))
+for n in sorted(want, key=lambda x: int(x[2:])):
+    print(n, "(not found)")
+'
+  exit 0
+fi
 exec explorations/coordinator/tools/facts-extract.sh "$@" "${nums[@]}"
