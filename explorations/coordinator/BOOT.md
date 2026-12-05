@@ -46,7 +46,7 @@ The `R-N` citation form and its tools (`3f67b6e21` to `1ba39d8f7`) and the rewri
 
 ## Decisions of 2026-12-05
 
-- About 13:5x UTC: no go for climb batch 38 yet. His words: "No go for the batch ... yet. ... I'm now back and want to supervise you more closely." And: "the record has to be brought up to date before the next batch goes." He believes the skill's update was paused for more than the last batch ("at least 3 runs across 2 batches"); a scout checks which landings' after-steps are owed.
+- About 15:3x UTC: no go for climb batch 38 yet. His words: "No go for the batch ... yet. ... I'm now back and want to supervise you more closely." And: "the record has to be brought up to date before the next batch goes." He believes the skill's update was paused for more than the last batch ("at least 3 runs across 2 batches"); a scout checks which landings' after-steps are owed.
 
 ## Decisions taken in the morning of 2026-12-04
 
