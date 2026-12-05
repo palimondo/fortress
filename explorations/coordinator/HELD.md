@@ -2,14 +2,6 @@
 
 # Held list
 
-## Held in chat (2026-12-04)
-
-- 21:3x **His rule: FACTS holds facts about the language and its tree, not rules of how the revival works; a rule of work belongs only in a skill.** His words: "But are these really facts about a Fortress repo (language spec and implementation), or more like encoding of our way of work? Not counting the orientation, these sound like something that should be only in the skill… how did these end up in FACTS? Were they missed during initial skill creation?" Then "Yes, go" to removing F-112 and F-162 and sorting the entries like them. The coordinator's reading, not his words: his rule of 2026-11-24 that the skill holding a rule is no ground to cut a fact protects facts of the tree only. For the skill writer: `coordinator` `references/record.md`, "What an entry is"; `fortress-repo` `references/records.md`, the hand-over for FACTS; the re-sort tool's `resort.md`. For the landing workflow's briefs (sort, entries, check), wording for his yes.
-
-- 21:4x **His decision: a gap-ledger row known only by reading the code is not filed as known; a worker runs a reproducer first.** His "2" to the coordinator's ask (option 2: run a reproducer for each such row now, about 1M; from now on, the re-sort and the landing send a row known only by reading to a worker who runs it before filing). For the skill writer: the re-sort tool's `resort.md`; `fortress-repo` `references/records.md`, writing a row; the landing workflow's sort and entries briefs (words for his yes).
-
-- 09:2x on 2026-12-05 **His clarification of the 21:4x decision: its point is to encourage a reproducer test, not to keep a defect known only by reading out of FACTS.** His words: "Regarding the landing option. My point is not to prevent a defect detected by reading only from landing in FACTS but to encourage writing a reproducer test case." The coordinator's reading, not his words: the re-sort's rule already fits (the defect stays in its entry, read in the code, and a worker writes the reproducer before its row is filed); the landing's sort line is reworded to say so.
-
 ## Held in chat (2026-12-03)
 
 - 23:2x **His rule for the consolidation: remove a claim or a whole entry that changes nothing for the coordinator or a worker.** His words: "Don't forget that you can also remove unnecessary claims/entries from the records if they change nothing for the coordinator and workers." For the skill writer: `coordinator` `references/record.md`, "What an entry is", its questions on each sentence.
