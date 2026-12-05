@@ -1758,3 +1758,8 @@ The orientation update of climb batch 37b admitted no entry, so nothing was inst
 - `interpreter.md`, "How walk evaluates a program", a generic function as a value: a top-level variable declared with the arrow type now receives the instance, beside a local one; the departure's bullet keeps the field and the return type, with R-1036's example `pick()`. F-367; R-1019, fixed at `7ae58b5ef`; `tests/GenericFunctionTopLevelVariableWalk.fss`.
 - The same section, walk's departures on numbers: the bullet on a numeral type as a static parameter's bound or a `typecase` arm's type cut, since walk now refuses both at load. R-1135, fixed at `7ae58b5ef`; F-341; `interpreter/evaluator/BuildEnvironments.java:1229-1239`; `tests/NumeralTypeBoundWalk.fss`, `NumeralTypeTypecaseWalk.fss`.
 - The same section, walk's departures at bindings: the bullet on a block's `var` bound to an array literal, and its workaround, cut, since the `var` is now mutable; R-1025's bullet became the paragraph's one sentence. F-368; R-1024, fixed at `6fdfb985d`; `tests/ArrayLiteralLocalVar.fss`.
+
+The cold read of these changes, 2026-12-05 (`explorations/compile-ladder/climb-batch-37b/skills/cold-read.md`), its flags settled by the writer.
+
+- `interpreter.md`, "How walk evaluates a program", the field departure: "an object's field" became "a field of arrow type declared in an object's body", since a constructor's parameter receives the instance; the example's call written `(pick())(w)`, as its test writes it. R-1176; F-367; `tests/XXXGenericFunctionArrowReturnWalk.fss:8-12`.
+- The same section, the array literal assigned: the lead sentence cut, `t`'s declaration `var t: ZZ32[2]` given, and the workaround cut by P-180. R-1025.
