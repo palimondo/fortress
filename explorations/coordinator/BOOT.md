@@ -13,9 +13,9 @@
 - 23:2x: "After pilot, improve the whole facts record. Right?" The coordinator answered yes: every chunk of FACTS, each landing only if it passes the gates.
 - Fable runs as Fable 5.1, `claude-fable-5-1`, as a Workflow agent or a headless session (the Agent tool cannot select it). Fable writes no record text: it judges and designs; Opus words its design into briefs and entries.
 
-## Running (nothing runs)
+## Running
 
-He went to sleep at 22:2x UTC on 2026-12-04 ("we'll have to finish this another day"). Quiet times: reply "." at check-ins. Nothing runs.
+He is away, driving, from about 11:3x UTC on 2026-12-05 for about two hours (quiet times; "." at check-ins). Running, each an Agent-tool worker: the planner of climb batch 38 (brief `compile-ladder/plan-38/planner-brief.md`, `85d948cc7`; no go for the launch; its forks go to him as asks); the two owed checks of climb batch 35b's review (L.worker.1, E.skeptic.2; report `process-engineering/owed-checks-35b-2026-12-05.md`); the page worker folding the reversal into item 130 of the page of skill drafts. Before the base build of climb batch 38: 8.0 GiB free of the 10 GiB that four rungs need; the auto mode refused the deletion of the main tree's old scratch under `tmp/` (gather, gate-batch-37, gate-batch-37b and other folders of 2026-11-15 to 2026-12-02, about 2.8 GiB), so ask him to allow it. His question of 11:2x: the batch to run after a compaction here (the coordinator's recommendation, not his word).
 
 His asks, in order: (1) a fix for the page of `fortress-repo` changes; (2) to (5) REPORT.md section 5's asks 3, 6, 8, 10; (6) the specification cleanup's ask from the night of 2026-12-02 (below). Settled on 2026-12-05: the lean landing edits at his yes (`f178729d7`); his clarification that a defect read in the code may land in FACTS, the point being a reproducer test. The boot's openings-only read (`5e335f6f8`, the coordinator's proposal) reverted (`fff9c360b`) at his doubt of 11:0x UTC on 2026-12-05: it bent his own word of 2026-11-17, 06:14 UTC, that the positions be read with the facts they cite; the page of skill drafts' item 130 needs the reversal folded in at the next page update. R-442's note (`dde6ea931`) is the coordinator's default.
 
