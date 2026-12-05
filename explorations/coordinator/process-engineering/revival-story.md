@@ -126,7 +126,7 @@ A reading is one interpretation of a rule where the specification's text allows 
 A script rewrites the block below at each landing, from the plan and the gate. The rest of the page changes when a phase ends; it was last brought up to date on 23 November, at batch 35b.
 
 <!-- stand:begin -->
-**Where it stands, at the landing of batch 37 on 30 November 2026**
+**Where it stands, at the landing of batch 37b on 30 November 2026**
 
 - **Phase:** 4 of 6, which ends with the switch-over, since 30 October.
 - **Checker count:** 0.
