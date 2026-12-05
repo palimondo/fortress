@@ -57,7 +57,7 @@ gate_compare () {
 }
 
 last_landed_summary () {
-    git -C "$FORTRESS_HOME" log --name-only --pretty=format: -- \
+    git -C "$FORTRESS_HOME" log --diff-filter=A --name-only --pretty=format: -- \
         'explorations/compile-ladder/gate-baseline/summary.txt' \
         'explorations/compile-ladder/climb-batch-*/gate/summary.txt' | grep -m1 'summary.txt$'
 }
