@@ -496,7 +496,7 @@ Every part rewritten whole by the outline, `explorations/reviews/fortress-repo-o
 
 ## What to re-check when the tree changes
 
-- Every count and time above against the newest gate summary and tables (`git log -1 --name-only --format= -- 'explorations/compile-ladder/climb-batch-*/gate/summary.txt'`).
+- Every count and time above against the newest gate summary and tables (`git log -1 --diff-filter=A --name-only --format= -- 'explorations/compile-ladder/climb-batch-*/gate/summary.txt'`).
 - The rebuild rules if `seed-worktree.sh`, `old-fortress.sh` or `build.xml`'s `cleanCache` change.
 - The class loader's ledger rows in `SKILL.md` (408, 417, 559) as rows close or open.
 - The blind-path list if `STAGE_BLIND` in the script, or what `Shell.compilerPhases` reads, changes.

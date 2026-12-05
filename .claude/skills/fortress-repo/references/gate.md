@@ -18,7 +18,7 @@ Your brief says whether you run the gate. If it does not ask, run only your own 
 
 If it asks, first check whether the newest gate still holds for your tree. A gate's tables stay valid until the tree changes under `ProjectFortress/` or `Library/`, or in `build.xml`, outside the test files. A test file is a `.fss`, `.fsi` or `.test` file directly in `ProjectFortress/tests/` or a `ProjectFortress/*_tests/` directory. The commit that landed the newest summary changed nothing that the gate reads. Commit your tree, then run this command. It prints each path, test files excepted, changed since that commit:
 
-    G=$(git log -1 --format=%H -- 'explorations/compile-ladder/climb-batch-*/gate/summary.txt')
+    G=$(git log -1 --diff-filter=A --format=%H -- 'explorations/compile-ladder/climb-batch-*/gate/summary.txt')
     git diff --name-only $G HEAD -- ProjectFortress Library build.xml \
         | grep -v -E '^ProjectFortress/([^/]*_)?tests/[^/]*\.(fss|fsi|test)$'
 

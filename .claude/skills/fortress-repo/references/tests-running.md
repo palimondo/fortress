@@ -25,7 +25,7 @@
 
 The newest gate summary has the exact counts and times of the last landed run:
 
-    git log -1 --name-only --format= -- 'explorations/compile-ladder/climb-batch-*/gate/summary.txt'
+    git log -1 --diff-filter=A --name-only --format= -- 'explorations/compile-ladder/climb-batch-*/gate/summary.txt'
 
 The two suites work in the same way:
 
