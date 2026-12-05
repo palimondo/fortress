@@ -5,6 +5,10 @@
 #   positions-facts.sh --part N   part N
 #   positions-facts.sh --list     only the cited numbers, one a line
 #   positions-facts.sh --titles   only each cited entry's number and bold opening, one a line
+#   positions-facts.sh --boot [--part N]
+#                                 the boot's read: every FACTS.md entry by its bold opening, section by section,
+#                                 and each entry that POSITIONS.md cites whole, in parts of at most 40000 bytes;
+#                                 part 1 (or N) with the number of parts
 #
 # The numbers are every F-<n> that POSITIONS.md holds today, so the set follows the record with no list to keep.
 set -euo pipefail
@@ -16,6 +20,34 @@ if [[ "${1:-}" == "--list" ]]; then
   exit 0
 fi
 cd "$root"
+if [[ "${1:-}" == "--boot" ]]; then
+  part=1; [[ "${2:-}" == "--part" ]] && part="${3:?part number}"
+  printf '%s\n' "${nums[@]}" | python3 -c '
+import re, sys
+want = set(sys.stdin.read().split()); part = int(sys.argv[1])
+out, whole, opened = [], 0, 0
+for line in open("explorations/coordinator/FACTS.md", encoding="utf-8"):
+    line = line.rstrip("\n")
+    if line.startswith("## "):
+        out.append(""); out.append(line); continue
+    m = re.match(r"- (F-[0-9]+) (\*\*.+?\*\*)", line)
+    if not m: continue
+    if m.group(1) in want: out.append(line); whole += 1
+    else: out.append("- %s %s" % (m.group(1), m.group(2))); opened += 1
+parts, cur, size = [], [], 0
+for l in out:
+    b = len(l.encode()) + 1
+    if cur and size + b > 40000: parts.append(cur); cur, size = [], 0
+    cur.append(l); size += b
+parts.append(cur)
+n = len(parts)
+if not 1 <= part <= n: sys.exit("no part %d of %d" % (part, n))
+print("positions-facts --boot: part %d of %d; %d entries whole (cited by POSITIONS), %d by their opening" % (part, n, whole, opened))
+print("\n".join(parts[part-1]))
+print("positions-facts --boot: end of part %d of %d%s" % (part, n, "" if part == n else "; run it with --part %d for the next" % (part+1)))
+' "$part"
+  exit 0
+fi
 if [[ "${1:-}" == "--titles" ]]; then
   printf '%s\n' "${nums[@]}" | python3 -c '
 import re, sys
