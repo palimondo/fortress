@@ -497,6 +497,7 @@ Every part rewritten whole by the outline, `explorations/reviews/fortress-repo-o
 ## What to re-check when the tree changes
 
 - Every count and time above against the newest gate summary and tables (`git log -1 --diff-filter=A --name-only --format= -- 'explorations/compile-ladder/climb-batch-*/gate/summary.txt'`).
+- `references/gate.md`, "When to run it", and `references/tests-running.md`: the last landed gate found by the commit that added its summary (`--diff-filter=A`), since the row-citation rewrite `7fb5e256d` edited old summaries and so became the newest commit to touch one. The gate-tools fix `72bb0f818` checked all 56 summaries; the coordinator's task of 2026-12-05.
 - The rebuild rules if `seed-worktree.sh`, `old-fortress.sh` or `build.xml`'s `cleanCache` change.
 - The class loader's ledger rows in `SKILL.md` (408, 417, 559) as rows close or open.
 - The blind-path list if `STAGE_BLIND` in the script, or what `Shell.compilerPhases` reads, changes.
