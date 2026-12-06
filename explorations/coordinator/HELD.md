@@ -2,7 +2,7 @@
 
 # Held list
 
-## Held in chat (2026-12-05)
+## Held in chat (2026-12-06)
 
 - 23:2x **His leaning on item 616 (R-1098), not yet a decision: option 1 with no forwarder, and the api's `print`, `println` and `errorPrintln` at `Number` and `Boolean` struck.** His words: "Why would the interface require separate print functions for numbers and booleans? Isn't it customary that the type has a way to convert itself to string, and that's what these printing functions use? ... I really find it very sketchy what you are trying to get me to do. I'm leaning option 1, just like not even providing the forwarder. I would strike those. I would lean striking the print lines for number and boolean." He asked for an archaeology of why the team put them in the api, the evidence gathered in one file, and a Fable review of it.
 
