@@ -2,6 +2,10 @@
 
 # Held list
 
+## Held in chat (2026-12-05)
+
+- 23:3x **His leaning on item 616 (R-1098), not yet a decision: option 1 with no forwarder, and the api's `print`, `println` and `errorPrintln` at `Number` and `Boolean` struck.** His words: "Why would the interface require separate print functions for numbers and booleans? Isn't it customary that the type has a way to convert itself to string, and that's what these printing functions use? ... I really find it very sketchy what you are trying to get me to do. I'm leaning option 1, just like not even providing the forwarder. I would strike those. I would lean striking the print lines for number and boolean." He asked for an archaeology of why the team put them in the api, the evidence gathered in one file, and a Fable review of it.
+
 ## Held in chat (2026-12-03)
 
 - 23:2x **His rule for the consolidation: remove a claim or a whole entry that changes nothing for the coordinator or a worker.** His words: "Don't forget that you can also remove unnecessary claims/entries from the records if they change nothing for the coordinator and workers." For the skill writer: `coordinator` `references/record.md`, "What an entry is", its questions on each sentence.
