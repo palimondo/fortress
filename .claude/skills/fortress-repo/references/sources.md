@@ -1773,3 +1773,8 @@ The cross-check of 2026-12-06 (`explorations/coordinator/process-engineering/ski
 - `interpreter.md`, "Natives": the overload over `String` given the library's form, a `typecase` on `asFlatString` with a `fail` in its `String` arm; the citation moved to `Library/FortressLibrary.fss:4919-4923`. F-427; the cross-check's section 4, item 2.
 - `compiler.md`, "The runtime": "for the lock on a class's first load (ledger R-417)" cut, since R-417 is fixed and the clause changes no action. The cross-check's section 4, item 3.
 - `tests-writing.md`, "Where a test goes", the refusal at load: a library `fail` asserted under walk as a refusal at load from a top-level initialiser, with `load_exception_contains=FailCalled`. F-383; `Library/FortressLibrary.fss:54-57`; `tests/TrivialOpenRangeEveryStop.test`.
+
+The cold read of these changes, 2026-12-06, its two flags checked by runs; the words settled by the coordinator.
+
+- `compiler.md`, the `extends` sentence: "or `Vector[\RR64,3\]`" cut, since `Vector[\RR64,3\]` extends `Array1[\RR64,0,3\]` and is a different static argument; a run refused `name(O)` with it. R-1260.
+- `compiler.md`, the `typecase` tuple bullet: the stop on both paths named by the mixed pattern and by a nested tuple of names beside a type, `((a, b), ZZ32)`; `(x, y)` and `(x, ZZ32)` stop neither path, their names bound over `Any`. R-964 and its notes; R-1064.
