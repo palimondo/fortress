@@ -3157,14 +3157,7 @@ refuses that example (row~539).
 Of two generic functional methods one of whose declared domains lies inside
 the other's, it refuses at load the pair that a trait or object without
 static parameters declares, as failing the Meet Rule, where it loads the same
-two functions (row~779), and it refuses the pair that a trait with static
-parameters declares when an object that extends the trait is first made,
-finding no pair of their parameter types that exclude each other (row~780).
-Of generic dotted methods of one name that differ only in their bounds, it
-refuses at load a set in which neither of two declared domains lies inside the
-other's and a third declaration holds their overlap (row~1133), and it reads
-two whose bounds name a type of the object's component and an api's type of
-the same simple name as one declaration and its redeclaration (row~1134).
+two functions (row~779).
 Of two generic functional methods of one name and number of parameters in an
 object whose parameter types exclude each other at a parameter whose type holds
 no static parameter, it never chooses the one declared second, so that a call
@@ -6587,7 +6580,7 @@ The limits that it names are these, by the rows of the revival's gap ledger.
 The interpreter makes binary calls of an operator repeated between three or
 more operands (row~29).
 The interpreter skips the coverage check for a generic object (row~665), and
-departs on two generic functional methods of one type (rows~779 and~780).
+departs on two generic functional methods of one type (row~779).
 Keyword parameters are built in neither implementation (row~652).
 The code generator refuses a varargs parameter under the compiled path's own
 library, which declares no \TYP{ImmutableArray}; against \library\ it compiles
