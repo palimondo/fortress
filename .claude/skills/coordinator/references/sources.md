@@ -516,3 +516,4 @@ Paths: `overnight-2026-12-04/` is `explorations/coordinator/overnight-2026-12-04
 ## A /clear during a Workflow run, 2026-12-07
 
 - `references/delegating.md`, "Interrupts and process stops": a /clear hangs a running Workflow run, the listed task blocks a resume, and a stop of the task then a resume by run ID works. The coordinating session's observation of 2026-12-07, 17:38 to 17:46 UTC, with run `wf_cee35a67-7b3`, seen once.
+- The cold read of `295757d7a`, 2026-12-07, flags 1 to 4: the list and the stop tool named, 10 minutes without a change, the old transcripts under the old `<session>`, the resume rule above not restated. The cold reader's text, settled by the coordinator.

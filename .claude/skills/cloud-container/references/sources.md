@@ -135,4 +135,5 @@ From `cold-read-2.md` (the coordinator's scratchpad, `skill-outline/checks/`), w
 
 ## A /clear, 2026-12-07
 
-- `stops.md`, "What a stop kills and keeps here": a /clear keeps the process and is no new session, so a hung Workflow run resumes after it. The coordinating session's observation of 2026-12-07, 17:38 to 17:46 UTC, seen once.
+- `stops.md`, "What a stop kills and keeps here": a /clear keeps the process and the machine, so a hung Workflow run can be resumed. The coordinating session's observation of 2026-12-07, 17:38 to 17:46 UTC, seen once.
+- The cold read of `295757d7a`, 2026-12-07, flags 5 and 6: "session" read two ways, and "can resume". The cold reader's text, settled by the coordinator.
