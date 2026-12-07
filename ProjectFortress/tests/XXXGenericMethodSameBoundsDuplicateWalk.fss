@@ -1,0 +1,15 @@
+(* Two generic dotted methods of one object with one name, the same bounds and the same parameter types are no valid overloading by the No Duplicates Rule, so the program is refused at load (overloading.tex, section "Declarations with Static Parameters"). *)
+component XXXGenericMethodSameBoundsDuplicateWalk
+export Executable
+
+object O
+    m[\A extends Number\](x: A): ZZ32 = 1
+    m[\B extends Number\](x: B): ZZ32 = 2
+end
+
+run(): () = do
+    n: ZZ32 = 5
+    println(O.m(n))
+end
+
+end
