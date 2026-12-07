@@ -6696,6 +6696,75 @@ are also supported.
 \item[Route C] The same under route~C.
 \end{description}
 
+\subsection{The ASCII shorthands of three operators, in the overview}
+\seclabel{revival-overview-shorthands}
+
+\begin{description}
+\item[Affected section] The table of ASCII shorthands in the section
+``Rendering'' of \chapref{overview}.
+\item[Change] Three entries of the table.
+The shorthands of $\not\subset$, $\not\subseteq$ and $\not\equiv$ are
+\txt{NSUBSET}, \txt{NSUBSETEQ} and \txt{NEQV}, where the table named them
+\txt{NOTSUBSET}, \txt{NOTSUBSETEQ} and \txt{NOTEQUIV}.
+The table's other entries stand; its entry for \txt{XOR}, which by the
+appendices is the \unicode\ name of U+22BB and not a name of $\oplus$, is row~1261
+of the revival's gap ledger.
+The passage gains one box.
+\item[Rationale] This change does not follow from route~A.
+The overview's table is a summary of ``some other common ASCII shorthands'',
+and it defers to \appref{ascii-unicode} for ``a comprehensive description of
+ASCII conversion''.
+That appendix says that the short names of operators ``are given in
+\appref{operators}'', and a word that is no short name is converted only where
+it is a \unicode\ name.
+\appref{operators}, each of whose lines gives ``any ASCII shorthand or short
+names for the character'', gives \txt{NEQV} for U+2262, \txt{NSUBSET} for
+U+2284 and \txt{NSUBSETEQ} for U+2288, and none of the overview's three names,
+where it lists both names of a character that has two, as \txt{EQV} and
+\txt{EQUIV} for U+2261; the overview's three are no \unicode\ names.
+\secref{lib:boolean} names $\not\equiv$ by the same name, \txt{NEQV}.
+The team's restart of 2012 also puts the shorthands of operators in that
+appendix (\nolinkurl{Documentation/Specification/Prose/Language/lexical-structure.tick},
+lines 585--589); the team's operator data, from which the parser's operator
+table is generated, gives the appendix's names
+(\nolinkurl{ProjectFortress/src/com/sun/fortress/parser_util/precedence_resolver/operators.txt},
+lines 210, 352 and 354), and so does the team's typesetter's table of 2009
+(\nolinkurl{Fortify/fortify.el}, lines 4371, 4499 and 4501).
+The revision follows the specification's own cross-references and the
+revival's decision of 23~September 2026 that the team's later word outweighs
+the early text.
+The full reasoning is in
+\nolinkurl{explorations/compile-ladder/rung-library-apis-front-end/decision-record.md}
+in the revival's repository.
+\item[Effect] None on the implementations' operators: the parser, which both
+share, reads \txt{NEQV}, \txt{NSUBSET} and \txt{NSUBSETEQ} as $\not\equiv$,
+$\not\subset$ and $\not\subseteq$, and reads \txt{NOTEQUIV} as no
+shorthand, so that between two booleans it is an operator that no declaration
+defines (\nolinkurl{ProjectFortress/tests/NotEquivShorthandWalk.fss}).
+One departure stands: the parser reads the character literals
+\txt{'NOTEQUIV'}, \txt{'NOTSUBSET'} and \txt{'NOTSUBSETEQ'} as those three
+characters, though no form of a character literal gives these names (row~1262
+of the revival's gap ledger).
+\item[Original text] \nolinkurl{Specification-1.0-frozen/preliminaries/overview.tex},
+lines 529 and 544--549:
+\begin{quote}
+Here are some other common ASCII shorthands:
+
+\begin{tabular}{rclrcl}
+         \txt{SUBSET} & \emph{becomes} & $\subset$ &
+         \txt{NOTSUBSET} & \emph{becomes} & $\not\subset$ \\
+         \txt{SUBSETEQ} & \emph{becomes} & $\subseteq$ &
+         \txt{NOTSUBSETEQ} & \emph{becomes} & $\not\subseteq$ \\
+         \txt{EQUIV} & \emph{becomes} & $\equiv$ &
+         \txt{NOTEQUIV} & \emph{becomes} & $\not\equiv$ \\
+\end{tabular}
+\end{quote}
+\item[Route C] The same under route~C.
+A reversal to the overview's former names would need \appref{operators} to
+list them as second short names of the three characters, as it lists
+\txt{EQUIV} beside \txt{EQV}, and the parser's operator table to read them.
+\end{description}
+
 \subsection{Passages not yet revised}
 \seclabel{revival-notrevised}
 
