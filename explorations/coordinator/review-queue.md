@@ -4,9 +4,9 @@
 
 The consequential items that stay after the triage of 2026-11-23, grouped by the work on PLAN's road that needs his word, in PLAN's order; each line gives the question and its default, and the item's own text in (b) gives the other way, the cost, the home and its "Needed by" line. A landing files only its consequential items here, each with its "Needed by" line, and brings this section and its counts in line; its other defaults go to FACTS or the gap ledger (`coordinator/tools/record-landing/routing.md`).
 
-**Counts**, 99 open items, all consequential:
+**Counts**, 100 open items, all consequential:
 - Run 2 of climb batch 38: 1.
-- The batch after the three runs of climb batch 38: 1.
+- The batch after the three runs of climb batch 38: 2.
 - Before the switch-over: 17.
 - Q-walk, after the switch-over: 5.
 - Before microGPT compiles: 13.
@@ -17,6 +17,7 @@ The consequential items that stay after the triage of 2026-11-23, grouped by the
 - **632.** judge-review.1: where the overloading check refuses a set, the repair of R-1285 holds a call's ambiguity error among a unit's own declarations and reports the check's refusal (way a); or both errors are reported (way c). Default: (a), as landed, with the shape of the review's finding 1 recorded as a row with its test.
 
 **The batch after the three runs of climb batch 38** (PLAN, "Where we stand", "Next", and phase 4's list "Beside the steps", which climb batch 38's runs take from: R-1094's dotted form, in run 2's rung O, by the signature rule that fork K1 gives; R-1098, by P-182).
+- **634.** When the array design (P-85's three questions, decisions A and B) and decision D, the model's sized types (P-87), come, now that P-33 puts the prelude's deletion last: in phase 5 on the one library, after the deletion, or the array questions now. No default on record; PLAN keeps both decisions as written.
 - **621.** Fork K1: in a trait with a `comprises` clause, `self` read at the plain trait type in each declaration's signature, the bodies and the exclusion test keeping the meet, which narrows the Working Draft's sentence of February 2011 (`var-ref.tex:63-69`) to the bodies and takes P-146 past its words; or that sentence whole, the meet in the signature too and the declaration in the type below hiding the trait's (`traits.tex:584-590`), not probed. Default: the plain trait type in the signature, as climb batch 36 landed it.
 
 **Before the switch-over** (PLAN, phase 4: the names batch, which moves the compiled path onto the one library, and its line "His answers needed before the switch-over").
@@ -408,7 +409,14 @@ The consequential items that stay after the triage of 2026-11-23, grouped by the
    - Home: PLAN, "Climb batch 29, listed for his review", G.skeptic.3; `compile-ladder/rung-walk-language-types/SKEPTIC.md:53`
    - Needed by: no planned work.
 
-### Sizes and arrays (18)
+### Sizes and arrays (19)
+
+634. **When do the array design and the model's sized types come, now that the prelude's deletion comes last?** Decision D1 of PLAN's consolidation of 2026-12-07 (`process-engineering/plan-consolidation-2026-12-07/REPORT.md`). P-85 brings the array design's three questions back "after the switch-over", with decisions A (how an array of a number type gets its unboxed store, `RR64`'s `double[]` first) and B (where unboxed arithmetic happens); P-87 does the same for decision D, the sized types in the model's own text. Both were written when the switch-over was one step before phase 5. His decision of 2026-11-17 on item 512 (P-33) takes microGPT's slice first under the one library and puts the prelude's deletion last, so "after the switch-over" now reads two ways. The compiled ladder (`compile-ladder/plan-38/probes/ladder.md`) puts walls 7 and 9, the model's sizes, under decision D. Items 229, 230 and 37 hold the parts of the array design that wait.
+   - Landed: nothing; PLAN keeps both decisions as written. No default on record.
+   - The ways: (a) "after the switch-over" read as on the one library under the selection, so the array design and decision D come in phase 5, before the prelude's deletion; (b) after the prelude's deletion, so microGPT compiles last; (c) the array questions answered now, and decision D's diff shown at microGPT's first compile.
+   - Its cost: (a) and (c) bring the array work ahead of the names batch; (b) keeps the prelude and its second library track until after microGPT compiles.
+   - Home: POSITIONS P-85, P-87, P-33; items 229, 230, 37 and 633; PLAN, phase 4, step 2, and phase 5
+   - Needed by: the planning of climb batch 39, whose target is a matrix and the library's `DOT` compiled on the one library.
 
 30. **A size known only at run time: way 4a and his decision on sizes.** A size is a number used as a static parameter, as in `Array1[\RR64, n\]`. The library's `reflect` turns a number known only at run time into a value that carries it. Way 4a lets the checker read such an argument as a size fixed for that call.
    - Landed: Way 4a, built by batch 13 after his question of 2026-10-09T15:10:56Z whether forks 2 and 3 could go into the next batch, at the judgement's default; it waits for his review; ten library calls cleared. It reads an opened size as bound for the call, not as unknown.
