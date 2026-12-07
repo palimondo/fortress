@@ -40,6 +40,7 @@ import com.sun.fortress.nodes.TraitDecl;
 import com.sun.fortress.nodes.TupleType;
 import com.sun.fortress.nodes.TypeOrPattern;
 import com.sun.fortress.nodes.VarType;
+import com.sun.fortress.nodes.WhereClause;
 import com.sun.fortress.nodes_util.NodeUtil;
 import com.sun.fortress.parser_util.IdentifierUtil;
 import com.sun.fortress.useful.*;
@@ -796,7 +797,7 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
         SingleFcn f2 = o2.getFn();
         if (ownGeneric(f1) && ownGeneric(f2)) return genericPairValid(o1, o2, all);
         if (DottedMethodApplication.isSymbolicInstance(f1) && DottedMethodApplication.isSymbolicInstance(f2)) {
-            return methodPairValid(o1, o2);
+            return methodPairValid(o1, o2, all);
         }
         if (ownGeneric(f1) && traitMethod(f2)) return traitMethodPairValid(o1, o2, all, false);
         if (ownGeneric(f2) && traitMethod(f1)) return traitMethodPairValid(o2, o1, all, true);
@@ -1124,9 +1125,11 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
      * instance that holds it, and that instance stands for every instance of
      * the other applicable to an argument of the inner one
      * (returnRuleAtEveryInstance; the Return Type Rule); where neither lies
-     * inside the other, refused (the Meet Rule).
+     * inside the other, valid where a third declaration below both holds
+     * their overlap (genericMeetCovered), and otherwise refused (the Meet
+     * Rule).
      */
-    static private DomainReading methodPairValid(Overload o1, Overload o2) {
+    static private DomainReading methodPairValid(Overload o1, Overload o2, Collection<Overload> all) {
         List<FType> d1 = o1.getParams();
         List<FType> d2 = o2.getParams();
         if (hasRest(d1) || hasRest(d2) || d1.size() != d2.size()) return DomainReading.NOT_READ;
@@ -1146,7 +1149,7 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
                 return g.getRange().subtypeOf(fHolding.getRange()) && returnRuleAtEveryInstance(g, d2, f, d1) ?
                        DomainReading.VALID : DomainReading.SECOND_RETURN_TYPE;
             }
-            return DomainReading.MEET;
+            return genericMeetCovered(o1, o2, all) ? DomainReading.VALID : DomainReading.MEET;
         }
         catch (FortressException ex) {
             return DomainReading.NOT_READ;
@@ -1456,24 +1459,30 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
      * other become one type parameter made afresh (meetParams), below the
      * bounds of each, read as createSymbolicInstantiation reads them; the
      * overlap is f's domain at those static arguments, where g holds it.
-     * Domains that do not match so, and declarations with a where clause,
-     * are not read: such a pair is refused.
+     * Two generic dotted methods' symbolic instances are read so too, each
+     * generic method over the static arguments of its symbolic instance, its
+     * bounds read in the environment of its types (GenericMethod.getTypeEnv);
+     * the third declaration is a method whose receiver is below both of
+     * theirs (methodPairValid).  Domains that do not match so, declarations
+     * with a where clause, and two symbolic instances that share a static
+     * argument, are not read: such a pair is refused.
      */
     static private boolean genericMeetCovered(Overload o1, Overload o2, Collection<Overload> all) {
-        if (!(o1.getFn() instanceof FGenericFunction) || !(o2.getFn() instanceof FGenericFunction)) return false;
-        FGenericFunction f = (FGenericFunction) o1.getFn();
-        FGenericFunction g = (FGenericFunction) o2.getFn();
-        if (NodeUtil.getWhereClause(f.getFnDecl()).isSome() || NodeUtil.getWhereClause(g.getFnDecl()).isSome()) {
-            return false;
-        }
+        SingleFcn f1 = o1.getFn();
+        SingleFcn f2 = o2.getFn();
+        boolean methods = DottedMethodApplication.isSymbolicInstance(f1) && DottedMethodApplication.isSymbolicInstance(f2);
+        if (!methods && (!(f1 instanceof FGenericFunction) || !(f2 instanceof FGenericFunction))) return false;
+        GenericFunctionOrMethod f = genericOf(f1);
+        GenericFunctionOrMethod g = genericOf(f2);
+        if (whereOf(f).isSome() || whereOf(g).isSome()) return false;
         Apart apart = Apart.of(o1, o2);
-        List<FType> fArgs = GenericFunctionOrMethod.FunctionsAndState.symbolicStaticsByPartition.get(f);
-        List<FType> gArgs = apart.fresh != null ? apart.fresh :
-                            GenericFunctionOrMethod.FunctionsAndState.symbolicStaticsByPartition.get(g);
+        List<FType> fArgs = symbolicStatics(f1);
+        List<FType> gArgs = apart.fresh != null ? apart.fresh : symbolicStatics(f2);
         List<FType> d1 = o1.getParams();
         List<FType> d2 = apart.domain;
         if (fArgs == null || gArgs == null || d2.size() != d1.size()) return false;
         if (fArgs.size() != f.getStaticParams().size() || gArgs.size() != g.getStaticParams().size()) return false;
+        if (methods && !Collections.disjoint(fArgs, gArgs)) return false;
         Map<FType, FType> parent = new IdentityHashMap<FType, FType>();
         for (int k = 0; k < d1.size(); k++) {
             if (!matchApart(deRest(d1.get(k)), deRest(d2.get(k)), parent)) return false;
@@ -1482,7 +1491,8 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
             List<FType> meetArgs = meetParams(f, fArgs, g, gArgs, parent, o1, o2, null);
             if (meetArgs == null) return false;
             List<FType> meet = f.typeApply(meetArgs).getNormalizedDomain();
-            if (instanceHolding(g, meet, true) == null) return false;
+            if (methods) return methodInstanceHolding(f2, meet) != null && methodMeetCovered(o1, o2, meet, all);
+            if (instanceHolding(f2, meet, true) == null) return false;
             for (Overload o : all) {
                 if (o == o1 || o == o2 || o instanceof Overload.MethodOverload) continue;
                 SingleFcn h = o.getFn();
@@ -1492,7 +1502,7 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
                 if (ownGeneric(h)) holds = instanceHolding(h, meet, true) != null;
                 else if (!(h instanceof GenericFunctionOrMethod)) holds = FTypeTuple.make(meet).subtypeOf(FTypeTuple.make(hd));
                 else continue;
-                if (holds && declaredBelow(h, null, f, null, true) && declaredBelow(h, null, g, null, true)) {
+                if (holds && declaredBelow(h, null, f1, null, true) && declaredBelow(h, null, f2, null, true)) {
                     return true;
                 }
             }
@@ -1507,6 +1517,49 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
     }
 
     /**
+     * Of all, a method other than the generic dotted methods' symbolic
+     * instances of o1 and o2, whose receiver is below both of theirs, whose
+     * declared domain lies inside both of theirs (methodInstanceHolding), and
+     * that holds their overlap meet: a symbolic instance some instance of
+     * whose generic method holds it, or a method without static parameters
+     * whose parameter types are above it.
+     */
+    static private boolean methodMeetCovered(Overload o1, Overload o2, List<FType> meet, Collection<Overload> all) {
+        SingleFcn f = o1.getFn();
+        SingleFcn g = o2.getFn();
+        FType r1 = ((MethodClosure) f).getDefiner();
+        FType r2 = ((MethodClosure) g).getDefiner();
+        for (Overload o : all) {
+            if (o == o1 || o == o2) continue;
+            SingleFcn h = o.getFn();
+            List<FType> hd = o.getParams();
+            if (!(h instanceof MethodClosure) || hd.size() != meet.size() || hasRest(hd)) continue;
+            FType rh = ((MethodClosure) h).getDefiner();
+            if (!rh.subtypeOf(r1) || !rh.subtypeOf(r2)) continue;
+            boolean holds;
+            if (DottedMethodApplication.isSymbolicInstance(h)) holds = methodInstanceHolding(h, meet) != null;
+            else if (!(h instanceof GenericFunctionOrMethod)) holds = FTypeTuple.make(meet).subtypeOf(FTypeTuple.make(hd));
+            else continue;
+            if (holds && methodInstanceHolding(f, hd) != null && methodInstanceHolding(g, hd) != null) return true;
+        }
+        return false;
+    }
+
+    /** The where clause of the generic declaration f. */
+    static private Option<WhereClause> whereOf(GenericFunctionOrMethod f) {
+        if (f instanceof GenericMethod) return NodeUtil.getWhereClause(((GenericMethod) f).getDef());
+        return NodeUtil.getWhereClause(((FGenericFunction) f).getFnDecl());
+    }
+
+    /**
+     * The environment in which the generic declaration f reads the types it
+     * writes: a generic method's type environment, else the declaration's.
+     */
+    static private Environment typeEnvOf(GenericFunctionOrMethod f) {
+        return f instanceof GenericMethod ? ((GenericMethod) f).getTypeEnv() : f.getWithin();
+    }
+
+    /**
      * The static arguments of f at the overlap of f and g, whose symbolic
      * static arguments fArgs and gArgs the classes of parent match: each of
      * f's that matches a type that is no static parameter, that type; each
@@ -1518,7 +1571,7 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
      * different types.  Where gOut is not null, g's static arguments at the
      * overlap, read so, are added to it.
      */
-    static private List<FType> meetParams(FGenericFunction f, List<FType> fArgs, FGenericFunction g,
+    static private List<FType> meetParams(GenericFunctionOrMethod f, List<FType> fArgs, GenericFunctionOrMethod g,
                                           List<FType> gArgs, Map<FType, FType> parent, HasAt atF, HasAt atG,
                                           List<FType> gOut) {
         Map<FType, List<FType>> classes = new IdentityHashMap<FType, List<FType>>();
@@ -1540,8 +1593,8 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
             declOf.put(gArgs.get(j), gps.get(j));
             ofF.put(gArgs.get(j), false);
         }
-        Environment geF = f.getWithin().extendAt(atF);
-        Environment geG = g.getWithin().extendAt(atG);
+        Environment geF = typeEnvOf(f).extendAt(atF);
+        Environment geG = typeEnvOf(g).extendAt(atG);
         Map<FType, FType> valueOf = new IdentityHashMap<FType, FType>();
         Map<FType, List<FType>> made = new IdentityHashMap<FType, List<FType>>();
         for (Map.Entry<FType, List<FType>> e : classes.entrySet()) {

@@ -1,5 +1,5 @@
 (* Generic dotted methods of one name whose static parameters differ only in their bounds, neither declared domain inside the other's, are a valid overloading where a third covers their overlap, and each call runs the most specific declaration whose bounds hold its arguments (overloading.tex, section "Declarations with Static Parameters"). *)
-component XXXGenericMethodBoundsMeetWalk
+component GenericMethodBoundsMeetWalk
 export Executable
 
 object Meet
