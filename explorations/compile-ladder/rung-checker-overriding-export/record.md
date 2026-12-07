@@ -52,7 +52,7 @@ Two new rows from the skeptic's programs, each for `ledger.py add` in "3. Traits
 
 ## Handover
 
-Rung O of climb batch 38b: R-1094, R-1107, R-1108, R-570 and R-1097 fixed in the compiled checker (a redeclared dotted method's receiver read as its declaring type; an override read under a conditional extension's bound; each object expression checked as a provider); R-770 reported not small (the export check compares the component's desugared `abstract` with the api's declaration; note 2 against apis.tex, for the curator); NEW-O-1 filed; count and distance 0, checker 133.8 s before, 127.4 s after.
+Rung O of climb batch 38b: R-1094, R-1107, R-1108, R-570 and R-1097 fixed in the compiled checker (a redeclared dotted method's receiver read as its declaring type; an override read under a conditional extension's bound; each object expression checked as a provider); R-770 reported not small (the export check compares the component's desugared `abstract` with the api's declaration; note 2 against apis.tex, for the curator); NEW-O-1 filed; count and distance 0, checker 133.8 s before, 127.4 s after. The skeptic added the object expression's setter check (`168a1c58e`) and filed NEW-O-2 and NEW-O-3.
 
 ## Revival change
 
