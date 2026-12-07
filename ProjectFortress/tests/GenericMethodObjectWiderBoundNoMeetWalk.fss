@@ -1,0 +1,18 @@
+(* An object's generic dotted method bounded wider than an inherited generic method of its name, neither more specific with its receiver read and none at their meet, is no valid overloading, so the program is refused at load, under walk (overloading.tex, section "Meet Rule"). *)
+component GenericMethodObjectWiderBoundNoMeetWalk
+export Executable
+
+trait Tm
+    m[\T extends ZZ32\](x: T): ZZ32 = 1
+end
+
+object Om extends Tm
+    m[\U extends Number\](x: U): ZZ32 = 2
+end
+
+run(): () = do
+    n: ZZ32 = 5
+    println(Om.m(n))
+end
+
+end
