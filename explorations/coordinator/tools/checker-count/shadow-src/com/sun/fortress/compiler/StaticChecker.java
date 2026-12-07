@@ -231,6 +231,10 @@ public class StaticChecker {
             errors.addAll(new TypeWellFormedChecker(index, env, typeAnalyzer).check());
 
             TypeCheckerResult result;
+            // The type check's held errors, kept aside for the overloading
+            // check: each is a call's tie among the component's own
+            // declarations, reported only where the check refuses nothing.
+            List<StaticError> heldErrors = new ArrayList<StaticError>();
             if (isApi) {
                 result = new TypeCheckerResult(ast, errors);
             } else {
@@ -257,7 +261,15 @@ public class StaticChecker {
                         STypeCheckerFactory.make(componentIndex, traitTable, typeEnv, log, typeAnalyzer, cycleChecker);
                     ast = (Component)typeChecker.typeCheck(component_ast);
                     componentIndex = (ComponentIndex)buildIndex(ast, isApi);
-                    errors.addAll(Lists.toJavaList(typeChecker.getErrors()));
+                    // Where the type check's errors are all held and no stage
+                    // before it found any, they wait for the overloading check,
+                    // whose refusal of a set is reported in their place (fork K1).
+                    List<StaticError> typeErrors = Lists.toJavaList(typeChecker.getErrors());
+                    if (errors.isEmpty() && !typeErrors.isEmpty() &&
+                        Lists.toJavaList(log.held()).containsAll(typeErrors))
+                        heldErrors.addAll(typeErrors);
+                    else
+                        errors.addAll(typeErrors);
                     result = new TypeCheckerResult(ast, errors, typeChecker);
                                         
                                         
@@ -271,13 +283,16 @@ public class StaticChecker {
             // that static arguments satisfy the corresponding parameters' bounds.
             // EricAllen 4/27/2011
             result.setAst(result.ast().accept(new TypeNormalizer()));
-            // There should be no Inference vars left at this point
-            if( errors.isEmpty() && STypesUtil.assertAfterTypeChecking(result.ast()) )
+            // There should be no Inference vars left at this point, unless a
+            // held error left a call unresolved
+            if( errors.isEmpty() && heldErrors.isEmpty() &&
+                STypesUtil.assertAfterTypeChecking(result.ast()) )
                 bug("Result of typechecking still contains intermediate nodes.\n" +
                     result.ast());
             //System.out.println("WF");
             errors.addAll(new TypeWellFormedChecker(index, env, typeAnalyzer).check());
             if ( ! errors.isEmpty() ) {
+                errors.addAll(heldErrors);
                 result = addErrors(errors, result);
                 return result;
             }
@@ -292,6 +307,10 @@ public class StaticChecker {
                 for (int probeI = 0; probeI < Math.min(6, probeSt.length); probeI++)
                     System.err.println("@@PROBE    at " + probeSt[probeI]);
             }
+            // The check's refusal is reported in place of the held errors;
+            // where it refuses nothing, the held errors are reported.
+            if ( errors.isEmpty() )
+                errors.addAll(heldErrors);
             if ( ! errors.isEmpty() ) {
                 result = addErrors(errors, result);
                 return result;

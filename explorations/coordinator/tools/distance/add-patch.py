@@ -24,6 +24,10 @@ StaticChecker.checkCompilationUnit
 Stages: hierarchy, apiextract (components), acyclic, wellformed1, typecheck
 (components), wellformed2, overloading, export (components), variance (components,
 compile-path setting only, as in the tracked method).
+The typecheck and overloading anchors follow the held errors of 1a997bf88 (a call's tie
+among the component's own declarations, kept aside until the overloading check has judged
+the set), so a held error is counted in the overloading stage's lines, where the tracked
+method reports it.
 """
 import io, os, sys
 
@@ -116,18 +120,38 @@ rep("""                    com.sun.fortress.scala_src.typechecker.Thunker$.MODUL
                     } """ + CATCH % "prime")
 
 # the component's declarations
-rep("""                    errors.addAll(Lists.toJavaList(typeChecker.getErrors()));
+# (a held error is not in errors here: it is counted where the tracked method reports it,
+# in the overloading stage below)
+rep("""                    // Where the type check's errors are all held and no stage
+                    // before it found any, they wait for the overloading check,
+                    // whose refusal of a set is reported in their place (fork K1).
+                    List<StaticError> typeErrors = Lists.toJavaList(typeChecker.getErrors());
+                    if (errors.isEmpty() && !typeErrors.isEmpty() &&
+                        Lists.toJavaList(log.held()).containsAll(typeErrors))
+                        heldErrors.addAll(typeErrors);
+                    else
+                        errors.addAll(typeErrors);
                     result = new TypeCheckerResult(ast, errors, typeChecker);""",
-"""                    errors.addAll(Lists.toJavaList(typeChecker.getErrors()));
+"""                    // Where the type check's errors are all held and no stage
+                    // before it found any, they wait for the overloading check,
+                    // whose refusal of a set is reported in their place (fork K1).
+                    List<StaticError> typeErrors = Lists.toJavaList(typeChecker.getErrors());
+                    if (errors.isEmpty() && !typeErrors.isEmpty() &&
+                        Lists.toJavaList(log.held()).containsAll(typeErrors))
+                        heldErrors.addAll(typeErrors);
+                    else
+                        errors.addAll(typeErrors);
                     __mark = probeStage(__all, __unit, "typecheck", errors, __mark);
                     result = new TypeCheckerResult(ast, errors, typeChecker);""")
 
 # the leftover-inference-variable assertion, reached only when there is no error
-rep("""            if( errors.isEmpty() && STypesUtil.assertAfterTypeChecking(result.ast()) )
+rep("""            if( errors.isEmpty() && heldErrors.isEmpty() &&
+                STypesUtil.assertAfterTypeChecking(result.ast()) )
                 bug("Result of typechecking still contains intermediate nodes.\\n" +
                     result.ast());""",
 """            try {
-            if( errors.isEmpty() && STypesUtil.assertAfterTypeChecking(result.ast()) )
+            if( errors.isEmpty() && heldErrors.isEmpty() &&
+                STypesUtil.assertAfterTypeChecking(result.ast()) )
                 bug("Result of typechecking still contains intermediate nodes.\\n" +
                     result.ast());
             } """ + CATCH % "leftover")
@@ -135,21 +159,34 @@ rep("""            if( errors.isEmpty() && STypesUtil.assertAfterTypeChecking(re
 # second well-formedness check, then the overloading checker
 rep("""            errors.addAll(new TypeWellFormedChecker(index, env, typeAnalyzer).check());
             if ( ! errors.isEmpty() ) {
+                errors.addAll(heldErrors);
                 result = addErrors(errors, result);
                 return result;
             }""",
 """            try { errors.addAll(new TypeWellFormedChecker(index, env, typeAnalyzer).check()); } """ + CATCH % "wellformed2" + """
             __mark = probeStage(__all, __unit, "wellformed2", errors, __mark);
             if ( ! errors.isEmpty() && !__all ) {
+                errors.addAll(heldErrors);
                 result = addErrors(errors, result);
                 return result;
             }""")
+# __mark is the size of errors before the check (probeStage returns errors.size() in both
+# modes), so "the check added nothing" is the tracked errors.isEmpty(), and its reading under
+# probe.all, where the earlier stages' errors stay in the list
 rep("""            errors.addAll(new OverloadingChecker(index, env).checkOverloading());
+            // The check's refusal is reported in place of the held errors;
+            // where it refuses nothing, the held errors are reported.
+            if ( errors.isEmpty() )
+                errors.addAll(heldErrors);
             if ( ! errors.isEmpty() ) {
                 result = addErrors(errors, result);
                 return result;
             }""",
 """            try { errors.addAll(new OverloadingChecker(index, env).checkOverloading()); } """ + CATCH % "overloading" + """
+            // The check's refusal is reported in place of the held errors;
+            // where it refuses nothing, the held errors are reported.
+            if ( errors.size() == __mark )
+                errors.addAll(heldErrors);
             __mark = probeStage(__all, __unit, "overloading", errors, __mark);
             if ( ! errors.isEmpty() && !__all ) {
                 result = addErrors(errors, result);

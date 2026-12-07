@@ -39,7 +39,9 @@
 # It is put AHEAD of ProjectFortress/build on the classpath, the technique of
 # perf-probes/prelude/run-all.sh:33-35. A copy of a tracked source goes stale silently,
 # so the checksum of the tracked one is recorded here and the table's "#shadow" line
-# says whether it still matches.
+# says whether it still matches. The StaticChecker copy was refreshed 2026-12-07 to the
+# tracked file at 1a997bf88, which holds the overloading check's held errors, with the same
+# instrumentation points put back; the try/catch wraps the overloading check's call alone.
 #
 # The overloading checker's memo is off (-Dfortress.analyzer.overload.cache=false, read
 # at OverloadingChecker.scala:79), since 2026-09-27 (climb batch 7). The memo reuses a
@@ -65,7 +67,7 @@
 # test_run.py beside this script tests these readings on canned run outputs.
 set -u
 
-STOCK_SHA=16e6e11df9341a67038b7d7cc9f0d7bb5e5a6149019f09e92545a8b646363a0b   # ProjectFortress/src/com/sun/fortress/compiler/StaticChecker.java, 2026-09-22
+STOCK_SHA=3aa230556ec942d78e90535dd61c012d450acfa8950d0569f8ab1e047bed59ab   # ProjectFortress/src/com/sun/fortress/compiler/StaticChecker.java, 2026-12-07
 
 OUT=${1:-}
 if [ -z "$OUT" ] ; then echo "usage: $0 <out-file> [scratch-dir]" >&2 ; exit 1 ; fi
