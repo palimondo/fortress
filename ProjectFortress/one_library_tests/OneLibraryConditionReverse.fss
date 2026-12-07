@@ -1,0 +1,12 @@
+(* Under the one library's selection, a Maybe's reverse is a Condition of its element type, as its component declares. *)
+component OneLibraryConditionReverse
+export Executable
+
+run(): () = do
+    m: Maybe[\ZZ32\] = Just[\ZZ32\](5)
+    r: Condition[\ZZ32\] = m.reverse
+    assert(r.get, 5, "the reverse of Just(5) holds 5")
+    println("PASS")
+end
+
+end
