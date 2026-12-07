@@ -20123,3 +20123,111 @@ rewritten
 rewritten
 
 | 1255 | a widening coercion, `coerce(x: ZZ32) widens = e`, passes the front end and the compiled checker, but the code generator refuses it, 'Don't know how to compile this kind of FnDecl.': the modifiers that it compiles leave out `widens`; walk runs the program | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/conversions-coercions.tex`, "Coercion Declarations" | `ProjectFortress/compiler_tests/XXXWideningCoercionCompiled.test` | the rows-by-reading run | siblings: R-1254. `CodeGen.forFnDecl` throws `sayWhat` where `fnDeclCompilableModifiers` (`ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:3469-3472`, read at `:3544`), getter, setter, io, private, abstract, test and override, does not hold a declaration's modifiers, at af2c33075. For `coerce(x: ZZ32) widens = Wd()` in `object Wd()`, `parser_tests/WideningCoercionModifier.test` typechecks the program, and walk prints PASS. The coercion of `parser_tests/WhereWidensOrCoerces.fss` stops there too. |
+
+### Row 1136
+
+closed by 9dac09d54
+
+| 1136 | the compiled checker keeps with no error the first by place of a tie among the unit's own declarations at a type that holds no value, and refuses the same call through an api, 'Ambiguous call': two generic declarations at excluding bounds, called at a type parameter bounded by both | NEGATIVE-VERIFIED | implementation gap (checker) | `advanced/overloading.tex`, "Principles of Overloading" | `ProjectFortress/compiler_tests/GenericTieInUnitFirstByPlace.test` | climb batch 36 rung K's skeptic | siblings: R-935, R-391. P-181 makes the call a static error, 'Ambiguous call', in the unit as through an api. `head`'s branch `top.forall(ofThisUnit)` (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala:1212-1213` at 61b50cd34) leaves such a tie to the overloading check, which accepts `f[\T extends A\](x: T): ZZ32` beside `f[\T extends B\](x: T): String` for `trait A excludes B`: with B's first, 'Function body has type String, but declared return type is ZZ32.'; through an api, `XXXGenericTieImportedAmbiguous`. The plain test pins the first by place. Walk loads and runs the set in both orders. |
+
+### Row 1145
+
+closed by 9dac09d54
+
+| 1145 | of a program that it refuses, the compiled checker reports the error that the first declaration by place leads to, not the decided one's: `f[\T\](x: T): T` beside `f[\U\](x: Box[\U\]): U` gives the call's 'Right-hand side has type ZZ32' in one order and the Return Type Rule's error in the other | NEGATIVE-VERIFIED | implementation gap (checker) | `advanced/overloading.tex`, "Principles of Overloading" | `explorations/compile-ladder/climb-batch-36/probes/tie-rule/DecA.fss` | climb batch 36 tie-rule review | P-181: the order of declarations never decides; the error reported follows the decided declaration. `DecA.fss`, with `f[\T\]` first: 'Right-hand side has type ZZ32, but declared type is Box[\ZZ32\].', its only error; `DecB.fss`, the other order: 'the return type of [\U\]Box[\U\]->U ... should be a subtype of the return type of [\T\]T->T'. `Functionals.scala:1019-1024` at 61b50cd34 keeps the first by place. Walk gives one error in both orders, at run time. |
+
+### Row 1144
+
+closed by 9dac09d54
+
+| 1144 | the compiled checker's choice among a value's applicable coercions into one type follows the JVM's identity hashes: `object K` with coercions from `S`, `T` and `V`, at `m: M = Vo`, names `coerce_K:(T)` by default and `coerce_K:(S)` under `-XX:hashCode=2` | NEGATIVE-VERIFIED | implementation gap (checker) | `advanced/overloading.tex`, "Coercion and Overloading Resolution" | `explorations/compile-ladder/climb-batch-36/probes/tie-rule/CoCovA.fss` | climb batch 36 tie-rule review | siblings: R-996, R-391. P-181: a rule decides a call, or it is a static error; a tie among coercions is decided by a rule, the cover, or refused as 'Ambiguous coercion'. `CoercionOracle.scala:363-383` at 61b50cd34 takes the head of a list built from a hash set of `Coercion`s, which override no `hashCode`. The named method dispatches again, so both paths print 'coercion from V': only the method named changes (`javap -c` of the class `CoCovA`, its `run`). |
+
+### Row 1142
+
+closed by 9dac09d54
+
+| 1142 | two on-demand imports of one signature pass the compiled checker, and the code generator stops: `import A.{...}` and `import Z.{...}`, each api declaring `pick(x: ZZ32): String`, 'Likely bug in static analysis, apparently malformed overload set not rejected' | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/components/source-code.tex`, "Import Statements" | `explorations/compile-ladder/climb-batch-36/probes/tie-rule/DupDem.fss` | climb batch 36 tie-rule review | siblings: R-813, R-814. P-181: two imports of one signature are refused as duplicates, by the No Duplicates Rule, as the checker refuses them imported by name, 'There are multiple declarations of pick with the same parameter type: ZZ32'. The checker keeps the first by place with no error. Apis `DupApiA` and `DupApiZ` beside it in the folder. Walk runs it: 'body of DupApiZ'. |
+
+### Row 1150
+
+closed by 9dac09d54
+
+| 1150 | a component's own top-level declaration at a library boolean operator's parameter types is not refused statically: the code generator stops, 'malformed overload set not rejected' (`opr XOR(a: Boolean, b: Boolean)` under either library, `opr NAND` under the one); walk runs the component's own | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/components/source-code.tex`, "Import Statements" | none | climb batch 36b rung B's skeptic | siblings: 237, 814, 1142. The declarations that a component declares or imports must satisfy the overloading rules (`Specification/basic/components/source-code.tex:257-259`), so the pair breaks the No Duplicates Rule (`advanced/overloading.tex:548-549`); the code generator's message is a late form of the rule's refusal; walk's departure is row 237. A program declaring `opr XOR(a: Boolean, b: Boolean): Boolean = false` and printing `t XOR t`: `fortress compile` on the base under the prelude, and on rung B under the one library, 'Likely bug in static analysis, apparently malformed overload set not rejected for SkOwnXor..XOR(a:Boolean, b:Boolean):Boolean'; walk on both prints 'own XOR: false'. |
+
+### Row 780
+
+closed by b4361557d
+
+| 780 | under walk, two generic functional methods of a generic trait, one inside the other, stop at an extending object's first instance, 'at least one pair of parameters must have excluding types': `which[\T extends Shape\](self, x: T)` beside `which[\U extends Round\](self, x: U)` in `Holds[\S\]` | NEGATIVE-VERIFIED | implementation gap (walk) | `advanced/overloading.tex`, "Declarations with Static Parameters" | `ProjectFortress/tests/XXXGenericTraitFunctionalMethodsNestedWalk.fss` | climb batch 18 rung W's skeptic | siblings: R-779, R-723, R-724, R-1125. The object's overloaded method `which` holds both symbolic instances since climb batch 36's rung G keys generic methods by their bounds (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Constructor.java:388` at 750e37dea6, `OverloadedMethod`); walk does not read the pair on its declared domains, and the parameter check refuses it. Before, the two shared one key, and the call on a `Circle` gave "shape". Two dotted generic methods so nested there run. Without static parameters the pair is 779. The compiled path stops at compile with R-724's 'ClassCastException'. |
+
+### Row 1139
+
+closed by b4361557d
+
+| 1139 | under walk, an object that inherits two generic dotted methods of one name from two traits, neither more specific and none at their meet, loads and runs, where the Meet Rule refuses it: `tb[\U extends Number\](y: U)` in `Ta`, `tb[\U extends ZZ32\](y: U)` in `Tb`, `object Both extends { Ta, Tb }` | NEGATIVE-VERIFIED | implementation gap (walk) | `advanced/overloading.tex`, "Meet Rule" | `ProjectFortress/tests/XXXGenericMethodBoundsInheritedNoMeetWalk.fss` | climb batch 36 review | siblings: R-1133, R-1134, R-780. The Meet Rule for dotted methods asks for a declaration that `Both` provides at the meet of `(Ta, U extends Number)` and `(Tb, U extends ZZ32)` (`Specification/advanced/overloading.tex:411-430`); there is none. The compiled checker refuses the object under both libraries, 'Invalid overloading of tb in object Both' (`explorations/compile-ladder/climb-batch-36/gate/suite-compiled/verdicts.tsv:280-281`). The expected failure asserts walk's refusal at load, 'Invalid overloading of tb' (its `.test`); walk loads the set and runs it, `Both.tb(n)` 3 for a `ZZ32`. On b5a758846 walk loaded the set too and dropped one of the two. |
+
+### Row 1133
+
+closed by b4361557d
+
+| 1133 | under walk, generic dotted methods of one name that differ only in their bounds, neither domain inside the other's, are refused at load where a third covers the overlap: `m[\A extends ZZ32, B extends Number\](x: A, y: B)` beside `m[\A extends Number, B extends ZZ32\]` and one bounded by `ZZ32` twice | NEGATIVE-VERIFIED | implementation gap (walk) | `advanced/overloading.tex`, "Declarations with Static Parameters" | `ProjectFortress/tests/XXXGenericMethodBoundsMeetWalk.fss` | climb batch 36 rung G's skeptic | siblings: R-1125, R-779. 'at least one pair of parameters must have excluding types': `methodPairValid` reads two symbolic instances only where one declared domain lies inside the other (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java:1126` at 750e37dea6), and the Meet Rule's readers `genericMeetCovered` and `domainsExcludeTogether` read `FGenericFunction` only (`:1457`, `:1203`). The same three top-level functions load and answer 1, 2 and 3; the compiled checker accepts the object. On the base the three shared one key, and a call stopped, 'Meet(ZZ64, ZZ32) not a singleton'. |
+
+### Row 1134
+
+closed by b4361557d
+
+| 1134 | under walk, an object's generic dotted method bounded by its own component's type, beside an inherited one bounded by an api's type of the same simple name, is read as the inherited one's redeclaration: the trait's is dropped, and a call on the api's type stops, 'Meet(Foo, Foo) not a singleton' | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/traits.tex`, "Method Declarations" | `ProjectFortress/tests/XXXGenericMethodBoundSameNameWalk.fss` | climb batch 36 rung G's skeptic | siblings: R-1125, R-762. The key writes a bound's names without their apis (`Constructor.genericKey`, `BoundWriter`, `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Constructor.java:956` at 750e37dea6), so the two share one key; by reading, each key's symbolic instantiation is made in the object's environment (`:216`), where the trait's `Foo` names the object's type, so a key that wrote the api would not part them alone. Alike on the base, whose key read no bound. The compiled checker reads two declarations there, one bounded by each `Foo`. |
+
+### Row 1123
+
+closed by b4361557d
+
+| 1123 | under walk, of two generic functional methods of one name and arity in an object, excluding at a plain parameter, the second is never chosen: `fm(O, 4, "a")` stops, 'Failed to find any matching overload', for `fm[\T\](self, x: T, z: ZZ32)` beside `fm[\T\](self, x: T, z: String)` | NEGATIVE-VERIFIED | implementation gap (walk) | `advanced/overloading.tex`, "Declarations with Static Parameters" | `ProjectFortress/tests/XXXGenericFunctionalMethodsExcludingWalk.fss` | climb batch 35b rung L | siblings: R-1057, R-779, R-780, R-724. Before 84ca5ae101 both calls stopped, 'Cannot find definition for method fm[...] given receiver O', as R-1057's dotted pair did; since, `fm(O, 4, 5)` runs, and the call over a String fails in `OverloadedMethod.getApplicableMethod`, from `FunctionalMethod.getApplicableClosure` (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/FunctionalMethod.java:64` at 84ca5ae101), also when it comes first; not traced further. Two such methods of two numbers of parameters run (`GenericMethodOverloadSetWalk`). Compiled, the compile stops with R-724's ClassCastException. |
+
+### Row 1138
+
+closed by d6d3485be
+
+| 1138 | on the compiled path a narrowing bridge in a generic trait's class forwards to the trait's own method at a descriptor where a parent's binding of a static parameter of the same name replaces the trait's own: a call at the parent's signature dies, 'NoSuchMethodError', as `copy` of a `Vector` | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/traits.tex`, "Method Declarations" | ProjectFortress/compiler_tests/XXXNarrowingBridgeTargetParameterName.test | climb batch 36 rung C's skeptic | siblings: R-1091, R-643. `Par[\T extends Par[\T,E\], E\]` gives `tab(f: ZZ32 -> E): T` a body; `Ar[\T\] extends Par[\Ar[\T\], T\]`; `Vc[\T\] extends Ar[\T\]` narrows `tab` to `Vc[\T\]`. Ar's `cp` calls `self.tab` on a `Vco[\ZZ32\]`, and Vc's class of default methods calls `Vc⟦ZZ32⟧.tab(Arrow⟦ZZ32,Ar⟦ZZ32⟧⟧)` answering `Vc⟦Ar⟦ZZ32⟧⟧`, on b5a758846d and after rung C; with Vc's parameter named `U` it runs. `Vector`'s bridge for `StandardMutableArrayType`'s `tabulate` (`Library/FortressLibrary.fss:2576`, `:2791`) does the same. Walk runs both. Workaround: name the trait's parameter apart from the parent's. |
+
+### Row 1137
+
+closed by d6d3485be
+
+| 1137 | on the compiled path a function expression in an object's generic method that reads a getter of `self` fails the JVM's verification where the method is called through a value of a trait's type: the closure holds `self` at the trait's type, 'VerifyError: Bad type on operand stack' | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/expressions/function.tex`, "Function Expressions" | ProjectFortress/compiler_tests/XXXGenericMethodClosureSelfThroughTrait.test | climb batch 36 rung C | The closure's class takes `self`'s type as its last static parameter (`public final ☃ self` in the template of `fn@11`), and the instance made at `p.gen[\ZZ32\](…)` for `p: Gen[\ZZ32\]` gives it `Gen⟦ZZ32⟧`, while its body calls `Holder.g` by `invokevirtual` (7c7b040927); with `p: Holder` it runs. Against the one library `SimpleIndexValuePairs.generate` (`Library/FortressLibrary.fss:4056`) does the same, so `BIG AND` over `xs.zip[\ZZ32\](ys)` of two lists dies (`one_library_tests/XXXOneLibraryRunConditionalReduction.test`); that closure's bytecode is the base's (b5a758846d). Walk runs both. Workaround: call the method through the object's type. |
+
+### Row 1149
+
+closed by d6d3485be
+
+| 1149 | compiled against the one library, a string subscripted by a left-bounded implicit range, `s[2:]`, compiles and dies at run time, 'AbstractMethodError: Receiver class RangeInternals$LeftScalarRange does not define or inherit ... left()', where walk answers the rest of the string | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/expressions/ranges.tex`, "Ranges" | `ProjectFortress/one_library_tests/XXXOneLibraryRunOpenRangeSubscript.test` | climb batch 36b rung F's skeptic | siblings: R-1140. `LeftScalarRange` declares `getter left(): Just[\ZZ32\]` (`Library/RangeInternals.fss:682`) where `Range` declares `abstract getter left(): Maybe[\I\]` (`Library/FortressLibrary.fsi:2328`), and `ScalarRangeWithLeft`'s `maxLeft` calls `other.left` (`Library/RangeInternals.fss:672`): the class answers `left()` at `Just` only. The same on the base. `String.beyond`'s `self[(n+1):]` (`Library/FortressLibrary.fss:4672`) meets it, so compiled `strToFloat` dies. Not traced further. Batch 36b's gate, step 7: also tests/StrictEquivalenceRuleWalk.fss, at CompactFullParScalarRange's left(). |
+
+### Row 1167
+
+closed by c199610c6
+
+| 1167 | the one library's `Condition` api leaves out `getDefault`, which its component declares on `Condition` and which `Just` and `Nothing` declare: against the one library the checker refuses `n.getDefault(7)` for `n: Maybe[\ZZ32\]`, 'No such method Maybe[\ZZ32\].getDefault.', which walk runs | NEGATIVE-VERIFIED | library bug (library) | `basic/components/source-code.tex`, "Import Statements" | `ProjectFortress/tests/ExclusionRemainderRungH.fss` | climb batch 37b review | siblings: R-579. `Library/FortressLibrary.fss:1741` gives `Condition` `getDefault(e:E): E`; `Library/FortressLibrary.fsi:1015-1044`, `Condition`, declares no `getDefault`, and `Maybe`'s api (`:1078-1087`) none, while `Just`'s and `Nothing`'s do (`:1094`). The prelude's `Condition` declares it abstract (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:626`). Climb batch 37b's gate, step 7, under the one library: `tests/ExclusionRemainderRungH.fss:89`. Device: `Condition`'s api states `getDefault(e:E): E`. |
+
+### Row 1168
+
+closed by c199610c6
+
+| 1168 | against the one library the compiled checker refuses `QuickCheck`, a library component that no stage checks: `GenGenerator`'s `generate` answers `Generator[\(K, V)\]` where the `Gen[\Map[\K,V\]\]` it extends declares `Map[\K,V\]` | NEGATIVE-VERIFIED | library bug (library) | `advanced/overloading.tex`, "Declarations with Static Parameters" | `ProjectFortress/tests/GenZZPerturbWalk.fss` | climb batch 37b review | siblings: R-1095, R-1096. Climb batch 37b's gate, step 7, the program under the one library: 15 errors, among them 'For generate, the return type of (QuickCheck.GenGenerator[\(K, V),Map.Map[\K,V\]\], QuickCheck.TestContext)->Generator[\(K, V)\] @ Library/QuickCheck.fsi:112:5-43 should be a subtype of the return type of ... @ Library/QuickCheck.fsi:91:5-96:35'. Walk runs the program. |
+
+### Row 1254
+
+closed by c199610c6
+
+| 1254 | the parser refuses the `where` constraint `T widens or coerces U`, 'Syntax Error' at `coerces`, on both paths: its alternative `Type widens Type` comes first and takes `or` as the second type, so the alternative written for the form is never reached | NEGATIVE-VERIFIED | implementation gap (parser) | `basic/conversions-coercions.tex`, "Coercion Declarations" | `ProjectFortress/parser_tests/XXXWhereWidensOrCoerces.test` | the rows-by-reading run | siblings: R-1237, R-1255. `WhereConstraint` in `ProjectFortress/src/com/sun/fortress/parser/MayNewlineHeader.rats` lists `a1:Type w widens w a2:Type` before `a1:Type w widens w or w coerces w a2:Type`, at eb486e094. `bin/fortress compile` and walk on the test's program both give 'Syntax Error' at the column of `coerces`. The specification's own example, `Vector[\T\]`'s `coerce[\S extends Number\](x: Vector[\S\]) where {T widens or coerces S}`, stops there too. That `or` is read as a type is inferred from the column, not traced. |
+
+### Row 1160
+
+closed by c199610c6
+
+| 1160 | the walk harness's `load_` keys do not count a refusal of the parser's syntax check, as 'Object method n lacks a body.', as a refusal at load: it reports 'Failed after load', so no plain walk test can assert such a refusal | NEGATIVE-VERIFIED | packaging (tests) | silent | none | climb batch 37 rung P | `FileTests.InterpreterTest.thrownAtLoad` (`ProjectFortress/src/com/sun/fortress/tests/unit_tests/FileTests.java:875-885`) counts only a `StaticError` in the cause chain or a frame of `Driver.evalComponent`; the syntax check's error reaches it as a `ProgramError` of the parse. Run: `harness-one.sh` on a walk test whose `.test` holds `load_exception_contains=Object method n lacks a body.`: ' Failed after load'. Workaround: assert the refusal as a compiled test, as `compiler_tests/XXXObjectMethodAfterObjectExpr.test`. |
+
+### Row 1120
+
+closed by c199610c6
+
+| 1120 | the specification's overview gives `NOTEQUIV`, `NOTSUBSET` and `NOTSUBSETEQ` as ASCII shorthands for `≢`, `⊄` and `⊈`, which the operators appendix that it defers to does not give; both paths follow the appendix and refuse `t NOTEQUIV f` for two booleans, 'Operator NOTEQUIV is not defined.' | NEGATIVE-VERIFIED | implementation gap (specification) | `preliminaries/overview.tex`, "Rendering"; `appendices/ascii-to-unicode.tex`, "Converting Restricted Words" | ProjectFortress/tests/NotEquivShorthandWalk.fss | climb batch 35b rung E's skeptic | siblings: R-184. The overview (`Specification/preliminaries/overview.tex:401-405`) defers to the ASCII appendix (`:422-423`), which gives operators' short names by the operators appendix (`ascii-to-unicode.tex:218-224`): `NEQV`, `NSUBSET`, `NSUBSETEQ` (`operators.tex:452`, `:643`, `:645`). The team's later word, its 2012 restart, puts them there too (`Documentation/Specification/Prose/Language/lexical-structure.tick:585-589`). The parser follows it (`ProjectFortress/src/com/sun/fortress/parser_util/precedence_resolver/operators.txt:210`, `:352`, `:354`). Repair: the overview's entries revised. Workaround: `NEQV` or `≢`. |
