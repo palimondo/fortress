@@ -951,9 +951,9 @@ public class Constructor extends NonPrimitive {
         @Override public void forVarType(VarType that) { if (!atPosition(that.getName())) super.forVarType(that); }
         @Override public void forIntRef(IntRef that) { if (!atPosition(that.getName())) super.forIntRef(that); }
         @Override public void forBoolRef(BoolRef that) { if (!atPosition(that.getName())) super.forBoolRef(that); }
-        // A name is written without its api, so that a type that one component
-        // declares and another names through the api is written alike in both.
-        @Override public void forAPIName(APIName that) {}
+        // A name is written with its api, so that a component's own type and an
+        // api's type of the same simple name are written apart.
+        @Override public void forAPIName(APIName that) { w.append(' ').append(that.getText()); }
         // A node's information, its span among it, is not its form.
         @Override public void forSpanInfo(SpanInfo that) {}
         @Override public void forExprInfo(ExprInfo that) {}

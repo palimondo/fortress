@@ -1,5 +1,5 @@
 (* An object's generic dotted method bounded by its own component's type beside an inherited one bounded by an api's type of the same simple name is an overload, not a redeclaration, and each call runs the declaration whose bound holds its argument (traits.tex, section "Method Declarations"; overloading.tex, section "Declarations with Static Parameters"). *)
-component XXXGenericMethodBoundSameNameWalk
+component GenericMethodBoundSameNameWalk
 import BoundSameNameTrait.{Wd, fooHere}
 export Executable
 

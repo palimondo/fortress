@@ -1,0 +1,15 @@
+(* An object's generic dotted method bounded by an api's type that it imports redeclares the inherited one of the api's trait at that bound, so it hides it and each call runs the object's (traits.tex, section "Method Declarations"). *)
+component GenericMethodBoundRedeclaredThroughApiWalk
+import BoundSameNameTrait.{Wd, Foo, fooHere}
+export Executable
+
+object Obj extends Wd
+    m[\V extends Foo\](y: V): ZZ32 = 3
+end
+
+run(): () = do
+    assert(Obj.m(Foo), 3, "the api's Foo takes the object's redeclaration")
+    assert(Obj.m(fooHere()), 3, "the api's Foo made in its own component takes the object's redeclaration")
+end
+
+end
