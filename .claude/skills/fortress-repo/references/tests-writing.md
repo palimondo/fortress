@@ -91,7 +91,7 @@ If your brief does not let you edit the original tree, say in your report which 
 ## The order: the test, its failure, the fix, the pass
 
 1. Write the test, with a plain name. Write the essence of the defect as a clean, minimal program, not the shape in which a probe met it.
-2. Run the test's program through the harness before you run it any other way. In that Bash call, echo a line that starts `Expected failure:` before the harness command. In that line, say how the harness should report the failure. Then see the test fail that way through the harness (`harness-one.sh` or `junit.sh`, `tests-running.md`) on the base's code. Do this in a run that ends before you first build or compile your edit. Under walk, do it before you edit a library source that the test reads. If your tree already holds the fix, run the test on the old code, as `worktrees.md`, "Running the old code", says. If the test passes, or fails another way, find out why and correct it before you make the fix. Then echo the expected failure again in the Bash call that runs the test again. If the run meets a second defect, record it as "How a defect is recorded" says.
+2. Run the test's program through the harness before you run it any other way. If your tree already holds the fix, first run the test on the old code instead, as `worktrees.md`, "Running the old code", says. In that Bash call, echo a line that starts `Expected failure:` before the command. In that line, say how the harness should report the failure, or, for a walk run on the old code, what the run should print and its exit code. Then see the test fail that way on the base's code (`harness-one.sh` or `junit.sh`, `tests-running.md`). Do this in a run that ends before you first build or compile your edit. Under walk, do it before you edit a library source that the test reads. If the test passes, or fails another way, find out why and correct it before you make the fix. Then echo the expected failure again in the Bash call that runs the test again. If the run meets a second defect, record it as "How a defect is recorded" says.
 3. Make the fix. See the test pass in your last run after your last change of code.
 
 The test needs no commit of its own. A test that comes with no fix has no failing run: see it pass through the harness.
@@ -122,7 +122,7 @@ Show the first `XXX` test that your change adds, and only the first, working thr
 If your change fixes a defect that has a gated `XXX` test, the fix turns that test red. To find such a test, search the gap ledger (`records.md`): a row's reproducer names it. Also list the `XXX` files: `git ls-files 'ProjectFortress/*XXX*'`. Then promote it:
 
 1. Before you edit the code, remove the prefix: give the test a plain name by its topic. Rename each file with `git mv` (`committing.md` gives the commit), or with `mv` if the file is not committed yet. Rename each `XXX` name inside: the `component` line, and in a compiled test the `tests=` lines and keys. Change a run-time pair as below.
-2. See the plain-named test fail through the harness on the base's code, as "The order", step 2, says.
+2. See the plain-named test fail on the base's code, as "The order", step 2, says.
 3. Make the fix and see the test pass.
 
 A run-time pair keeps its three files, renamed without `XXX`. For example, `compiler_tests/NatRtTask` was promoted so in `fd5cb4864`:
