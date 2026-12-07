@@ -1,0 +1,4 @@
+# An object expression's setter whose parameter type differs from its getter's return type is refused.
+tests=ObjectExpressionSetterGetterType
+typecheck
+typecheck_err_contains=The parameter type of a setter must be

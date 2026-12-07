@@ -1,0 +1,18 @@
+(* An object expression's setter whose parameter type is not the return type of its getter of the same name is refused, as in a named object. *)
+component ObjectExpressionSetterGetterType
+export Executable
+
+trait A
+  getter g(): ZZ32
+end
+
+mk(): A = object extends A
+  getter g(): ZZ32 = 1
+  setter g(v: String): () = ()
+end
+
+run(): () = do
+    println(mk().g)
+  end
+
+end

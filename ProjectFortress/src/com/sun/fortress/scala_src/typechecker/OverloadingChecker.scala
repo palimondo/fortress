@@ -471,25 +471,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                                                None)
             staticParamsInScope = toListFromImmutable(traitOrObject.staticParameters)
             val oracle = new OverloadingOracle()(typeAnalyzer)
-            /* The parameter type of a setter must be the same as the return type
-             * of a getter with the same name, if any.
-             */
-            for ( f <- toSet(traitOrObject.setters.keySet) ) {
-                if ( traitOrObject.getters.keySet.contains(f) ) {
-                    val getter = traitOrObject.getters.get(f)
-                    // Setter declarations are guaranteed to have a single parameter.
-                    val param = traitOrObject.setters.get(f).parameters.get(0)
-                    val span = getter.getSpan
-                    if ( param.getIdType.isSome ) {
-                        if (! isTrue(typeAnalyzer.equivalent(NU.optTypeOrPatternToType(param.getIdType).unwrap,
-                                                      getter.getReturnType.unwrap))(typeAnalyzer) )
-                            error(span,
-                                  "The parameter type of a setter must be " +
-                                  "the same as\n    the return type of a getter " +
-                                  "with the same name, if any.")
-                    }
-                }
-            }
+            checkSetters(traitOrObject)
 
             val tt = STypesUtil.declToTraitType(traitOrObject.ast)
 	        // the methods the trait or object provides, by the traits chapter's inheritance
@@ -506,6 +488,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
             typeAnalyzer = typeAnalyzer.extend(sparams, None)
             staticParamsInScope = sparams
             val oi = IndexBuilder.buildObjectExprIndex(oe)
+            checkSetters(oi)
             val tt = STypesUtil.declToTraitType(oi.ast)
             objectExprChecked = Some(tt)
             checkProvider("object expression", tt, allMethodsOfObjectExpr(oi, typeAnalyzer), Some(oi),
@@ -516,6 +499,27 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
           }
         toJavaList(errors)
     }
+
+    /* The parameter type of a setter of the trait, object or object expression ti must be
+     * the same as the return type of a getter with the same name, if any.
+     */
+    private def checkSetters(ti: TraitIndex): Unit =
+            for ( f <- toSet(ti.setters.keySet) ) {
+                if ( ti.getters.keySet.contains(f) ) {
+                    val getter = ti.getters.get(f)
+                    // Setter declarations are guaranteed to have a single parameter.
+                    val param = ti.setters.get(f).parameters.get(0)
+                    val span = getter.getSpan
+                    if ( param.getIdType.isSome ) {
+                        if (! isTrue(typeAnalyzer.equivalent(NU.optTypeOrPatternToType(param.getIdType).unwrap,
+                                                      getter.getReturnType.unwrap))(typeAnalyzer) )
+                            error(span,
+                                  "The parameter type of a setter must be " +
+                                  "the same as\n    the return type of a getter " +
+                                  "with the same name, if any.")
+                    }
+                }
+            }
 
     /* The overloading, return type and override checks of the methods that the trait or
      * object tt provides, of the gathered methods; self, tt's index where the trait table does
