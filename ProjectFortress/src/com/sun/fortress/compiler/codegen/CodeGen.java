@@ -814,6 +814,19 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     }
     private void generateForwardingFor(Functional from_fnl, Functional to_fnl, boolean forward_to_non_overload,
             StaticTypeReplacer inst, TraitType fromTrait, TraitType toTrait, boolean narrowing) {
+        generateForwardingFor(from_fnl, to_fnl, forward_to_non_overload, inst, inst, fromTrait, toTrait, narrowing);
+    }
+
+    /*
+     * The same, where to_inst, in place of inst, gives the instance of to_fnl's types: null
+     * where to_fnl is a declaration of the current trait or object itself, whose types name
+     * its own static parameters, as its class does.  inst names the parent's static
+     * parameters, so applied to such a declaration it replaces one of the type's own
+     * parameters that has a parent's parameter's name.
+     */
+    private void generateForwardingFor(Functional from_fnl, Functional to_fnl, boolean forward_to_non_overload,
+            StaticTypeReplacer inst, StaticTypeReplacer to_inst, TraitType fromTrait, TraitType toTrait,
+            boolean narrowing) {
         debug("generateForwarding: from ", from_fnl, " to ", to_fnl);
         IdOrOp name = from_fnl.name();
         if (!(from_fnl instanceof HasSelfType))
@@ -860,9 +873,11 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             // Think inst is unnecessary for self-forwarding
             if (inst != null) {
                 fromReturnType = inst.replaceIn(fromReturnType);
-                toReturnType = inst.replaceIn(toReturnType);
                 fromParamType = paramTypeAtInstance(fromParamType, inst);
-                toParamType = paramTypeAtInstance(toParamType, inst);
+            }
+            if (to_inst != null) {
+                toReturnType = to_inst.replaceIn(toReturnType);
+                toParamType = paramTypeAtInstance(toParamType, to_inst);
             }
             
             String from_sig = NamingCzar.jvmSignatureFor(
@@ -1683,7 +1698,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                         mv.visitEnd();
                         
                     } else {
-                        generateForwardingFor( super_func, narrowed_func, false, super_inst, currentTraitObjectType, currentTraitObjectType, true); // swapped
+                        generateForwardingFor( super_func, narrowed_func, false, super_inst, null, currentTraitObjectType, currentTraitObjectType, true); // swapped
                     }
                     continue;
                 }

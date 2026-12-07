@@ -1,5 +1,5 @@
 (* A method of a generic trait called at its parent's signature runs the narrowing declaration of a trait below, where the parent's self-type parameter and the trait's own parameter have one name. *)
-component XXXNarrowingBridgeTargetParameterName
+component NarrowingBridgeTargetParameterName
 export Executable
 
 trait Par[\T extends Par[\T,E\], E\]
