@@ -2,17 +2,19 @@
 
 This part gives the rules of revived Fortress where they differ from the team's Fortress and from Java, Scala, Haskell or Julia. A rule holds on both paths unless it names one. A sentence that names a POSITIONS entry (P-N) states a decision of the curator. A sentence without one states a fact of the tree: build on it, but do not cite it as a decision.
 
-The team's later decision wins over its earlier one (P-26), so the type papers (`Papers/`) win over the Working Draft. The Working Draft is the unrevised specification, in `Specification-1.0-frozen/`. Do not copy its examples that the revised text marks "Not allowed": they break the exclusion rule (P-97). An old note of the team, a team test and your training can be right about the team's walk and wrong here.
+The team's later decision wins over its earlier one (P-26), so the type papers (`Papers/`) win over the Working Draft. The Working Draft is the unrevised specification, in `Specification-1.0-frozen/`. Do not copy its examples that the revised specification, `Specification/`, marks "Not allowed": they break the exclusion rule (P-97). An old note of the team, a team test and your training can be right about the team's walk and wrong here.
 
-Where walk and the compiled path differ, or either departs from a rule here, the path has a defect, not a rule (P-180). Record or fix it as `tests-writing.md`, "How a defect is recorded", says. If no rule here decides the case, explore it. A program that one path accepts is not proven valid. Walk's load check also refuses some valid programs. Before you change code to pass walk, find the case in `interpreter.md`, "What walk checks".
+A path that departs from a rule here has a defect. Where the two paths differ, the difference is a defect, not a rule (P-180). Record or fix it as `tests-writing.md`, "How a defect is recorded", says. If no rule here decides the case, explore it. A program that one path accepts is not proven valid. Walk's load check also refuses some valid programs. Before you change code to pass walk, find the case in `interpreter.md`, "What walk checks".
 
 A ledger row (R-N) is a row of the gap ledger. It holds a defect, or a case that no rule decides yet. A FACTS entry (F-N) cited in place of a row names a known defect too: test it as one with a row, and cite the entry. A line that opens "Silent defect" names a defect that gives no error and that any worker can meet.
 
-The rules hold for the one library, which walk runs and `fortress compile` reads with `FORTRESS_LIBRARY=one`. Until the switch-over, a compile without it checks against the compiler's prelude, which lacks much of "Numbers": `QQ`, `Index`, `/` except at `RR64`, and some conversions and powers. `compiler.md`, "The compiler's prelude, until the switch-over", lists the gaps. Do not fix them in the prelude.
+The rules hold for the one library, which walk runs and `fortress compile` reads with `FORTRESS_LIBRARY=one`. Until the switch-over, a compile without it checks against the compiler's prelude, which lacks rules of "Numbers" and "Traits and objects": `QQ`, `Index`, `=` over `Any`, `/` except at `RR64`, and some conversions and powers. `compiler.md`, "The compiler's prelude, until the switch-over", lists the gaps. Do not fix them in the prelude.
 
 ## Dispatch and overloading
 
-**Overloads may differ in their static parameters (P-45).** An example is `ident[\T extends Shape\](x: T): T` beside `ident[\T extends Round\](x: T): T`, which the Working Draft refuses. A declaration's declared domain is the set of argument types that its parameter types accept at some instance within their bounds. The overloading rules of `SKILL.md` apply to declared domains. The more specific declaration's return type must fit at every instance that the argument types allow. The most specific declaration runs, whatever the order of the declarations: not the first case written, as in a Scala or Haskell match.
+**Overloads may differ in their static parameters (P-45).** An example is `ident[\T extends Shape\](x: T): T` beside `ident[\T extends Round\](x: T): T`, which the Working Draft refuses. A declaration's declared domain is the set of argument types that its parameter types accept at some instance within their bounds. The overloading rules of `SKILL.md` apply to declared domains. The more specific declaration's return type must be a subtype of the other's at every instance that the argument types allow. The most specific declaration runs, whatever the order of the declarations: not the first case written, as in a Scala or Haskell match.
+
+**Where declarations have static parameters, exclusion is read over the whole tuple of parameter types (P-152).** `interpreter.md`, "What walk checks", gives the detail.
 
 **Two functional methods with equivalent parameter types are duplicates, wherever `self` stands.** Both paths also refuse these (P-149):
 
@@ -33,6 +35,8 @@ The rules hold for the one library, which walk runs and `fortress compile` reads
 
 **`override` widens.** An `override` overrides an inherited declaration only if the inherited parameter types are strictly narrower than its own. To replace one at its own parameter types, declare it again without `override`. An `override` in a trait also overrides in every type below it. The overriding return type must be a subtype. Both paths refuse an `override` that overrides nothing, so under walk a Java-style `override` in the library stops every program.
 
+**A `comprises` clause speaks of values (P-60), and bodies that together cover an inherited abstract method's parameter types define it (P-147).** `interpreter.md`, "What walk checks", gives both.
+
 **In a self-typed trait, `self` is the trait met with its parameter (P-146).** A trait `T` is self-typed if both conditions hold:
 
 - `T` has no `comprises` clause, or one that lists only `...`;
@@ -51,13 +55,19 @@ In `T`'s bodies, `self` has the intersection type of `T[\X\]` and `X`. So `floor
 
 Two string literals of one text are one object (P-171). `≡` (`EQV`) and `≢` (`NEQV`) are logical equivalence and its negation on booleans, and a type error on other values. So for a value object `V` without its own `=`, `V(s) = V(t)` is `false` for equal strings from two computations, unlike a Scala case class. Give the value object an `=`, or compare the parts. A string's `=` compares text. **Silent defect (R-923):** the library declares `=` on pairs and triples only, so `(s, 1, 2, 3) = (t, 1, 2, 3)` is `false`.
 
+**Pairs, triples and lists are ordered only where their element types are (P-154).** `library.md` gives the bounds.
+
 ## Static parameters, `where` clauses and sizes
+
+**A type parameter that a call does not fix takes its bound (P-48).** Only the checker gives a call written as an argument the enclosing call's context (P-51; `compiler.md`, "The checker's gaps", "Inference:"). So in a program for both paths, write that call's static arguments (R-705).
+
+**Sizes are compared by their written form (P-55):** `2 3` is `6`, but `s0 s1` is not `s1 s0` (`compiler.md`, "The checker's gaps", "Sizes:").
 
 **Three `where` forms are built (P-151):**
 
 - conditional extension, an `extends` entry under a `where` clause of trait constraints alone, which holds only where they hold;
-- a function's or method's condition on its own static parameters, checked at the call;
-- a `where`-clause variable in a `comprises` clause.
+- a function's or method's condition on its own static parameters, or a method's on its trait's, checked at the call;
+- a `where`-clause variable in a `comprises` clause, as `E` in `AnyList comprises List[\E\] where [\E\]`.
 
 `compiler.md`, "The checker's gaps", gives the detail. **Silent defects:**
 
@@ -69,7 +79,7 @@ Two string literals of one text are one object (P-171). `≡` (`EQV`) and `≢` 
 
 **The number types are flat siblings (P-43).** Seven are value objects (P-178): `ZZ32`, `ZZ64`, `ZZ`, `NN32`, `NN64`, `RR32` and `RR64`. `QQ` is a trait whose values are the value object `Ratio` (P-166). Declare a program's own number type below `Number` (P-160). An object below one of the seven is refused: walk says 'Attempt to extend object type ZZ32', the checker 'Invalid type in extends clause: ZZ32'.
 
-**The team's `Int`, `Long`, `Float`, `BigNum` and `UnsignedLong` do not exist.** Each is undefined: 'Float is undefined.' Write `ZZ32` for `Int`, `ZZ64` for `Long`, `RR64` for `Float`, `ZZ` for `BigNum` and `NN64` for `UnsignedLong`. A `typecase` arm at a name that names no type gets the same message. Write an arm over every value as `x: Any =>`: the team's `x =>` reads `x` as a type and is refused. **Not settled (R-1064):** in a tuple arm, an undefined name binds any element, with no message, so under walk `(NoSuchType, ZZ32) =>` takes `("s", 3)`.
+**The team's `Int`, `Long`, `Float`, `BigNum` and `UnsignedLong` do not exist.** Each is undefined: 'Float is undefined.' Write `ZZ32` for `Int`, `ZZ64` for `Long`, `RR64` for `Float`, `ZZ` for `BigNum` and `NN64` for `UnsignedLong`. A `typecase` arm at a name that names no type gets the same message. Write an arm over every value as `x: Any =>`: the team's `x =>` reads `x` as a type and is refused. In a tuple arm, an undefined name binds any element, with no message, so under walk `(NoSuchType, ZZ32) =>` takes `("s", 3)` (R-1064). Check that each name in a tuple arm names a type.
 
 **A numeral converts where it stands (P-173, P-174).** Its own type is `NaturalNumeral[\n, r, v\]`, or `RadixPointNumeral[\n, m, r, v\]` with a radix point. `n` is the digit count, `m` the count of digits after the point, `r` the radix, and `v` the digits read as one integer in that radix. So `3.125` is a `RadixPointNumeral[\4, 3, 10, 3125\]`. Both lie below `Numeral`, a sibling of the number types. No numeral value exists at run time, so a numeral type has no getters and no `=`. A numeral has no exponent: write `0.000000001`, since `1.0E-9` does not parse.
 
@@ -101,12 +111,12 @@ A program's own number type takes a folded constant only through a coercion from
 
 ## Reductions and comprehensions
 
-**Silent defect (R-1008): at some declared types the two paths sum in different types.** A clause form is a reduction or comprehension with generators in brackets, as `SUM[j <- 0#n] f(j)`. For `SUM`, `PROD`, `BIG MAX` and `BIG MIN` without a written static argument, the checker takes the expected type of the place (`library.md`). Walk takes only the declared type of a local variable or of a top-level or local function's return. So `meth(): RR64 = SUM[j <- 0#4] huge(j)` raises `IntegerOverflow` under walk only. A field, a top-level variable and an assignment differ in the same way.
+**Silent defect (R-1008): at some declared types the two paths sum in different types.** For `SUM`, `PROD`, `BIG MAX` and `BIG MIN` without a written static argument, the checker takes the expected type of the place (`library.md`). Walk takes only the declared type of a local variable or of a top-level or local function's return. So `meth(): RR64 = SUM[j <- 0#4] huge(j)` raises `IntegerOverflow` under walk only. A field, a top-level variable and an assignment differ in the same way. In a program for both paths, write the static argument there.
 
 **A reduction without an identity lifts its elements to `Maybe[\R\]` inside the reduction.** `BIG MIN`, `BIG MAX` and the string reduction `BIG //` extend `AssociativeReduction[\R\]`, whose `simpleJoin` takes and answers `R`. `BIG MAX` over a generator still answers `R`. Walk refuses at load a reduction without static parameters that declares `simpleJoin` at `Any` or untyped, and a generic one fails at its first join. Do not copy the team's tests, which declare it at `Any`.
 
 ## Implementation limits
 
-**Write every parameter type.** The compiled checker refuses a parameter without a type, "Missing parameter type for", unless the exported api's declaration gives it. Walk runs it, except in a method that implements an abstract one. Inference is not built (R-405).
+**Write every parameter type.** The compiled checker refuses a parameter without a type, "Missing parameter type for", unless the exported api's declaration gives it. Walk runs it, except in a method that implements an abstract one. Inference of a parameter's type is not built (R-405). A function without a return type takes it from the one api declaration at its parameter types, else from its body.
 
 **Silent defect (R-609): walk counts an implicit strided subscript from the wrong end.** `[:b:c]` counts from the left end of the axis, as `l:b:c`, so `"abcdef"[:3:2]` is `"ac"`. Walk gives `"bd"` on an array, a list or a string.
