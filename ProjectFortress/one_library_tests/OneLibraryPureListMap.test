@@ -1,0 +1,3 @@
+# Under the one library's selection, the program whose pure list's map and ivmap are bound as Lists compiles.
+tests=OneLibraryPureListMap
+compile

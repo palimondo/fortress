@@ -80,6 +80,8 @@ trait List[\E\] extends { ZeroIndexed[\E\],
       %Generator%; it flattens the result into an actual list, rather than
       returning an abstract %Generator%. *)
   concatMap[\G\](f: E->List[\G\]): List[\G\]
+  map[\G\](f: E->G): List[\G\]
+  ivmap[\G\](f: (ZZ32,E)->G): List[\G\]
 end
 
 (** Vararg factory for lists; provides aggregate list constants: *)
