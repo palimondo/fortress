@@ -286,6 +286,14 @@ const SCEN = [
   { name: 'D6 as D5, the repair does not land: the commit stage takes only the gather\'s build', over: Object.assign({}, codeFinding, { 'repair:review': repairStub(SPEC_ONLY, [], [], { headAfter: 'def4567', landed: false }) }),
     after: 'gather, gate, review, judge:review, repair:review, commit', landed: true, step1a: true, items: ['review-unrepaired.1'],
     promptHas: { commit: ['(1) /home/user/fortress/tmp/gather/fortress-batch-'] }, promptLacks: { commit: ['tmp/repair-review/'] } },
+  // climb batch 38's review, finding 2 and process finding 5: a row a repair on the merged tree fixed, which ledger.py close
+  // cannot close in the repair's own commit, is closed by the commit stage after it, with the repair's commit.
+  { name: 'D7 the review\'s repair fixes a row and returns it owed: the commit stage closes it with the repair\'s commit', over: Object.assign({}, codeFinding, { 'repair:review': repairStub(CODE, [RUN_OK], [], { headAfter: 'def4567', rowsOwed: [{ row: 1285, test: 'XXXGenericMethodBoundsInheritedNoMeetCompiled' }] }) }),
+    after: 'gather, gate, review, judge:review, repair:review, gate:after-review, commit', landed: true,
+    promptHas: { 'repair:review': ['## The rows your commit fixes', 'under "Rows owed"'], commit: ['1b. Close the ledger rows that the repairs on the merged tree fixed', 'ledger.py close 1285 --commit def4567 --test "XXXGenericMethodBoundsInheritedNoMeetCompiled"', 'landing-check BASE prints no finding'] } },
+  { name: 'D8 as D7, the repair does not land: no row closed', over: Object.assign({}, codeFinding, { 'repair:review': repairStub(CODE, [RUN_OK], [], { headAfter: 'def4567', landed: false, rowsOwed: [{ row: 1285, test: 'XXXStub' }] }) }),
+    after: 'gather, gate, review, judge:review, repair:review, gate:after-review, commit', landed: true, items: ['review-unrepaired.1'],
+    promptLacks: { commit: ['1b. Close the ledger rows', 'close 1285'] } },
   { name: 'B1 launched without args.baseBuild', over: {}, args: { base: 'BASE' }, agents: '', threwWith: 'args.baseBuild is required' },
   { name: 'L1 the weekly limit as a null from the second rung\'s skeptic on', over: {}, limitAt: 'skeptic:S1', limitAs: 'null',
     agentsPrefix: 'disk, rung:S0, skeptic:S0, rung:S1, skeptic:S1, skeptic:S1:attempt2, skeptic:S1:attempt3', halts: 'skeptic:S1' },
