@@ -1,0 +1,3 @@
+# The program whose object declares a coercion with the reserved word widens passes the front end and the checker.
+tests=WideningCoercionModifier
+typecheck

@@ -255,6 +255,7 @@ public final class SyntaxChecker extends NodeDepthFirstVisitor_void {
         Modifiers mods = NodeUtil.getMods(that);
         IdOrOpOrAnonymousName name = NodeUtil.getName(that);
         List<Param> params = NodeUtil.getParams(that);
+        boolean isCoercion = name instanceof Id && ((Id) name).getText().equals("coerce");
 
         if (name instanceof IdOrOp) {
             // TODO: check there is no top-level operator definition for SEQV
@@ -297,8 +298,9 @@ public final class SyntaxChecker extends NodeDepthFirstVisitor_void {
                 log(that, "Object method " + name + " lacks a body.");
             }
         } else if (inTrait || inObject) {
-            if (!Modifiers.MethodMod.containsAll(mods)) {
-                log(that, mods.remove(Modifiers.MethodMod) + " cannot modify a method, " + name);
+            Modifiers methodMods = isCoercion ? Modifiers.MethodMod.combine(Modifiers.Widens) : Modifiers.MethodMod;
+            if (!methodMods.containsAll(mods)) {
+                log(that, mods.remove(methodMods) + " cannot modify a method, " + name);
             }
             if (inComponent) {
                 if (inObject && !hasBody) {
@@ -328,7 +330,6 @@ public final class SyntaxChecker extends NodeDepthFirstVisitor_void {
             isOprMethod = (!(((Op) name).isEnclosing())) || ((Op) name).getText().equals("| |");
         }
 
-        boolean isCoercion = name instanceof Id && ((Id) name).getText().equals("coerce");
         if (isCoercion && inComponent && !hasBody) log(that, "The coercion body is required.");
 
         boolean hasSelf = false;

@@ -1,0 +1,11 @@
+(* A coercion declared with the reserved word widens compiles; conversions-coercions.tex, section "Coercion Declarations". *)
+component XXXWideningCoercionCompiled
+export Executable
+
+object Wd()
+  coerce(x: ZZ32) widens = Wd()
+end
+
+run(): () = println("PASS")
+
+end
