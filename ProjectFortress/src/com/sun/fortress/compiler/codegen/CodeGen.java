@@ -2862,9 +2862,23 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     
     static class GenericMethodBodyMakerFnDecl extends GenericMethodBodyMaker {
         FnDecl fndecl;
+        /* The type of the first parameter, self, in the body, or null for its declared type. */
+        Type selfType;
         GenericMethodBodyMakerFnDecl(FnDecl fndecl) {
+            this(fndecl, null);
+        }
+
+        /*
+         * A generic method's body, whose class's apply casts its first argument, self, to the
+         * class of the trait or object that declares the method (generateGenericFunctionClass,
+         * forceCastParam0InApply): the body takes self at selfType, that declaring type, as
+         * addSelf gives it to a method without static parameters, and not at the static type
+         * of self at the call, so that a closure that captures self holds it at that type.
+         */
+        GenericMethodBodyMakerFnDecl(FnDecl fndecl, Type selfType) {
             super();
             this.fndecl = fndecl;
+            this.selfType = selfType;
         }
         
         public void generateGenericMethodBody(CodeGen cg, int selfIndex,
@@ -2872,6 +2886,10 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             Expr body = fndecl.getBody().unwrap();
             FnHeader header = fndecl.getHeader();
             List<Param> params = header.getParams();
+            if (selfType != null) {
+                params = new ArrayList<Param>(params);
+                params.set(0, NodeFactory.makeParam(params.get(0).getName(), selfType));
+            }
             int modifiers = ACC_PUBLIC | ACC_STATIC ;
             /* The body's types name the declaration's static parameters and where-clause variables. */
             CodeGen bcg = new CodeGen(cg, cg.typeAnalyzer.extendJ(header.getStaticParams(), header.getWhereClause()));
@@ -2977,7 +2995,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         Id gfid = NodeFactory.makeId(sp_span, TO_method_name);
         String template_class_name = 
             generateGenericFunctionClass(new FnNameInfo(new_fndecl, trait_static_parameters, thisApi()),
-                    new GenericMethodBodyMakerFnDecl(new_fndecl), gfid,
+                    new GenericMethodBodyMakerFnDecl(new_fndecl,
+                            STypesUtil.declToTraitType(currentTraitObjectDecl)), gfid,
                     Naming.NO_SELF, traitOrObjectName);
         
         String method_name = NamingCzar.genericMethodName(new FnNameInfo(x, trait_static_parameters, thisApi()), self_index, thisApi());
