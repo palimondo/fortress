@@ -134,6 +134,19 @@ public class BuildTopLevelEnvironments extends BuildEnvironments {
             }
             break;
 
+            case 2: {
+                // The unit's own declarations of the name are checked
+                // in this set, beside its imported ones.
+                for (IdOrOp fn : x.getFns()) {
+                    if (fn.getApiName().isSome()) continue;
+                    FValue own = fn instanceof Id ?
+                                 bindInto.getValueNull((Id) fn, Environment.TOP_LEVEL) :
+                                 bindInto.getValueNull((Op) fn, Environment.TOP_LEVEL);
+                    if (own instanceof OverloadedFunction) ((OverloadedFunction) own).checkedWithImports();
+                }
+            }
+            break;
+
             case 3: {
                 String s = x.getName().stringName();
                 OverloadedFunction of = (OverloadedFunction) bindInto.getRootValue(s);

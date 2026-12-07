@@ -1,0 +1,6 @@
+(* The component of the declaration of choose at the meet of a unit's own two overloads of choose. *)
+component ImportedCoverMeetRuleChoose
+import ImportedCoverMeetRuleTraits.{...}
+export ImportedCoverMeetRuleChoose
+choose(v: V): String = "the imported body at V"
+end
