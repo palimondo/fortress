@@ -1,0 +1,3 @@
+# The program that calls getDefault on a Maybe compiles under the one library's selection.
+tests=OneLibraryMaybeGetDefault
+compile
