@@ -56,7 +56,7 @@ import scala.collection.mutable.{Map => MMap}
  * allows this trait to implement abstract members of STypeChecker and to
  * access its protected members.)
  */
-trait Misc { self: STypeChecker with Common =>
+trait Misc { self: STypeChecker with Common with Functionals =>
 
   val typeConses = current.typeConses
 
@@ -867,7 +867,8 @@ trait Misc { self: STypeChecker with Common =>
 
     case SArrayElements(SExprInfo(span, paren, _),
                         sargs, dimension, elements, outermost) => {
-      val newElements = elements.map(checkExpr).asInstanceOf[List[ArrayExpr]]
+      val newElements = numeralsAtDefault(outermost && sargs.isEmpty,
+                                          elements.map(checkExpr).asInstanceOf[List[ArrayExpr]])
       // We have to create a new visitor that visits ArrayElements and ArrayElement
       // knowing that we are inside of another ArrayElement.
       def getTypeAndBoundsFromArray(typ: Type): (Type, List[BigInteger]) = {
@@ -963,6 +964,35 @@ trait Misc { self: STypeChecker with Common =>
     case c:CoercionInvocation => c
 
     case _ => throw new Error(errorMsg("Not yet implemented: ", expr.getClass))
+  }
+
+  /**
+   * The elements of an array literal without static arguments whose every
+   * element is a numeral, each converted into the narrowest default type that
+   * holds them all, as a join of numerals takes its default; other elements
+   * as they are.
+   */
+  private def numeralsAtDefault(outermost: Boolean, es: List[ArrayExpr]): List[ArrayExpr] = {
+    def leaves(a: ArrayExpr): List[Expr] = a match {
+      case SArrayElement(_, _, el) => List(el)
+      case SArrayElements(_, _, _, as, _) => as.flatMap(leaves)
+      case _ => List(a)
+    }
+    def into(a: ArrayExpr, d: Type): Option[ArrayExpr] = a match {
+      case SArrayElement(info, sa, el) =>
+        (if (getType(el).exists(isSubtype(_, d))) Some(el) else coercions.buildCoercion(el, d)).
+          map(SArrayElement(info, sa, _))
+      case SArrayElements(info, sa, dim, as, out) =>
+        val nas = as.map(into(_, d))
+        if (nas.forall(_.isDefined)) Some(SArrayElements(info, sa, dim, nas.map(_.get), out)) else None
+      case _ => None
+    }
+    val ls = es.flatMap(leaves)
+    if (!outermost || ls.isEmpty || !ls.forall(NumeralConversion.isNumeral)) es
+    else numeralDefault(ls).flatMap { d =>
+      val nes = es.map(into(_, d))
+      if (nes.forall(_.isDefined)) Some(nes.map(_.get)) else None
+    }.getOrElse(es)
   }
 
   /** A type checker that signals an error if a spawn expr occurs inside it. */

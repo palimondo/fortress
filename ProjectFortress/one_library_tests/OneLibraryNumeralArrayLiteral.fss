@@ -1,0 +1,15 @@
+(* An array literal of numerals takes its numerals' default element type, ZZ32, or RR64 where one has a radix point, at a declared array type of that element type and without one (aggregate.tex, section "Array Expressions"; literals.tex, section "Literals"). *)
+component OneLibraryNumeralArrayLiteral
+export Executable
+
+run(): () = do
+  g: RR64[3] = [0.0 1.0 3.14]
+  z: ZZ32[2] = [5 6]
+  w = [1 2 3]
+  v: ZZ32[3] = w
+  u = [1 2.5]
+  t: RR64[2] = u
+  println("PASS")
+end
+
+end
