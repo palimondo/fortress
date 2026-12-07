@@ -2,20 +2,20 @@
 
 # Boot note
 
-**State at 01:5x UTC on 2026-12-07** (02:5x his time). He is here, supervising closely, and asked at 01:5x whether to compact or clear before the launch of climb batch 38. The session runs on Opus. The VM last started at 23:12 UTC on 2026-12-06; the backup's last line `push=ok`.
+**State at 02:3x UTC on 2026-12-07** (03:3x his time). He is here. He cleared the session at 02:1x and gave his go for climb batch 38 at 02:2x ("Go for next climb batch!"). The session runs on Opus. The VM last started at 23:12 UTC on 2026-12-06; the backup's last line `push=ok`.
 
 **Boot:** load `fortress-repo`, then `coordinator`, with the Skill tool, and take every step of the coordinator skill's "The boot" as it stands: step 1 is `positions-facts.sh --boot`, each slice to the last (every FACTS opening, the entries that POSITIONS cites whole), then POSITIONS whole. Then the calibration check if he is not away.
 
 ## Running
 
-- Nothing runs. **Climb batch 38's record was amended for item 616** (`809ced657` the ledger, `e65a41947` the record): rung D, 6 rows and 280 minutes, takes the strike first, then R-1098's call-site repair (one cover helper that the export check and the code generator share; no forwarder), R-1266 and R-1265 (new rows), then its dispatch; steps 1 to 3 land on their own if the dispatch overruns. Rung C takes R-1260; rung E the specification's export text. R-1098 is `NEGATIVE-VERIFIED`. A default of the amending worker, on his review list in the record: R-1266's fix narrows the 2012 cover on return types only (the cover drops a declaration only where the covering one's return type is a subtype of its own), from the specification text's return clause, which the note leaves standing. R-1263 and R-1264 are not taken. F-390 and F-396 reworded (`d5b4bdb2e`).
+- **Climb batch 38, run 1 (rungs K, W, G, L), on his go of 02:2x UTC.** Base `da7e3d7ebc2ea9bbc61b40fc52f37b5383803e53` (the splice of run 1's block); base build `/home/user/fortress-base38`. The launch comes from a check-in's turn, never from a turn that his message started (the record's section 6, "Before the launch", item 7). The check-in file, with the run's ID and each check-in's ID: `/tmp/claude-0/s/816182706043/scratchpad/batch38/checkins.txt`. Load `references/batch.md` and read "While it runs" before anything about the batch. From the gather's start to the batch's push, change nothing in the main tree, this note included. Disk: 11.6 GiB free before the base build, after 18 old probe caches folders were deleted from the earlier session's scratchpad (`/tmp/claude-0/-home-user-fortress/fe616d40-*/scratchpad`).
+- From the amendment for item 616: a default of the amending worker, on his review list in the record: R-1266's fix narrows the 2012 cover on return types only (the cover drops a declaration only where the covering one's return type is a subtype of its own), from the specification text's return clause. He was told at the calibration of 02:1x. R-1263 and R-1264 are not taken.
 
-## Climb batch 38: ready but for his go
+## Climb batch 38: its record
 
 - His word of 2026-12-05: "the record has to be brought up to date before the next batch goes"; it is up to date (the late landings of 36b, 37 and 37b; the residue fixes `c6a8b9fc6`, `5072ff49d`; the orientation's consolidation `42a862782`, `c1b5926e0`; item 616, above).
-- The record `explorations/coordinator/CLIMB-BATCH-38.md`: planned `13cf5acb8`, reviewed by Fable (`52047b29d`), checked against the caught-up record (`05e3d08bf`), amended for item 616 (running). Before the amendment: 59 rows in three runs of 22, 25 and 12; rungs K, W, G, L (run 1), O, T, V, M (run 2), D, C, E (run 3). Cost: run 1 about 5.0M with the reserve, run 2 about 5.3M, run 3 about 3.7M; each landing 1.5M to 6M more.
-- Before the launch: his go; the manifest spliced (`explorations/compile-ladder/plan-38/manifest/gen38.py`, `check38.js --run 1 --write`); `git status --porcelain` empty. The disk: 11 GiB free of the 10 GiB four rungs need (the old `tmp/` scratch deleted at his yes of 23:4x UTC on 2026-12-06; kept `tmp/review-38`, `probe-616`, `probes-1206`, `record-writer`).
-- Load `references/batch.md` before the splice and the launch.
+- The record `explorations/coordinator/CLIMB-BATCH-38.md`: planned `13cf5acb8`, reviewed by Fable (`52047b29d`), checked against the caught-up record (`05e3d08bf`), amended for item 616 (`e65a41947`). Before the amendment: 59 rows in three runs of 22, 25 and 12; rungs K, W, G, L (run 1), O, T, V, M (run 2), D, C, E (run 3). Cost: run 1 about 5.0M with the reserve, run 2 about 5.3M, run 3 about 3.7M; each landing 1.5M to 6M more.
+- Runs 2 and 3: after each landing and its post-batch review, the record's section 6, "Before the launch", the paragraph "For run 2"; each run is launched on his go.
 
 ## Decided in this session (2026-12-06 and 2026-12-07)
 
