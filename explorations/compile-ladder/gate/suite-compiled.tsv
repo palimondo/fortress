@@ -118,11 +118,15 @@ tests/NativeHelperFamilyFloatBitsWalk.fss	one
 tests/NativeHelperFamilyRR32Walk.fss	one
 tests/NativeHelperFamilyRemainderWalk.fss	one
 tests/NativeHelperFamilySmallWalk.fss	one
+tests/NativeHelperFamilyUnsignedWalk.fss	one
+tests/NativeHelperFamilyZZ32Walk.fss	one
 tests/NativeHelperFloatCarriedWalk.fss	one
+tests/NativeHelperFloatMixedWalk.fss	one
 tests/NativeHelperRationalArgumentWalk.fss	one
 tests/NativeStringsReadyAtLoadWalk.fss	one
 tests/NestedTryInnerCatchWalk.fss	prelude
 tests/NotEqualNumeral.fss	one
+tests/NotEquivShorthandWalk.fss	one
 tests/NumberEqualityOwnTypeWalk.fss	one
 tests/NumberMixedEqualityWalk.fss	one
 tests/NumberOwnTypeNoAsFloatWalk.fss	one
@@ -166,6 +170,7 @@ tests/StridedRange3DShiftWalk.fss	one
 tests/StringLiteralIdentityWalk.fss	one
 tests/SuperscriptAfterDottedAccess.fss	prelude
 tests/SuperscriptAfterParenthesisedCall.fss	prelude
+tests/SyntaxCheckRefusalAtLoad.fss	one
 tests/TestCompiledEnvironments.fss	one
 tests/TestCompiledNestedImports.fss	one
 tests/TestModifierWalk.fss	prelude
@@ -198,6 +203,8 @@ tests/XXXDispatchGenericMethodBesidePlain.fss	prelude
 tests/XXXDispatchTwoCommonParentsWalk.fss	prelude
 tests/XXXExitThroughCatchWalk.fss	prelude
 tests/XXXExpectedTypeFixRungT.fss	one
+tests/XXXGenericMethodReceiverEqualDomainWalk.fss	one
+tests/XXXGenericMethodSharedKeyMeetWalk.fss	one
 tests/XXXGenericMethodTraitWhereWalk.fss	prelude
 tests/XXXGenericPairWhereExcludesTogetherWalk.fss	prelude
 tests/XXXInferAboveBoundMentionsParamWalk.fss	prelude
