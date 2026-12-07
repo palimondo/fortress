@@ -1,0 +1,4 @@
+# An object expression's override that overrides nothing is refused.
+tests=ObjectExpressionOverrideNothing
+typecheck
+typecheck_err_contains=Invalid override of f

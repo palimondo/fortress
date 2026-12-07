@@ -1695,12 +1695,14 @@ object STypesUtil {
    * that type from inheriting a declaration p, as (name, o, p, equal): equal when their
    * parameter types are the same, else o has the modifier override and p's are below o's.
    * What a type inherits through a conditional extends entry is read under the entry's
-   * conditions, where they bound a static parameter of tt.
+   * conditions, where they bound a static parameter of tt. self is tt's index where the
+   * trait table does not know tt, as for an object expression (IndexBuilder.buildObjectExprIndex).
    */
   def providedAndOverridden(tt: TraitType,
                             methods: Relation[IdOrOpOrAnonymousName, (Functional, StaticTypeReplacer, TraitType)],
                             analyzer: TypeAnalyzer,
-                            paramsOf: ((Functional, StaticTypeReplacer, TraitType)) => Option[Type]):
+                            paramsOf: ((Functional, StaticTypeReplacer, TraitType)) => Option[Type],
+                            self: Option[TraitIndex] = None):
         (Relation[IdOrOpOrAnonymousName, (Functional, StaticTypeReplacer, TraitType)],
          List[(IdOrOpOrAnonymousName, (Functional, StaticTypeReplacer, TraitType),
                (Functional, StaticTypeReplacer, TraitType), Boolean)]) = {
@@ -1708,6 +1710,8 @@ object STypesUtil {
     val tsa = new TypeSchemaAnalyzer()(analyzer)
     def key(n: Id) = NU.nameString(n)
     def selfAt(f: Functional): Int = f match { case h: HasSelfType => h.selfPosition; case _ => -1 }
+    def indexOf(n: Id): Option[TypeConsIndex] =
+      if (self.isDefined && key(n) == key(tt.getName)) self else toOption(analyzer.traits.typeCons(n))
     // o, declared by a type, keeps that type from inheriting p, read by a: Some(equal), or None
     def excludes(o: D, p: D, a: TypeSchemaAnalyzer): Option[Boolean] =
       if (o._1.isInstanceOf[FunctionalMethod] != p._1.isInstanceOf[FunctionalMethod] ||
@@ -1719,7 +1723,7 @@ object STypesUtil {
           else None
         case _ => None }
     // each extends entry's type, and whether the entry is a conditional extension
-    def supers(n: Id): List[(Id, Boolean)] = toOption(analyzer.traits.typeCons(n)) match {
+    def supers(n: Id): List[(Id, Boolean)] = indexOf(n) match {
       case Some(ti: TraitIndex) =>
         toListFromImmutable(ti.extendsTypes).collect { case tw if tw.getBaseType.isInstanceOf[TraitType] =>
           (tw.getBaseType.asInstanceOf[TraitType].getName, analyzer.isConditional(tw)) }
@@ -1728,7 +1732,7 @@ object STypesUtil {
     // conditions hold, so that is read under them (TypeAnalyzer.conditionalParents), at the
     // instance at which tt reaches the type; a condition on a type variable that the
     // analyzer does not bind is not held, as conditionalParents leaves it unread.
-    lazy val views: Map[String, TraitType] = toOption(analyzer.traits.typeCons(tt.getName)) match {
+    lazy val views: Map[String, TraitType] = indexOf(tt.getName) match {
       case Some(ti: TraitIndex) =>
         val toTT = new StaticTypeReplacer(ti.staticParameters, tt.getArgs)
         val sup = allSupertraitsAndStaticArgs(ti, analyzer)
@@ -1933,6 +1937,24 @@ object STypesUtil {
     val methods =
       new IndexedRelation[IdOrOpOrAnonymousName, (Functional, StaticTypeReplacer, TraitType)](false)
     inheritedMethods(toList(oe.getHeader.getExtendsClause), methods, analyzer, false)
+  }
+
+  /**
+   * The methods of an object expression, given by its index (IndexBuilder.buildObjectExprIndex),
+   * as allMethods gathers a named trait's or object's: its own, under the index's name, and
+   * those of every type that it extends, at the static arguments that its extends clauses give.
+   */
+  def allMethodsOfObjectExpr(oi: TraitIndex, analyzer: TypeAnalyzer):
+        Relation[IdOrOpOrAnonymousName, (Functional, StaticTypeReplacer, TraitType)] = {
+    val result = new IndexedRelation[IdOrOpOrAnonymousName, (Functional, StaticTypeReplacer, TraitType)](false)
+    val traitsAndArgs = allSupertraitsAndStaticArgs(oi, analyzer)
+    for (tname <- traitsAndArgs.keySet;
+         (name, set) <- { val (ti, trait_args) = traitsAndArgs.get(tname); declaredMethods(tname, ti, Some(trait_args)) };
+         data <- set)
+      result.add(name, data)
+    for ((name, set) <- declaredMethods(NU.getName(oi.ast), oi, None); data <- set)
+      result.add(name, data)
+    result
   }
  
   
