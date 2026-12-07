@@ -162,6 +162,7 @@ const SCEN = [
     // climb batch 36b's review, process findings 1 to 7: the count stage after step 7, and F-240's figure with what ran
     // beside it; probes under timeout; the rules before CONTESTED and before a widening rewrite; routed work on the list
     // for the batch after; a FACTS entry's detail at SKEPTIC.md; a one-library run test with its compile test
+    // climb batch 38's review, process finding 7: the gather greps PLAN.md and the review queue for every row the batch closed
     // climb batch 37's review, process findings 2, 3 and 5: an item that the record settles or that asks for work done is
     // filed for him under no heading; the FACTS citations the batch's hunks moved re-mapped at the gather; a routed step's owner named
     promptHas: { gate: ['whose kind is candidate and whose verdict is FAIL', 'Start it only once step 7\'s log has printed EXIT=', 'under timeout at 120 s or less'],
@@ -169,7 +170,8 @@ const SCEN = [
         'the section "settled by <the entry>"', 'where it gives the item as settled or done', 'its owner by name', 'each FACTS citation of a line that the batch\'s hunks moved'],
       commit: ['step 7 ran beside the stage'],
       gather: ['gives way first', 'never a whole track, ant testOneLibrary among them', 'points to the section of SKEPTIC.md', 'each run test after the compile or link test',
-        'the section "settled by <the entry>"', 'give it the section "done in <the commit>"', 'First the FACTS citations that the batch\'s own edits moved'],
+        'the section "settled by <the entry>"', 'give it the section "done in <the commit>"', 'First the FACTS citations that the batch\'s own edits moved',
+        'PLAN.md and review-queue.md lines that name a closed row', 'grep -n -w -E "R-($N)" explorations/coordinator/PLAN.md explorations/coordinator/review-queue.md'],
       ['skeptic:' + R(0)]: ['run fortress typecheck once on the test', 'Each row that record.md or you file CONTESTED'], ['rung:' + R(0)]: ['run fortress typecheck on it once with your build', 'Before a row is filed CONTESTED'] } },
   { name: 'M1 the microGPT walk check fails one program: listed, the push not held', over: { commit: (p) => ({ mainHead: 'h', pushed: ['main'], pushHeld: false, microgptWalk: MG_PASS.split('\n')[0] + '\nVERDICT: 6 PASS, 1 FAIL of 7 -- FAILED\nrc=0', summary: 's' }) },
     after: 'gather, gate, review, commit', landed: true, items: ['microgpt-walk.1'] },
