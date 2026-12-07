@@ -72,7 +72,7 @@ An interrupt or a process stop kills every running Workflow agent and Agent-tool
 - If a batch's commit stage was killed before it committed, its edits are in `/home/user/fortress`. Resume with a commit prompt that names them.
 - If a batch's gather was killed mid-work, resume the run, and leave the main tree as the gather left it. On the resume, the batch script's `recoverGather()` gives the gather a prompt that takes the uncommitted changes as its earlier attempt's work, so you write no prompt. Only the gather's first start checks that the main tree is clean.
 - A new session cannot resume another session's run.
-- A /clear hangs a running Workflow run: its agents stop writing their transcripts, which stay under the old `<session>`, but its listed task blocks a resume. If `ps` lists no command of its agents, and no transcript changes for a minute, stop the task with TaskStop. Then resume the run at once; its new journal is under the new transcript's `<session>`.
+- A /clear hangs a running Workflow run: its agents stop writing their transcripts, which stay under the old `<session>`, but its listed task blocks a resume. Once `ps` lists no process of its agents and no transcript has changed for a minute, stop the task with TaskStop. Then resume the run immediately; its new journal is under the new transcript's `<session>`.
 - An Agent-tool worker that a process stop killed goes on from its transcript on a `SendMessage`. One that an interrupt killed cannot. Relaunch it only at the curator's explicit ask, and tell the new worker its predecessor's leftovers.
 - Give a Fable successor the leftovers in the tree, never the transcript: the safety filter can end a Fable worker that prints one.
 
