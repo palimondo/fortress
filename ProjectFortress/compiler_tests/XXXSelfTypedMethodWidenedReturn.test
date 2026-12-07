@@ -1,0 +1,4 @@
+# An object below a self-typed trait that redeclares its dotted method with a wider return type is refused.
+tests=XXXSelfTypedMethodWidenedReturn
+compile
+compile_err_contains=should be a subtype of the

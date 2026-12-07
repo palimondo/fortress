@@ -1,0 +1,6 @@
+# An object below a self-typed trait that redeclares its dotted method with a narrower return type compiles and runs.
+tests=SelfTypedMethodNarrowedReturn
+compile
+link
+run
+run_out_contains=PASS

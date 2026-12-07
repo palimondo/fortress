@@ -234,6 +234,21 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
       case _ => None
     }
 
+    // a dotted method, as toMethodArrows reads it, but its receiver the plain type that declares
+    // it, at the instance that the checked type reaches, as getterArrow reads a getter's: the
+    // Return Type Rule reads a self-typed or comprising trait's signature at the plain trait
+    // type (traits.tex, "Method Declarations"), while the exclusion test keeps the self type
+    private def declaredReceiverArrow(d: (JavaFunctional, StaticTypeReplacer, TraitType))
+                                     : Option[(ArrowType,Option[Int],Option[JavaFunctional])] =
+      toMethodArrows(Set(d)).headOption.map { case (a, sp, f) =>
+        val dom = a.getDomain match {
+          case _ if d._1.parameters.isEmpty => d._3
+          case STupleType(info, _ :: rest, varargs, keywords) => STupleType(info, d._3 :: rest, varargs, keywords)
+          case t => t
+        }
+        (NF.makeArrowType(d._1.getSpan, dom, a.getRange, a.getInfo.getStaticParams), sp, f)
+      }
+
     /* An inherited method's own static parameters, each whose name is a static parameter
      * of the trait or object being checked renamed apart, so that the arguments the
      * replacer puts in place of the declaring trait's parameters are not captured. */
@@ -772,7 +787,8 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
     /* The return types of a declaration o and of a declaration p that it keeps the type
      * declaring it from inheriting (STypesUtil.providedAndOverridden). Where their parameter
      * types are the same, the two are checked as the pair of an overloading was, o being the
-     * more specific, two getters among them (overloading.tex, "Declarations with Static
+     * more specific, two getters among them, a dotted method's receiver read as the type that
+     * declares it (declaredReceiverArrow, getterArrow) (overloading.tex, "Declarations with Static
      * Parameters", the Return Type Rule); where o has the modifier override and widens p's,
      * o's return type must be a subtype of p's (traits.tex, "Method Declarations"): with static
      * parameters, at every instance of p, and where both declare as many of their own, also
@@ -786,7 +802,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
       def arrow(d: (JavaFunctional, StaticTypeReplacer, TraitType)) =
         if (isFunctionalMethod(d._1)) toFunctionalMethodArrows(Set(d), oracle).headOption
         else if (getters) getterArrow(d)
-        else toMethodArrows(Set(d)).headOption
+        else declaredReceiverArrow(d)
       (arrow(o), arrow(p)) match {
         case (Some(oa), Some(pa)) =>
           if (equal) {

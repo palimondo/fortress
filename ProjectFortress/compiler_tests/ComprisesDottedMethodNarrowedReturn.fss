@@ -1,5 +1,5 @@
 (* An object that a trait's comprises clause lists, redeclaring the trait's dotted method with a narrower return type, compiles: the trait's declaration keeps the trait's type for self in its signature (var-ref.tex, section "Identifier References"; traits.tex, section "Method Declarations"). *)
-component XXXComprisesDottedMethodNarrowedReturn
+component ComprisesDottedMethodNarrowedReturn
 export Executable
 
 trait Q comprises { R }
