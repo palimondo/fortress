@@ -18,12 +18,30 @@ import com.sun.fortress.exceptions.TypeError
 class ErrorLog() {
   var errors = List[StaticError]()
 
+  /**
+   * The errors signalled through hold: each is also among errors, and a
+   * caller may set it aside until a later stage has run.
+   */
+  var held = List[StaticError]()
+
   def signal(msg: String, hasAt: HasAt): Unit =
     signal(TypeError.make(msg, hasAt))
 
   def signal(error: StaticError) = {
     errors = error :: errors
   }
+
+  /**
+   * Signal the error as signal does, and mark it held where this log stored
+   * it: a log whose signal throws or stores nothing holds nothing.
+   */
+  def hold(error: StaticError): Unit = {
+    signal(error)
+    if (errors.headOption.exists(_ eq error)) held = error :: held
+  }
+
+  def hold(msg: String, hasAt: HasAt): Unit =
+    hold(TypeError.make(msg, hasAt))
 
   def asList() = {Errors.removeDuplicates(errors)}
 

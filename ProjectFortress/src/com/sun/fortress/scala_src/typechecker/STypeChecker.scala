@@ -282,6 +282,9 @@ abstract class STypeChecker(val current: CompilationUnitIndex,
   protected def signal(error: StaticError) =
     errors.signal(error)
 
+  protected def hold(hasAt:HasAt, msg:String) =
+    errors.hold(msg, hasAt)
+
   protected def syntaxError(hasAt:HasAt, msg:String) =
     error(hasAt, msg)
 

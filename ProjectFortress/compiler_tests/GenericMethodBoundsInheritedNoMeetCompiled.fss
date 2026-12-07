@@ -1,0 +1,21 @@
+component GenericMethodBoundsInheritedNoMeetCompiled
+export Executable
+
+(* An object extending two unrelated traits that provide a generic dotted method of one name whose declarations differ only in their bounds, neither more specific than the other, with no declaration of its own at their meet, is no valid overloading, and a call of the method does not hide that refusal (overloading.tex, section "Meet Rule"). *)
+
+trait Ta
+    tb[\U extends Number\](y: U): ZZ32 = 2
+end
+
+trait Tb
+    tb[\U extends ZZ32\](y: U): ZZ32 = 3
+end
+
+object Both extends { Ta, Tb } end
+
+run(): () = do
+    n: ZZ32 = 5
+    println(Both.tb(n))
+  end
+
+end

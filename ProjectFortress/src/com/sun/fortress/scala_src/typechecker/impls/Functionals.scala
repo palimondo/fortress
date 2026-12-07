@@ -1252,6 +1252,9 @@ trait Functionals { self: STypeChecker with Common =>
 
     val distinct = distinctOf(top)
     val decided: Option[Ranked] = decide(distinct)
+    // A candidate declared in the unit being checked.
+    val unitFile = NU.getSpan(current.ast).getFileName
+    def ofThisUnit(c: Ranked) = declarationSpan(c).exists(_.getFileName == unitFile)
     // A tie among declarations whose declared domains are equivalent, which
     // the No Duplicates Rule refuses: the overloading check judges it, and its
     // refusal is the one reported, since StaticChecker reports the errors of
@@ -1281,9 +1284,11 @@ trait Functionals { self: STypeChecker with Common =>
         sorted.headOption
       // A tie that an override decides; any other tie that the rules leave
       // is a static error, among the unit's own declarations as among
-      // imported ones (P-181).
+      // imported ones (P-181). Among the unit's own declarations, its error
+      // is held: it waits for the overloading check, whose refusal of the
+      // set, where it refuses one, is reported in its place (fork K1).
       else decideByOverride(distinct).orElse {
-        if (!quiet) signalAmbiguity(distinct.map(declaredOf), args, top.exists(counted))
+        if (!quiet) signalAmbiguity(distinct.map(declaredOf), args, top.exists(counted), top.forall(ofThisUnit))
         return None
       }
     Some((head.toList.map(_._1) ++ sorted.filterNot(c => head.exists(_ eq c)).map(_._1),
@@ -1386,13 +1391,17 @@ trait Functionals { self: STypeChecker with Common =>
   /**
    * Signal that no candidate of a call is more specific than every other: of
    * a call with coercion, or of a tie that the rules leave among declarations
-   * that fit it as it is (byCoercion false).
+   * that fit it as it is (byCoercion false). A held error (held true) is
+   * signalled through the log's hold, for StaticChecker to report only where
+   * the overloading check refuses nothing.
    */
-  private def signalAmbiguity(tied: List[ArrowType], args: List[Either[Expr, FnExpr]], byCoercion: Boolean = true)
+  private def signalAmbiguity(tied: List[ArrowType], args: List[Either[Expr, FnExpr]], byCoercion: Boolean = true,
+                              held: Boolean = false)
                              (implicit errorFactory: ApplicationErrorFactory): scala.Unit = {
     val app = errorFactory.app
     if (app == null) {
-      errors.signal(errorFactory.makeApplicationError(Nil))
+      if (held) errors.hold(errorFactory.makeApplicationError(Nil))
+      else errors.signal(errorFactory.makeApplicationError(Nil))
       return
     }
     val kind = app match {
@@ -1403,12 +1412,14 @@ trait Functionals { self: STypeChecker with Common =>
       case o: SubscriptExpr => "call to subscript operator %s.%s".format(errorFactory.recvrType.getOrElse(""), o.getOp.unwrap)
       case _ => "call"
     }
-    if (byCoercion)
-      signal(app, "Ambiguous coercion in %s: of the declarations applicable to an argument of type %s only by coercion, none is more specific than every other: %s.".
-                  format(kind, normalize(getArgType(args)), tied.map(_.toString).mkString("; ")))
-    else
-      signal(app, "Ambiguous %s: of the declarations applicable to an argument of type %s, none is more specific than every other: %s.".
-                  format(kind, normalize(getArgType(args)), tied.map(_.toString).mkString("; ")))
+    val msg =
+      if (byCoercion)
+        "Ambiguous coercion in %s: of the declarations applicable to an argument of type %s only by coercion, none is more specific than every other: %s.".
+          format(kind, normalize(getArgType(args)), tied.map(_.toString).mkString("; "))
+      else
+        "Ambiguous %s: of the declarations applicable to an argument of type %s, none is more specific than every other: %s.".
+          format(kind, normalize(getArgType(args)), tied.map(_.toString).mkString("; "))
+    if (held) hold(app, msg) else signal(app, msg)
   }
 
   /** Whether the type is a numeral's own type. */

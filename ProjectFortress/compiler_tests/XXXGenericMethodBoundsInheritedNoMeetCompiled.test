@@ -1,0 +1,3 @@
+tests=GenericMethodBoundsInheritedNoMeetCompiled
+compile
+compile_err_contains=Invalid overloading of tb in object Both

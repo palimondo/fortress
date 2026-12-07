@@ -1,0 +1,22 @@
+component GenericMethodNoMeetTieBesideTypeError
+export Executable
+
+(* A call of the tie that two inherited generic methods with no declaration at their meet leave, in a component that has another type error, is reported as ambiguous beside that error, and the set's refusal is not reported (overloading.tex, section "Meet Rule"). *)
+
+trait Ta
+    tb[\U extends Number\](y: U): ZZ32 = 2
+end
+
+trait Tb
+    tb[\U extends ZZ32\](y: U): ZZ32 = 3
+end
+
+object Both extends { Ta, Tb } end
+
+run(): () = do
+    n: ZZ32 = 5
+    s: String = n
+    println(Both.tb(n))
+  end
+
+end
