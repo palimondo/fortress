@@ -8,7 +8,7 @@
 
 ## Running
 
-- **The amendment of climb batch 38's record for item 616.** An Opus worker (Agent tool, launched about 01:5x UTC on 2026-12-07; estimate 1M to 2M tokens written). Its tasks: rung D takes R-1098's call-site repair and the strike of the api's six prints, with `XXXOneLibraryRunHalf` promoted; it files the dispatch-way note's two candidate rows, with the probe programs copied into `explorations/reviews/evidence/export-rule-616/` as reproducers; it rewrites R-1098 (no longer `CONTESTED`); it places the specification's revision of its export section (the note's rule into the text, an Appendix I entry) and R-1260 in run 3's rungs; it reruns the record's checks. When it ends: read its report, sort its findings, and check that no fork in it waits on him. A compaction leaves it running; a clear does not, so wait for it before a clear.
+- Nothing runs. **Climb batch 38's record was amended for item 616** (`809ced657` the ledger, `e65a41947` the record): rung D, 6 rows and 280 minutes, takes the strike first, then R-1098's call-site repair (one cover helper that the export check and the code generator share; no forwarder), R-1266 and R-1265 (new rows), then its dispatch; steps 1 to 3 land on their own if the dispatch overruns. Rung C takes R-1260; rung E the specification's export text. R-1098 is `NEGATIVE-VERIFIED`. A default of the amending worker, on his review list in the record: R-1266's fix narrows the 2012 cover on return types only (the cover drops a declaration only where the covering one's return type is a subtype of its own), from the specification text's return clause, which the note leaves standing. R-1263 and R-1264 are not taken. F-390 and F-396 reworded (`d5b4bdb2e`).
 
 ## Climb batch 38: ready but for his go
 
