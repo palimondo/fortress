@@ -1,0 +1,18 @@
+(* An object's generic dotted method whose declared parameter types are those of an inherited generic method of its name is the more specific by its receiver, so a call on the object runs the object's (overloading.tex, sections "Meet Rule" and "Declarations with Static Parameters"). *)
+component XXXGenericMethodReceiverEqualDomainWalk
+export Executable
+
+trait Tm
+    m[\T extends Number\](x: T): ZZ32 = 1
+end
+
+object Om extends Tm
+    m[\T extends Number\](x: Number): ZZ32 = 2
+end
+
+run(): () = do
+    n: ZZ32 = 5
+    assert(Om.m(n), 2, "the object's declaration, more specific by its receiver, runs")
+end
+
+end

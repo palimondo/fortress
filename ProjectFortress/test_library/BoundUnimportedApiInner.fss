@@ -1,0 +1,10 @@
+component BoundUnimportedApiInner
+export BoundUnimportedApiInner
+
+object Goo end
+
+trait Vy
+    m[\U extends Goo\](y: U): ZZ32 = 1
+end
+
+end
