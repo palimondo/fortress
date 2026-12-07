@@ -23,6 +23,7 @@ import com.sun.fortress.nodes_util.NodeUtil;
 import com.sun.fortress.useful.Factory1P;
 import com.sun.fortress.useful.HasAt;
 import com.sun.fortress.useful.Memo1P;
+import com.sun.fortress.useful.Useful;
 import edu.rice.cs.plt.tuple.Option;
 
 import java.io.Serializable;
@@ -209,8 +210,15 @@ public class GenericMethod extends MethodClosure
         return NodeUtil.getStaticParams(getDef());
     }
 
+    /**
+     * The parameters that a call of the method passes: the declaration's,
+     * without the self parameter of a functional method, as for the
+     * method's instances (adjustParameterList), so that the static arguments
+     * of an instance are inferred from a call's arguments without self.
+     */
     public List<Param> getParams() {
-        return NodeUtil.getParams(getDef());
+        List<Param> ps = NodeUtil.getParams(getDef());
+        return selfParameterIndex == -1 ? ps : Useful.removeIndex(selfParameterIndex, ps);
     }
 
     public Option<Type> getReturnType() {

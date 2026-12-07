@@ -1,4 +1,4 @@
-component XXXGenericMethodBoundsInheritedNoMeetWalk
+component GenericMethodBoundsInheritedNoMeetWalk
 export Executable
 
 (* An object extending two unrelated traits that provide a generic dotted method of one name whose declarations differ only in their bounds, neither more specific than the other, with no declaration of its own at their meet, is no valid overloading, so the program is refused at load, under walk (overloading.tex, section "Meet Rule"). *)

@@ -1,0 +1,12 @@
+(* An object whose component imports a trait from one api, that trait extending another api's trait whose generic dotted method is bounded by a type of that other api, inherits the method, its bound naming the type in scope where the method is declared (declarations.tex, section "Reach and Scope of Declarations"; traits.tex, section "Method Declarations"). *)
+component XXXGenericMethodBoundUnimportedApiWalk
+import BoundUnimportedApiOuter.{Wx, callM}
+export Executable
+
+object Pobj extends Wx end
+
+run(): () = do
+    assert(callM(Pobj), 1, "the inherited generic method bounded by the other api's Goo runs")
+end
+
+end

@@ -3157,18 +3157,16 @@ refuses that example (row~539).
 Of two generic functional methods one of whose declared domains lies inside
 the other's, it refuses at load the pair that a trait or object without
 static parameters declares, as failing the Meet Rule, where it loads the same
-two functions (row~779), and it refuses the pair that a trait with static
-parameters declares when an object that extends the trait is first made,
-finding no pair of their parameter types that exclude each other (row~780).
-Of generic dotted methods of one name that differ only in their bounds, it
-refuses at load a set in which neither of two declared domains lies inside the
-other's and a third declaration holds their overlap (row~1133), and it reads
-two whose bounds name a type of the object's component and an api's type of
-the same simple name as one declaration and its redeclaration (row~1134).
-Of two generic functional methods of one name and number of parameters in an
-object whose parameter types exclude each other at a parameter whose type holds
-no static parameter, it never chooses the one declared second, so that a call
-that only that one fits fails, finding no matching overload (row~1123).
+two functions (row~779).
+Of two generic methods of a generic trait, it refuses an invalid overloading
+only when an object that extends the trait is first made, and not at all where
+none is made (row~1269).
+Of generic dotted methods of one object with one name and the same static
+parameters and bounds, it refuses at load a set in which neither of two
+declared domains lies inside the other's and a third declaration holds their
+overlap (row~1270); and of an object's generic dotted method and an inherited
+one with equal declared parameter types, a call runs the inherited one, not
+the object's, which its receiver makes more specific (row~1271).
 Jan's example is still not a valid overloading, its two declarations having the
 same parameter type.
 The compiled type checker applies the No Duplicates Rule as it is now stated:
@@ -3198,7 +3196,9 @@ The interpreter refuses at load two declarations with static parameters whose
 parameter types, each read over its own instances, are each a subtype of the
 other, as \VAR{dup}'s are, and so a declaration whose parameter types are its
 static parameters beside one whose parameter types are their bounds, a plain one
-or one whose parameter types mention none of its static parameters.
+or one whose parameter types mention none of its static parameters; but two
+generic dotted methods of one object with one name, the same bounds and the same
+parameter types it loads, dropping the second as a redeclaration (row~1268).
 The compiled type checker and the interpreter both find that two declarations,
 one or both with static parameters, whose parameter types exclude only together,
 through a static argument that another parameter's type fixes, exclude each
@@ -6587,7 +6587,7 @@ The limits that it names are these, by the rows of the revival's gap ledger.
 The interpreter makes binary calls of an operator repeated between three or
 more operands (row~29).
 The interpreter skips the coverage check for a generic object (row~665), and
-departs on two generic functional methods of one type (rows~779 and~780).
+departs on two generic functional methods of one type (row~779).
 Keyword parameters are built in neither implementation (row~652).
 The code generator refuses a varargs parameter under the compiled path's own
 library, which declares no \TYP{ImmutableArray}; against \library\ it compiles

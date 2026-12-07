@@ -99,7 +99,11 @@ conditions(): () = do
     assert("" naive, "<|2, 7|>", "today's value: the same two predicates on the prefixes")
     assert(relational[\ZZ32\](p1), true, "Generator2.fss:88-93: a relational predicate")
     g = (inits xs).filter(p1).filter(p2)
-    assert(relational[\ZZ32\](g.p), true, "Generator2.fss:88-93: two relational predicates combined by filter stay relational")
+    stays = typecase g of
+        g': FilterGenerator[\Generator[\ZZ32\]\] => relational[\ZZ32\](g'.p)
+        else => false
+      end
+    assert(stays, true, "Generator2.fss:88-93: two relational predicates combined by filter stay relational")
   end
 
 run(): () = do

@@ -1,0 +1,9 @@
+component BoundUnimportedApiOuter
+import BoundUnimportedApiInner.{Vy, Goo}
+export BoundUnimportedApiOuter
+
+trait Wx extends Vy end
+
+callM(w: Wx): ZZ32 = w.m(Goo)
+
+end

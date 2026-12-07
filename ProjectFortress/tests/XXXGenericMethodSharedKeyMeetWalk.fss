@@ -1,0 +1,19 @@
+(* Generic dotted methods of one name with the same static parameters and bounds, neither declared domain inside the other's, are a valid overloading where a third covers their overlap, and each call runs the most specific declaration that applies (overloading.tex, section "Declarations with Static Parameters"). *)
+component XXXGenericMethodSharedKeyMeetWalk
+export Executable
+
+object Meet
+    m[\T extends Number\](x: T, y: ZZ32): ZZ32 = 1
+    m[\T extends Number\](x: ZZ32, y: T): ZZ32 = 2
+    m[\T extends Number\](x: ZZ32, y: ZZ32): ZZ32 = 3
+end
+
+run(): () = do
+    n: ZZ32 = 5
+    w: ZZ64 = 6
+    assert(Meet.m(w, n), 1, "a ZZ64 and a ZZ32 take the declaration over T and ZZ32")
+    assert(Meet.m(n, w), 2, "a ZZ32 and a ZZ64 take the declaration over ZZ32 and T")
+    assert(Meet.m(n, n), 3, "two ZZ32 take the declaration that covers the overlap")
+end
+
+end

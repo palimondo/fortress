@@ -1,0 +1,18 @@
+(* Two generic functional methods of a generic trait, the inner one's return type not below the outer one's at its instances, are no valid overloading by the Return Type Rule, so the program is refused at load, whether or not an object of the trait is made (overloading.tex, section "Declarations with Static Parameters"). *)
+component XXXGenericTraitMethodsReturnRuleAtLoadWalk
+export Executable
+
+trait Shape end
+trait Round extends Shape end
+
+trait Holds[\S\]
+    which[\T extends Shape\](self, x: T): T = x
+    which[\U extends Round\](self, x: U): Round = x
+end
+object H[\S\]() extends Holds[\S\] end
+
+run(): () = do
+    println("loaded")
+end
+
+end

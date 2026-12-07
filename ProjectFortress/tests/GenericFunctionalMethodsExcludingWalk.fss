@@ -1,5 +1,5 @@
 (* Two generic functional methods of one name and one number of parameters in an object, their parameter types excluding at a parameter without a static parameter, are a valid overloading, and each call runs the declaration that fits it. *)
-component XXXGenericFunctionalMethodsExcludingWalk
+component GenericFunctionalMethodsExcludingWalk
 export Executable
 
 object O
