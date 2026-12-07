@@ -8,7 +8,7 @@ The summary, `summary.txt`, has one tab-separated row for each suite: `track/sui
 
 If your brief asks you to land a gate's results, make the folder `explorations/compile-ladder/<name>/gate/`, where `<name>` is the `climb-batch-` name that your brief gives. Copy into it `summary.txt`, and `tmp/gate/suite-out/` as `suite-compiled/`. Copy `tmp/gate/suite-out/list.tsv` over step 7's list, `explorations/compile-ladder/gate/suite-compiled.tsv`. The next gate compares with the newest summary there or in `explorations/compile-ladder/gate-baseline/`, and finds no other. Land them and the list in a commit that changes nothing else that the gate reads.
 
-Step 5 uses shell functions that `explorations/coordinator/tools/gate-functions.sh` defines. The file runs nothing. In each Bash call of step 5, set up the call as `build-and-caches.md` says, which sets `FORTRESS_HOME` to the tree's root. Then source the file, from the root:
+`explorations/coordinator/tools/gate-functions.sh` defines the gate's shell functions. Step 5 uses `gate_summary`, `gate_compare` and `last_landed_summary`. If your brief asks you to compare the count stage's table, use `checker_compare` and `last_landed_checker_count`. If it asks you to compare the distance stage's table, use `last_landed_distance`. Each `last_landed_` function prints the path of the newest landed table of its kind. The file runs nothing. In each Bash call that uses a function, set up the call as `build-and-caches.md` says, which sets `FORTRESS_HOME` to the tree's root. Then source the file, from the root:
 
     source explorations/coordinator/tools/gate-functions.sh
 

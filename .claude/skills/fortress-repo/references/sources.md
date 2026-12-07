@@ -1828,3 +1828,11 @@ The cold read of these changes, 2026-12-07, its flags settled by the writer.
 - `compiler.md`, the `widens` bullet moved into the code generator's list of refused modifiers, with its form (`parser_tests/WideningCoercionModifier.fss:6`); the `typecheck` test beside the `XXX` test of a wall (`compiler_tests/XXXWideningCoercionCompiled.test` beside `parser_tests/WideningCoercionModifier.test`; F-437).
 - `compiler.md`, "Imports": "on-demand import" defined at `import A.{...}`; the two imports' remedy by `except`, and the implicit library named (F-429).
 - `compiler.md`, "The checker's time": the exception stated over the first stage's errors (`StaticChecker.java:219-220`, `:257-261`, `:282-286`).
+
+## After climb batch 38's run 1, 2026-12-07
+
+Settled by the coordinator, from `explorations/reviews/batch-38-review.md`, Part 3, item 3, and from `b9b61c2a2`.
+
+- `worktrees.md`, "Running the old code": the base build's `harness-one.sh` replaced by a walk run through `old-fortress.sh`, and a compiled `.test` through its `junit`. The batch's brief lets nothing but `old-fortress.sh` run in the base build (`explorations/coordinator/climb-batch-workflow.js`, "Nobody builds, compiles or runs anything else in it"). In climb batch 38 the automatic permission check refused the base build's harness, and the worker ran the old code through `old-fortress.sh` (`explorations/compile-ladder/rung-walk-generic-method-load/REPORT.md`, sections 2 and 13). `fortress junit` reads only `.test` files (`tests/unit_tests/FileTests.java:1092-1104`).
+- `tests-writing.md`, "The order", step 2: "through the harness" cut from the run on the old code, so that the step points to the way that `worktrees.md` now gives.
+- `gate.md`, the gate's shell functions: `gate-functions.sh` also defines `checker_compare`, `last_landed_checker_count` and `last_landed_distance` since `b9b61c2a2`; the file's header; the gate role's steps 8 and 9 in `climb-batch-workflow.js`. The distance stage's comparison itself is `explorations/coordinator/tools/distance/compare.sh`, with `last_landed_distance` as its comparand.

@@ -63,9 +63,6 @@ If your worktree holds an edit and you need the base's behaviour, run the old co
 - Every cache file that a run writes goes to the private folder, and nothing else that it writes under the base build stays. So several agents can run the old code at once.
 - Keep your programs outside the base build too, because a program writes its own logs beside it. The tool refuses a private folder inside the base build (exit 2).
 
-To run interpreter tests on the old code, run the base build's `harness-one.sh` with `FORTRESS_HOME` set to the base build:
-
-    FORTRESS_HOME=<base-build> <base-build>/explorations/compile-ladder/rung-inference-walk/harness-one.sh \
-        <worktree>/tmp/old-harness <worktree>/ProjectFortress/tests/X.fss
+To see a test of the interpreter's suite fail on the old code, run its program under walk through `old-fortress.sh`, as above. Read the failure in the output and the exit code. For a test of the compiled path, name its `.test` file to `junit`, as above. The automatic permission check refuses a run of the base build's `harness-one.sh`.
 
 The `run` step of a compiled `.test` is a separate `bin/fortress run` process. It inherits `FORTRESS_HOME` and `FORTRESS_CACHES`, and takes its class path from `FORTRESS_CACHES`. If you compose a harness run by hand with `-Dfortress.caches=<folder>`, set `FORTRESS_CACHES` to the same folder. Otherwise the `run` step fails with "Could not load ... Resource not found".
