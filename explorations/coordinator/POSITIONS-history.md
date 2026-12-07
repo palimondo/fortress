@@ -4590,3 +4590,7 @@ pointer words refreshed in: F-27, F-76, F-175
 2026-12-04 11:10Z · rewritten: split of R-1211 (one defect per row): F-137 and P-76 name the tuple parameter's half, R-1249
 
 - P-76 **An integer numeral has the Working Draft's type `NaturalNumeral` (P-174), which each of the eight number types converts from: exactly into the five integer types and `QQ`, and with one rounding into `RR64` and `RR32`.** Where nothing fixes a type it is a `ZZ32`, or a `ZZ64` or `ZZ` when its value does not fit (P-173). `NaturalNumeral` takes the place of `IntLiteral`, the name that the compiler's prelude and the interpreter's library gave the type, and `IntLiteral`'s own arithmetic goes, since an expression of numerals alone folds before the checker (P-173). Walk, before it runs the checker (P-12), converts an integer numeral from its exact value at each place that fixes a type, and elsewhere evaluates it at its default, which walk already gives it by its value (F-341). Walk gaps: coercion through tuple and varargs parameters (R-395, R-511 and R-1211).
+
+### P-182
+
+2026-12-07 01:14Z · added · from `explorations/reviews/export-rule-616-probes-2026-12-07.md`, "Probe 1: the six struck, compiled against the one library and run" · by curator: his words at 01:1x UTC on 2026-12-07: "We will strike lines with a vengeance and righteous fury." (item 616)
