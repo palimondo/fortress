@@ -10,6 +10,9 @@ object B extends A
   override f(self, other: Number): ZZ32 = 1
 end
 
-run(): () = println(f(B, 17))
+run(): () = do
+  r: String = f(B, 17)
+  println(r)
+end
 
 end
