@@ -176,7 +176,9 @@ public class BuildTopLevelEnvironments extends BuildEnvironments {
                     }
 
                     if (oapi_val instanceof SingleFcn) {
-                        of.addOverload((SingleFcn) oapi_val, true);
+                        // Checked against the set's other declarations, as
+                        // the overloads of an imported overloaded name are.
+                        of.addOverload((SingleFcn) oapi_val);
                     } else if (oapi_val instanceof OverloadedFunction) {
                         of.addOverloads((OverloadedFunction) oapi_val);
                     } else {
