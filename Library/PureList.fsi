@@ -66,6 +66,8 @@ trait List[\E\] extends { ZeroIndexed[\E\],
   (** %drop% drops the leftmost %n% elements of the list; if the list
       is shorter than this, an empty list is returned. *)
   drop(n:ZZ32): List[\E\]
+  abstract opr [n:ZZ32]: E
+  opr [n:Range[\ZZ32\]]: List[\E\]
   (** %l.split(n)% is equivalent to %(l.take(n),l.drop(n))%.  Note in
       particular that appending its results yields the original
       list. *)

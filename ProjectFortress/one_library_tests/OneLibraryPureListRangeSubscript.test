@@ -1,0 +1,3 @@
+# Under the one library's selection, the program whose pure list's range subscripts, strided and not, are bound as Lists compiles.
+tests=OneLibraryPureListRangeSubscript
+compile
