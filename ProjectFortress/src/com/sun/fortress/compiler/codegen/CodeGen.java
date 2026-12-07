@@ -2785,38 +2785,62 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         vcg.outOfScope(mv);
     }
 
-    /* Whether a clause's tuple pattern, as (a': A, b': B), names one of its elements. */
+    /* Whether a clause's tuple pattern, as (a': A, b': B), names one of its elements, or a name
+     * inside the nested tuple pattern of an element, as s in (ZZ32, q: (s: String, ZZ32)). */
     private static boolean namesTupleElements(TypeOrPattern match) {
         if (!(match instanceof Pattern) || ((Pattern) match).getName().isSome()) return false;
         for (PatternBinding pb : ((Pattern) match).getPatterns().getPatterns())
-            if (pb instanceof PlainPattern && !NodeUtil.isUnderscore(((PlainPattern) pb).getName()))
+            if (pb instanceof PlainPattern &&
+                (!NodeUtil.isUnderscore(((PlainPattern) pb).getName()) || namesNestedElements((PlainPattern) pb)))
                 return true;
         return false;
     }
 
+    /* Whether an element's pattern binding has a nested tuple pattern that names an element. */
+    private static boolean namesNestedElements(PlainPattern pb) {
+        return pb.getIdType().isSome() && namesTupleElements(pb.getIdType().unwrap());
+    }
+
     /* Each name of the clause's tuple pattern is bound to its element of the matched tuple, at the pattern's type for it. */
     private void bindElementsAndGenerateClauseBody(Pattern p, TupleType typ, Block body) {
+        CodeGen cg = new CodeGen(this);
+        List<VarCodeGen> vcgs = new ArrayList<VarCodeGen>();
+        bindElements(p, typ, cg, vcgs);
+        body.accept(cg);
+        for (int i = vcgs.size() - 1; i >= 0; i--) vcgs.get(i).outOfScope(mv);
+    }
+
+    /* Binds each name of the tuple pattern p to its element of the tuple on the stack, at the
+     * pattern's type for it, and each name inside the nested tuple pattern of an element to its
+     * element of that element, as the pattern's own names are bound; pops the tuple. */
+    private void bindElements(Pattern p, TupleType typ, CodeGen cg, List<VarCodeGen> vcgs) {
         String tuple_type = NamingCzar.jvmBoxedTypeName(typ, thisApi());
         String[] element_descs = NamingCzar.makeTupleElementDescriptors(typ, thisApi());
         List<PatternBinding> bindings = p.getPatterns().getPatterns();
         InstantiatingClassloader.generalizedCastTo(mv, tuple_type);
-        CodeGen cg = new CodeGen(this);
-        List<VarCodeGen> vcgs = new ArrayList<VarCodeGen>();
         for (int i = 0; i < bindings.size(); i++) {
             PatternBinding pb = bindings.get(i);
-            if (!(pb instanceof PlainPattern) || NodeUtil.isUnderscore(((PlainPattern) pb).getName())) continue;
+            if (!(pb instanceof PlainPattern)) continue;
+            PlainPattern pp = (PlainPattern) pb;
+            boolean named = !NodeUtil.isUnderscore(pp.getName());
+            boolean nested = namesNestedElements(pp);
+            if (!named && !nested) continue;
             mv.visitInsn(DUP);
             mv.visitMethodInsn(INVOKEINTERFACE, tuple_type,
                                InstantiatingClassloader.TUPLE_TYPED_ELT_PFX + (Naming.TUPLE_ORIGIN + i),
                                "()" + Naming.internalToDesc(element_descs[i]));
-            VarCodeGen vcg = new VarCodeGen.LocalVar(((PlainPattern) pb).getName(), typ.getElements().get(i), cg);
-            cg.addLocalVar(vcg);
-            vcg.assignValue(mv);
-            vcgs.add(vcg);
+            if (nested) {
+                if (named) mv.visitInsn(DUP);
+                bindElements((Pattern) pp.getIdType().unwrap(), (TupleType) typ.getElements().get(i), cg, vcgs);
+            }
+            if (named) {
+                VarCodeGen vcg = new VarCodeGen.LocalVar(pp.getName(), typ.getElements().get(i), cg);
+                cg.addLocalVar(vcg);
+                vcg.assignValue(mv);
+                vcgs.add(vcg);
+            }
         }
         mv.visitInsn(POP);
-        body.accept(cg);
-        for (int i = vcgs.size() - 1; i >= 0; i--) vcgs.get(i).outOfScope(mv);
     }
 
 
