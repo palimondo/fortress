@@ -328,7 +328,7 @@ Every `agent()` call goes through `callAgent`. A null result, an undefined one a
 - for the gather, the merged-tree repairs, the gate and the commit: do not apply a patch or run a finished step twice;
 - for a skeptic: its fix commits since the worker's head, and `SKEPTIC.md` if written.
 
-A resume after a kill is not a retry: the unfinished agent runs its first brief, with no such head. The rung worker's and the skeptic's briefs have their own line for that case ("Rung worker", "Skeptic"). The gather's has none: whether a killed gather resumes on its dirty tree, as `recoverGather` takes it on a retry, or on the tree the coordinator cleaned by a stash first (`delegating.md`, "Interrupts and process stops") waits for the curator.
+A resume after a kill is not a retry: the unfinished agent runs its first brief, with no such head. The rung worker's and the skeptic's briefs have their own line for that case ("Rung worker", "Skeptic"). The gather's has none, though its way is settled: a killed gather resumes on the main tree as it left it, which the coordinator does not clean by a stash first (the `coordinator` skill's `references/delegating.md`, "Interrupts and process stops", since `5114bfece`). Its first brief checks first that `git status --porcelain` is empty and reports it if not; only `recoverGather`, the head of a retry, takes a dirty tree as the earlier attempt's work.
 
 Each retry's label carries its attempt number, so it gets its own journal key. In batch 6 the API's safety filter blocked a second skeptic's next message after it had returned its verdict, and the old script dropped the rung (the `coordinator` skill's `references/delegating.md`, "The Workflow tool").
 
