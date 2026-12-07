@@ -19,6 +19,9 @@
 # record's key through it. None in this record: no key of section 1 holds a backtick, a backslash or a double quote.
 # At the record's second check (2026-12-05, main at 67c779b2c) V's and D's briefings gained F-433, M's ledger:1258,
 # F-417 and R-1258's site, and C's ledger:1259, Value Traits and checkDeclComprises, as the record's section 1 has them.
+# At the record's amendment for review-queue item 616 (2026-12-07, main at e83ef9f4b, after P-182) D's briefing gained
+# ledger:1098, ledger:1266, ledger:1265, P-182, the dispatch-way note's section 3, Export Statements and
+# uncoveredDeclarations; C's ledger:1260, F-268 and Array Expressions; E's P-182, P-96 and Export Statements.
 # Each run's lists are read again on the tree that run is cut from: run 1's on main, run 2's on run 1's landed tree,
 # run 3's on run 2's (the record's section 6, "Before the launch").
 # lists(ids) gives the lists of the rungs ids; LISTS and REASONS are lists(IDS).
@@ -181,10 +184,14 @@ M_BRIEFING = [
 ]
 
 D_BRIEFING = [
+  ('ledger:1098', "A call of an api declaration that the api's cover drops, naming the declaration's own method, which closes.", CHECK),
+  ('ledger:1266', 'The cover that accepts a covering declaration of wider return type, which closes.', CHECK),
   ('ledger:1141', "A compiled call that never runs another component's more specific declaration, which closes.", CHECK),
+  ('ledger:1265', "A caller's overload method naming another component's renamed body, run after R-1141's dispatch, which closes.", CHECK),
   ('ledger:1143', "A covered tie across components decided by the apis' file names, which closes.", CHECK),
   ('ledger:1257', 'A compiled call that writes static arguments running the plain declaration its checker left out, which closes.', CHECK),
   ('P-181', 'A compiled call dispatches over every visible declaration that its arguments can reach.', CHECK),
+  ('P-182', "The six api prints struck, the cover kept, and the call that names the api's wider declaration, with no forwarder.", CHECK),
   ('P-60', "The tie that a comprises clause covers, and the call's type.", CHECK),
   ('P-180', 'A defect fixed as the work goes, and its workaround dropped.'),
   ('F-408', "The checker's choice, and the order of places that names the head.", CHECK),
@@ -192,8 +199,11 @@ D_BRIEFING = [
   ('F-433', 'A call that writes static arguments reaches only the declarations whose static parameters take them, and R-1257.', CHECK),
   ('doc:explorations/coordinator/process-engineering/owed-checks-35b-2026-12-05.md#2. L.worker.1 (R-744)', "The compiled run time's dispatch to the plain declaration, the new row of section 2, What follows."),
   ('doc:explorations/reviews/tie-rule-2026-11-24.md#(9) The decisions', "The way taken for case B, a dispatch at the call over the set's members.", CHECK),
+  ("doc:explorations/reviews/export-rule-616-dispatch-way-2026-12-07.md#3. The change that reaches the component's declarations, and its cost (item 3)", "The call's repair, each site that names an api declaration's method, and the return type that the cover does not read.", CHECK),
   (SPEC + 'basic/components/source-code.tex#Cross-Component Overloading', 'One overload set across components.', CHECK),
+  (SPEC + 'basic/components/source-code.tex#Export Statements', 'What satisfies an exported function, and the return clause that R-1266 asks.', CHECK),
   ('code:' + SRC + 'scala_src/useful/STypesUtil.scala#def rewriteApplicand(fn: Expr,', 'Where the checker names the declaration that a call calls.', CHECK),
+  ('code:' + SRC + 'scala_src/typechecker/ExportChecker.scala#private def uncoveredDeclarations(checker: OverloadingChecker,', "The cover, the one helper that the call is to read with the check, and R-1266's site.", CHECK),
   (FORKS_SECTION, 'The defaults you build.', CHECK),
 ]
 
@@ -201,14 +211,17 @@ C_BRIEFING = [
   ('ledger:1240', "The readers of a type's parents that ignore a conditional parent's where clause, which closes.", CHECK),
   ('ledger:1252', 'The inherited excludes clauses read at every instance, which closes.', CHECK),
   ('ledger:1259', 'A reference object below a value trait accepted, which closes.', CHECK),
+  ('ledger:1260', 'An object that extends a generic trait at an abbreviated array type refused, which closes.', CHECK),
   ('P-151', 'Conditional extension, one of the three where forms built.', CHECK),
   ('P-180', 'A defect fixed as the work goes, and its workaround dropped.'),
   ('F-255', 'The subtype relation reads conditional extension; the other readers do not.', CHECK),
+  ('F-268', "A generic trait's static argument in an extends clause, and R-1260."),
   (SPEC + 'basic/trait-parameters.tex#Where Clauses', 'A type extends the entry exactly where the constraints hold.', CHECK),
   (SPEC + 'basic/traits.tex#Value Traits', 'Every subtrait and every object below a value trait is a value type.', CHECK),
+  (SPEC + 'basic/expressions/aggregate.tex#Array Expressions', 'The abbreviated array type and the trait it stands for.', CHECK),
   ("doc:explorations/compile-ladder/rung-checker-conditional-extension/REPORT.md#10. The other readers of a type's extends clause, and what each does with a conditional parent", 'Each reader, and what it does today.', CHECK),
   ('code:' + SRC + 'scala_src/types/TypeAnalyzer.scala#def ancestors(t: TraitType): Set[BaseType] =', "R-1240's reader."),
-  ('code:' + SRC + 'scala_src/typechecker/TypeHierarchyChecker.scala#def checkDeclComprises(decl: Id,', "The check of each extends entry, R-1252's and R-1259's."),
+  ('code:' + SRC + 'scala_src/typechecker/TypeHierarchyChecker.scala#def checkDeclComprises(decl: Id,', "The check of each extends entry, R-1252's, R-1259's and R-1260's."),
   (FORKS_SECTION, 'The defaults you build.', CHECK),
 ]
 
@@ -221,10 +234,13 @@ E_BRIEFING = [
   ('ledger:1247', "An object's generic method outside its bound, an internal error, which closes.", CHECK),
   ('P-180', 'A defect fixed as the work goes, and its workaround dropped.'),
   ('P-151', "A function's own where clause, checked at a call.", CHECK),
+  ('P-182', "The specification's text to state the note's rule, which the export check's cover builds.", CHECK),
+  ('P-96', "The revision form of a change of the specification's text."),
   ('F-363', 'The math items after a primary, and R-1163.', CHECK),
   ('F-39', 'An opr static argument, and R-1157.'),
   ('F-253', "A generic method's static arguments inferred under walk, and R-1247."),
   (SPEC + 'basic/operators/juxtameaning.tex#Juxtaposition', 'Which items may follow an exponentiation.', CHECK),
+  (SPEC + 'basic/components/source-code.tex#Export Statements', "The union sentence and the team's note beside it that the revision takes into the text.", CHECK),
   ('code:' + SRC + 'interpreter/evaluator/Evaluator.java#public FValue forMathPrimary(MathPrimary x) {', "R-1163's site."),
   ('code:' + SRC + 'interpreter/evaluator/values/Coercions.java#private static FValue coerceTuple(FTypeTuple target, FValue v) {', "R-1105's site."),
   (FORKS_SECTION, 'The defaults you build.', CHECK),
