@@ -786,9 +786,8 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
      * own generic and a functional method of a generic trait, without static
      * parameters of its own, is read as two own generics are, the trait's
      * static parameters standing for the method's own (traitMethodPairValid).
-     * A pair of two generic dotted methods' symbolic instances, one of whose
-     * declared domains lies inside the other's, is read as two own generics
-     * are (methodPairValid).
+     * A pair of two generic dotted methods' symbolic instances is read as two
+     * own generics are, each with its receiver (methodPairValid).
      * The reading names the rule that refuses the pair, or says that the
      * pair is not read on its declared domains.
      */
@@ -1115,13 +1114,17 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
     /**
      * Two generic dotted methods' symbolic instances, each read over the
      * instances of its generic method, as a call reads them
-     * (preferredDeclaration): refused where each declared domain lies inside
-     * the other (the No Duplicates Rule); where one lies inside the other,
-     * valid where its return type is below the other's at the instance that
-     * holds it, and that instance stands for every instance of the other
-     * applicable to an argument of the inner one (returnRuleAtEveryInstance;
-     * the Return Type Rule).  Two declared domains neither of which lies
-     * inside the other are not read here.
+     * (preferredDeclaration), with the type that declares it, its receiver,
+     * as the Meet Rule for Dotted Methods reads a dotted method's declared
+     * domain (Specification/advanced/overloading.tex): one declared domain
+     * lies inside the other where its receiver is below the other's and some
+     * instance of the other holds its parameter types.  Refused where each
+     * lies inside the other (the No Duplicates Rule); where one lies inside
+     * the other, valid where its return type is below the other's at the
+     * instance that holds it, and that instance stands for every instance of
+     * the other applicable to an argument of the inner one
+     * (returnRuleAtEveryInstance; the Return Type Rule); where neither lies
+     * inside the other, refused (the Meet Rule).
      */
     static private DomainReading methodPairValid(Overload o1, Overload o2) {
         List<FType> d1 = o1.getParams();
@@ -1130,8 +1133,10 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
         SingleFcn f = o1.getFn();
         SingleFcn g = o2.getFn();
         try {
-            SingleFcn gHolding = methodInstanceHolding(g, d1);
-            SingleFcn fHolding = methodInstanceHolding(f, d2);
+            FType r1 = ((MethodClosure) f).getDefiner();
+            FType r2 = ((MethodClosure) g).getDefiner();
+            SingleFcn gHolding = r1.subtypeOf(r2) ? methodInstanceHolding(g, d1) : null;
+            SingleFcn fHolding = r2.subtypeOf(r1) ? methodInstanceHolding(f, d2) : null;
             if (gHolding != null && fHolding != null) return DomainReading.NO_DUPLICATES;
             if (gHolding != null) {
                 return f.getRange().subtypeOf(gHolding.getRange()) && returnRuleAtEveryInstance(f, d1, g, d2) ?
@@ -1141,7 +1146,7 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
                 return g.getRange().subtypeOf(fHolding.getRange()) && returnRuleAtEveryInstance(g, d2, f, d1) ?
                        DomainReading.VALID : DomainReading.SECOND_RETURN_TYPE;
             }
-            return DomainReading.NOT_READ;
+            return DomainReading.MEET;
         }
         catch (FortressException ex) {
             return DomainReading.NOT_READ;
