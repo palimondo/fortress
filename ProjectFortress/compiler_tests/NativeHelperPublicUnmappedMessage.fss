@@ -1,0 +1,12 @@
+(* A builtinPrimitive binding of a helper whose class also holds a public method over a type that maps to no Fortress type compiles and runs; refused today, the refusal names that method. *)
+component NativeHelperPublicUnmappedMessage
+export Executable
+
+thrice(x: ZZ32): ZZ32 = builtinPrimitive("com.sun.fortress.nativeHelpers.publicUnmappedHelperOps.thrice")
+
+run(): () = do
+  assert(thrice(14), 42, "thrice(14)")
+  println("PASS")
+end
+
+end

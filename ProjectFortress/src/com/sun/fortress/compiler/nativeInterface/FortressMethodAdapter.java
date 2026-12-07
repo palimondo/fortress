@@ -299,7 +299,9 @@ public class FortressMethodAdapter extends ClassVisitor {
             if (NamingCzar.jvmTypeExtendsAny(jvmArgType))
                 return new SignatureAndConverter(jvmArgType, emptyConverter.ONLY);;
             
-            throw new Error("No Fortress type (yet) for foreign Java type descriptor '" + jvmArgType + "'");
+            throw new Error("No Fortress type (yet) for foreign Java type descriptor '" + jvmArgType + "'"
+                            + (isResultType ? ", the result" : ", a parameter") + " of the method "
+                            + inputClassName.replace('/', '.') + "." + method_name);
         }
         String fortressArgType = NamingCzar.jvmTypeDesc(ftype, null);
         if (fortressArgType == null)

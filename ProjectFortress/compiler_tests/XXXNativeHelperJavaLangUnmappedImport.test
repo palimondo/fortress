@@ -1,0 +1,3 @@
+tests=NativeHelperJavaLangUnmappedImport
+compile
+compile_err_contains=Class is undefined.
