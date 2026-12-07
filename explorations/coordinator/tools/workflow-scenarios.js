@@ -35,8 +35,10 @@
 // are taken from the repair's green runs, and a repair that changes a file the stages copy or anchor, sent back to run
 // them where it did not, the gate after it taking its runs (climb batch 38's review, process findings 2 and 3); a row a
 // repair fixed closed by the commit stage after it; testSpecData in the gate
-// when the rung that brings it lands, and not when it is dropped; the stops on a usage limit and the resumes.
-// And in every scenario, each brief: no undefined, NaN or object rendered; the head and the skill named; the
+// when the rung that brings it lands, and not when it is dropped; the stops on a usage limit and the resumes, a process
+// stop mid-commit (A18) and mid-gather (A21), the resumed gather taking over, as attempt 1, its earlier launch's tree.
+// And in every scenario, each brief: each role in the main tree's take-over of an earlier launch on a resume after a
+// kill; no undefined, NaN or object rendered; the head and the skill named; the
 // skill's revival-changes part named by none; the worker's "Revival change" section in its two labelled parts,
 // the gather's copy of it into RECORD.md, the review's check of it, the commit stage's check of .claude/; the
 // gather's record of the HEAD it starts from, its historical: lines from its staged diff, its reserved points; no
@@ -402,6 +404,7 @@ function mkAgent(sc, calls, journal, replay) {
     prevKey = key
     if (replay && replay.has(key)) { calls.push({ label: L, prompt, opts, fromJournal: true }); return replay.get(key) }
     calls.push({ label: L, prompt, opts })
+    if (sc.killAt === L && !replay) { sc.killed = true; return new Promise(() => {}) }   // a process stop while this agent runs
     const lim = sc.limitAt && subst2(sc.limitAt)
     if (lim && !replay && (L === lim || L.startsWith(lim + ':'))) sc.limited = true
     if (sc.limited && !replay) {
@@ -420,10 +423,7 @@ function mkAgent(sc, calls, journal, replay) {
     else if (L === 'gather') r = gatherStub()()
     else if (L.startsWith('gate')) r = { green: true, failing: [], stopped: false, countsDown: [], summary: 's' }
     else if (L.startsWith('review')) r = review({})()
-    else if (L.startsWith('commit')) {
-      if (sc.killAt === 'commit' && !replay) { sc.killed = true; return new Promise(() => {}) }
-      r = /Do NOT push/.test(prompt) ? commitStub({ pushed: [], pushHeld: true })() : commitStub()()
-    }
+    else if (L.startsWith('commit')) r = /Do NOT push/.test(prompt) ? commitStub({ pushed: [], pushHeld: true })() : commitStub()()
     else r = {}
     if (journal && r !== null && r !== undefined) journal.set(key, r)
     return r
@@ -450,13 +450,17 @@ async function run(sc, journal, replay) {
   try {
     const pr = new AsyncFunction('args', 'agent', 'pipeline', 'parallel', 'log', body)(sc.args || { base: 'BASE', baseBuild: BASE_BUILD }, agent, pipeline, null, (s) => logs.push(String(s)))
     result = await Promise.race([pr, new Promise(res => setTimeout(() => res(sc.killed ? '__STOPPED__' : '__HUNG__'), 300))])
-    if (result === '__STOPPED__') { threw = new Error('process stopped in the commit stage'); result = null }
+    if (result === '__STOPPED__') { threw = new Error('process stopped in the ' + sc.killAt + ' stage'); result = null }
     else if (result === '__HUNG__') { threw = new Error('the run did not finish (a stall)'); result = null }
   } catch (e) { threw = e }
   return { result, calls, logs, threw }
 }
 
 const HALT_TEXT = /nothing decided/i
+// A resume after a kill runs an unfinished agent again as attempt 1, with its first brief and no retry's head: the line
+// by which each role in the main tree takes over what an earlier launch of it left (the script's resumedStep).
+const RESUMED = 'When the run is resumed after a kill, you run again from your start, with this brief, as attempt 1'
+const MAIN_TREE_LABEL = /^(gather|review|judge:(review|gate)|repair:(review|gate)|gate|commit)/
 const SCATTER_LABEL = /^(disk|rung|skeptic|resume|repair:(?!review|gate)|judge:(?!review|gate))/
 // What the quick pair prints when both programs pass (MicroGptFlatQuick.fss:57, MicroGptAplQuick.fss:59).
 const MG_PASS = 'VERDICT: 7 PASS, 0 FAIL of 7 -- ALL PASS\nrc=0 secs=31\nVERDICT: 7 PASS, 0 FAIL of 7 -- ALL PASS\nrc=0 secs=33'
@@ -528,6 +532,7 @@ function check(sc, out) {
       if (p.indexOf('df -P /home/user') < 0) probs.push(c.label + ' does not run df -P /home/user')
       continue
     }
+    if (MAIN_TREE_LABEL.test(c.label) && p.indexOf(RESUMED) < 0) probs.push(c.label + ' lacks the take-over of what an earlier launch of its role left, which a resume after a kill reaches with no retry\'s head')
     if (p.indexOf('# Fortress climb batch ') < 0 || p.indexOf('The fortress-repo skill says how to work in this repository') < 0 || p.indexOf('## Points to report') < 0) probs.push(c.label + ' lacks the head, its pointer to the skill, or the points to report')
     if (/revival-changes\.md|\.claude\/skills\//.test(p)) probs.push(c.label + ' names the skill\'s revival-changes part or a skill path: no stage of a batch writes skill text')
     if (/^(rung|resume|repair):/.test(c.label) && !/^repair:(review|gate)/.test(c.label)) {
@@ -600,6 +605,37 @@ function check(sc, out) {
     if (live.join(', ') !== 'commit') probs.push('live calls on resume: ' + live.join(', '))
     if (!(commit && /\[ -e [^\]]*microgpt-walk\.txt \] \|\| nohup bash -c /.test(commit.prompt))) probs.push('step 0 does not guard against a second microGPT start')
     say(!probs.length, 'A18 a process stop mid-commit, resumed with resumeFromRunId: ' + (r2.calls.length - live.length) + ' calls from the journal, live: ' + live.join(', ') + (probs.length ? '\n     ' + probs.join('\n     ') : ''))
+  }
+  // A21: a process stop mid-gather, resumed with resumeFromRunId. The gather runs again as attempt 1, with its first brief
+  // and no retry's head, on the main tree as its earlier launch left it, dirty or not (the coordinator skill's
+  // references/delegating.md, "Interrupts and process stops"). So that brief carries every line of take-over that a
+  // retry's head gives the gather (recoverGather), under its own check of the file of the HEAD it started from, and
+  // checks a clean tree only where no launch ran. Until the fix, only a retry's head carried them, and the first brief
+  // checked first that git status --porcelain is empty (climb-batch-workflow.md, "An agent that comes back with nothing").
+  {
+    const retried = await run({ name: 'A21 retry', over: { gather: nul, 'gather:attempt2': gatherStub() } })
+    const head2 = retried.calls.find(c => c.label === 'gather:attempt2')
+    const m = head2 && /What the earlier attempt may have left, and how to take it over:\n\n([\s\S]*?)\n\nThe brief below is the one/.exec(head2.prompt)
+    const retryLines = m ? m[1].split('\n').filter(Boolean) : []
+    const sc = { name: 'A21', over: {}, killAt: 'gather' }
+    const journal = new Map()
+    const r1 = await run(sc, journal, null)
+    const r2 = await run(sc, null, journal)
+    const live = r2.calls.filter(c => !c.fromJournal).map(c => c.label)
+    const before = r1.calls.find(c => c.label === 'gather'), g = r2.calls.find(c => c.label === 'gather' && !c.fromJournal)
+    const p = g ? g.prompt : ''
+    const file = (/\[ -s (tmp\/gather\/head-before-batch-\S+) \] \|\| git rev-parse HEAD/.exec(p) || [])[1]
+    const probs = []
+    if (!r1.threw || !/gather stage/.test(r1.threw.message)) probs.push('run 1 did not stop in the gather')
+    if (live[0] !== 'gather' || live.some(l => /^gather:attempt/.test(l))) probs.push('live calls on resume: ' + live.join(', ') + ' (expected the gather first, as attempt 1)')
+    if (!g || !before || p !== before.prompt) probs.push('the resumed gather\'s brief is not its first brief')
+    if (/^# Attempt \d+ of \d+ at the role/m.test(p)) probs.push('the resumed gather\'s brief opens with a retry\'s head')
+    if (retryLines.length < 3) probs.push('no take-over lines read from the retry\'s head (' + retryLines.length + ')')
+    for (const t of [RESUMED, 'Where [ -s ' + file + ' ] was true at your first check, a launch of the gather ran before you, and the main tree is as it left it, dirty or not', 'Where it is false, check that git status --porcelain is empty'].concat(retryLines))
+      if (!file || p.indexOf(t) < 0) probs.push('the resumed gather\'s brief lacks ' + JSON.stringify(t.slice(0, 110)))
+    if (/check that git status --porcelain is empty and that/.test(p)) probs.push('the resumed gather\'s brief checks a clean tree whether or not a launch ran before it')
+    if (r2.threw || !r2.result || !r2.result.landed) probs.push('the resume did not land: ' + (r2.threw ? r2.threw.message.slice(0, 120) : JSON.stringify(r2.result && r2.result.landed)))
+    say(!probs.length, 'A21 a process stop mid-gather, resumed with resumeFromRunId: ' + (r2.calls.length - live.length) + ' calls from the journal, live: ' + live.join(', ') + '; the gather, as attempt 1, takes over its earlier launch\'s tree by the ' + retryLines.length + ' lines a retry\'s head gives it' + (probs.length ? '\n     ' + probs.join('\n     ') : ''))
   }
   // L4: L1 resumed once the limit has reset: the finished agents come back from the journal.
   {
