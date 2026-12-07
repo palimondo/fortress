@@ -1,0 +1,12 @@
+(* Two on-demand imports of apis that declare pick at two types that do not exclude each other, with nothing at their meet, are refused by the Meet Rule. *)
+component OnDemandImportsMeet
+import OnDemandImportsMeetA.{...}
+import OnDemandImportsMeetZ.{...}
+export Executable
+
+run(): () = do
+  s: S = V
+  println(pick(s))
+end
+
+end

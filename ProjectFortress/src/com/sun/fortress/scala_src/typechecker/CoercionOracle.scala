@@ -38,7 +38,8 @@ import com.sun.fortress.scala_src.useful.SNodeUtil._
 import com.sun.fortress.scala_src.useful.STypesUtil._
 
 class CoercionOracle(traits: TraitTable,
-                     current: CompilationUnitIndex)
+                     current: CompilationUnitIndex,
+                     errors: ErrorLog)
                     (implicit analyzer: TypeAnalyzer) {
   
   /** A coercion index and its arrow type with lifted params instantiated. */
@@ -345,8 +346,14 @@ class CoercionOracle(traits: TraitTable,
     // Get a list of all the (coercion, arrow, inferred args, original arrow)
     // tuples that worked. The inferred args returned are only the unlifted
     // ones, as the lifted args are given in U.
+    // The coercions are taken in the order of their declarations' places,
+    // file then line then column, not in that of a hashed set (P-181).
     val liftedSargs = toListFromImmutable(u.getArgs)
-    val allLiftedCoercions = getCoercionsTo(u)
+    def place(c: Coercion) = {
+      val s = NU.getSpan(c.ast)
+      (s.getFileName, s.getBegin.getLine, s.getBegin.column)
+    }
+    val allLiftedCoercions = getCoercionsTo(u).toList.sortBy(lc => place(lc._1))
     val coercionsAndArgs = allLiftedCoercions flatMap { liftedCoercion =>
       inferStaticParams(liftedCoercion._2, t, None).filter(a => whereHolds(liftedCoercion._1, a._2)) map { arrowAndSargs =>
         (liftedCoercion._1,
@@ -378,8 +385,28 @@ class CoercionOracle(traits: TraitTable,
           }
       }
     }.toList
-    val candidates = new PartialOrder[AppCandidate](built, (c1, c2) =>
-      moreSpecificCandidate(c1, c2)(this)).linear
+    val order = new PartialOrder[AppCandidate](built, (c1, c2) =>
+      moreSpecificCandidate(c1, c2)(this))
+    val candidates = order.linear
+    // A tie, the most specific candidates with a coercion met twice counted
+    // once, is P-60's where the coercions into U cover the overlap of each
+    // pair of it, and names the first by place; any other is an ambiguous
+    // coercion (P-181).
+    val coercionOf = built.zip(coercionsAndArgs)
+    def caaOf(c: AppCandidate) = coercionOf.find(_._1 eq c).get._2
+    val top = order.minimal.foldLeft(List[AppCandidate]())((ds, c) =>
+      if (ds.exists(d => caaOf(d)._1 eq caaOf(c)._1)) ds else ds :+ c)
+    if (top.size > 1) {
+      val oracle = new OverloadingOracle()(analyzer)
+      val tied = top.map(c => (caaOf(c)._1, caaOf(c)._2))
+      def covered(f: Coercion, fa: ArrowType, g: Coercion, ga: ArrowType) =
+        oracle.coversOverlap(fa, ga, allLiftedCoercions.collect {
+          case (h, ha, _) if !(h eq f) && !(h eq g) && oracle.lteq(ha, fa) && oracle.lteq(ha, ga) => ha })
+      if (!tied.forall(f => tied.forall(g => (f._1 eq g._1) || covered(f._1, f._2, g._1, g._2))))
+        errors.signal(("Ambiguous coercion in coercion to %s: of the declarations applicable to an argument of type %s " +
+                       "only by coercion, none is more specific than every other: %s.").
+                      format(u, t, tied.map(_._2.toString).mkString("; ")), arg)
+    }
     val AppCandidate(bestArrow, bestSargs, _, bestOverload, bestFnl) = candidates.head
     val coercionId = makeCoercionId(u)
     

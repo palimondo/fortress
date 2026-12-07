@@ -1,0 +1,18 @@
+(* A call of two generic declarations of the unit at excluding bounds, at a type parameter bounded by both, neither more specific, is refused as ambiguous. *)
+component GenericTieInUnitAmbiguous
+export Executable
+
+trait A excludes B end
+trait B end
+
+f1[\T extends A\](x: T): ZZ32 = 1
+f1[\T extends B\](x: T): String = "b"
+f2[\T extends A\](x: T): ZZ32 = 2
+f2[\T extends B\](x: T): String = "b"
+
+g1[\X extends { A, B }\](x: X): ZZ32 = do r = f1(x); r end
+g2[\X extends { A, B }\](x: X): ZZ32 = do r = f2(x); r end
+
+run(): () = println("PASS")
+
+end

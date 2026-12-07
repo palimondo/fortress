@@ -1,0 +1,8 @@
+(* The component of one of two apis that declare pick at two types that do not exclude each other. *)
+component OnDemandImportsMeetA
+export OnDemandImportsMeetA
+trait S end
+trait T end
+object V extends { S, T } end
+pick(x: S): String = "body of OnDemandImportsMeetA"
+end

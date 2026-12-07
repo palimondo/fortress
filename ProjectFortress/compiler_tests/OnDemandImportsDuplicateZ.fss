@@ -1,0 +1,5 @@
+(* The component of one of two apis that each declare pick at the same parameter type. *)
+component OnDemandImportsDuplicateZ
+export OnDemandImportsDuplicateZ
+pick(x: ZZ32): String = "body of OnDemandImportsDuplicateZ"
+end

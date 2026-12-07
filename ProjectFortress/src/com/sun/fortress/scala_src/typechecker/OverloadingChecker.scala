@@ -20,6 +20,7 @@ import edu.rice.cs.plt.tuple.{Pair => JavaPair}
 import edu.rice.cs.plt.collect.Relation
 import edu.rice.cs.plt.collect.IndexedRelation
 import com.sun.fortress.compiler.GlobalEnvironment
+import com.sun.fortress.compiler.WellKnownNames
 import com.sun.fortress.compiler.index.ApiIndex
 import com.sun.fortress.compiler.index.CompilationUnitIndex
 import com.sun.fortress.compiler.index.ComponentIndex
@@ -270,6 +271,36 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
       (toSet(index.functions.firstSet).exists(n => n.asInstanceOf[IdOrOp].getText.equals(name)) ||
        toSet(index.variables.keySet).exists(n => n.asInstanceOf[IdOrOp].getText.equals(name)))
 
+    /* The apis of the library that the unit imports implicitly: each api of the default
+     * library that no import of the unit names, that the unit does not export, and that is
+     * not the unit itself, as the disambiguator reads them (TopLevelEnv); every component
+     * implicitly imports the core apis (source-code.tex, "Export Statements"). */
+    private lazy val implicitLibrary: List[ApiIndex] = {
+      val named = toListFromImmutable(compilation_unit.ast.getImports).collect {
+        case i: ImportedNames => i.getApiName.getText
+      }
+      val exported = compilation_unit match {
+        case c: ComponentIndex => toSet(c.exports).map(_.getText)
+        case _ => Set[String]()
+      }
+      val apis = toSet(globalEnv.apis.keySet).toList
+      WellKnownNames.defaultLibrary.toList.filter(n => !named.contains(n) && !exported(n) &&
+                                                       n != compilation_unit.name.getText).
+        flatMap(n => apis.find(_.getText == n).map(a => globalEnv.lookup(a)))
+    }
+
+    /* The No Duplicates Rule between the unit's own declarations of a name and the
+     * library's, which the unit imports implicitly: the declarations that a component
+     * declares or imports must satisfy the overloading rules (source-code.tex, "Import
+     * Statements"). */
+    private def checkDuplicatesBesideLibrary(name: IdOrOpOrAnonymousName,
+                                             own: List[(ArrowType,Option[Int],Option[JavaFunctional])]): Unit =
+      for ( lib <- implicitLibrary ; (la, _, _) <- getFunctions(lib, name) ;
+            (oa, _, _) <- own ; if globalOracle.equiv(oa, la) )
+        error(mergeSpan(oa, la),
+              "There are multiple declarations of " + name + " with the same parameter type: " +
+              globalOracle.sa.makeDomainFromArrow(oa, false))
+
     /* Called by com.sun.fortress.compiler.StaticChecker.checkComponent
      *       and com.sun.fortress.compiler.StaticChecker.checkApi
      */
@@ -286,6 +317,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
         for ( f <- toSet(functions) ; if isCheckedName(f) ) {
           val name = f.asInstanceOf[IdOrOp].getText
           var set = getFunctionsFromCompilationUnit(compilation_unit, f)
+          checkDuplicatesBesideLibrary(f, set)
 
           for ( i <- importNames ) {
             for ( n <- toListFromImmutable(i.getAliasedNames) ) {
@@ -366,6 +398,32 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
             }
             checkFunctionOverloading(kindAndName, g.getName, set, globalOracle)
           }
+        }
+
+        // Overloading checking for functionals that only on-demand imports bring,
+        // a name that the unit neither declares nor imports by name: the
+        // declarations of the name of each api that imports it on demand, as one
+        // set, where two or more apis declare it (source-code.tex, "Import
+        // Statements").
+        val ownNames = toSet(functions).collect { case n: IdOrOp => n.getText }
+        val byNameNames = importNames.flatMap(i => toListFromImmutable(i.getAliasedNames).map(n =>
+          (if (n.getAlias.isSome) n.getAlias.unwrap else n.getName) match {
+            case x: IdOrOp => x.getText
+            case _ => ""
+          })).toSet
+        val onDemandApis = importStars.foldLeft(List[(ImportStar, ApiIndex)]())((as, i) =>
+          if (as.exists(_._1.getApiName.getText == i.getApiName.getText)) as
+          else as :+ ((i, globalEnv.lookup(i.getApiName))))
+        val onDemandOnly = onDemandApis.flatMap { case (i, index) =>
+          toSet(index.functions.firstSet).toList.collect {
+            case n: IdOrOp if isCheckedName(n) && !ownNames(n.getText) && !byNameNames(n.getText) &&
+                              importsOnDemand(index, i, n.getText) => (n.getText, index, n)
+          }
+        }
+        for ((n, found) <- onDemandOnly.groupBy(_._3).toList.sortBy(g => (g._2.head._1, g._1.toString)) ;
+             if found.map(_._2).distinct.size > 1) {
+          val set = found.flatMap { case (_, index, _) => getFunctions(index, n) }
+          checkFunctionOverloading(kindAndName, n, set, globalOracle)
         }
 
         // All inherited abstract methods in objects should have implementations.

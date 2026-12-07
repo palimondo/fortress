@@ -1,0 +1,15 @@
+(* A pair that breaks the Return Type Rule, the generic at a bare parameter written first, is refused by that rule. *)
+component TieErrorOrderA
+export Executable
+
+object Box[\X\](v: X) end
+
+f[\T\](x: T): T = x
+f[\U\](x: Box[\U\]): U = x.v
+
+run(): () = do
+  b: Box[\ZZ32\] = Box[\ZZ32\](3)
+  r: Box[\ZZ32\] = f(b)
+  println("bound a Box")
+end
+end

@@ -1,0 +1,4 @@
+# A call of two generic declarations of the unit at excluding bounds, neither more specific, is refused as ambiguous.
+tests=GenericTieInUnitAmbiguous
+compile
+compile_err_contains=Ambiguous call to function f1

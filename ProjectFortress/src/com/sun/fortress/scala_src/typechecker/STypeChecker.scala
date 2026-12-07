@@ -156,7 +156,7 @@ abstract class STypeChecker(val current: CompilationUnitIndex,
                                      val cycleChecker: CyclicReferenceChecker) {
 
   /** Oracle for determining coercions between types. */
-  protected implicit val coercions = new CoercionOracle(traits, current)
+  protected implicit val coercions = new CoercionOracle(traits, current, errors)
 
   // A negative constant at a program's own type: the type's own prefix minus,
   // checked on a stand-in of the type, applied to the coercion's result.

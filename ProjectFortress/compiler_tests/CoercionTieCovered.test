@@ -1,0 +1,6 @@
+# A value of a closed trait that three coercions take runs the coercion from the one type that the trait comprises.
+tests=CoercionTieCovered
+compile
+link
+run
+run_out_contains=coercion from V

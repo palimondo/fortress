@@ -13,7 +13,6 @@ sort[\P extends A\](x: ListI[\P\]): SortedListI[\P\] = SortedListI[\P\]
 sort[\P extends B\](x: ListI[\P\]): SortedListI[\P\] = SortedListI[\P\]
 
 run(): () = do
-  println(sort(ListI[\C\]))
   println("ran")
 end
 

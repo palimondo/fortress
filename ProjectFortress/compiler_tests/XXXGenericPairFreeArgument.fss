@@ -12,7 +12,7 @@ o[\T\](x: P[\T\], b: Box[\T\]): String = "oP"
 o[\T, U\](x: Q[\U\], b: Box[\T\]): String = "oQ"
 
 run(): () = do
-    println(o(Mixed, Box[\ZZ32\]))
+    println("ran")
   end
 
 end

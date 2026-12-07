@@ -1,0 +1,4 @@
+# Two on-demand imports of apis that declare pick at two types with nothing at their meet are refused by the Meet Rule.
+tests=OnDemandImportsMeet
+compile
+compile_err_contains=Invalid overloading of pick

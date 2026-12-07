@@ -1,0 +1,12 @@
+(* A component's own operator at the parameter types of the library's XOR, which every component imports, is refused as a duplicate of it. *)
+component OwnOperatorAtLibraryTypes
+export Executable
+
+opr XOR(a: Boolean, b: Boolean): Boolean = false
+
+run(): () = do
+  t: Boolean = true
+  println(t XOR t)
+end
+
+end
