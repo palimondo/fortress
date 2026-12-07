@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Tests of run.sh's reading of a run: which run outputs give a total, and what the gate's
-checker_compare (explorations/coordinator/climb-batch-workflow.js, the gate role's step 8)
-makes of the table.
+checker_compare (explorations/coordinator/tools/gate-functions.sh, which the batch script's gate
+role sources at its step 8) makes of the table.
 
 The class Readings runs run.sh itself on small run outputs of its own, in the shapes the
 instrumented checker prints. A stand-in for java on PATH prints the canned output in place of
@@ -14,12 +14,12 @@ stand-ins go to a temporary folder; nothing in the tree is touched.
 
 usage: python3 explorations/coordinator/tools/checker-count/test_run.py [-v]
 """
-import ast, os, subprocess, tempfile, unittest
+import os, subprocess, tempfile, unittest
 
 HERE = os.path.dirname(os.path.realpath(__file__))
 TREE = os.path.normpath(os.path.join(HERE, "..", "..", "..", ".."))
 RUN = os.path.join(HERE, "run.sh")
-WORKFLOW = os.path.join(TREE, "explorations", "coordinator", "climb-batch-workflow.js")
+GATE_FUNCTIONS = os.path.join(TREE, "explorations", "coordinator", "tools", "gate-functions.sh")
 
 APIS = ["Writer", "NativeArray", "FortressBuiltin", "NatReflect", "RangeInternals", "TypeProxy",
         "FortressLibrary", "FlatString", "String", "List", "Stream", "AnyType"]
@@ -102,16 +102,10 @@ def write(folder, name, text, mode=0o644):
 
 
 def checker_compare_source():
-    """checker_compare as the gate role's brief gives it: the JavaScript string lines from
-    'checker_compare () {' to the function's closing brace, read as string literals"""
-    lines = read(WORKFLOW).split("\n")
-    start = [i for i, l in enumerate(lines) if l.startswith("'        checker_compare () {")]
-    if len(start) != 1: raise AssertionError("checker_compare not found once in %s" % WORKFLOW)
-    body = []
-    for l in lines[start[0]:]:
-        body.append(ast.literal_eval(l.rstrip().rstrip(",")))
-        if body[-1] == "        }": return "\n".join(body) + "\n"
-    raise AssertionError("checker_compare has no closing brace in %s" % WORKFLOW)
+    """The gate's functions file, sourced: checker_compare as the gate role's step 8 runs it"""
+    if "\nchecker_compare () {" not in read(GATE_FUNCTIONS):
+        raise AssertionError("checker_compare is not defined in %s" % GATE_FUNCTIONS)
+    return 'source "%s"\n' % GATE_FUNCTIONS
 
 
 class Readings(unittest.TestCase):

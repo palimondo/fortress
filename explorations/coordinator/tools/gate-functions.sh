@@ -9,6 +9,19 @@
 #                         prints the red lines (RED, EMPTY, COUNT DOWN, SUITE GONE), exit 1 if any;
 #                         the system-<i> rows are one suite split by sorted index, compared by their sum
 #   last_landed_summary   prints the path of the newest landed summary.txt
+#   last_landed_checker_count
+#   last_landed_distance  print the path of the newest landed checker-count.txt and distance.txt, the
+#                         comparands of the gate's steps 8 and 9
+#   checker_compare <last-landed-table> <this-table> [declared-totals] [declared-crash]
+#                         the checker count's comparison, the gate's step 8: COUNT UP, DOWN or SAME, never red;
+#                         exit 1 on a crash line that no rung declared (CRASH CHANGED), a stale shadow
+#                         (SHADOW STALE) or a table with no total (NO TOTAL); then the two tables' diff
+#
+# Each last_landed_* function reads the files that a commit added (--diff-filter=A): a gate adds its tables
+# once, at its landing, and a later edit of a landed table makes it no newer. 7fb5e256d, the row-citation
+# rewrite, touched every landed table, and git log lists a commit's files in alphabetical order, so a
+# search of every commit took climb-batch-10's distance.txt as the newest at climb batch 38's two gates
+# (explorations/reviews/batch-38-review.md, finding 3).
 #
 # The gate's step 7, the interpreter's suite on the compiled path, is suite-compiled/run.sh beside this file
 # (P-103). Until 2026-11-24 this file also held the ladder regression's comparison with its baseline,
@@ -20,10 +33,13 @@
 #     source explorations/coordinator/tools/gate-functions.sh
 #
 # It defines the functions and runs nothing. The batch script's gate role
-# (explorations/coordinator/climb-batch-workflow.js, step 5) sources it, and so can any gate run
-# by hand (the fortress-repo skill's gate.md). Until 2026-10-10 the functions were strings of the batch
-# script, and the skill extracted them with node and awk (explorations/reviews/skills-agenda-audit.md,
-# finding GA2).
+# (explorations/coordinator/climb-batch-workflow.js, steps 5, 8 and 9) sources it, and so can any gate run
+# by hand (the fortress-repo skill's gate.md), a judge or a repair that compares a stage's table, and
+# checker-count/test_run.py, which tests checker_compare. Until 2026-10-10 the functions of step 5 were
+# strings of the batch script, and the skill extracted them with node and awk
+# (explorations/reviews/skills-agenda-audit.md, finding GA2); until climb batch 38, checker_compare and
+# last_landed_checker_count were too, and climb batch 38's gate repair, told to source this file for
+# checker_compare, transcribed it from the script (compile-ladder/climb-batch-38/REPAIR-gate.md, deviation 1).
 
 gate_summary () {
     local L="$1" O="$2" R="$FORTRESS_HOME/ProjectFortress/TEST-RESULTS" f
@@ -60,4 +76,37 @@ last_landed_summary () {
     git -C "$FORTRESS_HOME" log --diff-filter=A --name-only --pretty=format: -- \
         'explorations/compile-ladder/gate-baseline/summary.txt' \
         'explorations/compile-ladder/climb-batch-*/gate/summary.txt' | grep -m1 'summary.txt$'
+}
+
+last_landed_checker_count () {
+    git -C "$FORTRESS_HOME" log --diff-filter=A --name-only --pretty=format: -- \
+        'explorations/compile-ladder/gate-baseline/checker-count.txt' \
+        'explorations/compile-ladder/climb-batch-*/gate/checker-count.txt' | grep -m1 'checker-count.txt$'
+}
+
+last_landed_distance () {
+    git -C "$FORTRESS_HOME" log --diff-filter=A --name-only --pretty=format: -- \
+        'explorations/compile-ladder/gate-baseline/distance.txt' \
+        'explorations/compile-ladder/climb-batch-*/gate/distance.txt' | grep -m1 'distance.txt$'
+}
+
+checker_compare () {              # checker_compare <last-landed-table> <this-table> [declared-totals] [declared-crash]; exit 1 if red; the total is never red
+    local was now wasc nowc bad=0 decl="${3:-none}"
+    was=$(awk -F'\t' '$1 == "#total" { print $2 }' "$1")
+    now=$(awk -F'\t' '$1 == "#total" { print $2 }' "$2")
+    wasc=$(awk -F'\t' '$1 == "#crash" { print $2 }' "$1")
+    nowc=$(awk -F'\t' '$1 == "#crash" { print $2 }' "$2")
+    [ -n "$now" ] || { echo "NO TOTAL   the table has no #total row" ; return 1 ; }
+    if [ "$now" -gt "$was" ] ; then echo "COUNT UP   $was -> $now, declared $decl"
+    elif [ "$now" -lt "$was" ] ; then echo "COUNT DOWN   $was -> $now, declared $decl"
+    else echo "COUNT SAME   $now, declared $decl" ; fi
+    if [ "$nowc" != "$wasc" ] ; then
+        if [ -n "${4:-}" ] && [ "$nowc" = "$4" ] ; then echo "CRASH DECLARED   $wasc -> $nowc"
+        else echo "CRASH CHANGED   $wasc -> $nowc" ; bad=1 ; fi
+    fi
+    case "$(awk -F'\t' '$1 == "#shadow" { print $2 }' "$2")" in
+      STALE*) echo "SHADOW STALE   the instrumented StaticChecker copy no longer matches the tracked one" ; bad=1 ;;
+    esac
+    diff "$1" "$2" | sed 's/^/    /'
+    [ "$bad" = 0 ]
 }
