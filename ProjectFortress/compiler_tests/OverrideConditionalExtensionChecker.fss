@@ -1,4 +1,4 @@
-(* A generic trait that extends a trait under a where clause bounding its static parameter by ZZ32 overrides, with an override over ZZ32, the declaration it inherits there over that parameter, so the program type checks (traits.tex, sections "Traits" and "Method Declarations"). *)
+(* A generic trait that extends a trait under a where clause bounding its static parameter by ZZ32 overrides, with an override over ZZ32, the declaration it inherits there over that parameter, so the program type checks (trait-parameters.tex, section "Where Clauses"; traits.tex, section "Method Declarations"). *)
 component OverrideConditionalExtensionChecker
 export Executable
 
