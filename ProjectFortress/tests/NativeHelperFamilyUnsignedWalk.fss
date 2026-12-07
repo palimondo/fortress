@@ -4,7 +4,7 @@ export Executable
 
 overflows(f: () -> NN32): Boolean =
   try
-    f()
+    ignore(f())
     false
   catch e
     IntegerOverflow => true

@@ -3,6 +3,11 @@ component NativeHelperFloatMixedWalk
 import FlatString.{...}
 export Executable
 
+asFlat(s: String): FlatString = typecase s.asFlatString of
+    f: FlatString => f
+    f: String => fail[\FlatString\]("asFlatString answered a string that is not flat")
+  end
+
 run():() = do
   two: RR64 = 2.0
   half: RR64 = 0.5
@@ -51,10 +56,10 @@ run():() = do
   assert(rope.asFlatString = flat, true, "FlatString = at a rope flattened")
   assert(flat = rope.asFlatString, true, "FlatString = at a rope flattened, on the right")
 
-  assert(flatConcat("ab", char(99)), "abc", "flatConcat at a Char")
-  assert(flatConcat("", char(931)), "Σ", "flatConcat at a Char past U+00FF")
+  assert(flatConcat(asFlat("ab"), char(99)), "abc", "flatConcat at a Char")
+  assert(flatConcat(asFlat(""), char(931)), "Σ", "flatConcat at a Char past U+00FF")
   assert(("ab" || char(99)).size, 3, "|| at a Char")
-  assert(flatConcat("a", char(66560)) = ("a" || char(66560).asString), true,
+  assert(flatConcat(asFlat("a"), char(66560)) = ("a" || char(66560).asString), true,
          "flatConcat at U+10400 appends the whole character")
 
   e32: ZZ32 = 10
