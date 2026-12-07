@@ -1032,12 +1032,73 @@ trait Functionals { self: STypeChecker with Common =>
       if (distinct.size == 1) distinct.headOption
       else if (distinct.exists(counted)) None
       else distinct.find(c => distinct.forall(d => (d eq c) || above(c, d)))
+    // Whether the trait or object named n extends the one named m, at any
+    // depth.
+    def inherits(n: Id, m: Id): Boolean = {
+      var seen = Set[String]()
+      var work = List(n)
+      while (work.nonEmpty) {
+        val t = work.head
+        work = work.tail
+        toOption(traits.typeCons(t)) match {
+          case Some(ti: TraitIndex) =>
+            val ps = toListFromImmutable(ti.extendsTypes).map(_.getBaseType).collect { case tt: TraitType => tt.getName }
+            if (ps.exists(p => NU.nameString(p) == NU.nameString(m))) return true
+            ps.foreach { p => if (!seen(NU.nameString(p))) { seen += NU.nameString(p); work = p :: work } }
+          case _ =>
+        }
+      }
+      false
+    }
+    // Whether a's declaration, with the modifier override, overrides b's: a
+    // method or functional method of a type below b's declaring type, with
+    // self at the same position. A call that both take has a receiver of a's
+    // type, which does not inherit b's (traits.tex, "Method Declarations").
+    def overrides(a: Ranked, b: Ranked): Boolean = (selfDeclaration(a), selfDeclaration(b)) match {
+      case (Some((f, ft, fp)), Some((g, gt, gp))) =>
+        f.mods.isOverride && fp == gp && f.isInstanceOf[FunctionalMethod] == g.isInstanceOf[FunctionalMethod] &&
+        inherits(ft, gt)
+      case _ => false
+    }
+    // A candidate's declaration as a method or functional method, with its
+    // declaring trait and self's position: its index entry, or, for a call of
+    // a functional method, the entry of the trait that its arrow's self type
+    // names whose span is the candidate's declaration's.
+    def selfDeclaration(c: Ranked): Option[(Functional, Id, Int)] = c._1.fnl match {
+      case Some(f: HasSelfType) => Some((f.asInstanceOf[Functional], f.declaringTrait, f.selfPosition))
+      case _ =>
+        val span = declarationSpan(c)
+        toOption(c._1.arrow.getMethodInfo).flatMap { mi =>
+          (mi.getSelfType match {
+            case t: TraitSelfType => t.getNamed
+            case t => t
+          }) match {
+            case tt: TraitType => toOption(traits.typeCons(tt.getName)) match {
+              case Some(ti: TraitIndex) =>
+                com.sun.fortress.scala_src.useful.Sets.toSet(ti.functionalMethods.secondSet).find(m => span.exists(_ == m.getSpan)).
+                  map(m => (m.asInstanceOf[Functional], m.declaringTrait, m.selfPosition))
+              case _ => None
+            }
+            case _ => None
+          }
+        }
+    }
+    // A tie that the rules leave, which an override decides: of the tied
+    // declarations without the ones that another of them overrides, the one
+    // that the rules order above every other.
+    def decideByOverride(distinct: List[Ranked]): Option[Ranked] = {
+      val unhidden = distinct.filterNot(d => distinct.exists(c => !(c eq d) && overrides(c, d)))
+      if (unhidden.size < distinct.size) decide(unhidden) else None
+    }
     // The type of the call that the candidates resolve to: the decided
-    // declaration's, else P-60's tie's, else the first candidate no other is
-    // more specific than, or the first where each has one more specific.
+    // declaration's, else P-60's tie's, else the one an override decides,
+    // else the first candidate no other is more specific than, or the first
+    // where each has one more specific.
     def callType(cs: List[Ranked]): Type = {
       val top = minimal(cs)
-      decide(distinctOf(top)).map(_._1.arrow.getRange).orElse(tieType(top)).
+      val distinct = distinctOf(top)
+      decide(distinct).map(_._1.arrow.getRange).orElse(tieType(top)).
+        orElse(decideByOverride(distinct).map(_._1.arrow.getRange)).
         getOrElse(top.headOption.getOrElse(cs.head)._1.arrow.getRange)
     }
     def kept(es: Attempt, coerce: Boolean) = holds(es, coerce) && context.forall(c =>
@@ -1214,6 +1275,8 @@ trait Functionals { self: STypeChecker with Common =>
       else if (top.isEmpty || tieType(top).isDefined || top.exists(declarationSpan(_).isEmpty) ||
                duplicates(distinct))
         sorted.headOption
+      // A tie that an override decides.
+      else if (decideByOverride(distinct).isDefined) decideByOverride(distinct)
       // Any other tie that the rules leave is a static error, among the
       // unit's own declarations as among imported ones (P-181).
       else {
