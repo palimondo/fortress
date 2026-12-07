@@ -1,0 +1,16 @@
+component CoveredUse
+import CoveredApi.{ pick }
+export Executable
+
+run(): () = do
+  println("REACHED")
+  o: Object = "s"
+  println("pick(o: Object = \"s\") = " pick(o))
+  p: Object = 7
+  println("pick(p: Object = 7) = " pick(p))
+  k: ZZ32 = 3
+  println("pick(k: ZZ32 = 3) = " pick(k))
+  println("AFTER")
+end
+
+end

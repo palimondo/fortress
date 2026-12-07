@@ -1,0 +1,15 @@
+component CovSet
+export CovSet
+
+trait Wide excludes { Narrow }
+  coerce(x: Narrow) = WideOf(0)
+end
+trait Narrow excludes { Wide }
+end
+object WideOf(b: ZZ32) extends Wide end
+object NarrowOf(s: ZZ32) extends Narrow end
+
+(* The api's q(x: Wide) is met only by this wider declaration. *)
+q(x: Any): String = "q(Any)"
+
+end

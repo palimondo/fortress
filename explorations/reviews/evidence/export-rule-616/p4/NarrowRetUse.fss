@@ -1,0 +1,13 @@
+component NarrowRetUse
+import NarrowRet.{ f }
+export Executable
+
+run(): () = do
+  println("REACHED")
+  k: ZZ32 = 3
+  n: ZZ32 = f(k)
+  println("n = " n)
+  println("AFTER")
+end
+
+end

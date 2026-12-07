@@ -1,0 +1,13 @@
+component CovSetUse
+import CovSet.{ ... }
+export Executable
+
+(* q(Any) takes the argument without coercion, q(Wide) by a coercion, so the
+   checker leaves the call both declarations (F-406's form, across components). *)
+run(): () = do
+  println("REACHED")
+  println(q(NarrowOf(1)))
+  println("AFTER")
+end
+
+end

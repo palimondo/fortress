@@ -1,0 +1,8 @@
+component NarrowRet
+export NarrowRet
+
+(* The api's f(x: ZZ32): ZZ32 is met only by this wider declaration,
+   whose result is not a ZZ32. *)
+f(x: Object): Object = "str"
+
+end

@@ -1,0 +1,9 @@
+component CoveredApi
+export CoveredApi
+
+(* pick(x: ZZ32) of the api is met only by the wider pick(x: Object);
+   pick(x: String) is the component's own, not exported. *)
+pick(x: Object): ZZ32 = 1
+pick(x: String): ZZ32 = 2
+
+end
