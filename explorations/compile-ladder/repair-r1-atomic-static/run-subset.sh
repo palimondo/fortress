@@ -78,12 +78,16 @@ prune_cache () {
     done
 }
 
-# A program that imports an api whose component is a helper in ProjectFortress/test_library/ is linked, not
-# only compiled: fortress compile builds no component that the program imports, so its run dies at the
-# helper's first class, as tests/GenericMethodBoundSameNameWalk.fss did at climb batch 38's gate step 7,
-# 'NoClassDefFoundError: BoundSameNameTrait$Wd' (ledger R-1284). fortress link compiles the program and the
-# components that implement the apis it imports (Shell.java, link). Walk loads such a helper itself. Every
-# other program keeps fortress compile, so the commands of the programs step 7 lists do not change.
+# A program whose compiled run fails, and that imports an api whose component is a helper in
+# ProjectFortress/test_library/, is linked and run again: fortress compile builds no component that the program
+# imports, so its run dies at the helper's first class, as tests/GenericMethodBoundSameNameWalk.fss did at climb
+# batch 38's gate step 7, 'NoClassDefFoundError: BoundSameNameTrait$Wd' (ledger R-1284). fortress link compiles
+# the program and the components that implement the apis it imports (Shell.java, link); walk loads such a helper
+# itself. The linked attempt's outputs and codes stand for the program, the first run's output is kept as
+# <name>.fss.unlinked.run, and the driver's line names the command. A program whose compiled run passes is never
+# linked, so no verdict that passes today changes: tests/oddJuxt.fss passes compiled, and linked its helper
+# oddJuxtComp is refused, 'The following declarations in API oddJuxtComp are not matched by the declarations in
+# component oddJuxtComp ... due to different excludes clauses for traits'.
 imports_helper () {
     local names
     names=$(cd "$FORTRESS_HOME/ProjectFortress/test_library" 2>/dev/null && ls -- *.fss 2>/dev/null \
@@ -103,10 +107,23 @@ run_one () {
     name="${base%.*}"
     comp=$(component_of "$path")
     [ -n "$comp" ] || comp="$name"
-    [ "${base##*.}" = "fss" ] && imports_helper "$path" && cmd=link
 
+    attempt "$cmd"
+    if [ "${base##*.}" = "fss" ] && [ "$crc" -eq 0 ] && [ "$rrc" != 0 ] && imports_helper "$path"; then
+        mv -f "$RAW/$corpus/$base.run" "$RAW/$corpus/$base.unlinked.run"
+        cmd=link
+        attempt "$cmd"
+    fi
+
+    printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\n' \
+        "$corpus" "$base" "$comp" "$crc" "$rrc" "$ct" "$rt" >> "$TSV"
+    echo "$corpus/$base $cmd crc=$crc rrc=$rrc ${ct}s"
+}
+
+# attempt <compile|link>: the program compiled, or linked, then run if it is a component; sets crc, rrc, ct, rt.
+attempt () {
     t0=$(date +%s)
-    timeout -k 5 "$COMPILE_TIMEOUT" ../bin/fortress "$cmd" "$path" \
+    timeout -k 5 "$COMPILE_TIMEOUT" ../bin/fortress "$1" "$path" \
         > "$RAW/$corpus/$base.compile" 2>&1
     crc=$?
     t1=$(date +%s); ct=$((t1-t0))
@@ -120,10 +137,6 @@ run_one () {
         rrc=$?
         t1=$(date +%s); rt=$((t1-t0))
     fi
-
-    printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\n' \
-        "$corpus" "$base" "$comp" "$crc" "$rrc" "$ct" "$rt" >> "$TSV"
-    echo "$corpus/$base $cmd crc=$crc rrc=$rrc ${ct}s"
 }
 
 main () {
