@@ -97,7 +97,7 @@ In the onelibrary track: 'run .../one_library_tests/OneLibraryConditionalReducti
 
 ## What the specification settles
 
-The specification lets a declaration narrow an inherited one's return type (`basic/traits.tex`, "Method Declarations"), and a call through the type above runs the narrower declaration; a function expression's body sees `self` as its enclosing method does (`basic/expressions/function.tex`, "Function Expressions"); `s[2:]` is the implicit range `2:` to the string's end (`basic/expressions/ranges.tex`, "Ranges"). Walk runs every program of the rung's tests. So each JVM refusal is a defect of the code generator, home 1 of `tests-writing.md`. Sentences of the specification that the change makes false: none; Appendix I has no entry on the bridges or closures, and the grep above prints nothing.
+The specification lets a declaration narrow an inherited one's return type (`basic/traits.tex`, "Method Declarations"), and a call through the type above runs the narrower declaration; a method's `self` is bound to the object on which the method is invoked (`basic/traits.tex`, "Method Declarations"), and a function expression in the method's body lies in its reach (`basic/declarations.tex`, "Reach and Scope of Declarations"); `s[2:]` is the implicit range `2:` to the string's end (`basic/expressions/ranges.tex`, "Ranges"). Walk runs every program of the rung's tests. So each JVM refusal is a defect of the code generator, home 1 of `tests-writing.md`. Sentences of the specification that the change makes false: none; Appendix I has no entry on the bridges or closures, and the grep above prints nothing.
 
 ## Old against new
 
@@ -139,7 +139,8 @@ None (the section: "The stages. None."). STAGE_BLIND, the files the rung edits: 
 - R-1140: home 2, `one_library_tests/XXXOneLibraryRunAssertMessage.test`, its row's whole new line (record.md).
 - R-643: home 2, its XXX pair, unchanged.
 - NEW-G-1 to NEW-G-8, and the step 7 programs at R-1173 and R-643: rows only (record.md), as the section asks of the traced programs. Their homes: NEW-G-1, NEW-G-5 to NEW-G-8 are home 2 by the rule (the checker accepts or ought to accept, and walk runs them; an XXX test is the change's that works there); NEW-G-2, NEW-G-3 and NEW-G-4 are test programs that the static rules refuse, home 3, their fix a respelling of the test, no XXX test owed.
-- The override bridge and the tuple-joining shadowed bridge pass the parent's instance for their target, the type's own declaration (`CodeGen.java:1557`, `:1722`): no run shows it; no row.
+- The override bridge and the tuple-joining shadowed bridge passed the parent's instance for their target, the type's own declaration (`CodeGen.java:1557`, `:1722` at 3df9704c1): the skeptic's programs show it, 'NoSuchMethodError', and the skeptic's fix 9734b39b9 repairs it, home 1, `compiler_tests/OwnDeclarationBridgeParameterName.test` (SKEPTIC.md).
+- NEW-G-9, an override inherited through a supertrait other than the first bridged at the overridden declaration's instance (`CodeGen.java:1243-1258`): the skeptic's measure, home 2, `compiler_tests/XXXOverrideBridgeInheritedTarget.test` with its link test (record.md, finding 8).
 
 ## For FACTS
 
