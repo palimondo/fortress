@@ -1,0 +1,4 @@
+# The program whose coercion without the reserved word widens holds the constraint "T widens or coerces ZZ32" is refused by the parser's syntax check.
+tests=XXXWhereWidensOrCoercesWithoutWidens
+compile
+compile_err_contains=This where clause constraint is allowed only for a coercion declaration with the reserved word widens.

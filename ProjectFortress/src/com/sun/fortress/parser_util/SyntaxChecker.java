@@ -331,6 +331,12 @@ public final class SyntaxChecker extends NodeDepthFirstVisitor_void {
         }
 
         if (isCoercion && inComponent && !hasBody) log(that, "The coercion body is required.");
+        if (isCoercion && !mods.isWidens() && NodeUtil.getWhereClause(that).isSome()) {
+            for (WhereConstraint c : NodeUtil.getWhereClause(that).unwrap().getConstraints()) {
+                if (c instanceof WhereCoerces && ((WhereCoerces) c).isCoerces() && ((WhereCoerces) c).isWidens())
+                    log(c, "This where clause constraint is allowed only for a coercion declaration with the reserved word widens.");
+            }
+        }
 
         boolean hasSelf = false;
         if ((!hasBody) && NodeUtil.getReturnType(that).isNone() && !isCoercion) log(that,
