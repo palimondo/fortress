@@ -156,10 +156,13 @@ tests/RadixPointLeadingZerosWalk.fss	one
 tests/RangeBoundsRungO.fss	one
 tests/RangeEmptyHashRungO.fss	one
 tests/RangeSizeRungO.fss	one
+tests/RangeTupleShiftWalk.fss	one
 tests/RationalTest.fss	one
 tests/SequentialGeneratorMap.fss	one
 tests/ShouldRaiseNoExceptionWalk.fss	one
 tests/SignedAboveSignedRangeWalk.fss	one
+tests/StrToFloatWalk.fss	one
+tests/StridedRange3DShiftWalk.fss	one
 tests/StringLiteralIdentityWalk.fss	one
 tests/SuperscriptAfterDottedAccess.fss	prelude
 tests/SuperscriptAfterParenthesisedCall.fss	prelude

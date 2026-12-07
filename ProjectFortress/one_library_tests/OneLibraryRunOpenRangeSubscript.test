@@ -1,0 +1,4 @@
+# The program that subscripts a string by the implicit range 2:, compiled under the one library's selection, runs and reads the rest of the string.
+tests=OneLibraryOpenRangeSubscript
+run
+run_out_contains=PASS

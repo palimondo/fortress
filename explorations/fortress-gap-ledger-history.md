@@ -20087,3 +20087,15 @@ rewritten
 rewritten
 
 | 779 | under walk, two generic functional methods of a trait or object without static parameters, one inside the other, are refused at load, 'fails the Meet Rule': `which[\T extends Shape\](self, x: T)` beside `which[\U extends Round\](self, x: U)`; the same two top-level functions load | NEGATIVE-VERIFIED | implementation gap (walk) | `advanced/overloading.tex`, "Declarations with Static Parameters" | `ProjectFortress/tests/XXXGenericFunctionalMethodsNestedWalk.fss` | climb batch 18 rung W | siblings: R-723, R-724, R-765, R-780. The same declared in an object, or with `T` unbounded; in a trait with static parameters the pair stops at an extending object's first instance (780). The two are own generics read by `genericPairValid` (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java:960` at c124c6b65), whose `instanceHolding` (`:2573`, called at `:967-968`) finds neither domain inside the other; not traced further. The compiled path stops at compile with R-724's 'ClassCastException: ... FunctionalMethod cannot be cast to ... Method'. |
+
+### Row 1140
+
+rewritten
+
+| 1140 | compiled against the one library, a failing `assert` with a message dies, 'AbstractMethodError: Receiver class NativeArray$\=PrimImmutableArray... does not define or inherit an implementation of the resolved method ... map', in place of its `FAIL` line | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/operators/big-opr.tex`, "Big Operators" | none | climb batch 36 review | siblings: R-1101, R-1102, R-1137. The failure's message is built by `BIG \|\|` in `assert` (`Library/FortressLibrary.fss:318` at 61b50cd34), and that call dies. Seen at the gate's step 7: `tests/NumeralCoercionNumberAtCallWalk.fss` under the one library, whose assertion fails for R-1132's reason, 'run exit 1: java.lang.AbstractMethodError' (`explorations/compile-ladder/climb-batch-36/gate/suite-compiled/verdicts.tsv:284`). Command: step 7's `explorations/coordinator/tools/suite-compiled/run.sh`, as the `fortress-repo` skill's `references/gate.md` gives it. Not traced further. |
+
+### Row 643
+
+note added
+
+| 643 | on the compiled path a generic method inherited from a generic trait and called by name inside another trait's method links and dies at run time with `NoSuchMethodError` on the calling trait's `mp` | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/traits.tex`, "Method Declarations" | `ProjectFortress/compiler_tests/XXXInheritedGenericMethodCalledByName.test` | climb batch 11 rung E | With `trait Gen[\E\]` declaring `mp[\G\](f: E->G): Gen[\G\]`, `trait Twice[\H\] extends Gen[\H\]` whose `again()` calls `mp[\String\](fn (e:H):String => "x")`, and `object Box[\E\](x: E) extends Twice[\E\]` providing `mp`, `Box[\ZZ32\](3).again()` dies: 'NoSuchMethodError: ... XXXInheritedGenericMethodCalledByName$\=Twice?...FZZ32?.\=mp??Arrow?Arrow?H,...'; the same on 83b1cae78, where the shape with no shared name compiles; walk prints `PASS`. Not traced. The pair is `InheritedGenericMethodCalledByNameLink.test` with the XXX run test. Workaround: none known. |

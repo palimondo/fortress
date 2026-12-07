@@ -1,4 +1,0 @@
-# The program that subscripts a string by the implicit range 2:, compiled under the one library's selection, runs: today it dies after REACHED, since the left-bounded range does not implement the left that its trait's body calls.
-tests=OneLibraryOpenRangeSubscript
-run
-run_out_contains=REACHED

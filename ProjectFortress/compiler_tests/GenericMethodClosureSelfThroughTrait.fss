@@ -1,5 +1,5 @@
 (* A closure in an object's generic method reads a getter of self, and the method is called through a value of the trait's type. *)
-component XXXGenericMethodClosureSelfThroughTrait
+component GenericMethodClosureSelfThroughTrait
 export Executable
 
 trait Gen[\T\]

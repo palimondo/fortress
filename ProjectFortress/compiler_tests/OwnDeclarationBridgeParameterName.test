@@ -1,0 +1,5 @@
+# The program whose generic traits override, or redeclare at a tuple type, a parent's method, called at the parent's signature where two static parameters share a name, links and runs.
+tests=OwnDeclarationBridgeParameterName
+link
+run
+run_out_contains=PASS

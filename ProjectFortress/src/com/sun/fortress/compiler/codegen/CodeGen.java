@@ -814,6 +814,19 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     }
     private void generateForwardingFor(Functional from_fnl, Functional to_fnl, boolean forward_to_non_overload,
             StaticTypeReplacer inst, TraitType fromTrait, TraitType toTrait, boolean narrowing) {
+        generateForwardingFor(from_fnl, to_fnl, forward_to_non_overload, inst, inst, fromTrait, toTrait, narrowing);
+    }
+
+    /*
+     * The same, where to_inst, in place of inst, gives the instance of to_fnl's types: null
+     * where to_fnl is a declaration of the current trait or object itself, whose types name
+     * its own static parameters, as its class does.  inst names the parent's static
+     * parameters, so applied to such a declaration it replaces one of the type's own
+     * parameters that has a parent's parameter's name.
+     */
+    private void generateForwardingFor(Functional from_fnl, Functional to_fnl, boolean forward_to_non_overload,
+            StaticTypeReplacer inst, StaticTypeReplacer to_inst, TraitType fromTrait, TraitType toTrait,
+            boolean narrowing) {
         debug("generateForwarding: from ", from_fnl, " to ", to_fnl);
         IdOrOp name = from_fnl.name();
         if (!(from_fnl instanceof HasSelfType))
@@ -860,9 +873,11 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             // Think inst is unnecessary for self-forwarding
             if (inst != null) {
                 fromReturnType = inst.replaceIn(fromReturnType);
-                toReturnType = inst.replaceIn(toReturnType);
                 fromParamType = paramTypeAtInstance(fromParamType, inst);
-                toParamType = paramTypeAtInstance(toParamType, inst);
+            }
+            if (to_inst != null) {
+                toReturnType = to_inst.replaceIn(toReturnType);
+                toParamType = paramTypeAtInstance(toParamType, to_inst);
             }
             
             String from_sig = NamingCzar.jvmSignatureFor(
@@ -1244,6 +1259,61 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     }
 
     /*
+     * For the object tt, a bridge at the descriptor of each dotted method or getter that it
+     * inherits whose return type a declaration of the same name and parameter types that tt
+     * has, its own or inherited, narrows: the bridge forwards to the narrowest such
+     * declaration, as for a narrowing by a declaration of tt's own of a declaration that
+     * dumpOverloadedMethodChaining considers.  A call at the inherited declaration's
+     * descriptor, through the interface of a type above, then finds a method also where
+     * neither the object's own declarations nor its superclass give one: where another
+     * inherited declaration covers the narrowed one at the same parameter types, as
+     * RangeWithLeft's left(): Just covers Range's left(): Maybe, or where the narrowing
+     * declaration is inherited from a supertrait other than the first.  Left out: a
+     * declaration with static parameters of its own, a functional method, and a pair whose
+     * types name a static parameter, which one instance could give a single descriptor.
+     */
+    private void narrowingBridges(TraitType tt) {
+        OverloadingOracle oa = new OverloadingOracle(typeAnalyzer);
+        MultiMap<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> byName =
+            new MultiMap<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>();
+        for (edu.rice.cs.plt.tuple.Pair<IdOrOpOrAnonymousName,scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>
+                 assoc : STypesUtil.allMethods(tt, typeAnalyzer)) {
+            scala.Tuple3<Functional, StaticTypeReplacer, TraitType> t = assoc.second();
+            Functional f = t._1();
+            if (!f.staticParameters().isEmpty() || f instanceof ParametricOperator ||
+                !(f instanceof HasSelfType) || ((HasSelfType) f).selfPosition() != Naming.NO_SELF)
+                continue;
+            byName.putItem(t._2().replaceIn(assoc.first()), t);
+        }
+        cw.startBridges();
+        for (Set<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> decls : byName.values()) {
+            for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> d : decls) {
+                Type dDomain = d._2().replaceInEverything(oa.getNoSelfDomainType(d._1()));
+                Type dRange = d._2().replaceInEverything(oa.getRangeType(d._1()));
+                scala.Tuple3<Functional, StaticTypeReplacer, TraitType> narrowest = null;
+                Type narrowestRange = null;
+                for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> m : decls) {
+                    if (m == d) continue;
+                    Type mDomain = m._2().replaceInEverything(oa.getNoSelfDomainType(m._1()));
+                    if (!oa.lteq(dDomain, mDomain) || !oa.lteq(mDomain, dDomain)) continue;
+                    Type mRange = m._2().replaceInEverything(oa.getRangeType(m._1()));
+                    if (!oa.lteq(mRange, dRange) || oa.lteq(dRange, mRange)) continue;
+                    if (narrowest == null ||
+                        (oa.lteq(mRange, narrowestRange) && !oa.lteq(narrowestRange, mRange))) {
+                        narrowest = m;
+                        narrowestRange = mRange;
+                    }
+                }
+                if (narrowest == null || mentionsTypeVariable(dDomain) || mentionsTypeVariable(dRange) ||
+                    mentionsTypeVariable(narrowestRange))
+                    continue;
+                generateForwardingFor(d._1(), narrowest._1(), false, d._2(), narrowest._2(), tt, tt, true);
+            }
+        }
+        cw.endBridges();
+    }
+
+    /*
      * The methods of the first supertrait, as STypesUtil.allMethods gives them, except that the
      * trait of each declaration that the supertrait itself makes is named as the extends clause
      * names it.  allMethods names that trait as the trait's own declaration does, and the
@@ -1484,7 +1554,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                 if (overriding != null) {
                     if (funcs.contains(overriding)) {
                         checkOverrideCompilable(super_func, super_inst, overriding, oa);
-                        generateForwardingFor(super_func, overriding, false, super_inst,
+                        generateForwardingFor(super_func, overriding, false, super_inst, null,
                                               currentTraitObjectType, currentTraitObjectType, true);
                     }
                     continue;
@@ -1649,7 +1719,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                      * over a type parameter takes the instance's tuple as one value, the body
                      * here takes its elements (paramTypeAtInstance).  A bridge joins them. */
                     if (joinsTupleElements(super_func, super_inst, shadowing_func))
-                        generateForwardingFor(super_func, shadowing_func, false, super_inst,
+                        generateForwardingFor(super_func, shadowing_func, false, super_inst, null,
                                               currentTraitObjectType, currentTraitObjectType, true);
                     continue;
                 }
@@ -1683,7 +1753,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                         mv.visitEnd();
                         
                     } else {
-                        generateForwardingFor( super_func, narrowed_func, false, super_inst, currentTraitObjectType, currentTraitObjectType, true); // swapped
+                        generateForwardingFor( super_func, narrowed_func, false, super_inst, null, currentTraitObjectType, currentTraitObjectType, true); // swapped
                     }
                     continue;
                 }
@@ -2847,9 +2917,23 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     
     static class GenericMethodBodyMakerFnDecl extends GenericMethodBodyMaker {
         FnDecl fndecl;
+        /* The type of the first parameter, self, in the body, or null for its declared type. */
+        Type selfType;
         GenericMethodBodyMakerFnDecl(FnDecl fndecl) {
+            this(fndecl, null);
+        }
+
+        /*
+         * A generic method's body, whose class's apply casts its first argument, self, to the
+         * class of the trait or object that declares the method (generateGenericFunctionClass,
+         * forceCastParam0InApply): the body takes self at selfType, that declaring type, as
+         * addSelf gives it to a method without static parameters, and not at the static type
+         * of self at the call, so that a closure that captures self holds it at that type.
+         */
+        GenericMethodBodyMakerFnDecl(FnDecl fndecl, Type selfType) {
             super();
             this.fndecl = fndecl;
+            this.selfType = selfType;
         }
         
         public void generateGenericMethodBody(CodeGen cg, int selfIndex,
@@ -2857,6 +2941,10 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             Expr body = fndecl.getBody().unwrap();
             FnHeader header = fndecl.getHeader();
             List<Param> params = header.getParams();
+            if (selfType != null) {
+                params = new ArrayList<Param>(params);
+                params.set(0, NodeFactory.makeParam(params.get(0).getName(), selfType));
+            }
             int modifiers = ACC_PUBLIC | ACC_STATIC ;
             /* The body's types name the declaration's static parameters and where-clause variables. */
             CodeGen bcg = new CodeGen(cg, cg.typeAnalyzer.extendJ(header.getStaticParams(), header.getWhereClause()));
@@ -2962,7 +3050,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         Id gfid = NodeFactory.makeId(sp_span, TO_method_name);
         String template_class_name = 
             generateGenericFunctionClass(new FnNameInfo(new_fndecl, trait_static_parameters, thisApi()),
-                    new GenericMethodBodyMakerFnDecl(new_fndecl), gfid,
+                    new GenericMethodBodyMakerFnDecl(new_fndecl,
+                            STypesUtil.declToTraitType(currentTraitObjectDecl)), gfid,
                     Naming.NO_SELF, traitOrObjectName);
         
         String method_name = NamingCzar.genericMethodName(new FnNameInfo(x, trait_static_parameters, thisApi()), self_index, thisApi());
@@ -5355,6 +5444,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 	debug("Dump method chaining for ", x);
         dumpMethodChaining(superInterfaces, false);
         // dumpErasedMethodChaining(superInterfaces, false);
+        if (payload == null) narrowingBridges(STypesUtil.declToTraitType(currentTraitObjectDecl));
 	debug("End of dump method chaining for ", x);
         
         /* RTTI stuff */
