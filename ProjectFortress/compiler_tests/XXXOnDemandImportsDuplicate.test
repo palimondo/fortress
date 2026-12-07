@@ -1,0 +1,4 @@
+# Two on-demand imports of apis that each declare pick at the same parameter type are refused as duplicates.
+tests=OnDemandImportsDuplicate
+compile
+compile_err_contains=There are multiple declarations of pick
