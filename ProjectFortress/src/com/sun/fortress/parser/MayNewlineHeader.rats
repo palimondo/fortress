@@ -141,12 +141,12 @@ transient List<WhereConstraint> WhereConstraintList =
      Id w Extends
    | TypeAlias
    | Type w coerces w Type
+   | Type w widens w or w coerces w Type
    | Type w widens w Type
    | UnitConstraint
    | QualifiedName w = w QualifiedName
    | IntConstraint
    | BoolExpr
-   | Type w widens w or w coerces w Type
  */
 transient WhereConstraint WhereConstraint =
      a1:IdOrOpName w a2:Extends
@@ -158,6 +158,10 @@ transient WhereConstraint WhereConstraint =
    / a1:Type w coerces w a2:Type
      { yyValue = NodeFactory.makeWhereCoerces(createSpan(yyStart,yyCount), a1, a2,
                                               true, false);
+     }
+   / a1:Type w widens w or w coerces w a2:Type
+     { yyValue = NodeFactory.makeWhereCoerces(createSpan(yyStart,yyCount), a1, a2,
+                                              true, true);
      }
    / a1:Type w widens w a2:Type
      { yyValue = NodeFactory.makeWhereCoerces(createSpan(yyStart,yyCount), a1, a2,
@@ -178,10 +182,6 @@ transient WhereConstraint WhereConstraint =
                                            NodeFactory.makeOpInfix(span, "NOT"));
            yyValue = NodeFactory.makeBoolConstraintExpr(span, bc);
        }
-     }
-   / a1:Type w widens w or w coerces w a2:Type
-     { yyValue = NodeFactory.makeWhereCoerces(createSpan(yyStart,yyCount), a1, a2,
-                                              true, true);
      };
 
 /* UnitConstraint ::=
