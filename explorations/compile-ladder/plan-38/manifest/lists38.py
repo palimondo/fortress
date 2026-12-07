@@ -22,6 +22,9 @@
 # At the record's amendment for review-queue item 616 (2026-12-07, main at e83ef9f4b, after P-182) D's briefing gained
 # ledger:1098, ledger:1266, ledger:1265, P-182, the dispatch-way note's section 3, Export Statements and
 # uncoveredDeclarations; C's ledger:1260, F-268 and Array Expressions; E's P-182, P-96 and Export Statements.
+# At the record's amendment after run 1's landing (2026-12-07, main at 128944f93), run 2's briefings follow the record:
+# V's lost ledger:1123, closed by run 1's rung W, and gained ledger:1267, R-1147's sibling from run 1's review, with
+# F-405's and F-429's reasons rewritten; T's gained F-408 and ledger:1286, for its step on run 1's review's finding 1.
 # Each run's lists are read again on the tree that run is cut from: run 1's on main, run 2's on run 1's landed tree,
 # run 3's on run 2's (the record's section 6, "Before the launch").
 # lists(ids) gives the lists of the rungs ids; LISTS and REASONS are lists(IDS).
@@ -136,6 +139,8 @@ T_BRIEFING = [
   ('P-173', 'A numeral converts where it stands, and takes its default elsewhere.', CHECK),
   ('P-180', 'A defect fixed as the work goes, and its workaround dropped.'),
   ('F-380', 'A numeral at the end of a block, a case, an atomic expression or a try.', CHECK),
+  ('F-408', "The checker's ties and the held tie, and a refused override that a tie with no value hides (step 7)."),
+  ('ledger:1286', "A refused set's tie reported as ambiguous beside another type error, which stays: its way waits for review-queue item 632."),
   (SPEC + 'basic/expressions/try.tex#Try Expressions', "The try's value and the finally clause's type.", CHECK),
   (SPEC + 'basic/expressions/typecase.tex#Typecase Expressions', 'What a typecase binds, and its clauses.', CHECK),
   (SPEC + 'basic/functions.tex#Function Contracts', 'Outcome bound to the return value.'),
@@ -146,17 +151,17 @@ T_BRIEFING = [
 
 V_BRIEFING = [
   ('ledger:1109', "An object's override hiding every inherited overload of its name, which closes.", CHECK),
-  ('ledger:1123', 'The second of two excluding generic functional methods never chosen, which closes.', CHECK),
   ('ledger:1126', 'An assumed receiver of overloaded generic dotted methods, which closes.', CHECK),
   ('ledger:760', 'A generic dotted method beside a plain one, run after R-1126.'),
   ('ledger:1146', "The unit's overloads covered by an imported declaration refused, which closes.", CHECK),
   ('ledger:1147', 'Two imported declarations of one signature loaded, which closes.', CHECK),
+  ('ledger:1267', "Two on-demand imports with nothing at their meet loaded and run by one body, run after R-1147's fix."),
   ('ledger:744', 'A dotted call writing static arguments to a plain and a generic method, which closes.', CHECK),
   ('P-181', 'The order of declarations never decides a call: a rule decides it, or it is a static error.', CHECK),
   ('P-180', 'A defect fixed as the work goes, and its workaround dropped.'),
   ('F-400', 'The modifier override as the code generator compiles it, and R-1109.'),
-  ('F-405', "Walk's generic dotted methods, and R-1123 and R-1126.", CHECK),
-  ('F-429', "An import adds an api's declarations to the unit's overload set.", CHECK),
+  ('F-405', "Walk's generic dotted methods, and R-1126.", CHECK),
+  ('F-429', "An import adds an api's declarations to the unit's overload set, and R-1147 and R-1267.", CHECK),
   ('F-433', 'A call that writes static arguments reaches only the declarations whose static parameters take them, and R-744.', CHECK),
   ('P-26', "The team's later decision, here its checker's rule for written static arguments.", CHECK),
   ('doc:explorations/coordinator/process-engineering/owed-checks-35b-2026-12-05.md#2. L.worker.1 (R-744)', "Why a call's written static arguments leave a plain declaration out, and R-744's way.", CHECK),
