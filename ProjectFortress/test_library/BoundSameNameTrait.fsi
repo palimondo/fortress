@@ -6,6 +6,6 @@ trait Wd
     m[\U extends Foo\](y: U): ZZ32
 end
 
-fooHere(): Any
+fooHere(): Foo
 
 end
