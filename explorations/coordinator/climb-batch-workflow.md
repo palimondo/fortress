@@ -166,6 +166,7 @@ A judge runs on a rung only on a contested fix, a refusal or a worker's stop, an
 - On contested fixes it rules on each listed fix alone: uphold, or revert it itself with `git revert --no-edit`, which takes the fix's test with it. Its decision is `stands`, `repair` (numbered instructions for one round), `drop` or `stop`.
 - On a refusal, the same four.
 - On a stop, `repair` means the stop is not one: the worker resumes and its skeptic follows. Any other decision leaves the rung stopped.
+- A ruling that restores or keeps a respelled test line ("Review beside the gate", check 8) lists in its instructions every such line, of the rung's diff on a rung and of the batch's on the merged tree, the review's `respelled` list among them, not only those of the decision it rules on: climb batch 38's review judge restored rung K's decision 2's three lines and left its skeptic's (`reviews/batch-38-review.md`, finding 1).
 
 Its brief carries its question, the contested fixes with both arguments, and the worker's decisions. It points to the checks slice, each fix's commit and the sections of `REPORT.md` and `SKEPTIC.md` it needs. In batch 10 a judge's brief carried the worker's whole result and the skeptic's verdict, two thirds of its 61K tokens, and the judge used about 30% of them (`process-engineering/checking-roles-cost.md`, section 2).
 
@@ -195,7 +196,7 @@ Files are staged by an explicit list and `git diff --cached --stat` is read befo
 
 ## Review beside the gate
 
-The review and the gate start together on the gather's commits. The review reads and never builds; the gate builds and never reads the record; the gate commits nothing, so the two never commit at once. Run side by side they took 14.7 minutes per batch off the serial tail. The review stays, once (the `coordinator` skill's `references/batch.md`, "Reserved points and repairs"). Its seven checks:
+The review and the gate start together on the gather's commits. The review reads and never builds; the gate builds and never reads the record; the gate commits nothing, so the two never commit at once. Run side by side they took 14.7 minutes per batch off the serial tail. The review stays, once (the `coordinator` skill's `references/batch.md`, "Reserved points and repairs"). Its eight checks:
 
 1. Overlaps between rungs, and what their changes do together.
 2. Each skeptic's fix and each repair commit, as applied: it does what its finding says, its test seen failing on the worker's head and then passing in its maker's transcript, a settled fix's citation, a reverted fix gone.
@@ -204,6 +205,7 @@ The review and the gate start together on the gather's commits. The review reads
 5. The points to report, with `holdsPush`, and `cannotBeUndone` for a point that holds ("Commit, and the push held").
 6. The items for the curator, in `PLAN.md`, or settled or done by the entry or commit their section names ("Gather", "Items for the curator").
 7. The candidates of the gate's step 7 that failed, read after step 7's log ends: each routed to the row that holds it, as a difference of the two paths that a row holds, or to a new row, in `candidatesRouted`; a plain test that asserts as valid what the checker refuses read against the specification. Step 7 counts a failing candidate and prints no line for it, and the gate's result lists them. In climb batch 36 nobody in the run read the eight that failed, and two of them were findings of the post-batch review: `GenericMethodBoundsDifferWalk` pinned as valid a set that the Meet Rule refuses (R-1139), and a failing `assert` crashed against the one library (R-1140) (`reviews/batch-36-review.md`, process finding 1). The review waits for the log with `wait_for`, a few calls, and ends about when the gate does; a judge on its findings starts later, but a repair waits for the gate in any case.
+8. Each respelled test line: a hunk of the batch's diff in a test file that removes a call from a test, moves it out of the line that checked it, or changes the message a `.test` key pins, so that the test keeps its key, by a worker, a skeptic or a repair round. The review reads in the code what the earlier form reports now, and whether a rule of the record asks for another error there, and returns each in `respelled`; one where a rule does is a finding of its own, not a part of the fix it came with. Climb batch 38's review passed rung K's skeptic's `XXXOverrideReturnTypeNotSubtype.fss:13`, `println(f(B, 17))` respelled through a typed local, as a part of its fix, and the earlier form still reports `println`'s ambiguity in place of the override's refusal (`reviews/batch-38-review.md`, finding 1 and process finding 1).
 
 What it does with a finding:
 
