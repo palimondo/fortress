@@ -529,3 +529,7 @@ Paths: `overnight-2026-12-04/` is `explorations/coordinator/overnight-2026-12-04
 - `SKILL.md`, "Quiet times": one chat message when a batch's record-landing workflow ends or work waits on the curator's go, and a push notification for such work. Draft 137, with the same ground and approval.
 - `SKILL.md`, the glossary, "PLAN": the phases named in PLAN's order, without numbers. Draft 138, with the same ground and approval.
 - `SKILL.md`, "An ask": the path to PLAN's next target, in place of the path to the switch-over. Draft 139, with the same ground and approval.
+
+## A page item shows only the diff, 2026-12-07
+
+- `SKILL.md`, "Pages", the bullets on what an item holds and on a landed item; `references/skill-rewrite.md`, "The method", step 4; and `explorations/coordinator/tools/record-landing/page.md`, "Every item holds": an item holds its place, the changed sentences with the added words marked and the cut words struck through, and "..." for the rest, with no collapsed current text. The curator's comment on the page of skill drafts, 2026-12-07, 22:16 UTC ("It should be giving only [the diff] ... also correct the source of the issue"), with the first page of skill changes, "Worker skill changes", as the model of the form. "Stays current", in place of "shows the skill's current text", and the words of the item's place and its sentences, from a cold read of the skill writer's first version, settled by the coordinator.
