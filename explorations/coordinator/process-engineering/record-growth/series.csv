@@ -5502,3 +5502,76 @@ seq,utc,commit,ledger_rows,ledger_chars,facts_chars,positions_chars,index_chars,
 5500,2026-12-05 22:34:08Z,bae70bede,1258,960828,434009,120514,416519,963388,434159,120582,416642,,"fortress-repo: climb batch 37b's landing, interpreter.md brought in line"
 5501,2026-12-05 22:37:41Z,ac9e59ede,1258,960828,434009,120514,416519,963388,434159,120582,416642,,fortress-repo: the cold read of climb batch 37b's landing
 5502,2026-12-05 22:43:33Z,2da854eff,1258,960828,434009,120514,416519,963388,434159,120582,416642,,"Climb batch 37b's skill update after its landing: the writer's tasks and reports, the cold read, and the orientation upd"
+5503,2026-12-05 22:44:20Z,396c85467,1258,960828,434009,120514,416519,963388,434159,120582,416642,,"Revival page: where it stands at the landing of climb batch 37b, the record chart regenerated"
+5504,2026-12-05 22:45:18Z,67c779b2c,1258,960828,434009,120514,416519,963388,434159,120582,416642,,Boot note: the three late landings done; the check of climb batch 38's record running
+5505,2026-12-05 23:02:22Z,05e3d08bf,1258,960828,434009,120514,416519,963388,434159,120582,416642,,"Climb batch 38's record checked again against the skill, FACTS and the ledger after the late landings"
+5506,2026-12-05 23:03:03Z,8bbcf2d73,1258,960828,434009,120514,416519,963388,434159,120582,416642,,The late landings' leftovers: the orientation regression quiz's key and questions as the updates of 36b and 37 left them
+5507,2026-12-05 23:03:11Z,19e47a1bb,1258,960828,434009,120514,416519,963388,434159,120582,416642,,Boot note: climb batch 38's record checked against the caught-up record; nothing runs
+5508,2026-12-06 07:11:55Z,2a146e364,1258,960828,434009,120514,416977,963388,434159,120582,417100,,"Skills residue after the FACTS consolidation: no passage rests on a removed fact; seven sources.md lines to repoint, com"
+5509,2026-12-06 07:21:27Z,69f3b6637,1261,964164,434009,120514,416977,966742,434159,120582,417100,,Ledger: three rows from the probes of five claims known by reading; notes on R-964 and R-1087
+5510,2026-12-06 07:24:41Z,27df4be11,1261,964164,434329,120514,416977,966742,434479,120582,417100,,FACTS: F-268 and F-417 rewritten from the probes of 69f3b6637
+5511,2026-12-06 07:34:24Z,c6a8b9fc6,1261,964164,434329,120514,416977,966742,434479,120582,417100,,"fortress-repo: the residue of the FACTS consolidation, from the cross-check and its probes"
+5512,2026-12-06 07:34:24Z,5072ff49d,1261,964164,434329,120514,416977,966742,434479,120582,417100,,"fortress-repo: compiler.md, the two flags of the cold read of fd73d701a"
+5513,2026-12-06 07:35:19Z,65958d6ad,1261,964332,434329,120514,416977,966910,434479,120582,417100,,"Ledger: R-1067 holds the VerifyError of a typecase clause (x, y) => x + y, a note"
+5514,2026-12-06 07:35:54Z,8c9b30731,1261,964332,434600,120514,416977,966910,434750,120582,417100,,FACTS: F-417's compiled half as the runs show it (which patterns stop the code generator)
+5515,2026-12-06 07:41:11Z,7ad84e5ce,1261,964332,434600,120514,416977,966910,434750,120582,417100,,Pages: the changes page's source at version 6 (the residue fixes); boot note
+5516,2026-12-06 23:17:23Z,e174125e2,1261,964332,434600,120514,416977,966910,434750,120582,417100,,"Boot note: his go for the orientation's consolidation, landed without his review; item 616 held for the notes' text"
+5517,2026-12-06 23:17:43Z,561998490,1261,964332,434600,120514,416977,966910,434750,120582,417100,,"Boot note: the time, from the clock"
+5518,2026-12-06 23:28:41Z,1eabc6349,1261,964332,434600,120514,416977,966910,434750,120582,417100,,"Held list: his leaning on the export rule, the Number and Boolean prints struck"
+5519,2026-12-06 23:28:48Z,3bfffdb5c,1261,964332,434600,120514,416977,966910,434750,120582,417100,,"Held list: the time, from the clock"
+5520,2026-12-06 23:33:49Z,5f691c34c,1261,964332,434600,120514,416977,966910,434750,120582,417100,,"Boot note rewritten whole before a compaction; held list: the date of his leaning, 2026-12-06"
+5521,2026-12-06 23:34:25Z,30dd12420,1261,964332,434600,120514,417358,966910,434750,120582,417481,,Review: the archaeology of the api's prints at Number and Boolean (item 616)
+5522,2026-12-06 23:49:19Z,58481a62f,1261,964332,434600,120514,417358,966910,434750,120582,417481,,"Boot note: the old tmp scratch deleted at his yes, 11 GiB free"
+5523,2026-12-06 23:50:23Z,c82f96374,1261,964332,434600,120514,417915,966910,434750,120582,418038,,"Review: all the evidence on item 616 (R-1098) in one file, for a Fable review"
+5524,2026-12-06 23:51:42Z,f4120e5d2,1261,964332,434600,120514,417915,966910,434750,120582,418038,,Boot note: item 616's evidence file landed; its Fable review runs
+5525,2026-12-07 00:06:07Z,64d9dda55,1261,964332,434600,120514,417915,966910,434750,120582,418038,,"Held list audited line by line: 37 of 71 points addressed with their evidence (20.8K of 39.2K characters), 22 in part, 1"
+5526,2026-12-07 00:06:55Z,9a6d8e580,1261,964332,434600,120514,417915,966910,434750,120582,418038,,"Held list: the 37 lines whose points are addressed removed, by the audit's evidence (held-audit-2026-12-07.md); 39K to 1"
+5527,2026-12-07 00:11:23Z,3442351a5,1261,964332,434600,120514,417915,966910,434750,120582,418038,,"Reviews: Fable 5.1's review of item 616's evidence file, kept as a working file"
+5528,2026-12-07 00:11:55Z,aa41be33d,1261,964332,434600,120514,417915,966910,434750,120582,418038,,Boot note: item 616's Fable review landed; the probes run
+5529,2026-12-07 00:42:12Z,72cec3d0a,1263,966471,434600,120514,418402,969049,434750,120582,418525,,"Item 616: the evidence file corrected from Fable 5.1's review; the review's probes 1 to 4 run; R-1263, R-1264 opened"
+5530,2026-12-07 00:43:52Z,498d381f3,1263,966471,434600,120514,418402,969049,434750,120582,418525,,Boot note: item 616's ask put
+5531,2026-12-07 00:54:07Z,c96990714,1263,966471,434600,120514,418402,969049,434750,120582,418525,,"Held list: his strong lean to option 2 on item 616, and his rebuke on the dilemma built over stale api lines"
+5532,2026-12-07 00:54:14Z,a447fbde0,1263,966471,434600,120514,418402,969049,434750,120582,418525,,Held list: the guessed word of the dictation marked
+5533,2026-12-07 01:02:17Z,040dad547,1263,966471,434600,120514,418402,969049,434750,120582,418525,,Boot note: item 616's recommendation changed to option 1
+5534,2026-12-07 01:02:49Z,42a862782,1263,966471,434600,120514,418402,969049,434750,120582,418525,,fortress-repo: install the orientation consolidation of 2026-12-06
+5535,2026-12-07 01:02:49Z,c1b5926e0,1263,966471,434600,120514,418402,969049,434750,120582,418525,,fortress-repo: fix the cold read of the orientation install
+5536,2026-12-07 01:03:03Z,3e10d0ce2,1263,966471,434600,120514,418802,969049,434750,120582,418925,,"The orientation's consolidation of 2026-12-06: the judgement, its working files in evidence/ with the install's tasks, r"
+5537,2026-12-07 01:03:11Z,cc2c4646f,1263,966471,434600,120514,419176,969049,434750,120582,419299,,INDEX: the held list's audit of 2026-12-07
+5538,2026-12-07 01:03:38Z,14ce42e55,1263,966471,434600,120514,419176,969049,434750,120582,419299,,Boot note: the orientation's consolidation landed; its page update runs
+5539,2026-12-07 01:15:02Z,68435486b,1263,966471,434600,121441,419176,969049,434750,121509,419299,,"POSITIONS: P-182, the api's six prints at Number and Boolean struck (his word on item 616); the export rule stays his to"
+5540,2026-12-07 01:31:09Z,e4a3bc981,1263,966471,434600,121441,419176,969049,434750,121509,419299,,"Pages: the changes page's source at version 7 (the orientation's consolidation, changes 237 to 257)"
+5541,2026-12-07 01:31:40Z,49c30e2f3,1263,966471,434600,121441,419176,969049,434750,121509,419299,,Boot note: the changes page at version 7
+5542,2026-12-07 01:38:49Z,d7cad9892,1263,966471,434600,121441,419750,969049,434750,121509,419873,,"Item 616 (R-1098): whether a compiled call can reach the exporting component's own declarations, as walk does, with no f"
+5543,2026-12-07 01:39:53Z,3f6e30026,1263,966471,434600,121441,419750,969049,434750,121509,419873,,"Boot note: item 616's dispatch way, and what it means for rung D of climb batch 38"
+5544,2026-12-07 01:44:39Z,b1b94fd4b,1263,966471,434600,122193,419750,969049,434750,122261,419873,,"POSITIONS: P-182 takes his OK on the export rule: Steele's cover kept, the compiled call to reach the component's own de"
+5545,2026-12-07 01:44:57Z,eb40d3bf3,1263,966471,434600,122291,419750,969049,434750,122359,419873,,"POSITIONS: P-182, the repair of R-1098 marked as the coordinator's proposal that he answered OK"
+5546,2026-12-07 01:45:19Z,5316d5a05,1263,966471,434600,122291,419750,969049,434750,122359,419873,,Review queue: item 616 answered by P-182
+5547,2026-12-07 01:45:54Z,b3c116ef3,1263,966471,434600,122291,419750,969049,434750,122359,419873,,Boot note: item 616 answered; climb batch 38's record amended for it
+5548,2026-12-07 01:49:34Z,e83ef9f4b,1263,966471,434600,122291,419750,969049,434750,122359,419873,,Boot note rewritten whole before a compaction or a clear
+5549,2026-12-07 02:09:33Z,809ced657,1265,968779,434600,122291,419750,971361,434750,122359,419873,,Ledger: R-1265 and R-1266 filed from item 616's dispatch-way note; R-1098 rewritten after P-182
+5550,2026-12-07 02:09:45Z,e65a41947,1265,968779,434600,122291,419750,971361,434750,122359,419873,,Climb batch 38's record amended for P-182 (item 616) before its launch
+5551,2026-12-07 02:10:49Z,d5b4bdb2e,1265,968779,434541,122291,419750,971361,434691,122359,419873,,FACTS: F-390 and F-396 no longer call R-1098's rule open (P-182)
+5552,2026-12-07 02:10:59Z,44b875f92,1265,968779,434541,122291,419750,971361,434691,122359,419873,,Boot note: climb batch 38's record amended; nothing runs
+5553,2026-12-07 02:18:05Z,da7e3d7eb,1265,968779,434541,122291,419750,971361,434691,122359,419873,,"Climb batch 38, run 1: its manifest block spliced into the batch workflow (rungs K, W, G, L)"
+5554,2026-12-07 02:18:44Z,e2183efe2,1265,968779,434541,122291,419750,971361,434691,122359,419873,,"Boot note: climb batch 38, run 1, on his go; base da7e3d7eb and its base build"
+5555,2026-12-07 02:18:52Z,3d80a92bb,1265,968779,434541,122291,419750,971361,434691,122359,419873,,Boot note: the times of his go read from the clock
+5556,2026-12-07 06:10:28Z,9dac09d54,1266,970069,437658,122291,419750,972651,437808,122359,419873,,"Refuse a call that no rule decides among a unit's own declarations, report the error of the declaration the rules decide"
+5557,2026-12-07 06:14:03Z,b4361557d,1271,975689,440218,122196,419750,978270,440368,122264,419873,,"Read two generic methods at walk's load check on their declared domains, each with its receiver: infer a functional meth"
+5558,2026-12-07 06:15:09Z,d6d3485be,1280,984924,442009,122196,419750,987609,442159,122264,419873,,"Forward a narrowing, override or tuple-joining bridge to the type's own declaration at its own static parameters, answer"
+5559,2026-12-07 06:17:07Z,c199610c6,1281,986257,443978,122196,419750,988942,444128,122264,419873,,"State PureList's subscripts and map, Condition's getDefault and reverse and GenGenerator's generate in their apis, read "
+5560,2026-12-07 06:24:14Z,fea7f843a,1281,974777,443978,122196,419750,977468,444128,122264,419873,,Close the rows climb batch 38 fixed
+5561,2026-12-07 06:52:22Z,da2698c58,1281,974777,443978,122196,419750,977468,444128,122264,419873,,"Climb batch 38's gather record: rungs K, W, G and L, their commits, rows and points to report"
+5562,2026-12-07 07:43:44Z,085845e62,1284,978066,444185,122196,419750,980757,444335,122264,419873,,Fold the review's corrections
+5563,2026-12-07 07:56:07Z,2e75625e5,1284,978066,444185,122196,419750,980757,444335,122264,419873,,"Climb batch 38's judge: the review's blocking finding (R-1285) upheld, a repair that holds a tie's error among a unit's "
+5564,2026-12-07 08:29:30Z,1a997bf88,1285,979212,444676,122196,419750,981903,444826,122264,419873,,"Hold a tie's error among a unit's own declarations until the overloading check has judged the set, and give three reviva"
+5565,2026-12-07 09:34:46Z,3ad3504be,1285,979212,444676,122196,419750,981903,444826,122264,419873,,"Climb batch 38's judge: the red gate, a stale shadow of StaticChecker in the count stage and four stale anchors in the d"
+5566,2026-12-07 09:45:11Z,2d3e3c6d0,1285,979212,444676,122196,419750,981903,444826,122264,419873,,"Climb batch 38's gate repair: the count stage's StaticChecker copy and checksum refreshed to 1a997bf88, the distance sta"
+5567,2026-12-07 10:41:12Z,31a63ffb3,1285,979212,444673,122196,419750,981903,444823,122264,419873,batch 38,Record the gate's tables and the microGPT walk check
+5568,2026-12-07 10:44:59Z,bf9a822df,1285,979212,444673,122196,419750,981903,444823,122264,419873,,"Boot note: climb batch 38, run 1, landed at 31a63ffb3; its post-batch review running"
+5569,2026-12-07 11:13:04Z,47f614fe0,1285,979212,444673,122196,421039,981903,444823,122264,421162,,"Climb batch 38's post-batch review: the four rungs against the decisions, the team's intent, the decisions sorted, the c"
+5570,2026-12-07 11:14:24Z,85592da64,1285,978501,444673,122196,421039,981194,444823,122264,421162,,"Ledger: R-1285 closed, fixed by the merged-diff review's repair 1a997bf88 of climb batch 38 (its post-batch review, step"
+5571,2026-12-07 12:14:22Z,ed4eb8bf8,1285,978501,446437,122587,421039,981194,446587,122655,421162,,"Record after climb batch 38's landing: F-434 merged into F-408, F-26 and F-436 split, P-45's departures in line with the"
+5572,2026-12-07 12:14:22Z,fd17be39a,1285,978501,446437,122587,421039,981194,446587,122655,421162,,"PLAN, review queue and batch record after climb batch 38's landing: run 1 landed, run 2 next, item 632 filed, item 374 s"
+5573,2026-12-07 12:26:35Z,07d09044f,1285,978501,446437,122587,421039,981194,446587,122655,421162,,fortress-repo: the parts in line with climb batch 38's landing
+5574,2026-12-07 12:33:05Z,6bfd6a166,1285,978501,446437,122587,421039,981194,446587,122655,421162,,fortress-repo: the cold read of climb batch 38's landing
+5575,2026-12-07 12:43:40Z,29399353a,1285,978501,446437,122587,421039,981194,446587,122655,421162,,"Climb batch 38's skill update after its landing: the writer's tasks and reports, the cold read, and the orientation upda"
