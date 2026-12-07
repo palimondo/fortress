@@ -4594,3 +4594,9 @@ pointer words refreshed in: F-27, F-76, F-175
 ### P-182
 
 2026-12-07 01:14Z · added · from `explorations/reviews/export-rule-616-probes-2026-12-07.md`, "Probe 1: the six struck, compiled against the one library and run" · by curator: his words at 01:1x UTC on 2026-12-07: "We will strike lines with a vengeance and righteous fury." (item 616)
+
+### P-182
+
+2026-12-07 01:44Z · rewritten · from `explorations/reviews/export-rule-616-dispatch-way-2026-12-07.md`, "The answer" · by curator: his "OK" at 01:4x UTC on 2026-12-07 to the coordinator's proposal of 01:39: Steele's check stays as he wrote it, the compiled call reaches the component's own declarations (no forwarder), rung D of climb batch 38 takes the call-site fix, the strike and the two new rows; after his questions of 01:0x to 01:3x on whether option 2 overrode Steele ("Was Steele making a wrong call? Are we correcting him? Based on what?!?"; "If he meant exact, he would have written something else?")
+
+- P-182 **The one library's api declares `print`, `println` and `errorPrintln` only where its component does, at `String` and `Any`: the six declarations at `Number` and `Boolean` are struck.** They are a leftover: the component dropped its typed prints in 2008 and the api kept them, and nothing calls them; the component, like the compiler's prelude, prints every value through one wide declaration that calls the value's own conversion to a string. Struck, a compiled print of a number, a boolean or a program's own number type runs through `println(Any)`, and walk is unchanged (`reviews/export-rule-616-probes-2026-12-07.md`, probes 1 and 2). Whether the export check should refuse such a leftover, or a compiled call reach the component's own declarations at run time, is the curator's to decide (R-1098). Why: no team text, test or caller names the six as a design (`reviews/print-overloads-archaeology-2026-12-06.md`).
