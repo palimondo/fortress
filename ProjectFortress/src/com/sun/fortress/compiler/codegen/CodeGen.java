@@ -1259,6 +1259,61 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     }
 
     /*
+     * For the object tt, a bridge at the descriptor of each dotted method or getter that it
+     * inherits whose return type a declaration of the same name and parameter types that tt
+     * has, its own or inherited, narrows: the bridge forwards to the narrowest such
+     * declaration, as for a narrowing by a declaration of tt's own of a declaration that
+     * dumpOverloadedMethodChaining considers.  A call at the inherited declaration's
+     * descriptor, through the interface of a type above, then finds a method also where
+     * neither the object's own declarations nor its superclass give one: where another
+     * inherited declaration covers the narrowed one at the same parameter types, as
+     * RangeWithLeft's left(): Just covers Range's left(): Maybe, or where the narrowing
+     * declaration is inherited from a supertrait other than the first.  Left out: a
+     * declaration with static parameters of its own, a functional method, and a pair whose
+     * types name a static parameter, which one instance could give a single descriptor.
+     */
+    private void narrowingBridges(TraitType tt) {
+        OverloadingOracle oa = new OverloadingOracle(typeAnalyzer);
+        MultiMap<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> byName =
+            new MultiMap<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>();
+        for (edu.rice.cs.plt.tuple.Pair<IdOrOpOrAnonymousName,scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>
+                 assoc : STypesUtil.allMethods(tt, typeAnalyzer)) {
+            scala.Tuple3<Functional, StaticTypeReplacer, TraitType> t = assoc.second();
+            Functional f = t._1();
+            if (!f.staticParameters().isEmpty() || f instanceof ParametricOperator ||
+                !(f instanceof HasSelfType) || ((HasSelfType) f).selfPosition() != Naming.NO_SELF)
+                continue;
+            byName.putItem(t._2().replaceIn(assoc.first()), t);
+        }
+        cw.startBridges();
+        for (Set<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> decls : byName.values()) {
+            for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> d : decls) {
+                Type dDomain = d._2().replaceInEverything(oa.getNoSelfDomainType(d._1()));
+                Type dRange = d._2().replaceInEverything(oa.getRangeType(d._1()));
+                scala.Tuple3<Functional, StaticTypeReplacer, TraitType> narrowest = null;
+                Type narrowestRange = null;
+                for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> m : decls) {
+                    if (m == d) continue;
+                    Type mDomain = m._2().replaceInEverything(oa.getNoSelfDomainType(m._1()));
+                    if (!oa.lteq(dDomain, mDomain) || !oa.lteq(mDomain, dDomain)) continue;
+                    Type mRange = m._2().replaceInEverything(oa.getRangeType(m._1()));
+                    if (!oa.lteq(mRange, dRange) || oa.lteq(dRange, mRange)) continue;
+                    if (narrowest == null ||
+                        (oa.lteq(mRange, narrowestRange) && !oa.lteq(narrowestRange, mRange))) {
+                        narrowest = m;
+                        narrowestRange = mRange;
+                    }
+                }
+                if (narrowest == null || mentionsTypeVariable(dDomain) || mentionsTypeVariable(dRange) ||
+                    mentionsTypeVariable(narrowestRange))
+                    continue;
+                generateForwardingFor(d._1(), narrowest._1(), false, d._2(), narrowest._2(), tt, tt, true);
+            }
+        }
+        cw.endBridges();
+    }
+
+    /*
      * The methods of the first supertrait, as STypesUtil.allMethods gives them, except that the
      * trait of each declaration that the supertrait itself makes is named as the extends clause
      * names it.  allMethods names that trait as the trait's own declaration does, and the
@@ -5389,6 +5444,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 	debug("Dump method chaining for ", x);
         dumpMethodChaining(superInterfaces, false);
         // dumpErasedMethodChaining(superInterfaces, false);
+        if (payload == null) narrowingBridges(STypesUtil.declToTraitType(currentTraitObjectDecl));
 	debug("End of dump method chaining for ", x);
         
         /* RTTI stuff */
