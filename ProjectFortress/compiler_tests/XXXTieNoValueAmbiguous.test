@@ -1,0 +1,4 @@
+# A call of two declarations without static parameters at excluding types, neither more specific, is refused as ambiguous.
+tests=TieNoValueAmbiguous
+compile
+compile_err_contains=Ambiguous call to function f

@@ -1002,11 +1002,15 @@ trait Functionals { self: STypeChecker with Common =>
     // The type of a tie among declarations without static parameters that fit
     // the call as it is, where no declaration more specific than one of them
     // that the call may run has static parameters: the intersection of their
-    // return types (P-60).
+    // return types (P-60). A tie of two declarations whose parameter types
+    // exclude each other is at a type that holds no value, which no comprises
+    // clause covers: it is no P-60 tie (P-181).
     def tieType(top: List[Ranked]): Option[Type] =
       if (top.size > 1 && !top.exists(counted) &&
           top.forall(c => c._2.isEmpty && !c._3 && c._1.sargs.isEmpty && getStaticParams(declaredOf(c)).isEmpty) &&
           !top.forall(c => sameTypes(paramTypes(c), paramTypes(top.head))) &&
+          !top.exists(c => top.exists(d => !(d eq c) && paramTypes(c).size == paramTypes(d).size &&
+            paramTypes(c).zip(paramTypes(d)).exists(p => analyzer.definitelyExcludes(p._1, p._2)))) &&
           !preCandidates.exists { pc =>
             val d = schemaOf(pc)
             getStaticParams(d).nonEmpty &&

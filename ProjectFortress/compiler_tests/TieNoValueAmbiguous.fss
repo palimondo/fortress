@@ -1,0 +1,15 @@
+(* A call of two declarations without static parameters at excluding types, at a type parameter bounded by both, is refused as ambiguous. *)
+component TieNoValueAmbiguous
+export Executable
+
+trait A excludes B end
+trait B end
+
+f(x: A): ZZ32 = 1
+f(x: B): String = "b"
+
+g[\X extends { A, B }\](x: X): String = do r = f(x); "called" end
+
+run(): () = println("PASS")
+
+end
