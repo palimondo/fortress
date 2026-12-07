@@ -70,7 +70,7 @@ The passing runs, each after its fix's build:
 
 The last run of the two compiler tests after the last change of code is `ant testQuick` at 3df9704c1's code: 'run .../compiler_tests/GenericMethodClosureSelfThroughTrait (839ms) Passed', 'run .../compiler_tests/NarrowingBridgeTargetParameterName (997ms) Passed' (`ProjectFortress/TEST-RESULTS/fast-compiler/`).
 
-The whole tracks, once, on the final code (the tree at 8c4271f52, whose code is 3df9704c1's), the verifier on as `bin/fortress run` leaves it:
+The whole tracks, once, on the final code (started on the tree at 9262c7c41, whose code is 3df9704c1's; 8c4271f52, committed during the run, changes only step 7's list), the verifier on as `bin/fortress run` leaves it:
 
     ant testQuick       Tests run: 86, Failures: 0 (library); Tests run: 263, Failures: 0 (othercompiler); Tests run: 1898, Failures: 0 (compiler); BUILD SUCCESSFUL, Total time: 14 minutes 24 seconds
     ant testOneLibrary  Tests run: 71, Failures: 0, Errors: 0 (onelibrary); BUILD SUCCESSFUL, Total time: 5 minutes 11 seconds
