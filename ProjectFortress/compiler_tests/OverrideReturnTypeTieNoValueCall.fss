@@ -1,0 +1,15 @@
+(* An override whose return type is not a subtype of the overridden one's, called where the tie of the two declarations has no value, reports the call's error and not the override's refusal. *)
+component OverrideReturnTypeTieNoValueCall
+export Executable
+
+trait A
+  f(self, other: ZZ32): String = "A"
+end
+
+object B extends A
+  override f(self, other: Number): ZZ32 = 1
+end
+
+run(): () = println(f(B, 17))
+
+end
