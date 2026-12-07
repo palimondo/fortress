@@ -18,7 +18,7 @@
 # the judge holds an entry that mech-final.md lists there.
 # record.py writes each history block "by climb batch N landing workflow (Opus)", the tier of the agents that
 # wrote the text. It writes RUN/mech-ROUND.md: one line per check, pass or fail, with the PLAN lines that
-# plan-moves.py lists to look at, the entries over 600 that grew and FACTS's measures at AT and now
+# plan-moves.py finds finished (DONE, each a failure) or lists to look at, the entries over 600 that grew and FACTS's measures at AT and now
 # (lengths.py), the line "openings with a number: F-N, ..." (or "none"), then each check's command and output.
 # Exit 0 when every check passes (the length table only informs), 1 otherwise. The record files stay as
 # applied, so the worktree's git diff shows the round's whole change.
@@ -118,7 +118,9 @@ step "record.py check --base $AT" 1 "${rec[@]}" check --base "$AT"
 step "ledger.py check" 1 "${led[@]}" check --summary
 step "ledger.py landing-check $BASE" 1 "${led[@]}" landing-check "$BASE"
 step "check-index.sh" 1 bash explorations/coordinator/check-index.sh
-step "plan-moves.py" 1 python3 "$here/plan-moves.py" --root "$WT" --base "$AT"
+step "plan-moves.py" 1 python3 "$here/plan-moves.py" --root "$WT" --base "$AT" --since "$BASE"
+done_=$(printf '%s\n' "$last" | grep -c '^DONE ' || true)
+[ "${done_:-0}" -gt 0 ] && summary+=("  - plan-moves.py finds $done_ finished lines left in PLAN, each a failure (its DONE lines below)")
 look=$(printf '%s\n' "$last" | grep -c '^LOOK ' || true)
 [ "${look:-0}" -gt 0 ] && summary+=("  - plan-moves.py lists $look PLAN lines to look at (its LOOK lines below)")
 step "queue-check.py" 1 python3 "$here/queue-check.py" --root "$WT" --base "$AT"

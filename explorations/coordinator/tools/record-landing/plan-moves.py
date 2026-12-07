@@ -1,28 +1,36 @@
 #!/usr/bin/env python3
-"""plan-moves.py --root WT --base AT [--stale-at REV]: check that every line taken out of PLAN.md went to PLAN-history.md word for word, and list the PLAN lines that look stale.
+"""plan-moves.py --root WT --base AT [--stale-at REV] [--since BASE]: check that every line taken out of PLAN.md went to PLAN-history.md word for word, that PLAN.md holds no finished line, and list the PLAN lines that look stale.
 
 A line taken out is a line of PLAN.md at AT, the commit that the worktree WT was made at, that the working
 PLAN.md no longer holds, as a whole line: a line moved, cut to a pointer, or changed. Each must stand among
 the lines that the working PLAN-history.md gained since AT, as many times as it went. PLAN-history.md only
-gains: a line that it lost is a failure too. Blank lines are not counted. Prints the counts, the headings
-that PLAN-history.md gained, and each failure; exit 1 on any.
+gains: a line that it lost is a failure too. Blank lines are not counted.
+
+Then the finished lines: each line of the working PLAN.md that the record shows done, one `DONE` line each with
+its kind, read against the working review queue and the working gap ledger. Each is a failure, since a landing
+leaves no finished line in PLAN (routing.md, "How each home changes"):
+  landed    a batch's line in the landed form, ``- **Climb batch N**, phase P's ... batch, landed DATE at `C` ``: a
+            landing writes that line into PLAN-history.md under its heading, where the revival page's script reads
+            it, and PLAN keeps no landed batch's line
+  settled   a list line (`- ` or `N. `) whose own pointer, a sentence "Review-queue item 296.", names items that
+            are each settled in the queue's part (a), whether or not a cleanup marked them in place, and that names
+            no item open in (b) or (c)
+  empty     a heading under "Off the path, parked" with no list line left under it: the heading and its list's
+            head go
+Prints the counts, the headings that PLAN-history.md gained, each failure, and each DONE line; exit 1 on any.
 
 Then, for information only (they never fail), the PLAN lines to look at, one `LOOK` line each with its
 reason, read against the working review queue and the history of AT:
-  settled   a list line whose own pointer, a sentence "Review-queue item 296.", names items that are each
-            settled in the queue's part (a), and that names no item open in (b) or (c); it skips a line that
-            already carries a cleanup's mark, "closed at the cleanup of DATE" in any of the queue cleanup's
-            forms ("(closed at the cleanup of 2026-11-05: learning)", "item 127, closed at the cleanup of
-            2026-11-05: settled", "are closed at the cleanup of 2026-11-05 (learning)"): the cleanup marked
-            it in place, and moving it out of PLAN is PLAN's consolidation, not a landing's change
   list      a list line that names three or more items, some of them settled; or one that ties its items
-            to a list of the queue's head (the queue's "Needed before the switch-over") and does not name
-            the same items
+            to a list of the queue's head (the queue's "Before the switch-over") and does not name the same items
   finding   a line `- Climb batch N's review, finding M ...` whose finding a commit in the history of AT
             names (`batch-N-review.md, finding M`, or "climb batch N's finding M"), where that commit
             changes a file outside the record: a half of the line may be built
-With --stale-at REV, it reads PLAN.md and the review queue at REV, and the history of REV, prints only the
-LOOK lines, and exits 0: evidence.py gives them to the sorter in plan.md.
+  rows      with --since BASE, the batch's base: a list line whose gap-ledger rows are all closed (FIXED,
+            DUPLICATE or RETIRED), one of them closed since BASE, and that names no open review-queue item: built,
+            unless the line holds a step still owed, which then names its own home
+With --stale-at REV, it reads PLAN.md, the review queue and the ledger at REV, and the history of REV, prints
+only the DONE and LOOK lines, and exits 0: evidence.py gives them to the sorter in plan.md.
 """
 import argparse
 import collections
@@ -30,13 +38,17 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--root', required=True)
 ap.add_argument('--base', required=True)
 ap.add_argument('--stale-at')
+ap.add_argument('--since')
 a = ap.parse_args()
 D = 'explorations/coordinator/'
+LEDGER = 'explorations/fortress-gap-ledger.md'
+LEDGER_PY = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'ledger.py')
 
 
 def at(rel, rev=None):
@@ -52,14 +64,73 @@ def now(rel):
         return f.read().split('\n')
 
 
-# ---------------------------------------------------------------- the PLAN lines to look at
+def ledger_status(rev=None):
+    """{row number: status} of the gap ledger at rev, or of the working ledger."""
+    with tempfile.TemporaryDirectory() as d:
+        path = os.path.join(a.root, LEDGER)
+        if rev:
+            r = subprocess.run(['git', '-C', a.root, 'show', '%s:%s' % (rev, LEDGER)], capture_output=True, text=True)
+            if r.returncode:
+                sys.exit('plan-moves.py: no %s at %s' % (LEDGER, rev))
+            path = os.path.join(d, 'ledger.md')
+            with open(path, 'w', encoding='utf-8') as f:
+                f.write(r.stdout)
+        r = subprocess.run(['python3', LEDGER_PY, 'heads', '--root', a.root, '--ledger', path], capture_output=True, text=True)
+        if r.returncode:
+            sys.exit('plan-moves.py: ledger.py heads failed: %s' % r.stderr.strip())
+    out = {}
+    for ln in r.stdout.split('\n'):
+        p = ln.split('\t')
+        if len(p) > 1 and p[0].isdigit():
+            out[int(p[0])] = p[1]
+    return out
 
-ITEMS = re.compile(r'[Rr]eview-queue items? (\d+(?:(?:,\s*|,? and |,? or )\d+)*)')
-OWN = re.compile(r'(?:^\s*- |[.;]\s+)Review-queue items? (\d+(?:(?:,\s*|,? and |,? or )\d+)*)')
-CLEANUP_MARK = re.compile(r'\bclosed at the cleanup of \d{4}-\d{2}-\d{2}\b')
+
+# ---------------------------------------------------------------- reading a PLAN line
+
+ITEM_HEAD = re.compile(r'[Rr]eview-queue items? ')
+NUMBER = re.compile(r'\d+')
+OPEN_PAREN = re.compile(r'\s*\(')
+SEPARATOR = re.compile(r'(?:,\s*|,? and |,? or )(?=\d)')
 HEAD_LIST = re.compile(r'\*\*([^*]+?):\*\*\s*(\d[\d,\s]*)')
 FINDING_LINE = re.compile(r"\s*- [Cc]limb batch (\w+)'s review, finding (\d+)\b")
+LIST_LINE = re.compile(r'\s*(?:- |\d+\. )')
+LANDED_LINE = re.compile(r"\s*- \*\*Climb batch \S+\*\*, phase \d+'s \w+ batch, landed \d{4}-\d{2}-\d{2} at `[0-9a-f]{7,40}`")
+ROW = re.compile(r'\bR-(\d+)\b')
+CLOSED = ('FIXED', 'DUPLICATE', 'RETIRED')
 RECORD = re.compile(r'explorations/(coordinator/(PLAN|PLAN-history|review-queue|INDEX|FACTS|POSITIONS|FACTS-history|POSITIONS-history|BOOT|HELD)\.md$|reviews/|fortress-gap-ledger)')
+
+
+def items(ln):
+    """(every review-queue item that the line names, the items of its own pointers): the numbers after "review-queue
+    item(s)", read past a parenthesis after a number, as in "items 153 (closed at the cleanup of 2026-11-05:
+    coordinator), 224 and 246"; an own pointer opens the line or a sentence."""
+    every, own = [], []
+    for m in ITEM_HEAD.finditer(ln):
+        nums, i = [], m.end()
+        while True:
+            n = NUMBER.match(ln, i)
+            if not n:
+                break
+            nums.append(int(n.group(0)))
+            i = n.end()
+            p = OPEN_PAREN.match(ln, i)
+            if p:
+                depth, j = 0, p.end() - 1
+                while j < len(ln):
+                    depth += {'(': 1, ')': -1}.get(ln[j], 0)
+                    if depth == 0:
+                        break
+                    j += 1
+                i = j + 1
+            s = SEPARATOR.match(ln, i)
+            if not s:
+                break
+            i = s.end()
+        every += nums
+        if re.search(r'^\s*(- |\d+\. )$', ln[:m.start()]) or (ln[m.start()] == 'R' and re.search(r'[.;]\s+$', ln[:m.start()])):
+            own += nums
+    return every, own
 
 
 def queue_sets(lines):
@@ -106,39 +177,83 @@ def findings_built(rev):
     return out
 
 
-def stale(plan, queue, rev):
-    """The LOOK lines of PLAN's lines against the queue and the history of rev."""
-    opened, settled, heads = queue_sets(queue)
-    built = findings_built(rev)
-    out, h2, h3 = [], None, None
+def headings(plan):
+    """Each line's (h2, h3), by line number from 1."""
+    out, h2, h3 = {}, None, None
     for i, ln in enumerate(plan, 1):
         if ln.startswith('## '):
             h2, h3 = ln[3:].strip(), None
-            continue
-        if ln.startswith('### '):
+        elif ln.startswith('### '):
             h3 = ln[4:].strip()
+        out[i] = (h2, h3)
+    return out
+
+
+# ---------------------------------------------------------------- the finished lines
+
+def done(plan, queue, status):
+    """The DONE lines of PLAN: those that the record shows finished."""
+    opened, settled, _ = queue_sets(queue)
+    where = headings(plan)
+    out = []
+    for i, ln in enumerate(plan, 1):
+        h2, h3 = where[i]
+        if ln.startswith('#') or not LIST_LINE.match(ln):
             continue
-        if not ln.lstrip().startswith('- '):
+        why = None
+        every, own = items(ln)
+        open_items = sorted({n for n in every if n in opened})
+        if LANDED_LINE.match(ln):
+            why = 'landed: a batch\'s line in the landed form; it goes to PLAN-history.md under its landing'
+        elif own and all(n in settled for n in own) and not open_items:
+            why = 'settled: its own review-queue item is in (a): %s' % ', '.join(map(str, sorted(set(own))))
+        if why:
+            out.append('DONE PLAN.md:%d, under "%s": %s. The line: %s' % (i, h3 or h2, why, ln.strip()[:160]))
+    for i, ln in enumerate(plan, 1):   # a parked heading with no list line left under it
+        if not ln.startswith('### ') or where[i][0] != 'Off the path, parked':
+            continue
+        body = []
+        for nxt in plan[i:]:
+            if nxt.startswith('#'):
+                break
+            body.append(nxt)
+        if not any(LIST_LINE.match(x) for x in body):
+            out.append('DONE PLAN.md:%d, under "Off the path, parked": empty: no list line is left under it, so the heading '
+                       'and its list\'s head go. The line: %s' % (i, ln.strip()[:160]))
+    return out
+
+
+# ---------------------------------------------------------------- the PLAN lines to look at
+
+def stale(plan, queue, rev, status=None, before=None):
+    """The LOOK lines of PLAN's lines against the queue and the history of rev; with the ledger's statuses now and at
+    --since, also each line whose rows are all closed, one of them since then."""
+    opened, settled, heads = queue_sets(queue)
+    built = findings_built(rev)
+    where = headings(plan)
+    out = []
+    for i, ln in enumerate(plan, 1):
+        h2, h3 = where[i]
+        if ln.startswith('#') or not ln.lstrip().startswith('- '):
             continue
         why = []
-        nums = []
-        for m in ITEMS.finditer(ln):
-            nums += [int(x) for x in re.findall(r'\d+', m.group(1))]
-        own = [int(x) for m in OWN.finditer(ln) for x in re.findall(r'\d+', m.group(1))]
-        s = sorted({n for n in nums if n in settled})
-        marked = bool(CLEANUP_MARK.search(ln))
-        if own and all(n in settled for n in own) and not any(n in opened for n in nums):
-            if not marked:
-                why.append('settled: its own review-queue item is in (a): %s' % ', '.join(map(str, sorted(set(own)))))
-        elif s and len(set(nums)) >= 3:
+        every, own = items(ln)
+        s = sorted({n for n in every if n in settled})
+        if not (own and all(n in settled for n in own)) and s and len(set(every)) >= 3:
             why.append('list: it names items in (a) among open ones: %s' % ', '.join(map(str, s)))
         q = re.search(r"the queue's \"([^\"]+)\"", ln)
         if q and q.group(1).strip().lower() in heads:
-            want, got = heads[q.group(1).strip().lower()], set(nums)
+            want, got = heads[q.group(1).strip().lower()], set(every)
             if want != got:
                 diff = (['it names %s, which the queue\'s list does not' % ', '.join(map(str, sorted(got - want)))] if got - want else []) + \
                        (['it lacks %s, which the queue\'s list holds' % ', '.join(map(str, sorted(want - got)))] if want - got else [])
                 why.append('list: against the queue\'s "%s", %s' % (q.group(1), ', and '.join(diff)))
+        rows = sorted({int(x) for x in ROW.findall(ln)})
+        if status is not None and rows and all(status.get(r) in CLOSED for r in rows) and not (set(every) & opened):
+            new = [r for r in rows if before.get(r) not in CLOSED]
+            if new:
+                why.append('rows: every row it names is closed, %s since %s: built, unless the line holds a step still owed'
+                           % (', '.join('R-%d' % r for r in new), a.since))
         f = FINDING_LINE.match(ln)
         if f and (f.group(1).lower(), int(f.group(2))) in built:
             cs = built[(f.group(1).lower(), int(f.group(2)))]
@@ -150,8 +265,10 @@ def stale(plan, queue, rev):
 
 
 if a.stale_at:
-    looks = stale(at('PLAN.md', a.stale_at), at('review-queue.md', a.stale_at), a.stale_at)
-    print('\n'.join(looks) if looks else 'None.')
+    plan, queue = at('PLAN.md', a.stale_at), at('review-queue.md', a.stale_at)
+    status = ledger_status(a.stale_at)
+    found = done(plan, queue, status) + stale(plan, queue, a.stale_at, *((status, ledger_status(a.since)) if a.since else ()))
+    print('\n'.join(found) if found else 'None.')
     sys.exit(0)
 
 # ---------------------------------------------------------------- the moves, word for word
@@ -179,8 +296,15 @@ for l in missing:
     print('FAIL not in PLAN-history.md word for word: PLAN.md:%d at %s: %s' % (first.get(l, 0), a.base, l[:160]))
 for l in lost:
     print('FAIL PLAN-history.md lost a line: %s' % l[:160])
-looks = stale(plan1, now('review-queue.md'), a.base)
+queue = now('review-queue.md')
+status = ledger_status()
+dones = done(plan1, queue, status)
+for l in dones:
+    print(l)
+looks = stale(plan1, queue, a.base, *((status, ledger_status(a.since)) if a.since else ()))
 for l in looks:
     print(l)
-print('plan-moves: %s; %d PLAN lines to look at' % ('pass' if not missing and not lost else '%d failures' % (len(missing) + len(lost)), len(looks)))
-sys.exit(1 if missing or lost else 0)
+bad = len(missing) + len(lost) + len(dones)
+print('plan-moves: %s; %d finished lines left in PLAN; %d PLAN lines to look at' % (
+    'pass' if not bad else '%d failures' % bad, len(dones), len(looks)))
+sys.exit(1 if bad else 0)

@@ -44,7 +44,7 @@ A header comment of one sentence, then one line per change that changed a file, 
 - **FACTS:** the entry, what changed, and its ground.
 - **POSITIONS:** the entry, the old words and the new, "decision unchanged", and its ground, ready for the coordinator's line to the curator.
 - **The ledger:** the row, what changed, and its ground.
-- **PLAN:** the rewritten, new and moved lines as counts by kind (rewritten, new, built, answered, stale, cut to a pointer), each count with its change numbers; a line in full only where the coordinator must read it. `routing-report.md` holds each line.
+- **PLAN:** the rewritten, new and moved lines as counts by kind (the landed batch's lines, rewritten, new, built, answered, stale, cut to a pointer), each count with its change numbers, and PLAN's characters at AT and now; a line in full only where the coordinator must read it. `routing-report.md` holds each line. `plan-moves.py` lists no `DONE` line at the end, or the commits wait.
 - **The review queue:** each new item's number, its question in a few words, its default and its "Needed by"; each item moved to (a), with what settled it.
 - **INDEX and the other notes:** each line.
 - **Held:** each held change, and why.

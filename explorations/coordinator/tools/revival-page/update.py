@@ -4,10 +4,11 @@
     python3 explorations/coordinator/tools/revival-page/update.py [--check] [--landing N] [--run-start T]
 
 Reads every value from the record (PLAN.md's "Where we stand" and phase lines, the
-batch's gate summary, FACTS' F-32, POSITIONS' P-33), rewrites the block between <!-- stand:begin -->
+batches' lines in the landed form in PLAN-history.md, the batch's gate summary, FACTS' F-32,
+POSITIONS' P-33), rewrites the block between <!-- stand:begin -->
 and <!-- stand:end --> in revival-story.md and revival-story.html in its fixed form,
 adds to record-growth/landings.csv each missing row, the landing's and that of each
-landing that PLAN.md's phases name before it, runs record-growth/measure.py and
+landing that a landed line records before it, runs record-growth/measure.py and
 chart.py, and sets the end of the date range in the HTML's chart alt text to the
 data's last day; then it writes the GitHub Pages copy (docs/revival-story/, and docs/index.html, which keeps
 every other page's link that it holds).  --pages writes only that copy.  With --check it reads the values and prints
@@ -23,6 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = subprocess.run(['git', 'rev-parse', '--show-toplevel'], cwd=HERE, capture_output=True, text=True).stdout.strip()
 EXP = os.path.join(ROOT, 'explorations')
 PLAN = os.path.join(EXP, 'coordinator', 'PLAN.md')
+PLAN_HISTORY = os.path.join(EXP, 'coordinator', 'PLAN-history.md')
 FACTS_TOOL = os.path.join(EXP, 'coordinator', 'tools', 'facts-extract.sh')
 PE = os.path.join(EXP, 'coordinator', 'process-engineering')
 PAGE_MD = os.path.join(PE, 'revival-story.md')
@@ -107,10 +109,11 @@ def read_values(landing):
         print('note: PLAN.md\'s "Where we stand" names climb batch %s as the last landed, not %s; its count and distance '
               'are not this landing\'s, so only the gate summary gives them' % (plan_last, v['batch']), file=sys.stderr)
 
-    # the batch's own line under its phase: landed <date> at `<commit>`
-    m = one(r'^- \*\*Climb batch %s\*\*, phase (\d+)\'s \w+ batch, landed (\d{4}-\d{2}-\d{2}) at `([0-9a-f]{7,40})`'
-            % re.escape(v['batch']), plan, 'PLAN.md, climb batch %s\'s phase line' % v['batch'], re.M)
-    v['date'], v['commit'] = m.group(2), m.group(3)
+    # the batch's line in the landed form, landed <date> at `<commit>`: in PLAN-history.md, under its landing, or in PLAN.md
+    landed = landed_lines(plan)
+    if v['batch'] not in landed:
+        stop('PLAN-history.md and PLAN.md: no line of climb batch %s in the landed form' % v['batch'])
+    _, v['date'], v['commit'] = landed[v['batch']]
     if current and not plan_commit.startswith(v['commit']) and not v['commit'].startswith(plan_commit):
         stop('PLAN.md gives climb batch %s two commits: %s ("Where we stand") and %s (its phase line)' % (v['batch'], plan_commit, v['commit']))
     cdate = git('show', '-s', '--format=%cI', v['commit']).strip()
@@ -126,9 +129,10 @@ def read_values(landing):
 
     # the phase: its number of the phases, and the date its first batch landed
     v['phases'] = max(int(x) for x in re.findall(r'^### Phase (\d+)\. ', plan, re.M))
-    m = one(r'^- \*\*Climb batch \S+\*\*, phase %d\'s first batch, landed (\d{4}-\d{2}-\d{2}) ' % v['phase'], plan,
-            'PLAN.md, phase %d\'s first batch line' % v['phase'], re.M)
-    v['phase_since'] = m.group(1)
+    firsts = sorted({d for b, (ph, d, c) in landed.items() if ph == v['phase'] and b in FIRST})
+    if len(firsts) != 1:
+        stop('PLAN-history.md and PLAN.md: %d dates for phase %d\'s first batch line in the landed form, not one' % (len(firsts), v['phase']))
+    v['phase_since'] = firsts[0]
 
     # the gate summary
     summary = open(os.path.join(ROOT, summary_rel), encoding='utf-8').read()
@@ -176,19 +180,17 @@ def read_values(landing):
     if v['bindings'] + int(glue.group(1)) != v['bindings_of']:
         stop('F-32: %d helpers and %s glue classes do not make %d' % (v['bindings'], glue.group(1), v['bindings_of']))
 
-    # PLAN's batch lines under "The phases", in its order: a line in the landed form is a landing; any other plans a batch
+    # the landings before this one, for landings.csv: every batch with a landed line, by its commit's time
+    when = {b: git('show', '-s', '--format=%ct', c).strip() for b, (_, _, c) in landed.items()}
+    order = sorted(landed, key=lambda b: (int(when[b]), b))
+    v['earlier'] = [(b, landed[b][2]) for b in order[:order.index(v['batch'])]]
+    # PLAN's batch lines under "The phases", in its order: a line not in the landed form plans a batch
     lines = re.findall(r'^- \*\*Climb batch (\S+)\*\*, (.*)$', section(plan, r'The phases', 2), re.M)
-    landed = [(b, t, LANDED.match(t)) for b, t in lines]
-    done = [(b, m.group(1)) for b, _, m in landed if m]
-    if v['batch'] not in [b for b, _ in done]:
-        stop('PLAN.md, "The phases": no line of climb batch %s in the landed form' % v['batch'])
-    v['earlier'] = done[:[b for b, _ in done].index(v['batch'])]   # the landings before this one, for landings.csv
 
-    # the next batch: PLAN's one planned batch, whatever its subject; with none, P-33's order of the rest of the switch-over
-    planned = planned_batches(lines)
-    if len(planned) > 1:
-        stop('PLAN.md, "The phases", plans %d batches (%s); the "Next" bullet has words for one' % (len(planned), ', '.join(p['batch'] for p in planned)))
+    # the next batch: the first that PLAN plans, in its order, whatever its subject; with none, P-33's order of the rest of the switch-over
+    planned = [p for p in planned_batches(lines) if p['batch'] not in landed]
     v['next'] = planned[0] if planned else None
+    v['planned'] = [p['batch'] for p in planned]
     if not planned:   # the order of the rest of the switch-over, from P-33's headline
         r = subprocess.run([FACTS_TOOL, 'P-33'], cwd=ROOT, capture_output=True, text=True)
         if r.returncode:
@@ -202,25 +204,53 @@ def read_values(landing):
 # ---------------------------------------------------------------- the next batch
 
 LANDED = re.compile(r'phase \d+\'s \w+ batch, landed \d{4}-\d{2}-\d{2} at `([0-9a-f]{7,40})`')
+LANDED_LINE = re.compile(r'^- \*\*Climb batch (\S+)\*\*, phase (\d+)\'s (\w+) batch, landed (\d{4}-\d{2}-\d{2}) at `([0-9a-f]{7,40})`', re.M)
+FIRST = set()   # the batches whose landed line calls them their phase's first
+
+
+def landed_lines(plan):
+    """{batch: (phase, date, commit)} from every line in the landed form in PLAN-history.md and PLAN.md.  A landing
+    writes its batch's line into PLAN-history.md, and a line rewritten at a later landing stands there in each of its
+    forms, so one batch can have several lines: they must agree on the phase, the date and the commit."""
+    text = open(PLAN_HISTORY, encoding='utf-8').read() + '\n' + plan
+    seen = {}
+    for m in LANDED_LINE.finditer(text):
+        b, key = m.group(1), (int(m.group(2)), m.group(4), m.group(5))
+        if m.group(3) == 'first':
+            FIRST.add(b)
+        k = seen.setdefault(b, key)
+        if k[:2] != key[:2] or not (k[2].startswith(key[2]) or key[2].startswith(k[2])):
+            stop('PLAN-history.md and PLAN.md give climb batch %s two landings: phase %d, %s at %s and phase %d, %s at %s'
+                 % ((b,) + k + key))
+        if len(key[2]) > len(k[2]):
+            seen[b] = key
+    return seen
 RUN_2 = re.compile(r'\bIts run 2 is climb batch (\S+?)[,.;]')
+RUN_OF = re.compile(r'run (\d+) of `coordinator/CLIMB-BATCH-(\S+?)\.md`')
+RUN_WORDS = {2: 'second', 3: 'third', 4: 'fourth', 5: 'fifth'}
 
 
 def planned_batches(lines):
     """The batches that PLAN's batch lines under "The phases" plan, in PLAN's order, whatever their subject: each line not in
-    the landed form, and each run 2 that a landed line names ("Its run 2 is climb batch 35b, ...") while no line of that
-    batch is in the landed form.  A batch planned both ways is one.  Each is a dict: its name, the batch whose second run it
-    is (or None), whether its own line records the curator's go, and where the script read it."""
+    the landed form, and each run 2 that a landed line there names ("Its run 2 is climb batch 35b, ...") while no line of that
+    batch is in the landed form; the caller drops a batch that PLAN-history.md records as landed.  A batch planned both
+    ways is one.  A planned line that says "run N of `coordinator/CLIMB-BATCH-M.md`" is run N of batch M.  Each is a
+    dict: its name, the batch whose later run it is (or None) and the run's number, whether its own line records the
+    curator's go, and where the script read it."""
     done = {b for b, t in lines if LANDED.match(t)}
     out = {}
     for b, t in lines:
         if not LANDED.match(t):
             p = out.setdefault(b, {'batch': b, 'run_of': None, 'go': False})
-            p['go'] = bool(re.search(r'\bon his go\b', t))
+            p['go'] = bool(re.search(r'\bon (?:his|the same) go\b', t))
             p['source'] = 'its line not in the landed form'
+            r = RUN_OF.match(t)
+            if r and int(r.group(1)) > 1 and r.group(2) != b:
+                p['run_of'], p['run'] = r.group(2), int(r.group(1))
         for r2 in RUN_2.findall(t) if LANDED.match(t) else []:
             if r2 not in done:
                 p = out.setdefault(r2, {'batch': r2, 'run_of': None, 'go': False, 'source': ''})
-                p['run_of'] = b
+                p['run_of'], p['run'] = b, 2
                 p['source'] = 'climb batch %s\'s line: "Its run 2 is climb batch %s"' % (b, r2)
     return list(out.values())
 
@@ -231,7 +261,7 @@ def next_text(v):
     if not p:
         return 'no batch is planned yet; by the curator\'s decision, %s.' % v['order']
     if p['run_of']:
-        return 'batch %s, the second run of batch %s.' % (p['batch'], p['run_of'])
+        return 'batch %s, the %s run of batch %s.' % (p['batch'], RUN_WORDS.get(p.get('run', 2), 'next'), p['run_of'])
     if p['go']:
         return 'batch %s, which the curator has approved.' % p['batch']
     return 'batch %s, once the curator approves it.' % p['batch']
@@ -426,14 +456,15 @@ def main():
     md, ht = block(v)
 
     print('Values for climb batch %s:' % v['batch'])
-    print('  landing          %s on %s (PLAN.md, the live thread and climb batch %s\'s phase line; git)' % (v['commit'], v['date'], v['batch']))
-    print('  phase            %d of %d, %s, since %s (PLAN.md: the live thread, the "### Phase N." headings, phase %d\'s first batch line)'
+    print('  landing          %s on %s (PLAN.md, the live thread; climb batch %s\'s line in the landed form, PLAN-history.md; git)' % (v['commit'], v['date'], v['batch']))
+    print('  phase            %d of %d, %s, since %s (PLAN.md: the live thread, the "### Phase N." headings; phase %d\'s first batch line, PLAN-history.md)'
           % (v['phase'], v['phases'], v['phase_name'], v['phase_since'], v['phase']))
     print('  checker count    %d (%s, COUNT; PLAN.md)' % (v['count'], v['summary_rel']))
     print('  distance         %d, %s (%s, DISTANCE; PLAN.md; phase 3\'s reading)' % (v['distance'], 'one open reading' if v.get('reading_open', True) else 'its one reading landed', v['summary_rel']))
     print('  native bindings  %d of %d (FACTS F-32, its count of the bindings)' % (v['bindings'], v['bindings_of']))
     print('  microGPT walk    both quick checks pass (%s, # microgpt-walk)' % v['summary_rel'])
-    print('  next             %s' % ('batch %s (PLAN.md, "The phases", %s)' % (v['next']['batch'], v['next']['source']) if v['next']
+    print('  next             %s' % ('batch %s (PLAN.md, "The phases", %s%s)' % (v['next']['batch'], v['next']['source'],
+                                     '; then %s' % ', '.join(v['planned'][1:]) if len(v['planned']) > 1 else '') if v['next']
                                      else 'none planned (PLAN.md, "The phases"); %s (POSITIONS P-33, its headline)' % v['order']))
     print()
     print(BEGIN); print(md); print(END)
