@@ -416,7 +416,7 @@ The consequential items that stay after the triage of 2026-11-23, grouped by the
    - The ways: (a) "after the switch-over" read as on the one library under the selection, so the array design and decision D come in phase 5, before the prelude's deletion; (b) after the prelude's deletion, so microGPT compiles last; (c) the array questions answered now, and decision D's diff shown at microGPT's first compile.
    - Its cost: (a) and (c) bring the array work ahead of the names batch; (b) keeps the prelude and its second library track until after microGPT compiles.
    - Home: POSITIONS P-85, P-87, P-33; items 229, 230, 37 and 633; PLAN, phase 4, step 2, and phase 5
-   - Needed by: the planning of climb batch 39, whose target is a matrix and the library's `DOT` compiled on the one library.
+   - Needed by: phase 5's first batch, for decision D; climb batch 39, the matrix and the library's `DOT` with boxed numbers, needs no answer (`reviews/arrays-timing-2026-12-07.md`).
 
 30. **A size known only at run time: way 4a and his decision on sizes.** A size is a number used as a static parameter, as in `Array1[\RR64, n\]`. The library's `reflect` turns a number known only at run time into a value that carries it. Way 4a lets the checker read such an argument as a size fixed for that call.
    - Landed: Way 4a, built by batch 13 after his question of 2026-10-09T15:10:56Z whether forks 2 and 3 could go into the next batch, at the judgement's default; it waits for his review; ten library calls cleared. It reads an opened size as bound for the call, not as unknown.
