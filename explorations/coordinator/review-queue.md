@@ -4,10 +4,10 @@
 
 The consequential items that stay after the triage of 2026-11-23, grouped by the work on PLAN's road that needs his word, in PLAN's order; each line gives the question and its default, and the item's own text in (b) gives the other way, the cost, the home and its "Needed by" line. A landing files only its consequential items here, each with its "Needed by" line, and brings this section and its counts in line; its other defaults go to FACTS or the gap ledger (`coordinator/tools/record-landing/routing.md`).
 
-**Counts**, 98 open items, all consequential:
+**Counts**, 99 open items, all consequential:
 - Run 2 of climb batch 38: 1.
 - The batch after the three runs of climb batch 38: 1.
-- Before the switch-over: 16.
+- Before the switch-over: 17.
 - Q-walk, after the switch-over: 5.
 - Before microGPT compiles: 13.
 - Before microGPT runs fast: 8.
@@ -20,6 +20,7 @@ The consequential items that stay after the triage of 2026-11-23, grouped by the
 - **621.** Fork K1: in a trait with a `comprises` clause, `self` read at the plain trait type in each declaration's signature, the bodies and the exclusion test keeping the meet, which narrows the Working Draft's sentence of February 2011 (`var-ref.tex:63-69`) to the bodies and takes P-146 past its words; or that sentence whole, the meet in the signature too and the declaration in the type below hiding the trait's (`traits.tex:584-590`), not probed. Default: the plain trait type in the signature, as climb batch 36 landed it.
 
 **Before the switch-over** (PLAN, phase 4: the names batch, which moves the compiled path onto the one library, and its line "His answers needed before the switch-over").
+- **633.** Whether the compiled tests' move and the prelude's deletion come after microGPT compiles, or beside it, test by test (P-33; way A2 of the plan review of 2026-11-10: "beside or after the model"). Default: after microGPT compiles, the coordinator's recommendation of 2026-11-30.
 - **2.** The checker's two extra attempts at a call beside the two of P-49: kept or dropped. Default: kept, as built.
 - **21.** `NN32` into `RR64` against answer 8: the way to build P-75's coercion if it stays; one question with item 281. Default: not built.
 - **30.** Way 4a, by which the checker reads a size known only at run time as fixed for one call, under his decision on sizes. Default: way 4a, as built.
@@ -749,7 +750,15 @@ The consequential items that stay after the triage of 2026-11-23, grouped by the
    - Home: `reviews/speed-roadmap-2026-11-20.md`, decision 17; P-84; `coordinator/postmortem-2026-11-24-held-list/evidence/held-lines-001-074.md`, line 27
    - Needed by: microGPT runs fast: the speed roadmap's stage 6, "No stage needs it before stage 6" (PLAN, phase 6).
 
-### How batches run (3)
+### How batches run (4)
+
+633. **Do the compiled tests' move and the prelude's deletion come after microGPT compiles?** The coordinator put this to him at 10:06 UTC on 2026-11-30; it got no answer, and it left the boot note on 2026-12-04 without an item here, as the archaeology of 2026-12-07 found. P-33, by his decision of 2026-11-17 on item 512, takes microGPT's slice first under the one library and puts the tests' move and the prelude's deletion last. The plan review's way A2, which he took, places them "beside or after the model, test by test" (`reviews/plan-review-2026-11-10.md`, section 7.2, "A2, the model's slice first", point 4).
+   - Landed: nothing. Default: after microGPT compiles, the coordinator's recommendation of 2026-11-30, not his decision.
+   - The other way: beside the model, test by test: each compiled test moves to the one library as it runs there, and the prelude goes once no test needs it.
+   - Its cost: after: the prelude and its tests live longer, and every gate keeps its two library tracks. Beside: each move is a rung that takes a batch's place from microGPT's walls.
+   - Home: POSITIONS P-33; `reviews/plan-review-2026-11-10.md`, section 7.2; PLAN, phase 4, the line of the names batch
+   - Needed by: before the names batch, which deletes the prelude.
+
 
 403. **Does a crash in the distance stage that no rung declared make a later gate red, as it does in the checker count?** The post-batch review's finding A. At climb batch 27's gate the distance held two `#crash` rows: the compiled checker crashed while it typed `value object Char`, so the zero did not cover `Char`'s body (R-929; F-334). Climb batch 28's rung K closed R-929 (`a3eba5067`; F-334), and that batch's gate reads `#crash none`, as climb batch 29's does (`reviews/batch-29-review.md`, section 1); the question stays for later gates. The distance stage is report-only until the switch-over (P-39), so it cannot fail a gate. The finding's first half, the push, is answered: his go of 14:0x UTC on 2026-11-07, "You have a go.", given after the probe of the crash (`coordinator/HELD.md`), and the row is filed as R-929.
    - Landed: (i), the distance report-only, as P-39 has it. Default: (i), the record's.
