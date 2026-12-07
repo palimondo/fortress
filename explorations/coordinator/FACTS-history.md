@@ -14805,3 +14805,11 @@ pointers to F-352 rewritten to F-396 in: P-33
 ### F-437
 
 2026-12-07 06:16Z · added · from `explorations/compile-ladder/rung-library-apis-front-end/REPORT.md`, "1. What changed and why" · by climb batch 38 gather: rung L, rows 1254 and 1255, with its skeptic's fix a6d3751f6
+
+### F-408
+
+2026-12-07 06:29Z · noted · correcting the block of 2026-12-07 06:09Z · from `explorations/compile-ladder/rung-checker-ties-imports/REPORT.md`, "What changed and why" · by climb batch 38 gather: that block names rung K's record.md, which the gather folded and did not land (it stays on wip/rung-checker-ties-imports); the words come from REPORT.md, "What changed and why", and SKEPTIC.md, "The fixes"
+
+### F-429
+
+2026-12-07 06:29Z · noted · correcting the block of 2026-12-07 06:09Z · from `explorations/compile-ladder/rung-checker-ties-imports/REPORT.md`, "What changed and why" · by climb batch 38 gather: that block names rung K's record.md, which the gather folded and did not land (it stays on wip/rung-checker-ties-imports); the words come from REPORT.md, "What changed and why", and SKEPTIC.md, "The fixes"

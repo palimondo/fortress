@@ -20231,3 +20231,21 @@ closed by c199610c6
 closed by c199610c6
 
 | 1120 | the specification's overview gives `NOTEQUIV`, `NOTSUBSET` and `NOTSUBSETEQ` as ASCII shorthands for `≢`, `⊄` and `⊈`, which the operators appendix that it defers to does not give; both paths follow the appendix and refuse `t NOTEQUIV f` for two booleans, 'Operator NOTEQUIV is not defined.' | NEGATIVE-VERIFIED | implementation gap (specification) | `preliminaries/overview.tex`, "Rendering"; `appendices/ascii-to-unicode.tex`, "Converting Restricted Words" | ProjectFortress/tests/NotEquivShorthandWalk.fss | climb batch 35b rung E's skeptic | siblings: R-184. The overview (`Specification/preliminaries/overview.tex:401-405`) defers to the ASCII appendix (`:422-423`), which gives operators' short names by the operators appendix (`ascii-to-unicode.tex:218-224`): `NEQV`, `NSUBSET`, `NSUBSETEQ` (`operators.tex:452`, `:643`, `:645`). The team's later word, its 2012 restart, puts them there too (`Documentation/Specification/Prose/Language/lexical-structure.tick:585-589`). The parser follows it (`ProjectFortress/src/com/sun/fortress/parser_util/precedence_resolver/operators.txt:210`, `:352`, `:354`). Repair: the overview's entries revised. Workaround: `NEQV` or `≢`. |
+
+### Row 1275
+
+rewritten
+
+| 1275 | `tests/FlatTowerRungF.fss:84` is ill-typed under the static rules: `dotShaped[\T extends Number\]` juxtaposes two `T` values, `a_i b[i]`, and `Number` declares no operator, so the compiled checker refuses the call that walk dispatches on the values | NEGATIVE-VERIFIED | library bug (tests) | silent | `ProjectFortress/tests/FlatTowerRungF.fss` | climb batch 38 rung G | P-165: generic code over `T extends Number` calls no operator that the number types declare. Step 7 at 9262c7c41, one library: 'Could not check call to operator juxtaposition', each declaration 'not applicable to an argument of type (T, T)'. Fix: bound `T` as the library's `DOT` over vectors does, `T extends { Number, MultiplicativeRing[\T\] }` (`Library/FortressLibrary.fsi:1823`). |
+
+### Row 1276
+
+rewritten
+
+| 1276 | `tests/FlatTowerRungF.fss:108-110` is ill-typed under the static rules: `two DOT two` for `two: Array[\RR64,ZZ32\]` names the library's `DOT`, declared over `Vector[\T,n\]` and matrices only, so the compiled checker refuses it where walk dispatches on the arrays' run-time types | NEGATIVE-VERIFIED | library bug (tests) | `basic/overloading.tex`, "Applicability to Named Functional Calls" | `ProjectFortress/tests/FlatTowerRungF.fss` | climb batch 38 rung G | `opr DOT[\T extends { Number, MultiplicativeRing[\T\] }, nat n\]` (`Library/FortressLibrary.fsi:1823-1840`) takes `Vector[\T,n\]`; `array[\RR64\](2)` is typed `Array[\RR64,ZZ32\]` (`:1643`). Step 7 at 9262c7c41, one library: 'Could not check call to operator DOT', each declaration 'not applicable to an argument of type (Array[\RR64,ZZ32\], Array[\RR64,ZZ32\])', at :108, :109 and :110 (`ZZ32`). Fix: respell the test with vectors, as `vector[\RR64,2\]`. |
+
+### Row 1280
+
+rewritten
+
+| 1280 | compiled against the one library, `((0,0)#).every(-1,-1)` dies, 'AbstractMethodError: Receiver class RangeInternals$LeftRange2D does not define or inherit ... every(Tuple⟦ZZ32,ZZ32⟧)' of `BoundedRange⟦(ZZ32,ZZ32)⟧`: the class answers `every` at `Range`'s descriptor and at the elements only | NEGATIVE-BOUNDED | implementation gap (codegen) | `basic/expressions/ranges.tex`, "Ranges" | `ProjectFortress/tests/RangeBoundedEveryForward.fss` | climb batch 38 rung G | `BoundedRange[\I\]` declares `abstract every(s: I): BoundedRange[\I\]` (`Library/FortressLibrary.fsi:2404`) over `Range`'s `every(s: I): Range[\I\]` (`:2347`); `LeftRange2D` (`Library/RangeInternals.fss:749-751`) takes `ActualRange2D`'s `every(s_i:ZZ32, s_j:ZZ32): Range2D` (`:266`). javap at 9262c7c41: `every(FZZ32, FZZ32)` answering `Range2D`, and a bridge `every(Tuple⟦ZZ32,ZZ32⟧)` answering `Range⟦(ZZ32,ZZ32)⟧`, none at `BoundedRange`'s. Whether that body's `Range2D` answer meets `BoundedRange`'s declaration is not traced. Step 7 at 9262c7c41. Walk runs the program. |
