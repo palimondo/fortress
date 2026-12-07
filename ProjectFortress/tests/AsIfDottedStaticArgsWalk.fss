@@ -1,0 +1,20 @@
+(* A dotted call on a receiver assumed at a trait that writes static arguments to a name that the trait overloads by generic methods, or by a generic and a plain method, runs the instance of the generic method whose static parameters take them. *)
+component AsIfDottedStaticArgsWalk
+export Executable
+
+trait Tk
+    tk[\U\](y: U, z: U): U = z
+    tk[\U\](y: U, z: U, w: U): U = w
+    m[\U\](x: U): String = "generic"
+    m(x: ZZ32): String = "plain"
+end
+
+object Inherits extends Tk end
+
+run(): () = do
+    n: ZZ32 = 3
+    assert((Inherits asif Tk).tk[\ZZ32\](1, 2, 3), 3, "the trait's generic overload of three parameters at ZZ32")
+    assert((Inherits asif Tk).m[\ZZ32\](n), "generic", "the trait's generic method at ZZ32, its plain one left out")
+end
+
+end

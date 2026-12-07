@@ -174,18 +174,21 @@ public final class DottedMethodApplication extends Fcn {
      * overloads whose static parameters take them, as an overloaded method
      * that chooses among them by the call's arguments, among them by their
      * number; the one instance where only one overload takes them.  An
-     * overload that is no generic method's instance is left out, since it
-     * takes no static argument, as a call of a top-level overloaded name
-     * that writes static arguments leaves out its plain declarations
-     * (OverloadedFunction's Factory).
+     * overload is a generic method's instance, or under a type assumption
+     * the trait's generic method itself (asMethodOverloads).  An overload
+     * that is neither is left out, since it takes no static argument, as a
+     * call of a top-level overloaded name that writes static arguments
+     * leaves out its plain declarations (OverloadedFunction's Factory).
      */
     private static Method genericOverloadsAt(OverloadedMethod om, List<StaticArg> sargs,
                                              Environment envForInference, HasAt site) {
         List<FType> argValues = null;
         List<MethodClosure> instances = new ArrayList<MethodClosure>();
         for (Overload o : om.getOverloads()) {
-            if (!(o.getFn() instanceof MethodInstance)) continue;
-            GenericMethod gm = ((MethodInstance) o.getFn()).getGenerator();
+            SingleFcn fn = o.getFn();
+            GenericMethod gm = fn instanceof MethodInstance ? ((MethodInstance) fn).getGenerator() :
+                               fn instanceof GenericMethod ? (GenericMethod) fn : null;
+            if (gm == null) continue;
             if (argValues == null) argValues = new EvalType(envForInference).forStaticArgList(sargs);
             if (!OverloadedFunction.compatible(argValues, NodeUtil.getStaticParams(gm.getDef()))) continue;
             instances.add((MethodClosure) gm.typeApply(argValues, site));
