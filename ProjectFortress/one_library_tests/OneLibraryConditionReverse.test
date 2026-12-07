@@ -1,0 +1,3 @@
+# The program that binds a Maybe's reverse as a Condition compiles under the one library's selection.
+tests=OneLibraryConditionReverse
+compile

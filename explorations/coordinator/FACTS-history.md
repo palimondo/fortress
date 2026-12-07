@@ -14789,3 +14789,19 @@ pointers to F-352 rewritten to F-396 in: P-33
 ### F-436
 
 2026-12-07 06:14Z · added · from `explorations/compile-ladder/rung-compiled-one-library-walls/REPORT.md`, "What changed and why" · by climb batch 38 gather: rung G, rows 1138, 1137 and 1149, with its skeptic's fix 9734b39b9
+
+### F-285
+
+2026-12-07 06:16Z · rewritten · from `explorations/compile-ladder/rung-library-apis-front-end/REPORT.md`, "1. What changed and why" · by climb batch 38 gather: rung L fixes row 1159's range subscripts; its open-range subscript stays
+
+- F-285 **The interpreter's library writes the static argument of every clause form whose big operator's bound names its parameter, and of every list comprehension, in the fourteen components that the distance checks.** It follows P-78, by which a reduction written with generators writes its static argument where nothing at the call fixes the element type. The clause forms left unwritten are of plain-bounded big operators (`BIG ||`, `BIG AND`, `BIG OR`), which the checker takes at their bound, or of `BIG LEXICO`, which has no static parameter. So the distance holds no site of an unwritten argument. The checker infers such an argument itself (F-364); the library's sites stay written. Under walk, the written comprehension makes `List`'s strided subscript answer a `List[\E\]`, and `PureList`'s strided subscript writes it too and answers a `List[\E\]`. Compiled under the one library, the checker refuses a pure list's range subscript, strided or not (R-1159). Tests: the distance stage (`explorations/coordinator/tools/distance/run.sh`, its typecheck kind 0); `tests/WrittenReductionArgumentsWalk`; `tests/NestedReductionFusion`; `tests/PureListStridedSubscriptWalk`, `tests/PureListStridedSubscriptObjectsWalk`. Detail: `compile-ladder/rung-body-arguments/REPORT.md`, sections 3, 5, 7 and 9.
+
+### F-383
+
+2026-12-07 06:16Z · rewritten · from `explorations/compile-ladder/rung-library-apis-front-end/REPORT.md`, "1. What changed and why" · by climb batch 38 gather: rung L closes row 1160
+
+- F-383 **Walk's harness counts as a refusal at load a static error that a phase after the parse raises before the run, and a failure while a top-level variable is initialised, so a walk `.test` asserts either with its `load_` keys.** The disambiguator's errors are such static errors. `InterpreterTest.thrownAtLoad` (`ProjectFortress/src/com/sun/fortress/tests/unit_tests/FileTests.java`) counts a `StaticError` in the cause chain or a frame of `Driver.evalComponent`. A refusal of the parser's syntax check, as 'Object method n lacks a body.', reaches it as a `ProgramError` of the parse, so the harness reports it as 'Failed after load', a defect: no plain walk test can assert such a refusal, and a compiled test asserts it instead (R-1160). A compiled test of a refusal is `XXX`-named, and is green when the compile refuses as its keys expect: a plain-named compile test is red whenever the compile reports errors. A failure that the library raises with `fail` prints `FAIL:` before it throws (`Library/FortressLibrary.fss`, `fail`), and the harness fails a plain test whose output holds `FAIL`. So a walk test asserts such a failure only as a stop at load, from a top-level initializer that throws it directly, not from a `do` block, with `load_exception_contains=FailCalled`. Test: `tests/TypecaseUndefinedArmWalk.test`. Detail: `compile-ladder/rung-typecase-unbound-arm/REPORT.md`, "10. Decisions"; `compile-ladder/rung-library-arrays-strings/REPORT.md`, section 1, item 8.
+
+### F-437
+
+2026-12-07 06:16Z · added · from `explorations/compile-ladder/rung-library-apis-front-end/REPORT.md`, "1. What changed and why" · by climb batch 38 gather: rung L, rows 1254 and 1255, with its skeptic's fix a6d3751f6

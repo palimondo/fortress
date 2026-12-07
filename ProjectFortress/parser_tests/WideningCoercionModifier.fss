@@ -1,5 +1,5 @@
 (* A coercion declaration takes the reserved word widens before its body; conversions-coercions.tex, section "Coercion Declarations". *)
-component XXXWideningCoercionModifier
+component WideningCoercionModifier
 export Executable
 
 object Wd()

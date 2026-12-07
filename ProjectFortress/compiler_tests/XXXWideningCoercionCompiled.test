@@ -1,0 +1,4 @@
+# The program whose object declares a coercion with the reserved word widens compiles; today the code generator refuses the coercion's modifier.
+tests=XXXWideningCoercionCompiled
+compile
+compile_exception_contains=Don't know how to compile this kind of FnDecl.

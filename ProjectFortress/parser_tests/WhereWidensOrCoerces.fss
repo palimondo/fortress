@@ -1,5 +1,5 @@
 (* A coercion's where clause takes the constraint "T widens or coerces U"; conversions-coercions.tex, section "Coercion Declarations". *)
-component XXXWhereWidensOrCoerces
+component WhereWidensOrCoerces
 export Executable
 
 object Wd[\T extends Number\]()

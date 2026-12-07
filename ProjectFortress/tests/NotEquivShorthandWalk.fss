@@ -1,4 +1,4 @@
-(* The overview's ASCII shorthand NOTEQUIV for NOT IDENTICAL TO, which the operators appendix does not list, is an operator that no declaration defines, so walk refuses it at load. *)
+(* The Working Draft overview's ASCII shorthand NOTEQUIV for NOT IDENTICAL TO, which the operators appendix does not list, is an operator that no declaration defines, so walk refuses it at load. *)
 component NotEquivShorthandWalk
 export Executable
 

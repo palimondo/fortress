@@ -1,4 +1,0 @@
-# Under the one library's selection, the program whose pure list's strided subscript is bound as a List compiles; today the checker types the subscript as ZeroIndexed's, since PureList's api declares no range subscript.
-tests=XXXOneLibraryPureListRangeSubscript
-compile
-compile_err_contains=Right-hand side has type ZeroIndexed[\\ZZ32\\], but declared type is PureList.List[\\ZZ32\\].

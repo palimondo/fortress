@@ -13,6 +13,7 @@ package com.sun.fortress.tests.unit_tests;
 
 import com.sun.fortress.Shell;
 import com.sun.fortress.compiler.index.ComponentIndex;
+import com.sun.fortress.exceptions.FortressException;
 import com.sun.fortress.exceptions.StaticError;
 import com.sun.fortress.interpreter.Driver;
 import com.sun.fortress.interpreter.evaluator.Init;
@@ -870,12 +871,18 @@ public class FileTests {
          * Thrown while the interpreter built the program's environments
          * (Driver.evalComponent), where it checks the program at load, or a
          * static error of the phases, which refuse the program before that.
+         * The parse, its syntax check among it, reports its static errors in
+         * one exception that holds them (GraphRepository.syntaxExpand).
          */
         @Override
         protected boolean thrownAtLoad(Throwable ex) {
             Set<Throwable> seen = new HashSet<Throwable>();
             for (Throwable t = ex; t != null && seen.add(t); t = t.getCause()) {
                 if (t instanceof StaticError) return true;
+                if (t instanceof FortressException) {
+                    Iterable<? extends StaticError> errors = ((FortressException) t).getStaticErrors();
+                    if (errors != null && errors.iterator().hasNext()) return true;
+                }
                 for (StackTraceElement e : t.getStackTrace()) {
                     if (e.getClassName().equals(Driver.class.getName()) && e.getMethodName().equals("evalComponent"))
                         return true;

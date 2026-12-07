@@ -1,0 +1,13 @@
+(* Under the one library's selection, getDefault of a Maybe answers the held value, or the default for Nothing. *)
+component OneLibraryMaybeGetDefault
+export Executable
+
+run(): () = do
+    n: Maybe[\ZZ32\] = Nothing[\ZZ32\]
+    j: Maybe[\ZZ32\] = Just[\ZZ32\](3)
+    assert(n.getDefault(7), 7, "Nothing's getDefault answers the default")
+    assert(j.getDefault(7), 3, "Just's getDefault answers the held value")
+    println("PASS")
+end
+
+end

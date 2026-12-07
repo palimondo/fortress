@@ -1021,9 +1021,11 @@ trait Condition[\E\] extends { ZeroIndexed[\E\], SequentialGenerator[\E\] }
     getter bounds(): CompactFullRange[\ZZ32\]
     getter indices(): Generator[\ZZ32\]
     getter indexValuePairs(): Condition[\(ZZ32,E)\]
+    getter reverse(): Condition[\E\]
     opr |self|: ZZ32
     opr [i:ZZ32]:E throws NotFound
     opr [r:Range[\ZZ32\]]: Condition[\E\]
+    getDefault(e:E): E
 
     (** %cond% is the core of a %Condition%, in terms of which all other
         methods are written.  When %holds()%, %t% is invoked with the

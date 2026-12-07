@@ -12498,7 +12498,44 @@ public final class TemplateParser extends ParserBase {
           yyError  = yyResult.select(yyError);
           if (yyResult.hasValue()) {
 
-            yyResult = pType$Type(yyResult.index);
+            final int yyChoice2 = yyResult.index;
+
+            // Nested alternative 1.
+
+            yyResult = por(yyChoice2);
+            yyError  = yyResult.select(yyError);
+            if (yyResult.hasValue()) {
+
+              yyResult = pw(yyResult.index);
+              yyError  = yyResult.select(yyError);
+              if (yyResult.hasValue()) {
+
+                yyResult = pcoerces(yyResult.index);
+                yyError  = yyResult.select(yyError);
+                if (yyResult.hasValue()) {
+
+                  yyResult = pw(yyResult.index);
+                  yyError  = yyResult.select(yyError);
+                  if (yyResult.hasValue()) {
+
+                    yyResult = pType$Type(yyResult.index);
+                    yyError  = yyResult.select(yyError);
+                    if (yyResult.hasValue()) {
+                      Type a2 = yyResult.semanticValue();
+
+                      yyValue = NodeFactory.makeWhereCoerces(createSpan(yyStart,yyCount), a1, a2,
+                      true, true);
+
+                      return yyResult.createValue(yyValue, yyError);
+                    }
+                  }
+                }
+              }
+            }
+
+            // Nested alternative 2.
+
+            yyResult = pType$Type(yyChoice2);
             yyError  = yyResult.select(yyError);
             if (yyResult.hasValue()) {
               Type a2 = yyResult.semanticValue();
@@ -12585,60 +12622,6 @@ public final class TemplateParser extends ParserBase {
       }
 
       return yyResult.createValue(yyValue, yyError);
-    }
-
-    // Alternative 8.
-
-    yyResult = pType$Type(yyStart);
-    yyError  = yyResult.select(yyError);
-    if (yyResult.hasValue()) {
-      Type a1 = yyResult.semanticValue();
-
-      yyResult = pw(yyResult.index);
-      yyError  = yyResult.select(yyError);
-      if (yyResult.hasValue()) {
-
-        yyResult = pwidens(yyResult.index);
-        yyError  = yyResult.select(yyError);
-        if (yyResult.hasValue()) {
-
-          yyResult = pw(yyResult.index);
-          yyError  = yyResult.select(yyError);
-          if (yyResult.hasValue()) {
-
-            yyResult = por(yyResult.index);
-            yyError  = yyResult.select(yyError);
-            if (yyResult.hasValue()) {
-
-              yyResult = pw(yyResult.index);
-              yyError  = yyResult.select(yyError);
-              if (yyResult.hasValue()) {
-
-                yyResult = pcoerces(yyResult.index);
-                yyError  = yyResult.select(yyError);
-                if (yyResult.hasValue()) {
-
-                  yyResult = pw(yyResult.index);
-                  yyError  = yyResult.select(yyError);
-                  if (yyResult.hasValue()) {
-
-                    yyResult = pType$Type(yyResult.index);
-                    yyError  = yyResult.select(yyError);
-                    if (yyResult.hasValue()) {
-                      Type a2 = yyResult.semanticValue();
-
-                      yyValue = NodeFactory.makeWhereCoerces(createSpan(yyStart,yyCount), a1, a2,
-                      true, true);
-
-                      return yyResult.createValue(yyValue, yyError);
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
     }
 
     // Done.

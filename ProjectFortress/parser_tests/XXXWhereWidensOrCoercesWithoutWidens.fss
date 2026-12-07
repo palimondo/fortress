@@ -1,0 +1,11 @@
+(* A coercion without the reserved word widens may not take the constraint "T widens or coerces U"; conversions-coercions.tex, section "Coercion Declarations". *)
+component XXXWhereWidensOrCoercesWithoutWidens
+export Executable
+
+object Wc[\T extends Number\]()
+  coerce(x: ZZ32) where { T widens or coerces ZZ32 } = Wc[\T\]()
+end
+
+run(): () = println("PASS")
+
+end

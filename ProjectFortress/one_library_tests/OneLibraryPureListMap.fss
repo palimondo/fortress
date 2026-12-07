@@ -1,0 +1,15 @@
+(* Under the one library's selection, a pure list's map and ivmap answer a List of the function's result type, as its component declares. *)
+component OneLibraryPureListMap
+import PureList.{...}
+export Executable
+
+run(): () = do
+    l: List[\ZZ32\] = <|[\ZZ32\] 1, 2, 3 |>
+    m: List[\ZZ32\] = l.map[\ZZ32\](fn (x: ZZ32): ZZ32 => x + 1)
+    v: List[\ZZ32\] = l.ivmap[\ZZ32\](fn (i: ZZ32, x: ZZ32): ZZ32 => i + x)
+    assert(|m|, 3, "the mapped pure list holds three elements")
+    assert(|v|, 3, "the index-mapped pure list holds three elements")
+    println("PASS")
+end
+
+end

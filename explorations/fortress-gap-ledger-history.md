@@ -20099,3 +20099,27 @@ rewritten
 note added
 
 | 643 | on the compiled path a generic method inherited from a generic trait and called by name inside another trait's method links and dies at run time with `NoSuchMethodError` on the calling trait's `mp` | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/traits.tex`, "Method Declarations" | `ProjectFortress/compiler_tests/XXXInheritedGenericMethodCalledByName.test` | climb batch 11 rung E | With `trait Gen[\E\]` declaring `mp[\G\](f: E->G): Gen[\G\]`, `trait Twice[\H\] extends Gen[\H\]` whose `again()` calls `mp[\String\](fn (e:H):String => "x")`, and `object Box[\E\](x: E) extends Twice[\E\]` providing `mp`, `Box[\ZZ32\](3).again()` dies: 'NoSuchMethodError: ... XXXInheritedGenericMethodCalledByName$\=Twice?...FZZ32?.\=mp??Arrow?Arrow?H,...'; the same on 83b1cae78, where the shape with no shared name compiles; walk prints `PASS`. Not traced. The pair is `InheritedGenericMethodCalledByNameLink.test` with the XXX run test. Workaround: none known. |
+
+### Row 1159
+
+rewritten
+
+| 1159 | under the one library, PureList's api declares no range subscript, so the compiled checker types a pure list's `l[0:4:2]` or `l[#]` at `ZeroIndexed`'s: 'Right-hand side has type ZeroIndexed[\ZZ32\], but declared type is PureList.List[\ZZ32\].' | NEGATIVE-VERIFIED | library bug (library) | silent | `ProjectFortress/one_library_tests/XXXOneLibraryPureListRangeSubscript.test` | climb batch 37 rung A | The component declares `opr [n:ZZ32]: E` and `opr [n:Range[\ZZ32\]]: List[\E\]` (`Library/PureList.fss:67-68`); the api's `List` (`Library/PureList.fsi:41-74`) declares neither, so an importer sees `ZeroIndexed`'s range subscript. It shows since R-355's header fix let the api check: on 2aa88f5b6b the gate's compiled-suite runner stops `tests/PureListStridedSubscriptWalk.fss` (2 errors), `tests/PureListStridedSubscriptObjectsWalk.fss` there, and `tests/PureListQuick.fss:90`, `chkPop(li[#],i)`. Walk is not affected. Fix: declare both in the api at the component's headers (the library's api rule). |
+
+### Row 1255
+
+rewritten
+
+| 1255 | a widening coercion, `coerce(x: ZZ32) widens = e`, is refused on both paths by the parser's syntax check, 'widens cannot modify a method, coerce', though the grammar and the specification give a coercion the reserved word `widens` | NEGATIVE-VERIFIED | implementation gap (parser) | `basic/conversions-coercions.tex`, "Coercion Declarations" | `ProjectFortress/parser_tests/XXXWideningCoercionModifier.test` | the rows-by-reading run | siblings: R-1254. At eb486e094, `bin/fortress compile` and walk on the test's program, `coerce(x: ZZ32) widens = Wd()` in `object Wd()`, both give the message. Its form is `SyntaxChecker`'s (`ProjectFortress/src/com/sun/fortress/parser_util/SyntaxChecker.java`), which refuses a modifier that a kind of declaration does not take; that it reads the coercion as a method is inferred from the message, not traced. No program in the tree writes `widens` on a coercion. |
+
+### Row 1233
+
+rewritten
+
+| 1233 | against the one library the compiled checker finds `Random`'s types ill-formed at their bounds, 'Ill-formed type: Random.RandomGen[\U\]', among its errors on `QuickCheck`, a library component that no stage checks | NEGATIVE-VERIFIED | library bug (library) | `basic/trait-parameters.tex`, "Type Parameters" | `ProjectFortress/tests/GenZZPerturbWalk.fss` | climb batch 37b review | siblings: R-1095, R-1096. Climb batch 37b's gate, step 7, the program under the one library: 15 errors, among them 'Ill-formed type: Random.RandomGen[\U\]' and 'The static argument U does not satisfy the corresponding bound Number.' R-1095 holds `Random`'s getters. Walk runs the program. |
+
+### Row 1255
+
+rewritten
+
+| 1255 | a widening coercion, `coerce(x: ZZ32) widens = e`, passes the front end and the compiled checker, but the code generator refuses it, 'Don't know how to compile this kind of FnDecl.': the modifiers that it compiles leave out `widens`; walk runs the program | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/conversions-coercions.tex`, "Coercion Declarations" | `ProjectFortress/compiler_tests/XXXWideningCoercionCompiled.test` | the rows-by-reading run | siblings: R-1254. `CodeGen.forFnDecl` throws `sayWhat` where `fnDeclCompilableModifiers` (`ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:3469-3472`, read at `:3544`), getter, setter, io, private, abstract, test and override, does not hold a declaration's modifiers, at af2c33075. For `coerce(x: ZZ32) widens = Wd()` in `object Wd()`, `parser_tests/WideningCoercionModifier.test` typechecks the program, and walk prints PASS. The coercion of `parser_tests/WhereWidensOrCoerces.fss` stops there too. |
