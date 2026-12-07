@@ -31,7 +31,10 @@
 // gather gave none, and no item of a path outside .claude/; a reserved point the gather listed in RECORD.md listed
 // for the curator; after a repair of tests only that its runs do not answer for, the gate's stages that read those files
 // again (testFast, testSystem, the atomic runs) and the whole gate where a red line names no file it changed, a
-// red stage-only run stopping the batch; testSpecData in the gate
+// red stage-only run stopping the batch; a repair of the two stages' tools only, after which only those stages run again or
+// are taken from the repair's green runs, and a repair that changes a file the stages copy or anchor, sent back to run
+// them where it did not, the gate after it taking its runs (climb batch 38's review, process findings 2 and 3); a row a
+// repair fixed closed by the commit stage after it; testSpecData in the gate
 // when the rung that brings it lands, and not when it is dropped; the stops on a usage limit and the resumes.
 // And in every scenario, each brief: no undefined, NaN or object rendered; the head and the skill named; the
 // skill's revival-changes part named by none; the worker's "Revival change" section in its two labelled parts,
@@ -82,6 +85,27 @@ const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor
   say(g.status === 0 && /machine\.sh/.test(g.stdout), 'the gate\'s functions file sources and defines ' + GATE_FNS.join(', ') + ', its gate_summary writing the machine line' + (g.status ? ': exit ' + g.status + ' ' + g.stderr.trim().slice(0, 200) : ''))
 }
 const body = orig.replace(/^export const meta/m, 'const meta')
+
+// The files the script says the gate's two stages copy or anchor (STAGE_COPIED, STAGE_ANCHORED), against the tools
+// themselves: the count stage's copies under tools/checker-count/shadow-src/, and the files that the distance stage's
+// shadow-patch.py and add-patch.py edit and its run.sh reads (Shell.java). A tool that copies or anchors a new file
+// makes this check fail until the script's lists name it, so that a repair that changes the file runs both stages.
+{
+  const T = path.join(ROOT, 'explorations/coordinator/tools')
+  const listed = (name) => { const m = orig.match(new RegExp('^const ' + name + ' = \\[([^\\]]*)\\]', 'm')); return m ? (m[1].match(/'([^']+)'/g) || []).map(q => 'ProjectFortress/src/com/sun/fortress/' + q.slice(1, -1)).sort() : null }
+  const walk = (d) => fs.existsSync(d) ? fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]) : []
+  const shadow = path.join(T, 'checker-count/shadow-src')
+  const copied = walk(shadow).map(f => 'ProjectFortress/src/' + path.relative(shadow, f)).sort()
+  const read = (f) => fs.existsSync(path.join(T, f)) ? fs.readFileSync(path.join(T, f), 'utf8') : ''
+  const anchored = [...new Set([].concat(
+    [...read('distance/shadow-patch.py').matchAll(/^patch\("([^"]+)"/gm)].map(m => m[1]),
+    [...read('distance/add-patch.py').matchAll(/^copy_patch\("([^"]+)"/gm)].map(m => m[1]),
+    /os\.path\.join\(shadow, "com\/sun\/fortress\/compiler\/StaticChecker\.java"\)/.test(read('distance/add-patch.py')) ? ['compiler/StaticChecker.java'] : [],
+    /ProjectFortress\/src\/com\/sun\/fortress\/Shell\.java/.test(read('distance/run.sh')) ? ['Shell.java'] : []))].map(p => 'ProjectFortress/src/com/sun/fortress/' + p).sort()
+  const c = listed('STAGE_COPIED'), a = listed('STAGE_ANCHORED')
+  say(!!c && !!a && JSON.stringify(c) === JSON.stringify(copied) && JSON.stringify(a) === JSON.stringify(anchored) && copied.length > 0 && anchored.length > 0,
+    'the files the script says the two stages copy (' + (c || []).length + ') and anchor (' + (a || []).length + ') are those the tools copy (' + copied.join(', ') + ') and anchor (' + anchored.length + ')' + (JSON.stringify(a) === JSON.stringify(anchored) ? '' : '; the tools anchor ' + anchored.join(', ') + ', the script lists ' + (a || []).join(', ')))
+}
 
 // Every section that the script cites by name, of a fortress-repo part ("the skill's tests-writing.md, "The
 // order"") or of the batch workflow's manual or the redesign's synthesis, is a heading of that file, its
@@ -136,6 +160,12 @@ const red = (lines) => () => ({ green: false, failing: lines || ['XXXStub.test: 
 const HEAD_BEFORE = 'abc0123'   // the gather's headBefore, the first commit before the batch's own
 const gatherStub = (x) => () => Object.assign({ unresolved: false, summary: 'stub', headBefore: HEAD_BEFORE, commits: [], conflicts: [], reservedFiled: [], curatorItems: [], curatorUnrouted: [] }, x || {})
 const gateRepair = () => ({ decision: 'repair', forCurator: [], instructions: ['1. fix'], ruling: 'r', kind: 'gate', summary: 's' })
+// The count stage red on its stale copy, and a repair of the two stages' tools only (climb batch 38's gate repair).
+const COUNT_STALE = 'checker count (step 8): SHADOW STALE   the instrumented StaticChecker copy no longer matches the tracked one'
+const STAGE_TOOLS_ONLY = ['explorations/coordinator/tools/checker-count/shadow-src/com/sun/fortress/compiler/StaticChecker.java', 'explorations/coordinator/tools/checker-count/run.sh',
+  'explorations/coordinator/tools/distance/add-patch.py', 'explorations/compile-ladder/climb-batch-x/REPAIR-gate.md', 'explorations/coordinator/PLAN.md']
+const STATIC_CHECKER = ['ProjectFortress/src/com/sun/fortress/compiler/StaticChecker.java', 'ProjectFortress/compiler_tests/XXXStub.test', 'ProjectFortress/compiler_tests/XXXStub.fss', 'explorations/compile-ladder/climb-batch-x/REPAIR-review.md']
+const GREEN = (stage, head) => ({ stage, head, verdict: 'green', compare: stage === 'distance' ? 'DISTANCE SAME   0' : 'COUNT SAME   0, declared none' })
 // A repair that withdraws the compiled test the gate was red on: two test files gone, no run of them.
 const WITHDRAWN = ['ProjectFortress/compiler_tests/XXXStub.test', 'ProjectFortress/compiler_tests/XXXStub.fss', 'explorations/compile-ladder/climb-batch-x/REPAIR-gate.md']
 const SKILL_PATH = '.claude/skills/fortress-repo/references/revival-changes.md'
@@ -240,7 +270,7 @@ const SCEN = [
   { name: 'R2 the review routes a tests-only finding, no judge', over: { review: review({ routed: ['XXXFoo owed'] }) }, after: 'gather, gate, review, commit', landed: true, items: ['review-routed.1'] },
   // climb batch 38's review, process finding 1: a judge's repair lists every respelled test line, not only the worker's
   { name: 'R5 a code finding, its repair changes a checker source: the gate runs again', over: Object.assign({}, codeFinding, { 'repair:review': repairStub(CODE, [RUN_OK]) }), after: 'gather, gate, review, judge:review, repair:review, gate:after-review, commit', landed: true,
-    promptHas: { 'judge:review': ['your instructions list every such line of the batch', 'the review\'s respelled list'] } },
+    promptHas: { 'judge:review': ['your instructions list every such line of the batch', 'the review\'s respelled list', 'your instructions name the two stages', 'checker-count/shadow-src/'], 'repair:review': ['## The checker count and the distance'] } },
   { name: 'A5 a red gate the judge cannot answer (stop)', over: { gate: red(), 'judge:gate': () => ({ decision: 'stop', forCurator: ['fork'], instructions: [], ruling: 'r', kind: 'gate', summary: 's' }) },
     after: 'gather, gate, review, judge:gate', landed: false, items: ['judge-gate.1'] },
   { name: 'A6 a red gate whose judge returns nothing three times: the run stops', over: { gate: red(), 'judge:gate': nul },
@@ -254,7 +284,7 @@ const SCEN = [
   // After a repair of tests only that its runs do not answer for: the gate's stages that read those files again.
   { name: 'T1 the gate\'s repair withdraws the compiled test the gate was red on: only testFast runs again, the other stages stand', over: { gate: red(['compiler_tests/XXXStub: Saw wrong failure']), 'judge:gate': gateRepair, 'repair:gate': repairStub(WITHDRAWN, []) },
     after: 'gather, gate, review, judge:gate, repair:gate, gate2:suites, commit', landed: true,
-    promptHas: { 'gate2:suites': ['rm -rf ProjectFortress/TEST-RESULTS/fast-*, then ant testFast to ', '3. The atomic runs stand', 'grep -E \'^# (checker|distance) \'', '"# suites-again"', '"ProjectFortress/compiler_tests/XXXStub.fss"'], commit: ['its stages that read those files (testFast,'] },
+    promptHas: { 'gate2:suites': ['rm -rf ProjectFortress/TEST-RESULTS/fast-*, then ant testFast to ', '3. The atomic runs stand', 'grep -E \'^# (checker|distance) \'', '"# suites-again"', '"ProjectFortress/compiler_tests/XXXStub.fss"'], commit: ['the stages those changes reach (testFast,'] },
     promptLacks: { 'gate2:suites': ['ant testSystem to ', 'rm -rf ProjectFortress/TEST-RESULTS,', 'ant compileAll to ', 'checker-count/run.sh', 'distance/run.sh', 'atomic_runs ()'] } },
   { name: 'T2 as T1, the red line naming a test the repair did not change: the whole gate again', over: { gate: red(['compiler_tests/XXXOther: Saw wrong failure']), 'judge:gate': gateRepair, 'repair:gate': repairStub(WITHDRAWN, []) },
     after: 'gather, gate, review, judge:gate, repair:gate, gate2, commit', landed: true },
@@ -298,6 +328,38 @@ const SCEN = [
   { name: 'D8 as D7, the repair does not land: no row closed', over: Object.assign({}, codeFinding, { 'repair:review': repairStub(CODE, [RUN_OK], [], { headAfter: 'def4567', landed: false, rowsOwed: [{ row: 1285, test: 'XXXStub' }] }) }),
     after: 'gather, gate, review, judge:review, repair:review, gate:after-review, commit', landed: true, items: ['review-unrepaired.1'],
     promptLacks: { commit: ['1b. Close the ledger rows', 'close 1285'] } },
+  // climb batch 38's review, process findings 2 and 3 (judge-gate.2): a repair that changes a file the two stages copy or
+  // anchor runs both stages, or is sent back to; a gate after a repair takes its green runs of them on its last commit;
+  // after a repair of the stages' tools only, only those stages run again, or are taken.
+  { name: 'G3 the gate\'s repair changes only the two stages\' tools and runs both green on its last commit: the gate takes them, no suite runs again', over: { gate: red([COUNT_STALE]), 'judge:gate': gateRepair,
+      'repair:gate': repairStub(STAGE_TOOLS_ONLY, [], [], { headAfter: 'abc1234', stageRuns: [GREEN('checker-count', 'abc1234'), GREEN('distance', 'abc1234')] }) },
+    after: 'gather, gate, review, judge:gate, repair:gate, gate2:stages, commit', landed: true,
+    promptHas: { 'repair:gate': ['## The checker count and the distance', 'tmp/repair-gate/checker-count.txt'],
+      'judge:gate': ['your instructions name the two stages'],
+      'gate2:stages': ['The checker count stands from the gate\'s repair\'s run on this code, abc1234', 'The distance stage stands from the gate\'s repair\'s run on this code, abc1234', 'cp -p tmp/repair-gate/checker-count.txt', '2. No suite runs again', '3. The atomic runs stand', '4. Step 7, the interpreter\'s suite on the compiled path, stands', '"# suites-again"'],
+      commit: ['1c. In F-240', 'taken from the gate\'s repair\'s run on abc1234'] },
+    promptLacks: { 'gate2:stages': ['ant testFast to ', 'ant testSystem to ', 'ant compileAll to ', 'atomic_runs ()', '4a. The distance stage again'] } },
+  { name: 'G4 as G3, the repair returns no run of the stages: only the two stages run again, alone, after the gate\'s other steps', over: { gate: red([COUNT_STALE]), 'judge:gate': gateRepair, 'repair:gate': repairStub(STAGE_TOOLS_ONLY, [], [], { headAfter: 'abc1234' }) },
+    after: 'gather, gate, review, judge:gate, repair:gate, gate2:stages, commit', landed: true,
+    promptHas: { 'gate2:stages': ['4a. The distance stage again', '4b. The checker count again', 'checker_compare "$(last_landed_checker_count)"'], commit: ['1c. In F-240', 'run again by the gate after its other steps'] },
+    promptLacks: { 'gate2:stages': ['ant testFast to ', 'stands from the gate\'s repair'] } },
+  { name: 'G5 the gate red on a test and on the count, the repair changes only the count\'s tools: the whole gate again', over: { gate: red([COUNT_STALE, 'CompilerJUTest: Foo failed']), 'judge:gate': gateRepair, 'repair:gate': repairStub(STAGE_TOOLS_ONLY, [], [], { headAfter: 'abc1234' }) },
+    after: 'gather, gate, review, judge:gate, repair:gate, gate2, commit', landed: true },
+  { name: 'G6 the review\'s repair changes StaticChecker.java and runs neither stage: sent back for them, and the whole gate after it takes their runs', over: Object.assign({}, codeFinding, {
+      'repair:review': repairStub(STATIC_CHECKER, [RUN_OK], [], { headAfter: 'abc1234' }),
+      'repair:review:stages': () => ({ headBefore: 'abc1234', headAfter: 'def4567', pathsChanged: STAGE_TOOLS_ONLY.slice(0, 3), stageRuns: [GREEN('checker-count', 'def4567'), GREEN('distance', 'def4567')], summary: 's' }) }),
+    after: 'gather, gate, review, judge:review, repair:review, repair:review:stages, gate:after-review, commit', landed: true,
+    promptHas: { 'repair:review:stages': ['ProjectFortress/src/com/sun/fortress/compiler/StaticChecker.java', 'returned no green run of the checker count and the distance stage', 'tmp/repair-review/checker-count.txt'],
+      'gate:after-review': ['The checker count stands from the review\'s repair\'s run on this code, def4567', 'The distance stage stands from the review\'s repair\'s run on this code (step 9): do not start it here', '"# stages-taken"'],
+      commit: ['1c. In F-240', 'taken from the review\'s repair\'s run on def4567'] } },
+  { name: 'G7 as G6, the repair runs both stages green itself: not sent back, and the gate takes them', over: Object.assign({}, codeFinding, {
+      'repair:review': repairStub(STATIC_CHECKER, [RUN_OK], [], { headAfter: 'abc1234', stageRuns: [GREEN('checker-count', 'abc1234'), GREEN('distance', 'abc1234')] }) }),
+    after: 'gather, gate, review, judge:review, repair:review, gate:after-review, commit', landed: true,
+    promptHas: { 'gate:after-review': ['The checker count stands from the review\'s repair\'s run on this code, abc1234'] } },
+  { name: 'G8 as G6, the repair sent back returns nothing three times: the gate after it runs both stages itself', over: Object.assign({}, codeFinding, {
+      'repair:review': repairStub(STATIC_CHECKER, [RUN_OK], [], { headAfter: 'abc1234', stageRuns: [GREEN('checker-count', 'abc1234'), Object.assign(GREEN('distance', 'abc1234'), { verdict: 'red' })] }), 'repair:review:stages': nul }),
+    after: 'gather, gate, review, judge:review, repair:review, repair:review:stages, repair:review:stages:attempt2, repair:review:stages:attempt3, gate:after-review, commit', landed: true,
+    promptHas: { 'repair:review:stages': ['returned no green run of the distance stage on its last commit'], 'gate:after-review': ['The checker count stands from the review\'s repair\'s run on this code, abc1234', 'At once, before step 3, start the distance stage'] } },
   { name: 'B1 launched without args.baseBuild', over: {}, args: { base: 'BASE' }, agents: '', threwWith: 'args.baseBuild is required' },
   { name: 'L1 the weekly limit as a null from the second rung\'s skeptic on', over: {}, limitAt: 'skeptic:S1', limitAs: 'null',
     agentsPrefix: 'disk, rung:S0, skeptic:S0, rung:S1, skeptic:S1, skeptic:S1:attempt2, skeptic:S1:attempt3', halts: 'skeptic:S1' },
@@ -499,7 +561,7 @@ function check(sc, out) {
       if (p.indexOf('git diff --cached --no-renames --name-only | while read -r p ; do git cat-file -e a874948ac:"$p"') < 0) probs.push('the gather does not write the historical: line from its staged diff against the team\'s last commit')
       if (p.indexOf('"reservedPoints":') < 0 || p.indexOf('<rung>.reserved.<n>') < 0 || p.indexOf('the landing names it in one line: list it in RECORD.md') < 0 || p.indexOf('reservedFiled') < 0) probs.push('the gather does not list the rungs\' reserved points in RECORD.md for the landing\'s one line, with each rung\'s reserved points and the ids')
     }
-    if (/^gate/.test(c.label) && (p.indexOf('source explorations/coordinator/tools/gate-functions.sh') < 0 || !/gate_summary \S+ \S+ "gate batch [^"]+"/.test(p) || p.indexOf('four threads') < 0)) probs.push(c.label + ' lacks the source of the gate\'s functions, gate_summary\'s machine label or the four threads')
+    if (/^gate/.test(c.label) && (p.indexOf('source explorations/coordinator/tools/gate-functions.sh') < 0 || !/gate_summary \S+ \S+ "gate batch [^"]+"/.test(p) || (p.indexOf('four threads') < 0 && p.indexOf('2. No suite runs again') < 0))) probs.push(c.label + ' lacks the source of the gate\'s functions, gate_summary\'s machine label or the four threads')
     if (/^gate/.test(c.label) && /\b(gate_summary|gate_compare|last_landed_summary|last_landed_checker_count|last_landed_distance|checker_compare) \(\) \{/.test(p)) probs.push(c.label + ' defines a gate function inline, which tools/gate-functions.sh holds')
     if (/^gate/.test(c.label) && /log --name-only --pretty=format: -- /.test(p)) probs.push(c.label + ' picks a landed table by every commit that touched it, where last_landed_checker_count and last_landed_distance read the commits that added it (reviews/batch-38-review.md, finding 3)')
     if (c.label === 'gate' && (p.indexOf('tools/suite-compiled/run.sh explorations/compile-ladder/gate/suite-compiled.tsv ') < 0 || /ladder_compare|mg_phases|baseline-2026-09-19/.test(p))) probs.push('the gate does not run step 7 by tools/suite-compiled/run.sh on the list, or still compares the ladder with its baseline')
