@@ -1279,11 +1279,10 @@ trait Functionals { self: STypeChecker with Common =>
       else if (top.isEmpty || tieType(top).isDefined || top.exists(declarationSpan(_).isEmpty) ||
                duplicates(distinct))
         sorted.headOption
-      // A tie that an override decides.
-      else if (decideByOverride(distinct).isDefined) decideByOverride(distinct)
-      // Any other tie that the rules leave is a static error, among the
-      // unit's own declarations as among imported ones (P-181).
-      else {
+      // A tie that an override decides; any other tie that the rules leave
+      // is a static error, among the unit's own declarations as among
+      // imported ones (P-181).
+      else decideByOverride(distinct).orElse {
         if (!quiet) signalAmbiguity(distinct.map(declaredOf), args, top.exists(counted))
         return None
       }
