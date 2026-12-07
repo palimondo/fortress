@@ -1,0 +1,11 @@
+(* An object's method without a body is refused at load, by the parser's syntax check. *)
+component SyntaxCheckRefusalAtLoad
+export Executable
+
+object Holder()
+  n(): ZZ32
+end
+
+run(): () = println(Holder().n())
+
+end
