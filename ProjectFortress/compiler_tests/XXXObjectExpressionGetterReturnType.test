@@ -1,0 +1,4 @@
+# An object expression's getter that widens the return type of the getter that it redeclares is refused.
+tests=ObjectExpressionGetterReturnType
+typecheck
+typecheck_err_contains=should be a subtype of the
