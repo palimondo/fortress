@@ -79,7 +79,7 @@ At load, walk checks the overload sets, some `comprises` clauses, inherited abst
   - `T`'s method has static parameters of its own.
 
   Where it reads exclusion over the whole tuple of parameter types, at the instance that the equalities force, it reads two parameter types that still mention a static parameter as excluding only where no instances of the two can meet. Walk departs from the rules in these cases:
-  - At load, it does not check two functional methods of a generic trait or object on their declared domains. It compares them at each call, on the instance that the call makes. So where the two declared domains lie one inside the other, a valid pair stops the run when the program first makes the extending object at its static arguments, as `H[\ZZ32\]()` for `object H[\S\]() extends Holds[\S\]`: 'at least one pair of parameters must have excluding types' (ledger R-780).
+  - It checks a generic object's methods only when the run first makes an instance of the object, and a generic trait's only in an object of the trait that the run makes. So where the run makes none, an invalid pair loads, as `which[\T extends Shape\](self, x: T): T` beside `which[\U extends Round\](self, x: U): Round` in `Holds[\S\]`, which the Return Type Rule refuses (ledger R-1269).
   - It refuses two generic functional methods whose declared domains lie one inside the other, in a type without static parameters (ledger R-779).
   - It refuses a pair whose overlap it finds only through an instance of a supertype, also where a third declaration covers the overlap (ledger R-539).
   - It refuses overloads on two instantiations of one generic type, as `g(b: Tg[\3\])` beside `g(b: Tg[\4\])` (ledger R-416).

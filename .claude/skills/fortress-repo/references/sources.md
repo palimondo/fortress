@@ -1811,3 +1811,13 @@ From the cold read of `c4bc8a518` (`explorations/coordinator/orientation-2026-12
 - `compiler.md`: the prelude list names both parts (C1); the `ZZ32` power at a negative exponent (C2); the `BOX` and `DOT` operators by name, `CompilerBuiltin.fss:674-683` and `Library/FortressLibrary.fsi:616-622` (C3); the section's opening sentence (C4); the self-typed pointer (C6); P-151 cited, not named as a list (C7); R-725 (I3); the pointer to the sizes heading.
 - `library.md`: the reductions whose bound names their parameter (L1); "then" cut (L2); the expected type of a call's argument (L3); walk's order of lists and tuples, R-774, R-1211 (L4); `array1` and `array2` (R18); R-1007's workaround (R19); the circular pointer cut (R16); the api's return type moved to `revival-changes.md` (L5).
 - `tests-writing.md`, "How a defect is recorded", items 2 and 3: a rule of `revival-changes.md` settles a case as the specification does (R4).
+
+## Climb batch 38's landing, 2026-12-07
+
+The parts brought in line with the landing by the writer, from the landing's list (`climb-batch-38/record-landing/owed.md`). The orientation update admitted no entry, so nothing was installed.
+
+- `interpreter.md`, "What walk checks", R-780's bullet: replaced by R-1269, a generic object's methods checked at its first instance and a generic trait's only in an object of it that the run makes, with the row's example. Ledger R-780, fixed by `b4361557d`; ledger R-1269; F-26, F-435; P-45 as changed at the landing. Supersedes the lines above on R-780's clause.
+- `tests-writing.md`, "Where a test goes, and how it passes": a static error of the parse counts as a refusal at load. F-383; ledger R-1160, fixed by `c199610c6`; `tests/SyntaxCheckRefusalAtLoad.test`.
+- `compiler.md`, "The checker's time": the exception to the early stop, where each error of the type check is an 'Ambiguous call' among the component's own declarations. F-42, F-408; `compiler/StaticChecker.java:253-261`, `:282-298` at `fd17be39a` (the hold made only for a component); `scala_src/typechecker/impls/Functionals.scala:1285-1292` (a held error is that 'Ambiguous call').
+- `compiler.md`, "What the compiled path cannot compile yet": a coercion with `widens`, and its `typecheck` test. F-437; ledger R-1255; `compiler/codegen/CodeGen.java:3558-3561`, `:3633-3639`; `parser_tests/WideningCoercionModifier.test`.
+- `compiler.md`, "The checker's gaps", the "Imports" bullet: the same message for two declarations of one signature from two on-demand imports, and for a component's own declaration at a library declaration's exact parameter types. F-429; `compiler_tests/XXXOnDemandImportsDuplicate.test`, `XXXOwnOperatorAtLibraryTypes.test`.
