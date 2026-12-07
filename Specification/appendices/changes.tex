@@ -6591,12 +6591,7 @@ type (row~1098);
 An object takes no varargs parameter (row~11).
 The code generator refuses an \KWD{override} of or by a method with static
 parameters of its own, and one in a generic trait or object whose parameter
-types or the overridden declaration's name a static parameter (row~1106);
-the compiled type checker reads a declaration that a generic trait inherits
-under a \KWD{where} clause without that clause's bound, so it refuses an
-\KWD{override} that overrides the declaration only by that bound, as one
-whose parameter type is the bound over one whose parameter type is the
-clause's static parameter (row~1107).
+types or the overridden declaration's name a static parameter (row~1106).
 Nothing checks \KWD{io}, and nothing reads \KWD{atomic} on a function.
 The interpreter defers the exception of a spawned thread that completes
 abruptly, and its \VAR{val} throws it; on the compiled path a spawned

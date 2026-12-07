@@ -1694,6 +1694,8 @@ object STypesUtil {
    * providedMethods, and beside it each declaration o of a type the walk reaches that keeps
    * that type from inheriting a declaration p, as (name, o, p, equal): equal when their
    * parameter types are the same, else o has the modifier override and p's are below o's.
+   * What a type inherits through a conditional extends entry is read under the entry's
+   * conditions, where they bound a static parameter of tt.
    */
   def providedAndOverridden(tt: TraitType,
                             methods: Relation[IdOrOpOrAnonymousName, (Functional, StaticTypeReplacer, TraitType)],
@@ -1706,20 +1708,42 @@ object STypesUtil {
     val tsa = new TypeSchemaAnalyzer()(analyzer)
     def key(n: Id) = NU.nameString(n)
     def selfAt(f: Functional): Int = f match { case h: HasSelfType => h.selfPosition; case _ => -1 }
-    // o, declared by a type, keeps that type from inheriting p: Some(equal), or None
-    def excludes(o: D, p: D): Option[Boolean] =
+    // o, declared by a type, keeps that type from inheriting p, read by a: Some(equal), or None
+    def excludes(o: D, p: D, a: TypeSchemaAnalyzer): Option[Boolean] =
       if (o._1.isInstanceOf[FunctionalMethod] != p._1.isInstanceOf[FunctionalMethod] ||
           selfAt(o._1) != selfAt(p._1)) None
       else (paramsOf(o), paramsOf(p)) match {
         case (Some(od), Some(pd)) =>
-          if (tsa.equivalentED(pd, od)) Some(true)
-          else if (o._1.mods.isOverride && tsa.subtypeED(pd, od)) Some(false)
+          if (a.equivalentED(pd, od)) Some(true)
+          else if (o._1.mods.isOverride && a.subtypeED(pd, od)) Some(false)
           else None
         case _ => None }
-    def supers(n: Id): List[Id] = toOption(analyzer.traits.typeCons(n)) match {
+    // each extends entry's type, and whether the entry is a conditional extension
+    def supers(n: Id): List[(Id, Boolean)] = toOption(analyzer.traits.typeCons(n)) match {
       case Some(ti: TraitIndex) =>
-        toListFromImmutable(ti.extendsTypes).map(_.getBaseType).collect { case t: TraitType => t.getName }
+        toListFromImmutable(ti.extendsTypes).collect { case tw if tw.getBaseType.isInstanceOf[TraitType] =>
+          (tw.getBaseType.asInstanceOf[TraitType].getName, analyzer.isConditional(tw)) }
       case _ => Nil }
+    // A type inherits what a conditional extends entry brings only where the entry's
+    // conditions hold, so that is read under them (TypeAnalyzer.conditionalParents), at the
+    // instance at which tt reaches the type; a condition on a type variable that the
+    // analyzer does not bind is not held, as conditionalParents leaves it unread.
+    lazy val views: Map[String, TraitType] = toOption(analyzer.traits.typeCons(tt.getName)) match {
+      case Some(ti: TraitIndex) =>
+        val toTT = new StaticTypeReplacer(ti.staticParameters, tt.getArgs)
+        val sup = allSupertraitsAndStaticArgs(ti, analyzer)
+        Map(key(tt.getName) -> tt) ++ toSet(sup.keySet).toList.map(n =>
+          key(n) -> toTT.replaceIn(NF.makeTraitTypeForScala(n, sup.get(n)._2)).asInstanceOf[TraitType])
+      case _ => Map(key(tt.getName) -> tt) }
+    val held = new HashMap[(String, String), TypeSchemaAnalyzer]()
+    def heldFor(n: Id, s: Id): TypeSchemaAnalyzer = held.getOrElseUpdate((key(n), key(s)), {
+      val conds = views.get(key(n)).toList.flatMap(v => analyzer.conditionalParents(v)).collect {
+        case (p: TraitType, cs) if key(p.getName) == key(s) => cs }.flatten.collect {
+        case (x@SVarType(_, id, _), b) if analyzer.env.staticParam(id).isDefined =>
+          new WhereExtends(NF.makeSpanInfo(NU.getSpan(x)), id, toJavaList(List(b))): WhereConstraint }
+      if (conds.isEmpty) tsa
+      else new TypeSchemaAnalyzer()(analyzer.extend(Nil, Some(NF.makeWhereClause(NU.getSpan(tt),
+                                      toJavaList(List[WhereBinding]()), toJavaList(conds))))) })
     val result = new IndexedRelation[IdOrOpOrAnonymousName, D](false)
     var overridden = List[(IdOrOpOrAnonymousName, D, D, Boolean)]()
     for (name <- toSet(methods.firstSet)) {
@@ -1731,8 +1755,14 @@ object STypesUtil {
         if (path.contains(k)) return Set()
         memo.getOrElse(k, {
           val own = byOwner.getOrElse(k, Set[D]())
-          val inherited = supers(n).flatMap(s => providedBy(s, path + k)).toSet.filter { p =>
-            val by = own.toList.flatMap(o => excludes(o, p).map(e => (o, e)))
+          val bySuper = supers(n).map { case (s, conditional) =>
+            (providedBy(s, path + k), if (conditional) heldFor(n, s) else tsa) }
+          // p is inherited unless an own declaration keeps it out under each entry that brings it
+          val inherited = bySuper.flatMap(_._1).toSet.filter { p =>
+            val readings = if (bySuper.forall(_._2 eq tsa)) List(tsa)
+                           else bySuper.collect { case (ps, a) if ps.contains(p) => a }.distinct
+            val bys = readings.map(a => own.toList.flatMap(o => excludes(o, p, a).map(e => (o, e))))
+            val by = if (bys.forall(!_.isEmpty)) bys.head else Nil
             for ((o, e) <- by ; if !overridden.exists(x => (x._2 eq o) && (x._3 eq p)))
               overridden = (name, o, p, e) :: overridden
             by.isEmpty }
