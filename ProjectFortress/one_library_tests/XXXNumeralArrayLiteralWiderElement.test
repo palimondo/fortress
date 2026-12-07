@@ -1,0 +1,3 @@
+tests=XXXNumeralArrayLiteralWiderElement
+typecheck
+typecheck_err_contains=Right-hand side has type Array1[\\ZZ32,0,3\\], but declared type is Array1[\\RR64,0,3\\].
