@@ -1182,13 +1182,10 @@ trait Functionals { self: STypeChecker with Common =>
       if (distinct.size == 1) distinct.headOption
       else if (distinct.exists(counted)) None
       else distinct.find(c => distinct.forall(d => (d eq c) || above(c, d)))
-    // A tie that the overloading check judges: among declarations of the
-    // unit being checked, a set that breaks its rules, or among declarations
-    // whose declared domains are equivalent, which the No Duplicates Rule
-    // refuses. Its refusal is the one reported, since StaticChecker reports
-    // the errors of the first stage that finds any.
-    val unitFile = NU.getSpan(current.ast).getFileName
-    def ofThisUnit(c: Ranked) = declarationSpan(c).exists(_.getFileName == unitFile)
+    // A tie among declarations whose declared domains are equivalent, which
+    // the No Duplicates Rule refuses: the overloading check judges it, and its
+    // refusal is the one reported, since StaticChecker reports the errors of
+    // the first stage that finds any.
     def duplicates(cs: List[Ranked]) = {
       val oracle = new com.sun.fortress.scala_src.overloading.OverloadingOracle()(analyzer)
       cs.forall(c => oracle.equiv(declaredOf(c), declaredOf(cs.head)))
@@ -1208,11 +1205,12 @@ trait Functionals { self: STypeChecker with Common =>
       // P-60's tie, typed by the intersection of its candidates' return
       // types, keeps the first in the order of place; so does a tie among
       // arrows that no declaration gives, as an intersection type's, and one
-      // that the overloading check judges.
+      // among duplicates.
       else if (top.isEmpty || tieType(top).isDefined || top.exists(declarationSpan(_).isEmpty) ||
-               top.forall(ofThisUnit) || duplicates(distinct))
+               duplicates(distinct))
         sorted.headOption
-      // Any other tie that the rules leave is a static error.
+      // Any other tie that the rules leave is a static error, among the
+      // unit's own declarations as among imported ones (P-181).
       else {
         if (!quiet) signalAmbiguity(distinct.map(declaredOf), args, top.exists(counted))
         return None

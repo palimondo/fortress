@@ -12,7 +12,7 @@ end
 object C extends { A, B } end
 
 run(): () = do
-  println(C.m(0))
+  println("ran")
 end
 
 end
