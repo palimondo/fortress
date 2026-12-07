@@ -323,10 +323,16 @@ trait Misc { self: STypeChecker with Common with Functionals =>
   //   Collect pattern variables and their types using checkedType
   //   Extend the typechecker with the new id/type information
   //   Type-check the body of the typecase clause
-  def checkClause(c: TypecaseClause, checkedType: Type, expected: Option[Type]): TypecaseClause = {
-    val STypecaseClause(info, nameOpt, matchType, body) = c
+  // A typecase without a binding expression rebinds its variable, rebound, in a
+  // clause at a type that narrows it, at the meet of its type and the clause's
+  // (typecase.tex, "Typecase Expressions"), as a clause that names it would.
+  def checkClause(c: TypecaseClause, checkedType: Type, expected: Option[Type],
+                  rebound: Option[Id]): TypecaseClause = {
+    val STypecaseClause(info, named, matchType, body) = c
     // Construct the types corresponding to ids
     val checkLeft = getTypeAndIdTyList(matchType, checkedType)
+    val nameOpt = named.orElse(rebound.filter(_ => matchType.isInstanceOf[Type] &&
+                                                   !isSubtype(checkedType, checkLeft._1)))
     // Redundancy check : signals an error if a type in a type clause exclusives the type of the selector 
     
     if (self.analyzer.excludes (checkedType, checkLeft._1)==True){
@@ -667,7 +673,14 @@ trait Misc { self: STypeChecker with Common with Functionals =>
       val checkedType = getType(checkedExpr).getOrElse(return expr)
       // Each clause and the else clause have the typecase's expected type, of
       // which their union, the typecase's type, is then a subtype.
-      val checkedClauses = clauses.map(checkClause(_,checkedType,expected))
+      // the selector of a typecase without a binding expression: an immutable
+      // variable of this unit's scope, not self
+      val rebound = bindExpr match {
+        case SVarRef(_, id, Nil, _) if id.getApiName.isNone && id.getText != "self" &&
+                                       !env.isMutable(id) => Some(id)
+        case _ => None
+      }
+      val checkedClauses = clauses.map(checkClause(_,checkedType,expected,rebound))
       val clauseTypes =
         checkedClauses.map(c => getType(c.getBody).getOrElse(return expr))
       val checkedElse = elseClause.map(checkExpr(_, expected).asInstanceOf[Block])

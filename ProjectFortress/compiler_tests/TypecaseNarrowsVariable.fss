@@ -1,0 +1,17 @@
+(* A typecase over a variable without a binding narrows the variable in each clause to its meet with the clause's type (typecase.tex, section "Typecase Expressions"). *)
+component TypecaseNarrowsVariable
+export Executable
+
+doubled(v: Any): String =
+  typecase v of
+    ZZ32 => (v.asZZ32 + v).asString
+    else => "other"
+  end
+
+run(): () = do
+  assert(doubled(7), "14", "v narrowed to ZZ32 in its clause")
+  assert(doubled("s"), "other", "a String takes the else clause")
+  println("PASS")
+end
+
+end
