@@ -1,0 +1,10 @@
+PLAN, review queue and batch record after climb batch 38's landing: run 1 landed, run 2 next, item 632 filed, item 374 settled
+
+- PLAN, "Where we stand": runs, the live thread, landed and next brought to run 1's landing; run 2, climb batch 38b, comes on his go after the steps due.
+- PLAN, phase 4: the lines of climb batches 35b to 37b and the code generator's line name the rows that run 1 closed; climb batch 38's line added, with homes for its rows.
+- PLAN, phase 3's candidates: R-780 closed.
+- PLAN, his list: judge-review.1 gains the review's finding 1 and item 632; W.skeptic.5 gains its default and item 60; the other five items of climb batch 38, item 616's group, E.skeptic.2, answer 70 and climb batch 23's finding 2 move to PLAN-history, each with what settles it.
+- PLAN-history: the section "Climb batch 38's landing, 2026-12-07", the earlier texts word for word.
+- Review queue: item 632 filed (judge-review.1); item 60 takes W.skeptic.5 as its case; item 374 settled by P-180 and the specification's text; the head's groups and counts follow.
+- climb-batch-38/RECORD.md: the summary's distance comparand, climb batch 10's table, against 37b's.
+- The record-landing run's folder: its sort, evidence, writers' files and reports, checks, final.apply and diff.md.

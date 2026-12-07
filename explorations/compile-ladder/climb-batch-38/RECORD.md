@@ -316,6 +316,8 @@ The candidates of the gate's step 7 that failed, 12 programs, 27 rows of `verdic
 - `XXXGenericMethodSameBoundsDuplicateWalk`, both libraries: refused rightly, 'There are multiple declarations of m with the same parameter type: (A)', where walk loads the set, R-1268.
 - `XXXGenericTraitMethodsReturnRuleAtLoadWalk`, both libraries: refused rightly by the Return Type Rule, where walk checks no generic trait in no object, R-1269.
 
+The gate's distance comparand. The landed `gate/summary.txt` compares the distance against climb batch 10's table, not climb batch 37b's: 'distance SETTING CHANGED ... DISTANCE DOWN 253 -> 0'. Against climb batch 37b's table the distance is 'DISTANCE SAME 0' (`tmp/gate-batch-38/distance-compare-37b.txt`; `reviews/batch-38-review.md`, Part 1, finding 3).
+
 ## Revival changes, for the skill writer
 
 Each rung's "Revival change" section, both its parts word for word, from its record.md as the branch holds it.

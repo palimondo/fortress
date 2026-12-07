@@ -1,0 +1,23 @@
+Record after climb batch 38's landing: F-434 merged into F-408, F-26 and F-436 split, P-45's departures in line with the tree
+
+- F-26: walk's second dispatch after a conversion moves to F-128; F-26 points to F-435 for a generic trait's two generic functional methods.
+- F-128: takes that second dispatch, its two exceptions, its test and its report section.
+- F-34: the test sentence after the limits; the probe script's patch clause cut.
+- F-42: the exception of a held tie, made since the review's repair 1a997bf88.
+- F-53: the Detail's skill pointer cut; the count's units stop at their first failing stage, save a held tie.
+- F-76: P-60's intersection only where no two tied parameter types exclude, else 'Ambiguous call'.
+- F-174: states its conflict with P-45 on the positional rule, the curator's to decide, and its evidence.
+- F-240: the earlier gates' figures cut; this gate's stay.
+- F-257: points to F-435; names R-1270 beside R-539 and R-779.
+- F-285: the compiled subscript sentence cut; its test and R-1159 hold it.
+- F-366: a third departure, R-1277, compiled under the one library.
+- F-383: the compiled XXX rule cut; F-103 holds it.
+- F-396: the departures gain R-1278 to R-1280, R-1273 with R-1159, R-1283, R-1233 and R-1277.
+- F-405: the load rules cut to a pointer to F-435; R-1272 named by its message.
+- F-408: F-434 merged in, with the held tie, R-1286 and the review's finding 1.
+- F-429: a unit's own declaration at a library declaration's exact types is refused; R-918.
+- F-435: the call's limit R-1271 cut; F-405 holds it.
+- F-436: split; the generic method's self goes to the new F-438; the account of R-1138 and R-1149 to the history.
+- F-437: the opening states the front end alone; a pointer to P-74.
+- F-438: new, a generic method's body holds self at its declaring type.
+- P-45: the first departure keeps a generic trait's two generic functional methods apart, and R-1268, R-1269 and R-1270 join the departures, by the curator's rule of 2026-10-31; decision unchanged.

@@ -1,0 +1,338 @@
+<!-- The record-landing workflow's mechanical checks, round 2, in the worktree /home/user/fortress-landing-38 at 85592da64: one line per check, then each command with its output, written by checks.sh. -->
+
+# The mechanical checks, round 2
+
+- reset: the six record files at 85592da64
+- words-subset.py: no cut-only.txt, nothing to check
+- words-subset.py, every POSITIONS line of record.apply: exit 1 (information)
+- record.py apply record.apply: pass
+- ledger-clarity/apply.py: no rows.rewrite, no row changed
+- ledger.py add: no rows.add, no row added
+- record.py check --base 85592da64: pass
+- ledger.py check: pass
+- ledger.py landing-check da7e3d7eb: pass
+- check-index.sh: pass
+- plan-moves.py: pass
+  - plan-moves.py lists 1 PLAN lines to look at (its LOOK lines below)
+- queue-check.py: pass
+- lengths.py: pass
+  - lengths.py: already over 600, and grew: F-34 (+18), F-42 (+301), F-76 (+132), F-128 (+646), F-174 (+511), F-257 (+195), F-366 (+179), F-396 (+809), F-408 (+2339), F-429 (+429), F-435 (+38), F-437 (+48), P-45 (+391)
+  - lengths.py: FACTS.md, at 85592da64 and now: 444673 to 446437 characters (+1764); 335 to 335 entries (+0); openings 46306 to 46228 characters (-78); 310 to 310 entries over 600 (+0)
+- openings with a number, record.apply: pass
+  - openings with a number: none
+- git diff --stat 85592da64: pass
+
+Every check passes.
+
+## words-subset.py, every POSITIONS line of record.apply
+
+`python3 /home/user/fortress/explorations/coordinator/tools/record-landing/../record-clarity/words-subset.py /home/user/fortress-landing-38/tmp/positions.CUn0qx --root /home/user/fortress-landing-38`, exit 1.
+
+```
+P-45: adds the x8, and x3, of x4, types, three, checks, a x2, generic x4, one x3, is, only, where x2, two x3, walk, parameter, pair, other, same x3, functional, methods x2, trait, object x2, save, trait's x2, refuses, loads, dotted, with, name x2, bounds x2, second, dropped, r-1268, an, made, r-1269, third, covers, overlap, r-1270
+words-subset: 1 entries, 1 add words
+
+```
+
+## record.py apply record.apply
+
+`python3 /home/user/fortress-landing-38/explorations/coordinator/tools/record.py apply /home/user/fortress-landing-38/explorations/compile-ladder/climb-batch-38/record-landing/record.apply --by climb batch 38 landing workflow (Opus)`, exit 0.
+
+```
+F-26: rewritten
+F-128: rewritten
+F-34: rewritten
+F-53: rewritten
+F-174: rewritten
+F-240: rewritten
+F-257: rewritten
+F-285: rewritten
+F-383: rewritten
+F-396: rewritten
+F-405: rewritten
+F-434: merged into F-408
+F-408: F-434 merged in, rewritten
+F-429: rewritten
+F-435: rewritten
+F-436: rewritten
+F-437: rewritten
+P-45: rewritten
+F-42: rewritten
+F-76: rewritten
+F-366: rewritten
+F-438: added
+
+```
+
+## record.py check --base 85592da64
+
+`python3 /home/user/fortress-landing-38/explorations/coordinator/tools/record.py check --base 85592da64`, exit 0.
+
+```
+reported, not failing:
+  FACTS.md: size: 310 entries over 600 characters: F-7 1123, F-9 654, F-11 1680, F-12 1200, F-18 1596, F-19 923, F-20 1563, F-21 980, F-22 1146, F-23 879, F-24 1026, F-25 966, F-26 1452, F-27 1928, F-28 619, F-29 1527, F-269 1158, F-291 1258, F-301 1192, F-302 1288, F-348 1698, F-350 3062, F-351 2450, F-355 1537, F-356 1412, F-357 878, F-358 1605, F-395 1301, F-418 804, F-32 2233, F-34 1948, F-35 1360, F-36 971, F-37 911, F-39 1324, F-41 944, F-42 945, F-43 1188, F-44 1762, F-45 1588, F-46 1870, F-47 1710, F-48 620, F-49 990, F-50 1012, F-52 844, F-53 1938, F-57 809, F-58 2321, F-59 1519, F-60 927, F-61 863, F-62 1892, F-63 1614, F-64 777, F-65 1428, F-67 1612, F-69 908, F-70 630, F-71 976, F-72 821, F-73 1563, F-75 2131, F-76 1456, F-77 730, F-78 1741, F-79 1223, F-80 1153, F-81 867, F-82 631, F-83 1568, F-84 1199, F-85 1726, F-86 772, F-87 1692, F-88 1424, F-89 695, F-90 1038, F-91 757, F-92 1486, F-93 947, F-221 1001, F-225 2916, F-226 1208, F-227 1463, F-231 873, F-232 1358, F-235 1157, F-236 775, F-237 1837, F-240 710, F-242 1505, F-250 1257, F-251 1713, F-255 2166, F-256 2273, F-265 907, F-266 746, F-267 846, F-268 1401, F-276 859, F-277 1641, F-278 1506, F-281 810, F-282 2490, F-285 1193, F-286 2406, F-287 813, F-290 1395, F-293 931, F-294 984, F-296 1620, F-297 1190, F-298 2248, F-299 1849, F-303 1027, F-306 1073, F-307 927, F-308 1337, F-309 981, F-310 756, F-311 866, F-312 1720, F-313 1354, F-314 1247, F-320 1434, F-321 1627, F-322 911, F-323 1298, F-325 2588, F-327 1289, F-328 858, F-332 2724, F-333 1707, F-334 993, F-335 1514, F-336 1638, F-337 1143, F-338 711, F-342 2581, F-344 910, F-364 2084, F-365 2731, F-370 1880, F-376 1142, F-381 1264, F-390 1958, F-391 1344, F-392 707, F-393 632, F-394 1466, F-396 4207, F-408 4657, F-409 1210, F-410 1315, F-427 845, F-428 1225, F-429 2820, F-431 828, F-436 1327, F-438 1020, F-97 917, F-98 672, F-99 771, F-100 2040, F-102 851, F-103 749, F-104 844, F-106 1107, F-107 821, F-108 686, F-109 748, F-111 1903, F-113 791, F-114 630, F-203 1374, F-234 1247, F-283 963, F-295 1052, F-354 960, F-383 1530, F-404 1232, F-117 1110, F-118 1137, F-119 931, F-122 969, F-123 1151, F-124 1119, F-125 663, F-128 1889, F-129 2379, F-130 676, F-131 1220, F-132 1237, F-133 1934, F-134 869, F-135 693, F-136 1864, F-137 1755, F-138 615, F-140 1155, F-141 2086, F-142 1154, F-143 1196, F-144 1226, F-145 1174, F-146 1032, F-147 1364, F-228 2388, F-230 1004, F-239 1202, F-249 1070, F-252 4717, F-253 1994, F-257 2214, F-258 2470, F-259 1218, F-262 1320, F-263 1717, F-270 1607, F-274 1039, F-275 1810, F-280 994, F-305 1392, F-316 832, F-318 1842, F-324 1538, F-326 1229, F-329 948, F-331 1325, F-339 1468, F-340 1501, F-341 2986, F-343 1521, F-347 1572, F-349 1078, F-362 1125, F-363 3089, F-366 3075, F-367 2136, F-369 2976, F-372 2022, F-373 2054, F-374 1388, F-375 2203, F-377 3496, F-378 1444, F-380 2087, F-382 1163, F-384 767, F-385 1349, F-386 1498, F-388 1941, F-389 1300, F-397 1210, F-399 1315, F-400 1103, F-401 1583, F-402 861, F-403 1410, F-405 2299, F-406 1922, F-407 1463, F-411 1445, F-416 1234, F-417 2058, F-419 684, F-420 895, F-432 847, F-433 1897, F-435 2043, F-437 1670, F-151 1664, F-152 943, F-154 954, F-155 1049, F-157 1148, F-158 622, F-229 2869, F-264 1913, F-279 871, F-317 638, F-368 1338, F-379 1267, F-421 1173, F-163 770, F-165 892, F-166 636, F-167 1122, F-168 990, F-169 1178, F-170 686, F-171 2311, F-172 1241, F-173 1961, F-174 2835, F-176 1157, F-223 1624, F-271 871, F-272 1162, F-273 1283, F-319 1243, F-345 2246, F-371 1353, F-180 1936, F-181 1414, F-182 1047, F-183 1043, F-184 902, F-185 879
+  FACTS-history.md:9618: from: F-366: :1117 is no file from the repository root or from explorations/
+  FACTS-history.md:14737: from: F-408: explorations/compile-ladder/rung-checker-ties-imports/record.md is no file from the repository root or from explorations/
+  FACTS-history.md:14743: from: F-429: explorations/compile-ladder/rung-checker-ties-imports/record.md is no file from the repository root or from explorations/
+  POSITIONS.md: size: 93 entries over 600 characters: P-7 844, P-9 1279, P-10 630, P-11 709, P-12 780, P-19 758, P-25 1303, P-26 1344, P-27 829, P-28 828, P-29 670, P-30 747, P-32 805, P-33 1860, P-175 1699, P-180 827, P-37 1383, P-38 696, P-39 1402, P-40 2026, P-41 823, P-43 662, P-44 1380, P-45 2249, P-46 2355, P-47 933, P-48 1562, P-49 982, P-50 772, P-51 1019, P-54 829, P-55 1001, P-56 1114, P-57 1053, P-58 1674, P-59 774, P-60 1797, P-62 736, P-146 1116, P-147 1268, P-148 888, P-149 1049, P-151 1581, P-152 1408, P-154 1177, P-155 1145, P-156 1691, P-157 1214, P-158 750, P-160 1378, P-162 2037, P-163 1670, P-164 2183, P-167 1659, P-169 2559, P-170 1071, P-181 949, P-182 1776, P-69 1120, P-71 792, P-72 665, P-73 1053, P-74 883, P-75 658, P-76 872, P-78 1270, P-79 855, P-80 987, P-153 1067, P-159 1276, P-161 1771, P-165 2258, P-166 1147, P-168 1694, P-171 1839, P-172 2060, P-173 3610, P-174 2802, P-176 1095, P-178 1540, P-84 1233, P-85 884, P-87 968, P-88 1032, P-91 907, P-95 683, P-96 987, P-97 1144, P-179 777, P-102 704, P-103 947, P-125 602, P-177 689
+  POSITIONS-history.md:708: from: P-29: no heading of .claude/skills/fortress-repo/references/gate.md holds "The ladder regression"
+  POSITIONS-history.md:3098: from: P-27: no heading of explorations/coordinator/HELD.md holds "Held from his page comments (2026-10-29)"
+  POSITIONS-history.md:3104: from: P-37: no heading of explorations/coordinator/HELD.md holds "Held from his page comments (2026-10-29)"
+  POSITIONS-history.md:3110: from: P-33: no heading of explorations/coordinator/HELD.md holds "Held from his page comments (2026-10-29)"
+  POSITIONS-history.md:3116: from: P-84: no heading of explorations/coordinator/HELD.md holds "Held from his page comments (2026-10-29)"
+  POSITIONS-history.md:3122: from: P-59: no heading of explorations/coordinator/HELD.md holds "Held from his page comments (2026-10-29)"
+  POSITIONS-history.md:3128: from: P-153: no heading of explorations/coordinator/HELD.md holds "Held from his page comments (2026-10-29)"
+  POSITIONS-history.md:3134: from: P-154: no heading of explorations/coordinator/HELD.md holds "Held from his page comments (2026-10-29)"
+  POSITIONS-history.md:3146: from: P-12: no heading of explorations/coordinator/HELD.md holds "Held from his page comments (2026-10-29)"
+  POSITIONS-history.md:3152: from: P-58: no heading of explorations/coordinator/HELD.md holds "Held from his page comments (2026-10-29)"
+  POSITIONS-history.md:3158: from: P-7: no heading of explorations/coordinator/HELD.md holds "Held from his page comments (2026-10-29)"
+  POSITIONS-history.md:3164: from: P-25: no heading of explorations/coordinator/HELD.md holds "Held from his page comments (2026-10-29)"
+  POSITIONS-history.md:3170: from: P-44: no heading of explorations/coordinator/HELD.md holds "Held from his page comments (2026-10-29)"
+  POSITIONS-history.md:3176: from: P-48: no heading of explorations/coordinator/HELD.md holds "Held from his page comments (2026-10-29)"
+  POSITIONS-history.md:3182: from: P-152: no heading of explorations/coordinator/HELD.md holds "Held from his page comments (2026-10-29)"
+  POSITIONS-history.md:3188: from: P-158: no heading of explorations/coordinator/HELD.md holds "Held from his page comments (2026-10-29)"
+  POSITIONS-history.md:3194: from: P-17: no heading of explorations/coordinator/HELD.md holds "Held from his page comments (2026-10-29)"
+  POSITIONS-history.md:3202: from: P-43: no heading of explorations/coordinator/HELD.md holds "Held from his page comments (2026-10-29)"
+  POSITIONS-history.md:3206: from: P-58: no heading of explorations/coordinator/HELD.md holds "Held from his page comments (2026-10-29)"
+  POSITIONS-history.md:3210: from: P-153: no heading of explorations/coordinator/HELD.md holds "Held from his page comments (2026-10-29)"
+  POSITIONS-history.md:3222: from: P-37: no heading of explorations/coordinator/HELD.md holds "Held from his page comments (2026-10-29)"
+  POSITIONS-history.md:3666: from: P-169: no heading of explorations/coordinator/HELD.md holds "Held in chat (2026-11-07)"
+  POSITIONS-history.md:3694: from: P-169: no heading of explorations/coordinator/HELD.md holds "Held in chat (2026-11-08)"
+  POSITIONS-history.md:3700: from: P-170: no heading of explorations/coordinator/HELD.md holds "Held in chat (2026-11-08)"
+  POSITIONS-history.md:3740: from: P-171: no heading of explorations/coordinator/HELD.md holds "Held in chat (2026-11-08)"
+  POSITIONS-history.md:3750: from: P-172: no heading of explorations/coordinator/HELD.md holds "Held in chat (2026-11-08)"
+  POSITIONS-history.md:3760: from: P-76: no heading of explorations/coordinator/HELD.md holds "Held in chat (2026-11-08)"
+  POSITIONS-history.md:3766: from: P-172: no heading of explorations/coordinator/HELD.md holds "Held in chat (2026-11-08)"
+  POSITIONS-history.md:3778: from: P-169: no heading of explorations/coordinator/HELD.md holds "Held in chat (2026-11-08)"
+  POSITIONS-history.md:3796: from: P-173: no heading of explorations/coordinator/HELD.md holds "Held in chat (2026-11-08)"
+  POSITIONS-history.md:3800: from: P-174: no heading of explorations/coordinator/HELD.md holds "Held in chat (2026-11-08)"
+  POSITIONS-history.md:3804: from: P-175: no heading of explorations/coordinator/HELD.md holds "Held in chat (2026-11-08)"
+  POSITIONS-history.md:4224: from: P-102: no heading of explorations/coordinator/HELD.md holds "Held in chat (2026-11-18)"
+  FACTS.md:249: section: F-262: "Numerals" names more than one heading of Specification/basic/lexical-structure.tex: Specification/basic/lexical-structure.tex:1062-1162, Specification/basic/lexical-structure.tex:1475-1501  (2 sections)
+record.py check: FACTS.md 335 entries, POSITIONS.md 108 entries; 0 failures; reported: from 36, section 1, size 2
+
+```
+
+## ledger.py check
+
+`python3 /home/user/fortress-landing-38/explorations/coordinator/tools/ledger.py check --summary`, exit 0.
+
+```
+ledger.py check: fortress-gap-ledger.md, 1285 rows, 0 fail the template
+
+```
+
+## ledger.py landing-check da7e3d7eb
+
+`python3 /home/user/fortress-landing-38/explorations/coordinator/tools/ledger.py landing-check da7e3d7eb`, exit 0.
+
+```
+ledger.py landing-check: da7e3d7eb..HEAD: no finding
+
+```
+
+## check-index.sh
+
+`bash explorations/coordinator/check-index.sh`, exit 0.
+
+```
+INDEX.md check — 85592da64
+notes in scope: 659   index entries: 753
+
+== notes missing from INDEX.md (0) ==
+
+== index lines naming a file that does not exist (0) ==
+
+== index lines outside the note set, informational (89) ==
+explorations/compile-ladder/climb-batch-15b/RECORD.md
+explorations/compile-ladder/climb-batch-3/JUDGE-review.md
+explorations/compile-ladder/climb-batch-3/RECORD.md
+explorations/compile-ladder/climb-batch-3/REPAIR-review.md
+explorations/compile-ladder/climb-batch-4/RECORD.md
+explorations/compile-ladder/climb-batch-5/followup-calculi/NOTE.md
+explorations/compile-ladder/plan-25/probes/NOTES.md
+explorations/compile-ladder/plan-29/PROBES.md
+explorations/compile-ladder/plan-29/probes/literal-default.md
+explorations/compile-ladder/plan-29b/PROBES.md
+explorations/compile-ladder/plan-30/PROBES.md
+explorations/compile-ladder/plan-30/probes/draft-numerals.md
+explorations/compile-ladder/plan-31/PROBES.md
+explorations/compile-ladder/plan-31/probes/number-object-merge.md
+explorations/compile-ladder/plan-31/probes/probe-y.md
+explorations/compile-ladder/plan-31/probes/switch-rehearsal.md
+explorations/compile-ladder/plan-32/PROBES.md
+explorations/compile-ladder/plan-32/probes/model-diffs.md
+explorations/compile-ladder/plan-33/PROBES.md
+explorations/compile-ladder/plan-34/probes/rehearsal.md
+explorations/compile-ladder/plan-35/probes/fixes-35.md
+explorations/compile-ladder/plan-36/probes/fixes-36.md
+explorations/compile-ladder/plan-n/probe-q/PROBE-Q.md
+explorations/compile-ladder/rung-integral-ops/shift-history.md
+explorations/compile-ladder/rung-library-defects/REPORT.md
+explorations/compile-ladder/rung-rr64-functions/round-history.md
+explorations/compile-ladder/suite-compiled-2026-11-24/REPORT.md
+explorations/compiler-probes/maybe-inference/inference.md
+explorations/compiler-probes/vectors/vectors.md
+explorations/coordinator/tools/ledger-pass/README.md
+explorations/coordinator/tools/record-landing/README.md
+explorations/coordinator/tools/spec-html/README.md
+explorations/coordinator/tools/spec-html/curator-notes.md
+explorations/coordinator/tools/transcript-study/README.md
+explorations/perf-probes/abstract-sibling-body/REPORT.md
+explorations/perf-probes/anyintegral-comprises-where/REPORT.md
+explorations/perf-probes/array-sites/REPORT.md
+explorations/perf-probes/bound-any-compiled/REPORT.md
+explorations/perf-probes/checker-bound-defects/REPORT.md
+explorations/perf-probes/checker-speed-2/REPORT.md
+explorations/perf-probes/checker-speed/REPORT.md
+explorations/perf-probes/codegen-distance/REPORT.md
+explorations/perf-probes/condition-zeroindexed/REPORT.md
+explorations/perf-probes/existential-reduction/REPORT.md
+explorations/perf-probes/export-abstract-codegen/REPORT.md
+explorations/perf-probes/export-check-full/REPORT.md
+explorations/perf-probes/generic-distribute/REPORT.md
+explorations/perf-probes/helper-calls/REPORT.md
+explorations/perf-probes/immutable-arrays/REPORT.md
+explorations/perf-probes/integer-power/REPORT.md
+explorations/perf-probes/loader-declaring-type/REPORT.md
+explorations/perf-probes/nan-check-cost/REPORT.md
+explorations/perf-probes/nat/REPORT.md
+explorations/perf-probes/nat/followup.md
+explorations/perf-probes/nat/java.md
+explorations/perf-probes/nat/opr-kind-history.md
+explorations/perf-probes/nat/runtime.md
+explorations/perf-probes/nat/size-cost.md
+explorations/perf-probes/nat/size-probes.md
+explorations/perf-probes/nat/size-rung-probes.md
+explorations/perf-probes/nat/triage.md
+explorations/perf-probes/nat/zero.md
+explorations/perf-probes/prelude/distance-triage.md
+explorations/perf-probes/prelude/exclusion-trace.md
+explorations/perf-probes/prelude/natives-binding-probe.md
+explorations/perf-probes/prelude/natives-shape.md
+explorations/perf-probes/prelude/switch-over-distance-flat.md
+explorations/perf-probes/prelude/switch-over-distance.md
+explorations/perf-probes/self-type-exclusion/REPORT.md
+explorations/perf-probes/self-type-idiom/REPORT.md
+explorations/perf-probes/symbolic-operators-2/REPORT.md
+explorations/perf-probes/symbolic-operators/REPORT.md
+explorations/perf-probes/symbolic-operators/SORT.md
+explorations/perf-probes/team-demos/REPORT.md
+explorations/perf-probes/trait-generic-method-inference/REPORT.md
+explorations/perf-probes/transactions/REPORT.md
+explorations/perf-probes/walk-conditional-extension/REPORT.md
+explorations/perf-probes/walk-generic-static/REPORT.md
+explorations/perf-probes/walk-plain-bound/REPORT.md
+explorations/perf-probes/where-clauses/REPORT.md
+explorations/reviews/mie-probes/dispatch-and-route-c.md
+explorations/reviews/mie-probes/flat-world-for-users.md
+explorations/reviews/mie-probes/literature.md
+explorations/reviews/mie-probes/patents-forest-rule.md
+explorations/reviews/mie-probes/price-keep-the-rule.md
+explorations/reviews/mie-probes/route-c-experiment.md
+explorations/reviews/mie-probes/scope-call-site-dispatch.md
+explorations/reviews/mie-probes/spec-sentences-dated.md
+explorations/run-c4/probes/vocabulary/diag-override.md
+
+== paths named in a line's prose that resolve nowhere (2) ==
+library-scalar-extension-review-probes/run-all.sh
+tests/ComprisesOwnTypeParameter.fss
+
+```
+
+## plan-moves.py
+
+`python3 /home/user/fortress/explorations/coordinator/tools/record-landing/plan-moves.py --root /home/user/fortress-landing-38 --base 85592da64`, exit 0.
+
+```
+plan-moves: 30 lines taken out of PLAN.md; PLAN-history.md gained 51 lines, under 9 headings
+  gained heading: ### Where we stand
+  gained heading: ### Pavol's answers, in the order they are needed
+  gained heading: ### Work that can start now, with no decision
+  gained heading: ### Phase 4. The switch-over
+  gained heading: ### Phase 3's candidates at its end
+  gained heading: ### Climb batch 34b, listed for his review
+  gained heading: ### Climb batch 35b, listed for his review
+  gained heading: ## Climb batch 38's landing, 2026-12-07
+  gained heading: ### Climb batch 38, listed for his review
+LOOK PLAN.md:103, under "Phase 4. The switch-over": list: it names items in (a) among open ones: 91. The line: - Q-walk, walk's work in the batch whose step gives walk the checker's static types, after the switch-over (P-12: walk runs the checker and uses the static coer
+plan-moves: pass; 1 PLAN lines to look at
+
+```
+
+## queue-check.py
+
+`python3 /home/user/fortress/explorations/coordinator/tools/record-landing/queue-check.py --root /home/user/fortress-landing-38 --base 85592da64`, exit 0.
+
+```
+queue-check: 617 items, 1 new (632); open 98, consequential 98, routine 0; pass
+
+```
+
+## lengths.py
+
+`python3 /home/user/fortress/explorations/coordinator/tools/record-landing/lengths.py --root /home/user/fortress-landing-38 --base 85592da64`, exit 0.
+
+```
+lengths: 22 entries changed
+- F-26: 1848 to 1452 characters (-396), over 600
+- F-34: 1930 to 1948 characters (+18), grew past 600
+- F-42: 644 to 945 characters (+301), grew past 600
+- F-53: 2008 to 1938 characters (-70), over 600
+- F-76: 1324 to 1456 characters (+132), grew past 600
+- F-128: 1243 to 1889 characters (+646), grew past 600
+- F-174: 2324 to 2835 characters (+511), grew past 600
+- F-240: 987 to 710 characters (-277), over 600
+- F-257: 2019 to 2214 characters (+195), grew past 600
+- F-285: 1424 to 1193 characters (-231), over 600
+- F-366: 2896 to 3075 characters (+179), grew past 600
+- F-383: 1704 to 1530 characters (-174), over 600
+- F-396: 3398 to 4207 characters (+809), grew past 600
+- F-405: 2729 to 2299 characters (-430), over 600
+- F-408: 2318 to 4657 characters (+2339), grew past 600
+- F-429: 2391 to 2820 characters (+429), grew past 600
+- F-434: 2869 to gone characters (-2869)
+- F-435: 2005 to 2043 characters (+38), grew past 600
+- F-436: 1781 to 1327 characters (-454), over 600
+- F-437: 1622 to 1670 characters (+48), grew past 600
+- F-438: none to 1020 characters (+1020), over 600
+- P-45: 1858 to 2249 characters (+391), grew past 600
+lengths: 13 already over 600 grew: F-34 (+18), F-42 (+301), F-76 (+132), F-128 (+646), F-174 (+511), F-257 (+195), F-366 (+179), F-396 (+809), F-408 (+2339), F-429 (+429), F-435 (+38), F-437 (+48), P-45 (+391)
+lengths: FACTS.md, at 85592da64 and now: 444673 to 446437 characters (+1764); 335 to 335 entries (+0); openings 46306 to 46228 characters (-78); 310 to 310 entries over 600 (+0)
+
+```
+
+## openings with a number, record.apply
+
+`python3 -c 
+import re, sys
+hit = []
+for ln in open(sys.argv[1], encoding="utf-8"):
+    m = re.match(r"- ([FP]-\d+) \*\*(.+?)\*\*", ln)
+    if m and re.search(r"\b[RPF]-\d+", m.group(2)):
+        hit.append(m.group(1)); print("%s: %s" % (m.group(1), m.group(2)))
+print("openings with a number: " + (", ".join(hit) if hit else "none"))
+sys.exit(1 if hit else 0) /home/user/fortress-landing-38/explorations/compile-ladder/climb-batch-38/record-landing/record.apply`, exit 0.
+
+```
+openings with a number: none
+
+```
+
+## git diff --stat 85592da64
+
+`git diff --stat 85592da64 -- explorations/`, exit 0.
+
+```
+ .../compile-ladder/climb-batch-38/RECORD.md        |   2 +
+ explorations/coordinator/FACTS-history.md          | 124 +++++++++++++++++++++
+ explorations/coordinator/FACTS.md                  |  40 +++----
+ explorations/coordinator/PLAN-history.md           |  72 ++++++++++++
+ explorations/coordinator/PLAN.md                   |  54 ++++-----
+ explorations/coordinator/POSITIONS-history.md      |   6 +
+ explorations/coordinator/POSITIONS.md              |   2 +-
+ explorations/coordinator/review-queue.md           |  43 ++++---
+ 8 files changed, 270 insertions(+), 73 deletions(-)
+
+```
+
