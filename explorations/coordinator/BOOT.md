@@ -2,7 +2,7 @@
 
 # Boot note
 
-**State at 17:3x UTC on 2026-12-07** (18:3x his time), rewritten whole for his question whether a /clear or /compact is safe. He cleared the session at 02:1x, gave his go for climb batch 38 at 02:1x ("Go for next climb batch!"), then said at 02:2x: "OK run autonomously. I'm going to sleep." He came back at 17:2x and gave the standing go below. The session runs on Opus. The VM last started at 09:00 UTC on 2026-12-07; the backup's last line `push=ok`.
+**State at 17:3x UTC on 2026-12-07** (18:3x his time), brought current for his question whether a /clear or /compact is safe. He cleared the session at 02:1x, gave his go for climb batch 38 at 02:1x ("Go for next climb batch!"), then said at 02:2x: "OK run autonomously. I'm going to sleep." He came back at 17:2x and gave the standing go below. The session runs on Opus. The VM last started at 09:00 UTC on 2026-12-07; the backup's last line `push=ok`.
 
 **Boot:** load `fortress-repo`, then `coordinator`, with the Skill tool, and take every step of the coordinator skill's "The boot" as it stands: step 1 is `positions-facts.sh --boot`, each slice to the last (every FACTS opening, the entries that POSITIONS cites whole), then POSITIONS whole. Then the calibration check if he is not away.
 
