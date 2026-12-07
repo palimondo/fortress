@@ -1,4 +1,4 @@
-(* An object's override overrides only the inherited declarations whose parameter types lie strictly below its own, so the object still provides its trait's declarations of the name over String, and the calls with a String run them (traits.tex, section "Method Declarations"). *)
+(* An object's override overrides only the inherited declarations whose parameter types lie strictly below its own, so the object still provides its traits' other declarations of the name, plain or generic, and the calls that only they fit run them (traits.tex, section "Method Declarations"). *)
 component OverrideKeepsOtherOverloadsWalk
 export Executable
 
@@ -13,12 +13,27 @@ object B extends A
   override g(other: Number): String = "B"
 end
 
+trait Shape comprises { Circle, Square } excludes { Number } end
+object Circle extends Shape end
+object Square extends Shape end
+trait G1
+  h[\U extends Shape\](x: U): String = "G1 generic"
+end
+trait G2
+  h(x: ZZ32): String = "G2"
+end
+object C extends { G1, G2 }
+  override h(x: Number): String = "C"
+end
+
 run(): () = do
     n: ZZ32 = 3
     assert(f(B, n), "B", "f(B, n) runs the override")
     assert(B.g(n), "B", "B.g(n) runs the override")
     assert(f(B, "s"), "A over String", "f(B, s) runs A's f over String")
     assert(B.g("s"), "A over String", "B.g(s) runs A's g over String")
+    assert(C.h(n), "C", "C.h(n) runs the override")
+    assert(C.h(Circle), "G1 generic", "C.h(Circle) runs G1's generic h, which the override does not override")
   end
 
 end
