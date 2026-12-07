@@ -1,5 +1,5 @@
 (* An object's override overrides only the inherited declarations whose parameter types lie strictly below its own, so the object still provides its trait's declarations of the name over String, and the calls with a String run them (traits.tex, section "Method Declarations"). *)
-component XXXOverrideKeepsOtherOverloadsWalk
+component OverrideKeepsOtherOverloadsWalk
 export Executable
 
 trait A
