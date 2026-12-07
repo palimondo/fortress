@@ -1,0 +1,43 @@
+I installed the consolidation in one commit, `c4bc8a518`, on `skills-2026-12-04b`. It is not pushed. The lint finds no problems in the six changed files.
+
+**The part's size:** 34,184 characters before and 16,386 after, the same as the judge's count. The part had no header comment, so I added none. I could not compare the file with `orientation.md` byte for byte, because the copy and compare commands outside the worktree needed approval. I wrote the file from the run's text instead. Its byte count is exactly 6 more than the character count, which the three 3-byte symbols (`≣`, `≡`, `≢`) explain.
+
+**The moves.** I checked every landing place before the edit, and all of them exist.
+
+| Move | Where it landed |
+|---|---|
+| M1 | `interpreter.md`, "What walk checks", first bullet, as a paragraph before "Where it reads exclusion over the whole tuple". Its pointer is in `compiler.md`'s "Overloads:" bullet. |
+| M2 | `interpreter.md`, "How walk evaluates a program", as two short paragraphs after the inference paragraph. |
+| M3 | The same first bullet, after "cover the overlap". |
+| M4 | The bullet on inherited abstract methods: "On both paths … (P-147)". |
+| M5 | `compiler.md`, "Overloads:", after the second sentence, not the first. The first two sentences state one rule, so I kept them together. |
+| M6, M7 | `library.md`: M6 in the `Index` bullet, M7 as a new bullet after the `fill` bullet. |
+| M8 | `compiler.md`, a new "Inference:" bullet before the reduction bullet. |
+| M9 | See "Decisions not taken" below. |
+| M10 | `compiler.md`, a new "Sizes:" bullet after the `comprises` bullet. |
+| M11 | The `comprises` bullet, just before its R-1173 sentence, which it leads into. The code shows that `reflect` takes a `ZZ32` (`NatReflect.fsi:31`). |
+| M12 | `interpreter.md`, as its own paragraph before walk's departures from "Numbers". Inside that paragraph, "in these ways" would have named a sentence that is not a departure. |
+| M13 | `library.md`, after the `RR64` bullet. I removed its sentences on `-3` and `h: Half`, because the new part already states both. |
+| M15 | `library.md`, in the `SUM` bullet. The walk sentences follow the existing walk sentence. |
+| M16 | `library.md`, in the api-header bullet, after its third sentence. |
+| M17 | `compiler.md`, "The compiler's prelude", as a vertical list after "Do not add a declaration". It includes the judgement's two points: `DIV` is declared in each integer type (`CompilerBuiltin.fsi:131, 175, 238, 294, 354`), and R-348. For R-348, the code confirms that `BOX` wraps, `DOT` saturates and there is no `DOTTIMES` (`CompilerBuiltin.fss:674-683`). |
+
+**The core edits**, all in `SKILL.md`:
+- **C1:** "(ledger R-591, R-612, R-587)" replaces the pointer to "Static parameters".
+- **C2:** "The record calls these types the tower, though they do not nest." It is in the "Numbers are siblings" bullet.
+- **C3:** the definition of a clause form is in "Loops and reductions are library code."
+- **C4:** step 5 of "The phases" now ends "Walk will run it after the switch-over (P-12)."
+
+The line for the part in "The parts" and the description were updated together. The description now ends its pointer with "…whole: revived Fortress's rules where they differ from the team's Fortress and from the languages that you know." It grew from 1,165 to 1,271 characters, and it was already long before this change.
+
+**`sources.md`:** I added a dated section, "The consolidated orientation, 2026-12-06", at the end of the file. The file's dated history runs in time order, and the part's earlier consolidation of 2026-10-22 has its own section in that history. The new section maps each heading to its old entries and their lines, and lists each move, core edit and placement choice.
+
+**Decisions not taken:**
+- **M9 and D1.** The disposition says "Three `where` forms are built (P-151)" should lead the bullet. That would conflict with your rule against saying both "three forms" and the sentence on a trait's own constraint. So the bullet now names the function's own constraint as "one of the `where` forms that P-151 names as built", with no count, and keeps the trait's-own sentence. D1 stays open. The alternatives were to drop "three" from the new part's own heading, or to settle D1 in the record.
+- **The bullet labels for M8 and M10.** These are labelled bullets under "The checker's gaps", but they state rules, not gaps. The disposition placed them there. The alternative was a new section in `compiler.md`.
+
+**Not done here:**
+- Item 5 of the judgement asks to land the regression quiz's uncommitted edits (`tools/orientation/regression/key.md` and `questions.md`) with the install. They are in `/home/user/fortress`, outside my worktree and outside this task, so they still need to be landed.
+- The cold read of the installed part has not been made yet. The README asks for it after the install.
+---
+session 34a20972-9a90-40ef-8cd2-e522f62e039a turns 75 cache writes 144230 reads 4878929 output 37625 labels {'ephemeral_1h_input_tokens': 144152, 'ephemeral_5m_input_tokens': 0}

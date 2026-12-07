@@ -1,0 +1,65 @@
+I fixed all five high flags, 13 of the 14 medium flags and 10 of the 19 low flags, in one commit, `bda55b250`, on top of `c4bc8a518`. It is not pushed. The lint finds no problems in the seven changed files.
+
+**Size:** the revival part is now 17,620 characters, about 120 over the 17,500 cap. To get that close, I took back two low fixes, R7 and R8, which would have added about 100 more. Every other high and medium fix is in.
+
+**SKILL.md**
+- **S1:** declined. The coordinator ordered this line as C4. It also stops a worker from treating walk's missing type check as a defect to fix.
+- **S2:** fixed. Walk's three `Bottom` cases (R-591, R-612, R-587) are now a list in `interpreter.md`, "How walk evaluates a program". The core points there.
+
+**revival-changes.md**
+- **R1:** fixed. It now says "the revised specification, `Specification/`".
+- **R2:** fixed. A path that departs from a rule has a defect, and a difference between the two paths is a defect, not a rule.
+- **R3:** fixed, by your ruling. Each both-path rule now has one line in its section, with a pointer to the area part that keeps the detail:
+  - P-152 in "Dispatch and overloading";
+  - P-60, P-147 and P-154 in "Traits and objects";
+  - P-48, P-51 and P-55 in "Static parameters";
+  - the return type taken from the api in "Implementation limits".
+- **R4:** fixed in `tests-writing.md`, "How a defect is recorded". Items 2 and 3 now count a rule of this part as settling a case, as the specification does.
+- **R5:** fixed. The prelude's gaps now name both sections and `=` over `Any`.
+- **R6:** fixed. The return type must be a subtype of the other's.
+- **R7:** taken back for the size cap. The `f(self, …)` example is about 65 characters.
+- **R8:** taken back for the size cap. `SKILL.md` already uses "meet" the same way.
+- **R9:** fixed. The heading keeps "and sizes", and the section now opens with P-55's line. The pointer at `compiler.md:136` (now line 148) names this heading too.
+- **R10, R11:** fixed. A method's condition on its trait's parameters is added, and so is the `AnyList` example.
+- **R12:** fixed. The "Not settled" label is gone. The line keeps R-1064 and ends with "Check that each name in a tuple arm names a type."
+- **R13:** declined. The radix form is in `library.md`, and this part names that place.
+- **R14:** fixed. "In a program for both paths, write the static argument there."
+- **R15:** fixed. The definition of a clause form is cut here and stays in `SKILL.md`, because the record uses the term.
+- **R16:** fixed. I cut `library.md`'s pointer back to this part.
+- **R17:** fixed. It now says "Inference of a parameter's type is not built."
+- **R18:** fixed in the area parts, where each reader looks:
+  - the `Maybe` condition (R-746) and the join of a tuple's elements are in `interpreter.md`;
+  - `array1` and `array2` at a program's own number type are in `library.md`.
+- **R19:** only the two workarounds are restored. R-1083 is in `interpreter.md`'s departures from "Numbers", and R-1007 is in `library.md`'s `SUM` bullet. The other rows raise an error, so the ledger search finds them.
+
+**compiler.md**
+- **C1:** fixed. The prelude list now names `revival-changes.md` and `library.md`.
+- **C2:** fixed. The `ZZ32` power at a negative exponent and the base 0 are restored.
+- **C3:** fixed. The operators are named, checked against the code:
+  - `BOXPLUS`, `BOXMINUS`, `BOXDOT` and `BOXCROSS` wrap;
+  - `DOTPLUS`, `DOTMINUS` and `DOTCROSS` saturate in the prelude, where the one library's `DOTPLUS`, `DOTMINUS` and `DOTTIMES` wrap;
+  - the prelude declares no `DOTTIMES`.
+- **C4:** met by one principle. The section now opens: "Each bullet gives the checker's rule where the gaps need it, then its gaps, where it has any." I did not retitle the section, because many pointers name "The checker's gaps".
+- **C5:** met by the P-152 line in the revival part. The detail stays in `interpreter.md`, by your ruling.
+- **C6:** fixed. The pointer now says the section "defines a self-typed trait".
+- **C7:** fixed, and D1 stays open. The bullet now reads "the checker checks … at the call (P-151)", with no count of the forms.
+- **C8:** fixed in the revival part's P-51 line: write the call's static arguments in a program for both paths (R-705).
+- **C9:** declined. "Runs only under walk" is the claim the disposition chose not to carry. F-129 says such a size runs compiled, except through the opening of `NatParam`, and the bullet's R-1173 sentence already gives that limit.
+
+**interpreter.md**
+- **I1:** the P-60 detail stays here, with a line in the revival part. The ambiguous "it" now reads "walk checks".
+- **I2:** fixed. R-999 and R-1221 are restored as a two-case list.
+- **I3:** the P-147 line is in the revival part, and R-725 is added to `compiler.md`'s "Inheritance:" bullet.
+
+**library.md**
+- **L1:** fixed. It names the four reductions whose bound names their parameter, and says that the checker takes the bound of any other.
+- **L2:** fixed. "then" is cut.
+- **L3:** fixed. The checker gives a call's argument an expected type only where the call fails without one.
+- **L4:** fixed. Walk's departures R-774 and R-1211 are added, and the revival part points here.
+- **L5:** fixed. The rule moved to the revival part's "Implementation limits".
+
+The other gotchas on your list are handled above: `mk()` under walk (C8), the compiled `ZZ32` power (C2), the `Maybe` condition and the join (R18), and walk's order of tuples and lists (L4).
+
+`sources.md` has a new dated section, "The cold read of the orientation's install, 2026-12-07", with one line for each change.
+---
+session 34a20972-9a90-40ef-8cd2-e522f62e039a turns 53 cache writes 45499 reads 2826111 output 26306 labels {'ephemeral_1h_input_tokens': 45471, 'ephemeral_5m_input_tokens': 0}
