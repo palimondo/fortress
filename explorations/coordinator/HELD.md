@@ -2,6 +2,11 @@
 
 # Held list
 
+## Held in chat (2026-12-07)
+
+- 00:5x **His lean on item 616 is now strong: option 2 of the ask (strike the six api lines, and one exact declaration per api promise), not yet his go.** His words: "I am strongly leaning towards 2."
+- 00:5x **His rebuke: the coordinator built an architectural dilemma (which export rule, a forwarder in the code generator) over a failure to clean up a few stale declarations in the api.** His words: "I think you have shown stunning lack of good judgement and common sense, constructing an architectural dilemma over a failure to clean up few stale declarations from the API declaration." The coordinator's reading, not his words: before framing a fork or proposing machinery, find out why the thing exists (its archaeology), and treat a leftover as a cleanup. For the skill writer: `coordinator` `SKILL.md`, "The standing goal" (the analyst who finds out what happened and why) and "Talking to the curator", the ask's probes; the boot note's "How to talk to him" holds it meanwhile.
+
 ## Held in chat (2026-12-06)
 
 - 23:2x **His leaning on item 616 (R-1098), not yet a decision: option 1 with no forwarder, and the api's `print`, `println` and `errorPrintln` at `Number` and `Boolean` struck.** His words: "Why would the interface require separate print functions for numbers and booleans? Isn't it customary that the type has a way to convert itself to string, and that's what these printing functions use? ... I really find it very sketchy what you are trying to get me to do. I'm leaning option 1, just like not even providing the forwarder. I would strike those. I would lean striking the print lines for number and boolean." He asked for an archaeology of why the team put them in the api, the evidence gathered in one file, and a Fable review of it.
