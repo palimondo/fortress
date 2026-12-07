@@ -1,5 +1,5 @@
 (* A typecase clause whose pattern nests a tuple at an element of type Any is reachable. *)
-component XXXTypecaseNestedTupleUnderAny
+component TypecaseNestedTupleUnderAny
 export Executable
 
 inner(a: Any, b: Any): String =

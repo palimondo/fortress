@@ -303,11 +303,17 @@ trait Misc { self: STypeChecker with Common with Functionals =>
            collected.foldRight(List[(Id,Type)]()){ (pair, idty_list) => pair._2 ::: idty_list})
 
         case None => // tuple pattern
-          if ((ps.length != expr_size) || !isTupleType) {
+          // a value of a type that is no tuple type, as Any, can be a tuple of
+          // the pattern's size where its type does not exclude one
+          val anyTuple = NF.makeTupleType(NU.getSpan(tp), toJavaList(ps.map(_ => Types.ANY.asInstanceOf[Type])))
+          val mayBeTuple = !isTupleType && ps.length > 1 &&
+                           self.analyzer.excludes(expr_type, anyTuple) != True
+          if (!mayBeTuple && ((ps.length != expr_size) || !isTupleType)) {
             signal(tp, "The typecase clause, " + pattern + ", is unreachable.")
             (expr_type, List())
           } else {
-            val eltTypes = toList(expr_type.asInstanceOf[TupleType].getElements)
+            val eltTypes = if (mayBeTuple) toList(anyTuple.getElements)
+                           else toList(expr_type.asInstanceOf[TupleType].getElements)
             val collected = (ps zip eltTypes).map(getBoundIdWithType)
             (normalize(NF.makeMaybeTupleType(NU.getSpan(tp), toJavaList(collected.map(_._1)))),
              collected.foldRight(List[(Id,Type)]()){ (pair, idty_list) => pair._2 ::: idty_list})
