@@ -23,6 +23,7 @@ import com.sun.fortress.compiler.index.Method
 import com.sun.fortress.compiler.index.ObjectTraitIndex
 import com.sun.fortress.compiler.index.TraitIndex
 import com.sun.fortress.compiler.Types
+import com.sun.fortress.compiler.WellKnownNames
 import com.sun.fortress.exceptions.StaticError.errorMsg
 import com.sun.fortress.nodes._
 import com.sun.fortress.nodes_util.{ExprFactory => EF}
@@ -180,20 +181,24 @@ trait Misc { self: STypeChecker with Common with Functionals =>
     // Expression in each subclause of ensures clause has type Boolean.
     // The expression in the provided subclause of an ensures clause subclause
     // is of type Boolean.
-    case SContract(info, requiresC, ensures, invariants) => {
+    // outcome is in scope of an ensures subclause's expression only, not of the
+    // requires clause, a provided subclause or the invariant clause
+    // (functions.tex, "Function Contracts").
+    case c@SContract(info, requiresC, ensures, invariants) => {
       val msg1 = "A requires clause"
       val msg2 = "An ensures clause"
       val msg3 = "A provided clause"
+      val noOutcome = this.extendWithout(c, Set(NF.makeId(NU.getSpan(c), WellKnownNames.outcome)))
       val newRequires =
-        requiresC.map(_.map(checkExpr(_, Types.BOOLEAN, errorString(msg1))))
+        requiresC.map(_.map(noOutcome.checkExpr(_, Types.BOOLEAN, errorString(msg1))))
       val newEnsures =
         ensures.map(_.map(ec => ec match {
                           case SEnsuresClause(info, post, pre) =>
                             SEnsuresClause(info, checkExpr(post, Types.BOOLEAN,
                                                            errorString(msg2)),
-                                           pre.map(checkExpr(_, Types.BOOLEAN,
-                                                             errorString(msg3))))}))
-      SContract(info, newRequires, newEnsures, invariants.map(_.map(checkExpr)))
+                                           pre.map(noOutcome.checkExpr(_, Types.BOOLEAN,
+                                                                       errorString(msg3))))}))
+      SContract(info, newRequires, newEnsures, invariants.map(_.map(noOutcome.checkExpr(_))))
     }
 
     case _ => throw new Error(errorMsg("Not yet implemented: ", node.getClass))

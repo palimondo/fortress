@@ -1,0 +1,11 @@
+(* outcome is in scope only of an ensures clause's expression before its provided subclause, so a requires clause, a provided subclause and an invariant clause that name it are refused (functions.tex, section "Function Contracts"). *)
+component XXXOutcomeOutsideEnsures
+export Executable
+
+inRequires(x: ZZ32): ZZ32 requires { outcome > 0 } = x
+inProvided(x: ZZ32): ZZ32 ensures { true provided outcome > 0 } = x
+inInvariant(x: ZZ32): ZZ32 invariant { outcome } = x
+
+run(): () = println(inRequires(3) + inProvided(3) + inInvariant(3))
+
+end
