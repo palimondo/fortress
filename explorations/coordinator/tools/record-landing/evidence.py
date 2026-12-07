@@ -623,18 +623,22 @@ def plan_md():
             out.append('- PLAN.md:%d, under "%s", %d characters, names %s: %s' % (i, path[i], len(ln), describe(ents, rows), ' | '.join(sentences_at(ln, spans))))
     if not n:
         out.append('None.')
-    code, looks = run(['python3', os.path.join(HERE, 'plan-moves.py'), '--root', WT, '--base', AT, '--stale-at', AT], limit=None)
+    code, looks = run(['python3', os.path.join(HERE, 'plan-moves.py'), '--root', WT, '--base', AT, '--stale-at', AT, '--since', BASE], limit=None)
     if code == 0 and len(looks) > STALE_CHARS:
         write('plan-stale.txt', looks)
         cut = looks[:STALE_CHARS].rsplit('\n', 1)[0]
-        looks = cut + '\n... (cut at %d of %d characters, %d of %d LOOK lines; the whole list is `plan-stale.txt` in this folder)' % (
-            len(cut), len(looks), cut.count('\nLOOK ') + cut.startswith('LOOK '), looks.count('\nLOOK ') + looks.startswith('LOOK '))
-    out += ['', '## The lines that look stale at %s' % AT, '',
-            'From `plan-moves.py --stale-at %s`. Each line: its place, why it looks stale, and its first words. '
-            '"settled": its own review-queue item is in (a). "list": a list of items that names a settled one, or that '
-            'differs from the queue\'s list that it names. "finding": a commit that changes the tree names the review '
-            'finding that the line holds, so a half of it may be built. Each is a change for `owed.md`: stale, built or '
-            'answered, or weight none with the reason that it stays.' % AT, '',
+        count = lambda t: len(re.findall(r'^(?:DONE|LOOK) ', t, re.M))
+        looks = cut + '\n... (cut at %d of %d characters, %d of %d DONE and LOOK lines; the whole list is `plan-stale.txt` in this folder)' % (
+            len(cut), len(looks), count(cut), count(looks))
+    out += ['', '## The finished lines, and the lines that look stale, at %s' % AT, '',
+            'From `plan-moves.py --stale-at %s --since %s`. Each line: its place, its kind, and its first words. A `DONE` line '
+            'is finished and goes to PLAN-history, since `plan-moves.py` fails each one left in PLAN: "landed", a batch\'s line '
+            'in the landed form; "settled", its own review-queue item is in (a), whether or not a cleanup marked it; "empty", '
+            'a heading of the parked lists with no list line under it. A `LOOK` line may be finished: "list", a list of items '
+            'that names a settled one, or that differs from the queue\'s list that it names; "finding", a commit that changes '
+            'the tree names the review finding that the line holds, so a half of it may be built; "rows", every row that it '
+            'names is closed, one by this batch. Each is a change for `owed.md`: a `DONE` line moved, with its kind; a `LOOK` '
+            'line stale, built or answered, or weight none with the reason that it stays.' % (AT, BASE), '',
             looks if code == 0 else 'plan-moves.py failed: %s' % looks]
     return '\n'.join(out)
 
