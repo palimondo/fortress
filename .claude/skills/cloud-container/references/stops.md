@@ -52,6 +52,8 @@ Any process stop kills and keeps what `fortress-repo`'s `references/session.md` 
 
 A new session is not a process stop. It starts on a fresh machine and cannot resume another session's run. Only its pushed work and the files of the repository carry over.
 
+A /clear is neither a process stop nor a new session: it keeps the process, so a Workflow run that it hung can resume (`coordinator`, `references/delegating.md`).
+
 ## Check-ins, for the coordinating session
 
 Check-ins keep the session busy across a long run. Each wake falls inside the main session's one-hour prompt cache, so it reads the cache instead of writing the whole context again. Each turn's end also runs the transcript backup (`hooks.md`).

@@ -132,3 +132,7 @@ From `cold-read-2.md` (the coordinator's scratchpad, `skill-outline/checks/`), w
 
 - `SKILL.md`, "Rules for every agent": in a cloud container, the session's permission check refuses the deletion of a branch on GitHub; the curator deletes branches from a session on the curator's own machine. The refusals: the coordinator's boot note and held list of 2026-11-03 and 2026-11-06. The curator's comments on the page of skill drafts, 2026-11-07: at 06:13 UTC, "This is a work of the cloud container."; at 06:15 UTC, "Again, this is a problem in cloud container only. I have a session like this on my machine, where I do the occasional branch clean-up. Let's not handicap such Claude Code session with incorrect info."
 - The cold read of `1090f1ecf`, 2026-11-07; settled by the coordinator: the fact as observed, not whose check it is; an action beside it, no try and no retry with another tool; "Ask nobody to delete a branch" for every session, since the curator's rule is not the cloud's; "a cloud container", the skill's own term.
+
+## A /clear, 2026-12-07
+
+- `stops.md`, "What a stop kills and keeps here": a /clear keeps the process and is no new session, so a hung Workflow run resumes after it. The coordinating session's observation of 2026-12-07, 17:38 to 17:46 UTC, seen once.
