@@ -6873,58 +6873,10 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                     TypeArg sta_ta = (TypeArg) sta;
                     Type t = sta_ta.getTypeArg();
                     if (t instanceof TupleType) {
-                    	TupleType tt = (TupleType) t;
-                        List<Type> tupleElts = tt.getElements();
-                        
-                        if (tupleElts.size() == 0) {
-                            // need to get field_type right
-                            String void_rttic = Naming.stemClassToRTTIclass(NamingCzar.internalFortressVoid);
-                            mv2.visitFieldInsn(GETSTATIC, void_rttic, Naming.RTTI_SINGLETON, Naming.RTTI_CONTAINER_DESC);                                           
-                        } else {
-                            for (Type it : tupleElts) {
-                                if (it instanceof TraitType) {
-                                    generateTraitTypeReference(mv2,(TraitType) it, rttiClassName, spns);
-                                } else if (it instanceof VarType) {
-                                    generateVarTypeReference(mv2,(VarType) it, rttiClassName, spns);
-                                } else if (it instanceof AnyType) {
-                                    generateAnyTypeReference(mv2, (AnyType) it, rttiClassName, spns);
-                                } else {
-                                    generateTypeReference(mv2,rttiClassName, null, Collections.<StaticArg>emptyList(), spns);
-                                }
-                            }
-                            String rttiClass = Naming.tupleRTTIclass(tupleElts.size());
-                            String tupleFactorySig = InstantiatingClassloader.jvmSignatureForNTypes(tupleElts.size(),
-                                    Naming.RTTI_CONTAINER_TYPE, Naming.RTTI_CONTAINER_DESC); 
-                            mv.visitMethodInsn(INVOKESTATIC, rttiClass, "factory", tupleFactorySig);
-                        }
+                        generateTupleTypeReference(mv2, (TupleType) t, rttiClassName, spns);
                         continue;
                     } else if (t instanceof ArrowType) {
-                        ArrowType at = (ArrowType) t;
-                        Type dom = at.getDomain();
-                        
-                        //upack the tuple input since RTTI counts each part of the tuple as a separate input
-                        List<Type> arrowTypeParts = new ArrayList<Type>();
-                        if (dom instanceof TupleType)
-                        	arrowTypeParts.addAll(((TupleType) dom).getElements());
-                        else
-                        	arrowTypeParts.add(dom);
-                        arrowTypeParts.add(at.getRange());
-                        
-                        for (Type it : arrowTypeParts) {
-                        	if (it instanceof TraitType) {
-                        		generateTraitTypeReference(mv2,(TraitType) it, rttiClassName, spns);
-                        	} else if (it instanceof VarType) {
-                        		generateVarTypeReference(mv2,(VarType) it, rttiClassName, spns);
-                        	} else if (it instanceof AnyType) {
-                        		generateAnyTypeReference(mv2, (AnyType) it, rttiClassName, spns);
-                        	} else {
-                        		generateTypeReference(mv2,rttiClassName, null, Collections.<StaticArg>emptyList(), spns);
-                        	}
-                        }
-                        String rttiClass = Naming.arrowRTTIclass(arrowTypeParts.size());
-                        String arrowFactorySig = InstantiatingClassloader.jvmSignatureForNTypes(arrowTypeParts.size(),
-                                Naming.RTTI_CONTAINER_TYPE, Naming.RTTI_CONTAINER_DESC); 
-                        mv.visitMethodInsn(INVOKESTATIC, rttiClass, "factory", arrowFactorySig);
+                        generateArrowTypeReference(mv2, (ArrowType) t, rttiClassName, spns);
                         continue;
                         
                     } else if (t instanceof SelfType) {
@@ -7003,6 +6955,59 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         return al;
     }
 
+
+    /* A tuple static argument: its elements' RTTIs, then its tuple RTTI's factory. */
+    private void generateTupleTypeReference(CodeGenMethodVisitor mv2, TupleType tt, String rttiClassName, HashSet<String> spns) {
+        List<Type> tupleElts = tt.getElements();
+        if (tupleElts.size() == 0) {
+            // need to get field_type right
+            String void_rttic = Naming.stemClassToRTTIclass(NamingCzar.internalFortressVoid);
+            mv2.visitFieldInsn(GETSTATIC, void_rttic, Naming.RTTI_SINGLETON, Naming.RTTI_CONTAINER_DESC);
+        } else {
+            for (Type it : tupleElts)
+                generateElementTypeReference(mv2, it, rttiClassName, spns);
+            String rttiClass = Naming.tupleRTTIclass(tupleElts.size());
+            String tupleFactorySig = InstantiatingClassloader.jvmSignatureForNTypes(tupleElts.size(),
+                    Naming.RTTI_CONTAINER_TYPE, Naming.RTTI_CONTAINER_DESC);
+            mv2.visitMethodInsn(INVOKESTATIC, rttiClass, "factory", tupleFactorySig);
+        }
+    }
+
+    /* An arrow static argument: the RTTIs of its domain's elements and its range, then its arrow RTTI's factory. */
+    private void generateArrowTypeReference(CodeGenMethodVisitor mv2, ArrowType at, String rttiClassName, HashSet<String> spns) {
+        Type dom = at.getDomain();
+        //upack the tuple input since RTTI counts each part of the tuple as a separate input
+        List<Type> arrowTypeParts = new ArrayList<Type>();
+        if (dom instanceof TupleType)
+            arrowTypeParts.addAll(((TupleType) dom).getElements());
+        else
+            arrowTypeParts.add(dom);
+        arrowTypeParts.add(at.getRange());
+        for (Type it : arrowTypeParts)
+            generateElementTypeReference(mv2, it, rttiClassName, spns);
+        String rttiClass = Naming.arrowRTTIclass(arrowTypeParts.size());
+        String arrowFactorySig = InstantiatingClassloader.jvmSignatureForNTypes(arrowTypeParts.size(),
+                Naming.RTTI_CONTAINER_TYPE, Naming.RTTI_CONTAINER_DESC);
+        mv2.visitMethodInsn(INVOKESTATIC, rttiClass, "factory", arrowFactorySig);
+    }
+
+    /* An element of a tuple or arrow static argument, built as such a static argument is,
+     * a tuple or an arrow among them. */
+    private void generateElementTypeReference(CodeGenMethodVisitor mv2, Type it, String rttiClassName, HashSet<String> spns) {
+        if (it instanceof TraitType) {
+            generateTraitTypeReference(mv2, (TraitType) it, rttiClassName, spns);
+        } else if (it instanceof VarType) {
+            generateVarTypeReference(mv2, (VarType) it, rttiClassName, spns);
+        } else if (it instanceof AnyType) {
+            generateAnyTypeReference(mv2, (AnyType) it, rttiClassName, spns);
+        } else if (it instanceof TupleType) {
+            generateTupleTypeReference(mv2, (TupleType) it, rttiClassName, spns);
+        } else if (it instanceof ArrowType) {
+            generateArrowTypeReference(mv2, (ArrowType) it, rttiClassName, spns);
+        } else {
+            throw new CompilerError("Only handling some static args of generic types in extends clause");
+        }
+    }
 
     private void generateTraitTypeReference(CodeGenMethodVisitor mv2, TraitType tt, String rttiClassName, HashSet<String> spns) {
         List<StaticArg> tt_sa = tt.getArgs();
