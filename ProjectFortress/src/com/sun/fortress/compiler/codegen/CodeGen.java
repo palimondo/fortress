@@ -345,6 +345,38 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 			return Collections.unmodifiableList(fieldInitializers);
 		}
     }
+
+    /* The fields of one tuple binding whose right side is no tuple expression of as many
+     * elements: the right side's value, a tuple on the stack, gives each field its element. */
+    private class TupleBindingFields extends VarCodeGen {
+        private final List<VarCodeGen> fields;
+
+        TupleBindingFields(List<VarCodeGen> fields, TupleType type) {
+            super("(tuple binding)", type);
+            this.fields = fields;
+        }
+
+        public void pushValue(CodeGenMethodVisitor mv) {
+            throw new CompilerError("The fields of a tuple binding are read one at a time.");
+        }
+
+        public void assignValue(CodeGenMethodVisitor mv) {
+            TupleType type = (TupleType) fortressType;
+            String tuple_desc = NamingCzar.makeTupleDescriptor(type, thisApi(), false);
+            String[] element_descs = NamingCzar.makeTupleElementDescriptors(type, thisApi());
+            for (int i = 0; i < fields.size(); i++) {
+                mv.visitInsn(DUP);
+                mv.visitMethodInsn(INVOKEINTERFACE, tuple_desc,
+                                   InstantiatingClassloader.TUPLE_TYPED_ELT_PFX + (Naming.TUPLE_ORIGIN + i),
+                                   "()" + Naming.internalToDesc(element_descs[i]));
+                fields.get(i).assignValue(mv);
+            }
+            mv.visitInsn(POP);
+        }
+
+        public void outOfScope(CodeGenMethodVisitor mv) {
+        }
+    }
     
     /**
      * 
@@ -5378,6 +5410,14 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                final VarDecl vd = (VarDecl) d;
                final CodeGen cg = this;
          	   int numDecls = vd.getLhs().size();
+               // A tuple binding whose right side is no tuple expression of as many elements
+               // evaluates its right side once, and each field takes its element of the value,
+               // as each variable of such a local binding does (forLocalVarDecl).
+               Expr wholeInit = vd.getInit().isSome() ? vd.getInit().unwrap() : null;
+               List<VarCodeGen> tupleFields =
+                   numDecls != 1 && wholeInit != null &&
+                   !(wholeInit instanceof TupleExpr && ((TupleExpr) wholeInit).getExprs().size() == numDecls)
+                   ? new ArrayList<VarCodeGen>() : null;
                for(int i = 0; i < numDecls; i++) {
          		   LValue l = vd.getLhs().get(i);
          		   String fieldName = l.getName().getText();
@@ -5405,17 +5445,21 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
          		   if (vd.getInit().isNone()) sayWhat(vd, "no initializer for declared field(s)");
          		   Expr init = vd.getInit().unwrap();
          		   
-         		   if (numDecls != 1 && init instanceof TupleExpr) {
-         			   List<Expr> tupleExprs = ((TupleExpr)init).getExprs();
-         			   if ( tupleExprs.size() != numDecls)
-         				   sayWhat(vd, "incorrect initialization for declared fields tuple");
-         			   init = tupleExprs.get(i);
+         		   if (tupleFields != null) {
+         			   tupleFields.add(inCell ? cellVcg.firstWrite() : fieldVcg);
+         		   } else {
+         			   if (numDecls != 1 && init instanceof TupleExpr)
+         				   init = ((TupleExpr)init).getExprs().get(i);
+         			   initCodeGen.instanceFields.put(inCell ? cellVcg.firstWrite() : fieldVcg, init);
          		   }
-         		   initCodeGen.instanceFields.put(inCell ? cellVcg.firstWrite() : fieldVcg, init);
-         		   
+
          		   //3) add field to scope for method codegen
          		   addStaticVar(fieldVcg);
                 }
+               if (tupleFields != null)
+                   initCodeGen.instanceFields.put(
+                       new TupleBindingFields(tupleFields, (TupleType) wholeInit.getInfo().getExprType().unwrap()),
+                       wholeInit);
             }
          }
         
