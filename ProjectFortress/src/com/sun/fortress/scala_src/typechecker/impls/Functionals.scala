@@ -1014,11 +1014,31 @@ trait Functionals { self: STypeChecker with Common =>
           })
         Some(analyzer.meet(top.map(_._1.arrow.getRange)))
       else None
-    // The first candidate no other is more specific than, or the first where
-    // each has one more specific.
+    // Of the most specific candidates, one declaration met twice, as through
+    // an api and an import, counts once.
+    def sameDeclaration(a: Ranked, b: Ranked) = (declarationSpan(a), declarationSpan(b)) match {
+      case (Some(f), Some(g)) => f == g
+      case _ => false
+    }
+    def distinctOf(top: List[Ranked]) =
+      top.foldLeft(List[Ranked]())((ds, c) => if (ds.exists(sameDeclaration(_, c))) ds else ds :+ c)
+    // The one that the rules order above every other: by its declaration's
+    // parameter types as declared, self at its trait's type and a dotted
+    // method's receiver among them, a declaration with static parameters on
+    // its declared domain, with no static argument inferred
+    // (overloading.tex, "Overloading Resolution"; P-45).
+    def above(a: Ranked, b: Ranked) = coercions.moreSpecificDeclared(declaredOf(a), declaredOf(b))
+    def decide(distinct: List[Ranked]): Option[Ranked] =
+      if (distinct.size == 1) distinct.headOption
+      else if (distinct.exists(counted)) None
+      else distinct.find(c => distinct.forall(d => (d eq c) || above(c, d)))
+    // The type of the call that the candidates resolve to: the decided
+    // declaration's, else P-60's tie's, else the first candidate no other is
+    // more specific than, or the first where each has one more specific.
     def callType(cs: List[Ranked]): Type = {
       val top = minimal(cs)
-      tieType(top).getOrElse(top.headOption.getOrElse(cs.head)._1.arrow.getRange)
+      decide(distinctOf(top)).map(_._1.arrow.getRange).orElse(tieType(top)).
+        getOrElse(top.headOption.getOrElse(cs.head)._1.arrow.getRange)
     }
     def kept(es: Attempt, coerce: Boolean) = holds(es, coerce) && context.forall(c =>
       coercions.substitutableFor(callType(candidatesOf(es)), c))
@@ -1165,23 +1185,8 @@ trait Functionals { self: STypeChecker with Common =>
       }
     }
 
-    // Of the most specific candidates, one declaration met twice, as through
-    // an api and an import, counts once.
-    def sameDeclaration(a: Ranked, b: Ranked) = (declarationSpan(a), declarationSpan(b)) match {
-      case (Some(f), Some(g)) => f == g
-      case _ => false
-    }
-    val distinct = top.foldLeft(List[Ranked]())((ds, c) => if (ds.exists(sameDeclaration(_, c))) ds else ds :+ c)
-    // The one that the rules order above every other: by its declaration's
-    // parameter types as declared, self at its trait's type and a dotted
-    // method's receiver among them, a declaration with static parameters on
-    // its declared domain, with no static argument inferred
-    // (overloading.tex, "Overloading Resolution"; P-45).
-    def above(a: Ranked, b: Ranked) = coercions.moreSpecificDeclared(declaredOf(a), declaredOf(b))
-    val decided: Option[Ranked] =
-      if (distinct.size == 1) distinct.headOption
-      else if (distinct.exists(counted)) None
-      else distinct.find(c => distinct.forall(d => (d eq c) || above(c, d)))
+    val distinct = distinctOf(top)
+    val decided: Option[Ranked] = decide(distinct)
     // A tie among declarations whose declared domains are equivalent, which
     // the No Duplicates Rule refuses: the overloading check judges it, and its
     // refusal is the one reported, since StaticChecker reports the errors of

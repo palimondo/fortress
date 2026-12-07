@@ -1,0 +1,4 @@
+# The pair that breaks the Return Type Rule, the generic at a bare parameter written first, is refused by that rule.
+tests=TieErrorOrderA
+compile
+compile_err_contains=should be a subtype of the
