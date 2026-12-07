@@ -1,0 +1,4 @@
+# A component's own operator at the parameter types of the library's XOR is refused as a duplicate of it.
+tests=OwnOperatorAtLibraryTypes
+compile
+compile_err_contains=There are multiple declarations of XOR
