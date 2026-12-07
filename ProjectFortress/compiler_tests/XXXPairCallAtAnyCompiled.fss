@@ -1,0 +1,21 @@
+(* A pair-valued call written as the argument of a parameter of type Any passes the pair to the callee, compiled (types-vals-vars.tex, section "Tuple Types"). *)
+component XXXPairCallAtAnyCompiled
+export Executable
+
+show(x: Any): String =
+  typecase x of
+    (ZZ32, ZZ32) => "a pair"
+    ZZ32 => "a ZZ32"
+    else => "other"
+  end
+
+pairOf(n: ZZ32): (ZZ32, ZZ32) = (n, n + 1)
+
+run(): () = do
+  k: ZZ32 = 1
+  println("REACHED")
+  assert(show(pairOf(k)), "a pair", "the callee receives the pair")
+  println("PASS")
+end
+
+end
