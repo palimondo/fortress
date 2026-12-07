@@ -1,0 +1,26 @@
+(* A generic dotted method beside a plain one of one name whose parameter types lie inside the generic one's declared domain at a trait type is a valid overloading, and each call runs the more specific declaration that applies. *)
+component XXXGenericMethodBesidePlainAtTraitWalk
+export Executable
+
+object O
+    g[\U\](x: U): String = "generic"
+    g(x: Number): String = "number"
+end
+
+trait Tr
+    m[\U, V\](x: U, y: V): String = "generic"
+end
+
+object Ob extends Tr
+    m(x: ZZ32, y: String): String = "plain"
+end
+
+run(): () = do
+    n: ZZ32 = 3
+    assert(O.g(n), "number", "a ZZ32 runs the plain method at Number")
+    assert(O.g("s"), "generic", "a String runs the generic method")
+    assert(Ob.m(n, "s"), "plain", "a ZZ32 and a String run the plain method")
+    assert(Ob.m("s", n), "generic", "a String and a ZZ32 run the inherited generic method")
+end
+
+end

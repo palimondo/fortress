@@ -1,0 +1,8 @@
+(* The component of two declarations of choose whose meet an imported declaration covers, which never refers to choose. *)
+component ImportedCoverExportedChoose
+import ImportedCoverMeetRuleTraits.{...}
+import ImportedCoverMeetRuleChoose.{ choose }
+export ImportedCoverExportedChoose
+choose(s: S): String = "the exported body at S"
+choose(t: T): String = "the exported body at T"
+end

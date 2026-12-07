@@ -119,7 +119,7 @@ No sentence of the specification names R-1109, R-1146 or R-723, and none states 
 
 - Each row's fix by file and member: R-1109 `Constructor.finishInitializing` and `accumulateEnvMethods` (`47238563d`); R-1126 and R-760 `GenericMethod.finishInitializing` (`cf02f87f6`); R-1146 `BuildTopLevelEnvironments.for_RewriteFnOverloadDecl` pass 2 and `OverloadedFunction.checkedWithImports` with its check in `finishInitializingSecondPart` (`91069defd`); R-744 `DottedMethodApplication.genericOverloadsAt` and `typeApply` (`9dd37a250`).
 - Expected failures promoted, old name to new: `XXXOverrideKeepsOtherOverloadsWalk` to `OverrideKeepsOtherOverloadsWalk`; `XXXAsIfGenericMethodOverloadsWalk` to `AsIfGenericMethodOverloadsWalk`; `XXXDispatchGenericMethodBesidePlain` to `DispatchGenericMethodBesidePlain`; `XXXgenericMethod1`, `2`, `3` to `GenericMethodBesideAbstract1`, `2`, `3`; `XXXGenericFunctionalMethodBesidePlainWalk` to `GenericFunctionalMethodBesidePlainWalk`. Tests written plain and turned into expected failures: `ImportsDuplicateSignatureWalk` to `XXXImportsDuplicateSignatureWalk`, `OnDemandImportsMeetWalk` (promoted in `99e56576a`) back to `XXXOnDemandImportsMeetWalk`.
-- A row not small: R-1147, and R-1267 with it (item 4 of section 1; whole new lines in record.md).
+- A row not small: R-1147, and R-1267 with it (item 4 of section 1; whole new lines in record.md). R-1146 in part: its fix reaches only a unit that refers to the name (the skeptic's finding; whole new line in record.md).
 - Lines of a test that changed: each promoted test's `component` line, `XXXName` to `Name`. `DispatchGenericMethodBesidePlain.fss`'s comment line, before "A generic dotted method beside a plain one of one name is chosen by their declared domains, in either order of writing; walk refuses the object at load (ledger R-760).", after "A generic dotted method beside a plain one of one name, declared by an object or by a trait that it extends, is chosen by their declared domains, in either order of writing."; added a trait `Describes`, an object `Inheritor` and two assertions, `Inheritor.genericFirst(Circle)` is "circle" and `Inheritor.genericFirst(Square)` is "generic"; its four assertions keep their values. The team's inline comments of `GenericMethodBesideAbstract1`-`3`, '(* Cannot combine generic method ... *)', were left as written.
 - Walk's suite on the final code: `XXXAtomicNestedReadsKeptWalk`, R-1004's race (section 6).
 - Sentences of the specification made false: section 7.
@@ -148,7 +148,8 @@ None, as the section gives (STAGE_BLIND). The files the rung edits: `ProjectFort
 
 ## 11. Defects and their homes
 
-- R-1109, R-1126, R-760, R-1146, R-744: home 1, repaired, each by its plain test.
+- R-1109, R-1126, R-760, R-744: home 1, repaired, each by its plain test.
+- R-1146: home 1 for a unit that refers to the name (`ImportedCoverMeetRuleWalk`); home 2 for a unit that does not, which walk still refuses (`XXXImportedCoverExportedWalk`, the skeptic's; its row rewritten in record.md).
 - R-723: home 1, repaired by fix 2, `GenericFunctionalMethodBesidePlainWalk`.
 - R-1147: home 2, deferred, the rule settles it (No Duplicates Rule, P-181): `XXXImportsDuplicateSignatureWalk`; its row rewritten.
 - R-1267: home 2, the Meet Rule settles it: `XXXOnDemandImportsMeetWalk`; its row rewritten.
@@ -157,7 +158,7 @@ None, as the section gives (STAGE_BLIND). The files the rung edits: `ProjectFort
 
 ## 12. For FACTS
 
-**Walk checks a unit's own overloads of a name that it also imports in one set with the imported declarations, but compares an import that declares the name once with none of them.** The set built for a name that a unit declares and imports (`BuildTopLevelEnvironments.for_RewriteFnOverloadDecl`) checks the unit's own pairs with every declaration of the set as a cover (`tests/ImportedCoverMeetRuleWalk.fss`), and an imported overloaded name's declarations against the others; an import that declares the name once comes in as checked already (`BuildTopLevelEnvironments.java:179`), so two such imports of one signature, or at two types with nothing at their meet, load and run one body (R-1147, R-1267). The choice a later worker gets wrong: making that import checked refuses `Library/QuickCheck.fss` and two team tests (NEW-V-1, NEW-V-2) until they are repaired. Evidence: `ant testSystem` on `9dd37a250`'s code, section 6.
+**Walk checks a unit's own overloads of a name that it also imports and refers to in one set with the imported declarations, but compares an import that declares the name once with none of them.** The set built for a name that a unit declares, imports and refers to (`BuildTopLevelEnvironments.for_RewriteFnOverloadDecl`) checks the unit's own pairs with every declaration of the set as a cover (`tests/ImportedCoverMeetRuleWalk.fss`), and an imported overloaded name's declarations against the others; an import that declares the name once comes in as checked already (`BuildTopLevelEnvironments.java:179`), so two such imports of one signature, or at two types with nothing at their meet, load and run one body (R-1147, R-1267). The choice a later worker gets wrong: making that import checked refuses `Library/QuickCheck.fss` and two team tests (NEW-V-1, NEW-V-2) until they are repaired. Evidence: `ant testSystem` on `9dd37a250`'s code, section 6.
 
 ## 13. Commands worked out
 
