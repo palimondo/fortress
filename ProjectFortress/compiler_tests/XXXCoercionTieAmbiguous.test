@@ -1,0 +1,4 @@
+# A value of a type that two coercions take, neither more specific and nothing covering them, is refused as an ambiguous coercion.
+tests=CoercionTieAmbiguous
+compile
+compile_err_contains=Ambiguous coercion

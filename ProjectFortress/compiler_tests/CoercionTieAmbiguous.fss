@@ -1,0 +1,22 @@
+(* A value of a type that two coercions of K take, neither more specific and nothing covering them, is refused as an ambiguous coercion. *)
+component CoercionTieAmbiguous
+export Executable
+
+trait S end
+trait T end
+trait M extends { S, T } end
+object Mo extends M end
+
+object K(tag: String)
+  coerce(s: S) = K("coercion from S")
+  coerce(t: T) = K("coercion from T")
+end
+
+show(k: K): String = k.tag
+
+run(): () = do
+  m: M = Mo
+  println(show(m))
+end
+
+end
