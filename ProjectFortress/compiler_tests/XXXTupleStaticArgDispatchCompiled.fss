@@ -1,0 +1,33 @@
+(* A generic declaration's dispatch reads the static argument of an object that extends a generic trait at a tuple or arrow type, and runs the most specific applicable declaration, compiled (overloading.tex, section "Overloading Resolution"). *)
+component XXXTupleStaticArgDispatchCompiled
+export Executable
+
+trait Holder[\T extends Any\] end
+
+object PairHolder extends Holder[\(String, ZZ32)\] end
+object ArrowHolder extends Holder[\String -> ZZ32\] end
+object NestedHolder extends Holder[\((String, ZZ32), ZZ32)\] end
+
+probe[\T extends Any\](h: Holder[\T\], x: T): String = "generic"
+probe(h: Any, x: Any): String = "any"
+
+size(s: String): ZZ32 = 3
+
+run(): () = do
+  pair: Any = PairHolder
+  arrow: Any = ArrowHolder
+  nested: Any = NestedHolder
+  p: Any = ("a", 1)
+  f: Any = size
+  n: Any = (("a", 1), 2)
+  println("REACHED")
+  assert(probe(pair, p), "generic", "a pair at a pair static argument")
+  assert(probe(pair, n), "any", "a nested pair at a pair static argument")
+  assert(probe(arrow, f), "generic", "a function at an arrow static argument")
+  assert(probe(arrow, p), "any", "a pair at an arrow static argument")
+  assert(probe(nested, n), "generic", "a nested pair at a nested static argument")
+  assert(probe(nested, p), "any", "a pair at a nested static argument")
+  println("PASS")
+end
+
+end

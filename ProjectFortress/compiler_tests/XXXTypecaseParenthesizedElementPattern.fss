@@ -1,0 +1,18 @@
+(* A typecase clause whose element pattern is one parenthesized name with its type, as q: (s: String), takes an element of that type and binds the name to it (types-vals-vars.tex, section "Tuple Types": a tuple type has two or more element types). *)
+component XXXTypecaseParenthesizedElementPattern
+export Executable
+
+tag(x: String): String = "string " || x
+
+one(a: Any, b: String): String =
+  typecase (a, b) of
+    (ZZ32, q: (s: String)) => tag(s)
+    else => "other"
+  end
+
+run(): () = do
+  assert(one(3, "k"), "string k", "the name inside a parenthesized element pattern")
+  println("PASS")
+end
+
+end
