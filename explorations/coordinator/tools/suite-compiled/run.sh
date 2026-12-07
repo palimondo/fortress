@@ -15,7 +15,10 @@
 #
 # The two libraries run at once, each in <work-dir>/<library>/ by a copy of the compile ladder's driver,
 # explorations/compile-ladder/repair-r1-atomic-static/run-subset.sh: a private caches folder, pruned here to its
-# pristine copy after every file, 120 s for a compile and 60 s for a run, FORTRESS_THREADS=1. Each program then
+# pristine copy after every file, 120 s for a compile and 60 s for a run, FORTRESS_THREADS=1. A program that imports
+# an api whose component is a helper in ProjectFortress/test_library/ is linked (fortress link), which compiles that
+# helper too, where fortress compile builds none and the run dies at the helper's first class (ledger R-1284); every
+# other program is compiled with fortress compile, as before (the driver's imports_helper). Each program then
 # compiles from the same caches, whatever ran before it: under the driver's own prune of every ten files,
 # tests/OverloadSingleParamUnbounded.fss passed where an earlier compile had left the api Executable's analyzed
 # entry in the caches and failed where none had (2026-11-24; ledger R-1130). The prelude's

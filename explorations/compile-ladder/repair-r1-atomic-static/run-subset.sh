@@ -78,6 +78,19 @@ prune_cache () {
     done
 }
 
+# A program that imports an api whose component is a helper in ProjectFortress/test_library/ is linked, not
+# only compiled: fortress compile builds no component that the program imports, so its run dies at the
+# helper's first class, as tests/GenericMethodBoundSameNameWalk.fss did at climb batch 38's gate step 7,
+# 'NoClassDefFoundError: BoundSameNameTrait$Wd' (ledger R-1284). fortress link compiles the program and the
+# components that implement the apis it imports (Shell.java, link). Walk loads such a helper itself. Every
+# other program keeps fortress compile, so the commands of the programs step 7 lists do not change.
+imports_helper () {
+    local names
+    names=$(cd "$FORTRESS_HOME/ProjectFortress/test_library" 2>/dev/null && ls -- *.fss 2>/dev/null \
+                | sed -e 's/\.fss$//' -e 's/\./\\./g' | paste -sd'|')
+    [ -n "$names" ] && grep -q -E "^[[:space:]]*import[[:space:]]+(api[[:space:]]+)?($names)([.[:space:]]|$)" "$1"
+}
+
 component_of () {
     # component/api name as declared, which is what `fortress run` wants
     sed -n 's/^[[:space:]]*\(component\|api\)[[:space:]]\+\([A-Za-z0-9_.]\+\).*/\2/p' "$1" | head -1
@@ -85,14 +98,15 @@ component_of () {
 
 run_one () {
     local corpus="$1" path="$2"
-    local base name comp crc rrc t0 t1 ct rt
+    local base name comp crc rrc t0 t1 ct rt cmd=compile
     base=$(basename "$path")
     name="${base%.*}"
     comp=$(component_of "$path")
     [ -n "$comp" ] || comp="$name"
+    [ "${base##*.}" = "fss" ] && imports_helper "$path" && cmd=link
 
     t0=$(date +%s)
-    timeout -k 5 "$COMPILE_TIMEOUT" ../bin/fortress compile "$path" \
+    timeout -k 5 "$COMPILE_TIMEOUT" ../bin/fortress "$cmd" "$path" \
         > "$RAW/$corpus/$base.compile" 2>&1
     crc=$?
     t1=$(date +%s); ct=$((t1-t0))
@@ -109,7 +123,7 @@ run_one () {
 
     printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\n' \
         "$corpus" "$base" "$comp" "$crc" "$rrc" "$ct" "$rt" >> "$TSV"
-    echo "$corpus/$base crc=$crc rrc=$rrc ${ct}s"
+    echo "$corpus/$base $cmd crc=$crc rrc=$rrc ${ct}s"
 }
 
 main () {
