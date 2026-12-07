@@ -3147,7 +3147,11 @@ the compiled code generator fails on two declarations with
 static parameters whose bounds differ, the pair the Return Type Rule allows in
 \secref{overloading-static-params} among them, and on the example of the type
 group's paper of 2019 that overloads a method over an array list and a list
-(row~537); and the interpreter reads two functions with static parameters, no
+(row~537), and on an object, or a trait that an object extends, that declares
+a functional method with static parameters of its own beside a plain one of
+its name, as \EXP{\VAR{g}\llbracket{}T \KWD{extends} \TYP{Ping}\rrbracket(\KWD{self}, x\COLON{}T)}
+beside \EXP{\VAR{g}(\KWD{self}, x\COLON \TYP{Pong})} (row~724); and the
+interpreter reads two functions with static parameters, no
 pair of whose parameter types excludes each other as it compares them parameter
 by parameter, on the two declared domains, each over its own instances, by these
 rules, but finds a third declaration that holds the overlap of two neither of
