@@ -52,7 +52,7 @@ Any process stop kills and keeps what `fortress-repo`'s `references/session.md` 
 
 A new session is not a process stop. It starts on a fresh machine and cannot resume another session's run. Only its pushed work and the files of the repository carry over.
 
-A /clear is neither a process stop nor a new session: it keeps the process, so a Workflow run that it hung can resume (`coordinator`, `references/delegating.md`).
+A /clear keeps the process and the machine, so a Workflow run that it hung can be resumed (`coordinator`, `references/delegating.md`).
 
 ## Check-ins, for the coordinating session
 
