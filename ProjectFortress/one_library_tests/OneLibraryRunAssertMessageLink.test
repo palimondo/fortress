@@ -1,0 +1,3 @@
+# The program whose assert of two unequal values with a message is caught as FailCalled links under the one library's selection.
+tests=XXXOneLibraryRunAssertMessage
+link

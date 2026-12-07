@@ -1,0 +1,4 @@
+# The program whose assert of two unequal values with a message is caught as FailCalled, compiled under the one library's selection, runs: today it dies after REACHED while the assert builds its message.
+tests=XXXOneLibraryRunAssertMessage
+run
+run_out_contains=REACHED
