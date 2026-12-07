@@ -533,3 +533,7 @@ Paths: `overnight-2026-12-04/` is `explorations/coordinator/overnight-2026-12-04
 ## A page item shows only the diff, 2026-12-07
 
 - `SKILL.md`, "Pages", the bullets on what an item holds and on a landed item; `references/skill-rewrite.md`, "The method", step 4; and `explorations/coordinator/tools/record-landing/page.md`, "Every item holds": an item holds its place, the changed sentences with the added words marked and the cut words struck through, and "..." for the rest, with no collapsed current text. The curator's comment on the page of skill drafts, 2026-12-07, 22:16 UTC ("It should be giving only [the diff] ... also correct the source of the issue"), with the first page of skill changes, "Worker skill changes", as the model of the form. "Stays current", in place of "shows the skill's current text", and the words of the item's place and its sentences, from a cold read of the skill writer's first version, settled by the coordinator.
+
+## A change of citation form gets no page item, 2026-12-07
+
+- `references/skill-rewrite.md`, "The method", step 7, and `explorations/coordinator/tools/record-landing/page.md`, "One item for each change": a change of citation form alone gets no item. The curator's comment on the page of skill drafts, 2026-12-07, 22:26 UTC, on a landed item that only changed how a row is cited ("I [don't] need to review changes to citation form FFS! These can leave the skill review page at once!").
