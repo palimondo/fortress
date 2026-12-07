@@ -783,7 +783,8 @@ trait Misc { self: STypeChecker with Common =>
           isSubtype(ty, Types.EXCEPTION, ty,
                     "All types in 'forbids' clause must be subtypes of Exception " +
                     "type, but "+ ty + " is not.")
-      // the resulting type is the join of try, catches, and finally
+      // the resulting type is the join of the try block and the catches; the
+      // finally block must have type () (try.tex, "Try Expressions")
       var allTypes = List[Type]()
       val newBody = checkExpr(body).asInstanceOf[Block]
               allTypes ::= getType(newBody).getOrElse(return expr)
@@ -821,8 +822,7 @@ trait Misc { self: STypeChecker with Common =>
       }
       val newFinally = finallyC match {
         case Some(b) =>
-          val newB = checkExpr(b).asInstanceOf[Block]
-          allTypes ::= getType(newB).getOrElse(return expr)
+          val newB = checkExpr(b, Types.VOID, errorString("A finally clause")).asInstanceOf[Block]
           Some(newB)
         case None => None
       }

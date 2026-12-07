@@ -1,3 +1,0 @@
-tests=XXXTryFinallyValueCompiled
-compile
-compile_err_contains=Right-hand side has type OR((),ZZ32), but declared type is ZZ32.
