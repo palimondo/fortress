@@ -109,7 +109,7 @@ trait GenGenerator[\E,T extends Generator[\E\]\] extends Gen[\T\]
     (** Transforms a resulting `Generator[\E\]` back to a desired type, `T`. **)
     abstract fromGenerator(obj:Generator[\E\]): T
 
-    generate(c:TestContext): Generator[\E\]
+    generate(c:TestContext): T
     shrink(obj:T): Generator[\T\]
 end
 

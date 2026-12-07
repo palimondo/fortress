@@ -1,0 +1,13 @@
+(* Under the one library's selection, a program that imports QuickCheck perturbs a random generator by one of its test generators. *)
+component XXXOneLibraryQuickCheckImport
+import QuickCheck.{...}
+import Random.{...}
+export Executable
+
+run(): () = do
+    z: ZZ = 1180591620717411303431
+    g: AnySeededRandomGen = genZZ.perturb(z, MersenneTwisterInit(1))
+    println("PASS")
+end
+
+end
