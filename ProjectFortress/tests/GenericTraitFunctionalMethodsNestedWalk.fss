@@ -1,4 +1,4 @@
-component XXXGenericTraitFunctionalMethodsNestedWalk
+component GenericTraitFunctionalMethodsNestedWalk
 export Executable
 
 (* Two generic functional methods of a trait with a static parameter, the one over U extends Round inside the one over T extends Shape, are a valid overloading by the Return Type Rule, and a call takes the more specific one that applies; Specification/advanced/overloading.tex, section "Declarations with Static Parameters". *)
