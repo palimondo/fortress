@@ -1,0 +1,42 @@
+(* An object inherits a declaration and its narrowing at the same parameter types, the narrowing from a trait first or not first among its supertraits, and a call through the trait above runs the narrowing (traits.tex, section "Method Declarations"). *)
+component NarrowingBridgeInheritedNotFirst
+export Executable
+
+trait Res
+  v(): ZZ32
+end
+trait Good extends Res end
+object Gd extends Good
+  v(): ZZ32 = 2
+end
+object Rs extends Res
+  v(): ZZ32 = 1
+end
+
+trait A
+  getter g(): Res = Rs
+  m(): Res = Rs
+end
+trait B extends A
+  getter g(): Good = Gd
+  m(): Good = Gd
+end
+trait X
+  other(): ZZ32 = 7
+end
+object O1 extends { X, B } end
+object O2 extends B end
+
+run(): () = do
+  a1: A = O1
+  a2: A = O2
+  println("REACHED")
+  assert(a1.m().v() = 2, "m through A runs B's narrowing, B not first")
+  assert(a1.g.v() = 2, "g through A runs B's narrowing, B not first")
+  assert(a2.m().v() = 2, "m through A runs B's narrowing, B first")
+  assert(a2.g.v() = 2, "g through A runs B's narrowing, B first")
+  assert(O1.m().v() = 2, "m of O1 runs B's narrowing")
+  println("PASS")
+end
+
+end

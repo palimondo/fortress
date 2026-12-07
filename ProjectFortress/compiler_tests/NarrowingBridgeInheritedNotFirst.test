@@ -1,0 +1,5 @@
+# The program whose objects inherit a dotted method and a getter with their narrowings from a trait first or not first among their supertraits, called through the trait above, links and runs.
+tests=NarrowingBridgeInheritedNotFirst
+link
+run
+run_out_contains=PASS
