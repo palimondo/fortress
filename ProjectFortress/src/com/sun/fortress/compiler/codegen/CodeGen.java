@@ -1554,7 +1554,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                 if (overriding != null) {
                     if (funcs.contains(overriding)) {
                         checkOverrideCompilable(super_func, super_inst, overriding, oa);
-                        generateForwardingFor(super_func, overriding, false, super_inst,
+                        generateForwardingFor(super_func, overriding, false, super_inst, null,
                                               currentTraitObjectType, currentTraitObjectType, true);
                     }
                     continue;
@@ -1719,7 +1719,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                      * over a type parameter takes the instance's tuple as one value, the body
                      * here takes its elements (paramTypeAtInstance).  A bridge joins them. */
                     if (joinsTupleElements(super_func, super_inst, shadowing_func))
-                        generateForwardingFor(super_func, shadowing_func, false, super_inst,
+                        generateForwardingFor(super_func, shadowing_func, false, super_inst, null,
                                               currentTraitObjectType, currentTraitObjectType, true);
                     continue;
                 }
