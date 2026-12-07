@@ -83,6 +83,8 @@ tests/GenericBesidePlainTwoBounds.fss	prelude
 tests/GenericBesideTraitMethodInsideWalk.fss	one
 tests/GenericFunctionAssignedWalk.fss	prelude
 tests/GenericMethodBesideConditionedMethodWalk.fss	one
+tests/GenericMethodBoundRedeclaredThroughApiWalk.fss	one
+tests/GenericMethodBoundSameNameWalk.fss	one
 tests/GenericMethodOverloadArity.fss	prelude
 tests/GenericMethodOverloadSetWalk.fss	prelude
 tests/GenericOverloadBoundsApart.fss	one
@@ -203,6 +205,7 @@ tests/XXXDispatchGenericMethodBesidePlain.fss	prelude
 tests/XXXDispatchTwoCommonParentsWalk.fss	prelude
 tests/XXXExitThroughCatchWalk.fss	prelude
 tests/XXXExpectedTypeFixRungT.fss	one
+tests/XXXGenericMethodBoundUnimportedApiWalk.fss	one
 tests/XXXGenericMethodReceiverEqualDomainWalk.fss	one
 tests/XXXGenericMethodSharedKeyMeetWalk.fss	one
 tests/XXXGenericMethodTraitWhereWalk.fss	prelude
