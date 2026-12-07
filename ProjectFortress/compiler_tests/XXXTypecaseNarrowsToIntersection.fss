@@ -1,0 +1,26 @@
+(* A typecase over a variable gives it, in a clause at a trait that its type does not extend, the intersection of its type and the clause's, so the methods of both are called on it (typecase.tex, section "Typecase Expressions"). *)
+component XXXTypecaseNarrowsToIntersection
+export Executable
+
+trait Shape
+  name(): String = "shape"
+end
+trait Marked
+  mark(): String = "marked"
+end
+object MarkedSquare extends { Shape, Marked }
+  name(): String = "marked square"
+end
+
+shown(s: Shape): String =
+  typecase s of
+    Marked => s.name() || " " || s.mark()
+    else => s.name()
+  end
+
+run(): () = do
+  assert(shown(MarkedSquare), "marked square marked", "the clause's trait's method and the variable's own")
+  println("PASS")
+end
+
+end

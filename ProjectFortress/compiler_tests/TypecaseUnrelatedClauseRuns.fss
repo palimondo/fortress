@@ -1,0 +1,33 @@
+(* A typecase over a variable, in a clause at a type not below the variable's, passes the variable to a generic function and returns it at its own type (typecase.tex, section "Typecase Expressions"). *)
+component TypecaseUnrelatedClauseRuns
+export Executable
+
+trait Shape
+  name(): String = "shape"
+end
+trait Marked end
+object MarkedSquare extends { Shape, Marked }
+  name(): String = "marked square"
+end
+
+ident[\T extends Object\](x: T): T = x
+
+viaGeneric(s: Shape): String =
+  typecase s of
+    Marked => ident(s).name()
+    else => "plain"
+  end
+
+returned[\X extends Shape\](x: X): X =
+  typecase x of
+    Marked => x
+    else => x
+  end
+
+run(): () = do
+  assert(viaGeneric(MarkedSquare), "marked square", "a narrowed trait value passed to a generic function")
+  assert(returned[\MarkedSquare\](MarkedSquare).name(), "marked square", "a narrowed value of a type parameter returned at the parameter")
+  println("PASS")
+end
+
+end

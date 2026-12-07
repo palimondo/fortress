@@ -330,15 +330,18 @@ trait Misc { self: STypeChecker with Common with Functionals =>
   //   Extend the typechecker with the new id/type information
   //   Type-check the body of the typecase clause
   // A typecase without a binding expression rebinds its variable, rebound, in a
-  // clause at a type that narrows it, at the meet of its type and the clause's
-  // (typecase.tex, "Typecase Expressions"), as a clause that names it would.
+  // clause at a type strictly below the variable's, at that type, the meet of
+  // the two (typecase.tex, "Typecase Expressions"), as a clause that names it
+  // would; a meet that is an intersection is not given.
   def checkClause(c: TypecaseClause, checkedType: Type, expected: Option[Type],
                   rebound: Option[Id]): TypecaseClause = {
     val STypecaseClause(info, named, matchType, body) = c
     // Construct the types corresponding to ids
     val checkLeft = getTypeAndIdTyList(matchType, checkedType)
-    val nameOpt = named.orElse(rebound.filter(_ => matchType.isInstanceOf[Type] &&
-                                                   !isSubtype(checkedType, checkLeft._1)))
+    val nameOpt = named.orElse(rebound.filter(_ => matchType match {
+      case t: Type => isSubtype(t, checkedType) && !isSubtype(checkedType, t)
+      case _ => false
+    }))
     // Redundancy check : signals an error if a type in a type clause exclusives the type of the selector 
     
     if (self.analyzer.excludes (checkedType, checkLeft._1)==True){

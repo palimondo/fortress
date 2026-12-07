@@ -1,0 +1,35 @@
+(* A typecase over a variable keeps the members of the variable's type in a clause at a type not below it: a type parameter's bound's method, and a trait's own method on a local bound to self (typecase.tex, section "Typecase Expressions"). *)
+component TypecaseUnrelatedClauseMembers
+export Executable
+
+trait Shape
+  name(): String = "shape"
+  described(): String = do
+    me = self
+    typecase me of
+      Marked => me.name() || " marked"
+      else => me.name()
+    end
+  end
+end
+trait Marked end
+object MarkedSquare extends { Shape, Marked }
+  name(): String = "marked square"
+end
+object Plain extends Shape end
+
+named[\X extends Shape\](x: X): String =
+  typecase x of
+    Marked => x.name()
+    else => "plain"
+  end
+
+run(): () = do
+  assert(named[\MarkedSquare\](MarkedSquare), "marked square", "the bound's method on the narrowed value of a type parameter")
+  assert(named[\Plain\](Plain), "plain", "the else clause of a type parameter's value")
+  assert(MarkedSquare.described(), "marked square marked", "the trait's method on a narrowed local bound to self")
+  assert(Plain.described(), "shape", "the else clause of a local bound to self")
+  println("PASS")
+end
+
+end
