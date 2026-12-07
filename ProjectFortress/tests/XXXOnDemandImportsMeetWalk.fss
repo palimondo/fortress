@@ -1,5 +1,5 @@
 (* Two on-demand imports of apis that declare pick at two types that do not exclude each other, with nothing at their meet, are refused at load by the Meet Rule. *)
-component OnDemandImportsMeetWalk
+component XXXOnDemandImportsMeetWalk
 import OnDemandImportsMeetWalkA.{...}
 import OnDemandImportsMeetWalkZ.{...}
 export Executable

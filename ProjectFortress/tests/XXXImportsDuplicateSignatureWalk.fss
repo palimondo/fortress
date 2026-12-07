@@ -1,5 +1,5 @@
 (* Two on-demand imports of one signature, pick(x: ZZ32), are refused at load by the No Duplicates Rule. *)
-component ImportsDuplicateSignatureWalk
+component XXXImportsDuplicateSignatureWalk
 import ImportsDuplicateSignatureA.{...}
 import ImportsDuplicateSignatureZ.{...}
 export Executable
