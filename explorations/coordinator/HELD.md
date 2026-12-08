@@ -2,6 +2,10 @@
 
 # Held list
 
+## Held from his page comments on the page of skill drafts, version 53 (2026-12-08)
+
+- 17:37 **The skills' register has slipped back to "Claudisms" since the ASD-STE100 pass: trace why.** His words: "we had a whole pass that has turned the skills into the register of ASD-STE100, and I felt like it had very profound effect on how you talk to me as a coordinator, because your context was filled with the proper register, and somehow the Claudisms have returned. Was this caused by the Fable week ... Can you like detect the Claudisms? ... it's a regression that I am not pleased with." An archaeology worker runs (17:3x UTC): the pass's commits, markers checked on his examples, their rate per week since, the worst commits' writer and tier, and a lint proposal. At 17:34 and 17:35 UTC he asked for changes 101 and 102 in the same register as 97 and 98; done, in their cold read. Offered: every open item in one pass, if he wants it.
+
 ## Held in chat (2026-12-08)
 
 - 15:2x **His rule on asks during a discussion:** "I will tell you when to launch the Climb Batch Planner. We are discussing how to make it, so stop pushing." The coordinator had ended two replies in the array discussion with the planner's launch ask. For the skill writer (`coordinator` `SKILL.md`, "Talking to the curator", an ask; waits for his yes to its words): while he discusses a subject, put no ask that he has deferred; he says when.
