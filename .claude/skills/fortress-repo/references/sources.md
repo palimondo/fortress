@@ -1853,3 +1853,11 @@ The orientation update admitted no entry, so nothing was installed. The other pa
 - `tests-writing.md`, "How a defect is recorded", way 3: a refused Java import recorded by its ledger row only, ledger R-1299 and F-106. The record landing removed F-441, which carried this rule.
 - `worktrees.md`, "Running the old code": apis new in `test_library/` copied with the program into one folder, `explorations/compile-ladder/rung-walk-overrides-imports/REPORT.md:187`.
 - This file, climb batch 34b's landing: the two lines on the walls repointed from F-396 to F-443, where the record landing moved them (`record-landing/check.md`, C13).
+
+The cold read of these changes, 2026-12-08, its flags settled by the writer.
+
+- `compiler.md`, "What the compiled path cannot compile yet": the object that extends the trait, the overloaded call and its exception, `IllegalMonitorStateException`. Ledger R-1300.
+- `compiler.md`, "Natives": the wrapper generator defined, over a written or generated `import java`, F-106 and this part's binding paragraph; static or not, F-106; a parameter or the result, `SignatureParser.unsayable` (`:50-55`, `:71-74`); the two messages, ledger R-368 and `FortressMethodAdapter.java:302`.
+- `compiler.md`, "The checker's gaps", the Return Type Rule: the subtype and the message, F-394; walk does not check the pair, F-394 and ledger R-1305; the `typecheck` test in an object expression, `compiler_tests/XXXObjectExpressionGetterReturnType.test`, F-442 (ledger R-375).
+- `tests-writing.md`, "How a defect is recorded": the refused `import java` moved after the list, for ways 2 and 3 alike; the JVM of the compile, a suite's track and one `junit` run, ledger R-1299.
+- `worktrees.md`, "Running the old code": an api or component added or changed, the components copied too, and the run from inside the folder with absolute paths, `explorations/compile-ladder/rung-walk-overrides-imports/REPORT.md:187` (its `cd tmp/<dir> && old-fortress.sh`) and `build-and-caches.md`, "Name resolution".
