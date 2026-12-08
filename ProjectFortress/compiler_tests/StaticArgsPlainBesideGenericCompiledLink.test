@@ -1,0 +1,3 @@
+# The program of a call that writes static arguments beside a plain and a generic declaration compiles and links.
+tests=XXXStaticArgsPlainBesideGenericCompiled
+link
