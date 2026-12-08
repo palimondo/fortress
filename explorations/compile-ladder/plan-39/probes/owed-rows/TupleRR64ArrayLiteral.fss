@@ -1,0 +1,26 @@
+(* R-1323's case: an array literal of numerals that are not their default, inside a tuple bound at a tuple type that names an RR64 array type, in a block, at the top level and in a tuple binding. *)
+component TupleRR64ArrayLiteral
+export Executable
+isRR64(x: Any): Boolean = typecase x of
+    RR64 => true
+    else => false
+  end
+top: (RR64[2], ZZ32) = ([1 2], 3)
+(ta, tn): (RR64[2], ZZ32) = ([4 5], 6)
+run(): () = do
+  t: (RR64[2], ZZ32) = ([1 2], 3)
+  (x, y) = t
+  assert(isRR64(x[0]), "block: the element is an RR64")
+  assert(x[0] + x[1] = 3.0, "block: the elements are 1.0 and 2.0")
+  assert(y, 3, "block: the second element")
+  (bx, by): (RR64[2], ZZ32) = ([7 8], 9)
+  assert(isRR64(bx[1]), "block tuple binding: the element is an RR64")
+  assert(bx[0] + bx[1] = 15.0, "block tuple binding: the elements")
+  (u, v) = top
+  assert(isRR64(u[0]), "top level: the element is an RR64")
+  assert(u[0] + u[1] = 3.0, "top level: the elements")
+  assert(isRR64(ta[1]), "top-level tuple binding: the element is an RR64")
+  assert(ta[0] + ta[1] = 9.0, "top-level tuple binding: the elements")
+  println("PASS")
+end
+end

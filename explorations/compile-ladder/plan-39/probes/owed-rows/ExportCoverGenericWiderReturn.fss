@@ -1,0 +1,5 @@
+(* A component that meets the api's f(x: ZZ32): ZZ32 only by its generic f[\T\](x: T): Object, whose return type is not a subtype of ZZ32: the export check is to refuse it (source-code.tex, section "Export Statements"), as it refuses the plain pair of XXXExportCoverWiderReturn. *)
+component ExportCoverGenericWiderReturn
+export ExportCoverGenericWiderReturn
+f[\T\](x: T): Object = "str"
+end

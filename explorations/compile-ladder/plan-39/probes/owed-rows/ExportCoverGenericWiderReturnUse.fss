@@ -1,0 +1,10 @@
+(* A call of the api's f(x: ZZ32): ZZ32, whose component meets it only by its generic f[\T\](x: T): Object. *)
+component ExportCoverGenericWiderReturnUse
+export Executable
+import ExportCoverGenericWiderReturn.{...}
+run(): () = do
+  println("REACHED")
+  r: ZZ32 = f(3)
+  println(r + 1)
+end
+end

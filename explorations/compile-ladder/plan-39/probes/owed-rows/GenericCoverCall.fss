@@ -1,0 +1,10 @@
+(* A call of an api's f(x: ZZ32): ZZ32, which its component meets only by the api's generic f[\T\](x: T): T above it, runs that generic declaration. *)
+component GenericCoverCall
+export Executable
+import GenericCoverCallApi.{...}
+run(): () = do
+  println("REACHED")
+  r: ZZ32 = f(3)
+  println(r + 1)
+end
+end

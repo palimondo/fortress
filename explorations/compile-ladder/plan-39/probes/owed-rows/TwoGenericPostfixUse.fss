@@ -1,0 +1,14 @@
+(* Each of two generic postfix ^T of one name, imported from an api, runs on its own argument. *)
+component TwoGenericPostfixUse
+export Executable
+import TwoGenericPostfixApi.{...}
+run(): () = do
+  println("REACHED")
+  m = M2[\2,3\]()
+  t = M3[\2,3,4\]()
+  mt = m^T
+  tt = t^T
+  println(mt.rows())
+  println(tt.rows())
+end
+end
