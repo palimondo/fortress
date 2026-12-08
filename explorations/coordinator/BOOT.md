@@ -2,7 +2,7 @@
 
 # Boot note
 
-**State at 06:4x UTC on 2026-12-08** (07:4x his time), rewritten whole for his word "Let's compact and then review landed defaults 636-638, one-by-one, while run 3 is climbing." The session runs on Opus. He is back from sleep.
+**State at 06:4x UTC on 2026-12-08** (07:4x his time), rewritten whole for his word "Let's compact and then review landed defaults 636-638, one-by-one, while run 3 is climbing." (one-by-one: the reviews in turn; the form of each ask is the coordinator's) The session runs on Opus. He is back from sleep.
 
 **Boot:** load `fortress-repo`, then `coordinator`, with the Skill tool, and take every step of the coordinator skill's "The boot". Then his order: the asks of review-queue items 636, 637 and 638, one at a time (below).
 
@@ -16,7 +16,7 @@
 
 ## Next with him, in order
 
-1. **Items 636, 637, 638, one at a time, by his word of 06:4x UTC.** Each is a default landed by climb batch 38b (`review-queue.md:127-129`, full items at :199, :420, :427; the rows R-770, R-1151, R-1296). Run the ask's probes and archaeology first (the skill's "An ask"), with a pushed review under `explorations/reviews/` for each, by workers. The post-batch review proposed asking 637 and 638 as one question on P-173's reach; his word says one by one, so they go apart.
+1. **Items 636, 637, 638, one at a time, by his word of 06:4x UTC.** Each is a default landed by climb batch 38b (`review-queue.md:127-129`, full items at :199, :420, :427; the rows R-770, R-1151, R-1296). Run the ask's probes and archaeology first (the skill's "An ask"), with a pushed review under `explorations/reviews/` for each, by workers. The form is the coordinator's (his word at 06:4x UTC: "I suggested nothing, you ask in best form."): 636 alone, then 637 and 638 as one ask with two cases, since both ask where P-173 lets a numeral's place fix its type, as the post-batch review proposed.
    - 636 (R-770): does a component trait's method with no body satisfy an api declaration that is not `abstract`, where each type of the trait's `comprises` clause defines the method (`source-code.tex:443`, note 2, against `apis.tex:251-255`)?
    - 637 (R-1151): does a typed binding's array type fix its literal's numerals' type (walk binds; the checker refuses)?
    - 638 (R-1296): an untyped `if` or `try` of `4` and `5.5`: the narrowest default (`4.0`, compiled) or the taken numeral's own (`4`, walk)?
