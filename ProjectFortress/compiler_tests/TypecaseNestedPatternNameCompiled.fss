@@ -1,0 +1,26 @@
+(* A name inside a nested tuple pattern of a typecase clause is bound to its element of the matched tuple's element, compiled, whether the element's own name is a name or an underscore (typecase.tex, section "Typecase Expressions": the first clause that matches runs). *)
+component TypecaseNestedPatternNameCompiled
+export Executable
+
+tag(x: String): String = "string " || x
+
+third(a: Any, b: (Any, Any)): String =
+  typecase (a, b) of
+    (ZZ32, q: (s: String, ZZ32)) => tag(s)
+    else => "other"
+  end
+
+fourth(a: Any, b: (Any, Any)): String =
+  typecase (a, b) of
+    (ZZ32, _: (s: String, ZZ32)) => tag(s)
+    else => "other"
+  end
+
+run(): () = do
+  assert(third(3, ("k", 4)), "string k", "the name inside a nested pattern beside a type-only element")
+  assert(third(3, (4, "k")), "other", "a nested element that the nested pattern does not match")
+  assert(fourth(5, ("m", 6)), "string m", "the name inside a nested pattern of an underscore element")
+  println("PASS")
+end
+
+end

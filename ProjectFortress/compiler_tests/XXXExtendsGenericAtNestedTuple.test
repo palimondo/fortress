@@ -1,3 +1,0 @@
-tests=XXXExtendsGenericAtNestedTuple
-compile
-compile_exception_contains=NullPointerException

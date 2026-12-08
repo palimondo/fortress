@@ -1,0 +1,3 @@
+tests=XXXTupleStaticArgDispatchCompiled
+run
+run_out_contains=REACHED

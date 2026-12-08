@@ -345,6 +345,38 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 			return Collections.unmodifiableList(fieldInitializers);
 		}
     }
+
+    /* The fields of one tuple binding whose right side is no tuple expression of as many
+     * elements: the right side's value, a tuple on the stack, gives each field its element. */
+    private class TupleBindingFields extends VarCodeGen {
+        private final List<VarCodeGen> fields;
+
+        TupleBindingFields(List<VarCodeGen> fields, TupleType type) {
+            super("(tuple binding)", type);
+            this.fields = fields;
+        }
+
+        public void pushValue(CodeGenMethodVisitor mv) {
+            throw new CompilerError("The fields of a tuple binding are read one at a time.");
+        }
+
+        public void assignValue(CodeGenMethodVisitor mv) {
+            TupleType type = (TupleType) fortressType;
+            String tuple_desc = NamingCzar.makeTupleDescriptor(type, thisApi(), false);
+            String[] element_descs = NamingCzar.makeTupleElementDescriptors(type, thisApi());
+            for (int i = 0; i < fields.size(); i++) {
+                mv.visitInsn(DUP);
+                mv.visitMethodInsn(INVOKEINTERFACE, tuple_desc,
+                                   InstantiatingClassloader.TUPLE_TYPED_ELT_PFX + (Naming.TUPLE_ORIGIN + i),
+                                   "()" + Naming.internalToDesc(element_descs[i]));
+                fields.get(i).assignValue(mv);
+            }
+            mv.visitInsn(POP);
+        }
+
+        public void outOfScope(CodeGenMethodVisitor mv) {
+        }
+    }
     
     /**
      * 
@@ -2753,38 +2785,62 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         vcg.outOfScope(mv);
     }
 
-    /* Whether a clause's tuple pattern, as (a': A, b': B), names one of its elements. */
+    /* Whether a clause's tuple pattern, as (a': A, b': B), names one of its elements, or a name
+     * inside the nested tuple pattern of an element, as s in (ZZ32, q: (s: String, ZZ32)). */
     private static boolean namesTupleElements(TypeOrPattern match) {
         if (!(match instanceof Pattern) || ((Pattern) match).getName().isSome()) return false;
         for (PatternBinding pb : ((Pattern) match).getPatterns().getPatterns())
-            if (pb instanceof PlainPattern && !NodeUtil.isUnderscore(((PlainPattern) pb).getName()))
+            if (pb instanceof PlainPattern &&
+                (!NodeUtil.isUnderscore(((PlainPattern) pb).getName()) || namesNestedElements((PlainPattern) pb)))
                 return true;
         return false;
     }
 
+    /* Whether an element's pattern binding has a nested tuple pattern that names an element. */
+    private static boolean namesNestedElements(PlainPattern pb) {
+        return pb.getIdType().isSome() && namesTupleElements(pb.getIdType().unwrap());
+    }
+
     /* Each name of the clause's tuple pattern is bound to its element of the matched tuple, at the pattern's type for it. */
     private void bindElementsAndGenerateClauseBody(Pattern p, TupleType typ, Block body) {
+        CodeGen cg = new CodeGen(this);
+        List<VarCodeGen> vcgs = new ArrayList<VarCodeGen>();
+        bindElements(p, typ, cg, vcgs);
+        body.accept(cg);
+        for (int i = vcgs.size() - 1; i >= 0; i--) vcgs.get(i).outOfScope(mv);
+    }
+
+    /* Binds each name of the tuple pattern p to its element of the tuple on the stack, at the
+     * pattern's type for it, and each name inside the nested tuple pattern of an element to its
+     * element of that element, as the pattern's own names are bound; pops the tuple. */
+    private void bindElements(Pattern p, TupleType typ, CodeGen cg, List<VarCodeGen> vcgs) {
         String tuple_type = NamingCzar.jvmBoxedTypeName(typ, thisApi());
         String[] element_descs = NamingCzar.makeTupleElementDescriptors(typ, thisApi());
         List<PatternBinding> bindings = p.getPatterns().getPatterns();
         InstantiatingClassloader.generalizedCastTo(mv, tuple_type);
-        CodeGen cg = new CodeGen(this);
-        List<VarCodeGen> vcgs = new ArrayList<VarCodeGen>();
         for (int i = 0; i < bindings.size(); i++) {
             PatternBinding pb = bindings.get(i);
-            if (!(pb instanceof PlainPattern) || NodeUtil.isUnderscore(((PlainPattern) pb).getName())) continue;
+            if (!(pb instanceof PlainPattern)) continue;
+            PlainPattern pp = (PlainPattern) pb;
+            boolean named = !NodeUtil.isUnderscore(pp.getName());
+            boolean nested = namesNestedElements(pp);
+            if (!named && !nested) continue;
             mv.visitInsn(DUP);
             mv.visitMethodInsn(INVOKEINTERFACE, tuple_type,
                                InstantiatingClassloader.TUPLE_TYPED_ELT_PFX + (Naming.TUPLE_ORIGIN + i),
                                "()" + Naming.internalToDesc(element_descs[i]));
-            VarCodeGen vcg = new VarCodeGen.LocalVar(((PlainPattern) pb).getName(), typ.getElements().get(i), cg);
-            cg.addLocalVar(vcg);
-            vcg.assignValue(mv);
-            vcgs.add(vcg);
+            if (nested) {
+                if (named) mv.visitInsn(DUP);
+                bindElements((Pattern) pp.getIdType().unwrap(), (TupleType) typ.getElements().get(i), cg, vcgs);
+            }
+            if (named) {
+                VarCodeGen vcg = new VarCodeGen.LocalVar(pp.getName(), typ.getElements().get(i), cg);
+                cg.addLocalVar(vcg);
+                vcg.assignValue(mv);
+                vcgs.add(vcg);
+            }
         }
         mv.visitInsn(POP);
-        body.accept(cg);
-        for (int i = vcgs.size() - 1; i >= 0; i--) vcgs.get(i).outOfScope(mv);
     }
 
 
@@ -5378,6 +5434,14 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                final VarDecl vd = (VarDecl) d;
                final CodeGen cg = this;
          	   int numDecls = vd.getLhs().size();
+               // A tuple binding whose right side is no tuple expression of as many elements
+               // evaluates its right side once, and each field takes its element of the value,
+               // as each variable of such a local binding does (forLocalVarDecl).
+               Expr wholeInit = vd.getInit().isSome() ? vd.getInit().unwrap() : null;
+               List<VarCodeGen> tupleFields =
+                   numDecls != 1 && wholeInit != null &&
+                   !(wholeInit instanceof TupleExpr && ((TupleExpr) wholeInit).getExprs().size() == numDecls)
+                   ? new ArrayList<VarCodeGen>() : null;
                for(int i = 0; i < numDecls; i++) {
          		   LValue l = vd.getLhs().get(i);
          		   String fieldName = l.getName().getText();
@@ -5405,17 +5469,21 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
          		   if (vd.getInit().isNone()) sayWhat(vd, "no initializer for declared field(s)");
          		   Expr init = vd.getInit().unwrap();
          		   
-         		   if (numDecls != 1 && init instanceof TupleExpr) {
-         			   List<Expr> tupleExprs = ((TupleExpr)init).getExprs();
-         			   if ( tupleExprs.size() != numDecls)
-         				   sayWhat(vd, "incorrect initialization for declared fields tuple");
-         			   init = tupleExprs.get(i);
+         		   if (tupleFields != null) {
+         			   tupleFields.add(inCell ? cellVcg.firstWrite() : fieldVcg);
+         		   } else {
+         			   if (numDecls != 1 && init instanceof TupleExpr)
+         				   init = ((TupleExpr)init).getExprs().get(i);
+         			   initCodeGen.instanceFields.put(inCell ? cellVcg.firstWrite() : fieldVcg, init);
          		   }
-         		   initCodeGen.instanceFields.put(inCell ? cellVcg.firstWrite() : fieldVcg, init);
-         		   
+
          		   //3) add field to scope for method codegen
          		   addStaticVar(fieldVcg);
                 }
+               if (tupleFields != null)
+                   initCodeGen.instanceFields.put(
+                       new TupleBindingFields(tupleFields, (TupleType) wholeInit.getInfo().getExprType().unwrap()),
+                       wholeInit);
             }
          }
         
@@ -6829,58 +6897,10 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                     TypeArg sta_ta = (TypeArg) sta;
                     Type t = sta_ta.getTypeArg();
                     if (t instanceof TupleType) {
-                    	TupleType tt = (TupleType) t;
-                        List<Type> tupleElts = tt.getElements();
-                        
-                        if (tupleElts.size() == 0) {
-                            // need to get field_type right
-                            String void_rttic = Naming.stemClassToRTTIclass(NamingCzar.internalFortressVoid);
-                            mv2.visitFieldInsn(GETSTATIC, void_rttic, Naming.RTTI_SINGLETON, Naming.RTTI_CONTAINER_DESC);                                           
-                        } else {
-                            for (Type it : tupleElts) {
-                                if (it instanceof TraitType) {
-                                    generateTraitTypeReference(mv2,(TraitType) it, rttiClassName, spns);
-                                } else if (it instanceof VarType) {
-                                    generateVarTypeReference(mv2,(VarType) it, rttiClassName, spns);
-                                } else if (it instanceof AnyType) {
-                                    generateAnyTypeReference(mv2, (AnyType) it, rttiClassName, spns);
-                                } else {
-                                    generateTypeReference(mv2,rttiClassName, null, Collections.<StaticArg>emptyList(), spns);
-                                }
-                            }
-                            String rttiClass = Naming.tupleRTTIclass(tupleElts.size());
-                            String tupleFactorySig = InstantiatingClassloader.jvmSignatureForNTypes(tupleElts.size(),
-                                    Naming.RTTI_CONTAINER_TYPE, Naming.RTTI_CONTAINER_DESC); 
-                            mv.visitMethodInsn(INVOKESTATIC, rttiClass, "factory", tupleFactorySig);
-                        }
+                        generateTupleTypeReference(mv2, (TupleType) t, rttiClassName, spns);
                         continue;
                     } else if (t instanceof ArrowType) {
-                        ArrowType at = (ArrowType) t;
-                        Type dom = at.getDomain();
-                        
-                        //upack the tuple input since RTTI counts each part of the tuple as a separate input
-                        List<Type> arrowTypeParts = new ArrayList<Type>();
-                        if (dom instanceof TupleType)
-                        	arrowTypeParts.addAll(((TupleType) dom).getElements());
-                        else
-                        	arrowTypeParts.add(dom);
-                        arrowTypeParts.add(at.getRange());
-                        
-                        for (Type it : arrowTypeParts) {
-                        	if (it instanceof TraitType) {
-                        		generateTraitTypeReference(mv2,(TraitType) it, rttiClassName, spns);
-                        	} else if (it instanceof VarType) {
-                        		generateVarTypeReference(mv2,(VarType) it, rttiClassName, spns);
-                        	} else if (it instanceof AnyType) {
-                        		generateAnyTypeReference(mv2, (AnyType) it, rttiClassName, spns);
-                        	} else {
-                        		generateTypeReference(mv2,rttiClassName, null, Collections.<StaticArg>emptyList(), spns);
-                        	}
-                        }
-                        String rttiClass = Naming.arrowRTTIclass(arrowTypeParts.size());
-                        String arrowFactorySig = InstantiatingClassloader.jvmSignatureForNTypes(arrowTypeParts.size(),
-                                Naming.RTTI_CONTAINER_TYPE, Naming.RTTI_CONTAINER_DESC); 
-                        mv.visitMethodInsn(INVOKESTATIC, rttiClass, "factory", arrowFactorySig);
+                        generateArrowTypeReference(mv2, (ArrowType) t, rttiClassName, spns);
                         continue;
                         
                     } else if (t instanceof SelfType) {
@@ -6959,6 +6979,59 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         return al;
     }
 
+
+    /* A tuple static argument: its elements' RTTIs, then its tuple RTTI's factory. */
+    private void generateTupleTypeReference(CodeGenMethodVisitor mv2, TupleType tt, String rttiClassName, HashSet<String> spns) {
+        List<Type> tupleElts = tt.getElements();
+        if (tupleElts.size() == 0) {
+            // need to get field_type right
+            String void_rttic = Naming.stemClassToRTTIclass(NamingCzar.internalFortressVoid);
+            mv2.visitFieldInsn(GETSTATIC, void_rttic, Naming.RTTI_SINGLETON, Naming.RTTI_CONTAINER_DESC);
+        } else {
+            for (Type it : tupleElts)
+                generateElementTypeReference(mv2, it, rttiClassName, spns);
+            String rttiClass = Naming.tupleRTTIclass(tupleElts.size());
+            String tupleFactorySig = InstantiatingClassloader.jvmSignatureForNTypes(tupleElts.size(),
+                    Naming.RTTI_CONTAINER_TYPE, Naming.RTTI_CONTAINER_DESC);
+            mv2.visitMethodInsn(INVOKESTATIC, rttiClass, "factory", tupleFactorySig);
+        }
+    }
+
+    /* An arrow static argument: the RTTIs of its domain's elements and its range, then its arrow RTTI's factory. */
+    private void generateArrowTypeReference(CodeGenMethodVisitor mv2, ArrowType at, String rttiClassName, HashSet<String> spns) {
+        Type dom = at.getDomain();
+        //upack the tuple input since RTTI counts each part of the tuple as a separate input
+        List<Type> arrowTypeParts = new ArrayList<Type>();
+        if (dom instanceof TupleType)
+            arrowTypeParts.addAll(((TupleType) dom).getElements());
+        else
+            arrowTypeParts.add(dom);
+        arrowTypeParts.add(at.getRange());
+        for (Type it : arrowTypeParts)
+            generateElementTypeReference(mv2, it, rttiClassName, spns);
+        String rttiClass = Naming.arrowRTTIclass(arrowTypeParts.size());
+        String arrowFactorySig = InstantiatingClassloader.jvmSignatureForNTypes(arrowTypeParts.size(),
+                Naming.RTTI_CONTAINER_TYPE, Naming.RTTI_CONTAINER_DESC);
+        mv2.visitMethodInsn(INVOKESTATIC, rttiClass, "factory", arrowFactorySig);
+    }
+
+    /* An element of a tuple or arrow static argument, built as such a static argument is,
+     * a tuple or an arrow among them. */
+    private void generateElementTypeReference(CodeGenMethodVisitor mv2, Type it, String rttiClassName, HashSet<String> spns) {
+        if (it instanceof TraitType) {
+            generateTraitTypeReference(mv2, (TraitType) it, rttiClassName, spns);
+        } else if (it instanceof VarType) {
+            generateVarTypeReference(mv2, (VarType) it, rttiClassName, spns);
+        } else if (it instanceof AnyType) {
+            generateAnyTypeReference(mv2, (AnyType) it, rttiClassName, spns);
+        } else if (it instanceof TupleType) {
+            generateTupleTypeReference(mv2, (TupleType) it, rttiClassName, spns);
+        } else if (it instanceof ArrowType) {
+            generateArrowTypeReference(mv2, (ArrowType) it, rttiClassName, spns);
+        } else {
+            throw new CompilerError("Only handling some static args of generic types in extends clause");
+        }
+    }
 
     private void generateTraitTypeReference(CodeGenMethodVisitor mv2, TraitType tt, String rttiClassName, HashSet<String> spns) {
         List<StaticArg> tt_sa = tt.getArgs();

@@ -1,0 +1,3 @@
+tests=XXXTypecaseParenthesizedElementPattern
+compile
+compile_err_contains=Variable 's' not found

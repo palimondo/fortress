@@ -1,0 +1,40 @@
+(* An object that extends a generic trait at a tuple or arrow static argument whose element is itself a tuple or an arrow compiles, runs its methods, and has the type of that instance. *)
+component ExtendsGenericAtNestedTuple
+export Executable
+
+trait Holder[\T extends Any\]
+  keep(x: T): T = x
+  describe(): String
+end
+
+object NestedHolder extends Holder[\((String, ZZ32), ZZ32)\]
+  describe(): String = "nested"
+end
+
+object ArrowInTupleHolder extends Holder[\(String -> ZZ32, ZZ32)\]
+  describe(): String = "arrow in tuple"
+end
+
+object TupleInArrowHolder extends Holder[\ZZ32 -> (String, ZZ32)\]
+  describe(): String = "tuple in arrow"
+end
+
+kind(h: Any): String =
+  typecase h of
+    Holder[\((String, ZZ32), ZZ32)\] => "tuple in tuple"
+    Holder[\(String -> ZZ32, ZZ32)\] => "arrow in tuple"
+    Holder[\ZZ32 -> (String, ZZ32)\] => "tuple in arrow"
+    else => "other"
+  end
+
+run(): () = do
+  assert(NestedHolder.describe(), "nested", "traits.tex, section \"Trait Declarations\": a tuple whose first element is a tuple")
+  assert(ArrowInTupleHolder.describe(), "arrow in tuple", "traits.tex, section \"Trait Declarations\": a tuple whose first element is an arrow")
+  assert(TupleInArrowHolder.describe(), "tuple in arrow", "traits.tex, section \"Trait Declarations\": an arrow whose range is a tuple")
+  assert(kind(NestedHolder), "tuple in tuple", "an object's type is the instance its extends clause names, a tuple in a tuple")
+  assert(kind(ArrowInTupleHolder), "arrow in tuple", "an object's type is the instance its extends clause names, an arrow in a tuple")
+  assert(kind(TupleInArrowHolder), "tuple in arrow", "an object's type is the instance its extends clause names, a tuple in an arrow")
+  println("PASS")
+end
+
+end

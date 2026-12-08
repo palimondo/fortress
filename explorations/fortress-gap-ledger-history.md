@@ -20303,3 +20303,33 @@ rewritten
 rewritten
 
 | 837 | the compiled checker refuses an object's field declared without a type, 'Must provide type for initializer', and the distance stage, which goes on past the error, then leaves the object unchecked ('Cannot handle (LValue ...'), where the grammar's `FldDecl` lets a field leave out its type | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/objects.tex`, "Field Declarations" | `ProjectFortress/compiler_tests/XXXObjectFieldWithoutType.test` | climb batch 22c rung L | Thrown by `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/Thunker.scala:91` (the team's) for an object's `SVarDecl` whose lvalue has no type. `XXXObjectFieldWithoutType`, `object Pair(a: ZZ32, b: ZZ32)` with `sz = a + b`: 'Must provide type for initializer List(sz)' at the field; under walk the program prints PASS, so only the compiled path shows it. The distance stage's 'Cannot handle (LValue ...' was met on `Append` in `Library/CovariantCollection.fss` (R-828), whose field now has its type. Workaround: write the field's type, as `sz: ZZ32 = \|a\| + \|b\|` (`Library/CovariantCollection.fss:135`). PureList's one-library compile stops at `Library/PureList.fss:499`'s `ls`. |
+
+### Row 724
+
+rewritten
+
+| 724 | the code generator stops on an object that overloads a functional method with a static parameter of its own beside a plain one of the same name: `ClassCastException: FunctionalMethod cannot be cast to Method` in `OverloadSet.getFunctionToCall` | NEGATIVE-VERIFIED | implementation gap (codegen) | `advanced/overloading.tex`, "Declarations with Static Parameters" | `ProjectFortress/compiler_tests/XXXGenericFunctionalMethodBesidePlain.test` | climb batch 15 rung O | siblings: R-723, R-594, R-779, R-780. The checker accepts the pair; `OverloadSet$ForTraitOrObject.getFunctionToCall` casts a member with static parameters to `Method`, assuming a dotted method's overload set (`ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java:2574-2578` at c124c6b65), reached from `CodeGen.forObjectDeclPrePass` (`CodeGen.java:4989`) through `generateTopLevelOverloads` (`:5331`, declared at `:8682`). The same in a trait that an object extends. Walk stops at load (723). |
+
+### Row 1166
+
+rewritten
+
+| 1166 | on the compiled path a `try` whose block ignores a pair-valued call, `ignore(f())` for `f: () -> (ZZ32, ZZ32)`, then answers a `Boolean`, with a `catch` clause naming `DivisionByZero`, fails the JVM's verification when its class loads: 'Inconsistent stackmap frames at branch target 60' | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/expressions/try.tex`, "Try Expressions" | `ProjectFortress/one_library_tests/XXXOneLibraryTryIgnorePair.test` | climb batch 37b rung N | siblings: R-322, R-526, R-891. Under the one library, probes of rung N (`bin/fortress compile` and `run`, FORTRESS_LIBRARY=one): the same function with `f: () -> ZZ32` runs, so does `(a, b) = f()` in the `try`, and so does `ignore(f())` of the pair outside a `try`. The failing frame holds the `catch` variable and an `FBoolean` where the join expects `FValue` and `FBoolean`. `tests/DivRemDivModWalk.fss` meets it compiled in its helper `dividesByZero`. Not traced further. |
+
+### Row 368
+
+rewritten
+
+| 368 | the native-wrapper generator refuses a whole imported Java class if any of its public methods has a parameter or result type with no Fortress counterpart | NEGATIVE-VERIFIED | implementation gap (codegen) | silent | none | climb batch 3 rung S, repair round | siblings: R-895, R-874. A private method no longer counts: `FortressMethodAdapter.visitMethod` skips a method whose access has `ACC_PRIVATE`, as it skips `<init>`, `<clinit>` and unsayable descriptors (`ProjectFortress/src/com/sun/fortress/compiler/nativeInterface/FortressMethodAdapter.java:257-275`, at e0b8983db); `compiler_tests/NativeHelperPrivateUnmappedCompiled` binds a helper whose class holds a private `Class<?>` method. A public method with an unmapped type still fails the whole import: `toImplFFFF` throws for its type (`:295-302`). The message, which names no method, is another row's. Workaround: give each public helper a mappable signature. |
+
+### Row 1250
+
+note added
+
+| 1250 | the native-wrapper generator's refusal of a Java method with an unmapped type names the type and not the method: 'No Fortress type (yet) for foreign Java type descriptor ...' | NEGATIVE-VERIFIED | implementation gap (codegen) | silent | none | climb batch 3 rung S, repair round | siblings: R-368, the refusal of the whole import. `toImplFFFF` is given the method's name and throws with the type's descriptor alone (`ProjectFortress/src/com/sun/fortress/compiler/nativeInterface/FortressMethodAdapter.java:295-302`, at e0b8983db). |
+
+### Row 917
+
+note added
+
+| 917 | on the compiled path, a program's one-parameter native binding over `Any`, called with a tuple-typed variable, stops with a `ClassCastException` when the call stands inside a juxtaposition: `println("t: " tName(t1))` for `t1: (ZZ32, ZZ32)` and `tName(x: Any): String` on `stringOps.typeName` | NEGATIVE-BOUNDED | implementation gap (codegen) | `basic/expressions/function-calls.tex`, "Function Calls" | none | climb batch 27's planner | Compiled scratch program `TupNameP.fss` at 551b02858: after 'REACHED', `a: Any = t1; s: String = tName(a)` printed 'tuple via Any:  (ZZ32,ZZ32)', and `println("tuple direct: " tName(t1))` stopped: 'class com.sun.fortress.compiler.runtimeValues.FZZ32 cannot be cast to class fortress.CompilerBuiltin$String'. Tried: through an `Any` variable, which runs. Not tried: a function over `Any` that is not a native binding, and the call outside a juxtaposition. A two-parameter binding on `equality.sEquiv` at two tuple variables, `bs(sEq(t1, t2))`, ran. |
