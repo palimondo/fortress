@@ -198,20 +198,25 @@ const SCEN = [
     // climb batch 38's review, process finding 7: the gather greps PLAN.md and the review queue for every row the batch closed
     // climb batch 37's review, process findings 2, 3 and 5: an item that the record settles or that asks for work done is
     // filed for him under no heading; the FACTS citations the batch's hunks moved re-mapped at the gather; a routed step's owner named
+    // climb batch 38c's review, process findings 1, 4 and 5: the test before an item goes to him, and its kind named; a home for
+    // each new row; a defect known only by reading left for the coordinator with its probe
     promptHas: { gate: ['whose kind is candidate and whose verdict is FAIL', 'Start it only once step 7\'s log has printed EXIT=', 'under timeout at 120 s or less'],
       review: ['Return each in candidatesRouted', 'no stage of the gate reads Specification/', 'never under a heading "listed for his review"', 'find --open on the new words',
         'the section "settled by <the entry>"', 'where it gives the item as settled or done', 'its owner by name', 'each FACTS citation of a line that the batch\'s hunks moved',
-        '8. Each respelled test line', 'Return each in respelled'],
+        '8. Each respelled test line', 'Return each in respelled', 'do two defensible answers remain?', 'that is no fork or ask by that test'],
       commit: ['step 7 ran beside the stage'],
       gather: ['gives way first', 'never a whole track, ant testOneLibrary among them', 'points to the section of SKEPTIC.md', 'each run test after the compile or link test',
         'the section "settled by <the entry>"', 'give it the section "done in <the commit>"', 'First the FACTS citations that the batch\'s own edits moved',
         'PLAN.md and review-queue.md lines that name a closed row', 'grep -n -w -E "R-($N)" explorations/coordinator/PLAN.md explorations/coordinator/review-queue.md',
-        'under the heading "Left for the coordinator", each item that explorations/coordinator/CLIMB-BATCH-'],
+        'under the heading "Left for the coordinator", each item that explorations/coordinator/CLIMB-BATCH-', 'do two defensible answers remain?',
+        'give it the section "left for the coordinator"', 'Give each new row that stays open a home', 'grep -n "no run shows it" in both'],
       // climb batch 38b's review, process finding 2: a walk rung's skeptic runs the compiled tests of its mechanism under walk
       ['skeptic:' + R(0)]: ['run fortress typecheck once on the test', 'Each row that record.md or you file CONTESTED', 'the programs of ProjectFortress/compiler_tests/ whose names name the mechanism of the rung\'s rows',
-        'A worktree seeded for a take-over holds the base\'s build until it is built'],
+        'A worktree seeded for a take-over holds the base\'s build until it is built',
+        'after the test of "Points to report" and opening with its kind'],
       // climb batch 38b's review, Part 3: a takeover launch's worktree holds the base's build until it builds
-      ['rung:' + R(0)]: ['run fortress typecheck on it once with your build', 'Before a row is filed CONTESTED', 'the worktree holds the base\'s build, not the branch\'s, until it is built'] } },
+      ['rung:' + R(0)]: ['run fortress typecheck on it once with your build', 'Before a row is filed CONTESTED', 'the worktree holds the base\'s build, not the branch\'s, until it is built',
+        'each opening with its kind: a fork or an ask for the curator'] } },
   { name: 'M1 the microGPT walk check fails one program: listed, the push not held', over: { commit: (p) => ({ mainHead: 'h', pushed: ['main'], pushHeld: false, microgptWalk: MG_PASS.split('\n')[0] + '\nVERDICT: 6 PASS, 1 FAIL of 7 -- FAILED\nrc=0', summary: 's' }) },
     after: 'gather, gate, review, commit', landed: true, items: ['microgpt-walk.1'] },
   { name: 'M2 the microGPT walk check did not finish: listed', over: { commit: (p) => ({ mainHead: 'h', pushed: ['main'], pushHeld: false, microgptWalk: 'the run was refused', summary: 's' }) },
@@ -281,9 +286,9 @@ const SCEN = [
   { name: 'K1 the disk under its floor: the run stops before the scatter', over: { disk: () => ({ dfOutput: DF_LOW }) }, agents: 'disk', threwWith: 'under the floor of' },
   { name: 'K2 the disk check returns nothing three times: the run stops before the scatter', over: { disk: nul }, agents: 'disk, disk:attempt2, disk:attempt3', threwWith: 'returned no line of df -P' },
   // The merged tree's paths, as the earlier checker had them.
-  { name: 'R3 the gather gives one item as settled by an entry and one as done: both routed, neither in PLAN.md',
-    over: { gather: gatherStub({ forCurator: ['a point P-180 settles', 'a rewording made'], curatorItems: [{ id: 'gather.1', section: 'settled by P-180', entry: 'P-180' }, { id: 'gather.2', section: 'done in abc1234', entry: 'abc1234' }] }) },
-    after: 'gather, gate, review, commit', landed: true, items: ['gather.1', 'gather.2'], inPlan: { 'gather.1': true, 'gather.2': true } },
+  { name: 'R3 the gather gives one item as settled by an entry, one as done and one as a question of form: all three routed, none in PLAN.md',
+    over: { gather: gatherStub({ forCurator: ['settled fix: a point P-180 settles', 'a rewording made', 'form: a question of the record\'s form'], curatorItems: [{ id: 'gather.1', section: 'settled by P-180', entry: 'P-180' }, { id: 'gather.2', section: 'done in abc1234', entry: 'abc1234' }, { id: 'gather.3', section: 'left for the coordinator', entry: 'RECORD.md' }] }) },
+    after: 'gather, gate, review, commit', landed: true, items: ['gather.1', 'gather.2', 'gather.3'], inPlan: { 'gather.1': true, 'gather.2': true, 'gather.3': true } },
   { name: 'R2 the review routes a tests-only finding, no judge', over: { review: review({ routed: ['XXXFoo owed'] }) }, after: 'gather, gate, review, commit', landed: true, items: ['review-routed.1'] },
   // climb batch 38's review, process finding 1: a judge's repair lists every respelled test line, not only the worker's
   { name: 'R5 a code finding, its repair changes a checker source: the gate runs again', over: Object.assign({}, codeFinding, { 'repair:review': repairStub(CODE, [RUN_OK]) }), after: 'gather, gate, review, judge:review, repair:review, gate:after-review, commit', landed: true,
