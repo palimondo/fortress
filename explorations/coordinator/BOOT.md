@@ -27,7 +27,7 @@
 
 - **The Fable C5 is in the microGPT walk check** (`fdf26a6c05`), treated as C4 and the APL program: `mg-run.sh` exits 1 unless all three pass; the batch script needs three passes. The scenario checker and `check39.js --run 1` give 0 problems (the coordinator checked the scenarios again). Report `explorations/run-c5/fable/check-in-place-2026-12-08.md`.
 - **Ask open (put at 22:5x UTC): P-30's minute.** The three at once take about 110 s; the pair alone 53 s; the Fable check alone 96 s (it runs six steps and 14 checks, and its heads as rows cost 4 times the attention work). Options: restate the minute; shorten the Fable check to C4's shape (two passes, 7 checks; recommended); more threads for it; run it after the pair. P-30 and P-29 still say "two programs": change them with his answer, by `record.py`.
-- **The skills' sentences on the model programs:** a fresh skill writer names three (session in `/home/user/fortress-skills-1207/tmp/skill-writer/`); then a cold read; land; the pages.
+- **The skills' sentences on the model programs:** the writer's `e1bdcd9647` on branch `skills-2026-12-08` (not merged) names three in `fortress-repo`'s glossary and `interpreter.md`, and changes the coordinator's `SKILL.md`, "The curator's role and decisions": "touches microGPT: a line of its three programs". That sentence waits for his yes to its exact words (asked at 23:0x UTC). A cold read runs; then fix its flags, merge, push, and the pages.
 
 ## Probes for climb batch 40, at his ask (22:4x UTC): "probes that do heavy work, like prototyping something that's on the path to [micro]GPT, so that we can brief the next batch about how to tear down another wall."
 
