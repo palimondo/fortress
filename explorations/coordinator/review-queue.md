@@ -4,8 +4,8 @@
 
 The consequential items that stay after the triages of 2026-11-23 and 2026-12-08, grouped by the work on PLAN's road that needs his word, in PLAN's order; each line gives the question and its default, and the item's own text in (b) gives the other way, the cost, the home and its "Needed by" line. A landing files only its consequential items here, each with its "Needed by" line, and brings this section and its counts in line; its other defaults go to FACTS or the gap ledger (`coordinator/tools/record-landing/routing.md`).
 
-**Counts**, 24 open items, all consequential:
-- Before the switch-over: 5.
+**Counts**, 25 open items, all consequential:
+- Before the switch-over: 6.
 - Q-walk, after the switch-over: 1.
 - Before microGPT compiles: 8.
 - Before microGPT runs fast: 1.
@@ -17,6 +17,7 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
 - **35.** A call above a sized declaration's domain (R-446): refused at the call, at the declaration, or a Fortress run-time error. No default.
 - **212.** The self-typed rule widened to the team's `Containment` mixins (P-146), or the mixins refused or edited. Default: widened, as built.
 - **281.** Withdraw P-75, `NN32` into `RR64` implicitly, so that item 21 is settled. Default: withdraw.
+- **648.** A generic function passed at an arrow-typed parameter beside a generic call (R-1339): the checker's retry instantiates it by the arguments that it types again, or the program writes the static argument. Default: instantiated, the coordinator's reading of P-51 (climb batch 39, fork K1, rung K).
 
 **Q-walk** (PLAN, phase 4, the Q-walk line: the batch whose step gives walk the checker's static types, after the switch-over).
 - **232.** After the switch-over, the checker an option of a walk run, or walk refusing every program that the checker refuses (P-12). Default: as P-12 reads.
@@ -47,7 +48,7 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
 
 ## (b) Consequential, by theme
 
-### The checker's typing and inference (3)
+### The checker's typing and inference (4)
 
 212. **How far a self-typed trait reaches: the team's `Containment` mixins (P-146; F-225, the checker's self-typed rule with the widening).** A self-typed trait is a trait `C[\X\]` whose parameter `X` extends `C[\X\]`, such as `Integral[\I extends Integral[\I\]\]`. P-146's text refuses a type that extends such a trait at another type. The team's 2009 mixins `ContainmentBySubset[\T extends Containment[\T\]\] extends Containment[\T\]` and `ContainmentByComparison` extend `Containment` at their parameter `T`, not at themselves, so the text refuses them. Yet their `T` is the implementing type: `Relation[\T\]` extends `ContainmentBySubset[\Relation[\T\]\]`. The questions that he answered with "1." on 2026-10-13 (23:06 UTC and after) defined a self-typed trait as "a generic trait whose parameter stands for the type that implements it", with `Integral` as the example; the entry's wording is the self-typed bodies judgement's. On 2026-10-13 at 23:59 UTC the coordinator put this to him as a separate choice. On 2026-10-14 at 00:07 UTC he did not recall wording anything about mixins, and said that he was far out of his depth. At 00:08 UTC the coordinator took the widening itself, on his review list, by the method that he approved at 00:12 UTC ("Yes, that's how I want it."). On 2026-10-29 at 06:49 UTC, on P-146's rewritten text ("the library writes"), he doubted the trap scenario and the date test behind the rewrite, and asked that it be discussed in more detail, perhaps with Professor Ryu's 74-page report; that discussion has not taken place, and this item is where it is put (the held list's line, moved here on 2026-11-24).
    - Landed: The widening, built by climb batch 14's rung S (`1c32ccffd`): a parameter also counts as the trait's self parameter when its bound is a self-typed trait that the trait extends at that parameter. The mixins and their extenders `Relation` and `ContainmentGenerator` check with no error (`Library/Containment.fss:42`, `:57`, `:66`; `Library/Relation.fsi:17`), tested in one component, through an api and through a chain of three apis (`ProjectFortress/compiler_tests/SelfTypeMixinBound.fss`, `SelfTypeMixinApi.fss`, `SelfTypeChainMixOfMix.fsi`). The specification states it (`Specification/basic/traits.tex:285-302`, `Specification/basic/expressions/var-ref.tex:74`), and so does the `fortress-repo` skill (`references/revival-changes.md`, "`self` in a self-typed trait"). The trips demo's object (R-710) stays refused under either reading; `PureList`'s `List` (R-355) checks since climb batch 37's rung A wrote its component's header in the api (`b465ba04a`). Default: as built.
@@ -69,6 +70,13 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
    - Its cost: Not sized by the note. It did not measure what the compiled checker says of the five files of `Library/` with such helpers (`Generator22D.fss`, `PrefixMap.fss`, `Format.fss`, `Generator2.fss`, `ChunkedSparseArray.fss`), which the compiled path takes at the switch-over.
    - Home: `reviews/omitted-types-intent-2026-11-16.md`, "Decisions not taken", 2, "4. Only the use states the type. Shown by the team, described nowhere.", "What the designers' texts and code say" and "Built, designed and not built, and described nowhere"; F-266, F-371; R-405 and R-1032; PLAN, "Pavol's answers, in the order they are needed", item 90
    - Needed by: no planned work; R-1032's repair waits on it (PLAN, "Pavol's answers", item 90).
+
+648. **Does the checker's retry of a call instantiate a generic function passed at an arrow-typed parameter by the types of the other arguments that it types again, as `rows(sm, x4 lm^T)` asks (R-1339; P-51)?** C5 met it: `app(half, v)` checks, `app(half, same(v))` is refused, and walk runs both (`explorations/run-c5/REPORT.md`, "The gaps", 6). P-51's retry types an argument again against each declaration's parameter type, but instantiates a candidate's parameter types by the other arguments' written static arguments and the call's expected type alone (`Functionals.scala`, the comment above `retypedApplication`).
+   - Landed: not yet; climb batch 39's rung K builds the default (`coordinator/CLIMB-BATCH-39.md`, fork K1). Default: (a) the retry instantiates the candidate's parameter types also by the types of the arguments that it typed again, so `app(half, same(v))` checks as `app(half, v)` does; the coordinator's reading of P-51's "the type inference rules unified across contexts", told to him in chat at 19:5x UTC on 2026-12-08, against which he raised nothing.
+   - The other way: (b) as built: refused, and the program writes the static argument, as C5's running form writes `rows(sm[\vocabSize\], x4 lm^T)`.
+   - Its cost: (a) a checker change and its test in rung K; no model line changes. (b) 39 characters in C5's model.
+   - Home: R-1339; `coordinator/CLIMB-BATCH-39.md`, section 3, fork K1; P-51.
+   - Needed by: climb batch 39, run 1, rung K.
 
 ### Overloading and the Meet Rule (3)
 
