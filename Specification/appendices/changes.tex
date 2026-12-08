@@ -4871,6 +4871,98 @@ a satisfying trait declaration is allowed to provide a concrete declaration.
 \item[Route C] The same under route~C.
 \end{description}
 
+\subsection{A wider declaration that satisfies an exported function}
+\seclabel{revival-export-cover}
+
+\begin{description}
+\item[Affected section] \secref{export-statements}.
+\item[Change] After the sentence by which a set of top-level function and
+functional method declarations satisfies an exported top-level function
+declaration, a sentence states the rule of Victor Luchangco's draft note
+beside it: the exported declaration is also satisfied by a declaration, or a
+set of such declarations, whose parameter type is a supertype of the exported
+declaration's and each of whose return types is a subtype of the exported
+declaration's, provided that the \apiN\ declares a function of the same name,
+overloaded with the exported declaration, whose parameter type is a supertype
+of the parameter types of the satisfying declarations.
+The draft note stands as written.
+Its remark that the rule applies to the method declarations of the section
+too is not taken into the sentence on method declarations, which stands: the
+compiled type checker matches a trait's members header for header, and no run
+shows what either implementation does with a wider method.
+The passage gains a box.
+\item[Rationale] This change does not follow from route~A; it follows the
+decision of 7~December 2026, of the curator of the revival, that the compiled
+export check keeps the team's cover and that the text states the note's rule.
+The team's compiled type checker built the rule.
+Its export check of 2009 let an exported declaration that another exported
+declaration of its name covers go unmatched in the component (Sukyoung Ryu,
+commit \texttt{f765207b0}), and its last form, of 22~February 2012, asks the
+component to match only the exported declarations that no wider exported
+declaration of their name covers under the Return Type Rule (Guy Steele,
+commit \texttt{06b72ca72}), the team's latest word on the export rule.
+The sentence takes its return clause from the sentence before it, so that a
+call typed by the exported declaration receives a value of its return type.
+A reversal would remove the sentence and its box and leave the rule in the
+draft note alone; the compiled export check, which keeps the cover, would then
+accept components that the text refuses, unless it returned to matching every
+exported declaration, and the six declarations of \VAR{print},
+\VAR{println} and \VAR{errorPrintln} at \TYP{Number} and \TYP{Boolean} that
+the revival struck from \library's \apiN\ \TYP{FortressLibrary}, which its
+component had dropped in 2008, show the kind of leftover that such a check
+refuses.
+The full reasoning is in
+\nolinkurl{explorations/compile-ladder/rung-walk-evaluator-where/decision-record.md}
+in the revival's repository.
+\item[Effect] The compiled type checker reads the rule through its cover:
+where the component declares an exported function at its header, that
+declaration satisfies each exported function of its name that it covers.
+The cover drops an exported declaration only where its covering declaration
+answers a subtype of its own return type, as the return clause asks; where
+either declaration has static parameters, it asks only that the two satisfy
+the Return Type Rule.
+A compiled call that names an exported declaration that the component meets
+only by a wider declaration names instead the exported declaration above it
+that no other covers, whose header the check asks of the component, and casts
+the result back to the call's type; a call where either declaration is
+generic, has a varargs parameter or a tuple parameter, or is a functional
+method does not yet, though no run shows one.
+It departs from the text in these ways, each a row of the revival's gap
+ledger.
+A reference to such a function as a value does not name the declaration
+above it either (row~448).
+Of each exported declaration that no other covers, the check asks one
+component declaration of the same header, its return type included: it refuses
+a set of declarations whose parameter types unite to the exported one's
+(row~769), and a declaration whose return type is a strict subtype of the
+exported one's, whose question is open (row~834).
+The interpreter compares no component with the \apisN\ it exports, so it loads
+a component whatever declarations satisfy its exported functions
+(row~841).
+\item[Original text] \nolinkurl{Specification-1.0-frozen/basic/components/source-code.tex},
+lines 355--370, after whose line 360 the sentence is added; the draft note,
+lines 361--370, is kept:
+\begin{quote}
+A top-level function declaration is satisfied by
+a set of top-level function and functional method declarations
+the union of whose parameter types
+is the parameter type of the exported declaration,
+and each of whose return types
+is a subtype of the return type of the exported declaration.
+
+[Draft note:] Victor: also need type of thrown checked exceptions
+
+Victor: it may also be satisfied by a declaration
+or set of declarations whose parameter type is a supertype
+of the exported declaration's parameter type
+provided that there is an overloaded exported declaration
+whose parameter type is a supertype of the satisfying declarations.
+(This comment also applied to the method declarations below.
+We need a term for this concept.)
+\end{quote}
+\item[Route C] The same under route~C.
+\end{description}
+
 \subsection{A native binding that names a static helper}
 \seclabel{revival-native-helpers}
 

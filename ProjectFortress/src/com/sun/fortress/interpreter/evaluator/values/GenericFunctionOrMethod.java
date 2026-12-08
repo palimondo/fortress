@@ -17,12 +17,17 @@ import com.sun.fortress.nodes.IdOrOpOrAnonymousName;
 import com.sun.fortress.nodes.Param;
 import com.sun.fortress.nodes.StaticParam;
 import com.sun.fortress.nodes.Type;
+import com.sun.fortress.nodes.WhereClause;
+import com.sun.fortress.nodes.WhereConstraint;
+import com.sun.fortress.nodes.WhereExtends;
 import com.sun.fortress.nodes_util.NodeComparator;
+import com.sun.fortress.nodes_util.NodeUtil;
 import com.sun.fortress.useful.BATree;
 import com.sun.fortress.useful.HasAt;
 import edu.rice.cs.plt.tuple.Option;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
@@ -65,8 +70,46 @@ public interface GenericFunctionOrMethod {
                 x = NodeComparator.traitTypeListComparer.compare(p0.getExtendsClause(), p1.getExtendsClause());
                 if (x != 0) return x;
             }
-            return 0;
+            return compareWhere(a0, a1);
 
+        }
+
+        /**
+         * Orders the where clauses of two generics by the constraints that
+         * their symbolic instances read (SingleFcn.createSymbolicInstantiation):
+         * each "T extends S", by its name and its supers, in order.
+         */
+        static int compareWhere(GenericFunctionOrMethod a0, GenericFunctionOrMethod a1) {
+            List<WhereExtends> w0 = extendsOf(whereOf(a0));
+            List<WhereExtends> w1 = extendsOf(whereOf(a1));
+            int x = w0.size() - w1.size();
+            if (x != 0) return x;
+            for (int i = 0; i < w0.size(); i++) {
+                x = NodeComparator.compare(w0.get(i).getName(), w1.get(i).getName());
+                if (x != 0) return x;
+                x = NodeComparator.traitTypeListComparer.compare(w0.get(i).getSupers(), w1.get(i).getSupers());
+                if (x != 0) return x;
+            }
+            return 0;
+        }
+
+        private static List<WhereExtends> extendsOf(Option<WhereClause> where) {
+            List<WhereExtends> l = new ArrayList<WhereExtends>();
+            if (where.isNone()) return l;
+            for (WhereConstraint w : where.unwrap().getConstraints()) {
+                if (w instanceof WhereExtends) l.add((WhereExtends) w);
+            }
+            return l;
+        }
+
+        /**
+         * The where clause that g's symbolic instance reads.
+         */
+        static Option<WhereClause> whereOf(GenericFunctionOrMethod g) {
+            if (g instanceof FGenericFunction) return ((FGenericFunction) g).getWhere();
+            if (g instanceof GenericConstructor) return ((GenericConstructor) g).getWhere();
+            if (g instanceof GenericMethod) return NodeUtil.getWhereClause(((GenericMethod) g).getDef());
+            return Option.<WhereClause>none();
         }
 
     }

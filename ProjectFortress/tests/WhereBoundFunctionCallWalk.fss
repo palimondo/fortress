@@ -1,12 +1,13 @@
 (* A call of a generic function is refused where its argument breaks the function's where clause: Ob does not extend A; trait-parameters.tex, section "Where Clauses". *)
-component XXXWhereBoundFunctionCallWalk
+component WhereBoundFunctionCallWalk
 export Executable
 
 trait A end
 trait B end
 object Ob extends B end
 f[\T\](x: T): ZZ32 where { T extends A } = 1
+r: ZZ32 = f(Ob)
 
-run(): () = println(f(Ob))
+run(): () = println(r)
 
 end

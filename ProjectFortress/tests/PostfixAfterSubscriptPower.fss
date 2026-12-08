@@ -1,5 +1,5 @@
 (* A postfix operator after a subscripted element's exponentiation applies to the power (juxtameaning.tex, section "Juxtaposition"). *)
-component XXXPostfixAfterSubscriptPower
+component PostfixAfterSubscriptPower
 export Executable
 
 opr (x: ZZ32)! : ZZ32 = x + 1000

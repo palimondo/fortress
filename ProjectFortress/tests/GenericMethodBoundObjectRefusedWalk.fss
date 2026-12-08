@@ -1,0 +1,15 @@
+(* A generic method that an object declares, called with an argument outside its written bound, is refused with a type error, as a trait's is; types-vals-vars.tex, section "Relationships between Types". *)
+component GenericMethodBoundObjectRefusedWalk
+export Executable
+
+trait Shape end
+object Holder()
+  pick[\T extends Shape\](x: T): ZZ32 = 1
+end
+
+n: ZZ32 = 3
+picked: ZZ32 = Holder().pick(n)
+
+run(): () = println(picked)
+
+end

@@ -17,6 +17,7 @@ import com.sun.fortress.exceptions.ProgramError;
 import static com.sun.fortress.exceptions.InterpreterBug.bug;
 import static com.sun.fortress.exceptions.ProgramError.error;
 import static com.sun.fortress.exceptions.ProgramError.errorMsg;
+import static com.sun.fortress.exceptions.UnificationError.unificationError;
 import com.sun.fortress.interpreter.evaluator.types.*;
 import com.sun.fortress.interpreter.evaluator.values.*;
 import com.sun.fortress.nodes.ArrowType;
@@ -127,7 +128,10 @@ public class EvaluatorBase<T> extends NodeAbstractVisitor<T> {
      * with it, or none, and both lie under the upper bound, the lower bound
      * becomes that upper bound, Any where there is none: the type parameter
      * takes its bound, not one of those supertypes.  Without, the lattice's
-     * join decides, as when a declaration is chosen.
+     * join decides, as when a declaration is chosen.  A type joined into a
+     * lower bound that shares no subtype with the upper bound lies outside
+     * it, and is a type error, "Cannot unify", as an argument outside the
+     * bound of a trait's generic method is.
      */
     static final class BoundingIntervals extends LatticeIntervalMap<String, FType, TypeLatticeOps> {
         private final boolean bounded;
@@ -139,6 +143,10 @@ public class EvaluatorBase<T> extends NodeAbstractVisitor<T> {
 
         @Override
         public FType joinPut(String k, FType v) {
+            FType upper0 = getUpper(k);
+            if (upper0 != null && v.meet(upper0).isEmpty()) {
+                unificationError(errorMsg("Cannot unify ", v, " with ", upper0, ", the bound of ", k));
+            }
             FType lower = bounded ? getLower(k) : null;
             if (lower != null && lower.join(v).size() != 1) {
                 FType upper = getUpper(k);

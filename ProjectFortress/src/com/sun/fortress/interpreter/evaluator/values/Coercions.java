@@ -2,12 +2,14 @@ package com.sun.fortress.interpreter.evaluator.values;
 
 import com.sun.fortress.compiler.NamingCzar;
 import com.sun.fortress.exceptions.FortressException;
+import com.sun.fortress.exceptions.ProgramError;
 import static com.sun.fortress.exceptions.ProgramError.error;
 import static com.sun.fortress.exceptions.ProgramError.errorMsg;
 import com.sun.fortress.interpreter.Driver;
 import com.sun.fortress.interpreter.evaluator.Environment;
 import com.sun.fortress.interpreter.evaluator.EvalType;
 import com.sun.fortress.interpreter.evaluator.EvaluatorBase;
+import com.sun.fortress.interpreter.evaluator.LHSEvaluator;
 import com.sun.fortress.interpreter.evaluator.types.FTraitOrObject;
 import com.sun.fortress.interpreter.evaluator.types.FTraitOrObjectOrGeneric;
 import com.sun.fortress.interpreter.evaluator.types.FType;
@@ -311,8 +313,9 @@ public final class Coercions {
 
     /**
      * The tuple v with each element that is not of its element type of target
-     * converted to it; or null when v is not a tuple of target's size, when
-     * target has a varargs element, or when an element does not convert.
+     * converted to it, an array literal built at its element's array type; or
+     * null when v is not a tuple of target's size, when target has a varargs
+     * element, or when an element does not convert.
      */
     private static FValue coerceTuple(FTypeTuple target, FValue v) {
         if (!(v instanceof FTuple)) return null;
@@ -325,12 +328,28 @@ public final class Coercions {
             if (t instanceof FTypeRest) return null;
             FValue e = vals.get(j);
             if (!t.typeMatch(e)) {
-                e = coerce(t, e);
+                FValue a = e instanceof IUOTuple ? arrayAt(t, (IUOTuple) e) : null;
+                e = a != null ? a : coerce(t, e);
                 if (e == null) return null;
             }
             converted.add(e);
         }
         return FTuple.make(converted);
+    }
+
+    /**
+     * The array literal paste built at the array type t, as a variable's
+     * literal at an array type is (LHSEvaluator.topLevelArray); or null where
+     * t is not the library's array of the paste's rank, or an element does
+     * not fit it.
+     */
+    private static FValue arrayAt(FType t, IUOTuple paste) {
+        try {
+            return LHSEvaluator.libraryArray(paste, t, paste.at);
+        }
+        catch (ProgramError ex) {
+            return null;
+        }
     }
 
     /**

@@ -20555,3 +20555,21 @@ rewritten
 note added
 
 | 115 | value traits work, and a reference object extending a value trait is rejected: the trait rule is the one valueness rule that is enforced | POSITIVE-VERIFIED | — | `basic/traits.tex`, "Value Traits" | `ProjectFortress/tests/NonValueBelowValueTypeWalk.fss` | run-b2 | The good case runs (`a.area + b.area = 18.0`, `Sq(3.0) SEQV Sq(3.0) = true`), though both instances print as `Shape(area=9.0)`, the inherited getter's rendering; `object Bad(s: RR64) extends Shape` gives `Bad: non-value subtype of value type Shape`. The check passes only the symbolic type of a type parameter (`FTraitOrObject.enforceValueness`, at fcdf7bc2da). Object valueness is not enforced (R-112). full text: history, R-115 |
+
+### Row 1157
+
+rewritten
+
+| 1157 | under walk, an object whose `opr` static parameter names its own operator method dies at instantiation: `Opv[\+\](3) + Opv[\+\](4)` for `object Opv[\opr ODOT\](v: ZZ32)` with `opr ODOT(self, other: Opv[\ODOT\]): ZZ32 = v` stops with `NullPointerException`; compiled, it gives 3 | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/trait-parameters.tex`, "Operator Parameters" | `ProjectFortress/tests/XXXOprParamMethodWalk.fss` | climb batch 37 rung G | 'Cannot invoke ...FTraitOrObjectOrGeneric.finishFunctionalMethods() because "tt" is null' at `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/types/FTypeGeneric.java:101`, reached from `GenericConstructor$Factory.make` (`interpreter/evaluator/values/GenericConstructor.java:58`). The specification lets an object declare an operator method for its `opr` parameter and use it. Compiled, `compiler_tests/OprParamOnlyObjectCompiled` runs the same object. Not traced further. |
+
+### Row 871
+
+rewritten
+
+| 871 | the compiled overloading check reads no `where` constraint on a function's own static parameter as a bound: it accepts `pick[\U\](u: U): String where { U extends Named }` beside `pick(z: ZZ32): String`, but refuses the pair with `U extends Named` in the header, 'Invalid overloading of pick' | NEGATIVE-VERIFIED | implementation gap (checker) | `advanced/overloading.tex`, "Declarations with Static Parameters" | none | climb batch 24 rung G's skeptic | siblings: R-787, R-537. By P-151 a `where` condition on a function's own static parameters bounds them, so each `where` pair should get its header twin's answer. Programs `SkWhereOverload*` (`explorations/compile-ladder/rung-codegen-where/SKEPTIC.md` section 6). `bin/fortress compile` accepts the `where` pick pair, whose run prints 'named cat', 'int', as walk's does; the header pair: 'Invalid overloading of pick … [\U extends Named\]U->String'. The `h` pair, `A excludes { B }`, is refused with `where`, 'There are multiple declarations of h …', as walk refuses it; with header bounds the checker accepts it, then R-537's 'duplicate entry'. R-677, fixed: the clause as a bound in a body. |
+
+### Row 1025
+
+note added
+
+| 1025 | under walk an array literal assigned to a variable of an array type is not built into an array: `t := [7 8]` for `var t: ZZ32[2]` stops with `Type mismatch assigning (7,8): (ZZ32,ZZ32) (type (ZZ32,ZZ32)) to t (type Array1[\ZZ32,0,2\])` | NEGATIVE-VERIFIED | implementation gap (walk) | `Specification/basic/expressions/aggregate.tex`, "Array Expressions"; `Specification/basic/expressions/bindings.tex`, "Assignments" | `ProjectFortress/tests/XXXArrayLiteralAssigned.fss` | climb batch 32 rung B | siblings: R-49, R-104, R-142. Only a declaration builds the paste: `LHSEvaluator.forLValue` in a block, the variable's cell and `BuildEnvironments.forVarDecl4` at the top level; an assignment compares the paste with the variable's type. The same at a top-level `var` and at a local one. Workaround: bind the literal to an immutable name of the type and assign the name. |

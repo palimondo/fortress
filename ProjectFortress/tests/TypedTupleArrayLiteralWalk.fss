@@ -1,5 +1,5 @@
 (* An array literal in a tuple bound at a tuple type that names an array type is that array, for a variable and for a tuple binding over an if (aggregate.tex, subsection "Array Expressions"). *)
-component XXXTypedTupleArrayLiteralWalk
+component TypedTupleArrayLiteralWalk
 export Executable
 
 flag: Boolean = true
