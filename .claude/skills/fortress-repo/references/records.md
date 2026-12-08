@@ -104,7 +104,7 @@ Write the gap ledger only with `ledger.py`, which checks each line that it write
 
 Add a row, or write one into your report, only for a gap that a run shows: a test, a probe or a command that your work ran, or whose output your brief cites. A command whose output shows the gap counts, also where no program can observe it (`tests-writing.md`, "How a defect is recorded", item 3). If you know a gap only from reading the code, first write and run a test or a probe that shows it. If you cannot, report the gap under "Defects" and add no row.
 
-If a draft row's run was on another commit, such as an audit's on an earlier base, run its reproducer on your tree first. Its result there decides whether you add the row, narrow its claim or drop it.
+A draft row is a row that a report holds and the ledger does not. Before you add one, run its reproducer on your tree as it stands, unless the report shows that run. Its result decides whether you add the row, narrow its claim or drop it.
 
 To add a row:
 

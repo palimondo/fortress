@@ -270,7 +270,7 @@ To read FACTS whole is to read every entry's opening, as step 1 does. Before you
 
 - `references/delegating.md`: before you brief, launch, watch or resume any worker.
 - `references/batch.md`: for a batch, from its preparation to its review.
-- `references/road.md`: for the order of the curator's questions, a fork, idle time, or a plan to make the workers' commands faster.
+- `references/road.md`: for the order of the curator's questions, a fork, a failure to put into PLAN or into a batch's target, idle time, or a plan to make the workers' commands faster.
 - `references/record.md`: before you edit FACTS, POSITIONS, INDEX, `FACTS-history.md` or `POSITIONS-history.md`.
 - `references/skill-rewrite.md`: when a skill is to change.
 - `references/analysis.md`: to measure the work, or find out what happened.
