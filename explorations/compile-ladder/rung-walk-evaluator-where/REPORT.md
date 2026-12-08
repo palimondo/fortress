@@ -2,7 +2,7 @@
 # Rung E: walk's evaluator and where clauses, and the export rule's text
 
 - problem: the batch record's rung E (`explorations/coordinator/CLIMB-BATCH-38.md`, section 4, E) and its six rows, `explorations/fortress-gap-ledger.md:96` (R-1163), `:970` (R-1105), `:280` (R-1157), `:543` (R-1248), `:290` (R-1256), `:542` (R-1247), each measured on the base by the harness run of section 2.
-- spec: `Specification/basic/operators/juxtameaning.tex:150-151` (only a subscripting or an exponentiation may not follow an exponentiation); `Specification/basic/expressions/aggregate.tex:117` ("Array Expressions"); `Specification/basic/trait-parameters.tex:349-350` ("Where Clauses": static parameters may have constraints placed on them in a where clause); `Specification/advanced/overloading.tex:531` ("Declarations with Static Parameters"); `Specification-1.0-frozen/basic/types-vals-vars.tex:135-136` ("Relationships between Types"); `Specification/basic/components/source-code.tex:356-370` ("Export Statements").
+- spec: `Specification/basic/operators/juxtameaning.tex:150-151` (only a subscripting or an exponentiation may not follow an exponentiation); `Specification/basic/expressions/aggregate.tex:117` ("Array Expressions"); `Specification/basic/trait-parameters.tex:350-351` ("Where Clauses": static parameters may have constraints placed on them in a where clause); `Specification/advanced/overloading.tex:531` ("Declarations with Static Parameters"); `Specification-1.0-frozen/basic/types-vals-vars.tex:135-136` ("Relationships between Types"); `Specification/basic/components/source-code.tex:356-370` ("Export Statements").
 - precedent: R-1006's removal of the same 2008 refusal from the operator expression (`6fdfb985db`, `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/Evaluator.java:954-967`); a variable's array literal at an array type (`LHSEvaluator.topLevelArray`, `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/LHSEvaluator.java:160-168`); walk's check of an object's own where constraint and its words (`BuildEnvironments.java:1041-1043`, `FType.mustExtend`, `types/FType.java:619`); the key's own comparison of bounds (`values/GenericFunctionOrMethod.java:59-65` at the base) and `OverloadedFunction.whereOf` (`values/OverloadedFunction.java:1567-1570`); walk's unification error (`types/FType.java:579-588`); the Appendix I entry "An abstract method of an exported trait" (`Specification/appendices/changes.tex:4782-4871`).
 - deviation: R-1256's refusal is located at the function's declaration with the call in its context, since `typeApply` names the declaration as the instance's site (`values/FGenericFunction.java:192-199`); R-1247's message names the bound in walk's words, 'Cannot unify ZZ32 with Shape, the bound of T', not the trait route's verbatim text with Java class names; R-1248 is taken after R-1256 (decision 4); the export sentence says "overloaded with the exported declaration" for the note's "an overloaded exported declaration" and adds the return clause of the sentence before it (fork E1).
 - historical: `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/Evaluator.java`, `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/EvaluatorBase.java`, `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/FGenericFunction.java`, `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/GenericFunctionOrMethod.java`, `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/GenericConstructor.java`, `Specification/appendices/changes.tex`, `Specification/basic/components/source-code.tex` (`Coercions.java` is the revival's).
@@ -157,7 +157,7 @@ The two refusals agree with the tests. The checker's refusal of the where pair i
 
 - R-1163: `juxtameaning.tex:150-151` refuses only a subscripting or an exponentiation after an exponentiation; P-26 takes that later word over the team's 2008 rule (`d115a03b46`).
 - R-1105: an array literal at an array type is that array (`aggregate.tex`, "Array Expressions"); a tuple's element type is a place that fixes the type, as the variable's is.
-- R-1256 and R-1248: `trait-parameters.tex:349-350` and P-151; P-45 for the pair.
+- R-1256 and R-1248: `trait-parameters.tex:350-351` and P-151; P-45 for the pair.
 - R-1247: the verdict, a refusal, was right; the specification does not say how a run reports it (R-471's notes); the brief's fork E1 gives the trait's type error.
 - The export rule: P-182 and fork E1; section 9.
 
@@ -185,7 +185,7 @@ The base's output from a run on the base's code before the first build, or the r
 | `WhereExplicit.fss`: `f[\Oa\](Oa)`, `f[\Ob\](Ob)` | not run on the base | `1`, then 'Ob must subtype A' |
 | `TupArr.fss`: `t: (ZZ32[2], ZZ32) = ([1 "a"], 3)` and `([1 2 3], 3)` | not run on the base | 'Type mismatch binding ((1,a),3) ...' and 'Type mismatch binding (__DefaultVector[\ZZ32,3\],3) ...', refused at load |
 
-So the R-1247 cure is R-471's: every case of R-471 now gives walk's type error. R-471 is not this rung's row (fork X3), no test of this rung pins its own cases, and it is a question for the curator (forCurator).
+So the R-1247 cure is R-471's: every case of R-471 now gives walk's type error. R-471 is not this rung's row (fork X3), no test of this rung pinned its own cases (the skeptic added `tests/GenericBoundObjectTupleRefusedWalk.fss` for its first), and it is a question for the curator (forCurator).
 
 ## 11. Sentences of the specification and the record that the change makes false
 
@@ -236,7 +236,7 @@ From `python3 explorations/coordinator/tools/ledger.py find --cites FILE --open 
 
 - R-1163, R-1105, R-1256, R-1248, R-1247: home 1, each an assertion of the plain gated test named in section 2.
 - R-1157: home 2 kept, `tests/XXXOprParamMethodWalk.fss`, its row's whole new line in record.md.
-- The cases of R-471 (a tuple, `()` or an arrow under `Object`, a value outside `Index`) and a top-level generic function's argument outside its trait bound (`BoundCall.fss`, the form of R-471's `ident("a")`): the R-1247 change repairs them; no test of this rung asserts them (R-471 is not the section's); forCurator.
+- The cases of R-471 (a tuple, `()` or an arrow under `Object`, a value outside `Index`) and a top-level generic function's argument outside its trait bound (`BoundCall.fss`, the form of R-471's `ident("a")`): the R-1247 change repairs them; no test of this rung asserted them (R-471 is not the section's; the skeptic added `tests/GenericBoundObjectTupleRefusedWalk.fss` for the tuple under `Object`); forCurator.
 - The compiled checker's refusal of the where pair: R-871's, home 3 already (its row), its notes rewritten.
 - No new defect.
 

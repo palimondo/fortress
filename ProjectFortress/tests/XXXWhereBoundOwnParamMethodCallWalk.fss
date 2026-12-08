@@ -1,0 +1,15 @@
+(* A dotted call of an object's generic method is refused where its argument breaks the method's own where clause: Ob does not extend A; trait-parameters.tex, section "Where Clauses". *)
+component XXXWhereBoundOwnParamMethodCallWalk
+export Executable
+
+trait A end
+trait B end
+object Ob extends B end
+object Holder
+  m[\T\](x: T): ZZ32 where { T extends A } = 1
+end
+r: ZZ32 = Holder.m(Ob)
+
+run(): () = println(r)
+
+end
