@@ -18,8 +18,8 @@
 ## Which tier runs what
 
 - Name an Opus or Sonnet worker's tier by its alias: `model: 'opus'` or `'sonnet'`.
-- Run every Fable worker on Fable 5.1 until a Fable newer than 5.2 is released. Run a worker on Fable 5.2 only when the curator asks for Fable 5.2 by name. When a newer Fable is released, this rule lapses. Then put the alias `'fable'` back in the scripts.
-- The alias `'fable'` selects Fable 5.2. A script selects Fable 5.1 by its model identifier, `claude-fable-5-1`. Write the full name, Fable 5.1, in a comment beside the identifier. The batch, landing and orientation scripts and `tier-mode.sh` do this. The Agent tool's `model` option takes only the aliases. Run a Fable worker as a Workflow agent or as a headless session.
+- Run every Fable worker on Fable 5.1 until a Fable newer than 5.2 is released. Run a worker on Fable 5.2 only when the curator asks for Fable 5.2 by name. When a Fable newer than 5.2 is released, this rule lapses. Then put the alias `'fable'` back in the scripts.
+- The alias `'fable'` selects Fable 5.2. Select Fable 5.1 by its model identifier, `claude-fable-5-1`, in a script and in a headless session. Write the full name, Fable 5.1, in a comment beside the identifier. The batch, landing and orientation scripts and `tier-mode.sh` hold the identifier and this comment. The Agent tool's `model` option takes only the aliases. Run a Fable 5.1 worker as a Workflow agent or as a headless session.
 - `explorations/coordinator/tools/tier-mode.sh fable` puts every agent of the workflow scripts and the headless writers on Fable. `regular` puts them back on this section's tiers, and `status` prints the setting. Switch only at the curator's word, and only while no workflow runs. Under the `fable` setting every worker runs on Fable, and this section's rules on which tier runs what do not apply.
 - Choose the tier by the task:
   - Sonnet: a small judgement on a small context, such as whether one hunk of a diff is right, or what one reference or one ledger row means; archaeology; the fetch of exact words.
