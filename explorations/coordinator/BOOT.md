@@ -6,6 +6,8 @@
 
 **Boot:** load `fortress-repo`, then `coordinator`, with the Skill tool, and take every step of the coordinator skill's "The boot".
 
+**After the boot, read `explorations/coordinator/array-discussion-2026-12-08.md` before the first reply.** He paused his skill page review at change 104 (18:1x UTC) to finish the array planning with a fresh context, before climb batch 39's planner runs.
+
 **Write this note and the held list in the register:** short sentences, active voice, one fact or instruction per sentence, no graft of a new fact into an old sentence. The register trace found that the boot's own reading (POSITIONS, FACTS, this note, the held list) runs at twice the skills' rate of slipped-register markers, and pulls on how the coordinator talks (`reviews/register-regression-2026-12-08.md`).
 
 ## Running

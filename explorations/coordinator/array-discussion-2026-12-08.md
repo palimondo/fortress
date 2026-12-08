@@ -1,0 +1,45 @@
+<!-- The state of the array discussion with the curator on 2026-12-08, written at 18:1x UTC for the session after a clear: his questions, the answers given with their evidence, the probe's result, his direction toward a canonical Fortress form of microGPT, and what is open. Read it before the next reply on arrays, C5 or climb batch 39. -->
+
+# The array discussion, 2026-12-08
+
+He wants to finish the array planning before climb batch 39's planner runs. He will say when to launch the planner. Do not ask it.
+
+## What he asked, and the answers given
+
+1. **Why the tuple's numerals do not reach the array types.** C4 binds `(nEmbd, blockSize, nHead, headDim, vocabSize, bosId) = (16, 16, 4, 4, 27, 26)`.
+   - A size in a type is a static expression: a numeral, a `nat` parameter, or arithmetic on those (`Specification/basic/expressions/constant.tex`, "Static Expressions").
+   - A variable is not a static expression, even when a numeral is bound to it. The checker reads the variable's type, `ZZ32`, which does not carry 16.
+   - C4 makes its arrays with `array[\E\](n)`. The factory turns the value into a size at run time by `reflect` (`Library/FortressLibrary.fss:2499-2503`). That is R-1173 on the compiled path.
+2. **The class loader.** It computes a size when it makes an instantiation's class, at first use, after the checker. It reads only static arguments, and the sizes that `reflect` makes. So speed is the same either way. Static sizes buy the checker's proof of shapes.
+3. **The routes to sizes in the types.**
+   - A language change: a static binding at the top level, in made-up syntax `nat (nEmbd, blockSize, nHead, headDim, vocabSize) = (16, 16, 4, 4, 27)`, as Rust's `const` and C++'s `constexpr`. No team text found for it; only the specification was searched.
+   - No language change: the hyperparameters as `nat` parameters of a generic object, `gpt = Gpt[\16, 16, 4, 4, 27\]()`. Probed (below).
+   - The numeral keeps its type `NaturalNumeral[\2, 10, 16\]`. P-173 and P-174 close this route.
+4. **The views.** All 4,192 weights live in one flat array `p`. `view(p, i)` picks a shape by the index `i`: an enum read by three switches, `matShape`, `matName` and `matOffset`. The store is not the problem. Named views at static shapes over the one store work. `matShape`'s `if` chain is a leftover of R-142, which is fixed.
+5. **The corpus.** Its row count is the number of documents in its file. It stays a value in every route. R-1173 is needed for it.
+
+## The probe (`compile-ladder/plan-39/probes/static-hyperparameters/REPORT.md`; F-450, F-451)
+
+- Walk: C4's step and Adam, every array sized from `Gpt`'s parameters, give C4's values exactly (17 of 17 checks).
+- The compiled checker: 0 error sites, against C4's 42 (F-58).
+- The compiled path: sized vectors, a size-generic loader and the nine views run. The program stops at R-1172 (the loaders), R-1173 (the corpus), R-1054 (the first matrix).
+- His views idea: nine named views, each at its own shape, over the one flat array, with Adam on the flat array. The checker finds no error. Walk matches C4 element by element.
+- The cost in the model's text: the tuple line becomes the object's header; each view writes its shape twice (walk takes no size from the declared type); helper calls gain sizes, as `rows(rmsn[\nEmbd\], x)`.
+- Open: the form of the weights; a static batch size; size relations (`nEmbd = nHead headDim`) checked at run time, or a solver (R-767).
+- New rows: R-1335 to R-1338.
+
+## His direction: C5
+
+- His words (15:55 UTC): "I am willing to touch the C4s. Source now to more canonical Fortress now that we learned a lot more about Fortress, and we will keep the APL shapes target the current C4 like that makes sense for the DSL APL. But we can try to derive a better canonical form for Fortress here. I don't know whether we would call it C5 or what."
+- His criterion: a canonical form is short. It shows spatial economy. A transliteration imports foreign concepts and grows longer.
+- It is a direction, not a decision or a go. P-9 makes C4 the APL program's target, with the polishing in the vocabulary. C5 changes that frame. That is his decision.
+- C4's genesis (`reviews/c4-genesis-2026-12-08.md`): Run C's brief fixed Hsu's layout as constraints; nobody chose it for Fortress. The one vector serves Adam's three whole-vector lines.
+
+## Related state
+
+- Item 634 (when the unboxed array store comes) is closed for now. It returns before phase 5. The coordinator's inference: the store must keep a matrix as one flat primitive array, with views as an offset and strides, or the GEMM kernel is redone.
+- Climb batch 39's target, proposed at 13:10 UTC: rank 1, R-1169, R-643, R-1170; ranks 2 and 3, R-1054, R-1234, R-1171; R-1173. His point at 13:05 UTC: go through the ranks in increasing complexity, sizes on the small case first. The two generic `^T` are no defect, so they left the target.
+
+## Next
+
+With fresh context: take up C5's shape with him. Weigh the routes against his criterion of shortness: named sized views, static parameters against a size alias, the batch size. Say how each choice bears on climb batch 39's target.
