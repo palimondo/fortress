@@ -38,7 +38,7 @@
 ## Beside the batch, to use the last 7% before his reset
 
 At his word (22:3x UTC), tasks 1 and 2 run now, before the clear: an Opus Agent-tool worker on R-834's split, and a Sonnet Agent-tool worker on the draft rows. Task 2 ended (`8def37eda6`): R-24 rewritten with the run, R-1346 and R-1347 filed. Task 3 runs now (the writer, above). If the clear kills one, relaunch it from this list. None of these builds or runs a suite, so none slows the batch.
-1. **R-834's split:** an Opus worker applies the lines ready in `compile-ladder/plan-39/probes/owed-three/r834-split/`, by `ledger.py split 834 ... --dry-run` first, then the repoints, F-63, F-294 and the sentence of Appendix I.
+1. **R-834's split: done** (`40efafc929`): its method half is R-1348, `CONTESTED`; F-63 and F-294 cite it; PLAN names both (`af0ec6f5f8`).
 2. **The Fable C5's three draft rows** (`explorations/run-c5/fable/REPORT.md`, section 8): a Sonnet worker reruns each reproducer under walk on the base build with a private caches folder, and files each row that still shows its gap, through `ledger.py`.
 3. **The skill sentences that name the microGPT programs** (from the C5 check worker's report): the skill writer changes them to name all three; a cold read; land.
 
@@ -55,7 +55,6 @@ At his word (22:3x UTC), tasks 1 and 2 run now, before the clear: an Opus Agent-
 ## Owed by the coordinator
 
 - Publish both pages with the time fix in their sources (20:55 UTC for 21:0x UTC, items 148 and 268), at the next page update.
-- R-834's split: its lines are ready in `compile-ladder/plan-39/probes/owed-three/r834-split/`. It rewrites F-63, F-294 and a sentence of Appendix I.
 - The landing task pilot (register): "rewrite the sentence when a fact enters it" in the record-landing workflow's skill task, then his word.
 - His held rule for the writer's principles (`explorations/reviews/skills-writing-principles.md`): concise and precise.
 - The boot's check of a worker after a stop covers no headless session; the skill says how to resume one.
