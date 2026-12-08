@@ -28,7 +28,7 @@
 
 ## Next with him
 
-- **His page reading.** Page of skill drafts: at 18:08 UTC he cleared 97 to 102 ("Every change above can leave the review page"); they go at the next update. Change 103 needs the register rewrite ("Especially the last sentence reeks of Claudisms"): a fresh Opus worker writes it (launched 18:0x UTC); then merge, push, fold, and tell him in one line. If a clear killed it, `git -C /home/user/fortress-skills-1207 log -1` shows no commit on 103: relaunch it from his words (the thread on change 103 of the page of skill drafts). The same for the lint worker: no commit to `skills-lint.py` after `b6df54007d` means relaunch it from `reviews/register-regression-2026-12-08.md`, "Detector". Page of `fortress-repo` changes: 42 and 266 read; his thread on change 59 holds the drift analysis of the change records and a proposed form (a fixed frame, each reason at most three sentences, code font only for code); the form waits for his word.
+- **His page reading.** Page of skill drafts: at 18:08 UTC he cleared 97 to 102 ("Every change above can leave the review page"); they go at the next update. Change 103 rewritten fresh by an Opus worker, landed (`25f86eaa86`) and folded (version 60). He paused the review at 104 (18:1x UTC).
 - **The array design and C5.** He leads it. Inputs: the probe above, its open questions (form of the weights, a static batch size, run-time size relations or a solver, R-767).
 - **The quota.** He wants it used to 100% today, then the free weekly reset (it expires 2026-12-10). 79% at 16:0x UTC. Only climb batch 39 or a C5 draft with its probes is large enough; both wait on his word.
 - Item 634 (when the array store comes) is closed for now; it returns before phase 5.
@@ -61,7 +61,7 @@
 ## The record, the machine, the pages
 
 - The page of `fortress-repo` changes: https://claude.ai/artifact/Jo2YVmkhWec3rTqnqZhB9P, version 13, next item 268; source `explorations/coordinator/pages/fortress-repo-changes.html`.
-- The page of skill drafts: https://claude.ai/artifact/9tX3rwtAgYHgbu8XZQtNhr, version 59, next item 148; source `explorations/coordinator/pages/skill-drafts.html`.
+- The page of skill drafts: https://claude.ai/artifact/9tX3rwtAgYHgbu8XZQtNhr, version 60, next item 148; source `explorations/coordinator/pages/skill-drafts.html`.
 - The frozen page: https://claude.ai/artifact/4MiaAx2EmfK59E8d4DP9J3, version 42 (a copy at `/tmp/claude-0/s/942566632896/scratchpad/frozen/index.html`).
 - The revival page: https://claude.ai/artifact/8Gg1f2ZRXg462qmhcwx1T5, version 51.
 - Worktrees: `/home/user/fortress-transcripts-blinded` (the backup; never remove it); `/home/user/fortress-base39` (climb batch 39's base build at `690f0eaa69`; nobody compiles there); `/home/user/fortress-skills-1207` (the skill writer's, branch `skills-2026-12-08`; reset it to `main` before each task; writer session `9f91e242-a86c-4bae-9e7e-078504639328`).
