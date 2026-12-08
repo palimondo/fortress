@@ -69,7 +69,7 @@ The workers of 17:5x UTC ended:
 ## The record, the machine, the pages
 
 - The page of `fortress-repo` changes: https://claude.ai/artifact/Jo2YVmkhWec3rTqnqZhB9P, version 15, next item 269; its source holds the same time fix in item 268, not yet published; source `explorations/coordinator/pages/fortress-repo-changes.html`.
-- The page of skill drafts: https://claude.ai/artifact/9tX3rwtAgYHgbu8XZQtNhr, version 62, next item 149; its source holds a time fix (20:55 UTC for 21:0x UTC in item 148) not yet published; source `explorations/coordinator/pages/skill-drafts.html`.
+- The page of skill drafts: https://claude.ai/artifact/9tX3rwtAgYHgbu8XZQtNhr, version 62, next item 149; its source holds a time fix (20:55 UTC for 21:0x UTC in item 148) not yet published; his word at 21:29 UTC on item 148 alone: "For just this point, it's okay. It can leave the review page." (148 goes at the next update; the items above it stay); source `explorations/coordinator/pages/skill-drafts.html`.
 - The frozen page: https://claude.ai/artifact/4MiaAx2EmfK59E8d4DP9J3, version 42 (a copy at `/tmp/claude-0/s/942566632896/scratchpad/frozen/index.html`).
 - The revival page: https://claude.ai/artifact/8Gg1f2ZRXg462qmhcwx1T5, version 51.
 - Worktrees: `/home/user/fortress-transcripts-blinded` (the backup; never remove it); `/home/user/fortress-base39` (climb batch 39's base build at `690f0eaa69`; nobody compiles there); `/home/user/fortress-skills-1207` (the skill writer's, branch `skills-2026-12-08`; reset it to `main` before each task; writer session `9f91e242-a86c-4bae-9e7e-078504639328`).
