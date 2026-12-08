@@ -12,9 +12,9 @@
 - POSITIONS changes of the landing, each decision unchanged: P-48's reason (the POPL 2019 instance rule, F-271, in place of the team's later word); P-91's false last sentence cut; P-166's stale line citations cut; P-173's sentence order; P-182's "dies today (R-1098)" now "names the api's wider declaration". Told him with the landing's message.
 - The writer's new rule (the memo's key, `compiler.md`, the speed pass, step 5) taken: it moves F-235's rule of work into the skill. No rule dropped.
 
-## Done after the landing, waiting on his word to push
+## Done after the landing
 
-- **Two commits on local `main`, not pushed:** `1edad3218a`, the batch tools from climb batch 38c's review, process findings 1, 3, 4 and 5 (the worker's push was refused by the session's permission check as unwanted; the coordinator pushes nothing of `main` until he says, since any push carries it), and `d47293ff7c`, the ladder's note on top of it. Asked him at 12:3x UTC whether to push the first; the second came after.
+- **Pushed at his word** ("Yes, of course", 12:4x UTC): `1edad3218a`, the batch tools from climb batch 38c's review, process findings 1, 3, 4 and 5, whose worker's push the session's permission check had refused ("[Destructive or Unwanted Actions]", its only reason; the worker's command was the committing part's `git push --atomic` of three refs); `d47293ff7c`, the ladder's note; the boot note.
 - **The ladder on `690f0eaa69`** (`compile-ladder/plan-39/probes/ladder.md`): 11 of 53 run compiled as written (8 before): R-1098, R-1137 and R-1149's kind gone. The walls in order: R-1054 (a matrix or rank-3 array fails to load; 32 programs first), R-1234 (the write's missing `offset`, behind it), R-1169, R-643, R-1173, R-1171, R-1170, the model's own types (F-58, decision D, no row), two generic `^T` of one name from an api (no row, R-537's kind: a row owed), R-1172. Climb batch 39's target list.
 - **Climb batch 39's base build:** `/home/user/fortress-base39` at `690f0eaa69`, clean, both caches folders full (`caches-one` with the fourteen jars).
 
