@@ -16,7 +16,7 @@
 
 Done at 09:4x UTC (`acc43285f3`): items 635 to 638 filed in the review queue's part (a); PLAN's list beside the steps holds what climb batch 39 takes beside its target (the numerals audit's three rungs, the two transaction rungs, R-770's follow-ups, the triage's 33 fixes); his answer on 635 and the transactions discussion in `reviews/transaction-checks-ways-2026-11-17.md`, section 7.
 
-In flight since 09:4x UTC, an Agent-tool worker (Opus) on `main`, three commits: the triage applied to the review queue (the 77 settled, stale and fix items into part (a)); the audit's draft rows D1 to D16 filed with `ledger.py`, R-1295 and F-342 corrected (`fortress typecheck` skips the numeral fold); R-770 rewritten as a gap of the specification's note 2. Launch the record-landing workflow only after both it and the post-batch review have pushed: it writes the same files.
+Done at 10:0x UTC by a worker: the triage applied, 76 items into part (a)'s new section "Settled at the triage of 2026-12-08" (`a24c0dc628`; 24 open items stay: 13 asks, 11 real forks); the audit's rows filed as R-1316 to R-1331, R-1295 and F-342 corrected (`997e7f2ed6`); R-770 rewritten as a gap of the specification's note 2, `NEGATIVE-VERIFIED` (`e2c3bf7240`; when climb batch 39 renames its `XXX` test, R-770's reproducer cell changes with it). PLAN's stale lines on R-770 corrected. Launch the record-landing workflow once the post-batch review has pushed: it writes the same files.
 
 Still to do: the triage's 14 asks, sorted by the coordinator (215, 219, 224 and 236 read as record corrections, which the coordinator makes; the rest put one at a time in the work's order, 634 first). Then climb batch 39's planning, at his go.
 
