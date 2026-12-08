@@ -1,0 +1,16 @@
+(* FableSubscriptStatic -- where a subscripting operator method writes its static parameters.  The text of the
+   specification says "between opr and the left bracket" (Specification/advanced/subscripting.tex, "Subscripting
+   Operator Method Declarations"); its grammar puts them after the left bracket
+   (Specification/advanced/operator-definitions.tex, OpMdHeaderFront), as the parser does
+   (parser/Parameter.rats, OpHeaderFront) and the library writes them (Library/FortressLibrary.fsi, opr ||).
+   bin/fortress (walk): 'Syntax Error' at 14:8, the second method, written as the text says; without that
+   line walk runs the first and the assertion holds. *)
+component FableSubscriptStatic
+export Executable
+
+object Keys(k: ZZ32)
+    opr [⟦nat B⟧ b: Vector⟦ZZ32,B⟧] = k + B
+    opr⟦nat B⟧[b: Vector⟦ZZ32,B⟧, c: ZZ32] = k + B + c
+end
+run() = do ks = Keys(1); assert(ks[vector⟦ZZ32,2⟧(0)], 3, "k + B") end
+end

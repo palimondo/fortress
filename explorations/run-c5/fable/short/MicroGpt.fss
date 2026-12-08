@@ -15,11 +15,11 @@ import MicroGptData.{...}
 (ε, η0, β1, β2, εA, steps) = (10.0^(-5), 0.01, 0.85, 0.99, 10.0^(-8), 1000.0)
 (corpusPath, weightsDir) = ("../../apl/reference/dzaima/docs.txt", "../../apl/reference/dzaima/w")
 
-(* the norm of a row and the softmax; then the adjoint of each, dy ↦ Jᵀ dy *)
+(* the norm of a row and the softmax; then the adjoint of each, dy ↦ Jᵀ dy, at the input x or the output p *)
 rmsn⟦nat s⟧(x: RR64^s) = x / √(ε + (x·x)/s)
 sm⟦nat s⟧(z: RR64^s) = do e = exp(z - (BIG MAX z)); e / (∑ e) end
 rmsn'⟦nat s⟧(dy: RR64^s, x: RR64^s) = do r = √(ε + (x·x)/s); y = x/r; (dy - y ((y·dy)/s))/r end
-sm'⟦nat s⟧(p: RR64^s, dy: RR64^s) = p ⊙ (dy - p·dy)
+sm'⟦nat s⟧(dy: RR64^s, p: RR64^s) = p ⊙ (dy - p·dy)
 
 object Gpt⟦nat d, nat n, nat H, nat c, nat V⟧()
     docs = corpus⟦n,V⟧(corpusPath)
@@ -48,7 +48,7 @@ object Gpt⟦nat d, nat n, nat H, nat c, nat V⟧()
         dL = diag(vm/nv) (p - tgt); gLM = dL^T x4; dX4 = dL lm
         gF2 = dX4^T mr; dM0 = dX4 f2 ⊙ signum mr; gF1 = dM0^T x3; dX3 = dM0 f1
         dX2 = dX4 + rows(rmsn', dX3, x2); gWO = dX2^T hc; dh = h(dX2 wo)
-        dS = rows(sm', a, dh v^T) / √c; (dQ, dK, dV) = (u(dS k), u(dS^T q), u(a^T dh))
+        dS = rows(sm', dh v^T, a) / √c; (dQ, dK, dV) = (u(dS k), u(dS^T q), u(a^T dh))
         (gWQ, gWK, gWV) = (dQ^T x1, dK^T x1, dV^T x1); dX1 = dQ wq + dK wk + dV wv
         dXp = dX2 + rows(rmsn', dX1, xp); dX = rows(rmsn', dXp, x)
         (loss, flat⟦s⟧(tok^T dX, pos^T dX, gLM, gWQ, gWK, gWV, gWO, gF1, gF2))

@@ -1,0 +1,17 @@
+(* FableWholeUpdate -- a vector updated where it is, through the whole-array subscript: θ[:] -= e.  The library's
+   v[:] is an Array1, a view that is no Vector (Library/FortressLibrary.fsi, Array1's opr[_:TrivialOpenRange];
+   ledger R-54), so the difference has no declaration.
+   FORTRESS_LIBRARY=one bin/fortress typecheck: 'Could not check call to operator - ... is not applicable to an
+   argument of type (Array1[\RR64,0,s\], Vector[\RR64,s\])'.
+   bin/fortress (walk): 'Failed to find any matching overload, args = (__SimpleSubArray1[\RR64,0,3,0,3\],
+   __DefaultVector[\RR64,3\])'. *)
+component FableWholeUpdate
+export Executable
+
+descend⟦nat s⟧(θ: Vector⟦RR64,s⟧, g: Vector⟦RR64,s⟧) = do θ[:] -= 2.0 g end
+run() = do
+    θ = tabulatedVector⟦RR64,3⟧(fn i ⇒ 1.0 + i)
+    descend(θ, θ)
+    assert(θ[2], -3.0, "3 - 2 3")
+  end
+end

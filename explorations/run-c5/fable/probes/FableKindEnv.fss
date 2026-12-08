@@ -1,0 +1,14 @@
+(* FableKindEnv -- the compiled checker's message for the refused update of FableWholeUpdate, where the
+   subtracted expression is a call of an overloaded operator of ArrayAlgebra (../lib) whose argument is another
+   such call.  FORTRESS_LIBRARY=one bin/fortress typecheck, with ArrayAlgebra.fss and .fsi beside this file:
+   '.../Library/FortressLibrary.fsi:2492:10-24: I is not in the kind env [s -> KindBinding(s,nat s)][][]', and
+   no line of this file.  With θ[:] := θ - m / (√v + 1.0) the component checks. *)
+component FableKindEnv
+export Executable
+import ArrayAlgebra.{...}
+
+descend⟦nat s⟧(θ: Vector⟦RR64,s⟧, m: Vector⟦RR64,s⟧, v: Vector⟦RR64,s⟧) = do
+    θ[:] -= m / (√v + 1.0)
+  end
+run() = ()
+end
