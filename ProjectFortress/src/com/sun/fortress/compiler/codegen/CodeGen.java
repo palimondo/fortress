@@ -172,6 +172,7 @@ import com.sun.fortress.runtimeSystem.Naming;
 import com.sun.fortress.runtimeSystem.RTHelpers;
 import com.sun.fortress.scala_src.overloading.OverloadingOracle;
 import com.sun.fortress.scala_src.typechecker.CFormula;
+import com.sun.fortress.scala_src.typechecker.ExportChecker;
 import com.sun.fortress.scala_src.typechecker.Formula;
 import com.sun.fortress.scala_src.types.TypeAnalyzer;
 import com.sun.fortress.scala_src.useful.STypesUtil;
@@ -1867,9 +1868,78 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         Pair<String, String> method_and_signature =
             resolveMethodAndSignature(x, arrow, methodName);
 
+        /* A call of an api declaration that the api's cover drops names the api's
+           uncovered declaration above it, whose header the exporting component holds as
+           its dispatch method over its own declarations, and casts the result back to the
+           call's type; the checker's choice and the call's type stay. */
+        Pair<APIName, Function> above = arrow instanceof ArrowType ? coveredApiCallTarget(x) : null;
+        if (above != null) {
+            String sig = method_and_signature.second();
+            String aboveSig = NamingCzar.jvmSignatureFor(above.second(), above.first());
+            mv.visitMethodInsn(INVOKESTATIC, pkgAndClassName,
+                    method_and_signature.first(), aboveSig);
+            if (!sig.substring(sig.indexOf(')')).equals(aboveSig.substring(aboveSig.indexOf(')'))))
+                InstantiatingClassloader.generalizedCastTo(mv,
+                        NamingCzar.jvmTypeDesc(((ArrowType) arrow).getRange(), thisApi(), false, true));
+            return;
+        }
+
         mv.visitMethodInsn(INVOKESTATIC, pkgAndClassName,
                 method_and_signature.first(), method_and_signature.second());
 
+    }
+
+    /* For a call that names one declaration d of an api, without static arguments: the
+       api's declaration that apiDeclarationAbove gives for d, with the api; else null. */
+    private Pair<APIName, Function> coveredApiCallTarget(FunctionalRef x) {
+        if (!x.getStaticArgs().isEmpty() || x.getNames().size() != 1) return null;
+        IdOrOp n = x.getNames().get(0);
+        if (n.getApiName().isNone()) return null;
+        APIName a = n.getApiName().unwrap();
+        ApiIndex ai = env.apis().get(a);
+        if (ai == null) return null;
+        Set<Function> ds = ai.functions().matchFirst(NodeFactory.makeLocalIdOrOp(n));
+        if (ds.size() != 1) return null;
+        Function w = apiDeclarationAbove(a, ds.iterator().next());
+        return w == null ? null : new Pair<APIName, Function>(a, w);
+    }
+
+    /* The api declarations that apiDeclarationAbove has answered, by api and declaration. */
+    private final Map<Functional, Function> coverAnswers = new HashMap<Functional, Function>();
+
+    /*
+     * Where the declaration d of the api api is one that the api's cover drops, the api's
+     * uncovered declaration above it, by the export check's own cover
+     * (ExportChecker.uncoveredAbove): the export check asks of every component that exports
+     * the api a declaration at its header, the component's dispatch method over its own
+     * declarations below it.  Null where d is no such declaration, and where d or the one
+     * above it is not a plain function: a functional method, a generic declaration, a
+     * varargs declaration, or a pair whose JVM parameters differ in number, as a tuple
+     * parameter's elements do.
+     */
+    Function apiDeclarationAbove(APIName api, Functional d) {
+        if (!(d instanceof DeclaredFunction)) return null;
+        if (coverAnswers.containsKey(d)) return coverAnswers.get(d);
+        Function w = null;
+        ApiIndex ai = env.apis().get(api);
+        if (ai != null) {
+            Set<Function> all = ai.functions().matchFirst(NodeFactory.makeLocalIdOrOp(((DeclaredFunction) d).name()));
+            if (all.size() > 1 && all.contains(d))
+                w = ExportChecker.uncoveredAbove(typeAnalyzer, all, (Function) d);
+            if (w != null && (w == d || !plainForCover(d) || !plainForCover(w)
+                    || NamingCzar.parseArgs(Naming.mangleMethodSignature(NamingCzar.jvmSignatureFor(d, api))).size()
+                       != NamingCzar.parseArgs(Naming.mangleMethodSignature(NamingCzar.jvmSignatureFor(w, api))).size()))
+                w = null;
+        }
+        coverAnswers.put(d, w);
+        return w;
+    }
+
+    private static boolean plainForCover(Functional f) {
+        if (!(f instanceof DeclaredFunction) || !f.staticParameters().isEmpty()) return false;
+        for (Param p : f.parameters())
+            if (NodeUtil.isVarargsParam(p)) return false;
+        return true;
     }
 
     /**
@@ -8946,8 +9016,13 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             int i = entry.getKey();
             Set<OverloadSet.TaggedFunctionName> fs = entry.getValue();
             if (fs.size() > 1) {
-                OverloadSet os = new OverloadSet.AmongApis(thisApi(), name,
+                OverloadSet.AmongApis os = new OverloadSet.AmongApis(thisApi(), name,
                                                            typeAnalyzer, fs, i);
+                os.setCallTargets(new OverloadSet.CallTargets() {
+                    public Functional above(APIName api, Functional f) {
+                        return api.equals(thisApi()) ? null : apiDeclarationAbove(api, f);
+                    }
+                });
 
                 /* The split finds the set's principal member, the declaration than which
                    each other is more specific, at whose signature the set's method is

@@ -1,0 +1,17 @@
+(* A call of an api declaration that the api's cover drops runs the component's declaration that walk runs. *)
+component CoverWiderCall
+import CoverWiderApi.{ pick }
+export Executable
+
+run(): () = do
+  println("REACHED")
+  o: Object = "s"
+  assert(pick(o), 2, "pick(o: Object = \"s\")")
+  p: Object = 7
+  assert(pick(p), 1, "pick(p: Object = 7)")
+  k: ZZ32 = 3
+  assert(pick(k), 1, "pick(k: ZZ32 = 3)")
+  println("PASS")
+end
+
+end
