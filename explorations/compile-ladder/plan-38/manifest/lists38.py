@@ -25,6 +25,9 @@
 # At the record's amendment after run 1's landing (2026-12-07, main at 128944f93), run 2's briefings follow the record:
 # V's lost ledger:1123, closed by run 1's rung W, and gained ledger:1267, R-1147's sibling from run 1's review, with
 # F-405's and F-429's reasons rewritten; T's gained F-408 and ledger:1286, for its step on run 1's review's finding 1.
+# At the record's amendment after run 2's landing (2026-12-08, main at 79e55aeb91), run 3's briefings follow the record:
+# C's gained ledger:1302, R-1240's sibling from run 2's review, and R-1302's site, checkProvider, with F-255's reason
+# rewritten.
 # Each run's lists are read again on the tree that run is cut from: run 1's on main, run 2's on run 1's landed tree,
 # run 3's on run 2's (the record's section 6, "Before the launch").
 # lists(ids) gives the lists of the rungs ids; LISTS and REASONS are lists(IDS).
@@ -214,18 +217,20 @@ D_BRIEFING = [
 
 C_BRIEFING = [
   ('ledger:1240', "The readers of a type's parents that ignore a conditional parent's where clause, which closes.", CHECK),
+  ('ledger:1302', "An inherited declaration read without its conditional extension's bound by a provider's overloading check, run after R-1240's fix, which closes.", CHECK),
   ('ledger:1252', 'The inherited excludes clauses read at every instance, which closes.', CHECK),
   ('ledger:1259', 'A reference object below a value trait accepted, which closes.', CHECK),
   ('ledger:1260', 'An object that extends a generic trait at an abbreviated array type refused, which closes.', CHECK),
   ('P-151', 'Conditional extension, one of the three where forms built.', CHECK),
   ('P-180', 'A defect fixed as the work goes, and its workaround dropped.'),
-  ('F-255', 'The subtype relation reads conditional extension; the other readers do not.', CHECK),
+  ('F-255', "The subtype relation and an override's reading hold conditional extension; the readers of the parents, of the inherited excludes clauses and of a provider's inherited declarations do not.", CHECK),
   ('F-268', "A generic trait's static argument in an extends clause, and R-1260."),
   (SPEC + 'basic/trait-parameters.tex#Where Clauses', 'A type extends the entry exactly where the constraints hold.', CHECK),
   (SPEC + 'basic/traits.tex#Value Traits', 'Every subtrait and every object below a value trait is a value type.', CHECK),
   (SPEC + 'basic/expressions/aggregate.tex#Array Expressions', 'The abbreviated array type and the trait it stands for.', CHECK),
   ("doc:explorations/compile-ladder/rung-checker-conditional-extension/REPORT.md#10. The other readers of a type's extends clause, and what each does with a conditional parent", 'Each reader, and what it does today.', CHECK),
   ('code:' + SRC + 'scala_src/types/TypeAnalyzer.scala#def ancestors(t: TraitType): Set[BaseType] =', "R-1240's reader."),
+  ('code:' + SRC + 'scala_src/typechecker/OverloadingChecker.scala#private def checkProvider(kindAndName: String, tt: TraitType,', "R-1302's site, where a provider's inherited declarations meet its overloading check."),
   ('code:' + SRC + 'scala_src/typechecker/TypeHierarchyChecker.scala#def checkDeclComprises(decl: Id,', "The check of each extends entry, R-1252's, R-1259's and R-1260's."),
   (FORKS_SECTION, 'The defaults you build.', CHECK),
 ]
