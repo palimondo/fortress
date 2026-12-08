@@ -1,4 +1,6 @@
 # A comprised object's dotted method with a return type narrower than the trait's compiles.
-tests=XXXComprisesDottedMethodNarrowedReturn
+tests=ComprisesDottedMethodNarrowedReturn
 compile
-compile_err_contains=should be a subtype of the
+link
+run
+run_out_contains=PASS

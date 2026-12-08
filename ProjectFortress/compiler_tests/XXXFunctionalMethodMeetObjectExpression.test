@@ -1,3 +1,4 @@
+# An object expression that alone provides two functional methods of one name with nothing at their meet is refused.
 tests=XXXFunctionalMethodMeetObjectExpression
 compile
-compile_exception_contains=emitDesc of type AND(A,B) failed
+compile_err_contains=Invalid overloading of pick

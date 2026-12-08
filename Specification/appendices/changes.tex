@@ -4491,10 +4491,6 @@ or object declaration or an object expression that the new paragraph of
 \secref{trait-decls} does not allow, with the message
 ``\VAR{D} extends \EXP{C\llbracket{}A\rrbracket}, whose self parameter is \VAR{A},
 but \VAR{D} is not a subtype of \VAR{A}.''.
-One check departs from this: where an object's dotted method redeclares a dotted
-method of such a trait at the same parameter types, the check of their return
-types reads the trait's receiver as \EXP{T \cap X}, so it refuses the object's
-narrower return type (row~1094 of the revival's gap ledger).
 The interpreter has no static types: it runs the bodies as before, and loads a
 declaration that the paragraph refuses (row~893 of the revival's gap ledger).
 The code generator converts \KWD{self} to the type of the instance where a default
@@ -4591,10 +4587,6 @@ in the revival's repository.
 parameter so, a call on \KWD{self} in such a trait of a functional method that a
 listed type also declares takes the listed type's declaration, and the code
 generator passes \KWD{self} cast to the listed type.
-One check departs from this: where an object's dotted method redeclares a dotted
-method of such a trait at the same parameter types, the check of their return
-types reads the trait's receiver as the intersection, so it refuses the
-object's narrower return type (row~1094 of the revival's gap ledger).
 The interpreter has no static types and chooses a declaration at run time, as
 before.
 \item[Original text] \nolinkurl{Specification-1.0-frozen/basic/expressions/var-ref.tex},
@@ -6595,12 +6587,7 @@ type (row~1098);
 An object takes no varargs parameter (row~11).
 The code generator refuses an \KWD{override} of or by a method with static
 parameters of its own, and one in a generic trait or object whose parameter
-types or the overridden declaration's name a static parameter (row~1106);
-the compiled type checker reads a declaration that a generic trait inherits
-under a \KWD{where} clause without that clause's bound, so it refuses an
-\KWD{override} that overrides the declaration only by that bound, as one
-whose parameter type is the bound over one whose parameter type is the
-clause's static parameter (row~1107).
+types or the overridden declaration's name a static parameter (row~1106).
 Nothing checks \KWD{io}, and nothing reads \KWD{atomic} on a function.
 The interpreter defers the exception of a spawned thread that completes
 abruptly, and its \VAR{val} throws it; on the compiled path a spawned

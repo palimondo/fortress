@@ -226,12 +226,40 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                            : Option[(ArrowType,Option[Int],Option[JavaFunctional])] = d match {
       case (f: JavaMethod, replacer, owner) if f.getReturnType.isSome =>
         Some((NF.makeArrowType(f.getSpan,
-                               paramsToType(owner, f.parameters, f.getSpan),
+                               paramsToType(receiverOf(d), f.parameters, f.getSpan),
                                replacer.replaceIn(f.getReturnType.unwrap),
                                getStaticParameters(f, false)),
               None,
               Some(f)))
       case _ => None
+    }
+
+    // a dotted method, as toMethodArrows reads it, but its receiver the plain type that declares
+    // it, at the instance that the checked type reaches, as getterArrow reads a getter's: the
+    // Return Type Rule reads a self-typed or comprising trait's signature at the plain trait
+    // type (traits.tex, "Method Declarations"), while the exclusion test keeps the self type
+    private def declaredReceiverArrow(d: (JavaFunctional, StaticTypeReplacer, TraitType))
+                                     : Option[(ArrowType,Option[Int],Option[JavaFunctional])] =
+      toMethodArrows(Set(d)).headOption.map { case (a, sp, f) =>
+        val dom = a.getDomain match {
+          case _ if d._1.parameters.isEmpty => receiverOf(d)
+          case STupleType(info, _ :: rest, varargs, keywords) => STupleType(info, receiverOf(d) :: rest, varargs, keywords)
+          case t => t
+        }
+        (NF.makeArrowType(d._1.getSpan, dom, a.getRange, a.getInfo.getStaticParams), sp, f)
+      }
+
+    // the object expression being checked, under the name of its index, which the trait table
+    // does not know (IndexBuilder.buildObjectExprIndex)
+    private var objectExprChecked: Option[TraitType] = None
+
+    // the type that declares d, its receiver; for an object expression's own declaration, the
+    // object expression's type, its methods' self type
+    private def receiverOf(d: (JavaFunctional, StaticTypeReplacer, TraitType)): Type = d match {
+      case (m: JavaMethod, _, owner) if m.selfType.isSome &&
+           objectExprChecked.exists(t => NU.nameString(t.getName) == NU.nameString(owner.getName)) =>
+        m.selfType.unwrap
+      case _ => d._3
     }
 
     /* An inherited method's own static parameters, each whose name is a static parameter
@@ -443,14 +471,44 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                                                None)
             staticParamsInScope = toListFromImmutable(traitOrObject.staticParameters)
             val oracle = new OverloadingOracle()(typeAnalyzer)
-            /* The parameter type of a setter must be the same as the return type
-             * of a getter with the same name, if any.
-             */
-            for ( f <- toSet(traitOrObject.setters.keySet) ) {
-                if ( traitOrObject.getters.keySet.contains(f) ) {
-                    val getter = traitOrObject.getters.get(f)
+            checkSetters(traitOrObject)
+
+            val tt = STypesUtil.declToTraitType(traitOrObject.ast)
+	        // the methods the trait or object provides, by the traits chapter's inheritance
+	        checkProvider(traitKindAndName, tt, allMethods(tt, typeAnalyzer), None, oracle)
+            typeAnalyzer = oldTypeAnalyzer
+            staticParamsInScope = Nil
+        }
+
+        // Each object expression of a component provides methods as a named object does, read
+        // at the static parameters of the declarations that enclose it.
+        if ( compilation_unit.isInstanceOf[ComponentIndex] )
+          for ((oe, sparams) <- objectExpressions(compilation_unit.ast)) {
+            val oldTypeAnalyzer = typeAnalyzer
+            typeAnalyzer = typeAnalyzer.extend(sparams, None)
+            staticParamsInScope = sparams
+            val oi = IndexBuilder.buildObjectExprIndex(oe)
+            checkSetters(oi)
+            val tt = STypesUtil.declToTraitType(oi.ast)
+            objectExprChecked = Some(tt)
+            checkProvider("object expression", tt, allMethodsOfObjectExpr(oi, typeAnalyzer), Some(oi),
+                          new OverloadingOracle()(typeAnalyzer))
+            objectExprChecked = None
+            typeAnalyzer = oldTypeAnalyzer
+            staticParamsInScope = Nil
+          }
+        toJavaList(errors)
+    }
+
+    /* The parameter type of a setter of the trait, object or object expression ti must be
+     * the same as the return type of a getter with the same name, if any.
+     */
+    private def checkSetters(ti: TraitIndex): Unit =
+            for ( f <- toSet(ti.setters.keySet) ) {
+                if ( ti.getters.keySet.contains(f) ) {
+                    val getter = ti.getters.get(f)
                     // Setter declarations are guaranteed to have a single parameter.
-                    val param = traitOrObject.setters.get(f).parameters.get(0)
+                    val param = ti.setters.get(f).parameters.get(0)
                     val span = getter.getSpan
                     if ( param.getIdType.isSome ) {
                         if (! isTrue(typeAnalyzer.equivalent(NU.optTypeOrPatternToType(param.getIdType).unwrap,
@@ -463,27 +521,50 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                 }
             }
 
-            val tt = STypesUtil.declToTraitType(traitOrObject.ast)
-	        // the methods the trait or object provides, by the traits chapter's inheritance
-	        val methods = allMethods(tt, typeAnalyzer)
-	        val (methodsR, overridden) = providedAndOverridden(tt, methods, typeAnalyzer, paramsWithoutSelf)
+    /* The overloading, return type and override checks of the methods that the trait or
+     * object tt provides, of the gathered methods; self, tt's index where the trait table does
+     * not know tt, as for an object expression. */
+    private def checkProvider(kindAndName: String, tt: TraitType,
+                              methods: Relation[IdOrOpOrAnonymousName, (JavaFunctional, StaticTypeReplacer, TraitType)],
+                              self: Option[TraitIndex], oracle: OverloadingOracle): Unit = {
+	        val (methodsR, overridden) = providedAndOverridden(tt, methods, typeAnalyzer, paramsWithoutSelf, self)
 
 	        for (f <- toSet(methodsR.firstSet) ; if isCheckedName(f) ) {
                   val mset = toSet(methodsR.matchFirst(f))
 	              val dottedMethods = mset.filter(x => x match { case (m, str, tt) => m.isInstanceOf[JavaMethod] &&
 	      	      		  		     	     	      m.asInstanceOf[JavaMethod].selfType.isSome })  // unsure why this second condition
-	              checkMethodOverloading(traitKindAndName, f, toMethodArrows(dottedMethods), oracle)
+	              checkMethodOverloading(kindAndName, f, toMethodArrows(dottedMethods), oracle)
 	              val functionalMethods = mset.filter(x => x match { case (m, str, tt) => m.isInstanceOf[JavaFunction]})
-	              checkMethodOverloading(traitKindAndName, f, toFunctionalMethodArrows(functionalMethods, oracle), oracle)
+	              checkMethodOverloading(kindAndName, f, toFunctionalMethodArrows(functionalMethods, oracle), oracle)
 	        }
 	        // a declaration and one it keeps from being inherited: their return types
 	        for ((f, o, p, equal) <- overridden ; if isCheckedName(f))
 	          checkOverridingReturnType(f, o, p, equal, oracle)
-	        checkOverridesSomething(traitKindAndName, tt, methods, overridden, oracle)
-            typeAnalyzer = oldTypeAnalyzer
-            staticParamsInScope = Nil
+	        checkOverridesSomething(kindAndName, tt, methods, overridden, oracle)
+    }
+
+    /* The object expressions of the unit, each with the static parameters of the trait, object
+     * and function declarations that enclose it, as TypeHierarchyChecker's finders read them. */
+    private def objectExpressions(ast: Node): List[(ObjectExpr, List[StaticParam])] = {
+      var found = List[(ObjectExpr, List[StaticParam])]()
+      object finder extends Walker {
+        var scope = List[StaticParam]()
+        private def within(sparams: JavaList[StaticParam], node: Any): Any = {
+          val outer = scope
+          scope = scope ++ toListFromImmutable(sparams)
+          super.walk(node)
+          scope = outer
+          node
         }
-        toJavaList(errors)
+        override def walk(node: Any): Any = node match {
+          case d: TraitObjectDecl => within(NU.getStaticParams(d), node)
+          case f: FnDecl => within(NU.getStaticParams(f), node)
+          case o: ObjectExpr => found = (o, scope) :: found ; super.walk(node)
+          case _ => super.walk(node)
+        }
+      }
+      finder(ast)
+      found.reverse
     }
 
     private def checkFancyRule(name: IdOrOpOrAnonymousName,
@@ -772,7 +853,8 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
     /* The return types of a declaration o and of a declaration p that it keeps the type
      * declaring it from inheriting (STypesUtil.providedAndOverridden). Where their parameter
      * types are the same, the two are checked as the pair of an overloading was, o being the
-     * more specific, two getters among them (overloading.tex, "Declarations with Static
+     * more specific, two getters among them, a dotted method's receiver read as the type that
+     * declares it (declaredReceiverArrow, getterArrow) (overloading.tex, "Declarations with Static
      * Parameters", the Return Type Rule); where o has the modifier override and widens p's,
      * o's return type must be a subtype of p's (traits.tex, "Method Declarations"): with static
      * parameters, at every instance of p, and where both declare as many of their own, also
@@ -786,7 +868,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
       def arrow(d: (JavaFunctional, StaticTypeReplacer, TraitType)) =
         if (isFunctionalMethod(d._1)) toFunctionalMethodArrows(Set(d), oracle).headOption
         else if (getters) getterArrow(d)
-        else toMethodArrows(Set(d)).headOption
+        else declaredReceiverArrow(d)
       (arrow(o), arrow(p)) match {
         case (Some(oa), Some(pa)) =>
           if (equal) {

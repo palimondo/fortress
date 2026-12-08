@@ -1,0 +1,4 @@
+# A method declared beside one inherited under a conditional extension, which the extension's bound makes exclude it, type checks.
+tests=XXXOverloadConditionalExtensionChecker
+typecheck
+typecheck_err_contains=Invalid overloading of f in trait G

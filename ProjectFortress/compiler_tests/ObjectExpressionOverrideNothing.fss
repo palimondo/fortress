@@ -1,0 +1,17 @@
+(* An object expression's declaration with the modifier override that overrides no inherited declaration is refused, as in a named object (traits.tex, section "Method Declarations"). *)
+component ObjectExpressionOverrideNothing
+export Executable
+
+trait A
+  f(x: ZZ32): String = "A"
+end
+
+mk(): A = object extends A
+  override f(y: String): String = "E"
+end
+
+run(): () = do
+    println(mk().f(3))
+  end
+
+end

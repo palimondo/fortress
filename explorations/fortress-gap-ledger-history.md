@@ -20333,3 +20333,15 @@ note added
 note added
 
 | 917 | on the compiled path, a program's one-parameter native binding over `Any`, called with a tuple-typed variable, stops with a `ClassCastException` when the call stands inside a juxtaposition: `println("t: " tName(t1))` for `t1: (ZZ32, ZZ32)` and `tName(x: Any): String` on `stringOps.typeName` | NEGATIVE-BOUNDED | implementation gap (codegen) | `basic/expressions/function-calls.tex`, "Function Calls" | none | climb batch 27's planner | Compiled scratch program `TupNameP.fss` at 551b02858: after 'REACHED', `a: Any = t1; s: String = tName(a)` printed 'tuple via Any:  (ZZ32,ZZ32)', and `println("tuple direct: " tName(t1))` stopped: 'class com.sun.fortress.compiler.runtimeValues.FZZ32 cannot be cast to class fortress.CompilerBuiltin$String'. Tried: through an `Any` variable, which runs. Not tried: a function over `Any` that is not a native binding, and the call outside a juxtaposition. A two-parameter binding on `equality.sEquiv` at two tuple variables, `bs(sEq(t1, t2))`, ran. |
+
+### Row 770
+
+rewritten
+
+| 770 | the compiled checker refuses an api whose trait and an object below it both declare a functional method of one name and parameter type, as `num(self): ZZ32` in `trait Q comprises { R }` and `object R extends Q`: its export check, 'Unmatched declarations ... due to different method num'; walk runs it | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/traits.tex`, "Method Declarations" | `ProjectFortress/compiler_tests/XXXApiFunctionalMethodOfComprisedObject.test` | climb batch 17 rung C's skeptic | siblings: R-739, R-727, R-815, R-835. The overloading check reads `Q`'s `self` at `Q` in the signature and accepts the pair; the export check, which runs after it, matches no member of the component's `Q` with the api's `num`, 'Asbtract method num ... is not declared in the API' (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala:791-800`, `:829-850` at b5a758846d); untraced further. The same at b5a758846d without a `comprises` clause, `trait Q` and `object R extends Q`. Workaround: the object's declaration out of the api. Without an api, compiled, `num(R)` on the object runs. |
+
+### Row 1106
+
+rewritten
+
+| 1106 | the code generator refuses the modifier `override` in a generic trait or object where the override's parameter types or the overridden declaration's name a static parameter, which walk runs | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/traits.tex`, "Method Declarations" | `ProjectFortress/compiler_tests/XXXOverrideOverStaticParameterCompiled.test` | climb batch 35 rung O | siblings: R-650. `checkOverrideCompilable` (`ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:1204-1213` at c5c2bd6d7a) stops: 'Can't compile an override in a trait or object with static parameters, ...'. At an instance that makes the two parameter types equal, as `G[\Any\]` over `A[\T\]`'s `f(x: T)`, the class held the bridge and the override under one signature: 'ClassFormatError: Duplicate method name'. Walk runs it (`tests/disp1.fss`). |

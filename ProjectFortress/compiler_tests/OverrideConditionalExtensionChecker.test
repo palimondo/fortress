@@ -1,0 +1,3 @@
+# An override that overrides an inherited declaration by a conditional extension's bound type checks.
+tests=OverrideConditionalExtensionChecker
+typecheck

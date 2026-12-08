@@ -1,0 +1,15 @@
+(* An object below a self-typed trait that redeclares the trait's dotted method at its parameter types with a return type that is no subtype of the trait's is refused, the Return Type Rule reading the trait's plain signature (overloading.tex, section "Declarations with Static Parameters"). *)
+component XXXSelfTypedMethodWidenedReturn
+export Executable
+
+trait Tw[\I extends Tw[\I\]\]
+    g(): ZZ32
+end
+
+object Ow extends Tw[\Ow\]
+    g(): Number = 3
+end
+
+run(): () = println("compiled")
+
+end

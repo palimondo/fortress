@@ -1,0 +1,17 @@
+(* An object expression's getter whose return type is no subtype of the one of the getter that it keeps from being inherited is refused, as in a named object (overloading.tex, section "Declarations with Static Parameters"). *)
+component ObjectExpressionGetterReturnType
+export Executable
+
+trait T
+  getter g(): ZZ32
+end
+
+mk(): T = object extends T
+  getter g(): Number = 3
+end
+
+run(): () = do
+    println(mk().g)
+  end
+
+end
