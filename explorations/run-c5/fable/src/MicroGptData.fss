@@ -32,14 +32,15 @@ load⟦nat s⟧(dir: String, names: String...): Vector⟦RR64,s⟧ = do
    before and after each document *)
 object Corpus⟦nat n, nat V⟧(docs: List⟦String⟧)
     opr |self| = |docs|
+    (* token t of document i: its letters from t = 1, and V - 1 around them *)
     token(i: ZZ32, t: ZZ32) = if 0 < t ≤ |docs[i]| then docs[i][t - 1].codePoint - 'a'.codePoint else V - 1 end
     (* the batch of the documents b, a row per document and position: the
-       tokens, the positions and the next tokens as selections, and which
-       rows hold a token of their document *)
+       selections of its token, of its position and of its next token, and
+       1 or 0 as the row holds a token of its document or lies after it *)
     opr [⟦nat B⟧ b: Vector⟦ZZ32,B⟧] = (
-        select⟦B n,V⟧(fn r ⇒ token(b[r DIV n], r MOD n)), select⟦B n,n⟧(fn r ⇒ r MOD n),
-        select⟦B n,V⟧(fn r ⇒ token(b[r DIV n], (r MOD n) + 1)),
-        tabulatedVector⟦RR64,B n⟧(fn r ⇒ if r MOD n ≤ |docs[b[r DIV n]]| then 1.0 else 0.0 end))
+        select⟦B n,V⟧(fn r ⇒ token(b[r ÷ n], r MOD n)), select⟦B n,n⟧(fn r ⇒ r MOD n),
+        select⟦B n,V⟧(fn r ⇒ token(b[r ÷ n], (r MOD n) + 1)),
+        tabulatedVector⟦RR64,B n⟧(fn r ⇒ if r MOD n ≤ |docs[b[r ÷ n]]| then 1.0 else 0.0 end))
 end
 corpus⟦nat n, nat V⟧(path: String) = Corpus⟦n,V⟧(lines(path))
 end
