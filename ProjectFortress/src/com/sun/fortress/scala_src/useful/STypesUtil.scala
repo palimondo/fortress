@@ -1225,12 +1225,19 @@ object STypesUtil {
    * the chosen declaration's header.  A written static argument has already left
    * out of fn each declaration that it does not instantiate.  Not added: a
    * functional or dotted method, a declaration whose static parameters the call
-   * does not fix, and any declaration at a call of a method.
+   * does not fix, a declaration with a varargs parameter, and any declaration at
+   * a call of a method or where an applicable one has a varargs parameter.
    */
   def reachedOverloadings(fn: FunctionalRef,
                           applicable: List[Overloading],
                           bestArrow: ArrowType)(implicit analyzer: TypeAnalyzer): List[Overloading] = {
-    if (applicable.isEmpty || bestArrow.getMethodInfo.isSome) return applicable
+    def varargs(ty: ArrowType) = ty.getDomain match {
+      case t: TupleType => t.getVarargs.isSome
+      case _ => false
+    }
+    if (applicable.isEmpty || bestArrow.getMethodInfo.isSome ||
+        applicable.exists { case SOverloading(_, _, _, Some(ty), _) => varargs(ty); case _ => false })
+      return applicable
     def key(o: Overloading) = {
       val n = o.getUnambiguousName
       toOption(n.getApiName).map(_.getText).getOrElse("") + "." + n.getText
@@ -1238,7 +1245,7 @@ object STypesUtil {
     def owner(o: Overloading) = toOption(o.getUnambiguousName.getApiName).map(_.getText)
     val held = applicable.map(key).toSet
     val added = toListFromImmutable(fn.getNewOverloadings).filterNot(o => held(key(o))).flatMap {
-      case o@SOverloading(_, _, _, Some(ty), _) if ty.getMethodInfo.isNone =>
+      case o@SOverloading(_, _, _, Some(ty), _) if ty.getMethodInfo.isNone && !varargs(ty) =>
         isDynamicallyApplicable(o, bestArrow, Nil, Nil)
       case _ => None
     }

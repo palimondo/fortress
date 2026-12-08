@@ -1,0 +1,5 @@
+(* The body of f at ZZ32. *)
+component OneLibraryCrossVarargsB
+export OneLibraryCrossVarargsB
+f(x: ZZ32): String = "ZZ32"
+end
