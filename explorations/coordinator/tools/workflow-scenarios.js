@@ -208,7 +208,10 @@ const SCEN = [
         'PLAN.md and review-queue.md lines that name a closed row', 'grep -n -w -E "R-($N)" explorations/coordinator/PLAN.md explorations/coordinator/review-queue.md',
         'under the heading "Left for the coordinator", each item that explorations/coordinator/CLIMB-BATCH-'],
       // climb batch 38b's review, process finding 2: a walk rung's skeptic runs the compiled tests of its mechanism under walk
-      ['skeptic:' + R(0)]: ['run fortress typecheck once on the test', 'Each row that record.md or you file CONTESTED', 'the programs of ProjectFortress/compiler_tests/ whose names name the mechanism of the rung\'s rows'], ['rung:' + R(0)]: ['run fortress typecheck on it once with your build', 'Before a row is filed CONTESTED'] } },
+      ['skeptic:' + R(0)]: ['run fortress typecheck once on the test', 'Each row that record.md or you file CONTESTED', 'the programs of ProjectFortress/compiler_tests/ whose names name the mechanism of the rung\'s rows',
+        'A worktree seeded for a take-over holds the base\'s build until it is built'],
+      // climb batch 38b's review, Part 3: a takeover launch's worktree holds the base's build until it builds
+      ['rung:' + R(0)]: ['run fortress typecheck on it once with your build', 'Before a row is filed CONTESTED', 'the worktree holds the base\'s build, not the branch\'s, until it is built'] } },
   { name: 'M1 the microGPT walk check fails one program: listed, the push not held', over: { commit: (p) => ({ mainHead: 'h', pushed: ['main'], pushHeld: false, microgptWalk: MG_PASS.split('\n')[0] + '\nVERDICT: 6 PASS, 1 FAIL of 7 -- FAILED\nrc=0', summary: 's' }) },
     after: 'gather, gate, review, commit', landed: true, items: ['microgpt-walk.1'] },
   { name: 'M2 the microGPT walk check did not finish: listed', over: { commit: (p) => ({ mainHead: 'h', pushed: ['main'], pushHeld: false, microgptWalk: 'the run was refused', summary: 's' }) },
