@@ -1,0 +1,79 @@
+(* MicroGptQuick -- the quick check of the Fable form of C5 against C4, on the
+   same inputs in one run: C4's loader, step and Adam (explorations/run-c4/src)
+   beside this form's, on the committed weights, document 0, one Adam step,
+   then document 1 from the updated weights; and this form against the goldens
+   of Run C (explorations/run-c/goldens), as C4's own quick check does, at its
+   tolerances.  Any FAIL ends the run with a non-zero status.  Run by
+   explorations/run-c5/fable/walk.sh, which lays the files side by side. *)
+component MicroGptQuick
+export Executable
+import MicroGptFlat.{ step, matName, nParams }
+import FlatArrays.{ keys, zeros }
+import FlatData.{ loadParams, readVector }
+import AdamC4.{ adam4, learningRate4 }
+import MicroGpt.{ Gpt, adam }
+import System.{...}
+
+goldensDir: String = "../../run-c/goldens"
+tol: RR64 = 10.0^(-12)
+(* a decimal read by two parsers, each rounding once or twice: within 1e-15 for these weights *)
+tolRead: RR64 = 10.0^(-15)
+
+passed: ZZ32 := 0
+failed: ZZ32 := 0
+report(name: String, diff: RR64, t: RR64): () = do
+    ok = diff <= t
+    if ok then passed += 1 else failed += 1 end
+    println name ": diff " diff " " (if ok then "PASS" else "FAIL" end)
+  end
+maxAbsDiff(a: Array[\RR64,ZZ32\], b: Array[\RR64,ZZ32\]): RR64 = do
+    assert(|a| = |b|, "maxAbsDiff: one length")
+    BIG MAX[\RR64\][i <- 0#|a|] |a[i] - b[i]|
+  end
+copy(a: Array[\RR64,ZZ32\]): Vector[\RR64,4192\] = tabulatedVector[\RR64,4192\](fn (i: ZZ32): RR64 => a[i])
+doc(i: ZZ32): Vector[\ZZ32,1\] = tabulatedVector[\ZZ32,1\](fn (j: ZZ32): ZZ32 => i)
+
+run(): () = do
+    println "MicroGpt quick checks (the Fable form of C5 against C4 on the same inputs, and the goldens, two steps) | threads " (getProperty("fortress.threads", "?"))
+    wall0 = nanoTime()
+    gpt = Gpt[\16, 16, 4, 4, 27\]()
+    p0 = loadParams("../../apl/reference/dzaima/w", matName, 9, nParams())
+    q0 = gpt.θ0()
+    (* 0. the loader, and C4's weights as this form's input type, for the comparisons on the same inputs *)
+    report("loader: max |θ - C4's p| over 4192", maxAbsDiff(q0, p0), tolRead)
+    report("loader: max |θ - P0| over 4192", maxAbsDiff(q0, readVector(goldensDir "/P0.txt", 4192)), tolRead)
+    (* 1. document 0: the step, then Adam, on the same inputs as C4's *)
+    losses = readVector(goldensDir "/losses_batch1_5steps.txt", 5)
+    (l0, g0) = step(p0, keys(1, fn (i: ZZ32): ZZ32 => 0))
+    t0 = nanoTime()
+    (k0, h0) = gpt.step(copy(p0), doc(0))
+    report("step 1 loss " k0 " vs C4's " l0 " (" ((nanoTime() - t0) DIV 1000000) " ms)", |k0 - l0|, tol)
+    report("step 1: max |gradient - C4's| over 4192", maxAbsDiff(h0, g0), tol)
+    zeroCount = SUM[\ZZ32\][i <- 0#|h0|] (if h0[i] = 0.0 then 1 else 0 end)
+    report("step 1: zero gradient entries - 464", |1.0 zeroCount - 464.0|, 0.0)
+    (p1, m1, v1) = adam4(p0, zeros(nParams()), zeros(nParams()), g0, 1, learningRate4(0))
+    q1 = copy(p0); n1 = 0.0 q1; w1 = 0.0 q1
+    adam(q1, n1, w1, h0, 1)
+    report("Adam: max |θ - C4's p| over 4192", maxAbsDiff(q1, p1), tol)
+    report("Adam: max |m - C4's| over 4192", maxAbsDiff(n1, m1), tol)
+    report("Adam: max |v - C4's| over 4192", maxAbsDiff(w1, v1), tol)
+    (* 2. document 1, from the weights after Adam *)
+    (l1, g1) = step(p1, keys(1, fn (i: ZZ32): ZZ32 => 1))
+    t1 = nanoTime()
+    (k1, h1) = gpt.step(q1, doc(1))
+    report("step 2 loss " k1 " vs C4's " l1 " (" ((nanoTime() - t1) DIV 1000000) " ms)", |k1 - l1|, tol)
+    report("step 2: max |gradient - C4's| over 4192", maxAbsDiff(h1, g1), tol)
+    (* 3. this form from its own loader, against the goldens, at C4's own quick check's tolerances *)
+    (k0', h0') = gpt.step(q0, doc(0))
+    report("own weights: step 1 loss " k0' " vs golden " losses[0], |k0' - losses[0]|, tol)
+    report("own weights: step 1: max |gradient - golden| over 4192", maxAbsDiff(h0', readVector(goldensDir "/grad_step0.txt", 4192)), tol)
+    n0 = 0.0 q0; w0 = 0.0 q0
+    adam(q0, n0, w0, h0', 1)
+    report("own weights: max |θ after Adam - golden| over 4192", maxAbsDiff(q0, readVector(goldensDir "/P_after_adam.txt", 4192)), tol)
+    (k1', h1') = gpt.step(q0, doc(1))
+    report("own weights: step 2 loss " k1' " vs golden " losses[1], |k1' - losses[1]|, tol)
+    println "total " ((nanoTime() - wall0) DIV 1000000000) " s"
+    println "VERDICT: " passed " PASS, " failed " FAIL of " (passed + failed) (if failed = 0 then " -- ALL PASS" else " -- FAILED" end)
+    if failed > 0 then fail("MicroGptQuick: " failed " check(s) failed") end
+  end
+end

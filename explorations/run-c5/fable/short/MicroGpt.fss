@@ -1,0 +1,76 @@
+(* MicroGpt -- microGPT in Fortress (explorations/run-c5/fable): one layer of
+   a transformer, its gradient written out, and Adam.  The sizes are the static
+   parameters of Gpt: d the width of a row, n the positions of a document, H
+   the heads and c the width of each (H c = d), V the tokens.  The call that
+   makes a Gpt writes them once; every array carries them in its type from
+   there, and no line of the mathematics names a size.  The operators are the
+   library's (juxtaposition, +, -, ·, |x|, ∑) and those of ArrayAlgebra.
+   Run by walk.sh, which lays the files beside the weights and the corpus. *)
+component MicroGpt
+export MicroGpt
+export Executable
+import ArrayAlgebra.{...}
+import MicroGptData.{...}
+
+(ε, η0, β1, β2, εA, steps) = (10.0^(-5), 0.01, 0.85, 0.99, 10.0^(-8), 1000.0)
+(corpusPath, weightsDir) = ("../../apl/reference/dzaima/docs.txt", "../../apl/reference/dzaima/w")
+
+(* the norm of a row and the softmax; then the adjoint of each, dy ↦ Jᵀ dy, at the input x or the output p *)
+rmsn⟦nat s⟧(x: RR64^s) = x / √(ε + (x·x)/s)
+sm⟦nat s⟧(z: RR64^s) = do e = exp(z - (BIG MAX z)); e / (∑ e) end
+rmsn'⟦nat s⟧(dy: RR64^s, x: RR64^s) = do r = √(ε + (x·x)/s); y = x/r; (dy - y ((y·dy)/s))/r end
+sm'⟦nat s⟧(dy: RR64^s, p: RR64^s) = p ⊙ (dy - p·dy)
+
+object Gpt⟦nat d, nat n, nat H, nat c, nat V⟧()
+    docs = corpus⟦n,V⟧(corpusPath)
+    (* the weights: one vector, the nine matrices row by row in this order *)
+    θ0() = load⟦2 V d + n d + 12 d d⟧(weightsDir, "wte", "wpe", "lm_head", "attn_wq", "attn_wk", "attn_wv", "attn_wo", "mlp_fc1", "mlp_fc2")
+
+    (* the loss of the documents b at the weights θ, and its gradient, laid out as θ is *)
+    step⟦nat B, nat s⟧(θ: RR64^s, b: ZZ32^B) = do
+        (* a row per document and position: tok, pos and tgt select its token, its position and its next token *)
+        (tok, pos, tgt, vm) = docs[b]; nv = ∑ vm
+        wte = window⟦V,d⟧(θ); wpe = wte.next⟦n,d⟧(); lm = wpe.next⟦V,d⟧()
+        wq = lm.next⟦d,d⟧(); wk = wq.next⟦d,d⟧(); wv = wk.next⟦d,d⟧(); wo = wv.next⟦d,d⟧()
+        f1 = wo.next⟦4 d,d⟧(); f2 = f1.next⟦d,4 d⟧()
+        (* the heads: a row of d is H rows of c, and back; a row attends to the
+           rows of its own head and document, itself and the earlier ones *)
+        h(m) = reshape⟦B n H,c⟧(m); u(m) = reshape⟦B n,d⟧(m)
+        mask = tabulatedMatrix⟦RR64,B n H,B n H⟧(fn (i, j) ⇒
+            if (j ≤ i) ∧ ((i - j) MOD H = 0) ∧ (i ÷ (n H) = j ÷ (n H)) then 0.0 else -(10.0^10) end)
+        (* forward *)
+        x = tok wte + pos wpe; xp = rows(rmsn, x); x1 = rows(rmsn, xp)
+        (q, k, v) = (h(x1 wq^T), h(x1 wk^T), h(x1 wv^T))
+        a = rows(sm, mask + (q k^T) / √c); hc = u(a v)
+        x2 = xp + hc wo^T; x3 = rows(rmsn, x2); m0 = x3 f1^T; mr = 0 MAX m0; x4 = x2 + mr f2^T
+        p = rows(sm, x4 lm^T); loss = -(vm · log pick(p, tgt))/nv
+        (* backward: a line for each forward line, from the last to the first *)
+        dL = diag(vm/nv) (p - tgt); gLM = dL^T x4; dX4 = dL lm
+        gF2 = dX4^T mr; dM0 = dX4 f2 ⊙ signum mr; gF1 = dM0^T x3; dX3 = dM0 f1
+        dX2 = dX4 + rows(rmsn', dX3, x2); gWO = dX2^T hc; dh = h(dX2 wo)
+        dS = rows(sm', dh v^T, a) / √c; (dQ, dK, dV) = (u(dS k), u(dS^T q), u(a^T dh))
+        (gWQ, gWK, gWV) = (dQ^T x1, dK^T x1, dV^T x1); dX1 = dQ wq + dK wk + dV wv
+        dXp = dX2 + rows(rmsn', dX1, xp); dX = rows(rmsn', dXp, x)
+        (loss, flat⟦s⟧(tok^T dX, pos^T dX, gLM, gWQ, gWK, gWV, gWO, gF1, gF2))
+      end
+
+    train() = do
+        θ = θ0(); (m, v) = (0 θ, 0 θ)
+        println "microgpt | params " |θ| " | corpus " |docs| " x " (n + 1) " | batch 1, 5 steps"
+        for t ← seq(1:5) do
+            (loss, g) = step(θ, vector⟦ZZ32,1⟧((t - 1) MOD |docs|))
+            adam(θ, m, v, g, t)
+            println "step " t " loss " loss
+        end
+      end
+end
+
+(* Adam's step t, from 1: the moments m and v, then the weights θ, each updated where it is *)
+adam⟦nat s⟧(θ: RR64^s, m: RR64^s, v: RR64^s, g: RR64^s, t: ZZ32) = do
+    m[:] := β1 m + (1 - β1) g; v[:] := β2 v + (1 - β2) (g ⊙ g)
+    θ[:] -= η(t) (m/(1 - β1^t)) / (√(v/(1 - β2^t)) + εA)
+  end
+η(t: ZZ32) = η0 (1 - (t - 1)/steps)
+
+run() = Gpt⟦16,16,4,4,27⟧().train()
+end

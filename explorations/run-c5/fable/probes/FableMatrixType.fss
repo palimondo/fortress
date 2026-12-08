@@ -1,0 +1,10 @@
+(* FableMatrixType -- the specification's matrix type T^(r⨯c) as a parameter and a return type.
+   FORTRESS_LIBRARY=one bin/fortress typecheck: accepted, read as Matrix⟦RR64,r,c⟧.
+   bin/fortress (walk): 'Unification error: ... Cannot unify __DefaultMatrix[\RR64,2,3\] ... with MatrixType'
+   (ledger R-24). *)
+component FableMatrixType
+export Executable
+
+tr⟦nat r, nat c⟧(m: RR64^(r⨯c)): RR64^(c⨯r) = m.t()
+run() = do t = tr(matrix⟦RR64,2,3⟧(1.0)); assert(t[1,1], 1.0, "the transpose of the 2 by 3 identity") end
+end
