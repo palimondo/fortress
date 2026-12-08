@@ -20345,3 +20345,111 @@ rewritten
 rewritten
 
 | 1106 | the code generator refuses the modifier `override` in a generic trait or object where the override's parameter types or the overridden declaration's name a static parameter, which walk runs | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/traits.tex`, "Method Declarations" | `ProjectFortress/compiler_tests/XXXOverrideOverStaticParameterCompiled.test` | climb batch 35 rung O | siblings: R-650. `checkOverrideCompilable` (`ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:1204-1213` at c5c2bd6d7a) stops: 'Can't compile an override in a trait or object with static parameters, ...'. At an instance that makes the two parameter types equal, as `G[\Any\]` over `A[\T\]`'s `f(x: T)`, the class held the bridge and the override under one signature: 'ClassFormatError: Duplicate method name'. Walk runs it (`tests/disp1.fss`). |
+
+### Row 1109
+
+closed by 96acaae71
+
+| 1109 | under walk, an object's `override` hides every declaration of its name that the object inherits, not only those it overrides: with trait `A`'s `f(self, other: ZZ32)` and `f(self, other: String)` and object `B`'s `override f(self, other: Number)`, `f(B, "s")` stops, 'Unification error' | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/traits.tex`, "Method Declarations" | `ProjectFortress/tests/XXXOverrideKeepsOtherOverloadsWalk.fss` | climb batch 35 rung O's skeptic | siblings: R-614, R-650. `Constructor` records each name that the object's own declarations override and gathers no declaration of that name from its traits (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Constructor.java:243-250`, `:274`, `:833`, `:844` at 13f4fdea75): 'Unification error: Closure/Constructor for f param 1 (other:Number) got arg "s" of type String'; the dotted `B.g("s")` likewise. An override declared in a trait keeps them, read per declaration (`notInherited`). The compiled path runs `A`'s declarations (`compiler_tests/OverrideBridgesCompiled`). Workaround: declare the override in a trait. |
+
+### Row 1126
+
+closed by 96acaae71
+
+| 1126 | under walk, a call on a receiver assumed at a trait of a method name that the trait overloads by two generic dotted methods stops, 'Missing type U': `(Inherits asif Tk).tk(1, 2)` with `tk[\U\](y: U, z: U)` beside `tk[\U\](y: U, z: U, w: U)` in `trait Tk` | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/expressions/type-annotation.tex`, "Type Assumption" | `ProjectFortress/tests/XXXAsIfGenericMethodOverloadsWalk.fss` | climb batch 35b rung L's skeptic | siblings: R-1057, R-922, R-760. `DottedMethodApplication.asMethodOverloads` finishes the trait's members' overloaded function (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/DottedMethodApplication.java:131` at 529e8955ba), which reads the generic methods' parameter types without their static parameters, R-760's mechanism; alike on the base. The same calls on the object itself run since rung L (`GenericMethodOverloadSetWalk`). Compiled, a type assumption at a generic method's receiver is refused (R-922). |
+
+### Row 760
+
+closed by 96acaae71
+
+| 760 | under walk, an object that declares a generic dotted method beside a plain one of the same name stops at load, 'Missing type T': `genericFirst[\T extends Shape\](x: T)` beside `genericFirst(x: Circle)` in `object Describer` | NEGATIVE-VERIFIED | implementation gap (walk) | `advanced/overloading.tex`, "Declarations with Static Parameters" | `ProjectFortress/tests/XXXDispatchGenericMethodBesidePlain.fss` | climb batch 7b rung W | siblings: R-21, R-723. `GenericMethod.finishInitializing` reads the parameter types in an environment without the method's own static parameters (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/GenericMethod.java:149` at c124c6b65), called from `OverloadedFunction.finishInitializingFirstPart` (`OverloadedFunction.java:163`) when the name is overloaded. Declared in a trait that an object extends, the pair stops with 'InterpreterBug ... This should have been an environment with a Top Level'. One inherited and one the object's own loads and runs (`MethodStaticArgDeclaredDomain`). The compiled path runs the test: PASS. |
+
+### Row 744
+
+closed by 96acaae71
+
+| 744 | under walk, a dotted call writing static arguments to a name its receiver overloads by a plain and a generic method stops, 'Don't actually resolve overloading of generic methods yet.' at `Sm[\ZZ32\].distribute[\Lifted[\ZZ32\]\](Mx[\ZZ32\])`, an inherited `distribute[\K\]` beside a plain `distribute` | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/overloading.tex`, "Applicability to Dotted Method Calls" | none | generic-distribute probe | siblings: R-21, R-723, R-1057, R-1257. `DottedMethodApplication.genericOverloadsAt` gives up on an overload that is no generic method's instance (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/DottedMethodApplication.java:186`, `:157` at 0920e46a3b); the team met it in 2008 (`Library/Generator2.fss:75-76`). The call should run the instances of the generic methods that take the written arguments, the plain one left out, as the checker types it and walk runs a top-level call (the team's stated rule; `explorations/coordinator/process-engineering/owed-checks-35b-2026-12-05.md`, "2. L.worker.1 (R-744)"). Compiled, it runs the plain overload (R-1257). |
+
+### Row 723
+
+closed by 96acaae71
+
+| 723 | under walk, an object that overloads a functional method with a static parameter of its own beside a plain one of the same name stops at load, 'Missing type T': `g[\T extends Ping\](self, x: T)` beside `g(self, x: Pong)` in an object, `Ping` and `Pong` objects | NEGATIVE-VERIFIED | implementation gap (walk) | `advanced/overloading.tex`, "Declarations with Static Parameters" | `ProjectFortress/tests/XXXGenericFunctionalMethodBesidePlainWalk.fss` | climb batch 15 rung O | siblings: R-567, R-724, R-760. `GenericMethod.finishInitializing` reads the parameter types in an environment without the method's own static parameters (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/GenericMethod.java:149`, its TODO at `:144-145`, at c124c6b65), called from `OverloadedFunction.finishInitializingFirstPart` (`OverloadedFunction.java:163`) when the name is overloaded; alone, the generic method loads and runs. The compiled path stops in its code generator (R-724). In a trait that an object extends, the pair stops walk with 'InterpreterBug ... This should have been an environment with a Top Level'. The dotted pair is R-760. |
+
+### Row 1156
+
+closed by bb5ae1091
+
+| 1156 | the compiled checker types a `try` with a `finally` clause as the join of its block's, its catch clauses' and its finally clause's types, so `x: ZZ32 = try four() catch e Exception => five() finally () end` is refused, 'Right-hand side has type OR((),ZZ32), but declared type is ZZ32.' | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/expressions/try.tex`, "Try Expressions" | `ProjectFortress/compiler_tests/XXXTryFinallyValueCompiled.test` | climb batch 37 rung K's skeptic | siblings: R-890, R-891, R-1074. `impls/Misc.scala:822-826` (at eaa269f9e7) joins the finally block's type into the `try`'s, as its comment says (`:786`); the text: the finally block's type "must be ()", and the `try` completes "with the provisional value of the try expression". The numeral joins take no `try` with a `finally`, so `x = try 4 catch e Exception => 5 finally println("fin") end` is refused too. Walk prints 4 for both. Workaround: none compiled; put the finally's work after the `try`. |
+
+### Row 1128
+
+closed by bb5ae1091
+
+| 1128 | the compiled checker types a variable that a `typecase` without a binding narrows at its original type, not at its intersection with the arm's type: with `v: Any`, the arm `ZZ32 => v.asString` is refused, 'Any has no getter called asString' under the one library; walk runs it | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/expressions/typecase.tex`, "Typecase Expressions" | explorations/compile-ladder/suite-compiled-2026-11-24/repro/TypecaseNarrowAsString.fss | suite-compiled probe | refused under either library; the same body at `v: ZZ32` compiles (`repro/TypecaseNarrowAsStringZZ.fss`); 17 of the count's 19 one-library refusals 'Any has no getter called asString' (`compile-ladder/suite-compiled-2026-11-24/REPORT.md`) |
+
+### Row 460
+
+closed by bb5ae1091
+
+| 460 | the compiled checker does not narrow a `typecase` variable in the shorthand form: `typecase c of Rel[\E\] => useRel[\E\](c)` is refused, 'not applicable to an argument of type Cond' | NEGATIVE-VERIFIED | implementation gap (checker) | `Specification-1.0-frozen/basic/expressions/typecase.tex:126-133`, "Typecase Expressions" | none | climb batch 7 rung H | Walk runs the shorthand form on a trait type and an arrow type. The binding form `typecase x = e of`, which neither path accepts, is a row of its own. Fixed half: the compiled run reads the clause-binding form `rp:T =>`, which the library writes (`Library/FortressLibrary.fss:33-37`), since fd5cb4864 (R-351). Probe `TcTrait.fss`, gone. full text: history, R-460 |
+
+### Row 1165
+
+closed by bb5ae1091
+
+| 1165 | the compiled checker refuses as unreachable a `typecase` clause whose tuple pattern nests a tuple at an element of static type `Any`: for `a: Any, b: Any`, `typecase (a, b) of (ZZ32, q: (s: String, ZZ32)) => s` is refused, 'is unreachable'; walk takes it for `(3, ("k", 4))` | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/expressions/typecase.tex`, "Typecase Expressions" | `ProjectFortress/compiler_tests/XXXTypecaseNestedTupleUnderAny.test` | climb batch 37b rung W's skeptic | siblings: R-1064, R-1081. A value of `Any` can be a tuple, so the clause's type meets the selector's; with `b: (Any, Any)` the checker accepts the clause, on the prelude and with `FORTRESS_LIBRARY=one`. Where the checker decides reachability is not traced. Workaround: declare the element at a tuple type. |
+
+### Row 1162
+
+closed by bb5ae1091
+
+| 1162 | the compiled checker does not bind `outcome` in a function's `ensures` clause: `positive(x: ZZ32): ZZ32 ensures { outcome > 0 provided true } = x` is refused, 'Variable 'outcome' not found', with or without the `provided` part; walk binds it | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/functions.tex`, "Function Contracts" | `ProjectFortress/compiler_tests/XXXEnsuresOutcomeBound.test` | climb batch 37b rung W | siblings: R-119, R-701, R-781. `fortress typecheck` refuses it against the prelude and with `FORTRESS_LIBRARY=one`; `functions.tex:519-522` binds `outcome` implicitly to the return value. The disambiguator puts `outcome` in scope (`scala_src/disambiguator/ExprDisambiguator.scala:552`); where the checker loses it is not traced. Once the checker binds it, the code generator still refuses the contract (R-701). |
+
+### Row 1104
+
+closed by f887682bd
+
+| 1104 | on the compiled path an object's field declared by a tuple binding whose right side is not a tuple expression fails verification when the object's class loads: `(first, second): (ZZ32, ZZ32) = pairOnce()` in `object Pair()` stores the whole tuple in each field and runs the call once per field | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/objects.tex`, "Field Declarations" | ProjectFortress/compiler_tests/XXXFieldTupleBindingCompiled.test | climb batch 35 rung W skeptic | siblings: R-837, R-1026. `compiler/codegen/CodeGen.java:5312-5318` (the team's, `a874948ac` `:4340-4346`) takes each field's element only where the right side is a tuple expression of as many elements; any other right side goes whole to each field: 'java.lang.VerifyError: Bad type on operand stack' in `Pair.<init>`, '\=Tuple?...FZZ32,...FZZ32?' not assignable to 'FZZ32'. Walk runs it once (`tests/FieldTupleBindingOnceWalk`). An untyped such field is refused first (R-837). Workaround: bind the call at the top level, then write the field from it. |
+
+### Row 1158
+
+closed by f887682bd
+
+| 1158 | the code generator crashes with a `NullPointerException` on an `extends` clause that gives a generic trait a tuple or arrow static argument whose element is itself a tuple or an arrow, as `Holder[\((String, ZZ32), ZZ32)\]` or `Holder[\(String -> ZZ32, ZZ32)\]`, which the checker accepts | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/traits.tex`, "Trait Declarations" | `ProjectFortress/compiler_tests/XXXExtendsGenericAtNestedTuple.test` | climb batch 37 rung G's skeptic | siblings: R-889. 'Cannot invoke "com.sun.fortress.nodes.IdOrOp.getApiName()" because "id_or_op" is null', alike on the base and after rung G: `CodeGen.generateTypeReference`'s tuple and arrow branches give an element that is neither a trait type, a type variable nor `Any` back to `generateTypeReference` with a null name (`ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:6758`, `:6787`). Not R-889, whose cause was `Any`: the nested form fails with `String` in place of `Any` too. Workaround: a named trait or object in place of the inner tuple or arrow. |
+
+### Row 1258
+
+closed by f887682bd
+
+| 1258 | on the compiled path a name inside a nested tuple pattern of a `typecase` clause is read as a top-level variable: `(ZZ32, q: (s: String, ZZ32)) => tag(s)`, for `b: (Any, Any)`, compiles, and the run stops, 'NoClassDefFoundError: TypecaseTypeOnlyElementWalk$s'; walk binds `s` to `"k"` | NEGATIVE-VERIFIED | implementation gap (codegen) | silent | `ProjectFortress/tests/TypecaseTypeOnlyElementWalk.fss` | climb batch 37b's owed step 7 run | siblings: R-498, R-1165. At 6b27ad02c, `cd ProjectFortress && ../bin/fortress compile tests/TypecaseTypeOnlyElementWalk.fss && ../bin/fortress run TypecaseTypeOnlyElementWalk`, under the prelude, and step 7's runner under both libraries: the run stops in `third` (`:21`), after the asserts of `first` and `second`, whose names stand at the pattern's top level, pass. By reading, no run shows it: `CodeGen.bindElementsAndGenerateClauseBody` (`ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:2696`) binds each top-level name, `q` here, and none inside `q`'s pattern. No gated test fails for it: step 7's list leaves the test off. |
+
+### Row 1094
+
+closed by 500cfd04c
+
+| 1094 | the compiled checker refuses an object's dotted method that redeclares, with a narrower return type at the same parameter types, a dotted method of a self-typed trait or of a trait that comprises the object: it reads the trait's receiver as the meet, equivalent to the object | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/traits.tex`, "Method Declarations" | XXXSelfTypedMethodNarrowedReturn | climb batch 34 rung G | siblings: R-879, R-993, R-1127. `toMethodArrows` takes a dotted method's receiver from the index's self type (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala:214`), the meet that the bodies read; `checkOverridingReturnType` runs `returnTypeCheck` both ways at equal parameter types (`:733-734`), at 0579b62a7f and 8f5f1912ab: 'For g, the return type of (Tn[\On\] & {On})->Number ... should be a subtype of the return type of On->ZZ32', and for `trait Q comprises { R }`, '(Q & {R})->Q ... R->R' (`XXXComprisesDottedMethodNarrowedReturn`). A getter reads the plain type (`getterArrow`, `:224`). Walk runs both. Workaround: the trait's return type. |
+
+### Row 1107
+
+closed by 500cfd04c
+
+| 1107 | the compiled checker refuses an `override` in a generic trait that extends a trait under a `where` clause, over an inherited declaration that it overrides only by the clause's bound: with `trait G[\T\] extends A[\T\] where { T extends ZZ32 }`, `override f(x: ZZ32)` over `A`'s `f(x: T)` | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/traits.tex`, "Method Declarations" | `ProjectFortress/compiler_tests/XXXOverrideConditionalExtensionChecker.test` | climb batch 35 rung O | siblings: R-773, R-774. The overloading check reads `A`'s `f` with `T` unbounded, the condition not held (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala:410-411` at c5c2bd6d7a): on the base 'Invalid overloading of f in trait G', and since the override check reads the same table, also 'Invalid override of f in trait G: ... has the modifier override and does not override any inherited declaration.' Walk runs the program and prints `G` (`tests/OverrideConditionalExtensionWalk.fss`). |
+
+### Row 1108
+
+closed by 500cfd04c
+
+| 1108 | the compiled checker does not check an `override` in an object expression, so one that overrides nothing type checks: `object extends A override f(y: String): String = "E" end`, beside `A`'s `f(x: ZZ32)`, passes `fortress typecheck`, where walk refuses it at load | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/traits.tex`, "Method Declarations" | none | climb batch 35 rung O | siblings: R-570, R-693. The per-provider loop that holds the check visits only the unit's named traits and objects (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala:377` at c5c2bd6d7a), as for R-570. `bin/fortress typecheck` of that object expression in `mk(): A`, with `run() = println(mk().f(3))`, exits 0; walk: 'Invalid override of f in *objectexpr_ObjectExpr ... has the modifier override and does not override any inherited declaration'. No compiled test is green while the checker accepts it. |
+
+### Row 570
+
+closed by 500cfd04c
+
+| 570 | the compiled overloading checker checks no object expression per provider, so a pair of functional methods that only an object expression provides together is checked by no rule: `object extends { A, B } end`, with `A` and `B` each declaring `pick(self)`, passes the checker | NEGATIVE-VERIFIED | implementation gap (checker) | `Specification/advanced/overloading.tex`, "The Meet Rule for Functional Methods" | `ProjectFortress/compiler_tests/XXXFunctionalMethodMeetObjectExpression.fss` | climb batch 8 rung O's repair round | siblings: R-375. The per-provider loop visits only the unit's named traits and objects (`typeConses`, `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala:361-362`, at c124c6b65). The team planned to lift object expressions to named top-level objects (`AbstractMethodChecker.scala:217`; R-375). Code generation then stops, 'CompilerError: emitDesc of type AND(A,B) failed' (R-375), as the reproducer's keys assert, so no compiled program runs with the ambiguity. Walk refuses the pair at load, 'Invalid overloading of pick' (`tests/FunctionalMethodMeetObjectExpressionWalk`). full text: history, R-570 |
+
+### Row 1097
+
+closed by 500cfd04c
+
+| 1097 | the compiled checker checks no return type of an object expression's getter or dotted method against the declaration of its name that it keeps from being inherited: `object extends T getter g(): Number = 3 end`, `T` declaring `getter g(): ZZ32`, passes `fortress typecheck` | NEGATIVE-VERIFIED | implementation gap (checker) | `advanced/overloading.tex`, "Declarations with Static Parameters" | none | climb batch 34 rung G, its skeptic | siblings: R-570, R-375. `checkOverridingReturnType` runs in the per-provider loop over the unit's named traits and objects (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala:377-378`, the call at `:422`), which R-570 names. At 355edea65c and on the base, `fortress typecheck` exits 0 on `mk(): T = object extends T getter g(): Number = 3 end` and on its dotted form, `g(): Number` beside `g(): ZZ32`, which both codes' checker refuses in an object declaration: 'For g, the return type of O->Number ... should be a subtype of the return type of T->ZZ32'. `fortress compile` then stops, 'Can't compile ObjectExpr' (R-375); walk runs the program. |

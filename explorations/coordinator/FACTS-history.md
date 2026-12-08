@@ -15067,3 +15067,9 @@ pointers to F-352 rewritten to F-396 in: P-33
 ### F-442
 
 2026-12-08 01:18Z · added · from `explorations/compile-ladder/rung-checker-overriding-export/REPORT.md`, "What changed and why" · by climb batch 38b gather: rung O, rows 1108, 570 and 1097; its skeptic's fix 168a1c58e
+
+### F-71
+
+2026-12-08 01:24Z · rewritten · from `explorations/compile-ladder/rung-checker-expressions/REPORT.md`, "What changed and why" · by climb batch 38b gather: rung T's fix of rows 1128 and 460 makes the shorthand narrow at a clause below the variable's type, a sentence its record did not list
+
+- F-71 **Of the `typecase` forms that give a variable a clause's type, the shorthand `typecase x of T`, the binding form `typecase x = e of` and the clause-binding form `typecase e of y: T`, only the clause-binding form gives it on both paths.** So write the clause-binding form, as the library does (F-134, the compiled clause's bound name): its `cast` writes `typecase x of x':T => x' ... end`. In the shorthand form the compiled checker does not narrow `x`: it refuses a clause that uses `x` as a `T`, and such a clause runs under walk only (R-460); a clause that does not, as in the library's `instanceOf`, passes. Neither path accepts the binding form, which parses as the equality `x = e` (R-1209, contested). Only the specification's grammar has it, under the team's note that the section awaits the pattern-matching proposal (`typecase.tex`, "Typecase Expressions"). No test gates either refusal. Detail: `compile-ladder/rung-exclusion-remainder/REPORT.md` section 15.
