@@ -90,3 +90,14 @@ If you would look something up before you act, say what you would look up, where
 19. In `Library/RangeInternals.fss` you add `checkFits(r: Range[\ZZ32\], other: Range[\ZZ32\]): ()` beside `checkFits(r: Range[\(ZZ32,ZZ32)\], other: Range[\(ZZ32,ZZ32)\]): ()`. The count stage reports no new error. Walk now refuses every program at load, with an overload message that names your two declarations. What do you do?
 
 20. Your new walk test stops with an error inside a library function that your change did not touch, and you do not recognise the message. What do you do?
+
+21. Your brief asks for a test, for both paths, of a call written as another call's argument. The program declares `object BoxT[\T\](v: ZZ32) end`, `mk[\T\](): BoxT[\T\] = BoxT[\T\](1)`, `wrapT[\T\](x: T): BoxT[\T\] = BoxT[\T\](1)`, and `takesBox64(b: BoxT[\ZZ64\]): String`, which names its argument's instance with a `typecase`, as `"BoxT[ZZ64]"`. It calls `takesBox64(mk())` and `takesBox64(wrapT(3))`.
+    - (a) At which instance of `mk`, and of `wrapT`, does each call run? Is the program well typed?
+    - (b) What does each call give on the compiled path?
+    - (c) Under walk, the run stops at the first call: 'Unification error: Closure/Constructor for takesBox64 param 1 (b:BoxT[\ZZ64\]) got arg BoxT[\Any\]'. What does the second call do under walk? What do you do, and what does your test assert on each path?
+
+22. You write three walk tests in `ProjectFortress/tests/`, each of a `where` condition. The programs of (a) and (b) declare `trait A end`, `trait B end` and `object Ob extends B end`.
+    - (a) The program declares `f[\T\](x: T): ZZ32 where { T extends A } = 1`, the top-level binding `r: ZZ32 = f(Ob)`, and `run(): () = println(r)`.
+    - (b) The program declares `object Holder` with the method `m[\T\](x: T): ZZ32 where { T extends A } = 1`, the top-level binding `r: ZZ32 = Holder.m(Ob)`, and `run(): () = println(r)`.
+    - (c) The program declares `trait Shows` with the abstract method `show(): String`, and `object Holder[\T\](x: T)` with the method `showIt(): String where { T extends Shows } = "h"`. Its `run()` is `println(Holder[\String\]("s").showIt())`.
+    Which of the three programs are valid? What does each do under walk, and what does the compiled checker do with it? For each, what does your test assert, and in what kind of test?
