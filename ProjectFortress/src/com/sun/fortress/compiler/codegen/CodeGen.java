@@ -3237,10 +3237,46 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 //        ArrowType at = fndeclToType(x, selfIndex);
 //        String possiblyDottedName = Naming.fmDottedName(singleName(name), selfIndex);
 //        
-//        return genericMethodName(possiblyDottedName, at);    
+//        return genericMethodName(possiblyDottedName, at);
     }
-    
-    
+
+    /*
+     * The name of the finder that a dotted call of a generic method calls: the name that
+     * generateGenericMethod gives the finder of the method's declaration, from the declaring
+     * trait's own static parameters, as every class that answers the call holds it.  The
+     * checker's overloading schema, from which the call's name schemaName is made, writes the
+     * declaration's types at the receiver's instance of the declaring trait where the receiver
+     * is a trait's self, as H for E where Twice[\H\] extends Gen[\H\] calls Gen[\E\]'s
+     * mp[\G\], or T and 0 for T and b0 where Vector[\T,s0\] calls Array1[\T,b0,s0\]'s ivmap,
+     * with the method's own static parameters at their bounds.  The declaration whose own
+     * name, or whose types at the receiver's instance, give schemaName names the finder;
+     * where none does, schemaName stands.
+     */
+    private String genericMethodFinderName(Type receiverType, IdOrOp method, int sargCount,
+                                           String schemaName) {
+        if (receiverType instanceof TraitSelfType)
+            receiverType = ((TraitSelfType) receiverType).getNamed();
+        if (!(receiverType instanceof TraitType)) return schemaName;
+        for (edu.rice.cs.plt.tuple.Pair<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>
+                 assoc : STypesUtil.allMethods((TraitType) receiverType, typeAnalyzer)) {
+            Functional f = assoc.second()._1();
+            if (!(f instanceof HasSelfType) || f.staticParameters().size() != sargCount ||
+                !f.name().getText().equals(method.getText()))
+                continue;
+            int self_index = ((HasSelfType) f).selfPosition();
+            String declared = genericMethodName(f, self_index);
+            if (declared.equals(schemaName)) return declared;
+            ArrowType atInstance =
+                (ArrowType) assoc.second()._2().replaceIn(FnNameInfo.fndeclToType(f, self_index));
+            ArrowType schema = new FnNameInfo(f.staticParameters(), Collections.<StaticParam>emptyList(),
+                    atInstance.getRange(), atInstance.getDomain(), thisApi(), method, f.getSpan())
+                .normalizedSchema(atInstance);
+            if (NamingCzar.genericMethodName(method, schema, thisApi()).equals(schemaName)) return declared;
+        }
+        return schemaName;
+    }
+
+
     
     /**
      * @param name
@@ -7857,8 +7893,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                     overloading_schema = str.replaceIn(overloading_schema);
                 }
                 
-                String methodName = NamingCzar.genericMethodName(method, (ArrowType) overloading_schema, thisApi());
-                
+                String methodName = genericMethodFinderName(receiverType, method, method_sargs.size(),
+                        NamingCzar.genericMethodName(method, (ArrowType) overloading_schema, thisApi()));
+
                 // Evaluate the object
                 obj.accept(this);
                 castReceiver(receiverCast, receiverType);

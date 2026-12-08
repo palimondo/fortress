@@ -1,0 +1,5 @@
+# The program whose trait calls by name a generic method that it inherits from a generic trait, provided by an object below, links and runs.
+tests=InheritedGenericMethodCalledByName
+link
+run
+run_out_contains=PASS

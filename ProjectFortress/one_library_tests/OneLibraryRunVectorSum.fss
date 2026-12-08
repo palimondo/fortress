@@ -1,0 +1,21 @@
+(* Under the one library's selection, a vector's sum, difference and negation answer elementwise. *)
+component OneLibraryRunVectorSum
+export Executable
+
+run(): () = do
+  a: Vector[\RR64,4\] = vector[\RR64,4\]()
+  b: Vector[\RR64,4\] = vector[\RR64,4\]()
+  for i <- seq(0#4) do
+    a[i] := i.asRR64
+    b[i] := 2.0
+  end
+  s = a + b
+  d = a - b
+  n = -a
+  assert(s[3], 5.0, "a + b adds elementwise")
+  assert(d[3], 1.0, "a - b subtracts elementwise")
+  assert(n[3], -3.0, "-a negates each element")
+  println("PASS")
+end
+
+end
