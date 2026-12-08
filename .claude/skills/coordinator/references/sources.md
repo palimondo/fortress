@@ -582,4 +582,4 @@ Paths: `overnight-2026-12-04/` is `explorations/coordinator/overnight-2026-12-04
 
 ## The Fable form of C5 as a third model program, 2026-12-08
 
-- `SKILL.md`, the consequential decision: "a line of its three programs". The curator in chat, 2026-12-08, 22:1x UTC: "The fable form of C5 into our tests. Like we have the [C4] and the APL form." And 22:2x UTC: "When I tell you to add C5 the same way we have C4 and the APL version of C4 to the landing, like all the same things should apply."
+- `SKILL.md`, the consequential decision: "a line of its three programs". The curator in chat, 2026-12-08, 22:09 UTC: "The fable form of C5 into our tests. Like we have the [C4] and the APL form." And 22:18 UTC: "When I tell you to add C5 the same way we have C4 and the APL version of C4 to the landing, like all the same things should apply."

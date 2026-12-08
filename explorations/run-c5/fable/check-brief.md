@@ -1,8 +1,8 @@
-<!-- The brief of the worker that puts the Fable C5's quick check into the microGPT walk check beside C4's and the APL program's, 2026-12-08, saved so that a session after a clear can relaunch it; the curator's correction of 22:2x UTC folded in. -->
+<!-- The brief of the worker that puts the Fable C5's quick check into the microGPT walk check beside C4's and the APL program's, 2026-12-08, saved so that a session after a clear can relaunch it; the curator's correction of 22:18 UTC folded in. -->
 
 # The Fable C5 in the microGPT walk check
 
-The curator, 22:1x UTC on 2026-12-08: "The fable form of C5 into our tests. Like we have the [C4] and the APL form." At 22:2x UTC: "When I tell you to add C5 the same way we have C4 and the APL version of C4 to the landing, like all the same things should apply."
+The curator, 22:09 UTC on 2026-12-08: "The fable form of C5 into our tests. Like we have the [C4] and the APL form." At 22:18 UTC: "When I tell you to add C5 the same way we have C4 and the APL version of C4 to the landing, like all the same things should apply."
 
 1. Make the Fable C5's quick check (`explorations/run-c5/fable/check/`) run in place from its own folder, as C4's `MicroGptFlatQuick.fss` does, with no scratch layout: the same 14 checks against C4's values and the goldens, importing C4's components as they stand in `explorations/run-c4/src/`.
 2. Add it to `explorations/coordinator/tools/mg-run.sh` as a third program, run at once with the other two, treated as they are in every way: its verdict counts in the script's exit.

@@ -2,7 +2,7 @@
 
 # Probe B: microGPT's loaders under the checker (R-1172)
 
-The curator, 22:4x UTC on 2026-12-08: "probes that do heavy work, like prototyping something that's on the path to [micro]GPT, so that we can brief the next batch about how to tear down another wall."
+The curator, 22:32 UTC on 2026-12-08: "probes that do heavy work, like prototyping something that's on the path to [micro]GPT, so that we can brief the next batch about how to tear down another wall."
 
 Load the `fortress-repo` skill with its parts `references/revival-changes.md` (whole), `references/build-and-caches.md`, `references/session.md`, `references/worktrees.md`, `references/compiler.md`, `references/library.md`, `references/tests-writing.md`, `references/records.md` and `references/committing.md`.
 
