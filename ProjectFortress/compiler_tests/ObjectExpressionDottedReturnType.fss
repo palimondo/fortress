@@ -1,0 +1,17 @@
+(* An object expression's dotted method whose return type is no subtype of the one of the dotted method that it keeps from being inherited is refused, as in a named object (overloading.tex, section "Declarations with Static Parameters"). *)
+component ObjectExpressionDottedReturnType
+export Executable
+
+trait T
+  m(x: ZZ32): ZZ32
+end
+
+mk(): T = object extends T
+  m(x: ZZ32): Number = x
+end
+
+run(): () = do
+    println(mk().m(4))
+  end
+
+end
