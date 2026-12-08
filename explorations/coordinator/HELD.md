@@ -10,10 +10,6 @@ His reading paused at 22:3x UTC: "Skill review pause at item 99."
 
 - 22:35 **On change 98, `SKILL.md`, "The standing goal" ("Improve a tool or a workflow that exists. Never design a new one in its place."): too categorical.** His words, a page comment not sent to Claude: "This seems too categorical to my tastes. Can you soften it?" Found on the page at version 46 (2026-12-08 03:3x UTC). The rule came from his own words in chat at 07:2x UTC on 2026-12-01. For the skill writer when the reading is done: soften it.
 
-## Held in chat (2026-12-08)
-
-- 06:5x **His rule: at the boot, the record's parts, `coordinator` `references/record.md` and `fortress-repo` `references/records.md`, are read right after the two skills' cores, before any step that reads the record.** His words: "Why weren't the record.md parts of both skills read immediately after the core of the skills themselves, but only after the record parts themselves? That seems suboptimal! Fix it." With the skill writer since 06:5x (task `tmp/skill-writer/boot-order-2026-12-08.md` in `/home/user/fortress-skills-1207`); the order came from `8b16560989`, which appended the two parts to the step that loads `delegating.md`.
-
 ## Held in chat (2026-12-07)
 
 - 17:3x **His point that the session's visible output is not good communication.** He quoted back the run of lines he saw: "Freeing disk for run 2's base build: removing the superseded gate scratch of the landed run 1.", "Now the base build for run 2 at dc5a8bd2c.", then "." three times, and asked: "Is that good communication?!?" The coordinator's reading, not his words: the "." replies follow `coordinator` `SKILL.md`, "Quiet times" (at a check-in during a batch, reply "." alone; in the skill since `c74f01d5a`, 2026-10-14), and the lines between tool calls answer the harness's prompts to say what it is doing; to him both read as noise. Which form a check-in's reply takes is his to set (held as a question to him, 17:3x). For the skill writer: `coordinator` `SKILL.md`, "Quiet times" and "Talking to the curator" (waits for his yes).
