@@ -49,3 +49,8 @@ Measure characters of code (comments and blank lines removed, a Unicode characte
 - Commit your files on your branch and push the branch (`git push -u origin c5-fable-2026-12-08`), never `main`.
 - Your report goes in your final message; the harness refuses a subagent's report file. It holds: the principles, with their sources; the running form's model text and how the short form differs; the measurements; the gaps sorted by the text they cost; the draft rows; your decisions; questions for the curator.
 - Keep every wait under 240 seconds.
+
+## Changed after the launch, at the curator's word (20:0x UTC), sent as a message
+
+- "Give it full freedom." Every constraint under "What stays fixed" but the values is lifted; the same model stays, so the quick check against C4 and the five losses still match. A departure from a decision on record is named in the report.
+- The report is a file, `explorations/run-c5/fable/REPORT.md`, committed with the code (written with Bash if the Write tool refuses it); the final message is a short version: the path, the commit, the measurements, the three largest gaps.
