@@ -359,6 +359,23 @@ the union of whose parameter types
 is the parameter type of the exported declaration,
 and each of whose return types
 is a subtype of the return type of the exported declaration.
+It is also satisfied by
+a declaration, or a set of such declarations,
+whose parameter type is a supertype
+of the parameter type of the exported declaration,
+and each of whose return types
+is a subtype of the return type of the exported declaration,
+provided that the \apiN\ declares a function of the same name,
+overloaded with the exported declaration,
+whose parameter type is a supertype
+of the parameter types of the satisfying declarations.
+\revision{revival-export-cover}{The Working Draft of February 2011 stated
+only the sentence before this one; Victor Luchangco's draft note beside it,
+kept below, gave the rule of this sentence.
+The revival decided on 7~December 2026 that the text states the note's rule,
+which the team's compiled type checker built, in its last form of February
+2012: an exported function that another exported function of its name covers
+is satisfied by the component's declaration that satisfies the covering one.}
 \note{Victor: also need type of thrown checked exceptions
 
 Victor: it may also be satisfied by a declaration
