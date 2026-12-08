@@ -1,0 +1,19 @@
+(* A trait that extends a generic trait at a pair and gives its method a body at the pair, reached through a supertrait other than an object's first: the call through the generic trait's method. *)
+component TupleBridgeNotFirst
+export Executable
+trait G[\I\]
+  off(i: I): I
+  w(i: I): I = off(i)
+end
+trait P extends G[\(ZZ32,ZZ32)\]
+  off(t: (ZZ32,ZZ32)): (ZZ32,ZZ32) = do (a, b) = t; (a + 1, b + 1) end
+end
+trait Other end
+trait Q extends { Other, P } end
+object O extends Q end
+run(): () = do
+  println("REACHED")
+  (x, y) = O.w((1, 2))
+  println("w = " x " " y)
+end
+end

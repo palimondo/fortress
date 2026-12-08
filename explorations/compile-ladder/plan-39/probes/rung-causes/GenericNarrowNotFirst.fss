@@ -1,0 +1,20 @@
+(* A generic method narrowed in a trait, reached through a supertrait other than an object's first, called at the wider trait's type. *)
+component GenericNarrowNotFirst
+export Executable
+trait G
+  m[\R extends Object\](f: ZZ32->R): G
+end
+trait H extends G
+  m[\R extends Object\](f: ZZ32->R): H = self
+  tag(): String = "h"
+end
+trait Other end
+trait K extends { Other, H } end
+object O extends K end
+run(): () = do
+  println("REACHED")
+  g: G = O
+  r = g.m[\String\](fn (i: ZZ32): String => "x")
+  println("m answered")
+end
+end

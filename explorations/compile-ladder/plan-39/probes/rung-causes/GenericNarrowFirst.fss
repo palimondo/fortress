@@ -1,0 +1,20 @@
+(* The control of GenericNarrowNotFirst: the same narrowed generic method, reached through an object's first supertrait; runs compiled. *)
+component GenericNarrowFirst
+export Executable
+trait G
+  m[\R extends Object\](f: ZZ32->R): G
+end
+trait H extends G
+  m[\R extends Object\](f: ZZ32->R): H = self
+  tag(): String = "h"
+end
+trait Other end
+trait K extends { H, Other } end
+object O extends K end
+run(): () = do
+  println("REACHED")
+  g: G = O
+  r = g.m[\String\](fn (i: ZZ32): String => "x")
+  println("m answered")
+end
+end

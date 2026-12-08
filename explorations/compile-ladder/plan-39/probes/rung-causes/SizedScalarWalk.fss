@@ -1,0 +1,14 @@
+(* The sixteen sized scalar operators of sized-scalar-decls.py at a Vector and a Matrix, under walk: the values, and the sized bindings. *)
+component SizedScalarWalk
+export Executable
+run(): () = do
+    v = vector[\RR64,3\](4.0)
+    one = 1.0
+    z: Vector[\RR64,3\] = v + one
+    y: Vector[\RR64,3\] = one - v
+    m = matrix[\RR64,2,2\](3.0)
+    k: Matrix[\RR64,2,2\] = (m MAX one) + 2.0
+    a = array1[\String,2\]("s")
+    println(z[1] " " y[2] " " k[1,1] " " |a|)
+  end
+end

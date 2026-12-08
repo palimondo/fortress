@@ -1,0 +1,19 @@
+(* The control of TupleBridgeNotFirst: the same trait at a pair, reached through an object's first supertrait; runs compiled. *)
+component TupleBridgeFirst
+export Executable
+trait G[\I\]
+  off(i: I): I
+  w(i: I): I = off(i)
+end
+trait P extends G[\(ZZ32,ZZ32)\]
+  off(t: (ZZ32,ZZ32)): (ZZ32,ZZ32) = do (a, b) = t; (a + 1, b + 1) end
+end
+trait Other end
+trait Q extends { P, Other } end
+object O extends Q end
+run(): () = do
+  println("REACHED")
+  (x, y) = O.w((1, 2))
+  println("w = " x " " y)
+end
+end
