@@ -73,6 +73,7 @@ L_BRIEFING = [
   ('code:Library/FortressLibrary.fss#strToFloat(s: String): RR64 = do', "R-1343's site.", CHECK),
   ('doc:explorations/perf-probes/self-type-exclusion/REPORT.md#In short', 'How the exclusion test came to accept the array block, and where it reads the self type and the bounds.', CHECK),
   (REC + 'The probe: the sized scalar extension under the checker', "The sixteen declarations, walk's run and the checker's refusal.", CHECK),
+  (REC + "The check's probe: the shape of fork L1's refusal", 'The shape that the refusal needs and the one that passes, on the base build.', CHECK),
   (FORKS_SECTION, 'The defaults you build.', CHECK),
 ]
 

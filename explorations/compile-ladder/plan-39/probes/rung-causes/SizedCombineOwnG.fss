@@ -1,0 +1,13 @@
+(* SizedCombineOwn with the group itself written in Vec's element bound, beside the ring: does the checker then accept the pair? *)
+component SizedCombineOwnG
+export Executable
+trait Grp[\T extends Grp[\T\]\]
+    abstract combine(self, other: T): T
+end
+trait Num end
+trait Rng[\T extends Rng[\T\]\] extends Grp[\T\] end
+trait Arr[\T, nat n\] excludes { Num } end
+trait Vec[\T extends { Num, Grp[\T\], Rng[\T\] }, nat n\] extends { Arr[\T,n\], Grp[\Vec[\T,n\]\] } end
+combine[\T extends { Num, Grp[\T\], Rng[\T\] }, nat n\](x: Vec[\T,n\], y: T): Vec[\T,n\] = x
+run(): () = println("checked")
+end

@@ -1,0 +1,12 @@
+(* Fork L1's pair, in a program against the one library: a sized + between a Vector and a T, the library's DOT pattern, beside the library's AdditiveGroup +. *)
+component SizedPlusLib
+export Executable
+opr +[\T extends { Number, MultiplicativeRing[\T\] }, nat n\](x: Vector[\T,n\], y: T): Vector[\T,n\] =
+    cast[\Vector[\T,n\]\](x.map[\T\](fn (e: T): T => e + y))
+run(): () = do
+    v = vector[\RR64,3\](4.0)
+    one = 1.0
+    z: Vector[\RR64,3\] = v + one
+    println(z[1])
+  end
+end
