@@ -29,7 +29,7 @@
 
 ## Beside the batch, to use the last 7% before his reset
 
-None of these builds or runs a suite, so none slows the batch. Each commits by named paths before the batch's gather starts, hours after the launch.
+At his word (22:3x UTC), tasks 1 and 2 run now, before the clear: an Opus Agent-tool worker on R-834's split, and a Sonnet Agent-tool worker on the draft rows. Task 3 starts when the C5 check worker ends. If the clear kills one, relaunch it from this list. None of these builds or runs a suite, so none slows the batch.
 1. **R-834's split:** an Opus worker applies the lines ready in `compile-ladder/plan-39/probes/owed-three/r834-split/`, by `ledger.py split 834 ... --dry-run` first, then the repoints, F-63, F-294 and the sentence of Appendix I.
 2. **The Fable C5's three draft rows** (`explorations/run-c5/fable/REPORT.md`, section 8): a Sonnet worker reruns each reproducer under walk on the base build with a private caches folder, and files each row that still shows its gap, through `ledger.py`.
 3. **The skill sentences that name the microGPT programs** (from the C5 check worker's report): the skill writer changes them to name all three; a cold read; land.
