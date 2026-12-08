@@ -1822,7 +1822,7 @@ const MG_DIR = LOG_DIR + '/microgpt-walk'
 // together or not at all, and a retry runs the same command whole. Climb batch 33b's commit stage pushed them one at a
 // time, and its third push printed an error and still updated its ref (reviews/batch-33b-review.md, section 7 and
 // process finding 3). PUSH_REFS reads the three on origin.
-const PUSH_COMMAND = 'git push --atomic origin main ' + PUSH_BRANCHES.map(b => 'main:' + b).join(' ')
+const PUSH_COMMAND = 'git push --atomic origin main ' + PUSH_BRANCHES.map(b => 'main:' + b).join(' ') + '; echo rc=$?'
 const PUSH_REFS = 'git ls-remote origin ' + ['main'].concat(PUSH_BRANCHES).map(b => 'refs/heads/' + b).join(' ')
 const isHash = (h) => typeof h === 'string' && /^[0-9a-f]{7,40}$/.test(h.trim())
 
