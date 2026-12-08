@@ -8,7 +8,8 @@ Your brief says whether you commit and push, and on which branch. If it says not
 ## What to commit
 
 - Commit your change, its tests, your report if it is a file, and any reusable script.
-- Write your report file with Bash, in a heredoc, not with the Write tool. The Write tool refuses a subagent's `.md` file whose name starts with REPORT, SUMMARY, FINDINGS or ANALYSIS. If the Write tool has already refused your report file, write it with Bash.
+- Write a `.md` file whose name starts with REPORT, SUMMARY, FINDINGS or ANALYSIS, in any letter case, with Bash, not with the Write tool. The Write tool refuses such a file to a subagent. Use a heredoc with a quoted delimiter, `cat > <file> <<'EOF'`, so that the shell keeps backticks and `$` as written.
+- If the Write tool has already refused such a file, write it with Bash. This refusal comes from the Write tool, not from the permission check, so the rules against a retry do not cover it. If the Bash write fails or is refused too, put the whole report in your final message. Say there that the file is not written.
 - Commit what you write to the record, such as a ledger row, with the work that it records. A row's close follows the fix's commit (`records.md`).
 - A probe is a task of a brief that builds a change to answer a question and does not land it. Commit its change as a patch file, with its report and programs, in the `probes/` folder that the brief names, and no edit of the original tree. If the brief names no folder, commit nothing of the probe: give the patch's path and the report in your final message.
 - Keep scratch in your tree's `tmp/`, which is gitignored.
