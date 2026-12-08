@@ -238,12 +238,12 @@ FACTS and POSITIONS hold the project only, since workers read them. They state t
 At session start and after each compaction, take these steps in order. If the curator names another form of the boot, that word replaces these steps. After a compaction, before step 0, load `fortress-repo`, then this skill, with the Skill tool. A copy of a skill or a part from before the compaction can be cut or old, so it counts as not loaded: load it again before its work.
 
 0. Check the serving model: run `explorations/coordinator/tools/model-now.sh`, which prints the model of this turn's reply. If it prints nothing, use the `get_session` tool with no session ID: its `session_context.model` and `external_metadata.last_served_model`. If the model is neither Opus nor Fable, act as on the model check's alarm (below). Then check the transcript backup (below).
-1. Run `explorations/coordinator/tools/positions-facts.sh --boot`. It prints `FACTS.md` section by section: each entry that POSITIONS cites whole, and every other entry by its opening, the bold sentence that holds its main claim. It prints slice 1 and the number of slices. Print each later slice with `--boot --part N`, to the last. Then read `POSITIONS.md` whole, in pages: it exceeds one page of the Read tool. So you read the decisions with the facts that they rest on.
+1. Load `references/record.md` and `fortress-repo`'s `references/records.md`: they give the terms that the reading of the record needs. Then run `explorations/coordinator/tools/positions-facts.sh --boot`. It prints `FACTS.md` section by section: each entry that POSITIONS cites whole, and every other entry by its opening, the bold sentence that holds its main claim. It prints slice 1 and the number of slices. Print each later slice with `--boot --part N`, to the last. Then read `POSITIONS.md` whole, in pages: it exceeds one page of the Read tool. So you read the decisions with the facts that they rest on.
 2. `PLAN.md`, its first section.
 3. The boot note, then the held list.
 4. `git log --oneline -15`, for a worker's commit newer than the boot note.
 5. If the boot note says that a batch runs, load `references/batch.md` and read what its "While it runs" names. Say nothing about the batch before that.
-6. Load `references/delegating.md`, `references/record.md` and `fortress-repo`'s `references/records.md`.
+6. Load `references/delegating.md`.
 7. Run `explorations/coordinator/check-index.sh | head -30`: it prints first the notes that lack an INDEX line. Add a line for each, without reading INDEX whole.
 8. After a compaction, if the curator is not away ("Quiet times"), give a calibration check in a few short lines: your picture of the project's history, the current goals, where the work stands, and the next moves. It grounds you again in the work, and it shows your picture to the curator, who corrects it where it differs. Leave out a running batch.
 
