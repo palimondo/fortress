@@ -6,13 +6,13 @@ The team's later decision wins over its earlier one (P-26), so the type papers (
 
 A path that departs from a rule here has a defect. Where the two paths differ, the difference is a defect, not a rule (P-180). Record or fix it as `tests-writing.md`, "How a defect is recorded", says. If no rule here decides the case, explore it. A program that one path accepts is not proven valid. Walk's load check also refuses some valid programs. Before you change code to pass walk, find the case in `interpreter.md`, "What walk checks".
 
-A ledger row (R-N) is a row of the gap ledger. It holds a defect, or a case that no rule decides yet. A FACTS entry (F-N) cited in place of a row names a known defect too: test it as one with a row, and cite the entry. A line that opens "Silent defect" names a defect that gives no error and that any worker can meet.
+A ledger row (R-N) is a row of the gap ledger. It holds a defect, or a case that no rule decides yet. A FACTS entry (F-N) cited in place of a row names a known defect too: test it as one with a row, and cite the entry. A passage marked "Silent defect" names a defect that gives no error on at least one path, and that any worker can meet.
 
 The rules hold for the one library, which walk runs and `fortress compile` reads with `FORTRESS_LIBRARY=one`. Until the switch-over, a compile without it checks against the compiler's prelude, which lacks rules of "Numbers" and "Traits and objects": `QQ`, `Index`, `=` over `Any`, `/` except at `RR64`, and some conversions and powers. `compiler.md`, "The compiler's prelude, until the switch-over", lists the gaps. Do not fix them in the prelude.
 
 ## Dispatch and overloading
 
-**Overloads may differ in their static parameters (P-45).** An example is `ident[\T extends Shape\](x: T): T` beside `ident[\T extends Round\](x: T): T`, which the Working Draft refuses. A declaration's declared domain is the set of argument types that its parameter types accept at some instance within their bounds. The overloading rules of `SKILL.md` apply to declared domains. The more specific declaration's return type must be a subtype of the other's at every instance that the argument types allow. The most specific declaration runs, whatever the order of the declarations: not the first case written, as in a Scala or Haskell match.
+**Overloads may differ in their static parameters (P-45).** An example is `ident[\T extends Shape\](x: T): T` beside `ident[\T extends Round\](x: T): T`. A declaration's declared domain is the set of argument types that its parameter types accept at some instance within their bounds. The overloading rules of `SKILL.md` apply to declared domains. The more specific declaration's return type must be a subtype of the other's at every instance that the argument types allow. The most specific declaration runs, whatever the order of the declarations: not the first case written, as in a Scala or Haskell match.
 
 **Where declarations have static parameters, exclusion is read over the whole tuple of parameter types (P-152).** `interpreter.md`, "What walk checks", gives the detail.
 
@@ -59,7 +59,7 @@ Two string literals of one text are one object (P-171). `≡` (`EQV`) and `≢` 
 
 ## Static parameters, `where` clauses and sizes
 
-**A type parameter that a call does not fix takes its bound (P-48).** Only the checker gives a call written as an argument the enclosing call's context (P-51; `compiler.md`, "The checker's gaps", "Inference:"). So in a program for both paths, write that call's static arguments (R-705).
+**A type parameter that a call does not fix takes its bound, narrowed by the call's expected type (P-48).** If a call fails as written, a call written as its argument takes as its expected type each declaration's parameter type at that position (P-51). So `takesBox64(mk())` instantiates `mk[\T\](): BoxT[\T\]` at `ZZ64`. `compiler.md`, "The checker's gaps", "Inference:", gives the detail.
 
 **Sizes are compared by their written form (P-55):** `2 3` is `6`, but `s0 s1` is not `s1 s0` (`compiler.md`, "The checker's gaps", "Sizes:").
 
@@ -73,7 +73,7 @@ Two string literals of one text are one object (P-171). `≡` (`EQV`) and `≢` 
 
 - the checker reads an `extends` entry under any other `where` clause as unconditional (F-255);
 - walk and the compiled runtime apply a conditional extension at every instance (R-774);
-- walk runs a dotted call that breaks a method's condition (R-777).
+- walk runs a dotted call that breaks a method's condition (R-777, R-1313).
 
 ## Numbers
 
@@ -85,7 +85,7 @@ Two string literals of one text are one object (P-171). `≡` (`EQV`) and `≢` 
 
 A place fixes a type where its declared type has a coercion from the numeral type: a typed binding, an assignment, a field, a parameter, a declared return type. There the numeral converts from its exact value: exactly into the integer types and `QQ`, with one rounding into `RR64` and `RR32` (P-76, P-172). So `u: NN32 = 5` needs no cast, and `q: QQ = 0.1` is `1/10`. The checker refuses statically, and walk when the place runs, a numeral out of the type's range or that rounds to an infinity.
 
-Elsewhere a numeral takes its default: `ZZ32`, or `ZZ64` or `ZZ` where it does not fit, and `RR64` with a radix point. Elsewhere includes an untyped binding, a receiver, `Any`, `Object`, `Number`, `Index` and an unbounded type parameter. So `n = 3000000000` is a `ZZ64`. The default stays the value's type: for `x = 0.1`, `q: QQ = x` is refused. A type parameter that numerals alone fix takes the narrowest default that holds them all.
+Elsewhere a numeral takes its default: `ZZ32`, or `ZZ64` or `ZZ` where it does not fit, and `RR64` with a radix point. Elsewhere includes an untyped binding, a receiver, `Any`, `Object`, `Number`, `Index` and an unbounded type parameter. So `n = 3000000000` is a `ZZ64`. The default stays the value's type: for `x = 0.1`, `q: QQ = x` is refused. A type parameter that numerals alone fix, with no expected type, takes the narrowest default that holds them all.
 
 **A program's own number type takes a numeral only through a numeral coercion (P-174, P-176).** That is a coercion generic over the numeral's numbers, as `coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\])`. A numeral type is valid only as the parameter type of a coercion or an operator. The static arguments are naturals of any size. In the body, each converts as a numeral does where it stands, not as the `ZZ32` of a plain `nat` parameter, and is a `ZZ` where nothing fixes a type. A `where` clause on the coercion bounds the numerals that the type takes. Coercions do not chain, so a coercion from `ZZ32` never takes a numeral, unlike Haskell's `fromInteger`. `library.md` gives the form, with `Byte`.
 

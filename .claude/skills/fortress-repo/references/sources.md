@@ -1861,3 +1861,13 @@ The cold read of these changes, 2026-12-08, its flags settled by the writer.
 - `compiler.md`, "The checker's gaps", the Return Type Rule: the subtype and the message, F-394; walk does not check the pair, F-394 and ledger R-1305; the `typecheck` test in an object expression, `compiler_tests/XXXObjectExpressionGetterReturnType.test`, F-442 (ledger R-375).
 - `tests-writing.md`, "How a defect is recorded": the refused `import java` moved after the list, for ways 2 and 3 alike; the JVM of the compile, a suite's track and one `junit` run, ledger R-1299.
 - `worktrees.md`, "Running the old code": an api or component added or changed, the components copied too, and the run from inside the folder with absolute paths, `explorations/compile-ladder/rung-walk-overrides-imports/REPORT.md:187` (its `cd tmp/<dir> && old-fortress.sh`) and `build-and-caches.md`, "Name resolution".
+
+## Climb batch 38c's update, 2026-12-08
+
+The orientation workflow's update of `revival-changes.md` for climb batch 38c (`explorations/compile-ladder/climb-batch-38c/orientation/`), installed from its `orientation.md` by its `judgement.md`, which judged all seven sections "install". Base: `revival-changes.md` at `65b0cace4e`, 17,620 characters; after, 17,744. The judge let the size stand over the budget. `sources-mapping.md` in that folder gives each change's source.
+
+- "Static parameters, `where` clauses and sizes": the R-705 sentences replaced by the rule "A type parameter that a call does not fix takes its bound, narrowed by the call's expected type", with P-51's retry and the example `takesBox64(mk())`. Removal: P-180. New text: P-48, P-51; `ProjectFortress/compiler_tests/InferCallArgumentContext.fss`. Walk's lack of P-51's retry stays in R-705. The line above on P-48 and P-51 (the cold read of 2026-12-07) is superseded only in its "with R-705". The line on "A call written as an argument" (climb batch 14) stays the source of P-51's sentence.
+- "Static parameters, `where` clauses and sizes", the silent defects: R-1313 beside R-777 for a dotted call that breaks a method's condition. F-446; ledger R-1313.
+- "Numbers", the narrowest default: "with no expected type" added. P-173.
+- "Dispatch and overloading", P-45's example: ", which the Working Draft refuses" cut, as history.
+- The opening, the "Silent defect" marker: "A passage marked" for "A line that opens", and "no error on at least one path" for "no error", to cover the marks inside a paragraph and R-918 and R-1008.
