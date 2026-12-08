@@ -1,0 +1,323 @@
+diff --git a/Library/File.fsi b/Library/File.fsi
+index b9405487a5..fddbb9a1bb 100644
+--- a/Library/File.fsi
++++ b/Library/File.fsi
+@@ -16,81 +16,10 @@ import Stream.{ WriteStream }
+ 
+ FileReadStream(filename: String): FileReadStream
+ 
+-object FileReadStream(fileName: String, under: JavaBufferedReader) extends { FileStream, ReadStream }
+-    (** %eof% returns true if an end-of-file (EOF) condition has been
+-        encountered on the stream. **)
+-    getter eof():Boolean
+-
+-    (** %ready% returns %true% if there is currently input from the stream
+-        available to be consumed.
+-     **)
+-    getter ready():Boolean
+-
+-    (** close the stream.
+-     **)
+-    close():()
+-
+-    (** %readLine% returns the next available line from the stream, discarding
+-        line termination characters.  Returns %""% on EOF.
+-     **)
+-    readLine():String
+-
+-    (** Returns the next available character from the stream, or '\\0' on EOF.
+-     **)
+-    readChar():Char
+-
+-    (** %read% returns the next %k% characters from the stream.  It will block
+-        until at least one character is available, and will then
+-        return as many characters as are ready.  Will return %""% on end
+-        of file.  If $k<=0$ or absent a default value is chosen.
+-     **)
+-    read(k:ZZ32):String
+-    read():String
+-
+-    (** All file generators yield file contents in parallel by
+-        default, with a natural ordering corresponding to the order
+-        data occurs in the underlying file.  The file is closed if all
+-        its contents have been read.
+-
+-        These generators pull in multiple chunks of data (where a
+-        ``chunk'' is a line, a character, or a block) before it is
+-        processed.  The maximum number of chunks to pull in before
+-        processing is given by the last optional argument in every
+-        case; if it is $<=0$ or absent a default value is chosen.
+-
+-        It is possible to read from a %ReadStream% before invoking any
+-        of the following methods.  Previously-read data is ignored,
+-        and only the remaining data is provided by the generator.
+-
+-        At the moment, it is illegal to read from a %ReadStream% once any
+-        of these methods has been called; we do not check for this
+-        condition.  However, the sequential versions of these
+-        generators may use label/exit or throw in order to escape from
+-        a loop, and the %ReadStream% will remain open and ready for
+-        reading.
+-
+-        Once the %ReadStream% has been completely consumed it is closed.
+-     **)
+-
+-
+-    (** %lines% yields the lines found in the file a la %readLine%.
+-     **)
+-    lines(n:ZZ32):Generator[\String\]
+-    lines():Generator[\String\]
+-
+-    (** %characters% yields the characters found in the file a la %readChar%.
+-     **)
+-    characters(n:ZZ32):Generator[\Char\]
+-    characters():Generator[\Char\]
+-
+-    (** %chunks% returns chunks of characters found in the file, in the
+-        sense of %read%.  The first argument is equivalent to the
+-        argument %k% to read, the second (if present) is the number of
+-        chunks at a time.
+-     **)
+-    chunks(n:ZZ32,m:ZZ32):Generator[\String\]
+-    chunks(n:ZZ32): Generator[\String\]
+-    chunks(): Generator[\String\]
++(** A %FileReadStream% represents a readable stream backed by a file
++    named %fileName%.  Its members are those of %ReadStream%, which
++    documents them. **)
++object FileReadStream(fileName: String, under: JavaBufferedReader) extends { ReadStream, FileStream }
+ end
+ 
+ (** A %FileWriteStream% represents a writable stream backed by a file
+diff --git a/Library/FileSupport.fsi b/Library/FileSupport.fsi
+index 3c1cfea25d..67661f2be2 100644
+--- a/Library/FileSupport.fsi
++++ b/Library/FileSupport.fsi
+@@ -16,28 +16,28 @@ api FileSupport
+  ***********************************************************)
+ 
+ trait Closeable
+-    close():()
++    abstract close():()
+ end
+ 
+ trait FileStream extends Closeable
+-    getter fileName():String
++    abstract getter fileName():String
+ end
+ 
+ trait Consumable
+-    consume():()
+-    whenUnconsumed():()
++    abstract consume():()
++    abstract whenUnconsumed():()
+ end
+ 
+ trait ReadStream extends { Closeable, Consumable }
+     (** eof returns true if an end-of-file condition has been
+         encountered on the stream.
+      **)
+-    getter eof():Boolean
++    abstract getter eof():Boolean
+ 
+     (** ready returns true if there is currently input from the stream
+         available to be consumed.
+      **)
+-    getter ready():Boolean
++    abstract getter ready():Boolean
+ 
+     (** Returns the next available line from the stream, discarding
+         line termination characters.  Returns "" on eof.
+@@ -57,11 +57,11 @@ trait ReadStream extends { Closeable, Consumable }
+ 
+     read():String
+ 
+-    uncheckedReadLine():String
++    abstract uncheckedReadLine():String
+ 
+-    uncheckedReadChar():ZZ32
++    abstract uncheckedReadChar():ZZ32
+ 
+-    uncheckedRead(k:ZZ32):String
++    abstract uncheckedRead(k:ZZ32):String
+ 
+     (** All file generators yield file contents in parallel by
+         default, with a natural ordering corresponding to the order
+@@ -97,7 +97,7 @@ trait ReadStream extends { Closeable, Consumable }
+     (** %characters% yields the characters found in the file a la %readChar()%.
+      **)
+     characters(n:ZZ32):Generator[\Char\]
+-    characters():Generator[\String\]
++    characters():Generator[\Char\]
+ 
+     (** chunks returns chunks of characters found in the file, in the
+         sense of read().  The first argument is equivalent to the
+diff --git a/Library/FileSupport.fss b/Library/FileSupport.fss
+index 480b4f131f..816ee5a747 100644
+--- a/Library/FileSupport.fss
++++ b/Library/FileSupport.fss
+@@ -62,7 +62,7 @@ trait ReadStream extends { Closeable, Consumable }
+ 
+     uncheckedReadChar():ZZ32
+ 
+-    eofCheckedReadChar():ZZ32 = do
++    eofCheckedReadChar():Char = do
+         r = uncheckedReadChar()
+         if r = -1 then char(0) else char(r) end
+       end
+@@ -102,7 +102,7 @@ trait ReadStream extends { Closeable, Consumable }
+         FileGenerator[\String\](self, n,
+             fn (r:ReadStream): Maybe[\String\] => do
+                s = r.uncheckedReadLine()
+-               (if |s| = 0 AND: r.eof() then Nothing[\String\] else Just s)
++               (if |s| = 0 AND: r.eof then Nothing[\String\] else Just s)
+             end)
+       end
+     lines():Generator[\String\] = lines(0)
+@@ -127,7 +127,7 @@ trait ReadStream extends { Closeable, Consumable }
+     chunks(n:ZZ32,m:ZZ32):Generator[\String\] = do
+         consume()
+         FileGenerator[\String\](self, m,
+-            fn (r:ReadStream): Maybe[\String\] => (if r.eof() then Nothing[\String\] else Just r.uncheckedRead(n)))
++            fn (r:ReadStream): Maybe[\String\] => (if r.eof then Nothing[\String\] else Just r.uncheckedRead(n)))
+       end
+     chunks(n:ZZ32): Generator[\String\] = chunks(n,0)
+     chunks(): Generator[\String\] = chunks(0,0)
+@@ -157,7 +157,7 @@ object FileGenerator[\S\](reader:ReadStream, upper: ZZ32,
+     generate[\R\](r: Reduction[\R\], body: S->R): R = do
+         consume()
+         go(n:ZZ32): R =
+-            if reader.eof() then r.empty()
++            if reader.eof then r.empty()
+             else
+                 (* First read must block, and not check reader.ready() *)
+                 bu: Array[\S,ZZ32\] = array[\S\](n)
+@@ -167,7 +167,7 @@ object FileGenerator[\S\](reader:ReadStream, upper: ZZ32,
+                     i := 1
+                 end
+                 (* Subsequent reads contingent on reader.ready() *)
+-                while (i<n AND: NOT reader.eof() AND: reader.ready()) do
++                while (i<n AND: NOT reader.eof AND: reader.ready) do
+                     if s <- readOne(reader) then
+                         bu.init(i,s)
+                         i += 1
+@@ -188,7 +188,7 @@ object FileGenerator[\S\](reader:ReadStream, upper: ZZ32,
+     loop(f:S->()): () = do
+         consume()
+         go(n:ZZ32): () =
+-            if reader.eof() then ()
++            if reader.eof then ()
+             else
+                 (* First read must block, and not check reader.ready() *)
+                 bu: Array[\S,ZZ32\] = array[\S\](n)
+@@ -198,14 +198,17 @@ object FileGenerator[\S\](reader:ReadStream, upper: ZZ32,
+                     i := 1
+                 end
+                 (* Subsequent reads contingent on reader.ready() *)
+-                while (i<n AND: NOT reader.eof() AND: reader.ready()) do
++                while (i<n AND: NOT reader.eof AND: reader.ready) do
+                     if s <- readOne(reader) then
+                         bu.init(i,s)
+                     end
+                     i += 1
+                 end
+-                (bu[0#i].loop(f), go((2 n) MAX up))
+-                ()
++                do
++                    bu[0#i].loop(f)
++                also do
++                    go((2 n) MAX up)
++                end
+             end
+         go(8 MIN up)
+         reader.close()
+@@ -223,7 +226,7 @@ object SeqFileGenerator[\S\](reader:ReadStream, readOne:ReadStream -> Maybe[\S\]
+     generate[\R\](r: Reduction[\R\], body: S->R): R = do
+         consume()
+         a:R := r.empty()
+-        while (NOT reader.eof()) do
++        while (NOT reader.eof) do
+             if s <- readOne(reader) then
+                 v = body(s)
+                 a := r.join(a,v)
+@@ -233,11 +236,11 @@ object SeqFileGenerator[\S\](reader:ReadStream, readOne:ReadStream -> Maybe[\S\]
+         a
+       end
+ 
+-    seq(self): SequentialGenerator[\String\] = self
++    seq(self): SequentialGenerator[\S\] = self
+ 
+     loop(body:S->()): () = do
+         consume()
+-        while (NOT reader.eof()) do
++        while (NOT reader.eof) do
+             if s <- readOne(reader) then
+                 body(s)
+             end
+diff --git a/ProjectFortress/one_library_tests/OneLibraryFileRead.fss b/ProjectFortress/one_library_tests/OneLibraryFileRead.fss
+new file mode 100644
+index 0000000000..1d25658f2d
+--- /dev/null
++++ b/ProjectFortress/one_library_tests/OneLibraryFileRead.fss
+@@ -0,0 +1,51 @@
++(* Under the one library's selection, a program that imports File writes a file, reads its lines back with FileReadStream's readLine as a loader does, and reads them again through the sequential lines and characters generators, characters typed at Char. *)
++component OneLibraryFileRead
++import File.{...}
++import FileSupport.{...}
++export Executable
++
++countLines(path: String): ZZ32 = do
++    f = FileReadStream(path)
++    cnt: ZZ32 := 0
++    line: String := f.readLine()
++    while |line| > 0 do cnt += 1; line := f.readLine() end
++    f.close()
++    cnt
++  end
++
++charactersOf(r: ReadStream): Generator[\Char\] = r.characters()
++
++joinLines(path: String): String = do
++    s: String := ""
++    for l <- seq(FileReadStream(path).lines()) do s := s || l || "," end
++    s
++  end
++
++countCharacters(path: String): ZZ32 = do
++    cnt: ZZ32 := 0
++    for c <- seq(charactersOf(FileReadStream(path))) do cnt += 1 end
++    cnt
++  end
++
++run(): () = do
++    name = "OneLibraryFileRead.out"
++    w = FileWriteStream(name)
++    w.write("emma\n")
++    w.write("olivia\n")
++    w.write("ava\n")
++    w.close()
++    assert(countLines(name), 3, "the lines that readLine reads to the first empty one")
++    g = FileReadStream(name)
++    assert(g.fileName, name, "the read stream's fileName")
++    assert(g.readLine(), "emma", "the first line")
++    assert(g.readLine(), "olivia", "the second line")
++    assert(g.readLine(), "ava", "the third line")
++    assert(g.readLine(), "", "the line after the last")
++    assert(g.eof, true, "eof after the last line")
++    g.close()
++    assert(joinLines(name), "emma,olivia,ava,", "the lines that the sequential lines generator yields")
++    assert(countCharacters(name), 16, "the characters, newlines among them, that the sequential characters generator yields")
++    println("PASS")
++end
++
++end
+diff --git a/ProjectFortress/one_library_tests/OneLibraryFileRead.test b/ProjectFortress/one_library_tests/OneLibraryFileRead.test
+new file mode 100644
+index 0000000000..ddca41e163
+--- /dev/null
++++ b/ProjectFortress/one_library_tests/OneLibraryFileRead.test
+@@ -0,0 +1,5 @@
++# Under the one library's selection, the program that writes a file and reads its lines back with FileReadStream links, with File and FileSupport, and runs.
++tests=OneLibraryFileRead
++link
++run
++run_out_contains=PASS

@@ -1,0 +1,17 @@
+(* A getter invoked with parentheses, t.g(): walk runs it and prints true twice; the compiled checker refuses it, 'No such method T.g.' *)
+component GetterParens
+export Executable
+
+trait T
+    getter g(): Boolean
+end
+object O extends T
+    getter g(): Boolean = true
+end
+
+run(): () = do
+    t: T = O
+    println("field access: " t.g)
+    println("with parentheses: " t.g())
+end
+end
