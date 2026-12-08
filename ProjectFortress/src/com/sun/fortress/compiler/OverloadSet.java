@@ -2844,7 +2844,12 @@ nameTemp + "\n" +
                 mname = Naming.APPLIED_METHOD;
                 mv.visitMethodInsn(Opcodes.INVOKESTATIC, trial_owner_name, mname, sig);
             } else {
-                if (getOverloadSubsets().containsKey(name.stringName()+sig)) {
+                /* A component's own overload set takes the member's name at the member's
+                   signature for its dispatch method, so the arm calls the member's body,
+                   renamed.  A caller's overload method (callTargets set) is written under
+                   a name of its own, and each arm calls the member's plain method: its
+                   component's dispatch method there, or its one body. */
+                if (callTargets == null && getOverloadSubsets().containsKey(name.stringName()+sig)) {
                     mname = NamingCzar.mangleAwayFromOverload(mname);
                 }
                 mv.visitMethodInsn(Opcodes.INVOKESTATIC, ownerName, mname, sig);

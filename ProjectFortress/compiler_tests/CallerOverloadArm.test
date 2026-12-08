@@ -1,0 +1,6 @@
+# A compiled caller's overload method over an api's q(Wide) and q(Any) runs the component's q(x: Narrow) for a Narrow, as walk does.
+tests=CallerOverloadArm
+compile
+link
+run
+run_out_contains=PASS

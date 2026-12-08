@@ -1,0 +1,15 @@
+(* The api's q(x: Wide) is met only by the wider q(x: Any). *)
+component CallerOverloadArmCoveredApi
+export CallerOverloadArmCoveredApi
+
+trait Wide excludes { Narrow }
+  coerce(x: Narrow) = WideOf(0)
+end
+trait Narrow excludes { Wide }
+end
+object WideOf(b: ZZ32) extends Wide end
+object NarrowOf(s: ZZ32) extends Narrow end
+
+q(x: Any): String = "q(Any)"
+
+end
