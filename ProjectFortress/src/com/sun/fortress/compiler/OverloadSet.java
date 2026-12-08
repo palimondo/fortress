@@ -123,6 +123,10 @@ abstract public class OverloadSet implements Comparable<OverloadSet> {
         public Functional getF() {
             return tagF;
         }
+
+        public APIName getA() {
+            return tagA;
+        }
         
         public List<Param> getParameters() {
             return tagF.parameters();

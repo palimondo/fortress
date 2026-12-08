@@ -9034,9 +9034,40 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                 }
                 if (ty instanceof ArrowType)
                     forwardToPrincipal(nm, (ArrowType) ty, os);
+            } else if (byCount.size() > 1 && !setWritten) {
+                forwardToMember(nm, fs.iterator().next());
             }
         }
 
+    }
+
+    /*
+     * Where the members of a caller's overload set differ in their number of parameters, a
+     * number that one member alone has gets no overload method from the split, and a call
+     * that chose that member names the method at its signature: the method nm there calls the
+     * member's plain method, or the api's uncovered declaration above a covered one
+     * (apiDeclarationAbove), as a direct call does.
+     */
+    private void forwardToMember(String nm, OverloadSet.TaggedFunctionName f) {
+        String sig = NamingCzar.jvmSignatureFor(f.getF(), f.getA());
+        List<String> args = NamingCzar.parseArgs(Naming.mangleMethodSignature(sig));
+        for (String a : args)
+            if (a.charAt(0) != 'L') return;
+        if (!rewrittenOverloadsWritten.add(nm + sig)) return;
+        Functional w = f.getA().equals(thisApi()) ? null : apiDeclarationAbove(f.getA(), f.getF());
+        String targetSig = w == null ? sig : NamingCzar.jvmSignatureFor(w, f.getA());
+        MethodVisitor fmv = cw.visitMethod(ACC_PUBLIC + ACC_STATIC, nm, sig, null, null);
+        fmv.visitCode();
+        for (int k = 0; k < args.size(); k++)
+            fmv.visitVarInsn(ALOAD, k);
+        fmv.visitMethodInsn(INVOKESTATIC, NamingCzar.apiAndMethodToMethodOwner(f.getA(), f.getF()),
+                NamingCzar.apiAndMethodToMethod(f.getA(), f.getF()), targetSig);
+        if (!sig.substring(sig.indexOf(')')).equals(targetSig.substring(targetSig.indexOf(')'))))
+            InstantiatingClassloader.generalizedCastTo(fmv,
+                    NamingCzar.jvmBoxedTypeName(f.getF().getReturnType().unwrap(), f.getA()));
+        fmv.visitInsn(ARETURN);
+        fmv.visitMaxs(Naming.ignoredMaxsParameter, Naming.ignoredMaxsParameter);
+        fmv.visitEnd();
     }
 
     /* The names of the overload methods that for_RewriteFnOverloadDecl has written, each

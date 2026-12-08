@@ -1,0 +1,5 @@
+(* The body of h at Any. *)
+component CrossDispArityA
+export CrossDispArityA
+h(x: Any): String = "Any"
+end

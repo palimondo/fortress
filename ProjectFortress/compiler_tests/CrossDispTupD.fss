@@ -1,0 +1,5 @@
+(* The body of g at two parameters. *)
+component CrossDispTupD
+export CrossDispTupD
+g(x: Object, y: Object): String = "two Objects"
+end
