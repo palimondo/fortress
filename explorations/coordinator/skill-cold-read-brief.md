@@ -31,9 +31,9 @@ The coordinator's task follows this brief. It names the skill, the base commit a
 
 Run the skills lint on the changed parts, from `/home/user/fortress`:
 
-    python3 explorations/coordinator/tools/skills-lint.py <part> <part> ...
+    python3 explorations/coordinator/tools/skills-lint.py --since <base> <part> <part> ...
 
-It prints one line per hit: `path:line: set: text`. Treat every hit as a flag.
+`<base>` is the commit before the writer's change, which your task names; without it the lint reads only uncommitted lines, and the writer has committed. It prints one line per hit: `path:line: set: text`. Treat every hit as a flag.
 
 ## Two questions for each changed section
 
@@ -49,11 +49,22 @@ Flag a passage of the changed text for each of these:
 - A claim that a worker could not check.
 - A sentence that reads two ways.
 - A gotcha that the passage leaves out: a trap that a worker who follows it falls into.
-- A sentence that breaks the part's register.
+- A sentence that breaks the part's register (below).
 - A question, item, batch, rung, review or record file named as the source of a rule, or a decision's status (who decided, answered, pending, default).
 - A lint hit.
 
 For the first kind and the last two, propose deletion. Never propose to make the name exact. A worker cannot act on it, and it goes stale when the curator answers or a batch lands. A Reason sentence that gives only provenance is deleted too. That changes no rule.
+
+## The register
+
+The skills are written halfway to ASD-STE100: short sentences, active voice, a person or a named thing as the subject, one word for one thing. The lint finds some breaks of it. These it cannot find, so read each changed sentence for them:
+
+- A thing as the subject of a verb of agency or judgement: "whose report the record keeps", "the rule names", "the refusal is the Write tool's". Name who acts: "A probe writes its report", "Claude Code refuses".
+- A coined phrase in place of a plain one: "a step that a part gives to you by name" for "a step that a reference file names for you".
+- A sentence frame repeated for each item of a list, where one frame and a list would do.
+- A closing line that sums up, a coda after a semicolon, a metaphor or a flourish.
+
+The curator flagged each example above on 2026-12-08 (`explorations/reviews/register-regression-2026-12-08.md` holds the trace). Flag each such sentence with a plain rewrite.
 
 ## What each flag holds
 
