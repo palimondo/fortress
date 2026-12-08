@@ -1,0 +1,15 @@
+(* A case tried for C5's DataC5, where the helper lines(path), which writes no return type, is typed
+   Any at its calls under the count command of F-58 (explorations/run-c5/short/DataC5.fss:42): here the
+   same helper, under its own name and as firsts, in a component of its own, checks with no error under
+   that command.  Walk prints 16 and 16. *)
+component C5ListFileReturn
+export Executable
+import File.{...}
+import List.{...}
+firsts(path: String) = <| l | l <- seq(FileReadStream(path).lines()) |>
+lines(path: String) = <| l | l <- seq(FileReadStream(path).lines()) |>
+run(): () = do
+    println(|firsts("../../apl/reference/dzaima/w/wpe.txt")|)
+    println(|lines("../../apl/reference/dzaima/w/wpe.txt")|)
+  end
+end

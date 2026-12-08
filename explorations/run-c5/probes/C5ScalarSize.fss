@@ -1,0 +1,16 @@
+(* C5's library gap: the library's scalar extension answers the unsized Array, so a sized vector plus
+   a number is no longer a sized vector to the checker: for w = v + one, z: Vector[\RR64,3\] = w is
+   refused, 'Right-hand side has type Array[\RR64,ZZ32\], but declared type is Vector[\RR64,3\]'
+   (Library/FortressLibrary.fsi:2865-2870 documents it); Vector's map answers an Array1, not a Vector,
+   and the library has no division, SQRT, exp, log, product or comparison of arrays element by element.
+   Walk prints the sum. *)
+component C5ScalarSize
+export Executable
+run(): () = do
+    v = vector[\RR64,3\](4.0)
+    one = 1.0
+    w = v + one
+    z: Vector[\RR64,3\] = w
+    println(z)
+  end
+end

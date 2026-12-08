@@ -1,0 +1,17 @@
+(* C5's checker gap: a reference to a generic function as a call's argument, at a parameter of arrow
+   type, takes its static arguments from that arrow type when the other argument is a variable, but not
+   when it is itself a call with inferred static arguments: app(half, v) checks, app(half, same(v)) is
+   refused, 'Could not check call to function app - [\nat k\](Vector[\RR64,k\]->Vector[\RR64,k\],
+   Vector[\RR64,k\])->Vector[\RR64,k\] is not applicable to an argument of type
+   (Vector[\RR64,n\]->Vector[\RR64,n\], Vector[\RR64,3\])'.  Walk prints both. *)
+component C5GenericRef
+export Executable
+half[\nat n\](x: Vector[\RR64,n\]): Vector[\RR64,n\] = 0.5 x
+same[\nat n\](x: Vector[\RR64,n\]): Vector[\RR64,n\] = x
+app[\nat k\](f: Vector[\RR64,k\] -> Vector[\RR64,k\], x: Vector[\RR64,k\]): Vector[\RR64,k\] = f(x)
+run(): () = do
+    v = vector[\RR64,3\](4.0)
+    println(app(half, v))
+    println(app(half, same(v)))
+  end
+end

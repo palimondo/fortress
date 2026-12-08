@@ -1,0 +1,103 @@
+(* ArraysC5 -- the array vocabulary of C5 (explorations/run-c5): the
+   operations of microGPT that the library lacks, over the library's Vector,
+   Matrix and Array3, each result at the size that its arguments fix. *)
+component ArraysC5
+export ArraysC5
+import NatReflect.{...}
+
+mat[\nat r, nat c\](f: (ZZ32,ZZ32) -> RR64) = matrix[\RR64,r,c\]().tabulate(f)
+row[\nat r, nat c\](m: Matrix[\RR64,r,c\], i: ZZ32) = tabulatedVector[\RR64,c\](fn j => m[i,j])
+row[\nat a, nat b, nat c\](t: Array3[\RR64,0,a,0,b,0,c\], p: ZZ32, i: ZZ32) = tabulatedVector[\RR64,c\](fn j => t[p,i,j])
+
+(* ------------------------------------------- the elementwise algebra ----- *)
+each[\nat s\](a: Vector[\RR64,s\], f: RR64 -> RR64) = tabulatedVector[\RR64,s\](fn i => f(a[i]))
+opr ×[\nat s\](a: Vector[\RR64,s\], b: Vector[\RR64,s\]) = pmul(a, b)
+opr ×[\nat r, nat c\](a: Matrix[\RR64,r,c\], b: Matrix[\RR64,r,c\]) = a.pmul(b)
+opr /[\nat s\](a: Vector[\RR64,s\], b: Vector[\RR64,s\]) = tabulatedVector[\RR64,s\](fn i => a[i] / b[i])
+opr /[\nat s\](a: Vector[\RR64,s\], x: RR64) = each(a, fn e => e / x)
+opr /[\nat a, nat b, nat c\](t: Array3[\RR64,0,a,0,b,0,c\], x: RR64) = t.map[\RR64\](fn e => e / x)
+opr +[\nat s\](a: Vector[\RR64,s\], x: RR64) = each(a, fn e => e + x)
+opr -[\nat s\](a: Vector[\RR64,s\], x: RR64) = each(a, fn e => e - x)
+(* a comparison on an array is a 0/1 array *)
+opr >[\nat r, nat c\](a: Matrix[\RR64,r,c\], x: RR64) = mat[\r,c\](fn (i, j) => if a[i,j] > x then 1.0 else 0.0 end)
+opr MAX[\nat r, nat c\](x: RR64, a: Matrix[\RR64,r,c\]) = mat[\r,c\](fn (i, j) => x MAX a[i,j])
+opr SQRT[\nat s\](a: Vector[\RR64,s\]) = each(a, fn e => SQRT e)
+exp[\nat s\](a: Vector[\RR64,s\]) = each(a, fn e => exp(e))
+log[\nat s\](a: Vector[\RR64,s\]) = each(a, fn e => log(e))
+(* diag(v) m scales the rows of m *)
+diag[\nat s\](v: Vector[\RR64,s\]) = mat[\s,s\](fn (i, j) => if i = j then v[i] else 0.0 end)
+
+(* ----------------------------------------------------- transposes -------- *)
+opr (m: Matrix[\RR64,r,c\])^T[\nat r, nat c\] = m.t()
+opr (t: Array3[\RR64,0,a,0,b,0,c\])^T[\nat a, nat b, nat c\] = tabulatedArray3[\RR64,a,c,b\](fn (p, i, j) => t[p,j,i])
+
+(* ------------------------------------------------------------ views ----- *)
+(* the r x c matrix at off in a flat vector, row-major; after(w) starts where w stops *)
+trait Cut
+    getter base(): Array[\RR64,ZZ32\]
+    getter stop(): ZZ32
+end
+object PView[\nat r, nat c\](base: Array[\RR64,ZZ32\], off: ZZ32) extends { Matrix[\RR64,r,c\], Cut }
+    getter stop() = off + r c
+    get(ij: (ZZ32,ZZ32)) = do (i, j) = ij; base.get(off + i c + j) end
+    put(ij: (ZZ32,ZZ32), x: RR64) = do (i, j) = ij; base.put(off + i c + j, x) end
+    init0(ij: (ZZ32,ZZ32), x: RR64) = do (i, j) = ij; base.init0(off + i c + j, x) end
+    replica[\U\]() = array2[\U,r,c\]()
+end
+view[\nat r, nat c\](p: Array[\RR64,ZZ32\]) = PView[\r,c\](p, 0)
+after[\nat r, nat c\](w: Cut) = PView[\r,c\](w.base, w.stop)
+
+(* ------------------------------------------------------------ heads ----- *)
+(* a (documents.positions x heads.width) matrix as documents.heads planes of
+   positions x width: plane d nh + h, row i, column j is m[d b + i, h c + j];
+   unheads is the inverse *)
+heads[\nat a, nat b, nat c\](m: Array[\RR64,(ZZ32,ZZ32)\]) = do
+    (_, w1) = m.bounds.upper; nh = (w1 + 1) DIV c
+    tabulatedArray3[\RR64,a,b,c\](fn (q, i, j) => m[(q DIV nh) b + i, (q MOD nh) c + j])
+  end
+unheads[\nat r, nat w\](t: Array[\RR64,(ZZ32,ZZ32,ZZ32)\]) = do
+    (_, b1, c1) = t.bounds.upper; (b, c) = (b1 + 1, c1 + 1); nh = w DIV c
+    mat[\r,w\](fn (i, j) => t[(i DIV b) nh + (j DIV c), i MOD b, j MOD c])
+  end
+
+(* ------------------------------------------------- rank-3 algebra -------- *)
+(* the product of each pair of planes, and a matrix added to every plane *)
+opr juxtaposition[\nat a, nat b, nat c, nat e\](x: Array3[\RR64,0,a,0,b,0,c\], y: Array3[\RR64,0,a,0,c,0,e\]) =
+    tabulatedArray3[\RR64,a,b,e\](fn (p, i, j) => SUM[k <- seq(0#c)] x[p,i,k] y[p,k,j])
+opr +[\nat a, nat b, nat c\](m: Matrix[\RR64,b,c\], t: Array3[\RR64,0,a,0,b,0,c\]) =
+    tabulatedArray3[\RR64,a,b,c\](fn (p, i, j) => m[i,j] + t[p,i,j])
+
+(* -------------------------------------------------- the row lift --------- *)
+(* f on every row, the results stacked; the dyadic form pairs the rows of two arrays *)
+stack[\nat r, nat c\](f: ZZ32 -> Vector[\RR64,c\]) = do
+    out = matrix[\RR64,r,c\]()
+    for i <- 0#r do y = f(i); for j <- 0#c do out[i,j] := y[j] end end
+    out
+  end
+stack3[\nat a, nat b, nat c\](f: (ZZ32,ZZ32) -> Vector[\RR64,c\]) = do
+    out = array3[\RR64,a,b,c\]()
+    for p <- 0#a, i <- 0#b do y = f(p, i); for j <- 0#c do out[p,i,j] := y[j] end end
+    out
+  end
+rows[\nat r, nat c\](f: Vector[\RR64,c\] -> Vector[\RR64,c\], m: Matrix[\RR64,r,c\]) = stack[\r,c\](fn i => f(row(m, i)))
+rows[\nat r, nat c\](f: (Vector[\RR64,c\], Vector[\RR64,c\]) -> Vector[\RR64,c\], x: Matrix[\RR64,r,c\], y: Matrix[\RR64,r,c\]) =
+    stack[\r,c\](fn i => f(row(x, i), row(y, i)))
+rows[\nat a, nat b, nat c\](f: Vector[\RR64,c\] -> Vector[\RR64,c\], t: Array3[\RR64,0,a,0,b,0,c\]) =
+    stack3[\a,b,c\](fn (p, i) => f(row(t, p, i)))
+rows[\nat a, nat b, nat c\](f: (Vector[\RR64,c\], Vector[\RR64,c\]) -> Vector[\RR64,c\], x: Array3[\RR64,0,a,0,b,0,c\], y: Array3[\RR64,0,a,0,b,0,c\]) =
+    stack3[\a,b,c\](fn (p, i) => f(row(x, p, i), row(y, p, i)))
+
+(* ----------------------------------------------------------- keys -------- *)
+(* the rows of m at the keys; the keys one-hot over w; element ks[i] of row i *)
+gather[\nat r, nat c, nat k\](m: Matrix[\RR64,r,c\], ks: Vector[\ZZ32,k\]) = mat[\k,c\](fn (i, j) => m[ks[i], j])
+onehot[\nat k, nat w\](ks: Vector[\ZZ32,k\], _: N[\w\]) = mat[\k,w\](fn (i, j) => if ks[i] = j then 1.0 else 0.0 end)
+pick[\nat k, nat c\](m: Matrix[\RR64,k,c\], ks: Vector[\ZZ32,k\]) = tabulatedVector[\RR64,k\](fn i => m[i, ks[i]])
+(* the matrices ravelled and catenated, in order, into a vector of size s *)
+flat[\nat s\](ms: Array[\RR64,(ZZ32,ZZ32)\]...): Vector[\RR64,s\] = do
+    out = vector[\RR64,s\]()
+    k: ZZ32 := 0
+    for m <- seq(ms), e <- seq(m) do out[k] := e; k += 1 end
+    assert(k = s, "flat: the matrices hold s elements")
+    out
+  end
+end

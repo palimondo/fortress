@@ -1,0 +1,81 @@
+(* MicroGptC5 -- microGPT in Fortress's own idioms (explorations/run-c5): C4's
+   mathematics and operators (explorations/run-c4/src/MicroGptFlat.fss), with
+   every array sized in its type.  The sizes are the static parameters of Gpt,
+   supplied once by the call that makes it, and inferred from the arguments'
+   types everywhere else.  Run from explorations/run-c5/src: the paths are
+   relative. *)
+component MicroGptC5
+export MicroGptC5
+export Executable
+import ArraysC5.{...}
+import DataC5.{...}
+import NatReflect.{...}
+import System.{...}
+
+(epsilon, lr0, beta1, beta2, epsilon_A, nSteps) = (10.0^(-5), 0.01, 0.85, 0.99, 10.0^(-8), 1000)
+(corpusPath, weightsDir) = ("../../apl/reference/dzaima/docs.txt", "../../apl/reference/dzaima/w")
+
+(* -------------------------------------- rmsn, sm and their backward ------ *)
+rmsn[\nat s\](x: Vector[\RR64,s\]) = x / SQRT (epsilon + (x DOT x) / |x|)
+sm[\nat s\](z: Vector[\RR64,s\]) = do e = exp(z - (BIG MAX z)); e / (∑ e) end
+rmsn_b[\nat s\](dy: Vector[\RR64,s\], x: Vector[\RR64,s\]) = do
+    r = SQRT (epsilon + (x DOT x) / |x|); y = x / r
+    (dy - y ((y DOT dy) / |y|)) / r
+  end
+sm_b[\nat s\](p: Vector[\RR64,s\], dy: Vector[\RR64,s\]) = p × (dy - (p DOT dy))
+
+object Gpt[\nat nEmbd, nat blockSize, nat nHead, nat headDim, nat vocabSize\]()
+    corpus = loadCorpus[\blockSize\](corpusPath, vocabSize - 1)
+    mask = mat[\blockSize,blockSize\](fn (i, j) => if j > i then -(10.0^10) else 0.0 end)
+    params() = load[\2 vocabSize nEmbd + blockSize nEmbd + 12 nEmbd nEmbd\](weightsDir,
+        "wte", "wpe", "lm_head", "attn_wq", "attn_wk", "attn_wv", "attn_wo", "mlp_fc1", "mlp_fc2")
+
+    (* ---------------------- the step: documents -> (loss, gradient). Pure. -- *)
+    step[\nat nb, nat np\](p: Vector[\RR64,np\], b: Vector[\ZZ32,nb\]) = do
+        ids = corpus.tokens(b, 0); tg = corpus.tokens(b, 1); vm = corpus.valid(b); nv = ∑ vm; pos = corpus.positions(b)
+        wte = view[\vocabSize,nEmbd\](p); wpe = after[\blockSize,nEmbd\](wte); lm = after[\vocabSize,nEmbd\](wpe)
+        wq = after[\nEmbd,nEmbd\](lm); wk = after[\nEmbd,nEmbd\](wq); wv = after[\nEmbd,nEmbd\](wk); wo = after[\nEmbd,nEmbd\](wv)
+        f1 = after[\4 nEmbd,nEmbd\](wo); f2 = after[\nEmbd,4 nEmbd\](f1)
+        h(m) = heads[\nb nHead,blockSize,headDim\](m); u(t) = unheads[\nb blockSize,nEmbd\](t)
+        (* -- forward, all (doc, pos) rows at once -- *)
+        x = gather(wte, ids) + gather(wpe, pos); xp = rows(rmsn, x); x1 = rows(rmsn, xp)
+        (q, k, v) = (x1 wq^T, x1 wk^T, x1 wv^T); (qh, kh, vh) = (h(q), h(k), h(v))
+        a = rows(sm, mask + (qh kh^T) / SQRT (1.0 headDim)); hc = u(a vh)
+        x2 = xp + hc wo^T; x3 = rows(rmsn, x2); m0 = x3 f1^T; mr = 0.0 MAX m0; x4 = x2 + mr f2^T
+        pr = rows(sm, x4 lm^T); loss = -(vm DOT log(pick(pr, tg))) / nv
+        (* -- backward, one line under each forward line, bottom-up -- *)
+        dL = diag(vm / nv) (pr - onehot(tg, N[\vocabSize\])); gLM = dL^T x4; dX4 = dL lm
+        gF2 = dX4^T mr; dM0 = (dX4 f2) × (m0 > 0.0); gF1 = dM0^T x3; dX3 = dM0 f1
+        dX2 = dX4 + rows(rmsn_b, dX3, x2); gWO = dX2^T hc; dh = h(dX2 wo)
+        dVh = a^T dh; dS = rows(sm_b, a, dh vh^T) / SQRT (1.0 headDim)
+        dQh = dS kh; dKh = dS^T qh; (dQ, dK, dV) = (u(dQh), u(dKh), u(dVh))
+        (gWQ, gWK, gWV) = (dQ^T x1, dK^T x1, dV^T x1); dX1 = dQ wq + dK wk + dV wv
+        dXp = dX2 + rows(rmsn_b, dX1, xp); dX = rows(rmsn_b, dXp, x)
+        gWTE = (onehot(ids, N[\vocabSize\]))^T dX; gWPE = (onehot(pos, N[\blockSize\]))^T dX
+        (loss, flat[\np\](gWTE, gWPE, gLM, gWQ, gWK, gWV, gWO, gF1, gF2))
+      end
+
+    (* --------------------------------------------------- training ----------- *)
+    train[\nat np\](p0: Vector[\RR64,np\]) = do
+        println "microgpt C5 | params " np " | corpus " |corpus| " x " (blockSize + 1) " | batch 1, 5 steps"
+        (p, m, v): Vector[\RR64,np\]... := (p0, 0.0 p0, 0.0 p0)
+        for s <- seq(0#5) do
+            t0 = nanoTime()
+            (l, g) = step(p, tabulatedVector[\ZZ32,1\](fn i => (s + i) MOD |corpus|))
+            (p, m, v) := adam(p, m, v, g, s + 1, learningRate(s))
+            println "step " (s + 1) " loss " l "  (" ((nanoTime() - t0) DIV 1000000) " ms)"
+        end
+      end
+end
+
+(* --------------------- Adam: three whole-vector expressions over p, m, v -- *)
+adam[\nat np\](p: Vector[\RR64,np\], m: Vector[\RR64,np\], v: Vector[\RR64,np\], g: Vector[\RR64,np\], t: ZZ32, lr: RR64) = do
+    m' = beta1 m + (1 - beta1) g
+    v' = beta2 v + (1 - beta2) (g × g)
+    p' = p - (lr (m' / (1 - beta1^t))) / (SQRT (v' / (1 - beta2^t)) + epsilon_A)
+    (p', m', v')
+  end
+learningRate(s: ZZ32) = lr0 (1 - (1.0 s) / nSteps)
+
+run() = do gpt = Gpt[\16, 16, 4, 4, 27\](); gpt.train(gpt.params()) end
+end
