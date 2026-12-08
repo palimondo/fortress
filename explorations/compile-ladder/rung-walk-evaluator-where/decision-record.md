@@ -47,7 +47,9 @@ kept below, gave the rule of this sentence.
 The revival decided on 7~December 2026 that the text states the note's rule,
 which the team's compiled type checker built, in its last form of February
 2012: an exported function that another exported function of its name covers
-is satisfied by the component's declaration that satisfies the covering one.}
+is satisfied by the component's declaration that satisfies the covering one.
+The sentence adds the return clause of the sentence before it, which that
+check did not ask.}
 ```
 
 ## 2. The reason
