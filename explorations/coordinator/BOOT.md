@@ -27,9 +27,15 @@
 
 - **The Fable C5 into the microGPT walk check, an Opus Agent-tool worker (22:1x UTC), with his correction of 22:2x UTC: C5 is treated as C4 and the APL program in every way.** Its brief is saved at `explorations/run-c5/fable/check-brief.md`. It edits `mg-run.sh`, `climb-batch-workflow.js`, `climb-batch-workflow.md` and `workflow-scenarios.js` in the main tree. The launch waits for it: after it commits, run `node explorations/coordinator/tools/workflow-scenarios.js` and `node explorations/compile-ladder/plan-39/manifest/check39.js --run 1`, each to "problems: 0". If the clear killed it, its uncommitted edits stay in the main tree: read `git status`, then relaunch it from the saved brief, telling it of those edits. Its report lists the skill sentences that name the microGPT programs, for the skill writer.
 
+## Probes for climb batch 40, at his ask (22:4x UTC): "probes that do heavy work, like prototyping something that's on the path to [micro]GPT, so that we can brief the next batch about how to tear down another wall."
+
+- **Probe A, the walls behind climb batch 39:** an Opus Agent-tool worker, xhigh, on `compile-ladder/plan-40/probes/rehearsal/brief.md`, in `/home/user/fortress-rehearsal40`. It hacks past batch 39's walls in a scratch tree and runs the Fable C5 and C4 compiled on the one library, recording each wall behind them.
+- **Probe B, R-1172, the loaders:** an Opus Agent-tool worker, xhigh, on `compile-ladder/plan-40/probes/loaders/brief.md`, in `/home/user/fortress-loaders40`. It prototypes the fix test-first and measures the count and the distance.
+- Both build in their own worktrees, one build at a time, beside the batch. If the clear kills one, relaunch it from its brief, telling it of its worktree's leftovers. Their reports feed climb batch 40's planner.
+
 ## Beside the batch, to use the last 7% before his reset
 
-At his word (22:3x UTC), tasks 1 and 2 run now, before the clear: an Opus Agent-tool worker on R-834's split, and a Sonnet Agent-tool worker on the draft rows. Task 3 starts when the C5 check worker ends. If the clear kills one, relaunch it from this list. None of these builds or runs a suite, so none slows the batch.
+At his word (22:3x UTC), tasks 1 and 2 run now, before the clear: an Opus Agent-tool worker on R-834's split, and a Sonnet Agent-tool worker on the draft rows. Task 2 ended (`8def37eda6`): R-24 rewritten with the run, R-1346 and R-1347 filed. Task 3 starts when the C5 check worker ends. If the clear kills one, relaunch it from this list. None of these builds or runs a suite, so none slows the batch.
 1. **R-834's split:** an Opus worker applies the lines ready in `compile-ladder/plan-39/probes/owed-three/r834-split/`, by `ledger.py split 834 ... --dry-run` first, then the repoints, F-63, F-294 and the sentence of Appendix I.
 2. **The Fable C5's three draft rows** (`explorations/run-c5/fable/REPORT.md`, section 8): a Sonnet worker reruns each reproducer under walk on the base build with a private caches folder, and files each row that still shows its gap, through `ledger.py`.
 3. **The skill sentences that name the microGPT programs** (from the C5 check worker's report): the skill writer changes them to name all three; a cold read; land.
