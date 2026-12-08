@@ -1239,7 +1239,8 @@ public class Evaluator extends EvaluatorBase<FValue> {
         if (!rest.isEmpty()) {
             List<Pair<MathItem, FValue>> vs = Useful.list(new Pair<MathItem, FValue>(null, fval));
             // It is a static error if an exponentiation is immediately followed
-            // by a non-expression element.
+            // by a subscripting or an exponentiation; a postfix operator after
+            // it applies to the power.
             boolean isExponentiation = false;
             for (MathItem mi : rest) {
                 if (mi instanceof ExprMI) vs.add(new Pair<MathItem, FValue>(mi, ((ExprMI) mi).getExpr().accept(this)));
@@ -1251,11 +1252,6 @@ public class Evaluator extends EvaluatorBase<FValue> {
                     vs.add(new Pair<MathItem, FValue>(mi, null));
                     isExponentiation = (mi instanceof ExponentiationMI);
                 }
-            }
-            if (isPostfix && isExponentiation) {
-                return error(x,
-                             "Syntax Error: an exponentiation should not be " +
-                             "immediately followed by a postfix operator.");
             }
             if (vs.size() == 1) fval = vs.get(0).getB();
             else
