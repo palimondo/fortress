@@ -23,9 +23,11 @@
 - **The launch waits for his reset and his go.** Before the launch, load `references/batch.md` and the manual's "Before the launch", and name the check-in file `<scratchpad>/batch39/checkins.txt` here. Arm check-ins 45 minutes apart.
 - Workers write report files with a Bash heredoc, by his decision of 20:55 UTC: "We should tell workers to write the report using bash and avoid the write tool's limitations." The batch script already does so.
 
-## Before the launch: one worker still running
+## Before the launch
 
-- **The Fable C5 into the microGPT walk check, an Opus Agent-tool worker (22:1x UTC), with his correction of 22:2x UTC: C5 is treated as C4 and the APL program in every way.** Its brief is saved at `explorations/run-c5/fable/check-brief.md`. It edits `mg-run.sh`, `climb-batch-workflow.js`, `climb-batch-workflow.md` and `workflow-scenarios.js` in the main tree. The launch waits for it: after it commits, run `node explorations/coordinator/tools/workflow-scenarios.js` and `node explorations/compile-ladder/plan-39/manifest/check39.js --run 1`, each to "problems: 0". If the clear killed it, its uncommitted edits stay in the main tree: read `git status`, then relaunch it from the saved brief, telling it of those edits. Its report lists the skill sentences that name the microGPT programs, for the skill writer.
+- **The Fable C5 is in the microGPT walk check** (`fdf26a6c05`), treated as C4 and the APL program: `mg-run.sh` exits 1 unless all three pass; the batch script needs three passes. The scenario checker and `check39.js --run 1` give 0 problems (the coordinator checked the scenarios again). Report `explorations/run-c5/fable/check-in-place-2026-12-08.md`.
+- **Ask open (put at 22:5x UTC): P-30's minute.** The three at once take about 110 s; the pair alone 53 s; the Fable check alone 96 s (it runs six steps and 14 checks, and its heads as rows cost 4 times the attention work). Options: restate the minute; shorten the Fable check to C4's shape (two passes, 7 checks; recommended); more threads for it; run it after the pair. P-30 and P-29 still say "two programs": change them with his answer, by `record.py`.
+- **The skills' sentences on the model programs:** a fresh skill writer names three (session in `/home/user/fortress-skills-1207/tmp/skill-writer/`); then a cold read; land; the pages.
 
 ## Probes for climb batch 40, at his ask (22:4x UTC): "probes that do heavy work, like prototyping something that's on the path to [micro]GPT, so that we can brief the next batch about how to tear down another wall."
 
@@ -35,7 +37,7 @@
 
 ## Beside the batch, to use the last 7% before his reset
 
-At his word (22:3x UTC), tasks 1 and 2 run now, before the clear: an Opus Agent-tool worker on R-834's split, and a Sonnet Agent-tool worker on the draft rows. Task 2 ended (`8def37eda6`): R-24 rewritten with the run, R-1346 and R-1347 filed. Task 3 starts when the C5 check worker ends. If the clear kills one, relaunch it from this list. None of these builds or runs a suite, so none slows the batch.
+At his word (22:3x UTC), tasks 1 and 2 run now, before the clear: an Opus Agent-tool worker on R-834's split, and a Sonnet Agent-tool worker on the draft rows. Task 2 ended (`8def37eda6`): R-24 rewritten with the run, R-1346 and R-1347 filed. Task 3 runs now (the writer, above). If the clear kills one, relaunch it from this list. None of these builds or runs a suite, so none slows the batch.
 1. **R-834's split:** an Opus worker applies the lines ready in `compile-ladder/plan-39/probes/owed-three/r834-split/`, by `ledger.py split 834 ... --dry-run` first, then the repoints, F-63, F-294 and the sentence of Appendix I.
 2. **The Fable C5's three draft rows** (`explorations/run-c5/fable/REPORT.md`, section 8): a Sonnet worker reruns each reproducer under walk on the base build with a private caches folder, and files each row that still shows its gap, through `ledger.py`.
 3. **The skill sentences that name the microGPT programs** (from the C5 check worker's report): the skill writer changes them to name all three; a cold read; land.
