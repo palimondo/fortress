@@ -1,6 +1,6 @@
 #!/bin/bash
 # ladder.sh <tree> [<Program>...]: runs the ladder of plan-38/probes/ladder.md on a built tree: each program of
-# ladder/ (all of them, in order, when none is named) under walk, then compiled under FORTRESS_LIBRARY=one and run
+# ladder/ (all of them, in order, when none is named) under walk, then linked under FORTRESS_LIBRARY=one (`fortress link`, which also compiles the component behind each api the program imports; `compile` alone left that component without a jar, and the run died with R-537's message, plan-39/probes/owed-rows/REPORT.md section 1) and run
 # with the JVM's verifier on, and again with it off where a class fails to load; prints one verdict line per program and the first lines of the first failure.
 # Run after the setup lines of the fortress-repo skill's build-and-caches.md, in a tree whose
 # default_repository/caches-one holds the one library's fourteen jars (one_library_tests/OneLibraryComponents.test).
@@ -27,7 +27,7 @@ for p in "$@"; do
   timeout 600 "$T/bin/fortress" $p.fss > $p.walk.txt 2>&1; wrc=$?
   export FORTRESS_LIBRARY=one
   rm -f "$J/$p.jar"
-  timeout 600 "$T/bin/fortress" compile $p.fss > $p.compile.txt 2>&1; crc=$?
+  timeout 600 "$T/bin/fortress" link $p.fss > $p.compile.txt 2>&1; crc=$?
   [ $crc -eq 0 ] && [ ! -s "$J/$p.jar" ] && crc=99      # exit 0 with no jar (R-757's form)
   if [ $crc -eq 0 ]; then
     timeout 600 "$T/bin/fortress" run $p > $p.run.txt 2>&1; rrc=$?
