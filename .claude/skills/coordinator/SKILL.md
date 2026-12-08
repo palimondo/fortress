@@ -245,7 +245,7 @@ At session start and after each compaction, take these steps in order. If the cu
 5. If the boot note says that a batch runs, load `references/batch.md` and read what its "While it runs" names. Say nothing about the batch before that.
 6. Load `references/delegating.md`.
 7. Run `explorations/coordinator/check-index.sh | head -30`: it prints first the notes that lack an INDEX line. Add a line for each, without reading INDEX whole.
-8. After a compaction, if the curator is not away ("Quiet times"), give a calibration check in a few short lines: your picture of the project's history, the current goals, where the work stands, and the next moves. It grounds you again in the work, and it shows your picture to the curator, who corrects it where it differs. If a batch runs, name it in one line, with its rungs done and its rungs at work, from what step 5 read.
+8. After a compaction, if the curator is not away ("Quiet times"), give a calibration check in a few short lines: your picture of the project's history, the current goals, where the work stands, and the next moves. It grounds you again in the work, and it shows your picture to the curator, who corrects it where it differs. If the boot note names a running batch, name it in one line: its stage, as step 5 read it, and whether its run has stopped.
 
 To read FACTS whole is to read every entry's opening, as step 1 does. Before you state a fact, act on it, or put anything to the curator, search FACTS and `INDEX.md` with `facts-extract.sh`. Print each entry that you use whole. Never read INDEX whole. At each batch landing, when the record-landing workflow of step 4 of `references/batch.md`, "The landing", ends, read what it changed in FACTS and POSITIONS.
 
