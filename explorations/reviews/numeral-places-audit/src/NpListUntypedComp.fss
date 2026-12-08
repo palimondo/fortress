@@ -1,0 +1,16 @@
+(* A list comprehension of numerals bound without a type. *)
+component NpListUntypedComp
+export Executable
+import List.{...}
+(*HELPER*)
+
+run(): () = do
+  l8 = <| 1 | j <- 0#2 |>
+  show("lst.8 l = <| 1 | j <- 0#2 |> [0]", l8[0])
+  (*CHK*) p8: String = l8
+  l9 = <| (if j = 0 then 1 else 2.5 end) | j <- 0#2 |>
+  show("lst.9 l = <| if j=0 then 1 else 2.5 | ... |> [0]", l9[0])
+  (*CHK*) p9: String = l9
+end
+
+end

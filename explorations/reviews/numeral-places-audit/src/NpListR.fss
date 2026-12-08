@@ -1,0 +1,11 @@
+(* A list display of integer numerals at a declared List of RR64. *)
+component NpListR
+export Executable
+import List.{...}
+(*HELPER*)
+run(): () = do
+  l1: List[\RR64\] = <|1, 2|>
+  show("lst.1 l: List[RR64] = <|1, 2|> [0]", l1[0])
+end
+
+end

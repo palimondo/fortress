@@ -1,0 +1,14 @@
+(* Numerals as varargs arguments at the declared element type QQ. *)
+component NpVarargsQQ
+export Executable
+(*HELPER*)
+vq(xs: QQ...): () = do
+  show("va.2 vq(0.5, 1), xs: QQ... [0]", xs[0])
+  show("va.2 vq(0.5, 1), xs: QQ... [1]", xs[1])
+end
+
+run(): () = do
+  vq(0.5, 1)
+end
+
+end

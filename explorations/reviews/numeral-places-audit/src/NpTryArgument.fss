@@ -1,0 +1,18 @@
+(* A try whose block and catch clause end in numerals, as the argument of a parameter of type RR64. *)
+component NpTryArgument
+export Executable
+(*HELPER*)
+object Boom extends UncheckedException end
+maybe(b: Boolean): () = if b then throw Boom end
+takeR(x: RR64): RR64 = x
+
+run(): () = do
+  show("try.5 takeR(try 1 catch 2)", takeR(try
+      maybe(false)
+      1
+    catch e
+      Boom => 2
+    end))
+end
+
+end

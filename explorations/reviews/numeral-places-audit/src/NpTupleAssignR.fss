@@ -1,0 +1,13 @@
+(* A tuple of integer numerals assigned to a tuple of mutable variables of declared types RR64 and NN32. *)
+component NpTupleAssignR
+export Executable
+(*HELPER*)
+run(): () = do
+  var c: RR64 = 0.0
+  var d: NN32 = 0
+  (c, d) := (1, 2)
+  show("tup.11 (c, d) := (1, 2), c: RR64 [0]", c)
+  show("tup.11 (c, d) := (1, 2), d: NN32 [1]", d)
+end
+
+end

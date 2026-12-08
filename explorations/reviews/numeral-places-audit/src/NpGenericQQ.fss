@@ -1,0 +1,12 @@
+(* A generic identity's result, the numeral its only argument, bound at QQ. *)
+component NpGenericQQ
+export Executable
+(*HELPER*)
+idg[\T\](x: T): T = x
+
+run(): () = do
+  q: QQ = idg(0.5)
+  show("gen.16 q: QQ = idg(0.5)", q)
+end
+
+end

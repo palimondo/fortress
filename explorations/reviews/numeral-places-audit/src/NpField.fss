@@ -1,0 +1,23 @@
+(* A numeral as a field initializer, typed and untyped, and as a value parameter of an object. *)
+component NpField
+export Executable
+(*HELPER*)
+object Fo
+  f: RR64 = 1
+  h: QQ = 0.5
+  k: NN32 = 4
+end
+object P(x: RR64) end
+object Box[\T\](x: T) end
+
+run(): () = do
+  show("fld.1 field f: RR64 = 1", Fo.f)
+  show("fld.3 field h: QQ = 0.5", Fo.h)
+  show("fld.4 field k: NN32 = 4", Fo.k)
+  show("fld.6 P(1).x, x: RR64", P(1).x)
+  show("fld.7 Box(1).x, Box[T]", Box(1).x)
+  (*CHK*) p7: String = Box(1).x
+  show("fld.9 Box(0.5).x", Box(0.5).x)
+end
+
+end

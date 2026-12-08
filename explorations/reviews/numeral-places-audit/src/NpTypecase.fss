@@ -1,0 +1,37 @@
+(* Numerals as the clauses of a typecase, and a numeral as its selector. *)
+component NpTypecase
+export Executable
+(*HELPER*)
+takeR(x: RR64): RR64 = x
+
+run(): () = do
+  s: Any = "x"
+  y1: RR64 = typecase s of
+      String => 1
+      else => 2
+    end
+  show("tc.1 y: RR64 = typecase 1/2", y1)
+  y2 = typecase s of
+      String => 4
+      else => 5.5
+    end
+  show("tc.2 y = typecase 4/5.5", y2)
+  (*CHK*) p2: String = y2
+  show("tc.4 takeR(typecase 1/2)", takeR(typecase s of
+      String => 1
+      else => 2
+    end))
+  y5: QQ = typecase s of
+      String => 0.5
+      else => 1
+    end
+  show("tc.5 y: QQ = typecase 0.5/1", y5)
+  y7 = typecase s of
+      String => 1
+      else => 2
+    end
+  show("tc.7 y = typecase 1/2", y7)
+  (*CHK*) p7: String = y7
+end
+
+end

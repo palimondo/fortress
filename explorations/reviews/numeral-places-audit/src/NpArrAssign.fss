@@ -1,0 +1,11 @@
+(* An array literal of numerals assigned to a mutable variable of an array type. *)
+component NpArrAssign
+export Executable
+(*HELPER*)
+run(): () = do
+  var t: RR64[2] = [0 0]
+  t := [1 2]
+  show("arr.15 t: RR64[2]; t := [1 2] [0]", t[0])
+end
+
+end

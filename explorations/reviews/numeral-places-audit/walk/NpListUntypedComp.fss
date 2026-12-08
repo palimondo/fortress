@@ -1,0 +1,28 @@
+(* A list comprehension of numerals bound without a type. *)
+component NpListUntypedComp
+export Executable
+import List.{...}
+(* The type and value of a value, by its run-time type. *)
+tn(x: Any): String = typecase x of
+    ZZ32 => "ZZ32 " || x.asString
+    ZZ64 => "ZZ64 " || x.asString
+    ZZ => "ZZ " || x.asString
+    NN32 => "NN32 " || x.asString
+    NN64 => "NN64 " || x.asString
+    RR32 => "RR32 " || x.asString
+    RR64 => "RR64 " || x.asString
+    QQ => "QQ " || x.asString
+    else => "other"
+  end
+show(c: String, x: Any): () = println(c || ": " || tn(x))
+(* A Boolean that the fold cannot see. *)
+pick(b: Boolean): Boolean = b
+
+run(): () = do
+  l8 = <| 1 | j <- 0#2 |>
+  show("lst.8 l = <| 1 | j <- 0#2 |> [0]", l8[0])
+  l9 = <| (if j = 0 then 1 else 2.5 end) | j <- 0#2 |>
+  show("lst.9 l = <| if j=0 then 1 else 2.5 | ... |> [0]", l9[0])
+end
+
+end

@@ -1,0 +1,26 @@
+(* The result of a function without a declared return type, whose body is a radix-point numeral, bound at QQ. *)
+component NpReturnQQC
+export Executable
+(* The type and value of a value, by its run-time type. *)
+tn(x: Any): String = typecase x of
+    ZZ32 => "ZZ32 " || x.asString
+    ZZ64 => "ZZ64 " || x.asString
+    ZZ => "ZZ " || x.asString
+    NN32 => "NN32 " || x.asString
+    NN64 => "NN64 " || x.asString
+    RR32 => "RR32 " || x.asString
+    RR64 => "RR64 " || x.asString
+    QQ => "QQ " || x.asString
+    else => "other"
+  end
+show(c: String, x: Any): () = println(c || ": " || tn(x))
+(* A Boolean that the fold cannot see. *)
+pick(b: Boolean): Boolean = b
+r4() = 0.5
+
+run(): () = do
+  q: QQ = r4()
+  show("ret.10 q: QQ = r4(), r4() = 0.5", q)
+end
+
+end

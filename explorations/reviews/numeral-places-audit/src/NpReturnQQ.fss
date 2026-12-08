@@ -1,0 +1,12 @@
+(* The result of a function without a declared return type, whose body is a radix-point numeral, bound at QQ. *)
+component NpReturnQQ
+export Executable
+(*HELPER*)
+r4() = 0.5
+
+run(): () = do
+  q: QQ = r4()
+  show("ret.10 q: QQ = r4(), r4() = 0.5", q)
+end
+
+end

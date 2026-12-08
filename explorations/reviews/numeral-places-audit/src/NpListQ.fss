@@ -1,0 +1,12 @@
+(* A list display of numerals at a declared List of QQ. *)
+component NpListQ
+export Executable
+import List.{...}
+(*HELPER*)
+run(): () = do
+  l2: List[\QQ\] = <|0.5, 1|>
+  show("lst.2 l: List[QQ] = <|0.5, 1|> [0]", l2[0])
+  show("lst.2 l: List[QQ] = <|0.5, 1|> [1]", l2[1])
+end
+
+end

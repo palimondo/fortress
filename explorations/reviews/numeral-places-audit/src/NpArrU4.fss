@@ -1,0 +1,12 @@
+(* An array literal of numerals beside a ZZ32 value bound without a type. *)
+component NpArrU4
+export Executable
+(*HELPER*)
+
+run(): () = do
+  k: ZZ32 = 1
+  u4 = [k 2 3]
+  show("unt.4 a = [k 2 3], k: ZZ32 [1]", u4[1])
+end
+
+end

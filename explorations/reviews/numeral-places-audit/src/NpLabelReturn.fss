@@ -1,0 +1,14 @@
+(* A label whose body and exit value are numerals, as the body of a function with a declared return type. *)
+component NpLabelReturn
+export Executable
+(*HELPER*)
+fl(c: Boolean): RR64 = label l
+    if c then exit l with 1 end
+    2
+  end l
+
+run(): () = do
+  show("lbl.5 fl(true): RR64 = label ...", fl(true))
+end
+
+end

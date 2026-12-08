@@ -1,0 +1,11 @@
+(* An array literal of numerals as the argument of a parameter of an array type. *)
+component NpArrArg
+export Executable
+(*HELPER*)
+sumA(a: RR64[3]): RR64 = a[0]
+
+run(): () = do
+  show("arr.11 sumA([1 2 3]), a: RR64[3]", sumA([1 2 3]))
+end
+
+end

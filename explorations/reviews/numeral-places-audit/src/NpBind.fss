@@ -1,0 +1,46 @@
+(* A lone numeral at a binding: typed and untyped, local, top-level and mutable. *)
+component NpBind
+export Executable
+(*HELPER*)
+t1: RR64 = 1
+t2: QQ = 0.5
+t3 = 1
+t4: NN32 = 5
+var tv: RR64 = 2
+
+run(): () = do
+  a1: RR64 = 1
+  show("bind.1 a1: RR64 = 1", a1)
+  a2: QQ = 0.5
+  show("bind.2 a2: QQ = 0.5", a2)
+  a3: NN32 = 5
+  show("bind.3 a3: NN32 = 5", a3)
+  a4: ZZ64 = 1
+  show("bind.4 a4: ZZ64 = 1", a4)
+  a5 = 1
+  show("bind.5 a5 = 1", a5)
+  (*CHK*) p5: String = a5
+  a6 = 3000000000
+  show("bind.6 a6 = 3000000000", a6)
+  (*CHK*) p6: String = a6
+  a7 = 0.5
+  show("bind.7 a7 = 0.5", a7)
+  (*CHK*) p7: String = a7
+  var a8: RR64 = 1
+  show("bind.8 var a8: RR64 = 1", a8)
+  show("bind.9 top t1: RR64 = 1", t1)
+  show("bind.10 top t2: QQ = 0.5", t2)
+  show("bind.11 top t3 = 1", t3)
+  (*CHK*) p11: String = t3
+  show("bind.12 top t4: NN32 = 5", t4)
+  show("bind.13 top var tv: RR64 = 2", tv)
+  a10 = 7/2
+  show("bind.15 a10 = 7/2", a10)
+  (*CHK*) p15: String = a10
+  a11: RR64 = -3
+  show("bind.16 a11: RR64 = -3", a11)
+  a12: QQ = -0.5
+  show("bind.17 a12: QQ = -0.5", a12)
+end
+
+end

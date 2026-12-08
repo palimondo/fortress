@@ -1,0 +1,19 @@
+(* Numerals as the body of a reduction, at a declared type and without one. *)
+component NpReduce
+export Executable
+import List.{...}
+(*HELPER*)
+
+run(): () = do
+  s1: RR64 = SUM[j <- 0#3] 1
+  show("red.1 s: RR64 = SUM[j <- 0#3] 1", s1)
+  s2 = SUM[j <- 0#3] 1
+  show("red.2 s = SUM[j <- 0#3] 1", s2)
+  (*CHK*) q2: String = s2
+  s3: QQ = SUM[j <- 0#2] 0.5
+  show("red.3 s: QQ = SUM[j <- 0#2] 0.5", s3)
+  l12: List[\RR64\] = <| 0.5 j | j <- 0#2 |>
+  show("lst.12 l: List[RR64] = <| 0.5 j | j <- 0#2 |> [1]", l12[1])
+end
+
+end

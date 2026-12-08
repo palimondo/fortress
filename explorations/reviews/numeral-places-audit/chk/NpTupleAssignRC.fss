@@ -1,0 +1,27 @@
+(* A tuple of integer numerals assigned to a tuple of mutable variables of declared types RR64 and NN32. *)
+component NpTupleAssignRC
+export Executable
+(* The type and value of a value, by its run-time type. *)
+tn(x: Any): String = typecase x of
+    ZZ32 => "ZZ32 " || x.asString
+    ZZ64 => "ZZ64 " || x.asString
+    ZZ => "ZZ " || x.asString
+    NN32 => "NN32 " || x.asString
+    NN64 => "NN64 " || x.asString
+    RR32 => "RR32 " || x.asString
+    RR64 => "RR64 " || x.asString
+    QQ => "QQ " || x.asString
+    else => "other"
+  end
+show(c: String, x: Any): () = println(c || ": " || tn(x))
+(* A Boolean that the fold cannot see. *)
+pick(b: Boolean): Boolean = b
+run(): () = do
+  var c: RR64 = 0.0
+  var d: NN32 = 0
+  (c, d) := (1, 2)
+  show("tup.11 (c, d) := (1, 2), c: RR64 [0]", c)
+  show("tup.11 (c, d) := (1, 2), d: NN32 [1]", d)
+end
+
+end

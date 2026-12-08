@@ -1,0 +1,11 @@
+(* An array literal of numerals of two integer defaults bound without a type. *)
+component NpArrU3
+export Executable
+(*HELPER*)
+
+run(): () = do
+  u3 = [1 3000000000]
+  show("unt.3 a = [1 3000000000] [0]", u3[0])
+end
+
+end

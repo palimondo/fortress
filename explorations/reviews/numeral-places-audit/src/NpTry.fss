@@ -1,0 +1,66 @@
+(* Numerals as the values of a try block and its catch clauses. *)
+component NpTry
+export Executable
+(*HELPER*)
+object Boom extends UncheckedException end
+maybe(b: Boolean): () = if b then throw Boom end
+ftr(b: Boolean): RR64 = try
+    maybe(b)
+    1
+  catch e
+    Boom => 2
+  end
+takeR(x: RR64): RR64 = x
+
+run(): () = do
+  y1: RR64 = try
+      maybe(false)
+      1
+    catch e
+      Boom => 2
+    end
+  show("try.1 y: RR64 = try 1 catch 2, block", y1)
+  y2 = try
+      maybe(false)
+      4
+    catch e
+      Boom => 5.5
+    end
+  show("try.2 y = try 4 catch 5.5, block", y2)
+  (*CHK*) p2: String = y2
+  y3 = try
+      maybe(true)
+      4
+    catch e
+      Boom => 5.5
+    end
+  show("try.3 y = try 4 catch 5.5, catch", y3)
+  (*CHK*) p3: String = y3
+  show("try.4 ftr(true): RR64 = try 1 catch 2", ftr(true))
+  y6: QQ = try
+      maybe(false)
+      0.5
+    catch e
+      Boom => 1
+    end
+  show("try.6 y: QQ = try 0.5 catch 1", y6)
+  y7: RR64 = try
+      maybe(true)
+      1
+    catch e
+      Boom => 2
+    finally
+      ()
+    end
+  show("try.7 y: RR64 = try 1 catch 2 finally, catch", y7)
+  y8 = try
+      maybe(false)
+      1
+    catch e
+      Boom => 2
+    end
+  show("try.8 y = try 1 catch 2", y8)
+  (*CHK*) p8: String = y8
+end
+
+end

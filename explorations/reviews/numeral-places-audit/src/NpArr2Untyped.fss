@@ -1,0 +1,14 @@
+(* Numerals in a two-dimensional array literal bound without a type. *)
+component NpArr2Untyped
+export Executable
+(*HELPER*)
+run(): () = do
+  m5 = [1 2; 3 4.5]
+  show("mat.5 m = [1 2; 3 4.5] [0,0]", m5[0,0])
+  (*CHK*) p5: String = m5
+  m6 = [1 2; 3 4]
+  show("mat.6 m = [1 2; 3 4] [0,0]", m6[0,0])
+  (*CHK*) p6: String = m6
+end
+
+end

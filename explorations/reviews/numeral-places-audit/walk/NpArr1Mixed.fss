@@ -1,0 +1,40 @@
+(* Numerals in a one-dimensional array literal beside a variable or negated, at a declared element type. *)
+component NpArr1Mixed
+export Executable
+(* The type and value of a value, by its run-time type. *)
+tn(x: Any): String = typecase x of
+    ZZ32 => "ZZ32 " || x.asString
+    ZZ64 => "ZZ64 " || x.asString
+    ZZ => "ZZ " || x.asString
+    NN32 => "NN32 " || x.asString
+    NN64 => "NN64 " || x.asString
+    RR32 => "RR32 " || x.asString
+    RR64 => "RR64 " || x.asString
+    QQ => "QQ " || x.asString
+    else => "other"
+  end
+show(c: String, x: Any): () = println(c || ": " || tn(x))
+(* A Boolean that the fold cannot see. *)
+pick(b: Boolean): Boolean = b
+run(): () = do
+  k: ZZ32 = 1
+  r: RR64 = 0.5
+  u: NN32 = 9
+  m1: ZZ32[3] = [k 2 3]
+  show("mix.1 a: ZZ32[3] = [k 2 3], k: ZZ32 [1]", m1[1])
+  m2: RR64[3] = [r 2 3]
+  show("mix.2 a: RR64[3] = [r 2 3], r: RR64 [1]", m2[1])
+  m3: RR64[3] = [k 2 3]
+  show("mix.3 a: RR64[3] = [k 2 3], k: ZZ32 [0]", m3[0])
+  show("mix.3 a: RR64[3] = [k 2 3], k: ZZ32 [1]", m3[1])
+  m4: NN32[2] = [u 2]
+  show("mix.4 a: NN32[2] = [u 2], u: NN32 [1]", m4[1])
+  n1: ZZ32[3] = [-1 2 3]
+  show("neg.1 a: ZZ32[3] = [-1 2 3] [0]", n1[0])
+  n2: RR64[3] = [-1 2 3]
+  show("neg.2 a: RR64[3] = [-1 2 3] [0]", n2[0])
+  n3: QQ[2] = [-0.5 1]
+  show("neg.3 a: QQ[2] = [-0.5 1] [0]", n3[0])
+end
+
+end

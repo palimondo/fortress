@@ -1,0 +1,15 @@
+(* A typecase whose clauses are numerals, as the body of a function with a declared return type. *)
+component NpTypecaseReturn
+export Executable
+(*HELPER*)
+ft(s: Any): RR64 = typecase s of
+    String => 1
+    else => 2
+  end
+
+run(): () = do
+  s: Any = "x"
+  show("tc.3 ft(s): RR64 = typecase 1/2", ft(s))
+end
+
+end

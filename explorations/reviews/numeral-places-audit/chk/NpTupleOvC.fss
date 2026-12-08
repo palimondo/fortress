@@ -1,0 +1,29 @@
+(* A tuple of numerals as the argument of an overloaded function's tuple-typed parameter. *)
+component NpTupleOvC
+export Executable
+(* The type and value of a value, by its run-time type. *)
+tn(x: Any): String = typecase x of
+    ZZ32 => "ZZ32 " || x.asString
+    ZZ64 => "ZZ64 " || x.asString
+    ZZ => "ZZ " || x.asString
+    NN32 => "NN32 " || x.asString
+    NN64 => "NN64 " || x.asString
+    RR32 => "RR32 " || x.asString
+    RR64 => "RR64 " || x.asString
+    QQ => "QQ " || x.asString
+    else => "other"
+  end
+show(c: String, x: Any): () = println(c || ": " || tn(x))
+(* A Boolean that the fold cannot see. *)
+pick(b: Boolean): Boolean = b
+ov(p: (RR64, ZZ32)): RR64 = do
+  (a, b) = p
+  a
+end
+ov(s: String): RR64 = 0.0
+
+run(): () = do
+  show("tup.5 ov((1, 2)) beside ov(String)", ov((1, 2)))
+end
+
+end

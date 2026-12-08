@@ -1,0 +1,23 @@
+(* A negated numeral at a typed binding of each kind of number type. *)
+component NpNeg
+export Executable
+(*HELPER*)
+run(): () = do
+  q1: QQ = -0.5
+  show("negb.1 q: QQ = -0.5", q1)
+  q2: QQ = -3
+  show("negb.2 q: QQ = -3", q2)
+  f3: RR32 = -0.5
+  show("negb.3 f: RR32 = -0.5", f3)
+  z4: ZZ64 = -3
+  show("negb.4 z: ZZ64 = -3", z4)
+  r5: RR64 = -0.5
+  show("negb.5 r: RR64 = -0.5", r5)
+  q6: QQ = 0.5
+  show("negb.6 q: QQ = 0.5", q6)
+  y7 = -0.5
+  show("negb.7 y = -0.5", y7)
+  (*CHK*) p7: String = y7
+end
+
+end

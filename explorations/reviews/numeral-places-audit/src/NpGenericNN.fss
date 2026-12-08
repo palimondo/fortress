@@ -1,0 +1,12 @@
+(* A generic identity's result, the numeral its only argument, bound at NN32. *)
+component NpGenericNN
+export Executable
+(*HELPER*)
+idg[\T\](x: T): T = x
+
+run(): () = do
+  u: NN32 = idg(5)
+  show("gen.17 u: NN32 = idg(5)", u)
+end
+
+end

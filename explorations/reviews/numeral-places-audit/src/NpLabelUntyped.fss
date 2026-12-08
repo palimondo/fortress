@@ -1,0 +1,15 @@
+(* A label bound without a type, whose exit value and body are numerals of two defaults. *)
+component NpLabelUntyped
+export Executable
+(*HELPER*)
+
+run(): () = do
+  y3 = label l
+      if pick(true) then exit l with 4 end
+      5.5
+    end l
+  show("lbl.3 y = label (exit with 4; 5.5), exit taken", y3)
+  (*CHK*) p3: String = y3
+end
+
+end

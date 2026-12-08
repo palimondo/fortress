@@ -1,0 +1,12 @@
+(* An array literal of numerals beside an RR64 value bound without a type. *)
+component NpArrU5
+export Executable
+(*HELPER*)
+
+run(): () = do
+  r: RR64 = 0.5
+  u5 = [r 2 3]
+  show("unt.5 a = [r 2 3], r: RR64 [1]", u5[1])
+end
+
+end

@@ -1,0 +1,13 @@
+(* Numerals as varargs arguments at the declared element type NN32. *)
+component NpVarargsNN
+export Executable
+(*HELPER*)
+vn(xs: NN32...): () = do
+  show("va.7 vn(5, 6), xs: NN32... [0]", xs[0])
+end
+
+run(): () = do
+  vn(5, 6)
+end
+
+end

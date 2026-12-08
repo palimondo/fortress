@@ -1,0 +1,21 @@
+(* A list comprehension at a declared element type: a numeral body beside a variable body. *)
+component NpListComp
+export Executable
+import List.{...}
+(*HELPER*)
+run(): () = do
+  c1: List[\ZZ32\] = <| j | j <- 0#2 |>
+  show("comp.1 l: List[ZZ32] = <| j | j <- 0#2 |> [1]", c1[1])
+  c2: List[\ZZ32\] = <| 1 | j <- 0#2 |>
+  show("comp.2 l: List[ZZ32] = <| 1 | j <- 0#2 |> [1]", c2[1])
+  c3: List[\RR64\] = <| 1 | j <- 0#2 |>
+  show("lst.6 l: List[RR64] = <| 1 | j <- 0#2 |> [0]", c3[0])
+  c4: List[\QQ\] = <| 0.5 | j <- 0#2 |>
+  show("lst.7 l: List[QQ] = <| 0.5 | j <- 0#2 |> [0]", c4[0])
+  c5 = <| 1 | j <- 0#2 |>
+  (*CHK*) p5: String = c5
+  c6 = <| 2 j | j <- 0#2 |>
+  (*CHK*) p6: String = c6
+end
+
+end

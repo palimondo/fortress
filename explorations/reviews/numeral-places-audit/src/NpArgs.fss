@@ -1,0 +1,41 @@
+(* A numeral as an argument: of a plain function, a method, an operator, a constructor; at Any and Number. *)
+component NpArgs
+export Executable
+(*HELPER*)
+takeR(x: RR64): RR64 = x
+takeQ(x: QQ): QQ = x
+takeN(x: NN32): NN32 = x
+takeAny(x: Any): Any = x
+takeNum(x: Number): Number = x
+ov2(x: RR64): RR64 = x
+ov2(x: String): RR64 = 0.0
+kk(x: Any): String = "any"
+kk(x: NN32): String = "NN32"
+object Mo
+  m(x: RR64): RR64 = x
+end
+
+run(): () = do
+  show("arg.1 takeR(1), x: RR64", takeR(1))
+  show("arg.2 takeQ(0.5), x: QQ", takeQ(0.5))
+  show("arg.3 takeN(5), x: NN32", takeN(5))
+  show("arg.4 takeAny(1), x: Any", takeAny(1))
+  show("arg.5 takeAny(0.5), x: Any", takeAny(0.5))
+  show("arg.6 takeNum(1), x: Number", takeNum(1))
+  show("arg.7 ov2(1) beside ov2(String)", ov2(1))
+  println("arg.8 kk(5), kk(Any) beside kk(NN32): " || kk(5))
+  show("arg.9 Mo.m(1), x: RR64", Mo.m(1))
+  r: RR64 = 2.0
+  show("arg.10 r + 1, r: RR64", r + 1)
+  u: NN32 = 2
+  show("arg.11 u + 1, u: NN32", u + 1)
+  q: QQ = 1/2
+  show("arg.12 q + 1, q: QQ", q + 1)
+  show("arg.13 q + 0.5, q: QQ", q + 0.5)
+  z: ZZ64 = 2
+  show("arg.14 z + 1, z: ZZ64", z + 1)
+  show("arg.15 1 + r (numeral left), r: RR64", 1 + r)
+  show("arg.16 takeR(-1)", takeR(-1))
+end
+
+end

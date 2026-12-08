@@ -1,0 +1,33 @@
+(* Numerals as the body of a reduction, at a declared type and without one. *)
+component NpReduceC
+export Executable
+import List.{...}
+(* The type and value of a value, by its run-time type. *)
+tn(x: Any): String = typecase x of
+    ZZ32 => "ZZ32 " || x.asString
+    ZZ64 => "ZZ64 " || x.asString
+    ZZ => "ZZ " || x.asString
+    NN32 => "NN32 " || x.asString
+    NN64 => "NN64 " || x.asString
+    RR32 => "RR32 " || x.asString
+    RR64 => "RR64 " || x.asString
+    QQ => "QQ " || x.asString
+    else => "other"
+  end
+show(c: String, x: Any): () = println(c || ": " || tn(x))
+(* A Boolean that the fold cannot see. *)
+pick(b: Boolean): Boolean = b
+
+run(): () = do
+  s1: RR64 = SUM[j <- 0#3] 1
+  show("red.1 s: RR64 = SUM[j <- 0#3] 1", s1)
+  s2 = SUM[j <- 0#3] 1
+  show("red.2 s = SUM[j <- 0#3] 1", s2)
+  (*CHK*) q2: String = s2
+  s3: QQ = SUM[j <- 0#2] 0.5
+  show("red.3 s: QQ = SUM[j <- 0#2] 0.5", s3)
+  l12: List[\RR64\] = <| 0.5 j | j <- 0#2 |>
+  show("lst.12 l: List[RR64] = <| 0.5 j | j <- 0#2 |> [1]", l12[1])
+end
+
+end

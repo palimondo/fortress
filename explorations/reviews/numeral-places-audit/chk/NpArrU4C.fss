@@ -1,0 +1,26 @@
+(* An array literal of numerals beside a ZZ32 value bound without a type. *)
+component NpArrU4C
+export Executable
+(* The type and value of a value, by its run-time type. *)
+tn(x: Any): String = typecase x of
+    ZZ32 => "ZZ32 " || x.asString
+    ZZ64 => "ZZ64 " || x.asString
+    ZZ => "ZZ " || x.asString
+    NN32 => "NN32 " || x.asString
+    NN64 => "NN64 " || x.asString
+    RR32 => "RR32 " || x.asString
+    RR64 => "RR64 " || x.asString
+    QQ => "QQ " || x.asString
+    else => "other"
+  end
+show(c: String, x: Any): () = println(c || ": " || tn(x))
+(* A Boolean that the fold cannot see. *)
+pick(b: Boolean): Boolean = b
+
+run(): () = do
+  k: ZZ32 = 1
+  u4 = [k 2 3]
+  show("unt.4 a = [k 2 3], k: ZZ32 [1]", u4[1])
+end
+
+end

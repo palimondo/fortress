@@ -1,0 +1,15 @@
+(* A tuple of numerals as the argument of an overloaded function's tuple-typed parameter. *)
+component NpTupleOv
+export Executable
+(*HELPER*)
+ov(p: (RR64, ZZ32)): RR64 = do
+  (a, b) = p
+  a
+end
+ov(s: String): RR64 = 0.0
+
+run(): () = do
+  show("tup.5 ov((1, 2)) beside ov(String)", ov((1, 2)))
+end
+
+end

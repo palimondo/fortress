@@ -1,0 +1,43 @@
+(* Numerals as varargs arguments, at a declared element type and at a type parameter. *)
+component NpVarargsC
+export Executable
+(* The type and value of a value, by its run-time type. *)
+tn(x: Any): String = typecase x of
+    ZZ32 => "ZZ32 " || x.asString
+    ZZ64 => "ZZ64 " || x.asString
+    ZZ => "ZZ " || x.asString
+    NN32 => "NN32 " || x.asString
+    NN64 => "NN64 " || x.asString
+    RR32 => "RR32 " || x.asString
+    RR64 => "RR64 " || x.asString
+    QQ => "QQ " || x.asString
+    else => "other"
+  end
+show(c: String, x: Any): () = println(c || ": " || tn(x))
+(* A Boolean that the fold cannot see. *)
+pick(b: Boolean): Boolean = b
+vr(xs: RR64...): () = do
+  show("va.1 vr(1, 2), xs: RR64... [0]", xs[0])
+  show("va.1 vr(1, 2), xs: RR64... [1]", xs[1])
+end
+vq(xs: QQ...): () = do
+  show("va.2 vq(0.5, 1), xs: QQ... [0]", xs[0])
+  show("va.2 vq(0.5, 1), xs: QQ... [1]", xs[1])
+end
+vg[\T\](c: String, xs: T...): () = do
+  show(c || " [0]", xs[0])
+  show(c || " [1]", xs[1])
+end
+
+vgr[\T\](xs: T...): T = xs[1]
+
+run(): () = do
+  (*CHK*) p3: String = vgr(1, 2.5)
+  (*CHK*) p4: String = vgr(1, 2)
+  (*CHK*) p5: String = vgr(1, 3000000000)
+  vr(1, 2)
+  vg("va.3 vg(1, 2.5), xs: T...", 1, 2.5)
+  vg("va.4 vg(1, 2), xs: T...", 1, 2)
+end
+
+end

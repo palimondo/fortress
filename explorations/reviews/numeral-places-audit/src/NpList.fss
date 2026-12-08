@@ -1,0 +1,22 @@
+(* Numerals as the elements of a list display bound without a type, alone and beside a ZZ64 value. *)
+component NpList
+export Executable
+import List.{...}
+(*HELPER*)
+run(): () = do
+  l3 = <|1, 2.5|>
+  show("lst.3 l = <|1, 2.5|> [0]", l3[0])
+  (*CHK*) p3: String = l3
+  l4 = <|1, 3000000000|>
+  show("lst.4 l = <|1, 3000000000|> [0]", l4[0])
+  (*CHK*) p4: String = l4
+  l5 = <|1, 2|>
+  show("lst.5 l = <|1, 2|> [0]", l5[0])
+  (*CHK*) p5: String = l5
+  k: ZZ64 = 7
+  l10 = <|k, 1|>
+  show("lst.10 l = <|k, 1|>, k: ZZ64 [1]", l10[1])
+  (*CHK*) p10: String = l10
+end
+
+end

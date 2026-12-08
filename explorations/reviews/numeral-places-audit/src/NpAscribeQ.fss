@@ -1,0 +1,11 @@
+(* A radix-point numeral under a type ascription at QQ. *)
+component NpAscribeQ
+export Executable
+(*HELPER*)
+run(): () = do
+  y2 = 0.5 typed QQ
+  show("asc.3 y = 0.5 typed QQ", y2)
+  (*CHK*) p2: String = y2
+end
+
+end

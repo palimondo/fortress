@@ -1,0 +1,26 @@
+(* A generic identity's result, the numeral its only argument, bound at QQ. *)
+component NpGenericQQC
+export Executable
+(* The type and value of a value, by its run-time type. *)
+tn(x: Any): String = typecase x of
+    ZZ32 => "ZZ32 " || x.asString
+    ZZ64 => "ZZ64 " || x.asString
+    ZZ => "ZZ " || x.asString
+    NN32 => "NN32 " || x.asString
+    NN64 => "NN64 " || x.asString
+    RR32 => "RR32 " || x.asString
+    RR64 => "RR64 " || x.asString
+    QQ => "QQ " || x.asString
+    else => "other"
+  end
+show(c: String, x: Any): () = println(c || ": " || tn(x))
+(* A Boolean that the fold cannot see. *)
+pick(b: Boolean): Boolean = b
+idg[\T\](x: T): T = x
+
+run(): () = do
+  q: QQ = idg(0.5)
+  show("gen.16 q: QQ = idg(0.5)", q)
+end
+
+end

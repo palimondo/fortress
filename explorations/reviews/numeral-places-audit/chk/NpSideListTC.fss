@@ -1,0 +1,12 @@
+(* A list display of one value of a type parameter, as the body of a generic function. *)
+component NpSideListTC
+export Executable
+import List.{...}
+wrap[\T\](x: T): List[\T\] = <|x|>
+
+run(): () = do
+  w = wrap("a")
+  println("side.1 wrap(a) built")
+end
+
+end

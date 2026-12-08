@@ -1,0 +1,13 @@
+(* A negated numeral at a typed binding of ZZ, and an unnegated one. *)
+component NpNegZZ
+export Executable
+(*HELPER*)
+
+run(): () = do
+  z1: ZZ = -3
+  show("negb.8 z: ZZ = -3", z1)
+  z2: ZZ = 3
+  show("negb.9 z: ZZ = 3", z2)
+end
+
+end

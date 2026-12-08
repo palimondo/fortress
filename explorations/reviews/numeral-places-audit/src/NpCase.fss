@@ -1,0 +1,56 @@
+(* Numerals as the clauses of a case expression, and as its selector's comparands. *)
+component NpCase
+export Executable
+(*HELPER*)
+fc(k: ZZ32): RR64 = case k of
+    1 => 10
+    else => 30
+  end
+takeR(x: RR64): RR64 = x
+
+run(): () = do
+  k: ZZ32 = 1
+  y1: RR64 = case k of
+      1 => 10
+      2 => 20
+      else => 30
+    end
+  show("case.1 y: RR64 = case 10/20/30", y1)
+  y2 = case k of
+      1 => 4
+      2 => 5.5
+      else => 6
+    end
+  show("case.2 y = case 4/5.5/6", y2)
+  (*CHK*) p2: String = y2
+  show("case.3 fc(1): RR64 = case 10/30", fc(k))
+  show("case.4 takeR(case 10/30)", takeR(case k of
+      1 => 10
+      else => 30
+    end))
+  y5: QQ = case k of
+      1 => 0.5
+      else => 1
+    end
+  show("case.5 y: QQ = case 0.5/1", y5)
+  r: RR64 = 1.0
+  y6 = case r of
+      1 => "one"
+      else => "other"
+    end
+  println("case.6 case r: RR64 of 1 => ...: " || y6)
+  u: NN32 = 3000000000
+  y7 = case u of
+      3000000000 => "big"
+      else => "other"
+    end
+  println("case.7 case u: NN32 of 3000000000 => ...: " || y7)
+  y8 = case k of
+      1 => 1
+      else => 2
+    end
+  show("case.8 y = case 1/2", y8)
+  (*CHK*) p8: String = y8
+end
+
+end

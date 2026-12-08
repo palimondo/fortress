@@ -1,0 +1,57 @@
+(* Numerals as the elements of a tuple: typed and untyped binding, argument, return, assignment. *)
+component NpTupleC
+export Executable
+(* The type and value of a value, by its run-time type. *)
+tn(x: Any): String = typecase x of
+    ZZ32 => "ZZ32 " || x.asString
+    ZZ64 => "ZZ64 " || x.asString
+    ZZ => "ZZ " || x.asString
+    NN32 => "NN32 " || x.asString
+    NN64 => "NN64 " || x.asString
+    RR32 => "RR32 " || x.asString
+    RR64 => "RR64 " || x.asString
+    QQ => "QQ " || x.asString
+    else => "other"
+  end
+show(c: String, x: Any): () = println(c || ": " || tn(x))
+(* A Boolean that the fold cannot see. *)
+pick(b: Boolean): Boolean = b
+ftup(p: (RR64, ZZ32)): RR64 = do
+  (a, b) = p
+  a
+end
+tupS[\T\](p: (T, T)): T = do
+  (a, b) = p
+  a
+end
+fr(): (RR64, QQ) = (1, 0.5)
+
+run(): () = do
+  t1: (RR64, ZZ32) = (1, 2)
+  (a1, b1) = t1
+  show("tup.1 t: (RR64, ZZ32) = (1, 2) [0]", a1)
+  show("tup.1 t: (RR64, ZZ32) = (1, 2) [1]", b1)
+  t2: (QQ, NN32) = (0.5, 3)
+  (a2, b2) = t2
+  show("tup.2 t: (QQ, NN32) = (0.5, 3) [0]", a2)
+  show("tup.2 t: (QQ, NN32) = (0.5, 3) [1]", b2)
+  t3 = (1, 2.5)
+  (a3, b3) = t3
+  show("tup.3 t = (1, 2.5) [0]", a3)
+  show("tup.3 t = (1, 2.5) [1]", b3)
+  (*CHK*) p3: String = t3
+  show("tup.4 ftup((1, 2)), p: (RR64, ZZ32)", ftup((1, 2)))
+  show("tup.6 tupS((1, 2.5)), p: (T, T)", tupS((1, 2.5)))
+  (*CHK*) p6: String = tupS((1, 2.5))
+  (a7, b7) = fr()
+  show("tup.7 fr(): (RR64, QQ) = (1, 0.5) [0]", a7)
+  show("tup.7 fr(): (RR64, QQ) = (1, 0.5) [1]", b7)
+  (e9: RR64, f9: QQ) = (1, 0.5)
+  show("tup.9 (e: RR64, f: QQ) = (1, 0.5) [0]", e9)
+  show("tup.9 (e: RR64, f: QQ) = (1, 0.5) [1]", f9)
+  t10: (RR64, ZZ32) = if pick(true) then (1, 2) else (3, 4) end
+  (a10, b10) = t10
+  show("tup.10 t: (RR64, ZZ32) = if (1,2) else (3,4) [0]", a10)
+end
+
+end
