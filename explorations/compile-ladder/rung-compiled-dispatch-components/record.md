@@ -66,6 +66,10 @@ New rows, the skeptic's, each linted by `ledger.py check --rows` with a number p
 
 | ? | a compiled call never runs another component's more specific declaration of another number of parameters: `g(a, b)` at `a: Object = 3`, `b: Object = 4`, with one api's `g(p: (ZZ32, ZZ32))` and another's `g(x: Object, y: Object)`, runs the second | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/components/source-code.tex`, "Cross-Component Overloading" | ProjectFortress/compiler_tests/XXXCrossComponentDispatchTupleParam.test | climb batch 38c rung D, its skeptic | siblings: 1141. A caller's overload method groups its members by their number of parameters (`CodeGen.for_RewriteFnOverloadDecl`, `ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:9004` at 2b736ecd32), and the call reaches only its own group, though a tuple parameter is one JVM parameter per element. Walk prints 'tuple of ZZ32'; the base's compiled run 'two Objects'. |
 
+- NEW-D-6, walk's load check of two imports that break the Return Type Rule (section "4. Operators and overloading under walk", beside rows 1147 and 1267):
+
+| ? | walk loads a unit whose two imports break the Return Type Rule, and runs the more specific body: `choose(v: V): String` of one api beside `choose(s: S): ZZ32` of another, `V` below `S`, prints 'body at V' at `s: S = Vo` | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/components/source-code.tex`, "Import Statements" | ProjectFortress/tests/XXXImportsReturnRuleWalk.fss | climb batch 38c rung D, its skeptic | siblings: 1147, 1267. R-1147's mechanism: each api declares the name once, so walk compares the two with nothing. The declarations that a component imports must satisfy the overloading rules, and the compiled checker refuses the unit, 'the return type of ... V->String ... should be a subtype of the return type of ... S->ZZ32'. Run 2026-12-08 under the walk of bec5d583c4 and of rung D's head. |
+
 
 ## Sentences of the specification made false, with the words that make them true
 

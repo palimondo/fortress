@@ -1,0 +1,8 @@
+(* The body of choose at S. *)
+component ImportsReturnRuleA
+export ImportsReturnRuleA
+trait S end
+trait V extends S end
+object Vo extends V end
+choose(s: S): ZZ32 = 1
+end
