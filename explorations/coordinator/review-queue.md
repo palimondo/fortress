@@ -4,13 +4,13 @@
 
 The consequential items that stay after the triage of 2026-11-23, grouped by the work on PLAN's road that needs his word, in PLAN's order; each line gives the question and its default, and the item's own text in (b) gives the other way, the cost, the home and its "Needed by" line. A landing files only its consequential items here, each with its "Needed by" line, and brings this section and its counts in line; its other defaults go to FACTS or the gap ledger (`coordinator/tools/record-landing/routing.md`).
 
-**Counts**, 104 open items, all consequential:
+**Counts**, 102 open items, all consequential:
 - The batch after the three runs of climb batch 38: 1.
 - Before the switch-over: 17.
 - Q-walk, after the switch-over: 5.
 - Before microGPT compiles: 13.
 - Before microGPT runs fast: 9.
-- No planned work: 59.
+- No planned work: 57.
 
 **The batch after the three runs of climb batch 38** (PLAN, "Where we stand", "Next", and phase 4's list "Beside the steps", which climb batch 38's runs take from: R-1098, by P-182).
 - **634.** When the array design (P-85's three questions, decisions A and B) and decision D, the model's sized types (P-87), come, now that P-33 puts the prelude's deletion last: in phase 5 on the one library, after the deletion, or the array questions now. No default on record; PLAN keeps both decisions as written.
@@ -125,8 +125,6 @@ The consequential items that stay after the triage of 2026-11-23, grouped by the
 - **621.** Fork K1: in a trait with a `comprises` clause, `self` read at the plain trait type in each declaration's signature, the bodies and the exclusion test keeping the meet, which narrows the Working Draft's sentence of February 2011 (`var-ref.tex:63-69`) to the bodies and takes P-146 past its words; or that sentence whole, the meet in the signature too and the declaration in the type below hiding the trait's (`traits.tex:584-590`), not probed. Default: the plain trait type in the signature, as climb batch 36 landed it.
 - **632.** judge-review.1: where the overloading check refuses a set, the repair of R-1285 holds a call's ambiguity error among a unit's own declarations and reports the check's refusal (way a); or both errors are reported (way c). Default: (a), as landed, with the shape of the review's finding 1 recorded as R-1292 with its test.
 - **636.** O.worker.1 of climb batch 38b (R-770): a component trait's method declaration without a body satisfies an api's declaration that is not `abstract` where each type in its `comprises` clause defines it, as the export section's note 2 says, or the component gives a definition. Default: as landed, the export check refuses it.
-- **637.** T.worker.1 of climb batch 38b (R-1151): a typed binding's declared array type fixes its literal's numerals' type, as walk reads it, or the numerals take their default and the checker refuses the literal. Default: as landed, the checker refuses and walk binds.
-- **638.** T.worker.6 of climb batch 38b (R-1296): an untyped `if` or `try` whose branches end in `4` and `5.5` takes the numerals' narrowest default, as the compiled checker joins them, or the taken numeral's own default, as walk binds it. No default on record.
 
 ## (b) Consequential, by theme
 
@@ -289,7 +287,7 @@ The consequential items that stay after the triage of 2026-11-23, grouped by the
    - Home: PLAN, "Climb batch 31, listed for his review", V.worker.1; `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java:520-521`; `ProjectFortress/tests/XXXGenericBesidePlainObjectNoReturnTypeWalk.fss:7`; `reviews/batch-31-review.md`, Part 4, decision 2, and Part 5; R-1044 and R-785; F-375
    - Needed by: no planned work; one of climb batch 35's forks that wait for him, moved out of the batch for it (`coordinator/CLIMB-BATCH-35.md`, "The forks that wait for you", 6).
 
-### Numbers and numerals (20)
+### Numbers and numerals (18)
 
 21. **`NN32` into `RR64` against answer 8 (item 37).** He decided that `NN32` converts into `RR64`, since it fits exactly. Built, that makes a `ZZ32` with an `NN32` ambiguous between `RR64`'s and `ZZ64`'s operators on both paths, where answer 8 gives `ZZ64`; two team tests go red.
    - Landed: Not built.
@@ -416,20 +414,6 @@ The consequential items that stay after the triage of 2026-11-23, grouped by the
    - Its cost: One entry of walk's table.
    - Home: PLAN, "Climb batch 29, listed for his review", G.skeptic.3; `compile-ladder/rung-walk-language-types/SKEPTIC.md:53`
    - Needed by: no planned work.
-
-637. **Does a typed binding's declared array type fix the type of its literal's numerals?** T.worker.1 and T.skeptic.2 of climb batch 38b's rung T (R-1151). Walk reads the declared type, so `g: RR64[3] = [0 1 3]`, `q: QQ[2] = [0.5 1.5]` and `u: NN32[3] = [1 2 3]` bind. The checker gives the numerals their default and refuses the literal. P-173 names no aggregate's element as a place that fixes a type (`Specification/basic/expressions/aggregate.tex:132`).
-   - Landed: The checker types a numerals' literal at its numerals' narrowest default and refuses these bindings; walk binds them; R-1151 `CONTESTED`. Default: as landed.
-   - The other way: The declared array type fixes the numerals' type, so the checker accepts these bindings, as walk does.
-   - Its cost: Not sized on record. The other way changes the checker's typing of an array literal (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Misc.scala:1002-1023`) and adds a place to P-173. No line of microGPT writes a numerals' array literal.
-   - Home: PLAN, "Climb batch 38b, listed for his review", T.worker.1; `ProjectFortress/one_library_tests/XXXNumeralArrayLiteralWiderElement.test`; `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/LHSEvaluator.java:126-152`; `reviews/batch-38b-review.md`, section 3 and Part 4; POSITIONS P-173; R-1151, R-1295
-   - Needed by: no planned work; no work of climb batch 38's run 3 waits for it (set by the landing workflow).
-
-638. **Does an untyped binding of an `if` or a `try` whose branches end in `4` and `5.5` take the numerals' narrowest default, or the taken numeral's own default?** T.worker.6 and T.skeptic.6 of climb batch 38b's rung T (R-1296). The compiled checker joins the branches as one type parameter that the numerals fix, so `y = if pick(true) then 4 else 5.5 end` prints `4.0`. Walk binds the taken numeral at its own default and prints `4`. P-173 gives a numeral that nothing fixes its own default, and a type parameter that numerals fix their narrowest default; `Specification/basic/expressions/if.tex`, "If Expressions", types an `if` as the union of its branches' types.
-   - Landed: The compiled join; the test pins it; R-1296 `CONTESTED`. No default on record.
-   - The other way: The taken numeral's own default, as walk binds it.
-   - Its cost: Not sized on record. Either way, one path changes its joins of numeral branches (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala:1561`, `:1594`, or walk's binding). No line of microGPT writes such branches.
-   - Home: PLAN, "Climb batch 38b, listed for his review", T.worker.6; `ProjectFortress/compiler_tests/LiteralDefaultResultCompiled.test`; `reviews/batch-38b-review.md`, section 3 and Part 4; POSITIONS P-173; F-342; R-1296
-   - Needed by: no planned work; no work of climb batch 38's run 3 waits for it (set by the landing workflow).
 
 ### Sizes and arrays (19)
 
