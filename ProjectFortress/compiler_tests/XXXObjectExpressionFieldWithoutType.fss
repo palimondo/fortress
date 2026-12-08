@@ -1,0 +1,19 @@
+(* An object expression's field declared without a type takes its initializer's type, read in a method (objects.tex, section "Field Declarations"). *)
+component XXXObjectExpressionFieldWithoutType
+export Executable
+
+trait Sized
+    total(): ZZ32
+end
+
+mk(a: ZZ32, b: ZZ32): Sized = object extends Sized
+    sz = a + b
+    total(): ZZ32 = sz
+end
+
+run(): () = do
+    assert(mk(2, 3).total(), 5, "a method reads the object expression's field without a type")
+    println("PASS")
+end
+
+end
