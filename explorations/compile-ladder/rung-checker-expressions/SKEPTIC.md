@@ -1,12 +1,85 @@
 # Rung T, rung-checker-expressions: the skeptic's review
 
-Head judged: 8d72ef89c (the worker's last commit; its code is 26e4a735c's). Head after: the commit of this file. One launch of the skeptic's role worked this rung.
+Two launches of the skeptic's role worked this rung. The second launch's review comes first. The first launch's review, of head 8d72ef89c, follows it as written, under "The first launch's review"; its scratch under `tmp/` was lost with the rebuilt container, and the judge's ruling on its two contested fixes is on record (`JUDGE.md`).
+
+Head judged by the second launch: 0c183298f, the worker's third launch's last commit; its code is the first launch's 32835391a. Head after: the commit of this file.
 
 ## Verdict
 
+**approved.** The rung is right as the judge's ruling left it, with the second launch's correction f77ecf103: a test and a row for a defect of the `outcome` concealment that the judge read in the code and that a run now shows (NEW-T-6), a type parameter's case added to NEW-T-3's test and claim, and a row for a silent defect that is on the base too (NEW-T-7). This launch made no fix of the code, so nothing is contested; the first launch's two contested fixes, 4b6d14689 and 32835391a, were ruled on and upheld (`JUDGE.md`, "Decision: stands").
+
+## The second launch: what I checked, and how
+
+- **The report and record.** Both are on the branch, with the third worker launch's update (0c183298f). The run's journal holds only pointers to them (`journal-text.py`, 'wrote ... 10375 bytes, reportText of rung:T resume:T', a text that opens "The full text is committed at ..."), so no commit "from the run's journal" was made.
+- **The stages.** The third worker launch built e7e92911d's code (`ant compileAll` ended 23:53:06Z, 'BUILD SUCCESSFUL') and started the timed count at 23:53:10Z, the distance at 23:56:35Z and `ant testOneLibrary` at 23:59:17Z, each after it, on the final code; its tables read '#total 0', '#crash none', and `distance/compare.sh explorations/compile-ladder/climb-batch-38/gate/distance.txt tmp/rung-checker-expressions/distance-postedit.txt` prints 'DISTANCE SAME   0'. I ran the count stage myself, the base build then the head, one after the other with no other run of mine beside them (nproc 4, Intel Xeon Processor @ 2.10GHz, 2100 MHz, openjdk 25.0.5.1, FORTRESS_THREADS=1, under `nice -n 19`), each with `time explorations/coordinator/tools/checker-count/run.sh $S/$N.txt $S/$N`: base dc5a8bd2c, load 0.17 at start, 'real 1m34.886s'; head 0c183298f, load 0.93, 'real 1m36.207s' (the worker's, in its session under load 6 to 12: 172.2 s and 173.3 s, the same order). My two tables are equal (`diff` prints nothing), each equals the worker's `change` table and `climb-batch-38/gate/checker-count.txt`, and the four `run.txt` files, the worker's two and mine, 34 lines each, are equal once each run's tree and scratch paths read TREE and SCR. The report's tables are those of the worker's head; I ran no stage after my commit, which changes tests and the record only.
+- **Test first.** The first two worker launches' transcripts were lost with the rebuilt container; the first skeptic launch read them (its section "What I checked", call nQqH68 at 17:41:17Z before the first build at 17:45:36Z). As a check of that record I ran the rung's four plain tests on the base's code, after an echoed `Expected failure:` line (`old-fortress.sh /home/user/fortress-base38b <worktree>/tmp/old-caches junit .../TryFinallyValueCompiled.test .../TypecaseNarrowsVariable.test .../TypecaseNestedTupleUnderAny.test .../EnsuresOutcomeBound.test`):
+
+        . link ProjectFortress/compiler_tests/TryFinallyValueCompiled ...TryFinallyValueCompiled.fss:9:15-15:8:
+            Right-hand side has type OR((),ZZ32), but declared type is ZZ32.
+        F. link ProjectFortress/compiler_tests/TypecaseNarrowsVariable ...TypecaseNarrowsVariable.fss:7:14-20:
+            Any has no getter called asZZ32
+        F. typecheck ... TypecaseNestedTupleUnderAny.fss:7:15-31: ... is unreachable.
+        F. typecheck ... EnsuresOutcomeBound.fss:5:35-40: Variable 'outcome' not found.
+        Tests run: 6,  Failures: 6,  Errors: 0
+
+  Their passing runs on the final code state are the first launch's `ant testQuick` ('Tests run: 1928, Failures: 0, Errors: 0') and the third worker launch's `ant testOneLibrary` ('Tests run: 78, Failures: 0, Errors: 0').
+- **The gated programs the rung's typecase and try reach.** The 38 programs of `explorations/compile-ladder/gate/suite-compiled.tsv` whose source holds `typecase`, `finally`, `outcome` or `ensures`, among them `tests/TypecaseTypeParamArmWalk.fss`, whose clause at a type parameter the rebinding now names, compiled and run on the rung's build by the gate's own tool, its library caches copied from those the third worker launch built on this code (`explorations/coordinator/tools/suite-compiled/run.sh <the 38> - <work> <out>`): 'LISTED	38	PASS 38	FAIL 0'.
+- **My programs**, under `tmp/rung-checker-expressions/skeptic/p/`, each run under walk (the base's; the rung edits no walk code), compiled and run on the base's code through `old-fortress.sh`, and compiled and run on the rung's build with a copy of those caches (`diff.sh`), all at FORTRESS_THREADS=1 under `timeout -k 5 120`; the rung's diff writes no mutable variable, field or atomic block, so no four-thread run was owed. Against the one library the old code was typechecked only, since the base build holds no compiled one library.
+
+| program | what it probes | walk | compiled, old | compiled, new |
+|---|---|---|---|---|
+| SkTcMutableField | a `var` field and a top-level `var` as selector, assigned in the clause | 'was int', 'other', 'g was int', 'g other' | the same | the same: not rebound |
+| SkTcArrowClause, SkTcArrowCall | a clause at `ZZ32 -> ZZ32` for `v: Any`, then `v(3)` in it | 'arrow'; '4' | 'arrow'; compile exit 0, no class (NEW-T-7) | 'arrow'; '4' |
+| SkTcTupleClause, SkTcTupleUse | a clause at `(ZZ32, String)`, then `(a, b) = v` in it | 'pair'; 'a' | 'pair'; 'Right-hand side has type Any, but left-hand side is a tuple of 2 variables.' | 'pair'; 'a' |
+| SkTcTypeParamUse | `T => v` for `v: Any`, returned at `T` | 'v', 'w', '5' | 'Function body has type OR(T,Any), but declared return type is T.' | 'v', 'w', '5' |
+| SkTcClosure, SkTcGenericObj, SkTcFieldParam, SkTcNestedSame | the narrowed variable captured by a closure; at `Box[\ZZ32\]`; an object's value parameter and a top-level variable; a typecase nested in a clause | '5'; '5', 'box'; '4', '7'; 'circle 2 2' | refused, each at the narrowed use | as walk |
+| SkTcGenericMeet | `ZZ32 => x + 1` for `x: X`, `X` unbounded | '5', 'other' | 'Could not check call to operator +' | the same (NEW-T-3) |
+| SkTryFinallyValue | `try 4 finally five() end` | '4' | 'Error trying to close method scope' (the code generator) | 'A finally clause has type ZZ32, but it must have () type.' |
+| SkTryFinallyTuple | `(a, b) = try (1, 2.5) finally ... end` | 'fin', '1 2.5' | 'Right-hand side has type OR((),(NaturalNumeral[\1,10,1\], ...)), ...' | 'fin', '1 2.5' |
+| SkTryFinallyCatchOnly, SkTryMixA | an untyped `try` of a `ZZ32` call and a numeral `catch` value, with and without `finally` | 'fin', '6' | with: 'Right-hand side has type OR((),NaturalNumeral[\1,10,6\],ZZ32), ...'; without: 'Error trying to close method scope' | both: 'Error trying to close method scope' (R-340) |
+| SkTryMixB, SkTryMixC, SkTryMixD | the same with a `ZZ32` call in the `catch`, numerals alone, at `ZZ32` | not run | refused, the join with `()` | 'fin', '6'; 'fin', '7'; 'fin', '6' |
+| SkContractMethod | `outcome` in a functional and a dotted method, an untyped function, a local function, and at a `String` return type compared with 0 | 'Failed to find any matching overload' at the `String` case, at run time | four 'Variable 'outcome' not found.' | one error: the `String` case's 'Could not check call to operator >' |
+| SkContractNested | the enclosing `outcome` in a nested function's requires clause | '3' | 'Variable 'outcome' not found.' at 5:74-79 | the same message at 5:49-54 (NEW-T-6) |
+| SkArrQQ, SkArrNN (one library) | `QQ[2] = [0.5 1.5]`; `NN32[3] = [1 2 3]` | '1/2'; '3' | the union refused | 'Array1[\RR64,0,2\]' and 'Array1[\ZZ32,0,3\]' refused (R-1151's new line) |
+| SkArrMore (one library) | `RR64[2,2] = [1.5 2; 3 4]`, an untyped mixed matrix bound at `RR64[2,2]`, `ZZ64[2] = [1 3000000000]`, a literal as an argument | 'Can't infer element type for array construction' at the untyped matrix (R-49) | four errors | typechecks |
+| SkAnyCall | `(v(3)).asString` for `v: Any` | '4' | compile exit 0, nothing printed, 'Could not load SkAnyCall' | the same (NEW-T-7) |
+| copies of `tests/Exception.fss` and `other_compiler_tests/Exception.fss` | the team's `finally 7` | not run | refused, 'NaturalNumeral cannot be written in a program except as a parameter's type.' | refused, 'A finally clause has type NaturalNumeral[\1,10,7\], but it must have () type.' |
+
+- **The diff, the provenance lines and the record.** I read the code diff against the section, `try.tex`, `typecase.tex`, `functions.tex`, `aggregate.tex`, P-173 and fork T1, and opened each provenance line of REPORT.md with `sed -n` (`suite-compiled-2026-11-24/REPORT.md:22`; `try.tex:87`, `:103`; `typecase.tex:133`; `functions.tex:519-522`; `aggregate.tex:132`; `objects.tex:258`; `Misc.scala:336` and `:807` at dc5a8bd2c; `Functionals.scala:1434`, `:1443`, `:1508`; `Misc.scala:60`, `:346-349`, `:692`, `:1002`; `Decls.scala:229`; `XXX9af.test:19`): each says what it is cited for. R-837's three sites read as its new line gives them. `grep -rn '~1156\|~1151\|~1128\|~1165\|~1162\|~837\b' Specification --include=*.tex` prints nothing, and no sentence of the specification is made false. The team's two `Exception.fss` programs keep their verdict (refused on both codes), so REPORT.md's "No team test or library line changed its verdict" holds.
+- **Names added:** `XXXOutcomeInNestedRequires` is in its own two files only (`grep -rlw` over `ProjectFortress/tests`, `ProjectFortress/*_tests` and `ProjectFortress/src/com/sun/fortress`); `inc` is local to its test component.
+
+## The second launch's findings and corrections
+
+All in f77ecf103, a correction of tests and the record; no code changed.
+
+1. **NEW-T-6: an enclosing `outcome` hidden from a nested function's requires clause.** The judge's item 2 ("read in the code, not run"), now run: SkContractNested, `outer(x: ZZ32): ZZ32 ensures { (do inner(y: ZZ32): ZZ32 requires { outcome > 0 } = y; inner(outcome) end) > 0 } = x`, prints '3' under walk, and the rung's checker refuses the inner requires clause's `outcome`, 'Variable 'outcome' not found.', since the `SContract` case conceals every binding of the name (32835391a). `functions.tex:519-521` scopes the outer `outcome` over the whole ensures expression and the inner one over the inner ensures expression only, so the text settles the case: home 2, `compiler_tests/XXXOutcomeInNestedRequires`, a typecheck pinning the refusal at 6:49-54. Through the harness, after its echoed lines: on the head 'Saw expected failure', 'OK (2 tests)' (`ONE_JVM=1 .../junit.sh skhead2 ProjectFortress/compiler_tests XXXOutcomeInNestedRequires.test XXXTypecaseNarrowsToIntersection.test`); with the inner clause reading `y` for one run, 'Saw failure, but did not satisfy typecheck_err_WIcontains', 'Saw wrong failure. typecheck', then restored; on the base's code (`old-fortress.sh ... junit` of the two files) 'XXXOutcomeInNestedRequires.fss:6:74-79: Variable 'outcome' not found.', 'Saw wrong failure. typecheck', 'Tests run: 2,  Failures: 1', the base refusing the outer `inner(outcome)` instead. Not repaired: the judge upheld the concealment with this limit known and gave it to the curator (`JUDGE.md`, Ruling 2, "This is not a reason to revert"); the row's repair way is the curator's.
+2. **NEW-T-3 names a type parameter's variable.** SkTcGenericMeet (above) shows the narrowing withheld for `x: X` at `ZZ32` on the head as on the base, which the judge found missing from the claim (`JUDGE.md`, "Skeptic, imprecise"). The case is added to `XXXTypecaseNarrowsToIntersection` (`inc[\X\]`, its refusal pinned by `compile_err_WIcontains=XXXTypecaseNarrowsToIntersection.fss:23:14: Could not check call to operator +`), green on the head and on the base's code in the runs above ('No such method Shape.mark.', '...fss:23:14: Could not check call to operator +', 'Saw expected failure'), and the row's claim is rewritten to name it.
+3. **NEW-T-7: a call of a value of static type `Any` is reported nowhere,** on the base too: SkAnyCall, with fresh caches, `fortress compile` exits 0 and prints nothing, `bytecode_cache` holds no jar, and `fortress run SkAnyCall` stops 'Could not load SkAnyCall'; `fortress compile -debug stacktrace` prints an empty line and a stack from `ApplicationErrorFactory.makeApplicationError` at `Functionals.scala:1181`. Outside the rung's files; a row only, since no gated test can pass while the checker reports nothing.
+4. **R-340 reached through a `finally` clause.** SkTryFinallyCatchOnly, refused on the base by R-1156's join with `()`, now passes the checker and stops the code generator, 'Error trying to close method scope', as SkTryMixA, the same without `finally`, does on both codes: R-340's case 'a `ZZ32` function's `try` body with a numeral `catch` value', which its row holds. A loud refusal becomes a loud crash; record.md's finding 10 names it.
+5. **Seen and held already:** R-1080 (SkTcTupleClause with the tuple written as the argument, 'Error trying to close method scope' on both codes) and R-49 (walk's untyped matrix in SkArrMore).
+6. **Read in the code, no run shows it:** `numeralsAtDefault` keeps an inner row's first-check type in the tree it returns (`Misc.scala`, `into`, `SArrayElements(info, ...)`), while the case types the literal from the rows checked again; nothing after the checker reads an inner row's type today, since the code generator has no array literal (R-1245).
+
+## Where I differ from the worker's account
+
+REPORT.md's "Decisions", 7, binds `outcome` over the whole contract; the tree conceals it outside an ensures subclause's expression (32835391a, upheld). Its "Decisions", 5, limits the rebinding to narrowing clauses; the tree limits it to a clause strictly below the variable's type (4b6d14689, upheld). REPORT.md's opening paragraph says both; I did not edit the worker's account.
+
+## The failure-mode question
+
+Every row turns a refusal into acceptance. SkTryFinallyValue turns the base's code-generator crash into the static refusal that `try.tex:87` gives; SkTryFinallyCatchOnly turns a static refusal into R-340's crash. The one quiet value is NEW-T-5's, `4.0` compiled where walk gives `4`, which the joins now reach for a `try` with a `finally` clause too.
+
+## The suite
+
+None run by this launch: f77ecf103 changes tests and the record, no code. Its two test files were seen through the harness on the head and on the base's code (above).
+
+## The first launch's review
+
+Head judged: 8d72ef89c (the worker's last commit; its code is 26e4a735c's). Head after: the commit of this file. One launch of the skeptic's role worked this rung.
+
+### Verdict
+
 **contested.** The rung is right with two fixes of mine, each of which changes behaviour that the worker's report argues for, so a judge rules on each: 4b6d14689 (R-1128's rebinding kept to a clause strictly below the variable's type) and 32835391a (`outcome` in scope of an ensures subclause's expression only). The other rows (R-1156, R-1151 in part, R-1165, R-837 not small, step 7's test and NEW-T-1) stand as the worker made them.
 
-## What I checked, and how
+### What I checked, and how
 
 - The report and record: on the branch already (202b6543d, 8d72ef89c); the journal step's two guarded commands found both files and wrote nothing, so no commit "from the run's journal" was made.
 - Test first, in the two worker transcripts (`agent-acc43ec0f35da2e1a`, the first launch, whose calls from 17:38 are in the run's own folder; `agent-ae4589c3d8c31947f`, the second). Call nQqH68 (17:41:17Z) echoed an `Expected failure:` line for each test before `junit.sh base ...`, and the run ended at 17:41:26Z, before the first edit of code (E84xrQ, 17:42:38Z) and the first build (Dici4q, 17:45:36Z); its lines are those REPORT.md quotes ('Right-hand side has type OR((),ZZ32), but declared type is ZZ32.', 'is unreachable', "Variable 'outcome' not found.", 'Tests run: 11,  Failures: 8'). TswTWi (17:41:36Z) shows `OneLibraryNumeralArrayLiteral` failing likewise. The respelled `TypecaseNarrowsVariable` was seen failing on the base's code through `old-fortress.sh junit` (EE2syt, 18:02:09Z, 'Any has no getter called asZZ32', 'Tests run: 2,  Failures: 2'), its echoed line in the same call. The last code change is 26e4a735c (the Decls.scala edit of RuUhKQ, 18:06:20Z); the count stage (VmHMkE, 18:11:54Z), `ant testQuick` (S7kKHT, 18:14:22Z), `ant testOneLibrary` (K3LE6d, 18:32:03Z) and the distance stage (VZy3c7, 18:39:07Z) all started after it. The test-first record holds.
@@ -16,7 +89,7 @@ Head judged: 8d72ef89c (the worker's last commit; its code is 26e4a735c's). Head
 - Names added (the worker's and mine), grepped over `ProjectFortress/tests`, `ProjectFortress/*_tests` and `ProjectFortress/src/com/sun/fortress`: each only in its own files.
 - `grep -rn '~1156\|~1151\|~1128\|~1165\|~1162\|~837\b' Specification --include=*.tex` prints nothing; no sentence of the specification is made false by the rung or by my fixes, which bring the checker to `typecase.tex`'s and `functions.tex`'s text.
 
-## Finding 1, a defect of the change: R-1128's rebinding at an intersection breaks programs the base runs (fixed, contested)
+### Finding 1, a defect of the change: R-1128's rebinding at an intersection breaks programs the base runs (fixed, contested)
 
 cee49adc0 rebinds the variable in every clause that narrows it, at the meet of its type and the clause's. Where that meet is an intersection, the compiled path today cannot hold it. On 8d72ef89c (`diff.sh prelude P`, from the probe folder):
 
@@ -48,7 +121,7 @@ On the base's code (`old-fortress.sh ... junit` of the same files): both plain t
 
 **Contested** (worker-argued). The worker's argument (REPORT.md, "Decisions", 5, and "Programs run old against new"): the specification's equivalence rebinds the variable at the meet, the code generator binds it as a named clause's binder, the rebinding is limited to narrowing clauses so as not to meet R-1067 where the unnamed path runs, and the probe `TypecaseNarrowTraits` goes from 'No such method Shape.mark.' to `shapemarked`. Mine: at an intersection the rebinding refuses, fails verification or kills four programs that compile and run on the base, each a form the record names as the way around R-1072 or R-1067 ("call the method on the selector"); the cure of those three rows lies in `Common.scala` and `CodeGen.java`, outside the section; `typecase.tex` asks the intersection, which NEW-T-3 keeps with its XXX test until they are cured.
 
-## Finding 2, a defect of the change: `outcome` bound over the whole contract (fixed, contested)
+### Finding 2, a defect of the change: `outcome` bound over the whole contract (fixed, contested)
 
 26e4a735c binds `outcome` with `newChecker.extend(outcome, t).check(c)`, over the requires clause, the provided subclauses and the invariant clause too. `functions.tex:519-522`, which the section cites for this row, puts it "in scope of the expression preceding the provided subclause". SkOutcomeScope (`requires { outcome > 0 }`, `ensures { true provided outcome > 0 }`, `invariant { outcome }`): on 8d72ef89c the checker accepts all three and the code generator stops, "Don't know how to compile this kind of FnDecl."; on the base, three "Variable 'outcome' not found."; under walk, 'undefined variable [outcome]' at run time. The ways: conceal `outcome` in the `SContract` case for everything but an ensures subclause's expression, by `STypeChecker.extendWithout`, as the `SSpawn` case conceals its labels (`Misc.scala`, `extendWithout(s, ...)`); or split the contract's check in `Decls.scala`, duplicating the `SContract` case's messages. I took the first, `Misc.scala:187-201`.
 
@@ -56,14 +129,14 @@ Test `compiler_tests/XXXOutcomeOutsideEnsures`, a compile pinning the three refu
 
 **Contested** (worker-argued). The worker's argument (REPORT.md, "Decisions", 7): `outcome` over the whole contract, as the disambiguator scopes it (`ExprDisambiguator.scala:552`), not only in the ensures clauses' expressions. Mine: `functions.tex:519-522`, the section's own citation, gives the narrower scope, and the wider one turns the base's static refusal into acceptance of a program that walk stops on at run time; the disambiguator's wider scope is a shared phase's, outside the section, and with the checker's refusal no program shows it once walk runs the checker (P-12).
 
-## Corrections
+### Corrections
 
 - 99ac99a17: R-460, an open row of the same defect in the shorthand form (`typecase c of Rel[\E\] => useRel[\E\](c)` for `c: Cond`; its probe `TcTrait.fss`, read from history at ab067d9b6^), which the worker's precedent search missed. Its case: base 'Could not check call to function useRel ... not applicable to an argument of type Cond', on my fix `5` and `0`, under walk `5` and `0`. Added to `TypecaseNarrowsVariable`, seen red on the base's code ("Expected failure: on the base's code TypecaseNarrowsVariable red, its link refused 'Any has no getter called asZZ32' and, for R-460's case, 'Could not check call to function useRel' ..."; 'Tests run: 2,  Failures: 2') and green after ('OK (2 tests)'); R-460 closes with R-1128.
 - 8382a4915: record.md's findings 3 and 5, the FACTS hand-over, the handover and the revival change restated for the tree after my fixes; R-1151's new line reads P-173's sentence on a type parameter that numerals fix against its case; rows NEW-T-3, NEW-T-4 and NEW-T-5 added; REPORT.md's provenance lines moved to the tree after my fixes, with a line pointing here. I did not edit the worker's account of its decisions.
 - NEW-T-4, with `one_library_tests/XXXNumeralArrayLiteralMixedElement` (green on 8d72ef89c and after, 'Saw expected failure', both refusals): SkArrayLiterals and SkArrayMixed (`difftc.sh`, one library): `[-1 2 3]` and `[k 2 3]` at `ZZ32[3]` are refused by the rung's checker as by the base's, 'Right-hand side has type Array1[\OR(ZZ32,NaturalNumeral[\1,10,2\],NaturalNumeral[\1,10,3\]),0,3\], ...', and walk binds them (`-1`, `3`); the rung converts a literal only where every element is a numeral, and a folded negated numeral is typed `ZZ32`. The other cases there pass on the rung's checker (`ZZ32[2,2] = [1 2; 3 4]`, `ZZ64[2] = [3000000000 1]`, a literal as an argument and through an untyped binding), where the base refused each.
 - NEW-T-5: SkBranchJoin on the base: `y = if pick(true) then 4 else 5.5 end` and `t = try 4 catch e IntegerOverflow => 5.5 end` print `4.0` compiled and `4` under walk; SkTryFinally shows the same for a `try` with a `finally` clause on the rung's code (`4.0` compiled, `4` walk), which the base refused. On the base already, so not the rung's; CONTESTED, its reading named.
 
-## The rest, as checked
+### The rest, as checked
 
 - R-1156 (65aebf9ce): settled by `try.tex:87`, `:103`. SkTryFinally: `x: RR64 = try 4 catch ... finally ... end` gives `4.0` on both paths; a caught exception runs the finally clause (`f4`, `7`). The team's `Compiled9.af.fss` is refused with three errors on both codes, its third now 'A finally clause has type NaturalNumeral[\1,10,4\], but it must have () type.' (`fortress typecheck`, rung and base), the verdict unchanged.
 - R-1151 in part (2e5c9aa0f): `numeralsAtDefault` re-checks converted rows through the case's own `checkExpr`, so a matrix's inner rows take the converted elements (SkArrayLiterals' matrix passes). The open cases' row stays CONTESTED, as fork T1 leaves them open; the question is the curator's.
@@ -72,6 +145,6 @@ Test `compiler_tests/XXXOutcomeOutsideEnsures`, a compile pinning the three refu
 - Step 7 and NEW-T-1: the test pins 'Ambiguous call to function println', green on the base and on the head; R-1286 stays with it (fork X3).
 - The failure-mode question: every row turns a refusal into acceptance; the one quiet value is NEW-T-5's, `4.0` where walk gives `4`, which the section's join for a `try` with a `finally` clause now reaches.
 
-## The suite
+### The suite
 
 `ant testQuick` on the tree of my two fixes (4b6d14689 and 32835391a built as one code state, before 99ac99a17's test edit): compiler 'Tests run: 1928, Failures: 0, Errors: 0', library 'Tests run: 86, Failures: 0', othercompiler 'Tests run: 263, Failures: 0', 'BUILD SUCCESSFUL', 'Total time: 13 minutes 42 seconds'. `TypecaseNarrowsVariable` with R-460's case, after: 'OK (2 tests)'; `one_library_tests/XXXNumeralArrayLiteralMixedElement` and `OneLibraryNumeralArrayLiteral` after: 'OK (2 tests)'.
