@@ -60,3 +60,13 @@ With fresh context: take up C5's shape with him. Weigh the routes against his cr
 
 - When the C5 worker ends: save its report as `explorations/run-c5/REPORT.md`. Give him C5's model text and the gaps, sorted by cost.
 - Then weigh each gap with him: a walk gap, a checker gap, a library gap or a language gap. Each one blocks a shorter canonical form.
+
+## His questions at 19:02 UTC, and the coordinator's answer
+
+- His words: "what do you think the static parameters in types are good for here? Can we expect anything will simplify thanks to them? Or is that fool's errand? What if we abandoned the single parameter array? What if we had split the weights into their own separate variables? Would that simplify the structure?"
+- The coordinator's answer, not his words:
+  - Sizes buy one thing: the checker proves shapes before the run (C4 42 error sites, F-58; the probe 0, F-450). They buy no speed (F-129). They shorten only what they replace: the shape table, the offsets, sizes passed as values. Arrays keep the team's sizes by his decision (P-84).
+  - The one vector is Hsu's "aggregation" tactic, fixed by Run C's brief (`reviews/c4-genesis-2026-12-08.md` section 2). Its stated payoffs: Adam in three whole-vector lines, and one load of the nine weight files. Serialization is stated nowhere in the record; his words of 15:55 UTC are its only trace. The flat store does not lose the sizes; `view(p, i)`, a shape picked by an index, does.
+  - Split weights: the views, offsets, shape table and gradient packing go; Adam and the loader grow (36 arrays in place of 4: nine Adam calls, or parameter objects that update themselves). Estimate: about the same length, a clearer structure. A third form: one flat store for Adam and the loader, nine named views bound once as fields.
+  - The running C5 draft's short model was 4.75K characters at 19:0x UTC, against C4's 5.6K; it keeps the flat vector, each view's offset taken from the view before it; not yet known to run.
+- Next: when C5 ends, a worker writes the split-weights form on C5's vocabulary, so the two compare on real text.
