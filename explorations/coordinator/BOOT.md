@@ -29,7 +29,7 @@
   - Opus, three variants: `explorations/run-c5/REPORT.md`. Its rows R-1339 to R-1343 went into the batch where they fit.
   - Fable 5.2: `explorations/run-c5/fable/REPORT.md`. Model 2,969 characters of code (C4 4,368). Heads as rows cost 4 times the attention work at batch 1. `signum` departs from P-87 by choice. Six questions for him, section 12; the first is whether heads stay rows. Three draft rows, section 8: rerun each on the tree, then file it.
   - The array discussion's state: `explorations/coordinator/array-discussion-2026-12-08.md`.
-- **The batch fallback.** He asked whether the batch script's journal fallback can go, now that workers write their files. The coordinator's answer: yes, after run 1 lands and before run 2: drop the texts from the worker's result, have the gather and the repairs read `record.md` from the branch, and fix two wrong statements of the cause in the script and the manual.
+- **The batch fallback, being removed now (21:4x UTC), at his word:** "We haven't launched the batch yet. We are just planning it, so fix it now." An Opus Agent-tool worker drops the full texts from the worker's result, has every stage read `REPORT.md` and `record.md` from the branch, removes the journal copies, fixes the two wrong statements of the cause, and runs `workflow-scenarios.js` and `check39.js --run 1`. Its report `process-engineering/batch-fallback-removal-2026-12-08.md`. The launch waits for it.
 - **His page reading.** Skill drafts: his word at 21:29 UTC on item 148 alone, "For just this point, it's okay. It can leave the review page." Item 148 goes at the next update; the items above it stay. He paused his reading at 104.
 
 ## Owed by the coordinator
