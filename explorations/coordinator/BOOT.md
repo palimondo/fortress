@@ -6,7 +6,7 @@
 
 **Boot:** load `fortress-repo`, then `coordinator`, with the Skill tool, and take every step of the coordinator skill's "The boot".
 
-**Write this note and the held list in the register:** short sentences, active voice, a person or a named thing as the subject. No Claudisms: no clause that makes a thing the subject of an abstract verb, such as "whose report the record keeps". He bans that register (21:2x UTC).
+**Write this note and the held list in the register:** short sentences, active voice, a person or a named thing as the subject. No Claudisms: no clause that makes a thing the subject of an abstract verb, such as "whose report the record keeps". He bans that register (21:12 UTC).
 
 ## Next: climb batch 39's launch
 
