@@ -4,13 +4,13 @@
 
 The consequential items that stay after the triage of 2026-11-23, grouped by the work on PLAN's road that needs his word, in PLAN's order; each line gives the question and its default, and the item's own text in (b) gives the other way, the cost, the home and its "Needed by" line. A landing files only its consequential items here, each with its "Needed by" line, and brings this section and its counts in line; its other defaults go to FACTS or the gap ledger (`coordinator/tools/record-landing/routing.md`).
 
-**Counts**, 100 open items, all consequential:
+**Counts**, 101 open items, all consequential:
 - Run 2 of climb batch 38: 1.
 - The batch after the three runs of climb batch 38: 2.
 - Before the switch-over: 17.
 - Q-walk, after the switch-over: 5.
 - Before microGPT compiles: 13.
-- Before microGPT runs fast: 8.
+- Before microGPT runs fast: 9.
 - No planned work: 54.
 
 **Run 2 of climb batch 38** (PLAN, "Where we stand", "Next": climb batch 38b, rungs O, T, V and M; rung T's refusal tests key type errors).
@@ -62,6 +62,7 @@ The consequential items that stay after the triage of 2026-11-23, grouped by the
 - **626.** C4's layout, one parameter vector with views or nine sized matrices, and which vocabulary operations move into the library (the C4 review's questions 2 and 6). No default on record.
 
 **Before microGPT runs fast** (PLAN, phase 6: unboxed arithmetic, the timing against the Java baseline, and compiled parallelism).
+- **635.** When the code generator stops checking for a transaction at a local variable that no closure captures (R-641; way 2 of `reviews/transaction-checks-ways-2026-11-17.md`), the largest share of a compiled loop that the record has measured, which needs none of the array answers: in phase 6, as PLAN orders it, or one rung beside climb batch 39's walls. Default: phase 6, as PLAN orders it.
 - **22.** `Number`'s one catch-all `=` for `z = 0`, an `=` with a numeral on each integer type, or `Number`'s `=` gone. Default: the catch-all kept.
 - **205.** Whether "measure boxing on microGPT-shaped kernels" is his rule, or phase 6 times microGPT itself, or both. Default: as stated.
 - **362.** A local function compiled as a closure class of its own (a), or as a static method lifted out of the block (b): the batch's one question. Default: (a), as landed.
@@ -647,7 +648,14 @@ The consequential items that stay after the triage of 2026-11-23, grouped by the
    - Home: POSITIONS P-124; `coordinator/positions-audit/full/evidence/corrections-c8.md`, "P-124", "Questions for him", question 1; `coordinator/positions-audit/full/evidence/review-queue-items-c8.md`, the item drafted for the case where the sentence waits here; `coordinator/consolidation-2026-10-22/evidence/positions/p8/proposals.md`, "P-124", question 1, where the clarity pass carried the question
    - Needed by: no planned work; no example fails today, and a failing example stops the gate, so the question comes back then.
 
-### Code generation and the run time (16)
+### Code generation and the run time (17)
+
+635. **When does the compiled code stop checking for a transaction at a local variable that no closure captures?** Compiled code checks for an open transaction before every read and write of a mutable variable, outside `atomic` too (R-641). On a compiled loop over an array with mutable locals the checks were 64 % of the time, and the loop ran 2.8 times as fast without them (`perf-probes/transactions/REPORT.md`): the largest share of a compiled loop that the record has measured. The review of 2026-11-17 (`reviews/transaction-checks-ways-2026-11-17.md`, section 6, the reviewer's recommendation) has the code generator drop the check where it can prove that no transaction reaches the variable, its way 2, first, one rung with its tests at four threads; it rests on the specification's rule that a block undoes only what existed before it began, and it can land before the switch-over. It needs none of the array answers (items 634, 229, 230, 37; `reviews/arrays-timing-2026-12-07.md`, sections 2.4 and 2.6). PLAN holds it in phase 6, after the transactional memory is explained to him; that review is the explanation.
+   - Landed: nothing. Default: phase 6, as PLAN orders it.
+   - The other way: one rung now, beside climb batch 39's walls, so that the milestone's timing of a matrix and the library's `DOT` is taken without the checks on plain locals.
+   - Its cost: one rung in the code generator, with tests at four threads. Way 2b, the accumulator in a JVM slot, waits for decision B either way; the store's own check is item 509's.
+   - Home: R-641; `reviews/transaction-checks-ways-2026-11-17.md`; `reviews/speed-roadmap-2026-11-20.md`, its first stage; PLAN, phase 6
+   - Needed by: the planning of climb batch 39, if he takes the other way; else phase 6.
 
 450. **Which class holds the field of a numeral's place at a program's own type (P-176): the component's class, and, at a type that names a type parameter of its generic declaration, the instantiated class?** F.worker.1 and F.skeptic.1 of climb batch 29's rung F. The code generator sets a static field for each numeral place at a program's type in the component class's static initializer, whatever class holds the place (`numeralCoercionSiteDesc`, `ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java`). Since climb batch 29b's rung A (`a26e74f5c`), a place whose type names no type variable, as `site(): Gen[\RR64\] = 3`, is one object (`compiler_tests/NumeralCoercionGenericTypeCompiled.test`), and R-970 is closed. A place whose type names a type parameter of its generic declaration, as `m(): Gen[\T\] = 3` in `object Box[\T\]`, still calls the coercion's method at each evaluation, where P-176 has one value for each instance (R-957; `compiler_tests/XXXNumeralGenericPlaceCompiled.test`). Fork A5, one static final in each instantiation's class, was not built.
    - Landed: The component's class; a place at a type parameter evaluated at each use. Default: the component's class, as landed, and one value for each place at a generic type (P-176).
