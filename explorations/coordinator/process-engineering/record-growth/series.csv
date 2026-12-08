@@ -5653,3 +5653,62 @@ seq,utc,commit,ledger_rows,ledger_chars,facts_chars,positions_chars,index_chars,
 5651,2026-12-08 04:48:24Z,79e55aeb9,1304,988574,456990,122587,424024,991305,457140,122655,424147,,"Climb batch 38b's skill update after its landing: the writer's tasks and reports, the cold read, and the orientation upd"
 5652,2026-12-08 04:51:45Z,0dbcb0613,1304,988574,456990,122587,424024,991305,457140,122655,424147,,"Pages: the changes page's source at version 10 (climb batch 38b's landing: change 263 and four folds), as published by t"
 5653,2026-12-08 04:52:02Z,a8f0ff188,1304,988574,456990,122587,424024,991305,457140,122655,424147,,"Boot note: items 203 and 204 are on the frozen page, not the live changes page"
+5654,2026-12-08 04:53:40Z,33458594d,1304,988574,456990,122587,424024,991305,457140,122655,424147,,"Revival page: where it stands at the landing of climb batch 38b, the record chart regenerated"
+5655,2026-12-08 04:57:02Z,d0aae3091,1304,988574,456990,122587,424024,991305,457140,122655,424147,,Boot note: items 203 and 204 left the frozen page at his word of 22:26 UTC
+5656,2026-12-08 05:09:36Z,d6fc606a9,1304,988574,456990,122587,424024,991305,457140,122655,424147,,"Merge branch tools-38b: the batch tools fixed from climb batch 38b's post-batch review (step 7's list and renames, the J"
+5657,2026-12-08 05:10:23Z,d030d33d8,1304,988574,456990,122587,424024,991305,457140,122655,424147,,Merge branch record-38c: climb batch 38's record read again for run 3 against run 2's landed tree (R-1302 joins rung C)
+5658,2026-12-08 05:11:13Z,bec5d583c,1304,988574,456990,122587,424024,991305,457140,122655,424147,,"Climb batch 38c (run 3 of climb batch 38): its manifest block spliced into the batch workflow (rungs D, C, E); check38.j"
+5659,2026-12-08 05:14:14Z,b21c5cc47,1304,988574,456990,122587,424024,991305,457140,122655,424147,,Boot note: climb batch 38c (run 3) launched at bec5d583c4
+5660,2026-12-08 06:45:30Z,c6d69a9f9,1304,988574,456990,122587,424024,991305,457140,122655,424147,,"Boot note rewritten whole for his compaction: climb batch 38c running, items 636 to 638 next, one at a time"
+5661,2026-12-08 06:46:35Z,1011ad7cc,1304,988574,456990,122587,424024,991305,457140,122655,424147,,Boot note: the form of the asks 636 to 638 is the coordinator's; 637 and 638 as one ask
+5662,2026-12-08 06:51:29Z,288c24f04,1304,988574,456990,122587,424024,991305,457140,122655,424147,,"Boot note: the workers for items 636 to 638 in flight, their branches and estimate"
+5663,2026-12-08 06:53:33Z,5cd1764c0,1304,988574,456990,122587,424024,991305,457140,122655,424147,,"Held list: his rule on the boot's order (the record's parts before the record), with the skill writer; three lines addre"
+5664,2026-12-08 06:58:55Z,46917941a,1304,988574,456990,122587,424024,991305,457140,122655,424147,,Merge branch skills-2026-12-08: the boot loads the record's two parts before it reads the record (his word of 06:5x UTC)
+5665,2026-12-08 06:59:00Z,4fb4c6eb1,1304,988574,456990,122587,424024,991305,457140,122655,424147,,"Held list: his rule on the boot's order landed in the coordinator skill (2b786100a8, cae87d23f9); its line removed"
+5666,2026-12-08 07:01:57Z,31b36deaa,1304,988574,456990,122587,424024,991305,457140,122655,424147,,Boot note: item 638 settled by the revised specification under P-173; 637 goes alone
+5667,2026-12-08 07:03:44Z,ab14ad973,1304,988574,456990,122587,424024,991305,457140,122655,424147,,Merge branch skills-2026-12-08: the boot's calibration check names a running batch (his word of 07:0x UTC)
+5668,2026-12-08 07:07:00Z,52cb71914,1304,988574,456990,122587,424024,991305,457140,122655,424147,,Merge branch skills-2026-12-08: the cold read's fixes to the running-batch line; the page of skill drafts at version 49 
+5669,2026-12-08 07:08:07Z,98553afab,1304,988574,456990,122587,424024,991305,457140,122655,424147,,Merge branch skills-2026-12-08: the page of skill drafts at version 50 (change 145 folded after its cold read)
+5670,2026-12-08 07:08:12Z,928238be5,1304,988574,456990,122587,424024,991305,457140,122655,424147,,Boot note: the page of skill drafts at version 50
+5671,2026-12-08 07:08:55Z,f10c8d222,1304,988574,456990,122587,424024,991305,457140,122655,424147,,"Boot note: items 636 to 638 are his review of what landed, not open asks (his correction of 07:1x UTC); the 636 probe st"
+5672,2026-12-08 07:22:56Z,3a6ffcdd6,1304,988574,456990,122587,424024,991305,457140,122655,424147,,Boot note: 637 and 638 given to him together as what landed
+5673,2026-12-08 07:23:04Z,6c294db15,1304,988574,456990,122587,424024,991305,457140,122655,424147,,Boot note: mark the reading of his 07:1x question as the coordinator's
+5674,2026-12-08 07:27:23Z,ffa439fb4,1304,988574,456990,122858,424024,991305,457140,122926,424147,,POSITIONS: P-173 gains his word on item 637 (R-1151): a typed binding's array literal converts its numerals into the dec
+5675,2026-12-08 07:28:46Z,7514cd196,1304,988376,456990,122858,424024,991107,457140,122926,424147,,"Items 637 and 638 closed: his word on 637 (P-173, ffa439fb41) and the specification's rule on 638; R-1151 and R-1296 rew"
+5676,2026-12-08 07:33:07Z,cd0cbc25b,1304,988376,456990,122914,424024,991107,457140,122982,424147,,POSITIONS: P-173's narrowest default holds only where no other argument and no expected type fixes the type (his word of
+5677,2026-12-08 07:34:55Z,dc2c48240,1304,988376,456990,122914,424024,991107,457140,122982,424147,,"Held list: his case for analysis, R-1151 as a failure of judgement"
+5678,2026-12-08 07:47:33Z,0c906b96d,1304,988376,456990,122914,424024,991107,457140,122982,424147,,Boot note: the audit of numerals at every place in flight
+5679,2026-12-08 07:49:51Z,5fd44d177,1304,988376,456990,123134,424024,991107,457140,123202,424147,,"P-180: an obvious error that a landing's review finds goes into the next batch beside its target, by his standing go (07"
+5680,2026-12-08 07:56:56Z,ef0e0a08d,1304,988376,456990,123134,424024,991107,457140,123202,424147,,"Held list: the Fable record check's part in R-1151, for the analysis"
+5681,2026-12-08 07:59:44Z,3b169b71d,1304,988376,456990,123073,424024,991107,457140,123141,424147,,P-180: the provenance clause moved to the history (his word)
+5682,2026-12-08 08:05:05Z,4df930d35,1304,988376,456990,122375,424024,991107,457140,122442,424147,,POSITIONS: provenance cut from eleven entries into their history (his word of 08:1x UTC)
+5683,2026-12-08 08:05:55Z,686063c37,1304,988376,456990,122508,424024,991107,457140,122575,424147,,POSITIONS: P-98 and P-182 keep the words that mark the coordinator's proposal that he assented to (cut by mistake in 4df
+5684,2026-12-08 08:15:20Z,aa0f065bd,1310,993560,460300,122508,424024,996291,460450,122575,424147,,"On the compiled path, dispatch a call over every visible declaration below the one the checker names, whichever componen"
+5685,2026-12-08 08:16:55Z,fb99b32ee,1311,994832,462687,122508,424024,997563,462837,122575,424147,,"In the compiled checker, read a conditional parent where its where clause holds in a type's ancestors, its inherited exc"
+5686,2026-12-08 08:20:39Z,d371fc0b9,1314,998453,465756,122508,424024,1001184,465906,122575,424147,,"Under walk, apply a postfix operator after a subscripted element's power, build an array literal inside a typed tuple, c"
+5687,2026-12-08 08:26:46Z,51295ef06,1314,988454,465756,122508,424024,991211,465906,122575,424147,,Close the rows climb batch 38c fixed
+5688,2026-12-08 08:47:13Z,b5bd7378c,1314,988454,465757,122508,424024,991211,465907,122575,424147,,"Climb batch 38c's gather record: rungs D, C and E on main, their rows, tests, demos and points, and where each item for "
+5689,2026-12-08 09:27:00Z,2af3c723f,1314,988572,465901,122508,424024,991329,466051,122575,424147,,Fold the review's corrections
+5690,2026-12-08 09:30:38Z,7a2a4bde8,1314,988572,465900,122508,424024,991329,466050,122575,424147,batch 38c,Record the gate's tables and the microGPT walk check
+5691,2026-12-08 09:32:02Z,496e1651e,1314,988572,465900,122508,424862,991329,466050,122575,424985,,Merge branch review-636: the day's reviews for the curator
+5692,2026-12-08 09:32:03Z,460f3f034,1314,988572,465900,122508,425893,991329,466050,122575,426016,,Merge branch review-637: the day's reviews for the curator
+5693,2026-12-08 09:32:09Z,baccb23ee,1314,988572,465900,122508,426550,991329,466050,122575,426673,,Merge branch queue-triage-2026-12-08: the review-queue triage of the day
+5694,2026-12-08 09:32:55Z,baf2eaf0b,1314,988572,465900,122508,426559,991329,466050,122575,426682,,The triage's scout lists moved into its evidence folder; the held line gains his word on the framing of the R-1151 case
+5695,2026-12-08 09:34:57Z,b7ca5fdde,1314,988572,465900,122508,426559,991329,466050,122575,426682,,"Boot note rewritten whole for his compaction: climb batch 38c landed, its landing in flight, the day's follow-ups in ord"
+5696,2026-12-08 09:36:39Z,aeea2da5a,1314,988572,465900,122508,426559,991329,466050,122575,426682,,"Boot note: item 635 answered, with walk's counterpart beside its atomicity fixes"
+5697,2026-12-08 09:36:48Z,535363650,1314,988572,465900,122508,426559,991329,466050,122575,426682,,Boot note: mark the coordinator's narrowings of item 635 as its own
+5698,2026-12-08 09:39:22Z,acc43285f,1314,988572,465900,122508,426559,991329,466050,122575,426682,,Items 635 to 638 filed as answered or reviewed in the review queue; PLAN's list for climb batch 39 gains the numerals ru
+5699,2026-12-08 09:39:53Z,cd7878c1b,1314,988572,465900,122508,426559,991329,466050,122575,426682,,"Boot note: what is filed, the worker applying the triage and the audit, and the order before the record-landing workflow"
+5700,2026-12-08 09:44:49Z,a24c0dc62,1314,988572,465900,122508,426559,991329,466050,122575,426682,,"Review queue: the triage of 2026-12-08 applied; its 33 fixes, 40 items settled and landed right and 3 stale items move f"
+5701,2026-12-08 09:48:12Z,997e7f2ed,1330,1002313,466133,122508,426559,1005070,466283,122575,426682,,"The numerals audit's draft rows filed: D1 to D16 as R-1316 to R-1331, each D-number in the audit replaced by its row; R-"
+5702,2026-12-08 09:49:50Z,e2c3bf724,1330,1002323,466133,122508,426559,1005080,466283,122575,426682,,R-770 rewritten after his review of item 636: the export check's refusal of a bodiless component method where the api's 
+5703,2026-12-08 09:50:48Z,d0ec271c7,1330,1002323,466133,122508,426559,1005080,466283,122575,426682,,"PLAN: R-770's lines after his review of item 636, and the numerals audit's pointers; boot note: the record applied befor"
+5704,2026-12-08 09:56:05Z,269de2a65,1330,1002323,466133,122508,427922,1005080,466283,122575,428045,,"Climb batch 38c's post-batch review: the three rungs against the decisions, the team's intent, each default and item for"
+5705,2026-12-08 09:56:53Z,21e9b73cf,1330,1002323,466133,122508,427922,1005080,466283,122575,428045,,"Boot note: the post-batch review of climb batch 38c done, the record-landing workflow launched"
+5706,2026-12-08 09:57:00Z,29adf64d7,1330,1002323,466133,122508,427922,1005080,466283,122575,428045,,Boot note: the landing workflow's start time corrected
+5707,2026-12-08 11:05:11Z,7b8269143,1330,1002298,469676,122223,427922,1005055,469826,122290,428045,,"Record after climb batch 38c's landing: F-253, F-342, F-369, F-444 and F-446 split, new F-448, P-91 and P-182 brought in"
+5708,2026-12-08 11:05:11Z,65b0cace4,1330,1002298,469676,122223,427922,1005055,469826,122290,428045,,"PLAN, review queue and notes after climb batch 38c's landing: run 3 landed, climb batch 39 next, the lines that the tria"
+5709,2026-12-08 11:54:38Z,f391a389c,1330,1002298,469676,122223,427922,1005055,469826,122290,428045,,"fortress-repo: climb batch 38c's landing, the orientation update installed"
+5710,2026-12-08 11:55:45Z,f43e5fd01,1330,1002298,469676,122223,427922,1005055,469826,122290,428045,,"fortress-repo: climb batch 38c's landing, the area parts brought in line"
+5711,2026-12-08 12:00:45Z,657ea59a3,1330,1002298,469676,122223,427922,1005055,469826,122290,428045,,fortress-repo: the cold read of climb batch 38c's landing
+5712,2026-12-08 12:13:09Z,d6603502e,1330,1002298,469676,122223,427922,1005055,469826,122290,428045,,"Climb batch 38c's skill update after its landing: the writer's tasks and reports, the cold read, and the orientation upd"
