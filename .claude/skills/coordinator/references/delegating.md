@@ -49,7 +49,7 @@ A brief holds what only you know: the problem, the question, what the answer is 
 - For an update of a document: a length cap against the version before. The update adds what landed.
 - No second reader named in the brief, since that reframes the document.
 - No request to measure or cap its own token spend. The spend is yours to watch.
-- Do not tell the worker to commit nothing. The worker commits and pushes its own report and work, as `fortress-repo`'s `references/committing.md` says. If the workflow that runs the worker, or this skill, sets who commits and pushes, follow that setting. Workers work for you. Spend none of your context on their paperwork.
+- Do not tell the worker to commit nothing. The worker commits and pushes its own report and work, as `fortress-repo`'s `references/committing.md` says. If the workflow that runs the worker, or this skill, sets who commits and pushes, follow that setting. A commit is menial work. It is part of the work that you delegate. Each commit that you make for a worker is one more chance to fail.
 - For an Agent-tool worker: its report in its final message, and no report file, also where the brief names a probes folder. The harness can refuse such a worker's Write of a report file: 'Subagents should return findings as text, not write report files'. You save the report where the record needs it.
 - For an Agent-tool worker: every wait under 240 s. A long run is polled in steps, or handed to a script while the agent ends its turn.
 
