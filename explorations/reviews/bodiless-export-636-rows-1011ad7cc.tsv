@@ -1,0 +1,589 @@
+class	api:line	component:line	container	member	comp_writes_abstract	comprises	listed_types_define
+A	Library/FileSupport.fsi:19	Library/FileSupport.fss:20	Closeable	close():()	False	False	
+A	Library/FileSupport.fsi:23	Library/FileSupport.fss:24	FileStream	getter fileName():String	False	False	
+A	Library/FileSupport.fsi:27	Library/FileSupport.fss:28	Consumable	consume():()	False	False	
+A	Library/FileSupport.fsi:28	Library/FileSupport.fss:29	Consumable	whenUnconsumed():()	False	False	
+A	Library/FileSupport.fsi:35	Library/FileSupport.fss:36	ReadStream	getter eof():Boolean	False	False	
+A	Library/FileSupport.fsi:40	Library/FileSupport.fss:41	ReadStream	getter ready():Boolean	False	False	
+A	Library/FileSupport.fsi:60	Library/FileSupport.fss:61	ReadStream	uncheckedReadLine():String	False	False	
+A	Library/FileSupport.fsi:62	Library/FileSupport.fss:63	ReadStream	uncheckedReadChar():ZZ32	False	False	
+A	Library/FileSupport.fsi:64	Library/FileSupport.fss:70	ReadStream	uncheckedRead(k:ZZ32):String	False	False	
+A	Library/FortressLibrary.fsi:343	Library/FortressLibrary.fss:465	RR64	opr juxtaposition	False	False	
+A	Library/Heap.fsi:52	Library/Heap.fss:54	Heap	getter empty(): Heap[\K,V\]	False	False	
+A	Library/Heap.fsi:56	Library/Heap.fss:65	Heap	singleton(k:K, v:V): Heap[\K,V\]	False	False	
+A	Library/Heap.fsi:59	Library/Heap.fss:68	Heap	merge(h:Heap[\K,V\]): Heap[\K,V\]	False	False	
+A	Library/Heap.fsi:64	Library/Heap.fss:73	Heap	extractMinimum(): Maybe[\(K,V,Heap[\K,V\])\]	False	False	
+A	Library/IntMap.fsi:57	Library/IntMap.fss:129	IntMap	check(): IntMap[\Val\]	False	True	not-all
+A	Library/Map.fsi:27	Library/Map.fss:34	Map	getter isEmpty():Boolean	False	True	all
+A	Library/Map.fsi:28	Library/Map.fss:35	Map	getter asDebugString():String	False	True	all
+A	Library/Map.fsi:29	Library/Map.fss:39	Map	dom(self):Set[\Key\]	False	True	all
+A	Library/Map.fsi:37	Library/Map.fss:76	Map	minimum():Maybe[\(Key,Val)\]	False	True	all
+A	Library/Map.fsi:39	Library/Map.fss:79	Map	extractMinimum():Maybe[\(Key,Val, Map[\Key,Val\])\]	False	True	all
+A	Library/Map.fsi:40	Library/Map.fss:80	Map	maximum(): Maybe[\(Key,Val)\]	False	True	all
+A	Library/Map.fsi:42	Library/Map.fss:83	Map	extractMaximum():Maybe[\(Key,Val, Map[\Key,Val\])\]	False	True	all
+A	Library/Map.fsi:45	Library/Map.fss:86	Map	add(k:Key, v:Val):Map[\Key,Val\]	False	True	all
+A	Library/Map.fsi:47	Library/Map.fss:88	Map	update(k:Key, v:Val):Map[\Key,Val\]	False	True	all
+A	Library/Map.fsi:49	Library/Map.fss:90	Map	delete(k:Key):Map[\Key,Val\]	False	True	all
+A	Library/Map.fsi:58	Library/Map.fss:97	Map	updateWith(f:Maybe[\Val\]->Maybe[\Val\], k:Key): Map[\Key,Val\]	False	True	all
+A	Library/Map.fsi:60	Library/Map.fss:99	Map	opr UNION(self, other: Map[\Key,Val\]): Map[\Key,Val\]	False	True	all
+A	Library/Map.fsi:63	Library/Map.fss:102	Map	opr UPLUS(self, other: Map[\Key,Val\]): Map[\Key,Val\]	False	True	all
+A	Library/Map.fsi:66	Library/Map.fss:105	Map	union(f:(Key,Val,Val)->Val, other: Map[\Key,Val\]): Map[\Key,Val\]	False	True	all
+A	Library/Map.fsi:83	Library/Map.fss:129	Map	combine[\That,Result\](f:(Key,Val,That)->Maybe[\Result\], doThis:(Key,	False	True	all
+A	Library/Map.fsi:93	Library/Map.fss:139	Map	mapFilter[\Result\](f:(Key,Val)->Maybe[\Result\]): Map[\Key,Result\]	False	True	all
+A	Library/PureList.fsi:51	Library/PureList.fss:51	List	getter extractLeft(): Maybe[\(E,List[\E\])\]	False	False	
+A	Library/PureList.fsi:52	Library/PureList.fss:52	List	getter extractRight(): Maybe[\(List[\E\],E)\]	False	False	
+A	Library/PureList.fsi:58	Library/PureList.fss:56	List	opr ||(self, other:List[\E\]): List[\E\]	False	False	
+A	Library/PureList.fsi:61	Library/PureList.fss:59	List	addLeft(e:E):List[\E\]	False	False	
+A	Library/PureList.fsi:62	Library/PureList.fss:60	List	addRight(e:E):List[\E\]	False	False	
+A	Library/PureList.fsi:65	Library/PureList.fss:63	List	take(n:ZZ32): List[\E\]	False	False	
+A	Library/PureList.fsi:68	Library/PureList.fss:66	List	drop(n:ZZ32): List[\E\]	False	False	
+A	Library/PureList.fsi:74	Library/PureList.fss:79	List	split(n:ZZ32): (List[\E\], List[\E\])	False	False	
+A	Library/PureList.fsi:77	Library/PureList.fss:82	List	split(): (List[\E\], List[\E\])	False	False	
+A	Library/QuickCheck.fsi:299	Library/QuickCheck.fss:715	Arbitrary	gen[\T\](): Gen[\T\]	False	False	
+A	Library/Reflect.fsi:50	Library/Reflect.fss:79	GenericType	apply(args:Type...): Type	False	True	not-all
+A	Library/Reflect.fsi:76	Library/Reflect.fss:111	ObjectOrTraitType	getter typeComprises(): Maybe[\Generator[\ObjectOrTraitType\]\]	False	True	all
+A	Library/Reflect.fsi:118	Library/Reflect.fss:192	ArrowType	getter domain(): Type	False	False	
+A	Library/Reflect.fsi:125	Library/Reflect.fss:203	ArrowType	getter range(): Type	False	False	
+A	Library/Reflect.fsi:139	Library/Reflect.fss:217	RestType	getter base(): Type	False	False	
+A	Library/Set.fsi:28	Library/Set.fss:41	Set	minimum():Maybe[\E\]	False	True	all
+A	Library/Set.fsi:29	Library/Set.fss:42	Set	maximum():Maybe[\E\]	False	True	all
+A	Library/Set.fsi:32	Library/Set.fss:47	Set	extractMinimum():Maybe[\(E, Set[\E\])\]	False	True	all
+A	Library/Set.fsi:33	Library/Set.fss:48	Set	extractMaximum():Maybe[\(E, Set[\E\])\]	False	True	all
+A	Library/Set.fsi:34	Library/Set.fss:49	Set	add(x:E):Set[\E\]	False	True	all
+A	Library/Set.fsi:35	Library/Set.fss:50	Set	delete(x:E):Set[\E\]	False	True	all
+A	Library/Set.fsi:36	Library/Set.fss:53	Set	opr UNION(self,t2:Set[\E\]):Set[\E\]	False	True	all
+A	Library/Set.fsi:37	Library/Set.fss:54	Set	opr INTERSECTION(self,t2:Set[\E\]):Set[\E\]	False	True	all
+A	Library/Set.fsi:38	Library/Set.fss:55	Set	opr DIFFERENCE(self,t2:Set[\E\]):Set[\E\]	False	True	all
+A	Library/Set.fsi:40	Library/Set.fss:56	Set	opr SYMDIFF(self,t2:Set[\E\]):Set[\E\]	False	True	all
+A	Library/Set.fsi:41	Library/Set.fss:61	Set	splitAt(e:E):(Set[\E\],Boolean,Set[\E\])	False	True	all
+A	Library/Set.fsi:43	Library/Set.fss:64	Set	opr SUBSETEQ(self, other:Set[\E\]): Boolean	False	True	all
+A	Library/Set.fsi:46	Library/Set.fss:68	Set	opr SETCMP(self, other:Set[\E\]): Comparison	False	True	all
+A	Library/Set.fsi:48	Library/Set.fss:57	Set	concat(t2:Set[\E\]):Set[\E\]	False	True	all
+A	Library/Set.fsi:49	Library/Set.fss:62	Set	concat3(v:E, t2:Set[\E\]):Set[\E\]	False	True	all
+A	Library/Treap.fsi:15	Library/Treap.fss:24	Treap	getter isEmpty(): Boolean	False	True	all
+A	Library/Treap.fsi:18	Library/Treap.fss:26	Treap	getter min(): Treap	False	True	all
+A	Library/Treap.fsi:19	Library/Treap.fss:27	Treap	getter max(): Treap	False	True	all
+A	Library/Treap.fsi:29	Library/Treap.fss:42	Treap	rootKey(defaultKey: ZZ32): ZZ32	False	True	all
+A	Library/Treap.fsi:30	Library/Treap.fss:43	Treap	rootValue(defaultValue: String): String	False	True	all
+A	Library/incomplete/SkipTree.fsi:17	Library/incomplete/SkipTree.fss:22	SkipTree	getter count():ZZ32	False	False	
+A	Library/incomplete/SkipTree.fsi:19	Library/incomplete/SkipTree.fss:24	SkipTree	opr |self| : ZZ32	False	False	
+A	Library/incomplete/SkipTree.fsi:25	Library/incomplete/SkipTree.fss:30	SkipTree	find(querykey : Key) : Maybe[\Value\]	False	False	
+A	Library/incomplete/SkipTree.fsi:33	Library/incomplete/SkipTree.fss:38	SkipTree	insert(newkey : Key, newvalue : Value) : SkipTree[\Key,Value\]	False	False	
+A	Library/incomplete/SkipTree.fsi:45	Library/incomplete/SkipTree.fss:56	SkipTree	verify():()	False	False	
+A	Library/incomplete/basic/Fortress.Standard.fsi:85	Library/incomplete/basic/Fortress.Standard.fss:45	Thread	val(): T	False	False	
+A	Library/incomplete/basic/Fortress.Standard.fsi:86	Library/incomplete/basic/Fortress.Standard.fss:46	Thread	wait(): ()	False	False	
+A	Library/incomplete/basic/Fortress.Standard.fsi:87	Library/incomplete/basic/Fortress.Standard.fss:47	Thread	ready(): Boolean	False	False	
+A	Library/incomplete/basic/Fortress.Standard.fsi:88	Library/incomplete/basic/Fortress.Standard.fss:48	Thread	stop(): () throws Stopped	False	False	
+A	ProjectFortress/BirdyLib/Set.fsi:72	ProjectFortress/BirdyLib/Set.fss:79	Set	opr SUBSETEQ(self, other:Set[\E\]): Boolean	False	False	
+A	ProjectFortress/BirdyLib/Set.fsi:76	ProjectFortress/BirdyLib/Set.fss:82	Set	opr =(self, other:Set[\E\]): Boolean	False	False	
+A	ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi:85	ProjectFortress/LibraryBuiltin/FortressBuiltin.fss:146	RR32	opr juxtaposition	False	False	
+A	ProjectFortress/test_library/Compiled5.a.fsi:15	ProjectFortress/compiler_tests/Compiled5.a.fss:16	T	m(): T	False	False	
+A	ProjectFortress/compiler_tests/TypesInAPI.fsi:14	ProjectFortress/compiler_tests/Compiled5.bk.fss:16	T	m(s: String): ()	False	False	
+A	ProjectFortress/compiler_tests/XXXApiFunctionalMethodOfComprisedObject.fsi:4	ProjectFortress/compiler_tests/XXXApiFunctionalMethodOfComprisedObject.fss:6	Q	num(self): ZZ32	False	True	all
+A	ProjectFortress/demos/DynamicSemantics.fsi:18	ProjectFortress/demos/DynamicSemantics.fss:20	RuntimeValue	getValue(): Value	False	True	all
+A	ProjectFortress/demos/DynamicSemantics.fsi:20	ProjectFortress/demos/DynamicSemantics.fss:21	RuntimeValue	toSource(): String	False	True	all
+A	ProjectFortress/demos/GenomeUtil.fsi:19	ProjectFortress/demos/GenomeUtil.fss:32	ReferenceGenome	nextChunk(): ()	False	False	
+A	ProjectFortress/demos/GenomeUtil.fsi:20	ProjectFortress/demos/GenomeUtil.fss:33	ReferenceGenome	currentChunkRange(): CompactFullRange[\ZZ32\]	False	False	
+A	ProjectFortress/demos/GenomeUtil.fsi:21	ProjectFortress/demos/GenomeUtil.fss:34	ReferenceGenome	getACGT(r: CompactFullRange[\ZZ32\]): String	False	False	
+A	ProjectFortress/demos/GenomeUtil.fsi:22	ProjectFortress/demos/GenomeUtil.fss:35	ReferenceGenome	getColors(r: CompactFullRange[\ZZ32\]): String	False	False	
+A	ProjectFortress/demos/GenomeUtil.fsi:29	ProjectFortress/demos/GenomeUtil.fss:69	ReadList	getReads(): List[\Read\]	False	False	
+A	ProjectFortress/demos/GenomeUtil1y.fsi:19	ProjectFortress/demos/GenomeUtil1y.fss:32	ReferenceGenome	nextChunk(): ()	False	False	
+A	ProjectFortress/demos/GenomeUtil1y.fsi:20	ProjectFortress/demos/GenomeUtil1y.fss:33	ReferenceGenome	currentChunkRange(): CompactFullRange[\ZZ32\]	False	False	
+A	ProjectFortress/demos/GenomeUtil1y.fsi:21	ProjectFortress/demos/GenomeUtil1y.fss:34	ReferenceGenome	getACGT(r: CompactFullRange[\ZZ32\]): String	False	False	
+A	ProjectFortress/demos/GenomeUtil1y.fsi:22	ProjectFortress/demos/GenomeUtil1y.fss:35	ReferenceGenome	getColors(r: CompactFullRange[\ZZ32\]): String	False	False	
+A	ProjectFortress/demos/GenomeUtil1y.fsi:29	ProjectFortress/demos/GenomeUtil1y.fss:69	ReadList	getReads(): List[\Read\]	False	False	
+A	ProjectFortress/demos/GenomeUtil1z.fsi:19	ProjectFortress/demos/GenomeUtil1z.fss:32	ReferenceGenome	nextChunk(): ()	False	False	
+A	ProjectFortress/demos/GenomeUtil1z.fsi:20	ProjectFortress/demos/GenomeUtil1z.fss:33	ReferenceGenome	currentChunkRange(): CompactFullRange[\ZZ32\]	False	False	
+A	ProjectFortress/demos/GenomeUtil1z.fsi:21	ProjectFortress/demos/GenomeUtil1z.fss:34	ReferenceGenome	getACGT(r: CompactFullRange[\ZZ32\]): String	False	False	
+A	ProjectFortress/demos/GenomeUtil1z.fsi:22	ProjectFortress/demos/GenomeUtil1z.fss:35	ReferenceGenome	getColors(r: CompactFullRange[\ZZ32\]): String	False	False	
+A	ProjectFortress/demos/GenomeUtil1z.fsi:29	ProjectFortress/demos/GenomeUtil1z.fss:68	ReadList	getReads(): List[\Read\]	False	False	
+A	ProjectFortress/demos/GenomeUtil2a.fsi:19	ProjectFortress/demos/GenomeUtil2a.fss:32	ReferenceGenome	nextChunk(): ()	False	False	
+A	ProjectFortress/demos/GenomeUtil2a.fsi:20	ProjectFortress/demos/GenomeUtil2a.fss:33	ReferenceGenome	currentChunkRange(): CompactFullRange[\ZZ32\]	False	False	
+A	ProjectFortress/demos/GenomeUtil2a.fsi:21	ProjectFortress/demos/GenomeUtil2a.fss:34	ReferenceGenome	getACGT(r: CompactFullRange[\ZZ32\]): String	False	False	
+A	ProjectFortress/demos/GenomeUtil2a.fsi:22	ProjectFortress/demos/GenomeUtil2a.fss:35	ReferenceGenome	getColors(r: CompactFullRange[\ZZ32\]): String	False	False	
+A	ProjectFortress/demos/GenomeUtil2a.fsi:29	ProjectFortress/demos/GenomeUtil2a.fss:74	ReadList	getReads(): List[\Read\]	False	False	
+A	ProjectFortress/demos/GenomeUtil2b.fsi:32	ProjectFortress/demos/GenomeUtil2b.fss:81	ReadList	getReads(refChunk: ReferenceGenomeChunk): List[\Read\]	False	False	
+A	ProjectFortress/demos/GenomeUtil2c.fsi:32	ProjectFortress/demos/GenomeUtil2c.fss:81	ReadList	getReads(refChunk: ReferenceGenomeChunk): List[\Read\]	False	False	
+A	ProjectFortress/demos/GenomeUtil2d.fsi:32	ProjectFortress/demos/GenomeUtil2d.fss:149	ReadList	getReads(refChunk: ReferenceGenomeChunk): List[\Read\]	False	False	
+A	ProjectFortress/demos/Syntax.fsi:20	ProjectFortress/demos/Syntax.fss:26	Ast	getId(): ZZ32	False	False	
+A	ProjectFortress/demos/Syntax.fsi:22	ProjectFortress/demos/Syntax.fss:27	Ast	toSource(): String	False	False	
+A	ProjectFortress/not_working_library_tests/ComparisonLibrary.fsi:30	ProjectFortress/not_working_library_tests/ComparisonLibrary.fss:64	Comparison	opr <(self, other:Comparison): Boolean	False	True	all
+A	ProjectFortress/not_working_library_tests/MatchErrorBug1.fsi:15	ProjectFortress/not_working_library_tests/MatchErrorBug1.fss:23	StandardMinMax	opr MINMAX(self, other:T): (T,T)	False	False	
+A	ProjectFortress/not_working_library_tests/MatchErrorBug2.fsi:15	ProjectFortress/not_working_library_tests/MatchErrorBug2.fss:23	StandardMinMax	opr MINMAX(self, other:T): (T,T)	False	False	
+A	ProjectFortress/test_library/ApiPostfixExponentOpLib.fsi:7	ProjectFortress/test_library/ApiPostfixExponentOpLib.fss:8	Turned	opr (self)^T: ZZ32	False	False	
+A	ProjectFortress/test_library/RecA.fsi:16	ProjectFortress/test_library/RecA.fss:17	Odd	getter anEven(): Even	False	False	
+A	ProjectFortress/test_library/RecB.fsi:16	ProjectFortress/test_library/RecB.fss:17	Even	getter anOdd(): Odd	False	False	
+A	ProjectFortress/test_library/TestImports1.fsi:15	ProjectFortress/test_library/TestImports1.fss:16	S	myname():String	False	False	
+A	ProjectFortress/test_library/TestImports2.fsi:15	ProjectFortress/test_library/TestImports2.fss:16	S	myname():String	False	False	
+A	ProjectFortress/test_library/TestImports4.fsi:15	ProjectFortress/test_library/TestImports4.fss:16	Trait4	f():String	False	False	
+B	Library/CompilerAlgebra.fsi:17	Library/CompilerAlgebra.fss:18	StandardTotalOrder	opr <(self, other:T): Boolean	True	False	
+B	Library/CompilerAlgebra.fsi:18	Library/CompilerAlgebra.fss:19	StandardTotalOrder	opr >(self, other:T): Boolean	True	False	
+B	Library/CompilerAlgebra.fsi:19	Library/CompilerAlgebra.fss:20	StandardTotalOrder	opr <=(self, other:T): Boolean	True	False	
+B	Library/CompilerAlgebra.fsi:20	Library/CompilerAlgebra.fss:21	StandardTotalOrder	opr >=(self, other:T): Boolean	True	False	
+B	Library/CompilerAlgebra.fsi:21	Library/CompilerAlgebra.fss:22	StandardTotalOrder	opr CMP(self, other:T): TotalComparison	True	False	
+B	Library/CompilerLibrary.fsi:112	Library/CompilerLibrary.fss:302	GeneratorZZ32	getter asString(): String	False	False	
+B	Library/CompilerLibrary.fsi:114	Library/CompilerLibrary.fss:304	GeneratorZZ32	loop(body:ZZ32->()): ()	False	False	
+B	Library/CompilerLibrary.fsi:115	Library/CompilerLibrary.fss:305	GeneratorZZ32	generate(r: ReductionString, body: ZZ32->String): String	False	False	
+B	Library/CompilerLibrary.fsi:116	Library/CompilerLibrary.fss:306	GeneratorZZ32	generate(r: ReductionZZ32, body: ZZ32->ZZ32): ZZ32	False	False	
+B	Library/CompilerLibrary.fsi:117	Library/CompilerLibrary.fss:307	GeneratorZZ32	seqloop(body:ZZ32->()): ()	False	False	
+B	Library/CompilerLibrary.fsi:118	Library/CompilerLibrary.fss:308	GeneratorZZ32	seqgenerate(r: ReductionString, body: ZZ32->String): String	False	False	
+B	Library/CompilerLibrary.fsi:119	Library/CompilerLibrary.fss:309	GeneratorZZ32	seqgenerate(r: ReductionZZ32, body: ZZ32->ZZ32): ZZ32	False	False	
+B	Library/CompilerLibrary.fsi:120	Library/CompilerLibrary.fss:310	GeneratorZZ32	filter(f: ZZ32 -> Boolean): GeneratorZZ32	False	False	
+B	Library/CompilerLibrary.fsi:125	Library/CompilerLibrary.fss:315	SeqGeneratorZZ32	getter asString(): String	False	False	
+B	Library/CompilerLibrary.fsi:126	Library/CompilerLibrary.fss:323	SeqGeneratorZZ32	filter(f: ZZ32 -> Boolean): SeqGeneratorZZ32	False	False	
+B	Library/CompilerLibrary.fsi:142	Library/CompilerLibrary.fss:420	Range	getter lowerBound(): ZZ32	False	False	
+B	Library/CompilerLibrary.fsi:143	Library/CompilerLibrary.fss:421	Range	getter upperBound(): ZZ32	False	False	
+B	Library/CompilerLibrary.fsi:147	Library/CompilerLibrary.fss:447	ReductionString	empty(): String	False	False	
+B	Library/CompilerLibrary.fsi:148	Library/CompilerLibrary.fss:448	ReductionString	join(a: String, b: String): String	False	False	
+B	Library/CompilerLibrary.fsi:152	Library/CompilerLibrary.fss:452	ReductionZZ32	empty(): ZZ32	False	False	
+B	Library/CompilerLibrary.fsi:153	Library/CompilerLibrary.fss:453	ReductionZZ32	join(a: ZZ32, b: ZZ32): ZZ32	False	False	
+B	Library/CompilerLibrary.fsi:227	Library/CompilerLibrary.fss:533	Maybe	filter(f: T -> Condition[\()\]): Maybe[\T\]	False	True	
+B	Library/CompilerLibrary.fsi:273	Library/CompilerLibrary.fss:630	HasRank	rank(): ZZ32	False	False	
+B	Library/Containment.fsi:15	Library/Containment.fss:34	Containment	opr SUBSET(self, other: T): Boolean	False	False	
+B	Library/Containment.fsi:19	Library/Containment.fss:38	Containment	opr SETCMP(self, other: T): Comparison	False	False	
+B	Library/CovariantCollection.fsi:19	Library/CovariantCollection.fss:81	AnyCovColl	dirtyIAF[\R\](a:ImmutableArray[\R,ZZ32\], i:ZZ32): ()	False	False	
+B	Library/CovariantCollection.fsi:28	Library/CovariantCollection.fss:101	CovariantCollection	cata[\R\](e: R, s: (T -> R), a: ((ZZ32, R, R) -> R)): R	False	True	
+B	Library/CovariantCollection.fsi:45	Library/CovariantCollection.fss:119	AnySingleton	getter x(): Any	False	False	
+B	Library/FortressLibrary.fsi:104	Library/FortressLibrary.fss:136	Comparison	getter asString(): String	False	True	
+B	Library/FortressLibrary.fsi:109	Library/FortressLibrary.fss:147	Comparison	opr INVERSE(self): Comparison	False	True	
+B	Library/FortressLibrary.fsi:140	Library/FortressLibrary.fss:182	TotalComparison	opr INVERSE(self): TotalComparison	False	True	
+B	Library/FortressLibrary.fsi:199	Library/FortressLibrary.fss:249	StandardMin	opr MIN(self, other:T): T	False	False	
+B	Library/FortressLibrary.fsi:211	Library/FortressLibrary.fss:261	StandardMax	opr MAX(self, other:T): T	False	False	
+B	Library/FortressLibrary.fsi:223	Library/FortressLibrary.fss:273	StandardMinMax	opr MINMAX(self, other:T): (T,T)	False	False	
+B	Library/FortressLibrary.fsi:272	Library/FortressLibrary.fss:364	AdditiveGroup	opr +(self, other: T): T	False	False	
+B	Library/FortressLibrary.fsi:284	Library/FortressLibrary.fss:376	MultiplicativeRing	getter one(): T	False	False	
+B	Library/FortressLibrary.fsi:285	Library/FortressLibrary.fss:377	MultiplicativeRing	opr TIMES(self, other:T): T	False	False	
+B	Library/FortressLibrary.fsi:288	Library/FortressLibrary.fss:380	MultiplicativeRing	opr ^(self, other:AnyIntegral): T	False	False	
+B	Library/FortressLibrary.fsi:409	Library/FortressLibrary.fss:640	QQ	getter isNaN(): Boolean	False	True	
+B	Library/FortressLibrary.fsi:410	Library/FortressLibrary.fss:641	QQ	getter isInfinite(): Boolean	False	True	
+B	Library/FortressLibrary.fsi:414	Library/FortressLibrary.fss:644	QQ	getter asRR64(): RR64	False	True	
+B	Library/FortressLibrary.fsi:415	Library/FortressLibrary.fss:645	QQ	numerator(self): ZZ	False	True	
+B	Library/FortressLibrary.fsi:416	Library/FortressLibrary.fss:646	QQ	denominator(self): ZZ	False	True	
+B	Library/FortressLibrary.fsi:474	Library/FortressLibrary.fss:755	Integral	getter zero(): I	False	False	
+B	Library/FortressLibrary.fsi:475	Library/FortressLibrary.fss:756	Integral	getter one(): I	False	False	
+B	Library/FortressLibrary.fsi:476	Library/FortressLibrary.fss:769	Integral	opr -(self):I	False	False	
+B	Library/FortressLibrary.fsi:477	Library/FortressLibrary.fss:770	Integral	opr DOTMINUS(self):I	False	False	
+B	Library/FortressLibrary.fsi:478	Library/FortressLibrary.fss:771	Integral	opr =(self,b:I):Boolean	False	False	
+B	Library/FortressLibrary.fsi:479	Library/FortressLibrary.fss:772	Integral	opr +(self,b:I):I	False	False	
+B	Library/FortressLibrary.fsi:480	Library/FortressLibrary.fss:773	Integral	opr DOTPLUS(self,b:I):I	False	False	
+B	Library/FortressLibrary.fsi:481	Library/FortressLibrary.fss:774	Integral	opr -(self,b:I):I	False	False	
+B	Library/FortressLibrary.fsi:482	Library/FortressLibrary.fss:775	Integral	opr DOTMINUS(self,b:I):I	False	False	
+B	Library/FortressLibrary.fsi:483	Library/FortressLibrary.fss:776	Integral	opr DOT(self,b:I):I	False	False	
+B	Library/FortressLibrary.fsi:484	Library/FortressLibrary.fss:777	Integral	opr TIMES(self,b:I):I	False	False	
+B	Library/FortressLibrary.fsi:485	Library/FortressLibrary.fss:778	Integral	opr juxtaposition(self,b:I):I	False	False	
+B	Library/FortressLibrary.fsi:486	Library/FortressLibrary.fss:779	Integral	opr DOTTIMES(self,b:I):I	False	False	
+B	Library/FortressLibrary.fsi:487	Library/FortressLibrary.fss:780	Integral	opr DIV(self,b:I):I	False	False	
+B	Library/FortressLibrary.fsi:488	Library/FortressLibrary.fss:781	Integral	opr REM(self,b:I):I	False	False	
+B	Library/FortressLibrary.fsi:489	Library/FortressLibrary.fss:782	Integral	opr MOD(self,b:I):I	False	False	
+B	Library/FortressLibrary.fsi:490	Library/FortressLibrary.fss:783	Integral	opr GCD(self,b:I):I	False	False	
+B	Library/FortressLibrary.fsi:491	Library/FortressLibrary.fss:784	Integral	opr LCM(self,b:I):I	False	False	
+B	Library/FortressLibrary.fsi:495	Library/FortressLibrary.fss:792	Integral	opr CHOOSE(self,b:I):I	False	False	
+B	Library/FortressLibrary.fsi:496	Library/FortressLibrary.fss:793	Integral	opr BITAND(self,b:I):I	False	False	
+B	Library/FortressLibrary.fsi:497	Library/FortressLibrary.fss:794	Integral	opr BITOR(self,b:I):I	False	False	
+B	Library/FortressLibrary.fsi:498	Library/FortressLibrary.fss:795	Integral	opr BITXOR(self,b:I):I	False	False	
+B	Library/FortressLibrary.fsi:499	Library/FortressLibrary.fss:796	Integral	opr LSHIFT(self,b:AnyIntegral):I	False	False	
+B	Library/FortressLibrary.fsi:500	Library/FortressLibrary.fss:797	Integral	opr RSHIFT(self,b:AnyIntegral):I	False	False	
+B	Library/FortressLibrary.fsi:501	Library/FortressLibrary.fss:798	Integral	opr BITNOT(self):I	False	False	
+B	Library/FortressLibrary.fsi:502	Library/FortressLibrary.fss:799	Integral	opr ^(self, b:AnyIntegral):I	False	False	
+B	Library/FortressLibrary.fsi:503	Library/FortressLibrary.fss:761	Integral	opr /(self, other:I):QQ	False	False	
+B	Library/FortressLibrary.fsi:504	Library/FortressLibrary.fss:759	Integral	numerator(self): ZZ	False	False	
+B	Library/FortressLibrary.fsi:794	Library/FortressLibrary.fss:1300	Contains	opr IN(elt:T, self): Boolean	False	False	
+B	Library/FortressLibrary.fsi:862	Library/FortressLibrary.fss:1375	Generator	generate[\R\](r: Reduction[\R\], body: E->R): R	False	False	
+B	Library/FortressLibrary.fsi:1033	Library/FortressLibrary.fss:1742	Condition	cond[\G\](t: E -> G, e: () -> G): G	False	False	
+B	Library/FortressLibrary.fsi:1066	Library/FortressLibrary.fss:1816	AnyMaybe	getter holds() : Boolean	False	False	
+B	Library/FortressLibrary.fsi:1140	Library/FortressLibrary.fss:1903	AnyUniqueItem	getter holds() : Boolean	False	False	
+B	Library/FortressLibrary.fsi:1353	Library/FortressLibrary.fss:2156	HasRank	rank():ZZ32	False	False	
+B	Library/FortressLibrary.fsi:1419	Library/FortressLibrary.fss:2220	Indexed	getter bounds(): CompactFullRange[\I\]	False	False	
+B	Library/FortressLibrary.fsi:1447	Library/FortressLibrary.fss:2250	Indexed	opr[i:I] : E	False	False	
+B	Library/FortressLibrary.fsi:1459	Library/FortressLibrary.fss:2265	Indexed	opr[r:Range[\I\]] : Indexed[\E,I\]	False	False	
+B	Library/FortressLibrary.fsi:1483	Library/FortressLibrary.fss:2295	ZeroIndexed	opr[r:Range[\ZZ32\]] : ZeroIndexed[\E\]	False	False	
+B	Library/FortressLibrary.fsi:1537	Library/FortressLibrary.fss:2367	MutableIndexed	opr[i:I]:=(v:E) : ()	False	False	
+B	Library/FortressLibrary.fsi:1541	Library/FortressLibrary.fss:2371	MutableIndexed	opr[r:Range[\I\]]:=(v:Indexed[\E,I\]) : ()	False	False	
+B	Library/FortressLibrary.fsi:1572	Library/FortressLibrary.fss:2406	ReadableArray	get(i:I): E	False	False	
+B	Library/FortressLibrary.fsi:1573	Library/FortressLibrary.fss:2407	ReadableArray	init0(i:I, e:E): ()	False	False	
+B	Library/FortressLibrary.fsi:1574	Library/FortressLibrary.fss:2408	ReadableArray	zeroIndices(): CompactFullRange[\I\]	False	False	
+B	Library/FortressLibrary.fsi:1577	Library/FortressLibrary.fss:2411	ReadableArray	offset(i:I): I	False	False	
+B	Library/FortressLibrary.fsi:1579	Library/FortressLibrary.fss:2413	ReadableArray	toIndex(i:I): I	False	False	
+B	Library/FortressLibrary.fsi:1581	Library/FortressLibrary.fss:2416	ReadableArray	opr[r:Range[\I\]] : ReadableArray[\E,I\]	False	False	
+B	Library/FortressLibrary.fsi:1582	Library/FortressLibrary.fss:2417	ReadableArray	opr[_:TrivialOpenRange] : ReadableArray[\E,I\]	False	False	
+B	Library/FortressLibrary.fsi:1583	Library/FortressLibrary.fss:2418	ReadableArray	ivmap[\R\](f:(I,E)->R): ReadableArray[\R, I\]	False	False	
+B	Library/FortressLibrary.fsi:1584	Library/FortressLibrary.fss:2419	ReadableArray	map[\R\](f:E->R): ReadableArray[\R, I\]	False	False	
+B	Library/FortressLibrary.fsi:1589	Library/FortressLibrary.fss:2424	ReadableArray	shift(newOrigin:I):ReadableArray[\E,I\]	False	False	
+B	Library/FortressLibrary.fsi:1594	Library/FortressLibrary.fss:2429	ReadableArray	tabulate(f:I->E):ReadableArray[\E,I\]	False	False	
+B	Library/FortressLibrary.fsi:1595	Library/FortressLibrary.fss:2430	ReadableArray	fill(v:E):ReadableArray[\E,I\]	False	False	
+B	Library/FortressLibrary.fsi:1597	Library/FortressLibrary.fss:2432	ReadableArray	copy():ReadableArray[\E,I\]	False	False	
+B	Library/FortressLibrary.fsi:1601	Library/FortressLibrary.fss:2436	ReadableArray	replica[\U\]():ReadableArray[\U,I\]	False	False	
+B	Library/FortressLibrary.fsi:1608	Library/FortressLibrary.fss:2449	ImmutableArray	opr[r:Range[\I\]] : ImmutableArray[\E,I\]	False	False	
+B	Library/FortressLibrary.fsi:1609	Library/FortressLibrary.fss:2450	ImmutableArray	opr[_:TrivialOpenRange] : ImmutableArray[\E,I\]	False	False	
+B	Library/FortressLibrary.fsi:1610	Library/FortressLibrary.fss:2451	ImmutableArray	ivmap[\R\](f:(I,E)->R): ImmutableArray[\R, I\]	False	False	
+B	Library/FortressLibrary.fsi:1611	Library/FortressLibrary.fss:2452	ImmutableArray	map[\R\](f:E->R): ImmutableArray[\R, I\]	False	False	
+B	Library/FortressLibrary.fsi:1612	Library/FortressLibrary.fss:2453	ImmutableArray	shift(newOrigin:I):ImmutableArray[\E,I\]	False	False	
+B	Library/FortressLibrary.fsi:1613	Library/FortressLibrary.fss:2454	ImmutableArray	tabulate(f:I->E):ImmutableArray[\E,I\]	False	False	
+B	Library/FortressLibrary.fsi:1614	Library/FortressLibrary.fss:2455	ImmutableArray	fill(v:E):ImmutableArray[\E,I\]	False	False	
+B	Library/FortressLibrary.fsi:1615	Library/FortressLibrary.fss:2456	ImmutableArray	copy():ImmutableArray[\E,I\]	False	False	
+B	Library/FortressLibrary.fsi:1616	Library/FortressLibrary.fss:2457	ImmutableArray	replica[\U\]():ImmutableArray[\U,I\]	False	False	
+B	Library/FortressLibrary.fsi:1619	Library/FortressLibrary.fss:2460	ImmutableArray	thaw():Array[\E,I\]	False	False	
+B	Library/FortressLibrary.fsi:1623	Library/FortressLibrary.fss:2465	Array	put(i:I, e:E): ()	False	False	
+B	Library/FortressLibrary.fsi:1628	Library/FortressLibrary.fss:2482	Array	opr[r:Range[\I\]] : Array[\E,I\]	False	False	
+B	Library/FortressLibrary.fsi:1629	Library/FortressLibrary.fss:2483	Array	opr[_:TrivialOpenRange] : Array[\E,I\]	False	False	
+B	Library/FortressLibrary.fsi:1630	Library/FortressLibrary.fss:2484	Array	ivmap[\R\](f:(I,E)->R): Array[\R, I\]	False	False	
+B	Library/FortressLibrary.fsi:1631	Library/FortressLibrary.fss:2485	Array	map[\R\](f:E->R): Array[\R, I\]	False	False	
+B	Library/FortressLibrary.fsi:1632	Library/FortressLibrary.fss:2486	Array	shift(newOrigin:I):Array[\E,I\]	False	False	
+B	Library/FortressLibrary.fsi:1633	Library/FortressLibrary.fss:2487	Array	tabulate(f:I->E):Array[\E,I\]	False	False	
+B	Library/FortressLibrary.fsi:1634	Library/FortressLibrary.fss:2488	Array	fill(v:E):Array[\E,I\]	False	False	
+B	Library/FortressLibrary.fsi:1635	Library/FortressLibrary.fss:2489	Array	assign(f:I->E):Array[\E,I\]	False	False	
+B	Library/FortressLibrary.fsi:1636	Library/FortressLibrary.fss:2490	Array	copy():Array[\E,I\]	False	False	
+B	Library/FortressLibrary.fsi:1637	Library/FortressLibrary.fss:2491	Array	replica[\U\]():Array[\U,I\]	False	False	
+B	Library/FortressLibrary.fsi:1640	Library/FortressLibrary.fss:2494	Array	freeze(): ImmutableArray[\E,I\]	False	False	
+B	Library/FortressLibrary.fsi:1686	Library/FortressLibrary.fss:2568	StandardImmutableArrayType	tabulate(f:I->E):T	False	False	
+B	Library/FortressLibrary.fsi:1687	Library/FortressLibrary.fss:2569	StandardImmutableArrayType	fill(v:E):T	False	False	
+B	Library/FortressLibrary.fsi:1688	Library/FortressLibrary.fss:2571	StandardImmutableArrayType	copy():T	False	False	
+B	Library/FortressLibrary.fsi:1698	Library/FortressLibrary.fss:2593	StandardMutableArrayType	copy():T	False	False	
+B	Library/FortressLibrary.fsi:1719	Library/FortressLibrary.fss:2615	ReadableArray1	getter mutability():String	False	True	
+B	Library/FortressLibrary.fsi:1722	Library/FortressLibrary.fss:2629	ReadableArray1	subarray[\nat b, nat s, nat o\](m: ZZ32): ReadableArray1[\T, b, s\]	False	True	
+B	Library/FortressLibrary.fsi:1891	Library/FortressLibrary.fss:3017	Array2	put(t1:(ZZ32, ZZ32), v:T) : ()	False	False	
+B	Library/FortressLibrary.fsi:1892	Library/FortressLibrary.fss:3018	Array2	get(t1:(ZZ32, ZZ32)):T	False	False	
+B	Library/FortressLibrary.fsi:2070	Library/FortressLibrary.fss:3545	SomeReductionPair	getter outer(): Reduction[\R\]	False	False	
+B	Library/FortressLibrary.fsi:2071	Library/FortressLibrary.fss:3546	SomeReductionPair	getter inner(): Reduction[\R\]	False	False	
+B	Library/FortressLibrary.fsi:2076	Library/FortressLibrary.fss:3551	ReductionPair	getter outer(): ActualReduction[\R,L\]	False	False	
+B	Library/FortressLibrary.fsi:2077	Library/FortressLibrary.fss:3552	ReductionPair	getter inner(): ActualReduction[\R,L\]	False	False	
+B	Library/FortressLibrary.fsi:2084	Library/FortressLibrary.fss:3568	AssociativeReduction	simpleJoin(a:R, b:R): R	False	False	
+B	Library/FortressLibrary.fsi:2110	Library/FortressLibrary.fss:3629	BigOperator	getter reduction(): ActualReduction[\R,L\]	False	False	
+B	Library/FortressLibrary.fsi:2111	Library/FortressLibrary.fss:3630	BigOperator	getter body(): I->R	False	False	
+B	Library/FortressLibrary.fsi:2112	Library/FortressLibrary.fss:3631	BigOperator	getter unwrap(): R->O	False	False	
+B	Library/FortressLibrary.fsi:2318	Library/FortressLibrary.fss:4084	FilterGenerator	getter g(): Generator[\E\]	False	False	
+B	Library/FortressLibrary.fsi:2319	Library/FortressLibrary.fss:4085	FilterGenerator	getter p(): E -> Condition[\()\]	False	False	
+B	Library/FortressLibrary.fsi:2338	Library/FortressLibrary.fss:4275	Range	getter stride(): I	False	False	
+B	Library/FortressLibrary.fsi:2339	Library/FortressLibrary.fss:4276	Range	getter left(): Maybe[\I\]	False	False	
+B	Library/FortressLibrary.fsi:2340	Library/FortressLibrary.fss:4277	Range	getter right(): Maybe[\I\]	False	False	
+B	Library/FortressLibrary.fsi:2341	Library/FortressLibrary.fss:4278	Range	getter extent(): Maybe[\I\]	False	False	
+B	Library/FortressLibrary.fsi:2342	Library/FortressLibrary.fss:4279	Range	getter isEmpty(): Boolean	False	False	
+B	Library/FortressLibrary.fsi:2345	Library/FortressLibrary.fss:4282	Range	truncL(l: I): BoundedRange[\I\]	False	False	
+B	Library/FortressLibrary.fsi:2347	Library/FortressLibrary.fss:4284	Range	flip(): Range[\I\]	False	False	
+B	Library/FortressLibrary.fsi:2348	Library/FortressLibrary.fss:4285	Range	forward(): Range[\I\]	False	False	
+B	Library/FortressLibrary.fsi:2349	Library/FortressLibrary.fss:4286	Range	every(s: I): Range[\I\]	False	False	
+B	Library/FortressLibrary.fsi:2350	Library/FortressLibrary.fss:4287	Range	imposeStride(s:I): Range[\I\]	False	False	
+B	Library/FortressLibrary.fsi:2351	Library/FortressLibrary.fss:4288	Range	atMost(n: I): Range[\I\]	False	False	
+B	Library/FortressLibrary.fsi:2352	Library/FortressLibrary.fss:4289	Range	opr INTERSECTION(self, other: Range[\I\]): Range[\I\]	False	False	
+B	Library/FortressLibrary.fsi:2353	Library/FortressLibrary.fss:4307	Range	narrowToRange(other:Range[\I\]): Range[\I\]	False	False	
+B	Library/FortressLibrary.fsi:2356	Library/FortressLibrary.fss:4310	Range	opr IN(n: I, self): Boolean	False	False	
+B	Library/FortressLibrary.fsi:2357	Library/FortressLibrary.fss:4311	Range	opr CMP(self, other:Range[\I\]): Comparison	False	False	
+B	Library/FortressLibrary.fsi:2358	Library/FortressLibrary.fss:4312	Range	opr FORWARD_CMP(self, other:Range[\I\]): Comparison	False	False	
+B	Library/FortressLibrary.fsi:2359	Library/FortressLibrary.fss:4313	Range	check(): Range[\I\]	False	False	
+B	Library/FortressLibrary.fsi:2360	Library/FortressLibrary.fss:4314	Range	shiftLeft(amount: I): Range[\I\]	True	False	
+B	Library/FortressLibrary.fsi:2361	Library/FortressLibrary.fss:4315	Range	shiftRight(amount: I): Range[\I\]	True	False	
+B	Library/FortressLibrary.fsi:2373	Library/FortressLibrary.fss:4331	OpenRange	forward(): OpenRange[\I\]	False	False	
+B	Library/FortressLibrary.fsi:2392	Library/FortressLibrary.fss:4362	RangeWithExtent	getter extent(): Just[\I\]	False	False	
+B	Library/FortressLibrary.fsi:2400	Library/FortressLibrary.fss:4370	ExtentRange	opr FORWARD_CMP(self, other: Range[\I\]): Comparison	False	False	
+B	Library/FortressLibrary.fsi:2404	Library/FortressLibrary.fss:4377	BoundedRange	getter leftOrRight(): I	False	False	
+B	Library/FortressLibrary.fsi:2405	Library/FortressLibrary.fss:4378	BoundedRange	flip(): BoundedRange[\I\]	False	False	
+B	Library/FortressLibrary.fsi:2406	Library/FortressLibrary.fss:4379	BoundedRange	every(s: I): BoundedRange[\I\]	False	False	
+B	Library/FortressLibrary.fsi:2407	Library/FortressLibrary.fss:4380	BoundedRange	atMost(n: I): FullRange[\I\] where { I extends Index }	False	False	
+B	Library/FortressLibrary.fsi:2408	Library/FortressLibrary.fss:4381	BoundedRange	opr INTERSECTION(self, other: Range[\I\]): BoundedRange[\I\]	False	False	
+B	Library/FortressLibrary.fsi:2410	Library/FortressLibrary.fss:4383	BoundedRange	narrowToRange(other:Range[\I\]): BoundedRange[\I\]	False	False	
+B	Library/FortressLibrary.fsi:2414	Library/FortressLibrary.fss:4387	RangeWithLeft	getter left(): Just[\I\]	False	False	
+B	Library/FortressLibrary.fsi:2422	Library/FortressLibrary.fss:4395	LeftRange	opr FORWARD_CMP(self, other: Range[\I\]): Comparison	False	False	
+B	Library/FortressLibrary.fsi:2426	Library/FortressLibrary.fss:4399	RangeWithRight	getter right(): Just[\I\]	False	False	
+B	Library/FortressLibrary.fsi:2434	Library/FortressLibrary.fss:4407	RightRange	opr FORWARD_CMP(self, other: Range[\I\]): Comparison	False	False	
+B	Library/FortressLibrary.fsi:2438	Library/FortressLibrary.fss:4411	FullRange	getter extent(): Just[\I\]	False	False	
+B	Library/FortressLibrary.fsi:2440	Library/FortressLibrary.fss:4419	FullRange	narrowToRange(other:Range[\I\]): FullRange[\I\]	False	False	
+B	Library/FortressLibrary.fsi:2441	Library/FortressLibrary.fss:4420	FullRange	opr IN(n: I, self): Boolean	False	False	
+B	Library/FortressLibrary.fsi:2443	Library/FortressLibrary.fss:4422	FullRange	opr FORWARD_CMP(self, other: FullRange[\I\]): Comparison	False	False	
+B	Library/FortressLibrary.fsi:2449	Library/FortressLibrary.fss:4428	CompactFullRange	opr |self| : ZZ32	False	False	
+B	Library/FortressLibrary.fsi:2597	Library/FortressLibrary.fss:4610	String	getter size() : ZZ32	False	False	
+B	Library/FortressLibrary.fsi:2601	Library/FortressLibrary.fss:4621	String	getter depth() : ZZ32	False	False	
+B	Library/FortressLibrary.fsi:2602	Library/FortressLibrary.fss:4622	String	getter asFlatString(): String	False	False	
+B	Library/FortressLibrary.fsi:2603	Library/FortressLibrary.fss:4623	String	getter isBalanced(): Boolean	False	False	
+B	Library/FortressLibrary.fsi:2607	Library/FortressLibrary.fss:4627	String	verify() : ()	False	False	
+B	Library/FortressLibrary.fsi:2608	Library/FortressLibrary.fss:4630	String	asDebugStringIndented(indent: ZZ32): String	True	False	
+B	Library/FortressLibrary.fsi:2618	Library/FortressLibrary.fss:4629	String	get(i:ZZ32): Char	True	False	
+B	Library/FortressLibrary.fsi:2624	Library/FortressLibrary.fss:4658	String	uncheckedSubstring(r0: Range[\ZZ32\]) : String	False	False	
+B	Library/FortressLibrary.fsi:2628	Library/FortressLibrary.fss:4662	String	rangeContains(r: Range[\ZZ32\], c: Char) : Boolean	False	False	
+B	Library/FortressLibrary.fsi:2640	Library/FortressLibrary.fss:4663	String	splitWithOffsets(): ZeroIndexed[\(ZZ32, String)\]	False	False	
+B	Library/FortressLibrary.fsi:2641	Library/FortressLibrary.fss:4664	String	split(): Generator[\String\]	False	False	
+B	Library/FortressLibrary.fsi:2644	Library/FortressLibrary.fss:4665	String	balanced(): String	False	False	
+B	Library/FortressLibrary.fsi:2654	Library/FortressLibrary.fss:4690	String	opr ||(self, c:Char):String	False	False	
+B	Library/FortressLibrary.fsi:2665	Library/FortressLibrary.fss:4716	String	writeOn(s: WriteStream): ()	True	False	
+B	Library/FortressLibrary.fsi:2840	Library/FortressLibrary.fss:5088	Generator2	getter seed() : Generator[\ E \]	False	False	
+B	Library/FortressLibrary.fsi:2857	Library/FortressLibrary.fss:5165	RelationalPredicateCondition	relation() : (E, E) -> Boolean	False	False	
+B	Library/FortressLibrary.fsi:2858	Library/FortressLibrary.fss:5166	RelationalPredicateCondition	target() : Generator[\ E \]	False	False	
+B	Library/GeneratorLibrary.fsi:16	Library/GeneratorLibrary.fss:30	Container	opr IN(elt: T, self): Boolean	False	False	
+B	Library/GeneratorLibrary.fsi:24	Library/GeneratorLibrary.fss:59	DefaultGeneratorImplementation	generate[\R extends Any\](r: Reduction[\R\], body: E1->R): R	False	False	
+B	Library/GeneratorLibrary.fsi:27	Library/GeneratorLibrary.fss:74	DefaultGeneratorImplementation	seq(): SequentialGenerator[\E1\]	False	False	
+B	Library/GeneratorLibrary.fsi:50	Library/GeneratorLibrary.fss:169	ReversedGenerator	getter g(): Generator[\E3\]	False	True	
+B	Library/GeneratorLibrary.fsi:79	Library/GeneratorLibrary.fss:198	MappedGenerator	getter g(): Generator[\E6\]	False	True	
+B	Library/GeneratorLibrary.fsi:80	Library/GeneratorLibrary.fss:199	MappedGenerator	getter f(): E6 -> F2	False	True	
+B	Library/GeneratorLibrary.fsi:110	Library/GeneratorLibrary.fss:236	NestedGenerator	getter g(): Generator[\E9\]	False	True	
+B	Library/GeneratorLibrary.fsi:111	Library/GeneratorLibrary.fss:237	NestedGenerator	getter f(): E9 -> Generator[\F5\]	False	True	
+B	Library/GeneratorLibrary.fsi:145	Library/GeneratorLibrary.fss:290	PairGenerator	getter e(): Generator[\E12\]	False	True	
+B	Library/GeneratorLibrary.fsi:146	Library/GeneratorLibrary.fss:291	PairGenerator	getter f(): Generator[\F8\]	False	True	
+B	Library/GeneratorLibrary.fsi:172	Library/GeneratorLibrary.fss:321	FilterGenerator	getter g(): Generator[\E15\]	False	True	
+B	Library/GeneratorLibrary.fsi:173	Library/GeneratorLibrary.fss:322	FilterGenerator	getter p(): E15 -> Condition[\()\]	False	True	
+B	Library/GeneratorLibrary.fsi:210	Library/GeneratorLibrary.fss:365	GeneralReduction	lift(x: B): R	False	False	
+B	Library/GeneratorLibrary.fsi:211	Library/GeneratorLibrary.fss:366	GeneralReduction	finish(y: R): F21	False	False	
+B	Library/GeneratorLibrary.fsi:287	Library/GeneratorLibrary.fss:442	BigOperator	getter body(): I->B	False	False	
+B	Library/GeneratorLibrary.fsi:288	Library/GeneratorLibrary.fss:443	BigOperator	getter reduction(): GeneralReduction[\B,R,F25\]	False	False	
+B	Library/GeneratorLibrary.fsi:289	Library/GeneratorLibrary.fss:444	BigOperator	getter unwrap(): F25->O	False	False	
+B	Library/IntMap.fsi:23	Library/IntMap.fss:27	IntMap	getter isEmpty(): Boolean	False	True	
+B	Library/IntMap.fsi:24	Library/IntMap.fss:28	IntMap	getter asDebugString(): String	False	True	
+B	Library/IntMap.fsi:25	Library/IntMap.fss:29	IntMap	getter asString(): String	False	True	
+B	Library/IntMap.fsi:26	Library/IntMap.fss:30	IntMap	asDot(pre:String): String	False	True	
+B	Library/IntMap.fsi:27	Library/IntMap.fss:36	IntMap	dotLabel(pre:String): String	False	True	
+B	Library/IntMap.fsi:34	Library/IntMap.fss:42	IntMap	member(x: ZZ64): Maybe[\Val\]	False	True	
+B	Library/IntMap.fsi:35	Library/IntMap.fss:45	IntMap	member(x: ZZ64, v: Val): Val	False	True	
+B	Library/IntMap.fsi:36	Library/IntMap.fss:47	IntMap	minimum(): Maybe[\(ZZ64, Val)\]	False	True	
+B	Library/IntMap.fsi:37	Library/IntMap.fss:48	IntMap	deleteMinimum(): IntMap[\Val\]	False	True	
+B	Library/IntMap.fsi:38	Library/IntMap.fss:49	IntMap	extractMinimum(): Maybe[\(ZZ64, Val, IntMap[\Val\])\]	False	True	
+B	Library/IntMap.fsi:39	Library/IntMap.fss:50	IntMap	maximum(): Maybe[\(ZZ64, Val)\]	False	True	
+B	Library/IntMap.fsi:40	Library/IntMap.fss:51	IntMap	deleteMaximum(): IntMap[\Val\]	False	True	
+B	Library/IntMap.fsi:41	Library/IntMap.fss:52	IntMap	extractMaximum(): Maybe[\(ZZ64, Val, IntMap[\Val\])\]	False	True	
+B	Library/IntMap.fsi:42	Library/IntMap.fss:55	IntMap	add(k: ZZ64, v: Val): NonEmptyIntMap[\Val\]	False	True	
+B	Library/IntMap.fsi:45	Library/IntMap.fss:66	IntMap	delete(k: ZZ64): IntMap[\Val\]	False	True	
+B	Library/IntMap.fsi:46	Library/IntMap.fss:75	IntMap	updateWith(f: Maybe[\Val\] -> Maybe[\Val\], k: ZZ64): IntMap[\Val\]	False	True	
+B	Library/IntMap.fsi:48	Library/IntMap.fss:80	IntMap	opr UPLUS(self, other: IntMap[\Val\]): IntMap[\Val\]	False	True	
+B	Library/IntMap.fsi:49	Library/IntMap.fss:83	IntMap	union(f: (ZZ64, Val, Val) -> Val, other: IntMap[\Val\]): IntMap[\Val\]	False	True	
+B	Library/IntMap.fsi:50	Library/IntMap.fss:88	IntMap	intersection[\V, R\](f: (ZZ64, Val, V) -> R, other: IntMap[\V\]): IntM	False	True	
+B	Library/IntMap.fsi:51	Library/IntMap.fss:94	IntMap	opr SYMDIFF(self, other: IntMap[\Val\]): IntMap[\Val\]	False	True	
+B	Library/IntMap.fsi:55	Library/IntMap.fss:118	IntMap	mapFilter[\Result\](f: (ZZ64, Val) -> Maybe[\Result\]): IntMap[\Result	False	True	
+B	Library/IntMap.fsi:56	Library/IntMap.fss:119	IntMap	map[\R\](f:(ZZ64,Val)->R): IntMap[\R\]	False	True	
+B	Library/IntMap.fsi:66	Library/IntMap.fss:230	NonEmptyIntMap	getter topKey(): ZZ64	False	True	
+B	Library/IntMap.fsi:68	Library/IntMap.fss:232	NonEmptyIntMap	minimum(): Just[\(ZZ64, Val)\]	False	True	
+B	Library/IntMap.fsi:69	Library/IntMap.fss:233	NonEmptyIntMap	extractMinimum(): Just[\(ZZ64, Val, IntMap[\Val\])\]	False	True	
+B	Library/IntMap.fsi:70	Library/IntMap.fss:234	NonEmptyIntMap	maximum(): Just[\(ZZ64, Val)\]	False	True	
+B	Library/IntMap.fsi:71	Library/IntMap.fss:235	NonEmptyIntMap	extractMaximum(): Just[\(ZZ64, Val, IntMap[\Val\])\]	False	True	
+B	Library/IntMap.fsi:73	Library/IntMap.fss:241	NonEmptyIntMap	opr UPLUS(self, other: IntMap[\Val\]): NonEmptyIntMap[\Val\]	False	True	
+B	Library/IntMap.fsi:74	Library/IntMap.fss:244	NonEmptyIntMap	union(f: (ZZ64, Val, Val) -> Val, other: IntMap[\Val\]): NonEmptyIntMa	False	True	
+B	Library/List.fsi:79	Library/List.fss:116	List	getter extractLeft(): Maybe[\(E,List[\E\])\]	False	False	
+B	Library/List.fsi:80	Library/List.fss:117	List	getter extractRight(): Maybe[\(List[\E\],E)\]	False	False	
+B	Library/List.fsi:84	Library/List.fss:123	List	opr ||(self, other:List[\E\]): List[\E\]	False	False	
+B	Library/List.fsi:90	Library/List.fss:137	List	addLeft(e:E):List[\E\]	False	False	
+B	Library/List.fsi:91	Library/List.fss:138	List	addRight(e:E):List[\E\]	False	False	
+B	Library/List.fsi:94	Library/List.fss:141	List	take(n:ZZ32): List[\E\]	False	False	
+B	Library/List.fsi:97	Library/List.fss:144	List	drop(n:ZZ32): List[\E\]	False	False	
+B	Library/List.fsi:98	Library/List.fss:145	List	opr [n:ZZ32]: E	False	False	
+B	Library/List.fsi:102	Library/List.fss:157	List	split(n:ZZ32): (List[\E\], List[\E\])	False	False	
+B	Library/List.fsi:105	Library/List.fss:160	List	split(): (List[\E\], List[\E\])	False	False	
+B	Library/PrefixMap.fsi:38	Library/PrefixMap.fss:43	PrefixMap	getter size(): ZZ32	False	False	
+B	Library/PrefixMap.fsi:39	Library/PrefixMap.fss:44	PrefixMap	content(): Maybe[\V\]	False	False	
+B	Library/PrefixMap.fsi:40	Library/PrefixMap.fss:45	PrefixMap	children(): Map[\E, PrefixMap[\E, F, V\]\]	False	False	
+B	Library/PrefixSet.fsi:40	Library/PrefixSet.fss:50	PrefixSet	getter size(): ZZ32	False	False	
+B	Library/PrefixSet.fsi:43	Library/PrefixSet.fss:54	PrefixSet	isMember(): Boolean	False	False	
+B	Library/PrefixSet.fsi:44	Library/PrefixSet.fss:55	PrefixSet	children(): Map[\E, PrefixSet[\E, F\]\]	False	False	
+B	Library/PureList.fsi:69	Library/PureList.fss:67	List	opr [n:ZZ32]: E	False	False	
+B	Library/QuickCheck.fsi:59	Library/QuickCheck.fss:81	AnyGen	generate(c:TestContext): Any	True	False	
+B	Library/QuickCheck.fsi:91	Library/QuickCheck.fss:113	Gen	generate(c:TestContext): T	True	False	
+B	Library/QuickCheck.fsi:110	Library/QuickCheck.fss:132	GenGenerator	fromGenerator(obj:Generator[\E\]): T	True	False	
+B	Library/QuickCheck.fsi:333	Library/QuickCheck.fss:793	TestStatus	getter asString(): String	True	True	
+B	Library/QuickCheck.fsi:335	Library/QuickCheck.fss:795	TestStatus	opr AND(self, rhs:TestStatus): TestStatus	True	True	
+B	Library/QuickCheck.fsi:336	Library/QuickCheck.fss:796	TestStatus	opr OR(self, rhs:TestStatus): TestStatus	True	True	
+B	Library/QuickCheck.fsi:390	Library/QuickCheck.fss:853	Testable	run(arg:P): TestResult	True	False	
+B	Library/QuickCheck.fsi:454	Library/QuickCheck.fss:1002	PrefixJuxt	opr juxtaposition(self, prop:Testable[\()\]): Testable[\()\]	True	False	
+B	Library/Random.fsi:15	Library/Random.fss:16	AnyRandomGen	distributed[\U\](dist:RandomDistribution[\U\]): RandomGen[\U\]	True	False	
+B	Library/Random.fsi:31	Library/Random.fss:32	RandomGen	getter min(): Maybe[\T\]	True	False	
+B	Library/Random.fsi:35	Library/Random.fss:36	RandomGen	getter max(): Maybe[\T\]	True	False	
+B	Library/Random.fsi:41	Library/Random.fss:42	RandomGen	random(): T	True	False	
+B	Library/Random.fsi:63	Library/Random.fss:75	AnySeededRandomGen	perturbed(perturbvec:Generator[\ZZ32\]): AnySeededRandomGen	True	False	
+B	Library/Random.fsi:64	Library/Random.fss:76	AnySeededRandomGen	perturbed(perturbvec:ZZ32...): AnySeededRandomGen	True	False	
+B	Library/Random.fsi:76	Library/Random.fss:88	SeededRandomGen	getter seedSize(): ZZ32	True	False	
+B	Library/Random.fsi:87	Library/Random.fss:99	SeededRandomGen	reseed(seedvec:Indexed[\Seed,ZZ32\]): SeededRandomGen[\T,Seed\]	True	False	
+B	Library/Random.fsi:114	Library/Random.fss:126	SeededRandomGen	perturbed(perturbvec:Generator[\ZZ32\]): SeededRandomGen[\T,Seed\]	True	False	
+B	Library/Random.fsi:130	Library/Random.fss:143	RandomDistribution	min[\T extends Integral[\T\]\](gen:RandomGen[\T\]): Maybe[\U\]	True	False	
+B	Library/Random.fsi:132	Library/Random.fss:145	RandomDistribution	max[\T extends Integral[\T\]\](gen:RandomGen[\T\]): Maybe[\U\]	True	False	
+B	Library/Random.fsi:138	Library/Random.fss:151	RandomDistribution	generate[\T extends Integral[\T\]\](gen:RandomGen[\T\]): U	True	False	
+B	Library/RangeInternals.fsi:49	Library/RangeInternals.fss:183	ScalarRange	truncL(l: ZZ32): BoundedScalarRange	False	False	
+B	Library/RangeInternals.fsi:51	Library/RangeInternals.fss:185	ScalarRange	flip(): ScalarRange	False	False	
+B	Library/RangeInternals.fsi:52	Library/RangeInternals.fss:186	ScalarRange	every(s: ZZ32): ScalarRange	False	False	
+B	Library/RangeInternals.fsi:53	Library/RangeInternals.fss:187	ScalarRange	imposeStride(s: ZZ32): ScalarRange	False	False	
+B	Library/RangeInternals.fsi:54	Library/RangeInternals.fss:188	ScalarRange	atMost(n: ZZ32): ScalarRange	False	False	
+B	Library/RangeInternals.fsi:59	Library/RangeInternals.fss:191	ScalarRange	intersectWithExtent(e: ExtentScalarRange): ScalarRangeWithExtent	False	False	
+B	Library/RangeInternals.fsi:68	Library/RangeInternals.fss:215	Range2D	getter range1(): ScalarRange	False	False	
+B	Library/RangeInternals.fsi:69	Library/RangeInternals.fss:216	Range2D	getter range2(): ScalarRange	False	False	
+B	Library/RangeInternals.fsi:72	Library/RangeInternals.fss:220	Range2D	every(s_i: ZZ32, s_j: ZZ32): Range2D	False	False	
+B	Library/RangeInternals.fsi:88	Library/RangeInternals.fss:264	ActualRange2D	getter range1(): Scalar1	False	False	
+B	Library/RangeInternals.fsi:89	Library/RangeInternals.fss:265	ActualRange2D	getter range2(): Scalar2	False	False	
+B	Library/RangeInternals.fsi:93	Library/RangeInternals.fss:270	ActualRange2D	recombine(a: Scalar1, b: Scalar2): T	False	False	
+B	Library/RangeInternals.fsi:100	Library/RangeInternals.fss:277	Range3D	getter range1(): ScalarRange	False	False	
+B	Library/RangeInternals.fsi:101	Library/RangeInternals.fss:278	Range3D	getter range2(): ScalarRange	False	False	
+B	Library/RangeInternals.fsi:102	Library/RangeInternals.fss:279	Range3D	getter range3(): ScalarRange	False	False	
+B	Library/RangeInternals.fsi:106	Library/RangeInternals.fss:285	Range3D	every(s_i: ZZ32, s_j: ZZ32, s_k: ZZ32): Range3D	False	False	
+B	Library/RangeInternals.fsi:122	Library/RangeInternals.fss:335	ActualRange3D	getter range1(): Scalar1	False	False	
+B	Library/RangeInternals.fsi:123	Library/RangeInternals.fss:336	ActualRange3D	getter range2(): Scalar2	False	False	
+B	Library/RangeInternals.fsi:124	Library/RangeInternals.fss:337	ActualRange3D	getter range3(): Scalar3	False	False	
+B	Library/RangeInternals.fsi:128	Library/RangeInternals.fss:346	ActualRange3D	recombine(a: Scalar1, b: Scalar2, c: Scalar3): T	False	False	
+B	Library/RangeInternals.fsi:250	Library/RangeInternals.fss:593	BoundedScalarRange	flip(): BoundedScalarRange	False	False	
+B	Library/RangeInternals.fsi:251	Library/RangeInternals.fss:594	BoundedScalarRange	every(s: ZZ32): BoundedScalarRange	False	False	
+B	Library/RangeInternals.fsi:252	Library/RangeInternals.fss:595	BoundedScalarRange	atMost(n: ZZ32): FullScalarRange	False	False	
+B	Library/RangeInternals.fsi:260	Library/RangeInternals.fss:640	BoundedScalarRange	nonemptyUpwardIntersectionWithPoint(other: BoundedScalarRange, resultS	False	False	
+B	Library/RangeInternals.fsi:419	Library/RangeInternals.fss:1042	FullScalarRange	forward(): FullScalarRange	False	False	
+B	Library/Stream.fsi:20	Library/Stream.fss:21	Closeable	close():()	False	False	
+B	Library/Stream.fsi:24	Library/Stream.fss:25	FileStream	getter fileName():String	False	False	
+B	Library/Stream.fsi:28	Library/Stream.fss:29	Consumable	consume():()	False	False	
+B	Library/Stream.fsi:29	Library/Stream.fss:30	Consumable	whenUnconsumed():()	False	False	
+B	Library/Stream.fsi:39	Library/Stream.fss:39	WriteStream	write(c:Char):()	True	False	
+B	Library/Stream.fsi:40	Library/Stream.fss:38	WriteStream	write(s:String):()	True	False	
+B	Library/Stream.fsi:64	Library/Stream.fss:74	WriteStream	flush():()	True	False	
+B	Library/Stream.fsi:67	Library/Stream.fss:76	WriteStream	close():()	True	False	
+B	ProjectFortress/BirdyLib/Comparison.fsi:21	ProjectFortress/BirdyLib/Comparison.fss:24	StandardTotalOrder	opr <(self, other:T): Boolean	True	False	
+B	ProjectFortress/BirdyLib/Comparison.fsi:22	ProjectFortress/BirdyLib/Comparison.fss:25	StandardTotalOrder	opr >(self, other:T): Boolean	True	False	
+B	ProjectFortress/BirdyLib/Comparison.fsi:23	ProjectFortress/BirdyLib/Comparison.fss:26	StandardTotalOrder	opr =(self, other:T): Boolean	True	False	
+B	ProjectFortress/BirdyLib/Comparison.fsi:24	ProjectFortress/BirdyLib/Comparison.fss:27	StandardTotalOrder	opr <=(self, other:T): Boolean	True	False	
+B	ProjectFortress/BirdyLib/Comparison.fsi:25	ProjectFortress/BirdyLib/Comparison.fss:28	StandardTotalOrder	opr >=(self, other:T): Boolean	True	False	
+B	ProjectFortress/BirdyLib/Comparison.fsi:26	ProjectFortress/BirdyLib/Comparison.fss:29	StandardTotalOrder	opr CMP(self, other:T): Comparison	True	False	
+B	ProjectFortress/BirdyLib/FileSupport.fsi:23	ProjectFortress/BirdyLib/FileSupport.fss:29	Closeable	close():()	False	False	
+B	ProjectFortress/BirdyLib/FileSupport.fsi:27	ProjectFortress/BirdyLib/FileSupport.fss:33	FileStream	getter fileName():String	False	False	
+B	ProjectFortress/BirdyLib/FileSupport.fsi:31	ProjectFortress/BirdyLib/FileSupport.fss:37	Consumable	consume():()	False	False	
+B	ProjectFortress/BirdyLib/FileSupport.fsi:32	ProjectFortress/BirdyLib/FileSupport.fss:38	Consumable	whenUnconsumed():()	False	False	
+B	ProjectFortress/BirdyLib/FileSupport.fsi:39	ProjectFortress/BirdyLib/FileSupport.fss:45	ReadStream	getter eof():Boolean	False	False	
+B	ProjectFortress/BirdyLib/FileSupport.fsi:44	ProjectFortress/BirdyLib/FileSupport.fss:50	ReadStream	getter ready():Boolean	False	False	
+B	ProjectFortress/BirdyLib/FileSupport.fsi:64	ProjectFortress/BirdyLib/FileSupport.fss:70	ReadStream	uncheckedReadLine():String	False	False	
+B	ProjectFortress/BirdyLib/FileSupport.fsi:66	ProjectFortress/BirdyLib/FileSupport.fss:72	ReadStream	uncheckedReadChar():Character	False	False	
+B	ProjectFortress/BirdyLib/FileSupport.fsi:68	ProjectFortress/BirdyLib/FileSupport.fss:79	ReadStream	uncheckedRead(k:ZZ32):String	False	False	
+B	ProjectFortress/BirdyLib/GenomeUtil2c.fsi:33	ProjectFortress/BirdyLib/GenomeUtil2c.fss:107	ReadList	getReads(refChunk: ReferenceGenomeChunk): List[\Read\]	False	False	
+B	ProjectFortress/BirdyLib/List.fsi:23	ProjectFortress/BirdyLib/List.fss:31	List	getter isEmpty():Boolean	False	False	
+B	ProjectFortress/BirdyLib/List.fsi:24	ProjectFortress/BirdyLib/List.fss:40	List	extractLeft(): Maybe[\(E,List[\E\])\]	False	False	
+B	ProjectFortress/BirdyLib/List.fsi:25	ProjectFortress/BirdyLib/List.fss:41	List	extractRight(): Maybe[\(List[\E\],E)\]	False	False	
+B	ProjectFortress/BirdyLib/List.fsi:27	ProjectFortress/BirdyLib/List.fss:33	List	getValWithDefault(x: E):E	False	False	
+B	ProjectFortress/BirdyLib/List.fsi:28	ProjectFortress/BirdyLib/List.fss:34	List	getLeftChild():List[\E\]	False	False	
+B	ProjectFortress/BirdyLib/List.fsi:29	ProjectFortress/BirdyLib/List.fss:35	List	getRightChild():List[\E\]	False	False	
+B	ProjectFortress/BirdyLib/List.fsi:30	ProjectFortress/BirdyLib/List.fss:36	List	generate[\R extends Any\](r: Reduction[\R\], body: E->R): R	False	False	
+B	ProjectFortress/BirdyLib/List.fsi:31	ProjectFortress/BirdyLib/List.fss:42	List	addLeft(e:E):List[\E\]	False	False	
+B	ProjectFortress/BirdyLib/List.fsi:32	ProjectFortress/BirdyLib/List.fss:43	List	addRight(e:E):List[\E\]	False	False	
+B	ProjectFortress/BirdyLib/List.fsi:35	ProjectFortress/BirdyLib/List.fss:38	List	left():Maybe[\E\]	False	False	
+B	ProjectFortress/BirdyLib/List.fsi:36	ProjectFortress/BirdyLib/List.fss:39	List	right():Maybe[\E\]	False	False	
+B	ProjectFortress/BirdyLib/List.fsi:37	ProjectFortress/BirdyLib/List.fss:44	List	opr | self | : ZZ32	False	False	
+B	ProjectFortress/BirdyLib/List.fsi:38	ProjectFortress/BirdyLib/List.fss:45	List	concat(t2:List[\E\]):List[\E\]	False	False	
+B	ProjectFortress/BirdyLib/List.fsi:39	ProjectFortress/BirdyLib/List.fss:48	List	splitIndex(x:ZZ32):(List[\E\],List[\E\])	False	False	
+B	ProjectFortress/BirdyLib/List.fsi:40	ProjectFortress/BirdyLib/List.fss:49	List	concat3(v:E, t2:List[\E\]):List[\E\]	False	False	
+B	ProjectFortress/BirdyLib/Map.fsi:32	ProjectFortress/BirdyLib/Map.fss:37	Map	getter isEmpty(): Boolean	False	False	
+B	ProjectFortress/BirdyLib/Map.fsi:33	ProjectFortress/BirdyLib/Map.fss:38	Map	getter asDebugString(): String	False	False	
+B	ProjectFortress/BirdyLib/Map.fsi:35	ProjectFortress/BirdyLib/Map.fss:39	Map	seqgen[\R extends Any\](r: Reduction[\R\], body: (Key,Val)->R): R	False	False	
+B	ProjectFortress/BirdyLib/Map.fsi:36	ProjectFortress/BirdyLib/Map.fss:40	Map	generate[\R extends Any\](r: Reduction[\R\], body: (Key,Val)->R): R	False	False	
+B	ProjectFortress/BirdyLib/Map.fsi:37	ProjectFortress/BirdyLib/Map.fss:41	Map	ivgen[\R extends Any\](i0: ZZ32, r: Reduction[\R\], body: (ZZ32,(Key,V	False	False	
+B	ProjectFortress/BirdyLib/Map.fsi:38	ProjectFortress/BirdyLib/Map.fss:44	Map	dom(self): Set[\Key\]	False	False	
+B	ProjectFortress/BirdyLib/Map.fsi:43	ProjectFortress/BirdyLib/Map.fss:52	Map	getLeftChild(): Map[\Key, Val\]	False	False	
+B	ProjectFortress/BirdyLib/Map.fsi:44	ProjectFortress/BirdyLib/Map.fss:53	Map	getRightChild(): Map[\Key, Val\]	False	False	
+B	ProjectFortress/BirdyLib/Map.fsi:47	ProjectFortress/BirdyLib/Map.fss:56	Map	mem(k: Key): Map[\Key, Val\]	False	False	
+B	ProjectFortress/BirdyLib/Map.fsi:50	ProjectFortress/BirdyLib/Map.fss:101	Map	minimum(): Maybe[\(Key, Val)\]	False	False	
+B	ProjectFortress/BirdyLib/Map.fsi:52	ProjectFortress/BirdyLib/Map.fss:104	Map	extractMinimum(): Maybe[\(Key, Val, Map[\Key, Val\])\]	False	False	
+B	ProjectFortress/BirdyLib/Map.fsi:53	ProjectFortress/BirdyLib/Map.fss:105	Map	maximum(): Maybe[\(Key, Val)\]	False	False	
+B	ProjectFortress/BirdyLib/Map.fsi:55	ProjectFortress/BirdyLib/Map.fss:108	Map	extractMaximum(): Maybe[\(Key, Val, Map[\Key, Val\])\]	False	False	
+B	ProjectFortress/BirdyLib/Map.fsi:56	ProjectFortress/BirdyLib/Map.fss:111	Map	add(k: Key, v: Val): Map[\Key, Val\]	False	False	
+B	ProjectFortress/BirdyLib/Map.fsi:57	ProjectFortress/BirdyLib/Map.fss:113	Map	update(k: Key, v: Val): Map[\Key, Val\]	False	False	
+B	ProjectFortress/BirdyLib/Map.fsi:58	ProjectFortress/BirdyLib/Map.fss:115	Map	delete(k: Key): Map[\Key, Val\]	False	False	
+B	ProjectFortress/BirdyLib/Map.fsi:59	ProjectFortress/BirdyLib/Map.fss:122	Map	updateWith(f: Maybe[\Val\]->Maybe[\Val\], k: Key): Map[\Key, Val\]	False	False	
+B	ProjectFortress/BirdyLib/Map.fsi:61	ProjectFortress/BirdyLib/Map.fss:127	Map	opr UPLUS(self, other: Map[\Key, Val\]): Map[\Key, Val\]	False	False	
+B	ProjectFortress/BirdyLib/Map.fsi:62	ProjectFortress/BirdyLib/Map.fss:130	Map	union(f: (Key, Val, Val)->Val, other: Map[\Key, Val\]): Map[\Key, Val\	False	False	
+B	ProjectFortress/BirdyLib/Map.fsi:63	ProjectFortress/BirdyLib/Map.fss:131	Map	splitAt(k: Key): (Map[\Key, Val\], Maybe[\Val\], Map[\Key, Val\])	False	False	
+B	ProjectFortress/BirdyLib/Map.fsi:64	ProjectFortress/BirdyLib/Map.fss:133	Map	balancedDelete(r: Map[\Key, Val\]): Map[\Key, Val\]	False	False	
+B	ProjectFortress/BirdyLib/Map.fsi:65	ProjectFortress/BirdyLib/Map.fss:134	Map	balancedAdd(k: Key, v: Val, left: Map[\Key, Val\], right: Map[\Key, Va	False	False	
+B	ProjectFortress/BirdyLib/Map.fsi:66	ProjectFortress/BirdyLib/Map.fss:135	Map	concat(t2: Map[\Key, Val\]): Map[\Key, Val\]	False	False	
+B	ProjectFortress/BirdyLib/Map.fsi:67	ProjectFortress/BirdyLib/Map.fss:136	Map	concat3(k: Key, v: Val, t2: Map[\Key, Val\]): Map[\Key, Val\]	False	False	
+B	ProjectFortress/BirdyLib/Map.fsi:68	ProjectFortress/BirdyLib/Map.fss:153	Map	combine[\That extends { Object}, Result extends { Object }\](f: (Key, 	False	False	
+B	ProjectFortress/BirdyLib/Map.fsi:73	ProjectFortress/BirdyLib/Map.fss:163	Map	mapFilter[\Result extends { Object }\](f: (Key, Val)->Maybe[\Result\])	False	False	
+B	ProjectFortress/BirdyLib/Maybe.fsi:20	ProjectFortress/BirdyLib/Maybe.fss:29	Maybe	extract(self): T throws NothingInHere	True	True	
+B	ProjectFortress/BirdyLib/Set.fsi:33	ProjectFortress/BirdyLib/Set.fss:34	Set	getter isEmpty(): Boolean	False	False	
+B	ProjectFortress/BirdyLib/Set.fsi:36	ProjectFortress/BirdyLib/Set.fss:36	Set	seqgen[\R extends Any\](r: Reduction[\R\], body: E->R): R	False	False	
+B	ProjectFortress/BirdyLib/Set.fsi:37	ProjectFortress/BirdyLib/Set.fss:37	Set	ivgen[\R extends Any\](i0:ZZ32, r: Reduction[\R\], body: (ZZ32,E)->R):	False	False	
+B	ProjectFortress/BirdyLib/Set.fsi:39	ProjectFortress/BirdyLib/Set.fss:40	Set	getValWithDefault(x: E):E	False	False	
+B	ProjectFortress/BirdyLib/Set.fsi:40	ProjectFortress/BirdyLib/Set.fss:41	Set	getLeftChild():Set[\E\]	False	False	
+B	ProjectFortress/BirdyLib/Set.fsi:41	ProjectFortress/BirdyLib/Set.fss:42	Set	getRightChild():Set[\E\]	False	False	
+B	ProjectFortress/BirdyLib/Set.fsi:42	ProjectFortress/BirdyLib/Set.fss:43	Set	showTree():String	False	False	
+B	ProjectFortress/BirdyLib/Set.fsi:43	ProjectFortress/BirdyLib/Set.fss:48	Set	indexOfI(i:ZZ32, x:E): Maybe[\ZZ32\]	False	False	
+B	ProjectFortress/BirdyLib/Set.fsi:45	ProjectFortress/BirdyLib/Set.fss:62	Set	opr | self | : ZZ32	False	False	
+B	ProjectFortress/BirdyLib/Set.fsi:49	ProjectFortress/BirdyLib/Set.fss:51	Set	minimum():Maybe[\E\]	False	False	
+B	ProjectFortress/BirdyLib/Set.fsi:50	ProjectFortress/BirdyLib/Set.fss:52	Set	maximum():Maybe[\E\]	False	False	
+B	ProjectFortress/BirdyLib/Set.fsi:51	ProjectFortress/BirdyLib/Set.fss:57	Set	extractMinimum():Maybe[\(E, Set[\E\])\]	False	False	
+B	ProjectFortress/BirdyLib/Set.fsi:52	ProjectFortress/BirdyLib/Set.fss:58	Set	extractMaximum():Maybe[\(E, Set[\E\])\]	False	False	
+B	ProjectFortress/BirdyLib/Set.fsi:55	ProjectFortress/BirdyLib/Set.fss:59	Set	add(x:E):Set[\E\]	False	False	
+B	ProjectFortress/BirdyLib/Set.fsi:56	ProjectFortress/BirdyLib/Set.fss:60	Set	delete(x:E):Set[\E\]	False	False	
+B	ProjectFortress/BirdyLib/Set.fsi:57	ProjectFortress/BirdyLib/Set.fss:46	Set	opr IN(x:E, self):Boolean	False	False	
+B	ProjectFortress/BirdyLib/Set.fsi:59	ProjectFortress/BirdyLib/Set.fss:61	Set	balancedDelete(r:Set[\E\]):Set[\E\]	False	False	
+B	ProjectFortress/BirdyLib/Set.fsi:60	ProjectFortress/BirdyLib/Set.fss:49	Set	generate[\R extends Any\](r: Reduction[\R\], body: E->R): R	False	False	
+B	ProjectFortress/BirdyLib/Set.fsi:62	ProjectFortress/BirdyLib/Set.fss:63	Set	opr UNION(self,t2:Set[\E\]):Set[\E\]	False	False	
+B	ProjectFortress/BirdyLib/Set.fsi:63	ProjectFortress/BirdyLib/Set.fss:64	Set	opr INTERSECTION(self,t2:Set[\E\]):Set[\E\]	False	False	
+B	ProjectFortress/BirdyLib/Set.fsi:64	ProjectFortress/BirdyLib/Set.fss:65	Set	opr DIFFERENCE(self,t2:Set[\E\]):Set[\E\]	False	False	
+B	ProjectFortress/BirdyLib/Set.fsi:65	ProjectFortress/BirdyLib/Set.fss:66	Set	opr SYMDIFF(self,t2:Set[\E\]):Set[\E\]	False	False	
+B	ProjectFortress/BirdyLib/Set.fsi:66	ProjectFortress/BirdyLib/Set.fss:71	Set	splitAt(e:E):(Set[\E\],Boolean,Set[\E\])	False	False	
+B	ProjectFortress/BirdyLib/Set.fsi:67	ProjectFortress/BirdyLib/Set.fss:67	Set	concat(t2:Set[\E\]):Set[\E\]	False	False	
+B	ProjectFortress/BirdyLib/Set.fsi:68	ProjectFortress/BirdyLib/Set.fss:72	Set	concat3( v:E, t2:Set[\E\]):Set[\E\]	False	False	
+B	ProjectFortress/BirdyLib/Set.fsi:69	ProjectFortress/BirdyLib/Set.fss:70	Set	splitIndex( x:ZZ32):(Set[\E\],Set[\E\])	False	False	
+B	ProjectFortress/BirdyLib/Set.fsi:75	ProjectFortress/BirdyLib/Set.fss:83	Set	opr SETCMP(self, other:Set[\E\]): Comparison	False	False	
+B	ProjectFortress/BirdyLib/Util.fsi:17	ProjectFortress/BirdyLib/Util.fss:20	ActualReduction	lift(r: R): L	False	False	
+B	ProjectFortress/BirdyLib/Util.fsi:18	ProjectFortress/BirdyLib/Util.fss:21	ActualReduction	unlift(l:L): R	False	False	
+B	ProjectFortress/BirdyLib/Util.fsi:29	ProjectFortress/BirdyLib/Util.fss:50	AssociativeReduction	simpleJoin(a:R, b:R): R	False	False	
+B	ProjectFortress/BirdyLib/Util.fsi:45	ProjectFortress/BirdyLib/Util.fss:72	BigOperator	getter reduction(): ActualReduction[\R,L\]	False	False	
+B	ProjectFortress/BirdyLib/Util.fsi:46	ProjectFortress/BirdyLib/Util.fss:73	BigOperator	getter body(): I->R	False	False	
+B	ProjectFortress/BirdyLib/Util.fsi:47	ProjectFortress/BirdyLib/Util.fss:74	BigOperator	getter unwrap(): R->O	False	False	
+B	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:26	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:391	String	getter asJavaString(): JavaString	False	False	
+B	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:27	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:390	String	getter asString(): String	False	False	
+B	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:28	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:389	String	getter isEmpty(): Boolean	False	False	
+B	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:36	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:392	String	opr |self| : ZZ32	False	False	
+B	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:37	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:403	String	opr || (self, b:Object): String	False	False	
+B	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:38	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:404	String	opr ||| (self, b:Object): String	False	False	
+B	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:41	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:407	String	opr[i:ZZ32] : Character	False	False	
+B	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:42	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:408	String	substring(lo:ZZ32, hi:ZZ32): String	False	False	
+B	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:43	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:409	String	opr ^(self, n: ZZ32): String	False	False	
+B	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:44	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:410	String	indexOf(c: Character): Option[\ZZ32\]	False	False	
+B	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:45	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:411	String	lastIndexOf(c: Character): Option[\ZZ32\]	False	False	
+B	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:46	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:412	String	upto(c: Character): String	False	False	
+B	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:47	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:413	String	beyond(c: Character): String	False	False	
+B	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:48	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:414	String	backto(c: Character): String	False	False	
+B	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:49	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:415	String	before(c: Character): String	False	False	
+B	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:589	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:1193	Generator	getter reverse(): Generator[\E1\]	False	False	
+B	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:590	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:1210	Generator	generate[\R extends Any\](r: Reduction[\R\], body: E1->R): R	False	False	
+B	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:591	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:1219	Generator	map[\Gyy extends Any\](f: E1->Gyy): Generator[\Gyy\]	False	False	
+B	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:593	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:1225	Generator	seq(): SequentialGenerator[\E1\]	False	False	
+B	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:594	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:1242	Generator	nest[\G1 extends Any\](f: E1 -> Generator[\G1\]): Generator[\G1\]	False	False	
+B	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:595	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:1247	Generator	filter(f: E1 -> Condition[\()\]): Generator[\E1\]	False	False	
+B	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:596	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:1274	Generator	cross[\G2 extends Any\](g: Generator[\G2\]): Generator[\(E1,G2)\]	False	False	
+B	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:597	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:1280	Generator	mapReduce[\R extends Any\](body: E1->R, join: (R,R)->R, id: R): R	False	False	
+B	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:598	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:1283	Generator	reduce(r: Reduction[\E1\]): E1	False	False	
+B	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:599	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:1284	Generator	reduce(join: (E1,E1)->E1, id: E1): E1	False	False	
+B	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:600	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:1290	Generator	loop(body :E1->()): ()	False	False	
+B	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:604	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:1295	SequentialGenerator	getter reverse(): SequentialGenerator[\E2\]	False	False	
+B	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:605	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:1296	SequentialGenerator	seq(): SequentialGenerator[\E2\]	False	False	
+B	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:606	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:1297	SequentialGenerator	map[\G3 extends Any\](f: E2->G3): SequentialGenerator[\G3\]	False	False	
+B	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:607	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:1298	SequentialGenerator	nest[\G4 extends Any\](f: E2 -> SequentialGenerator[\G4\]): Sequential	False	False	
+B	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:608	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:1299	SequentialGenerator	filter(f: E2 -> Condition[\()\]): SequentialGenerator[\E2\]	False	False	
+B	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:609	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:1300	SequentialGenerator	cross[\F1 extends Any\](g: SequentialGenerator[\F1\]): SequentialGener	False	False	
+B	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:614	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:1312	Reduction	getter id(): R	False	False	
+B	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:615	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:1313	Reduction	join(a: R, b: R): R	False	False	
+B	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:620	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:1330	Condition	getter isEmpty(): Boolean	False	False	
+B	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:621	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:1331	Condition	getter nonEmpty(): Boolean	False	False	
+B	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:622	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:1332	Condition	getter holds(): Boolean	False	False	
+B	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:623	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:1333	Condition	getter size(): ZZ32	False	False	
+B	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:624	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:1334	Condition	getter get(): E18 throws NotFound	False	False	
+B	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:625	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:1335	Condition	getter reverse(): Condition[\E18\]	False	False	
+B	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:626	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:1336	Condition	getDefault(defaultValue: E18): E18	False	False	
+B	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:628	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:1338	Condition	generate[\G11 extends Any\](r: Reduction[\G11\], body: E18 -> G11): G1	False	False	
+B	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:629	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:1339	Condition	map[\G12 extends Any\](f: E18->G12): Condition[\G12\]	False	False	
+B	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:631	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:1341	Condition	nest[\G13 extends Any\](f: E18 -> Generator[\G13\]): Generator[\G13\]	False	False	
+B	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:632	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:1342	Condition	nest[\G18 extends Any\](f: E18 -> SequentialGenerator[\G18\]): Sequent	False	False	
+B	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:633	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:1343	Condition	cross[\G14 extends Any\](g: Generator[\G14\]): Generator[\(E18,G14)\]	False	False	
+B	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:634	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:1344	Condition	cross[\G17 extends Any\](g: SequentialGenerator[\G17\]): SequentialGen	False	False	
+B	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:635	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:1345	Condition	mapReduce[\R extends Any\](body: E18->R, _:(R,R)->R, id:R): R	False	False	
+B	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:636	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:1346	Condition	reduce(_:(E18,E18)->E18, id:E18): E18	False	False	
+B	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:637	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:1347	Condition	reduce(r: Reduction[\E18\]): E18	False	False	
+B	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:638	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:1348	Condition	loop(f:E18->()): ()	False	False	
+B	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:639	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:1349	Condition	cond[\G10 extends Any\](t: E18 -> G10, e: () -> G10): G10	False	False	
+B	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:651	ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:1364	Option	filter(f: E19 -> Condition[\()\]): Option[\E19\]	False	True	
+B	ProjectFortress/LibraryBuiltin/NatReflect.fsi:24	ProjectFortress/LibraryBuiltin/NatReflect.fss:25	NatParam	getter toZZ() : ZZ32	False	True	
+B	ProjectFortress/compiler_tests/ApiTraitMethodNotFirstApi.fsi:5	ProjectFortress/compiler_tests/ApiTraitMethodNotFirstApi.fss:6	Ix	one(): E	False	False	
+B	ProjectFortress/test_library/Compiled3.f.fsi:14	ProjectFortress/compiler_tests/Compiled3.f.fss:16	T	f(x: String): ()	False	False	
+B	ProjectFortress/compiler_tests/ExportAbstractMemberBodylessApi.fsi:5	ProjectFortress/compiler_tests/ExportAbstractMemberBodylessApi.fss:6	T	f(): ZZ32	False	False	
+B	ProjectFortress/compiler_tests/ExportComprisesEllipsisAbstract.fsi:5	ProjectFortress/compiler_tests/ExportComprisesEllipsisAbstract.fss:6	Q	num(self): ZZ32	True	True	
+B	ProjectFortress/compiler_tests/TraitTableApiTraitApi.fsi:5	ProjectFortress/compiler_tests/TraitTableApiTraitApi.fss:6	C	tag(self, n: ZZ32): String	True	False	
+B	ProjectFortress/compiler_tests/TraitTableApiTraitApi.fsi:9	ProjectFortress/compiler_tests/TraitTableApiTraitApi.fss:10	G	gtag(self, n: ZZ32): String	True	False	
+B	ProjectFortress/other_compiler_tests/TestComparisonLibrary.fsi:31	ProjectFortress/other_compiler_tests/TestComparisonLibrary.fss:39	TestComparison	opr <(self, other:TestComparison): Boolean	False	True	
+B	ProjectFortress/test_library/TraitTableApiTraitWalkApi.fsi:5	ProjectFortress/test_library/TraitTableApiTraitWalkApi.fss:6	C	tag(self, n: ZZ32): String	True	False	
+B	ProjectFortress/test_library/TraitTableApiTraitWalkApi.fsi:9	ProjectFortress/test_library/TraitTableApiTraitWalkApi.fss:10	G	gtag(self, n: ZZ32): String	True	False	
+B	lib/List.fsi:8	lib/List.fss:21	List	cons(x: T, self) : List[\T\]	False	False	
+B	lib/List.fsi:9	lib/List.fss:22	List	isEmpty(self): Boolean	False	False	
+B	lib/List.fsi:10	lib/List.fss:23	List	head(self): T	False	False	
+B	lib/List.fsi:11	lib/List.fss:24	List	tail(self): List[\T\]	False	False	
+B	lib/List.fsi:12	lib/List.fss:25	List	view(self): View[\T\]	False	False	
+B	lib/List.fsi:15	lib/List.fss:32	List	reverse(self): List[\T\]	False	False	
+B	lib/Queue.fsi:4	lib/Queue.fss:11	Queue	isEmpty(self): Boolean	False	False	
+B	lib/Queue.fsi:5	lib/Queue.fss:12	Queue	snoc(self, x: T): Queue[\T\]	False	False	
+B	lib/Queue.fsi:6	lib/Queue.fss:13	Queue	head(self): T	False	False	
+B	lib/Queue.fsi:7	lib/Queue.fss:14	Queue	tail(self): Queue[\T\]	False	False	
