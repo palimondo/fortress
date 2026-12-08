@@ -42,6 +42,7 @@ tests/CoercionGenericTraitRungC.fss	prelude
 tests/CoercionMostSpecificRungC.fss	one
 tests/CoercionRedispatchRungC.fss	one
 tests/CoercionSpecTableRungC.fss	prelude
+tests/ColonOperator.fss	one
 tests/ComparisonAtNaNWalk.fss	one
 tests/ComparisonLazyLexico.fss	one
 tests/ComprisesCoverReturn.fss	prelude
@@ -51,6 +52,7 @@ tests/ComprisesMeetWalk.fss	prelude
 tests/ConcatAnyOnLeftWalk.fss	one
 tests/ConcatenateCharSupplementaryWalk.fss	one
 tests/ConditionalOpTruncation.fss	prelude
+tests/CrossComponentDispatchWalk.fss	one
 tests/CyclicGenericTraitHierarchyWalk.fss	one
 tests/CyclicSelfInstanceTraitHierarchyWalk.fss	one
 tests/CyclicTraitHierarchyWalk.fss	one
@@ -97,6 +99,7 @@ tests/GenericPairExcludesTogetherWalk.fss	prelude
 tests/GenericPairForcedObjectApartWalk.fss	prelude
 tests/GenericReturningAny.fss	prelude
 tests/GenericSizePairNestedWalk.fss	prelude
+tests/ImportedCoverMeetRuleWalk.fss	one
 tests/InferContravariantWalk.fss	prelude
 tests/InferLoneBoundWalk.fss	prelude
 tests/InferLoneUnboundedWalk.fss	prelude
@@ -154,6 +157,7 @@ tests/NumeratorPerType.fss	one
 tests/ObjectFieldShadowing.fss	prelude
 tests/OpenRangeInferredIndexWalk.fss	one
 tests/OverloadConstructor1.fss	one
+tests/OverloadSingleParamUnbounded.fss	one
 tests/OverloadWithSuperExcludes.fss	one
 tests/OverloadZZ32BesideUserTraitWalk.fss	prelude
 tests/OverloadedGenericValueBoundWalk.fss	prelude
@@ -173,7 +177,9 @@ tests/ShouldRaiseNoExceptionWalk.fss	one
 tests/SignedAboveSignedRangeWalk.fss	one
 tests/StrToFloatWalk.fss	one
 tests/StridedRange3DShiftWalk.fss	one
+tests/StringConcatenationFamiliesWalk.fss	one
 tests/StringLiteralIdentityWalk.fss	one
+tests/SubscriptedExpr.fss	one
 tests/SuperscriptAfterDottedAccess.fss	prelude
 tests/SuperscriptAfterParenthesisedCall.fss	prelude
 tests/SyntaxCheckRefusalAtLoad.fss	one
@@ -182,6 +188,7 @@ tests/TestCompiledNestedImports.fss	one
 tests/TestModifierWalk.fss	prelude
 tests/ToTheEOLComment.fss	one
 tests/TraitGenericMethodValueBoundWalk.fss	prelude
+tests/TraitTableApiTraitWalk.fss	one
 tests/TransitiveImportMethodLookup.fss	one
 tests/TupleBinding.fss	prelude
 tests/TupleBinding2.fss	prelude
@@ -215,6 +222,7 @@ tests/XXXGenericMethodReceiverEqualDomainWalk.fss	one
 tests/XXXGenericMethodSharedKeyMeetWalk.fss	one
 tests/XXXGenericMethodTraitWhereWalk.fss	prelude
 tests/XXXGenericPairWhereExcludesTogetherWalk.fss	prelude
+tests/XXXImportedCoverExportedWalk.fss	one
 tests/XXXInferAboveBoundMentionsParamWalk.fss	prelude
 tests/XXXInferCallArgumentWalk.fss	prelude
 tests/XXXInferThroughBoundWalk.fss	prelude
@@ -232,12 +240,14 @@ tests/XXXWhereVariableObjectWalk.fss	prelude
 tests/XXXWhereVariableScopeWalk.fss	one
 tests/ZZOneGetterWalk.fss	one
 tests/ampersand.fss	prelude
+tests/arrayTest0.fss	one
 tests/atomic0.fss	prelude
 tests/atomic2.fss	prelude
 tests/atomic3.fss	prelude
 tests/atomic4.fss	prelude
 tests/atomic5.fss	one
 tests/atomicTest.fss	prelude
+tests/buffons.fss	one
 tests/chain0.fss	one
 tests/chain2.fss	one
 tests/controlZ.fss	one

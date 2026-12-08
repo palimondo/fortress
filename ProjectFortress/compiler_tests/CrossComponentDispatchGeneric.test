@@ -1,0 +1,6 @@
+# A compiled call of CrossDispGenA's generic q at r: Object = "s", beside CrossDispGenB's q(x: ZZ32), runs the generic body, and q(n) at n: ZZ32 runs q(x: ZZ32).
+tests=CrossComponentDispatchGeneric
+compile
+link
+run
+run_out_contains=PASS

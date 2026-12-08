@@ -1,0 +1,12 @@
+(* A compiled call of the varargs f at an Object that holds a ZZ32 runs another component's f(x: ZZ32), more specific than the varargs f expanded at one argument (overloading.tex, section "Applicability for Functionals with Varargs and Keyword Parameters"). *)
+component XXXOneLibraryCrossComponentVarargsReach
+import OneLibraryCrossVarargsA.{ f }
+import OneLibraryCrossVarargsB.{ f }
+export Executable
+run(): () = do
+  println("REACHED")
+  o: Object = 3
+  assert(f(o), "ZZ32", "f(o: Object = 3)")
+  println("PASS")
+end
+end

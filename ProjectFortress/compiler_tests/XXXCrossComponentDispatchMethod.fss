@@ -1,0 +1,12 @@
+(* A compiled call runs another component's more specific functional method: choose(s) at s: S = Vo runs V's choose(self), as walk does (source-code.tex, section "Cross-Component Overloading"). *)
+component XXXCrossComponentDispatchMethod
+import CrossDispFnTraits.{...}
+import CrossDispFnA.{ choose }
+export Executable
+run(): () = do
+  println("REACHED")
+  s: S = Vo
+  assert(choose(s), "method at V", "choose(s: S = Vo)")
+  println("PASS")
+end
+end

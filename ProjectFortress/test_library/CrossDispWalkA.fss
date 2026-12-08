@@ -1,0 +1,6 @@
+(* The body of choose at S. *)
+component CrossDispWalkA
+import CrossDispWalkTraits.{...}
+export CrossDispWalkA
+choose(s: S): LeftResult = LeftOnly
+end

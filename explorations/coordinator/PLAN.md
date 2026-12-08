@@ -501,6 +501,11 @@ The items for him that climb batch 38b, run 2 of `coordinator/CLIMB-BATCH-38.md`
 - T.worker.6 and T.skeptic.6 of climb batch 38b's rung T (R-1296), asked: does an untyped binding of an `if` or a `try` whose branches end in `4` and `5.5` take the numerals' narrowest default, as the compiled checker joins them, or the taken numeral's own default, as walk binds it? No default on record; the test pins the compiled join. Review-queue item 638.
 - O.worker.1 and O.skeptic.1 of climb batch 38b's rung O (R-770), asked: does a component trait's method declaration without a body satisfy an api's declaration that is not `abstract` where each type that its `comprises` clause lists defines it, or must the component give a definition? Default: as landed, the export check refuses it; the workaround is `abstract` on the api's declaration. Review-queue item 636.
 
+### Climb batch 38c, listed for his review
+
+The items for him that climb batch 38c, run 3 of `coordinator/CLIMB-BATCH-38.md` (rungs D, C and E, all three landed), left (`compile-ladder/climb-batch-38c/RECORD.md`, "Items for the curator, and where each is in `PLAN.md`"). None holds a launch.
+- D.worker.1 and D.skeptic.1 of climb batch 38c's rung D (R-1130), asked: the row's defect, a compiled call between a generic and a plain declaration that depends on the state of the caches, does not reproduce at `bec5d583c4`: `tests/OverloadSingleParamUnbounded.fss` prints 'PASS' from the base build's caches, whose `analyzed_cache` holds no entry of `Executable`, and passes from pristine caches under both libraries in step 7's runner, whose list holds it since rung D. Close the row with no fixing commit, or rewrite its claim? No default on record; the row stays open, its notes saying so (R-1130; `compile-ladder/rung-compiled-dispatch-components/REPORT.md:159`).
+
 ### Not classified, to check
 
 Workflow measures of the post-batch reviews that were not built when filed, and whose status this plan's consolidation did not settle: the script was redesigned on 2026-10-08, and the lines they cite no longer resolve (`process-engineering/plan-map.md` section 5). Each is one line with its reason; the full text is in `PLAN-history.md`, "Work that can start now, with no decision".

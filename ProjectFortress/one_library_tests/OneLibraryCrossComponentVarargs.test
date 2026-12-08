@@ -1,0 +1,6 @@
+# Under the one library's selection, a compiled call of OneLibraryCrossVarargsA's f(xs: Object...) at r: Object = "s", beside OneLibraryCrossVarargsB's f(x: ZZ32), runs the varargs body, and f(n) at n: ZZ32 runs f(x: ZZ32).
+tests=OneLibraryCrossComponentVarargs
+compile
+link
+run
+run_out_contains=PASS

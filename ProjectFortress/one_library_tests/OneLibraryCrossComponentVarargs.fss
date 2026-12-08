@@ -1,0 +1,14 @@
+(* A compiled call whose chosen declaration has a varargs parameter, beside another component's plain declaration below it, runs. *)
+component OneLibraryCrossComponentVarargs
+import OneLibraryCrossVarargsA.{ f }
+import OneLibraryCrossVarargsB.{ f }
+export Executable
+run(): () = do
+  println("REACHED")
+  r: Object = "s"
+  assert(f(r), "varargs", "f(r: Object = \"s\")")
+  n: ZZ32 = 4
+  assert(f(n), "ZZ32", "f(n: ZZ32 = 4)")
+  println("PASS")
+end
+end

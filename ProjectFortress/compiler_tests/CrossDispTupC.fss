@@ -1,0 +1,5 @@
+(* The body of g at one parameter of tuple type. *)
+component CrossDispTupC
+export CrossDispTupC
+g(p: (ZZ32, ZZ32)): String = "tuple of ZZ32"
+end

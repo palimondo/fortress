@@ -1,0 +1,6 @@
+# A compiled call of the api's pick(x: ZZ32), which the api's cover drops, runs the component's pick(x: Object), as walk does.
+tests=CoverWiderCall
+compile
+link
+run
+run_out_contains=PASS

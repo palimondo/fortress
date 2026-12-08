@@ -1,0 +1,7 @@
+(* The export check refuses a component that meets the api's f(x: ZZ32): ZZ32 only by f(x: Object): Object, whose return type is not a subtype of ZZ32. *)
+component XXXExportCoverWiderReturn
+export XXXExportCoverWiderReturn
+
+f(x: Object): Object = "str"
+
+end

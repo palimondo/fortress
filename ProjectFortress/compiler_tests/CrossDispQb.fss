@@ -1,0 +1,6 @@
+(* The body of choose at S. *)
+component CrossDispQb
+import CrossDispTraits.{...}
+export CrossDispQb
+choose(s: S): LeftResult = LeftOnly
+end

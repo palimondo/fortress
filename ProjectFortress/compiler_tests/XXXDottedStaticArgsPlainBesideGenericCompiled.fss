@@ -1,0 +1,20 @@
+(* A dotted call that writes static arguments runs the inherited generic method that they instantiate, not the object's plain one (overloading.tex, section "Applicability to Dotted Method Calls"). *)
+component XXXDottedStaticArgsPlainBesideGenericCompiled
+export Executable
+
+trait Tr
+  m[\U\](x: U): String = "generic"
+end
+object Ob extends Tr
+  m(x: ZZ32): String = "plain"
+end
+
+run(): () = do
+  println("REACHED")
+  n: ZZ32 = 3
+  assert(Ob.m[\ZZ32\](n), "generic", "Ob.m[\\ZZ32\\](n)")
+  assert(Ob.m(n), "plain", "Ob.m(n)")
+  println("PASS")
+end
+
+end

@@ -1,0 +1,5 @@
+(* The body of f with a varargs parameter. *)
+component OneLibraryCrossVarargsA
+export OneLibraryCrossVarargsA
+f(xs: Object...): String = "varargs"
+end

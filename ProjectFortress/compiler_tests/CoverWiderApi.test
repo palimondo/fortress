@@ -1,0 +1,3 @@
+# The component that meets the api's pick(x: ZZ32) only by its wider pick(x: Object) compiles: the export check's cover accepts it.
+tests=CoverWiderApi
+compile

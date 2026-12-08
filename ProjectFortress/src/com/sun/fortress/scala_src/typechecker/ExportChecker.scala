@@ -611,13 +611,64 @@ object ExportChecker {
    * keeps, and not for the functional methods filed under the same name.
    */
   private def uncoveredDeclarations(checker: OverloadingChecker,
-                                    fns: Set[JavaFunction]): Set[FnDecl] = {
-    val oracle = checker.globalOracle
-    def coveredBy(f: JavaFunction, g: JavaFunction) =
-      oracle.lteq(f, g) && !oracle.lteq(g, f) && oracle.satisfiesReturnTypeRule(f, g)
-    fns.collect {
-      case f@SDeclaredFunction(fd) if !fns.exists(g => f != g && coveredBy(f, g)) => fd
+                                    fns: Set[JavaFunction]): Set[FnDecl] =
+    uncoveredIn(checker.globalOracle, checker.typeAnalyzer, fns).collect { case SDeclaredFunction(fd) => fd }
+
+  /* The cover: g, another function of f's name, covers f where g's parameter
+   * type is strictly wider than f's and g's return type lies below f's, as
+   * the specification asks of each satisfying declaration's return type
+   * (section "Export Statements"), besides the Return Type Rule's f's below
+   * g's (OverloadingOracle.satisfiesReturnTypeRule, which asks nothing of a
+   * pair whose first is not the more specific).  The export check and the code generator's call of an api
+   * declaration both read it, so that the two cannot drift.
+   */
+  private def coveredBy(oracle: OverloadingOracle, ta: TypeAnalyzer,
+                        f: JavaFunction, g: JavaFunction): Boolean =
+    oracle.lteq(f, g) && !oracle.lteq(g, f) && oracle.satisfiesReturnTypeRule(f, g) &&
+      returnBelow(ta, g, f)
+
+  /* g's declared return type is a subtype of f's.  Where either has static
+   * parameters, whose return types name them, the cover keeps the Return Type
+   * Rule's clause alone.
+   */
+  private def returnBelow(ta: TypeAnalyzer, g: JavaFunction, f: JavaFunction): Boolean =
+    if (!g.staticParameters.isEmpty || !f.staticParameters.isEmpty) true
+    else (toOption(g.getReturnType), toOption(f.getReturnType)) match {
+      case (Some(rg), Some(rf)) => ta.lteq(rg, rf)
+      case _ => true
     }
+
+  /* The declared functions of fns that no other function of fns covers. */
+  private def uncoveredIn(oracle: OverloadingOracle, ta: TypeAnalyzer,
+                          fns: Set[JavaFunction]): Set[JavaFunction] =
+    fns.filter {
+      case f@SDeclaredFunction(_) => !fns.exists(g => f != g && coveredBy(oracle, ta, f, g))
+      case _ => false
+    }
+
+  /* Called by the code generator (CodeGen and OverloadSet): where the cover
+   * drops the declared function d of fns, the functions of one name of an
+   * api, the uncovered declared function of fns that covers d, whose header
+   * the export check asks of every component that exports the api; of
+   * several, the most specific, and the first by place among equals.  Null
+   * where no function of fns covers d, or no uncovered declared one does.
+   */
+  def uncoveredAbove(ta: TypeAnalyzer, fns: JavaSet[JavaFunction],
+                     d: JavaFunction): JavaFunction = {
+    val oracle = new OverloadingOracle()(ta)
+    val all = toSet(fns)
+    if (!all.exists(g => d != g && coveredBy(oracle, ta, d, g))) return null
+    val above = uncoveredIn(oracle, ta, all).filter(w => coveredBy(oracle, ta, d, w)).toList
+    val least = above.filter(w => !above.exists(v => v != w && oracle.lteq(v, w) && !oracle.lteq(w, v)))
+    def place(w: JavaFunction) = {
+      val b = w.getSpan.getBegin
+      (b.getFileName, b.getLine, b.column)
+    }
+    least.sortWith((v, w) => {
+      val (fv, lv, cv) = place(v)
+      val (fw, lw, cw) = place(w)
+      fv < fw || (fv == fw && (lv < lw || (lv == lw && cv < cw)))
+    }).headOption.getOrElse(null)
   }
 
   /* Returns true if two names of declarations are same. */

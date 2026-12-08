@@ -1,0 +1,17 @@
+(* A compiled call of a tie that a comprises clause covers across two components runs the body at V, whatever the order of the apis' file names. *)
+component CrossComponentCoveredTieSwapped
+import CrossDispTraits.{...}
+import CrossDispQb.{ choose }
+import CrossDispQa.{ choose }
+export Executable
+run(): () = do
+  m: M = Vo
+  result = choose(m)
+  left: LeftResult = result
+  right: RightResult = result
+  typecase result of
+    BothResult => println("PASS BothResult")
+    else => println("FAIL")
+  end
+end
+end

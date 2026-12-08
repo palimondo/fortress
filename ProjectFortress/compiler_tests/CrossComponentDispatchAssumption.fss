@@ -1,0 +1,14 @@
+(* A compiled call whose argument is a type assumption runs the declaration at the assumed type, not another component's below it (type-annotation.tex, section "Type Assumption"). *)
+component CrossComponentDispatchAssumption
+import CrossDispTraits.{...}
+import CrossDispA.{ choose }
+import CrossDispB.{ choose }
+export Executable
+run(): () = do
+  v: V = Vo
+  typecase choose(v asif S) of
+    LeftOnly => println("PASS LeftOnly")
+    else => println("FAIL: the body at V ran")
+  end
+end
+end

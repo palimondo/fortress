@@ -123,6 +123,10 @@ abstract public class OverloadSet implements Comparable<OverloadSet> {
         public Functional getF() {
             return tagF;
         }
+
+        public APIName getA() {
+            return tagA;
+        }
         
         public List<Param> getParameters() {
             return tagF.parameters();
@@ -2792,7 +2796,24 @@ nameTemp + "\n" +
         }
     }
 
+    /**
+     * For a caller's overload method: where the arm f names an api declaration that the
+     * api's cover drops, the api's uncovered declaration above it, whose method the arm
+     * calls; else null.
+     */
+    public interface CallTargets {
+        Functional above(APIName api, Functional f);
+    }
+
     static public class AmongApis extends OverloadSet {
+
+        /* Set by the code generator for a caller's overload method; each subset shares it. */
+        protected CallTargets callTargets;
+
+        public void setCallTargets(CallTargets targets) {
+            callTargets = targets;
+        }
+
         /**
          * Emit the invocation for a particular type of overloaded functions.
          *
@@ -2808,7 +2829,16 @@ nameTemp + "\n" +
 
             // this ought to work better here.
             
-            if (sargs != null) {
+            Functional above = callTargets == null ? null : callTargets.above(f.tagA, f.tagF);
+            if (above != null) {
+                /* The api's declaration above f, at its own header: the exporting
+                   component's dispatch method there; the result cast back to f's type. */
+                String aboveSig = NamingCzar.jvmSignatureFor(above, f.tagA);
+                mv.visitMethodInsn(Opcodes.INVOKESTATIC, ownerName, mname, aboveSig);
+                if (!sig.substring(sig.indexOf(')')).equals(aboveSig.substring(aboveSig.indexOf(')'))))
+                    InstantiatingClassloader.generalizedCastTo(mv,
+                            NamingCzar.jvmBoxedTypeName(f.getReturnType(), f.tagA));
+            } else if (sargs != null) {
                 String trial_owner_name = closureClassNameForGenericOverloadArm(f, sargs,
                         ownerName, mname);
                 if (getOverloadSubsets().containsKey(trial_owner_name)) {
@@ -2818,7 +2848,12 @@ nameTemp + "\n" +
                 mname = Naming.APPLIED_METHOD;
                 mv.visitMethodInsn(Opcodes.INVOKESTATIC, trial_owner_name, mname, sig);
             } else {
-                if (getOverloadSubsets().containsKey(name.stringName()+sig)) {
+                /* A component's own overload set takes the member's name at the member's
+                   signature for its dispatch method, so the arm calls the member's body,
+                   renamed.  A caller's overload method (callTargets set) is written under
+                   a name of its own, and each arm calls the member's plain method: its
+                   component's dispatch method there, or its one body. */
+                if (callTargets == null && getOverloadSubsets().containsKey(name.stringName()+sig)) {
                     mname = NamingCzar.mangleAwayFromOverload(mname);
                 }
                 mv.visitMethodInsn(Opcodes.INVOKESTATIC, ownerName, mname, sig);
@@ -2862,9 +2897,11 @@ nameTemp + "\n" +
         }
 
 		protected OverloadSet makeSubset(Set<TaggedFunctionName> childLSTSF, TaggedFunctionName _principalMember, OverloadSet parent) {
-            OverloadSet subset = new AmongApis(ifNone, name, ta, new OverloadingOracle(ta), childLSTSF, parent, paramCount);
+            AmongApis subset = new AmongApis(ifNone, name, ta, new OverloadingOracle(ta), childLSTSF, parent, paramCount);
             subset.principalMember = _principalMember;
             subset.otherOverloadKeys = parent.otherOverloadKeys;
+            if (parent instanceof AmongApis)
+                subset.callTargets = ((AmongApis) parent).callTargets;
             return subset;
         }
 

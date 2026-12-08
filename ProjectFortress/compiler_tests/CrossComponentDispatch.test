@@ -1,0 +1,6 @@
+# A compiled call at s: S = Vo runs another component's choose(v: V), more specific than the choose(s: S) that the checker names.
+tests=CrossComponentDispatch
+compile
+link
+run
+run_out_contains=PASS BothResult

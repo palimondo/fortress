@@ -1,0 +1,16 @@
+(* A call that writes static arguments runs the generic declaration that they instantiate, not the plain one beside it (overloading.tex, section "Applicability to Named Functional Calls"). *)
+component XXXStaticArgsPlainBesideGenericCompiled
+export Executable
+
+f(x: ZZ32): String = "plain"
+f[\T\](x: T): String = "generic"
+
+run(): () = do
+  println("REACHED")
+  n: ZZ32 = 3
+  assert(f[\ZZ32\](n), "generic", "f[\\ZZ32\\](n)")
+  assert(f(n), "plain", "f(n)")
+  println("PASS")
+end
+
+end

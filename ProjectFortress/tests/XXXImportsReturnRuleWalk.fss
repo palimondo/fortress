@@ -1,0 +1,12 @@
+(* Two imports whose more specific choose(v: V): String does not answer a subtype of choose(s: S): ZZ32 are refused at load by the Return Type Rule (source-code.tex, section "Import Statements"). *)
+component XXXImportsReturnRuleWalk
+import ImportsReturnRuleA.{...}
+import ImportsReturnRuleB.{...}
+export Executable
+
+run(): () = do
+  s: S = Vo
+  println(choose(s))
+end
+
+end

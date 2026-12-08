@@ -1,0 +1,6 @@
+# A compiled h(a) at a: Any = 3, beside the unit's own h of two parameters and of none, runs CrossDispArityA's h(x: Any), and g(c, b) runs CrossDispTupD's g of two parameters beside CrossDispTupC's g of one tuple parameter.
+tests=CrossComponentDispatchArity
+compile
+link
+run
+run_out_contains=PASS

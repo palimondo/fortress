@@ -1,0 +1,3 @@
+# The program of a dotted call that writes static arguments beside an object's plain method and an inherited generic one compiles and links.
+tests=XXXDottedStaticArgsPlainBesideGenericCompiled
+link

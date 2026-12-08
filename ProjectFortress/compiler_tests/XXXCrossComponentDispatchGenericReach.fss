@@ -1,0 +1,12 @@
+(* A compiled call of the generic q at an Object that holds a ZZ32 runs another component's q(x: ZZ32), as walk does (source-code.tex, section "Cross-Component Overloading"). *)
+component XXXCrossComponentDispatchGenericReach
+import CrossDispGenA.{ q }
+import CrossDispGenB.{ q }
+export Executable
+run(): () = do
+  println("REACHED")
+  o: Object = 3
+  assert(q(o), "ZZ32", "q(o: Object = 3)")
+  println("PASS")
+end
+end

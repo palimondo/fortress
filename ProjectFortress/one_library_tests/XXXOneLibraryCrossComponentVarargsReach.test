@@ -1,0 +1,4 @@
+# Under the one library's selection, a compiled f(o) at o: Object = 3 runs OneLibraryCrossVarargsB's f(x: ZZ32): it fails after REACHED while the call runs the varargs body that the checker names.
+tests=XXXOneLibraryCrossComponentVarargsReach
+run
+run_out_contains=REACHED

@@ -1,0 +1,10 @@
+(* A call at a ZZ32 runs f(x: ZZ32), more specific than f(xs: Object...) expanded at one argument (overloading.tex, section "Applicability for Functionals with Varargs and Keyword Parameters"). *)
+component XXXVarargsBesidePlainWalk
+export Executable
+f(xs: Object...): String = "varargs"
+f(x: ZZ32): String = "ZZ32"
+run(): () = do
+  n: ZZ32 = 3
+  assert(f(n), "ZZ32", "f(n: ZZ32 = 3)")
+end
+end

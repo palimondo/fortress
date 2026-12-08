@@ -1,0 +1,3 @@
+# The program of a call of CrossDispTupD's g of two parameters beside CrossDispTupC's g of one tuple parameter compiles and links.
+tests=XXXCrossComponentDispatchTupleParam
+link

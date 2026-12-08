@@ -1,0 +1,9 @@
+(* The body of V's functional method choose. *)
+component CrossDispFnTraits
+export CrossDispFnTraits
+trait S end
+trait V extends S
+  choose(self): String = "method at V"
+end
+object Vo extends V end
+end

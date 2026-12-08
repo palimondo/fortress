@@ -1,0 +1,6 @@
+# A compiled caller's overload method over an api's q(Wide) and q(Any), the first met only by the component's q(x: Any), runs q(x: Any), as walk does.
+tests=CallerOverloadArmCovered
+compile
+link
+run
+run_out_contains=PASS

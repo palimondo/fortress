@@ -1,0 +1,12 @@
+(* A call that the checker leaves both q(Wide), by a coercion, and q(Any) runs the component's more specific q(x: Narrow), as walk does. *)
+component CallerOverloadArm
+import CallerOverloadArmApi.{ ... }
+export Executable
+
+run(): () = do
+  println("REACHED")
+  assert(q(NarrowOf(1)), "q(Narrow)", "q(NarrowOf(1))")
+  println("PASS")
+end
+
+end

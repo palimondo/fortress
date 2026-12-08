@@ -1,0 +1,7 @@
+(* The body of pick at Boolean. *)
+component CoverWiderOtherApi
+export CoverWiderOtherApi
+
+pick(x: Boolean): ZZ32 = 3
+
+end

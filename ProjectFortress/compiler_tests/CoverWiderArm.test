@@ -1,0 +1,6 @@
+# A compiled call at an Object dispatches over CoverWiderApi's and CoverWiderOtherApi's declarations of pick, as walk does.
+tests=CoverWiderArm
+compile
+link
+run
+run_out_contains=PASS

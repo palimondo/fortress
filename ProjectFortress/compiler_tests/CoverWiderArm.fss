@@ -1,0 +1,18 @@
+(* A call that dispatches over two apis' declarations of pick runs the other api's pick(x: Boolean), at a ZZ32 the pick(x: Object) that meets the covered pick(x: ZZ32), and at a String the component's own pick(x: String). *)
+component CoverWiderArm
+import CoverWiderApi.{ pick }
+import CoverWiderOtherApi.{ pick }
+export Executable
+
+run(): () = do
+  println("REACHED")
+  p: Object = 7
+  assert(pick(p), 1, "pick(p: Object = 7)")
+  b: Object = true
+  assert(pick(b), 3, "pick(b: Object = true)")
+  o: Object = "s"
+  assert(pick(o), 2, "pick(o: Object = \"s\")")
+  println("PASS")
+end
+
+end

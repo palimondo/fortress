@@ -1,0 +1,4 @@
+# A compiled f[\ZZ32\](n) beside f(x: ZZ32) and f[\T\](x: T) runs the generic body, as the checker types it: it fails after REACHED while the call runs the plain one.
+tests=XXXStaticArgsPlainBesideGenericCompiled
+run
+run_out_contains=REACHED

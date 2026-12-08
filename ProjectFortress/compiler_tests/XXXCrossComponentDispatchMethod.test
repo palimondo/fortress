@@ -1,0 +1,4 @@
+# A compiled choose(s) at s: S = Vo runs V's functional method choose, as walk does: it fails after REACHED while the call runs the top-level choose(s: S).
+tests=XXXCrossComponentDispatchMethod
+run
+run_out_contains=REACHED

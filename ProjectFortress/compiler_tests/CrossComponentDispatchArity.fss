@@ -1,0 +1,19 @@
+(* A compiled call whose name has declarations of different numbers of parameters in different components runs. *)
+component CrossComponentDispatchArity
+import CrossDispArityA.{ h }
+import CrossDispTupC.{ g }
+import CrossDispTupD.{ g }
+export Executable
+h(x: ZZ32, y: ZZ32): String = "two ZZ32"
+h(): String = "none"
+run(): () = do
+  println("REACHED")
+  a: Any = 3
+  assert(h(a), "Any", "h(a: Any = 3)")
+  assert(h(), "none", "h()")
+  c: Object = "s"
+  b: Object = 4
+  assert(g(c, b), "two Objects", "g(c: Object = \"s\", b: Object = 4)")
+  println("PASS")
+end
+end

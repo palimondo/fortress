@@ -1,0 +1,17 @@
+(* Each api declaration of q at its own header, and q(x: Narrow), the component's own, not exported, more specific than q(x: Any). *)
+component CallerOverloadArmApi
+export CallerOverloadArmApi
+
+trait Wide excludes { Narrow }
+  coerce(x: Narrow) = WideOf(0)
+end
+trait Narrow excludes { Wide }
+end
+object WideOf(b: ZZ32) extends Wide end
+object NarrowOf(s: ZZ32) extends Narrow end
+
+q(x: Wide): String = "q(Wide)"
+q(x: Any): String = "q(Any)"
+q(x: Narrow): String = "q(Narrow)"
+
+end

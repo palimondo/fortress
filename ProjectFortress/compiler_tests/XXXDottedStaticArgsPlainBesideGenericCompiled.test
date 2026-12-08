@@ -1,0 +1,4 @@
+# A compiled Ob.m[\ZZ32\](n), Ob's plain m beside an inherited m[\U\], runs the generic body, as the checker types it: it fails after REACHED while the call runs the plain one.
+tests=XXXDottedStaticArgsPlainBesideGenericCompiled
+run
+run_out_contains=REACHED

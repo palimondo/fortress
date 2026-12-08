@@ -1,0 +1,4 @@
+# A compiled q(o) at o: Object = 3 runs CrossDispGenB's q(x: ZZ32), as walk does: it fails after REACHED while the call runs the generic body that the checker names.
+tests=XXXCrossComponentDispatchGenericReach
+run
+run_out_contains=REACHED
