@@ -39,7 +39,6 @@
 - R-834's split: its lines are ready in `compile-ladder/plan-39/probes/owed-three/r834-split/`. It rewrites F-63, F-294 and a sentence of Appendix I.
 - The landing task pilot (register): "rewrite the sentence when a fact enters it" in the record-landing workflow's skill task, then his word.
 - His held rule for the writer's principles (`explorations/reviews/skills-writing-principles.md`): concise and precise.
-- The cold-read brief (`explorations/coordinator/skill-cold-read-brief.md`, line 34) passes `--since <base>` to the lint.
 - The boot's check of a worker after a stop covers no headless session; the skill says how to resume one.
 - Older: the held FACTS clarity items; C78 for `cloud-container`'s `machine.md`; the overnight tools' path fixes; `writer.md`'s sentence on positive rows needs his yes; R-596's fix edits team lines, a point to report.
 
