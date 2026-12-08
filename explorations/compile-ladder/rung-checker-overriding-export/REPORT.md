@@ -61,7 +61,7 @@ Each passing test was first seen passing alone by `junit.sh`: R-1094's pair 'OK 
 
 The first XXX test that the change adds, `XXXObjectExpressionOverrideNothing`, shown red on a deliberate fix, the `override` dropped for one run and restored: 'Expected failure: deliberate change, the override dropped so the program is valid: XXXObjectExpressionOverrideNothing red', and the harness: '1) ...ObjectExpressionOverrideNothing...AssertionFailedError: Saw wrong failure. typecheck', 'FAILURES!!!'.
 
-Whole tracks on the final code (`307d8a238`, with the new XXX test of commit 5 in the tree): `ant testQuick`, 'Tests run: 86, Failures: 0', 'Tests run: 263, Failures: 0', 'Tests run: 1925, Failures: 0', 'BUILD SUCCESSFUL', 'Total time: 17 minutes 33 seconds'; `ant testOneLibrary`, 'Tests run: 75, Failures: 0', 'BUILD SUCCESSFUL'.
+Whole tracks on the worker's last code (`307d8a238`, with the new XXX test of commit 5 in the tree): `ant testQuick`, 'Tests run: 86, Failures: 0', 'Tests run: 263, Failures: 0', 'Tests run: 1925, Failures: 0', 'BUILD SUCCESSFUL', 'Total time: 17 minutes 33 seconds'; `ant testOneLibrary`, 'Tests run: 75, Failures: 0', 'BUILD SUCCESSFUL'. The head's code is `168a1c58e`'s, the skeptic's setter check: its `ant testQuick`, after that fix, 'Tests run: 86, Failures: 0', 'Tests run: 263, Failures: 0', 'Tests run: 1926, Failures: 0', 'BUILD SUCCESSFUL' (`SKEPTIC.md`); `ant testOneLibrary` did not run again, since the skill asks `ant testQuick` of a checker edit.
 
 ## Where the fix belongs, and the precedent
 
