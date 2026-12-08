@@ -10,6 +10,12 @@ His reading paused at 22:3x UTC: "Skill review pause at item 99."
 
 - 22:35 **On change 98, `SKILL.md`, "The standing goal" ("Improve a tool or a workflow that exists. Never design a new one in its place."): too categorical.** His words, a page comment not sent to Claude: "This seems too categorical to my tastes. Can you soften it?" Found on the page at version 46 (2026-12-08 03:3x UTC). The rule came from his own words in chat at 07:2x UTC on 2026-12-01. For the skill writer when the reading is done: soften it.
 
+## Held from his page comments on the page of `fortress-repo` changes, version 12 (2026-12-08)
+
+His reading in progress. Read so far: change 266 (16:17 UTC, "Read nothing else but this change") and change 42 (16:32 UTC, "reviewed and can be removed"); both go at the next update.
+
+- 16:39 **On change 59: too much in a fixed-width code font, and too much context to judge.** His words, cleaned: "It feels like there's simply too much written in these sections that are typed as a code in a code font ... Maybe it is because it is a folding of several edits and it kept expanding ... I don't have enough context to judge what is this even trying to tell me. So we need to strike some balance." Answered on its thread (what the change says; the one cold read found it unclear too; 18 code spans in about 700 words against 6 in 150 on the frozen page; no brief tells the page workers when to use code font). The coordinator's proposal, not his: code font only for code a reader would type, never for file names, row numbers or quoted messages; and when a later fold replaces an earlier fold's sentence, the earlier fold's reason shrinks to one line. For the skill writer (`coordinator` `SKILL.md`, "Pages", and the page workers' briefs) when he says his reading is done.
+
 ## Held in chat (2026-12-08)
 
 - 15:2x **His rule on asks during a discussion:** "I will tell you when to launch the Climb Batch Planner. We are discussing how to make it, so stop pushing." The coordinator had ended two replies in the array discussion with the planner's launch ask. For the skill writer (`coordinator` `SKILL.md`, "Talking to the curator", an ask; waits for his yes to its words): while he discusses a subject, put no ask that he has deferred; he says when.
