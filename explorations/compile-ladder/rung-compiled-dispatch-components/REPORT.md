@@ -226,7 +226,7 @@ The reserved points: a model line, none; a program of the compiled tracks that c
 - R-1140 (a failing assert with a message under the one library dies 'AbstractMethodError'): met in step 8's run, its row unchanged.
 - R-1130: does not reproduce at the base (section 6); for the gather, in `record.md`.
 - The cover's return clause for declarations with static parameters is not read (`ExportChecker.scala:634`): read in the code; no run shows it.
-- A call of a functional or dotted method does not reach another component's more specific declaration of the name, and a generic declaration whose static parameters the call does not fix is not added (`STypesUtil.scala:1231`, `:1240`): read in the code; no run shows it.
+- A call of a functional or dotted method does not reach another component's more specific declaration of the name, and a generic declaration whose static parameters the call does not fix is not added (`STypesUtil.scala:1231`, `:1240`): read in the code by the worker; the skeptic's runs show both, a functional method of another component and a generic declaration chosen at inferred static arguments, each with its `XXX` test (`record.md`, NEW-D-1 and NEW-D-2; `SKEPTIC.md`).
 
 ## 12. Revival change
 
