@@ -78,12 +78,14 @@ The last run of the rung's tests after its last change of code (the withdrawal, 
      Saw expected failure: loaded and ran, not refused at load
     OK (18 tests)
 
-The last change of code is the skeptic's fix (`eaa3114b7`); the head keeps its code. On that code, quoted from `SKEPTIC.md`: the harness on the rung's dotted and assumed-receiver tests, `OK (8 tests)`; `ant testSystem` (section 6), no failure, with `OverrideKeepsOtherOverloadsWalk.fss` in its form before `8cab3b87e`; and that test as `8cab3b87e` extended it, run alone through the harness after an echoed "Expected: on the head with the skeptic's fix built, the harness reports OverrideKeepsOtherOverloadsWalk OK (1 test)":
+The first skeptic's fix (`eaa3114b7`) was the last change of code when the relaunch's worker reported; the second skeptic's fix (`35b3eb4fc`) came after it (below). On `eaa3114b7`'s code, quoted from `SKEPTIC.md`: the harness on the rung's dotted and assumed-receiver tests, `OK (8 tests)`; `ant testSystem` (section 6), no failure, with `OverrideKeepsOtherOverloadsWalk.fss` in its form before `8cab3b87e`; and that test as `8cab3b87e` extended it, run alone through the harness after an echoed "Expected: on the head with the skeptic's fix built, the harness reports OverrideKeepsOtherOverloadsWalk OK (1 test)":
 
     # harness-one 2026-12-07T21:03:49Z; tree b2e0d77bf; nproc=4; load 1.16 4.94 5.07; openjdk version "25.0.4.1" 2026-08-18; FORTRESS_THREADS=4; cache filled
     . interpret tmp/rung-walk-overrides-imports/skeptic/h/tests/OverrideKeepsOtherOverloadsWalk
      OK (time = 3899ms)
     OK (1 test)
+
+The last change of code is the second skeptic's fix (`35b3eb4fc`, `SKEPTIC.md`, "The second launch"): an override with static parameters of its own overrides the inherited declarations inside its declared domain. On its code `OverrideKeepsOtherOverloadsWalk`, with three assertions added, passes beside `XXXTraitGenericOverrideWalk`'s expected failure, `OK (2 tests)`.
 
 ## 3. Where the fix belongs, and the precedent
 
@@ -119,6 +121,7 @@ The change is walk's only. Each plain test the rung adds or promotes, `FORTRESS_
       BUILD SUCCESSFUL
 
   944 tests (230+239+242+233), the 940 above and the skeptic's four, no failure; R-1004's race did not show. The second launch ran no suite, the code state being the same.
+- On the second skeptic's fix (`35b3eb4fc`'s code), the second skeptic's `ant testSystem`, quoted from `SKEPTIC.md`: 945 tests (229+240+241+235), the 944 above and `XXXTraitGenericOverrideWalk`, no failure, `BUILD SUCCESSFUL`.
 
 ## 7. The specification
 
@@ -173,6 +176,7 @@ None, as the section gives (STAGE_BLIND). The files the rung edits: `ProjectFort
 - NEW-V-2, `Set`'s and `Map`'s `{_}` together in a unit that imports both on demand: home 3, a row only, for the same reason.
 - NEW-V-3, the skeptic's, walk's refusal of a generic dotted method `g[\U\](x: U)` beside a plain one at a trait type inside its declared domain: home 2, the rule settles it (P-45; the checker accepts the pair), `XXXGenericMethodBesidePlainAtTraitWalk`; its site is the declared-domain readers of run 1's rung W, outside the rung's members (fork X3).
 - NEW-V-4, the skeptic's, a functional method's call that writes static arguments running the plain functional method: home 3, since F-433's reading is undecided, `FunctionalMethodStaticArgsWalk` pins today's answer, 'plain', and the row.
+- The second skeptic's: an object's override with static parameters of its own overrode nothing on `47238563d`'s code: home 1, repaired by `35b3eb4fc`, `OverrideKeepsOtherOverloadsWalk`; NEW-V-5, its trait form under a bound that names a type: home 2, the rule settles it (`traits.tex`, "Method Declarations", on the declared domain, P-45), `XXXTraitGenericOverrideWalk`.
 
 ## 12. For FACTS
 
