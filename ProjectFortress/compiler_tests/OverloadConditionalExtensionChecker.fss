@@ -1,4 +1,4 @@
-(* A generic trait that extends a trait under a where clause bounding its static parameter by ZZ32 declares a method at String beside the one it inherits there over that parameter, which excludes it where the clause holds, so the program type checks (trait-parameters.tex, section "Where Clauses"; overloading.tex). *)
+(* A generic trait that extends a trait under a where clause bounding its static parameter by ZZ32 declares a method at String beside the one it inherits there over that parameter, which excludes it where the clause holds, so the program type checks (trait-parameters.tex, section "Where Clauses"; advanced/overloading.tex, section "Incompatibility Rule"). *)
 component OverloadConditionalExtensionChecker
 export Executable
 
