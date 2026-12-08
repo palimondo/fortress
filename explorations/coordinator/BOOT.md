@@ -69,5 +69,5 @@ The workers of 17:5x UTC ended:
 - The revival page: https://claude.ai/artifact/8Gg1f2ZRXg462qmhcwx1T5, version 51.
 - Worktrees: `/home/user/fortress-transcripts-blinded` (the backup; never remove it); `/home/user/fortress-base39` (climb batch 39's base build at `690f0eaa69`; nobody compiles there); `/home/user/fortress-skills-1207` (the skill writer's, branch `skills-2026-12-08`; reset it to `main` before each task; writer session `9f91e242-a86c-4bae-9e7e-078504639328`).
 - Push every commit with `git push --atomic origin main main:claude/worker-brief-fable-vnnuv8 main:blinded-fable`, as its own Bash call.
-- The machine's last start: 14:39:46 UTC (a VM restart). The next process stop near 03:4x UTC on 2026-12-09. No check-in armed.
+- The machine's last start: 18:20:15 UTC (a VM restart; the session went on with its context). The next process stop near 07:2x UTC on 2026-12-09. No check-in armed.
 - After any restart: the backup's last line (`.backup.log`), and resume any run that the harness's notice says stopped.
