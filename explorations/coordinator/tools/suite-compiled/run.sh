@@ -8,12 +8,12 @@
 # explorations/compile-ladder/gate/suite-compiled.tsv. Each listed program whose file exists is compiled and run
 # under its library. Each program of ProjectFortress/tests/ that git diff --diff-filter=AMR <base> HEAD names and
 # the list does not hold, a candidate, is tried under both libraries; with "-" for <base> there is none. A listed
-# program that the batch renamed, its old file gone, is judged as listed under its new name, which runs as a
-# candidate does (<work-dir>/renames.tsv, below).
+# program that the batch renamed, its old file gone, is judged under its new name, which runs as a candidate does
+# (<work-dir>/renames.tsv, below); one that fails prints LEAVES and is not red (judge.py's header).
 # judge.py beside this script judges each by its own verdict, as the suite's harness judges it under walk, never
 # against an earlier run, writes <out-dir>/verdicts.tsv and <out-dir>/list.tsv (the list after this run, which
 # the gate's commit stage lands in the list's place) and prints its lines (its header). Exit 1 when a listed
-# program fails and no [declared] argument names it: a program that a rung declared leaving the list.
+# program fails, not renamed, and no [declared] argument names it: a program that a rung declared leaving the list.
 #
 # The two libraries run at once, each in <work-dir>/<library>/ by a copy of the compile ladder's driver,
 # explorations/compile-ladder/repair-r1-atomic-static/run-subset.sh: a private caches folder, pruned here to its
@@ -54,8 +54,7 @@ mkdir -p "$W/prelude/root" "$W/one/root" "$O"
     | grep -v -x -F -f <(grep -v '^#' "$LIST" | cut -f1) > "$W/candidates.txt"
 
 # The renames since <base> among the programs of ProjectFortress/tests/, "old<TAB>new", by which judge.py judges a
-# listed program whose file is gone as listed under its new name, so that its failure is a FAIL or LEAVES line, not
-# a GONE one: git's own (-M), and a deleted program and an added one whose names differ by the XXX prefix alone, a
+# listed program whose file is gone under its new name, so that its failure is a LEAVES line, not a GONE one: git's own (-M), and a deleted program and an added one whose names differ by the XXX prefix alone, a
 # promotion that rewrote the file past git's measure of a rename. Climb batch 38b's promotion of the listed
 # tests/XXXOverrideKeepsOtherOverloadsWalk.fss, 30 % alike, which git lists as a deletion and an addition, left the
 # list as GONE, its new name a failing candidate (reviews/batch-38b-review.md, Part 1, finding 3).

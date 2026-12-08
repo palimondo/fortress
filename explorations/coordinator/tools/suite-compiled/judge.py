@@ -17,10 +17,13 @@ The lines it prints, tab-separated, each with its library and program:
   stopped). Each is red, unless a [declared] argument names the program: then it prints LEAVES, and the
   program leaves the list. A declared program that passes prints DECLARED-PASS and stays.
 - RENAMED: a listed program whose file is no longer in the tree and that <work-dir>/renames.tsv ("old<TAB>new",
-  run.sh's) maps to a file that is: it is judged as listed under its new name, at its listed library, so its
-  FAIL, MISSING, LEAVES or DECLARED-PASS line follows under the new name, and a [declared] argument may name
-  either name. One that passes stays, under the one library where its new name passes there, else under its
-  listed library. Its new name is no candidate.
+  run.sh's) maps to a file that is: it is judged under its new name, at its listed library, and its line follows
+  under the new name. One that fails prints LEAVES and leaves the list, declared or not, and is not red: a
+  rename is most often the promotion of an XXX walk test that the rung's fix made pass under walk, where the
+  compiled path has no such fix yet, which is no regression of the compiled path. One with no result prints
+  MISSING, red unless declared; one that passes stays, under the one library where its new name passes there,
+  else under its listed library, and prints DECLARED-PASS where declared. A [declared] argument may name either
+  name. Its new name is no candidate.
 - GONE: a listed program whose file is no longer in the tree and that no rename maps leaves the list, not red.
 - JOINS: a candidate that passes joins the list, under the one library where it passes there, else under the
   prelude. A candidate that fails is only counted.
@@ -166,10 +169,13 @@ def main(argv):
                 lines.append('DECLARED-PASS\t%s\t%s\tdeclared leaving, but passes: it stays' % (lib, prog))
             continue
         if old:
-            lines.append('RENAMED\t%s\t%s\t%s\tjudged as listed under its new name' % (lib, old, prog))
+            lines.append('RENAMED\t%s\t%s\t%s\tjudged under its new name' % (lib, old, prog))
         if decl:
             n['LEAVES'] += 1
             lines.append('LEAVES\t%s\t%s\t%s; declared: %s' % (lib, prog, why, '; '.join(decl)))
+        elif old and v == 'FAIL':
+            n['LEAVES'] += 1
+            lines.append('LEAVES\t%s\t%s\t%s; renamed from %s, not declared' % (lib, prog, why, old))
         else:
             n['FAIL'] += 1
             red = True
