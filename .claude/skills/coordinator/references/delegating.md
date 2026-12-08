@@ -18,8 +18,8 @@
 ## Which tier runs what
 
 - Name an Opus or Sonnet worker's tier by its alias: `model: 'opus'` or `'sonnet'`.
-- Run every Fable worker on Fable 5.1 until a Fable newer than 5.2 is released. Run Fable 5.2 only when the curator asks for it by name. When a newer Fable is released, this rule lapses: put the alias `'fable'` back in the scripts.
-- The alias `'fable'` selects Fable 5.2. So a script that runs Fable selects Fable 5.1 by its model identifier, with its full name in a comment, as the batch, landing and orientation scripts and `tier-mode.sh` do. Copy the identifier from one of them. The Agent tool's `model` option takes only the aliases: run a Fable worker as a Workflow agent or a headless session.
+- Run every Fable worker on Fable 5.1 until a Fable newer than 5.2 is released. Run a worker on Fable 5.2 only when the curator asks for Fable 5.2 by name. When a newer Fable is released, this rule lapses. Then put the alias `'fable'` back in the scripts.
+- The alias `'fable'` selects Fable 5.2. A script selects Fable 5.1 by its model identifier, `claude-fable-5-1`. Write the full name, Fable 5.1, in a comment beside the identifier. The batch, landing and orientation scripts and `tier-mode.sh` do this. The Agent tool's `model` option takes only the aliases. Run a Fable worker as a Workflow agent or as a headless session.
 - `explorations/coordinator/tools/tier-mode.sh fable` puts every agent of the workflow scripts and the headless writers on Fable. `regular` puts them back on this section's tiers, and `status` prints the setting. Switch only at the curator's word, and only while no workflow runs. Under the `fable` setting every worker runs on Fable, and this section's rules on which tier runs what do not apply.
 - Have a Sonnet worker make each small judgement on a small context. One example is whether one hunk of a diff is right. Another example is what one reference or one ledger row means. Have a Sonnet worker also do archaeology and fetch exact words.
 - Have an Opus worker turn evidence into a report. Have an Opus worker condense a long report into a summary, or into the exact quotes that you need.
