@@ -1,0 +1,45 @@
+(* MicroGptData -- the weights and the corpus of microGPT
+   (explorations/run-c5/fable).  The weights are nine text files, a matrix row
+   per line, the numbers in APL's notation, read in order into one vector.
+   The corpus is the documents, a line each; a batch of them is the model's
+   input as selections. *)
+component MicroGptData
+export MicroGptData
+import ArrayAlgebra.{...}
+import File.{...}
+import List.{...}
+
+lines(path: String): List⟦String⟧ = ⟨ l | l ← seq(FileReadStream(path).lines()) ⟩
+(* a number in APL's notation: ¯ for the minus, E for the exponent *)
+num(w: String) = do
+    (m, e) = (w.upto('E'), w.beyond('E')); x = if m[0] = '¯' then -strToFloat(m[1:]) else strToFloat(m) end
+    if |e| = 0 then x elif e[0] = '¯' then x / 10.0^(strToInt(e[1:])) else x 10.0^(strToInt(e)) end
+  end
+load⟦nat s⟧(dir: String, names: String...): Vector⟦RR64,s⟧ = do
+    θ = vector⟦RR64,s⟧()
+    k: ZZ32 := 0
+    for f ← seq(names), l ← seq(lines(dir "/" f ".txt")) do
+        i: ZZ32 := 0
+        for j ← seq(0#(|l| + 1)) do
+            if (j = |l|) OR: (l[j] = ' ') then θ[k] := num(l[i#(j - i)]); k += 1; i := j + 1 end
+        end
+    end
+    assert(k = s, "load: the files hold s numbers")
+    θ
+  end
+
+(* documents of letters, n positions each, over V tokens: a to z, and V - 1
+   before and after each document *)
+object Corpus⟦nat n, nat V⟧(docs: List⟦String⟧)
+    opr |self| = |docs|
+    token(i: ZZ32, t: ZZ32) = if 0 < t ≤ |docs[i]| then docs[i][t - 1].codePoint - 'a'.codePoint else V - 1 end
+    (* the batch of the documents b, a row per document and position: the
+       tokens, the positions and the next tokens as selections, and which
+       rows hold a token of their document *)
+    opr [⟦nat B⟧ b: Vector⟦ZZ32,B⟧] = (
+        select⟦B n,V⟧(fn r ⇒ token(b[r DIV n], r MOD n)), select⟦B n,n⟧(fn r ⇒ r MOD n),
+        select⟦B n,V⟧(fn r ⇒ token(b[r DIV n], (r MOD n) + 1)),
+        tabulatedVector⟦RR64,B n⟧(fn r ⇒ if r MOD n ≤ |docs[b[r DIV n]]| then 1.0 else 0.0 end))
+end
+corpus⟦nat n, nat V⟧(path: String) = Corpus⟦n,V⟧(lines(path))
+end

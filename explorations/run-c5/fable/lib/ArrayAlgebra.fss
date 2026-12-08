@@ -1,0 +1,84 @@
+(* ArrayAlgebra -- a candidate for the library (explorations/run-c5/fable):
+   the vector and matrix operations that the specification names and the
+   library lacks, and the few more that microGPT is written in.  Each result
+   has the size that its arguments fix. *)
+component ArrayAlgebra
+export ArrayAlgebra
+
+(* ------------------------------------------- what the specification names -- *)
+tabulatedMatrix⟦T extends { Number, MultiplicativeRing⟦T⟧ }, nat r, nat c⟧(f: (ZZ32,ZZ32) → T): Matrix⟦T,r,c⟧ =
+    matrix⟦T,r,c⟧().tabulate(f)
+opr (m: Matrix⟦T,r,c⟧)^T⟦T extends { Number, MultiplicativeRing⟦T⟧ }, nat r, nat c⟧: Matrix⟦T,c,r⟧ = m.t()
+opr /⟦nat n⟧(a: Vector⟦RR64,n⟧, x: RR64): Vector⟦RR64,n⟧ = each(fn e ⇒ e / x, a)
+opr /⟦nat r, nat c⟧(a: Matrix⟦RR64,r,c⟧, x: RR64): Matrix⟦RR64,r,c⟧ = each(fn e ⇒ e / x, a)
+
+(* ------------------------------------------------- element by element ---- *)
+each⟦nat n⟧(f: RR64 → RR64, a: Vector⟦RR64,n⟧): Vector⟦RR64,n⟧ = tabulatedVector⟦RR64,n⟧(fn i ⇒ f(a[i]))
+each⟦nat r, nat c⟧(f: RR64 → RR64, a: Matrix⟦RR64,r,c⟧): Matrix⟦RR64,r,c⟧ = tabulatedMatrix⟦RR64,r,c⟧(fn (i, j) ⇒ f(a[i,j]))
+opr ⊙⟦T extends { Number, MultiplicativeRing⟦T⟧ }, nat n⟧(a: Vector⟦T,n⟧, b: Vector⟦T,n⟧): Vector⟦T,n⟧ = a.pmul(b)
+opr ⊙⟦T extends { Number, MultiplicativeRing⟦T⟧ }, nat r, nat c⟧(a: Matrix⟦T,r,c⟧, b: Matrix⟦T,r,c⟧): Matrix⟦T,r,c⟧ = a.pmul(b)
+opr /⟦nat n⟧(a: Vector⟦RR64,n⟧, b: Vector⟦RR64,n⟧): Vector⟦RR64,n⟧ = tabulatedVector⟦RR64,n⟧(fn i ⇒ a[i] / b[i])
+opr +⟦nat n⟧(a: Vector⟦RR64,n⟧, x: RR64): Vector⟦RR64,n⟧ = each(fn e ⇒ e + x, a)
+opr -⟦nat n⟧(a: Vector⟦RR64,n⟧, x: RR64): Vector⟦RR64,n⟧ = each(fn e ⇒ e - x, a)
+opr MAX⟦nat r, nat c⟧(x: RR64, a: Matrix⟦RR64,r,c⟧): Matrix⟦RR64,r,c⟧ = each(fn e ⇒ x MAX e, a)
+opr √⟦nat n⟧(a: Vector⟦RR64,n⟧): Vector⟦RR64,n⟧ = each(fn e ⇒ √e, a)
+exp⟦nat n⟧(a: Vector⟦RR64,n⟧): Vector⟦RR64,n⟧ = each(fn e ⇒ exp e, a)
+log⟦nat n⟧(a: Vector⟦RR64,n⟧): Vector⟦RR64,n⟧ = each(fn e ⇒ log e, a)
+signum(x: RR64): RR64 = if x > 0 then 1 elif x < 0 then -1 else x end
+signum⟦nat r, nat c⟧(a: Matrix⟦RR64,r,c⟧): Matrix⟦RR64,r,c⟧ = each(signum, a)
+
+(* ------------------------------------- matrices that are read, not stored -- *)
+trait ReadOnly⟦nat r, nat c⟧ extends Matrix⟦RR64,r,c⟧
+    put(ij: (ZZ32,ZZ32), x: RR64): () = fail("a read-only matrix")
+    init0(ij: (ZZ32,ZZ32), x: RR64): () = fail("a read-only matrix")
+    replica⟦U⟧(): Array2⟦U,0,r,0,c⟧ = array2⟦U,r,c⟧()
+end
+(* diag(v) m scales the rows of m *)
+object Diag⟦nat n⟧(d: Vector⟦RR64,n⟧) extends ReadOnly⟦n,n⟧
+    get(ij: (ZZ32,ZZ32)): RR64 = do (i, j) = ij; if i = j then d[i] else 0 end end
+    mul⟦nat c⟧(m: Matrix⟦RR64,n,c⟧): Matrix⟦RR64,n,c⟧ = tabulatedMatrix⟦RR64,n,c⟧(fn (i, j) ⇒ d[i] m[i,j])
+end
+diag⟦nat n⟧(v: Vector⟦RR64,n⟧): Diag⟦n⟧ = Diag⟦n⟧(v)
+(* row i is row k[i] of the identity: s m takes the rows of m at k *)
+object Select⟦nat r, nat c⟧(k: Vector⟦ZZ32,r⟧) extends ReadOnly⟦r,c⟧
+    get(ij: (ZZ32,ZZ32)): RR64 = do (i, j) = ij; if k[i] = j then 1 else 0 end end
+    mul⟦nat s⟧(m: Matrix⟦RR64,c,s⟧): Matrix⟦RR64,r,s⟧ = tabulatedMatrix⟦RR64,r,s⟧(fn (i, j) ⇒ m[k[i],j])
+end
+select⟦nat r, nat c⟧(f: ZZ32 → ZZ32): Select⟦r,c⟧ = Select⟦r,c⟧(tabulatedVector⟦ZZ32,r⟧(f))
+pick⟦nat r, nat c⟧(m: Matrix⟦RR64,r,c⟧, s: Select⟦r,c⟧): Vector⟦RR64,r⟧ = tabulatedVector⟦RR64,r⟧(fn i ⇒ m[i, s.k[i]])
+(* the r by c matrix at off in a vector, row by row; next is the window after it *)
+object Window⟦nat r, nat c⟧(base: Array⟦RR64,ZZ32⟧, off: ZZ32) extends ReadOnly⟦r,c⟧
+    get(ij: (ZZ32,ZZ32)): RR64 = do (i, j) = ij; base.get(off + i c + j) end
+    next⟦nat r', nat c'⟧(): Window⟦r',c'⟧ = Window⟦r',c'⟧(base, off + r c)
+end
+window⟦nat r, nat c⟧(v: Array⟦RR64,ZZ32⟧): Window⟦r,c⟧ = Window⟦r,c⟧(v, 0)
+
+(* ------------------------------------------------------- rearrangement ---- *)
+(* the elements of m, row by row, as an r by c matrix *)
+reshape⟦nat r, nat c⟧(m: Array⟦RR64,(ZZ32,ZZ32)⟧): Matrix⟦RR64,r,c⟧ = do
+    (_, w) = m.bounds.upper
+    tabulatedMatrix⟦RR64,r,c⟧(fn (i, j) ⇒ m[(i c + j) DIV (w + 1), (i c + j) MOD (w + 1)])
+  end
+(* the matrices' elements, row by row and in order, as one vector of size s *)
+flat⟦nat s⟧(ms: Array⟦RR64,(ZZ32,ZZ32)⟧...): Vector⟦RR64,s⟧ = do
+    out = vector⟦RR64,s⟧()
+    i: ZZ32 := 0
+    for m ← seq(ms), e ← seq(m) do out[i] := e; i += 1 end
+    assert(i = s, "flat: the matrices hold s elements")
+    out
+  end
+
+(* ------------------------------------------------------- the row lift ---- *)
+row⟦nat r, nat c⟧(m: Matrix⟦RR64,r,c⟧, i: ZZ32): Vector⟦RR64,c⟧ = tabulatedVector⟦RR64,c⟧(fn j ⇒ m[i,j])
+(* f of every row, and of every pair of rows of two matrices *)
+rows⟦nat r, nat c⟧(f: Vector⟦RR64,c⟧ → Vector⟦RR64,c⟧, m: Matrix⟦RR64,r,c⟧): Matrix⟦RR64,r,c⟧ = do
+    out = matrix⟦RR64,r,c⟧()
+    for i ← 0#r do y = f(row(m, i)); for j ← 0#c do out[i,j] := y[j] end end
+    out
+  end
+rows⟦nat r, nat c⟧(f: (Vector⟦RR64,c⟧, Vector⟦RR64,c⟧) → Vector⟦RR64,c⟧, a: Matrix⟦RR64,r,c⟧, b: Matrix⟦RR64,r,c⟧): Matrix⟦RR64,r,c⟧ = do
+    out = matrix⟦RR64,r,c⟧()
+    for i ← 0#r do y = f(row(a, i), row(b, i)); for j ← 0#c do out[i,j] := y[j] end end
+    out
+  end
+end
