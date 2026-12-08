@@ -40,7 +40,7 @@ He wants to finish the array planning before climb batch 39's planner runs. He w
 - Item 634 (when the unboxed array store comes) is closed for now. It returns before phase 5. The coordinator's inference: the store must keep a matrix as one flat primitive array, with views as an offset and strides, or the GEMM kernel is redone.
 - Climb batch 39's target, proposed at 13:10 UTC: rank 1, R-1169, R-643, R-1170; ranks 2 and 3, R-1054, R-1234, R-1171; R-1173. His point at 13:05 UTC: go through the ranks in increasing complexity, sizes on the small case first. The two generic `^T` are no defect, so they left the target.
 
-## Next
+## Next (first written)
 
 With fresh context: take up C5's shape with him. Weigh the routes against his criterion of shortness: named sized views, static parameters against a size alias, the batch size. Say how each choice bears on climb batch 39's target.
 
@@ -49,3 +49,14 @@ With fresh context: take up C5's shape with him. Weigh the routes against his cr
 - He looked at the probe's code: the model grew from 5.6K to 8.0K characters (+41%), the vocabulary by 10%. The growth sits in the object header, the step's signature, the nine views and the parameter vector's type. The model's arithmetic lines changed little.
 - The probe's views write each shape twice, `wte: Matrix[\RR64,vocabSize,nEmbd\] = viewS[\vocabSize,nEmbd,0\](p)`. The doubling is not forced. The static arguments on the right fix the view's return type, and the binding takes its type from it. Walk needs them on the right; the checker also accepts them on the left alone, except an offset that the result type does not hold. Checked by reading only.
 - His word: "everything else is like type inference. Why would we have to declare it's a matrix? You would see it from the signature of the view return type if you care." So in C5 a binding takes its type from the call, as `wte = view[\vocabSize, nEmbd\](p, 0)`.
+
+## The goal, in his words (18:4x UTC)
+
+- His design: "the method signatures contain those types, but only calls supply the static parameters, and like those static parameter flow through method calls, we like that would be the native fortress." And: "conciseness is a virtue. It improves readability if you don't repeat the same stuff over and over and over again."
+- His goal: "we are now hunting for whatever gap there is that would prevent us from writing the most concise canonical fortress."
+- A fresh Opus worker drafts C5 at his ask ("Can you try it?"), in `explorations/run-c5/src/`. It writes the shortest form first. Where a path refuses it, it keeps the short form's text, notes the refusal, and writes the longer form that runs. Its report lists the gaps, sorted by the text they cost, each with its ledger row. It also checks C5 against C4 under walk and counts the checker's errors.
+
+## Next
+
+- When the C5 worker ends: save its report as `explorations/run-c5/REPORT.md`. Give him C5's model text and the gaps, sorted by cost.
+- Then weigh each gap with him: a walk gap, a checker gap, a library gap or a language gap. Each one blocks a shorter canonical form.
