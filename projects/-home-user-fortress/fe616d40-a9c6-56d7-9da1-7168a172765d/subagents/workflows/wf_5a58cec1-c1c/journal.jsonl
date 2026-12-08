@@ -1,0 +1,5 @@
+{"type":"launched"}
+{"type":"started","key":"v2:eb29f10bd655afebb2332cbaa49d89559f6a16dcef8261591d28310d49cc92a7","agentId":"afb17897d03895a18","label":"disk","phase":"Disk"}
+{"type":"result","key":"v2:eb29f10bd655afebb2332cbaa49d89559f6a16dcef8261591d28310d49cc92a7","agentId":"afb17897d03895a18","result":{"dfOutput":"Filesystem     1024-blocks     Used Available Capacity Mounted on\n/dev/vda         264212084 27352600  44727988      38% /"},"remoteControlDeviceReport":false,"toolsUsed":["Bash","StructuredOutput"],"sessionId":"fe616d40-a9c6-56d7-9da1-7168a172765d"}
+{"type":"started","key":"v2:9e611bb2600956b20050574061b006dd266387ce52d31e49cd0509d536fa475b","agentId":"aab166a8a0e8d6446","label":"rung:D","phase":"Rung"}
+{"type":"started","key":"v2:aff52713fc3892cb8145b2b0db2a700a4121044d40379784f57bb84f38bbd06a","agentId":"aa7e91ccf294f56d1","label":"rung:E","phase":"Rung"}
