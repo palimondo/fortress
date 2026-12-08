@@ -1,6 +1,6 @@
 (* FableVectorType -- the specification's vector type as a parameter type: "a vector of length n with element
    type T is written T^n" (Specification/preliminaries/overview.tex).
-   FORTRESS_LIBRARY=one bin/fortress typecheck: 'Desugaring MatrixType at ...:11.19 to TraitType is not yet
+   FORTRESS_LIBRARY=one bin/fortress typecheck: 'Desugaring MatrixType at ...:10.14 to TraitType is not yet
    supported.' (compiler/typechecker/TypeNormalizer.java, forMatrixTypeOnly, builds the two-dimensional case only).
    bin/fortress (walk): 'Unification error: ... Cannot unify __DefaultVector[\RR64,3\] ... with MatrixType'
    (ledger R-24). *)

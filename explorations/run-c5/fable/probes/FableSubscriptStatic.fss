@@ -3,7 +3,7 @@
    Operator Method Declarations"); its grammar puts them after the left bracket
    (Specification/advanced/operator-definitions.tex, OpMdHeaderFront), as the parser does
    (parser/Parameter.rats, OpHeaderFront) and the library writes them (Library/FortressLibrary.fsi, opr ||).
-   bin/fortress (walk): 'Syntax Error' at 14:8, the second method, written as the text says; without that
+   bin/fortress (walk): 'Syntax Error' at 13:8, the second method, written as the text says; without that
    line walk runs the first and the assertion holds. *)
 component FableSubscriptStatic
 export Executable
