@@ -1,10 +1,84 @@
 # Climb batch 38b, rung M (rung-codegen-fields-verification): the skeptic's review
 
+Two launches of the skeptic worked the rung. The first, in the batch's first Workflow run, judged 2212ddf1f and committed its review at 3f5503c85; its text stands below under "The first launch", as it wrote it. The container's rebuild then took that run's journal, transcripts and scratch; the worker's second launch took the branch over at 3f5503c85 and changed only REPORT.md's last section (e8b902e71). The second launch of the skeptic, in Workflow run `wf_a85d06bd-d57`, judged e8b902e71; its review is "The second launch", next.
+
+Verdict, both launches: **approved**. The three fixes (R-1104, R-1158, R-1258) are right and as small as their tests need; the three rows reported not small (R-724, R-1166, R-1250) are, by the section's own conditions. The changes of both launches are corrections only: no fix of code, no trim, nothing contested.
+
+## The second launch
+
+Head judged: e8b902e71 (the worker's second launch). Base dc5a8bd2c. Head after: the commit of this file. REPORT.md and record.md were on the branch, so no journal write was made.
+
+### What I found on start
+
+The branch at e8b902e71, `git status --short` empty, and under `tmp/rung-codegen-fields-verification/` only the second worker's `rows.txt`: the first launch's scratch, logs and programs went with the rebuild. Of the transcripts, only the worker's second launch's is left (`agent-a61958fc3383b3074.jsonl` in the run's folder); the first launch's worker and skeptic transcripts are gone, so the test-first reading rests on the first launch's review (below, "What I checked", 2), which cites its calls by id and time.
+
+The worker's second launch seeded the worktree from the base build (its call `…gCivvp`, 00:09:28), and the seeding printed 'WARNING: the branch changes the compiler's sources since the base; the copied build is the base's.', naming `CodeGen.java`. No launch rebuilt it since: `cmp ProjectFortress/build/com/sun/fortress/compiler/codegen/CodeGen.class /home/user/fortress-base38b/ProjectFortress/build/com/sun/fortress/compiler/codegen/CodeGen.class` exits 0: the two files are the same bytes. The worktree holds no build of the rung's code; every run of it that REPORT.md and this file quote ran on the first launch's build. The gather builds the merged tree.
+
+### What I checked
+
+1. **The stages.** `git diff --name-only dc5a8bd2c...HEAD` names one path outside the paths that need no stage, `ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java`: the code generator, not the checker; no file under `scala_src/` or generated for the checker changes, and the section says "The stages. None." No stage ran, and the report declares no table.
+2. **Test first.** The first launch read the worker's first transcript (call `…g1dphF`, 19:12:03, the four `Expected failure:` lines and the base run, 'Tests run: 11,  Failures: 8,  Errors: 0'; the first build of a fix at 19:30:37; `ant testQuick` started at 19:54:26 after 9529a3f89, 'Tests run: 1924, Failures: 0, Errors: 0'). That transcript is gone, so I take that reading as the record. The worker's second launch started no JVM: its transcript's calls are the seeding (`…gCivvp`), `git status` and `git push` (`…tDeSWo`), `ledger.py check --rows` and `ledger.py note … --check` (`…ZYa87z`, `…2hiLCn`), the edit of REPORT.md (`…1GvoJ9`) and its commit (`…CZcLM6`). No code changed after 9529a3f89: `git diff --stat 9529a3f89 HEAD -- ProjectFortress/src Library ProjectFortress/LibraryBuiltin` prints nothing.
+3. **The diff, line by line, my own reading.**
+   - R-1104: `TupleBindingFields.assignValue` (`CodeGen.java:349-379`) is `forLocalVarDecl`'s tuple loop (`:5025-5048`) less its `SWAP` of two equal copies: `DUP`, the element's typed getter at the right side's element descriptor, the field's own `assignValue` (a `FieldVar`, or a `var` field's `firstWrite`), then `POP`. The entry goes into `InstanceFields`, a list in textual order (`:315-347`), after the binding's own fields are declared and put in scope, so the order of field initialization ("Field initialization occurs in textual program order", `Specification/basic/objects.tex:302`) holds. A right side that is a tuple expression of as many elements keeps the team's per-element path.
+   - R-1158: `generateTupleTypeReference`, `generateArrowTypeReference` and `generateElementTypeReference` (`:6983-7034`) are the team's two element loops, moved, with the tuple and arrow arms added and the null-name call replaced by the method's own `CompilerError`. The factory calls move from the field `mv` to `mv2`: `generateTypeReference` has one caller outside its own family, `:6629`, which passes `mv`, and every other call passes `mv2` through (`generateAnyTypeReference` `:6852-6856`, `generateTraitTypeReference` and `generateVarTypeReference` `:7036-7045`), so the bytes are the team's.
+   - R-1258: `bindElements` (`:2816-2844`) keeps the stack balanced in each arm: a named element with a nested pattern is duplicated, one copy bound inside by the recursive call, which casts, binds and pops it, the other assigned to the element's name; an unnamed one goes to the call alone. Each name is a `VarCodeGen.LocalVar` in the clause's `CodeGen`, as the top-level names were, and `bindElementsAndGenerateClauseBody` frees them in the reverse of their allocation. `getType` (`:2695-2714`) gives a nested pattern's element a `TupleType`, so the cast at `:2834` holds wherever `namesNestedElements` holds. No narrower or broader than fork M1 (`explorations/coordinator/CLIMB-BATCH-38.md:692`).
+4. **Precedents.** As the first launch found. The file's other tuple binding of fields' kind, a top-level one, `forTupleVarDeclPrePass`, holds its right side in one hidden top-level variable, evaluated once, and skips a wildcard name (`CodeGen.java` at the base, `:7099-7140`, read, not run). A field can take no wildcard name: my probe `SkFieldWild.fss`, an object with `(a, _, _): (ZZ32, ZZ32, ZZ32) = (1, 2, 3)`, is refused on both paths of the old code by the syntax check, 'Fields or top-level declarations in APIs cannot be named '_'.' (`old-fortress.sh … compile SkFieldWild.fss` and walk; `ProjectFortress/src/com/sun/fortress/parser_util/SyntaxChecker.java:211`), so `TupleBindingFields` meets no such name.
+5. **The tests.** One comment line each, named by their topics. `TypecaseNestedPatternNameCompiled.fss` cited `typecase.tex`, "Typecase Expressions", for the binding of a nested pattern's names, which the section does not state (finding 3).
+6. **The differential.** No program of mine ran on the rung's code: the worktree holds the base's build (above), and the brief has the skeptic build nothing to check, the code having been built and run by the worker's first launch. The first launch's programs on the rung's build at 2212ddf1f, whose code is the head's, stand as the differential (below, "The first launch", "My programs, the differential"), the reserved point among them. My runs were on the old code only: finding 4's two runs, and the probe of check 4.
+7. **Homes.** Each defect the report names has its home as REPORT.md, "Defects and their homes", and the first launch list them; my findings are record corrections, with no new defect.
+8. **The ledger and sibling sites.** `ledger-find:tuple binding`, `nested pattern` and `typecase nested`: no open row beyond the report's holds a case the rung's code changes. R-1031 (fixed) is the local binding's `if` with tuple branches; at a field, such a right side is no tuple expression and now goes to `TupleBindingFields`, at the `if`'s tuple type, as R-1031's local form does. R-1166's new line names R-917 and R-1080, the open rows of the same cause, in place of taking their cases. No row is filed `CONTESTED`.
+9. **The report.** Its five provenance lines opened with `sed -n` (`CLIMB-BATCH-38.md:913-941`; the ledger lines `:612`, `:1235`, `:1247`, `:1249`, `:1265`, `:1088`; `objects.tex:258-365`; `CodeGen.java:4979`, `:349-379`, `:2788-2803`, `:5437-5486`, `:6983-7017` at the head and `:4966-4990`, `:6784-6788`, `:6845-6846`, `:6874-6875`, `:2766-2788`, `:5408-5413`, `:6561` at the base): each says what it is cited for. The second launch's citations hold: `explorations/coordinator/BOOT.md:12` at a115211fe, on `main`, is the relaunch's line, and `CLIMB-BATCH-38.md:1192` gives the coordinator rung M's three programs of step 7's runner. The specification's grep prints only `Specification/appendices/changes.tex:3153`, R-724's clause, which is true: no sentence is made false.
+10. **Competing names.** The six Java names occur only in `CodeGen.java`; each test component name is one file of the test folders.
+11. **Failure modes.** Loud stays loud, as the first launch found.
+
+`git merge-tree --write-tree` of the head with each sibling branch (`origin/wip/rung-checker-overriding-export`, `rung-walk-overrides-imports`, `rung-checker-expressions`): each merges clean, `changes.tex` among the files that O and V also edit.
+
+### Findings and what I did
+
+1. **R-724's whole new line said that `makeTypeStructure` casts the member to `Method`.** `OverloadSet.java:1359` casts it to `DeclaredMethod`; `functionName` (`:2754`), `generateClosureTableName` (`:2673`) and `generateClosureTableOwner` (`:2685`) cast it to `Method`. Corrected in record.md (df9bcdc57); `ledger.py check --rows` on the line: '1 rows, 0 fail the template', 1,178 characters.
+2. **The report's account of the second launch left out the seeding's warning** that the copied build is the base's. One sentence added to REPORT.md, "Two launches", with the `cmp` (df9bcdc57).
+3. **R-1258's test and report cited `typecase.tex` for what it does not say.** The section binds a typecase's identifiers and runs the first clause whose types the values have; a name inside a clause's pattern it does not name (R-1258's citation is "silent"; its note asks for the pattern matching proposal's revision). The test's comment now cites the section for the match, "the first clause that matches runs", as `TypecaseTupleNamesCompiled` does, and REPORT.md's "spec" line and "What the specification settles" name the batch record's fork M1 as what settles the binding (bfba1ab05). A comment line only: no verdict changes.
+4. **The first `XXX` test that the worker added, `XXXPairCallAtAnyCompiled`, has no quoted run with its defect removed** (the skill's two runs of a first `XXX` test). Run on the old code, where R-1166 shows as on the head:
+   - With the call bound at `Any` first for one run, then restored (`cmp` of the copy: 'restored'), echoed 'Expected failure (old code, the call bound at Any first so that the defect does not show, for one run): PairCallAtAnyCompiledLink.test green; XXXPairCallAtAnyCompiled.test red, its run printing REACHED and PASS, 'Did not see expected failure'', then `old-fortress.sh /home/user/fortress-base38b <tree>/tmp/old-caches junit <tree>/ProjectFortress/compiler_tests/PairCallAtAnyCompiledLink.test <tree>/ProjectFortress/compiler_tests/XXXPairCallAtAnyCompiled.test`:
+
+         . run …/XXXPairCallAtAnyCompiled (505ms) REACHED
+         PASS
+         Did not see expected failure
+         Tests run: 2,  Failures: 1,  Errors: 0
+
+   - As committed, the same command:
+
+         . run …/XXXPairCallAtAnyCompiled (422ms) REACHED
+         FAIL:  a ZZ32 =/= a pair; the callee receives the pair
+         Saw expected failure (Exit code != 0)
+         OK (2 tests)
+
+   The test is sound; nothing to change.
+
+### Where I differ from the worker's account
+
+- REPORT.md, "Two launches": the worktree it seeded holds the base's build (finding 2).
+- REPORT.md, "What the specification settles": the binding of a nested pattern's names rests on fork M1, not on `typecase.tex` (finding 3).
+
+### Open rows of the files edited
+
+As the worker and the first launch list them (P-180; fork X3): R-1281 (`overrideBridges`, given to the bridges' rows R-1106 and R-1230), R-1278 (`OverloadSet.java:1856-1863`, the compiled one library's next walls; `OverloadSet.java` ends unchanged) and R-1255's code-generator half (`fnDeclCompilableModifiers`, the batch after the three runs) stay, each outside the members the section names; so do the other open rows of `CodeGen.java` that REPORT.md lists.
+
+### Appendix I
+
+R-724's clause is at `Specification/appendices/changes.tex:3150-3153`, in the entry "Overloading with static parameters", after row 537's clause (`:3146-3150`), at none of rung O's lines (`:4497-4501`, `:4597-4601`, `:6603-6607`) or rung V's (`:2424-2433`); the merge with both branches is clean (above).
+
+### Files
+
+Mine, in this launch: `explorations/compile-ladder/rung-codegen-fields-verification/record.md` (R-724's line), `REPORT.md` (two sentences and the "spec" line), `ProjectFortress/compiler_tests/TypecaseNestedPatternNameCompiled.fss` (its comment line), this file. No file of code, of the library or of the specification; no build; no suite (no fix of code).
+
+## The first launch
+
 Head judged: 2212ddf1f (the worker's). Base dc5a8bd2c. Head after: the commit of this file. One launch of the skeptic worked the rung; the worker's REPORT.md and record.md were already on the branch, so no journal write was made.
 
 Verdict: **approved**. The three fixes (R-1104, R-1158, R-1258) are right and as small as their tests need; the three rows reported not small (R-724, R-1166, R-1250) are, by the section's own conditions. My changes are corrections only: two `XXX` tests of defects my programs measured, and record and report lines. No fix of code, no trim, nothing contested.
 
-## What I checked
+### What I checked
 
 1. **The stages.** The section says none (STAGE_BLIND). `git diff --name-only dc5a8bd2c...HEAD` names `ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java`, outside the list of paths that need no stage, but it is the code generator, which the count stage does not run (the stage runs the compiled checker on the interpreter's library); no file under `scala_src/` or of the generated checker changes. So I ran no count stage, and the report declares no table.
 2. **Test first**, read in the worker's transcript (`agent-a8d1e769af75c95f7.jsonl`):
@@ -21,7 +95,7 @@ Verdict: **approved**. The three fixes (R-1104, R-1158, R-1258) are right and as
 6. **Competing names.** `TupleBindingFields`, `generateTupleTypeReference`, `generateArrowTypeReference`, `generateElementTypeReference`, `bindElements`, `namesNestedElements`: one declaration each in `ProjectFortress/src/com/sun/fortress/`; each test component name, one file in the test folders.
 7. **Failure modes.** Each fix turns a loud failure (a verification error, a crash of the code generator, a `NoClassDefFoundError`) into the value the specification and walk give; `generateElementTypeReference` throws the method's own `CompilerError` where an element of another kind gave a `NullPointerException`: loud stays loud.
 
-## My programs, the differential
+### My programs, the differential
 
 Each under `tmp/rung-codegen-fields-verification/skeptic/p/`, compiled and run with the rung's build (`bin/fortress compile` and `run`, a private copy of the tree's caches), under walk, and on the old code through `old-fortress.sh`:
 
@@ -35,7 +109,7 @@ Each under `tmp/rung-codegen-fields-verification/skeptic/p/`, compiled and run w
 
 No program writes a mutable variable or field beside the rung's code but `SkFieldTuple` and `SkFieldTuple2`, run at threads 1 and 4 with the same lines.
 
-## Findings and what I did
+### Findings and what I did
 
 1. **NEW-M-2, a generic dispatch at a tuple or arrow static argument dies in the RTTI** (base and head; not the rung's change). Home 2: `compiler_tests/XXXTupleStaticArgDispatchCompiled` with `TupleStaticArgDispatchCompiledLink.test` (d3533f7b7), the flat, the arrow and the nested forms. Runs:
    - Echoed 'Expected failure (old code): TupleStaticArgDispatchCompiledLink.test green, its compile's NullPointerException (R-1158) counting as expected for an XXX component; XXXTupleStaticArgDispatchCompiled.test red: the class was not written, so the run prints no REACHED', then `old-fortress.sh /home/user/fortress-base38b <tmp>/old-caches junit …/TupleStaticArgDispatchCompiledLink.test …/XXXTupleStaticArgDispatchCompiled.test`, 21:15:53Z: ' OK Saw expected exception', 'Failed to satisfy run_out_contains; expected', 'REACHED', 'Tests run: 2,  Failures: 1,  Errors: 0'.
@@ -50,21 +124,21 @@ All rows of record.md pass `ledger.py check --rows` (six rows, the NEW-M numbers
 
 All the new files of `compiler_tests/`, the rung's and mine, in one JVM (`ONE_JVM=1 …/junit.sh skall …`, nine `.test` files, 21:22:18Z): 'OK (13 tests)'.
 
-## The rows not small
+### The rows not small
 
 - R-724: the section's conversion alone moves the stop to class load ('VerifyError: Operand stack underflow', call `…y8Rx2B`, 19:27:05); the probe that also changed `generateCall`'s self index and `makeTypeStructure` printed 'PASS' (call `…kzPsiH`, 19:28:45). The fix reaches past `getFunctionToCall`: not small by fork X3. Its Appendix I clause (`Specification/appendices/changes.tex:3150-3153`) sits in the entry "Overloading with static parameters", beside row 537's clause, at none of rung O's or V's lines; `grep … Specification` prints only `changes.tex:3153`. No sentence of the specification is made false.
 - R-1166: `javap` shows the pair's elements both pushed for a one-parameter callee; `forTry`'s frames are not the cause: the section's condition for "not small".
 - R-1250: its test cannot be gated while NEW-M-1 stands (217 compiler-track failures at 235f21f48; the probe at 9529a3f89 reproduces it in one JVM). The fix was reverted with its tests; R-1250 stays.
 
-## Open rows of the files edited
+### Open rows of the files edited
 
 As the worker lists (P-180, fork X3): R-1281, R-1278 and R-1255's code-generator half stay with the homes the section gives them; the rest lie outside the members the section names.
 
-## Where I differ from the worker's account
+### Where I differ from the worker's account
 
 - Decision 4: the `typecase` in `ExtendsGenericAtNestedTuple` does not read the RTTI that the fix builds (check 5); nothing that passes today reads it (NEW-M-2).
 - R-368's new line, as finding 3 says.
 
-## Files
+### Files
 
 Mine: `ProjectFortress/compiler_tests/XXXTupleStaticArgDispatchCompiled.fss`, `.test`, `TupleStaticArgDispatchCompiledLink.test`, `XXXTypecaseParenthesizedElementPattern.fss`, `.test`; `explorations/compile-ladder/rung-codegen-fields-verification/record.md`, `REPORT.md`, this file. No file of code, of the library or of the specification; no build.
