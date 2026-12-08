@@ -20573,3 +20573,93 @@ rewritten
 note added
 
 | 1025 | under walk an array literal assigned to a variable of an array type is not built into an array: `t := [7 8]` for `var t: ZZ32[2]` stops with `Type mismatch assigning (7,8): (ZZ32,ZZ32) (type (ZZ32,ZZ32)) to t (type Array1[\ZZ32,0,2\])` | NEGATIVE-VERIFIED | implementation gap (walk) | `Specification/basic/expressions/aggregate.tex`, "Array Expressions"; `Specification/basic/expressions/bindings.tex`, "Assignments" | `ProjectFortress/tests/XXXArrayLiteralAssigned.fss` | climb batch 32 rung B | siblings: R-49, R-104, R-142. Only a declaration builds the paste: `LHSEvaluator.forLValue` in a block, the variable's cell and `BuildEnvironments.forVarDecl4` at the top level; an assignment compares the paste with the variable's type. The same at a top-level `var` and at a local one. Workaround: bind the literal to an immutable name of the type and assign the name. |
+
+### Row 1098
+
+closed by aa0f065bd
+
+| 1098 | on the compiled path a call of an api function that its component meets only by a wider declaration dies, 'NoSuchMethodError', naming the api declaration's own method: `pick(k)` for `k: ZZ32`, with an api's `pick(x: ZZ32)` and `pick(x: Object)` met by `pick(x: Object)` | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/components/source-code.tex`, "Export Statements" | explorations/reviews/evidence/export-rule-616/p3/CoveredUse.fss | climb batch 34b rung C | siblings: R-1265, R-1266, R-834, R-769. Settled by the curator: the export check keeps its cover, the component's wider declaration meeting an api declaration that a wider exported one covers (`uncoveredDeclarations`, `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala:613-621` at 14ce42e55); the call, which names the chosen declaration's descriptor (`CodeGen.java:4588-4612`, `:1780-1790`), is to name the api's uncovered declaration above, whose header the component holds as its dispatch method over its own declarations; no forwarder. Walk prints 1 there, as does the call retargeted by hand (`explorations/reviews/export-rule-616-dispatch-way-2026-12-07.md`, P3). |
+
+### Row 1266
+
+closed by aa0f065bd
+
+| 1266 | the compiled export check accepts an api function met only by a wider declaration whose return type is wider than the api declaration's: api `f(x: ZZ32): ZZ32` and `f(x: Object): Object`, met by `f(x: Object): Object = "str"`; a call typed `ZZ32` can get a `String` | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/components/source-code.tex`, "Export Statements" | explorations/reviews/evidence/export-rule-616/p4/NarrowRet.fss | export rule 616 dispatch-way probe | siblings: R-1098, R-834. `uncoveredDeclarations` drops `f(x: ZZ32)` as covered, asking only `satisfiesReturnTypeRule(f, g)`, the narrow return below the wide (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala:613-621` at 14ce42e55); the text asks each satisfying return type below the exported one (`source-code.tex:356-361`). `n: ZZ32 = f(k)` (`NarrowRetUse.fss` beside it): compiled 'NoSuchMethodError' (R-1098), 'ClassCastException' with the call retargeted to `f(Object)` and cast; walk 'RHS expression type String is not assignable to LHS type ZZ32'. Runs: `explorations/reviews/export-rule-616-dispatch-way-2026-12-07.md`, P4. |
+
+### Row 1141
+
+closed by aa0f065bd
+
+| 1141 | a compiled call dispatches only over the declarations of the component of the declaration that the checker names and the call's statically applicable ones, so a more specific declaration of another component never runs: `s: S = Vo; choose(s)` runs `choose(s: S)`, not the imported `choose(v: V)` | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/components/source-code.tex`, "Cross-Component Overloading" | `explorations/compile-ladder/climb-batch-36/probes/tie-rule/DispUse.fss` | climb batch 36 tie-rule review | P-181 asks a compiled call to dispatch over every visible declaration of the name that its arguments can reach, whichever component declares it. `choose(s: S)` from api `CovPa`, `choose(t: T)` and `choose(v: V)` from `CovPb`, beside it in the folder: compiled it prints 'FAIL: the body at S ran', walk 'PASS BothResult'. The same with the unit's own `choose(s: S)` and `choose(t: T)` and an imported `choose(v: V)`: `CovSplitA.fss` prints 'the body at S ran' compiled. Sites: `STypesUtil.scala:1222-1262`, `CodeGen.java:1758-1803` at 61b50cd34 (`reviews/tie-rule-2026-11-24.md`, section 1, B). |
+
+### Row 1265
+
+closed by aa0f065bd
+
+| 1265 | a caller's overload method, written where the checker leaves a call several declarations, calls another component's member at its renamed body, not its dispatch method: a narrower declaration of that component never runs, and where it has none the call dies, 'NoSuchMethodError' | NEGATIVE-VERIFIED | implementation gap (codegen) | silent | explorations/reviews/evidence/export-rule-616/p7b/CovSetUse.fss | export rule 616 dispatch-way probe | siblings: R-1141, R-1098. `OverloadSet.AmongApis.invokeParticularMethod` (`ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java:2821-2823` at 14ce42e55) tests its own set's key and names the owner's `q♙`. `q(NarrowOf(1))`, an api's `q(x: Wide)` and `q(x: Any)`, `Narrow` coercing to `Wide`: compiled `q(Any)`, walk `q(Narrow)`, for a component with an unexported `q(x: Narrow)` (`p7b/`); with `q(x: Any)` alone (`p7/`), 'NoSuchMethodError: ... CovSet.q♙(fortress.AnyType$Any)', walk `q(Any)`. The designers' deferral: `Papers/Dispatch/body.tick:830-833`. Runs: `explorations/reviews/export-rule-616-dispatch-way-2026-12-07.md`, P7. |
+
+### Row 1143
+
+closed by aa0f065bd
+
+| 1143 | a compiled call of a tie that a `comprises` clause covers, among declarations of two components, runs the body of the first tied declaration by place, so the order of the apis' file names decides it: `choose(m)` at `m: M = Vo` runs `choose(s: S)` or `choose(v: V)` | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/components/source-code.tex`, "Cross-Component Overloading" | `explorations/compile-ladder/climb-batch-36/probes/tie-rule/CovUse.fss` | climb batch 36 tie-rule review | siblings: R-1141. P-181: the order of declarations never decides a call, and a compiled call dispatches over every visible declaration that its arguments reach. `CovUse` imports `choose(s: S)` from `CovPa`, `choose(t: T)` and `choose(v: V)` from `CovPb`, and prints 'FAIL' compiled; `CovUseQ.fss`, the same with the apis named `CovQb` and `CovQa`, prints 'PASS BothResult'. Walk prints 'PASS BothResult'. In one component both orders print 'PASS', naming different declarations. The checker names the first by place (`Functionals.scala:1197-1214`, the branch `tieType(...).isDefined`, at 61b50cd34). |
+
+### Row 1240
+
+closed by fb99b32ee
+
+| 1240 | the compiled checker's readers of a type's parents, other than its subtype relation, ignore a conditional parent's `where` clause and see the parent at no instance: `TypeAnalyzer.ancestors`, read by `checkP` and the overloading checker's `above` | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/trait-parameters.tex`, "Where Clauses" | `ProjectFortress/compiler_tests/XXXConditionalParentExclusionChecker.test` | climb batch 18 rung X | siblings: R-1252. The revised paragraph: the type "extends the entry's type exactly where the constraints hold". The test, at eb486e094: `f(x: P[\Yes\])` beside `f(x: Q[\Yes\])`, where `P[\E\]` extends `G[\ZZ32\]` under `where { E extends Fine }` and `Q[\E\]` extends `G[\String\]`, is refused, 'Invalid overloading of f': instantiation exclusion's `checkP` finds no `G[\ZZ32\]` above `P[\Yes\]`. With the parent written unconditionally, the program compiles and runs, `3`. No program here runs the `above` reader. The readers: `explorations/compile-ladder/rung-checker-conditional-extension/REPORT.md` section 10. |
+
+### Row 1302
+
+closed by fb99b32ee
+
+| 1302 | the compiled checker refuses a method that a generic trait declares beside one it inherits under a conditional extension whose bound makes the two exclude: `f(x: String)` in `trait G[\T\] extends A[\T\] where { T extends ZZ32 }` beside `A`'s `f(x: T)`; walk runs it | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/trait-parameters.tex`, "Where Clauses" | `ProjectFortress/compiler_tests/XXXOverloadConditionalExtensionChecker.test` | climb batch 38b rung O | siblings: R-1107, R-1240, R-1252. The per-provider loop's overloading check reads the inherited declaration's parameter type at the trait's static parameters alone (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala:532-539`), `T` unbounded, where `STypesUtil.providedAndOverridden` reads an override's relation to it under the entry's conditions. The pair excludes at every instance where `G` extends `A`. |
+
+### Row 1252
+
+closed by fb99b32ee
+
+| 1252 | the compiled checker's readers of a type's `extends` clause itself ignore a conditional parent's `where` clause and apply the inherited `excludes` clauses at every instance: `TypeAnalyzer.excludesClause`, `ExclusionOracle.transitivelyExcludes`, `TypeHierarchyChecker` | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/trait-parameters.tex`, "Where Clauses" | `ProjectFortress/compiler_tests/XXXConditionalParentExcludesChecker.test` | climb batch 18 rung X | siblings: R-1240. The revised paragraph: the type "extends the entry's type exactly where the constraints hold". The test, at eb486e094: `object Both extends { P[\String\], B }`, where `P[\E\]` extends `A` under `where { E extends Fine }` and `trait A excludes { B }`, is refused, 'Types P[\String\] and B exclude each other.', though `String` does not extend `Fine`. The readers of the clause itself: `TypeAnalyzer.excludesClause`, `ExclusionOracle.transitivelyExcludes` and `TypeHierarchyChecker`'s checks (`explorations/compile-ladder/rung-checker-conditional-extension/REPORT.md` section 10). |
+
+### Row 1259
+
+closed by fb99b32ee
+
+| 1259 | the compiled checker accepts a reference object that extends a value trait: `object O(x: ZZ32) extends T`, for `value trait T` with `getter f(): ZZ32`, compiles and runs under both libraries, where walk refuses it at load, 'O: non-value subtype of value type T' | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/traits.tex`, "Value Traits" | none | climb batch 37b's owed step 7 run | siblings: R-115. Probe, not kept: that `T`, `O` declaring `getter f(): ZZ32 = x`, and `run() = println("REACHED " O(3).f)`; at 6b27ad02c `bin/fortress compile` and `run` print `REACHED` then `3` under both libraries, and walk stops, 'O: non-value subtype of value type T'. `tests/NonValueOfValue.fss`, whose `O` also lacks `f`, is refused compiled for that alone, 'The inherited abstract method abstract getter f:ZZ32 from the trait T has no concrete implementation in the object O', so step 7 leaves it off. Where the checker would check valueness is not traced. |
+
+### Row 1260
+
+closed by fb99b32ee
+
+| 1260 | the compiled checker refuses an object that extends a generic trait at an abbreviated array type, `object O extends Holder[\RR64[3]\]`: 'Type O excludes Holder but it extends Holder.', on both libraries; written out, `Holder[\Array1[\RR64,0,3\]\]`, it compiles and runs | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/expressions/aggregate.tex`, "Array Expressions" | none | the skills residue probes | siblings: R-1087. The message is `TypeHierarchyChecker.scala:305-308` at 2a146e364. `cd ProjectFortress && FORTRESS_LIBRARY=one ../bin/fortress compile P.fss`, P holding `trait Holder[\T\] end` and that object: 'P.fss:6:18-33: Type O excludes Holder but it extends Holder.', exit 255; the same under the prelude. `Holder[\Array1[\RR64,0,3\]\]` and `Holder[\Vector[\RR64,3\]\]` compile and run with `FORTRESS_LIBRARY=one`. Walk runs the abbreviated form, with a call `name(O)` of `name(h: Holder[\RR64[3]\])`. Workaround: write the type in full. |
+
+### Row 1163
+
+closed by d371fc0b9
+
+| 1163 | under walk a postfix operator after the exponentiation of a subscripted element, `a[1]^2!`, is refused, 'Syntax Error: an exponentiation should not be immediately followed by a postfix operator.', where the reassociation applies the operator to the power and the compiled path runs it | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/operators/juxtameaning.tex`, "Juxtaposition" | `ProjectFortress/tests/XXXPostfixAfterSubscriptPower.fss` | climb batch 37b rung W's skeptic | siblings: R-1006. `Evaluator.forMathPrimary` refuses a math primary that ends in an exponentiation where a postfix operator follows (`interpreter/evaluator/Evaluator.java:1255-1259`, at `fc9b75abb`). The team made this refusal a rule in `d115a03b46`, beside `db28b3291e`'s `a^b!` (both 2008-01-17); its later word refuses only a subscripting or an exponentiation after an exponentiation (`juxtameaning.tex:150-151`, 2009; the checker, 2011; the 2012 restart), so by P-26 it goes, as R-1006's did. Compiled, `V[1]^2!` is `1036` for an object `V` whose `opr [i: ZZ32]` gives `i + 5` and `opr (x: ZZ32)!` adding 1000. Workaround: `(a[1]^2)!`. |
+
+### Row 1105
+
+closed by d371fc0b9
+
+| 1105 | under walk an array literal inside a tuple bound at a tuple type that names an array type is not built: `t: (ZZ32[2], ZZ32) = ([1 2], 3)`, and `(arr, n): (ZZ32[2], ZZ32) = if flag then ([4 5], 6) else ([7 8], 9) end`, stop at load, 'Type mismatch binding ((1,2),3) ...' | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/expressions/aggregate.tex`, "Array Expressions" | ProjectFortress/tests/XXXTypedTupleArrayLiteralWalk.fss | climb batch 35 rung W skeptic | siblings: R-142. Walk builds an array literal only where it is the whole value at an array type (`interpreter/env/LazilyEvaluatedCell.java:71-74`); `Coercions.coerceTuple` (`interpreter/evaluator/values/Coercions.java:317-334`) converts a tuple element by coercion and finds none for an array literal. The tuple binding over an `if` reaches it since its temporary is declared at the names' types (`interpreter/rewrite/DesugarerVisitor.java:878-893`); a tuple binding whose right side is a tuple expression binds each name alone and builds the array. Workaround: bind the array to a name of its own. |
+
+### Row 1256
+
+closed by d371fc0b9
+
+| 1256 | under walk, a call of a generic function runs where its argument breaks the function's own `where` clause: `f(Ob)` prints `1` for `f[\T\](x: T): ZZ32 where { T extends A } = 1` and `object Ob extends B` | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/trait-parameters.tex`, "Where Clauses" | `ProjectFortress/tests/XXXWhereBoundFunctionCallWalk.fss` | the rows-by-reading run | siblings: R-777, R-1248. At eb486e094 `bin/fortress` on the test's program prints `1`, rc 0. The compiled checker refuses the call, 'Could not check call to function f', '[\T extends A\]T->ZZ32 is not applicable to an argument of type Ob.' (`bin/fortress compile` on the same program). R-777 is a dotted call's case. Beside a second declaration `f[\U\](x: U): ZZ32 where { U extends B } = 2`, walk loads the pair and runs `f(Ob)` by the first, `1`. The mechanism is not traced. |
+
+### Row 1248
+
+closed by d371fc0b9
+
+| 1248 | under walk, two generic overloads of one name whose static parameters agree in name, kind and bounds share one symbolic instantiation, though their `where` clauses differ | NEGATIVE-VERIFIED | implementation gap (walk) | `Specification/advanced/overloading.tex`, "Declarations with Static Parameters" | `ProjectFortress/tests/XXXGenericWhereOverloadsSameParamNameWalk.fss` | climb batch 7b rung W | siblings: R-478, R-1256. The test, at eb486e094: `f[\T\](x: T): ZZ32 where { T extends A }` beside `f[\T\](x: T): ZZ32 where { T extends B }`, with `A excludes { B }`, is refused at load, 'fails because their parameter lists have the same types'; with the second's parameter renamed `U`, the pair loads. The key of the shared instantiation, `GenericComparer` (`interpreter/evaluator/values/GenericFunctionOrMethod.java`), compares name, static parameters and bounds, not the `where` clause; the team's TODO marks it (`FGenericFunction.java:49-51`, `getSymbolic`; the same in `GenericConstructor.java:172`). R-478's fix left this case. |
+
+### Row 1247
+
+closed by d371fc0b9
+
+| 1247 | under walk, a generic method that an object declares, called with an argument outside its written bound, stops with an `InterpreterBug`, '** bug! Meet(ZZ32, Shape) not a singleton: []', not a type error; declared in a trait, it fails with walk's type error, 'Cannot unify' | NEGATIVE-VERIFIED | implementation gap (walk) | `Specification-1.0-frozen/basic/types-vals-vars.tex:135-136`, "Relationships between Types" | `explorations/gap-ledger-probes/reproducers/GenericMethodBoundObjectWalk.fss` | climb batch 18 rung W's skeptic | siblings: R-471. At eb486e094 `bin/fortress` on the probe stops with the `InterpreterBug`, and on `GenericMethodBoundTraitWalk.fss` beside it with a `ProgramError`, 'Unification error: ... Cannot unify ZZ32 ... with Shape'. Where the inference with conversion finds no instance, walk falls back to unification; for a trait's method it reads the trait's member environment and not the bound, the team's form. The object's message has R-471's form; its route is not traced. The verdict, a refusal, is right; the message is an internal bug's. No gated form holds it: an `XXX` test of a refusal passes only on a clean run. |
