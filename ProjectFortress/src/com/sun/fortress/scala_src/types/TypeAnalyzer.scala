@@ -1020,7 +1020,7 @@ class TypeAnalyzer(val traits: TraitTable, val env: KindEnv) extends BoundedLatt
    * (the code generator's) does not bind the declaration's static parameters, leaves
    * the condition unread: the parent is read at every instance, as the code generator
    * builds the declaration's class. */
-  private def condition(x: Type, b: BaseType)(implicit negate: Boolean, history: Set[hType]): CFormula =
+  private def condition(x: Type, b: Type)(implicit negate: Boolean, history: Set[hType]): CFormula =
     x match {
       case SVarType(_, id, _) =>
         traits.readContext()
@@ -1028,8 +1028,20 @@ class TypeAnalyzer(val traits: TraitTable, val env: KindEnv) extends BoundedLatt
       case _ => pSub(x, b)
     }
 
+  /* Whether the conditions of a conditional parent hold in this analyzer, each read as
+   * the subtype relation reads it (condition). */
+  private def holds(conds: List[(Type, BaseType)]): Boolean =
+    conds.forall { case (x, b) => isTrue(condition(normalize(x), normalize(b))(false, Set())) }
+
+  /* t's conditional parents whose conditions hold at t: parents of t, as the subtype
+   * relation reads them. */
+  def heldConditionalParents(t: TraitType): List[BaseType] =
+    conditionalParents(t).collect { case (p, conds) if holds(conds) => p }
+
+  /* t's ancestors: its parents and its conditional parents whose conditions hold at t,
+   * and their ancestors. */
   def ancestors(t: TraitType): Set[BaseType] =
-    parents(t).flatMap{
+    (parents(t) ++ heldConditionalParents(t)).flatMap{
       case s:TraitType => Set(s) ++ ancestors(s)
       case x => Set(x)
     }
