@@ -30,7 +30,7 @@ import com.sun.fortress.scala_src.useful.Sets._
 /* Get types from exported APIs.
  * PropertyDecl is not yet handled.
  * Abstract function declarations coverage is not yet handled.
- * Varargs types are not yet handled.
+ * A varargs parameter writes its type, and is kept as written.
  */
 class ApiTypeExtractor(component: ComponentIndex,
                        globalEnv: GlobalEnvironment) extends Walker {
@@ -135,13 +135,20 @@ class ApiTypeExtractor(component: ComponentIndex,
     None
   }
 
-  private def forParams(params: List[Param], paramTypeInAPI: Type) =
-    params.length match {
-      case 0 => params
-      case 1 => List(forParam((params.head, paramTypeInAPI)))
+  /* The api's parameter type gives the plain parameters' types, as its elements
+   * where it is a tuple, and a varargs parameter's type apart, as the tuple's
+   * varargs type or, for a lone varargs parameter, as the whole type
+   * (NodeUtil.getParamType); a varargs parameter, the last, is kept as written. */
+  private def forParams(params: List[Param], paramTypeInAPI: Type) = {
+    val (plain, varargs) = params.partition(_.getVarargsType.isNone)
+    (plain.length, varargs.length) match {
+      case (0, _) => params
+      case (1, 0) => List(forParam((params.head, paramTypeInAPI)))
       case _ =>
-        params.zip(toListFromImmutable(paramTypeInAPI.asInstanceOf[TupleType].getElements)).map(forParam)
+        plain.zip(toListFromImmutable(paramTypeInAPI.asInstanceOf[TupleType].getElements)).map(forParam) ++
+          varargs
     }
+  }
 
   private def forParam(pair:(Param, Type)) = pair._1 match {
     case SParam(info, name, mods, ty, exp, varargsTy) =>
@@ -149,7 +156,6 @@ class ApiTypeExtractor(component: ComponentIndex,
         case Some(_) => ty
         case None => Some(pair._2)
       }
-      // Varargs type is not yet handled...
       SParam(info, name, mods, newTy, exp, varargsTy)
     case p => p
   }

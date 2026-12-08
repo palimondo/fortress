@@ -1,0 +1,16 @@
+(* A function with a varargs parameter that leaves out its return type takes the return type of the exported api's declaration of its own parameter types, alone, after a plain parameter and with static parameters (components/type-inference.tex, section "Type Inference for Components"). *)
+component VarargsReturnFromApi
+export { VarargsReturnFromApi, Executable }
+
+count(xs: ZZ32...) = |xs|
+countAfter(x: String, ys: ZZ32...) = |ys|
+countAfterGeneric[\T\](x: T, ys: T...) = |ys|
+
+run(): () = do
+    assert(count(1, 2, 3), 3, "count(1, 2, 3)")
+    assert(countAfter("a", 4, 5), 2, "countAfter(\"a\", 4, 5)")
+    assert(countAfterGeneric("a", "b", "c", "d"), 3, "countAfterGeneric(\"a\", \"b\", \"c\", \"d\")")
+    println("PASS")
+  end
+
+end
