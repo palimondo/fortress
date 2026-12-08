@@ -1511,13 +1511,13 @@ From the cold read of `dc425262b4` and `8439760919` (`explorations/compile-ladde
 
 The orientation update admitted no entry, so nothing was installed. The other parts, from the landing's list of the skill's sentences that it made false or short (`explorations/reviews/batch-34b-review.md`, Part 3).
 
-- `SKILL.md`, "How a program runs": a program compiled with `FORTRESS_LIBRARY=one` runs against the one library's jars, and fails at some constructs that walk runs. F-396; ledger R-1062, fixed.
+- `SKILL.md`, "How a program runs": a program compiled with `FORTRESS_LIBRARY=one` runs against the one library's jars, and fails at some constructs that walk runs. F-443; ledger R-1062, fixed.
 - `SKILL.md`, "The compiled runtime": an `RR64`'s class extends `FRR64` under either library. F-388; `compiler/NamingCzar.java:637-655`.
 - `build-and-caches.md`, "The caches": a program compiled with the variable runs if its caches folder holds the fourteen components' jars. F-396; `one_library_tests/OneLibraryComponents.test`.
 - `tests-writing.md`, "Where a test goes": a plain run test runs in `one_library_tests/`. F-396; `one_library_tests/OneLibraryRunHello.test`.
 - `compiler.md`, "What the two paths share": the payload classes serve either library's number objects, and the one library's `Boolean`, `Char` and `FlatString`. F-388; `NamingCzar.java:637-655`.
 - `compiler.md`, "The compiler's prelude, until the switch-over": the two sets of run-time classes, the second put first under the selection, and a class of both edited in both. F-396; `ProjectFortress/src-one/com/sun/fortress/compiler/runtimeValues/`.
-- `compiler.md`, "What the compiled path cannot compile yet": a varargs program does not run because of ledger R-1091, F-390; the list of what fails against the one library, ledger R-1091, R-1099, R-1098, R-994, R-1101 and R-1102, F-396; the order of the compiles in one JVM, ledger R-1100.
+- `compiler.md`, "What the compiled path cannot compile yet": a varargs program does not run because of ledger R-1091, F-390; the list of what fails against the one library, ledger R-1091, R-1099, R-1098, R-994, R-1101 and R-1102, F-443; the order of the compiles in one JVM, ledger R-1100.
 - `compiler.md`, "Traps of the compiled path": a helper's raise of an exception object without value parameters is a second instance. Ledger R-1103; F-336; `compiler/runtimeValues/Utility.java:66-69`.
 - `interpreter.md`, "Natives": a helper raises by the exception's simple name, which `LibraryNames` maps. F-24, F-312, F-336; `nativeHelpers/simpleIntArith.java:43`; `compiler/runtimeValues/Utility.java:28-36`; both `LibraryNames.java`.
 - `tests-running.md`, "The two suites": about 2,650 tests in about 11 minutes. `explorations/compile-ladder/climb-batch-34b/gate/summary.txt`: 2,645 tests, 11 minutes 5 seconds.
@@ -1842,3 +1842,14 @@ The cold read of these changes, 2026-12-07, its flags settled by the coordinator
 - `worktrees.md`, "Running the old code": the walk run judged as the harness judges a test, by a pointer to `tests-writing.md`; "pass" for "name"; the one script's refusal replaced by the rule that only this section's runs go in the base build, with its two grounds, the batch's brief and the automatic permission check.
 - `tests-writing.md`, "The order", step 2: a tree that holds the fix runs the test on the old code first, and its `Expected failure:` line for a walk run says what the run prints and its exit code. "Promoting an `XXX` test", step 2: "through the harness" cut, to agree.
 - `gate.md`, the gate's shell functions: narrowed to step 5's three functions, and a brief that asks for another comparison names its functions or tools. The count and distance comparisons are not among the gate's seven steps, and the brief that asks for one gives its commands. Supersedes the line above on `gate.md`.
+
+## Climb batch 38b's landing, 2026-12-08
+
+The orientation update admitted no entry, so nothing was installed. The other parts, from the landing's list of the skill's sentences that it made false or owed (`explorations/compile-ladder/climb-batch-38b/record-landing/owed.md`, C68 to C74, and `entries-report.md`, "For the skill writer").
+
+- `compiler.md`, "What the compiled path cannot compile yet": the crash at a nested tuple or arrow static argument cut (ledger R-1158, fixed by `f887682bd`); the generic dispatch that dies at a tuple or arrow static argument, ledger R-1300, F-268, `compiler_tests/XXXTupleStaticArgDispatchCompiled.test`. Supersedes, above, climb batch 37's lines on R-1158's crash.
+- `compiler.md`, "The checker's gaps", the Return Type Rule: the rule applied to a redeclared getter or dotted method, also of an object expression, F-394 and F-442; the unchecked object expression and the refused narrower dotted method cut (ledger R-1097 and R-1094, fixed by `500cfd04c`). Supersedes, above, climb batch 34's lines on R-1097 and R-1094.
+- `compiler.md`, "Natives": the wrapper generator's skips of constructors, static initializers and methods with a `byte`, `short` or array type, F-106, `FortressMethodAdapter.visitMethod` (`:257-275`), `SignatureParser.unsayable` (`:45-55`); the refusal at the import for another Java package's type, and at the generator otherwise, F-106 and ledger R-368.
+- `tests-writing.md`, "How a defect is recorded", way 3: a refused Java import recorded by its ledger row only, ledger R-1299 and F-106. The record landing removed F-441, which carried this rule.
+- `worktrees.md`, "Running the old code": apis new in `test_library/` copied with the program into one folder, `explorations/compile-ladder/rung-walk-overrides-imports/REPORT.md:187`.
+- This file, climb batch 34b's landing: the two lines on the walls repointed from F-396 to F-443, where the record landing moved them (`record-landing/check.md`, C13).
