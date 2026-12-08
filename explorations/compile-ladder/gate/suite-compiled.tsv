@@ -56,6 +56,7 @@ tests/CyclicSelfInstanceTraitHierarchyWalk.fss	one
 tests/CyclicTraitHierarchyWalk.fss	one
 tests/DispatchCrossingMeetWalk.fss	prelude
 tests/DispatchDeclaredDomain.fss	prelude
+tests/DispatchGenericMethodBesidePlain.fss	one
 tests/DispatchMeetBesideGeneric.fss	one
 tests/DispatchRenamedGenericArmWalk.fss	prelude
 tests/DispatchSwappedGenericArmWalk.fss	prelude
@@ -82,6 +83,9 @@ tests/GenericBesidePlainTupleReturnWalk.fss	prelude
 tests/GenericBesidePlainTwoBounds.fss	prelude
 tests/GenericBesideTraitMethodInsideWalk.fss	one
 tests/GenericFunctionAssignedWalk.fss	prelude
+tests/GenericMethodBesideAbstract1.fss	one
+tests/GenericMethodBesideAbstract2.fss	one
+tests/GenericMethodBesideAbstract3.fss	one
 tests/GenericMethodBesideConditionedMethodWalk.fss	one
 tests/GenericMethodBoundRedeclaredThroughApiWalk.fss	one
 tests/GenericMethodBoundSameNameWalk.fss	one
@@ -201,10 +205,10 @@ tests/XXXCoercionStaticNarrowRungC.fss	prelude
 tests/XXXCoercionStaticRungC.fss	prelude
 tests/XXXCoercionTupleOverloadRungC.fss	one
 tests/XXXComprisesCoverNestedWalk.fss	prelude
-tests/XXXDispatchGenericMethodBesidePlain.fss	prelude
 tests/XXXDispatchTwoCommonParentsWalk.fss	prelude
 tests/XXXExitThroughCatchWalk.fss	prelude
 tests/XXXExpectedTypeFixRungT.fss	one
+tests/XXXGenericMethodBesidePlainAtTraitWalk.fss	one
 tests/XXXGenericMethodBoundUnimportedApiWalk.fss	one
 tests/XXXGenericMethodReceiverEqualDomainWalk.fss	one
 tests/XXXGenericMethodSharedKeyMeetWalk.fss	one
@@ -218,7 +222,6 @@ tests/XXXInitializerCallReadsLaterMutableWalk.fss	prelude
 tests/XXXNatSizeExclusionWalk.fss	prelude
 tests/XXXNumeralBesideAnyWalk.fss	one
 tests/XXXOprParamMethodWalk.fss	one
-tests/XXXOverrideKeepsOtherOverloadsWalk.fss	prelude
 tests/XXXReductionDeclaredTypeMethodWalk.fss	one
 tests/XXXTopLevelVarForwardRead.fss	prelude
 tests/XXXTraitBoundGenericMethod.fss	prelude
@@ -226,9 +229,6 @@ tests/XXXUnwrittenEmptyFloatSumUntypedWalk.fss	one
 tests/XXXWhereVariableMemberWalk.fss	prelude
 tests/XXXWhereVariableObjectWalk.fss	prelude
 tests/XXXWhereVariableScopeWalk.fss	one
-tests/XXXgenericMethod1.fss	one
-tests/XXXgenericMethod2.fss	one
-tests/XXXgenericMethod3.fss	one
 tests/ZZOneGetterWalk.fss	one
 tests/ampersand.fss	prelude
 tests/atomic0.fss	prelude
