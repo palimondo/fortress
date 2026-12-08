@@ -8,7 +8,7 @@ Your brief says whether you commit and push, and on which branch. If it says not
 ## What to commit
 
 - Commit your change, its tests, your report if it is a file, and any reusable script.
-- If the Write tool refuses your report file ('Subagents should return findings as text'), put the whole report in your final message. Say there that the file is not written. Do not write the file with Bash instead.
+- If the Write tool refuses your report file ('Subagents should return findings as text'), put the whole report in your final message. Say there that the file is not written. Do not write the file another way: not with Bash, and not under another name. If your brief says how to write the file, as a batch's brief does, follow your brief.
 - Commit what you write to the record, such as a ledger row, with the work that it records. A row's close follows the fix's commit (`records.md`).
 - A probe is a task of a brief that builds a change to answer a question and does not land it. Commit its change as a patch file, with its report and programs, in the `probes/` folder that the brief names, and no edit of the original tree. If the brief names no folder, commit nothing of the probe: give the patch's path and the report in your final message.
 - Keep scratch in your tree's `tmp/`, which is gitignored.
