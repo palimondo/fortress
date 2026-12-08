@@ -1,0 +1,10 @@
+(* A one-element array literal of a numeral bound without a type. *)
+component NpArrSingle
+export Executable
+(*HELPER*)
+run(): () = do
+  u7 = [5]
+  show("unt.7 a = [5] [0]", u7[0])
+end
+
+end

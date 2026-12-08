@@ -1,0 +1,14 @@
+(* A numeral as the selector of a typecase. *)
+component NpTypecaseSelector
+export Executable
+(*HELPER*)
+
+run(): () = do
+  y6 = typecase 7 of
+      ZZ32 => "ZZ32"
+      else => "other"
+    end
+  println("tc.6 typecase 7 of ZZ32: " || y6)
+end
+
+end

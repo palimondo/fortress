@@ -1,0 +1,11 @@
+(* A list display of numerals at a declared List of NN32. *)
+component NpListN
+export Executable
+import List.{...}
+(*HELPER*)
+run(): () = do
+  l11: List[\NN32\] = <|1, 2|>
+  show("lst.11 l: List[NN32] = <|1, 2|> [0]", l11[0])
+end
+
+end

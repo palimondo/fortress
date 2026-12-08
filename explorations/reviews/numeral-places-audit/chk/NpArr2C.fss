@@ -1,0 +1,40 @@
+(* Numerals in a two-dimensional array literal. *)
+component NpArr2C
+export Executable
+(* The type and value of a value, by its run-time type. *)
+tn(x: Any): String = typecase x of
+    ZZ32 => "ZZ32 " || x.asString
+    ZZ64 => "ZZ64 " || x.asString
+    ZZ => "ZZ " || x.asString
+    NN32 => "NN32 " || x.asString
+    NN64 => "NN64 " || x.asString
+    RR32 => "RR32 " || x.asString
+    RR64 => "RR64 " || x.asString
+    QQ => "QQ " || x.asString
+    else => "other"
+  end
+show(c: String, x: Any): () = println(c || ": " || tn(x))
+(* A Boolean that the fold cannot see. *)
+pick(b: Boolean): Boolean = b
+run(): () = do
+  k: ZZ32 = 1
+  r: RR64 = 0.5
+  m1: ZZ32[2,2] = [1 2; 3 4]
+  show("mat.1 m: ZZ32[2,2] = [1 2; 3 4] [1,0]", m1[1,0])
+  m2: RR64[2,2] = [1 2; 3 4]
+  show("mat.2 m: RR64[2,2] = [1 2; 3 4] [1,0]", m2[1,0])
+  m3: QQ[2,2] = [0.5 1; 2 3]
+  show("mat.3 m: QQ[2,2] = [0.5 1; 2 3] [0,0]", m3[0,0])
+  m4: NN32[2,2] = [1 2; 3 4]
+  show("mat.4 m: NN32[2,2] = [1 2; 3 4] [1,0]", m4[1,0])
+  m7: ZZ32[2,2] = [k 2; 3 4]
+  show("mat.7 m: ZZ32[2,2] = [k 2; 3 4] [1,0]", m7[1,0])
+  m8: RR64[2,2] = [-1 2; 3 4]
+  show("mat.8 m: RR64[2,2] = [-1 2; 3 4] [0,0]", m8[0,0])
+  m9: RR64[2,2] = [r 2; 3 4]
+  show("mat.9 m: RR64[2,2] = [r 2; 3 4] [1,0]", m9[1,0])
+  m10: ZZ32[2,2] = [-1 2; 3 4]
+  show("mat.10 m: ZZ32[2,2] = [-1 2; 3 4] [0,0]", m10[0,0])
+end
+
+end

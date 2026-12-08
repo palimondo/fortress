@@ -1,0 +1,11 @@
+(* A two-dimensional array literal of integer numerals bound without a type. *)
+component NpArr2U6
+export Executable
+(*HELPER*)
+
+run(): () = do
+  m6 = [1 2; 3 4]
+  show("mat.6 m = [1 2; 3 4] [0,0]", m6[0,0])
+end
+
+end

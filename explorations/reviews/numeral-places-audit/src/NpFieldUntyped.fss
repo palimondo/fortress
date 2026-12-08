@@ -1,0 +1,15 @@
+(* A numeral as the initializer of an object's field declared without a type. *)
+component NpFieldUntyped
+export Executable
+(*HELPER*)
+object Fu
+  g = 1
+  m = 0.5
+end
+
+run(): () = do
+  show("fld.2 field g = 1", Fu.g)
+  show("fld.5 field m = 0.5", Fu.m)
+end
+
+end

@@ -1,0 +1,29 @@
+(* Numerals as varargs arguments, at a declared element type and at a type parameter. *)
+component NpVarargs
+export Executable
+(*HELPER*)
+vr(xs: RR64...): () = do
+  show("va.1 vr(1, 2), xs: RR64... [0]", xs[0])
+  show("va.1 vr(1, 2), xs: RR64... [1]", xs[1])
+end
+vq(xs: QQ...): () = do
+  show("va.2 vq(0.5, 1), xs: QQ... [0]", xs[0])
+  show("va.2 vq(0.5, 1), xs: QQ... [1]", xs[1])
+end
+vg[\T\](c: String, xs: T...): () = do
+  show(c || " [0]", xs[0])
+  show(c || " [1]", xs[1])
+end
+
+vgr[\T\](xs: T...): T = xs[1]
+
+run(): () = do
+  (*CHK*) p3: String = vgr(1, 2.5)
+  (*CHK*) p4: String = vgr(1, 2)
+  (*CHK*) p5: String = vgr(1, 3000000000)
+  vr(1, 2)
+  vg("va.3 vg(1, 2.5), xs: T...", 1, 2.5)
+  vg("va.4 vg(1, 2), xs: T...", 1, 2)
+end
+
+end

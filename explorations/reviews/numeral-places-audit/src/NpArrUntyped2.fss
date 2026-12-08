@@ -1,0 +1,10 @@
+(* An array literal of an integer and a radix-point numeral bound without a type. *)
+component NpArrUntyped2
+export Executable
+(*HELPER*)
+run(): () = do
+  u2 = [1 2.5]
+  show("unt.2 a = [1 2.5] [0]", u2[0])
+end
+
+end

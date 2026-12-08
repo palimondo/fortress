@@ -1,0 +1,14 @@
+(* Numerals of two default types as the varargs arguments of a type parameter. *)
+component NpVarargsWide
+export Executable
+(*HELPER*)
+vg[\T\](c: String, xs: T...): () = do
+  show(c || " [0]", xs[0])
+  show(c || " [1]", xs[1])
+end
+
+run(): () = do
+  vg("va.5 vg(1, 3000000000), xs: T...", 1, 3000000000)
+end
+
+end

@@ -1,0 +1,14 @@
+(* A numeral under a type ascription, at its default type and at another number type. *)
+component NpAscribe
+export Executable
+(*HELPER*)
+run(): () = do
+  y3 = 1 typed ZZ32
+  show("asc.1 y = 1 typed ZZ32", y3)
+  (*CHK*) p3: String = y3
+  y1 = 1 typed RR64
+  show("asc.2 y = 1 typed RR64", y1)
+  (*CHK*) p1: String = y1
+end
+
+end

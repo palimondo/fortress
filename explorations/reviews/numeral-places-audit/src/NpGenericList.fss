@@ -1,0 +1,13 @@
+(* A generic call whose result type names its type parameter inside another type, at a declared type that fixes it. *)
+component NpGenericList
+export Executable
+(*HELPER*)
+object Box[\T\](x: T) end
+wrapB[\T\](x: T): Box[\T\] = Box(x)
+
+run(): () = do
+  w12: Box[\ZZ64\] = wrapB(3)
+  show("gen.12 w: Box[ZZ64] = wrapB(3) .x", w12.x)
+end
+
+end

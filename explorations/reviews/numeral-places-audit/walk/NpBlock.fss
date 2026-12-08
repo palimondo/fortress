@@ -1,0 +1,58 @@
+(* A numeral as a block's last expression, and inside atomic. *)
+component NpBlock
+export Executable
+(* The type and value of a value, by its run-time type. *)
+tn(x: Any): String = typecase x of
+    ZZ32 => "ZZ32 " || x.asString
+    ZZ64 => "ZZ64 " || x.asString
+    ZZ => "ZZ " || x.asString
+    NN32 => "NN32 " || x.asString
+    NN64 => "NN64 " || x.asString
+    RR32 => "RR32 " || x.asString
+    RR64 => "RR64 " || x.asString
+    QQ => "QQ " || x.asString
+    else => "other"
+  end
+show(c: String, x: Any): () = println(c || ": " || tn(x))
+(* A Boolean that the fold cannot see. *)
+pick(b: Boolean): Boolean = b
+run(): () = do
+  y1: RR64 = do
+    z = 3
+    1
+  end
+  show("blk.1 y: RR64 = do z = 3; 1 end", y1)
+  y2 = do
+    z = 3
+    1
+  end
+  show("blk.2 y = do z = 3; 1 end", y2)
+  y3: QQ = do 0.5 end
+  show("blk.3 y: QQ = do 0.5 end", y3)
+  y4 = do 0.5 end
+  show("blk.4 y = do 0.5 end", y4)
+  y5: NN32 = do
+    z = 3
+    4
+  end
+  show("blk.5 y: NN32 = do z = 3; 4 end", y5)
+  b6(): RR64 = do
+    z = 3
+    6
+  end
+  show("blk.6 f(): RR64 = do z = 3; 6 end", b6())
+  y7: RR64 = atomic 1
+  show("atm.1 y: RR64 = atomic 1", y7)
+  y8 = atomic 1
+  show("atm.2 y = atomic 1", y8)
+  y9: QQ = atomic 0.5
+  show("atm.3 y: QQ = atomic 0.5", y9)
+  y10: RR64 = atomic do 1 end
+  show("atm.4 y: RR64 = atomic do 1 end", y10)
+  y11 = atomic 0.5
+  show("atm.5 y = atomic 0.5", y11)
+  y12: RR64 = (1)
+  show("par.1 y: RR64 = (1)", y12)
+end
+
+end

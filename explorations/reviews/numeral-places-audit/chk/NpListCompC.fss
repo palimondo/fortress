@@ -1,0 +1,35 @@
+(* A list comprehension at a declared element type: a numeral body beside a variable body. *)
+component NpListCompC
+export Executable
+import List.{...}
+(* The type and value of a value, by its run-time type. *)
+tn(x: Any): String = typecase x of
+    ZZ32 => "ZZ32 " || x.asString
+    ZZ64 => "ZZ64 " || x.asString
+    ZZ => "ZZ " || x.asString
+    NN32 => "NN32 " || x.asString
+    NN64 => "NN64 " || x.asString
+    RR32 => "RR32 " || x.asString
+    RR64 => "RR64 " || x.asString
+    QQ => "QQ " || x.asString
+    else => "other"
+  end
+show(c: String, x: Any): () = println(c || ": " || tn(x))
+(* A Boolean that the fold cannot see. *)
+pick(b: Boolean): Boolean = b
+run(): () = do
+  c1: List[\ZZ32\] = <| j | j <- 0#2 |>
+  show("comp.1 l: List[ZZ32] = <| j | j <- 0#2 |> [1]", c1[1])
+  c2: List[\ZZ32\] = <| 1 | j <- 0#2 |>
+  show("comp.2 l: List[ZZ32] = <| 1 | j <- 0#2 |> [1]", c2[1])
+  c3: List[\RR64\] = <| 1 | j <- 0#2 |>
+  show("lst.6 l: List[RR64] = <| 1 | j <- 0#2 |> [0]", c3[0])
+  c4: List[\QQ\] = <| 0.5 | j <- 0#2 |>
+  show("lst.7 l: List[QQ] = <| 0.5 | j <- 0#2 |> [0]", c4[0])
+  c5 = <| 1 | j <- 0#2 |>
+  (*CHK*) p5: String = c5
+  c6 = <| 2 j | j <- 0#2 |>
+  (*CHK*) p6: String = c6
+end
+
+end

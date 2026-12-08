@@ -1,0 +1,28 @@
+(* Numerals of two default types as the varargs arguments of a type parameter. *)
+component NpVarargsWideC
+export Executable
+(* The type and value of a value, by its run-time type. *)
+tn(x: Any): String = typecase x of
+    ZZ32 => "ZZ32 " || x.asString
+    ZZ64 => "ZZ64 " || x.asString
+    ZZ => "ZZ " || x.asString
+    NN32 => "NN32 " || x.asString
+    NN64 => "NN64 " || x.asString
+    RR32 => "RR32 " || x.asString
+    RR64 => "RR64 " || x.asString
+    QQ => "QQ " || x.asString
+    else => "other"
+  end
+show(c: String, x: Any): () = println(c || ": " || tn(x))
+(* A Boolean that the fold cannot see. *)
+pick(b: Boolean): Boolean = b
+vg[\T\](c: String, xs: T...): () = do
+  show(c || " [0]", xs[0])
+  show(c || " [1]", xs[1])
+end
+
+run(): () = do
+  vg("va.5 vg(1, 3000000000), xs: T...", 1, 3000000000)
+end
+
+end

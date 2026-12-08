@@ -1,0 +1,44 @@
+(* Numerals as a label body's value and as the values that exit ... with gives the label. *)
+component NpLabelC
+export Executable
+(* The type and value of a value, by its run-time type. *)
+tn(x: Any): String = typecase x of
+    ZZ32 => "ZZ32 " || x.asString
+    ZZ64 => "ZZ64 " || x.asString
+    ZZ => "ZZ " || x.asString
+    NN32 => "NN32 " || x.asString
+    NN64 => "NN64 " || x.asString
+    RR32 => "RR32 " || x.asString
+    RR64 => "RR64 " || x.asString
+    QQ => "QQ " || x.asString
+    else => "other"
+  end
+show(c: String, x: Any): () = println(c || ": " || tn(x))
+(* A Boolean that the fold cannot see. *)
+pick(b: Boolean): Boolean = b
+
+run(): () = do
+  y1: RR64 = label l
+      if pick(true) then exit l with 1 end
+      2
+    end l
+  show("lbl.1 y: RR64 = label (exit with 1; 2), exit taken", y1)
+  y2: RR64 = label l
+      if pick(false) then exit l with 1 end
+      2
+    end l
+  show("lbl.2 y: RR64 = label (exit with 1; 2), body", y2)
+  y4 = label l
+      if pick(false) then exit l with 1 end
+      2
+    end l
+  show("lbl.4 y = label (exit with 1; 2), body", y4)
+  (*CHK*) p4: String = y4
+  y6: QQ = label l
+      if pick(true) then exit l with 0.5 end
+      1.5
+    end l
+  show("lbl.6 y: QQ = label (exit with 0.5; 1.5)", y6)
+end
+
+end

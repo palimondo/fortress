@@ -1,0 +1,12 @@
+(* A generic object's constructor call with a numeral argument, at a declared type that fixes its type parameter. *)
+component NpBoxExpected
+export Executable
+(*HELPER*)
+object Box[\T\](x: T) end
+
+run(): () = do
+  bb: Box[\RR64\] = Box(1)
+  show("fld.8 bb: Box[RR64] = Box(1)", bb.x)
+end
+
+end

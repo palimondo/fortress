@@ -1,0 +1,43 @@
+(* A numeral as a function's or method's body, with a declared return type and without one. *)
+component NpReturn
+export Executable
+(* The type and value of a value, by its run-time type. *)
+tn(x: Any): String = typecase x of
+    ZZ32 => "ZZ32 " || x.asString
+    ZZ64 => "ZZ64 " || x.asString
+    ZZ => "ZZ " || x.asString
+    NN32 => "NN32 " || x.asString
+    NN64 => "NN64 " || x.asString
+    RR32 => "RR32 " || x.asString
+    RR64 => "RR64 " || x.asString
+    QQ => "QQ " || x.asString
+    else => "other"
+  end
+show(c: String, x: Any): () = println(c || ": " || tn(x))
+(* A Boolean that the fold cannot see. *)
+pick(b: Boolean): Boolean = b
+r1(): RR64 = 1
+r2(): QQ = 0.5
+r3() = 1
+r4() = 0.5
+r5(): NN32 = 6
+r6(): ZZ64 = 3000000000
+object M
+  m(): RR64 = 2
+  n() = 2
+end
+
+run(): () = do
+  show("ret.1 r1(): RR64 = 1", r1())
+  show("ret.2 r2(): QQ = 0.5", r2())
+  show("ret.3 r3() = 1", r3())
+  show("ret.4 r4() = 0.5", r4())
+  show("ret.5 r5(): NN32 = 6", r5())
+  show("ret.6 r6(): ZZ64 = 3000000000", r6())
+  show("ret.7 method m(): RR64 = 2", M.m())
+  show("ret.8 method n() = 2", M.n())
+  loc(): RR64 = 3
+  show("ret.9 local loc(): RR64 = 3", loc())
+end
+
+end

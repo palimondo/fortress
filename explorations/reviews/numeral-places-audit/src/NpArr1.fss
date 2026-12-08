@@ -1,0 +1,36 @@
+(* Numerals in a one-dimensional array literal: at element types that are and are not their default, beside a variable, negated, untyped. *)
+component NpArr1
+export Executable
+(*HELPER*)
+ta: RR64[3] = [1 2 3]
+object Fa
+  f: RR64[2] = [1 2]
+end
+
+run(): () = do
+  a1: ZZ32[3] = [1 2 3]
+  show("arr.1 a: ZZ32[3] = [1 2 3] [0]", a1[0])
+  a2: RR64[3] = [0 1 3]
+  show("arr.2 a: RR64[3] = [0 1 3] [1]", a2[1])
+  a3: QQ[2] = [0.5 1.5]
+  show("arr.3 a: QQ[2] = [0.5 1.5] [0]", a3[0])
+  a4: NN32[3] = [1 2 3]
+  show("arr.4 a: NN32[3] = [1 2 3] [0]", a4[0])
+  a5: RR64[3] = [0.5 1 2]
+  show("arr.5 a: RR64[3] = [0.5 1 2] [1]", a5[1])
+  a6: QQ[2] = [1 2]
+  show("arr.6 a: QQ[2] = [1 2] [0]", a6[0])
+  a7: ZZ64[2] = [1 2]
+  show("arr.7 a: ZZ64[2] = [1 2] [0]", a7[0])
+  a8: RR64[1] = [5]
+  show("arr.8 a: RR64[1] = [5] [0]", a8[0])
+  show("arr.9 top ta: RR64[3] = [1 2 3] [0]", ta[0])
+  show("arr.12 field f: RR64[2] = [1 2] [0]", Fa.f[0])
+  a13: RR64[2] = if pick(true) then [1 2] else [3 4] end
+  show("arr.13 a: RR64[2] = if [1 2] else [3 4] [0]", a13[0])
+  t14: (RR64[2], ZZ32) = ([1 2], 3)
+  (x14, y14) = t14
+  show("arr.14 t: (RR64[2], ZZ32) = ([1 2], 3) [0][0]", x14[0])
+end
+
+end

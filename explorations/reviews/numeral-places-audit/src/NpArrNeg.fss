@@ -1,0 +1,10 @@
+(* A negated numeral in an array literal at NN32, out of the type's range. *)
+component NpArrNeg
+export Executable
+(*HELPER*)
+run(): () = do
+  n4: NN32[2] = [1 -1]
+  show("neg.4 a: NN32[2] = [1 -1] [1]", n4[1])
+end
+
+end

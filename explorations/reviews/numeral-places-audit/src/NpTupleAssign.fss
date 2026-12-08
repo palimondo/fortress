@@ -1,0 +1,13 @@
+(* A tuple of numerals assigned to a tuple of mutable variables of declared types. *)
+component NpTupleAssign
+export Executable
+(*HELPER*)
+run(): () = do
+  var c: RR64 = 0.0
+  var d: QQ = 0
+  (c, d) := (1, 0.5)
+  show("tup.8 (c, d) := (1, 0.5), c: RR64 [0]", c)
+  show("tup.8 (c, d) := (1, 0.5), d: QQ [1]", d)
+end
+
+end

@@ -1,0 +1,32 @@
+(* A try whose block and catch clause end in numerals, as the argument of a parameter of type RR64. *)
+component NpTryArgument
+export Executable
+(* The type and value of a value, by its run-time type. *)
+tn(x: Any): String = typecase x of
+    ZZ32 => "ZZ32 " || x.asString
+    ZZ64 => "ZZ64 " || x.asString
+    ZZ => "ZZ " || x.asString
+    NN32 => "NN32 " || x.asString
+    NN64 => "NN64 " || x.asString
+    RR32 => "RR32 " || x.asString
+    RR64 => "RR64 " || x.asString
+    QQ => "QQ " || x.asString
+    else => "other"
+  end
+show(c: String, x: Any): () = println(c || ": " || tn(x))
+(* A Boolean that the fold cannot see. *)
+pick(b: Boolean): Boolean = b
+object Boom extends UncheckedException end
+maybe(b: Boolean): () = if b then throw Boom end
+takeR(x: RR64): RR64 = x
+
+run(): () = do
+  show("try.5 takeR(try 1 catch 2)", takeR(try
+      maybe(false)
+      1
+    catch e
+      Boom => 2
+    end))
+end
+
+end

@@ -1,0 +1,13 @@
+(* A reduction over a list display of an integer and a radix-point numeral. *)
+component NpReduceMixed
+export Executable
+import List.{...}
+(*HELPER*)
+
+run(): () = do
+  s4 = SUM <|1, 2.5|>
+  show("red.4 s = SUM <|1, 2.5|>", s4)
+  (*CHK*) q4: String = s4
+end
+
+end

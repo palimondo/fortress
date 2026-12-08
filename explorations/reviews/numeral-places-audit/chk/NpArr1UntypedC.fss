@@ -1,0 +1,45 @@
+(* Numerals in a one-dimensional array literal bound without a type. *)
+component NpArr1UntypedC
+export Executable
+(* The type and value of a value, by its run-time type. *)
+tn(x: Any): String = typecase x of
+    ZZ32 => "ZZ32 " || x.asString
+    ZZ64 => "ZZ64 " || x.asString
+    ZZ => "ZZ " || x.asString
+    NN32 => "NN32 " || x.asString
+    NN64 => "NN64 " || x.asString
+    RR32 => "RR32 " || x.asString
+    RR64 => "RR64 " || x.asString
+    QQ => "QQ " || x.asString
+    else => "other"
+  end
+show(c: String, x: Any): () = println(c || ": " || tn(x))
+(* A Boolean that the fold cannot see. *)
+pick(b: Boolean): Boolean = b
+run(): () = do
+  k: ZZ32 = 1
+  r: RR64 = 0.5
+  u1 = [1 2 3]
+  show("unt.1 a = [1 2 3] [0]", u1[0])
+  (*CHK*) p1: String = u1
+  u2 = [1 2.5]
+  show("unt.2 a = [1 2.5] [0]", u2[0])
+  (*CHK*) p2: String = u2
+  u3 = [1 3000000000]
+  show("unt.3 a = [1 3000000000] [0]", u3[0])
+  (*CHK*) p3: String = u3
+  u4 = [k 2 3]
+  show("unt.4 a = [k 2 3], k: ZZ32 [1]", u4[1])
+  (*CHK*) p4: String = u4
+  u5 = [r 2 3]
+  show("unt.5 a = [r 2 3], r: RR64 [1]", u5[1])
+  (*CHK*) p5: String = u5
+  u6 = [-1 2 3]
+  show("unt.6 a = [-1 2 3] [0]", u6[0])
+  (*CHK*) p6: String = u6
+  u7 = [5]
+  show("unt.7 a = [5] [0]", u7[0])
+  (*CHK*) p7: String = u7
+end
+
+end

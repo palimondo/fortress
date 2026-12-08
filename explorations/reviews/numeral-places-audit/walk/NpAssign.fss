@@ -1,0 +1,49 @@
+(* A numeral assigned to a mutable variable or field of a declared type. *)
+component NpAssign
+export Executable
+(* The type and value of a value, by its run-time type. *)
+tn(x: Any): String = typecase x of
+    ZZ32 => "ZZ32 " || x.asString
+    ZZ64 => "ZZ64 " || x.asString
+    ZZ => "ZZ " || x.asString
+    NN32 => "NN32 " || x.asString
+    NN64 => "NN64 " || x.asString
+    RR32 => "RR32 " || x.asString
+    RR64 => "RR64 " || x.asString
+    QQ => "QQ " || x.asString
+    else => "other"
+  end
+show(c: String, x: Any): () = println(c || ": " || tn(x))
+(* A Boolean that the fold cannot see. *)
+pick(b: Boolean): Boolean = b
+var tx: RR64 = 0.0
+object Holder
+  var f: RR64 = 0.0
+  var g: QQ = 0
+end
+
+run(): () = do
+  var x: RR64 = 0.0
+  x := 1
+  show("asg.1 x: RR64; x := 1", x)
+  var q: QQ = 0
+  q := 0.5
+  show("asg.2 q: QQ; q := 0.5", q)
+  var u: NN32 = 0
+  u := 7
+  show("asg.3 u: NN32; u := 7", u)
+  tx := 2
+  show("asg.4 top var tx: RR64; tx := 2", tx)
+  Holder.f := 3
+  show("asg.5 field f: RR64; f := 3", Holder.f)
+  Holder.g := 0.25
+  show("asg.6 field g: QQ; g := 0.25", Holder.g)
+  var z: ZZ64 = 0
+  z := 3000000000
+  show("asg.7 z: ZZ64; z := 3000000000", z)
+  var w: RR64 = 0.0
+  w := if pick(true) then 1 else 2 end
+  show("asg.8 w: RR64; w := if .. 1 else 2", w)
+end
+
+end

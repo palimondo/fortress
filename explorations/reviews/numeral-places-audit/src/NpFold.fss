@@ -1,0 +1,10 @@
+(* A folded quotient of numerals, 7/2, at an RR64 binding. *)
+component NpFold
+export Executable
+(*HELPER*)
+run(): () = do
+  a9: RR64 = 7/2
+  show("fold.1 a: RR64 = 7/2", a9)
+end
+
+end

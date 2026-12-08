@@ -1,0 +1,36 @@
+(* A negated numeral at a typed binding of each kind of number type. *)
+component NpNeg
+export Executable
+(* The type and value of a value, by its run-time type. *)
+tn(x: Any): String = typecase x of
+    ZZ32 => "ZZ32 " || x.asString
+    ZZ64 => "ZZ64 " || x.asString
+    ZZ => "ZZ " || x.asString
+    NN32 => "NN32 " || x.asString
+    NN64 => "NN64 " || x.asString
+    RR32 => "RR32 " || x.asString
+    RR64 => "RR64 " || x.asString
+    QQ => "QQ " || x.asString
+    else => "other"
+  end
+show(c: String, x: Any): () = println(c || ": " || tn(x))
+(* A Boolean that the fold cannot see. *)
+pick(b: Boolean): Boolean = b
+run(): () = do
+  q1: QQ = -0.5
+  show("negb.1 q: QQ = -0.5", q1)
+  q2: QQ = -3
+  show("negb.2 q: QQ = -3", q2)
+  f3: RR32 = -0.5
+  show("negb.3 f: RR32 = -0.5", f3)
+  z4: ZZ64 = -3
+  show("negb.4 z: ZZ64 = -3", z4)
+  r5: RR64 = -0.5
+  show("negb.5 r: RR64 = -0.5", r5)
+  q6: QQ = 0.5
+  show("negb.6 q: QQ = 0.5", q6)
+  y7 = -0.5
+  show("negb.7 y = -0.5", y7)
+end
+
+end

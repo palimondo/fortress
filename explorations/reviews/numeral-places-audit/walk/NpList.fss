@@ -1,0 +1,32 @@
+(* Numerals as the elements of a list display bound without a type, alone and beside a ZZ64 value. *)
+component NpList
+export Executable
+import List.{...}
+(* The type and value of a value, by its run-time type. *)
+tn(x: Any): String = typecase x of
+    ZZ32 => "ZZ32 " || x.asString
+    ZZ64 => "ZZ64 " || x.asString
+    ZZ => "ZZ " || x.asString
+    NN32 => "NN32 " || x.asString
+    NN64 => "NN64 " || x.asString
+    RR32 => "RR32 " || x.asString
+    RR64 => "RR64 " || x.asString
+    QQ => "QQ " || x.asString
+    else => "other"
+  end
+show(c: String, x: Any): () = println(c || ": " || tn(x))
+(* A Boolean that the fold cannot see. *)
+pick(b: Boolean): Boolean = b
+run(): () = do
+  l3 = <|1, 2.5|>
+  show("lst.3 l = <|1, 2.5|> [0]", l3[0])
+  l4 = <|1, 3000000000|>
+  show("lst.4 l = <|1, 3000000000|> [0]", l4[0])
+  l5 = <|1, 2|>
+  show("lst.5 l = <|1, 2|> [0]", l5[0])
+  k: ZZ64 = 7
+  l10 = <|k, 1|>
+  show("lst.10 l = <|k, 1|>, k: ZZ64 [1]", l10[1])
+end
+
+end

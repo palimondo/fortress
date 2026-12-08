@@ -1,0 +1,27 @@
+(* A reduction over a list display of an integer and a radix-point numeral. *)
+component NpReduceMixedC
+export Executable
+import List.{...}
+(* The type and value of a value, by its run-time type. *)
+tn(x: Any): String = typecase x of
+    ZZ32 => "ZZ32 " || x.asString
+    ZZ64 => "ZZ64 " || x.asString
+    ZZ => "ZZ " || x.asString
+    NN32 => "NN32 " || x.asString
+    NN64 => "NN64 " || x.asString
+    RR32 => "RR32 " || x.asString
+    RR64 => "RR64 " || x.asString
+    QQ => "QQ " || x.asString
+    else => "other"
+  end
+show(c: String, x: Any): () = println(c || ": " || tn(x))
+(* A Boolean that the fold cannot see. *)
+pick(b: Boolean): Boolean = b
+
+run(): () = do
+  s4 = SUM <|1, 2.5|>
+  show("red.4 s = SUM <|1, 2.5|>", s4)
+  (*CHK*) q4: String = s4
+end
+
+end

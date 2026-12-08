@@ -1,0 +1,28 @@
+(* Numerals in a two-dimensional array literal bound without a type. *)
+component NpArr2UntypedC
+export Executable
+(* The type and value of a value, by its run-time type. *)
+tn(x: Any): String = typecase x of
+    ZZ32 => "ZZ32 " || x.asString
+    ZZ64 => "ZZ64 " || x.asString
+    ZZ => "ZZ " || x.asString
+    NN32 => "NN32 " || x.asString
+    NN64 => "NN64 " || x.asString
+    RR32 => "RR32 " || x.asString
+    RR64 => "RR64 " || x.asString
+    QQ => "QQ " || x.asString
+    else => "other"
+  end
+show(c: String, x: Any): () = println(c || ": " || tn(x))
+(* A Boolean that the fold cannot see. *)
+pick(b: Boolean): Boolean = b
+run(): () = do
+  m5 = [1 2; 3 4.5]
+  show("mat.5 m = [1 2; 3 4.5] [0,0]", m5[0,0])
+  (*CHK*) p5: String = m5
+  m6 = [1 2; 3 4]
+  show("mat.6 m = [1 2; 3 4] [0,0]", m6[0,0])
+  (*CHK*) p6: String = m6
+end
+
+end

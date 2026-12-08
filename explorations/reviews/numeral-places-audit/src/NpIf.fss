@@ -1,0 +1,37 @@
+(* Numerals as the branches of an if: typed and untyped binding, declared return type, argument. *)
+component NpIf
+export Executable
+(*HELPER*)
+fi(c: Boolean): RR64 = if c then 1 else 2 end
+takeR(x: RR64): RR64 = x
+idg[\T\](x: T): T = x
+
+run(): () = do
+  y1: RR64 = if pick(true) then 1 else 2 end
+  show("if.1 y: RR64 = if 1 else 2", y1)
+  y2: QQ = if pick(true) then 0.5 else 1 end
+  show("if.2 y: QQ = if 0.5 else 1", y2)
+  y3 = if pick(true) then 4 else 5.5 end
+  show("if.3 y = if 4 else 5.5", y3)
+  (*CHK*) p3: String = y3
+  y4 = if pick(true) then 1 else 3000000000 end
+  show("if.4 y = if 1 else 3000000000", y4)
+  (*CHK*) p4: String = y4
+  show("if.5 fi(true): RR64 = if 1 else 2", fi(true))
+  show("if.6 takeR(if 1 else 2)", takeR(if pick(true) then 1 else 2 end))
+  show("if.7 idg(if 4 else 5.5)", idg(if pick(true) then 4 else 5.5 end))
+  (*CHK*) p7: String = idg(if pick(true) then 4 else 5.5 end)
+  y8: NN32 = if pick(true) then 1 else 2 end
+  show("if.8 y: NN32 = if 1 else 2", y8)
+  y9: RR64 = if pick(false) then 1 elif pick(true) then 2 else 3 end
+  show("if.9 y: RR64 = if 1 elif 2 else 3", y9)
+  y10 = if pick(true) then 1 else 2 end
+  show("if.10 y = if 1 else 2", y10)
+  (*CHK*) p10: String = y10
+  k: ZZ64 = 5
+  y11 = if pick(true) then 1 else k end
+  show("if.11 y = if 1 else k, k: ZZ64", y11)
+  (*CHK*) p11: String = y11
+end
+
+end

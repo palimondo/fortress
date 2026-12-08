@@ -1,0 +1,11 @@
+(* An array literal of numerals, one negated, bound without a type. *)
+component NpArrU6
+export Executable
+(*HELPER*)
+
+run(): () = do
+  u6 = [-1 2 3]
+  show("unt.6 a = [-1 2 3] [0]", u6[0])
+end
+
+end

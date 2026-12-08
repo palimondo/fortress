@@ -1,0 +1,29 @@
+(* A numeral as the initializer of an object's field declared without a type. *)
+component NpFieldUntypedC
+export Executable
+(* The type and value of a value, by its run-time type. *)
+tn(x: Any): String = typecase x of
+    ZZ32 => "ZZ32 " || x.asString
+    ZZ64 => "ZZ64 " || x.asString
+    ZZ => "ZZ " || x.asString
+    NN32 => "NN32 " || x.asString
+    NN64 => "NN64 " || x.asString
+    RR32 => "RR32 " || x.asString
+    RR64 => "RR64 " || x.asString
+    QQ => "QQ " || x.asString
+    else => "other"
+  end
+show(c: String, x: Any): () = println(c || ": " || tn(x))
+(* A Boolean that the fold cannot see. *)
+pick(b: Boolean): Boolean = b
+object Fu
+  g = 1
+  m = 0.5
+end
+
+run(): () = do
+  show("fld.2 field g = 1", Fu.g)
+  show("fld.5 field m = 0.5", Fu.m)
+end
+
+end

@@ -1,0 +1,31 @@
+(* A numeral beside a ZZ64 value as the varargs arguments of a type parameter. *)
+component NpVarargsBesideC
+export Executable
+(* The type and value of a value, by its run-time type. *)
+tn(x: Any): String = typecase x of
+    ZZ32 => "ZZ32 " || x.asString
+    ZZ64 => "ZZ64 " || x.asString
+    ZZ => "ZZ " || x.asString
+    NN32 => "NN32 " || x.asString
+    NN64 => "NN64 " || x.asString
+    RR32 => "RR32 " || x.asString
+    RR64 => "RR64 " || x.asString
+    QQ => "QQ " || x.asString
+    else => "other"
+  end
+show(c: String, x: Any): () = println(c || ": " || tn(x))
+(* A Boolean that the fold cannot see. *)
+pick(b: Boolean): Boolean = b
+vg[\T\](c: String, xs: T...): () = do
+  show(c || " [0]", xs[0])
+  show(c || " [1]", xs[1])
+end
+vgr[\T\](xs: T...): T = xs[1]
+
+run(): () = do
+  z: ZZ64 = 7
+  vg("va.6 vg(z, 1), z: ZZ64", z, 1)
+  (*CHK*) p6: String = vgr(z, 1)
+end
+
+end
