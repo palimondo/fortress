@@ -17,7 +17,7 @@ Delay (item 5): first launch reached its review stage at 22:21:34 UTC; the relau
 
 ## 1. Lost
 
-The first launch is `wf_cee35a67-7b3`, in the backup under session `925d7fbd-f14c-4f3f-96c6-199d3c5d929f` (the /clear session; the `fe616d40` copy of that run folder holds only the hung first start of 17:38 to 17:46: disk, rung O, rung T; outside this count).
+The first launch is `wf_cee35a67-7b3`, in the backup under session `925d7fbd-f14c-4f3f-96c6-199d3c5d929f` (the /clear session; the `fe616d40` copy of that run folder holds the first start's 17:33:35 to 17:38:29, and its 17:38:44 to 17:46:41 is in `925d7fbd`'s folder: disk, rung O, rung T; the run was not hung; outside this count).
 Backup's last snapshot before the rebuild is `3888790576` at 22:50:25. The next is 23:54:26 (after the re-arm). So the 45 minutes from 22:50 to 23:35 are not in any transcript: gate and review were still running at 22:50 (their last records are tool waits "still running after 240s"), so their true cost is higher than measured. I do not extrapolate.
 
 ```
@@ -97,7 +97,7 @@ Total 488.3K written, 63.2M read. The coordinator's own tool work (setup.sh, bas
 
 ## 5. Wall-clock delay
 
-First launch: launched 17:34, hung by /clear, resumed 17:46; skeptic M ended 21:25:37; gather 21:25:37 to 22:21:32; review and gate started 22:21:32/34. Review stage reached 22:21:34 (4 h 47 min after the launch, 4 h 35 min after the resume).
+First launch: launched 17:33, stopped at 17:46 by the coordinator after a /clear that did not hang it, then resumed; skeptic M ended 21:25:37; gather 21:25:37 to 22:21:32; review and gate started 22:21:32/34. Review stage reached 22:21:34 (4 h 47 min after the launch, 4 h 35 min after the resume).
 Relaunch: launched 23:45:38; now (00:30) rungs done, skeptics O and V running; not started: skeptics T and M, judge T, gather. Rungs finished faster (takeover, 00:15:08, 1 h 29 min; first launch 20:33, 2 h 47 min).
 Projection with the first launch's durations and two agents at a time: skeptic V ends 00:15:50 + 33.6 min = 00:49; skeptic O 00:15:11 + 40.7 min = 00:56; skeptic T starts 00:49, +42.9 min = 01:32; skeptic M starts 00:56, +25.6 = 01:21; judge T 01:32 + 6.3 = 01:39; gather starts 01:39 (after the last of them), +55.9 min; review stage about 02:35 UTC.
 Delay: 02:35 - 22:21 = 4 h 13 min (stage reached later by that much); from the rebuild itself, 23:35 to 02:35 is 3 h. Rough: +/- 30 min.

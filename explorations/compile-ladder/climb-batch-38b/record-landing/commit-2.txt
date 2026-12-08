@@ -1,0 +1,10 @@
+PLAN, review queue and notes after climb batch 38b's landing: run 2 landed, run 3 next, items 636 to 638 filed
+
+- PLAN, "Where we stand": runs, the live thread, landed and next brought to climb batch 38b's landing; run 3, climb batch 38c, comes next.
+- PLAN, phase 4: climb batch 38b's line leaves; step 1 names run 3; rung C gains R-1302; the walls line names F-443; the names line takes R-1250 and R-1299; the lists "Beside the steps" take the rows that the batch left with no home.
+- PLAN, phases 3 and 5: R-723 and R-760 closed; R-770 points to item 636.
+- PLAN, his list: T.worker.1, T.worker.6 and O.worker.1 cut to pointers to items 637, 638 and 636.
+- PLAN-history: the section "Climb batch 38b's landing, 2026-12-08", with the landed batch's line and the old lines word for word.
+- Review queue: items 636, 637 and 638 filed; items 621 and 632 get new "Needed by" lines and move to "No planned work"; items 610, 615, 64 and the Meet Rule line follow R-1094's and R-570's close; the head's groups and counts follow.
+- rebuild-cost-2026-12-08/evidence/counts.md: the first launch was stopped, not hung by the /clear; its folders' spans corrected.
+- The record-landing run's folder: its sort, evidence, writers' files and reports, checks, final.apply, final.rewrite and diff.md.

@@ -4,21 +4,16 @@
 
 The consequential items that stay after the triage of 2026-11-23, grouped by the work on PLAN's road that needs his word, in PLAN's order; each line gives the question and its default, and the item's own text in (b) gives the other way, the cost, the home and its "Needed by" line. A landing files only its consequential items here, each with its "Needed by" line, and brings this section and its counts in line; its other defaults go to FACTS or the gap ledger (`coordinator/tools/record-landing/routing.md`).
 
-**Counts**, 101 open items, all consequential:
-- Run 2 of climb batch 38: 1.
-- The batch after the three runs of climb batch 38: 2.
+**Counts**, 104 open items, all consequential:
+- The batch after the three runs of climb batch 38: 1.
 - Before the switch-over: 17.
 - Q-walk, after the switch-over: 5.
 - Before microGPT compiles: 13.
 - Before microGPT runs fast: 9.
-- No planned work: 54.
+- No planned work: 59.
 
-**Run 2 of climb batch 38** (PLAN, "Where we stand", "Next": climb batch 38b, rungs O, T, V and M; rung T's refusal tests key type errors).
-- **632.** judge-review.1: where the overloading check refuses a set, the repair of R-1285 holds a call's ambiguity error among a unit's own declarations and reports the check's refusal (way a); or both errors are reported (way c). Default: (a), as landed, with the shape of the review's finding 1 recorded as a row with its test.
-
-**The batch after the three runs of climb batch 38** (PLAN, "Where we stand", "Next", and phase 4's list "Beside the steps", which climb batch 38's runs take from: R-1094's dotted form, in run 2's rung O, by the signature rule that fork K1 gives; R-1098, by P-182).
+**The batch after the three runs of climb batch 38** (PLAN, "Where we stand", "Next", and phase 4's list "Beside the steps", which climb batch 38's runs take from: R-1098, by P-182).
 - **634.** When the array design (P-85's three questions, decisions A and B) and decision D, the model's sized types (P-87), come, now that P-33 puts the prelude's deletion last: in phase 5 on the one library, after the deletion, or the array questions now. No default on record; PLAN keeps both decisions as written.
-- **621.** Fork K1: in a trait with a `comprises` clause, `self` read at the plain trait type in each declaration's signature, the bodies and the exclusion test keeping the meet, which narrows the Working Draft's sentence of February 2011 (`var-ref.tex:63-69`) to the bodies and takes P-146 past its words; or that sentence whole, the meet in the signature too and the declaration in the type below hiding the trait's (`traits.tex:584-590`), not probed. Default: the plain trait type in the signature, as climb batch 36 landed it.
 
 **Before the switch-over** (PLAN, phase 4: the names batch, which moves the compiled path onto the one library, and its line "His answers needed before the switch-over").
 - **633.** Whether the compiled tests' move and the prelude's deletion come after microGPT compiles, or beside it, test by test (P-33; way A2 of the plan review of 2026-11-10: "beside or after the model"). Default: after microGPT compiles, the coordinator's recommendation of 2026-11-30.
@@ -127,10 +122,15 @@ The consequential items that stay after the triage of 2026-11-23, grouped by the
 - **627.** His review of the published pages' inventory of 2026-11-05: kept, moved under `docs/`, or deleted. No default on record.
 - **628.** P-42's example of arrays indexed by pairs, against P-156. No default on record.
 - **629.** His reading of the two claims kept out of his reply to Professor Ryu. No default on record.
+- **621.** Fork K1: in a trait with a `comprises` clause, `self` read at the plain trait type in each declaration's signature, the bodies and the exclusion test keeping the meet, which narrows the Working Draft's sentence of February 2011 (`var-ref.tex:63-69`) to the bodies and takes P-146 past its words; or that sentence whole, the meet in the signature too and the declaration in the type below hiding the trait's (`traits.tex:584-590`), not probed. Default: the plain trait type in the signature, as climb batch 36 landed it.
+- **632.** judge-review.1: where the overloading check refuses a set, the repair of R-1285 holds a call's ambiguity error among a unit's own declarations and reports the check's refusal (way a); or both errors are reported (way c). Default: (a), as landed, with the shape of the review's finding 1 recorded as R-1292 with its test.
+- **636.** O.worker.1 of climb batch 38b (R-770): a component trait's method declaration without a body satisfies an api's declaration that is not `abstract` where each type in its `comprises` clause defines it, as the export section's note 2 says, or the component gives a definition. Default: as landed, the export check refuses it.
+- **637.** T.worker.1 of climb batch 38b (R-1151): a typed binding's declared array type fixes its literal's numerals' type, as walk reads it, or the numerals take their default and the checker refuses the literal. Default: as landed, the checker refuses and walk binds.
+- **638.** T.worker.6 of climb batch 38b (R-1296): an untyped `if` or `try` whose branches end in `4` and `5.5` takes the numerals' narrowest default, as the compiled checker joins them, or the taken numeral's own default, as walk binds it. No default on record.
 
 ## (b) Consequential, by theme
 
-### The checker's typing and inference (10)
+### The checker's typing and inference (11)
 
 2. **The checker's third and fourth attempts at a call.** His decision on the order of the checker's attempts at a call names two: by subtyping without the expected type first, then by coercion with it. Batch 8's rung I kept a third between them, by subtyping with the expected type, so that a call whose untyped function argument only the expected type can fix still type-checks. It also kept a fourth, last: coercion without the expected type (`compile-ladder/rung-instance-bound/decision-record.md:57`, D4, the built order; `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala:733-737`). P-49 states the two attempts of his decision, and F-78 gives all four in order and says which two an agent chose. No source says whether his review of this item covers the fourth; a cold reader of P-49 took the fourth as approved, since only the third is marked.
    - Landed: Four attempts where the call has an expected type: subtyping without it, subtyping with it, coercion with it, then coercion without it. Five calls moved instance; `c: ZZ64 = idt(3)` now runs `idt` at the numeral type and converts the result, the inference chapter's own example.
@@ -196,6 +196,13 @@ The consequential items that stay after the triage of 2026-11-23, grouped by the
    - Home: `coordinator/postmortem-2026-10-28/ryu-claims-check.md`; `coordinator/closing-docket-2026-11-03.md`, item 23; item 325; `coordinator/postmortem-2026-11-24-held-list/evidence/held-lines-151-241.md`, line 238
    - Needed by: no planned work; his reading, when he chooses.
 
+636. **Does a component trait's method declaration without a body satisfy an api's declaration that is not `abstract`, where each type that the trait's `comprises` clause lists defines the method?** O.worker.1 and O.skeptic.1 of climb batch 38b's rung O (R-770). Note 2 of the export section says that it does (`Specification/basic/components/source-code.tex:443`, a `\note` that a release build hides). The api chapter asks for a "matching definition" (`Specification/basic/components/apis.tex:251-255`). The export check compares the desugared `abstract` modifier, so it refuses the declaration (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala:969`). A second question goes with it: the same declaration without a `comprises` clause. P-182 rules on a wider declaration, not on one without a body.
+   - Landed: The export check refuses it; R-770 `CONTESTED`, with its expected failure. Default: as landed. The workaround is `abstract` on the api's declaration.
+   - The other way: The export check accepts the declaration where the listed types define the method, as note 2 says; or the note is revised to the api chapter's rule.
+   - Its cost: Not sized on record. The first way changes the export check; the second revises a note of the specification.
+   - Home: PLAN, "Climb batch 38b, listed for his review", O.worker.1; `ProjectFortress/compiler_tests/XXXApiFunctionalMethodOfComprisedObject.test`; `compile-ladder/rung-checker-overriding-export/REPORT.md`, "R-770: not small"; `reviews/batch-38b-review.md`, section 3 and Part 4; R-770
+   - Needed by: no planned work; no work of climb batch 38's run 3 waits for it, since its rung E revises the export section's note on a wider declaration, not note 2 (set by the landing workflow).
+
 ### Overloading and the Meet Rule (9)
 
 455. **`10^k` for `k: ZZ32` ties in the checker among three `^` declarations, outside the numeral tie rule: should the tie rule cover it?** N.worker.1 of climb batch 29's rung N. Once `RR32` converts from `NaturalNumeral` (P-76), a numeral base beside an exponent that is not a numeral ties among `RR32`'s, `NN32`'s and `ZZ32`'s `^`. The numeral tie rule does not apply, since the exponent's declared types differ.
@@ -250,14 +257,14 @@ The consequential items that stay after the triage of 2026-11-23, grouped by the
    - The other way: The team's sentence whole: the meet in the signature too. The trait's declaration and a listed type's then have one domain, and the declaration in the type below hides the trait's (`Specification/basic/traits.tex:584-590`: a declaration whose parameter type, "not including the type of the self parameter", equals one that the trait declares is not inherited), with the Return Type Rule read one way, the lower's return type below the upper's. No sentence of the team is revised. Not probed.
    - Its cost: The default, by the planner's probe of the one change: the distance stayed 0; 5 of 1,770 compiled tests changed: R-1127's and 770's expected failures compile, `ComprisesSelfAbstractFunctionalMethodCall` failed verification, the code generator passing `self` uncast (R-1100's original failure; fork K6 casts it), and R-528's `c = 0` for `c: RR32` became a static error under the prelude, where it compiled and overflowed the stack when it ran (fork K8). As landed, R-1112, R-1127 and R-879 closed; R-770 stays open, since the export check still refuses its api. The other way: R-528's program still compiles; the distance, the tests that change and the prelude's `Equality` ties under it are unknown.
    - Home: `coordinator/CLIMB-BATCH-36.md`, section 2, "Your review list from this record", and section 3, fork K1; `coordinator/climb-batch-36-review.md`, section 2, point 1; POSITIONS P-146 and P-157; F-225, F-408; `Specification/basic/expressions/var-ref.tex:63-69`; `Specification/basic/traits.tex:584-590`; R-1100, R-1112, R-1127, R-770, R-528 and R-879 (closed by the default; a new row opens if he takes the other way); PLAN, "Climb batch 36, listed for his review", fork K1
-   - Needed by: the batch after the three runs of climb batch 38, whose list repairs R-1094's dotted form by the signature rule that fork K1 gives (PLAN, phase 4, the list "Beside the steps"; climb batch 38b's rung O takes R-1094) (set by the landing workflow).
+   - Needed by: no planned work; a new row opens if he takes the other way (set by the landing workflow).
 
 632. **Where the overloading check refuses a set and a call of the set's names ties, which error does the checker report: the check's refusal, with the call's error held (way a), or both errors (way c)?** judge-review.1 of climb batch 38's merged-diff review's judge, with the review's finding 1. The repair of R-1285 (`1a997bf88`) holds a call's ambiguity error among a unit's own declarations until the overloading check has run. `StaticChecker` then reports the check's refusal where it refuses a set, and the held errors where it refuses nothing. This changes two team files, `StaticChecker.java` and `ErrorLog.scala`, and decides which error a program shows. Fork K1 settles only the behaviour (`coordinator/CLIMB-BATCH-38.md:673`).
    - Landed: Way (a), with climb batch 38's review repair. Default: (a), as landed, with the shape of the review's finding 1 recorded as a row with an `XXX` test that pins today's message (the review's option 1).
    - The other way: (c), the check's refusal and the call's error both, against fork K1's letter, which gives 'Ambiguous call' only to an accepted set; (b), a predicate at the call that copies the check's pair rules, which misjudges methods that the check judges only in a type that provides both (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala:706-710`); or the review's option 3, the hold widened to a call whose argument type is the empty intersection that a refused set's tie produced, so that the hold reads across calls.
    - Its cost: Of (a): a few lines of two team files; where the check refuses some other set, a tie of an accepted set goes unreported; and two residues where a refused set's tie is still reported as ambiguous and hides the refusal: beside another error of the type check (R-1286), and where the tie's intersection type with no value makes a later call ambiguous, as `println(f(B, 17))` in the first form of `compiler_tests/XXXOverrideReturnTypeNotSubtype.fss:13` (finding 1, read in the code and seen in rung K's skeptic's run before the repair). Of (c): it meets fork K1's "that rule's refusal" in every shape, but reports 'Ambiguous call' beside a refused set and changes the team's stage order further than (a).
-   - Home: PLAN, "Climb batch 38, listed for his review", judge-review.1; `compile-ladder/climb-batch-38/JUDGE-review.md`, "How the repair decides"; `compile-ladder/climb-batch-38/REPAIR-review.md`, "Defects" and "Decisions"; `reviews/batch-38-review.md`, Part 1, finding 1; R-1286
-   - Needed by: run 2's rung T, whose refusal tests key type errors that R-1286 and finding 1 make interact with an overloading refusal (`reviews/batch-38-review.md`, Part 4, "Rung T"); and the rung that takes R-1286 and finding 1's row, which the review puts after his word (set by the landing workflow).
+   - Home: PLAN, "Climb batch 38, listed for his review", judge-review.1; `compile-ladder/climb-batch-38/JUDGE-review.md`, "How the repair decides"; `compile-ladder/climb-batch-38/REPAIR-review.md`, "Defects" and "Decisions"; `reviews/batch-38-review.md`, Part 1, finding 1; R-1286; R-1292, the row of finding 1, with its test `ProjectFortress/compiler_tests/XXXOverrideReturnTypeTieNoValueCall.test`
+   - Needed by: no planned work; the checker rung that takes R-1286 and R-1292 after his word, on phase 4's list "Beside the steps", which no batch holds yet (set by the landing workflow).
 
 ### Walk's checks at load (3)
 
@@ -282,7 +289,7 @@ The consequential items that stay after the triage of 2026-11-23, grouped by the
    - Home: PLAN, "Climb batch 31, listed for his review", V.worker.1; `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java:520-521`; `ProjectFortress/tests/XXXGenericBesidePlainObjectNoReturnTypeWalk.fss:7`; `reviews/batch-31-review.md`, Part 4, decision 2, and Part 5; R-1044 and R-785; F-375
    - Needed by: no planned work; one of climb batch 35's forks that wait for him, moved out of the batch for it (`coordinator/CLIMB-BATCH-35.md`, "The forks that wait for you", 6).
 
-### Numbers and numerals (18)
+### Numbers and numerals (20)
 
 21. **`NN32` into `RR64` against answer 8 (item 37).** He decided that `NN32` converts into `RR64`, since it fits exactly. Built, that makes a `ZZ32` with an `NN32` ambiguous between `RR64`'s and `ZZ64`'s operators on both paths, where answer 8 gives `ZZ64`; two team tests go red.
    - Landed: Not built.
@@ -409,6 +416,20 @@ The consequential items that stay after the triage of 2026-11-23, grouped by the
    - Its cost: One entry of walk's table.
    - Home: PLAN, "Climb batch 29, listed for his review", G.skeptic.3; `compile-ladder/rung-walk-language-types/SKEPTIC.md:53`
    - Needed by: no planned work.
+
+637. **Does a typed binding's declared array type fix the type of its literal's numerals?** T.worker.1 and T.skeptic.2 of climb batch 38b's rung T (R-1151). Walk reads the declared type, so `g: RR64[3] = [0 1 3]`, `q: QQ[2] = [0.5 1.5]` and `u: NN32[3] = [1 2 3]` bind. The checker gives the numerals their default and refuses the literal. P-173 names no aggregate's element as a place that fixes a type (`Specification/basic/expressions/aggregate.tex:132`).
+   - Landed: The checker types a numerals' literal at its numerals' narrowest default and refuses these bindings; walk binds them; R-1151 `CONTESTED`. Default: as landed.
+   - The other way: The declared array type fixes the numerals' type, so the checker accepts these bindings, as walk does.
+   - Its cost: Not sized on record. The other way changes the checker's typing of an array literal (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Misc.scala:1002-1023`) and adds a place to P-173. No line of microGPT writes a numerals' array literal.
+   - Home: PLAN, "Climb batch 38b, listed for his review", T.worker.1; `ProjectFortress/one_library_tests/XXXNumeralArrayLiteralWiderElement.test`; `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/LHSEvaluator.java:126-152`; `reviews/batch-38b-review.md`, section 3 and Part 4; POSITIONS P-173; R-1151, R-1295
+   - Needed by: no planned work; no work of climb batch 38's run 3 waits for it (set by the landing workflow).
+
+638. **Does an untyped binding of an `if` or a `try` whose branches end in `4` and `5.5` take the numerals' narrowest default, or the taken numeral's own default?** T.worker.6 and T.skeptic.6 of climb batch 38b's rung T (R-1296). The compiled checker joins the branches as one type parameter that the numerals fix, so `y = if pick(true) then 4 else 5.5 end` prints `4.0`. Walk binds the taken numeral at its own default and prints `4`. P-173 gives a numeral that nothing fixes its own default, and a type parameter that numerals fix their narrowest default; `Specification/basic/expressions/if.tex`, "If Expressions", types an `if` as the union of its branches' types.
+   - Landed: The compiled join; the test pins it; R-1296 `CONTESTED`. No default on record.
+   - The other way: The taken numeral's own default, as walk binds it.
+   - Its cost: Not sized on record. Either way, one path changes its joins of numeral branches (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala:1561`, `:1594`, or walk's binding). No line of microGPT writes such branches.
+   - Home: PLAN, "Climb batch 38b, listed for his review", T.worker.6; `ProjectFortress/compiler_tests/LiteralDefaultResultCompiled.test`; `reviews/batch-38b-review.md`, section 3 and Part 4; POSITIONS P-173; F-342; R-1296
+   - Needed by: no planned work; no work of climb batch 38's run 3 waits for it (set by the landing workflow).
 
 ### Sizes and arrays (19)
 
@@ -1017,12 +1038,12 @@ Each with its verdict, on `main` at `6a36bd3e6e`: settled or stale, with what se
 - **605, Do the two fix-round changes of the orientation's "Traits and objects" go in?.** Settled or stale. As item 526: the `coordinator` skill's rule makes the orientation's changes the coordinator's, after a cold read; the skill's text stands as held.
 - **606, The record's forks of run 1 that no other item holds.** Not consequential: climb batch 34's forks, which his go of 14:3x UTC on 2026-11-20 took at the planner's defaults; F-325 and F-392 to F-395 state what its rungs built.
 - **609, A partial call whose own dispatch would hold a functional method, refused with the base's message (row…** Settled or stale. Item 375's answer settles it: P-180 has R-818's forms built as the work goes; R-818 holds this one.
-- **610, An object's dotted method that narrows a self-typed trait's method at the same parameter types, refused…** Settled or stale. P-146 and P-157 settle it, as the item says: only the repair's batch is open; R-1094 holds it.
+- **610, An object's dotted method that narrows a self-typed trait's method at the same parameter types, refused…** Settled or stale. P-146 and P-157 settle it, as the item says; the repair landed with climb batch 38b (`500cfd04c`), which closed R-1094.
 - **611, `Random`'s and `Sparse`'s widening getters (R-1095, R-1229): repaired now, or left until a stage checks those…** Settled or stale. P-180 answers it: the defect is repaired, not left with the row; R-1095 and R-1229 hold the repair.
 - **612, The reserved point that climb batch 34's rung G reached, with fork G2: thirteen more library getters at…** Settled or stale. Told, with no other way: the api's own text and the specification's rule point the same way, and F-394 states the getters' check.
 - **613, The crashes of the overloading stage in three components that no stage checks (R-1096): shown older…** Not consequential: whether to run a measurement, which changes nothing in the tree; R-1096 (`NEGATIVE-BOUNDED`) states that it was not run.
 - **614, Item 71's default no longer as landed, and the item restated (R-818); told.** Settled or stale. Told: the record's restatement of PLAN's item 71 and of item 375, now settled.
-- **615, One sentence of Appendix I that no rung edited now names R-1094; told.** Settled or stale. Told, not asked: the sentence names R-1094, which holds the departure.
+- **615, One sentence of Appendix I that no rung edited now names R-1094; told.** Settled or stale. Told, not asked: climb batch 38b's rung O took the sentence out of Appendix I, and R-1094 is closed (`500cfd04c`).
 - **617, How is `FValue.asString` typed in each set of run-time classes (R-1101 and R-1102), with fork C3?.** Not consequential: the type of a run-time method in each set of classes, which can be undone; climb batch 36b's rung Y built it (`4939f0f149`; F-410), and R-1101 and R-1102 are closed.
 - **618, Fork B2's premise, that only `Arr` and `Dot` meet R-994, does not hold on the compiled one library; told.** Settled or stale. Told: R-994's repair is item 1 of the list for the batch after (PLAN, phase 4, climb batch 34b's line); R-994 holds it.
 - **619, The reserved points that climb batch 34b's rung C reached: two run tests against the one library that…** Settled or stale. Told: P-180 and the list for the batch after hold the repairs, R-1101 and R-1102 with fork C3's question and R-1103 (PLAN, phase 4, climb batch 34b's line).
@@ -1043,7 +1064,7 @@ Each with the ground that settles it: a decision of his, a landed fix, a row tha
 - **54, Four gated inference gaps.** Each gap is gated by an expected failure and held by its row, 506, 507, 511 and 513, with its repair; phase 5 measures R-507 first (PLAN, "Off the path, parked", the gated inference gaps), and no choice is left to him.
 - **56, Against the compiled prelude, which declares no `ImmutableArray`, the checker…** R-604 holds the refusal, which comes from the compiler's prelude, with no `ImmutableArray`, and goes with it at the switch-over.
 - **61, A compiled verdict on an overload set can depend on the components compiled…** R-547 holds the defect; the item repeats it.
-- **64, The per-provider check visits declared traits and objects only, so a pair…** R-570 holds the gap; no compiled program runs an object expression yet (R-375).
+- **64, The per-provider check visits declared traits and objects only, so a pair…** R-570 is closed (`500cfd04c`; F-442); no compiled program runs an object expression yet (R-375).
 - **68, Walk does not check a `comprises` clause's other half, that each listed type…** R-598 holds the gap.
 - **77, Walk refuses at load the POPL 2019 paper's valid `ArrayList`/`List` overload…** R-539 holds the defect, which P-45 names among its pairs.
 - **79, Walk's return rule for a generic beside a plain declaration keeps `pickFirst`…** R-550 held the defect; climb batch 31b's rung O fixed it (`f6e24650e`).
@@ -1438,7 +1459,7 @@ A choice that a worker or a batch's record landed without his word, which he the
 - **R-633, getters called with `()`.** R-633 fixed, `b872d65a1`. Home: PLAN-history, "Climb batch 10, listed for his review", R-633.
 - **R-610 and R-617, the per-provider check's two refusals.** Fixed, `2d22d3a35`. Home: PLAN-history, "Climb batch 10, listed for his review", The compiled checker's per-provider Meet Rule for functional methods.
 - **R-614, an `override` in a trait under walk.** R-614 fixed, `369982d85`. Home: PLAN-history, "Climb batch 10, listed for his review", R-614.
-- **What walk's Meet Rule check missed (R-618 and R-647).** Both fixed; the checker's half is R-570, a (c) item. Home: PLAN-history, "Climb batch 10, listed for his review", What walk's Meet Rule check for functional methods does not reach.
+- **What walk's Meet Rule check missed (R-618 and R-647).** Both fixed; the checker's half, R-570, is closed (`500cfd04c`). Home: PLAN-history, "Climb batch 10, listed for his review", What walk's Meet Rule check for functional methods does not reach.
 - **R-625 and R-626.** Both fixed, `2d22d3a35`. Home: PLAN-history, "Climb batch 10, listed for his review", R-625; R-626.
 - **R-463's owed compiled tests.** `2d22d3a35`. Home: PLAN-history, "Climb batch 10, listed for his review", review-routed.1.
 - **The microGPT checks not run at batch 10's landing.** Run by hand (`c36fa141e`); batches 12 and 13's commit stages ran them (`reviews/batch-12-review.md:85`, `batch-13-review.md:107`). Home: PLAN-history, "Climb batch 10, listed for his review", The two microGPT checks under walk were not run at climb batch ....

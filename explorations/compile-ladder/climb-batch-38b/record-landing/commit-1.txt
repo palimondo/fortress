@@ -1,0 +1,23 @@
+Record after climb batch 38b's landing: F-440 and F-396 split, F-439 merged into F-429, F-441 removed, nine rows say decisions in words
+
+- F-53: the account of the closed crash in Char cut; the gate's figures unchanged.
+- F-71: no limit in the opening; takes F-440's rebinding, with R-1294 as its limit and its tests; R-1209 the curator's to decide.
+- F-80, F-225, F-380, F-400, F-408: a restated claim cut to a pointer (F-442, F-394, F-440, F-147, F-377).
+- F-88: object expressions point to F-442; R-1302 moves to F-255; R-1107's example.
+- F-255: the override reader holds the condition; two readers and the per-provider overloading check (R-1302) ignore it.
+- F-242: its evidence names its test, inferred by reading.
+- F-268: the opening covers Any, tuple and arrow arguments, nested; R-1300 in a few words.
+- F-342: takes F-440's numerals' array literal with R-1295; R-1296 and R-1151 the curator's to decide.
+- F-394: the opening covers a redeclared getter or dotted method; walk's limit R-1305.
+- F-396: split; the walls go to the new F-443, which F-396, F-34 and P-33 now point to.
+- F-147: takes walk's override sentences and R-1291 from F-400; the skill pointer cut.
+- F-405: a pointer to F-433; R-922 and R-1289 as limits.
+- F-417: takes F-440's nested pattern; R-1301 as the compiled limit.
+- F-429: F-439 merged in; the walk claims named by their tests.
+- F-433: the walk non-departure cut; R-1290 scoped.
+- F-440: keeps the try's type; outcome's scope, R-1297 and R-837 cut.
+- F-441: removed; R-1299 holds it, F-106 points to it.
+- F-442: state words cut.
+- F-106: the import refused by the import or by the generator (R-368).
+- P-33: its pointer F-396 becomes F-443, by the curator's rule of 2026-10-31; decision unchanged.
+- Rows 1290, 1301, 1305: name no entry. Rows 1151, 1289, 1292, 1295, 1296, 1304: each decision's number gives way to its substance in words.
