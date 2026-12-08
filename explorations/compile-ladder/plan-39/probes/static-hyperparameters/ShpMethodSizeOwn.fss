@@ -1,0 +1,18 @@
+(* Static hyperparameters, probe 2a: a generic method of a generic object whose result's size is the method's own static parameter alone, m, beside probe 2a's arithmetic on
+   the method's own static parameter and the object's, m k, as C4's corpus gives a batch of m documents of
+   k positions each. *)
+component ShpMethodSizeOwn
+export Executable
+
+object Box[\nat k\]()
+    rep[\nat m\](x: Vector[\ZZ32,m\]): Vector[\ZZ32,m\] = vector[\ZZ32,m\]().tabulate(fn (i: ZZ32): ZZ32 => x[i])
+end
+
+run(): () = do
+    b = Box[\3\]()
+    y = b.rep(vector[\ZZ32,2\]().tabulate(fn (i: ZZ32): ZZ32 => 10 + i))
+    assert(|y| = 2, "the result has m elements, 2")
+    assert(y[1] = 11, "y[1] is x[1]")
+    println("PASS")
+  end
+end

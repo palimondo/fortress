@@ -1,0 +1,16 @@
+(* Static hyperparameters, probe 1d: in a generic function, a loop whose body holds no numeral, beside a local
+   named v whose type names a size that the body does not name. *)
+component ShpCaptureNoNum
+export Executable
+
+check[\nat a, nat b\](): () = do
+    v: Vector[\RR64,b\] = vector[\RR64,b\]()
+    e: Vector[\RR64,a\] = vector[\RR64,a\]()
+    x: RR64 = 2.0
+    for i <- 0#a do e[i] := x end
+    assert(e[0] = 2.0, "e[0] is 2.0")
+    println("PASS")
+  end
+
+run(): () = check[\3, 5\]()
+end

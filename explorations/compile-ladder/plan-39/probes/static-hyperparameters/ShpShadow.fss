@@ -1,0 +1,15 @@
+(* Static hyperparameters, side probe: inside an object, an unqualified call of the name of one of its dotted
+   methods, which shadows the top-level function of that name (Specification/basic/declarations.tex,
+   "shadowing"); the call fits only the top-level function. *)
+component ShpShadow
+export Executable
+pick(x: ZZ32, y: ZZ32, z: ZZ32): ZZ32 = x + y + z
+object O[\nat k\]()
+    pick(x: ZZ32): ZZ32 = pick(x, k, 100)
+end
+run(): () = do
+    o = O[\5\]()
+    assert(o.pick(1) = 106, "the method calls the top-level pick")
+    println("PASS")
+  end
+end

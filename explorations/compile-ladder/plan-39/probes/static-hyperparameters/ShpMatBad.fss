@@ -1,0 +1,18 @@
+(* Static hyperparameters, probe 1f: the product x3 f1 of probe 1e without the transpose, whose inner sizes
+   nEmbd and 4 nEmbd do not agree: a program that must be refused. *)
+component ShpMatBad
+export Executable
+
+object Gpt[\nat nEmbd, nat blockSize\]()
+    check(): () = do
+        x3: Matrix[\RR64,blockSize,nEmbd\] = matrix[\RR64,blockSize,nEmbd\]().tabulate(fn (i: ZZ32, j: ZZ32): RR64 => 0.5 (i + j))
+        f1: Matrix[\RR64,4 nEmbd,nEmbd\] = matrix[\RR64,4 nEmbd,nEmbd\]().tabulate(fn (i: ZZ32, j: ZZ32): RR64 => 0.25 (i - 2 j))
+        m0 = x3 f1
+        println("PASS (not expected: the shapes do not agree)")
+      end
+end
+
+gpt = Gpt[\16, 16\]()
+
+run(): () = gpt.check()
+end

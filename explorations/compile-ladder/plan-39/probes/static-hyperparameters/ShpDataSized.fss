@@ -1,0 +1,58 @@
+(* Static hyperparameters, probe 1h: probe 1g with vectors only and without the factory array[\RR64\](n): the
+   data enters through a loader generic in its size, called at the static argument the object computes, which checks
+   the count it reads against that size; it is then seen as unsized, moved back by a copy, by cast and by typecase;
+   two sized vectors leave as one flat unsized vector. *)
+component ShpDataSized
+export Executable
+
+(* a loader that fills a vector of the size its caller names, from a count known at run time *)
+loadN[\nat s\](count: ZZ32, f: ZZ32 -> RR64): Vector[\RR64,s\] = do
+    assert(count = s, "the loader's count is the static size")
+    vector[\RR64,s\]().tabulate(f)
+  end
+
+object Gpt[\nat nEmbd, nat blockSize, nat nHead, nat headDim, nat vocabSize\]()
+    total(): ZZ32 = 2 vocabSize nEmbd + blockSize nEmbd + 12 nEmbd nEmbd
+    load(count: ZZ32, f: ZZ32 -> RR64): Array[\RR64,ZZ32\] =
+        loadN[\2 vocabSize nEmbd + blockSize nEmbd + 12 nEmbd nEmbd\](count, f)
+    byCopy(u: Array[\RR64,ZZ32\]): Vector[\RR64,2 vocabSize nEmbd + blockSize nEmbd + 12 nEmbd nEmbd\] = do
+        assert(|u| = total(), "the unsized array has the static length")
+        vector[\RR64,2 vocabSize nEmbd + blockSize nEmbd + 12 nEmbd nEmbd\]().tabulate(fn (i: ZZ32): RR64 => u[i])
+      end
+    byCast(u: Array[\RR64,ZZ32\]): Vector[\RR64,2 vocabSize nEmbd + blockSize nEmbd + 12 nEmbd nEmbd\] =
+        cast[\Vector[\RR64,2 vocabSize nEmbd + blockSize nEmbd + 12 nEmbd nEmbd\]\](u)
+    byTypecase(u: Array[\RR64,ZZ32\]): Vector[\RR64,2 vocabSize nEmbd + blockSize nEmbd + 12 nEmbd nEmbd\] =
+        typecase u of
+            w: Vector[\RR64,2 vocabSize nEmbd + blockSize nEmbd + 12 nEmbd nEmbd\] => w
+            else => fail[\Vector[\RR64,2 vocabSize nEmbd + blockSize nEmbd + 12 nEmbd nEmbd\]\]("not of the static length")
+        end
+    flat2(a: Vector[\RR64,vocabSize\], b: Vector[\RR64,4 nEmbd\]): Array[\RR64,ZZ32\] = do
+        out = vector[\RR64,vocabSize + 4 nEmbd\]()
+        for i <- 0#vocabSize do out[i] := a[i] end
+        for i <- 0#(4 nEmbd) do out[vocabSize + i] := b[i] end
+        out
+      end
+    check(): () = do
+        cnt: ZZ32 = total()
+        u = load(cnt, fn (i: ZZ32): RR64 => 0.5 i)
+        p1 = byCopy(u)
+        assert(|p1| = 4192, "the copy has 4192 elements")
+        assert(p1[4191] = 2095.5, "the copy's last element")
+        p2 = byCast(u)
+        assert(p2[17] = 8.5, "the cast's element 17")
+        p3 = byTypecase(u)
+        assert(p3[4000] = 2000.0, "the typecase's element 4000")
+        a = vector[\RR64,vocabSize\]().tabulate(fn (i: ZZ32): RR64 => 1.0 i)
+        b = vector[\RR64,4 nEmbd\]().tabulate(fn (i: ZZ32): RR64 => -1.0 i)
+        g = flat2(a, b)
+        assert(|g| = 27 + 64, "the flat vector's length")
+        assert(g[3] = 3.0, "a[3] in the flat vector")
+        assert(g[27 + 5] = -5.0, "b[5] in the flat vector")
+        println("PASS")
+      end
+end
+
+gpt = Gpt[\16, 16, 4, 4, 27\]()
+
+run(): () = gpt.check()
+end

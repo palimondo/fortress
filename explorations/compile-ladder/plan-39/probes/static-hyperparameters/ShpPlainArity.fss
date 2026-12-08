@@ -1,0 +1,10 @@
+(* Static hyperparameters, side probe: a call with fewer arguments than its function's one declaration has
+   parameters, a static error. *)
+component ShpPlainArity
+export Executable
+pick(x: Vector[\ZZ32,3\], a: ZZ32, b: ZZ32, c: ZZ32): ZZ32 = x[0] + a + b + c
+run(): () = do
+    v = vector[\ZZ32,3\]().fill(7)
+    println(pick(v, 1))
+  end
+end

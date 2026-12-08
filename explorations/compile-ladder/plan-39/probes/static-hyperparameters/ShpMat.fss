@@ -1,0 +1,30 @@
+(* Static hyperparameters, probe 1e: matrices made by the library's sized factory at sizes that are the object's
+   static parameters and arithmetic on them; a transpose ^T and a matrix product whose shapes must agree, x3 f1^T
+   with f1: Matrix[\RR64, 4 nEmbd, nEmbd\]; the product's entries against their sums. *)
+component ShpMat
+export Executable
+
+opr (a: Matrix[\RR64,r,c\])^T[\nat r, nat c\]: Matrix[\RR64,c,r\] = a.t()
+
+object Gpt[\nat nEmbd, nat blockSize, nat nHead, nat headDim, nat vocabSize\]()
+    check(): () = do
+        x3: Matrix[\RR64,blockSize,nEmbd\] =
+            matrix[\RR64,blockSize,nEmbd\]().tabulate(fn (i: ZZ32, j: ZZ32): RR64 => 0.5 (i + j))
+        f1: Matrix[\RR64,4 nEmbd,nEmbd\] =
+            matrix[\RR64,4 nEmbd,nEmbd\]().tabulate(fn (i: ZZ32, j: ZZ32): RR64 => 0.25 (i - 2 j))
+        ft: Matrix[\RR64,nEmbd,4 nEmbd\] = f1^T
+        m0: Matrix[\RR64,blockSize,4 nEmbd\] = x3 f1^T
+        (rows0, cols0) = m0.sizes
+        assert(rows0 = 16, "m0 has blockSize rows, 16")
+        assert(cols0 = 64, "m0 has 4 nEmbd columns, 64")
+        assert(ft[3, 40] = f1[40, 3], "f1^T[3,40] is f1[40,3]")
+        ok: Boolean = BIG AND[i <- 0#blockSize, j <- 0#(4 nEmbd)] (m0[i, j] = (SUM[\RR64\][k <- 0#nEmbd] x3[i, k] f1[j, k]))
+        assert(ok, "every entry of x3 f1^T is its sum")
+        println("PASS")
+      end
+end
+
+gpt = Gpt[\16, 16, 4, 4, 27\]()
+
+run(): () = gpt.check()
+end

@@ -1,0 +1,59 @@
+(* Static hyperparameters, probe 3b: the nine weight matrices of MicroGptViews, named and typed at their shapes,
+   views at static offsets over the one flat vector of C4's committed weights, each against C4's own view(p, i)
+   element by element; then Adam's update of the flat vector whole, C4's adam beside the probe's sized one, and
+   the nine views over the updated vectors compared again. Walk only: it imports C4. *)
+component ShpViewsC4
+export Executable
+import MicroGptFlat.{...}
+import MicroGptViews.{ gpt }
+import FlatArrays.{...}
+import FlatArraysS.{ viewS, zerosOf }
+import FlatData.{...}
+import System.{...}
+
+(* C4's view(p, i), MicroGptFlat.fss:40, which its api does not export *)
+c4view(p: Array[\RR64,ZZ32\], i: ZZ32): Array[\RR64,(ZZ32,ZZ32)\] = do (r, c) = matShape(i); view(p, matOffset(i), r, c) end
+
+(* the largest difference between a typed view and C4's unsized view of the same matrix *)
+diff2[\nat r, nat c\](a: Matrix[\RR64,r,c\], b: Array[\RR64,(ZZ32,ZZ32)\]): RR64 = do
+    (br, bc) = b.sizes
+    assert((br = r) AND (bc = c), "the shapes agree")
+    BIG MAX[\RR64\][i <- 0#r, j <- 0#c] |a[i, j] - b[i, j]|
+  end
+
+object Chk[\nat nEmbd, nat blockSize, nat nHead, nat headDim, nat vocabSize\]()
+    (* the nine views as MicroGptViews' step writes them, against C4's view(p, i) *)
+    worst(q: Array[\RR64,ZZ32\], p: Array[\RR64,ZZ32\]): RR64 = do
+        wte: Matrix[\RR64,vocabSize,nEmbd\] = viewS[\vocabSize,nEmbd,0\](q)
+        wpe: Matrix[\RR64,blockSize,nEmbd\] = viewS[\blockSize,nEmbd,vocabSize nEmbd\](q)
+        lm: Matrix[\RR64,vocabSize,nEmbd\] = viewS[\vocabSize,nEmbd,vocabSize nEmbd + blockSize nEmbd\](q)
+        wq: Matrix[\RR64,nEmbd,nEmbd\] = viewS[\nEmbd,nEmbd,2 vocabSize nEmbd + blockSize nEmbd\](q)
+        wk: Matrix[\RR64,nEmbd,nEmbd\] = viewS[\nEmbd,nEmbd,2 vocabSize nEmbd + blockSize nEmbd + nEmbd nEmbd\](q)
+        wv: Matrix[\RR64,nEmbd,nEmbd\] = viewS[\nEmbd,nEmbd,2 vocabSize nEmbd + blockSize nEmbd + 2 nEmbd nEmbd\](q)
+        wo: Matrix[\RR64,nEmbd,nEmbd\] = viewS[\nEmbd,nEmbd,2 vocabSize nEmbd + blockSize nEmbd + 3 nEmbd nEmbd\](q)
+        f1: Matrix[\RR64,4 nEmbd,nEmbd\] = viewS[\4 nEmbd,nEmbd,2 vocabSize nEmbd + blockSize nEmbd + 4 nEmbd nEmbd\](q)
+        f2: Matrix[\RR64,nEmbd,4 nEmbd\] = viewS[\nEmbd,4 nEmbd,2 vocabSize nEmbd + blockSize nEmbd + 8 nEmbd nEmbd\](q)
+        diff2(wte, c4view(p, 0)) MAX diff2(wpe, c4view(p, 1)) MAX diff2(lm, c4view(p, 2)) MAX diff2(wq, c4view(p, 3)) MAX
+            diff2(wk, c4view(p, 4)) MAX diff2(wv, c4view(p, 5)) MAX diff2(wo, c4view(p, 6)) MAX diff2(f1, c4view(p, 7)) MAX diff2(f2, c4view(p, 8))
+      end
+end
+chk = Chk[\16, 16, 4, 4, 27\]()
+
+run(): () = do
+    p0 = loadParams("../../apl/reference/dzaima/w", matName, 9, nParams())
+    q0 = gpt.params()
+    d0 = chk.worst(q0, p0)
+    println "the nine typed views at static offsets against C4's view(p, i), committed weights: max diff " d0
+    assert(d0 = 0.0, "the views of the committed weights agree")
+    (* Adam on the flat vector whole, with C4's step-0 gradient, C4's adam and the probe's *)
+    (l0, g0) = step(p0, keys(1, fn (i: ZZ32): ZZ32 => 0))
+    (p1, m1, v1) = adam(p0, zeros(nParams()), zeros(nParams()), g0, 1, learningRate(0))
+    gs = gpt.params()
+    for i <- 0#|g0| do gs[i] := g0[i] end
+    (q1, n1, w1) = gpt.adam(q0, zerosOf(q0), zerosOf(q0), gs, 1, learningRate(0))
+    d1 = chk.worst(q1, p1)
+    println "the nine typed views over the flat vectors after Adam: max diff " d1
+    assert(d1 = 0.0, "the views after Adam agree")
+    println "PASS"
+  end
+end

@@ -1,0 +1,76 @@
+(* MicroGptStaticQuick -- the static-hyperparameter probe's quick check: C4's
+   quick check (explorations/run-c4/src/MicroGptFlatQuick.fss), its seven
+   checks against the same goldens and tolerances made on the probe's copy of
+   the model, MicroGptStatic, and beside each a check of the copy against C4's
+   own value on the same inputs, computed in the same run, with tolerance 0.
+   Run from a folder laid out as explorations/run-c4/src is, with C4's files
+   and the probe's beside each other. *)
+component MicroGptStaticQuick
+export Executable
+import MicroGptFlat.{...}
+import MicroGptStatic.{ gpt }
+import FlatArrays.{...}
+import FlatArraysS.{ zerosOf, keysN }
+import FlatData.{...}
+import System.{...}
+
+goldensDir: String = "../../run-c/goldens"
+tolLoss: RR64 = 10.0^(-12)
+tolGrad: RR64 = 10.0^(-12)
+
+passed: ZZ32 := 0
+failed: ZZ32 := 0
+report(name: String, diff: RR64, tol: RR64): () = do
+    ok = diff <= tol
+    if ok then passed += 1 else failed += 1 end
+    println name ": diff " diff " " (if ok then "PASS" else "FAIL" end)
+  end
+maxAbsDiff(a: Array[\RR64,ZZ32\], b: Array[\RR64,ZZ32\]): RR64 = do
+    assert(|a| = |b|, "maxAbsDiff: one length")
+    BIG MAX[\RR64\][i <- 0#|a|] |a[i] - b[i]|
+  end
+
+run(): () = do
+    println "MicroGptStatic quick checks (the probe's copy of C4 against C4 and the goldens, two steps) | threads " (getProperty("fortress.threads", "?"))
+    wall0 = nanoTime()
+    p0 = loadParams("../../apl/reference/dzaima/w", matName, 9, nParams())
+    q0 = gpt.params()
+    (* 0. the loaders and the corpus *)
+    report("copy: nParams() against C4's", |1.0 gpt.nParams() - 1.0 nParams()|, 0.0)
+    report("copy: max |q - p| of the sized loader against C4's over 4192", maxAbsDiff(q0, p0), 0.0)
+    report("copy: max |q - P0| over 4192", maxAbsDiff(q0, readVector(goldensDir "/P0.txt", 4192)), 0.0)
+    lines = readLines(goldensDir "/corpus_first16.txt")
+    corpusDiff = BIG MAX[\RR64\][d <- 0#16] do
+        nums = numbersOf(lines[d].beyond(' '))   (* the line is: name len t0 .. t16; nums[0] is len *)
+        (BIG MAX[\RR64\][j <- 0#17] |nums[1 + j] - (1.0 gpt.corpus.token(d, j))|) MAX |nums[0] - (1.0 gpt.corpus.length(d))|
+      end
+    report("copy: corpus: max |row - golden| over documents 0..15", corpusDiff, 0.0)
+    report("copy: corpus size against C4's", |1.0 gpt.corpus.size() - 1.0 corpus.size()|, 0.0)
+    (* 1. batch 1, the first two steps, on documents 0 and 1: C4, then the copy *)
+    losses = readVector(goldensDir "/losses_batch1_5steps.txt", 5)
+    (l0, g0) = step(p0, keys(1, fn (i: ZZ32): ZZ32 => 0))
+    t0 = nanoTime()
+    (k0, h0) = gpt.step(q0, keysN[\1\](fn (i: ZZ32): ZZ32 => 0))
+    report("copy: batch 1 step 1 loss " k0 " vs C4's " l0 " (" ((nanoTime() - t0) DIV 1000000) " ms)", |k0 - l0|, 0.0)
+    report("copy: batch 1 step 1 loss vs golden " losses[0], |k0 - losses[0]|, tolLoss)
+    report("copy: step 0 batch 1: max |gradient - C4's| over 4192", maxAbsDiff(h0, g0), 0.0)
+    report("copy: step 0 batch 1: max |gradient - golden| over 4192", maxAbsDiff(h0, readVector(goldensDir "/grad_step0.txt", 4192)), tolGrad)
+    zeroCount = SUM[\ZZ32\][i <- 0#gpt.nParams()] (if h0[i] = 0.0 then 1 else 0 end)
+    report("copy: step 0 batch 1: zero gradient entries - 464", |1.0 zeroCount - 464.0|, 0.0)
+    (p1, m1, v1) = adam(p0, zeros(nParams()), zeros(nParams()), g0, 1, learningRate(0))
+    (q1, n1, w1) = gpt.adam(q0, zerosOf(q0), zerosOf(q0), h0, 1, learningRate(0))
+    report("copy: step 0 batch 1: max |P after Adam - C4's| over 4192", maxAbsDiff(q1, p1), 0.0)
+    report("copy: step 0 batch 1: max |m after Adam - C4's| over 4192", maxAbsDiff(n1, m1), 0.0)
+    report("copy: step 0 batch 1: max |v after Adam - C4's| over 4192", maxAbsDiff(w1, v1), 0.0)
+    report("copy: step 0 batch 1: max |P after Adam - golden| over 4192", maxAbsDiff(q1, readVector(goldensDir "/P_after_adam.txt", 4192)), tolGrad)
+    (l1, g1) = step(p1, keys(1, fn (i: ZZ32): ZZ32 => 1))
+    t1 = nanoTime()
+    (k1, h1) = gpt.step(q1, keysN[\1\](fn (i: ZZ32): ZZ32 => 1))
+    report("copy: batch 1 step 2 loss " k1 " vs C4's " l1 " (" ((nanoTime() - t1) DIV 1000000) " ms)", |k1 - l1|, 0.0)
+    report("copy: batch 1 step 2 loss vs golden " losses[1], |k1 - losses[1]|, tolLoss)
+    report("copy: step 1 batch 1: max |gradient - C4's| over 4192", maxAbsDiff(h1, g1), 0.0)
+    println "total " ((nanoTime() - wall0) DIV 1000000000) " s"
+    println "VERDICT: " passed " PASS, " failed " FAIL of " (passed + failed) (if failed = 0 then " -- ALL PASS" else " -- FAILED" end)
+    if failed > 0 then fail("MicroGptStaticQuick: " failed " check(s) failed") end
+  end
+end
