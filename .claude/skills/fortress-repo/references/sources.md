@@ -1881,3 +1881,11 @@ The other parts, from the landing's list of the skill's sentences that it made f
 - `interpreter.md`, "How walk evaluates a program", and `compiler.md`, "Traps of the compiled path": R-980's "The rules do not say whether it is an error" and "Assert no value for it in a test" replaced by "The rules refuse it, as at a place that fixes a type". F-342; ledger R-980. Supersedes, above, climb batch 30's line on R-980.
 - `compiler.md`, the speed pass, step 5: a memo's key holds every input that its answer reads. F-235.
 - This file, the cold read of `0707ac9ac^` to `c3e2b8e1f`: the unification that does not read the bound repointed from F-253 to F-447, where the record landing moved it (`record-landing/check.md`, C4).
+
+The cold read of these changes, 2026-12-08, its flags settled by the writer (`explorations/compile-ladder/climb-batch-38c/skills/cold-read.md`).
+
+- `compiler.md`, the abbreviated type: restated as the static argument of an extended generic trait, with `object O extends Holder[\RR64[3]\]`; the prelude's crash cut, since the prelude declares no array type. F-268.
+- `compiler.md` and `interpreter.md`, R-980: the refusal cited to P-173 and F-342; in `compiler.md`, a test of it asserts the refusal, as an `XXX` test.
+- `compiler.md`, the speed pass, step 5: the memo's key holds the arguments and each state of the checker that the answer reads, such as the context. F-235.
+- `interpreter.md`, "How walk evaluates a program": walk fixes no static argument by an expected type. Ledger R-705.
+- `revival-changes.md`, "Static parameters, `where` clauses and sizes": P-51's condition as "no declaration of the enclosing call applies as written", and `takesBox64`'s parameter type given. P-51; `ProjectFortress/compiler_tests/InferCallArgumentContext.fss:13`.

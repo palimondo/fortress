@@ -59,7 +59,7 @@ Two string literals of one text are one object (P-171). `≡` (`EQV`) and `≢` 
 
 ## Static parameters, `where` clauses and sizes
 
-**A type parameter that a call does not fix takes its bound, narrowed by the call's expected type (P-48).** If a call fails as written, a call written as its argument takes as its expected type each declaration's parameter type at that position (P-51). So `takesBox64(mk())` instantiates `mk[\T\](): BoxT[\T\]` at `ZZ64`. `compiler.md`, "The checker's gaps", "Inference:", gives the detail.
+**A type parameter that a call does not fix takes its bound, narrowed by the call's expected type (P-48).** If no declaration of the enclosing call applies as written, a call written as its argument takes as its expected type each such declaration's parameter type at that position (P-51). So for `takesBox64(b: BoxT[\ZZ64\])`, `takesBox64(mk())` instantiates `mk[\T\](): BoxT[\T\]` at `ZZ64`. `compiler.md`, "The checker's gaps", "Inference:", gives the detail.
 
 **Sizes are compared by their written form (P-55):** `2 3` is `6`, but `s0 s1` is not `s1 s0` (`compiler.md`, "The checker's gaps", "Sizes:").
 
