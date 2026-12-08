@@ -4581,3 +4581,17 @@ The items for him that run 2 of climb batch 31 (`coordinator/CLIMB-BATCH-31.md`:
 ### Climb batch 38, listed for his review
 
 The items for him that climb batch 38, run 1 of `coordinator/CLIMB-BATCH-38.md` (rungs K, W, G and L, all four landed), left (`compile-ladder/climb-batch-38/RECORD.md`, "Items for the curator, and where each is in `PLAN.md`"). Two stay: judge-review.1 and W.skeptic.5. The others left at the landing, each with what settles it (`PLAN-history.md`, "Climb batch 38's landing, 2026-12-07"). None holds a launch.
+
+## The owed-rows probe of plan 39, 2026-12-08
+
+Rewritten after the owed-rows probe (`compile-ladder/plan-39/probes/owed-rows/REPORT.md`, `48e9c5919e`): the ladder's wall 12, the two generic `^T` of one name from an api, is no gap, since the ladder never compiled the api's component (section 1), so the lines that named it lose it; the probe of the export check's generic cover ran and filed R-1332 and R-1333 (section 3), which with R-1334 (section 2) and R-980 gained lines in phase 4's list "Beside the steps". The earlier texts word for word, each under the heading it stood under.
+
+### Phase 4. The switch-over
+
+**Step 3. microGPT compiles on the one library: phase 5, below.** The ladder's walls of the model's own text come there: R-1173, a size made at run time by `reflect` (wall 7), the model's own types under the checker (wall 9; F-58) and R-537's kind (wall 12).
+
+  - The export check's cover of a generic declaration: a probe that compiles a component's `f[\T\](x: T): Object` against an api's `f(x: ZZ32): ZZ32`, since the cover reads no return type where a declaration has static parameters (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala:634`), then its row with a gated test (the same review, Part 1, finding 4).
+
+### Phase 5. microGPT compiles
+
+By P-33's order, this phase's work comes after phase 4's first milestone (its step 2), and phase 4's last step, the names, comes beside or after it. The ladder's walls of the model's own text are this phase's: R-1173, a size made at run time by `reflect`, which a program passes by writing its sizes in its types, decision D's direction (wall 7); the model's own types under the checker (wall 9; F-58); and R-537's kind, the model's two generic `^T` imported from an api (wall 12) (`compile-ladder/plan-38/probes/ladder.md`, section 3). P-85 and P-87 bring the array design and decision D back "after the switch-over", which P-33 now puts last; each stands as written until he decides how the two orders meet (`process-engineering/plan-consolidation-2026-12-07/REPORT.md`, "Decisions not taken"). The phase's order within is P-33's: microGPT's static types, the array design and the code generator's open gaps.
