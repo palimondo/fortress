@@ -135,7 +135,7 @@ Its 11 checks:
 3. the diff against the section, the specification and the decisions, and whether it could be smaller in the forms the code around it uses;
 4. where the fix belongs, and the library's way;
 5. the test and its citations, and each case that a plain test asserts read against the specification and the decisions, not only walk's answer, with one `fortress typecheck` of the test where the compiled checker judges what it asserts: climb batch 36's rung G added a case after its fix that pinned as valid a set that the Meet Rule refuses and the checker refused, and no role read it against the text (`reviews/batch-36-review.md`, process finding 2);
-6. its own programs on the old and new code, at one and four threads where the diff touches mutable state;
+6. its own programs on the old and new code, at one and four threads where the diff touches mutable state; and where the diff changes walk's code, under walk, old against new, the programs of `compiler_tests/` whose names name the mechanism of the rung's rows, since walk's suite has no twin for many of them: climb batch 38b's rung V turned an object's generic override's 'B.f(n) B' into 'B.f(n) A', the shape of `compiler_tests/XXXOverrideGenericMethodCompiled.fss`, which its first skeptic, gather and review passed and a relaunch's skeptic caught (`35b3eb4fc`; `reviews/batch-38b-review.md`, process finding 2);
 7. the three homes;
 8. the ledger and the sibling sites, with each row filed `CONTESTED` and each whole new line that widens a claim read by the two rules of "Rung worker";
 9. the report, its provenance lines, the whole-suite run, the points to report, and `record.md` true as written;
