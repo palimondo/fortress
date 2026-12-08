@@ -47,6 +47,6 @@ Push after every commit.
 
          git push --atomic origin main main:claude/worker-brief-fable-vnnuv8 main:blinded-fable
 
-     The Bash tool reports the command's exit code, and the repository's settings allow the command exactly as written. With `--atomic`, the three refs update together or not at all. Do not pipe the command into another command, since a pipe hides a refusal. The platform rebuilds a lost container from `blinded-fable`.
+     Run it exactly as written, as a Bash call of its own, which the settings allow. It runs in the tree that your session started in. The Bash tool shows an exit code only for a command that fails. With `--atomic`, the three refs update together or not at all. The platform rebuilds a lost container from `blinded-fable`.
 - Push no branch that this section does not name, unless your brief names it.
 - If a push is refused, push nothing more, and do not run it again. Report the refused ref and git's message.
