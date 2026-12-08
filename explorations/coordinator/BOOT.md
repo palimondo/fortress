@@ -2,7 +2,7 @@
 
 # Boot note
 
-**State at 21:3x UTC on 2026-12-08** (22:3x his time). The session runs on Opus. He is at the phone. The weekly quota is at about 90%. He resets it tonight, with the free reset that expires on 2026-12-10, and then launches climb batch 39 overnight.
+**State at 22:3x UTC on 2026-12-08** (23:3x his time). The session runs on Opus. He is at the phone, about to clear this session. The weekly quota is at 93% (Fable 19%). His plan (22:2x UTC): after the clear, the new session launches climb batch 39 at his go; he takes the free weekly reset a few moments after the launch begins, so that the last 7% is not wasted.
 
 **Boot:** load `fortress-repo`, then `coordinator`, with the Skill tool, and take every step of the coordinator skill's "The boot".
 
@@ -22,6 +22,17 @@
 - Run 1's rung stage takes about 6 h 20 min; the whole run about 9 to 11 hours (the Fable review's section 2).
 - **The launch waits for his reset and his go.** Before the launch, load `references/batch.md` and the manual's "Before the launch", and name the check-in file `<scratchpad>/batch39/checkins.txt` here. Arm check-ins 45 minutes apart.
 - Workers write report files with a Bash heredoc, by his decision of 20:55 UTC: "We should tell workers to write the report using bash and avoid the write tool's limitations." The batch script already does so.
+
+## Before the launch: one worker still running
+
+- **The Fable C5 into the microGPT walk check, an Opus Agent-tool worker (22:1x UTC), with his correction of 22:2x UTC: C5 is treated as C4 and the APL program in every way.** Its brief is saved at `explorations/run-c5/fable/check-brief.md`. It edits `mg-run.sh`, `climb-batch-workflow.js`, `climb-batch-workflow.md` and `workflow-scenarios.js` in the main tree. The launch waits for it: after it commits, run `node explorations/coordinator/tools/workflow-scenarios.js` and `node explorations/compile-ladder/plan-39/manifest/check39.js --run 1`, each to "problems: 0". If the clear killed it, its uncommitted edits stay in the main tree: read `git status`, then relaunch it from the saved brief, telling it of those edits. Its report lists the skill sentences that name the microGPT programs, for the skill writer.
+
+## Beside the batch, to use the last 7% before his reset
+
+None of these builds or runs a suite, so none slows the batch. Each commits by named paths before the batch's gather starts, hours after the launch.
+1. **R-834's split:** an Opus worker applies the lines ready in `compile-ladder/plan-39/probes/owed-three/r834-split/`, by `ledger.py split 834 ... --dry-run` first, then the repoints, F-63, F-294 and the sentence of Appendix I.
+2. **The Fable C5's three draft rows** (`explorations/run-c5/fable/REPORT.md`, section 8): a Sonnet worker reruns each reproducer under walk on the base build with a private caches folder, and files each row that still shows its gap, through `ledger.py`.
+3. **The skill sentences that name the microGPT programs** (from the C5 check worker's report): the skill writer changes them to name all three; a cold read; land.
 
 ## Next with him
 
