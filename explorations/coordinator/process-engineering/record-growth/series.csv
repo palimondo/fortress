@@ -5575,3 +5575,81 @@ seq,utc,commit,ledger_rows,ledger_chars,facts_chars,positions_chars,index_chars,
 5573,2026-12-07 12:26:35Z,07d09044f,1285,978501,446437,122587,421039,981194,446587,122655,421162,,fortress-repo: the parts in line with climb batch 38's landing
 5574,2026-12-07 12:33:05Z,6bfd6a166,1285,978501,446437,122587,421039,981194,446587,122655,421162,,fortress-repo: the cold read of climb batch 38's landing
 5575,2026-12-07 12:43:40Z,29399353a,1285,978501,446437,122587,421039,981194,446587,122655,421162,,"Climb batch 38's skill update after its landing: the writer's tasks and reports, the cold read, and the orientation upda"
+5576,2026-12-07 12:44:39Z,abe7324e6,1285,978501,446437,122587,421039,981194,446587,122655,421162,,"Revival page: where it stands at the landing of climb batch 38, the record chart regenerated"
+5577,2026-12-07 12:45:22Z,1f9897d71,1285,978501,446437,122587,421039,981194,446587,122655,421162,,"Pages: the changes page's source at version 8 (climb batch 38's landing, changes 258 to 260 and three folds)"
+5578,2026-12-07 12:45:28Z,b7b8ecda0,1285,978501,446437,122587,421039,981194,446587,122655,421162,,"Merge branch tools-38: the batch tools fixed from climb batch 38's post-batch review (step 9's comparand, R-1284's link "
+5579,2026-12-07 12:45:43Z,128944f93,1285,977775,446437,122587,421039,980470,446587,122655,421162,,"Ledger: R-1284 closed, fixed by 98b3593c0 (step 7's runner links a program whose test_library helper is a component)"
+5580,2026-12-07 12:50:17Z,a31888837,1285,977775,446437,122587,421039,980470,446587,122655,421162,,fortress-repo: the old code's tests through old-fortress.sh; gate-functions.sh's functions of the count and distance com
+5581,2026-12-07 12:58:49Z,b2b9f947f,1285,977775,446437,122587,421039,980470,446587,122655,421162,,"fortress-repo: the cold read's fixes to the old code's run, step 2 and the gate's functions"
+5582,2026-12-07 13:06:51Z,e2d27fa14,1285,977775,446437,122587,421039,980470,446587,122655,421162,,"Pages: the changes page's source at version 9 (climb batch 38's review: changes 261 and 262, folds into 173 and 195)"
+5583,2026-12-07 13:10:39Z,4ffb063c3,1285,977775,446437,122587,421039,980470,446587,122655,421162,,"Pages: the skill drafts page's source at version 40 (drafts 132 and 133: the archaeology before a fork, in The standing "
+5584,2026-12-07 13:10:55Z,addced470,1285,977775,446437,122587,421039,980470,446587,122655,421162,,Climb batch 38's record read again for run 2 against run 1's landed tree
+5585,2026-12-07 13:11:01Z,ce84a8789,1285,977775,446437,122587,421039,980470,446587,122655,421162,,Batch tools: the commit stage writes no earlier gate's figures into F-240; the killed gather's resume is settled
+5586,2026-12-07 13:21:52Z,79ce11391,1285,977775,446437,122587,421039,980470,446587,122655,421162,,"Batch tools: a resumed gather, and every role in the main tree, takes over its earlier launch's work"
+5587,2026-12-07 13:22:36Z,dc5a8bd2c,1285,977775,446437,122587,421039,980470,446587,122655,421162,,"Climb batch 38b (run 2 of climb batch 38): its manifest block spliced into the batch workflow (rungs O, T, V, M)"
+5588,2026-12-07 13:23:34Z,a81e31359,1285,977775,446437,122587,421039,980470,446587,122655,421162,,Boot note: run 1's landing done; climb batch 38b ready for his go; the reports held for his return
+5589,2026-12-07 17:30:58Z,105e93d3d,1285,977775,446437,122587,421039,980470,446587,122655,421162,,Boot note: his standing go for all runs of climb batch 38; run 2 launching
+5590,2026-12-07 17:31:14Z,1f4d86d60,1285,977775,446437,122587,421039,980470,446587,122655,421162,,Boot note: a run that the weekly limit stops waits for his word
+5591,2026-12-07 17:32:02Z,78f28e6c2,1285,977775,446437,122587,421039,980470,446587,122655,421162,,Held list: his rule that a landing's end gets a chat message even while he is away
+5592,2026-12-07 17:34:52Z,e9e379cd9,1285,977775,446437,122587,421039,980470,446587,122655,421162,,Held list: his point on the session's visible output during a batch
+5593,2026-12-07 17:36:00Z,2cf22ef6f,1285,977775,446437,122587,421039,980470,446587,122655,421162,,"Boot note: climb batch 38b running, its run and check-ins; what follows its landing; what is open with him"
+5594,2026-12-07 17:36:08Z,b5505ab2e,1285,977775,446437,122587,421039,980470,446587,122655,421162,,Boot note: its state line's wording
+5595,2026-12-07 17:37:35Z,7a2349500,1285,977775,446437,122587,421039,980470,446587,122655,421162,,"Boot note: what to do after his /clear while climb batch 38b runs, alive or killed"
+5596,2026-12-07 17:47:13Z,6752650dc,1285,977775,446437,122587,421039,980470,446587,122655,421162,,"Boot note: his /clear hung climb batch 38b; stopped and resumed at 17:46 UTC, its new journal"
+5597,2026-12-07 17:59:18Z,295757d7a,1285,977775,446437,122587,421039,980470,446587,122655,421162,,"Skills: a /clear hangs a Workflow run; stop its task, then resume it"
+5598,2026-12-07 18:04:14Z,bc51f695e,1285,977775,446437,122587,421039,980470,446587,122655,421162,,"Skills: the /clear lesson, as the cold read of 295757d7a flagged it"
+5599,2026-12-07 18:04:33Z,ba02e2d92,1285,977775,446437,122587,421039,980470,446587,122655,421162,,Skills: sources for the cold read of 295757d7a
+5600,2026-12-07 18:08:07Z,cef353e8c,1285,977775,446437,122587,421039,980470,446587,122655,421162,,"Pages: the skill drafts page's source at version 41 (item 134: a /clear hangs a Workflow run, in Interrupts and process "
+5601,2026-12-07 18:08:25Z,974731e12,1285,977775,446437,122587,421039,980470,446587,122655,421162,,"Boot note: the skill drafts page at version 41, item 134"
+5602,2026-12-07 18:15:56Z,3395fcdca,1285,977775,446437,122587,421039,980470,446587,122655,421162,,Boot note: PLAN's consolidation worker and the /clear rule's second form in flight
+5603,2026-12-07 18:16:04Z,bb85b9f66,1285,977775,446437,122587,421039,980470,446587,122655,421162,,Boot note: the time of his word on PLAN's consolidation
+5604,2026-12-07 18:19:45Z,76506cd9e,1285,977775,446437,122587,421039,980470,446587,122655,421162,,Boot note: his word on climb batch 39's focus; the archaeology scout
+5605,2026-12-07 18:21:03Z,abbb4aa1c,1285,977775,446437,122587,421039,980470,446587,122655,421162,,"Skills: after a /clear, check ps and the transcripts, not a 10-minute wait"
+5606,2026-12-07 18:21:03Z,756041e16,1285,977775,446437,122587,421039,980470,446587,122655,421162,,"Skills: the /clear bullet, as the cold read of 603dd7e12 flagged it"
+5607,2026-12-07 18:22:37Z,da9c84c27,1285,977775,446437,122587,421039,980470,446587,122655,421162,,"Pages: the skill drafts page's source at version 42 (abbb4aa1c and 756041e16 folded into item 134: a check of ps, not a "
+5608,2026-12-07 18:22:55Z,923ee369f,1285,977775,446437,122587,421039,980470,446587,122655,421162,,Boot note: the /clear rule's second form landed; the drafts page at version 42
+5609,2026-12-07 18:26:04Z,4bd003cad,1285,977775,446437,122587,421039,980470,446587,122655,421162,,"Review queue: item 633, the order of the tests' move and the prelude's deletion, the question of 2026-11-30 that got no "
+5610,2026-12-07 18:26:39Z,c62d4b1f8,1285,977775,446437,122587,421039,980470,446587,122655,421162,,"Boot note: his read mark on the skill drafts page, change 134 only"
+5611,2026-12-07 18:49:28Z,1e622b90a,1285,977775,446437,122587,422077,980470,446587,122655,422200,,Merge branch 'plan-consolidation-2026-12-07'
+5612,2026-12-07 18:49:45Z,cbd7c65b4,1285,977775,446437,122587,422077,980470,446587,122655,422200,,Review queue and PLAN: pointers to phase 4's list after the consolidation; item 633 among the answers before the switch-
+5613,2026-12-07 18:49:52Z,712622b21,1285,977775,446437,122587,422077,980470,446587,122655,422200,,Review queue: a colon restored in the head group's pointer
+5614,2026-12-07 18:50:25Z,2458c7dbd,1285,977775,446437,122587,422077,980470,446587,122655,422200,,"Review queue: item 634, when the array design and the model's sized types come now that the prelude's deletion is last"
+5615,2026-12-07 18:50:55Z,7ff713db4,1285,977775,446437,122587,422077,980470,446587,122655,422200,,Boot note: PLAN's consolidation landed; its decisions; the archaeology's result and the rules owed
+5616,2026-12-07 19:04:40Z,cd8ec0070,1285,977775,446437,122587,422533,980470,446587,122655,422656,,"Review for the curator: when the array work starts, now that microGPT's slice comes first (review-queue items 634, 229, "
+5617,2026-12-07 19:05:29Z,6c5c2ca2f,1285,977775,446437,122587,422533,980470,446587,122655,422656,,"PLAN and review queue: ladder wall 7 is R-1173, not R-307; item 634 needed by phase 5's first batch"
+5618,2026-12-07 19:37:53Z,7bbbc8cda,1285,977775,446437,122587,422533,980470,446587,122655,422656,,"Pages: the skill drafts page's source at version 43 (item 134 read and removed; drafts 135 to 139, the four rules for PL"
+5619,2026-12-07 19:38:15Z,a2016e9bd,1285,977775,446437,122587,422533,980470,446587,122655,422656,,"Boot note: the skill drafts page at version 43, drafts 135 to 139 for his yes"
+5620,2026-12-07 23:37:39Z,c92485b45,1285,977775,446437,122587,422533,980470,446587,122655,422656,,Pages: the skill drafts page's source at version 45 (items shown as their diffs; citation-form changes 96 and 109 remove
+5621,2026-12-07 23:39:54Z,793ed1d85,1285,977775,446437,122587,422533,980470,446587,122655,422656,,"coordinator skill: drafts 132, 133 and 135 to 139, as the curator approved them on 2026-12-07"
+5622,2026-12-07 23:41:20Z,3e76915c4,1285,977775,446437,122587,422533,980470,446587,122655,422656,,"coordinator skill: a page item shows only the changed sentences, not the section whole"
+5623,2026-12-07 23:41:29Z,73dcb9309,1285,977775,446437,122587,422533,980470,446587,122655,422656,,coordinator skill: a change of citation form alone gets no page item
+5624,2026-12-07 23:47:29Z,a115211fe,1285,977775,446437,122587,422533,980470,446587,122655,422656,,"Boot note rewritten whole after the container's rebuild: climb batch 38b relaunched, tonight's landings, what was lost a"
+5625,2026-12-07 23:47:41Z,cfe681c7a,1285,977775,446437,122587,422533,980470,446587,122655,422656,,"Held list: his point on change 97 of the page of skill drafts; his landing-message rule removed, since the skill now hol"
+5626,2026-12-08 00:07:24Z,55b092aa4,1285,977775,446437,122587,422533,980470,446587,122655,422656,,"Review for the curator, arrays timing corrected in place: the compiled path's transaction costs counted beside boxing, a"
+5627,2026-12-08 00:08:16Z,8b81e564b,1285,977775,446437,122587,422533,980470,446587,122655,422656,,"Review queue: item 635, when the compiled code stops checking for a transaction at a local that no closure captures (R-6"
+5628,2026-12-08 00:08:25Z,45b0b4bff,1285,977775,446437,122587,422533,980470,446587,122655,422656,,"Boot note: the arrays review's correction redone, item 635 filed"
+5629,2026-12-08 00:41:41Z,75ebeead1,1285,977775,446437,122587,422715,980470,446587,122655,422838,,"Rebuild cost report on main, with its INDEX line: 4.2M tokens written wasted against run 2's 5.3M"
+5630,2026-12-08 01:13:24Z,96acaae71,1290,983613,448781,122587,422715,986308,448931,122655,422838,,"Under walk, let an override hide only what it overrides, read a generic method's types with its own static parameters, c"
+5631,2026-12-08 01:16:30Z,bb5ae1091,1297,991414,451070,122587,422715,994109,451220,122655,422838,,"In the compiled checker, type a try by its block and catch clauses with its finally clause at (), narrow a typecase's va"
+5632,2026-12-08 01:18:02Z,f887682bd,1300,995340,452965,122587,422715,998035,453115,122655,422838,,"In the code generator, give each field of an object's tuple binding its element of one evaluation, build a nested tuple "
+5633,2026-12-08 01:20:40Z,500cfd04c,1303,998549,454455,122587,422715,1001244,454605,122655,422838,,"In the compiled checker, read a redeclared dotted method's receiver as its declaring type, read an override under a cond"
+5634,2026-12-08 01:27:51Z,a9586c578,1303,987469,454685,122587,422715,990200,454835,122655,422838,,Close the rows climb batch 38b fixed
+5635,2026-12-08 01:56:05Z,2df78f47a,1303,987465,454685,122587,422715,990196,454835,122655,422838,,"Climb batch 38b's gather record: rungs V, T, M and O on main, their rows, tests, demos and points, and where each item f"
+5636,2026-12-08 02:46:27Z,1689a9512,1304,988422,454831,122587,422715,991153,454981,122655,422838,,Fold the review's corrections
+5637,2026-12-08 02:49:44Z,342b01da6,1304,988422,454834,122587,422715,991153,454984,122655,422838,batch 38b,Record the gate's tables and the microGPT walk check
+5638,2026-12-08 02:52:11Z,913b349c8,1304,988422,454834,122587,422715,991153,454984,122655,422838,,Boot note: climb batch 38b landed at 342b01da6d; its post-batch review running
+5639,2026-12-08 03:20:10Z,7241b7a7a,1304,988422,454834,122587,424024,991153,454984,122655,424147,,"Climb batch 38b's post-batch review: the four rungs against the decisions, the team's intent, the decisions sorted, the "
+5640,2026-12-08 03:22:15Z,6b31df8c2,1304,988422,454834,122587,424024,991153,454984,122655,424147,,"Boot note: climb batch 38b's review committed, its record-landing running, the /clear rule's fix started"
+5641,2026-12-08 03:27:29Z,e50d5d012,1304,988422,454834,122587,424024,991153,454984,122655,424147,,coordinator: a /clear leaves a running Workflow run going
+5642,2026-12-08 03:27:29Z,0f849efd2,1304,988422,454834,122587,424024,991153,454984,122655,424147,,cloud-container: a running Workflow run goes on after a /clear
+5643,2026-12-08 03:27:29Z,416067aa4,1304,988422,454834,122587,424024,991153,454984,122655,424147,,coordinator: judge a run the harness's notice does not list by its folder
+5644,2026-12-08 03:33:30Z,e7a37a973,1304,988422,454834,122587,424024,991153,454984,122655,424147,,Pages: the skill drafts page's source at version 46 (items 97 and 98 removed at the curator's pause at item 99; drafts 1
+5645,2026-12-08 03:36:48Z,985739c2e,1304,988422,454834,122587,424024,991153,454984,122655,424147,,Pages: the skill drafts page's source at version 47 (changes 97 and 98 restored as in version 45: each carries a comment
+5646,2026-12-08 03:37:11Z,34e28a33c,1304,988422,454834,122587,424024,991153,454984,122655,424147,,"Boot note and held list: the skill drafts page at version 47, the /clear fix landed; his comment of 22:35 on change 98 h"
+5647,2026-12-08 04:21:13Z,8345e84b2,1304,988574,456990,122587,424024,991305,457140,122655,424147,,"Record after climb batch 38b's landing: F-440 and F-396 split, F-439 merged into F-429, F-441 removed, nine rows say dec"
+5648,2026-12-08 04:21:14Z,fa091c673,1304,988574,456990,122587,424024,991305,457140,122655,424147,,"PLAN, review queue and notes after climb batch 38b's landing: run 2 landed, run 3 next, items 636 to 638 filed"
+5649,2026-12-08 04:33:29Z,c98d99502,1304,988574,456990,122587,424024,991305,457140,122655,424147,,"fortress-repo: climb batch 38b's landing: closed rows cut, the wrapper's skips, refused imports, old code and test_libra"
+5650,2026-12-08 04:39:20Z,51cbceee9,1304,988574,456990,122587,424024,991305,457140,122655,424147,,fortress-repo: the cold read of climb batch 38b's landing
+5651,2026-12-08 04:48:24Z,79e55aeb9,1304,988574,456990,122587,424024,991305,457140,122655,424147,,"Climb batch 38b's skill update after its landing: the writer's tasks and reports, the cold read, and the orientation upd"
+5652,2026-12-08 04:51:45Z,0dbcb0613,1304,988574,456990,122587,424024,991305,457140,122655,424147,,"Pages: the changes page's source at version 10 (climb batch 38b's landing: change 263 and four folds), as published by t"
+5653,2026-12-08 04:52:02Z,a8f0ff188,1304,988574,456990,122587,424024,991305,457140,122655,424147,,"Boot note: items 203 and 204 are on the frozen page, not the live changes page"
