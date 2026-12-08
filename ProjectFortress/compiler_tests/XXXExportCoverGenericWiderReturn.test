@@ -1,0 +1,4 @@
+# A component that meets an api's narrower declaration only by a generic one whose return type at the narrower one's instance is wider is refused (source-code.tex, section "Export Statements").
+tests=XXXExportCoverGenericWiderReturn
+compile
+compile_err_contains=does not define all declarations in

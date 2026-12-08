@@ -1,0 +1,7 @@
+(* A component meets the api's f(x: ZZ32): ZZ32 by its generic f[\T\](x: T): T alone, whose return type at the instance T = ZZ32 is ZZ32 (source-code.tex, section "Export Statements"). *)
+component ExportCoverGenericSameReturn
+export ExportCoverGenericSameReturn
+
+f[\T\](x: T): T = x
+
+end

@@ -1,0 +1,7 @@
+(* The export check refuses a component that meets the api's f(x: ZZ32): ZZ32 only by its generic f[\T\](x: T): Object, whose return type at the instance T = ZZ32 is not a subtype of ZZ32. *)
+component XXXExportCoverGenericWiderReturn
+export XXXExportCoverGenericWiderReturn
+
+f[\T\](x: T): Object = "str"
+
+end
