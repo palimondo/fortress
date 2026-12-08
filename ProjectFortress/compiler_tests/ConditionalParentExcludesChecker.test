@@ -1,0 +1,3 @@
+# A type inherits a conditional parent's excludes clause only where the parent's where clause holds: the object and the overloads compile.
+tests=ConditionalParentExcludesChecker
+compile

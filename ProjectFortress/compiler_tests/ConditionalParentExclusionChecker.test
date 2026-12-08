@@ -1,0 +1,5 @@
+# Overloads on two traits that extend different instantiations of one generic trait, one under a where clause that holds, compile, and each object runs its own declaration.
+tests=ConditionalParentExclusionChecker
+link
+run
+run_out_equals=3\n

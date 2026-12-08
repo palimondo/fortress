@@ -1,0 +1,11 @@
+(* An object that extends a generic trait at an abbreviated array type extends it at the array type that the abbreviation stands for; aggregate.tex, section "Array Expressions". *)
+component AbbreviatedArrayExtendsOneLibrary
+export Executable
+
+trait Holder[\T\] end
+object O extends Holder[\RR64[3]\] end
+name(h: Holder[\RR64[3]\]): String = "holder"
+
+run(): () = println(name(O))
+
+end

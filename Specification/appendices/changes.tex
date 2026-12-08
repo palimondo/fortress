@@ -236,8 +236,12 @@ The compiled type checker still lets a member that it checked with the
 constraints holding be called where they fail: it accepts a call of such
 a member on an instance whose static arguments do not satisfy them
 (row~773 of the revival's gap ledger).
-Its other readers of an \KWD{extends} clause, the members a type inherits
-and its checks of the type hierarchy, read the entry as extended at every
+Its readers of a type's ancestors and of the \KWD{excludes} clauses that it
+inherits, which its exclusion test and so its checks of the type hierarchy
+read, and its overloading check of the declarations that a type provides,
+read the entry where the constraints hold; its other readers, the members a
+type inherits and the checks of the hierarchy's acyclicity and of a
+\KWD{comprises} clause's extenders, read the entry as extended at every
 instance.
 An entry under a clause that introduces a \KWD{where}-clause variable or
 holds a constraint that is not a trait constraint, as the entries of the

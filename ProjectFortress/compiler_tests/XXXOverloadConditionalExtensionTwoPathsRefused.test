@@ -1,0 +1,4 @@
+# A method declared beside one inherited under two where clauses, only one of which makes the two exclude, is refused.
+tests=OverloadConditionalExtensionTwoPathsRefused
+typecheck
+typecheck_err_contains=Invalid overloading of f in trait G

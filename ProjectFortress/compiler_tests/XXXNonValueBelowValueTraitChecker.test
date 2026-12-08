@@ -1,0 +1,4 @@
+# The checker refuses an object without the value modifier below a value trait, in walk's words.
+tests=NonValueBelowValueTraitChecker
+compile
+compile_err_contains=non-value subtype of value type

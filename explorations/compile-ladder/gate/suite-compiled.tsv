@@ -134,6 +134,8 @@ tests/NativeHelperFloatMixedWalk.fss	one
 tests/NativeHelperRationalArgumentWalk.fss	one
 tests/NativeStringsReadyAtLoadWalk.fss	one
 tests/NestedTryInnerCatchWalk.fss	prelude
+tests/NonValueBelowValueTypeWalk.fss	one
+tests/NonValueOfValue.fss	one
 tests/NotEqualNumeral.fss	one
 tests/NotEquivShorthandWalk.fss	one
 tests/NumberEqualityOwnTypeWalk.fss	one

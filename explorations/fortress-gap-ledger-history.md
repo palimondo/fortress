@@ -20543,3 +20543,15 @@ rewritten
 rewritten
 
 | 1130 | a compiled call between a generic and a plain declaration depends on the state of the caches: from caches that hold no analyzed entry of the api `Executable`, `f(a, b)` on two `ZZ32` runs `f[\T\](x: T)` over the plain `f(x: ZZ32, y: ZZ32)` | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/overloading.tex`, "Overloading Resolution" | none | the gate's step 7 under P-103 | siblings: R-996. On `4b0e3abd6a`, under the prelude, `tests/OverloadSingleParamUnbounded.fss` compiled into a copy of the caches the library order leaves fails its second assert, 'FAIL: 1 =/= 2; f(a, b) on two ZZ32 values runs the declaration of two parameters' (8 of 8 compiles); after any other program's compile, as `tests/fib.fss`'s, has written `analyzed_cache/Executable-<hash>.tfi`, its compile runs the plain `f` and prints PASS. Walk passes it. No site traced. The gate's step 7 compiles each program from its pristine caches (`explorations/coordinator/tools/suite-compiled/run.sh`) and leaves this program out of its list. |
+
+### Row 1087
+
+rewritten
+
+| 1087 | under the compiler's prelude, a matrix type `RR64[n,n]` at a declared return type crashes the compiled checker, 'Not in the trait table: CompilerLibrary.Array2': the type names an `Array2` that the prelude does not declare | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/declarations.tex`, "Reach and Scope of Declarations" | `ProjectFortress/tests/wrongOverload.fss` | climb batch 33b rung R | siblings: R-626. `cd ProjectFortress && ../bin/fortress compile tests/wrongOverload.fss` (the team's walk test; `mkMatrix[\nat n\]() : RR64[n,n]`, `:45`): 'RuntimeException: Not in the trait table: CompilerLibrary.Array2', the file's first error in the compile ladder since its baseline. The name carries its api, so the trait table's search by the prelude's names does not apply (`TraitTable.scala:105`). With `FORTRESS_LIBRARY=one` the checker reaches the program and reports static errors, 'Ill-formed type: Matrix[\N,n,m\]' first. Until the switch-over. `RR64[3]` at a parameter type crashes alike: 'Not in the trait table: CompilerLibrary.Array1' (probe at 2a146e364). |
+
+### Row 115
+
+note added
+
+| 115 | value traits work, and a reference object extending a value trait is rejected: the trait rule is the one valueness rule that is enforced | POSITIVE-VERIFIED | — | `basic/traits.tex`, "Value Traits" | `ProjectFortress/tests/NonValueBelowValueTypeWalk.fss` | run-b2 | The good case runs (`a.area + b.area = 18.0`, `Sq(3.0) SEQV Sq(3.0) = true`), though both instances print as `Shape(area=9.0)`, the inherited getter's rendering; `object Bad(s: RR64) extends Shape` gives `Bad: non-value subtype of value type Shape`. The check passes only the symbolic type of a type parameter (`FTraitOrObject.enforceValueness`, at fcdf7bc2da). Object valueness is not enforced (R-112). full text: history, R-115 |
