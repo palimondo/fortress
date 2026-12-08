@@ -1,0 +1,36 @@
+(* Static hyperparameters, probe 1i: probe 1a's checks in a generic function whose nat static parameters are the
+   hyperparameters, called once with them written as numerals. *)
+component ShpFn
+export Executable
+
+sizeOf[\nat n\](x: Vector[\RR64,n\]): ZZ32 = n
+
+check[\nat nEmbd, nat blockSize, nat nHead, nat headDim, nat vocabSize\](): () = do
+    e: Vector[\RR64,nEmbd\] = vector[\RR64,nEmbd\]()
+    f: Vector[\RR64,4 nEmbd\] = vector[\RR64,4 nEmbd\]()
+    voc: Vector[\RR64,vocabSize\] = vector[\RR64,vocabSize\]()
+    t: Vector[\RR64,blockSize\] = vector[\RR64,blockSize\]()
+    hh: Vector[\RR64,nHead headDim\] = vector[\RR64,nHead headDim\]()
+    assert(|e| = 16, "|e| is nEmbd, 16")
+    assert(|f| = 64, "|f| is 4 nEmbd, 64")
+    assert(|voc| = 27, "|voc| is vocabSize, 27")
+    assert(|t| = 16, "|t| is blockSize, 16")
+    assert(|hh| = 16, "|hh| is nHead headDim, 16")
+    (* the size as a static argument read back as a number by a generic function *)
+    assert(sizeOf(f) = 64, "sizeOf(f) is 64")
+    assert(sizeOf(voc) = 27, "sizeOf(voc) is 27")
+    (* a size used as a number *)
+    hd: RR64 = 1.0 headDim
+    assert(hd = 4.0, "1.0 headDim is 4.0")
+    s: ZZ32 = SUM[\ZZ32\][i <- 0#nEmbd] i
+    assert(s = 120, "the sum over 0#nEmbd is 120")
+    w: ZZ32 = 4 nEmbd
+    assert(w = 64, "4 nEmbd as a number is 64")
+    (* the vector's elements written and read at a parameter's range *)
+    for i <- 0#(4 nEmbd) do f[i] := 1.0 i end
+    assert(f[63] = 63.0, "f[63] is 63.0")
+    println("PASS")
+  end
+
+run(): () = check[\16, 16, 4, 4, 27\]()
+end

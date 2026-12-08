@@ -1,0 +1,91 @@
+--- explorations/run-c4/src/FlatData.fss
++++ explorations/compile-ladder/plan-39/probes/static-hyperparameters/c4s/FlatDataS.fss
+@@ -1,13 +1,16 @@
+-(* FlatData -- the loaders and the corpus for MicroGptFlat (Run C4).
++(* FlatDataS -- the static-hyperparameter probe's copy of C4's FlatData.fss,
++   with a loader into a vector of a static size and the corpus's keys at a
++   static size.  C4's text below:
++   FlatData -- the loaders and the corpus for MicroGptFlat (Run C4).
+    The weights are nine text files, one matrix row per line, read straight
+    into one flat vector in layout order; the corpus is one padded integer
+    matrix (documents x block+1) with a length per document (Hsu's tactics
+    3 and 5). The float parser is here because the library's strToFloat
+    mis-parses a sign and overflows on a 17-digit mantissa (ledger R-140)
+    and String.split is not a tokenizer (R-141). *)
+-component FlatData
+-export FlatData
+-import FlatArrays.{...}
++component FlatDataS
++export FlatDataS
++import FlatArraysS.{...}
+ import File.{...}
+ 
+ (* decimal digits, optional '.', optional e/E exponent; leading '-' or '¯' *)
+@@ -42,7 +45,7 @@
+   end
+ 
+ (* the space-separated numbers of a line, into out[off..]; returns how many *)
+-parseRow[\nat s\](line: String, out: Vector[\RR64,s\], off: ZZ32): ZZ32 = do
++parseRow(line: String, out: Array[\RR64,ZZ32\], off: ZZ32): ZZ32 = do
+     n = |line|
+     i: ZZ32 := 0
+     k: ZZ32 := 0
+@@ -62,7 +65,7 @@
+ numbersOf(line: String): Array[\RR64,ZZ32\] = do
+     cnt = parseRow(line, zeros(|line|), 0)
+     out = zeros(cnt)
+-    parseRow(line, out, 0)
++    ignore(parseRow(line, out, 0))
+     out
+   end
+ (* the lines of a file, up to the first empty one *)
+@@ -99,6 +102,15 @@
+     if off =/= total then fail("loaded " off " numbers, the layout has " total) end
+     p
+   end
++loadParamsN[\nat s\](dir: String, name: ZZ32 -> String, count: ZZ32): Vector[\RR64,s\] = do
++    p = vector[\RR64,s\](0.0)
++    off: ZZ32 := 0
++    for i <- seq(0#count) do
++        for line <- seq(readLines(dir "/" name(i) ".txt")) do off += parseRow(line, p, off) end
++    end
++    if off =/= s then fail("loaded " off " numbers, the static size is " s) end
++    p
++  end
+ 
+ (* the corpus: one document per line, interned a..z; the token matrix has
+    width block+1, BOS before and after each document and in every unused
+@@ -108,18 +120,25 @@
+     length(d: ZZ32): ZZ32 = len[d]
+     token(d: ZZ32, j: ZZ32): ZZ32 = tokm[d, j]
+     (* the keys of a batch b of documents, one row per (document, position):
+-       the tokens at position + off, the positions, and the 0/1 validity mask *)
+-    tokens(b: Array[\ZZ32,ZZ32\], off: ZZ32): Array[\ZZ32,ZZ32\] =
+-        keys(|b| blk, fn (r: ZZ32): ZZ32 => tokm[b[r DIV blk], (r MOD blk) + off])
+-    positions(b: Array[\ZZ32,ZZ32\]): Array[\ZZ32,ZZ32\] =
+-        keys(|b| blk, fn (r: ZZ32): ZZ32 => r MOD blk)
+-    valid(b: Array[\ZZ32,ZZ32\]): Array[\RR64,ZZ32\] =
+-        vec(|b| blk, fn (r: ZZ32): RR64 => if (r MOD blk) < len[b[r DIV blk]] then 1.0 else 0.0 end)
++       the tokens at position + off, the positions, and the 0/1 validity mask;
++       the rows' count, |b| blk, is the static argument nr, as decision D wrote it *)
++    tokens[\nat nr\](b: Array[\ZZ32,ZZ32\], off: ZZ32): Vector[\ZZ32,nr\] = do
++        assert(|b| blk = nr, "tokens: the batch has nr rows")
++        keysN[\nr\](fn (r: ZZ32): ZZ32 => tokm[b[r DIV blk], (r MOD blk) + off])
++      end
++    positions[\nat nr\](b: Array[\ZZ32,ZZ32\]): Vector[\ZZ32,nr\] = do
++        assert(|b| blk = nr, "positions: the batch has nr rows")
++        keysN[\nr\](fn (r: ZZ32): ZZ32 => r MOD blk)
++      end
++    valid[\nat nr\](b: Array[\ZZ32,ZZ32\]): Vector[\RR64,nr\] = do
++        assert(|b| blk = nr, "valid: the batch has nr rows")
++        tabulatedVector[\RR64,nr\](fn (r: ZZ32): RR64 => if (r MOD blk) < len[b[r DIV blk]] then 1.0 else 0.0 end)
++      end
+ end
+ loadCorpus(path: String, blk: ZZ32, bos: ZZ32): Corpus = do
+     names = readLines(path)
+     tokm = array[\ZZ32\](|names|, blk + 1).fill(bos)
+-    for d <- seq(0#|names|), j <- seq(0#|names[d]|) do tokm[d, 1 + j] := names[d][j].codePoint - 'a'.codePoint end
++    for d <- seq(0#|names|), j <- seq(0#|names[d]|) do tokm.put((d, 1 + j), names[d][j].codePoint - 'a'.codePoint) end
+     Corpus(tokm, keys(|names|, fn (d: ZZ32): ZZ32 => 1 + |names[d]|), blk)
+   end
+ end

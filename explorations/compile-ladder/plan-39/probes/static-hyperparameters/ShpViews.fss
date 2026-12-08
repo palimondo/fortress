@@ -1,0 +1,68 @@
+(* Static hyperparameters, probe 3a: the nine weight matrices of C4 over one flat sized vector, each named and
+   typed at its own shape from the object's static parameters, at an offset that is a value (viewAt) or static
+   arithmetic (viewS); Adam updates the flat vector whole and the views over the new vector see the update.
+   The flat vector holds 0.001 i at index i, so each element is checked against its index. Read by get((i, j)),
+   the ladder's spelling past R-1171. *)
+component ShpViews
+export Executable
+import NatReflect.{...}
+
+(* the (r x c) matrix at off in a flat vector, row-major: the offset a value, or a static parameter *)
+object PView[\nat r, nat c\](base: Array[\RR64,ZZ32\], off: ZZ32) extends Matrix[\RR64,r,c\]
+    get(ij: (ZZ32,ZZ32)): RR64 = do (i, j) = ij; base.get(off + i c + j) end
+    put(ij: (ZZ32,ZZ32), x: RR64): () = do (i, j) = ij; base.put(off + i c + j, x) end
+    init0(ij: (ZZ32,ZZ32), x: RR64): () = do (i, j) = ij; base.init0(off + i c + j, x) end
+    replica[\U\](): Array2[\U,0,r,0,c\] = array2[\U,r,c\]()
+end
+viewAt[\nat r, nat c\](p: Array[\RR64,ZZ32\], off: ZZ32, _: N[\r\], _: N[\c\]): Matrix[\RR64,r,c\] = PView[\r,c\](p, off)
+object PViewS[\nat r, nat c, nat off\](base: Array[\RR64,ZZ32\]) extends Matrix[\RR64,r,c\]
+    get(ij: (ZZ32,ZZ32)): RR64 = do (i, j) = ij; base.get(off + i c + j) end
+    put(ij: (ZZ32,ZZ32), x: RR64): () = do (i, j) = ij; base.put(off + i c + j, x) end
+    init0(ij: (ZZ32,ZZ32), x: RR64): () = do (i, j) = ij; base.init0(off + i c + j, x) end
+    replica[\U\](): Array2[\U,0,r,0,c\] = array2[\U,r,c\]()
+end
+viewS[\nat r, nat c, nat off\](p: Array[\RR64,ZZ32\]): Matrix[\RR64,r,c\] = PViewS[\r,c,off\](p)
+
+(* every element of a view against the flat vector's formula, base + 0.001 (off + i c + j) *)
+holds[\nat r, nat c\](w: Matrix[\RR64,r,c\], off: ZZ32, scale: RR64): Boolean =
+    BIG AND[i <- 0#r, j <- 0#c] (w.get((i, j)) = scale (0.001 (off + i c + j)))
+
+(* Adam's update, whole-vector, on the flat vector: here only its scaling of p, p' = scale p, written by
+   tabulate, since the library's scale p, which Adam's beta1 m is, dies compiled at R-643's kind, at Vector's scale *)
+scaleAll[\nat s\](p: Vector[\RR64,s\], scale: RR64): Vector[\RR64,s\] =
+    vector[\RR64,s\]().tabulate(fn (i: ZZ32): RR64 => scale p[i])
+
+object Gpt[\nat nEmbd, nat blockSize, nat nHead, nat headDim, nat vocabSize\]()
+    check(): () = do
+        p: Vector[\RR64,2 vocabSize nEmbd + blockSize nEmbd + 12 nEmbd nEmbd\] =
+            vector[\RR64,2 vocabSize nEmbd + blockSize nEmbd + 12 nEmbd nEmbd\]().tabulate(fn (i: ZZ32): RR64 => 0.001 i)
+        (* the offsets as values *)
+        wte: Matrix[\RR64,vocabSize,nEmbd\] = viewAt(p, 0, N[\vocabSize\], N[\nEmbd\])
+        wpe: Matrix[\RR64,blockSize,nEmbd\] = viewAt(p, vocabSize nEmbd, N[\blockSize\], N[\nEmbd\])
+        wq: Matrix[\RR64,nEmbd,nEmbd\] = viewAt(p, 2 vocabSize nEmbd + blockSize nEmbd, N[\nEmbd\], N[\nEmbd\])
+        f1: Matrix[\RR64,4 nEmbd,nEmbd\] = viewAt(p, 2 vocabSize nEmbd + blockSize nEmbd + 4 nEmbd nEmbd, N[\4 nEmbd\], N[\nEmbd\])
+        assert(holds(wte, 0, 1.0), "wte, offset a value")
+        assert(holds(wpe, 432, 1.0), "wpe, offset a value")
+        assert(holds(wq, 1120, 1.0), "wq, offset a value")
+        assert(holds(f1, 2144, 1.0), "f1, offset a value")
+        (* the offsets as static arithmetic *)
+        lmS: Matrix[\RR64,vocabSize,nEmbd\] = viewS[\vocabSize,nEmbd,vocabSize nEmbd + blockSize nEmbd\](p)
+        woS: Matrix[\RR64,nEmbd,nEmbd\] = viewS[\nEmbd,nEmbd,2 vocabSize nEmbd + blockSize nEmbd + 3 nEmbd nEmbd\](p)
+        f2S: Matrix[\RR64,nEmbd,4 nEmbd\] = viewS[\nEmbd,4 nEmbd,2 vocabSize nEmbd + blockSize nEmbd + 8 nEmbd nEmbd\](p)
+        assert(holds(lmS, 688, 1.0), "lm, offset static")
+        assert(holds(woS, 1888, 1.0), "wo, offset static")
+        assert(holds(f2S, 3168, 1.0), "f2, offset static")
+        (* the flat vector updated whole, then viewed again *)
+        p' = scaleAll(p, 2.0)
+        f2S': Matrix[\RR64,nEmbd,4 nEmbd\] = viewS[\nEmbd,4 nEmbd,2 vocabSize nEmbd + blockSize nEmbd + 8 nEmbd nEmbd\](p')
+        assert(holds(f2S', 3168, 2.0), "f2 over the updated vector")
+        assert(holds(f2S, 3168, 1.0), "f2 over the old vector is unchanged")
+        assert(|p'| = 4192, "the flat vector's length")
+        println("PASS")
+      end
+end
+
+gpt = Gpt[\16, 16, 4, 4, 27\]()
+
+run(): () = gpt.check()
+end

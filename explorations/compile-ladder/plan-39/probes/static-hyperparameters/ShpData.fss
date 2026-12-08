@@ -1,0 +1,54 @@
+(* Static hyperparameters, probe 1g: data that enters unsized, as from a loader, made by the library's factory
+   array[\RR64\](n) at a size known at run time, moved into a vector whose size is arithmetic on the object's static
+   parameters (C4's 4192 parameters), by a copy, by cast and by typecase; and sized matrices that leave as one flat
+   unsized vector, the gradient's form. *)
+component ShpData
+export Executable
+
+object Gpt[\nat nEmbd, nat blockSize, nat nHead, nat headDim, nat vocabSize\]()
+    (* the flat parameter vector's length, as C4's matShape table sums it: two V x E, one T x E, four E x E,
+       one 4E x E and one E x 4E *)
+    total(): ZZ32 = 2 vocabSize nEmbd + blockSize nEmbd + 12 nEmbd nEmbd
+    byCopy(u: Array[\RR64,ZZ32\]): Vector[\RR64,2 vocabSize nEmbd + blockSize nEmbd + 12 nEmbd nEmbd\] = do
+        assert(|u| = total(), "the unsized array has the static length")
+        vector[\RR64,2 vocabSize nEmbd + blockSize nEmbd + 12 nEmbd nEmbd\]().tabulate(fn (i: ZZ32): RR64 => u[i])
+      end
+    byCast(u: Array[\RR64,ZZ32\]): Vector[\RR64,2 vocabSize nEmbd + blockSize nEmbd + 12 nEmbd nEmbd\] =
+        cast[\Vector[\RR64,2 vocabSize nEmbd + blockSize nEmbd + 12 nEmbd nEmbd\]\](u)
+    byTypecase(u: Array[\RR64,ZZ32\]): Vector[\RR64,2 vocabSize nEmbd + blockSize nEmbd + 12 nEmbd nEmbd\] =
+        typecase u of
+            w: Vector[\RR64,2 vocabSize nEmbd + blockSize nEmbd + 12 nEmbd nEmbd\] => w
+            else => fail[\Vector[\RR64,2 vocabSize nEmbd + blockSize nEmbd + 12 nEmbd nEmbd\]\]("not of the static length")
+        end
+    (* two sized matrices laid out row-major in one sized vector, which leaves as the unsized flat gradient *)
+    flat2(a: Matrix[\RR64,vocabSize,nEmbd\], b: Matrix[\RR64,blockSize,nEmbd\]): Array[\RR64,ZZ32\] = do
+        out = vector[\RR64,vocabSize nEmbd + blockSize nEmbd\]()
+        for i <- 0#vocabSize, j <- 0#nEmbd do out[i nEmbd + j] := a[i, j] end
+        for i <- 0#blockSize, j <- 0#nEmbd do out[vocabSize nEmbd + i nEmbd + j] := b[i, j] end
+        out
+      end
+    check(): () = do
+        n: ZZ32 = total()
+        assert(n = 4192, "total() is 4192")
+        u: Array[\RR64,ZZ32\] = array[\RR64\](n).tabulate(fn (i: ZZ32): RR64 => 0.5 i)
+        p1 = byCopy(u)
+        assert(|p1| = 4192, "the copy has 4192 elements")
+        assert(p1[4191] = 2095.5, "the copy's last element")
+        p2 = byCast(u)
+        assert(p2[17] = 8.5, "the cast's element 17")
+        p3 = byTypecase(u)
+        assert(p3[4000] = 2000.0, "the typecase's element 4000")
+        a = matrix[\RR64,vocabSize,nEmbd\]().tabulate(fn (i: ZZ32, j: ZZ32): RR64 => 1.0 (100 i + j))
+        b = matrix[\RR64,blockSize,nEmbd\]().tabulate(fn (i: ZZ32, j: ZZ32): RR64 => -1.0 (100 i + j))
+        g = flat2(a, b)
+        assert(|g| = 27 16 + 16 16, "the flat gradient's length")
+        assert(g[16 + 3] = 103.0, "a[1,3] in the flat gradient")
+        assert(g[27 16 + 2 16 + 5] = -205.0, "b[2,5] in the flat gradient")
+        println("PASS")
+      end
+end
+
+gpt = Gpt[\16, 16, 4, 4, 27\]()
+
+run(): () = gpt.check()
+end
