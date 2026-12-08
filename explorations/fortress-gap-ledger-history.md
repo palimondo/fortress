@@ -20465,3 +20465,57 @@ rewritten
 rewritten
 
 | 1296 | an untyped binding of an `if` or a `try` whose branches end in an integer and a radix-point numeral differs between the paths: `y = if pick(true) then 4 else 5.5 end` prints `4.0` compiled, the numerals joined at their narrowest default, and `4` under walk, the taken numeral's default | CONTESTED | implementation gap (walk) | `basic/expressions/if.tex`, "If Expressions" | `ProjectFortress/compiler_tests/LiteralDefaultResultCompiled.test` | climb batch 38b rung T's skeptic | siblings: 1156. True on the base (dc5a8bd2c) for an `if` and a `try` without a `finally` clause; the rung's joins take a `try` with one too. The checker's joins (`impls/Functionals.scala`, `joinNumerals`, `joinInto`) read the branches as one type parameter that the numerals fix, P-173's narrowest default; F-342 lists a join's branches among the places that fix no type, where each numeral takes its own default, and `if.tex` types an `if` as the union of its branches' types, which walk's `4` meets. No rule decides which; the test pins the compiled join (`either(true)`, `ZZ64`). Workaround: write the integer numeral with a radix point, `4.0`. |
+
+### Row 1290
+
+rewritten
+
+| 1290 | under walk, a call of a functional method that writes static arguments runs the receiver's plain functional method of the name beside an inherited generic one: `m[\ZZ32\](Ob, n)`, with `Ob`'s `m(self, x: ZZ32)` beside `Tr`'s `m[\U\](self, x: U)`, runs the plain one | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/overloading.tex`, "Applicability to Named Functional Calls" | `ProjectFortress/tests/FunctionalMethodStaticArgsWalk.fss` | climb batch 38b rung V's skeptic | siblings: R-744, R-1257, R-724. F-433's rule, a call that writes static arguments reaches only the declarations whose static parameters take them, is the coordinator's reading, which the curator has not decided, so the test pins today's answer, 'plain', alike on the base. Walk's dotted call (R-744, `tests/DottedStaticArgsPlainBesideGenericWalk.fss`) and top-level function call (`tests/DispatchWrittenStaticArgWalk.fss`) run the generic instance. `FORTRESS_LIBRARY=one fortress typecheck` accepts the test; compiled, the code generator stops, ClassCastException (R-724). |
+
+### Row 1301
+
+rewritten
+
+| 1301 | the compiled checker refuses a `typecase` clause whose element pattern is one parenthesized name with its type: `(ZZ32, q: (s: String)) => tag(s)` for `a: Any, b: String` gives 'is unreachable' and 'Variable 's' not found'; walk takes it for `(3, "k")` and binds `s` | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/types-vals-vars.tex`, "Tuple Types" | `ProjectFortress/compiler_tests/XXXTypecaseParenthesizedElementPattern.test` | climb batch 38b rung M's skeptic | siblings: R-1165, R-1064. A tuple type has two or more element types, so the clause's type is `(ZZ32, String)`, which the selector's type holds; walk answers 'string k', a non-tuple pattern's one name binding its whole value: that binding is F-417's default, which the curator has not decided, and stays open; the clause's reachability is settled. The checker refuses the same at dc5a8bd2c, at 2212ddf1f and with rung T's checker at e7e92911d (`fortress typecheck`); where it reads the pattern's type is not traced. Workaround: `(ZZ32, s: String)`. |
+
+### Row 1305
+
+rewritten
+
+| 1305 | walk does not check a dotted method's or getter's return type against the inherited one that it redeclares at the same parameter types: `object Ob extends T` that redeclares `m(x: ZZ32): ZZ32` as `m(x: ZZ32): Number` and `getter g(): ZZ32` as `getter g(): Number` runs; the checker refuses both | NEGATIVE-VERIFIED | implementation gap (walk) | `advanced/overloading.tex`, "Declarations with Static Parameters" | none | climb batch 38b review | siblings: R-1304, R-1172, R-1097. The checker reads the pair by the Return Type Rule (F-394), 'For m, the return type of (Ob, ZZ32)->Number ... should be a subtype of the return type of (T, ZZ32)->ZZ32', and the same for g; walk on the program, `println(Ob.m(1))` and `println(Ob.g)`, prints 4 and 6, rc 0 (on dc5a8bd2c and on 2df78f47a's build). An object expression's widened dotted method runs alike (climb batch 38b rung O's skeptic, `Sk2OeWidenDotted`). Workaround: a return type at or below the inherited one's. |
+
+### Row 1151
+
+rewritten
+
+| 1151 | against the one library the checker refuses a numerals' array literal whose numerals' default type is not the declared element type: `g: RR64[3] = [0 1 3]`, 'Right-hand side has type Array1[\ZZ32,0,3\], but declared type is Array1[\RR64,0,3\].', and `q: QQ[2] = [0.5 1.5]`; walk binds both | CONTESTED | implementation gap (checker) | `basic/expressions/aggregate.tex`, "Array Expressions" | `ProjectFortress/one_library_tests/XXXNumeralArrayLiteralWiderElement.test` | climb batch 36b review | siblings: 1245. The checker types the literal at its numerals' narrowest default (`impls/Misc.scala`, `numeralsAtDefault`, at 2e5c9aa0f); walk converts each numeral into the declared element type (`interpreter/evaluator/LHSEvaluator.java:126-152`). It turns on whether a binding's declared array type fixes its literal's numerals' type: P-173 fixes one at a place whose declared type has a coercion from it, names no aggregate's element so, and gives a type parameter that numerals fix their narrowest default, which reads the element type so; aggregate.tex types the literal as its elements' union; Import Statements' sentence does not reach it. The reading is the curator's. |
+
+### Row 1289
+
+rewritten
+
+| 1289 | under walk, a generic dotted method `g[\U\](x: U)` beside a plain one of its name whose parameter type is a trait inside its declared domain, as `g(x: Number)`, is refused at load, 'at least one pair of parameters must have excluding types', declared by one object or the generic inherited | NEGATIVE-VERIFIED | implementation gap (walk) | `advanced/overloading.tex`, "Declarations with Static Parameters" | `ProjectFortress/tests/XXXGenericMethodBesidePlainAtTraitWalk.fss` | climb batch 38b rung V's skeptic | siblings: R-760, R-697, R-1270. `OverloadedFunction.validOnDeclaredDomains` reads no symbolic instance of a generic dotted method beside a plain method (NOT_READ, `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java:813-832` at eaa3114b7), so the team's check judges the pair, passing it only where the plain parameter type is an object type, as `ZZ32` (R-697). The plain domain lies inside the generic one at equal return types (P-45); `FORTRESS_LIBRARY=one fortress typecheck` accepts the test. 'Missing type U' (R-760) hid the own form on the base. |
+
+### Row 1292
+
+rewritten
+
+| 1292 | where the overloading check would refuse an override whose return type is no subtype of the overridden one's, a call of a library declaration on the pair's tie, which P-60's clause types by an intersection with no value, is refused 'Ambiguous call' and the checker stops before the override's refusal | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/traits.tex`, "Method Declarations" | `ProjectFortress/compiler_tests/XXXOverrideReturnTypeTieNoValueCall.test` | climb batch 38b rung T | siblings: 1286, 1285. `A`'s `f(self, other: ZZ32): String`, `object B extends A` with `override f(self, other: Number): ZZ32`, `println(f(B, 17))`: 'Ambiguous call to function println: of the declarations applicable to an argument of type BottomType, ...'. `impls/Functionals.scala:1278-1284` types the tie by `String & ZZ32`; `println` is the library's, so its error is not held (`:1291`), and `compiler/StaticChecker.java:257-261` stops before the overloading check (at 26e4a735c). Without the call, the override's refusal (`XXXOverrideReturnTypeNotSubtype`). The test pins today's message; the repair, the set's refusal in the call's error's place or beside it, is the curator's. |
+
+### Row 1295
+
+rewritten
+
+| 1295 | against the one library the checker refuses an array literal of numerals beside a `ZZ32` value or a negated numeral at a `ZZ32` array type: `[k 2 3]` for `k: ZZ32` and `[-1 2 3]` at `ZZ32[3]`, 'Right-hand side has type Array1[\OR(ZZ32,NaturalNumeral[\1,10,2\],...),0,3\], ...'; walk binds both | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/expressions/aggregate.tex`, "Array Expressions" | `ProjectFortress/one_library_tests/XXXNumeralArrayLiteralMixedElement.test` | climb batch 38b rung T's skeptic | siblings: 1151, 1245. `numeralsAtDefault` (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Misc.scala`, at 2e5c9aa0f) converts a literal's numerals into their default only where every element is a numeral; a negated numeral, folded, is typed `ZZ32`, so its literal is mixed. With the numerals at their default, `ZZ32`, the literal is an `Array1[\ZZ32,0,3\]` under either reading of P-173. |
+
+### Row 1296
+
+rewritten
+
+| 1296 | an untyped binding of an `if` or a `try` whose branches end in an integer and a radix-point numeral differs between the paths: `y = if pick(true) then 4 else 5.5 end` prints `4.0` compiled, the numerals joined at their narrowest default, and `4` under walk, the taken numeral's default | CONTESTED | implementation gap (walk) | `basic/expressions/if.tex`, "If Expressions" | `ProjectFortress/compiler_tests/LiteralDefaultResultCompiled.test` | climb batch 38b rung T's skeptic | siblings: 1156. True on the base (dc5a8bd2c) for an `if` and a `try` without a `finally` clause; the rung's joins take a `try` with one too. The checker's joins (`impls/Functionals.scala`, `joinNumerals`, `joinInto`) read the branches as one type parameter that the numerals fix, P-173's narrowest default; P-173 gives a numeral that nothing fixes its own default, and `if.tex` types an `if` as the union of its branches' types, which walk's `4` meets. No rule decides which, and source-code.tex's "Import Statements" does not bear; the test pins the compiled join. Workaround: write the integer numeral with a radix point, `4.0`. |
+
+### Row 1304
+
+rewritten
+
+| 1304 | walk does not check a setter's parameter type against the return type of the getter of its name, which the compiled checker does: `object Ob` with `getter g(): ZZ32` and `setter g(v: String)` runs under walk; the checker refuses it, 'The parameter type of a setter must be the same as' | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/traits.tex`, "Method Declarations" | none | climb batch 38b rung O's skeptic | The team's checker states the rule, that a setter's parameter type is its getter's return type (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala` at a874948ac, `:291-304`), pinned by the team's `ProjectFortress/compiler_tests/XXX6h.test`; P-26 reads it as the language's rule. The section's note agrees, 'A getter is required to have a type consistent with a corresponding setter.', which a release omits (P-96). A getter and a setter are not overloads, so the overloading rules do not bear. `bin/fortress` on that object, `println(Ob.g)`, prints 1, rc 0, at cf5f6d4db. |
