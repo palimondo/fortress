@@ -222,4 +222,12 @@ None that the rung leaves open beyond its rows: R-724, R-1166 and R-1250 stay wi
 
 ## Two launches
 
-One launch worked this rung: the worktree did not exist at the start.
+Two launches worked this rung. The first, in the batch's first Workflow run, made every commit of the branch from af4710c9e to 2212ddf1f, and its skeptic the four from d3533f7b7 to 3f5503c85; the container's rebuild then took that run's journal and transcripts, and the batch was launched again with the same base and base build (`explorations/coordinator/BOOT.md:12` on `main` at a115211fe). The second launch found no worktree and the branch pushed at 3f5503c85: `seed-worktree.sh` checked out that branch ('worktree 3f5503c85d', 'seeded from /home/user/fortress-base38b (dc5a8bd2c6) in 4 s'), `git status -sb` printed no edit, and `git push` 'Everything up-to-date'. It took the head over and made no change of code, test or record line.
+
+It ran no build, test, suite, stage or probe again: the code is unchanged since 9529a3f89, the commit on which this report's tracks, step 7's runner and the skeptic's runs are quoted, and the skeptic's commits after it add test files and text only. Its checks, none of which starts a JVM:
+
+- the diff of `CodeGen.java` and `Specification/appendices/changes.tex` against the base, read against this report and the skeptic's review: as they describe;
+- the six whole row lines of `record.md`, `python3 explorations/coordinator/tools/ledger.py check --rows <file of the six lines>`: 'ledger.py check: ..., 6 rows, 3 fail the template; rows (or places) failing each rule: number 3', the three failing on their NEW-M numbers only ('the # cell is not a number: NEW-M-1', NEW-M-2, NEW-M-3);
+- the two notes, `ledger.py note 1250 TEXT --check`: 'row 1250: the note (267 characters) fits; with it the notes have 183 characters left of 700 and the row 391 of 1200'; `ledger.py note 917 TEXT --check`: 'row 917: the note (133 characters) fits; with it the notes have 19 characters left of 700 and the row 72 of 1200';
+- `grep -rn '~724\b\|~1104\|~1158\|~1166\|~1250\|~1258\|~368\b' Specification --include=*.tex`: only `Specification/appendices/changes.tex:3153`, R-724's clause;
+- decision 9 against the batch record: `explorations/coordinator/CLIMB-BATCH-38.md:1192` gives the coordinator, after run 2, rung M's three programs of step 7's runner, 'each put back on the list where it passes (section 8)'.
