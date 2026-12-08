@@ -10,15 +10,13 @@ His reading paused at 22:3x UTC: "Skill review pause at item 99."
 
 - 22:35 **On change 98, `SKILL.md`, "The standing goal" ("Improve a tool or a workflow that exists. Never design a new one in its place."): too categorical.** His words, a page comment not sent to Claude: "This seems too categorical to my tastes. Can you soften it?" Found on the page at version 46 (2026-12-08 03:3x UTC). The rule came from his own words in chat at 07:2x UTC on 2026-12-01. For the skill writer when the reading is done: soften it.
 
+## Held in chat (2026-12-08)
+
+- 06:5x **His rule: at the boot, the record's parts, `coordinator` `references/record.md` and `fortress-repo` `references/records.md`, are read right after the two skills' cores, before any step that reads the record.** His words: "Why weren't the record.md parts of both skills read immediately after the core of the skills themselves, but only after the record parts themselves? That seems suboptimal! Fix it." With the skill writer since 06:5x (task `tmp/skill-writer/boot-order-2026-12-08.md` in `/home/user/fortress-skills-1207`); the order came from `8b16560989`, which appended the two parts to the step that loads `delegating.md`.
+
 ## Held in chat (2026-12-07)
 
 - 17:3x **His point that the session's visible output is not good communication.** He quoted back the run of lines he saw: "Freeing disk for run 2's base build: removing the superseded gate scratch of the landed run 1.", "Now the base build for run 2 at dc5a8bd2c.", then "." three times, and asked: "Is that good communication?!?" The coordinator's reading, not his words: the "." replies follow `coordinator` `SKILL.md`, "Quiet times" (at a check-in during a batch, reply "." alone; in the skill since `c74f01d5a`, 2026-10-14), and the lines between tool calls answer the harness's prompts to say what it is doing; to him both read as noise. Which form a check-in's reply takes is his to set (held as a question to him, 17:3x). For the skill writer: `coordinator` `SKILL.md`, "Quiet times" and "Talking to the curator" (waits for his yes).
-- 00:5x **His lean on item 616 is now strong: option 2 of the ask (strike the six api lines, and one exact declaration per api promise), not yet his go.** His words: "I am strongly leaning towards 2."
-- 00:5x **His rebuke: the coordinator built an architectural dilemma (which export rule, a forwarder in the code generator) over a failure to clean up a few stale declarations in the api.** His words: "I think you have shown stunning lack of good judgement and common sense, constructing an architectural dilemma over a failure to clean up few stale [?] declarations from the API declaration." The coordinator's reading, not his words: before framing a fork or proposing machinery, find out why the thing exists (its archaeology), and treat a leftover as a cleanup. For the skill writer: `coordinator` `SKILL.md`, "The standing goal" (the analyst who finds out what happened and why) and "Talking to the curator", the ask's probes; the boot note's "How to talk to him" holds it meanwhile.
-
-## Held in chat (2026-12-06)
-
-- 23:2x **His leaning on item 616 (R-1098), not yet a decision: option 1 with no forwarder, and the api's `print`, `println` and `errorPrintln` at `Number` and `Boolean` struck.** His words: "Why would the interface require separate print functions for numbers and booleans? Isn't it customary that the type has a way to convert itself to string, and that's what these printing functions use? ... I really find it very sketchy what you are trying to get me to do. I'm leaning option 1, just like not even providing the forwarder. I would strike those. I would lean striking the print lines for number and boolean." He asked for an archaeology of why the team put them in the api, the evidence gathered in one file, and a Fable review of it.
 
 ## Held in chat (2026-12-01)
 
