@@ -4624,3 +4624,15 @@ The phase carries out P-37: one library, the interpreter's, becomes the library 
 ### Phase 5. microGPT compiles
 
 By P-33's order, this phase's work comes after phase 4's first milestone (its step 2), and phase 4's last step, the names, comes beside or after it. The ladder's walls of the model's own text are this phase's: R-1173, a size made at run time by `reflect`, which a program passes by writing its sizes in its types, decision D's direction (wall 7); and the model's own types under the checker (wall 9; F-58) (`compile-ladder/plan-38/probes/ladder.md`, section 3). P-85 and P-87 bring the array design and decision D back "after the switch-over", which P-33 now puts last; each stands as written until he decides how the two orders meet (`process-engineering/plan-consolidation-2026-12-07/REPORT.md`, "Decisions not taken"). The phase's order within is P-33's: microGPT's static types, the array design and the code generator's open gaps.
+
+## Climb batch 39 takes his list beside its target, 2026-12-08
+
+Changed at the coordinator's amendment of climb batch 39's record, after the planner's first record: PLAN's list "Into climb batch 39, beside its target, by P-180's standing go for obvious errors and his word of 2026-12-08" is the curator's word, his of 07:49 UTC that day ("this is on my standing go to fix egregious errors as we encounter. What landing review discovers such egregious atrocities, they go in the next batch alongside our drive towards running microGPT."), not a list left for the batch after. Step 2 named only the seven rows of his go of 19:33 UTC, and the paragraph above the list said that no batch was decided for it, against its first sub-list's heading. The list's heading stays as his word; step 2 gains a line that names the list as part of climb batch 39; the "Next" line and the paragraph above the list say so (`coordinator/CLIMB-BATCH-39.md`, section 2, "The four runs"). Phase 4's step 2 gained a line and no line of it was removed. The two changed lines, as they stood:
+
+### Where we stand
+
+- **Next.** Climb batch 39, phase 4's step 2, at his go of 19:33 UTC on 2026-12-08: seven rows of the walls under the one library on microGPT's path, planned in `coordinator/CLIMB-BATCH-39.md` from the ladder run again on climb batch 38c's landed tree (`compile-ladder/plan-39/probes/ladder.md`). The list for the batch after, where a batch's gather puts the steps that it routes, is phase 4's list "Beside the steps". What is in flight, and the steps due before each launch, is `coordinator/BOOT.md`.
+
+### Phase 4. The switch-over, "Beside the steps"
+
+**Beside the steps, not climb batch 39's target: the fixes that P-180 and P-181 ask, kept listed from the lists for the batch after that climb batches 33 to 38 left.** Each row is its own home; the rows that runs 2 and 3 take are in `coordinator/CLIMB-BATCH-38.md`, and the record's reasons for those it leaves out are in its "What the batch leaves out". Until his word of 18:1x UTC on 2026-12-07 these were the target of the batch after the three runs (`reviews/batch-38-review.md`, Part 4, step 2); the batch that takes them is not decided.

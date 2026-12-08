@@ -7,8 +7,10 @@
 # (check): the checks list, read by the skeptic, a repair round and a judge, is those keys in order. No key holds a
 # backslash, a backtick, a dollar sign or a double quote, which the script refuses; facts-extract matches a heading
 # without its backticks.
-# The record's two runs (section 6, "The generator"): run 1, climb batch 39, the rungs G, P, L and K; run 2, climb
-# batch 39b, the rung S, written on run 1's landed tree (RUNS; gen39.py and check39.js take --run).
+# The record's four runs (section 6, "The generator"): run 1, climb batch 39, the rungs G, P, L and K; run 2, climb
+# batch 39b, the rungs S, N, W and B, written on run 1's landed tree; run 3, climb batch 39c, D, O, T and V, on run 2's;
+# run 4, climb batch 39d, E, C, H and A, on run 3's (RUNS; gen39.py and check39.js take --run). The briefings of runs 2
+# to 4 beside S, added at the coordinator's amendment of 2026-12-08, take PLAN's list beside the target.
 # The keys are each rung's briefing bullets in section 1, in their order, each as the record writes it, its backticks
 # dropped and REC, SPEC and SRC spelled out as section 1's opening paragraph gives them, each with the record's
 # reason, its backticks dropped and its first letter capitalized but where it opens with a code name; a check is
@@ -16,9 +18,10 @@
 # in every briefing once, as a check.
 # KEY_FIXES: a key of the record that this file holds in another form, each with the reason; check39.js reads the
 # record's key through it. None in this record: no key of section 1 holds a backtick, a backslash or a double quote.
-# Run 2's lists are read again on run 1's landed tree before its launch (the record's section 6, "Before the launch").
+# The lists of runs 2 to 4 are read again on the landed tree of the run before, before each launch (the record's
+# section 6, "Before the launch").
 # lists(ids) gives the lists of the rungs ids; LISTS and REASONS are lists(IDS).
-# `python3 -B lists39.py [--run 1|2]` checks every key with facts-extract.sh --check (each must match exactly one
+# `python3 -B lists39.py [--run 1|2|3|4]` checks every key with facts-extract.sh --check (each must match exactly one
 # place) and every reason's form, in $FORTRESS_HOME (this checkout by default), for the rungs of that run, or of all
 # runs without --run, and prints the bytes of each rung's forks key; it is run again on the tree the batch is cut from.
 import os
@@ -122,13 +125,230 @@ S_BRIEFING = [
   (FORKS_SECTION, 'The defaults you build.', CHECK),
 ]
 
+# The documents that the briefings of runs 2 to 4 cite: the numerals audit, the review queue's triage and the
+# transaction-check review's way 2.
+AUD = 'doc:explorations/reviews/numeral-places-audit-2026-12-08.md#'
+TRI = 'doc:explorations/reviews/review-queue-triage-2026-12-08.md#'
+TXW = 'doc:explorations/reviews/transaction-checks-ways-2026-11-17.md#Way 2. A lexical rule for uncaptured locals, in the code generator'
+
+N_BRIEFING = [
+  ('ledger:1151', "A numerals' array literal at a declared element type, refused, which closes.", CHECK),
+  ('ledger:1295', 'A literal of numerals beside a typed value, refused, which closes.', CHECK),
+  ('ledger:978', "A generic call at the union of a value's type and a numeral's, which closes.", CHECK),
+  ('ledger:963', "A numeral as a typecase's selector, which closes."),
+  ('ledger:1324', "A typecase's or a label's numerals left at their numeral types, which closes.", CHECK),
+  ('ledger:1325', 'A join of numerals passed to a generic, instantiated at a union, which closes.'),
+  ('ledger:1326', "A comprehension's numeral at a declared element type, refused, which closes."),
+  ('ledger:1327', 'An untyped literal beside a typed value, typed at a union, which closes.'),
+  ('ledger:1328', 'A negated numeral at QQ that loses its sign, which closes.', CHECK),
+  ('ledger:1334', "R-1151's refusal at a tuple's element, which closes.", CHECK),
+  ('ledger:980', 'A radix-point numeral that rounds to an infinity at its default, whose checker half is yours.'),
+  ('ledger:1316', 'A folded quotient at a binding of RR64, whose checker half is yours.'),
+  ('P-173', 'A numeral converts where it stands, at the type its place fixes, else into its default.', CHECK),
+  ('P-174', "A numeral's type exists only at compile time, written only as a coercion's or an operator's parameter type."),
+  ('P-180', 'A defect fixed as the work goes, and its workaround dropped.'),
+  ('F-448', "The checker's numerals of an array literal, and the typecheck key without the fold.", CHECK),
+  ('F-342', 'The rule at a place that fixes no type, and its departures.'),
+  (AUD + 'The checker', 'Why the checker departs: a numeral typed by its own type and converted afterwards, by a list of shapes.', CHECK),
+  (AUD + 'One mechanism in each path, against the row-by-row fixes', 'The mechanism you build, and what it replaces.', CHECK),
+  (AUD + 'What it touches and costs', 'The files, the tests, the stages and the risk.'),
+  ('code:' + SRC + 'scala_src/typechecker/impls/Functionals.scala#def numeralJoinInto(e: Expr, t: Type): Option[Expr] =', 'The first of the shapes that the one meeting rule replaces.'),
+  (FORKS_SECTION, 'The defaults you build.', CHECK),
+]
+
+W_BRIEFING = [
+  ('ledger:49', 'An array literal not built where no declaration types it, which closes.'),
+  ('ledger:511', 'A varargs parameter whose numerals are not promoted, which closes.', CHECK),
+  ('ledger:1296', "An untyped if or try of numerals at the default of the branch that ran, which closes at fork W1.", CHECK),
+  ('ledger:1025', 'An array literal assigned, not built, which closes.'),
+  ('ledger:395', "An overloaded function's tuple parameter, with no coercion of a tuple, which closes."),
+  ('ledger:1249', 'A tuple parameter (T, T) whose numerals are not promoted, which closes.'),
+  ('ledger:977', 'A radix-point numeral beside a QQ, which closes.'),
+  ('ledger:510', 'No static argument fixed by a declared type, which closes.', CHECK),
+  ('ledger:1319', 'A numeral beside an NN32 value at a type parameter, met at ZZ64, which closes.'),
+  ('ledger:1320', "A varargs numeral converted by its default's run-time type, which closes.", CHECK),
+  ('ledger:1321', 'A list display of numerals at a declared List type, refused, which closes.'),
+  ('ledger:1322', 'An array literal returned at a declared array type as a paste, which closes.'),
+  ('ledger:1323', 'An array literal inside a tuple bound at a tuple type, not built, which closes.'),
+  ('ledger:1211', 'The pair order refusing mixed numbers at a position, which closes.', CHECK),
+  ('ledger:1317', "Joins whose taken result keeps its own default, run once after R-1296's fix."),
+  ('P-173', 'A numeral converts where it stands, at the type its place fixes, else into its default.', CHECK),
+  ('P-74', 'Mixed integer widths convert by declared coercions, the promotion that your meeting rule keeps.', CHECK),
+  ('P-76', "An integer numeral's type, and coercion through tuple parameters."),
+  ('P-12', 'Walk runs the checker after the switch-over, which takes the joins that need static types.'),
+  ('P-180', 'A defect fixed as the work goes, and its workaround dropped.'),
+  ('F-137', 'Walk takes the join of varargs and tuple elements, and fixes no static argument by a declared type.'),
+  ('F-368', 'Walk builds an array literal only at a typed declaration.'),
+  (AUD + 'Walk', 'Why walk departs, in five kinds of cell.', CHECK),
+  (AUD + 'One mechanism in each path, against the row-by-row fixes', 'The mechanism you build.', CHECK),
+  ('code:' + SRC + 'interpreter/evaluator/values/Numerals.java#public static List<FValue> forInference(List<FValue> args, GenericFunctionOrMethod g) {', 'Where inference sees each numeral at its default.'),
+  (FORKS_SECTION, 'The defaults you build.', CHECK),
+]
+
+B_BRIEFING = [
+  ('ledger:1318', 'A tuple assignment that converts no numeral at its variables, which closes.', CHECK),
+  ('ledger:1330', 'The typecheck command and key without the numeral fold, which closes.', CHECK),
+  ('ledger:799', "AnyList's addLeft and addRight, which move into List, which closes.", CHECK),
+  ('ledger:857', "char's code point outside 0 to 1114111 kept, which closes.", CHECK),
+  ('P-151', 'The where-clause forms built, among them the move of addLeft and addRight into List.', CHECK),
+  ('P-173', 'A numeral converts where it stands, also in a tuple assignment.'),
+  ('P-161', 'The checked integer conversions raise IntegerOverflow.'),
+  ('P-180', 'A defect fixed as the work goes, and its workaround dropped.'),
+  ('F-448', 'The typecheck key that checks without the fold.', CHECK),
+  ('F-251', "AnyList's comprises clause, live, and its operations."),
+  ('F-307', "char's helper and the prelude's makeCharacter."),
+  (TRI + 'The library', "The triage's answers on addLeft, CastError and char.", CHECK),
+  (AUD + 'What it touches and costs', "The small fixes, R-1318's and R-1330's costs among them."),
+  ('code:' + SRC + 'compiler/phases/PhaseOrder.java#static public final PhaseOrder[] typecheckPhaseOrder = {', "R-1330's site.", CHECK),
+  (FORKS_SECTION, 'The defaults you build.', CHECK),
+]
+
+D_BRIEFING = [
+  ('ledger:641', 'The transaction check at every mutable local, which closes for a local that nothing captures.', CHECK),
+  ('ledger:957', 'A numeral at a generic place, coerced at each evaluation, which closes.', CHECK),
+  ('ledger:962', 'A size of 2^31 or more read as a value raises a Java Error, which closes.', CHECK),
+  ('ledger:1329', 'A generic varargs call of numerals at ZZ64 raises CastError, which closes.', CHECK),
+  ('ledger:1130', 'A call between a generic and a plain declaration that the caches decided, which closes.', CHECK),
+  ('P-176', 'A numeral at a place denotes one value, made once.', CHECK),
+  ('P-40', 'A size used as a value converts to ZZ32 as a numeral does.'),
+  ('P-161', 'The checked integer conversions raise IntegerOverflow.', CHECK),
+  ('P-180', 'A defect fixed as the work goes, and its workaround dropped.'),
+  ('F-12', "Compiled code's transaction checks, and where they are emitted."),
+  ('F-358', 'The cost of the checks in a loop over an array, measured.'),
+  ('F-347', 'A place of a numeral, on the compiled path, is one value made before the program runs.', CHECK),
+  (TXW, 'The way you build, its rule inside atomic, and its tests.', CHECK),
+  (TRI + 'The code generator and the run time', "The triage's answer on a numeral's one value, item 450.", CHECK),
+  ('code:' + SRC + 'compiler/codegen/VarCodeGen.java#public static class LocalMutableVar extends VarCodeGen {', "R-641's site.", CHECK),
+  (FORKS_SECTION, 'The defaults you build.', CHECK),
+]
+
+O_BRIEFING = [
+  ('ledger:786', 'Two generic declarations whose bounds exclude, refused, which closes.', CHECK),
+  ('ledger:1037', 'A method redeclared on a second path of a self-typed generic trait, refused, which closes.', CHECK),
+  ('ledger:871', 'A where constraint on a static parameter read as no bound, which closes.', CHECK),
+  ('ledger:446', 'A call that cannot fix a sized declaration passes over it, which closes.', CHECK),
+  ('ledger:1314', "Walk's half beside R-871, rung V's."),
+  ('P-46', 'A conversion never changes which declaration runs; the most specific that the default fits runs.', CHECK),
+  ('P-48', 'A type parameter that a call does not fix takes its bound, never Bottom.', CHECK),
+  ('P-40', 'A call that cannot fix a size of the declaration that it would choose is refused.', CHECK),
+  ('P-151', "A where condition on a function's own static parameters bounds them.", CHECK),
+  ('P-157', "The self type's bounds in the exclusion test."),
+  ('P-181', 'No tie among declarations that a third covers.'),
+  ('P-180', 'A defect fixed as the work goes, and its workaround dropped.'),
+  ('F-277', "The exclusion test's reading of bounds."),
+  ('F-372', 'The redeclared method on two paths, in its plain form.'),
+  ('F-446', 'The where clause read on each path.'),
+  (TRI + 'The checker', "The triage's answers that you build: items 9, 559, 460 and 455.", CHECK),
+  (FORKS_SECTION, 'The defaults you build.', CHECK),
+]
+
+T_BRIEFING = [
+  ('ledger:985', "A nested atomic block's reads not answered at the outer commit, which closes.", CHECK),
+  ('ledger:952', 'tryatomic inside atomic run as plain code of the enclosing transaction, which closes.', CHECK),
+  ('ledger:641', "The code generator's half of the check at a local that nothing captures, rung D's."),
+  ('P-125', 'The suites run at four threads.'),
+  ('P-180', 'A defect fixed as the work goes, and its workaround dropped.'),
+  (TXW, 'The rule that your skip of the bookkeeping follows, inside and outside atomic.', CHECK),
+  ('doc:Specification/basic/expressions/atomic.tex#Atomic Expressions', 'What a block undoes, and how tryatomic acts.', CHECK),
+  ('code:' + SRC + 'interpreter/evaluator/Evaluator.java#public FValue forTryAtomicExpr(TryAtomicExpr x) {', "R-952's site.", CHECK),
+  (FORKS_SECTION, 'The defaults you build.', CHECK),
+]
+
+V_BRIEFING = [
+  ('ledger:894', 'A top-level function more specific than a functional method, which walk loads, which closes.', CHECK),
+  ('ledger:1314', 'A where-bounded generic beside an unbounded one, refused at load, which closes.', CHECK),
+  ('ledger:323', 'The row that item 539 rewrites to what R-1023 measures.'),
+  ('ledger:871', "The checker's half beside R-1314, rung O's."),
+  ('P-45', 'Overloaded declarations may differ in their static parameters.'),
+  ('P-151', "A where condition on a function's own static parameters bounds them.", CHECK),
+  ('P-167', "The ilk is the trait's name on both paths.", CHECK),
+  ('P-156', 'A tuple of Index types is an Index, so m[i, j] passes one index.'),
+  ('P-180', 'A defect fixed as the work goes, and its workaround dropped.'),
+  ('F-318', "Walk's reading of a generic beside a functional method."),
+  ('F-274', "Walk's validity of a generic pair at load."),
+  (TRI + 'Walk', "The triage's answers that you build: items 356, 466, 469 and 539.", CHECK),
+  ('code:' + SRC + 'interpreter/evaluator/values/OverloadedFunction.java#static private DomainReading genericPairValid(Overload o1, Overload o2, Collection<Overload> all) {', "R-1314's site.", CHECK),
+  (FORKS_SECTION, 'The defaults you build.', CHECK),
+]
+
+E_BRIEFING = [
+  ('ledger:1041', 'An exit after its label has completed ends the program with LabelExit, which closes.', CHECK),
+  ('ledger:890', "A try's finally clause skipped on an escape, which closes.", CHECK),
+  ('ledger:987', 'The parallelism analyzer counts a call by where its function is declared, which closes.', CHECK),
+  ('ledger:876', "drandom's values depend on the schedule, which closes.", CHECK),
+  ('ledger:1040', "Walk's half of item 562, rung H's."),
+  ('P-175', "A call's arguments run in parallel where the analyzer judges them worth it, every arm joined.", CHECK),
+  ('P-180', 'A defect fixed as the work goes, and its workaround dropped.'),
+  ('F-373', 'Exits through try, catch and finally, on each path.', CHECK),
+  ('F-401', "An exit's leaving of atomic blocks."),
+  ('F-350', "The parallelism analyzer's choices."),
+  (TRI + 'The code generator and the run time', "The triage's answers that you build: items 501, 511 and 562.", CHECK),
+  ('code:' + SRC + 'compiler/codegen/CodeGen.java#public void forTry(Try x) {', "R-890's site.", CHECK),
+  (FORKS_SECTION, 'The defaults you build.', CHECK),
+]
+
+C_BRIEFING = [
+  ('ledger:773', "A member checked under a conditional extension's condition, called where it fails.", CHECK),
+  ('ledger:1082', "A built-in number type named as a value, which closes with H's half.", CHECK),
+  ('ledger:941', "A type assumption that selects an abstract declaration, which closes with H's half.", CHECK),
+  ('ledger:405', 'An untyped parameter, whose method half you build; its function half stays.', CHECK),
+  ('ledger:1064', "A tuple arm's undefined name bound over Any, which closes.", CHECK),
+  ('ledger:962', "The run time's half of a size read as a value, rung D's."),
+  ('P-174', "A numeral's type is written only as a coercion's or an operator's parameter type.", CHECK),
+  ('P-151', "The condition's scope: the extension and its members."),
+  ('P-40', 'A size used as a value converts as a numeral does.'),
+  ('P-180', 'A defect fixed as the work goes, and its workaround dropped.'),
+  ('F-370', "The checker takes each left-out type from the exported api's declaration.", CHECK),
+  ('F-266', 'The refusal of an untyped parameter.'),
+  ('F-382', "The typecase tuple arm's names."),
+  (TRI + 'The checker', "The triage's answers that you build: items 177, 463, 599, 422, 551, 592 and 34.", CHECK),
+  ('code:' + SRC + 'scala_src/typechecker/TypeWellFormedChecker.scala#private def numeralTypeWritten(t: TraitType, name: Id): Boolean =', "Item 463's site.", CHECK),
+  (FORKS_SECTION, 'The defaults you build.', CHECK),
+]
+
+H_BRIEFING = [
+  ('ledger:746', "Walk's if takes a Maybe as a clause, which closes.", CHECK),
+  ('ledger:1040', 'An exit offered to a catch clause, which closes.', CHECK),
+  ('ledger:1042', 'An exit that leaves the innermost evaluation of its label by name, which closes.', CHECK),
+  ('ledger:941', 'A type assumption that selects an abstract declaration, whose walk half is yours.', CHECK),
+  ('ledger:405', 'An untyped parameter, whose method half under walk is yours.'),
+  ('ledger:1082', 'A built-in number type named as a value, whose walk half is yours.'),
+  ('P-12', 'Walk is the reference path until it runs the checker.'),
+  ('P-180', 'A defect fixed as the work goes, and its workaround dropped.'),
+  ('F-373', 'Exits through try, catch and finally, on each path.', CHECK),
+  ('F-239', "Walk's if on a Maybe."),
+  (TRI + 'Walk', "The triage's answer on the if clause, item 631.", CHECK),
+  (TRI + 'The code generator and the run time', "The triage's answer on exits, item 562.", CHECK),
+  ('doc:Specification/basic/expressions/label.tex#Label and Exit', 'Which evaluation an exit leaves, and what it runs on its way.'),
+  (FORKS_SECTION, 'The defaults you build.', CHECK),
+]
+
+A_BRIEFING = [
+  ('ledger:770', "The export section's note 2 against the export check's refusal, which closes.", CHECK),
+  ('ledger:405', 'The untyped parameter, whose Appendix I entry you rewrite to what C and H build.'),
+  ('ledger:538', 'The dispatcher that would build the dispatch rule, which neither path runs yet.'),
+  ('P-48', "A type parameter that a call does not fix takes its bound, the paper's rule for dispatch.", CHECK),
+  ('P-26', "The team's later decision wins over its earlier one."),
+  ('P-95', 'Every change to the specification is recorded with its reason.', CHECK),
+  ('P-182', 'The export check keeps the 2012 cover.', CHECK),
+  ('P-124', "The specification's examples are a step of the gate."),
+  ('P-180', 'A defect fixed as the work goes, and its workaround dropped.'),
+  ('F-372', 'R-770 and the export check.'),
+  (TRI + "The specification's text", "The triage's answers on the dispatch paragraph and the typecase clause.", CHECK),
+  ("doc:explorations/reviews/bodiless-export-636-archaeology-2026-12-08.md#1. Note 2: its words, its place, its date, what the team's notes were", "Note 2's words and the team's 2012 rule.", CHECK),
+  ('doc:Specification/basic/components/source-code.tex#Export Statements', 'The section you revise.', CHECK),
+  (FORKS_SECTION, 'The defaults you build.', CHECK),
+]
+
 # A key of the record's section 1 that this file holds in another form: {record's key: (this file's key, reason)}.
 KEY_FIXES = {}
 
-# The two runs of the record, each in the manifest's order (section 1's table).
-RUNS = {'1': ('G', 'P', 'L', 'K'), '2': ('S',)}
-ORDER = RUNS['1'] + RUNS['2']
-_B = {'G': G_BRIEFING, 'P': P_BRIEFING, 'L': L_BRIEFING, 'K': K_BRIEFING, 'S': S_BRIEFING}
+# The four runs of the record, each in the manifest's order (section 1's table).
+RUNS = {'1': ('G', 'P', 'L', 'K'), '2': ('S', 'N', 'W', 'B'), '3': ('D', 'O', 'T', 'V'), '4': ('E', 'C', 'H', 'A')}
+ORDER = RUNS['1'] + RUNS['2'] + RUNS['3'] + RUNS['4']
+_B = {'G': G_BRIEFING, 'P': P_BRIEFING, 'L': L_BRIEFING, 'K': K_BRIEFING, 'S': S_BRIEFING, 'N': N_BRIEFING, 'W': W_BRIEFING,
+      'B': B_BRIEFING, 'D': D_BRIEFING, 'O': O_BRIEFING, 'T': T_BRIEFING, 'V': V_BRIEFING, 'E': E_BRIEFING, 'C': C_BRIEFING,
+      'H': H_BRIEFING, 'A': A_BRIEFING}
 IDS = tuple(r for r in ORDER if _B[r])
 assert all([e[0] for e in _B[r]].count(FORKS_SECTION) == 1 for r in IDS), 'each briefing names the forks once'
 
@@ -165,7 +385,7 @@ if __name__ == '__main__':
     bad = 0
     print('tree', root)
     run = sys.argv[sys.argv.index('--run') + 1] if '--run' in sys.argv else None
-    assert run is None or run in RUNS, 'usage: lists39.py [--run 1|2]'
+    assert run is None or run in RUNS, 'usage: lists39.py [--run 1|2|3|4]'
     CHECKED = RUNS[run] if run else IDS
     print('rungs', ', '.join(CHECKED), '(run ' + run + ')' if run else '(all runs)')
     LISTS, REASONS = lists(IDS)

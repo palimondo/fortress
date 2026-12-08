@@ -1,14 +1,15 @@
 # The generator of climb batch 39's manifest block, made from plan-38/manifest/gen38.py. Its record,
-# CLIMB-BATCH-39.md, holds two runs (section 6, "The generator"): run 1, climb batch 39, the rungs G, P, L and K; run 2,
-# climb batch 39b, the rung S, written on run 1's landed tree. --run 1|2 chooses the block: its BATCH (39 or 39b, so
-# the script's BATCH_DIR is compile-ladder/climb-batch-39/ or climb-batch-39b/), its rungs from lists39.RUNS in the
+# CLIMB-BATCH-39.md, holds four runs (section 6, "The generator"): run 1, climb batch 39, the rungs G, P, L and K; run
+# 2, climb batch 39b, S, N, W and B; run 3, climb batch 39c, D, O, T and V; run 4, climb batch 39d, E, C, H and A; each
+# written on the landed tree of the run before. --run 1|2|3|4 chooses the block: its BATCH (39, 39b, 39c or 39d, so
+# the script's BATCH_DIR is compile-ladder/climb-batch-39/ and so on), its rungs from lists39.RUNS in the
 # manifest's order, and its part of the intro. --without <rung> leaves a rung of that run out of the block. A rung's
 # section runs from its heading to the next ### heading, as check39.js reads it.
-# Changed from gen38.py for this record: two runs and their rungs (lists39.py); the table's run column takes 1 or 2;
-# the common fields are of the five rungs; the intro's parts are two. Section 4 keeps no character outside ASCII (the
+# Changed from gen38.py for this record: four runs and their rungs (lists39.py); the table's run column takes 1 to 4;
+# the common fields are of the sixteen rungs; the intro's parts are four, one a run. Section 4 keeps no character outside ASCII (the
 # record's section 6, "The generator"), so KEPT is empty. Run 1's block is written to $OUT39/manifest39.js, run 2's to
-# manifest39b.js. No block is kept beside this file: the block is generated and spliced before each run's launch, run
-# 2's after its section is read again against run 1's landed tree (the record's section 6, "Before the launch").
+# manifest39b.js, and so on. No block is kept beside this file: the block is generated and spliced before each run's
+# launch, a later run's after its sections are read again against the landed tree of the run before (the record's section 6, "Before the launch").
 # Generates the MANIFEST block for the batch workflow (explorations/coordinator/climb-batch-workflow.js; its manual,
 # explorations/coordinator/climb-batch-workflow.md, "The manifest and the scatter") from the record, read at run
 # time, and the briefings of lists39.py; check39.js checks it and splices it. Each rung's section of the record's
@@ -17,7 +18,7 @@
 # as three full stops and any minus sign as a hyphen-minus; the briefing's reasons go beside the keys, and the
 # script renders them at the end of the worker's brief. No value is set at launch: the gather numbers the batch's
 # new rows through ledger.py, so the block has no LEDGER_FROM.
-#   python3 -B gen39.py --run 1|2 [--without <rung>]... [RECORD]   RECORD defaults to explorations/coordinator/CLIMB-BATCH-39.md
+#   python3 -B gen39.py --run 1|2|3|4 [--without <rung>]... [RECORD]   RECORD defaults to explorations/coordinator/CLIMB-BATCH-39.md
 import json, re, sys, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -25,7 +26,7 @@ from lists39 import lists, IDS as ALL_IDS, RUNS
 
 ROOT = os.environ.get('FORTRESS_HOME', os.path.abspath(os.path.join(HERE, '../../../..')))
 argv = sys.argv[1:]
-USAGE = 'usage: gen39.py --run 1|2 [--without <rung>]... [RECORD]'
+USAGE = 'usage: gen39.py --run 1|2|3|4 [--without <rung>]... [RECORD]'
 assert '--run' in argv and argv[argv.index('--run') + 1] in RUNS, USAGE
 RUN = argv[argv.index('--run') + 1]
 del argv[argv.index('--run'):argv.index('--run') + 2]
@@ -38,7 +39,7 @@ args = [a for a in argv if not a.startswith('--')]
 assert all(w in RUN_IDS for w in WITHOUT), ('--without names a rung not in the run', WITHOUT)
 IDS = tuple(r for r in RUN_IDS if r not in WITHOUT)
 LISTS, REASONS = lists(IDS)
-BATCH = {'1': '39', '2': '39b'}[RUN]
+BATCH = {'1': '39', '2': '39b', '3': '39c', '4': '39d'}[RUN]
 BATCH_RECORD = 'explorations/coordinator/CLIMB-BATCH-39.md'
 BRIEFING_LISTS = 'explorations/compile-ladder/plan-39/manifest/lists39.py'
 REC = args[0] if args else os.path.join(ROOT, BATCH_RECORD)
@@ -83,16 +84,16 @@ for i, h in enumerate(heads):
     sections[rid] = ascii_text(body, KEPT)
     titles[rid] = ascii_text(h.group(2))
 
-# Section 1: the table, the fields common to the five rungs, and each rung's block.
+# Section 1: the table, the fields common to the sixteen rungs, and each rung's block.
 s1 = between(rec, '\n## 1. The manifest, rung by rung\n', '\n## 2. ')
 table = {}
 for line in s1.split('\n'):
-    m = re.match(r'^\| ([12]) \| ([A-Z]) \| `([a-z0-9-]+)` \| (.*) \| ([0-9]+) \|$', line)
+    m = re.match(r'^\| ([1-4]) \| ([A-Z]) \| `([a-z0-9-]+)` \| (.*) \| ([0-9]+) \|$', line)
     if m:
         table[m.group(2)] = {'run': m.group(1), 'slug': m.group(3), 'title': ascii_text(m.group(4)), 'minutes': int(m.group(5))}
 assert list(table) == list(ALL_IDS), list(table)
 assert all(r in RUNS[table[r]['run']] for r in ALL_IDS), ('the table\'s run column and lists39.RUNS differ', {r: table[r]['run'] for r in ALL_IDS})
-common_text = between(s1, '\nFields common to the five rungs:\n', '\n### ')
+common_text = between(s1, '\nFields common to the sixteen rungs:\n', '\n### ')
 COMMON = {}
 for m in re.finditer(r'\*\*([a-z ]+):\*\* ([^.;:]*)', common_text):
     COMMON[m.group(1)] = ascii_text(m.group(2).strip())
@@ -155,11 +156,10 @@ for i, b in enumerate(blocks):
     FIELDS[rid] = f
 s6 = rec[rec.index('\n## 6. How it is run\n'):]
 intros = between(s6, '\n### What every agent reads first\n', '\n### Before the launch\n').strip()
-# The run's part: from its lead, "**Run 1.**" or "**Run 2.**", to the next run's lead or the end,
-# without the lead.
+# The run's part: from its lead, "**Run 1.**" to "**Run 4.**", to the next run's lead or the end, without the lead.
 leads = {r: intros.index('**Run %s.** ' % r) for r in RUNS}
-assert leads['1'] == 0 and 0 < leads['2'], 'the intro opens with Run 1. and holds Run 2.'
-nxt = {'1': leads['2'], '2': len(intros)}[RUN]
+assert leads['1'] == 0 and leads['1'] < leads['2'] < leads['3'] < leads['4'], 'the intro opens with Run 1. and holds Run 2. to Run 4. in order'
+nxt = {'1': leads['2'], '2': leads['3'], '3': leads['4'], '4': len(intros)}[RUN]
 intro = intros[leads[RUN]:nxt][len('**Run %s.** ' % RUN):].strip()
 assert intro.startswith('This run is climb batch %s, ' % BATCH), intro[:80]
 INTRO = ascii_text(intro)
@@ -191,7 +191,7 @@ A('//')
 A('// Generated by explorations/compile-ladder/plan-39/manifest/gen39.py --run %s from' % RUN)
 A('// CLIMB-BATCH-39.md (section 4, each rung\'s section word for word; section 1, the')
 A('// manifest fields; section 6, the intro of run %s) and the briefings of lists39.py; check39.js checks it.' % RUN)
-A('// The record holds two runs: climb batch 39 (rungs G, P, L, K) and 39b (S).')
+A('// The record holds four runs: climb batch 39 (rungs G, P, L, K), 39b (S, N, W, B), 39c (D, O, T, V) and 39d (E, C, H, A).')
 A('// Climb batch ' + BATCH + ': rungs ' + ', '.join(IDS) + ', the manifest\'s order; ' + ('; '.join('%s lands only with %s' % (r, ', '.join(FIELDS[r]['lands only with'])) for r in IDS if FIELDS[r]['lands only with']) or 'none lands only with another') + '.' + (' This block leaves out ' + ', '.join(WITHOUT) + '.' if WITHOUT else ''))
 A('// Per rung: id, slug, path, branch, expectedMinutes (the scatter\'s start order only),')
 A('// writesState, testIsStage, gateJoins (a gate step the rung brings), blurb (one line')

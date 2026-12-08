@@ -1,6 +1,7 @@
-<!-- The record of climb batch 39, in two runs (climb batch 39 and 39b), for the coordinating session, the curator and the batch's workers: the walls under the one library on microGPT's path, toward phase 4's first milestone, a matrix and the library's DOT compiled on the one library in a landed tree, under the gate. The curator's go of 19:33 UTC on 2026-12-08 took seven rows, in the order of his point of 13:05 UTC: rank 1, R-1169, R-643 and R-1170; ranks 2 and 3, R-1054 in the library's Array2 and Array3, then R-1234 and R-1171; R-1173. His words of 19:4x and 19:5x UTC that day took the timing against Java and the separate milestone tests out, and added C5's findings where they fit. Run 1, four rungs: the code generator's generic methods and inherited bridges (G: R-1169, R-643, R-1170 and R-1234, with R-1281, R-1140 and R-1280); a dispatch method's arm for a pair (P: R-1054 and R-1278); the library's sized scalar extension and its float reader (L: R-1343, R-1342 and R-1263); the checker's forms that C5 met (K: R-837, R-1174, R-1341, R-1339 and R-1332). Run 2, one rung on run 1's landed tree: the pair subscript, the size made at run time, a closure's capture and the cover's generic declaration (S: R-1171, R-1173, R-1335 with R-983, and R-1333). -->
+<!-- The record of climb batch 39, in four runs (climb batch 39, 39b, 39c and 39d), for the coordinating session, the curator and the batch's workers: the walls under the one library on microGPT's path, toward phase 4's first milestone, a matrix and the library's DOT compiled on the one library in a landed tree, under the gate. The curator's go of 19:33 UTC on 2026-12-08 took seven rows, in the order of his point of 13:05 UTC: rank 1, R-1169, R-643 and R-1170; ranks 2 and 3, R-1054 in the library's Array2 and Array3, then R-1234 and R-1171; R-1173. His words of 19:4x and 19:5x UTC that day took the timing against Java and the separate milestone tests out, and added C5's findings where they fit. Run 1, four rungs: the code generator's generic methods and inherited bridges (G: R-1169, R-643, R-1170 and R-1234, with R-1281, R-1140 and R-1280); a dispatch method's arm for a pair (P: R-1054 and R-1278); the library's sized scalar extension and its float reader (L: R-1343, R-1342 and R-1263); the checker's forms that C5 met (K: R-837, R-1174, R-1341, R-1339 and R-1332). Run 2, on run 1's landed tree: the pair subscript, the size made at run time, a closure's capture and the cover's generic declaration (S: R-1171, R-1173, R-1335 with R-983, and R-1333); beside it, by his word of 07:49 UTC that day, PLAN's list "Into climb batch 39, beside its target": the numerals at their places in the checker (N), in walk (W) and in the shared phases with the library's triage (B). Run 3, on run 2's: the code generator's transaction check and numeral places (D), the checker's overloading (O), walk's transactions (T), and walk's overloading checks and native names (V). Run 4, on run 3's: the code generator's exits and tasks (E), the checker's declarations (C), walk's rules (H) and the specification (A). -->
 <!-- History. Drafted 2026-12-08 by the planning worker of climb batch 39, on Opus, against `main` at `2469cae745`, whose original tree is climb batch 38c's landing `690f0eaa69` (`git log --oneline 690f0eaa69..origin/main -- . ':!explorations' ':!docs' ':!.claude' ':!research'` prints nothing). PLAN's phase 4, step 2 was rewritten first, in its own commit `2469cae745`, at his go. -->
 <!-- Checked 2026-12-08, from 20:2x UTC, by the Fable review before the launch, `coordinator/climb-batch-39-review.md`, on `main` at `7783d34f4e`, whose original tree is still `690f0eaa69`: its corrections are in place, each with its reason in the review's section 2. -->
+<!-- Amended 2026-12-08, after the Fable review, by the planning worker at the coordinator's amendment: PLAN's list "Into climb batch 39, beside its target" is the curator's word of 07:49 UTC that day, so its items join runs 2 to 4 beside the target, which keeps its place first in runs 1 and 2; PLAN's step 2 names the list (`PLAN-history.md`, "Climb batch 39 takes his list beside its target, 2026-12-08"). Run 1's rungs, sections and briefings are unchanged by it; its intro names the four runs. The sources of the added rungs: `reviews/numeral-places-audit-2026-12-08.md`, "What it touches and costs"; review-queue items 635 and 636, answered and reviewed that day; `reviews/review-queue-triage-2026-12-08.md`, "The fixes"; `reviews/batch-38c-review.md`, Part 1; `reviews/transaction-checks-ways-2026-11-17.md`, way 2. -->
 <!-- The go. The curator's go of 19:33 UTC on 2026-12-08 ("Yes, launch the planner and the Fable review"; `coordinator/BOOT.md`) is for this target, the coordinator's proposal of 13:10 UTC that day; the launch waits for his weekly reset and his go. One fork reads a decision on record anew, and the batch takes its default (section 3, "The consequential fork"). -->
 <!-- Sources: the planner's brief, `compile-ladder/plan-39/planner-brief.md`, and the coordinator's three messages after its launch (no timing, 19:4x UTC; no separate milestone tests, 19:5x UTC; C5's findings, 19:5x UTC); PLAN's phase 4 and phase 5; the ladder run again, `compile-ladder/plan-39/probes/ladder.md`; the probes of 2026-12-08, `plan-39/probes/owed-rows/REPORT.md` and `plan-39/probes/static-hyperparameters/REPORT.md`; C5's report, `explorations/run-c5/REPORT.md`, "The gaps"; the array note, `coordinator/array-discussion-2026-12-08.md`; the review queue's triage of 2026-12-08; POSITIONS P-27, P-41, P-51, P-85, P-102, P-156, P-157, P-172, P-180, P-182; FACTS F-129, F-181, F-270, F-282, F-370, F-377, F-378, F-436, F-443, F-444, F-449, F-450, F-451; the ledger rows that each rung takes or names; `CLIMB-BATCH-38.md`, its form; the manual `climb-batch-workflow.md`, "The manifest and the scatter", "Preparing a batch record" and "Before the launch". -->
 <!-- The planner's reads and runs: each site that a rung's fix edits, by `grep -n` and a bounded `sed -n` at `690f0eaa69`; the one library's jar of the base build by `javap`; two pairs of small programs and the count stage on a library with sixteen declarations added, in a worktree seeded from the base build (section 9, "The planner's probe"); every expected-failure test that a rung promotes, by `git ls-files`; the specification by `grep -rn '~<row>\b' Specification --include=*.tex` for each row taken; FACTS, POSITIONS and the `fortress-repo` skill by the rows' numbers; `ledger.py find --open --all --cites` on each file that a rung edits. The probe's notes are this record's section 9, since the harness refused a subagent's write of a file named as a report; its programs are in `compile-ladder/plan-39/probes/rung-causes/`. -->
@@ -9,7 +10,7 @@
 
 ## 1. The manifest, rung by rung
 
-The batch's generator writes each run's manifest from this section. Each rung's `section` is its section 4 heading, word for word without its backticks. Run 1, climb batch 39, holds G, P, L and K in that order; run 2, climb batch 39b, holds S. No two rungs of a run edit one file of the code, the library, the tests or the specification (section 4, "The rule the rungs keep"). The expected minutes order the scatter only. REC stands for `doc:explorations/coordinator/CLIMB-BATCH-39.md#`, SPEC for `doc:Specification/`, and SRC for `code:ProjectFortress/src/com/sun/fortress/`. A briefing key marked (check) is also in the rung's `checks` list, which its skeptic, a judge and a repair round read. Every key was checked with `facts-extract.sh --check` on `main`, each key matching one place, REC's on this record as committed.
+The batch's generator writes each run's manifest from this section. Each rung's `section` is its section 4 heading, word for word without its backticks. Run 1, climb batch 39, holds G, P, L and K in that order; run 2, climb batch 39b, holds S, N, W and B; run 3, climb batch 39c, holds D, O, T and V; run 4, climb batch 39d, holds E, C, H and A; each run is written on the tree that the run before lands. No two rungs of a run edit one file of the code, the library, the tests or the specification (section 4, "The rule the rungs keep"). The expected minutes order the scatter only. REC stands for `doc:explorations/coordinator/CLIMB-BATCH-39.md#`, SPEC for `doc:Specification/`, and SRC for `code:ProjectFortress/src/com/sun/fortress/`. A briefing key marked (check) is also in the rung's `checks` list, which its skeptic, a judge and a repair round read. Every key was checked with `facts-extract.sh --check` on `main`, each key matching one place, REC's on this record as committed.
 
 | run | id | slug | title | expected minutes |
 |---|---|---|---|---|
@@ -18,13 +19,24 @@ The batch's generator writes each run's manifest from this section. Each rung's 
 | 1 | L | `rung-library-scalar-float` | The library's sized scalar extension and its float reader | 170 |
 | 1 | K | `rung-checker-c5-forms` | The checker's forms that C5 met | 200 |
 | 2 | S | `rung-compiled-pair-read-run-size` | The pair subscript, a size made at run time, a closure's capture and a generic cover | 280 |
+| 2 | N | `rung-checker-numeral-places` | The checker's numerals at their places | 270 |
+| 2 | W | `rung-walk-numeral-places` | Walk's numerals at their places | 260 |
+| 2 | B | `rung-shared-numerals-library` | The numerals' shared phases and the library's three | 150 |
+| 3 | D | `rung-compiled-transaction-numerals` | The code generator's transaction check, a numeral's one value and a size read as a value | 220 |
+| 3 | O | `rung-checker-overloading-triage` | The checker's overloading | 220 |
+| 3 | T | `rung-walk-transactions` | Walk's transactions | 180 |
+| 3 | V | `rung-walk-overloading-names` | Walk's overloading checks and the names of its native objects | 180 |
+| 4 | E | `rung-compiled-exits-tasks` | The code generator's exits, finally clauses and tasks | 200 |
+| 4 | C | `rung-checker-declarations-triage` | The checker's declarations that the triage settled | 240 |
+| 4 | H | `rung-walk-rules-triage` | Walk's rules that the triage settled | 180 |
+| 4 | A | `rung-spec-triage-export` | The specification | 150 |
 
-Fields common to the five rungs:
+Fields common to the sixteen rungs:
 
 - **path:** `/home/user/fortress-<slug without its rung- prefix>`, as `/home/user/fortress-compiled-generic-bridges`; **branch:** `wip/<slug>`.
 - **writes state:** no. **joins the gate:** none: every new or promoted test is in a gated folder. **expected moves:** none.
-- **lands only with:** none. In each run every rung lands on its own. Run 2 is written on run 1's landed tree; no rung needs another rung of its own run.
-- **its test is the stage:** no. **the stages:** L and K run the count stage and the distance stage once on their final trees, as a step of their sections: K edits Scala of the checker under `scala_src/` and a class of the checker's index, L the library that the stages read and, where R-1342's refusal is small, the checker's exclusion test; G, P and S run neither and list their files (`STAGE_BLIND`): their edits are in the code generator, the run time and one sentence of the specification, which the stages do not read.
+- **lands only with:** none. In each run every rung lands on its own. Each run is written on the landed tree of the run before; no rung needs another rung of its own run.
+- **its test is the stage:** no. **the stages:** L, K, N, B, O and C run the count stage and the distance stage once on their final trees, as a step of their sections: K, N, O and C edit Scala of the checker, and K a class of its index, so they time the checker too; L the library that the stages read and, where R-1342's refusal is small, the checker's exclusion test; B the library and the phase order; G, P, S, W, D, T, V, E, H and A run neither and list their files (`STAGE_BLIND`): their edits are in the code generator, the run time, walk and the specification, which the stages do not read.
 - **expected checker count:** none declared; the count stays 0 and the distance 0 with `#crash none`, as the last landed gate leaves them (F-53). **expected checker crash:** none.
 
 ### G
@@ -185,6 +197,355 @@ Fields common to the five rungs:
   - REC `The probe: the subscript at the pair's elements` (check): which classes answer the subscript, and at which descriptors.
   - REC `Forks the batch takes` (check): the defaults you build.
 
+### N
+- **slug:** `rung-checker-numeral-places`
+- **worktree:** `/home/user/fortress-checker-numeral-places`
+- **section:** `N. The checker's numerals at their places: an expected type passed to every result position, and one meeting rule where none reaches (R-1151, R-1295, R-978, R-963, R-1324, R-1325, R-1326, R-1327, R-1328 and R-1334, with the checker's halves of R-980 and R-1316)`
+- **blurb:** run 2's checker rung for the numerals audit of 2026-12-08: the checker types a numeral by its own numeral type and converts it afterwards by a list of shapes, so a literal at a declared element type or beside a typed value is refused (R-1151, R-1334, R-1295, R-1327), a typecase, a label or a comprehension keeps numeral types (R-1324, R-1326), a generic instantiates at a union (R-978, R-1325), a selector keeps its numeral type (R-963), and a negated numeral at QQ loses its sign (R-1328); the expected type passed to every result position, and one meeting rule where none reaches. One step at a time, each with its test first.
+- **points to report:**
+  - Each row's fix as made, by file and member.
+  - Each test, failing on the base and passing after; each expected failure promoted, by its old and its new name.
+  - Each row that turned out not to be small, with what you found and the row's whole new line.
+  - Each line of a test whose asserted value or pinned message changed, before and after; each team line respelled. Each program of the library or the gated tracks that the checker now accepts or refuses.
+  - The two stages' tables on your final tree against the comparand, and the checker's timing before and after.
+  - Each sentence of the specification that your change makes false, before and after.
+  - Each open row that cites a file you edited, beyond your section's, and why it stays (P-180; fork X3).
+  - A file edited beyond those named.
+- **briefing** (22 keys, 11 checks):
+  - ledger:1151 (check): a numerals' array literal at a declared element type, refused, which closes.
+  - ledger:1295 (check): a literal of numerals beside a typed value, refused, which closes.
+  - ledger:978 (check): a generic call at the union of a value's type and a numeral's, which closes.
+  - ledger:963: a numeral as a typecase's selector, which closes.
+  - ledger:1324 (check): a typecase's or a label's numerals left at their numeral types, which closes.
+  - ledger:1325: a join of numerals passed to a generic, instantiated at a union, which closes.
+  - ledger:1326: a comprehension's numeral at a declared element type, refused, which closes.
+  - ledger:1327: an untyped literal beside a typed value, typed at a union, which closes.
+  - ledger:1328 (check): a negated numeral at QQ that loses its sign, which closes.
+  - ledger:1334 (check): R-1151's refusal at a tuple's element, which closes.
+  - ledger:980: a radix-point numeral that rounds to an infinity at its default, whose checker half is yours.
+  - ledger:1316: a folded quotient at a binding of RR64, whose checker half is yours.
+  - P-173 (check): a numeral converts where it stands, at the type its place fixes, else into its default.
+  - P-174: a numeral's type exists only at compile time, written only as a coercion's or an operator's parameter type.
+  - P-180: a defect fixed as the work goes, and its workaround dropped.
+  - F-448 (check): the checker's numerals of an array literal, and the typecheck key without the fold.
+  - F-342: the rule at a place that fixes no type, and its departures.
+  - `doc:explorations/reviews/numeral-places-audit-2026-12-08.md#The checker` (check): why the checker departs: a numeral typed by its own type and converted afterwards, by a list of shapes.
+  - `doc:explorations/reviews/numeral-places-audit-2026-12-08.md#One mechanism in each path, against the row-by-row fixes` (check): the mechanism you build, and what it replaces.
+  - `doc:explorations/reviews/numeral-places-audit-2026-12-08.md#What it touches and costs`: the files, the tests, the stages and the risk.
+  - SRC `scala_src/typechecker/impls/Functionals.scala#def numeralJoinInto(e: Expr, t: Type): Option[Expr] =`: the first of the shapes that the one meeting rule replaces.
+  - REC `Forks the batch takes` (check): the defaults you build.
+
+### W
+- **slug:** `rung-walk-numeral-places`
+- **worktree:** `/home/user/fortress-walk-numeral-places`
+- **section:** `W. Walk's numerals at their places: the declared type passed down the evaluator, and one meeting rule for the values present (R-49, R-511, R-1296, R-1025, R-395, R-1249, R-977, R-510, R-1319, R-1320, R-1321, R-1322, R-1323 and R-1211, with walk's halves of R-980 and R-1316)`
+- **blurb:** run 2's walk rung for the numerals audit of 2026-12-08: walk's inference sees each numeral at its default (R-511, R-1249, R-977, R-1319, R-1211, R-395), no step passes a declared type to a call (R-510, R-1321), a varargs array strips the numeral's mark (R-1320), and an array literal is built only at a typed declaration (R-49, R-1025, R-1322, R-1323); the declared type passed down the evaluator, one meeting rule for the values present, then a join of numerals alone (R-1296, fork W1). One step at a time, each with its test first.
+- **points to report:**
+  - Each row's fix as made, by file and member.
+  - Each test, failing on the base and passing after; each expected failure promoted, by its old and its new name.
+  - Each row that turned out not to be small, with what you found and the row's whole new line.
+  - Each line of a test whose asserted value or pinned message changed, before and after; each team line respelled.
+  - R-1317's cells after R-1296's fix: which close and which wait, with the row's whole new line.
+  - Each sentence of the specification that your change makes false, before and after.
+  - Each open row that cites a file you edited, beyond your section's, and why it stays (P-180; fork X3).
+  - The files you edited, for STAGE_BLIND; a file edited beyond those named.
+- **briefing** (26 keys, 10 checks):
+  - ledger:49: an array literal not built where no declaration types it, which closes.
+  - ledger:511 (check): a varargs parameter whose numerals are not promoted, which closes.
+  - ledger:1296 (check): an untyped if or try of numerals at the default of the branch that ran, which closes at fork W1.
+  - ledger:1025: an array literal assigned, not built, which closes.
+  - ledger:395: an overloaded function's tuple parameter, with no coercion of a tuple, which closes.
+  - ledger:1249: a tuple parameter (T, T) whose numerals are not promoted, which closes.
+  - ledger:977: a radix-point numeral beside a QQ, which closes.
+  - ledger:510 (check): no static argument fixed by a declared type, which closes.
+  - ledger:1319: a numeral beside an NN32 value at a type parameter, met at ZZ64, which closes.
+  - ledger:1320 (check): a varargs numeral converted by its default's run-time type, which closes.
+  - ledger:1321: a list display of numerals at a declared List type, refused, which closes.
+  - ledger:1322: an array literal returned at a declared array type as a paste, which closes.
+  - ledger:1323: an array literal inside a tuple bound at a tuple type, not built, which closes.
+  - ledger:1211 (check): the pair order refusing mixed numbers at a position, which closes.
+  - ledger:1317: joins whose taken result keeps its own default, run once after R-1296's fix.
+  - P-173 (check): a numeral converts where it stands, at the type its place fixes, else into its default.
+  - P-74 (check): mixed integer widths convert by declared coercions, the promotion that your meeting rule keeps.
+  - P-76: an integer numeral's type, and coercion through tuple parameters.
+  - P-12: walk runs the checker after the switch-over, which takes the joins that need static types.
+  - P-180: a defect fixed as the work goes, and its workaround dropped.
+  - F-137: walk takes the join of varargs and tuple elements, and fixes no static argument by a declared type.
+  - F-368: walk builds an array literal only at a typed declaration.
+  - `doc:explorations/reviews/numeral-places-audit-2026-12-08.md#Walk` (check): why walk departs, in five kinds of cell.
+  - `doc:explorations/reviews/numeral-places-audit-2026-12-08.md#One mechanism in each path, against the row-by-row fixes` (check): the mechanism you build.
+  - SRC `interpreter/evaluator/values/Numerals.java#public static List<FValue> forInference(List<FValue> args, GenericFunctionOrMethod g) {`: where inference sees each numeral at its default.
+  - REC `Forks the batch takes` (check): the defaults you build.
+
+### B
+- **slug:** `rung-shared-numerals-library`
+- **worktree:** `/home/user/fortress-shared-numerals-library`
+- **section:** `B. The numerals' shared phases and the library's three: a tuple assignment and the typecheck fold, List's addLeft and addRight, CastError unchecked, and char's range (R-1318, R-1330, R-799 and R-857, with review-queue item 278)`
+- **blurb:** run 2's rung of the shared phases and the library: a tuple assignment that converts no numeral at its variables (R-1318) and fortress typecheck without the numeral fold (R-1330); List's addLeft and addRight moved out of AnyList (R-799), CastError made unchecked (item 278), and char raising IntegerOverflow outside 0 to 1114111 (R-857), the triage's library answers. One row at a time, each with its test first.
+- **points to report:**
+  - Each row's fix as made, by file and member.
+  - Each test, failing on the base and passing after; each expected failure promoted, by its old and its new name.
+  - Each row that turned out not to be small, with what you found and the row's whole new line.
+  - Each line of a test whose asserted value or pinned message changed, before and after; each team line respelled. Each compiled test of the typecheck key whose verdict changed.
+  - The two stages' tables on your final tree against the comparand.
+  - Each sentence of the specification that your change makes false, before and after.
+  - Each open row that cites a file you edited, beyond your section's, and why it stays (P-180; fork X3).
+  - A file edited beyond those named.
+- **briefing** (15 keys, 9 checks):
+  - ledger:1318 (check): a tuple assignment that converts no numeral at its variables, which closes.
+  - ledger:1330 (check): the typecheck command and key without the numeral fold, which closes.
+  - ledger:799 (check): AnyList's addLeft and addRight, which move into List, which closes.
+  - ledger:857 (check): char's code point outside 0 to 1114111 kept, which closes.
+  - P-151 (check): the where-clause forms built, among them the move of addLeft and addRight into List.
+  - P-173: a numeral converts where it stands, also in a tuple assignment.
+  - P-161: the checked integer conversions raise IntegerOverflow.
+  - P-180: a defect fixed as the work goes, and its workaround dropped.
+  - F-448 (check): the typecheck key that checks without the fold.
+  - F-251: AnyList's comprises clause, live, and its operations.
+  - F-307: char's helper and the prelude's makeCharacter.
+  - `doc:explorations/reviews/review-queue-triage-2026-12-08.md#The library` (check): the triage's answers on addLeft, CastError and char.
+  - `doc:explorations/reviews/numeral-places-audit-2026-12-08.md#What it touches and costs`: the small fixes, R-1318's and R-1330's costs among them.
+  - SRC `compiler/phases/PhaseOrder.java#static public final PhaseOrder[] typecheckPhaseOrder = {` (check): R-1330's site.
+  - REC `Forks the batch takes` (check): the defaults you build.
+
+### D
+- **slug:** `rung-compiled-transaction-numerals`
+- **worktree:** `/home/user/fortress-compiled-transaction-numerals`
+- **section:** `D. The code generator's transaction check, a numeral's one value and a size read as a value: a mutable local that nothing captures, a numeral at a generic place, a size of 2^31 or more, and a generic varargs call of numerals (R-641, R-957, R-962 and R-1329, with R-1130 closed)`
+- **blurb:** run 3's code-generator rung: no transaction check at a mutable local that nothing captures, by the transaction-check review's way 2 (R-641, item 635); one value for a numeral at a generic place (R-957); IntegerOverflow, not a Java Error, for a size of 2^31 or more read as a value (R-962); a generic varargs call of numerals at ZZ64 (R-1329); and R-1130 closed on its own condition. One row at a time, each with its test first.
+- **points to report:**
+  - Each row's fix as made, by file and member.
+  - Each test, failing on the base and passing after; each expected failure promoted, by its old and its new name.
+  - Each row that turned out not to be small, with what you found and the row's whole new line.
+  - Each line of a test whose asserted value or pinned message changed, before and after; each team line respelled.
+  - The bytecode of an uncaptured local's access before and after, and the transaction probe's two loops before and after.
+  - Each sentence of the specification that your change makes false, before and after.
+  - Each open row that cites a file you edited, beyond your section's, and why it stays (P-180; fork X3).
+  - The files you edited, for STAGE_BLIND; a file edited beyond those named.
+- **briefing** (16 keys, 12 checks):
+  - ledger:641 (check): the transaction check at every mutable local, which closes for a local that nothing captures.
+  - ledger:957 (check): a numeral at a generic place, coerced at each evaluation, which closes.
+  - ledger:962 (check): a size of 2^31 or more read as a value raises a Java Error, which closes.
+  - ledger:1329 (check): a generic varargs call of numerals at ZZ64 raises CastError, which closes.
+  - ledger:1130 (check): a call between a generic and a plain declaration that the caches decided, which closes.
+  - P-176 (check): a numeral at a place denotes one value, made once.
+  - P-40: a size used as a value converts to ZZ32 as a numeral does.
+  - P-161 (check): the checked integer conversions raise IntegerOverflow.
+  - P-180: a defect fixed as the work goes, and its workaround dropped.
+  - F-12: compiled code's transaction checks, and where they are emitted.
+  - F-358: the cost of the checks in a loop over an array, measured.
+  - F-347 (check): a place of a numeral, on the compiled path, is one value made before the program runs.
+  - `doc:explorations/reviews/transaction-checks-ways-2026-11-17.md#Way 2. A lexical rule for uncaptured locals, in the code generator` (check): the way you build, its rule inside atomic, and its tests.
+  - `doc:explorations/reviews/review-queue-triage-2026-12-08.md#The code generator and the run time` (check): the triage's answer on a numeral's one value, item 450.
+  - SRC `compiler/codegen/VarCodeGen.java#public static class LocalMutableVar extends VarCodeGen {` (check): R-641's site.
+  - REC `Forks the batch takes` (check): the defaults you build.
+
+### O
+- **slug:** `rung-checker-overloading-triage`
+- **worktree:** `/home/user/fortress-checker-overloading-triage`
+- **section:** `O. The checker's overloading: bounds that exclude, a method redeclared on a second path, a where-bounded static parameter, a size the call cannot fix and a numeral's tie, with ExclusionOracle deleted (R-786, R-1037, R-871 and R-446, with review-queue item 455)`
+- **blurb:** run 3's checker rung for the triage's overloading answers: bounds that exclude (R-786), a method redeclared on a second path (R-1037), a where-bounded static parameter (R-871, with walk's R-1314 in rung V), a size the call cannot fix (R-446), a numeral's tie at 10^k (item 455) and strToFloat's workaround dropped; ExclusionOracle deleted with its imports. One row at a time, each with its test first.
+- **points to report:**
+  - Each row's fix as made, by file and member.
+  - Each test, failing on the base and passing after; each expected failure promoted, by its old and its new name.
+  - Each row that turned out not to be small, with what you found and the row's whole new line.
+  - Each line of a test whose asserted value or pinned message changed, before and after; each team line respelled. Each program of the library or the gated tracks that the checker now accepts or refuses.
+  - The two stages' tables on your final tree against the comparand, and the checker's timing before and after.
+  - Each sentence of the specification that your change makes false, before and after.
+  - Each open row that cites a file you edited, beyond your section's, and why it stays (P-180; fork X3).
+  - A file edited beyond those named.
+- **briefing** (17 keys, 10 checks):
+  - ledger:786 (check): two generic declarations whose bounds exclude, refused, which closes.
+  - ledger:1037 (check): a method redeclared on a second path of a self-typed generic trait, refused, which closes.
+  - ledger:871 (check): a where constraint on a static parameter read as no bound, which closes.
+  - ledger:446 (check): a call that cannot fix a sized declaration passes over it, which closes.
+  - ledger:1314: walk's half beside R-871, rung V's.
+  - P-46 (check): a conversion never changes which declaration runs; the most specific that the default fits runs.
+  - P-48 (check): a type parameter that a call does not fix takes its bound, never Bottom.
+  - P-40 (check): a call that cannot fix a size of the declaration that it would choose is refused.
+  - P-151 (check): a where condition on a function's own static parameters bounds them.
+  - P-157: the self type's bounds in the exclusion test.
+  - P-181: no tie among declarations that a third covers.
+  - P-180: a defect fixed as the work goes, and its workaround dropped.
+  - F-277: the exclusion test's reading of bounds.
+  - F-372: the redeclared method on two paths, in its plain form.
+  - F-446: the where clause read on each path.
+  - `doc:explorations/reviews/review-queue-triage-2026-12-08.md#The checker` (check): the triage's answers that you build: items 9, 559, 460 and 455.
+  - REC `Forks the batch takes` (check): the defaults you build.
+
+### T
+- **slug:** `rung-walk-transactions`
+- **worktree:** `/home/user/fortress-walk-transactions`
+- **section:** `T. Walk's transactions: a nested block's reads kept at the outer commit, tryatomic inside atomic, and no bookkeeping for a local that nothing captures (R-985 and R-952)`
+- **blurb:** run 3's walk rung for transactions, item 635's walk half: a nested atomic block's reads answered at the outer commit (R-985), tryatomic inside atomic run as a nested transaction (R-952), and no transaction bookkeeping for a mutable local that nothing captures, marked by a pass at load. One row at a time, each with its test first.
+- **points to report:**
+  - Each row's fix as made, by file and member.
+  - Each test, failing on the base and passing after; each expected failure promoted, by its old and its new name.
+  - Each row that turned out not to be small, with what you found and the row's whole new line.
+  - Each line of a test whose asserted value or pinned message changed, before and after; each team line respelled.
+  - The count of the transaction log's entries for an uncaptured local, before and after; each race test's count of runs.
+  - Each sentence of the specification that your change makes false, before and after.
+  - Each open row that cites a file you edited, beyond your section's, and why it stays (P-180; fork X3).
+  - The files you edited, for STAGE_BLIND; a file edited beyond those named.
+- **briefing** (9 keys, 6 checks):
+  - ledger:985 (check): a nested atomic block's reads not answered at the outer commit, which closes.
+  - ledger:952 (check): tryatomic inside atomic run as plain code of the enclosing transaction, which closes.
+  - ledger:641: the code generator's half of the check at a local that nothing captures, rung D's.
+  - P-125: the suites run at four threads.
+  - P-180: a defect fixed as the work goes, and its workaround dropped.
+  - `doc:explorations/reviews/transaction-checks-ways-2026-11-17.md#Way 2. A lexical rule for uncaptured locals, in the code generator` (check): the rule that your skip of the bookkeeping follows, inside and outside atomic.
+  - SPEC `basic/expressions/atomic.tex#Atomic Expressions` (check): what a block undoes, and how tryatomic acts.
+  - SRC `interpreter/evaluator/Evaluator.java#public FValue forTryAtomicExpr(TryAtomicExpr x) {` (check): R-952's site.
+  - REC `Forks the batch takes` (check): the defaults you build.
+
+### V
+- **slug:** `rung-walk-overloading-names`
+- **worktree:** `/home/user/fortress-walk-overloading-names`
+- **section:** `V. Walk's overloading checks and the names of its native objects: a top-level function more specific than a functional method, a where-bounded generic beside an unbounded one, FlatString and Ratio read at their traits, a rank-3 literal's order, and a pair subscript assignment (R-894, R-1314 and R-323, with review-queue items 466, 469, 539 and 579)`
+- **blurb:** run 3's walk rung for the triage's answers that walk departs from: a top-level function more specific than a functional method, refused (R-894), a where-bounded generic beside an unbounded one (R-1314), FlatString and Ratio read at String and QQ (items 466, 469), a rank-3 literal's horizontal order (item 539, R-323), and a pair subscript assignment at a tuple index (item 579). One row at a time, each with its test first.
+- **points to report:**
+  - Each row's fix as made, by file and member.
+  - Each test, failing on the base and passing after; each expected failure promoted, by its old and its new name.
+  - Each row that turned out not to be small, with what you found and the row's whole new line.
+  - Each line of a test whose asserted value or pinned message changed, before and after; each team line respelled.
+  - Each sentence of the specification that your change makes false, before and after.
+  - Each open row that cites a file you edited, beyond your section's, and why it stays (P-180; fork X3).
+  - The files you edited, for STAGE_BLIND; a file edited beyond those named.
+- **briefing** (14 keys, 7 checks):
+  - ledger:894 (check): a top-level function more specific than a functional method, which walk loads, which closes.
+  - ledger:1314 (check): a where-bounded generic beside an unbounded one, refused at load, which closes.
+  - ledger:323: the row that item 539 rewrites to what R-1023 measures.
+  - ledger:871: the checker's half beside R-1314, rung O's.
+  - P-45: overloaded declarations may differ in their static parameters.
+  - P-151 (check): a where condition on a function's own static parameters bounds them.
+  - P-167 (check): the ilk is the trait's name on both paths.
+  - P-156: a tuple of Index types is an Index, so m[i, j] passes one index.
+  - P-180: a defect fixed as the work goes, and its workaround dropped.
+  - F-318: walk's reading of a generic beside a functional method.
+  - F-274: walk's validity of a generic pair at load.
+  - `doc:explorations/reviews/review-queue-triage-2026-12-08.md#Walk` (check): the triage's answers that you build: items 356, 466, 469 and 539.
+  - SRC `interpreter/evaluator/values/OverloadedFunction.java#static private DomainReading genericPairValid(Overload o1, Overload o2, Collection<Overload> all) {` (check): R-1314's site.
+  - REC `Forks the batch takes` (check): the defaults you build.
+
+### E
+- **slug:** `rung-compiled-exits-tasks`
+- **worktree:** `/home/user/fortress-compiled-exits-tasks`
+- **section:** `E. The code generator's exits, finally clauses and tasks: an exit after its label, a finally clause on an escape, a group's joins on a JVM error, the parallelism analyzer, and drandom's pedigree (R-1041, R-890, R-987 and R-876, with review-queue item 501)`
+- **blurb:** run 4's code-generator rung for the triage's answers on exits and tasks: a finally clause on an escape (R-890), an exit after its label has completed throwing LabelException (R-1041), a group that joins its arms before it leaves by a JVM error (item 501), drandom's pedigree restored (R-876), and the parallelism analyzer counting a call by its work (R-987). One row at a time, each with its test first.
+- **points to report:**
+  - Each row's fix as made, by file and member.
+  - Each test, failing on the base and passing after; each expected failure promoted, by its old and its new name.
+  - Each row that turned out not to be small, with what you found and the row's whole new line.
+  - Each line of a test whose asserted value or pinned message changed, before and after; each team line respelled.
+  - R-987's forks in the bytecode before and after.
+  - Each sentence of the specification that your change makes false, before and after.
+  - Each open row that cites a file you edited, beyond your section's, and why it stays (P-180; fork X3).
+  - The files you edited, for STAGE_BLIND; a file edited beyond those named.
+- **briefing** (13 keys, 9 checks):
+  - ledger:1041 (check): an exit after its label has completed ends the program with LabelExit, which closes.
+  - ledger:890 (check): a try's finally clause skipped on an escape, which closes.
+  - ledger:987 (check): the parallelism analyzer counts a call by where its function is declared, which closes.
+  - ledger:876 (check): drandom's values depend on the schedule, which closes.
+  - ledger:1040: walk's half of item 562, rung H's.
+  - P-175 (check): a call's arguments run in parallel where the analyzer judges them worth it, every arm joined.
+  - P-180: a defect fixed as the work goes, and its workaround dropped.
+  - F-373 (check): exits through try, catch and finally, on each path.
+  - F-401: an exit's leaving of atomic blocks.
+  - F-350: the parallelism analyzer's choices.
+  - `doc:explorations/reviews/review-queue-triage-2026-12-08.md#The code generator and the run time` (check): the triage's answers that you build: items 501, 511 and 562.
+  - SRC `compiler/codegen/CodeGen.java#public void forTry(Try x) {` (check): R-890's site.
+  - REC `Forks the batch takes` (check): the defaults you build.
+
+### C
+- **slug:** `rung-checker-declarations-triage`
+- **worktree:** `/home/user/fortress-checker-declarations-triage`
+- **section:** `C. The checker's declarations that the triage settled: a conditional extension's header, a numeral type as a parameter's, a number type as a value, an abstract declaration by type assumption, an implemented method's left-out types, a size that does not fit, and a tuple arm's undefined name (R-1082, R-941, R-405's method half and R-1064, with R-773 and review-queue items 177, 463 and 34)`
+- **blurb:** run 4's checker rung for the triage's answers on declarations: value parameters checked with the header (item 177, R-773 run after), a numeral type only at a coercion's or an operator's parameter (item 463), a number type as a value refused (R-1082), an abstract declaration by type assumption refused (R-941), a method's left-out types from the declaration it implements (R-405's method half), a size that does not fit refused, and a tuple arm's undefined name refused (R-1064). One row at a time, each with its test first.
+- **points to report:**
+  - Each row's fix as made, by file and member.
+  - Each test, failing on the base and passing after; each expected failure promoted, by its old and its new name.
+  - Each row that turned out not to be small, with what you found and the row's whole new line.
+  - Each line of a test whose asserted value or pinned message changed, before and after; each team line respelled. Each program of the library, the gated tracks or the team demos that the checker or the disambiguator now refuses.
+  - The two stages' tables on your final tree against the comparand, and the checker's timing before and after.
+  - Each sentence of the specification that your change makes false, before and after.
+  - Each open row that cites a file you edited, beyond your section's, and why it stays (P-180; fork X3).
+  - A file edited beyond those named.
+- **briefing** (16 keys, 10 checks):
+  - ledger:773 (check): a member checked under a conditional extension's condition, called where it fails.
+  - ledger:1082 (check): a built-in number type named as a value, which closes with H's half.
+  - ledger:941 (check): a type assumption that selects an abstract declaration, which closes with H's half.
+  - ledger:405 (check): an untyped parameter, whose method half you build; its function half stays.
+  - ledger:1064 (check): a tuple arm's undefined name bound over Any, which closes.
+  - ledger:962: the run time's half of a size read as a value, rung D's.
+  - P-174 (check): a numeral's type is written only as a coercion's or an operator's parameter type.
+  - P-151: the condition's scope: the extension and its members.
+  - P-40: a size used as a value converts as a numeral does.
+  - P-180: a defect fixed as the work goes, and its workaround dropped.
+  - F-370 (check): the checker takes each left-out type from the exported api's declaration.
+  - F-266: the refusal of an untyped parameter.
+  - F-382: the typecase tuple arm's names.
+  - `doc:explorations/reviews/review-queue-triage-2026-12-08.md#The checker` (check): the triage's answers that you build: items 177, 463, 599, 422, 551, 592 and 34.
+  - SRC `scala_src/typechecker/TypeWellFormedChecker.scala#private def numeralTypeWritten(t: TraitType, name: Id): Boolean =` (check): item 463's site.
+  - REC `Forks the batch takes` (check): the defaults you build.
+
+### H
+- **slug:** `rung-walk-rules-triage`
+- **worktree:** `/home/user/fortress-walk-rules-triage`
+- **section:** `H. Walk's rules that the triage settled: an if clause of a Maybe, an exit through a catch, a label's evaluation, an abstract declaration by type assumption, an implemented method's left-out types, and a number type as a value (R-746, R-1040 and R-1042, with walk's halves of R-941, R-405 and R-1082)`
+- **blurb:** run 4's walk rung for the triage's answers that walk departs from: an if clause of a Maybe refused (R-746), an exit that passes a catch (R-1040) and leaves the evaluation in which it was made (R-1042), and walk's halves of an abstract declaration by type assumption (R-941), an implemented method's left-out types (R-405) and a number type as a value (R-1082). One row at a time, each with its test first.
+- **points to report:**
+  - Each row's fix as made, by file and member.
+  - Each test, failing on the base and passing after; each expected failure promoted, by its old and its new name.
+  - Each row that turned out not to be small, with what you found and the row's whole new line.
+  - Each line of a test whose asserted value or pinned message changed, before and after; each team line respelled.
+  - Each sentence of the specification that your change makes false, before and after.
+  - Each open row that cites a file you edited, beyond your section's, and why it stays (P-180; fork X3).
+  - The files you edited, for STAGE_BLIND; a file edited beyond those named.
+- **briefing** (14 keys, 8 checks):
+  - ledger:746 (check): walk's if takes a Maybe as a clause, which closes.
+  - ledger:1040 (check): an exit offered to a catch clause, which closes.
+  - ledger:1042 (check): an exit that leaves the innermost evaluation of its label by name, which closes.
+  - ledger:941 (check): a type assumption that selects an abstract declaration, whose walk half is yours.
+  - ledger:405: an untyped parameter, whose method half under walk is yours.
+  - ledger:1082: a built-in number type named as a value, whose walk half is yours.
+  - P-12: walk is the reference path until it runs the checker.
+  - P-180: a defect fixed as the work goes, and its workaround dropped.
+  - F-373 (check): exits through try, catch and finally, on each path.
+  - F-239: walk's if on a Maybe.
+  - `doc:explorations/reviews/review-queue-triage-2026-12-08.md#Walk` (check): the triage's answer on the if clause, item 631.
+  - `doc:explorations/reviews/review-queue-triage-2026-12-08.md#The code generator and the run time` (check): the triage's answer on exits, item 562.
+  - SPEC `basic/expressions/label.tex#Label and Exit`: which evaluation an exit leaves, and what it runs on its way.
+  - REC `Forks the batch takes` (check): the defaults you build.
+
+### A
+- **slug:** `rung-spec-triage-export`
+- **worktree:** `/home/user/fortress-spec-triage-export`
+- **section:** `A. The specification: the dispatch paragraph's instance, the names in a typecase clause, an implemented method's left-out types, the export section's note 2 and its rule for methods, and the sentences that runs 2 and 3 made false (R-770, with review-queue items 3, 593 and 551)`
+- **blurb:** run 4's rung of the specification: the dispatch paragraph's rule for the statically chosen declaration (item 3), the names in a typecase clause (item 593), an implemented method's left-out types (item 551), the export section's note 2 to the 2012 rule with R-770's test, the export rule's sentence on methods after a probe (fork A1), and the sentences that runs 2 and 3 made false. One step at a time.
+- **points to report:**
+  - Each sentence of the specification that you changed, before and after, by file and line, with its Appendix I entry.
+  - R-770's test, promoted, by its old and its new name.
+  - The probe of a method at a wider type than its api's: each path's verdict and run; the team's 2012 commits read; the reading that remains, or the question with both readings.
+  - Each sentence that a rung of runs 2 and 3 reported and that you left, and why.
+  - An example of the specification whose verdict changed.
+  - Each open row that cites a file you edited, beyond your section's, and why it stays (P-180; fork X3).
+  - The files you edited, for STAGE_BLIND; a file edited beyond those named.
+- **briefing** (14 keys, 8 checks):
+  - ledger:770 (check): the export section's note 2 against the export check's refusal, which closes.
+  - ledger:405: the untyped parameter, whose Appendix I entry you rewrite to what C and H build.
+  - ledger:538: the dispatcher that would build the dispatch rule, which neither path runs yet.
+  - P-48 (check): a type parameter that a call does not fix takes its bound, the paper's rule for dispatch.
+  - P-26: the team's later decision wins over its earlier one.
+  - P-95 (check): every change to the specification is recorded with its reason.
+  - P-182 (check): the export check keeps the 2012 cover.
+  - P-124: the specification's examples are a step of the gate.
+  - P-180: a defect fixed as the work goes, and its workaround dropped.
+  - F-372: R-770 and the export check.
+  - `doc:explorations/reviews/review-queue-triage-2026-12-08.md#The specification's text` (check): the triage's answers on the dispatch paragraph and the typecase clause.
+  - `doc:explorations/reviews/bodiless-export-636-archaeology-2026-12-08.md#1. Note 2: its words, its place, its date, what the team's notes were` (check): note 2's words and the team's 2012 rule.
+  - SPEC `basic/components/source-code.tex#Export Statements` (check): the section you revise.
+  - REC `Forks the batch takes` (check): the defaults you build.
+
 ## 2. For the curator
 
 ### The words this record uses
@@ -206,13 +567,23 @@ Your go of 19:33 UTC took the seven rows of the coordinator's proposal, in the o
 - C5's library and checker findings join run 1 as two rungs of their own, L and K, since no rung of the target edits their files.
 - No rung changes a line of microGPT.
 
+Your word of 07:49 UTC that day put PLAN's list "Into climb batch 39, beside its target" into this batch: "this is on my standing go to fix egregious errors as we encounter. What landing review discovers such egregious atrocities, they go in the next batch alongside our drive towards running microGPT." The record's first draft left the list for the batch after; the coordinator's amendment takes it in. The target keeps its place first, in runs 1 and 2, and the list's rungs follow, beside S in run 2 and in runs 3 and 4:
+
+- the numerals at their places, three rungs, from the numerals audit of that day: the checker's (N), walk's (W), and the small fixes of the shared phases (B), with R-1334 and R-980 beside them;
+- the transactions, two rungs, from your answer to review-queue item 635: the code generator drops the check at a local that nothing captures (D), and walk fixes R-985 and R-952 and skips its bookkeeping for such locals (T), together, as your words of 09:36 UTC asked;
+- R-770, from item 636, and the export rule's sentence on methods after a probe (A);
+- the review queue's triage's 33 fixes, by area, in the rungs of their files (B, D, O, V, E, C, H, A), with R-1130's close (D), `ExclusionOracle`'s deletion (O) and R-1314 with R-871 (V and O).
+
 One fork reads a decision on record anew, R-1339's at P-51; the batch builds its default (section 3).
 
-### The two runs
+### The four runs
 
 - **Run 1, climb batch 39, four rungs:** G, the code generator's generic methods and inherited bridges; P, a dispatch method's arm for a pair; L, the library's sized scalar extension and its float reader; K, the checker's forms that C5 met. 17 rows, 3 of them run once after a sibling's fix, and one new row that L files.
-- **Run 2, climb batch 39b, one rung:** S, the pair subscript, a size made at run time, a closure's capture and a generic cover. 5 rows. It runs on run 1's landed tree.
-- **Why two runs.** Six of the seven target rows have their fix in one file, the code generator's `CodeGen.java`. No gather can merge two rungs' edits of one file, so the target runs as one code-generator rung a run. Run 1 takes rank 1 and the matrix write in G, and the matrices' load wall in P, whose fix sits in another file, `OverloadSet.java`. Run 2 takes the matrix read and the run-time size, which rest on run 1's fixes: the read goes through P's repaired dispatch, and the run-time size's matrix cases need the matrices to run.
+- **Run 2, climb batch 39b, four rungs, on run 1's landed tree:** S, the pair subscript, a size made at run time, a closure's capture and a generic cover, the target's last rung, 5 rows; N, the checker's numerals at their places, 10 rows and the checker's halves of 2 more; W, walk's numerals at their places, 14 rows, walk's halves of the same 2, and 1 run once after; B, the numerals' shared phases and the library's three, 4 rows and one item of the triage.
+- **Run 3, climb batch 39c, four rungs, on run 2's landed tree:** D, the code generator's transaction check, a numeral's one value and a size read as a value, 5 rows, one of them closed on its own condition; O, the checker's overloading, 4 rows, an item of the triage and `ExclusionOracle`; T, walk's transactions, 2 rows and the skipped bookkeeping; V, walk's overloading checks and the names of its native objects, 2 rows, one rewritten and four items of the triage.
+- **Run 4, climb batch 39d, four rungs, on run 3's landed tree:** E, the code generator's exits, finally clauses and tasks, 4 rows and one item; C, the checker's declarations that the triage settled, 4 rows, one run once after, the method half of another and three items; H, walk's rules that the triage settled, 3 rows and walk's halves of 3; A, the specification, R-770 and three items, with the sentences that runs 2 and 3 made false.
+- **Why four runs.** The list's rungs fall in three files that a run can hold once each: the code generator's `CodeGen.java` (S, D, E), walk's `Evaluator.java` (W, T, H) and the checker's `impls/Functionals.scala` and `Misc.scala` (N, O, C); and Appendix I, which S edits in run 2 and A in run 4, after the sentences that runs 2 and 3 make false are known. Run 2 has room beside S for the numerals' three rungs, whose files are the checker's, walk's and the shared phases'. Each run holds four rungs.
+- **Why the target's two runs.** Six of the seven target rows have their fix in one file, the code generator's `CodeGen.java`. No gather can merge two rungs' edits of one file, so the target runs as one code-generator rung a run. Run 1 takes rank 1 and the matrix write in G, and the matrices' load wall in P, whose fix sits in another file, `OverloadSet.java`. Run 2 takes the matrix read and the run-time size, which rest on run 1's fixes: the read goes through P's repaired dispatch, and the run-time size's matrix cases need the matrices to run.
 - **One change from the brief's grouping.** The brief put R-1234, the matrix write, in run 2 behind R-1054. The planner's probe found its cause apart from R-1054 and the same as R-1170's: a trait passes on the bridges of its first supertrait only (section 9). So G repairs both at once in run 1; a second worker in run 2 would repair the same code again. The library's own matrix write is seen once P's fix lands too, at run 1's landing (fork X1).
 
 ### Run 1, rung by rung
@@ -267,7 +638,7 @@ Each program is shortened to the lines that matter. "Today" is the base, `690f0e
 - After: `sz` takes the type of `a + 1`, as a local binding does.
 - Its other rows: `a[p,q] := v` on the unsized rank-2 `Array` that `array[\E\](r, c)` answers, refused though the read `a[i,j]` passes; an exported function with a varargs parameter that leaves out the return type that its interface gives, refused; a generic function passed as an argument beside an argument that is itself a generic call, as C5's `rows(sm, x4 lm^T)`, refused though `rows(sm, v)` passes (fork K1); and a component whose generic declaration answers `Object` where its interface's narrower declaration answers `ZZ32`, which compiles today and whose caller then dies: after, the export check refuses it.
 
-### Run 2, the one rung
+### Run 2, rung by rung
 
 **S. The pair subscript, a size made at run time, a closure's capture and a generic cover.**
 
@@ -281,32 +652,80 @@ Each program is shortened to the lines that matter. "Today" is the base, `690f0e
 - After: `a` is an array of `n` numbers, its size read off the reflected value when the call runs; vectors first, then matrices and rank-3 arrays.
 - Its other rows: the read `m[i,j]` of the library's matrices and of a program's object below `Matrix`, which names a method at the pair's two elements that no class answers, while `m.get((i,j))` runs; a closure in a generic body, where a local named `n`, `m`, `r` or `v` has a sized type, that dies where it is made, as Adam's `m` and `v` may; and a compiled call of an interface's `f(x: ZZ32)` that a generic `f[\T\](x: T): T` covers, which names the dropped declaration and dies, where walk prints its value.
 
+**N. The checker's numerals at their places.**
+
+- What it changes: the checker's numeral sites only.
+
+      a: RR64[3] = [1 2 3]
+      t: (RR64[2], ZZ32) = ([1 2], 3)
+      q: QQ = -0.5
+
+- Today, compiled on the one library: the first two are refused, 'Right-hand side has type Array1[\ZZ32,0,3\] ...'; the third compiles and runs as `1/2`, its sign lost with no error. Walk builds all three.
+- After: each binds what walk binds. The checker passes the expected type down to every place where a result comes from, and the numeral converts there; where no type reaches, one rule meets the numerals and the typed values at the narrowest type that holds them all, in place of six functions that grew one shape at a time (the numerals audit of 2026-12-08).
+- Its other rows: a `typecase`'s or a `label`'s numerals, a comprehension's body, a generic call at a numeral and a typed value, a numeral as a `typecase`'s selector, a numeral that rounds to an infinity where no type is given (refused, as at a typed place), and `a: RR64 = 7/2`.
+
+**W. Walk's numerals at their places.**
+
+- What it changes: walk's evaluator only.
+
+      f(xs: QQ...): QQ = ...
+      f(0.5, 1)
+      l: List[\RR64\] = <|1, 2|>
+      y = if c then 1 else 2.5 end
+
+- Today, under walk: `f(0.5, 1)` stops, 'Unification error'; `l` is refused, 'ArrayList[\ZZ32\] is not assignable'; `y` is a `ZZ32` when `c` holds. The compiled path converts the first two.
+- After: walk passes the declared type down to the expression it evaluates, meets the numerals of one type parameter by their exact values, and gives a join of numerals alone the narrowest default of them all. `(1,2) < (1,2.5)` becomes `true`, where a team test asserts its refusal today.
+
+**B. The numerals' shared phases and the library's three.**
+
+- What it changes: two phases that both paths share, the library's `List`, `CastError` and `char`.
+- `(c, d) := (1, 0.5)` for `var d: QQ` is refused on both paths today, where `d := 0.5` converts: after, it converts. `fortress typecheck` checks without the fold that `fortress compile` runs: after, with it.
+- From the review queue's triage: `addLeft` and `addRight` move from `AnyList` into `List`, as your P-151 says, so `addLeft` of a `String` on a list of `ZZ32` is refused where it gave an `AnyList`; `CastError` becomes an unchecked exception, as the specification's `cast` has no `throws` clause; `char(-1)` raises `IntegerOverflow` where it gave a `Char` that holds -1.
+
+### Runs 3 and 4, rung by rung
+
+Each on the tree that the run before lands; each answer below is the review queue's triage of 2026-12-08, or your answer to item 635.
+
+- **D, the code generator (run 3).** Compiled code stops checking for a transaction at a mutable local that no closure, local function or task captures, the review's way 2 of your answer to item 635: 64 % of a loop over an array with mutable locals today. A numeral at a generic place becomes one value for each instance; a size of 2^31 or more read as a value raises `IntegerOverflow`, which a `catch` takes, not a Java `Error`; a generic varargs call of numerals at `ZZ64` stops raising `CastError`; R-1130, which records no defect today, closes.
+- **O, the checker's overloading (run 3).** Two generic declarations whose bounds exclude are accepted; a method redeclared on a second path of a self-typed generic trait is accepted, as its plain form is; a `where` condition bounds a static parameter in the overloading check; `ee(5)`, whose most specific declaration has a size the call cannot fix, is refused; `10^k` for `k: ZZ32` runs `ZZ32`'s `^`, and `strToFloat` drops its workaround; `ExclusionOracle`, which nothing constructs, goes.
+- **T, walk's transactions (run 3).** A nested `atomic` block's reads are answered at the outer commit, where updates are lost today; `tryatomic` inside `atomic` runs as a nested transaction; and walk keeps no transaction bookkeeping for a local that nothing captures, your answer to item 635 on walk.
+- **V, walk's load checks and names (run 3).** Walk refuses a top-level function more specific than a functional method of its name, as the specification and the checker do (a team test that asserts walk's loading becomes a refusal); accepts a `where`-bounded generic beside an unbounded one; prints `String` and `QQ` for the ilk of a string and a rational, not `FlatString` and `Ratio`; puts a rank-3 literal's horizontal elements on the last index; and takes `m[i, j] := v` at a tuple index.
+- **E, the code generator's exits and tasks (run 4).** A `finally` clause runs when an exception escapes its `try`; an `exit` after its `label` has completed throws the library's `LabelException`, which a `catch` takes and which undoes an enclosing `atomic` block's writes; a group joins every arm before it leaves by a JVM error; `drandom` stops depending on the schedule; the parallelism analyzer counts a call by its work.
+- **C, the checker's declarations (run 4).** Refused after: a numeral type written as a plain parameter's type; a number type's name used as a value, as `x: Object = ZZ32`; a type assumption that selects an abstract declaration; a size that does not fit a `ZZ32`; an undefined name in a `typecase`'s tuple arm, on both paths. Accepted after: an object's value parameters checked with its header beside a conditional extension; a method that leaves out the types of the declaration it implements.
+- **H, walk's rules (run 4).** An `if` clause that is a `Maybe` is refused, as the chapter says (two team tests respelled as `if r <- b`); an `exit` passes a `catch` clause and leaves the evaluation in which it was made; and walk's halves of C's type assumption, left-out types and number type as a value.
+- **A, the specification (run 4).** The dispatch paragraph states the paper's rule for the statically chosen declaration too; the `typecase` chapter states the names inside a clause; the method's left-out types are stated; the export section's note 2 is revised to the team's 2012 rule; the export rule's sentence on methods is written only if one reading survives a probe of both paths and the team's 2012 commits, else it comes to you as a question; and each sentence that runs 2 and 3 made false is rewritten.
+
 ### The merge
 
 - In each run, no two rungs edit one file of the code, the library, the tests or the specification.
-- In run 1 no rung edits the specification: no sentence of Appendix I or of a note names a row of run 1, by grep. In run 2, S rewrites one sentence of Appendix I, on the opening of a reflected size, which its fix makes false.
+- In run 1 no rung edits the specification: no sentence of Appendix I or of a note names a row of run 1, by grep. In run 2, S rewrites one sentence of Appendix I, on the opening of a reflected size, which its fix makes false; N, W and B report theirs. In run 3 no rung edits it. In run 4, A alone edits it, and takes the sentences that runs 2 and 3 reported.
 
 ### The measures
 
-- **The checker count and the distance** stay 0 and 0. L and K run them, since they change what the two read.
-- **microGPT:** no line changes. Its quick checks under walk stay 7 of 7, checked at each commit stage. L adds declarations of `+`, `-`, `MIN` and `MAX` between a sized array and a number, which walk chooses at microGPT's `v + c` and `c - v` in place of the generic ones. They compute the same values (section 9's walk run), and the quick checks are the cover.
+- **The checker count and the distance** stay 0 and 0. L and K in run 1, N and B in run 2, O in run 3 and C in run 4 run them, since they change what the two read; N's re-typing of the library's numerals is the batch's largest risk to the count.
+- **microGPT:** no line changes. Its quick checks under walk stay 7 of 7, checked at each commit stage. L adds declarations of `+`, `-`, `MIN` and `MAX` between a sized array and a number, which walk chooses at microGPT's `v + c` and `c - v` in place of the generic ones. They compute the same values (section 9's walk run), and the quick checks are the cover. Runs 2 to 4 change walk where microGPT runs: W the numerals at every place, T the transactions and their bookkeeping, H the `if` clause; microGPT writes no `Maybe` clause and keeps the discipline of `atomic`, and its quick checks at each commit stage are the cover. D removes the transaction check from microGPT's compiled kernels at their uncaptured locals; no program of the gate times it.
 - **The ladder:** 11 of 53 rungs run as written today. If no wall stands behind the ones taken, run 1 can bring it to 25: rungs 10 and 11 (R-1169), 14 (R-643), 22 to 28 (R-1170), and 13, 31, 33 and 36 (R-1054). Run 2 can bring it near 45: the matrix programs behind R-1234 and R-1171, and the six of R-1173. The other 8 stand at the model's own types under the checker (7, F-58, phase 5) and at `File` (1, R-1172). A fix of one wall can show another behind it (F-443), so these are bounds, not forecasts. The ladder's run after each landing gives the true count.
 - **The milestone:** the library's `DOT` over two vectors already runs compiled (ladder rung 8). After run 1, a matrix's class loads and its sizes run, and a matrix's write reaches its store. After run 2, a matrix is written and read, and the products `m v` and `m n` are the next ladder programs to try (rungs 15 and 16).
-- **Rows closed:** run 1 up to 17, and L's new row where its repair lands; run 2 up to 5; if each row stays small. A row that turns out larger is reported and stays open with its text corrected.
-- **The record's text:** 13 FACTS entries name a row that the batch closes, and F-370 states the rule that R-1341's fix extends; two passages of the workers' skill name a row (section 6).
+- **Rows closed:** run 1 up to 17, and L's new row where its repair lands; run 2 up to 35 (S 5, N 10, W 14 and R-1317 where its cells close, B 4, and R-980 and R-1316 with N's and W's halves); run 3 up to 13 (D 5, O 4, T 2, V 2); run 4 up to 12 (E 4, C 4 and R-773 where its call is refused, H 3, A 1); if each row stays small. A row that turns out larger is reported and stays open with its text corrected.
+- **The record's text:** in run 1, 13 FACTS entries name a row that the batch closes, and F-370 states the rule that R-1341's fix extends; two passages of the workers' skill name a row. Runs 2 to 4 add about 40 FACTS entries and 20 passages of the skill (section 6).
 
 ### What the batch leaves out
 
 Each with one line; section 5 gives each its home.
 
-- **R-405**, an untyped parameter, refused 'Missing parameter type for': the specification asks for its type to be inferred and describes no rule, so it needs a design.
+- **R-405's function half**, an untyped parameter of a function, refused 'Missing parameter type for': the specification asks for its type to be inferred and describes no rule, so it needs a design. Its method half, a method that takes the types of the declaration it implements, is C's, H's and A's (the triage's item 551).
 - **R-1340**, C5's helper typed `Any` under the count: its cause is not found; a probe comes first.
 - **R-1181 and R-13**, an import alias that binds nothing: the parser, off the model's path; the batch after.
 - **C5's elementwise operations by rank** (`/`, `×`, `SQRT`, `exp`, `log`, `>`, `MAX` between arrays): no row; moving them into the library is P-27's work and needs a design of its own.
-- **R-1334**, an array literal of numerals in a typed tuple, and **R-1336**, a call inside an object that runs a top-level function its method shadows: checker rows outside K's sites; R-1334's fix is R-1151's, with the numerals rungs.
-- **R-1337 and R-1338**, two walk defects of the static-hyperparameters probe: no rung of this batch edits walk.
+- **R-1336**, a call inside an object that runs a top-level function its method shadows: not traced, and outside the sites of the checker's rungs. R-1334 is N's.
+- **R-1337 and R-1338**, two walk defects of the static-hyperparameters probe: not on your list, and each a mechanism of its own, a generic method's size arithmetic at construction and an arity check at load.
 - **R-1172**, `File` against `FileSupport`: not this target, and no rung edits `FileSupport.fsi`; with **R-1279, R-1161 and R-995**, the step's other walls, it stays on PLAN's step 2.
-- **PLAN's list "Into climb batch 39, beside its target"**, written at 09:39 UTC that day (the numerals' three rungs, the two transaction rungs, R-770's follow-ups, the triage's 33 fixes, R-1130, `ExclusionOracle`, R-1314 with R-871, R-1334, R-980): your go of 19:33 UTC took the seven rows, so each stays on that list for the batch after. R-1332's test is K's.
+- **From your list beside the target, with its reason each:**
+  - **R-1317's cells of a typed value in a join** (the numerals audit's kind 1): they need the static types of values that walk lacks until it runs the checker (P-12); W closes the cells of numerals alone and narrows the row.
+  - **R-387**, walk's unconverted return, the walk half of the triage's items 34 and 461: the same wait, as the triage says.
+  - **Items 504 and 510, strong atomicity** (R-948, R-984): the triage leaves its way, the specification's shared and local objects or the sequence lock at plain writes, to the repair's design with its cost measured; a lock at every plain write would touch microGPT's speed, and your answer to item 635 keeps a captured local's check "until item 510". It wants your word on the way.
+  - **Item 31**, the vocabulary's copying functions bounded at `Number` alone: its files are microGPT's vocabulary under `explorations/`, which no rung edits, and no run shows the defect; the checker first reads them at phase 5, where the model's own types are checked.
+  - **Item 629**, a part (b) item moved to the learning file: the review queue's own upkeep, the coordinator's.
 - **The model's own types under the checker** (F-58): phase 5.
 - **The open rows that cite the rungs' files and are not taken:** each with its reason in section 5.
 
@@ -325,18 +744,26 @@ The agents run on the regular tiers.
   - The fixed roles at climb batch 38's, about 1.3 million (the gather 485 thousand, the review 457 thousand, the first gate about 145 thousand, the commit stage 130 thousand, the disk check 66 thousand), and about 1 hour 45 minutes from the gather's start.
   - The reserve: two rulings, two repairs and two gates, about 1.2 million and 2 hours 20 minutes.
   - The rung stage: the table's 760 expected minutes at two agents at a time are about 6 hours 20 minutes before the skeptics' share; climb batch 38c's rows ran at about a quarter of their table minutes (its rung D, 74.5 minutes against 280), so about 4 hours 30 minutes with the skeptics' share is the likely figure, and the table's about 9 hours the bound. The check-ins cover the bound (section 6).
-- **Run 2: about 2.5 million tokens written, 3.7 million with the reserve. The range is 1.9 to 4.5 million. About 6 hours, 8 hours with the reserve.** S about 1.2 million, R-1173 its largest and least known part (0.5 million, a guess); the fixed roles about 1.3 million; the reserve as run 1's. One rung runs alone, so its worker's time is the run's path, about 4 hours 40 minutes with its skeptic.
+- **Run 2 as first planned, S alone: about 2.5 million tokens written, 3.7 million with the reserve. The range is 1.9 to 4.5 million. About 6 hours, 8 hours with the reserve.** S about 1.2 million, R-1173 its largest and least known part (0.5 million, a guess); the fixed roles about 1.3 million; the reserve as run 1's. One rung runs alone, so its worker's time is the run's path, about 4 hours 40 minutes with its skeptic.
+- **Run 2, with the list's rungs: about 5.5 million tokens written, 6.7 million with the reserve. The range is 4.3 to 8.0 million. About 8 hours, 10 with the reserve; 12 if the table's minutes hold.** S as above, about 1.2 million; N about 1.4 million, the audit's one rung of the checker with its timing and the library's numerals as its risk; W about 1.2 million, 30 cells of walk in one mechanism; B about 0.4 million, four small rows; the fixed roles about 1.3 million. The table's 960 minutes at two agents at a time are 8 hours before the skeptics' share.
+- **Run 3: about 4.4 million tokens written, 5.6 million with the reserve. The range is 3.5 to 6.6 million. About 6 hours, 8 with the reserve.** D about 0.9 million, O about 0.9 million, T about 0.6 million, V about 0.7 million, the fixed roles about 1.3 million; the table's 800 minutes.
+- **Run 4: about 4.6 million tokens written, 5.8 million with the reserve. The range is 3.6 to 6.9 million. About 6 hours, 8 with the reserve.** E about 0.8 million, C about 1.1 million, H about 0.8 million, A about 0.6 million with its probe, the fixed roles about 1.3 million; the table's 770 minutes.
+- These are the planner's guesses from climb batch 38's figures, at about 150 thousand a small row and 250 thousand a row that needs a trace; no rung of runs 2 to 4 was probed.
 - **Each landing's own work** comes on top, about 1.5 to 6 million a landing by the last reviews.
-- **The disk.** The script stops a run under 1.5 GiB a rung plus 4 GiB: 10 GiB for run 1, 5.5 GiB for run 2. At the planner's reading, 19:37 UTC, `df -P /home/user` showed 41,729,068 blocks of 1,024 bytes available, which the `cloud-container` skill warns can mislead.
+- **The disk.** The script stops a run under 1.5 GiB a rung plus 4 GiB: 10 GiB for each run. At the planner's reading, 19:37 UTC, `df -P /home/user` showed 41,729,068 blocks of 1,024 bytes available, which the `cloud-container` skill warns can mislead.
 
 ### Your review list from this record
 
-Nothing waits for your answer. For your sight, once they land:
+Nothing waits for your answer but what rung A's probe leaves (fork A1). For your sight, once they land:
 
 - **A program the checker will refuse that compiles today** (R-1332, K): a component whose generic declaration answers a wider type than its interface's narrower declaration that it covers, as `f[\T\](x: T): Object` for `f(x: ZZ32): ZZ32`. By the coordinator's reading of the cover at the call's instance (R-1333's notes), the cover holds only where the generic's answer at that instance lies below the interface's; `Object` never does.
 - **A compiled call that runs where it dies today** (R-1333, S): under the same reading, a call of an interface's `f(x: ZZ32)` that `f[\T\](x: T): T` covers names the generic declaration.
 - **Programs the checker will accept that it refuses today** (K): a field without a type; `a[p,q] :=` on the unsized `Array`; an exported varargs function without its return type; and, at fork K1's default, R-1339's call.
 - **The library's interface gains declarations** (L): `+`, `-`, `MIN` and `MAX` between a `Vector` or a `Matrix` and a number, keeping the size, and `String`'s `||` at tuples of four to six; the interface's comment that the scalar extension loses the size is rewritten. Walk now chooses the sized declarations at a vector or a matrix; the values do not change.
+- **Team tests whose asserts change** (runs 2 to 4): `TupleOrderMixedRefused` (W, item 527), `AnyListElementTypeWalk` and `CharCodePointOutOfRangeWalk` (B), `GenericInsideTraitMethodWalk` and `StringTests.fss:82` (V), `ExitAfterLabelCompletedCompiled` (E), `TypecaseTupleArmUndefinedNameBindsWalk` and `Compiled7.PatternMatching.a.fss:30` (C), `maybeTest.fss` and `naturalsTest.fss`, lines 21-22 (H). Each asserts today what the triage's answer reverses.
+- **Programs that walk or the checker will refuse that run today** (runs 3 and 4): a top-level function more specific than a functional method of its name, under walk (V); an `if` clause that is a `Maybe`, under walk (H); a numeral type written as a plain parameter's type, a number type's name as a value, a type assumption that selects an abstract declaration, and an undefined name in a `typecase`'s tuple arm (C, the last on both paths).
+- **The library** (B): `addLeft` and `addRight` move into `List`; `CastError` becomes unchecked; `char` raises outside 0 to 1114111. (O): `strToFloat`'s `ZZ32` base goes.
+- **The specification** (A): the dispatch paragraph, the `typecase` clause's names, the method's left-out types, the export section's note 2; the sentence on methods, or a question to you if both readings survive the probe.
 
 ## 3. The forks, with their defaults
 
@@ -348,7 +775,8 @@ Nothing waits for your answer. For your sight, once they land:
 
 What the record settles, and so is no fork:
 
-- **That these defects are fixed now:** the curator's go of 19:33 UTC on the seven rows; P-180 for each row that a rung's file holds and that needs no decision; his word of 19:5x UTC for C5's findings.
+- **That these defects are fixed now:** the curator's go of 19:33 UTC on the seven rows; P-180 for each row that a rung's file holds and that needs no decision; his word of 19:5x UTC for C5's findings; his word of 07:49 UTC for PLAN's list beside the target.
+- **The answers that the list's rungs build:** the numerals audit's mechanisms on P-173 (N, W, B); his answer to review-queue item 635, way 2 of `reviews/transaction-checks-ways-2026-11-17.md`, widened to walk at 09:3x UTC (D, T); his review of item 636 for R-770 (A); and the triage's answers, each with its ground in `reviews/review-queue-triage-2026-12-08.md`, "The fixes" (B, D, O, V, E, C, H, A).
 - **R-1342's declarations:** P-27 ("a form that the library has for one number type, rank or sibling trait and lacks for another is the plainest case"), in the library's way, its `DOT` and juxtaposition between a `Vector` or `Matrix` and a `T` (`Library/FortressLibrary.fss:2888-2898`, `:3301-3311`); P-157 for their standing beside `AdditiveGroup`'s own.
 - **R-1343:** the decimal's exact value rounded once, as a numeral with a radix point converts (P-172).
 - **R-1174:** review-queue item 579, settled by the triage of 2026-12-08: "`m[i, j] := v` passes `(i, j)` to a subscripted assignment's tuple index, as `m[i, j]` passes it to the subscript", by P-156.
@@ -363,8 +791,8 @@ No rung edits a line of `explorations/run-c4/src/` or `explorations/apl/mg/`.
 
 Each fork below builds within a decision on record or chooses where the record leaves an implementation open, and each can be undone.
 
-1. **X1. One record, two runs.** Run 1 is G, P, L and K; run 2 is S, on run 1's landed tree. **Default: so.** The reasons: six of the seven target rows are fixed in `compiler/codegen/CodeGen.java`, so each run holds one code-generator rung; P's file is `compiler/OverloadSet.java`; L's and K's files are the library and the checker. Run 1 takes rank 1 (R-1169, R-643, R-1170), the matrices' load wall (R-1054) and the matrix write (R-1234); run 2 the matrix read (R-1171), whose library form goes through P's dispatch, and the run-time size (R-1173), whose matrix cases need matrices that run. Ways not taken: R-1234 in run 2, as the brief first placed it, since the planner's probe found its cause the same as R-1170's, a forwarding that G repairs once for both (section 9); a third run for R-1173 alone, which costs a third landing's fixed roles, about 1.3 million tokens and 2 hours, for a row that S takes after its first.
-2. **X2. What the batch takes.** The seven target rows; with them, by P-180 and as one mechanism, R-1281 and R-1280 (G, after R-1234's fix), R-1140 (G, after R-1170's), R-1278 (P), R-983 (S, with R-1335); the probes' rows that sit in a rung's file, R-1332 (K), R-1333 and R-1335 (S); C5's rows at the coordinator's reading of his word, R-1343, R-1342 (L), R-837, R-1174, R-1341 and R-1339 (K); and R-1263 (L), which cites the api that L edits. **Default: so.** A row run once after a sibling's fix is closed only if its test then passes; otherwise it is repaired in its own site only where small, else reported.
+1. **X1. One record, four runs.** Run 1 is G, P, L and K; run 2 is S, N, W and B, on run 1's landed tree; run 3 is D, O, T and V, on run 2's; run 4 is E, C, H and A, on run 3's. **Default: so.** The target's seven rows keep their places, first, in runs 1 and 2; the list's rungs follow by their files, one code-generator rung, one checker rung and at most two walk rungs a run, and the specification's rung last, when the sentences of runs 2 and 3 are known (section 2, "The four runs"). The reasons: six of the seven target rows are fixed in `compiler/codegen/CodeGen.java`, so each run holds one code-generator rung; P's file is `compiler/OverloadSet.java`; L's and K's files are the library and the checker. Run 1 takes rank 1 (R-1169, R-643, R-1170), the matrices' load wall (R-1054) and the matrix write (R-1234); run 2 the matrix read (R-1171), whose library form goes through P's dispatch, and the run-time size (R-1173), whose matrix cases need matrices that run. Ways not taken: R-1234 in run 2, as the brief first placed it, since the planner's probe found its cause the same as R-1170's, a forwarding that G repairs once for both (section 9); a third run for R-1173 alone, which costs a third landing's fixed roles, about 1.3 million tokens and 2 hours, for a row that S takes after its first.
+2. **X2. What the batch takes.** The seven target rows; with them, by P-180 and as one mechanism, R-1281 and R-1280 (G, after R-1234's fix), R-1140 (G, after R-1170's), R-1278 (P), R-983 (S, with R-1335); the probes' rows that sit in a rung's file, R-1332 (K), R-1333 and R-1335 (S); C5's rows at the coordinator's reading of his word, R-1343, R-1342 (L), R-837, R-1174, R-1341 and R-1339 (K); and R-1263 (L), which cites the api that L edits. Beside them, PLAN's list (section 2, "The go"), each item in the rung of its file. **Default: so.** A row run once after a sibling's fix is closed only if its test then passes; otherwise it is repaired in its own site only where small, else reported.
 3. **X3. One row at a time.** Each rung takes its rows in its section's order, each with its test first and its own commit. A row that turns out not to be small, because its fix reaches past the members that its section names or its test cannot be written as the section gives it, is reported: its row stays open, with its whole new line in `record.md`, and the rung goes on to its next row. **Default: so.** For P-180, each rung lists the open rows that cite the files it edits (`ledger.py find --open --all --cites FILE`) and says in its report why each stays; section 5 gives the planner's reading of each, and the rung fixes no row beyond its section's. A row that the worker does not reach is reported as not started and stays open.
 4. **G1. The code generator's names and bridges.** A call of an inherited generic method names its finder by the declaring trait's own schema, as the finder is written; each trait's class forwards, for each supertrait that its class does not extend, that supertrait's narrowing finders and tuple-joining bridges as it forwards its declared methods, and every object below inherits them; a nullary operator's one operand `()` is no operand, as a function call's is. **Default: so.**
 5. **P1. A pair at a dispatch method of one value.** Where the dispatch method takes the pair as one value, the arm tests that value against the pair's type and passes its elements to the member's method at its elements' descriptor (F-378). A generic arm's answer is cast to the dispatcher's range where its own return type names the arm's static parameters. **Default: so.**
@@ -373,9 +801,21 @@ Each fork below builds within a decision on record or chooses where the record l
 8. **S1. A size made at run time.** Where a call's static arguments hold a size that the checker opened (its fresh name `n#k`), the code generator instantiates the callee when the call runs, its size's descriptor read off the opened value (P-41), as a dispatch method's generic arm instantiates its declaration (`RTHelpers.loadClosureClass`, from `OverloadSet.java:1776-1840`); no class name that it writes holds an opened size, and a type that names one is written without it, at its nearest supertype that names none. **Default: so.** Ways not taken: the checker no longer opening such a value, which undoes way 4a (F-270); a size made by `reflect` as a field of the array's store, which is P-85's second question, open.
 9. **S2. The pair read and the closure's capture.** The read `w[i,j]` finds a method at the pair's elements: each trait that fixes a generic supertrait's index at a tuple answers the generic subscript at the tuple's elements too, forwarded as G forwards a later supertrait's bridges. A closure captures no variable that its body does not read (R-983), which removes R-1335's mismatch; where a captured local is read, its type's sizes name the closure's class as its call site does. **Default: so.**
 
+10. **N1. The checker's numeral at its place.** The numeral cases convert at the expected type where one reaches them, by `buildCoercion` at the leaf with `outOfRangeAt`'s range check; every construct hands its expected type to its result positions; where none reaches, one function meets every numeral and typed value of a join, an aggregate or a type parameter at the narrowest type that holds them all, by the whole-type rule of `basic/inference.tex`, in place of `defaultNumeral`, `tupleJoin`, `numeralResult`, `joinNumerals`, `joinInto`, `defaultAtUnfixed` and `numeralsAtDefault`. **Default: so,** the audit's mechanism. Way not taken: the row-by-row way, one shape added to `joinInto` at a time, which leaves 14 of the checker's cells (the audit). R-978's inference is not split into a rung of its own, since it shares `Functionals.scala`.
+11. **W1. Walk's numerals, and a join of numerals alone.** Walk passes the declared type down the evaluator and meets the values present by one rule (the audit's mechanism). A join whose every result is a numeral, without a type, gives the result that runs the narrowest default of them all, read from the tree where the evaluator meets it, as PLAN's list names R-1296 in this rung; a join with a typed value beside a numeral (R-1317's other cells) waits for walk's use of the checker's types, as the audit advises for its kind 1 (P-12). **Default: so.**
+12. **B1. A tuple assignment's numerals.** The desugaring keeps its temporaries but assigns an element that reads no variable, a numeral among them, to its variable directly, as a single assignment does, so that it converts at the variable's type on both paths. **Default: so.** Way not taken: typed temporaries, which the desugaring cannot write before names are bound.
+13. **D1. The transaction check, way 2.** `CodeGen` keeps the depth of the `atomic` blocks that it is inside; an uncaptured local's access outside every block of its method, or inside a block that encloses its declaration, is the plain cell access; an access inside a block that does not enclose the declaration goes to the transaction with no check, so the local reverts; a captured local keeps today's code until item 510. Its gated test is the guard, a local that reverts in `atomic`, which passes before and after; the check's absence is shown by the bytecode and the transaction probe's figures, since no program's result shows it. **Default: so.** Way not taken: way 2b, no cell for an uncaptured local, which waits for decision B.
+14. **O1. The checker's overloading answers.** A parameter whose bounds meet only at `Bottom` has no instance; the lower trait's redeclaration is more specific by its receiver; a `where` condition on a function's own static parameter is its bound; a call whose most specific declaration has a size it cannot fix is refused; the numeral's tie acts wherever its default fits an applicable declaration. **Default: so,** the triage's items 9, 559, 460 and 455 with P-48, P-151, P-40 and P-46.
+15. **T1. Walk's bookkeeping skipped.** A pass at load marks each mutable local that no closure, local function or task reads or writes; its cell takes no transaction bookkeeping outside every `atomic` block of its scope and inside a block that encloses its declaration, and keeps it inside a block that does not, so that it reverts. A nested block's reads pass to its parent at its commit; `tryatomic` inside `atomic` is a nested transaction. **Default: so,** his answer to item 635 on walk, and the rule of D1.
+16. **V1. Walk's load checks and names.** Walk refuses a top-level function more specific than a functional method of its name at load, also within one component; reads a `where` clause's bound as the declared domain; names its native string objects and `Ratio` by their traits in the ilk; puts a literal's horizontal elements on its last index at every rank; and passes a pair of subscripts as one tuple index where a subscripted assignment takes one. **Default: so,** the triage's items 356, 466, 469, 539 and 579 with P-45, P-151, P-167 and P-156.
+17. **E1. The compiled exits and tasks.** A `finally` clause runs on every way out of its `try`; an exit after its label has completed throws the library's `LabelException`; a group joins every arm before it completes abruptly; a compiled `compute` restores the current task; the analyzer counts a call by its function's work. R-987's test is the bytecode where no gated test can show its choice. **Default: so,** the triage's items 562, 501 and 511 with P-175.
+18. **C1. The checker's declaration answers.** Value parameters are checked with the header; a numeral type is written only at a coercion's or an operator's parameter; a number type's name is no value; an `asif` call that selects an abstract declaration is refused; a method takes the types it leaves out from the declaration it implements, before the untyped parameter is refused; a size known not to fit a `ZZ32` is refused where the checker sees it read as a value; a tuple arm's undefined name is refused in the disambiguator, way 1b. **Default: so,** the triage's items 177, 463, 599, 422, 551, 34 and 461, and 592.
+19. **H1. Walk's rules.** A clause without a binding that is not a `Boolean` is refused; an exit passes `catch` clauses and leaves the evaluation in which its function was made; an `asif` call that selects an abstract declaration raises a program error that names it; a method takes the types of the declaration it implements at construction; a number type's name as a value is an error. **Default: so,** the triage's items 631, 562, 422, 551 and 599.
+20. **A1. The export rule's sentence on methods.** A probes first: a component's method at a wider type than its api's, on each path, and the team's 2012 commits on the cover. If one reading remains, A states it with its Appendix I entry; if both remain, A writes no sentence and gives the question, with both readings and the probe's runs, as a decision not taken, which comes to the curator. **Default: so,** PLAN's list on R-770's follow-ups and `reviews/batch-38c-review.md`, Part 1, finding 3.
+
 ## 4. The rungs
 
-Each rung's section is its worker's brief. The briefing keys of section 1 give the decisions, rows and code that the rung rests on. A line citation of run 1's sections is of `main` at `2469cae745`, whose original tree is `690f0eaa69`; a line citation of run 2's section is of the same tree, to be read again on run 1's landed tree before run 2's launch: where a section cites a file that run 1 edited, find its place by its member and its words. The record's forks are section 3's. The skill is cited by its sections.
+Each rung's section is its worker's brief. The briefing keys of section 1 give the decisions, rows and code that the rung rests on. A line citation of run 1's sections is of `main` at `2469cae745`, whose original tree is `690f0eaa69`; a line citation of a later run's sections is of the same tree, to be read again on the landed tree of the run before, before that run's launch: where a section cites a file that an earlier run edited, find its place by its member and its words. The record's forks are section 3's. The skill is cited by its sections.
 
 Every rung works its rows in its section's order, one at a time (fork X3): for each row, its test first, seen failing on the base through the harness with the expected failure echoed (`tests-writing.md`, "The order"), then its fix, its test passing, and its own commit. A row that turns out not to be small is reported, not widened. Each promoted expected-failure test keeps its files, renamed without `XXX` and its keys rewritten to the behaviour after the fix (`tests-writing.md`, "Promoting an `XXX` test"). A one-library run test goes in `one_library_tests/`, as a plain `compile` and `run` test with `run_out_contains=PASS`, its program asserting its values inside; it runs against the one library's fourteen jars, which a build that empties the caches sends you to compile again (`tests-running.md`, "Compiled tests"). A ladder program is run with `explorations/compile-ladder/plan-38/probes/ladder.sh <your tree> <Program>...`, after those jars are in your tree's caches; its verdicts before are the ladder note's, `compile-ladder/plan-39/probes/ladder.md`, section 2, for run 1, and the ladder's run on run 1's landed tree for run 2.
 
@@ -514,13 +954,329 @@ Every rung works its rows in its section's order, one at a time (fork X3): for e
 
 **Overlaps by file.** None.
 
+### N. The checker's numerals at their places: an expected type passed to every result position, and one meeting rule where none reaches (R-1151, R-1295, R-978, R-963, R-1324, R-1325, R-1326, R-1327, R-1328 and R-1334, with the checker's halves of R-980 and R-1316)
+
+**The mission.** Run 2's checker rung, on run 1's landed tree, beside the target's last rung. The numerals audit of 2026-12-08 ran a numeral at each place where the rules give it a type, on both paths, and found the compiled checker departing at 39 of its cells by one cause: the checker types a numeral by its own numeral type wherever it stands, and converts it afterwards by a list of shapes, `joinInto` and its siblings, which grew one commit at a time. So an array literal at a declared element type is refused (R-1151, and R-1334 inside a tuple); a literal beside a typed value is refused or typed at a union (R-1295, R-1327); a `typecase` or a `label` keeps numeral types (R-1324); a comprehension's body is refused at its element type (R-1326); a join passed to a generic, and a typed value beside a numeral, instantiate at a union (R-1325, R-978); a `typecase`'s selector keeps its numeral type (R-963); and a negated numeral at `QQ` loses its sign with no error (R-1328). Build the audit's one mechanism in place of the list: the expected type passed down to every result position, where the numeral converts at the leaf, and one meeting rule where no expected type reaches. The curator's list puts this in the batch, his word of 07:49 UTC on 2026-12-08; P-173 is the rule. Walk's half is rung W's, and the shared phases' rung B's.
+
+**The decisions this rung builds.** P-173; P-174; P-172; P-46; P-180. Section 3's forks X3 and N1.
+
+**What you build, in order.** Read the audit first, `reviews/numeral-places-audit-2026-12-08.md`, its sections "The checker" and "One mechanism in each path, against the row-by-row fixes"; its programs are in `reviews/numeral-places-audit/chk/` and `walk/`. Each test is compiled under the one library with the `compile` key, not `typecheck`, since `typecheck` does not fold until rung B's R-1330 lands (the audit, "What it touches and costs"). Lines are cited at `690f0eaa69`; run 1's rung K edited `impls/Functionals.scala`, so find each place there by its member.
+1. **The leaf (R-1151, R-1334, R-1328).** The tests: promote `one_library_tests/XXXNumeralArrayLiteralWiderElement` to its plain name, its keys rewritten to a passing compile and run; R-1334's `one_library_tests/OneLibraryNumeralArrayInTuple.fss` with its `.test`, the probe's `compile-ladder/plan-39/probes/owed-rows/TupleRR64ArrayLiteral.fss` in a test's form; R-1328's `one_library_tests/OneLibraryNegatedNumeralAtQQ.fss` with its `.test`, `q: QQ = -0.5` and `r: QQ = -3` asserted at their signs, red on the base. The fix (fork N1): the checker's numeral cases (`impls/Misc.scala`, `SIntLiteralExpr` and `SFloatLiteralExpr`) convert at the expected type where one reaches them and it has a coercion from the numeral type, by `buildCoercion` at the leaf with the range check of `outOfRangeAt`; a negated numeral at a library type takes the type's prefix minus there (`CoercionOracle.buildNonTuple`, `scala_src/typechecker/CoercionOracle.scala:207`). An array literal passes its expected array type's element type down to its rows and elements (`SArrayElements`, `Misc.scala:895`).
+2. **Every result position (R-1324, R-1326, R-963).** The tests: `one_library_tests/OneLibraryNumeralTypecaseLabel.fss`, the audit's `chk/NpTypecaseC.fss` and its `label` cells; `one_library_tests/OneLibraryNumeralComprehension.fss`, `chk/NpListCompC.fss`; promote `compiler_tests/XXXNumeralTypecaseSelector`. The fix: `try`, `atomic` and the array literal hand their expected type to their result positions, as `if`, `typecase`, `label` and `exit` already do (`Misc.scala`, `STry` at `:807` and `forAtomic` at `:152`); a comprehension's body takes the element type of the instance that the expected type gives; a `typecase`'s selector is checked as a place without a type.
+3. **One meeting rule (R-1295, R-1327, R-978, R-1325).** The tests: promote `one_library_tests/XXXNumeralArrayLiteralMixedElement`, its key `compile` in place of `typecheck`; `one_library_tests/OneLibraryNumeralMeetingRule.fss`, the audit's `chk/NpArr1UntypedC.fss`, `chk/NpIfC.fss` and its generic cells, among them `pickb(z, 1)` for `z: ZZ64` answering the `ZZ64` 1. The fix: where no expected type reaches, one function meets the results of every join and aggregate, and the arguments at one type parameter, at the narrowest type that holds every numeral and every typed value (`basic/inference.tex`'s whole-type rule); it replaces `defaultNumeral`, `tupleJoin`, `numeralResult`, `joinNumerals`, `joinInto` and `defaultAtUnfixed` (`impls/Functionals.scala:1454-1651`) and `numeralsAtDefault` (`Misc.scala:1002`), and it serves the inference of a type parameter that numerals and values fix.
+4. **R-980's and R-1316's checker halves.** The tests: `compiler_tests/RadixNumeralInfinityRefused.fss` with a `.test` keyed on the refusal, the row's 309-digit numeral at a place that fixes no type; `compiler_tests/FoldedQuotientAtRR64Compiled.fss` with its `.test`, `a: RR64 = 7/2` asserting 3.5. The fix: a numeral with a radix point that converts into its default, `RR64`, is range-checked as at a typed place (review-queue item 502); a quotient of two numerals that the fold leaves (F-339) converts from its exact value at a declared float type, as the revision box of `basic/expressions/literals.tex`, "Literals", gives. Walk's halves are W's, in this run.
+5. **The stages** once on your final tree, and the checker's timing before and after (P-148).
+6. **The whole tracks once,** `ant testQuick` and `ant testOneLibrary`, on your final code.
+
+**The stages.** Both, once, on your final tree, after your last commit. The mechanism re-types the library's own numerals everywhere, the audit's risk: the count and the distance must stay at 0, `#crash none`. A site of the library that the checker now refuses is your rule's defect or a point to report; edit no file of the library, which is rung B's in this run.
+
+**Rows.** The gather closes each fixed row through `ledger.py close`: 1151, 1295, 978, 963, 1324, 1325, 1326, 1327, 1328 and 1334; 980 and 1316 with rung W's halves.
+
+**Specification.** `grep -rn '~1151\b\|~1295\b\|~978\b\|~963\b\|~1324\b\|~1325\b\|~1326\b\|~1327\b\|~1328\b\|~1334\b\|~980\b\|~1316\b' Specification --include=*.tex` prints one line on the base, `appendices/changes.tex:5679`, R-963's: say whether your change makes it false, and list any other sentence that it makes false, with the words that make it true. Edit no file of the specification: rung S edits Appendix I in this run, and rung A rewrites the sentences of runs 2 and 3 in run 4.
+
+**For the landing.** FACTS entries that name your rows: F-443 and F-448 (R-1151, R-1295), F-342 (R-963, R-980), F-368 (R-1334). Quote in `record.md` each sentence of theirs that your change makes false, with the words that make it true; edit no FACTS entry.
+
+**Files.** `scala_src/typechecker/impls/Misc.scala`, `scala_src/typechecker/impls/Functionals.scala`, `scala_src/typechecker/STypeChecker.scala`, `scala_src/typechecker/CoercionOracle.scala`; your tests and the tests promoted. Not: the library and the shared phases, rung B's; walk, rung W's; the code generator and the run time, rung S's; the specification; microGPT.
+
+**Reserved points.** A model line: none. A program of the compiled tracks that the checker now accepts or refuses, besides your tests; a declaration of the library that a numeral now reaches at another type.
+
+**Overlaps by file.** None.
+
+### W. Walk's numerals at their places: the declared type passed down the evaluator, and one meeting rule for the values present (R-49, R-511, R-1296, R-1025, R-395, R-1249, R-977, R-510, R-1319, R-1320, R-1321, R-1322, R-1323 and R-1211, with walk's halves of R-980 and R-1316)
+
+**The mission.** Run 2's walk rung. The numerals audit of 2026-12-08 found walk departing at 44 of its cells. Walk decides a numeral's type at run time, at the place that the value reaches, which works wherever the answer depends only on the value and the place's declared type. It departs where inference sees each numeral at its default (R-511, R-1249, R-977, R-1319, R-1211, R-395); where no step passes the declared type to a call (R-510, R-1321); where a step strips the numeral's mark (R-1320); and where an array literal is built only at a typed declaration (R-49, R-1025, R-1322, R-1323). Build the audit's walk mechanism: the declared type passed down the evaluator, and one meeting rule applied to the values that are present. Then R-1296, a join of numerals alone (fork W1). The curator's list puts this in the batch; P-173 is the rule, and walk is the path that the other one is measured by (P-12).
+
+**The decisions this rung builds.** P-173; P-74; P-76; P-12; P-180. Section 3's forks X3 and W1.
+
+**What you build, in order.** Read the audit first, `reviews/numeral-places-audit-2026-12-08.md`, its sections "Why the departures exist", "Walk", and "One mechanism in each path, against the row-by-row fixes"; its programs are in `reviews/numeral-places-audit/walk/`. Each test is a walk test in `tests/`, its program asserting its values.
+1. **The declared type down the evaluator (R-510, R-1321, R-49, R-1025, R-1322, R-1323).** The tests: promote `tests/XXXInferExpectedTypeRungK`, `tests/XXXArrayLiteralArgRungC` and `tests/XXXArrayLiteralAssigned`; `tests/NumeralListDisplayDeclaredWalk.fss`, the audit's `walk/NpListR.fss`; `tests/ArrayLiteralReturnDeclaredWalk.fss`, `walk/NpArrReturn.fss`; R-1323's cell, `t: (RR64[2], ZZ32) = ([1 2], 3)`, added to `tests/TypedTupleArrayLiteralWalk.fss`. The fix: a typed binding, an assignment, a return type, a parameter type, a tuple element type and an array element type each hand their type to the expression they evaluate (`interpreter/evaluator/Evaluator.java`, `LHSEvaluator.java`, `values/FunctionClosure.java`, `values/MethodClosure.java`, and the parameter binding of `values/NonPrimitive.java`); `Evaluator.forArrayElements` (`:857`) builds the array at its element type wherever one is known; a generic call fixes its static arguments by it (`EvaluatorBase.java`, R-510's site).
+2. **The mark kept (R-1320).** The test: `tests/NumeralVarargsConvertsWalk.fss`, the audit's `walk/NpVarargsQQ.fss`. The fix: the varargs array takes the marked value, not `Numerals.plain` (`values/NonPrimitive.java:247`), so that its `put` converts from the numeral's exact value.
+3. **One meeting rule (R-511, R-1249, R-977, R-1319, R-1211, R-395).** The tests: promote `tests/XXXInferVarargsRungK` and `tests/XXXCoercionTupleOverloadRungC`; `tests/TupleOrderMixedRefused` rewritten to assert that `(1,2) < (1,2.5)` is `true` (review-queue item 527) and renamed `TupleOrderMixedWalk`, a point to report; `tests/NumeralMeetingRuleWalk.fss`, the audit's `walk/NpGeneric.fss` cells and a tuple parameter `(T, T)`. The fix: `Numerals.forInference` (`values/Numerals.java:643`) groups the numerals of a type parameter at varargs, tuple and list-display parameters too, and meets each numeral with a typed value beside it from its exact value, at the narrowest type that holds them all (P-74); `Coercions.coercionTargets` (`values/Coercions.java:269`) finds a tuple's coercion through its elements (P-76), which R-395's overloaded tuple parameter needs at `OverloadedFunction.bestMatchWithCoercion`.
+4. **R-980's and R-1316's walk halves.** The tests: `tests/RadixNumeralInfinityRefusedWalk.fss`, keyed on the refusal; `tests/FoldedQuotientAtRR64Walk.fss`, `a: RR64 = 7/2` asserting 3.5. The fix: `Numerals.radixPoint` range-checks the default as a typed place checks its type; a quotient of two numerals that the fold leaves converts from its exact value at a declared float type. The checker's halves are N's.
+5. **R-1296, a join of numerals alone** (fork W1). The test: `tests/NumeralJoinNarrowestWalk.fss`, the audit's cells if.3, if.4 and try.2: `y = if c then 1 else 2.5 end` is an `RR64` whichever branch runs. The fix: an untyped `if`, `case`, `typecase`, `label` or `try` whose every result is a numeral gives the result that runs the narrowest default of them all, read from the tree where the evaluator meets the join. Then run R-1317's cells once: those whose results are numerals alone close with this fix; those with a typed value beside a numeral wait for walk's use of the checker's types (Q-walk, P-12), and the row's whole new line narrows it to them.
+6. **The whole track once,** `ant testSystem`, on your final code.
+
+**The stages.** None: your edits are in walk, which neither reads. List your files (`STAGE_BLIND`).
+
+**Rows.** The gather closes each fixed row through `ledger.py close`: 49, 511, 1296, 1025, 395, 1249, 977, 510, 1319, 1320, 1321, 1322, 1323 and 1211; 980 and 1316 with rung N's halves; 1317 where every cell closes, else its whole new line.
+
+**Specification.** `grep -rn '~49\b\|~511\b\|~1296\b\|~1025\b\|~395\b\|~1249\b\|~977\b\|~510\b\|~1319\b\|~1320\b\|~1321\b\|~1322\b\|~1323\b\|~1211\b\|~1317\b' Specification --include=*.tex` prints `appendices/changes.tex:5629` (R-395 and R-511) and `basic/inference.tex:502` (R-510) on the base: say whether your change makes each false, and list any other sentence that it makes false, with the words that make it true. Edit no file of the specification; rung A rewrites them in run 4.
+
+**For the landing.** FACTS entries that name your rows: F-137 (R-511, R-1249, R-510), F-228 (R-510), F-128 (R-395), F-92 (R-1211), F-342 (R-1296, R-980), F-368 (R-49, R-1025, R-1323). Quote in `record.md` each sentence of theirs that your change makes false, with the words that make it true; edit no FACTS entry.
+
+**Files.** `interpreter/evaluator/Evaluator.java`, `interpreter/evaluator/LHSEvaluator.java`, `interpreter/evaluator/EvaluatorBase.java`, `interpreter/evaluator/values/FunctionClosure.java`, `values/MethodClosure.java`, `values/NonPrimitive.java`, `values/Numerals.java`, `values/Coercions.java`, `values/OverloadedFunction.java`; your tests and the tests promoted or rewritten. Not: the shared phases and the library, rung B's; the checker, N's; the code generator and the run time, S's; the specification; microGPT.
+
+**Reserved points.** A model line: none; microGPT's quick walk checks, at the commit stage, stay 7 of 7. A program of the system suite whose asserted value changes, besides your tests.
+
+**Overlaps by file.** None.
+
+### B. The numerals' shared phases and the library's three: a tuple assignment and the typecheck fold, List's addLeft and addRight, CastError unchecked, and char's range (R-1318, R-1330, R-799 and R-857, with review-queue item 278)
+
+**The mission.** Run 2's rung of the phases that both paths share, and of the library, beside N and W. Two numeral fixes of the audit sit in shared phases: a tuple assignment is desugared before name binding into an untyped tuple binding of temporaries, so no numeral in it converts at its variable's type, on either path (R-1318); and `fortress typecheck`, with a `.test` file's `typecheck` key, checks a program without the numeral fold, so it refuses what `fortress compile` accepts (R-1330). Three library fixes are settled by the review queue's triage of 2026-12-08: `addLeft` and `addRight` move from `AnyList` into `List` (item 188, R-799, P-151's own words); `CastError` becomes an unchecked exception (item 278); and `char` raises `IntegerOverflow` for a code point outside 0 to 1114111, as the team's later prelude does (item 339, R-857). The curator's list puts each in the batch.
+
+**The decisions this rung builds.** P-173; P-151; P-161; P-180. Section 3's forks X3 and B1.
+
+**What you build, in order.**
+1. **R-1330, the fold in `typecheck`.** The test: `compiler_tests/TypecheckFoldsNumerals.fss` with a `typecheck` `.test`, `q: QQ = -0.5` and `[-1 2 3]` at `ZZ32[3]`, refused on the base (the audit's `chk/NpNegC.fss`). The fix: put `INTEGERLITERALFOLDING` into `typecheckPhaseOrder` and `desugarPhaseOrder`, where `compilerPhaseOrder` has it (`compiler/phases/PhaseOrder.java:108-123`). Then run the tests of the compiled folders whose `.test` holds the `typecheck` key, once, since their programs may now fold, and report each whose verdict changes.
+2. **R-1318, the tuple assignment** (fork B1). The tests: `tests/TupleAssignNumeralsWalk.fss`, and `compiler_tests/TupleAssignNumeralsCompiled.fss` with its `.test`: `(c, d) := (1, 0.5)` for `var d: QQ`, and the same at `NN32`, asserting `d = 1/2`; refused on both paths on the base. The fix: `PreDisambiguationDesugaringVisitor` (`compiler/desugarer/PreDisambiguationDesugaringVisitor.java:531-546`) rewrites `(c, d) := e` as an untyped tuple binding of `e` to temporaries and one assignment each; where `e` is a tuple expression, assign an element that reads no variable, a numeral among them, to its variable directly, as a single assignment does, and keep the temporaries for the other elements.
+3. **R-799, `addLeft` and `addRight` in `List`.** The tests: `tests/AnyListElementTypeWalk.fss`, whose `addLeft` and `addRight` cases assert the respelled `AnyList` forms, rewritten to call them on a `List[\ZZ32\]` and bind the answer at `List[\ZZ32\]`, a point to report; and `tests/ListAddLeftForeignElementRefusedWalk.fss`, `addLeft` of a `String` on a `List[\ZZ32\]`, keyed on its refusal. The fix: `AnyList`'s declarations and definitions go (`Library/List.fsi:60-61`, `Library/List.fss:89-90`); `List`'s own, `abstract addLeft(e:E):List[\E\]` and `addRight` (`List.fsi:90-91`), stay, with the bodies that its objects give.
+4. **Item 278, `CastError` unchecked.** The test: `tests/CastErrorUncheckedWalk.fss`, a `throw CastError` taken by a `catch` of `UncheckedException`, red on the base. The fix: `object CastError extends UncheckedException` in `Library/FortressLibrary.fsi` and `.fss`, each where it says `extends CheckedException` (`.fsi:1282`, `.fss:2069` at the base); the specification's `cast` has no `throws` clause (`basic/expressions/casting.tex:24-34`).
+5. **R-857, `char`'s range.** The test: `tests/CharCodePointOutOfRangeWalk.fss`, which asserts the value kept, rewritten to assert `IntegerOverflow` for -1 and 1114112 and a `Char` for 0 and 1114111, a point to report. The fix: the helper that `char` names (`nativeHelpers/simpleChar.java:63`) raises the library's `IntegerOverflow` outside 0 to 1114111, as `CompilerBuiltin.fss`'s `makeCharacter` does; the api's comment on `Char`s outside the 16-bit plane (`Library/FortressLibrary.fsi:2728-2729`) is rewritten to what holds.
+6. **The stages** once on your final tree, since the library and the phase order change what they read.
+7. **The whole tracks once,** `ant testQuick` and `ant testSystem`, on your final code.
+
+**The stages.** Both, once, on your final tree, after your last commit. The count and the distance must stay at 0, `#crash none`; a site that the moved declarations or the unchecked `CastError` change is a point to report.
+
+**Rows.** The gather closes each fixed row through `ledger.py close`: 1318, 1330, 799 and 857.
+
+**Specification.** `grep -rn '~1318\b\|~1330\b\|~799\b\|~857\b' Specification --include=*.tex` prints nothing on the base: list any sentence that your change makes false, with the words that make it true. Edit no file of the specification; rung A rewrites them in run 4.
+
+**For the landing.** FACTS entries that name your rows: F-448 (R-1330), F-251 (R-799), F-307 (R-857). Quote in `record.md` each sentence of theirs that your change makes false, with the words that make it true; edit no FACTS entry.
+
+**Files.** `compiler/phases/PhaseOrder.java`, `compiler/desugarer/PreDisambiguationDesugaringVisitor.java`, `Library/List.fsi`, `Library/List.fss`, `Library/FortressLibrary.fsi` and `Library/FortressLibrary.fss` (`CastError`, and the api's comment on `char`, only), `nativeHelpers/simpleChar.java`; your tests and the tests rewritten. Not: the checker, N's; walk's evaluator, W's; the code generator and the run time, S's; the specification; microGPT.
+
+**Reserved points.** A model line: none. A program of the gated tracks whose verdict changes, besides your tests; a program of the library or the tests that calls `addLeft` or `addRight` on an `AnyList`.
+
+**Overlaps by file.** None.
+
+### D. The code generator's transaction check, a numeral's one value and a size read as a value: a mutable local that nothing captures, a numeral at a generic place, a size of 2^31 or more, and a generic varargs call of numerals (R-641, R-957, R-962 and R-1329, with R-1130 closed)
+
+**The mission.** Run 3's code-generator rung, on run 2's landed tree. Compiled code calls `BaseTask.inATransaction()` before every read and write of a mutable local, a top-level variable or a `var` field, outside `atomic` too: 64 % of a loop over an array with mutable locals (R-641). Review-queue item 635, answered on 2026-12-08: the code generator drops the check on a mutable local that no closure, local function or task captures, by the transaction-check review's way 2, since one thread alone reaches such a local and a block undoes only what existed before it began (`basic/expressions/atomic.tex:63-67`); a local that a task captures keeps the check until item 510. A numeral at a place whose type names a type parameter calls its coercion at each evaluation, where P-176 makes one value for each instance (R-957, item 450). A size of 2^31 or more read as a value raises a `java.lang.Error` that no `catch` sees, where the rule makes it a `ZZ32` that raises `IntegerOverflow` where the value is made (R-962, items 34 and 461). A generic varargs call whose numerals meet at `ZZ64` raises `CastError` (R-1329), which the audit expected rung N's meeting rule to close. And R-1130 records no defect today: it closes (the curator's list).
+
+**The decisions this rung builds.** P-176; P-40; P-161; P-173; P-180. Section 3's forks X3 and D1.
+
+**What you build, in order.** Lines are cited at `690f0eaa69`; run 2's rung S edited `CodeGen.java` and `MethodInstantiater.java`, so find each place by its member.
+1. **R-641, the check on a local that nothing captures** (fork D1). The tests: `compiler_tests/LocalRevertsInAtomicCompiled.fss` with its `.test`, a mutable local declared outside an `atomic` block and written inside it, which reverts on `abort` and on an exception, and one written by the arms of a parallel `for` inside the block; it passes on the base and must pass after, the way's guard. The check's absence is shown by the bytecode: `javap -c` on a compiled loop over an array with mutable locals, a call of `inATransaction` at each access on the base and none at an uncaptured local's after, quoted in `record.md`; and the probe `explorations/perf-probes/transactions/run.sh` before and after, its two loops' figures reported. The fix, way 2 of `reviews/transaction-checks-ways-2026-11-17.md`: `CodeGen` keeps the depth of the `atomic` blocks that it is inside, around `forAtomicBlock`; `LocalMutableVar` (`compiler/codegen/VarCodeGen.java:464`) records the depth at its declaration; an access outside every block of its own method is the plain cell access with no check, an access inside a block that does not enclose the declaration goes to the transaction with no check, and a local declared inside the block is plain. A local that a task arm or a closure captures keeps today's code (`MutableTaskVarCodeGen`, `:622`).
+2. **R-957, a numeral's one value at a generic place.** The test: promote `compiler_tests/XXXNumeralGenericPlaceCompiled`. The fix: `numeralCoercionSiteDesc` (`compiler/codegen/CodeGen.java:8632`) leaves a place whose type names a type parameter to `emitNumeralCoercionCall` (`:8833`) at each evaluation; hold its value in a static field of each instantiated class, made once, as the component class holds one field for a place whose type names none (F-347).
+3. **R-962, a size read as a value.** The test: `compiler_tests/SizeAsValueOverflowCompiled.fss` with its `.test`, the row's `sz64[\nat k\](b: Box[\k\]): ZZ64 = k` at `Box[\2147483648\](0)` inside a `try` whose `catch` takes `IntegerOverflow`, red on the base by the uncaught `java.lang.Error`. The fix: the class loader stamps a size read as a value as `FZZ32.makeSize` of its digits (`runtimeSystem/MethodInstantiater.java:231-241`), which throws past 31 bits (`compiler/runtimeValues/FZZ32.java:33`); raise the library's `IntegerOverflow` there, where the value is made (P-161). The checker's static refusal, where it knows the size, is rung C's in run 4; walk's `ZZ64` is R-387's, which waits for walk's use of the checker's types.
+4. **R-1329, a generic varargs call of numerals at `ZZ64`.** The test: `one_library_tests/OneLibraryVarargsNumeralsWide.fss` with its `.test`, the audit's `walk/NpVarargsWide.fss` compiled, `vg("c", 1, 3000000000)` asserting the `ZZ64` values. Run it first on run 2's landed tree: where N's meeting rule closes it, the row closes with this test; else trace the `CastError` to its site in the code generator and fix it there where small (fork X3).
+5. **R-1130, closed.** On run 2's landed build, compile `tests/OverloadSingleParamUnbounded.fss` eight times into a copy of the caches that holds no analyzed entry of the api `Executable`, the row's own condition; where its asserts pass each time, report the row's close with those runs as its evidence, by the ledger's nearest form. A bisect for the commit that cured it is not wanted unless a run fails (the curator's list; `reviews/batch-38c-review.md`, Part 1, finding 1).
+6. **The whole tracks once,** `ant testQuick` and `ant testOneLibrary`, on your final code.
+
+**The stages.** None: your edits are in the code generator and the run time. List your files (`STAGE_BLIND`).
+
+**Rows.** The gather closes each fixed row through `ledger.py close`: 641, 957, 962, 1329 and 1130.
+
+**Specification.** `grep -rn '~641\b\|~957\b\|~962\b\|~1329\b\|~1130\b' Specification --include=*.tex` prints `appendices/changes.tex:2308` (R-962), `:5682` (R-957) and `:5685` (R-962), and `basic/expressions/ranges.tex:59` (R-962), on the base: for each, say whether your change makes it false and give the words that make it true. Edit no file of the specification; rung A rewrites them in run 4.
+
+**For the landing.** FACTS entries that name your rows: F-12, F-358 and F-374 (R-641), F-347 (R-957), F-129 and F-140 (R-962). Quote in `record.md` each sentence of theirs that your change makes false, with the words that make it true; edit no FACTS entry.
+
+**Files.** `compiler/codegen/VarCodeGen.java`; `compiler/codegen/CodeGen.java` (the depth of `atomic` blocks, `numeralCoercionSiteDesc`, `emitNumeralCoercionCall`, R-1329's site); `compiler/codegen/FreeVariables.java` where R-641 reads a capture; `runtimeSystem/MethodInstantiater.java`, `runtimeSystem/InstantiatingClassloader.java` where R-957's field needs it, `compiler/runtimeValues/FZZ32.java`; your tests and the test promoted. Not: the checker, rung O's; walk, rungs T's and V's; the library; the specification; microGPT.
+
+**Reserved points.** A model line: none; microGPT's compiled kernels lose the checks at their uncaptured locals, which no program of the gate times. A program of the compiled tracks whose verdict changes, besides your tests.
+
+**Overlaps by file.** None.
+
+### O. The checker's overloading: bounds that exclude, a method redeclared on a second path, a where-bounded static parameter, a size the call cannot fix and a numeral's tie, with ExclusionOracle deleted (R-786, R-1037, R-871 and R-446, with review-queue item 455)
+
+**The mission.** Run 3's checker rung. Five answers of the review queue's triage of 2026-12-08 and one item of the curator's list are settled defects of the checker's overloading. Two generic declarations whose type parameters' bounds exclude are refused, though no instance is `Bottom` (item 9, R-786). An object that reaches a self-typed generic trait's method along two paths, one through a trait that declares it again, is refused (item 559, R-1037). A `where` condition on a function's own static parameter is read as no bound, against P-151 (R-871; walk's half, R-1314, is rung V's). A call whose most specific declaration has a size that the call cannot fix passes over it to a wider one, where P-40 refuses it (item 460, R-446). A call with a numeral among operands of other declared types does not run the most specific declaration that the default fits, so the library's `strToFloat` writes a `ZZ32` base (item 455, P-46). And `ExclusionOracle`, which no code constructs, goes with its imports.
+
+**The decisions this rung builds.** P-46; P-48; P-40; P-151; P-157; P-181; P-180. Section 3's forks X3 and O1.
+
+**What you build, in order.** Lines are cited at `690f0eaa69`; run 2's rung N rewrote the numeral functions of `impls/Functionals.scala`, so find each place by its member and its words.
+1. **R-786, bounds that exclude.** The test: promote `compiler_tests/XXXExclusionExcludingBoundsBox`. The fix: the reduction makes of the two parameters one bounded by both, and its exclusion test reads `Box[\Bottom\]` as an instance (the row; `scala_src/overloading/OverloadingOracle.scala:367`, `meetEmptyWithBounds`); read a parameter whose bounds meet only at `Bottom` as one that no instance has, since no instance is `Bottom` (P-48; `Papers/Variance/rules.tex:159`).
+2. **R-1037, a method redeclared on a second path.** The test: `compiler_tests/TraitMethodDiamondRedeclaredGenericCompiled.fss` with its `.test`, the row's generic form, beside `TraitMethodDiamondRedeclaredCompiled`, which gates the plain one; refused on the base, 'There are multiple declarations of m with the same parameter type'. The fix: the check at `scala_src/typechecker/OverloadingChecker.scala:329` reads the declaration of the lower trait as strictly more specific by its receiver, as it does for the plain form (`basic/traits.tex:584-590`; item 559).
+3. **R-871, a where-bounded static parameter.** The tests: `compiler_tests/WhereBoundOverloadCompiled.fss` with its `.test`, the row's `pick` and `h` pairs written with `where`, each given its header twin's verdict; and `compiler_tests/WhereBoundBesideUnboundedCompiled.fss` with its `.test`, R-1314's pair, `f[\T\](x: T): ZZ32 where { T extends A }` beside `f[\U\](x: U): ZZ32`, accepted and run; red on the base. The fix: the overloading check reads a `where` condition on a function's own static parameter as its bound, where it reads a header's (P-151).
+4. **R-446, a size the call cannot fix.** The test: `compiler_tests/SizedArmUnfixableRefused.fss` with a `.test` keyed on the refusal, the row's `ee(5)` beside `ee(x: Any)`. The fix: the retry at the end of the argument check (`impls/Functionals.scala:284-291`, under "A declaration that only a numeral's default at a parameter of its default type made applicable") passes over the sized declaration; refuse the call instead, as the check of an unfixed size does further on (`:1192`), since by P-46 the numeral's most specific declaration is the sized one. Run the row's `ee(a)`, for `a: Any`, once after and report what it gives; the row closes only where both forms meet P-40 (fork X3).
+5. **Item 455, a numeral's tie.** The test: `one_library_tests/OneLibraryNumeralPowerTie.fss` with its `.test`, `k: ZZ32 = 3` and `x = 10^k`, asserting a `ZZ32` 1000, red on the base. The fix: the rule for a tie of a call with a numeral argument (`impls/Functionals.scala`, its comment "A tie of a call with a numeral argument", `:1208`) acts wherever the numeral's default fits an applicable declaration (P-46), not only where the other operands' declared types are equal; then drop the `ZZ32` base that `strToFloat` writes as the workaround, where run 1's rung L left it (`Library/FortressLibrary.fss`; P-180).
+6. **`ExclusionOracle` deleted.** No code constructs it: delete `scala_src/typechecker/ExclusionOracle.scala`, its imports at `compiler/StaticChecker.java:43` and `scala_src/overloading/OverloadingJUTest.scala:20`, and the import in the count stage's shadow copy, `explorations/coordinator/tools/checker-count/shadow-src/com/sun/fortress/compiler/StaticChecker.java`. A deletion of code that nothing runs has no test of its own; the build and the whole tracks are its check.
+7. **The stages** once on your final tree, and the checker's timing before and after (P-148).
+8. **The whole tracks once,** `ant testQuick` and `ant testOneLibrary`, on your final code.
+
+**The stages.** Both, once, on your final tree, after your last commit, the count stage built from its shadow copy as you leave it. The count and the distance must stay at 0, `#crash none`; a pair of the library's declarations that the check now refuses or accepts otherwise is a point to report.
+
+**Rows.** The gather closes each fixed row through `ledger.py close`: 786, 1037, 871 and 446.
+
+**Specification.** `grep -rn '~786\b\|~1037\b\|~871\b\|~446\b' Specification --include=*.tex` prints `appendices/changes.tex:3257` (R-786) and `:6859` (R-446) on the base: for each, say whether your change makes it false and give the words that make it true; and the overloading chapter's "Passages not yet revised", which lists item 9's question. Edit no file of the specification; rung A rewrites them in run 4.
+
+**For the landing.** FACTS entries that name your rows: F-258 and F-277 (R-786), F-372 (R-1037), F-27 and F-446 (R-871), F-69 (R-446). Quote in `record.md` each sentence of theirs that your change makes false, with the words that make it true; edit no FACTS entry.
+
+**Files.** `scala_src/typechecker/OverloadingChecker.scala`, `scala_src/overloading/OverloadingOracle.scala`, `scala_src/types/TypeSchemaAnalyzer.scala`, `scala_src/typechecker/impls/Functionals.scala`, `scala_src/typechecker/ExclusionOracle.scala` (deleted), `compiler/StaticChecker.java`, `scala_src/overloading/OverloadingJUTest.scala`, the count stage's shadow copy of `StaticChecker.java`, and `Library/FortressLibrary.fss` (`strToFloat`'s base only); your tests and the test promoted. Not: the checker's files of declarations, rung C's in run 4; walk, rungs T's and V's; the code generator, D's; microGPT.
+
+**Reserved points.** A model line: none. A program of the compiled tracks that the checker now accepts or refuses, besides your tests.
+
+**Overlaps by file.** None.
+
+### T. Walk's transactions: a nested block's reads kept at the outer commit, tryatomic inside atomic, and no bookkeeping for a local that nothing captures (R-985 and R-952)
+
+**The mission.** Run 3's walk rung for transactions, the other half of review-queue item 635, answered on 2026-12-08, widened to walk at 09:3x UTC: "we are fixing work for correctness and we know how to do the same thing where we would not check atomic transactions on local objects ... it seems like it goes together and can be fixed together, made correct and faster at the same time". An `atomic` block does not answer at its commit for what a nested block read, so the commits of other blocks in between are lost (R-985). `tryatomic` inside an `atomic` block runs as plain code of the enclosing transaction, so that block's implicit threads lose updates through it (R-952). And walk keeps its transaction bookkeeping at every mutable local, where a local that no closure, local function or task captures is reached by one thread only: skip it for such locals, marked by a pass at load, as rung D's way 2 does for the code generator. A local that a task captures keeps it until item 510.
+
+**The decisions this rung builds.** P-125; P-180. Section 3's forks X3 and T1.
+
+**What you build, in order.** Each test runs at the suites' four threads (P-125); a race that a test shows in most runs is reported with its count of runs.
+1. **R-985, a nested block's reads.** The test: promote `tests/XXXAtomicNestedReadsKeptWalk`. The fix: a read records the reading transaction, the nested one (`interpreter/env/ValueNode.java:66-68`), and a writer aborts only active readers (`:98-99`), which a nested transaction that ended is not; at a nested block's commit, pass its reads to its parent, which answers for them at its own commit.
+2. **R-952, `tryatomic` inside `atomic`.** The test: `tests/TryAtomicInsideAtomicWalk.fss`, the row's 400 iterations of `tryatomic do c := c + 1 end` in a parallel `for` inside `atomic`, each `TryAtomicFailure` counted, asserting that `c` plus the failures is 400; red on the base, 350 to 374 and no failure. The fix: `Evaluator.forTryAtomicExpr` (`interpreter/evaluator/Evaluator.java:205-214`) evaluates the body directly when a transaction is open, under the team's 'Why is this? It seems inconsistent'; run it as a nested transaction, as `atomic` runs its body, which fails rather than waits (`basic/expressions/atomic.tex`).
+3. **The bookkeeping skipped** (fork T1). The tests: `tests/LocalRevertsInAtomicWalk.fss`, a mutable local declared outside an `atomic` block and written inside it, which reverts on an exception and on `abort`, and one written by the arms of a parallel `for` inside the block: it passes on the base and must pass after, the guard. The bookkeeping's absence is shown by a count, in a probe of yours, of the transaction log's entries for an uncaptured local's cell, before and after, quoted in `record.md`. The fix: a pass at load marks each mutable local that no closure, local function or task reads or writes; such a local's cell takes no transaction bookkeeping outside every `atomic` block of its own scope, and inside a block that encloses its declaration; an access inside a block that does not enclose the declaration keeps it, so the local reverts (`atomic.tex:63-67`). The cell is chosen where the local is declared (`interpreter/evaluator/BaseEnv.java`, `interpreter/env/ReferenceCell.java`), so that the assignment code is unchanged.
+4. **The whole track once,** `ant testSystem`, on your final code.
+
+**The stages.** None: your edits are in walk. List your files (`STAGE_BLIND`).
+
+**Rows.** The gather closes each fixed row through `ledger.py close`: 985 and 952.
+
+**Specification.** `grep -rn '~985\b\|~952\b' Specification --include=*.tex` prints nothing on the base: list any sentence that your change makes false, with the words that make it true. Edit no file of the specification; rung A rewrites them in run 4.
+
+**For the landing.** No FACTS entry names R-985 or R-952. Quote in `record.md` any sentence of FACTS on walk's transactions that your change makes false, with the words that make it true; edit no FACTS entry.
+
+**Files.** `interpreter/evaluator/Evaluator.java` (`forTryAtomicExpr` and a local's declaration only), `interpreter/env/ValueNode.java`, `interpreter/env/ReferenceCell.java`, `interpreter/evaluator/BaseEnv.java`, `interpreter/evaluator/tasks/BaseTask.java`, `interpreter/evaluator/transactions/` where its classes need it, and the class of your pass at load; your tests and the test promoted. Not: `LHSEvaluator.java` and `values/OverloadedFunction.java`, rung V's; the checker and the code generator; microGPT.
+
+**Reserved points.** A model line: none; microGPT's quick walk checks, at the commit stage, stay 7 of 7. A program of the system suite whose verdict changes, besides your tests.
+
+**Overlaps by file.** None.
+
+### V. Walk's overloading checks and the names of its native objects: a top-level function more specific than a functional method, a where-bounded generic beside an unbounded one, FlatString and Ratio read at their traits, a rank-3 literal's order, and a pair subscript assignment (R-894, R-1314 and R-323, with review-queue items 466, 469, 539 and 579)
+
+**The mission.** Run 3's other walk rung: answers of the review queue's triage of 2026-12-08 that walk departs from, and R-1314 of the curator's list. Walk loads a top-level function more specific than a functional method of its name, which the specification makes a static error, also within one component (item 356, R-894). It refuses a generic declaration whose `where` clause bounds its static parameter beside the same declaration without the clause (R-1314; the checker's half, R-871, is rung O's). It prints `FlatString` for a string's ilk and `Ratio` for a `QQ`'s, its own native objects' names, where P-167 has the trait's name (items 466 and 469). It puts a rank-3 array literal's horizontal elements on index 1, not the last (item 539, R-323 rewritten). And it refuses `m[i, j] := v` against a subscripted assignment whose index is one tuple, which the read `m[i, j]` takes (item 579's walk half; the compiled half was run 1's rung K's, R-1174).
+
+**The decisions this rung builds.** P-45; P-151; P-167; P-156; P-180. Section 3's forks X3 and V1.
+
+**What you build, in order.** Each test is a walk test in `tests/`.
+1. **R-894, a top-level function more specific than a functional method.** The test: `tests/GenericInsideTraitMethodWalk.fss`, which asserts that walk loads the pair, made a refusal test keyed on walk's refusal at load and renamed `GenericInsideTraitMethodRefusedWalk`, a point to report. The fix: walk's check at load of a generic beside a functional method (`interpreter/evaluator/values/OverloadedFunction.java:968-975`) refuses a top-level function more specific than any functional method of its name, by `basic/components/source-code.tex:264-265`, as the checker's `checkFancyRule` does; R-894's row is rewritten, its "a rule that `advanced/overloading.tex` does not state" gone (item 356).
+2. **R-1314, a where-bounded generic beside an unbounded one.** The test: promote `tests/XXXGenericWhereBesideUnboundedWalk`. The fix: `genericPairValid` (`values/OverloadedFunction.java:1107`) reads the `where` clause's bound as the first declaration's declared domain (P-151), strictly inside the second's (P-45).
+3. **Item 466, `FlatString` read at `String`.** The test: `tests/StringIlkWalk.fss`, the ilk of a string literal is `String`; the team's line `tests/StringTests.fss:82` changes with it, a point to report. The fix: `interpreter/glue/prim/ObjectPrims.java`, `ilk`, reads walk's native string objects at their trait, as `interpreter/evaluator/types/LanguageTypes.java` already does for the type text (`:29-32`).
+4. **Item 469, `Ratio` read at `QQ`.** The test: `tests/RatioReadAtQQWalk.fss`, `Cell(q)` for `q: QQ` an instance `Cell[\QQ\]` whose ilk prints `QQ`, red on the base with `Ratio`. The fix: `LanguageTypes.java` reads `QQ`'s object at `QQ`, as it reads the four string objects at their trait.
+5. **Item 539, a rank-3 literal's order.** The test: `tests/RankThreeLiteralOrderWalk.fss`, `[1 2; 3 4;; 5 6; 7 8]` with `cube[0,0,1] = 2` and `cube[1,0,0] = 5` asserted (`basic/expressions/aggregate.tex:146-148`). The fix: `LHSEvaluator.libraryArray` (`interpreter/evaluator/LHSEvaluator.java:134-140`) swaps only the first two extents; put the horizontal elements on the last index at every rank. Give R-323's whole new line, rewritten to what R-1023 measures (item 539).
+6. **Item 579's walk half, a pair subscript assignment.** The test: `tests/SubscriptAssignTupleIndexWalk.fss`, `Cells[5, 6] := 7` against `opr[t: (ZZ32, ZZ32)] := (e: ZZ32)`, refused on the base. The fix: `LHSEvaluator.forSubscriptExpr` (`:43`) passes `(i, j)` as the one tuple index where the declaration takes one, as the read does (P-156). The library's two-parameter form beside it stays; say whether it is still needed.
+7. **The whole track once,** `ant testSystem`, on your final code.
+
+**The stages.** None: your edits are in walk. List your files (`STAGE_BLIND`).
+
+**Rows.** The gather closes each fixed row through `ledger.py close`: 894 and 1314; R-323's whole new line; no row for items 466, 469, 539 and 579's walk half (the triage).
+
+**Specification.** `grep -rn '~894\b\|~1314\b\|~323\b' Specification --include=*.tex` prints nothing on the base: list any sentence that your change makes false, with the words that make it true. Edit no file of the specification; rung A rewrites them in run 4.
+
+**For the landing.** FACTS entries that name your rows: F-318 (R-894), F-274 and F-446 (R-1314). Quote in `record.md` each sentence of theirs that your change makes false, with the words that make it true; edit no FACTS entry.
+
+**Files.** `interpreter/evaluator/values/OverloadedFunction.java`, `interpreter/evaluator/LHSEvaluator.java`, `interpreter/glue/prim/ObjectPrims.java`, `interpreter/evaluator/types/LanguageTypes.java`; your tests, the test promoted and the tests rewritten. Not: `Evaluator.java`, `BaseEnv.java` and walk's transactions, rung T's; the checker and the code generator; the library; microGPT.
+
+**Reserved points.** A model line: none; microGPT's quick walk checks, at the commit stage, stay 7 of 7. A program of the system suite, or a team demo, that walk now refuses at load, besides your tests.
+
+**Overlaps by file.** None.
+
+### E. The code generator's exits, finally clauses and tasks: an exit after its label, a finally clause on an escape, a group's joins on a JVM error, the parallelism analyzer, and drandom's pedigree (R-1041, R-890, R-987 and R-876, with review-queue item 501)
+
+**The mission.** Run 4's code-generator rung, on run 3's landed tree: answers of the review queue's triage of 2026-12-08 on the compiled path's exits and tasks. An `exit` that runs after its `label` block has completed ends a compiled program with the Java exception `LabelExit`, where it is to throw the library's `LabelException`, which a `catch` takes and which, as an exception, discards an enclosing `atomic` block's writes (item 562, R-1041; walk's half is rung H's). A `try`'s `finally` clause does not run when an exception that no `catch` takes, or one that `forbid` lists, leaves the block (R-890, of item 562's group). A group that an arm leaves by a JVM error does not join its other arms before it completes (item 501, P-175), and the parallelism analyzer counts a call as worth a task by where its function is declared, not by its work (R-987, item 501's two defects, by P-180). And `drandom` gives values that depend on the schedule, since a compiled `compute` sets the current task and never restores it (item 511, R-876).
+
+**The decisions this rung builds.** P-175; P-180. Section 3's forks X3 and E1.
+
+**What you build, in order.** Lines are cited at `690f0eaa69`; rungs S and D edited `CodeGen.java` in runs 2 and 3, so find each place by its member.
+1. **R-890, a `finally` clause on an escape.** The test: promote `compiler_tests/XXXFinallyOnEscape`. The fix: `CodeGen.forTry` (`compiler/codegen/CodeGen.java:2657`) emits the `finally` block only after the label that a normal completion and a taken `catch` reach; run it too before the rethrow of an exception that no `catch` takes and before `throwForbiddenException`, as the specification's `try` gives (`basic/expressions/try.tex`).
+2. **R-1041, an exit after its label has completed.** The test: `compiler_tests/ExitAfterLabelCompletedCompiled`, whose `.test` asserts the uncaught exit today, rewritten to assert that a `catch` of `LabelException` takes it, and that an enclosing `atomic` block's writes are discarded; a point to report. The fix: `CodeGen.forExit` (`:2247`) and `runtimeSystem/LabelExit.java`: an exit whose label evaluation has completed throws the library's `LabelException`, "Exiting without an enclosing label block" (`Library/FortressLibrary.fss:2007`), which, as an exception, discards an `atomic` block's writes (`basic/expressions/atomic.tex:63-67`; F-401).
+3. **Item 501, a group's joins on a JVM error.** The test: `compiler_tests/GroupJoinsOnJvmErrorCompiled.fss` with its `.test`: a tuple whose one arm leaves by a stack overflow beside an arm that sets a flag after a loop; where the error leaves the group, the flag is set; red on the base in most runs. The fix: the group skips the joins on a `VirtualMachineError` (`CodeGen.java:2078-2083`, "can leave a forked arm that nothing will run"); join every arm before the group completes abruptly (P-175), the first-exception rule (fork P1 of that item) and the analyzer's marking (fork P2) standing.
+4. **R-876, `drandom`'s pedigree.** The test: `compiler_tests/DrandomScheduleFreeCompiled.fss` with its `.test`, the row's `draws(12)`, a binary tree of tasks that draws at every node, summed twice in one program and asserted equal; red on the base at the suites' four threads in most runs. The fix: a compiled `compute` sets the current task and never restores it (`CodeGen.java`, the call of `BaseTask.setTask`); restore it where the task completes, as `joinOrRun` restores it round a forked join (`runtimeSystem/BaseTask.java`).
+5. **R-987, the parallelism analyzer.** The test: its choice shows in no program's result, so read it in the bytecode: `javap -c` on a compiled program with a recursive function whose two calls fork and two calls of a cheap function declared above them, the forks before and after quoted in `record.md`; if no gated test can hold it, say so, and the row closes on the gather's reading of that evidence or stays open (fork X3). The fix: `ParallelismAnalyzer.forFnDeclDoFirst` adds a function's name to the set of costly ones when the visit reaches its declaration, and `forFnDeclOnly` removes the declaration's node, not its name (`compiler/codegen/ParallelismAnalyzer.java:214-226`); count a call by its function's work, as P-175 gives, not by the order of the declarations.
+6. **The whole tracks once,** `ant testQuick` and `ant testOneLibrary`, on your final code.
+
+**The stages.** None: your edits are in the code generator and the run time. List your files (`STAGE_BLIND`).
+
+**Rows.** The gather closes each fixed row through `ledger.py close`: 890, 1041, 876 and 987; item 501's joins have no row (the triage).
+
+**Specification.** `grep -rn '~890\b\|~1041\b\|~876\b\|~987\b' Specification --include=*.tex` prints nothing on the base: list any sentence that your change makes false, with the words that make it true. Edit no file of the specification: rung A edits it in this run, so give the sentences in `record.md` for the batch after.
+
+**For the landing.** FACTS entries that name your rows: F-315 and F-373 (R-890), F-373 and F-401 (R-1041), F-350 (R-987). Quote in `record.md` each sentence of theirs that your change makes false, with the words that make it true; edit no FACTS entry.
+
+**Files.** `compiler/codegen/CodeGen.java` (`forTry`, `forExit`, the group's joins, the call of `setTask`), `compiler/codegen/ParallelismAnalyzer.java`, `runtimeSystem/LabelExit.java`, `runtimeSystem/BaseTask.java`; your tests, the test promoted and the test rewritten. Not: the checker, rung C's; walk, H's; the specification and R-770's test, A's; the library; microGPT.
+
+**Reserved points.** A model line: none. A program of the compiled tracks whose verdict changes, besides your tests; a team demo whose run forks otherwise.
+
+**Overlaps by file.** None.
+
+### C. The checker's declarations that the triage settled: a conditional extension's header, a numeral type as a parameter's, a number type as a value, an abstract declaration by type assumption, an implemented method's left-out types, a size that does not fit, and a tuple arm's undefined name (R-1082, R-941, R-405's method half and R-1064, with R-773 and review-queue items 177, 463 and 34)
+
+**The mission.** Run 4's checker rung: answers of the review queue's triage of 2026-12-08 that the checker departs from. An object's value parameters are checked under a conditional extension's condition, where they are checked with its header (item 177; R-773 holds the hole). A numeral type may be written as any parameter's type, where P-174 allows it only as a coercion's or an operator's (item 463). A built-in number type's name used as a value is accepted and stops the code generator, where it is a static error (item 599, R-1082). A type assumption that selects an abstract declaration runs the object's body, where it is a static error (item 422, R-941). A method that leaves out its parameter types is refused, 'Missing parameter type', where it takes them from the declaration that it implements (item 551, R-405's method half). A size read as a value that the checker knows does not fit a `ZZ32` is not refused (items 34 and 461). And an undefined name in a tuple arm of a `typecase` is bound, not refused, on both paths (item 592, R-1064). Walk's halves of R-1082, R-941 and R-405 are rung H's; the text of R-405's rule is rung A's.
+
+**The decisions this rung builds.** P-174; P-151; P-40; P-173; P-124; P-180. Section 3's forks X3 and C1.
+
+**What you build, in order.** Lines are cited at `690f0eaa69`; runs 2 and 3 edited `impls/Misc.scala` and `impls/Functionals.scala`, so find each place by its member.
+1. **Item 177, a conditional extension's header.** The test: `compiler_tests/CondExtendValueParamsCompiled.fss` with its `.test`, an object whose value parameter's type is well formed only with its header, beside a conditional extension, accepted; red on the base. The fix: `TypeWellFormedChecker.scala` (`scala_src/typechecker/TypeWellFormedChecker.scala:228-240`) and `impls/Decls.scala`, at the case of an object's declaration (`:136`), check the value parameters under the condition; check them with the header, which holds at every instance (`basic/objects.tex:224-226`). Then run R-773's program once: where its call of a member on an instance that fails the condition is now refused, the row closes; else it stays open with its whole new line (fork X3).
+2. **Item 463, a numeral type as a parameter's type.** The test: `compiler_tests/NumeralTypeParameterRefused.fss` with a `.test` keyed on the refusal, `choose(b: Boolean, lo: IntLiteral, hi: IntLiteral)`. The fix: `numeralTypeWritten` (`TypeWellFormedChecker.scala:67`) allows a numeral type at any parameter; allow it only at a coercion's or an operator's (P-174, "written only as"). The triage's two library tests that declared such a `choose` were deleted at `a26e74f5c8`: grep the library and the tests for another such declaration first, and report each.
+3. **R-1082, a number type as a value.** The test: promote `compiler_tests/XXXNumberTypeAsValueCompiled` to a refusal test, its key the checker's message. The fix: the checker refuses a name of a built-in number type used as a value, since a type of many values is no singleton (`basic/objects.tex:213-217`), at the case that types a name as a value; the code generator's message stays behind it.
+4. **R-941, an abstract declaration by type assumption.** The test: `compiler_tests/AsIfAbstractDeclarationRefused.fss` with a `.test` keyed on the refusal, the row's `tag(O asif S, "d" asif String)` with `S`'s `tag` abstract. The fix: a call whose assumed types select an abstract declaration is refused, since `asif` makes the assumed type both the static and the dynamic type (`basic/expressions/type-annotation.tex:45-53`), where the call's declaration is chosen (`impls/Misc.scala`, `SAsIfExpr` at `:722`, and the call's check).
+5. **R-405's method half, an implemented method's left-out types.** The test: `compiler_tests/MethodTypesFromImplementedCompiled.fss` with its `.test`, an object whose method leaves out the parameter types of the trait's abstract method that it implements, as the specification's `Cons` (`SpecData/examples/basic/Object.Decl.Cons.fss`), compiled and run; refused on the base, 'Missing parameter type for'. The fix: a method takes each type that it leaves out from the declaration that it implements, as F-370 takes them from the exported api's (`ApiTypeExtractor.scala`), before `STypeEnv` refuses an untyped parameter (`staticenv/STypeEnv.scala:200`). A function's untyped parameter, R-405's other half, stays refused: its inference needs a design.
+6. **Items 34 and 461, a size that does not fit.** The test: `compiler_tests/SizeAsValueTooLargeRefused.fss` with a `.test` keyed on the refusal, a size of 2^31 written as a static argument of a declaration that reads the size as a value. The fix: where the checker knows the size, it refuses one that does not fit a `ZZ32`, as it refuses an out-of-range numeral (P-40, P-173); the run time's `IntegerOverflow` was rung D's (R-962). Where the checker cannot see the reading without a pass of its own, report it (fork X3).
+7. **R-1064, a tuple arm's undefined name.** The tests: `tests/TypecaseTupleArmUndefinedNameBindsWalk.fss`, which asserts the binding, made a refusal test keyed on 'is undefined' and renamed `TypecaseTupleArmUndefinedNameRefusedWalk`, and a compiled refusal test beside it; the team's `compiler_tests/Compiled7.PatternMatching.a.fss:30`, which uses the binding form, respelled with its names declared; each a point to report. The fix: the disambiguator's `typecaseTupleNames` binds such names (`compiler/disambiguator/TypeDisambiguator.java:61`, `:241-246`); refuse an undefined name in a tuple arm as in a bare one (way 1b; `basic/expressions/typecase.tex:66-71`).
+8. **The stages** once on your final tree, and the checker's timing before and after (P-148).
+9. **The whole tracks once,** `ant testQuick`, `ant testOneLibrary` and `ant testSystem`, on your final code, since the disambiguator is a phase of both paths.
+
+**The stages.** Both, once, on your final tree, after your last commit. The count and the distance must stay at 0, `#crash none`; a site of the library that the checker now refuses is a point to report.
+
+**Rows.** The gather closes each fixed row through `ledger.py close`: 1082, 941, 1064, and 773 where its call is refused; R-405 stays open for its function half, with its whole new line.
+
+**Specification.** `grep -rn '~773\b\|~1082\b\|~941\b\|~405\b\|~1064\b' Specification --include=*.tex` prints `appendices/changes.tex:238` (R-773) and `:4139` and `:4163` (R-405) on the base: for each, say whether your change makes it false and give the words that make it true. Edit no file of the specification: rung A edits it in this run and writes R-405's rule; give any other sentence in `record.md` for the batch after.
+
+**For the landing.** FACTS entries that name your rows: F-255 (R-773), F-388 and F-395 (R-1082), F-266, F-370 and F-371 (R-405), F-382 and F-417 (R-1064). Quote in `record.md` each sentence of theirs that your change makes false, with the words that make it true; edit no FACTS entry.
+
+**Files.** `scala_src/typechecker/TypeWellFormedChecker.scala`, `scala_src/typechecker/impls/Decls.scala`, `scala_src/typechecker/impls/Misc.scala`, `scala_src/typechecker/impls/Functionals.scala` where R-941's call check needs it, `scala_src/typechecker/staticenv/STypeEnv.scala`, `scala_src/typechecker/ApiTypeExtractor.scala`, `compiler/disambiguator/TypeDisambiguator.java`; your tests, the tests promoted and the tests rewritten. Not: the code generator, rung E's; walk, H's; the specification and R-770's test, A's; the library; microGPT.
+
+**Reserved points.** A model line: none. A program of the gated tracks, or a team demo, that the checker or the disambiguator now refuses, besides your tests.
+
+**Overlaps by file.** None.
+
+### H. Walk's rules that the triage settled: an if clause of a Maybe, an exit through a catch, a label's evaluation, an abstract declaration by type assumption, an implemented method's left-out types, and a number type as a value (R-746, R-1040 and R-1042, with walk's halves of R-941, R-405 and R-1082)
+
+**The mission.** Run 4's walk rung: answers of the review queue's triage of 2026-12-08 that walk departs from. Walk takes a `Maybe` as an `if` clause without a binding, where the clause must be a `Boolean` (item 631, R-746). Walk offers an `exit` to a `try`'s `catch` clauses as `LabelException`, where only `finally` clauses run on the exit's way (item 562, R-1040), and an exit leaves the innermost evaluation of its label by name, where it leaves the evaluation in which its function was made (R-1042); the compiled halves are rung E's. A type assumption that selects an abstract declaration stops walk with an internal error, where it is a static error (item 422, R-941). Walk refuses an object whose method leaves out the types of the abstract method that it implements, where the method takes them (item 551, R-405's method half). And walk answers a built-in number type's zero for the type's name used as a value, where it is an error (item 599, R-1082). The checker's halves are rung C's.
+
+**The decisions this rung builds.** P-12; P-45; P-180. Section 3's forks X3 and H1.
+
+**What you build, in order.** Lines are cited at `690f0eaa69`; runs 2 and 3 edited `Evaluator.java` and `MethodClosure.java`, so find each place by its member.
+1. **R-746, an `if` clause of a `Maybe`.** The tests: `tests/IfMaybeClauseRefusedWalk.fss`, keyed on walk's refusal; the team's `tests/maybeTest.fss:21-22` and `tests/naturalsTest.fss:21-22` respelled as `if r <- b`, a point to report. The fix: `Evaluator.forIf` (`interpreter/evaluator/Evaluator.java:585`) and `maybeType` (`:620`) take a `Just` as true; refuse a clause without a binding that is not a `Boolean` (`basic/expressions/if.tex:54`).
+2. **R-1040, an exit through a `catch`.** The test: promote `tests/XXXExitThroughCatchWalk`. The fix: `Evaluator.forTry` (`:1430`) offers an exit to the `catch` clauses as the library's `LabelException`; let it pass them, running only the `finally` clauses on its way (`basic/expressions/label.tex:39-78`). An exit after its label block has completed still throws `LabelException`, as rung E builds compiled.
+3. **R-1042, a label's evaluation.** The test: `tests/LabelEvaluationIdentityWalk.fss`, the row's recursive `descend`, asserting 102 as `compiler_tests/LabelEvaluationIdentityCompiled` does. The fix: `Evaluator.forLabel` (`:631`) takes any exit of its name; give each evaluation an identity, and let an exit leave the evaluation in which its function was made.
+4. **R-941's walk half, an abstract declaration by type assumption.** The test: `tests/AsIfAbstractDeclarationRefusedWalk.fss`, the row's program, keyed on a program error that names the abstract declaration, in place of the `InterpreterBug` (`values/MethodClosure.java:93`). The fix: where the assumed types choose a declaration that has no body, walk raises that error at the call; the checker's refusal is C's.
+5. **R-405's method half under walk.** The test: `tests/MethodTypesFromImplementedWalk.fss`, an object whose method leaves out the types of the abstract method that it implements, made and called; refused on the base, 'does not define an abstract method declared in type'. The fix: `values/Constructor.java:434-441` matches such a method with the declaration that it implements, its left-out types taken from that declaration (item 551).
+6. **R-1082's walk half, a number type as a value.** The test: `tests/NumberTypeAsValueRefusedWalk.fss`, `x: Object = ZZ32`, keyed on walk's error, red on the base by the type's zero. The fix: at the site that answers the native object's zero, which you find, raise an error that names the type; if the site is in a file that rung C or E names, report it and build nothing there.
+7. **The whole track once,** `ant testSystem`, on your final code.
+
+**The stages.** None: your edits are in walk. List your files (`STAGE_BLIND`).
+
+**Rows.** The gather closes each fixed row through `ledger.py close`: 746, 1040, 1042, and 941 and 1082 with rung C's halves; R-405 stays open for its function half.
+
+**Specification.** `grep -rn '~746\b\|~1040\b\|~1042\b\|~941\b\|~1082\b' Specification --include=*.tex` prints nothing on the base: list any sentence that your change makes false, with the words that make it true, in `record.md` for the batch after. Edit no file of the specification, which rung A edits in this run.
+
+**For the landing.** FACTS entries that name your rows: F-239 (R-746), F-373 (R-1040, R-1042), F-266, F-370 and F-371 (R-405), F-388 and F-395 (R-1082). Quote in `record.md` each sentence of theirs that your change makes false, with the words that make it true; edit no FACTS entry.
+
+**Files.** `interpreter/evaluator/Evaluator.java` (`forIf`, `maybeType`, `forTry`, `forLabel`), `interpreter/evaluator/values/MethodClosure.java`, `interpreter/evaluator/values/Constructor.java`, R-1082's site; your tests, the test promoted and the team's tests respelled. Not: the disambiguator and the checker, rung C's; the code generator and the run time, E's; the specification, A's; the library; microGPT.
+
+**Reserved points.** A model line: none; microGPT's quick walk checks, at the commit stage, stay 7 of 7. A program of the system suite, or a team demo, that walk now refuses, besides your tests.
+
+**Overlaps by file.** None.
+
+### A. The specification: the dispatch paragraph's instance, the names in a typecase clause, an implemented method's left-out types, the export section's note 2 and its rule for methods, and the sentences that runs 2 and 3 made false (R-770, with review-queue items 3, 593 and 551)
+
+**The mission.** Run 4's rung of the specification, the batch's only one, on run 3's landed tree. The review queue's triage of 2026-12-08 settled two passages: the dispatch paragraph states the POPL 2019 rule for the statically chosen declaration too (item 3, P-48), and the `typecase` chapter states the typed names inside a clause, which every part of the tree binds (item 593, P-95). Item 551's rule, that a method takes the types it leaves out from the declaration it implements, is stated, as rungs C and H build it. R-770 (item 636, reviewed): the export section's note 2 is revised to the team's 2012 rule, and its expected-failure test becomes a test of the right refusal; beside it, the export rule's sentence on methods is stated only after a probe of what each path does, and goes to the curator if both readings remain (the curator's list). And the sentences that runs 2 and 3 made false, which their rungs reported, are rewritten.
+
+**The decisions this rung builds.** P-48; P-26; P-95; P-182; P-124; P-180. Section 3's forks X3 and A1.
+
+**What you build, in order.** Each change of the specification is in the revision form, with its entry in Appendix I (P-95). The gather builds the specification once and runs its examples (P-124).
+1. **R-770, note 2 and its test.** The test: promote `compiler_tests/XXXApiFunctionalMethodOfComprisedObject` to a refusal test, its keys rewritten to the export check's refusal, which the team's 2012 rule makes right (`9f26d81d64`, `aadfc4befe`; `reviews/bodiless-export-636-archaeology-2026-12-08.md`). The text: note 2 of the export section (`basic/components/source-code.tex:461-467`) revised to that rule: a component's method without a body does not satisfy an api's method that is not `abstract`.
+2. **The export rule's sentence on methods** (fork A1). First a probe: a component's method declared at a wider type than its api's declaration of it, compiled and walked, each path's verdict and run; and the team's 2012 commits on the cover (`git log` of `ExportChecker.scala` in 2012) read for any word on methods. If one reading remains, state it in the export section, with its entry; if both remain, write no sentence and give the question with both readings and the probe's runs, a decision not taken (`reviews/batch-38c-review.md`, Part 1, finding 3).
+3. **Item 3, the dispatch paragraph.** The text: `basic/overloading.tex:316-335` and `appendices/changes.tex:3438-3446` keep "the instance inferred for the declaration that the static call selected"; state the POPL 2019 rule for the statically chosen declaration too, under which a declaration that dispatch picks takes its bound under the call's static type (P-48; `compile-ladder/rung-spec-overloading/decision-record.md`, section 5). Neither path runs either rule yet: say so (R-538).
+4. **Item 593, names in a `typecase` clause.** The text: the chapter's grammar (`basic/expressions/typecase.tex:60-74`) has no names in a clause; state the typed names inside a clause, as `Library/List.fss:94` writes them, with an Appendix I entry.
+5. **Item 551, an implemented method's left-out types.** The text: state the rule, in the chapter on methods, beside the team's two printed examples of the shape (`Specification-1.0-frozen/basic/traits.tex:536-544`, `objects.tex:224-231`); rewrite Appendix I's entry on a parameter's left-out type (`appendices/changes.tex:4139`, `:4163`, R-405's) to what rungs C and H build, the function's half still refused.
+6. **The sentences of runs 2 and 3.** Each sentence that a rung of runs 2 and 3 reported as made false (their `record.md`, "Specification"), rewritten to the words that make it true, among them `appendices/changes.tex` at rows 963, 511 and 395, 957, 962, 786, 446 and 773, `basic/expressions/ranges.tex:59` and `basic/inference.tex:502`, and the overloading chapter's "Passages not yet revised" (`appendices/changes.tex:6842`), where item 9 and item 356 settle a question that it lists. A sentence that no landing made false stays.
+
+**The stages.** None: your edits are in the specification and one test. List your files (`STAGE_BLIND`).
+
+**Rows.** The gather closes R-770 through `ledger.py close`; no row for items 3, 593 and 551's text (the triage).
+
+**Specification.** You edit it: list each sentence that you change, before and after, by file and line.
+
+**For the landing.** FACTS entries that name your rows: F-372 (R-770). Quote in `record.md` each sentence of FACTS that names a passage that you rewrite, with the words that make it true; edit no FACTS entry.
+
+**Files.** `Specification/` (every file that your steps name), `compiler_tests/XXXApiFunctionalMethodOfComprisedObject` and its promoted name, and the probe's programs, kept beside your report. Not: the code, the library and the other tests, rungs E's, C's and H's; microGPT.
+
+**Reserved points.** A model line: none. An example of the specification whose verdict changes; a sentence of the specification that names a rule that no path builds.
+
+**Overlaps by file.** None.
+
 ### The rule the rungs keep, and how they meet
 
 - **Run 1.** No two rungs edit one file of the code, the library or the tests. No rung edits the specification. G edits the code generator's `CodeGen.java`; P its `OverloadSet.java`; L the library, and the checker's exclusion test only for fork L1; K the checker's other files and one class of its index.
-- **Run 2.** S alone. It edits `Specification/appendices/changes.tex` at `:1738-1740`. Its section is read again on run 1's landed tree before the launch.
+- **Run 2.** No two rungs edit one file of the code, the library or the tests. S alone edits the specification, `Specification/appendices/changes.tex` at `:1738-1740`. S edits the code generator and the run time; N the checker's numeral sites; W walk's evaluator and values; B the shared phases' two files, the library's `List` and `CastError`, and `simpleChar.java`. N, W and B report the sentences that their fixes make false, which rung A rewrites in run 4. Its sections are read again on run 1's landed tree before the launch.
+- **Run 3.** No two rungs edit one file of the code, the library or the tests. No rung edits the specification; each reports the sentences that its fix makes false, which rung A rewrites in run 4. D edits the code generator and the class loader's size; O the checker's overloading files, the count stage's shadow copy of `StaticChecker.java` and `strToFloat`'s base; T walk's transactions, its cells and `forTryAtomicExpr`; V walk's `OverloadedFunction.java`, `LHSEvaluator.java` and its names of native objects. Its sections are read again on run 2's landed tree before the launch.
+- **Run 4.** No two rungs edit one file of the code, the library or the tests. A alone edits the specification. E edits the code generator and the run time's tasks; C the checker's files of declarations and the disambiguator; H walk's `Evaluator.java`, `MethodClosure.java` and `Constructor.java`; A the specification and R-770's test. E, C and H give the sentences that their fixes make false in their reports, for the batch after. Its sections are read again on run 3's landed tree before the launch.
 - The gather's order is the script's: of two rungs that share a file, the one whose lowest edited line is lower goes first (`climb-batch-workflow.md`, "Gather", "The order").
 - If a rung's cause lies in a member that another rung names, it reports it and builds its repair outside it.
-- **They meet on the merged tree:** the suites, the atomic runs and the two stages; the gather's demos; the commit stage's microGPT quick checks; and the ladder's run after the landing, which shows a matrix program past P's and G's walls together.
+- **They meet on the merged tree:** the suites, the atomic runs and the two stages; the gather's demos; the commit stage's microGPT quick checks; and the ladder's run after each landing, which shows a matrix program past P's and G's walls together after run 1. In run 2, N and W build one rule on two paths and meet in no file; in run 3, D and T build item 635 on two paths; in run 4, C and H build the triage's answers on two paths, E and H item 562's.
 
 ## 5. The candidates, and what waits
 
@@ -531,22 +1287,28 @@ The planner's brief, piece by piece, with its home here.
 - **PLAN first:** `2469cae745`, phase 4's step 2 rewritten to this target, R-1173 out of step 3 and of phase 5's paragraph, the timing and the milestone's own tests out at his words; each old line word for word in `PLAN-history.md`, "Moved at his go for climb batch 39's target, 2026-12-08".
 - **The seven rows, P-180's, the probes' and C5's:** sections 1 and 4, and "The rows, one by one" below.
 - **Left out, each with one line:** "Left out, each with its home" below; section 2, "What the batch leaves out".
-- **Rungs by file, no two rungs of a run on one file, four rungs a run, what each run rests on:** section 4 and its rule; fork X1; section 2, "The two runs".
+- **Rungs by file, no two rungs of a run on one file, four rungs a run, what each run rests on:** section 4 and its rule; fork X1; section 2, "The four runs".
 - **For each row: its test, its fix with today's file and function, the tests whose asserts change, its close, the specification's sentences, the FACTS entries and skill passages for the landing, its ladder programs before and after:** each rung's section; section 6, "For the record-landing workflow" and "For the skill writer".
 - **Probes:** section 9; its programs in `compile-ladder/plan-39/probes/rung-causes/`.
 - **The forks:** section 3; one consequential, at its default.
 - **The briefings, the generator and the section on how it is run:** section 1; `compile-ladder/plan-39/manifest/`; section 6.
 - **The curator's section:** section 2.
 - **The two lists for the coordinator:** section 8.
+- **The coordinator's amendment, PLAN's list beside the target:** runs 2 to 4 (sections 1 to 4; section 2, "The go" and "The four runs"); PLAN's step 2 naming the list, with its moved lines in `PLAN-history.md`, "Climb batch 39 takes his list beside its target, 2026-12-08"; the generator run by run (section 6); the items left out with their reasons, below.
 
 ### The rows, one by one
 
 - **The target:** R-1169, R-643 and R-1170 (G); R-1054 (P); R-1234 (G, fork X1); R-1171 and R-1173 (S).
 - **By P-180, one mechanism with a target row:** R-1281 and R-1280 (G, after R-1234), R-1140 (G, after R-1170), R-1278 (P), R-983 (S, with R-1335).
-- **The probes of 2026-12-08:** R-1332 (K); R-1333 and R-1335 (S); R-1334, R-1336, R-1337 and R-1338 left out.
+- **The probes of 2026-12-08:** R-1332 (K); R-1333 and R-1335 (S); R-1334 (N, from PLAN's list); R-1336, R-1337 and R-1338 left out.
 - **C5's findings, at his word of 19:5x UTC:** R-1343 and R-1342 (L); R-837, R-1174, R-1341 and R-1339 (K); R-405, R-1340, R-1181 and R-13 left out; the elementwise operations by rank, no row, left out.
 - **By P-180, in a file that a rung edits and needing no decision:** R-1263 (L).
 - **PLAN's other walls of step 2:** R-1278 and R-1280 taken as above; R-1172, R-1279, R-1161 and R-995 left out.
+- **PLAN's list beside the target, at his word of 07:49 UTC:**
+  - the numerals at their places: R-1151, R-1295, R-978, R-963, R-1324, R-1325, R-1326, R-1327, R-1328 and R-1334 (N); R-49, R-511, R-1296, R-1025, R-395, R-1249, R-977, R-510, R-1319, R-1320, R-1321, R-1322, R-1323 and R-1211 (W), with R-1317 run once after; R-980 and R-1316 (N and W, each its path's half); R-1318 and R-1330 (B); R-1329 (D, after N's rule);
+  - the transactions: R-641 (D); R-985 and R-952 with the skipped bookkeeping (T);
+  - R-770 with the export rule's probe (A); R-1130 closed (D); `ExclusionOracle` (O); R-1314 (V) with R-871 (O); R-1332's test, run 1's K;
+  - the triage's fixes: the checker's 13 items as R-773 with item 177, item 463, R-786, R-1037, R-980, R-1082, R-941, R-405's method half, R-1064, R-446, item 455 and items 34 and 461 (O and C; R-980 N's; R-1174 of item 579 run 1's K); walk's 6 as R-894, R-1211, R-746, item 539 with R-323, items 466 and 469 (V, W and H); the code generator's and the run time's 5 as R-957, item 501 with R-987, R-876 and item 562's R-1040, R-1041, R-1042 and R-890 (D, E and H; items 504 and 510 left out); the library's 4 as R-799, item 278 and R-857 (B; item 31 left out); the specification's 2 as items 3 and 593 (A); the tests' none of its own; the process's item 629 left out.
 
 ### Rows filed by plan
 
@@ -554,18 +1316,22 @@ None. Rung L files the checker's refusal of the sized scalar operators as `NEW-L
 
 ### Left out, each with its home
 
-- **R-405** (an untyped parameter): the specification asks for the type to be inferred and describes no rule; a design. Home: the checker's design rows.
+- **R-405's function half** (an untyped parameter of a function): the specification asks for the type to be inferred and describes no rule; a design. Home: the checker's design rows. Its method half is C's, H's and A's.
 - **R-1340** (C5's helper typed `Any` under the count): cause not found; a probe first. Home: C5's follow-up.
 - **R-1181 and R-13** (an import alias that binds nothing): the parser, off the model's path. Home: the batch after.
 - **C5's elementwise operations by rank** (no row): P-27's work, a design of its own. Home: the array design's preparation.
-- **R-1334** (an array literal of numerals in a typed tuple): its fix is R-1151's, the numerals at their places. Home: PLAN's "beside" list, the numerals' rungs.
 - **R-1336** (a naked call inside an object runs the shadowed top-level function): not traced; no rung edits its file. Home: the checker's rows.
-- **R-1337 and R-1338** (walk): no rung edits walk. Home: PLAN's walk line.
+- **R-1337 and R-1338** (walk): not on his list; a generic method's size arithmetic at construction and an arity check at load, each a mechanism of its own outside the walk rungs' sites. Home: PLAN's walk line.
 - **R-1172** (`File` against `FileSupport`): not this target; no rung edits `FileSupport.fsi`. Home: PLAN's step 2.
 - **R-1279** (a tuple's run-time type named `ConcreteTuple`): not traced (`NEGATIVE-BOUNDED`); no rung of run 1 edits the class loader. Home: PLAN's step 2.
 - **R-1161** (`Array2`'s `shift`): its fix chooses `shift`'s declared type, which the row leaves open. Home: PLAN's step 2.
 - **R-995** (a carried type's second name): no program shows it. Home: PLAN's step 2.
-- **PLAN's list "Into climb batch 39, beside its target"**: not this target; each item stays on that list.
+- **R-1317's cells of a typed value in a join** (the audit's kind 1): they need the static types of values, which walk gains when it runs the checker (P-12). Home: Q-walk; W narrows the row.
+- **R-387** (walk's unconverted return, the walk half of items 34 and 461): the same wait, as the triage says. Home: Q-walk.
+- **Items 504 and 510, strong atomicity** (R-948, R-984): the triage leaves the way to the repair's design with its cost measured, and a lock at plain writes would touch microGPT's speed; item 635's answer keeps a captured local's check until item 510. Home: the review queue, item 510.
+- **Item 31** (the vocabulary's copying functions at `Number` alone): microGPT's vocabulary under `explorations/`, which no rung edits; no run shows it. Home: phase 5, the model's own types under the checker.
+- **Item 629** (to the learning file): the review queue's upkeep. Home: the coordinator.
+- **The triage's library tests of item 463**, `library_tests/IntLiteralArithRung7.fss` and `IntLiteralRung6.fss`: deleted at `a26e74f5c8` (2026-11-09); C greps for another such declaration.
 - **The model's own types under the checker** (F-58, no row): phase 5.
 - **A fix in a tool under `explorations/`:** none needed. The ladder's script already links (`1a06e1754e`).
 
@@ -601,6 +1367,17 @@ Each rung lists in its report the open rows that cite the files it edits and say
   - `ExportChecker.scala`: R-769, R-835, R-836 and R-1264, the export check's other rules, each its own; R-834 (`CONTESTED`); R-844 and R-770, the specification's export text, R-770 PLAN's item 636.
   - `Thunker.scala`, `FieldGetterMethod.java` and `ApiTypeExtractor.scala`: no other open row.
 - **The checker's files of fork L1** (`OverloadingChecker.scala`, `OverloadingOracle.scala`, `TypeSchemaAnalyzer.scala`), only where L edits them: R-817, R-835, R-1304, R-1073, R-545, R-813, R-814, R-894, R-918, R-1096, R-546, R-1048, R-853; each a rule or a stage of its own, and R-545 and R-894 `CONTESTED`.
+- **The files of runs 2 to 4,** read by `ledger.py find --open --all --cites FILE` on `main` at `2a6ea79dc2`, each read again on the tree that its run starts from. Taken rows are each rung's; the rest are listed in its report with their reasons (fork X3).
+  - N: `impls/Misc.scala` (12 open: taken R-963, R-1151, R-1295, R-1327; left R-26, R-82, R-392, R-604, R-1071, R-1239, R-1294, R-1297), `STypeChecker.scala` (R-392 left), `CoercionOracle.scala` (R-1328 taken; R-1131, his design, left); `impls/Functionals.scala` as K's list gives, R-1324, R-1325 and R-1328 now taken.
+  - W: `Evaluator.java` (14 open: R-49 and R-1322 taken; R-746, R-952, R-1040, R-1041 and R-1042 the later walk rungs'; R-29, R-50, R-144, R-480, R-919, R-1085 and R-1164 left), `LHSEvaluator.java` (R-49 and R-1317 taken, R-1151 N's; R-12 and R-104 left), `EvaluatorBase.java` (R-511 and R-1249 taken; 9 left), `values/Numerals.java` (R-980 and R-1319 taken), `values/NonPrimitive.java` (R-1320 taken; 4 left), `values/OverloadedFunction.java` (27 open: R-395 taken, R-1314 V's; the rest walk's overloading, left), `values/Coercions.java` (R-395 and R-1211 taken), `values/FunctionClosure.java` (R-164 and R-430 left).
+  - B: `PhaseOrder.java` (R-1330 taken, R-1295 N's; R-288 left), `PreDisambiguationDesugaringVisitor.java` (R-1318 taken), `Library/List.fss` and `.fsi` (R-799 taken; R-1273 and R-1283, PLAN's library line, R-825, R-843, R-1287, R-71, R-288, R-774, R-1274, R-1321's display, R-1331 left), `simpleChar.java` (R-857 taken; R-912 left).
+  - D: `VarCodeGen.java` (R-641), `MethodInstantiater.java` (R-962 taken; R-408 and R-446, O's, left), `FZZ32.java` (R-962); `CodeGen.java` as section's G list gives, R-957 now taken.
+  - O: `OverloadingChecker.scala` (10 open: R-894 V's; R-545, R-813, R-814, R-817, R-835, R-918, R-1073, R-1096, R-1304 left, as fork L1's list gives), `OverloadingOracle.scala` (R-546, R-1048 left), `TypeSchemaAnalyzer.scala` (R-853 left).
+  - T: `ValueNode.java` (R-985), `ReferenceCell.java` (R-952 taken; R-948, item 510, left), `BaseEnv.java` (R-845, R-1036, R-1176 left), `tasks/BaseTask.java` (R-952).
+  - V: `LanguageTypes.java` (R-272 left), `ObjectPrims.java` (none).
+  - E: `ParallelismAnalyzer.java` (R-987 taken; R-982 left), `runtimeSystem/BaseTask.java` (R-876 taken; R-640 left), `LabelExit.java` (none).
+  - C: `TypeWellFormedChecker.scala` (R-776, R-1010, R-1063, R-1202 left), `staticenv/STypeEnv.scala` (R-405's method half taken; R-604, R-837 K's, R-1032, R-1213 left), `TypeDisambiguator.java` (R-1064 taken; R-781 left).
+  - H: `values/MethodClosure.java` (R-864 left), `values/Constructor.java` (14 open, walk's generic methods and overrides, PLAN's walk line, left).
 
 ## 6. How it is run
 
@@ -608,18 +1385,18 @@ The batch runs on the workflow of climb batches 22 to 38c: `coordinator/climb-ba
 
 ### The generator
 
-`compile-ladder/plan-39/manifest/` is made from `compile-ladder/plan-38/manifest/` for this record: `lists39.py` holds the briefings of section 1, `gen39.py --run 1|2` writes a run's block from the record, and `check39.js --run 1|2` checks the block in a scratch copy of the script and, with `--write`, splices it.
+`compile-ladder/plan-39/manifest/` is made from `compile-ladder/plan-38/manifest/` for this record: `lists39.py` holds the briefings of section 1, `gen39.py --run 1|2|3|4` writes a run's block from the record, and `check39.js --run 1|2|3|4` checks the block in a scratch copy of the script and, with `--write`, splices it.
 
-- run 1: `BATCH` `39`, the folder `compile-ladder/climb-batch-39/`, the rungs G, P, L, K in that order; run 2: `BATCH` `39b`, `compile-ladder/climb-batch-39b/`, the rung S;
+- run 1: `BATCH` `39`, the folder `compile-ladder/climb-batch-39/`, the rungs G, P, L, K in that order; run 2: `BATCH` `39b`, `compile-ladder/climb-batch-39b/`, the rungs S, N, W, B; run 3: `BATCH` `39c`, `compile-ladder/climb-batch-39c/`, the rungs D, O, T, V; run 4: `BATCH` `39d`, `compile-ladder/climb-batch-39d/`, the rungs E, C, H, A;
 - no `landsOnlyWith`;
 - the briefings and checks of section 1, with their reasons; no key holds a backtick, a backslash or a double quote;
 - no rung declaring a count, a crash or a move;
-- G, P and S `STAGE_BLIND`; L and K naming the two stages in a step of their sections, with the checker's timing;
+- G, P, S, W, D, T, V, E, H and A `STAGE_BLIND`; L, K, N, B, O and C naming the two stages in a step of their sections, all but B with the checker's timing;
 - section 4's characters: ASCII only.
 
 ### What every agent reads first
 
-**Run 1.** This run is climb batch 39, the first of the two runs of the record CLIMB-BATCH-39.md: the walls under the one library on microGPT's path, toward the first milestone, a matrix and the library's DOT compiled on the one library in a landed tree, under the gate, with the forms that the C5 draft met in the library and the checker. Its rungs:
+**Run 1.** This run is climb batch 39, the first of the four runs of the record CLIMB-BATCH-39.md: the walls under the one library on microGPT's path, toward the first milestone, a matrix and the library's DOT compiled on the one library in a landed tree, under the gate, with the forms that the C5 draft met in the library and the checker. Its rungs:
 
 - G, the code generator's generic methods and inherited bridges;
 - P, a dispatch method's arm for a pair;
@@ -628,11 +1405,32 @@ The batch runs on the workflow of climb batches 22 to 38c: `coordinator/climb-ba
 
 A request that stands before your brief and does not name your rung is not yours to act on, and it goes into no result of yours. If work of your own role on this rung exists when you start, an earlier launch of your role worked this rung: read the branch's log and the uncommitted files, run nothing again whose log is whole, and say in your report that two launches worked the rung. Each rung holds two to seven rows, each a wall of the compiled path or a refusal of the checker with its cause read: take them one at a time, each with its test first, failing on the base, and its own commit, and report a row that turns out not to be small instead of widening its fix. A test file that you write holds one comment line, which says what the test checks. No two rungs edit one file of the code, the library or the tests, and no rung edits the specification. L and K run the count stage and the distance stage once, with the checker's timing; G and P run neither. G and P run their rows' ladder programs after their fixes, as their sections say. No rung runs the team demos or the microGPT checks: the gather runs the demos on the merged tree, and the commit stage the microGPT quick checks, which stay 7 of 7; microGPT and its helper files change no line. For each reserved point of a rung's section, the rung's skeptic runs one program on the base's code and on the rung's, whatever the worker's report says. The gather applies the rungs in the script's order, expected G, P, L, K, and builds the specification once.
 
-**Run 2.** This run is climb batch 39b, the second of the two runs of the record CLIMB-BATCH-39.md, after climb batch 39, which landed rungs G, P, L and K. Its rung:
+**Run 2.** This run is climb batch 39b, the second of the four runs of the record CLIMB-BATCH-39.md, after climb batch 39, which landed rungs G, P, L and K: the target's last rung, and beside it, by the curator's word, the numerals at their places on both paths. Its rungs:
 
-- S, the pair subscript, a size made at run time, a closure's capture and a generic cover.
+- S, the pair subscript, a size made at run time, a closure's capture and a generic cover;
+- N, the checker's numerals at their places;
+- W, walk's numerals at their places;
+- B, the numerals' shared phases and the library's three.
 
-A request that stands before your brief and does not name your rung is not yours to act on, and it goes into no result of yours. If work of your own role on this rung exists when you start, an earlier launch of your role worked this rung: read the branch's log and the uncommitted files, run nothing again whose log is whole, and say in your report that two launches worked the rung. The rung holds five rows, each a wall of the compiled path with its cause read: take them one at a time, each with its test first, failing on the base, and its own commit, and report a row that turns out not to be small instead of widening its fix. A test file that you write holds one comment line, which says what the test checks. S alone edits Appendix I of the specification, at its own lines, as its section says. S runs neither the count stage nor the distance stage, and runs its rows' ladder programs after its fixes, as its section says. No rung runs the team demos or the microGPT checks: the gather runs the demos on the merged tree, and the commit stage the microGPT quick checks, which stay 7 of 7; microGPT and its helper files change no line. For each reserved point of the rung's section, the rung's skeptic runs one program on the base's code and on the rung's, whatever the worker's report says. The gather applies the rung, expected S, and builds the specification once.
+A request that stands before your brief and does not name your rung is not yours to act on, and it goes into no result of yours. If work of your own role on this rung exists when you start, an earlier launch of your role worked this rung: read the branch's log and the uncommitted files, run nothing again whose log is whole, and say in your report that two launches worked the rung. Each rung holds four to sixteen rows, each a wall of the compiled path, a departure of walk or the checker from the rule, or a fix that the review queue's triage settled, with its cause read: take them one at a time, each with its test first, failing on the base, and its own commit, and report a row that turns out not to be small instead of widening its fix. A test file that you write holds one comment line, which says what the test checks. No two rungs edit one file of the code, the library or the tests. S alone edits Appendix I of the specification, at its own lines, as its section says; N, W and B report the sentences that their fixes make false. N and B run the count stage and the distance stage once, N with the checker's timing; S and W run neither. S runs its rows' ladder programs after its fixes, as its section says. No rung runs the team demos or the microGPT checks: the gather runs the demos on the merged tree, and the commit stage the microGPT quick checks, which stay 7 of 7; microGPT and its helper files change no line. For each reserved point of a rung's section, the rung's skeptic runs one program on the base's code and on the rung's, whatever the worker's report says. The gather applies the rungs in the script's order, expected S, N, W, B, and builds the specification once.
+
+**Run 3.** This run is climb batch 39c, the third of the four runs of the record CLIMB-BATCH-39.md, after climb batch 39b, which landed rungs S, N, W and B: the transactions on both paths, and the review queue's triage's answers on overloading and walk's names, by the curator's word beside the target. Its rungs:
+
+- D, the code generator's transaction check, a numeral's one value and a size read as a value;
+- O, the checker's overloading;
+- T, walk's transactions;
+- V, walk's overloading checks and the names of its native objects.
+
+A request that stands before your brief and does not name your rung is not yours to act on, and it goes into no result of yours. If work of your own role on this rung exists when you start, an earlier launch of your role worked this rung: read the branch's log and the uncommitted files, run nothing again whose log is whole, and say in your report that two launches worked the rung. Each rung holds two to six rows or settled answers, each a defect with its cause read: take them one at a time, each with its test first, failing on the base, and its own commit, and report a row that turns out not to be small instead of widening its fix. A test file that you write holds one comment line, which says what the test checks. No two rungs edit one file of the code, the library or the tests, and no rung edits the specification; each reports the sentences that its fix makes false. O runs the count stage and the distance stage once, with the checker's timing; D, T and V run neither. No rung runs the team demos or the microGPT checks: the gather runs the demos on the merged tree, and the commit stage the microGPT quick checks, which stay 7 of 7; microGPT and its helper files change no line. For each reserved point of a rung's section, the rung's skeptic runs one program on the base's code and on the rung's, whatever the worker's report says. The gather applies the rungs in the script's order, expected D, O, T, V, and builds the specification once.
+
+**Run 4.** This run is climb batch 39d, the last of the four runs of the record CLIMB-BATCH-39.md, after climb batch 39c, which landed rungs D, O, T and V: the review queue's triage's answers on exits, tasks, declarations and walk's rules, and the specification's sentences, by the curator's word beside the target. Its rungs:
+
+- E, the code generator's exits, finally clauses and tasks;
+- C, the checker's declarations that the triage settled;
+- H, walk's rules that the triage settled;
+- A, the specification.
+
+A request that stands before your brief and does not name your rung is not yours to act on, and it goes into no result of yours. If work of your own role on this rung exists when you start, an earlier launch of your role worked this rung: read the branch's log and the uncommitted files, run nothing again whose log is whole, and say in your report that two launches worked the rung. Each rung holds four to seven rows or settled answers, each a defect with its cause read or a passage of the specification: take them one at a time, each with its test first, failing on the base, where it is code, and its own commit, and report a row that turns out not to be small instead of widening its fix. A test file that you write holds one comment line, which says what the test checks. No two rungs edit one file of the code, the library or the tests. A alone edits the specification, as its section says; E, C and H give the sentences that their fixes make false in their reports. C runs the count stage and the distance stage once, with the checker's timing; E, H and A run neither. No rung runs the team demos or the microGPT checks: the gather runs the demos on the merged tree, and the commit stage the microGPT quick checks, which stay 7 of 7; microGPT and its helper files change no line. For each reserved point of a rung's section, the rung's skeptic runs one program on the base's code and on the rung's, whatever the worker's report says. The gather applies the rungs in the script's order, expected E, C, H, A, and builds the specification once.
 
 ### Before the launch
 
@@ -640,7 +1438,7 @@ The coordinator, for run 1:
 
 1. **The curator's go** for the launch, after his weekly reset (`coordinator/BOOT.md`). The Fable review of this record comes before it, at his go of 19:33 UTC (`references/batch.md`, "The go").
 2. **The check of this record by a fresh reader on Fable,** its changes in place.
-3. **The generator** for `--run 1`, its checks and the splice, as the manual's "Before the launch", step 4, gives them; the keys checked with `python3 -B explorations/compile-ladder/plan-39/manifest/lists39.py --run 1`. The base is `main`'s head after that commit. At the planner's commit, `lists39.py` gives "bad lists 0" for both runs, `gen39.py --run 1` and `--run 2` each write their block into a scratch folder (`OUT39`), and `check39.js` gives run 1 "problems: 0" and run 2 one, the gate's comparand, which names climb batch 38c's gate until run 1 lands. Run the generator and the check for each run again before its launch, and splice with `--write` then.
+3. **The generator** for `--run 1`, its checks and the splice, as the manual's "Before the launch", step 4, gives them; the keys checked with `python3 -B explorations/compile-ladder/plan-39/manifest/lists39.py --run 1`. The base is `main`'s head after that commit. At the amendment's commit, `lists39.py` gives "bad lists 0" for all four runs, `gen39.py --run 1` to `--run 4` each write their block into a scratch folder (`OUT39`), and `check39.js` gives run 1 "problems: 0", its block spliced with `--write`, and runs 2 to 4 one each, the gate's comparand, which names climb batch 38c's gate until the run before lands. Run the generator and the check for each run again before its launch, and splice with `--write` then.
 4. **The base build:** `/home/user/fortress-base39`, built at `690f0eaa69` for the ladder's run (`compile-ladder/plan-39/probes/ladder.md`, section 1), serves, since `main`'s original tree has not changed since that commit (`git log --oneline 690f0eaa69..<base> -- . ':!explorations' ':!docs' ':!.claude' ':!research'` printing nothing), with its trial seed (the manual's step 3). Its caches hold the ladder's programs, compiled and walked, and the one library's fourteen jars in `caches-one`, which the rungs' seeded worktrees inherit. If the check prints a commit, build a new base build at the base.
 5. **The gate's comparand:** climb batch 38c's, which `last_landed_summary` names.
 6. **The disk:** 10 GiB or more free for four rungs; `git status --porcelain` empty in the main tree; the probe worktree `/home/user/fortress-plan39` removed, which `git worktree list` showed done at the check of this record.
@@ -648,6 +1446,8 @@ The coordinator, for run 1:
 8. **Check-ins** for about 9 hours, 11 if the table's minutes hold (section 2, "Cost and time"), 45 minutes apart; the check-in file `<scratchpad>/batch39/checkins.txt`.
 
 After run 1's landing and its post-batch review: the ladder run again on the landed build, as the curator asked, and its count reported to him; section S and "The rule the rungs keep" read again against the landed tree, with what run 1 changed in S's files (`CodeGen.java`, G's; `OverloadSet.java`, P's) and the walls that the ladder now shows behind R-1054 and R-1234; any row of run 2 that run 1 closed or rewrote; the steps that run 1's review routes to S, folded into its section; a base build at run 1's landing; the generator's block for `--run 2`, checked and spliced; then steps 6 to 8 with 5.5 GiB free and check-ins for about 8 hours.
+
+After run 2's landing and its review, and again after run 3's: the ladder run again; the next run's sections and "The rule the rungs keep" read again against the landed tree, each place that a section cites in a file of the run before (`CodeGen.java`, S's and D's; `Evaluator.java`, W's and T's; `impls/Functionals.scala` and `Misc.scala`, N's and O's) found by its member; any row that the run before closed or rewrote; the steps that its review routes, folded in; the sentences that runs 2 and 3 reported, gathered for rung A from their `record.md` files before run 4; a base build at the landing; the generator's block for the next run, checked and spliced; then steps 6 to 8 with 10 GiB free and check-ins for about 8 hours.
 
 ### The launch arguments
 
@@ -663,21 +1463,25 @@ The comparands for run 1 are climb batch 38c's, in `compile-ladder/climb-batch-3
 - Step 7, the interpreter's suite on the compiled path: no rung declares a program leaving its list; a test that a rung adds to `tests/` and that passes compiled joins it.
 - The checker count: 0; the distance: 0, `#crash none`; reported, never red.
 - The team demos at the gather. microGPT's quick pair at the commit stage, 7 of 7 each.
-- For run 2 the comparands are run 1's gate. `testFast`'s compiler track gains S's tests and promotions, and its onelibrary track S's.
+- For run 2 the comparands are run 1's gate. `testFast`'s compiler track gains S's, N's and B's tests and promotions, and its onelibrary track S's and N's; `testSystem` W's and B's walk tests.
+- For run 3 the comparands are run 2's gate. `testFast`'s compiler track gains D's and O's tests and promotions, and its onelibrary track D's and O's; `testSystem` T's and V's walk tests.
+- For run 4 the comparands are run 3's gate. `testFast`'s compiler track gains E's, C's and A's tests and promotions; `testSystem` H's and C's walk tests.
 
 ### The ledger
 
 New rows go into the ledger only through `ledger.py add`, by the gather.
 
 - **Run 1, closed:** 1169, 643, 1170 and 1234, and 1140, 1281 and 1280 where their tests pass (G); 1054, and 1278 where its test passes (P); 1343, 1342 and 1263, and `NEW-L-1` added, closed where its repair lands (L); 837, 1174, 1341, 1339 and 1332 (K).
-- **Run 2, closed:** 1171, 1173, 1335, 983 and 1333 (S).
+- **Run 2, closed:** 1171, 1173, 1335, 983 and 1333 (S); 1151, 1295, 978, 963, 1324, 1325, 1326, 1327, 1328 and 1334 (N); 49, 511, 1296, 1025, 395, 1249, 977, 510, 1319, 1320, 1321, 1322, 1323 and 1211, and 1317 where every cell closes (W); 980 and 1316 where N's and W's halves both land; 1318, 1330, 799 and 857 (B).
+- **Run 3, closed:** 641, 957, 962, 1329 and 1130 (D); 786, 1037, 871 and 446 (O); 985 and 952 (T); 894 and 1314 (V), and R-323's whole new line.
+- **Run 4, closed:** 1041, 890, 987 and 876 (E); 1064, 773 where its call is refused, and 1082 and 941 where C's and H's halves both land (C, H); 746, 1040 and 1042 (H); 770 (A). R-405 stays open for its function half, its line rewritten.
 - A row that its rung reports not small stays open, with the rung's whole new line.
 
 ### After the landing
 
 - **The ladder** run again on each landed build (`compile-ladder/plan-38/probes/ladder.sh`, linking since `1a06e1754e`), its count and its walls reported to the curator: how far the batch reached toward the milestone.
 - **PLAN:** phase 4's line for each run, and "Next"; step 2's walls cut to what the batch leaves.
-- **The review queue:** consequential forks only, by the queue's head: fork K1, at its default.
+- **The review queue:** consequential forks only, by the queue's head: fork K1, at its default; after run 4, rung A's question on the export rule's sentence for methods, if both readings remained (fork A1).
 - **The post-batch review** of each run.
 
 ### For the record-landing workflow
@@ -685,9 +1489,11 @@ New rows go into the ledger only through `ledger.py add`, by the gather.
 No rung edits a FACTS or POSITIONS entry. After each run, these name a closed row as open or state a departure that the run removes:
 
 - **After run 1:** F-443 (G, R-643, R-1140, R-1280; P, R-1278); F-451 (G, R-643's kind at `scale`; P, R-1054); F-436 (G, R-1170, R-1140, R-1281, its limits); F-378 (P, R-1054); F-449 and F-450 (P, R-1054 stopping a run); F-282 (K, R-1332, its limit "read in the code ... and no run shows it"); F-370 (K, R-1341).
-- **After run 2:** F-129, F-181, F-270, F-377 and F-450 (S, R-1173); F-378 and F-451 (S, R-1171, R-1335); F-393 (S, R-983); F-444 (S, R-1333).
+- **After run 2:** F-129, F-181, F-270, F-377 and F-450 (S, R-1173); F-378 and F-451 (S, R-1171, R-1335); F-393 (S, R-983); F-444 (S, R-1333); F-443 and F-448 (N, R-1151, R-1295; B, R-1330), F-342 (N, R-963, R-980; W, R-1296), F-368 (N, R-1334; W, R-49, R-1025, R-1323); F-137, F-228, F-128 and F-92 (W, R-511, R-1249, R-510, R-395, R-1211); F-251 (B, R-799), F-307 (B, R-857).
+- **After run 3:** F-12, F-358 and F-374 (D, R-641), F-347 (D, R-957), F-129 and F-140 (D, R-962); F-258, F-277, F-372, F-27, F-446 and F-69 (O, R-786, R-1037, R-871, R-446); F-318 and F-274 (V, R-894, R-1314).
+- **After run 4:** F-315, F-373, F-401 and F-350 (E, R-890, R-1041, R-987); F-255, F-388, F-395, F-266, F-370, F-371, F-382 and F-417 (C, R-773, R-1082, R-405, R-1064); F-239 (H, R-746); F-372 (A, R-770).
 
-P-27, P-41, P-51, P-157, P-180 and P-182 stay true.
+P-27, P-41, P-51, P-157, P-180 and P-182 stay true; so do the positions that runs 2 to 4 build (P-12, P-40, P-45, P-46, P-48, P-74, P-76, P-151, P-156, P-161, P-167, P-173, P-174, P-175 and P-176).
 
 ### For the skill writer: the passages of `fortress-repo` this batch makes false or needless
 
@@ -695,6 +1501,9 @@ The batch writes no skill text. After each landing, the record-landing workflow'
 
 - After run 1: `references/compiler.md`, "Traps of the compiled path", the tuple forms: "an object's method overloaded at a pair and at another type fails the JVM's verification (ledger R-1054). Give the two methods two names;" Goes (P).
 - After run 2: `references/compiler.md`, "The checker's gaps", the bullet on a `comprises` clause at a `where`-clause variable: "Where the variable is a size, a compiled call that passes a value of such a trait where a listed type is expected fails the JVM's verification (ledger R-1173)." Rewritten to what S builds (S).
+- After run 2, by its rows (N, W): `references/compiler.md`, the numerals' bullets on a `typecase`'s selector (R-963) and on a radix-point numeral at no type (R-980); `references/interpreter.md`, the bullets on R-980, "Walk does not promote the elements of a tuple or varargs" (R-395, R-511, R-1211, R-1249) and R-1025's array literal assigned; `references/library.md`, the pairs' order beside R-1211. Each goes or is rewritten to what lands.
+- After run 3 (D, O, V): `references/compiler.md`, the bullets on R-957's numeral at a generic place, R-962's `java.lang.Error`, R-786's bounds and R-1037's redeclaration; `references/interpreter.md`, R-962's `ZZ64` (which stays for R-387) and R-894's generic inside a functional method's domain.
+- After run 4 (E, C, H): `references/compiler.md`, the bullets on R-890's `finally`, R-1041's `LabelExit`, R-1082's number type as a value, R-773's conditional extension and R-1064's tuple arm; `references/interpreter.md`, R-746's `Maybe` as an `if` condition; `references/revival-changes.md`, "Write every parameter type" (R-405, its method half) and the `typecase` arm's undefined name (R-1064).
 
 ## 7. Files cited, with their links
 
@@ -711,7 +1520,12 @@ The batch writes no skill text. After each landing, the record-landing workflow'
 - **R-1140's notes** read its cause in `dumpOverloadedMethodChaining`'s `toConsider`, "for `map` not traced". The probe's reading for R-1170 is the forwarding through a later supertrait; R-1140's array, `PrimImmutableArray`, may meet either. G runs it once after its fix.
 - **R-1054's sites** name `RangeInternals`' `FullRange2D` and `FullRange3D` only; the ladder's wall is the same form in `Array2` and `Array3` (the ladder note, section 3, wall 1: "its row names, as one-library sites, only `RangeInternals`"). P's report gives the row's whole new line.
 - **Appendix I cites the old row number:** `Specification/appendices/changes.tex:1740`, "fails the JVM's verification (row~307)": R-307 was split, and the defect is R-1173's (R-307's row: "a call that opens one is R-1173"). S rewrites the sentence.
-- **PLAN's "Into climb batch 39, beside its target"** (phase 4, "Beside the steps", its first sub-list, written at `acc43285f3`, 09:39 UTC): it names numerals, transaction and triage rungs as going into climb batch 39, where his go of 19:33 UTC took the seven rows and his word of 19:5x UTC C5's findings. The planner's PLAN change rewrote step 2 only, as the brief asked; that heading wants the coordinator's word, "for the batch after", or the items' own home.
+- **PLAN's "Into climb batch 39, beside its target"** (phase 4, "Beside the steps", its first sub-list, written at `acc43285f3`, 09:39 UTC): settled by the coordinator's amendment. It is his word of 07:49 UTC, and the batch takes it in runs 2 to 4; step 2 names it, and the paragraph above the list no longer says that no batch is decided for it (`PLAN-history.md`, "Climb batch 39 takes his list beside its target, 2026-12-08").
+- **PLAN's list puts R-1296 in walk's rung; the audit leaves its kind to Q-walk.** The list's walk rung names R-1296; the audit's "What it touches and costs" advises leaving kind 1, R-1296 and R-1317, to walk's use of the checker's types. W takes R-1296's joins of numerals alone, which need no type, and leaves R-1317's typed cells (fork W1).
+- **The triage's item 463 cites two library tests that are gone:** `library_tests/IntLiteralArithRung7.fss:36` and `IntLiteralRung6.fss:42`, deleted at `a26e74f5c8` (2026-11-09). C greps for another such declaration.
+- **The triage's sites by line** (item 460's `Functionals.scala:288-292`, item 466's `ObjectPrims.java:54-66`, item 539's `LHSEvaluator.java:134-140`) moved or stood at other lines at `690f0eaa69`; the rung sections cite each by its member.
+- **R-894's notes** read the checker's refusal as "a check that the specification does not state"; the triage's item 356 reads it as the rule of `source-code.tex:264-265`, so the row becomes walk's defect. V gives its whole new line.
+- **R-323** is rewritten to what R-1023 measures (item 539); V gives its whole new line.
 - **The ladder's script path** in the coordinator's message of 19:5x UTC, `plan-39/probes/ladder.sh`: the script is `compile-ladder/plan-38/probes/ladder.sh`, which the plan-39 note runs unchanged. The record names that path.
 - **R-1342's class** is `design limit (library)`, `NEGATIVE-BOUNDED`, "silent": by P-27 and the library's own `DOT` at `Vector` and `Matrix`, it is a library gap with a known form, and the checker's refusal of that form is a defect of its own (section 9). L's report rewrites the row.
 - **R-1263's row** cites `Library/FortressLibrary.fsi:2653-2655` for `String`'s `||` at `()`, pairs and triples, which are `:2655-2657` at the base. L's close carries it.
@@ -725,7 +1539,7 @@ After this batch, the ladder's walls that stand, in the order of the plan-39 not
 2. The model's own types under the checker (wall 8, no row; F-58): `diag`, the batched product, the four `rows` and `flat` at unsized arrays, phase 5's step 3, with decision D or C5's sized form.
 3. R-537's kind, the two generic `^T` from an api: no gap (F-449); off the list.
 4. R-1172, `File` against `FileSupport`, the loaders: a one-line api fix of `FileSupport.fsi:100` once its `characters` type is chosen by the doc comment beside it.
-5. Beside the ladder: R-1279, R-1161 and R-995 of step 2; C5's R-1340 (a probe), R-405 (a design), R-1181 and R-13 (the parser); the elementwise operations by rank into the library (P-27, a design); and PLAN's "beside" list.
+5. Beside the ladder: R-1279, R-1161 and R-995 of step 2; C5's R-1340 (a probe), R-405's function half (a design), R-1181 and R-13 (the parser); the elementwise operations by rank into the library (P-27, a design); PLAN's "beside" list less its first sub-list, which this batch takes; and the items that this batch leaves out of that sub-list (section 5).
 
 ## 9. The planner's probe
 
