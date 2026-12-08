@@ -721,7 +721,7 @@ runDirLine('skeptic:' + id),
 '    [ -e ' + dir + 'REPORT.md ] || python3 ' + TOOLS + '/journal-text.py --journal "$D"/journal.jsonl --out ' + dir + 'REPORT.md reportText rung:' + rung.id + ' resume:' + rung.id,
 '    [ -e ' + dir + 'record.md ] || python3 ' + TOOLS + '/journal-text.py --journal "$D"/journal.jsonl --out ' + dir + 'record.md recordText rung:' + rung.id + ' resume:' + rung.id,
 '',
-'When the run is resumed after a kill, you run again from your start, with this brief, on what this role\'s earlier launch left: on the branch after the worker\'s last commit, a commit titled "The worker\'s report and record, from the run\'s journal", a commit whose title begins "Skeptic\'s fix:" or "Skeptic\'s trim:", and a commit of SKEPTIC.md, and the files under tmp/' + rung.slug + '/skeptic/ (git log --format="%h %ci %s" ' + BASE + '..HEAD, git status --short, ls -lt tmp/' + rung.slug + '/skeptic/). Take over from them: a fix committed is yours to verify, not to redo, a program whose output is whole is not run again, and test first still holds. That launch\'s transcript is beside yours, under your own label; read it with jq, never whole:',
+'When the run is resumed after a kill, you run again from your start, with this brief, on what this role\'s earlier launch left: on the branch after the worker\'s last commit, a commit titled "The worker\'s report and record, from the run\'s journal", a commit whose title begins "Skeptic\'s fix:" or "Skeptic\'s trim:", and a commit of SKEPTIC.md, and the files under tmp/' + rung.slug + '/skeptic/ (git log --format="%h %ci %s" ' + BASE + '..HEAD, git status --short, ls -lt tmp/' + rung.slug + '/skeptic/). Take over from them: a fix committed is yours to verify, not to redo, a program whose output is whole is not run again, and test first still holds. Where an earlier launch, this run\'s or a launch of the batch before this one whose pushed branch you took over, committed SKEPTIC.md, return its checking in earlierLaunch, read from SKEPTIC.md and, where a judge ruled on its contested fixes or its refusal, from JUDGE.md on the branch: its verdict, its fixes and those it marked contested, the ruling\'s decision and the fixes it reverted. The batch\'s result counts the checking from what you return, and the run\'s journal does not hold a launch that came before it: climb batch 38b\'s relaunch gave rung T no contest and no judge, where its first launch\'s skeptic had contested two fixes and its judge had upheld both (reviews/batch-38b-review.md, Part 1, finding 2). That launch\'s transcript is beside yours, under your own label; read it with jq, never whole:',
 '',
 transcriptsLine(['skeptic:' + id]),
 '',
@@ -935,9 +935,26 @@ const SKEPTIC_SCHEMA = {
     skepticText: { type: 'string', description: 'the single word committed once SKEPTIC.md is committed; its full text only when the harness refused the write' },
     headJudged: { type: 'string', description: 'the head the worker left, before your first commit' },
     headAfter: { type: 'string', description: 'the head after your last commit' },
+    earlierLaunch: { type: 'object', description: 'only where you took over an earlier launch of this role whose SKEPTIC.md is committed on the branch: its checking as that file and JUDGE.md record it, for the batch\'s result; omit it where no earlier launch wrote SKEPTIC.md', properties: {
+      verdict: { type: 'string', enum: ['approved', 'contested', 'refused'], description: 'the verdict its SKEPTIC.md records' },
+      fixes: { type: 'integer', description: 'the fix commits its SKEPTIC.md lists' },
+      contested: { type: 'integer', description: 'those of them it marked contested' },
+      judge: { type: 'string', enum: ['stands', 'repair', 'drop', 'stop', 'none'], description: 'the decision of the ruling JUDGE.md records on those contested fixes or that refusal; none where JUDGE.md holds no such ruling' },
+      reverted: { type: 'integer', description: 'the contested fixes that ruling reverted' },
+      evidence: { type: 'string', description: 'the commits of SKEPTIC.md and of JUDGE.md on the branch, and the lines that state the verdict and the decision' },
+    }, required: ['verdict', 'fixes', 'contested', 'judge', 'evidence'] },
     summary: { type: 'string' },
   },
   required: ['slug', 'verdict', 'fixes', 'contested', 'failureWasRecorded', 'differentialsRun', 'pointsReached', 'headJudged', 'summary'],
+}
+
+// The earlier launch's checking that a skeptic returns where it took over that launch's SKEPTIC.md, or null.
+function earlierLaunch(verdict) {
+  const e = verdict && verdict.earlierLaunch
+  if (!e || typeof e !== 'object' || ['approved', 'contested', 'refused'].indexOf(e.verdict) < 0) return null
+  const n = (x) => (typeof x === 'number' && x >= 0) ? Math.floor(x) : 0
+  return { verdict: e.verdict, fixes: n(e.fixes), contested: n(e.contested),
+    judge: ['stands', 'repair', 'drop', 'stop'].indexOf(e.judge) >= 0 ? e.judge : 'none', reverted: n(e.reverted), evidence: String(e.evidence || 'no evidence given') }
 }
 
 const JUDGE_SCHEMA = {
@@ -2196,6 +2213,9 @@ const results = await pipeline(
       label: 'skeptic:' + rung.id, phase: 'Skeptic', schema: SKEPTIC_SCHEMA, model: OPUS,
     }, recoverSkeptic(rung), true)
     const fixes = Array.isArray(verdict.fixes) ? verdict.fixes.length : 0
+    const early = earlierLaunch(verdict)
+    if (early) log(rung.id + ': its skeptic took over an earlier launch whose skeptic ' + early.verdict + ' it with ' + early.fixes + ' fix(es), ' + early.contested + ' contested, '
+      + (early.judge === 'none' ? 'and no judge ruled' : 'and whose judge ruled ' + early.judge + (early.reverted ? ', ' + early.reverted + ' reverted' : '')) + ' (' + early.evidence + ')')
     if (verdict.verdict === 'approved') {
       if (fixes) log(rung.id + ': its skeptic approved it with ' + fixes + ' fix(es) of its own, none contested; no judge runs')
       return out('approved', { worker, verdict })
@@ -2266,17 +2286,29 @@ const specData = joins.some(j => /^testSpecData /.test(j))
   : 'run it only if the last landed summary has a specdata/ row, which makes it a step of every gate after the batch that brought it'
 
 // What the checking cost in agents, per rung, for the post-batch review's measures
-// (process-engineering/batch-redesign.md, "The measures").
+// (process-engineering/batch-redesign.md, "The measures"). Where the skeptic took over an earlier launch's
+// pushed work (a relaunch after the container's journal was lost), that launch's checking is in earlierLaunch,
+// from the branch's SKEPTIC.md and JUDGE.md, and contested, judge and reverted count it where this launch's
+// skeptic contested nothing and no judge of this launch ruled: climb batch 38b's result gave rung T no contest
+// and no judge, where its first launch's judge had upheld two contested fixes (reviews/batch-38b-review.md,
+// Part 1, finding 2).
 const checking = {}
-for (const r of rungs) checking[r.rung] = {
-  state: r.state,
-  skepticVerdict: (r.verdict && r.verdict.verdict) || null,
-  skepticFixes: (r.verdict && Array.isArray(r.verdict.fixes)) ? r.verdict.fixes.length : 0,
-  contested: (r.verdict && Array.isArray(r.verdict.contested)) ? r.verdict.contested.length : 0,
-  judge: (r.judge && r.judge.decision) || null,
-  reverted: (r.judge && Array.isArray(r.judge.rulings)) ? r.judge.rulings.filter(x => x && x.ruling === 'revert').length : 0,
-  repairRound: !!r.repaired,
-  stopJudge: (r.stopJudge && r.stopJudge.decision) || null,
+for (const r of rungs) {
+  const early = earlierLaunch(r.verdict)
+  const contestedNow = (r.verdict && Array.isArray(r.verdict.contested)) ? r.verdict.contested.length : 0
+  const judgeNow = (r.judge && r.judge.decision) || null
+  const takeEarly = !!early && !contestedNow && !judgeNow
+  checking[r.rung] = {
+    state: r.state,
+    skepticVerdict: (r.verdict && r.verdict.verdict) || null,
+    skepticFixes: (r.verdict && Array.isArray(r.verdict.fixes)) ? r.verdict.fixes.length : 0,
+    contested: takeEarly ? early.contested : contestedNow,
+    judge: takeEarly ? (early.judge === 'none' ? null : early.judge) : judgeNow,
+    reverted: takeEarly ? (early.reverted || 0) : (r.judge && Array.isArray(r.judge.rulings)) ? r.judge.rulings.filter(x => x && x.ruling === 'revert').length : 0,
+    repairRound: !!r.repaired,
+    stopJudge: (r.stopJudge && r.stopJudge.decision) || null,
+    earlierLaunch: early,
+  }
 }
 const report = { batch: BATCH, base: BASE, rungs, checking }
 
