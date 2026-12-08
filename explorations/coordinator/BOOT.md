@@ -2,7 +2,7 @@
 
 # Boot note
 
-**State at 22:3x UTC on 2026-12-08** (23:3x his time). The session runs on Opus. He is at the phone, about to clear this session. The weekly quota is at 93% (Fable 19%). His plan (22:2x UTC): after the clear, the new session launches climb batch 39 at his go; he takes the free weekly reset a few moments after the launch begins, so that the last 7% is not wasted.
+**State at 23:2x UTC on 2026-12-08** (00:2x his time). The session runs on Opus. He is falling asleep and asked for a compaction, not a clear, since heavy probes run (23:2x UTC). **His go (23:2x UTC): "start the [climb] batch after compaction so that we burn the token budget sooner, and then I'll reset."** So after the boot, launch climb batch 39's run 1 at once, arm its check-ins, and keep quiet: he is asleep. He takes the weekly reset after the launch begins. The quota was at 93% (Fable 19%) at 22:2x UTC.
 
 **Boot:** load `fortress-repo`, then `coordinator`, with the Skill tool, and take every step of the coordinator skill's "The boot".
 
@@ -20,7 +20,7 @@
 - Run 1's block is spliced into `climb-batch-workflow.js`. `check39.js --run 1` gives 0 problems. `workflow-scenarios.js` gives 0 problems (21:3x UTC).
 - Fork K1 (R-1339) is review-queue item 648, at its default.
 - Run 1's rung stage takes about 6 h 20 min; the whole run about 9 to 11 hours (the Fable review's section 2).
-- **The launch waits for his reset and his go.** Before the launch, load `references/batch.md` and the manual's "Before the launch", and name the check-in file `<scratchpad>/batch39/checkins.txt` here. Arm check-ins 45 minutes apart.
+- **The launch has his go (23:2x UTC), right after the compaction's boot.** Before the launch, load `references/batch.md` and the manual's "Before the launch"; the check-in file is `<scratchpad>/batch39/checkins.txt`. Run the scenario checker and `check39.js --run 1` once more (both gave 0 problems at 23:0x UTC). Arm check-ins 45 minutes apart. While the batch runs, merge no worker's branch into `main` after the gather starts; before it, a merge by named paths is fine.
 - Workers write report files with a Bash heredoc, by his decision of 20:55 UTC: "We should tell workers to write the report using bash and avoid the write tool's limitations." The batch script already does so.
 
 ## Before the launch
