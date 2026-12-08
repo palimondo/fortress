@@ -43,3 +43,9 @@ He wants to finish the array planning before climb batch 39's planner runs. He w
 ## Next
 
 With fresh context: take up C5's shape with him. Weigh the routes against his criterion of shortness: named sized views, static parameters against a size alias, the batch size. Say how each choice bears on climb batch 39's target.
+
+## Added at 18:3x UTC
+
+- He looked at the probe's code: the model grew from 5.6K to 8.0K characters (+41%), the vocabulary by 10%. The growth sits in the object header, the step's signature, the nine views and the parameter vector's type. The model's arithmetic lines changed little.
+- The probe's views write each shape twice, `wte: Matrix[\RR64,vocabSize,nEmbd\] = viewS[\vocabSize,nEmbd,0\](p)`. The doubling is not forced. The static arguments on the right fix the view's return type, and the binding takes its type from it. Walk needs them on the right; the checker also accepts them on the left alone, except an offset that the result type does not hold. Checked by reading only.
+- His word: "everything else is like type inference. Why would we have to declare it's a matrix? You would see it from the signature of the view return type if you care." So in C5 a binding takes its type from the call, as `wte = view[\vocabSize, nEmbd\](p, 0)`.
