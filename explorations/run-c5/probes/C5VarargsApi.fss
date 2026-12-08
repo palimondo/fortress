@@ -1,0 +1,11 @@
+(* C5's checker gap: an exported function with a varargs parameter whose declaration leaves out the
+   return type that its api gives.  The checker matches no declaration of the component with the api's,
+   'Component C5VarargsApi exports API C5VarargsApi but does not define all declarations ... Missing
+   declarations: {count(xs:ZZ32...):ZZ32 ...}', where it matches a function without a varargs parameter
+   so.  Walk prints 3. *)
+component C5VarargsApi
+export C5VarargsApi
+export Executable
+count(xs: ZZ32...) = |xs|
+run(): () = println(count(1, 2, 3))
+end

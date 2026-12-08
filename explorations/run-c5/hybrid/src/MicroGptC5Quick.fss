@@ -1,0 +1,68 @@
+(* MicroGptC5Quick -- the quick check of C5's hybrid variant against C4, on
+   the same inputs in one run: C4's loader, step and Adam
+   (explorations/run-c4/src) beside C5's hybrid, whose store is first loaded by
+   its own loader and checked, then set to C4's weights; document 0, one Adam
+   step, then document 1 from the updated store, at the tolerances of C4's own
+   quick check.  C5's store and Adam's moments are read as Gpt's fields.  Any
+   FAIL ends the run with a non-zero status.  Run by explorations/run-c5/quick.sh. *)
+component MicroGptC5Quick
+export Executable
+import MicroGptFlat.{ step, matName, nParams }
+import FlatArrays.{ keys, zeros }
+import FlatData.{ loadParams, readVector }
+import AdamC4.{ adam4, learningRate4 }
+import MicroGptC5.{ Gpt, learningRate }
+import System.{...}
+
+goldensDir: String = "../../run-c/goldens"
+tol: RR64 = 10.0^(-12)
+(* a decimal read by two parsers, each rounding once or twice: within 1e-15 for these weights *)
+tolRead: RR64 = 10.0^(-15)
+
+passed: ZZ32 := 0
+failed: ZZ32 := 0
+report(name: String, diff: RR64, t: RR64): () = do
+    ok = diff <= t
+    if ok then passed += 1 else failed += 1 end
+    println name ": diff " diff " " (if ok then "PASS" else "FAIL" end)
+  end
+maxAbsDiff(a: Array[\RR64,ZZ32\], b: Array[\RR64,ZZ32\]): RR64 = do
+    assert(|a| = |b|, "maxAbsDiff: one length")
+    BIG MAX[\RR64\][i <- 0#|a|] |a[i] - b[i]|
+  end
+
+run(): () = do
+    println "MicroGptC5 hybrid quick checks (C5's hybrid variant against C4 on the same inputs, two steps) | threads " (getProperty("fortress.threads", "?"))
+    wall0 = nanoTime()
+    gpt = Gpt[\16, 16, 4, 4, 27\]()
+    p0 = loadParams("../../apl/reference/dzaima/w", matName, 9, nParams())
+    (* 0. the loader, then C4's weights into the store, for the comparisons on the same inputs *)
+    report("C5 hybrid loader: max |store - C4's p| over 4192", maxAbsDiff(gpt.p, p0), tolRead)
+    report("C5 hybrid loader: max |store - P0| over 4192", maxAbsDiff(gpt.p, readVector(goldensDir "/P0.txt", 4192)), tolRead)
+    for i <- 0#nParams() do gpt.p[i] := p0[i] end
+    (* 1. document 0: the step, then Adam *)
+    (l0, g0) = step(p0, keys(1, fn (i: ZZ32): ZZ32 => 0))
+    t0 = nanoTime()
+    (k0, h0) = gpt.step(tabulatedVector[\ZZ32,1\](fn (i: ZZ32): ZZ32 => 0))
+    report("C5 hybrid step 1 loss " k0 " vs C4's " l0 " (" ((nanoTime() - t0) DIV 1000000) " ms)", |k0 - l0|, tol)
+    report("C5 hybrid step 1: max |gradient - C4's| over 4192", maxAbsDiff(h0, g0), tol)
+    report("C5 hybrid step 1: max |gradient - golden| over 4192", maxAbsDiff(h0, readVector(goldensDir "/grad_step0.txt", 4192)), tol)
+    zeroCount = SUM[\ZZ32\][i <- 0#|h0|] (if h0[i] = 0.0 then 1 else 0 end)
+    report("C5 hybrid step 1: zero gradient entries - 464", |1.0 zeroCount - 464.0|, 0.0)
+    (p1, m1, v1) = adam4(p0, zeros(nParams()), zeros(nParams()), g0, 1, learningRate4(0))
+    gpt.opt.update(h0, 1, learningRate(0))
+    report("C5 hybrid Adam: max |store - C4's p| over 4192", maxAbsDiff(gpt.p, p1), tol)
+    report("C5 hybrid Adam: max |m - C4's| over 4192", maxAbsDiff(gpt.opt.m, m1), tol)
+    report("C5 hybrid Adam: max |v - C4's| over 4192", maxAbsDiff(gpt.opt.v, v1), tol)
+    report("C5 hybrid Adam: max |store - golden| over 4192", maxAbsDiff(gpt.p, readVector(goldensDir "/P_after_adam.txt", 4192)), tol)
+    (* 2. document 1, from the store after Adam *)
+    (l1, g1) = step(p1, keys(1, fn (i: ZZ32): ZZ32 => 1))
+    t1 = nanoTime()
+    (k1, h1) = gpt.step(tabulatedVector[\ZZ32,1\](fn (i: ZZ32): ZZ32 => 1))
+    report("C5 hybrid step 2 loss " k1 " vs C4's " l1 " (" ((nanoTime() - t1) DIV 1000000) " ms)", |k1 - l1|, tol)
+    report("C5 hybrid step 2: max |gradient - C4's| over 4192", maxAbsDiff(h1, g1), tol)
+    println "total " ((nanoTime() - wall0) DIV 1000000000) " s"
+    println "VERDICT: " passed " PASS, " failed " FAIL of " (passed + failed) (if failed = 0 then " -- ALL PASS" else " -- FAILED" end)
+    if failed > 0 then fail("MicroGptC5Quick: " failed " check(s) failed") end
+  end
+end

@@ -1,0 +1,8 @@
+(* AdamC4 -- C4's Adam and learning rate (explorations/run-c4/src/MicroGptFlat.fss)
+   under names of their own, for C5's quick check. *)
+component AdamC4
+export AdamC4
+import MicroGptFlat.{ adam, learningRate }
+adam4(p, m, v, g, t, lr) = adam(p, m, v, g, t, lr)
+learningRate4(s) = learningRate(s)
+end

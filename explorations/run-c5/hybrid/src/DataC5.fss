@@ -1,0 +1,45 @@
+(* DataC5 -- the weights and the corpus of C5's hybrid variant (explorations/run-c5/hybrid).  The
+   weights are nine text files, one matrix row per line, the numbers in APL's
+   notation, read in order into one vector; the corpus is one padded token
+   matrix with a length per document. *)
+component DataC5
+export DataC5
+import File.{...}
+import List.{...}
+
+lines(path: String): List[\String\] = <| l | l <- seq(FileReadStream(path).lines()) |>
+(* a number in APL's notation: ¯ for the minus, E for the exponent *)
+num(w: String) = do
+    (m, e) = (w.upto('E'), w.beyond('E')); x = if m[0] = '¯' then -strToFloat(m[1:]) else strToFloat(m) end
+    if |e| = 0 then x elif e[0] = '¯' then x / 10.0^(strToInt(e[1:])) else x 10.0^(strToInt(e)) end
+  end
+load[\nat s\](dir: String, names: String...): Vector[\RR64,s\] = do
+    p = vector[\RR64,s\]()
+    k: ZZ32 := 0
+    for f <- seq(names), l <- seq(lines(dir "/" f ".txt")) do
+        i: ZZ32 := 0
+        for j <- seq(0#(|l| + 1)) do
+            if (j = |l|) OR: (l[j] = ' ') then p[k] := num(l[i#(j - i)]); k += 1; i := j + 1 end
+        end
+    end
+    assert(k = s, "load: the files hold s numbers")
+    p
+  end
+
+(* one document per line, interned a..z; the token matrix has width blk+1,
+   bos before and after each document and in every unused slot *)
+object Corpus[\nat blk\](tokm: Array[\ZZ32,(ZZ32,ZZ32)\], len: Array[\ZZ32,ZZ32\])
+    opr |self| = |len|
+    (* the keys of a batch b of documents, one row per (document, position):
+       the tokens at position + off, the positions, and the 0/1 validity *)
+    tokens[\nat nb\](b: Vector[\ZZ32,nb\], off: ZZ32) = tabulatedVector[\ZZ32,nb blk\](fn r => tokm[b[r DIV blk], (r MOD blk) + off])
+    positions[\nat nb\](b: Vector[\ZZ32,nb\]) = tabulatedVector[\ZZ32,nb blk\](fn r => r MOD blk)
+    valid[\nat nb\](b: Vector[\ZZ32,nb\]) = tabulatedVector[\RR64,nb blk\](fn r => if (r MOD blk) < len[b[r DIV blk]] then 1.0 else 0.0 end)
+end
+loadCorpus[\nat blk\](path: String, bos: ZZ32) = do
+    ds = lines(path)
+    tokm = array[\ZZ32\](|ds|, blk + 1).fill(bos)
+    for d <- 0#|ds|, j <- 0#|ds[d]| do tokm.put((d, 1 + j), ds[d][j].codePoint - 'a'.codePoint) end
+    Corpus[\blk\](tokm, array[\ZZ32\](|ds|).tabulate(fn d => 1 + |ds[d]|))
+  end
+end

@@ -1,0 +1,81 @@
+(* MicroGptC5Quick -- the quick check of C5's split variant against C4, in
+   one run: C4's loader, step and Adam (explorations/run-c4/src) beside C5's
+   split step and its weights' own Adam, on the committed weights, document 0,
+   one Adam step, then document 1 from the updated weights; and C5 against the
+   goldens of Run C (explorations/run-c/goldens), at the tolerances of C4's own
+   quick check.  C5's nine weights, gradients and moments are read in C4's
+   layout order through the step's list of updates.  Any FAIL ends the run with
+   a non-zero status.  Run by explorations/run-c5/quick.sh. *)
+component MicroGptC5Quick
+export Executable
+import MicroGptFlat.{ step, matName, nParams }
+import FlatArrays.{ keys, zeros }
+import FlatData.{ loadParams, readVector }
+import AdamC4.{ adam4, learningRate4 }
+import MicroGptC5.{ Gpt, Update, learningRate }
+import List.{...}
+import System.{...}
+
+goldensDir: String = "../../run-c/goldens"
+tol: RR64 = 10.0^(-12)
+(* a decimal read by two parsers, each rounding once or twice: within 1e-15 for these weights *)
+tolRead: RR64 = 10.0^(-15)
+
+passed: ZZ32 := 0
+failed: ZZ32 := 0
+report(name: String, diff: RR64, t: RR64): () = do
+    ok = diff <= t
+    if ok then passed += 1 else failed += 1 end
+    println name ": diff " diff " " (if ok then "PASS" else "FAIL" end)
+  end
+maxAbsDiff(a: Array[\RR64,ZZ32\], b: Array[\RR64,ZZ32\]): RR64 = do
+    assert(|a| = |b|, "maxAbsDiff: one length")
+    BIG MAX[\RR64\][i <- 0#|a|] |a[i] - b[i]|
+  end
+(* the nine matrices that f reads from the updates, ravelled in order, as C4 lays them out *)
+ravel(us: List[\Update\], f: Update -> Array[\RR64,(ZZ32,ZZ32)\]): Array[\RR64,ZZ32\] = do
+    out = zeros(nParams())
+    k: ZZ32 := 0
+    for u <- seq(us), e <- seq(f(u)) do out[k] := e; k += 1 end
+    assert(k = nParams(), "ravel: the nine matrices hold C4's count")
+    out
+  end
+
+run(): () = do
+    println "MicroGptC5 split quick checks (C5's split variant against C4, and the goldens, two steps) | threads " (getProperty("fortress.threads", "?"))
+    wall0 = nanoTime()
+    gpt = Gpt[\16, 16, 4, 4, 27\]()
+    p0 = loadParams("../../apl/reference/dzaima/w", matName, 9, nParams())
+    losses = readVector(goldensDir "/losses_batch1_5steps.txt", 5)
+    (* 1. document 0: the step, then Adam; C5 reads its own weights, within tolRead of C4's *)
+    (l0, g0) = step(p0, keys(1, fn (i: ZZ32): ZZ32 => 0))
+    t0 = nanoTime()
+    (k0, us0) = gpt.step(tabulatedVector[\ZZ32,1\](fn (i: ZZ32): ZZ32 => 0))
+    q0 = ravel(us0, fn (u: Update): Array[\RR64,(ZZ32,ZZ32)\] => u.p.w)
+    report("C5 split loader: max |weights - C4's p| over 4192", maxAbsDiff(q0, p0), tolRead)
+    report("C5 split loader: max |weights - P0| over 4192", maxAbsDiff(q0, readVector(goldensDir "/P0.txt", 4192)), tolRead)
+    report("C5 split step 1 loss " k0 " vs C4's " l0 " (" ((nanoTime() - t0) DIV 1000000) " ms)", |k0 - l0|, tol)
+    report("C5 split step 1 loss vs golden " losses[0], |k0 - losses[0]|, tol)
+    h0 = ravel(us0, fn (u: Update): Array[\RR64,(ZZ32,ZZ32)\] => u.g)
+    report("C5 split step 1: max |gradients - C4's| over 4192", maxAbsDiff(h0, g0), tol)
+    report("C5 split step 1: max |gradients - golden| over 4192", maxAbsDiff(h0, readVector(goldensDir "/grad_step0.txt", 4192)), tol)
+    zeroCount = SUM[\ZZ32\][i <- 0#|h0|] (if h0[i] = 0.0 then 1 else 0 end)
+    report("C5 split step 1: zero gradient entries - 464", |1.0 zeroCount - 464.0|, 0.0)
+    (p1, m1, v1) = adam4(p0, zeros(nParams()), zeros(nParams()), g0, 1, learningRate4(0))
+    for u <- us0 do u.adam(1, learningRate(0)) end
+    report("C5 split Adam: max |weights - C4's p| over 4192", maxAbsDiff(ravel(us0, fn (u: Update): Array[\RR64,(ZZ32,ZZ32)\] => u.p.w), p1), tol)
+    report("C5 split Adam: max |m - C4's| over 4192", maxAbsDiff(ravel(us0, fn (u: Update): Array[\RR64,(ZZ32,ZZ32)\] => u.p.m), m1), tol)
+    report("C5 split Adam: max |v - C4's| over 4192", maxAbsDiff(ravel(us0, fn (u: Update): Array[\RR64,(ZZ32,ZZ32)\] => u.p.v), v1), tol)
+    report("C5 split Adam: max |weights - golden| over 4192", maxAbsDiff(ravel(us0, fn (u: Update): Array[\RR64,(ZZ32,ZZ32)\] => u.p.w), readVector(goldensDir "/P_after_adam.txt", 4192)), tol)
+    (* 2. document 1, from the weights after Adam *)
+    (l1, g1) = step(p1, keys(1, fn (i: ZZ32): ZZ32 => 1))
+    t1 = nanoTime()
+    (k1, us1) = gpt.step(tabulatedVector[\ZZ32,1\](fn (i: ZZ32): ZZ32 => 1))
+    report("C5 split step 2 loss " k1 " vs C4's " l1 " (" ((nanoTime() - t1) DIV 1000000) " ms)", |k1 - l1|, tol)
+    report("C5 split step 2 loss vs golden " losses[1], |k1 - losses[1]|, tol)
+    report("C5 split step 2: max |gradients - C4's| over 4192", maxAbsDiff(ravel(us1, fn (u: Update): Array[\RR64,(ZZ32,ZZ32)\] => u.g), g1), tol)
+    println "total " ((nanoTime() - wall0) DIV 1000000000) " s"
+    println "VERDICT: " passed " PASS, " failed " FAIL of " (passed + failed) (if failed = 0 then " -- ALL PASS" else " -- FAILED" end)
+    if failed > 0 then fail("MicroGptC5Quick: " failed " check(s) failed") end
+  end
+end

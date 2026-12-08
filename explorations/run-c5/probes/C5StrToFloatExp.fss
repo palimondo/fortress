@@ -1,0 +1,12 @@
+(* C5's library gap: the library's strToFloat reads no exponent: it takes the exponent's characters
+   for digits, with no error, so strToFloat("4.760494799422893E-5") is 4.760494799422895 under walk,
+   where microGPT's weight is 4.760494799422893E-5 (explorations/apl/reference/dzaima/w/wte.txt writes
+   it ¯4.760494799422893E¯5).  The assert fails. *)
+component C5StrToFloatExp
+export Executable
+run(): () = do
+    x = strToFloat("4.760494799422893E-5")
+    println("strToFloat(4.760494799422893E-5) = " x)
+    assert(x = 4.760494799422893 10.0^(-5), "strToFloat reads the exponent")
+  end
+end
