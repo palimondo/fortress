@@ -1,8 +1,71 @@
 # Skeptic: rung V of climb batch 38b, walk's overrides and imports
 
+Two launches of the skeptic worked the rung. The first, in the batch's first Workflow run, judged `0e5652d1b` and approved it with one fix (`eaa3114b7`) and four corrections; its verdict is kept whole below, under "The first launch". The relaunch's worker then took over the pushed head and changed only REPORT.md (`e3fcc0531`). The second launch, this one, judged `e3fcc0531`: its report and record were already on the branch, so the journal step wrote nothing. Verdict: **approved**, with one fix of the change (`35b3eb4fc`) and one correction (`bc16f6191`), none contested.
+
+## The second launch (judged `e3fcc0531`)
+
+### What I checked
+
+1. **Stages.** None ran (STAGE_BLIND). `git diff --name-only dc5a8bd2c...HEAD` lists no path outside the allowed set but `ProjectFortress/test_library/`, the apis and components of the rung's tests, which the section names.
+2. **Test first.** The worker's transcript (`agent-a2c044437ab4d5201.jsonl`, the transcript backup's `wf_cee35a67-7b3`): each of its six tests ran through `harness-one.sh` on the base's code after its echoed `Expected failure:` line (calls `kS3adW` at 18:48:41, `U5Ch1R`, `FnnDpr`, `EnCaBp`, `EwULdE`, `XY289B` the deliberate red run, `WacBWT` at 18:50:00), each failing as stated, before the first `ant compileAll` (`vTYBSE`, 18:51:22); for example `kS3adW`: "Unification error: Closure/Constructor for f param 1 (other:Number) got arg "s" of type String / FAILURES!!! / Tests run: 1,  Failures: 1,  Errors: 0". The first skeptic's fix (`agent-a77df9020acb9f229.jsonl`): `AsIfDottedStaticArgsWalk` failing on `0e5652d1b` after its line (`J6oA7N`, 20:52:59, "No matches for instantiation of overloaded method tk with [FortressLibrary.ZZ32] / FAILURES!!! / Tests run: 4,  Failures: 1"), its edit at 20:54:23, the test passing at 20:56:03 (`1QZNgY`, "OK (8 tests)"), `ant testSystem` after (`bjkmbE`, "BUILD SUCCESSFUL"). The relaunch's worker (`agent-a32f9a311660ace0b.jsonl`, this run) edited REPORT.md only.
+3. **The build.** The rung's worktree held the base's build: the relaunch's worker seeded it from the pushed branch and built nothing (`Constructor.class` and `DottedMethodApplication.class` equal to the base build's, `cmp`). To run anything on the rung's code I built the head once (`ant compileAll`, BUILD SUCCESSFUL, 51 s); its code, `eaa3114b7`'s, had not been built in this container.
+4. **The diff**, read again against the section, `traits.tex:673-683`, `source-code.tex:257-259`, `overloading.tex:149-151`, F-433 and P-181, as the first launch read it, and against the declared domain of P-45 for R-1109 (finding 1). No trim found; `overriddenInTraits`'s doc comment, which `47238563d` made false ("applied by name (accumulateEnvMethods)"), is corrected in my fix.
+5. **Tests against the text.** Each test file carries one comment line and cites the specification by file and section. `FORTRESS_LIBRARY=one fortress typecheck` on `OverrideKeepsOtherOverloadsWalk.fss` as I extended it and on `XXXTraitGenericOverrideWalk.fss`: each rc=0, no message (`typecheck.txt`).
+6. **Programs, old against new**, below, under walk; on the compiled path with the old code where it compiles them.
+7. **Homes, ledger, sibling sites.** `ledger.py find --open` on 'override generic', 'generic override', 'override static parameters', 'overrides nothing generic', 'override with static', 'Top Level', "trait's generic method bound", 'inference trait generic method' prints no row that holds finding 1 or NEW-V-5 (R-1230 holds the code generator's refusal, R-693 and R-1214 a plain override that overrides nothing). The sibling sites of the reader I fixed: `providedByTrait` (a trait's override, the same reader, finding 2) and `checkOverrides`, which reads no generic override. `ledger.py find --open --cites` on the five edited files prints the rows that REPORT.md section 8 lists.
+8. **The report.** Its provenance lines, opened with `sed -n`: `fortress-gap-ledger.md:491`, `:492`, `:519`, `:525`, `:529`, `:530`, `:542` are rows 744, 760, 1109, 1126, 1146, 1147, 1267; `source-code.tex:257-259` the one overload set; `overloading.tex:149-151` the written static arguments; `GenericMethod.java:75` the instance factory's `bindGenericParameters`; `BuildTopLevelEnvironments.java:179` the `addOverload(..., true)`; `Constructor.java:266-271` the per-declaration loop; `OverloadedFunction.java:3182-3220` the top-level factory; `GenericMethodBesideAbstract1.fss:12` its component line. The specification's grep for the rung's rows prints nothing on the head. REPORT.md's sentences on the last change of code and walk's suite were made false by my fix: corrected (`bc16f6191`).
+9. **Names.** `XXXTraitGenericOverrideWalk` is declared nowhere else in `ProjectFortress/`, `Library/` or the ledger; the declarations I add to `OverrideKeepsOtherOverloadsWalk.fss` (`D`, `E`, `N`, `G`) meet none of its others.
+10. **Failure modes.** The worker's head turned the base's right value into a quiet wrong one (finding 1); my fix restores it. No loud failure becomes quiet.
+
+### Programs, old against new
+
+Under `tmp/rung-walk-overrides-imports/skeptic/`, with `run2.sh` (new: `timeout -k 5 120 bin/fortress P.fss` with this tree's build; old: `old-fortress.sh /home/user/fortress-base38b <tree>/tmp/old-caches P.fss`), at `FORTRESS_THREADS=1`; "head" is `e3fcc0531`'s build, "fix" `35b3eb4fc`'s. The fix adds no mutable state.
+
+- `SkGenOverride.fss`, the program of `compiler_tests/XXXOverrideGenericMethodCompiled.fss` (trait `A`'s `f(x: ZZ32)`, object `B`'s `override f[\U\](x: U)`): old 'B.f(n) B', 'a.f(n) B', 'B.f(s) B'; head 'B.f(n) A', 'a.f(n) A', 'B.f(s) B'; fix as old. Compiled, old: 'Can't compile an override of or by a method with static parameters of its own yet.' (R-1230). Finding 1.
+- `SkGenOverrideBounded.fss` (`override f[\U extends Number\](x: U)` over `f(x: ZZ32)` and `f(x: String)`): old 'B.f(n) B', 'B.f(m) B', then '** bug! Meet(String, Number) not a singleton: []'; head 'B.f(n) A', 'B.f(m) B', 'B.f(s) A over String'; fix 'B.f(n) B', 'B.f(m) B', 'B.f(s) A over String'.
+- `SkGenOverrideFn.fss` (the functional form): old '** bug! Symbolic type U ... is being matched to value 3: ZZ32'; head 'f(B, n) A', 'f(B, s) A over String'; fix 'f(B, n) B', 'f(B, s) A over String'.
+- `SkGenOverrideAbstract.fss` (the overridden `f(x: ZZ32)` abstract) and `SkGenOverrideGenObj.fss` (a generic object `B[\T\]`): old 'B' then 'Meet(String, Number) not a singleton'; fix 'B', 'A over String'.
+- `SkTraitGenOverride.fss` (trait `M` extending `A` with `override f[\U\](x: U)`, object `B` extending `M`): old 'B.f(n) A'; head 'B.f(n) A'; fix 'B.f(n) M'. Finding 2.
+- `SkObjExprOverride.fss` (R-1109 in an object expression): old 'o.g(n) O', then 'Unification error: Closure/Constructor for g param 1 (other:Number) got arg "s" of type String'; head and fix 'o.g(n) O', 'o.g(s) A over String'. Compiled, old: 'Can't compile ObjectExpr'.
+- `SkOvrUnboundedGeneric.fss` (a plain `override g(x: Number)` beside an inherited unbounded `g[\U\](x: U)` and `g(x: ZZ32)`): old refused, '** bug! This should have been an environment with a Top Level' (R-760); fix refused, 'at least one pair of parameters must have excluding types' (NEW-V-3). The program ran on neither, so no program that the base runs is refused.
+
+### Findings and what I did
+
+1. **Defect of the change, fixed (`35b3eb4fc`).** R-1109's fix (`47238563d`) left out what an object's override overrides through `overriddenBy`, which compares parameter types one by one; a generic override's parameter type is its symbolic type parameter, below which no inherited type lies, so an object's `override f[\U\](x: U)` overrode nothing and the inherited `f(x: ZZ32)` ran, where the base's name filter ran the override: the program of `XXXOverrideGenericMethodCompiled` printed 'B' on the base and 'A' on the head (above). `overriddenBy` now reads an override with static parameters of its own on its declared domain: some instance of it holds the inherited declaration's parameter types (`OverloadedFunction.instanceHolding`, which walk's declared-domain readers use; `Constructor.java:786-814`). Ways listed: that one, taken; the old name filter for a generic override only, which hides `f(x: String)` too, where the base stops, 'Meet(String, Number) not a singleton'; a comparison of each symbolic parameter type's bounds, a device beside `instanceHolding` that misses a type parameter inside another type. Settled by `Specification/basic/traits.tex:673-677` ("overrides any inherited declaration ... whose parameter type ... is a strict subtype of the overriding declaration's parameter type") read on the declared domain (P-45; `Specification/advanced/overloading.tex:543-553`), as the record already reads it for this program (`compiler_tests/XXXOverrideGenericMethodCompiled.fss:1`, "An object's generic method with the modifier override overrides the inherited declaration at a narrower parameter type"), and by the section's step 1, per declaration. Test: `tests/OverrideKeepsOtherOverloadsWalk.fss`, its comment line respelled from "An object's override overrides only the inherited declarations whose parameter types lie strictly below its own, so the object still provides ..." to "An override, plain or generic, overrides only the inherited declarations whose parameter types lie strictly inside its declared domain, so an object still provides ...", its six assertions kept, three added: `E.k(n)` is "E" and `E.k("s")` is "D over String" (object `E`'s `override k[\U extends Number\](x: U)` over trait `D`'s `k(x: ZZ32)` and `k(x: String)`), `G.k(n)` is "N" (trait `N`'s unbounded override, finding 2). On the head's build, after "Expected failure: on the worker's head (e3fcc0531, its build), the harness reports OverrideKeepsOtherOverloadsWalk red (FAILURES!!!), its run failing the assertion that E.k(n) is "E", since walk now keeps D's k(x: ZZ32) beside E's override k[\U extends Number\](x: U) and runs it, answering "D"", `harness-one.sh` at 00:24:39 printed
+
+       FAIL: J1/0:D =/= J1/0:E; E.k(n) runs E's generic override, whose declared domain holds ZZ32
+       FAILURES!!!
+       Tests run: 1,  Failures: 1,  Errors: 0
+
+   The `G.k(n)` assertion I added after the fix was built; I set the fix aside (`git stash`), built the head again, and ran the test (00:33:40): it failed another way than its line stated, walk refusing object `G` where it is made, 'k[\U\](x:U) ... has a parameter with generic type, at least one pair of parameters must have excluding types'. The cause: on the head `N`'s override overrides neither of `D`'s `k`, so `G`'s set holds it beside `D`'s `k(x: String)`, NEW-V-3's mechanism. With that line echoed, the run again (00:34:02): the same refusal, `FAILURES!!!`, `Tests run: 1,  Failures: 1`. With the fix restored (`cmp` against its copy) and built: `OK (2 tests)` with `XXXTraitGenericOverrideWalk` (00:35:03).
+2. **Correction, NEW-V-5 (`bc16f6191`).** The same reader serves a trait's override (`providedByTrait`), so my fix also makes an unbounded generic override in a trait override (`SkTraitGenOverride`: 'A' on the base and the head, 'M' on the fix; the `G.k(n)` assertion). A bound that names a type is not read there: `instanceHolding`'s inference evaluates the declaration's types in its `getWithin()` (`EvaluatorBase.java:970`), for a trait method the trait's member environment, which encloses no scope, so `override k[\U extends Number\](x: U)` in a trait still overrides nothing. Repairing it means walk's inference reading a trait method's types where `GenericMethod.getTypeEnv` reads them, in `EvaluatorBase`, a file outside the section's; recorded, not fixed (fork X3): `tests/XXXTraitGenericOverrideWalk.fss` (home 2, `traits.tex`, "Method Declarations", on the declared domain), green on the fix ('FAIL: J1/0:D =/= J1/0:M ...', 'OK Saw expected exception'), failing on the old code ('FAIL: J1/0:D =/= J1/0:M', rc=1); its deliberate red run, with `F.k(n)` expected to be "D" for one run and then restored (`cmp`: restored), after its echoed line: 'AssertionFailedError: Expected failure or exception, saw none', `FAILURES!!!` (`h-red-xxx.txt`). Row NEW-V-5 in record.md, which passes `ledger.py check --rows` but for its number.
+3. **Corrections of record and report (`bc16f6191`).** record.md: finding 1 names the fix, finding 6 the suite on it, F-400's true words the generic override and NEW-V-5, the revival change the declared domain, the handover both. REPORT.md: section 2's "The last change of code is the skeptic's fix (`eaa3114b7`)" now names both skeptics' fixes, with the passing run on mine; section 6 and section 11 add my suite run and homes.
+
+### Walk's suite after my fix
+
+`ant testSystem` on `35b3eb4fc`'s code (started 00:28:15, `testSystem.txt`), with `OverrideKeepsOtherOverloadsWalk` before its `G.k(n)` assertion, which then passed alone on the same code (`h-after-fix3.txt`):
+
+    [junit] Tests run: 229, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 228.368 sec
+    [junit] Tests run: 240, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 242.029 sec
+    [junit] Tests run: 241, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 249.606 sec
+    [junit] Tests run: 235, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 253.027 sec
+    BUILD SUCCESSFUL
+
+945 tests, the first launch's 944 and `XXXTraitGenericOverrideWalk`, no failure. No count or distance stage ran: none is the rung's, and REPORT.md declares no table.
+
+### Where I differ from the worker's account
+
+- REPORT.md's provenance "deviation" line on R-1109 speaks of an inherited generic method beside a plain override; the reverse, an object's generic override over an inherited plain method, was the change's defect (finding 1), which the report did not consider.
+
+### Contested
+
+None.
+
+## The first launch (judged `0e5652d1b`)
+
 Judged head `0e5652d1b` (the worker's last commit, its report and record already on the branch, so the journal step wrote nothing). One launch of the skeptic worked the rung: no earlier skeptic commit or scratch folder existed. Verdict: **approved**, with one fix of the change and four corrections, none contested.
 
-## What I checked
+### What I checked
 
 1. **Stages.** None ran, as the section gives (STAGE_BLIND). `git diff --name-only dc5a8bd2c...HEAD` lists no path outside the allowed set but `ProjectFortress/test_library/` (the apis and components of the rung's tests, which the section names); no Scala, no checker, no code generator.
 2. **Test first**, in the worker's transcript (`agent-a2c044437ab4d5201.jsonl`): each of the six tests echoed its `Expected failure:` line and ran through `harness-one.sh` on the base's code (tree `dc5a8bd2c`, build stamp 13:24) at 18:48:41-18:50:01, before the first `ant compileAll` at 18:51:22 (calls `kS3adW`, `U5Ch1R`, `FnnDpr`, `EnCaBp`, `EwULdE`, `XY289B`, `WacBWT`), each failing as stated; the last run after the last code change (19:19:14, `y1LmBx`) reports `OK (18 tests)`. R-760's test and the four promoted team tests were seen failing on the old code through `old-fortress.sh` ('Missing type T', `7825K2` at 19:16:57), under their `XXX` names before the rename, not after it as tests-writing.md, "Promoting an XXX test", orders; the program is the same but for its component line, so I leave it. One difference: R-1267's line expected 'body of OnDemandImportsMeetWalkZ' and the run printed 'body of OnDemandImportsMeetWalkA'; the harness verdict, an expected failure, is the one stated, and which body walk runs is by no rule, the row's own claim, which record.md's new line already words as "prints one api's body".
@@ -15,7 +78,7 @@ Judged head `0e5652d1b` (the worker's last commit, its report and record already
 10. **Names.** No test, api or component name the rung or I add is declared elsewhere in `ProjectFortress/` or `Library/`.
 11. **Failure modes.** R-744: the stub's `InterpreterBug` becomes the generic instance's value, and where no generic method takes the written arguments a `ProgramError`, 'No matches for instantiation of overloaded method m with [ZZ32, ZZ32]' (`SkDotSargsNone.fss`; old: 'Don't actually resolve overloading of generic methods yet.'), the checker's 'Wrong number or kind of static arguments' in walk's words. R-1109: a run-time 'Unification error' becomes the right body, and where the object leaves an inherited abstract method undefined, a refusal at load (`SkOvrAbstract.fss`: old 'B.g(n) B' then 'Unification error ... got arg "s"'; new 'Object B does not define an abstract method declared in type A: ... g(String):String'), as the specification asks. R-760: 'Missing type T' becomes a run, or, at a trait type, walk's other refusal (finding 3).
 
-## Programs, old against new
+### Programs, old against new
 
 Under `tmp/rung-walk-overrides-imports/skeptic/`, run with `run2.sh` (new: `timeout -k 5 120 bin/fortress P.fss`; old: `old-fortress.sh /home/user/fortress-base38b <tree>/tmp/old-caches P.fss`); output in `out-*.txt`.
 
@@ -30,7 +93,7 @@ Under `tmp/rung-walk-overrides-imports/skeptic/`, run with `run2.sh` (new: `time
 - `SkDotSargsFn.fss` (`m[\ZZ32\](Ob, n)`, functional methods): 'plain' on both codes; compiled, ClassCastException (R-724). Finding 4.
 - Imports, under `imp/` with the apis copied beside them: `SkCoverOnDemand.fss` (the cover imported on demand) new 'choose(m) the imported body at V', at `FORTRESS_THREADS=1` and `=4`; old '... are unrelated'. `SkImpRetRule.fss`, `SkImpDup.fss`, `SkImpAny.fss`, `SkImpNoCover.fss`, `SkOwnOnly.fss` (an own pair that breaks the Return Type, No Duplicates or `Any` rule, or the Meet Rule with no cover): refused on both codes with the same message ('fails because the first parameter list is a subtype', 'fails because their parameter lists have the same types', 'cannot be overloaded', '... are unrelated'), so the deferred check loses no refusal. `SkCoverIndirect.fss` (the call inside an object's method): new runs. `SkCoverNoCall.fss` (no reference to `choose`) and `SkUseCApiBoth.fss` (the pair in a component that implements an api and never calls it): refused alike on both codes, '... are unrelated'; `SkCMain.fss`, the same component run as the main one with a call: new runs. Finding 2.
 
-## Findings and what I did
+### Findings and what I did
 
 1. **Defect of the change, fixed (`eaa3114b7`).** R-744's `genericOverloadsAt` left out every overload that is no generic method's instance; under a type assumption the overloads are the trait's generic methods themselves (`asMethodOverloads`), so `(Inherits asif Tk).tk[\ZZ32\](1, 2, 3)` stopped. A trait's `GenericMethod` now stands for its own generator. Settled by the section's step 6, "instantiate the generic methods whose static parameters take the written arguments and leave a plain overload out", with R-1126's case on the same receiver. Test `tests/AsIfDottedStaticArgsWalk.fss`: on the worker's head, after "Expected failure: ... the harness reports AsIfDottedStaticArgsWalk red (FAILURES!!!), its run stopping at (Inherits asif Tk).tk[\ZZ32\](1, 2, 3) with 'No matches for instantiation of overloaded method tk with [FortressLibrary.ZZ32]'", `harness-one.sh` printed
 
@@ -44,7 +107,7 @@ Under `tmp/rung-walk-overrides-imports/skeptic/`, run with `run2.sh` (new: `time
 4. **NEW-V-4 (correction, `b2e0d77bf`).** `m[\ZZ32\](Ob, n)` runs Ob's plain functional method beside Tr's generic one on both codes, where walk's dotted call (R-744) and top-level call follow F-433's reading. That reading is undecided, so home 3: `tests/FunctionalMethodStaticArgsWalk.fss` pins 'plain', green on the head and on the old code (rc=0).
 5. **Corrections of record and text.** `05a27725b`: inference.tex's note keeps "of the revival's gap ledger" at row 762, which the removed row 760 carried and every other row of the note carries. `8cab3b87e`: `OverrideKeepsOtherOverloadsWalk` asserts the report's deviation, an inherited generic method that the override does not override (`C.h(Circle)` is "G1 generic"); its comment line respelled from "... so the object still provides its trait's declarations of the name over String, and the calls with a String run them ..." to "... so the object still provides its traits' other declarations of the name, plain or generic, and the calls that only they fit run them ..."; the case fails on the old code ('Unification error: Closure/Constructor for h param 1 (x:Number) got arg Circle of type Circle', rc=1, run alone), the test passes on the head (`OK (1 test)`), typecheck accepts it.
 
-## Walk's suite after my last fix
+### Walk's suite after my last fix
 
 `ant testSystem` on `eaa3114b7`'s code (the later commits change no code), `tmp/rung-walk-overrides-imports/skeptic/testSystem.txt`:
 
@@ -54,11 +117,11 @@ Under `tmp/rung-walk-overrides-imports/skeptic/`, run with `run2.sh` (new: `time
 
 944 tests (230+239+242+233), the worker's 940 and my four, no failure; `XXXAtomicNestedReadsKeptWalk`'s race (R-1004) did not show this run.
 
-## Where I differ from the worker's account
+### Where I differ from the worker's account
 
 - R-1146: the report and record closed it; it stays open, rewritten (finding 2).
 - The report's tables: no count or distance stage ran, as the section gives.
 
-## Contested
+### Contested
 
 None.
