@@ -1,0 +1,14 @@
+(* A subscripted assignment a[p,q] := v on the unsized rank-2 Array passes its two subscripts as the one tuple index of opr[i:I]:=(v:E), as the read a[i,j] does. *)
+component UnsizedRankTwoSubscriptAssign
+export Executable
+
+run(): () = do
+  a = array[\ZZ32\](3, 4)
+  for p <- seq(0#3), q <- seq(0#4) do a[p,q] := 10 p + q end
+  i: ZZ32 = 2
+  j: ZZ32 = 3
+  assert(a[i,j] = 23, "a[2,3] = 23")
+  println("PASS")
+end
+
+end

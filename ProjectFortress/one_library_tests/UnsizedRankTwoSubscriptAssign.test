@@ -1,0 +1,3 @@
+# A program that writes a[p,q] := v and reads a[i,j] on the unsized rank-2 Array compiles under the one library's selection.
+tests=UnsizedRankTwoSubscriptAssign
+compile

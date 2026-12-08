@@ -1879,6 +1879,78 @@ trait Functionals { self: STypeChecker with Common =>
     case _ => throw new Error(errorMsg("not yet implemented: ", node.getClass))
   }
 
+  /**
+   * A subscripted assignment a[i, j] := v, which the desugaring before the
+   * checker writes as the call a._[_]:=((v, i, j))
+   * (AssignmentAndSubscriptDesugarer), passes its subscripts as one tuple
+   * index, the call a._[_]:=((v, (i, j))), where the call does not check as
+   * written: a declaration that takes one index takes the subscripts' tuple, as
+   * the read a[i, j] passes the tuple (i, j) to it, and one that takes the
+   * subscripts apart takes them as written. None where the call checks as
+   * written, or does not check either way, whose errors the call as written
+   * then reports.
+   */
+  private def subscriptAssignmentAtOneIndex(expr: Expr, expected: Option[Type]): Option[Expr] =
+    expr match {
+      case SMethodInvocation(info, obj, method: Op, sargs,
+                             arg@STupleExpr(tinfo, v :: subs, None, Nil, inApp), overloading, schema)
+          if subs.size > 1 && method.isEnclosing && method.getText.endsWith(":=") =>
+        val tryChecker = STypeCheckerFactory.makeTryChecker(this)
+        def checks(call: Expr) =
+          try { getType(tryChecker.checkMethodInvocation(call, expected)).isDefined }
+          catch { case _: StaticError => false }
+        if (checks(expr)) None
+        else {
+          val index = EF.makeTupleExpr(NU.spanTwo(subs.head, subs.last), toJavaList(subs))
+          val nested = SMethodInvocation(info, obj, method, sargs,
+                                         STupleExpr(tinfo, List(v, index), None, Nil, inApp),
+                                         overloading, schema)
+          if (checks(nested)) Some(checkMethodInvocation(nested, expected)) else None
+        }
+      case _ => None
+    }
+
+  /** Check a method invocation with its argument as written. */
+  def checkMethodInvocation(expr: Expr, expected: Option[Type]): Expr = {
+    val SMethodInvocation(SExprInfo(span, paren, _), obj, method, sargs, arg, _, _) = expr
+    val checkedObj = defaultReceiver(checkExpr(obj),
+      t => getCandidatesForMethod(t, method, sargs, expr).exists(_.nonEmpty))
+    val recvrType = getType(checkedObj).getOrElse(return expr)
+    val preCandidates = getCandidatesForMethod(recvrType, method, sargs, expr).getOrElse(return expr)
+    if (preCandidates.isEmpty) {
+      signal(new NoSuchMethod(expr, recvrType))
+      return expr
+    }
+    implicit val errorFactory =
+      new ApplicationErrorFactory(expr,
+                                  Some(recvrType),
+                                  preCandidates.length > 1)
+
+    // Type check the application.
+    val (candidates, callType) =
+      typedApplicationOfArg(preCandidates, arg, expected, false).getOrElse(return expr)
+
+    // We only care about the most specific one. We know the args pattern
+    // match succeeds because all app candidates generated for method
+    // invocations include only a single arg.
+    val AppCandidate(bestArrow, bestSargs, List(bestArg), Some(bestOver), bestFnl) = candidates.head
+    val newSargs = if (sargs.isEmpty) bestSargs.filter(!_.isLifted) else sargs
+
+    if (bestFnl.isNone) {
+       signal(expr, errorMsg("Method Invocation best Fnl is none"))
+    }
+    val modifiedSchema = Some(new FnNameInfo(bestFnl.get.asInstanceOf[DeclaredMethod].originalMethod, null).normalizedSchema(bestOver.getSchema.get));
+
+    // Rewrite the new expression with its type and checked args.
+    SMethodInvocation(SExprInfo(span, paren, Some(callType)),
+                      checkedObj,
+                      method,
+                      newSargs,
+                      bestArg,
+                      Some(bestArrow),
+                      modifiedSchema)
+  }
+
   // ---------------------------------------------------------------------------
   // CHECKEXPR IMPLEMENTATION --------------------------------------------------
 
@@ -1914,44 +1986,8 @@ trait Functionals { self: STypeChecker with Common =>
                      newSargs)
     }
 
-    case SMethodInvocation(SExprInfo(span, paren, _), obj, method, sargs, arg, _, _) =>{
-      val checkedObj = defaultReceiver(checkExpr(obj),
-        t => getCandidatesForMethod(t, method, sargs, expr).exists(_.nonEmpty))
-      val recvrType = getType(checkedObj).getOrElse(return expr)
-      val preCandidates = getCandidatesForMethod(recvrType, method, sargs, expr).getOrElse(return expr)
-      if (preCandidates.isEmpty) {
-        signal(new NoSuchMethod(expr, recvrType))
-        return expr
-      }
-      implicit val errorFactory =
-        new ApplicationErrorFactory(expr,
-                                    Some(recvrType),
-                                    preCandidates.length > 1)
-
-      // Type check the application.
-      val (candidates, callType) =
-        typedApplicationOfArg(preCandidates, arg, expected, false).getOrElse(return expr)
-
-      // We only care about the most specific one. We know the args pattern
-      // match succeeds because all app candidates generated for method
-      // invocations include only a single arg.
-      val AppCandidate(bestArrow, bestSargs, List(bestArg), Some(bestOver), bestFnl) = candidates.head
-      val newSargs = if (sargs.isEmpty) bestSargs.filter(!_.isLifted) else sargs
-
-      if (bestFnl.isNone) {
-         signal(expr, errorMsg("Method Invocation best Fnl is none"))
-      }
-      val modifiedSchema = Some(new FnNameInfo(bestFnl.get.asInstanceOf[DeclaredMethod].originalMethod, null).normalizedSchema(bestOver.getSchema.get));
-
-      // Rewrite the new expression with its type and checked args.
-      SMethodInvocation(SExprInfo(span, paren, Some(callType)),
-                        checkedObj,
-                        method,
-                        newSargs,
-                        bestArg,
-                        Some(bestArrow),
-                        modifiedSchema)
-    }
+    case SMethodInvocation(_, _, _, _, _, _, _) =>
+      subscriptAssignmentAtOneIndex(expr, expected).getOrElse(checkMethodInvocation(expr, expected))
 
     case fn@SFunctionalRef(_, sargs, _, name, _, _, overloadings, _, _) => {
       // Error if this is a getter
