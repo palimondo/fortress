@@ -16,8 +16,12 @@ The lines it prints, tab-separated, each with its library and program:
 - FAIL: a listed program that fails, with its reason; MISSING: a listed program with no result (its driver
   stopped). Each is red, unless a [declared] argument names the program: then it prints LEAVES, and the
   program leaves the list. A declared program that passes prints DECLARED-PASS and stays.
-- GONE: a listed program whose file is no longer in the tree leaves the list, not red: a promotion renames a
-  file, and its new name is a candidate.
+- RENAMED: a listed program whose file is no longer in the tree and that <work-dir>/renames.tsv ("old<TAB>new",
+  run.sh's) maps to a file that is: it is judged as listed under its new name, at its listed library, so its
+  FAIL, MISSING, LEAVES or DECLARED-PASS line follows under the new name, and a [declared] argument may name
+  either name. One that passes stays, under the one library where its new name passes there, else under its
+  listed library. Its new name is no candidate.
+- GONE: a listed program whose file is no longer in the tree and that no rename maps leaves the list, not red.
 - JOINS: a candidate that passes joins the list, under the one library where it passes there, else under the
   prelude. A candidate that fails is only counted.
 Writes <out-dir>/verdicts.tsv (program, library, listed or candidate, PASS or FAIL, reason) and
@@ -129,29 +133,48 @@ def main(argv):
             corpus, base, crc, rrc = f[0], f[1], f[3], f[4]
             raw = os.path.join(d, 'raw', corpus, base)
             res[(corpus + '/' + base, lib)] = verdict(corpus, base, crc, rrc, read(raw + '.compile'), read(raw + '.run'))
-    named = lambda p: any(p in d for d in declared)
-    lines, rows, keep, red = [], [], [], False
+    renames = {}
+    for line in read(os.path.join(work, 'renames.tsv')).splitlines():
+        f = [x.strip() for x in line.split('\t')]
+        if len(f) >= 2 and f[0] and f[1]:
+            renames[f[0]] = f[1]
+    exists = lambda p: os.path.isfile(os.path.join(ROOT, 'ProjectFortress', p))
+    held = {p for p, _ in listed}
+    lines, rows, keep, red, mapped = [], [], [], False, set()
     n = {'PASS': 0, 'FAIL': 0, 'LEAVES': 0, 'GONE': 0}
     for prog, lib in listed:
-        if not os.path.isfile(os.path.join(ROOT, 'ProjectFortress', prog)):
-            n['GONE'] += 1
-            lines.append('GONE\t%s\t%s\tno such file: it leaves the list' % (lib, prog))
-            rows.append((prog, lib, 'listed', 'GONE', 'no such file'))
-            continue
+        old = None
+        if not exists(prog):
+            new = renames.get(prog)
+            if not new or not exists(new) or new in held or new in mapped:
+                n['GONE'] += 1
+                lines.append('GONE\t%s\t%s\tno such file: it leaves the list' % (lib, prog))
+                rows.append((prog, lib, 'listed', 'GONE', 'no such file'))
+                continue
+            old, prog = prog, new
+            mapped.add(prog)
         v, why = res.get((prog, lib), ('MISSING', 'no result: its driver stopped'))
-        rows.append((prog, lib, 'listed', v, why))
+        rows.append((prog, lib, 'listed', v, ('renamed from %s%s' % (old, '; ' + why if why else '')) if old else why))
+        decl = [d for d in declared if prog in d or (old and old in d)]
         if v == 'PASS':
             n['PASS'] += 1
-            keep.append((prog, lib))
-            if named(prog):
+            to = 'one' if old and res.get((prog, 'one'), ('MISSING',))[0] == 'PASS' else lib
+            keep.append((prog, to))
+            if old:
+                lines.append('RENAMED\t%s\t%s\t%s\tpasses as listed under its new name; kept under %s' % (lib, old, prog, to))
+            if decl:
                 lines.append('DECLARED-PASS\t%s\t%s\tdeclared leaving, but passes: it stays' % (lib, prog))
-        elif named(prog):
+            continue
+        if old:
+            lines.append('RENAMED\t%s\t%s\t%s\tjudged as listed under its new name' % (lib, old, prog))
+        if decl:
             n['LEAVES'] += 1
-            lines.append('LEAVES\t%s\t%s\t%s; declared: %s' % (lib, prog, why, '; '.join(d for d in declared if prog in d)))
+            lines.append('LEAVES\t%s\t%s\t%s; declared: %s' % (lib, prog, why, '; '.join(decl)))
         else:
             n['FAIL'] += 1
             red = True
             lines.append('%s\t%s\t%s\t%s' % ('FAIL' if v == 'FAIL' else 'MISSING', lib, prog, why))
+    cands = [p for p in cands if p not in mapped]
     joins = []
     for prog in cands:
         got = {lib: res.get((prog, lib), ('MISSING', 'no result')) for lib in LIBS}
