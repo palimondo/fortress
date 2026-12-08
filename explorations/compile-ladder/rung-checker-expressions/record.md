@@ -1,6 +1,6 @@
 # Rung T of climb batch 38b, rung-checker-expressions: record lines for the gather
 
-Two launches of the rung worker worked this rung: the first wrote the tests, saw them fail on the base and made R-1156's fix; it was killed, and the second verified and committed that fix and made the rest. Branch `wip/rung-checker-expressions`; code commits 65aebf9ce (R-1156), 2e5c9aa0f (R-1151, in part), cee49adc0 (R-1128), 7362ffa27 (R-1165), 26e4a735c (R-1162); test commits aa3449297 (run 1's review's finding 1) and f0f86c160 (R-1151's open cases). The skeptic's commits: 4b6d14689 (R-1128's rebinding kept to a clause below the variable's type), 32835391a (`outcome` in scope of an ensures subclause's expression only), 99ac99a17 (R-460's case in `TypecaseNarrowsVariable`), and the corrections of this file; SKEPTIC.md beside it gives each. REPORT.md beside this file holds the detail.
+Three launches of the rung worker worked this rung: the first wrote the tests, saw them fail on the base and made R-1156's fix; it was killed, and the second verified and committed that fix and made the rest; the third, after the container was rebuilt and the batch's run launched again, found the branch at e7e92911d and ran on its final code `ant testOneLibrary`, the two stages, the checker's timing and the suite's candidates. Branch `wip/rung-checker-expressions`; code commits 65aebf9ce (R-1156), 2e5c9aa0f (R-1151, in part), cee49adc0 (R-1128), 7362ffa27 (R-1165), 26e4a735c (R-1162); test commits aa3449297 (run 1's review's finding 1) and f0f86c160 (R-1151's open cases). The skeptic's commits: 4b6d14689 (R-1128's rebinding kept to a clause below the variable's type), 32835391a (`outcome` in scope of an ensures subclause's expression only), 99ac99a17 (R-460's case in `TypecaseNarrowsVariable`), and the corrections of this file; SKEPTIC.md beside it gives each. REPORT.md beside this file holds the detail.
 
 ## Findings
 
@@ -16,7 +16,7 @@ Two launches of the rung worker worked this rung: the first wrote the tests, saw
 
 9. **Two defects that the skeptic's programs measured, not repaired.** An array literal of numerals beside a `ZZ32` value or a negated numeral, `[k 2 3]` or `[-1 2 3]` at `ZZ32[3]`, is refused against the one library, the literal not all numerals; walk binds both (NEW-T-4, `one_library_tests/XXXNumeralArrayLiteralMixedElement`). An untyped binding of an `if` or a `try` whose branches end in `4` and `5.5` prints `4.0` compiled and `4` under walk, on the base already (NEW-T-5).
 
-The checker count and the distance on 26e4a735c: both tables equal the last landed gate's (`climb-batch-38/gate/checker-count.txt`, `distance.txt`; `compare.sh`: 'DISTANCE SAME   0'), with no site in `dist-post/errors.tsv`. Each test's run, the timing and the second pass are in REPORT.md.
+The checker count and the distance on 26e4a735c and again on the final code, e7e92911d (the skeptic's 32835391a): both tables equal the last landed gate's (`climb-batch-38/gate/checker-count.txt`, `distance.txt`; `compare.sh`: 'DISTANCE SAME   0'), with no site in `dist-post/errors.tsv`; `ant testOneLibrary` on e7e92911d, 'Tests run: 78, Failures: 0, Errors: 0'; the suite's 70 candidates on e7e92911d, 'LISTED 140 PASS 0 FAIL 140'. Each test's run, the timing and the second pass are in REPORT.md.
 
 ## For FACTS
 
@@ -64,7 +64,7 @@ Each whole line above passes `ledger.py check --rows`, NEW-T-1 to NEW-T-5 but fo
 
 ## Handover
 
-Rung T of climb batch 38b: R-1156, R-1128 (with R-460), R-1165 and R-1162 fixed, R-1151 in part, each in its own commit with its test, the rebinding and `outcome`'s scope narrowed by the skeptic; R-837 not small, three sites, its line rewritten; NEW-T-1 filed for run 1's review's finding 1, NEW-T-2 for the seventeen suite programs' `else => v.asString`; NEW-T-3, NEW-T-4 and NEW-T-5 for the skeptic's measured defects; the count and the distance unchanged on 26e4a735c.
+Rung T of climb batch 38b: R-1156, R-1128 (with R-460), R-1165 and R-1162 fixed, R-1151 in part, each in its own commit with its test, the rebinding and `outcome`'s scope narrowed by the skeptic; R-837 not small, three sites, its line rewritten; NEW-T-1 filed for run 1's review's finding 1, NEW-T-2 for the seventeen suite programs' `else => v.asString`; NEW-T-3, NEW-T-4 and NEW-T-5 for the skeptic's measured defects; the count and the distance unchanged on 26e4a735c and on the final code, e7e92911d.
 
 ## Revival change
 
