@@ -1,0 +1,11 @@
+(* A tuple passed at a type parameter bounded by Object is refused with a type error, since a tuple is no Object; types-vals-vars.tex, section "Relationships between Types". *)
+component GenericBoundObjectTupleRefusedWalk
+export Executable
+
+k[\T extends Object\](x: T): ZZ32 = 1
+a: ZZ32 = 1
+picked: ZZ32 = k((a, a))
+
+run(): () = println(picked)
+
+end
