@@ -98,7 +98,7 @@ Weigh a team text by its provenance: who wrote it, in which role, such as a core
 A decision is consequential if it:
 
 - reverses, bends or reads anew a decision of the curator's;
-- touches microGPT: a line of its two programs, its speed or its readability;
+- touches microGPT: a line of its three programs, its speed or its readability;
 - chooses among ways that the record does not settle, where the three principles split or are silent;
 - or cannot be undone.
 
