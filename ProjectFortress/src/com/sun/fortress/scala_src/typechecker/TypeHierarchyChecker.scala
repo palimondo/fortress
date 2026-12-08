@@ -303,6 +303,10 @@ class TypeHierarchyChecker(compilation_unit: CompilationUnitIndex,
 	      }
 	      getTypes(name, errors) match {
 		case si:ProperTraitIndex =>
+		  // every subtrait and object of a value trait is a value type (traits.tex,
+		  // "Value Traits"), as walk refuses it at load (FTraitOrObject.enforceValueness)
+		  if ( si.ast.getHeader.getMods.isValue && !ti.ast.getHeader.getMods.isValue )
+		    error(errors, decl.getText + ": non-value subtype of value type " + st, extension)
 		  if ( new_analyzer.definitelyExcludes(tt, st) ) {
 		      error(errors, "Type " + tt + " excludes " + name +
 			    " but it extends " + name + ".", extension)

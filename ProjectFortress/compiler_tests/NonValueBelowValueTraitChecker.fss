@@ -1,0 +1,15 @@
+(* An object declared without the value modifier that extends a value trait is refused; traits.tex, section "Value Traits". *)
+component NonValueBelowValueTraitChecker
+export Executable
+
+value trait T
+  getter f(): ZZ32
+end
+
+object O(x: ZZ32) extends T
+  getter f(): ZZ32 = x
+end
+
+run(): () = println(O(3).f)
+
+end
