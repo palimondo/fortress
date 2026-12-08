@@ -45,8 +45,8 @@ Push after every commit.
   2. If it lists another agent's commit, run the command again shortly: that agent pushes right after it commits. If the commit stays, push nothing, and say so in your report.
   3. If it lists only your commits, push the three refs with this one command, and wait for it to end:
 
-         git push --atomic origin main main:claude/worker-brief-fable-vnnuv8 main:blinded-fable; echo rc=$?
+         git push --atomic origin main main:claude/worker-brief-fable-vnnuv8 main:blinded-fable
 
-     The repository's settings allow this exact command, so run it as written. With `--atomic`, the three refs update together or not at all. Do not pipe the command into another command, since a pipe hides a refusal. The platform rebuilds a lost container from `blinded-fable`.
+     The Bash tool reports the command's exit code, and the repository's settings allow the command exactly as written. With `--atomic`, the three refs update together or not at all. Do not pipe the command into another command, since a pipe hides a refusal. The platform rebuilds a lost container from `blinded-fable`.
 - Push no branch that this section does not name, unless your brief names it.
 - If a push is refused, push nothing more, and do not run it again. Report the refused ref and git's message.
