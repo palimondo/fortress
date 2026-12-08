@@ -1,0 +1,14 @@
+(* A call runs another component's more specific declaration: choose(s) at s: S = Vo runs choose(v: V) (source-code.tex, section "Cross-Component Overloading"). *)
+component CrossComponentDispatchWalk
+import CrossDispWalkTraits.{...}
+import CrossDispWalkA.{ choose }
+import CrossDispWalkB.{ choose }
+export Executable
+run(): () = do
+  s: S = Vo
+  typecase choose(s) of
+    BothResult => println("PASS BothResult")
+    else => println("FAIL: the body at S ran")
+  end
+end
+end

@@ -1,0 +1,7 @@
+(* The bodies of choose at T and at V. *)
+component CrossDispWalkB
+import CrossDispWalkTraits.{...}
+export CrossDispWalkB
+choose(t: T): RightResult = RightOnly
+choose(v: V): BothResult = BothResult
+end

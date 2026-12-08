@@ -1215,6 +1215,38 @@ object STypesUtil {
   }
 
   /**
+   * The overloadings that a call dispatches over: a call dispatches over every
+   * visible declaration of its name that its argument types can reach, whichever
+   * component declares it (P-181), as walk does.  To the applicable overloadings
+   * of the candidates are added the other overloadings of fn, its every visible
+   * declaration, whose domain lies below the chosen arrow's, where the set then
+   * holds the declarations of more than one owner, the unit or an api: a
+   * declaration of one owner alone is reached by that owner's dispatch method at
+   * the chosen declaration's header.  A written static argument has already left
+   * out of fn each declaration that it does not instantiate.  Not added: a
+   * functional or dotted method, a declaration whose static parameters the call
+   * does not fix, and any declaration at a call of a method.
+   */
+  def reachedOverloadings(fn: FunctionalRef,
+                          applicable: List[Overloading],
+                          bestArrow: ArrowType)(implicit analyzer: TypeAnalyzer): List[Overloading] = {
+    if (applicable.isEmpty || bestArrow.getMethodInfo.isSome) return applicable
+    def key(o: Overloading) = {
+      val n = o.getUnambiguousName
+      toOption(n.getApiName).map(_.getText).getOrElse("") + "." + n.getText
+    }
+    def owner(o: Overloading) = toOption(o.getUnambiguousName.getApiName).map(_.getText)
+    val held = applicable.map(key).toSet
+    val added = toListFromImmutable(fn.getNewOverloadings).filterNot(o => held(key(o))).flatMap {
+      case o@SOverloading(_, _, _, Some(ty), _) if ty.getMethodInfo.isNone =>
+        isDynamicallyApplicable(o, bestArrow, Nil, Nil)
+      case _ => None
+    }
+    val all = applicable ++ added
+    if (added.nonEmpty && all.map(owner).distinct.size > 1) all else applicable
+  }
+
+  /**
    * Given an applicand and all the application candidates, return the applicand
    * updated with the dynamically applicable overloadings, arrow type, and
    * static args.
@@ -1237,11 +1269,13 @@ object STypesUtil {
         // called, the candidates would have been created with corresponding
         // Overloading nodes; so use those instead of the ones on fn.
         val pruned = pruneMethodCandidates(candidates, sma)
-        val overloadings = if (skipOverloads)  Nil else pruned.flatMap { c =>
+        val applicable = if (skipOverloads)  Nil else pruned.flatMap { c =>
           c.overloading.flatMap { o =>
             isDynamicallyApplicable(o, bestArrow, unliftedSargs, liftedSargs)
           }
         }
+        val overloadings =
+          if (skipOverloads) applicable else reachedOverloadings(fn, applicable, bestArrow)
 
         // Add in the filtered overloadings, the inferred static args,
         // and the statically most applicable arrow to the fn.
