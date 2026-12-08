@@ -1,0 +1,19 @@
+(* A type inherits the excludes clause of a parent that it extends under a where clause exactly where the clause holds: an object may extend it where the clause fails and the excluded trait, and overloads on it where the clause holds and on the excluded trait are valid; trait-parameters.tex, section "Where Clauses". *)
+component ConditionalParentExcludesChecker
+export Executable
+
+trait Fine end
+object Yes extends Fine end
+trait A excludes { B } end
+trait B end
+trait P[\E\] extends { A where { E extends Fine } } end
+object Both extends { P[\String\], B } end
+f(x: P[\Yes\]): ZZ32 = 1
+f(x: B): ZZ32 = 2
+
+run(): () = do
+  b: B = Both
+  println("PASS")
+end
+
+end

@@ -524,9 +524,17 @@ class TypeAnalyzer(val traits: TraitTable, val env: KindEnv) extends BoundedLatt
     case (s, t:VarType) => exc(t, s)
     // TODO: Check what happens when stem s = stem t
     case (s: TraitType, t: TraitType) =>
+      // s's and t's ancestors, each with itself, a conditional parent among them where its
+      // conditions hold (ancestors), which checkEC and checkP read
+      val sas = ancestors(s) ++ Set(s)
+      val tas = ancestors(t) ++ Set(t)
       def checkEC(s: TraitType, t: TraitType): CFormula = {
-        def cEC(s: TraitType, t: TraitType) = pOr(excludesClause(s).map(e => withClauseParams(e).pSub(t, e)))
-        pOr(cEC(s, t), cEC(t, s))
+        // the excludes clauses of a type whose ancestors with itself are as: its own and those
+        // it inherits, through a conditional parent only where the parent's conditions hold
+        def cEC(as: Set[BaseType], t: TraitType) =
+          pOr(as.flatMap { case a: TraitType => excludesClause(a); case _ => Set[TraitType]() }.
+                map(e => withClauseParams(e).pSub(t, e)))
+        pOr(cEC(sas, t), cEC(tas, s))
       }
       def checkCC(s: TraitType, t: TraitType): CFormula = {
         def cCC(s: TraitType, t: TraitType): CFormula = {
@@ -543,8 +551,6 @@ class TypeAnalyzer(val traits: TraitTable, val env: KindEnv) extends BoundedLatt
         pOr(cO(s,t), cO(t,s))
       }
       def checkP(s: TraitType, t: TraitType): CFormula = {
-        val sas = ancestors(s) ++ Set(s)
-        val tas = ancestors(t) ++ Set(t)
         def cP(s: BaseType, t: BaseType): CFormula = (s, t) match {
           case (s@STraitType(_, n1, a1, _), t@STraitType(_, n2, a2, _)) if (n1 == n2) =>
             //Todo: Handle bool args
@@ -1075,6 +1081,10 @@ class TypeAnalyzer(val traits: TraitTable, val env: KindEnv) extends BoundedLatt
     }
   }
 
+  /* t's excludes clause and those that it inherits through its parents (parents): not
+   * through a conditional parent, which t extends only where the parent's conditions hold,
+   * so that the answer depends on the type alone; the exclusion test (checkEC) adds a
+   * conditional parent's where they hold, through ancestors. */
   def excludesClause(t: TraitType): Set[TraitType] = traits.memoExcludesClause(t) {
     val ti = typeCons(t.getName).asInstanceOf[TraitIndex]
     val args = toListFromImmutable(t.getArgs)
@@ -1084,7 +1094,7 @@ class TypeAnalyzer(val traits: TraitTable, val env: KindEnv) extends BoundedLatt
         toSet(ti.excludesTypes).map(substitute(args, params, _).asInstanceOf[TraitType])
       case _ => Set[TraitType]()
     }
-    val supers = toListFromImmutable(ti.extendsTypes).map(tw => substitute(args, params, tw.getBaseType))
+    val supers = parents(t)
     val transitively = supers.flatMap{
       case s: TraitType => excludesClause(s)
       case _ => Set[TraitType]()
