@@ -547,3 +547,4 @@ Paths: `overnight-2026-12-04/` is `explorations/coordinator/overnight-2026-12-04
 ## The calibration check names a running batch, 2026-12-08
 
 - `SKILL.md`, "The boot", step 8: "Leave out a running batch." cut; a running batch is named in one line, with its rungs done and at work, from what step 5 read. "Quiet times", the bullet on a running batch: the boot's calibration check is an exception. The curator in chat, 2026-12-08, 07:0x UTC, after a calibration check left out the running climb batch 38c and so read as if nothing ran: "Of course you should mention the running batch in the boot up sequence. That's just common sense. ... fix it NOW!"
+- The cold read of `fc8f639476`, 2026-12-08; settled by the coordinator. Step 8's line gives the batch's stage, as step 5 read it, and whether its run has stopped, in place of its rungs done and at work. The batch is the one that the boot note names, as in step 5.
