@@ -1,4 +1,4 @@
-(* A typecase over a variable gives it, in a clause at a trait that its type does not extend, the intersection of its type and the clause's, so the methods of both are called on it (typecase.tex, section "Typecase Expressions"). *)
+(* A typecase over a variable gives it, in a clause at a type that its own type is not below, as a trait that its type does not extend or a number type for a type parameter's value, the intersection of its type and the clause's, so the methods of both are called on it (typecase.tex, section "Typecase Expressions"). *)
 component XXXTypecaseNarrowsToIntersection
 export Executable
 
@@ -18,8 +18,15 @@ shown(s: Shape): String =
     else => s.name()
   end
 
+inc[\X\](x: X): String =
+  typecase x of
+    ZZ32 => (x + 1).asString
+    else => "other"
+  end
+
 run(): () = do
   assert(shown(MarkedSquare), "marked square marked", "the clause's trait's method and the variable's own")
+  assert(inc[\ZZ32\](4), "5", "a type parameter's value narrowed to a number type")
   println("PASS")
 end
 
