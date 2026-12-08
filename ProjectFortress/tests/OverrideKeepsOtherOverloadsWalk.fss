@@ -1,0 +1,54 @@
+(* An override, plain or generic, overrides only the inherited declarations whose parameter types lie strictly inside its declared domain, so an object still provides its traits' other declarations of the name, plain or generic, and the calls that only they fit run them (traits.tex, section "Method Declarations"). *)
+component OverrideKeepsOtherOverloadsWalk
+export Executable
+
+trait A
+  f(self, other: ZZ32): String = "A"
+  f(self, other: String): String = "A over String"
+  g(other: ZZ32): String = "A"
+  g(other: String): String = "A over String"
+end
+object B extends A
+  override f(self, other: Number): String = "B"
+  override g(other: Number): String = "B"
+end
+
+trait Shape comprises { Circle, Square } excludes { Number } end
+object Circle extends Shape end
+object Square extends Shape end
+trait G1
+  h[\U extends Shape\](x: U): String = "G1 generic"
+end
+trait G2
+  h(x: ZZ32): String = "G2"
+end
+object C extends { G1, G2 }
+  override h(x: Number): String = "C"
+end
+
+trait D
+  k(x: ZZ32): String = "D"
+  k(x: String): String = "D over String"
+end
+object E extends D
+  override k[\U extends Number\](x: U): String = "E"
+end
+trait N extends D
+  override k[\U\](x: U): String = "N"
+end
+object G extends N end
+
+run(): () = do
+    n: ZZ32 = 3
+    assert(f(B, n), "B", "f(B, n) runs the override")
+    assert(B.g(n), "B", "B.g(n) runs the override")
+    assert(f(B, "s"), "A over String", "f(B, s) runs A's f over String")
+    assert(B.g("s"), "A over String", "B.g(s) runs A's g over String")
+    assert(C.h(n), "C", "C.h(n) runs the override")
+    assert(C.h(Circle), "G1 generic", "C.h(Circle) runs G1's generic h, which the override does not override")
+    assert(G.k(n), "N", "G.k(n) runs N's generic override, which overrides D's k over ZZ32")
+    assert(E.k(n), "E", "E.k(n) runs E's generic override, whose declared domain holds ZZ32")
+    assert(E.k("s"), "D over String", "E.k(s) runs D's k over String, which E's generic override does not override")
+  end
+
+end

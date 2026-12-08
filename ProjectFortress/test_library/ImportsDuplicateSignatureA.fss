@@ -1,0 +1,5 @@
+(* The component of one of two apis that declare pick at one signature. *)
+component ImportsDuplicateSignatureA
+export ImportsDuplicateSignatureA
+pick(x: ZZ32): String = "body of ImportsDuplicateSignatureA"
+end

@@ -1,0 +1,14 @@
+(* A component's own two overloads of a name and the name's imported declaration at their meet are one overload set also where the component never refers to the name, so the import covers the meet and the component loads. *)
+component XXXImportedCoverExportedWalk
+import ImportedCoverMeetRuleTraits.{...}
+import ImportedCoverExportedChoose.{...}
+import ImportedCoverMeetRuleChoose.{...}
+export Executable
+
+run(): () = do
+    m: M = Vo
+    assert(choose(m), "the imported body at V", "a V runs the declaration at the meet")
+    assert(choose(Uo), "the exported body at S", "a U runs the exported declaration at S")
+end
+
+end

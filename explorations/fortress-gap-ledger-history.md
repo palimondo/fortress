@@ -20273,3 +20273,21 @@ closed by 1a997bf88
 closed by 98b3593c0
 
 | 1284 | the gate's step 7 compiles each program of `tests/` with `fortress compile`, which builds no component that the program imports, so a program whose imported helper in `test_library/` is a component dies at run: `tests/GenericMethodBoundSameNameWalk.fss`, 'NoClassDefFoundError: BoundSameNameTrait$Wd' | NEGATIVE-VERIFIED | implementation gap (tools) | silent | `ProjectFortress/tests/GenericMethodBoundSameNameWalk.fss` | climb batch 38 review | The driver runs `fortress compile`, then `fortress run` (`explorations/compile-ladder/repair-r1-atomic-static/run-subset.sh:95`, `:104`). At da2698c58, from `ProjectFortress/` with a copy of step 7's pristine prelude caches, `../bin/fortress compile tests/GenericMethodBoundSameNameWalk.fss` writes only the program's jar; `../bin/fortress link` of it also writes `BoundSameNameTrait.jar`, and with that jar `fortress run` exits 0. Step 7 at da2698c58 stops so, under both libraries, `GenericMethodBoundRedeclaredThroughApiWalk` and `XXXGenericMethodBoundUnimportedApiWalk` too. Walk loads the helper itself. |
+
+### Row 1147
+
+rewritten
+
+| 1147 | walk loads a unit that imports two declarations of one signature from two apis, and runs one of the two bodies by no rule of the language: `import DupApiA.{...}` and `import DupApiZ.{...}`, each declaring `pick(x: ZZ32): String`, print 'body of DupApiZ' | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/components/source-code.tex`, "Import Statements" | `explorations/compile-ladder/climb-batch-36/probes/tie-rule/DupDem.fss` | climb batch 36 tie-rule review | siblings: R-1142, R-813. P-181: two imports of one signature are refused as duplicates. Imported by name, in either order (`DupUse.fss`, `DupUseR.fss` beside it), walk runs the same body; the compiled checker refuses both, 'There are multiple declarations of pick'. |
+
+### Row 1267
+
+rewritten
+
+| 1267 | walk loads a unit whose two on-demand imports declare one name at two types that do not exclude each other, with nothing at their meet, and runs one body by no rule: `pick(x: S)` and `pick(x: T)` from two apis, an object `V` extending both, `pick(s)` for `s: S = V` prints the second api's body | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/components/source-code.tex`, "Import Statements" | `ProjectFortress/compiler_tests/OnDemandImportsMeet.fss` | climb batch 38 rung K's skeptic | siblings: R-1147, R-1142. The declarations that a component declares or imports, on demand too, must satisfy the overloading rules, so the set breaks the Meet Rule: the compiled checker refuses it, 'Invalid overloading of pick' (`compiler_tests/XXXOnDemandImportsMeet`), where the base compiled it and ran the first api's body. Walk, from `ProjectFortress/compiler_tests`, `../bin/fortress OnDemandImportsMeet.fss` on da7e3d7eb and on the rung (walk's code unchanged): 'body of OnDemandImportsMeetZ'. |
+
+### Row 1146
+
+rewritten
+
+| 1146 | walk's load check refuses a unit whose own two overloads on closed traits are covered by an imported declaration at their meet: `choose(s: S)` and `choose(t: T)` beside an imported `choose(v: V)`, 'first parameters t:[T] and s:[S] are unrelated' | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/components/source-code.tex`, "Cross-Component Overloading" | `explorations/compile-ladder/climb-batch-36/probes/tie-rule/CovSplitA.fss` | climb batch 36 tie-rule review | siblings: R-936, R-551, R-1141. A unit's own and its imported declarations of a name are one overload set (`Specification/basic/components/source-code.tex:257-266`), so the cover `choose(v: V)` from api `CovV` meets the Meet Rule. Walk: '... are unrelated (neither subtype, excludes, nor equal) and no excluding pair is present'. The compiled checker accepts the unit, and its run takes the body at `S` (R-1141). |

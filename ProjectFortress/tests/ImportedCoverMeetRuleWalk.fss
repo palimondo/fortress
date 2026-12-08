@@ -1,0 +1,16 @@
+(* A unit's own two overloads of a name and the name's imported declaration at their meet are one overload set, so the import covers the meet and a V runs the imported body. *)
+component ImportedCoverMeetRuleWalk
+import ImportedCoverMeetRuleTraits.{...}
+import ImportedCoverMeetRuleChoose.{ choose }
+export Executable
+
+choose(s: S): String = "the body at S"
+choose(t: T): String = "the body at T"
+
+run(): () = do
+    m: M = Vo
+    assert(choose(m), "the imported body at V", "a V runs the imported declaration at the meet")
+    assert(choose(Uo), "the body at S", "a U runs the unit's own declaration at S")
+end
+
+end

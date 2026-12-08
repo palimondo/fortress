@@ -2420,17 +2420,9 @@ chosen where the plain one does not apply.
 A generic functional method that a trait declares and an object inherits beside
 a plain functional method of its own was not chosen where only it applies: the
 call found no overload (row~765), until 18~October 2026.
-It still stops at load on an object or trait that declares a generic dotted
-method beside a plain one of the same name (row~760); it stops on an object
-that extends a generic trait whose dotted
+It still stops on an object that extends a generic trait whose dotted
 method has a static parameter of its own bounded by the trait's, at load or at a
-generic object's first instance (row~762); and a dotted call that writes
-static arguments to a method name that its receiver overloads by a plain and a
-generic method still stops (row~744).
-A call on a receiver
-assumed at a trait, of a name that the trait overloads by two generic dotted
-methods, stops, since it reads their parameter types without their static
-parameters (row~1126).
+generic object's first instance (row~762).
 Until 18~October 2026 it instantiated a generic dotted method that a trait
 declares without reading the bounds where they are declared: a type parameter
 that is the whole type of parameters took the narrowest named common supertype

@@ -136,15 +136,20 @@ public class GenericMethod extends MethodClosure
         return make(argValues, getDef());
     }
 
+    /**
+     * Reads the declaration's parameter types and return type, as its
+     * declared domain: in the environment in which the declaration's types
+     * are evaluated (getTypeEnv), extended with the declaration's own
+     * static parameters, each a symbolic type with its bounds, so that a
+     * type that names one of them reads as it.
+     */
     public void finishInitializing() {
         Applicable x = getDef();
         List<Param> params = NodeUtil.getParams(x);
         Option<Type> rt = NodeUtil.getReturnType(x);
-        Environment env = getEnv(); // should need this for types,
-        // below.
-        // TODO work in progress
-        // Inject type parameters into environment as symbolics
-        //List<StaticParam> tparams = NodeUtil.getStaticParams(getDef());
+        Environment env = getTypeEnv().extendAt(x);
+        SingleFcn.createSymbolicInstantiation(NodeUtil.getStaticParams(x), NodeUtil.getWhereClause(x), env);
+        env.bless();
 
         FType ft = EvalType.getFTypeFromOption(rt, env, FTypeTop.ONLY);
         List<Parameter> fparams = EvalType.paramsToParameters(env, params);

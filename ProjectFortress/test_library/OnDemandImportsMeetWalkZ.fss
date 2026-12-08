@@ -1,0 +1,6 @@
+(* The component of one of two apis that declare pick at two types that do not exclude each other. *)
+component OnDemandImportsMeetWalkZ
+import OnDemandImportsMeetWalkA.{ T }
+export OnDemandImportsMeetWalkZ
+pick(x: T): String = "body of OnDemandImportsMeetWalkZ"
+end

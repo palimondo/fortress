@@ -1,0 +1,19 @@
+(* Under walk, a call of a functional method that writes static arguments, where the receiver overloads the name by a plain functional method and an inherited generic one, runs the plain one. *)
+component FunctionalMethodStaticArgsWalk
+export Executable
+
+trait Tr
+    m[\U\](self, x: U): String = "generic"
+end
+
+object Ob extends Tr
+    m(self, x: ZZ32): String = "plain"
+end
+
+run(): () = do
+    n: ZZ32 = 3
+    assert(m[\ZZ32\](Ob, n), "plain", "the call that writes ZZ32 runs the plain functional method")
+    assert(m(Ob, n), "plain", "the call that writes no static argument runs the plain functional method")
+end
+
+end

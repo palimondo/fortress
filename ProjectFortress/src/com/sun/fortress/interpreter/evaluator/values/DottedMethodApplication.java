@@ -11,7 +11,6 @@
 
 package com.sun.fortress.interpreter.evaluator.values;
 
-import static com.sun.fortress.exceptions.InterpreterBug.bug;
 import static com.sun.fortress.exceptions.ProgramError.error;
 import static com.sun.fortress.exceptions.ProgramError.errorMsg;
 import com.sun.fortress.interpreter.evaluator.Environment;
@@ -154,7 +153,6 @@ public final class DottedMethodApplication extends Fcn {
 
         if (_cl instanceof OverloadedMethod) {
             Method m = genericOverloadsAt((OverloadedMethod) _cl, sargs, envForInference, site);
-            if (m == null) return bug(site, selfEnv, "Don't actually resolve overloading of generic methods yet.");
             return new DottedMethodApplication(self, m, selfEnv);
         } else if (_cl instanceof MethodInstance) {
             // What gets retrieved is the symbolic instantiation of
@@ -171,20 +169,26 @@ public final class DottedMethodApplication extends Fcn {
     }
 
     /**
-     * The overloaded generic method om at the static arguments sargs that a
-     * call writes: the instance at sargs of each overload whose static
-     * parameters take them, as an overloaded method that chooses among them
-     * by the call's arguments, among them by their number; the one instance
-     * where only one overload takes them.  Null where an overload of om is
-     * not a generic method's instance.
+     * The overloaded method om at the static arguments sargs that a call
+     * writes: the instance at sargs of each generic method among its
+     * overloads whose static parameters take them, as an overloaded method
+     * that chooses among them by the call's arguments, among them by their
+     * number; the one instance where only one overload takes them.  An
+     * overload is a generic method's instance, or under a type assumption
+     * the trait's generic method itself (asMethodOverloads).  An overload
+     * that is neither is left out, since it takes no static argument, as a
+     * call of a top-level overloaded name that writes static arguments
+     * leaves out its plain declarations (OverloadedFunction's Factory).
      */
     private static Method genericOverloadsAt(OverloadedMethod om, List<StaticArg> sargs,
                                              Environment envForInference, HasAt site) {
         List<FType> argValues = null;
         List<MethodClosure> instances = new ArrayList<MethodClosure>();
         for (Overload o : om.getOverloads()) {
-            if (!(o.getFn() instanceof MethodInstance)) return null;
-            GenericMethod gm = ((MethodInstance) o.getFn()).getGenerator();
+            SingleFcn fn = o.getFn();
+            GenericMethod gm = fn instanceof MethodInstance ? ((MethodInstance) fn).getGenerator() :
+                               fn instanceof GenericMethod ? (GenericMethod) fn : null;
+            if (gm == null) continue;
             if (argValues == null) argValues = new EvalType(envForInference).forStaticArgList(sargs);
             if (!OverloadedFunction.compatible(argValues, NodeUtil.getStaticParams(gm.getDef()))) continue;
             instances.add((MethodClosure) gm.typeApply(argValues, site));

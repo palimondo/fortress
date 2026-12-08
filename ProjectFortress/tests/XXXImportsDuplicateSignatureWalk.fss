@@ -1,0 +1,11 @@
+(* Two on-demand imports of one signature, pick(x: ZZ32), are refused at load by the No Duplicates Rule. *)
+component XXXImportsDuplicateSignatureWalk
+import ImportsDuplicateSignatureA.{...}
+import ImportsDuplicateSignatureZ.{...}
+export Executable
+
+picked: String = pick(3)
+
+run(): () = println(picked)
+
+end

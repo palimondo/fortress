@@ -1,0 +1,20 @@
+(* A trait's override with static parameters of its own overrides the inherited declarations whose parameter types lie strictly inside its declared domain, so an object that extends the trait runs the override there (traits.tex, section "Method Declarations"). *)
+component XXXTraitGenericOverrideWalk
+export Executable
+
+trait D
+  k(x: ZZ32): String = "D"
+  k(x: String): String = "D over String"
+end
+trait M extends D
+  override k[\U extends Number\](x: U): String = "M"
+end
+object F extends M end
+
+run(): () = do
+    n: ZZ32 = 3
+    assert(F.k(n), "M", "F.k(n) runs M's generic override, which overrides D's k over ZZ32")
+    assert(F.k("s"), "D over String", "F.k(s) runs D's k over String, which M's override does not override")
+  end
+
+end

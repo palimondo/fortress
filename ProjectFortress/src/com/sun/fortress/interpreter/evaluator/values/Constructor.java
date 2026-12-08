@@ -217,7 +217,6 @@ public class Constructor extends NonPrimitive {
             genericArgs.put(s.getKey(), instantiationTypes);
         }
 
-        final Set<String> overridden = new HashSet<String>();
         //        final NodeVisitor_void overrideFinder = new NodeAbstractVisitor_void() {
         //
         //            FnDecl current;
@@ -241,8 +240,6 @@ public class Constructor extends NonPrimitive {
         //  Find all the methods in selfType, using the containing environment
         // to give them meaning.
         accumulateEnvMethods(null,
-                             null,
-                             overridden,
                              signaturesToTraitsContainingMethods,
                              generics,
                              genericArgs,
@@ -266,14 +263,16 @@ public class Constructor extends NonPrimitive {
         for (FType s : selfType.getExtends()) {
             inheritable.addAll(providedByTrait(s, provided, new HashSet<FType>(), declared));
         }
-        if (declared) checkOverrides(selfType, declaredIn(bte), inheritable);
+        List<MethodClosure> own = declaredIn(bte);
+        if (declared) checkOverrides(selfType, own, inheritable);
         Set<Applicable> notInherited = overriddenInTraits(provided, inheritable);
+        for (MethodClosure m : inheritable) {
+            if (overriddenBy(m, own)) notInherited.add(m.getDef());
+        }
         for (FType t : extendedTraits) {
             FTypeTrait ft = (FTypeTrait) t;
             BetterEnv e = ft.getMembers();
-            accumulateEnvMethods(overridden,
-                                 notInherited,
-                                 null,
+            accumulateEnvMethods(notInherited,
                                  signaturesToTraitsContainingMethods,
                                  generics,
                                  genericArgs,
@@ -580,8 +579,8 @@ public class Constructor extends NonPrimitive {
      * supertraits the declarations they provide, except those that its own
      * declarations with the modifier override override, so a declaration that
      * such a declaration overrides on every path from selfType is not
-     * inherited.  selfType's own override declarations are applied by name
-     * (accumulateEnvMethods).  provided holds what each trait above selfType
+     * inherited.  selfType's own override declarations are applied in the
+     * same way (finishInitializing).  provided holds what each trait above selfType
      * provides, and inheritable what selfType's immediate supertraits provide
      * (providedByTrait).
      */
@@ -787,7 +786,9 @@ public class Constructor extends NonPrimitive {
     /**
      * m is overridden by a declaration of own with the modifier override: one
      * of the same name and self parameter position whose parameter types, the
-     * self parameter's not counted, are each a supertype of m's.
+     * self parameter's not counted, are each a supertype of m's; for one with
+     * static parameters of its own, whose declared domain holds m's parameter
+     * types: an instance of it does (OverloadedFunction.instanceHolding).
      */
     private static boolean overriddenBy(MethodClosure m, List<MethodClosure> own) {
         for (MethodClosure o : own) {
@@ -795,6 +796,10 @@ public class Constructor extends NonPrimitive {
                 !o.asMethodName().equals(m.asMethodName())) continue;
             try {
                 List<FType> dm = m.getDomain();
+                if (o instanceof GenericMethod) {
+                    if (OverloadedFunction.instanceHolding(o, dm, false) != null) return true;
+                    continue;
+                }
                 List<FType> dov = o.getDomain();
                 if (dm.size() != dov.size()) continue;
                 boolean below = true;
@@ -812,7 +817,10 @@ public class Constructor extends NonPrimitive {
      * Iterates over the youngest (innermost) scope of e to determine
      * what things are defined there, and record the relationship
      * from signature to containing trait, and from trait to names
-     * referenced.
+     * referenced.  A declaration in notInherited, one that an override of
+     * the object or of a trait between overrides (overriddenInTraits,
+     * overriddenBy), is left out; every other declaration of its name is
+     * gathered.
      *
      * @param signaturesToTraitsContainingMethods
      *
@@ -820,9 +828,7 @@ public class Constructor extends NonPrimitive {
      * @param ft
      * @param e
      */
-    private void accumulateEnvMethods(Set<String> alreadyOverridden,
-                                      Set<Applicable> notInherited,
-                                      Set<String> newOverrides,
+    private void accumulateEnvMethods(Set<Applicable> notInherited,
                                       GHashMap<SingleFcn, FTraitOrObject> signaturesToTraitsContainingMethods,
                                       MultiMap<String, GenericMethod> generics,
                                       Map<String, List<FType>> genericArgs,
@@ -830,42 +836,38 @@ public class Constructor extends NonPrimitive {
                                       Environment e) {
         for (String s : e.youngestFrame()) {
             FValue fv = e.getLeafValue(s);
-            if (alreadyOverridden == null || !alreadyOverridden.contains(s)) {
 
-                // This has got to be wrong...
-                if (fv instanceof OverloadedFunction) {
-                    // Treat the overloaded function as a bag of separate
-                    // definitions.
-                    List<Overload> overloads = ((OverloadedFunction) fv).getOverloadsAndPending();
-                    for (Overload ov : overloads) {
-                        SingleFcn sfcn = ov.getFn();
-                        if (notInherited != null && sfcn instanceof FunctionClosure &&
-                            notInherited.contains(((FunctionClosure) sfcn).getDef())) continue;
-                        if (newOverrides != null && sfcn.isOverride()) newOverrides.add(s);
-                        if (sfcn instanceof GenericMethod) {
-                            GenericMethod g = (GenericMethod) sfcn;
-                            sfcn = g.make(genericArgs.get(genericKey(s, g)), g.getAt());
-                        }
-                        // extract below as method, call it here.
-                        signaturesToTraitsContainingMethods.putIfAbsent(sfcn, ft);
+            // This has got to be wrong...
+            if (fv instanceof OverloadedFunction) {
+                // Treat the overloaded function as a bag of separate
+                // definitions.
+                List<Overload> overloads = ((OverloadedFunction) fv).getOverloadsAndPending();
+                for (Overload ov : overloads) {
+                    SingleFcn sfcn = ov.getFn();
+                    if (notInherited != null && sfcn instanceof FunctionClosure &&
+                        notInherited.contains(((FunctionClosure) sfcn).getDef())) continue;
+                    if (sfcn instanceof GenericMethod) {
+                        GenericMethod g = (GenericMethod) sfcn;
+                        sfcn = g.make(genericArgs.get(genericKey(s, g)), g.getAt());
                     }
-                } else if (fv instanceof GenericMethod) {
-                    GenericMethod gfv = (GenericMethod) fv;
-                    if (newOverrides != null && gfv.isOverride()) newOverrides.add(s);
-
+                    // extract below as method, call it here.
+                    signaturesToTraitsContainingMethods.putIfAbsent(sfcn, ft);
+                }
+            } else if (fv instanceof GenericMethod) {
+                GenericMethod gfv = (GenericMethod) fv;
+                if (notInherited == null || !notInherited.contains(gfv.getDef())) {
                     MethodClosure sfcn = gfv.make(genericArgs.get(genericKey(s, gfv)), gfv.getAt());
 
                     signaturesToTraitsContainingMethods.putIfAbsent(sfcn, ft);
-
-                } else if (fv instanceof MethodClosure) {
-                    MethodClosure mc = (MethodClosure) fv;
-                    if (notInherited == null || !notInherited.contains(mc.getDef())) {
-                        signaturesToTraitsContainingMethods.putIfAbsent(mc, ft);
-                        if (newOverrides != null && mc.isOverride()) newOverrides.add(s);
-                    }
-                } else {
-                    bug(errorMsg("Don't handle ", fv, " yet"));
                 }
+
+            } else if (fv instanceof MethodClosure) {
+                MethodClosure mc = (MethodClosure) fv;
+                if (notInherited == null || !notInherited.contains(mc.getDef())) {
+                    signaturesToTraitsContainingMethods.putIfAbsent(mc, ft);
+                }
+            } else {
+                bug(errorMsg("Don't handle ", fv, " yet"));
             }
             // Record the name to ensure that it is defined somewhere.
             // The name of the overloaded function goes wrong, if it is a functional method.

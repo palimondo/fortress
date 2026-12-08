@@ -1,4 +1,4 @@
-component XXXGenericFunctionalMethodBesidePlainWalk
+component GenericFunctionalMethodBesidePlainWalk
 export Executable
 
 (* An object overloads a functional method with a static parameter of its own beside a plain one of the same name whose parameter type excludes it, a valid overloading, so the program loads and runs, under walk (overloading.tex, section "Declarations with Static Parameters"). *)

@@ -1,0 +1,20 @@
+(* A dotted call that writes static arguments to a name that its receiver overloads by a plain method and an inherited generic one runs the generic method's instance, the plain method left out. *)
+component DottedStaticArgsPlainBesideGenericWalk
+export Executable
+
+trait Tr
+    m[\U\](x: U): String = "generic"
+end
+
+object Ob extends Tr
+    m(x: ZZ32): String = "plain"
+end
+
+run(): () = do
+    n: ZZ32 = 3
+    assert(Ob.m[\ZZ32\](n), "generic", "the call at Ob that writes ZZ32 runs the generic instance")
+    o: Tr = Ob
+    assert(o.m[\ZZ32\](n), "generic", "the call through a Tr that writes ZZ32 runs the generic instance")
+end
+
+end

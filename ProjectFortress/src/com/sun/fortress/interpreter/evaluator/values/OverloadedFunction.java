@@ -63,6 +63,12 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
     private Map<Overload, Overload> allOverloadsEver = new Hashtable<Overload, Overload>();
     private volatile boolean needsInference;
 
+    /**
+     * This set's pairs are checked in the set that joins it with the unit's
+     * imported declarations of its name, not here (checkedWithImports()).
+     */
+    private volatile boolean checkedWithImports;
+
     protected volatile boolean finishedFirst = true; // an empty overload is consistent
     protected volatile boolean finishedSecond = true;
     protected IdOrOpOrAnonymousName fnName;
@@ -117,6 +123,18 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
 
     public boolean getFinished() {
         return finishedFirst;
+    }
+
+    /**
+     * Leaves the check of this overload set's pairs to the set that joins
+     * it with the unit's imported declarations of its name, which checks
+     * them with those declarations among the ones that cover a meet: the
+     * declarations that a unit declares or imports form one overload set
+     * (Specification/basic/components/source-code.tex, "Import
+     * Statements").
+     */
+    public void checkedWithImports() {
+        checkedWithImports = true;
     }
 
     public boolean getFinishedSecond() {
@@ -254,7 +272,7 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
                     if (ty != null) ftalist.add(ty);
                 }
 
-                if (!noCheck && !o1.guaranteedOK) {
+                if (!noCheck && !checkedWithImports && !o1.guaranteedOK) {
 
                     if (new_overloads.size() > 1 && singleParameterBoundAny(o1)) {
                         error(o1, within, errorMsg("A functional which takes a single parameter of a parametric type bound by Any cannot be overloaded: ",
