@@ -8,7 +8,11 @@
 
 **Write this note and the held list in the register:** short sentences, active voice, a person or a named thing as the subject. No Claudisms: no clause that makes a thing the subject of an abstract verb, such as "whose report the record keeps". He bans that register (21:12 UTC).
 
-## Next: climb batch 39's launch
+## Climb batch 39: run 1 runs
+
+- **Run 1 (39) launched at 23:04 UTC on 2026-12-08**, after the compaction's boot, on the base `d503b733f2` (`main`'s head; its original tree is `690f0eaa69`'s but for one line of `Specification/appendices/changes.tex`), base build `/home/user/fortress-base39`. Its run ID, its args and the check-ins' IDs are in the check-in file, `<scratchpad>/batch39/checkins.txt`. Ten check-ins are armed, 23:50 to 06:35 UTC; the platform's rate limit stopped the rest, so arm more at a later check-in.
+
+## Before run 1's launch (done)
 
 - **Ready.** The record `explorations/coordinator/CLIMB-BATCH-39.md` has four runs, each on the tree that the run before it lands:
   - run 1 (39): G, P, L, K, on the base `690f0eaa69`, the base build `/home/user/fortress-base39`;
@@ -83,5 +87,5 @@ At his word (22:3x UTC), tasks 1 and 2 run now, before the clear: an Opus Agent-
 - The revival page: https://claude.ai/artifact/8Gg1f2ZRXg462qmhcwx1T5, version 51.
 - Worktrees: `/home/user/fortress-transcripts-blinded` (the backup; never remove it); `/home/user/fortress-base39` (climb batch 39's base build; nobody compiles there); `/home/user/fortress-skills-1207` (the skill writer's, branch `skills-2026-12-08`; reset it to `main` before each task; writer session `4ec4cbea-2de5-49cb-afe6-192e2f70c91c`); `/home/user/fortress-c5f` and `/home/user/fortress-owed` (the day's workers', removable).
 - Push every commit with `git push --atomic origin main main:claude/worker-brief-fable-vnnuv8 main:blinded-fable`, as its own Bash call.
-- The machine's last start: 18:20:15 UTC (a VM restart). The next process stop near 07:2x UTC on 2026-12-09. No check-in armed.
+- The machine's last start: 18:20:15 UTC (a VM restart). The next process stop near 07:2x UTC on 2026-12-09. Check-ins: the check-in file.
 - After any restart: the backup's last line (`.backup.log`), and resume any run that the harness's notice says stopped.
