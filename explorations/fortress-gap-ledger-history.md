@@ -20687,3 +20687,15 @@ rewritten
 rewritten
 
 | 1315 | the compiled checker accepts a tuple of numerals at a type parameter bounded by `Object`: `k((1, 2))` for `k[\T extends Object\](x: T): ZZ32` typechecks, where `k((a, a))` for `a: ZZ32` is refused, 'not applicable to an argument of type (ZZ32, ZZ32).' | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/types-vals-vars.tex`, "Relationships between Types" | none | climb batch 38c rung E's skeptic | siblings: R-471, R-258. A tuple type is no subtype of `Object` (the section lists tuple types and `Object` apart among `Any`'s immediate subtypes), and a numeral takes its default where nothing fixes its type (P-173), so the call is ill-typed; walk refuses it, 'Cannot unify (ZZ32,ZZ32) with Object, the bound of T'. `FORTRESS_LIBRARY=one bin/fortress typecheck` on the program prints no error, at 8243ae9b71; with `(a, a)` or `()` in its place: 'Could not check call to function k'. The compiler's prelude accepts it too (`bin/fortress compile`, rc 0, at bec5d583c4). Not traced. |
+
+### Row 1325
+
+rewritten
+
+| 1325 | against the one library the checker instantiates a generic call at a union of numeral types where its argument is an `if` of two numerals: `idg(if c then 4 else 5.5 end)`, the identity at `T`, is typed `OR(RadixPointNumeral[...],NaturalNumeral[\1,10,4\])` and answers the `ZZ32` 4, not `RR64` 4.0 | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/inference.tex`, "The Static Arguments of a Call" | `explorations/reviews/numeral-places-audit/chk/NpIfC.fss` | numeral places audit | siblings: 978. Inference takes `T` from the `if`'s own type; `defaultAtUnfixed` (`scala_src/typechecker/impls/Functionals.scala:1636-1641`, at 0c906b96d7) defaults a join only where its type is already below the parameter's. Walk answers the `ZZ32` 4 too, by D2. Workaround: `4.0`. |
+
+### Row 1295
+
+rewritten
+
+| 1295 | against the one library the checker refuses an array literal of numerals beside a `ZZ32` value or a negated numeral at a `ZZ32` array type: `[k 2 3]` for `k: ZZ32` and `[-1 2 3]` at `ZZ32[3]`, 'Right-hand side has type Array1[\OR(ZZ32,NaturalNumeral[\1,10,2\],...),0,3\], ...'; walk binds both | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/expressions/aggregate.tex`, "Array Expressions" | `ProjectFortress/one_library_tests/XXXNumeralArrayLiteralMixedElement.test` | climb batch 38b rung T's skeptic | siblings: 1151, 1245. `numeralsAtDefault` (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Misc.scala`, at 2e5c9aa0f) converts a literal's numerals into their default only where every element is a numeral; a negated numeral, folded, is typed `ZZ32`, so its literal is mixed. With the numerals at their default, `ZZ32`, the literal is an `Array1[\ZZ32,0,3\]` under either reading of the numeral rule. |
