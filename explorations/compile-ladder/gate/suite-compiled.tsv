@@ -186,6 +186,7 @@ tests/TransitiveImportMethodLookup.fss	one
 tests/TupleBinding.fss	prelude
 tests/TupleBinding2.fss	prelude
 tests/TypecaseNoMatchUncheckedWalk.fss	prelude
+tests/TypecaseTypeOnlyElementWalk.fss	one
 tests/TypecaseTypeParamArmWalk.fss	prelude
 tests/UnderscoreId.fss	one
 tests/UnwrittenBigMinMaxWalk.fss	one
