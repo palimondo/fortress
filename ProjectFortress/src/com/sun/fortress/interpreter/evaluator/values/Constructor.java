@@ -579,8 +579,8 @@ public class Constructor extends NonPrimitive {
      * supertraits the declarations they provide, except those that its own
      * declarations with the modifier override override, so a declaration that
      * such a declaration overrides on every path from selfType is not
-     * inherited.  selfType's own override declarations are applied by name
-     * (accumulateEnvMethods).  provided holds what each trait above selfType
+     * inherited.  selfType's own override declarations are applied in the
+     * same way (finishInitializing).  provided holds what each trait above selfType
      * provides, and inheritable what selfType's immediate supertraits provide
      * (providedByTrait).
      */
@@ -786,7 +786,9 @@ public class Constructor extends NonPrimitive {
     /**
      * m is overridden by a declaration of own with the modifier override: one
      * of the same name and self parameter position whose parameter types, the
-     * self parameter's not counted, are each a supertype of m's.
+     * self parameter's not counted, are each a supertype of m's; for one with
+     * static parameters of its own, whose declared domain holds m's parameter
+     * types: an instance of it does (OverloadedFunction.instanceHolding).
      */
     private static boolean overriddenBy(MethodClosure m, List<MethodClosure> own) {
         for (MethodClosure o : own) {
@@ -794,6 +796,10 @@ public class Constructor extends NonPrimitive {
                 !o.asMethodName().equals(m.asMethodName())) continue;
             try {
                 List<FType> dm = m.getDomain();
+                if (o instanceof GenericMethod) {
+                    if (OverloadedFunction.instanceHolding(o, dm, false) != null) return true;
+                    continue;
+                }
                 List<FType> dov = o.getDomain();
                 if (dm.size() != dov.size()) continue;
                 boolean below = true;
