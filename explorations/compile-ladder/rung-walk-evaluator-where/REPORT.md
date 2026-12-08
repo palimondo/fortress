@@ -205,7 +205,7 @@ So the R-1247 cure is R-471's: every case of R-471 now gives walk's type error. 
 - Walk's suite on the final code: no test failed (section 6).
 - The sentences of the specification made false: section 11; the export passage and its entry, before and after, and each departure the entry names: section 9.
 - Open rows that cite an edited file, beyond the section's, and why each stays (section 13).
-- The files edited, for STAGE_BLIND: section 7; one file beyond the section's list is not edited; `EvaluatorBase.java` is named in the list for R-1256 and holds R-1247's fix.
+- The files edited, for STAGE_BLIND: section 7; no file beyond the section's list is edited; `EvaluatorBase.java`, named in the list as "the instantiation at a call", holds R-1247's fix.
 
 ## 13. Open rows that cite an edited file, and why each stays (P-180; fork X3)
 
