@@ -1,0 +1,13 @@
+(* A method whose return type is a subtype of its exported declaration's satisfies that declaration (components/source-code.tex, section "Export Statements"), so T's m answering B, which extends A, satisfies the api's m answering A. *)
+component NarrowMethodExport
+export NarrowMethodExport
+
+trait A end
+object B extends A end
+
+trait T
+    m(): B = B
+end
+object K extends T end
+
+end

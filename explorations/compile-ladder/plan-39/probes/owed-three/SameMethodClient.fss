@@ -1,0 +1,14 @@
+(* A client of SameMethodExport that calls K.m() through the api. *)
+component SameMethodClient
+import SameMethodExport.{...}
+export Executable
+
+run(): () = do
+    r = K.m()
+    println(typecase r of
+                B => "K.m() answered B"
+                else => "K.m() answered another value"
+            end)
+end
+
+end

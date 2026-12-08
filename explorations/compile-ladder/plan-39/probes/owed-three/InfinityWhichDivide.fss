@@ -1,0 +1,19 @@
+(* Which division runs for 1.0 / 0.0 where nothing fixes a type: the value's run-time type, and a rational zero division beside it. *)
+component InfinityWhichDivide
+export Executable
+
+u = 1.0 / 0.0
+ua: Any = u
+q: QQ = 1 / 0
+
+run(): () = do
+    println(typecase ua of
+                RR64 => "u is an RR64"
+                QQ => "u is a QQ"
+                else => "u is another type"
+            end)
+    println("u = " || u)
+    println("q = " || q)
+end
+
+end

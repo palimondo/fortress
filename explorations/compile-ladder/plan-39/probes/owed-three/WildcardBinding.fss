@@ -1,0 +1,18 @@
+(* A top-level tuple binding of wildcards alone, whose right side prints: does it run? Beside it, a binding with one name, read and unread. *)
+component WildcardBinding
+export Executable
+
+f(): (ZZ32, ZZ32) = do println("f ran"); (1, 2) end
+g(): (ZZ32, ZZ32) = do println("g ran"); (3, 4) end
+h(): (ZZ32, ZZ32) = do println("h ran"); (5, 6) end
+
+(_, _) = f()
+(a, _) = g()
+(b, _) = h()
+
+run(): () = do
+    println("run starts")
+    println("a = " || a)
+end
+
+end

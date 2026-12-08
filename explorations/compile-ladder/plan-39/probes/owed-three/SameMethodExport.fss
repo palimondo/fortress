@@ -1,0 +1,13 @@
+(* The control: T's m at the api's own header, answering A. *)
+component SameMethodExport
+export SameMethodExport
+
+trait A end
+object B extends A end
+
+trait T
+    m(): A = B
+end
+object K extends T end
+
+end

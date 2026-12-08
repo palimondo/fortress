@@ -1,0 +1,15 @@
+(* Constants' definition of infinity, copied into one component: typed and untyped, top level and local. *)
+component InfinityCopy
+export Executable
+
+typedInf: RR64 = 1.0 / 0.0
+untypedInf = 1.0 / 0.0
+
+run(): () = do
+    println("typedInf = " || typedInf)
+    println("untypedInf = " || untypedInf)
+    localInf: RR64 = 1.0 / 0.0
+    println("localInf = " || localInf)
+end
+
+end

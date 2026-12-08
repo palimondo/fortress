@@ -1,0 +1,11 @@
+(* A top-level variable that nothing reads, whose initialiser prints: does it run? *)
+component UnreadTopLevel
+export Executable
+
+k(): ZZ32 = do println("k ran"); 7 end
+
+x: ZZ32 = k()
+
+run(): () = println("run ends")
+
+end

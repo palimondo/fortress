@@ -1,0 +1,11 @@
+(* A top-level binding of one wildcard, whose right side prints: does it run? *)
+component SingleWildcardBinding
+export Executable
+
+w(): ZZ32 = do println("w ran"); 9 end
+
+_ = w()
+
+run(): () = println("run ends")
+
+end

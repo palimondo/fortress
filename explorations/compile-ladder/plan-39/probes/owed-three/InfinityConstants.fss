@@ -1,0 +1,11 @@
+(* The library's infinity, Constants' `infinity : RR64 = 1.0 / 0.0`, read through its api. *)
+component InfinityConstants
+import Constants.{ infinity }
+export Executable
+
+run(): () = do
+    println("infinity = " || infinity)
+    println("-infinity = " || (-infinity))
+end
+
+end
