@@ -28,7 +28,7 @@
 - **The Fable C5 is in the microGPT walk check** (`fdf26a6c05`), treated as C4 and the APL program: `mg-run.sh` exits 1 unless all three pass; the batch script needs three passes. The scenario checker and `check39.js --run 1` give 0 problems (the coordinator checked the scenarios again). Report `explorations/run-c5/fable/check-in-place-2026-12-08.md`.
 - **The Fable worker revived (23:0x UTC) at his word:** "Can't that Fable 5.2 deliver me a miracle and make it both small and run fast?" It makes attention do exactly C4's work in the shortest form it finds, cuts its quick check to C4's shape (two passes, 7 checks), and times the three; branch `c5-fable-fast-2026-12-08` in `/home/user/fortress-c5f`; report `explorations/run-c5/fable/fast-2026-12-08.md`. When it ends: merge, then settle P-30's minute with him if the three still exceed it.
 - **Ask open (put at 22:5x UTC): P-30's minute.** The three at once take about 110 s; the pair alone 53 s; the Fable check alone 96 s (it runs six steps and 14 checks, and its heads as rows cost 4 times the attention work). Options: restate the minute; shorten the Fable check to C4's shape (two passes, 7 checks; recommended); more threads for it; run it after the pair. P-30 and P-29 still say "two programs": change them with his answer, by `record.py`.
-- **The skills' sentences on the model programs:** the writer's `e1bdcd9647` on branch `skills-2026-12-08` (not merged) names three in `fortress-repo`'s glossary and `interpreter.md`, and changes the coordinator's `SKILL.md`, "The curator's role and decisions": "touches microGPT: a line of its three programs". His yes to its exact words, 23:1x UTC: "Yes, I do." Its cold read flagged 10 points; the fix task is written, with the coordinator's decision that C5's `lib/` is its vocabulary, as `FlatArrays.fss` is C4's, not model lines: `/home/user/fortress-skills-1207/tmp/skill-writer/c5-model-program-flags-2026-12-08.md`. Run it with `skill-writer.sh resume` (session `f323b63f-2427-4cb4-801e-1ae427a941fa`, or `new` after an hour) after the Fable worker's branch merges, then merge, push, and the pages.
+- **The skills' sentences on the model programs: landed** (`e1bdcd9647`, `ad608e37d0`, merged at `b465a1c8fa`), with his yes to "a line of its three programs" (23:1x UTC). The cold read's flags are fixed without counts or times that the Fable worker's change would make stale. A headless page update runs: item 148 out, items 149 and 269 in, the time fixes published (`<scratchpad>/pages/pages3.json`).
 
 ## Probes for climb batch 40, at his ask (22:4x UTC): "probes that do heavy work, like prototyping something that's on the path to [micro]GPT, so that we can brief the next batch about how to tear down another wall."
 
@@ -41,7 +41,7 @@
 At his word (22:3x UTC), tasks 1 and 2 run now, before the clear: an Opus Agent-tool worker on R-834's split, and a Sonnet Agent-tool worker on the draft rows. Task 2 ended (`8def37eda6`): R-24 rewritten with the run, R-1346 and R-1347 filed. Task 3 runs now (the writer, above). If the clear kills one, relaunch it from this list. None of these builds or runs a suite, so none slows the batch.
 1. **R-834's split: done** (`40efafc929`): its method half is R-1348, `CONTESTED`; F-63 and F-294 cite it; PLAN names both (`af0ec6f5f8`).
 2. **The Fable C5's three draft rows** (`explorations/run-c5/fable/REPORT.md`, section 8): a Sonnet worker reruns each reproducer under walk on the base build with a private caches folder, and files each row that still shows its gap, through `ledger.py`.
-3. **The skill sentences that name the microGPT programs** (from the C5 check worker's report): the skill writer changes them to name all three; a cold read; land.
+3. **The skill sentences that name the microGPT programs: landed** (`b465a1c8fa`).
 
 ## Next with him
 
@@ -55,7 +55,6 @@ At his word (22:3x UTC), tasks 1 and 2 run now, before the clear: an Opus Agent-
 
 ## Owed by the coordinator
 
-- Publish both pages with the time fix in their sources (20:55 UTC for 21:0x UTC, items 148 and 268), at the next page update.
 - The landing task pilot (register): "rewrite the sentence when a fact enters it" in the record-landing workflow's skill task, then his word.
 - His held rule for the writer's principles (`explorations/reviews/skills-writing-principles.md`): concise and precise.
 - The boot's check of a worker after a stop covers no headless session; the skill says how to resume one.
