@@ -17,7 +17,8 @@
 //
 // The scenarios (rewritten for the redesign of 2026-10-08; the earlier checker's are in git at
 // cd2393a08): every agent approving; a skeptic that fixes and approves (no judge); a fix contested and
-// upheld, contested and repaired, a refusal ruled to stand, repaired, dropped; a worker that stops; a rung withheld
+// upheld, contested and repaired, an earlier launch's contested fixes and ruling that a skeptic took over, counted in the
+// result's checking (climb batch 38b's review, finding 2), a refusal ruled to stand, repaired, dropped; a worker that stops; a rung withheld
 // where a scenario drops or stops a rung it lands only with (landsOnlyWith), nothing gathered if none is left; the
 // merged tree's paths carried over from the earlier checker (the review routing, a code finding repaired
 // with and without a second gate, a red gate and its repair, a review that returns nothing, the judge's
@@ -204,8 +205,13 @@ const SCEN = [
       commit: ['step 7 ran beside the stage'],
       gather: ['gives way first', 'never a whole track, ant testOneLibrary among them', 'points to the section of SKEPTIC.md', 'each run test after the compile or link test',
         'the section "settled by <the entry>"', 'give it the section "done in <the commit>"', 'First the FACTS citations that the batch\'s own edits moved',
-        'PLAN.md and review-queue.md lines that name a closed row', 'grep -n -w -E "R-($N)" explorations/coordinator/PLAN.md explorations/coordinator/review-queue.md'],
-      ['skeptic:' + R(0)]: ['run fortress typecheck once on the test', 'Each row that record.md or you file CONTESTED'], ['rung:' + R(0)]: ['run fortress typecheck on it once with your build', 'Before a row is filed CONTESTED'] } },
+        'PLAN.md and review-queue.md lines that name a closed row', 'grep -n -w -E "R-($N)" explorations/coordinator/PLAN.md explorations/coordinator/review-queue.md',
+        'under the heading "Left for the coordinator", each item that explorations/coordinator/CLIMB-BATCH-'],
+      // climb batch 38b's review, process finding 2: a walk rung's skeptic runs the compiled tests of its mechanism under walk
+      ['skeptic:' + R(0)]: ['run fortress typecheck once on the test', 'Each row that record.md or you file CONTESTED', 'the programs of ProjectFortress/compiler_tests/ whose names name the mechanism of the rung\'s rows',
+        'A worktree seeded for a take-over holds the base\'s build until it is built'],
+      // climb batch 38b's review, Part 3: a takeover launch's worktree holds the base's build until it builds
+      ['rung:' + R(0)]: ['run fortress typecheck on it once with your build', 'Before a row is filed CONTESTED', 'the worktree holds the base\'s build, not the branch\'s, until it is built'] } },
   { name: 'M1 the microGPT walk check fails one program: listed, the push not held', over: { commit: (p) => ({ mainHead: 'h', pushed: ['main'], pushHeld: false, microgptWalk: MG_PASS.split('\n')[0] + '\nVERDICT: 6 PASS, 1 FAIL of 7 -- FAILED\nrc=0', summary: 's' }) },
     after: 'gather, gate, review, commit', landed: true, items: ['microgpt-walk.1'] },
   { name: 'M2 the microGPT walk check did not finish: listed', over: { commit: (p) => ({ mainHead: 'h', pushed: ['main'], pushHeld: false, microgptWalk: 'the run was refused', summary: 's' }) },
@@ -214,7 +220,16 @@ const SCEN = [
     agentsHas: ['skeptic:R0'], agentsLack: ['judge:R0', 'repair:R0'], after: 'gather, gate, review, commit', landed: true, states: { R0: 'approved' } },
   { name: 'F2 a contested fix the judge upholds: the rung stands, no repair', over: { 'skeptic:R0': contested, 'judge:R0': judge('stands', { rulings: [{ commit: 'f1x0001', ruling: 'uphold', why: 'w' }] }) },
     agentsHas: ['judge:R0'], agentsLack: ['repair:R0', 'skeptic2:R0'], after: 'gather, gate, review, commit', landed: true, states: { R0: 'approved-after-ruling' }, contestedBrief: 'R0',
+    checking: { R0: { contested: 1, judge: 'stands', earlierLaunch: null } },
     promptHas: { ['judge:' + R(0)]: ['every such line of the rung, the worker\'s, its skeptic\'s and a repair round\'s'] } },
+  // climb batch 38b's review, finding 2: a relaunch's skeptic took over rung T's pushed SKEPTIC.md and JUDGE.md, and the
+  // result gave no contest and no judge
+  { name: 'F7 a skeptic that took over an earlier launch whose skeptic contested two fixes and whose judge upheld both: the result counts them, and no judge runs again',
+    over: { 'skeptic:R0': skeptic({ fixes: [FIX], earlierLaunch: { verdict: 'contested', fixes: 3, contested: 2, judge: 'stands', reverted: 0, evidence: 'SKEPTIC.md at 5ce0001, JUDGE.md at 1d90001' } }) },
+    agentsLack: ['judge:R0', 'repair:R0'], after: 'gather, gate, review, commit', landed: true, states: { R0: 'approved' },
+    checking: { R0: { skepticVerdict: 'approved', skepticFixes: 1, contested: 2, judge: 'stands', reverted: 0 } },
+    logHas: 'took over an earlier launch whose skeptic contested it with 3 fix(es), 2 contested, and whose judge ruled stands (SKEPTIC.md at 5ce0001',
+    promptHas: { ['skeptic:' + R(0)]: ['return its checking in earlierLaunch', 'reviews/batch-38b-review.md, Part 1, finding 2'] } },
   { name: 'F3 a contested fix the judge rules a repair for: one repair round, no second skeptic', over: { 'skeptic:R1': contested, 'judge:R1': judge('repair') },
     agentsHas: ['judge:R1', 'repair:R1'], agentsLack: ['skeptic2:R1'], after: 'gather, gate, review, commit', landed: true, states: { R1: 'approved-after-repair' } },
   { name: 'F4 a refusal the judge drops: the rung does not land, the others do', over: { 'skeptic:R1': refused, 'judge:R1': judge('drop') },
@@ -505,6 +520,10 @@ function check(sc, out) {
   for (const [id, v] of Object.entries(sc.inPlan || {})) { const it = (result && result.forCurator || []).find(i => i.id === subst(id)); if (!it || !!it.inPlan !== v) probs.push('item ' + subst(id) + ' routed ' + (it && it.inPlan) + ' (expected ' + v + ')') }
   for (const [id, t] of Object.entries(sc.itemText || {})) { const it = (result && result.forCurator || []).find(i => i.id === subst(id)); if (!it || String(it.text).indexOf(t) < 0) probs.push('item ' + subst(id) + ' does not say ' + JSON.stringify(t) + ': ' + JSON.stringify(it && it.text)) }
   if (sc.logHas && !logs.some(l => l.indexOf(sc.logHas) >= 0)) probs.push('no log line says ' + JSON.stringify(sc.logHas))
+  for (const [k, want] of Object.entries(sc.checking || {})) {
+    const got = result && result.checking && result.checking[subst(k)]
+    for (const [f, v] of Object.entries(want)) if (!got || JSON.stringify(got[f]) !== JSON.stringify(v)) probs.push('the result\'s checking.' + subst(k) + '.' + f + ' is ' + JSON.stringify(got && got[f]) + ' (expected ' + JSON.stringify(v) + ')')
+  }
   if (sc.gateJudgeTier) { const j = calls.find(c => c.label === 'judge:gate'); if (!j || String(j.opts.model) !== sc.gateJudgeTier) probs.push('judge:gate model ' + (j && j.opts.model) + ' (expected ' + sc.gateJudgeTier + ')') }
   if (sc.specData !== undefined && JOINS.length) {
     const g = calls.find(c => c.label === 'gate')

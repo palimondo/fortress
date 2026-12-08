@@ -94,7 +94,10 @@ mkdir -p "$SCRATCH/shadow-src" "$SCRATCH/shadow-classes" "$SCRATCH/classes" "$SC
          "$(dirname "$OUT")" || exit 1
 CP=$("$FH/bin/fortress_classpath" 2>/dev/null | tail -1 | sed 's#:[^:]*/default_repository/caches/bytecode_cache##')
 if [ -z "$CP" ] ; then echo "distance: no classpath from bin/fortress_classpath" >&2 ; exit 1 ; fi
-MACHINE="nproc=$(nproc); $(grep -m1 'model name' /proc/cpuinfo | sed 's/^[^:]*: *//'); $(grep -m1 'cpu MHz' /proc/cpuinfo | sed 's/^[^:]*: *//') MHz; load at start $(cut -d' ' -f1-3 /proc/loadavg); $(java -version 2>&1 | head -1); FORTRESS_THREADS=${FORTRESS_THREADS:-unset}"
+# The JDK is java -version's version line, not its first: a JVM prints "Picked up _JAVA_OPTIONS: ..." before it
+# when that variable is set, as the container rebuilt on 2026-12-07 sets it, and climb batch 38b's table held that
+# notice in place of its JDK (reviews/batch-38b-review.md, Part 1, finding 6).
+MACHINE="nproc=$(nproc); $(grep -m1 'model name' /proc/cpuinfo | sed 's/^[^:]*: *//'); $(grep -m1 'cpu MHz' /proc/cpuinfo | sed 's/^[^:]*: *//') MHz; load at start $(cut -d' ' -f1-3 /proc/loadavg); $(java -version 2>&1 | grep -m1 ' version "'); FORTRESS_THREADS=${FORTRESS_THREADS:-unset}"
 
 # 1. the shadows, from the tracked sources (perf-probes/prelude/switch-over-distance/make-shadows.sh's
 #    steps), and the driver; a text edit that no longer matches is the one way this can go stale
