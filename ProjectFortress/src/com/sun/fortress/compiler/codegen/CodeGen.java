@@ -6090,8 +6090,12 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         boolean tupleOperand = args.size() == 1 && domain_type instanceof TupleType &&
             !NodeUtil.isVoidType(domain_type) &&
             (args.get(0) instanceof TupleExpr || exprType(args.get(0)) instanceof TupleType);
+        /* The one operand () of an operator that takes no parameter, as in BIG OPLUS[\T\](),
+         * is no operand: the operator takes no value, as a function called with () takes none. */
+        boolean noOperand = args.size() == 1 && args.get(0) instanceof VoidLiteralExpr &&
+            NodeUtil.isVoidType(domain_type);
         int savedParamCount = paramCount;
-        if (tupleOperand)
+        if (tupleOperand || noOperand)
             /* One operand, a tuple, at an operator whose one parameter has a tuple type: the
              * operator takes the tuple's elements, one JVM parameter each, as a function does. */
             evalArg(x, domain_type, args.get(0));
@@ -6103,7 +6107,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             op.accept(this);
         } finally {
             callArgsForAssumption = null;
-            if (tupleOperand) paramCount = savedParamCount;
+            if (tupleOperand || noOperand) paramCount = savedParamCount;
         }
     }
 
