@@ -12,7 +12,9 @@
 
 ## Running
 
-Nothing. Both workers of 17:5x UTC ended:
+- **A C5 draft, at his ask (18:4x UTC: "Can you try it?").** A fresh Opus worker writes a concise canonical Fortress microGPT in `explorations/run-c5/src/`: sizes in the signatures, static arguments supplied once by the top call and flowing through the calls, no types on bindings. It runs a quick check against C4 under walk and the compiled checker's count, and measures C5 against C4 and the probe's copy. Worktree `/home/user/fortress-c5`. Its report comes in its final message; save it to `explorations/run-c5/REPORT.md`. If a clear killed it, relaunch it from the array note.
+
+The workers of 17:5x UTC ended:
 - Change 102's bullet, written fresh by an Opus worker from his words, landed (`23e7e0ead3`, page version 59).
 - The register check landed in `skills-lint.py` (`e57b24232e`): new sentences only, `--since REV`, `--stats`, `--self-test`, `--sets register` for a task file. One true hit over the last ten skill commits. Owed from it: the cold-read brief (`explorations/coordinator/skill-cold-read-brief.md`, line 34) must pass `--since <base>`, since it lints after the commit; the landing's skill task will now meet register hits on grafted sentences until its pilot lands.
 
