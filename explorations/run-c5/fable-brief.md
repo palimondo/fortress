@@ -4,7 +4,7 @@
 
 ## The goal, in the curator's words
 
-- 2026-12-08, 20:0x UTC: "study the Fortress language, specification, and library to find the most canonical form to express the whole of MicroGPT, like let it first study principles that could allow it to shrink that model even further and build on Opus's work ... we want the pedagogical strength of Fortress language to shine, to keep the mathematical purity of the expression of the matrix multiplication and all the operations that the MicroGPT does."
+- 2026-12-08, 19:5x UTC: "study the Fortress language, specification, and library to find the most canonical form to express the whole of MicroGPT, like let it first study principles that could allow it to shrink that model even further and build on Opus's work ... we want the pedagogical strength of Fortress language to shine, to keep the mathematical purity of the expression of the matrix multiplication and all the operations that the MicroGPT does."
 - 18:4x UTC: "the method signatures contain those types, but only calls supply the static parameters, and like those static parameter flow through method calls ... that would be the native fortress." And: "conciseness is a virtue. It improves readability if you don't repeat the same stuff over and over and over again."
 - 15:5x UTC: a canonical form is short and shows spatial economy; a transliteration from another language imports foreign concepts and grows longer.
 
