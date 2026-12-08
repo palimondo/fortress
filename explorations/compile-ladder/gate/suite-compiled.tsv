@@ -237,6 +237,7 @@ tests/XXXReductionDeclaredTypeMethodWalk.fss	one
 tests/XXXTopLevelVarForwardRead.fss	prelude
 tests/XXXTraitBoundGenericMethod.fss	prelude
 tests/XXXUnwrittenEmptyFloatSumUntypedWalk.fss	one
+tests/XXXVarargsBesidePlainWalk.fss	one
 tests/XXXWhereVariableMemberWalk.fss	prelude
 tests/XXXWhereVariableObjectWalk.fss	prelude
 tests/XXXWhereVariableScopeWalk.fss	one
