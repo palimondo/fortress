@@ -529,13 +529,77 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                               self: Option[TraitIndex], oracle: OverloadingOracle): Unit = {
 	        val (methodsR, overridden) = providedAndOverridden(tt, methods, typeAnalyzer, paramsWithoutSelf, self)
 
+	        // A declaration that tt inherits through a conditional extends entry is provided only
+	        // where the entry's conditions hold (trait-parameters.tex, "Where Clauses"). So the
+	        // declarations of a name are checked in readings: for each set of conditions under
+	        // which tt reaches a declarer, the declarations that tt provides there, checked
+	        // together with the conditions holding, as providedAndOverridden reads an override.
+	        // reached: each type that tt reaches, by name, with each set of conditions under which
+	        // it does, a condition named by its text; a condition on a type variable that the
+	        // analyzer does not bind is not held, as providedAndOverridden leaves it.
+	        import com.sun.fortress.scala_src.types.TypeAnalyzerUtil.substitute
+	        import com.sun.fortress.scala_src.typechecker.staticenv.KindEnv
+	        val condOf = scala.collection.mutable.Map[String, (Id, BaseType)]()
+	        val reached = scala.collection.mutable.Map[String, Set[Set[String]]]()
+	        def reach(t: TraitType, conds: Set[String]): Unit = {
+	          val k = NU.nameString(t.getName)
+	          val at = reached.getOrElse(k, Set[Set[String]]())
+	          if (at.contains(conds)) return
+	          reached(k) = at + conds
+	          val index = if (self.isDefined && k == NU.nameString(tt.getName)) self
+	                      else toOption(typeAnalyzer.traits.typeCons(t.getName))
+	          index match {
+	            case Some(ti: TraitIndex) =>
+	              val params = toListFromImmutable(ti.staticParameters)
+	              val args = toListFromImmutable(t.getArgs)
+	              for (tw <- toListFromImmutable(ti.extendsTypes)) tw.getBaseType match {
+	                case p: TraitType =>
+	                  val cs = KindEnv.extendsConditions(tw).flatMap { case SWhereExtends(_, x, bs) =>
+	                    substitute(args, params, NF.makeVarType(NU.getSpan(x), x)) match {
+	                      case SVarType(_, id, _) if typeAnalyzer.env.staticParam(id).isDefined =>
+	                        bs.map(b => { val bt = substitute(args, params, b).asInstanceOf[BaseType]
+	                                      val c = id.getText + " extends " + bt
+	                                      condOf(c) = (id, bt); c })
+	                      case _ => Nil } }
+	                  reach(substitute(args, params, p).asInstanceOf[TraitType], conds ++ cs)
+	                case _ => }
+	            case _ =>
+	          }
+	        }
+	        reach(tt, Set())
+	        def conditionsClause(conds: Set[String]): WhereClause =
+	          NF.makeWhereClause(NU.getSpan(tt), toJavaList(List[WhereBinding]()),
+	                             toJavaList(conds.toList.sorted.map(c => condOf(c) match { case (id, b) =>
+	                               new WhereExtends(NF.makeSpanInfo(NU.getSpan(id)), id, toJavaList(List(b))): WhereConstraint })))
+	        def present(d: (JavaFunctional, StaticTypeReplacer, TraitType), conds: Set[String]) =
+	          reached.getOrElse(NU.nameString(d._3.getName), Set(Set[String]())).exists(_.subsetOf(conds))
+	        val readings = reached.values.flatten.toSet.foldLeft(Set(Set[String]()))((rs, c) => rs ++ rs.map(_ ++ c))
 	        for (f <- toSet(methodsR.firstSet) ; if isCheckedName(f) ) {
-                  val mset = toSet(methodsR.matchFirst(f))
+                  val all = toSet(methodsR.matchFirst(f))
+                  val sets = readings.toList.sortBy(_.size).map(c => (c, all.filter(present(_, c)))).
+                               foldLeft(List[(Set[String], Set[(JavaFunctional, StaticTypeReplacer, TraitType)])]())(
+                                 (kept, r) => if (kept.exists(_._2 == r._2)) kept else kept :+ r)
+                  for ((conds, mset) <- sets) {
+                    val before = errors
+                    val outerAnalyzer = typeAnalyzer
+                    val outerParams = staticParamsInScope
+                    val o = if (conds.isEmpty) oracle else {
+                      typeAnalyzer = typeAnalyzer.extend(Nil, Some(conditionsClause(conds)))
+                      staticParamsInScope = staticParamsInScope.map(p => typeAnalyzer.env.staticParam(p.getName).getOrElse(p))
+                      new OverloadingOracle()(typeAnalyzer) }
 	              val dottedMethods = mset.filter(x => x match { case (m, str, tt) => m.isInstanceOf[JavaMethod] &&
 	      	      		  		     	     	      m.asInstanceOf[JavaMethod].selfType.isSome })  // unsure why this second condition
-	              checkMethodOverloading(kindAndName, f, toMethodArrows(dottedMethods), oracle)
+	              checkMethodOverloading(kindAndName, f, toMethodArrows(dottedMethods), o)
 	              val functionalMethods = mset.filter(x => x match { case (m, str, tt) => m.isInstanceOf[JavaFunction]})
-	              checkMethodOverloading(kindAndName, f, toFunctionalMethodArrows(functionalMethods, oracle), oracle)
+	              checkMethodOverloading(kindAndName, f, toFunctionalMethodArrows(functionalMethods, o), o)
+                    typeAnalyzer = outerAnalyzer
+                    staticParamsInScope = outerParams
+                    // a pair refused in an earlier reading is reported once
+                    if (!conds.isEmpty) {
+                      val seen = before.map(_.toString).toSet
+                      errors = before ++ errors.drop(before.size).filterNot(e => seen(e.toString))
+                    }
+                  }
 	        }
 	        // a declaration and one it keeps from being inherited: their return types
 	        for ((f, o, p, equal) <- overridden ; if isCheckedName(f))
