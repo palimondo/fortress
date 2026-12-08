@@ -1,0 +1,5 @@
+# An object that extends a generic trait at an abbreviated array type compiles against the one library and runs as walk does.
+tests=AbbreviatedArrayExtendsOneLibrary
+compile
+run
+run_out_contains=holder

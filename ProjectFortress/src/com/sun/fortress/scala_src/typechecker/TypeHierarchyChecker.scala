@@ -285,7 +285,12 @@ class TypeHierarchyChecker(compilation_unit: CompilationUnitIndex,
 	    Types.OBJECT // error recovery
 	}
 	val new_analyzer = analyzer.extend(toListFromImmutable(ti.staticParameters), None)
-	val extended = toListFromImmutable(ti.extendsTypes)
+	// each entry as the checker's normalizer writes it, an abbreviated type written out, as
+	// the analyzer's trait table has it: this index is built before the normalizer runs
+	// (StaticChecker.checkCompilationUnit)
+	val extended = toListFromImmutable(ti.extendsTypes).map {
+	  case STraitTypeWhere(i, b, w) =>
+	    STraitTypeWhere(i, com.sun.fortress.compiler.typechecker.TypeNormalizer.normalize(b).asInstanceOf[BaseType], w) }
 	for (extension <- extended) {
 	  extension match {
 	    // TODO: Extend to handle non-empty where clauses.
