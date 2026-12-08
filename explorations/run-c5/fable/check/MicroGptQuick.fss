@@ -3,8 +3,13 @@
    beside this form's, on the committed weights, document 0, one Adam step,
    then document 1 from the updated weights; and this form against the goldens
    of Run C (explorations/run-c/goldens), as C4's own quick check does, at its
-   tolerances.  Any FAIL ends the run with a non-zero status.  Run by
-   explorations/run-c5/fable/walk.sh, which lays the files side by side. *)
+   tolerances.  Any FAIL ends the run with a non-zero status.  Run in place
+   by explorations/coordinator/tools/mg-run.sh, from explorations/run-c5/fable,
+   where ../../apl and ../../run-c reach the weights and the goldens: with
+   FORTRESS_SOURCE_PATH naming src, lib, ../../run-c4/src (C4's components)
+   and ../src (C5's AdamC4) ahead of the configured fortress.source.path, then
+   ../../../bin/fortress check/MicroGptQuick.fss.  Or by walk.sh, which lays
+   the files side by side in a scratch folder. *)
 component MicroGptQuick
 export Executable
 import MicroGptFlat.{ step, matName, nParams }
