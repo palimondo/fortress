@@ -539,3 +539,7 @@ Paths: `overnight-2026-12-04/` is `explorations/coordinator/overnight-2026-12-04
 ## A change of citation form gets no page item, 2026-12-07
 
 - `references/skill-rewrite.md`, "The method", step 7, and `explorations/coordinator/tools/record-landing/page.md`, "One item for each change": a change of citation form alone gets no item. The curator's comment on the page of skill drafts, 2026-12-07, 22:26 UTC, on a landed item that only changed how a row is cited ("I [don't] need to review changes to citation form FFS! These can leave the skill review page at once!").
+
+## The record's two parts load before the record, 2026-12-08
+
+- `SKILL.md`, "The boot", steps 1 and 6: step 1 loads `references/record.md` and `fortress-repo`'s `references/records.md` after step 0, which reads no record, and before it reads FACTS and POSITIONS. Step 6 loads only `references/delegating.md`. No step was renumbered. The curator in chat, 2026-12-08, 06:5x UTC: "Why weren't the record.md parts of both skills read immediately after the core of the skills themselves, but only after the record parts themselves? That seems suboptimal! Fix it." History: the curator's order of 22:47 UTC on 2026-11-16 ("After the post-mortem of the light boot, 2026-11-16") named the two parts before the boot's reading. `8b16560989` (2026-11-16) put them in the later step 7, with `references/delegating.md`, "so that you give the work to workers and keep the record by its rules". `a0535eb9a8` made that step 6 and cut the reason for length.
