@@ -30,7 +30,7 @@
   - Fable 5.2: `explorations/run-c5/fable/REPORT.md`. Model 2,969 characters of code (C4 4,368). Heads as rows cost 4 times the attention work at batch 1. `signum` departs from P-87 by choice. Six questions for him, section 12; the first is whether heads stay rows. Three draft rows, section 8: rerun each on the tree, then file it.
   - The array discussion's state: `explorations/coordinator/array-discussion-2026-12-08.md`.
 - **The batch fallback removed (`346449d185`, report `181c45215e`), at his word of 21:4x UTC:** "We haven't launched the batch yet. We are just planning it, so fix it now." The worker's result carries no full texts; every stage reads `REPORT.md` and `record.md` from the branch; a rung whose branch lacks one is run again as a worker that returned nothing, and after 3 attempts the run stops (launch again with the same args, not a resume). `workflow-scenarios.js`: problems 0 (checked again by the coordinator); `check39.js --run 1`: problems 0.
-- **The page of the Fable C5 in the walk-through's three notations, at his ask (21:4x UTC), a headless Opus session, running:** `<scratchpad>/c5page/`; source `explorations/run-c5/fable/page/`. When it ends: give him the link.
+- **The page of the Fable C5 in the walk-through's three notations, at his ask (21:4x UTC):** https://claude.ai/artifact/RTaXCs2TaRvQx4okBoei7q (`fc45a9ec97`; source `explorations/run-c5/fable/page/`); its check passed 17 of 17 at 390 px.
 - **His page reading.** Skill drafts: his word at 21:29 UTC on item 148 alone, "For just this point, it's okay. It can leave the review page." Item 148 goes at the next update; the items above it stay. He paused his reading at 104.
 
 ## Owed by the coordinator
