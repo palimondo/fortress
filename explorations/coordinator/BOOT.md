@@ -10,7 +10,7 @@
 
 ## Running
 
-- **A fresh Opus worker writes change 102's bullet** from his exact words. The bullet is `delegating.md`, "What a brief holds", "Do not tell the worker to commit nothing." He rejected four reasons in a row; at 17:56 UTC: "No, don't write that. That is horrible. ... Have a fresh Opus worker write it for you, given my exact words." The worker edits `/home/user/fortress-skills-1207` (branch `skills-2026-12-08`) and commits there. When it ends: merge to `main`, push, fold the bullet into item 102 of the page of skill drafts (version 58), and tell him in one line. The text on `main` now (`c878c345ea`) is the one he rejected.
+- **Change 102's bullet, written fresh by an Opus worker from his exact words, landed** (`23e7e0ead3`, page of skill drafts version 59): "Committing and pushing are the most menial part of the work that you delegate. When you do them yourself, you waste your context and only add steps that can fail." Its earlier reasons he rejected, the last at 17:56 UTC.
 - **An Opus worker adds a register check to `skills-lint.py`** (launched 17:5x UTC). It flags, on added lines only, a "So" opener, a semicolon, a sentence over 25 words, a clause stack, and noun + "of". When it ends: read its hits over the last ten commits, then tell him in one line.
 
 ## Done today after the clear (14:4x UTC)
@@ -59,7 +59,7 @@
 ## The record, the machine, the pages
 
 - The page of `fortress-repo` changes: https://claude.ai/artifact/Jo2YVmkhWec3rTqnqZhB9P, version 13, next item 268; source `explorations/coordinator/pages/fortress-repo-changes.html`.
-- The page of skill drafts: https://claude.ai/artifact/9tX3rwtAgYHgbu8XZQtNhr, version 58, next item 148; source `explorations/coordinator/pages/skill-drafts.html`.
+- The page of skill drafts: https://claude.ai/artifact/9tX3rwtAgYHgbu8XZQtNhr, version 59, next item 148; source `explorations/coordinator/pages/skill-drafts.html`.
 - The frozen page: https://claude.ai/artifact/4MiaAx2EmfK59E8d4DP9J3, version 42 (a copy at `/tmp/claude-0/s/942566632896/scratchpad/frozen/index.html`).
 - The revival page: https://claude.ai/artifact/8Gg1f2ZRXg462qmhcwx1T5, version 51.
 - Worktrees: `/home/user/fortress-transcripts-blinded` (the backup; never remove it); `/home/user/fortress-base39` (climb batch 39's base build at `690f0eaa69`; nobody compiles there); `/home/user/fortress-skills-1207` (the skill writer's, branch `skills-2026-12-08`; reset it to `main` before each task; writer session `9f91e242-a86c-4bae-9e7e-078504639328`).
