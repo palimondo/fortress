@@ -37,7 +37,10 @@
 // them where it did not, the gate after it taking its runs (climb batch 38's review, process findings 2 and 3); a row a
 // repair fixed closed by the commit stage after it; testSpecData in the gate
 // when the rung that brings it lands, and not when it is dropped; the stops on a usage limit and the resumes, a process
-// stop mid-commit (A18) and mid-gather (A21), the resumed gather taking over, as attempt 1, its earlier launch's tree.
+// stop mid-commit (A18) and mid-gather (A21), the resumed gather taking over, as attempt 1, its earlier launch's tree;
+// a worker whose branch lacks its REPORT.md, a fault of the rung read as a worker that returned nothing: run again as
+// its next attempt, told to write the file, and the rung landing (W1), or the run stopped after its three attempts,
+// naming a new launch (W2); a file missing on a rung's branch at the gather, logged as a fault of the rung (W3).
 // And in every scenario, each brief: each role in the main tree's take-over of an earlier launch on a resume after a
 // kill; no undefined, NaN or object rendered; the head and the skill named; the
 // skill's revival-changes part named by none; the worker's "Revival change" section in its two labelled parts,
@@ -45,8 +48,10 @@
 // gather's record of the HEAD it starts from, its historical: lines from its staged diff, its reserved points; no
 // global.map restore, no copy of the base, no one-thread pin, no
 // stopsMet, no run_bg (the permission check refuses it; the literal nohup form instead), no person named but
-// in PLAN.md's heading; the worker's seed command; the skeptic's old-code tool, journal command and "You
-// build nothing to check"; no skeptic brief carrying the worker's report text; the commit's one atomic push of
+// in PLAN.md's heading; the worker's seed command, and its result carrying no text of its REPORT.md or record.md;
+// the skeptic's old-code tool, its check of the worker's REPORT.md and record.md on the branch and "You build
+// nothing to check"; no brief naming the journal fallback removed on 2026-12-08 (reportText, recordText,
+// journal-text.py, textCommands); the commit's one atomic push of
 // the three refs, its retry the same command whole (C6), and the quick microGPT check; a merged-tree repair's
 // build of the specification kept, and taken by the commit stage only from a repair that landed (D5, D6).
 //
@@ -146,12 +151,13 @@ const subst = (s) => s.replace(/\bR(\d)\b/g, (m, d) => IDS[Number(d)])
 
 // ---------------------------------------------------------------------------
 // The stubs.
-const REPORT_SENTINEL = 'REPORTTEXT-SENTINEL', RECORD_SENTINEL = 'RECORDTEXT-SENTINEL'
-const worker = (x) => () => Object.assign({ slug: 's', landed: true, stopped: false, filesChanged: [], recordedFailure: 'r', decisions: ['d'], pointsReached: [], forCurator: [], reportText: REPORT_SENTINEL, recordText: RECORD_SENTINEL, summary: 'stub' }, x || {})
+const worker = (x) => () => Object.assign({ slug: 's', landed: true, stopped: false, filesChanged: [], recordedFailure: 'r', decisions: ['d'], pointsReached: [], forCurator: [], summary: 'stub' }, x || {})
 const skeptic = (x) => () => Object.assign({ slug: 's', verdict: 'approved', fixes: [], contested: [], failureWasRecorded: true, differentialsRun: [], pointsReached: [], forCurator: [], headJudged: 'abc1234', skepticText: 'committed', summary: 'stub' }, x || {})
 const FIX = { commit: 'f1x0001', finding: 'stub finding', kind: 'defect', settledBy: '', test: 't', paths: ['ProjectFortress/src/X.java'] }
 const contested = skeptic({ verdict: 'contested', fixes: [FIX], contested: [{ commit: 'f1x0001', finding: 'stub finding', why: 'worker-argued', workerArgument: 'w', skepticArgument: 's' }] })
 const refused = skeptic({ verdict: 'refused', refusalReason: 'stub refusal', fixes: [] })
+// A skeptic that finds the worker's REPORT.md missing at its head and returns at once.
+const reportMissing = skeptic({ verdict: 'refused', refusalReason: 'REPORT.md is missing at the worker\'s head', missing: ['REPORT.md'] })
 const judge = (decision, x) => () => Object.assign({ kind: 'k', decision, rulings: [], instructions: decision === 'repair' ? ['1. stub instruction'] : [], ruling: 'stub ruling', forCurator: [], summary: 's' }, x || {})
 const RUN_OK = { file: 'ProjectFortress/compiler_tests/XXXStub.test', paths: ['ProjectFortress/compiler_tests/XXXStub.test', 'ProjectFortress/compiler_tests/XXXStub.fss'], suite: 'fast-compiler/CompilerJUTest', cases: 1, verdict: 'pass', capture: 'tmp/gate-batch-x/stub.txt' }
 const TESTS_ONLY = ['ProjectFortress/compiler_tests/XXXStub.test', 'ProjectFortress/compiler_tests/XXXStub.fss', 'explorations/compile-ladder/climb-batch-x/REPAIR-review.md']
@@ -389,6 +395,20 @@ const SCEN = [
     agentsPrefix: 'disk, rung:S0, skeptic:S0, rung:S1, skeptic:S1', halts: 'skeptic:S1' },
   { name: 'L3 a usage limit thrown at the gate, beside the review', over: {}, limitAt: 'gate', limitAs: 'throw', after: 'gather, gate, review', halts: 'gate' },
   { name: 'A19 the first worker returns nothing three times: the run stops', over: { 'rung:S0': nul }, agentsPrefix: 'disk, rung:S0, rung:S0:attempt2, rung:S0:attempt3', halts: 'rung:S0' },
+  // The journal fallback removed on 2026-12-08: a branch that lacks the worker's REPORT.md is a fault of the rung, which
+  // the script reports as it reports a worker that returned nothing (A19), and no stage composes the file.
+  { name: 'W1 R0\'s branch lacks REPORT.md at its worker\'s head: a fault of the rung, read as a worker that returned nothing; the worker runs again as attempt 2, told to write it, the skeptic after it finds both files, and the rung lands',
+    over: { 'skeptic:R0': reportMissing, 'skeptic:R0:attempt2': skeptic() },
+    agentsHas: ['rung:R0:attempt2', 'skeptic:R0:attempt2'], agentsLack: ['rung:R0:attempt3', 'judge:R0', 'repair:R0'], after: 'gather, gate, review, commit', landed: true, states: { R0: 'approved' },
+    logHas: 'REPORT.md missing from its branch at the worker\'s head, abc1234: a fault of the rung, read as a worker that returned nothing; rung:' + R(0) + ' runs again as attempt 2 of 3',
+    promptHas: { ['rung:' + R(0) + ':attempt2']: ['# Attempt 2 of 3 at the role rung:' + R(0) + ': read this first', 'it returned its result, but its branch lacked REPORT.md at its head, as its skeptic found', 'Before you return, write each file the branch lacks'],
+      ['skeptic:' + R(0) + ':attempt2']: ['for f in REPORT.md record.md ; do git cat-file -e HEAD:explorations/compile-ladder/'] } },
+  { name: 'W2 as W1, the branch lacks REPORT.md after each of the worker\'s three attempts: the run stops, nothing decided, and names a new launch', over: { 'skeptic:R0': reportMissing },
+    agentsHas: ['rung:R0:attempt2', 'skeptic:R0:attempt2', 'rung:R0:attempt3', 'skeptic:R0:attempt3'], agentsLack: ['rung:R0:attempt4', 'judge:R0'], halts: 'rung:R0',
+    logHas: 'a new launch, not resumeFromRunId, which would return the skeptic\'s finding from the journal' },
+  { name: 'W3 the gather finds a rung\'s record.md missing on its branch: logged as a fault of the rung, composed by no stage, the batch lands', over: { gather: gatherStub({ filesMissing: [R(1) + ': record.md'] }) },
+    after: 'gather, gate, review, commit', landed: true, logHas: 'each a fault of its rung and composed by no stage: ' + R(1) + ': record.md',
+    promptHas: { gather: ['No stage composes them, and you compose none', 'name it in filesMissing, as <rung>: <file>'] } },
 ]
 
 // landsOnlyWith: a scenario that drops or stops a rung expects every rung that lands only with it, in the
@@ -559,15 +579,16 @@ function check(sc, out) {
     if (MAIN_TREE_LABEL.test(c.label) && p.indexOf(RESUMED) < 0) probs.push(c.label + ' lacks the take-over of what an earlier launch of its role left, which a resume after a kill reaches with no retry\'s head')
     if (p.indexOf('# Fortress climb batch ') < 0 || p.indexOf('The fortress-repo skill says how to work in this repository') < 0 || p.indexOf('## Points to report') < 0) probs.push(c.label + ' lacks the head, its pointer to the skill, or the points to report')
     if (/revival-changes\.md|\.claude\/skills\//.test(p)) probs.push(c.label + ' names the skill\'s revival-changes part or a skill path: no stage of a batch writes skill text')
+    if (/\b(reportText|recordText|textCommands)\b|journal-text\.py/.test(p)) probs.push(c.label + ' still names the journal fallback (reportText, recordText, journal-text.py or textCommands), removed on 2026-12-08')
     if (/^(rung|resume|repair):/.test(c.label) && !/^repair:(review|gate)/.test(c.label)) {
       if (p.indexOf(BASE_BUILD + '/explorations/coordinator/tools/seed-worktree.sh ' + BASE_BUILD + ' ') < 0) probs.push(c.label + ' lacks the seed command')
+      if (p.indexOf('Your result carries no text of REPORT.md or record.md: you write both on your branch') < 0) probs.push(c.label + ' does not say that its result carries no text of REPORT.md or record.md, which it commits on its branch')
       if (p.indexOf('NEW-') < 0 || p.indexOf('ledger.py') < 0) probs.push(c.label + ' lacks the ledger placeholders or ledger.py')
       if (p.indexOf('a section headed "Revival change"') < 0 || p.indexOf('"The change"') < 0 || p.indexOf('"Provenance"') < 0 || p.indexOf('Name no question, item, batch, rung or record file in the change, and give no decision\'s status there; provenance goes in its own part.') < 0) probs.push(c.label + ' does not ask for the "Revival change" section in its two labelled parts, with the rule on the change part')
     }
     if (/^skeptic:/.test(c.label)) {
       if (p.indexOf('## You build nothing to check') < 0 || p.indexOf(BASE_BUILD + '/explorations/coordinator/tools/old-fortress.sh ' + BASE_BUILD + ' ') < 0 || p.indexOf('/tmp/old-caches') < 0) probs.push(c.label + ' lacks "You build nothing to check" or the old-code tool with the rung\'s caches folder')
-      if (p.indexOf('journal-text.py --journal "$D"/journal.jsonl') < 0) probs.push(c.label + ' lacks the command that writes the worker\'s report from the journal')
-      if (p.indexOf(REPORT_SENTINEL) >= 0 || p.indexOf(RECORD_SENTINEL) >= 0) probs.push(c.label + ' carries the worker\'s report or record text')
+      if (p.indexOf('for f in REPORT.md record.md ; do git cat-file -e HEAD:explorations/compile-ladder/') < 0 || p.indexOf('return at once, with each file it names MISSING in missing') < 0) probs.push(c.label + ' lacks the check of the worker\'s REPORT.md and record.md on its branch, or its return at once with a missing one in missing')
       if (p.indexOf('## What you do with a finding: fix it') < 0 || p.indexOf('Skeptic\'s fix:') < 0) probs.push(c.label + ' does not have the skeptic fix what it finds')
       const chk = p.slice(p.indexOf('## What you check'), p.indexOf('## You build nothing to check'))
       if (/(^|[^A-Za-z])ant compileAll|rebuil|git (checkout|switch|stash|reset)/.test(chk)) probs.push(c.label + ' asks for a build or a checkout in its checks')
@@ -698,7 +719,7 @@ async function sizes(dir) {
   for (const [l, n] of Object.entries(firstMsg)) (theirs[role(l)] = theirs[role(l)] || []).push(n)
   // Their results mapped onto this script's rungs, in order, fields renamed.
   const oldIds = Object.keys(results).filter(l => /^rung:/.test(l)).map(l => l.split(':')[1])
-  const rename = (r) => { if (!r || typeof r !== 'object') return r; const x = Object.assign({}, r); x.forCurator = x.forPavol || []; delete x.forPavol; x.pointsReached = []; delete x.stopsMet; delete x.pavolItems; delete x.pavolUnrouted; return x }
+  const rename = (r) => { if (!r || typeof r !== 'object') return r; const x = Object.assign({}, r); x.forCurator = x.forPavol || []; delete x.forPavol; delete x.reportText; delete x.recordText; x.pointsReached = []; delete x.stopsMet; delete x.pavolItems; delete x.pavolUnrouted; return x }
   const over = {}
   IDS.forEach((id, i) => {
     const o = oldIds[i % oldIds.length]
