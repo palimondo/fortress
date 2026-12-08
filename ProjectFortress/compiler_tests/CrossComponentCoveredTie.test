@@ -1,0 +1,6 @@
+# A compiled call of choose at m: M = Vo, a tie that a comprises clause covers between CrossDispA's choose(s: S) and CrossDispB's choose(t: T), runs choose(v: V).
+tests=CrossComponentCoveredTie
+compile
+link
+run
+run_out_contains=PASS BothResult
