@@ -721,7 +721,7 @@ Each fix is the cold read's (`tmp/skill-writer/coldread-18-fortress-repo.md`), s
 
 - `revival-changes.md`, "Walk's check of two generic declarations": the declared domain defined; `Shape`, `Round`, `Circle` and `Wide` from `ProjectFortress/tests/GenericReturnRuleInvariantWalk.fss:6-8` and `GenericBesidePlainSameDomain.fss:6`; the functional methods of a generic trait unchecked at load, F-26 and ledger R-780; the `ident` and two `tie` pairs, `GenericBesideGenericSameDomain.fss:9-10`, `GenericBesidePlainSameDomain.fss:9-10`; the Return Type Rule's "not a subtype", F-257; the pairs that keep the team's check, F-257; the item split into R-539 and R-416, F-252, `XXXOverloadExistentialMeetWalk.fss:6-15`; the compiled program, "lie one inside the other" and the `Circle` as `x` (flags 1 to 11).
 - `revival-changes.md`, "Abstract functional methods in the checker's overloading check": the top-level check's skip, `scala_src/typechecker/OverloadingChecker.scala:119-160`; the message for an object (flags 12, 13).
-- `revival-changes.md`, "A generic method's static arguments, under walk": the Working Draft; the strict inclusion, F-26 and F-253; `wrap`, the climb batch 18 record's rung W; the unification that does not read the bound, F-253 (flags 14 to 17).
+- `revival-changes.md`, "A generic method's static arguments, under walk": the Working Draft; the strict inclusion, F-26 and F-253; `wrap`, the climb batch 18 record's rung W; the unification that does not read the bound, F-447 (flags 14 to 17).
 - `revival-changes.md`, "A `where` clause's constraint, in the checker": the clause's bindings and constraints, the arrow type, the `where`-clause variable, a type or a size, F-256; the two cases accepted, `scala_src/typechecker/impls/Functionals.scala:973-978` and ledger R-470; the fusion overloads and the calculus (flags 18 to 23).
 - `revival-changes.md`, "Conditional extension": the clause's form, `scala_src/typechecker/staticenv/KindEnv.scala:184-188`; a skipped clause, F-255; equality of lists of pairs; the specification's rule moved to the resolution, the climb batch 18 record's rung X (flags 24 to 27).
 - `revival-changes.md`, "A type `where`-clause variable in a `comprises` clause": the four calls, ledger R-636; the fresh type, F-251; the supertype, `rung-anylist-comprises/REPORT.md`, "The checker"; `addLeft` and `addRight`, F-251 and R-636; R-778 and R-756 restated (flags 28 to 33).
@@ -1871,3 +1871,13 @@ The orientation workflow's update of `revival-changes.md` for climb batch 38c (`
 - "Numbers", the narrowest default: "with no expected type" added. P-173.
 - "Dispatch and overloading", P-45's example: ", which the Working Draft refuses" cut, as history.
 - The opening, the "Silent defect" marker: "A passage marked" for "A line that opens", and "no error on at least one path" for "no error", to cover the marks inside a paragraph and R-918 and R-1008.
+
+## Climb batch 38c's landing, 2026-12-08
+
+The other parts, from the landing's list of the skill's sentences that it made false or owed (`explorations/compile-ladder/climb-batch-38c/record-landing/owed.md`, C148 to C150, and `entries-report.md`, "For the skill writer").
+
+- `compiler.md`, "What the compiled path cannot compile yet": the paragraph on a one-library `println` of a number or a boolean cut. Ledger R-1098, fixed by `aa0f065bd`; F-443, F-444; `one_library_tests/OneLibraryRunHalf.test`. Supersedes, above, climb batch 34b's and climb batch 36b's lines on R-1098.
+- `compiler.md`, the same section, the abbreviated type in an `extends` entry: the checker's refusal on either library and "Write the type in full" replaced by the crash under the prelude and the compile against the one library. F-268; ledger R-1260, fixed by `fb99b32ee`, and R-1087; `one_library_tests/AbbreviatedArrayExtendsOneLibrary.test`. Supersedes, above, the lines of the FACTS consolidation's residue on R-1260.
+- `interpreter.md`, "How walk evaluates a program", and `compiler.md`, "Traps of the compiled path": R-980's "The rules do not say whether it is an error" and "Assert no value for it in a test" replaced by "The rules refuse it, as at a place that fixes a type". F-342; ledger R-980. Supersedes, above, climb batch 30's line on R-980.
+- `compiler.md`, the speed pass, step 5: a memo's key holds every input that its answer reads. F-235.
+- This file, the cold read of `0707ac9ac^` to `c3e2b8e1f`: the unification that does not read the bound repointed from F-253 to F-447, where the record landing moved it (`record-landing/check.md`, C4).

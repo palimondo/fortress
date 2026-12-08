@@ -37,7 +37,7 @@ Walk departs from the rules of `revival-changes.md`, "Numbers", in these ways, u
 
 - A `nat` or `int` parameter of 2^31 or more, used as a value, is a `ZZ64` (ledger R-962). Assert no value for it in a test.
 - A numeral in a call whose other argument is a variable declared `Any` converts by that value's run-time type, not to its default. So `a = 0` is `true` for `a: Any` that holds a zero `NN32`, where the rules' answer is `false` (ledger R-1016). To compare as the rules do, bind the numeral first, as `z = 0`, then write `a = z`.
-- A numeral with a radix point at a place that fixes no type, which rounds to an infinity at `RR64`, its default, gives `Infinity`, with no error, on both paths (ledger R-980). The rules do not say whether it is an error, so assert no value for it in a test.
+- A numeral with a radix point at a place that fixes no type, which rounds to an infinity at `RR64`, its default, gives `Infinity`, with no error, on both paths (ledger R-980). The rules refuse it, as at a place that fixes a type.
 - A body with a declared return type is not converted by coercion, except a numeral: `r(): Wide = NarrowOf(3)` returns the `NarrowOf` (ledger R-387). Write the value at the declared type.
 - Walk does not promote the elements of a tuple or varargs: it takes their join (ledger R-395, R-511, R-1211, R-1249).
 - Walk does not convert a function argument from its arrow type to the parameter's, as `inc: ZZ32 -> ZZ32` passed at `f: ZZ32 -> ZZ64`: 'Unification error' (ledger R-1083). Declare the function at the parameter's arrow type.
