@@ -1,0 +1,20 @@
+(* A reference to a generic function passed at a parameter of arrow type takes its static arguments from that parameter's type, instantiated by the other argument's type also where that argument is itself a call with inferred static arguments (inference.tex, section "The Static Arguments of a Call"). *)
+component GenericReferenceBesideGenericCall
+export Executable
+
+object Box[\nat n\](v: ZZ32) end
+
+half[\nat n\](x: Box[\n\]): Box[\n\] = Box[\n\](x.v DIV 2)
+same[\nat n\](x: Box[\n\]): Box[\n\] = x
+app[\nat k\](f: Box[\k\] -> Box[\k\], x: Box[\k\]): Box[\k\] = f(x)
+
+run(): () = do
+    b = Box[\3\](8)
+    beside = app(half, b)
+    besideCall = app(half, same(b))
+    assert(beside.v, 4, "app(half, b)")
+    assert(besideCall.v, 4, "app(half, same(b))")
+    println("PASS")
+  end
+
+end

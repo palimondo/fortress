@@ -1,0 +1,3 @@
+# A generic function passed beside an argument that is a generic call type checks, its static arguments taken from the other argument's type.
+tests=GenericReferenceBesideGenericCall
+typecheck

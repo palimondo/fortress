@@ -1306,9 +1306,13 @@ trait Functionals { self: STypeChecker with Common =>
    * type instantiated, where the candidate has static parameters, by the other
    * arguments (writesStaticArgs) and the call's expected type alone; the call is then checked
    * against that candidate alone, and the candidate counts when the call's
-   * type converts to the expected type. Of the candidates that count, the one
-   * more specific on its declared parameter types than every other is kept,
-   * with its arguments. Otherwise the call is refused as it was.
+   * type converts to the expected type. Where no candidate counts so, the
+   * generic candidates are tried again, each parameter type instantiated also
+   * by the types of the arguments checked again that are calls, as checked the
+   * first time, so that a reference to a generic function beside such a call
+   * takes its static arguments from the call's type. Of the candidates that
+   * count, the one more specific on its declared parameter types than every
+   * other is kept, with its arguments. Otherwise the call is refused as it was.
    */
   private def retypedApplication(preCandidates: List[PreAppCandidate],
                                  iargs: List[Expr],
@@ -1322,12 +1326,13 @@ trait Functionals { self: STypeChecker with Common =>
     if (positions.isEmpty || iargs.size != args.size) return None
     val tryChecker = STypeCheckerFactory.makeTryChecker(this)
     def same(a: Expr, b: Expr) = Formula.isTrue(analyzer.equivalent(getType(a).get, getType(b).get))
-    val found = preCandidates.flatMap { pc =>
+    def counted(byRetyped: Boolean) = preCandidates.flatMap { pc =>
       val domain =
-        if (!hasStaticParams(pc.arrow)) Some(pc.arrow.getDomain)
+        if (!hasStaticParams(pc.arrow)) { if (byRetyped) None else Some(pc.arrow.getDomain) }
         else {
           val tys = args.zipWithIndex.map {
             case (Left(e), i) if !positions(i) || writesStaticArgs(iargs(i)) => Some(getType(e).get)
+            case (Left(e), i) if byRetyped && !e.isInstanceOf[FunctionalRef] => Some(getType(e).get)
             case _ => None
           }
           def constraint(inf: ArrowType, ops: Map[Op, Op]): CFormula =
@@ -1349,6 +1354,10 @@ trait Functionals { self: STypeChecker with Common =>
         } catch { case _: StaticError => None }).
           filter(r => context.forall(coercions.substitutableFor(r._2, _))).toList.map(r => (pc, r))
       }
+    }
+    val found = counted(false) match {
+      case Nil => counted(true)
+      case some => some
     }
     def better(a: (PreAppCandidate, (List[AppCandidate], Type)), b: (PreAppCandidate, (List[AppCandidate], Type))) =
       (a eq b) || moreSpecificCandidate(a._2._1.head, b._2._1.head, Some(a._1.arrow), Some(b._1.arrow))
