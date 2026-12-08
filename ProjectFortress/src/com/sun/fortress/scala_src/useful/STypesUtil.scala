@@ -1246,6 +1246,13 @@ object STypesUtil {
     if (added.nonEmpty && all.map(owner).distinct.size > 1) all else applicable
   }
 
+  /* An argument that is a type assumption, or a tuple of arguments that holds one. */
+  private def assumesType(e: Expr): Boolean = e match {
+    case _: AsIfExpr => true
+    case t: TupleExpr => toListFromImmutable(t.getExprs).exists(_.isInstanceOf[AsIfExpr])
+    case _ => false
+  }
+
   /**
    * Given an applicand and all the application candidates, return the applicand
    * updated with the dynamically applicable overloadings, arrow type, and
@@ -1276,9 +1283,10 @@ object STypesUtil {
         }
         // A call whose chosen declaration takes static arguments, written or
         // inferred, keeps its applicable overloadings: a caller's overload method
-        // with a generic member does not load yet.
+        // with a generic member does not load yet.  So does a call with a type
+        // assumption among its arguments, which dispatches at the assumed type.
         val overloadings =
-          if (skipOverloads || !bestSargs.isEmpty) applicable
+          if (skipOverloads || !bestSargs.isEmpty || sma.args.exists(assumesType)) applicable
           else reachedOverloadings(fn, applicable, bestArrow)
 
         // Add in the filtered overloadings, the inferred static args,

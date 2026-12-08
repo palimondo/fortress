@@ -1,0 +1,6 @@
+# A compiled choose(v asif S) at v: V = Vo runs CrossDispA's choose(s: S), not CrossDispB's choose(v: V).
+tests=CrossComponentDispatchAssumption
+compile
+link
+run
+run_out_contains=PASS LeftOnly
