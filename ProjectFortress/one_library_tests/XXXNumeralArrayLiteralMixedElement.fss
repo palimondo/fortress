@@ -1,0 +1,12 @@
+(* An array literal of numerals beside a ZZ32 value or a negated numeral takes ZZ32 as its element type at a declared ZZ32 array type, its numerals at their default (aggregate.tex, section "Array Expressions"; literals.tex, section "Literals"). *)
+component XXXNumeralArrayLiteralMixedElement
+export Executable
+
+run(): () = do
+  k: ZZ32 = 1
+  mixed: ZZ32[3] = [k 2 3]
+  negated: ZZ32[3] = [-1 2 3]
+  println("PASS")
+end
+
+end

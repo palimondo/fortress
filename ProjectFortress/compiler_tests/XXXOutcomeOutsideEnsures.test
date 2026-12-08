@@ -1,0 +1,11 @@
+tests=XXXOutcomeOutsideEnsures
+STATIC_TESTS_DIR=${FORTRESS_AUTOHOME}/ProjectFortress/compiler_tests
+compile
+compile_err_equals=\
+${STATIC_TESTS_DIR}/XXXOutcomeOutsideEnsures.fss:5:38-43:\n\
+\ Variable 'outcome' not found.\n\
+${STATIC_TESTS_DIR}/XXXOutcomeOutsideEnsures.fss:6:51-56:\n\
+\ Variable 'outcome' not found.\n\
+${STATIC_TESTS_DIR}/XXXOutcomeOutsideEnsures.fss:7:40-45:\n\
+\ Variable 'outcome' not found.\n\
+File XXXOutcomeOutsideEnsures.fss has 3 errors.\n

@@ -1,0 +1,13 @@
+(* The checker binds outcome in an ensures clause to the function's return value, at its declared or inferred return type (functions.tex, section "Function Contracts"). *)
+component EnsuresOutcomeBound
+export Executable
+
+positive(x: ZZ32): ZZ32 ensures { outcome > 0 provided true } = x
+echoed(s: String) ensures { outcome = s } = s
+
+run(): () = do
+  println(positive(4))
+  println(echoed("e"))
+end
+
+end

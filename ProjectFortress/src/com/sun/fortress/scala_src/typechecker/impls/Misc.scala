@@ -23,6 +23,7 @@ import com.sun.fortress.compiler.index.Method
 import com.sun.fortress.compiler.index.ObjectTraitIndex
 import com.sun.fortress.compiler.index.TraitIndex
 import com.sun.fortress.compiler.Types
+import com.sun.fortress.compiler.WellKnownNames
 import com.sun.fortress.exceptions.StaticError.errorMsg
 import com.sun.fortress.nodes._
 import com.sun.fortress.nodes_util.{ExprFactory => EF}
@@ -56,7 +57,7 @@ import scala.collection.mutable.{Map => MMap}
  * allows this trait to implement abstract members of STypeChecker and to
  * access its protected members.)
  */
-trait Misc { self: STypeChecker with Common =>
+trait Misc { self: STypeChecker with Common with Functionals =>
 
   val typeConses = current.typeConses
 
@@ -180,20 +181,24 @@ trait Misc { self: STypeChecker with Common =>
     // Expression in each subclause of ensures clause has type Boolean.
     // The expression in the provided subclause of an ensures clause subclause
     // is of type Boolean.
-    case SContract(info, requiresC, ensures, invariants) => {
+    // outcome is in scope of an ensures subclause's expression only, not of the
+    // requires clause, a provided subclause or the invariant clause
+    // (functions.tex, "Function Contracts").
+    case c@SContract(info, requiresC, ensures, invariants) => {
       val msg1 = "A requires clause"
       val msg2 = "An ensures clause"
       val msg3 = "A provided clause"
+      val noOutcome = this.extendWithout(c, Set(NF.makeId(NU.getSpan(c), WellKnownNames.outcome)))
       val newRequires =
-        requiresC.map(_.map(checkExpr(_, Types.BOOLEAN, errorString(msg1))))
+        requiresC.map(_.map(noOutcome.checkExpr(_, Types.BOOLEAN, errorString(msg1))))
       val newEnsures =
         ensures.map(_.map(ec => ec match {
                           case SEnsuresClause(info, post, pre) =>
                             SEnsuresClause(info, checkExpr(post, Types.BOOLEAN,
                                                            errorString(msg2)),
-                                           pre.map(checkExpr(_, Types.BOOLEAN,
-                                                             errorString(msg3))))}))
-      SContract(info, newRequires, newEnsures, invariants.map(_.map(checkExpr)))
+                                           pre.map(noOutcome.checkExpr(_, Types.BOOLEAN,
+                                                                       errorString(msg3))))}))
+      SContract(info, newRequires, newEnsures, invariants.map(_.map(noOutcome.checkExpr(_))))
     }
 
     case _ => throw new Error(errorMsg("Not yet implemented: ", node.getClass))
@@ -303,11 +308,17 @@ trait Misc { self: STypeChecker with Common =>
            collected.foldRight(List[(Id,Type)]()){ (pair, idty_list) => pair._2 ::: idty_list})
 
         case None => // tuple pattern
-          if ((ps.length != expr_size) || !isTupleType) {
+          // a value of a type that is no tuple type, as Any, can be a tuple of
+          // the pattern's size where its type does not exclude one
+          val anyTuple = NF.makeTupleType(NU.getSpan(tp), toJavaList(ps.map(_ => Types.ANY.asInstanceOf[Type])))
+          val mayBeTuple = !isTupleType && ps.length > 1 &&
+                           self.analyzer.excludes(expr_type, anyTuple) != True
+          if (!mayBeTuple && ((ps.length != expr_size) || !isTupleType)) {
             signal(tp, "The typecase clause, " + pattern + ", is unreachable.")
             (expr_type, List())
           } else {
-            val eltTypes = toList(expr_type.asInstanceOf[TupleType].getElements)
+            val eltTypes = if (mayBeTuple) toList(anyTuple.getElements)
+                           else toList(expr_type.asInstanceOf[TupleType].getElements)
             val collected = (ps zip eltTypes).map(getBoundIdWithType)
             (normalize(NF.makeMaybeTupleType(NU.getSpan(tp), toJavaList(collected.map(_._1)))),
              collected.foldRight(List[(Id,Type)]()){ (pair, idty_list) => pair._2 ::: idty_list})
@@ -323,10 +334,19 @@ trait Misc { self: STypeChecker with Common =>
   //   Collect pattern variables and their types using checkedType
   //   Extend the typechecker with the new id/type information
   //   Type-check the body of the typecase clause
-  def checkClause(c: TypecaseClause, checkedType: Type, expected: Option[Type]): TypecaseClause = {
-    val STypecaseClause(info, nameOpt, matchType, body) = c
+  // A typecase without a binding expression rebinds its variable, rebound, in a
+  // clause at a type strictly below the variable's, at that type, the meet of
+  // the two (typecase.tex, "Typecase Expressions"), as a clause that names it
+  // would; a meet that is an intersection is not given.
+  def checkClause(c: TypecaseClause, checkedType: Type, expected: Option[Type],
+                  rebound: Option[Id]): TypecaseClause = {
+    val STypecaseClause(info, named, matchType, body) = c
     // Construct the types corresponding to ids
     val checkLeft = getTypeAndIdTyList(matchType, checkedType)
+    val nameOpt = named.orElse(rebound.filter(_ => matchType match {
+      case t: Type => isSubtype(t, checkedType) && !isSubtype(checkedType, t)
+      case _ => false
+    }))
     // Redundancy check : signals an error if a type in a type clause exclusives the type of the selector 
     
     if (self.analyzer.excludes (checkedType, checkLeft._1)==True){
@@ -667,7 +687,14 @@ trait Misc { self: STypeChecker with Common =>
       val checkedType = getType(checkedExpr).getOrElse(return expr)
       // Each clause and the else clause have the typecase's expected type, of
       // which their union, the typecase's type, is then a subtype.
-      val checkedClauses = clauses.map(checkClause(_,checkedType,expected))
+      // the selector of a typecase without a binding expression: an immutable
+      // variable of this unit's scope, not self
+      val rebound = bindExpr match {
+        case SVarRef(_, id, Nil, _) if id.getApiName.isNone && id.getText != "self" &&
+                                       !env.isMutable(id) => Some(id)
+        case _ => None
+      }
+      val checkedClauses = clauses.map(checkClause(_,checkedType,expected,rebound))
       val clauseTypes =
         checkedClauses.map(c => getType(c.getBody).getOrElse(return expr))
       val checkedElse = elseClause.map(checkExpr(_, expected).asInstanceOf[Block])
@@ -783,7 +810,8 @@ trait Misc { self: STypeChecker with Common =>
           isSubtype(ty, Types.EXCEPTION, ty,
                     "All types in 'forbids' clause must be subtypes of Exception " +
                     "type, but "+ ty + " is not.")
-      // the resulting type is the join of try, catches, and finally
+      // the resulting type is the join of the try block and the catches; the
+      // finally block must have type () (try.tex, "Try Expressions")
       var allTypes = List[Type]()
       val newBody = checkExpr(body).asInstanceOf[Block]
               allTypes ::= getType(newBody).getOrElse(return expr)
@@ -821,8 +849,7 @@ trait Misc { self: STypeChecker with Common =>
       }
       val newFinally = finallyC match {
         case Some(b) =>
-          val newB = checkExpr(b).asInstanceOf[Block]
-          allTypes ::= getType(newB).getOrElse(return expr)
+          val newB = checkExpr(b, Types.VOID, errorString("A finally clause")).asInstanceOf[Block]
           Some(newB)
         case None => None
       }
@@ -867,7 +894,8 @@ trait Misc { self: STypeChecker with Common =>
 
     case SArrayElements(SExprInfo(span, paren, _),
                         sargs, dimension, elements, outermost) => {
-      val newElements = elements.map(checkExpr).asInstanceOf[List[ArrayExpr]]
+      val newElements = numeralsAtDefault(outermost && sargs.isEmpty,
+                                          elements.map(checkExpr).asInstanceOf[List[ArrayExpr]])
       // We have to create a new visitor that visits ArrayElements and ArrayElement
       // knowing that we are inside of another ArrayElement.
       def getTypeAndBoundsFromArray(typ: Type): (Type, List[BigInteger]) = {
@@ -963,6 +991,35 @@ trait Misc { self: STypeChecker with Common =>
     case c:CoercionInvocation => c
 
     case _ => throw new Error(errorMsg("Not yet implemented: ", expr.getClass))
+  }
+
+  /**
+   * The elements of an array literal without static arguments whose every
+   * element is a numeral, each converted into the narrowest default type that
+   * holds them all, as a join of numerals takes its default; other elements
+   * as they are.
+   */
+  private def numeralsAtDefault(outermost: Boolean, es: List[ArrayExpr]): List[ArrayExpr] = {
+    def leaves(a: ArrayExpr): List[Expr] = a match {
+      case SArrayElement(_, _, el) => List(el)
+      case SArrayElements(_, _, _, as, _) => as.flatMap(leaves)
+      case _ => List(a)
+    }
+    def into(a: ArrayExpr, d: Type): Option[ArrayExpr] = a match {
+      case SArrayElement(info, sa, el) =>
+        (if (getType(el).exists(isSubtype(_, d))) Some(el) else coercions.buildCoercion(el, d)).
+          map(SArrayElement(info, sa, _))
+      case SArrayElements(info, sa, dim, as, out) =>
+        val nas = as.map(into(_, d))
+        if (nas.forall(_.isDefined)) Some(SArrayElements(info, sa, dim, nas.map(_.get), out)) else None
+      case _ => None
+    }
+    val ls = es.flatMap(leaves)
+    if (!outermost || ls.isEmpty || !ls.forall(NumeralConversion.isNumeral)) es
+    else numeralDefault(ls).flatMap { d =>
+      val nes = es.map(into(_, d))
+      if (nes.forall(_.isDefined)) Some(nes.map(_.get)) else None
+    }.getOrElse(es)
   }
 
   /** A type checker that signals an error if a spawn expr occurs inside it. */

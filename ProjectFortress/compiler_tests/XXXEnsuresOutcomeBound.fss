@@ -1,9 +1,0 @@
-(* The checker binds outcome in an ensures clause to the function's return value. *)
-component XXXEnsuresOutcomeBound
-export Executable
-
-positive(x: ZZ32): ZZ32 ensures { outcome > 0 provided true } = x
-
-run(): () = println(positive(4))
-
-end

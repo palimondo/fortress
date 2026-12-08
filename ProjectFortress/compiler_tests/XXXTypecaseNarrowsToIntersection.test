@@ -1,0 +1,4 @@
+tests=XXXTypecaseNarrowsToIntersection
+compile
+compile_err_contains=No such method Shape.mark
+compile_err_WIcontains=XXXTypecaseNarrowsToIntersection.fss:23:14: Could not check call to operator +

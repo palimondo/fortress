@@ -1,0 +1,13 @@
+(* A typecase clause whose pattern nests a tuple at an element whose static type is a number type is unreachable, since the number type excludes every tuple type. *)
+component XXXTypecaseNestedTupleExcluded
+export Executable
+
+inner(a: Any, b: ZZ32): String =
+  typecase (a, b) of
+    (ZZ32, q: (s: String, ZZ32)) => s
+    else => "other"
+  end
+
+run(): () = println(inner(3, 4))
+
+end

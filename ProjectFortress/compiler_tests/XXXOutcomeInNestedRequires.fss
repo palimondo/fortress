@@ -1,0 +1,11 @@
+(* An ensures clause's outcome is in scope of a function declared inside that clause's expression, so the function's requires clause reads it (functions.tex, section "Function Contracts"). *)
+component XXXOutcomeInNestedRequires
+export Executable
+
+outer(x: ZZ32): ZZ32
+  ensures { (do inner(y: ZZ32): ZZ32 requires { outcome > 0 } = y; inner(outcome) end) > 0 }
+  = x
+
+run(): () = println(outer(3))
+
+end

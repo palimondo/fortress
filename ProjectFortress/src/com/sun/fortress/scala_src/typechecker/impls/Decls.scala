@@ -18,6 +18,7 @@ import com.sun.fortress.compiler.index.Method
 import com.sun.fortress.compiler.index.TraitIndex
 import com.sun.fortress.compiler.index.TypeConsIndex
 import com.sun.fortress.compiler.Types
+import com.sun.fortress.compiler.WellKnownNames
 import com.sun.fortress.scala_src.typechecker.staticenv.KindEnv
 import com.sun.fortress.exceptions.InterpreterBug.bug
 import com.sun.fortress.exceptions.StaticError.errorMsg
@@ -214,7 +215,6 @@ trait Decls { self: STypeChecker with Common =>
         case _ =>
       })
       val newChecker = this.extend(statics, Some(params), wheres)
-      val newContract = contract.map(c => newChecker.check(c))
 
       // If setter decl and no return type given, make it void.
       val returnType =
@@ -222,6 +222,15 @@ trait Decls { self: STypeChecker with Common =>
           Some(Types.VOID)
         else
           rType
+
+      // The contract, where outcome is the function's return value, at its
+      // return type (functions.tex, "Function Contracts"): a declared one
+      // before the body, else the body's after it.
+      def checkContract(rt: Option[Type]) = contract.map(c => rt match {
+        case Some(t) => newChecker.extend(NF.makeId(NU.getSpan(f), WellKnownNames.outcome), t).check(c)
+        case None => newChecker.check(c)
+      })
+      val declaredContract = if (returnType.isDefined) checkContract(returnType) else None
 
       // Get the new return type and body.
       val (newReturnType, newBody) = returnType match {
@@ -241,6 +250,7 @@ trait Decls { self: STypeChecker with Common =>
           val rt = if (NU.isCoercion(f)) None else getType(newBody)
           (rt, newBody)
       }
+      val newContract = if (returnType.isDefined) declaredContract else checkContract(newReturnType)
 
       SFnDecl(info,
               SFnHeader(statics, mods, name, wheres, throws,

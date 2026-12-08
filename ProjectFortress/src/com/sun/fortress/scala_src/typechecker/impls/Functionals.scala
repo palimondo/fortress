@@ -1504,7 +1504,8 @@ trait Functionals { self: STypeChecker with Common =>
              ncs <- all(clauses.map { case SCaseClause(i, m, b, o) => block(b).map(SCaseClause(i, m, _, o)) });
              ty <- same((ne ++ ncs.map(_.getBody)).flatMap(typed(_))))
           yield SCaseExpr(SExprInfo(sp, p, Some(ty)), param, cmp, eq, in, ncs, ne.headOption)
-      case STry(SExprInfo(sp, p, _), body, catchC, forbid, None) =>
+      // a finally clause, of type (), gives the try no value
+      case STry(SExprInfo(sp, p, _), body, catchC, forbid, fin) =>
         for (nb <- block(body);
              nc <- catchC match {
                case None => Some(None)
@@ -1513,7 +1514,7 @@ trait Functionals { self: STypeChecker with Common =>
                    .map(ncs => Some(SCatch(i, name, ncs)))
              };
              ty <- same((nb :: nc.toList.flatMap { case SCatch(_, _, cs) => cs.map(_.getBody) }).flatMap(typed(_))))
-          yield STry(SExprInfo(sp, p, Some(ty)), nb, nc, forbid, None)
+          yield STry(SExprInfo(sp, p, Some(ty)), nb, nc, forbid, fin)
       case _ => None
     }
   }
@@ -1534,7 +1535,7 @@ trait Functionals { self: STypeChecker with Common =>
     case STryAtomicExpr(_, body) => numeralResult(body)
     case SIf(_, clauses, Some(els)) => (els :: clauses.map(_.getBody)).exists(numeralResult)
     case SCaseExpr(_, _, _, _, _, clauses, els) => (els.toList ++ clauses.map(_.getBody)).exists(numeralResult)
-    case STry(_, body, catchC, _, None) =>
+    case STry(_, body, catchC, _, _) =>
       numeralResult(body) || catchC.exists { case SCatch(_, _, cs) => cs.exists { case SCatchClause(_, _, b) => numeralResult(b) } }
     case SLetExpr(_, body) => numeralResult(body)
     case STupleExpr(_, es, None, Nil, _) => es.exists(numeralResult)
@@ -1557,7 +1558,7 @@ trait Functionals { self: STypeChecker with Common =>
       case SLetExpr(_, body) => joinNumerals(body)
       case SIf(_, clauses, Some(els)) => all(els :: clauses.map(_.getBody))
       case SCaseExpr(_, _, _, _, _, clauses, els) if clauses.nonEmpty => all(els.toList ++ clauses.map(_.getBody))
-      case STry(_, body, catchC, _, None) =>
+      case STry(_, body, catchC, _, _) =>
         all(body :: catchC.toList.flatMap { case SCatch(_, _, cs) => cs.map { case SCatchClause(_, _, b) => b } })
       case _ => None
     }
@@ -1590,7 +1591,7 @@ trait Functionals { self: STypeChecker with Common =>
              ncs <- each(clauses, (c: CaseClause) => c match {
                case SCaseClause(i, m, b, o) => block(b).map(SCaseClause(i, m, _, o)) }))
           yield SCaseExpr(SExprInfo(sp, p, Some(d)), param, cmp, eq, in, ncs, ne.headOption)
-      case STry(SExprInfo(sp, p, _), body, catchC, forbid, None) =>
+      case STry(SExprInfo(sp, p, _), body, catchC, forbid, fin) =>
         for (nb <- block(body);
              nc <- catchC match {
                case None => Some(None)
@@ -1599,7 +1600,7 @@ trait Functionals { self: STypeChecker with Common =>
                    case SCatchClause(ci, t, b) => block(b).map(SCatchClause(ci, t, _)) })
                    .map(ncs => Some(SCatch(i, name, ncs)))
              })
-          yield STry(SExprInfo(sp, p, Some(d)), nb, nc, forbid, None)
+          yield STry(SExprInfo(sp, p, Some(d)), nb, nc, forbid, fin)
       // a block's last element after a local declaration is the declaration's body
       case SLocalVarDecl(SExprInfo(sp, p, _), body, lhs, rhs) if !body.getExprs.isEmpty =>
         block(body).map(b => SLocalVarDecl(SExprInfo(sp, p, Some(d)), b, lhs, rhs))

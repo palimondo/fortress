@@ -1,0 +1,29 @@
+(* A try with a finally clause has the value and the type of its block and catch clauses, its finally clause checked at (), and its numerals take their default where nothing fixes a type (try.tex, section "Try Expressions"). *)
+component TryFinallyValueCompiled
+export Executable
+
+four(): ZZ32 = 4
+five(): ZZ32 = 5
+
+run(): () = do
+    x: ZZ32 = try
+        four()
+      catch e
+        Exception => five()
+      finally
+        ()
+      end
+    assert(x, 4, "the try block's value")
+    y = try
+        4
+      catch e
+        Exception => 5
+      finally
+        println("fin")
+      end
+    z: ZZ32 = y
+    assert(z, 4, "the try's numeral at its default, ZZ32")
+    println("PASS")
+end
+
+end
