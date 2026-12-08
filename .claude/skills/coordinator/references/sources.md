@@ -579,3 +579,7 @@ Paths: `overnight-2026-12-04/` is `explorations/coordinator/overnight-2026-12-04
   - `road.md`: "wall" defined in place, and the reduction done by a probe. The failure may come from any worker's run, a probe's, a ladder's or a rung's, since a rung's failure can reach PLAN as the ladder's did. The cause may be a fault of the run that named the failure, which is no wall, since that was the 33b case. The reduced program shows the known row's gap, so that the match runs one way.
   - `SKILL.md`, "The parts": `road.md`'s line names a failure to put into PLAN or into a batch's target, so that the coordinator reads the rule when it picks a target. The rule keeps its one home in `road.md`.
   - `delegating.md`: the refusal stated in the present and in general, and the saving made the coordinator's own step. The brief asks for no report file also where it names a probes folder, since `fortress-repo`'s `committing.md` sends a probe's report to that folder.
+
+## The Fable form of C5 as a third model program, 2026-12-08
+
+- `SKILL.md`, the consequential decision: "a line of its three programs". The curator in chat, 2026-12-08, 22:1x UTC: "The fable form of C5 into our tests. Like we have the [C4] and the APL form." And 22:2x UTC: "When I tell you to add C5 the same way we have C4 and the APL version of C4 to the landing, like all the same things should apply."

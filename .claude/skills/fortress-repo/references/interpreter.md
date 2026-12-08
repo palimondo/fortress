@@ -175,7 +175,12 @@ A helper runs on both paths, so it raises an exception as compiled code does: `t
 
 ## The model program
 
-MicroGPT runs only under walk, by hand, never in the gate. Check the model when your brief asks for it: run your tree's `explorations/coordinator/tools/mg-run.sh <work-dir> <label> [threads]`. `<work-dir>` is a folder under your tree's `tmp/`, and `threads` sets `FORTRESS_THREADS`, 1 by default. The script runs the quick pair at once, `MicroGptFlatQuick.fss` and `MicroGptAplQuick.fss`: two forward and backward passes each, against the reference values, in about 56 s for both. Each starts from an empty private cache and writes `<work-dir>/<name>.txt`. Read its `VERDICT:` line and its last line, `rc=`.
+MicroGPT runs only under walk, by hand, never in the gate. Check the model when your brief asks for it: run your tree's `explorations/coordinator/tools/mg-run.sh <work-dir> <label> [threads]`. `<work-dir>` is a folder under your tree's `tmp/`, and `threads` sets `FORTRESS_THREADS`, 1 by default. The script runs the three quick checks at once, in about 110 s:
 
-- Add the word `full` only if your brief asks for it. It runs the full pair, `MicroGptFlatCheck.fss` and `MicroGptAplCheck.fss`, with 40 checks each and a 90-minute timeout.
+- `MicroGptFlatQuick.fss` and `MicroGptAplQuick.fss` each run two forward and backward passes against the reference values.
+- `MicroGptQuick.fss` runs 14 checks of the Fable form against C4's values on the same inputs and against the reference values.
+
+Each check starts from an empty private cache and writes `<work-dir>/<name>.txt`. In each file, read the `VERDICT:` line and the last line, `rc=`. The script exits 0 only if all three files hold `-- ALL PASS` and end with `rc=0`.
+
+- Add the word `full` only if your brief asks for it. It runs `MicroGptFlatCheck.fss` and `MicroGptAplCheck.fss`, with 40 checks each, and `MicroGptQuick.fss`, because the Fable form has no full check. The timeout is 90 minutes.
 - If you change a line of the model, put the change in your report as a diff.

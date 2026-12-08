@@ -26,7 +26,7 @@ The team at Sun Labs built the Fortress language from 2003 to 2012 and left it u
 : Other way to run a program: `bin/fortress compile P.fss` writes JVM bytecode, and `bin/fortress run P` runs it.
 
 **model program**
-: microGPT, the program by which the revival is measured. It has two programs: the flat program, which the record calls C4 (`explorations/run-c4/src/MicroGptFlat.fss`), and the APL program (`explorations/apl/mg/MicroGptApl.fss`). Each has a quick check beside it, `MicroGptFlatQuick.fss` and `MicroGptAplQuick.fss`. A model line is a source line of either program.
+: microGPT, the program by which the revival is measured. It has three programs. The flat program, which the record calls C4, is `explorations/run-c4/src/MicroGptFlat.fss`. The APL program is `explorations/apl/mg/MicroGptApl.fss`. A Fable-tier worker wrote the Fable form of C5, a short canonical Fortress form of microGPT beside C4. It is `explorations/run-c5/fable/src/MicroGpt.fss`, with its library candidate in `explorations/run-c5/fable/lib/`. The quick checks are `MicroGptFlatQuick.fss` and `MicroGptAplQuick.fss` beside their programs, and `explorations/run-c5/fable/check/MicroGptQuick.fss`. A model line is a source line of any of the three programs.
 
 **one library**
 : Interpreter's library, which both paths use after the switch-over (below).
