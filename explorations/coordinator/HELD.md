@@ -8,7 +8,6 @@
 
 ## Held in chat (2026-12-08)
 
-- 20:0x **His rule on a worker's report:** "I think it should write a report to a file, and final message is just a short version of it for you and me, right? Because it reads like it needs to tell you everything in your final message, which is wrong." And: "It should commit." For the skill writer: `coordinator` `references/delegating.md`, "What a brief holds", the bullet of change 147 (an Agent-tool worker's report in its final message, no report file) goes against it. The coordinator's reading, not his words: the worker writes its report file and commits it with its work; where the Write tool refuses a report file ('Subagents should return findings as text, not write report files'), it writes it with Bash; its final message is a short version with the path and commit. Applied first to the Fable C5 worker (20:0x UTC).
 
 - 15:2x **His rule on asks during a discussion:** "I will tell you when to launch the Climb Batch Planner. We are discussing how to make it, so stop pushing." The coordinator had ended two replies in the array discussion with the planner's launch ask. For the skill writer (`coordinator` `SKILL.md`, "Talking to the curator", an ask; waits for his yes to its words): while he discusses a subject, put no ask that he has deferred; he says when.
 
