@@ -175,12 +175,13 @@ A helper runs on both paths, so it raises an exception as compiled code does: `t
 
 ## The model program
 
-MicroGPT runs only under walk, by hand, never in the gate. Check the model when your brief asks for it: run your tree's `explorations/coordinator/tools/mg-run.sh <work-dir> <label> [threads]`. `<work-dir>` is a folder under your tree's `tmp/`, and `threads` sets `FORTRESS_THREADS`, 1 by default. The script runs the three quick checks at once, in about 110 s:
+MicroGPT runs only under walk, by hand, never in the gate. Check the model when your brief asks for it: run your tree's `explorations/coordinator/tools/mg-run.sh <work-dir> <label> [threads]`. `<work-dir>` is a folder under your tree's `tmp/`, and `threads` sets `FORTRESS_THREADS`, 1 by default. The script runs the three quick checks in parallel. The three checks can take longer than the Bash tool's 120 s (`session.md`, "The Bash tool and waits"). Give the script's Bash call a `timeout` of 300000 ms.
 
-- `MicroGptFlatQuick.fss` and `MicroGptAplQuick.fss` each run two forward and backward passes against the reference values.
-- `MicroGptQuick.fss` runs 14 checks of the Fable form against C4's values on the same inputs and against the reference values.
+- `MicroGptFlatQuick.fss` compares C4 with the reference values.
+- `MicroGptAplQuick.fss` compares the APL program with the reference values.
+- `MicroGptQuick.fss` compares C5 with C4, which it runs on the same inputs in the same run, and with the reference values.
 
-Each check starts from an empty private cache and writes `<work-dir>/<name>.txt`. In each file, read the `VERDICT:` line and the last line, `rc=`. The script exits 0 only if all three files hold `-- ALL PASS` and end with `rc=0`.
+Each check starts from an empty private cache and writes `<work-dir>/<name>.txt`. A check passed if its `VERDICT:` line ends with `-- ALL PASS` and its last line starts with `rc=0`. The script exits 0 only if all three checks passed.
 
-- Add the word `full` only if your brief asks for it. It runs `MicroGptFlatCheck.fss` and `MicroGptAplCheck.fss`, with 40 checks each, and `MicroGptQuick.fss`, because the Fable form has no full check. The timeout is 90 minutes.
+- Add the word `full` only if your brief asks for it. For C4 and the APL program, it runs `MicroGptFlatCheck.fss` and `MicroGptAplCheck.fss`. C5 has no full check, so the script runs `MicroGptQuick.fss`. The script stops each check after 90 minutes.
 - If you change a line of the model, put the change in your report as a diff.
