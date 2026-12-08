@@ -12,8 +12,9 @@
 
 ## Running
 
-- **Change 102's bullet, written fresh by an Opus worker from his exact words, landed** (`23e7e0ead3`, page of skill drafts version 59): "Committing and pushing are the most menial part of the work that you delegate. When you do them yourself, you waste your context and only add steps that can fail." Its earlier reasons he rejected, the last at 17:56 UTC.
-- **An Opus worker adds a register check to `skills-lint.py`** (launched 17:5x UTC). It flags, on added lines only, a "So" opener, a semicolon, a sentence over 25 words, a clause stack, and noun + "of". When it ends: read its hits over the last ten commits, then tell him in one line.
+Nothing. Both workers of 17:5x UTC ended:
+- Change 102's bullet, written fresh by an Opus worker from his words, landed (`23e7e0ead3`, page version 59).
+- The register check landed in `skills-lint.py` (`e57b24232e`): new sentences only, `--since REV`, `--stats`, `--self-test`, `--sets register` for a task file. One true hit over the last ten skill commits. Owed from it: the cold-read brief (`explorations/coordinator/skill-cold-read-brief.md`, line 34) must pass `--since <base>`, since it lints after the commit; the landing's skill task will now meet register hits on grafted sentences until its pilot lands.
 
 ## Done today after the clear (14:4x UTC)
 
