@@ -5,5 +5,5 @@ echo "nproc $(nproc)"
 grep -m1 'model name' /proc/cpuinfo
 grep -m1 'cpu MHz' /proc/cpuinfo
 echo "loadavg $(cat /proc/loadavg)"
-java -version 2>&1 | head -1
+java -version 2>&1 | grep -m1 ' version "'    # its version line: "Picked up _JAVA_OPTIONS: ..." can come first
 echo "FORTRESS_THREADS=${FORTRESS_THREADS:-unset}"
