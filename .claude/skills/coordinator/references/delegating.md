@@ -21,8 +21,13 @@
 - Run every Fable worker on Fable 5.1 until a Fable newer than 5.2 is released. Run a worker on Fable 5.2 only when the curator asks for Fable 5.2 by name. When a newer Fable is released, this rule lapses. Then put the alias `'fable'` back in the scripts.
 - The alias `'fable'` selects Fable 5.2. A script selects Fable 5.1 by its model identifier, `claude-fable-5-1`. Write the full name, Fable 5.1, in a comment beside the identifier. The batch, landing and orientation scripts and `tier-mode.sh` do this. The Agent tool's `model` option takes only the aliases. Run a Fable worker as a Workflow agent or as a headless session.
 - `explorations/coordinator/tools/tier-mode.sh fable` puts every agent of the workflow scripts and the headless writers on Fable. `regular` puts them back on this section's tiers, and `status` prints the setting. Switch only at the curator's word, and only while no workflow runs. Under the `fable` setting every worker runs on Fable, and this section's rules on which tier runs what do not apply.
-- Have a Sonnet worker make each small judgement on a small context. One example is whether one hunk of a diff is right. Another example is what one reference or one ledger row means. Have a Sonnet worker also do archaeology and fetch exact words.
-- Have an Opus worker turn evidence into a report. Have an Opus worker condense a long report into a summary, or into the exact quotes that you need.
+- Have a Sonnet worker do these tasks:
+  - make each small judgement on a small context, such as whether one hunk of a diff is right, or what one reference or one ledger row means
+  - do archaeology
+  - fetch exact words
+- Have an Opus worker do these tasks:
+  - turn evidence into a report
+  - condense a long report into a summary, or into the exact quotes that you need
 - To recheck a point at its source, have a fresh Sonnet scout fetch the exact words from the transcript or the commits. Have an Opus worker set them against the curator's memory and against the report, entry or summary that it differs from. Until the recheck ends, state neither side as right, and take no step that rests on the point.
 - Run an Opus worker that writes or condenses a long report at `xhigh` effort: the Agent tool's `effort` option, `agent()`'s `opts.effort`, or `--effort xhigh` for a headless session.
 - Run every writer on Opus: of skill text, of record entries, and of each longer report or page for the curator, also when this session runs on Fable. Fable writes no text that goes as written into the record, since its compressed register degrades the reasoning. A Fable worker may give corrections to a text that Opus writes, and Opus words them into the text. A Fable review may edit a batch record in place.
