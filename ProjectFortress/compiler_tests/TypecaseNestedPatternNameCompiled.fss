@@ -1,4 +1,4 @@
-(* A name inside a nested tuple pattern of a typecase clause is bound to its element of the matched tuple's element, compiled, whether the element's own name is a name or an underscore (typecase.tex, section "Typecase Expressions"). *)
+(* A name inside a nested tuple pattern of a typecase clause is bound to its element of the matched tuple's element, compiled, whether the element's own name is a name or an underscore (typecase.tex, section "Typecase Expressions": the first clause that matches runs). *)
 component TypecaseNestedPatternNameCompiled
 export Executable
 
