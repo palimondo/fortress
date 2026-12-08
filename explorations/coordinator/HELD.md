@@ -2,20 +2,6 @@
 
 # Held list
 
-## Held from his page comments on the page of skill drafts, version 45 (2026-12-07)
-
-His reading paused at 22:3x UTC: "Skill review pause at item 99."
-
-- 22:32 **On change 97, `SKILL.md`, "The standing goal": the rewrite shifted the meaning.** His words: "there were verb nouns in the original, meaning give the task of performing the activities to workers (don't waste coordinator's context on menial labor). Whereas the new text reads to me as if you were instructing coordinator about what kind of points it's supposed to [give] to [workers] in their briefs." Answered on its thread: the rewrite did shift it. For the skill writer when the reading is done: restate the list as activities that workers do, and the coordinator acts on their summaries.
-
-- 22:35 **On change 98, `SKILL.md`, "The standing goal" ("Improve a tool or a workflow that exists. Never design a new one in its place."): too categorical.** His words, a page comment not sent to Claude: "This seems too categorical to my tastes. Can you soften it?" Found on the page at version 46 (2026-12-08 03:3x UTC). The rule came from his own words in chat at 07:2x UTC on 2026-12-01. For the skill writer when the reading is done: soften it.
-
-## Held from his page comments on the page of `fortress-repo` changes, version 12 (2026-12-08)
-
-His reading in progress. Read so far: change 266 (16:17 UTC, "Read nothing else but this change") and change 42 (16:32 UTC, "reviewed and can be removed"); both go at the next update.
-
-- 16:39 **On change 59: too much in a fixed-width code font, and too much context to judge.** His words, cleaned: "It feels like there's simply too much written in these sections that are typed as a code in a code font ... Maybe it is because it is a folding of several edits and it kept expanding ... I don't have enough context to judge what is this even trying to tell me. So we need to strike some balance." Answered on its thread (what the change says; the one cold read found it unclear too; 18 code spans in about 700 words against 6 in 150 on the frozen page; no brief tells the page workers when to use code font). The coordinator's proposal, not his: code font only for code a reader would type, never for file names, row numbers or quoted messages; and when a later fold replaces an earlier fold's sentence, the earlier fold's reason shrinks to one line. For the skill writer (`coordinator` `SKILL.md`, "Pages", and the page workers' briefs) when he says his reading is done. At 17:06 and 17:08 UTC he corrected the reading: the mono parts are the change box's labels, and the records as a whole grew "extremely verbose and hard to review" (the frozen page's sources sections he does not miss). The drift analysis (17:2x UTC, answered on the thread): the frozen page's later items already ran 1.5 to 2 times its early ones; the new page added a frame of 640 to 1,200 characters per folded item; no rule caps a reason. The coordinator's proposal, on the thread with change 59 rewritten (about 1,250 characters against 4,150): a fixed frame, each reason at most three sentences with the cold read's fixes and discovery in the references, an earlier fold's reason cut to a line when a later fold replaces its words, code font only for code. Waits for his word on the form. On the page of skill drafts at 17:17 UTC ("Sir, this is Wendy's. Not an aspiring writer's long-form essay contest."), the landing intro was cut to a list at once (version 52). At 17:17 UTC he sent change 98 ("too categorical ... soften it") to Claude: the skill writer softens it now.
-
 ## Held in chat (2026-12-08)
 
 - 15:2x **His rule on asks during a discussion:** "I will tell you when to launch the Climb Batch Planner. We are discussing how to make it, so stop pushing." The coordinator had ended two replies in the array discussion with the planner's launch ask. For the skill writer (`coordinator` `SKILL.md`, "Talking to the curator", an ask; waits for his yes to its words): while he discusses a subject, put no ask that he has deferred; he says when.
