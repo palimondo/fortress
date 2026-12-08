@@ -1,0 +1,27 @@
+Record after climb batch 38c's landing: F-253, F-342, F-369, F-444 and F-446 split, new F-448, P-91 and P-182 brought in line with the tree, rows 980 and 1292 follow the triage
+
+- F-235: the line spans of its code cut; its files still named.
+- F-253: its claims on an argument outside a bound move to F-447, which it points to.
+- F-447: takes the trait method's account from F-253; its opening drops the message and says "shares no subtype with the bound"; "as before" cut.
+- F-255: the opening covers the readers of a type's parents and each provider's overloading check.
+- F-265: the restated refusal becomes its consequence for the library, with F-447.
+- F-268: the opening covers array types.
+- F-342: split; the checker's numerals' array literal goes to the new F-448; R-1296 walk's gap and R-980 a defect, by P-173 and the settled items 637, 638 and 502.
+- F-448: new, the compiled checker's typing of a numerals' array literal; R-1151 the checker's departure by P-173.
+- F-363: the example cut from its opening.
+- F-369: split; walk's array literal in a typed tuple goes to F-368, whose opening widens to it.
+- F-390: its pointer goes to P-182, with its words.
+- F-408: R-1286 and R-1292 are defects whose repair is due, review-queue item 632 settled.
+- F-433: the marker of a choice he has not decided goes; the overloading chapter's assumption is its ground.
+- F-443: R-1151's walk binding is what P-173 asks; "yet" cut; the rehearsal's consequence stated.
+- F-444: split; the export check's cover goes to F-282, as the code reads it, with its gap at static parameters, read in the code.
+- F-445: the gate list's line numbers cut.
+- F-446: split; the Meet Rule refusal goes to F-27 and the duplicate refusal (R-1314) to F-274.
+- F-141: the join holds only where an argument shares a subtype with the bound; else walk refuses the call (F-447).
+- P-48: its reason is the POPL 2019 paper's instance rule (F-271), not the rule for every decision; decision unchanged.
+- P-91: the false sentence on the one library's toString overflow goes; R-321 is through the prelude's Object; decision unchanged.
+- P-166: two stale line citations cut; decision unchanged.
+- P-173: the array-literal sentence after the default's examples, no word changed; decision unchanged.
+- P-182: "dies today (R-1098)" becomes "names the api's wider declaration (F-444)", by the curator's rule of 2026-10-31; decision unchanged.
+- R-980: NEGATIVE-VERIFIED, an implementation gap of the checker; the repair refuses the numeral, as review-queue item 502 settled it.
+- R-1292: the repair reports the set's refusal in the call's error's place, as item 632 settled it.

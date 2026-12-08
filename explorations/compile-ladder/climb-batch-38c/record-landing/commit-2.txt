@@ -1,0 +1,13 @@
+PLAN, review queue and notes after climb batch 38c's landing: run 3 landed, climb batch 39 next, the lines that the triage of 2026-12-08 settled moved out
+
+- PLAN, "Where we stand": runs, the live thread, landed and next brought to climb batch 38c's landing; climb batch 39 comes next, after a base build and the ladder run again.
+- PLAN, phase 4: step 1 and climb batch 38c's line leave; step 2 names the walls that run 3 closed; four lines into climb batch 39 (R-1130's close, ExclusionOracle's deletion, R-1314 with R-871, the generic cover's probe); R-770's line takes the export rule's method sentence.
+- PLAN, phase 4's list "Beside the steps": the rows that the batch left with no home, R-1312 on the checker's line, R-1309 and R-1313 on walk's, R-1306, R-1307, R-1308, R-1310 and R-1257 on the code generator's, R-1311 on the library's; R-1098 leaves.
+- PLAN, the lines of his answers before the switch-over and before microGPT compiles, and Q-walk's: the items that the triage settled leave; item 634 joins the second.
+- PLAN, his lists: the lines whose review-queue items are settled, the two items of climb batch 38c and O.worker.1 move to PLAN-history, with the headings and leads left empty; the pointers to moved lines rewritten.
+- PLAN, "Work that can start now": the review's process findings 1, 3, 4 and 5, for the batch script and the manual.
+- PLAN-history: the section "Climb batch 38c's landing, 2026-12-08", with the landed batch's line and the old lines word for word.
+- Review queue: the group of the batch after climb batch 38's runs goes; item 634 moves to "Before microGPT compiles"; item 616 says R-1098 is repaired.
+- compile-ladder/gate/suite-compiled.tsv: the header says rung D listed tests/OverloadSingleParamUnbounded.fss.
+- CLIMB-BATCH-38.md: F-433's marker goes from the two lines that repeat it.
+- The record-landing run's folder: its sort, evidence, writers' files and reports, checks, final.apply, final.rewrite and diff.md.

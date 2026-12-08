@@ -5,9 +5,9 @@
 # Its first form is the count of 2026-11-24 on 4b0e3abd6a (explorations/compile-ladder/suite-compiled-2026-11-24/,
 # REPORT.md and programs.tsv): the programs of ProjectFortress/tests/ with a run() and no need of walk's reflection
 # that pass there by their own verdict, the keys of their .test counted: 185 under the prelude and 76 under the one
-# library. The 63 that pass under both run under the one library only, and tests/OverloadSingleParamUnbounded.fss
-# is left out: it passed only because an earlier compile had left the api Executable's analyzed entry in the
-# caches, and a compile from the library's caches alone fails its second assert (ledger row 1130): 197 lines.
+# library. The 63 that pass under both run under the one library only: 197 lines. tests/OverloadSingleParamUnbounded.fss
+# was left out of that form, for ledger row 1130; climb batch 38c's rung D listed it, since it passes from
+# pristine caches under both libraries.
 # Each gate rewrites it, and its commit stage lands it here: a program of ProjectFortress/tests/ that the batch
 # added or changed and that passes joins it; a listed program that fails leaves it only where a rung declared that
 # it leaves (the manifest's expectedMoves); one whose file is gone leaves it. A rung adds the programs that its
