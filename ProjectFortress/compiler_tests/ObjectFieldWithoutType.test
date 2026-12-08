@@ -1,0 +1,6 @@
+# An object's fields declared without a type compile, link and run, read in a method and through a getter.
+tests=ObjectFieldWithoutType
+compile
+link
+run
+run_out_contains=PASS

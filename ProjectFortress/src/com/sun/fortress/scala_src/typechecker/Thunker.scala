@@ -14,7 +14,6 @@ package com.sun.fortress.scala_src.typechecker
 import _root_.java.util.{Set => JavaSet}
 import com.sun.fortress.compiler.index.{Unit=>JUnit,_}
 import com.sun.fortress.exceptions.InterpreterBug.bug
-import com.sun.fortress.exceptions.TypeError
 import com.sun.fortress.nodes._
 import com.sun.fortress.scala_src.nodes._
 import com.sun.fortress.scala_src.useful.Options._
@@ -24,7 +23,7 @@ import com.sun.fortress.scala_src.useful.STypesUtil._
 import edu.rice.cs.plt.collect.CollectUtil
 import edu.rice.cs.plt.collect.Relation
 import edu.rice.cs.plt.collect.UnionRelation
-import edu.rice.cs.plt.lambda.{LazyThunk, Thunk}
+import edu.rice.cs.plt.lambda.{LazyThunk, SimpleBox, Thunk}
 import edu.rice.cs.plt.tuple.{Option => JOption}
 import scala.collection.mutable.Stack
 
@@ -84,16 +83,17 @@ class Thunker(var typeChecker: STypeChecker)
                        STraitTypeHeader(sparams, mods, name, where, throwsC, contract, extendsC, params, decls),
                        selfType) => {
       typeChecker = typeChecker.extend(sparams, params, where)
-      // Add field declarations (getters/setters?) to method_checker
-      typeChecker = decls.foldRight(typeChecker)
-                                      {(d:Decl, c:STypeChecker) => d match {
-                                        case SVarDecl(_,lhs,_) => {
-                                          if (! lhs.forall( lvalue => lvalue.getIdType().isSome())) throw TypeError.make("Must provide type for initializer " + lhs,d.getInfo().getSpan())
-                                          else c.extend(lhs)
-                                        }
-                                        case _ => c }}
+      // Add field declarations (getters/setters?) to method_checker; a field
+      // without a type takes its initializer's
+      val fields = Thunker.typedFields(typeChecker, decls)
+      typeChecker = fields.foldRight(typeChecker)
+                                      {(lhs:List[LValue], c:STypeChecker) => c.extend(lhs)}
       toOption(typeChecker.traits.typeCons(name.asInstanceOf[Id])) match {
         case Some(to:ObjectTraitIndex) =>
+          // The getter of a field without a type answers its initializer's type
+          for (lv <- fields.flatten; g <- Option(to.getters.get(lv.getName))
+               if g.fnDecl.isNone && !g.hasThunk)
+            g.putThunk(SimpleBox.make(lv.getIdType.asInstanceOf[JOption[Type]]))
           // Extend method checker with methods and functions
           // that will now be in scope
           val inheritedMethods = commonInheritedMethods(extendsC, typeChecker.traits)
@@ -127,6 +127,31 @@ class Thunker(var typeChecker: STypeChecker)
 object Thunker {
 
   type TypeThunk = Thunk[JOption[Type]]
+
+  /**
+   * The names that the fields among an object's members declare, member by
+   * member, each with its type. A field declared without a type takes its
+   * initializer's (objects.tex, "Field Declarations"), found by a try checker
+   * that sees the checker's names and the fields before it. A name whose
+   * initializer does not check is left out; its declaration's own check
+   * reports the error.
+   */
+  def typedFields(checker: STypeChecker, decls: List[Decl]): List[List[LValue]] = {
+    val fields = decls.collect { case v@SVarDecl(_, lhs, _) => (v, lhs) }
+    def typed(lhs: List[LValue]) = lhs.forall(_.getIdType.isSome)
+    if (fields.forall(f => typed(f._2))) return fields.map(_._2)
+    var c = checker
+    fields.map { case (v, lhs) =>
+      val names =
+        if (typed(lhs)) lhs
+        else STypeCheckerFactory.makeTryChecker(c).tryCheck(v) match {
+          case Some(SVarDecl(_, checked, _)) => checked.filter(_.getIdType.isSome)
+          case _ => lhs.filter(_.getIdType.isSome)
+        }
+      c = c.extend(names)
+      names
+    }
+  }
 
   /** For each index in the set, construct and insert its thunk. */
   def primeFunctionals[T<:Functional]
