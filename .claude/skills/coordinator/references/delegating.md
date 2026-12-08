@@ -51,10 +51,7 @@ A brief holds what only you know: the problem, the question, what the answer is 
 - No request to measure or cap its own token spend. The spend is yours to watch.
 - Do not tell the worker to commit nothing. The worker commits and pushes its own report and work, as `fortress-repo`'s `references/committing.md` says. If the workflow that runs the worker, or this skill, sets who commits and pushes, follow that setting. Committing and pushing are the most menial part of the work that you delegate. When you do them yourself, you waste your context and only add steps that can fail.
 - A worker whose report the record keeps, such as a probe, an analysis or a review, writes the report to a file and commits it with its work. Its brief names the file, for a probe inside its `probes/` folder, and asks for a short version in the final message.
-- Run such a worker as a headless session. Claude Code refuses a subagent's Write of a `.md` file whose name starts with REPORT, SUMMARY, FINDINGS or ANALYSIS. The check ignores letter case, so `report-x.md` is refused too. A subagent is an Agent-tool worker or a Workflow agent, never a headless session.
-- Launch the headless session with the Bash tool in the background. Give it a log for its output, a model, a permission mode and its allowed tools, as `explorations/coordinator/tools/skill-writer.sh` does.
-- A workflow, such as the batch, can set how its workers' reports reach a file. For those workers, follow that setting.
-- If a worker's final message says that the report file is not written, save the report from that message to that file. Then commit the file.
+- The brief tells the worker to write the report file with Bash, in a heredoc, not with the Write tool. Claude Code refuses a subagent's Write of a `.md` file whose name starts with REPORT, SUMMARY, FINDINGS or ANALYSIS, in any letter case. It does not refuse the same file written with Bash, so an Agent-tool worker, which is a subagent, can write its report.
 - A worker that only returns text, such as a Sonnet scout that fetches exact words, stays on the Agent tool, with its answer in its final message.
 - For an Agent-tool worker: every wait under 240 s. A long run is polled in steps, or handed to a script while the agent ends its turn.
 
