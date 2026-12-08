@@ -1,0 +1,4 @@
+# A compiled g(a, b) at a: Object = 3, b: Object = 4 runs CrossDispTupC's g(p: (ZZ32, ZZ32)), as walk does: it fails after REACHED while the call runs CrossDispTupD's g of two parameters.
+tests=XXXCrossComponentDispatchTupleParam
+run
+run_out_contains=REACHED

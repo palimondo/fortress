@@ -1,0 +1,13 @@
+(* A compiled call runs another component's more specific declaration of one tuple parameter: g(a, b) at a: Object = 3, b: Object = 4 runs g(p: (ZZ32, ZZ32)), as walk does (source-code.tex, section "Cross-Component Overloading"). *)
+component XXXCrossComponentDispatchTupleParam
+import CrossDispTupC.{ g }
+import CrossDispTupD.{ g }
+export Executable
+run(): () = do
+  println("REACHED")
+  a: Object = 3
+  b: Object = 4
+  assert(g(a, b), "tuple of ZZ32", "g(a: Object = 3, b: Object = 4)")
+  println("PASS")
+end
+end
