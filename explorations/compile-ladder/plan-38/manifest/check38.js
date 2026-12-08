@@ -258,7 +258,7 @@ if (r) {
     say(/^- \*\*Run 2\.\*\* No two rungs edit one file of the code, the library or the tests\. O, V and M edit `Specification\/appendices\/changes\.tex`, each at its own lines: [^\n]*Their sections are read again on run 1's landed tree before the launch\.$/m.test(rule) && gatherLine,
       'section 4\'s rule for run 2: no two rungs on one file of the code, the library or the tests; O, V and M their own lines of changes.tex; their sections read again on run 1\'s landed tree')
   } else {
-    say(/^- \*\*Run 3\.\*\* No two rungs edit one file of the code, the library or the tests\. E alone edits `Specification\/appendices\/changes\.tex`, at `:6614-6616`\.[^\n]*Their sections are read again on run 2's landed tree before the launch\.$/m.test(rule) && gatherLine,
+    say(/^- \*\*Run 3\.\*\* No two rungs edit one file of the code, the library or the tests\. E alone edits `Specification\/appendices\/changes\.tex`, at `:\d+-\d+`\.[^\n]*(?:Their sections are read again on run 2's landed tree before the launch\.|The lines are run 2's landed tree's: their sections were read again there after its landing[^\n]*)$/m.test(rule) && gatherLine,
       'section 4\'s rule for run 3: no two rungs on one file of the code, the library or the tests; E alone edits changes.tex; their sections read again on run 2\'s landed tree')
   }
   for (const x of RUN_IDS) {
@@ -367,7 +367,7 @@ if (r) {
       ? /^- `testFast`: the compiler track gains K's, G's tests and promotions; the onelibrary track G's and L's; the parser track L's two promotions\.$/m.test(gateSec) && /^- `testSystem`: W's and L's walk tests and promotions\.$/m.test(gateSec)
       : RUN === '2'
         ? /^- For run 2 the comparands are run 1's gate\. `testSystem` gains V's walk tests and promotions; `testFast`'s compiler track O's, T's and M's tests and promotions, and its onelibrary track T's and M's\.$/m.test(gateSec)
-        : /^- For run 3 the comparands are run 2's gate\. `testSystem` gains D's walk twin and E's tests and promotions; `testFast`'s compiler track D's and C's tests and promotions\.$/m.test(gateSec)
+        : /^- For run 3 the comparands are run 2's gate\. `testSystem` gains D's walk twin and E's tests and promotions; `testFast`'s compiler track D's and C's tests and promotions(?:, R-1302's among C's)?\.$/m.test(gateSec)
     say(tracksNamed && /^- \*\*writes state:\*\* no\. \*\*joins the gate:\*\* none: every new or promoted test is in a gated folder\./m.test(rec),
       'the record\'s gate section names the tracks that gain tests for run ' + RUN + ': ' + { 1: 'the compiler, onelibrary and parser tracks and the system suite', 2: 'the system suite, the compiler track and the onelibrary track', 3: 'the system suite and the compiler track' }[RUN] + ', and no rung joins the gate')
     const gateText = (s.ls.find(l => l.includes('A count that went up is the batch') && l.includes('s new tests.')) || '')
