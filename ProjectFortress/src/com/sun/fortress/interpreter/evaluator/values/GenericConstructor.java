@@ -169,17 +169,16 @@ public class GenericConstructor extends GenericFunctionOrConstructor
                     List<FType> symbolic_static_args =
                             FGenericFunction.FunctionsAndState.symbolicStaticsByPartition.get(this);
                     if (symbolic_static_args == null) {
-                        /* TODO This is not quite right, because we risk
-                        * identifying two functions whose where clauses are
-                        * interpreted differently in two different environments.
-                        */
+                        /* The key reads the where clause, as the instance does
+                         * (GenericFunctionOrMethod.GenericComparer).
+                         */
                         symbolic_static_args =
                                 FGenericFunction.FunctionsAndState.symbolicStaticsByPartition.syncPutIfMissing(this,
                                                                                                                createSymbolicInstantiation(
                                                                                                                        getWithin(),
                                                                                                                        NodeUtil.getStaticParams(
                                                                                                                                odefOrDecl),
-                                                                                                                       Option.<WhereClause>none(),
+                                                                                                                       getWhere(),
                                                                                                                        odefOrDecl));
                     }
                     symbolicInstantiation = make(symbolic_static_args, odefOrDecl);
@@ -192,6 +191,10 @@ public class GenericConstructor extends GenericFunctionOrConstructor
     public IdOrOpOrAnonymousName getName() {
         // TODO Auto-generated method stub
         return cfn;
+    }
+
+    Option<WhereClause> getWhere() {
+        return odefOrDecl.getHeader().getWhereClause();
     }
 
     public List<StaticParam> getStaticParams() {

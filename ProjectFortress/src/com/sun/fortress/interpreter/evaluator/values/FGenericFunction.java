@@ -46,10 +46,9 @@ public class FGenericFunction extends GenericFunctionOrConstructor
                 if (symbolicInstantiation == null) {
                     List<FType> symbolic_static_args = FunctionsAndState.symbolicStaticsByPartition.get(this);
                     if (symbolic_static_args == null) {
-                        /* TODO This is not quite right, because we risk
-                        * identifying two functions whose where clauses are
-                        * interpreted differently in two different environments.
-                        */
+                        /* The key reads the where clause, as the instance does
+                         * (GenericFunctionOrMethod.GenericComparer).
+                         */
                         symbolic_static_args = FunctionsAndState.symbolicStaticsByPartition.syncPutIfMissing(this,
                                                                                                              createSymbolicInstantiation(
                                                                                                                      getEnv(),
