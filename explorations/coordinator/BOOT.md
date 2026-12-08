@@ -12,10 +12,11 @@
 - POSITIONS changes of the landing, each decision unchanged: P-48's reason (the POPL 2019 instance rule, F-271, in place of the team's later word); P-91's false last sentence cut; P-166's stale line citations cut; P-173's sentence order; P-182's "dies today (R-1098)" now "names the api's wider declaration". Told him with the landing's message.
 - The writer's new rule (the memo's key, `compiler.md`, the speed pass, step 5) taken: it moves F-235's rule of work into the skill. No rule dropped.
 
-## Running
+## Done after the landing, waiting on his word to push
 
-- The ladder probe (Agent worker, launched 12:2x UTC): a base build of `main` at `/home/user/fortress-base39`, which is also climb batch 39's base build, and `compile-ladder/plan-38/probes/ladder.sh` on it; its note `compile-ladder/plan-39/probes/ladder.md`. Estimate about 1M tokens written.
-- The batch tools from climb batch 38c's review, process findings 1, 3, 4 and 5 (Agent worker, launched 12:2x UTC): `coordinator/climb-batch-workflow.js` and its manual; report with each change old and new.
+- **Two commits on local `main`, not pushed:** `1edad3218a`, the batch tools from climb batch 38c's review, process findings 1, 3, 4 and 5 (the worker's push was refused by the session's permission check as unwanted; the coordinator pushes nothing of `main` until he says, since any push carries it), and `d47293ff7c`, the ladder's note on top of it. Asked him at 12:3x UTC whether to push the first; the second came after.
+- **The ladder on `690f0eaa69`** (`compile-ladder/plan-39/probes/ladder.md`): 11 of 53 run compiled as written (8 before): R-1098, R-1137 and R-1149's kind gone. The walls in order: R-1054 (a matrix or rank-3 array fails to load; 32 programs first), R-1234 (the write's missing `offset`, behind it), R-1169, R-643, R-1173, R-1171, R-1170, the model's own types (F-58, decision D, no row), two generic `^T` of one name from an api (no row, R-537's kind: a row owed), R-1172. Climb batch 39's target list.
+- **Climb batch 39's base build:** `/home/user/fortress-base39` at `690f0eaa69`, clean, both caches folders full (`caches-one` with the fourteen jars).
 
 ## Next with him
 
@@ -62,6 +63,6 @@
 ## The record, the machine, the pages
 
 - Pages: the page of `fortress-repo` changes, https://claude.ai/artifact/Jo2YVmkhWec3rTqnqZhB9P (version 11, next item 266; no comment of his; source `explorations/coordinator/pages/fortress-repo-changes.html`, `2c836a453f`). The frozen page https://claude.ai/artifact/4MiaAx2EmfK59E8d4DP9J3 (version 42; no source in the tree). The page of skill drafts, https://claude.ai/artifact/9tX3rwtAgYHgbu8XZQtNhr (version 50, `36c66a11be`, next item 146; no draft waits; items 97 and 98 stay for his comments), source `explorations/coordinator/pages/skill-drafts.html`. The revival page https://claude.ai/artifact/8Gg1f2ZRXg462qmhcwx1T5 (version 51, `48bdd552ed`). Watched: both skill pages and the revival page.
-- The main tree `/home/user/fortress` on `main`; worktrees: `/home/user/fortress-transcripts-blinded` (the backup; never remove it), `/home/user/fortress-base39` (climb batch 39's base build, being made by the ladder worker; nobody else compiles there), `/home/user/fortress-skills-1207` (the skill writer's worktree, branch `skills-2026-12-08`, merged; reset it to `main` before each task; writer session `63ca459b-a465-4c9b-b584-d99815b6221e`, from 06:52 UTC). Disk about 43G free.
+- The main tree `/home/user/fortress` on `main`; worktrees: `/home/user/fortress-transcripts-blinded` (the backup; never remove it), `/home/user/fortress-base39` (climb batch 39's base build at `690f0eaa69`; nobody compiles there), `/home/user/fortress-skills-1207` (the skill writer's worktree, branch `skills-2026-12-08`, merged; reset it to `main` before each task; writer session `63ca459b-a465-4c9b-b584-d99815b6221e`, from 06:52 UTC). Disk about 43G free.
 - The machine's last start: 02:26:53 UTC (a VM restart); the next process stop near 15:2x UTC. No check-in armed.
 - After any restart: the backup's last line (`.backup.log`), and resume any run that the harness's notice says stopped.
