@@ -1,0 +1,5 @@
+(* The body of the generic q. *)
+component CrossDispGenA
+export CrossDispGenA
+q[\T\](x: T): String = "generic"
+end

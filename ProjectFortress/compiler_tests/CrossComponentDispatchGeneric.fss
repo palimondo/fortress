@@ -1,0 +1,14 @@
+(* A compiled call whose chosen declaration is generic, beside another component's plain declaration below it, runs. *)
+component CrossComponentDispatchGeneric
+import CrossDispGenA.{ q }
+import CrossDispGenB.{ q }
+export Executable
+run(): () = do
+  println("REACHED")
+  r: Object = "s"
+  assert(q(r), "generic", "q(r: Object = \"s\")")
+  n: ZZ32 = 4
+  assert(q(n), "ZZ32", "q(n: ZZ32 = 4)")
+  println("PASS")
+end
+end

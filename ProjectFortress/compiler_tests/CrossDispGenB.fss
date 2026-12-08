@@ -1,0 +1,5 @@
+(* The body of q at ZZ32. *)
+component CrossDispGenB
+export CrossDispGenB
+q(x: ZZ32): String = "ZZ32"
+end
