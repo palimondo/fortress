@@ -576,9 +576,10 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
 	        val readings = reached.values.flatten.toSet.foldLeft(Set(Set[String]()))((rs, c) => rs ++ rs.map(_ ++ c))
 	        for (f <- toSet(methodsR.firstSet) ; if isCheckedName(f) ) {
                   val all = toSet(methodsR.matchFirst(f))
+                  // a reading is skipped where one whose conditions it holds provides the same declarations
                   val sets = readings.toList.sortBy(_.size).map(c => (c, all.filter(present(_, c)))).
                                foldLeft(List[(Set[String], Set[(JavaFunctional, StaticTypeReplacer, TraitType)])]())(
-                                 (kept, r) => if (kept.exists(_._2 == r._2)) kept else kept :+ r)
+                                 (kept, r) => if (kept.exists(k => k._2 == r._2 && k._1.subsetOf(r._1))) kept else kept :+ r)
                   for ((conds, mset) <- sets) {
                     val before = errors
                     val outerAnalyzer = typeAnalyzer
