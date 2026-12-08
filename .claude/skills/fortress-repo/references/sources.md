@@ -1889,3 +1889,8 @@ The cold read of these changes, 2026-12-08, its flags settled by the writer (`ex
 - `compiler.md`, the speed pass, step 5: the memo's key holds the arguments and each state of the checker that the answer reads, such as the context. F-235.
 - `interpreter.md`, "How walk evaluates a program": walk fixes no static argument by an expected type. Ledger R-705.
 - `revival-changes.md`, "Static parameters, `where` clauses and sizes": P-51's condition as "no declaration of the enclosing call applies as written", and `takesBox64`'s parameter type given. P-51; `ProjectFortress/compiler_tests/InferCallArgumentContext.fss:13`.
+
+The push command with its exit code, 2026-12-08.
+
+- `committing.md`, "Pushing", step 3: the one command became `git push --atomic origin main main:claude/worker-brief-fable-vnnuv8 main:blinded-fable; echo rc=$?`, and the step says that the settings allow it as written. The curator in chat, 2026-11-30, 10:58 UTC: "You need to check whether the worker skill gives them the command they should run in the form that is permitted by the permissions. And if they need the exit code, then let's add it into the permissions and make them execute that form." At 11:03 UTC that day, the sentence on how a refusal shows was cut (`d4a0405705`), and he said: "Your instructions are making the call longer and longer." On 2026-12-08, workers still added the echo, and a worker's push was refused at 12:27 UTC. At 13:0x UTC he said yes to this form. The allow rule came in `6955dd6de5`.
+- For maintainers: the allow rule in `.claude/settings.json` holds the command word for word. A change of the command changes its allow rule in the same commit. The curator's yes, held for the skill writer since 2026-11-30, 05:02 UTC (`66012888af`).
