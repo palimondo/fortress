@@ -1,7 +1,7 @@
 component OverloadTwoBoundsClosedTraitExclusionWalk
 export Executable
 
-(* Walk refuses at load, by the Meet Rule, a generic declaration whose type parameter is bounded by a trait with a comprises clause and by a bound naming the parameter, beside a declaration on a trait that excludes only the listed types that meet that bound, though the only listed type that could meet both is outside the bound (overloading.tex, section "Declarations with Static Parameters"). *)
+(* A generic declaration whose type parameter is bounded by a trait with a comprises clause and by a bound naming the parameter, beside a declaration on a trait that excludes the listed types that meet that bound, is a valid overloading, since no value lies in both domains: walk loads the pair and each call runs its declaration (overloading.tex, section "Declarations with Static Parameters"). *)
 
 trait R[\T extends R[\T\]\] end
 trait Z excludes { A, B } end
@@ -14,8 +14,9 @@ f[\T extends { K, R[\T\] }\](x: T): String = "R"
 f(x: Z): String = "Z"
 
 run(): () = do
-    assert(f(A), "R", "f(A)")
-    assert(f(C), "Z", "f(C)")
+    assert(f(A), "R", "f(A) runs the generic declaration")
+    assert(f(B), "R", "f(B) runs the generic declaration")
+    assert(f(C), "Z", "f(C) runs the declaration on Z")
     println("PASS")
   end
 

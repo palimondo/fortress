@@ -21,6 +21,7 @@ import com.sun.fortress.interpreter.evaluator.EvalType;
 import com.sun.fortress.interpreter.evaluator.EvaluatorBase;
 import com.sun.fortress.interpreter.evaluator.InstantiationLock;
 import com.sun.fortress.interpreter.evaluator.types.*;
+import com.sun.fortress.nodes.AbstractNode;
 import com.sun.fortress.nodes.AnyType;
 import com.sun.fortress.nodes.BaseType;
 import com.sun.fortress.nodes.BoolRef;
@@ -1362,7 +1363,9 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
      * the static parameters they still mention.  Where they mention none, as
      * excludesOther reads them.  Otherwise: instances of one generic type
      * where their static arguments cannot be equal (argsMayBeEqual); a static
-     * parameter where one of its bounds does; two object types, of different
+     * parameter where one of its bounds does, or where its bounds and the
+     * other type meet in no value through a bound's comprises clause
+     * (boundsMeetNoValue); two object types, of different
      * generic types, always; an object type and another type where neither
      * the object type nor any type it extends may be the other (mayBeEqual),
      * since a value of an object type has no other type; two trait types
@@ -1386,7 +1389,7 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
             for (FType bound : s.getExtends()) {
                 if (excludesAtMeet(bound, other)) return true;
             }
-            return false;
+            return boundsMeetNoValue(new ArrayList<FType>(s.getExtends()), other);
         }
         if (a.cannotBeExtended() && b.cannotBeExtended()) return a.excludesOther(b);
         if (a.cannotBeExtended() || b.cannotBeExtended()) {
@@ -1399,6 +1402,40 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
         }
         if (a.getComprises() != null || b.getComprises() != null) return false;
         return a.excludesOther(b);
+    }
+
+    /**
+     * Whether no value lies in all the bounds of a static parameter and in
+     * the type other at once, read through a comprises clause: some bound is
+     * a trait whose comprises clause lists types, without an ellipsis, each of
+     * which excludes other or another of the bounds (excludesAtMeet).  A
+     * comprises clause speaks of values: every value of the trait is a value
+     * of a listed type (P-60).  So the checker's reduction, which reads a
+     * static parameter at the meet as its bounds, finds the meet empty
+     * (P-157).
+     */
+    static private boolean boundsMeetNoValue(List<FType> bounds, FType other) {
+        if (bounds.size() < 2) return false;
+        for (FType k : bounds) {
+            Set<FType> listed = k.getComprises();
+            if (listed == null || listed.isEmpty() || !(k instanceof FTraitOrObjectOrGeneric)) continue;
+            AbstractNode d = ((FTraitOrObjectOrGeneric) k).getDecl();
+            if (!(d instanceof TraitDecl) || ((TraitDecl) d).isComprisesEllipses()) continue;
+            boolean none = true;
+            for (FType c : listed) {
+                boolean out = excludesAtMeet(c, other);
+                for (FType b : bounds) {
+                    if (out) break;
+                    if (b != k) out = excludesAtMeet(c, b);
+                }
+                if (!out) {
+                    none = false;
+                    break;
+                }
+            }
+            if (none) return true;
+        }
+        return false;
     }
 
     /**
