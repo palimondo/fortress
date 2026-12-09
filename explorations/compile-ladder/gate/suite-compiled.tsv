@@ -226,6 +226,7 @@ tests/XXXGenericMethodBoundUnimportedApiWalk.fss	one
 tests/XXXGenericMethodReceiverEqualDomainWalk.fss	one
 tests/XXXGenericMethodSharedKeyMeetWalk.fss	one
 tests/XXXGenericMethodTraitWhereWalk.fss	prelude
+tests/XXXGenericMethodWrittenBoundsWalk.fss	one
 tests/XXXGenericPairWhereExcludesTogetherWalk.fss	prelude
 tests/XXXImportedCoverExportedWalk.fss	one
 tests/XXXInferAboveBoundMentionsParamWalk.fss	prelude
@@ -237,6 +238,7 @@ tests/XXXNatSizeExclusionWalk.fss	prelude
 tests/XXXNumeralBesideAnyWalk.fss	one
 tests/XXXOprParamMethodWalk.fss	one
 tests/XXXReductionDeclaredTypeMethodWalk.fss	one
+tests/XXXSubscriptAssignTupleIndexWalk.fss	one
 tests/XXXTopLevelVarForwardRead.fss	prelude
 tests/XXXTraitBoundGenericMethod.fss	prelude
 tests/XXXUnwrittenEmptyFloatSumUntypedWalk.fss	one
