@@ -695,6 +695,8 @@ object NumeralConversion {
       es.zip(us).flatMap { case (x, t) => outOfRangeAt(x, t) }.headOption
     case (SBlock(_, _, _, _, es), _) if es.nonEmpty => outOfRangeAt(es.last, u)
     case (SDo(_, List(front)), _) => outOfRangeAt(front, u)
+    case (SAtomicExpr(_, body), _) => outOfRangeAt(body, u)
+    case (STryAtomicExpr(_, body), _) => outOfRangeAt(body, u)
     case (SIf(_, clauses, Some(els)), _) => (clauses.map(_.getBody) :+ els).flatMap(outOfRangeAt(_, u)).headOption
     case (SCaseExpr(_, _, _, _, _, clauses, els), _) =>
       (clauses.map(_.getBody) ++ els.toList).flatMap(outOfRangeAt(_, u)).headOption

@@ -1,4 +1,4 @@
-(* A numeral outside the range of the type that its place fixes is a static error also in a result position of an if, a case, a do block, a try, a typecase, a label and its exits or a block's end after a local declaration, which converts each numeral where it stands. *)
+(* A numeral outside the range of the type that its place fixes is a static error also in a result position of an if, a case, a do block, a try, a typecase, a label and its exits, an atomic expression or a block's end after a local declaration, which converts each numeral where it stands. *)
 component NumeralJoinBeyondRange
 export Executable
 
@@ -33,5 +33,6 @@ viaLabel(): ZZ32 = label l
     if c() then exit l with 2147483648 end
     1
   end l
+viaAtomic(): NN32 = atomic 4294967296
 
 end
