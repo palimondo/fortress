@@ -1,0 +1,5 @@
+# An object's generic dotted method overloaded at a trait and at its subtrait, its arms naming or ordering their static parameters differently, runs the overload that the argument's run-time type fits.
+tests=DispatchMethodArmRungG
+link
+run
+run_out_contains=PASS

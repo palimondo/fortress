@@ -2077,10 +2077,11 @@ nameTemp + "\n" +
 
     /**
      * Where this dispatcher's declared range is one of its static parameters and the
-     * arm f declares another return type, casts the arm's result to the range.  The
-     * Return Type Rule makes the result a value of the range at every instance at
-     * which the arm is reached; the JVM's verifier, which reads the arm's declared
-     * return type, is told so.
+     * arm f declares another return type, or where f's declared return type names f's
+     * own static parameters, which no class of this dispatcher names, casts the arm's
+     * result to the range.  The Return Type Rule makes the result a value of the range
+     * at every instance at which the arm is reached; the JVM's verifier, which reads
+     * the arm's declared return type, is told so.
      */
     private void castArmResultToRange(MethodVisitor mv, TaggedFunctionName f) {
         if (armResultIsCastToRange(f))
@@ -2092,9 +2093,28 @@ nameTemp + "\n" +
         if (principalMember == null || f == principalMember) return false;
         Type range = principalMember.getReturnType();
         Type f_return = f.getReturnType();
-        if (!(range instanceof VarType) || f_return instanceof BottomType) return false;
+        if (f_return instanceof BottomType) return false;
+        if (!(range instanceof VarType))
+            return namesStaticParameter(f_return, f.getF().staticParameters());
         return !(f_return instanceof VarType
                  && ((VarType) f_return).getName().getText().equals(((VarType) range).getName().getText()));
+    }
+
+    /** Whether the type t names one of the static parameters sps, as a type or as a size. */
+    private static boolean namesStaticParameter(Type t, List<StaticParam> sps) {
+        if (sps == null || sps.isEmpty()) return false;
+        final Set<String> names = new HashSet<String>();
+        for (StaticParam sp : sps) names.add(sp.getName().getText());
+        final boolean[] found = { false };
+        t.accept(new com.sun.fortress.nodes.NodeDepthFirstVisitor_void() {
+            @Override public void forVarType(VarType v) {
+                if (names.contains(v.getName().getText())) found[0] = true;
+            }
+            @Override public void forIntRef(IntRef r) {
+                if (names.contains(r.getName().getText())) found[0] = true;
+            }
+        });
+        return found[0];
     }
 
     /**

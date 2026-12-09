@@ -1,0 +1,5 @@
+# A program that appends two covariant collections by CVReduction's join, which calls APPCOV at AnyCovColl, compiles under the one library's selection, runs and reads the append's size and elements.
+tests=OneLibraryRunCovariantAppend
+compile
+run
+run_out_contains=PASS

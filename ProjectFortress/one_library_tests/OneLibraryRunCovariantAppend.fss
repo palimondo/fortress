@@ -1,0 +1,17 @@
+(* Under the one library's selection, APPCOV of two covariant collections passed at AnyCovColl, as CVReduction's join passes them, appends them: the result has size 2 and holds 1, then 2. *)
+component OneLibraryRunCovariantAppend
+import CovariantCollection.{...}
+export Executable
+
+run(): () = do
+  a: AnyCovColl = Singleton[\ZZ32\](1)
+  b: AnyCovColl = Singleton[\ZZ32\](2)
+  c = CVReduction[\ZZ32\].join(a, b)
+  cc = cast[\CovariantCollection[\ZZ32\]\](c)
+  assert(|cc| = 2, "the append's size")
+  s = cc.cata[\String\]("", fn (x: ZZ32): String => "<" x ">", fn (n: ZZ32, l: String, r: String): String => l r)
+  assert(s = "<1><2>", "the append's elements, in order")
+  println("PASS")
+end
+
+end
