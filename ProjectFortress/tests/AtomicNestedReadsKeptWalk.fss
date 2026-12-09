@@ -1,5 +1,5 @@
 (* An atomic block answers at its commit for what its nested block read, where the nested block wrote nothing and where an exception left it: no update of another block is lost. atomic.tex, section "Atomic Expressions". *)
-component XXXAtomicNestedReadsKeptWalk
+component AtomicNestedReadsKeptWalk
 export Executable
 
 object Carry(q: ZZ32) extends UncheckedException end

@@ -180,12 +180,25 @@ public class ReferenceCell extends IndirectionCell {
             return node.getValue();
         } else if (w == null || w.isAncestorOf(me)) {
             node.addReader();
+            me.recordRead(this);
             if (Transaction.debug) me.addRead(this, node.getValue());
             return node.getValue();
         } else if (w.isActive()) {
             node.resolveWriteConflict();
         }
         return getValue();
+    }
+
+    /**
+     * Makes parent a reader of this cell's value in place of child, a nested transaction that read
+     * it and ends.  Returns false where child no longer holds the read: a writer has aborted it, or
+     * sealed the value's readers.
+     */
+    public synchronized boolean addReaderFor(Transaction parent, Transaction child) {
+        cleanup();
+        if (!child.isActive()) return false;
+        if (node == ValueNode.nullValueNode) return true;
+        return node.getReaders().add(parent);
     }
 
     public FValue getValueNull() {
