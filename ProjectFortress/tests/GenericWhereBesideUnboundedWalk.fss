@@ -1,5 +1,5 @@
 (* A generic declaration whose where clause bounds its one static parameter is more specific than one without the clause, and a call runs the one whose clause its argument meets; advanced/overloading.tex, section "Declarations with Static Parameters". *)
-component XXXGenericWhereBesideUnboundedWalk
+component GenericWhereBesideUnboundedWalk
 export Executable
 
 trait A end

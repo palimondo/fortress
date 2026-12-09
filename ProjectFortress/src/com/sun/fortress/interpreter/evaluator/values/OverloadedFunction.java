@@ -41,6 +41,8 @@ import com.sun.fortress.nodes.TupleType;
 import com.sun.fortress.nodes.TypeOrPattern;
 import com.sun.fortress.nodes.VarType;
 import com.sun.fortress.nodes.WhereClause;
+import com.sun.fortress.nodes.WhereConstraint;
+import com.sun.fortress.nodes.WhereExtends;
 import com.sun.fortress.nodes_util.NodeUtil;
 import com.sun.fortress.parser_util.IdentifierUtil;
 import com.sun.fortress.useful.*;
@@ -3074,8 +3076,8 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
 
     /**
      * An instance of the own generic g whose domain holds the types ts, as
-     * walk's inference finds it from values that carry only those types; or
-     * null.
+     * walk's inference finds it from values that carry only those types, and
+     * at which g's own where clause holds (withinWhere); or null.
      */
     static SingleFcn instanceHolding(SingleFcn g, List<FType> ts, boolean normalized) {
         GenericFunctionOrMethod gg = (GenericFunctionOrMethod) g;
@@ -3084,7 +3086,7 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
         try {
             SingleFcn inst = EvaluatorBase.inferByUnification(dummies, gg, gg.getWithin());
             List<FType> d = normalized ? inst.getNormalizedDomain() : inst.getDomain();
-            return FTypeTuple.make(ts).subtypeOf(FTypeTuple.make(d)) ? inst : null;
+            return FTypeTuple.make(ts).subtypeOf(FTypeTuple.make(d)) ? withinWhere(gg, inst) : null;
         }
         catch (FortressException ex) {
             return null;
@@ -3092,6 +3094,42 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
         catch (EmptyLatticeIntervalError ex) {
             return null;
         }
+    }
+
+    /**
+     * inst, an instance of the generic function g, where each constraint
+     * "T extends S" of g's own where clause holds at inst's static
+     * arguments, a symbolic one read by its bounds, since the clause bounds
+     * g's static parameters as a bound in its header does; else null.  A
+     * clause that introduces variables of its own, or a bound that cannot be
+     * evaluated, is not read.
+     */
+    static private SingleFcn withinWhere(GenericFunctionOrMethod g, SingleFcn inst) {
+        if (!(g instanceof FGenericFunction) || !(inst instanceof FunctionClosure)) return inst;
+        FGenericFunction gf = (FGenericFunction) g;
+        Option<WhereClause> where = NodeUtil.getWhereClause(gf.getFnDecl());
+        if (where.isNone() || !where.unwrap().getBindings().isEmpty()) return inst;
+        List<FType> args = ((FunctionClosure) inst).instArgs;
+        List<StaticParam> params = gf.getStaticParams();
+        if (args == null || args.size() != params.size()) return inst;
+        try {
+            EvalType et = new EvalType(((FunctionClosure) inst).getEnv());
+            for (WhereConstraint w : where.unwrap().getConstraints()) {
+                if (!(w instanceof WhereExtends)) continue;
+                WhereExtends we = (WhereExtends) w;
+                String n = NodeUtil.nameString(we.getName());
+                for (int i = 0; i < params.size(); i++) {
+                    if (!NodeUtil.isTypeParam(params.get(i)) || !NodeUtil.getName(params.get(i)).equals(n)) continue;
+                    for (BaseType st : we.getSupers()) {
+                        if (!args.get(i).subtypeOf(et.evalType(st))) return null;
+                    }
+                }
+            }
+        }
+        catch (FortressException ex) {
+            return inst;
+        }
+        return inst;
     }
 
     /**
