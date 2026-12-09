@@ -13,17 +13,15 @@ tupS[\T\](p: (T, T)): String = do
     (a, b) = p
     shownK(a) || ", " || shownK(b)
   end
-firstR[\T\](a: T, b: T): String = do
-    (x, y) = a
-    shownK(x) || ", " || shownK(y)
-  end
+firstR[\T\](a: T, b: T): T = a
 
 run(): () = do
     z: ZZ32 = 3
     w: ZZ64 = 4
     assert(tupS((z, z)), "3 : ZZ32, 3 : ZZ32", "control: a pair of ZZ32 values")
     assert(tupS((z, w)), "3 : ZZ64, 4 : ZZ64", "a ZZ32 and a ZZ64 through a tuple parameter (T, T)")
-    assert(firstR((z, z), (w, w)), "3 : ZZ64, 3 : ZZ64", "two pairs of different widths at one type parameter")
+    (x, y) = firstR((z, z), (w, w))
+    assert(shownK(x) || ", " || shownK(y), "3 : ZZ64, 3 : ZZ64", "two pairs of different widths at one type parameter")
 end
 
 end
