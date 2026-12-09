@@ -4,11 +4,19 @@ import String.{...}
 import FlatString.{...}
 export Executable
 
+pieceKind(s: String): String = typecase s of
+    FlatString => "FlatString"
+    CatString => "CatString"
+    SubString => "SubString"
+    EmptyString => "EmptyString"
+    else => "String"
+  end
+
 run() = do
     lowers = "abcdefghijklmnopqrst"
     uppers = "ABCDEFGHIJKLMNOPQRST"
     cat = lowers || uppers
-    assert(cat.ilkName, "CatString", "two twenty-character strings concatenate into a CatString, being longer than maxLeafSize")
+    assert(pieceKind(cat), "CatString", "two twenty-character strings concatenate into a CatString, being longer than maxLeafSize")
     assert(cat.rangeContains(2#5, 'e'), true, "e lies in 2#5 of the concatenated string, inside its left half")
     assert(cat.rangeContains(25#5, 'H'), true, "H lies in 25#5 of the concatenated string, inside its right half")
     assert(cat.rangeContains(17#6, 'r'), true, "r lies in 17#6 of the concatenated string, on the left of its two halves' join")
@@ -21,13 +29,13 @@ run() = do
     digitsDown = "ZYXWVUzyxwvu76543210"
     cat2 = digitsUp || digitsDown
     nested = cat || cat2
-    assert((cat2.ilkName, nested.ilkName), ("CatString", "CatString"), "a concatenation of two concatenations is a CatString of CatStrings")
+    assert((pieceKind(cat2), pieceKind(nested)), ("CatString", "CatString"), "a concatenation of two concatenations is a CatString of CatStrings")
     assert(nested.depth, 2, "a concatenation of two concatenations has depth 2")
     assert(nested.rangeContains(30#20, 'U'), true, "U, at 46, lies in 30#20 of the concatenation of concatenations, across its two halves")
     assert(nested.rangeContains(30#20, 'w'), true, "w, at 42, lies in 30#20 of the concatenation of concatenations")
     assert(nested.rangeContains(30#20, 'Y'), false, "Y, at 50 and 61, lies outside 30#20")
     sub = nested[2#70]
-    assert(sub.ilkName, "SubString", "seventy characters across the halves of a concatenation of concatenations are a SubString")
+    assert(pieceKind(sub), "SubString", "seventy characters across the halves of a concatenation of concatenations are a SubString")
     assert('Z' IN sub, true, "Z, at 51 and 60, is in the substring 2#70 of the concatenation of concatenations")
     assert('a' IN sub, false, "a, at 0 only, is not in the substring 2#70")
     assert('9' IN sub, false, "9 is nowhere in the concatenation of concatenations")
@@ -36,16 +44,16 @@ run() = do
     assert(sub.rangeContains(36#6, 'y'), false, "y, at 44 and 67 of the concatenation of concatenations, lies at 42 and 65 of its substring 2#70, outside 36#6")
 
     flat = "abc"
-    assert(flat.ilkName, "FlatString", "abc is a FlatString")
+    assert(pieceKind(flat), "FlatString", "abc is a FlatString")
     assert(flat.isBalanced, true, "a flat string is balanced")
     assert(flat.balanced(), "abc", "a flat string balanced is itself, abc")
-    assert(flat.balanced().ilkName, "FlatString", "a flat string balanced stays a FlatString")
+    assert(pieceKind(flat.balanced()), "FlatString", "a flat string balanced stays a FlatString")
 
     emptyPiece = cat.uncheckedSubstring(3#0)
-    assert(emptyPiece.ilkName, "EmptyString", "a concatenated string's unchecked substring over an empty range is the EmptyString")
+    assert(pieceKind(emptyPiece), "EmptyString", "a concatenated string's unchecked substring over an empty range is the EmptyString")
     assert(emptyPiece.isBalanced, true, "the empty string is balanced")
     assert(emptyPiece.balanced(), "", "the empty string balanced is empty")
-    assert(emptyPiece.balanced().ilkName, "EmptyString", "the empty string balanced is the EmptyString itself")
+    assert(pieceKind(emptyPiece.balanced()), "EmptyString", "the empty string balanced is the EmptyString itself")
     println("PASS")
 end
 

@@ -1,0 +1,10 @@
+(* The ilk of a string literal is String, the name of its trait, not that of the object that holds a string under walk. *)
+component StringIlkWalk
+export Executable
+
+run(): () = do
+    s = "abc"
+    assert(s.ilkName, "String", "a string literal's ilk is String")
+end
+
+end

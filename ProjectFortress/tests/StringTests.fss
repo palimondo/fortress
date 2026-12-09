@@ -79,9 +79,9 @@ end
 
 test testIlk() = do
   hello = "Hello"
-  assert(hello.ilkName, "FlatString")
+  assert(hello.ilkName, "String")
   hw = CatString(hello, " World")
-  assert(hw.ilkName, "CatString")
+  assert(hw.ilkName, "String")
 end
 
 
@@ -94,7 +94,11 @@ end
 test testSubstringGet() = do
   cat = CatString("@ab", "cdefg")
   subC = cat[2#4]
-  assert(subC.ilkName, "SubString", subC, " is not a SubString")
+  kind = typecase subC of
+      SubString => "SubString"
+      else => subC.ilkName
+    end
+  assert(kind, "SubString", subC, " is not a SubString")
   subC.verify()
   assert(cat[2], 'b')
   assert(subC[0], 'b')

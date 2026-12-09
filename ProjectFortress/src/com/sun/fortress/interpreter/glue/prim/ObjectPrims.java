@@ -16,6 +16,7 @@ import com.sun.fortress.interpreter.evaluator.types.FType;
 import com.sun.fortress.interpreter.evaluator.types.FTypeArrow;
 import com.sun.fortress.interpreter.evaluator.types.FTypeTuple;
 import com.sun.fortress.interpreter.evaluator.types.GenericTypeInstance;
+import com.sun.fortress.interpreter.evaluator.types.LanguageTypes;
 import com.sun.fortress.interpreter.evaluator.values.FObject;
 import com.sun.fortress.interpreter.evaluator.values.FString;
 import com.sun.fortress.interpreter.glue.NativeMeth0;
@@ -46,8 +47,9 @@ public class ObjectPrims {
     }
 
     /**
-     * The type's text, with each trait or object named by its own name, the library's string objects
-     * among them, at the top level and inside static arguments, tuples and arrows.
+     * The type's text, with each trait or object named by its own name, at the top level and inside
+     * static arguments, tuples and arrows; an object of the library that stands for a trait of the
+     * language, a string object or Ratio, is named by that trait (LanguageTypes.traitName).
      */
     static java.lang.String ilk(FType t) {
         if (t instanceof GenericTypeInstance)
@@ -57,7 +59,10 @@ public class ObjectPrims {
             FTypeArrow a = (FTypeArrow) t;
             return ilk(a.getDomain()) + "->" + ilk(a.getRange());
         }
-        if (t instanceof FTraitOrObject) return t.getName();
+        if (t instanceof FTraitOrObject) {
+            java.lang.String trait = LanguageTypes.traitName(t);
+            return trait != null ? trait : t.getName();
+        }
         return t.toString();
     }
 

@@ -35,6 +35,11 @@ boundsAt[\nat b0, nat b1, nat b2\](): () = do
     assert(a3[:].bounds = ((0, 0, 0)#(2, 2, 3)), true, "the implicit range subscript of a rank-3 array based above zero is that array based at (0,0,0)")
   end
 
+pieceKind(s: String): String = typecase s of
+    SubString => "SubString"
+    else => "String"
+  end
+
 run(): () = do
     lit = 2.5
     v: RR64 = 2.5 + 0.25
@@ -106,7 +111,7 @@ run(): () = do
     assert(|flat|, 5, "a flat string's |self| is its length")
     cs = ("a"^20) || "bcdefghijklmnopqrstu"
     sub = cs[18#5]
-    assert(sub.ilkName, "SubString", "five characters across the two halves of a concatenated string are a SubString")
+    assert(pieceKind(sub), "SubString", "five characters across the two halves of a concatenated string are a SubString")
     assert(sub.size, 5, "the substring's size is 5")
     assert(|sub|, 5, "the substring's |self| is 5")
     assert(inOrder(sub.generator), "a,a,b,c,d,", "the substring's generator generates its five characters")
