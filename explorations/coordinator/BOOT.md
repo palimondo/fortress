@@ -87,5 +87,5 @@ At his word (22:3x UTC), tasks 1 and 2 run now, before the clear: an Opus Agent-
 - The revival page: https://claude.ai/artifact/8Gg1f2ZRXg462qmhcwx1T5, version 51.
 - Worktrees: `/home/user/fortress-transcripts-blinded` (the backup; never remove it); `/home/user/fortress-base39` (climb batch 39's base build; nobody compiles there); `/home/user/fortress-skills-1207` (the skill writer's, branch `skills-2026-12-08`; reset it to `main` before each task; writer session `4ec4cbea-2de5-49cb-afe6-192e2f70c91c`); `/home/user/fortress-c5f` and `/home/user/fortress-owed` (the day's workers', removable).
 - Push every commit with `git push --atomic origin main main:claude/worker-brief-fable-vnnuv8 main:blinded-fable`, as its own Bash call.
-- The machine's last start: 18:20:15 UTC (a VM restart). The next process stop near 07:2x UTC on 2026-12-09. Check-ins: the check-in file.
+- The machine's last start: 00:26:05 UTC on 2026-12-09 (a VM restart, no rollback; it killed run 1's rungs G and K and the Fable worker, and both were resumed at 00:27 UTC). The next process stop near 13:24 UTC on 2026-12-09; a check-in at 13:28 UTC resumes what it kills. Check-ins: the check-in file.
 - After any restart: the backup's last line (`.backup.log`), and resume any run that the harness's notice says stopped.
