@@ -1,0 +1,44 @@
+(* A type parameter that numerals and typed values fix together takes the narrowest type that holds them all, each numeral converted into it from its exact value (inference.tex, sections "The Static Arguments of a Call" and "A Numeral Whose Conversions Tie"). *)
+component NumeralMeetingRuleWalk
+export Executable
+
+tn(x: Any): String = typecase x of
+    ZZ32 => "ZZ32 " || x.asString
+    ZZ64 => "ZZ64 " || x.asString
+    NN32 => "NN32 " || x.asString
+    RR64 => "RR64 " || x.asString
+    QQ => "QQ " || x.asString
+    else => "other"
+  end
+
+value object Byte(b: ZZ)
+    coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) = Byte(v)
+end
+
+pickb[\T\](a: T, b: T): T = b
+same[\T\](a: T, b: T): Boolean = a SEQV b
+tupS[\T\](p: (T, T)): T = do
+    (a, b) = p
+    a
+  end
+
+run(): () = do
+    z: ZZ64 = 2
+    assert(tn(pickb(z, 1)), "ZZ64 1", "a numeral beside a ZZ64 value")
+    q: QQ = 1/3
+    assert(tn(pickb(q, 1)), "QQ 1", "an integer numeral beside a QQ value")
+    assert(tn(pickb(q, 0.5)), "QQ 1/2", "a radix-point numeral beside a QQ value")
+    u: NN32 = 2
+    assert(tn(pickb(u, 1)), "NN32 1", "a numeral beside an NN32 value")
+    assert(tn(pickb(u, -1)), "ZZ64 -1", "a negative numeral beside an NN32 value")
+    h: QQ = 1/2
+    assert(same(h, 0.5), "a radix-point numeral equal to a QQ value")
+    q1: QQ = 1/10
+    assert(same(q1, 0.1), "0.1 is the QQ 1/10")
+    y: Byte = 7
+    assert(same(y, 7), "a numeral beside a program's own number type with a numeral coercion")
+    assert(tn(tupS((1, 2.5))), "RR64 1.0", "numerals through a tuple parameter (T, T)")
+    assert(tn(tupS((u, 1))), "NN32 2", "a numeral beside an NN32 value through a tuple parameter (T, T)")
+end
+
+end

@@ -14,6 +14,7 @@ import com.sun.fortress.interpreter.evaluator.types.BottomType;
 import com.sun.fortress.nativeHelpers.simpleDoubleArith;
 import com.sun.fortress.interpreter.evaluator.Evaluator;
 import com.sun.fortress.interpreter.evaluator.types.GenericTypeInstance;
+import com.sun.fortress.interpreter.evaluator.types.LanguageTypes;
 import com.sun.fortress.nodes.FnDecl;
 import com.sun.fortress.nodes.IntArg;
 import com.sun.fortress.nodes.IntBase;
@@ -23,6 +24,7 @@ import com.sun.fortress.nodes.IntExpr;
 import com.sun.fortress.nodes.IntRef;
 import com.sun.fortress.nodes.StaticArg;
 import com.sun.fortress.nodes.TraitType;
+import com.sun.fortress.nodes.TupleType;
 import com.sun.fortress.nodes.WhereClause;
 import com.sun.fortress.nodes.WhereConstraint;
 import com.sun.fortress.nodes_util.NumeralNumbers;
@@ -632,19 +634,151 @@ public final class Numerals {
         return plain(v);
     }
 
+    /** The rank of a numeral's default among ZZ32, ZZ64, ZZ and RR64, the order in which each holds the one before. */
+    private static int defaultRank(Numeral v) {
+        FValue p = v.site().plain;
+        if (p instanceof FInt) return 0;
+        if (p instanceof FLong) return 1;
+        if (p instanceof FBigNum) return 2;
+        return 3;
+    }
+
     /**
-     * The arguments a generic call infers its static arguments from: each
-     * numeral at its default, which walk's promotion joins into the
-     * narrowest type into which every argument coerces (P-74).  Where the
-     * numerals at the positions of one type parameter include one with a
-     * radix point, the narrowest default holding them all is an RR64, into
-     * which an integer numeral beyond ZZ32 converts exactly though its
-     * default does not coerce: such a numeral is read as a ZZ32 stand-in,
-     * which promotes with an RR64 to RR64.  The call itself receives the
-     * numerals, which convert at the instance's parameters.
+     * The narrowest type that holds every value of vals, the arguments at
+     * the positions of one type parameter or the elements of an aggregate
+     * that no type fixes, by one rule (inference.tex, "The Static Arguments
+     * of a Call" and "A Numeral Whose Conversions Tie"): of numerals alone,
+     * the narrowest default that holds them all, an RR64 where one is an
+     * RR64; beside a value that is not a numeral, the narrowest of the
+     * types of those values and the types they coerce into that each of
+     * them is or coerces into and into which each numeral converts from its
+     * exact value (P-74, P-173).  Null where vals hold no numeral, or where
+     * no type is narrowest; within is the environment whose coercions also
+     * count.
+     */
+    public static FType meet(List<FValue> vals, Environment within) {
+        Numeral widest = null;
+        List<FValue> typed = new ArrayList<FValue>();
+        for (FValue v : vals) {
+            if (v instanceof Numeral) {
+                if (widest == null || defaultRank((Numeral) v) > defaultRank(widest)) widest = (Numeral) v;
+            } else typed.add(v);
+        }
+        if (widest == null) return null;
+        if (typed.isEmpty()) return widest.site().plain.type();
+        java.util.LinkedHashSet<FType> candidates = new java.util.LinkedHashSet<FType>();
+        for (FValue v : typed) {
+            // its supertypes too: a value of the library's QQ is a Ratio, whose trait QQ takes a numeral
+            FType vt = LanguageTypes.traitOf(v.type());
+            candidates.add(vt);
+            candidates.addAll(vt.getTransitiveExtends());
+            candidates.addAll(Coercions.coercionTargets(v, within));
+        }
+        List<FType> admitted = new ArrayList<FType>();
+        for (FType c : candidates) {
+            if (c instanceof BottomType || c instanceof FTypeTop) continue;
+            boolean all = true;
+            for (FValue v : vals) {
+                if (!Coercions.admits(c, v)) {
+                    all = false;
+                    break;
+                }
+            }
+            if (all) admitted.add(c);
+        }
+        FType best = null;
+        for (FType c : admitted) {
+            boolean narrower = true;
+            for (FType d : admitted) {
+                if (d != c && !c.subtypeOf(d) && !Coercions.convertsInto(c, d)) {
+                    narrower = false;
+                    break;
+                }
+            }
+            if (narrower) {
+                if (best != null && best != c) return null;
+                best = c;
+            }
+        }
+        return best;
+    }
+
+    /**
+     * The value that inference reads for v at the type t that meet found: a
+     * numeral at its default where t is its default's type, else a stand-in
+     * of type t, since a converted value can be of an object type below t,
+     * as QQ's values are Ratio objects; any other value as it is.
+     */
+    private static FValue metAt(FType t, FValue v) {
+        if (!(v instanceof Numeral)) return v;
+        if (t == ((Numeral) v).site().plain.type()) return ((Numeral) v).site().plain;
+        return new DummyValue(t);
+    }
+
+    /**
+     * The name of the type parameter of sps that the declared type ty is as
+     * a whole, or null.
+     */
+    private static String wholeTypeParam(Type ty, List<StaticParam> sps) {
+        if (!(ty instanceof VarType)) return null;
+        String n = NodeUtil.nameString(((VarType) ty).getName());
+        for (StaticParam sp : sps) if (NodeUtil.isTypeParam(sp) && NodeUtil.getName(sp).equals(n)) return n;
+        return null;
+    }
+
+    /**
+     * Adds to byParam each position at which the value v stands at the
+     * declared type ty as a whole type parameter: v itself, or where ty is
+     * a tuple type and v a tuple of its size, each element of v at its
+     * element type; a position is the argument's index and the element's,
+     * -1 for the argument itself.
+     */
+    private static void positions(FValue v, Type ty, int arg, List<StaticParam> sps,
+                                  Map<String, List<int[]>> byParam) {
+        String n = wholeTypeParam(ty, sps);
+        if (n != null) {
+            List<int[]> l = byParam.get(n);
+            if (l == null) byParam.put(n, l = new ArrayList<int[]>());
+            l.add(new int[] { arg, -1 });
+            return;
+        }
+        if (!(ty instanceof TupleType) || !(v instanceof FTuple)) return;
+        TupleType tt = (TupleType) ty;
+        List<Type> ets = tt.getElements();
+        List<FValue> vals = ((FTuple) v).getVals();
+        if (tt.getVarargs().isSome() || !tt.getKeywords().isEmpty() || ets.size() != vals.size()) return;
+        for (int k = 0; k < ets.size(); k++) {
+            String m = wholeTypeParam(ets.get(k), sps);
+            if (m == null) continue;
+            List<int[]> l = byParam.get(m);
+            if (l == null) byParam.put(m, l = new ArrayList<int[]>());
+            l.add(new int[] { arg, k });
+        }
+    }
+
+    private static FValue at(List<FValue> args, int[] pos) {
+        FValue a = args.get(pos[0]);
+        return pos[1] < 0 ? a : ((FTuple) a).getVals().get(pos[1]);
+    }
+
+    /**
+     * The arguments a generic call infers its static arguments from.  The
+     * values at the positions of one type parameter that is their whole
+     * declared type meet by one rule (meet), whether each is an argument at
+     * a parameter, at a varargs parameter or an element of a tuple at a
+     * tuple parameter, and each numeral among them is read as its
+     * conversion into the type they meet at, which inference then finds for
+     * the type parameter: the narrowest default of numerals alone, the type
+     * of a value beside them that each converts into.  Every other numeral
+     * is read at its default.  The call itself receives the numerals, which
+     * convert at the instance's parameters.
      */
     public static List<FValue> forInference(List<FValue> args, GenericFunctionOrMethod g) {
-        if (!anyNumeral(args)) return args;
+        if (!anyNumeral(args)) {
+            boolean inTuple = false;
+            for (FValue a : args) if (a instanceof FTuple && hasNumeral(a)) inTuple = true;
+            if (!inTuple) return args;
+        }
         List<FValue> res = plain(args);
         List<Param> params;
         List<StaticParam> sps;
@@ -655,28 +789,50 @@ public final class Numerals {
         catch (RuntimeException ex) {
             return res;
         }
-        if (params == null || sps == null || params.size() != args.size()) return res;
-        Map<String, List<Integer>> byParam = new HashMap<String, List<Integer>>();
-        for (int j = 0; j < params.size(); j++) {
-            if (!(args.get(j) instanceof Numeral)) continue;
-            Option<TypeOrPattern> ot = params.get(j).getIdType();
-            if (ot.isNone() || !(ot.unwrap() instanceof VarType)) continue;
-            String n = NodeUtil.nameString(((VarType) ot.unwrap()).getName());
-            boolean isStatic = false;
-            for (StaticParam sp : sps) if (NodeUtil.getName(sp).equals(n)) isStatic = true;
-            if (!isStatic) continue;
-            List<Integer> l = byParam.get(n);
-            if (l == null) byParam.put(n, l = new ArrayList<Integer>());
-            l.add(j);
+        if (params == null || sps == null || params.isEmpty()) return res;
+        Map<String, List<int[]>> byParam = new HashMap<String, List<int[]>>();
+        Param last = params.get(params.size() - 1);
+        boolean varargs = NodeUtil.isVarargsParam(last);
+        if (params.size() == 1 && args.size() != 1 && !varargs) {
+            // the arguments are the elements of the one parameter's tuple
+            Option<TypeOrPattern> ot = last.getIdType();
+            if (ot.isNone() || !(ot.unwrap() instanceof Type)) return res;
+            FValue whole = FTuple.make(args);
+            Map<String, List<int[]>> inTuple = new HashMap<String, List<int[]>>();
+            positions(whole, (Type) ot.unwrap(), 0, sps, inTuple);
+            for (Map.Entry<String, List<int[]>> e : inTuple.entrySet()) {
+                List<int[]> l = new ArrayList<int[]>();
+                for (int[] p : e.getValue()) if (p[1] >= 0) l.add(new int[] { p[1], -1 });
+                byParam.put(e.getKey(), l);
+            }
+        } else {
+            if (varargs ? args.size() < params.size() - 1 : args.size() != params.size()) return res;
+            for (int j = 0; j < args.size(); j++) {
+                Param p = j < params.size() ? params.get(j) : last;
+                Type ty;
+                if (NodeUtil.isVarargsParam(p)) ty = p.getVarargsType().unwrap();
+                else {
+                    Option<TypeOrPattern> ot = p.getIdType();
+                    if (ot.isNone() || !(ot.unwrap() instanceof Type)) continue;
+                    ty = (Type) ot.unwrap();
+                }
+                positions(args.get(j), ty, j, sps, byParam);
+            }
         }
-        for (List<Integer> group : byParam.values()) {
-            if (group.size() < 2) continue;
-            boolean point = false;
-            for (int j : group) if (((Numeral) args.get(j)).site().radixPoint) point = true;
-            if (!point) continue;
-            for (int j : group) {
-                Site s = ((Numeral) args.get(j)).site();
-                if (!s.radixPoint && !(s.plain instanceof FInt)) res.set(j, FInt.make(0));
+        Environment within = g instanceof Fcn ? ((Fcn) g).getWithin() : null;
+        for (List<int[]> group : byParam.values()) {
+            List<FValue> vals = new ArrayList<FValue>(group.size());
+            for (int[] p : group) vals.add(at(args, p));
+            FType t = meet(vals, within);
+            if (t == null) continue;
+            for (int[] p : group) {
+                FValue m = metAt(t, at(args, p));
+                if (p[1] < 0) res.set(p[0], m);
+                else {
+                    List<FValue> es = new ArrayList<FValue>(((FTuple) res.get(p[0])).getVals());
+                    es.set(p[1], m);
+                    res.set(p[0], FTuple.make(es));
+                }
             }
         }
         return res;
