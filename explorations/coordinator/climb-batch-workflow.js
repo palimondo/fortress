@@ -1897,8 +1897,8 @@ const isHash = (h) => typeof h === 'string' && /^[0-9a-f]{7,40}$/.test(h.trim())
 
 // The commit stage. The gather already put every hash where it belongs and closed the rows the
 // batch fixed through ledger.py, so this stage lands the gate's outputs, writes FACTS.md's landed
-// figures, runs the microGPT walk check, three quick programs at once in about 70 s on a quiet machine (POSITIONS.md, "The microGPT
-// walk check is quick."), pushes main to its three branches, and removes the worktrees.
+// figures, runs the microGPT walk check, three quick programs at once in about 70 s on a quiet machine (P-30: under two
+// minutes), pushes main to its three branches, and removes the worktrees.
 function commitRole(gather, gate, heldBy, beside, again, repairs, taken) {
   const held = heldBy.length > 0
   const from = batchFrom(gather)
