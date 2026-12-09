@@ -1,0 +1,23 @@
+(* A size of 2^31 or more read as a value raises IntegerOverflow where the value is made, which a catch clause takes; a size of 2^31 - 1 reads as its ZZ32. *)
+component SizeAsValueOverflowCompiled
+export Executable
+
+object Box[\nat k\](v: ZZ32) end
+
+sz64[\nat k\](b: Box[\k\]): ZZ64 = k
+
+run(): () = do
+  var caught: ZZ32 := 0
+  try
+    r: ZZ64 = sz64(Box[\2147483648\](0))
+    caught := 2
+  catch e
+    IntegerOverflow => caught := 1
+  end
+  assert(caught, 1, "a size of 2^31 read as a value raises IntegerOverflow; trait-parameters.tex, section Nat and Int Parameters")
+  e1: ZZ64 = 2147483647
+  assert(sz64(Box[\2147483647\](0)) = e1, "a size of 2^31 - 1 read as a value is its ZZ32")
+  println("PASS")
+end
+
+end

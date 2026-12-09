@@ -28,11 +28,12 @@ public abstract class FZZ32 extends FValue {
     public int getValue() {return val;}
     /**
      * A size read as a value, which the class loader stamps as its text where
-     * it lies beyond ZZ32: a ZZ32, or the error of a size out of its range.
+     * it lies beyond ZZ32: a ZZ32, which raises IntegerOverflow where the size
+     * does not fit, as a checked conversion does.
      */
     public static FZZ32 makeSize(String s) {
         java.math.BigInteger b = new java.math.BigInteger(s);
-        if (b.bitLength() > 31) throw new Error("Not in range for ZZ32: " + s);
+        if (b.bitLength() > 31) throw Utility.makeFortressException("IntegerOverflow");
         return make(b.intValue());
     }
 
