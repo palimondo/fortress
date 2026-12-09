@@ -1,2 +1,3 @@
-tests=XXXOverloadedMethodTupleParameterCompiled
+# An object's method overloaded at a pair and at a string links.
+tests=OverloadedMethodTupleParameterCompiled
 link

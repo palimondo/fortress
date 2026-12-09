@@ -1,0 +1,5 @@
+# A program that makes a Matrix[\RR64,3,4\] compiles under the one library's selection, loads its class, and reads its sizes and its |m|.
+tests=OneLibraryRunMatrixSizes
+compile
+run
+run_out_contains=PASS

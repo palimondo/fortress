@@ -1448,7 +1448,8 @@ nameTemp + "\n" +
         TypeStructure[][] type_structures = new TypeStructure[l][];
         MultiMap[] spmaps = new MultiMap[l];
         TypeStructure[] return_type_structures = new TypeStructure[l];
-        
+        TupleType[] tuple_arms = new TupleType[l];
+
         for (int i = 0; i < l; i++) {
             TaggedFunctionName f = functionsToCall[i];
             Functional eff = f.getF();
@@ -1464,9 +1465,21 @@ nameTemp + "\n" +
             return_type_structures[i] = makeTypeStructure(rt,null, 1, 0, staticParams, eff);
 
             // skip parameters -- no 'this' for ordinary functions
- 
-            if (parameters.size() == 1 &&
-                    oa.getDomainType(eff) instanceof TupleType) {
+
+            Type domain = oa.getDomainType(eff);
+            if (parameters.size() == 1 && domain instanceof TupleType
+                    && ((TupleType) domain).getElements().size() > 1) {
+                /* The member's one parameter is a tuple.  Its own method takes the
+                 * tuple's elements, one JVM parameter each, but this dispatch
+                 * method, whose members all take one parameter, takes the tuple as one
+                 * value: the arm tests that value as the tuple, and the call below
+                 * passes its elements (pushTupleElements). */
+                TupleType tt = (TupleType) domain;
+                if (atT != null) tt = (TupleType) atT.replaceIn(tt);
+                tuple_arms[i] = tt;
+                type_structures[i] = new TypeStructure[] {
+                    makeTypeStructure(tt, spmap, 1, parameters.size(), staticParams, eff) };
+            } else if (parameters.size() == 1 && domain instanceof TupleType) {
                 TupleType tt = (TupleType) oa.getDomainType(eff);
                 List<Type> tl = tt.getElements();
                 int storeAtIndex = tl.size() ; // DRC back this out + firstArgIndex;
@@ -1879,6 +1892,8 @@ nameTemp + "\n" +
                     if (j != selfIndex()) {
                         mv.visitVarInsn(Opcodes.ALOAD, argumentLocal(j, firstArgIndex));
                         InstantiatingClassloader.generalizedCastTo(mv, f_type_structures[j].fullname);
+                        if (tuple_arms[i] != null)
+                            pushTupleElements(mv, tuple_arms[i], f_type_structures[j].fullname);
                     }
                 }
            
@@ -1900,6 +1915,24 @@ nameTemp + "\n" +
 
             if (lookahead != null)
                 mv.visitLabel(lookahead);
+        }
+    }
+
+    /*
+     * Replaces the tuple of the type tuple on the stack, cast to its interface owner,
+     * by its elements, in order, each of its element type: the JVM parameters of a
+     * member's method whose one parameter is a tuple.
+     */
+    private void pushTupleElements(MethodVisitor mv, TupleType tuple, String owner) {
+        List<Type> elements = tuple.getElements();
+        int n = elements.size();
+        for (int k = 0; k < n; k++) {
+            Type t = elements.get(k);
+            String m = InstantiatingClassloader.TUPLE_TYPED_ELT_PFX + (k + Naming.TUPLE_ORIGIN);
+            if (k < n-1) mv.visitInsn(Opcodes.DUP);
+            mv.visitMethodInsn(Opcodes.INVOKEINTERFACE, owner, m, "()" + NamingCzar.jvmBoxedTypeDesc(t, ifNone));
+            InstantiatingClassloader.generalizedCastTo(mv, NamingCzar.jvmBoxedTypeName(t, ifNone));
+            if (k < n-1) mv.visitInsn(Opcodes.SWAP);
         }
     }
 
