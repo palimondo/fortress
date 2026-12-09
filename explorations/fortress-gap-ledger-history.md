@@ -21437,3 +21437,93 @@ rewritten
 rewritten
 
 | 1373 | the compiled checker keeps a numeral's own type in an untyped join beside a value whose type neither takes the numeral nor lies below its default: `if c then "s" else 1 end` is `OR(NaturalNumeral[\1,10,1\],String)`, so as a `typecase` selector its `ZZ32` clause is refused as unreachable | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/expressions/literals.tex`, "Literals" | `ProjectFortress/compiler_tests/XXXTypecaseSelectorNumeralBesideValue.test` | climb batch 39b rung N's skeptic | siblings: 1324, 1327. `numeralMeeting` (`scala_src/typechecker/impls/Functionals.scala`, at 9b3313e1dd) meets the numerals with the typed results only at the typed results' join where each numeral converts into it, or at the numerals' default where it holds each typed result; else the results stay and their union keeps the numeral type. So at the base. `k: ZZ32` beside `2.5` gives `OR(RadixPointNumeral[\2,1,10,25\],ZZ32)`, also as `[k 2.5]`. The compiled run gives each numeral its default; walk takes the `ZZ32` clause. Workaround: bind the numeral at a typed variable first. |
+
+### Row 996
+
+rewritten
+
+| 996 | the order in which the code generator writes a class's methods and a dispatch method's tests follows the JVM's identity hashes, so two compiles of one source can differ in bytes: 18 of `CompilerBuiltin`'s 312 classes differ under another hash mode | NEGATIVE-VERIFIED | implementation gap (codegen) | silent | none | probe Y | siblings: R-430, R-990. On 832f7d0d91, compile `ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss` cold twice, the second time with `-XX:+UnlockExperimentalVMOptions -XX:hashCode=0`: 18 of 312 classes differ, among them `fortress/CompilerBuiltin$EqualTo` (its `CMP` dispatch tests `Unordered` before `TotalComparison` in one, after in the other); they hold the same methods in another order. Without the flag two compiles of the base's code are equal, 590 of 590 classes; a scratch tree with other code differed from compile to compile (`explorations/compile-ladder/plan-31/probes/probe-y.md`, section 6). No site traced. Climb batch 35's red gate was R-1100's tie in the checker, not this order. |
+
+### Row 1280
+
+rewritten
+
+| 1280 | compiled against the one library, `((0,0)#).every(-1,-1)` dies, 'AbstractMethodError: Receiver class RangeInternals$LeftRange2D does not define or inherit ... every(Tuple⟦ZZ32,ZZ32⟧)' of `BoundedRange⟦(ZZ32,ZZ32)⟧`: the class answers `every` at `Range`'s descriptor and at the elements only | NEGATIVE-VERIFIED | library bug (library) | `basic/traits.tex`, "Method Declarations" | `ProjectFortress/one_library_tests/XXXOneLibraryRunRangeEvery.test` | climb batch 38 rung G | `LeftRange2D` (`Library/RangeInternals.fss:749-751`) defines `BoundedRange[\I\]`'s `abstract every(s: I): BoundedRange[\I\]` (`Library/FortressLibrary.fsi:2406`) only by `ActualRange2D`'s `every(s_i:ZZ32, s_j:ZZ32): Range2D` (`RangeInternals.fss:266`), whose `Range2D` is no `BoundedRange`; no bridge pass (`compiler/codegen/CodeGen.java`) bridges to a declaration of a type not below the inherited one's (javap, f87befa433). The repair is the library's: an `every` of `BoundedRange2D` (`:646`) answering one. Walk runs `tests/RangeBoundedEveryForward.fss`. Link test: `OneLibraryRunRangeEveryLink.test`. |
+
+### Row 25
+
+rewritten
+
+| 25 | a `nat` static argument cannot be a run-time value: `vector[\RR64,n\](1.0)` with `n` a variable is `n is undefined.`; the escape is `reflect(n)`, a `NatParam` that binds `n` where it is passed to a generic's `N[\n\]` parameter | NEGATIVE-VERIFIED | design limit (specification) | `basic/trait-parameters.tex`, "Nat and Int Parameters" (a `nat` is a *static* parameter) | none | ours | siblings: R-150, R-304, R-1173. A static argument resolves in the type namespace. `NatParam` comprises `N[\n\] where [\ nat n \]` (`ProjectFortress/LibraryBuiltin/NatReflect.fsi:22-31`). Used by `array[\E\](x) = __arr1(__thrower[\E\], reflect(x))` (`Library/FortressLibrary.fss:2259` at `c124c6b65`). Compiled, it type checks (`compiler_tests/NatOpenChecker`) and does not run (R-1173). `__refl'` is top-level, generic local functions being incomplete (`NatReflect.fss:33-35`); `:38-40` ask to build it in. Probes `explorations/libvector-probes/p09_runtime_size.fss` and `explorations/libvector-probes/p22_runtime_sized.fss`, parent of `e879b6a44`. full text: history, R-25 |
+
+### Row 705
+
+rewritten
+
+| 705 | under walk, a call written as another call's argument gets no expected type, so a static argument only its result mentions takes its bound: `takesBox64(mk())` with `mk[\T\](): BoxT[\T\]` fails at run time, 'got arg BoxT[\Any\]' | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/inference.tex`, "The Static Arguments of a Call" | `ProjectFortress/tests/XXXInferCallArgumentWalk.fss` | climb batch 14 rung A | siblings: R-510. 'Unification error: Closure/Constructor for takesBox64 param 1 (b:BoxT[\ZZ64\]) got arg BoxT[\Any\]' at `XXXInferCallArgumentWalk.fss:15`; `takesBox64(wrapT(3))` gets `BoxT[\ZZ32\]` the same way. Walk infers a call's static arguments at dispatch from its arguments' run-time types and fixes none by an expected type. Where another declaration accepts the argument at its bound, walk runs it: `s: String = f(mk())` runs `f(x: Any): Any`, not `f(b: BoxT[\ZZ64\])`. The compiled checker retries such an argument against each declaration's parameter type (`impls/Functionals.scala`, `retypedApplication`; R-455, fixed). Workaround: write the static argument, `mk[\ZZ64\]()`. |
+
+### Row 1370
+
+rewritten
+
+| 1370 | the compiled checker refuses a call that opens a value to its size as a juxtaposition operand: `"size " sizePlus(1, reflect(n))` for `sizePlus[\nat k\](x: ZZ32, v: N[\k\])`, 'is not applicable to an argument of type (ZZ32, NatReflect.NatParam)'; bound to a variable first, it compiles; walk runs it | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/trait-parameters.tex`, "Nat and Int Parameters" | ProjectFortress/one_library_tests/XXXOneLibraryOpenedSizeAsOperand.test | climb batch 39 rung S's skeptic | siblings: R-751, R-1173. 'Could not check call to function sizePlus - [\n#k\](ZZ32, NatReflect.N[\n#k\])->ZZ32 is not applicable …'. The same with a `String` or a type parameter's argument beside the opened one, as a `println` operand; `k1 = sizeZ(z, reflect(n))` and `k2: ZZ32 = sizeZ(2, reflect(n))` compile and run. Not traced: the retyping of a call written as an operand against each declaration's parameter type (P-51) may not open the value. The same on the base c065187c33 and at da4f875a0d. Workaround: bind the call's value to a variable first. |
+
+### Row 1379
+
+rewritten
+
+| 1379 | compiled against the one library, a generic call at a tuple parameter `(T, T)` with a `ZZ32` and a `ZZ64` value runs with the `ZZ32` element unconverted: `tupS((z, w))` for `tupS[\T\](p: (T, T))` gives '3 : ZZ32, 4 : ZZ64', where walk and the compiler's prelude give `ZZ64` for both | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/inference.tex`, "The Static Arguments of a Call" | `ProjectFortress/tests/InferTupleMixedWidthsWalk.fss` | climb batch 39b's review | siblings: 1249, 395. Step 7 of climb batch 39b's gate: under one, 'run exit 1: FAIL: J18/0:3 : ZZ32, 4 : ZZ64 =/= J18/0:3 : ZZ64, 4 : ZZ64; a ZZ32 and a ZZ64 through a tuple parameter (T, T)'; under the prelude the program passes. P-74: the call instantiates `T` at the narrowest type into which every element coerces and converts each. Not traced: whether the checker instantiates `T` otherwise against the one library or no conversion of the pair's element is inserted. The run stops there, so the program's `firstR((z, z), (w, w))` case was not reached. Walk converts since R-1249's fix. |
+
+### Row 1274
+
+rewritten
+
+| 1274 | `tests/ArrayListQuick.fss:163-166` is ill-typed under the static rules, which walk does not check: it binds `testStr \|\| testLens`, an `AnyList`, at `List[\Object\]`, and calls `drop` on `AnyList` values, which `AnyList` does not declare, so the compiled checker refuses the program | NEGATIVE-VERIFIED | library bug (tests) | `basic/variables.tex`, "Local Variable Declarations" | `ProjectFortress/tests/ArrayListQuick.fss` | climb batch 38 rung G | `List[\String\] \|\| List[\ZZ32\]` takes `AnyList`'s `opr \|\|(self, f:AnyList): AnyList` (`Library/List.fsi:59`). Generics are invariant, so no `List[\E\]` is a `List[\Object\]`, and an `AnyList` opened to `List[\E\]` (P-151) is none either; not R-752, whose value is passed where a listed type is expected. Step 7 at 9262c7c41, one library: 'Right-hand side has type List.AnyList, but declared type is List.List[\Object\].' (:163), 'No such method List.AnyList.drop.' (:165, :166). Lines 167-169 add "Hello" to a `List[\Object\]` copy of the list. Fix: respell the test at its static types. |
+
+### Row 1377
+
+rewritten
+
+| 1377 | `tests/AnyListElementTypeWalk.fss:13` is ill-typed under the static rules, which walk does not check: `\|c\|` for `c = a \|\| <\|[\String\] "x"\|>`, an `AnyList`, which declares no `\|_\|` and is opened only where its listed `List[\E\]` is expected, so the compiled checker refuses the program | NEGATIVE-VERIFIED | library bug (tests) | `appendices/changes.tex`, "The traits that extend a closed trait" | `ProjectFortress/tests/AnyListElementTypeWalk.fss` | climb batch 39b's review | siblings: 1274. Step 7 of climb batch 39b's gate, one library, the program's one error: 'Could not check call to operator \|_\|' at `:13`, each declaration 'not applicable to an argument of type List.AnyList.'. `AnyList` declares only `\|\|` (`Library/List.fsi:57-60`; P-151), and a value of it is opened to `List[\E\]` only where that type is expected (`Specification/appendices/changes.tex:1714-1716`), where `\|_\|` takes an `Indexed` or a `Generator`. Walk dispatches on the run-time `List`. Fix: respell the line at its static types, keeping the value it checks. |
+
+### Row 1317
+
+rewritten
+
+| 1317 | under walk an untyped binding of an `if` whose branches end in a numeral and a value of a wider type takes the taken numeral at its own default: `y = if c then 1 else k end` for `k: ZZ64` binds the `ZZ32` 1, where `k` fixes the type and the numeral converts into `ZZ64` | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/inference.tex`, "A Numeral Whose Conversions Tie" | `explorations/reviews/numeral-places-audit/walk/NpIf.fss` | numeral places audit | siblings: 1296. Walk evaluates one result. A join whose results are numerals alone gives the taken numeral at the narrowest default of them all, read from the tree (`Evaluator.numeralJoin`, `Numerals.atJoin`, at 61a4803b56 on wip/rung-walk-numeral-places), but a typed result's type is known only where its branch runs: cell if.11 of `explorations/reviews/numeral-places-audit-2026-12-08.md`, which waits for walk's use of the checker's types (P-12). Workaround: bind the numeral at the type first, `w: ZZ64 = 1`. |
+
+### Row 1374
+
+rewritten
+
+| 1374 | against the one library the compiled checker refuses a folded quotient of integer numerals at a float type as a call's argument, or with an operand wider than its precision: `f(7/2)` for `f(x: RR64)`, 'RR64->RR64 is not applicable to an argument of type QQ.', and `9007199254740993/2` at `RR64` | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/expressions/literals.tex`, "Literals" | `ProjectFortress/one_library_tests/XXXOneLibraryFoldedQuotientBeyondBinding.test` | climb batch 39b rung N's skeptic | siblings: 1316. `foldedQuotientAt` (`scala_src/typechecker/STypeChecker.scala`, at 9b3313e1dd) converts `n / d` only where an expression is checked against its declared type, and only where both operands are exact in that type, 53 or 24 bits, as the fold writes `p.0 / d` (F-339); an argument is checked without its parameter type. The revision box of "Literals" rounds the constant once where a floating-point type is declared, and a parameter type fixes a type. Walk refuses both (R-1316). Workaround: write `3.5`. |
+
+### Row 1376
+
+rewritten
+
+| 1376 | under walk a constant that the numeral fold makes and that rounds to an infinity at `RR64` is that infinity, with no error: `(1.5 TIMES 10^400) + d` for `d: RR64 = 1.0` prints `Infinity`, and `e: RR64 = -1.5 TIMES 10^400` binds `-Infinity` | NEGATIVE-VERIFIED | implementation gap (walk) | `Specification/basic/expressions/literals.tex`, "Literals" | none | climb batch 39b rung W | siblings: 980, 1316. The fold makes each one exact constant, which converts as a numeral does (P-173): into its default at the operand, into `RR64` at `e`'s place, where the text refuses a numeral that rounds to an infinity. Walk's refusal of R-980's numeral (`Numerals.atDefault`, `interpreter/evaluator/values/Numerals.java`) does not reach them: under walk the base and rung W's code print `operand: Infinity` and `typed: -Infinity` (`compile-ladder/rung-walk-numeral-places/REPORT.md`, section 7). Not traced. R-980's notes gave the same on the compiled path at climb batch 30; not run since the checker's `infiniteDefaults`. |
+
+### Row 1378
+
+rewritten
+
+| 1378 | against the one library the compiled checker refuses a numerals' array literal as a call's argument at a parameter of a wider element type: `sumA([1 2 3])` for `sumA(a: RR64[3])`, 'Array1[\RR64,0,3\]->String is not applicable to an argument of type Array1[\ZZ32,0,3\].'; walk builds it at `RR64` | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/expressions/literals.tex`, "Literals" | `ProjectFortress/tests/ArrayLiteralArgument.fss` | climb batch 39b's review | siblings: 1374, 1151, 1245. Step 7 of climb batch 39b's gate, one library, the program's one error, at `:18`. A parameter's type fixes a type (P-173), and a literal's numerals stand at its element type, as at a typed binding, where the checker converts them since R-1151's fix (`one_library_tests/NumeralArrayLiteralWiderElement`); an argument is checked without its parameter type, as R-1374's folded quotient is. Past the checker the code generator stops at the literal (R-1245). Workaround: bind the literal at the parameter's type first. |
+
+### Row 1380
+
+rewritten
+
+| 1380 | the compiled checker refuses the order on pairs whose elements at one position are numerals of two defaults: `(1,2) < (1,2.5)`, 'Could not check call to operator <', the pair order `[\A, B\]((A, B), (A, B))` not applicable to the pairs of numeral types; walk gives `true` | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/inference.tex`, "The Static Arguments of a Call" | `ProjectFortress/tests/TupleOrderMixedWalk.fss` | climb batch 39b's review | siblings: 1211, 1373. Step 7 of climb batch 39b's gate, both libraries, 2 errors, at `:6` and `:7`. A type parameter that numerals alone fix takes the narrowest default that holds them all (P-173), so `B` is `RR64` from 2 and 2.5, as F-457's meeting rule gives a type parameter's numerals; here they stand as elements of a pair at a tuple parameter, which the rule does not reach (not traced). Review-queue item 527 answered `true`, which walk gives since R-1211's fix (`Library/FortressLibrary.fsi:2815`). Workaround: write `2.0`. |
+
+### Row 1245
+
+rewritten
+
+| 1245 | the code generator has no case for an array literal, as `[1 2 3]`, so a program with one does not compile, at the top level, in a block or as a field; walk builds a typed literal into a library array | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/expressions/aggregate.tex`, "Array Expressions" | `ProjectFortress/one_library_tests/XXXArrayLiteralCompiled.test` | the top-level array literal rung | siblings: R-1151. The test, at eb486e094: with `FORTRESS_LIBRARY=one`, `a = [1 2 3]` in a block stops the code generator, `CompilerError` 'Can't compile ArrayElements' from `CodeGen.sayWhat` through `defaultCase` (`CodeGen.java:1845`, `:2097`): `CodeGen` has no `forArrayElements` case. Against the prelude the checker stops first, 'Type CompilerLibrary.Array is not available.' The top-level and field forms are not run. The checker side is its own row (R-1151, a numerals' literal at a declared number array type against the one library). |
+
+### Row 1329
+
+rewritten
+
+| 1329 | compiled against the one library a generic varargs call whose numerals' narrowest default is `ZZ64` raises `CastError` when it runs: `vg("c", 1, 3000000000)` for `vg[\T\](c: String, xs: T...)`, which the checker types at `ZZ64`; at `RR64`, `vg("c", 1, 2.5)` converts both | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/inference.tex`, "A Numeral Whose Conversions Tie" | `explorations/reviews/numeral-places-audit/walk/NpVarargsWide.fss` | numeral places audit | siblings: 511, 978. `vgr(1, 3000000000)` for `vgr[\T\](xs: T...): T` is typed `ZZ64` (`chk/NpVarargsC.fss`). The non-varargs `pickb(3000000000, 1)` answers the `ZZ64` 1. Not traced; a likely cause is the `1` left at its `ZZ32` default in a `ZZ64` array, since a `ZZ32` is a subtype-free sibling. Walk runs it unpromoted (R-511). |
