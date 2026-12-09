@@ -1,0 +1,24 @@
+(* An object's own method beside a generic method that it inherits runs the inherited declaration where only it applies (overloading.tex, section "Applicability to Dotted Method Calls"). *)
+component XXXInheritedGenericBesidePlainMethod
+export Executable
+
+trait Pair[\L\] getter tag(): String end
+object NoPair[\L\] extends Pair[\L\] getter tag(): String = "none" end
+object SomePair[\L\] extends Pair[\L\] getter tag(): String = "some" end
+trait Lifted[\T\] end
+trait Red[\R, L\]
+    distribute[\K\](r: Red[\R, K\]): Pair[\K\] = NoPair[\K\]
+end
+object Mx[\T\] extends Red[\T, Lifted[\T\]\] end
+object Sm[\T\] extends Red[\T, T\]
+    distribute(r: Mx[\T\]): Pair[\Lifted[\T\]\] = SomePair[\Lifted[\T\]\]
+end
+
+run(): () = do
+    assert(Sm[\ZZ32\].distribute(Mx[\ZZ32\]).tag, "some", "the object's own method, the more specific")
+    println("REACHED")
+    assert(Sm[\ZZ32\].distribute(Sm[\ZZ32\]).tag, "none", "the inherited generic method, the only one that applies")
+    println("PASS")
+end
+
+end
