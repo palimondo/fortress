@@ -1,0 +1,23 @@
+(* A numeral passed to a varargs parameter converts into its element type from its exact value (conversions-coercions.tex, section "Principles of Coercion"). *)
+component NumeralVarargsConvertsWalk
+export Executable
+
+tn(x: Any): String = typecase x of
+    ZZ32 => "ZZ32 " || x.asString
+    NN32 => "NN32 " || x.asString
+    RR64 => "RR64 " || x.asString
+    QQ => "QQ " || x.asString
+    else => "other"
+  end
+
+vq(xs: QQ...): String = tn(xs[0]) || ", " || tn(xs[1])
+vn(xs: NN32...): String = tn(xs[0]) || ", " || tn(xs[1])
+vr(xs: RR64...): String = tn(xs[0]) || ", " || tn(xs[1])
+
+run(): () = do
+    assert(vq(0.5, 1), "QQ 1/2, QQ 1", "numerals at QQ...")
+    assert(vn(5, 6), "NN32 5, NN32 6", "numerals at NN32...")
+    assert(vr(1, 2), "RR64 1.0, RR64 2.0", "integer numerals at RR64...")
+end
+
+end

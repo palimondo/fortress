@@ -241,10 +241,17 @@ public abstract class NonPrimitive extends Simple_fcn {
                 if (!(theArray instanceof FObject)) return bug(errorMsg(f, " returned non-FObject ", theArray));
                 // Use a wrapper to simplify our life
                 IndexedArrayWrapper iaw = new IndexedArrayWrapper(theArray);
+                FType restType = ((FTypeRest) paramType).getType();
                 int j = 0;
                 while (argsIter.hasNext()) {
                     arg = argsIter.next();
-                    iaw.put(Numerals.plain(arg.getValue()), j);  // strip asif, and a numeral's own type
+                    FValue a = arg.getValue(); // strip asif
+                    // a numeral converts at the element type from its exact value
+                    if (Numerals.hasNumeral(a) && !restType.typeMatch(a)) {
+                        FValue c = Coercions.coerce(restType, a);
+                        if (c != null) a = c;
+                    }
+                    iaw.put(Numerals.plain(a), j);
                     j++;
                 }
                 // Do the copy.
