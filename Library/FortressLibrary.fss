@@ -3310,6 +3310,38 @@ opr DOT[\ T extends { Number, MultiplicativeRing[\T\] }, nat n, nat m \]
 opr juxtaposition[\ T extends { Number, MultiplicativeRing[\T\] }, nat n, nat m \]
      (other : T, me : Matrix[\T,n,m\]) : Matrix[\T,n,m\] = me.scale(other)
 
+opr +[\ T extends { Number, MultiplicativeRing[\T\] }, nat n, nat m \]
+       (me : Matrix[\T,n,m\], other : T) : Matrix[\T,n,m\] =
+        cast[\Matrix[\T,n,m\]\](me.map[\T\](fn (e: T): T => e + other))
+
+opr +[\ T extends { Number, MultiplicativeRing[\T\] }, nat n, nat m \]
+       (other : T, me : Matrix[\T,n,m\]) : Matrix[\T,n,m\] =
+        cast[\Matrix[\T,n,m\]\](me.map[\T\](fn (e: T): T => other + e))
+
+opr -[\ T extends { Number, MultiplicativeRing[\T\] }, nat n, nat m \]
+       (me : Matrix[\T,n,m\], other : T) : Matrix[\T,n,m\] =
+        cast[\Matrix[\T,n,m\]\](me.map[\T\](fn (e: T): T => e - other))
+
+opr -[\ T extends { Number, MultiplicativeRing[\T\] }, nat n, nat m \]
+       (other : T, me : Matrix[\T,n,m\]) : Matrix[\T,n,m\] =
+        cast[\Matrix[\T,n,m\]\](me.map[\T\](fn (e: T): T => other - e))
+
+opr MIN[\ T extends { Number, MultiplicativeRing[\T\], StandardMin[\T\] }, nat n, nat m \]
+       (me : Matrix[\T,n,m\], other : T) : Matrix[\T,n,m\] =
+        cast[\Matrix[\T,n,m\]\](me.map[\T\](fn (e: T): T => e MIN other))
+
+opr MIN[\ T extends { Number, MultiplicativeRing[\T\], StandardMin[\T\] }, nat n, nat m \]
+       (other : T, me : Matrix[\T,n,m\]) : Matrix[\T,n,m\] =
+        cast[\Matrix[\T,n,m\]\](me.map[\T\](fn (e: T): T => other MIN e))
+
+opr MAX[\ T extends { Number, MultiplicativeRing[\T\], StandardMax[\T\] }, nat n, nat m \]
+       (me : Matrix[\T,n,m\], other : T) : Matrix[\T,n,m\] =
+        cast[\Matrix[\T,n,m\]\](me.map[\T\](fn (e: T): T => e MAX other))
+
+opr MAX[\ T extends { Number, MultiplicativeRing[\T\], StandardMax[\T\] }, nat n, nat m \]
+       (other : T, me : Matrix[\T,n,m\]) : Matrix[\T,n,m\] =
+        cast[\Matrix[\T,n,m\]\](me.map[\T\](fn (e: T): T => other MAX e))
+
 (** Array3[\T,b0,s0,b1,s1,b2,s2\] is the type of 3-dimensional arrays
     of element type T, with size s_i in the i^th dimension and lowest
     index (b0,b1,b2).  Natural order for all generators in each

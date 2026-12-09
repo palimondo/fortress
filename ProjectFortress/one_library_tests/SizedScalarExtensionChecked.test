@@ -1,0 +1,3 @@
+# The program that binds a Matrix plus, minus, MIN or MAX a number, either way round, at its sized type compiles under the one library's selection.
+tests=SizedScalarExtensionChecked
+compile

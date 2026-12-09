@@ -2862,22 +2862,29 @@ relationalPredicate[\E\](relation : (E, E) -> Boolean) : Generator[\ E \] -> Rel
 opr PREFIX_SUM(x: Array[\ZZ32,ZZ32\]): Array[\ZZ32,ZZ32\]
 opr SUFFIX_SUM(x: Array[\ZZ32,ZZ32\]): Array[\ZZ32,ZZ32\]
 (*) Scalar extension: an array of numbers and one number, either way round.
-(*) All eight return the unsized Array[\T,I\], where the Vector and Matrix scalar
-(*) operators keep rank and size (Vector[\T,n\] to Vector[\T,n\]).  Nothing is lost at run
-(*) time, since map builds its result with replica and m + 1.0 is still a Matrix; a static
-(*) checker sees only Array[\T,I\], so the rank and size of a sized argument are lost
-(*) to it in the result.
+(*) The eight on an Array return the unsized Array[\T,I\]; the eight on a Matrix, after
+(*) them, return the sized Matrix[\T,n,m\], as Matrix's scalar DOT and juxtaposition do, so
+(*) a static checker keeps a matrix's rank and size.  A Vector and a number still answer
+(*) the unsized Array[\T,ZZ32\] to it.
 opr +[\T extends { Number, AdditiveGroup[\T\] }, I extends Index\](x: Array[\T,I\], y: T): Array[\T,I\]
 opr +[\T extends { Number, AdditiveGroup[\T\] }, I extends Index\](y: T, x: Array[\T,I\]): Array[\T,I\]
 opr -[\T extends { Number, AdditiveGroup[\T\] }, I extends Index\](x: Array[\T,I\], y: T): Array[\T,I\]
 (*) Scalar on the left: y - x is y - e for each element e of x, so 3 - [1 2] is [2 1].
-(*) This is the only pair here whose two orders differ: +, MIN and MAX commute, and so do
+(*) - is the only operator here whose two orders differ: +, MIN and MAX commute, and so do
 (*) the scalar DOT and juxtaposition pairs of Vector and Matrix that this block follows.
 opr -[\T extends { Number, AdditiveGroup[\T\] }, I extends Index\](y: T, x: Array[\T,I\]): Array[\T,I\]
 opr MIN[\T extends { Number, StandardMin[\T\] }, I extends Index\](x: Array[\T,I\], y: T): Array[\T,I\]
 opr MIN[\T extends { Number, StandardMin[\T\] }, I extends Index\](y: T, x: Array[\T,I\]): Array[\T,I\]
 opr MAX[\T extends { Number, StandardMax[\T\] }, I extends Index\](x: Array[\T,I\], y: T): Array[\T,I\]
 opr MAX[\T extends { Number, StandardMax[\T\] }, I extends Index\](y: T, x: Array[\T,I\]): Array[\T,I\]
+opr +[\T extends { Number, MultiplicativeRing[\T\] }, nat n, nat m\](me: Matrix[\T,n,m\], other: T): Matrix[\T,n,m\]
+opr +[\T extends { Number, MultiplicativeRing[\T\] }, nat n, nat m\](other: T, me: Matrix[\T,n,m\]): Matrix[\T,n,m\]
+opr -[\T extends { Number, MultiplicativeRing[\T\] }, nat n, nat m\](me: Matrix[\T,n,m\], other: T): Matrix[\T,n,m\]
+opr -[\T extends { Number, MultiplicativeRing[\T\] }, nat n, nat m\](other: T, me: Matrix[\T,n,m\]): Matrix[\T,n,m\]
+opr MIN[\T extends { Number, MultiplicativeRing[\T\], StandardMin[\T\] }, nat n, nat m\](me: Matrix[\T,n,m\], other: T): Matrix[\T,n,m\]
+opr MIN[\T extends { Number, MultiplicativeRing[\T\], StandardMin[\T\] }, nat n, nat m\](other: T, me: Matrix[\T,n,m\]): Matrix[\T,n,m\]
+opr MAX[\T extends { Number, MultiplicativeRing[\T\], StandardMax[\T\] }, nat n, nat m\](me: Matrix[\T,n,m\], other: T): Matrix[\T,n,m\]
+opr MAX[\T extends { Number, MultiplicativeRing[\T\], StandardMax[\T\] }, nat n, nat m\](other: T, me: Matrix[\T,n,m\]): Matrix[\T,n,m\]
 
 
 end
