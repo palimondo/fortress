@@ -180,6 +180,7 @@ tests/OverloadSingleParamUnbounded.fss	one
 tests/OverloadWithSuperExcludes.fss	one
 tests/OverloadZZ32BesideUserTraitWalk.fss	prelude
 tests/OverloadedGenericValueBoundWalk.fss	prelude
+tests/OverrideAfterWhereBoundWalk.fss	one
 tests/OverrideInTraitWalk.fss	prelude
 tests/PostfixAfterExponentiation.fss	one
 tests/PowChooseLcmRungE.fss	one
