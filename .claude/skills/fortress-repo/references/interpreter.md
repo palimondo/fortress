@@ -19,7 +19,10 @@ Walk infers a dotted generic method's static arguments from the arguments' run-t
 - an argument bounds it only from above, with a bound that names another static parameter (ledger R-612);
 - only the result of a function expression without a return type fixes it (ledger R-587).
 
-To choose among overloads that apply without coercion, walk compares their declared domains where one lies strictly inside the other. Otherwise, and among overloads that apply only with coercion, it compares the instances that the call makes. With coercion, a generic declaration ties with a narrower one that its instance at the call matches: 'Ambiguous coercion'. The rules run the narrower one (P-46).
+Walk chooses among overloads in two ways:
+
+- If they apply without coercion, and one declared domain lies strictly inside the other, it compares the declared domains.
+- Otherwise, it compares each declaration's instance at the call. Among overloads that apply only with coercion, this departs from the rules (the departures from "Numbers", below).
 
 A generic function passed as a value takes its instance from the arrow type that receives it: a parameter, a local or top-level variable declared with the type, or an assignment. So `app(half, v)` runs for `half[\nat n\](x: Vector[\RR64,n\]): Vector[\RR64,n\]` and `app(f: Vector[\RR64,3\] -> Vector[\RR64,3\], v: Vector[\RR64,3\])`. Where no arrow type receives it, or the arrow type leaves a static parameter open, the value stays generic. Walk then infers the static arguments at each application. The checker refuses such a program, so do not rely on this in a program for both paths (ledger R-1021). Walk departs from this in three cases:
 
@@ -41,6 +44,7 @@ Walk departs from the rules of `revival-changes.md`, "Numbers", in these ways, u
 - A body with a declared return type is not converted by coercion, except a numeral: `r(): Wide = NarrowOf(3)` returns the `NarrowOf` (ledger R-387). Write the value at the declared type.
 - Walk does not promote the elements of a tuple or varargs: it takes their join (ledger R-395, R-511, R-1211, R-1249).
 - Walk does not convert a function argument from its arrow type to the parameter's, as `inc: ZZ32 -> ZZ32` passed at `f: ZZ32 -> ZZ64`: 'Unification error' (ledger R-1083). Declare the function at the parameter's arrow type.
+- With coercion only, walk stops with 'Ambiguous coercion' where a generic declaration's instance at the call has a more specific declaration's parameter types. An example: `pick(i, b)` stops for `i: ZZ32` and `b: Box[\RR64\]`, with `pick[\T extends Number\](x: T, b: Box[\T\])` beside `pick(x: RR64, b: Box[\RR64\])`. The case holds for a numeral and for a value that converts. By the rules, the call runs the more specific declaration (P-46). Against the one library, the checker accepts the call.
 
 Under walk, an array literal assigned to a variable of an array type, as `t := [7 8]` for `var t: ZZ32[2]`, is not built into an array: 'Type mismatch assigning' (ledger R-1025).
 
@@ -93,8 +97,7 @@ At load, walk checks the overload sets, some `comprises` clauses, inherited abst
   - It reads no `comprises` clause for the Return Type Rule. So it refuses a valid pair over a program's own trait that comprises one object, as `pickFirst[\T extends Number\](a: T, b: T): T` beside `pickFirst(a: Mine, b: Mine): Mine`, where `Mine` extends `Number` and comprises one object.
   - It reads two parameter lists as excluding where, in one of them, every parameter at which the two differ is an object type, even an object below the other list's type there. So `f(x: Number): ZZ32` beside `f(x: ZZ64): String` loads, which the checker refuses (ledger R-697).
   - It loads a pair that breaks the Return Type Rule over an arrow type, as `ident[\T\](x: T): T` beside `ident(x: Circle -> Circle): (Circle -> Circle)`: a function of type `Any -> Circle` is also a `Circle -> Circle`, and at that instance the generic one returns `Any -> Circle`. The checker refuses the pair (ledger R-1049).
-
-  The paths differ on `f[\T extends { K, R[\T\] }\](x: T)` beside `f(x: Z)`, where `K comprises { A, B, C }`, `Z excludes { A, B }`, and `C` is an object that extends `Z` but not `R`. Walk refuses the pair: "fails the Meet Rule". The checker reads the bounds, finds that no value lies in both domains, and accepts it. The pair is valid, so walk's refusal is a defect (P-45, ledger R-713).
+  - It refuses `f[\T extends { K, R[\T\] }\](x: T)` beside `f(x: Z)`, where `K comprises { A, B, C }`, `Z excludes { A, B }`, and `C` is an object that extends `Z` but not `R`: "fails the Meet Rule". The pair is valid: the checker reads the bounds, finds that no value lies in both domains, and accepts it (P-45, ledger R-713). A test of the pair asserts that it loads, as an `XXX` test (`tests-writing.md`).
 - two functional methods that break the Meet Rule for Functional Methods in a type that provides both, where their name is an identifier or an operator named by a word, as `MAX`.
 - an overloaded function with one parameter of type `T`, where `T extends Any` is written: `f[\T extends Any\](x: T)`.
 - an extender that a `comprises` clause of the program's main component does not allow. Walk does not yet check the library's clauses, another component's clauses or an object expression's clauses. Where a listed type names a bounded type `where`-clause variable, as `NBox[\E\]` in `comprises { NBox[\E\] } where [\E extends Number\]`, walk ignores the variable's bound, and runs `NBox[\String\]` (ledger R-754). In another declaration's bound, it takes a name equal to the variable's as the variable (ledger R-778).
