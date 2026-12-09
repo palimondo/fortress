@@ -208,10 +208,10 @@ Each by fork G1 unless it says otherwise; no decision of the curator covers the 
 | R-1140, a replaced declaration's finder in the type's own class | 1, repaired | `one_library_tests/OneLibraryRunAssertMessage.test` |
 | R-1281, an override bridge at the overridden declaration's instance | 1, repaired | `compiler_tests/OverrideBridgeInheritedTarget.test` |
 | the first form of the forwarding read two generic declarations whose static parameters differ in their bounds as one replacing the other (GenMet5, GenMet6) | 1, repaired in the rung, before landing | `other_compiler_tests/GenMet567.test` |
-| R-1280, `LeftRange2D`'s `every` at `BoundedRange`'s descriptor | 3, its row rewritten | `record.md`; reproducer `tests/RangeBoundedEveryForward.fss` (walk) |
+| R-1280, `LeftRange2D`'s `every` at `BoundedRange`'s descriptor | 2, its row rewritten | `one_library_tests/XXXOneLibraryRunRangeEvery.test`, with `OneLibraryRunRangeEveryLink.test`; row in `record.md` |
 | NEW-G-1, a payload object's class lacks its traits' classes' bridges (`FlatString`'s `indices`) | 2 | `one_library_tests/XXXOneLibraryRunStringIndicesThroughIndexed.test`, with `OneLibraryRunStringIndicesThroughIndexedLink.test`; row in `record.md` |
 
-R-1280 is filed under 3 since no rule decides whether the library or the code generator answers (its row says so), and the walk test `tests/RangeBoundedEveryForward.fss` already asserts the specification's answer under walk; no compiled test can pass while it shows.
+R-1280 is filed under 2: the checker accepts the program and its run fails linkage, and the specification settles the answer that the walk test `tests/RangeBoundedEveryForward.fss` asserts under walk; which file the repair edits does not change the home. The skeptic wrote its expected failure (this report's first form filed it under 3, as no rule deciding whether the library or the code generator answers).
 
 ## Points to report
 
