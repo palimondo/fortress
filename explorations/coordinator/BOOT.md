@@ -8,9 +8,12 @@
 
 **Write this note and the held list in the register:** short sentences, active voice, a person or a named thing as the subject. No Claudisms: no clause that makes a thing the subject of an abstract verb, such as "whose report the record keeps". He bans that register (21:12 UTC).
 
-## Climb batch 39: run 1 runs
+## Climb batch 39: run 1 landed; its landing steps run
 
-- **Run 1 (39) launched at 23:04 UTC on 2026-12-08**, after the compaction's boot, on the base `d503b733f2` (`main`'s head; its original tree is `690f0eaa69`'s but for one line of `Specification/appendices/changes.tex`), base build `/home/user/fortress-base39`. Its run ID, its args and the check-ins' IDs are in the check-in file, `<scratchpad>/batch39/checkins.txt`. Ten check-ins are armed, 23:50 to 06:35 UTC; the platform's rate limit stopped the rest, so arm more at a later check-in.
+- **Run 1 (39) landed** at `ed7fe1a9a3` (05:24:02 UTC on 2026-12-09), pushed with no hold; the gate green; all four rungs approved, no judge. Two VM restarts (00:26:05 and 04:37:03 UTC, no rollback) killed it; each time it was resumed with `resumeFromRunId` (the check-in file). The run's result: `/tmp/claude-0/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d/tasks/w88wglm8o.output`.
+- **The microGPT walk check:** C4 and the APL program 7 of 7; the Fable C5 stopped after 2 checks, "Ambiguous coercion" at `mr = 0 MAX m0` (`explorations/run-c5/fable/src/MicroGpt.fss:45`), beside rung L's new `MAX` at a sized matrix (`Library/FortressLibrary.fss:3341-3343`, `87057ad27f`). It holds nothing. An Opus probe (05:3x UTC) finds the cause and the fix: report `compile-ladder/plan-39/probes/c5-max/REPORT.md` on its branch `probe-c5-max-2026-12-09`, worktree `/home/user/fortress-c5max`. A fix in C5's vocabulary alone: merge it before run 2's gather; a fix in the library or walk: into run 2 or the next batch.
+- **The landing steps (`references/batch.md`, "The landing"):** 1, the tasks swept; 3, the post-batch review runs (Opus, xhigh, reading only; `explorations/reviews/batch-39-review.md`), launched at 05:3x UTC; 4, the record-landing workflow after the review's commit. Then run 2's preparation by the standing go: `gen39.py --run 2`, `check39.js --run 2 --write`, the scenario checker, its base build at the landing, check-ins, the launch. The review's step 12 checks probe A's section 6 and drafts D1 and D2, and probe B's draft row, against runs 2 to 4.
+- Check-ins: the check-in file; armed to 17:13 UTC, and one at 17:39 UTC after the cap's stop (near 17:35 UTC, 12 h 58 min after the 04:37 UTC start).
 
 ## Before run 1's launch (done)
 
@@ -87,5 +90,5 @@ At his word (22:3x UTC), tasks 1 and 2 run now, before the clear: an Opus Agent-
 - The revival page: https://claude.ai/artifact/8Gg1f2ZRXg462qmhcwx1T5, version 51.
 - Worktrees: `/home/user/fortress-transcripts-blinded` (the backup; never remove it); `/home/user/fortress-base39` (climb batch 39's base build; nobody compiles there); `/home/user/fortress-skills-1207` (the skill writer's, branch `skills-2026-12-08`; reset it to `main` before each task; writer session `4ec4cbea-2de5-49cb-afe6-192e2f70c91c`); `/home/user/fortress-c5f` and `/home/user/fortress-owed` (the day's workers', removable).
 - Push every commit with `git push --atomic origin main main:claude/worker-brief-fable-vnnuv8 main:blinded-fable`, as its own Bash call.
-- The machine's last start: 00:26:05 UTC on 2026-12-09 (a VM restart, no rollback; it killed run 1's rungs G and K and the Fable worker, and both were resumed at 00:27 UTC). The next process stop near 13:24 UTC on 2026-12-09; a check-in at 13:28 UTC resumes what it kills. Check-ins: the check-in file.
+- The machine's last start: 04:37:03 UTC on 2026-12-09 (a VM restart, no rollback; the one before, at 00:26:05 UTC). The next process stop near 17:35 UTC; a check-in at 17:39 UTC resumes what it kills. Check-ins: the check-in file.
 - After any restart: the backup's last line (`.backup.log`), and resume any run that the harness's notice says stopped.
