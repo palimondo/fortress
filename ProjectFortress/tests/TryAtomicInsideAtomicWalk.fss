@@ -1,0 +1,20 @@
+(* A tryatomic block inside an atomic block is a nested transaction: each of its runs in the arms of a parallel for either keeps its update or throws TryAtomicFailure. atomic.tex, section "Atomic Expressions"; transactions.tex, section "Abortable Atomicity". *)
+component TryAtomicInsideAtomicWalk
+export Executable
+
+run(): () = do
+  var c: ZZ32 := 0
+  var failures: ZZ32 := 0
+  atomic do
+    for i <- 1#400 do
+      try
+        tryatomic do c := c + 1 end
+      catch e
+        TryAtomicFailure => atomic do failures := failures + 1 end
+      end
+    end
+  end
+  assert(c + failures, 400, "each tryatomic inside atomic keeps its update or throws TryAtomicFailure")
+end
+
+end

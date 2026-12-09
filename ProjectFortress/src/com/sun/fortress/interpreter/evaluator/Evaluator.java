@@ -17,6 +17,7 @@ import static com.sun.fortress.exceptions.InterpreterBug.bug;
 import static com.sun.fortress.exceptions.ProgramError.error;
 import static com.sun.fortress.exceptions.ProgramError.errorMsg;
 import com.sun.fortress.exceptions.transactions.AbortedException;
+import com.sun.fortress.interpreter.evaluator.transactions.Transaction;
 import com.sun.fortress.interpreter.Driver;
 import com.sun.fortress.interpreter.env.BetterEnv;
 import com.sun.fortress.interpreter.evaluator.tasks.BaseTask;
@@ -216,13 +217,9 @@ public class Evaluator extends EvaluatorBase<FValue> {
     public FValue forTryAtomicExpr(TryAtomicExpr x) {
         final Expr expr = x.getExpr();
         final Evaluator current = new Evaluator(this);
+        // inside a transaction, tryatomic runs its body as a nested transaction, as atomic does
+        final Transaction enclosing = FortressTaskRunner.getTransaction();
         FValue res = FVoid.V;
-        // Inside a transaction tryAtomic is a noop
-        // Why is this?  It seems inconsistent with the rest of our transaction story.  chf
-        if (FortressTaskRunner.inATransaction()) {
-            Evaluator ev = new Evaluator(current.e.extendAt(expr));
-            return expr.accept(ev);
-        }
         try {
             res = FortressTaskRunner.doItOnce(new Callable<FValue>() {
                 public FValue call() {
@@ -233,6 +230,8 @@ public class Evaluator extends EvaluatorBase<FValue> {
             });
         }
         catch (AbortedException ae) {
+            // an abort of the enclosing transaction starts the enclosing block again
+            if (enclosing != null && !enclosing.isActive()) throw new AbortedException(enclosing, "tryatomic inside an aborted transaction");
             FObject f = (FObject) Driver.getFortressLibrary().getRootValue(WellKnownNames.tryatomicFailureException);
             FortressError f_exc = new FortressError(x, e, f);
             throw f_exc;
