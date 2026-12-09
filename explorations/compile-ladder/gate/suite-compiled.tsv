@@ -24,6 +24,7 @@ tests/AsIfCallsWalk.fss	prelude
 tests/AsIfOverloadedMethodWalk.fss	one
 tests/AsIfTupleWalk.fss	one
 tests/AsRR64GetterWalk.fss	one
+tests/AtomicNestedReadsKeptWalk.fss	one
 tests/BadEncloser.fss	one
 tests/BigMinMax.fss	one
 tests/BooleanEquivalenceWalk.fss	one
@@ -41,6 +42,7 @@ tests/ChooseHelperZZ64Walk.fss	one
 tests/ChooseZZ32Walk.fss	prelude
 tests/ChooseZZ64Walk.fss	one
 tests/ChooseZZOutOfRangeWalk.fss	one
+tests/CoercedTieGenericInstanceWalk.fss	one
 tests/CoercionBindRungC.fss	one
 tests/CoercionGenericFnRungC.fss	one
 tests/CoercionGenericTraitRungC.fss	prelude
@@ -128,6 +130,7 @@ tests/LocalFunctionCaptureWalk.fss	prelude
 tests/LocalFunctionGenericContextWalk.fss	prelude
 tests/LocalFunctionRecursiveWalk.fss	prelude
 tests/LocalFunctionValueWalk.fss	prelude
+tests/LocalRevertsInAtomicWalk.fss	one
 tests/MapExprTest.fss	one
 tests/MaybeIsNothingWalk.fss	one
 tests/MethodStaticArgInference.fss	one
@@ -179,6 +182,7 @@ tests/ObjectFieldShadowing.fss	prelude
 tests/OpenRangeInferredIndexWalk.fss	one
 tests/OverloadConstructor1.fss	one
 tests/OverloadSingleParamUnbounded.fss	one
+tests/OverloadTwoBoundsClosedTraitExclusionWalk.fss	one
 tests/OverloadWithSuperExcludes.fss	one
 tests/OverloadZZ32BesideUserTraitWalk.fss	prelude
 tests/OverloadedGenericValueBoundWalk.fss	prelude
@@ -232,7 +236,6 @@ tests/WhereBoundOverloadWalk.fss	prelude
 tests/XXXAbstractMethodGenericBodyWalk.fss	prelude
 tests/XXXArrowCoercionFnArgument.fss	one
 tests/XXXAsIfBoundWalk.fss	prelude
-tests/XXXAtomicNestedReadsKeptWalk.fss	prelude
 tests/XXXCoercionOwnStaticRungK.fss	prelude
 tests/XXXCoercionReturnRungC.fss	one
 tests/XXXCoercionStaticNarrowRungC.fss	prelude
@@ -257,6 +260,7 @@ tests/XXXInferThroughBoundWalk.fss	prelude
 tests/XXXInferUntypedLambdaResultWalk.fss	prelude
 tests/XXXInitializerCallReadsLaterMutableWalk.fss	prelude
 tests/XXXNatSizeExclusionWalk.fss	prelude
+tests/XXXNumeralAtFnExprReturnWalk.fss	one
 tests/XXXNumeralBesideAnyWalk.fss	one
 tests/XXXNumeralJoinQuotientWalk.fss	one
 tests/XXXOprParamMethodWalk.fss	one
