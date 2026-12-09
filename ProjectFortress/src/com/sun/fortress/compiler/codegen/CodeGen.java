@@ -1381,22 +1381,32 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     /*
      * The parameter types of the dotted method f at the instance inst, as a type descriptor in
      * which f's own static parameters are named by their places, so that two declarations of
-     * one method compare equal whatever they name their static parameters; null where f has a
-     * static parameter that is not a type.
+     * one method compare equal whatever they name their static parameters, followed by the
+     * bounds of those static parameters, Any left out, so that two declarations whose static
+     * parameters have other bounds, which overload each other (P-45), compare unequal; null
+     * where f has a static parameter that is not a type.
      */
     private String parameterTypesAtInstance(Functional f, StaticTypeReplacer inst) {
         Span span = NodeUtil.getSpan(f.name());
         Type t = NodeUtil.getParamType(f.parameters(), span);
         List<StaticParam> sps = f.staticParameters();
+        StringBuilder bounds = new StringBuilder();
         if (!sps.isEmpty()) {
             List<StaticArg> places = new ArrayList<StaticArg>();
             for (int i = 0; i < sps.size(); i++) {
                 if (!(sps.get(i).getKind() instanceof com.sun.fortress.nodes.KindType)) return null;
                 places.add(NodeFactory.makeTypeArg(NodeFactory.makeVarType(span, Naming.UP_INDEX + "place" + i)));
             }
-            t = new StaticTypeReplacer(sps, places).replaceIn(t);
+            StaticTypeReplacer byPlace = new StaticTypeReplacer(sps, places);
+            t = byPlace.replaceIn(t);
+            for (int i = 0; i < sps.size(); i++) {
+                bounds.append(';').append(i).append(':');
+                for (BaseType b : sps.get(i).getExtendsClause())
+                    if (!(b instanceof com.sun.fortress.nodes.AnyType))
+                        bounds.append(NamingCzar.jvmTypeDesc(inst.replaceIn(byPlace.replaceIn(b)), thisApi(), false)).append(',');
+            }
         }
-        return NamingCzar.jvmTypeDesc(inst.replaceIn(t), thisApi(), false);
+        return NamingCzar.jvmTypeDesc(inst.replaceIn(t), thisApi(), false) + bounds;
     }
 
     /*
