@@ -597,8 +597,17 @@ abstract public class BaseEnv implements Environment, Iterable<String> {
         return (FunctionClosure) getLeafValue(s);
     }
 
+    /** The cell of a mutable variable: a local's that one thread alone reaches takes no transaction bookkeeping where it is declared. */
+    private ReferenceCell variableCell(String str, FType ft, FValue f2) {
+        return UncapturedLocals.isUncaptured(within, str) ? new ReferenceCell.Local(ft, f2) : new ReferenceCell(ft, f2);
+    }
+
+    private ReferenceCell variableCell(String str, FType ft) {
+        return UncapturedLocals.isUncaptured(within, str) ? new ReferenceCell.Local(ft) : new ReferenceCell(ft);
+    }
+
     public void putVariable(String str, FValue f2) {
-        putValue(str, new ReferenceCell(FTypeTop.ONLY, f2));
+        putValue(str, variableCell(str, FTypeTop.ONLY, f2));
     }
 
     public void putVariablePlaceholder(String str) {
@@ -611,11 +620,11 @@ abstract public class BaseEnv implements Environment, Iterable<String> {
 
     public void putVariable(String str, FValue f2, FType ft) {
         // a function with static parameters is received at the variable's arrow type
-        putValue(str, new ReferenceCell(ft, Fcn.received(ft, f2)));
+        putValue(str, variableCell(str, ft, Fcn.received(ft, f2)));
     }
 
     public void putVariable(String str, FType ft) {
-        putValue(str, new ReferenceCell(ft));
+        putValue(str, variableCell(str, ft));
     }
 
     public Environment genericLeafEnvHack(Environment genericEnv) {
