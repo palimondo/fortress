@@ -625,6 +625,23 @@ object NumeralConversion {
     case _ => false
   }
 
+  /**
+   * Whether the numeral is exact at u, RR64 or RR32: an integer, or a numeral
+   * with a radix point and no fraction, of at most 53 or 24 bits.
+   */
+  def exactFloat(e: Expr, u: Type): Boolean = {
+    val bits = numberTarget(u).map(_.getName.getText) match {
+      case Some("RR64") => 53
+      case Some("RR32") => 24
+      case _ => return false
+    }
+    e match {
+      case i: IntLiteralExpr => i.getIntVal.abs.bitLength <= bits
+      case f: FloatLiteralExpr => f.getNumerator.signum == 0 && f.getIntPart.abs.bitLength <= bits
+      case _ => false
+    }
+  }
+
   def numberTarget(u: Type): Option[TraitType] = u match {
     case t: TraitSelfType => numberTarget(t.getNamed)
     case t: TraitType if t.getArgs.isEmpty && numberTargetNames(t.getName.getText) && libraryType(t) => Some(t)
@@ -711,6 +728,25 @@ object NumeralConversion {
     case "RR64" if v.doubleValue.isInfinite => Some(name)
     case "RR32" if v.floatValue.isInfinite => Some(name)
     case _ => None
+  }
+
+  /**
+   * The refusals of each numeral with a radix point that the checked
+   * component leaves at its own type, where nothing fixes one, so that it is
+   * its default, RR64, and that rounds to an infinity there: a numeral
+   * converts into its default by the conversion of a typed place, which
+   * refuses it (P-173). A numeral that a coercion converts is the coercion's.
+   */
+  def infiniteDefaults(c: Component): List[(Node, String)] = {
+    val refusals = scala.collection.mutable.ListBuffer[(Node, String)]()
+    (c: Node).accept(new NodeDepthFirstVisitor_void {
+      override def forTraitCoercionInvocation(x: TraitCoercionInvocation): scala.Unit = ()
+      override def forFloatLiteralExprOnly(x: FloatLiteralExpr): scala.Unit =
+        if (toOption(x.getInfo.getExprType).exists(com.sun.fortress.compiler.Types.isRadixPointNumeralType))
+          roundsToInfinity(new java.math.BigDecimal(x.getIntPart), "RR64").foreach(name =>
+            refusals += ((x, "The numeral %s rounds to infinity in %s.".format(x.getText, name))))
+    })
+    refusals.toList
   }
 
   /**
