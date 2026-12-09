@@ -1,0 +1,20 @@
+(* A typed binding whose declared type is a supertype of a call's declared return type fixes a static argument that only the return type mentions, so that the instance returns a subtype of it (inference.tex, section "The Static Arguments of a Call"). *)
+component XXXExpectedTypeSupertypeWalk
+export Executable
+
+trait Tr[\T\] end
+object BoxK[\T\](v: T) extends Tr[\T\] end
+wrapK[\T\](x: T): BoxK[\T\] = BoxK[\T\](x)
+
+isK64(b: Any): Boolean =
+  typecase b of
+    BoxK[\ZZ64\] => true
+    else => false
+  end
+
+run(): () = do
+    a: Tr[\ZZ64\] = wrapK(3)
+    assert(isK64(a), "wrapK(3) at Tr[ZZ64] instantiates wrapK at ZZ64")
+end
+
+end
