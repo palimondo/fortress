@@ -46,6 +46,7 @@ tests/CoercionGenericTraitRungC.fss	prelude
 tests/CoercionMostSpecificRungC.fss	one
 tests/CoercionRedispatchRungC.fss	one
 tests/CoercionSpecTableRungC.fss	prelude
+tests/CoercionTupleOverload.fss	one
 tests/ColonOperator.fss	one
 tests/ComparisonAtNaNWalk.fss	one
 tests/ComparisonLazyLexico.fss	one
@@ -71,10 +72,12 @@ tests/DivPrecedence.fss	prelude
 tests/ExclusionArrayScalarLibraryShapeWalk.fss	one
 tests/ExclusionVectorScalarWalk.fss	one
 tests/ExitOutOfAtomicWalk.fss	prelude
+tests/ExpectedTypeFixMethodField.fss	one
 tests/ExtendsGenericAtAnyWalk.fss	prelude
 tests/FixedWidthOverflowRungB.fss	prelude
 tests/FlatStringSplit.fss	one
 tests/FloatNextUpSignedZeroWalk.fss	one
+tests/FoldedQuotientAtRR64Walk.fss	one
 tests/ForbidClauseWalk.fss	prelude
 tests/FunctionalMethodMeetProvided.fss	prelude
 tests/GS0.fss	one
@@ -109,6 +112,7 @@ tests/ImportedCoverMeetRuleWalk.fss	one
 tests/InferContravariantWalk.fss	prelude
 tests/InferLoneBoundWalk.fss	prelude
 tests/InferLoneUnboundedWalk.fss	prelude
+tests/InferTupleMixedWidthsWalk.fss	prelude
 tests/InferUnfixedBoundWalk.fss	one
 tests/InferredIntegerBindingWalk.fss	one
 tests/InferredStringStaticArgWalk.fss	prelude
@@ -155,6 +159,8 @@ tests/NumeralDispatchCacheWalk.fss	one
 tests/NumeralEqualsNumberWalk.fss	one
 tests/NumeralFoldWalk.fss	one
 tests/NumeralGenericOwnTypeWalk.fss	one
+tests/NumeralJoinNarrowestWalk.fss	one
+tests/NumeralListDisplayDeclaredWalk.fss	one
 tests/NumeralMinusOnceWalk.fss	one
 tests/NumeralMostSpecificWalk.fss	one
 tests/NumeralTest.fss	one
@@ -165,6 +171,7 @@ tests/NumeralTypeStaticArgumentWalk.fss	one
 tests/NumeralTypeTypecaseWalk.fss	one
 tests/NumeralTypeVariableTypeWalk.fss	one
 tests/NumeralTypeWrittenWalk.fss	one
+tests/NumeralVarargsConvertsWalk.fss	one
 tests/NumeratorPerType.fss	one
 tests/ObjectFieldShadowing.fss	prelude
 tests/OpenRangeInferredIndexWalk.fss	one
@@ -225,11 +232,13 @@ tests/XXXCoercionOwnStaticRungK.fss	prelude
 tests/XXXCoercionReturnRungC.fss	one
 tests/XXXCoercionStaticNarrowRungC.fss	prelude
 tests/XXXCoercionStaticRungC.fss	prelude
-tests/XXXCoercionTupleOverloadRungC.fss	one
 tests/XXXComprisesCoverNestedWalk.fss	prelude
 tests/XXXDispatchTwoCommonParentsWalk.fss	prelude
 tests/XXXExitThroughCatchWalk.fss	prelude
-tests/XXXExpectedTypeFixRungT.fss	one
+tests/XXXExpectedTypeFieldSetterWalk.fss	one
+tests/XXXExpectedTypeSupertypeWalk.fss	one
+tests/XXXExpectedTypeThroughIfWalk.fss	one
+tests/XXXExpectedTypeTupleElementWalk.fss	one
 tests/XXXGenericMethodBesidePlainAtTraitWalk.fss	one
 tests/XXXGenericMethodBoundUnimportedApiWalk.fss	one
 tests/XXXGenericMethodReceiverEqualDomainWalk.fss	one
@@ -245,11 +254,13 @@ tests/XXXInferUntypedLambdaResultWalk.fss	prelude
 tests/XXXInitializerCallReadsLaterMutableWalk.fss	prelude
 tests/XXXNatSizeExclusionWalk.fss	prelude
 tests/XXXNumeralBesideAnyWalk.fss	one
+tests/XXXNumeralJoinQuotientWalk.fss	one
 tests/XXXOprParamMethodWalk.fss	one
 tests/XXXReductionDeclaredTypeMethodWalk.fss	one
 tests/XXXSubscriptAssignTupleIndexWalk.fss	one
 tests/XXXTopLevelVarForwardRead.fss	prelude
 tests/XXXTraitBoundGenericMethod.fss	prelude
+tests/XXXTupleAssignNumeralsWalk.fss	one
 tests/XXXUnwrittenEmptyFloatSumUntypedWalk.fss	one
 tests/XXXVarargsBesidePlainWalk.fss	one
 tests/XXXWhereVariableMemberWalk.fss	prelude
