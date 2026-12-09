@@ -8,6 +8,13 @@
 
 **Write this note and the held list in the register:** short sentences, active voice, a person or a named thing as the subject. No Claudisms: no clause that makes a thing the subject of an abstract verb, such as "whose report the record keeps". He bans that register (21:12 UTC).
 
+## His word of 15:07:33 UTC on 2026-12-09
+
+- **P-30:** "You can bump the 1 minute limit to 2 minutes for the 3 checks. You know that its purpose is to spot major performance regressions." Written into P-30, with P-29 and P-87 naming three programs (`a45196894e`); the manual and the script follow (`9ae1a6f08b`).
+- **Open, put to him at 15:1x UTC:** his suggestion to time each of the three checks against its own last run ("Maybe we should be timing them individually and like considering their performance, that each of them runs approximately like it ran last time."). The record's purpose of the check differs from his recollection, and his ruling of 2026-10-23 ruled out timing walk; the coordinator gave him the source's words.
+- **R-996's fix:** "so let's make it the next one, run 3, if possible. And if not, then the very next one." Into run 3's amendment, with `tests/Array2SliceAtNonzeroBase.fss` back on the compiled list once the order is deterministic; else climb batch 40.
+- **His standing go for climb batch 40:** "After the run 3 lands, I want you to prepare the next climb batch 40 according to our standing priorities. You are go for planning, review and launching R40 on your own after run 39 is fully finished. I mean climb 39 with all its parts." So: after run 3 lands, plan climb batch 40 toward PLAN's next target (the planner, xhigh; the Fable review); launch it on his go given here once run 4 has landed and its landing steps are done. Probe A's and probe B's reports and the review's routed items feed its planner.
+
 ## Climb batch 39: run 2 (39b) landed; its landing steps run
 
 - **Run 2 (39b) landed** at `2f1b01c2d1` (15:02:46 UTC on 2026-12-09), pushed, no hold; all four rungs approved; the first gate red at step 7 on `tests/Array2SliceAtNonzeroBase.fss` (`AbstractMethodError`, read by the judges as R-996's identity-hash order between two bridges); the repair took it off the compiled list (`66b35e8bc4`); the second gate green; microGPT's three walk checks 7 of 7. The coordinator doubts the removal against P-103, P-125 and P-180: the review judges it. The run's result: `/tmp/claude-0/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d/tasks/wo78boea4.output`.
