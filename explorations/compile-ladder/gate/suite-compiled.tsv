@@ -102,6 +102,7 @@ tests/GenericMethodBoundRedeclaredThroughApiWalk.fss	one
 tests/GenericMethodBoundSameNameWalk.fss	one
 tests/GenericMethodOverloadArity.fss	prelude
 tests/GenericMethodOverloadSetWalk.fss	prelude
+tests/GenericMethodWrittenBoundsWalk.fss	one
 tests/GenericOverloadBoundsApart.fss	one
 tests/GenericOverloadStaticArgKindsWalk.fss	prelude
 tests/GenericPairExcludesTogetherWalk.fss	prelude
@@ -245,7 +246,6 @@ tests/XXXGenericMethodBoundUnimportedApiWalk.fss	one
 tests/XXXGenericMethodReceiverEqualDomainWalk.fss	one
 tests/XXXGenericMethodSharedKeyMeetWalk.fss	one
 tests/XXXGenericMethodTraitWhereWalk.fss	prelude
-tests/XXXGenericMethodWrittenBoundsWalk.fss	one
 tests/XXXGenericPairWhereExcludesTogetherWalk.fss	prelude
 tests/XXXImportedCoverExportedWalk.fss	one
 tests/XXXInferAboveBoundMentionsParamWalk.fss	prelude

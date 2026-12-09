@@ -1,5 +1,5 @@
 (* A dotted call that writes the static argument of a generic method declared in a trait and again in its subtrait at another bound runs the most specific declaration whose bound holds the argument, whatever the order of the object's supertraits. *)
-component XXXGenericMethodWrittenBoundsWalk
+component GenericMethodWrittenBoundsWalk
 export Executable
 
 trait A

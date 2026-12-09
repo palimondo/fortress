@@ -3062,6 +3062,14 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
      * f's declared domain is a subtype of g's.  A symbolic instance's domain
      * is its declared domain, each static parameter standing for itself.
      */
+    /**
+     * The declared domain of the method f lies strictly inside that of the
+     * method g (methodDeclaredBelow).
+     */
+    boolean declaredStrictlyBelow(SingleFcn f, SingleFcn g) {
+        return methodDeclaredBelow(f, g) && !methodDeclaredBelow(g, f);
+    }
+
     private boolean methodDeclaredBelow(SingleFcn f, SingleFcn g) {
         List<SingleFcn> key = Useful.<SingleFcn>list(f, g);
         Boolean b = methodDeclaredBelowMemo.get(key);
