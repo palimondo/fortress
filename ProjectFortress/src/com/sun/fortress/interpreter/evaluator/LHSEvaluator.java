@@ -89,10 +89,17 @@ public class LHSEvaluator extends NodeAbstractVisitor<Voidoid> {
 
     /**
      * The declared type of the variable that the left-hand side lhs of an
-     * assignment names, as forVarRef reads it; null where lhs is not a
-     * variable or has no declared type.
+     * assignment names, as forVarRef reads it, or of the field of an object
+     * that LHSToLValue has evaluated, as forFieldRefCommon assigns it; null
+     * where lhs is neither or has no declared type.
      */
     static FType assignedType(Evaluator evaluator, Lhs lhs) {
+        if (lhs instanceof FieldRef) {
+            FieldRef f = (FieldRef) lhs;
+            if (!(f.getObj() instanceof _WrappedFValue) || !(f.getField() instanceof Id)) return null;
+            FValue o = ((_WrappedFValue) f.getObj()).getFValue();
+            return o instanceof FObject ? ((FObject) o).getSelfEnv().getVarTypeNull(((Id) f.getField()).getText()) : null;
+        }
         if (!(lhs instanceof VarRef)) return null;
         VarRef x = (VarRef) lhs;
         try {

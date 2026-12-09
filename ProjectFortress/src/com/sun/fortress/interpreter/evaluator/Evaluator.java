@@ -132,8 +132,8 @@ public class Evaluator extends EvaluatorBase<FValue> {
         LHSToLValue getLValue = new LHSToLValue(this);
         List<? extends Lhs> lhses = getLValue.inParallel(x.getLhs());
         int lhsSize = lhses.size();
-        // an assignment to one variable of a declared type evaluates its value at that type
-        FType assigned = possOp.isNone() && x.getLhs().size() == 1 ? LHSEvaluator.assignedType(this, x.getLhs().get(0)) : null;
+        // an assignment to one variable or field of a declared type evaluates its value at that type
+        FType assigned = possOp.isNone() && lhsSize == 1 ? LHSEvaluator.assignedType(this, lhses.get(0)) : null;
         FValue rhs = assigned != null && !unwrittenAtTail(x.getRhs()) ? evalAt(x.getRhs(), assigned) : x.getRhs().accept(this);
 
         if (possOp.isSome()) {
