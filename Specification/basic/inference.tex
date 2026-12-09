@@ -174,7 +174,12 @@ revival decided on 9~October 2026 that an argument that is itself a call with
 inferred static arguments has the parameter type of each declaration
 of the enclosing call in turn where the enclosing call is not accepted without
 it, since the static arguments of a call ``are statically inferred from the
-context of the function call'' (\secref{idn-ref}).}
+context of the function call'' (\secref{idn-ref}).
+Its text before 9~December 2026 instantiated that parameter type by the
+arguments not so typed and the expected type of the enclosing call alone; the
+revival decided on 8~December 2026, reading its decision of 9~October 2026,
+that where no declaration is then applicable the types of the arguments so
+typed that are calls instantiate it too.}
 The return type of the instance that the steps above find must be a subtype of
 the expected type.
 If they find no such instance, the static arguments are inferred again without

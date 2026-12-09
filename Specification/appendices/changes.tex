@@ -2620,6 +2620,17 @@ whose type parameter the numeral fixes.
 A reversal of the third revision would take the argument of a call out of the
 list of contexts and back into the item, and take out the paragraph after the
 list, and the compiled type checker would refuse those calls again.
+The third revision's clause on the arguments so typed that are calls follows
+the revival's decision of 8~December 2026, which reads its decision of
+9~October 2026 as unifying the inference of static arguments across contexts:
+a generic function passed at a parameter of arrow type beside an argument that
+is a call, as \EXP{\VAR{app}(\VAR{half}, \VAR{same}(b))}, takes its static
+arguments from that argument's type, as it does beside a variable of that
+type, as \EXP{\VAR{app}(\VAR{half}, b)}; the compiled type checker refused
+the first (row~1339 of the revival's gap ledger).
+The alternative not taken was to keep the refusal, so that the program writes
+the static arguments of the function that it passes; a reversal would take
+the clause out, and the compiled type checker would refuse that call again.
 The fourth revision follows the sentence that the static arguments of an
 identifier reference that denotes a polymorphic function ``are statically
 inferred from the context of the function call'' (\secref{idn-ref}): where
@@ -2647,7 +2658,9 @@ and, for the third, in
 \nolinkurl{explorations/compile-ladder/rung-argument-context/REPORT.md} and
 \nolinkurl{explorations/reviews/argument-context-probe.md},
 and, for the fourth, in
-\nolinkurl{explorations/compile-ladder/rung-static-argument-inferred/REPORT.md}
+\nolinkurl{explorations/compile-ladder/rung-static-argument-inferred/REPORT.md},
+and, for the third revision's clause on calls, in
+\nolinkurl{explorations/compile-ladder/rung-checker-c5-forms/REPORT.md}
 in the revival's repository.
 \item[Effect] The compiled type checker gives these contexts their expected
 types: it checks a clause of an \KWD{if} expression without an \KWD{else}
@@ -2669,6 +2682,11 @@ it now accepts \EXP{\VAR{takes}(\VAR{mk}())} and
 \EXP{\VAR{takes}(\VAR{wrap}(3))} above, and such an argument of a generic
 declaration, of a method, of an operator or of a constructor, at any depth of
 nesting.
+Where no declaration is then applicable, it instantiates a generic
+declaration's parameter types also by the types of the arguments so typed that
+are calls, as they are typed without an expected type, so that it accepts
+\EXP{\VAR{app}(\VAR{half}, \VAR{same}(b))} above; until 9~December 2026 it
+refused it (row~1339).
 Where two declarations, neither more specific than the other, accept the
 enclosing call with the argument so typed, it reports the call as not
 applicable to the argument typed without an expected type, as the paragraph
