@@ -1321,10 +1321,12 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * m that dumpOverloadedMethodChaining writes in the class of m's type.  Where m is tt's own,
      * that pass has written the bridge from each declaration that tt inherits as its supertraits
      * provide them, but not from one that a declaration of a type between replaces, as Indexed's
-     * map replaces Generator's for ReadableArray, whose class does not extend Indexed's.  Two kinds:
-     * the generic narrowing finder, where d and m have static parameters of their own and m's
-     * finder has another name; and the bridge that joins a tuple's elements, where d takes at
-     * tt's instance as one value the tuple whose elements m takes (joinsTupleElements).  viaFirst
+     * map replaces Generator's for ReadableArray, whose class does not extend Indexed's.  Three
+     * kinds: the generic narrowing finder, where d and m have static parameters of their own and
+     * m's finder has another name; the bridge that joins a tuple's elements, where d takes at
+     * tt's instance as one value the tuple whose elements m takes (joinsTupleElements); and the
+     * plain narrowing bridge, where m narrows d's return type (narrowsReturnType), as Array1's
+     * opr[_:TrivialOpenRange] narrows Indexed's and ReadableArray's.  viaFirst
      * holds the declarations of the first supertrait and of the types above it, whose classes'
      * bridges tt's class inherits.  Each bridge where no method of the class has its name and
      * descriptor (CodeGenClassWriter).
@@ -1371,12 +1373,33 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                 if (generic) {
                     if (!genericMethodName(df, Naming.NO_SELF).equals(genericMethodName(mf, Naming.NO_SELF)))
                         genericNarrowingFinder(tt, df, mf);
-                } else if (joinsTupleElements(df, d._2(), mf))
+                } else if (joinsTupleElements(df, d._2(), mf) ||
+                           narrowsReturnType(df, d._2(), mf, lowest._2()))
                     generateForwardingFor(df, mf, false, d._2(),
                                           typeAnalyzer.equiv(lowest._3(), tt) ? null : lowest._2(), tt, tt, true);
             }
         }
         cw.endBridges();
+    }
+
+    /*
+     * Whether the dotted method func, at the instance inst, narrows the return type of the
+     * dotted method super_func, at super_inst, at the same parameter types: neither has static
+     * parameters of its own, and each answers a trait type, func's a strict subtype of
+     * super_func's, of another name, so that their methods' descriptors differ at every
+     * instance.  So ReadableArray's opr[_:TrivialOpenRange]: ReadableArray[\E,I\] narrows
+     * Indexed's, which answers Indexed[\E,I\].
+     */
+    private boolean narrowsReturnType(Functional super_func, StaticTypeReplacer super_inst,
+                                      Functional func, StaticTypeReplacer inst) {
+        if (!super_func.staticParameters().isEmpty() || !func.staticParameters().isEmpty() ||
+            super_func.getReturnType().isNone() || func.getReturnType().isNone())
+            return false;
+        Type from = super_inst.replaceIn(super_func.getReturnType().unwrap());
+        Type to = inst.replaceIn(func.getReturnType().unwrap());
+        return from instanceof TraitType && to instanceof TraitType &&
+            !((TraitType) from).getName().getText().equals(((TraitType) to).getName().getText()) &&
+            typeAnalyzer.lteq(to, from) && !typeAnalyzer.lteq(from, to);
     }
 
     /*
