@@ -792,6 +792,8 @@ public class Evaluator extends EvaluatorBase<FValue> {
             }
             return res;
         }
+        FValue q = quotientAt(e, expected);
+        if (q != null) return q;
         if (expectedCall(e)) {
             // the call's value is expected at the type: its static arguments are inferred with it too
             Evaluator ev = new Evaluator(this);
@@ -816,6 +818,22 @@ public class Evaluator extends EvaluatorBase<FValue> {
      */
     private boolean expecting(HasAt loc) {
         return expectedType != null && loc == expectedAt;
+    }
+
+    /**
+     * The value of a quotient of two integer numerals that the fold left as
+     * written, as 7/2, at the expected type t where t is the library's RR64
+     * or RR32: its exact value rounded once there (literals.tex, "Literals");
+     * null otherwise, where it is evaluated as written, a QQ.
+     */
+    private static FValue quotientAt(Expr e, FType t) {
+        if (!(e instanceof OpExpr)) return null;
+        OpExpr o = (OpExpr) e;
+        IdOrOp op = o.getOp().getOriginalName();
+        if (!(op instanceof Op) || !((Op) op).getText().equals("/") || o.getArgs().size() != 2) return null;
+        Expr n = o.getArgs().get(0), d = o.getArgs().get(1);
+        if (!(n instanceof IntLiteralExpr) || !(d instanceof IntLiteralExpr)) return null;
+        return Numerals.quotientAt(t, ((IntLiteralExpr) n).getIntVal(), ((IntLiteralExpr) d).getIntVal());
     }
 
     /**

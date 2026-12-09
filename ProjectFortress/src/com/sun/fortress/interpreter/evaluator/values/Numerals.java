@@ -617,6 +617,29 @@ public final class Numerals {
     }
 
     /**
+     * The quotient num/den of two integer numerals that the fold left as
+     * written, at t where t is the library's RR64 or RR32: its exact value
+     * rounded once there (literals.tex, "Literals"); null at any other type,
+     * for a zero denominator and for one that no int holds.
+     */
+    public static FValue quotientAt(FType t, BigInteger num, BigInteger den) {
+        String n = t.getName();
+        boolean r64 = n.equals("RR64") && t == libraryType("RR64");
+        boolean r32 = n.equals("RR32") && t == rr32Type();
+        if (!r64 && !r32) return null;
+        if (den.signum() == 0 || den.abs().compareTo(INT_MAX) > 0) return null;
+        boolean neg = num.signum() * den.signum() < 0;
+        BigInteger mag = num.abs();
+        int d = den.abs().intValue();
+        if (r64) {
+            double x = simpleDoubleArith.numeralToDouble(mag, d, 1);
+            return FFloat.make(neg ? -x : x);
+        }
+        float f = simpleDoubleArith.numeralToFloat(mag, d, 1);
+        return FRR32.make(neg ? -f : f);
+    }
+
+    /**
      * The value a function declared with the return type range answers, where
      * its body's value is v: a numeral converted where range fixes a type, as
      * a binding converts it, and refused there where it does not convert;
