@@ -1,0 +1,16 @@
+(* Under the one library's selection, at most two by one elements of a rank-2 left range answer the full range of that extent from its start, as walk answers it. *)
+component OneLibraryRunRangeAtMost
+export Executable
+
+run(): () = do
+  r = ((0,0)#).atMost(2,1)
+  start: (ZZ32, ZZ32) = (0,0)
+  finish: (ZZ32, ZZ32) = (1,0)
+  extent: (ZZ32, ZZ32) = (2,1)
+  assert(r.left.get = start, "ranges.tex, section \"Ranges\": at most (2,1) elements of the left range (0,0)# start at (0,0)")
+  assert(r.right.get = finish, "ranges.tex, section \"Ranges\": at most (2,1) elements of the left range (0,0)# end at (1,0)")
+  assert(r.extent.get = extent, "ranges.tex, section \"Ranges\": at most (2,1) elements of the left range (0,0)# have the extent (2,1)")
+  println("PASS")
+end
+
+end

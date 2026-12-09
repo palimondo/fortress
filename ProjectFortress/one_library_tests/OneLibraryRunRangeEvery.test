@@ -1,0 +1,5 @@
+# The program that takes every element backwards of a rank-2 left range runs and passes its checks.
+tests=OneLibraryRunRangeEvery
+link
+run
+run_out_contains=PASS

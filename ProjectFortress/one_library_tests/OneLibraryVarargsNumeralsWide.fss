@@ -1,0 +1,24 @@
+(* A generic varargs call whose numerals meet at ZZ64 passes each numeral as a ZZ64. *)
+component OneLibraryVarargsNumeralsWide
+export Executable
+
+kind(x: Any): String = typecase x of
+    ZZ64 => "ZZ64"
+    ZZ32 => "ZZ32"
+    else => "other"
+  end
+
+vg[\T\](c: String, xs: T...): String = c || " " || kind(xs[0]) || " " || kind(xs[1])
+
+firstOf[\T\](xs: T...): T = xs[0]
+
+run(): () = do
+  assert(vg("c", 1, 3000000000) = "c ZZ64 ZZ64", "both numerals of a call at ZZ64 are ZZ64 values; inference.tex, section A Numeral Whose Conversions Tie")
+  e: ZZ64 = 1
+  f = firstOf(1, 3000000000)
+  assert(kind(f) = "ZZ64", "the first numeral of a call at ZZ64 is a ZZ64")
+  assert(f = e, "the first numeral of a call at ZZ64 is 1")
+  println("PASS")
+end
+
+end

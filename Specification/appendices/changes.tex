@@ -2311,7 +2311,7 @@ the revival's gap ledger).
 It is also the Java programming language's type for an integer literal.
 Both implementations make a \KWD{nat} or \KWD{int} parameter used as a value a
 \EXP{\mathbb{Z}32} (\secref{revival-numerals}), the interpreter one whose size
-is below $2^{31}$ (row~962 of the revival's gap ledger), where the compiled type
+is below $2^{31}$ (row~387 of the revival's gap ledger), where the compiled type
 checker gave it the type of a numeral before 8~November 2026, so an \KWD{int}
 parameter is read as a \KWD{nat} parameter is; on the Java
 Virtual Machine the length and the indices of an array are 32-bit integers.
@@ -5706,13 +5706,10 @@ text gives the second (row~1017 of the revival's gap ledger; the expected
 failure \nolinkurl{ProjectFortress/tests/XXXNumeralBesideTypeParameterWalk.fss}
 asserts the second).
 The implementations depart from the text in these further ways, each with its
-row of the revival's gap ledger: at a place whose type names a type parameter of its
-generic declaration, as \EXP{m()\COLON\TYP{Gen}\llbracket{}T\rrbracket = 3} in
-\EXP{\KWD{object}\;\TYP{Box}\llbracket{}T\rrbracket}, the compiled code applies
-the coercion at each evaluation of the place (row~957); where a \KWD{nat} or \KWD{int}
+row of the revival's gap ledger: where a \KWD{nat} or \KWD{int}
 parameter of $2^{31}$ or more, other than one of a numeral type's four numbers,
-is used as a value, the compiled path stops with an error that no \KWD{catch}
-sees, and the interpreter makes it a \EXP{\mathbb{Z}64} (row~962); and both
+is used as a value, the interpreter makes it a \EXP{\mathbb{Z}64} (row~387),
+where the compiled path raises \TYP{IntegerOverflow}; and both
 leave an expression of numerals alone
 as written where the form of its result needs a prefix \EXP{-} or a \EXP{/}
 that its component writes nowhere (row~956).

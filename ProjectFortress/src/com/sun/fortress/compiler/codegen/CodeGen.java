@@ -303,6 +303,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * One list for the component, shared by every nested code generator.
      */
     private List<NumeralCoercionSite> numeralCoercionSites;
+    /* The number of places of a numeral whose type names a type variable, over the component. */
+    private int[] genericNumeralPlaces;
     
     
     /**
@@ -442,6 +444,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         this.initializedStaticFields_TO = c.initializedStaticFields_TO;
         this.initializedInstanceFields_O = c.initializedInstanceFields_O;
         this.numeralCoercionSites = c.numeralCoercionSites;
+        this.genericNumeralPlaces = c.genericNumeralPlaces;
       
         this.component = c.component;
         this.ci = c.ci;
@@ -456,6 +459,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         localFunctionNames = new HashSet<String>();
         closureClassNames = new HashSet<String>();
         numeralCoercionSites = new ArrayList<NumeralCoercionSite>();
+        genericNumeralPlaces = new int[1];
         packageAndClassName = NamingCzar.javaPackageClassForApi(c.getName());
         String dotted = NamingCzar.javaPackageClassForApi(c.getName(), ".");
         JarOutputStream jos;
@@ -1276,6 +1280,31 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     }
 
     /*
+     * The declarations of a bridge's candidates in the order of their places, file then line
+     * then column, and then of the types that provide them, as the checker takes a tie's
+     * candidates: so that where two candidates tie, the bridge that a compile writes follows
+     * the source, and no identity hash of the JVM, which orders the set that holds them.
+     */
+    private static List<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> byPlace(Iterable<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> decls) {
+        List<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> out = new ArrayList<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>();
+        for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> d : decls) out.add(d);
+        Collections.sort(out, PLACE_ORDER);
+        return out;
+    }
+
+    private static final Comparator<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> PLACE_ORDER = new Comparator<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>() {
+        public int compare(scala.Tuple3<Functional, StaticTypeReplacer, TraitType> a, scala.Tuple3<Functional, StaticTypeReplacer, TraitType> b) {
+            Span sa = a._1().getSpan();
+            Span sb = b._1().getSpan();
+            int c = sa.getFileName().compareTo(sb.getFileName());
+            if (c == 0) c = Integer.compare(sa.getBegin().getLine(), sb.getBegin().getLine());
+            if (c == 0) c = Integer.compare(sa.getBegin().column(), sb.getBegin().column());
+            if (c == 0) c = a._3().toString().compareTo(b._3().toString());
+            return c;
+        }
+    };
+
+    /*
      * For each declaration that an override of a type above the trait or object tt keeps tt
      * from inheriting, where tt's class does not inherit the bridge of the class of the type
      * that declares the override, as it does through its first supertrait: a method at the
@@ -1295,14 +1324,25 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         Set<Functional> bridged = Collections.newSetFromMap(new java.util.IdentityHashMap<Functional, Boolean>());
         Map<Functional, StaticTypeReplacer> instances = null;
         /* Each bridge where no method of the class has its name and descriptor (CodeGenClassWriter). */
+        /* Where two overrides keep one declaration from tt, the bridge goes to the first by place. */
+        List<scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType>> byPlaceHidden = new ArrayList<scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType>>(hidden);
+        Collections.sort(byPlaceHidden, new Comparator<scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType>>() {
+            public int compare(scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType> a, scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType> b) {
+                int c = PLACE_ORDER.compare(new scala.Tuple3<Functional, StaticTypeReplacer, TraitType>(a._1(), a._2(), a._3()),
+                                            new scala.Tuple3<Functional, StaticTypeReplacer, TraitType>(b._1(), b._2(), b._3()));
+                if (c == 0) c = PLACE_ORDER.compare(new scala.Tuple3<Functional, StaticTypeReplacer, TraitType>(a._4(), a._2(), a._5()),
+                                                    new scala.Tuple3<Functional, StaticTypeReplacer, TraitType>(b._4(), b._2(), b._5()));
+                return c;
+            }
+        });
         cw.startBridges();
-        for (scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType> t : hidden) {
+        for (scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType> t : byPlaceHidden) {
             if (typeAnalyzer.equiv(t._5(), tt) || viaFirst.contains(t._4()) || !bridged.add(t._1()))
                 continue;
             checkOverrideCompilable(t._1(), t._2(), t._4(), new OverloadingOracle(typeAnalyzer));
             if (instances == null) {
                 instances = new java.util.IdentityHashMap<Functional, StaticTypeReplacer>();
-                for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> m : STypesUtil.allMethods(tt, typeAnalyzer).secondSet())
+                for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> m : byPlace(STypesUtil.allMethods(tt, typeAnalyzer).secondSet()))
                     if (!instances.containsKey(m._1())) instances.put(m._1(), m._2());
             }
             StaticTypeReplacer overrideInstance = instances.get(t._4());
@@ -1345,7 +1385,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             byName.putItem(t._2().replaceIn(assoc.first()), t);
         }
         cw.startBridges();
-        for (Set<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> decls : byName.values()) {
+        for (Set<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> declSet : byName.values()) {
+            List<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> decls = byPlace(declSet);
             for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> d : decls) {
                 Functional df = d._1();
                 boolean generic = !df.staticParameters().isEmpty();
@@ -1434,7 +1475,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         int op = springBoardClass == null ? INVOKEVIRTUAL : INVOKEINTERFACE;
         Set<String> written = new HashSet<String>();
         cw.startBridges();
-        for (Set<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> decls : byName.values()) {
+        for (Set<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> declSet : byName.values()) {
+            List<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> decls = byPlace(declSet);
             for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> d : decls) {
                 Functional df = d._1();
                 if (df.parameters().size() != 1 || (viaFirst != null && viaFirst.contains(df))) continue;
@@ -1559,7 +1601,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             byName.putItem(t._2().replaceIn(assoc.first()), t);
         }
         cw.startBridges();
-        for (Set<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> decls : byName.values()) {
+        for (Set<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> declSet : byName.values()) {
+            List<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> decls = byPlace(declSet);
             for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> d : decls) {
                 Type dDomain = d._2().replaceInEverything(oa.getNoSelfDomainType(d._1()));
                 Type dRange = d._2().replaceInEverything(oa.getRangeType(d._1()));
@@ -2630,7 +2673,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                            "com/sun/fortress/runtimeSystem/BaseTask", 
                            "startTransaction", "()V");     
         mv.visitLabel(start);
+        mv.atomicDepth++;
         forAtomicBlockHelper(x);
+        mv.atomicDepth--;
         mv.visitLabel(end);
         mv.visitJumpInsn(GOTO, exit);
 
@@ -5381,6 +5426,49 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                                           NamingCzar.descFortressBoolean));    	
     }
     	
+    /**
+     * How the scope of a mutable local uses it: whether a closure, a local function or a task
+     * that the scope makes names it, so that another thread or a later call can reach its cell
+     * (element 0), and whether an atomic block of the scope names it (element 1).  A name that
+     * the free-variable analysis cannot answer for counts as named.
+     */
+    private boolean[] mutableLocalUses(IdOrOp name, Node scope) {
+        final String text = name.getText();
+        final boolean[] uses = new boolean[2];
+        scope.accept(new com.sun.fortress.nodes.NodeDepthFirstVisitor_void() {
+            private boolean names(Node n) {
+                BASet<IdOrOp> free = fv.freeVars(n);
+                if (free == null) return true;
+                for (IdOrOp v : free)
+                    if (v.getText().equals(text)) return true;
+                return false;
+            }
+            @Override public void defaultDoFirst(Node n) {
+                if (n instanceof ASTNode && pa.worthParallelizing((ASTNode) n) && names(n))
+                    uses[0] = true;
+            }
+            @Override public void forFnExpr(FnExpr x) {
+                if (names(x.getBody())) uses[0] = true;
+            }
+            @Override public void forFnDecl(FnDecl x) {
+                if (x.getBody().isNone() || names(x.getBody().unwrap())) uses[0] = true;
+            }
+            @Override public void forDo(Do x) {
+                if (x.getFronts().size() > 1 && names(x)) uses[0] = true;
+                super.forDo(x);
+            }
+            @Override public void forBlock(Block x) {
+                if (x.isAtomicBlock() && names(x)) uses[1] = true;
+                super.forBlock(x);
+            }
+            @Override public void forAtomicExpr(com.sun.fortress.nodes.AtomicExpr x) {
+                if (names(x)) uses[1] = true;
+                super.forAtomicExpr(x);
+            }
+        });
+        return uses;
+    }
+
     public void forLocalVarDecl(LocalVarDecl d) {
         debug("forLocalVarDecl", d);
 
@@ -5397,7 +5485,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             Type ty = (Type)v.getIdType().unwrap();
             VarCodeGen vcg;
             if (v.isMutable()) {
-                vcg = new VarCodeGen.LocalMutableVar(v.getName(), ty, this, thisApi());
+                boolean[] uses = mutableLocalUses(v.getName(), d.getBody());
+                vcg = new VarCodeGen.LocalMutableVar(v.getName(), ty, this, thisApi(), uses[0], uses[1]);
             } else {
                 vcg = new VarCodeGen.LocalVar(v.getName(), ty, this);
             }
@@ -6417,6 +6506,10 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             numeralSite(x, negated, NamingCzar.jvmBoxedTypeDesc(x.getInfo().getExprType().unwrap(), thisApi()));
             return;
         }
+        negated = negatedGenericNumeral(x);
+        if (negated != null && negated != emittingNumeralSite &&
+            genericNumeralPlace(x, negated, x.getInfo().getExprType().unwrap()))
+            return;
         FunctionalRef op = x.getOp();
         List<Expr> args = x.getArgs();
 
@@ -9015,6 +9108,66 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     }
 
     /**
+     * Whether x is a program's type's own prefix minus on the coercion of a numeral at a type
+     * that names a type variable, as negatedNumeralSite is at a type that names none.
+     */
+    private _RewriteFnApp negatedGenericNumeral(OpExpr x) {
+        if (x.getArgs().size() != 1 || !(x.getArgs().get(0) instanceof _RewriteFnApp)) return null;
+        _RewriteFnApp app = (_RewriteFnApp) x.getArgs().get(0);
+        if (!x.getOp().getOriginalName().getText().equals("-")) return null;
+        if (!NodeUtil.getSpan(x).equals(NodeUtil.getSpan(app))) return null;
+        if (!isNumeralCoercionCall(app)) return null;
+        Option<Type> t = x.getInfo().getExprType();
+        if (t.isNone() || !(t.unwrap() instanceof TraitType) || !mentionsTypeVariable(t.unwrap())) return null;
+        return app;
+    }
+
+    /**
+     * A numeral's place whose type names a type variable of its generic declaration: one value
+     * for each instance (P-176), held in a static field of the class that the place's code is
+     * in, which the class loader makes for each instance, and filled once, at the first
+     * evaluation, by a synchronized method of that class.  False, having emitted nothing, where
+     * that class is an interface or the type is no trait's.
+     */
+    private boolean genericNumeralPlace(Expr whole, _RewriteFnApp app, Type type) {
+        String owner = cw.className();
+        type = withoutSelfType(type);
+        if (owner == null || cw.isInterface() || !(type instanceof TraitType)) return false;
+        String desc = NamingCzar.jvmBoxedTypeDesc(type, thisApi());
+        int k = genericNumeralPlaces[0]++;
+        String field = "numeral$place$" + k;
+        String init = "numeral$place$init$" + k;
+        cw.visitField(ACC_PUBLIC + ACC_STATIC, field, desc, null, null);
+        CodeGenMethodVisitor savedMv = mv;
+        _RewriteFnApp savedSite = emittingNumeralSite;
+        try {
+            mv = cw.visitCGMethod(ACC_PUBLIC + ACC_STATIC + ACC_SYNCHRONIZED, init, "()" + desc, null, null);
+            mv.visitCode();
+            org.objectweb.asm.Label done = new org.objectweb.asm.Label();
+            mv.visitFieldInsn(GETSTATIC, owner, field, desc);
+            mv.visitJumpInsn(IFNONNULL, done);
+            emittingNumeralSite = app;
+            if (whole == app) emitNumeralCoercionCall(app);
+            else whole.accept(this);
+            mv.visitFieldInsn(PUTSTATIC, owner, field, desc);
+            mv.visitLabel(done);
+            mv.visitFieldInsn(GETSTATIC, owner, field, desc);
+            methodReturnAndFinish();
+        } finally {
+            mv = savedMv;
+            emittingNumeralSite = savedSite;
+        }
+        org.objectweb.asm.Label have = new org.objectweb.asm.Label();
+        mv.visitFieldInsn(GETSTATIC, owner, field, desc);
+        mv.visitInsn(DUP);
+        mv.visitJumpInsn(IFNONNULL, have);
+        mv.visitInsn(POP);
+        mv.visitMethodInsn(INVOKESTATIC, owner, init, "()" + desc);
+        mv.visitLabel(have);
+        return true;
+    }
+
+    /**
      * Each numeral's place is one value (P-176), made once: the component's
      * class computes it in its static initializer, when it loads, and keeps it
      * in a static field that each evaluation of the place reads. A coercion
@@ -9252,7 +9405,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             return;
         }
         if (isNumeralCoercionCall(x)) {
-            // A place whose value depends on a type variable: the call runs at each evaluation.
+            // A place whose value depends on a type variable: one value for each instance.
+            if (genericNumeralPlace(x, x, ((ArrowType) ((FnRef) x.getFunction()).getInfo().getExprType().unwrap()).getRange()))
+                return;
             emitNumeralCoercionCall(x);
             return;
         }

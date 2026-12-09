@@ -1,0 +1,57 @@
+(* Where two declarations of one method at one parameter type, neither return type below the other, are the candidates of a narrowing bridge, every compile bridges to the first by its declaration's place. *)
+component BridgeTieByPlaceCompiled
+export Executable
+
+trait Top[\I\]
+  m(x: I): Top[\I\]
+  name(): String = "top"
+end
+
+trait Wide[\I\] extends Top[\I\]
+  m(x: I): Wide[\I\] = WideMark[\I\]()
+end
+
+trait Pairs extends Top[\(ZZ32, ZZ32)\]
+  m(a: ZZ32, b: ZZ32): Pairs = PairsMark()
+end
+
+object WideMark[\I\]() extends Wide[\I\]
+  name(): String = "wide"
+end
+
+object PairsMark() extends Pairs
+  name(): String = "pairs"
+end
+
+object Both1() extends { Wide[\(ZZ32, ZZ32)\], Pairs } end
+object Both2() extends { Wide[\(ZZ32, ZZ32)\], Pairs } end
+object Both3() extends { Wide[\(ZZ32, ZZ32)\], Pairs } end
+object Both4() extends { Wide[\(ZZ32, ZZ32)\], Pairs } end
+object Both5() extends { Wide[\(ZZ32, ZZ32)\], Pairs } end
+object Both6() extends { Wide[\(ZZ32, ZZ32)\], Pairs } end
+object Both7() extends { Wide[\(ZZ32, ZZ32)\], Pairs } end
+object Both8() extends { Wide[\(ZZ32, ZZ32)\], Pairs } end
+object Both9() extends { Wide[\(ZZ32, ZZ32)\], Pairs } end
+object Both10() extends { Wide[\(ZZ32, ZZ32)\], Pairs } end
+object Both11() extends { Wide[\(ZZ32, ZZ32)\], Pairs } end
+object Both12() extends { Wide[\(ZZ32, ZZ32)\], Pairs } end
+
+viaTop(t: Top[\(ZZ32, ZZ32)\]): String = t.m(1, 2).name()
+
+run(): () = do
+  assert(viaTop(Both1()), "wide", "Both1: the bridge at Top's m takes the first declaration by place")
+  assert(viaTop(Both2()), "wide", "Both2: the bridge at Top's m takes the first declaration by place")
+  assert(viaTop(Both3()), "wide", "Both3: the bridge at Top's m takes the first declaration by place")
+  assert(viaTop(Both4()), "wide", "Both4: the bridge at Top's m takes the first declaration by place")
+  assert(viaTop(Both5()), "wide", "Both5: the bridge at Top's m takes the first declaration by place")
+  assert(viaTop(Both6()), "wide", "Both6: the bridge at Top's m takes the first declaration by place")
+  assert(viaTop(Both7()), "wide", "Both7: the bridge at Top's m takes the first declaration by place")
+  assert(viaTop(Both8()), "wide", "Both8: the bridge at Top's m takes the first declaration by place")
+  assert(viaTop(Both9()), "wide", "Both9: the bridge at Top's m takes the first declaration by place")
+  assert(viaTop(Both10()), "wide", "Both10: the bridge at Top's m takes the first declaration by place")
+  assert(viaTop(Both11()), "wide", "Both11: the bridge at Top's m takes the first declaration by place")
+  assert(viaTop(Both12()), "wide", "Both12: the bridge at Top's m takes the first declaration by place")
+  println("PASS")
+end
+
+end

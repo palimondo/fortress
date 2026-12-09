@@ -16,6 +16,7 @@
 tests/AfterTypeChecking.fss	one
 tests/AliasedGetterTest.fss	prelude
 tests/AnyNativesIntrinsicWalk.fss	one
+tests/Array2SliceAtNonzeroBase.fss	one
 tests/ArrayFactoryAbstractNumber.fss	one
 tests/ArrayInferredElementVectorWalk.fss	one
 tests/AsExprSimple.fss	prelude
@@ -186,6 +187,7 @@ tests/PowChooseLcmRungE.fss	one
 tests/QQPowerExponent.fss	one
 tests/RR32MixedRungF.fss	one
 tests/RadixPointLeadingZerosWalk.fss	one
+tests/RangeBoundedEveryForward.fss	one
 tests/RangeBoundsRungO.fss	one
 tests/RangeEmptyHashRungO.fss	one
 tests/RangeSizeRungO.fss	one

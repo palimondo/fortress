@@ -268,6 +268,8 @@ trait BoundedRange2D
     opr CAP(self, other: Range2D): BoundedRange2D
     narrowToRange(other: Range[\(ZZ32, ZZ32)\]): BoundedRange[\(ZZ32, ZZ32)\]
     narrowToRange(other: OpenRange[\(ZZ32, ZZ32)\]): BoundedRange[\(ZZ32, ZZ32)\]
+    abstract every(s_i: ZZ32, s_j: ZZ32): BoundedRange2D
+    abstract atMost(n_i: ZZ32, n_j: ZZ32): FullRange2D
 end
 
 combine3D(i: BoundedScalarRange, j: BoundedScalarRange, k: BoundedScalarRange): BoundedRange3D
@@ -278,6 +280,8 @@ trait BoundedRange3D
     opr CAP(self, other: Range3D): BoundedRange3D
     narrowToRange(other: Range[\(ZZ32, ZZ32, ZZ32)\]): BoundedRange[\(ZZ32, ZZ32, ZZ32)\]
     narrowToRange(other: OpenRange[\(ZZ32, ZZ32, ZZ32)\]): BoundedRange[\(ZZ32, ZZ32, ZZ32)\]
+    abstract every(s_i: ZZ32, s_j: ZZ32, s_k: ZZ32): BoundedRange3D
+    abstract atMost(n_i: ZZ32, n_j: ZZ32, n_k: ZZ32): FullRange3D
 end
 
 trait ScalarRangeWithLeft
@@ -320,6 +324,8 @@ object LeftRange2D(l_i: ZZ32, l_j: ZZ32, str_i: ZZ32, str_j: ZZ32)
     flip(): RightRange2D
     forward(): BoundedRange2D
     recombine(i: LeftScalarRange, j: LeftScalarRange): LeftRange2D
+    every(s_i: ZZ32, s_j: ZZ32): BoundedRange2D
+    atMost(n_i: ZZ32, n_j: ZZ32): FullRange2D
     opr CAP(self, other: Range[\(ZZ32, ZZ32)\]): BoundedRange2D
     opr CAP(self, other: Range2D): BoundedRange2D
     opr FORWARD_CMP(self, other: Range[\(ZZ32, ZZ32)\]): Comparison
@@ -338,6 +344,8 @@ object LeftRange3D(l_i: ZZ32, l_j: ZZ32, l_k: ZZ32, str_i: ZZ32, str_j: ZZ32, st
     flip(): RightRange3D
     forward(): BoundedRange3D
     recombine(i: LeftScalarRange, j: LeftScalarRange, k: LeftScalarRange): LeftRange3D
+    every(s_i: ZZ32, s_j: ZZ32, s_k: ZZ32): BoundedRange3D
+    atMost(n_i: ZZ32, n_j: ZZ32, n_k: ZZ32): FullRange3D
     opr CAP(self, other: Range[\(ZZ32, ZZ32, ZZ32)\]): BoundedRange3D
     opr CAP(self, other: Range3D): BoundedRange3D
     opr FORWARD_CMP(self, other: Range[\(ZZ32, ZZ32, ZZ32)\]): Comparison
@@ -383,6 +391,8 @@ object RightRange2D(r_i: ZZ32, r_j: ZZ32, str_i: ZZ32, str_j: ZZ32)
     flip(): LeftRange2D
     forward(): BoundedRange2D
     recombine(i: RightScalarRange, j: RightScalarRange): RightRange2D
+    every(s_i: ZZ32, s_j: ZZ32): BoundedRange2D
+    atMost(n_i: ZZ32, n_j: ZZ32): FullRange2D
     opr CAP(self, other: Range[\(ZZ32, ZZ32)\]): BoundedRange2D
     opr CAP(self, other: Range2D): BoundedRange2D
     opr FORWARD_CMP(self, other: Range[\(ZZ32, ZZ32)\]): Comparison
@@ -403,6 +413,8 @@ object RightRange3D(r_i: ZZ32, r_j: ZZ32, r_k: ZZ32, str_i: ZZ32, str_j: ZZ32, s
     forward(): BoundedRange3D
     recombine(i: RightScalarRange, j: RightScalarRange,
             k: RightScalarRange): RightRange3D
+    every(s_i: ZZ32, s_j: ZZ32, s_k: ZZ32): BoundedRange3D
+    atMost(n_i: ZZ32, n_j: ZZ32, n_k: ZZ32): FullRange3D
     opr CAP(self, other: Range[\(ZZ32, ZZ32, ZZ32)\]): BoundedRange3D
     opr CAP(self, other: Range3D): BoundedRange3D
     opr FORWARD_CMP(self, other: Range[\(ZZ32, ZZ32, ZZ32)\]): Comparison
@@ -441,6 +453,8 @@ trait FullRange2D
 
     opr | self |: ZZ32
     flip(): FullRange2D
+    every(s_i: ZZ32, s_j: ZZ32): FullRange2D
+    atMost(n_i: ZZ32, n_j: ZZ32): FullRange2D
     opr [ ij: (ZZ32, ZZ32) ]: (ZZ32, ZZ32)
     opr [ r: Range[\(ZZ32, ZZ32)\] ]: FullRange2D
     indexOf(n: (ZZ32,ZZ32)): Maybe[\(ZZ32,ZZ32)\]
@@ -463,6 +477,8 @@ trait FullRange3D
 
     opr | self |: ZZ32
     flip(): FullRange3D
+    every(s_i: ZZ32, s_j: ZZ32, s_k: ZZ32): FullRange3D
+    atMost(n_i: ZZ32, n_j: ZZ32, n_k: ZZ32): FullRange3D
     opr [ ij: (ZZ32, ZZ32, ZZ32) ]: (ZZ32, ZZ32, ZZ32)
     opr [ r: Range[\(ZZ32, ZZ32, ZZ32)\] ]: FullRange3D
     indexOf(n: (ZZ32,ZZ32,ZZ32)): Maybe[\(ZZ32,ZZ32,ZZ32)\]

@@ -1,4 +1,0 @@
-# The program that takes every element backwards of a rank-2 left range runs: today it dies after REACHED, since the range's class answers every at no descriptor of BoundedRange.
-tests=XXXOneLibraryRunRangeEvery
-run
-run_out_contains=REACHED

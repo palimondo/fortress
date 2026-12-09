@@ -66,6 +66,25 @@ public class CodeGenClassWriter extends ManglingClassWriter {
         this.isRoot = false;
     }
 
+    /* The class's name as its own code names it, static parameters and all; null before visit. */
+    private String className;
+    private int classAccess;
+
+    public String className() {
+        return className;
+    }
+
+    public boolean isInterface() {
+        return (classAccess & Opcodes.ACC_INTERFACE) != 0;
+    }
+
+    public void visit(int version, int access, String name, String signature,
+                      String superName, String[] interfaces) {
+        className = name;
+        classAccess = access;
+        super.visit(version, access, name, signature, superName, interfaces);
+    }
+
     public MethodVisitor visitMethod(int access, String name, String desc, String signature, String[] exceptions) {
         name = Naming.mangleMemberName(name);
         signature = Naming.mangleFortressIdentifier(signature);

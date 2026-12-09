@@ -1,0 +1,4 @@
+# A pair of numerals compared by = with a pair of ZZ32 values is refused today: the compiled checker writes the numerals' own type into the comparison.
+tests=XXXPairOfNumeralsEqualsPair
+compile
+compile_err_contains=NaturalNumeral cannot be written in a program except as a parameter's type

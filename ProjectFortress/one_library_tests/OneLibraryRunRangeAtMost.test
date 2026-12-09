@@ -1,0 +1,5 @@
+# The program that takes at most (2,1) elements of a rank-2 left range runs and passes its checks.
+tests=OneLibraryRunRangeAtMost
+link
+run
+run_out_contains=PASS
