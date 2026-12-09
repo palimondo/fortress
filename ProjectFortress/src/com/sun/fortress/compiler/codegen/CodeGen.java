@@ -1307,11 +1307,13 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * each dotted method d that tt inherits: where the declarations of tt's supertraits below d's
      * trait that have d's name and, at tt's instance, d's parameter types, have one of the lowest
      * trait, m, and m is neither tt's own nor reached through the first supertrait, the bridge
-     * from d to m that dumpOverloadedMethodChaining writes in the class of m's trait: the generic
-     * narrowing finder, where d and m have static parameters of their own and m's finder has
-     * another name.  viaFirst holds the declarations of the first supertrait and of the types
-     * above it, whose classes' bridges tt's class inherits.  Each bridge where no method of the
-     * class has its name and descriptor (CodeGenClassWriter).
+     * from d to m that dumpOverloadedMethodChaining writes in the class of m's trait.  Two kinds:
+     * the generic narrowing finder, where d and m have static parameters of their own and m's
+     * finder has another name; and the bridge that joins a tuple's elements, where d takes at
+     * tt's instance as one value the tuple whose elements m takes (joinsTupleElements).  viaFirst
+     * holds the declarations of the first supertrait and of the types above it, whose classes'
+     * bridges tt's class inherits.  Each bridge where no method of the class has its name and
+     * descriptor (CodeGenClassWriter).
      */
     private void laterSupertraitBridges(TraitType tt, Set<Functional> viaFirst) {
         MultiMap<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> byName =
@@ -1330,7 +1332,6 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> d : decls) {
                 Functional df = d._1();
                 boolean generic = !df.staticParameters().isEmpty();
-                if (!generic) continue;
                 String dTypes = parameterTypesAtInstance(df, d._2());
                 if (dTypes == null) continue;
                 List<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> below =
@@ -1353,8 +1354,11 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                 if (lowest == null || viaFirst.contains(lowest._1()) || typeAnalyzer.equiv(lowest._3(), tt))
                     continue;
                 Functional mf = lowest._1();
-                if (!genericMethodName(df, Naming.NO_SELF).equals(genericMethodName(mf, Naming.NO_SELF)))
-                    genericNarrowingFinder(tt, df, mf);
+                if (generic) {
+                    if (!genericMethodName(df, Naming.NO_SELF).equals(genericMethodName(mf, Naming.NO_SELF)))
+                        genericNarrowingFinder(tt, df, mf);
+                } else if (joinsTupleElements(df, d._2(), mf))
+                    generateForwardingFor(df, mf, false, d._2(), lowest._2(), tt, tt, true);
             }
         }
         cw.endBridges();

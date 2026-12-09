@@ -1,0 +1,5 @@
+# The program whose object reaches a trait's body at a pair for a generic trait's method through a supertrait not its first links and runs.
+tests=TupleBridgeThroughLaterSupertrait
+link
+run
+run_out_contains=PASS

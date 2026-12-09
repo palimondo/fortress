@@ -1,0 +1,23 @@
+(* A trait that extends a generic trait at a pair and gives its method a body at the pair, reached through a supertrait other than an object's first, runs that body at a call through the generic trait's method. *)
+component TupleBridgeThroughLaterSupertrait
+export Executable
+
+trait G[\I\]
+  off(i: I): I
+  w(i: I): I = off(i)
+end
+trait P extends G[\(ZZ32,ZZ32)\]
+  off(t: (ZZ32,ZZ32)): (ZZ32,ZZ32) = do (a, b) = t; (a + 1, b + 1) end
+end
+trait Other end
+trait Q extends { Other, P } end
+object O extends Q end
+
+run(): () = do
+  (x, y) = O.w((1, 2))
+  assert(x, 2, "traits.tex, section \"Method Declarations\": w through G runs P's off at the pair, P not O's first supertrait")
+  assert(y, 3, "traits.tex, section \"Method Declarations\": P's off adds one to the pair's second element")
+  println("PASS")
+end
+
+end
