@@ -2781,9 +2781,12 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
      */
     private SingleFcn bestMatchWithCoercion(List<FValue> args, List<Overload> someOverloads, boolean[] ownCoercion) {
         Coercions.CoercedCall best = null;
+        int bestAt = -1;
         SingleFcn bestUnconverted = null;
         List<Coercions.CoercedCall> applicable = new ArrayList<Coercions.CoercedCall>();
         List<SingleFcn> unconverted = new ArrayList<SingleFcn>();
+        List<SingleFcn> decls = new ArrayList<SingleFcn>();
+        List<SingleFcn> insts = new ArrayList<SingleFcn>();
         for (Overload o : someOverloads) {
             SingleFcn sfn = o.getFn();
             GenericFunctionOrMethod gsfn = genericOf(sfn);
@@ -2817,14 +2820,18 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
             Coercions.CoercedCall c = new Coercions.CoercedCall(sfn, coercions, this);
             applicable.add(c);
             unconverted.add(converts ? null : sfn);
-            if (best == null || Coercions.moreSpecific(domain, best.getDomain(), oargs.size())) {
+            decls.add(o.getFn());
+            insts.add(sfn);
+            int at = applicable.size() - 1;
+            if (best == null || coercedMoreSpecific(at, bestAt, applicable, decls, insts)) {
                 best = c;
+                bestAt = at;
                 bestUnconverted = converts ? null : sfn;
             }
         }
-        for (Coercions.CoercedCall c : applicable) {
-            if (c != best && !Coercions.moreSpecific(best.getDomain(), c.getDomain(), best.arity())) {
-                int through = mostSpecificThroughOthers(applicable);
+        for (int i = 0; i < applicable.size(); i++) {
+            if (i != bestAt && !coercedMoreSpecific(bestAt, i, applicable, decls, insts)) {
+                int through = mostSpecificThroughOthers(applicable, decls, insts);
                 if (through >= 0) return unconverted.get(through) != null ? unconverted.get(through) : applicable.get(through);
                 return error(errorMsg("Ambiguous coercion, args = ",
                                       Useful.listInParens(args),
@@ -2842,8 +2849,19 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
      * than a second that is more specific than the third.  So RR32's + is
      * more specific than AdditiveGroup's abstract + at RR64, which it does
      * not exclude as walk reads exclusion, through RR64's own +.  -1 where
-     * there is none or more than one.
+     * there is none or more than one.  Two are compared by coercedMoreSpecific.
      */
+    private int mostSpecificThroughOthers(List<Coercions.CoercedCall> applicable, List<SingleFcn> decls,
+                                          List<SingleFcn> insts) {
+        int n = applicable.size();
+        boolean[][] below = new boolean[n][n];
+        for (int i = 0; i < n; i++)
+            for (int j = 0; j < n; j++)
+                below[i][j] = i != j && coercedMoreSpecific(i, j, applicable, decls, insts);
+        return mostSpecificThroughOthers(below);
+    }
+
+    /** As above, each two compared by their instances' domains alone. */
     private static int mostSpecificThroughOthers(List<Coercions.CoercedCall> applicable) {
         int n = applicable.size();
         boolean[][] below = new boolean[n][n];
@@ -2851,6 +2869,17 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
             for (int j = 0; j < n; j++)
                 below[i][j] = i != j && Coercions.moreSpecific(applicable.get(i).getDomain(), applicable.get(j).getDomain(),
                                                              applicable.get(i).arity());
+        return mostSpecificThroughOthers(below);
+    }
+
+    /**
+     * The index of the one of n declarations that is more specific than each
+     * of the others, directly or through others of them, where below[i][j]
+     * says that the i-th is more specific than the j-th; -1 where there is
+     * none or more than one.
+     */
+    private static int mostSpecificThroughOthers(boolean[][] below) {
+        int n = below.length;
         for (int k = 0; k < n; k++)
             for (int i = 0; i < n; i++)
                 for (int j = 0; j < n; j++)
@@ -2864,6 +2893,28 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
             found = i;
         }
         return found;
+    }
+
+    /**
+     * Whether the declaration decls[i], applicable with coercion at its
+     * instance insts[i], is more specific than decls[j]: where one of them is
+     * an own generic and exactly one declared domain lies inside the other,
+     * the inner one, as moreSpecificDeclaration compares declarations
+     * applicable without coercion (conversions-coercions.tex, "Coercion
+     * Resolution": the most specific declaration among those applicable with
+     * coercion); otherwise by the domains of their instances at the call.
+     */
+    private boolean coercedMoreSpecific(int i, int j, List<Coercions.CoercedCall> applicable,
+                                        List<SingleFcn> decls, List<SingleFcn> insts) {
+        SingleFcn f = decls.get(i);
+        SingleFcn g = decls.get(j);
+        if (ownGeneric(f) || ownGeneric(g)) {
+            boolean fg = memoDeclaredBelow(f, insts.get(i), g, insts.get(j));
+            boolean gf = memoDeclaredBelow(g, insts.get(j), f, insts.get(i));
+            if (fg != gf) return fg;
+        }
+        return Coercions.moreSpecific(applicable.get(i).getDomain(), applicable.get(j).getDomain(),
+                                      applicable.get(i).arity());
     }
 
     /**
