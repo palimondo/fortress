@@ -40,13 +40,60 @@ R-1380's whole new line, for `ledger.py rewrite 1380`: a case of its cause added
 
 A new row, for `ledger.py add --section "5. Overloading on the compiled path: checker and dispatch"`, its number the gather's:
 
-| NEW-D-1 | the compiled checker accepts a type that provides two dotted declarations of one name at one parameter type, neither return type below the other and none at their meet, where one takes the tuple as one parameter: `Wide[\I\]`'s `m(x: I)` at `(ZZ32, ZZ32)` beside `m(a: ZZ32, b: ZZ32)` | NEGATIVE-VERIFIED | implementation gap (checker) | `advanced/overloading.tex`, "Meet Rule" | none | climb batch 39c rung D | siblings: R-1073, R-1280. `object Both1() extends { Wide[\(ZZ32, ZZ32)\], Pairs }` compiles and runs (`compiler_tests/BridgeTieByPlaceCompiled`); with both declarations at one parameter `x: ZZ32` the checker refuses the object, 'Invalid overloading of m in object Both' (a probe on this rung's tree, whose checker is the base's). So it accepted `BoundedRange2D` beside `BoundedRange`'s and `Range2D`'s `atMost` until climb batch 39c gave it its own. Not traced. Its fix makes `BridgeTieByPlaceCompiled`'s program a refusal, a test then of the refusal. |
+| NEW-D-1 | the compiled checker accepts a type that provides two dotted declarations of one name at one parameter type, neither return type below the other and none at their meet, where one takes the tuple as one parameter: `Wide[\I\]`'s `m(x: I)` at `(ZZ32, ZZ32)` beside `m(a: ZZ32, b: ZZ32)` | NEGATIVE-VERIFIED | implementation gap (checker) | `advanced/overloading.tex`, "Meet Rule" | none | climb batch 39c rung D | siblings: R-1073, R-1280. `object Both1() extends { Wide[\(ZZ32, ZZ32)\], Pairs }` compiles and runs (`compiler_tests/BridgeTieByPlaceCompiled`); with both declarations at one parameter `x: ZZ32` the checker refuses the object, 'Invalid overloading of m in object Both' (a probe on this rung's tree, whose checker is the base's). So it accepted `BoundedRange2D` beside `BoundedRange`'s and `Range2D`'s `atMost` until climb batch 39c gave it its own. Not traced. Walk runs the program too and prints PASS, the first trait's `m` (R-735). Its fix makes `BridgeTieByPlaceCompiled`'s program a refusal, a test then of the refusal. |
+
+A new row of the section's step 6, from the probe of ties' four lines at the types that the bridge pass skips (below, "The quotes the section asks"), for `ledger.py add --section "8. Generators, reductions and ranges"`, its number the gather's; no gated test can be green while it stands, since the checker accepts it (R-1073's cause) and both paths answer a program that reaches it alike, so the row alone, its reproducer none:
+
+| NEW-D-2 | against the one library, `SimpleMappedIndexed` (`Library/FortressLibrary.fss:4069`) has two getters `reverse`, `MappedGenerator`'s at `SimpleMappedGenerator[\E,F\]` (`:4053`) and `Indexed`'s at `Indexed[\F,I\]` (`:2235`), traits and return types neither below the other, none at their meet | NEGATIVE-VERIFIED | library bug (library) | `advanced/overloading.tex`, "Meet Rule" | none | climb batch 39c rung D's skeptic | siblings: R-1280, R-1073. Printed by rung D's probe of ties, with `typevars=true`, so `narrowingBridges` writes it no bridge, before or after the place order. No declaration fits the meet as the library stands, since `SimpleMappedGenerator` is an object type. The compiled checker accepts it, as two getters from sibling traits (R-1073's cause). `a.map[\ZZ32\](fn (x: ZZ32): ZZ32 => x + 1).reverse` for an `Array[\ZZ32, ZZ32\]` is an `Indexed` on both paths, through `Indexed` and `Generator`; no program of the compiled list calls `reverse`. |
 
 A new row from the skeptic's programs, for `ledger.py add --section "7. Numerals, floats and comparisons"`, its number the gather's; home 2, the expected failure `ProjectFortress/tests/XXXNumeralAtFnExprReturnWalk.fss`, which asserts the declared types (P-173):
 
 | NEW-D-3 | under walk, a numeral that is the body of a function expression whose return type is declared is not converted to that type: `fn (u: ZZ32): RR64 => 8` answers the `ZZ32` 8, where a function's declared return type converts its numeral and the compiled path answers the `RR64` | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/expressions/literals.tex`, "Literals" | `ProjectFortress/tests/XXXNumeralAtFnExprReturnWalk.fss` | climb batch 39c rung D's skeptic | siblings: R-387, R-587. `fn (u: ZZ32): ZZ64 => 9` answers a `ZZ32` too, and `fn (u: ZZ32): Gen[\T\] => 8`, at a program type's numeral coercion, an 8 with no field `v`, 'Cannot find definition for method v given receiver 8: ZZ32', where a local function `loc(u: ZZ32): RR64 = 10` answers an `RR64`. Observed on the base 229ff3c188 through `old-fortress.sh` and on rung D's tree; compiled, each answers its declared type. Workaround: write the value at the declared type, as `8.0`. |
 
 The rows above pass `ledger.py check --rows` but for the NEW-D-n rows' number rule.
+
+## The quotes the section asks
+
+The section asks these in record.md (its steps 1, 6 and 7); `REPORT.md`, section 1, holds them with their commands.
+
+Step 1, `javap -c` of the transaction probe's `TxArray`, before (the base, `229ff3c188`) and after (`680dbcd2ae`'s code), from `explorations/perf-probes/transactions/run.sh 7 0`:
+
+    before:  TxArray/TxArray$Vec.class  9 checks  in public com.sun.fortress.compiler.runtimeValues.FZZ32 sumN?();
+             TxArray/TxArray.class  8 checks  in public static ... round(TxArray$Vec, ...FZZ32);
+             12: invokestatic  #32   // Method com/sun/fortress/runtimeSystem/BaseTask.inATransaction:()Z
+             15: ifeq          30
+    after:   (no line for TxArray: no check in either class)
+             12: aload_1
+             13: swap
+             14: invokevirtual #30   // Method com/sun/fortress/compiler/runtimeValues/MutableFValue.setValue:(Lfortress/AnyType$Any;)V
+
+Step 6, the probe of ties (a temporary print in `narrowingBridges`, one compile of the one library's fourteen components on the base's code, the print never committed): the sixteen lines at the ranges of rank 2 and 3, of which these are `LeftRange2D`'s,
+
+    type=LeftRange2D | bridged=Range[\I\].atMost(n:I):Range[\I\] @ Range[\(ZZ32, ZZ32)\] | desc=(LFZZ32;LFZZ32;)Lfortress/FortressLibrary$Range⟦Tuple⟦FZZ32,FZZ32⟧⟧; | typevars=false
+        KEPT BoundedRange[\I\].atMost(n:I):FullRange[\I\] @ BoundedRange[\(ZZ32, ZZ32)\] Library/FortressLibrary.fsi:2407:5-67 range FullRange[\(ZZ32, ZZ32)\]
+        OTHER RangeInternals.Range2D.atMost(n_i:ZZ32, n_j:ZZ32):RangeInternals.Range2D @ RangeInternals.Range2D Library/RangeInternals.fss:221:5-222:67 range RangeInternals.Range2D
+    type=LeftRange2D | bridged=Range[\I\].every(s:I):Range[\I\] @ Range[\(ZZ32, ZZ32)\] | desc=(LFZZ32;LFZZ32;)Lfortress/FortressLibrary$Range⟦Tuple⟦FZZ32,FZZ32⟧⟧; | typevars=false
+        KEPT (RangeInternals.ActualRange2D[\T,Scalar1,Scalar2\] & {T}).every(s_i:ZZ32, s_j:ZZ32):RangeInternals.Range2D @ ... Library/RangeInternals.fss:266:5-267:65 range RangeInternals.Range2D
+        OTHER BoundedRange[\I\].every(s:I):BoundedRange[\I\] @ BoundedRange[\(ZZ32, ZZ32)\] Library/FortressLibrary.fsi:2406:5-43 range BoundedRange[\(ZZ32, ZZ32)\]
+
+and the four at types that the pass skips, `typevars=true`, where it writes no bridge before or after the place order:
+
+    type=LiftedCommutativeMonoidReduction[\R\] | bridged=ActualReduction[\R,L\].empty():L @ ActualReduction[\R,Maybe[\R\]\] | desc=()Lfortress/FortressLibrary$Maybe⟦R⟧; | typevars=true || KEPT Reduction[\L\].empty():L @ Reduction[\Maybe[\R\]\] Library/FortressLibrary.fss:3532:5-14 range Maybe[\R\] || OTHER LiftedCommutativeMonoidReduction[\R\].empty():Just[\R\] @ LiftedCommutativeMonoidReduction[\R\] Library/FortressLibrary.fss:3615:5-47 range Just[\R\]
+    type=MinReduction[\T\] | bridged=ActualReduction[\R,L\].empty():L @ ActualReduction[\T,Maybe[\T\]\] | desc=()Lfortress/FortressLibrary$Maybe⟦T⟧; | typevars=true || KEPT AssociativeReduction[\R\].empty():Nothing[\R\] @ AssociativeReduction[\T\] Library/FortressLibrary.fss:3589:5-40 range Nothing[\T\] || OTHER Reduction[\L\].empty():L @ Reduction[\Maybe[\T\]\] Library/FortressLibrary.fss:3532:5-14 range Maybe[\T\]
+    type=MaxReduction[\T\] | bridged=ActualReduction[\R,L\].empty():L @ ActualReduction[\T,Maybe[\T\]\] | desc=()Lfortress/FortressLibrary$Maybe⟦T⟧; | typevars=true || KEPT Reduction[\L\].empty():L @ Reduction[\Maybe[\T\]\] Library/FortressLibrary.fss:3532:5-14 range Maybe[\T\] || OTHER AssociativeReduction[\R\].empty():Nothing[\R\] @ AssociativeReduction[\T\] Library/FortressLibrary.fss:3589:5-40 range Nothing[\T\]
+    type=SimpleMappedIndexed[\E,F,I\] | bridged=Generator[\E\].reverse():Generator[\E\] @ Generator[\F\] | desc=()Lfortress/FortressLibrary$Generator⟦F⟧; | typevars=true || KEPT Indexed[\E,I\].reverse():Indexed[\E,I\] @ Indexed[\F,I\] Library/FortressLibrary.fss:2235:5-2241:31 range Indexed[\F,I\] || OTHER MappedGenerator[\E,F\].reverse():SimpleMappedGenerator[\E,F\] @ MappedGenerator[\E,F\] Library/FortressLibrary.fss:4053:5-105 range SimpleMappedGenerator[\E,F\]
+
+Of these four, the three reductions' candidates are comparable, `Nothing[\T\]` and `Just[\R\]` below `Maybe`, a tie only as the pass reads them through type variables, so no defect; `SimpleMappedIndexed`'s two `reverse` getters are a library case of R-1280's kind, NEW-D-2 above.
+
+Step 7, `javap -p -c` of the new `RangeInternals$LeftRange2D.class`, the fourteen components compiled with this rung's code:
+
+    public RangeInternals$FullRange2D atMost(FZZ32, FZZ32);                 -> invokevirtual "atMost?" (the body)
+    public fortress.FortressLibrary$\=FullRange?Tuple?...FZZ32?? atMost(\=Tuple?...?);   (BoundedRange's descriptor)
+        20: invokevirtual #324   // Method atMost:(FZZ32;FZZ32;)LRangeInternals$FullRange2D;
+    public fortress.FortressLibrary$\=Range?Tuple?...FZZ32?? atMost(\=Tuple?...?);       (Range's descriptor)
+        20: invokevirtual #324   // Method atMost:(FZZ32;FZZ32;)LRangeInternals$FullRange2D;
+    public RangeInternals$Range2D atMost(FZZ32, FZZ32);                      (Range2D's descriptor)
+         3: invokevirtual #324   // Method atMost:(FZZ32;FZZ32;)LRangeInternals$FullRange2D;
 
 ## The handover line
 
