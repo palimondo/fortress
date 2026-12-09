@@ -1,5 +1,5 @@
 (* A subscripted assignment m[i, j] := v passes (i, j) as the one index of a subscripted assignment operator whose one bracketed parameter is a pair, as the subscript m[i, j] passes it (subscripting.tex, section "Subscripted Assignment Operator Method Declarations"). *)
-component XXXSubscriptAssignTupleIndexWalk
+component SubscriptAssignTupleIndexWalk
 export Executable
 
 object Cells()

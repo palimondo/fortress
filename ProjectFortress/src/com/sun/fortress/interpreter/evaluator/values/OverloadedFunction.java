@@ -21,6 +21,7 @@ import com.sun.fortress.interpreter.evaluator.EvalType;
 import com.sun.fortress.interpreter.evaluator.EvaluatorBase;
 import com.sun.fortress.interpreter.evaluator.InstantiationLock;
 import com.sun.fortress.interpreter.evaluator.types.*;
+import com.sun.fortress.nodes.AbstractNode;
 import com.sun.fortress.nodes.AnyType;
 import com.sun.fortress.nodes.BaseType;
 import com.sun.fortress.nodes.BoolRef;
@@ -41,6 +42,8 @@ import com.sun.fortress.nodes.TupleType;
 import com.sun.fortress.nodes.TypeOrPattern;
 import com.sun.fortress.nodes.VarType;
 import com.sun.fortress.nodes.WhereClause;
+import com.sun.fortress.nodes.WhereConstraint;
+import com.sun.fortress.nodes.WhereExtends;
 import com.sun.fortress.nodes_util.NodeUtil;
 import com.sun.fortress.parser_util.IdentifierUtil;
 import com.sun.fortress.useful.*;
@@ -969,14 +972,41 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
      * trait's static parameters standing for the method's own, renamed apart
      * from gen's (Apart).  swapped: meth is the first of the pair as the
      * check met it, so a Return Type Rule reading is turned to that order.
+     * A top-level gen whose declared domain lies strictly inside meth's,
+     * which the three rules do not refuse, is refused: no top-level
+     * function may be more specific than a functional method
+     * (Specification/basic/components/source-code.tex, section "Import
+     * Statements"), also within one component.
      */
     static private DomainReading traitMethodPairValid(Overload gen, Overload meth, Collection<Overload> all,
                                                       boolean swapped) {
         DomainReading read = genericPairValid(gen, meth, all);
+        if ((read == DomainReading.VALID || read == DomainReading.NOT_READ)
+            && gen.getFn() instanceof FGenericFunction && topLevelInsideMethod(gen, meth)) {
+            return DomainReading.TOP_LEVEL_INSIDE_METHOD;
+        }
         if (!swapped) return read;
         if (read == DomainReading.FIRST_RETURN_TYPE) return DomainReading.SECOND_RETURN_TYPE;
         if (read == DomainReading.SECOND_RETURN_TYPE) return DomainReading.FIRST_RETURN_TYPE;
         return read;
+    }
+
+    /**
+     * The declared domain of the top-level own generic gen lies strictly
+     * inside that of the functional method meth of a generic trait: an
+     * instance of meth holds gen's declared domain, and no instance of gen
+     * holds meth's.
+     */
+    static private boolean topLevelInsideMethod(Overload gen, Overload meth) {
+        List<FType> dg = gen.getParams();
+        List<FType> dm = meth.getParams();
+        if (hasRest(dg) || hasRest(dm) || dg.size() != dm.size()) return false;
+        try {
+            return instanceHolding(meth.getFn(), dg, true) != null && instanceHolding(gen.getFn(), dm, true) == null;
+        }
+        catch (FortressException ex) {
+            return false;
+        }
     }
 
     /**
@@ -1021,7 +1051,7 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
      * parameter-by-parameter check's refusal and its message.
      */
     enum DomainReading {
-        VALID, NO_DUPLICATES, FIRST_RETURN_TYPE, SECOND_RETURN_TYPE, MEET, NOT_READ;
+        VALID, NO_DUPLICATES, FIRST_RETURN_TYPE, SECOND_RETURN_TYPE, MEET, TOP_LEVEL_INSIDE_METHOD, NOT_READ;
 
         static DomainReading returnTypeRule(boolean firstInside) {
             return firstInside ? FIRST_RETURN_TYPE : SECOND_RETURN_TYPE;
@@ -1048,6 +1078,9 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
                                 " fails the Meet Rule: neither is found to be more specific than the other",
                                 " or to exclude it, and no declaration is found that is more specific than both",
                                 " and applies to every call to which both apply");
+            case TOP_LEVEL_INSIDE_METHOD:
+                return errorMsg("Overloading of ", o1, " and ", o2,
+                                " fails: the top-level function is more specific than the functional method");
             default:
                 return bug("No rule refuses a pair read " + read);
         }
@@ -1330,7 +1363,9 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
      * the static parameters they still mention.  Where they mention none, as
      * excludesOther reads them.  Otherwise: instances of one generic type
      * where their static arguments cannot be equal (argsMayBeEqual); a static
-     * parameter where one of its bounds does; two object types, of different
+     * parameter where one of its bounds does, or where its bounds and the
+     * other type meet in no value through a bound's comprises clause
+     * (boundsMeetNoValue); two object types, of different
      * generic types, always; an object type and another type where neither
      * the object type nor any type it extends may be the other (mayBeEqual),
      * since a value of an object type has no other type; two trait types
@@ -1354,7 +1389,7 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
             for (FType bound : s.getExtends()) {
                 if (excludesAtMeet(bound, other)) return true;
             }
-            return false;
+            return boundsMeetNoValue(new ArrayList<FType>(s.getExtends()), other);
         }
         if (a.cannotBeExtended() && b.cannotBeExtended()) return a.excludesOther(b);
         if (a.cannotBeExtended() || b.cannotBeExtended()) {
@@ -1367,6 +1402,40 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
         }
         if (a.getComprises() != null || b.getComprises() != null) return false;
         return a.excludesOther(b);
+    }
+
+    /**
+     * Whether no value lies in all the bounds of a static parameter and in
+     * the type other at once, read through a comprises clause: some bound is
+     * a trait whose comprises clause lists types, without an ellipsis, each of
+     * which excludes other or another of the bounds (excludesAtMeet).  A
+     * comprises clause speaks of values: every value of the trait is a value
+     * of a listed type (P-60).  So the checker's reduction, which reads a
+     * static parameter at the meet as its bounds, finds the meet empty
+     * (P-157).
+     */
+    static private boolean boundsMeetNoValue(List<FType> bounds, FType other) {
+        if (bounds.size() < 2) return false;
+        for (FType k : bounds) {
+            Set<FType> listed = k.getComprises();
+            if (listed == null || listed.isEmpty() || !(k instanceof FTraitOrObjectOrGeneric)) continue;
+            AbstractNode d = ((FTraitOrObjectOrGeneric) k).getDecl();
+            if (!(d instanceof TraitDecl) || ((TraitDecl) d).isComprisesEllipses()) continue;
+            boolean none = true;
+            for (FType c : listed) {
+                boolean out = excludesAtMeet(c, other);
+                for (FType b : bounds) {
+                    if (out) break;
+                    if (b != k) out = excludesAtMeet(c, b);
+                }
+                if (!out) {
+                    none = false;
+                    break;
+                }
+            }
+            if (none) return true;
+        }
+        return false;
     }
 
     /**
@@ -2749,9 +2818,12 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
      */
     private SingleFcn bestMatchWithCoercion(List<FValue> args, List<Overload> someOverloads, boolean[] ownCoercion) {
         Coercions.CoercedCall best = null;
+        int bestAt = -1;
         SingleFcn bestUnconverted = null;
         List<Coercions.CoercedCall> applicable = new ArrayList<Coercions.CoercedCall>();
         List<SingleFcn> unconverted = new ArrayList<SingleFcn>();
+        List<SingleFcn> decls = new ArrayList<SingleFcn>();
+        List<SingleFcn> insts = new ArrayList<SingleFcn>();
         for (Overload o : someOverloads) {
             SingleFcn sfn = o.getFn();
             GenericFunctionOrMethod gsfn = genericOf(sfn);
@@ -2785,14 +2857,18 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
             Coercions.CoercedCall c = new Coercions.CoercedCall(sfn, coercions, this);
             applicable.add(c);
             unconverted.add(converts ? null : sfn);
-            if (best == null || Coercions.moreSpecific(domain, best.getDomain(), oargs.size())) {
+            decls.add(o.getFn());
+            insts.add(sfn);
+            int at = applicable.size() - 1;
+            if (best == null || coercedMoreSpecific(at, bestAt, applicable, decls, insts)) {
                 best = c;
+                bestAt = at;
                 bestUnconverted = converts ? null : sfn;
             }
         }
-        for (Coercions.CoercedCall c : applicable) {
-            if (c != best && !Coercions.moreSpecific(best.getDomain(), c.getDomain(), best.arity())) {
-                int through = mostSpecificThroughOthers(applicable);
+        for (int i = 0; i < applicable.size(); i++) {
+            if (i != bestAt && !coercedMoreSpecific(bestAt, i, applicable, decls, insts)) {
+                int through = mostSpecificThroughOthers(applicable, decls, insts);
                 if (through >= 0) return unconverted.get(through) != null ? unconverted.get(through) : applicable.get(through);
                 return error(errorMsg("Ambiguous coercion, args = ",
                                       Useful.listInParens(args),
@@ -2810,8 +2886,19 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
      * than a second that is more specific than the third.  So RR32's + is
      * more specific than AdditiveGroup's abstract + at RR64, which it does
      * not exclude as walk reads exclusion, through RR64's own +.  -1 where
-     * there is none or more than one.
+     * there is none or more than one.  Two are compared by coercedMoreSpecific.
      */
+    private int mostSpecificThroughOthers(List<Coercions.CoercedCall> applicable, List<SingleFcn> decls,
+                                          List<SingleFcn> insts) {
+        int n = applicable.size();
+        boolean[][] below = new boolean[n][n];
+        for (int i = 0; i < n; i++)
+            for (int j = 0; j < n; j++)
+                below[i][j] = i != j && coercedMoreSpecific(i, j, applicable, decls, insts);
+        return mostSpecificThroughOthers(below);
+    }
+
+    /** As above, each two compared by their instances' domains alone. */
     private static int mostSpecificThroughOthers(List<Coercions.CoercedCall> applicable) {
         int n = applicable.size();
         boolean[][] below = new boolean[n][n];
@@ -2819,6 +2906,17 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
             for (int j = 0; j < n; j++)
                 below[i][j] = i != j && Coercions.moreSpecific(applicable.get(i).getDomain(), applicable.get(j).getDomain(),
                                                              applicable.get(i).arity());
+        return mostSpecificThroughOthers(below);
+    }
+
+    /**
+     * The index of the one of n declarations that is more specific than each
+     * of the others, directly or through others of them, where below[i][j]
+     * says that the i-th is more specific than the j-th; -1 where there is
+     * none or more than one.
+     */
+    private static int mostSpecificThroughOthers(boolean[][] below) {
+        int n = below.length;
         for (int k = 0; k < n; k++)
             for (int i = 0; i < n; i++)
                 for (int j = 0; j < n; j++)
@@ -2832,6 +2930,28 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
             found = i;
         }
         return found;
+    }
+
+    /**
+     * Whether the declaration decls[i], applicable with coercion at its
+     * instance insts[i], is more specific than decls[j]: where one of them is
+     * an own generic and exactly one declared domain lies inside the other,
+     * the inner one, as moreSpecificDeclaration compares declarations
+     * applicable without coercion (conversions-coercions.tex, "Coercion
+     * Resolution": the most specific declaration among those applicable with
+     * coercion); otherwise by the domains of their instances at the call.
+     */
+    private boolean coercedMoreSpecific(int i, int j, List<Coercions.CoercedCall> applicable,
+                                        List<SingleFcn> decls, List<SingleFcn> insts) {
+        SingleFcn f = decls.get(i);
+        SingleFcn g = decls.get(j);
+        if (ownGeneric(f) || ownGeneric(g)) {
+            boolean fg = memoDeclaredBelow(f, insts.get(i), g, insts.get(j));
+            boolean gf = memoDeclaredBelow(g, insts.get(j), f, insts.get(i));
+            if (fg != gf) return fg;
+        }
+        return Coercions.moreSpecific(applicable.get(i).getDomain(), applicable.get(j).getDomain(),
+                                      applicable.get(i).arity());
     }
 
     /**
@@ -2933,6 +3053,14 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
 
     private final Map<List<SingleFcn>, Boolean> methodDeclaredBelowMemo =
             Collections.synchronizedMap(new HashMap<List<SingleFcn>, Boolean>());
+
+    /**
+     * The declared domain of the method f lies strictly inside that of the
+     * method g (methodDeclaredBelow).
+     */
+    boolean declaredStrictlyBelow(SingleFcn f, SingleFcn g) {
+        return methodDeclaredBelow(f, g) && !methodDeclaredBelow(g, f);
+    }
 
     /**
      * The declared domain of the method f lies inside that of the method g:
@@ -3044,8 +3172,8 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
 
     /**
      * An instance of the own generic g whose domain holds the types ts, as
-     * walk's inference finds it from values that carry only those types; or
-     * null.
+     * walk's inference finds it from values that carry only those types, and
+     * at which g's own where clause holds (withinWhere); or null.
      */
     static SingleFcn instanceHolding(SingleFcn g, List<FType> ts, boolean normalized) {
         GenericFunctionOrMethod gg = (GenericFunctionOrMethod) g;
@@ -3054,7 +3182,7 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
         try {
             SingleFcn inst = EvaluatorBase.inferByUnification(dummies, gg, gg.getWithin());
             List<FType> d = normalized ? inst.getNormalizedDomain() : inst.getDomain();
-            return FTypeTuple.make(ts).subtypeOf(FTypeTuple.make(d)) ? inst : null;
+            return FTypeTuple.make(ts).subtypeOf(FTypeTuple.make(d)) ? withinWhere(gg, inst) : null;
         }
         catch (FortressException ex) {
             return null;
@@ -3062,6 +3190,42 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
         catch (EmptyLatticeIntervalError ex) {
             return null;
         }
+    }
+
+    /**
+     * inst, an instance of the generic function g, where each constraint
+     * "T extends S" of g's own where clause holds at inst's static
+     * arguments, a symbolic one read by its bounds, since the clause bounds
+     * g's static parameters as a bound in its header does; else null.  A
+     * clause that introduces variables of its own, or a bound that cannot be
+     * evaluated, is not read.
+     */
+    static private SingleFcn withinWhere(GenericFunctionOrMethod g, SingleFcn inst) {
+        if (!(g instanceof FGenericFunction) || !(inst instanceof FunctionClosure)) return inst;
+        FGenericFunction gf = (FGenericFunction) g;
+        Option<WhereClause> where = NodeUtil.getWhereClause(gf.getFnDecl());
+        if (where.isNone() || !where.unwrap().getBindings().isEmpty()) return inst;
+        List<FType> args = ((FunctionClosure) inst).instArgs;
+        List<StaticParam> params = gf.getStaticParams();
+        if (args == null || args.size() != params.size()) return inst;
+        try {
+            EvalType et = new EvalType(((FunctionClosure) inst).getEnv());
+            for (WhereConstraint w : where.unwrap().getConstraints()) {
+                if (!(w instanceof WhereExtends)) continue;
+                WhereExtends we = (WhereExtends) w;
+                String n = NodeUtil.nameString(we.getName());
+                for (int i = 0; i < params.size(); i++) {
+                    if (!NodeUtil.isTypeParam(params.get(i)) || !NodeUtil.getName(params.get(i)).equals(n)) continue;
+                    for (BaseType st : we.getSupers()) {
+                        if (!args.get(i).subtypeOf(et.evalType(st))) return null;
+                    }
+                }
+            }
+        }
+        catch (FortressException ex) {
+            return inst;
+        }
+        return inst;
     }
 
     /**

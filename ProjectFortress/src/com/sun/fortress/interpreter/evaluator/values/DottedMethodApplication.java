@@ -11,6 +11,7 @@
 
 package com.sun.fortress.interpreter.evaluator.values;
 
+import com.sun.fortress.exceptions.FortressException;
 import static com.sun.fortress.exceptions.ProgramError.error;
 import static com.sun.fortress.exceptions.ProgramError.errorMsg;
 import com.sun.fortress.interpreter.evaluator.Environment;
@@ -18,8 +19,11 @@ import com.sun.fortress.interpreter.evaluator.EvalType;
 import com.sun.fortress.interpreter.evaluator.EvaluatorBase;
 import com.sun.fortress.interpreter.evaluator.types.FType;
 import com.sun.fortress.interpreter.evaluator.types.FTypeTrait;
+import com.sun.fortress.interpreter.evaluator.types.FTypeTuple;
 import com.sun.fortress.nodes.IdOrOpOrAnonymousName;
 import com.sun.fortress.nodes.StaticArg;
+import com.sun.fortress.nodes.StaticParam;
+import com.sun.fortress.nodes.Type;
 import com.sun.fortress.nodes_util.NodeUtil;
 import com.sun.fortress.useful.HasAt;
 
@@ -161,6 +165,11 @@ public final class DottedMethodApplication extends Fcn {
             // create an "instance"
             // if the parameters are non-symbolic.
             GenericMethod gm = ((MethodInstance) _cl).getGenerator();
+            List<FType> argValues = new EvalType(envForInference).forStaticArgList(sargs);
+            if (argValues.size() == NodeUtil.getStaticParams(gm.getDef()).size() && !boundsHold(gm, argValues, site)) {
+                return error(site, envForInference, errorMsg("No matches for instantiation of method ",
+                                                             gm, " with ", sargs, ": a bound is not met"));
+            }
             MethodClosure actual = gm.typeApply(sargs, envForInference, site);
             return new DottedMethodApplication(self, actual, selfEnv);
         } else {
@@ -178,12 +187,17 @@ public final class DottedMethodApplication extends Fcn {
      * the trait's generic method itself (asMethodOverloads).  An overload
      * that is neither is left out, since it takes no static argument, as a
      * call of a top-level overloaded name that writes static arguments
-     * leaves out its plain declarations (OverloadedFunction's Factory).
+     * leaves out its plain declarations (OverloadedFunction's Factory).  A
+     * generic method whose bounds the static arguments do not meet is left
+     * out (boundsHold); of two instances whose domains are equal at sargs,
+     * the one whose declaration's declared domain lies strictly inside the
+     * other's stands alone, as the most specific declaration runs (P-45).
      */
     private static Method genericOverloadsAt(OverloadedMethod om, List<StaticArg> sargs,
                                              Environment envForInference, HasAt site) {
         List<FType> argValues = null;
         List<MethodClosure> instances = new ArrayList<MethodClosure>();
+        List<SingleFcn> declared = new ArrayList<SingleFcn>();
         for (Overload o : om.getOverloads()) {
             SingleFcn fn = o.getFn();
             GenericMethod gm = fn instanceof MethodInstance ? ((MethodInstance) fn).getGenerator() :
@@ -191,17 +205,63 @@ public final class DottedMethodApplication extends Fcn {
             if (gm == null) continue;
             if (argValues == null) argValues = new EvalType(envForInference).forStaticArgList(sargs);
             if (!OverloadedFunction.compatible(argValues, NodeUtil.getStaticParams(gm.getDef()))) continue;
+            if (!boundsHold(gm, argValues, site)) continue;
             instances.add((MethodClosure) gm.typeApply(argValues, site));
+            declared.add(fn);
         }
         if (instances.isEmpty()) {
             return error(site, envForInference, errorMsg("No matches for instantiation of overloaded method ",
                                                          om.getFnName(), " with ", sargs));
         }
-        if (instances.size() == 1) return instances.get(0);
+        List<MethodClosure> kept = new ArrayList<MethodClosure>();
+        for (int i = 0; i < instances.size(); i++) {
+            boolean outer = false;
+            for (int j = 0; j < instances.size() && !outer; j++) {
+                outer = j != i && sameDomain(instances.get(i), instances.get(j))
+                        && om.declaredStrictlyBelow(declared.get(j), declared.get(i));
+            }
+            if (!outer) kept.add(instances.get(i));
+        }
+        if (kept.size() == 1) return kept.get(0);
         OverloadedMethod at = new OverloadedMethod(om.asMethodName(), om.getWithin());
-        for (MethodClosure m : instances) at.addOverload(m);
+        for (MethodClosure m : kept) at.addOverload(m);
         at.bless();
         return at;
+    }
+
+    /** The two instances' domains are equal. */
+    private static boolean sameDomain(SingleFcn f, SingleFcn g) {
+        FType df = FTypeTuple.make(f.getDomain());
+        FType dg = FTypeTuple.make(g.getDomain());
+        return df.subtypeOf(dg) && dg.subtypeOf(df);
+    }
+
+    /**
+     * The type arguments args meet the bounds that the generic method gm
+     * declares for its type parameters, each bound read with gm's static
+     * parameters at args, as gm's instance at args reads its types.  A bound
+     * that cannot be evaluated is taken as met.
+     */
+    static boolean boundsHold(GenericMethod gm, List<FType> args, HasAt site) {
+        List<StaticParam> params = NodeUtil.getStaticParams(gm.getDef());
+        if (params.size() != args.size()) return true;
+        try {
+            Environment env = gm.evaluationEnv.extendAt(site);
+            EvalType.bindGenericParameters(params, args, env, site, gm.getDef());
+            env.bless();
+            EvalType et = new EvalType(env);
+            for (int i = 0; i < params.size(); i++) {
+                StaticParam p = params.get(i);
+                if (!NodeUtil.isTypeParam(p)) continue;
+                for (Type b : p.getExtendsClause()) {
+                    if (!args.get(i).subtypeOf(et.evalType(b))) return false;
+                }
+            }
+        }
+        catch (FortressException ex) {
+            return true;
+        }
+        return true;
     }
 
     public Method getMethod() {

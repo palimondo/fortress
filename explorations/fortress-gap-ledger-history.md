@@ -21551,3 +21551,15 @@ rewritten
 rewritten
 
 | 1380 | the compiled checker refuses the order on pairs whose elements at one position are numerals of two defaults: `(1,2) < (1,2.5)`, 'Could not check call to operator <', the pair order `[\A, B\]((A, B), (A, B))` not applicable to the pairs of numeral types; walk gives `true` | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/inference.tex`, "The Static Arguments of a Call" | `ProjectFortress/tests/TupleOrderMixedWalk.fss` | climb batch 39b's review | siblings: 1211, 1373. Step 7 of climb batch 39b's gate, both libraries, 2 errors, at `:6` and `:7`. A type parameter that numerals alone fix takes the narrowest default that holds them all, so `B` is `RR64` from 2 and 2.5, as the checker's meeting rule gives a type parameter's numerals; here they stand as elements of a pair at a tuple parameter, which the rule does not reach (not traced). The answer is `true`, which walk gives since R-1211's fix (`Library/FortressLibrary.fsi:2815`). Workaround: write `2.0`. |
+
+### Row 1367
+
+rewritten
+
+| 1367 | under walk, a call dispatched over a plain declaration and one generic in a `bool` or `opr` static parameter runs the plain one where the generic one is more specific: `pickO(o)` for an `OpBox[\+\]` runs `pickO(x: Shape)`, not `pickO[\opr ODOT\](x: OpBox[\ODOT\])` | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/overloading.tex`, "Overloading Resolution" | ProjectFortress/tests/XXXGenericArmBoolOprWalk.fss | climb batch 39 rung S | siblings: R-761, R-1157. The same at `pickB[\bool b\](x: BoolBox[\b\])`: 'FAIL: a ZZ32: 1 =/= a ZZ32: 2', at `2ac58ab65c`. A type parameter in the same shape runs the generic arm on both paths (rung S's probe `TypeArmTag`, PASS on each). The compiled checker refuses the bool form (R-307) and crashes on the opr one (R-1366). Walk's choice (`values/OverloadedFunction.java`) is not traced. |
+
+### Row 323
+
+rewritten
+
+| 323 | **`walk` rejects a singleton object's field initializer that reads a top-level *mutable* variable declared later in the component**, which the compiled path runs: `ProgramError: Attempt to find type of uninitialized variable: thunk (IntLiteralExpr …)` at the field's own line | NEGATIVE-VERIFIED | implementation gap (walk) | `Specification-1.0-frozen/basic/variables.tex:122-123`, "Top-Level Variable Declarations"; `Specification-1.0-frozen/basic/components/initialization.tex:15-17,29-30`, "Initialization Order for Components" | none | ours | Controls: with the later variable immutable (`d: ZZ32 = 5` for `d: ZZ32 := 5`) walk accepts the program, and `ProjectFortress/tests/InitOrderWithMutable.fss` shows walk accepts a *top-level* initializer reading a later mutable variable; the failure is specific to a singleton object's field. Compiled: `a = 11 b = 10 c = 12 Holder.f = 5 d = 5`. Probes `explorations/compile-ladder/repair-r1-atomic-static/probes/skeptic/SK5InitFwd.fss` and `SK26InitFwdImmutable.fss` (the control), in the parent of `ab067d9b6`. A typed or computing top-level reader of a later mutable variable fails too (R-1023). full text: history, R-323 |

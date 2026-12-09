@@ -1,0 +1,13 @@
+(* A top-level call that writes the static argument of two generic functions differing in their bounds runs the most specific declaration whose bound the argument meets (overloading.tex, section "Declarations with Static Parameters"). *)
+component XXXGenericWrittenBoundsTopLevelWalk
+export Executable
+
+g[\T extends Object\](x: T): String = "obj"
+g[\T extends String\](x: T): String = "str"
+
+run(): () = do
+    assert(g[\String\]("s"), "str", "a String takes the declaration bounded by String")
+    assert(g[\ZZ32\](4), "obj", "a ZZ32 breaks the String bound and takes the declaration bounded by Object")
+end
+
+end

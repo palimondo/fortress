@@ -103,6 +103,7 @@ tests/GenericMethodBoundRedeclaredThroughApiWalk.fss	one
 tests/GenericMethodBoundSameNameWalk.fss	one
 tests/GenericMethodOverloadArity.fss	prelude
 tests/GenericMethodOverloadSetWalk.fss	prelude
+tests/GenericMethodWrittenBoundsWalk.fss	one
 tests/GenericOverloadBoundsApart.fss	one
 tests/GenericOverloadStaticArgKindsWalk.fss	prelude
 tests/GenericPairExcludesTogetherWalk.fss	prelude
@@ -202,6 +203,7 @@ tests/StrToFloatWalk.fss	one
 tests/StridedRange3DShiftWalk.fss	one
 tests/StringConcatenationFamiliesWalk.fss	one
 tests/StringLiteralIdentityWalk.fss	one
+tests/SubscriptAssignTupleIndexWalk.fss	one
 tests/SubscriptedExpr.fss	one
 tests/SuperscriptAfterDottedAccess.fss	prelude
 tests/SuperscriptAfterParenthesisedCall.fss	prelude
@@ -246,7 +248,6 @@ tests/XXXGenericMethodBoundUnimportedApiWalk.fss	one
 tests/XXXGenericMethodReceiverEqualDomainWalk.fss	one
 tests/XXXGenericMethodSharedKeyMeetWalk.fss	one
 tests/XXXGenericMethodTraitWhereWalk.fss	prelude
-tests/XXXGenericMethodWrittenBoundsWalk.fss	one
 tests/XXXGenericPairWhereExcludesTogetherWalk.fss	prelude
 tests/XXXImportedCoverExportedWalk.fss	one
 tests/XXXInferAboveBoundMentionsParamWalk.fss	prelude
@@ -259,7 +260,6 @@ tests/XXXNumeralBesideAnyWalk.fss	one
 tests/XXXNumeralJoinQuotientWalk.fss	one
 tests/XXXOprParamMethodWalk.fss	one
 tests/XXXReductionDeclaredTypeMethodWalk.fss	one
-tests/XXXSubscriptAssignTupleIndexWalk.fss	one
 tests/XXXTopLevelVarForwardRead.fss	prelude
 tests/XXXTraitBoundGenericMethod.fss	prelude
 tests/XXXTupleAssignNumeralsWalk.fss	one

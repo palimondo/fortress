@@ -1,0 +1,18 @@
+component XXXGenericInsidePlainTraitMethodRefusedWalk
+export Executable
+
+(* A generic top-level function whose declared domain lies inside that of a functional method of a trait without static parameters is more specific than the functional method, a static error that walk refuses at load (components/source-code.tex, section "Import Statements"). *)
+
+trait Plain
+    hop(self): ZZ32 = 1
+end
+trait SubPlain extends Plain end
+object Pl extends SubPlain end
+
+hop[\T extends SubPlain\](x: T): ZZ32 = 2
+
+run(): () = do
+    println(hop(Pl))
+  end
+
+end

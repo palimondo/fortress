@@ -1,0 +1,14 @@
+(* A value of QQ is read at QQ: Cell(q) for q: QQ is an instance Cell[\QQ\], and the ilk of q is QQ. *)
+component RatioReadAtQQWalk
+export Executable
+
+object Cell[\T\](v: T) end
+
+run(): () = do
+    n: ZZ32 = 1
+    q: QQ = n / 3
+    assert(Cell(q).ilkName, "Cell[\\QQ\\]", "Cell(q) for q: QQ is a Cell[\\QQ\\]")
+    assert(q.ilkName, "QQ", "the ilk of a QQ")
+end
+
+end

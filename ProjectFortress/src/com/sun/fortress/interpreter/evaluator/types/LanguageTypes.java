@@ -11,11 +11,12 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * The language's type that four objects of the library stand for: the string objects FlatString of
- * FlatString and CatString, EmptyString and SubString of String, values of String.  Each object is
- * told by the component that declares it, so that a program's own type of one of these names keeps
- * its name.  Walk reads a value's type through traitOf where it infers a static argument, and prints
- * each of the four by its trait.
+ * The language's type that five objects of the library stand for: the string objects FlatString of
+ * FlatString and CatString, EmptyString and SubString of String, values of String, and Ratio of
+ * FortressLibrary, the values of QQ.  Each object is told by the component that declares it, so that
+ * a program's own type of one of these names keeps its name.  Walk reads a value's type through
+ * traitOf where it infers a static argument, and prints each of the five by its trait, in its type
+ * text and its ilk.
  */
 public final class LanguageTypes {
 
@@ -30,9 +31,10 @@ public final class LanguageTypes {
         OBJECTS.put("CatString", new String[]{"String", "String"});
         OBJECTS.put("EmptyString", new String[]{"String", "String"});
         OBJECTS.put("SubString", new String[]{"String", "String"});
+        OBJECTS.put("Ratio", new String[]{"QQ", "FortressLibrary"});
     }
 
-    /** The name of the trait that t, one of the four objects, stands for; or null. */
+    /** The name of the trait that t, one of the five objects, stands for; or null. */
     public static String traitName(FType t) {
         if (!(t instanceof FTypeObject) || t instanceof GenericTypeInstance) return null;
         String[] entry = OBJECTS.get(t.getName());
@@ -42,7 +44,7 @@ public final class LanguageTypes {
 
     /**
      * The type at which walk reads a value of the type t: the trait that t stands for, where t is one
-     * of the four objects; a tuple type with each element type read so; else t itself.
+     * of the five objects; a tuple type with each element type read so; else t itself.
      */
     public static FType traitOf(FType t) {
         if (t instanceof FTypeTuple) {

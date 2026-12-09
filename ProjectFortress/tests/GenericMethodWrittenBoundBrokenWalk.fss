@@ -1,0 +1,17 @@
+component GenericMethodWrittenBoundBrokenWalk
+export Executable
+
+(* A dotted call that writes a static argument breaking the bound of the generic method's one declaration is refused, here at a top-level variable's initialization (overloading.tex, section "Declarations with Static Parameters"). *)
+
+trait Q1
+  n[\T extends String\](x: T): String = "q"
+end
+object Q extends Q1 end
+
+broken: String = Q.n[\ZZ32\](4)
+
+run(): () = do
+    println(broken)
+  end
+
+end

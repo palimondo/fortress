@@ -3243,8 +3243,8 @@ array is a number; and it accepts
 \EXP{\VAR{f}\llbracket{}T \KWD{extends} \{K, R\llbracket{}T\rrbracket\}\rrbracket(x\COLON{}T)}
 beside \EXP{\VAR{f}(x\COLON{}Z)}, where \VAR{K} comprises \VAR{A}, \VAR{B} and
 \VAR{C}, \VAR{Z} excludes \VAR{A} and \VAR{B}, and \VAR{C} extends \VAR{Z}
-but not \VAR{R}, which the interpreter refuses at load as failing the Meet Rule
-(row~713 of the revival's gap ledger).
+but not \VAR{R}, which the interpreter loads and runs too, reading the bounds
+of \VAR{T} together through the \KWD{comprises} clause of \VAR{K}.
 The interpreter loads and runs the first of these shapes in a program's own
 component too, generic operators between an array of a number type and a
 number, on either side, beside the operator of a trait with a self-type
@@ -6902,7 +6902,7 @@ compiled type checker takes them to exclude where the static argument that the
 two parameter types force is a named type that fails the bound, and where a
 static parameter that stands at the top of their meet, read as within its
 declared bounds, leaves the meet empty, as for row~713's pair, which the
-interpreter refuses at load; it reads no bound of a static parameter that
+interpreter loads too; it reads no bound of a static parameter that
 stands inside a static argument (\secref{overloading-static-params}).
 Whether a \KWD{nat} parameter, which may appear wherever a variable of type
 \EXP{\mathbb{N}32} can (\secref{natparams}), may be a component of a range is

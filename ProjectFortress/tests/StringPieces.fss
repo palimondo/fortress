@@ -26,28 +26,36 @@ piecesOf(g: Generator[\(ZZ32, String)\]): String = do
     s
 end
 
+pieceKind(s: String): String = typecase s of
+    FlatString => "FlatString"
+    CatString => "CatString"
+    SubString => "SubString"
+    EmptyString => "EmptyString"
+    else => "String"
+  end
+
 run() = do
     a = "a"^20
     b = "bcdefghijklmnopqrstu"
     cs = a || b
     flat = "abc"
-    assert(cs.ilkName, "CatString", "two twenty-character strings concatenate into a CatString")
+    assert(pieceKind(cs), "CatString", "two twenty-character strings concatenate into a CatString")
     assert((cs.left, cs.asFlatString.left), (Just[\Char\]('a'), Just[\Char\]('a')), "a concatenated string's left getter is String's and answers Just of the first character as its flat form does, its halves being fields of other names (traits.tex, section Abstract Field Declarations)")
     assert((cs.right, cs.asFlatString.right), (Just[\Char\]('u'), Just[\Char\]('u')), "a concatenated string's right getter is String's and answers Just of the last character as its flat form does (traits.tex, section Abstract Field Declarations)")
     assert(cs.first, a, "the first half of the concatenated string is its first twenty characters")
     assert(cs.second, b, "the second half of the concatenated string is its last twenty characters")
     assert(cs.size, 40, "the concatenated string has forty characters")
     assert(cs.bounds = (0#40), true, "the concatenated string's bounds are 0#40")
-    assert(cs.asFlatString.ilkName, "FlatString", "a concatenated string flattens to a FlatString")
+    assert(pieceKind(cs.asFlatString), "FlatString", "a concatenated string flattens to a FlatString")
     assert(cs.asFlatString, a || b, "a concatenated string flattens to its forty characters")
     assert(cs.asExprString, "\"" || a || b || "\"", "a concatenated string's expression form is its characters in one pair of quotes")
     sub = cs[18#5]
-    assert(sub.ilkName, "SubString", "five characters across the two halves of a CatString are a SubString")
+    assert(pieceKind(sub), "SubString", "five characters across the two halves of a CatString are a SubString")
 
     assert(piecesOf(cs.splitWithOffsets()), "0:" || a || ";20:" || b || ";", "a concatenated string splits into its two halves at offsets 0 and 20")
     assert(piecesOf(sub.splitWithOffsets()), "0:aa;2:bcd;", "a substring across the halves splits into its part of each half")
     for (o, p) <- seq(sub.splitWithOffsets()) do
-        assert(p.ilkName, "SubString", "each piece of the substring is a substring of a flat half")
+        assert(pieceKind(p), "SubString", "each piece of the substring is a substring of a flat half")
         assert(writtenBy(p), p.asFlatString, "a substring of a flat string writes its own characters, one parenthesized write per character (method-invocation.tex, section Dotted Method Invocations)")
     end
     assert(writtenBy(sub), "aabcd", "the substring writes aabcd")
@@ -109,7 +117,7 @@ run() = do
     assert(flatConcat("ab", 'c'), "abc", "flatConcat of ab and c is abc")
     small = "ab" || CatString("cd", "ef")
     assert(small, "abcdef", "a short flat string and a short concatenated string concatenate to abcdef")
-    assert(small.ilkName, "FlatString", "a short concatenation is flattened")
+    assert(pieceKind(small), "FlatString", "a short concatenation is flattened")
     assert(newline, lineSeparator, "newline is the line separator")
 
     assert(cs.stats().asString, "size = 40; depth = 1; maxFlat = 20; minFlat = 20; avFlat = 20.0; numFlat = 2", "the statistics of the concatenated string")

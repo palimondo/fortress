@@ -1,0 +1,17 @@
+(* A call that only coercion makes applicable runs the declaration declared strictly inside a generic one whose instance at the call has its parameter types (conversions-coercions.tex, section "Coercion Resolution"). *)
+component CoercedTieGenericInstanceWalk
+export Executable
+
+object Box[\T\](v: T) end
+
+pick[\T extends Number\](x: T, b: Box[\T\]): String = "generic"
+pick(x: RR64, b: Box[\RR64\]): String = "plain"
+
+run(): () = do
+    b = Box[\RR64\](1.5)
+    i: ZZ32 = 0
+    assert(pick(i, b), "plain", "a ZZ32 value converts to RR64 and runs the plain declaration")
+    assert(pick(0, b), "plain", "a numeral converts to RR64 and runs the plain declaration")
+end
+
+end
