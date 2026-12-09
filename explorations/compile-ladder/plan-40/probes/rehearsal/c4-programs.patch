@@ -1,0 +1,88 @@
+--- a/FlatArrays.fsi	2026-12-08 22:42:04.068667897 +0000
++++ b/FlatArrays.fsi	2026-12-08 23:11:54.714681360 +0000
+@@ -12,13 +12,13 @@
+ mat(r: ZZ32, c: ZZ32, f: (ZZ32,ZZ32) -> RR64): Array[\RR64,(ZZ32,ZZ32)\]
+ 
+ (* the elementwise algebra beyond the library's + - MIN MAX scalar extension, one declaration per operator for every rank *)
+-opr ×[\I\](a: Array[\RR64,I\], b: Array[\RR64,I\]): Array[\RR64,I\]
+-opr /[\I\](a: Array[\RR64,I\], b: Array[\RR64,I\]): Array[\RR64,I\]
+-opr /[\I\](a: Array[\RR64,I\], s: RR64): Array[\RR64,I\]
+-opr >[\I\](a: Array[\RR64,I\], s: RR64): Array[\RR64,I\]
+-opr SQRT[\I\](a: Array[\RR64,I\]): Array[\RR64,I\]
+-exp[\I\](a: Array[\RR64,I\]): Array[\RR64,I\]
+-log[\I\](a: Array[\RR64,I\]): Array[\RR64,I\]
++opr ×[\I extends Index\](a: Array[\RR64,I\], b: Array[\RR64,I\]): Array[\RR64,I\]
++opr /[\I extends Index\](a: Array[\RR64,I\], b: Array[\RR64,I\]): Array[\RR64,I\]
++opr /[\I extends Index\](a: Array[\RR64,I\], s: RR64): Array[\RR64,I\]
++opr >[\I extends Index\](a: Array[\RR64,I\], s: RR64): Array[\RR64,I\]
++opr SQRT[\I extends Index\](a: Array[\RR64,I\]): Array[\RR64,I\]
++exp[\I extends Index\](a: Array[\RR64,I\]): Array[\RR64,I\]
++log[\I extends Index\](a: Array[\RR64,I\]): Array[\RR64,I\]
+ (* diag(v) m scales the rows of m: a read-only Matrix view whose own mul, which the library's product forwards to, is the row scaling *)
+ object Diag[\nat s\](d: Vector[\RR64,s\]) extends Matrix[\RR64,s,s\] end
+ diag[\nat s\](v: Vector[\RR64,s\]): Diag[\s\]
+@@ -49,7 +49,7 @@
+ rows[\nat a, nat b, nat c, nat a2, nat b2, nat c2\](f: (Array[\RR64,ZZ32\], Array[\RR64,ZZ32\]) -> Array[\RR64,ZZ32\], x: Array3[\RR64,0,a,0,b,0,c\], y: Array3[\RR64,0,a2,0,b2,0,c2\]): Array[\RR64,(ZZ32,ZZ32,ZZ32)\]
+ 
+ (* keys *)
+-gather[\T extends Number, nat r, nat c, nat k\](m: Matrix[\T,r,c\], ks: Vector[\ZZ32,k\]): Array[\T,(ZZ32,ZZ32)\]
++gather[\T extends { Number, MultiplicativeRing[\T\] }, nat r, nat c, nat k\](m: Matrix[\T,r,c\], ks: Vector[\ZZ32,k\]): Array[\T,(ZZ32,ZZ32)\]
+ onehot[\nat k\](ks: Vector[\ZZ32,k\], width: ZZ32): Array[\RR64,(ZZ32,ZZ32)\]
+ pick[\nat r, nat c, nat k\](m: Matrix[\RR64,r,c\], ks: Vector[\ZZ32,k\]): Array[\RR64,ZZ32\]
+ flat(ms: Array[\RR64,(ZZ32,ZZ32)\]...): Array[\RR64,ZZ32\]
+--- a/FlatArrays.fss	2026-12-08 22:42:04.068692585 +0000
++++ b/FlatArrays.fss	2026-12-08 23:59:28.228957795 +0000
+@@ -22,14 +22,14 @@
+    times an array is the library's juxtaposition and is not redeclared;
+    + and - between two arrays of one shape, and + - MIN MAX between an array
+    and a scalar, are the library's. *)
+-opr ×[\I\](a: Array[\RR64,I\], b: Array[\RR64,I\]): Array[\RR64,I\] = a.ivmap[\RR64\](fn (i: I, e: RR64): RR64 => e b[i])
+-opr /[\I\](a: Array[\RR64,I\], b: Array[\RR64,I\]): Array[\RR64,I\] = a.ivmap[\RR64\](fn (i: I, e: RR64): RR64 => e / b[i])
+-opr /[\I\](a: Array[\RR64,I\], s: RR64): Array[\RR64,I\] = a.map[\RR64\](fn (e: RR64): RR64 => e / s)
++opr ×[\I extends Index\](a: Array[\RR64,I\], b: Array[\RR64,I\]): Array[\RR64,I\] = a.ivmap[\RR64\](fn (i: I, e: RR64): RR64 => e b[i])
++opr /[\I extends Index\](a: Array[\RR64,I\], b: Array[\RR64,I\]): Array[\RR64,I\] = a.ivmap[\RR64\](fn (i: I, e: RR64): RR64 => e / b[i])
++opr /[\I extends Index\](a: Array[\RR64,I\], s: RR64): Array[\RR64,I\] = a.map[\RR64\](fn (e: RR64): RR64 => e / s)
+ (* a comparison on an array is a 0/1 array *)
+-opr >[\I\](a: Array[\RR64,I\], s: RR64): Array[\RR64,I\] = a.map[\RR64\](fn (e: RR64): RR64 => if e > s then 1.0 else 0.0 end)
+-opr SQRT[\I\](a: Array[\RR64,I\]): Array[\RR64,I\] = a.map[\RR64\](fn (e: RR64): RR64 => SQRT e)
+-exp[\I\](a: Array[\RR64,I\]): Array[\RR64,I\] = a.map[\RR64\](fn (e: RR64): RR64 => exp(e))
+-log[\I\](a: Array[\RR64,I\]): Array[\RR64,I\] = a.map[\RR64\](fn (e: RR64): RR64 => log(e))
++opr >[\I extends Index\](a: Array[\RR64,I\], s: RR64): Array[\RR64,I\] = a.map[\RR64\](fn (e: RR64): RR64 => if e > s then 1.0 else 0.0 end)
++opr SQRT[\I extends Index\](a: Array[\RR64,I\]): Array[\RR64,I\] = a.map[\RR64\](fn (e: RR64): RR64 => SQRT e)
++exp[\I extends Index\](a: Array[\RR64,I\]): Array[\RR64,I\] = a.map[\RR64\](fn (e: RR64): RR64 => exp(e))
++log[\I extends Index\](a: Array[\RR64,I\]): Array[\RR64,I\] = a.map[\RR64\](fn (e: RR64): RR64 => log(e))
+ (* diag(v) m scales the rows of m: the Dyalog's v ×⍤0 1 m.  A diagonal is a
+    read-only Matrix view; the library's product forwards to its mul, which
+    scales the rows without forming the matrix. *)
+@@ -166,7 +166,7 @@
+ 
+ (* ----------------------------------------------------------- keys -------- *)
+ (* the rows of m at the keys: m[ks;]; the elements of v at the keys: v[ks] *)
+-gather[\T extends Number, nat r, nat c, nat k\](m: Matrix[\T,r,c\], ks: Vector[\ZZ32,k\]): Array[\T,(ZZ32,ZZ32)\] = do
++gather[\T extends { Number, MultiplicativeRing[\T\] }, nat r, nat c, nat k\](m: Matrix[\T,r,c\], ks: Vector[\ZZ32,k\]): Array[\T,(ZZ32,ZZ32)\] = do
+     (nr, nc) = m.sizes
+     array[\T\](|ks|, nc).tabulate(fn (i: ZZ32, j: ZZ32): T => m[ks[i], j])
+   end
+--- a/FlatData.fss	2026-12-08 22:42:04.068748871 +0000
++++ b/FlatData.fss	2026-12-08 23:35:10.297206629 +0000
+@@ -8,7 +8,7 @@
+ component FlatData
+ export FlatData
+ import FlatArrays.{...}
+-import File.{...}
++import FlatString.FlatString  (* PROBE 40 HACK: File left out (FileSupport under the checker) *)
+ 
+ (* decimal digits, optional '.', optional e/E exponent; leading '-' or '¯' *)
+ parseFloat(s: String): RR64 = do
+@@ -65,6 +65,11 @@
+     parseRow(line, out, 0)
+     out
+   end
++(* PROBE 40 HACK (FileSupport under the checker, behind R-1172): a file read through the library's JavaBufferedReader *)
++FileReadStream(path: String): JavaBufferedReader = typecase path.asFlatString of
++    f: FlatString ⇒ makeJavaBufferedReader(f)
++    f: String ⇒ fail[\JavaBufferedReader\]("FileReadStream: not flat")
++  end
+ (* the lines of a file, up to the first empty one *)
+ readLines(path: String): Array[\String,ZZ32\] = do
+     f = FileReadStream(path)

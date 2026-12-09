@@ -1,0 +1,20 @@
+diff --git a/Library/FortressLibrary.fsi b/Library/FortressLibrary.fsi
+index d60af6f7ae..9de8063446 100644
+--- a/Library/FortressLibrary.fsi
++++ b/Library/FortressLibrary.fsi
+@@ -1785,1 +1785,1 @@ trait Vector[\T extends { Number, MultiplicativeRing[\T\] }, nat s0\]
+-        extends { AnyVector, Array1[\T,0,s0\], AdditiveGroup[\Vector[\T,s0\]\] }
++        extends { Array1[\T,0,s0\], AnyVector, AdditiveGroup[\Vector[\T,s0\]\] } (* PROBE 40 HACK: R-1170, R-1234 *)
+@@ -1904,1 +1904,1 @@ trait Matrix[\T extends { Number, MultiplicativeRing[\T\] }, nat s0, nat s1\]
+-        extends { AnyMatrix, Array2[\T, 0, s0, 0, s1\], AdditiveGroup[\Matrix[\T,s0,s1\]\] }
++        extends { Array2[\T, 0, s0, 0, s1\], AnyMatrix, AdditiveGroup[\Matrix[\T,s0,s1\]\] } (* PROBE 40 HACK: R-1170, R-1234 *)
+diff --git a/Library/FortressLibrary.fss b/Library/FortressLibrary.fss
+index 8b8c058e25..8a342a0c47 100644
+--- a/Library/FortressLibrary.fss
++++ b/Library/FortressLibrary.fss
+@@ -2794,1 +2794,1 @@ trait Vector[\T extends { Number, MultiplicativeRing[\T\] }, nat s0\]
+-        extends { AnyVector, Array1[\T,0,s0\], AdditiveGroup[\Vector[\T,s0\]\] }
++        extends { Array1[\T,0,s0\], AnyVector, AdditiveGroup[\Vector[\T,s0\]\] } (* PROBE 40 HACK: R-1170, R-1234 *)
+@@ -3122,1 +3122,1 @@ trait Matrix[\T extends { Number, MultiplicativeRing[\T\] }, nat s0, nat s1\]
+-        extends { AnyMatrix, Array2[\T, 0, s0, 0, s1\], AdditiveGroup[\Matrix[\T,s0,s1\]\] }
++        extends { Array2[\T, 0, s0, 0, s1\], AnyMatrix, AdditiveGroup[\Matrix[\T,s0,s1\]\] } (* PROBE 40 HACK: R-1170, R-1234 *)

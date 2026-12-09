@@ -1,0 +1,147 @@
+--- a/ArrayAlgebra.fss	2026-12-08 22:42:04.068634053 +0000
++++ b/ArrayAlgebra.fss	2026-12-08 23:41:29.508893672 +0000
+@@ -25,7 +25,7 @@
+ exp⟦nat n⟧(a: Vector⟦RR64,n⟧): Vector⟦RR64,n⟧ = each(fn e ⇒ exp e, a)
+ log⟦nat n⟧(a: Vector⟦RR64,n⟧): Vector⟦RR64,n⟧ = each(fn e ⇒ log e, a)
+ signum(x: RR64): RR64 = if x > 0 then 1 elif x < 0 then -1 else x end
+-signum⟦nat r, nat c⟧(a: Matrix⟦RR64,r,c⟧): Matrix⟦RR64,r,c⟧ = each(signum, a)
++signum⟦nat r, nat c⟧(a: Matrix⟦RR64,r,c⟧): Matrix⟦RR64,r,c⟧ = each(fn (e: RR64): RR64 ⇒ signum(e), a)  (* PROBE 40 HACK: R-448 *)
+ 
+ (* ------------------------------------- matrices that are read, not stored -- *)
+ trait ReadOnly⟦nat r, nat c⟧ extends Matrix⟦RR64,r,c⟧
+@@ -36,13 +36,13 @@
+ (* diag(v) m scales the rows of m *)
+ object Diag⟦nat n⟧(d: Vector⟦RR64,n⟧) extends ReadOnly⟦n,n⟧
+     get(ij: (ZZ32,ZZ32)): RR64 = do (i, j) = ij; if i = j then d[i] else 0 end end
+-    mul⟦nat c⟧(m: Matrix⟦RR64,n,c⟧): Matrix⟦RR64,n,c⟧ = tabulatedMatrix⟦RR64,n,c⟧(fn (i, j) ⇒ d[i] m[i,j])
++    mul⟦nat s2⟧(m: Matrix⟦RR64,n,s2⟧): Matrix⟦RR64,n,s2⟧ = tabulatedMatrix⟦RR64,n,s2⟧(fn (i, j) ⇒ d[i] m[i,j])  (* PROBE 40 HACK: Matrix's name s2 *)
+ end
+ diag⟦nat n⟧(v: Vector⟦RR64,n⟧): Diag⟦n⟧ = Diag⟦n⟧(v)
+ (* row i is row k[i] of the identity: s m takes the rows of m at k *)
+ object Select⟦nat r, nat c⟧(k: Vector⟦ZZ32,r⟧) extends ReadOnly⟦r,c⟧
+     get(ij: (ZZ32,ZZ32)): RR64 = do (i, j) = ij; if k[i] = j then 1 else 0 end end
+-    mul⟦nat s⟧(m: Matrix⟦RR64,c,s⟧): Matrix⟦RR64,r,s⟧ = tabulatedMatrix⟦RR64,r,s⟧(fn (i, j) ⇒ m[k[i],j])
++    mul⟦nat s2⟧(m: Matrix⟦RR64,c,s2⟧): Matrix⟦RR64,r,s2⟧ = tabulatedMatrix⟦RR64,r,s2⟧(fn (i, j) ⇒ m[k[i],j])  (* PROBE 40 HACK: Matrix's name s2 *)
+ end
+ select⟦nat r, nat c⟧(f: ZZ32 → ZZ32): Select⟦r,c⟧ = Select⟦r,c⟧(tabulatedVector⟦ZZ32,r⟧(f))
+ pick⟦nat r, nat c⟧(m: Matrix⟦RR64,r,c⟧, s: Select⟦r,c⟧): Vector⟦RR64,r⟧ = tabulatedVector⟦RR64,r⟧(fn i ⇒ m[i, s.k[i]])
+@@ -63,7 +63,11 @@
+ flat⟦nat s⟧(ms: Array⟦RR64,(ZZ32,ZZ32)⟧...): Vector⟦RR64,s⟧ = do
+     out = vector⟦RR64,s⟧()
+     i: ZZ32 := 0
+-    for m ← seq(ms), e ← seq(m) do out[i] := e; i += 1 end
++    (* PROBE 40 HACK (R-1300: seq(m) of a matrix reads CompactFullRange2D's RTTI, IllegalMonitorStateException): index loops *)
++    for q ← seq(0#|ms|) do
++        m = ms[q]; (u, w) = m.bounds.upper
++        for a ← seq(0#(u + 1)), b ← seq(0#(w + 1)) do out[i] := m[a,b]; i += 1 end
++    end
+     assert(i = s, "flat: the matrices hold s elements")
+     out
+   end
+--- a/MicroGptData.fsi	2026-12-08 22:42:04.068852187 +0000
++++ b/MicroGptData.fsi	2026-12-08 23:09:05.082598811 +0000
+@@ -9,8 +9,16 @@
+ (* documents of letters, n positions each, over V tokens; docs[b] is the batch
+    of the documents b, a row per document and position: the tokens, the
+    positions and the next tokens as selections, and which rows hold a token *)
+-object Corpus⟦nat n, nat V⟧(docs: List⟦String⟧)
+-    opr |self|: ZZ32
++(* PROBE 40 HACK (R-1173 in List's growth): the lines as a cons list of the program's own *)
++trait Lines
++    abstract opr |self|: ZZ32
++    abstract opr [i: ZZ32]: String
++    abstract rest(): Lines
++end
++object NoLines extends Lines end
++object MoreLines(hd: String, tl: Lines, n: ZZ32) extends Lines end
++object Corpus⟦nat n, nat V⟧(docs: Lines)
++    abstract opr |self|: ZZ32
+     opr [⟦nat B⟧ b: Vector⟦ZZ32,B⟧]: (Select⟦B n,V⟧, Select⟦B n,n⟧, Select⟦B n,V⟧, Vector⟦RR64,B n⟧)
+ end
+ corpus⟦nat n, nat V⟧(path: String): Corpus⟦n,V⟧
+--- a/MicroGptData.fss	2026-12-08 22:42:04.068881708 +0000
++++ b/MicroGptData.fss	2026-12-08 23:39:01.072884849 +0000
+@@ -6,10 +6,42 @@
+ component MicroGptData
+ export MicroGptData
+ import ArrayAlgebra.{...}
+-import File.{...}
++import FlatString.FlatString  (* PROBE 40 HACK: File left out *)
+ import List.{...}
+ 
+-lines(path: String): List⟦String⟧ = ⟨ l | l ← seq(FileReadStream(path).lines()) ⟩
++(* PROBE 40 HACK (FileSupport under the checker, behind R-1172; R-1173 in List's growth): the lines
++   through the library's JavaBufferedReader, without File, into a cons list of the program's own *)
++trait Lines
++    opr |self|: ZZ32
++    opr [i: ZZ32]: String
++    rest(): Lines
++end
++object NoLines extends Lines
++    opr |self|: ZZ32 = 0
++    opr [i: ZZ32]: String = fail[\String\]("NoLines")
++    rest(): Lines = fail[\Lines\]("NoLines")
++end
++object MoreLines(hd: String, tl: Lines, n: ZZ32) extends Lines
++    opr |self|: ZZ32 = n
++    opr [i: ZZ32]: String = if i = 0 then hd else tl[i - 1] end
++    rest(): Lines = tl
++end
++lines(path: String): Lines = do
++    r: JavaBufferedReader = typecase path.asFlatString of
++          f: FlatString ⇒ makeJavaBufferedReader(f)
++          f: String ⇒ fail[\JavaBufferedReader\]("lines: not flat")
++        end
++    rev: Lines := NoLines
++    done: Boolean := false
++    while NOT done do
++        s = r.readLine()
++        if (|s| = 0) AND: r.eof() then done := true else rev := MoreLines(s, rev, |rev| + 1) end
++    end
++    r.close()
++    out: Lines := NoLines
++    while |rev| > 0 do out := MoreLines(rev[0], out, |out| + 1); rev := rev.rest() end
++    out
++  end
+ (* a number in APL's notation: ¯ for the minus, E for the exponent *)
+ num(w: String) = do
+     (m, e) = (w.upto('E'), w.beyond('E')); x = if m[0] = '¯' then -strToFloat(m[1:]) else strToFloat(m) end
+@@ -18,19 +50,19 @@
+ load⟦nat s⟧(dir: String, names: String...): Vector⟦RR64,s⟧ = do
+     θ = vector⟦RR64,s⟧()
+     k: ZZ32 := 0
+-    for f ← seq(names), l ← seq(lines(dir "/" f ".txt")) do
++    for f ← seq(names) do ls = lines(dir "/" f ".txt"); for li ← seq(0#|ls|) do l = ls[li]  (* PROBE 40 HACK *)
+         i: ZZ32 := 0
+         for j ← seq(0#(|l| + 1)) do
+             if (j = |l|) OR: (l[j] = ' ') then θ[k] := num(l[i#(j - i)]); k += 1; i := j + 1 end
+         end
+-    end
++    end end
+     assert(k = s, "load: the files hold s numbers")
+     θ
+   end
+ 
+ (* documents of letters, n positions each, over V tokens: a to z, and V - 1
+    before and after each document *)
+-object Corpus⟦nat n, nat V⟧(docs: List⟦String⟧)
++object Corpus⟦nat n, nat V⟧(docs: Lines)  (* PROBE 40 HACK: R-1173 in List *)
+     opr |self| = |docs|
+     (* token t of document i: its letters from t = 1, and V - 1 around them *)
+     token(i: ZZ32, t: ZZ32) = if 0 < t ≤ |docs[i]| then docs[i][t - 1].codePoint - 'a'.codePoint else V - 1 end
+--- a/MicroGpt.fss	2026-12-08 22:42:04.068815262 +0000
++++ b/MicroGpt.fss	2026-12-08 23:43:46.396901809 +0000
+@@ -67,8 +67,11 @@
+ 
+ (* Adam's step t, from 1: the moments m and v, then the weights θ, each updated where it is *)
+ adam⟦nat s⟧(θ: Vector⟦RR64,s⟧, m: Vector⟦RR64,s⟧, v: Vector⟦RR64,s⟧, g: Vector⟦RR64,s⟧, t: ZZ32) = do
+-    m[:] := β1 m + (1 - β1) g; v[:] := β2 v + (1 - β2) (g ⊙ g)
+-    θ[:] := θ - η(t) (m/(1 - β1^t)) / (√(v/(1 - β2^t)) + εA)
++    (* PROBE 40 HACK (a narrowing bridge of ReadableArray's not forwarded to Array1's class, R-1170's cause):
++       each whole-array assignment as a loop over the elements of the same right-hand side *)
++    nm = β1 m + (1 - β1) g; for i ← 0#s do m[i] := nm[i] end
++    nv = β2 v + (1 - β2) (g ⊙ g); for i ← 0#s do v[i] := nv[i] end
++    nθ = θ - η(t) (m/(1 - β1^t)) / (√(v/(1 - β2^t)) + εA); for i ← 0#s do θ[i] := nθ[i] end
+   end
+ η(t: ZZ32) = η0 (1 - (t - 1)/steps)
+ 

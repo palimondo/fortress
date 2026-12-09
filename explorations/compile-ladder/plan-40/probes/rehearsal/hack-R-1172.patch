@@ -1,0 +1,7 @@
+diff --git a/Library/FileSupport.fsi b/Library/FileSupport.fsi
+index 3c1cfea25d..56799303af 100644
+--- a/Library/FileSupport.fsi
++++ b/Library/FileSupport.fsi
+@@ -100,1 +100,1 @@ trait ReadStream extends { Closeable, Consumable }
+-    characters():Generator[\String\]
++    characters():Generator[\Char\]  (* PROBE 40 HACK: R-1172 *)

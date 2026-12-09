@@ -1,0 +1,20 @@
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java b/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
+index 96875ef88e..b31e55aa52 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
+@@ -7575,0 +7716,11 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
++    /* PROBE 40 HACK (R-1171): whether a declaration at the separate elements at can take the
++       call's domain; one that cannot, as Array2's opr[_:TrivialOpenRange, i1:ZZ32] at (ZZ32,ZZ32),
++       does not keep the call's elements apart. */
++    private boolean probe40Applies(Type domain_type, Type at) {
++        try {
++            return Formula.isTrue(typeAnalyzer.subtype(domain_type, at), typeAnalyzer);
++        } catch (RuntimeException e) {
++            return true;
++        }
++    }
++
+@@ -7979,1 +8153,2 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+-            } else if (at instanceof TupleType && ((TupleType) at).getElements().size() == n)
++            } else if (at instanceof TupleType && ((TupleType) at).getElements().size() == n &&
++                       probe40Applies(domain_type, at))

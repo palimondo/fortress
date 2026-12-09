@@ -1,0 +1,8 @@
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/TupleRTTI.java b/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/TupleRTTI.java
+index 526c6a67b6..8da6015265 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/TupleRTTI.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/TupleRTTI.java
+@@ -44,1 +44,2 @@ public abstract class TupleRTTI extends RTTI {
+-        StringBuilder ret = new StringBuilder(Naming.CONCRETE_TUPLE + Naming.LEFT_OXFORD);
++        /* PROBE 40 HACK (R-1279): a tuple static argument is named Tuple, as the code generator names it. */
++        StringBuilder ret = new StringBuilder(Naming.TUPLE_TAG + Naming.LEFT_OXFORD);

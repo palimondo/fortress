@@ -1,0 +1,19 @@
+(* probe 40 draft: a generic object's generic method that redeclares its generic trait's generic method
+   under another name for its own size parameter, called through the trait *)
+component GenMethodRename2
+export Executable
+object Box2[\nat p, nat q\]()
+    size(): ZZ32 = p q
+end
+trait Shape[\nat a\]
+    make[\nat k\](): Box2[\a,k\] = Box2[\a,k\]()
+end
+object Sel[\nat r\]() extends Shape[\r\]
+    make[\nat j\](): Box2[\r,j\] = Box2[\r,j\]()
+end
+run(): () = do
+    m: Shape[\2\] = Sel[\2\]()
+    b = m.make[\3\]()
+    println "size " b.size()
+  end
+end

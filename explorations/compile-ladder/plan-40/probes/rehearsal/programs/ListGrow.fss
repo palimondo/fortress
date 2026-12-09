@@ -1,0 +1,10 @@
+(* probe 40: a compiled list longer than its first capacity *)
+component ListGrow
+import List.{...}
+export Executable
+run(): () = do
+    xs: List[\ZZ32\] := emptyList[\ZZ32\]()
+    for i <- seq(0#40) do xs := xs.addRight(i) end
+    println "|xs| = " |xs| " xs[39] = " xs[39]
+  end
+end

@@ -1,0 +1,32 @@
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java b/ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java
+index 29c9f38726..f6d7e47849 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java
+@@ -1435,0 +1452,3 @@ nameTemp + "\n" +
++    /* PROBE 40 HACK (R-1054): the arms that test and pass a pair as one value, by place. */
++    private final java.util.HashMap<Integer, Type> probe40BoxedArm = new java.util.HashMap<Integer, Type>();
++
+@@ -1439,0 +1459,1 @@ nameTemp + "\n" +
++        probe40BoxedArm.clear();
+@@ -1468,1 +1488,11 @@ nameTemp + "\n" +
+-            if (parameters.size() == 1 &&
++            if (parameters.size() == 1 && this instanceof ForTraitOrObject && selfIndex() == Naming.NO_SELF &&
++                    oa.getDomainType(eff) instanceof TupleType &&
++                    ((TupleType) oa.getDomainType(eff)).getElements().size() > 1) {
++                /* PROBE 40 HACK (R-1054): a dotted method's dispatch takes a pair as one value;
++                   its arm tests that value as the tuple and calls the member at the boxed tuple. */
++                TupleType tt = (TupleType) oa.getDomainType(eff);
++                Type t = tt;
++                if (atT != null) t = atT.replaceIn(t);
++                type_structures[i] = new TypeStructure[] { makeTypeStructure(t, spmap, 1, 1, staticParams, eff) };
++                probe40BoxedArm.put(i, t);
++            } else if (parameters.size() == 1 &&
+@@ -1890,1 +1924,7 @@ nameTemp + "\n" +
+-                else
++                else if (probe40BoxedArm.containsKey(i)) {
++                    /* PROBE 40 HACK (R-1054): the member at the boxed tuple. */
++                    String sig = jvmSignatureFor(f);
++                    sig = "(" + NamingCzar.jvmBoxedTypeDesc(probe40BoxedArm.get(i), ifNone) + ")" +
++                          sig.substring(sig.lastIndexOf(')') + 1);
++                    invokeParticularMethod(mv, f, sig);
++                } else

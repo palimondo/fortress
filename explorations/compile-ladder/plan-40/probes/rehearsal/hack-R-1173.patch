@@ -1,0 +1,147 @@
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java b/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
+index 96875ef88e..b31e55aa52 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
+@@ -7575,0 +7578,109 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
++    /* PROBE 40 HACK (R-1173): a call of a generic function whose static arguments hold a size that
++       the checker opened, as n#94 in __piarr(__thrower[\E\], reflect(x)): the callee is instantiated
++       when the call runs, the size's RTTI read off the argument N[\n#94\] that carries it (P-41), through
++       RTHelpers.loadClosureClass as a dispatch method's generic arm does; no class name holds the opened
++       size; the answer is cast to its nearest supertype that names none. False, emitting nothing, where
++       the call has no opened size or a form this hack does not take. */
++    private boolean probe40OpenedSizeCall(_RewriteFnApp x, FnRef fn, Expr arg) {
++        List<StaticArg> sargs = fn.getStaticArgs();
++        if (sargs.isEmpty() || localFunctionOrNull(fn) != null) return false;
++        boolean anyOpened = false;
++        for (StaticArg sa : sargs)
++            if (NamingCzar.instantiatedGenericDecoration(Useful.list(sa), thisApi()).indexOf('#') >= 0) anyOpened = true;
++        if (!anyOpened) return false;
++        Type domain_type = ((ArrowType) fn.getInfo().getExprType().unwrap()).getDomain();
++        Type range_type = ((ArrowType) fn.getInfo().getExprType().unwrap()).getRange();
++        List<Type> dts = (domain_type instanceof TupleType) ? ((TupleType) domain_type).getElements()
++                                                             : Useful.list(domain_type);
++        if (domain_type instanceof TupleType && ((TupleType) domain_type).getVarargs().isSome()) return false;
++        int m = dts.size();
++        if (m < 1 || m > 6 || sargs.size() > 6) return false;
++        /* the argument that carries each opened size, and the RTTI source of each other static argument */
++        int[] carrier = new int[sargs.size()];
++        for (int k = 0; k < sargs.size(); k++) {
++            carrier[k] = -1;
++            StaticArg sa = sargs.get(k);
++            String d = NamingCzar.instantiatedGenericDecoration(Useful.list(sa), thisApi());
++            if (d.indexOf('#') >= 0) {
++                for (int j = 0; j < m; j++) {
++                    Type t = dts.get(j);
++                    if (t instanceof TraitType && ((TraitType) t).getName().getText().equals("N") &&
++                        ((TraitType) t).getArgs().size() == 1 &&
++                        NamingCzar.instantiatedGenericDecoration(((TraitType) t).getArgs(), thisApi()).equals(d)) {
++                        carrier[k] = j; break;
++                    }
++                }
++                if (carrier[k] < 0) return false;
++            } else if (!(sa instanceof TypeArg)) {
++                return false;
++            } else {
++                Type t = ((TypeArg) sa).getTypeArg();
++                if (!(t instanceof VarType) && !(t instanceof TraitType && ((TraitType) t).getArgs().isEmpty()))
++                    return false;
++            }
++        }
++        Type cast_to = probe40SupertypeWithoutOpened(range_type);
++        System.err.println("PROBE 40 HACK R-1173: " + fn.getOriginalName() + " at run time, answer cast to " + cast_to);
++
++        fnRefIsApply = false;
++        /* the arguments at their types with each opened size's type at its nearest supertype without it,
++           so that no cast names the opened size */
++        List<Type> eval_dts = new ArrayList<Type>();
++        for (Type t : dts) {
++            if (NamingCzar.jvmTypeDesc(t, thisApi(), false).indexOf('#') < 0) { eval_dts.add(t); continue; }
++            Type u = probe40SupertypeWithoutOpened(t);
++            eval_dts.add(u == null ? (Type) NodeFactory.makeAnyType(NodeUtil.getSpan(t)) : u);
++        }
++        Type eval_domain = (domain_type instanceof TupleType)
++            ? NodeFactory.makeTupleType(NodeUtil.getSpan(domain_type), eval_dts) : eval_dts.get(0);
++        evalArg(x, eval_domain, arg);
++        int[] slots = new int[m];
++        for (int j = m - 1; j >= 0; j--) {
++            slots[j] = mv.createCompilerLocal("probe40$" + j, "Ljava/lang/Object;");
++            mv.visitVarInsn(ASTORE, slots[j]);
++        }
++        mv.visitTypeInsn(NEW, "com/sun/fortress/runtimeSystem/BAlongTree");
++        mv.visitInsn(DUP);
++        mv.visitMethodInsn(INVOKESPECIAL, "com/sun/fortress/runtimeSystem/BAlongTree", "<init>", "()V");
++        Pair<String, String> pc_and_m = functionalRefToPackageClassAndMethod(fn);
++        String arrow_type = NamingCzar.jvmTypeDesc(fn.getOverloadingSchema().unwrap(), thisApi(), false);
++        mv.visitLdcInsn(Naming.genericFunctionPkgClass(pc_and_m.first(), pc_and_m.second(),
++                Naming.LEFT_OXFORD + Naming.RIGHT_OXFORD, arrow_type));
++        for (int k = 0; k < sargs.size(); k++) {
++            if (carrier[k] >= 0) {
++                TraitType nt = (TraitType) dts.get(carrier[k]);
++                String stem = stemFromId(nt.getName(), packageAndClassName);
++                String rttiI = Naming.stemInterfaceToRTTIinterface(stem);
++                mv.visitVarInsn(ALOAD, slots[carrier[k]]);
++                mv.visitTypeInsn(CHECKCAST, Naming.ANY_TYPE_CLASS);
++                mv.visitMethodInsn(INVOKEINTERFACE, Naming.ANY_TYPE_CLASS, Naming.RTTI_GETTER, Naming.STATIC_PARAMETER_GETTER_SIG);
++                mv.visitTypeInsn(CHECKCAST, rttiI);
++                mv.visitMethodInsn(INVOKEINTERFACE, rttiI, Naming.staticParameterGetterName(stem, Naming.STATIC_PARAMETER_ORIGIN),
++                        Naming.STATIC_PARAMETER_GETTER_SIG);
++            } else {
++                Type t = ((TypeArg) sargs.get(k)).getTypeArg();
++                String typeName = NamingCzar.jvmTypeDesc(t, thisApi(), false);
++                String owner = NamingCzar.payloadObjectClassOfPayload(typeName);
++                if (owner != null)
++                    mv.visitFieldInsn(GETSTATIC, owner, Naming.RTTI_FIELD, Naming.RTTI_CONTAINER_DESC);
++                else
++                    mv.visitFieldInsn(GETSTATIC, typeName + Naming.RTTI_CLASS_SUFFIX, Naming.RTTI_SINGLETON, Naming.RTTI_CONTAINER_DESC);
++            }
++        }
++        String ic_sig = InstantiatingClassloader.jvmSignatureForOnePlusNTypes(
++                Naming.CACHE_TABLE_TYPE + ";L" + NamingCzar.internalString, sargs.size(),
++                Naming.RTTI_CONTAINER_TYPE, Naming.internalToDesc(NamingCzar.internalObject));
++        mv.visitMethodInsn(INVOKESTATIC, Naming.RT_HELPERS, "loadClosureClass", ic_sig);
++        InstantiatingClassloader.generalizedCastTo(mv, NamingCzar.objectAbstractArrowTypeForNParams(m));
++        for (int j = 0; j < m; j++) {
++            mv.visitVarInsn(ALOAD, slots[j]);
++            mv.disposeCompilerLocal(slots[j]);
++        }
++        mv.visitMethodInsn(INVOKEINTERFACE, NamingCzar.objectArrowTypeForNParams(m), Naming.APPLY_METHOD,
++                InstantiatingClassloader.jvmSignatureForNTypes(m, NamingCzar.internalObject,
++                        Naming.internalToDesc(NamingCzar.internalObject)));
++        if (cast_to != null)
++            InstantiatingClassloader.generalizedCastTo(mv, NamingCzar.jvmBoxedTypeName(cast_to, thisApi()));
++        return true;
++    }
++
+@@ -7575,0 +7687,29 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
++    /* PROBE 40 HACK (R-1173): t, or its nearest supertype whose name holds no opened size, preferring an
++       Array or ImmutableArray; null where none is found. */
++    private Type probe40SupertypeWithoutOpened(Type t) {
++        java.util.LinkedList<Type> queue = new java.util.LinkedList<Type>();
++        queue.add(t);
++        Type fallback = null, firstAny = null;
++        int steps = 0;
++        while (!queue.isEmpty() && steps++ < 64) {
++            Type u = queue.removeFirst();
++            String n = NamingCzar.jvmTypeDesc(u, thisApi(), false);
++            if (n.indexOf('#') < 0) {
++                if (!(u instanceof TraitType)) return u;
++                String text = ((TraitType) u).getName().getText();
++                if (text.equals("Array") || text.equals("ImmutableArray") || u == t) return u;
++                if (fallback == null && !((TraitType) u).getArgs().isEmpty()) fallback = u;
++                if (firstAny == null) firstAny = u;
++            }
++            if (!(u instanceof TraitType)) continue;
++            TraitType tt = (TraitType) u;
++            Option<TypeConsIndex> oti = typeAnalyzer.traits().typeCons(tt.getName());
++            if (oti.isNone() || !(oti.unwrap() instanceof TraitIndex)) continue;
++            TraitIndex ti = (TraitIndex) oti.unwrap();
++            StaticTypeReplacer r = new StaticTypeReplacer(ti.staticParameters(), tt.getArgs());
++            for (TraitTypeWhere ttw : ti.extendsTypes())
++                queue.add(r.replaceIn(ttw.getBaseType()));
++        }
++        return fallback != null ? fallback : firstAny;
++    }
++
+@@ -8934,0 +9110,2 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
++            if (useClosure && fn instanceof FnRef && probe40OpenedSizeCall(x, (FnRef) fn, arg))
++                return;

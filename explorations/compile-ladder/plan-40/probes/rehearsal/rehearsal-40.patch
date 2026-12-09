@@ -1,0 +1,371 @@
+diff --git a/Library/FileSupport.fsi b/Library/FileSupport.fsi
+index 3c1cfea25d..56799303af 100644
+--- a/Library/FileSupport.fsi
++++ b/Library/FileSupport.fsi
+@@ -97,7 +97,7 @@ trait ReadStream extends { Closeable, Consumable }
+     (** %characters% yields the characters found in the file a la %readChar()%.
+      **)
+     characters(n:ZZ32):Generator[\Char\]
+-    characters():Generator[\String\]
++    characters():Generator[\Char\]  (* PROBE 40 HACK: R-1172 *)
+ 
+     (** chunks returns chunks of characters found in the file, in the
+         sense of read().  The first argument is equivalent to the
+diff --git a/Library/FortressLibrary.fsi b/Library/FortressLibrary.fsi
+index d60af6f7ae..9de8063446 100644
+--- a/Library/FortressLibrary.fsi
++++ b/Library/FortressLibrary.fsi
+@@ -1782,7 +1782,7 @@ end
+ trait AnyVector end
+ 
+ trait Vector[\T extends { Number, MultiplicativeRing[\T\] }, nat s0\]
+-        extends { AnyVector, Array1[\T,0,s0\], AdditiveGroup[\Vector[\T,s0\]\] }
++        extends { Array1[\T,0,s0\], AnyVector, AdditiveGroup[\Vector[\T,s0\]\] } (* PROBE 40 HACK: R-1170, R-1234 *)
+         excludes { AnyMultiplicativeRing }
+     opr +(self, v:Vector[\T,s0\]): Vector[\T,s0\]
+     opr -(self, v:Vector[\T,s0\]): Vector[\T,s0\]
+@@ -1901,7 +1901,7 @@ end
+ trait AnyMatrix end
+ 
+ trait Matrix[\T extends { Number, MultiplicativeRing[\T\] }, nat s0, nat s1\]
+-        extends { AnyMatrix, Array2[\T, 0, s0, 0, s1\], AdditiveGroup[\Matrix[\T,s0,s1\]\] }
++        extends { Array2[\T, 0, s0, 0, s1\], AnyMatrix, AdditiveGroup[\Matrix[\T,s0,s1\]\] } (* PROBE 40 HACK: R-1170, R-1234 *)
+         excludes { AnyMultiplicativeRing }
+     opr +(self, v:Matrix[\T,s0,s1\]): Matrix[\T,s0,s1\]
+     opr -(self, v:Matrix[\T,s0,s1\]): Matrix[\T,s0,s1\]
+diff --git a/Library/FortressLibrary.fss b/Library/FortressLibrary.fss
+index 8b8c058e25..8a342a0c47 100644
+--- a/Library/FortressLibrary.fss
++++ b/Library/FortressLibrary.fss
+@@ -2791,7 +2791,7 @@ end
+ trait AnyVector end
+ 
+ trait Vector[\T extends { Number, MultiplicativeRing[\T\] }, nat s0\]
+-        extends { AnyVector, Array1[\T,0,s0\], AdditiveGroup[\Vector[\T,s0\]\] }
++        extends { Array1[\T,0,s0\], AnyVector, AdditiveGroup[\Vector[\T,s0\]\] } (* PROBE 40 HACK: R-1170, R-1234 *)
+         excludes { AnyMultiplicativeRing }
+     fill(v:T):Vector[\T,s0\] = do
+         for i <- zeroIndices() do init0(i,v) end
+@@ -3119,7 +3119,7 @@ end
+ trait AnyMatrix end
+ 
+ trait Matrix[\T extends { Number, MultiplicativeRing[\T\] }, nat s0, nat s1\]
+-        extends { AnyMatrix, Array2[\T, 0, s0, 0, s1\], AdditiveGroup[\Matrix[\T,s0,s1\]\] }
++        extends { Array2[\T, 0, s0, 0, s1\], AnyMatrix, AdditiveGroup[\Matrix[\T,s0,s1\]\] } (* PROBE 40 HACK: R-1170, R-1234 *)
+         excludes { AnyMultiplicativeRing }
+     fill(v:T):Matrix[\T,s0,s1\] = do
+         for i <- zeroIndices() do init0(i,v) end
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java b/ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java
+index 29c9f38726..f6d7e47849 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java
+@@ -1433,10 +1433,30 @@ nameTemp + "\n" +
+         mv.visitMethodInsn(Opcodes.INVOKESTATIC, armClass, Naming.APPLIED_METHOD, sig);
+     }
+ 
++    /* PROBE 40 HACK (R-1278): whether t names one of the static parameters sps. */
++    private static boolean probe40NamesParams(Type t, List<StaticParam> sps) {
++        if (sps == null || sps.isEmpty()) return false;
++        final java.util.Set<String> names = new java.util.HashSet<String>();
++        for (StaticParam sp : sps) names.add(sp.getName().getText());
++        final boolean[] found = { false };
++        t.accept(new com.sun.fortress.nodes.NodeDepthFirstVisitor_void() {
++            @Override public void forVarType(VarType v) { if (names.contains(v.getName().getText())) found[0] = true; }
++            @Override public void forTypeArg(TypeArg a) { a.getTypeArg().accept(this); }
++            @Override public void forTraitType(TraitType tt) { for (StaticArg sa : tt.getArgs()) sa.accept(this); }
++            @Override public void forTupleType(TupleType tt) { for (Type e : tt.getElements()) e.accept(this); }
++            @Override public void forArrowType(ArrowType at) { at.getDomain().accept(this); at.getRange().accept(this); }
++        });
++        return found[0];
++    }
++
++    /* PROBE 40 HACK (R-1054): the arms that test and pass a pair as one value, by place. */
++    private final java.util.HashMap<Integer, Type> probe40BoxedArm = new java.util.HashMap<Integer, Type>();
++
+     public void generateCall(MethodVisitor mv, int firstArgIndex, int one_if_method_closure) {
+         if (!splitDone) {
+             throw new CompilerError("Must split overload set before generating call(s)");
+         }
++        probe40BoxedArm.clear();
+         int l = specificDispatchOrder.length;
+ 
+         TaggedFunctionName[] functionsToCall = new TaggedFunctionName[l];
+@@ -1465,7 +1485,17 @@ nameTemp + "\n" +
+ 
+             // skip parameters -- no 'this' for ordinary functions
+  
+-            if (parameters.size() == 1 &&
++            if (parameters.size() == 1 && this instanceof ForTraitOrObject && selfIndex() == Naming.NO_SELF &&
++                    oa.getDomainType(eff) instanceof TupleType &&
++                    ((TupleType) oa.getDomainType(eff)).getElements().size() > 1) {
++                /* PROBE 40 HACK (R-1054): a dotted method's dispatch takes a pair as one value;
++                   its arm tests that value as the tuple and calls the member at the boxed tuple. */
++                TupleType tt = (TupleType) oa.getDomainType(eff);
++                Type t = tt;
++                if (atT != null) t = atT.replaceIn(t);
++                type_structures[i] = new TypeStructure[] { makeTypeStructure(t, spmap, 1, 1, staticParams, eff) };
++                probe40BoxedArm.put(i, t);
++            } else if (parameters.size() == 1 &&
+                     oa.getDomainType(eff) instanceof TupleType) {
+                 TupleType tt = (TupleType) oa.getDomainType(eff);
+                 List<Type> tl = tt.getElements();
+@@ -1865,6 +1895,10 @@ nameTemp + "\n" +
+                     // otherwise the cast to this dispatcher's range, below, serves: the
+                     // arm's declared return type names the arm's own static parameters
+                     String returnType = NamingCzar.makeBoxedTypeName(f_return,f.tagA);
++                    if (principalMember != null && probe40NamesParams(f_return, staticParams))
++                        /* PROBE 40 HACK (R-1278): the arm's return type names the arm's own (or
++                           its trait's) static parameters; cast to the dispatcher's range instead. */
++                        returnType = NamingCzar.jvmBoxedTypeName(principalMember.getReturnType(), principalMember.tagA);
+                     InstantiatingClassloader.generalizedCastTo(mv, returnType);
+                 }
+             } else {
+@@ -1887,7 +1921,13 @@ nameTemp + "\n" +
+                     armCallsVarargsDeclaration(mv, f, firstArgIndex);
+                 else if (atT != null)
+                     invokeArmAtTemplateParams(mv, f, atT);
+-                else
++                else if (probe40BoxedArm.containsKey(i)) {
++                    /* PROBE 40 HACK (R-1054): the member at the boxed tuple. */
++                    String sig = jvmSignatureFor(f);
++                    sig = "(" + NamingCzar.jvmBoxedTypeDesc(probe40BoxedArm.get(i), ifNone) + ")" +
++                          sig.substring(sig.lastIndexOf(')') + 1);
++                    invokeParticularMethod(mv, f, sig);
++                } else
+                     invokeParticularMethod(mv, f, jvmSignatureFor(f));
+                 Type f_return = f.getReturnType();
+                 if (f_return instanceof BottomType) {
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java b/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
+index 96875ef88e..b31e55aa52 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
+@@ -6090,6 +6090,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+         boolean tupleOperand = args.size() == 1 && domain_type instanceof TupleType &&
+             !NodeUtil.isVoidType(domain_type) &&
+             (args.get(0) instanceof TupleExpr || exprType(args.get(0)) instanceof TupleType);
++        /* PROBE 40 HACK (R-1169): a nullary operator's operand () pushes nothing, as in evalArg. */
++        if (args.size() == 1 && args.get(0) instanceof VoidLiteralExpr) tupleOperand = true;
+         int savedParamCount = paramCount;
+         if (tupleOperand)
+             /* One operand, a tuple, at an operator whose one parameter has a tuple type: the
+@@ -7573,6 +7575,175 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+         return true;
+     }
+ 
++    /* PROBE 40 HACK (R-1173): a call of a generic function whose static arguments hold a size that
++       the checker opened, as n#94 in __piarr(__thrower[\E\], reflect(x)): the callee is instantiated
++       when the call runs, the size's RTTI read off the argument N[\n#94\] that carries it (P-41), through
++       RTHelpers.loadClosureClass as a dispatch method's generic arm does; no class name holds the opened
++       size; the answer is cast to its nearest supertype that names none. False, emitting nothing, where
++       the call has no opened size or a form this hack does not take. */
++    private boolean probe40OpenedSizeCall(_RewriteFnApp x, FnRef fn, Expr arg) {
++        List<StaticArg> sargs = fn.getStaticArgs();
++        if (sargs.isEmpty() || localFunctionOrNull(fn) != null) return false;
++        boolean anyOpened = false;
++        for (StaticArg sa : sargs)
++            if (NamingCzar.instantiatedGenericDecoration(Useful.list(sa), thisApi()).indexOf('#') >= 0) anyOpened = true;
++        if (!anyOpened) return false;
++        Type domain_type = ((ArrowType) fn.getInfo().getExprType().unwrap()).getDomain();
++        Type range_type = ((ArrowType) fn.getInfo().getExprType().unwrap()).getRange();
++        List<Type> dts = (domain_type instanceof TupleType) ? ((TupleType) domain_type).getElements()
++                                                             : Useful.list(domain_type);
++        if (domain_type instanceof TupleType && ((TupleType) domain_type).getVarargs().isSome()) return false;
++        int m = dts.size();
++        if (m < 1 || m > 6 || sargs.size() > 6) return false;
++        /* the argument that carries each opened size, and the RTTI source of each other static argument */
++        int[] carrier = new int[sargs.size()];
++        for (int k = 0; k < sargs.size(); k++) {
++            carrier[k] = -1;
++            StaticArg sa = sargs.get(k);
++            String d = NamingCzar.instantiatedGenericDecoration(Useful.list(sa), thisApi());
++            if (d.indexOf('#') >= 0) {
++                for (int j = 0; j < m; j++) {
++                    Type t = dts.get(j);
++                    if (t instanceof TraitType && ((TraitType) t).getName().getText().equals("N") &&
++                        ((TraitType) t).getArgs().size() == 1 &&
++                        NamingCzar.instantiatedGenericDecoration(((TraitType) t).getArgs(), thisApi()).equals(d)) {
++                        carrier[k] = j; break;
++                    }
++                }
++                if (carrier[k] < 0) return false;
++            } else if (!(sa instanceof TypeArg)) {
++                return false;
++            } else {
++                Type t = ((TypeArg) sa).getTypeArg();
++                if (!(t instanceof VarType) && !(t instanceof TraitType && ((TraitType) t).getArgs().isEmpty()))
++                    return false;
++            }
++        }
++        Type cast_to = probe40SupertypeWithoutOpened(range_type);
++        System.err.println("PROBE 40 HACK R-1173: " + fn.getOriginalName() + " at run time, answer cast to " + cast_to);
++
++        fnRefIsApply = false;
++        /* the arguments at their types with each opened size's type at its nearest supertype without it,
++           so that no cast names the opened size */
++        List<Type> eval_dts = new ArrayList<Type>();
++        for (Type t : dts) {
++            if (NamingCzar.jvmTypeDesc(t, thisApi(), false).indexOf('#') < 0) { eval_dts.add(t); continue; }
++            Type u = probe40SupertypeWithoutOpened(t);
++            eval_dts.add(u == null ? (Type) NodeFactory.makeAnyType(NodeUtil.getSpan(t)) : u);
++        }
++        Type eval_domain = (domain_type instanceof TupleType)
++            ? NodeFactory.makeTupleType(NodeUtil.getSpan(domain_type), eval_dts) : eval_dts.get(0);
++        evalArg(x, eval_domain, arg);
++        int[] slots = new int[m];
++        for (int j = m - 1; j >= 0; j--) {
++            slots[j] = mv.createCompilerLocal("probe40$" + j, "Ljava/lang/Object;");
++            mv.visitVarInsn(ASTORE, slots[j]);
++        }
++        mv.visitTypeInsn(NEW, "com/sun/fortress/runtimeSystem/BAlongTree");
++        mv.visitInsn(DUP);
++        mv.visitMethodInsn(INVOKESPECIAL, "com/sun/fortress/runtimeSystem/BAlongTree", "<init>", "()V");
++        Pair<String, String> pc_and_m = functionalRefToPackageClassAndMethod(fn);
++        String arrow_type = NamingCzar.jvmTypeDesc(fn.getOverloadingSchema().unwrap(), thisApi(), false);
++        mv.visitLdcInsn(Naming.genericFunctionPkgClass(pc_and_m.first(), pc_and_m.second(),
++                Naming.LEFT_OXFORD + Naming.RIGHT_OXFORD, arrow_type));
++        for (int k = 0; k < sargs.size(); k++) {
++            if (carrier[k] >= 0) {
++                TraitType nt = (TraitType) dts.get(carrier[k]);
++                String stem = stemFromId(nt.getName(), packageAndClassName);
++                String rttiI = Naming.stemInterfaceToRTTIinterface(stem);
++                mv.visitVarInsn(ALOAD, slots[carrier[k]]);
++                mv.visitTypeInsn(CHECKCAST, Naming.ANY_TYPE_CLASS);
++                mv.visitMethodInsn(INVOKEINTERFACE, Naming.ANY_TYPE_CLASS, Naming.RTTI_GETTER, Naming.STATIC_PARAMETER_GETTER_SIG);
++                mv.visitTypeInsn(CHECKCAST, rttiI);
++                mv.visitMethodInsn(INVOKEINTERFACE, rttiI, Naming.staticParameterGetterName(stem, Naming.STATIC_PARAMETER_ORIGIN),
++                        Naming.STATIC_PARAMETER_GETTER_SIG);
++            } else {
++                Type t = ((TypeArg) sargs.get(k)).getTypeArg();
++                String typeName = NamingCzar.jvmTypeDesc(t, thisApi(), false);
++                String owner = NamingCzar.payloadObjectClassOfPayload(typeName);
++                if (owner != null)
++                    mv.visitFieldInsn(GETSTATIC, owner, Naming.RTTI_FIELD, Naming.RTTI_CONTAINER_DESC);
++                else
++                    mv.visitFieldInsn(GETSTATIC, typeName + Naming.RTTI_CLASS_SUFFIX, Naming.RTTI_SINGLETON, Naming.RTTI_CONTAINER_DESC);
++            }
++        }
++        String ic_sig = InstantiatingClassloader.jvmSignatureForOnePlusNTypes(
++                Naming.CACHE_TABLE_TYPE + ";L" + NamingCzar.internalString, sargs.size(),
++                Naming.RTTI_CONTAINER_TYPE, Naming.internalToDesc(NamingCzar.internalObject));
++        mv.visitMethodInsn(INVOKESTATIC, Naming.RT_HELPERS, "loadClosureClass", ic_sig);
++        InstantiatingClassloader.generalizedCastTo(mv, NamingCzar.objectAbstractArrowTypeForNParams(m));
++        for (int j = 0; j < m; j++) {
++            mv.visitVarInsn(ALOAD, slots[j]);
++            mv.disposeCompilerLocal(slots[j]);
++        }
++        mv.visitMethodInsn(INVOKEINTERFACE, NamingCzar.objectArrowTypeForNParams(m), Naming.APPLY_METHOD,
++                InstantiatingClassloader.jvmSignatureForNTypes(m, NamingCzar.internalObject,
++                        Naming.internalToDesc(NamingCzar.internalObject)));
++        if (cast_to != null)
++            InstantiatingClassloader.generalizedCastTo(mv, NamingCzar.jvmBoxedTypeName(cast_to, thisApi()));
++        return true;
++    }
++
++    /* PROBE 40 HACK (R-1173): t, or its nearest supertype whose name holds no opened size, preferring an
++       Array or ImmutableArray; null where none is found. */
++    private Type probe40SupertypeWithoutOpened(Type t) {
++        java.util.LinkedList<Type> queue = new java.util.LinkedList<Type>();
++        queue.add(t);
++        Type fallback = null, firstAny = null;
++        int steps = 0;
++        while (!queue.isEmpty() && steps++ < 64) {
++            Type u = queue.removeFirst();
++            String n = NamingCzar.jvmTypeDesc(u, thisApi(), false);
++            if (n.indexOf('#') < 0) {
++                if (!(u instanceof TraitType)) return u;
++                String text = ((TraitType) u).getName().getText();
++                if (text.equals("Array") || text.equals("ImmutableArray") || u == t) return u;
++                if (fallback == null && !((TraitType) u).getArgs().isEmpty()) fallback = u;
++                if (firstAny == null) firstAny = u;
++            }
++            if (!(u instanceof TraitType)) continue;
++            TraitType tt = (TraitType) u;
++            Option<TypeConsIndex> oti = typeAnalyzer.traits().typeCons(tt.getName());
++            if (oti.isNone() || !(oti.unwrap() instanceof TraitIndex)) continue;
++            TraitIndex ti = (TraitIndex) oti.unwrap();
++            StaticTypeReplacer r = new StaticTypeReplacer(ti.staticParameters(), tt.getArgs());
++            for (TraitTypeWhere ttw : ti.extendsTypes())
++                queue.add(r.replaceIn(ttw.getBaseType()));
++        }
++        return fallback != null ? fallback : firstAny;
++    }
++
++    /* PROBE 40 HACK (R-1171): whether a declaration at the separate elements at can take the
++       call's domain; one that cannot, as Array2's opr[_:TrivialOpenRange, i1:ZZ32] at (ZZ32,ZZ32),
++       does not keep the call's elements apart. */
++    private boolean probe40Applies(Type domain_type, Type at) {
++        try {
++            return Formula.isTrue(typeAnalyzer.subtype(domain_type, at), typeAnalyzer);
++        } catch (RuntimeException e) {
++            return true;
++        }
++    }
++
++    /* PROBE 40 HACK (R-643): the finder's name that the one generic declaration of the method
++       with nsargs static parameters gives itself, as generateGenericMethod names it; null where
++       none or several differ. */
++    private String probe40DeclaredGenericMethodName(Type receiverType, IdOrOp method, int nsargs) {
++        if (!(receiverType instanceof TraitType)) return null;
++        String found = null;
++        for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> m :
++                 methodsNamed((TraitType) receiverType, method, Naming.NO_SELF)) {
++            Functional fnl = m._1();
++            if (fnl.staticParameters().size() != nsargs) continue;
++            if (fnl instanceof DeclaredMethod) fnl = ((DeclaredMethod) fnl).originalMethod();
++            APIName api = m._3().getName().getApiName().isSome() ?
++                m._3().getName().getApiName().unwrap() : thisApi();
++            String n = NamingCzar.genericMethodName(new FnNameInfo(fnl, api), Naming.NO_SELF, api);
++            if (found != null && !found.equals(n)) return null;
++            found = n;
++        }
++        return found;
++    }
++
+     /* Whether trait t has more than one method named name at self position selfIndex. */
+     private boolean methodIsOverloaded(TraitType t, IdOrOp name, int selfIndex) {
+         return methodsNamed(t, name, selfIndex).size() > 1;
+@@ -7854,7 +8025,10 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+                 }
+                 
+                 String methodName = NamingCzar.genericMethodName(method, (ArrowType) overloading_schema, thisApi());
+-                
++                /* PROBE 40 HACK (R-643): name the finder as its declaration names it. */
++                String declaredName = probe40DeclaredGenericMethodName(receiverType, method, method_sargs.size());
++                if (declaredName != null) methodName = declaredName;
++
+                 // Evaluate the object
+                 obj.accept(this);
+                 castReceiver(receiverCast, receiverType);
+@@ -7976,7 +8150,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+             if (takesTupleBoxed(at)) {
+                 if (((TupleType) ((TupleType) at).getElements().get(0)).getElements().size() == n)
+                     boxed = true;
+-            } else if (at instanceof TupleType && ((TupleType) at).getElements().size() == n)
++            } else if (at instanceof TupleType && ((TupleType) at).getElements().size() == n &&
++                       probe40Applies(domain_type, at))
+                 return false;
+         }
+         return boxed;
+@@ -8932,6 +9107,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+                 || (fn instanceof FnRef && localFunctionOrNull((FnRef) fn) != null)
+                 ;
+                 
++            if (useClosure && fn instanceof FnRef && probe40OpenedSizeCall(x, (FnRef) fn, arg))
++                return;
+             if (useClosure) {
+                 if (fn instanceof FunctionalRef && ((FunctionalRef) fn).getStaticArgs().size() > 0 &&
+                     assumptionCount(callArgList(arg)) > 0)
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/TupleRTTI.java b/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/TupleRTTI.java
+index 526c6a67b6..8da6015265 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/TupleRTTI.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/TupleRTTI.java
+@@ -41,7 +41,8 @@ public abstract class TupleRTTI extends RTTI {
+     }
+ 
+     public String className() {
+-        StringBuilder ret = new StringBuilder(Naming.CONCRETE_TUPLE + Naming.LEFT_OXFORD);
++        /* PROBE 40 HACK (R-1279): a tuple static argument is named Tuple, as the code generator names it. */
++        StringBuilder ret = new StringBuilder(Naming.TUPLE_TAG + Naming.LEFT_OXFORD);
+         for (int i = 0; i < this.elementRTTI.length -1; i++)
+             ret.append(this.elementRTTI[i].className() + Naming.GENERIC_SEPARATOR);
+         ret.append(this.elementRTTI[this.elementRTTI.length-1].className() + Naming.RIGHT_OXFORD);

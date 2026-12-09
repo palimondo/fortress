@@ -1,0 +1,7 @@
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java b/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
+index 96875ef88e..b31e55aa52 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
+@@ -6092,0 +6093,2 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
++        /* PROBE 40 HACK (R-1169): a nullary operator's operand () pushes nothing, as in evalArg. */
++        if (args.size() == 1 && args.get(0) instanceof VoidLiteralExpr) tupleOperand = true;

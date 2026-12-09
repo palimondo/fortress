@@ -1,0 +1,27 @@
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java b/ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java
+index 29c9f38726..f6d7e47849 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java
+@@ -1435,0 +1436,16 @@ nameTemp + "\n" +
++    /* PROBE 40 HACK (R-1278): whether t names one of the static parameters sps. */
++    private static boolean probe40NamesParams(Type t, List<StaticParam> sps) {
++        if (sps == null || sps.isEmpty()) return false;
++        final java.util.Set<String> names = new java.util.HashSet<String>();
++        for (StaticParam sp : sps) names.add(sp.getName().getText());
++        final boolean[] found = { false };
++        t.accept(new com.sun.fortress.nodes.NodeDepthFirstVisitor_void() {
++            @Override public void forVarType(VarType v) { if (names.contains(v.getName().getText())) found[0] = true; }
++            @Override public void forTypeArg(TypeArg a) { a.getTypeArg().accept(this); }
++            @Override public void forTraitType(TraitType tt) { for (StaticArg sa : tt.getArgs()) sa.accept(this); }
++            @Override public void forTupleType(TupleType tt) { for (Type e : tt.getElements()) e.accept(this); }
++            @Override public void forArrowType(ArrowType at) { at.getDomain().accept(this); at.getRange().accept(this); }
++        });
++        return found[0];
++    }
++
+@@ -1867,0 +1898,1 @@ nameTemp + "\n" +
++                    if (principalMember != null && probe40NamesParams(f_return, staticParams))
+@@ -1867,0 +1899,3 @@ nameTemp + "\n" +
++                        /* PROBE 40 HACK (R-1278): the arm's return type names the arm's own (or
++                           its trait's) static parameters; cast to the dispatcher's range instead. */
++                        returnType = NamingCzar.jvmBoxedTypeName(principalMember.getReturnType(), principalMember.tagA);

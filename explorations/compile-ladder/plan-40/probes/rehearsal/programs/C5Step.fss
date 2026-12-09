@@ -1,0 +1,26 @@
+(* C5Step -- probe 40's driver (a scratch reduction of the Fable C5's quick check
+   to the C5 form alone, without C4's components): the loader, one step on
+   document 0, Adam, and a second step on document 1, each printed as sums. *)
+component C5Step
+export Executable
+import MicroGpt.{ Gpt, adam }
+
+doc(i: ZZ32): Vector[\ZZ32,1\] = tabulatedVector[\ZZ32,1\](fn (j: ZZ32): ZZ32 => i)
+total(a: Vector[\RR64,4192\]): RR64 = SUM[\RR64\][i <- 0#4192] a[i]
+mag(a: Vector[\RR64,4192\]): RR64 = SUM[\RR64\][i <- 0#4192] |a[i]|
+
+run(): () = do
+    gpt = Gpt[\16, 16, 4, 4, 27\]()
+    q0 = gpt.θ0()
+    println "loader: params " |q0| " sum " total(q0) " abs " mag(q0)
+    (k0, h0) = gpt.step(q0, doc(0))
+    println "step 1 loss " k0
+    println "step 1 gradient sum " total(h0) " abs " mag(h0) " g[0] " h0[0] " g[4191] " h0[4191]
+    n0 = 0.0 q0; w0 = 0.0 q0
+    adam(q0, n0, w0, h0, 1)
+    println "Adam: theta sum " total(q0) " abs " mag(q0) " m abs " mag(n0) " v abs " mag(w0)
+    (k1, h1) = gpt.step(q0, doc(1))
+    println "step 2 loss " k1
+    println "step 2 gradient sum " total(h1) " abs " mag(h1)
+  end
+end

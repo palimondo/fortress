@@ -1,0 +1,31 @@
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java b/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
+index 96875ef88e..b31e55aa52 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
+@@ -7575,0 +7727,20 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
++    /* PROBE 40 HACK (R-643): the finder's name that the one generic declaration of the method
++       with nsargs static parameters gives itself, as generateGenericMethod names it; null where
++       none or several differ. */
++    private String probe40DeclaredGenericMethodName(Type receiverType, IdOrOp method, int nsargs) {
++        if (!(receiverType instanceof TraitType)) return null;
++        String found = null;
++        for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> m :
++                 methodsNamed((TraitType) receiverType, method, Naming.NO_SELF)) {
++            Functional fnl = m._1();
++            if (fnl.staticParameters().size() != nsargs) continue;
++            if (fnl instanceof DeclaredMethod) fnl = ((DeclaredMethod) fnl).originalMethod();
++            APIName api = m._3().getName().getApiName().isSome() ?
++                m._3().getName().getApiName().unwrap() : thisApi();
++            String n = NamingCzar.genericMethodName(new FnNameInfo(fnl, api), Naming.NO_SELF, api);
++            if (found != null && !found.equals(n)) return null;
++            found = n;
++        }
++        return found;
++    }
++
+@@ -7857,1 +8028,4 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+-                
++                /* PROBE 40 HACK (R-643): name the finder as its declaration names it. */
++                String declaredName = probe40DeclaredGenericMethodName(receiverType, method, method_sargs.size());
++                if (declaredName != null) methodName = declaredName;
++

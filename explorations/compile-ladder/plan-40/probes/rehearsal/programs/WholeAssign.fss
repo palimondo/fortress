@@ -1,0 +1,10 @@
+(* probe 40 draft: a whole-vector assignment v[:] := w on the one library *)
+component WholeAssign
+export Executable
+run(): () = do
+    v = vector[\RR64,3\]().fill(1.0)
+    w = vector[\RR64,3\]().fill(2.0)
+    v[:] := w
+    println "v[0] " v[0]
+  end
+end
