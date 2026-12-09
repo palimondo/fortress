@@ -1,0 +1,4 @@
+# A list comprehension gives its body's values compiled, as walk does; today the run dies at the comprehension's unwrapping, CastError at upward's cast.
+tests=XXXOneLibraryListComprehension
+run
+run_out_contains=REACHED
