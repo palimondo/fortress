@@ -146,6 +146,15 @@ public class LHSEvaluator extends NodeAbstractVisitor<Voidoid> {
         String aname = WellKnownNames.arrayTrait(rank);
         if (!Glue.extendsGenericTrait(declared, aname)) return null;
         FType elementType = Glue.typeFromGeneric(declared, aname, WellKnownNames.arrayElementTypeName);
+        return libraryArrayAt(paste, elementType, at);
+    }
+
+    /**
+     * The library array of the paste's rank and extents, of the element
+     * type elementType, with the paste's elements copied in.
+     */
+    public static FValue libraryArrayAt(IUOTuple paste, FType elementType, HasAt at) {
+        int rank = paste.resultRank();
 
         // Find and invoke the generic factory arrayK[\ T, size1, ..., sizeK \] ()
         String genericName = WellKnownNames.arrayMaker(rank);
@@ -207,11 +216,20 @@ public class LHSEvaluator extends NodeAbstractVisitor<Voidoid> {
                 //                    bestGuess = error(x, com.sun.fortress.interpreter.evaluator.e, "Assigning matrix/vector/array to non-aggregate type " + outerType);
                 //                }
             } else {
-                // Take the (urk!) JOIN of the types of the array elements.
-                // Do we require that they all lie on the same chain in
-                // the type system?  Not sure.
-
-                outerType = error(x, evaluator.e, "Can't infer element type for array construction");
+                // no declared type: the array of the narrowest type that holds the elements (Numerals.plain)
+                FValue built;
+                try {
+                    built = Numerals.plain(iuo_tuple);
+                }
+                catch (FortressException ex) {
+                    throw ex.setContext(x, evaluator.e);
+                }
+                if (built instanceof IUOTuple) {
+                    outerType = error(x, evaluator.e, "Can't infer element type for array construction");
+                }
+                if (mutable) evaluator.e.putVariable(s, built);
+                else evaluator.e.putValue(s, built);
+                return null;
             }
 
             /*

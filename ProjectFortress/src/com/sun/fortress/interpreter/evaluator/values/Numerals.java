@@ -13,6 +13,8 @@ import com.sun.fortress.interpreter.evaluator.types.FTypeTuple;
 import com.sun.fortress.interpreter.evaluator.types.BottomType;
 import com.sun.fortress.nativeHelpers.simpleDoubleArith;
 import com.sun.fortress.interpreter.evaluator.Evaluator;
+import com.sun.fortress.interpreter.evaluator.LHSEvaluator;
+import com.sun.fortress.interpreter.glue.Glue;
 import com.sun.fortress.interpreter.evaluator.types.GenericTypeInstance;
 import com.sun.fortress.interpreter.evaluator.types.LanguageTypes;
 import com.sun.fortress.nodes.FnDecl;
@@ -280,14 +282,67 @@ public final class Numerals {
         return false;
     }
 
-    /** v without its numeral: a numeral's default alone, a tuple element by element. */
+    /**
+     * v without its numeral: a numeral's default alone, an array literal's
+     * paste the array at its default (pasteDefault), a tuple element by
+     * element.
+     */
     public static FValue plain(FValue v) {
         if (v instanceof Numeral) return ((Numeral) v).site().plain;
+        if (v instanceof IUOTuple) return pasteDefault((IUOTuple) v);
         if (v instanceof FTuple) {
             if (!hasNumeral(v)) return v;
             return FTuple.make(plain(((FTuple) v).getVals()));
         }
         return v;
+    }
+
+    /** The scalar elements of the paste p, row by row, into out; false where an element is an array. */
+    private static boolean pasteElements(IUOTuple p, List<FValue> out) {
+        for (FValue v : p.getVals()) {
+            if (v instanceof IUOTuple) {
+                if (!pasteElements((IUOTuple) v, out)) return false;
+            } else if (Glue.arrayRank(v) > 0) {
+                return false;
+            } else out.add(v);
+        }
+        return true;
+    }
+
+    /**
+     * An array literal's paste where no type fixes its element type: the
+     * library array of the narrowest type that holds its elements (meet),
+     * each numeral converted into it, or of their join where none is
+     * narrowest (aggregate.tex, "Array Expressions"); the paste itself where
+     * an element is an array, or the array cannot be built.
+     */
+    static FValue pasteDefault(IUOTuple p) {
+        List<FValue> es = new ArrayList<FValue>();
+        if (!pasteElements(p, es) || es.isEmpty()) return p;
+        FType t = meet(es, null);
+        if (t == null) {
+            List<FType> ts = new ArrayList<FType>(es.size());
+            for (FValue e : es) ts.add(LanguageTypes.traitOf(plain(e).type()));
+            java.util.Set<FType> j = FType.joinTypes(ts);
+            t = j.size() == 1 ? j.iterator().next() : FTypeTop.ONLY;
+        }
+        try {
+            return LHSEvaluator.libraryArrayAt(p, t, p.at);
+        }
+        catch (FortressException ex) {
+            return p;
+        }
+    }
+
+    /** args with each array literal's paste the array at its default (pasteDefault). */
+    public static List<FValue> pastesAtDefault(List<FValue> args) {
+        List<FValue> l = null;
+        for (int j = 0; j < args.size(); j++) {
+            if (!(args.get(j) instanceof IUOTuple)) continue;
+            if (l == null) l = new ArrayList<FValue>(args);
+            l.set(j, pasteDefault((IUOTuple) args.get(j)));
+        }
+        return l == null ? args : l;
     }
 
     public static List<FValue> plain(List<FValue> args) {
@@ -675,9 +730,10 @@ public final class Numerals {
      * RR64; beside a value that is not a numeral, the narrowest of the
      * types of those values and the types they coerce into that each of
      * them is or coerces into and into which each numeral converts from its
-     * exact value (P-74, P-173).  Null where vals hold no numeral, or where
-     * no type is narrowest; within is the environment whose coercions also
-     * count.
+     * exact value (P-74, P-173); of typed values alone, the narrowest of
+     * those types that each of them is or coerces into.  Null where vals
+     * are empty, or where no type is narrowest; within is the environment
+     * whose coercions also count.
      */
     public static FType meet(List<FValue> vals, Environment within) {
         Numeral widest = null;
@@ -687,7 +743,7 @@ public final class Numerals {
                 if (widest == null || defaultRank((Numeral) v) > defaultRank(widest)) widest = (Numeral) v;
             } else typed.add(v);
         }
-        if (widest == null) return null;
+        if (widest == null && typed.isEmpty()) return null;
         if (typed.isEmpty()) return widest.site().plain.type();
         java.util.LinkedHashSet<FType> candidates = new java.util.LinkedHashSet<FType>();
         for (FValue v : typed) {
@@ -799,7 +855,7 @@ public final class Numerals {
     public static List<FValue> forInference(List<FValue> args, GenericFunctionOrMethod g) {
         if (!anyNumeral(args)) {
             boolean inTuple = false;
-            for (FValue a : args) if (a instanceof FTuple && hasNumeral(a)) inTuple = true;
+            for (FValue a : args) if ((a instanceof FTuple || a instanceof IUOTuple) && hasNumeral(a)) inTuple = true;
             if (!inTuple) return args;
         }
         List<FValue> res = plain(args);

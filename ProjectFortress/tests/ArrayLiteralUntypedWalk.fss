@@ -1,0 +1,35 @@
+(* An array literal bound without a declared type is the array of the narrowest type that holds its elements, each numeral converted into it (aggregate.tex, subsection "Array Expressions"; inference.tex, section "A Numeral Whose Conversions Tie"). *)
+component ArrayLiteralUntypedWalk
+export Executable
+
+tn(x: Any): String = typecase x of
+    ZZ32 => "ZZ32 " || x.asString
+    ZZ64 => "ZZ64 " || x.asString
+    RR64 => "RR64 " || x.asString
+    else => "other"
+  end
+
+run(): () = do
+    a1 = [1 2 3]
+    assert(tn(a1[2]), "ZZ32 3", "integer numerals")
+    a2 = [1 2.5]
+    assert(tn(a2[0]), "RR64 1.0", "an integer numeral beside a radix-point numeral")
+    a3 = [1 3000000000]
+    assert(tn(a3[0]), "ZZ64 1", "a numeral beside one that does not fit ZZ32")
+    k: ZZ32 = 1
+    a4 = [k 2 3]
+    assert(tn(a4[1]), "ZZ32 2", "numerals beside a ZZ32 value")
+    r: RR64 = 1.5
+    a5 = [r 2 3]
+    assert(tn(a5[1]), "RR64 2.0", "numerals beside an RR64 value")
+    a6 = [-1 2 3]
+    assert(tn(a6[0]), "ZZ32 -1", "a negated numeral")
+    a7 = [5]
+    assert(tn(a7[0]), "ZZ32 5", "one element")
+    m5 = [1 2; 3 4.5]
+    assert(tn(m5[1, 0]), "RR64 3.0", "two dimensions, a radix-point numeral among them")
+    m6 = [1 2; 3 4]
+    assert(tn(m6[1, 0]), "ZZ32 3", "two dimensions of integer numerals")
+end
+
+end

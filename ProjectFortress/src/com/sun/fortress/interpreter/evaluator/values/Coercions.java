@@ -316,7 +316,13 @@ public final class Coercions {
      */
     public static FValue coerce(FType target, FValue v) {
         if (target instanceof FTypeTuple) return coerceTuple((FTypeTuple) target, v);
-        if (v instanceof IUOTuple) return arrayAt(target, (IUOTuple) v);
+        if (v instanceof IUOTuple) {
+            FValue a = arrayAt(target, (IUOTuple) v);
+            if (a != null) return a;
+            // a type that the array at the paste's default fits, as an array trait above it
+            FValue d = Numerals.plain(v);
+            return d != v && target.typeMatch(d) ? d : null;
+        }
         SingleFcn c = coercionFor(target, v);
         return c == null ? null : apply(c, target, v);
     }
