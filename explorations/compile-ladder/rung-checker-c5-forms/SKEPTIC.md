@@ -6,14 +6,14 @@ Verdict: **approved**. The five fixes do what the section asks, each at the site
 
 ## 1. The stages and the checker's time
 
-The worker's tables, read: the count `tmp/.../checker-count-postedit.txt` (on `aed4b72afa`, whose code is the head's) has `#total 0`, `#locations 0`, `#crash none`, and `diff` against `explorations/compile-ladder/climb-batch-38c/gate/checker-count.txt` prints nothing; the distance `distance-postedit.txt` has `#total 0`, every `#kind` 0, `#crash none`, and
+The worker's tables, read in its scratch: the count's out-file (on `aed4b72afa`, whose code is the head's) has `#total 0`, `#locations 0`, `#crash none`, and `diff` against `explorations/compile-ladder/climb-batch-38c/gate/checker-count.txt` prints nothing; the distance's out-file has `#total 0`, every `#kind` 0, `#crash none`, and
 
-    explorations/coordinator/tools/distance/compare.sh explorations/compile-ladder/climb-batch-38c/gate/distance.txt <worker's distance-postedit.txt>
+    explorations/coordinator/tools/distance/compare.sh explorations/compile-ladder/climb-batch-38c/gate/distance.txt <the worker's distance out-file>
     DISTANCE SAME   0
 
 Both stages were started (count 23:40:22, call `7SFCtx`; distance 23:43:15, `ZBTAah`) after the last change of code, the build of `ExportChecker.scala` at 23:37 (edit `H18Vn1` at 23:36:58); the later commits add a test and prose.
 
-My own count stage, base build and head in one session, each under `nice -n 19`, `time explorations/coordinator/tools/checker-count/run.sh <out> <scratch>`, the base from `/home/user/fortress-base39` (code of `d503b733f2`) with its scratch in this worktree's `tmp/`; machine: nproc 4, Intel(R) Xeon(R) Processor @ 2.10GHz, 2100.000 MHz, openjdk 25.0.5.1, FORTRESS_THREADS=1, no other agent's JVM running:
+My own count stage, base build and head in one session, each under `nice -n 19`, `time explorations/coordinator/tools/checker-count/run.sh <out> <scratch>`, the base from `/home/user/fortress-base39` (code of `d503b733f2`) with its scratch in this worktree's scratch folder; machine: nproc 4, Intel(R) Xeon(R) Processor @ 2.10GHz, 2100.000 MHz, openjdk 25.0.5.1, FORTRESS_THREADS=1, no other agent's JVM running:
 
 | Run | Load at start | real | user |
 |---|---|---|---|
@@ -87,7 +87,7 @@ The reserved point, a program of the gated tracks that the checker now accepts o
 3. **Walk's half of item 579 had no home** (correction, `227259bb9d`): my program measured walk's crash on a subscripted assignment through an operator that takes a pair as its one index, on both codes, where the compiled path on this code runs it. The triage's answer to item 579 with P-156 settles it (`CLIMB-BATCH-39.md:783`), and its repair is rung V's in run 3 (`CLIMB-BATCH-39.md:1139`), so it is the second way of recording a defect (`tests-writing.md`, "How a defect is recorded", 2): `ProjectFortress/tests/XXXSubscriptAssignTupleIndexWalk.fss`, named so that V's promotion gives the plain name its section names. Compiled on this code the same program prints PASS, so its assertions are right.
 
        echo "Expected (head, an expected failure with no fix): XXXSubscriptAssignTupleIndexWalk green, walk stops at c[i, j] := 7, ..."
-       explorations/compile-ladder/rung-inference-walk/harness-one.sh <tree>/tmp/.../h1 ProjectFortress/tests/XXXSubscriptAssignTupleIndexWalk.fss
+       explorations/compile-ladder/rung-inference-walk/harness-one.sh <scratch dir> ProjectFortress/tests/XXXSubscriptAssignTupleIndexWalk.fss
        com.sun.fortress.exceptions.InterpreterBug: ... XXXSubscriptAssignTupleIndexWalk.fss:15:5-11:
         OK Saw expected exception
        OK (1 test)
