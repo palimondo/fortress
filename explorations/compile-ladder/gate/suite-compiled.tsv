@@ -153,8 +153,10 @@ tests/NumeralTest.fss	one
 tests/NumeralTypeBoundWalk.fss	one
 tests/NumeralTypeFieldTypeWalk.fss	one
 tests/NumeralTypeObjectParameterWalk.fss	one
+tests/NumeralTypeStaticArgumentWalk.fss	one
 tests/NumeralTypeTypecaseWalk.fss	one
 tests/NumeralTypeVariableTypeWalk.fss	one
+tests/NumeralTypeWrittenWalk.fss	one
 tests/NumeratorPerType.fss	one
 tests/ObjectFieldShadowing.fss	prelude
 tests/OpenRangeInferredIndexWalk.fss	one

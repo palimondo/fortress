@@ -1,4 +1,4 @@
-<!-- Climb batch 39, rung K (rung-checker-c5-forms): five forms of the compiled checker that the C5 draft and the plan-39 owed-rows probe met, each repaired in the checker's Scala with its test first; one launch of the worker role worked the rung. -->
+<!-- Climb batch 39, rung K (rung-checker-c5-forms): five forms of the compiled checker that the C5 draft and the plan-39 owed-rows probe met, each repaired in the checker's Scala with its test first; two launches of the worker role worked the rung. -->
 
 # Rung K: the checker's forms that C5 met
 
@@ -12,7 +12,7 @@
 - deviation: R-1332 takes a second test beside the section's, `compiler_tests/ExportCoverGenericSameReturn`, the generic cover at the same return type kept (`ProjectFortress/compiler_tests/ExportCoverGenericSameReturn.fss:5`)
 - historical: `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/Thunker.scala:1`, `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Decls.scala:1`, `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala:1`, `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ApiTypeExtractor.scala:1`, `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala:1`
 
-One launch of the worker role worked this rung. The worktree was seeded from `/home/user/fortress-base39`, whose head `690f0eaa69` holds the same code as the base `d503b733f2` (`git diff --name-only 690f0eaa69 d503b733f2 -- ProjectFortress Library build.xml bin` prints nothing).
+Two launches of the worker role worked this rung. The first made every commit, ran the stages, the checker's timing and the whole tracks, and was ended by a restart of the machine (`uptime` at the second's start: 'up 1 min', 2026-12-09T00:27Z) while the interpreter's suite on the compiled path ran; the second took over at its head `9abeabe369`, read its logs and commits, ran nothing again whose log was whole, found the build current (`ant compileAll`: 'Caches ... kept', 'BUILD SUCCESSFUL'), ran the compiled suite (section 9) and finished this report. The worktree was seeded from `/home/user/fortress-base39`, whose head `690f0eaa69` holds the same code as the base `d503b733f2` (`git diff --name-only 690f0eaa69 d503b733f2 -- ProjectFortress Library build.xml bin` prints nothing).
 
 ## 1. What changed and why
 
@@ -55,7 +55,7 @@ The compiled run of the test's program waits for R-1173, as the section says: co
 
 ## 2. The failing runs and the passing runs
 
-All five tests were written, and run on the base's code through the harness, before the first build of an edit (the worktree held the base's build until `tmp/rung-checker-c5-forms/build-837.txt`'s build). The field test's program then changed, its earlier-field read moved to a test of its own (section 6), and that form was run failing on the old code.
+All five tests were written, and run on the base's code through the harness, before the first build of an edit (the worktree held the base's build until the first build of R-837's edit). The field test's program then changed, its earlier-field read moved to a test of its own (section 6), and that form was run failing on the old code.
 
 R-837, R-1339, R-1332, on the base's build in the worktree, 2026-12-08T23:12:15Z:
 
@@ -192,11 +192,54 @@ The second pass: a profile of the count stage's checker on this code (JFR, `sett
 
 ## 8. Whole suites
 
-TRACKS-PLACEHOLDER
+The change is in the checker's Scala, so `ant testQuick` ran once, on `aed4b72afa`'s code (the head's, section 7), and `ant testOneLibrary` once after it, as the section asks:
+
+    ant testQuick
+        [junit] Tests run: 86, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 439.803 sec
+        [junit] Tests run: 263, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 605.194 sec
+        [junit] Tests run: 2002, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1,636.969 sec
+    BUILD SUCCESSFUL
+    Total time: 27 minutes 30 seconds
+
+    ant testOneLibrary
+        [junit] Tests run: 89, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 354.516 sec
+    BUILD SUCCESSFUL
+    Total time: 6 minutes 0 seconds
+
+The library, othercompiler and compiler tracks, then the onelibrary track; the machine was loaded by other agents (load average 10 to 16 on 4 cores), which the times show. No expected failure turned red, so no other test pinned a refusal that the change removes.
 
 ## 9. The interpreter's suite on the compiled path
 
-SUITE-PLACEHOLDER
+The rung's change is in the checker, on the compiled path. The list of candidates that the run below takes holds the programs of `ProjectFortress/tests/` that the gate's list (`explorations/compile-ladder/gate/suite-compiled.tsv`) does not hold, that stopped at typecheck in `explorations/compile-ladder/suite-compiled-2026-11-24/programs.tsv`, and whose source a grep finds holding an object's field without a type or a subscripted assignment of two or more subscripts: 26 programs, each on two lines, once under each library. R-1341's and R-1332's forms are an api's, and no program of `tests/` exports an api of its own with them; R-1339's form is a call, which no grep finds, and the two programs of `tests/` that pass generic functions as values, `GenericFunctionAsValueWalk` and `GenericFunctionRowLiftWalk`, are among the 26.
+
+The first launch's run was ended by the restart of the machine (its log empty); the second launch ran it once, detached, on this code (`ant compileAll` current at head `9abeabe369`, code of `aed4b72afa`):
+
+    explorations/coordinator/tools/suite-compiled/run.sh tmp/rung-checker-c5-forms/suite-candidates.tsv - tmp/rung-checker-c5-forms/suite tmp/rung-checker-c5-forms/suite-out
+    LISTED	52	PASS 4	FAIL 48	LEAVES 0	GONE 0
+    CANDIDATES	0	JOINS 0
+    FAIL	one	tests/Array2SubscriptInBounds.fss	compile exit 255: File Array2SubscriptInBounds.fss has 1 error.
+    ...
+    EXIT=1
+
+The exit 1 is the judge's for a listed program that fails, since the candidates' list is passed as the list.
+
+- **Passing:** `tests/NumeralTypeStaticArgumentWalk.fss` and `tests/NumeralTypeWrittenWalk.fss`, under both libraries, 'refused at compile as its .test names' (`load_exception_contains=RadixPointNumeral cannot be written in a program except as a parameter's type`, and the same for `NaturalNumeral`). They join the gate's list under the one library, in the commit of this report (`explorations/compile-ladder/gate/suite-compiled.tsv`, two lines, in the list's sorted order). Their refusal is `TypeWellFormedChecker.scala:294`'s, a file the rung does not edit, so they pass on the base's code too: read in the code, no run of the base shows it. `programs.tsv` gives each as stopped at typecheck, pass `no`, on `4b0e3abd6a`'s code, though the message is the checker's since `53a6074ed7`, two weeks before; this report does not settle why that count did not pass them.
+- **No failure is one of the rung's forms.** No compile output under either library holds 'Must provide type for initializer', 'Cannot handle (LValue', 'does not define all declarations' or a three-argument `_[_]:=` (`grep -l` over `tmp/rung-checker-c5-forms/suite/*/raw/tests/*`; the one `_[_]:=` it prints is `XXXHashtable`'s 'The return type of _[_]:= is required.' and, under the prelude, `ho`'s 'No such method Matrix[\ZZ32,n,1\]._[_]:=.', the prelude's missing matrix). Each one-library compile's first error is another wall: `subarray` on the unsized rank-2 Array (`Array2SubscriptInBounds`, `ArrayRangeCornerBounds`), 'Any has no getter called asString' (`ArrayElementAlgebra`, `InferCoercionRungK`), a sized-array type at a declared `Vector` or `Matrix` (`GenericFunctionAsValueWalk`, `GenericFunctionRowLiftWalk`), an ill-formed type or static argument (`LibraryMeetDeclarations`, `RandomTest`, `ho`, the five `XXX...Walk` numeral programs), and others.
+- **`tests/SkipListTest.fss` under the one library** compiles and its run dies, 'Unable to read serialized data for SkipList$SkipList??' with 'Resource not found : SkipList$SkipList??.xlation': the library's `SkipList` component is not among the fourteen that the run's caches hold, and the driver links only a program that imports a helper of `test_library/` (`explorations/compile-ladder/repair-r1-atomic-static/run-subset.sh:91-96`). The grep chose it by `database1:SkipList[\String,ZZ32,2\] :=`, a false match. The base's checker accepts it too, so the change does not move it:
+
+      echo "Expected (old code): SkipListTest compiles under the one library, no error, exit 0, if the base already accepted it"
+      FORTRESS_LIBRARY=one explorations/coordinator/tools/old-fortress.sh /home/user/fortress-base39 <tree>/tmp/rung-checker-c5-forms/old-caches-one typecheck SkipListTest.fss
+      EXIT=0
+
+  Linked by hand on this code, so that the link builds what it imports, it stops at `Library/PureList.fss`'s 64 errors, the same that section 1 gives, and its run dies as before:
+
+      FORTRESS_LIBRARY=one FORTRESS_CACHES=<scratch>/caches bin/fortress link SkipListTest.fss
+      /home/user/fortress-checker-c5-forms/Library/PureList.fss:979:54-63:
+          Function body has type FTStructure[\E\], but declared return type is D23[\E\].
+      File SkipListTest.fss has 64 errors.
+      LINK-RC=255
+
+  On the base the same link would stop at `PureList.fss:499`'s field without a type (the row's notes): the program stays out of the list either way.
 
 ## 10. Programs run old against new
 
@@ -208,7 +251,7 @@ SUITE-PLACEHOLDER
 - Each row's fix, by file and member: section 1's table.
 - Each test failing on the base and passing after: section 2. The expected failure promoted: `compiler_tests/XXXObjectFieldWithoutType` to `compiler_tests/ObjectFieldWithoutType`.
 - A row not small: none. Every row's fix stayed in its member.
-- Lines of a test whose asserted value or pinned message changed: the promoted test only. Before: `compile_err_contains=Must provide type for initializer`, and the program `sz = a + b; total(): ZZ32 = sz` with `assert(Pair(2, 3).total(), 5, ...)` (`git show d503b733f2:ProjectFortress/compiler_tests/XXXObjectFieldWithoutType.fss`, lines 5-13). After: keys `compile`, `link`, `run`, `run_out_contains=PASS`, and the program `sz = a + b; diff = b - a; total(): ZZ32 = sz + diff` with `assert(p.total(), 6, ...)` and `assert(p.sz, 5, ...)` (`ProjectFortress/compiler_tests/ObjectFieldWithoutType.fss:5-15`). A team test or library line that the checker now refuses or accepts: none in the gated tracks (section 8) and none at either stage (section 7); `Library/PureList.fss`, which no stage checks, is now read past `:499` (section 1).
+- Lines of a test whose asserted value or pinned message changed: the promoted test only. Before: `compile_err_contains=Must provide type for initializer`, and the program `sz = a + b; total(): ZZ32 = sz` with `assert(Pair(2, 3).total(), 5, ...)` (`git show d503b733f2:ProjectFortress/compiler_tests/XXXObjectFieldWithoutType.fss`, lines 5-13). After: keys `compile`, `link`, `run`, `run_out_contains=PASS`, and the program `sz = a + b; diff = b - a; total(): ZZ32 = sz + diff` with `assert(p.total(), 6, ...)` and `assert(p.sz, 5, ...)` (`ProjectFortress/compiler_tests/ObjectFieldWithoutType.fss:5-15`). A team test or library line that the checker now refuses or accepts: none in the gated tracks (section 8), none at either stage (section 7) and none among the compiled suite's 26 candidates (section 9); `Library/PureList.fss`, which no stage checks, is now read past `:499` (section 1).
 - The stages' tables against the comparand and the checker's timing: section 7, no change.
 - Sentences of the specification made false: section 5, two, with one made incomplete.
 - Open rows that cite an edited file, beyond the section's (P-180, fork X3), each staying for the reason the batch record gives (its section 5, "The open rows of the rungs' files"), checked on this tree with `ledger.py find --open --all --cites FILE`:
@@ -216,7 +259,7 @@ SUITE-PLACEHOLDER
   - `impls/Decls.scala`: R-773 (the condition's scope, not small), R-1010 (R-1009's family), R-781 (the disambiguator).
   - `impls/Functionals.scala`: R-400, R-446, R-470, R-480, R-482, R-506, R-507, R-579, R-705, R-756, R-764, R-805, R-1007, R-1008, R-1009, R-1012, R-1015, R-1017, R-1085, R-1286, R-1292, R-1296, R-1298, R-1324, R-1325: the record's list, less R-1328, which this find does not print.
   - `ExportChecker.scala`: R-769, R-770, R-834, R-835, R-836, R-844, R-1264, as the record lists, and R-1348, filed after the record's read: `CONTESTED`, the export rule's sentence for methods, rung A's question (fork A1).
-- A file edited beyond those named: none. `compiler/index/FieldGetterMethod.java` and `impls/Operators.scala`, named, are not edited (decisions 1 and 2).
+- A file edited beyond those named: of the code, the library and the tests, none. `compiler/index/FieldGetterMethod.java` and `impls/Operators.scala`, named, are not edited (decisions 1 and 2). Under `explorations/`, beside this report and `record.md`, the gate's list `explorations/compile-ladder/gate/suite-compiled.tsv` gains two lines, `tests/NumeralTypeStaticArgumentWalk.fss` and `tests/NumeralTypeWrittenWalk.fss` under the one library, as the brief's step 10 asks for each program that passes (section 9).
 
 ## 12. Decisions
 
