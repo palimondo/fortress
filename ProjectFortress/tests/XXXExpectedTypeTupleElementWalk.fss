@@ -1,0 +1,20 @@
+(* A call that is an element of a tuple bound at a declared tuple type takes the element's declared type as its expected type, which fixes a static argument that only its result mentions (inference.tex, section "The Static Arguments of a Call"). *)
+component XXXExpectedTypeTupleElementWalk
+export Executable
+
+object BoxK[\T\](v: T) end
+wrapK[\T\](x: T): BoxK[\T\] = BoxK[\T\](x)
+
+isK64(b: Any): Boolean =
+  typecase b of
+    BoxK[\ZZ64\] => true
+    else => false
+  end
+
+run(): () = do
+    t: (BoxK[\ZZ64\], ZZ32) = (wrapK(3), 1)
+    (a, n) = t
+    assert(isK64(a), "wrapK(3) as a tuple element at BoxK[ZZ64] instantiates wrapK at ZZ64")
+end
+
+end

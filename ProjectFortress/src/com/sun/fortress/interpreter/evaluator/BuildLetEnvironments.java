@@ -93,11 +93,21 @@ public class BuildLetEnvironments extends NodeAbstractVisitor<FValue> {
                 LValue lv = lhs.get(0);
                 Expr r = rhs.unwrap();
                 FValue val;
-                if (lv.getIdType().isSome() && lv.getIdType().unwrap() instanceof Type && Evaluator.unwrittenAtTail(r)) {
-                    // a reduction or a comprehension that writes no static argument, at the declared type
-                    FType declared = new EvalType(containing).evalType((Type) lv.getIdType().unwrap());
-                    val = new_eval.evalAt(r, declared);
-                } else val = r.accept(new_eval);
+                FType declared = null;
+                if (lv.getIdType().isSome() && lv.getIdType().unwrap() instanceof Type) {
+                    // the value at the declared type: a call's static arguments, and a reduction or a
+                    // comprehension that writes no static argument, are inferred with it
+                    if (Evaluator.unwrittenAtTail(r)) declared = new EvalType(containing).evalType((Type) lv.getIdType().unwrap());
+                    else {
+                        try {
+                            declared = new EvalType(containing).evalType((Type) lv.getIdType().unwrap());
+                        }
+                        catch (FortressException ex) {
+                            declared = null; // the binding reports it
+                        }
+                    }
+                }
+                val = declared != null ? new_eval.evalAt(r, declared) : r.accept(new_eval);
                 LHSEvaluator lhs_eval = new LHSEvaluator(new_eval, val);
                 lhs.get(0).accept(lhs_eval);
             } else {

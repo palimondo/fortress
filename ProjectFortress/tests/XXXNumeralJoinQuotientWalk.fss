@@ -1,0 +1,19 @@
+(* An if whose results are an integer numeral and a quotient of numerals that the fold leaves, bound without a type, gives the result that runs at the narrowest default of them all, QQ (inference.tex, section "A Numeral Whose Conversions Tie"). *)
+component XXXNumeralJoinQuotientWalk
+export Executable
+
+tn(x: Any): String = typecase x of
+    ZZ32 => "ZZ32 " || x.asString
+    QQ => "QQ " || x.asString
+    else => "other"
+  end
+
+pick(b: Boolean): Boolean = b
+
+run(): () = do
+    c = pick(true)
+    y = if c then 1 else 7/2 end
+    assert(tn(y), "QQ 1", "an if of an integer numeral and the quotient 7/2")
+end
+
+end

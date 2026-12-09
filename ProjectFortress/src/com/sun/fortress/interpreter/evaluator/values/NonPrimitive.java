@@ -19,6 +19,7 @@ import static com.sun.fortress.exceptions.ProgramError.errorMsg;
 import static com.sun.fortress.exceptions.UnificationError.unificationError;
 import com.sun.fortress.interpreter.Driver;
 import com.sun.fortress.interpreter.evaluator.Environment;
+import com.sun.fortress.interpreter.evaluator.EvaluatorBase;
 import com.sun.fortress.interpreter.evaluator.types.FType;
 import com.sun.fortress.interpreter.evaluator.types.FTypeRest;
 import com.sun.fortress.interpreter.glue.Glue;
@@ -210,6 +211,8 @@ public abstract class NonPrimitive extends Simple_fcn {
     }
 
     private Environment buildEnvFromParams(List<FValue> args, Environment env) throws Error {
+        // the expected type of this call's value is no expected type of the calls in its body
+        EvaluatorBase.takeExpectedResult();
         // TODO Here is where we deal with rest parameters.
         List<FValue> argsTemp = fixupArgCount(args);
         if (argsTemp == null) return bug(
@@ -241,10 +244,17 @@ public abstract class NonPrimitive extends Simple_fcn {
                 if (!(theArray instanceof FObject)) return bug(errorMsg(f, " returned non-FObject ", theArray));
                 // Use a wrapper to simplify our life
                 IndexedArrayWrapper iaw = new IndexedArrayWrapper(theArray);
+                FType restType = ((FTypeRest) paramType).getType();
                 int j = 0;
                 while (argsIter.hasNext()) {
                     arg = argsIter.next();
-                    iaw.put(Numerals.plain(arg.getValue()), j);  // strip asif, and a numeral's own type
+                    FValue a = arg.getValue(); // strip asif
+                    // a numeral converts at the element type from its exact value
+                    if (Numerals.hasNumeral(a) && !restType.typeMatch(a)) {
+                        FValue c = Coercions.coerce(restType, a);
+                        if (c != null) a = c;
+                    }
+                    iaw.put(Numerals.atDefault(a), j);
                     j++;
                 }
                 // Do the copy.
@@ -269,7 +279,7 @@ public abstract class NonPrimitive extends Simple_fcn {
                                               arg.type()));
                     arg = c;
                 }
-                arg = Numerals.plain(arg.getValue()); // Strip asif, and a numeral's own type
+                arg = Numerals.atDefault(arg.getValue()); // Strip asif, and a numeral's own type
                 arg = received(paramType, arg); // a function with static parameters, at an arrow type
                 try {
                     if (param.getMutable()) {

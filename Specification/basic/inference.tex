@@ -504,9 +504,16 @@ through the one of those three that its declared result extends, with that
 trait's static arguments.
 It gives a function expression that declares no return type the return type
 \TYP{BottomType}, so that a type parameter that only its result fixes is
-instantiated there (row~587); and it instantiates a static parameter of a
-generic method that only the expected type would fix, as one of a generic
-function, at its bound (row~510), a method that a trait declares among them.
+instantiated there (row~587); and it instantiates a static parameter that
+only the expected type would fix, of a generic function or method, a method
+that a trait declares among them, by that expected type where the call is the
+whole value of a variable or a field of a declared type, of an assignment to
+one, or of a functional's declared return type, and that type is an instance
+of the type that the call's declared return type names; and at its bound
+elsewhere: at a branch of an \KWD{if}, at an element of a tuple or of an
+array literal, at an argument (row~705), at a field's setter called from
+outside its object, at a supertype of that type, and at an overloaded call
+(row~706).
 The third item of the team's draft note below asks whether inference may give a
 static parameter \TYP{BottomType}; the rule of \secref{static-arg-inference},
 taken from the type group's paper of 2019, answers that it may not.

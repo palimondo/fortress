@@ -1,0 +1,22 @@
+(* An array literal passed as an argument is an array: at its elements' type where the parameter is generic, at the parameter's element type where that is declared (aggregate.tex, subsection "Array Expressions"). *)
+component ArrayLiteralArgument
+export Executable
+
+tn(x: Any): String = typecase x of
+    ZZ32 => "ZZ32 " || x.asString
+    RR64 => "RR64 " || x.asString
+    else => "other"
+  end
+
+sumA(a: RR64[3]): String = tn(a[0]) || " " || tn(a[2])
+
+run(): () = do
+    println("REACHED")
+    d = 3 - [1 2]
+    assert(d[0], 2, "row 49: 3 - [1 2] is [2 1]; Specification/basic/expressions/aggregate.tex, subsection \"Array Expressions\"")
+    assert(d[1], 1, "row 49: 3 - [1 2] is [2 1]; Specification/basic/expressions/aggregate.tex, subsection \"Array Expressions\"")
+    assert(sumA([1 2 3]), "RR64 1.0 RR64 3.0", "a literal at a parameter of RR64[3] holds RR64 elements")
+    println("PASS")
+  end
+
+end

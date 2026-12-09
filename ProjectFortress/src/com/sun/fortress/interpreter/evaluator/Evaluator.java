@@ -39,11 +39,20 @@ import edu.rice.cs.plt.tuple.Option;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Map;
 import java.util.Stack;
 import java.util.concurrent.Callable;
 
 public class Evaluator extends EvaluatorBase<FValue> {
     boolean debug = false;
+
+    /**
+     * The call whose value evalAt expects at expectedType, which this
+     * evaluator applies under that expected type (applyExpecting); null in
+     * every evaluator that evalAt did not make for one call.
+     */
+    private Expr expectedAt;
+    private FType expectedType;
 
     public FValue eval(Expr e) {
         return e.accept(this);
@@ -123,7 +132,9 @@ public class Evaluator extends EvaluatorBase<FValue> {
         LHSToLValue getLValue = new LHSToLValue(this);
         List<? extends Lhs> lhses = getLValue.inParallel(x.getLhs());
         int lhsSize = lhses.size();
-        FValue rhs = x.getRhs().accept(this);
+        // an assignment to one variable or field of a declared type evaluates its value at that type
+        FType assigned = possOp.isNone() && lhsSize == 1 ? LHSEvaluator.assignedType(this, lhses.get(0)) : null;
+        FValue rhs = assigned != null && !unwrittenAtTail(x.getRhs()) ? evalAt(x.getRhs(), assigned) : x.getRhs().accept(this);
 
         if (possOp.isSome()) {
             // We created an lvalue for lhses above, so there should
@@ -393,6 +404,10 @@ public class Evaluator extends EvaluatorBase<FValue> {
     }
 
     public FValue forCaseExpr(CaseExpr x) {
+        return Numerals.atJoin(caseExprValue(x), numeralJoin(x));
+    }
+
+    private FValue caseExprValue(CaseExpr x) {
         List<CaseClause> clauses = x.getClauses();
         Option<Expr> param = x.getParam();
         if (param.isNone()) {
@@ -560,7 +575,7 @@ public class Evaluator extends EvaluatorBase<FValue> {
         String mname = NodeUtil.nameString(method);
         List<StaticArg> sargs = x.getStaticArgs();
         if (sargs.isEmpty()) {
-            return invokeMethod(self, mname, args, x);
+            return invokeMethodAt(self, mname, args, x);
         } else {
             return invokeGenericMethod(self, mname, sargs, args, x);
         }
@@ -583,6 +598,10 @@ public class Evaluator extends EvaluatorBase<FValue> {
     }
 
     public FValue forIf(If x) {
+        return Numerals.atJoin(ifValue(x), numeralJoin(x));
+    }
+
+    private FValue ifValue(If x) {
         List<IfClause> clauses = x.getClauses();
         for (IfClause ifclause : clauses) {
             GeneratorClause cond = ifclause.getTestClause();
@@ -629,6 +648,10 @@ public class Evaluator extends EvaluatorBase<FValue> {
     }
 
     public FValue forLabel(Label x) {
+        return Numerals.atJoin(labelValue(x), numeralJoin(x));
+    }
+
+    private FValue labelValue(Label x) {
         Id name = x.getName();
         Block body = x.getBody();
         FValue res = FVoid.V;
@@ -747,6 +770,98 @@ public class Evaluator extends EvaluatorBase<FValue> {
     }
 
     /**
+     * The numerals that are the results of the join x, an if, case,
+     * typecase, label or try, read from the tree: each result position's
+     * numeral, through blocks and nested joins; null where some result is
+     * not a numeral, or the join has no else clause where it needs one.
+     * Kept for each join.
+     */
+    private static final Map<Expr, List<Expr>> joins =
+            java.util.Collections.synchronizedMap(new java.util.IdentityHashMap<Expr, List<Expr>>());
+    private static final List<Expr> NOT_NUMERALS = new ArrayList<Expr>(0);
+
+    static List<Expr> numeralJoin(Expr x) {
+        List<Expr> r = joins.get(x);
+        if (r == null) {
+            r = new ArrayList<Expr>();
+            if (!numeralResults(x, r)) r = NOT_NUMERALS;
+            joins.put(x, r);
+        }
+        return r == NOT_NUMERALS ? null : r;
+    }
+
+    /** Adds the numerals at e's result positions to out; false where one is not a numeral. */
+    private static boolean numeralResults(Expr e, List<Expr> out) {
+        if (e instanceof IntLiteralExpr || e instanceof FloatLiteralExpr) {
+            out.add(e);
+            return true;
+        }
+        if (e instanceof Block) {
+            List<Expr> es = ((Block) e).getExprs();
+            return !es.isEmpty() && numeralResults(es.get(es.size() - 1), out);
+        }
+        if (e instanceof LetExpr) return numeralResults(((LetExpr) e).getBody(), out);
+        if (e instanceof Do) {
+            List<Block> fronts = ((Do) e).getFronts();
+            return fronts.size() == 1 && numeralResults(fronts.get(0), out);
+        }
+        if (e instanceof AtomicExpr) return numeralResults(((AtomicExpr) e).getExpr(), out);
+        if (e instanceof If) {
+            If x = (If) e;
+            if (x.getElseClause().isNone()) return false;
+            for (IfClause c : x.getClauses()) if (!numeralResults(c.getBody(), out)) return false;
+            return numeralResults(x.getElseClause().unwrap(), out);
+        }
+        if (e instanceof CaseExpr) {
+            CaseExpr x = (CaseExpr) e;
+            for (CaseClause c : x.getClauses()) if (!numeralResults(c.getBody(), out)) return false;
+            return x.getElseClause().isNone() || numeralResults(x.getElseClause().unwrap(), out);
+        }
+        if (e instanceof Typecase) {
+            Typecase x = (Typecase) e;
+            for (TypecaseClause c : x.getClauses()) if (!numeralResults(c.getBody(), out)) return false;
+            return x.getElseClause().isNone() || numeralResults(x.getElseClause().unwrap(), out);
+        }
+        if (e instanceof Try) {
+            Try x = (Try) e;
+            if (!numeralResults(x.getBody(), out)) return false;
+            if (x.getCatchClause().isSome())
+                for (CatchClause c : x.getCatchClause().unwrap().getClauses()) if (!numeralResults(c.getBody(), out)) return false;
+            return true;
+        }
+        if (e instanceof Label) {
+            final Label x = (Label) e;
+            if (!numeralResults(x.getBody(), out)) return false;
+            // each exit to this label, with the value it gives
+            final List<Expr> exits = new ArrayList<Expr>();
+            final boolean[] other = new boolean[1];
+            x.getBody().accept(new NodeDepthFirstVisitor_void() {
+                private int depth = 0;
+                @Override
+                public void forLabel(Label that) {
+                    depth++;
+                    super.forLabel(that);
+                    depth--;
+                }
+                @Override
+                public void forExit(Exit that) {
+                    boolean ours = that.getTarget().isSome() ? that.getTarget().unwrap().getText().equals(x.getName().getText())
+                                                             : depth == 0;
+                    if (ours) {
+                        if (that.getReturnExpr().isNone()) other[0] = true;
+                        else exits.add(that.getReturnExpr().unwrap());
+                    }
+                    super.forExit(that);
+                }
+            });
+            if (other[0]) return false;
+            for (Expr r : exits) if (!numeralResults(r, out)) return false;
+            return true;
+        }
+        return false;
+    }
+
+    /**
      * Evaluates e, whose value is that of a variable or a function declared
      * with the type expected, or of neither where expected is null.  A
      * reduction or a comprehension that writes no static argument and whose
@@ -782,7 +897,48 @@ public class Evaluator extends EvaluatorBase<FValue> {
             }
             return res;
         }
+        FValue q = quotientAt(e, expected);
+        if (q != null) return q;
+        if (expectedCall(e)) {
+            // the call's value is expected at the type: its static arguments are inferred with it too
+            Evaluator ev = new Evaluator(this);
+            ev.expectedAt = e;
+            ev.expectedType = expected;
+            return e.accept(ev);
+        }
         return e.accept(this);
+    }
+
+    /** Whether e is a call that evalAt applies at its expected type: a function's, a method's or an operator's. */
+    private static boolean expectedCall(Expr e) {
+        if (e instanceof Juxt) return ((Juxt) e).isTight();
+        if (e instanceof _RewriteFnApp) return !unwrittenBigOperator(e);
+        return e instanceof MethodInvocation || e instanceof OpExpr;
+    }
+
+    /**
+     * Whether loc is the call that this evaluator applies under its expected
+     * type; if so the caller sets the expected type for the application
+     * (expectResult) and restores the one before it in a finally clause.
+     */
+    private boolean expecting(HasAt loc) {
+        return expectedType != null && loc == expectedAt;
+    }
+
+    /**
+     * The value of a quotient of two integer numerals that the fold left as
+     * written, as 7/2, at the expected type t where t is the library's RR64
+     * or RR32: its exact value rounded once there (literals.tex, "Literals");
+     * null otherwise, where it is evaluated as written, a QQ.
+     */
+    private static FValue quotientAt(Expr e, FType t) {
+        if (!(e instanceof OpExpr)) return null;
+        OpExpr o = (OpExpr) e;
+        IdOrOp op = o.getOp().getOriginalName();
+        if (!(op instanceof Op) || !((Op) op).getText().equals("/") || o.getArgs().size() != 2) return null;
+        Expr n = o.getArgs().get(0), d = o.getArgs().get(1);
+        if (!(n instanceof IntLiteralExpr) || !(d instanceof IntLiteralExpr)) return null;
+        return Numerals.quotientAt(t, ((IntLiteralExpr) n).getIntVal(), ((IntLiteralExpr) d).getIntVal());
     }
 
     /**
@@ -835,7 +991,14 @@ public class Evaluator extends EvaluatorBase<FValue> {
         FValue fn_ = evaled.get(0);
         FValue arg_ = evaled.get(1);
 
-        return Fcn.functionInvocation(arg_, fn_, that);
+        if (!expecting(that)) return Fcn.functionInvocation(arg_, fn_, that);
+        FType before = expectResult(expectedType);
+        try {
+            return Fcn.functionInvocation(arg_, fn_, that);
+        }
+        finally {
+            expectResult(before);
+        }
     }
 
     public FValue forArrayElement(ArrayElement x) {
@@ -985,7 +1148,13 @@ public class Evaluator extends EvaluatorBase<FValue> {
         }
         Fcn fcn = (Fcn) fvalue;
         if (s <= 2 || ((Op) op).isEnclosing()) {
-            res = fcn.functionInvocation(vargs, x);
+            FType before = expecting(x) ? expectResult(expectedType) : null;
+            try {
+                res = fcn.functionInvocation(vargs, x);
+            }
+            finally {
+                if (expecting(x)) expectResult(before);
+            }
         } else {
             List<FValue> argPair = new ArrayList<FValue>(2);
             argPair.add(vargs.get(0));
@@ -1349,7 +1518,7 @@ public class Evaluator extends EvaluatorBase<FValue> {
                 return ((Fcn) cl).functionInvocation(args, x);
             }
         }
-        return invokeMethod(fobj, mname, args, x);
+        return invokeMethodAt(fobj, mname, args, x);
     }
 
     /**
@@ -1358,7 +1527,27 @@ public class Evaluator extends EvaluatorBase<FValue> {
      * @return
      */
     private FValue finishFunctionInvocation(List<Expr> exprs, FValue foo, AbstractNode loc) {
-        return Fcn.functionInvocation(evalInvocationArgs(exprs), foo, loc);
+        List<FValue> args = evalInvocationArgs(exprs);
+        if (!expecting(loc)) return Fcn.functionInvocation(args, foo, loc);
+        FType before = expectResult(expectedType);
+        try {
+            return Fcn.functionInvocation(args, foo, loc);
+        }
+        finally {
+            expectResult(before);
+        }
+    }
+
+    /** invokeMethod, under the expected type where loc is this evaluator's expected call. */
+    private FValue invokeMethodAt(FValue receiver, String mname, List<FValue> args, HasAt loc) {
+        if (!expecting(loc)) return invokeMethod(receiver, mname, args, loc);
+        FType before = expectResult(expectedType);
+        try {
+            return invokeMethod(receiver, mname, args, loc);
+        }
+        finally {
+            expectResult(before);
+        }
     }
 
     /**
@@ -1428,6 +1617,10 @@ public class Evaluator extends EvaluatorBase<FValue> {
     }
 
     public FValue forTry(Try x) {
+        return Numerals.atJoin(tryValue(x), numeralJoin(x));
+    }
+
+    private FValue tryValue(Try x) {
         Block body = x.getBody();
         FValue res = FVoid.V;
         try {
@@ -1533,6 +1726,10 @@ public class Evaluator extends EvaluatorBase<FValue> {
     }
 
     public FValue forTypecase(Typecase x) {
+        return Numerals.atJoin(typecaseValue(x), numeralJoin(x));
+    }
+
+    private FValue typecaseValue(Typecase x) {
         Evaluator ev = new Evaluator(this, x);
         Expr expr = x.getBindExpr();
         FValue val = expr.accept(ev);

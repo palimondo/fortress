@@ -5,11 +5,16 @@ export Executable
 flag: Boolean = true
 t: (ZZ32[2], ZZ32) = ([1 2], 3)
 (arr, n): (ZZ32[2], ZZ32) = if flag then ([4 5], 6) else ([7 8], 9) end
+tr: (RR64[2], ZZ32) = ([1 2], 3)
 
 run(): () = do
     (ta, tn) = t
     assert(ta[0] + ta[1] + tn, 6, "a variable of tuple type")
     assert(arr[0] + arr[1] + n, 15, "a tuple binding over an if")
+    (ra, rn) = tr
+    x: RR64 = 1.0
+    assert(ra[0] SEQV x, "an array of RR64 elements whose numerals are not their default")
+    assert(ra[1] + rn, 5.0, "its second element and the tuple's integer")
 end
 
 end

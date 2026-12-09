@@ -21185,3 +21185,33 @@ rewritten
 rewritten
 
 | 1274 | `tests/ArrayListQuick.fss:163-168` is ill-typed under the static rules, which walk does not check: it binds `testStr \|\| testLens`, an `AnyList`, at `List[\Object\]`, and calls `drop` on `AnyList` values, which `AnyList` does not declare, so the compiled checker refuses the program | NEGATIVE-VERIFIED | library bug (tests) | `basic/variables.tex`, "Local Variable Declarations" | `ProjectFortress/tests/ArrayListQuick.fss` | climb batch 38 rung G | `List[\String\] \|\| List[\ZZ32\]` takes `AnyList`'s `opr \|\|(self, f:AnyList): AnyList` (`Library/List.fsi:59`). Generics are invariant, so no `List[\E\]` is a `List[\Object\]`, and an `AnyList` opened to `List[\E\]` (P-151) is none either; not R-752, whose value is passed where a listed type is expected. Step 7 at 9262c7c41, one library: 'Right-hand side has type List.AnyList, but declared type is List.List[\Object\].' (:163), 'No such method List.AnyList.drop.' (:165, :166), `chkApp` not applicable (:167, :168). Fix: respell the test at its static types. |
+
+### Row 1317
+
+rewritten
+
+| 1317 | under walk a `case`, `typecase` or `label` bound without a type, an `if` with a wider typed branch, and an `if` passed to a type parameter take the taken result at its own default: `y = case k of 1 => 4; 2 => 5.5 else => 6 end` prints `4`, and `y = if c then 1 else k end` for `k: ZZ64` is a `ZZ32` | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/inference.tex`, "A Numeral Whose Conversions Tie" | `explorations/reviews/numeral-places-audit/walk/NpCase.fss` | numeral places audit | siblings: 1296. Walk evaluates one result; its numeral reaches the place marked, and `LHSEvaluator.forLValue` keeps its default (`Numerals.plain`, `interpreter/evaluator/LHSEvaluator.java:270`, at 0c906b96d7). A generic infers from it alone. No pass gathers the other results. Cells case.2, tc.2, lbl.3, if.11, if.7 and lst.9 of `explorations/reviews/numeral-places-audit-2026-12-08.md`. R-1296 holds `if` and `try` of numerals. Workaround: `4.0`, or a declared type. |
+
+### Row 12
+
+rewritten
+
+| 12 | under walk, an array literal's static arguments, the specification's `[[\T\] 1 2 3]`, parse but are ignored: bound without a type, the literal stops, 'Can't infer element type for array construction'; `[\T\ 1 2 3]`, not the specification's form, is an unmatched delimiter | NEGATIVE-VERIFIED | implementation gap (walk) | `Specification-1.0-frozen/basic/expressions/aggregate.tex:27`, "Aggregate Expressions" (`ArrayExpr ::= [ [StaticArgs] RectElements ]`) | none | ours | The form parses (`ProjectFortress/src/com/sun/fortress/parser/NoSpaceLiteral.rats:25-39`, `ExprFactory.addStaticArgsToArrayExpr`); walk's `forArrayElements` and `LHSEvaluator.forLValue` do not read the static arguments, and `interpreter/evaluator/LHSEvaluator.java:196` raises the error (at f9d6b40514, `explorations/compile-ladder/plan-37/triage/slice-1.md`); `[\ZZ32\ 1 2 3]` gives 'Unmatched delimiters "[\" and "]".' The compiled path not run. Probe `explorations/libvector-probes/p27_literal_staticargs.fss`, in the parent of `e879b6a44`. |
+
+### Row 430
+
+rewritten
+
+| 430 | under walk, the overload check's ambiguity message names its two declarations in an order that is not a property of the program: it varies from run to run, and with the JVM's flags and the library's contents | NEGATIVE-VERIFIED | implementation gap (walk) | silent | `ProjectFortress/tests/XXXInheritedOverload.fss` | climb batch 5 rung D | By default the test named `a(x:Sub1,y:Base)` first in 11 of 16 runs; `XXXCoercionTupleOverloadRungC.fss` varies too; three JVM flags set together fix it per library; verdicts never change. By reading (d4d454f9d): `Constructor` keys methods by signature in a `GHashMap`, iterated in hash order (`interpreter/evaluator/values/Constructor.java:348-349`); a signature hashes its domain `FType`s (`values/SingleFcn.java:87-95`), hashed from a global counter (`types/FType.java:96-101`); `FunctionClosure.hashCode` adds `System.identityHashCode(getEnv())` (`values/FunctionClosure.java:130-131`); `_WrappedFValue` can hash by identity. Workaround: compare without the order; full text: history, R-430 |
+
+### Row 1293
+
+rewritten
+
+| 1293 | seventeen programs of `ProjectFortress/tests/` read `asString` on a `typecase`'s variable of type `Any` in its `else` clause, `else => v.asString`, which the compiled checker refuses against the one library, 'Any has no getter called asString'; walk runs them | NEGATIVE-VERIFIED | implementation gap (tests) | `basic/expressions/typecase.tex`, "Typecase Expressions" | `ProjectFortress/tests/IntegerMaxNumMinNum.fss` | climb batch 38b rung T | siblings: 1128. The `else` clause has no guarding type, so the variable keeps its type there; `Any` declares no member (`ProjectFortress/LibraryBuiltin/AnyType.fsi:14`) and `Object` the getter (`ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi:32-34`). The programs, each `tests/X.fss`: InferCoercionRungK, IntSemanticsRungI, IntegerConversionsWalk, IntegerMaxNumMinNum, IntegerMinMaxRungM, IntegerOrderNumerals, IntegerPowerContractWalk, NatValueZZ32Walk, NativeHelperShiftPowerWalk, NumeralLeftOfRR32Walk, NumeralWithNN32, RR32SiblingRungV, StringAvFlat, WrapOperatorsRungD, XXXInferExpectedTypeRungK, XXXInferVarargsRungK, ZZ32BigEndsWalk. Workaround: `else => "" \|\| v`. |
+
+### Row 1316
+
+note added
+
+| 1316 | on both paths a folded quotient of integer numerals is refused at a binding of `RR64`, where it converts from its exact value: `a: RR64 = 7/2` gives 'RHS expression type Ratio is not assignable to LHS type RR64' under walk, and 'Right-hand side has type QQ, ...' compiled; the text gives 3.5 | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/expressions/literals.tex`, "Literals" | `explorations/reviews/numeral-places-audit/walk/NpFold.fss` | numeral places audit | The fold leaves `7 / 2` as written (F-339), a call of `/` on two numerals, which both paths type as `QQ`; `RR64` takes a `QQ` by no coercion. The revision box of "Literals" says the constant "is rounded at most once where a floating-point type is declared, since at a number type of \library\ it is converted from its exact value". Not traced further. Workaround: `3.5`. |

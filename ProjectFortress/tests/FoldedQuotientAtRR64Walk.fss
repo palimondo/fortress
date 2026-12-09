@@ -1,0 +1,25 @@
+(* A quotient of integer numerals that the fold leaves converts from its exact value at a declared float type, rounded once (literals.tex, section "Literals"). *)
+component FoldedQuotientAtRR64Walk
+export Executable
+
+tn(x: Any): String = typecase x of
+    RR64 => "RR64 " || x.asString
+    RR32 => "RR32 " || x.asString
+    QQ => "QQ " || x.asString
+    else => "other"
+  end
+
+half(): RR64 = 1/2
+
+run(): () = do
+    a: RR64 = 7/2
+    assert(tn(a), "RR64 3.5", "7/2 bound at RR64")
+    var b: RR64 = 0.0
+    b := 1/4
+    assert(tn(b), "RR64 0.25", "1/4 assigned at RR64")
+    assert(tn(half()), "RR64 0.5", "1/2 returned at RR64")
+    c = 7/2
+    assert(tn(c), "QQ 7/2", "control: 7/2 bound without a type is a QQ")
+end
+
+end

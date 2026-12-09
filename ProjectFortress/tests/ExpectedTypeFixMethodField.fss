@@ -1,6 +1,5 @@
-(*) explorations/compile-ladder/rung-spec-inference/REPORT.md
-
-component XXXExpectedTypeFixRungT
+(* The expected type fixes a generic method's static argument that only its result mentions, at a variable declaration, an assignment to a variable or to a field, and a field declaration (inference.tex, section "The Static Arguments of a Call"). *)
+component ExpectedTypeFixMethodField
 export Executable
 
 object BoxT[\T\]() end
@@ -11,6 +10,8 @@ end
 
 object H
   f: BoxT[\ZZ64\] = Fac.mk()
+  var g: BoxT[\ZZ64\] = BoxT[\ZZ64\]()
+  setg(): () = do g := Fac.mk() end
 end
 
 isZZ64Box(b: Any): Boolean =
@@ -27,6 +28,8 @@ run(): () = do
     c := Fac.mk()
     assert(isZZ64Box(c), "the expected type fixes T in an assignment to a variable; inference.tex, section \"The Static Arguments of a Call\"; row 510")
     assert(isZZ64Box(H.f), "the expected type fixes T in a field declaration; inference.tex, section \"The Static Arguments of a Call\"; row 510")
+    H.setg()
+    assert(isZZ64Box(H.g), "the expected type fixes T in an assignment to a field; inference.tex, section \"The Static Arguments of a Call\"; objects.tex, section \"Field Declarations\"")
     println("PASS")
   end
 

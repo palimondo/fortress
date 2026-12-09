@@ -783,7 +783,9 @@ public class BuildEnvironments extends NodeAbstractVisitor<Boolean> {
             if (lvb.isMutable()) {
                 Expr rhs = init;
 
-                FValue value = (new Evaluator(containing)).eval(rhs);
+                // a value at its declared type, a call's static arguments inferred with it
+                FValue value = ft != null && !Evaluator.unwrittenAtTail(rhs) ? new Evaluator(containing).evalAt(rhs, ft)
+                                                                         : new Evaluator(containing).eval(rhs);
 
                 // TODO When new environment are created, need to insert
                 // into containing AND bindInto

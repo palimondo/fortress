@@ -87,6 +87,31 @@ public class LHSEvaluator extends NodeAbstractVisitor<Voidoid> {
     Evaluator evaluator;
     FValue value;
 
+    /**
+     * The declared type of the variable that the left-hand side lhs of an
+     * assignment names, as forVarRef reads it, or of the field of an object
+     * that LHSToLValue has evaluated, as forFieldRefCommon assigns it; null
+     * where lhs is neither or has no declared type.
+     */
+    static FType assignedType(Evaluator evaluator, Lhs lhs) {
+        if (lhs instanceof FieldRef) {
+            FieldRef f = (FieldRef) lhs;
+            if (!(f.getObj() instanceof _WrappedFValue) || !(f.getField() instanceof Id)) return null;
+            FValue o = ((_WrappedFValue) f.getObj()).getFValue();
+            return o instanceof FObject ? ((FObject) o).getSelfEnv().getVarTypeNull(((Id) f.getField()).getText()) : null;
+        }
+        if (!(lhs instanceof VarRef)) return null;
+        VarRef x = (VarRef) lhs;
+        try {
+            Environment e = evaluator.e.getHomeEnvironment(x.getVarId());
+            e = BaseEnv.toContainingObjectEnv(e, x.getLexicalDepth());
+            return e.getVarTypeNull(x.getVarId().getText());
+        }
+        catch (FortressException ex) {
+            return null;
+        }
+    }
+
     public Voidoid forVarRef(VarRef x) {
         String s = x.getVarId().getText();
 
@@ -128,6 +153,15 @@ public class LHSEvaluator extends NodeAbstractVisitor<Voidoid> {
         String aname = WellKnownNames.arrayTrait(rank);
         if (!Glue.extendsGenericTrait(declared, aname)) return null;
         FType elementType = Glue.typeFromGeneric(declared, aname, WellKnownNames.arrayElementTypeName);
+        return libraryArrayAt(paste, elementType, at);
+    }
+
+    /**
+     * The library array of the paste's rank and extents, of the element
+     * type elementType, with the paste's elements copied in.
+     */
+    public static FValue libraryArrayAt(IUOTuple paste, FType elementType, HasAt at) {
+        int rank = paste.resultRank();
 
         // Find and invoke the generic factory arrayK[\ T, size1, ..., sizeK \] ()
         String genericName = WellKnownNames.arrayMaker(rank);
@@ -189,11 +223,20 @@ public class LHSEvaluator extends NodeAbstractVisitor<Voidoid> {
                 //                    bestGuess = error(x, com.sun.fortress.interpreter.evaluator.e, "Assigning matrix/vector/array to non-aggregate type " + outerType);
                 //                }
             } else {
-                // Take the (urk!) JOIN of the types of the array elements.
-                // Do we require that they all lie on the same chain in
-                // the type system?  Not sure.
-
-                outerType = error(x, evaluator.e, "Can't infer element type for array construction");
+                // no declared type: the array of the narrowest type that holds the elements (Numerals.plain)
+                FValue built;
+                try {
+                    built = Numerals.plain(iuo_tuple);
+                }
+                catch (FortressException ex) {
+                    throw ex.setContext(x, evaluator.e);
+                }
+                if (built instanceof IUOTuple) {
+                    outerType = error(x, evaluator.e, "Can't infer element type for array construction");
+                }
+                if (mutable) evaluator.e.putVariable(s, built);
+                else evaluator.e.putValue(s, built);
+                return null;
             }
 
             /*
@@ -267,7 +310,7 @@ public class LHSEvaluator extends NodeAbstractVisitor<Voidoid> {
                                                        outerType));
                     }
                 } else {
-                    value = Numerals.plain(value);
+                    value = Numerals.atDefault(value);
                     if (mutable) putOrAssignVariable(x, s);
                     else evaluator.e.putValue(s, value);
                 }

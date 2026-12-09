@@ -1,0 +1,26 @@
+(* An assignment to an object's field from outside the object gives the call it assigns the field's declared type as its expected type (inference.tex, section "The Static Arguments of a Call"; objects.tex, section "Field Declarations"). *)
+component XXXExpectedTypeFieldSetterWalk
+export Executable
+
+object BoxT[\T\]() end
+
+object Fac
+  mk[\T\](): BoxT[\T\] = BoxT[\T\]()
+end
+
+object H
+  var g: BoxT[\ZZ64\] = BoxT[\ZZ64\]()
+end
+
+isZZ64Box(b: Any): Boolean =
+  typecase b of
+    BoxT[\ZZ64\] => true
+    else => false
+  end
+
+run(): () = do
+    H.g := Fac.mk()
+    assert(isZZ64Box(H.g), "H.g := Fac.mk() instantiates mk at ZZ64")
+end
+
+end

@@ -1,0 +1,28 @@
+(* An array literal that is a function's or a method's body at a declared array return type is the array of that type, its numerals at the element type (aggregate.tex, subsection "Array Expressions"). *)
+component ArrayLiteralReturnDeclaredWalk
+export Executable
+
+tn(x: Any): String = typecase x of
+    ZZ32 => "ZZ32 " || x.asString
+    RR64 => "RR64 " || x.asString
+    else => "other"
+  end
+
+fa(): RR64[3] = [1 2 3]
+fz(): ZZ32[2] = [4 5]
+
+object Holder
+  m(): RR64[2] = [6 7]
+end
+
+run(): () = do
+    f = fa()
+    assert(tn(f[0]), "RR64 1.0", "a function's literal body at RR64[3]")
+    assert(tn(f[2]), "RR64 3.0", "its last element")
+    g = fz()
+    assert(tn(g[1]), "ZZ32 5", "a function's literal body at ZZ32[2]")
+    h = Holder.m()
+    assert(tn(h[1]), "RR64 7.0", "a method's literal body at RR64[2]")
+end
+
+end

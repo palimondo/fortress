@@ -13,7 +13,10 @@ import com.sun.fortress.interpreter.evaluator.types.FTypeTuple;
 import com.sun.fortress.interpreter.evaluator.types.BottomType;
 import com.sun.fortress.nativeHelpers.simpleDoubleArith;
 import com.sun.fortress.interpreter.evaluator.Evaluator;
+import com.sun.fortress.interpreter.evaluator.LHSEvaluator;
+import com.sun.fortress.interpreter.glue.Glue;
 import com.sun.fortress.interpreter.evaluator.types.GenericTypeInstance;
+import com.sun.fortress.interpreter.evaluator.types.LanguageTypes;
 import com.sun.fortress.nodes.FnDecl;
 import com.sun.fortress.nodes.IntArg;
 import com.sun.fortress.nodes.IntBase;
@@ -23,6 +26,7 @@ import com.sun.fortress.nodes.IntExpr;
 import com.sun.fortress.nodes.IntRef;
 import com.sun.fortress.nodes.StaticArg;
 import com.sun.fortress.nodes.TraitType;
+import com.sun.fortress.nodes.TupleType;
 import com.sun.fortress.nodes.WhereClause;
 import com.sun.fortress.nodes.WhereConstraint;
 import com.sun.fortress.nodes_util.NumeralNumbers;
@@ -88,6 +92,22 @@ public final class Numerals {
         private final Map<FType, FValue> converted = new HashMap<FType, FValue>();
         /** Whether this is one of a numeral coercion's four numbers, whose default is a ZZ. */
         final boolean number;
+        /** This numeral at a wider default, as a join of numerals gives it (atJoin), by type. */
+        private final Map<FType, FValue> redefaulted = new HashMap<FType, FValue>();
+
+        /** The numeral of s at another default: its numbers and exact value, its own conversions. */
+        Site(Site s) {
+            this.digits = s.digits;
+            this.fractionDigits = s.fractionDigits;
+            this.radix = s.radix;
+            this.digitValue = s.digitValue;
+            this.radixPoint = s.radixPoint;
+            this.kind = s.kind;
+            this.signed = s.signed;
+            this.number = s.number;
+            this.denomBase = s.denomBase;
+            this.denomPower = s.denomPower;
+        }
 
         Site(NumeralNumbers x, BigInteger signed) {
             this.digits = x.n.intValue();
@@ -268,21 +288,136 @@ public final class Numerals {
         return false;
     }
 
-    /** v is a numeral, or a tuple that holds one. */
+    /**
+     * v is a numeral, an array literal's paste, which a place converts as it
+     * converts a numeral, or a tuple that holds one.
+     */
     public static boolean hasNumeral(FValue v) {
-        if (v instanceof Numeral) return true;
+        if (v instanceof Numeral || v instanceof IUOTuple) return true;
         if (v instanceof FTuple) for (FValue e : ((FTuple) v).getVals()) if (hasNumeral(e)) return true;
         return false;
     }
 
-    /** v without its numeral: a numeral's default alone, a tuple element by element. */
+    /**
+     * v without its numeral: a numeral's default alone, an array literal's
+     * paste the array at its default (pasteDefault), a tuple element by
+     * element.
+     */
     public static FValue plain(FValue v) {
         if (v instanceof Numeral) return ((Numeral) v).site().plain;
+        if (v instanceof IUOTuple) return pasteDefault((IUOTuple) v);
         if (v instanceof FTuple) {
             if (!hasNumeral(v)) return v;
             return FTuple.make(plain(((FTuple) v).getVals()));
         }
         return v;
+    }
+
+    /** The scalar elements of the paste p, row by row, into out; false where an element is an array. */
+    private static boolean pasteElements(IUOTuple p, List<FValue> out) {
+        for (FValue v : p.getVals()) {
+            if (v instanceof IUOTuple) {
+                if (!pasteElements((IUOTuple) v, out)) return false;
+            } else if (Glue.arrayRank(v) > 0) {
+                return false;
+            } else out.add(v);
+        }
+        return true;
+    }
+
+    /**
+     * An array literal's paste where no type fixes its element type: the
+     * library array of the narrowest type that holds its elements (meet),
+     * each numeral converted into it, or of their join where none is
+     * narrowest (aggregate.tex, "Array Expressions"); the paste itself where
+     * an element is an array, or the array cannot be built.
+     */
+    static FValue pasteDefault(IUOTuple p) {
+        List<FValue> es = new ArrayList<FValue>();
+        if (!pasteElements(p, es) || es.isEmpty()) return p;
+        FType t = meet(es, null);
+        if (t == null) {
+            List<FType> ts = new ArrayList<FType>(es.size());
+            for (FValue e : es) ts.add(LanguageTypes.traitOf(plain(e).type()));
+            java.util.Set<FType> j = FType.joinTypes(ts);
+            t = j.size() == 1 ? j.iterator().next() : FTypeTop.ONLY;
+        }
+        try {
+            return LHSEvaluator.libraryArrayAt(p, t, p.at);
+        }
+        catch (FortressException ex) {
+            return p;
+        }
+    }
+
+    /**
+     * v at its default where a place takes the default as the value it
+     * binds, as plain gives it, and refused there where v is a numeral with
+     * a radix point whose exact value rounds to an infinity at RR64, its
+     * default, as a place of type RR64 refuses it (literals.tex, "Literals").
+     */
+    public static FValue atDefault(FValue v) {
+        if (v instanceof FloatNumeral && ((Numeral) v).site().radixPoint && infiniteAt(((Numeral) v).site()) == 2) {
+            return error(errorMsg("The numeral ", ((Numeral) v).site().digitValue, " with ",
+                                  ((Numeral) v).site().fractionDigits,
+                                  " digits after its radix point rounds to an infinity at RR64, its default"));
+        }
+        return plain(v);
+    }
+
+    /**
+     * The value v of a join whose results are the numerals results (an if,
+     * case, typecase, label or try, read from the tree), where v is the
+     * numeral of the result that ran: that numeral at the narrowest default
+     * that holds every result, so that a place that fixes no type binds it
+     * there, as a type parameter that numerals alone fix takes the
+     * narrowest default of them all (inference.tex, "A Numeral Whose
+     * Conversions Tie"); a place that fixes a type still converts it from
+     * its exact value.  v itself where results is null or v is not a
+     * numeral.
+     */
+    public static FValue atJoin(FValue v, List<? extends com.sun.fortress.nodes.Expr> results) {
+        if (results == null || !(v instanceof Numeral)) return v;
+        Numeral widest = (Numeral) v;
+        for (com.sun.fortress.nodes.Expr r : results) {
+            FValue n = r instanceof IntLiteralExpr ? integer((IntLiteralExpr) r)
+                       : r instanceof FloatLiteralExpr ? radixPoint((FloatLiteralExpr) r) : null;
+            if (n instanceof Numeral && defaultRank((Numeral) n) > defaultRank(widest)) widest = (Numeral) n;
+        }
+        if (widest == v) return v;
+        return atDefaultOf((Numeral) v, widest.site().plain.type());
+    }
+
+    /** The numeral v at the default type t of a wider numeral: its own site, its default converted exactly. */
+    private static FValue atDefaultOf(Numeral v, FType t) {
+        Site s = v.site();
+        synchronized (s) {
+            FValue known = s.redefaulted.get(t);
+            if (known != null) return known;
+        }
+        FValue p = exactAt(t, s);
+        if (p == null) return (FValue) v;
+        Site c = new Site(s);
+        c.plain = p;
+        if (p instanceof FFloat) c.value = new FloatNumeral(((FFloat) p).getFloat(), c);
+        else if (p instanceof FLong) c.value = new LongNumeral(((FLong) p).getLong(), c);
+        else if (p instanceof FBigNum) c.value = new BigNumeral(((FBigNum) p).getBigInteger(), c);
+        else return (FValue) v;
+        synchronized (s) {
+            s.redefaulted.put(t, c.value);
+        }
+        return c.value;
+    }
+
+    /** args with each array literal's paste the array at its default (pasteDefault). */
+    public static List<FValue> pastesAtDefault(List<FValue> args) {
+        List<FValue> l = null;
+        for (int j = 0; j < args.size(); j++) {
+            if (!(args.get(j) instanceof IUOTuple)) continue;
+            if (l == null) l = new ArrayList<FValue>(args);
+            l.set(j, pasteDefault((IUOTuple) args.get(j)));
+        }
+        return l == null ? args : l;
     }
 
     public static List<FValue> plain(List<FValue> args) {
@@ -612,6 +747,29 @@ public final class Numerals {
     }
 
     /**
+     * The quotient num/den of two integer numerals that the fold left as
+     * written, at t where t is the library's RR64 or RR32: its exact value
+     * rounded once there (literals.tex, "Literals"); null at any other type,
+     * for a zero denominator and for one that no int holds.
+     */
+    public static FValue quotientAt(FType t, BigInteger num, BigInteger den) {
+        String n = t.getName();
+        boolean r64 = n.equals("RR64") && t == libraryType("RR64");
+        boolean r32 = n.equals("RR32") && t == rr32Type();
+        if (!r64 && !r32) return null;
+        if (den.signum() == 0 || den.abs().compareTo(INT_MAX) > 0) return null;
+        boolean neg = num.signum() * den.signum() < 0;
+        BigInteger mag = num.abs();
+        int d = den.abs().intValue();
+        if (r64) {
+            double x = simpleDoubleArith.numeralToDouble(mag, d, 1);
+            return FFloat.make(neg ? -x : x);
+        }
+        float f = simpleDoubleArith.numeralToFloat(mag, d, 1);
+        return FRR32.make(neg ? -f : f);
+    }
+
+    /**
      * The value a function declared with the return type range answers, where
      * its body's value is v: a numeral converted where range fixes a type, as
      * a binding converts it, and refused there where it does not convert;
@@ -629,19 +787,152 @@ public final class Numerals {
         return plain(v);
     }
 
+    /** The rank of a numeral's default among ZZ32, ZZ64, ZZ and RR64, the order in which each holds the one before. */
+    private static int defaultRank(Numeral v) {
+        FValue p = v.site().plain;
+        if (p instanceof FInt) return 0;
+        if (p instanceof FLong) return 1;
+        if (p instanceof FBigNum) return 2;
+        return 3;
+    }
+
     /**
-     * The arguments a generic call infers its static arguments from: each
-     * numeral at its default, which walk's promotion joins into the
-     * narrowest type into which every argument coerces (P-74).  Where the
-     * numerals at the positions of one type parameter include one with a
-     * radix point, the narrowest default holding them all is an RR64, into
-     * which an integer numeral beyond ZZ32 converts exactly though its
-     * default does not coerce: such a numeral is read as a ZZ32 stand-in,
-     * which promotes with an RR64 to RR64.  The call itself receives the
-     * numerals, which convert at the instance's parameters.
+     * The narrowest type that holds every value of vals, the arguments at
+     * the positions of one type parameter or the elements of an aggregate
+     * that no type fixes, by one rule (inference.tex, "The Static Arguments
+     * of a Call" and "A Numeral Whose Conversions Tie"): of numerals alone,
+     * the narrowest default that holds them all, an RR64 where one is an
+     * RR64; beside a value that is not a numeral, the narrowest of the
+     * types of those values and the types they coerce into that each of
+     * them is or coerces into and into which each numeral converts from its
+     * exact value (P-74, P-173); of typed values alone, the narrowest of
+     * those types that each of them is or coerces into.  Null where vals
+     * are empty, or where no type is narrowest; within is the environment
+     * whose coercions also count.
+     */
+    public static FType meet(List<FValue> vals, Environment within) {
+        Numeral widest = null;
+        List<FValue> typed = new ArrayList<FValue>();
+        for (FValue v : vals) {
+            if (v instanceof Numeral) {
+                if (widest == null || defaultRank((Numeral) v) > defaultRank(widest)) widest = (Numeral) v;
+            } else typed.add(v);
+        }
+        if (widest == null && typed.isEmpty()) return null;
+        if (typed.isEmpty()) return widest.site().plain.type();
+        java.util.LinkedHashSet<FType> candidates = new java.util.LinkedHashSet<FType>();
+        for (FValue v : typed) {
+            // its supertypes too: a value of the library's QQ is a Ratio, whose trait QQ takes a numeral
+            FType vt = LanguageTypes.traitOf(v.type());
+            candidates.add(vt);
+            candidates.addAll(vt.getTransitiveExtends());
+            candidates.addAll(Coercions.coercionTargets(v, within));
+        }
+        List<FType> admitted = new ArrayList<FType>();
+        for (FType c : candidates) {
+            if (c instanceof BottomType || c instanceof FTypeTop) continue;
+            boolean all = true;
+            for (FValue v : vals) {
+                if (!Coercions.admits(c, v)) {
+                    all = false;
+                    break;
+                }
+            }
+            if (all) admitted.add(c);
+        }
+        FType best = null;
+        for (FType c : admitted) {
+            boolean narrower = true;
+            for (FType d : admitted) {
+                if (d != c && !c.subtypeOf(d) && !Coercions.convertsInto(c, d)) {
+                    narrower = false;
+                    break;
+                }
+            }
+            if (narrower) {
+                if (best != null && best != c) return null;
+                best = c;
+            }
+        }
+        return best;
+    }
+
+    /**
+     * The value that inference reads for v at the type t that meet found: a
+     * numeral at its default where t is its default's type, else a stand-in
+     * of type t, since a converted value can be of an object type below t,
+     * as QQ's values are Ratio objects; any other value as it is.
+     */
+    private static FValue metAt(FType t, FValue v) {
+        if (!(v instanceof Numeral)) return v;
+        if (t == ((Numeral) v).site().plain.type()) return ((Numeral) v).site().plain;
+        return new DummyValue(t);
+    }
+
+    /**
+     * The name of the type parameter of sps that the declared type ty is as
+     * a whole, or null.
+     */
+    private static String wholeTypeParam(Type ty, List<StaticParam> sps) {
+        if (!(ty instanceof VarType)) return null;
+        String n = NodeUtil.nameString(((VarType) ty).getName());
+        for (StaticParam sp : sps) if (NodeUtil.isTypeParam(sp) && NodeUtil.getName(sp).equals(n)) return n;
+        return null;
+    }
+
+    /**
+     * Adds to byParam each position at which the value v stands at the
+     * declared type ty as a whole type parameter: v itself, or where ty is
+     * a tuple type and v a tuple of its size, each element of v at its
+     * element type; a position is the argument's index and the element's,
+     * -1 for the argument itself.
+     */
+    private static void positions(FValue v, Type ty, int arg, List<StaticParam> sps,
+                                  Map<String, List<int[]>> byParam) {
+        String n = wholeTypeParam(ty, sps);
+        if (n != null) {
+            List<int[]> l = byParam.get(n);
+            if (l == null) byParam.put(n, l = new ArrayList<int[]>());
+            l.add(new int[] { arg, -1 });
+            return;
+        }
+        if (!(ty instanceof TupleType) || !(v instanceof FTuple)) return;
+        TupleType tt = (TupleType) ty;
+        List<Type> ets = tt.getElements();
+        List<FValue> vals = ((FTuple) v).getVals();
+        if (tt.getVarargs().isSome() || !tt.getKeywords().isEmpty() || ets.size() != vals.size()) return;
+        for (int k = 0; k < ets.size(); k++) {
+            String m = wholeTypeParam(ets.get(k), sps);
+            if (m == null) continue;
+            List<int[]> l = byParam.get(m);
+            if (l == null) byParam.put(m, l = new ArrayList<int[]>());
+            l.add(new int[] { arg, k });
+        }
+    }
+
+    private static FValue at(List<FValue> args, int[] pos) {
+        FValue a = args.get(pos[0]);
+        return pos[1] < 0 ? a : ((FTuple) a).getVals().get(pos[1]);
+    }
+
+    /**
+     * The arguments a generic call infers its static arguments from.  The
+     * values at the positions of one type parameter that is their whole
+     * declared type meet by one rule (meet), whether each is an argument at
+     * a parameter, at a varargs parameter or an element of a tuple at a
+     * tuple parameter, and each numeral among them is read as its
+     * conversion into the type they meet at, which inference then finds for
+     * the type parameter: the narrowest default of numerals alone, the type
+     * of a value beside them that each converts into.  Every other numeral
+     * is read at its default.  The call itself receives the numerals, which
+     * convert at the instance's parameters.
      */
     public static List<FValue> forInference(List<FValue> args, GenericFunctionOrMethod g) {
-        if (!anyNumeral(args)) return args;
+        if (!anyNumeral(args)) {
+            boolean inTuple = false;
+            for (FValue a : args) if ((a instanceof FTuple || a instanceof IUOTuple) && hasNumeral(a)) inTuple = true;
+            if (!inTuple) return args;
+        }
         List<FValue> res = plain(args);
         List<Param> params;
         List<StaticParam> sps;
@@ -652,28 +943,50 @@ public final class Numerals {
         catch (RuntimeException ex) {
             return res;
         }
-        if (params == null || sps == null || params.size() != args.size()) return res;
-        Map<String, List<Integer>> byParam = new HashMap<String, List<Integer>>();
-        for (int j = 0; j < params.size(); j++) {
-            if (!(args.get(j) instanceof Numeral)) continue;
-            Option<TypeOrPattern> ot = params.get(j).getIdType();
-            if (ot.isNone() || !(ot.unwrap() instanceof VarType)) continue;
-            String n = NodeUtil.nameString(((VarType) ot.unwrap()).getName());
-            boolean isStatic = false;
-            for (StaticParam sp : sps) if (NodeUtil.getName(sp).equals(n)) isStatic = true;
-            if (!isStatic) continue;
-            List<Integer> l = byParam.get(n);
-            if (l == null) byParam.put(n, l = new ArrayList<Integer>());
-            l.add(j);
+        if (params == null || sps == null || params.isEmpty()) return res;
+        Map<String, List<int[]>> byParam = new HashMap<String, List<int[]>>();
+        Param last = params.get(params.size() - 1);
+        boolean varargs = NodeUtil.isVarargsParam(last);
+        if (params.size() == 1 && args.size() != 1 && !varargs) {
+            // the arguments are the elements of the one parameter's tuple
+            Option<TypeOrPattern> ot = last.getIdType();
+            if (ot.isNone() || !(ot.unwrap() instanceof Type)) return res;
+            FValue whole = FTuple.make(args);
+            Map<String, List<int[]>> inTuple = new HashMap<String, List<int[]>>();
+            positions(whole, (Type) ot.unwrap(), 0, sps, inTuple);
+            for (Map.Entry<String, List<int[]>> e : inTuple.entrySet()) {
+                List<int[]> l = new ArrayList<int[]>();
+                for (int[] p : e.getValue()) if (p[1] >= 0) l.add(new int[] { p[1], -1 });
+                byParam.put(e.getKey(), l);
+            }
+        } else {
+            if (varargs ? args.size() < params.size() - 1 : args.size() != params.size()) return res;
+            for (int j = 0; j < args.size(); j++) {
+                Param p = j < params.size() ? params.get(j) : last;
+                Type ty;
+                if (NodeUtil.isVarargsParam(p)) ty = p.getVarargsType().unwrap();
+                else {
+                    Option<TypeOrPattern> ot = p.getIdType();
+                    if (ot.isNone() || !(ot.unwrap() instanceof Type)) continue;
+                    ty = (Type) ot.unwrap();
+                }
+                positions(args.get(j), ty, j, sps, byParam);
+            }
         }
-        for (List<Integer> group : byParam.values()) {
-            if (group.size() < 2) continue;
-            boolean point = false;
-            for (int j : group) if (((Numeral) args.get(j)).site().radixPoint) point = true;
-            if (!point) continue;
-            for (int j : group) {
-                Site s = ((Numeral) args.get(j)).site();
-                if (!s.radixPoint && !(s.plain instanceof FInt)) res.set(j, FInt.make(0));
+        Environment within = g instanceof Fcn ? ((Fcn) g).getWithin() : null;
+        for (List<int[]> group : byParam.values()) {
+            List<FValue> vals = new ArrayList<FValue>(group.size());
+            for (int[] p : group) vals.add(at(args, p));
+            FType t = meet(vals, within);
+            if (t == null) continue;
+            for (int[] p : group) {
+                FValue m = metAt(t, at(args, p));
+                if (p[1] < 0) res.set(p[0], m);
+                else {
+                    List<FValue> es = new ArrayList<FValue>(((FTuple) res.get(p[0])).getVals());
+                    es.set(p[1], m);
+                    res.set(p[0], FTuple.make(es));
+                }
             }
         }
         return res;

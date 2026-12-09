@@ -1,0 +1,19 @@
+(* A call that is an element of an array literal bound at a declared array type takes the array's element type as its expected type, which fixes a static argument that only its result mentions (aggregate.tex, subsection "Array Expressions"; inference.tex, section "The Static Arguments of a Call"). *)
+component XXXExpectedTypeArrayElementWalk
+export Executable
+
+object BoxK[\T\](v: T) end
+wrapK[\T\](x: T): BoxK[\T\] = BoxK[\T\](x)
+
+isK64(b: Any): Boolean =
+  typecase b of
+    BoxK[\ZZ64\] => true
+    else => false
+  end
+
+run(): () = do
+    a: BoxK[\ZZ64\][2] = [wrapK(3) wrapK(4)]
+    assert(isK64(a[0]), "wrapK(3) as an element of a literal at BoxK[ZZ64][2] instantiates wrapK at ZZ64")
+end
+
+end

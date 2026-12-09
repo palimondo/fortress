@@ -90,9 +90,73 @@ public class EvaluatorBase<T> extends NodeAbstractVisitor<T> {
                                                          BigOperatorHint h) throws ProgramError {
         args = Numerals.forInference(args, appliedThing);
         Simple_fcn sfcn = h != null && bigOperator(appliedThing) ?
-                          inferWithCoercion(args, appliedThing, envForInference, h) : null;
-        if (sfcn == null) sfcn = inferWithCoercion(args, appliedThing, envForInference, null);
+                          inferWithCoercion(args, appliedThing, envForInference, h, null, null) : null;
+        if (sfcn == null) sfcn = inferWithCoercion(args, appliedThing, envForInference, null, null, null);
         return sfcn != null ? sfcn : inferByUnification(args, appliedThing, envForInference, true);
+    }
+
+    /**
+     * The declared type at which the value of the call that this thread is
+     * applying is expected (inference.tex, "The Static Arguments of a
+     * Call"), set by Evaluator.evalAt around the application of a call whose
+     * function and arguments it has evaluated, and taken by the first
+     * instantiation of a generic function, constructor or method that the
+     * application makes (inferAtExpected), else dropped where the
+     * application binds a closure's parameters (NonPrimitive), so that no
+     * evaluation inside the callee sees it.
+     */
+    private static final ThreadLocal<FType> expectedResult = new ThreadLocal<FType>();
+
+    /** Sets the expected type of the call about to be applied, and answers the one it replaces. */
+    public static FType expectResult(FType t) {
+        FType before = expectedResult.get();
+        if (t == null) expectedResult.remove();
+        else expectedResult.set(t);
+        return before;
+    }
+
+    /** The expected type of the call being applied, which no later instantiation sees; or null. */
+    public static FType takeExpectedResult() {
+        FType t = expectedResult.get();
+        if (t != null) expectedResult.remove();
+        return t;
+    }
+
+    /**
+     * The instance of the generic g that a call with the arguments args, at
+     * the expected type expected, runs: the static arguments inferred with
+     * the expected type as well, where the instance's return type is then a
+     * subtype of it and every argument is admitted; else null, and the call
+     * is inferred again without it.  A generic object's constructor, at the
+     * expected type of an instance of that object, is that instance.
+     */
+    public static Simple_fcn inferAtExpected(List<FValue> args, GenericFunctionOrMethod g,
+                                             Environment envForInference, FType expected) {
+        Simple_fcn sfcn;
+        if (g instanceof GenericConstructor) {
+            if (!(expected instanceof GenericTypeInstance)) return null;
+            GenericTypeInstance gti = (GenericTypeInstance) expected;
+            if (!gti.getGeneric().getName().equals(NodeUtil.nameString(((GenericConstructor) g).getName()))) return null;
+            try {
+                sfcn = ((GenericConstructor) g).typeApply(gti.getTypeParams());
+            }
+            catch (FortressException ex) {
+                return null;
+            }
+            List<FValue> fargs = sfcn.fixupArgCount(args);
+            if (fargs == null) return null;
+            List<FType> dom = sfcn.getDomain();
+            for (int j = 0; j < fargs.size(); j++) {
+                if (!Coercions.admits(Useful.clampedGet(dom, j).deRest(), fargs.get(j))) return null;
+            }
+            return sfcn;
+        }
+        sfcn = inferWithCoercion(Numerals.forInference(args, g), g, envForInference, null, expected, args);
+        if (sfcn == null) return null;
+        FType range = sfcn.getRange();
+        if (range != null && !range.subtypeOf(expected)) return null;
+        traceInstance("expected", g, "", BottomType.ONLY, expected, typesOf(args));
+        return sfcn;
     }
 
     /**
@@ -539,9 +603,10 @@ public class EvaluatorBase<T> extends NodeAbstractVisitor<T> {
      */
     private static Simple_fcn inferWithCoercion(List<FValue> args,
                                                 GenericFunctionOrMethod appliedThing,
-                                                Environment envForInference, BigOperatorHint h) {
+                                                Environment envForInference, BigOperatorHint h,
+                                                FType expected, List<FValue> admitted) {
         try {
-            return inferWithCoercionOrFail(args, appliedThing, envForInference, h);
+            return inferWithCoercionOrFail(args, appliedThing, envForInference, h, expected, admitted);
         }
         catch (FortressException ex) {
             return null;
@@ -553,7 +618,8 @@ public class EvaluatorBase<T> extends NodeAbstractVisitor<T> {
 
     private static Simple_fcn inferWithCoercionOrFail(List<FValue> args,
                                                       GenericFunctionOrMethod appliedThing,
-                                                      Environment envForInference, BigOperatorHint h) {
+                                                      Environment envForInference, BigOperatorHint h,
+                                                      FType expected, List<FValue> admitted) {
         final List<FValue> originalArgs = args;
         GenericTypeInstance selfType = null;
         if (appliedThing instanceof GenericFunctionalMethod) {
@@ -604,6 +670,8 @@ public class EvaluatorBase<T> extends NodeAbstractVisitor<T> {
         /* The first pass: the arguments whose declared type is not a type parameter alone. */
         Map<String, List<FValue>> lone = new LinkedHashMap<String, List<FValue>>();
         Map<String, Type> loneType = new HashMap<String, Type>();
+        // the lone type parameters with an argument through a varargs parameter or a tuple's element
+        Set<String> loneInAggregate = new HashSet<String>();
         Set<String> fixedElsewhere = new HashSet<String>();
         Iterator<Param> pit = params.iterator();
         Param p = null;
@@ -614,6 +682,11 @@ public class EvaluatorBase<T> extends NodeAbstractVisitor<T> {
             else if (p == null) return null;
             if (NodeUtil.isVarargsParam(p)) {
                 Type ty = p.getVarargsType().unwrap();
+                // a varargs parameter T... is the whole type of each of its arguments
+                if (addLone(ty, a, typeParams, lone, loneType)) {
+                    loneInAggregate.add(NodeUtil.nameString(((VarType) ty).getName()));
+                    continue;
+                }
                 fixedElsewhere.addAll(mentions(ty, tp_set));
                 at.unify(envForInference, tp_set, abm, ty);
                 continue;
@@ -631,18 +704,58 @@ public class EvaluatorBase<T> extends NodeAbstractVisitor<T> {
                 continue;
             }
             Type ty = NodeUtil.optTypeOrPatternToType(t).unwrap();
-            if (ty instanceof VarType && typeParams.contains(NodeUtil.nameString(((VarType) ty).getName()))) {
-                String n = NodeUtil.nameString(((VarType) ty).getName());
-                if (!lone.containsKey(n)) {
-                    lone.put(n, new ArrayList<FValue>());
-                    loneType.put(n, ty);
+            if (addLone(ty, a, typeParams, lone, loneType)) continue;
+            if (ty instanceof TupleType && a instanceof FTuple && wholeTuple((TupleType) ty, (FTuple) a)) {
+                // a tuple parameter: each element at its own element type, a type parameter alone among them
+                List<Type> ets = ((TupleType) ty).getElements();
+                List<FValue> vs = ((FTuple) a).getVals();
+                for (int k = 0; k < ets.size(); k++) {
+                    Type ek = ets.get(k);
+                    FValue ak = vs.get(k);
+                    if (addLone(ek, ak, typeParams, lone, loneType)) {
+                        loneInAggregate.add(NodeUtil.nameString(((VarType) ek).getName()));
+                        continue;
+                    }
+                    Set<String> mk = mentions(ek, tp_set);
+                    if (mk.isEmpty()) continue;
+                    FType akt = LanguageTypes.traitOf(ak.type());
+                    if (akt == null) return null;
+                    if (unifyArgument(ak, akt, envForInference, tp_set, abm, ek)) fixedElsewhere.addAll(mk);
                 }
-                lone.get(n).add(a);
                 continue;
             }
             Set<String> m = mentions(ty, tp_set);
             if (m.isEmpty()) continue;
             if (unifyArgument(a, at, envForInference, tp_set, abm, ty)) fixedElsewhere.addAll(m);
+        }
+        /* The expected type of the call's value, where it has one: a type parameter that the declared
+           return type mentions other than as the whole type is fixed by it, on a trial copy first; one
+           that only the return type mentions, as its whole type, is bounded by it (inference.tex,
+           "The Static Arguments of a Call"). */
+        if (expected != null && appliedThing.getReturnType().isSome()) {
+            Type rt = appliedThing.getReturnType().unwrap();
+            String whole = rt instanceof VarType && typeParams.contains(NodeUtil.nameString(((VarType) rt).getName()))
+                           ? NodeUtil.nameString(((VarType) rt).getName()) : null;
+            try {
+                if (whole == null) {
+                    Set<String> m = mentions(rt, tp_set);
+                    if (!m.isEmpty()) {
+                        expected.unify(envForInference, tp_set, abm.copy(), rt);
+                        expected.unify(envForInference, tp_set, abm, rt);
+                        fixedElsewhere.addAll(m);
+                    }
+                } else if (!lone.containsKey(whole) && !fixedElsewhere.contains(whole)) {
+                    BoundingMap<String, FType, TypeLatticeOps> trial = abm.copy();
+                    trial.meetPut(whole, expected);
+                    abm.meetPut(whole, expected);
+                }
+            }
+            catch (FortressException ex) {
+                // the arguments alone fix the instance
+            }
+            catch (EmptyLatticeIntervalError ex) {
+                // the arguments alone fix the instance
+            }
         }
         /* The second pass: each type parameter that stands alone and that the first pass did not fix. */
         for (Map.Entry<String, List<FValue>> e : lone.entrySet()) {
@@ -653,7 +766,9 @@ public class EvaluatorBase<T> extends NodeAbstractVisitor<T> {
             FType chosen = narrowest(n, e.getValue(), abm, rechecks, tp_set, envForInference, bounds.get(n),
                                      declared, selfBounded);
             FType bound = boundOf(abm, n);
-            if (chosen == null && !selfBounded && allSubtypes(e.getValue(), bound)) chosen = bound;
+            // with no narrowest, a type parameter of varargs or tuple elements keeps their join
+            if (chosen == null && !selfBounded && !loneInAggregate.contains(n) && allSubtypes(e.getValue(), bound))
+                chosen = bound;
             if (TRACE != null && !selfBounded) {
                 FType before = narrowest(n, e.getValue(), abm, rechecks, tp_set, envForInference, bounds.get(n),
                                          declared, true);
@@ -715,7 +830,7 @@ public class EvaluatorBase<T> extends NodeAbstractVisitor<T> {
                                          appliedThing, originalArgs);
         Simple_fcn sfcn = appliedThing.typeApply(tl);
         /* Every argument admitted by the instance's domain, by subtyping or by one coercion. */
-        List<FValue> fargs = sfcn.fixupArgCount(originalArgs);
+        List<FValue> fargs = sfcn.fixupArgCount(admitted != null ? admitted : originalArgs);
         if (fargs == null) return null;
         List<FType> dom = sfcn.getDomain();
         for (int j = 0; j < fargs.size(); j++) {
@@ -723,6 +838,29 @@ public class EvaluatorBase<T> extends NodeAbstractVisitor<T> {
         }
         if (byExpected) h.byExpected = true;
         return sfcn;
+    }
+
+    /**
+     * Where the declared type ty is a type parameter of typeParams as a
+     * whole, adds the value a to that parameter's values in lone, which the
+     * second pass of inferWithCoercion reads, and answers true.
+     */
+    private static boolean addLone(Type ty, FValue a, Set<String> typeParams,
+                                   Map<String, List<FValue>> lone, Map<String, Type> loneType) {
+        if (!(ty instanceof VarType)) return false;
+        String n = NodeUtil.nameString(((VarType) ty).getName());
+        if (!typeParams.contains(n)) return false;
+        if (!lone.containsKey(n)) {
+            lone.put(n, new ArrayList<FValue>());
+            loneType.put(n, ty);
+        }
+        lone.get(n).add(a);
+        return true;
+    }
+
+    /** Whether the tuple v has one element for each element type of tt, which has no varargs or keyword part. */
+    private static boolean wholeTuple(TupleType tt, FTuple v) {
+        return tt.getVarargs().isNone() && tt.getKeywords().isEmpty() && tt.getElements().size() == v.getVals().size();
     }
 
     /**

@@ -113,6 +113,12 @@ abstract public class GenericFunctionOrConstructor extends SingleFcn
 
     @Override
     public FValue applyInnerPossiblyGeneric(List<FValue> args) {
+        // at an expected type the instance is inferred with it too, and not kept
+        FType expected = EvaluatorBase.takeExpectedResult();
+        if (expected != null) {
+            Simple_fcn atExpected = EvaluatorBase.inferAtExpected(args, this, getWithin(), expected);
+            if (atExpected != null) return atExpected.applyInnerPossiblyGeneric(args);
+        }
         Simple_fcn foo = cache.get(args);
         if (foo == null) {
             foo = EvaluatorBase.inferAndInstantiateGenericFunction(args, this, getWithin());

@@ -23,6 +23,7 @@ import com.sun.fortress.nodes.TraitType;
 import com.sun.fortress.nodes.TypeOrPattern;
 import edu.rice.cs.plt.tuple.Option;
 import com.sun.fortress.nodes.Type;
+import com.sun.fortress.nodes_util.NodeFactory;
 import com.sun.fortress.useful.Useful;
 
 import java.util.ArrayList;
@@ -62,6 +63,8 @@ public final class Coercions {
      * with the target's own static arguments first.
      */
     static SingleFcn coercionFor(FType target, FValue v) {
+        // a tuple converts element by element (P-76)
+        if (target instanceof FTypeTuple) return v instanceof FTuple && admits(target, v) ? new TupleCoercion((FTypeTuple) target) : null;
         // Only a numeral as written reaches a program's coercion from the
         // numeral types: a folded static expression reaches it as its default.
         if (Numerals.isStaticExpression(v) && !Numerals.isLibraryNumber(target)) v = Numerals.plain(v);
@@ -292,6 +295,10 @@ public final class Coercions {
      * v converted by the coercion c to target.
      */
     static FValue apply(SingleFcn c, FType target, FValue v) {
+        if (c instanceof TupleCoercion) {
+            FValue t = coerceTuple(((TupleCoercion) c).target, v);
+            return t != null ? t : error(errorMsg("Coercion of ", v, " to ", target, " failed at an element"));
+        }
         FValue r = Numerals.isNumeral(v) && c instanceof FGenericFunction && !(Numerals.isStaticExpression(v) && !Numerals.isLibraryNumber(target))
                    ? Numerals.converted(v, target, c)
                    : c.applyInnerPossiblyGeneric(Collections.singletonList(Numerals.plain(v)));
@@ -303,10 +310,19 @@ public final class Coercions {
 
     /**
      * v converted to target by one of target's coercions, or null when none
-     * applies to v.  A tuple converts element by element.
+     * applies to v.  A tuple converts element by element, and an array
+     * literal's paste is built at target where target is the library's array
+     * of its rank, each numeral converting at the element type.
      */
     public static FValue coerce(FType target, FValue v) {
         if (target instanceof FTypeTuple) return coerceTuple((FTypeTuple) target, v);
+        if (v instanceof IUOTuple) {
+            FValue a = arrayAt(target, (IUOTuple) v);
+            if (a != null) return a;
+            // a type that the array at the paste's default fits, as an array trait above it
+            FValue d = Numerals.plain(v);
+            return d != v && target.typeMatch(d) ? d : null;
+        }
         SingleFcn c = coercionFor(target, v);
         return c == null ? null : apply(c, target, v);
     }
@@ -428,6 +444,66 @@ public final class Coercions {
             if (t != u) differ = true;
         }
         return differ;
+    }
+
+    /**
+     * The coercion of a tuple to the tuple type target, element by element,
+     * each element that is not of its element type converted by one coercion
+     * (conversions-coercions.tex, "Coercions for Tuple and Arrow Types"):
+     * what coercionFor gives where an overloaded call's parameter has a
+     * tuple type that the argument reaches only so.
+     */
+    static final class TupleCoercion extends SingleFcn {
+        final FTypeTuple target;
+
+        TupleCoercion(FTypeTuple target) {
+            super(Driver.getFortressLibrary());
+            this.target = target;
+        }
+
+        @Override
+        public FValue applyInnerPossiblyGeneric(List<FValue> args) {
+            return apply(this, target, args.get(0));
+        }
+
+        @Override
+        public String at() {
+            return "coercion of a tuple";
+        }
+
+        public String stringName() {
+            return "coerce";
+        }
+
+        @Override
+        public List<FType> getDomain() {
+            return Collections.<FType>singletonList(target);
+        }
+
+        @Override
+        public FType getRange() {
+            return target;
+        }
+
+        @Override
+        public IdOrOpOrAnonymousName getFnName() {
+            return NodeFactory.makeId(NodeFactory.internalSpan, "coerce");
+        }
+
+        @Override
+        public FType type() {
+            return target;
+        }
+
+        @Override
+        public boolean seqv(FValue other) {
+            return this == other;
+        }
+
+        @Override
+        public String toString() {
+            return "coerce to " + target;
+        }
     }
 
     /**

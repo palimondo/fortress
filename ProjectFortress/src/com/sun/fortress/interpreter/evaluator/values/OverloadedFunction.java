@@ -2543,6 +2543,9 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
     // TODO continue audit of functions in here.
     @Override
     public FValue applyInnerPossiblyGeneric(List<FValue> args) {
+        // an overloaded call is chosen without its expected type, an array literal at its default
+        EvaluatorBase.takeExpectedResult();
+        args = Numerals.pastesAtDefault(args);
 
         SingleFcn best_f = cache.get(args);
 
@@ -2771,6 +2774,8 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
                 FValue a = oargs.get(j);
                 if (!argsMatchTypes(Collections.singletonList(a), Collections.singletonList(t))) {
                     if (Numerals.isNumeral(a) && Numerals.ownCoercionFrom(t, a)) ownCoercion[0] = true;
+                    // a tuple's numerals convert by their values, which its key does not hold
+                    if (a instanceof FTuple && Numerals.hasNumeral(a)) ownCoercion[0] = true;
                     coercions[j] = Coercions.coercionFor(t, a);
                     applies = coercions[j] != null;
                     converts = true;

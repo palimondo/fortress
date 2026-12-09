@@ -1,0 +1,21 @@
+(* A call that is a branch of an if expression bound at a declared type takes that type as its expected type, which fixes a static argument that only its result mentions (inference.tex, section "The Static Arguments of a Call"). *)
+component XXXExpectedTypeThroughIfWalk
+export Executable
+
+object BoxK[\T\](v: T) end
+wrapK[\T\](x: T): BoxK[\T\] = BoxK[\T\](x)
+pick(b: Boolean): Boolean = b
+
+isK64(b: Any): Boolean =
+  typecase b of
+    BoxK[\ZZ64\] => true
+    else => false
+  end
+
+run(): () = do
+    c = pick(true)
+    a: BoxK[\ZZ64\] = if c then wrapK(3) else wrapK(4) end
+    assert(isK64(a), "a branch of an if at a typed binding takes the binding's type")
+end
+
+end

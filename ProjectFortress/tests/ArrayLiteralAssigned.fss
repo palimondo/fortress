@@ -1,0 +1,22 @@
+(* An array literal assigned to a variable of an array type is that array, its numerals at the element type; aggregate.tex, subsection "Array Expressions"; bindings.tex, section "Assignments". *)
+component ArrayLiteralAssigned
+export Executable
+
+tn(x: Any): String = typecase x of
+    ZZ32 => "ZZ32 " || x.asString
+    RR64 => "RR64 " || x.asString
+    else => "other"
+  end
+
+run(): () = do
+    u: ZZ32[2] = [5 6]
+    var t: ZZ32[2] = u
+    t := [7 8]
+    assert(t[1], 8, "a literal assigned to a var")
+    var r: RR64[2] = [0 0]
+    r := [1 2]
+    assert(tn(r[0]), "RR64 1.0", "a literal of integer numerals assigned to a var of RR64[2]")
+    assert(tn(r[1]), "RR64 2.0", "its second element")
+end
+
+end

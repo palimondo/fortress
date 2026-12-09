@@ -1,7 +1,6 @@
-component XXXCoercionTupleOverloadRungC
+(* An overloaded function's tuple-typed parameter, and an assignment to a tuple-typed field, convert the tuple element by element (conversions-coercions.tex, sections "Principles of Coercion" and "Coercions for Tuple and Arrow Types"). *)
+component CoercionTupleOverload
 export Executable
-
-(*) explorations/compile-ladder/rung-interp-coercion/REPORT.md
 
 trait Wide excludes { Narrow }
   coerce(x: Narrow) = WideOf(x.small)
@@ -24,6 +23,15 @@ end
 over(p: (Wide, ZZ32)): String = "over((Wide, ZZ32))"
 over(s: String): String = "over(String)"
 
+ov(p: (RR64, ZZ32)): String = do
+    (a, b) = p
+    typecase a of
+      RR64 => "RR64 " || a.asString
+      else => "other"
+    end
+  end
+ov(s: String): String = "ov(String)"
+
 run() = do
     println("REACHED")
     h = Holder(1)
@@ -31,6 +39,7 @@ run() = do
     (a, b) = h.pair
     assert(a.big, 10, "row 395: an assignment to a field declared with a tuple type converts element by element; conversions-coercions.tex, sections \"Principles of Coercion\" and \"Coercions for Tuple and Arrow Types\"")
     assert(over((NarrowOf(3), 4)), "over((Wide, ZZ32))", "row 395: an overloaded function's tuple-typed parameter converts its argument element by element; conversions-coercions.tex, sections \"Principles of Coercion\" and \"Coercions for Tuple and Arrow Types\"")
+    assert(ov((1, 2)), "RR64 1.0", "an overloaded function's tuple-typed parameter converts a numeral element")
     println("PASS")
   end
 

@@ -1,0 +1,66 @@
+(* An if, case, typecase, label or try whose every result is a numeral gives the result that runs at the narrowest default that holds them all (inference.tex, section "A Numeral Whose Conversions Tie"). *)
+component NumeralJoinNarrowestWalk
+export Executable
+import List.{...}
+
+tn(x: Any): String = typecase x of
+    ZZ32 => "ZZ32 " || x.asString
+    ZZ64 => "ZZ64 " || x.asString
+    RR64 => "RR64 " || x.asString
+    QQ => "QQ " || x.asString
+    else => "other"
+  end
+
+pick(b: Boolean): Boolean = b
+object Boom extends UncheckedException end
+maybe(b: Boolean): () = if b then throw Boom end
+idg[\T\](x: T): T = x
+
+run(): () = do
+    c = pick(true)
+    y3 = if c then 4 else 5.5 end
+    assert(tn(y3), "RR64 4.0", "an if of an integer and a radix-point numeral")
+    y4 = if c then 1 else 3000000000 end
+    assert(tn(y4), "ZZ64 1", "an if of two integer numerals of different defaults")
+    t2 = try
+        maybe(false)
+        4
+      catch e
+        Boom => 5.5
+      end
+    assert(tn(t2), "RR64 4.0", "a try of an integer and a radix-point numeral")
+    t3 = try
+        maybe(true)
+        4
+      catch e
+        Boom => 5.5
+      end
+    assert(tn(t3), "RR64 5.5", "the same try, its catch clause taken")
+    k: ZZ32 = 1
+    c2 = case k of
+        1 => 4
+        2 => 5.5
+        else => 6
+      end
+    assert(tn(c2), "RR64 4.0", "a case of numerals")
+    s: Any = "x"
+    tc2 = typecase s of
+        String => 4
+        else => 5.5
+      end
+    assert(tn(tc2), "RR64 4.0", "a typecase of numerals")
+    l3 = label l
+        if c then exit l with 4 end
+        5.5
+      end l
+    assert(tn(l3), "RR64 4.0", "a label whose exit and body end in numerals")
+    assert(tn(idg(if c then 4 else 5.5 end)), "RR64 4.0", "an if of numerals passed to a type parameter")
+    l9 = <| (if j = 0 then 1 else 2.5 end) | j <- 0#2 |>
+    assert(tn(l9[0]), "RR64 1.0", "an if of numerals as a comprehension's element")
+    y10 = if c then 1 else 2 end
+    assert(tn(y10), "ZZ32 1", "control: an if of two ZZ32 numerals")
+    q: QQ = if c then 4 else 5.5 end
+    assert(tn(q), "QQ 4", "control: an if of numerals at a declared QQ converts from the exact value")
+end
+
+end

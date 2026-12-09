@@ -5656,9 +5656,9 @@ lists, as a static argument, as a static parameter's bound, as a
 \KWD{typecase} arm's type, or in a return type or the type of a variable or
 of a field, an object's value parameters among the fields.
 It converts a
-numeral at a parameter of the declaration that a call chooses, at a variable or
-a field of a declared type and at a declared return type, but not one passed
-through a tuple or a varargs parameter (rows~395 and~511).
+numeral at a parameter of the declaration that a call chooses, also one passed
+through a tuple or a varargs parameter, element by element, at a variable or a
+field of a declared type and at a declared return type.
 The compiled type checker does not apply the rule that a numeral type is written
 only as a parameter type to the libraries' own files.
 A numeral type declares no \EXP{=} with a number type, and a numeral compared by
