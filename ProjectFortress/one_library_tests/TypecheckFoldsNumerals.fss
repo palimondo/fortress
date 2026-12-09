@@ -1,0 +1,11 @@
+(* fortress typecheck folds an expression of numerals alone before it checks, as fortress compile does, so a negated numeral converts at QQ and in an array literal at ZZ32[3]. *)
+component TypecheckFoldsNumerals
+export Executable
+
+run(): () = do
+  q: QQ = -0.5
+  a: ZZ32[3] = [-1 2 3]
+  println("PASS")
+end
+
+end
