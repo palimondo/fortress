@@ -1,0 +1,13 @@
+PLAN, review queue and notes after climb batch 39's run 1 landing: run 2 next, rank 1 and fork K1 moved out, the C5 probe's and probes A's and B's walls given their homes
+
+- PLAN, "Where we stand": runs, the live thread, landed and next brought to the landing; C4 and the APL program 7 of 7, C5's walk check stopped at the landing on walk's coercion tie and fixed after it; run 2, climb batch 39b, next, after the steps of run 1's review.
+- PLAN, phase 4's step 2: rank 1 moves out, its rows closed by rung G; ranks 2 and 3 keep R-1171; R-1278 leaves the other walls; a line for probe A's D2 and wall 5, run 2's rung S where each reproduces; climb batch 39b's line.
+- PLAN, phase 4's lists: the C5 probe's row beside R-1314, for run 3's rung V; `PureList.fss`'s 64 errors on the checker's line; probe B's getter row on walk's; the `namesStaticParameter` probe beside R-1353; R-1342's `Vector` half warned of C5's vocabulary; R-837, R-1054, R-1281 and R-1332 leave; the export check's cover moves out, its test written; R-1354 on the generic-`distribute` line.
+- PLAN, phase 5: R-495 and R-496 leave the code generator's line, closed.
+- PLAN, "Work that can start now": climb batch 38c's process findings move out, built at `1edad3218a`; climb batch 39's line for the compiled suite's driver.
+- PLAN, his lists: "Climb batch 39, listed for his review" moves out, its one line fork K1, settled by the team's text and landed.
+- PLAN-history: the section "Climb batch 39's landing, 2026-12-09", with the landed batch's line and the old lines word for word.
+- Review queue: item 648 moves to (a), "Settled or stale at a landing"; item 60 gains rung L's case at a `Vector`; 24 open.
+- INDEX: a line for `run-c5/fable/fast-2026-12-08.md`.
+- CLIMB-BATCH-39.md: run 3's rung V promotes the expected failure that rung K's skeptic wrote; run 2's launch takes 10 GiB and check-ins for about 12 hours.
+- The record-landing run's folder: its sort, evidence, writers' files and reports, checks, final.apply and diff.md.

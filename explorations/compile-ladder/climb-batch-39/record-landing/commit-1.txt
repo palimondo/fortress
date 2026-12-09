@@ -1,0 +1,28 @@
+Record after climb batch 39's landing: F-454 merged into F-277, walk's choice with coercion compares instances (F-349, F-26, P-45), the sixteen scalar operators counted, restated row causes cut
+
+- F-26: a limit: the choice by declared domains holds where the two apply without coercion; with coercion walk compares instances (F-349).
+- F-75: the scalar extension at a `Vector` becomes a pointer to F-119; the body in the form's order, "It builds P-45" with its subject.
+- F-119: the `Matrix` four raise `CastError` at a program's own number type (R-1356); "and also by" for the bounds of `MIN` and `MAX`.
+- F-136: the `ZZ32` exception to a death that no longer happens goes; R-1354, an inherited generic arm beside an object's plain method; the arms that run before the limits.
+- F-151: its count of eight goes; F-119 holds the sixteen.
+- F-264: eighteen operators cast, the eight `Matrix` scalar operators among them; the walk test's claim kept to the first ten; R-1356.
+- F-273: the compiled dispatcher's sentence goes (F-136 holds it); "It builds P-48" with its subject, after the defect; the evidence's kind stated.
+- F-277: takes F-454 whole, its claim, example, limit and test; the opening covers the empty meet; the body in the form's order.
+- F-282: the cover forces equal return types; its limit at static parameters says it is read in the code.
+- F-317: the block is sixteen declarations, its comment as rewritten in December 2026 (`87057ad27f`).
+- F-349: walk's choice with coercion compares the declarations' instances, not their declared types, so a generic declaration ties with a narrower one, an open defect (the C5 probe's draft row); the specification's choice only where no declaration is generic.
+- F-365: the fork K1 and queue item 648 marker goes, settled by the team's text; "It builds P-51" in its place; R-1009's exception from its row.
+- F-370: R-1032's repair the curator's to decide.
+- F-376: R-699's message and the closed rows as handles go; two limits read in the code: an arm whose return type names its trait's static parameters, and an arm's own `bool` or `opr` parameter.
+- F-378: "Still failing:" becomes "Limits:".
+- F-433: R-1358, a dotted call's written static argument that walk runs without reading the bounds.
+- F-436: the override bridge through a later supertrait goes, no limit since R-1281's fix (F-455).
+- F-443: the rows' messages and causes go (R-1357, R-1352, R-1279, R-1280, R-1277, R-995); each keeps its symptom.
+- F-449: R-1054's repair goes to history; the run with the verifier on bounded by its commit.
+- F-450: the walls one behind another; past them a copy reached the mask, and whether a run passes it is not measured.
+- F-451: the matrix's load points to F-453; `scale` with its own evidence; "dies at run time" for R-1171 and R-1173.
+- F-452: the plan, the queue item and the status leave the limits; walk's internal error and the compiled death at R-1173; line spans cut.
+- F-453: R-1353's cause and the line span cut.
+- F-454: merged into F-277.
+- F-455: the line span cut; the bounds' reason a pointer to P-45.
+- P-45: its list of walk's departures gains walk's comparison of instances among declarations that apply only with coercion; decision unchanged.
