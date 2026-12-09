@@ -8,7 +8,11 @@
 
 **Write this note and the held list in the register:** short sentences, active voice, a person or a named thing as the subject. No Claudisms: no clause that makes a thing the subject of an abstract verb, such as "whose report the record keeps". He bans that register (21:12 UTC).
 
-## Climb batch 39: run 1 landed; its landing steps run
+## Climb batch 39: run 2 (39b) launches
+
+- **Run 2 (39b), rungs S, N, W, B,** launched at 08:1x UTC on 2026-12-09 under his standing go, on `main`'s head after this note, base build `/home/user/fortress-base39b` at `ed7fe1a9a3` (the original trees are equal). Record amended for run 2 (`5aeb5fc461`, `f66b4a582b`), checked by the Fable 5.1 review (`42fed72b4c`, its section 6: R-1364 before R-1173 in S's order; R-1364's row cites `FortressLibrary.fss:4028` for `seq`, which is `:4060`, a note at the landing; R-1359 not yet in run 3's rung V). Block spliced (`62669e2205`); scenarios 0 problems. Price: about 6.7M written, 8 to 12.5 hours. The run's ID, args and check-ins: `<scratchpad>/batch39b/checkins.txt`. Check-ins armed to 17:39 UTC under run 1's text; they read the check-in file.
+
+## Climb batch 39: run 1 landed (done)
 
 - **Run 1 (39) landed** at `ed7fe1a9a3` (05:24:02 UTC on 2026-12-09), pushed with no hold; the gate green; all four rungs approved, no judge. Two VM restarts (00:26:05 and 04:37:03 UTC, no rollback) killed it; each time it was resumed with `resumeFromRunId` (the check-in file). The run's result: `/tmp/claude-0/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d/tasks/w88wglm8o.output`.
 - **The microGPT walk check:** C4 and the APL program 7 of 7; the Fable C5 stopped after 2 checks, "Ambiguous coercion" at `mr = 0 MAX m0`. Fixed at `53a5c5566e` (a merge of `probe-c5-max-2026-12-09`): C5's vocabulary drops its `MAX` at a matrix, which P-88 leaves to the library; no model line changed; `mg-run.sh` 7 of 7 for all three. Cause: walk compares the instances of declarations that apply with coercion, not their declared types, so the library's new sized-Matrix `MAX` (rung L) and C5's own tied; the defect is walk's and predates the batch. Its draft row is in the report's section 8 (`compile-ladder/plan-39/probes/c5-max/REPORT.md`), not filed; the review routes it.
