@@ -5709,7 +5709,11 @@ The implementations depart from the text in these further ways, each with its
 row of the revival's gap ledger: where a \KWD{nat} or \KWD{int}
 parameter of $2^{31}$ or more, other than one of a numeral type's four numbers,
 is used as a value, the interpreter makes it a \EXP{\mathbb{Z}64} (row~387),
-where the compiled path raises \TYP{IntegerOverflow}; and both
+where the compiled path raises \TYP{IntegerOverflow}; the interpreter leaves
+a numeral that is the body of a function expression with a declared return
+type at its default, so \EXP{\KWD{fn}\;(u\COLON\mathbb{Z}32)\COLON\mathbb{R}64
+\Rightarrow 8} answers the \EXP{\mathbb{Z}32} 8, where the compiled path
+answers the \EXP{\mathbb{R}64} (row~1384); and both
 leave an expression of numerals alone
 as written where the form of its result needs a prefix \EXP{-} or a \EXP{/}
 that its component writes nowhere (row~956).
