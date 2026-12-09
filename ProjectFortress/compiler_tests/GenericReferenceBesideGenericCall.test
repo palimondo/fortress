@@ -1,0 +1,6 @@
+# A generic function passed beside an argument that is a generic call type checks, its static arguments taken from the other argument's type, and the program runs with the values it asserts.
+tests=GenericReferenceBesideGenericCall
+typecheck
+link
+run
+run_out_contains=PASS

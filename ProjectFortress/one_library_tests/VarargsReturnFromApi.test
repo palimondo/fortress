@@ -1,0 +1,6 @@
+# Functions with a varargs parameter that leave out the return types their api gives compile under the one library's selection, run, and answer the api's types.
+tests=VarargsReturnFromApi
+compile
+link
+run
+run_out_contains=PASS

@@ -157,12 +157,11 @@ trait Decls { self: STypeChecker with Common =>
           val methods = inheritedMethods ++ dottedMethods
           method_checker = method_checker.extendWithListOfFunctions(methods)
           // Extend method checker with fields, over the methods: a naked
-          // reference to a field reads the field, not a getter of its name
+          // reference to a field reads the field, not a getter of its name;
+          // a field without a type has its initializer's
           method_checker = method_checker.extend(List[StaticParam](), params, None)
-          method_checker = decls.foldRight(method_checker)
-                                          { (d:Decl, c:STypeChecker) => d match {
-                                            case SVarDecl(_,lhs,_) => c.extend(lhs)
-                                            case _ => c } }
+          method_checker = Thunker.typedFields(field_checker, decls).foldRight(method_checker)
+                                          { (lhs:List[LValue], c:STypeChecker) => c.extend(lhs) }
           // Extend method checker with self
           selfType match {
             case Some(ty) =>
@@ -173,9 +172,13 @@ trait Decls { self: STypeChecker with Common =>
                                           // Methods get some extra vars in their declarations
                                           method_checker.check(d).asInstanceOf[Decl]
                                         case SVarDecl(_,lhs,_) =>
-                                          // Fields get to see earlier fields
+                                          // Fields get to see earlier fields, each with
+                                          // the type that its check gives it
                                           val newD = field_checker.check(d).asInstanceOf[Decl]
-                                          field_checker = field_checker.extend(lhs)
+                                          field_checker = field_checker.extend(newD match {
+                                            case SVarDecl(_, checked, _) =>
+                                              checked.filter(_.getIdType.isSome)
+                                            case _ => lhs.filter(_.getIdType.isSome) })
                                           newD
                                         case _ => checkerWSparams.check(d).asInstanceOf[Decl] } )
               SObjectDecl(info,

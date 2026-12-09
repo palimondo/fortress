@@ -1,0 +1,3 @@
+# A component that meets an api's narrower declaration by a generic one whose return type at the narrower one's instance is the same type compiles.
+tests=ExportCoverGenericSameReturn
+compile

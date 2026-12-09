@@ -1,0 +1,3 @@
+# The program whose field initializer reads an earlier field of its object, declared without a type, compiles and links.
+tests=XXXFieldInitializerReadsEarlierField
+link

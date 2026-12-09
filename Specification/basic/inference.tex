@@ -152,7 +152,9 @@ type, where the argument is itself a call with inferred static arguments, the
 parameter type at the argument's position of each declaration
 of the enclosing call in turn, instantiated, where that declaration has static
 parameters, by the arguments that are not so typed and by the expected type of
-the enclosing call alone, as described below.
+the enclosing call, and, where no declaration is then applicable, also by the
+types of the arguments so typed that are calls, as they are typed without an
+expected type, as described below.
 The expected type is used whether the call is written by tight juxtaposition,
 as \EXP{f(x)} (\secref{juxtameaning}), or by loose juxtaposition, as
 \EXP{f\;x}, or as a method invocation or an operator application.

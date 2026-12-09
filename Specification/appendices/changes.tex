@@ -2521,7 +2521,9 @@ accept with its arguments typed without an expected type, where the argument is
 itself a call with inferred static arguments, whose expected type is
 the parameter type at its position of each declaration of the enclosing call in
 turn, instantiated, where that declaration has static parameters, by the
-arguments not so typed and the expected type of the enclosing call; and a
+arguments not so typed and the expected type of the enclosing call, and, where
+no declaration is then applicable, also by the types of the arguments so typed
+that are calls, as they are typed without an expected type; and a
 paragraph after the list says that the enclosing call then invokes, of the
 declarations that are applicable to it with its arguments so typed and whose
 return types fit its expected type, the one more specific than every other on
@@ -4919,8 +4921,10 @@ where the component declares an exported function at its header, that
 declaration satisfies each exported function of its name that it covers.
 The cover drops an exported declaration only where its covering declaration
 answers a subtype of its own return type, as the return clause asks; where
-either declaration has static parameters, it asks only that the two satisfy
-the Return Type Rule.
+either declaration has static parameters, it reads the covering declaration's
+return type at the instance that the covered declaration's parameter types
+give it, and asks only that the two satisfy the Return Type Rule where it
+finds no such instance.
 A compiled call that names an exported declaration that the component meets
 only by a wider declaration names instead the exported declaration above it
 that no other covers, whose header the check asks of the component, and casts

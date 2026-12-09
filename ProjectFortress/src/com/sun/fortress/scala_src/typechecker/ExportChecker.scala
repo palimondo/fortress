@@ -42,6 +42,8 @@ import com.sun.fortress.repository.FortressRepository
 import com.sun.fortress.scala_src.nodes._
 import com.sun.fortress.scala_src.overloading.OverloadingOracle
 import com.sun.fortress.scala_src.types.TypeAnalyzer
+import com.sun.fortress.scala_src.types.TypeSchemaAnalyzer
+import com.sun.fortress.compiler.typechecker.StaticTypeReplacer
 import com.sun.fortress.scala_src.useful._
 import com.sun.fortress.scala_src.useful.Lists._
 import com.sun.fortress.scala_src.useful.Options._
@@ -628,13 +630,35 @@ object ExportChecker {
       returnBelow(ta, g, f)
 
   /* g's declared return type is a subtype of f's.  Where either has static
-   * parameters, whose return types name them, the cover keeps the Return Type
-   * Rule's clause alone.
+   * parameters, whose return types name them, g's return type is read at the
+   * instance of g that f's parameter types give it, with f's own static
+   * parameters in scope: so f[\T\](x: T): Object does not cover
+   * f(x: ZZ32): ZZ32, and f[\T\](x: T): T does.  Where no such instance is
+   * found, or it leaves a static parameter of g open in g's return type, the
+   * cover keeps the Return Type Rule's clause alone.
    */
   private def returnBelow(ta: TypeAnalyzer, g: JavaFunction, f: JavaFunction): Boolean =
-    if (!g.staticParameters.isEmpty || !f.staticParameters.isEmpty) true
+    if (!g.staticParameters.isEmpty || !f.staticParameters.isEmpty) returnBelowAtInstance(ta, g, f)
     else (toOption(g.getReturnType), toOption(f.getReturnType)) match {
       case (Some(rg), Some(rf)) => ta.lteq(rg, rf)
+      case _ => true
+    }
+
+  private def returnBelowAtInstance(ta: TypeAnalyzer, g: JavaFunction, f: JavaFunction): Boolean =
+    (STypesUtil.makeArrowFromFunctional(f, true), STypesUtil.makeArrowFromFunctional(g, true)) match {
+      case (Some(fa0), Some(ga0)) =>
+        def renamed(a: ArrowType) =
+          SNodeUtil.alphaRenameTypeSchema(a, ta.extend(STypesUtil.getStaticParams(a), None).env).asInstanceOf[ArrowType]
+        val (fa, ga) = (renamed(fa0), renamed(ga0))
+        val sa = new TypeSchemaAnalyzer()(ta)
+        sa.subEDsolution(sa.makeDomainWithSelfFromArrow(fa), sa.makeDomainWithSelfFromArrow(ga)) match {
+          case Some((_, args)) if args.size == STypesUtil.getStaticParams(ga).size =>
+            val rg = new StaticTypeReplacer(toJavaList(STypesUtil.getStaticParams(ga)), toJavaList(args)).
+              replaceIn(ga.getRange)
+            STypesUtil.hasInferenceVars(rg) ||
+              ta.extend(STypesUtil.getStaticParams(fa), None).lteq(rg, fa.getRange)
+          case _ => true
+        }
       case _ => true
     }
 

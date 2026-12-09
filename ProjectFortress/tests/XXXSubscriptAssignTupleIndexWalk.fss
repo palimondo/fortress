@@ -1,0 +1,21 @@
+(* A subscripted assignment m[i, j] := v passes (i, j) as the one index of a subscripted assignment operator whose one bracketed parameter is a pair, as the subscript m[i, j] passes it (subscripting.tex, section "Subscripted Assignment Operator Method Declarations"). *)
+component XXXSubscriptAssignTupleIndexWalk
+export Executable
+
+object Cells()
+    var last: ZZ32 = 0
+    opr[t: (ZZ32, ZZ32)]: ZZ32 = do (i, j) = t; last + 10 i + 100 j end
+    opr[t: (ZZ32, ZZ32)] := (e: ZZ32): () = do (i, j) = t; last := e + 10 i + 100 j end
+end
+
+run(): () = do
+    c = Cells()
+    i: ZZ32 = 5
+    j: ZZ32 = 6
+    c[i, j] := 7
+    assert(c.last, 657, "the write takes (i, j) as one index")
+    assert(c[0, 0], 657, "the read takes (0, 0) as one index")
+    println("PASS")
+end
+
+end
