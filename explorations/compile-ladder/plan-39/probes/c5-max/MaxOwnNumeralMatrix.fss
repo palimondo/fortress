@@ -1,0 +1,19 @@
+(* C5's shape: the program's own MAX between an RR64 and a sized Matrix of RR64, called with a numeral. *)
+component MaxOwnNumeralMatrix
+export Executable
+
+opr MAX[\nat r, nat c\](x: RR64, a: Matrix[\RR64,r,c\]): Matrix[\RR64,r,c\] = do
+    println("  (the program's own MAX ran)")
+    tabulatedMatrix(fn (i: ZZ32, j: ZZ32): RR64 => x MAX a[i,j], a)
+  end
+tabulatedMatrix[\nat r, nat c\](f: (ZZ32,ZZ32) -> RR64, a: Matrix[\RR64,r,c\]): Matrix[\RR64,r,c\] =
+    matrix[\RR64,r,c\]().tabulate(f)
+
+run(): () = do
+  m = matrix[\RR64,2,3\]().fill(-1.5)
+  m[0,1] := 2.5
+  r = 0 MAX m
+  println("0 MAX m: " r[0,0] " " r[0,1])
+end
+
+end

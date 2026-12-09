@@ -1,0 +1,15 @@
+(* No library operator: as CoercedTieBox, called with a numeral. *)
+component CoercedTieBoxNumeral
+export Executable
+
+object Box[\T\](v: T) end
+
+pick[\T extends Number\](x: T, b: Box[\T\]): String = "generic"
+pick(x: RR64, b: Box[\RR64\]): String = "plain"
+
+run(): () = do
+  b = Box[\RR64\](1.5)
+  println("pick(0, b), a numeral: " pick(0, b))
+end
+
+end

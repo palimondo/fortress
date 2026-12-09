@@ -20,7 +20,6 @@ opr ⊙⟦T extends { Number, MultiplicativeRing⟦T⟧ }, nat r, nat c⟧(a: Ma
 opr /⟦nat n⟧(a: Vector⟦RR64,n⟧, b: Vector⟦RR64,n⟧): Vector⟦RR64,n⟧ = tabulatedVector⟦RR64,n⟧(fn i ⇒ a[i] / b[i])
 opr +⟦nat n⟧(a: Vector⟦RR64,n⟧, x: RR64): Vector⟦RR64,n⟧ = each(fn e ⇒ e + x, a)
 opr -⟦nat n⟧(a: Vector⟦RR64,n⟧, x: RR64): Vector⟦RR64,n⟧ = each(fn e ⇒ e - x, a)
-opr MAX⟦nat r, nat c⟧(x: RR64, a: Matrix⟦RR64,r,c⟧): Matrix⟦RR64,r,c⟧ = each(fn e ⇒ x MAX e, a)
 opr √⟦nat n⟧(a: Vector⟦RR64,n⟧): Vector⟦RR64,n⟧ = each(fn e ⇒ √e, a)
 exp⟦nat n⟧(a: Vector⟦RR64,n⟧): Vector⟦RR64,n⟧ = each(fn e ⇒ exp e, a)
 log⟦nat n⟧(a: Vector⟦RR64,n⟧): Vector⟦RR64,n⟧ = each(fn e ⇒ log e, a)

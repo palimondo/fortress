@@ -21,7 +21,6 @@ opr ⊙⟦T extends { Number, MultiplicativeRing⟦T⟧ }, nat r, nat c⟧(a: Ma
 opr /⟦nat n⟧(a: Vector⟦RR64,n⟧, b: Vector⟦RR64,n⟧): Vector⟦RR64,n⟧
 opr +⟦nat n⟧(a: Vector⟦RR64,n⟧, x: RR64): Vector⟦RR64,n⟧
 opr -⟦nat n⟧(a: Vector⟦RR64,n⟧, x: RR64): Vector⟦RR64,n⟧
-opr MAX⟦nat r, nat c⟧(x: RR64, a: Matrix⟦RR64,r,c⟧): Matrix⟦RR64,r,c⟧
 opr √⟦nat n⟧(a: Vector⟦RR64,n⟧): Vector⟦RR64,n⟧
 exp⟦nat n⟧(a: Vector⟦RR64,n⟧): Vector⟦RR64,n⟧
 log⟦nat n⟧(a: Vector⟦RR64,n⟧): Vector⟦RR64,n⟧
