@@ -5712,3 +5712,215 @@ seq,utc,commit,ledger_rows,ledger_chars,facts_chars,positions_chars,index_chars,
 5710,2026-12-08 11:55:45Z,f43e5fd01,1330,1002298,469676,122223,427922,1005055,469826,122290,428045,,"fortress-repo: climb batch 38c's landing, the area parts brought in line"
 5711,2026-12-08 12:00:45Z,657ea59a3,1330,1002298,469676,122223,427922,1005055,469826,122290,428045,,fortress-repo: the cold read of climb batch 38c's landing
 5712,2026-12-08 12:13:09Z,d6603502e,1330,1002298,469676,122223,427922,1005055,469826,122290,428045,,"Climb batch 38c's skill update after its landing: the writer's tasks and reports, the cold read, and the orientation upd"
+5713,2026-12-08 12:15:15Z,2c836a453,1330,1002298,469676,122223,427922,1005055,469826,122290,428045,,"After climb batch 38c's landing: the orientation's regression cases 21 and 22, case 21's Skill line corrected to the ins"
+5714,2026-12-08 12:15:35Z,48bdd552e,1330,1002298,469676,122223,427922,1005055,469826,122290,428045,,"Revival page: where it stands at the landing of climb batch 38c, the record chart regenerated"
+5715,2026-12-08 12:17:11Z,690f0eaa6,1330,1002298,469676,122223,427922,1005055,469826,122290,428045,,"Boot note: climb batch 38c's landing done, the revival page republished by hand, item 634 open while he gets the whole p"
+5716,2026-12-08 12:27:14Z,1edad3218,1330,1002298,469676,122223,427922,1005055,469826,122290,428045,,"Batch workflow: the test before an item reaches the curator, a rung priced by its rows, a home for each new row, and a d"
+5717,2026-12-08 12:39:15Z,d47293ff7,1330,1002298,469676,122223,428345,1005055,469826,122290,428468,,"Plan 39 probe: the compiled ladder run again on 690f0eaa69, climb batch 38c's landed tree, by plan-38's ladder.sh on cli"
+5718,2026-12-08 12:39:56Z,011cef8a0,1330,1002298,469676,122223,428345,1005055,469826,122290,428468,,Boot note: the ladder's result and climb batch 39's base build; two commits wait on his word to push
+5719,2026-12-08 12:52:59Z,10685ce2a,1330,1002298,469676,122223,428345,1005055,469826,122290,428468,,Boot note: the batch tools' commit pushed at his word
+5720,2026-12-08 13:01:01Z,dbb28bae0,1330,1002298,469676,122223,428345,1005055,469826,122290,428468,,"Record-landing workflow: the Land, Push and revival page stages push the three refs with the committing part's one atomi"
+5721,2026-12-08 13:08:54Z,6955dd6de,1330,1002298,469676,122223,428345,1005055,469826,122290,428468,,"Settings: an allow rule for the atomic push with its exit code, '; echo rc=$?', and for the echo alone, at the curator's"
+5722,2026-12-08 13:09:34Z,d77cafcf1,1330,1002298,469676,122223,428345,1005055,469826,122290,428468,,"Boot note: the push form settled with him, the skill writer in flight, the check of the allow entries after the next res"
+5723,2026-12-08 13:16:15Z,5c43ceba3,1330,1002298,469676,122223,428345,1005055,469826,122290,428468,,"The batch and landing workflows push with the bare atomic command again, at the curator's word that the echo form is onl"
+5724,2026-12-08 14:51:26Z,84f71ad04,1330,1002298,469676,122223,428345,1005055,469826,122290,428468,,"Boot note: climb batch 39's planner ask as it stood at 13:10 UTC, R-1173's move out of phase 5 pending his answer, the a"
+5725,2026-12-08 15:24:03Z,e31183b2b,1330,1002298,469676,122223,428345,1005055,469826,122290,428468,,"Held list and boot note: his rule that he says when to launch climb batch 39's planner, and no ask for it during the arr"
+5726,2026-12-08 15:36:20Z,859a168d7,1330,1002298,469676,122223,428345,1005055,469826,122290,428468,,"Boot note: the probe of the hyperparameters as static parameters, launched at his ask"
+5727,2026-12-08 15:36:29Z,11e15efb2,1330,1002298,469676,122223,428345,1005055,469826,122290,428468,,Boot note: the probed route marked as the coordinator's proposal
+5728,2026-12-08 15:57:14Z,555a0d248,1330,1002298,469676,122223,428345,1005055,469826,122290,428468,,"Boot note: his direction toward a canonical Fortress form of microGPT, the probe's added question, the two scouts"
+5729,2026-12-08 16:03:31Z,a649fff6d,1330,1002298,469676,122223,428702,1005055,469826,122290,428825,,"Review note: the genesis of C4's flat layout, a scout's cited trace, for the curator's canonical-form direction"
+5730,2026-12-08 16:05:36Z,f46bd3f04,1330,1002298,469676,122223,428702,1005055,469826,122290,428825,,Boot note: the quota plan for today and the three workers launched on owed work
+5731,2026-12-08 16:09:57Z,593016905,1330,1002298,469676,122223,428702,1005055,469826,122290,428825,,Merge branch 'skills-2026-12-08'
+5732,2026-12-08 16:13:47Z,fa5e4b8cc,1330,1002298,469676,122223,428702,1005055,469826,122290,428825,,"Pages: the changes page's source at version 12 (change 266: the push of main as a Bash call of its own, ad77bca4fd and 1"
+5733,2026-12-08 16:14:13Z,7abca9910,1330,1002298,469676,122223,428702,1005055,469826,122290,428825,,Boot note: the page of fortress-repo changes at version 12
+5734,2026-12-08 16:17:16Z,5bce315fa,1330,1002298,469676,122223,429241,1005055,469826,122290,429364,,"Review note: the sweep of the record's open-choice markers, 2026-12-08: 63 choices, 44 settled (10 by the morning's tria"
+5735,2026-12-08 16:17:35Z,8d402f049,1330,1002298,469676,122223,429241,1005055,469826,122290,429364,,Boot note: his word on the page's change 266
+5736,2026-12-08 16:17:54Z,54fcc83e7,1330,1002298,469676,122223,429241,1005055,469826,122290,429364,,Boot note: the markers sweep's result and the owed application
+5737,2026-12-08 16:20:42Z,48e9c5919,1333,1005523,469676,122223,429241,1008282,469826,122290,429364,,"Plan 39 probe, owed rows: the ladder's two generic ^T from an api are no gap, R-1323 closed, R-1332, R-1333 and R-1334 f"
+5738,2026-12-08 16:22:40Z,47890c4b9,1333,1005523,469676,122223,429241,1008282,469826,122290,429364,,"Plan 39 probe: the owed rows' report, saved by the coordinator from the worker's message (the harness refused the worker"
+5739,2026-12-08 16:23:15Z,10c8f451a,1333,1005523,469676,122223,429241,1008282,469826,122290,429364,,"Boot note: the owed rows' result, the record worker launched, two points for the skill writer"
+5740,2026-12-08 16:23:22Z,88476851e,1333,1005523,469676,122223,429241,1008282,469826,122290,429364,,Boot note: the record worker's launch time corrected
+5741,2026-12-08 16:27:04Z,3c286c5c7,1333,1005523,469676,122223,429241,1008282,469826,122290,429364,,"Boot note: the static-hyperparameters probe's result, the row-number collision to fix at its merge, the infinity check o"
+5742,2026-12-08 16:32:21Z,cf1dc349d,1333,1005523,469676,122223,429241,1008282,469826,122290,429364,,Boot note: his word on the page's change 42
+5743,2026-12-08 16:41:15Z,afa2775d4,1333,1005849,476775,122223,429241,1008610,476932,122290,429364,,"Record: the open-markers sweep applied, and the owed-rows probe's facts"
+5744,2026-12-08 16:41:21Z,503a3f801,1333,1005849,476775,122223,429241,1008610,476932,122290,429364,,"PLAN: the ladder's two generic ^T from an api dropped (no gap), lines for R-1332, R-1333, R-1334 and R-980"
+5745,2026-12-08 16:43:09Z,0f9fe74b1,1333,1005849,476775,122223,429241,1008610,476932,122290,429364,,"Held list: his page comment on change 59, the code font and the folds"
+5746,2026-12-08 16:47:15Z,8240f0df2,1337,1010194,476775,122223,429241,1012955,476932,122290,429364,,"Plan 39 probe, static hyperparameters, merged onto main with its rows renumbered"
+5747,2026-12-08 16:49:05Z,9c2380112,1337,1010194,481838,122223,429241,1012955,482009,122290,429364,,"Record: the static-hyperparameters probe's facts, and the review queue's items 212 and 621 name their entries"
+5748,2026-12-08 16:49:55Z,1a06e1754,1337,1010194,481838,122223,429241,1012955,482009,122290,429364,,"Ladder script: link, not compile, so the component behind an imported api is compiled too; boot note: the probe merged, "
+5749,2026-12-08 16:51:34Z,a0cfc6672,1337,1010194,481838,122223,429241,1012955,482009,122290,429364,,"fortress-repo, records: a draft row from a run on another commit is run again on the tree before it is filed"
+5750,2026-12-08 16:51:34Z,06a75965c,1337,1010194,481838,122223,429241,1012955,482009,122290,429364,,coordinator: a wall enters PLAN once a run reduces it to its cause; an Agent-tool worker's report in its final message
+5751,2026-12-08 16:57:54Z,979ac7479,1337,1010194,481838,122223,429241,1012955,482009,122290,429364,,fortress-repo and coordinator: the cold read's flags on the three rules of 2026-12-08
+5752,2026-12-08 17:10:17Z,60b1eee98,1337,1010194,481838,122223,429241,1012955,482009,122290,429364,,"Pages: the changes page at version 13 (changes 42 and 266 read and removed; change 267, a draft row run again on the wor"
+5753,2026-12-08 17:11:00Z,26ad1648a,1337,1010194,481838,122223,429241,1012955,482009,122290,429364,,Boot note: both skill pages' new versions
+5754,2026-12-08 17:18:11Z,0926c1100,1337,1010194,481838,122223,429241,1012955,482009,122290,429364,,"Page of skill drafts, version 52: the landing intro cut from ten paragraphs to a short list, at his page comment"
+5755,2026-12-08 17:19:09Z,4d479cf63,1337,1010194,481838,122223,429241,1012955,482009,122290,429364,,"Held list: the drift analysis of the change records and the form proposed, change 98 sent to the writer"
+5756,2026-12-08 17:28:53Z,d50118eda,1337,1010194,481838,122223,429241,1012955,482009,122290,429364,,"Merge branch 'skills-2026-12-08': changes 97 and 98 rewritten at his page comments, after their cold reads"
+5757,2026-12-08 17:29:31Z,a1d89e26a,1337,1010194,481838,122223,429241,1012955,482009,122290,429364,,"Changes 97 and 98 rewritten at his page comments and folded into their items (page of skill drafts, version 53); their h"
+5758,2026-12-08 17:35:09Z,f85b60573,1337,1010194,481838,122223,429241,1012955,482009,122290,429364,,"Boot note: the skill drafts page at version 53, his approval of 97 to 100, 101 in rewrite"
+5759,2026-12-08 17:38:29Z,fe9a5da81,1337,1010194,481838,122223,429241,1012955,482009,122290,429364,,Held list: his question on the skills' register regression
+5760,2026-12-08 17:40:04Z,f7a7d311f,1337,1010194,481838,122223,429241,1012955,482009,122290,429364,,"Merge branch 'skills-2026-12-08': changes 101 and 102 in ASD-STE100 at his page comments, after their cold read"
+5761,2026-12-08 17:40:28Z,b88851002,1337,1010194,481838,122223,429241,1012955,482009,122290,429364,,"Page of skill drafts, version 54: changes 101 and 102 rewritten in ASD-STE100 and folded"
+5762,2026-12-08 17:47:17Z,5cbdc579f,1337,1010194,481838,122223,429241,1012955,482009,122290,429364,,"Held list: his rule, concise and precise, no repeated sentence frame"
+5763,2026-12-08 17:47:25Z,5da5c7dca,1337,1010194,481838,122223,429241,1012955,482009,122290,429364,,Held list: his rule and the coordinator's reading of it marked apart
+5764,2026-12-08 17:49:46Z,8ba7db7de,1337,1010194,481838,122223,429241,1012955,482009,122290,429364,,"Merge branch 'skills-2026-12-08': changes 100 and 101 at his page comments, after their cold reads"
+5765,2026-12-08 17:50:17Z,0f17a19d3,1337,1010194,481838,122223,429241,1012955,482009,122290,429364,,"Page of skill drafts, version 55: changes 100 and 101 folded at his comments"
+5766,2026-12-08 17:52:23Z,b06c43cdf,1337,1010194,481838,122223,429241,1012955,482009,122290,429364,,"coordinator, delegating: change 102's last sentence, the reason stated plainly"
+5767,2026-12-08 17:52:49Z,e8590a01e,1337,1010194,481838,122223,429241,1012955,482009,122290,429364,,"Page of skill drafts, version 56: change 102's last sentence"
+5768,2026-12-08 17:54:08Z,c22e72d20,1337,1010194,481838,122223,429241,1012955,482009,122290,429364,,"Merge branch 'skills-2026-12-08': change 102's reason, workers work for you"
+5769,2026-12-08 17:54:18Z,dfea61c05,1337,1010194,481838,122223,429241,1012955,482009,122290,429364,,"Page of skill drafts, version 57: change 102's reason"
+5770,2026-12-08 17:55:43Z,c878c345e,1337,1010194,481838,122223,429241,1012955,482009,122290,429364,,"coordinator, delegating: change 102's reason, a commit is menial work that you delegate"
+5771,2026-12-08 17:56:07Z,9fb0012ca,1337,1010194,481838,122223,429241,1012955,482009,122290,429364,,"Page of skill drafts, version 58: change 102's reason, a commit is menial work"
+5772,2026-12-08 17:56:49Z,c43b33d48,1337,1010194,481838,122223,429657,1012955,482009,122290,429780,,"Review note: the skills' register regression traced, with its scripts"
+5773,2026-12-08 17:57:11Z,6f9d31b9c,1337,1010194,481838,122223,429657,1012955,482009,122290,429780,,Held list: the register trace done and its three actions
+5774,2026-12-08 17:58:23Z,fe1774c63,1337,1010194,481838,122223,429657,1012955,482009,122290,429780,,"Boot note rewritten whole for his compaction, in the register"
+5775,2026-12-08 17:59:37Z,23e7e0ead,1337,1010194,481838,122223,429657,1012955,482009,122290,429780,,Merge branch 'skills-2026-12-08': change 102's bullet written fresh from his words
+5776,2026-12-08 17:59:47Z,1cca59c32,1337,1010194,481838,122223,429657,1012955,482009,122290,429780,,"Page of skill drafts, version 59: change 102 written fresh; boot note to match"
+5777,2026-12-08 18:09:13Z,2ba5fcf74,1337,1010194,481838,122223,429657,1012955,482009,122290,429780,,"Boot note: his clearing of 97 to 102, change 103 in rewrite"
+5778,2026-12-08 18:13:38Z,b6df54007,1337,1010194,481838,122223,429988,1012955,482009,122290,430111,,The array discussion's state written for the session after a clear; boot note points to it
+5779,2026-12-08 18:13:51Z,9c68b1860,1337,1010194,481838,122223,429988,1012955,482009,122290,430111,,Boot note: what to check if a clear kills the two running workers
+5780,2026-12-08 18:14:21Z,e57b24232,1337,1010194,481838,122223,429988,1012955,482009,122290,430111,,"skills-lint.py: a register set on new sentences, --since, --stats, --self-test"
+5781,2026-12-08 18:14:45Z,25f86eaa8,1337,1010194,481838,122223,429988,1012955,482009,122290,430111,,Merge branch 'skills-2026-12-08': change 103 written fresh in the register at his page comment
+5782,2026-12-08 18:15:01Z,7d565eb35,1337,1010194,481838,122223,429988,1012955,482009,122290,430111,,"Page of skill drafts, version 60: change 103 folded; boot note to match"
+5783,2026-12-08 18:15:11Z,1a4ca699f,1337,1010194,481838,122223,429988,1012955,482009,122290,430111,,"Boot note: both workers ended, the register check landed, its two owed brief changes"
+5784,2026-12-08 18:29:58Z,5a8b89338,1337,1010194,481838,122223,429988,1012955,482009,122290,430111,,"The array discussion: the probe's size cost, and his point that a binding takes its type from the call"
+5785,2026-12-08 18:31:48Z,33890d076,1337,1010194,481838,122223,429988,1012955,482009,122290,430111,,Boot note: the C5 draft worker launched at his ask
+5786,2026-12-08 18:34:48Z,d68d5a6ca,1337,1010194,481838,122223,429988,1012955,482009,122290,430111,,"The array note and the boot note: his goal for C5, the hunt for the gaps that block the most concise canonical Fortress"
+5787,2026-12-08 18:50:35Z,1ff2fd9c4,1337,1010194,481838,122223,429988,1012955,482009,122290,430111,,"Boot note: the VM restart at 18:20 UTC, the next process stop"
+5788,2026-12-08 19:04:15Z,d65796916,1337,1010194,481838,122223,429988,1012955,482009,122290,430111,,"The array note: his questions on what sizes buy and on split weights, the answer given"
+5789,2026-12-08 19:04:48Z,d02a97087,1337,1010194,481838,122223,429988,1012955,482009,122290,430111,,"Array note and boot note: the C5 worker also writes a split-weights variant, at his ask"
+5790,2026-12-08 19:21:37Z,18a5acb7b,1337,1010194,481838,122223,429988,1012955,482009,122290,430111,,"Array note and boot note: the C5 worker also tries a hybrid variant, at his ask"
+5791,2026-12-08 19:34:59Z,daa0a49c5,1337,1010194,481838,122223,429988,1012955,482009,122290,430111,,"Climb batch 39: the planner's brief, at his go; the boot note and the array note to match"
+5792,2026-12-08 19:40:02Z,e3afb5cf7,1337,1010194,481838,122223,429988,1012955,482009,122290,430111,,"Climb batch 39's brief: no timing against Java, at his word"
+5793,2026-12-08 19:44:08Z,08fc42ed2,1337,1010194,481838,122223,429988,1012955,482009,122290,430111,,"Climb batch 39's brief: no separate milestone tests, at his word"
+5794,2026-12-08 19:45:05Z,2469cae74,1337,1010194,481838,122223,429988,1012955,482009,122290,430111,,"PLAN: phase 4's step 2 names climb batch 39's target at his go of 19:33 UTC, R-1173 moved into it from step 3 and phase "
+5795,2026-12-08 19:47:52Z,ebf6e88ac,1342,1015029,481838,122223,429988,1017792,482009,122290,430111,,"Merge branch 'c5-draft-2026-12-08': C5, microGPT with its sizes in its types, in three variants, and its gaps (R-1339 to"
+5796,2026-12-08 19:49:12Z,5c1bf3021,1342,1015029,481838,122223,430387,1017792,482009,122290,430510,,C5's report saved from the worker's final message; INDEX line; boot note to match
+5797,2026-12-08 19:51:31Z,828a2fda8,1342,1015029,481838,122223,430387,1017792,482009,122290,430510,,The array note: C5's end and its rows sent to climb batch 39's planner
+5798,2026-12-08 19:59:23Z,3f0c210d8,1342,1015029,481838,122223,430387,1017792,482009,122290,430510,,"C5 with Fable: the brief of a Fable 5.2 worker, at his ask"
+5799,2026-12-08 19:59:38Z,3517ee695,1342,1015029,481838,122223,430387,1017792,482009,122290,430510,,"Boot note: C5 with Fable 5.2 running, at his ask"
+5800,2026-12-08 20:05:19Z,068cffe8b,1342,1015029,481838,122223,430387,1017792,482009,122290,430510,,Held list: his rule that a worker writes its report to a file and commits it; the Fable brief's changes after launch
+5801,2026-12-08 20:12:31Z,5e75fb2ee,1342,1015029,481838,122223,430387,1017792,482009,122290,430510,,"Boot note: the investigation of the report-file refusal, at his ask"
+5802,2026-12-08 20:12:43Z,e83fd504d,1342,1015029,481838,122223,430749,1017792,482009,122290,430872,,"Climb batch 39's record and generator: two runs, G, P, L and K on the base, S on run 1's landed tree; the seven target r"
+5803,2026-12-08 20:13:18Z,2d090a2e4,1342,1015029,481838,122223,430749,1017792,482009,122290,430872,,Boot note: three owed probes running
+5804,2026-12-08 20:14:35Z,6ad79954d,1342,1015029,481838,122223,431085,1017792,482009,122290,431208,,Climb batch 39: the Fable review's brief; INDEX line for the Fable C5 brief
+5805,2026-12-08 20:15:18Z,7783d34f4,1342,1015029,481838,122223,431085,1017792,482009,122290,431208,,"Boot note: the planner ended, the Fable review running, the investigation split into a Sonnet scout and an Opus report a"
+5806,2026-12-08 20:25:59Z,d322cf1de,1342,1015029,481838,122223,431085,1017792,482009,122290,431208,,"Evidence: the refusal of report files by subagents, 186 refusals from 2026-09-20, the text in the Claude Code binary, th"
+5807,2026-12-08 20:26:39Z,8cf259730,1342,1015029,481838,122223,431085,1017792,482009,122290,431208,,"The report-file refusal: the Opus analyst's brief, on the Sonnet scout's evidence"
+5808,2026-12-08 20:29:14Z,61d7e4b29,1344,1017328,481838,122223,431085,1020091,482009,122290,431208,,"Plan 39's three owed probes: infinity under the fold, wildcard bindings compiled, R-834's method half"
+5809,2026-12-08 20:29:56Z,680305d01,1344,1017328,481929,122223,431085,1020091,482100,122290,431208,,"F-369: the pass after the owed probes, R-1344 and R-1345; boot note to match"
+5810,2026-12-08 20:32:13Z,f3a8804f3,1344,1017328,481929,122223,431577,1020091,482100,122290,431700,,"The report-file refusal: the analysis, root cause and the coordinator bullet's wording"
+5811,2026-12-08 20:35:13Z,6e351247c,1344,1017328,481929,122223,431577,1020091,482100,122290,431700,,"Skills: a worker writes its report to a file, commits it, and runs as a headless session"
+5812,2026-12-08 20:40:51Z,a8bb299b2,1344,1017328,481929,122223,431577,1020091,482100,122290,431700,,Skills: the cold read's flags on the report-file rule
+5813,2026-12-08 20:41:49Z,441f987f4,1344,1017328,481929,122223,431577,1020091,482100,122290,431700,,"Boot note: the report-file rule landed, the ask on Workflow agents open, the page update running"
+5814,2026-12-08 20:41:55Z,db1717be6,1344,1017328,481929,122223,432652,1020091,482100,122290,432775,,"Climb batch 39's record checked before its launch: the Fable review, about twenty corrections in place, fork L1's refusa"
+5815,2026-12-08 20:41:56Z,1ad182072,1344,1017328,481929,122223,432652,1020091,482100,122290,432775,,"Held list: his rule on report files is in the skills (6e351247cd, a8bb299b2e)"
+5816,2026-12-08 20:48:20Z,d5fdc56f6,1344,1017328,481929,122223,432652,1020091,482100,122290,432775,,"Pages: skill drafts at version 61, fortress-repo changes at version 14"
+5817,2026-12-08 20:48:45Z,2a6ea79dc,1344,1017328,481929,122223,432652,1020091,482100,122290,432775,,"Boot note: the pages updated, the planner amending batch 39 for his list beside the target"
+5818,2026-12-08 20:56:35Z,83c7005ae,1344,1017328,481929,122223,432652,1020091,482100,122290,432775,,Boot note: his decision that workers write report files with Bash
+5819,2026-12-08 20:59:15Z,a96ab092f,1344,1017328,481929,122223,432652,1020091,482100,122290,432775,,"Merge branch 'skills-2026-12-08': a worker writes its report file with Bash, at his decision; the cold read's flags fixe"
+5820,2026-12-08 21:04:23Z,b7a77908b,1344,1017328,481929,122223,432652,1020091,482100,122290,432775,,"Pages: skill drafts at version 62, fortress-repo changes at version 15"
+5821,2026-12-08 21:05:01Z,460e939dd,1344,1017328,481929,122223,432652,1020091,482100,122290,432775,,"The time of his Bash decision: 20:55 UTC, not 21:0x, in the sources lines, the page sources and the boot note"
+5822,2026-12-08 21:11:56Z,82d8062dc,1344,1017328,481929,122223,432652,1020091,482100,122290,432775,,"Merge branch 'c5-fable-2026-12-08': C5 with Fable 5.2, the shortest canonical microGPT so far, its principles and gaps"
+5823,2026-12-08 21:12:09Z,250f9e28c,1344,1017328,481929,122223,432652,1020091,482100,122290,432775,,Boot note: C5 with Fable ended and merged
+5824,2026-12-08 21:14:14Z,35815f575,1344,1017328,481929,122223,432652,1020091,482100,122290,432775,,"Skills: plain words in today's report-file bullets, at the curator's word"
+5825,2026-12-08 21:18:23Z,128c920a0,1344,1017328,481929,122223,432831,1020091,482100,122290,432954,,"Climb batch 39's record amended for his list beside the target: four runs, runs 2 to 4 take the numerals, the transactio"
+5826,2026-12-08 21:19:00Z,fb71f3ce8,1344,1017328,481929,122223,432831,1020091,482100,122290,432954,,"Boot note: climb batch 39's record amended to four runs, the Fable review on the amendment"
+5827,2026-12-08 21:30:21Z,8328d4104,1344,1017328,481929,122223,432831,1020091,482100,122290,432954,,Boot note: his word that change 148 alone can leave the page
+5828,2026-12-08 21:33:10Z,14c0dfacd,1344,1017328,481929,122223,432831,1020091,482100,122290,432954,,"Climb batch 39's amendment checked: the Fable review's section on runs 2 to 4, twelve corrections of the record in place"
+5829,2026-12-08 21:33:59Z,748e7605d,1344,1017328,481929,122223,432831,1020091,482100,122290,432954,,"Review queue: item 648, fork K1 of climb batch 39 (R-1339) at its default"
+5830,2026-12-08 21:34:55Z,0b95e98a6,1344,1017328,481929,122223,432831,1020091,482100,122290,432954,,Boot note rewritten whole before the compaction: climb batch 39 ready to launch at his reset and go
+5831,2026-12-08 21:35:06Z,707a04d08,1344,1017328,481929,122223,432831,1020091,482100,122290,432954,,"The time of his comment on the Claudism: 21:12 UTC, not 21:2x, in the sources lines and the boot note"
+5832,2026-12-08 21:39:55Z,bb7c335a6,1344,1017328,481929,122223,432831,1020091,482100,122290,432954,,"Boot note: the batch's journal fallback being removed before the launch, at his word"
+5833,2026-12-08 21:58:50Z,346449d18,1344,1017328,481929,122223,432831,1020091,482100,122290,432954,,Batch script: the journal fallback removed; a rung whose branch lacks its REPORT.md or record.md is run again as a worke
+5834,2026-12-08 21:59:56Z,181c45215,1344,1017328,481929,122223,433374,1020091,482100,122290,433497,,"The batch fallback's removal: the report, with its INDEX line"
+5835,2026-12-08 22:00:29Z,888ded349,1344,1017328,481929,122223,433374,1020091,482100,122290,433497,,Boot note: the batch fallback removed; the Fable C5 page being built
+5836,2026-12-08 22:05:09Z,fc45a9ec9,1344,1017328,481929,122223,433374,1020091,482100,122290,433497,,"The page ""C5 by Fable"": Fable's MicroGpt.fss whole, in the walk-through's three notations"
+5837,2026-12-08 22:05:25Z,fb7cd1d1e,1344,1017328,481929,122223,433374,1020091,482100,122290,433497,,Boot note: the Fable C5 page published
+5838,2026-12-08 22:10:36Z,ce0a6027e,1344,1017328,481929,122223,433374,1020091,482100,122290,433497,,"PLAN, phase 5: C5, its two drafts, the Fable form in the walk check, and his answers it waits on"
+5839,2026-12-08 22:11:48Z,c5200714f,1344,1017328,481929,122223,433374,1020091,482100,122290,433497,,"The cold-read brief: the register's breaks that the lint cannot find, with the curator's examples; the lint with --since"
+5840,2026-12-08 22:11:55Z,6bb78579e,1344,1017328,481929,122223,433374,1020091,482100,122290,433497,,Boot note: the cold-read brief's owed fix done (c5200714fb)
+5841,2026-12-08 22:18:31Z,6dd15eea0,1344,1017328,481929,122223,433374,1020091,482100,122290,433497,,"PLAN: the Fable C5's check treated as C4's and the APL program's, at his word"
+5842,2026-12-08 22:29:19Z,286c26f54,1344,1017328,481929,122223,433374,1020091,482100,122290,433497,,The Fable C5 check's brief saved for a relaunch after a clear
+5843,2026-12-08 22:29:36Z,1abe988dc,1344,1017328,481929,122223,433374,1020091,482100,122290,433497,,"Boot note for his clear: the C5 check worker to wait for, three light tasks beside the batch"
+5844,2026-12-08 22:31:57Z,1542b9678,1344,1017328,481929,122223,433374,1020091,482100,122290,433497,,Boot note: two of the three side tasks running before his clear
+5845,2026-12-08 22:33:24Z,8def37eda,1346,1019211,481929,122223,433374,1021988,482100,122290,433497,,"Gap ledger: rows 1346, 1347 from the run-c5 Fable drafts D2, D3; R-24 gains D1's compiled run"
+5846,2026-12-08 22:33:34Z,5289699e5,1346,1019211,481929,122223,433374,1021988,482100,122290,433497,,"Climb batch 40's first two probes: the walls behind batch 39, and R-1172's loaders, at his ask"
+5847,2026-12-08 22:33:51Z,63ff20b50,1346,1019211,481929,122223,433374,1021988,482100,122290,433497,,Boot note: probes A and B for climb batch 40 running; the draft rows filed
+5848,2026-12-08 22:34:29Z,fdf26a6c0,1346,1019211,481929,122223,433374,1021988,482100,122290,433497,,"The Fable C5's quick check in the microGPT walk check: run in place, the third program of mg-run.sh, counted as C4's and"
+5849,2026-12-08 22:35:26Z,b11a3f4f4,1346,1019211,481929,122223,433374,1021988,482100,122290,433497,,"Boot note: the Fable C5 in the walk check, the ask on P-30's minute, the writer on the model programs"
+5850,2026-12-08 22:36:19Z,40efafc92,1347,1020351,482032,122223,433374,1023128,482203,122290,433497,,"Gap ledger: R-834's method half split off as R-1348; F-63, F-294 and Appendix I's Effect cite it"
+5851,2026-12-08 22:36:46Z,af0ec6f5f,1347,1020351,482032,122223,433374,1023128,482203,122290,433497,,PLAN: R-1348 beside R-834 after the split; the old line in PLAN-history
+5852,2026-12-08 22:36:53Z,009273adb,1347,1020351,482032,122223,433374,1023128,482203,122290,433497,,Boot note: R-834's split done
+5853,2026-12-08 22:37:14Z,16a370daf,1347,1020351,482032,122223,433374,1023128,482203,122290,433497,,Boot note: the model-program change in cold read; one sentence waits for his yes
+5854,2026-12-08 22:38:49Z,88bd2c19d,1347,1020351,482032,122223,433374,1023128,482203,122290,433497,,Boot note: the Fable worker revived to make C5 small and fast
+5855,2026-12-08 22:39:45Z,9821c0b8e,1347,1020351,482032,122223,433374,1023128,482203,122290,433497,,"Boot note: the model-program change's cold read and its fix task, held for the Fable worker"
+5856,2026-12-08 22:42:30Z,182cb022c,1347,1020351,482032,122223,433374,1023128,482203,122290,433497,,Boot note: his yes to the line on microGPT's three programs
+5857,2026-12-08 22:46:36Z,b465a1c8f,1347,1020351,482032,122223,433374,1023128,482203,122290,433497,,"Merge branch 'skills-2026-12-08': C5 as the third model program, his yes to the line on three programs; the cold read's "
+5858,2026-12-08 22:46:58Z,9dde9819f,1347,1020351,482032,122223,433374,1023128,482203,122290,433497,,"Boot note: the model-program change landed, the page update running"
+5859,2026-12-08 22:48:27Z,007e79588,1347,1020351,482032,122223,433374,1023128,482203,122290,433497,,"Boot note for his compaction: his go to launch climb batch 39 right after it, then quiet"
+5860,2026-12-08 22:49:15Z,c515da937,1347,1020351,482032,122223,433374,1023128,482203,122290,433497,,"Tonight's times corrected from the transcript: C5 into the check 22:09 UTC, his correction 22:18, the probes 22:32, the "
+5861,2026-12-08 22:51:02Z,eea550cab,1347,1020351,482032,122223,433374,1023128,482203,122290,433497,,Boot note: his standing go for all four runs of climb batch 39
+5862,2026-12-08 22:52:56Z,67489a920,1347,1020351,482032,122223,433374,1023128,482203,122290,433497,,Boot note: merge the Fable worker's faster C5 before the batch's gather
+5863,2026-12-08 22:54:16Z,fdd6fcbea,1347,1020351,482032,122223,433374,1023128,482203,122290,433497,,"Pages: skill drafts at version 63, fortress-repo changes at version 16"
+5864,2026-12-08 22:54:37Z,a6f755c43,1347,1020351,482032,122223,433374,1023128,482203,122290,433497,,Boot note: the pages at versions 63 and 16
+5865,2026-12-08 23:03:15Z,d503b733f,1347,1020351,482032,122223,434930,1023128,482203,122290,435053,,"INDEX: lines for the Fable C5's report, check, page and the report-file refusal's brief"
+5866,2026-12-08 23:05:12Z,f13a1fb03,1347,1020351,482032,122223,434930,1023128,482203,122290,435053,,"Boot note: climb batch 39's run 1 launched at 23:04 UTC, its IDs in the check-in file"
+5867,2026-12-08 23:14:21Z,a6bb1126d,1347,1020351,482032,122223,434930,1023128,482203,122290,435053,,"Probe B of climb batch 40: R-1172's wall, File and FileSupport under the checker, sorted into seven causes, with a proto"
+5868,2026-12-08 23:15:03Z,afcada9da,1347,1020351,482032,122223,434930,1023128,482203,122290,435053,,"Boot note: probe B done, its question and draft row for climb batch 40's planner"
+5869,2026-12-09 00:19:42Z,299d31c9a,1347,1020351,482032,122223,434930,1023128,482203,122290,435053,,"Probe A for climb batch 40: the Fable C5's training step compiled on the one library past batch 39's walls, the nine wal"
+5870,2026-12-09 00:20:18Z,2d8cad9bd,1347,1020351,482032,122223,434930,1023128,482203,122290,435053,,"Boot note: probe A done, the Fable C5's training step compiled on the one library, the walls behind batch 39"
+5871,2026-12-09 00:28:43Z,70d6ff747,1347,1020351,482032,122223,434930,1023128,482203,122290,435053,,"Boot note: the VM restart of 00:26 UTC, run 1 and the Fable worker resumed, the next stop near 13:24 UTC"
+5872,2026-12-09 00:32:37Z,c1a88c984,1347,1020351,482032,122223,434930,1023128,482203,122290,435053,,"Merge branch 'c5-fable-fast-2026-12-08': the Fable C5's attention at C4's work and its quick check in C4's shape, before"
+5873,2026-12-09 00:32:59Z,190640f2d,1347,1020351,482032,122223,434930,1023128,482203,122290,435053,,"mg-run.sh's header and the boot note after the Fable C5's check in C4's shape: two passes, 7 checks, 71.9 s for the thre"
+5874,2026-12-09 03:49:08Z,412121e44,1349,1022409,484642,122223,434930,1025186,484813,122290,435053,,"The compiled checker types an untyped field, a pair subscript assignment, an exported varargs function and a generic fun"
+5875,2026-12-09 03:51:17Z,85e55f672,1353,1026938,486723,122223,434930,1029739,486894,122290,435053,,"A compiled dispatch method's arm for a pair tests and passes the pair as the dispatch method takes it, and a generic arm"
+5876,2026-12-09 03:53:03Z,87057ad27,1355,1029422,489018,122223,434930,1032219,489189,122290,435053,,"The library reads strToFloat's exponent, keeps a matrix's size beside a number, declares String's || at four to six in i"
+5877,2026-12-09 03:54:24Z,6798813cd,1357,1031881,491059,122223,434930,1034682,491222,122290,435053,,"The code generator passes a nullary big operator's value as an argument, names an inherited generic method's finder as t"
+5878,2026-12-09 04:04:09Z,0b248f94d,1357,1019151,491059,122223,434930,1021913,491222,122290,435053,,Close the rows climb batch 39 fixed
+5879,2026-12-09 04:25:25Z,a82c2b0aa,1357,1019151,491059,122223,434930,1021913,491222,122290,435053,,"Climb batch 39's gather record: the rungs' order and commits, the merged tree's tests, demos and specification build, th"
+5880,2026-12-09 05:18:30Z,aaa9992e9,1357,1019305,491059,122223,434930,1022067,491222,122290,435053,,Fold the review's corrections
+5881,2026-12-09 05:24:02Z,ed7fe1a9a,1357,1019305,491055,122223,434930,1022067,491218,122290,435053,batch 39,Record the gate's tables and the microGPT walk check
+5882,2026-12-09 05:27:31Z,a59a11b74,1357,1019305,491055,122223,434930,1022067,491218,122290,435053,,Boot note: climb batch 39's run 1 landed at ed7fe1a9a3; the C5 walk failure probed; the review runs
+5883,2026-12-09 05:41:41Z,53a5c5566,1357,1019305,491055,122223,434930,1022067,491218,122290,435053,,"Merge branch 'probe-c5-max-2026-12-09': C5's vocabulary leaves MAX between a number and a Matrix to the library (P-88), "
+5884,2026-12-09 05:41:56Z,d5aa6ae01,1357,1019305,491055,122223,434930,1022067,491218,122290,435053,,Boot note: C5's walk check fixed in its vocabulary at 53a5c5566e
+5885,2026-12-09 05:58:08Z,7e6b5c1ac,1357,1019305,491055,122223,436315,1022067,491218,122290,436438,,"Climb batch 39's post-batch review, run 1: the four rungs against the decisions, the team's intent, each decision and th"
+5886,2026-12-09 06:54:48Z,1f04cf24d,1357,1019305,493194,122417,436315,1022067,493357,122484,436438,,"Record after climb batch 39's landing: F-454 merged into F-277, walk's choice with coercion compares instances (F-349, F"
+5887,2026-12-09 06:54:48Z,9dfd24603,1357,1019305,493194,122417,436744,1022067,493357,122484,436867,,"PLAN, review queue and notes after climb batch 39's run 1 landing: run 2 next, rank 1 and fork K1 moved out, the C5 prob"
+5888,2026-12-09 07:05:10Z,f37ab64fa,1357,1019305,493194,122417,436744,1022067,493357,122484,436867,,"fortress-repo: climb batch 39 run 1 landing: the pair-overload tuple trap removed, walk's choice with coercion by instan"
+5889,2026-12-09 07:10:03Z,4d6b72b7b,1357,1019305,493194,122417,436744,1022067,493357,122484,436867,,"fortress-repo: the cold read of climb batch 39 run 1's landing: walk's choice as a list, the coercion tie among walk's d"
+5890,2026-12-09 07:21:23Z,65c3e00f9,1357,1019305,493194,122417,436744,1022067,493357,122484,436867,,"Climb batch 39's skill update after its landing: the writer's tasks and reports, the cold read, and the orientation upda"
+5891,2026-12-09 07:22:06Z,d726affb2,1357,1019305,493194,122417,436744,1022067,493357,122484,436867,,"Merge branch 'ladder-after-run-1-2026-12-09': the compiled ladder on climb batch 39's run 1 landing, 27 of 53 as written"
+5892,2026-12-09 07:22:15Z,e5722b9b9,1357,1019305,493194,122417,436744,1022067,493357,122484,436867,,"The page of fortress-repo changes at version 17, as published after climb batch 39's run 1 landing (items 270 and 271)"
+5893,2026-12-09 07:23:26Z,449d3f42e,1357,1019305,493194,122417,436744,1022067,493357,122484,436867,,"Revival page script: the microGPT walk check reads two programs until climb batch 39 and three from it, the Fable form o"
+5894,2026-12-09 07:23:52Z,ed5b355fc,1357,1019305,493194,122417,436744,1022067,493357,122484,436867,,Climb batch script and manual: the microGPT walk check takes about 70 s on a quiet machine since the Fable C5's check to
+5895,2026-12-09 07:24:33Z,41be6dd4f,1357,1019305,493194,122417,436744,1022067,493357,122484,436867,,"Boot note: run 1's landing steps done, run 2's preparation in the review's order"
+5896,2026-12-09 07:30:11Z,179c47b3d,1364,1026570,493194,122417,436744,1029360,493357,122484,436867,,"Ledger: rows 1359 to 1365 and notes for R-1173, R-1279, R-1300, R-448 (batch 39's owed rows, run on ed7fe1a9a3)"
+5897,2026-12-09 07:31:07Z,532b1a243,1364,1026570,493194,122417,436744,1029360,493357,122484,436867,,Boot note: the rows owed after run 1 filed; run 3's items noted
+5898,2026-12-09 07:49:38Z,5aeb5fc46,1364,1026570,493194,122417,436744,1029360,493357,122484,436867,,Climb batch 39's record amended for run 2 after run 1's landing (ed7fe1a9a3): S takes R-1363 and R-1364 and R-1173's two
+5899,2026-12-09 07:50:36Z,f66b4a582,1364,1026570,493194,122417,436744,1029360,493357,122484,436867,,"Climb batch 39's run 2: rung S's briefing gains R-1363, R-1364, F-455, F-376 and probe A's section 6, in lists39.py and "
+5900,2026-12-09 08:05:04Z,42fed72b4,1364,1026570,493194,122417,436744,1029360,493357,122484,436867,,Climb batch 39: the Fable review's check of the amendment after run 1 (review section 6); R-1364 before R-1173 in rung S
+5901,2026-12-09 08:06:51Z,62669e220,1364,1026570,493194,122417,436744,1029360,493357,122484,436867,,"Climb batch 39's run 2 (39b) block spliced into the batch script: rungs S, N, W and B, from the record as amended after "
+5902,2026-12-09 08:07:04Z,c065187c3,1364,1026570,493194,122417,436744,1029360,493357,122484,436867,,Boot note: climb batch 39's run 2 launches; its check-in file
+5903,2026-12-09 12:43:24Z,c27be3936,1370,1033237,495884,122417,436744,1036097,496057,122484,436867,,"Compiled path: run the matrices' pair read, a whole-vector assignment, a closure's sized capture, a generic cover, an ar"
+5904,2026-12-09 12:45:02Z,ea661910b,1373,1036198,497205,122417,436744,1039056,497378,122484,436867,,"Compiled checker: convert a numeral at the expected type where it stands, and meet a join's numerals and typed values by"
+5905,2026-12-09 12:46:21Z,c15600203,1374,1037533,500939,122417,436744,1040391,501112,122484,436867,,"Fold numerals before fortress typecheck, convert a compiled tuple assignment's numerals at its variables, keep addLeft a"
+5906,2026-12-09 12:49:18Z,0bd4e6a5b,1375,1038781,503244,122417,436744,1041639,503417,122484,436867,,"Walk: pass a place's declared type down to its call and its array literal, and meet a type parameter's values and an unt"
+5907,2026-12-09 12:56:09Z,c7ec795d3,1375,1018956,503244,122417,436744,1021846,503417,122484,436867,,Close the rows climb batch 39b fixed
+5908,2026-12-09 13:16:45Z,aa2e278ec,1375,1018956,503244,122417,436744,1021846,503417,122484,436867,,"Climb batch 39b's gather record: the rungs' order and commits, the merged tree's tests, demos and specification build, t"
+5909,2026-12-09 14:09:07Z,7a1376490,1379,1023273,503244,122417,436744,1026163,503417,122484,436867,,Fold the review's corrections
+5910,2026-12-09 14:24:59Z,756efacac,1379,1023273,503244,122417,436744,1026163,503417,122484,436867,,"Climb batch 39b's review judge: land, with Array2SliceAtNonzeroBase leaving the compiled list"
+5911,2026-12-09 14:33:59Z,903198919,1379,1023273,503244,122417,436744,1026163,503417,122484,436867,,"Climb batch 39b's gate judge: repair the records, with Array2SliceAtNonzeroBase leaving the compiled list"
+5912,2026-12-09 14:39:11Z,66b35e8bc,1379,1023273,503244,122417,436744,1026163,503417,122484,436867,,Climb batch 39b's gate repair: Array2SliceAtNonzeroBase leaves the compiled list
+5913,2026-12-09 15:02:46Z,2f1b01c2d,1379,1023273,503248,122417,436744,1026163,503421,122484,436867,batch 39b,Record the gate's tables and the microGPT walk check
+5914,2026-12-09 15:04:48Z,1ce396fec,1379,1023273,503248,122417,436744,1026163,503421,122484,436867,,Boot note: climb batch 39's run 2 landed at 2f1b01c2d1; its landing steps
+5915,2026-12-09 15:09:06Z,a45196894,1379,1023273,503248,122708,436744,1026163,503421,122775,436867,,"POSITIONS: P-30's limit two minutes for the three quick checks, its purpose to spot a major performance regression; P-29"
+5916,2026-12-09 15:09:41Z,9ae1a6f08,1379,1023273,503248,122708,436744,1026163,503421,122775,436867,,Climb batch manual and script: P-30's limit is two minutes for the three quick checks
+5917,2026-12-09 15:09:55Z,f1a024f7e,1379,1023273,503248,122708,436744,1026163,503421,122775,436867,,"Boot note: his word of 15:07 UTC: P-30 at two minutes, R-996 into run 3, his standing go for climb batch 40"
+5918,2026-12-09 15:34:34Z,b9bc77376,1379,1023273,503248,122708,438250,1026163,503421,122775,438373,,"Climb batch 39b's post-batch review: the delisting of Array2SliceAtNonzeroBase judged, the program's return needing the "
+5919,2026-12-09 16:51:48Z,25f3fe826,1379,1023520,504731,122406,438250,1026406,504904,122473,438373,,"Climb batch 39b's landing in FACTS, POSITIONS and the ledger: 20 FACTS and 8 POSITIONS entries changed, 15 rows rewritte"
+5920,2026-12-09 16:51:48Z,213d7617d,1379,1023520,504731,122406,438250,1026406,504904,122473,438373,,"Climb batch 39b's landing in PLAN, PLAN-history and the review queue, with the record-landing run's folder"
+5921,2026-12-09 17:45:12Z,315cf2f85,1379,1023520,504731,122406,438250,1026406,504904,122473,438373,,"fortress-repo: climb batch 39b's landing, the orientation's update installed with one section held"
+5922,2026-12-09 17:46:42Z,e494283fe,1379,1023520,504731,122406,438250,1026406,504904,122473,438373,,"fortress-repo: climb batch 39b's landing, the area parts brought in line with the fixed rows"
+5923,2026-12-09 17:53:22Z,01910ba14,1379,1023520,504731,122406,438250,1026406,504904,122473,438373,,fortress-repo: the cold read of climb batch 39b's landing
+5924,2026-12-09 18:11:30Z,080fc22e0,1379,1023520,504731,122406,438250,1026406,504904,122473,438373,,"Climb batch 39b's skill update after its landing: the writer's tasks and reports, the cold read, and the orientation upd"
