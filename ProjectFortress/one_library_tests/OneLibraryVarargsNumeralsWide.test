@@ -1,0 +1,5 @@
+# A generic varargs call whose numerals meet at ZZ64 compiles under the one library, runs and passes each numeral as a ZZ64.
+tests=OneLibraryVarargsNumeralsWide
+compile
+run
+run_out_contains=PASS
