@@ -42,7 +42,11 @@ A new row, for `ledger.py add --section "5. Overloading on the compiled path: ch
 
 | NEW-D-1 | the compiled checker accepts a type that provides two dotted declarations of one name at one parameter type, neither return type below the other and none at their meet, where one takes the tuple as one parameter: `Wide[\I\]`'s `m(x: I)` at `(ZZ32, ZZ32)` beside `m(a: ZZ32, b: ZZ32)` | NEGATIVE-VERIFIED | implementation gap (checker) | `advanced/overloading.tex`, "Meet Rule" | none | climb batch 39c rung D | siblings: R-1073, R-1280. `object Both1() extends { Wide[\(ZZ32, ZZ32)\], Pairs }` compiles and runs (`compiler_tests/BridgeTieByPlaceCompiled`); with both declarations at one parameter `x: ZZ32` the checker refuses the object, 'Invalid overloading of m in object Both' (a probe on this rung's tree, whose checker is the base's). So it accepted `BoundedRange2D` beside `BoundedRange`'s and `Range2D`'s `atMost` until climb batch 39c gave it its own. Not traced. Its fix makes `BridgeTieByPlaceCompiled`'s program a refusal, a test then of the refusal. |
 
-The rows above pass `ledger.py check --rows` but for NEW-D-1's number rule.
+A new row from the skeptic's programs, for `ledger.py add --section "7. Numerals, floats and comparisons"`, its number the gather's; home 2, the expected failure `ProjectFortress/tests/XXXNumeralAtFnExprReturnWalk.fss`, which asserts the declared types (P-173):
+
+| NEW-D-3 | under walk, a numeral that is the body of a function expression whose return type is declared is not converted to that type: `fn (u: ZZ32): RR64 => 8` answers the `ZZ32` 8, where a function's declared return type converts its numeral and the compiled path answers the `RR64` | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/expressions/literals.tex`, "Literals" | `ProjectFortress/tests/XXXNumeralAtFnExprReturnWalk.fss` | climb batch 39c rung D's skeptic | siblings: R-387, R-587. `fn (u: ZZ32): ZZ64 => 9` answers a `ZZ32` too, and `fn (u: ZZ32): Gen[\T\] => 8`, at a program type's numeral coercion, an 8 with no field `v`, 'Cannot find definition for method v given receiver 8: ZZ32', where a local function `loc(u: ZZ32): RR64 = 10` answers an `RR64`. Observed on the base 229ff3c188 through `old-fortress.sh` and on rung D's tree; compiled, each answers its declared type. Workaround: write the value at the declared type, as `8.0`. |
+
+The rows above pass `ledger.py check --rows` but for the NEW-D-n rows' number rule.
 
 ## The handover line
 
