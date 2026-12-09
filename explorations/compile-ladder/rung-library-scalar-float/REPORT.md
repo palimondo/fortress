@@ -33,7 +33,7 @@ Each failing run below ran on the base's code before the edit that it tests was 
     FAILURES!!!
     Tests run: 1,  Failures: 1,  Errors: 0
 
-Passing, the same command with `SizedScalarExtensionWalk.fss` beside it, on the final library: `OK (2 tests)`.
+Passing, the same command with `SizedScalarExtensionWalk.fss` beside it, on the final code (`6485178651`, run after the last edit): `OK (2 tests)`.
 
 **R-1343, compiled.** The echo, then `FORTRESS_LIBRARY=one ONE_JVM=1 explorations/compile-ladder/climb-batch-N/merged-tests/junit.sh r1343base ProjectFortress/one_library_tests OneLibraryRunStrToFloatExponent.test` (the tree's library not yet edited, its seeded `caches-one` the base's jars):
 
@@ -152,7 +152,7 @@ The checker's time (`compiler.md`, "The checker's time"), one run each, in one s
 
 The two tables are equal (`diff tmp/count/base.txt tmp/rung-library-scalar-float/checker-count-postedit.txt` prints nothing), and the two `run.txt` files are equal once each run's tree and scratch paths are replaced by one word (`diff` prints nothing; 34 lines each). The second pass: a JFR profile of the same check on this tree (`-XX:StartFlightRecording=settings=profile`, `jfr view hot-methods`) shows no gain in the code this change touches: of 6650 execution samples, 1 is in `forcesCycle` and 5 in `emptyWithBounds` or below it. The top frames are the generated walker's, `Walker.walkCases7$` 6.90%, `walkCases4` 3.95%, `List.prependedAll` 3.64%, `walkCases5` 3.61%, `BoxesRunTime.equals2` 3.29%, `walkCases2` 3.19%, `Statics.anyHash` 3.07%: the tree walks of the whole checker, which this rung does not touch. No second pass was made, so no `pass` run and no further `ant testQuick`; `change`'s results stand for it. No memo was added.
 
-The distance stage: section 8a, written when the stage ended.
+**8a. The distance stage**, on `6485178651`, after the last edit was built (`explorations/coordinator/tools/distance/run.sh tmp/rung-library-scalar-float/distance-postedit.txt tmp/rung-library-scalar-float/dist-post`): `#total 0`, every `#kind` 0, `#crash none`, `#seconds 154 FortressLibrary 101`, `#shadow every shadow edit matched the tracked sources`, on nproc=4, Intel(R) Xeon(R) Processor @ 2.10GHz, load at start 4.22 3.38 4.41. Against the comparand, `explorations/compile-ladder/climb-batch-38c/gate/distance.txt`, `explorations/coordinator/tools/distance/compare.sh` prints `DISTANCE SAME   0`. The run's `errors.tsv` holds its header only, as does the per-site list `explorations/compile-ladder/gate/distance-sites.tsv`: no site moved.
 
 **8b. The interpreter's suite on the compiled path.** The list held the programs of `ProjectFortress/tests/` that this change can reach, each under both libraries: `tests/StrToFloatWalk.fss` (edited; the gate's list holds it under `one`), `tests/SizedScalarExtensionWalk.fss` (new), `tests/printTests.fss` (tuples of four to six), `tests/ArrayScalarExtension.fss` and `tests/TransposedMatrixAndFreeze.fss` (a matrix and a number). `explorations/coordinator/tools/suite-compiled/run.sh tmp/rung-library-scalar-float/suite-list.tsv - tmp/rung-library-scalar-float/suite tmp/rung-library-scalar-float/suite-out`, on `6485178651`:
 
@@ -183,7 +183,7 @@ The distance stage: section 8a, written when the stage ended.
 - Each test, failing on the base and passing after: section 2.
 - A row not small: R-1342's `Vector` half (section 4), its whole new line in `record.md`.
 - R-1342's refusal by the checker: its cause (section 3), its row NEW-L-1, repaired.
-- Lines of a test or of the library whose asserted value or text changed: `ProjectFortress/tests/StrToFloatWalk.fss:1`, the comment, before "strToFloat reads a leading minus as the sign and a 17-digit mantissa as its value.", after "strToFloat reads a sign, a 17-digit mantissa and an exponent after E or e as the value of the decimal that they write."; its five asserts kept, five added. The api block's comment, section 9. No asserted value changed.
+- Lines of a test or of the library whose asserted value or text changed: `ProjectFortress/tests/StrToFloatWalk.fss:1`, the comment, before "strToFloat reads a leading minus as the sign and a 17-digit mantissa as its value.", after "strToFloat reads a sign, a 17-digit mantissa and an exponent after E or e as the value of the decimal that they write."; its five asserts kept, five added. The api's scalar extension comment (`Library/FortressLibrary.fsi:2867-2870`), before: "All eight return the unsized Array[\T,I\], where the Vector and Matrix scalar operators keep rank and size (Vector[\T,n\] to Vector[\T,n\]). Nothing is lost at run time, since map builds its result with replica and m + 1.0 is still a Matrix; a static checker sees only Array[\T,I\], so the rank and size of a sized argument are lost to it in the result."; after: "The eight on an Array return the unsized Array[\T,I\]; the eight on a Matrix, after them, return the sized Matrix[\T,n,m\], as Matrix's scalar DOT and juxtaposition do, so a static checker keeps a matrix's rank and size. A Vector and a number still answer the unsized Array[\T,ZZ32\] to it." Its note on `-` (`:2875`), before: "This is the only pair here whose two orders differ: ..."; after: "- is the only operator here whose two orders differ: ...". No asserted value changed.
 - The stages' tables against the comparand, and the checker's timing: section 8 and 8a.
 - Sentences of the specification made false: none (section 9).
 - Open rows citing an edited file: section 10, R-1264's new line.
@@ -210,12 +210,16 @@ The distance stage: section 8a, written when the stage ended.
 - R-1263, the api's `String` lacks `||` at four to six: home 1, repaired; `OneLibraryRunPrintTupleFour`.
 - R-1264, the export check's leniency: an existing row, its instance in the library removed by R-1263's fix; its new line in `record.md` names this rung's probe.
 
-## 14. Commands worked out
+## 14. Competing declarations
+
+`grep -rl '\b<name>\b' ProjectFortress/tests ProjectFortress/*_tests ProjectFortress/src/com/sun/fortress` for each name this rung adds (`OneLibraryRunStrToFloatExponent`, `ExclusionSizedVectorScalar`, `SizedScalarExtensionWalk`, `SizedScalarExtensionChecked`, `XXXSizedScalarExtensionVectorChecked`, `OneLibraryRunPrintTupleFour`, `forcesCycle`) prints only the name's own files. The library declarations add no name: `+`, `-`, `MIN`, `MAX` and `||` are overloads of the library's own.
+
+## 15. Commands worked out
 
 - A failing run of a one-library compiled test on the old code: copy the base build's `default_repository/caches-one` to `tmp/<role>/old-caches-one` once, then `FORTRESS_LIBRARY=one explorations/coordinator/tools/old-fortress.sh <base-build> $PWD/tmp/<role>/old-caches-one junit $PWD/ProjectFortress/one_library_tests/X.test`. `old-fortress.sh` copies only `default_repository/caches` into a new private folder, which holds no one-library jar.
 - A trace of the exclusion test: an instrumented copy of `TypeSchemaAnalyzer.scala`, compiled with `java -cp "$CP" scala.tools.nsc.Main -classpath "$CP" -d <scratch>/classes`, its prints guarded by a system property, run as `java -D<property>=1 -Dfortress.caches=<copy> -cp "<scratch>/classes:$CP" com.sun.fortress.Shell typecheck P.fss`.
 
-## 15. Rules for the skills
+## 16. Rules for the skills
 
 - `compiler.md`, "The checker's gaps", "Overloads": P-45's positional rule also compares a size parameter with a type parameter, so a sized declaration `[\T, nat n\]` more specific than a generic one `[\T, I extends Index\]` is refused; with a different count of own static parameters the rule does not apply. Evidence: section 4.
 - `tests-writing.md`: a `.test` file's `run_out_contains` can check several lines with `\n` in one key; two keys of one name in a property file keep only the last.
