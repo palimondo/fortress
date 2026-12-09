@@ -1,0 +1,5 @@
+# A folded quotient of integer numerals bound at RR64 compiles under the one library and runs as its exact value rounded once.
+tests=OneLibraryFoldedQuotientAtRR64
+compile
+run
+run_out_contains=PASS

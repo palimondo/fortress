@@ -1,0 +1,4 @@
+# The checker refuses a division by a zero numeral at a declared RR64 or RR32, with the refusal of the call's own type.
+tests=OneLibraryDivisionByZeroAtFloatRefused
+compile
+compile_err_WImatches=(?=.*OneLibraryDivisionByZeroAtFloatRefused\\.fss:6:[0-9:-]* Right-hand side has type QQ, but declared type is RR64\\.)(?=.*OneLibraryDivisionByZeroAtFloatRefused\\.fss:8:[0-9:-]* Right-hand side has type RR64, but declared type is RR32\\.).*

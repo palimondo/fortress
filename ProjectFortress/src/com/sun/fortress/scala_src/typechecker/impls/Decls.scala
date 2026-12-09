@@ -84,6 +84,8 @@ trait Decls { self: STypeChecker with Common =>
       // A numeral coercion's number that does not fit where its body converts
       // it is refused at the numeral's place, once every body is checked.
       NumeralConversion.numberRefusals(checked).foreach { case (at, msg) => signal(at, msg) }
+      // A numeral with a radix point at its default that rounds to an infinity.
+      NumeralConversion.infiniteDefaults(checked).foreach { case (at, msg) => signal(at, msg) }
       checked
 
     case t@STraitDecl(info,

@@ -1,0 +1,37 @@
+(* Where no expected type reaches, numerals and typed values of a join or of one type parameter meet at the narrowest type that holds them all. *)
+component OneLibraryNumeralMeetingRule
+export Executable
+
+kind(x: Any): String = typecase x of
+    ZZ32 => "ZZ32"
+    ZZ64 => "ZZ64"
+    NN32 => "NN32"
+    RR64 => "RR64"
+    QQ => "QQ"
+    else => "other"
+  end
+pick(b: Boolean): Boolean = b
+idg[\T\](x: T): T = x
+pickb[\T\](a: T, b: T): T = b
+same[\T\](a: T, b: T): Boolean = a SEQV b
+
+run(): () = do
+  g1 = idg(if pick(true) then 4 else 5.5 end)
+  assert((kind(g1) = "RR64") AND (g1 = 4.0), "idg of an if of 4 and 5.5")
+  k: ZZ64 = 5
+  j1 = if pick(true) then 1 else k end
+  assert((kind(j1) = "ZZ64") AND (j1 = 1), "an if of 1 and a ZZ64 value")
+  z: ZZ64 = 2
+  g2 = pickb(z, 1)
+  assert((kind(g2) = "ZZ64") AND (g2 = 1), "pickb(z, 1) for z: ZZ64")
+  r: RR64 = 2.0
+  g3 = pickb(r, 1)
+  assert((kind(g3) = "RR64") AND (g3 = 1.0), "pickb(r, 1) for r: RR64")
+  u: NN32 = 0
+  g4 = pickb(u, 1)
+  assert((kind(g4) = "NN32") AND (g4 = 1), "pickb(u, 1) for u: NN32")
+  assert(same(u, 0), "same(u, 0) for u: NN32 = 0")
+  println("PASS")
+end
+
+end

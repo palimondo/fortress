@@ -1,5 +1,5 @@
 (* See explorations/compile-ladder/climb-batch-6.5/RECORD.md. *)
-component XXXTypecaseBodyCoerceRungG
+component TypecaseBodyCoerceRungG
 export Executable
 
 trait S end

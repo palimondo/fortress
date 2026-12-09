@@ -1,0 +1,11 @@
+(* A folded quotient of integer numerals at a declared RR64 converts from its exact value: a: RR64 = 7/2 is 3.5. *)
+component OneLibraryFoldedQuotientAtRR64
+export Executable
+
+run(): () = do
+  a: RR64 = 7/2
+  assert(a = 3.5, "a: RR64 = 7/2")
+  println("PASS")
+end
+
+end

@@ -1,0 +1,4 @@
+# The checker keeps the numeral's own type in a typecase selector that joins it with a String, and refuses the reachable ZZ32 clause.
+tests=TypecaseSelectorNumeralBesideValue
+compile
+compile_err_contains=The typecase clause, ZZ32, is unreachable.

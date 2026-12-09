@@ -1,0 +1,21 @@
+(* A list comprehension's numeral body takes the element type of the declared list type. *)
+component OneLibraryNumeralComprehension
+export Executable
+import List.{...}
+
+kind(x: Any): String = typecase x of
+    ZZ32 => "ZZ32"
+    RR64 => "RR64"
+    QQ => "QQ"
+    else => "other"
+  end
+
+run(): () = do
+  c3: List[\RR64\] = <| 1 | j <- 0#2 |>
+  assert((kind(c3[0]) = "RR64") AND (c3[1] = 1.0), "List[RR64] of the numeral 1")
+  c4: List[\QQ\] = <| 0.5 | j <- 0#2 |>
+  assert((kind(c4[0]) = "QQ") AND (c4[0] + c4[1] = 1), "List[QQ] of the numeral 0.5")
+  println("PASS")
+end
+
+end

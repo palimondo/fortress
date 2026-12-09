@@ -1,0 +1,5 @@
+# Numerals in a typecase's clauses and a label's body and exits compile under the one library at the expected type, else at their narrowest default, and run so.
+tests=OneLibraryNumeralTypecaseLabel
+compile
+run
+run_out_contains=PASS

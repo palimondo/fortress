@@ -1,0 +1,3 @@
+tests=RadixNumeralInfinityRefused
+compile
+compile_err_contains=rounds to infinity in RR64

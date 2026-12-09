@@ -1,0 +1,5 @@
+# A join of numerals passed to a generic, a join of a numeral and a typed value, and a typed value beside a numeral at one type parameter compile under the one library at the narrowest type that holds them all, and run so.
+tests=OneLibraryNumeralMeetingRule
+compile
+run
+run_out_contains=PASS

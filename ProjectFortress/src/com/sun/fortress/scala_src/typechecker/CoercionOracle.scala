@@ -212,7 +212,11 @@ class CoercionOracle(traits: TraitTable,
       case _ if isNumber(e) && !NumeralConversion.numbersAsZZ.value && NumeralConversion.numberTarget(u).isDefined =>
         Some(NumeralConversion.numberAt(e, NumeralConversion.numberTarget(u).get))
       case nn if nn != null && !NumeralConversion.libraryTarget(u) && nn.kind == NumeralNumbers.Kind.STATIC => None
-      case nn if nn != null && !NumeralConversion.libraryTarget(u) && nn.kind == NumeralNumbers.Kind.NEGATED =>
+      // A negated numeral at a type whose constant the code generator does not
+      // sign itself, a program's own type or QQ: the type's prefix minus on the
+      // coercion of the numeral as written.
+      case nn if nn != null && nn.kind == NumeralNumbers.Kind.NEGATED &&
+                 (!NumeralConversion.libraryTarget(u) || !NumeralConversion.signedConstant(u)) =>
         val pos = NumeralConversion.positive(e)
         checkCoercion(getType(pos).get, u, Some(pos)).flatMap(o => o).flatMap(c => negator(c, u))
       case _ => checkCoercion(getType(e).get, u, Some(e)).flatMap(o => o)
@@ -610,6 +614,33 @@ object NumeralConversion {
   /** The bounded number types into which a numeral coercion's number converts where it stands. */
   private val numberTargetNames = Set("ZZ32", "ZZ64", "NN32", "NN64", "RR64", "RR32")
 
+  /**
+   * Whether u is a library number type whose constant the code generator
+   * writes with its sign, as a JVM value: the integer and float types, not QQ.
+   */
+  def signedConstant(u: Type): Boolean = u match {
+    case t: TraitSelfType => signedConstant(t.getNamed)
+    case t: TraitType => t.getArgs.isEmpty && (numberTargetNames + "ZZ")(t.getName.getText) && libraryType(t)
+    case _ => false
+  }
+
+  /**
+   * Whether the numeral is exact at u, RR64 or RR32: an integer, or a numeral
+   * with a radix point and no fraction, of at most 53 or 24 bits.
+   */
+  def exactFloat(e: Expr, u: Type): Boolean = {
+    val bits = numberTarget(u).map(_.getName.getText) match {
+      case Some("RR64") => 53
+      case Some("RR32") => 24
+      case _ => return false
+    }
+    e match {
+      case i: IntLiteralExpr => i.getIntVal.abs.bitLength <= bits
+      case f: FloatLiteralExpr => f.getNumerator.signum == 0 && f.getIntPart.abs.bitLength <= bits
+      case _ => false
+    }
+  }
+
   /** The library's bounded number type that the place's type is, if it is one. */
   def numberTarget(u: Type): Option[TraitType] = u match {
     case t: TraitSelfType => numberTarget(t.getNamed)
@@ -664,6 +695,8 @@ object NumeralConversion {
       es.zip(us).flatMap { case (x, t) => outOfRangeAt(x, t) }.headOption
     case (SBlock(_, _, _, _, es), _) if es.nonEmpty => outOfRangeAt(es.last, u)
     case (SDo(_, List(front)), _) => outOfRangeAt(front, u)
+    case (SAtomicExpr(_, body), _) => outOfRangeAt(body, u)
+    case (STryAtomicExpr(_, body), _) => outOfRangeAt(body, u)
     case (SIf(_, clauses, Some(els)), _) => (clauses.map(_.getBody) :+ els).flatMap(outOfRangeAt(_, u)).headOption
     case (SCaseExpr(_, _, _, _, _, clauses, els), _) =>
       (clauses.map(_.getBody) ++ els.toList).flatMap(outOfRangeAt(_, u)).headOption
@@ -671,6 +704,18 @@ object NumeralConversion {
       val clauses = catchC.toList.flatMap { case SCatch(_, _, cs) => cs.map { case SCatchClause(_, _, b) => b } }
       (body :: clauses).flatMap(outOfRangeAt(_, u)).headOption
     case (SLetExpr(_, body), _) => outOfRangeAt(body, u)
+    case (STypecase(_, _, clauses, els), _) =>
+      (clauses.map(_.getBody) ++ els.toList).flatMap(outOfRangeAt(_, u)).headOption
+    case (SLabel(_, name, body), _) =>
+      var exits = List[Expr]()
+      object finder extends Walker {
+        override def walk(node: Any): Any = node match {
+          case SExit(_, Some(t), Some(r)) if t.getText == name.getText => exits ::= r; super.walk(node)
+          case _ => super.walk(node)
+        }
+      }
+      finder(body)
+      (body :: exits.reverse).flatMap(outOfRangeAt(_, u)).headOption
     case _ => numeralOutOfRange(e, u).map((e, _))
   }
 
@@ -697,6 +742,25 @@ object NumeralConversion {
     case "RR64" if v.doubleValue.isInfinite => Some(name)
     case "RR32" if v.floatValue.isInfinite => Some(name)
     case _ => None
+  }
+
+  /**
+   * The refusals of each numeral with a radix point that the checked
+   * component leaves at its own type, where nothing fixes one, so that it is
+   * its default, RR64, and that rounds to an infinity there: a numeral
+   * converts into its default by the conversion of a typed place, which
+   * refuses it (P-173). A numeral that a coercion converts is the coercion's.
+   */
+  def infiniteDefaults(c: Component): List[(Node, String)] = {
+    val refusals = scala.collection.mutable.ListBuffer[(Node, String)]()
+    (c: Node).accept(new NodeDepthFirstVisitor_void {
+      override def forTraitCoercionInvocation(x: TraitCoercionInvocation): scala.Unit = ()
+      override def forFloatLiteralExprOnly(x: FloatLiteralExpr): scala.Unit =
+        if (toOption(x.getInfo.getExprType).exists(com.sun.fortress.compiler.Types.isRadixPointNumeralType))
+          roundsToInfinity(new java.math.BigDecimal(x.getIntPart), "RR64").foreach(name =>
+            refusals += ((x, "The numeral %s rounds to infinity in %s.".format(x.getText, name))))
+    })
+    refusals.toList
   }
 
   /**

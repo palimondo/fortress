@@ -1,0 +1,3 @@
+# A list comprehension of a numeral at a declared element type other than its default compiles under the one library; its run waits on the list comprehension's unwrapping.
+tests=OneLibraryNumeralComprehension
+compile

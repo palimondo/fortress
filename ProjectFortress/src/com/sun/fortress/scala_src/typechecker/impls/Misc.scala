@@ -149,8 +149,8 @@ trait Misc { self: STypeChecker with Common with Functionals =>
       (clause::newTl, binds++tlBinds)
   }
 
-  protected def forAtomic(expr: Expr, enclosingExpr: String) =
-    new AtomicChecker(current,traits,env,errors,enclosingExpr).checkExpr(expr)
+  protected def forAtomic(expr: Expr, enclosingExpr: String, expected: Option[Type] = None) =
+    new AtomicChecker(current,traits,env,errors,enclosingExpr).checkExpr(expr, expected)
 
   // ---------------------------------------------------------------------------
   // CHECK IMPLEMENTATION ------------------------------------------------------
@@ -435,7 +435,7 @@ trait Misc { self: STypeChecker with Common with Functionals =>
       NF.remakeAtomic(
       forAtomic(SBlock(SExprInfo(span,parenthesized,resultType),
                        loc, false, withinDo, exprs),
-                "an 'atomic' do block").asInstanceOf[Block])
+                "an 'atomic' do block", expected).asInstanceOf[Block])
 
     /* Matches if block is not an atomic block. */
     case SBlock(SExprInfo(span,parenthesized,resultType),
@@ -469,12 +469,12 @@ trait Misc { self: STypeChecker with Common with Functionals =>
     }
 
     case SAtomicExpr(SExprInfo(span,paren,optType), body) => {
-      val newExpr = forAtomic(body, "an 'atomic' expression")
+      val newExpr = forAtomic(body, "an 'atomic' expression", expected)
       SAtomicExpr(SExprInfo(span,paren,getType(newExpr)), newExpr)
     }
 
     case STryAtomicExpr(SExprInfo(span,paren,optType), body) => {
-      val newExpr = forAtomic(body, "a 'tryatomic' expression")
+      val newExpr = forAtomic(body, "a 'tryatomic' expression", expected)
       STryAtomicExpr(SExprInfo(span,paren,getType(newExpr)), newExpr)
     }
 
@@ -486,15 +486,17 @@ trait Misc { self: STypeChecker with Common with Functionals =>
                        text, charVal)
 
     // A numeral's type has its four numbers as static arguments.
+    // It converts where it stands: at an expected type that declares a
+    // coercion from its numeral type, into that type (P-173).
     case e@SIntLiteralExpr(SExprInfo(span,parenthesized,_), text, intVal) =>
-      SIntLiteralExpr(SExprInfo(span,parenthesized,
+      numeralAt(SIntLiteralExpr(SExprInfo(span,parenthesized,
                                 Some(Types.numeralType(span, com.sun.fortress.nodes_util.NumeralNumbers.of(e)))),
-                      text, intVal)
+                      text, intVal), expected)
 
     case e@SFloatLiteralExpr(SExprInfo(span,parenthesized,_), text, i, n, b, p) =>
-      SFloatLiteralExpr(SExprInfo(span,parenthesized,
+      numeralAt(SFloatLiteralExpr(SExprInfo(span,parenthesized,
                                   Some(Types.numeralType(span, com.sun.fortress.nodes_util.NumeralNumbers.of(e)))),
-                        text, i, n, b, p)
+                        text, i, n, b, p), expected)
 
     case SVoidLiteralExpr(SExprInfo(span,parenthesized,_), text) =>
       SVoidLiteralExpr(SExprInfo(span,parenthesized,Some(Types.VOID)), text)
@@ -564,7 +566,9 @@ trait Misc { self: STypeChecker with Common with Functionals =>
             return Some(candidate)
         None
       }
-      findWinningClause(allTypes) match {
+      // A clause's numeral outside the winner's range has no conversion into
+      // it: the if then has no winner, and its place refuses the numeral.
+      findWinningClause(allTypes).filter(w => allClauses.forall(NumeralConversion.outOfRangeAt(_, w).isEmpty)) match {
 
         // If no winning type, get union of all clauses' types.
         case None =>
@@ -683,7 +687,9 @@ trait Misc { self: STypeChecker with Common with Functionals =>
 
     case STypecase(SExprInfo(span, paren, _),
                    bindExpr, clauses, elseClause) => {
-      val checkedExpr = checkExpr(bindExpr)
+      // The selector is a place that fixes no type: a numeral there takes its
+      // default (P-173).
+      val checkedExpr = defaultNumeral(checkExpr(bindExpr))
       val checkedType = getType(checkedExpr).getOrElse(return expr)
       // Each clause and the else clause have the typecase's expected type, of
       // which their union, the typecase's type, is then a subtype.
@@ -811,9 +817,10 @@ trait Misc { self: STypeChecker with Common with Functionals =>
                     "All types in 'forbids' clause must be subtypes of Exception " +
                     "type, but "+ ty + " is not.")
       // the resulting type is the join of the try block and the catches; the
-      // finally block must have type () (try.tex, "Try Expressions")
+      // finally block must have type () (try.tex, "Try Expressions"); the try
+      // block and each catch clause have the try's expected type
       var allTypes = List[Type]()
-      val newBody = checkExpr(body).asInstanceOf[Block]
+      val newBody = checkExpr(body, expected).asInstanceOf[Block]
               allTypes ::= getType(newBody).getOrElse(return expr)
       val newCatch = catchC match {
         case Some(SCatch(info, name, clauses)) =>
@@ -832,7 +839,7 @@ trait Misc { self: STypeChecker with Common with Functionals =>
                                       " but " + t + " is not.")
                             // bind id and check the body
                             val newChecker = this.extend(List(NF.makeLValue(name, t)))
-                            val newB = newChecker.checkExpr(b).asInstanceOf[Block]
+                            val newB = newChecker.checkExpr(b, expected).asInstanceOf[Block]
                             SCatchClause(i, t, newB)
                           })
           val newC = SCatch(info, name, newClauses)
@@ -860,7 +867,7 @@ trait Misc { self: STypeChecker with Common with Functionals =>
     // This case is only called for single element arrays ( e.g., [5] )
     // and not for pieces of ArrayElements
     case SArrayElement(SExprInfo(span, paren, _), sargs, element) => {
-      val newElement = checkExpr(element)
+      val newElement = checkExpr(element, expected.flatMap(arrayElementType))
       val ind = toOption(traits.typeCons(Types.getArrayKName(1))) match {
         case None => toOption(traits.typeCons(Types.ARRAY_NAME)) match {
           case None =>
@@ -894,8 +901,10 @@ trait Misc { self: STypeChecker with Common with Functionals =>
 
     case SArrayElements(SExprInfo(span, paren, _),
                         sargs, dimension, elements, outermost) => {
+      // Each row and element has the expected array type's element type.
       val newElements = numeralsAtDefault(outermost && sargs.isEmpty,
-                                          elements.map(checkExpr).asInstanceOf[List[ArrayExpr]])
+                                          elements.map(checkExpr(_, expected.filter(arrayElementType(_).isDefined))).
+                                            asInstanceOf[List[ArrayExpr]])
       // We have to create a new visitor that visits ArrayElements and ArrayElement
       // knowing that we are inside of another ArrayElement.
       def getTypeAndBoundsFromArray(typ: Type): (Type, List[BigInteger]) = {
@@ -994,10 +1003,31 @@ trait Misc { self: STypeChecker with Common with Functionals =>
   }
 
   /**
-   * The elements of an array literal without static arguments whose every
-   * element is a numeral, each converted into the narrowest default type that
-   * holds them all, as a join of numerals takes its default; other elements
-   * as they are.
+   * The numeral n, typed by its numeral type, at the expected type: converted
+   * into it where it declares a coercion from that type, and as it is where
+   * none reaches or the type holds the numeral type (P-173).
+   */
+  private def numeralAt(n: Expr, expected: Option[Type]): Expr = expected match {
+    case Some(t) if !isNumeralType(t) && !isSubtype(getType(n).get, t) =>
+      coercions.buildCoercion(n, t).getOrElse(n)
+    case _ => n
+  }
+
+  /** The element type of an array type, its first static argument. */
+  private def arrayElementType(t: Type): Option[Type] = t match {
+    case ty: TraitType if ty.getName.toString.startsWith(NU.nameString(Types.ARRAY_NAME)) && !ty.getArgs.isEmpty =>
+      ty.getArgs.get(0) match {
+        case ta: TypeArg => Some(ta.getTypeArg)
+        case _ => None
+      }
+    case _ => None
+  }
+
+  /**
+   * The elements of an array literal without static arguments where no
+   * expected type reaches them, met by the one meeting rule (numeralMeeting):
+   * each numeral converted into the narrowest type that holds every numeral
+   * and every typed element, and each typed element as it is.
    */
   private def numeralsAtDefault(outermost: Boolean, es: List[ArrayExpr]): List[ArrayExpr] = {
     def leaves(a: ArrayExpr): List[Expr] = a match {
@@ -1015,8 +1045,8 @@ trait Misc { self: STypeChecker with Common with Functionals =>
       case _ => None
     }
     val ls = es.flatMap(leaves)
-    if (!outermost || ls.isEmpty || !ls.forall(NumeralConversion.isNumeral)) es
-    else numeralDefault(ls).flatMap { d =>
+    if (!outermost || ls.isEmpty || !ls.exists(NumeralConversion.isNumeral)) es
+    else numeralMeeting(ls).flatMap { d =>
       val nes = es.map(into(_, d))
       if (nes.forall(_.isDefined)) Some(nes.map(_.get)) else None
     }.getOrElse(es)
