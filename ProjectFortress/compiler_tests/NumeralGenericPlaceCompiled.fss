@@ -1,0 +1,47 @@
+(* A numeral at a place whose type names a type parameter of its generic declaration is one value for each instance: two evaluations at one instance's type are one object, two instances' types two objects. *)
+component NumeralGenericPlaceCompiled
+export Executable
+
+object Gen[\T\](v: ZZ32)
+  coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) = Gen[\T\](v)
+  opr -(self): Gen[\T\] = Gen[\T\](0 - v)
+end
+
+object Box[\T\]()
+  m(): Gen[\T\] = 3
+  n(): Gen[\T\] = -3
+end
+
+trait Holder[\T\]
+  h(): Gen[\T\] = 5
+end
+
+object HolderOf[\T\]() extends Holder[\T\] end
+
+object Plain()
+  g[\U\](): Gen[\U\] = 6
+end
+
+mk[\T\](): Gen[\T\] = 4
+
+sEq(a: Any, b: Any): Boolean = builtinPrimitive("com.sun.fortress.nativeHelpers.equality.sEquiv")
+
+run(): () = do
+  a = Box[\RR64\]()
+  b = Box[\String\]()
+  assert(a.m().v, 3, "m() of Box of RR64 sees the value 3")
+  assert(NOT sEq(a.m(), b.m()), "two instances' types give two objects")
+  assert(sEq(a.m(), a.m()), "two evaluations at one instance's type are one object")
+  assert(a.n().v, -3, "-3 at Gen of RR64 is Gen's minus on the coercion of 3")
+  assert(sEq(a.n(), a.n()), "a negative constant at one instance's type is one object")
+  assert(sEq(mk[\RR64\](), mk[\RR64\]()), "a generic function's place at one instance is one object")
+  assert(NOT sEq(mk[\RR64\](), mk[\String\]()), "a generic function's place at two instances is two objects")
+  h = HolderOf[\RR64\]()
+  assert(sEq(h.h(), h.h()), "a generic trait's method's place at one instance is one object")
+  p = Plain()
+  assert(sEq(p.g[\RR64\](), p.g[\RR64\]()), "a generic method's place at one instance is one object")
+  assert(NOT sEq(p.g[\RR64\](), p.g[\String\]()), "a generic method's place at two instances is two objects")
+  println("PASS")
+end
+
+end

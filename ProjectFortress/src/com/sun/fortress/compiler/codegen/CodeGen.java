@@ -303,6 +303,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * One list for the component, shared by every nested code generator.
      */
     private List<NumeralCoercionSite> numeralCoercionSites;
+    /* The number of places of a numeral whose type names a type variable, over the component. */
+    private int[] genericNumeralPlaces;
     
     
     /**
@@ -442,6 +444,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         this.initializedStaticFields_TO = c.initializedStaticFields_TO;
         this.initializedInstanceFields_O = c.initializedInstanceFields_O;
         this.numeralCoercionSites = c.numeralCoercionSites;
+        this.genericNumeralPlaces = c.genericNumeralPlaces;
       
         this.component = c.component;
         this.ci = c.ci;
@@ -456,6 +459,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         localFunctionNames = new HashSet<String>();
         closureClassNames = new HashSet<String>();
         numeralCoercionSites = new ArrayList<NumeralCoercionSite>();
+        genericNumeralPlaces = new int[1];
         packageAndClassName = NamingCzar.javaPackageClassForApi(c.getName());
         String dotted = NamingCzar.javaPackageClassForApi(c.getName(), ".");
         JarOutputStream jos;
@@ -6463,6 +6467,10 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             numeralSite(x, negated, NamingCzar.jvmBoxedTypeDesc(x.getInfo().getExprType().unwrap(), thisApi()));
             return;
         }
+        negated = negatedGenericNumeral(x);
+        if (negated != null && negated != emittingNumeralSite &&
+            genericNumeralPlace(x, negated, x.getInfo().getExprType().unwrap()))
+            return;
         FunctionalRef op = x.getOp();
         List<Expr> args = x.getArgs();
 
@@ -9061,6 +9069,66 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     }
 
     /**
+     * Whether x is a program's type's own prefix minus on the coercion of a numeral at a type
+     * that names a type variable, as negatedNumeralSite is at a type that names none.
+     */
+    private _RewriteFnApp negatedGenericNumeral(OpExpr x) {
+        if (x.getArgs().size() != 1 || !(x.getArgs().get(0) instanceof _RewriteFnApp)) return null;
+        _RewriteFnApp app = (_RewriteFnApp) x.getArgs().get(0);
+        if (!x.getOp().getOriginalName().getText().equals("-")) return null;
+        if (!NodeUtil.getSpan(x).equals(NodeUtil.getSpan(app))) return null;
+        if (!isNumeralCoercionCall(app)) return null;
+        Option<Type> t = x.getInfo().getExprType();
+        if (t.isNone() || !(t.unwrap() instanceof TraitType) || !mentionsTypeVariable(t.unwrap())) return null;
+        return app;
+    }
+
+    /**
+     * A numeral's place whose type names a type variable of its generic declaration: one value
+     * for each instance (P-176), held in a static field of the class that the place's code is
+     * in, which the class loader makes for each instance, and filled once, at the first
+     * evaluation, by a synchronized method of that class.  False, having emitted nothing, where
+     * that class is an interface or the type is no trait's.
+     */
+    private boolean genericNumeralPlace(Expr whole, _RewriteFnApp app, Type type) {
+        String owner = cw.className();
+        type = withoutSelfType(type);
+        if (owner == null || cw.isInterface() || !(type instanceof TraitType)) return false;
+        String desc = NamingCzar.jvmBoxedTypeDesc(type, thisApi());
+        int k = genericNumeralPlaces[0]++;
+        String field = "numeral$place$" + k;
+        String init = "numeral$place$init$" + k;
+        cw.visitField(ACC_PUBLIC + ACC_STATIC, field, desc, null, null);
+        CodeGenMethodVisitor savedMv = mv;
+        _RewriteFnApp savedSite = emittingNumeralSite;
+        try {
+            mv = cw.visitCGMethod(ACC_PUBLIC + ACC_STATIC + ACC_SYNCHRONIZED, init, "()" + desc, null, null);
+            mv.visitCode();
+            org.objectweb.asm.Label done = new org.objectweb.asm.Label();
+            mv.visitFieldInsn(GETSTATIC, owner, field, desc);
+            mv.visitJumpInsn(IFNONNULL, done);
+            emittingNumeralSite = app;
+            if (whole == app) emitNumeralCoercionCall(app);
+            else whole.accept(this);
+            mv.visitFieldInsn(PUTSTATIC, owner, field, desc);
+            mv.visitLabel(done);
+            mv.visitFieldInsn(GETSTATIC, owner, field, desc);
+            methodReturnAndFinish();
+        } finally {
+            mv = savedMv;
+            emittingNumeralSite = savedSite;
+        }
+        org.objectweb.asm.Label have = new org.objectweb.asm.Label();
+        mv.visitFieldInsn(GETSTATIC, owner, field, desc);
+        mv.visitInsn(DUP);
+        mv.visitJumpInsn(IFNONNULL, have);
+        mv.visitInsn(POP);
+        mv.visitMethodInsn(INVOKESTATIC, owner, init, "()" + desc);
+        mv.visitLabel(have);
+        return true;
+    }
+
+    /**
      * Each numeral's place is one value (P-176), made once: the component's
      * class computes it in its static initializer, when it loads, and keeps it
      * in a static field that each evaluation of the place reads. A coercion
@@ -9298,7 +9366,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             return;
         }
         if (isNumeralCoercionCall(x)) {
-            // A place whose value depends on a type variable: the call runs at each evaluation.
+            // A place whose value depends on a type variable: one value for each instance.
+            if (genericNumeralPlace(x, x, ((ArrowType) ((FnRef) x.getFunction()).getInfo().getExprType().unwrap()).getRange()))
+                return;
             emitNumeralCoercionCall(x);
             return;
         }
