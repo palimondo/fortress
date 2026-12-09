@@ -651,6 +651,8 @@ trait BoundedRange2D extends { Range2D, BoundedRange[\(ZZ32,ZZ32)\] }
     narrowToRange(other:Range[\(ZZ32,ZZ32)\]): BoundedRange[\(ZZ32,ZZ32)\] =
         checkSelection2D[\BoundedRange[\(ZZ32,ZZ32)\]\](self, other, self INTERSECTION other)
     narrowToRange(other:OpenRange[\(ZZ32,ZZ32)\]): BoundedRange[\(ZZ32,ZZ32)\] = self INTERSECTION other
+    every(s_i:ZZ32, s_j:ZZ32): BoundedRange2D
+    atMost(n_i:ZZ32, n_j:ZZ32): FullRange2D
 end
 
 combine3D(i:BoundedScalarRange, j:BoundedScalarRange, k:BoundedScalarRange): BoundedRange3D =
@@ -664,6 +666,8 @@ trait BoundedRange3D extends { Range3D, BoundedRange[\(ZZ32,ZZ32,ZZ32)\] }
     narrowToRange(other:Range[\(ZZ32,ZZ32,ZZ32)\]): BoundedRange[\(ZZ32,ZZ32,ZZ32)\] =
         checkSelection3D[\BoundedRange[\(ZZ32,ZZ32,ZZ32)\]\](self, other, self INTERSECTION other)
     narrowToRange(other:OpenRange[\(ZZ32,ZZ32,ZZ32)\]): BoundedRange[\(ZZ32,ZZ32,ZZ32)\] = self INTERSECTION other
+    every(s_i:ZZ32, s_j:ZZ32, s_k:ZZ32): BoundedRange3D
+    atMost(n_i:ZZ32, n_j:ZZ32, n_k:ZZ32): FullRange3D
 end
 
 trait ScalarRangeWithLeft
@@ -759,6 +763,10 @@ object LeftRange2D(l_i:ZZ32, l_j:ZZ32, str_i:ZZ32, str_j:ZZ32)
         combine2D(self.range1.forward(), self.range2.forward())
     recombine(i:LeftScalarRange, j:LeftScalarRange): LeftRange2D =
         combine2D(i, j)
+    every(s_i:ZZ32, s_j:ZZ32): BoundedRange2D =
+        combine2D(self.range1.every(s_i), self.range2.every(s_j))
+    atMost(n_i:ZZ32, n_j:ZZ32): FullRange2D =
+        combine2D(self.range1.atMost(n_i), self.range2.atMost(n_j))
     opr INTERSECTION(self, other: Range[\(ZZ32,ZZ32)\]): BoundedRange2D =
         fail("other is Range[\\(ZZ32,ZZ32)\\] but not Range2D")
     opr INTERSECTION(self, other: Range2D): BoundedRange2D =
@@ -805,6 +813,10 @@ object LeftRange3D(l_i:ZZ32, l_j:ZZ32, l_k:ZZ32, str_i:ZZ32, str_j:ZZ32, str_k:Z
         combine3D(self.range1.forward(), self.range2.forward(), self.range3.forward())
     recombine(i:LeftScalarRange, j:LeftScalarRange, k:LeftScalarRange): LeftRange3D =
         combine3D(i, j, k)
+    every(s_i:ZZ32, s_j:ZZ32, s_k:ZZ32): BoundedRange3D =
+        combine3D(self.range1.every(s_i), self.range2.every(s_j), self.range3.every(s_k))
+    atMost(n_i:ZZ32, n_j:ZZ32, n_k:ZZ32): FullRange3D =
+        combine3D(self.range1.atMost(n_i), self.range2.atMost(n_j), self.range3.atMost(n_k))
     opr INTERSECTION(self, other: Range[\(ZZ32,ZZ32,ZZ32)\]): BoundedRange3D =
         fail("other is Range[\\(ZZ32,ZZ32,ZZ32)\\] but not Range3D")
     opr INTERSECTION(self, other: Range3D): BoundedRange3D =
@@ -929,6 +941,10 @@ object RightRange2D(r_i:ZZ32, r_j:ZZ32, str_i:ZZ32, str_j:ZZ32)
         combine2D(self.range1.forward(), self.range2.forward())
     recombine(i:RightScalarRange, j:RightScalarRange): RightRange2D =
         combine2D(i, j)
+    every(s_i:ZZ32, s_j:ZZ32): BoundedRange2D =
+        combine2D(self.range1.every(s_i), self.range2.every(s_j))
+    atMost(n_i:ZZ32, n_j:ZZ32): FullRange2D =
+        combine2D(self.range1.atMost(n_i), self.range2.atMost(n_j))
     opr INTERSECTION(self, other: Range[\(ZZ32,ZZ32)\]): BoundedRange2D =
         fail("other is Range[\\(ZZ32,ZZ32)\\] but not Range2D")
     opr INTERSECTION(self, other: Range2D): BoundedRange2D =
@@ -975,6 +991,10 @@ object RightRange3D(r_i:ZZ32, r_j:ZZ32, r_k:ZZ32, str_i:ZZ32, str_j:ZZ32, str_k:
         combine3D(self.range1.forward(), self.range2.forward(), self.range3.forward())
     recombine(i:RightScalarRange, j:RightScalarRange, k:RightScalarRange): RightRange3D =
         combine3D(i, j, k)
+    every(s_i:ZZ32, s_j:ZZ32, s_k:ZZ32): BoundedRange3D =
+        combine3D(self.range1.every(s_i), self.range2.every(s_j), self.range3.every(s_k))
+    atMost(n_i:ZZ32, n_j:ZZ32, n_k:ZZ32): FullRange3D =
+        combine3D(self.range1.atMost(n_i), self.range2.atMost(n_j), self.range3.atMost(n_k))
     opr INTERSECTION(self, other: Range[\(ZZ32,ZZ32,ZZ32)\]): BoundedRange3D =
         fail("other is Range[\\(ZZ32,ZZ32,ZZ32)\\] but not Range3D")
     opr INTERSECTION(self, other: Range3D): BoundedRange3D =
@@ -1135,6 +1155,10 @@ trait FullRange2D
     getter generator(): Generator[\(ZZ32,ZZ32)\] = self.range1.cross[\ZZ32\](self.range2)
     getter indices(): Generator[\(ZZ32,ZZ32)\] = self.range1.indices.cross[\ZZ32\](self.range2.indices)
     opr |self|: ZZ32 = |self.range1| |self.range2|
+    every(s_i:ZZ32, s_j:ZZ32): FullRange2D =
+        combine2D(self.range1.every(s_i), self.range2.every(s_j))
+    atMost(n_i:ZZ32, n_j:ZZ32): FullRange2D =
+        combine2D(self.range1.atMost(n_i), self.range2.atMost(n_j))
     flip(): FullRange2D = do
         (l_i,l_j) = self.left.get
         (r_i,r_j) = self.right.get
@@ -1206,6 +1230,10 @@ trait FullRange3D
         self.range1.indices.cross[\ZZ32\](self.range2.indices).cross[\ZZ32\](self.range3.indices).map[\(ZZ32,ZZ32,ZZ32)\](
             tupleFlatten[\ZZ32,ZZ32,ZZ32\])
     opr |self|: ZZ32 = |self.range1| |self.range2| |self.range3|
+    every(s_i:ZZ32, s_j:ZZ32, s_k:ZZ32): FullRange3D =
+        combine3D(self.range1.every(s_i), self.range2.every(s_j), self.range3.every(s_k))
+    atMost(n_i:ZZ32, n_j:ZZ32, n_k:ZZ32): FullRange3D =
+        combine3D(self.range1.atMost(n_i), self.range2.atMost(n_j), self.range3.atMost(n_k))
     flip(): FullRange3D = do
         (l_i,l_j,l_k) = self.left.get
         (r_i,r_j,r_k) = self.right.get

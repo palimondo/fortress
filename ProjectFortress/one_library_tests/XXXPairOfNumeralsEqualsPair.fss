@@ -1,0 +1,11 @@
+(* A pair of numerals compared by = with a pair of ZZ32 values converts each numeral to ZZ32, and the compiled checker accepts it. *)
+component XXXPairOfNumeralsEqualsPair
+export Executable
+
+run(): () = do
+  r = ((0,0)#).atMost(2,1)
+  assert(r.left.get = (0,0), "literals.tex, section \"Literals\": the numerals of (0,0) convert to ZZ32 beside the pair (0,0) of ZZ32 values")
+  println("PASS")
+end
+
+end
