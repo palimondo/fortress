@@ -1952,3 +1952,14 @@ The other parts, from the landing's list of the skill's sentences that it made f
 - `interpreter.md`: the paragraph on an array literal assigned to an array variable cut. Ledger R-1025, fixed by `0bd4e6a5b`; `tests/ArrayLiteralAssigned.fss`.
 - `library.md`, the order on pairs: walk's refusal of numbers of two run-time types at one position cut, and "two ways" made "one way". Ledger R-1211; `tests/TupleOrderMixedWalk.fss`.
 - `records.md`, "To add a row", step 2: a row cites no FACTS or POSITIONS entry and states in words each decision that it needs. `.claude/skills/coordinator/references/record.md`, "What an entry is".
+
+The cold read of these changes, 2026-12-09, its flags settled by the writer (`explorations/compile-ladder/climb-batch-39b/skills/cold-read.md`).
+
+- `compiler.md`, R-1081: moved out of the list on numerals and sizes, as a trap of its own; "Delete such a clause" cut, as a workaround (P-180); walk accepts the clause, and the rules do not settle which is right. Ledger R-1081, `CONTESTED`, its notes.
+- `interpreter.md`, R-705: "by the parameter type of an enclosing call". Ledger R-705; F-459.
+- `interpreter.md`, R-1359: "the call's instance of a generic declaration". Ledger R-1359.
+- `records.md`: the rule on citing entries moved before "To add a row", for the notes and every rewrite too, and the decision named as the curator's that the row rests on. `.claude/skills/coordinator/references/record.md`, "What an entry is".
+- `revival-changes.md`, the opening: an untagged sentence is cited by the code or a test, not by a POSITIONS entry; "ledger row" where a row is first named; an F-N's test written when the worker tests that defect.
+- `revival-changes.md`, "Traits and objects": P-60 and P-147 reworded with no change of meaning.
+- `revival-changes.md`, "Numbers", P-165's `=`: the two pairs named apart. `library.md`, the coercion of `ZZ32` into `RR64`.
+- `revival-changes.md`, R-1008: "an object's method". Ledger R-1008.

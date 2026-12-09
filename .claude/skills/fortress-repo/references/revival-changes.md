@@ -1,12 +1,12 @@
 # What the revival changed in the team's Fortress
 
-This part gives the rules of revived Fortress where they differ from the team's Fortress and from Java, Scala, Haskell or Julia. A rule holds on both paths unless it names one. A sentence that names a POSITIONS entry (P-N) states a decision of the curator. A sentence without one states a fact of the tree. Build on it, and cite the code or a test that shows it, not a decision.
+This part gives the rules of revived Fortress where they differ from the team's Fortress and from Java, Scala, Haskell or Julia. A rule holds on both paths unless it names one. A sentence that names a POSITIONS entry (P-N) states a decision of the curator. A sentence without one states a fact of the tree. Build on it. When you cite it, cite the code or a test that shows it, not a POSITIONS entry.
 
 The team's later decision wins over its earlier one (P-26), so the type papers (`Papers/`) win over the Working Draft. The Working Draft is the unrevised specification, in `Specification-1.0-frozen/`. Do not copy its examples that the revised specification, `Specification/`, marks "Not allowed": they break the exclusion rule (P-97). An old note of the team, a team test and your training can be right about the team's walk and wrong here.
 
-A path that departs from a rule here has a defect. Where the two paths differ, the difference is a defect, not a rule (P-180). Record or fix it as `tests-writing.md`, "How a defect is recorded", says. If no rule here decides the case and no row holds it, explore it. A program that one path accepts is not proven valid. Walk's load check also refuses some valid programs. If walk refuses a program, find the case in `interpreter.md`, "What walk checks", before you change the program or walk.
+A path that departs from a rule here has a defect. Where the two paths differ, the difference is a defect, not a rule (P-180). Record or fix it as `tests-writing.md`, "How a defect is recorded", says. If no rule here decides the case and no ledger row holds it, explore it. A program that one path accepts is not proven valid. Walk's load check also refuses some valid programs. If walk refuses a program, find the case in `interpreter.md`, "What walk checks", before you change the program or walk.
 
-A ledger row (R-N) is a row of the gap ledger. It holds a defect, or a case that no rule decides yet. A FACTS entry (F-N) cited in place of a row names a known defect too. Write its test as for a row, and cite the entry. A passage marked "Silent defect" names a defect that gives no error on at least one path.
+A ledger row (R-N) is a row of the gap ledger. It holds a defect, or a case that no rule decides yet. A FACTS entry (F-N) cited in place of a row names a known defect too. When you test such a defect, write the test as for a row, and cite the entry. A passage marked "Silent defect" names a defect that gives no error on at least one path.
 
 The rules hold for the one library, which walk runs and `fortress compile` reads with `FORTRESS_LIBRARY=one`. Until the switch-over, a compile without it checks against the compiler's prelude, which lacks rules of "Numbers" and "Traits and objects": `QQ`, `Index`, `=` over `Any`, `/` except at `RR64`, and some conversions and powers. `compiler.md`, "The compiler's prelude, until the switch-over", lists the gaps. Do not fix them in the prelude.
 
@@ -35,7 +35,7 @@ The rules hold for the one library, which walk runs and `fortress compile` reads
 
 **`override` widens.** An `override` overrides an inherited declaration only if the inherited parameter types are strictly narrower than its own. To replace one at its own parameter types, declare it again without `override`. An `override` in a trait also overrides in every type below it. The overriding return type must be a subtype. Both paths refuse an `override` that overrides nothing, so under walk a Java-style `override` in the library stops every program.
 
-**A `comprises` clause speaks of values (P-60).** Every value of the trait is a value of a listed type, so, unlike Java's `permits`, the clause need not name each direct subtype. **Bodies at or below an inherited abstract method's parameter types that together cover them define it (P-147).** `interpreter.md`, "What walk checks", gives both.
+**A `comprises` clause lists types that hold every value of the trait (P-60).** Unlike Java's `permits`, the clause need not name each direct subtype. **Bodies define an inherited abstract method where their parameter types lie at or below the method's and together cover them (P-147).** `interpreter.md`, "What walk checks", gives both.
 
 **In a self-typed trait, `self` is the trait met with its parameter (P-146).** A trait `T` is self-typed if both conditions hold:
 
@@ -103,7 +103,7 @@ A program's own number type takes a folded constant only through a coercion from
 - `signed` and `unsigned` give the signed and unsigned type of the same width;
 - `big` gives a `ZZ`. It is the only low-bits function on `ZZ`, so for a `ZZ` value `z`, write `z.asZZ32`.
 
-**`Number` declares nothing (P-165).** Generic code over `T extends Number` can call on a `T` no method or operator that the number types declare, unlike code over Haskell's `Num`. Declare such a function once for each number type. At a known number type, `x.asRR64` converts into `RR64`. Two numbers of different types are `=` only where a coercion carries one into the other, as a `ZZ32` and a `ZZ64` or an `RR64`. Otherwise `=` is `SEQV` and answers `false` with no error, as for a `ZZ64` against an equal `RR64`. A numeral reaches a type's own `=` by its coercion, so `u = 0` is `true` for a zero `u: NN32`.
+**`Number` declares nothing (P-165).** Generic code over `T extends Number` can call on a `T` no method or operator that the number types declare, unlike code over Haskell's `Num`. Declare such a function once for each number type. At a known number type, `x.asRR64` converts into `RR64`. Two numbers of different types are `=` only where a coercion carries one into the other. A `ZZ32` and a `ZZ64` are such a pair, and so are a `ZZ32` and an `RR64`. Otherwise `=` is `SEQV` and answers `false` with no error, as for a `ZZ64` against an equal `RR64`. A numeral reaches a type's own `=` by its coercion, so `u = 0` is `true` for a zero `u: NN32`.
 
 **An integer power answers its base's type (P-153).** The exponent is of any integer type. At a negative exponent, 1 and -1 give their power, 0 raises `DivisionByZero`, and other bases raise `IntegerOverflow`, so `10^(-k)` raises. For a fraction, write `2.0^(-1)` or `(2/3)^(-1)`.
 
@@ -111,7 +111,7 @@ A program's own number type takes a folded constant only through a coercion from
 
 ## Reductions and comprehensions
 
-**Silent defect (R-1008): at some declared types the two paths sum in different types.** For `SUM`, `PROD`, `BIG MAX` and `BIG MIN` without a written static argument, the checker takes the expected type of the place (`library.md`). Walk takes only the declared type of a local variable or of a top-level or local function's return. For `meth(): RR64 = SUM[j <- 0#4] huge(j)`, over `ZZ32` elements of 2^30, walk raises `IntegerOverflow`, and the checker sums in `RR64`. Under walk, a field and an assignment overflow in the same way, and a top-level variable stops the load.
+**Silent defect (R-1008): at some declared types the two paths sum in different types.** For `SUM`, `PROD`, `BIG MAX` and `BIG MIN` without a written static argument, the checker takes the expected type of the place (`library.md`). Walk takes only the declared type of a local variable or of a top-level or local function's return. For an object's method `meth(): RR64 = SUM[j <- 0#4] huge(j)`, over `ZZ32` elements of 2^30, walk raises `IntegerOverflow`, and the checker sums in `RR64`. Under walk, a field and an assignment overflow in the same way, and a top-level variable stops the load.
 
 **A reduction without an identity extends `AssociativeReduction[\R\]`, whose `simpleJoin` takes and answers `R`.** `BIG MIN`, `BIG MAX` and the string reduction `BIG //` are such reductions. The library lifts their elements to `Maybe[\R\]` inside the reduction, so `BIG MAX` over a generator still answers `R`. Walk refuses at load a reduction without static parameters that declares `simpleJoin` at `Any` or untyped, and a generic one fails at its first join. Do not copy the team's tests, which declare it at `Any`.
 

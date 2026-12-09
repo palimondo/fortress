@@ -106,10 +106,12 @@ Add a row, or write one into your report, only for a gap that a run shows: a tes
 
 A draft row is a row that a report holds and the ledger does not. Before you add one, run its reproducer on your tree as it stands, unless the report shows that run. Its result decides whether you add the row, narrow its claim or drop it.
 
+In a row, its notes included, cite no FACTS or POSITIONS entry. Where a row rests on a decision of the curator, state the decision in words.
+
 To add a row:
 
 1. Print the row template, about 3 KB: `$T 'doc:explorations/fortress-gap-ledger.md#The row template'`.
-2. Write the row as one line in a file under your tree's `tmp/`, with `?` in its number cell. Cite no FACTS or POSITIONS entry in the row. State in words each decision that it needs.
+2. Write the row as one line in a file under your tree's `tmp/`, with `?` in its number cell.
 3. Run `$L add FILE --section TITLE`. It numbers the row and puts it in that section. If the row breaks the template, it adds nothing and prints each rule broken. `$L sections` lists the titles.
 
 To change a row:
