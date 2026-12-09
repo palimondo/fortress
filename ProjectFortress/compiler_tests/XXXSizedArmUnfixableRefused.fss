@@ -1,0 +1,13 @@
+component XXXSizedArmUnfixableRefused
+export Executable
+
+(* A numeral argument whose most specific declaration has a size that the call cannot fix is refused, not passed to a wider declaration. *)
+
+ee[\nat n\](x: ZZ32): ZZ32 = n
+ee(x: Any): ZZ32 = 2
+
+run(): () = do
+    println(ee(5))
+  end
+
+end

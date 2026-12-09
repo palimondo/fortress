@@ -1,0 +1,32 @@
+component WhereBoundOverloadCompiled
+export Executable
+
+(* A where condition on a function's own static parameter bounds it in the overloading check as a bound in the header does: pick beside a declaration on ZZ32, and two h over excluding traits, are each a valid overloading. *)
+
+trait Named
+    getter name(): String
+end
+object Cat extends Named
+    getter name(): String = "cat"
+end
+
+pick[\U\](u: U): String where { U extends Named } = "named " u.name
+pick(z: ZZ32): String = "int"
+
+trait A excludes { B } end
+trait B end
+object Oa extends A end
+object Ob extends B end
+
+h[\U\](u: U): String where { U extends A } = "A"
+h[\U\](u: U): String where { U extends B } = "B"
+
+run(): () = do
+    assert(pick(Cat), "named cat", "a Named runs the where-bounded pick")
+    assert(pick(3), "int", "a ZZ32 runs pick on ZZ32")
+    assert(h(Oa), "A", "an A runs the h bounded by A")
+    assert(h(Ob), "B", "a B runs the h bounded by B")
+    println("PASS")
+  end
+
+end

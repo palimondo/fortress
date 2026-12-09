@@ -1,0 +1,4 @@
+tests=TraitMethodDiamondRedeclaredGenericCompiled
+link
+run
+run_out_WIcontains=PASS

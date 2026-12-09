@@ -3270,17 +3270,17 @@ is an object type: the two overlap at a
 neither is more specific than the other; the interpreter runs the first for a
 call to which both apply, and the compiled type checker refuses the pair
 (row~788 of the revival's gap ledger).
-They also differ on a pair whose static parameters' bounds exclude each other, as
+They agree on a pair whose static parameters' bounds exclude each other, as
 \EXP{\VAR{tint}\llbracket{}T \KWD{extends} \TYP{Red}\rrbracket(x\COLON
 \TYP{Box}\llbracket{}T\rrbracket)} beside
 \EXP{\VAR{tint}\llbracket{}T \KWD{extends} \TYP{Blue}\rrbracket(x\COLON
 \TYP{Box}\llbracket{}T\rrbracket)} where \TYP{Red}, \TYP{Blue} and
 \TYP{Box} are object types: the interpreter loads it, reading two static
 parameters whose bounds exclude each other as never one type, and the compiled
-type checker refuses it, its reduction making of the two static parameters one
-bounded by both, which it does not find empty: though its test of exclusion reads
-the bounds, \EXP{\TYP{Box}\llbracket\TYP{BottomType}\rrbracket} is an
-instance of both domains (row~786 of the revival's gap ledger).
+type checker accepts it, its reduction making of the two static parameters one
+bounded by both, which has no instance, since no static argument is
+\TYP{BottomType}; its code generator stops where the two static parameters
+share a name, as here (row~1212 of the revival's gap ledger).
 The calculus of \appref{overloading-calculus} keeps its rule that two
 declarations with the same number of parameters have static parameters with the
 same bounds; it admits fewer overloadings than these chapters, so that its valid
@@ -6902,8 +6902,10 @@ compiled type checker takes them to exclude where the static argument that the
 two parameter types force is a named type that fails the bound, and where a
 static parameter that stands at the top of their meet, read as within its
 declared bounds, leaves the meet empty, as for row~713's pair, which the
-interpreter loads too; it reads no bound of a static parameter that
-stands inside a static argument (\secref{overloading-static-params}).
+interpreter loads too; inside a static argument the compiled type checker
+reads of a static parameter's bounds only whether they meet at
+\TYP{BottomType} alone, which leaves the meet empty
+(\secref{overloading-static-params}).
 Whether a \KWD{nat} parameter, which may appear wherever a variable of type
 \EXP{\mathbb{N}32} can (\secref{natparams}), may be a component of a range is
 settled (\secref{revival-inference}): it converts to \EXP{\mathbb{Z}32} as an

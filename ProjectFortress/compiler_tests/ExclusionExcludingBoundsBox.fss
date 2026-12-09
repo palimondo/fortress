@@ -1,0 +1,19 @@
+component ExclusionExcludingBoundsBox
+export Executable
+
+(* Two generic declarations on a box of a type, one bounded by the object Red and one by the object Blue, are a valid overloading, since no static argument is Bottom, so no box lies in both domains, and each box runs its own declaration. *)
+
+object Red end
+object Blue end
+object Box[\T\] end
+
+tint[\T extends Red\](x: Box[\T\]): String = "red"
+tint[\U extends Blue\](x: Box[\U\]): String = "blue"
+
+run(): () = do
+    assert(tint(Box[\Red\]), "red", "a box of Red runs the declaration bounded by Red")
+    assert(tint(Box[\Blue\]), "blue", "a box of Blue runs the declaration bounded by Blue")
+    println("PASS")
+  end
+
+end

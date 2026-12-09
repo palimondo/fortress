@@ -282,13 +282,12 @@ trait Functionals { self: STypeChecker with Common =>
       }
     }
 
-    // Do the recursion to check the args. A declaration that only a numeral's
-    // default at a parameter of its default type made applicable, and whose
-    // size the call then leaves unknown, is checked as the numeral is.
-    recurOnArgs(args) match {
-      case Right(NoContextError(_, _, Some(_))) if !(args eq args0) => recurOnArgs(args0)
-      case r => r
-    }
+    // Do the recursion to check the args. A declaration that a numeral's
+    // default at a parameter of its default type makes applicable, and whose
+    // size the call then leaves unknown, keeps that error, so that the call
+    // is refused where the declaration is the most specific, not passed over
+    // to a wider one (P-40).
+    recurOnArgs(args)
   }
 
   /**

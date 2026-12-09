@@ -67,7 +67,7 @@
 # test_run.py beside this script tests these readings on canned run outputs.
 set -u
 
-STOCK_SHA=3aa230556ec942d78e90535dd61c012d450acfa8950d0569f8ab1e047bed59ab   # ProjectFortress/src/com/sun/fortress/compiler/StaticChecker.java, 2026-12-07
+STOCK_SHA=db4c3a3b3ef728c4e49108afaf91eecb854b5967906e968bf9a8d7a2ca275b82   # ProjectFortress/src/com/sun/fortress/compiler/StaticChecker.java, 2026-12-09
 
 OUT=${1:-}
 if [ -z "$OUT" ] ; then echo "usage: $0 <out-file> [scratch-dir]" >&2 ; exit 1 ; fi

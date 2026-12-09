@@ -4,7 +4,7 @@ export Executable
 
 gg[\T extends Number\](x: ZZ32, y: T): String = "gg generic[" || typeOf(x) || "," || typeOf(y) || "]"
 gg(x: Any, y: Any): String = "gg plain[" || typeOf(x) || "," || typeOf(y) || "]"
-ee[\nat n\](x: ZZ32): ZZ32 = 1
+ee(x: ZZ32): ZZ32 = 1
 ee(x: Any): ZZ32 = 2
 typeOf(x: Any): String = typecase x of
     ZZ32 => "ZZ32"

@@ -40,7 +40,6 @@ import com.sun.fortress.scala_src.linker.ApiLinker;
 import com.sun.fortress.scala_src.linker.CompoundApiChecker;
 import com.sun.fortress.scala_src.typechecker.ApiTypeExtractor;
 import com.sun.fortress.scala_src.typechecker.CoercionTest;
-import com.sun.fortress.scala_src.typechecker.ExclusionOracle;
 import com.sun.fortress.scala_src.typechecker.ExportChecker;
 import com.sun.fortress.scala_src.typechecker.IndexBuilder;
 import com.sun.fortress.scala_src.typechecker.TraitTable;

@@ -25,7 +25,7 @@ shown(o: Object): String = typecase o of
     else => "other"
   end
 
-ee[\nat n\](e: ZZ32): ZZ32 = 1
+ee(e: ZZ32): ZZ32 = 1
 ee(e: Any): ZZ32 = 2
 
 object Tally(n: ZZ32)

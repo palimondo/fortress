@@ -1,0 +1,28 @@
+(* An object that reaches a self-typed generic trait's method along two paths, one of them through a trait that declares the method again at the same parameter types, runs that lower trait's declaration, wherever the trait stands in the extends clause. *)
+component TraitMethodDiamondRedeclaredGenericCompiled
+export Executable
+
+trait Top[\T extends Top[\T\]\]
+    m(o: T): String = "Top"
+    fm(self, o: T): String = "Top"
+end
+trait Plain[\T extends Plain[\T\]\] extends Top[\T\]
+end
+trait Again[\T extends Again[\T\]\] extends Top[\T\]
+    m(o: T): String = "Again"
+    fm(self, o: T): String = "Again"
+end
+object Second extends { Plain[\Second\], Again[\Second\] }
+end
+object First extends { Again[\First\], Plain[\First\] }
+end
+
+run(): () = do
+    assert(Second.m(Second), "Again", "a dotted method, the redeclaring trait second")
+    assert(fm(Second, Second), "Again", "a functional method, the redeclaring trait second")
+    assert(First.m(First), "Again", "a dotted method, the redeclaring trait first")
+    assert(fm(First, First), "Again", "a functional method, the redeclaring trait first")
+    println("PASS")
+  end
+
+end

@@ -1,0 +1,19 @@
+component WhereBoundBesideUnboundedCompiled
+export Executable
+
+(* A generic declaration whose where condition bounds its static parameter by A is more specific than the same declaration without the condition, so the two are a valid overloading, which compiles and links. *)
+
+trait A end
+object Oa extends A end
+object Ob end
+
+f[\T\](x: T): ZZ32 where { T extends A } = 1
+f[\U\](x: U): ZZ32 = 2
+
+run(): () = do
+    assert(f(Oa), 1, "an A runs the where-bounded f")
+    assert(f(Ob), 2, "another value runs the unbounded f")
+    println("PASS")
+  end
+
+end

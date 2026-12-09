@@ -1,0 +1,14 @@
+component OneLibraryNumeralPowerTie
+export Executable
+
+(* A numeral base beside an exponent of type ZZ32 runs the power of the numeral's default, ZZ32, among the powers of every number type that the numeral converts into. *)
+
+run(): () = do
+    k: ZZ32 = 3
+    x = 10^k
+    y: ZZ32 = x
+    assert(y, 1000, "10^k is ZZ32's 1000")
+    println("PASS")
+  end
+
+end

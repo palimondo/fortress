@@ -520,10 +520,19 @@ class TypeSchemaAnalyzer(implicit val ta: TypeAnalyzer) {
             case None => false
             case Some(nsp) =>
               val nta = ta.extend(nsp, None)
-              isTrue(nta.subtype(sub(body), BOTTOM))(nta)
+              noInstance(nsp, nta) || isTrue(nta.subtype(sub(body), BOTTOM))(nta)
           }
       })
     }
+  }
+
+  /* Whether a type parameter of sp, read in nta, has bounds that meet only at Bottom. Such
+   * a parameter has no instance, since no static argument is Bottom, and neither has an
+   * existential that binds it: Box[\T\] for a T bounded by two objects. */
+  private def noInstance(sp: List[StaticParam], nta: TypeAnalyzer): Boolean = sp.exists {
+    case SStaticParam(_, _, _, bds, _, _, _, _: KindType, _) if bds.size > 1 =>
+      isTrue(nta.subtype(nta.meet(bds.map(_.asInstanceOf[Type])), BOTTOM))(nta)
+    case _ => false
   }
 
   /* Whether the conjunction d makes an inference variable equal to a trait type that holds,
