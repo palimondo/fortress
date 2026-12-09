@@ -1735,9 +1735,10 @@ It opens such a trait, of either kind, also where it is the result type of a
 function type, once for all the function's results, so it takes a function
 whose results are values of the trait where a function whose results share
 one listed type is expected, a call the interpreter refuses (row~751).
-The code generator compiles such a trait, but does not yet read a size off an
-argument at a call: a compiled call that opens a value of the trait to its
-size fails the JVM's verification (row~307).
+The code generator compiles such a trait, and a compiled call that opens a
+value of the trait to its size instantiates the called function when the call
+runs, at the size read off that value; before 9~December 2026 the call named
+the opened size in the classes that it loads, and failed at load (row~1173).
 The interpreter binds a \KWD{nat} or \KWD{int} \KWD{where}-clause variable as a
 size, and a type \KWD{where}-clause variable as a type that stands for every
 type, when it loads the trait, reads a listed type at every value of either in
