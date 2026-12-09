@@ -1,0 +1,23 @@
+component XXXWhereBoundMethodOverloadCompiled
+export Executable
+
+(* Two generic dotted methods of an object whose where conditions bound their own static parameters by excluding traits are a valid overloading, as with the bounds in their headers, and each runs where its condition holds. *)
+
+trait A excludes { B } end
+trait B end
+object Oa extends A end
+object Ob extends B end
+
+object Q
+    h[\U\](u: U): String where { U extends A } = "A"
+    h[\V\](v: V): String where { V extends B } = "B"
+end
+
+run(): () = do
+    println("REACHED")
+    assert(Q.h(Oa), "A", "an A runs the method bounded by A")
+    assert(Q.h(Ob), "B", "a B runs the method bounded by B")
+    println("PASS")
+  end
+
+end

@@ -128,9 +128,9 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
          .toList.map(f => (selfTyped(NF.makeArrowType(f.getSpan,
 				     paramsToType(f.parameters, f.getSpan),
 				     f.getReturnType.unwrap,
-				     getStaticParameters(f, true)), f,
+				     boundedStaticParameters(f, true)), f,
 				     (ps: JavaList[Param]) => NF.makeArrowType(f.getSpan, paramsToType(ps, f.getSpan),
-				       f.getReturnType.unwrap, getStaticParameters(f, true))),
+				       f.getReturnType.unwrap, boundedStaticParameters(f, true))),
 		           if (isFunctionalMethod(f))
 			     Some(f.asInstanceOf[JavaFunctionalMethod].selfPosition)
 			   else None,
@@ -285,15 +285,39 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
       case _ => d._3
     }
 
+    /* A functional's static parameters (getStaticParameters), each of its own bounded also by
+     * the bounds that a constraint of its where clause gives it, as by a bound in its header: a
+     * where condition on a function's or a method's own static parameters bounds them (P-151);
+     * a constraint on a trait's parameter, or on a where clause's own variable, is not read. */
+    private def boundedStaticParameters(f: JavaFunctional, lifted: Boolean): JavaList[StaticParam] = {
+      val all = getStaticParameters(f, lifted)
+      val where = f match {
+        case d: DeclaredFunction => toOption(d.ast.getHeader.getWhereClause)
+        case d: com.sun.fortress.compiler.index.DeclaredMethod => toOption(d.ast.getHeader.getWhereClause)
+        case d: JavaFunctionalMethod => toOption(d.ast.getHeader.getWhereClause)
+        case _ => None
+      }
+      val bounds = where.toList.flatMap(w => toListFromImmutable(w.getConstraints)).collect {
+        case SWhereExtends(_, n, supers) => (n.getText, supers) }
+      if (bounds.isEmpty) return all
+      val params = toListFromImmutable(all)
+      val ownFrom = params.size - toListFromImmutable(getStaticParameters(f, false)).size
+      toJavaList(params.zipWithIndex.map { case (sp, i) =>
+        val extra = if (i < ownFrom) Nil else bounds.collect { case (n, b) if n == sp.getName.getText => b }.flatten
+        if (extra.isEmpty) sp
+        else NF.makeStaticParam(sp, sp.getName.asInstanceOf[Id], toJavaList(toListFromImmutable(sp.getExtendsClause) ++ extra))
+      })
+    }
+
     /* An inherited method's own static parameters, each whose name is a static parameter
      * of the trait or object being checked renamed apart, so that the arguments the
      * replacer puts in place of the declaring trait's parameters are not captured. */
     private def ownStaticParamsApart(f: JavaFunctional): (JavaList[StaticParam], Type => Type) = {
-      val own = toListFromImmutable(getStaticParameters(f, false))
+      val own = toListFromImmutable(boundedStaticParameters(f, false))
       val env = typeAnalyzer.env
       val taken = own.map(_.getName.getText).toSet
       val clash = own.filter(p => env.contains(p.getName))
-      if (clash.isEmpty) return (getStaticParameters(f, false), (t: Type) => t)
+      if (clash.isEmpty) return (toJavaList(own), (t: Type) => t)
       val subst: List[(IdOrOp, IdOrOp)] = clash.map { p =>
         val n = p.getName
         val fresh = Iterator.from(1).map(i => NF.makeId(NU.getSpan(n), n.getText + "$" + i))
