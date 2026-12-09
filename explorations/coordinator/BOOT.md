@@ -8,7 +8,12 @@
 
 **Write this note and the held list in the register:** short sentences, active voice, a person or a named thing as the subject. No Claudisms: no clause that makes a thing the subject of an abstract verb, such as "whose report the record keeps". He bans that register (21:12 UTC).
 
-## Climb batch 39: run 2 (39b) launches
+## Climb batch 39: run 2 (39b) landed; its landing steps run
+
+- **Run 2 (39b) landed** at `2f1b01c2d1` (15:02:46 UTC on 2026-12-09), pushed, no hold; all four rungs approved; the first gate red at step 7 on `tests/Array2SliceAtNonzeroBase.fss` (`AbstractMethodError`, read by the judges as R-996's identity-hash order between two bridges); the repair took it off the compiled list (`66b35e8bc4`); the second gate green; microGPT's three walk checks 7 of 7. The coordinator doubts the removal against P-103, P-125 and P-180: the review judges it. The run's result: `/tmp/claude-0/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d/tasks/wo78boea4.output`.
+- **Its landing steps:** the tasks swept; the review (Opus, xhigh, 15:0x UTC, `explorations/reviews/batch-39b-review.md`); then the record-landing workflow with batch `39b`, base `c065187c33cae16f2c150c4a1bbbe8db4a026d3a`, landing `2f1b01c2d127ddd42bc43a50f529fd02abd646e7`; then the ladder on run 2's landing; then run 3's amendment, its Fable check, the splice and the launch. Run 3's base build `/home/user/fortress-base39c` at `2f1b01c2d1`, building since 15:0x UTC.
+
+## Climb batch 39: run 2 (39b) launched (done)
 
 - **Run 2 (39b), rungs S, N, W, B,** launched at 08:1x UTC on 2026-12-09 under his standing go, on `main`'s head after this note, base build `/home/user/fortress-base39b` at `ed7fe1a9a3` (the original trees are equal). Record amended for run 2 (`5aeb5fc461`, `f66b4a582b`), checked by the Fable 5.1 review (`42fed72b4c`, its section 6: R-1364 before R-1173 in S's order; R-1364's row cites `FortressLibrary.fss:4028` for `seq`, which is `:4060`, a note at the landing; R-1359 not yet in run 3's rung V). Block spliced (`62669e2205`); scenarios 0 problems. Price: about 6.7M written, 8 to 12.5 hours. The run's ID, args and check-ins: `<scratchpad>/batch39b/checkins.txt`. Check-ins armed to 17:39 UTC under run 1's text; they read the check-in file.
 
