@@ -47,6 +47,9 @@ public class CodeGenMethodVisitor extends MethodVisitor {
     int localVariableCount;
     boolean hasThis;
 
+    /** The number of atomic blocks of this method that enclose the code being written. */
+    int atomicDepth;
+
     // This stuff is kept around to emit debugging information.
     // All these lists are managed stack-fashion and indexed by handle.
     private List<String> varNames;

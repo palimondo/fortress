@@ -468,13 +468,26 @@ public abstract class VarCodeGen {
         public final Type fortressType;
         private final APIName ifNone;
 
+        /* Whether a closure, a local function or a task of the scope names the local: then every
+           access asks whether it runs in a transaction, as another thread or a later call may. */
+        private final boolean captured;
+        /* Whether an atomic block of the scope names the local: then an access outside such a
+           block asks too, since a nested block's writes reach the enclosing transaction and not
+           the cell (atomic.tex, "Atomic Expressions"). */
+        private final boolean namedInABlock;
+        /* The atomic blocks of the method that enclose the declaration. */
+        private final int declarationDepth;
 
-        public LocalMutableVar(IdOrOp id, Type fortressType, CodeGen cg, APIName ifNone) {
+        public LocalMutableVar(IdOrOp id, Type fortressType, CodeGen cg, APIName ifNone,
+                               boolean captured, boolean namedInABlock) {
             super(id.getText(), fortressType);
             this.name = id.getText();
             this.fortressType = fortressType;
             this.offset = cg.mv.createCompilerLocal(name, NamingCzar.descFortressMutableFValueInternal);
             this.ifNone = ifNone;
+            this.captured = captured;
+            this.namedInABlock = namedInABlock;
+            this.declarationDepth = cg.mv.atomicDepth;
             cg.mv.visitTypeInsn(Opcodes.NEW, "com/sun/fortress/compiler/runtimeValues/MutableFValue");
             cg.mv.visitInsn(Opcodes.DUP);
             cg.mv.visitMethodInsn(Opcodes.INVOKESPECIAL,
@@ -482,6 +495,20 @@ public abstract class VarCodeGen {
                                   "<init>",
                                   "()V");
             cg.mv.visitVarInsn(Opcodes.ASTORE, offset);
+        }
+
+        /* How an access at the method's current depth of atomic blocks reaches the cell. Only
+           this thread reaches a local that nothing captures, and a block undoes only what
+           existed before it began (atomic.tex, "Atomic Expressions"): so an access inside a
+           block that does not enclose the declaration goes to the transaction, an access of a
+           local that no block names goes to the cell, and only the rest asks. */
+        private static final int ASK = 0, TRANSACTION = 1, CELL = 2;
+
+        private int access(CodeGenMethodVisitor mv) {
+            if (captured) return ASK;
+            if (mv.atomicDepth > declarationDepth) return TRANSACTION;
+            if (namedInABlock) return ASK;
+            return CELL;
         }
 
         // For Debugging
@@ -494,32 +521,41 @@ public abstract class VarCodeGen {
         public void assignValue(CodeGenMethodVisitor mv) {
             Label atomicEnd = new Label();
             Label end = new Label();
-            
-            mv.visitMethodInsn(Opcodes.INVOKESTATIC, 
-                               "com/sun/fortress/runtimeSystem/BaseTask",
-                               "inATransaction",
-                               "()Z");
-            mv.visitJumpInsn(Opcodes.IFEQ, atomicEnd);
-            mv.visitMethodInsn(Opcodes.INVOKESTATIC,
-                               "com/sun/fortress/runtimeSystem/BaseTask",
-                               "getCurrentTransaction",
-                               "()Lcom/sun/fortress/runtimeSystem/Transaction;");
-            mv.visitInsn(Opcodes.SWAP);            
-            mv.visitVarInsn(Opcodes.ALOAD, offset);
-            mv.visitInsn(Opcodes.SWAP);    
-            mv.visitMethodInsn(Opcodes.INVOKEVIRTUAL,
-                               "com/sun/fortress/runtimeSystem/Transaction",
-                               "TXWrite",
-                               "(" + NamingCzar.descFortressMutableFValueInternal + NamingCzar.descFortressAny + ")V");
-            mv.visitJumpInsn(Opcodes.GOTO, end);
-            mv.visitLabel(atomicEnd);
-            mv.visitVarInsn(Opcodes.ALOAD, offset);
-            mv.visitInsn(Opcodes.SWAP);
-            mv.visitMethodInsn(Opcodes.INVOKEVIRTUAL, 
-                               "com/sun/fortress/compiler/runtimeValues/MutableFValue", 
-                               "setValue",
-                               "(" + NamingCzar.descFortressAny + ")V");
-            mv.visitLabel(end);
+            int how = access(mv);
+
+            if (how == ASK) {
+                mv.visitMethodInsn(Opcodes.INVOKESTATIC, 
+                                   "com/sun/fortress/runtimeSystem/BaseTask",
+                                   "inATransaction",
+                                   "()Z");
+                mv.visitJumpInsn(Opcodes.IFEQ, atomicEnd);
+            }
+            if (how != CELL) {
+                mv.visitMethodInsn(Opcodes.INVOKESTATIC,
+                                   "com/sun/fortress/runtimeSystem/BaseTask",
+                                   "getCurrentTransaction",
+                                   "()Lcom/sun/fortress/runtimeSystem/Transaction;");
+                mv.visitInsn(Opcodes.SWAP);            
+                mv.visitVarInsn(Opcodes.ALOAD, offset);
+                mv.visitInsn(Opcodes.SWAP);    
+                mv.visitMethodInsn(Opcodes.INVOKEVIRTUAL,
+                                   "com/sun/fortress/runtimeSystem/Transaction",
+                                   "TXWrite",
+                                   "(" + NamingCzar.descFortressMutableFValueInternal + NamingCzar.descFortressAny + ")V");
+            }
+            if (how == ASK) {
+                mv.visitJumpInsn(Opcodes.GOTO, end);
+                mv.visitLabel(atomicEnd);
+            }
+            if (how != TRANSACTION) {
+                mv.visitVarInsn(Opcodes.ALOAD, offset);
+                mv.visitInsn(Opcodes.SWAP);
+                mv.visitMethodInsn(Opcodes.INVOKEVIRTUAL, 
+                                   "com/sun/fortress/compiler/runtimeValues/MutableFValue", 
+                                   "setValue",
+                                   "(" + NamingCzar.descFortressAny + ")V");
+            }
+            if (how == ASK) mv.visitLabel(end);
         }
 
         public void assignHandle(CodeGenMethodVisitor mv) {
@@ -533,30 +569,37 @@ public abstract class VarCodeGen {
         public void pushValue(CodeGenMethodVisitor mv) {
             Label atomicEnd = new Label();
             Label end = new Label();
-            mv.visitMethodInsn(Opcodes.INVOKESTATIC, 
-                               "com/sun/fortress/runtimeSystem/BaseTask",
-                               "inATransaction",
-                               "()Z");
-            mv.visitJumpInsn(Opcodes.IFEQ, atomicEnd);
-            mv.visitMethodInsn(Opcodes.INVOKESTATIC,
-                               "com/sun/fortress/runtimeSystem/BaseTask",
-                               "getCurrentTransaction",
-                               "()Lcom/sun/fortress/runtimeSystem/Transaction;");
-            mv.visitVarInsn(Opcodes.ALOAD, offset);
-            mv.visitMethodInsn(Opcodes.INVOKEVIRTUAL,
-                               "com/sun/fortress/runtimeSystem/Transaction",
-                               "TXRead",
-                               "(" + NamingCzar.descFortressMutableFValueInternal + ")" + NamingCzar.descFortressAny);
+            int how = access(mv);
 
-            mv.visitJumpInsn(Opcodes.GOTO, end);
-            mv.visitLabel(atomicEnd);
-
-            
-            mv.visitVarInsn(Opcodes.ALOAD, offset);
-            mv.visitMethodInsn(Opcodes.INVOKEVIRTUAL, "com/sun/fortress/compiler/runtimeValues/MutableFValue", 
-                               "getValue",
-                               "()" + NamingCzar.descFortressAny);
-            mv.visitLabel(end);
+            if (how == ASK) {
+                mv.visitMethodInsn(Opcodes.INVOKESTATIC, 
+                                   "com/sun/fortress/runtimeSystem/BaseTask",
+                                   "inATransaction",
+                                   "()Z");
+                mv.visitJumpInsn(Opcodes.IFEQ, atomicEnd);
+            }
+            if (how != CELL) {
+                mv.visitMethodInsn(Opcodes.INVOKESTATIC,
+                                   "com/sun/fortress/runtimeSystem/BaseTask",
+                                   "getCurrentTransaction",
+                                   "()Lcom/sun/fortress/runtimeSystem/Transaction;");
+                mv.visitVarInsn(Opcodes.ALOAD, offset);
+                mv.visitMethodInsn(Opcodes.INVOKEVIRTUAL,
+                                   "com/sun/fortress/runtimeSystem/Transaction",
+                                   "TXRead",
+                                   "(" + NamingCzar.descFortressMutableFValueInternal + ")" + NamingCzar.descFortressAny);
+            }
+            if (how == ASK) {
+                mv.visitJumpInsn(Opcodes.GOTO, end);
+                mv.visitLabel(atomicEnd);
+            }
+            if (how != TRANSACTION) {
+                mv.visitVarInsn(Opcodes.ALOAD, offset);
+                mv.visitMethodInsn(Opcodes.INVOKEVIRTUAL, "com/sun/fortress/compiler/runtimeValues/MutableFValue", 
+                                   "getValue",
+                                   "()" + NamingCzar.descFortressAny);
+            }
+            if (how == ASK) mv.visitLabel(end);
             castCellValue(mv, fortressType, ifNone);
         }
 

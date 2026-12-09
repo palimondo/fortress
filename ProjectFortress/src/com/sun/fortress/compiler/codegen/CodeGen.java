@@ -2630,7 +2630,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                            "com/sun/fortress/runtimeSystem/BaseTask", 
                            "startTransaction", "()V");     
         mv.visitLabel(start);
+        mv.atomicDepth++;
         forAtomicBlockHelper(x);
+        mv.atomicDepth--;
         mv.visitLabel(end);
         mv.visitJumpInsn(GOTO, exit);
 
@@ -5381,6 +5383,49 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                                           NamingCzar.descFortressBoolean));    	
     }
     	
+    /**
+     * How the scope of a mutable local uses it: whether a closure, a local function or a task
+     * that the scope makes names it, so that another thread or a later call can reach its cell
+     * (element 0), and whether an atomic block of the scope names it (element 1).  A name that
+     * the free-variable analysis cannot answer for counts as named.
+     */
+    private boolean[] mutableLocalUses(IdOrOp name, Node scope) {
+        final String text = name.getText();
+        final boolean[] uses = new boolean[2];
+        scope.accept(new com.sun.fortress.nodes.NodeDepthFirstVisitor_void() {
+            private boolean names(Node n) {
+                BASet<IdOrOp> free = fv.freeVars(n);
+                if (free == null) return true;
+                for (IdOrOp v : free)
+                    if (v.getText().equals(text)) return true;
+                return false;
+            }
+            @Override public void defaultDoFirst(Node n) {
+                if (n instanceof ASTNode && pa.worthParallelizing((ASTNode) n) && names(n))
+                    uses[0] = true;
+            }
+            @Override public void forFnExpr(FnExpr x) {
+                if (names(x.getBody())) uses[0] = true;
+            }
+            @Override public void forFnDecl(FnDecl x) {
+                if (x.getBody().isNone() || names(x.getBody().unwrap())) uses[0] = true;
+            }
+            @Override public void forDo(Do x) {
+                if (x.getFronts().size() > 1 && names(x)) uses[0] = true;
+                super.forDo(x);
+            }
+            @Override public void forBlock(Block x) {
+                if (x.isAtomicBlock() && names(x)) uses[1] = true;
+                super.forBlock(x);
+            }
+            @Override public void forAtomicExpr(com.sun.fortress.nodes.AtomicExpr x) {
+                if (names(x)) uses[1] = true;
+                super.forAtomicExpr(x);
+            }
+        });
+        return uses;
+    }
+
     public void forLocalVarDecl(LocalVarDecl d) {
         debug("forLocalVarDecl", d);
 
@@ -5397,7 +5442,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             Type ty = (Type)v.getIdType().unwrap();
             VarCodeGen vcg;
             if (v.isMutable()) {
-                vcg = new VarCodeGen.LocalMutableVar(v.getName(), ty, this, thisApi());
+                boolean[] uses = mutableLocalUses(v.getName(), d.getBody());
+                vcg = new VarCodeGen.LocalMutableVar(v.getName(), ty, this, thisApi(), uses[0], uses[1]);
             } else {
                 vcg = new VarCodeGen.LocalVar(v.getName(), ty, this);
             }
