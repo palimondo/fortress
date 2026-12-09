@@ -1,0 +1,27 @@
+(* A matrix at a program's own number type, plus a number or scaled by one, answers a matrix of the elements so combined. *)
+component XXXMatrixScalarOwnNumberType
+export Executable
+
+value object Nm(v: ZZ32) extends { Number, MultiplicativeRing[\Nm\] }
+    getter zero(): Nm = Nm(0)
+    getter one(): Nm = Nm(1)
+    opr +(self, other: Nm): Nm = Nm(v + other.v)
+    opr -(self, other: Nm): Nm = Nm(v - other.v)
+    opr -(self): Nm = Nm(- v)
+    opr TIMES(self, other: Nm): Nm = Nm(v other.v)
+    opr ^(self, other: AnyIntegral): Nm = self
+end
+
+run(): () = do
+  m = matrix[\Nm,2,2\](Nm(5))
+  two = Nm(2)
+  w = m + two
+  assert(instanceOf[\Matrix[\Nm,2,2\]\](w), true, "a matrix of Nm plus an Nm is a matrix (aggregate.tex, section \"Array Expressions\")")
+  assert(w[0,0].v, 7, "a matrix of Nm plus an Nm adds it to the diagonal")
+  assert(w[0,1].v, 2, "a matrix of Nm plus an Nm adds it off the diagonal")
+  d = m DOT two
+  assert(instanceOf[\Matrix[\Nm,2,2\]\](d), true, "a matrix of Nm DOT an Nm is a matrix (aggregate.tex, section \"Array Expressions\")")
+  assert(d[1,1].v, 10, "a matrix of Nm DOT an Nm scales each element")
+end
+
+end
