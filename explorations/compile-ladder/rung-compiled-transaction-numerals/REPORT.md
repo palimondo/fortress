@@ -53,7 +53,7 @@ The ladder's programs whose compiled mutable locals the change reaches, in one `
     W03Parse walk=0 compile=0 run=0 same=yes stage=passes
     W03bParseNoRange walk=0 compile=0 run=0 same=yes stage=passes
 
-(the script's `EXIT=1` is its last test's status, as the ladder notes say). The gate's atomic runs, with the guard added, at one thread and at four, three runs each, on the R-641 edit: 150 of 150 `PASS` (`tmp/` log; the 25 programs of `gate.md`'s list and `LocalRevertsInAtomicCompiled`).
+(the script's `EXIT=1` is its last test's status, as the ladder notes say). The gate's atomic runs, with the guard added, at one thread and at four, three runs each, on the R-641 edit: 150 of 150 `PASS` (the 24 programs of the gate's atomic runs and `LocalRevertsInAtomicCompiled`, the gate's loop with `FORTRESS_THREADS=1` beside 4).
 
 ### R-957: a numeral's one value at a place whose type names a type parameter (`93a553b609`)
 
@@ -132,11 +132,11 @@ Two cold compiles of `LibraryBuiltin/CompilerBuiltin.fss` by `d06e4710e5`'s buil
 
 in `CompilerBuiltin$GreaterThan.class`, and `FZZ32`, `FZZ64` and `FNN64` in `CompilerBuiltin$ZZ32.class`. No method that a call reaches changes; by fork X3 this is R-996's whole new line (`record.md`), not a wider fix.
 
-The distance stage's patch tools apply to the edited `CodeGen.java`: `python3 explorations/coordinator/tools/distance/shadow-patch.py ProjectFortress/src/com/sun/fortress tmp/.../shadow-src` printed `shadow sources written to ...`, rc 0, and `add-patch.py` printed `probe.all edits written to .../StaticChecker.java`, rc 0. No anchor moved, so neither tool changed.
+The distance stage's patch tools apply to the edited `CodeGen.java`: `python3 explorations/coordinator/tools/distance/shadow-patch.py ProjectFortress/src/com/sun/fortress <scratch>/shadow-src` printed `shadow sources written to ...`, rc 0, and `add-patch.py` printed `probe.all edits written to .../StaticChecker.java`, rc 0. No anchor moved, so neither tool changed.
 
 ## 2. The tests: their failing and passing runs
 
-Each failing run went through the harness on the base's code (`/home/user/fortress-base39c` through `explorations/coordinator/tools/old-fortress.sh`, a private caches folder under this tree's `tmp/`), before the row's edit was built, except R-641's JUnit test (below).
+Each failing run went through the harness on the base's code (`/home/user/fortress-base39c` through `explorations/coordinator/tools/old-fortress.sh`, a private caches folder of this worktree's), before the row's edit was built, except R-641's JUnit test (below).
 
 - `compiler_tests/LocalRevertsInAtomicCompiled` (the way's guard; the guard's last case, a call of a function with a local written in its own blocks inside an outer block, is the case that the plain variant spins on). `Expected (guard, no failure): the harness passes LocalRevertsInAtomicCompiled on the base's code, link and run, OK (2 tests)`; `ONE_JVM=1 .../junit.sh guard ProjectFortress/compiler_tests LocalRevertsInAtomicCompiled.test`, before the edit: `. run ... LocalRevertsInAtomicCompiled (596ms) PASS` / `OK (2 tests)`.
 - `compiler/codegen/LocalTransactionCheckJUTest`, written after the R-641 edit was first built (the brief's way, a JUnit test that reads the compiled class, came after the guard); its failing run is on the base's code, the three edited files stashed and the tree rebuilt: `Expected failure: on the base's code, LocalTransactionCheckJUTest's testUncapturedLocalsAskNothing fails, 'checks in a while loop over two locals expected:<0> but was:<N>' with N > 0, and its two other tests pass: FAILURES!!! Tests run: 3, Failures: 1`; `ant testOnly -DtestPattern=LocalTransactionCheckJUTest`:
@@ -170,11 +170,11 @@ The whole tracks, once, on the final code (`8352631979`, whose code is `d06e4710
 
 The count (`explorations/coordinator/tools/checker-count/run.sh`), against `explorations/compile-ladder/climb-batch-39b/gate/checker-count.txt`: `diff` prints nothing; `#total 0`, `#locations 0`, `#crash none`.
 
-The distance (`explorations/coordinator/tools/distance/run.sh`), against `explorations/compile-ladder/climb-batch-39b/gate/distance.txt`: `explorations/coordinator/tools/distance/compare.sh` printed `DISTANCE SAME   0`; `#total 0`, `#crash none`, `#shadow every shadow edit matched the tracked sources`, `#seconds 125 FortressLibrary 80`. `dist-post/errors.tsv` holds no site, as `explorations/compile-ladder/gate/distance-sites.tsv` holds none: no site moved, and no site of the library changed with the ranges' declarations. No checker code changed, so the checker's time was not taken.
+The distance (`explorations/coordinator/tools/distance/run.sh`), against `explorations/compile-ladder/climb-batch-39b/gate/distance.txt`: `explorations/coordinator/tools/distance/compare.sh` printed `DISTANCE SAME   0`; `#total 0`, `#crash none`, `#shadow every shadow edit matched the tracked sources`, `#seconds 125 FortressLibrary 80`. the run's `errors.tsv` holds no site, as `explorations/compile-ladder/gate/distance-sites.tsv` holds none: no site moved, and no site of the library changed with the ranges' declarations. No checker code changed, so the checker's time was not taken.
 
 ## 4. The interpreter's suite on the compiled path
 
-A list of the 33 programs of `tests/` that the ranges' declarations and the bridge order can make pass and that the compiled list does not hold (`tests/Array2SliceAtNonzeroBase.fss`, the programs of ranges, `NatBigSizeWalk` and `XXXNumeralBesideTypeParameterWalk`), each under both libraries, through `explorations/coordinator/tools/suite-compiled/run.sh <list> - tmp/.../suite tmp/.../suite-out` on `d06e4710e5`:
+A list of the 33 programs of `tests/` that the ranges' declarations and the bridge order can make pass and that the compiled list does not hold (`tests/Array2SliceAtNonzeroBase.fss`, the programs of ranges, `NatBigSizeWalk` and `XXXNumeralBesideTypeParameterWalk`), each under both libraries, through `explorations/coordinator/tools/suite-compiled/run.sh <list> - <work-dir> <out-dir>` on `d06e4710e5`:
 
     LISTED	66	PASS 2	FAIL 64	LEAVES 0	GONE 0
     tests/Array2SliceAtNonzeroBase.fss	one	listed	PASS
