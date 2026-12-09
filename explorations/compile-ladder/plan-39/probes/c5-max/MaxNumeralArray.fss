@@ -1,0 +1,37 @@
+(* A numeral MAX an unsized Array of RR64 (array's rank 2, which is a Matrix at run time, and rank 3, which is no Matrix) and MAX a Vector, either way round, with no MAX of the program's own. *)
+component MaxNumeralArray
+export Executable
+
+kind(x: Any): String = typecase x of
+    Matrix[\RR64,2,3\] => "Matrix[RR64,2,3]"
+    Vector[\RR64,3\] => "Vector[RR64,3]"
+    Array[\RR64,(ZZ32,ZZ32)\] => "Array[RR64,(ZZ32,ZZ32)]"
+    Array[\RR64,ZZ32\] => "Array[RR64,ZZ32]"
+    Array[\RR64,(ZZ32,ZZ32,ZZ32)\] => "Array[RR64,(ZZ32,ZZ32,ZZ32)]"
+    else => "other"
+  end
+
+run(): () = do
+  a = array[\RR64\](2,3).fill(-1.5)
+  a[0,1] := 2.5
+  println("a is " kind(a))
+  r = 0 MAX a
+  println("0 MAX a: " r[0,0] " " r[0,1] " " kind(r))
+  l = a MAX 0
+  println("a MAX 0: " l[0,0] " " l[0,1] " " kind(l))
+  v = vector[\RR64,3\](-1.5)
+  v[1] := 2.5
+  rv = 0 MAX v
+  println("0 MAX v: " rv[0] " " rv[1] " " kind(rv))
+  lv = v MAX 0
+  println("v MAX 0: " lv[0] " " lv[1] " " kind(lv))
+  t = array[\RR64\](2,2,2).fill(-1.5)
+  t[0,1,1] := 2.5
+  println("t is " kind(t))
+  rt = 0 MAX t
+  println("0 MAX t: " rt[0,0,0] " " rt[0,1,1] " " kind(rt))
+  lt = t MAX 0
+  println("t MAX 0: " lt[0,0,0] " " lt[0,1,1] " " kind(lt))
+end
+
+end

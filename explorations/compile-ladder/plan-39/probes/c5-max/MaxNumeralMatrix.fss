@@ -1,0 +1,20 @@
+(* A numeral MAX a sized Matrix of RR64, either way round, with no MAX of the program's own. *)
+component MaxNumeralMatrix
+export Executable
+
+kind(x: Any): String = typecase x of
+    Matrix[\RR64,2,3\] => "Matrix[RR64,2,3]"
+    Array[\RR64,(ZZ32,ZZ32)\] => "Array[RR64,(ZZ32,ZZ32)]"
+    else => "other"
+  end
+
+run(): () = do
+  m = matrix[\RR64,2,3\]().fill(-1.5)
+  m[0,1] := 2.5
+  r = 0 MAX m
+  println("0 MAX m: " r[0,0] " " r[0,1] " " kind(r))
+  l = m MAX 0
+  println("m MAX 0: " l[0,0] " " l[0,1] " " kind(l))
+end
+
+end

@@ -1,0 +1,18 @@
+(* No library operator: a generic declaration and a plain one whose declared domain lies inside it, called where only a coercion applies; the instance of the generic one at the call has the plain one's parameter types. *)
+component CoercedTieBox
+export Executable
+
+object Box[\T\](v: T) end
+
+pick[\T extends Number\](x: T, b: Box[\T\]): String = "generic"
+pick(x: RR64, b: Box[\RR64\]): String = "plain"
+
+run(): () = do
+  b = Box[\RR64\](1.5)
+  y: RR64 = 0
+  println("pick(y, b), no coercion: " pick(y, b))
+  i: ZZ32 = 0
+  println("pick(i, b), a ZZ32 value: " pick(i, b))
+end
+
+end
