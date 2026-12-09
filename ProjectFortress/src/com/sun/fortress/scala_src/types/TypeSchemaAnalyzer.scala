@@ -482,9 +482,10 @@ class TypeSchemaAnalyzer(implicit val ta: TypeAnalyzer) {
    * implied by the first, and adds the equalities that only the bounds show. The
    * existential is empty where that constraint is False, or where each disjunct of it
    * forces equalities (the unifier's, which that disjunct implies) under which the body,
-   * its parameters merged with their bounds (boundsSubstitution), is below Bottom. A
-   * disjunct whose equalities do not unify, or whose images break a bound, is not read as
-   * empty. */
+   * its parameters merged with their bounds (boundsSubstitution), is below Bottom, or
+   * forces equalities that no finite type meets (forcesCycle), which do not unify. A
+   * disjunct whose equalities do not unify otherwise, or whose images break a bound, is
+   * not read as empty. */
   private def emptyWithBounds(ed: Type): Boolean = {
     val spd = getStaticParams(ed)
     if (spd.isEmpty) return false
@@ -512,7 +513,7 @@ class TypeSchemaAnalyzer(implicit val ta: TypeAnalyzer) {
         case x => List(x)
       }
       ds.forall(d => unify(d) match {
-        case None => false
+        case None => forcesCycle(d)
         case Some((_, ts, _, _)) =>
           val sub = iv compose ts compose vi
           boundsSubstitution(sub, sp) match {
@@ -523,6 +524,35 @@ class TypeSchemaAnalyzer(implicit val ta: TypeAnalyzer) {
           }
       })
     }
+  }
+
+  /* Whether the conjunction d makes an inference variable equal to a trait type that holds,
+   * in a static argument, a variable equal to it, directly or through other such equalities,
+   * as #x = #t = Vec[\#t,s\]. No finite type meets such equalities, so d has no solution;
+   * the unifier, which makes no fixed-point types, gives d none. The equalities are the
+   * unifier's (Formula.getEquality): a type that is both a lower and an upper bound of a
+   * variable, the variables among them merged into one class. */
+  private def forcesCycle(d: CFormula): Boolean = d match {
+    case And(ts, _, _) =>
+      def isVar(t: Type) = t.isInstanceOf[_InferenceVarType]
+      val cliques: List[Set[Type]] = ts.toList.map { case (k, TPrimitive(pl, _, pu, _, _, _)) =>
+        pl.filter(a => pu.exists(b => ta.equiv(a, b))) ++ pu.filter(a => pl.exists(b => ta.equiv(a, b))) + k }
+      val classes = cliques.foldLeft(List[Set[Type]]()) { (cs, q) =>
+        val (joined, rest) = cs.partition(c => c.exists(t => isVar(t) && q.contains(t)))
+        (q ++ joined.flatten) :: rest }
+      // The classes whose variables a trait type of class c holds in a static argument.
+      def next(c: Set[Type]): List[Set[Type]] = {
+        val held: Set[Type] = c.toList.flatMap {
+          case STraitType(_, _, args, _) => args.flatMap {
+            case STypeArg(_, _, a) => getInferenceVars(a).toList
+            case _ => Nil }
+          case _ => Nil }.toSet
+        classes.filter(o => o.exists(t => isVar(t) && held.contains(t)))
+      }
+      def cyclic(c: Set[Type], path: List[Set[Type]]): Boolean =
+        path.contains(c) || next(c).exists(o => cyclic(o, c :: path))
+      classes.exists(c => cyclic(c, Nil))
+    case _ => false
   }
 
   /* The meet of two existential domains, renamed apart and not reduced, is empty by

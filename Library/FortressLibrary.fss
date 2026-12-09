@@ -3310,6 +3310,38 @@ opr DOT[\ T extends { Number, MultiplicativeRing[\T\] }, nat n, nat m \]
 opr juxtaposition[\ T extends { Number, MultiplicativeRing[\T\] }, nat n, nat m \]
      (other : T, me : Matrix[\T,n,m\]) : Matrix[\T,n,m\] = me.scale(other)
 
+opr +[\ T extends { Number, MultiplicativeRing[\T\] }, nat n, nat m \]
+       (me : Matrix[\T,n,m\], other : T) : Matrix[\T,n,m\] =
+        cast[\Matrix[\T,n,m\]\](me.map[\T\](fn (e: T): T => e + other))
+
+opr +[\ T extends { Number, MultiplicativeRing[\T\] }, nat n, nat m \]
+       (other : T, me : Matrix[\T,n,m\]) : Matrix[\T,n,m\] =
+        cast[\Matrix[\T,n,m\]\](me.map[\T\](fn (e: T): T => other + e))
+
+opr -[\ T extends { Number, MultiplicativeRing[\T\] }, nat n, nat m \]
+       (me : Matrix[\T,n,m\], other : T) : Matrix[\T,n,m\] =
+        cast[\Matrix[\T,n,m\]\](me.map[\T\](fn (e: T): T => e - other))
+
+opr -[\ T extends { Number, MultiplicativeRing[\T\] }, nat n, nat m \]
+       (other : T, me : Matrix[\T,n,m\]) : Matrix[\T,n,m\] =
+        cast[\Matrix[\T,n,m\]\](me.map[\T\](fn (e: T): T => other - e))
+
+opr MIN[\ T extends { Number, MultiplicativeRing[\T\], StandardMin[\T\] }, nat n, nat m \]
+       (me : Matrix[\T,n,m\], other : T) : Matrix[\T,n,m\] =
+        cast[\Matrix[\T,n,m\]\](me.map[\T\](fn (e: T): T => e MIN other))
+
+opr MIN[\ T extends { Number, MultiplicativeRing[\T\], StandardMin[\T\] }, nat n, nat m \]
+       (other : T, me : Matrix[\T,n,m\]) : Matrix[\T,n,m\] =
+        cast[\Matrix[\T,n,m\]\](me.map[\T\](fn (e: T): T => other MIN e))
+
+opr MAX[\ T extends { Number, MultiplicativeRing[\T\], StandardMax[\T\] }, nat n, nat m \]
+       (me : Matrix[\T,n,m\], other : T) : Matrix[\T,n,m\] =
+        cast[\Matrix[\T,n,m\]\](me.map[\T\](fn (e: T): T => e MAX other))
+
+opr MAX[\ T extends { Number, MultiplicativeRing[\T\], StandardMax[\T\] }, nat n, nat m \]
+       (other : T, me : Matrix[\T,n,m\]) : Matrix[\T,n,m\] =
+        cast[\Matrix[\T,n,m\]\](me.map[\T\](fn (e: T): T => other MAX e))
+
 (** Array3[\T,b0,s0,b1,s1,b2,s2\] is the type of 3-dimensional arrays
     of element type T, with size s_i in the i^th dimension and lowest
     index (b0,b1,b2).  Natural order for all generators in each
@@ -4871,16 +4903,21 @@ strToInt(s: String): ZZ32 = strToInt(s,10)
 
 
 strToFloat(s: String): RR64 = do   (*) Quick and dirty implementation
+  (mant, ex) =
+      if 'E' IN s then (s.upto('E'), strToInt(s.beyond('E')))
+      elif 'e' IN s then (s.upto('e'), strToInt(s.beyond('e')))
+      else (s, 0) end
   (i0, neg) =
-      if |s| = 0 then (0, false)
-      elif s[0] = '-' then (1, true)
-      elif s[0] = '+' then (1, false)
+      if |mant| = 0 then (0, false)
+      elif mant[0] = '-' then (1, true)
+      elif mant[0] = '+' then (1, false)
       else (0, false) end
-  intpart = s.upto('.')
-  frac = s.beyond('.')
+  intpart = mant.upto('.')
+  frac = mant.beyond('.')
   both = intpart || frac
   ten: ZZ = 10
-  q = (SUM[\ZZ\][k <- 0 # (|both| - i0)] ten^k big(both[|both| - 1 - k].codePoint - '0'.codePoint))/(ten^(|frac|))
+  digits = SUM[\ZZ\][k <- 0 # (|both| - i0)] ten^k big(both[|both| - 1 - k].codePoint - '0'.codePoint)
+  q = if ex >= 0 then (digits ten^ex)/(ten^(|frac|)) else digits/(ten^(|frac| - ex)) end
   (if neg then -q else q end).asRR64
 end
 

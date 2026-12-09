@@ -1,0 +1,4 @@
+# The checker refuses today to bind a Vector plus, minus, MIN or MAX a number at its sized type under the one library's selection, where the binding should compile.
+tests=XXXSizedScalarExtensionVectorChecked
+compile
+compile_err_contains=Right-hand side has type Array[\\RR64,ZZ32\\], but declared type is Vector[\\RR64,3\\].

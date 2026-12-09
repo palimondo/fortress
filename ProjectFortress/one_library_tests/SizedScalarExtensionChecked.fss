@@ -1,0 +1,20 @@
+(* Under the one library's selection, a Matrix plus, minus, MIN or MAX a number, either way round, has its own sized type to the checker. *)
+component SizedScalarExtensionChecked
+export Executable
+
+run(): () = do
+  m = matrix[\RR64,2,2\](3.0)
+  one = 1.0
+  w = m + one
+  k: Matrix[\RR64,2,2\] = w
+  kl: Matrix[\RR64,2,2\] = one + m
+  md: Matrix[\RR64,2,2\] = m - one
+  mdl: Matrix[\RR64,2,2\] = one - m
+  mlo: Matrix[\RR64,2,2\] = m MIN one
+  mlol: Matrix[\RR64,2,2\] = one MIN m
+  mhi: Matrix[\RR64,2,2\] = m MAX one
+  mhil: Matrix[\RR64,2,2\] = one MAX m
+  println(k[1,1] " " kl[1,1] " " md[1,1] " " mdl[1,1] " " mlo[1,1] " " mlol[1,1] " " mhi[1,1] " " mhil[1,1])
+end
+
+end

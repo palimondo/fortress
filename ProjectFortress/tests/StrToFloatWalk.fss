@@ -1,4 +1,4 @@
-(* strToFloat reads a leading minus as the sign and a 17-digit mantissa as its value. *)
+(* strToFloat reads a sign, a 17-digit mantissa and an exponent after E or e as the value of the decimal that they write. *)
 component StrToFloatWalk
 export Executable
 
@@ -13,6 +13,21 @@ run(): () = do
   assert(strToFloat(plus), 1.5, "strToFloat of +1.5, its leading plus read as the sign, as strToInt reads it")
   pos: String = "3.25"
   assert(strToFloat(pos), 3.25, "strToFloat of 3.25")
+  small: String = "4.760494799422893E-5"
+  smallValue: RR64 = 0.00004760494799422893
+  assert(strToFloat(small), smallValue, "strToFloat of 4.760494799422893E-5")
+  signedExp: String = "-2.5E+2"
+  signedExpValue: RR64 = -250.0
+  assert(strToFloat(signedExp), signedExpValue, "strToFloat of -2.5E+2")
+  lowerE: String = "1e3"
+  lowerEValue: RR64 = 1000.0
+  assert(strToFloat(lowerE), lowerEValue, "strToFloat of 1e3")
+  noExp: String = "0.0625"
+  noExpValue: RR64 = 0.0625
+  assert(strToFloat(noExp), noExpValue, "strToFloat of 0.0625")
+  whole: String = "7"
+  wholeValue: RR64 = 7.0
+  assert(strToFloat(whole), wholeValue, "strToFloat of 7")
 end
 
 end

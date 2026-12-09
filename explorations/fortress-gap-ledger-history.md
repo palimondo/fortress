@@ -20963,3 +20963,27 @@ rewritten
 rewritten
 
 | 538 | the compiled path instantiates a generic declaration reached only at run time at the value's type, where the specification gives its bound under the call's static return type: `wrap[\T extends Number\](x: T, k: Key): Box[\T\]` beside `wrap(x: Any, k: Any): Any` makes `Box⟦ZZ32⟧` and dies | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/overloading.tex`, "Overloading Resolution"; `appendices/changes.tex`, "The instance at which a dispatched declaration runs" | `ProjectFortress/compiler_tests/XXXGenericInstanceUnfixed.test` | climb batch 7b rung C | siblings: R-496, R-699, R-706. Called `wrap(z, k)` with `z: ZZ32` and `k: Any` holding a `Key`, the call resolves to the plain declaration, and the run dies casting `Box⟦ZZ32⟧` to `Box⟦T⟧`; the text gives `Box[\Number\]`. The dispatcher reads a dispatched arm's static arguments from the value's descriptor (`OverloadSet.java:1484` at c124c6b65) and is not passed the call's static return type (`:2048`); PLAN phase 5. Where the value fixes the parameter at an invariant position (R-496, R-499) the two rules agree. The static checker builds the paper's rule (`Formula.solveToBounds`). full text: history, R-538 |
+
+### Row 1342
+
+rewritten
+
+| 1342 | the library's scalar extension between an array and a number answers the unsized `Array[\T,I\]`, so to the compiled checker a `Vector` or `Matrix` plus a number loses its rank and size: for `w = v + one` at `v: Vector[\RR64,3\]`, `z: Vector[\RR64,3\] = w` is refused | NEGATIVE-BOUNDED | design limit (library) | silent | explorations/run-c5/probes/C5ScalarSize.fss | run-c5 C5 draft | siblings: R-293, R-1161. 'Right-hand side has type Array[\RR64,ZZ32\], but declared type is Vector[\RR64,3\]' (`fortress typecheck`, `FORTRESS_LIBRARY=one`, code equal to `690f0eaa69`); `Library/FortressLibrary.fsi:2865-2870` documents the result type. `Vector`'s `map` answers an `Array1`, and the library has no elementwise division, `SQRT`, `exp`, `log` or comparison of arrays, so C5's vocabulary declares each that the model uses, at each rank (`explorations/run-c5/src/ArraysC5.fss`, "the elementwise algebra"). Walk runs the probe. |
+
+### Row 1264
+
+rewritten
+
+| 1264 | the compiled export check accepts a component's trait that overloads an exported member with a member its api does not export, which the text forbids: the one library's `String` declares `opr \|\|` at tuples of four to six elements beside the api's `\|\|`, and `FortressLibrary` passes the check | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/components/source-code.tex`, "Export Statements" | explorations/reviews/export-rule-616-probes-2026-12-07.md | item 616's probes | siblings: R-1263, R-816. The text: a satisfying trait "may contain method and field declarations not exported by the API but these might not be overloaded with method or field declarations provided by ... any declarations exported by the API" (`source-code.tex:442-447`). `equalListMembers` asks only that each api member have a component member (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala:844-871` at aa41be33d), under a comment quoting the clause (`:335-339`). With `FORTRESS_LIBRARY=one`, `fortress typecheck Library/FortressLibrary.fss` exits 0 and reports nothing. |
+
+### Row 1152
+
+rewritten
+
+| 1152 | the one library's `QQ` converts into `RR64` by dividing its numerator's `asRR64` by its denominator's, so a rational whose numerator and denominator both pass 2^1024 converts to `NaN`, where its nearest `RR64` can be finite | CONTESTED | library bug (library) | silent | none | climb batch 36b rung F | `Ratio`'s `getter asRR64(): RR64 = num.asRR64 / den.asRR64` (`Library/FortressLibrary.fss:727` at dcd3f310e) stands below the team's note: "The following will be wrong if num is very large but comparable in magnitude to den. ... we ought to support them." (`:723-726`). `ZZ`'s getter is `BigInteger.doubleValue` (`simpleArbitraryPrecisionArith.toDouble`), an infinity past 2^1024, so the getter divides two infinities. Unsettled: the defect stands on the team's note and reading alone, unreproduced, and the specification does not say how a `QQ` rounds; P-172 rounds the same rational once where it is written as a numeral at `RR64`. Repair: round the exact quotient once, as the team's note asks. |
+
+### Row 52
+
+rewritten
+
+| 52 | the library's `Vector` and `Matrix` carry a user element type in full, under `extends Number`: construction, indexing, `M v`, `v M`, `M N`, `.t()`, `+`, `scale`, `pmul`, `SUM`, comprehensions, mutation, runtime sizes | POSITIVE-VERIFIED | — | `Specification-1.0-frozen/basic/expressions/aggregate.tex:152-170`, "Array Expressions" | none | ours | `Number` has no `comprises` clause (P-160), so a program's type may extend it; the `Number` bound is the specification's own. Shown by a runtime-sized 3→4→2 forward pass over `Vector`/`Matrix` of a user `Value`, with ordinary `RR64` arithmetic still working alongside. Probe `explorations/libvector-probes/p30_capstone.fss`, in the parent of `e879b6a44`. |

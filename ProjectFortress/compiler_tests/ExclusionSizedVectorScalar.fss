@@ -1,0 +1,20 @@
+component ExclusionSizedVectorScalar
+export Executable
+
+(* A generic operator between a sized vector that is itself an additive group and a number, on either side, beside the additive group's own operator is a valid overloading, since the group's self is then the vector, and no value is both a vector and a number (traits.tex, section "Trait Declarations"; overloading.tex, section "Declarations with Static Parameters"). *)
+
+trait AnyAddG end
+trait AddG[\T extends AddG[\T\]\] extends AnyAddG
+    opr PLUS(self, other: T): T
+end
+trait Numb end
+trait HasRk excludes { Numb } end
+trait Arr[\E, I\] extends HasRk end
+trait Vec[\T extends Numb, nat s\] extends { Arr[\T, ZZ32\], AddG[\Vec[\T,s\]\] } end
+
+opr PLUS[\T extends { Numb, AddG[\T\] }, nat s\](x: Vec[\T,s\], y: T): Vec[\T,s\] = x
+opr PLUS[\T extends { Numb, AddG[\T\] }, nat s\](y: T, x: Vec[\T,s\]): Vec[\T,s\] = x
+
+run(): () = ()
+
+end
