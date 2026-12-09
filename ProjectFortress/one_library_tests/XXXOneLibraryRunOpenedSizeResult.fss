@@ -1,0 +1,19 @@
+(* A vector that a call returns at the size it opens from a value is read and written through its own type. *)
+component XXXOneLibraryRunOpenedSizeResult
+export Executable
+import NatReflect.{...}
+
+grown(k: ZZ32): ZZ32 = k + 1
+filled[\nat k\](v: N[\k\]): Vector[\RR64,k\] = vector[\RR64,k\]().fill(1.5)
+
+run(): () = do
+  n = grown(4)
+  w = filled(reflect(n))
+  println("REACHED")
+  assert(|w|, 5, "trait-parameters.tex, section \"Nat and Int Parameters\": the vector's size is the value's own")
+  w[0] := 2.5
+  assert(w[0], 2.5, "w[0] reads the element written")
+  println("PASS")
+end
+
+end

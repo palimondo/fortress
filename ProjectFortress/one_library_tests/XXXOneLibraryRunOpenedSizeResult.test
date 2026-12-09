@@ -1,0 +1,4 @@
+# A vector returned at a size that its call opens from a value is read and written: today it dies after REACHED, since its use names the opened size in a class name.
+tests=XXXOneLibraryRunOpenedSizeResult
+run
+run_out_contains=REACHED

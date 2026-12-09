@@ -1,0 +1,16 @@
+(* A matrix and a rank-2 array, written by m[i,j] := and read back by m[i,j], give each element written. *)
+component OneLibraryRunMatrixRead
+export Executable
+
+run(): () = do
+  m: Matrix[\RR64,3,4\] = matrix[\RR64,3,4\]()
+  for i <- seq(0#3), j <- seq(0#4) do m[i,j] := (10 i + j).asRR64 end
+  a = array2[\RR64,3,4\]()
+  for i <- seq(0#3), j <- seq(0#4) do a[i,j] := (10 i + j).asRR64 end
+  assert(m[1,2], 12.0, "m[1,2] reads the matrix's element written")
+  assert(m[2,3], 23.0, "m[2,3] reads the matrix's element written")
+  assert(a[1,2], 12.0, "a[1,2] reads the rank-2 array's element written")
+  println("PASS")
+end
+
+end

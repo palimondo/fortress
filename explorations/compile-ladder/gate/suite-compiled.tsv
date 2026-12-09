@@ -16,12 +16,16 @@
 tests/AfterTypeChecking.fss	one
 tests/AliasedGetterTest.fss	prelude
 tests/AnyNativesIntrinsicWalk.fss	one
+tests/Array2SliceAtNonzeroBase.fss	one
+tests/ArrayFactoryAbstractNumber.fss	one
+tests/ArrayInferredElementVectorWalk.fss	one
 tests/AsExprSimple.fss	prelude
 tests/AsIfCallsWalk.fss	prelude
 tests/AsIfOverloadedMethodWalk.fss	one
 tests/AsIfTupleWalk.fss	one
 tests/AsRR64GetterWalk.fss	one
 tests/BadEncloser.fss	one
+tests/BigMinMax.fss	one
 tests/BooleanEquivalenceWalk.fss	one
 tests/BooleanOplusNandNorMajorityWalk.fss	one
 tests/BooleanOps.fss	one
@@ -76,6 +80,8 @@ tests/FunctionalMethodMeetProvided.fss	prelude
 tests/GS0.fss	one
 tests/GS1.fss	one
 tests/GS3.fss	one
+tests/GeneratorNullPointer.fss	one
+tests/GeneratorSize.fss	one
 tests/GenericBesidePlainEveryInstanceWalk.fss	prelude
 tests/GenericBesidePlainObjectNoReturnTypeWalk.fss	prelude
 tests/GenericBesidePlainObjectValidWalk.fss	one
@@ -120,6 +126,7 @@ tests/MapExprTest.fss	one
 tests/MaybeIsNothingWalk.fss	one
 tests/MethodStaticArgInference.fss	one
 tests/MethodStaticArgInheritedGeneric.fss	prelude
+tests/NatOpenWalk.fss	one
 tests/NatReflectTest.fss	one
 tests/NativeHelperFamilyAsFloatWalk.fss	one
 tests/NativeHelperFamilyCharWalk.fss	one
@@ -140,6 +147,7 @@ tests/NotEqualNumeral.fss	one
 tests/NotEquivShorthandWalk.fss	one
 tests/NumberEqualityOwnTypeWalk.fss	one
 tests/NumberMixedEqualityWalk.fss	one
+tests/NumberOwnTypeArrayWalk.fss	one
 tests/NumberOwnTypeNoAsFloatWalk.fss	one
 tests/NumeralBeyondZZ32AtRR64.fss	one
 tests/NumeralCoercionBodyWalk.fss	one
@@ -174,6 +182,7 @@ tests/RadixPointLeadingZerosWalk.fss	one
 tests/RangeBoundsRungO.fss	one
 tests/RangeEmptyHashRungO.fss	one
 tests/RangeSizeRungO.fss	one
+tests/RangeSubscriptPositions.fss	one
 tests/RangeTupleShiftWalk.fss	one
 tests/RationalTest.fss	one
 tests/ReplicaTest.fss	one
@@ -248,16 +257,19 @@ tests/XXXWhereVariableObjectWalk.fss	prelude
 tests/XXXWhereVariableScopeWalk.fss	one
 tests/ZZOneGetterWalk.fss	one
 tests/ampersand.fss	prelude
+tests/anyLenArray.fss	one
 tests/arrayTest0.fss	one
 tests/atomic0.fss	prelude
 tests/atomic2.fss	prelude
 tests/atomic3.fss	prelude
 tests/atomic4.fss	prelude
 tests/atomic5.fss	one
+tests/atomicArrayOps.fss	one
 tests/atomicTest.fss	prelude
 tests/buffons.fss	one
 tests/chain0.fss	one
 tests/chain2.fss	one
+tests/conditionalGenerator.fss	one
 tests/controlZ.fss	one
 tests/deepHierarchy.fss	one
 tests/disp0.fss	one
@@ -283,6 +295,7 @@ tests/forFnDecl.fss	prelude
 tests/forTest.fss	prelude
 tests/forTest2.fss	prelude
 tests/funny.fss	one
+tests/generatedExpr.fss	one
 tests/genericMethod4.fss	one
 tests/genericTest1.fss	one
 tests/genericTest2.fss	one
@@ -298,6 +311,7 @@ tests/intDivisionTest.fss	one
 tests/matchingCharacterMarks.fss	one
 tests/matchingStringMarks.fss	one
 tests/mixedTypeAnnotation.fss	one
+tests/multiGenFor.fss	one
 tests/natInference0.fss	one
 tests/neOperator.fss	one
 tests/nestedInst.fss	one
@@ -306,6 +320,7 @@ tests/nestedTransactions2.fss	prelude
 tests/nestedTransactions4.fss	prelude
 tests/newASCIIshorthands.fss	one
 tests/nullaryOverload.fss	one
+tests/objectExprMystery.fss	one
 tests/objectTest1.fss	one
 tests/objectTest2.fss	one
 tests/objectTest3.fss	one

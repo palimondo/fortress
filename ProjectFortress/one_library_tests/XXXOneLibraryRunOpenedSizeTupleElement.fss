@@ -1,0 +1,19 @@
+(* An array of pairs made by array at a size that the program computes at run time is written and read. *)
+component XXXOneLibraryRunOpenedSizeTupleElement
+export Executable
+
+grown(k: ZZ32): ZZ32 = k + 1
+
+run(): () = do
+  m = grown(2)
+  println("REACHED")
+  ps = array[\(ZZ32,String)\](m)
+  ps[0] := (1, "a")
+  assert(|ps|, 3, "the array's size is the m computed")
+  (k, s) = ps[0]
+  assert(k, 1, "the pair's first element is the one written")
+  assert(s, "a", "the pair's second element is the one written")
+  println("PASS")
+end
+
+end

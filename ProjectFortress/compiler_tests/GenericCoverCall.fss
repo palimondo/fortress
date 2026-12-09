@@ -1,0 +1,11 @@
+(* A call of an api's f(x: ZZ32): ZZ32, which its component meets only by the api's generic declaration above it, runs that generic declaration. *)
+component GenericCoverCall
+export Executable
+import GenericCoverCallApi.{...}
+
+run(): () = do
+  assert(f(3), 3, "f(3) runs the api's generic declaration at ZZ32")
+  println("PASS")
+end
+
+end

@@ -1,0 +1,28 @@
+(* A function overloaded by a declaration generic in an opr static parameter, whose return type names that parameter, compiles, and its dispatch runs the generic arm. *)
+component XXXOprArmDispatch
+export Executable
+
+trait Shape
+  tag(): ZZ32
+end
+object OpBox[\opr ODOT\]() extends Shape
+  tag(): ZZ32 = 2
+end
+object Plain() extends Shape
+  tag(): ZZ32 = 1
+end
+
+pick(x: Shape): Shape = Plain()
+pick[\opr ODOT\](x: OpBox[\ODOT\]): OpBox[\ODOT\] = x
+
+shapeOf(x: Shape): Shape = x
+
+run(): () = do
+  s: Shape = shapeOf(OpBox[\+\]())
+  p: Shape = shapeOf(Plain())
+  assert(pick(s).tag(), 2, "overloading.tex, section \"Overloading Resolution\": the generic arm takes an OpBox")
+  assert(pick(p).tag(), 1, "overloading.tex, section \"Overloading Resolution\": the plain declaration takes a Plain")
+  println("PASS")
+end
+
+end

@@ -1,0 +1,5 @@
+# A matrix and a rank-2 array, written and read by m[i,j], compiled under the one library's selection, run and pass their checks.
+tests=OneLibraryRunMatrixRead
+compile
+run
+run_out_contains=PASS

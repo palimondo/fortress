@@ -1,0 +1,4 @@
+# The compiled checker crashes on a function overloaded by a declaration generic in an opr static parameter; the program is valid and runs its generic arm.
+tests=XXXOprArmDispatch
+compile
+compile_exception_contains=NamedOp

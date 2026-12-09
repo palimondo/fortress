@@ -175,6 +175,7 @@ import com.sun.fortress.scala_src.typechecker.CFormula;
 import com.sun.fortress.scala_src.typechecker.ExportChecker;
 import com.sun.fortress.scala_src.typechecker.Formula;
 import com.sun.fortress.scala_src.types.TypeAnalyzer;
+import com.sun.fortress.scala_src.types.TypeSchemaAnalyzer;
 import com.sun.fortress.scala_src.useful.STypesUtil;
 import com.sun.fortress.useful.BASet;
 import com.sun.fortress.useful.BATree;
@@ -1126,6 +1127,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> f : alreadyIncluded.secondSet())
                 viaFirst.add(f._1());
             laterSupertraitBridges(currentTraitObjectType, viaFirst);
+            tupleElementsMethods(currentTraitObjectType, viaFirst);
         }
 	//        System.err.println("For " + currentTraitObjectType + " the already included methods are " + alreadyIncluded);
         /*
@@ -1320,10 +1322,12 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * m that dumpOverloadedMethodChaining writes in the class of m's type.  Where m is tt's own,
      * that pass has written the bridge from each declaration that tt inherits as its supertraits
      * provide them, but not from one that a declaration of a type between replaces, as Indexed's
-     * map replaces Generator's for ReadableArray, whose class does not extend Indexed's.  Two kinds:
-     * the generic narrowing finder, where d and m have static parameters of their own and m's
-     * finder has another name; and the bridge that joins a tuple's elements, where d takes at
-     * tt's instance as one value the tuple whose elements m takes (joinsTupleElements).  viaFirst
+     * map replaces Generator's for ReadableArray, whose class does not extend Indexed's.  Three
+     * kinds: the generic narrowing finder, where d and m have static parameters of their own and
+     * m's finder has another name; the bridge that joins a tuple's elements, where d takes at
+     * tt's instance as one value the tuple whose elements m takes (joinsTupleElements); and the
+     * plain narrowing bridge, where m narrows d's return type (narrowsReturnType), as Array1's
+     * opr[_:TrivialOpenRange] narrows Indexed's and ReadableArray's.  viaFirst
      * holds the declarations of the first supertrait and of the types above it, whose classes'
      * bridges tt's class inherits.  Each bridge where no method of the class has its name and
      * descriptor (CodeGenClassWriter).
@@ -1370,9 +1374,106 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                 if (generic) {
                     if (!genericMethodName(df, Naming.NO_SELF).equals(genericMethodName(mf, Naming.NO_SELF)))
                         genericNarrowingFinder(tt, df, mf);
-                } else if (joinsTupleElements(df, d._2(), mf))
+                } else if (joinsTupleElements(df, d._2(), mf) ||
+                           narrowsReturnType(df, d._2(), mf, lowest._2()))
                     generateForwardingFor(df, mf, false, d._2(),
                                           typeAnalyzer.equiv(lowest._3(), tt) ? null : lowest._2(), tt, tt, true);
+            }
+        }
+        cw.endBridges();
+    }
+
+    /*
+     * Whether the dotted method func, at the instance inst, narrows the return type of the
+     * dotted method super_func, at super_inst, at the same parameter types: neither has static
+     * parameters of its own, and each answers a trait type, func's a strict subtype of
+     * super_func's, of another name, so that their methods' descriptors differ at every
+     * instance.  So ReadableArray's opr[_:TrivialOpenRange]: ReadableArray[\E,I\] narrows
+     * Indexed's, which answers Indexed[\E,I\].
+     */
+    private boolean narrowsReturnType(Functional super_func, StaticTypeReplacer super_inst,
+                                      Functional func, StaticTypeReplacer inst) {
+        if (!super_func.staticParameters().isEmpty() || !func.staticParameters().isEmpty() ||
+            super_func.getReturnType().isNone() || func.getReturnType().isNone())
+            return false;
+        Type from = super_inst.replaceIn(super_func.getReturnType().unwrap());
+        Type to = inst.replaceIn(func.getReturnType().unwrap());
+        return from instanceof TraitType && to instanceof TraitType &&
+            !((TraitType) from).getName().getText().equals(((TraitType) to).getName().getText()) &&
+            typeAnalyzer.lteq(to, from) && !typeAnalyzer.lteq(from, to);
+    }
+
+    /*
+     * The methods at a tuple's elements of the trait or object tt (F-378's convention).  For
+     * each dotted method d without static parameters of its own that tt has, whose one
+     * parameter's declared type is no tuple type and which tt's instance makes a tuple, so that
+     * d's method takes the tuple as one value: where no declaration of d's name that tt has
+     * takes the tuple's elements, a method of d's name at the elements that makes the tuple
+     * and calls d's method on self.  The class loader writes such a method beside each method
+     * of a class that it instantiates at a tuple (Instantiater.visitMethod), but neither in an
+     * interface nor in a class whose own extends clause fixes a supertrait's type parameter at
+     * a tuple, as Array2 fixes ReadableArray's index at a pair; a call of the subscript a[i, j]
+     * and a dispatch method's arm for a pair name the method at the elements.  With viaFirst
+     * null, tt's interface declares each such method; otherwise tt's class writes its body,
+     * except for a d reached through the first supertrait, whose class gives it.  Each where
+     * no method of the class has its name and descriptor (CodeGenClassWriter).
+     */
+    private void tupleElementsMethods(TraitType tt, Set<Functional> viaFirst) {
+        MultiMap<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> byName =
+            new MultiMap<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>();
+        for (edu.rice.cs.plt.tuple.Pair<IdOrOpOrAnonymousName,scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>
+                 assoc : STypesUtil.allMethods(tt, typeAnalyzer)) {
+            scala.Tuple3<Functional, StaticTypeReplacer, TraitType> t = assoc.second();
+            Functional f = t._1();
+            if (!f.staticParameters().isEmpty() || f instanceof ParametricOperator ||
+                !(f instanceof HasSelfType) || ((HasSelfType) f).selfPosition() != Naming.NO_SELF)
+                continue;
+            byName.putItem(t._2().replaceIn(assoc.first()), t);
+        }
+        String receiverClass = NamingCzar.jvmTypeDescAsTrait(tt, component.getName());
+        int op = springBoardClass == null ? INVOKEVIRTUAL : INVOKEINTERFACE;
+        Set<String> written = new HashSet<String>();
+        cw.startBridges();
+        for (Set<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> decls : byName.values()) {
+            for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> d : decls) {
+                Functional df = d._1();
+                if (df.parameters().size() != 1 || (viaFirst != null && viaFirst.contains(df))) continue;
+                Span span = NodeUtil.getSpan(df.name());
+                Type declared = NodeUtil.getParamType(df.parameters(), span);
+                Type boxed = paramTypeAtInstance(declared, d._2());
+                if (declared instanceof TupleType || !takesTupleBoxed(boxed)) continue;
+                TupleType tuple = (TupleType) ((TupleType) boxed).getElements().get(0);
+                String elements = NamingCzar.jvmTypeDesc(tuple, thisApi(), false);
+                boolean taken = false;
+                for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> m : decls) {
+                    Type at = paramTypeAtInstance(NodeUtil.getParamType(m._1().parameters(), span), m._2());
+                    if (m != d && !takesTupleBoxed(at) && at instanceof TupleType &&
+                        elements.equals(NamingCzar.jvmTypeDesc(at, thisApi(), false))) {
+                        taken = true;
+                        break;
+                    }
+                }
+                if (taken) continue;
+                String rangeDesc = NamingCzar.jvmBoxedTypeDesc(d._2().replaceIn(df.getReturnType().unwrap()),
+                                                               component.getName());
+                String elementsSig = NamingCzar.jvmSignatureFor(tuple, rangeDesc, -1, tt, component.getName());
+                String boxedSig = NamingCzar.jvmSignatureFor(boxed, rangeDesc, -1, tt, component.getName());
+                String mname = singleName(df.name());
+                if (!written.add(mname + elementsSig)) continue;
+                if (viaFirst == null) {
+                    abstractMethod(elementsSig, mname);
+                    continue;
+                }
+                MethodVisitor bmv = cw.visitMethod(ACC_PUBLIC, mname, elementsSig, null, null);
+                bmv.visitCode();
+                bmv.visitVarInsn(ALOAD, 0);
+                for (int i = 1; i <= tuple.getElements().size(); i++)
+                    bmv.visitVarInsn(ALOAD, i);
+                makeTupleOfSpecifiedType(bmv, tuple);
+                bmv.visitMethodInsn(op, receiverClass, mname, boxedSig);
+                bmv.visitInsn(ARETURN);
+                bmv.visitMaxs(Naming.ignoredMaxsParameter, Naming.ignoredMaxsParameter);
+                bmv.visitEnd();
             }
         }
         cw.endBridges();
@@ -2003,10 +2104,83 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                         NamingCzar.jvmTypeDesc(((ArrowType) arrow).getRange(), thisApi(), false, true));
             return;
         }
+        /* Where the api's uncovered declaration above is generic, the call names it at the
+           instance that the dropped declaration's parameter types give it, as the export
+           check's cover reads its return type, and as a call that wrote those static
+           arguments would name it. */
+        GenericCover g = arrow instanceof ArrowType ? coveredApiGenericCallTarget(x) : null;
+        if (g != null) {
+            String sig = method_and_signature.second();
+            StaticTypeReplacer inst = new StaticTypeReplacer(g.w.staticParameters(), g.args);
+            Span span = NodeUtil.getSpan(x);
+            ArrowType at = NodeFactory.makeArrowType(span,
+                    inst.replaceIn(NodeUtil.getParamType(g.w.parameters(), span)),
+                    inst.replaceIn(g.w.getReturnType().unwrap()));
+            String atSig = NamingCzar.jvmMethodDesc(at, component.getName());
+            String template = Naming.genericFunctionPkgClass(NamingCzar.javaPackageClassForApi(g.api),
+                    NamingCzar.idOrOpToString(g.w.name()),
+                    NamingCzar.instantiatedGenericDecoration(g.args, thisApi()),
+                    NamingCzar.makeArrowDescriptor(g.w.parameters(), g.w.getReturnType().unwrap(), g.api));
+            mv.visitMethodInsn(INVOKESTATIC, template, Naming.APPLIED_METHOD, atSig);
+            if (!sig.substring(sig.indexOf(')')).equals(atSig.substring(atSig.indexOf(')'))))
+                InstantiatingClassloader.generalizedCastTo(mv,
+                        NamingCzar.jvmTypeDesc(((ArrowType) arrow).getRange(), thisApi(), false, true));
+            return;
+        }
 
         mv.visitMethodInsn(INVOKESTATIC, pkgAndClassName,
                 method_and_signature.first(), method_and_signature.second());
 
+    }
+
+    /* An api's generic declaration w that covers a plain declaration of the api, with the
+       static arguments at which w takes that declaration's parameter types. */
+    private static final class GenericCover {
+        final APIName api;
+        final Function w;
+        final List<StaticArg> args;
+        GenericCover(APIName api, Function w, List<StaticArg> args) {
+            this.api = api; this.w = w; this.args = args;
+        }
+    }
+
+    /* For a call that names one plain declaration d of an api, without static arguments,
+       which the api's cover drops below a generic declaration w that has no varargs
+       parameter: w with the static arguments at which it takes d's parameter types, found
+       as the export check finds them for w's return type (ExportChecker,
+       returnBelowAtInstance); else null. */
+    private GenericCover coveredApiGenericCallTarget(FunctionalRef x) {
+        if (!x.getStaticArgs().isEmpty() || x.getNames().size() != 1) return null;
+        IdOrOp n = x.getNames().get(0);
+        if (n.getApiName().isNone()) return null;
+        APIName a = n.getApiName().unwrap();
+        ApiIndex ai = env.apis().get(a);
+        if (ai == null) return null;
+        Set<Function> ds = ai.functions().matchFirst(NodeFactory.makeLocalIdOrOp(n));
+        if (ds.size() != 1) return null;
+        Function d = ds.iterator().next();
+        if (!plainForCover(d)) return null;
+        Set<Function> all = ai.functions().matchFirst(NodeFactory.makeLocalIdOrOp(((DeclaredFunction) d).name()));
+        if (all.size() < 2 || !all.contains(d)) return null;
+        Function w = ExportChecker.uncoveredAbove(typeAnalyzer, all, d);
+        if (!(w instanceof DeclaredFunction) || w.staticParameters().isEmpty()) return null;
+        for (Param p : w.parameters())
+            if (NodeUtil.isVarargsParam(p)) return null;
+        scala.Option<ArrowType> da = STypesUtil.makeArrowFromFunctional(d, true);
+        scala.Option<ArrowType> wa = STypesUtil.makeArrowFromFunctional(w, true);
+        if (da.isEmpty() || wa.isEmpty()) return null;
+        TypeSchemaAnalyzer sa = new TypeSchemaAnalyzer(typeAnalyzer);
+        scala.Option<scala.Tuple2<Type, scala.collection.immutable.List<StaticArg>>> solved =
+            sa.subEDsolution(sa.makeDomainWithSelfFromArrow(da.get()), sa.makeDomainWithSelfFromArrow(wa.get()));
+        if (solved.isEmpty()) return null;
+        List<StaticArg> args = new ArrayList<StaticArg>();
+        for (scala.collection.Iterator<StaticArg> it = solved.get()._2().iterator(); it.hasNext(); ) {
+            StaticArg sarg = it.next();
+            if (sarg instanceof TypeArg && STypesUtil.hasInferenceVars(((TypeArg) sarg).getTypeArg())) return null;
+            args.add(sarg);
+        }
+        if (args.size() != w.staticParameters().size()) return null;
+        return new GenericCover(a, w, args);
     }
 
     /* For a call that names one declaration d of an api, without static arguments: the
@@ -4384,11 +4558,16 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * @param t
      */
     private void makeTupleOfSpecifiedType(Type t) {
+        makeTupleOfSpecifiedType(mv, t);
+    }
+
+    /* The same, in the method that m writes. */
+    private void makeTupleOfSpecifiedType(MethodVisitor m, Type t) {
         String tcn =  NamingCzar.jvmTypeDesc(t, thisApi(), false, true);
         String arg_sig = NamingCzar.jvmTypeDesc(t, thisApi(), true, false);
         String sig = Naming.makeMethodDesc(arg_sig,Naming.internalToDesc(tcn));
         tcn = "Concrete" + tcn;
-        mv.visitMethodInsn(INVOKESTATIC,
+        m.visitMethodInsn(INVOKESTATIC,
                 tcn,
                 "make",
                 sig);
@@ -6459,6 +6638,10 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                   cnb.className, null, NamingCzar.internalObject, superInterfaces);
         
         dumpTraitMethodSigs(header.getDecls());
+        /* The methods at a tuple's elements where the trait's extends clause fixes a
+         * supertrait's type parameter at a tuple: a call through the interface names them. */
+        new CodeGen(this, typeAnalyzer.extendJ(header.getStaticParams(), header.getWhereClause()))
+            .tupleElementsMethods(STypesUtil.declToTraitType(x), null);
 
         initializedStaticFields_TO = new ArrayList<InitializedStaticField>();
         //no instance fields for traits
@@ -9076,6 +9259,275 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         emitFnApp(x);
     }
 
+    /*
+     * A call of a generic function whose static arguments hold a size that the checker opened:
+     * the fresh name n#k that it gives the size of a value of a trait whose comprises clause
+     * lists a type at a where-clause size, as reflect(x) passed where N[\n\] is expected
+     * (Specification/basic/trait-parameters.tex, section "Nat and Int Parameters").  No class
+     * can be named at such a size, so the callee is instantiated when the call runs, as a
+     * dispatch method's generic arm instantiates its declaration (OverloadSet,
+     * RTHelpers.loadClosureClass), with each static argument's descriptor (P-41): an opened
+     * size's read off the argument whose parameter type is a trait at it, and each other's
+     * pushed as rttiOfStaticArg pushes it.  The arguments are evaluated, and the answer is
+     * cast, at their types with a type that names an opened size written at its nearest
+     * supertype that names none (supertypeNamingNoOpenedSize).  False, having emitted
+     * nothing, where no static argument is an opened size, or where the call has a form
+     * that this does not take: an opened size inside a type argument, an opened size that no
+     * argument's type carries as a static argument, a static argument that is a bool, an
+     * opr or a size expression, or a varargs parameter.
+     */
+    private boolean openedSizeCall(_RewriteFnApp x, FnRef fn, Expr arg) {
+        List<StaticArg> sargs = fn.getStaticArgs();
+        if (sargs.isEmpty() || localFunctionOrNull(fn) != null) return false;
+        boolean anyOpened = false;
+        for (StaticArg sa : sargs) {
+            if (sa instanceof IntArg && Formula.isOpenedSize(((IntArg) sa).getIntVal())) anyOpened = true;
+            else if (namesOpenedSize(sa)) return false;
+        }
+        if (!anyOpened || fn.getOverloadingSchema().isNone()) return false;
+        ArrowType arrow = (ArrowType) fn.getInfo().getExprType().unwrap();
+        Type domain_type = arrow.getDomain();
+        if (domain_type instanceof TupleType && ((TupleType) domain_type).getVarargs().isSome()) return false;
+        List<Type> dts = (domain_type instanceof TupleType) ? ((TupleType) domain_type).getElements()
+                                                             : Useful.list(domain_type);
+        int m = dts.size();
+        if (m < 1) return false;
+        /* The argument that carries each opened size, and the place of the size among the static
+           arguments of its type. */
+        int[] carrier = new int[sargs.size()];
+        int[] place = new int[sargs.size()];
+        for (int k = 0; k < sargs.size(); k++) {
+            carrier[k] = -1;
+            StaticArg sa = sargs.get(k);
+            if (sa instanceof IntArg && Formula.isOpenedSize(((IntArg) sa).getIntVal())) {
+                String opened = ((IntRef) ((IntArg) sa).getIntVal()).getName().getText();
+                for (int j = 0; j < m && carrier[k] < 0; j++) {
+                    if (!(dts.get(j) instanceof TraitType)) continue;
+                    TraitType t = (TraitType) dts.get(j);
+                    if (!sizesAndTypesOnly(t)) continue;
+                    List<StaticArg> targs = t.getArgs();
+                    for (int p = 0; p < targs.size(); p++)
+                        if (targs.get(p) instanceof IntArg &&
+                            ((IntArg) targs.get(p)).getIntVal() instanceof IntRef &&
+                            ((IntRef) ((IntArg) targs.get(p)).getIntVal()).getName().getText().equals(opened)) {
+                            carrier[k] = j;
+                            place[k] = p;
+                            break;
+                        }
+                }
+                if (carrier[k] < 0) return false;
+            } else if (!(sa instanceof TypeArg) &&
+                       !(sa instanceof IntArg && (((IntArg) sa).getIntVal() instanceof IntBase ||
+                                                  ((IntArg) sa).getIntVal() instanceof IntRef))) {
+                return false;
+            } else if (sa instanceof TypeArg && !rttiOfStaticArg(null, sa)) {
+                return false;
+            }
+        }
+
+        /* The arguments, each at its type with an opened size's at a supertype naming none. */
+        List<Type> evalTypes = new ArrayList<Type>();
+        for (Type t : dts) {
+            Type u = supertypeNamingNoOpenedSize(t);
+            evalTypes.add(u == null ? (Type) NodeFactory.makeAnyType(NodeUtil.getSpan(t)) : u);
+        }
+        Type evalDomain = (domain_type instanceof TupleType)
+            ? NodeFactory.makeTupleType(NodeUtil.getSpan(domain_type), evalTypes) : evalTypes.get(0);
+        fnRefIsApply = false;
+        evalArg(x, evalDomain, arg);
+        int[] slots = new int[m];
+        for (int j = m - 1; j >= 0; j--) {
+            slots[j] = mv.createCompilerLocal("openedSizeArg$" + j, "Ljava/lang/Object;");
+            mv.visitVarInsn(ASTORE, slots[j]);
+        }
+
+        /* The callee's template, as a call that writes its static arguments names it
+           (forFunctionalRef), instantiated at the static arguments' descriptors. */
+        mv.visitTypeInsn(NEW, Naming.CACHE_TABLE_TYPE);
+        mv.visitInsn(DUP);
+        mv.visitMethodInsn(INVOKESPECIAL, Naming.CACHE_TABLE_TYPE, "<init>", "()V");
+        Pair<String, String> calleeInfo = functionalRefToPackageClassAndMethod(fn);
+        String schema = NamingCzar.jvmTypeDesc(fn.getOverloadingSchema().unwrap(), thisApi(), false);
+        mv.visitLdcInsn(Naming.genericFunctionPkgClass(calleeInfo.first(), calleeInfo.second(),
+                Naming.LEFT_OXFORD + Naming.RIGHT_OXFORD, schema));
+        /* Six descriptors at most as arguments of their own, more in an array, as
+           RTHelpers.loadClosureClass takes them. */
+        boolean inArray = sargs.size() > 6;
+        if (inArray) {
+            mv.visitLdcInsn(sargs.size());
+            mv.visitTypeInsn(ANEWARRAY, Naming.RTTI_CONTAINER_TYPE);
+        }
+        for (int k = 0; k < sargs.size(); k++) {
+            if (inArray) {
+                mv.visitInsn(DUP);
+                mv.visitLdcInsn(k);
+            }
+            if (carrier[k] >= 0) {
+                TraitType t = (TraitType) dts.get(carrier[k]);
+                String stem = stemFromId(t.getName(), packageAndClassName);
+                String rttiInterface = Naming.stemInterfaceToRTTIinterface(stem);
+                mv.visitVarInsn(ALOAD, slots[carrier[k]]);
+                mv.visitTypeInsn(CHECKCAST, Naming.ANY_TYPE_CLASS);
+                mv.visitMethodInsn(INVOKEINTERFACE, Naming.ANY_TYPE_CLASS, Naming.RTTI_GETTER,
+                        Naming.STATIC_PARAMETER_GETTER_SIG);
+                mv.visitTypeInsn(CHECKCAST, rttiInterface);
+                mv.visitMethodInsn(INVOKEINTERFACE, rttiInterface,
+                        Naming.staticParameterGetterName(stem, Naming.STATIC_PARAMETER_ORIGIN + place[k]),
+                        Naming.STATIC_PARAMETER_GETTER_SIG);
+            } else {
+                rttiOfStaticArg(mv, sargs.get(k));
+            }
+            if (inArray) mv.visitInsn(AASTORE);
+        }
+        mv.visitMethodInsn(INVOKESTATIC, Naming.RT_HELPERS, "loadClosureClass", inArray
+                ? Naming.makeMethodDesc(Naming.CACHE_TABLE_DESC + NamingCzar.descString +
+                                        Naming.RTTI_CONTAINER_ARRAY_DESC,
+                                        Naming.internalToDesc(NamingCzar.internalObject))
+                : InstantiatingClassloader.jvmSignatureForOnePlusNTypes(
+                        Naming.CACHE_TABLE_TYPE + ";L" + NamingCzar.internalString, sargs.size(),
+                        Naming.RTTI_CONTAINER_TYPE, Naming.internalToDesc(NamingCzar.internalObject)));
+        InstantiatingClassloader.generalizedCastTo(mv, NamingCzar.objectAbstractArrowTypeForNParams(m));
+        for (int j = 0; j < m; j++) {
+            mv.visitVarInsn(ALOAD, slots[j]);
+            mv.disposeCompilerLocal(slots[j]);
+        }
+        mv.visitMethodInsn(INVOKEINTERFACE, NamingCzar.objectArrowTypeForNParams(m), Naming.APPLY_METHOD,
+                InstantiatingClassloader.jvmSignatureForNTypes(m, NamingCzar.internalObject,
+                        Naming.internalToDesc(NamingCzar.internalObject)));
+        Type answer = supertypeNamingNoOpenedSize(arrow.getRange());
+        if (answer != null)
+            InstantiatingClassloader.generalizedCastTo(mv, NamingCzar.jvmBoxedTypeName(answer, thisApi()));
+        return true;
+    }
+
+    /* Whether the static arguments of the type t are types and sizes only, so that its
+       descriptor's getters follow its static parameters. */
+    private boolean sizesAndTypesOnly(TraitType t) {
+        for (StaticArg a : t.getArgs())
+            if (!(a instanceof TypeArg || a instanceof IntArg)) return false;
+        return true;
+    }
+
+    /* Whether the node n names a size that the checker opened (Formula.isOpenedSize). */
+    private static boolean namesOpenedSize(Node n) {
+        final boolean[] found = { false };
+        n.accept(new com.sun.fortress.nodes.NodeDepthFirstVisitor_void() {
+            @Override public void forIntRef(IntRef r) {
+                if (Formula.isOpenedSize(r)) found[0] = true;
+            }
+        });
+        return found[0];
+    }
+
+    /*
+     * Pushes, where m is not null, the descriptor of the static argument sa, a type or a size
+     * that is no opened size, as the class loader makes one for a static argument of a class
+     * that it instantiates (MethodInstantiater.rttiReference): where sa names a static
+     * parameter of the code that holds the call, a type variable or a size, through the class
+     * loader, which writes the instance's (MethodInstantiater.RTTI_METHOD); else a literal
+     * size's from RTTIsize.of, a trait type's without static arguments from its descriptor
+     * class, and a trait type's at types and literal sizes from its descriptor class's
+     * factory.  Answers whether sa has such a form; with m null it pushes nothing.
+     */
+    private boolean rttiOfStaticArg(MethodVisitor m, StaticArg sa) {
+        if (sa instanceof IntArg && ((IntArg) sa).getIntVal() instanceof IntRef ||
+            sa instanceof TypeArg && namesStaticParameterOfContext(((TypeArg) sa).getTypeArg())) {
+            if (m != null)
+                m.visitMethodInsn(INVOKESTATIC, Naming.magicInterpClass,
+                        Naming.opForString(MethodInstantiater.RTTI_METHOD,
+                                NamingCzar.instantiatedGenericDecoration(Useful.list(sa), thisApi())),
+                        "()" + Naming.RTTI_CONTAINER_DESC);
+            return true;
+        }
+        if (sa instanceof IntArg && ((IntArg) sa).getIntVal() instanceof IntBase) {
+            if (m != null) {
+                String d = NamingCzar.instantiatedGenericDecoration(Useful.list(sa), thisApi());
+                MethodInstantiater.sizeReference(m, d.substring(1, d.length() - 1));
+            }
+            return true;
+        }
+        if (!(sa instanceof TypeArg) || !(((TypeArg) sa).getTypeArg() instanceof TraitType)) return false;
+        TraitType t = (TraitType) ((TypeArg) sa).getTypeArg();
+        if (t.getArgs().isEmpty()) {
+            if (m != null)
+                m.visitFieldInsn(GETSTATIC, NamingCzar.jvmTypeDesc(t, thisApi(), false) + Naming.RTTI_CLASS_SUFFIX,
+                        Naming.RTTI_SINGLETON, Naming.RTTI_CONTAINER_DESC);
+            return true;
+        }
+        for (StaticArg a : t.getArgs())
+            if (!(a instanceof TypeArg || a instanceof IntArg && ((IntArg) a).getIntVal() instanceof IntBase) ||
+                !rttiOfStaticArg(null, a))
+                return false;
+        if (m != null) {
+            for (StaticArg a : t.getArgs())
+                rttiOfStaticArg(m, a);
+            m.visitMethodInsn(INVOKESTATIC, Naming.stemClassToRTTIclass(stemFromId(t.getName(), packageAndClassName)),
+                    Naming.RTTI_FACTORY, Naming.rttiFactorySig(t.getArgs().size()));
+        }
+        return true;
+    }
+
+    /* Whether the type t names a type variable or a size, which only a static parameter of
+       the code that holds it can be. */
+    private static boolean namesStaticParameterOfContext(Type t) {
+        final boolean[] found = { false };
+        t.accept(new com.sun.fortress.nodes.NodeDepthFirstVisitor_void() {
+            @Override public void forVarType(VarType v) { found[0] = true; }
+            @Override public void forIntRef(IntRef r) { found[0] = true; }
+            @Override public void forBoolRef(com.sun.fortress.nodes.BoolRef r) { found[0] = true; }
+        });
+        return found[0];
+    }
+
+    /*
+     * The type t where it names no opened size; else its nearest supertypes that name none,
+     * found breadth-first along the extends clauses without going above one, and of those the
+     * ones that no other lies below, and of those the one with the most static arguments,
+     * which keeps the most of t, the first found among equals: so Array1[\E,0,n#1\] is
+     * written as Array[\E,ZZ32\], not as Rank1.  Null where none is found.
+     */
+    private Type supertypeNamingNoOpenedSize(Type t) {
+        if (!namesOpenedSize(t)) return t;
+        List<TraitType> found = new ArrayList<TraitType>();
+        java.util.LinkedList<Type> queue = new java.util.LinkedList<Type>();
+        queue.add(t);
+        int steps = 0;
+        while (!queue.isEmpty() && steps++ < 256) {
+            Type u = queue.removeFirst();
+            if (!(u instanceof TraitType)) continue;
+            TraitType tt = (TraitType) u;
+            if (!namesOpenedSize(tt)) {
+                if (!found.contains(tt)) found.add(tt);
+                continue;
+            }
+            Option<TypeConsIndex> oti = typeAnalyzer.traits().typeCons(tt.getName());
+            if (oti.isNone() || !(oti.unwrap() instanceof TraitIndex)) continue;
+            TraitIndex ti = (TraitIndex) oti.unwrap();
+            if (ti.staticParameters().size() != tt.getArgs().size()) continue;
+            StaticTypeReplacer r = new StaticTypeReplacer(ti.staticParameters(), tt.getArgs());
+            for (TraitTypeWhere ttw : ti.extendsTypes())
+                queue.add(r.replaceIn(ttw.getBaseType()));
+        }
+        TraitType best = null;
+        for (TraitType c : found) {
+            boolean minimal = true;
+            for (TraitType o : found)
+                if (o != c && below(o, c)) { minimal = false; break; }
+            if (minimal && (best == null || c.getArgs().size() > best.getArgs().size()))
+                best = c;
+        }
+        return best;
+    }
+
+    /* Whether s is a strict subtype of t, false where the type analyzer cannot tell. */
+    private boolean below(Type s, Type t) {
+        try {
+            return typeAnalyzer.lteq(s, t) && !typeAnalyzer.lteq(t, s);
+        } catch (RuntimeException e) {
+            return false;
+        }
+    }
+
     private void emitFnApp(_RewriteFnApp x) {
         // This is a little weird.  If a function takes no arguments the parser gives me a void literal expr
         // however I don't want to be putting a void literal on the stack because it gets in the way.
@@ -9092,7 +9544,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                 || ((FunctionalRef) fn).getStaticArgs().size() > 0
                 || (fn instanceof FnRef && localFunctionOrNull((FnRef) fn) != null)
                 ;
-                
+
+            if (useClosure && fn instanceof FnRef && openedSizeCall(x, (FnRef) fn, arg))
+                return;
             if (useClosure) {
                 if (fn instanceof FunctionalRef && ((FunctionalRef) fn).getStaticArgs().size() > 0 &&
                     assumptionCount(callArgList(arg)) > 0)

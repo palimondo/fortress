@@ -1,0 +1,16 @@
+(* The whole-vector assignment v[:] := w copies each element of w into v. *)
+component OneLibraryRunWholeVectorAssign
+export Executable
+
+run(): () = do
+  v: Vector[\RR64,3\] = vector[\RR64,3\]().fill(1.0)
+  w: Vector[\RR64,3\] = vector[\RR64,3\]()
+  for i <- seq(0#3) do w[i] := i.asRR64 + 2.0 end
+  v[:] := w
+  assert(v[0], 2.0, "v[0] takes w[0]")
+  assert(v[1], 3.0, "v[1] takes w[1]")
+  assert(v[2], 4.0, "v[2] takes w[2]")
+  println("PASS")
+end
+
+end

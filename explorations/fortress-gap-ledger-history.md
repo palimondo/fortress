@@ -21155,3 +21155,15 @@ rewritten
 rewritten
 
 | 448 | on the compiled path an overloaded function used as a value crashes the code generator: `f = hh` for `hh(x: ZZ32): ZZ32 = 1` beside `hh(x: Any): ZZ32 = 2` dies with `IndexOutOfBoundsException` in `OverloadSet.join`, and so does `hh` passed as an argument | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/functions.tex`, "Functions"; "Function Applications" | `ProjectFortress/compiler_tests/XXXOverloadedFnValue.test` | climb batch 6 rung R's repair round | Walk prints 1 and 2. `CodeGen.forFnRef`'s non-generic branch (`CodeGen.java:3617` at `052a7c3fe`) picks a signature by `paramCount`, which only an application's argument sets (`:6406` after a tuple's elements, `:6411` before a single argument) and is otherwise -1 (`:1519`); `OverloadSet.getRange` skips every arrow of another arity (`OverloadSet.java:708-715`), so `join` gets an empty list (`:594`). Inside `println(app2(hh, z))` `paramCount` is 1, code generation passes and the run dies, 'Unable to read serialized data for AbstractIntersection??' (`InstantiatingClassloader.xlationForFunctionOrGeneric`). Workaround: bind a lambda, `f = fn (x: Any): ZZ32 => hh(x)`. full text: history, R-448 |
+
+### Row 307
+
+rewritten
+
+| 307 | **the compiled checker refuses by name to infer a `bool`, `dim` or `unit` static parameter** | NEGATIVE-VERIFIED | implementation gap (checker) | `Specification/basic/trait-parameters.tex`, "Bool Parameters"; `Specification/basic/inference.tex`, "Type Inference" | `ProjectFortress/compiler_tests/XXXNatBoolChecker.test` | ours (prelude probe) | siblings: R-761, R-763, R-764. `makeInferenceArg` throws '… bool static parameter b is not supported by the type checker.' (`STypesUtil.scala:585-606` at `63e420a33`) at the declaration's parameter, not the call, hiding the component's other errors; `nat` and `int` ones are inferred. Walk does not unify a `bool` one. A size that `reflect` makes at run time runs compiled (`tests/NatReflectTest.fss`); a call that opens one is R-1173. full text: history, R-307 |
+
+### Row 1049
+
+note added
+
+| 1049 | walk's load check loads a generic declaration beside a plain one over an arrow type whose return type breaks the Return Type Rule: `ident[\T\](x: T): T` beside `ident(x: Circle -> Circle): (Circle -> Circle)` loads and prints `ident arrow` | NEGATIVE-VERIFIED | implementation gap (walk) | `Specification/advanced/overloading.tex`, "Declarations with Static Parameters"; `Specification/basic/types-vals-vars.tex`, "Arrow Types" | none | climb batch 31 rung X's skeptic | siblings: R-998, R-550. `Any -> Circle` is a subtype of `Circle -> Circle`; the generic's instance there returns that type, the plain one only a `Circle -> Circle`. The checker refuses the pair. Under walk, `bin/fortress P.fss` with `f: Circle -> Circle = ident(same)`, `same(c: Circle): Circle = c`, prints `ident arrow` and exits 0. With rung V's load check of climb batch 31 beside it the pair loads still, by the same run on the merged tree. No gated test yet. |

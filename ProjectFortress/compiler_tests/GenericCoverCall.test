@@ -1,0 +1,5 @@
+# A compiled call of an api declaration that the api's generic declaration covers runs the generic declaration, as walk does.
+tests=GenericCoverCall
+link
+run
+run_out_contains=PASS

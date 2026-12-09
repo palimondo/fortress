@@ -1735,9 +1735,15 @@ It opens such a trait, of either kind, also where it is the result type of a
 function type, once for all the function's results, so it takes a function
 whose results are values of the trait where a function whose results share
 one listed type is expected, a call the interpreter refuses (row~751).
-The code generator compiles such a trait, but does not yet read a size off an
-argument at a call: a compiled call that opens a value of the trait to its
-size fails the JVM's verification (row~307).
+The code generator compiles such a trait, and a compiled call that opens a
+value of the trait to its size instantiates the called function when the call
+runs, at the size read off that value; before 9~December 2026 the call named
+the opened size in the classes that it loads, and failed at load (row~1173).
+A value that such a call returns at a type that names the opened size fails
+at a later dotted or functional call on it (row~1369); such a call of
+\VAR{array} at a tuple element type fails, its instance named at the class of
+the tuple's run-time descriptor (row~1371); and the compiled type checker
+refuses such a call written as an operand of juxtaposition (row~1370).
 The interpreter binds a \KWD{nat} or \KWD{int} \KWD{where}-clause variable as a
 size, and a type \KWD{where}-clause variable as a type that stands for every
 type, when it loads the trait, reads a listed type at every value of either in
@@ -4944,9 +4950,15 @@ finds no such instance.
 A compiled call that names an exported declaration that the component meets
 only by a wider declaration names instead the exported declaration above it
 that no other covers, whose header the check asks of the component, and casts
-the result back to the call's type; a call where either declaration is
-generic, has a varargs parameter or a tuple parameter, or is a functional
-method does not yet, though no run shows one.
+the result back to the call's type; a direct call of a plain declaration
+whose declaration above is generic names that one at the instance that the
+covered declaration's parameter types give it; before 9~December 2026 it
+named the covered declaration, which the component lacks, and failed
+(row~1333).
+A dispatch method's arm there, and a call where the covered declaration is
+generic, where either declaration has a varargs parameter or a tuple
+parameter, or where either is a functional method, does not yet, though no
+run shows one.
 It departs from the text in these ways, each a row of the revival's gap
 ledger.
 A reference to such a function as a value does not name the declaration

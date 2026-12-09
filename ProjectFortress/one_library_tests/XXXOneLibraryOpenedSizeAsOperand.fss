@@ -1,0 +1,15 @@
+(* A call that opens a value to its size compiles and runs as an operand of juxtaposition, as it does bound to a variable. *)
+component XXXOneLibraryOpenedSizeAsOperand
+export Executable
+import NatReflect.{...}
+
+grown(k: ZZ32): ZZ32 = k + 1
+sizePlus[\nat k\](x: ZZ32, v: N[\k\]): ZZ32 = k + x
+
+run(): () = do
+  n = grown(4)
+  assert(("size " sizePlus(1, reflect(n))) = "size 6", "trait-parameters.tex, section \"Nat and Int Parameters\": the operand's call opens reflect(n)")
+  println("PASS")
+end
+
+end

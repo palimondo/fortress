@@ -1,0 +1,5 @@
+# Arrays at sizes computed at run time, of ranks 1, 2 and 3, and a call of seven parameters at three such sizes, compiled under the one library's selection, run and pass their checks.
+tests=OneLibraryRunArrayRunTimeSize
+compile
+run
+run_out_contains=PASS

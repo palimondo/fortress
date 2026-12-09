@@ -1,0 +1,4 @@
+# An array of pairs made at a size computed at run time is written and read: today it dies after REACHED, since the factory is instantiated at the pair's run-time class, ConcreteTuple.
+tests=XXXOneLibraryRunOpenedSizeTupleElement
+run
+run_out_contains=REACHED

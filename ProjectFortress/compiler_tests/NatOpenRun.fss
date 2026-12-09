@@ -1,5 +1,5 @@
 (* A value opened to its own size at a call runs compiled, its size read off the value's descriptor. *)
-component XXXNatOpenRun
+component NatOpenRun
 export Executable
 
 trait NatParamT comprises { Nt[\n\] } where [\nat n\]
@@ -14,7 +14,6 @@ object Opener
 end
 
 run(): () = do
-    println("REACHED")
     assert(Opener.opened(), 3, "trait-parameters.tex, section \"Nat and Int Parameters\": a value opened to its own size")
     println("PASS")
   end
