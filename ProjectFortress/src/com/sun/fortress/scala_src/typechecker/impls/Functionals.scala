@@ -1475,10 +1475,35 @@ trait Functionals { self: STypeChecker with Common =>
       if (nes.zip(es).forall(p => p._1 eq p._2) || nes.exists(getType(_).isEmpty)) t
       else STupleExpr(SExprInfo(span, paren, Some(NF.makeTupleType(span, toJavaList(nes.map(getType(_).get))))),
                       nes, None, Nil, inApp)
-    case _ => joinNumerals(e) match {
-      case Some(ns) if ns.nonEmpty => numeralDefault(ns).flatMap(joinInto(e, _)).getOrElse(e)
-      case _ => tupleJoin(e).getOrElse(e)
-    }
+    case _ =>
+      val leaves = resultLeaves(e)
+      if (leaves.exists(NumeralConversion.isNumeral)) numeralMeeting(leaves).flatMap(joinInto(e, _)).getOrElse(e)
+      else tupleJoin(e).getOrElse(e)
+  }
+
+  /**
+   * The one meeting rule where no expected type reaches a join, an aggregate
+   * or a type parameter (basic/inference.tex, the whole type of an
+   * expression; P-173): the narrowest type that holds each numeral and each
+   * typed value of the results. Where every result is a numeral, their
+   * narrowest default; else the join of the typed values where each numeral
+   * converts into it, as a ZZ64 value beside 1 meets at ZZ64; else the
+   * numerals' default where it holds each typed value. None where no such
+   * type is found: the results stay as they are. A result of type Bottom, an
+   * exit or a throw, gives no value.
+   */
+  def numeralMeeting(leaves: List[Expr]): Option[Type] = {
+    val numerals = leaves.filter(NumeralConversion.isNumeral)
+    if (numerals.isEmpty) return None
+    val typed = leaves.filter(l => !NumeralConversion.isNumeral(l) &&
+                                   !getType(l).exists(_.isInstanceOf[BottomType]))
+    val types = typed.map(l => getType(l).getOrElse(return None))
+    val default = numeralDefault(numerals)
+    if (types.isEmpty) return default
+    val j = normalize(analyzer.join(types))
+    def converts(t: Type) = numerals.forall(n => !isSubtype(getType(n).get, t) && coercions.buildCoercion(n, t).isDefined)
+    if (!hasInferenceVars(j) && converts(j)) Some(j)
+    else default.filter(d => types.forall(isSubtype(_, d)))
   }
 
   /**
@@ -1544,41 +1569,45 @@ trait Functionals { self: STypeChecker with Common =>
    * numeral coercion's four numbers, which converts where it stands as a
    * numeral does.
    */
-  private def numeralResult(e: Expr): Boolean = e match {
-    case n if NumeralConversion.isNumeral(n) || coercions.isNumber(n) => true
-    case SBlock(_, _, _, _, es) if es.nonEmpty => numeralResult(es.last)
-    case SDo(_, List(front)) => numeralResult(front)
-    case SAtomicExpr(_, body) => numeralResult(body)
-    case STryAtomicExpr(_, body) => numeralResult(body)
-    case SIf(_, clauses, Some(els)) => (els :: clauses.map(_.getBody)).exists(numeralResult)
-    case SCaseExpr(_, _, _, _, _, clauses, els) => (els.toList ++ clauses.map(_.getBody)).exists(numeralResult)
-    case STry(_, body, catchC, _, _) =>
-      numeralResult(body) || catchC.exists { case SCatch(_, _, cs) => cs.exists { case SCatchClause(_, _, b) => numeralResult(b) } }
-    case SLetExpr(_, body) => numeralResult(body)
+  def numeralResult(e: Expr): Boolean = e match {
     case STupleExpr(_, es, None, Nil, _) => es.exists(numeralResult)
-    case _ => false
+    case _ => resultLeaves(e).exists(n => NumeralConversion.isNumeral(n) || coercions.isNumber(n))
   }
 
-  /** The numerals in the result positions of a join whose every result is a numeral. */
-  private def joinNumerals(e: Expr): Option[List[Expr]] = {
-    def all(bs: List[Expr]): Option[List[Expr]] = {
-      val rs = bs.map(joinNumerals)
-      if (rs.forall(_.isDefined)) Some(rs.flatMap(_.get)) else None
+  /**
+   * The result positions of a join, each a value that the join can give: a
+   * block's last expression, a do's one block, an atomic body, an if's or a
+   * case's or a typecase's clauses and else, a try's block and catch clauses,
+   * a label's body and the with value of each exit to it; any other
+   * expression is its own one result.
+   */
+  def resultLeaves(e: Expr): List[Expr] = e match {
+    case SBlock(_, _, _, _, es) if es.nonEmpty => resultLeaves(es.last)
+    case SDo(_, List(front)) => resultLeaves(front)
+    case SAtomicExpr(_, body) => resultLeaves(body)
+    case STryAtomicExpr(_, body) => resultLeaves(body)
+    // a block's last element after a local declaration is the declaration's body
+    case SLetExpr(_, body) if !body.getExprs.isEmpty => resultLeaves(body)
+    case SIf(_, clauses, Some(els)) => (els :: clauses.map(_.getBody)).flatMap(resultLeaves)
+    case SCaseExpr(_, _, _, _, _, clauses, els) if clauses.nonEmpty => (els.toList ++ clauses.map(_.getBody)).flatMap(resultLeaves)
+    case STypecase(_, _, clauses, els) if clauses.nonEmpty => (clauses.map(_.getBody) ++ els.toList).flatMap(resultLeaves)
+    case STry(_, body, catchC, _, _) =>
+      (body :: catchC.toList.flatMap { case SCatch(_, _, cs) => cs.map { case SCatchClause(_, _, b) => b } }).flatMap(resultLeaves)
+    case SLabel(_, name, body) => resultLeaves(body) ++ exitValues(body, name).flatMap(resultLeaves)
+    case _ => List(e)
+  }
+
+  /** The with values of the exits to the label name in its body. */
+  private def exitValues(body: Expr, name: Id): List[Expr] = {
+    var found = List[Expr]()
+    object exits extends Walker {
+      override def walk(node: Any): Any = node match {
+        case SExit(_, Some(t), Some(r)) if t.getText == name.getText => found ::= r; walk(r); node
+        case _ => super.walk(node)
+      }
     }
-    e match {
-      case n if NumeralConversion.isNumeral(n) => Some(List(n))
-      case SBlock(_, _, _, _, es) if es.nonEmpty => joinNumerals(es.last)
-      case SDo(_, List(front)) => joinNumerals(front)
-      case SAtomicExpr(_, body) => joinNumerals(body)
-      case STryAtomicExpr(_, body) => joinNumerals(body)
-      // a block's last element after a local declaration is the declaration's body
-      case SLetExpr(_, body) => joinNumerals(body)
-      case SIf(_, clauses, Some(els)) => all(els :: clauses.map(_.getBody))
-      case SCaseExpr(_, _, _, _, _, clauses, els) if clauses.nonEmpty => all(els.toList ++ clauses.map(_.getBody))
-      case STry(_, body, catchC, _, _) =>
-        all(body :: catchC.toList.flatMap { case SCatch(_, _, cs) => cs.map { case SCatchClause(_, _, b) => b } })
-      case _ => None
-    }
+    exits(body)
+    found.reverse
   }
 
   /** The join with each numeral, or number, in its result positions converted into d, and its type d. */
@@ -1623,6 +1652,28 @@ trait Functionals { self: STypeChecker with Common =>
         block(body).map(b => SLocalVarDecl(SExprInfo(sp, p, Some(d)), b, lhs, rhs))
       case SLetFn(SExprInfo(sp, p, _), body, fns) if !body.getExprs.isEmpty =>
         block(body).map(b => SLetFn(SExprInfo(sp, p, Some(d)), b, fns))
+      case STypecase(SExprInfo(sp, p, _), bind, clauses, els) if clauses.nonEmpty =>
+        for (ne <- each(els.toList, block);
+             ncs <- each(clauses, (c: TypecaseClause) => c match {
+               case STypecaseClause(i, n, m, b) => block(b).map(STypecaseClause(i, n, m, _)) }))
+          yield STypecase(SExprInfo(sp, p, Some(d)), bind, ncs, ne.headOption)
+      // a label's body, and the with value of each exit to it
+      case SLabel(SExprInfo(sp, p, _), name, body) =>
+        var all = true
+        object exits extends Walker {
+          override def walk(node: Any): Any = node match {
+            case SExit(i, Some(t), Some(r)) if t.getText == name.getText =>
+              joinInto(walk(r).asInstanceOf[Expr], d) match {
+                case Some(nr) => SExit(i, Some(t), Some(nr))
+                case None => all = false; node
+              }
+            case _ => super.walk(node)
+          }
+        }
+        val withExits = exits(body).asInstanceOf[Block]
+        if (!all) None else block(withExits).map(b => SLabel(SExprInfo(sp, p, Some(d)), name, b))
+      // an exit or a throw gives the join no value
+      case x if getType(x).exists(_.isInstanceOf[BottomType]) => Some(x)
       // a tuple converts element by element, each element where it stands
       case t@STupleExpr(SExprInfo(sp, p, _), es, None, Nil, inApp) => d match {
         case STupleType(_, ds, None, Nil) if ds.size == es.size =>
@@ -1646,7 +1697,8 @@ trait Functionals { self: STypeChecker with Common =>
 
   /** Whether a numeral's default could change the expression. */
   private def mayDefault(e: Expr): Boolean = e match {
-    case _: IntLiteralExpr | _: FloatLiteralExpr | _: TupleExpr | _: If | _: CaseExpr | _: Do => true
+    case _: IntLiteralExpr | _: FloatLiteralExpr | _: TupleExpr | _: If | _: CaseExpr | _: Do |
+         _: Typecase | _: Label | _: Try | _: Block | _: AtomicExpr | _: TryAtomicExpr | _: LetExpr => true
     case _ => false
   }
 
@@ -1696,7 +1748,7 @@ trait Functionals { self: STypeChecker with Common =>
   private def preDefault(arrow: ArrowType,
                          context: Option[Type],
                          args: List[Either[Expr, FnExpr]]): List[Either[Expr, FnExpr]] = {
-    if (!args.exists(_.left.toOption.exists(NumeralConversion.isNumeral))) return args
+    if (!args.exists(_.left.toOption.exists(a => NumeralConversion.isNumeral(a) || numeralResult(a)))) return args
     val domain = zipWithDomain(args, arrow.getDomain)
     if (domain.size != args.size) return args
     val sparams = getStaticParams(arrow).filter(sp => !sp.isLifted && sp.getKind.isInstanceOf[KindType]).
@@ -1716,9 +1768,11 @@ trait Functionals { self: STypeChecker with Common =>
     val groups: Map[IdOrOp, Type] =
       if (context.isDefined) Map()
       else domain.flatMap(p => bare(p._2)).distinct.filterNot(elsewhere).flatMap { n =>
+        // the arguments at one type parameter meet by the one meeting rule:
+        // numerals, joins of numerals and typed values (numeralMeeting)
         val at = domain.collect { case (a, d) if bare(d) == Some(n) => a }
-        if (at.forall(_.left.toOption.exists(NumeralConversion.isNumeral)))
-          numeralDefault(at.map(_.left.get)).map(n -> _)
+        if (at.forall(_.isLeft) && at.exists(a => NumeralConversion.isNumeral(a.left.get) || numeralResult(a.left.get)))
+          numeralMeeting(at.flatMap(a => resultLeaves(a.left.get))).map(n -> _)
         else None
       }.toMap
     domain.map {
@@ -1731,6 +1785,8 @@ trait Functionals { self: STypeChecker with Common =>
           case _ => Left(e)
         }
       }
+      case (Left(e), d) if numeralResult(e) && bare(d).exists(groups.contains) =>
+        Left(joinInto(e, groups(bare(d).get)).getOrElse(e))
       case (a, _) => a
     }
   }

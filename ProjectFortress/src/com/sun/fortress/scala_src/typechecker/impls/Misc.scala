@@ -1022,10 +1022,10 @@ trait Misc { self: STypeChecker with Common with Functionals =>
   }
 
   /**
-   * The elements of an array literal without static arguments whose every
-   * element is a numeral, each converted into the narrowest default type that
-   * holds them all, as a join of numerals takes its default; other elements
-   * as they are.
+   * The elements of an array literal without static arguments where no
+   * expected type reaches them, met by the one meeting rule (numeralMeeting):
+   * each numeral converted into the narrowest type that holds every numeral
+   * and every typed element, and each typed element as it is.
    */
   private def numeralsAtDefault(outermost: Boolean, es: List[ArrayExpr]): List[ArrayExpr] = {
     def leaves(a: ArrayExpr): List[Expr] = a match {
@@ -1043,8 +1043,8 @@ trait Misc { self: STypeChecker with Common with Functionals =>
       case _ => None
     }
     val ls = es.flatMap(leaves)
-    if (!outermost || ls.isEmpty || !ls.forall(NumeralConversion.isNumeral)) es
-    else numeralDefault(ls).flatMap { d =>
+    if (!outermost || ls.isEmpty || !ls.exists(NumeralConversion.isNumeral)) es
+    else numeralMeeting(ls).flatMap { d =>
       val nes = es.map(into(_, d))
       if (nes.forall(_.isDefined)) Some(nes.map(_.get)) else None
     }.getOrElse(es)

@@ -1,0 +1,69 @@
+(* The numerals of a typecase's clauses and of a label's body and exits take the expected type, else the narrowest default that holds them all. *)
+component OneLibraryNumeralTypecaseLabel
+export Executable
+
+kind(x: Any): String = typecase x of
+    ZZ32 => "ZZ32"
+    RR64 => "RR64"
+    QQ => "QQ"
+    else => "other"
+  end
+pick(b: Boolean): Boolean = b
+takeR(x: RR64): RR64 = x
+
+run(): () = do
+  s: Any = "x"
+  t1: RR64 = typecase s of
+      String => 1
+      else => 2
+    end
+  assert((kind(t1) = "RR64") AND (t1 = 1.0), "t1: RR64 = typecase of 1 and 2")
+  t2 = typecase s of
+      String => 4
+      else => 5.5
+    end
+  assert((kind(t2) = "RR64") AND (t2 = 4.0), "t2 = typecase of 4 and 5.5")
+  t4 = takeR(typecase s of
+      String => 1
+      else => 2
+    end)
+  assert(t4 = 1.0, "takeR(typecase of 1 and 2)")
+  t5: QQ = typecase s of
+      String => 0.5
+      else => 1
+    end
+  assert((kind(t5) = "QQ") AND (t5 + t5 = 1), "t5: QQ = typecase of 0.5 and 1")
+  t7 = typecase s of
+      String => 1
+      else => 2
+    end
+  assert((kind(t7) = "ZZ32") AND (t7 = 1), "t7 = typecase of 1 and 2")
+  l1: RR64 = label l
+      if pick(true) then exit l with 1 end
+      2
+    end l
+  assert((kind(l1) = "RR64") AND (l1 = 1.0), "l1: RR64 = label, exit with 1 taken")
+  l2: RR64 = label l
+      if pick(false) then exit l with 1 end
+      2
+    end l
+  assert((kind(l2) = "RR64") AND (l2 = 2.0), "l2: RR64 = label, body 2")
+  l3 = label l
+      if pick(true) then exit l with 4 end
+      5.5
+    end l
+  assert((kind(l3) = "RR64") AND (l3 = 4.0), "l3 = label, exit with 4 beside 5.5")
+  l4 = label l
+      if pick(false) then exit l with 1 end
+      2
+    end l
+  assert((kind(l4) = "ZZ32") AND (l4 = 2), "l4 = label, body 2 beside exit with 1")
+  l6: QQ = label l
+      if pick(true) then exit l with 0.5 end
+      1.5
+    end l
+  assert((kind(l6) = "QQ") AND (l6 + l6 = 1), "l6: QQ = label, exit with 0.5")
+  println("PASS")
+end
+
+end
