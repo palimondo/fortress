@@ -44,17 +44,49 @@ public class LHSEvaluator extends NodeAbstractVisitor<Voidoid> {
         Expr obj = x.getObj();
         FValue arr = obj.accept(evaluator);
         List<FValue> indices = evaluator.evalExprListParallel(x.getSubs());
-        List<FValue> args = new ArrayList<FValue>(1 + indices.size());
-        args.add(value);
-        args.addAll(indices);
         Option<Op> op = x.getOp();
         // Should evaluate obj._[_]:=(subs, value)
         String opString = "_[_]:=";
         if (op.isSome()) {
             opString = NodeUtil.nameString(op.unwrap()) + ":=";
         }
+        List<FValue> args = new ArrayList<FValue>(1 + indices.size());
+        args.add(value);
+        if (indices.size() > 1 && takesOneIndex(arr, opString, 1 + indices.size())) args.add(FTuple.make(indices));
+        else args.addAll(indices);
         evaluator.invokeMethod(arr, opString, args, x);
         return null;
+    }
+
+    /**
+     * Whether the subscripted assignment operator opString of arr takes its
+     * indices as one tuple: no declaration of it takes n arguments, the value
+     * and each index apart, and one takes two, the value and one index.  So
+     * m[i, j] := v passes (i, j) as the one index, as the subscript m[i, j]
+     * passes it to a subscript that takes one index (a tuple of indices is an
+     * index).
+     */
+    private static boolean takesOneIndex(FValue arr, String opString, int n) {
+        Method m;
+        try {
+            m = DottedMethodApplication.make(arr, opString, opString).getMethod();
+        }
+        catch (FortressException ex) {
+            return false;
+        }
+        List<SingleFcn> fns = new ArrayList<SingleFcn>();
+        if (m instanceof OverloadedFunction) {
+            for (Overload o : ((OverloadedFunction) m).getOverloads()) fns.add(o.getFn());
+        } else if (m instanceof SingleFcn) {
+            fns.add((SingleFcn) m);
+        }
+        boolean one = false;
+        for (SingleFcn f : fns) {
+            List<FType> d = f.getDomain();
+            if (d.size() == n || !d.isEmpty() && d.get(d.size() - 1) instanceof FTypeRest) return false;
+            if (d.size() == 2) one = true;
+        }
+        return one;
     }
 
     public Voidoid forFieldRefCommon(FieldRef x, Name what) {
