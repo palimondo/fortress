@@ -614,7 +614,6 @@ object NumeralConversion {
   /** The bounded number types into which a numeral coercion's number converts where it stands. */
   private val numberTargetNames = Set("ZZ32", "ZZ64", "NN32", "NN64", "RR64", "RR32")
 
-  /** The library's bounded number type that the place's type is, if it is one. */
   /**
    * Whether u is a library number type whose constant the code generator
    * writes with its sign, as a JVM value: the integer and float types, not QQ.
@@ -642,6 +641,7 @@ object NumeralConversion {
     }
   }
 
+  /** The library's bounded number type that the place's type is, if it is one. */
   def numberTarget(u: Type): Option[TraitType] = u match {
     case t: TraitSelfType => numberTarget(t.getNamed)
     case t: TraitType if t.getArgs.isEmpty && numberTargetNames(t.getName.getText) && libraryType(t) => Some(t)
