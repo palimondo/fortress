@@ -702,6 +702,18 @@ object NumeralConversion {
       val clauses = catchC.toList.flatMap { case SCatch(_, _, cs) => cs.map { case SCatchClause(_, _, b) => b } }
       (body :: clauses).flatMap(outOfRangeAt(_, u)).headOption
     case (SLetExpr(_, body), _) => outOfRangeAt(body, u)
+    case (STypecase(_, _, clauses, els), _) =>
+      (clauses.map(_.getBody) ++ els.toList).flatMap(outOfRangeAt(_, u)).headOption
+    case (SLabel(_, name, body), _) =>
+      var exits = List[Expr]()
+      object finder extends Walker {
+        override def walk(node: Any): Any = node match {
+          case SExit(_, Some(t), Some(r)) if t.getText == name.getText => exits ::= r; super.walk(node)
+          case _ => super.walk(node)
+        }
+      }
+      finder(body)
+      (body :: exits.reverse).flatMap(outOfRangeAt(_, u)).headOption
     case _ => numeralOutOfRange(e, u).map((e, _))
   }
 

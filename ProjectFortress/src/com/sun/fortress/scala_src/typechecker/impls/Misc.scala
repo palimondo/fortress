@@ -566,7 +566,9 @@ trait Misc { self: STypeChecker with Common with Functionals =>
             return Some(candidate)
         None
       }
-      findWinningClause(allTypes) match {
+      // A clause's numeral outside the winner's range has no conversion into
+      // it: the if then has no winner, and its place refuses the numeral.
+      findWinningClause(allTypes).filter(w => allClauses.forall(NumeralConversion.outOfRangeAt(_, w).isEmpty)) match {
 
         // If no winning type, get union of all clauses' types.
         case None =>

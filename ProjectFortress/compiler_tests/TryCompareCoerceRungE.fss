@@ -1,5 +1,5 @@
 (* See explorations/compile-ladder/rung-size-range/REPORT.md. *)
-component XXXTryCompareCoerceRungE
+component TryCompareCoerceRungE
 export Executable
 
 f(): ZZ32 = throw InvalidRange

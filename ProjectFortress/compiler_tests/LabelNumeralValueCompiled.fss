@@ -1,5 +1,5 @@
 (* A label block whose value is a numeral or the with value of an exit, at a declared number type, has that type's value. label.tex, section "Label and Exit". *)
-component XXXLabelNumeralValueCompiled
+component LabelNumeralValueCompiled
 export Executable
 
 find(n: ZZ32): ZZ32 = label found
