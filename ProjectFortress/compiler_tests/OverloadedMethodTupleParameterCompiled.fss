@@ -8,6 +8,11 @@ object Pairs
     get(x: Any): ZZ32 = 0
 end
 
+object TwoPairs
+    get(t: (Any, Any)): ZZ32 = 0
+    get(t: (ZZ32, ZZ32)): ZZ32 = do (a, b) = t; 10 a + b end
+end
+
 run(): () = do
     assert(Pairs.get((1, 2)), 12, "the overload at a pair")
     assert(Pairs.get("s"), 99, "the overload at a string")
@@ -18,6 +23,11 @@ run(): () = do
     assert(Pairs.get(p), 34, "a pair at Any runs the overload at a pair")
     assert(Pairs.get(s), 99, "a string at Any runs the overload at a string")
     assert(Pairs.get(n), 0, "a number at Any runs the overload at Any")
+    (* A pair at (Any, Any) runs the overload at the pair type that its elements' run-time types fit. *)
+    q: (Any, Any) = (5, 6)
+    r: (Any, Any) = ("u", 6)
+    assert(TwoPairs.get(q), 56, "a pair of numbers at (Any, Any) runs the overload at (ZZ32, ZZ32)")
+    assert(TwoPairs.get(r), 0, "a pair with a string at (Any, Any) runs the overload at (Any, Any)")
     println("PASS")
 end
 

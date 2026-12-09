@@ -1449,6 +1449,13 @@ nameTemp + "\n" +
         MultiMap[] spmaps = new MultiMap[l];
         TypeStructure[] return_type_structures = new TypeStructure[l];
         TupleType[] tuple_arms = new TupleType[l];
+        boolean[] element_arms = new boolean[l];
+        /* The number of JVM parameters of this dispatch method.  A member's parameter of a
+         * tuple type is its elements, one JVM parameter each, so a dispatch method whose
+         * descriptor is such a member's takes the elements; one whose members' parameter
+         * types join to another type takes the tuple as one value. */
+        int dispatchArgCount =
+            NamingCzar.parseArgs(Naming.mangleMethodSignature(getSignature(selfIndex()))).size();
 
         for (int i = 0; i < l; i++) {
             TaggedFunctionName f = functionsToCall[i];
@@ -1468,18 +1475,21 @@ nameTemp + "\n" +
 
             Type domain = oa.getDomainType(eff);
             if (parameters.size() == 1 && domain instanceof TupleType
-                    && ((TupleType) domain).getElements().size() > 1) {
+                    && ((TupleType) domain).getElements().size() > 1 && dispatchArgCount == 1) {
                 /* The member's one parameter is a tuple.  Its own method takes the
                  * tuple's elements, one JVM parameter each, but this dispatch
-                 * method, whose members all take one parameter, takes the tuple as one
-                 * value: the arm tests that value as the tuple, and the call below
-                 * passes its elements (pushTupleElements). */
+                 * method takes the tuple as one value: the arm tests that value as
+                 * the tuple, and the call below passes its elements
+                 * (pushTupleElements). */
                 TupleType tt = (TupleType) domain;
                 if (atT != null) tt = (TupleType) atT.replaceIn(tt);
                 tuple_arms[i] = tt;
                 type_structures[i] = new TypeStructure[] {
                     makeTypeStructure(tt, spmap, 1, parameters.size(), staticParams, eff) };
             } else if (parameters.size() == 1 && domain instanceof TupleType) {
+                /* This dispatch method takes the tuple's elements: the arm tests
+                 * each at its argument's local, as the call below loads it. */
+                element_arms[i] = true;
                 TupleType tt = (TupleType) oa.getDomainType(eff);
                 List<Type> tl = tt.getElements();
                 int storeAtIndex = tl.size() ; // DRC back this out + firstArgIndex;
@@ -1537,7 +1547,7 @@ nameTemp + "\n" +
             // in the inference even if the firstArgIndex is 1 so that we can include it in inference
             // and dispatch
             //KBN-WIP is there a cleaner way to do this?
-            int offset = (f_type_structures.length == specificDispatchOrder[i].getParameters().size()) ? 
+            int offset = (element_arms[i] || f_type_structures.length == specificDispatchOrder[i].getParameters().size()) ?
                     firstArgIndex : 0; 
 
             for (int j = 0; j < f_type_structures.length; j++) {
