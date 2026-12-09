@@ -1,0 +1,16 @@
+(* A typecase's selector that joins a numeral with a value of another type takes the numeral at its default, ZZ32, so the ZZ32 clause is reachable and taken. *)
+component TypecaseSelectorNumeralBesideValue
+export Executable
+
+pick(b: Boolean): Boolean = b
+
+run(): () = do
+  sel = typecase (if pick(false) then "s" else 1 end) of
+      ZZ32 => "ZZ32"
+      else => "other"
+    end
+  assert(sel, "ZZ32", "the numeral of a join with a String takes its default")
+  println("PASS")
+end
+
+end
