@@ -1,5 +1,5 @@
 (* A numeral as a typecase's selector, where nothing fixes its type, takes its default, so the ZZ32 clause is reachable and taken. *)
-component XXXNumeralTypecaseSelector
+component NumeralTypecaseSelector
 export Executable
 
 run(): () = do

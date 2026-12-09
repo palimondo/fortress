@@ -680,7 +680,15 @@ trait Functionals { self: STypeChecker with Common =>
         val alone = tryChecker.tryCheckExpr(op).isDefined
         (if (alone) accepted(arg) else None).map(Right(_)).orElse {
           val declared = context.filter(!hasInferenceVars(_))
-          declared.flatMap(acceptedAt).map(Right(_)).orElse {
+          // A comprehension's expected type gives its big operator's instance
+          // by its element type, a static argument of it, as List[\RR64\]
+          // gives RR64; its body then has that type.
+          def elementTypes: List[Type] = declared.toList.flatMap {
+            case t: TraitType => toListFromImmutable(t.getArgs).collect { case ta: TypeArg => ta.getTypeArg }
+            case _ => Nil
+          }
+          declared.flatMap(acceptedAt).orElse(elementTypes.to(LazyList).flatMap(acceptedAt).headOption).
+            map(Right(_)).orElse {
             val body = reductionBodyType(preCandidates, clauses)
             body.flatMap(acceptedAt).map(Right(_)).orElse(
               if (alone) None else body.filter(instance).orElse(declared.filter(instance)).map(t => Left(written(t))))

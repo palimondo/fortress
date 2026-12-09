@@ -149,8 +149,8 @@ trait Misc { self: STypeChecker with Common with Functionals =>
       (clause::newTl, binds++tlBinds)
   }
 
-  protected def forAtomic(expr: Expr, enclosingExpr: String) =
-    new AtomicChecker(current,traits,env,errors,enclosingExpr).checkExpr(expr)
+  protected def forAtomic(expr: Expr, enclosingExpr: String, expected: Option[Type] = None) =
+    new AtomicChecker(current,traits,env,errors,enclosingExpr).checkExpr(expr, expected)
 
   // ---------------------------------------------------------------------------
   // CHECK IMPLEMENTATION ------------------------------------------------------
@@ -435,7 +435,7 @@ trait Misc { self: STypeChecker with Common with Functionals =>
       NF.remakeAtomic(
       forAtomic(SBlock(SExprInfo(span,parenthesized,resultType),
                        loc, false, withinDo, exprs),
-                "an 'atomic' do block").asInstanceOf[Block])
+                "an 'atomic' do block", expected).asInstanceOf[Block])
 
     /* Matches if block is not an atomic block. */
     case SBlock(SExprInfo(span,parenthesized,resultType),
@@ -469,12 +469,12 @@ trait Misc { self: STypeChecker with Common with Functionals =>
     }
 
     case SAtomicExpr(SExprInfo(span,paren,optType), body) => {
-      val newExpr = forAtomic(body, "an 'atomic' expression")
+      val newExpr = forAtomic(body, "an 'atomic' expression", expected)
       SAtomicExpr(SExprInfo(span,paren,getType(newExpr)), newExpr)
     }
 
     case STryAtomicExpr(SExprInfo(span,paren,optType), body) => {
-      val newExpr = forAtomic(body, "a 'tryatomic' expression")
+      val newExpr = forAtomic(body, "a 'tryatomic' expression", expected)
       STryAtomicExpr(SExprInfo(span,paren,getType(newExpr)), newExpr)
     }
 
@@ -685,7 +685,9 @@ trait Misc { self: STypeChecker with Common with Functionals =>
 
     case STypecase(SExprInfo(span, paren, _),
                    bindExpr, clauses, elseClause) => {
-      val checkedExpr = checkExpr(bindExpr)
+      // The selector is a place that fixes no type: a numeral there takes its
+      // default (P-173).
+      val checkedExpr = defaultNumeral(checkExpr(bindExpr))
       val checkedType = getType(checkedExpr).getOrElse(return expr)
       // Each clause and the else clause have the typecase's expected type, of
       // which their union, the typecase's type, is then a subtype.
@@ -813,9 +815,10 @@ trait Misc { self: STypeChecker with Common with Functionals =>
                     "All types in 'forbids' clause must be subtypes of Exception " +
                     "type, but "+ ty + " is not.")
       // the resulting type is the join of the try block and the catches; the
-      // finally block must have type () (try.tex, "Try Expressions")
+      // finally block must have type () (try.tex, "Try Expressions"); the try
+      // block and each catch clause have the try's expected type
       var allTypes = List[Type]()
-      val newBody = checkExpr(body).asInstanceOf[Block]
+      val newBody = checkExpr(body, expected).asInstanceOf[Block]
               allTypes ::= getType(newBody).getOrElse(return expr)
       val newCatch = catchC match {
         case Some(SCatch(info, name, clauses)) =>
@@ -834,7 +837,7 @@ trait Misc { self: STypeChecker with Common with Functionals =>
                                       " but " + t + " is not.")
                             // bind id and check the body
                             val newChecker = this.extend(List(NF.makeLValue(name, t)))
-                            val newB = newChecker.checkExpr(b).asInstanceOf[Block]
+                            val newB = newChecker.checkExpr(b, expected).asInstanceOf[Block]
                             SCatchClause(i, t, newB)
                           })
           val newC = SCatch(info, name, newClauses)
