@@ -3,11 +3,11 @@
 # private cache (FORTRESS_CACHES) in a fresh folder under <work-dir> (old runs' folders stay; clear them by hand), each run from its own directory as its header says, all three at once,
 # with bin/fortress's own JVM (JAVA_FLAGS -Xmx4g -Xss64m) and FORTRESS_THREADS=<threads> (default 1).
 # By default the quick checks, timeout 600 s: C4's MicroGptFlatQuick and the APL program's MicroGptAplQuick, two forward-and-backward passes
-# each, 7 checks against the goldens; and the Fable form of C5's MicroGptQuick (explorations/run-c5/fable/check), 14 checks against C4's values
-# on the same inputs and against the goldens.  MicroGptQuick runs from explorations/run-c5/fable, where the form's paths ../../apl and
-# ../../run-c reach the weights, the corpus and the goldens, with FORTRESS_SOURCE_PATH naming the form's model (src), its library candidate (lib),
-# C4's components as they stand (explorations/run-c4/src) and C5's AdamC4 shim (explorations/run-c5/src), ahead of the configured
-# fortress.source.path (default_repository/configuration).  With the word full in any position, timeout 5400 s: the full checks,
+# each, 7 checks against the goldens; and the Fable form of C5's MicroGptQuick (explorations/run-c5/fable/check), the same two passes and
+# 7 checks against the same goldens.  MicroGptQuick runs from explorations/run-c5/fable, where the form's paths ../../apl and
+# ../../run-c reach the weights, the corpus and the goldens, with FORTRESS_SOURCE_PATH naming the form's model (src) and its library candidate
+# (lib), ahead of the configured fortress.source.path (default_repository/configuration); the path's two further entries, C4's components
+# (explorations/run-c4/src) and C5's AdamC4 shim (explorations/run-c5/src), serve only check/MicroGptAgainstC4.fss, which no mode runs.  With the word full in any position, timeout 5400 s: the full checks,
 # MicroGptFlatCheck and MicroGptAplCheck, 40 checks each, and MicroGptQuick, as the Fable form has no fuller check.
 # Output to <work-dir>/<name>.txt, headed by the machine line (machine.sh) and ended by rc=.  The exit is 0 when every program's output
 # holds "-- ALL PASS" and ends with rc=0, else 1.
