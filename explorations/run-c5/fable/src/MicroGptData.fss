@@ -7,22 +7,23 @@ component MicroGptData
 export MicroGptData
 import ArrayAlgebra.{...}
 import File.{...}
+import FlatString.FlatString
 import List.{...}
 
 lines(path: String): List⟦String⟧ = ⟨ l | l ← seq(FileReadStream(path).lines()) ⟩
-(* a number in APL's notation: ¯ for the minus, E for the exponent *)
-num(w: String) = do
-    (m, e) = (w.upto('E'), w.beyond('E')); x = if m[0] = '¯' then -strToFloat(m[1:]) else strToFloat(m) end
-    if |e| = 0 then x elif e[0] = '¯' then x / 10.0^(strToInt(e[1:])) else x 10.0^(strToInt(e)) end
+(* the number that a text denotes, rounded once; APL writes ¯ for the minus *)
+float(s: FlatString): RR64 = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleDoubleArith.parseDouble")
+num(w: String): RR64 = typecase w.asFlatString of
+    s: FlatString ⇒ if s[0] = '¯' then -num(s[1:]) elif i ← s.indexOf('¯') then num(s[0#i] "-" s[(i + 1):]) else float(s) end
+    t: String ⇒ fail⟦RR64⟧("num: " w)
   end
 load⟦nat s⟧(dir: String, names: String...): Vector⟦RR64,s⟧ = do
     θ = vector⟦RR64,s⟧()
     k: ZZ32 := 0
     for f ← seq(names), l ← seq(lines(dir "/" f ".txt")) do
-        i: ZZ32 := 0
-        for j ← seq(0#(|l| + 1)) do
-            if (j = |l|) OR: (l[j] = ' ') then θ[k] := num(l[i#(j - i)]); k += 1; i := j + 1 end
-        end
+        w: String := l
+        while i ← w.indexOf(' ') do θ[k] := num(w[0#i]); k += 1; w := w[(i + 1):] end
+        θ[k] := num(w); k += 1
     end
     assert(k = s, "load: the files hold s numbers")
     θ
@@ -32,6 +33,8 @@ load⟦nat s⟧(dir: String, names: String...): Vector⟦RR64,s⟧ = do
    before and after each document *)
 object Corpus⟦nat n, nat V⟧(docs: List⟦String⟧)
     opr |self| = |docs|
+    (* the rows of document i that hold a token of it *)
+    length(i: ZZ32) = |docs[i]| + 1
     (* token t of document i: its letters from t = 1, and V - 1 around them *)
     token(i: ZZ32, t: ZZ32) = if 0 < t ≤ |docs[i]| then docs[i][t - 1].codePoint - 'a'.codePoint else V - 1 end
     (* the batch of the documents b, a row per document and position: the
@@ -40,7 +43,7 @@ object Corpus⟦nat n, nat V⟧(docs: List⟦String⟧)
     opr [⟦nat B⟧ b: Vector⟦ZZ32,B⟧] = (
         select⟦B n,V⟧(fn r ⇒ token(b[r ÷ n], r MOD n)), select⟦B n,n⟧(fn r ⇒ r MOD n),
         select⟦B n,V⟧(fn r ⇒ token(b[r ÷ n], (r MOD n) + 1)),
-        tabulatedVector⟦RR64,B n⟧(fn r ⇒ if r MOD n ≤ |docs[b[r ÷ n]]| then 1.0 else 0.0 end))
+        tabulatedVector⟦RR64,B n⟧(fn r ⇒ if r MOD n < length(b[r ÷ n]) then 1.0 else 0.0 end))
 end
 corpus⟦nat n, nat V⟧(path: String) = Corpus⟦n,V⟧(lines(path))
 end

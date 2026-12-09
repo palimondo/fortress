@@ -48,9 +48,26 @@ object Window⟦nat r, nat c⟧(base: Array⟦RR64,ZZ32⟧, off: ZZ32) extends R
 end
 window⟦nat r, nat c⟧(v: Array⟦RR64,ZZ32⟧): Window⟦r,c⟧
 
-(** Rearrangement: the elements of m, row by row, as an r by c matrix; and
-    the elements of the matrices, in order, as one vector of size s. **)
-reshape⟦nat r, nat c⟧(m: Array⟦RR64,(ZZ32,ZZ32)⟧): Matrix⟦RR64,r,c⟧
+(** Block-diagonal matrices.  A %Blocks% is p blocks of r by c, those down
+    the diagonal of a p r by p c matrix that is zero elsewhere; %m% holds the
+    blocks one under another.  Its sum with another, its quotient by a number,
+    its product with another, its transpose and its row lift go block by
+    block.  %blocks(a)% takes the blocks of r by c of a matrix, row of blocks
+    by row of blocks, and %whole% lays them side by side again, as one matrix
+    of a by w. **)
+object Blocks⟦nat p, nat r, nat c⟧(m: Matrix⟦RR64,p r,c⟧)
+    opr +(self, b: Blocks⟦p,r,c⟧): Blocks⟦p,r,c⟧
+    opr /(self, x: RR64): Blocks⟦p,r,c⟧
+    opr juxtaposition⟦nat e⟧(self, b: Blocks⟦p,c,e⟧): Blocks⟦p,r,e⟧
+    opr (self)^T: Blocks⟦p,c,r⟧
+    whole⟦nat a, nat w⟧(): Matrix⟦RR64,a,w⟧
+end
+blocks⟦nat p, nat r, nat c⟧(a: Array⟦RR64,(ZZ32,ZZ32)⟧): Blocks⟦p,r,c⟧
+rows⟦nat p, nat r, nat c⟧(f: Vector⟦RR64,c⟧ → Vector⟦RR64,c⟧, a: Blocks⟦p,r,c⟧): Blocks⟦p,r,c⟧
+rows⟦nat p, nat r, nat c⟧(f: (Vector⟦RR64,c⟧, Vector⟦RR64,c⟧) → Vector⟦RR64,c⟧, a: Blocks⟦p,r,c⟧, b: Blocks⟦p,r,c⟧): Blocks⟦p,r,c⟧
+
+(** The elements of the matrices, row by row and in order, as one vector of
+    size s. **)
 flat⟦nat s⟧(ms: Array⟦RR64,(ZZ32,ZZ32)⟧...): Vector⟦RR64,s⟧
 
 (** The row lift: row i of a matrix, f of every row, and f of every pair of
