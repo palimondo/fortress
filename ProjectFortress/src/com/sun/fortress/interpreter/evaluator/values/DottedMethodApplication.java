@@ -237,6 +237,11 @@ public final class DottedMethodApplication extends Fcn {
     static Method instanceFor(Method m, List<FValue> args) {
         if (!isSymbolicInstance(m)) return m;
         GenericMethod gm = ((MethodInstance) m).getGenerator();
+        FType expected = EvaluatorBase.takeExpectedResult();
+        if (expected != null) {
+            Simple_fcn atExpected = EvaluatorBase.inferAtExpected(args, gm, gm.evaluationEnv, expected);
+            if (atExpected != null) return (Method) atExpected;
+        }
         return (Method) EvaluatorBase.inferAndInstantiateGenericFunction(args, gm, gm.evaluationEnv);
     }
 

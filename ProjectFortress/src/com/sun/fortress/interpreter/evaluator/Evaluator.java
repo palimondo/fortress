@@ -45,6 +45,14 @@ import java.util.concurrent.Callable;
 public class Evaluator extends EvaluatorBase<FValue> {
     boolean debug = false;
 
+    /**
+     * The call whose value evalAt expects at expectedType, which this
+     * evaluator applies under that expected type (applyExpecting); null in
+     * every evaluator that evalAt did not make for one call.
+     */
+    private Expr expectedAt;
+    private FType expectedType;
+
     public FValue eval(Expr e) {
         return e.accept(this);
     }
@@ -123,7 +131,9 @@ public class Evaluator extends EvaluatorBase<FValue> {
         LHSToLValue getLValue = new LHSToLValue(this);
         List<? extends Lhs> lhses = getLValue.inParallel(x.getLhs());
         int lhsSize = lhses.size();
-        FValue rhs = x.getRhs().accept(this);
+        // an assignment to one variable of a declared type evaluates its value at that type
+        FType assigned = possOp.isNone() && x.getLhs().size() == 1 ? LHSEvaluator.assignedType(this, x.getLhs().get(0)) : null;
+        FValue rhs = assigned != null && !unwrittenAtTail(x.getRhs()) ? evalAt(x.getRhs(), assigned) : x.getRhs().accept(this);
 
         if (possOp.isSome()) {
             // We created an lvalue for lhses above, so there should
@@ -560,7 +570,7 @@ public class Evaluator extends EvaluatorBase<FValue> {
         String mname = NodeUtil.nameString(method);
         List<StaticArg> sargs = x.getStaticArgs();
         if (sargs.isEmpty()) {
-            return invokeMethod(self, mname, args, x);
+            return invokeMethodAt(self, mname, args, x);
         } else {
             return invokeGenericMethod(self, mname, sargs, args, x);
         }
@@ -782,7 +792,30 @@ public class Evaluator extends EvaluatorBase<FValue> {
             }
             return res;
         }
+        if (expectedCall(e)) {
+            // the call's value is expected at the type: its static arguments are inferred with it too
+            Evaluator ev = new Evaluator(this);
+            ev.expectedAt = e;
+            ev.expectedType = expected;
+            return e.accept(ev);
+        }
         return e.accept(this);
+    }
+
+    /** Whether e is a call that evalAt applies at its expected type: a function's, a method's or an operator's. */
+    private static boolean expectedCall(Expr e) {
+        if (e instanceof Juxt) return ((Juxt) e).isTight();
+        if (e instanceof _RewriteFnApp) return !unwrittenBigOperator(e);
+        return e instanceof MethodInvocation || e instanceof OpExpr;
+    }
+
+    /**
+     * Whether loc is the call that this evaluator applies under its expected
+     * type; if so the expected type is set for the application, and
+     * restored by doneExpecting.
+     */
+    private boolean expecting(HasAt loc) {
+        return expectedType != null && loc == expectedAt;
     }
 
     /**
@@ -835,7 +868,14 @@ public class Evaluator extends EvaluatorBase<FValue> {
         FValue fn_ = evaled.get(0);
         FValue arg_ = evaled.get(1);
 
-        return Fcn.functionInvocation(arg_, fn_, that);
+        if (!expecting(that)) return Fcn.functionInvocation(arg_, fn_, that);
+        FType before = expectResult(expectedType);
+        try {
+            return Fcn.functionInvocation(arg_, fn_, that);
+        }
+        finally {
+            expectResult(before);
+        }
     }
 
     public FValue forArrayElement(ArrayElement x) {
@@ -985,7 +1025,13 @@ public class Evaluator extends EvaluatorBase<FValue> {
         }
         Fcn fcn = (Fcn) fvalue;
         if (s <= 2 || ((Op) op).isEnclosing()) {
-            res = fcn.functionInvocation(vargs, x);
+            FType before = expecting(x) ? expectResult(expectedType) : null;
+            try {
+                res = fcn.functionInvocation(vargs, x);
+            }
+            finally {
+                if (expecting(x)) expectResult(before);
+            }
         } else {
             List<FValue> argPair = new ArrayList<FValue>(2);
             argPair.add(vargs.get(0));
@@ -1349,7 +1395,7 @@ public class Evaluator extends EvaluatorBase<FValue> {
                 return ((Fcn) cl).functionInvocation(args, x);
             }
         }
-        return invokeMethod(fobj, mname, args, x);
+        return invokeMethodAt(fobj, mname, args, x);
     }
 
     /**
@@ -1358,7 +1404,27 @@ public class Evaluator extends EvaluatorBase<FValue> {
      * @return
      */
     private FValue finishFunctionInvocation(List<Expr> exprs, FValue foo, AbstractNode loc) {
-        return Fcn.functionInvocation(evalInvocationArgs(exprs), foo, loc);
+        List<FValue> args = evalInvocationArgs(exprs);
+        if (!expecting(loc)) return Fcn.functionInvocation(args, foo, loc);
+        FType before = expectResult(expectedType);
+        try {
+            return Fcn.functionInvocation(args, foo, loc);
+        }
+        finally {
+            expectResult(before);
+        }
+    }
+
+    /** invokeMethod, under the expected type where loc is this evaluator's expected call. */
+    private FValue invokeMethodAt(FValue receiver, String mname, List<FValue> args, HasAt loc) {
+        if (!expecting(loc)) return invokeMethod(receiver, mname, args, loc);
+        FType before = expectResult(expectedType);
+        try {
+            return invokeMethod(receiver, mname, args, loc);
+        }
+        finally {
+            expectResult(before);
+        }
     }
 
     /**

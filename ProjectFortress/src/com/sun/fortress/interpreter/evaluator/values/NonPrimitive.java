@@ -19,6 +19,7 @@ import static com.sun.fortress.exceptions.ProgramError.errorMsg;
 import static com.sun.fortress.exceptions.UnificationError.unificationError;
 import com.sun.fortress.interpreter.Driver;
 import com.sun.fortress.interpreter.evaluator.Environment;
+import com.sun.fortress.interpreter.evaluator.EvaluatorBase;
 import com.sun.fortress.interpreter.evaluator.types.FType;
 import com.sun.fortress.interpreter.evaluator.types.FTypeRest;
 import com.sun.fortress.interpreter.glue.Glue;
@@ -210,6 +211,8 @@ public abstract class NonPrimitive extends Simple_fcn {
     }
 
     private Environment buildEnvFromParams(List<FValue> args, Environment env) throws Error {
+        // the expected type of this call's value is no expected type of the calls in its body
+        EvaluatorBase.takeExpectedResult();
         // TODO Here is where we deal with rest parameters.
         List<FValue> argsTemp = fixupArgCount(args);
         if (argsTemp == null) return bug(

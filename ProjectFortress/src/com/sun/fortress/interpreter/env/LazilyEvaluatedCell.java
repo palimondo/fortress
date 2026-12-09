@@ -11,11 +11,13 @@
 
 package com.sun.fortress.interpreter.env;
 
+import com.sun.fortress.exceptions.FortressException;
 import static com.sun.fortress.exceptions.InterpreterBug.bug;
 import com.sun.fortress.interpreter.evaluator.Environment;
 import com.sun.fortress.interpreter.evaluator.EvalType;
 import com.sun.fortress.interpreter.evaluator.Evaluator;
 import com.sun.fortress.interpreter.evaluator.LHSEvaluator;
+import com.sun.fortress.interpreter.evaluator.types.FType;
 import com.sun.fortress.interpreter.evaluator.values.Coercions;
 import com.sun.fortress.interpreter.evaluator.values.FValue;
 import com.sun.fortress.interpreter.evaluator.values.IUOTuple;
@@ -67,7 +69,17 @@ public class LazilyEvaluatedCell extends IndirectionCell {
                     Environment e0 = e;
                     exp = null;
                     e = null;
-                    FValue v = (new Evaluator(e0)).eval(exp0);
+                    // a value at its declared type, a call's static arguments inferred with it
+                    FType dt = null;
+                    if (declared != null && !Evaluator.unwrittenAtTail(exp0)) {
+                        try {
+                            dt = EvalType.getFType(declared, e0);
+                        }
+                        catch (FortressException ex) {
+                            dt = null; // the check below reports it
+                        }
+                    }
+                    FValue v = dt != null ? new Evaluator(e0).evalAt(exp0, dt) : new Evaluator(e0).eval(exp0);
                     if (declared != null && v instanceof IUOTuple) {
                         // an array literal is the array of its declared type, as in a block
                         v = LHSEvaluator.topLevelArray((IUOTuple) v, EvalType.getFType(declared, e0), exp0);

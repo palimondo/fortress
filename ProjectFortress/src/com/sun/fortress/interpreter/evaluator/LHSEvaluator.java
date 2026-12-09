@@ -87,6 +87,24 @@ public class LHSEvaluator extends NodeAbstractVisitor<Voidoid> {
     Evaluator evaluator;
     FValue value;
 
+    /**
+     * The declared type of the variable that the left-hand side lhs of an
+     * assignment names, as forVarRef reads it; null where lhs is not a
+     * variable or has no declared type.
+     */
+    static FType assignedType(Evaluator evaluator, Lhs lhs) {
+        if (!(lhs instanceof VarRef)) return null;
+        VarRef x = (VarRef) lhs;
+        try {
+            Environment e = evaluator.e.getHomeEnvironment(x.getVarId());
+            e = BaseEnv.toContainingObjectEnv(e, x.getLexicalDepth());
+            return e.getVarTypeNull(x.getVarId().getText());
+        }
+        catch (FortressException ex) {
+            return null;
+        }
+    }
+
     public Voidoid forVarRef(VarRef x) {
         String s = x.getVarId().getText();
 

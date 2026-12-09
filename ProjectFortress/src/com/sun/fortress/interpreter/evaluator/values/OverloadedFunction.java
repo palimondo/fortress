@@ -2543,6 +2543,8 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
     // TODO continue audit of functions in here.
     @Override
     public FValue applyInnerPossiblyGeneric(List<FValue> args) {
+        // an overloaded call is chosen without its expected type
+        EvaluatorBase.takeExpectedResult();
 
         SingleFcn best_f = cache.get(args);
 

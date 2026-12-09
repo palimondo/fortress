@@ -1,6 +1,5 @@
-(*) explorations/compile-ladder/rung-spec-inference/REPORT.md
-
-component XXXExpectedTypeFixRungT
+(* The expected type fixes a generic method's static argument that only its result mentions, at a variable declaration, an assignment and a field declaration (inference.tex, section "The Static Arguments of a Call"). *)
+component ExpectedTypeFixMethodField
 export Executable
 
 object BoxT[\T\]() end

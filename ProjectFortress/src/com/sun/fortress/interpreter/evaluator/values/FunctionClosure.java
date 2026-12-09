@@ -211,8 +211,9 @@ public class FunctionClosure extends NonPrimitive implements Scope {
             Expr body = getBody();
             boolean declared = def instanceof FnDecl && ((FnDecl) def).getHeader().getReturnType().isSome();
             FValue res;
-            if (declared && Evaluator.unwrittenAtTail(body)) {
-                // a reduction or a comprehension that writes no static argument, at the declared return type
+            if (declared) {
+                // the body at the declared return type: a call's static arguments, and a reduction or a
+                // comprehension that writes no static argument, are inferred with it
                 res = eval.evalAt(body, getRange());
             } else {
                 res = eval.eval(body);

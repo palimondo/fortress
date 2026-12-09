@@ -90,9 +90,73 @@ public class EvaluatorBase<T> extends NodeAbstractVisitor<T> {
                                                          BigOperatorHint h) throws ProgramError {
         args = Numerals.forInference(args, appliedThing);
         Simple_fcn sfcn = h != null && bigOperator(appliedThing) ?
-                          inferWithCoercion(args, appliedThing, envForInference, h) : null;
-        if (sfcn == null) sfcn = inferWithCoercion(args, appliedThing, envForInference, null);
+                          inferWithCoercion(args, appliedThing, envForInference, h, null, null) : null;
+        if (sfcn == null) sfcn = inferWithCoercion(args, appliedThing, envForInference, null, null, null);
         return sfcn != null ? sfcn : inferByUnification(args, appliedThing, envForInference, true);
+    }
+
+    /**
+     * The declared type at which the value of the call that this thread is
+     * applying is expected (inference.tex, "The Static Arguments of a
+     * Call"), set by Evaluator.evalAt around the application of a call whose
+     * function and arguments it has evaluated, and taken by the first
+     * instantiation of a generic function, constructor or method that the
+     * application makes (inferAtExpected), else dropped where the
+     * application binds a closure's parameters (NonPrimitive), so that no
+     * evaluation inside the callee sees it.
+     */
+    private static final ThreadLocal<FType> expectedResult = new ThreadLocal<FType>();
+
+    /** Sets the expected type of the call about to be applied, and answers the one it replaces. */
+    public static FType expectResult(FType t) {
+        FType before = expectedResult.get();
+        if (t == null) expectedResult.remove();
+        else expectedResult.set(t);
+        return before;
+    }
+
+    /** The expected type of the call being applied, which no later instantiation sees; or null. */
+    public static FType takeExpectedResult() {
+        FType t = expectedResult.get();
+        if (t != null) expectedResult.remove();
+        return t;
+    }
+
+    /**
+     * The instance of the generic g that a call with the arguments args, at
+     * the expected type expected, runs: the static arguments inferred with
+     * the expected type as well, where the instance's return type is then a
+     * subtype of it and every argument is admitted; else null, and the call
+     * is inferred again without it.  A generic object's constructor, at the
+     * expected type of an instance of that object, is that instance.
+     */
+    public static Simple_fcn inferAtExpected(List<FValue> args, GenericFunctionOrMethod g,
+                                             Environment envForInference, FType expected) {
+        Simple_fcn sfcn;
+        if (g instanceof GenericConstructor) {
+            if (!(expected instanceof GenericTypeInstance)) return null;
+            GenericTypeInstance gti = (GenericTypeInstance) expected;
+            if (!gti.getGeneric().getName().equals(NodeUtil.nameString(((GenericConstructor) g).getName()))) return null;
+            try {
+                sfcn = ((GenericConstructor) g).typeApply(gti.getTypeParams());
+            }
+            catch (FortressException ex) {
+                return null;
+            }
+            List<FValue> fargs = sfcn.fixupArgCount(args);
+            if (fargs == null) return null;
+            List<FType> dom = sfcn.getDomain();
+            for (int j = 0; j < fargs.size(); j++) {
+                if (!Coercions.admits(Useful.clampedGet(dom, j).deRest(), fargs.get(j))) return null;
+            }
+            return sfcn;
+        }
+        sfcn = inferWithCoercion(Numerals.forInference(args, g), g, envForInference, null, expected, args);
+        if (sfcn == null) return null;
+        FType range = sfcn.getRange();
+        if (range != null && !range.subtypeOf(expected)) return null;
+        traceInstance("expected", g, "", BottomType.ONLY, expected, typesOf(args));
+        return sfcn;
     }
 
     /**
@@ -539,9 +603,10 @@ public class EvaluatorBase<T> extends NodeAbstractVisitor<T> {
      */
     private static Simple_fcn inferWithCoercion(List<FValue> args,
                                                 GenericFunctionOrMethod appliedThing,
-                                                Environment envForInference, BigOperatorHint h) {
+                                                Environment envForInference, BigOperatorHint h,
+                                                FType expected, List<FValue> admitted) {
         try {
-            return inferWithCoercionOrFail(args, appliedThing, envForInference, h);
+            return inferWithCoercionOrFail(args, appliedThing, envForInference, h, expected, admitted);
         }
         catch (FortressException ex) {
             return null;
@@ -553,7 +618,8 @@ public class EvaluatorBase<T> extends NodeAbstractVisitor<T> {
 
     private static Simple_fcn inferWithCoercionOrFail(List<FValue> args,
                                                       GenericFunctionOrMethod appliedThing,
-                                                      Environment envForInference, BigOperatorHint h) {
+                                                      Environment envForInference, BigOperatorHint h,
+                                                      FType expected, List<FValue> admitted) {
         final List<FValue> originalArgs = args;
         GenericTypeInstance selfType = null;
         if (appliedThing instanceof GenericFunctionalMethod) {
@@ -654,6 +720,35 @@ public class EvaluatorBase<T> extends NodeAbstractVisitor<T> {
             if (m.isEmpty()) continue;
             if (unifyArgument(a, at, envForInference, tp_set, abm, ty)) fixedElsewhere.addAll(m);
         }
+        /* The expected type of the call's value, where it has one: a type parameter that the declared
+           return type mentions other than as the whole type is fixed by it, on a trial copy first; one
+           that only the return type mentions, as its whole type, is bounded by it (inference.tex,
+           "The Static Arguments of a Call"). */
+        if (expected != null && appliedThing.getReturnType().isSome()) {
+            Type rt = appliedThing.getReturnType().unwrap();
+            String whole = rt instanceof VarType && typeParams.contains(NodeUtil.nameString(((VarType) rt).getName()))
+                           ? NodeUtil.nameString(((VarType) rt).getName()) : null;
+            try {
+                if (whole == null) {
+                    Set<String> m = mentions(rt, tp_set);
+                    if (!m.isEmpty()) {
+                        expected.unify(envForInference, tp_set, abm.copy(), rt);
+                        expected.unify(envForInference, tp_set, abm, rt);
+                        fixedElsewhere.addAll(m);
+                    }
+                } else if (!lone.containsKey(whole) && !fixedElsewhere.contains(whole)) {
+                    BoundingMap<String, FType, TypeLatticeOps> trial = abm.copy();
+                    trial.meetPut(whole, expected);
+                    abm.meetPut(whole, expected);
+                }
+            }
+            catch (FortressException ex) {
+                // the arguments alone fix the instance
+            }
+            catch (EmptyLatticeIntervalError ex) {
+                // the arguments alone fix the instance
+            }
+        }
         /* The second pass: each type parameter that stands alone and that the first pass did not fix. */
         for (Map.Entry<String, List<FValue>> e : lone.entrySet()) {
             String n = e.getKey();
@@ -725,7 +820,7 @@ public class EvaluatorBase<T> extends NodeAbstractVisitor<T> {
                                          appliedThing, originalArgs);
         Simple_fcn sfcn = appliedThing.typeApply(tl);
         /* Every argument admitted by the instance's domain, by subtyping or by one coercion. */
-        List<FValue> fargs = sfcn.fixupArgCount(originalArgs);
+        List<FValue> fargs = sfcn.fixupArgCount(admitted != null ? admitted : originalArgs);
         if (fargs == null) return null;
         List<FType> dom = sfcn.getDomain();
         for (int j = 0; j < fargs.size(); j++) {
