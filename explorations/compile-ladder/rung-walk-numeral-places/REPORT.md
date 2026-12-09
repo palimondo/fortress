@@ -192,7 +192,7 @@ Each under walk, the old code through `/home/user/fortress-base39b/explorations/
 - R-1317, cell if.11: home 3, its row narrowed (`record.md`); the rule settles it, but its answer needs a branch that did not run, which walk sees only once it takes the checker's types (P-12); the audit's `NpIf.fss` reproduces it.
 - R-12, changed form: an untyped `[[\RR64\] 1 2 3]` is now the `ZZ32` array of its elements' meet, where it stopped; the static arguments are still unread. Home 3, its row's whole new line in `record.md` (no test: the row's reproducer stays `none`, its notes give the program and its output). Not repaired: outside the section (fork X3).
 - R-980's notes, `(1.5 TIMES 10^400) + d` and `e: RR64 = -1.5 TIMES 10^400`: `Infinity` and `-Infinity` under walk on the base and on the new code (section 7); kept in the row's new line, not traced.
-- An overloaded call drops its expected type (`OverloadedFunction.applyInnerPossiblyGeneric`), so a generic overload at a declared type is instantiated without it: R-706 holds it (`tests/XXXGenericInstanceReturnOnlyWalk.fss`). An `if` between a typed place and a call does not pass the type on: home 2, `tests/XXXExpectedTypeThroughIfWalk.fss`, which the skeptic added with three other siblings that its programs measured (SKEPTIC.md).
+- An overloaded call drops its expected type (`OverloadedFunction.applyInnerPossiblyGeneric`), so a generic overload at a declared type is instantiated without it: R-706 holds it (`tests/XXXGenericInstanceReturnOnlyWalk.fss`). An `if` between a typed place and a call does not pass the type on: home 2, `tests/XXXExpectedTypeThroughIfWalk.fss`, which the skeptic added with six other siblings that its programs measured (SKEPTIC.md, section 7).
 
 ## 11. The stages and STAGE_BLIND
 
