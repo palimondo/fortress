@@ -1,0 +1,23 @@
+(* A dotted call at a pair's elements, on a generic trait that an object instantiates at the pair, runs the trait's method at the pair. *)
+component XXXOneLibraryRunTupleElementsThroughGenericTrait
+export Executable
+
+trait Getter[\I\]
+  get(i: I): ZZ32
+  pick(i: I): ZZ32 = get(i) + 1000
+end
+trait Grid[\J\] extends Getter[\J\]
+  pick(i: ZZ32, s: String): ZZ32 = 10
+end
+object G extends Grid[\(ZZ32,ZZ32)\]
+  get(ij: (ZZ32,ZZ32)): ZZ32 = do (i, j) = ij; 40 i + j end
+end
+
+run(): () = do
+  g: Grid[\(ZZ32,ZZ32)\] = G
+  println("REACHED")
+  assert(g.pick(1, 2), 1042, "method-invocation.tex, section \"Dotted Method Invocations\": pick at the pair runs Getter's body")
+  println("PASS")
+end
+
+end

@@ -1,0 +1,4 @@
+# A call that opens a value to its size, as an operand of juxtaposition, compiles: today the checker refuses it as not applicable to the trait's value.
+tests=XXXOneLibraryOpenedSizeAsOperand
+compile
+compile_err_contains=Could not check call to function sizePlus
