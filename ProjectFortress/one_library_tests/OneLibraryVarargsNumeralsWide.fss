@@ -15,7 +15,9 @@ firstOf[\T\](xs: T...): T = xs[0]
 run(): () = do
   assert(vg("c", 1, 3000000000) = "c ZZ64 ZZ64", "both numerals of a call at ZZ64 are ZZ64 values; inference.tex, section A Numeral Whose Conversions Tie")
   e: ZZ64 = 1
-  assert(firstOf(1, 3000000000) = e, "the first numeral of a call at ZZ64 is the ZZ64 1")
+  f = firstOf(1, 3000000000)
+  assert(kind(f) = "ZZ64", "the first numeral of a call at ZZ64 is a ZZ64")
+  assert(f = e, "the first numeral of a call at ZZ64 is 1")
   println("PASS")
 end
 
