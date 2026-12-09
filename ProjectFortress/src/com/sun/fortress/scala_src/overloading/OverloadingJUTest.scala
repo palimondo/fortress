@@ -17,7 +17,6 @@ import com.sun.fortress.compiler.Types.BOTTOM
 import com.sun.fortress.compiler.Types.OBJECT
 import com.sun.fortress.nodes._
 import com.sun.fortress.scala_src.nodes._
-import com.sun.fortress.scala_src.typechecker.ExclusionOracle
 import com.sun.fortress.scala_src.types.TypeAnalyzer
 import com.sun.fortress.scala_src.types.TypeSchemaAnalyzer
 import com.sun.fortress.scala_src.useful.ErrorLog
