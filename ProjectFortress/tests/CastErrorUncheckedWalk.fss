@@ -1,4 +1,4 @@
-(* CastError is an unchecked exception: a catch clause of UncheckedException takes it, as it takes the failed cast's (expressions/casting.tex; exceptions.tex). *)
+(* CastError is an unchecked exception: a catch clause of UncheckedException takes it, as it takes the failed cast's (expressions/casting.tex, section "Casting"; exceptions.tex, section "Types of Exceptions"). *)
 component CastErrorUncheckedWalk
 export Executable
 
