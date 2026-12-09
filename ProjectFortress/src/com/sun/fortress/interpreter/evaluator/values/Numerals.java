@@ -268,9 +268,12 @@ public final class Numerals {
         return false;
     }
 
-    /** v is a numeral, or a tuple that holds one. */
+    /**
+     * v is a numeral, an array literal's paste, which a place converts as it
+     * converts a numeral, or a tuple that holds one.
+     */
     public static boolean hasNumeral(FValue v) {
-        if (v instanceof Numeral) return true;
+        if (v instanceof Numeral || v instanceof IUOTuple) return true;
         if (v instanceof FTuple) for (FValue e : ((FTuple) v).getVals()) if (hasNumeral(e)) return true;
         return false;
     }
