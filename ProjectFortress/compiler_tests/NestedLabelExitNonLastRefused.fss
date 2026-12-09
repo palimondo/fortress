@@ -1,0 +1,18 @@
+(* A label whose non-last inner label, refused for its value, exits to it with a numeral is refused with the block's message, not a crash of the checker. *)
+component NestedLabelExitNonLastRefused
+export Executable
+
+c(): Boolean = true
+
+run(): () = do
+  barney: ZZ32 =
+    label fred
+      label wilma
+        if c() then exit fred with 3 else 7 end
+      end wilma
+      exit fred with 9
+    end fred
+  println(barney)
+end
+
+end

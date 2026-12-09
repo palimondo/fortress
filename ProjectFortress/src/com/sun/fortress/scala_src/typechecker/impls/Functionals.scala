@@ -1489,12 +1489,14 @@ trait Functionals { self: STypeChecker with Common =>
    * narrowest default; else the join of the typed values where each numeral
    * converts into it, as a ZZ64 value beside 1 meets at ZZ64; else the
    * numerals' default where it holds each typed value. None where no such
-   * type is found: the results stay as they are. A result of type Bottom, an
-   * exit or a throw, gives no value.
+   * type is found, or a result has no type: the results stay as they are. A
+   * result of type Bottom, an exit or a throw, gives no value.
    */
   def numeralMeeting(leaves: List[Expr]): Option[Type] = {
     val numerals = leaves.filter(NumeralConversion.isNumeral)
-    if (numerals.isEmpty) return None
+    // a numeral without a type is one whose check failed, as in a non-last
+    // expression refused for its value, and is left as it is
+    if (numerals.isEmpty || numerals.exists(getType(_).isEmpty)) return None
     val typed = leaves.filter(l => !NumeralConversion.isNumeral(l) &&
                                    !getType(l).exists(_.isInstanceOf[BottomType]))
     val types = typed.map(l => getType(l).getOrElse(return None))

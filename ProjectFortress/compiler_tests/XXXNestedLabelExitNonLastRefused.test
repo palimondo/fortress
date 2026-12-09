@@ -1,0 +1,3 @@
+tests=NestedLabelExitNonLastRefused
+compile
+compile_err_contains=Non-last expression in a block has type NaturalNumeral[\\1,10,7\\], but it must have () type.
