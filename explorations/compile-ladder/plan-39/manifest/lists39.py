@@ -104,10 +104,12 @@ K_BRIEFING = [
 
 S_BRIEFING = [
   ('ledger:1171', 'The read w[i,j] below Matrix, which closes.', CHECK),
+  ('ledger:1363', 'The whole-array assignment v[:] := w on a vector, whose plain narrowing bridges a later supertrait does not pass on, which closes.', CHECK),
   ('ledger:1173', 'A call that opens a reflected size dies at load, which closes.', CHECK),
   ('ledger:1335', 'A closure that captures a sized local it does not read, which closes.', CHECK),
   ('ledger:983', 'The unread capture of a variable named as a static parameter, which closes with R-1335.'),
   ('ledger:1333', 'An api declaration that a generic one covers, called compiled, which closes.', CHECK),
+  ('ledger:1364', "A dispatch method's arm whose return type names its trait's static parameters, cast to that type, which closes.", CHECK),
   ('ledger:1332', "The checker's half under the same reading, run 1's."),
   ('P-41', 'A size travels at run time as a descriptor, as a type argument does.', CHECK),
   ('P-85', "The array design's questions, which this rung leaves as they are."),
@@ -118,7 +120,10 @@ S_BRIEFING = [
   ('F-129', 'A size travels as a descriptor, and a reflected size runs compiled when dispatched on.', CHECK),
   ('F-451', "Sized vectors run compiled, and the walls that this rung's rows are."),
   ('F-444', "A compiled call names an api's uncovered declaration where the cover drops one."),
+  ('F-455', "The bridges that a class passes on from a later supertrait, and their two kinds, which R-1363's third kind joins.", CHECK),
+  ('F-376', "The dispatcher's cast of an arm's answer to its range, and its two limits read in the code, which R-1364 removes.", CHECK),
   (SPEC + 'basic/trait-parameters.tex#Nat and Int Parameters', 'The opening of a NatParam to its size.'),
+  ("doc:explorations/compile-ladder/plan-40/probes/rehearsal/REPORT.md#6. R-1173's run-time instance, attempted", "Probe A's attempt at fork S1's way, and the two places where it stopped, which R-1173's step covers.", CHECK),
   ('code:' + SRC + 'compiler/codegen/CodeGen.java#public void forFnExpr(FnExpr x) {', "R-1335's site, the closure's class and its captures."),
   ('code:' + SRC + 'compiler/codegen/CodeGen.java#Function apiDeclarationAbove(APIName api, Functional d) {', "R-1333's site.", CHECK),
   (REC + "The probe: the subscript at the pair's elements", 'Which classes answer the subscript, and at which descriptors.', CHECK),
