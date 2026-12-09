@@ -188,7 +188,7 @@ The candidates, programs of `ProjectFortress/tests/` not on `explorations/compil
 | `tests/NumeralWhereRefusedWalk.fss` | refused at compile, not as its `.test` names | the same |
 | `tests/OverrideAfterWhereBoundWalk.fss` | PASS, 'refused at compile as its .test names' | PASS |
 
-`tests/OverrideAfterWhereBoundWalk.fss` joins the list under `one`. The 19 listed programs nearest the change (a `where` clause or a `nat` parameter) were run under their listed libraries too: section 8b.
+`tests/OverrideAfterWhereBoundWalk.fss` joins the list under `one`. The change does not reach it: the base's code refuses it with the same two errors, 'Invalid overloading of g in trait G' and 'Invalid override of g in trait G', under the compiler's prelude (the skeptic's run, `SKEPTIC.md`, section 3), so it joins as a program that passed before too, not one that the checker now accepts or refuses. The 19 listed programs nearest the change (a `where` clause or a `nat` parameter) were run under their listed libraries too: section 8b.
 
 ## 8b. The listed compiled programs nearest the change
 
