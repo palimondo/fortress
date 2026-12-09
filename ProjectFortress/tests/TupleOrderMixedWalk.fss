@@ -1,0 +1,10 @@
+(* The order operator on pairs takes a pair whose second elements are numerals of two defaults, each position at the narrowest type that holds its elements (inference.tex, section "The Static Arguments of a Call"). *)
+component TupleOrderMixedWalk
+export Executable
+
+run(): () = do
+    assert((1,2) < (1,2.5), "(1,2) < (1,2.5)")
+    assert(NOT ((1,2.5) < (1,2)), "(1,2.5) < (1,2) is false")
+end
+
+end
