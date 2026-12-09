@@ -92,6 +92,22 @@ public final class Numerals {
         private final Map<FType, FValue> converted = new HashMap<FType, FValue>();
         /** Whether this is one of a numeral coercion's four numbers, whose default is a ZZ. */
         final boolean number;
+        /** This numeral at a wider default, as a join of numerals gives it (atJoin), by type. */
+        private final Map<FType, FValue> redefaulted = new HashMap<FType, FValue>();
+
+        /** The numeral of s at another default: its numbers and exact value, its own conversions. */
+        Site(Site s) {
+            this.digits = s.digits;
+            this.fractionDigits = s.fractionDigits;
+            this.radix = s.radix;
+            this.digitValue = s.digitValue;
+            this.radixPoint = s.radixPoint;
+            this.kind = s.kind;
+            this.signed = s.signed;
+            this.number = s.number;
+            this.denomBase = s.denomBase;
+            this.denomPower = s.denomPower;
+        }
 
         Site(NumeralNumbers x, BigInteger signed) {
             this.digits = x.n.intValue();
@@ -347,6 +363,50 @@ public final class Numerals {
                                   " digits after its radix point rounds to an infinity at RR64, its default"));
         }
         return plain(v);
+    }
+
+    /**
+     * The value v of a join whose results are the numerals results (an if,
+     * case, typecase, label or try, read from the tree), where v is the
+     * numeral of the result that ran: that numeral at the narrowest default
+     * that holds every result, so that a place that fixes no type binds it
+     * there, as a type parameter that numerals alone fix takes the
+     * narrowest default of them all (inference.tex, "A Numeral Whose
+     * Conversions Tie"); a place that fixes a type still converts it from
+     * its exact value.  v itself where results is null or v is not a
+     * numeral.
+     */
+    public static FValue atJoin(FValue v, List<? extends com.sun.fortress.nodes.Expr> results) {
+        if (results == null || !(v instanceof Numeral)) return v;
+        Numeral widest = (Numeral) v;
+        for (com.sun.fortress.nodes.Expr r : results) {
+            FValue n = r instanceof IntLiteralExpr ? integer((IntLiteralExpr) r)
+                       : r instanceof FloatLiteralExpr ? radixPoint((FloatLiteralExpr) r) : null;
+            if (n instanceof Numeral && defaultRank((Numeral) n) > defaultRank(widest)) widest = (Numeral) n;
+        }
+        if (widest == v) return v;
+        return atDefaultOf((Numeral) v, widest.site().plain.type());
+    }
+
+    /** The numeral v at the default type t of a wider numeral: its own site, its default converted exactly. */
+    private static FValue atDefaultOf(Numeral v, FType t) {
+        Site s = v.site();
+        synchronized (s) {
+            FValue known = s.redefaulted.get(t);
+            if (known != null) return known;
+        }
+        FValue p = exactAt(t, s);
+        if (p == null) return (FValue) v;
+        Site c = new Site(s);
+        c.plain = p;
+        if (p instanceof FFloat) c.value = new FloatNumeral(((FFloat) p).getFloat(), c);
+        else if (p instanceof FLong) c.value = new LongNumeral(((FLong) p).getLong(), c);
+        else if (p instanceof FBigNum) c.value = new BigNumeral(((FBigNum) p).getBigInteger(), c);
+        else return (FValue) v;
+        synchronized (s) {
+            s.redefaulted.put(t, c.value);
+        }
+        return c.value;
     }
 
     /** args with each array literal's paste the array at its default (pasteDefault). */

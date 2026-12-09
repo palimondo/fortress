@@ -39,6 +39,7 @@ import edu.rice.cs.plt.tuple.Option;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Map;
 import java.util.Stack;
 import java.util.concurrent.Callable;
 
@@ -403,6 +404,10 @@ public class Evaluator extends EvaluatorBase<FValue> {
     }
 
     public FValue forCaseExpr(CaseExpr x) {
+        return Numerals.atJoin(caseExprValue(x), numeralJoin(x));
+    }
+
+    private FValue caseExprValue(CaseExpr x) {
         List<CaseClause> clauses = x.getClauses();
         Option<Expr> param = x.getParam();
         if (param.isNone()) {
@@ -593,6 +598,10 @@ public class Evaluator extends EvaluatorBase<FValue> {
     }
 
     public FValue forIf(If x) {
+        return Numerals.atJoin(ifValue(x), numeralJoin(x));
+    }
+
+    private FValue ifValue(If x) {
         List<IfClause> clauses = x.getClauses();
         for (IfClause ifclause : clauses) {
             GeneratorClause cond = ifclause.getTestClause();
@@ -639,6 +648,10 @@ public class Evaluator extends EvaluatorBase<FValue> {
     }
 
     public FValue forLabel(Label x) {
+        return Numerals.atJoin(labelValue(x), numeralJoin(x));
+    }
+
+    private FValue labelValue(Label x) {
         Id name = x.getName();
         Block body = x.getBody();
         FValue res = FVoid.V;
@@ -754,6 +767,98 @@ public class Evaluator extends EvaluatorBase<FValue> {
                 e = ((LetExpr) e).getBody();
             } else return false;
         }
+    }
+
+    /**
+     * The numerals that are the results of the join x, an if, case,
+     * typecase, label or try, read from the tree: each result position's
+     * numeral, through blocks and nested joins; null where some result is
+     * not a numeral, or the join has no else clause where it needs one.
+     * Kept for each join.
+     */
+    private static final Map<Expr, List<Expr>> joins =
+            java.util.Collections.synchronizedMap(new java.util.IdentityHashMap<Expr, List<Expr>>());
+    private static final List<Expr> NOT_NUMERALS = new ArrayList<Expr>(0);
+
+    static List<Expr> numeralJoin(Expr x) {
+        List<Expr> r = joins.get(x);
+        if (r == null) {
+            r = new ArrayList<Expr>();
+            if (!numeralResults(x, r)) r = NOT_NUMERALS;
+            joins.put(x, r);
+        }
+        return r == NOT_NUMERALS ? null : r;
+    }
+
+    /** Adds the numerals at e's result positions to out; false where one is not a numeral. */
+    private static boolean numeralResults(Expr e, List<Expr> out) {
+        if (e instanceof IntLiteralExpr || e instanceof FloatLiteralExpr) {
+            out.add(e);
+            return true;
+        }
+        if (e instanceof Block) {
+            List<Expr> es = ((Block) e).getExprs();
+            return !es.isEmpty() && numeralResults(es.get(es.size() - 1), out);
+        }
+        if (e instanceof LetExpr) return numeralResults(((LetExpr) e).getBody(), out);
+        if (e instanceof Do) {
+            List<Block> fronts = ((Do) e).getFronts();
+            return fronts.size() == 1 && numeralResults(fronts.get(0), out);
+        }
+        if (e instanceof AtomicExpr) return numeralResults(((AtomicExpr) e).getExpr(), out);
+        if (e instanceof If) {
+            If x = (If) e;
+            if (x.getElseClause().isNone()) return false;
+            for (IfClause c : x.getClauses()) if (!numeralResults(c.getBody(), out)) return false;
+            return numeralResults(x.getElseClause().unwrap(), out);
+        }
+        if (e instanceof CaseExpr) {
+            CaseExpr x = (CaseExpr) e;
+            for (CaseClause c : x.getClauses()) if (!numeralResults(c.getBody(), out)) return false;
+            return x.getElseClause().isNone() || numeralResults(x.getElseClause().unwrap(), out);
+        }
+        if (e instanceof Typecase) {
+            Typecase x = (Typecase) e;
+            for (TypecaseClause c : x.getClauses()) if (!numeralResults(c.getBody(), out)) return false;
+            return x.getElseClause().isNone() || numeralResults(x.getElseClause().unwrap(), out);
+        }
+        if (e instanceof Try) {
+            Try x = (Try) e;
+            if (!numeralResults(x.getBody(), out)) return false;
+            if (x.getCatchClause().isSome())
+                for (CatchClause c : x.getCatchClause().unwrap().getClauses()) if (!numeralResults(c.getBody(), out)) return false;
+            return true;
+        }
+        if (e instanceof Label) {
+            final Label x = (Label) e;
+            if (!numeralResults(x.getBody(), out)) return false;
+            // each exit to this label, with the value it gives
+            final List<Expr> exits = new ArrayList<Expr>();
+            final boolean[] other = new boolean[1];
+            x.getBody().accept(new NodeDepthFirstVisitor_void() {
+                private int depth = 0;
+                @Override
+                public void forLabel(Label that) {
+                    depth++;
+                    super.forLabel(that);
+                    depth--;
+                }
+                @Override
+                public void forExit(Exit that) {
+                    boolean ours = that.getTarget().isSome() ? that.getTarget().unwrap().getText().equals(x.getName().getText())
+                                                             : depth == 0;
+                    if (ours) {
+                        if (that.getReturnExpr().isNone()) other[0] = true;
+                        else exits.add(that.getReturnExpr().unwrap());
+                    }
+                    super.forExit(that);
+                }
+            });
+            if (other[0]) return false;
+            for (Expr r : exits) if (!numeralResults(r, out)) return false;
+            return true;
+        }
+        return false;
     }
 
     /**
@@ -1512,6 +1617,10 @@ public class Evaluator extends EvaluatorBase<FValue> {
     }
 
     public FValue forTry(Try x) {
+        return Numerals.atJoin(tryValue(x), numeralJoin(x));
+    }
+
+    private FValue tryValue(Try x) {
         Block body = x.getBody();
         FValue res = FVoid.V;
         try {
@@ -1617,6 +1726,10 @@ public class Evaluator extends EvaluatorBase<FValue> {
     }
 
     public FValue forTypecase(Typecase x) {
+        return Numerals.atJoin(typecaseValue(x), numeralJoin(x));
+    }
+
+    private FValue typecaseValue(Typecase x) {
         Evaluator ev = new Evaluator(this, x);
         Expr expr = x.getBindExpr();
         FValue val = expr.accept(ev);
