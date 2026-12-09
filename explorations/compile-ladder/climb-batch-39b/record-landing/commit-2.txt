@@ -1,0 +1,5 @@
+Climb batch 39b's landing in PLAN, PLAN-history and the review queue, with the record-landing run's folder
+
+- PLAN: climb batch 39b's line moved to PLAN-history in its landed form; 7 built lines moved (R-1171, R-1173, R-1363 and R-1364, R-1334 and R-1151, R-980, R-1333, R-983); 13 lines rewritten to their open part; climb batch 39c's line with R-996 in rung D; judge-gate.3 for the batch script; R-1245 on the code generator's line.
+- Review queue: item 649, the walk check timed program by program, open, needed by climb batch 39c's commit stage; item 650, the checker's idg(0.5) at QQ, settled by P-173; item 30 brought in line with F-456.
+- The run's folder: the sort, the evidence, the writers' files and reports, the check, the cold read, the mechanical checks, the judge's final.apply, final.rewrite and diff.md.

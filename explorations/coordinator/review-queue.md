@@ -4,12 +4,16 @@
 
 The consequential items that stay after the triages of 2026-11-23 and 2026-12-08, grouped by the work on PLAN's road that needs his word, in PLAN's order; each line gives the question and its default, and the item's own text in (b) gives the other way, the cost, the home and its "Needed by" line. A landing files only its consequential items here, each with its "Needed by" line, and brings this section and its counts in line; its other defaults go to FACTS or the gap ledger (`coordinator/tools/record-landing/routing.md`).
 
-**Counts**, 24 open items, all consequential:
+**Counts**, 25 open items, all consequential:
+- Before climb batch 39c's commit stage: 1.
 - Before the switch-over: 5.
 - Q-walk, after the switch-over: 1.
 - Before microGPT compiles: 8.
 - Before microGPT runs fast: 1.
 - No planned work: 9.
+
+**Before climb batch 39c's commit stage** (PLAN, "Where we stand", "Next.": the commit stage runs the walk check).
+- **649.** Each of the walk check's three quick programs timed against its own last run (P-30, P-29). Default: as P-30 reads, the three at once in less than two minutes.
 
 **Before the switch-over** (PLAN, phase 4: the names batch, which moves the compiled path onto the one library, and its line "His answers needed before the switch-over").
 - **21.** `NN32` into `RR64` against answer 8: the way to build P-75's coercion if it stays; one question with item 281. Default: not built.
@@ -133,9 +137,9 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
    - Needed by: phase 5's first batch, for decision D; climb batch 39, the matrix and the library's `DOT` with boxed numbers, needs no answer (`reviews/arrays-timing-2026-12-07.md`).
 
 30. **A size known only at run time: way 4a and his decision on sizes.** A size is a number used as a static parameter, as in `Array1[\RR64, n\]`. The library's `reflect` turns a number known only at run time into a value that carries it. Way 4a lets the checker read such an argument as a size fixed for that call.
-   - Landed: Way 4a, built by batch 13 after his question of 2026-10-09T15:10:56Z whether forks 2 and 3 could go into the next batch, at the judgement's default; it waits for his review; ten library calls cleared. It reads an opened size as bound for the call, not as unknown.
+   - Landed: Way 4a, built by batch 13 after his question of 2026-10-09T15:10:56Z whether forks 2 and 3 could go into the next batch, at the judgement's default; it waits for his review; ten library calls cleared. It reads an opened size as bound for the call, not as unknown. Since climb batch 39b's rung S (`c27be3936`) the compiled path runs such a call too: the code generator instantiates the callee when the call runs, the size read off the value (F-456; `compiler_tests/NatOpenRun`).
    - The other way: If his decision on sizes means that any size the call's text does not fix is refused, way 4a needs his word and way 4c remains: run-time sizes stay unsized. Ways 4b, 4d and 4e are on file.
-   - Its cost: It reads his decision on sizes anew. It holds the library's `array[\E\](x)` and two lines of the model's sized-types diff. The Fable check against the POPL 2019 paper finds that the judgement stands (the item on that check).
+   - Its cost: It reads his decision on sizes anew. It holds the library's `array[\E\](x)`, two lines of the model's sized-types diff, and the code generator's call at an opened size, which another way also undoes. The Fable check against the POPL 2019 paper finds that the judgement stands (the item on that check).
    - R-682 hangs on it: read against the POPL 2019 paper's full text, a declaration taking `NatParam` beside a generic one taking its listed type is a valid pair in the paper's own calculus (no ground witness, so the generic is strictly more specific, walk's answer), and a duplicate only under way 4a's opening rule, which the checker applies. So the checker's refusal stands under way 4a, and walk's acceptance is its load check's; under another way the row's checker half goes (`reviews/array-judgements-popl-check.md` section 7).
    - Home: PLAN, "Pavol's answers, in the order they are needed", item 13, fork 3; `reviews/array-fork3-judgement.md` section 6; `compile-ladder/rung-size-expressions/REPORT.md:180` (decision 4), `SKEPTIC.md:57`; `CLIMB-BATCH-13.md`, Q13.3; P-40, "Sizes are checked ..." and P-55, "A size may hold arithmetic, compared by its written ..."; `reviews/array-judgements-popl-check.md` section 3; P-85, the array design's questions, open with no default, ; F-270, way 4a, the one way landed on the third question's ground, and the checker's opening of a `where`-clause size as built
    - Needed by: the switch-over (PLAN, phase 4, "His answers needed before the switch-over"); way 4a cleared ten library calls from the distance, which another way puts back.
@@ -199,7 +203,7 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
    - Home: `java-baseline/REPORT.md`, section 5, "What is not optimal in the baseline", and section 9, "Questions for the curator"; F-355; POSITIONS P-7
    - Needed by: microGPT fast, which measures against the baseline (PLAN, phase 6, the timing line).
 
-### How batches run (1)
+### How batches run (2)
 
 403. **Does a crash in the distance stage that no rung declared make a later gate red, as it does in the checker count?** The post-batch review's finding A. At climb batch 27's gate the distance held two `#crash` rows: the compiled checker crashed while it typed `value object Char`, so the zero did not cover `Char`'s body (R-929; F-334). Climb batch 28's rung K closed R-929 (`a3eba5067`; F-334), and that batch's gate reads `#crash none`, as climb batch 29's does (`reviews/batch-29-review.md`, section 1); the question stays for later gates. The distance stage is report-only until the switch-over (P-39), so it cannot fail a gate. The finding's first half, the push, is answered: his go of 14:0x UTC on 2026-11-07, "You have a go.", given after the probe of the crash (`coordinator/HELD.md`), and the row is filed as R-929.
    - Landed: (i), the distance report-only, as P-39 has it. Default: (i), the record's.
@@ -207,6 +211,13 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
    - Its cost: (ii) One step of the batch script's gate and one clause of P-39. Under (i), a crash such as R-929's never stops a push.
    - Home: `reviews/batch-27-review.md`, Findings, A, and section 7, point 6; POSITIONS P-39; F-53; R-929; PLAN, "Climb batch 27, listed for his review", finding A
    - Needed by: no planned work; each gate until the switch-over reads its distance at the default (P-39).
+
+649. **Does the walk check time each of its three quick programs against its own last run (P-30, P-29)?** On 2026-12-09 at 15:07:33 UTC he raised P-30's limit to two minutes and suggested: "Maybe we should be timing them individually and like considering their performance, that each of them runs approximately like it ran last time." The coordinator put it to him at 15:1x UTC and did not write it into P-30. P-30 now says that the limit is "there to spot a major performance regression". P-29 says that "no performance decision rests on walk's timings", and his ruling of 2026-10-23 dropped the timed pairs of the walk check. The suggestion reads both decisions anew. No entry of POSITIONS, no INDEX line and no row answers it.
+   - Landed: P-30 as it reads: the three quick programs run at once in less than two minutes, and no program is timed against its last run. Default: as P-30 reads.
+   - The other way: The commit stage times each program and compares the time with that program's time at the last landing, within a stated margin.
+   - Its cost: Under the default, nothing. Under the other way, a change of `coordinator/tools/mg-run.sh` and of the commit stage, a time kept for each program, a margin that no record states yet, and sentences of P-29 and P-30.
+   - Home: POSITIONS P-30 and P-29; `coordinator/BOOT.md`, "His word of 15:07:33 UTC on 2026-12-09"; `coordinator/PLAN-history.md`, "The timed pairs of the walk check dropped, 2026-10-23"; `coordinator/tools/mg-run.sh`
+   - Needed by: climb batch 39c's commit stage, which runs the walk check (set by the landing workflow).
 
 ### The record, its tools and the repository (3)
 
@@ -414,12 +425,13 @@ Each with its verdict, on `main` at `6a36bd3e6e`: settled or stale, with what se
 - **619, The reserved points that climb batch 34b's rung C reached: two run tests against the one library that…** Settled or stale. Told: P-180 and the list for the batch after hold the repairs, R-1101 and R-1102 with fork C3's question and R-1103 (PLAN, phase 4, climb batch 34b's line).
 - **620, The record's forks of run 2 that no other item holds.** Not consequential: climb batch 34b's forks, which the same go took at the planner's defaults; F-396 states what rung C built, and R-1100 the dispatch that follows the JVM's history.
 
-### Settled or stale at a landing (2)
+### Settled or stale at a landing (3)
 
 Each settled by a decision of his or the specification's text, not by his word on the item, with what settled it.
 
 - **374, The checker over the one library accepts a program trait's functional `+` beside the library's imported array `+` (R-918): a gap to fix, or overloading across an import outside the rules.** Settled at climb batch 38's landing (`31a63ffb3`). The declarations that a component declares or imports satisfy the overloading rules (`Specification/basic/components/source-code.tex:257-259`, `:306`), so the checker's acceptance across an import is a gap, R-918's checker half. P-180 fixes such a gap with the work; it is on the list for the batch after the three runs of climb batch 38 (PLAN, phase 4, climb batch 37b's line). Home: PLAN-history, "Climb batch 38's landing, 2026-12-07", "Pavol's answers, in the order they are needed", answer 70; `compile-ladder/climb-batch-38/RECORD.md`, gather.1; R-918.
 - **648, Does the checker's retry of a call instantiate a generic function passed at an arrow-typed parameter by the types of the other arguments that it types again (R-1339; P-51)?** Settled at climb batch 39's landing, and landed at that answer by rung K (`412121e44a`): the retry instantiates the generic function also by the arguments that it types again, so `app(half, same(v))` checks as `app(half, v)` does. The team's text infers an identifier's static arguments "from the context of the function call" (`Specification/basic/expressions/var-ref.tex:34-39`, as at `a874948ac`), a generic declaration applies where some instance does (`inference.tex:54-56`), P-51 asks for one inference rule across contexts, and walk runs both calls, so by P-180 the refusal was a defect, not a fork. Home: `reviews/batch-39-review.md`, Part 1, finding 1, and section 3; PLAN-history, "Climb batch 39's landing, 2026-12-09", "Climb batch 39, listed for his review"; `coordinator/CLIMB-BATCH-39.md`, section 3, fork K1; R-1339, closed.
+- **650, Does the checker refuse `q: QQ = idg(0.5)` and `u: NN32 = idg(5)` for `idg[\T\](x: T): T`, as walk does (the numerals audit's open question 1)?** Settled at climb batch 39b's landing: the binding is refused, and the checker's acceptance is a defect. P-173 gives a numeral at an unbounded type parameter its default, and the expected type fixes only a type parameter that the return type mentions other than as its whole type (`Specification/basic/inference.tex:75-90`), so `T` is `RR64` or `ZZ32`. The audit's other reading contradicts P-173. Home: `reviews/numeral-places-audit-2026-12-08.md`, "Questions for the curator", item 1; `reviews/batch-39b-review.md`, Part 1, finding 4; PLAN, phase 4, "Beside the steps", the checker's line, where its row goes after its run on the landed build.
 
 ### Settled at the triage of 2026-12-08 (76)
 

@@ -1,0 +1,8 @@
+Climb batch 39b's landing in FACTS, POSITIONS and the ledger: 20 FACTS and 8 POSITIONS entries changed, 15 rows rewritten; the numerals' cluster and P-76 held
+
+- FACTS, the pass: F-92, F-129, F-181, F-228, F-251, F-270, F-307, F-373, F-376, F-393, F-426, F-443, F-444, F-450, F-451, F-455, F-456, F-458; F-443 gains R-1378 to R-1380 and atMost's draw, F-455 the identity-hash tie (R-996).
+- FACTS, made false by the landing: F-452 (R-1173 closed; the desugarer is not walk's), F-453 (R-1171 closed).
+- POSITIONS, the pass: P-30 and P-87 cut only, decisions unchanged.
+- POSITIONS, made false: P-173 (R-1151), P-151 (R-799), P-10 (two minutes, the skill pointer cut), P-45, P-27 and P-170 (three microGPT programs, by his word of 2026-12-08 22:18 UTC); decisions unchanged.
+- Ledger: rows 996 and 1280 rewritten whole from the review's section 6 (the traced bridge tie, atMost); rows 25, 705, 1245, 1329, 1374 brought in line with the closed rows; rows 1370, 1274, 1317, 1376 to 1380 state their decisions in words.
+- Held: P-76 (its opening names P-174); the numerals' cluster (F-457 and F-459 merges, F-380, F-73, F-37, F-339, F-448, F-368, F-137, F-341, F-342), since F-380's and F-73's meeting rule says "converts into" where the code takes a subtype (R-1373).
