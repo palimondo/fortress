@@ -3055,14 +3055,6 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
             Collections.synchronizedMap(new HashMap<List<SingleFcn>, Boolean>());
 
     /**
-     * The declared domain of the method f lies inside that of the method g:
-     * when g is the symbolic instance of a generic dotted method, some
-     * instance of its generic method holds f's declared domain, as walk's
-     * inference finds it from values that carry only those types; otherwise
-     * f's declared domain is a subtype of g's.  A symbolic instance's domain
-     * is its declared domain, each static parameter standing for itself.
-     */
-    /**
      * The declared domain of the method f lies strictly inside that of the
      * method g (methodDeclaredBelow).
      */
@@ -3070,6 +3062,14 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
         return methodDeclaredBelow(f, g) && !methodDeclaredBelow(g, f);
     }
 
+    /**
+     * The declared domain of the method f lies inside that of the method g:
+     * when g is the symbolic instance of a generic dotted method, some
+     * instance of its generic method holds f's declared domain, as walk's
+     * inference finds it from values that carry only those types; otherwise
+     * f's declared domain is a subtype of g's.  A symbolic instance's domain
+     * is its declared domain, each static parameter standing for itself.
+     */
     private boolean methodDeclaredBelow(SingleFcn f, SingleFcn g) {
         List<SingleFcn> key = Useful.<SingleFcn>list(f, g);
         Boolean b = methodDeclaredBelowMemo.get(key);
