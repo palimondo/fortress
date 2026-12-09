@@ -1,0 +1,20 @@
+(* A program's own object below Matrix, a view over a vector, is read by w[i,j]. *)
+component OneLibraryRunViewBelowMatrix
+export Executable
+
+object PView[\nat s, nat r, nat c\](base: Vector[\RR64,s\], off: ZZ32) extends Matrix[\RR64,r,c\]
+    get(ij: (ZZ32,ZZ32)): RR64 = do (i, j) = ij; base.get(off + i c + j) end
+    put(ij: (ZZ32,ZZ32), x: RR64): () = do (i, j) = ij; base.put(off + i c + j, x) end
+    init0(ij: (ZZ32,ZZ32), x: RR64): () = do (i, j) = ij; base.init0(off + i c + j, x) end
+    replica[\U\](): Array2[\U,0,r,0,c\] = array2[\U,r,c\]()
+end
+
+run(): () = do
+  p: Vector[\RR64,12\] = vector[\RR64,12\]()
+  for i <- seq(0#12) do p[i] := i.asRR64 end
+  w = PView[\12,2,3\](p, 2)
+  assert(w[1,2], 7.0, "w[1,2] reads the base's element at off + 1 c + 2")
+  println("PASS")
+end
+
+end

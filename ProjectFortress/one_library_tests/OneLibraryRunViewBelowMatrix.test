@@ -1,0 +1,5 @@
+# A program's own object below Matrix, read by w[i,j], compiled under the one library's selection, runs and passes its check.
+tests=OneLibraryRunViewBelowMatrix
+compile
+run
+run_out_contains=PASS

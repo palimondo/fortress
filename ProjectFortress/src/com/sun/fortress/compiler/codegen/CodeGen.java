@@ -1126,6 +1126,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> f : alreadyIncluded.secondSet())
                 viaFirst.add(f._1());
             laterSupertraitBridges(currentTraitObjectType, viaFirst);
+            tupleElementsMethods(currentTraitObjectType, viaFirst);
         }
 	//        System.err.println("For " + currentTraitObjectType + " the already included methods are " + alreadyIncluded);
         /*
@@ -1373,6 +1374,82 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                 } else if (joinsTupleElements(df, d._2(), mf))
                     generateForwardingFor(df, mf, false, d._2(),
                                           typeAnalyzer.equiv(lowest._3(), tt) ? null : lowest._2(), tt, tt, true);
+            }
+        }
+        cw.endBridges();
+    }
+
+    /*
+     * The methods at a tuple's elements of the trait or object tt (F-378's convention).  For
+     * each dotted method d without static parameters of its own that tt has, whose one
+     * parameter's declared type is no tuple type and which tt's instance makes a tuple, so that
+     * d's method takes the tuple as one value: where no declaration of d's name that tt has
+     * takes the tuple's elements, a method of d's name at the elements that makes the tuple
+     * and calls d's method on self.  The class loader writes such a method beside each method
+     * of a class that it instantiates at a tuple (Instantiater.visitMethod), but neither in an
+     * interface nor in a class whose own extends clause fixes a supertrait's type parameter at
+     * a tuple, as Array2 fixes ReadableArray's index at a pair; a call of the subscript a[i, j]
+     * and a dispatch method's arm for a pair name the method at the elements.  With viaFirst
+     * null, tt's interface declares each such method; otherwise tt's class writes its body,
+     * except for a d reached through the first supertrait, whose class gives it.  Each where
+     * no method of the class has its name and descriptor (CodeGenClassWriter).
+     */
+    private void tupleElementsMethods(TraitType tt, Set<Functional> viaFirst) {
+        MultiMap<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> byName =
+            new MultiMap<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>();
+        for (edu.rice.cs.plt.tuple.Pair<IdOrOpOrAnonymousName,scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>
+                 assoc : STypesUtil.allMethods(tt, typeAnalyzer)) {
+            scala.Tuple3<Functional, StaticTypeReplacer, TraitType> t = assoc.second();
+            Functional f = t._1();
+            if (!f.staticParameters().isEmpty() || f instanceof ParametricOperator ||
+                !(f instanceof HasSelfType) || ((HasSelfType) f).selfPosition() != Naming.NO_SELF)
+                continue;
+            byName.putItem(t._2().replaceIn(assoc.first()), t);
+        }
+        String receiverClass = NamingCzar.jvmTypeDescAsTrait(tt, component.getName());
+        int op = springBoardClass == null ? INVOKEVIRTUAL : INVOKEINTERFACE;
+        Set<String> written = new HashSet<String>();
+        cw.startBridges();
+        for (Set<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> decls : byName.values()) {
+            for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> d : decls) {
+                Functional df = d._1();
+                if (df.parameters().size() != 1 || (viaFirst != null && viaFirst.contains(df))) continue;
+                Span span = NodeUtil.getSpan(df.name());
+                Type declared = NodeUtil.getParamType(df.parameters(), span);
+                Type boxed = paramTypeAtInstance(declared, d._2());
+                if (declared instanceof TupleType || !takesTupleBoxed(boxed)) continue;
+                TupleType tuple = (TupleType) ((TupleType) boxed).getElements().get(0);
+                String elements = NamingCzar.jvmTypeDesc(tuple, thisApi(), false);
+                boolean taken = false;
+                for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> m : decls) {
+                    Type at = paramTypeAtInstance(NodeUtil.getParamType(m._1().parameters(), span), m._2());
+                    if (m != d && !takesTupleBoxed(at) && at instanceof TupleType &&
+                        elements.equals(NamingCzar.jvmTypeDesc(at, thisApi(), false))) {
+                        taken = true;
+                        break;
+                    }
+                }
+                if (taken) continue;
+                String rangeDesc = NamingCzar.jvmBoxedTypeDesc(d._2().replaceIn(df.getReturnType().unwrap()),
+                                                               component.getName());
+                String elementsSig = NamingCzar.jvmSignatureFor(tuple, rangeDesc, -1, tt, component.getName());
+                String boxedSig = NamingCzar.jvmSignatureFor(boxed, rangeDesc, -1, tt, component.getName());
+                String mname = singleName(df.name());
+                if (!written.add(mname + elementsSig)) continue;
+                if (viaFirst == null) {
+                    abstractMethod(elementsSig, mname);
+                    continue;
+                }
+                MethodVisitor bmv = cw.visitMethod(ACC_PUBLIC, mname, elementsSig, null, null);
+                bmv.visitCode();
+                bmv.visitVarInsn(ALOAD, 0);
+                for (int i = 1; i <= tuple.getElements().size(); i++)
+                    bmv.visitVarInsn(ALOAD, i);
+                makeTupleOfSpecifiedType(bmv, tuple);
+                bmv.visitMethodInsn(op, receiverClass, mname, boxedSig);
+                bmv.visitInsn(ARETURN);
+                bmv.visitMaxs(Naming.ignoredMaxsParameter, Naming.ignoredMaxsParameter);
+                bmv.visitEnd();
             }
         }
         cw.endBridges();
@@ -4384,11 +4461,16 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * @param t
      */
     private void makeTupleOfSpecifiedType(Type t) {
+        makeTupleOfSpecifiedType(mv, t);
+    }
+
+    /* The same, in the method that m writes. */
+    private void makeTupleOfSpecifiedType(MethodVisitor m, Type t) {
         String tcn =  NamingCzar.jvmTypeDesc(t, thisApi(), false, true);
         String arg_sig = NamingCzar.jvmTypeDesc(t, thisApi(), true, false);
         String sig = Naming.makeMethodDesc(arg_sig,Naming.internalToDesc(tcn));
         tcn = "Concrete" + tcn;
-        mv.visitMethodInsn(INVOKESTATIC,
+        m.visitMethodInsn(INVOKESTATIC,
                 tcn,
                 "make",
                 sig);
@@ -6459,6 +6541,10 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                   cnb.className, null, NamingCzar.internalObject, superInterfaces);
         
         dumpTraitMethodSigs(header.getDecls());
+        /* The methods at a tuple's elements where the trait's extends clause fixes a
+         * supertrait's type parameter at a tuple: a call through the interface names them. */
+        new CodeGen(this, typeAnalyzer.extendJ(header.getStaticParams(), header.getWhereClause()))
+            .tupleElementsMethods(STypesUtil.declToTraitType(x), null);
 
         initializedStaticFields_TO = new ArrayList<InitializedStaticField>();
         //no instance fields for traits
