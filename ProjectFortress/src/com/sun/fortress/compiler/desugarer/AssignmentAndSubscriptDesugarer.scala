@@ -106,9 +106,9 @@ class AssignmentAndSubscriptDesugarer extends Walker {
       val (lvalues, exprs) = (lvaluess.flatten, exprss.flatten)
       val (exprlvalues, accesses, assignments) = temp2.unzip3
       // Where a plain tuple assignment's right-hand side is a tuple expression, an element
-      // that reads no variable, a numeral among them, is assigned to its variable directly,
-      // as a single assignment is, so that it converts at the variable's type; the other
-      // elements keep their temporaries.
+      // that the numeral fold makes one constant, a numeral among them, is assigned to its
+      // variable directly, as a single assignment is, so that it converts at the variable's
+      // type; the other elements keep their temporaries.
       val direct: List[Option[Expr]] = rhs match {
         case STupleExpr(_, elements, None, Nil, _) if !isCompound && elements.size == lhses.size =>
           elements.map(e => if (readsNoVariable(e)) Some(e) else None)
@@ -145,10 +145,12 @@ class AssignmentAndSubscriptDesugarer extends Walker {
     }
   }
 
-  // An expression that reads no variable: a literal, or an operator applied to such expressions.
+  // An expression that neither raises nor reads a variable, so that it may wait for its assignment:
+  // a literal, or an operator on literals that the numeral fold makes one constant. An operator that
+  // the fold leaves, as a division by zero or a program's own operator, runs before any assignment.
   def readsNoVariable(e: Expr): Boolean = e match {
     case _: LiteralExpr => true
-    case SOpExpr(_, _, args) => args.forall(readsNoVariable)
+    case o: OpExpr => IntegerLiteralFoldingVisitor.isConstant(o.accept(new IntegerLiteralFoldingVisitor()).asInstanceOf[Expr])
     case _ => false
   }
 
