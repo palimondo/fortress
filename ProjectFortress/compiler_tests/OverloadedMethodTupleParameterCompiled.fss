@@ -5,6 +5,11 @@ export Executable
 object Pairs
     get(t: (ZZ32, ZZ32)): ZZ32 = do (a, b) = t; 10 a + b end
     get(s: String): ZZ32 = 99
+end
+
+object PairsAtAny
+    get(t: (ZZ32, ZZ32)): ZZ32 = do (a, b) = t; 10 a + b end
+    get(s: String): ZZ32 = 99
     get(x: Any): ZZ32 = 0
 end
 
@@ -16,14 +21,12 @@ end
 run(): () = do
     assert(Pairs.get((1, 2)), 12, "the overload at a pair")
     assert(Pairs.get("s"), 99, "the overload at a string")
-    (* An argument of static type Any runs the overload that its run-time type fits. *)
     p: Any = (3, 4)
     s: Any = "t"
     n: Any = 5
-    assert(Pairs.get(p), 34, "a pair at Any runs the overload at a pair")
-    assert(Pairs.get(s), 99, "a string at Any runs the overload at a string")
-    assert(Pairs.get(n), 0, "a number at Any runs the overload at Any")
-    (* A pair at (Any, Any) runs the overload at the pair type that its elements' run-time types fit. *)
+    assert(PairsAtAny.get(p), 34, "a pair at Any runs the overload at a pair")
+    assert(PairsAtAny.get(s), 99, "a string at Any runs the overload at a string")
+    assert(PairsAtAny.get(n), 0, "a number at Any runs the overload at Any")
     q: (Any, Any) = (5, 6)
     r: (Any, Any) = ("u", 6)
     assert(TwoPairs.get(q), 56, "a pair of numbers at (Any, Any) runs the overload at (ZZ32, ZZ32)")
