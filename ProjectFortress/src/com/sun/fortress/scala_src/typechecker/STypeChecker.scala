@@ -573,10 +573,15 @@ abstract class STypeChecker(val current: CompilationUnitIndex,
    * declared float type: each numeral converts into the type, where it is
    * exact there, and the type's own / rounds the exact quotient once, so
    * that a: RR64 = 7/2 is 3.5 (literals.tex, "Literals", the revision box).
+   * A division by zero, which the fold leaves as written too, has no exact
+   * value: it stays the call of / that it is.
    */
   private def foldedQuotientAt(expr: Expr, expected: Type): Option[Expr] = expr match {
     case SOpExpr(info, op, List(n, d)) if op.getOriginalName.getText == "/" &&
-         List(n, d).forall(NumeralConversion.exactFloat(_, expected)) =>
+         List(n, d).forall(NumeralConversion.exactFloat(_, expected)) && !(d match {
+           case i: IntLiteralExpr => i.getIntVal.signum == 0
+           case f: FloatLiteralExpr => f.getIntPart.signum == 0
+           case _ => false }) =>
       val tryChecker = STypeCheckerFactory.makeTryChecker(this)
       val operands = List(n, d).map(x => tryChecker.tryCheckExpr(x, Some(expected)))
       if (!operands.forall(_.exists(o => getType(o).exists(isSubtype(_, expected))))) None

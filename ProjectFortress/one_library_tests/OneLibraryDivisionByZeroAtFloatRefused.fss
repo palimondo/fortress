@@ -1,0 +1,12 @@
+(* A division by a zero numeral, which the fold leaves as a call of /, has no exact value, so a declared float type refuses its result as it refuses any other value of the wrong type, and no infinity is bound. *)
+component OneLibraryDivisionByZeroAtFloatRefused
+export Executable
+
+run(): () = do
+  a: RR64 = 1/0
+  println(a)
+  b: RR32 = 1/0.0
+  println(b)
+end
+
+end
