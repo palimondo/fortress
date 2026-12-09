@@ -11,6 +11,8 @@
 
 package com.sun.fortress.nativeHelpers;
 
+import com.sun.fortress.compiler.runtimeValues.Utility;
+
 public class simpleChar {
 
     public static String charToString(int x) {
@@ -65,7 +67,11 @@ public class simpleChar {
     // believe that the return type of this method is really
     // the Fortress Character type.  See the method
     // NamingCzar.fortressTypeForForeignJavaType  for details.
-    public static int charMakeCharacterWithSpecialCompilerHackForCharacterResultType(int x) { return x; }
+    // A code point outside 0 to 1114111 (U+10FFFF) raises IntegerOverflow.
+    public static int charMakeCharacterWithSpecialCompilerHackForCharacterResultType(int x) {
+        if (x < 0 || x > Character.MAX_CODE_POINT) throw Utility.makeFortressException("IntegerOverflow");
+        return x;
+    }
     
     public static boolean charLT(int a, int b) {
         return a < b;

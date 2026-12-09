@@ -2728,8 +2728,8 @@ match(regex:FlatString,some:FlatString):Boolean
 match(regex:String, some:String):Boolean
 
 (** %char% converts an integer unicode code point into the
-    corresponding 16-bit %Char%.  Note that we don't presently deal
-    gracefully with %Char%s outside the 16-bit plane. **)
+    corresponding %Char%, and raises %IntegerOverflow% for a code
+    point outside 0 to 1114111. **)
 char(a:ZZ32):Char
 
 print(a: String):()
