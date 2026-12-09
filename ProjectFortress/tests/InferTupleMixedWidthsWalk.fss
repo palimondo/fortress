@@ -6,7 +6,7 @@ shownK(v: Any): String =
   typecase v of
     ZZ32 => v.asString || " : ZZ32"
     ZZ64 => v.asString || " : ZZ64"
-    else => v.asString || " : other"
+    else => "other"
   end
 
 tupS[\T\](p: (T, T)): String = do
