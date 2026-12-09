@@ -21689,3 +21689,9 @@ closed by e3c1f5413
 rewritten
 
 | 387 | under `walk`, a body whose return type is declared is not converted by coercion: `r(): Wide = NarrowOf(3)` returns the `NarrowOf`, and `r().big` ends the run with "Cannot find definition for method", where the compiled run converts and answers `3` | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/conversions-coercions.tex`, "Principles of Coercion" | `ProjectFortress/tests/XXXCoercionReturnRungC.fss` | climb batch 4 rung C | siblings: R-153. The team switched the interpreter's return check off: `if (true \|\| t.typeMatch(x)) return x;` (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Simple_fcn.java:45` at c124c6b65), so a return converts nothing: `retR64(x: RR32): RR64 = x` answers `1.5 : RR32`. A numeral at a declared return type converts there (climb batch 29 rung N), so `ZZ`'s `zero` and `one` getters, whose bodies the numeral fold makes numerals, answer `ZZ` values (`ProjectFortress/tests/ZZOneGetterWalk.fss`). Workaround: write the value at the declared type (`1.0 headDim`). full text: history, R-387 |
+
+### Row 996
+
+rewritten
+
+| 996 | two compiles of one source by one build can write a class's methods, and a dispatch method's tests between arms whose types exclude each other, in different orders, since the code generator meets them in sets that the JVM's identity hashes order; no method that a call reaches changes | NEGATIVE-VERIFIED | implementation gap (codegen) | silent | none | probe Y | siblings: R-430, R-990. Two cold compiles of `LibraryBuiltin/CompilerBuiltin.fss` on d06e4710e5, one with `-XX:+UnlockExperimentalVMOptions -XX:hashCode=0`: 17 of its 241 classes differ, 16 in a dispatch method's order of tests between excluding arms (`GreaterThan` before or after `Unordered`; `FZZ32`, `FZZ64`, `FNN64`), 1 in the order of its methods. A narrowing bridge's tie takes its candidates by place since d06e4710e5 (`compiler_tests/BridgeTieByPlaceCompiled`). |
