@@ -2088,7 +2088,8 @@ nameTemp + "\n" +
     /**
      * Where this dispatcher's declared range is one of its static parameters and the
      * arm f declares another return type, or where f's declared return type names f's
-     * own static parameters, which no class of this dispatcher names, casts the arm's
+     * own static parameters or, for a functional method, those of its trait, which no
+     * class of this dispatcher names, casts the arm's
      * result to the range.  The Return Type Rule makes the result a value of the range
      * at every instance at which the arm is reached; the JVM's verifier, which reads
      * the arm's declared return type, is told so.
@@ -2105,9 +2106,18 @@ nameTemp + "\n" +
         Type f_return = f.getReturnType();
         if (f_return instanceof BottomType) return false;
         if (!(range instanceof VarType))
-            return namesStaticParameter(f_return, f.getF().staticParameters());
+            return namesStaticParameter(f_return, armStaticParameters(f.getF()));
         return !(f_return instanceof VarType
                  && ((VarType) f_return).getName().getText().equals(((VarType) range).getName().getText()));
+    }
+
+    /* The static parameters that the arm's declared return type can name: its own and,
+       for a functional method, its trait's, as MappedGenerator[\E,F\]'s
+       seq(self): SimpleMappedSeqGenerator[\E,F\] names E and F. */
+    private static List<StaticParam> armStaticParameters(Functional fu) {
+        if (fu instanceof FunctionalMethod)
+            return Useful.concat(((FunctionalMethod) fu).traitStaticParameters(), fu.staticParameters());
+        return fu.staticParameters();
     }
 
     /** Whether the type t names one of the static parameters sps, as a type or as a size. */

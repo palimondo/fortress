@@ -1,0 +1,5 @@
+# A loop over seq of a varargs array of strings, compiled under the one library's selection, runs and passes its check.
+tests=OneLibraryRunSeqOverStrings
+compile
+run
+run_out_contains=PASS

@@ -1,0 +1,16 @@
+(* A sequential loop over seq of a varargs array of strings visits each string. *)
+component OneLibraryRunSeqOverStrings
+export Executable
+
+load(names: String...): ZZ32 = do
+  var n: ZZ32 = 0
+  for nm <- seq(names) do n += |nm| end
+  n
+end
+
+run(): () = do
+  assert(load("ab", "cde"), 5, "the loop over seq(names) adds each string's length")
+  println("PASS")
+end
+
+end
