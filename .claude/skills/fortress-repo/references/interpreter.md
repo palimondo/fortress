@@ -11,7 +11,7 @@ Walk's code is in `interpreter/`:
 
 After the phases (`SKILL.md`, "The phases"), walk rewrites each component in `interpreter/rewrite/`: it gives each reference to a name the lexical depth of its declaration. The evaluator looks up the name by that depth. The compiled path has no such rewrite.
 
-At a call of a generic function, walk infers the static arguments from the run-time types of the arguments (`interpreter/evaluator/EvaluatorBase.java`, `inferAndInstantiateGenericFunction`). Each static parameter gets an interval, from a lower to an upper bound, in a `LatticeIntervalMap` (`useful/`). A type in the domain of an arrow type, such as `T` in `T -> ZZ32`, is contravariant. So its bounds go into the dual map, `LatticeIntervalMapDual`: the same table, with the order reversed. `MakeInferenceSpecific` then makes the inferences more specific, in practice only in the dual map. Walk fixes no static argument by an expected type, so `takesBox64(mk())` fails, 'got arg BoxT[\Any\]' (ledger R-705).
+At a call of a generic function, walk infers the static arguments from the run-time types of the arguments (`interpreter/evaluator/EvaluatorBase.java`, `inferAndInstantiateGenericFunction`). Each static parameter gets an interval, from a lower to an upper bound, in a `LatticeIntervalMap` (`useful/`). A type in the domain of an arrow type, such as `T` in `T -> ZZ32`, is contravariant. So its bounds go into the dual map, `LatticeIntervalMapDual`: the same table, with the order reversed. `MakeInferenceSpecific` then makes the inferences more specific, in practice only in the dual map. Walk fixes no static argument by the expected type of a call's argument, so `takesBox64(mk())` fails, 'got arg BoxT[\Any\]' (ledger R-705).
 
 Walk infers a dotted generic method's static arguments from the arguments' run-time types too. A trait's generic method called with an argument outside a bound fails with "Cannot unify". A parameter whose bound names the parameter itself, and that stays open, prints as `OPEN`, as in `BoxU[\OPEN\]`. Walk gives the empty type `Bottom` to a type parameter in these cases:
 
@@ -40,13 +40,9 @@ Walk departs from the rules of `revival-changes.md`, "Numbers", in these ways, u
 
 - A `nat` or `int` parameter of 2^31 or more, used as a value, is a `ZZ64` (ledger R-962). Assert no value for it in a test.
 - A numeral in a call whose other argument is a variable declared `Any` converts by that value's run-time type, not to its default. So `a = 0` is `true` for `a: Any` that holds a zero `NN32`, where the rules' answer is `false` (ledger R-1016). To compare as the rules do, bind the numeral first, as `z = 0`, then write `a = z`.
-- A numeral with a radix point at a place that fixes no type, which rounds to an infinity at `RR64`, its default, gives `Infinity`, with no error, on both paths (ledger R-980). The rules refuse it, as at a place that fixes a type (P-173, F-342).
 - A body with a declared return type is not converted by coercion, except a numeral: `r(): Wide = NarrowOf(3)` returns the `NarrowOf` (ledger R-387). Write the value at the declared type.
-- Walk does not promote the elements of a tuple or varargs: it takes their join (ledger R-395, R-511, R-1211, R-1249).
 - Walk does not convert a function argument from its arrow type to the parameter's, as `inc: ZZ32 -> ZZ32` passed at `f: ZZ32 -> ZZ64`: 'Unification error' (ledger R-1083). Declare the function at the parameter's arrow type.
-- With coercion only, walk stops with 'Ambiguous coercion' where a generic declaration's instance at the call has a more specific declaration's parameter types. An example: `pick(i, b)` stops for `i: ZZ32` and `b: Box[\RR64\]`, with `pick[\T extends Number\](x: T, b: Box[\T\])` beside `pick(x: RR64, b: Box[\RR64\])`. The case holds for a numeral and for a value that converts. By the rules, the call runs the more specific declaration (P-46). Against the one library, the checker accepts the call.
-
-Under walk, an array literal assigned to a variable of an array type, as `t := [7 8]` for `var t: ZZ32[2]`, is not built into an array: 'Type mismatch assigning' (ledger R-1025).
+- With coercion only, walk stops with 'Ambiguous coercion' where a generic declaration's instance has a more specific declaration's parameter types (ledger R-1359). An example: `pick(i, b)` stops for `i: ZZ32` and `b: Box[\RR64\]`, with `pick[\T extends Number\](x: T, b: Box[\T\])` beside `pick(x: RR64, b: Box[\RR64\])`. The case holds for a numeral and for a value that converts. By the rules, the call runs the more specific declaration (P-46). Against the one library, the checker accepts the call.
 
 ## Where a fix of walk belongs
 

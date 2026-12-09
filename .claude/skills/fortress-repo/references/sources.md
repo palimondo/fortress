@@ -1936,3 +1936,19 @@ The orientation workflow's update of `revival-changes.md` for climb batch 39b (`
 - "Numbers": "No type can extend one of the seven" (`DesugarerVisitor.java:1464-1465`, `TypeHierarchyChecker.scala:212`); the `3.125` example cut and the meanings of `n`, `m`, `r` and `v` shortened, with P-174's "in that radix" kept, on the judge's condition; "The string concatenation `||`" (P-171); "or an `RR64`" for `=` (P-165, `library.md`); "on both paths" cut after `DIV`.
 - "Implementation limits", R-609: `b` and `c` named, and "as `l:b:c`" cut. Ledger R-609.
 - Five sentences reworded for the skills lint, on the judge's condition, with no change of meaning: the opening's untagged sentence and F-N sentence, the `Index` sentence, the seven value objects' sentence, and R-1008's example.
+
+## Climb batch 39b's landing, 2026-12-09
+
+The other parts, from the landing's list of the skill's sentences that it made false or owed (`explorations/compile-ladder/climb-batch-39b/record-landing/owed.md`, C124 to C134, and `entries-report.md`, "For the skill writer").
+
+- `compiler.md`, "Traps of the compiled path", numerals and sizes: R-980's bullet cut, since both paths refuse the numeral. Ledger R-980, fixed by `0bd4e6a5b` and `ea661910b`; F-342; `compiler_tests/RadixNumeralInfinityRefused`. Supersedes, above, climb batch 38c's lines on R-980.
+- `compiler.md`, the same list: R-963's half of the `typecase` bullet cut, since the selector takes its default. Ledger R-963, fixed by `ea661910b`; `compiler_tests/NumeralTypecaseSelector`. R-1081's half kept, as "The checker refuses as unreachable a `typecase` clause".
+- `compiler.md`, the same list: the bullet on a `label` block that ends in a numeral cut, since it compiles and runs. F-373; `compiler_tests/LabelNumeralValueCompiled`. R-340 now holds another shape.
+- `compiler.md`, "The checker's gaps", a `comprises` clause at a `where`-clause variable: the sentence on the JVM's verification cut. Ledger R-1173, fixed by `c27be3936`; F-456; `compiler_tests/NatOpenRun`.
+- `interpreter.md`, "How walk evaluates a program": walk fixes no static argument by "the expected type of a call's argument", no longer by "an expected type". F-459; ledger R-705, R-510.
+- `interpreter.md`, the departures from "Numbers": R-980's bullet cut. Ledger R-980; F-342; `tests/RadixNumeralInfinityRefusedWalk.fss`.
+- `interpreter.md`, the same list: the bullet on the join of a tuple's or varargs' elements cut. Ledger R-395, R-511, R-1211 and R-1249, fixed by `0bd4e6a5b`; F-459.
+- `interpreter.md`, the same list: the 'Ambiguous coercion' bullet cites ledger R-1359.
+- `interpreter.md`: the paragraph on an array literal assigned to an array variable cut. Ledger R-1025, fixed by `0bd4e6a5b`; `tests/ArrayLiteralAssigned.fss`.
+- `library.md`, the order on pairs: walk's refusal of numbers of two run-time types at one position cut, and "two ways" made "one way". Ledger R-1211; `tests/TupleOrderMixedWalk.fss`.
+- `records.md`, "To add a row", step 2: a row cites no FACTS or POSITIONS entry and states in words each decision that it needs. `.claude/skills/coordinator/references/record.md`, "What an entry is".
