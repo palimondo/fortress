@@ -1,0 +1,14 @@
+(* The checker takes a numeral through a generic identity into a declared QQ and NN32; P-173 and basic/inference.tex give T its default, so both bindings are refused. Compile with FORTRESS_LIBRARY=one: it should print two errors, and prints none. *)
+component IdgDeclaredTypeC
+export Executable
+
+idg[\T\](x: T): T = x
+
+run(): () = do
+    q: QQ = idg(0.5)
+    u: NN32 = idg(5)
+    println("q = " q)
+    println("u = " u)
+  end
+
+end

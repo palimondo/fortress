@@ -10,7 +10,9 @@
 # The record's four runs (section 6, "The generator"): run 1, climb batch 39, the rungs G, P, L and K; run 2, climb
 # batch 39b, the rungs S, N, W and B, written on run 1's landed tree; run 3, climb batch 39c, D, O, T and V, on run 2's;
 # run 4, climb batch 39d, E, C, H and A, on run 3's (RUNS; gen39.py and check39.js take --run). The briefings of runs 2
-# to 4 beside S, added at the coordinator's amendment of 2026-12-08, take PLAN's list beside the target.
+# to 4 beside S, added at the coordinator's amendment of 2026-12-08, take PLAN's list beside the target. At the
+# amendment for run 3 (2026-12-09, after run 2's landing 2f1b01c2d1), D's briefing gains R-1280 and R-996 with their
+# facts, sites and the judges' instructions, and V's R-1359, R-1358 and R-713 with theirs, as section 1 gives them.
 # The keys are each rung's briefing bullets in section 1, in their order, each as the record writes it, its backticks
 # dropped and REC, SPEC and SRC spelled out as section 1's opening paragraph gives them, each with the record's
 # reason, its backticks dropped and its first letter capitalized but where it opens with a code name; a check is
@@ -214,6 +216,8 @@ D_BRIEFING = [
   ('ledger:962', 'A size of 2^31 or more read as a value raises a Java Error, which closes.', CHECK),
   ('ledger:1329', 'A generic varargs call of numerals at ZZ64 raises CastError, which closes.', CHECK),
   ('ledger:1130', 'A call between a generic and a plain declaration that the caches decided, which closes.', CHECK),
+  ('ledger:1280', "A rank-2 range's every and atMost, abstract in BoundedRange and given only Range2D's bodies, which closes.", CHECK),
+  ('ledger:996', "A bridge's tie kept by the identity-hash order of its candidates, which closes.", CHECK),
   ('P-176', 'A numeral at a place denotes one value, made once.', CHECK),
   ('P-40', 'A size used as a value converts to ZZ32 as a numeral does.'),
   ('P-161', 'The checked integer conversions raise IntegerOverflow.', CHECK),
@@ -221,9 +225,15 @@ D_BRIEFING = [
   ('F-12', "Compiled code's transaction checks, and where they are emitted."),
   ('F-358', 'The cost of the checks in a loop over an array, measured.'),
   ('F-347', 'A place of a numeral, on the compiled path, is one value made before the program runs.', CHECK),
+  ('F-455', 'The bridges of every supertrait, and the tie that R-996 and R-1280 leave in them.', CHECK),
+  ('F-354', 'Two compiles need not give the same bytes, since the order follows the identity hashes.'),
+  ('F-408', "The place order of a tie's candidates in the checker, which your bridge order follows."),
   (TXW, 'The way you build, its rule inside atomic, and its tests.', CHECK),
   (TRI + 'The code generator and the run time', "The triage's answer on a numeral's one value, item 450.", CHECK),
   ('code:' + SRC + 'compiler/codegen/VarCodeGen.java#public static class LocalMutableVar extends VarCodeGen {', "R-641's site.", CHECK),
+  ('code:' + SRC + 'compiler/codegen/CodeGen.java#private void narrowingBridges(TraitType tt) {', "R-996's site, where a tie keeps the first candidate that it meets.", CHECK),
+  ('code:Library/RangeInternals.fss#trait BoundedScalarRange', "The library's way for the scalar ranges' every and atMost, which the ranges of rank 2 and 3 follow."),
+  ('doc:explorations/compile-ladder/climb-batch-39b/JUDGE-review.md#Instructions (climb batch 40; written as for a repair worker)', "The judges' steps for the ranges and the tie: the test of atMost, the repair, the probe, the order and the patch tools.", CHECK),
   (FORKS_SECTION, 'The defaults you build.', CHECK),
 ]
 
@@ -262,17 +272,25 @@ T_BRIEFING = [
 V_BRIEFING = [
   ('ledger:894', 'A top-level function more specific than a functional method, which walk loads, which closes.', CHECK),
   ('ledger:1314', 'A where-bounded generic beside an unbounded one, refused at load, which closes.', CHECK),
+  ('ledger:1359', 'A call that only coercion makes applicable, stopped as ambiguous at a generic instance, which closes.', CHECK),
+  ('ledger:1358', "A dotted call that writes a generic method's static argument and reads no bound, which closes where its trace finds it small.", CHECK),
+  ('ledger:713', 'The Meet Rule pair of two bounds that walk refuses, whose test asserts the refusal, which closes where small.', CHECK),
   ('ledger:323', 'The row that item 539 rewrites to what R-1023 measures.'),
   ('ledger:871', "The checker's half beside R-1314, rung O's."),
   ('P-45', 'Overloaded declarations may differ in their static parameters.'),
   ('P-151', "A where condition on a function's own static parameters bounds them.", CHECK),
   ('P-167', "The ilk is the trait's name on both paths.", CHECK),
   ('P-156', 'A tuple of Index types is an Index, so m[i, j] passes one index.'),
+  ('P-157', "The bounds in the exclusion test, by which R-713's pair passes on the compiled path."),
   ('P-180', 'A defect fixed as the work goes, and its workaround dropped.'),
   ('F-318', "Walk's reading of a generic beside a functional method."),
   ('F-274', "Walk's validity of a generic pair at load."),
+  ('F-433', 'A call that writes static arguments reaches only the declarations whose static parameters take them.'),
+  ('F-277', "The checker's exclusion test reading the bounds, by which it accepts R-713's pair."),
   (TRI + 'Walk', "The triage's answers that you build: items 356, 466, 469 and 539.", CHECK),
   ('code:' + SRC + 'interpreter/evaluator/values/OverloadedFunction.java#static private DomainReading genericPairValid(Overload o1, Overload o2, Collection<Overload> all) {', "R-1314's site.", CHECK),
+  ('code:' + SRC + 'interpreter/evaluator/values/OverloadedFunction.java#private SingleFcn bestMatchWithCoercion(List<FValue> args, List<Overload> someOverloads, boolean[] ownCoercion) {', "R-1359's site, which compares the instances' domains.", CHECK),
+  ('code:' + SRC + 'interpreter/evaluator/values/DottedMethodApplication.java#private static Method genericOverloadsAt(OverloadedMethod om, List<StaticArg> sargs,', 'Where walk admits a generic method at written static arguments, by number and kind; read in the code for R-1358, not traced.'),
   (FORKS_SECTION, 'The defaults you build.', CHECK),
 ]
 

@@ -33,7 +33,9 @@
 //   says None.
 // - The stages (section 1's common fields; section 6, "The generator"): L and K name the two stages in a numbered step
 //   of their sections, "once on your final tree", with P-148's timing, and say "Both, once" under "The stages."; G, P
-//   and S open "The stages." with "None" and list their files (STAGE_BLIND).
+//   and S open "The stages." with "None" and list their files (STAGE_BLIND). From the amendment for run 3, D runs
+//   both, as B does, without the timing, and its section alone names the distance stage's patch tools, which anchor
+//   lines of CodeGen.java that D edits (SHADOW_RUNGS).
 // - The intro is the run's part of section 6's "What every agent reads first": it names the run's batch and rungs,
 //   whether a rung edits the specification, which rungs run the two stages, and the gather's order.
 // The script's paths built from the batch's name (BATCH_DIR climb-batch-39 to -39d, GATE_DIR, LOG_DIR, GATE_OUT,
@@ -66,12 +68,14 @@ const RUN_IDS = THIS_RUN.filter(x => !WITHOUT.includes(x))
 if (WITHOUT.some(x => !THIS_RUN.includes(x))) { console.log('--without names a rung not in the run'); process.exit(2) }
 const STAGE_RUNGS = []
 // The rungs that run the count stage and the distance stage once on their final trees (section 1's common fields):
-// L, K, N, B, O and C, all but B with P-148's timing. G, P, S, W, D, T, V, E, H and A run neither and list their files.
-// The rungs whose section names the distance stage's shadow patch: none, as section 1's common fields name it for no
-// rung.
-const STAGES_RUNGS = ['L', 'K', 'N', 'B', 'O', 'C']
+// L, K, N, B, O, D and C, all but B and D with P-148's timing. G, P, S, W, T, V, E, H and A run neither and list their
+// files.
+// The rungs whose section names the distance stage's shadow patch: D, whose step for R-996 checks the patch tools
+// against its hunks of CodeGen.java (CLIMB-BATCH-39.md, section 4, D, amended for run 3); section 1's common fields
+// name it for no rung.
+const STAGES_RUNGS = ['L', 'K', 'N', 'B', 'O', 'D', 'C']
 const TIMED_RUNGS = ['L', 'K', 'N', 'O', 'C']
-const SHADOW_RUNGS = []
+const SHADOW_RUNGS = ['D']
 // The rungs of each run that share a file, by section 4's "The rule the rungs keep": none in any run.
 const SHARERS = { 1: {}, 2: {}, 3: {}, 4: {} }[RUN]
 // The files the sharing rungs' "Overlaps by file." may name, by section 4's rule.
@@ -228,8 +232,8 @@ if (r) {
   say(/\*\*writes state:\*\* no\./.test(common) && /\*\*its test is the stage:\*\* no\./.test(common) && /\*\*joins the gate:\*\* none: every new or promoted test is in a gated folder\./.test(common) &&
     /\*\*expected moves:\*\* none\./.test(common) && /\*\*expected checker count:\*\* none declared/.test(common) && /\*\*expected checker crash:\*\* none\./.test(common) &&
     /^- \*\*lands only with:\*\* none\. In each run every rung lands on its own\./m.test(common) &&
-    /\*\*the stages:\*\* L, K, N, B, O and C run the count stage and the distance stage once on their final trees, as a step of their sections: [^\n]*G, P, S, W, D, T, V, E, H and A run neither and list their files \(`STAGE_BLIND`\)[^\n]*$/m.test(common) && !/shadow.patch/.test(common),
-    'the record\'s fields common to the sixteen rungs: no state, no stage as the test, no gate step (every new or promoted test in a gated folder), no move, no count or crash declared, no rung landing only with another, L, K, N, B, O and C running the two stages, the ten others neither, no shadow patch named')
+    /\*\*the stages:\*\* L, K, N, B, O, D and C run the count stage and the distance stage once on their final trees, as a step of their sections: [^\n]*G, P, S, W, T, V, E, H and A run neither and list their files \(`STAGE_BLIND`\)[^\n]*$/m.test(common) && !/shadow.patch/.test(common),
+    'the record\'s fields common to the sixteen rungs: no state, no stage as the test, no gate step (every new or promoted test in a gated folder), no move, no count or crash declared, no rung landing only with another, L, K, N, B, O, D and C running the two stages, the nine others neither, no shadow patch named')
   say(ALL_IDS.every(x => { const t = tableRow(x); return t && RUNS[t.run].includes(x) }), 'section 1\'s table gives each rung its run as lists39.py has it: ' + ALL_IDS.map(x => x + ' in run ' + (tableRow(x) || {}).run).join(', '))
   // lists39.py's briefings, reasons and checks, for the rungs of the block.
   const py = cp.spawnSync('python3', ['-B', '-c', 'import json, sys; sys.path.insert(0, sys.argv[1]); from lists39 import lists; ' +
@@ -402,7 +406,7 @@ if (r) {
          "The gather applies the rungs in the script's order, expected S, N, W, B, and builds the specification once."]],
     3: ['This run is climb batch 39c, the third of the four runs of the record CLIMB-BATCH-39\\.md', 'Run 4|climb batch 39d',
         ["No two rungs edit one file of the code, the library or the tests, and no rung edits the specification; each reports the sentences that its fix makes false.",
-         "O runs the count stage and the distance stage once, with the checker's timing; D, T and V run neither.",
+         "O and D run the count stage and the distance stage once, O with the checker's timing; T and V run neither.",
          "The gather applies the rungs in the script's order, expected D, O, T, V, and builds the specification once."]],
     4: ['This run is climb batch 39d, the last of the four runs of the record CLIMB-BATCH-39\\.md', null,
         ["No two rungs edit one file of the code, the library or the tests. A alone edits the specification, as its section says; E, C and H give the sentences that their fixes make false in their reports.",
