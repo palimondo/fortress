@@ -1,0 +1,5 @@
+# The program that prints a tuple of four, five and six elements held at Any compiles under the one library's selection, runs and prints each.
+tests=OneLibraryRunPrintTupleFour
+compile
+run
+run_out_contains=(1,2,3,4)\n(1,2,3,4,5)\n(1,2,3,4,5,6)

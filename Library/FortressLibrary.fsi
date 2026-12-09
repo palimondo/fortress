@@ -2655,6 +2655,9 @@ trait String extends { StandardTotalOrder[\String\], ZeroIndexed[\Char\], Delega
     opr ||(self, b:()):String
     opr ||(self, b:(Any,Any)):String
     opr ||(self, b:(Any,Any,Any)):String
+    opr ||(self, b:(Any,Any,Any,Any)):String
+    opr ||(self, b:(Any,Any,Any,Any,Any)):String
+    opr ||(self, b:(Any,Any,Any,Any,Any,Any)):String
 
     (** opr // concatenates with a single newline separator. **)
     opr //(self) : String
