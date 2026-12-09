@@ -175,6 +175,7 @@ import com.sun.fortress.scala_src.typechecker.CFormula;
 import com.sun.fortress.scala_src.typechecker.ExportChecker;
 import com.sun.fortress.scala_src.typechecker.Formula;
 import com.sun.fortress.scala_src.types.TypeAnalyzer;
+import com.sun.fortress.scala_src.types.TypeSchemaAnalyzer;
 import com.sun.fortress.scala_src.useful.STypesUtil;
 import com.sun.fortress.useful.BASet;
 import com.sun.fortress.useful.BATree;
@@ -2103,10 +2104,83 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                         NamingCzar.jvmTypeDesc(((ArrowType) arrow).getRange(), thisApi(), false, true));
             return;
         }
+        /* Where the api's uncovered declaration above is generic, the call names it at the
+           instance that the dropped declaration's parameter types give it, as the export
+           check's cover reads its return type, and as a call that wrote those static
+           arguments would name it. */
+        GenericCover g = arrow instanceof ArrowType ? coveredApiGenericCallTarget(x) : null;
+        if (g != null) {
+            String sig = method_and_signature.second();
+            StaticTypeReplacer inst = new StaticTypeReplacer(g.w.staticParameters(), g.args);
+            Span span = NodeUtil.getSpan(x);
+            ArrowType at = NodeFactory.makeArrowType(span,
+                    inst.replaceIn(NodeUtil.getParamType(g.w.parameters(), span)),
+                    inst.replaceIn(g.w.getReturnType().unwrap()));
+            String atSig = NamingCzar.jvmMethodDesc(at, component.getName());
+            String template = Naming.genericFunctionPkgClass(NamingCzar.javaPackageClassForApi(g.api),
+                    NamingCzar.idOrOpToString(g.w.name()),
+                    NamingCzar.instantiatedGenericDecoration(g.args, thisApi()),
+                    NamingCzar.makeArrowDescriptor(g.w.parameters(), g.w.getReturnType().unwrap(), g.api));
+            mv.visitMethodInsn(INVOKESTATIC, template, Naming.APPLIED_METHOD, atSig);
+            if (!sig.substring(sig.indexOf(')')).equals(atSig.substring(atSig.indexOf(')'))))
+                InstantiatingClassloader.generalizedCastTo(mv,
+                        NamingCzar.jvmTypeDesc(((ArrowType) arrow).getRange(), thisApi(), false, true));
+            return;
+        }
 
         mv.visitMethodInsn(INVOKESTATIC, pkgAndClassName,
                 method_and_signature.first(), method_and_signature.second());
 
+    }
+
+    /* An api's generic declaration w that covers a plain declaration of the api, with the
+       static arguments at which w takes that declaration's parameter types. */
+    private static final class GenericCover {
+        final APIName api;
+        final Function w;
+        final List<StaticArg> args;
+        GenericCover(APIName api, Function w, List<StaticArg> args) {
+            this.api = api; this.w = w; this.args = args;
+        }
+    }
+
+    /* For a call that names one plain declaration d of an api, without static arguments,
+       which the api's cover drops below a generic declaration w that has no varargs
+       parameter: w with the static arguments at which it takes d's parameter types, found
+       as the export check finds them for w's return type (ExportChecker,
+       returnBelowAtInstance); else null. */
+    private GenericCover coveredApiGenericCallTarget(FunctionalRef x) {
+        if (!x.getStaticArgs().isEmpty() || x.getNames().size() != 1) return null;
+        IdOrOp n = x.getNames().get(0);
+        if (n.getApiName().isNone()) return null;
+        APIName a = n.getApiName().unwrap();
+        ApiIndex ai = env.apis().get(a);
+        if (ai == null) return null;
+        Set<Function> ds = ai.functions().matchFirst(NodeFactory.makeLocalIdOrOp(n));
+        if (ds.size() != 1) return null;
+        Function d = ds.iterator().next();
+        if (!plainForCover(d)) return null;
+        Set<Function> all = ai.functions().matchFirst(NodeFactory.makeLocalIdOrOp(((DeclaredFunction) d).name()));
+        if (all.size() < 2 || !all.contains(d)) return null;
+        Function w = ExportChecker.uncoveredAbove(typeAnalyzer, all, d);
+        if (!(w instanceof DeclaredFunction) || w.staticParameters().isEmpty()) return null;
+        for (Param p : w.parameters())
+            if (NodeUtil.isVarargsParam(p)) return null;
+        scala.Option<ArrowType> da = STypesUtil.makeArrowFromFunctional(d, true);
+        scala.Option<ArrowType> wa = STypesUtil.makeArrowFromFunctional(w, true);
+        if (da.isEmpty() || wa.isEmpty()) return null;
+        TypeSchemaAnalyzer sa = new TypeSchemaAnalyzer(typeAnalyzer);
+        scala.Option<scala.Tuple2<Type, scala.collection.immutable.List<StaticArg>>> solved =
+            sa.subEDsolution(sa.makeDomainWithSelfFromArrow(da.get()), sa.makeDomainWithSelfFromArrow(wa.get()));
+        if (solved.isEmpty()) return null;
+        List<StaticArg> args = new ArrayList<StaticArg>();
+        for (scala.collection.Iterator<StaticArg> it = solved.get()._2().iterator(); it.hasNext(); ) {
+            StaticArg sarg = it.next();
+            if (sarg instanceof TypeArg && STypesUtil.hasInferenceVars(((TypeArg) sarg).getTypeArg())) return null;
+            args.add(sarg);
+        }
+        if (args.size() != w.staticParameters().size()) return null;
+        return new GenericCover(a, w, args);
     }
 
     /* For a call that names one declaration d of an api, without static arguments: the

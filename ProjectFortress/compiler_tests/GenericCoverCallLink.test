@@ -1,0 +1,3 @@
+# The program that calls an api declaration covered by the api's generic declaration links.
+tests=GenericCoverCall
+link
