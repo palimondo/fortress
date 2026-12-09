@@ -1280,6 +1280,31 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     }
 
     /*
+     * The declarations of a bridge's candidates in the order of their places, file then line
+     * then column, and then of the types that provide them, as the checker takes a tie's
+     * candidates: so that where two candidates tie, the bridge that a compile writes follows
+     * the source, and no identity hash of the JVM, which orders the set that holds them.
+     */
+    private static List<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> byPlace(Iterable<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> decls) {
+        List<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> out = new ArrayList<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>();
+        for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> d : decls) out.add(d);
+        Collections.sort(out, PLACE_ORDER);
+        return out;
+    }
+
+    private static final Comparator<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> PLACE_ORDER = new Comparator<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>() {
+        public int compare(scala.Tuple3<Functional, StaticTypeReplacer, TraitType> a, scala.Tuple3<Functional, StaticTypeReplacer, TraitType> b) {
+            Span sa = a._1().getSpan();
+            Span sb = b._1().getSpan();
+            int c = sa.getFileName().compareTo(sb.getFileName());
+            if (c == 0) c = Integer.compare(sa.getBegin().getLine(), sb.getBegin().getLine());
+            if (c == 0) c = Integer.compare(sa.getBegin().column(), sb.getBegin().column());
+            if (c == 0) c = a._3().toString().compareTo(b._3().toString());
+            return c;
+        }
+    };
+
+    /*
      * For each declaration that an override of a type above the trait or object tt keeps tt
      * from inheriting, where tt's class does not inherit the bridge of the class of the type
      * that declares the override, as it does through its first supertrait: a method at the
@@ -1299,14 +1324,25 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         Set<Functional> bridged = Collections.newSetFromMap(new java.util.IdentityHashMap<Functional, Boolean>());
         Map<Functional, StaticTypeReplacer> instances = null;
         /* Each bridge where no method of the class has its name and descriptor (CodeGenClassWriter). */
+        /* Where two overrides keep one declaration from tt, the bridge goes to the first by place. */
+        List<scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType>> byPlaceHidden = new ArrayList<scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType>>(hidden);
+        Collections.sort(byPlaceHidden, new Comparator<scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType>>() {
+            public int compare(scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType> a, scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType> b) {
+                int c = PLACE_ORDER.compare(new scala.Tuple3<Functional, StaticTypeReplacer, TraitType>(a._1(), a._2(), a._3()),
+                                            new scala.Tuple3<Functional, StaticTypeReplacer, TraitType>(b._1(), b._2(), b._3()));
+                if (c == 0) c = PLACE_ORDER.compare(new scala.Tuple3<Functional, StaticTypeReplacer, TraitType>(a._4(), a._2(), a._5()),
+                                                    new scala.Tuple3<Functional, StaticTypeReplacer, TraitType>(b._4(), b._2(), b._5()));
+                return c;
+            }
+        });
         cw.startBridges();
-        for (scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType> t : hidden) {
+        for (scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType> t : byPlaceHidden) {
             if (typeAnalyzer.equiv(t._5(), tt) || viaFirst.contains(t._4()) || !bridged.add(t._1()))
                 continue;
             checkOverrideCompilable(t._1(), t._2(), t._4(), new OverloadingOracle(typeAnalyzer));
             if (instances == null) {
                 instances = new java.util.IdentityHashMap<Functional, StaticTypeReplacer>();
-                for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> m : STypesUtil.allMethods(tt, typeAnalyzer).secondSet())
+                for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> m : byPlace(STypesUtil.allMethods(tt, typeAnalyzer).secondSet()))
                     if (!instances.containsKey(m._1())) instances.put(m._1(), m._2());
             }
             StaticTypeReplacer overrideInstance = instances.get(t._4());
@@ -1349,7 +1385,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             byName.putItem(t._2().replaceIn(assoc.first()), t);
         }
         cw.startBridges();
-        for (Set<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> decls : byName.values()) {
+        for (Set<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> declSet : byName.values()) {
+            List<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> decls = byPlace(declSet);
             for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> d : decls) {
                 Functional df = d._1();
                 boolean generic = !df.staticParameters().isEmpty();
@@ -1438,7 +1475,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         int op = springBoardClass == null ? INVOKEVIRTUAL : INVOKEINTERFACE;
         Set<String> written = new HashSet<String>();
         cw.startBridges();
-        for (Set<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> decls : byName.values()) {
+        for (Set<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> declSet : byName.values()) {
+            List<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> decls = byPlace(declSet);
             for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> d : decls) {
                 Functional df = d._1();
                 if (df.parameters().size() != 1 || (viaFirst != null && viaFirst.contains(df))) continue;
@@ -1563,7 +1601,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             byName.putItem(t._2().replaceIn(assoc.first()), t);
         }
         cw.startBridges();
-        for (Set<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> decls : byName.values()) {
+        for (Set<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> declSet : byName.values()) {
+            List<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> decls = byPlace(declSet);
             for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> d : decls) {
                 Type dDomain = d._2().replaceInEverything(oa.getNoSelfDomainType(d._1()));
                 Type dRange = d._2().replaceInEverything(oa.getRangeType(d._1()));
