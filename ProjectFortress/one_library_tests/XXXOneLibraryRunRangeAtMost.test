@@ -1,0 +1,4 @@
+# The program that takes at most (2,1) elements of a rank-2 left range runs: today it dies after REACHED, since the call names BoundedRange's atMost, which the range's class answers by the abstract method.
+tests=XXXOneLibraryRunRangeAtMost
+run
+run_out_contains=REACHED
