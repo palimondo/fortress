@@ -303,10 +303,13 @@ public final class Coercions {
 
     /**
      * v converted to target by one of target's coercions, or null when none
-     * applies to v.  A tuple converts element by element.
+     * applies to v.  A tuple converts element by element, and an array
+     * literal's paste is built at target where target is the library's array
+     * of its rank, each numeral converting at the element type.
      */
     public static FValue coerce(FType target, FValue v) {
         if (target instanceof FTypeTuple) return coerceTuple((FTypeTuple) target, v);
+        if (v instanceof IUOTuple) return arrayAt(target, (IUOTuple) v);
         SingleFcn c = coercionFor(target, v);
         return c == null ? null : apply(c, target, v);
     }
