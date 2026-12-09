@@ -918,8 +918,8 @@ public class Evaluator extends EvaluatorBase<FValue> {
 
     /**
      * Whether loc is the call that this evaluator applies under its expected
-     * type; if so the expected type is set for the application, and
-     * restored by doneExpecting.
+     * type; if so the caller sets the expected type for the application
+     * (expectResult) and restores the one before it in a finally clause.
      */
     private boolean expecting(HasAt loc) {
         return expectedType != null && loc == expectedAt;
