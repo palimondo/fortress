@@ -1,2 +1,3 @@
-tests=XXXDispatchMethodArmRungG
+# An object's generic dotted method overloaded at a trait and at its subtrait links.
+tests=DispatchMethodArmRungG
 link

@@ -1,0 +1,3 @@
+# An object's own method beside an inherited generic one links.
+tests=XXXInheritedGenericBesidePlainMethod
+link

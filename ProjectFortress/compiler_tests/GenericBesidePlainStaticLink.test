@@ -1,2 +1,3 @@
-tests=XXXGenericBesidePlainStatic
+# A generic function beside a plain one at Any links.
+tests=GenericBesidePlainStatic
 link

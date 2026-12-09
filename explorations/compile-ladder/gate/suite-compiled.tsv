@@ -176,6 +176,7 @@ tests/RangeEmptyHashRungO.fss	one
 tests/RangeSizeRungO.fss	one
 tests/RangeTupleShiftWalk.fss	one
 tests/RationalTest.fss	one
+tests/ReplicaTest.fss	one
 tests/SequentialGeneratorMap.fss	one
 tests/ShouldRaiseNoExceptionWalk.fss	one
 tests/SignedAboveSignedRangeWalk.fss	one

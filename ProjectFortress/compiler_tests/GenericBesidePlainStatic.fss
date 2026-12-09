@@ -1,5 +1,5 @@
-(* One value through three static types: each call runs the generic declaration at X = Red, the plain declaration being less specific for a Tag[Red]; ledger R-496. *)
-component XXXGenericBesidePlainStatic
+(* One value through three static types: each call runs the generic declaration at X = Red, the plain declaration being less specific for a Tag[Red]. *)
+component GenericBesidePlainStatic
 export Executable
 
 trait Tag[\X\] end
@@ -22,7 +22,6 @@ run(): () = do
   a: Any = RedTag
   assert(name(grab(r)), "Marker[Red]", "an argument of static type RedTag gets the generic declaration")
   assert(name(grab(t)), "Marker[Red]", "an argument of static type Tag[Red] gets the generic declaration")
-  println("REACHED")
   assert(name(grab(a)), "Marker[Red]", "a Tag[Red] held as Any gets the generic declaration at X = Red")
   println("PASS")
 end

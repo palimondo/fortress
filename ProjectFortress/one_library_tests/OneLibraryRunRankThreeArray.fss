@@ -1,0 +1,14 @@
+(* Under the one library's selection, a rank-3 array loads, takes writes by t[p,i,j] := and reads them back by t.get((p,i,j)). *)
+component OneLibraryRunRankThreeArray
+export Executable
+
+run(): () = do
+  t = array3[\RR64,2,3,4\]()
+  for p <- seq(0#2), i <- seq(0#3), j <- seq(0#4) do t[p,i,j] := (100 p + 10 i + j).asRR64 end
+  assert(t.get((0,0,0)) = 0.0, "the element at (0,0,0)")
+  assert(t.get((1,2,3)) = 123.0, "the element at (1,2,3)")
+  assert(t.get((1,0,2)) = 102.0, "the element at (1,0,2)")
+  println("PASS")
+end
+
+end

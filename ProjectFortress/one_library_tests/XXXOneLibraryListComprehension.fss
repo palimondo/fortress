@@ -1,0 +1,15 @@
+(* Under the one library's selection, a list comprehension over two generators gives its body's values in the generators' order (comprehensions.tex, section "Comprehensions"). *)
+component XXXOneLibraryListComprehension
+import List.{...}
+export Executable
+
+run(): () = do
+  println("REACHED")
+  l: List[\ZZ32\] = <|[\ZZ32\] x + y | x <- seq(1#2), y <- seq(1#x) |>
+  assert(|l| = 3, "the comprehension's length")
+  assert(l[0] = 2, "its first element, 1 + 1")
+  assert(l[2] = 4, "its last element, 2 + 2")
+  println("PASS")
+end
+
+end

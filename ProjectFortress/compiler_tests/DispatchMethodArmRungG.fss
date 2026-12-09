@@ -1,5 +1,5 @@
-(* See explorations/compile-ladder/rung-generic-runtime/REPORT.md. *)
-component XXXDispatchMethodArmRungG
+(* An object's generic dotted method overloaded at a trait and at its subtrait runs the overload that the argument's run-time type fits, also where the two arms name or order their static parameters differently (overloading.tex, sections "Principles of Overloading" and "Overloading Resolution"). *)
+component DispatchMethodArmRungG
 export Executable
 
 trait Tag[\X\] end
@@ -22,6 +22,19 @@ object Kint
   grab[\X\](t: Sub[\X\]): Marker[\X\] = SubM[\X\]
 end
 
+trait Two[\A,B\] end
+trait SubTwo[\A,B\] extends Two[\A,B\] end
+object Red end
+object RedAndBlue extends SubTwo[\Red,Blue\] end
+trait Marker2[\A,B\] end
+object TwoM[\A,B\] extends Marker2[\A,B\] end
+object SubTwoM[\A,B\] extends Marker2[\A,B\] end
+
+object Kswap
+  pair[\A,B\](t: Two[\A,B\]): Marker2[\A,B\] = TwoM[\A,B\]
+  pair[\B,A\](t: SubTwo[\B,A\]): Marker2[\B,A\] = SubTwoM[\B,A\]
+end
+
 name(m: Any): String = typecase m of
     TagM[\Blue\] => "TagM[Blue]"
     SubM[\Blue\] => "SubM[Blue]"
@@ -30,14 +43,21 @@ name(m: Any): String = typecase m of
     else => "other"
   end
 
+name2(m: Any): String = typecase m of
+    SubTwoM[\Red,Blue\] => "SubTwoM[Red,Blue]"
+    TwoM[\Red,Blue\] => "TwoM[Red,Blue]"
+    else => "other"
+  end
+
 run(): () = do
-  println("REACHED")
   b2: Tag[\Blue\] = SubBlue
   assert(name(K.grab(b2)), "SubM[Blue]", "a generic dotted method's arm that names its parameter differently, Specification/basic/overloading.tex, sections \"Principles of Overloading\" and \"Overloading Resolution\"")
   b3: Tag[\Blue\] = TagBlue
   assert(name(K.grab(b3)), "TagM[Blue]", "Specification/basic/overloading.tex, sections \"Principles of Overloading\" and \"Overloading Resolution\"")
   t: Tag[\ZZ32\] = IntSub
   assert(name(Kint.grab(t)), "SubM[ZZ32]", "a generic dotted method's arm dispatched at ZZ32, Specification/basic/overloading.tex, sections \"Principles of Overloading\" and \"Overloading Resolution\"")
+  t2: Two[\Red,Blue\] = RedAndBlue
+  assert(name2(Kswap.pair(t2)), "SubTwoM[Red,Blue]", "a generic dotted method's arm that orders its static parameters differently")
   println("PASS")
 end
 

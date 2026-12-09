@@ -1,0 +1,5 @@
+# An object's method overloaded at a pair and at a string loads, and each call runs the overload that its argument fits.
+tests=OverloadedMethodTupleParameterCompiled
+link
+run
+run_out_contains=PASS

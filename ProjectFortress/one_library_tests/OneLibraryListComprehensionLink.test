@@ -1,0 +1,3 @@
+# A program that builds a list by a comprehension over two generators links under the one library's selection.
+tests=XXXOneLibraryListComprehension
+link

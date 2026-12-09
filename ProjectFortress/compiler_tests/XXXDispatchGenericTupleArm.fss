@@ -1,0 +1,21 @@
+(* A generic function whose one parameter is a pair, beside a plain one, runs at a pair that only dispatch reaches, where the dispatch method takes the pair as one value and where it takes the pair's elements (overloading.tex, section "Overloading Resolution"). *)
+component XXXDispatchGenericTupleArm
+export Executable
+
+g[\T extends Object\](p: (T, T)): String = "generic pair"
+g(x: Any): String = "any"
+f(t: (Any, Any)): String = "any pair"
+f[\T extends Object\](t: (T, T)): String = "generic pair"
+
+run(): () = do
+    p: Any = (1, 2)
+    n: Any = 5
+    q: (Any, Any) = (5, 6)
+    assert(g(n), "any", "a number at Any runs the plain declaration")
+    println("REACHED")
+    assert(g(p), "generic pair", "a pair at Any runs the generic declaration at a pair")
+    assert(f(q), "generic pair", "a pair of numbers at (Any, Any) runs the generic declaration at (T, T)")
+    println("PASS")
+end
+
+end

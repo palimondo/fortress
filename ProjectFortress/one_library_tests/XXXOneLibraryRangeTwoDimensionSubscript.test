@@ -1,0 +1,4 @@
+# A two-dimensional range subscripted by a pair reads its axes compiled, as walk does; today the run dies at the subscript, AbstractMethodError at Indexed's boxed subscript.
+tests=XXXOneLibraryRangeTwoDimensionSubscript
+run
+run_out_contains=REACHED

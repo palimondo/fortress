@@ -1,0 +1,4 @@
+# An object's own method beside an inherited generic one runs the inherited declaration where only it applies, compiled as walk does; today the run dies in the class loader, IndexOutOfBoundsException.
+tests=XXXInheritedGenericBesidePlainMethod
+run
+run_out_contains=REACHED

@@ -1,0 +1,4 @@
+# A generic function at a pair beside a plain one runs at a pair that only dispatch reaches, compiled as walk does; today the run dies at the generic arm's call, ClassCastException to the one-parameter arrow.
+tests=XXXDispatchGenericTupleArm
+run
+run_out_contains=REACHED

@@ -1448,7 +1448,15 @@ nameTemp + "\n" +
         TypeStructure[][] type_structures = new TypeStructure[l][];
         MultiMap[] spmaps = new MultiMap[l];
         TypeStructure[] return_type_structures = new TypeStructure[l];
-        
+        TupleType[] tuple_arms = new TupleType[l];
+        boolean[] element_arms = new boolean[l];
+        /* The number of JVM parameters of this dispatch method.  A member's parameter of a
+         * tuple type is its elements, one JVM parameter each, so a dispatch method whose
+         * descriptor is such a member's takes the elements; one whose members' parameter
+         * types join to another type takes the tuple as one value. */
+        int dispatchArgCount =
+            NamingCzar.parseArgs(Naming.mangleMethodSignature(getSignature(selfIndex()))).size();
+
         for (int i = 0; i < l; i++) {
             TaggedFunctionName f = functionsToCall[i];
             Functional eff = f.getF();
@@ -1464,9 +1472,24 @@ nameTemp + "\n" +
             return_type_structures[i] = makeTypeStructure(rt,null, 1, 0, staticParams, eff);
 
             // skip parameters -- no 'this' for ordinary functions
- 
-            if (parameters.size() == 1 &&
-                    oa.getDomainType(eff) instanceof TupleType) {
+
+            Type domain = oa.getDomainType(eff);
+            if (parameters.size() == 1 && domain instanceof TupleType
+                    && ((TupleType) domain).getElements().size() > 1 && dispatchArgCount == 1) {
+                /* The member's one parameter is a tuple.  Its own method takes the
+                 * tuple's elements, one JVM parameter each, but this dispatch
+                 * method takes the tuple as one value: the arm tests that value as
+                 * the tuple, and the call below passes its elements
+                 * (pushTupleElements). */
+                TupleType tt = (TupleType) domain;
+                if (atT != null) tt = (TupleType) atT.replaceIn(tt);
+                tuple_arms[i] = tt;
+                type_structures[i] = new TypeStructure[] {
+                    makeTypeStructure(tt, spmap, 1, parameters.size(), staticParams, eff) };
+            } else if (parameters.size() == 1 && domain instanceof TupleType) {
+                /* This dispatch method takes the tuple's elements: the arm tests
+                 * each at its argument's local, as the call below loads it. */
+                element_arms[i] = true;
                 TupleType tt = (TupleType) oa.getDomainType(eff);
                 List<Type> tl = tt.getElements();
                 int storeAtIndex = tl.size() ; // DRC back this out + firstArgIndex;
@@ -1524,7 +1547,7 @@ nameTemp + "\n" +
             // in the inference even if the firstArgIndex is 1 so that we can include it in inference
             // and dispatch
             //KBN-WIP is there a cleaner way to do this?
-            int offset = (f_type_structures.length == specificDispatchOrder[i].getParameters().size()) ? 
+            int offset = (element_arms[i] || f_type_structures.length == specificDispatchOrder[i].getParameters().size()) ?
                     firstArgIndex : 0; 
 
             for (int j = 0; j < f_type_structures.length; j++) {
@@ -1879,6 +1902,8 @@ nameTemp + "\n" +
                     if (j != selfIndex()) {
                         mv.visitVarInsn(Opcodes.ALOAD, argumentLocal(j, firstArgIndex));
                         InstantiatingClassloader.generalizedCastTo(mv, f_type_structures[j].fullname);
+                        if (tuple_arms[i] != null)
+                            pushTupleElements(mv, tuple_arms[i], f_type_structures[j].fullname);
                     }
                 }
            
@@ -1900,6 +1925,24 @@ nameTemp + "\n" +
 
             if (lookahead != null)
                 mv.visitLabel(lookahead);
+        }
+    }
+
+    /*
+     * Replaces the tuple of the type tuple on the stack, cast to its interface owner,
+     * by its elements, in order, each of its element type: the JVM parameters of a
+     * member's method whose one parameter is a tuple.
+     */
+    private void pushTupleElements(MethodVisitor mv, TupleType tuple, String owner) {
+        List<Type> elements = tuple.getElements();
+        int n = elements.size();
+        for (int k = 0; k < n; k++) {
+            Type t = elements.get(k);
+            String m = InstantiatingClassloader.TUPLE_TYPED_ELT_PFX + (k + Naming.TUPLE_ORIGIN);
+            if (k < n-1) mv.visitInsn(Opcodes.DUP);
+            mv.visitMethodInsn(Opcodes.INVOKEINTERFACE, owner, m, "()" + NamingCzar.jvmBoxedTypeDesc(t, ifNone));
+            InstantiatingClassloader.generalizedCastTo(mv, NamingCzar.jvmBoxedTypeName(t, ifNone));
+            if (k < n-1) mv.visitInsn(Opcodes.SWAP);
         }
     }
 
@@ -2044,10 +2087,11 @@ nameTemp + "\n" +
 
     /**
      * Where this dispatcher's declared range is one of its static parameters and the
-     * arm f declares another return type, casts the arm's result to the range.  The
-     * Return Type Rule makes the result a value of the range at every instance at
-     * which the arm is reached; the JVM's verifier, which reads the arm's declared
-     * return type, is told so.
+     * arm f declares another return type, or where f's declared return type names f's
+     * own static parameters, which no class of this dispatcher names, casts the arm's
+     * result to the range.  The Return Type Rule makes the result a value of the range
+     * at every instance at which the arm is reached; the JVM's verifier, which reads
+     * the arm's declared return type, is told so.
      */
     private void castArmResultToRange(MethodVisitor mv, TaggedFunctionName f) {
         if (armResultIsCastToRange(f))
@@ -2059,9 +2103,28 @@ nameTemp + "\n" +
         if (principalMember == null || f == principalMember) return false;
         Type range = principalMember.getReturnType();
         Type f_return = f.getReturnType();
-        if (!(range instanceof VarType) || f_return instanceof BottomType) return false;
+        if (f_return instanceof BottomType) return false;
+        if (!(range instanceof VarType))
+            return namesStaticParameter(f_return, f.getF().staticParameters());
         return !(f_return instanceof VarType
                  && ((VarType) f_return).getName().getText().equals(((VarType) range).getName().getText()));
+    }
+
+    /** Whether the type t names one of the static parameters sps, as a type or as a size. */
+    private static boolean namesStaticParameter(Type t, List<StaticParam> sps) {
+        if (sps == null || sps.isEmpty()) return false;
+        final Set<String> names = new HashSet<String>();
+        for (StaticParam sp : sps) names.add(sp.getName().getText());
+        final boolean[] found = { false };
+        t.accept(new com.sun.fortress.nodes.NodeDepthFirstVisitor_void() {
+            @Override public void forVarType(VarType v) {
+                if (names.contains(v.getName().getText())) found[0] = true;
+            }
+            @Override public void forIntRef(IntRef r) {
+                if (names.contains(r.getName().getText())) found[0] = true;
+            }
+        });
+        return found[0];
     }
 
     /**

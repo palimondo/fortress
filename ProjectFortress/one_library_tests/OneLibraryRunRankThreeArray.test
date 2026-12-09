@@ -1,0 +1,5 @@
+# A program that writes a rank-3 array by t[p,i,j] := and reads it by t.get((p,i,j)) compiles under the one library's selection, loads its class and reads what it wrote.
+tests=OneLibraryRunRankThreeArray
+compile
+run
+run_out_contains=PASS

@@ -1,0 +1,5 @@
+# A generic function beside a plain one at Any runs at the instance that the argument fixes, also where the argument's static type is Any.
+tests=GenericBesidePlainStatic
+link
+run
+run_out_contains=PASS
