@@ -1,0 +1,17 @@
+component XXXPlainInsideTraitMethodRefusedWalk
+export Executable
+
+(* A top-level function over an object, beside the functional method of the object's trait, is more specific than the functional method, a static error that walk refuses at load (components/source-code.tex, section "Import Statements"). *)
+
+trait Plain
+    hop(self): ZZ32 = 1
+end
+object Pl extends Plain end
+
+hop(x: Pl): ZZ32 = 2
+
+run(): () = do
+    println(hop(Pl))
+  end
+
+end

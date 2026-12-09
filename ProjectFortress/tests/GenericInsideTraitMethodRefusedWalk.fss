@@ -1,0 +1,23 @@
+component GenericInsideTraitMethodRefusedWalk
+export Executable
+
+(* A generic top-level function over Sub[T] and T inside the declared domain of a functional method of a self-typed generic trait is more specific than the functional method, a static error that walk refuses at load (components/source-code.tex, section "Import Statements"). *)
+
+trait AddG[\T extends AddG[\T\]\]
+    opr PLUS(self, other: T): T
+end
+trait Sub[\T extends AddG[\T\]\] extends AddG[\T\] end
+object Wg(n: ZZ32) extends Sub[\Wg\]
+    opr PLUS(self, other: Wg): Wg = Wg(n + other.n)
+end
+object Vg(n: ZZ32) extends AddG[\Vg\]
+    opr PLUS(self, other: Vg): Vg = Vg(n + other.n + 100)
+end
+
+opr PLUS[\T extends AddG[\T\]\](x: Sub[\T\], y: T): T = y
+
+run(): () = do
+    println((Wg(1) PLUS Wg(2)).n)
+  end
+
+end

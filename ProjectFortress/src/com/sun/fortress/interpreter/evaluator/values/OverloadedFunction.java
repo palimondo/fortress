@@ -969,14 +969,41 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
      * trait's static parameters standing for the method's own, renamed apart
      * from gen's (Apart).  swapped: meth is the first of the pair as the
      * check met it, so a Return Type Rule reading is turned to that order.
+     * A top-level gen whose declared domain lies strictly inside meth's,
+     * which the three rules do not refuse, is refused: no top-level
+     * function may be more specific than a functional method
+     * (Specification/basic/components/source-code.tex, section "Import
+     * Statements"), also within one component.
      */
     static private DomainReading traitMethodPairValid(Overload gen, Overload meth, Collection<Overload> all,
                                                       boolean swapped) {
         DomainReading read = genericPairValid(gen, meth, all);
+        if ((read == DomainReading.VALID || read == DomainReading.NOT_READ)
+            && gen.getFn() instanceof FGenericFunction && topLevelInsideMethod(gen, meth)) {
+            return DomainReading.TOP_LEVEL_INSIDE_METHOD;
+        }
         if (!swapped) return read;
         if (read == DomainReading.FIRST_RETURN_TYPE) return DomainReading.SECOND_RETURN_TYPE;
         if (read == DomainReading.SECOND_RETURN_TYPE) return DomainReading.FIRST_RETURN_TYPE;
         return read;
+    }
+
+    /**
+     * The declared domain of the top-level own generic gen lies strictly
+     * inside that of the functional method meth of a generic trait: an
+     * instance of meth holds gen's declared domain, and no instance of gen
+     * holds meth's.
+     */
+    static private boolean topLevelInsideMethod(Overload gen, Overload meth) {
+        List<FType> dg = gen.getParams();
+        List<FType> dm = meth.getParams();
+        if (hasRest(dg) || hasRest(dm) || dg.size() != dm.size()) return false;
+        try {
+            return instanceHolding(meth.getFn(), dg, true) != null && instanceHolding(gen.getFn(), dm, true) == null;
+        }
+        catch (FortressException ex) {
+            return false;
+        }
     }
 
     /**
@@ -1021,7 +1048,7 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
      * parameter-by-parameter check's refusal and its message.
      */
     enum DomainReading {
-        VALID, NO_DUPLICATES, FIRST_RETURN_TYPE, SECOND_RETURN_TYPE, MEET, NOT_READ;
+        VALID, NO_DUPLICATES, FIRST_RETURN_TYPE, SECOND_RETURN_TYPE, MEET, TOP_LEVEL_INSIDE_METHOD, NOT_READ;
 
         static DomainReading returnTypeRule(boolean firstInside) {
             return firstInside ? FIRST_RETURN_TYPE : SECOND_RETURN_TYPE;
@@ -1048,6 +1075,9 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
                                 " fails the Meet Rule: neither is found to be more specific than the other",
                                 " or to exclude it, and no declaration is found that is more specific than both",
                                 " and applies to every call to which both apply");
+            case TOP_LEVEL_INSIDE_METHOD:
+                return errorMsg("Overloading of ", o1, " and ", o2,
+                                " fails: the top-level function is more specific than the functional method");
             default:
                 return bug("No rule refuses a pair read " + read);
         }
