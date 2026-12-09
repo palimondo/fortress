@@ -53,12 +53,30 @@ object Window⟦nat r, nat c⟧(base: Array⟦RR64,ZZ32⟧, off: ZZ32) extends R
 end
 window⟦nat r, nat c⟧(v: Array⟦RR64,ZZ32⟧): Window⟦r,c⟧ = Window⟦r,c⟧(v, 0)
 
-(* ------------------------------------------------------- rearrangement ---- *)
-(* the elements of m, row by row, as an r by c matrix *)
-reshape⟦nat r, nat c⟧(m: Array⟦RR64,(ZZ32,ZZ32)⟧): Matrix⟦RR64,r,c⟧ = do
-    (_, w) = m.bounds.upper
-    tabulatedMatrix⟦RR64,r,c⟧(fn (i, j) ⇒ m[(i c + j) DIV (w + 1), (i c + j) MOD (w + 1)])
+(* ----------------------------------------------- block-diagonal matrices -- *)
+(* p blocks of r by c, those down the diagonal of a p r by p c matrix that is
+   zero elsewhere; m holds them one under another.  The sum, the quotient by a
+   number, the product, the transpose and the row lift go block by block. *)
+object Blocks⟦nat p, nat r, nat c⟧(m: Matrix⟦RR64,p r,c⟧)
+    opr +(self, b: Blocks⟦p,r,c⟧): Blocks⟦p,r,c⟧ = Blocks⟦p,r,c⟧(m + b.m)
+    opr /(self, x: RR64): Blocks⟦p,r,c⟧ = Blocks⟦p,r,c⟧(m / x)
+    opr juxtaposition⟦nat e⟧(self, b: Blocks⟦p,c,e⟧): Blocks⟦p,r,e⟧ = Blocks⟦p,r,e⟧(tabulatedMatrix⟦RR64,p r,e⟧(fn (i, j) ⇒
+        do s: RR64 := 0; for l ← seq(0#c) do s += m[i,l] b.m[(i ÷ r) c + l, j] end; s end))
+    opr (self)^T: Blocks⟦p,c,r⟧ = Blocks⟦p,c,r⟧(tabulatedMatrix⟦RR64,p c,r⟧(fn (i, j) ⇒ m[(i ÷ c) r + j, i MOD c]))
+    (* the blocks side by side, w ÷ c to a row of blocks, as one matrix of a by w *)
+    whole⟦nat a, nat w⟧(): Matrix⟦RR64,a,w⟧ =
+        tabulatedMatrix⟦RR64,a,w⟧(fn (i, j) ⇒ m[((i ÷ r) (w ÷ c) + j ÷ c) r + (i MOD r), j MOD c])
+end
+(* the blocks of r by c of a matrix, row of blocks by row of blocks *)
+blocks⟦nat p, nat r, nat c⟧(a: Array⟦RR64,(ZZ32,ZZ32)⟧): Blocks⟦p,r,c⟧ = do
+    (_, w) = a.bounds.upper; q = (w + 1) ÷ c
+    Blocks⟦p,r,c⟧(tabulatedMatrix⟦RR64,p r,c⟧(fn (i, j) ⇒ a[((i ÷ r) ÷ q) r + (i MOD r), ((i ÷ r) MOD q) c + j]))
   end
+rows⟦nat p, nat r, nat c⟧(f: Vector⟦RR64,c⟧ → Vector⟦RR64,c⟧, a: Blocks⟦p,r,c⟧): Blocks⟦p,r,c⟧ = Blocks⟦p,r,c⟧(rows(f, a.m))
+rows⟦nat p, nat r, nat c⟧(f: (Vector⟦RR64,c⟧, Vector⟦RR64,c⟧) → Vector⟦RR64,c⟧, a: Blocks⟦p,r,c⟧, b: Blocks⟦p,r,c⟧): Blocks⟦p,r,c⟧ =
+    Blocks⟦p,r,c⟧(rows(f, a.m, b.m))
+
+(* ------------------------------------------------------- rearrangement ---- *)
 (* the matrices' elements, row by row and in order, as one vector of size s *)
 flat⟦nat s⟧(ms: Array⟦RR64,(ZZ32,ZZ32)⟧...): Vector⟦RR64,s⟧ = do
     out = vector⟦RR64,s⟧()

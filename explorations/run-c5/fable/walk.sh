@@ -1,9 +1,11 @@
 #!/bin/bash
-# walk.sh <tree> <form folder> [<program>]: runs <program>.fss (MicroGptQuick by default; MicroGpt for the five
-# training steps) under walk on <tree>, from a scratch folder laid out as explorations/run-c4/src is: the library
-# candidate (lib/), the model and its data from <form folder> (src/ or short/), the quick check (check/), C4's six
-# files and C5's AdamC4 shim beside each other, with ../../apl and ../../run-c reaching the tree's weights, corpus
-# and goldens. A fresh private caches folder each run. Output to <tree>/tmp/c5f/<form>/<program>.txt, ended by rc=.
+# walk.sh <tree> <form folder> [<program>]: runs <program>.fss (MicroGptQuick by default, the 7 checks against the
+# goldens; MicroGptAgainstC4 for the 14 checks beside C4 on the same inputs; MicroGpt for the five training steps)
+# under walk on <tree>, from a scratch folder laid out as explorations/run-c4/src is: the library candidate (lib/),
+# the model and its data from <form folder> (src/, or the short form expanded by expand.py), the two checks
+# (check/), C4's files and C5's AdamC4 shim beside each other, with ../../apl and ../../run-c reaching the tree's
+# weights, corpus and goldens. A fresh private caches folder each run. Output to <tree>/tmp/c5f/<form>/<program>.txt,
+# ended by rc=.  The running form's MicroGptQuick also runs in place: explorations/coordinator/tools/mg-run.sh.
 T=$(cd "$1" && pwd) || exit 2; HERE=$(cd "$(dirname "$0")" && pwd)
 F=$(cd "${2:-$HERE/src}" && pwd) || exit 2; P=${3:-MicroGptQuick}
 R=$T/tmp/c5f/$(basename "$F"); S=$R/w/src; rm -rf "$S"; mkdir -p "$S"

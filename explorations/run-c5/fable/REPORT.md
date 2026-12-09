@@ -2,6 +2,8 @@
 
 # C5 with Fable: report
 
+**Changed after this report** (`fast-2026-12-08.md`, the same day): the heads are block-diagonal matrices, so the attention does C4's work; the quick check, `check/MicroGptQuick.fss`, is 7 checks in the shape of C4's, and the 14 checks beside C4 are `check/MicroGptAgainstC4.fss`. The sizes, the text of the attention and the check that this report gives are those of `7a1128872f`.
+
 **In short.**
 
 - **What is here.** One microGPT, in `explorations/run-c5/fable/`, in two forms. The short form (`short/`) is the text that the language should allow. The running form (`src/`) is what walk runs and the compiled checker accepts against the one library. Both stand on one library candidate, `lib/ArrayAlgebra`.

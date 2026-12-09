@@ -33,11 +33,11 @@ object Gpt⟦nat d, nat n, nat H, nat c, nat V⟧()
         wte = window⟦V,d⟧(θ); wpe = wte.next⟦n,d⟧(); lm = wpe.next⟦V,d⟧()
         wq = lm.next⟦d,d⟧(); wk = wq.next⟦d,d⟧(); wv = wk.next⟦d,d⟧(); wo = wv.next⟦d,d⟧()
         f1 = wo.next⟦4 d,d⟧(); f2 = f1.next⟦d,4 d⟧()
-        (* the heads: a row of d is H rows of c, and back; a row attends to the
-           rows of its own head and document, itself and the earlier ones *)
-        h(m: Matrix⟦RR64,B n,d⟧) = reshape⟦B n H,c⟧(m); u(m: Matrix⟦RR64,B n H,c⟧) = reshape⟦B n,d⟧(m)
-        mask = tabulatedMatrix⟦RR64,B n H,B n H⟧(fn (i, j) ⇒
-            if (j ≤ i) ∧ ((i - j) MOD H = 0) ∧ (i ÷ (n H) = j ÷ (n H)) then 0.0 else -(10.0^10) end)
+        (* the heads: the B H blocks of n by c of a matrix of B n by d, the blocks
+           of a block-diagonal matrix, and back; the mask keeps a row of a block
+           to itself and the rows before it *)
+        h(m: Matrix⟦RR64,B n,d⟧) = blocks⟦B H,n,c⟧(m); u(m: Blocks⟦B H,n,c⟧) = m.whole⟦B n,d⟧()
+        mask = Blocks⟦B H,n,n⟧(tabulatedMatrix⟦RR64,B H n,n⟧(fn (i, j) ⇒ if j ≤ i MOD n then 0.0 else -(10.0^10) end))
         (* forward *)
         x = tok wte + pos wpe; xp = rows(rmsn, x); x1 = rows(rmsn, xp)
         (q, k, v) = (h(x1 wq^T), h(x1 wk^T), h(x1 wv^T))

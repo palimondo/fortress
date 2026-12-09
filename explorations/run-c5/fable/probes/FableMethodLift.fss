@@ -1,0 +1,21 @@
+(* FableMethodLift -- a generic function given where a functional method of a generic object takes a function
+   of the object's size: app(half, b).  The same lift as a top-level generic function, lift(half, b), checks.
+   FORTRESS_LIBRARY=one bin/fortress typecheck: 'Could not check call to function app - (Vector[\RR64,n\]->
+   Vector[\RR64,n\], Box[\n\])->Box[\n\] is not applicable to an argument of type (Vector[\RR64,n\]->
+   Vector[\RR64,n\], Box[\3\])', at the call of app.  bin/fortress (walk) runs both.
+   This is why ArrayAlgebra's row lifts for Blocks (../lib) are top-level functions, where its sum, quotient,
+   product and transpose are functional methods. *)
+component FableMethodLift
+export Executable
+
+half⟦nat n⟧(v: Vector⟦RR64,n⟧): Vector⟦RR64,n⟧ = 0.5 v
+object Box⟦nat n⟧(v: Vector⟦RR64,n⟧)
+    app(f: Vector⟦RR64,n⟧ → Vector⟦RR64,n⟧, self): Box⟦n⟧ = Box⟦n⟧(f(v))
+end
+lift⟦nat n⟧(f: Vector⟦RR64,n⟧ → Vector⟦RR64,n⟧, b: Box⟦n⟧): Box⟦n⟧ = Box⟦n⟧(f(b.v))
+run() = do
+    b = Box⟦3⟧(tabulatedVector⟦RR64,3⟧(fn i ⇒ 1.0 + i))
+    assert(lift(half, b).v[2], 1.5, "the function")
+    assert(app(half, b).v[2], 1.5, "the method")
+  end
+end

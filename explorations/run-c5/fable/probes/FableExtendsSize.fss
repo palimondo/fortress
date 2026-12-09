@@ -1,0 +1,22 @@
+(* FableExtendsSize -- an object whose extends clause writes arithmetic on its own sizes, and a function with
+   one declaration for the object and one for the trait it extends: p blocks of r are a thing of size p r.
+   bin/fortress (walk): refused at load, 'IntExpr p evaluated to p (instead of IntNat)', at the p of the
+   extends clause, in the context of the first declaration of kind.  Without the two declarations of kind the
+   object loads and its size is 6.  FORTRESS_LIBRARY=one bin/fortress typecheck accepts the component.
+   This kept ArrayAlgebra's Blocks (../lib) from extending a Matrix of p r by p c: the candidate declares the
+   row lifts for a Matrix and for Blocks. *)
+component FableExtendsSize
+export Executable
+
+trait Sized⟦nat n⟧
+    size(): ZZ32 = n
+end
+object Blocks⟦nat p, nat r⟧() extends Sized⟦p r⟧ end
+kind⟦nat n⟧(x: Sized⟦n⟧): String = "sized"
+kind⟦nat p, nat r⟧(x: Blocks⟦p,r⟧): String = "blocks"
+run() = do
+    b = Blocks⟦2,3⟧()
+    assert(b.size(), 6, "2 blocks of 3")
+    assert(kind(b), "blocks", "the more specific declaration")
+  end
+end

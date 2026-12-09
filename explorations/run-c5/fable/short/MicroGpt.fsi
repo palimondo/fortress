@@ -1,8 +1,10 @@
 (* MicroGpt -- microGPT in Fortress (explorations/run-c5/fable): the sizes are
    the static parameters of Gpt, written once by the call that makes it. *)
 api MicroGpt
+import MicroGptData.{...}
 
 object Gpt⟦nat d, nat n, nat H, nat c, nat V⟧()
+    docs: Corpus⟦n,V⟧
     (* the weights as loaded: one vector, the nine matrices in order *)
     θ0(): RR64^(2 V d + n d + 12 d d)
     (* the loss of the documents b at the weights θ, and its gradient, laid out as θ is *)
