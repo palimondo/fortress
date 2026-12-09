@@ -147,6 +147,11 @@ public class IntegerLiteralFoldingVisitor extends NodeUpdateVisitor {
 		                             ref.getOverloadingType());
 	}
 
+	/** Whether the expression is a literal, or a form that a fold makes for one exact constant. */
+	public static boolean isConstant(Expr e) {
+		return e instanceof LiteralExpr || constantOf(e) != null;
+	}
+
 	/** The exact value of a numeral, or of a form a fold makes; null for any other expression. */
 	private static Constant constantOf(Expr e) {
 		if (e instanceof IntLiteralExpr)

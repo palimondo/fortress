@@ -1,10 +1,24 @@
-(* Today's behaviour, on which the specification is silent: char of a negative code point or one past U+10FFFF answers a Char that holds it, with no exception. *)
+(* char raises IntegerOverflow for a code point outside 0 to 1114111, as the compiler's prelude's makeCharacter does, and answers a Char at both ends of the range. *)
 component CharCodePointOutOfRangeWalk
 export Executable
 
+overflows(n: ZZ32): Boolean =
+  try
+    ignore(char(n))
+    false
+  catch e
+    IntegerOverflow => true
+  end
+
 run():() = do
-  assert(char(-1).codePoint, -1, "char(-1).codePoint")
-  assert(char(1114112).codePoint, 1114112, "char(1114112).codePoint")
+  below: ZZ32 = -1
+  past: ZZ32 = 1114112
+  low: ZZ32 = 0
+  top: ZZ32 = 1114111
+  assert(overflows(below), true, "char(-1) raises IntegerOverflow")
+  assert(overflows(past), true, "char(1114112) raises IntegerOverflow")
+  assert(char(low).codePoint, 0, "char(0).codePoint")
+  assert(char(top).codePoint, 1114111, "char(1114111).codePoint")
 end
 
 end

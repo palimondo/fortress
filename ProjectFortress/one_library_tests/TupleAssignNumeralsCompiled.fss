@@ -1,0 +1,24 @@
+(* A tuple assignment converts each numeral at its variable's declared type, as a single assignment does: 1 at RR64 and 0.5 at QQ, 2 at NN32, -0.5 at RR32 and 2 + 3 at NN32. *)
+component TupleAssignNumeralsCompiled
+export Executable
+
+run(): () = do
+  var c: RR64 = 0.0
+  var d: QQ = 0
+  (c, d) := (1, 0.5)
+  assert(c = 1.0, "1 assigned at RR64 in a tuple assignment")
+  assert(d = 1/2, "0.5 assigned at QQ in a tuple assignment")
+  var m: ZZ32 = 0
+  var n: NN32 = 0
+  (m, n) := (1, 2)
+  assert(m = 1, "1 assigned at ZZ32 in a tuple assignment")
+  assert(n = 2, "2 assigned at NN32 in a tuple assignment")
+  var e: RR32 = 0
+  var f: NN32 = 0
+  (e, f) := (-0.5, 2 + 3)
+  assert(e.asRR64 = -0.5, "-0.5 assigned at RR32 in a tuple assignment")
+  assert(f = 5, "2 + 3 assigned at NN32 in a tuple assignment")
+  println("PASS")
+end
+
+end

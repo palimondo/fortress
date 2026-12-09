@@ -105,10 +105,31 @@ class AssignmentAndSubscriptDesugarer extends Walker {
       val (lvaluess, exprss) = temp1.unzip
       val (lvalues, exprs) = (lvaluess.flatten, exprss.flatten)
       val (exprlvalues, accesses, assignments) = temp2.unzip3
+      // Where a plain tuple assignment's right-hand side is a tuple expression, an element
+      // that the numeral fold makes one constant, a numeral among them, is assigned to its
+      // variable directly, as a single assignment is, so that it converts at the variable's
+      // type; the other elements keep their temporaries.
+      val direct: List[Option[Expr]] = rhs match {
+        case STupleExpr(_, elements, None, Nil, _) if !isCompound && elements.size == lhses.size =>
+          elements.map(e => if (readsNoVariable(e)) Some(e) else None)
+        case _ => lhses.map(_ => None)
+      }
+      val kept = direct.zip(exprlvalues.zip(assignments)).map {
+        case (Some(e), (_, assignment)) =>
+          (None, EF.makeAssignment(assnSpan, assignment.asInstanceOf[Assignment].getLhs.get(0), e))
+        case (None, (lvalue, assignment)) => (Some(lvalue), assignment)
+      }
+      val keptLValues = kept.flatMap(_._1)
+      val newAssignments = kept.map(_._2)
       val newRhs = (if (isCompound)
 	  EF.makeOpExpr(assnSpan, op.get, EF.makeMaybeTupleExpr(assnSpan, accesses), rhs)
-	  else rhs)
-      val body = EF.makeLocalVarDecl(assnSpan, exprlvalues, newRhs, EF.makeBlock(assnSpan, assignments))
+	  else rhs match {
+            case STupleExpr(_, elements, None, Nil, _) if direct.exists(_.isDefined) =>
+              EF.makeMaybeTupleExpr(assnSpan, direct.zip(elements).filter(_._1.isEmpty).map(_._2))
+            case _ => rhs
+          })
+      val block = EF.makeBlock(assnSpan, newAssignments)
+      val body = if (keptLValues.isEmpty) block else EF.makeLocalVarDecl(assnSpan, keptLValues, newRhs, block)
       if (exprs.size == 0) body else {
 	  EF.makeLocalVarDecl(assnSpan, lvalues, EF.makeMaybeTupleExpr(assnSpan, exprs), body)
       }
@@ -122,6 +143,15 @@ class AssignmentAndSubscriptDesugarer extends Walker {
 	case _ => assn
       }
     }
+  }
+
+  // An expression that neither raises nor reads a variable, so that it may wait for its assignment:
+  // a literal, or an operator on literals that the numeral fold makes one constant. An operator that
+  // the fold leaves, as a division by zero or a program's own operator, runs before any assignment.
+  def readsNoVariable(e: Expr): Boolean = e match {
+    case _: LiteralExpr => true
+    case o: OpExpr => IntegerLiteralFoldingVisitor.isConstant(o.accept(new IntegerLiteralFoldingVisitor()).asInstanceOf[Expr])
+    case _ => false
   }
 
   // Analyze one LHS of a (possibly tuple) assignment statement.

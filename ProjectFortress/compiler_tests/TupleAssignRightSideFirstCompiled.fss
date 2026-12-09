@@ -1,0 +1,24 @@
+(* A tuple assignment evaluates its whole right-hand side before it assigns, also an operator on numerals: a raise assigns nothing, and an operator reads a variable before its assignment (expressions/bindings.tex, section "Assignments"). *)
+component TupleAssignRightSideFirstCompiled
+export Executable
+
+var counter: ZZ32 = 0
+
+opr BUMP(a: ZZ32, b: ZZ32): ZZ32 = counter + a + b
+
+run():() = do
+  var x: ZZ32 = 0
+  var y: ZZ32 = 0
+  try
+    (x, y) := (5, 1 DIV 0)
+  catch e
+    DivisionByZero => ()
+  end
+  assert(x, 0, "a raise in the right-hand side assigns no variable")
+  (counter, y) := (10, 1 BUMP 2)
+  assert(y, 3, "an operator on numerals reads a variable before the assignment")
+  assert(counter, 10, "the variable beside it is assigned")
+  println("PASS")
+end
+
+end

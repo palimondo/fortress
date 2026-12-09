@@ -30,6 +30,7 @@ tests/BooleanEquivalenceWalk.fss	one
 tests/BooleanOplusNandNorMajorityWalk.fss	one
 tests/BooleanOps.fss	one
 tests/BuiltinBound.fss	prelude
+tests/CastErrorUncheckedWalk.fss	one
 tests/CharAsStringSupplementaryWalk.fss	one
 tests/CharCodePointOutOfRangeWalk.fss	one
 tests/CharExprStringReadBack.fss	one

@@ -2061,13 +2061,13 @@ object MatchFailure extends UncheckedException
     getter asString(): String = "Match failure"
 end
 
+object CastError extends UncheckedException
+    getter asString(): String = "Cast error"
+end
+
 (* Checked Exceptions *)
 
 trait CheckedException extends Exception excludes UncheckedException
-end
-
-object CastError extends CheckedException
-    getter asString(): String = "Cast error"
 end
 
 object IOFailure extends CheckedException

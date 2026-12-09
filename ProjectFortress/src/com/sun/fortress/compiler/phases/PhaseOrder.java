@@ -110,6 +110,7 @@ public enum PhaseOrder {
         DISAMBIGUATE,
         GRAMMAR,
         PRETYPECHECKDESUGAR,
+        INTEGERLITERALFOLDING,
         TYPECHECK
     };
      
@@ -118,6 +119,7 @@ public enum PhaseOrder {
          DISAMBIGUATE,
          GRAMMAR,
          PRETYPECHECKDESUGAR,
+         INTEGERLITERALFOLDING,
          TYPECHECK,
          DESUGAR,
      };

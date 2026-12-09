@@ -21173,3 +21173,15 @@ note added
 rewritten
 
 | 340 | a `typecase` that is a function's or method's body, its integer-literal clause values coerced to the declared `ZZ32`, crashes the code generator: 'Error trying to close method scope' | NEGATIVE-VERIFIED | implementation gap (codegen) | `Specification-1.0-frozen/basic/expressions/typecase.tex:53-55, 110-111`, "Typecase Expressions" | `ProjectFortress/compiler_tests/XXXTypecaseBodyCoerceRungG.test` | ours (the `Maybe` fork's inference probe) | siblings: R-498, R-526. Two paths reach the coercion at unlike stacks; ASM's `Frame.merge` fails. Workaround: `do … end` around it. Same crash (walk runs all but the last): an `if` argument coerced to an overloaded method's parameter; a size read in a clause; a named tuple clause spread into a call (`XXXTupleClauseSpreadRungG`); `r = try … end` then `r = -1` (`XXXTryCompareCoerceRungE`); a numeral-valued `try` operand (R-526); a `ZZ32` function's `try` body with a numeral `catch` value; a `label` block whose value joins a numeral with a `ZZ32` (`XXXLabelNumeralValueCompiled`; P-50 gives the numeral the label's type; kin: R-1014, R-1030, R-1043; bind it first). full text: history, R-340 |
+
+### Row 1318
+
+rewritten
+
+| 1318 | on both paths a tuple assignment converts no numeral at its variables' types: `(c, d) := (1, 0.5)` for `var d: QQ` is refused, 'Type mismatch assigning 0.5:RR64 ...' under walk and 'Could not assign an expression of type RR64 to variable d of type QQ.' compiled; also at `NN32` | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/expressions/bindings.tex`, "Assignments" | `explorations/reviews/numeral-places-audit/walk/NpTupleAssign.fss` | numeral places audit | The desugaring before name binding, which both paths run, rewrites `(c, d) := e` as an untyped tuple binding of `e` to temporaries and one assignment each (`compiler/desugarer/PreDisambiguationDesugaringVisitor.java:531-546`, at 0c906b96d7), so each numeral takes its default at the binding. A single assignment converts: `q := 0.5`. Workaround: one assignment for each variable. |
+
+### Row 1274
+
+rewritten
+
+| 1274 | `tests/ArrayListQuick.fss:163-168` is ill-typed under the static rules, which walk does not check: it binds `testStr \|\| testLens`, an `AnyList`, at `List[\Object\]`, and calls `drop` on `AnyList` values, which `AnyList` does not declare, so the compiled checker refuses the program | NEGATIVE-VERIFIED | library bug (tests) | `basic/variables.tex`, "Local Variable Declarations" | `ProjectFortress/tests/ArrayListQuick.fss` | climb batch 38 rung G | `List[\String\] \|\| List[\ZZ32\]` takes `AnyList`'s `opr \|\|(self, f:AnyList): AnyList` (`Library/List.fsi:59`). Generics are invariant, so no `List[\E\]` is a `List[\Object\]`, and an `AnyList` opened to `List[\E\]` (P-151) is none either; not R-752, whose value is passed where a listed type is expected. Step 7 at 9262c7c41, one library: 'Right-hand side has type List.AnyList, but declared type is List.List[\Object\].' (:163), 'No such method List.AnyList.drop.' (:165, :166), `chkApp` not applicable (:167, :168). Fix: respell the test at its static types. |
