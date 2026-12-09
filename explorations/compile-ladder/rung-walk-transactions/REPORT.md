@@ -23,7 +23,7 @@ All three failing runs went through the harness on the base's code, in one call 
     echo "Expected failure: AtomicNestedReadsKeptWalk red on the base, its run printing 'FAIL: x = ... of 1100' (fewer than 1100 kept), FAILURES!!! counting it"
     echo "Expected failure: TryAtomicInsideAtomicWalk red on the base, its assert failing with c + failures below 400 (350 to 374, no TryAtomicFailure)"
     echo "Expected: LocalRevertsInAtomicWalk and nestedTransactions3 green on the base (guards)"
-    explorations/compile-ladder/rung-inference-walk/harness-one.sh $PWD/tmp/rung-walk-transactions/h-base ProjectFortress/tests/AtomicNestedReadsKeptWalk.fss ProjectFortress/tests/TryAtomicInsideAtomicWalk.fss ProjectFortress/tests/LocalRevertsInAtomicWalk.fss ProjectFortress/tests/nestedTransactions3.fss
+    explorations/compile-ladder/rung-inference-walk/harness-one.sh <scratch> ProjectFortress/tests/AtomicNestedReadsKeptWalk.fss ProjectFortress/tests/TryAtomicInsideAtomicWalk.fss ProjectFortress/tests/LocalRevertsInAtomicWalk.fss ProjectFortress/tests/nestedTransactions3.fss
 
     FAIL: a ZZ32: 265 =/= a ZZ32: 400; each tryatomic inside atomic keeps its update or throws TryAtomicFailure
     FAIL: x = 131 of 1100 after a nested block that wrote nothing, u = 109 of 1100 after a nested block that threw
@@ -35,7 +35,7 @@ The tryatomic test kept 265 of 400 where the row measured 350 to 374: the test's
 Passing, each through the same harness after the row's fix (`harness-one.sh ... h-985`, `h-952`), and all on the final code, the last run after the last change of code (20:31:11 UTC, the 26 tests of `tests/` whose names hold atomic, transact, abort, tryatomic, nestedTrans or LocalReverts):
 
     echo "Expected: all 26 transaction tests of tests/ green on the final code, AtomicNestedReadsKeptWalk, TryAtomicInsideAtomicWalk, LocalRevertsInAtomicWalk and nestedTransactions3 among them"
-    explorations/compile-ladder/rung-inference-walk/harness-one.sh $PWD/tmp/rung-walk-transactions/h-final $(cat tmp/rung-walk-transactions/tx-tests.txt)
+    explorations/compile-ladder/rung-inference-walk/harness-one.sh <scratch> <the 26 files: ls ProjectFortress/tests/ | grep -i -E 'atomic|transact|abort|tryatomic|nestedTrans|LocalReverts' | grep '\.fss$'>
     OK (26 tests)
 
 The races, by count of runs (direct runs of `bin/fortress tests/X.fss`):
@@ -54,7 +54,22 @@ The races, by count of runs (direct runs of `bin/fortress tests/X.fss`):
 
 ## The count of the transaction log's entries for an uncaptured local
 
-Walk's transaction log for a cell is its chain of `ValueNode`s: a write inside a transaction adds a node that holds the old one, each with a `ReadSet`, until the transaction ends. The probe (`tmp/` programs, not committed) runs a program under walk that writes a local 20,000 times inside an `atomic` block and then holds inside the block, and prints the live objects of a class histogram taken then (`jcmd <pid> GC.class_histogram`):
+Walk's transaction log for a cell is its chain of `ValueNode`s: a write inside a transaction adds a node that holds the old one, each with a `ReadSet`, until the transaction ends. The probe, a program of the rung's scratch that is not committed (the brief commits nothing else under `explorations/`), runs under walk at one thread and holds inside its block until a class histogram is taken (`jcmd <pid> GC.class_histogram`, grepped for `interpreter.env.ValueNode` and `transactions.ReadSet`). Its first program, whole:
+
+    component ProbeLogInBlock
+    export Executable
+    run(): () = do
+      atomic do
+        var n: ZZ32 := 0
+        while n < 20000 do n := n + 1 end
+        println("HOLD " n)
+        deadline = nanoTime() + 25000000000
+        while nanoTime() < deadline do () end
+      end
+    end
+    end
+
+The second declares `var n: ZZ32 := 0` before `atomic do`; the third writes `n` by `for i <- seq(1#20000) do n := n + 1 end` in place of the `while` loop. The live objects when it holds:
 
 | program | base (229ff3c188) | after (7307463f5f) |
 |---|---|---|
@@ -66,8 +81,8 @@ So the uncaptured local declared in the block keeps 0 log entries where the base
 
 ## Programs run, old against new
 
-- `ProbeArmsBesideNested` (`tmp/`): inside an atomic block a local `u`; one tuple arm runs 3,000 nested blocks that read `u` twice and print `SAW` when the reads differ, the other arm writes `u` 30,000 times outside a nested block. Old code: 0 `SAW` lines, `u = 30000`. Final code: 0, 0 and 0 in three runs at four threads. Built once without the pass's rule for an atomic block beside another part (that rule's one condition removed, then restored and rebuilt): 128, 93 and 27 `SAW` lines. The rule is what keeps R-984's walk answer for locals.
-- `ProbeArrayNestedReads` (`tmp/`): R-985's shape over an array element `a[0]` of `array[\ZZ32\](1)`: 1,100 of 1,100 in three runs at four threads and one at one, on the final code. Walk's arrays keep a nested block's reads (their own records, `transactions/AtomicFTypeArray.java`); no row.
+- `ProbeArmsBesideNested` (scratch, not committed): inside an atomic block a local `u`; one tuple arm runs 3,000 nested blocks that read `u` twice and print `SAW` when the reads differ, the other arm writes `u` 30,000 times outside a nested block. Old code: 0 `SAW` lines, `u = 30000`. Final code: 0, 0 and 0 in three runs at four threads. Built once without the pass's rule for an atomic block beside another part (that rule's one condition removed, then restored and rebuilt): 128, 93 and 27 `SAW` lines. The rule is what keeps R-984's walk answer for locals.
+- `ProbeArrayNestedReads` (scratch, not committed): R-985's shape over an array element `a[0]` of `array[\ZZ32\](1)`: 1,100 of 1,100 in three runs at four threads and one at one, on the final code. Walk's arrays keep a nested block's reads (their own records, `transactions/AtomicFTypeArray.java`); no row.
 
 ## Where the fix belongs, and the precedent
 
@@ -120,7 +135,7 @@ Two entries, in `record.md`: walk's nested transactions (the hand-over and tryat
 
 ## Commands
 
-- `tmp/rung-walk-transactions/probe/probe.sh <label> <program>` (scratch): runs a program under walk in the background, waits for its `HOLD` line, and greps `jcmd <pid> GC.class_histogram` for `interpreter.env.ValueNode` and `transactions.ReadSet`: the live log entries while the program holds inside an atomic block. `probe-old.sh` does the same through `old-fortress.sh`.
+- The count of a cell's log entries: run a program under walk in the background that prints a marker and then holds inside its atomic block (a `while nanoTime() < deadline do () end` loop), wait for the marker in its output, and run `jcmd $(pgrep -f "java.*<Program>.fss") GC.class_histogram | grep -E 'interpreter\.env\.ValueNode$|transactions\.ReadSet$'`: the live `ValueNode`s are the log entries then. For the old code, run the program through `old-fortress.sh` the same way.
 
 ## Rules for the skills
 
