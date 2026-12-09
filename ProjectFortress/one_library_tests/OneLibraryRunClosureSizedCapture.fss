@@ -1,0 +1,27 @@
+(* In a generic function, a loop whose body holds a numeral runs beside a sized local that it does not read, and with one that it reads. *)
+component OneLibraryRunClosureSizedCapture
+export Executable
+
+check[\nat a, nat b\](): ZZ32 = do
+  v: Vector[\RR64,b\] = vector[\RR64,b\]()
+  e: Vector[\RR64,a\] = vector[\RR64,a\]()
+  for i <- 0#a do e[i] := 2.0 end
+  assert(e[0], 2.0, "e[0] is written by the loop")
+  assert(e[2], 2.0, "e[2] is written by the loop")
+  |v|
+end
+
+readsSized[\nat a, nat b\](): RR64 = do
+  u: Vector[\RR64,b\] = vector[\RR64,b\]().fill(3.0)
+  e: Vector[\RR64,a\] = vector[\RR64,a\]()
+  for i <- 0#a do e[i] := u[0] + 1.0 end
+  e[1]
+end
+
+run(): () = do
+  assert(check[\3, 5\](), 5, "check answers the size of its local v")
+  assert(readsSized[\3, 5\](), 4.0, "the loop reads the local u, whose type names the size b")
+  println("PASS")
+end
+
+end

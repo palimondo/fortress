@@ -103,6 +103,29 @@ public class FreeVariables extends NodeCollectingVisitor<BASet<IdOrOp>> {
         return set(i);
     }
 
+    /*
+     * A name in a type names a static parameter, not a variable: a static parameter itself, a
+     * type variable, or a size or a boolean in a type.  So a closure or a task captures no
+     * variable whose name only a type in its body holds, as a called function's arrow type
+     * holds the static parameters n, r and v of each numeral's coercion; FreeVarTypes collects
+     * the static parameters that its class names.
+     */
+    public BASet<IdOrOp> forStaticParam(StaticParam that) {
+        return set();
+    }
+
+    public BASet<IdOrOp> forVarType(VarType that) {
+        return set();
+    }
+
+    public BASet<IdOrOp> forIntRef(IntRef that) {
+        return set();
+    }
+
+    public BASet<IdOrOp> forBoolRef(BoolRef that) {
+        return set();
+    }
+
     public BASet<IdOrOp> forTraitType(TraitType that) {
         BASet<IdOrOp> info_result = recur(that.getInfo());
         BASet<IdOrOp> name_result = set();// recur(that.getName());

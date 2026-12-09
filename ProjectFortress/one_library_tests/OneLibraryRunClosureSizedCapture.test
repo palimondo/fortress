@@ -1,0 +1,5 @@
+# A loop's closure in a generic function beside a sized local, compiled under the one library's selection, runs and passes its checks.
+tests=OneLibraryRunClosureSizedCapture
+compile
+run
+run_out_contains=PASS
