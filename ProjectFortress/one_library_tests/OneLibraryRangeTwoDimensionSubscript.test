@@ -1,0 +1,5 @@
+# A two-dimensional range subscripted by a pair reads its axes compiled, as walk does.
+tests=OneLibraryRangeTwoDimensionSubscript
+link
+run
+run_out_contains=PASS

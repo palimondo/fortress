@@ -1,10 +1,9 @@
 (* Under the one library's selection, a two-dimensional range subscripted by a pair reads the pair's place on each of its axes, as FullRange2D's opr[ ] gives it. *)
-component XXXOneLibraryRangeTwoDimensionSubscript
+component OneLibraryRangeTwoDimensionSubscript
 export Executable
 
 run(): () = do
   r = (1,2)#(3,4)
-  println("REACHED")
   (i, j) = r[(2,3)]
   assert(i = 3, "the first axis, 1#3, at 2")
   assert(j = 5, "the second axis, 2#4, at 3")

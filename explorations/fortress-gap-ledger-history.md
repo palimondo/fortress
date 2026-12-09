@@ -20999,3 +20999,117 @@ rewritten
 note added
 
 | 1171 | compiled against the one library, `w[i,j]` read on a program's object below `Matrix`, as FlatArrays' `PView`, dies, 'NoSuchMethodError: ...PView⟦12,2,3⟧.\=_\{_\}(FZZ32, FZZ32)'; with the verifier off the library's `Matrix` dies alike | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/expressions/method-invocation.tex`, "Dotted Method Invocations" | explorations/compile-ladder/plan-38/probes/ladder/V17bViewSized.fss | plan-38 ladder probe | siblings: R-992, R-1054. The read calls the subscript at the pair's two elements, as a compiled method takes a parameter of a declared tuple type, on the object's class, which has no such method. With the verifier on, the library's matrices stop first at R-1054. Walk prints the elements. Workaround: `m.get((i,j))`, which runs. The write `m[i,j] :=`, at `offset` of a pair, was split off to its own row. |
+
+### Row 837
+
+closed by 412121e44
+
+| 837 | the compiled checker refuses an object's field declared without a type, 'Must provide type for initializer', and the distance stage, which goes on past the error, then leaves the object unchecked ('Cannot handle (LValue ...'), where the grammar's `FldDecl` lets a field leave out its type | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/objects.tex`, "Field Declarations" | `ProjectFortress/compiler_tests/XXXObjectFieldWithoutType.test` | climb batch 22c rung L | Three sites, at 26e4a735c: `scala_src/typechecker/Thunker.scala:91` throws for an object's field whose lvalue has no type; `impls/Decls.scala:163-164` binds the fields for the methods, and `:177-178` for later fields, from the untyped lvalue, 'Cannot handle (LValue ...' (`staticenv/STypeEnv.scala:212`); `compiler/index/FieldGetterMethod.java:31-34` gives its getter no type, 'Pair has no getter called sz'. A probe typing the field from its initializer at the first two compiles and runs `sz = a + b` read in a method. Walk prints PASS. Workaround: write the type, as `Library/CovariantCollection.fss:135`. PureList's one-library compile stops at `Library/PureList.fss:499`'s `ls`. |
+
+### Row 1174
+
+closed by 412121e44
+
+| 1174 | the compiled checker refuses a rank-2 subscripted assignment `a[p,q] := v` on the unsized `Array[\E,(ZZ32,ZZ32)\]` that `array[\E\](r, c)` answers, 'Could not check method invocation Array[\ZZ32,(ZZ32, ZZ32)\]._[_]:=', though it accepts the read `a[i,j]` | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/expressions/bindings.tex`, "Assignments"; `basic/types-vals-vars.tex`, "Tuple Types" | explorations/coordinator/experiment-2026-11-30-unskilled-fable/probes/reduction/RowSumRace32.fss | unskilled-fable experiment | siblings: R-1161, R-1171. Each candidate takes the index pair as one argument, as '(ZZ32, (ZZ32, ZZ32))->() is not applicable to an argument of type (ZZ32, ZZ32, ZZ32)': the call passes the pair's two elements and the value as three. Seen with `FORTRESS_LIBRARY=one` at ad43998a5, `fortress compile RowSumRace32.fss`, line 8, `a[p,q] := 1000 p + q`. The read `SUM[j <- 0#n] a[i,j]` checks (`RowSumRaceC2.fss` compiles). Walk runs the write. Untried workaround: `a.put((p,q), v)`. |
+
+### Row 1341
+
+closed by 412121e44
+
+| 1341 | the compiled checker matches no api declaration with an exported function that has a varargs parameter and leaves out the return type that the api gives: '... does not define all declarations ... Missing declarations: {count(xs:ZZ32...):ZZ32 ...}'; walk runs it | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/functions.tex`, "Function Declarations" | explorations/run-c5/probes/C5VarargsApi.fss | run-c5 C5 draft | siblings: R-405, R-604. A function without a varargs parameter that leaves out its return type takes it from the api and matches, as C5's other functions do. Where the function is generic, as C5's `load[\nat s\](dir: String, names: String...)`, the checker also reports its varargs parameter in its body, 'Variable 'names' not found.' (`explorations/run-c5/short/DataC5.fss:19`, F-58's count command). Workaround: write the return type. Observed with `fortress typecheck`, `FORTRESS_LIBRARY=one`, code equal to `690f0eaa69`. |
+
+### Row 1339
+
+closed by 412121e44
+
+| 1339 | the compiled checker gives a reference to a generic function at a parameter of arrow type no static arguments where another argument of the call is itself a call with inferred static arguments: `app(half, same(v))` is refused, though `app(half, v)` checks; walk runs both | NEGATIVE-VERIFIED | design limit (specification) | `basic/inference.tex`, "The Static Arguments of a Call" | explorations/run-c5/probes/C5GenericRef.fss | run-c5 C5 draft | siblings: R-1009, R-1021. The text types such a call's arguments again, each against its declaration's parameter type instantiated only by the arguments not typed again, here none, so `app`'s `k` stays open and the reference is a static error. 'Could not check call to function app ... is not applicable to an argument of type (Vector[\RR64,n\]->Vector[\RR64,n\], Vector[\RR64,3\])' (`fortress typecheck`, `FORTRESS_LIBRARY=one`, code equal to `690f0eaa69`). C5 writes the size where a row lift's other argument is a product, as `rows(sm[\vocabSize\], x4 lm^T)`. Whether the rule should instantiate by those arguments' types is the curator's to decide. |
+
+### Row 1332
+
+closed by 412121e44
+
+| 1332 | the compiled export check's cover reads no return clause where a declaration has static parameters: a component meets an api's `f(x: ZZ32): ZZ32` by the api's generic `f[\T\](x: T): Object` alone and compiles, and an importer's `f(3)` then dies 'NoSuchMethodError' | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/components/source-code.tex`, "Export Statements" | `explorations/compile-ladder/plan-39/probes/owed-rows/ExportCoverGenericWiderReturn.fss` | batch-38c review finding 4, plan-39 owed-rows probe | siblings: R-1266, R-1333, R-841. `ExportChecker.returnBelow` answers true where either declaration has static parameters (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala:634-635`, at 690f0eaa69), so only the Return Type Rule's clause is read; the text asks each satisfying declaration's return type below the exported one's, which `Object` is not at any instance. The plain pair is refused (`compiler_tests/XXXExportCoverWiderReturn`). Both libraries. The importer, `ExportCoverGenericWiderReturnUse.fss` beside it, linked, dies naming `f(FZZ32)` (R-1333); walk stops, 'RHS expression type String is not assignable to LHS type ZZ32'. |
+
+### Row 1054
+
+closed by 85e55f672
+
+| 1054 | on the compiled path a dispatch method whose members take one parameter fails the JVM's verification where a member's parameter is a tuple: an object's `get(t: (ZZ32, ZZ32))` beside `get(s: String)`, and the one library's `Array2`'s and `Array3`'s subscripts; walk prints 12 and 99 | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/overloading.tex`, "Applicability to Dotted Method Calls" | ProjectFortress/compiler_tests/OverloadedMethodTupleParameterCompiled.test | climb batch 31b rung T's skeptic | siblings: R-992, R-397, R-1171. 'VerifyError: Bad local variable type … Pairs.get(Lfortress/AnyType$Any;)…FZZ32; @19: aload_2': the arm that `OverloadSet.generateCall` writes for the tuple member tests the tuple's elements at locals 0 and 1 and loads them from locals 1 and 2, where the method takes the tuple as local 1. One-library sites: `Array2`'s and `Array3`'s `opr[ ]` dispatch, the first wall of 32 of the ladder's 75 programs (`compile-ladder/plan-39/probes/ladder.md`, section 3, wall 1), and `RangeInternals`' `FullRange2D`'s and `FullRange3D`'s. Tests beside: `one_library_tests/OneLibraryRunMatrixSizes`, `OneLibraryRunRankThreeArray`. |
+
+### Row 1278
+
+closed by 85e55f672
+
+| 1278 | on the compiled path a dispatch method's generic arm casts its answer to the arm's return type at the arm's own static parameters, a class named at the template's parameter, so the run dies: `APPCOV` of `CovariantCollection`, 'cannot be cast to class CovariantCollection$CovariantCollection⟦T⟧' | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/overloading.tex`, "Overloading Resolution" | `ProjectFortress/tests/simpleBig.fss` | climb batch 38 rung G | siblings: R-538, R-699. `APPCOV[\T, A extends T, B extends T\]` beside `APPCOV(a: AnyCovColl, b: AnyCovColl)` (`Library/CovariantCollection.fss:30`, `:42`); the dispatcher loads the arm's closure at the join of `A`'s and `B`'s run-time types, then `checkcast CovariantCollection⟦T⟧` (javap at 9262c7c41), from `OverloadSet.java:1856-1863`, which casts to the arm's return type wherever the dispatcher's range is no type variable. R-538's death, casting `Box⟦ZZ32⟧` to `Box⟦T⟧`, is this cast. Step 7, one library: `tests/simpleBig.fss`, 'ClassCastException: class CovariantCollection$\=Singleton⟦Any⟧ ...'. |
+
+### Row 496
+
+closed by 85e55f672
+
+| 496 | a generic declaration beside a plain one dies compiled when reached through an argument of static type `Any`: `grab[\X\](t: Tag[\X\]): Marker[\X\]` beside `grab(a: Any)`, at a program's object `Red`, casting to `Marker⟦X⟧` | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/overloading.tex`, "Overloading Resolution" | `ProjectFortress/compiler_tests/XXXGenericBesidePlainStatic.test` | climb batch 6.5 rung G; the mie-probes scope note | siblings: R-495, R-538, R-699, R-995. The specification and walk run the generic declaration. The dispatcher is not a template, so its arms are not called at the template's parameters (`OverloadSet.java:1402-1413`), and it is not passed the static return type (`:2048` at c124c6b65; PLAN phase 5). At `ZZ32`, `peek[\X\](t: Tag[\X\])` beside `peek(a: Any)` runs the generic declaration (`GenericBesidePlainZZ32`). `k(x: ZZ64)` beside `k[\T\](x: T)` at `ZZ32`, once a 'VerifyError' at load, runs since `1ce04203c` (`explorations/compile-ladder/rung-inference-checker/probes/skeptic/S2CtxConvWinsZ.fss`, in the parent of `ab067d9b6`, run at 6e77e1658). full text: history, R-496 |
+
+### Row 495
+
+closed by 85e55f672
+
+| 495 | on the compiled path, overloaded generic dotted methods die at dispatch where an arm renames its static parameters: `K`'s `grab[\X\](t: Tag[\X\])` and `grab[\Y\](t: Sub[\Y\])` die on `K.grab(b2)`, `ClassCastException` (`Marker⟦Y⟧`), as do `pair[\A,B\]` and `pair[\B,A\]` | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/overloading.tex`, "Principles of Overloading"; "Overloading Resolution" | `ProjectFortress/compiler_tests/XXXDispatchMethodArmRungG.test` | climb batch 6.5 rung G | siblings: R-496. At `ZZ32` an arm runs: the reproducer's `Kint.grab(t)`, run alone at 6e77e1658, gives `SubM[ZZ32]`. The swapped pair: probe `compile-ladder/rung-generic-runtime/probes/MethSwapped.fss`, in the parent of `ab067d9b6`. The method's dispatcher template is made on the generic-function-class path, the trait's static parameters first (`ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java:2393-2414`, at d4d454f9d). Top-level functions' call-site dispatch (`DispatchSwappedArmRungG`) does not reach it. An inherited generic arm beside a plain method dies in `readAndExpandGenericThing` (`perf-probes/generic-distribute/REPORT.md` §7). full text: history, R-495 |
+
+### Row 1343
+
+closed by 87057ad27
+
+| 1343 | the library's `strToFloat` reads no exponent: it takes the exponent's characters for digits, with no error, so `strToFloat("4.760494799422893E-5")` is 4.760494799422895, under walk and compiled against the one library | NEGATIVE-BOUNDED | library bug (library) | silent | explorations/run-c5/probes/C5StrToFloatExp.fss | run-c5 C5 draft | siblings: R-140. `Library/FortressLibrary.fss:4873-4885` splits at '.' only and sums `codePoint - '0'.codePoint` over every other character, 'E' and '-' among them. microGPT's weight files write such numbers (`explorations/apl/reference/dzaima/w/wte.txt`, `¯4.760494799422893E¯5`), so C5's loader splits the exponent off itself (`explorations/run-c5/src/DataC5.fss`, `num`). The probe's assert fails on both paths at code equal to `690f0eaa69`. |
+
+### Row 1263
+
+closed by 87057ad27
+
+| 1263 | compiled against the one library, `\|\|` of a `String` and a tuple of four, five or six elements dies, 'AbstractMethodError' at `FlatString`, so `println(t)` for `t: Any = (1, 2, 3, 4)` dies; walk prints `(1,2,3,4)` | NEGATIVE-VERIFIED | library bug (library) | `basic/components/source-code.tex`, "Export Statements" | explorations/reviews/export-rule-616-probes-2026-12-07.md | item 616's probes | siblings: R-1098, R-1080, R-1264. The component's `trait String` declares `opr \|\|(self, b:(Any,Any,Any,Any)):String` and the five- and six-element forms (`Library/FortressLibrary.fss:4695-4700` at aa41be33d); its api's `String` declares `\|\|` at `()`, pairs and triples only (`Library/FortressLibrary.fsi:2653-2655`), so `FlatString`, compiled against the api, lacks them, and `println(a:Any)`'s `"" a` dies: 'Receiver class FlatString$FlatString does not define or inherit an implementation of the resolved method ... of interface fortress.FortressLibrary$String'. The same on the old code, the six api prints present. |
+
+### Row 1355
+
+closed by 87057ad27
+
+| 1355 | the compiled checker refuses a generic operator between a type that extends a self-typed trait at itself and the type's element, beside the trait's own operator, as `+[\T, nat n\](Vector[\T,n\], T)` beside `AdditiveGroup`'s `+`, though no value fits both | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/traits.tex`, "Trait Declarations" | ProjectFortress/compiler_tests/ExclusionSizedVectorScalar.test | climb batch 39 rung L | siblings: R-1342. The exclusion test read with the bounds (`TypeSchemaAnalyzer.emptyWithBounds`, `ProjectFortress/src/com/sun/fortress/scala_src/types/TypeSchemaAnalyzer.scala:488` at d503b733f2) meets the trait's `X` with the vector's own instance and with `T`'s bound, so its constraint makes `X = T = Vec[\T,s\]`; the unifier, which makes no fixed-point types (`typechecker/Formula.scala:733`), gives none, and a disjunct that did not unify was read as not empty. Probes `explorations/compile-ladder/plan-39/probes/rung-causes/SizedCombineOwn*.fss`. |
+
+### Row 1169
+
+closed by 6798813cd
+
+| 1169 | on the compiled path a nullary big operator called with its static arguments written, as another call's argument, leaves a unit value under its result, and the call dies, 'IncompatibleClassChangeError: ...FVoid does not implement ... Arrow': the one library's `SUM a`, `BIG MAX a` | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/expressions/reductions.tex`, "Summations and Other Reduction Expressions" | explorations/compile-ladder/plan-38/probes/defects/NullaryBigOprArgument.fss | plan-38 ladder probe | `opr SUM[\T\](g: Generator[\T\]): T = __bigOperatorSugar[\T,T,T,T\](SUM[\T\](), g)` (`Library/FortressLibrary.fss:3724-3725`; `BIG MAX` at `:3756-3757`) compiles to `getstatic` of the callee's arrow, `FVoid.make`, `invokestatic` of the nullary `the_function`, then `invokeinterface apply`, whose receiver is the `FVoid` (javap of the jar's `BIG +` class, f9aca7fa2d). The same against the prelude in the reproducer; walk prints `red`. Workaround: bind the nullary call to a local first; in a program, the clause form `SUM[x <- a] x`. |
+
+### Row 643
+
+closed by 6798813cd
+
+| 643 | on the compiled path a generic method inherited from a generic trait and called by name inside another trait's method links and dies at run time with `NoSuchMethodError` on the calling trait's `mp` | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/traits.tex`, "Method Declarations" | `ProjectFortress/compiler_tests/XXXInheritedGenericMethodCalledByName.test` | climb batch 11 rung E | With `trait Gen[\E\]` declaring `mp[\G\](f: E->G): Gen[\G\]`, `trait Twice[\H\] extends Gen[\H\]` whose `again()` calls `mp[\String\](fn (e:H):String => "x")`, and `object Box[\E\](x: E) extends Twice[\E\]` providing `mp`, `Box[\ZZ32\](3).again()` dies: 'NoSuchMethodError: ... XXXInheritedGenericMethodCalledByName$\=Twice?...FZZ32?.\=mp??Arrow?Arrow?H,...'; the same on 83b1cae78, where the shape with no shared name compiles; walk prints `PASS`. Not traced. The pair is `InheritedGenericMethodCalledByNameLink.test` with the XXX run test. Workaround: none known. Unchanged after 4bf04e027. Also `tests/VectorMatrixCastsWalk.fss` at `Vector`'s `+` (`Library/FortressLibrary.fss:2805`). |
+
+### Row 1170
+
+closed by 6798813cd
+
+| 1170 | compiled against the one library, an array's generic method `map` or `ivmap` called through `Array[\E,I\]`, as `a.map[\RR64\](f)` for `a: Array[\RR64,ZZ32\]` holding a `Vector`, dies, 'AbstractMethodError: Receiver class ...__DefaultVector... does not define ... map' | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/expressions/method-invocation.tex`, "Dotted Method Invocations" | explorations/compile-ladder/plan-38/probes/defects/ArrayMapThroughArrayType.fss | plan-38 ladder probe | siblings: R-1140, R-1138, R-643. The call names `map` at `Array`'s schema (`Library/FortressLibrary.fsi:1628`), and the vector's class has only its narrowed `map` of `Array1` (`:1776`); the same in a generic body over `I extends Index`, and from a program's `Row3View` below `Vector`. Walk prints 1.5 twice. On a `Vector`-typed receiver `map` dies at R-1138 instead. Every elementwise operator of microGPT's vocabulary (`explorations/run-c4/src/FlatArrays.fss:25-32`) meets it. Workaround: the program's own loop. |
+
+### Row 1234
+
+closed by 6798813cd
+
+| 1234 | compiled against the one library, `m[i,j] :=` on the library's `Matrix` dies at `offset` of a pair, 'AbstractMethodError ... offset(Tuple⟦FZZ32,FZZ32⟧)', which `__DefaultMatrix` lacks at the boxed pair | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/expressions/method-invocation.tex`, "Dotted Method Invocations" | explorations/compile-ladder/plan-38/probes/ladder/L07Mat2.fss | plan-38 ladder probe | siblings: R-992, R-1054, R-1171. The write reaches `Array2`'s `offset(t1:(ZZ32,ZZ32))` (`Library/FortressLibrary.fsi`, `trait Array2`), which `__DefaultMatrix` lacks at the boxed pair, as the rehearsal's W15 (`compile-ladder/plan-31/probes/switch-rehearsal.md`). Seen with the verifier off; with it on, the library's matrices stop first at R-1054. R-1171's reproducer covers only the read; this half's evidence is the ladder's rung 7, `L07Mat2` (`compile-ladder/plan-38/probes/ladder.md`), verifier off. Walk prints the elements. Workaround: `m.put((i,j), x)`, which runs. Also `toIndex` of a pair, which `assign(f)` calls (`Library/FortressLibrary.fss:2582`), verifier off (plan-39 static probe). |
+
+### Row 1140
+
+closed by 6798813cd
+
+| 1140 | compiled against the one library, a failing `assert` with a message dies, 'AbstractMethodError: Receiver class NativeArray$PrimImmutableArray⟦Any,1⟧ does not define or inherit ... map⟦⟧Arrow⟦Arrow⟦Object,Object⟧,Generator⟦Object⟧⟧', in place of its `FailCalled` | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/operators/big-opr.tex`, "Big Operators" | `ProjectFortress/one_library_tests/XXXOneLibraryRunAssertMessage.test` | climb batch 36 review | siblings: R-1170, R-1101, R-1102, R-1149. `assert`'s `BIG \|\|` over its varargs (`Library/FortressLibrary.fss:320`) calls `map` through `Generator[\Any\]`; the array's class and its superclass `ImmutableArray1⟦T,b0,s0⟧$DefaultTraitMethods` hold `map`'s closure finders at `ImmutableArray1`'s and `ImmutableArray`'s schemas only (javap at 9262c7c41), as in R-1170: the generic narrowing bridge (`dumpOverloadedMethodChaining`, `compiler/codegen/CodeGen.java`) is written only for a declaration of `toConsider`, which drops one that another covers (read in the code; for `map` not traced). Link test: `OneLibraryRunAssertMessageLink.test`. Step 7: `tests/NumeralCoercionNumberAtCallWalk.fss`. |
+
+### Row 1281
+
+closed by 6798813cd
+
+| 1281 | on the compiled path an object that inherits a generic trait's `override` through a supertrait not its first dies at a call at the overridden one's signature, 'NoSuchMethodError', where the override's return type names the trait's parameter: the bridge names it at the overridden one's instance | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/traits.tex`, "Method Declarations" | `ProjectFortress/compiler_tests/XXXOverrideBridgeInheritedTarget.test` | climb batch 38 rung G's skeptic | siblings: R-1138, R-1106. `trait W[\U\] extends S[\U\]` overrides `k(x: ZZ32): S[\T\]` by `k(x: Number): W[\U\]`, and `object Wx extends { X, W[\ZZ32\] }`; `s.k(n)` for `s: S[\ZZ32\] = Wx` dies, 'NoSuchMethodError: ... W⟦U⟧ ... Wx.k(fortress.CompilerBuiltin$Number)', on da7e3d7eb and after rung G; with `U` named `T` it names `W⟦Box⟦ZZ32⟧⟧` for `S[\Box[\T\]\]`. `overrideBridges` (`compiler/codegen/CodeGen.java`) passes the overridden declaration's instance for the override's types too (read in the code). Walk prints PASS. Link test: `OverrideBridgeInheritedTargetLink.test`. |
+
+### Row 1351
+
+closed by 6798813cd
+
+| 1351 | compiled against the one library, a two-dimensional range subscripted by a pair dies: `r[(2,3)]` for `r = (1,2)#(3,4)`, 'AbstractMethodError: Receiver class RangeInternals$CompactFullRange2D does not define or inherit' `Indexed`'s boxed subscript; walk gives `(3, 5)` | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/expressions/method-invocation.tex`, "Dotted Method Invocations" | ProjectFortress/one_library_tests/XXXOneLibraryRangeTwoDimensionSubscript.test | climb batch 39 rung P | siblings: R-1280, R-1234. `FullRange2D` (`Library/RangeInternals.fss:1131`) declares `opr[ij:(ZZ32,ZZ32)]` (`:1144`) and extends `DelegatedIndexed[\(ZZ32,ZZ32),(ZZ32,ZZ32)\]`. javap at d503b733f2: `FullRange2D$DefaultTraitMethods` holds the bridge `\=_\{_\}(Tuple⟦FZZ32,FZZ32⟧)` as an instance method, and `CompactFullRange2D`'s class extends `CompactFullRange`'s default-methods class, its first trait's, so it lacks the bridge, as R-1234's `__DefaultMatrix` lacks `offset`; read in javap, the cause not traced further. The same on the base and after rung P's change. Linked by `OneLibraryRangeTwoDimensionSubscriptLink.test`. |
