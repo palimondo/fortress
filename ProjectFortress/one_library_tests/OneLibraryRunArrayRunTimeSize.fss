@@ -1,0 +1,27 @@
+(* Arrays made by array[\RR64\] at sizes that the program computes at run time, of ranks 1, 2 and 3, are written and read. *)
+component OneLibraryRunArrayRunTimeSize
+export Executable
+
+grown(k: ZZ32): ZZ32 = k + 1
+
+run(): () = do
+  n = grown(3)
+  a = array[\RR64\](n)
+  for i <- seq(0#n) do a[i] := i.asRR64 end
+  assert(|a|, 4, "the vector's size is the n computed")
+  assert(a[3], 3.0, "a[3] reads the element written")
+  r = grown(1)
+  c = grown(2)
+  b = array[\RR64\](r, c)
+  for i <- seq(0#r), j <- seq(0#c) do b[i,j] := (10 i + j).asRR64 end
+  assert(|b|, 6, "the matrix's size is r c")
+  assert(b[1,2], 12.0, "b[1,2] reads the element written")
+  p = grown(0)
+  t = array[\RR64\](p, r, c)
+  for h <- seq(0#p), i <- seq(0#r), j <- seq(0#c) do t[h,i,j] := (100 h + 10 i + j).asRR64 end
+  assert(|t|, 6, "the rank-3 array's size is p r c")
+  assert(t[0,1,2], 12.0, "t[0,1,2] reads the element written")
+  println("PASS")
+end
+
+end

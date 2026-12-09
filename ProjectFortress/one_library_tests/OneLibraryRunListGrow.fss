@@ -1,0 +1,14 @@
+(* A list grown by forty addRight calls, past its first capacity, holds its elements in order. *)
+component OneLibraryRunListGrow
+import List.{...}
+export Executable
+
+run(): () = do
+  xs: List[\ZZ32\] := emptyList[\ZZ32\]()
+  for i <- seq(0#40) do xs := xs.addRight(i) end
+  assert(|xs|, 40, "the list holds forty elements")
+  assert(xs[39], 39, "its last element is the last added")
+  println("PASS")
+end
+
+end

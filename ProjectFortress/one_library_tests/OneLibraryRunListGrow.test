@@ -1,0 +1,5 @@
+# A list grown past its first capacity, compiled under the one library's selection, runs and passes its checks.
+tests=OneLibraryRunListGrow
+compile
+run
+run_out_contains=PASS

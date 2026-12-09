@@ -58,6 +58,11 @@ public class MethodInstantiater extends MethodVisitor {
         mv.visitEnd();
     }
 
+    /* The magic method that a code generator writes for the descriptor of a static argument
+       that names the static parameters of the code that holds it: CONST.RTTI followed by the
+       argument between oxfords, whose instance this loader substitutes (visitMethodInsn). */
+    public static final String RTTI_METHOD = "RTTI";
+
     public static final String FACTORY_SUFFIX =
         Naming.RIGHT_OXFORD + Naming.RTTI_CLASS_SUFFIX;
 
@@ -240,6 +245,10 @@ public class MethodInstantiater extends MethodVisitor {
                     mv.visitLdcInsn(bi.toString());
                     mv.visitMethodInsn(Opcodes.INVOKESTATIC, zz32, "makeSize", "(Ljava/lang/String;)L" + zz32 + ";", false);
                 }
+            } else if (op.equals(RTTI_METHOD)) {
+                // s is a static argument of the instance between oxfords: its descriptor,
+                // as for a static argument of a class that this loader instantiates
+                rttiReference(s.substring(1, s.length() - 1));
             } else {
                 throw new Error("Invocation of magic class Method '"+oname+
                           "' ('"+name+"') seen, but op is not recognized.");

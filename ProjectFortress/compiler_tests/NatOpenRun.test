@@ -1,0 +1,5 @@
+# A value opened to its own size at a call, compiled, links and runs, its size read off the value's descriptor.
+tests=NatOpenRun
+link
+run
+run_out_contains=PASS

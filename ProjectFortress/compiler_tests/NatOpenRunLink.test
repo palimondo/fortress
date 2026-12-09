@@ -1,2 +1,3 @@
-tests=XXXNatOpenRun
+# The program that opens a value to its own size at a call links.
+tests=NatOpenRun
 link
