@@ -73,7 +73,7 @@ New rows: none.
 
 ## Handover
 
-Rung W of climb batch 39b landed walk's numerals at their places on wip/rung-walk-numeral-places (17 commits from c065187c33 to 513eb1c80e): the declared type passed down the evaluator to calls and array literals, one meeting rule for a type parameter's values and an untyped literal's elements, a varargs numeral converted from its value, a tuple converted at an overloaded call, a join of numerals alone at their narrowest default, and walk's halves of R-980 and R-1316; R-1317 narrows to if.11, which waits for P-12; `ant testSystem` passed, 965 tests.
+Rung W of climb batch 39b landed walk's numerals at their places on wip/rung-walk-numeral-places (18 commits of code and tests, c065187c33 to 513eb1c80e): the declared type passed down the evaluator to calls and array literals, one meeting rule for a type parameter's values and an untyped literal's elements, a varargs numeral converted from its value, a tuple converted at an overloaded call, a join of numerals alone at their narrowest default, and walk's halves of R-980 and R-1316; R-1317 narrows to if.11, which waits for P-12; `ant testSystem` passed, 965 tests.
 
 ## Revival change
 
