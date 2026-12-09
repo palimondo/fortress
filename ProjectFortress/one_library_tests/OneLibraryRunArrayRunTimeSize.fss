@@ -1,8 +1,12 @@
-(* Arrays made by array[\RR64\] at sizes that the program computes at run time, of ranks 1, 2 and 3, are written and read. *)
+(* Arrays made by array[\RR64\] at sizes that the program computes at run time, of ranks 1, 2 and 3, are written and read, and a function of seven parameters runs at three sizes so made. *)
 component OneLibraryRunArrayRunTimeSize
 export Executable
+import NatReflect.{...}
 
 grown(k: ZZ32): ZZ32 = k + 1
+
+sized7[\nat a, nat b, nat c\](u: ZZ32, v: ZZ32, w: ZZ32, k: ZZ32, x: N[\a\], y: N[\b\], z: N[\c\]): ZZ32 =
+  a b c + u + v + w + k
 
 run(): () = do
   n = grown(3)
@@ -21,6 +25,7 @@ run(): () = do
   for h <- seq(0#p), i <- seq(0#r), j <- seq(0#c) do t[h,i,j] := (100 h + 10 i + j).asRR64 end
   assert(|t|, 6, "the rank-3 array's size is p r c")
   assert(t[0,1,2], 12.0, "t[0,1,2] reads the element written")
+  assert(sized7(1, 2, 3, 4, reflect(n), reflect(r), reflect(c)), 34, "sized7 reads the three sizes opened at its call")
   println("PASS")
 end
 

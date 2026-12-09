@@ -9274,12 +9274,11 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * nothing, where no static argument is an opened size, or where the call has a form
      * that this does not take: an opened size inside a type argument, an opened size that no
      * argument's type carries as a static argument, a static argument that is a bool, an
-     * opr or a size expression, a varargs parameter, or more than six parameters or static
-     * arguments.
+     * opr or a size expression, or a varargs parameter.
      */
     private boolean openedSizeCall(_RewriteFnApp x, FnRef fn, Expr arg) {
         List<StaticArg> sargs = fn.getStaticArgs();
-        if (sargs.isEmpty() || sargs.size() > 6 || localFunctionOrNull(fn) != null) return false;
+        if (sargs.isEmpty() || localFunctionOrNull(fn) != null) return false;
         boolean anyOpened = false;
         for (StaticArg sa : sargs) {
             if (sa instanceof IntArg && Formula.isOpenedSize(((IntArg) sa).getIntVal())) anyOpened = true;
@@ -9292,7 +9291,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         List<Type> dts = (domain_type instanceof TupleType) ? ((TupleType) domain_type).getElements()
                                                              : Useful.list(domain_type);
         int m = dts.size();
-        if (m < 1 || m > 6) return false;
+        if (m < 1) return false;
         /* The argument that carries each opened size, and the place of the size among the static
            arguments of its type. */
         int[] carrier = new int[sargs.size()];
@@ -9351,7 +9350,18 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         String schema = NamingCzar.jvmTypeDesc(fn.getOverloadingSchema().unwrap(), thisApi(), false);
         mv.visitLdcInsn(Naming.genericFunctionPkgClass(calleeInfo.first(), calleeInfo.second(),
                 Naming.LEFT_OXFORD + Naming.RIGHT_OXFORD, schema));
+        /* Six descriptors at most as arguments of their own, more in an array, as
+           RTHelpers.loadClosureClass takes them. */
+        boolean inArray = sargs.size() > 6;
+        if (inArray) {
+            mv.visitLdcInsn(sargs.size());
+            mv.visitTypeInsn(ANEWARRAY, Naming.RTTI_CONTAINER_TYPE);
+        }
         for (int k = 0; k < sargs.size(); k++) {
+            if (inArray) {
+                mv.visitInsn(DUP);
+                mv.visitLdcInsn(k);
+            }
             if (carrier[k] >= 0) {
                 TraitType t = (TraitType) dts.get(carrier[k]);
                 String stem = stemFromId(t.getName(), packageAndClassName);
@@ -9367,9 +9377,13 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             } else {
                 rttiOfStaticArg(mv, sargs.get(k));
             }
+            if (inArray) mv.visitInsn(AASTORE);
         }
-        mv.visitMethodInsn(INVOKESTATIC, Naming.RT_HELPERS, "loadClosureClass",
-                InstantiatingClassloader.jvmSignatureForOnePlusNTypes(
+        mv.visitMethodInsn(INVOKESTATIC, Naming.RT_HELPERS, "loadClosureClass", inArray
+                ? Naming.makeMethodDesc(Naming.CACHE_TABLE_DESC + NamingCzar.descString +
+                                        Naming.RTTI_CONTAINER_ARRAY_DESC,
+                                        Naming.internalToDesc(NamingCzar.internalObject))
+                : InstantiatingClassloader.jvmSignatureForOnePlusNTypes(
                         Naming.CACHE_TABLE_TYPE + ";L" + NamingCzar.internalString, sargs.size(),
                         Naming.RTTI_CONTAINER_TYPE, Naming.internalToDesc(NamingCzar.internalObject)));
         InstantiatingClassloader.generalizedCastTo(mv, NamingCzar.objectAbstractArrowTypeForNParams(m));
