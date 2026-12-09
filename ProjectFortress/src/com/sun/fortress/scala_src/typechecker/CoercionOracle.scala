@@ -212,7 +212,11 @@ class CoercionOracle(traits: TraitTable,
       case _ if isNumber(e) && !NumeralConversion.numbersAsZZ.value && NumeralConversion.numberTarget(u).isDefined =>
         Some(NumeralConversion.numberAt(e, NumeralConversion.numberTarget(u).get))
       case nn if nn != null && !NumeralConversion.libraryTarget(u) && nn.kind == NumeralNumbers.Kind.STATIC => None
-      case nn if nn != null && !NumeralConversion.libraryTarget(u) && nn.kind == NumeralNumbers.Kind.NEGATED =>
+      // A negated numeral at a type whose constant the code generator does not
+      // sign itself, a program's own type or QQ: the type's prefix minus on the
+      // coercion of the numeral as written.
+      case nn if nn != null && nn.kind == NumeralNumbers.Kind.NEGATED &&
+                 (!NumeralConversion.libraryTarget(u) || !NumeralConversion.signedConstant(u)) =>
         val pos = NumeralConversion.positive(e)
         checkCoercion(getType(pos).get, u, Some(pos)).flatMap(o => o).flatMap(c => negator(c, u))
       case _ => checkCoercion(getType(e).get, u, Some(e)).flatMap(o => o)
@@ -611,6 +615,16 @@ object NumeralConversion {
   private val numberTargetNames = Set("ZZ32", "ZZ64", "NN32", "NN64", "RR64", "RR32")
 
   /** The library's bounded number type that the place's type is, if it is one. */
+  /**
+   * Whether u is a library number type whose constant the code generator
+   * writes with its sign, as a JVM value: the integer and float types, not QQ.
+   */
+  def signedConstant(u: Type): Boolean = u match {
+    case t: TraitSelfType => signedConstant(t.getNamed)
+    case t: TraitType => t.getArgs.isEmpty && (numberTargetNames + "ZZ")(t.getName.getText) && libraryType(t)
+    case _ => false
+  }
+
   def numberTarget(u: Type): Option[TraitType] = u match {
     case t: TraitSelfType => numberTarget(t.getNamed)
     case t: TraitType if t.getArgs.isEmpty && numberTargetNames(t.getName.getText) && libraryType(t) => Some(t)

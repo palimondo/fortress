@@ -1,0 +1,15 @@
+(* A negated numeral at QQ keeps its sign: q: QQ = -0.5 is -1/2 and r: QQ = -3 is -3. *)
+component OneLibraryNegatedNumeralAtQQ
+export Executable
+
+run(): () = do
+  q: QQ = -0.5
+  r: QQ = -3
+  h: QQ = 0.5
+  t: QQ = 3
+  assert(q + h = 0, "q: QQ = -0.5 is -1/2")
+  assert(r + t = 0, "r: QQ = -3 is -3")
+  println("PASS")
+end
+
+end

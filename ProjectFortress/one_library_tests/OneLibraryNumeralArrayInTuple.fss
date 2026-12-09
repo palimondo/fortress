@@ -1,0 +1,14 @@
+(* An array literal of numerals as a tuple's element takes the element type of the array type that the tuple type declares there. *)
+component OneLibraryNumeralArrayInTuple
+export Executable
+
+top: (RR64[2], ZZ32) = ([1 2], 3)
+(ta, tn): (RR64[2], ZZ32) = ([4 5], 6)
+
+run(): () = do
+  t: (RR64[2], ZZ32) = ([1 2], 3)
+  (bx, by): (RR64[2], ZZ32) = ([7 8], 9)
+  println("PASS")
+end
+
+end

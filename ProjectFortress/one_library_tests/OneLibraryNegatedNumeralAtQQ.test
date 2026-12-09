@@ -1,0 +1,5 @@
+# A negated numeral bound at QQ compiles under the one library and keeps its sign when it runs.
+tests=OneLibraryNegatedNumeralAtQQ
+compile
+run
+run_out_contains=PASS

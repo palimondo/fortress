@@ -486,15 +486,17 @@ trait Misc { self: STypeChecker with Common with Functionals =>
                        text, charVal)
 
     // A numeral's type has its four numbers as static arguments.
+    // It converts where it stands: at an expected type that declares a
+    // coercion from its numeral type, into that type (P-173).
     case e@SIntLiteralExpr(SExprInfo(span,parenthesized,_), text, intVal) =>
-      SIntLiteralExpr(SExprInfo(span,parenthesized,
+      numeralAt(SIntLiteralExpr(SExprInfo(span,parenthesized,
                                 Some(Types.numeralType(span, com.sun.fortress.nodes_util.NumeralNumbers.of(e)))),
-                      text, intVal)
+                      text, intVal), expected)
 
     case e@SFloatLiteralExpr(SExprInfo(span,parenthesized,_), text, i, n, b, p) =>
-      SFloatLiteralExpr(SExprInfo(span,parenthesized,
+      numeralAt(SFloatLiteralExpr(SExprInfo(span,parenthesized,
                                   Some(Types.numeralType(span, com.sun.fortress.nodes_util.NumeralNumbers.of(e)))),
-                        text, i, n, b, p)
+                        text, i, n, b, p), expected)
 
     case SVoidLiteralExpr(SExprInfo(span,parenthesized,_), text) =>
       SVoidLiteralExpr(SExprInfo(span,parenthesized,Some(Types.VOID)), text)
@@ -860,7 +862,7 @@ trait Misc { self: STypeChecker with Common with Functionals =>
     // This case is only called for single element arrays ( e.g., [5] )
     // and not for pieces of ArrayElements
     case SArrayElement(SExprInfo(span, paren, _), sargs, element) => {
-      val newElement = checkExpr(element)
+      val newElement = checkExpr(element, expected.flatMap(arrayElementType))
       val ind = toOption(traits.typeCons(Types.getArrayKName(1))) match {
         case None => toOption(traits.typeCons(Types.ARRAY_NAME)) match {
           case None =>
@@ -894,8 +896,10 @@ trait Misc { self: STypeChecker with Common with Functionals =>
 
     case SArrayElements(SExprInfo(span, paren, _),
                         sargs, dimension, elements, outermost) => {
+      // Each row and element has the expected array type's element type.
       val newElements = numeralsAtDefault(outermost && sargs.isEmpty,
-                                          elements.map(checkExpr).asInstanceOf[List[ArrayExpr]])
+                                          elements.map(checkExpr(_, expected.filter(arrayElementType(_).isDefined))).
+                                            asInstanceOf[List[ArrayExpr]])
       // We have to create a new visitor that visits ArrayElements and ArrayElement
       // knowing that we are inside of another ArrayElement.
       def getTypeAndBoundsFromArray(typ: Type): (Type, List[BigInteger]) = {
@@ -991,6 +995,27 @@ trait Misc { self: STypeChecker with Common with Functionals =>
     case c:CoercionInvocation => c
 
     case _ => throw new Error(errorMsg("Not yet implemented: ", expr.getClass))
+  }
+
+  /**
+   * The numeral n, typed by its numeral type, at the expected type: converted
+   * into it where it declares a coercion from that type, and as it is where
+   * none reaches or the type holds the numeral type (P-173).
+   */
+  private def numeralAt(n: Expr, expected: Option[Type]): Expr = expected match {
+    case Some(t) if !isNumeralType(t) && !isSubtype(getType(n).get, t) =>
+      coercions.buildCoercion(n, t).getOrElse(n)
+    case _ => n
+  }
+
+  /** The element type of an array type, its first static argument. */
+  private def arrayElementType(t: Type): Option[Type] = t match {
+    case ty: TraitType if ty.getName.toString.startsWith(NU.nameString(Types.ARRAY_NAME)) && !ty.getArgs.isEmpty =>
+      ty.getArgs.get(0) match {
+        case ta: TypeArg => Some(ta.getTypeArg)
+        case _ => None
+      }
+    case _ => None
   }
 
   /**
