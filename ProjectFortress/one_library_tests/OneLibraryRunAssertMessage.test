@@ -1,0 +1,5 @@
+# The program whose assert of two unequal values with a message is caught as FailCalled, compiled under the one library's selection, links and runs.
+tests=OneLibraryRunAssertMessage
+link
+run
+run_out_contains=PASS

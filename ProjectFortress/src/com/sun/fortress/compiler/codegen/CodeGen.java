@@ -1304,10 +1304,13 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * The bridges that the class of a supertrait of the trait or object tt holds and that tt's
      * class does not inherit, since a class extends the class of its first supertrait only
      * (forTraitDecl), and forwards the declared methods of the others (dumpMethodChaining).  For
-     * each dotted method d that tt inherits: where the declarations of tt's supertraits below d's
-     * trait that have d's name and, at tt's instance, d's parameter types, have one of the lowest
-     * trait, m, and m is neither tt's own nor reached through the first supertrait, the bridge
-     * from d to m that dumpOverloadedMethodChaining writes in the class of m's trait.  Two kinds:
+     * each dotted method d that tt inherits: where the declarations of tt and its supertraits
+     * below d's trait that have d's name and, at tt's instance, d's parameter types, have one of
+     * the lowest type, m, and m is not reached through the first supertrait, the bridge from d to
+     * m that dumpOverloadedMethodChaining writes in the class of m's type.  Where m is tt's own,
+     * that pass has written the bridge from each declaration that tt inherits as its supertraits
+     * provide them, but not from one that a declaration of a type between replaces, as Indexed's
+     * map replaces Generator's for ReadableArray, whose class does not extend Indexed's.  Two kinds:
      * the generic narrowing finder, where d and m have static parameters of their own and m's
      * finder has another name; and the bridge that joins a tuple's elements, where d takes at
      * tt's instance as one value the tuple whose elements m takes (joinsTupleElements).  viaFirst
@@ -1351,14 +1354,15 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                         if (!typeAnalyzer.lteq(m._3(), o._3())) { lowestHere = false; break; }
                     if (lowestHere) { lowest = m; break; }
                 }
-                if (lowest == null || viaFirst.contains(lowest._1()) || typeAnalyzer.equiv(lowest._3(), tt))
+                if (lowest == null || viaFirst.contains(lowest._1()))
                     continue;
                 Functional mf = lowest._1();
                 if (generic) {
                     if (!genericMethodName(df, Naming.NO_SELF).equals(genericMethodName(mf, Naming.NO_SELF)))
                         genericNarrowingFinder(tt, df, mf);
                 } else if (joinsTupleElements(df, d._2(), mf))
-                    generateForwardingFor(df, mf, false, d._2(), lowest._2(), tt, tt, true);
+                    generateForwardingFor(df, mf, false, d._2(),
+                                          typeAnalyzer.equiv(lowest._3(), tt) ? null : lowest._2(), tt, tt, true);
             }
         }
         cw.endBridges();
