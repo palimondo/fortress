@@ -1,0 +1,5 @@
+# The program whose object inherits, through a supertrait not its first, a generic trait's override whose return type names the trait's static parameter, links and runs.
+tests=OverrideBridgeInheritedTarget
+link
+run
+run_out_contains=PASS

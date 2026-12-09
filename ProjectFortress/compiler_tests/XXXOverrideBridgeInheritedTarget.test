@@ -1,4 +1,0 @@
-# The program whose object inherits, through a supertrait not its first, a generic trait's override whose return type names the trait's static parameter, runs: today it dies after REACHED while the bridge names the override at the overridden declaration's instance.
-tests=XXXOverrideBridgeInheritedTarget
-run
-run_out_contains=REACHED

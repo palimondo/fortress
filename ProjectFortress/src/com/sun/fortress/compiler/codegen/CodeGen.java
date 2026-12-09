@@ -1280,7 +1280,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * declaration's signature that forwards to the override, as that class has one
      * (dumpOverloadedMethodChaining).  first holds the methods that tt's first supertrait
      * gives its class, and hidden the list of STypesUtil.overriddenNotProvided for tt.  One
-     * bridge for each overridden declaration.
+     * bridge for each overridden declaration.  The bridge names the declaration at its
+     * instance in tt and the override at the override's own instance in tt, as the forwarder
+     * that tt's class writes for the override's body names it (dumpMethodChaining).
      */
     private void overrideBridges(TraitType tt,
             Relation<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> first,
@@ -1289,13 +1291,21 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> f : first.secondSet())
             viaFirst.add(f._1());
         Set<Functional> bridged = Collections.newSetFromMap(new java.util.IdentityHashMap<Functional, Boolean>());
+        Map<Functional, StaticTypeReplacer> instances = null;
         /* Each bridge where no method of the class has its name and descriptor (CodeGenClassWriter). */
         cw.startBridges();
         for (scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType> t : hidden) {
             if (typeAnalyzer.equiv(t._5(), tt) || viaFirst.contains(t._4()) || !bridged.add(t._1()))
                 continue;
             checkOverrideCompilable(t._1(), t._2(), t._4(), new OverloadingOracle(typeAnalyzer));
-            generateForwardingFor(t._1(), t._4(), false, t._2(), tt, tt, true);
+            if (instances == null) {
+                instances = new java.util.IdentityHashMap<Functional, StaticTypeReplacer>();
+                for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> m : STypesUtil.allMethods(tt, typeAnalyzer).secondSet())
+                    if (!instances.containsKey(m._1())) instances.put(m._1(), m._2());
+            }
+            StaticTypeReplacer overrideInstance = instances.get(t._4());
+            generateForwardingFor(t._1(), t._4(), false, t._2(),
+                                  overrideInstance != null ? overrideInstance : t._2(), tt, tt, true);
         }
         cw.endBridges();
     }
