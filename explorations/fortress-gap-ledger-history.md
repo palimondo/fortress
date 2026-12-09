@@ -21527,3 +21527,15 @@ rewritten
 rewritten
 
 | 1329 | compiled against the one library a generic varargs call whose numerals' narrowest default is `ZZ64` raises `CastError` when it runs: `vg("c", 1, 3000000000)` for `vg[\T\](c: String, xs: T...)`, which the checker types at `ZZ64`; at `RR64`, `vg("c", 1, 2.5)` converts both | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/inference.tex`, "A Numeral Whose Conversions Tie" | `explorations/reviews/numeral-places-audit/walk/NpVarargsWide.fss` | numeral places audit | siblings: 511, 978. `vgr(1, 3000000000)` for `vgr[\T\](xs: T...): T` is typed `ZZ64` (`chk/NpVarargsC.fss`). The non-varargs `pickb(3000000000, 1)` answers the `ZZ64` 1. Not traced; a likely cause is the `1` left at its `ZZ32` default in a `ZZ64` array, since a `ZZ32` is a subtype-free sibling. Walk runs it unpromoted (R-511). |
+
+### Row 996
+
+rewritten
+
+| 996 | the code generator meets a name's candidates in an order that follows the JVM's identity hashes, so where a narrowing bridge has two candidates neither below the other, two compiles of one source can bridge differently: `LeftRange2D`'s `atMost` runs on one compile and dies on another | NEGATIVE-VERIFIED | implementation gap (codegen) | silent | none | probe Y | siblings: R-430, R-990, R-1280. `narrowingBridges` keeps the first of two such candidates it meets (`compiler/codegen/CodeGen.java:1574-1577`, at 2f1b01c2d), in a `MultiMap` `HashSet` (`useful/MultiMap.java:142-145`) of tuples that hash by identity. Two compiles of the base c065187c33 drew both: one bridge calls the abstract `atMost(Tuple)`, 'AbstractMethodError', the other `Range2D`'s body (`explorations/reviews/batch-39b-review.md`, section 6). So `tests/Array2SliceAtNonzeroBase.fss:15` passes or dies by the draw, and is off step 7's list. On 832f7d0d91, two cold compiles of `CompilerBuiltin.fss`, one with `-XX:+UnlockExperimentalVMOptions -XX:hashCode=0`, differ in 18 of 312 classes. |
+
+### Row 1280
+
+rewritten
+
+| 1280 | compiled against the one library, `LeftRange2D` defines `BoundedRange`'s abstract `every` and `atMost` only by bodies that return a `Range2D`, so `((0,0)#).every(-1,-1)` dies, 'AbstractMethodError: ... every(Tuple⟦ZZ32,ZZ32⟧)', and a call of `atMost` at `Range`'s descriptor dies on some compiles | NEGATIVE-VERIFIED | library bug (library) | `basic/traits.tex`, "Method Declarations" | `ProjectFortress/one_library_tests/XXXOneLibraryRunRangeEvery.test` | climb batch 38 rung G | siblings: R-996. `LeftRange2D` (`Library/RangeInternals.fss:749-751`) inherits `abstract every(s: I): BoundedRange[\I\]` and `atMost(n: I): FullRange[\I\]` (`Library/FortressLibrary.fsi:2406-2407`) beside `every(s_i:ZZ32, s_j:ZZ32): Range2D` (`RangeInternals.fss:266`) and `atMost(n_i:ZZ32, n_j:ZZ32): Range2D` (`:221`); `RightRange2D` the same for `atMost`. No bridge reaches `every`; for `atMost` the bridge is a draw (R-996). `tests/Array2SliceAtNonzeroBase.fss:15` reaches `atMost` and is off step 7's list. The repair is the library's: an `every` and an `atMost` of `BoundedRange2D` (`:646`). Walk runs `tests/RangeBoundedEveryForward.fss`. Link test: `OneLibraryRunRangeEveryLink.test`. |
