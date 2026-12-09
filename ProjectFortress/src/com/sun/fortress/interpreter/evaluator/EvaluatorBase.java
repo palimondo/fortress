@@ -670,6 +670,8 @@ public class EvaluatorBase<T> extends NodeAbstractVisitor<T> {
         /* The first pass: the arguments whose declared type is not a type parameter alone. */
         Map<String, List<FValue>> lone = new LinkedHashMap<String, List<FValue>>();
         Map<String, Type> loneType = new HashMap<String, Type>();
+        // the lone type parameters with an argument through a varargs parameter or a tuple's element
+        Set<String> loneInAggregate = new HashSet<String>();
         Set<String> fixedElsewhere = new HashSet<String>();
         Iterator<Param> pit = params.iterator();
         Param p = null;
@@ -681,7 +683,10 @@ public class EvaluatorBase<T> extends NodeAbstractVisitor<T> {
             if (NodeUtil.isVarargsParam(p)) {
                 Type ty = p.getVarargsType().unwrap();
                 // a varargs parameter T... is the whole type of each of its arguments
-                if (addLone(ty, a, typeParams, lone, loneType)) continue;
+                if (addLone(ty, a, typeParams, lone, loneType)) {
+                    loneInAggregate.add(NodeUtil.nameString(((VarType) ty).getName()));
+                    continue;
+                }
                 fixedElsewhere.addAll(mentions(ty, tp_set));
                 at.unify(envForInference, tp_set, abm, ty);
                 continue;
@@ -707,7 +712,10 @@ public class EvaluatorBase<T> extends NodeAbstractVisitor<T> {
                 for (int k = 0; k < ets.size(); k++) {
                     Type ek = ets.get(k);
                     FValue ak = vs.get(k);
-                    if (addLone(ek, ak, typeParams, lone, loneType)) continue;
+                    if (addLone(ek, ak, typeParams, lone, loneType)) {
+                        loneInAggregate.add(NodeUtil.nameString(((VarType) ek).getName()));
+                        continue;
+                    }
                     Set<String> mk = mentions(ek, tp_set);
                     if (mk.isEmpty()) continue;
                     FType akt = LanguageTypes.traitOf(ak.type());
@@ -758,7 +766,9 @@ public class EvaluatorBase<T> extends NodeAbstractVisitor<T> {
             FType chosen = narrowest(n, e.getValue(), abm, rechecks, tp_set, envForInference, bounds.get(n),
                                      declared, selfBounded);
             FType bound = boundOf(abm, n);
-            if (chosen == null && !selfBounded && allSubtypes(e.getValue(), bound)) chosen = bound;
+            // with no narrowest, a type parameter of varargs or tuple elements keeps their join
+            if (chosen == null && !selfBounded && !loneInAggregate.contains(n) && allSubtypes(e.getValue(), bound))
+                chosen = bound;
             if (TRACE != null && !selfBounded) {
                 FType before = narrowest(n, e.getValue(), abm, rechecks, tp_set, envForInference, bounds.get(n),
                                          declared, true);
