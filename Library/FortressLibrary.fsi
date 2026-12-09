@@ -1274,12 +1274,12 @@ end
 object MatchFailure extends UncheckedException
 end
 
+object CastError extends UncheckedException
+end
+
 (* Checked Exceptions *)
 
 trait CheckedException extends Exception excludes UncheckedException
-end
-
-object CastError extends CheckedException
 end
 
 object IOFailure extends CheckedException

@@ -1,0 +1,20 @@
+(* CastError is an unchecked exception: a catch clause of UncheckedException takes it, as it takes the failed cast's (expressions/casting.tex; exceptions.tex). *)
+component CastErrorUncheckedWalk
+export Executable
+
+caughtUnchecked(f: () -> Any): Boolean =
+  try
+    ignore(f())
+    false
+  catch e
+    UncheckedException => true
+  end
+
+run(): () = do
+  assert(caughtUnchecked(fn () => throw CastError), true, "a thrown CastError is an UncheckedException")
+  assert(caughtUnchecked(fn () => cast[\String\](3)), true, "a failed cast raises an UncheckedException")
+  assert(instanceOf[\UncheckedException\](CastError), true, "CastError extends UncheckedException")
+  assert(instanceOf[\CheckedException\](CastError), false, "CastError is no CheckedException")
+end
+
+end
