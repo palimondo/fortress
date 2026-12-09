@@ -1,0 +1,15 @@
+(* On the compiled path under the one library, the ilk of a string literal is String and the ilk of a value of QQ is QQ, the names of their traits, not of the objects that hold them. *)
+component XXXObjectIlkAtTraitOneLibrary
+export Executable
+
+run(): () = do
+    println("REACHED")
+    s = "abc"
+    n: ZZ32 = 1
+    q: QQ = n / 3
+    assert(s.ilkName, "String", "a string literal's ilk is String")
+    assert(q.ilkName, "QQ", "the ilk of a QQ")
+    println("PASS")
+end
+
+end
