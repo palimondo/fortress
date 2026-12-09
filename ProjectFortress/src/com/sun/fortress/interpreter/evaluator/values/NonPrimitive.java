@@ -254,7 +254,7 @@ public abstract class NonPrimitive extends Simple_fcn {
                         FValue c = Coercions.coerce(restType, a);
                         if (c != null) a = c;
                     }
-                    iaw.put(Numerals.plain(a), j);
+                    iaw.put(Numerals.atDefault(a), j);
                     j++;
                 }
                 // Do the copy.
@@ -279,7 +279,7 @@ public abstract class NonPrimitive extends Simple_fcn {
                                               arg.type()));
                     arg = c;
                 }
-                arg = Numerals.plain(arg.getValue()); // Strip asif, and a numeral's own type
+                arg = Numerals.atDefault(arg.getValue()); // Strip asif, and a numeral's own type
                 arg = received(paramType, arg); // a function with static parameters, at an arrow type
                 try {
                     if (param.getMutable()) {

@@ -303,7 +303,7 @@ public class LHSEvaluator extends NodeAbstractVisitor<Voidoid> {
                                                        outerType));
                     }
                 } else {
-                    value = Numerals.plain(value);
+                    value = Numerals.atDefault(value);
                     if (mutable) putOrAssignVariable(x, s);
                     else evaluator.e.putValue(s, value);
                 }

@@ -85,7 +85,7 @@ public class LazilyEvaluatedCell extends IndirectionCell {
                         v = LHSEvaluator.topLevelArray((IUOTuple) v, EvalType.getFType(declared, e0), exp0);
                     }
                     if (declared != null) v = Coercions.coerceToDeclared(declared, e0, v);
-                    theValue = Numerals.plain(v);
+                    theValue = Numerals.atDefault(v);
                 }
             }
         }

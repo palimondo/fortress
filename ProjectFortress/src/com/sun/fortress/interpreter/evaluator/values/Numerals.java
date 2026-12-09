@@ -334,6 +334,21 @@ public final class Numerals {
         }
     }
 
+    /**
+     * v at its default where a place takes the default as the value it
+     * binds, as plain gives it, and refused there where v is a numeral with
+     * a radix point whose exact value rounds to an infinity at RR64, its
+     * default, as a place of type RR64 refuses it (literals.tex, "Literals").
+     */
+    public static FValue atDefault(FValue v) {
+        if (v instanceof FloatNumeral && ((Numeral) v).site().radixPoint && infiniteAt(((Numeral) v).site()) == 2) {
+            return error(errorMsg("The numeral ", ((Numeral) v).site().digitValue, " with ",
+                                  ((Numeral) v).site().fractionDigits,
+                                  " digits after its radix point rounds to an infinity at RR64, its default"));
+        }
+        return plain(v);
+    }
+
     /** args with each array literal's paste the array at its default (pasteDefault). */
     public static List<FValue> pastesAtDefault(List<FValue> args) {
         List<FValue> l = null;
