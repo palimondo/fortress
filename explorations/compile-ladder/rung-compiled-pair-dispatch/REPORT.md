@@ -2,7 +2,7 @@
 
 # Rung P: a dispatch method's arm for a pair, and a generic arm's answer
 
-- problem: the ladder's first wall, every matrix and rank-3 array of the one library failing verification as its class loads, 32 of 75 programs (`explorations/compile-ladder/plan-39/probes/ladder.md:131`), and `APPCOV`'s 'ClassCastException' at the gate's step 7 (`explorations/fortress-gap-ledger.md:688`, R-1278)
+- problem: the ladder's first wall, every matrix and rank-3 array of the one library failing verification as its class loads, 32 of 75 programs (`explorations/compile-ladder/plan-39/probes/ladder.md:128-129`), and `APPCOV`'s 'ClassCastException' at the gate's step 7 (`explorations/fortress-gap-ledger.md:688`, R-1278)
 - spec: `Specification/basic/overloading.tex:222-242` ("Applicability to Dotted Method Calls") and `Specification/basic/overloading.tex:330-349` ("Overloading Resolution"); `grep -rn '~1054\b\|~1278\b' Specification --include=*.tex` prints nothing
 - precedent: `ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:1026-1050` (`tupleElementsBridge`, a boxed tuple unpacked to its elements by the typed getters) and `ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java:2096-2100` (`castArmResultToRange`, an arm's answer cast to the range)
 - deviation: the one-value arm casts its argument to the tuple with `generalizedCastTo`, which allocates a tuple of the member's type, where the bridge receives a tuple already typed: `OverloadSet.java:1904-1907`; none from the specification
