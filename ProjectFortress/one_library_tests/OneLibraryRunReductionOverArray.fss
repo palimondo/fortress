@@ -1,0 +1,15 @@
+(* Under the one library's selection, SUM and BIG MAX over a vector without a generator clause answer its sum and its greatest element. *)
+component OneLibraryRunReductionOverArray
+export Executable
+
+run(): () = do
+  a: Vector[\RR64,4\] = vector[\RR64,4\]()
+  for i <- seq(0#4) do a[i] := ((i + 2) MOD 4).asRR64 + 0.5 end
+  s: RR64 = SUM a
+  m: RR64 = BIG MAX a
+  assert(s, 8.0, "reductions.tex, section \"Summations and Other Reduction Expressions\": SUM a sums the vector's elements")
+  assert(m, 3.5, "reductions.tex, section \"Summations and Other Reduction Expressions\": BIG MAX a is the vector's greatest element")
+  println("PASS")
+end
+
+end

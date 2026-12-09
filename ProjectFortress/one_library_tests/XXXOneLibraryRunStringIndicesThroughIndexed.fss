@@ -1,0 +1,15 @@
+(* Under the one library's selection, a string read through the type Indexed answers its indices, which String narrows to a full range. *)
+component XXXOneLibraryRunStringIndicesThroughIndexed
+export Executable
+
+run(): () = do
+  word: String = "abcd"
+  ix: Indexed[\Char,ZZ32\] = word
+  println("REACHED")
+  n: ZZ32 := 0
+  for i <- seq(ix.indices) do n := n + i end
+  assert(n, 6, "the indices of abcd through Indexed are 0, 1, 2 and 3")
+  println("PASS")
+end
+
+end

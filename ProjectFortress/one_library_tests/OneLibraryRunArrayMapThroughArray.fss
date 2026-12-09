@@ -1,0 +1,18 @@
+(* Under the one library's selection, map called through the type Array on a vector answers the mapped array, in a plain and in a generic function. *)
+component OneLibraryRunArrayMapThroughArray
+export Executable
+
+half(a: Array[\RR64,ZZ32\]): Array[\RR64,ZZ32\] = a.map[\RR64\](fn (e: RR64): RR64 => e / 2.0)
+halfG[\I extends Index\](a: Array[\RR64,I\]): Array[\RR64,I\] = a.map[\RR64\](fn (e: RR64): RR64 => e / 2.0)
+
+run(): () = do
+  v = vector[\RR64,4\]()
+  for i <- seq(0#4) do v[i] := 3.0 end
+  x = half(v)
+  y = halfG(v)
+  assert(x[1], 1.5, "map through Array of RR64 at ZZ32 halves each element")
+  assert(y[1], 1.5, "map through Array of RR64 at an index type in a generic function halves each element")
+  println("PASS")
+end
+
+end

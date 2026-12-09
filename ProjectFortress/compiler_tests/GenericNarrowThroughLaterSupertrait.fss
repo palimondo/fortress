@@ -1,0 +1,24 @@
+(* A generic method narrowed in a trait, reached through a supertrait other than an object's first, called at the wider trait's type, runs the narrowing. *)
+component GenericNarrowThroughLaterSupertrait
+export Executable
+
+trait G
+  m[\R extends Object\](f: ZZ32->R): G
+  tag(): String
+end
+trait H extends G
+  m[\R extends Object\](f: ZZ32->R): H = self
+  tag(): String = "h"
+end
+trait Other end
+trait K extends { Other, H } end
+object O extends K end
+
+run(): () = do
+  g: G = O
+  r = g.m[\String\](fn (i: ZZ32): String => "x")
+  assert(r.tag(), "h", "traits.tex, section \"Method Declarations\": m through G runs H's narrowing, H not O's first supertrait")
+  println("PASS")
+end
+
+end

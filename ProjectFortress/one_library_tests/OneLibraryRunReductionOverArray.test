@@ -1,0 +1,5 @@
+# The program that takes SUM and BIG MAX over a vector, compiled under the one library's selection, runs and passes its checks.
+tests=OneLibraryRunReductionOverArray
+compile
+run
+run_out_contains=PASS

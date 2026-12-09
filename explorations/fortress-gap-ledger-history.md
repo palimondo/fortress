@@ -20987,3 +20987,15 @@ rewritten
 rewritten
 
 | 52 | the library's `Vector` and `Matrix` carry a user element type in full, under `extends Number`: construction, indexing, `M v`, `v M`, `M N`, `.t()`, `+`, `scale`, `pmul`, `SUM`, comprehensions, mutation, runtime sizes | POSITIVE-VERIFIED | — | `Specification-1.0-frozen/basic/expressions/aggregate.tex:152-170`, "Array Expressions" | none | ours | `Number` has no `comprises` clause (P-160), so a program's type may extend it; the `Number` bound is the specification's own. Shown by a runtime-sized 3→4→2 forward pass over `Vector`/`Matrix` of a user `Value`, with ordinary `RR64` arithmetic still working alongside. Probe `explorations/libvector-probes/p30_capstone.fss`, in the parent of `e879b6a44`. |
+
+### Row 1280
+
+rewritten
+
+| 1280 | compiled against the one library, `((0,0)#).every(-1,-1)` dies, 'AbstractMethodError: Receiver class RangeInternals$LeftRange2D does not define or inherit ... every(Tuple⟦ZZ32,ZZ32⟧)' of `BoundedRange⟦(ZZ32,ZZ32)⟧`: the class answers `every` at `Range`'s descriptor and at the elements only | NEGATIVE-BOUNDED | implementation gap (codegen) | `basic/expressions/ranges.tex`, "Ranges" | `ProjectFortress/tests/RangeBoundedEveryForward.fss` | climb batch 38 rung G | `BoundedRange[\I\]` declares `abstract every(s: I): BoundedRange[\I\]` (`Library/FortressLibrary.fsi:2406`) over `Range`'s `every(s: I): Range[\I\]` (`:2349`); `LeftRange2D` (`Library/RangeInternals.fss:749-751`) takes `ActualRange2D`'s `every(s_i:ZZ32, s_j:ZZ32): Range2D` (`:266`). javap at 9262c7c41: `every(FZZ32, FZZ32)` answering `Range2D`, and a bridge `every(Tuple⟦ZZ32,ZZ32⟧)` answering `Range⟦(ZZ32,ZZ32)⟧`, none at `BoundedRange`'s. Whether that body's `Range2D` answer meets `BoundedRange`'s declaration is not traced. Step 7 at 9262c7c41. Walk runs the program. |
+
+### Row 1171
+
+note added
+
+| 1171 | compiled against the one library, `w[i,j]` read on a program's object below `Matrix`, as FlatArrays' `PView`, dies, 'NoSuchMethodError: ...PView⟦12,2,3⟧.\=_\{_\}(FZZ32, FZZ32)'; with the verifier off the library's `Matrix` dies alike | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/expressions/method-invocation.tex`, "Dotted Method Invocations" | explorations/compile-ladder/plan-38/probes/ladder/V17bViewSized.fss | plan-38 ladder probe | siblings: R-992, R-1054. The read calls the subscript at the pair's two elements, as a compiled method takes a parameter of a declared tuple type, on the object's class, which has no such method. With the verifier on, the library's matrices stop first at R-1054. Walk prints the elements. Workaround: `m.get((i,j))`, which runs. The write `m[i,j] :=`, at `offset` of a pair, was split off to its own row. |

@@ -1,11 +1,10 @@
 (* Under the one library's selection, an assert of two unequal values with a message raises the library's FailCalled. *)
-component XXXOneLibraryRunAssertMessage
+component OneLibraryRunAssertMessage
 export Executable
 
 run(): () = do
   x: ZZ32 = 3
   y: ZZ32 = 4
-  println("REACHED")
   caught = try
       assert(x, y, "message")
       false

@@ -1,0 +1,22 @@
+(* A dotted call that writes the static argument of a generic method declared in a trait and again in its subtrait at another bound runs the most specific declaration whose bound holds the argument, whatever the order of the object's supertraits. *)
+component XXXGenericMethodWrittenBoundsWalk
+export Executable
+
+trait A
+  n[\T extends Object\](x: T): String = "a"
+end
+trait B extends A
+  n[\T extends String\](x: T): String = "b"
+end
+trait Other end
+object O extends B end
+object O3 extends { Other, B } end
+
+run(): () = do
+  assert(O.n[\String\]("s"), "b", "overloading.tex, section \"Declarations with Static Parameters\": a String takes B's declaration, bounded by String")
+  assert(O.n[\ZZ32\](4), "a", "overloading.tex, section \"Declarations with Static Parameters\": a ZZ32 breaks B's bound and takes A's")
+  assert(O3.n[\String\]("s"), "b", "overloading.tex, section \"Declarations with Static Parameters\": B second among the supertraits, a String takes B's declaration")
+  assert(O3.n[\ZZ32\](4), "a", "overloading.tex, section \"Declarations with Static Parameters\": B second among the supertraits, a ZZ32 takes A's")
+end
+
+end

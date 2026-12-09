@@ -1,0 +1,5 @@
+# The program that passes a nullary big operator's value, its static argument written, as another call's argument links and runs.
+tests=NullaryBigOperatorArgument
+link
+run
+run_out_contains=PASS

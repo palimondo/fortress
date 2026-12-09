@@ -1,0 +1,5 @@
+# The program that maps a vector through the type Array, in a plain and a generic function, compiled under the one library's selection, runs and passes its checks.
+tests=OneLibraryRunArrayMapThroughArray
+compile
+run
+run_out_contains=PASS

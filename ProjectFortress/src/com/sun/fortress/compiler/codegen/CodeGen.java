@@ -1118,6 +1118,15 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             alreadyIncluded = firstSupertraitMethods((TraitType)(extendsClause.get(0).getBaseType()));
 	    debug("Already included: ", alreadyIncluded);
         }
+        /* The bridges of the classes of the supertraits that this class does not extend, ahead
+         * of the forwarders below: a bridge to the declaration that replaces another at the same
+         * parameter types takes that declaration's name and descriptor. */
+        if (payloadObjectSuper == null) {
+            Set<Functional> viaFirst = Collections.newSetFromMap(new java.util.IdentityHashMap<Functional, Boolean>());
+            for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> f : alreadyIncluded.secondSet())
+                viaFirst.add(f._1());
+            laterSupertraitBridges(currentTraitObjectType, viaFirst);
+        }
 	//        System.err.println("For " + currentTraitObjectType + " the already included methods are " + alreadyIncluded);
         /*
          * Apparently allMethods returns the transitive closure of all methods
@@ -1271,7 +1280,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * declaration's signature that forwards to the override, as that class has one
      * (dumpOverloadedMethodChaining).  first holds the methods that tt's first supertrait
      * gives its class, and hidden the list of STypesUtil.overriddenNotProvided for tt.  One
-     * bridge for each overridden declaration.
+     * bridge for each overridden declaration.  The bridge names the declaration at its
+     * instance in tt and the override at the override's own instance in tt, as the forwarder
+     * that tt's class writes for the override's body names it (dumpMethodChaining).
      */
     private void overrideBridges(TraitType tt,
             Relation<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> first,
@@ -1280,15 +1291,143 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> f : first.secondSet())
             viaFirst.add(f._1());
         Set<Functional> bridged = Collections.newSetFromMap(new java.util.IdentityHashMap<Functional, Boolean>());
+        Map<Functional, StaticTypeReplacer> instances = null;
         /* Each bridge where no method of the class has its name and descriptor (CodeGenClassWriter). */
         cw.startBridges();
         for (scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType> t : hidden) {
             if (typeAnalyzer.equiv(t._5(), tt) || viaFirst.contains(t._4()) || !bridged.add(t._1()))
                 continue;
             checkOverrideCompilable(t._1(), t._2(), t._4(), new OverloadingOracle(typeAnalyzer));
-            generateForwardingFor(t._1(), t._4(), false, t._2(), tt, tt, true);
+            if (instances == null) {
+                instances = new java.util.IdentityHashMap<Functional, StaticTypeReplacer>();
+                for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> m : STypesUtil.allMethods(tt, typeAnalyzer).secondSet())
+                    if (!instances.containsKey(m._1())) instances.put(m._1(), m._2());
+            }
+            StaticTypeReplacer overrideInstance = instances.get(t._4());
+            generateForwardingFor(t._1(), t._4(), false, t._2(),
+                                  overrideInstance != null ? overrideInstance : t._2(), tt, tt, true);
         }
         cw.endBridges();
+    }
+
+    /*
+     * The bridges that the class of a supertrait of the trait or object tt holds and that tt's
+     * class does not inherit, since a class extends the class of its first supertrait only
+     * (forTraitDecl), and forwards the declared methods of the others (dumpMethodChaining).  For
+     * each dotted method d that tt inherits: where the declarations of tt and its supertraits
+     * below d's trait that have d's name and, at tt's instance, d's parameter types, have one of
+     * the lowest type, m, and m is not reached through the first supertrait, the bridge from d to
+     * m that dumpOverloadedMethodChaining writes in the class of m's type.  Where m is tt's own,
+     * that pass has written the bridge from each declaration that tt inherits as its supertraits
+     * provide them, but not from one that a declaration of a type between replaces, as Indexed's
+     * map replaces Generator's for ReadableArray, whose class does not extend Indexed's.  Two kinds:
+     * the generic narrowing finder, where d and m have static parameters of their own and m's
+     * finder has another name; and the bridge that joins a tuple's elements, where d takes at
+     * tt's instance as one value the tuple whose elements m takes (joinsTupleElements).  viaFirst
+     * holds the declarations of the first supertrait and of the types above it, whose classes'
+     * bridges tt's class inherits.  Each bridge where no method of the class has its name and
+     * descriptor (CodeGenClassWriter).
+     */
+    private void laterSupertraitBridges(TraitType tt, Set<Functional> viaFirst) {
+        MultiMap<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> byName =
+            new MultiMap<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>();
+        for (edu.rice.cs.plt.tuple.Pair<IdOrOpOrAnonymousName,scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>
+                 assoc : STypesUtil.allMethods(tt, typeAnalyzer)) {
+            scala.Tuple3<Functional, StaticTypeReplacer, TraitType> t = assoc.second();
+            Functional f = t._1();
+            if (f instanceof ParametricOperator || !(f instanceof HasSelfType) ||
+                ((HasSelfType) f).selfPosition() != Naming.NO_SELF)
+                continue;
+            byName.putItem(t._2().replaceIn(assoc.first()), t);
+        }
+        cw.startBridges();
+        for (Set<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> decls : byName.values()) {
+            for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> d : decls) {
+                Functional df = d._1();
+                boolean generic = !df.staticParameters().isEmpty();
+                String dTypes = parameterTypesAtInstance(df, d._2());
+                if (dTypes == null) continue;
+                List<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> below =
+                    new ArrayList<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>();
+                for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> m : decls) {
+                    Functional mf = m._1();
+                    if (mf == df || mf.staticParameters().size() != df.staticParameters().size() ||
+                        !typeAnalyzer.lteq(m._3(), d._3()) || typeAnalyzer.lteq(d._3(), m._3()) ||
+                        !dTypes.equals(parameterTypesAtInstance(mf, m._2())))
+                        continue;
+                    below.add(m);
+                }
+                scala.Tuple3<Functional, StaticTypeReplacer, TraitType> lowest = null;
+                for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> m : below) {
+                    boolean lowestHere = true;
+                    for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> o : below)
+                        if (!typeAnalyzer.lteq(m._3(), o._3())) { lowestHere = false; break; }
+                    if (lowestHere) { lowest = m; break; }
+                }
+                if (lowest == null || viaFirst.contains(lowest._1()))
+                    continue;
+                Functional mf = lowest._1();
+                if (generic) {
+                    if (!genericMethodName(df, Naming.NO_SELF).equals(genericMethodName(mf, Naming.NO_SELF)))
+                        genericNarrowingFinder(tt, df, mf);
+                } else if (joinsTupleElements(df, d._2(), mf))
+                    generateForwardingFor(df, mf, false, d._2(),
+                                          typeAnalyzer.equiv(lowest._3(), tt) ? null : lowest._2(), tt, tt, true);
+            }
+        }
+        cw.endBridges();
+    }
+
+    /*
+     * The parameter types of the dotted method f at the instance inst, as a type descriptor in
+     * which f's own static parameters are named by their places, so that two declarations of
+     * one method compare equal whatever they name their static parameters, followed by the
+     * bounds of those static parameters, Any left out, so that two declarations whose static
+     * parameters have other bounds, which overload each other (P-45), compare unequal; null
+     * where f has a static parameter that is not a type.
+     */
+    private String parameterTypesAtInstance(Functional f, StaticTypeReplacer inst) {
+        Span span = NodeUtil.getSpan(f.name());
+        Type t = NodeUtil.getParamType(f.parameters(), span);
+        List<StaticParam> sps = f.staticParameters();
+        StringBuilder bounds = new StringBuilder();
+        if (!sps.isEmpty()) {
+            List<StaticArg> places = new ArrayList<StaticArg>();
+            for (int i = 0; i < sps.size(); i++) {
+                if (!(sps.get(i).getKind() instanceof com.sun.fortress.nodes.KindType)) return null;
+                places.add(NodeFactory.makeTypeArg(NodeFactory.makeVarType(span, Naming.UP_INDEX + "place" + i)));
+            }
+            StaticTypeReplacer byPlace = new StaticTypeReplacer(sps, places);
+            t = byPlace.replaceIn(t);
+            for (int i = 0; i < sps.size(); i++) {
+                bounds.append(';').append(i).append(':');
+                for (BaseType b : sps.get(i).getExtendsClause())
+                    if (!(b instanceof com.sun.fortress.nodes.AnyType))
+                        bounds.append(NamingCzar.jvmTypeDesc(inst.replaceIn(byPlace.replaceIn(b)), thisApi(), false)).append(',');
+            }
+        }
+        return NamingCzar.jvmTypeDesc(inst.replaceIn(t), thisApi(), false) + bounds;
+    }
+
+    /*
+     * In the class of the trait or object tt, the finder of the generic method super_func, which
+     * forwards to the finder of narrowed_func, whose schema narrows super_func's at the same
+     * parameter types: a call at super_func's schema finds narrowed_func's closure.
+     */
+    private void genericNarrowingFinder(TraitType tt, Functional super_func, Functional narrowed_func) {
+        int selfIndex = ((HasSelfType)super_func).selfPosition();
+        String from_name = genericMethodName(super_func, selfIndex);
+        String to_name = genericMethodName(narrowed_func, selfIndex);
+        String receiverClass = NamingCzar.jvmTypeDescAsTrait(tt, component.getName());
+        MethodVisitor mv = cw.visitMethod(ACC_PUBLIC, from_name, genericMethodClosureFinderSig, null, null);
+        mv.visitCode();
+        mv.visitVarInsn(ALOAD, 0);
+        mv.visitVarInsn(LLOAD, 1);
+        mv.visitVarInsn(ALOAD, 3);
+        mv.visitMethodInsn(inATrait ? INVOKEINTERFACE : INVOKEVIRTUAL, receiverClass, to_name, genericMethodClosureFinderSig);
+        mv.visitInsn(ARETURN);
+        mv.visitMaxs(1,1);
+        mv.visitEnd();
     }
 
     /*
@@ -1765,26 +1904,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                     if (narrowed_func.staticParameters().size() > 0) {
                         if (DEBUG_OVERLOADED_METHOD_CHAINING)
                             System.err.println("Generic narrowing, " + narrowed_func + " narrows " + super_func);
-                        int selfIndex = ((HasSelfType)super_func).selfPosition();
-                        String from_name = genericMethodName(super_func, selfIndex);
-                        String to_name = genericMethodName(narrowed_func, selfIndex);
-                        String sig = genericMethodClosureFinderSig;
-                        int arity = 3; // Magic number, number of parameters to generic method closure finder
-                        // TODO This could be bogus, but for now, let's try it.
-                        String receiverClass = NamingCzar.jvmTypeDescAsTrait(currentTraitObjectType, component.getName());
-                        
-                        MethodVisitor mv = cw.visitMethod(ACC_PUBLIC, from_name, sig, null, null);
-                        mv.visitCode();
-                        
-                        mv.visitVarInsn(ALOAD, 0);
-                        mv.visitVarInsn(LLOAD, 1);
-                        mv.visitVarInsn(ALOAD, 3);
-                        mv.visitMethodInsn(inATrait ? INVOKEINTERFACE : INVOKEVIRTUAL, receiverClass, to_name, genericMethodClosureFinderSig);
-                        
-                        mv.visitInsn(ARETURN);
-                        mv.visitMaxs(1,1);
-                        mv.visitEnd();
-                        
+                        genericNarrowingFinder(currentTraitObjectType, super_func, narrowed_func);
                     } else {
                         generateForwardingFor( super_func, narrowed_func, false, super_inst, null, currentTraitObjectType, currentTraitObjectType, true); // swapped
                     }
@@ -3237,10 +3357,46 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 //        ArrowType at = fndeclToType(x, selfIndex);
 //        String possiblyDottedName = Naming.fmDottedName(singleName(name), selfIndex);
 //        
-//        return genericMethodName(possiblyDottedName, at);    
+//        return genericMethodName(possiblyDottedName, at);
     }
-    
-    
+
+    /*
+     * The name of the finder that a dotted call of a generic method calls: the name that
+     * generateGenericMethod gives the finder of the method's declaration, from the declaring
+     * trait's own static parameters, as every class that answers the call holds it.  The
+     * checker's overloading schema, from which the call's name schemaName is made, writes the
+     * declaration's types at the receiver's instance of the declaring trait where the receiver
+     * is a trait's self, as H for E where Twice[\H\] extends Gen[\H\] calls Gen[\E\]'s
+     * mp[\G\], or T and 0 for T and b0 where Vector[\T,s0\] calls Array1[\T,b0,s0\]'s ivmap,
+     * with the method's own static parameters at their bounds.  The declaration whose own
+     * name, or whose types at the receiver's instance, give schemaName names the finder;
+     * where none does, schemaName stands.
+     */
+    private String genericMethodFinderName(Type receiverType, IdOrOp method, int sargCount,
+                                           String schemaName) {
+        if (receiverType instanceof TraitSelfType)
+            receiverType = ((TraitSelfType) receiverType).getNamed();
+        if (!(receiverType instanceof TraitType)) return schemaName;
+        for (edu.rice.cs.plt.tuple.Pair<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>
+                 assoc : STypesUtil.allMethods((TraitType) receiverType, typeAnalyzer)) {
+            Functional f = assoc.second()._1();
+            if (!(f instanceof HasSelfType) || f.staticParameters().size() != sargCount ||
+                !f.name().getText().equals(method.getText()))
+                continue;
+            int self_index = ((HasSelfType) f).selfPosition();
+            String declared = genericMethodName(f, self_index);
+            if (declared.equals(schemaName)) return declared;
+            ArrowType atInstance =
+                (ArrowType) assoc.second()._2().replaceIn(FnNameInfo.fndeclToType(f, self_index));
+            ArrowType schema = new FnNameInfo(f.staticParameters(), Collections.<StaticParam>emptyList(),
+                    atInstance.getRange(), atInstance.getDomain(), thisApi(), method, f.getSpan())
+                .normalizedSchema(atInstance);
+            if (NamingCzar.genericMethodName(method, schema, thisApi()).equals(schemaName)) return declared;
+        }
+        return schemaName;
+    }
+
+
     
     /**
      * @param name
@@ -6090,8 +6246,12 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         boolean tupleOperand = args.size() == 1 && domain_type instanceof TupleType &&
             !NodeUtil.isVoidType(domain_type) &&
             (args.get(0) instanceof TupleExpr || exprType(args.get(0)) instanceof TupleType);
+        /* The one operand () of an operator that takes no parameter, as in BIG OPLUS[\T\](),
+         * is no operand: the operator takes no value, as a function called with () takes none. */
+        boolean noOperand = args.size() == 1 && args.get(0) instanceof VoidLiteralExpr &&
+            NodeUtil.isVoidType(domain_type);
         int savedParamCount = paramCount;
-        if (tupleOperand)
+        if (tupleOperand || noOperand)
             /* One operand, a tuple, at an operator whose one parameter has a tuple type: the
              * operator takes the tuple's elements, one JVM parameter each, as a function does. */
             evalArg(x, domain_type, args.get(0));
@@ -6103,7 +6263,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             op.accept(this);
         } finally {
             callArgsForAssumption = null;
-            if (tupleOperand) paramCount = savedParamCount;
+            if (tupleOperand || noOperand) paramCount = savedParamCount;
         }
     }
 
@@ -7853,8 +8013,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                     overloading_schema = str.replaceIn(overloading_schema);
                 }
                 
-                String methodName = NamingCzar.genericMethodName(method, (ArrowType) overloading_schema, thisApi());
-                
+                String methodName = genericMethodFinderName(receiverType, method, method_sargs.size(),
+                        NamingCzar.genericMethodName(method, (ArrowType) overloading_schema, thisApi()));
+
                 // Evaluate the object
                 obj.accept(this);
                 castReceiver(receiverCast, receiverType);

@@ -1,0 +1,5 @@
+# The program whose object reaches a trait's narrowing of a generic method through a supertrait not its first, called at the wider trait's type, links and runs.
+tests=GenericNarrowThroughLaterSupertrait
+link
+run
+run_out_contains=PASS

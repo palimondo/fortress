@@ -1,0 +1,18 @@
+(* A nullary big operator called with its static argument written, as the argument of another call, passes its value to that call. *)
+component NullaryBigOperatorArgument
+export Executable
+
+trait Red[\T extends Object\] getter name(): String end
+object RedI[\T extends Object\] extends Red[\T\] getter name(): String = "red" end
+
+opr BIG OPLUS[\T extends Object\](): Red[\T\] = RedI[\T\]
+opr BIG OPLUS[\T extends Object\](g: T): String = use[\T\](BIG OPLUS[\T\](), g)
+use[\T extends Object\](r: Red[\T\], g: T): String = r.name
+
+run(): () = do
+  x: ZZ32 = 3
+  assert(BIG OPLUS[\ZZ32\](x), "red", "reductions.tex, section \"Summations and Other Reduction Expressions\": the nullary BIG OPLUS is the argument of use")
+  println("PASS")
+end
+
+end

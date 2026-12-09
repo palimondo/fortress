@@ -1,2 +1,3 @@
-tests=XXXInheritedGenericMethodCalledByName
+# The program whose trait calls by name a generic method that it inherits from a generic trait, provided by an object below, links.
+tests=InheritedGenericMethodCalledByName
 link

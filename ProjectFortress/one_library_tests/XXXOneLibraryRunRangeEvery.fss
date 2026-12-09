@@ -1,0 +1,11 @@
+(* Under the one library's selection, every element backwards of a rank-2 left range answers the right range to its start, as walk answers it. *)
+component XXXOneLibraryRunRangeEvery
+export Executable
+
+run(): () = do
+  println("REACHED")
+  assert((((0,0)#).every(-1,-1)).asDebugString, "RightRange2D(0,0, -1,-1)", "ranges.tex, section \"Ranges\": the left range (0,0)# every element backwards is the right range to (0,0) with stride (-1,-1)")
+  println("PASS")
+end
+
+end

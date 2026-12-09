@@ -1,5 +1,5 @@
 (* An object whose first supertrait is another inherits a generic trait's override whose return type names the trait's static parameter, and a call at the overridden declaration's signature runs the override. *)
-component XXXOverrideBridgeInheritedTarget
+component OverrideBridgeInheritedTarget
 export Executable
 
 trait S[\T\]
@@ -22,7 +22,6 @@ end
 run(): () = do
   s: S[\ZZ32\] = Wx
   n: ZZ32 = 3
-  println("REACHED")
   assert(s.k(n).tag() = 2, "traits.tex, section \"Method Declarations\": k through S runs W's override, W not first")
   println("PASS")
 end

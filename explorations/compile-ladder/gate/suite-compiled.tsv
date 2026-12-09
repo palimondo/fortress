@@ -318,6 +318,9 @@ tests/postfixTest.fss	prelude
 tests/precedence.fss	prelude
 tests/primeCharacter.fss	one
 tests/rangeOperators.fss	one
+tests/restTest.fss	one
+tests/restTest2.fss	one
+tests/restTest2a.fss	one
 tests/returnAndMutateTuple.fss	one
 tests/rshiftbug.fss	one
 tests/seqLoop.fss	one
