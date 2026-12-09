@@ -1,0 +1,5 @@
+# The program that reads five decimals by strToFloat, three with an exponent, compiles under the one library's selection, runs and finds each value.
+tests=OneLibraryRunStrToFloatExponent
+compile
+run
+run_out_contains=PASS

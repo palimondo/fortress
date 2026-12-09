@@ -4871,16 +4871,21 @@ strToInt(s: String): ZZ32 = strToInt(s,10)
 
 
 strToFloat(s: String): RR64 = do   (*) Quick and dirty implementation
+  (mant, ex) =
+      if 'E' IN s then (s.upto('E'), strToInt(s.beyond('E')))
+      elif 'e' IN s then (s.upto('e'), strToInt(s.beyond('e')))
+      else (s, 0) end
   (i0, neg) =
-      if |s| = 0 then (0, false)
-      elif s[0] = '-' then (1, true)
-      elif s[0] = '+' then (1, false)
+      if |mant| = 0 then (0, false)
+      elif mant[0] = '-' then (1, true)
+      elif mant[0] = '+' then (1, false)
       else (0, false) end
-  intpart = s.upto('.')
-  frac = s.beyond('.')
+  intpart = mant.upto('.')
+  frac = mant.beyond('.')
   both = intpart || frac
   ten: ZZ = 10
-  q = (SUM[\ZZ\][k <- 0 # (|both| - i0)] ten^k big(both[|both| - 1 - k].codePoint - '0'.codePoint))/(ten^(|frac|))
+  digits = SUM[\ZZ\][k <- 0 # (|both| - i0)] ten^k big(both[|both| - 1 - k].codePoint - '0'.codePoint)
+  q = if ex >= 0 then (digits ten^ex)/(ten^(|frac|)) else digits/(ten^(|frac| - ex)) end
   (if neg then -q else q end).asRR64
 end
 
