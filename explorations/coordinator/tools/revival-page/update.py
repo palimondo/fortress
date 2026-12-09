@@ -145,11 +145,13 @@ def read_values(landing):
             stop('the %s is %d in PLAN.md but %d in %s' % (k, v[k + '_plan'], v[k], summary_rel))
     verdicts = re.findall(r'^# microgpt-walk VERDICT: (.*)$', summary, re.M)
     rcs = re.findall(r'^# microgpt-walk rc=(\d+)', summary, re.M)
-    if len(verdicts) != 2 or len(rcs) != 2:
-        stop('%s has %d microgpt-walk VERDICT lines and %d rc lines, not the two of the quick pair' % (summary_rel, len(verdicts), len(rcs)))
-    if not all(re.fullmatch(r'(\d+) PASS, 0 FAIL of \1 -- ALL PASS', x) for x in verdicts) or rcs != ['0', '0']:
-        stop('the quick check did not pass both programs (%s; rc %s); the block\'s form has words only for both passing'
+    # Two programs until climb batch 39 (C4 and the APL program), three from it (the Fable form of C5 too: tools/mg-run.sh).
+    if len(rcs) not in (2, 3) or len(verdicts) != len(rcs):
+        stop('%s has %d microgpt-walk VERDICT lines and %d rc lines, not two or three of each' % (summary_rel, len(verdicts), len(rcs)))
+    if not all(re.fullmatch(r'(\d+) PASS, 0 FAIL of \1 -- ALL PASS', x) for x in verdicts) or any(r != '0' for r in rcs):
+        stop('the quick check did not pass every program (%s; rc %s); the block\'s form has words only for every program passing'
              % ('; '.join(verdicts), ', '.join(rcs)))
+    v['programs'] = len(rcs)
 
     # the distance's open reading: phase 3's sentence on what the zero rests on
     if v['distance'] != 0:
@@ -277,8 +279,10 @@ def block(v):
         ('%d, under one reading that the curator has still to decide (section 5, phase 3).' if v.get('reading_open', True)
          else '%d, under one reading that landed at its default (section 5, phase 3).') % v['distance'],
         '%d of %d.' % (v['bindings'], v['bindings_of']),
-        'the flat and the APL program pass the quick check.',
-        'both programs stop at names that only the library declares, until the switch-over.',
+        ('the flat program, the APL program and the Fable form of C5 pass the quick check.' if v['programs'] == 3
+         else 'the flat and the APL program pass the quick check.'),
+        ('the three programs stop at names that only the library declares, until the switch-over.' if v['programs'] == 3
+         else 'both programs stop at names that only the library declares, until the switch-over.'),
         next_text(v),
     ]
     md = '\n'.join(['**%s**' % heading, ''] + ['- **%s:** %s' % (l, t) for l, t in zip(LABELS, texts)])
@@ -463,7 +467,7 @@ def main():
     print('  checker count    %d (%s, COUNT; PLAN.md)' % (v['count'], v['summary_rel']))
     print('  distance         %d, %s (%s, DISTANCE; PLAN.md; phase 3\'s reading)' % (v['distance'], 'one open reading' if v.get('reading_open', True) else 'its one reading landed', v['summary_rel']))
     print('  native bindings  %d of %d (FACTS F-32, its count of the bindings)' % (v['bindings'], v['bindings_of']))
-    print('  microGPT walk    both quick checks pass (%s, # microgpt-walk)' % v['summary_rel'])
+    print('  microGPT walk    all %d quick checks pass (%s, # microgpt-walk)' % (v['programs'], v['summary_rel']))
     print('  next             %s' % ('batch %s (PLAN.md, "The phases", %s%s)' % (v['next']['batch'], v['next']['source'],
                                      '; then %s' % ', '.join(v['planned'][1:]) if len(v['planned']) > 1 else '') if v['next']
                                      else 'none planned (PLAN.md, "The phases"); %s (POSITIONS P-33, its headline)' % v['order']))
