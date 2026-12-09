@@ -115,15 +115,71 @@ So the dispatcher fails before the cast on both forms: the bool arm at R-307's r
 
 ## The ladder
 
-`explorations/compile-ladder/plan-38/probes/ladder.sh . <29 programs>` on the rung's tree: LADDER_PLACEHOLDER
+`explorations/compile-ladder/plan-38/probes/ladder.sh . <the 29 programs>` on the rung's final code, `ac5c0f3140`, after the tracks, with the one library's fourteen jars in the tree's `caches-one`: each program under walk, then linked under `FORTRESS_LIBRARY=one` and run with the verifier on. Every line reads `walk=0 compile=0 run=0 same=yes stage=passes`, as
+
+    L07Mat2 walk=0 compile=0 run=0 same=yes stage=passes
+    W04Forward walk=0 compile=0 run=0 same=yes stage=passes
+    V20Heads walk=0 compile=0 run=0 same=yes stage=passes
+
+and the log's last line, `EXIT=1`, is the script's status of its last check, as the note on run 1's ladder explains (`ladder-after-run-1.md`, section 1). An earlier run of the same 29 on `43093e1cdd` (before `ac5c0f3140`) passed 28; `V20Heads` died at 'NoClassDefFoundError: n#1$RTTIc' (`V20Heads.fss:36`), its `headsN` of seven parameters past the first commit's limit of six, which `ac5c0f3140` lifts. No program of these 29 still fails, so none has a first wall to report. The ladder's other 46 programs were not run.
+
+| rung | program | before (`ladder-after-run-1.md`, section 2) | after, at `ac5c0f3140` |
+|---|---|---|---|
+| 7 | `L07Mat2` | run, R-1171 | runs, its output walk's |
+| 16 | `L16MatMul` | run, R-1171 | runs, its output walk's |
+| 17 | `L17MatT` | run, R-1171 | runs, its output walk's |
+| 30 | `V13Transpose` | run, R-1171 | runs, its output walk's |
+| 32 | `V15TransposeOp` | run, R-1171 | runs, its output walk's |
+| 35 | `V18Row` | run, R-1171 | runs, its output walk's |
+| 41 | `V24PlusPlanes` | run, R-1171 | runs, its output walk's |
+| 53 | `W04Forward` | run, R-1171 | runs, its output walk's |
+| 21b | `V04bMatSized` | run, R-1171 | runs, its output walk's |
+| 29b | `V12bDiagSized` | run, R-1171 | runs, its output walk's |
+| 32b | `V15bTransposeOpApi` | run, R-1171 | runs, its output walk's |
+| 34b | `V17bViewSized` | run, R-1171 | runs, its output walk's |
+| 38b | `V21bUnheadsSized` | run, R-1171 | runs, its output walk's |
+| 40b | `V23bBatchedSized` | run, R-1171 | runs, its output walk's |
+| 42b | `V25bRowsSized` | run, R-1171 | runs, its output walk's |
+| 43b | `V26bRows2Sized` | run, R-1171 | runs, its output walk's |
+| 46b | `V29bGatherSized` | run, R-1171 | runs, its output walk's |
+| 47b | `V30bOnehotSized` | run, R-1171 | runs, its output walk's |
+| 48b | `V31bPickSized` | run, R-1171 | runs, its output walk's |
+| 18 | `V01Vec` | load, R-1173 | runs, its output walk's |
+| 19 | `V02Zeros` | load, R-1173 | runs, its output walk's |
+| 20 | `V03Keys` | load, R-1173 | runs, its output walk's |
+| 21 | `V04Mat` | load, R-1173 | runs, its output walk's |
+| 34 | `V17View` | load, R-1173 | runs, its output walk's |
+| 37 | `V20Heads` | load, R-1173 | runs, its output walk's |
+| 38 | `V21Unheads` | load, R-1173 | runs, its output walk's |
+| 46 | `V29Gather` | load, R-1173 | runs, its output walk's |
+| 47 | `V30Onehot` | load, R-1173 | runs, its output walk's |
+| 48 | `V31Pick` | load, R-1173 | runs, its output walk's |
 
 ## The whole tracks
 
-TRACKS_PLACEHOLDER
+Run once on the final code, `ac5c0f3140` (no change of code followed), detached, one after the other; the build at their start kept both caches folders ('Caches … default_repository/caches kept', '… caches-one kept'). Machine: 4 CPUs, Intel Xeon Processor @ 2.30 GHz, OpenJDK 25, `FORTRESS_THREADS=4` in the tracks, another rung's agent running beside them.
+
+    ant testQuick
+        [junit] Tests run: 86, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 143.28 sec      (library)
+        [junit] Tests run: 263, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 214.01 sec     (othercompiler)
+        [junit] Tests run: 2025, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 710.323 sec   (compiler)
+    BUILD SUCCESSFUL
+    Total time: 11 minutes 57 seconds
+    ant testOneLibrary
+        [junit] Tests run: 131, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 267.552 sec
+    BUILD SUCCESSFUL
+    Total time: 4 minutes 30 seconds
+
+The rung's tests are in them, the last runs after the last change of code: `compiler_tests/GenericCoverCall` and `NatOpenRun` 'Passed' with their links 'OK', `XXXOprArmDispatch` 'OK Saw expected exception'; `OneLibraryRunMatrixRead`, `OneLibraryRunViewBelowMatrix`, `OneLibraryRunWholeVectorAssign`, `OneLibraryRunClosureSizedCapture`, `OneLibraryRunSeqOverStrings`, `OneLibraryRunArrayRunTimeSize` and `OneLibraryRunListGrow` 'Passed'. `tests/XXXGenericArmBoolOprWalk` ran through `harness-one.sh` after its commit, with no change of walk's code ('OK Saw expected exception'). The rung changes no Java or Scala of the checker, of walk or of a shared phase, so `ant testSystem` is the gate's; the four-thread atomic runs are not asked: the edits touch no transaction, top-level mutable state or first load.
 
 ## The interpreter's suite on the compiled path
 
-SUITE_PLACEHOLDER
+The rung's change is on the compiled path, so after the last edit the programs of `ProjectFortress/tests/` that the gate's list does not hold and that its change can make pass were tried, each under both libraries: every one whose run stopped at the link or the run in the count of 2026-11-24 (`explorations/compile-ladder/suite-compiled-2026-11-24/programs.tsv`, phase `link` or `run`), and three newer programs that read matrices (`Array2ShiftedSlice`, `SizedScalarExtensionWalk`, `XXXMatrixScalarOwnNumberType`): 115 programs, 230 lines.
+
+    explorations/coordinator/tools/suite-compiled/run.sh <that list> - <work> <out>
+    (verdicts.tsv: 16 PASS, 214 FAIL; EXIT=1, since every line of a list passed as its first argument counts as listed)
+
+Fifteen programs pass, `NatOpenWalk` under both libraries and the rest under the one library alone; each is added to `explorations/compile-ladder/gate/suite-compiled.tsv` under `one`: `Array2SliceAtNonzeroBase`, `ArrayFactoryAbstractNumber`, `ArrayInferredElementVectorWalk`, `BigMinMax`, `GeneratorNullPointer`, `GeneratorSize`, `NatOpenWalk`, `NumberOwnTypeArrayWalk`, `RangeSubscriptPositions`, `anyLenArray`, `atomicArrayOps`, `conditionalGenerator`, `generatedExpr`, `multiGenFor`, `objectExprMystery`. Each is judged by its own verdict (P-103); the rung did not run them on the base's code, so which of them its change made pass, and which an earlier landing, is not measured. The list then holds 345 programs; no listed program was run here.
 
 ## Where the fix belongs, and the precedent search
 
@@ -150,7 +206,7 @@ Each of the six rows has its answer in the text: the read and the whole-array as
 - Sentences of the specification made false: section above.
 - Open rows that cite a file edited, beyond the section's: listed under "Open rows of the files edited".
 - Files edited (STAGE_BLIND): `ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java`, `ProjectFortress/src/com/sun/fortress/compiler/codegen/FreeVariables.java`, `ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java`, `ProjectFortress/src/com/sun/fortress/runtimeSystem/MethodInstantiater.java`, `Specification/appendices/changes.tex`; and tests. All five are in the section's file list; no file beyond it. No stage runs (the section: none; every edited path is the code generator, its dispatch methods, the run time or the specification).
-- A program of the compiled tracks that changed its verdict besides the rung's tests: TRACKS_VERDICT_PLACEHOLDER
+- A program of the compiled tracks that changed its verdict besides the rung's tests: none. Both tracks report no failure on the final code, so no plain test failed and no `XXX` test of theirs lost its expected failure.
 
 ## Open rows of the files edited (P-180, fork X3)
 
@@ -189,3 +245,13 @@ Each of the six rows has its answer in the text: the read and the whole-array as
 ## Commands worked out
 
 - javap of one class of a jar whose entries' names are too long for the file system: extract the entry with Python's `zipfile` to a short name, then `javap -J-Dstdout.encoding=UTF-8 -p` (UTF-8 names, `⟦⟧` printed).
+
+## Left open
+
+No fork or ask for the curator: each row's answer is in the text and the record (section "What the specification settles"), and each choice among ways is a decision above that a later commit can take back.
+
+- Settled fix, work for a later batch: NEW-S-1, the compiled checker's crash on a declaration whose type has an `opr` static parameter (`SNodeUtil.scala:197`), settled by the overloading rules, which accept the program, as walk loads it; its home is `compiler_tests/XXXOprArmDispatch`.
+- Settled fix, work for a later batch: NEW-S-2, walk's choice of the plain declaration over a more specific one generic in a `bool` or `opr` static parameter (`tests/XXXGenericArmBoolOprWalk.fss`), settled by "Overloading Resolution": the most specific applicable declaration runs.
+- Settled fix, work for a later batch: a table for the run-time instance of each call that opens a size (`CodeGen.openedSizeCall`, `CodeGen.java:9279`), as a dispatch method's generic arm keeps a static table (`OverloadSet.java:1823-1859`); today each such call asks the class loader again. Not measured; microGPT's corpus calls `array` a few times, and a list's growth calls `primitiveImmutableArray` once per doubling.
+- For the gather, not this rung's lines: `Specification/appendices/changes.tex:4944-4949`, made false by R-1333's fix (section "Sentences of the specification made false", with the words proposed).
+- Read in the code, no run shows them, no row: R-1173's forms not taken (an opened size inside a type argument, beside a `bool` or `opr` static argument or a size expression, at a varargs parameter); R-1333's dispatch arm or forwarder at a generic cover.
