@@ -16,7 +16,6 @@
 tests/AfterTypeChecking.fss	one
 tests/AliasedGetterTest.fss	prelude
 tests/AnyNativesIntrinsicWalk.fss	one
-tests/Array2SliceAtNonzeroBase.fss	one
 tests/ArrayFactoryAbstractNumber.fss	one
 tests/ArrayInferredElementVectorWalk.fss	one
 tests/AsExprSimple.fss	prelude
