@@ -16527,3 +16527,17 @@ pointers to F-352 rewritten to F-396 in: P-33
 ### F-465
 
 2026-12-09 21:55Z · added · from `explorations/compile-ladder/rung-checker-overloading-triage/REPORT.md`, "1. What changed and why" · by climb batch 39c gather: rung O hand-over, its skeptic's limits
+
+### F-401
+
+2026-12-09 21:56Z · rewritten · from `explorations/compile-ladder/rung-walk-transactions/REPORT.md`, "What changed and why" · by climb batch 39c gather: rung T's record, R-952 fixed: tryatomic inside atomic a nested transaction
+
+- F-401 **An exit out of an `atomic` block commits the block's transaction and keeps its writes, on both paths.** Compiled, the block's handler `BaseTask.leaveTransaction` commits on a `LabelExit` as `endTransaction` does at a normal end; walk's `FortressTaskRunner.doItOnce` commits on a `LabelException` as at a normal end. A commit that fails runs the block again, as at a normal end, and an exception other than an exit still discards the writes. A nested block's commit hands its writes to the outer one, whose commit on the same exit stores them. Neither path tells an exit to an enclosing label from one to a label block that has completed, so such a late exit also commits the atomic blocks it passes (R-1041, the exit after its label block has completed). Under walk a `tryatomic` block that no `atomic` block encloses runs the same `doItOnce`, and passes an exit and a Fortress exception out as they are, so the exit reaches its label with the writes kept and a `catch` around it takes the exception with the writes discarded (walk's `tryatomic` case in `interpreter/evaluator/Evaluator.java`). So a program may exit out of an atomic block (`Specification/basic/expressions/atomic.tex`, "Atomic Expressions"). Tests: `tests/ExitOutOfAtomicWalk.fss`, `compiler_tests/ExitOutOfAtomicCompiled`, `tests/ExitOutOfTryAtomicWalk.fss`, `tests/ThrowOutOfTryAtomicWalk.fss`. Detail: `compile-ladder/rung-exit-out-of-atomic/REPORT.md`, "What changed and why" and "The tests: failing on the base, passing after". For `tryatomic`: `compile-ladder/rung-walk-tryatomic-rethrow/REPORT.md`.
+
+### F-466
+
+2026-12-09 21:56Z · added · from `explorations/compile-ladder/rung-walk-transactions/REPORT.md`, "What changed and why" · by climb batch 39c gather: rung T hand-over 1 of 2, with its skeptic's cases
+
+### F-467
+
+2026-12-09 21:56Z · added · from `explorations/compile-ladder/rung-walk-transactions/REPORT.md`, "The count of the transaction log's entries for an uncaptured local" · by climb batch 39c gather: rung T hand-over 2 of 2

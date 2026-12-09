@@ -17,8 +17,11 @@ import com.sun.fortress.interpreter.evaluator.tasks.FortressTaskRunner;
 import com.sun.fortress.interpreter.evaluator.values.FValue;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Enumeration;
+import java.util.IdentityHashMap;
 import java.util.List;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
@@ -53,12 +56,19 @@ public class Transaction {
     // Used for debugging
     private ConcurrentHashMap<ReferenceCell, ConcurrentHashMap<FortressTaskRunner, String>> updates;
 
+    /**
+     * The cells that a nested transaction read, which its parent answers for once it ends; null for
+     * a transaction without a parent.  The threads of one transaction share it.
+     */
+    private final Set<ReferenceCell> reads;
+
 
     /**
      * Creates a new, active transaction.
      */
     public Transaction() {
         parent = null;
+        reads = null;
         children = new ArrayList<Transaction>();
         nestingDepth = 0;
         myStatus = new AtomicReference(Status.ACTIVE);
@@ -71,6 +81,7 @@ public class Transaction {
 
     public Transaction(Transaction p) {
         parent = p;
+        reads = p == null ? null : Collections.newSetFromMap(new IdentityHashMap<ReferenceCell, Boolean>());
         children = new ArrayList<Transaction>();
         count = counter.getAndIncrement();
 
@@ -131,6 +142,33 @@ public class Transaction {
             if (!m.containsKey(runner)) m.put(runner, s);
             else m.put(runner, m.get(runner) + s);
         }
+    }
+
+    /** Notes that this transaction read the cell, where a parent will answer for the read. */
+    public void recordRead(ReferenceCell rc) {
+        if (reads == null) return;
+        synchronized (reads) {
+            reads.add(rc);
+        }
+    }
+
+    /**
+     * Makes the parent a reader of each cell that this transaction read, so that a writer outside
+     * them both aborts the parent until it ends: the parent answers for those reads at its own commit
+     * (Specification/basic/expressions/atomic.tex, section "Atomic Expressions").  Returns false
+     * where a read no longer holds, which a writer shows by having aborted this transaction.
+     */
+    public boolean answerForReadsAtParent() {
+        if (parent == null) return true;
+        List<ReferenceCell> cells;
+        synchronized (reads) {
+            cells = new ArrayList<ReferenceCell>(reads);
+        }
+        for (ReferenceCell rc : cells) {
+            if (!rc.addReaderFor(parent, this)) return false;
+            parent.recordRead(rc);
+        }
+        return isActive();
     }
 
     public int getNestingDepth() {
@@ -227,6 +265,7 @@ public class Transaction {
      * @return whether transaction was committed
      */
     public boolean commit() {
+        if (myStatus.get() == Status.ACTIVE && !answerForReadsAtParent()) return false;
         while (myStatus.get() == Status.ACTIVE) {
             if (myStatus.compareAndSet(Status.ACTIVE, Status.COMMITTED)) {
                 if (debug) {

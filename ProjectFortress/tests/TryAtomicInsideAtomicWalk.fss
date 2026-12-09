@@ -1,0 +1,54 @@
+(* A tryatomic block inside an atomic block is a nested transaction: each of its runs in the arms of a parallel for either keeps its update or throws TryAtomicFailure, abort() fails it alone, and a failure or an exception discards its writes. atomic.tex, section "Atomic Expressions"; transactions.tex, section "Abortable Atomicity". *)
+component TryAtomicInsideAtomicWalk
+export Executable
+
+object Boom extends UncheckedException end
+
+run(): () = do
+  var c: ZZ32 := 0
+  var failures: ZZ32 := 0
+  atomic do
+    for i <- 1#400 do
+      try
+        tryatomic do c := c + 1 end
+      catch e
+        TryAtomicFailure => atomic do failures := failures + 1 end
+      end
+    end
+  end
+  assert(c + failures, 400, "each tryatomic inside atomic keeps its update or throws TryAtomicFailure")
+
+  var r: ZZ32 := 0
+  var caught: ZZ32 := 0
+  atomic do
+    try
+      tryatomic do
+        r := 5
+        throw Boom
+      end
+    catch e
+      Boom => caught := 1
+    end
+  end
+  assert(caught, 1, "an exception out of a tryatomic inside atomic reaches the catch around it")
+  assert(r, 0, "an exception out of a tryatomic inside atomic discards its writes")
+
+  var v: ZZ32 := 0
+  var aborted: ZZ32 := 0
+  atomic do
+    var w: ZZ32 := 1
+    try
+      tryatomic do
+        w := 5
+        abort()
+      end
+    catch e
+      TryAtomicFailure => aborted := aborted + 1
+    end
+    v := w
+  end
+  assert(aborted, 1, "abort() inside a tryatomic inside atomic throws TryAtomicFailure once")
+  assert(v, 1, "abort() inside a tryatomic inside atomic discards its writes")
+end
+
+end

@@ -1,0 +1,98 @@
+(* A mutable local reverts when an atomic block that writes it aborts or throws, also inside a block, a call, a loop and the arms of a parallel for, and keeps every committed write. atomic.tex, section "Atomic Expressions". *)
+component LocalRevertsInAtomicWalk
+export Executable
+
+object Boom extends UncheckedException end
+
+bump(): ZZ32 = do
+  var t: ZZ32 := 0
+  atomic do t := t + 1 end
+  t := t + 10
+  atomic do t := t + 100 end
+  t
+end
+
+run(): () = do
+  var l: ZZ32 := 0
+  deadline: ZZ64 = nanoTime() + 50000000
+  atomic do
+    l := l + 1
+    if nanoTime() < deadline then abort() end
+  end
+  assert(l, 1, "a local written in a block that aborts keeps only the committed write")
+
+  var m: ZZ32 := 5
+  try
+    atomic do
+      m := 6
+      throw Boom
+    end
+  catch e
+    Boom => ()
+  end
+  assert(m, 5, "a local written in a block that throws reverts")
+
+  var r: ZZ32 := 0
+  atomic do
+    var u: ZZ32 := 0
+    try
+      atomic do
+        u := 5
+        throw Boom
+      end
+    catch e
+      Boom => ()
+    end
+    u := u + 1
+    r := u
+  end
+  assert(r, 1, "a local declared in a block reverts when a nested block throws")
+
+  var w: ZZ32 := 0
+  atomic do
+    var v: ZZ32 := 0
+    inner: ZZ64 = nanoTime() + 50000000
+    atomic do
+      v := v + 1
+      if nanoTime() < inner then abort() end
+    end
+    w := v
+  end
+  assert(w, 1, "a local declared in a block keeps only the committed write of a nested block that aborts")
+
+  var b: ZZ32 := 0
+  atomic do b := bump() end
+  assert(b, 111, "a call inside a block sees its own local's writes before and after its blocks")
+  assert(bump(), 111, "outside a block the same call sees them too")
+
+  var s: ZZ32 := 0
+  var k: ZZ32 := 0
+  while k < 50 do
+    atomic do s := s + k end
+    k := k + 1
+  end
+  assert(s, 1225, "a loop's blocks keep every write of a local that the loop also writes")
+
+  var p: ZZ32 := 0
+  atomic do
+    for j <- 1#400 do
+      atomic do p := p + 1 end
+    end
+  end
+  assert(p, 400, "the arms of a parallel for in a block keep every write")
+
+  var q: ZZ32 := 0
+  try
+    atomic do
+      for j <- 1#40 do
+        atomic do q := q + 1 end
+      end
+      throw Boom
+    end
+  catch e
+    Boom => ()
+  end
+  assert(q, 0, "the arms' writes revert when the block that holds them throws")
+end
+
+end

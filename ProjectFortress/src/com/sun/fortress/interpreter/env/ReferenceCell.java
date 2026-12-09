@@ -84,7 +84,7 @@ public class ReferenceCell extends IndirectionCell {
     }
 
 
-    private synchronized void cleanup() {
+    synchronized void cleanup() {
         Transaction w = node.getWriter();
         if (Transaction.debug) FortressTaskRunner.debugPrintln("Cleanup:" + this + " start with node = " + node);
         while (w != null && transactionIsNotActive(w)) {
@@ -180,12 +180,25 @@ public class ReferenceCell extends IndirectionCell {
             return node.getValue();
         } else if (w == null || w.isAncestorOf(me)) {
             node.addReader();
+            me.recordRead(this);
             if (Transaction.debug) me.addRead(this, node.getValue());
             return node.getValue();
         } else if (w.isActive()) {
             node.resolveWriteConflict();
         }
         return getValue();
+    }
+
+    /**
+     * Makes parent a reader of this cell's value in place of child, a nested transaction that read
+     * it and ends.  Returns false where child no longer holds the read: a writer has aborted it, or
+     * sealed the value's readers.
+     */
+    public synchronized boolean addReaderFor(Transaction parent, Transaction child) {
+        cleanup();
+        if (!child.isActive()) return false;
+        if (node == ValueNode.nullValueNode) return true;
+        return node.getReaders().add(parent);
     }
 
     public FValue getValueNull() {
@@ -215,6 +228,58 @@ public class ReferenceCell extends IndirectionCell {
 
     public boolean isInitialized() {
         return getValue() != null;
+    }
+
+    /**
+     * The cell of a mutable local that one thread alone reaches (UncapturedLocals).  An access at
+     * the transaction in which the local was declared, outside every atomic block of its scope or
+     * inside a block that encloses its declaration, takes no transaction bookkeeping: it reads or
+     * replaces the value in place.  An access inside a block that does not enclose the declaration
+     * keeps it, so that the local reverts when that block aborts or throws
+     * (Specification/basic/expressions/atomic.tex, section "Atomic Expressions").
+     */
+    public static final class Local extends ReferenceCell {
+        private final Transaction declaredIn;
+
+        public Local(FType t) {
+            super(t);
+            declaredIn = FortressTaskRunner.getTransaction();
+        }
+
+        public Local(FType t, FValue v) {
+            super(t, v);
+            declaredIn = FortressTaskRunner.getTransaction();
+        }
+
+        /** The node to read or replace in place, once the blocks nested inside the declaration have ended; null if one has not. */
+        private ValueNode settled() {
+            Transaction w = node.getWriter();
+            if (w != null && w != declaredIn) {
+                cleanup();
+                w = node.getWriter();
+                if (w != null && w != declaredIn) return null;
+            }
+            return node;
+        }
+
+        @Override
+        public synchronized FValue getValue() {
+            if (FortressTaskRunner.getTransaction() != declaredIn) return super.getValue();
+            ValueNode n = settled();
+            return n == null ? super.getValue() : n.getValue();
+        }
+
+        @Override
+        public synchronized void assignValue(FValue f2) {
+            if (FortressTaskRunner.getTransaction() != declaredIn) {
+                super.assignValue(f2);
+                return;
+            }
+            ValueNode n = settled();
+            if (n == null) super.assignValue(f2);
+            else if (n == ValueNode.nullValueNode) node = new ValueNode(f2, declaredIn, null, null);
+            else n.value = f2;
+        }
     }
 
 }

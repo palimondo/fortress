@@ -28,7 +28,7 @@ test1()=do
       end
     end
   end
-  assert(count, successes, "TryAtomic should be flattened to a noop")
+  assert(count, successes + failures, "each tryatomic inside atomic succeeds or throws TryAtomicFailure")
 end
 
 run():()=do

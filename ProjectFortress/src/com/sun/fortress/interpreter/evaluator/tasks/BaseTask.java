@@ -148,10 +148,27 @@ public abstract class BaseTask extends RecursiveAction {
         if (transaction == null) {
             throw new PanicException(Thread.currentThread().getName() + "Giving up null transaction");
         }
-        //    if (transaction.isActive()) {
-        //        throw new PanicException(Thread.currentThread().getName() + "How did an active transaction escape?");
-        //    }
-        transaction = transaction.getParent();
+        Transaction ended = transaction;
+        transaction = ended.getParent();
+        if (!ended.isCommitted()) leaveTransaction(ended);
+    }
+
+    /**
+     * Ends a transaction that did not commit: an exception left its block, or it was aborted.  Its
+     * writes are discarded (Specification/basic/expressions/atomic.tex, section "Atomic
+     * Expressions").  An exception was thrown on what the transaction read, so a nested
+     * transaction's parent answers for those reads at its own commit; where they no longer hold,
+     * because a writer aborted the transaction, the nested block starts again in place of the
+     * exception.
+     */
+    private static void leaveTransaction(Transaction ended) {
+        if (ended.getParent() == null) {
+            ended.abort();
+            return;
+        }
+        boolean held = ended.isActive() && ended.answerForReadsAtParent();
+        ended.abort();
+        if (!held) throw new AbortedException(ended, "the reads of a nested block that did not commit no longer hold");
     }
 
     public void recordException(Throwable t) {
