@@ -1,9 +1,9 @@
-(* A field's initializer reads a field declared before it in the same object, whose name is in scope there (objects.tex, section "Field Declarations"). *)
+(* A field's initializer reads a field declared before it in the same object without a type, whose name is in scope there at its initializer's type (objects.tex, section "Field Declarations"). *)
 component XXXFieldInitializerReadsEarlierField
 export Executable
 
 object Pair(a: ZZ32, b: ZZ32)
-    sz: ZZ32 = a + b
+    sz = a + b
     twice: ZZ32 = sz + sz
 end
 
