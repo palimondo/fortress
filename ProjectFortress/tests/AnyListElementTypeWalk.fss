@@ -1,4 +1,4 @@
-(* AnyList's ||, addLeft and addRight, and the list comprehension, give a list whose element type is the join of its elements' types. *)
+(* AnyList's || and the list comprehension give a list whose element type is the join of its elements' types, and List's addLeft and addRight keep the list's element type. *)
 component AnyListElementTypeWalk
 import List.{...}
 export Executable
@@ -11,16 +11,16 @@ run(): () = do
     c = a || <|[\String\] "x"|>
     assert(kinds(c), "ZZ32:false Number:false Object:true", "|| of a list of ZZ32 and a list of String")
     assert(|c|, 3, "|| keeps every element")
-    d = a.addLeft("y")
-    assert(kinds(d), "ZZ32:false Number:false Object:true", "addLeft of a String to a list of ZZ32")
-    e = a.addRight(2.5)
-    assert(kinds(e), "ZZ32:false Number:true Object:false", "addRight of an RR64 to a list of ZZ32")
+    d: List[\ZZ32\] = a.addLeft(0)
+    assert(kinds(d), "ZZ32:true Number:false Object:false", "addLeft of a ZZ32 to a list of ZZ32")
+    e: List[\ZZ32\] = a.addRight(3)
+    assert(kinds(e), "ZZ32:true Number:false Object:false", "addRight of a ZZ32 to a list of ZZ32")
     f = a || <|[\ZZ32\] 3|>
     assert(kinds(f), "ZZ32:true Number:false Object:false", "|| of two lists of ZZ32")
     g = <|[\RR64\] 1.5|> || a
     assert(kinds(g), "ZZ32:false Number:true Object:false", "|| of a list of RR64 and a list of ZZ32")
-    q = (<|[\ZZ32\] 1|>.addLeft("z")).addRight(3)
-    assert(kinds(q), "ZZ32:false Number:false Object:true", "addLeft then addRight")
+    q: List[\ZZ32\] = (<|[\ZZ32\] 1|>.addLeft(0)).addRight(3)
+    assert(kinds(q), "ZZ32:true Number:false Object:false", "addLeft then addRight")
     assert(|q|, 3, "addLeft then addRight keep every element")
     k: List[\ZZ32\] = <| 2 x | x <- 0#3 |>
     assert(kinds(k), "ZZ32:true Number:false Object:false", "a comprehension at its declared type")

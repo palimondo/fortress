@@ -86,8 +86,6 @@ private expansion(curr: ZZ32, new: ZZ32): ZZ32 =
 trait AnyList excludes { Number, HasRank, String }
         comprises { List[\E\] } where [\E\]
     opr ||(self, f:AnyList): AnyList = app(self,f)
-    addLeft(e:Any): AnyList = singleton(e) || self
-    addRight(e:Any): AnyList = self || singleton(e)
 end
 
 private app[\T,E extends T,F extends T\](a:List[\E\], b:List[\F\]): List[\T\] =

@@ -1,0 +1,11 @@
+(* A list's addLeft takes an element of the list's element type only, so a String added to a List[\ZZ32\] is refused. *)
+component ListAddLeftForeignElementRefusedWalk
+import List.{...}
+export Executable
+
+numbers: List[\ZZ32\] = <|[\ZZ32\] 1, 2|>
+foreign = numbers.addLeft("y")
+
+run(): () = println(foreign)
+
+end

@@ -164,8 +164,9 @@ run():() = do
   chkApp(testLens,testU)
   chkApp(testLens,(testU || testStr).drop(1))
   chkApp(testLens,(testStr || testU).drop(1))
-  chkApp(testLens,testLens.addLeft("Hello"))
-  chkApp(testLens,testLens.addRight("Hello"))
+  testO : List[\Object\] = <|[\Object\] x | x <- testLens |>
+  chkApp(testLens,testO.addLeft("Hello"))
+  chkApp(testLens,testO.addRight("Hello"))
   finish = nanoTime()
   ms = ((finish-start) + 500000) DIV 1000000
   println( //"Succeeded in " (ms.asRR64/1000.0) "s")

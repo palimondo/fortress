@@ -57,8 +57,6 @@ import CovariantCollection.{AnyCovColl}
 trait AnyList excludes { Number, HasRank, String }
         comprises { List[\E\] } where [\E\]
     opr ||(self, f:AnyList): AnyList
-    addLeft(e:Any): AnyList
-    addRight(e:Any): AnyList
 end
 
 (** %List%.  We return a %Generator% for non-list-specific operations
