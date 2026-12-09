@@ -634,6 +634,22 @@ public class EvaluatorBase<T> extends NodeAbstractVisitor<T> {
             }
             Type ty = NodeUtil.optTypeOrPatternToType(t).unwrap();
             if (addLone(ty, a, typeParams, lone, loneType)) continue;
+            if (ty instanceof TupleType && a instanceof FTuple && wholeTuple((TupleType) ty, (FTuple) a)) {
+                // a tuple parameter: each element at its own element type, a type parameter alone among them
+                List<Type> ets = ((TupleType) ty).getElements();
+                List<FValue> vs = ((FTuple) a).getVals();
+                for (int k = 0; k < ets.size(); k++) {
+                    Type ek = ets.get(k);
+                    FValue ak = vs.get(k);
+                    if (addLone(ek, ak, typeParams, lone, loneType)) continue;
+                    Set<String> mk = mentions(ek, tp_set);
+                    if (mk.isEmpty()) continue;
+                    FType akt = LanguageTypes.traitOf(ak.type());
+                    if (akt == null) return null;
+                    if (unifyArgument(ak, akt, envForInference, tp_set, abm, ek)) fixedElsewhere.addAll(mk);
+                }
+                continue;
+            }
             Set<String> m = mentions(ty, tp_set);
             if (m.isEmpty()) continue;
             if (unifyArgument(a, at, envForInference, tp_set, abm, ty)) fixedElsewhere.addAll(m);
@@ -735,6 +751,11 @@ public class EvaluatorBase<T> extends NodeAbstractVisitor<T> {
         }
         lone.get(n).add(a);
         return true;
+    }
+
+    /** Whether the tuple v has one element for each element type of tt, which has no varargs or keyword part. */
+    private static boolean wholeTuple(TupleType tt, FTuple v) {
+        return tt.getVarargs().isNone() && tt.getKeywords().isEmpty() && tt.getElements().size() == v.getVals().size();
     }
 
     /**
