@@ -21575,3 +21575,111 @@ rewritten
 rewritten
 
 | 1212 | two generic declarations of one name whose type parameters share a name and have different bounds stop code generation on a duplicate jar entry for the arms' arrow class: `name[\T extends Shape\](x: T)` beside `name[\T extends Round\](x: T)` | NEGATIVE-VERIFIED | implementation gap (codegen) | `advanced/overloading.tex`, "Declarations with Static Parameters"; `appendices/changes.tex`, "Overloading with static parameters" | none | the overload-static-params-ways note | siblings: R-537. `bin/fortress compile GenBoundedFix.fss`, rc=1: 'java.util.zip.ZipException: duplicate entry: GenBoundedFix?$name????$\=?Arrow?T,...' (`reviews/overload-static-params-ways.md` §2.2, §2.3; probe `explorations/reviews/overload-static-params-ways/probes/GenBoundedFix.fss` and `captures/GenBoundedFix.txt` beside it, from 55ee35080, deleted by 84aef6a4f). With the second parameter renamed `U` the compile passes and the run dies (R-537). The checker accepts the set. PLAN phase 5 (`reviews/overloading-judgement.md` §3.7). |
+
+### Row 641
+
+closed by 1232ddc85
+
+| 641 | compiled code calls `BaseTask.inATransaction()` before every read and write of a mutable local, top-level variable or `var` field, outside `atomic` too: about 1 to 2 ns a check, 64 % of a loop over an array with mutable locals (7 checks an element), 9 to 15 % of a scalar accumulator loop | NEGATIVE-BOUNDED | implementation gap (codegen) | silent | `explorations/perf-probes/transactions/run.sh` | transaction-check probe | Emitted by `compiler/codegen/VarCodeGen.java`: `LocalMutableVar` (a local), `MutableTaskVarCodeGen` (a variable captured by a task) and `MutableStaticBinding` (a top-level `var`; through `MutableFieldVar` an object's `var` field, whose cell the object holds), not by `MutableFValue`; an immutable field has no check. Measured on `8f0bc7389` at one thread by a shadow of `inATransaction()` returning `false`: TxArray 23.17 against 8.39 ns an element, TxScalar 20.42 against 18.67 ns. Not measured: four threads, code inside `atomic`, microGPT, a `var` field. Compiled path only: under walk `TxArray.fss` stops at load, `ZZ32Vector is undefined.` `explorations/perf-probes/transactions/REPORT.md`. |
+
+### Row 957
+
+closed by 1232ddc85
+
+| 957 | on the compiled path a numeral at a place whose type names a type parameter of its generic declaration calls the coercion's method at each evaluation: in `object Box[\T\]`, `m(): Gen[\T\] = 3` gives two objects for two calls at one instance's type, where P-176 has one value for each instance | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/expressions/literals.tex`, "Literals" | `ProjectFortress/compiler_tests/XXXNumeralGenericPlaceCompiled.test` | climb batch 29 rung F's skeptic | siblings: R-971. A place whose type names no type variable, as `site(): Gen[\RR64\] = 3`, is one object (`compiler_tests/NumeralCoercionGenericTypeCompiled.test`). `numeralCoercionSiteDesc` (`compiler/codegen/CodeGen.java`) leaves a place whose type mentions a type variable to `emitNumeralCoercionCall` at each evaluation, since its value differs by instance and the component class holds one field per place; one value per instance needs a static field in each instantiation of the generic class, filled when it loads. Workaround: bind the value once, at a top-level variable of an instance type. |
+
+### Row 962
+
+closed by 1232ddc85
+
+| 962 | on the compiled path a `nat` or `int` parameter of size 2^31 or more read as a value raises `java.lang.Error`, 'Not in range for ZZ32', which no `catch` sees: `sz64[\nat k\](b: Box[\k\]): ZZ64 = k` dies at `Box[\2147483648\](0)`, since a size read as a value is a `ZZ32` by the curator's decisions | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/trait-parameters.tex`, "Nat and Int Parameters" | none | climb batch 29 rung C | siblings: R-675, R-325. The class loader stamps a size read as a value as `FZZ32.makeSize` of its digits (`runtimeSystem/MethodInstantiater.java`, `natMethod`), which throws for more than 31 bits (`compiler/runtimeValues/FZZ32.java:26-30` at 8ec860f0b7). A numeral coercion's four numbers are not sizes at run time: its method takes them as `ZZ` values. By the decided rule, such a read is a `ZZ32` that raises `IntegerOverflow` where the value is made, as a checked conversion does, never a `ZZ64` or a Java `Error`. Workaround: read the size through its type, by dispatch on `Box[\n\]`. Walk reads such a size as a `ZZ64` (`tests/NatBigSizeWalk`). |
+
+### Row 1329
+
+closed by 1232ddc85
+
+| 1329 | compiled against the one library a generic varargs call whose numerals' narrowest default is `ZZ64` raises `CastError` when it runs: `vg("c", 1, 3000000000)` for `vg[\T\](c: String, xs: T...)`, which the checker types at `ZZ64`; at `RR64`, `vg("c", 1, 2.5)` converts both | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/inference.tex`, "A Numeral Whose Conversions Tie" | `explorations/reviews/numeral-places-audit/walk/NpVarargsWide.fss` | numeral places audit | siblings: 511, 978. `vgr(1, 3000000000)` for `vgr[\T\](xs: T...): T` is typed `ZZ64` (`chk/NpVarargsC.fss`). The non-varargs `pickb(3000000000, 1)` answers the `ZZ64` 1. Not traced; a likely cause is the `1` left at its `ZZ32` default in a `ZZ64` array, since a `ZZ32` is a subtype-free sibling. Walk converts the `1` to `ZZ64` (the audit's cells va.5 and va.6, run on rung W's code, `5e2db81f39`). |
+
+### Row 1130
+
+closed by 229ff3c18
+
+| 1130 | a compiled call between a generic and a plain declaration depends on the state of the caches: from caches that hold no analyzed entry of the api `Executable`, `f(a, b)` on two `ZZ32` runs `f[\T\](x: T)` over the plain `f(x: ZZ32, y: ZZ32)` | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/overloading.tex`, "Overloading Resolution" | none | the gate's step 7 under P-103 | siblings: R-996. On `4b0e3abd6a`, under the prelude, `tests/OverloadSingleParamUnbounded.fss` compiled into a copy of the caches the library order leaves fails its second assert, 'FAIL: 1 =/= 2; f(a, b) on two ZZ32 values runs the declaration of two parameters' (8 of 8 compiles); after any other program's compile, as `tests/fib.fss`'s, has written `analyzed_cache/Executable-<hash>.tfi`, its compile runs the plain `f` and prints PASS. Walk passes it. No site traced. Not reproduced at bec5d583c4, from the base build's caches (`explorations/compile-ladder/rung-compiled-dispatch-components/REPORT.md`, section 5); the gate's step 7 lists it under the one library. |
+
+### Row 1280
+
+closed by 1232ddc85
+
+| 1280 | compiled against the one library, `LeftRange2D` defines `BoundedRange`'s abstract `every` and `atMost` only by bodies that return a `Range2D`, so `every` dies ('AbstractMethodError') and `atMost` dies at `Range`'s and `BoundedRange`'s descriptors on a compile whose bridge is the abstract one | NEGATIVE-VERIFIED | library bug (library) | `basic/traits.tex`, "Method Declarations" | `ProjectFortress/one_library_tests/XXXOneLibraryRunRangeEvery.test` | climb batch 38 rung G | siblings: R-996. `LeftRange2D` (`Library/RangeInternals.fss:749-751`) inherits `abstract every(s: I): BoundedRange[\I\]` and `atMost(n: I): FullRange[\I\]` (`Library/FortressLibrary.fsi:2406-2407`), and `Range`'s `atMost(n: I): Range[\I\]` (`:2351`), beside `Range2D`'s `every` (`RangeInternals.fss:266`) and `atMost` (`:221`) returning `Range2D`; `RightRange2D` the same for `atMost`. No bridge reaches `every`; for `atMost` it is a draw (R-996): `tests/Array2SliceAtNonzeroBase.fss:15` dies in `LeftRange2D.atMost` on one compile, and is off step 7's list. Repair: an `every` and an `atMost` of `BoundedRange2D` (`:646`). Link test: `OneLibraryRunRangeEveryLink.test`. |
+
+### Row 641
+
+rewritten
+
+| 641 | compiled code calls `BaseTask.inATransaction()` before every read and write of a mutable local, top-level variable or `var` field, outside `atomic` … | FIXED | implementation gap (codegen) | silent | none | transaction-check probe | fixed `1232ddc85`; its test is the unit-test class compiler/codegen/LocalTransactionCheckJUTest, 'Tests run: 3, Failures: 0' on the merged tree; the check stays at a captured local, a top-level variable and a var field, by review-queue items 504 and 510, and at an access outside the blocks of a local that an atomic block of its scope names; full text: history, R-641 |
+
+### Row 786
+
+closed by 182160360
+
+| 786 | the compiled checker refuses two generic declarations whose type parameters' bounds exclude, a valid pair: `tint[\T extends Red\](x: Box[\T\])` beside `tint[\T extends Blue\](x: Box[\T\])`, `Red`, `Blue` and `Box` objects, 'Invalid overloading of tint'; walk loads it | NEGATIVE-VERIFIED | implementation gap (checker) | `advanced/overloading.tex`, "Declarations with Static Parameters" | `ProjectFortress/compiler_tests/XXXExclusionExcludingBoundsBox.test` | climb batch 16 rung W's skeptic | siblings: R-741, R-740, R-713. Walk reads two type parameters whose bounds exclude as never one type (`mayBeEqual`, `OverloadedFunction.java:1539` at c124c6b65). The checker's reduction makes of the two one parameter bounded by both, `[\T$6 extends Blue Red\]Box[\T$6\]`; its exclusion test reads the bounds (`TypeSchemaAnalyzer.meetEmptyWithBounds`), but `Box[\Bottom\]` is an instance of that one, so the pair stays refused; walk's `tests/GenericPairExcludingWalk.fss` loads it. No instance is `Bottom` (`Papers/Variance/rules.tex:159`), so no value is a `Box` of a type below both `Red` and `Blue`: the repair is a rule that an existential whose parameter has excluding bounds is empty. |
+
+### Row 1037
+
+closed by 182160360
+
+| 1037 | the compiled checker refuses an object that reaches a generic trait's method along two paths, one of them through a trait that declares the method again at the same parameter types, and accepts the same object where the traits have no static parameters; walk runs the lower trait's declaration | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/traits.tex`, "Method Declarations" | `ProjectFortress/compiler_tests/TraitMethodDiamondRedeclaredCompiled.test` | climb batch 31 rung M | siblings: R-990. Plain: `trait Top m(): String = "Top" end`, `trait Plain extends Top end`, `trait Again extends Top m(): String = "Again" end`, `object O extends { Plain, Again } end` compiles and prints `Again`, on c1ce2a35e1 and after rung M, in each order of the extends clause; the test asserts it. Generic: `P[\T extends P[\T\]\]` with `m(o: T)`, `A[\T\]` and `B[\T\]` below it, `B` declaring `m(o: T)` again, `object O extends { A[\O\], B[\O\] }`: 'There are multiple declarations of m with the same parameter type: (O)'; walk prints `B`. The form is valid, the lower declaration running: `O` inherits both (`traits.tex:584-590`), and the lower is more specific by its receiver. |
+
+### Row 871
+
+closed by 182160360
+
+| 871 | the compiled overloading check reads no `where` constraint on a function's own static parameter as a bound: it accepts `pick[\U\](u: U): String where { U extends Named }` beside `pick(z: ZZ32): String`, but refuses the pair with `U extends Named` in the header, 'Invalid overloading of pick' | NEGATIVE-VERIFIED | implementation gap (checker) | `advanced/overloading.tex`, "Declarations with Static Parameters" | none | climb batch 24 rung G's skeptic | siblings: R-787, R-537. By P-151 a `where` condition on a function's own static parameters bounds them, so each `where` pair gets its header twin's answer. `bin/fortress compile` accepts the `where` pick pair, whose run prints 'named cat', 'int', as walk's; the header pair: 'Invalid overloading of pick … [\U extends Named\]U->String'. The `h` pair, `A excludes { B }`, is refused with `where`, 'There are multiple declarations of h …', which walk loads and runs by each clause (`tests/GenericWhereOverloadsSameParamNameWalk.fss`); with header bounds the checker accepts it, then R-537's 'duplicate entry'. Programs: `rung-codegen-where/SKEPTIC.md` 6. R-677, fixed: the clause as a bound in a body. |
+
+### Row 985
+
+closed by b8b4a41d3
+
+| 985 | under walk an `atomic` block does not answer at its commit for what a nested `atomic` block read: where the nested block reads `x` and the outer block then assigns `x`, the commits of other blocks on `x` in between are lost | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/expressions/atomic.tex`, "Atomic Expressions" | `ProjectFortress/tests/XXXAtomicNestedReadsKeptWalk.fss` | climb batch 30 rung X's skeptic | By reading: a read records the reading transaction, the nested one (`ProjectFortress/src/com/sun/fortress/interpreter/env/ValueNode.java:66-68` at 13aeef114), and a writer aborts only active readers (`:98-99`), which a nested transaction that ended is not. 100 blocks `p = readX(); …; x := p + 1`, `readX()` an `atomic do x end`, beside 1,000 blocks `x := x + 1`: x = 109, 116 of 1,100 at four threads, 1,100 at one; also where the nested block writes, or throws and the outer block catches (103). With the read in the outer block: 1,100. The compiled path lost them at 9d0147ff9 (3,267 of 3,300) and keeps them (`compiler_tests/AtomicNestedReadsKeptCompiled.test`). |
+
+### Row 952
+
+closed by b8b4a41d3
+
+| 952 | under walk `tryatomic` inside an `atomic` block runs as plain code of the enclosing transaction, so that block's implicit threads lose updates through it: 400 iterations of `tryatomic do c := c + 1 end` in a parallel `for` inside `atomic` leave 350 to 374 and throw no `TryAtomicFailure` | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/expressions/atomic.tex`, "Atomic Expressions" | none | parallelism review | `Evaluator.forTryAtomicExpr` evaluates the body directly when a transaction is open (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/Evaluator.java:205-214`), under the team's 'Why is this? It seems inconsistent ...' (`:210`); the threads share the enclosing transaction (`interpreter/evaluator/tasks/BaseTask.java:35`), and a cell that a transaction itself wrote is read and rewritten without conflict (`interpreter/env/ReferenceCell.java:151`, `:179-180`). By atomic.tex tryatomic acts as atomic does, and nested atomic expressions synchronize implicit threads; with `atomic` in its place, 400. `tests/nestedTransactions3.fss` asserts the flattening. Compiled: R-353. At 157323e5. |
+
+### Row 1004
+
+closed by b8b4a41d3
+
+| 1004 | the expected failure of `tests/XXXAtomicNestedReadsKeptWalk.fss` (R-985) depends on a race: in a run of `ant testSystem` the program can keep every update, print `PASS` and turn the suite red | NEGATIVE-BOUNDED | implementation gap (tests) | silent | none | climb batch 32 rung P | siblings: R-985. One run of `ant testSystem` at 285255aa77, four shards at four threads on four cores, load about 5: `interpret …/tests/XXXAtomicNestedReadsKeptWalk`, `PASS`, `Missing expected failure`, the suite's one failure of 832 (`Tests run: 207, Failures: 1`). Three runs of the test alone through `explorations/compile-ladder/rung-inference-walk/harness-one.sh` then gave `Saw expected failure`. The change under test edits only the parser's grammar, which the program's text does not reach. Not tried: the rate of the miss, a longer loop in the test. |
+
+### Row 1314
+
+closed by e3c1f5413
+
+| 1314 | under walk, a generic declaration whose `where` clause bounds its static parameter is refused at load beside the same declaration without the clause, 'fails because their parameter lists have the same types': `f[\T\](x: T): ZZ32 where { T extends A }` beside `f[\U\](x: U): ZZ32` | NEGATIVE-VERIFIED | implementation gap (walk) | `advanced/overloading.tex`, "Declarations with Static Parameters" | `ProjectFortress/tests/XXXGenericWhereBesideUnboundedWalk.fss` | climb batch 38c rung E's skeptic | siblings: R-1248, R-787, R-871. By P-151 the clause bounds `T`, so the first's declared domain is `A`, strictly inside the second's (P-45), and the pair is valid. The same with both parameters named `T`, and on the base, bec5d583c4. The reading on declared domains finds each declaration's instance holding the other's domain (`OverloadedFunction.genericPairValid`, `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java:1114-1116`, at 8243ae9b71), read in the code. The compiled checker refuses the pair too, 'There are multiple declarations of f with the same parameter type: T' (R-871's reading). |
+
+### Row 1359
+
+closed by e3c1f5413
+
+| 1359 | under walk, a call that only coercion makes applicable stops with 'Ambiguous coercion' where a generic declaration's instance has the parameter types of a declaration declared strictly inside it, as `0 MAX m` beside a program's own `MAX[\nat r, nat c\](x: RR64, a: Matrix[\RR64,r,c\])` | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/conversions-coercions.tex`, "Coercion Resolution" | explorations/compile-ladder/plan-39/probes/c5-max/CoercedTieBox.fss | plan-39 probe c5-max | `bestMatchWithCoercion` and `mostSpecificThroughOthers` (`interpreter/evaluator/values/OverloadedFunction.java:2747-2832` at ed7fe1a9a3) compare the instances' domains; `bestMatchInternal` compares declared domains (`moreSpecificDeclaration`, :3089). Tied calls convert alike, and `CoercedCall` dispatches the converted arguments again (`Coercions.java:469-470`). A `ZZ32` value too; on the base too. C5's quick check met it beside the library's sized `MAX` (`Library/FortressLibrary.fss:3341-3343`). Workaround: drop a declaration that the library's covers, or pass the argument at the parameter's type. |
+
+### Row 713
+
+closed by e3c1f5413
+
+| 713 | walk refuses at load, 'fails the Meet Rule', `f[\T extends { K, R[\T\] }\](x: T)` beside `f(x: Z)`, where `K comprises { A, B, C }`, `Z excludes { A, B }` and `C extends Z` but not `R`, which the compiled checker accepts and runs: only `C` could meet both, and the bound rules it out | NEGATIVE-VERIFIED | implementation gap (walk) | `advanced/overloading.tex`, "Declarations with Static Parameters" | `ProjectFortress/tests/OverloadTwoBoundsClosedTraitExclusionWalk.fss` | climb batch 15 rung C skeptic | siblings: R-690, R-786. The pair is valid, since the exclusion test's reduction reads the static parameters' bounds, and walk must accept the pairs that the checker accepts, so walk's refusal is the defect. The checker's exclusion test reads `T` at the top of the meet as its bounds, `K & R[\#T\] & Z`, which its normal form makes Bottom (`TypeSchemaAnalyzer.meetEmptyWithBounds`; P-157): `compiler_tests/OverloadTwoBoundsClosedTraitExclusion` compiles, links and prints PASS. Walk's Meet Rule check finds neither an exclusion nor a cover (`ruleFailure`, `OverloadedFunction.java:901` at c124c6b65); the walk test asserts today's refusal. |
+
+### Row 1358
+
+closed by e3c1f5413
+
+| 1358 | under walk, a dotted call that writes a generic method's static argument does not read the declarations' bounds: of `n[\T extends Object\](x: T)` in `trait A` and `n[\T extends String\](x: T)` in `trait B extends A`, `O.n[\String\]("s")` runs A's for `object O extends B` | NEGATIVE-VERIFIED | implementation gap (walk) | `advanced/overloading.tex`, "Declarations with Static Parameters" | `ProjectFortress/tests/XXXGenericMethodWrittenBoundsWalk.fss` | climb batch 39 rung G's skeptic | siblings: R-1313, R-470, R-1271. Which runs changes with the calls before it and the order of the object's supertraits: in another program `O.n[\String\]("s")` and `O.n[\ZZ32\](4)` both ran B's, the second breaking B's bound; inferred, `O.n("s")` and `O.n(4)` run B's and A's. One declaration's bound is not read either: `Q.n[\ZZ32\](4)` runs `n[\T extends String\](x: T)`, which the compiled checker refuses, 'No such method Q.n.'. Compiled, each written call runs the declaration that P-45 gives. Not traced. Workaround: leave the static argument to inference. |
+
+### Row 894
+
+closed by e3c1f5413
+
+| 894 | the compiled checker refuses, 'Overload violation: the declaration of top-level function PLUS ... is more specific than the declaration of the functional method PLUS', a generic function inside a self-typed trait's functional method's declared domain whose return type holds, which walk loads | CONTESTED | implementation gap (checker) | `advanced/overloading.tex`, "Declarations with Static Parameters" | `ProjectFortress/tests/GenericInsideTraitMethodWalk.fss` | climb batch 26 rung W's skeptic | siblings: R-739, R-804. `PLUS[\T extends AddG[\T\]\](x: Sub[\T\], y: T): T` beside `AddG`'s `opr PLUS(self, other: T): T`, `Sub[\T\] extends AddG[\T\]`: the Return Type Rule holds at every instance; walk loads it and runs each object's own `PLUS`. The checker's `checkFancyRule` (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala:413-424` at c124c6b65) refuses every top-level function more specific than a functional method of its name, a rule that `advanced/overloading.tex` does not state; contested: no decision says whether it is a rule of the language (`reviews/popl2019-rules-map.md`, section 18). |
