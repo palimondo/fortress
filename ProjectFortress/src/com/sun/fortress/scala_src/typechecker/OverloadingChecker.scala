@@ -240,14 +240,37 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
     // type (traits.tex, "Method Declarations"), while the exclusion test keeps the self type
     private def declaredReceiverArrow(d: (JavaFunctional, StaticTypeReplacer, TraitType))
                                      : Option[(ArrowType,Option[Int],Option[JavaFunctional])] =
-      toMethodArrows(Set(d)).headOption.map { case (a, sp, f) =>
+      toMethodArrows(Set(d)).headOption.map(withDeclaredReceiver(_, d))
+
+    private def withDeclaredReceiver(m: (ArrowType,Option[Int],Option[JavaFunctional]),
+                                     d: (JavaFunctional, StaticTypeReplacer, TraitType))
+                                    : (ArrowType,Option[Int],Option[JavaFunctional]) = m match {
+      case (a, sp, f) =>
         val dom = a.getDomain match {
           case _ if d._1.parameters.isEmpty => receiverOf(d)
           case STupleType(info, _ :: rest, varargs, keywords) => STupleType(info, receiverOf(d) :: rest, varargs, keywords)
           case t => t
         }
         (NF.makeArrowType(d._1.getSpan, dom, a.getRange, a.getInfo.getStaticParams), sp, f)
-      }
+    }
+
+    /* The dotted methods that a trait or object provides, as toMethodArrows reads them, each
+     * arrow's declaredReceiverArrow kept beside it, keyed by its identity. Two dotted methods
+     * whose arrows are equivalent, their receivers read as their self types, and whose plain
+     * receivers are strictly ordered, are no duplicates: the object inherits both, and the one
+     * declared lower is the more specific by its receiver, as where the traits have no self
+     * type (traits.tex, "Method Declarations"); their return types are read so too
+     * (lowerByReceiver). */
+    private val declaredArrows = new java.util.IdentityHashMap[ArrowType, (ArrowType,Option[Int],Option[JavaFunctional])]()
+    private def toMethodArrowsWithReceivers(set: Set[(JavaFunctional, StaticTypeReplacer, TraitType)])
+                                           : List[(ArrowType,Option[Int],Option[JavaFunctional])] =
+      set.toList.flatMap(d => toMethodArrows(Set(d)).headOption.map { m =>
+        declaredArrows.put(m._1, withDeclaredReceiver(m, d))
+        m })
+    private def lowerByReceiver(a: ArrowType, b: ArrowType, oracle: OverloadingOracle): Boolean = {
+      val (da, db) = (declaredArrows.get(a), declaredArrows.get(b))
+      da != null && db != null && oracle.equiv(a, b) && oracle.lteq(da._1, db._1) != oracle.lteq(db._1, da._1)
+    }
 
     // the object expression being checked, under the name of its index, which the trait table
     // does not know (IndexBuilder.buildObjectExprIndex)
@@ -590,7 +613,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                       new OverloadingOracle()(typeAnalyzer) }
 	              val dottedMethods = mset.filter(x => x match { case (m, str, tt) => m.isInstanceOf[JavaMethod] &&
 	      	      		  		     	     	      m.asInstanceOf[JavaMethod].selfType.isSome })  // unsure why this second condition
-	              checkMethodOverloading(kindAndName, f, toMethodArrows(dottedMethods), o)
+	              checkMethodOverloading(kindAndName, f, toMethodArrowsWithReceivers(dottedMethods), o)
 	              val functionalMethods = mset.filter(x => x match { case (m, str, tt) => m.isInstanceOf[JavaFunction]})
 	              checkMethodOverloading(kindAndName, f, toFunctionalMethodArrows(functionalMethods, o), o)
                     typeAnalyzer = outerAnalyzer
@@ -674,7 +697,8 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                 case _ => var signatures = List[(ArrowType,Option[Int],Option[JavaFunctional])]()
                           for ( sig@(at, sp, fnal) <- triples ) {
                                   // two functional methods are duplicates wherever their self parameters stand
-                        	  signatures.find(p => p match { case (at2, sp2, _) => oracle.equiv(at, at2) && (sp == sp2 || (sp.isDefined && sp2.isDefined)) }) match {
+                        	  signatures.find(p => p match { case (at2, sp2, _) => oracle.equiv(at, at2) && (sp == sp2 || (sp.isDefined && sp2.isDefined)) &&
+                                                                 !lowerByReceiver(at, at2, oracle) }) match {
                                 	case Some((at2: ArrowType,sp2,_)) =>
                                 	// the domain of the pair's declaration written first, whatever the order of the set
                                 	val (shown, shownSp) = if (writtenBefore(at2, at)) (at2, sp2) else (at, sp)
@@ -733,6 +757,9 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                                 					      	error(mergeSpan(fa, ga),
                                 								"Invalid overloading of " + name + " in " + containingKindAndName +
                                 								":\n     " + mismatch)
+                                       } else if (lowerByReceiver(first._1, second._1, oracle)) {
+                                	      returnTypeCheck(name, declaredArrows.get(first._1), declaredArrows.get(second._1), oracle)
+                                	      returnTypeCheck(name, declaredArrows.get(second._1), declaredArrows.get(first._1), oracle)
                                        } else {
                                 	      returnTypeCheck(name, first, second, oracle)
                                 	      returnTypeCheck(name, second, first, oracle)
