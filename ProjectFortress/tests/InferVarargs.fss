@@ -1,0 +1,39 @@
+(* A generic call over mixed widths or numerals through a varargs parameter T..., a list display among them, instantiates T at the narrowest type that holds every argument (inference.tex, section "The Static Arguments of a Call"). *)
+component InferVarargs
+export Executable
+import List.{...}
+
+shownK(v: Any): String =
+  typecase v of
+    ZZ32 => v.asString || " : ZZ32"
+    ZZ64 => v.asString || " : ZZ64"
+    RR64 => v.asString || " : RR64"
+    else => v.asString || " : other"
+  end
+
+varK[\T\](xs: T...): String = "[" shownK(xs[0]) ", " shownK(xs[1]) "]"
+vg[\T\](c: String, xs: T...): String = c || "[" shownK(xs[0]) ", " shownK(xs[1]) "]"
+
+run() = do
+    println("REACHED")
+    z: ZZ32 = 3
+    w: ZZ64 = widen(4)
+    assert(varK(z, z), "[3 : ZZ32, 3 : ZZ32]", "control: two ZZ32 arguments keep T = ZZ32")
+    assert(varK(z, w), "[3 : ZZ64, 4 : ZZ64]", "answer 8 (POSITIONS 2026-09-26): a generic call over mixed widths infers the narrowest type both coerce into, through a varargs parameter T...")
+    assert(vg("c", 1, 2.5), "c[1.0 : RR64, 2.5 : RR64]", "an integer numeral beside a radix-point numeral")
+    assert(vg("c", 1, 2), "c[1 : ZZ32, 2 : ZZ32]", "control: two integer numerals")
+    assert(vg("c", 1, 3000000000), "c[1 : ZZ64, 3000000000 : ZZ64]", "a numeral beside one that does not fit ZZ32")
+    k: ZZ64 = 7
+    assert(vg("c", k, 1), "c[7 : ZZ64, 1 : ZZ64]", "a numeral beside a ZZ64 value")
+    l3 = <|1, 2.5|>
+    assert(shownK(l3[0]), "1.0 : RR64", "a list display of an integer and a radix-point numeral")
+    l4 = <|1, 3000000000|>
+    assert(shownK(l4[0]), "1 : ZZ64", "a list display of numerals of two defaults")
+    l10 = <|k, 1|>
+    assert(shownK(l10[1]), "1 : ZZ64", "a list display of a ZZ64 value and a numeral")
+    s = SUM <|1, 2.5|>
+    assert(shownK(s), "3.5 : RR64", "a reduction over a list display of mixed numerals")
+    println("PASS")
+  end
+
+end

@@ -614,6 +614,8 @@ public class EvaluatorBase<T> extends NodeAbstractVisitor<T> {
             else if (p == null) return null;
             if (NodeUtil.isVarargsParam(p)) {
                 Type ty = p.getVarargsType().unwrap();
+                // a varargs parameter T... is the whole type of each of its arguments
+                if (addLone(ty, a, typeParams, lone, loneType)) continue;
                 fixedElsewhere.addAll(mentions(ty, tp_set));
                 at.unify(envForInference, tp_set, abm, ty);
                 continue;
@@ -631,15 +633,7 @@ public class EvaluatorBase<T> extends NodeAbstractVisitor<T> {
                 continue;
             }
             Type ty = NodeUtil.optTypeOrPatternToType(t).unwrap();
-            if (ty instanceof VarType && typeParams.contains(NodeUtil.nameString(((VarType) ty).getName()))) {
-                String n = NodeUtil.nameString(((VarType) ty).getName());
-                if (!lone.containsKey(n)) {
-                    lone.put(n, new ArrayList<FValue>());
-                    loneType.put(n, ty);
-                }
-                lone.get(n).add(a);
-                continue;
-            }
+            if (addLone(ty, a, typeParams, lone, loneType)) continue;
             Set<String> m = mentions(ty, tp_set);
             if (m.isEmpty()) continue;
             if (unifyArgument(a, at, envForInference, tp_set, abm, ty)) fixedElsewhere.addAll(m);
@@ -723,6 +717,24 @@ public class EvaluatorBase<T> extends NodeAbstractVisitor<T> {
         }
         if (byExpected) h.byExpected = true;
         return sfcn;
+    }
+
+    /**
+     * Where the declared type ty is a type parameter of typeParams as a
+     * whole, adds the value a to that parameter's values in lone, which the
+     * second pass of inferWithCoercion reads, and answers true.
+     */
+    private static boolean addLone(Type ty, FValue a, Set<String> typeParams,
+                                   Map<String, List<FValue>> lone, Map<String, Type> loneType) {
+        if (!(ty instanceof VarType)) return false;
+        String n = NodeUtil.nameString(((VarType) ty).getName());
+        if (!typeParams.contains(n)) return false;
+        if (!lone.containsKey(n)) {
+            lone.put(n, new ArrayList<FValue>());
+            loneType.put(n, ty);
+        }
+        lone.get(n).add(a);
+        return true;
     }
 
     /**
