@@ -1,0 +1,9 @@
+component WholeAssign2D
+export Executable
+run(): () = do
+    m = matrix[\RR64,2,2\]()
+    n = matrix[\RR64,2,2\]().fill(1.0)
+    m[:] := n
+    println (if (m[0,0] = 1.0) AND (m[1,0] = 1.0) then "PASS" else "FAIL" end)
+  end
+end

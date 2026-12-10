@@ -1,0 +1,8 @@
+component VarUntyped
+export Executable
+run(): () = do
+    var (p, m) = (1, 2)
+    (p, m) := (m, p)
+    println (if p = 2 then "PASS" else "FAIL" end)
+  end
+end
