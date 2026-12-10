@@ -1044,7 +1044,18 @@ public class Evaluator extends EvaluatorBase<FValue> {
         IUOTuple paste = new IUOTuple(values, x);
         // Finish the pasting now.
         paste.finish();
-        return paste;
+        List<StaticArg> sargs = x.getStaticArgs();
+        if (sargs.isEmpty()) return paste;
+        // a written static argument is the literal's element type (aggregate.tex, "Array Expressions")
+        if (sargs.size() != 1 || !(sargs.get(0) instanceof TypeArg))
+            return error(x, e, errorMsg("An array literal's static argument is its element type alone, not ", sargs));
+        FType elementType = EvalType.getFType(((TypeArg) sargs.get(0)).getTypeArg(), e);
+        try {
+            return LHSEvaluator.libraryArrayAt(paste, elementType, x);
+        }
+        catch (UnificationError ue) {
+            return error(x, e, errorMsg("Unification error: ", ue.getMessage()), ue);
+        }
     }
 
     public FValue for_RewriteObjectExprRef(_RewriteObjectExprRef x) {
