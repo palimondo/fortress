@@ -221,6 +221,7 @@ tests/StridedRange3DShiftWalk.fss	one
 tests/StringConcatenationFamiliesWalk.fss	one
 tests/StringIlkWalk.fss	one
 tests/StringLiteralIdentityWalk.fss	one
+tests/StringPieces.fss	one
 tests/SubscriptAssignTupleIndexWalk.fss	one
 tests/SubscriptedExpr.fss	one
 tests/SuperscriptAfterDottedAccess.fss	prelude
@@ -249,6 +250,7 @@ tests/UnwrittenSequentialReductionWalk.fss	one
 tests/ValueObjectCC64Walk.fss	one
 tests/Variable.VarWTypes.fss	prelude
 tests/VectorNormElementTypesWalk.fss	one
+tests/VectorOwnNumberScalarWalk.fss	one
 tests/WhereBoundOverloadWalk.fss	prelude
 tests/XXXAbstractMethodGenericBodyWalk.fss	prelude
 tests/XXXArrowCoercionFnArgument.fss	one
@@ -269,7 +271,9 @@ tests/XXXGenericMethodBoundUnimportedApiWalk.fss	one
 tests/XXXGenericMethodReceiverEqualDomainWalk.fss	one
 tests/XXXGenericMethodSharedKeyMeetWalk.fss	one
 tests/XXXGenericMethodTraitWhereWalk.fss	prelude
+tests/XXXGenericObjectFunctionalMethodStaticArgWalk.fss	one
 tests/XXXGenericPairWhereExcludesTogetherWalk.fss	prelude
+tests/XXXGenericTraitNumberFirstOperatorWalk.fss	one
 tests/XXXImportedCoverExportedWalk.fss	one
 tests/XXXInferAboveBoundMentionsParamWalk.fss	prelude
 tests/XXXInferCallArgumentWalk.fss	prelude
