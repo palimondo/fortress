@@ -1,0 +1,13 @@
+component XXXFieldInitializerReadsLaterFieldWalk
+export Executable
+
+(* A field's initializer that names a field declared after it is a static error, since only the earlier fields are in scope there, so walk refuses the program at load (declarations.tex, section "Reach and Scope of Declarations"). *)
+
+object P(a: ZZ32)
+  early: ZZ32 = later + 1
+  later: ZZ32 = a
+end
+
+run(): () = println(P(2).early)
+
+end
