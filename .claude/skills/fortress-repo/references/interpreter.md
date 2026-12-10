@@ -22,7 +22,7 @@ Walk infers a dotted generic method's static arguments from the arguments' run-t
 Walk chooses among overloads in two ways:
 
 - If they apply without coercion, and one declared domain lies strictly inside the other, it compares the declared domains.
-- Otherwise, it compares each declaration's instance at the call. Among overloads that apply only with coercion, this departs from the rules (the departures from "Numbers", below).
+- Otherwise, it compares each declaration's instance at the call. With coercion, it also takes a declared domain that lies strictly inside a generic declaration's as the more specific.
 
 A generic function passed as a value takes its instance from the arrow type that receives it: a parameter, a local or top-level variable declared with the type, or an assignment. So `app(half, v)` runs for `half[\nat n\](x: Vector[\RR64,n\]): Vector[\RR64,n\]` and `app(f: Vector[\RR64,3\] -> Vector[\RR64,3\], v: Vector[\RR64,3\])`. Where no arrow type receives it, or the arrow type leaves a static parameter open, the value stays generic. Walk then infers the static arguments at each application. The checker refuses such a program, so do not rely on this in a program for both paths (ledger R-1021). Walk departs from this in three cases:
 
@@ -34,16 +34,16 @@ Walk chooses a coercion by the value at run time. The specification and the comp
 
 Walk takes a `Maybe` as an `if` condition, `Just` as true and `Nothing` as false. The checker takes only a `Boolean`, so write a `Boolean` condition (ledger R-746).
 
+Walk runs a `tryatomic` inside an `atomic` block as a nested transaction (`Evaluator.forTryAtomicExpr`). A conflict in its body, or `abort()`, throws `TryAtomicFailure` for that `tryatomic` alone. An exception out of it discards its writes. A test that counts the attempts of such a `tryatomic` counts its successes and its `TryAtomicFailure`s together (`tests/nestedTransactions3.fss`).
+
 Walk refuses a numeral outside its place's range when the place runs. The message depends on the place: 'Type mismatch binding' at a top-level binding, 'got arg' at a parameter.
 
 Walk departs from the rules of `revival-changes.md`, "Numbers", in these ways, until each fix lands. A test of one of these cases asserts the rules' answer, as an `XXX` test (`tests-writing.md`), unless the case says otherwise.
 
-- A `nat` or `int` parameter of 2^31 or more, used as a value, is a `ZZ64` (ledger R-962). Assert no value for it in a test.
+- A `nat` or `int` parameter of 2^31 or more, used as a value, is a `ZZ64` (ledger R-387). Assert no value for it in a test.
 - A numeral in a call whose other argument is a variable declared `Any` converts by that value's run-time type, not to its default. So `a = 0` is `true` for `a: Any` that holds a zero `NN32`, where the rules' answer is `false` (ledger R-1016). To compare as the rules do, bind the numeral first, as `z = 0`, then write `a = z`.
-- A body with a declared return type is not converted by coercion, except a numeral: `r(): Wide = NarrowOf(3)` returns the `NarrowOf` (ledger R-387). Write the value at the declared type.
+- A body is not converted by coercion to its declared return type, except a numeral outside a function expression (ledger R-387, R-1384). For example, `r(): Wide = NarrowOf(3)` returns the `NarrowOf`. Write the value at the declared type.
 - Walk does not convert a function argument from its arrow type to the parameter's, as `inc: ZZ32 -> ZZ32` passed at `f: ZZ32 -> ZZ64`: 'Unification error' (ledger R-1083). Declare the function at the parameter's arrow type.
-- With coercion only, walk stops, 'Ambiguous coercion', where the call's instance of a generic declaration has a more specific declaration's parameter types (ledger R-1359). An example: `pick(i, b)` stops for `i: ZZ32` and `b: Box[\RR64\]`, with `pick[\T extends Number\](x: T, b: Box[\T\])` beside `pick(x: RR64, b: Box[\RR64\])`. The case holds for a numeral and for a value that converts. By the rules, the call runs the more specific declaration (P-46). Against the one library, the checker accepts the call.
-
 ## Where a fix of walk belongs
 
 Both paths run the same desugaring phases. Inside them, switches in `Shell.java` decide which desugarings run. Walk turns off these desugarings, which the compiled path runs:
@@ -86,14 +86,13 @@ At load, walk checks the overload sets, some `comprises` clauses, inherited abst
   - Its parameter-by-parameter check reads an object type over a static parameter as excluding a type that one of its instances is or extends. So it loads `g[\T\](x: Box[\T\], y: ZZ32)` beside `g(x: Box[\ZZ32\], y: Any)`, which the Meet Rule refuses (ledger R-788).
   - It reads no `where` clause when it reads exclusion over the whole tuple. So it refuses such a pair where one declaration has a `where` clause of its own (ledger R-787).
   - It does not refuse a type that extends a self-typed trait `T[\A\]` and is not an `A` (`revival-changes.md`, "Traits and objects"). A call that both `T`'s operator and another declaration fit then runs one of them, without an ambiguity error (ledger R-893). Make each type that extends `T[\A\]` an `A`.
-  - It loads a generic top-level function whose declared domain lies inside that of a self-typed trait's functional method of the same name, where the Return Type Rule holds. The checker refuses every top-level function more specific than a functional method of its name, a check that the specification does not state: '… is more specific than the declaration of the functional method' (ledger R-894).
+  - It loads a top-level function more specific than a functional method of its name, with one exception (ledger R-1385). Where both the function and the trait have static parameters, it refuses the function: 'the top-level function is more specific than the functional method'. The checker refuses every such function: '… is more specific than the declaration of the functional method'.
   - It loads a function over `Index` beside one over a pair whose element types neither lie below `Index` nor exclude it, which the Meet Rule refuses (ledger R-806).
   - It loads a type that provides two functional symbolic operators, such as two `||`, that break the Meet Rule for Functional Methods (`Specification/advanced/overloading.tex`). The checker refuses the pair (ledger R-611).
   - Beside a generic declaration, it does not judge by the Return Type Rule a declaration without static parameters that writes no return type and whose parameter types are object types, as the number types other than `QQ` are: `pick[\T extends Number\](a: T): ZZ32 = 1` beside `pick(a: NN32) = "two"` loads (ledger R-1044). Write the return type.
   - It reads no `comprises` clause for the Return Type Rule. So it refuses a valid pair over a program's own trait that comprises one object, as `pickFirst[\T extends Number\](a: T, b: T): T` beside `pickFirst(a: Mine, b: Mine): Mine`, where `Mine` extends `Number` and comprises one object.
   - It reads two parameter lists as excluding where, in one of them, every parameter at which the two differ is an object type, even an object below the other list's type there. So `f(x: Number): ZZ32` beside `f(x: ZZ64): String` loads, which the checker refuses (ledger R-697).
   - It loads a pair that breaks the Return Type Rule over an arrow type, as `ident[\T\](x: T): T` beside `ident(x: Circle -> Circle): (Circle -> Circle)`: a function of type `Any -> Circle` is also a `Circle -> Circle`, and at that instance the generic one returns `Any -> Circle`. The checker refuses the pair (ledger R-1049).
-  - It refuses `f[\T extends { K, R[\T\] }\](x: T)` beside `f(x: Z)`, where `K comprises { A, B, C }`, `Z excludes { A, B }`, and `C` is an object that extends `Z` but not `R`: "fails the Meet Rule". The pair is valid: the checker reads the bounds, finds that no value lies in both domains, and accepts it (P-45, ledger R-713). A test of the pair asserts that it loads, as an `XXX` test (`tests-writing.md`).
 - two functional methods that break the Meet Rule for Functional Methods in a type that provides both, where their name is an identifier or an operator named by a word, as `MAX`.
 - an overloaded function with one parameter of type `T`, where `T extends Any` is written: `f[\T extends Any\](x: T)`.
 - an extender that a `comprises` clause of the program's main component does not allow. Walk does not yet check the library's clauses, another component's clauses or an object expression's clauses. Where a listed type names a bounded type `where`-clause variable, as `NBox[\E\]` in `comprises { NBox[\E\] } where [\E extends Number\]`, walk ignores the variable's bound, and runs `NBox[\String\]` (ledger R-754). In another declaration's bound, it takes a name equal to the variable's as the variable (ledger R-778).
@@ -150,6 +149,8 @@ The check has two gaps:
 - Walk reads the type that declares the method, not the type of the value. So a program's object that extends `JavaBufferedWriter` loads. A call of its inherited native method then stops with 'No Java FortressBufferedWriter carries' and the object's name (ledger R-928). Extend `WriteStream`, the library's trait of an output stream (`Library/Stream.fsi`), instead.
 
 A glue class bound over `String`, and a helper bound in a method of `String` as `self`, receive the wrong text for a `CatString`: the name of the type, not its characters (ledger R-846). `||` builds a `CatString` when the joined string is longer than `maxLeafSize`, 32 characters by default. A `||` of string literals folds into one literal, a `FlatString`, so a test that needs a `CatString` joins a literal with a variable. Bind such a native over `FlatString`. Beside it, write an overload over `String` that is a `typecase` on `s.asFlatString`: its `FlatString` arm calls the native, and its `String` arm calls `fail`. `printlnWithThread` has this form (`Library/FortressLibrary.fss:4919-4923`). In a method of `String`, call that overload with `self`.
+
+Walk's `ilk` names a string's object, as `FlatString`, by its trait `String`, and a `Ratio` by `QQ`: `"Hello".ilkName` is `String` (`glue/prim/ObjectPrims.java`; `tests/StringIlkWalk.fss`).
 
 An `import java` written in a `.fss` file is wired under walk but unfinished, and no test uses it. The compiled path's generated `import java` (`compiler.md`, "Natives") is not this one.
 

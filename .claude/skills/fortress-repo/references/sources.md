@@ -1979,3 +1979,25 @@ The orientation workflow's update of `revival-changes.md` for climb batch 39c (`
 - "Static parameters", conditional extension: "constraints `T extends SomeTrait`". `compiler.md`, "The checker's gaps", "Conditional extension".
 - "Numbers", R-1064: the clause names walk. Ledger R-1064, whose notes say that the checker refuses the arm.
 - "Implementation limits": "the single api declaration"; wording only.
+
+## Climb batch 39c's landing, 2026-12-10
+
+The other parts, from the landing's list of the skill's sentences that it made false (`explorations/compile-ladder/climb-batch-39c/record-landing/owed.md`, C109 to C125, `entries-report.md`, "For the skill writer", and `diff.md`, "POSITIONS").
+
+- `compiler.md`, "Traps of the compiled path": R-957's bullet and its workaround cut; the place whose type names a type parameter is one value for each instantiation. Ledger R-957, fixed by `1232ddc85`; F-347; `compiler_tests/NumeralGenericPlaceCompiled`. Supersedes, above, the lines on R-957.
+- `compiler.md`, "What the code generator does": the coercion at a place whose type names a type parameter runs once for each instantiation, at the place's first evaluation. F-347; POSITIONS P-176.
+- `compiler.md`, "Traps of the compiled path": R-962's bullet cut; such a size raises `IntegerOverflow`. Ledger R-962, fixed by `1232ddc85`; `compiler_tests/SizeAsValueOverflowCompiled`.
+- `compiler.md`, "The runtime": a mutable local that no closure, local function or task names takes the transaction check only outside the `atomic` blocks of its scope that name it. F-460; ledger R-641, fixed by `1232ddc85`; POSITIONS P-183; `VarCodeGen.LocalMutableVar.access`.
+- `compiler.md`, "The checker's gaps", overloads: both paths accept `tint`, its second parameter named `U`; the checker's refusal and the `XXX` test cut. Ledger R-786, fixed by `182160360`; R-1212; F-277; `compiler_tests/ExclusionExcludingBoundsBox`. Supersedes, above, the lines on R-786.
+- `compiler.md`, the same bullet: a `where` constraint on a function's or method's own static parameter counts as a bound. F-250; `OverloadingChecker.boundedStaticParameters`. Rung O's revival change, `climb-batch-39c/RECORD.md`.
+- `compiler.md`, "The checker's gaps", inheritance: both paths run the lower trait's declaration; "Assert neither path's answer" cut. Ledger R-1037, fixed by `182160360`; F-372; `compiler_tests/TraitMethodDiamondRedeclaredGenericCompiled`. Supersedes, above, the lines on R-1037.
+- `interpreter.md`, the departures from "Numbers": the size of 2^31 or more cites ledger R-387, since R-962 closed on its compiled claim.
+- `interpreter.md`, the same list: a numeral is not converted at a function expression's declared return type either. Ledger R-1384.
+- `interpreter.md`, the same list: R-1359's 'Ambiguous coercion' bullet cut; in "How walk evaluates a program", with coercion, a declared domain strictly inside a generic declaration's is the more specific. Ledger R-1359, fixed by `e3c1f5413`; F-349; `tests/CoercedTieGenericInstanceWalk.fss`.
+- `interpreter.md`, "How walk evaluates a program": `tryatomic` inside `atomic` is a nested transaction, with `TryAtomicFailure` and the discarded writes. F-466; `Evaluator.forTryAtomicExpr`. Rung T's revival change, `climb-batch-39c/RECORD.md`.
+- `interpreter.md`, "What walk checks": walk refuses a generic top-level function more specific than a generic trait's functional method; "a check that the specification does not state" cut; the plain and the plain-trait forms still load. Ledger R-894, fixed by `e3c1f5413`, and R-1385; F-318; `OverloadedFunction.java:1083`.
+- `interpreter.md`, "What walk checks": R-713's bullet cut, since walk loads the pair. Ledger R-713, fixed by `e3c1f5413`; F-258; `tests/OverloadTwoBoundsClosedTraitExclusionWalk.fss`. Supersedes, above, the lines on R-713.
+- `interpreter.md`, "Natives": walk's `ilk` names a string by `String` and a `Ratio` by `QQ`. F-344; `glue/prim/ObjectPrims.java`; `tests/StringIlkWalk.fss`. Rung V's revival change 1, `climb-batch-39c/RECORD.md`.
+- `gate.md`, "The steps": R-1004's race cut; the test is now `AtomicNestedReadsKeptWalk`, a plain pass. Ledger R-1004 and R-985, fixed by `b8b4a41d3`. Supersedes, above, the lines on R-1004.
+- `SKILL.md`, "Parallelism and mutable state": "declared before the block". F-460, F-467; `Specification/basic/expressions/atomic.tex:63-67`.
+- `library.md`, a program's numeral coercion: at a place whose type names a type parameter, the compiled path computes the value at the first run. POSITIONS P-176, as changed on 2026-12-10; F-347.
