@@ -43,7 +43,8 @@
 // equals the generated one, and count the problems; it exits 1 on any, and --write then writes nothing.
 //   node check40.js --run 1|2 [--with <rung>]... [--without <rung>]... [--write] [RECORD]
 // --with <rung> and --without <rung> check the block that gen40.py writes with the same arguments: the run's rungs with
-// that optional one, or less that one.
+// that optional one, or less that one. The check reads the block that gen40.py last wrote under $OUT40, so the two run
+// in pairs with the same arguments; a block written for other rungs stops the check before its first line.
 const fs = require('fs')
 const cp = require('child_process')
 const path = require('path')
@@ -88,6 +89,17 @@ const nonAscii = (t, keep) => [...t].filter(c => c.charCodeAt(0) > 127 && !(keep
 const LANDS_ONLY_WITH = Object.fromEntries(ALL_IDS.map(x => [x, []]))
 const REC = argv.filter((a, i) => !a.startsWith('--') && argv[i - 1] !== '--without' && argv[i - 1] !== '--with' && argv[i - 1] !== '--run')[0] || path.join(ROOT, RECORD_PATH)
 const block = fs.readFileSync(path.join(HERE, 'manifest' + BATCH_NAME + '.js'), 'utf8')
+{
+  // The block's own line of rungs, "// Climb batch <BATCH>: rungs D, C, N, W1, W2, the manifest's order; ...", which gen40.py
+  // writes for the rungs it was given: a block written with other --with or --without arguments than this check's is not
+  // this check's, so the check stops here, before it reports each difference as a problem of the record.
+  const m = block.match(/^\/\/ Climb batch \S+: rungs (.+?), the manifest's order;/m)
+  const gen = m ? m[1].split(', ') : []
+  if (JSON.stringify(gen) !== JSON.stringify(RUN_IDS)) {
+    console.log('the block under ' + HERE + ' was written for the rungs ' + (gen.join(', ') || '(none read)') + ', not this check\'s ' + RUN_IDS.join(', ') + ': run gen40.py --run ' + RUN + ' with the same --with and --without first')
+    process.exit(2)
+  }
+}
 const orig = fs.readFileSync(SRC, 'utf8')
 const recText = fs.readFileSync(REC, 'utf8')
 let bad = 0

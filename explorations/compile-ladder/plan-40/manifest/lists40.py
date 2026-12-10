@@ -223,10 +223,10 @@ W2_BRIEFING = [
 ]
 
 Z_BRIEFING = [
-  ('P-87', "The model's text is the notation; a model line changes only as the diff that the curator saw gives it.", CHECK),
+  ('P-87', "The model's text is the notation; a model line changes only as the diff that the curator approved gives it.", CHECK),
   ('F-58', "C4's and the APL program's sites under the checker, by file and cause, and the command that counts them.", CHECK),
   ('F-478', 'The operators between two arrays without sizes that no vocabulary declaration can clear, and sized types do.'),
-  ('F-479', "The vocabularies' declarations at the models' unsized types, which the diff removes."),
+  ('F-479', "The vocabularies' declarations at the models' unsized types, which the diff removes from C4's vocabulary."),
   ('ledger:1427', "Walk loading C4's product over two arrays without sizes beside the library's, whose repair waits on decision D."),
   ("doc:explorations/compile-ladder/rung-model-vocabularies-checker/REPORT.md#F-58's command, step by step", "How run 1's rung M ran F-58's command and what it counted.", CHECK),
   ("doc:explorations/compile-ladder/plan-40/model-diff.md#2. Lines that need the curator only under fork M1's other way", "The models' sites that only sized types clear."),
