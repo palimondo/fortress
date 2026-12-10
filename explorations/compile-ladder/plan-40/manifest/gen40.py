@@ -1,9 +1,12 @@
 # The generator of climb batch 40's manifest block, made from plan-39/manifest/gen39.py. Its record,
 # CLIMB-BATCH-40.md, holds two runs (section 6, "The generator"): run 1, climb batch 40, the rungs F, R, Y and M; run
-# 2, climb batch 40b, D, C, N and W, written on run 1's landed tree. --run 1|2 chooses the block: its BATCH (40 or 40b,
-# so the script's BATCH_DIR is compile-ladder/climb-batch-40/ or -40b/), its rungs from lists40.RUNS in the manifest's
-# order, and its part of the intro. --without <rung> leaves a rung of that run out of the block. A rung's section runs
-# from its heading to the next ### heading, as check40.js reads it.
+# 2, climb batch 40b, D, C, N, W1 and W2, written on run 1's landed tree, and the optional Z. --run 1|2 chooses the
+# block: its BATCH (40 or 40b, so the script's BATCH_DIR is compile-ladder/climb-batch-40/ or -40b/), its rungs from
+# lists40.RUNS in the manifest's order, and its part of the intro. --with <rung> adds an optional rung of that run
+# (lists40.OPTIONAL: Z in run 2) after them, and only then; --without <rung> leaves a rung of that run out of the block.
+# The intro's line of a rung that the block does not hold, "- <id>, ...", is left out of it. A rung's id is a capital
+# letter, or a capital and a digit (W1, W2). A rung's section runs from its heading to the next ### heading, as
+# check40.js reads it.
 # Changed from gen39.py for this record: two runs and their rungs (lists40.py); the table's run column takes 1 or 2;
 # the common fields are of the eight rungs; the intro's parts are two, one a run. Section 4 keeps no character outside
 # ASCII (the record's section 6, "The generator"), so KEPT is empty. Run 1's block is written to $OUT40/manifest40.js,
@@ -18,19 +21,25 @@
 # as three full stops and any minus sign as a hyphen-minus; the briefing's reasons go beside the keys, and the
 # script renders them at the end of the worker's brief. No value is set at launch: the gather numbers the batch's
 # new rows through ledger.py, so the block has no LEDGER_FROM.
-#   python3 -B gen40.py --run 1|2 [--without <rung>]... [RECORD]   RECORD defaults to explorations/coordinator/CLIMB-BATCH-40.md
+#   python3 -B gen40.py --run 1|2 [--with <rung>]... [--without <rung>]... [RECORD]   RECORD defaults to
+#   explorations/coordinator/CLIMB-BATCH-40.md
 import json, re, sys, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from lists40 import lists, IDS as ALL_IDS, RUNS
+from lists40 import lists, IDS as ALL_IDS, RUNS, OPTIONAL
 
 ROOT = os.environ.get('FORTRESS_HOME', os.path.abspath(os.path.join(HERE, '../../../..')))
 argv = sys.argv[1:]
-USAGE = 'usage: gen40.py --run 1|2 [--without <rung>]... [RECORD]'
+USAGE = 'usage: gen40.py --run 1|2 [--with <rung>]... [--without <rung>]... [RECORD]'
 assert '--run' in argv and argv[argv.index('--run') + 1] in RUNS, USAGE
 RUN = argv[argv.index('--run') + 1]
 del argv[argv.index('--run'):argv.index('--run') + 2]
-RUN_IDS = RUNS[RUN]
+WITH = []
+while '--with' in argv:
+    WITH.append(argv[argv.index('--with') + 1])
+    del argv[argv.index('--with'):argv.index('--with') + 2]
+assert all(w in OPTIONAL[RUN] for w in WITH), ('--with names no optional rung of the run', WITH, OPTIONAL[RUN])
+RUN_IDS = RUNS[RUN] + tuple(r for r in OPTIONAL[RUN] if r in WITH)
 WITHOUT = []
 while '--without' in argv:
     WITHOUT.append(argv[argv.index('--without') + 1])
@@ -68,7 +77,7 @@ def between(text, start, end):
 
 # Section 4: one block per rung, from its heading to the next ### heading, each opening with "The mission.".
 s4 = between(rec, '\n## 4. The rungs\n', '\n## 5. ')
-heads = list(re.finditer(r'^### ([A-Z])\. (.*)$', s4, flags=re.M))
+heads = list(re.finditer(r'^### ([A-Z][0-9]?)\. (.*)$', s4, flags=re.M))
 assert [h.group(1) for h in heads] == list(ALL_IDS), [h.group(1) for h in heads]
 sections, titles, headings = {}, {}, {}
 for i, h in enumerate(heads):
@@ -84,16 +93,16 @@ for i, h in enumerate(heads):
     sections[rid] = ascii_text(body, KEPT)
     titles[rid] = ascii_text(h.group(2))
 
-# Section 1: the table, the fields common to the eight rungs, and each rung's block.
+# Section 1: the table, the fields common to the ten rungs, and each rung's block.
 s1 = between(rec, '\n## 1. The manifest, rung by rung\n', '\n## 2. ')
 table = {}
 for line in s1.split('\n'):
-    m = re.match(r'^\| ([1-2]) \| ([A-Z]) \| `([a-z0-9-]+)` \| (.*) \| ([0-9]+) \|$', line)
+    m = re.match(r'^\| ([1-2]) \| ([A-Z][0-9]?) \| `([a-z0-9-]+)` \| (.*) \| ([0-9]+) \|$', line)
     if m:
         table[m.group(2)] = {'run': m.group(1), 'slug': m.group(3), 'title': ascii_text(m.group(4)), 'minutes': int(m.group(5))}
 assert list(table) == list(ALL_IDS), list(table)
-assert all(r in RUNS[table[r]['run']] for r in ALL_IDS), ('the table\'s run column and lists40.RUNS differ', {r: table[r]['run'] for r in ALL_IDS})
-common_text = between(s1, '\nFields common to the eight rungs:\n', '\n### ')
+assert all(r in RUNS[table[r]['run']] + OPTIONAL[table[r]['run']] for r in ALL_IDS), ('the table\'s run column and lists40.RUNS and OPTIONAL differ', {r: table[r]['run'] for r in ALL_IDS})
+common_text = between(s1, '\nFields common to the ten rungs:\n', '\n### ')
 COMMON = {}
 for m in re.finditer(r'\*\*([a-z ]+):\*\* ([^.;:]*)', common_text):
     COMMON[m.group(1)] = ascii_text(m.group(2).strip())
@@ -107,16 +116,16 @@ for k, v in want_common.items():
 
 
 def rung_names(text):
-    """'N, C, F and S' -> ['N', 'C', 'F', 'S']."""
+    """'N, C, W1 and S' -> ['N', 'C', 'W1', 'S']."""
     names = [x.strip() for x in re.split(r',\s*|\s+and\s+', text.strip().rstrip('.')) if x.strip()]
-    assert all(re.fullmatch(r'[A-Z]', x) for x in names), ('not a list of rungs', text)
+    assert all(re.fullmatch(r'[A-Z][0-9]?', x) for x in names), ('not a list of rungs', text)
     return names
 
 
 # The common lands-only-with field: "none. In each run every rung lands on its own." No rung's block has one.
 assert re.search(r'^- \*\*lands only with:\*\* none\. In each run every rung lands on its own\.', common_text, flags=re.M), 'the common lands-only-with field'
 COMMON_LOW = {}
-blocks = list(re.finditer(r'^### ([A-Z])$', s1, flags=re.M))
+blocks = list(re.finditer(r'^### ([A-Z][0-9]?)$', s1, flags=re.M))
 assert [b.group(1) for b in blocks] == list(ALL_IDS), [b.group(1) for b in blocks]
 FIELDS = {}
 for i, b in enumerate(blocks):
@@ -162,6 +171,11 @@ assert leads['1'] == 0 and leads['1'] < leads['2'], 'the intro opens with Run 1.
 nxt = {'1': leads['2'], '2': len(intros)}[RUN]
 intro = intros[leads[RUN]:nxt][len('**Run %s.** ' % RUN):].strip()
 assert intro.startswith('This run is climb batch %s, ' % BATCH), intro[:80]
+# The intro's rung lines, "- <id>, ...": each rung of the block has one, and a rung that the block does not hold, an
+# optional one not asked for or one left out by --without, has its line left out.
+listed = re.findall(r'^- ([A-Z][0-9]?), ', intro, flags=re.M)
+assert all(r in listed for r in IDS), ('the intro lists no line for', [r for r in IDS if r not in listed])
+intro = '\n'.join(l for l in intro.split('\n') if not (re.match(r'^- ([A-Z][0-9]?), ', l) and re.match(r'^- ([A-Z][0-9]?), ', l).group(1) not in IDS))
 INTRO = ascii_text(intro)
 
 
@@ -191,8 +205,8 @@ A('//')
 A('// Generated by explorations/compile-ladder/plan-40/manifest/gen40.py --run %s from' % RUN)
 A('// CLIMB-BATCH-40.md (section 4, each rung\'s section word for word; section 1, the')
 A('// manifest fields; section 6, the intro of run %s) and the briefings of lists40.py; check40.js checks it.' % RUN)
-A('// The record holds two runs: climb batch 40 (rungs F, R, Y, M) and 40b (D, C, N, W).')
-A('// Climb batch ' + BATCH + ': rungs ' + ', '.join(IDS) + ', the manifest\'s order; ' + ('; '.join('%s lands only with %s' % (r, ', '.join(FIELDS[r]['lands only with'])) for r in IDS if FIELDS[r]['lands only with']) or 'none lands only with another') + '.' + (' This block leaves out ' + ', '.join(WITHOUT) + '.' if WITHOUT else ''))
+A('// The record holds two runs: climb batch 40 (rungs F, R, Y, M) and 40b (D, C, N, W1, W2, and the optional Z).')
+A('// Climb batch ' + BATCH + ': rungs ' + ', '.join(IDS) + ', the manifest\'s order; ' + ('; '.join('%s lands only with %s' % (r, ', '.join(FIELDS[r]['lands only with'])) for r in IDS if FIELDS[r]['lands only with']) or 'none lands only with another') + '.' + (' This block leaves out ' + ', '.join(WITHOUT) + '.' if WITHOUT else '') + (' It holds the optional ' + ', '.join(WITH) + ', asked by --with.' if WITH else (' It holds no optional rung (' + ', '.join(OPTIONAL[RUN]) + ', each only with --with).' if OPTIONAL[RUN] else '')))
 A('// Per rung: id, slug, path, branch, expectedMinutes (the scatter\'s start order only),')
 A('// writesState, testIsStage, gateJoins (a gate step the rung brings), blurb (one line')
 A('// for the batch table), section (the rung\'s section of the record, read by every role')
@@ -258,7 +272,7 @@ BLOCK = '\n'.join(L) + '\n'
 for line in L:
     assert all(ord(c) < 128 for c in line) and '`' not in line, line[:120]
 open(OUT, 'w').write(BLOCK)
-print('run', RUN, 'batch', BATCH, 'wrote', OUT, len(L), 'lines')
+print('run', RUN, 'batch', BATCH, 'rungs', ', '.join(IDS), 'wrote', OUT, len(L), 'lines')
 for rid in IDS:
     kept = sorted(set(c for c in sections[rid] if ord(c) > 127))
     print(rid, FIELDS[rid]['slug'], FIELDS[rid]['worktree'], FIELDS[rid]['expected minutes'], 'minutes; section', len(sections[rid]), 'chars' + (', kept as escapes: ' + ' '.join('U+%04X' % ord(c) for c in kept) if kept else '') + ';', len(FIELDS[rid]['points']), 'points;', len(LISTS[rid][0]), 'briefing keys,', len(LISTS[rid][1]), 'checks; lands only with ' + (', '.join(FIELDS[rid]['lands only with']) or 'none') + '; forks', ', '.join(k.split('#')[-1] for k in LISTS[rid][0] if k.endswith('#Forks the batch takes')) + ' (whole)')

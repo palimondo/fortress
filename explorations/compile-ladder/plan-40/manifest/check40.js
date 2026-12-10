@@ -17,8 +17,9 @@
 // and the bullet's counts; no string the agents read naming a path under .claude/skills/ or revival-changes.md, which
 // tools/workflow-scenarios.js refuses in every brief.
 // Changed from check39.js for this record (CLIMB-BATCH-40.md, section 6, "The generator"):
-// - The runs: run 1 is BATCH 40, rungs F, R, Y, M; run 2 is BATCH 40b, rungs D, C, N, W; both of the record
-//   CLIMB-BATCH-40.md and the lists lists40.py, under $OUT40. The abbreviations of a key are REC, SPEC and SRC.
+// - The runs: run 1 is BATCH 40, rungs F, R, Y, M; run 2 is BATCH 40b, rungs D, C, N, W1, W2, and the optional Z
+//   with --with Z (lists40.py's OPTIONAL); both of the record CLIMB-BATCH-40.md and the lists lists40.py, under $OUT40.
+//   The abbreviations of a key are REC, SPEC and SRC. A rung's id is a capital letter, or a capital and a digit.
 // - The characters outside ASCII: section 4 keeps none (gen40.py's KEPT is empty).
 // - The atomic runs: unchanged, the script's two lists as climb batch 38c leaves them; the record gives no count, so
 //   the check reads the lists, each program once.
@@ -31,16 +32,18 @@
 //   by file." says None.
 // - The stages (section 1's common fields; section 6, "The generator"): Y and M name the two stages in a numbered step
 //   of their sections, "once on your final tree", and say "Both, once" under "The stages."; C and N do so with P-148's
-//   timing; F, R, D and W open "The stages." with "None" and list their files (STAGE_BLIND). No section names the
-//   distance stage's shadow patch.
+//   timing; F, R, D, W1, W2 and Z open "The stages." with "None" and list their files (STAGE_BLIND). No section names
+//   the distance stage's shadow patch.
 // - The intro is the run's part of section 6's "What every agent reads first": it names the run's batch and rungs,
-//   which rung edits the specification, which rungs run the two stages, and the gather's order.
+//   which rung edits the specification, which rungs run the two stages, and the gather's order; a rung that the block
+//   does not hold has no line in it.
 // The script's paths built from the batch's name (BATCH_DIR climb-batch-40 and -40b, GATE_DIR, LOG_DIR, GATE_OUT,
 // SPEC_PDF) take the name whole, and every other use of BATCH after the block is a concatenation or a field, never a
 // number; the record and the lists the block names are on disk. Its last lines say whether the tracked script's block
 // equals the generated one, and count the problems; it exits 1 on any, and --write then writes nothing.
-//   node check40.js --run 1|2 [--without <rung>]... [--write] [RECORD]
-// --without <rung> checks the block that gen40.py writes with the same argument: the run's rungs less that one.
+//   node check40.js --run 1|2 [--with <rung>]... [--without <rung>]... [--write] [RECORD]
+// --with <rung> and --without <rung> check the block that gen40.py writes with the same arguments: the run's rungs with
+// that optional one, or less that one.
 const fs = require('fs')
 const cp = require('child_process')
 const path = require('path')
@@ -50,22 +53,25 @@ const SRC = path.join(ROOT, 'explorations/coordinator/climb-batch-workflow.js')
 const argv = process.argv.slice(2)
 const WRITE = argv.includes('--write')
 const WITHOUT = argv.map((a, i) => argv[i - 1] === '--without' ? a : null).filter(a => a !== null)
+const WITH = argv.map((a, i) => argv[i - 1] === '--with' ? a : null).filter(a => a !== null)
 const RUN = argv[argv.indexOf('--run') + 1]
-if (!argv.includes('--run') || !['1', '2'].includes(RUN)) { console.log('usage: node check40.js --run 1|2 [--without <rung>]... [--write] [RECORD]'); process.exit(2) }
+if (!argv.includes('--run') || !['1', '2'].includes(RUN)) { console.log('usage: node check40.js --run 1|2 [--with <rung>]... [--without <rung>]... [--write] [RECORD]'); process.exit(2) }
 const BATCH_NAME = { 1: '40', 2: '40b' }[RUN]
 const RECORD_PATH = 'explorations/coordinator/CLIMB-BATCH-40.md'
 const LISTS_PATH = 'explorations/compile-ladder/plan-40/manifest/lists40.py'
-const idsPy = cp.spawnSync('python3', ['-B', '-c', 'import json, sys; sys.path.insert(0, sys.argv[1]); from lists40 import IDS, RUNS, KEY_FIXES; print(json.dumps({"ids": IDS, "runs": RUNS, "fixes": {k: v[0] for k, v in KEY_FIXES.items()}}))', __dirname], { encoding: 'utf8' })
+const idsPy = cp.spawnSync('python3', ['-B', '-c', 'import json, sys; sys.path.insert(0, sys.argv[1]); from lists40 import IDS, RUNS, OPTIONAL, KEY_FIXES; print(json.dumps({"ids": IDS, "runs": RUNS, "optional": OPTIONAL, "fixes": {k: v[0] for k, v in KEY_FIXES.items()}}))', __dirname], { encoding: 'utf8' })
 if (idsPy.status !== 0) { console.log('lists40.py not read: ' + idsPy.stderr.trim().slice(0, 300)); process.exit(2) }
 const ALL_IDS = JSON.parse(idsPy.stdout).ids
 const RUNS = JSON.parse(idsPy.stdout).runs
+const OPTIONAL = JSON.parse(idsPy.stdout).optional
 const KEY_FIXES = JSON.parse(idsPy.stdout).fixes
-const THIS_RUN = RUNS[RUN]
+if (WITH.some(x => !OPTIONAL[RUN].includes(x))) { console.log('--with names no optional rung of the run'); process.exit(2) }
+const THIS_RUN = RUNS[RUN].concat(OPTIONAL[RUN].filter(x => WITH.includes(x)))
 const RUN_IDS = THIS_RUN.filter(x => !WITHOUT.includes(x))
 if (WITHOUT.some(x => !THIS_RUN.includes(x))) { console.log('--without names a rung not in the run'); process.exit(2) }
 const STAGE_RUNGS = []
 // The rungs that run the count stage and the distance stage once on their final trees (section 1's common fields):
-// Y, M, C and N, C and N with P-148's timing. F, R, D and W run neither and list their files.
+// Y, M, C and N, C and N with P-148's timing. F, R, D, W1, W2 and Z run neither and list their files.
 // The rungs whose section names the distance stage's shadow patch: none.
 const STAGES_RUNGS = ['Y', 'M', 'C', 'N']
 const TIMED_RUNGS = ['C', 'N']
@@ -80,7 +86,7 @@ const KEPT = ''
 const nonAscii = (t, keep) => [...t].filter(c => c.charCodeAt(0) > 127 && !(keep || '').includes(c))
 // No rung lands only with another (section 1's common fields: "lands only with: none").
 const LANDS_ONLY_WITH = Object.fromEntries(ALL_IDS.map(x => [x, []]))
-const REC = argv.filter((a, i) => !a.startsWith('--') && argv[i - 1] !== '--without' && argv[i - 1] !== '--run')[0] || path.join(ROOT, RECORD_PATH)
+const REC = argv.filter((a, i) => !a.startsWith('--') && argv[i - 1] !== '--without' && argv[i - 1] !== '--with' && argv[i - 1] !== '--run')[0] || path.join(ROOT, RECORD_PATH)
 const block = fs.readFileSync(path.join(HERE, 'manifest' + BATCH_NAME + '.js'), 'utf8')
 const orig = fs.readFileSync(SRC, 'utf8')
 const recText = fs.readFileSync(REC, 'utf8')
@@ -222,13 +228,13 @@ if (r) {
     return { slug: field('slug'), worktree: field('worktree'), section: field('section'), blurb: field('blurb'), landsOnlyWith: field('lands only with'),
       points: pts ? pts.items.map(p => asAscii(p.trim())) : [], counts: cm ? [+cm[1], +cm[2]] : null, keys }
   }
-  const common = (() => { const a = s1.indexOf('\nFields common to the eight rungs:\n'); return a < 0 ? '' : s1.slice(a, s1.indexOf('\n### ', a)) })()
+  const common = (() => { const a = s1.indexOf('\nFields common to the ten rungs:\n'); return a < 0 ? '' : s1.slice(a, s1.indexOf('\n### ', a)) })()
   say(/\*\*writes state:\*\* no\./.test(common) && /\*\*its test is the stage:\*\* no\./.test(common) && /\*\*joins the gate:\*\* none: every new or promoted test is in a gated folder\./.test(common) &&
     /\*\*expected moves:\*\* none\./.test(common) && /\*\*expected checker count:\*\* none declared/.test(common) && /\*\*expected checker crash:\*\* none\./.test(common) &&
     /^- \*\*lands only with:\*\* none\. In each run every rung lands on its own\./m.test(common) &&
-    /\*\*the stages:\*\* Y, M, C and N run the count stage and the distance stage once on their final trees, as a step of their sections: [^\n]*F, R, D and W run neither and list their files \(`STAGE_BLIND`\)[^\n]*$/m.test(common) && !/shadow.patch/.test(common),
-    'the record\'s fields common to the eight rungs: no state, no stage as the test, no gate step (every new or promoted test in a gated folder), no move, no count or crash declared, no rung landing only with another, Y, M, C and N running the two stages, the four others neither, no shadow patch named')
-  say(ALL_IDS.every(x => { const t = tableRow(x); return t && RUNS[t.run].includes(x) }), 'section 1\'s table gives each rung its run as lists40.py has it: ' + ALL_IDS.map(x => x + ' in run ' + (tableRow(x) || {}).run).join(', '))
+    /\*\*the stages:\*\* Y, M, C and N run the count stage and the distance stage once on their final trees, as a step of their sections: [^\n]*F, R, D, W1, W2 and Z run neither and list their files \(`STAGE_BLIND`\)[^\n]*$/m.test(common) && !/shadow.patch/.test(common),
+    'the record\'s fields common to the ten rungs: no state, no stage as the test, no gate step (every new or promoted test in a gated folder), no move, no count or crash declared, no rung landing only with another, Y, M, C and N running the two stages, the six others neither, no shadow patch named')
+  say(ALL_IDS.every(x => { const t = tableRow(x); return t && (RUNS[t.run].includes(x) || OPTIONAL[t.run].includes(x)) }), 'section 1\'s table gives each rung its run as lists40.py has it, its optional ones among them: ' + ALL_IDS.map(x => x + ' in run ' + (tableRow(x) || {}).run).join(', '))
   // lists40.py's briefings, reasons and checks, for the rungs of the block.
   const py = cp.spawnSync('python3', ['-B', '-c', 'import json, sys; sys.path.insert(0, sys.argv[1]); from lists40 import lists; ' +
     'L, R = lists(tuple(sys.argv[2].split(","))); print(json.dumps({r: {"briefing": L[r][0], "checks": L[r][1], "reasons": [x for _, x in R[r]]} for r in L}))', __dirname, RUN_IDS.join(',')], { encoding: 'utf8' })
@@ -250,13 +256,13 @@ if (r) {
     say(/^- \*\*Run 1\.\*\* No two rungs edit one file of the code, the library or the tests\. F alone edits the specification, `Specification\/appendices\/changes\.tex` at R-448's sentence \(`:5024-5025`\);[^\n]*$/m.test(rule) && gatherLine,
       'section 4\'s rule for run 1: no two rungs on one file of the code, the library or the tests; F alone edits the specification, at R-448\'s sentence of changes.tex; the gather\'s order is the script\'s')
   } else {
-    say(/^- \*\*Run 2\.\*\* No two rungs edit one file of the code, the library or the tests\. D alone edits the specification, `Specification\/appendices\/changes\.tex`,[^\n]* Its sections are read again on run 1's landed tree before the launch\.$/m.test(rule) && gatherLine,
-      'section 4\'s rule for run 2: no two rungs on one file of the code, the library or the tests; D alone edits the specification; its sections read again on run 1\'s landed tree')
+    say(/^- \*\*Run 2\.\*\* No two rungs edit one file of the code, the library, the tests, the specification or microGPT's programs\. D alone edits the specification, `Specification\/appendices\/changes\.tex`,[^\n]* Its sections were read again on run 1's landed tree at this record's amendment of 2026-12-10, each place in a file that run 1 edited found by its member\.$/m.test(rule) && gatherLine,
+      'section 4\'s rule for run 2: no two rungs on one file of the code, the library, the tests, the specification or microGPT\'s programs; D alone edits the specification; its sections read again on run 1\'s landed tree')
   }
   for (const x of RUN_IDS) {
     const ov = overlaps(x)
     const sharers = SHARERS[x] || []
-    const named = [...new Set(((ov.split(':')[0] || '').match(/\b[A-Z]\b/g) || []))].filter(n => n !== x)
+    const named = [...new Set(((ov.split(':')[0] || '').match(/\b[A-Z][0-9]?\b/g) || []))].filter(n => n !== x)
     const ok = sharers.length ? (SHARED_FILES.test(ov) && named.length > 0 && named.every(n => sharers.includes(n))) : /^None[ .]/.test(ov)
     say(ok, x + ': its "Overlaps by file." ' + (sharers.length ? 'names ' + named.join(', ') + ', each sharing a file with it, and the file' : 'names no rung: ' + ov))
     const missing = sharers.filter(n => !named.includes(n))
@@ -272,7 +278,7 @@ if (r) {
       x.id + ': slug, worktree, ' + x.expectedMinutes + ' minutes, blurb and ' + x.pointsToReport.length + ' points as section 1 gives them')
     const own = b && b.landsOnlyWith !== null ? rungNames(b.landsOnlyWith) : []
     say(JSON.stringify(own) === JSON.stringify(LANDS_ONLY_WITH[x.id]) && JSON.stringify(x.landsOnlyWith || []) === JSON.stringify(own), x.id + ': lands only with [' + own.join(', ') + '], as its block in section 1 gives it')
-    say(!!b && b.section === heading(x.id) && x.title === heading(x.id).slice(3) && !!row.title, x.id + ': its section field and title are its section 4 heading; the table\'s short name: ' + row.title)
+    say(!!b && b.section === heading(x.id) && x.title === heading(x.id).slice(x.id.length + 2) && !!row.title, x.id + ': its section field and title are its section 4 heading; the table\'s short name: ' + row.title)
     const l = lists && lists[x.id]
     say(!!l && JSON.stringify(x.briefing) === JSON.stringify(l.briefing) && JSON.stringify(x.checks) === JSON.stringify(l.checks) &&
       JSON.stringify(x.reasons) === JSON.stringify(l.reasons.map(asAscii)), x.id + ': briefing ' + x.briefing.length + ' keys, reasons ' + x.reasons.length + ', checks ' + x.checks.length + ', as lists40.py has them')
@@ -357,7 +363,7 @@ if (r) {
     }
     const tracksNamed = RUN === '1'
       ? /^- `testFast`: the compiler track gains F's and R's tests and promotions; the onelibrary track F's, R's, Y's and M's\.$/m.test(gateSec) && /^- `testSystem`: Y's walk tests and its five respelled ones\.$/m.test(gateSec)
-      : /^- For run 2 the comparands are run 1's gate\. `testFast`'s compiler track gains D's, C's and N's tests and promotions, and its onelibrary track D's and N's; `testSystem` W's walk tests\.$/m.test(gateSec)
+      : /^- For run 2 the comparands are run 1's gate\. `testFast`'s compiler track gains D's, C's and N's tests and promotions, and its onelibrary track D's and N's; `testSystem` W1's and W2's walk tests, less the expected failure that D withdraws\.$/m.test(gateSec)
     say(tracksNamed && /^- \*\*writes state:\*\* no\. \*\*joins the gate:\*\* none: every new or promoted test is in a gated folder\./m.test(rec),
       'the record\'s gate section names the tracks that gain tests for run ' + RUN + ': ' + { 1: 'the compiler and onelibrary tracks and the system suite', 2: 'the compiler and onelibrary tracks and the system suite' }[RUN] + ', and no rung joins the gate')
     const gateText = (s.ls.find(l => l.includes('A count that went up is the batch') && l.includes('s new tests.')) || '')
@@ -387,11 +393,12 @@ if (r) {
          "Y and M run the count stage and the distance stage once; F and R run neither.",
          "The gather applies the rungs in the script's order, expected F, R, Y, M, and builds the specification once."]],
     2: ['This run is climb batch 40b, the second of the two runs of the record CLIMB-BATCH-40\\.md', null,
-        ["No two rungs edit one file of the code, the library or the tests. D alone edits the specification, at run 1's reported sentences and its own; C, N and W report the sentences that their fixes make false.",
-         "C and N run the count stage and the distance stage once, with the checker's timing; D and W run neither.",
-         "The gather applies the rungs in the script's order, expected D, C, N, W, and builds the specification once."]] }[RUN]
-  say(new RegExp('^' + introSay[0]).test(r.BATCH_INTRO) && RUN_IDS.every(x => new RegExp('^- ' + x + ', ', 'm').test(r.BATCH_INTRO)) && !(introSay[1] && new RegExp(introSay[1]).test(r.BATCH_INTRO)),
-    'the intro: run ' + RUN + ' of the record, its rungs, nothing of a later run')
+        ["No two rungs edit one file of the code, the library, the tests, the specification or microGPT's programs. D alone edits the specification, at its own rows' sentences, R-1417's and a rank-3 literal's; C, N, W1 and W2 report the sentences that their fixes make false.",
+         "C and N run the count stage and the distance stage once, with the checker's timing; D, W1, W2 and Z run neither.",
+         "The gather applies the rungs in the script's order, expected D, C, N, W1, W2, then Z where this run lists it, and builds the specification once."]] }[RUN]
+  const introLines = [...r.BATCH_INTRO.matchAll(/^- ([A-Z][0-9]?), /mg)].map(m => m[1])
+  say(new RegExp('^' + introSay[0]).test(r.BATCH_INTRO) && JSON.stringify(introLines) === JSON.stringify(RUN_IDS) && !(introSay[1] && new RegExp(introSay[1]).test(r.BATCH_INTRO)),
+    'the intro: run ' + RUN + ' of the record, a line for each of its rungs and for no other (' + introLines.join(', ') + '), nothing of a later run')
   say(introSay[2].every(t => r.BATCH_INTRO.includes(t)), 'the intro: ' + introSay[2].join(' '))
   const paths = r.RUNGS.map(x => x.path), slugs = r.RUNGS.map(x => x.slug)
   say(new Set(paths).size === paths.length && new Set(slugs).size === slugs.length, 'every rung has its own worktree and branch')
