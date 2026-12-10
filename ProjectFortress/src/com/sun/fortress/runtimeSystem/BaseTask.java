@@ -175,7 +175,24 @@ public abstract class BaseTask extends FortressExecutable {
     public final void joinOrRun() {
         // Emphasize common UNFORKED case.
         if (actuallyForked == UNFORKED) {
-            this.compute();
+            // A generated compute() points the worker's current-task field at
+            // its own task and never restores it; run inline, the task would
+            // stay the current one for the rest of the joiner's code, so that
+            // a draw of DeterministicRandom there advanced the finished
+            // task's pedigree, and a task made there took it as its parent.
+            // Save and restore the field round the run, as round the join below.
+            Thread thread = Thread.currentThread();
+            if (thread instanceof FortressTaskRunner) {
+                FortressTaskRunner ftr = (FortressTaskRunner) thread;
+                BaseTask saved = ftr.task();
+                try {
+                    this.compute();
+                } finally {
+                    ftr.setTask(saved);
+                }
+            } else {
+                this.compute();
+            }
         } else {
             // java.util.concurrent has no helpJoin(); its join() already
             // helps by running queued subtasks when called from a worker
