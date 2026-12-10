@@ -2001,3 +2001,14 @@ The other parts, from the landing's list of the skill's sentences that it made f
 - `gate.md`, "The steps": R-1004's race cut; the test is now `AtomicNestedReadsKeptWalk`, a plain pass. Ledger R-1004 and R-985, fixed by `b8b4a41d3`. Supersedes, above, the lines on R-1004.
 - `SKILL.md`, "Parallelism and mutable state": "declared before the block". F-460, F-467; `Specification/basic/expressions/atomic.tex:63-67`.
 - `library.md`, a program's numeral coercion: at a place whose type names a type parameter, the compiled path computes the value at the first run. POSITIONS P-176, as changed on 2026-12-10; F-347.
+
+The cold read of these changes, 2026-12-10, its flags settled by the writer (`explorations/compile-ladder/climb-batch-39c/skills/cold-read.md`).
+
+- `SKILL.md`, "Parallelism and mutable state": the untracked variable named as a local declared inside the block that nothing captures. `VarCodeGen.LocalMutableVar.access`; F-460.
+- `compiler.md`, "What the code generator does": the output and the raise before `run()` bounded to the static initializer; at a place whose type names a type parameter, the coercion runs inside `run()`, at each instantiation's first evaluation. F-347; POSITIONS P-176.
+- `compiler.md`, "The runtime": the uncaptured local's call of `BaseTask.inATransaction()` restated. `VarCodeGen.LocalMutableVar.access`.
+- `compiler.md`: R-442's item moved from "Traps of the compiled path" into "The compiler's prelude, until the switch-over"; its workaround cut, since the list gives `asRR64()`.
+- `compiler.md`, "The checker's gaps": `Box[\Bottom\]` in neither domain (P-48); "instantiation"; the two lines of inheritance; test files with their extensions.
+- `interpreter.md`: `tryatomic` and `abort()` defined (`Specification/basic/expressions/atomic.tex:45-48`; `interpreter/glue/prim/Thread.java`, `abort`); the count of attempts as an instruction; R-387 and R-1384 cited at their own cases; `ilkName` defined, walk's answer the rule and the compiled path's ledger R-1388; the coercion tie restated; R-1385 cited at walk's load.
+- `library.md`: the compiled path at each instantiation; "At a program's own number type". F-347.
+- `revival-changes.md`: the lint hits of the installed text reworded with no change of meaning; the second citation in full; "If neither a rule here nor the record settles a case"; conditional extension "binds no variable" (`compiler.md`, "Conditional extension"; F-255); the fold's limits on a power and on `CHOOSE` stated. F-339; `IntegerLiteralFoldingVisitor.java:88`, `:325`.
