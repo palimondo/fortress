@@ -82,6 +82,7 @@ tests/FlatStringSplit.fss	one
 tests/FloatNextUpSignedZeroWalk.fss	one
 tests/FoldedQuotientAtRR64Walk.fss	one
 tests/ForbidClauseWalk.fss	prelude
+tests/FunctionalMethodMeetObjectExpressionWalk.fss	one
 tests/FunctionalMethodMeetProvided.fss	prelude
 tests/GS0.fss	one
 tests/GS1.fss	one
