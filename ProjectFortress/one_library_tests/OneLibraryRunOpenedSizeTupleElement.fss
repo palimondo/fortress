@@ -1,12 +1,11 @@
 (* An array of pairs made by array at a size that the program computes at run time is written and read. *)
-component XXXOneLibraryRunOpenedSizeTupleElement
+component OneLibraryRunOpenedSizeTupleElement
 export Executable
 
 grown(k: ZZ32): ZZ32 = k + 1
 
 run(): () = do
   m = grown(2)
-  println("REACHED")
   ps = array[\(ZZ32,String)\](m)
   ps[0] := (1, "a")
   assert(|ps|, 3, "the array's size is the m computed")

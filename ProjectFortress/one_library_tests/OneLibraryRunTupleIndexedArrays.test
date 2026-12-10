@@ -1,0 +1,5 @@
+# Arrays and lists whose type names a tuple, compiled under the one library's selection, run and pass their checks.
+tests=OneLibraryRunTupleIndexedArrays
+compile
+run
+run_out_contains=PASS
