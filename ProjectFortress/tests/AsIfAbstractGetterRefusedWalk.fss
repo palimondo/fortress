@@ -1,0 +1,17 @@
+(* A field access on a receiver assumed at a trait selects the trait's abstract getter, which has no body to run (type-annotation.tex, section "Type Assumption"). *)
+component AsIfAbstractGetterRefusedWalk
+export Executable
+
+trait S
+  abstract getter nm(): String
+end
+
+object O extends S
+  getter nm(): String = "O"
+end
+
+chosen: String = (O asif S).nm
+
+run(): () = println(chosen)
+
+end
