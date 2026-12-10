@@ -33,15 +33,15 @@ FORKS_SECTION = REC + 'Forks the batch takes'
 
 F_BRIEFING = [
   ('ledger:448', "An overloaded function used as a value, met in C5's ArrayAlgebra at each(signum, a), which closes.", CHECK),
-  ('ledger:564', "A trait's generic functional method inherited by an object, the trait form of draft D-2, which closes where D-2's fix cures it.", CHECK),
-  ('ledger:594', "A generic functional method whose self is not first, run once after D-2's fix."),
-  ('ledger:565', "A generic trait's functional method whose wrapper class is written twice, run once after D-2's fix."),
+  ('ledger:564', "A trait's generic functional method inherited by an object, the trait form of R-1402, which closes where R-1402's fix cures it.", CHECK),
+  ('ledger:594', "A generic functional method whose self is not first, run once after R-1402's fix."),
+  ('ledger:565', "A generic trait's functional method whose wrapper class is written twice, run once after R-1402's fix."),
   ('P-180', 'A defect fixed as the work goes, and its workaround dropped.'),
   (SPEC + 'basic/functions.tex#Function Applications', "A function's name as a value and as an applied function."),
   (SPEC + 'basic/traits.tex#Method Declarations', 'A functional method declared in a trait or an object, with static parameters of its own.', CHECK),
   ('code:' + SRC + 'compiler/codegen/CodeGen.java#public void forFnRef(FnRef x) {', "R-448's site; its non-generic branch chooses the overload set's signature.", CHECK),
-  ("doc:explorations/compile-ladder/plan-40/rows-to-file.md#D-2: a generic object's own generic functional method dies compiled", 'Draft D-2, its two small programs and their runs.', CHECK),
-  ("doc:explorations/compile-ladder/plan-40/probes/recheck/notes.md#2. C5's walls, in the order met", 'Where C5 meets R-448 and D-2, with the stacks.', CHECK),
+  ("doc:explorations/compile-ladder/plan-40/rows-to-file.md#D-2: a generic object's own generic functional method dies compiled", 'R-1402, its two small programs and their runs.', CHECK),
+  ("doc:explorations/compile-ladder/plan-40/probes/recheck/notes.md#2. C5's walls, in the order met", 'Where C5 meets R-448 and R-1402, with the stacks.', CHECK),
   (FORKS_SECTION, 'The defaults you build.', CHECK),
 ]
 
@@ -85,7 +85,7 @@ Y_BRIEFING = [
 ]
 
 M_BRIEFING = [
-  ('doc:explorations/compile-ladder/plan-40/rows-to-file.md#D-1: a while clause that binds crashes the checker', 'Draft D-1, its site in the desugaring and in the checker, and its run.', CHECK),
+  ('doc:explorations/compile-ladder/plan-40/rows-to-file.md#D-1: a while clause that binds crashes the checker', 'R-1401, its site in the desugaring and in the checker, and its run.', CHECK),
   ('code:' + SRC + 'nodes_util/ExprFactory.java#public static While makeWhile(Span sp, Expr cond) {', "The node factory that writes the while's do of no block.", CHECK),
   ('code:' + SRC + 'scala_src/typechecker/impls/Misc.scala#case SDo(SExprInfo(span,parenthesized,_), fronts) => {', "The checker's do case, which reads the last block."),
   (SPEC + 'basic/expressions/while.tex#While Loops', "A while loop whose clause binds a generator's value."),
