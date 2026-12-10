@@ -1,4 +1,0 @@
-# A dotted call at a pair's elements on a generic trait instantiated at the pair runs: today it dies after REACHED, since the instantiated interface declares no method at the pair's elements.
-tests=XXXOneLibraryRunTupleElementsThroughGenericTrait
-run
-run_out_contains=REACHED

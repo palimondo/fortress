@@ -75,9 +75,37 @@ public class Instantiater extends ClassVisitor {
 
     @Override
     public void visitEnd() {
-        // TODO Auto-generated method stub
+        /* An interface instantiated at a tuple declares, abstract, each method at the tuple's
+           elements that the classes instantiated beside it write (visitMethod), so that a call
+           at the elements through the interface resolves; one that the interface already
+           declares at those types is not written again. */
+        for (ElementMethod m : interfaceElementMethods) {
+            if (written.add(m.name + m.desc)) {
+                MethodVisitor mv = cv.visitMethod(m.access, m.name, m.desc, null, m.exceptions);
+                if (mv != null) mv.visitEnd();
+            }
+        }
         super.visitEnd();
     }
+
+    /* A method at a tuple's elements that an interface declares at its end. */
+    private static final class ElementMethod {
+        final int access;
+        final String name;
+        final String desc;
+        final String[] exceptions;
+        ElementMethod(int access, String name, String desc, String[] exceptions) {
+            this.access = access;
+            this.name = name;
+            this.desc = desc;
+            this.exceptions = exceptions;
+        }
+    }
+
+    /* The name and descriptor of each method written, and the interface's methods at a
+       tuple's elements, written at its end. */
+    private final java.util.Set<String> written = new java.util.HashSet<String>();
+    private final List<ElementMethod> interfaceElementMethods = new ArrayList<ElementMethod>();
 
     @Override
     public FieldVisitor visitField(int access, String orig_name, String orig_desc,
@@ -115,6 +143,7 @@ public class Instantiater extends ClassVisitor {
         //System.out.println("new desc=" + desc);
         String newDesc = types.getMethodDesc(desc);
         MethodVisitor mv = cv.visitMethod(access, name, newDesc, signature, exceptions);
+        written.add(name + newDesc);
         
         if (!desc.equals(newDesc)) { // catch flattened tuples
         	String params = desc.substring(desc.indexOf("(") +1,  //TODO: wrong if nested parens
@@ -127,7 +156,20 @@ public class Instantiater extends ClassVisitor {
         			newParams.startsWith("L" + Naming.TUPLE_OX) &&
         			!Naming.demangleFortressDescriptor(params).startsWith("L" + Naming.TUPLE_OX)) {
         		//System.out.println(access + " " + name + " " + signature + " " +this.instanceName);
-        		if ( (this.access_flags & Opcodes.ACC_INTERFACE) == 0 &&  //not in an interface
+        		if ( (this.access_flags & Opcodes.ACC_INTERFACE) != 0 &&  //in an interface
+        			 (access & Opcodes.ACC_STATIC) == 0) {  //and not a static method: declared, abstract, at the end
+        			List<String> paramList =
+        					InstantiationMap.extractStringParameters(newParams,
+        															 newParams.indexOf(Naming.LEFT_OXFORD),
+        															 InstantiationMap.templateClosingRightOxford(newParams),
+        															 new ArrayList<String>());
+        		    String rawParams = "";
+        		    for (String p : paramList) rawParams = rawParams + Naming.internalToDesc(p);
+        		    String altDesc = newDesc.substring(0,newDesc.indexOf("(")+1) +
+        		    						rawParams +
+        		    						newDesc.substring(newDesc.indexOf(")"), newDesc.length());
+        		    interfaceElementMethods.add(new ElementMethod(access, name, altDesc, exceptions));
+        		} else if ( (this.access_flags & Opcodes.ACC_INTERFACE) == 0 &&  //not in an interface
         			 (access & Opcodes.ACC_STATIC) == 0) {  //and not a static method, so generate a body  
 
         			//extract the parameters and create strings for the types 

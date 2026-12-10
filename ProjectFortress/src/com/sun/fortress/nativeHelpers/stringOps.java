@@ -98,8 +98,22 @@ public class stringOps {
         return fortressTypeName(Naming.demangleFortressIdentifier(Naming.dotToSep(a.getClass().getName())));
     }
 
+    /* The one library's objects that hold the values of a trait of the language, by the name of
+       their class, each named by that trait, as walk names them in its ilk and type text
+       (interpreter/evaluator/types/LanguageTypes.java): a string's objects String, a Ratio QQ. */
+    private static final java.util.Map<String, String> LANGUAGE_TRAITS = new java.util.HashMap<String, String>();
+    static {
+        LANGUAGE_TRAITS.put("FlatString$FlatString", "String");
+        LANGUAGE_TRAITS.put("String$CatString", "String");
+        LANGUAGE_TRAITS.put("String$EmptyString", "String");
+        LANGUAGE_TRAITS.put("String$SubString", "String");
+        LANGUAGE_TRAITS.put("fortress/FortressLibrary$Ratio", "QQ");
+    }
+
     private static String fortressTypeName(String s) {
         if (s.equals(Naming.SNOWMAN)) return "()";
+        String trait = LANGUAGE_TRAITS.get(s);
+        if (trait != null) return trait;
         int left = s.indexOf(Naming.LEFT_OXFORD_CHAR);
         String stem = left == -1 ? s : s.substring(0, left);
         String name = stem.substring(Math.max(stem.lastIndexOf('/'), stem.lastIndexOf('$')) + 1);

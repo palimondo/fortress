@@ -1,0 +1,16 @@
+(* Two lists of pairs compare by List's =, element by element, compiled under the one library's selection. *)
+component XXXOneLibraryRunListOfPairsEquality
+import List.{...}
+export Executable
+
+run(): () = do
+  p = <|[\(ZZ32, ZZ32)\] (1, 2), (3, 4)|>
+  q = <|[\(ZZ32, ZZ32)\] (1, 2), (3, 4)|>
+  r = <|[\(ZZ32, ZZ32)\] (1, 2), (3, 5)|>
+  println("REACHED")
+  assert(p = q, "two lists of pairs with equal elements are equal")
+  assert(NOT (p = r), "two lists of pairs that differ at one element are not equal")
+  println("PASS")
+end
+
+end

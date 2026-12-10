@@ -1,0 +1,5 @@
+# An array of pairs made at a size computed at run time, compiled under the one library's selection, is written and read.
+tests=OneLibraryRunOpenedSizeTupleElement
+link
+run
+run_out_contains=PASS

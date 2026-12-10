@@ -1,0 +1,27 @@
+(* Arrays and lists whose type names a tuple, read through the library's generic code, give the sizes and elements written. *)
+component OneLibraryRunTupleIndexedArrays
+import List.{...}
+export Executable
+
+count(ms: Array[\RR64,(ZZ32,ZZ32)\]...): ZZ32 = |ms|
+
+corners(ms: Array[\RR64,(ZZ32,ZZ32)\]...): RR64 = do
+  var s: RR64 = 0.0
+  for m <- seq(ms) do s += m[0,0] end
+  s
+end
+
+run(): () = do
+  a = matrix[\RR64,2,3\]().fill(1.5)
+  b = matrix[\RR64,3,2\]().fill(2.5)
+  assert(count(a, b), 2, "|ms| counts the two matrices of the varargs array")
+  assert(corners(a, b), 4.0, "seq(ms) visits each matrix of the varargs array")
+  ps: List[\(ZZ32,String)\] = <|[\(ZZ32,String)\] (1, "a"), (2, "b"), (3, "c")|>
+  assert(|ps|, 3, "|_| of a list of pairs built from an immutable array counts its pairs")
+  (k, s) = ps[2]
+  assert(k, 3, "the list's third pair has the first element written")
+  assert(s, "c", "the list's third pair has the second element written")
+  println("PASS")
+end
+
+end

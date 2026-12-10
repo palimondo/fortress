@@ -1750,10 +1750,11 @@ value of the trait to its size instantiates the called function when the call
 runs, at the size read off that value; before 9~December 2026 the call named
 the opened size in the classes that it loads, and failed at load (row~1173).
 A value that such a call returns at a type that names the opened size fails
-at a later dotted or functional call on it (row~1369); such a call of
-\VAR{array} at a tuple element type fails, its instance named at the class of
-the tuple's run-time descriptor (row~1371); and the compiled type checker
-refuses such a call written as an operand of juxtaposition (row~1370).
+at a later dotted or functional call on it (row~1369); before 10~December
+2026 such a call of \VAR{array} at a tuple element type failed, its instance
+named at the class of the tuple's run-time descriptor (row~1371); and the
+compiled type checker refuses such a call written as an operand of
+juxtaposition (row~1370).
 The interpreter binds a \KWD{nat} or \KWD{int} \KWD{where}-clause variable as a
 size, and a type \KWD{where}-clause variable as a type that stands for every
 type, when it loads the trait, reads a listed type at every value of either in

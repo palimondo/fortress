@@ -1,4 +1,4 @@
-# A list comprehension over two generators gives its body's values in the generators' order, compiled under the one library's selection, as walk does.
+# A list comprehension over two generators gives its body's values in the generators' order, and one at a pair type and one at a function type give theirs, compiled under the one library's selection, as walk does.
 tests=OneLibraryListComprehension
 link
 run

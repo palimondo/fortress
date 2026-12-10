@@ -1,0 +1,13 @@
+(* Two pairs of a string and a numeral compare by the pair's =, compiled under the one library's selection. *)
+component XXXOneLibraryRunPairWithNumeralsEquality
+export Executable
+
+run(): () = do
+  s: String = "x"
+  t: String = "x"
+  println("REACHED")
+  assert((s, 1) = (t, 1), "pairs of equal strings and the numeral 1 are equal")
+  println("PASS")
+end
+
+end

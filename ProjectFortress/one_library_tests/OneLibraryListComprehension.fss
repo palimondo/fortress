@@ -1,4 +1,4 @@
-(* Under the one library's selection, a list comprehension over two generators gives its body's values in the generators' order (comprehensions.tex, section "Comprehensions"). *)
+(* Under the one library's selection, a list comprehension gives its body's values in the generators' order, over two generators and at a pair type and a function type (comprehensions.tex, section "Comprehensions"). *)
 component OneLibraryListComprehension
 import List.{...}
 export Executable
@@ -8,6 +8,15 @@ run(): () = do
   assert(|l| = 3, "the comprehension's length")
   assert(l[0] = 2, "its first element, 1 + 1")
   assert(l[2] = 4, "its last element, 2 + 2")
+  ps: List[\(ZZ32,String)\] = <|[\(ZZ32,String)\] (i, "x") | i <- 0#3 |>
+  assert(|ps| = 3, "a comprehension of pairs, its length")
+  (i2, s2) = ps[2]
+  assert(i2 = 2, "its last pair's first element")
+  assert(s2 = "x", "its last pair's second element")
+  fs: List[\ZZ32->ZZ32\] = <|[\ZZ32->ZZ32\] (fn (x: ZZ32): ZZ32 => x + i) | i <- 0#3 |>
+  assert(|fs| = 3, "a comprehension of functions, its length")
+  f2 = fs[2]
+  assert(f2(10) = 12, "its last function, 10 + 2")
   println("PASS")
 end
 

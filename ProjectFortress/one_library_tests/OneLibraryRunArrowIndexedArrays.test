@@ -1,0 +1,5 @@
+# Arrays of functions passed as varargs arrays, compiled under the one library's selection, run and pass their checks.
+tests=OneLibraryRunArrowIndexedArrays
+compile
+run
+run_out_contains=PASS

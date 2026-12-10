@@ -1,0 +1,5 @@
+# A dotted call at a pair's elements on a generic trait instantiated at the pair, compiled under the one library's selection, runs the trait's method at the pair.
+tests=OneLibraryRunTupleElementsThroughGenericTrait
+link
+run
+run_out_contains=PASS

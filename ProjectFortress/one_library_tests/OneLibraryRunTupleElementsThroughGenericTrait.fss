@@ -1,5 +1,5 @@
 (* A dotted call at a pair's elements, on a generic trait that an object instantiates at the pair, runs the trait's method at the pair. *)
-component XXXOneLibraryRunTupleElementsThroughGenericTrait
+component OneLibraryRunTupleElementsThroughGenericTrait
 export Executable
 
 trait Getter[\I\]
@@ -15,7 +15,6 @@ end
 
 run(): () = do
   g: Grid[\(ZZ32,ZZ32)\] = G
-  println("REACHED")
   assert(g.pick(1, 2), 1042, "method-invocation.tex, section \"Dotted Method Invocations\": pick at the pair runs Getter's body")
   println("PASS")
 end

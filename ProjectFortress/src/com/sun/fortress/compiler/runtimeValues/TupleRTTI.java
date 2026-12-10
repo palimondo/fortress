@@ -40,8 +40,11 @@ public abstract class TupleRTTI extends RTTI {
         return true;
     }
 
+    /* The name of the tuple type where a static argument's name is formed from it
+       (RTHelpers), as the code generator names the type: Tuple, not ConcreteTuple,
+       which stays the stem of the class of a tuple value. */
     public String className() {
-        StringBuilder ret = new StringBuilder(Naming.CONCRETE_TUPLE + Naming.LEFT_OXFORD);
+        StringBuilder ret = new StringBuilder(Naming.TUPLE_TAG + Naming.LEFT_OXFORD);
         for (int i = 0; i < this.elementRTTI.length -1; i++)
             ret.append(this.elementRTTI[i].className() + Naming.GENERIC_SEPARATOR);
         ret.append(this.elementRTTI[this.elementRTTI.length-1].className() + Naming.RIGHT_OXFORD);

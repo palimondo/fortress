@@ -1,2 +1,3 @@
-tests=XXXObjectIlkAtTraitOneLibrary
+# The program that prints the ilks of a string literal and of a QQ value links under the one library's selection.
+tests=ObjectIlkAtTraitOneLibrary
 link
