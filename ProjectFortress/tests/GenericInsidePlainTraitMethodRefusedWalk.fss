@@ -1,4 +1,4 @@
-component XXXGenericInsidePlainTraitMethodRefusedWalk
+component GenericInsidePlainTraitMethodRefusedWalk
 export Executable
 
 (* A generic top-level function whose declared domain lies inside that of a functional method of a trait without static parameters is more specific than the functional method, a static error that walk refuses at load (components/source-code.tex, section "Import Statements"). *)

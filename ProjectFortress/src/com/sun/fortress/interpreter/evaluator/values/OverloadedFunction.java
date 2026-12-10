@@ -406,6 +406,11 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
                     min = l1;
                 }
 
+                if (topLevelInsideFunctionalMethod(o1, o2) || topLevelInsideFunctionalMethod(o2, o1)) {
+                    exclDumpSkip();
+                    error(o1, o2, within, ruleFailure(DomainReading.TOP_LEVEL_INSIDE_METHOD, o1, o2));
+                }
+
                 //    if (!do_continue) {
 
 
@@ -989,6 +994,43 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
         if (read == DomainReading.FIRST_RETURN_TYPE) return DomainReading.SECOND_RETURN_TYPE;
         if (read == DomainReading.SECOND_RETURN_TYPE) return DomainReading.FIRST_RETURN_TYPE;
         return read;
+    }
+
+    /**
+     * fn is a top-level function, with or without static parameters, and
+     * meth a functional method whose declared domain holds fn's: an
+     * instance of meth holds fn's declared domain where meth is generic, in
+     * its trait's static parameters or its own, and otherwise fn's declared
+     * domain, each static parameter of fn standing for itself, is a subtype
+     * of meth's.  No top-level function may be more specific than a
+     * functional method (Specification/basic/components/source-code.tex,
+     * section "Import Statements"), also within one component.  The pair is
+     * read whatever its parameter-by-parameter reading, which takes an
+     * object type to exclude a type that it extends.
+     */
+    static private boolean topLevelInsideFunctionalMethod(Overload fn, Overload meth) {
+        if (!topLevelFunction(fn) || meth instanceof Overload.MethodOverload || meth.getSelfParameterIndex() < 0) {
+            return false;
+        }
+        List<FType> df = fn.getParams();
+        List<FType> dm = meth.getParams();
+        if (hasRest(df) || hasRest(dm) || df.size() != dm.size()) return false;
+        SingleFcn m = meth.getFn();
+        try {
+            return m instanceof GenericFunctionOrMethod ? instanceHolding(m, df, true) != null :
+                   FTypeTuple.make(df).subtypeOf(FTypeTuple.make(dm));
+        }
+        catch (FortressException ex) {
+            return false;
+        }
+    }
+
+    /** o is a top-level function's declaration, with or without static parameters, and no method. */
+    static private boolean topLevelFunction(Overload o) {
+        if (o instanceof Overload.MethodOverload || o.getSelfParameterIndex() >= 0) return false;
+        SingleFcn f = o.getFn();
+        if (f instanceof HasSelfParameter || f instanceof MethodClosure) return false;
+        return f instanceof FGenericFunction || f instanceof FunctionClosure;
     }
 
     /**
