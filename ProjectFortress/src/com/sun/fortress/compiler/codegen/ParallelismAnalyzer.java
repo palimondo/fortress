@@ -16,6 +16,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import com.sun.fortress.compiler.NamingCzar;
+import com.sun.fortress.compiler.WellKnownNames;
 import com.sun.fortress.exceptions.CompilerError;
 import com.sun.fortress.nodes.*;
 import com.sun.fortress.useful.Debug;
@@ -207,7 +208,8 @@ public class ParallelismAnalyzer extends NodeDepthFirstVisitor_void {
     }
 
     /* The names of the component's functions that do work, which its calls count.  A
-     * function does work where a body of its name runs a loop, or calls a function of the
+     * function does work where a body of its name runs a loop (a while or for loop, a
+     * reduction or a comprehension), or calls a function of the
      * component that does work: itself, or one that calls it back, included.  The set is the
      * greatest that this rule keeps, found over the whole component before any call is
      * counted, so that a call counts by its function's work, wherever the function is
@@ -241,9 +243,22 @@ public class ParallelismAnalyzer extends NodeDepthFirstVisitor_void {
             public void forForOnly(For f) {
                 if (current() != null) loops.add(current());
             }
+            // A for loop reaches the analyzer desugared, as its generator's loop method
+            // (PreTypeCheckDesugaringVisitor.visitLoop), and a reduction or a comprehension
+            // as a call of the library's big operator (DesugarerUtil.BIGOP_NAME).
+            public void forMethodInvocationOnly(MethodInvocation m) {
+                if (current() != null && m.getMethod() instanceof Id &&
+                    ((Id) m.getMethod()).getText().equals(WellKnownNames.loop))
+                    loops.add(current());
+            }
             public void for_RewriteFnAppOnly(_RewriteFnApp a) {
-                if (current() != null && a.getFunction() instanceof FnRef)
-                    calls.get(current()).add(((FnRef) a.getFunction()).getOriginalName());
+                if (current() != null && a.getFunction() instanceof FnRef) {
+                    IdOrOp called = ((FnRef) a.getFunction()).getOriginalName();
+                    calls.get(current()).add(called);
+                    if (called.getText().equals(WellKnownNames.bigOperator) ||
+                        called.getText().equals(WellKnownNames.bigOperator2))
+                        loops.add(current());
+                }
             }
         });
         working.addAll(calls.keySet());

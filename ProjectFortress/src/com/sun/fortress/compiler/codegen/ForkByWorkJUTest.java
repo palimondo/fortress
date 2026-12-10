@@ -16,7 +16,7 @@ import org.objectweb.asm.Opcodes;
 import com.sun.fortress.repository.ProjectProperties;
 import com.sun.fortress.useful.TestCaseWrapper;
 
-/** Two calls fork where their function does work, a recursive one or one declared below that loops, and not where it is cheap, though declared above them. */
+/** Two calls fork where their function does work, a recursive one or one declared below that loops by while, by for or by a reduction, and not where it is cheap, though declared above them. */
 public class ForkByWorkJUTest extends TestCaseWrapper {
 
     private static final String COMPONENT = "ForkByWork";
@@ -37,6 +37,16 @@ public class ForkByWorkJUTest extends TestCaseWrapper {
         "  end\n" +
         "  acc\n" +
         "end\n" +
+        "forPair(n: ZZ32): ZZ32 = sumFor(n) + sumFor(n + 1)\n" +
+        "sumFor(n: ZZ32): ZZ32 = do\n" +
+        "  var acc: ZZ32 := 0\n" +
+        "  for i <- seq(0#n) do\n" +
+        "    acc := acc + i\n" +
+        "  end\n" +
+        "  acc\n" +
+        "end\n" +
+        "sumPair(n: ZZ32): ZZ32 = sumBig(n) + sumBig(n + 1)\n" +
+        "sumBig(n: ZZ32): ZZ32 = SUM[i <- 0#n] i\n" +
         "run(): () = println(cheapPair(3) + fib(10) + loopPair(100))\n" +
         "end\n";
 
@@ -96,5 +106,13 @@ public class ForkByWorkJUTest extends TestCaseWrapper {
 
     public void testLoopingCallsDeclaredBelowFork() throws Throwable {
         assertEquals("forks of two calls of spin, declared below them, which loops", 1, forksIn("loopPair"));
+    }
+
+    public void testForLoopCallsDeclaredBelowFork() throws Throwable {
+        assertEquals("forks of two calls of sumFor, declared below them, whose for loop runs as its generator's loop", 1, forksIn("forPair"));
+    }
+
+    public void testReductionCallsDeclaredBelowFork() throws Throwable {
+        assertEquals("forks of two calls of sumBig, declared below them, whose SUM runs as the library's big operator", 1, forksIn("sumPair"));
     }
 }
