@@ -1,0 +1,17 @@
+(* A dotted call on a receiver assumed at a trait selects the trait's abstract declaration, which has no body to run (type-annotation.tex, section "Type Assumption"). *)
+component AsIfAbstractDottedRefusedWalk
+export Executable
+
+trait S
+  abstract tag(s: String): String
+end
+
+object O extends S
+  tag(s: String): String = s
+end
+
+chosen: String = (O asif S).tag("d")
+
+run(): () = println(chosen)
+
+end
