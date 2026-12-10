@@ -1,5 +1,5 @@
 (* A generic function whose one parameter is a pair, beside a plain one, runs at a pair that only dispatch reaches, where the dispatch method takes the pair as one value and where it takes the pair's elements (overloading.tex, section "Overloading Resolution"). *)
-component XXXDispatchGenericTupleArm
+component DispatchGenericTupleArm
 export Executable
 
 g[\T extends Object\](p: (T, T)): String = "generic pair"
