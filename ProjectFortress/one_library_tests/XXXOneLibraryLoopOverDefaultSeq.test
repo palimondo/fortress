@@ -1,0 +1,4 @@
+# A for loop over seq of an array's reverse runs compiled, as walk runs it; today the run dies in the default seq's generate at R = (), NoSuchMethodError on the closure's apply.
+tests=XXXOneLibraryLoopOverDefaultSeq
+run
+run_out_contains=REACHED

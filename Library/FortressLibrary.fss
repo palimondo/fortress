@@ -4050,7 +4050,7 @@ trait MappedGenerator[\E,F\] extends SomeMappedGenerator[\F\]
     getter g(): Generator[\E\]
     getter f(): E -> F
     getter asString(): String = "mapped(" (self asif Generator[\F\]).asString ")"
-    getter reverse(): SimpleMappedGenerator[\E,F\] = SimpleMappedGenerator[\E,F\](self.g.reverse, self.f)
+    getter reverse(): MappedGenerator[\E,F\] = SimpleMappedGenerator[\E,F\](self.g.reverse, self.f)
     generate[\R\](r: Reduction[\R\], m: F->R): R =
         self.g.generate[\R\](r, m COMPOSE self.f)
     reduce(r: Reduction[\F\]): F =
@@ -4075,6 +4075,7 @@ object SimpleMappedIndexed[\E,F,I extends Index\](g0: Indexed[\E,I\], f0: E->F)
     getter indexValuePairs(): Indexed[\(I,F),I\] =
         self.g.indexValuePairs.map[\(I,F)\](fn (i:I, e:E):(I,F) => (i,(self.f)(e)))
     getter indices(): Generator[\I\] = self.g.indices
+    getter reverse(): SimpleMappedIndexed[\E,F,I\] = SimpleMappedIndexed[\E,F,I\](self.g.reverse, self.f)
     opr |self| : ZZ32 = |self.g|
     opr[i:I] : F = (self.f)(self.g[i])
     opr[r:Range[\I\]] : Indexed[\F,I\] =

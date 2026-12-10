@@ -1,0 +1,16 @@
+(* Under the one library's selection, a for loop over seq of an array's reverse, a generator that takes the default seq, runs its body on each element back to front, as walk does. *)
+component XXXOneLibraryLoopOverDefaultSeq
+export Executable
+
+run(): () = do
+    a: Array[\ZZ32,ZZ32\] = array[\ZZ32\](3).fill(0)
+    a[0] := 1
+    a[2] := 3
+    println("REACHED")
+    u: ZZ32 := 0
+    for x <- seq(a.reverse) do u := 10 u + x end
+    assert(u, 301, "the loop visits the reversed array's elements back to front")
+    println("PASS")
+end
+
+end
