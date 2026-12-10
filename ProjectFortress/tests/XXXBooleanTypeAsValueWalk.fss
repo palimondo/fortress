@@ -1,0 +1,9 @@
+(* Boolean has two values, so its name denotes no value, and a program that uses it as one is refused (objects.tex, section "Object Declarations"). *)
+component XXXBooleanTypeAsValueWalk
+export Executable
+
+x: Object = Boolean
+
+run(): () = println(x)
+
+end
