@@ -89,6 +89,24 @@ trait Functionals { self: STypeChecker with Common =>
     case _ => List(arg)
   }
 
+  /**
+   * Whether a call whose every argument is a type assumption selects, by its
+   * chosen overloading, an abstract method: the assumed types are the call's
+   * static and dynamic types, so that the selected declaration's body would
+   * run, and it has none (type-annotation.tex, "Type Assumption"). A method is
+   * abstract as AbstractMethodChecker reads it.
+   */
+  def selectsAbstractByAssumption(args: List[Expr], overloading: Option[Overloading]): Boolean =
+    args.nonEmpty && args.forall(_.isInstanceOf[AsIfExpr]) &&
+    overloading.toList.flatMap(o => env.getFnIndices(o.getUnambiguousName).getOrElse(Nil)).exists {
+      case m: HasSelfType => m.ast match {
+        case f: FnDecl =>
+          NU.getMods(f).isAbstract || (f.getBody.isNone && m.declaringTrait.getApiName.isNone)
+        case _ => false
+      }
+      case _ => false
+    }
+
 
   /**
    * Given a list of arguments, partition it into a list of eithers, where Left is checked and Right
@@ -2141,6 +2159,13 @@ trait Functionals { self: STypeChecker with Common =>
       val AppCandidate(bestArrow, bestSargs, List(bestArg),
                        opt_overloading, fnl) = candidates.head
       // Believe that fnl will be useless here, must do lookup instead below
+      checkedFn match {
+        case f: FunctionalRef if selectsAbstractByAssumption(getArgList(bestArg), opt_overloading) =>
+          signal(expr, "The type assumptions of this call select an abstract declaration of " +
+                       NU.nameString(f.getOriginalName) + ", which has no body to run.")
+          return expr
+        case _ =>
+      }
 
       // Rewrite the applicand to include the arrow and unlifted static args
       // and update the application.
@@ -2202,7 +2227,12 @@ trait Functionals { self: STypeChecker with Common =>
       // Type check the application.
       val (candidates, callType) = typedApplication(preCandidates, args, expected, Some(opName), false).
                          getOrElse(return expr)
-      val AppCandidate(bestArrow, bestSargs, bestArgs, _, _) = candidates.head
+      val AppCandidate(bestArrow, bestSargs, bestArgs, bestOverloading, _) = candidates.head
+      if (selectsAbstractByAssumption(bestArgs, bestOverloading)) {
+        signal(expr, "The type assumptions of this call select an abstract declaration of " +
+                     NU.nameString(opName) + ", which has no body to run.")
+        return expr
+      }
 
       // Rewrite the applicand to include the arrow and static args
       // and update the application.
