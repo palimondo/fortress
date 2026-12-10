@@ -20,6 +20,8 @@
 # record's key through it. None in this record: no key of section 1 holds a backtick, a backslash or a double quote.
 # The lists of run 2 were read again on run 1's landed tree at the record's amendment of 2026-12-10, W split into W1
 # and W2 and Z added (the record's section 6, "Before the launch").
+# After decision D (P-87), the same day: Z's list for both programs' diffs, N's for R-1428's binding case on the
+# APL program's sized prototype, W2's for R-1433, and C's loaders' key where Z runs.
 # lists(ids) gives the lists of the rungs ids; LISTS and REASONS are lists(IDS).
 # `python3 -B lists40.py [--run 1|2]` checks every key with facts-extract.sh --check (each must match exactly one
 # place) and every reason's form, in $FORTRESS_HOME (this checkout by default), for the rungs of that run with its
@@ -149,7 +151,7 @@ C_BRIEFING = [
   (SPEC + 'basic/traits.tex#Method Declarations', "A method that implements an abstract one, and a getter's form."),
   (SPEC + 'basic/objects.tex#Field Declarations', "Only the previous fields are in scope of a field's initial-value expression."),
   ('doc:explorations/reviews/batch-39c-review.md#compiler_tests/BridgeTieByPlaceCompiled, judged against P-102, P-103 and P-180', "Why the bridge tie's test becomes a test of R-1382's refusal.", CHECK),
-  ('doc:explorations/compile-ladder/plan-40/model-diff.md#1. Lines that need the curator whichever way fork M1 goes', "The loaders' parseRow, its four sites and its one-line diff, which you make.", CHECK),
+  ('doc:explorations/compile-ladder/plan-40/model-diff.md#1. Lines that need the curator whichever way fork M1 goes', "The loaders' parseRow, its four sites and its one-line diff, which you make where this run holds no rung Z.", CHECK),
   (FORKS_SECTION, 'The defaults you build.', CHECK),
 ]
 
@@ -169,7 +171,7 @@ N_BRIEFING = [
   ('ledger:1415', 'An untyped array literal of typed values alone typed at the union of their types, converting none, which closes where small.'),
   ('ledger:1416', 'An array literal at a typed array place whose numerals convert and whose other elements keep their union, which closes where small.'),
   ('ledger:1411', 'A dotted call or a getter on a receiver assumed at a trait whose method is abstract, accepted with an argument that is no assumption, which closes where small.'),
-  ('ledger:1428', 'A function expression whose parameter has no written type refused where it is applied where it stands, which closes where small.'),
+  ('ledger:1428', 'A function expression whose parameter has no written type refused where it is applied where it stands, which closes where small, its parameters typed as a binding is typed.'),
   ('ledger:1410', "An array literal that writes its element type alone refused, the checker's half of the curator's rule, which closes.", CHECK),
   ('P-173', 'A numeral converts where it stands, and an expression of numerals alone folds exactly.', CHECK),
   ('P-185', "An array literal's written static arguments, its element type alone or the whole list that matches the literal, on both paths.", CHECK),
@@ -177,6 +179,7 @@ N_BRIEFING = [
   ('P-51', "A call written as another call's argument takes each declaration's parameter type as its expected type."),
   ('P-180', 'A defect fixed as the work goes, and its workaround dropped.'),
   (SPEC + 'basic/inference.tex#The Static Arguments of a Call', "How a call's static arguments and its numerals meet.", CHECK),
+  ('doc:explorations/compile-ladder/plan-40/decision-d/apl/REPORT.md#4. The checks', "The APL program's sized form, its one site R-1428's in its step and Adam, and its expansion with bindings at 0 sites, which R-1428's fix must reach.", CHECK),
   (FORKS_SECTION, 'The defaults you build.', CHECK),
 ]
 
@@ -205,6 +208,7 @@ W1_BRIEFING = [
 
 W2_BRIEFING = [
   ('ledger:1361', "A generic object's extends clause with size arithmetic refused at load, which closes where small."),
+  ('ledger:1433', "A generic operator whose declared return type computes a size stopping the program's first juxtaposition, at R-1361's site, run once after its fix, which closes where its test then passes or its own fix is small."),
   ('ledger:1376', 'A folded constant that rounds to an infinity at RR64, which closes.', CHECK),
   ('ledger:1399', "A folded quotient of integer numerals not converted at a float parameter, an array's init parameter among them, which closes.", CHECK),
   ('ledger:1384', "A numeral as a function expression's body not converted at its declared return type, which closes where small."),
@@ -223,11 +227,16 @@ W2_BRIEFING = [
 ]
 
 Z_BRIEFING = [
-  ('P-87', "The model's text is the notation; a model line changes only as the diff that the curator approved gives it.", CHECK),
+  ('P-87', "Decision D, the curator's: C4 sized from its hyperparameters, the APL program's translation layer carrying the sizes, its APL text kept; the loaders' lines reported how and why.", CHECK),
   ('F-58', "C4's and the APL program's sites under the checker, by file and cause, and the command that counts them.", CHECK),
   ('F-478', 'The operators between two arrays without sizes that no vocabulary declaration can clear, and sized types do.'),
-  ('F-479', "The vocabularies' declarations at the models' unsized types, which the diff removes from C4's vocabulary."),
+  ('F-479', "The vocabularies' declarations at the models' unsized types, which the two diffs remove."),
   ('ledger:1427', "Walk loading C4's product over two arrays without sizes beside the library's, whose repair waits on decision D."),
+  ('ledger:1428', "The APL program's one site under the checker after its diff, in its step and Adam, which rung N fixes."),
+  ('ledger:1063', "The compiled checker's crash on the APL program's grammar api, which stops its compiled link and which this run leaves."),
+  ('ledger:1433', "A generic operator whose declared return type computes a size stopping walk, which the glue's component avoids by writing no return type."),
+  ('doc:explorations/compile-ladder/plan-40/decision-d/REPORT.md#In short', "C4's diff, its form, and its checks under walk, under the checker and compiled.", CHECK),
+  ('doc:explorations/compile-ladder/plan-40/decision-d/apl/REPORT.md#In short', "The APL program's diff, its APL text unchanged, its two templates, and its checks under walk, under the checker and compiled.", CHECK),
   ("doc:explorations/compile-ladder/rung-model-vocabularies-checker/REPORT.md#F-58's command, step by step", "How run 1's rung M ran F-58's command and what it counted.", CHECK),
   ("doc:explorations/compile-ladder/plan-40/model-diff.md#2. Lines that need the curator only under fork M1's other way", "The models' sites that only sized types clear."),
   (FORKS_SECTION, 'The defaults you build.', CHECK),
@@ -237,7 +246,8 @@ KEY_FIXES = {}
 
 RUNS = {'1': ('F', 'R', 'Y', 'M'), '2': ('D', 'C', 'N', 'W1', 'W2')}
 # The rungs that a run holds only where the coordinator asks for them, gen40.py's and check40.js's --with: rung Z,
-# decision D's diff, which the coordinator keeps or drops at run 2's launch (the record's section 6, "Before the launch").
+# decision D's two diffs, which run 2 holds by the curator's decision (P-87), the record keeping run 2's form without it
+# (the record's section 6, "Before the launch").
 OPTIONAL = {'1': (), '2': ('Z',)}
 ORDER = RUNS['1'] + RUNS['2'] + OPTIONAL['2']
 _B = {'F': F_BRIEFING, 'R': R_BRIEFING, 'Y': Y_BRIEFING, 'M': M_BRIEFING, 'D': D_BRIEFING, 'C': C_BRIEFING, 'N': N_BRIEFING,
