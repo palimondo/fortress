@@ -162,10 +162,22 @@ $k$ indices enclosed in brackets, and separated by commas, after an expression
 evaluating to \VAR{A}.
 Thus, the index is rendered as a subscript.
 By default, arrays are indexed from 0.  The
-horizontal dimension of an array is the last dimension mentioned in the
-array index.  For example:
+horizontal dimension of a two-dimensional array is the last dimension
+mentioned in the array index.  For example:
 \input{\home/basic/examples/Expr.Array.a.tex}
 then \EXP{A_{1,0}} evaluates to \EXP{4}.
+A three-dimensional array expression keeps the indices of its
+two-dimensional parts and adds the plane as the last index: index 0 is the
+row, index 1 the position along the row, and index 2 the plane, the
+dimension that the repeated semicolons separate.
+Thus \EXP{[1\;2; 3\;4;; 5\;6; 7\;8]} holds \EXP{2} at index
+\EXP{[0,1,0]} and \EXP{5} at index \EXP{[0,0,1]}.
+\revision{revival-array-rank-three}{The Working Draft of February 2011
+states the layout of an array expression only at two dimensions, as the
+horizontal dimension being the last index, and its sentence now says so.
+The revival decided on 10~December 2026 that a three-dimensional array
+expression fills its indices as the team's code and tests do: the row, the
+position along the row, then the plane.}
 
 An array of two
 \marginnote{two or more -- Jan: I continue to disbelieve.}

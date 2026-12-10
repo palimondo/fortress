@@ -7306,6 +7306,51 @@ any declarations exported by the API.
 \item[Route C] The same under route~C.
 \end{description}
 
+\subsection{The indices of a three-dimensional array expression}
+\seclabel{revival-array-rank-three}
+
+\begin{description}
+\item[Affected section] \secref{array-expr}.
+\item[Change] The sentence that makes the horizontal dimension of an array
+the last index now speaks of a two-dimensional array, and two sentences give
+the indices of a three-dimensional array expression: index 0 is the row,
+index 1 the position along the row, and index 2 the plane, the dimension that
+the repeated semicolons separate, so that
+\EXP{[1\;2; 3\;4;; 5\;6; 7\;8]} holds \EXP{2} at index \EXP{[0,1,0]} and
+\EXP{5} at index \EXP{[0,0,1]}.
+The passage gains a box.
+\item[Rationale] This change does not follow from route~A; it follows the
+decision of 10~December 2026, of the curator of the revival, that a
+three-dimensional array expression fills its indices as the team's code does.
+The text states the layout only at two dimensions, where a row's elements are
+on the last index, and does not speak at three.
+The team's code agrees at three: Jan-Willem Maessen's literal of November 2007
+in \nolinkurl{ProjectFortress/tests/array3test.fss} declares
+\EXP{c\COLON\mathbb{Z}32[3,4,2]} for three rows of four on each of two planes
+and asserts those bounds, the library's \VAR{asString} of a
+three-dimensional array prints index 1 along a row and index 2 as the plane,
+and the team's tests \VAR{arrayTest2} and \VAR{BadBounds} write the same
+layout; the interpreter builds it.
+A reversal would read the planes first, index 0 the plane and a row's elements
+on the last index, which keeps the two-dimensional sentence's ``last''
+at every rank, and would ask the interpreter's array expressions, the
+library's printing and the team's tests to change.
+The full reasoning is in
+\nolinkurl{explorations/compile-ladder/rung-compiled-lazyinit-bridges/REPORT.md}
+in the revival's repository.
+\item[Effect] The interpreter builds the layout that the text gives.
+The code generator compiles no array expression yet (row~1245 of the
+revival's gap ledger).
+\item[Original text] \nolinkurl{Specification-1.0-frozen/basic/expressions/aggregate.tex},
+lines 146--150:
+\begin{quote}
+By default, arrays are indexed from 0.  The
+horizontal dimension of an array is the last dimension mentioned in the
+array index.  For example:
+\end{quote}
+\item[Route C] The same under route~C.
+\end{description}
+
 \subsection{Passages not yet revised}
 \seclabel{revival-notrevised}
 
