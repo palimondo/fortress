@@ -1,5 +1,5 @@
 (* A generic declaration's dispatch reads the static argument of an object that extends a generic trait at a tuple or arrow type, and runs the most specific applicable declaration, compiled (overloading.tex, section "Overloading Resolution"). *)
-component XXXTupleStaticArgDispatchCompiled
+component TupleStaticArgDispatchCompiled
 export Executable
 
 trait Holder[\T extends Any\] end

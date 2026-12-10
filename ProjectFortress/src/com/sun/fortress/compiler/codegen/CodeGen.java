@@ -7764,7 +7764,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     }
 
 
-    /* A tuple static argument: its elements' RTTIs, then its tuple RTTI's factory. */
+    /* A tuple static argument: its elements' RTTIs, then its tuple RTTI's factory, in the RTTI
+     * class, which MethodInstantiater.rttiReference names through Naming.stemClassToRTTIclass. */
     private void generateTupleTypeReference(CodeGenMethodVisitor mv2, TupleType tt, String rttiClassName, HashSet<String> spns) {
         List<Type> tupleElts = tt.getElements();
         if (tupleElts.size() == 0) {
@@ -7774,14 +7775,15 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         } else {
             for (Type it : tupleElts)
                 generateElementTypeReference(mv2, it, rttiClassName, spns);
-            String rttiClass = Naming.tupleRTTIclass(tupleElts.size());
+            String rttiClass = Naming.stemClassToRTTIclass(Naming.tupleRTTIclass(tupleElts.size()));
             String tupleFactorySig = InstantiatingClassloader.jvmSignatureForNTypes(tupleElts.size(),
                     Naming.RTTI_CONTAINER_TYPE, Naming.RTTI_CONTAINER_DESC);
             mv2.visitMethodInsn(INVOKESTATIC, rttiClass, "factory", tupleFactorySig);
         }
     }
 
-    /* An arrow static argument: the RTTIs of its domain's elements and its range, then its arrow RTTI's factory. */
+    /* An arrow static argument: the RTTIs of its domain's elements and its range, then its arrow
+     * RTTI's factory, in the RTTI class, named as for a tuple. */
     private void generateArrowTypeReference(CodeGenMethodVisitor mv2, ArrowType at, String rttiClassName, HashSet<String> spns) {
         Type dom = at.getDomain();
         //upack the tuple input since RTTI counts each part of the tuple as a separate input
@@ -7793,7 +7795,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         arrowTypeParts.add(at.getRange());
         for (Type it : arrowTypeParts)
             generateElementTypeReference(mv2, it, rttiClassName, spns);
-        String rttiClass = Naming.arrowRTTIclass(arrowTypeParts.size());
+        String rttiClass = Naming.stemClassToRTTIclass(Naming.arrowRTTIclass(arrowTypeParts.size()));
         String arrowFactorySig = InstantiatingClassloader.jvmSignatureForNTypes(arrowTypeParts.size(),
                 Naming.RTTI_CONTAINER_TYPE, Naming.RTTI_CONTAINER_DESC);
         mv2.visitMethodInsn(INVOKESTATIC, rttiClass, "factory", arrowFactorySig);
