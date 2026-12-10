@@ -587,3 +587,7 @@ No program ran on the old code beside the new: the base's results are the planne
 
 - Walk's load check refuses an invalid overloading only on a component it analyses; with a filled cache it runs the program (R-342). A walk probe of an overloading needs an empty caches folder each run: `OvGroupCopy` was refused on its first run and printed `PASS 3` on its second with the same folder.
 - F-58's driver prints the checker's internal error (R-1346) as `@@TC DECL-CRASH`, which `sites.py` does not count: read the crash lines beside the site counts.
+
+## Names
+
+`grep -rlw NAME ProjectFortress/tests ProjectFortress/test_library ProjectFortress/*_tests ProjectFortress/src/com/sun/fortress Library` for each name added (`VectorView`, `MatrixView`, `dotN`, `viewU`, `gatherN`, `outerLtN`, `rowN`, `OneLibraryWhileClauseBinding`, `XXXTopLevelArrayPlusBesideAdditiveGroupWalk`, `XXXFunctionExpressionAppliedWhereItStands`) prints no file but the tests' own.
