@@ -4800,3 +4800,35 @@ The items for him that climb batch 39c, run 3 of `coordinator/CLIMB-BATCH-39.md`
 ### Work that can start now, with no decision
 
 - Climb batch 39b's judge-gate.3, for the batch script: a judge's ruling that a program leaves the compiled list has no path into the gate's command, whose declared leavers come from the rungs' manifests alone (`coordinator/climb-batch-workflow.js:2343`, `:1274-1275`); the script takes a judge's ruled leavers into `expectedMoves`, or a land ruling that delists a program counts as a repair of the list (`compile-ladder/climb-batch-39b/RECORD.md`, "Left for the coordinator"; `reviews/batch-39b-review.md`, Part 2, process finding 2). Not built: the script's last change is `9ae1a6f08b`, P-30's limit.
+
+## Moved at the plan of climb batch 40, 2026-12-10
+
+The planner of climb batch 40 wrote the change (`compile-ladder/plan-40/plan-change.md`, against PLAN at `e62bfbded2`); the coordinator applied it while climb batch 39's run 4, climb batch 39d, runs, to PLAN as climb batch 39c's record landing left it (`8ea78b8dc7`), and left the lines on climb batch 39d as they stand. His standing go of 15:07:33 UTC on 2026-12-09 takes the batch's target. The batch's record is `coordinator/CLIMB-BATCH-40.md`. The earlier texts word for word, each under the heading it stood under.
+
+- Rewritten: in "Where we stand", the line "Next.", to climb batch 40's run 1; in phase 4's step 2, the lines of the model's loaders (R-1172's six more causes, rung Y) and of the walls that F-443 names (R-1279 at rung R, R-1300 behind it at rung D; the clause on R-1280 had left at `8ea78b8dc7`); step 3's paragraph and the paragraph "Beside the steps", each with its sentence on climb batch 40; in phase 5, the lines of the array helpers' index bound (item 61's default, rung M) and of the components outside the distance (`File` and `FileSupport`, rung Y).
+- Moved, in "Pavol's answers, in the order they are needed": item 61, taken at its default by climb batch 40's rung M, its number left unused, with its lead, under which no other item stood.
+- Added: in phase 4's step 2, the paragraph of its second target, climb batch 40, and its three lines.
+
+### Where we stand
+
+- **Next.** Climb batch 39's run 4, climb batch 39d, phase 4's step 2, under his standing go of 22:5x UTC on 2026-12-08 for all four runs of `coordinator/CLIMB-BATCH-39.md`: rungs E, C, H and A from phase 4's list "Into climb batch 39, beside its target". Before its launch come the steps of run 3's review (`reviews/batch-39c-review.md`, "The steps due before run 4's launch"): the two walk rows filed after their runs on `/home/user/fortress-base39d`, the ladder run again on the landed build with its count and walls reported to him, run 4's sections amended, among them where R-996's byte order runs (rung E, by the review's reading of his word of 15:07:33 UTC on 2026-12-09), and the skill updated. The list for the batch after, where a batch's gather puts the steps that it routes, is phase 4's list "Beside the steps". What is in flight, and the steps due before each launch, is `coordinator/BOOT.md`.
+
+### Phase 4. The switch-over
+
+- The model's loaders: R-1172, `File` against `FileSupport` under the checker. The `#` range subscript of a string, R-1149's kind, runs compiled since climb batch 38 (the ladder's rung 52).
+- The other walls of a compiled run under the one library that F-443 names: R-1279; R-1161, a shifted matrix's column and row, whose fix chooses `shift`'s declared type; and R-995, a carried type's second name at run time, which no program shows yet.
+
+**Step 3. microGPT compiles on the one library: phase 5, below.** The ladder's walls of the model's own text come there: the model's own types under the checker (wall 8 of `compile-ladder/plan-39/probes/ladder.md`; F-58).
+
+**Beside the steps, not climb batch 39's target: the fixes that P-180 and P-181 ask, kept listed from the lists for the batch after that climb batches 33 to 38 left.** Each row is its own home; the rows that runs 2 and 3 take are in `coordinator/CLIMB-BATCH-38.md`, and the record's reasons for those it leaves out are in its "What the batch leaves out". Until his word of 18:1x UTC on 2026-12-07 these were the target of the batch after the three runs (`reviews/batch-38-review.md`, Part 4, step 2); the batch that takes them is not decided, but for the first sub-list's, which climb batch 39 takes beside its target (step 2).
+
+### Phase 5. microGPT compiles
+
+  - microGPT's array helpers need `I extends Index` before the checker reads microGPT, no model line changed: PLAN item 61, default the first batch in which the checker reads microGPT.
+  - The components that microGPT imports outside the distance, `File` (1 on `832f7d0d91`), `FileSupport` 24 and `FortressAst` 1 (F-290, on climb batch 22's code): each cleared before the first program that needs it (P-33). The ladder meets `File` against `FileSupport` under the checker, R-1172 (phase 4, step 2). `System` reads no error (F-290), and the switch-over needs it (P-33).
+
+### Pavol's answers, in the order they are needed
+
+Before microGPT compiles, raised by climb batch 21 (`compile-ladder/climb-batch-21/RECORD.md`):
+
+61. B.worker.3 and B.skeptic.3 of climb batch 21's rung B: microGPT's array helpers are generic over an unbounded index parameter, which the compiled checker refuses under the `Index` bound ('Ill-formed type: Array[\RR64,I\] The static argument I does not satisfy the corresponding bound Index.'); walk runs them, and no model line changed. They need `I extends Index` before the checker reads microGPT: in which batch, given that the model's lines are his to approve? Default, after his "Any batch that needs it?" at 18:07 UTC on 2026-10-23: the first batch in which the checker reads microGPT, after the switch-over (until then its 18 components stop at name resolution on the compiled path, and walk does not check the bound); the change is to the vocabulary's declarations only, `[\I\]` to `[\I extends Index\]`, and that batch's record shows it as a diff. Evidence: `explorations/run-c4/src/FlatArrays.fsi:15-21`, `explorations/apl/mg/FlatArrays2.fsi:68-73`, `:126`, `explorations/apl/mg/AplMg.fsi:41`; `compile-ladder/rung-index-bound/REPORT.md:222` (section 11).
