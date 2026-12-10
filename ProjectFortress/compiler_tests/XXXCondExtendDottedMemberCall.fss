@@ -1,0 +1,20 @@
+(* At an instance where a conditional extends entry's condition holds, a dotted call of the object's method that implements the entry's abstract method runs that method, as at an unconditional entry (trait-parameters.tex, section "Where Clauses"). *)
+component XXXCondExtendDottedMemberCall
+export Executable
+
+trait Ord[\T extends Ord[\T\]\]
+  lt(o: T): Boolean
+end
+object Num(v: ZZ32) extends Ord[\Num\]
+  lt(o: Num): Boolean = v < o.v
+end
+object Lst[\E\](a: E) extends { Ord[\Lst[\E\]\] where { E extends Ord[\E\] } }
+  lt(o: Lst[\E\]): Boolean = a.lt(o.a)
+end
+
+run(): () = do
+  assert(Lst[\Num\](Num(1)).lt(Lst[\Num\](Num(2))), "the object's lt runs where the condition holds")
+  println("PASS")
+end
+
+end

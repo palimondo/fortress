@@ -1,0 +1,4 @@
+# The compiled checker refuses as ambiguous a dotted call of a conditionally inherited member's implementation where the condition holds; the expected failure turns red when it passes.
+tests=XXXCondExtendDottedMemberCall
+typecheck
+typecheck_err_contains=Ambiguous method invocation Lst[\\Num\\].lt
