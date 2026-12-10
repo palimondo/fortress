@@ -13,6 +13,7 @@ package com.sun.fortress.interpreter.evaluator.values;
 
 import com.sun.fortress.compiler.WellKnownNames;
 import static com.sun.fortress.exceptions.InterpreterBug.bug;
+import static com.sun.fortress.exceptions.ProgramError.error;
 import static com.sun.fortress.exceptions.ProgramError.errorMsg;
 import com.sun.fortress.interpreter.evaluator.Environment;
 import com.sun.fortress.interpreter.evaluator.Evaluator;
@@ -90,6 +91,10 @@ public class MethodClosure extends FunctionClosure implements Method {
             return Numerals.atReturn(declared ? getRange() : null, res);
         } else if (def instanceof Method) {
             return ((Method) def).applyMethod(selfValue, args);
+        } else if (def instanceof FnDecl && ((FnDecl) def).getBody().isNone()) {
+            // an abstract declaration has no body to run: a type assumption can select one
+            // (type-annotation.tex, "Type Assumption")
+            return error(errorMsg("The call selects the abstract declaration ", this, ", which has no body to run"));
         } else {
             return bug(errorMsg("MethodClosure ", this, " has neither body nor def instanceof Method"));
 
