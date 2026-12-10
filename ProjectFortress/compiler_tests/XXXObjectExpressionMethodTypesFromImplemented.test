@@ -1,0 +1,4 @@
+# The compiled checker refuses an object expression's method that leaves out the parameter type of the abstract declaration that it implements; the expected failure turns red when it passes.
+tests=XXXObjectExpressionMethodTypesFromImplemented
+typecheck
+typecheck_err_contains=Missing parameter type for k
