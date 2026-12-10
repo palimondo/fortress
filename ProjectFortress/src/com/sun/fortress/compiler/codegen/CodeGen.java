@@ -3713,9 +3713,13 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         if (receiverType instanceof TraitSelfType)
             receiverType = ((TraitSelfType) receiverType).getNamed();
         if (!(receiverType instanceof TraitType)) return schemaName;
-        for (edu.rice.cs.plt.tuple.Pair<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>
-                 assoc : STypesUtil.allMethods((TraitType) receiverType, typeAnalyzer)) {
-            Functional f = assoc.second()._1();
+        /* The declarations by place, so that where two give schemaName, as a declaration and
+         * the receiver's own declaration again at the instance, one compile names the same
+         * finder as another: allMethods holds them in a set that iterates in the order of the
+         * Functionals' identity hashes (R-996).  The receiver's class has both finders. */
+        for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType>
+                 decl : byPlace(STypesUtil.allMethods((TraitType) receiverType, typeAnalyzer).secondSet())) {
+            Functional f = decl._1();
             if (!(f instanceof HasSelfType) || f.staticParameters().size() != sargCount ||
                 !f.name().getText().equals(method.getText()))
                 continue;
@@ -3723,7 +3727,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             String declared = genericMethodName(f, self_index);
             if (declared.equals(schemaName)) return declared;
             ArrowType atInstance =
-                (ArrowType) assoc.second()._2().replaceIn(FnNameInfo.fndeclToType(f, self_index));
+                (ArrowType) decl._2().replaceIn(FnNameInfo.fndeclToType(f, self_index));
             ArrowType schema = new FnNameInfo(f.staticParameters(), Collections.<StaticParam>emptyList(),
                     atInstance.getRange(), atInstance.getDomain(), thisApi(), method, f.getSpan())
                 .normalizedSchema(atInstance);
