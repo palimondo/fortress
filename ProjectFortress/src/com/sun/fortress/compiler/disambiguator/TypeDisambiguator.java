@@ -56,10 +56,6 @@ public class TypeDisambiguator extends NodeUpdateVisitor {
     private final TypeNameEnv _env;
     private final Set<IdOrOpOrAnonymousName> _onDemandImports;
     private final List<StaticError> _errors;
-    // In a typecase clause's type, the names that the clause binds where they name no type:
-    // the elements of a tuple of names, as (x, y) => ...; empty elsewhere.
-    private Set<VarType> typecaseTupleNames = Collections.<VarType>emptySet();
-    private Boolean rewriteTypecaseClause = false;
 
     public TypeDisambiguator(TypeNameEnv env, Set<IdOrOpOrAnonymousName> onDemandImports, List<StaticError> errors) {
         _env = env;
@@ -213,65 +209,13 @@ public class TypeDisambiguator extends NodeUpdateVisitor {
         return handleTypeName(that, that.getName(), varHandler, typeConsHandler);
     }
 
-    private PatternBinding typeToPatternBinding(Type t) {
-        Span span = NodeUtil.getSpan(t);
-        if (t instanceof TupleType) {
-            TupleType ty = (TupleType)t;
-            List<PatternBinding> ps = new ArrayList<PatternBinding>();
-            for (Type tty : ty.getElements()) {
-                ps.add(typeToPatternBinding(tty));
-            }
-            return NodeFactory.makeNestedPattern(span,
-                                                 NodeFactory.makePattern(span, Option.<Type>none(),
-                                                                         NodeFactory.makePatternArgs(span, ps)));
-        } else if (t instanceof VarType) {
-            VarType ty = (VarType)t;
-            Id id = ty.getName();
-            if (_env.hasTypeParam(id).isNone())
-                return NodeFactory.makePlainPattern(span, Option.<Id>none(), id,
-                                                    Modifiers.None,
-                                                    Option.<TypeOrPattern>some(NodeFactory.makeAnyType(span)));
-            else return NodeFactory.makeTypePattern(span, Option.<Id>none(), ty);
-        } else {
-            return NodeFactory.makeTypePattern(span, Option.<Id>none(), t);
-        }
-    }
-
+    /** A typecase clause's types are read as every other type: each element of a tuple of
+     *  names too names a type, and one that names no type is undefined. */
     @Override
     public Node forTypecaseClause(final TypecaseClause that) {
-        Span span = NodeUtil.getSpan(that);
-        Option<Id> name_result = that.getName();
-        TypeOrPattern tp = that.getMatchType();
-        TypeOrPattern matchType_result;
-        typecaseTupleNames = tupleElementNames(tp);
-        matchType_result = (TypeOrPattern) recur(tp);
-        typecaseTupleNames = Collections.<VarType>emptySet();
-        if (rewriteTypecaseClause && matchType_result instanceof TupleType) {
-            List<PatternBinding> ps = new ArrayList<PatternBinding>();
-            for (Type t : ((TupleType)matchType_result).getElements()) {
-                ps.add(typeToPatternBinding(t));
-            }
-            matchType_result = NodeFactory.makePattern(span, Option.<Type>none(),
-                                                       NodeFactory.makePatternArgs(span, ps));
-        }
-        // the body binds no name by a type: a name there that names no type is undefined
-        rewriteTypecaseClause = false;
+        TypeOrPattern matchType_result = (TypeOrPattern) recur(that.getMatchType());
         Block body_result = (Block) recur(that.getBody());
-        return forTypecaseClauseOnly(that, that.getInfo(), name_result, matchType_result, body_result);
-    }
-
-    /** The names that are elements of a tuple type, at any depth of nested tuples. */
-    private static Set<VarType> tupleElementNames(TypeOrPattern t) {
-        Set<VarType> names = Collections.newSetFromMap(new IdentityHashMap<VarType, Boolean>());
-        if (t instanceof TupleType) addTupleElementNames((TupleType) t, names);
-        return names;
-    }
-
-    private static void addTupleElementNames(TupleType t, Set<VarType> names) {
-        for (Type e : t.getElements()) {
-            if (e instanceof VarType) names.add((VarType) e);
-            else if (e instanceof TupleType) addTupleElementNames((TupleType) e, names);
-        }
+        return forTypecaseClauseOnly(that, that.getInfo(), that.getName(), matchType_result, body_result);
     }
 
     @Override
@@ -398,12 +342,8 @@ public class TypeDisambiguator extends NodeUpdateVisitor {
                     _onDemandImports.add(n);
                 }
                 if (typeConses.isEmpty()) {
-                    // A name that names no type is undefined, in a typecase clause's type too,
-                    // except an element of a tuple of names, which the clause binds.
-                    if (that instanceof VarType && typecaseTupleNames.contains(that))
-                        rewriteTypecaseClause = true;
-                    else
-                        error(NodeUtil.nameString(n) + " is undefined.", n);
+                    // A name that names no type is undefined, in a typecase clause's type too.
+                    error(NodeUtil.nameString(n) + " is undefined.", n);
                     return that;
                 }
                 if (typeConses.size() > 1) {

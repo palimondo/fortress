@@ -1,16 +1,16 @@
-(* A typecase arm that is a tuple of a name and a type binds the name to its element, and a tuple of two names binds each element. *)
+(* A typecase arm that is a tuple of a typed binder and a type binds the name to its element, and a tuple of two typed binders binds each element. *)
 component TypecaseTupleArmMixedBinderWalk
 export Executable
 
 firstOf(p: Any): Any =
   typecase p of
-    (first, ZZ32) => first
+    (first: Any, ZZ32) => first
     else => "another type"
   end
 
 bothOf(p: Any): Any =
   typecase p of
-    (first, second) => (second, first)
+    (first: Any, second: Any) => (second, first)
     else => "another type"
   end
 

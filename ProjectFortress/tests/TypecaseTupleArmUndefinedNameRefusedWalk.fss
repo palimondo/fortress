@@ -1,0 +1,15 @@
+(* A typecase arm that is a tuple is refused where an element names no type, as a bare arm is (typecase.tex, section "Typecase Expressions"). *)
+component TypecaseTupleArmUndefinedNameRefusedWalk
+export Executable
+
+kind(p: Any): String =
+  typecase p of
+    (NoSuchTypeHere, ZZ32) => "the tuple arm"
+    else => "another type"
+  end
+
+run(): () = do
+    println(kind(("s", 3)))
+  end
+
+end

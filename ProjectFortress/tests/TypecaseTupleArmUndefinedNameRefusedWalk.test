@@ -1,0 +1,2 @@
+# Walk refuses at load a typecase tuple arm whose element names no type.
+load_exception_contains=NoSuchTypeHere is undefined.
