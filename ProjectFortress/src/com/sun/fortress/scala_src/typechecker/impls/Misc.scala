@@ -349,8 +349,13 @@ trait Misc { self: STypeChecker with Common with Functionals =>
     }))
     // Redundancy check : signals an error if a type in a type clause exclusives the type of the selector 
     
+    // reported where the clause's pattern begins: the type met with the
+    // selector's spans to the selector type's declaration, and a tuple
+    // pattern's own span can run past the clause
     if (self.analyzer.excludes (checkedType, checkLeft._1)==True){
-      signal (checkLeft._1, "The typecase clause, " + matchType + ", is unreachable.")
+      val begin = NU.getSpan(matchType).getBegin
+      signal (NF.makeId(new com.sun.fortress.nodes_util.Span(begin, begin), "clause"),
+              "The typecase clause, " + matchType + ", is unreachable.")
     } 
     var idty_list : List[(Id, Type)] = checkLeft._2
     idty_list = if (nameOpt.isDefined) (nameOpt.get, checkLeft._1) :: idty_list
