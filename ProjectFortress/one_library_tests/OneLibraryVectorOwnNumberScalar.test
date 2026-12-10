@@ -1,0 +1,5 @@
+# The program that adds a number to a Vector at its own number type, and subtracts one, links under the one library's selection and runs.
+tests=OneLibraryVectorOwnNumberScalar
+link
+run
+run_out_contains=PASS

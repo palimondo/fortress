@@ -1,0 +1,28 @@
+(* Under the one library's selection, a Vector at a program's own number type plus or minus a number, the vector first, answers a Vector of the elements so combined. *)
+component OneLibraryVectorOwnNumberScalar
+export Executable
+
+value object Nm(v: ZZ32) extends { Number, MultiplicativeRing[\Nm\] }
+    getter zero(): Nm = Nm(0)
+    getter one(): Nm = Nm(1)
+    opr +(self, other: Nm): Nm = Nm(v + other.v)
+    opr -(self, other: Nm): Nm = Nm(v - other.v)
+    opr -(self): Nm = Nm(- v)
+    opr TIMES(self, other: Nm): Nm = Nm(v other.v)
+    opr ^(self, other: AnyIntegral): Nm = self
+end
+
+run(): () = do
+  v = vector[\Nm,2\](Nm(5))
+  two = Nm(2)
+  w = v + two
+  assert(instanceOf[\Vector[\Nm,2\]\](w), "a Vector of Nm plus an Nm is a Vector")
+  assert(w[0].v = 7, "a Vector of Nm plus an Nm adds it to the first element")
+  assert(w[1].v = 7, "a Vector of Nm plus an Nm adds it to the last element")
+  d = v - two
+  assert(instanceOf[\Vector[\Nm,2\]\](d), "a Vector of Nm minus an Nm is a Vector")
+  assert(d[1].v = 3, "a Vector of Nm minus an Nm subtracts it from each element")
+  println("PASS")
+end
+
+end
