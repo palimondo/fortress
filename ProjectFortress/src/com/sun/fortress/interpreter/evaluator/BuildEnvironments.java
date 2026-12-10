@@ -532,16 +532,21 @@ public class BuildEnvironments extends NodeAbstractVisitor<Boolean> {
                 // variable of the component: the constructor registers itself with its values' class.
                 if (cl instanceof NativeConstructor) cl.applyConstructor(Collections.<FValue>emptyList());
 
-                // Create a little expression to run the constructor.
-                Expr init = ExprFactory.makeTightJuxt(NodeUtil.getSpan(x),
-                                                      ExprFactory.makeVarRef(NodeUtil.getSpan(x),
-                                                                             WellKnownNames.obfuscatedSingletonConstructorName(
-                                                                                     fname,
-                                                                                     x),
-                                                                             0),
-                                                      ExprFactory.makeVoidLiteralExpr(NodeUtil.getSpan(x)));
-                FValue init_value = new LazilyEvaluatedCell(init, containing);
-                putValue(bindInto, fname, init_value);
+                if (isBuiltinNumberType(fname)) {
+                    // A number type's name denotes no value.
+                    putValue(bindInto, fname, new TypeOfManyValues(fname));
+                } else {
+                    // Create a little expression to run the constructor.
+                    Expr init = ExprFactory.makeTightJuxt(NodeUtil.getSpan(x),
+                                                          ExprFactory.makeVarRef(NodeUtil.getSpan(x),
+                                                                                 WellKnownNames.obfuscatedSingletonConstructorName(
+                                                                                         fname,
+                                                                                         x),
+                                                                                 0),
+                                                          ExprFactory.makeVoidLiteralExpr(NodeUtil.getSpan(x)));
+                    FValue init_value = new LazilyEvaluatedCell(init, containing);
+                    putValue(bindInto, fname, init_value);
+                }
 
                 // doDefs(interior, defs);
             }
@@ -549,6 +554,55 @@ public class BuildEnvironments extends NodeAbstractVisitor<Boolean> {
 
         scanForFunctionalMethodNames(ft, NodeUtil.getDecls(x));
 
+    }
+
+    /**
+     * What a built-in number type's name is bound to in place of its
+     * singleton: a type of many values is no singleton object (objects.tex,
+     * "Object Declarations"), so its name denotes no value, and
+     * Evaluator.forVarRef refuses a reference to it.  Its constructor is still
+     * made, and registers itself with its values' class.
+     */
+    public static final class TypeOfManyValues extends FValue {
+        private final String name;
+
+        TypeOfManyValues(String name) {
+            this.name = name;
+        }
+
+        public String getString() {
+            return name;
+        }
+
+        public FType type() {
+            return bug(name + " is a type of many values, not a value.");
+        }
+
+        public boolean seqv(FValue other) {
+            return this == other;
+        }
+
+        /** The error of a reference to the name as a value. */
+        public String refusal() {
+            return name + " is a type of many values, not a value.";
+        }
+    }
+
+    /** The seven number types, declared by FortressLibrary and FortressBuiltin. */
+    private static final java.util.Set<String> NUMBER_TYPES = new java.util.HashSet<String>(
+            java.util.Arrays.asList("ZZ32", "ZZ64", "ZZ", "NN32", "NN64", "RR32", "RR64"));
+
+    /** Is the singleton fname, declared in the environment containing, one of the built-in number types? */
+    protected boolean isBuiltinNumberType(String fname) {
+        if (!NUMBER_TYPES.contains(fname)) return false;
+        try {
+            HasAt at = containing.getTopLevel().getAt();
+            if (!(at instanceof Component)) return false;
+            String c = NodeUtil.nameString(((Component) at).getName());
+            return WellKnownNames.fortressLibrary().equals(c) || WellKnownNames.fortressBuiltin().equals(c);
+        } catch (RuntimeException ex) {    // an environment with no top level
+            return false;
+        }
     }
 
     private void makeGenericSingleton(ObjectDecl x, Environment e, Id name, String fname, FTraitOrObjectOrGeneric ft) {

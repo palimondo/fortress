@@ -1828,6 +1828,8 @@ public class Evaluator extends EvaluatorBase<FValue> {
             Iterable<Id> names = NodeUtil.getIds(x.getVarId());
             error(x, e, errorMsg("undefined variable ", names));
         }
+        if (res instanceof BuildEnvironments.TypeOfManyValues)
+            return error(x, e, ((BuildEnvironments.TypeOfManyValues) res).refusal());
         return res;
     }
 

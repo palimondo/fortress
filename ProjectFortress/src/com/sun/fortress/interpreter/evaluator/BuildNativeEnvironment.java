@@ -162,16 +162,21 @@ public class BuildNativeEnvironment extends BuildTopLevelEnvironments {
                 // before its name is first read: the constructor registers itself with its values' class.
                 if (cl instanceof NativeConstructor) cl.applyConstructor(Collections.<FValue>emptyList());
 
-                // Create a little expression to run the constructor.
-                Expr init = ExprFactory.makeTightJuxt(NodeUtil.getSpan(x),
-                                                      ExprFactory.makeVarRef(NodeUtil.getSpan(x),
-                                                                             WellKnownNames.obfuscatedSingletonConstructorName(
-                                                                                     fname,
-                                                                                     x),
-                                                                             0),
-                                                      ExprFactory.makeVoidLiteralExpr(NodeUtil.getSpan(x)));
-                FValue init_value = new LazilyEvaluatedCell(init, containing);
-                putValue(bindInto, fname, init_value);
+                if (isBuiltinNumberType(fname)) {
+                    // A number type's name denotes no value.
+                    putValue(bindInto, fname, new TypeOfManyValues(fname));
+                } else {
+                    // Create a little expression to run the constructor.
+                    Expr init = ExprFactory.makeTightJuxt(NodeUtil.getSpan(x),
+                                                          ExprFactory.makeVarRef(NodeUtil.getSpan(x),
+                                                                                 WellKnownNames.obfuscatedSingletonConstructorName(
+                                                                                         fname,
+                                                                                         x),
+                                                                                 0),
+                                                          ExprFactory.makeVoidLiteralExpr(NodeUtil.getSpan(x)));
+                    FValue init_value = new LazilyEvaluatedCell(init, containing);
+                    putValue(bindInto, fname, init_value);
+                }
 
                 // doDefs(interior, defs);
             }
