@@ -56,9 +56,13 @@ flat(ms: Array[\RR64,(ZZ32,ZZ32)\]...): Array[\RR64,ZZ32\]
 
 (* the model's arrays carry no size in their types: the operations that it
    applies to them, at those types; each forwards to the sized one *)
-opr DOT(a: Array[\RR64,ZZ32\], b: Array[\RR64,ZZ32\]): RR64
-opr juxtaposition[\I extends Index\](s: RR64, a: Array[\RR64,I\]): Array[\RR64,I\]
-opr juxtaposition[\I extends Index\](a: Array[\RR64,I\], s: RR64): Array[\RR64,I\]
+opr DOT[\T extends { Number, MultiplicativeRing[\T\] }\](a: Array[\T,ZZ32\], b: Array[\T,ZZ32\]): T
+opr juxtaposition[\T extends { Number, MultiplicativeRing[\T\] }\](s: T, a: Array[\T,ZZ32\]): Array[\T,ZZ32\]
+opr juxtaposition[\T extends { Number, MultiplicativeRing[\T\] }\](a: Array[\T,ZZ32\], s: T): Array[\T,ZZ32\]
+opr juxtaposition[\T extends { Number, MultiplicativeRing[\T\] }\](s: T, a: Array[\T,(ZZ32,ZZ32)\]): Array[\T,(ZZ32,ZZ32)\]
+opr juxtaposition[\T extends { Number, MultiplicativeRing[\T\] }\](a: Array[\T,(ZZ32,ZZ32)\], s: T): Array[\T,(ZZ32,ZZ32)\]
+opr juxtaposition[\T extends { Number, MultiplicativeRing[\T\] }\](s: T, a: Array[\T,(ZZ32,ZZ32,ZZ32)\]): Array[\T,(ZZ32,ZZ32,ZZ32)\]
+opr juxtaposition[\T extends { Number, MultiplicativeRing[\T\] }\](a: Array[\T,(ZZ32,ZZ32,ZZ32)\], s: T): Array[\T,(ZZ32,ZZ32,ZZ32)\]
 view(p: Array[\RR64,ZZ32\], off: ZZ32, nr: ZZ32, nc: ZZ32): Array[\RR64,(ZZ32,ZZ32)\]
 gather[\T extends { Number, MultiplicativeRing[\T\] }\](m: Array[\T,(ZZ32,ZZ32)\], ks: Array[\ZZ32,ZZ32\]): Array[\T,(ZZ32,ZZ32)\]
 

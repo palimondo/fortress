@@ -211,9 +211,13 @@ object VectorView[\T extends { Number, MultiplicativeRing[\T\] }, nat n\](base: 
     init0(j: ZZ32, x: T): () = base.init0(j, x)
     replica[\U\](): Array1[\U,0,n\] = array1[\U,n\]()
 end
-opr DOT(a: Array[\RR64,ZZ32\], b: Array[\RR64,ZZ32\]): RR64 = dotN(a, b, reflect(|a|))
-dotN[\nat n\](a: Array[\RR64,ZZ32\], b: Array[\RR64,ZZ32\], _: N[\n\]): RR64 =
-    (VectorView[\RR64,n\](a)) DOT (VectorView[\RR64,n\](b))
-opr juxtaposition[\I extends Index\](s: RR64, a: Array[\RR64,I\]): Array[\RR64,I\] = a.map[\RR64\](fn (e: RR64): RR64 => s e)
-opr juxtaposition[\I extends Index\](a: Array[\RR64,I\], s: RR64): Array[\RR64,I\] = a.map[\RR64\](fn (e: RR64): RR64 => e s)
+opr DOT[\T extends { Number, MultiplicativeRing[\T\] }\](a: Array[\T,ZZ32\], b: Array[\T,ZZ32\]): T = dotN(a, b, reflect(|a|))
+dotN[\T extends { Number, MultiplicativeRing[\T\] }, nat n\](a: Array[\T,ZZ32\], b: Array[\T,ZZ32\], _: N[\n\]): T =
+    (VectorView[\T,n\](a)) DOT (VectorView[\T,n\](b))
+opr juxtaposition[\T extends { Number, MultiplicativeRing[\T\] }\](s: T, a: Array[\T,ZZ32\]): Array[\T,ZZ32\] = a.map[\T\](fn (e: T): T => s e)
+opr juxtaposition[\T extends { Number, MultiplicativeRing[\T\] }\](a: Array[\T,ZZ32\], s: T): Array[\T,ZZ32\] = a.map[\T\](fn (e: T): T => e s)
+opr juxtaposition[\T extends { Number, MultiplicativeRing[\T\] }\](s: T, a: Array[\T,(ZZ32,ZZ32)\]): Array[\T,(ZZ32,ZZ32)\] = a.map[\T\](fn (e: T): T => s e)
+opr juxtaposition[\T extends { Number, MultiplicativeRing[\T\] }\](a: Array[\T,(ZZ32,ZZ32)\], s: T): Array[\T,(ZZ32,ZZ32)\] = a.map[\T\](fn (e: T): T => e s)
+opr juxtaposition[\T extends { Number, MultiplicativeRing[\T\] }\](s: T, a: Array[\T,(ZZ32,ZZ32,ZZ32)\]): Array[\T,(ZZ32,ZZ32,ZZ32)\] = a.map[\T\](fn (e: T): T => s e)
+opr juxtaposition[\T extends { Number, MultiplicativeRing[\T\] }\](a: Array[\T,(ZZ32,ZZ32,ZZ32)\], s: T): Array[\T,(ZZ32,ZZ32,ZZ32)\] = a.map[\T\](fn (e: T): T => e s)
 end

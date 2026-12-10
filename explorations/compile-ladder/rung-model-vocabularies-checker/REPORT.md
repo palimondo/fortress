@@ -420,6 +420,8 @@ Made (step 4), each forwarding to the sized declaration through a view at the ar
 - C4: `view(p: Array[\RR64,ZZ32\], off, nr, nc)`; `gather[\T extends { Number, MultiplicativeRing[\T\] }\](m: Array[\T,(ZZ32,ZZ32)\], ks: Array[\ZZ32,ZZ32\])`.
 - AplMg: `outerLt(l: Array[\ZZ32,ZZ32\], r: Array[\ZZ32,ZZ32\])`.
 
+The skeptic's fix, below, makes the `DOT` and the number-by-array products generic in the element type.
+
 Each beside the library's by the rules: the sized declaration (the library's `DOT` and scalar products at `Vector` and `Matrix`, the vocabulary's sized `view`, `gather`, `outerLt`) lies inside the new one and covers the meet, with a return type below it; the number-and-array juxtapositions exclude `MultiplicativeRing`'s own juxtaposition (its `self` and other argument are one type `X`, and `RR64` pins `X` to `RR64`, which excludes every array: P-157's reading), and the string juxtapositions (an array type and `String` extend two instances of `DelegatedIndexed`). The test of each, outside the gated folders (`explorations/compile-ladder/rung-model-vocabularies-checker/probes/vocab-c4/OvVocabFlat.fss` and `explorations/compile-ladder/rung-model-vocabularies-checker/probes/vocab-apl/OvVocabApl.fss`, each run in a folder that holds copies of its vocabulary's files), runs each declaration on a value whose run-time type is sized (the sized one runs) and on a subarray, whose run-time type is `__SimpleSubArray1` or `SubArray2`, neither a `Vector` nor a `Matrix` (the forwarding body runs), and asserts the values:
 
     cd tmp/rung-model-vocabularies-checker/ovt && FORTRESS_CACHES=... bin/fortress OvVocabFlat.fss    # PASS, rc=0
@@ -439,6 +441,92 @@ Not made: `+`, `-` and `×` between two arrays without sizes, and the products o
     FORTRESS_LIBRARY=one bin/fortress typecheck OvGroupCopyScalar.fss      # a number type of the group beside a number times an array: rc=0; walk: PASS 2.0
 
 Against the library the same shapes pass both paths: `OvLibraryPlus` (`+` over two arrays without sizes), `OvLibraryTimes` (C4's `×`) and `OvLibraryProduct` (a matrix product without sizes) each print `PASS` under walk with empty caches and `typecheck` rc=0. That is the checker's R-918 (it judges a unit's own name against the library's by the No Duplicates Rule only) and a walk gap of its own, NEW-M-1. C4's existing `×[\I extends Index\](a: Array[\RR64,I\], b: Array[\RR64,I\])` (`explorations/run-c4/src/FlatArrays.fss:25`) is such a pair beside `TIMES`; this rung leaves it (the curator's item below).
+
+## The skeptic's fix: `DOT` and the number-by-array products generic in the element type
+
+The `DOT` and the two juxtapositions above, at `RR64` alone, overlap the library's sized generic `DOT` and number-by-vector and number-by-matrix products (`Library/FortressLibrary.fsi:1825-1840`, `:1953-1963`) at `RR64`: the library's take every element type, so neither declaration is more specific than the other, they do not exclude, and no declaration of the set covers their meet, which the Meet Rule for declarations with static parameters asks for (`Specification/advanced/overloading.tex`, "Declarations with Static Parameters"). Both paths accept them against the library (R-918; walk's check across the library, NEW-M-1's kind), and refuse each shape in one component, with copies of the library's declarations under another name (`explorations/compile-ladder/rung-model-vocabularies-checker/probes/meet/`, run from that folder with `FORTRESS_LIBRARY=one`):
+
+    bin/fortress typecheck SkDotCopy.fss
+        Invalid overloading of ODOT in component SkDotCopy:
+         (Array[\RR64,ZZ32\], Array[\RR64,ZZ32\])->RR64 @ .../SkDotCopy.fss:6:1-67
+     and [\T extends Number MultiplicativeRing[\T\], nat n\](Vector[\T,n\], Vector[\T,n\])->T @ .../SkDotCopy.fss:5:1-113
+    bin/fortress SkDotCopy.fss                  (walk, empty caches)
+        Overloading of ODOT(a:Array[\FortressLibrary.RR64,FortressLibrary.ZZ32\],b:Array[...]):FortressLibrary.RR64 ...
+    bin/fortress typecheck SkJuxCopy.fss
+        Invalid overloading of OJUX in component SkJuxCopy:
+         [\I extends Index\](RR64, Array[\RR64,I\])->Array[\RR64,I\] @ .../SkJuxCopy.fss:6:1-117
+     and [\T extends Number MultiplicativeRing[\T\], nat n\](T, Vector[\T,n\])->Vector[\T,n\] @ .../SkJuxCopy.fss:5:1-126
+
+(walk loads `SkJuxCopy`, a gap of walk's.) Declared generic in the element type by the library's own bound, as fork M2 gives `gather`, each lies outside the library's, whose sized declarations are then more specific: `SkDotCopyGen` and `SkJuxCopyGen2`, the second with all four of the library's sized number-by-array forms, typecheck with rc=0 and print `PASS` under walk with empty caches. The number-by-array products are declared once per rank: an index-generic one, `[\T extends { Number, MultiplicativeRing[\T\] }, I extends Index\]`, beside the library's `[\T, nat n\]` meets the checker's positional rule, 'the static parameters of [\T extends Number MultiplicativeRing[\T\], nat n\](T, Vector[\T,n\])->Vector[\T,n\] ... should correspond position by position to those of [\T extends Number MultiplicativeRing[\T\], I extends Index\](T, Array[\T,I\])->Array[\T,I\]' (`scala_src/typechecker/OverloadingChecker.scala:1059-1062`). The lines, before and after:
+
+```diff
+diff --git a/explorations/apl/mg/FlatArrays2.fsi b/explorations/apl/mg/FlatArrays2.fsi
+--- a/explorations/apl/mg/FlatArrays2.fsi
++++ b/explorations/apl/mg/FlatArrays2.fsi
+@@ -148,3 +148,7 @@ object VectorView[\T extends { Number, MultiplicativeRing[\T\] }, nat n\](base:
+-opr DOT(a: Array[\RR64,ZZ32\], b: Array[\RR64,ZZ32\]): RR64
+-opr juxtaposition[\I extends Index\](s: RR64, a: Array[\RR64,I\]): Array[\RR64,I\]
+-opr juxtaposition[\I extends Index\](a: Array[\RR64,I\], s: RR64): Array[\RR64,I\]
++opr DOT[\T extends { Number, MultiplicativeRing[\T\] }\](a: Array[\T,ZZ32\], b: Array[\T,ZZ32\]): T
++opr juxtaposition[\T extends { Number, MultiplicativeRing[\T\] }\](s: T, a: Array[\T,ZZ32\]): Array[\T,ZZ32\]
++opr juxtaposition[\T extends { Number, MultiplicativeRing[\T\] }\](a: Array[\T,ZZ32\], s: T): Array[\T,ZZ32\]
++opr juxtaposition[\T extends { Number, MultiplicativeRing[\T\] }\](s: T, a: Array[\T,(ZZ32,ZZ32)\]): Array[\T,(ZZ32,ZZ32)\]
++opr juxtaposition[\T extends { Number, MultiplicativeRing[\T\] }\](a: Array[\T,(ZZ32,ZZ32)\], s: T): Array[\T,(ZZ32,ZZ32)\]
++opr juxtaposition[\T extends { Number, MultiplicativeRing[\T\] }\](s: T, a: Array[\T,(ZZ32,ZZ32,ZZ32)\]): Array[\T,(ZZ32,ZZ32,ZZ32)\]
++opr juxtaposition[\T extends { Number, MultiplicativeRing[\T\] }\](a: Array[\T,(ZZ32,ZZ32,ZZ32)\], s: T): Array[\T,(ZZ32,ZZ32,ZZ32)\]
+diff --git a/explorations/apl/mg/FlatArrays2.fss b/explorations/apl/mg/FlatArrays2.fss
+--- a/explorations/apl/mg/FlatArrays2.fss
++++ b/explorations/apl/mg/FlatArrays2.fss
+@@ -214,5 +214,9 @@ end
+-opr DOT(a: Array[\RR64,ZZ32\], b: Array[\RR64,ZZ32\]): RR64 = dotN(a, b, reflect(|a|))
+-dotN[\nat n\](a: Array[\RR64,ZZ32\], b: Array[\RR64,ZZ32\], _: N[\n\]): RR64 =
+-    (VectorView[\RR64,n\](a)) DOT (VectorView[\RR64,n\](b))
+-opr juxtaposition[\I extends Index\](s: RR64, a: Array[\RR64,I\]): Array[\RR64,I\] = a.map[\RR64\](fn (e: RR64): RR64 => s e)
+-opr juxtaposition[\I extends Index\](a: Array[\RR64,I\], s: RR64): Array[\RR64,I\] = a.map[\RR64\](fn (e: RR64): RR64 => e s)
++opr DOT[\T extends { Number, MultiplicativeRing[\T\] }\](a: Array[\T,ZZ32\], b: Array[\T,ZZ32\]): T = dotN(a, b, reflect(|a|))
++dotN[\T extends { Number, MultiplicativeRing[\T\] }, nat n\](a: Array[\T,ZZ32\], b: Array[\T,ZZ32\], _: N[\n\]): T =
++    (VectorView[\T,n\](a)) DOT (VectorView[\T,n\](b))
++opr juxtaposition[\T extends { Number, MultiplicativeRing[\T\] }\](s: T, a: Array[\T,ZZ32\]): Array[\T,ZZ32\] = a.map[\T\](fn (e: T): T => s e)
++opr juxtaposition[\T extends { Number, MultiplicativeRing[\T\] }\](a: Array[\T,ZZ32\], s: T): Array[\T,ZZ32\] = a.map[\T\](fn (e: T): T => e s)
++opr juxtaposition[\T extends { Number, MultiplicativeRing[\T\] }\](s: T, a: Array[\T,(ZZ32,ZZ32)\]): Array[\T,(ZZ32,ZZ32)\] = a.map[\T\](fn (e: T): T => s e)
++opr juxtaposition[\T extends { Number, MultiplicativeRing[\T\] }\](a: Array[\T,(ZZ32,ZZ32)\], s: T): Array[\T,(ZZ32,ZZ32)\] = a.map[\T\](fn (e: T): T => e s)
++opr juxtaposition[\T extends { Number, MultiplicativeRing[\T\] }\](s: T, a: Array[\T,(ZZ32,ZZ32,ZZ32)\]): Array[\T,(ZZ32,ZZ32,ZZ32)\] = a.map[\T\](fn (e: T): T => s e)
++opr juxtaposition[\T extends { Number, MultiplicativeRing[\T\] }\](a: Array[\T,(ZZ32,ZZ32,ZZ32)\], s: T): Array[\T,(ZZ32,ZZ32,ZZ32)\] = a.map[\T\](fn (e: T): T => e s)
+diff --git a/explorations/run-c4/src/FlatArrays.fsi b/explorations/run-c4/src/FlatArrays.fsi
+--- a/explorations/run-c4/src/FlatArrays.fsi
++++ b/explorations/run-c4/src/FlatArrays.fsi
+@@ -59,3 +59,7 @@ flat(ms: Array[\RR64,(ZZ32,ZZ32)\]...): Array[\RR64,ZZ32\]
+-opr DOT(a: Array[\RR64,ZZ32\], b: Array[\RR64,ZZ32\]): RR64
+-opr juxtaposition[\I extends Index\](s: RR64, a: Array[\RR64,I\]): Array[\RR64,I\]
+-opr juxtaposition[\I extends Index\](a: Array[\RR64,I\], s: RR64): Array[\RR64,I\]
++opr DOT[\T extends { Number, MultiplicativeRing[\T\] }\](a: Array[\T,ZZ32\], b: Array[\T,ZZ32\]): T
++opr juxtaposition[\T extends { Number, MultiplicativeRing[\T\] }\](s: T, a: Array[\T,ZZ32\]): Array[\T,ZZ32\]
++opr juxtaposition[\T extends { Number, MultiplicativeRing[\T\] }\](a: Array[\T,ZZ32\], s: T): Array[\T,ZZ32\]
++opr juxtaposition[\T extends { Number, MultiplicativeRing[\T\] }\](s: T, a: Array[\T,(ZZ32,ZZ32)\]): Array[\T,(ZZ32,ZZ32)\]
++opr juxtaposition[\T extends { Number, MultiplicativeRing[\T\] }\](a: Array[\T,(ZZ32,ZZ32)\], s: T): Array[\T,(ZZ32,ZZ32)\]
++opr juxtaposition[\T extends { Number, MultiplicativeRing[\T\] }\](s: T, a: Array[\T,(ZZ32,ZZ32,ZZ32)\]): Array[\T,(ZZ32,ZZ32,ZZ32)\]
++opr juxtaposition[\T extends { Number, MultiplicativeRing[\T\] }\](a: Array[\T,(ZZ32,ZZ32,ZZ32)\], s: T): Array[\T,(ZZ32,ZZ32,ZZ32)\]
+diff --git a/explorations/run-c4/src/FlatArrays.fss b/explorations/run-c4/src/FlatArrays.fss
+--- a/explorations/run-c4/src/FlatArrays.fss
++++ b/explorations/run-c4/src/FlatArrays.fss
+@@ -210,5 +210,9 @@ end
+-opr DOT(a: Array[\RR64,ZZ32\], b: Array[\RR64,ZZ32\]): RR64 = dotN(a, b, reflect(|a|))
+-dotN[\nat n\](a: Array[\RR64,ZZ32\], b: Array[\RR64,ZZ32\], _: N[\n\]): RR64 =
+-    (VectorView[\RR64,n\](a)) DOT (VectorView[\RR64,n\](b))
+-opr juxtaposition[\I extends Index\](s: RR64, a: Array[\RR64,I\]): Array[\RR64,I\] = a.map[\RR64\](fn (e: RR64): RR64 => s e)
+-opr juxtaposition[\I extends Index\](a: Array[\RR64,I\], s: RR64): Array[\RR64,I\] = a.map[\RR64\](fn (e: RR64): RR64 => e s)
++opr DOT[\T extends { Number, MultiplicativeRing[\T\] }\](a: Array[\T,ZZ32\], b: Array[\T,ZZ32\]): T = dotN(a, b, reflect(|a|))
++dotN[\T extends { Number, MultiplicativeRing[\T\] }, nat n\](a: Array[\T,ZZ32\], b: Array[\T,ZZ32\], _: N[\n\]): T =
++    (VectorView[\T,n\](a)) DOT (VectorView[\T,n\](b))
++opr juxtaposition[\T extends { Number, MultiplicativeRing[\T\] }\](s: T, a: Array[\T,ZZ32\]): Array[\T,ZZ32\] = a.map[\T\](fn (e: T): T => s e)
++opr juxtaposition[\T extends { Number, MultiplicativeRing[\T\] }\](a: Array[\T,ZZ32\], s: T): Array[\T,ZZ32\] = a.map[\T\](fn (e: T): T => e s)
++opr juxtaposition[\T extends { Number, MultiplicativeRing[\T\] }\](s: T, a: Array[\T,(ZZ32,ZZ32)\]): Array[\T,(ZZ32,ZZ32)\] = a.map[\T\](fn (e: T): T => s e)
++opr juxtaposition[\T extends { Number, MultiplicativeRing[\T\] }\](a: Array[\T,(ZZ32,ZZ32)\], s: T): Array[\T,(ZZ32,ZZ32)\] = a.map[\T\](fn (e: T): T => e s)
++opr juxtaposition[\T extends { Number, MultiplicativeRing[\T\] }\](s: T, a: Array[\T,(ZZ32,ZZ32,ZZ32)\]): Array[\T,(ZZ32,ZZ32,ZZ32)\] = a.map[\T\](fn (e: T): T => s e)
++opr juxtaposition[\T extends { Number, MultiplicativeRing[\T\] }\](a: Array[\T,(ZZ32,ZZ32,ZZ32)\], s: T): Array[\T,(ZZ32,ZZ32,ZZ32)\] = a.map[\T\](fn (e: T): T => e s)
+```
+
+On the fix: F-58's command (`explorations/compile-ladder/rung-model-vocabularies-checker/probes/f58.sh fix c4 apl`) prints the table of step 4 again, C4 'FlatData.fss 2', 'total 2', 'crashes 3', the APL program 'FlatData2.fss 2', 'AplMgSyntax.fsi 1', 'total 3', 'crashes 2', the same declarations crashing; `explorations/coordinator/tools/mg-run.sh <tree>/tmp/rung-model-vocabularies-checker/skeptic/mg m` gives 'VERDICT: 7 PASS, 0 FAIL of 7 -- ALL PASS' and 'rc=0' for each of the three programs; `vocab-c4/OvVocabFlat.fss` and `vocab-apl/OvVocabApl.fss` print `PASS` under walk with empty caches and typecheck with rc=0.
 
 ## Reserved points: sites that only a model line clears
 
