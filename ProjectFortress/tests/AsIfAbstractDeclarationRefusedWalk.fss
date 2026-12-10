@@ -1,0 +1,19 @@
+(* A call whose type assumptions select an abstract declaration has no body to run, an error that names the declaration (type-annotation.tex, section "Type Assumption"). *)
+component AsIfAbstractDeclarationRefusedWalk
+export Executable
+
+trait S
+  abstract tag(self, n: ZZ32): String
+  abstract tag(self, s: String): String
+end
+
+object O extends S
+  tag(self, n: ZZ32): String = "n"
+  tag(self, s: String): String = s
+end
+
+chosen: String = tag(O asif S, "d" asif String)
+
+run(): () = println(chosen)
+
+end

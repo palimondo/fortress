@@ -24,7 +24,6 @@ import com.sun.fortress.interpreter.evaluator.tasks.BaseTask;
 import com.sun.fortress.interpreter.evaluator.tasks.FortressTaskRunner;
 import com.sun.fortress.interpreter.evaluator.tasks.TupleTask;
 import com.sun.fortress.interpreter.evaluator.types.BottomType;
-import com.sun.fortress.interpreter.evaluator.types.FTraitOrObject;
 import com.sun.fortress.interpreter.evaluator.types.FType;
 import com.sun.fortress.interpreter.evaluator.types.FTypeTuple;
 import com.sun.fortress.interpreter.evaluator.values.*;
@@ -514,11 +513,48 @@ public class Evaluator extends EvaluatorBase<FValue> {
         return FString.make(result);
     }
 
+    /**
+     * One evaluation of a label block, bound in its body's environment under
+     * the label's name in the label namespace (labelKey), so that an exit, and
+     * a function made in the body, find the evaluation in which they were
+     * made.  It runs until its body completes.
+     */
+    static final class LabelEvaluation extends FValue {
+        volatile boolean running = true;
+
+        public FType type() {
+            return bug("The evaluation of a label block is no value");
+        }
+
+        public boolean seqv(FValue other) {
+            return this == other;
+        }
+    }
+
+    /**
+     * An exit to an evaluation of a label block that is running: it completes
+     * abruptly until that evaluation takes it, so no catch clause takes it
+     * and only the finally clauses on its way run (label.tex, "Label and
+     * Exit").
+     */
+    static final class ExitTo extends NamedLabelException {
+        final LabelEvaluation target;
+
+        ExitTo(HasAt loc, String name, FValue res, LabelEvaluation target) {
+            super(loc, name, res);
+            this.target = target;
+        }
+    }
+
+    /** The name under which a label block's evaluation is bound; the empty name binds the innermost one. */
+    private static String labelKey(String name) {
+        return "$label " + name;
+    }
+
     public FValue forExit(Exit x) {
         Option<Id> target = x.getTarget();
         Option<Expr> returnExpr = x.getReturnExpr();
         FValue res;
-        LabelException _e;
 
         if (returnExpr.isSome()) {
             res = returnExpr.unwrap().accept(new Evaluator(this));
@@ -526,13 +562,12 @@ public class Evaluator extends EvaluatorBase<FValue> {
             res = FVoid.V;
         }
 
-        if (target.isSome()) {
-            String t = target.unwrap().getText();
-            _e = new NamedLabelException(x, t, res);
-        } else {
-            _e = new LabelException(x, res);
-        }
-        throw _e;
+        String t = target.isSome() ? target.unwrap().getText() : "";
+        FValue made = e.getValueRaw(labelKey(t));
+        if (made instanceof LabelEvaluation && ((LabelEvaluation) made).running)
+            throw new ExitTo(x, t, res, (LabelEvaluation) made);
+        // Exiting without an enclosing label block: the library's exception, which a catch clause may take
+        throw new FortressError(x, e, (FObject) Driver.getFortressLibrary().getRootValue(WellKnownNames.labelException));
     }
 
     public FValue forExtentRange(ExtentRange x) {
@@ -608,17 +643,11 @@ public class Evaluator extends EvaluatorBase<FValue> {
             if (cond.getBind().isEmpty()) testExpr = cond.getInit();
             else testExpr = bug(ifclause, "Undesugared generalized if expression.");
             FValue clauseVal = testExpr.accept(this);
-            if (clauseVal instanceof FBool) {
-                if (((FBool) clauseVal).getBool()) {
-                    return ifclause.getBody().accept(this);
-                }
-            } else {
-                if (maybeType(clauseVal.type())) {
-                    if (((FTraitOrObject) clauseVal.type()).getName().equals("Just")) return ifclause.getBody().accept(
-                            this);
-                } else {
-                    return error(ifclause, errorMsg("If clause did not return boolean, " + "but ", clauseVal));
-                }
+            // a clause without a binding is a Boolean (if.tex, "If Expressions"); a Maybe is tested by a binding
+            if (!(clauseVal instanceof FBool))
+                return error(ifclause, errorMsg("If clause did not return boolean, " + "but ", clauseVal));
+            if (((FBool) clauseVal).getBool()) {
+                return ifclause.getBody().accept(this);
             }
         }
         Option<Block> else_ = x.getElseClause();
@@ -627,18 +656,6 @@ public class Evaluator extends EvaluatorBase<FValue> {
         } else {
             return FVoid.V;
         }
-    }
-
-    /**
-     * Whether t is the type of one of the library's two Maybe objects, a
-     * Just or a Nothing, which an if clause without a binding takes as true
-     * where it holds a value and as false where it holds none.  An if clause
-     * of any other type that is not Boolean is refused.
-     */
-    private static boolean maybeType(FType t) {
-        if (!(t instanceof FTraitOrObject)) return false;
-        String n = ((FTraitOrObject) t).getName();
-        return (n.equals("Just") || n.equals("Nothing")) && Glue.extendsGenericTrait(t, "Maybe");
     }
 
     public FValue forLValue(LValue x) {
@@ -654,17 +671,21 @@ public class Evaluator extends EvaluatorBase<FValue> {
         Id name = x.getName();
         Block body = x.getBody();
         FValue res = FVoid.V;
+        LabelEvaluation here = new LabelEvaluation();
         try {
-            Evaluator ev = new Evaluator(e.extendAt(body));
+            Environment inner = e.extendAt(body);
+            inner.putValueRaw(labelKey(name.getText()), here);
+            inner.putValueRaw(labelKey(""), here);
+            Evaluator ev = new Evaluator(inner);
             res = ev.forBlock(body);
         }
-        catch (NamedLabelException e) {
-            if (e.match(name.getText())) {
-                return e.res();
-            } else throw e;
+        catch (ExitTo exit) {
+            // an exit leaves the evaluation in which it was made, not the innermost one of its name
+            if (exit.target == here) return exit.res();
+            throw exit;
         }
-        catch (LabelException e) {
-            return e.res();
+        finally {
+            here.running = false;
         }
         return res;
     }
@@ -1023,7 +1044,18 @@ public class Evaluator extends EvaluatorBase<FValue> {
         IUOTuple paste = new IUOTuple(values, x);
         // Finish the pasting now.
         paste.finish();
-        return paste;
+        List<StaticArg> sargs = x.getStaticArgs();
+        if (sargs.isEmpty()) return paste;
+        // a written static argument is the literal's element type (aggregate.tex, "Array Expressions")
+        if (sargs.size() != 1 || !(sargs.get(0) instanceof TypeArg))
+            return error(x, e, errorMsg("An array literal's static argument is its element type alone, not ", sargs));
+        FType elementType = EvalType.getFType(((TypeArg) sargs.get(0)).getTypeArg(), e);
+        try {
+            return LHSEvaluator.libraryArrayAt(paste, elementType, x);
+        }
+        catch (UnificationError ue) {
+            return error(x, e, errorMsg("Unification error: ", ue.getMessage()), ue);
+        }
     }
 
     public FValue for_RewriteObjectExprRef(_RewriteObjectExprRef x) {
@@ -1626,11 +1658,6 @@ public class Evaluator extends EvaluatorBase<FValue> {
             res = body.accept(this);
             return res;
         }
-        catch (LabelException exc) {
-            return handleException(x,
-                                   (FObject) Driver.getFortressLibrary().getRootValue(WellKnownNames.labelException),
-                                   exc);
-        }
         catch (FortressError exc) {
             return handleException(x, exc.getException(), exc);
         }
@@ -1812,6 +1839,8 @@ public class Evaluator extends EvaluatorBase<FValue> {
             Iterable<Id> names = NodeUtil.getIds(x.getVarId());
             error(x, e, errorMsg("undefined variable ", names));
         }
+        if (res instanceof BuildEnvironments.TypeOfManyValues)
+            return error(x, e, ((BuildEnvironments.TypeOfManyValues) res).refusal());
         return res;
     }
 

@@ -1,0 +1,12 @@
+(* An array literal's written static argument is its element type, also where the literal is bound without a type (aggregate.tex, section "Array Expressions"). *)
+component ArrayLiteralStaticArgsWalk
+export Executable
+
+run(): () = do
+  a = [[\RR64\] 1 2 3]
+  assert(a[0].ilkName, "RR64", "the first element is an RR64")
+  assert(a[2].ilkName, "RR64", "the last element is an RR64")
+  assert(a[0] = 1.0 AND a[1] = 2.0 AND a[2] = 3.0, "each element is its numeral's value")
+end
+
+end

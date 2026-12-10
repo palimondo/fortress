@@ -1,0 +1,20 @@
+(* A trait's method that leaves out its parameter types takes them from the abstract method of a supertrait that it implements, so an object that inherits it defines that method. *)
+component XXXTraitMethodTypesFromImplementedWalk
+export Executable
+
+trait Shape
+  abstract scaled(k: ZZ32, what: String): String
+end
+
+trait Sized extends Shape
+  scaled(k, what) = what || ": " || (k k).asString
+end
+
+object Square extends Sized end
+
+run(): () = do
+  s: Shape = Square
+  assert(s.scaled(3, "area"), "area: 9", "the trait's method runs at the types of the declaration that it implements")
+end
+
+end

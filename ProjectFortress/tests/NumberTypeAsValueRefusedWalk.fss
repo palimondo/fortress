@@ -1,0 +1,9 @@
+(* A built-in number type has many values, so its name denotes no value (objects.tex, section "Object Declarations"). *)
+component NumberTypeAsValueRefusedWalk
+export Executable
+
+x: Object = ZZ32
+
+run(): () = println(x)
+
+end

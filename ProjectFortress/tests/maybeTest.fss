@@ -18,8 +18,8 @@ run():() = do
   println(b)
   assert(NOT a.holds, "Nothing holds")
   assert(b.holds,"NOT b.holds")
-  if a then fail("Nothing holds in if") end
-  if b then () else fail("b holds in if") end
+  if r <- a then fail("Nothing holds in if") end
+  if r <- b then () else fail("b holds in if") end
   if r <- b then assert(r,"NOT r <- b (single clause)") end
   if r <- b then assert(r,"NOT r <- b") else fail("r<-b does not hold") end
   assert(b.get,"NOT b.get")

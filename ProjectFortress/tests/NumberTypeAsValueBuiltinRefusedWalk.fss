@@ -1,0 +1,9 @@
+(* A built-in number type of the native component FortressBuiltin has many values, so its name denotes no value (objects.tex, section "Object Declarations"). *)
+component NumberTypeAsValueBuiltinRefusedWalk
+export Executable
+
+x: Object = RR32
+
+run(): () = println(x)
+
+end

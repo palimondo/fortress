@@ -1,5 +1,5 @@
 (* An exit that runs after its label block has completed throws LabelException, which, as an exception, discards the writes of the atomic block that it leaves (atomic.tex, section "Atomic Expressions"). *)
-component XXXLateExitDiscardsAtomicWalk
+component LateExitDiscardsAtomicWalk
 export Executable
 
 var kept: () -> () = fn (): () => ()

@@ -21713,3 +21713,21 @@ rewritten
 rewritten
 
 | 405 | a function's or method's untyped value parameter that no exported api types is refused on the compiled path (an object's own stops the checker, R-1032), and under walk fails when its method implements an abstract declaration, so the specification's `Cons` fails on both paths | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/components/type-inference.tex`, "Type Inference", box `revival-paramtype` (the compiled refusal; inference asked, undescribed); `appendices/changes.tex`, "The type of a parameter that a declaration leaves out" (both paths) | none | climb batch 5 rung S, its skeptic | siblings: R-1213, R-1032. Compiled: `Missing parameter type for x` (`scala_src/typechecker/staticenv/STypeEnv.scala:200` at d4d454f9d; a local function, `:72-75`). Walk runs a function and a method implementing nothing. Of a method implementing an abstract one, walk refuses a non-generic object at load, 'Object One does not define an abstract method ...'; a generic one, as `Cons` (`SpecData/examples/basic/Object.Decl.Cons.fss`), loads and stops at the first call, `InterpreterBug`, '... has neither body nor def ...'. Workaround: write the types. probe and full text: history, R-405 |
+
+### Row 405
+
+rewritten
+
+| 405 | a function's untyped value parameter that no exported api types is refused on the compiled path, 'Missing parameter type for', as is a method's that neither the api nor a declaration it implements types, and every object expression's method's (an object's value parameter stops the checker, R-1032) | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/components/type-inference.tex`, "Type Inference", box `revival-paramtype` | `ProjectFortress/compiler_tests/XXXObjectExpressionMethodTypesFromImplemented.test` | climb batch 5 rung S, its skeptic | siblings: R-1213, R-1032. `scala_src/typechecker/staticenv/STypeEnv.scala:200`; a local function, `:72-75`. A method's parameter that it leaves out takes its type from the one abstract declaration of its name that it implements (`ApiTypeExtractor.fromImplemented`, at 03d961ffc5), so the specification's `Cons` (`SpecData/examples/basic/Object.Decl.Cons.fss`) is refused only at `cons(x)`, which implements nothing. No object expression's method is typed so, which item 551 asks (the reproducer). The team's texts describe no inference of a function's parameter type. Workaround: write the types. probe and full text: history, R-405 |
+
+### Row 104
+
+rewritten
+
+| 104 | an array literal assigned to a variable declared with a runtime-sized type (`Array[\RR64,ZZ32\]`, `Array[\RR64,(ZZ32,ZZ32)\]`) evaluates without error and leaves the variable **unbound** | NEGATIVE-VERIFIED | implementation gap (walk) | `Specification/basic/expressions/aggregate.tex`, "Array Expressions" | none | run-b | siblings: R-49, R-142. The statement after the declaration prints, then the first *use* gives `undefined variable [w]`. `LHSEvaluator.forLValue`'s `if`-chain (`LHSEvaluator.java:178-202`) has no arm for `Array[\E,I\]` and stores nothing. `explorations/gap-ledger-probes/g19.fss` shows it swallowing even a paste that succeeds with a literal-sized type (R-107). Workaround: a literal size (`Vector[\RR64,2\]`, `RR64[2]`, `Array1[\RR64,0,2\]`) or `array[\RR64\](n).fill(…)`. Other probe: `explorations/run-b/probes/c02e_pasting_variants.fss`. Probe `explorations/run-b/probes/c02f_silent_unbound.fss`, in the parent of `ed6dafb52`. |
+
+### Row 1399
+
+note added
+
+| 1399 | under walk a folded quotient of integer numerals is not converted at a parameter of a float type: `g(7/2)` for `g(x: RR64)` fails 'Unification error: Closure/Constructor for g param 1 (x:RR64) got arg QQ of type QQ', where a typed binding converts it | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/expressions/literals.tex`, "Literals" | `ProjectFortress/tests/XXXFoldedQuotientAtParameterWalk.fss` | climb batch 39b record landing | siblings: 1374. A folded quotient converts from its exact value at a typed binding, an assignment and a declared return type only (`tests/FoldedQuotientAtRR64Walk.fss` passes). The revision box of "Literals" rounds the constant once where a float type is declared, and a parameter type fixes a type, as it does for a numeral. Run under walk on 5591d372a1. Workaround: write `3.5`. |

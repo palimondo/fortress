@@ -1,0 +1,10 @@
+(* An array literal that writes its element type alone as its static argument, as [[\RR64\] 1 2 3], is accepted by the checker (aggregate.tex, section "Array Expressions"). *)
+component ArrayLiteralElementTypeArgChecker
+export Executable
+
+run(): () = do
+  a = [[\RR64\] 1 2 3]
+  println(a[0])
+end
+
+end
