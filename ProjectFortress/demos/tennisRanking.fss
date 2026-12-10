@@ -379,8 +379,8 @@ failWithNewMember(msg: String) = do
   fail "end"
 end
 addGame(fout: WriteStream, winnerName: String, loserName: String) =
-  if database.member(winnerName)
-  then if database.member(loserName)
+  if database.member(winnerName).holds
+  then if database.member(loserName).holds
        then addGame(fout, winnerName, true, loserName, true)
        else failWithNewMember loserName end
   else failWithNewMember winnerName
@@ -466,10 +466,10 @@ addGame(fout: WriteStream,
 addGame(fout: WriteStream,
         winnerName1: String, winnerName2: String,
         loserName1 : String, loserName2 : String) =
-  if database.member(winnerName1)
-  then if database.member(winnerName2)
-       then if database.member(loserName1)
-            then if database.member(loserName2)
+  if database.member(winnerName1).holds
+  then if database.member(winnerName2).holds
+       then if database.member(loserName1).holds
+            then if database.member(loserName2).holds
                  then addGame(fout, winnerName1, true, winnerName2, true,
                                     loserName1 , true, loserName2 , true)
                  else failWithNewMember loserName2 end
