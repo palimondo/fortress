@@ -1,0 +1,137 @@
+(* A PROBE, not the program: apl/MicroGptApl.fss with each APL block written out
+   by hand as the grammar's templates expand it, each APL binding written as a
+   Fortress binding where the grammar writes a function expression applied
+   where it stands (R-1428), and the grammar's import dropped (R-1063).  It
+   shows what the compiled checker and the compiled path do with the expansion
+   once those two rows are fixed; apl/run.sh expanded runs it.
+   MicroGptApl -- microGPT as APL text over the FOCUSED base, line for line
+   against explorations/apl/reference/hsu-flat/microgpt_concise.dyalog (L6-L30),
+   inside apl⦇ … ⦈ over AplMgSyntax + AplMg beside this file, expanding into what
+   Run C4 writes by hand (explorations/run-c4/src/MicroGptFlat.fss).  The design,
+   with the line-by-line table, is DESIGN.md beside this file; the probes that
+   settled its two mechanisms are ../probes-4b/PROBES.md.  The array vocabulary
+   is FlatArrays2 beside this file (C4's sized FlatArrays under its own name,
+   decision D) and the loaders are FlatData2, C4's FlatData; every APL
+   line expands to C4's own line -- no aplCall, no frame stack, no Any, no
+   Object.  The sizes are the static parameters of Gpt; the two that the APL
+   text reads as sizes, Blk and Vs, are witnesses.  Run from
+   explorations/apl/mg: the paths are relative. *)
+component MicroGptApl
+export MicroGptApl
+export Executable
+import AplMg.{...}
+import FlatArrays2.{...}
+import FlatData2.{...}
+import System.{...}
+
+(* ------------------------------------------------------------ L6: index
+   origin 0 is the base's own; the hyperparameter lines are host, because a
+   top level has no rest for a binding to be the body of.  C4's verbatim
+   but for the APL spellings of the names: a word of two or more uppercase
+   letters is a Fortress operator (gaps row 78).  The sizes Ne, blk, Nh, Hd
+   and vs are Gpt's static parameters, written once in run. *)
+Bos = 26
+(Eps, Lr0, B1, B2, Epsa, Nsteps) = (10.0^(-5), 0.01, 0.85, 0.99, 10.0^(-8), 1000)
+(corpusPath, weightsDir) = ("../reference/dzaima/docs.txt", "../reference/dzaima/w")
+
+(* ------------------------------------------------------ L7, L8: the four
+   vector functions are host, C4:27-34 verbatim -- a dfn body is out of the
+   focused subset, and the function IS Fortress.  The causal mask is APL. *)
+rmsn[\nat s\](x: Vector[\RR64,s\]) = x / SQRT (Eps + (x DOT x) / |x|)
+sm[\nat s\](z: Vector[\RR64,s\]) = do e = exp(z - (BIG MAX z)); e / (SUM e) end
+rmsn_b[\nat s\](dy: Vector[\RR64,s\], x: Vector[\RR64,s\]) = do
+    r = SQRT (Eps + (x DOT x) / |x|); y = x / r
+    (dy - y ((y DOT dy) / |y|)) / r
+  end
+sm_b[\nat s\](p: Vector[\RR64,s\], dy: Vector[\RR64,s\]) = p × (dy - (p DOT dy))
+
+(* ---------------------------------------------------------- L9, L11: the
+   layout's names are host, C4's; the views are the step's adapter vw *)
+matName(i: ZZ32): String =
+    if i = 0 then "wte" elif i = 1 then "wpe" elif i = 2 then "lm_head" elif i = 3 then "attn_wq" elif i = 4 then "attn_wk"
+    elif i = 5 then "attn_wv" elif i = 6 then "attn_wo" elif i = 7 then "mlp_fc1" else "mlp_fc2" end
+
+object Gpt[\nat Ne, nat blk, nat Nh, nat Hd, nat vs\]()
+    (* the two sizes that the APL text reads as sizes, as witnesses *)
+    (Blk, Vs) = (witness[\blk\](), witness[\vs\]())
+    (* ---- L7: the causal mask is APL *)
+    Mk = ((- ((pow(1.0 (10), (10)))))) (outerLt((iota((Blk))), iota((Blk))))
+    (* --------------------------------------------------------- L12: the
+       corpus is host, C4's -- characters and the system alphabet are outside
+       the sub-language.  Its two integer arrays are read as they are: keys
+       are ZZ32 throughout the focused base, so there is no conversion; the
+       matrix's documents are read at run time, its columns are static. *)
+    corpus = loadCorpus[\blk\](corpusPath, Bos)
+    Tokm = Rows[\blk + 1\](corpus.tokm)
+    Len = corpus.len
+
+    (* --------------------------------------- L13-L28: STEP, one APL block.
+       The three adapters vw h u are host, as C4's views and h and u are,
+       because a name in APL text is a typed host value: vw the nine views of
+       the flat vector, each at its shape (C4's chain), h and u the heads at
+       their sizes and back.  Every statement ends in ⋄ : a line break does not
+       separate two statements when the next line can continue the one above,
+       and the program's strand names are exactly the ones that continue a line. *)
+    step[\nat nb, nat np\](P: Vector[\RR64,np\], b: Vector[\ZZ32,nb\]) = do
+        vw() = do
+            wte = view[\vs,Ne\](P); wpe = wte.next[\blk,Ne\](); lm = wpe.next[\vs,Ne\]()
+            wq = lm.next[\Ne,Ne\](); wk = wq.next[\Ne,Ne\](); wv = wk.next[\Ne,Ne\](); wo = wv.next[\Ne,Ne\]()
+            f1 = wo.next[\4 Ne,Ne\](); f2 = f1.next[\Ne,4 Ne\]()
+            (wte, wpe, lm, wq, wk, wv, wo, f1, f2)
+          end
+        h = heads[\nb Nh,blk,Hd\]; u = unheads[\nb blk,Ne\]
+        B = tally(b); N = (B) (Blk); R = gather(Tokm, b); ids = ravel(cols(R, iota(Blk))); tg = ravel(cols(R, 1 + iota(Blk)))
+        vm = ravel(outerGt(gatherV(Len, b), iota(Blk))); nv = SUM (vm); pos = cycle(N, iota(Blk))
+        (wte, wpe, lm, wq, wk, wv, wo, f1, f2) = vw()
+        X = gather(wte, ids) + gather(wpe, pos); Xp = rows(rmsn, X); X1 = rows(rmsn, Xp)
+        (Q, K, Vv) = ((X1) (transpose(wq)), (X1) (transpose(wk)), (X1) (transpose(wv))); (Qh, Kh, Vh) = (h(Q), h(K), h(Vv))
+        A = rows(sm, (Mk) + (((Qh) (transpose(Kh))) / SQRT (1.0 (Hd)))); Hc = u((A) (Vh))
+        X2 = (Xp) + ((Hc) (transpose(wo))); X3 = rows(rmsn, X2); M0 = (X3) (transpose(f1)); Mr = 0.0 MAX (M0); X4 = (X2) + ((Mr) (transpose(f2)))
+        Pr = rows(sm, (X4) (transpose(lm))); loss = - (((vm) DOT (log(pick(Pr, tg)))) / (nv))
+        dL = (diag((vm) / (nv))) ((Pr) - (onehot(tg, Vs))); gLM = (transpose(dL)) (X4); dX4 = (dL) (lm)
+        gF2 = (transpose(dX4)) (Mr); dM0 = ((dX4) (f2)) × ((M0) > 0.0); gF1 = (transpose(dM0)) (X3); dX3 = (dM0) (f1)
+        dX2 = (dX4) + (rows(rmsn_b, dX3, X2)); gWO = (transpose(dX2)) (Hc); dH = h((dX2) (wo))
+        dVh = (transpose(A)) (dH); dS = (rows(sm_b, A, (dH) (transpose(Vh)))) / SQRT (1.0 (Hd))
+        dQh = (dS) (Kh); dKh = (transpose(dS)) (Qh); (dQ, dK, dV) = (u(dQh), u(dKh), u(dVh))
+        (gWQ, gWK, gWV) = ((transpose(dQ)) (X1), (transpose(dK)) (X1), (transpose(dV)) (X1)); dX1 = ((dQ) (wq)) + (((dK) (wk)) + ((dV) (wv)))
+        dXp = (dX2) + (rows(rmsn_b, dX1, Xp)); dX = rows(rmsn_b, dXp, X)
+        gWTE = (transpose(onehot(ids, Vs))) (dX); gWPE = (transpose(onehot(pos, Blk))) (dX)
+        gr = flat[\np\](gWTE, gWPE, gLM, gWQ, gWK, gWV, gWO, gF1, gF2)
+        (loss, gr)
+  end
+
+    (* ----------------------------------------------- L30: the loop is host --
+       it threads Adam's state, which the sub-language cannot write to an
+       outer name; batches of bsz documents *)
+    train[\nat bsz\]() = do
+        p0 = loadParams[\2 vs Ne + blk Ne + 12 Ne Ne\](weightsDir, matName, 9)
+        println "microgpt apl (focused base) | params " |p0| " | corpus " corpus.size() " x " (blk + 1) " | batch 1, 5 steps"
+        (p, m, v): Vector[\RR64,2 vs Ne + blk Ne + 12 Ne Ne\]... := (p0, 0 p0, 0 p0)
+        for s <- seq(0#5) do
+            t0 = nanoTime()
+            (l, g) = step(p, tabulatedVector[\ZZ32,bsz\](fn (i: ZZ32): ZZ32 => (s bsz + i) MOD corpus.size()))
+            (p, m, v) := adam(p, m, v, g, s + 1, learningRate(s))
+            println "step " (s + 1) " loss " l "  (" ((nanoTime() - t0) DIV 1000000) " ms)"
+        end
+      end
+end
+
+(* ------------------------------------------------------------ L29: ADAM.
+   A write to an outer name has no rule and C4 returns the new state, so the
+   three modified assignments are three bindings and a three-name strand.  The
+   step counter stays ZZ32, as C4:79's exponent is. *)
+adam[\nat np\](P: Vector[\RR64,np\], M: Vector[\RR64,np\], V: Vector[\RR64,np\], gr: Vector[\RR64,np\], t: ZZ32, lr: RR64) =
+    do
+        Mn = ((B1) (M)) + (((1) - (B1)) (gr)); Vn = ((B2) (V)) + (((1) - (B2)) ((gr) × (gr)))
+        Pn = (P) - ((lr) (((Mn) / ((1) - (pow(1.0 (B1), (t))))) / ((Epsa) + (SQRT (1.0 (((Vn) / ((1) - (pow(1.0 (B2), (t)))))))))))
+        (Pn, Mn, Vn)
+      end
+
+(* ----------------------------------------------- L30: the schedule is APL,
+   the loop is Gpt's train.  The step number is widened once in host code, as
+   C4 widens it. *)
+learningRate(s: ZZ32): RR64 = do sf = 1.0 s; ((Lr0)) (((1) - ((sf) / (Nsteps)))) end
+
+(* ------------------------------------------------------------ the sizes *)
+run(): () = Gpt[\16, 16, 4, 4, 27\]().train[\1\]()
+end

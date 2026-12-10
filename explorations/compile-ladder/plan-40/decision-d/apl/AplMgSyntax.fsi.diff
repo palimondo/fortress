@@ -1,0 +1,38 @@
+diff --git a/explorations/apl/mg/AplMgSyntax.fsi b/explorations/apl/mg/AplMgSyntax.fsi
+index ee0967ce01..e561fb1628 100644
+--- a/explorations/apl/mg/AplMgSyntax.fsi
++++ b/explorations/apl/mg/AplMgSyntax.fsi
+@@ -114,11 +114,13 @@ grammar AplMgG extends { Expression, Literal, Identifier }
+        shape of every dyadic rule, l:AplAtom GLYPH r:AplE, as in the base. *)
+     AplE :Expr:=
+       (* ---- L28: the whole gradient.  ravel-each, reduce-catenate and mix
+-              over a nine-name strand is C4's varargs flat (FlatArrays.fss:179),
+-              called at MicroGptFlat.fss:71.  It stands first: the strand would
+-              otherwise be eaten by AplTuple. ---- *)
++              over a nine-name strand is C4's varargs flat, at the size of the
++              flat parameter vector, which no argument fixes: np, the host
++              step's static parameter, named here as the templates name the
++              host's functions (C4's step, (loss, flat[\np\](...))).  It
++              stands first: the strand would otherwise be eaten by AplTuple. ---- *)
+         ⊃ , / , ¨ SPACE a:AplTName SPACE b:AplTName SPACE c:AplTName SPACE d:AplTName SPACE f:AplTName SPACE g:AplTName SPACE h:AplTName SPACE i:AplTName SPACE j:AplTName
+-            => <[ flat((a), (b), (c), (d), (f), (g), (h), (i), (j)) ]>
++            => <[ flat[\np\]((a), (b), (c), (d), (f), (g), (h), (i), (j)) ]>
+ 
+       (* ---- L25: the commuted tacit train.  X1 (+.x commute transpose) w is
+               (transpose w) +.x X1, so the rule writes the whole derived
+@@ -132,10 +134,12 @@ grammar AplMgG extends { Expression, Literal, Identifier }
+       | l:AplName SPACE ∘ ( `+ . × ⍉ ) ¨ SPACE a:AplTName SPACE b:AplTName SPACE c:AplTName
+             => <[ (((l)) (transpose((a))), ((l)) (transpose((b))), ((l)) (transpose((c)))) ]>
+ 
+-      (* ---- L14: each over the first nine integers is nine typed calls and a
+-              tuple; MicroGptFlat.fss:53 ---- *)
++      (* ---- L14: each over the first nine integers is the nine views of
++              the flat vector.  They have five shapes, and one function of an
++              index answers one type, so the host adapter gives the nine as
++              one tuple, each view at its shape (C4's chain of views) ---- *)
+       | f:AplFnName ¨ ⍳ 9
+-            => <[ ((f)(0), (f)(1), (f)(2), (f)(3), (f)(4), (f)(5), (f)(6), (f)(7), (f)(8)) ]>
++            => <[ (f)() ]>
+       (* ---- L16, L24: each over a three-name strand is three typed calls;
+               MicroGptFlat.fss:58 and :67 ---- *)
+       | f:AplFnName ¨ SPACE a:AplTName SPACE b:AplTName SPACE c:AplTName
