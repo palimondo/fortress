@@ -207,6 +207,7 @@ tests/RangeEmptyHashRungO.fss	one
 tests/RangeSizeRungO.fss	one
 tests/RangeSubscriptPositions.fss	one
 tests/RangeTupleShiftWalk.fss	one
+tests/RatioReadAtQQWalk.fss	one
 tests/RationalTest.fss	one
 tests/ReplicaTest.fss	one
 tests/SequentialGeneratorMap.fss	one
@@ -215,6 +216,7 @@ tests/SignedAboveSignedRangeWalk.fss	one
 tests/StrToFloatWalk.fss	one
 tests/StridedRange3DShiftWalk.fss	one
 tests/StringConcatenationFamiliesWalk.fss	one
+tests/StringIlkWalk.fss	one
 tests/StringLiteralIdentityWalk.fss	one
 tests/SubscriptAssignTupleIndexWalk.fss	one
 tests/SubscriptedExpr.fss	one
@@ -269,6 +271,7 @@ tests/XXXInferCallArgumentWalk.fss	prelude
 tests/XXXInferThroughBoundWalk.fss	prelude
 tests/XXXInferUntypedLambdaResultWalk.fss	prelude
 tests/XXXInitializerCallReadsLaterMutableWalk.fss	prelude
+tests/XXXListMapPairFunctionWalk.fss	one
 tests/XXXNatSizeExclusionWalk.fss	prelude
 tests/XXXNumeralAtFnExprReturnWalk.fss	one
 tests/XXXNumeralBesideAnyWalk.fss	one
