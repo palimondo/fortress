@@ -5945,3 +5945,28 @@ seq,utc,commit,ledger_rows,ledger_chars,facts_chars,positions_chars,index_chars,
 5943,2026-12-10 02:10:14Z,294810ecb,1397,1031814,525687,122942,439760,1034726,525860,123009,439883,,"fortress-repo: climb batch 39c's landing, the other parts brought in line"
 5944,2026-12-10 02:21:59Z,662546d0a,1397,1031814,525687,122942,439760,1034726,525860,123009,439883,,fortress-repo: the cold read of climb batch 39c's landing
 5945,2026-12-10 02:44:03Z,2fd8502ef,1397,1031814,525687,122942,439760,1034726,525860,123009,439883,,"Climb batch 39c's skill update after its landing: the writer's tasks and reports, the cold read, and the orientation upd"
+5946,2026-12-10 02:45:35Z,079b10e2a,1397,1031814,525687,122942,439760,1034726,525860,123009,439883,,"Revival page: where it stands at the landing of climb batch 39c, the record chart regenerated"
+5947,2026-12-10 02:46:21Z,3c5d08e30,1397,1031814,525687,122942,439760,1034726,525860,123009,439883,,After climb batch 39c's landing: the orientation's regression key and questions as the update left them; the page of for
+5948,2026-12-10 02:46:38Z,45c215c78,1399,1033490,525687,122942,439760,1036402,525860,123009,439883,,"Merge run 4's preparation (prep-39d-2026-12-10): the ladder after run 3, R-1399 and R-1400, run 4's amendment and Fable'"
+5949,2026-12-10 02:46:53Z,4fda056c1,1399,1033490,525687,122942,439760,1036402,525860,123009,439883,,"Climb batch workflow: run 4's block spliced (const BATCH = '39d', rungs E, C, H, A), from the record as amended and chec"
+5950,2026-12-10 02:47:10Z,7c155bac4,1399,1033490,525687,122942,439760,1036402,525860,123009,439883,,Merge branch 'plan-40-2026-12-10'
+5951,2026-12-10 02:47:23Z,0a87a54be,1399,1033490,525687,122942,440409,1036402,525860,123009,440532,,INDEX: climb batch 40's record and its Fable check
+5952,2026-12-10 02:48:49Z,1d541ce4f,1399,1033490,525687,122942,440409,1036402,525860,123009,440532,,"Boot note: run 4 runs; run 3 recorded; climb batch 40 planned, checked and merged"
+5953,2026-12-10 02:51:09Z,965c2e30e,1399,1033490,525687,122942,440409,1036402,525860,123009,440532,,"PLAN: climb batch 40's plan applied while run 4 runs: ""Next."" names climb batch 40's run 1; phase 4's step 2 gains its s"
+5954,2026-12-10 02:53:57Z,b307688b5,1401,1035436,525687,122942,440409,1038392,525860,123009,440532,,File rows R-1401 and R-1402 (climb batch 40's drafts D-1 and D-2) and write their numbers into the batch's record
+5955,2026-12-10 06:12:03Z,cf04c3bed,1404,1038514,528509,122942,440409,1041470,528682,123009,440532,,"Compiled finally clauses run on every way out, a late exit throws LabelException, and dispatch tests take one order"
+5956,2026-12-10 06:14:01Z,4068ffc2a,1407,1041806,530658,122942,440409,1044762,530831,123009,440532,,"The checker builds the triage's answers on declarations: value parameters with the header, numeral types, number types a"
+5957,2026-12-10 06:17:04Z,7e658f5af,1411,1046089,533141,122942,440409,1049043,533314,123009,440532,,"Walk refuses a Maybe as an if clause, passes exits through catch clauses to their own evaluation, and refuses abstract c"
+5958,2026-12-10 06:19:16Z,4fb4cbd29,1417,1052134,535883,122942,440409,1055096,536056,123009,440532,,"The specification states the export rule for a bodiless method, the dispatch instance of the selected declaration, a typ"
+5959,2026-12-10 06:30:38Z,055b881ef,1417,1042117,535883,122942,440409,1045111,536056,123009,440532,,Close the rows climb batch 39d fixed
+5960,2026-12-10 07:03:26Z,358f9dbc8,1417,1042117,535883,122942,440409,1045111,536056,123009,440532,,"Respell the tennisRanking demo's if clauses on a Maybe with holds, which walk now requires"
+5961,2026-12-10 07:04:11Z,1678964ca,1417,1042117,535883,122942,440409,1045111,536056,123009,440532,,"Climb batch 39d's record: the rungs' order and commits, the rows and entries written, the merged tree's tests, demos and"
+5962,2026-12-10 08:11:53Z,d9bda7bbb,1418,1043207,535883,122942,440409,1046204,536056,123009,440532,,Fold the review's corrections
+5963,2026-12-10 08:17:57Z,f7f7f7edc,1418,1043207,535885,122942,440409,1046204,536058,123009,440532,batch 39d,Record the gate's tables and the microGPT walk check
+5964,2026-12-10 08:46:42Z,2e30118be,1418,1043207,535885,122942,442171,1046204,536058,123009,442294,,"Climb batch 39d's post-batch review: R-996's dispatch and forwarder orders met at his word, three byte orders left with "
+5965,2026-12-10 09:52:00Z,aca91d101,1418,1043550,539035,122942,442171,1046547,539208,123009,442294,,"Climb batch 39d's record landing: FACTS and rows 996, 1064 and 1067 brought in line with run 4, F-471 merged into F-294,"
+5966,2026-12-10 09:52:00Z,f29a4c391,1418,1043550,539035,122942,442171,1046547,539208,123009,442294,,"Climb batch 39d's record landing: PLAN, PLAN-history and the review queue routed after run 4, items 651 and 652 filed, a"
+5967,2026-12-10 10:34:29Z,6d7a31f51,1418,1043550,539035,122942,442171,1046547,539208,123009,442294,,"fortress-repo: climb batch 39d's landing, the orientation update installed"
+5968,2026-12-10 10:35:38Z,5151dc396,1418,1043550,539035,122942,442171,1046547,539208,123009,442294,,"fortress-repo: climb batch 39d's landing, compiler.md and interpreter.md brought in line"
+5969,2026-12-10 10:44:35Z,04687673d,1418,1043550,539035,122942,442171,1046547,539208,123009,442294,,fortress-repo: the cold read of climb batch 39d's landing
+5970,2026-12-10 10:56:01Z,89a6f0dd5,1418,1043550,539035,122942,442171,1046547,539208,123009,442294,,"Climb batch 39d's skill update after its landing: the writer's tasks and reports, the cold read, and the orientation upd"

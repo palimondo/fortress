@@ -126,7 +126,7 @@ A reading is one interpretation of a rule where the specification's text allows 
 A script rewrites the block below at each landing, from the plan and the gate. The rest of the page changes when a phase ends; it was last brought up to date on 23 November, at batch 35b.
 
 <!-- stand:begin -->
-**Where it stands, at the landing of batch 39c on 9 December 2026**
+**Where it stands, at the landing of batch 39d on 10 December 2026**
 
 - **Phase:** 4 of 6, which ends with the switch-over, since 30 October.
 - **Checker count:** 0.
@@ -134,7 +134,7 @@ A script rewrites the block below at each landing, from the plan and the gate. T
 - **Native bindings that both implementations can call:** 373 of 401.
 - **microGPT under the interpreter:** the flat program, the APL program and the Fable form of C5 pass the quick check.
 - **microGPT on the compiler:** the three programs stop at names that only the library declares, until the switch-over.
-- **Next:** batch 39d, the fourth run of batch 39.
+- **Next:** batch 40, once the curator approves it.
 <!-- stand:end -->
 
 ## 5. What happened
