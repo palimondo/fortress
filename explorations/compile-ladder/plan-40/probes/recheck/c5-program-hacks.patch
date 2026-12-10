@@ -1,0 +1,99 @@
+--- a/ArrayAlgebra.fsi	2026-12-09 23:58:33.545782564 +0000
++++ b/ArrayAlgebra.fsi	2026-12-09 23:59:15.462444080 +0000
+@@ -57,16 +57,17 @@
+ object Blocks⟦nat p, nat r, nat c⟧(m: Matrix⟦RR64,p r,c⟧)
+     opr +(self, b: Blocks⟦p,r,c⟧): Blocks⟦p,r,c⟧
+     opr /(self, x: RR64): Blocks⟦p,r,c⟧
+-    opr juxtaposition⟦nat e⟧(self, b: Blocks⟦p,c,e⟧): Blocks⟦p,r,e⟧
+     opr (self)^T: Blocks⟦p,c,r⟧
+     whole⟦nat a, nat w⟧(): Matrix⟦RR64,a,w⟧
+ end
++opr juxtaposition⟦nat p, nat r, nat c, nat e⟧(a: Blocks⟦p,r,c⟧, b: Blocks⟦p,c,e⟧): Blocks⟦p,r,e⟧
+ blocks⟦nat p, nat r, nat c⟧(a: Array⟦RR64,(ZZ32,ZZ32)⟧): Blocks⟦p,r,c⟧
+ rows⟦nat p, nat r, nat c⟧(f: Vector⟦RR64,c⟧ → Vector⟦RR64,c⟧, a: Blocks⟦p,r,c⟧): Blocks⟦p,r,c⟧
+ rows⟦nat p, nat r, nat c⟧(f: (Vector⟦RR64,c⟧, Vector⟦RR64,c⟧) → Vector⟦RR64,c⟧, a: Blocks⟦p,r,c⟧, b: Blocks⟦p,r,c⟧): Blocks⟦p,r,c⟧
+ 
+ (** The elements of the matrices, row by row and in order, as one vector of
+     size s. **)
++flat⟦nat s⟧(m1: Array⟦RR64,(ZZ32,ZZ32)⟧, m2: Array⟦RR64,(ZZ32,ZZ32)⟧, m3: Array⟦RR64,(ZZ32,ZZ32)⟧, m4: Array⟦RR64,(ZZ32,ZZ32)⟧, m5: Array⟦RR64,(ZZ32,ZZ32)⟧, m6: Array⟦RR64,(ZZ32,ZZ32)⟧, m7: Array⟦RR64,(ZZ32,ZZ32)⟧, m8: Array⟦RR64,(ZZ32,ZZ32)⟧, m9: Array⟦RR64,(ZZ32,ZZ32)⟧): Vector⟦RR64,s⟧
+ flat⟦nat s⟧(ms: Array⟦RR64,(ZZ32,ZZ32)⟧...): Vector⟦RR64,s⟧
+ 
+ (** The row lift: row i of a matrix, f of every row, and f of every pair of
+--- a/ArrayAlgebra.fss	2026-12-09 23:58:33.545814703 +0000
++++ b/ArrayAlgebra.fss	2026-12-09 23:59:15.462234468 +0000
+@@ -24,7 +24,7 @@
+ exp⟦nat n⟧(a: Vector⟦RR64,n⟧): Vector⟦RR64,n⟧ = each(fn e ⇒ exp e, a)
+ log⟦nat n⟧(a: Vector⟦RR64,n⟧): Vector⟦RR64,n⟧ = each(fn e ⇒ log e, a)
+ signum(x: RR64): RR64 = if x > 0 then 1 elif x < 0 then -1 else x end
+-signum⟦nat r, nat c⟧(a: Matrix⟦RR64,r,c⟧): Matrix⟦RR64,r,c⟧ = each(signum, a)
++signum⟦nat r, nat c⟧(a: Matrix⟦RR64,r,c⟧): Matrix⟦RR64,r,c⟧ = each(fn (e: RR64): RR64 ⇒ signum(e), a)  (* PROBE: R-448 *)
+ 
+ (* ------------------------------------- matrices that are read, not stored -- *)
+ trait ReadOnly⟦nat r, nat c⟧ extends Matrix⟦RR64,r,c⟧
+@@ -59,13 +59,14 @@
+ object Blocks⟦nat p, nat r, nat c⟧(m: Matrix⟦RR64,p r,c⟧)
+     opr +(self, b: Blocks⟦p,r,c⟧): Blocks⟦p,r,c⟧ = Blocks⟦p,r,c⟧(m + b.m)
+     opr /(self, x: RR64): Blocks⟦p,r,c⟧ = Blocks⟦p,r,c⟧(m / x)
+-    opr juxtaposition⟦nat e⟧(self, b: Blocks⟦p,c,e⟧): Blocks⟦p,r,e⟧ = Blocks⟦p,r,e⟧(tabulatedMatrix⟦RR64,p r,e⟧(fn (i, j) ⇒
+-        do s: RR64 := 0; for l ← seq(0#c) do s += m[i,l] b.m[(i ÷ r) c + l, j] end; s end))
+     opr (self)^T: Blocks⟦p,c,r⟧ = Blocks⟦p,c,r⟧(tabulatedMatrix⟦RR64,p c,r⟧(fn (i, j) ⇒ m[(i ÷ c) r + j, i MOD c]))
+     (* the blocks side by side, w ÷ c to a row of blocks, as one matrix of a by w *)
+     whole⟦nat a, nat w⟧(): Matrix⟦RR64,a,w⟧ =
+         tabulatedMatrix⟦RR64,a,w⟧(fn (i, j) ⇒ m[((i ÷ r) (w ÷ c) + j ÷ c) r + (i MOD r), j MOD c])
+ end
++(* PROBE: the product at top level, past the generic object's generic functional method *)
++opr juxtaposition⟦nat p, nat r, nat c, nat e⟧(a: Blocks⟦p,r,c⟧, b: Blocks⟦p,c,e⟧): Blocks⟦p,r,e⟧ = Blocks⟦p,r,e⟧(tabulatedMatrix⟦RR64,p r,e⟧(fn (i, j) ⇒
++        do s: RR64 := 0; for l ← seq(0#c) do s += a.m[i,l] b.m[(i ÷ r) c + l, j] end; s end))
+ (* the blocks of r by c of a matrix, row of blocks by row of blocks *)
+ blocks⟦nat p, nat r, nat c⟧(a: Array⟦RR64,(ZZ32,ZZ32)⟧): Blocks⟦p,r,c⟧ = do
+     (_, w) = a.bounds.upper; q = (w + 1) ÷ c
+@@ -77,6 +78,22 @@
+ 
+ (* ------------------------------------------------------- rearrangement ---- *)
+ (* the matrices' elements, row by row and in order, as one vector of size s *)
++(* PROBE: nine parameters, past R-1279 at the varargs of matrices, and index loops, past R-1300 at seq(m) *)
++flat⟦nat s⟧(m1: Array⟦RR64,(ZZ32,ZZ32)⟧, m2: Array⟦RR64,(ZZ32,ZZ32)⟧, m3: Array⟦RR64,(ZZ32,ZZ32)⟧, m4: Array⟦RR64,(ZZ32,ZZ32)⟧, m5: Array⟦RR64,(ZZ32,ZZ32)⟧, m6: Array⟦RR64,(ZZ32,ZZ32)⟧, m7: Array⟦RR64,(ZZ32,ZZ32)⟧, m8: Array⟦RR64,(ZZ32,ZZ32)⟧, m9: Array⟦RR64,(ZZ32,ZZ32)⟧): Vector⟦RR64,s⟧ = do
++    out = vector⟦RR64,s⟧()
++    i: ZZ32 := 0
++    do (u, w) = m1.bounds.upper; for a ← seq(0#(u + 1)), b ← seq(0#(w + 1)) do out[i] := m1[a,b]; i += 1 end end
++    do (u, w) = m2.bounds.upper; for a ← seq(0#(u + 1)), b ← seq(0#(w + 1)) do out[i] := m2[a,b]; i += 1 end end
++    do (u, w) = m3.bounds.upper; for a ← seq(0#(u + 1)), b ← seq(0#(w + 1)) do out[i] := m3[a,b]; i += 1 end end
++    do (u, w) = m4.bounds.upper; for a ← seq(0#(u + 1)), b ← seq(0#(w + 1)) do out[i] := m4[a,b]; i += 1 end end
++    do (u, w) = m5.bounds.upper; for a ← seq(0#(u + 1)), b ← seq(0#(w + 1)) do out[i] := m5[a,b]; i += 1 end end
++    do (u, w) = m6.bounds.upper; for a ← seq(0#(u + 1)), b ← seq(0#(w + 1)) do out[i] := m6[a,b]; i += 1 end end
++    do (u, w) = m7.bounds.upper; for a ← seq(0#(u + 1)), b ← seq(0#(w + 1)) do out[i] := m7[a,b]; i += 1 end end
++    do (u, w) = m8.bounds.upper; for a ← seq(0#(u + 1)), b ← seq(0#(w + 1)) do out[i] := m8[a,b]; i += 1 end end
++    do (u, w) = m9.bounds.upper; for a ← seq(0#(u + 1)), b ← seq(0#(w + 1)) do out[i] := m9[a,b]; i += 1 end end
++    assert(i = s, "flat: the matrices hold s elements")
++    out
++  end
+ flat⟦nat s⟧(ms: Array⟦RR64,(ZZ32,ZZ32)⟧...): Vector⟦RR64,s⟧ = do
+     out = vector⟦RR64,s⟧()
+     i: ZZ32 := 0
+--- a/MicroGptData.fss	2026-12-09 23:58:33.545888352 +0000
++++ b/MicroGptData.fss	2026-12-09 23:56:31.853200730 +0000
+@@ -10,7 +10,11 @@
+ import FlatString.FlatString
+ import List.{...}
+ 
+-lines(path: String): List⟦String⟧ = ⟨ l | l ← seq(FileReadStream(path).lines()) ⟩
++lines(path: String): List⟦String⟧ = do  (* PROBE: R-1352, the comprehension's unwrapping *)
++    out: List⟦String⟧ := emptyList⟦String⟧()
++    for l ← seq(FileReadStream(path).lines()) do out := out.addRight(l) end
++    out
++  end
+ (* the number that a text denotes, rounded once; APL writes ¯ for the minus *)
+ float(s: FlatString): RR64 = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleDoubleArith.parseDouble")
+ num(w: String): RR64 = typecase w.asFlatString of
+@@ -22,7 +26,10 @@
+     k: ZZ32 := 0
+     for f ← seq(names), l ← seq(lines(dir "/" f ".txt")) do
+         w: String := l
+-        while i ← w.indexOf(' ') do θ[k] := num(w[0#i]); k += 1; w := w[(i + 1):] end
++        go: Boolean := true  (* PROBE: the while binding crashes the checker *)
++        while go do
++            if i ← w.indexOf(' ') then θ[k] := num(w[0#i]); k += 1; w := w[(i + 1):] else go := false end
++        end
+         θ[k] := num(w); k += 1
+     end
+     assert(k = s, "load: the files hold s numbers")

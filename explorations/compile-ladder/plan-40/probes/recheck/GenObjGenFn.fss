@@ -1,0 +1,13 @@
+(* a generic object's own generic functional method by name, compiled *)
+component GenObjGenFn
+export Executable
+object Bx[\nat p, nat r\](v: ZZ32)
+    glue[\nat e\](self, b: Bx[\r,e\]): Bx[\p,e\] = Bx[\p,e\](v + b.v)
+end
+run(): () = do
+    a = Bx[\2,3\](1)
+    b = Bx[\3,4\](2)
+    c = glue(a, b)
+    println "v " c.v
+  end
+end

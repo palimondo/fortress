@@ -1,0 +1,10 @@
+(* a while clause that binds a generator's value, compiled *)
+component WhileBindCompiled
+export Executable
+run(): () = do
+    w: String := "ab cd ef"
+    k: ZZ32 := 0
+    while i <- w.indexOf(' ') do k += 1; w := w[(i + 1):] end
+    println "k " k " w " w
+  end
+end

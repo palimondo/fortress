@@ -1,0 +1,10 @@
+(* seq over a matrix's elements, compiled on the one library *)
+component MatrixSeq
+export Executable
+run(): () = do
+    m = matrix[\RR64,2,3\]().fill(1.5)
+    s: RR64 := 0.0
+    for e <- seq(m) do s := s + e end
+    println "s " s
+  end
+end

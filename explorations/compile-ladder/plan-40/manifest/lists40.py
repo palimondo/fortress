@@ -1,0 +1,270 @@
+# The briefing and checks lists of climb batch 40's rungs (CLIMB-BATCH-40.md, section 1, "The manifest, rung by
+# rung"), for the batch workflow (explorations/coordinator/climb-batch-workflow.md, "The manifest and the scatter"),
+# made from plan-39/manifest/lists39.py: each list holds what the rung's section cites, the decisions, the ledger
+# rows, the facts that name them, the probes' sections and the code they rest on, and no process position or harness
+# fact, which the brief's role text and the fortress-repo skill carry. POSITIONS and FACTS entries are keyed by their
+# numbers. Each briefing entry is its facts-extract.sh key, one line on why it is there, and CHECK where the record
+# marks it (check): the checks list, read by the skeptic, a repair round and a judge, is those keys in order. No key
+# holds a backslash, a backtick, a dollar sign or a double quote, which the script refuses; facts-extract matches a
+# heading without its backticks.
+# The record's two runs (section 6, "The generator"): run 1, climb batch 40, the rungs F, R, Y and M; run 2, climb
+# batch 40b, the rungs D, C, N and W, written on run 1's landed tree (RUNS; gen40.py and check40.js take --run).
+# The keys are each rung's briefing bullets in section 1, in their order, each as the record writes it, its backticks
+# dropped and REC, SPEC and SRC spelled out as section 1's opening paragraph gives them, each with the record's
+# reason, its backticks dropped and its first letter capitalized but where it opens with a code name; a check is
+# marked on its entry. The forks: the record's one forks key, REC "Forks the batch takes", section 3's forks whole,
+# in every briefing once, as a check; M also reads REC "The consequential fork", fork M1.
+# KEY_FIXES: a key of the record that this file holds in another form, each with the reason; check40.js reads the
+# record's key through it. None in this record: no key of section 1 holds a backtick, a backslash or a double quote.
+# The lists of run 2 are read again on run 1's landed tree before its launch (the record's section 6, "Before the
+# launch").
+# lists(ids) gives the lists of the rungs ids; LISTS and REASONS are lists(IDS).
+# `python3 -B lists40.py [--run 1|2]` checks every key with facts-extract.sh --check (each must match exactly one
+# place) and every reason's form, in $FORTRESS_HOME (this checkout by default), for the rungs of that run, or of both
+# runs without --run, and prints the bytes of each rung's forks key; it is run again on the tree the batch is cut from.
+import os
+SRC = 'ProjectFortress/src/com/sun/fortress/'
+REC = "doc:explorations/coordinator/CLIMB-BATCH-40.md#"
+SPEC = "doc:Specification/"
+_ROOT = os.environ.get('FORTRESS_HOME', os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../..')))
+CHECK = True
+# The record's one forks key, section 3's "Forks the batch takes" whole, which every rung reads.
+FORKS_SECTION = REC + 'Forks the batch takes'
+
+F_BRIEFING = [
+  ('ledger:448', "An overloaded function used as a value, met in C5's ArrayAlgebra at each(signum, a), which closes.", CHECK),
+  ('ledger:564', "A trait's generic functional method inherited by an object, the trait form of draft D-2, which closes where D-2's fix cures it.", CHECK),
+  ('ledger:594', "A generic functional method whose self is not first, run once after D-2's fix."),
+  ('ledger:565', "A generic trait's functional method whose wrapper class is written twice, run once after D-2's fix."),
+  ('P-180', 'A defect fixed as the work goes, and its workaround dropped.'),
+  (SPEC + 'basic/functions.tex#Function Applications', "A function's name as a value and as an applied function."),
+  (SPEC + 'basic/traits.tex#Method Declarations', 'A functional method declared in a trait or an object, with static parameters of its own.', CHECK),
+  ('code:' + SRC + 'compiler/codegen/CodeGen.java#public void forFnRef(FnRef x) {', "R-448's site; its non-generic branch chooses the overload set's signature.", CHECK),
+  ("doc:explorations/compile-ladder/plan-40/rows-to-file.md#D-2: a generic object's own generic functional method dies compiled", 'Draft D-2, its two small programs and their runs.', CHECK),
+  ("doc:explorations/compile-ladder/plan-40/probes/recheck/notes.md#2. C5's walls, in the order met", 'Where C5 meets R-448 and D-2, with the stacks.', CHECK),
+  (FORKS_SECTION, 'The defaults you build.', CHECK),
+]
+
+R_BRIEFING = [
+  ('ledger:1279', "A class made from a tuple's run-time type named ConcreteTuple, met at C5's flat, which closes.", CHECK),
+  ('ledger:1371', "Array at a tuple element type and an opened size, named at the tuple's run-time descriptor, run once after R-1279's fix.", CHECK),
+  ('ledger:1388', 'The compiled ilk of a string literal and of a rational, which closes.', CHECK),
+  ('ledger:1354', "An inherited generic arm beside an object's own plain method, which closes where small."),
+  ('ledger:1368', "A dotted call at a pair's elements on a generic trait, which closes where small."),
+  ('ledger:1300', "The RTTI's lazyInit at a tuple static argument, traced here and fixed in run 2."),
+  ('P-180', 'A defect fixed as the work goes, and its workaround dropped.'),
+  ('P-41', 'A size travels as a descriptor, which the names you repair carry.'),
+  (SPEC + 'basic/types-vals-vars.tex#Tuple Types', "A tuple type is its elements' types, whatever class carries it."),
+  ('code:' + SRC + 'compiler/runtimeValues/TupleRTTI.java#public String className() {', "The name that a tuple's run-time descriptor gives, ConcreteTuple.", CHECK),
+  ('code:' + SRC + 'runtimeSystem/RTHelpers.java#static Object loadClosureClass(long l, BAlongTree t,', "Where a dispatcher's closure class is named from the static arguments it infers.", CHECK),
+  ('doc:explorations/compile-ladder/plan-40/probes/rehearsal/REPORT.md#Wall 7: a tuple named ConcreteTuple from its run-time type (R-1279)', 'R-1279 met on C5 and its one-line hack.', CHECK),
+  ("doc:explorations/compile-ladder/plan-40/probes/rehearsal/REPORT.md#Wall 8: R-1300 on the library's own CompactFullRange2D", 'What stood behind R-1279 at seq(m), and the lazyInit handler read in the code.'),
+  (FORKS_SECTION, 'The defaults you build.', CHECK),
+]
+
+Y_BRIEFING = [
+  ('ledger:1172', "File's api against FileSupport's, the loaders' wall, which closes with the six causes behind it.", CHECK),
+  ('ledger:1352', "A compiled list comprehension's unwrapping, met by C5's lines, which closes.", CHECK),
+  ('ledger:1383', "SimpleMappedIndexed's two reverse getters at no meet, which closes where small."),
+  ('ledger:1342', 'The scalar extension at a Vector losing its size; its Vector half closes here.'),
+  ('ledger:1356', "A Matrix at a program's own number type raising CastError; traced first, closed where small."),
+  ('ledger:1377', 'A walk test that the static rules refuse, respelled.'),
+  ('ledger:1397', 'A walk test that the static rules refuse, respelled.'),
+  ('ledger:1398', 'A walk test that the static rules refuse at seven calls, respelled.'),
+  ('ledger:1360', "Walk's getter called with parentheses, which FileSupport's ten sites relied on; walk's fix is run 2's rung W."),
+  ('P-27', 'A form that the library has for one rank or sibling and lacks for another goes into the library, in its own way.'),
+  ('P-33', 'A component outside the distance is cleared before the first program that needs it.', CHECK),
+  ('P-48', 'A type parameter that a call does not fix takes its bound, so a singleton made by a plain function is at Any.', CHECK),
+  ('P-180', 'A defect fixed as the work goes, and its workaround dropped.'),
+  ('F-290', "The checker's counts of File and FileSupport, which your fix brings to 0."),
+  ('doc:explorations/compile-ladder/plan-40/probes/loaders/REPORT.md#3. The causes', "The seven causes of File's and FileSupport's errors, each by file and line.", CHECK),
+  ('doc:explorations/compile-ladder/plan-40/probes/loaders/REPORT.md#4. The fix', "The prototype's fix of each cause, in the library's own way.", CHECK),
+  ('code:Library/CovariantCollection.fss#CVSingleton(a:Any): AnyCovColl = Singleton(a)', "R-1352's site, the plain singleton that the comprehension uses.", CHECK),
+  (SPEC + 'basic/expressions/comprehensions.tex#Comprehensions', 'What a list comprehension gives.'),
+  (FORKS_SECTION, 'The defaults you build.', CHECK),
+]
+
+M_BRIEFING = [
+  ('doc:explorations/compile-ladder/plan-40/rows-to-file.md#D-1: a while clause that binds crashes the checker', 'Draft D-1, its site in the desugaring and in the checker, and its run.', CHECK),
+  ('code:' + SRC + 'nodes_util/ExprFactory.java#public static While makeWhile(Span sp, Expr cond) {', "The node factory that writes the while's do of no block.", CHECK),
+  ('code:' + SRC + 'scala_src/typechecker/impls/Misc.scala#case SDo(SExprInfo(span,parenthesized,_), fronts) => {', "The checker's do case, which reads the last block."),
+  (SPEC + 'basic/expressions/while.tex#While Loops', "A while loop whose clause binds a generator's value."),
+  ('P-87', "The model's text is the notation, and the vocabulary is repaired around it.", CHECK),
+  ('P-156', "An indexed type's index parameter is bounded by Index.", CHECK),
+  ('F-58', "C4's sites under the checker, by file and cause.", CHECK),
+  ('P-180', 'A defect fixed as the work goes, and its workaround dropped.'),
+  ("doc:explorations/compile-ladder/plan-40/probes/recheck/notes.md#4. The checker's sites (F-58's command)", "The three programs' sites on the base, by file, line and cause.", CHECK),
+  ('doc:explorations/compile-ladder/plan-40/model-diff.md#1. Lines that need the curator whichever way fork M1 goes', "The loaders' parseRow, a model line that you do not change.", CHECK),
+  ("doc:explorations/compile-ladder/plan-40/model-diff.md#2. Lines that need the curator only under fork M1's other way", "The models' sites that fork M1's default clears in the vocabularies."),
+  ("doc:explorations/compile-ladder/plan-39/probes/static-hyperparameters/REPORT.md#3. C4's step in this route", "The four repairs of C4's vocabulary sites that an earlier probe made in a copy."),
+  (REC + 'The consequential fork', 'Fork M1, the way you build and the other way.', CHECK),
+  (FORKS_SECTION, 'The defaults you build.', CHECK),
+]
+
+D_BRIEFING = [
+  ('ledger:1300', "A generic dispatch at a tuple static argument dying in the object's lazyInit, the last wall of C5, which closes.", CHECK),
+  ('ledger:1357', "A payload object's class without its traits' bridges, a String read through Indexed, which closes.", CHECK),
+  ('ledger:1353', "A dispatch method's generic arm whose member's one parameter is a pair, which closes.", CHECK),
+  ('ledger:1369', 'A value that a call returns at a size it opens, which closes where small.'),
+  ('ledger:1212', 'Two generic declarations whose type parameters share a name stopping on a duplicate jar entry, which closes where small.'),
+  ('ledger:1389', "An object's two generic methods that differ only in where bounds writing one closure table twice, which closes where small."),
+  ('P-180', 'A defect fixed as the work goes, and its workaround dropped.'),
+  ('P-41', "A size travels as a descriptor, which an opened size's value carries."),
+  (SPEC + 'basic/overloading.tex#Overloading Resolution', 'The declaration that a generic dispatch runs.'),
+  ("doc:explorations/compile-ladder/plan-40/probes/rehearsal/REPORT.md#Wall 8: R-1300 on the library's own CompactFullRange2D", 'R-1300 on C5 and the lazyInit handler read in the code.', CHECK),
+  ("doc:explorations/compile-ladder/plan-40/probes/recheck/notes.md#2. C5's walls, in the order met", "C5's walls in order, the one you remove last.", CHECK),
+  (FORKS_SECTION, 'The defaults you build.', CHECK),
+]
+
+C_BRIEFING = [
+  ('ledger:1382', 'The Meet Rule for dotted methods unread where one declaration takes a tuple, which closes.', CHECK),
+  ('ledger:1391', "A self-typed trait's dotted method ordered by its self type, which closes.", CHECK),
+  ('ledger:1395', 'A where-bounded generic method that implements an abstract one; its checker half closes.', CHECK),
+  ('ledger:1366', "The checker's crash comparing a declaration with an opr static parameter, which closes."),
+  ('ledger:1264', "The export check's leniency at an overload that the api does not export, which closes where small."),
+  ('P-157', 'How the checker reads exclusion and the self type in its overloading check.', CHECK),
+  ('P-151', "The where forms that are built, the method's condition among them."),
+  ('P-180', 'A defect fixed as the work goes, and its workaround dropped.'),
+  (SPEC + 'advanced/overloading.tex#Meet Rule', "The rule that R-1382's pair breaks.", CHECK),
+  (SPEC + 'basic/traits.tex#Method Declarations', "A method that implements an abstract one, and a getter's form."),
+  ('doc:explorations/reviews/batch-39c-review.md#compiler_tests/BridgeTieByPlaceCompiled, judged against P-102, P-103 and P-180', "Why the bridge tie's test becomes a test of R-1382's refusal.", CHECK),
+  (FORKS_SECTION, 'The defaults you build.', CHECK),
+]
+
+N_BRIEFING = [
+  ('ledger:1373', 'A numeral kept at its own type in an untyped join beside a value of another type, which closes.', CHECK),
+  ('ledger:1381', 'A numeral through a generic identity into a declared type its default does not coerce into, which closes.', CHECK),
+  ('ledger:1380', 'The order on pairs whose elements are numerals of two defaults, which closes.', CHECK),
+  ('ledger:1374', 'A folded quotient of integer numerals at a float type as an argument, which closes.'),
+  ('ledger:1375', 'A folded negative constant with a radix point at RR32, which closes.'),
+  ('ledger:1378', "A numerals' array literal at a wider element type, which closes."),
+  ('ledger:1379', 'A generic call at a tuple parameter with a ZZ32 and a ZZ64, which closes.'),
+  ('ledger:1362', "A generic function given where a generic object's functional method takes a function of its size, which closes where small."),
+  ('ledger:1370', 'A call that opens a size as a juxtaposition operand, which closes where small.'),
+  ('ledger:1372', 'An unreachable typecase tuple clause reported at a span outside the program, which closes.'),
+  ('ledger:1396', 'A numeral refused as ambiguous between a declaration its default fits and one it does not, which closes where small.'),
+  ('ledger:1390', 'A sized declaration passed over to one that only a coercion makes applicable, which closes where small.'),
+  ('P-173', 'A numeral converts where it stands, and an expression of numerals alone folds exactly.', CHECK),
+  ('P-48', 'A type parameter that a call does not fix takes its bound, narrowed by the expected type.'),
+  ('P-51', "A call written as another call's argument takes each declaration's parameter type as its expected type."),
+  ('P-180', 'A defect fixed as the work goes, and its workaround dropped.'),
+  (SPEC + 'basic/inference.tex#The Static Arguments of a Call', "How a call's static arguments and its numerals meet.", CHECK),
+  (FORKS_SECTION, 'The defaults you build.', CHECK),
+]
+
+W_BRIEFING = [
+  ('ledger:1385', 'A top-level function more specific than a functional method loading under walk, which closes.', CHECK),
+  ('ledger:1386', 'A written static argument of two generic functions that differ in bounds refused at the call, which closes.', CHECK),
+  ('ledger:1367', 'A plain declaration run over a more specific bool or opr generic one, which closes where small.', CHECK),
+  ('ledger:1392', 'Two generic declarations that overlap through an F-bound loading, which closes where small.'),
+  ('ledger:1393', "A generic functional method's own where condition unread at a call, which closes where small."),
+  ('ledger:1394', 'An object that redeclares a generic method without its where clause loading, which closes where small.'),
+  ('ledger:1360', 'A getter called with parentheses answering its value, which closes.', CHECK),
+  ('ledger:1361', "A generic object's extends clause with size arithmetic refused at load, which closes where small."),
+  ('ledger:1376', 'A folded constant that rounds to an infinity at RR64, which closes.'),
+  ('ledger:1399', 'A folded quotient of integer numerals not converted at a float parameter, which closes.'),
+  ('ledger:1384', "A numeral as a function expression's body not converted at its declared return type, which closes where small."),
+  ('ledger:1400', "An untyped join of an integer numeral and a folded quotient taken at the integer's default, which closes where small."),
+  ('ledger:1395', 'A where-bounded generic method refused where it implements an abstract one; its walk half closes where small.'),
+  ('P-45', 'Overloads may differ in their static parameters, read by declared domains.', CHECK),
+  ('P-151', "The where forms that are built, and the method's condition checked at the call."),
+  ('P-173', 'A numeral converts where it stands, and its folded constant as a numeral does.'),
+  ('P-180', 'A defect fixed as the work goes, and its workaround dropped.'),
+  (SPEC + 'basic/overloading.tex#Overloading Resolution', 'The declaration that a call runs.', CHECK),
+  (FORKS_SECTION, 'The defaults you build.', CHECK),
+]
+
+KEY_FIXES = {}
+
+RUNS = {'1': ('F', 'R', 'Y', 'M'), '2': ('D', 'C', 'N', 'W')}
+ORDER = RUNS['1'] + RUNS['2']
+_B = {'F': F_BRIEFING, 'R': R_BRIEFING, 'Y': Y_BRIEFING, 'M': M_BRIEFING, 'D': D_BRIEFING, 'C': C_BRIEFING, 'N': N_BRIEFING,
+      'W': W_BRIEFING}
+IDS = tuple(r for r in ORDER if _B[r])
+assert all([e[0] for e in _B[r]].count(FORKS_SECTION) == 1 for r in IDS), 'each briefing names the forks once'
+
+
+def lists(ids=IDS):
+    """(LISTS, REASONS) for the rungs ids: LISTS[r] is (briefing keys, checks keys), REASONS[r] the (key, reason) pairs."""
+    assert all(r in IDS for r in ids), ids
+    out_l, out_r = {}, {}
+    for r in ids:
+        es = [(e[0], e[1], len(e) > 2 and e[2]) for e in _B[r]]
+        out_l[r] = ([k for k, _, _ in es], [k for k, _, c in es if c])
+        out_r[r] = [(k, why) for k, why, _ in es]
+    return out_l, out_r
+
+
+LISTS, REASONS = lists(IDS)
+
+
+def reason_problems(rid, reasons=None):
+    out = []
+    for k, r in (reasons or REASONS)[rid]:
+        if not r or not r.strip():
+            out.append((k, 'no reason'))
+        elif '\n' in r or '`' in r or any(ord(c) > 127 for c in r):
+            out.append((k, 'a reason is one ASCII line with no backtick'))
+        elif not r.endswith('.') or len(r) > 240:
+            out.append((k, 'a reason ends with a full stop and is at most 240 characters'))
+    return out
+
+
+if __name__ == '__main__':
+    import subprocess, re, sys
+    root = _ROOT
+    bad = 0
+    print('tree', root)
+    run = sys.argv[sys.argv.index('--run') + 1] if '--run' in sys.argv else None
+    assert run is None or run in RUNS, 'usage: lists40.py [--run 1|2]'
+    CHECKED = RUNS[run] if run else IDS
+    print('rungs', ', '.join(CHECKED), '(run ' + run + ')' if run else '(all runs)')
+    LISTS, REASONS = lists(IDS)
+
+    def check(keys):
+        r = subprocess.run(['bash', 'explorations/coordinator/tools/facts-extract.sh', '--check'] + list(keys), capture_output=True, text=True, cwd=root)
+        return r, [int(x) for x in re.findall(r'\[([0-9]+) bytes\]', r.stdout)]
+    # Each fixed key and the record's key it stands for: the same one place, file and lines.
+    def place(key):
+        r, _ = check([key])
+        m = re.search(r'\s(\S+:[0-9]+-[0-9]+)\s+\[[0-9]+ bytes\]', r.stdout)
+        return m.group(1) if r.returncode == 0 and m else None
+    for rk, (lk, why) in KEY_FIXES.items():
+        pr, pl = place(rk), place(lk)
+        print('key fixed:', rk, '->', lk, '|', pr, 'and', pl, '|', why)
+        if not pr or pr != pl:
+            print('   PROBLEM the fixed key and the record\'s key are not one place'); bad += 1
+    for rid in CHECKED:
+        b, c = LISTS[rid]
+        rp = reason_problems(rid, REASONS)
+        print(rid, 'reasons', len(REASONS[rid]), 'for', len(b), 'briefing keys |', 'problems', len(rp))
+        for k, why in rp: print('   PROBLEM', why, ':', k[:200])
+        if rp: bad += 1
+        for name, keys in (('briefing', b), ('checks', c)):
+            if len(set(keys)) != len(keys):
+                print('   PROBLEM duplicate key in', rid, name); bad += 1
+            badk = [k for k in keys if not k.strip() or k.startswith('-') or re.search(r'["`$\\\n]', k) or any(ord(ch) > 127 for ch in k)]
+            if badk:
+                print('   PROBLEM keys the script refuses', rid, name, badk); bad += 1
+            if name == 'checks':
+                stray = [k for k in keys if k not in b]
+                if stray:
+                    print('   PROBLEM checks keys not in the briefing', rid, stray); bad += 1
+            r, _ = check(keys)
+            lines = r.stdout.strip().splitlines()
+            probs = [l for l in lines if 'not one' in l or 'NOT FOUND' in l or 'no match' in l.lower() or 'no line of' in l or 'no such file' in l]
+            total = [l for l in lines if l.startswith('Total')]
+            print(rid, name, 'keys', len(keys), 'exit', r.returncode, '|', total[0] if total else r.stderr.strip()[:200])
+            for l in probs: print('   PROBLEM', l[:300])
+            if r.returncode or probs:
+                bad += 1
+                if os.environ.get('VERBOSE'): print(r.stdout)
+        # The forks key alone: what the rung reads of section 3.
+        fk = [k for k in b if k == FORKS_SECTION]
+        r, sizes = check(fk)
+        total = [l for l in r.stdout.strip().splitlines() if l.startswith('Total')]
+        print(rid, 'forks', ', '.join(k.split('#')[-1] for k in fk), '(whole) |', ' + '.join(map(str, sizes)), '=', sum(sizes), 'bytes |', total[0] if total else r.stderr.strip()[:200])
+        if r.returncode or len(sizes) != len(fk) or len(fk) != 1:
+            print('   PROBLEM the forks key is not held once, or matches no one place'); bad += 1
+    print('bad lists', bad)
+    sys.exit(1 if bad else 0)
