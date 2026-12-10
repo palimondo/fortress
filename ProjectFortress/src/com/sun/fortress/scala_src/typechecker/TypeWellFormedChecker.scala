@@ -214,6 +214,53 @@ class TypeWellFormedChecker(compilation_unit: CompilationUnitIndex,
       case (a, _) => walk(a)
     }
 
+  // A size written as a static argument of the unit's one generic function of
+  // the reference's name with as many static parameters, at a nat parameter
+  // that the function's body reads as a value: there it is a ZZ32, so one that
+  // fits a nat parameter but not a ZZ32 is refused; a size beyond a nat
+  // parameter's values sizeOutOfRange refuses. Written arguments only: the
+  // reference holds no others before the type check, which this walk precedes
+  // while the reference has no schemas.
+  private def sizesReadAsValues(name: IdOrOp, sargs: List[StaticArg]) = name match {
+    case SId(_, None, text) =>
+      toListFromImmutable(new java.util.ArrayList[com.sun.fortress.compiler.index.Function](
+          compilation_unit.functions.matchFirst(name))).collect {
+        case d: com.sun.fortress.compiler.index.DeclaredFunction => d.ast }.collect {
+        case fd: FnDecl if fd.getBody.isSome && NodeUtil.getStaticParams(fd).size == sargs.size => fd
+      } match {
+        case List(fd) =>
+          sargs.zip(toListFromImmutable(NodeUtil.getStaticParams(fd))).foreach {
+            case (a@SIntArg(_, _, e), sp) if sp.getKind.isInstanceOf[KindNat] =>
+              foldSize(e) match {
+                case b: IntBase =>
+                  val v = b.getIntVal.getIntVal
+                  if (v.compareTo(zz32Max) > 0 && v.compareTo(nn32Max) <= 0 &&
+                      readsAsValue(fd.getBody.unwrap, sp.getName.getText))
+                    error("Ill-formed static argument: " + a + "\n    The static argument " + v +
+                          ", which " + text + " reads as a value, is out of range for ZZ32, " +
+                          "-2147483648 to 2147483647.", a)
+                case _ =>
+              }
+            case _ =>
+          }
+        case _ =>
+      }
+    case _ =>
+  }
+
+  // Whether body reads the static parameter named name as a value.
+  private def readsAsValue(body: Expr, name: String): Boolean = {
+    var reads = false
+    object finder extends Walker {
+      override def walk(node: Any): Any = node match {
+        case SVarRef(_, SId(_, None, t), Nil, _) if t == name => reads = true; node
+        case _ => super.walk(node)
+      }
+    }
+    finder.walk(body)
+    reads
+  }
+
   private def getTypes(typ:Id) = {
     val types = typ match {
       case SId(info,Some(name),text) =>
@@ -378,12 +425,13 @@ class TypeWellFormedChecker(compilation_unit: CompilationUnitIndex,
       case _:DimBase => // OK
       case a:IntArg =>
         sizeOutOfRange(a, Nil).foreach(m => error("Ill-formed static argument: " + a + "\n    " + m, a))
-      case SFunctionalRef(_, args, _, _, _, _, newOverloadings, _, schema) if !args.isEmpty =>
+      case SFunctionalRef(_, args, _, name, _, _, newOverloadings, _, schema) if !args.isEmpty =>
         val schemas = newOverloadings.flatMap(o => toOption(o.getSchema).toList) ++ schema.toList
         // A coercion generic over a numeral's four numbers takes them at any size (P-174).
         val numeral = schemas.exists { case a: ArrowType => Types.isNumeralType(a.getDomain); case _ => false }
         if (numeral) args.foreach { case _: IntArg => ; case a => walk(a) }
         else walkStaticArgs(args, kindsAt(schemas, args.size))
+        if (schemas.isEmpty) sizesReadAsValues(name, args)
       case SFunctionalRef(_, args, _, _, _, _, _, _, _) =>
         // Only the static arguments are written at the reference site.  The two
         // overloading lists and the overloading type are assembled by overload
