@@ -22073,3 +22073,51 @@ note added
 rewritten
 
 | 1387 | under walk, a rank-3 array literal puts a row's elements on index 1 and its planes on index 2, the team's layout: `[1 2; 3 4;; 5 6; 7 8]` holds 5 at (0,0,1) and 3 at (1,0,0); not a defect | RETIRED | — | `basic/expressions/aggregate.tex`, "Array Expressions" | `ProjectFortress/tests/array3test.fss` | climb batch 39 rung V | Retired at the curator's answer of 2026-12-10 to review-queue item 539: the team's layout is the language's, index 0 the row, 1 along the row, 2 the plane, as David Chase's `array3test` (2012), `Array3.asString` (`Library/FortressLibrary.fss:3368-3392`) and the team's `arrayTest2` and `BadBounds` have it. The triage of 2026-12-08 had read the specification's rank-2 example as putting a row's elements on the last index at every rank. Climb batch 40's run 2 withdraws `tests/XXXRankThreeLiteralOrderWalk.fss` and states the layout at rank 3 in the specification. The compiled path compiles no array literal (R-1245). |
+
+### Row 130
+
+rewritten
+
+| 130 | a trailing varargs parameter of a trait type, after a closure parameter, receives zero to n objects of different subtypes as a generator | POSITIVE-VERIFIED | — | `basic/functions.tex`, "Function Declarations" | none | run-b, run-c2 | `vec(4.0) children: <\|a, b, vec(1.0)\|>`: the factory shape that R-11 forces on object constructors. So does a runtime-sized array type: `flat(ms: Array[\RR64,(ZZ32,ZZ32)\]...)` takes nine matrices of five shapes in one call, and with `SUM[m <- ms] \|m\|` and `for m <- seq(ms)` inside, `flat(a, b) = [0#10][ 0.0 1.0 … 13.0 ]`, `\|flat(a, b, a)\| = 16`. A list comprehension of the same matrices fails (R-96): the parameter's declared type is runtime-sized, so no element-type join is computed. Probes `explorations/run-b/probes/c15b_factory_varargs.fss`, in the parent of `ed6dafb52`; `explorations/run-c/probes/q04a_varargs.fss`, in the parent of `4ebf80aec`; full text: history, R-130 |
+
+### Row 918
+
+rewritten
+
+| 918 | the compiled checker over the one library judges a program's own operator against the library's by the No Duplicates Rule only, so it accepts pairs that the Meet Rule refuses: a trait's functional `+` beside the array-and-number `+`, and a top-level `+` over unsized arrays beside `AdditiveGroup`'s | NEGATIVE-VERIFIED | implementation gap (checker) | `Specification/basic/overloading.tex`, "Principles of Overloading" | `ProjectFortress/tests/NumberOpenTraitPlusBesideArrayWalk.fss` | climb batch 27 rung N | siblings: R-1427. `checkOverloading` judges a unit's own name against the implicit library's by the No Duplicates Rule only (`OverloadingChecker.scala:296-301` at d8df33331). Inside one component the checker refuses each shape: the trait's case declared as `PLUS`, 'Invalid overloading of PLUS in component OpenPlusControl'; a copy of the group trait beside a top-level `OTIMES` over two arrays, 'Invalid overloading of OTIMES'. Against the library `typecheck` passes both. Walk refuses the trait's case at load (the reproducer) and loads the top-level case (R-1427). The compiled half waits for the switch-over. |
+
+### Row 996
+
+rewritten
+
+| 996 | two compiles of one source by one build can write some classes' bridge methods and a generic function class's local slots in different orders, since the code generator meets them in an order that the JVM's identity hashes set | NEGATIVE-VERIFIED | implementation gap (codegen) | silent | none | probe Y | siblings: R-430, R-990. A dispatch method's tests, a trait's forwarders and a component's closure tables take one order (`DispatchOrderJUTest`, `ForwarderOrderJUTest`, `ClosureTableOrderJUTest`). Two cold compiles at 85e5eb1568, one under `-XX:hashCode=0`: 3 of `CompilerBuiltin`'s 241 classes differ, 37 of the one library's 2,189, closure tables among them. Sites at 5627679dd2: the bridges within a name, where ones equal by `PLACE_ORDER` (`compiler/codegen/CodeGen.java:1355-1368`) keep the set's order; the locals, not traced. By reading, no method that runs changes; `PLACE_ORDER` compares absolute file names, so a program-library tie follows the disk layout; no valid program reaches it. |
+
+### Row 1340
+
+rewritten
+
+| 1340 | under F-58's count command, C5's helper `lines(path) = <\| l \| l <- seq(FileReadStream(path).lines()) \|>`, which writes no return type, is typed Any at its calls in `DataC5`, so `\|ds\|` is refused, '... is not applicable to an argument of type Any' | NEGATIVE-BOUNDED | implementation gap (checker) | `basic/functions.tex`, "Function Declarations" | explorations/run-c5/short/DataC5.fss | run-c5 C5 draft | siblings: R-1172. Sites `DataC5.fss:42:29` and `:43:25`, and `:21:25` in the variant with the loader's return type written; with `: List[\String\]` written on the helper, all go. Tried and accepted under the same command: the helper in a component of its own, under its name and as `firsts` (`explorations/run-c5/probes/C5ListFileReturn.fss`), in a component that exports an api (`C5LinesApi.fss` beside it); with `fortress typecheck`, the comprehension over a generator of strings, also from a generic caller. `fortress typecheck` cannot reach `DataC5`: it stops at R-1172 in `File`'s api. Cause not found. |
+
+### Row 1346
+
+rewritten
+
+| 1346 | the compiled checker reports a refused call whose argument is a call of an overloaded generic operator as 'I is not in the kind env' (or `T`) at a line of `FortressLibrary.fsi` or at 'Compiler internal generated.:0:0', at no line of the program, and then reports no other error of the declaration | NEGATIVE-BOUNDED | implementation gap (checker) | silent | explorations/run-c5/fable/probes/FableKindEnv.fss | run-c5 Fable draft | siblings: R-1046, R-822. At 690f0eaa69, `typecheck FableKindEnv.fss` printed 'FortressLibrary.fsi:2492:10-24: I is not in the kind env [s -> KindBinding(s,nat s)][][]'. Also outside a generic function: with C4's vocabulary, `(a / 2.0) + a` for `a: Array[\RR64,ZZ32\]` gives 'FortressLibrary.fsi:1622:7-10: I is not in the kind env [][][]', `(1.0 a) + a` the same at 'Compiler internal generated.:0:0', and `a + a` the true refusal. It is a `CompilerBug` from `TypeAnalyzer.staticParam` (`TypeAnalyzer.scala:1124`); F-58's driver prints it as DECL-CRASH, which `sites.py` counts as no site. |
+
+### Row 1410
+
+rewritten
+
+| 1410 | the compiled checker refuses an array literal that writes its element type alone, `[[\RR64\] 1 2 3]`, 'Explicit static arguments do not match the required arguments for Array1': it reads them as the array type's whole list, where walk builds the literal at that element type | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/expressions/aggregate.tex`, "Aggregate Expressions" | `ProjectFortress/one_library_tests/XXXArrayLiteralElementTypeArgChecker.test` | climb batch 39d rung H | siblings: R-12, R-1245. The batch's default reads one written static argument as the literal's element type, as the team's walk test writes it (`tests/explicitStaticArgsToAggregates.fss:19`); the team's checker asks the whole list, the element type then each axis's lower bound and size (`scala_src/typechecker/impls/Misc.scala:880-897`, `:962-990` at 53695240bd), and with it gives a literal of several elements no type (`:990`). The grammar (`aggregate.tex:27`) gives the static arguments no meaning. Open: whether the whole-list form stands beside the element type alone. |
+
+### Row 1427
+
+rewritten
+
+| 1427 | walk loads a program's top-level operator over two arrays without sizes in their types beside the library's `AdditiveGroup` `+` or `MultiplicativeRing` `TIMES`, as `opr +[\I extends Index\](a: Array[\RR64,I\], b: Array[\RR64,I\])`, a pair the Meet Rule refuses and walk refuses inside one component | NEGATIVE-VERIFIED | implementation gap (walk) | `advanced/overloading.tex`, "Meet Rule" | `ProjectFortress/tests/XXXTopLevelArrayPlusBesideAdditiveGroupWalk.fss` | climb batch 40 rung M | siblings: R-918, R-1385. One type can extend both an array type without sizes and `AdditiveGroup[\X\]`, and no declaration covers their meet; a functional method and a function are judged by the Meet Rule for functions. With empty caches walk loads and runs the reproducer; with a copy of the group trait declared in the program it refuses, 'fails the Meet Rule: neither is found to be more specific than the other or to exclude it'. C4's vocabulary's `×` over two such arrays, beside `TIMES`, is such a pair (`explorations/run-c4/src/FlatArrays.fss:25`). |
+
+### Row 1428
+
+rewritten
+
+| 1428 | the compiled checker refuses a function expression whose parameter has no written type applied where it stands, as `(fn x => x + 1)(3)`, 'Could not determine all parameter types of function expression.', since it types such a parameter only from an expected arrow type; walk runs it | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/components/type-inference.tex`, "Type Inference for Components" | `ProjectFortress/compiler_tests/XXXFunctionExpressionAppliedWhereItStands.test` | climb batch 40 rung M | siblings: R-405, R-1199. The `SFnExpr` case (`scala_src/typechecker/impls/Functionals.scala:2255-2269` at 206b7614a0) takes parameter types from `expected` only. The APL program's grammar writes each binding statement so, `(fn (a, b) => (r))((e))` (`explorations/apl/mg/AplMgSyntax.fsi:77-107`): F-58's command reports it once in `MicroGptApl`'s `step` and once in `adam`, at `AplMgSyntax.fsi:1:2`, and the checker reads nothing more of either. |
