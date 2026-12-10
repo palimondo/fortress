@@ -1315,6 +1315,40 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * candidates: so that where two candidates tie, the bridge that a compile writes follows
      * the source, and no identity hash of the JVM, which orders the set that holds them.
      */
+    /*
+     * The declarations of the component's overloaded names whose instances a closure table
+     * caches, a generic one or a functional method of a generic trait, in the order in which
+     * the component class declares the tables and its static initializer makes them: by name,
+     * then by the declaration's line and column.  topLevelOverloads holds each name's
+     * declarations in sets that iterate in the order of the Functionals' identity hashes, so
+     * that two compiles of one source wrote the fields in two orders (R-996).  The sort is
+     * stable, and reads no identity hash and no absolute path.
+     */
+    private static List<Functional> tabledInWrittenOrder(Map<IdOrOpOrAnonymousName, MultiMap<Integer, Functional>> overloads) {
+        final List<edu.rice.cs.plt.tuple.Pair<String, Functional>> out =
+            new ArrayList<edu.rice.cs.plt.tuple.Pair<String, Functional>>();
+        for (Map.Entry<IdOrOpOrAnonymousName, MultiMap<Integer, Functional>> e : overloads.entrySet())
+            for (Set<Functional> paramDefns : e.getValue().values())
+                for (Functional def : paramDefns)
+                    if (def.staticParameters().size() > 0 ||                              //if method generic
+                            ( def instanceof FunctionalMethod &&                          //or if it is a functional method
+                              ((FunctionalMethod) def).traitStaticParameters().size() > 0 //and the defining trait is generic
+                            ))                                                            //then need a cache for instantiations
+                        out.add(new edu.rice.cs.plt.tuple.Pair<String, Functional>(NodeUtil.nameString(e.getKey()), def));
+        Collections.sort(out, new Comparator<edu.rice.cs.plt.tuple.Pair<String, Functional>>() {
+            public int compare(edu.rice.cs.plt.tuple.Pair<String, Functional> a,
+                               edu.rice.cs.plt.tuple.Pair<String, Functional> b) {
+                int c = a.first().compareTo(b.first());
+                if (c == 0) c = Integer.compare(a.second().getSpan().getBegin().getLine(), b.second().getSpan().getBegin().getLine());
+                if (c == 0) c = Integer.compare(a.second().getSpan().getBegin().column(), b.second().getSpan().getBegin().column());
+                return c;
+            }
+        });
+        List<Functional> defs = new ArrayList<Functional>(out.size());
+        for (edu.rice.cs.plt.tuple.Pair<String, Functional> p : out) defs.add(p.second());
+        return defs;
+    }
+
     private static List<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> byPlace(Iterable<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> decls) {
         List<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> out = new ArrayList<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>();
         for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> d : decls) out.add(d);
@@ -2911,38 +2945,28 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
          */
         
         // tables to cache dynamic instantiations of generic functions
-        for(MultiMap<Integer,Functional> overloadDefns : this.topLevelOverloads.values()) {
-            for (Set<Functional> paramDefns : overloadDefns.values()) {
-                for (Functional def : paramDefns) {
-                    if (def.staticParameters().size() > 0 ||                              //if method generic
-                            ( def instanceof FunctionalMethod &&                          //or if it is a functional method
-                              ((FunctionalMethod) def).traitStaticParameters().size() > 0 //and the defining trait is generic
-                            )                                                             //then need a cache for instantiations
-                       ) {
-                        
-                        //table name built off the unambiguous name for the function definition (includes line numbers)
-                        String tableName = Naming.cacheTableName(def.unambiguousName().getText());
-                        
-                        //owning class is the component class
-                        String className = packageAndClassName;
-                        
-                        //A) declare static field
-                        //B) in static initializer:
-                        //   1) new table
-                        //   2) call constructor
-                        //   3) store into static field
-                        
-                        cw.visitField(ACC_PUBLIC + ACC_STATIC + ACC_FINAL,   //A)
-                                      tableName, 
-                                      Naming.CACHE_TABLE_DESC,
-                                      null, null);
-                        mv.visitTypeInsn(NEW, Naming.CACHE_TABLE_TYPE); //B.1)
-                        mv.visitInsn(DUP);
-                        mv.visitMethodInsn(INVOKESPECIAL, Naming.CACHE_TABLE_TYPE, "<init>", "()V"); //B.2)
-                        mv.visitFieldInsn(PUTSTATIC, className, tableName, Naming.CACHE_TABLE_DESC); //B.3)
-                    }
-                }
-            }
+        for (Functional def : tabledInWrittenOrder(this.topLevelOverloads)) {
+            
+            //table name built off the unambiguous name for the function definition (includes line numbers)
+            String tableName = Naming.cacheTableName(def.unambiguousName().getText());
+            
+            //owning class is the component class
+            String className = packageAndClassName;
+            
+            //A) declare static field
+            //B) in static initializer:
+            //   1) new table
+            //   2) call constructor
+            //   3) store into static field
+            
+            cw.visitField(ACC_PUBLIC + ACC_STATIC + ACC_FINAL,   //A)
+                          tableName, 
+                          Naming.CACHE_TABLE_DESC,
+                          null, null);
+            mv.visitTypeInsn(NEW, Naming.CACHE_TABLE_TYPE); //B.1)
+            mv.visitInsn(DUP);
+            mv.visitMethodInsn(INVOKESPECIAL, Naming.CACHE_TABLE_TYPE, "<init>", "()V"); //B.2)
+            mv.visitFieldInsn(PUTSTATIC, className, tableName, Naming.CACHE_TABLE_DESC); //B.3)
         }
         
         // After the caching tables, which a coercion's body may read.
