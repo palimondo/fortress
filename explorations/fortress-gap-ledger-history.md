@@ -21953,3 +21953,111 @@ rewritten
 rewritten
 
 | 1387 | under walk, a rank-3 array literal puts a row's elements on index 1 and its planes on index 2, the team's layout: `[1 2; 3 4;; 5 6; 7 8]` holds 5 at (0,0,1) and 3 at (1,0,0); not a defect | RETIRED | — | `basic/expressions/aggregate.tex`, "Array Expressions" | `ProjectFortress/tests/array3test.fss` | climb batch 39 rung V | Retired at the curator's answer of 2026-12-10 to review-queue item 539: the team's layout is the language's, index 0 the row, 1 along the row, 2 the plane, as David Chase's `array3test` (2012), `Array3.asString` (`Library/FortressLibrary.fss:3368-3392`) and the team's `arrayTest2` and `BadBounds` have it. The triage of 2026-12-08 had read the specification's rank-2 example as putting a row's elements on the last index at every rank. Climb batch 40's run 2 withdraws `tests/XXXRankThreeLiteralOrderWalk.fss` and states the layout at rank 3 in the specification. Compiled, 'Can't compile ArrayElements'. |
+
+### Row 448
+
+closed by e0d4ff0e5
+
+| 448 | on the compiled path an overloaded function used as a value crashes the code generator: `f = hh` for `hh(x: ZZ32): ZZ32 = 1` beside `hh(x: Any): ZZ32 = 2` dies with `IndexOutOfBoundsException` in `OverloadSet.join`, and so does `hh` passed as an argument | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/functions.tex`, "Functions"; "Function Applications" | `ProjectFortress/compiler_tests/XXXOverloadedFnValue.test` | climb batch 6 rung R's repair round | Walk prints 1 and 2. `CodeGen.forFnRef`'s non-generic branch (`CodeGen.java:3617` at `052a7c3fe`) picks a signature by `paramCount`, which only an application's argument sets and is otherwise -1 (`:1519`); `OverloadSet.getRange` skips every arrow of another arity (`OverloadSet.java:708-715`), so `join` gets an empty list (`:594`). Inside `println(app2(hh, z))` `paramCount` is 1, code generation passes and the run dies, 'Unable to read serialized data for AbstractIntersection??'. Workaround: bind a lambda, `f = fn (x: Any): ZZ32 => hh(x)`. full text: history, R-448 Also an argument in a generic function beside a generic declaration of the name (plan-40 rehearsal probe; not rerun). |
+
+### Row 1402
+
+closed by e0d4ff0e5
+
+| 1402 | compiled, a generic object's own generic functional method dies at its call: `glue(a, b)` for `glue[\nat e\](self, b: Bx[\r,e\]): Bx[\p,e\]` in `object Bx[\nat p, nat r\]` gives 'NoSuchFieldError', and the same as `opr juxtaposition[\nat e\]` 'NoSuchMethodError'; walk prints 3 | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/traits.tex`, "Method Declarations" | explorations/compile-ladder/plan-40/probes/recheck/GenObjGenFn.fss | plan-40 planner's probe | siblings: R-564, R-594, R-565. At 5591d372a1 with `FORTRESS_LIBRARY=one`: 'NoSuchFieldError: Class GenObjGenFn⟦$glue⟦4⟧⟧$…Bx⟦p,r⟧… does not have member field …Bx⟦2,3⟧…'; `GenObjGenOpr.fss` dies 'NoSuchMethodError … $juxtaposition⟦4⟧ … the_function(Bx⟦2,3⟧, Bx⟦3,4⟧)'. The closure's class keeps the object's `p` and `r` unfilled. The Fable C5's `Blocks⟦p,r,c⟧` product (`lib/ArrayAlgebra.fss:62`) meets it. Not traced; R-564 is a trait's form. |
+
+### Row 564
+
+closed by e0d4ff0e5
+
+| 564 | a generic functional method of a trait with static parameters, inherited by an object, compiles and dies at run time on the compiled path with `NoSuchFieldError` | NEGATIVE-VERIFIED | implementation gap (codegen) | `Specification/basic/traits.tex`, "Method Declarations"; `Specification/advanced/overloading.tex`, "Declarations with Static Parameters" | `ProjectFortress/compiler_tests/XXXGenericTraitGenericFunctionalMethod.test` | climb batch 8 rung O | `trait Gen[\E\]` declaring `gen[\R\](self, x: E, f: E -> R): R = f(x)`, `object P(y: ZZ32) extends Gen[\ZZ32\]`, `gen[\String\](p, 3, fn ...)` links and gives 'NoSuchFieldError: Class ...$\=gen?fortress\|CompilerBuiltin\%String??... does not have member field ...'. Not traced. Walk's failure on it is R-567, fixed. full text: history, R-564 |
+
+### Row 565
+
+closed by e0d4ff0e5
+
+| 565 | the code generator writes one wrapper class twice, and the compile stops with 'duplicate entry', when a generic functional method of a generic trait is overridden in a generic subtrait or in an object that extends an instance of it | NEGATIVE-VERIFIED | implementation gap (codegen) | `Specification/basic/traits.tex`, "Method Declarations" | `ProjectFortress/compiler_tests/XXXGenericTraitFunctionalMethodOverride.test` | climb batch 8 rung O; climb batch 9 rung W's skeptic | siblings: R-594. `Gen[\E\]` and `Cond[\E\] extends Gen[\E\]` each declaring `gen[...](self, x: E, f: E -> ...)`, with an object extending `Cond[\ZZ32\]`, give 'java.util.zip.ZipException: duplicate entry: ...$gen...' in `CodeGen.functionalMethodWrapper`, which names the wrapper by `NamingCzar.genericMethodName` (`ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:3212` at c124c6b65). So does `Holder[\E\]` declaring `conv[\R\](self, ...)` abstract with `object Hstr extends Holder[\String\]` overriding it (probe `SkFnMeth`, `explorations/compile-ladder/rung-walk-instance/SKEPTIC.md` section 4). Walk runs both (R-567). Not R-315. full text: history, R-565 |
+
+### Row 1172
+
+closed by 8b04e7417
+
+| 1172 | `FileSupport`'s `ReadStream` declares `characters(): Generator[\String\]` where `File`'s `FileReadStream` gives `Generator[\Char\]`, so the compiled checker refuses every program that imports `File`, as microGPT's loader `FlatData` does; walk runs it | NEGATIVE-VERIFIED | library bug (library) | `basic/traits.tex`, "Method Declarations" | explorations/compile-ladder/plan-38/probes/ladder/W02FileRead.fss | plan-38 ladder probe | 'the return type of File.FileReadStream->Generator[\Char\] @ Library/File.fsi:84:5-90:8 should be a subtype of the return type of FileSupport.ReadStream->Generator[\String\] @ Library/FileSupport.fsi:100:5-106:8', the one error of the reproducer under `FORTRESS_LIBRARY=one` at f9aca7fa2d. The doc comment above `FileSupport.fsi:100` says characters, as `characters(n:ZZ32):Generator[\Char\]` beside it. The rehearsal met it in `FlatData` (`compile-ladder/plan-31/probes/switch-rehearsal.md`, section 4). |
+
+### Row 1352
+
+closed by 8b04e7417
+
+| 1352 | compiled against the one library, a list comprehension dies at its unwrapping: `<\|[\ZZ32\] x + y \| x <- seq(1#2), y <- seq(1#x) \|>`, 'CastError' at `upward`'s cast, since `CVSingleton(a: Any)` makes `Singleton[\Any\]` compiled where walk makes `Singleton[\ZZ32\]`; walk gives `<\|2, 3, 4\|>` | NEGATIVE-VERIFIED | library bug (library) | `basic/expressions/comprehensions.tex`, "Comprehensions" | ProjectFortress/one_library_tests/XXXOneLibraryListComprehension.test | climb batch 39 rung P | siblings: R-1278, R-825. `covariantCompr` (`Library/CovariantCollection.fss:154-156`) makes each element by the plain `CVSingleton(a: Any): AnyCovColl = Singleton(a)` (`:152`), whose `T` the checker fixes at `Any` (P-48); the join appends them by `APPCOV`, and the unwrapping's `upward(Empty[\T\], xs)` finds no arm at `T = ZZ32` for an `Append[\Any,Any,Any\]` and casts it to `CovariantCollection[\ZZ32\]` (`:15-17`). Walk instantiates `Singleton` at the element's run-time type. Before R-1278's fix the run died earlier, at `APPCOV`'s cast. `tests/simpleBig.fss` meets it first. Linked by `OneLibraryListComprehensionLink.test`. |
+
+### Row 1383
+
+closed by 8b04e7417
+
+| 1383 | against the one library, `SimpleMappedIndexed` (`Library/FortressLibrary.fss:4069`) has two getters `reverse`, `MappedGenerator`'s at `SimpleMappedGenerator[\E,F\]` (`:4053`) and `Indexed`'s at `Indexed[\F,I\]` (`:2235`), traits and return types neither below the other, none at their meet | NEGATIVE-VERIFIED | library bug (library) | `advanced/overloading.tex`, "Meet Rule" | none | climb batch 39c rung D's skeptic | siblings: R-1280, R-1073. Printed by rung D's probe of ties, with `typevars=true`, so `narrowingBridges` writes it no bridge, before or after the place order. No declaration fits the meet as the library stands, since `SimpleMappedGenerator` is an object type. The compiled checker accepts it, as two getters from sibling traits (R-1073's cause). `a.map[\ZZ32\](fn (x: ZZ32): ZZ32 => x + 1).reverse` for an `Array[\ZZ32, ZZ32\]` is an `Indexed` on both paths, through `Indexed` and `Generator`; no program of the compiled list calls `reverse`. |
+
+### Row 1377
+
+closed by 8b04e7417
+
+| 1377 | `tests/AnyListElementTypeWalk.fss:13` is ill-typed under the static rules, which walk does not check: `\|c\|` for `c = a \|\| <\|[\String\] "x"\|>`, an `AnyList`, which declares no `\|_\|` and is opened only where its listed `List[\E\]` is expected, so the compiled checker refuses the program | NEGATIVE-VERIFIED | library bug (tests) | `appendices/changes.tex`, "The traits that extend a closed trait" | `ProjectFortress/tests/AnyListElementTypeWalk.fss` | climb batch 39b's review | siblings: 1274. Step 7 of climb batch 39b's gate, one library, the program's one error: 'Could not check call to operator \|_\|' at `:13`, each declaration 'not applicable to an argument of type List.AnyList.'. `AnyList` declares only `\|\|` (`Library/List.fsi:57-60`), and a value of it is opened to `List[\E\]` only where that type is expected (`Specification/appendices/changes.tex:1714-1716`), where `\|_\|` takes an `Indexed` or a `Generator`. Walk dispatches on the run-time `List`. Fix: respell the line at its static types, keeping the value it checks. |
+
+### Row 1397
+
+closed by 8b04e7417
+
+| 1397 | `tests/ExportAlignedMembersWalk.fss:121` is ill-typed under the static rules, which walk does not check: `zz.generator` for `zz = "abc".zip[\Char\]("wxyz")` reads a getter that `zip`'s declared return type, `ZeroIndexed[\(Char, Char)\]`, does not provide, so the compiled checker refuses it | NEGATIVE-VERIFIED | library bug (tests) | `basic/expressions/field-access.tex`, "Dotted Field Accesses" | `ProjectFortress/tests/ExportAlignedMembersWalk.fss` | climb batch 39c's review | siblings: 1377. Step 7 of climb batch 39c's gate, one library: 'ZeroIndexed[\(Char, Char)\] has no getter called generator' at `:121`. `zip` is declared `zip[\F\](g: ZeroIndexed[\F\]): ZeroIndexed[\(E,F)\]` (`Library/FortressLibrary.fsi:1484`) and `generator` is `DelegatedIndexed`'s getter (`:1515`), which walk reaches on the run-time object, as the assertion's message says. Fix: generate the zip's pairs through its declared type, keeping the order checked. |
+
+### Row 1398
+
+closed by 8b04e7417
+
+| 1398 | `tests/StringPieces.fss` is ill-typed under the static rules at seven calls, which walk does not check: `first`, `second` (`:45-46`) and `javaSubstr` (`:106`) read on a `String`, `flatConcat` of two `String`s (`:116-117`), and `shouldRaise` given a function that answers a value (`:104`, `:147`) | NEGATIVE-VERIFIED | library bug (tests) | `basic/expressions/field-access.tex`, "Dotted Field Accesses" | `ProjectFortress/tests/StringPieces.fss` | climb batch 39c's review | siblings: 1377, 1274. Step 7 of climb batch 39c's gate, one library, seven errors: 'String has no getter called first' (`:45`), 'No such method String.javaSubstr.' (`:106`), 'Could not check call to function flatConcat', '(FlatString.FlatString, FlatString.FlatString)->String is not applicable to an argument of type (String, String).' (`:116`), and for `shouldRaise` '... is not applicable to an argument of type ()->String.' (`:104`). Its header says that it calls these declarations under walk, which dispatches on the run-time `CatString` and `FlatString`; climb batch 37's step 7 met the same seven. Fix: narrow by a `typecase`, keeping each value checked. |
+
+### Row 1419
+
+closed by 8b04e7417
+
+| 1419 | `tests/maybeTest.fss:38` and `tests/naturalsTest.fss:38` are ill-typed under the static rules, which walk does not check: `fail(x)` for `x: ZZ32`, in a `for` over `Nothing[\ZZ32\]`, passes a `ZZ32` where `fail` takes a `String`, so the compiled checker refuses the loop | NEGATIVE-VERIFIED | library bug (tests) | `basic/expressions/function-calls.tex`, "Function Calls" | `ProjectFortress/tests/maybeTest.fss` | climb batch 39d's review | siblings: 1274, 1397, 747. Step 7 of climb batch 39d's gate, one library, at `:36`: 'Could not check method invocation Nothing[\ZZ32\].loop', 'Could not check call to function fail', '[\T\]String->T is not applicable to an argument of type ZZ32.' (`fail[\T\](s:String):T`, `Library/FortressLibrary.fsi:37`). Walk never runs the line: a `Nothing` generates no element. The two files differ only in their component's name and one space. The same runs refuse `:21-24` (R-747); under the prelude `NOTIN` at `:33`, `:35`, which the prelude does not declare, and `__cond` (R-463) refuse them. Fix: `fail("" \|\| x)`. |
+
+### Row 96
+
+closed by 8b04e7417
+
+| 96 | a map or list comprehension whose values are two `nat` instantiations of one generic object fails inside the library's covariant collection | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/expressions/aggregate.tex`, "Map Expressions", "List Expressions" (the element type is the union of the element types) | none | run-b | siblings: R-20. `FAIL: Singleton[\(String,__DefaultMatrix[\RR64,2,3\])\] APPCOV Singleton[\(String,__DefaultMatrix[\RR64,4,3\])\] have no common supertype!`, raised from `Library/CovariantCollection.fss:43`. In the probe (a) and (d) fail, (b) `BIG UNION` and (c) a fold work; also `explorations/run-b/probes/worker/w05_mapcompr.fss`. Explicit static arguments do not help; with uniform shapes the comprehension works, and `update` accepts any shapes. Workaround: build the record by a fold of `union` (R-134). Probe `explorations/run-b/probes/c18_map_of_shapes.fss`, in the parent of `ed6dafb52`. full text: history, R-96 |
+
+### Row 825
+
+closed by 8b04e7417
+
+| 825 | under walk, a list comprehension written at a self-bounded type parameter that nothing fixed ends in `CastError` at `upward`'s cast (`Library/CovariantCollection.fss:17`), and so does `List`'s range subscript at a stride other than 1 on a list of that open element type | CONTESTED | implementation gap (walk) | silent | `ProjectFortress/tests/OpenParameterListComprehensionWalk.fss` | climb batch 22 rung R | siblings: R-663, R-716, R-824. With `emptyOf[\T extends SelfBound[\T\]\](): List[\T\] = <\|[\T\] \|>` and `xs = emptyOf().addRight(Leaf)`, `<\|[\T\] x \| x <- xs \|>` over `T` stops at `upward`'s `cast[\CovariantCollection[\R\]\](s)`. The subscript is such a comprehension: it writes `<\|[\E\] self[i] \| i <- r \|>` (`Library/List.fss:151`); stride 1 runs through `drop` and `take`. Unsettled: the `revival-inference` callout of `basic/inference.tex` has walk admit every value checked against the open type, and is silent on a generic type that holds it, as `CovariantCollection[\OPEN\]`; the checker refuses the call that leaves it open. Workaround: `emptyOf[\Leaf\]()`. |
+
+### Row 1279
+
+closed by 3a681df65
+
+| 1279 | compiled against the one library, `tests/StrictEquivalenceRuleWalk.fss` dies, 'ClassCastException: class NativeArray$PrimImmutableArray⟦Tuple⟦ZZ32,String⟧,2⟧ cannot be cast to class ReadableArray1⟦ConcreteTuple⟦ZZ32,String⟧,0,2⟧': a class made from a tuple's run-time type names it `ConcreteTuple` | NEGATIVE-BOUNDED | implementation gap (runtime) | `basic/types-vals-vars.tex`, "Tuple Types" | `ProjectFortress/tests/StrictEquivalenceRuleWalk.fss` | climb batch 38 rung G | siblings: R-995, R-1149. The cast is in the `apply` of an `AbstractArrow⟦ReadableArray1⟦ConcreteTuple⟦ZZ32,String⟧,0,2⟧,ZZ32⟧`, called from `\|_\|` of a `DelegatedIndexed[\E,I\]` in `List`'s `fromImmutableArray` at `E = (ZZ32, String)`; the array's class names its element `Tuple⟦ZZ32,String⟧`, and the loader makes a tuple from an RTTI as `ConcreteTuple` (`runtimeSystem/InstantiatingClassloader.java:343`). Step 7 at 9262c7c41; the program met it once R-1149's fix took it past `left()`. Not traced further. Also `seq(m)` of a matrix (ed7fe1a9a3): 'cannot be cast to ... MappedGenerator⟦ConcreteTuple⟦FZZ32,FZZ32⟧,FRR64⟧'; `\|ms\|` over an array of matrices (plan-40 rehearsal probe). |
+
+### Row 1371
+
+closed by 3a681df65
+
+| 1371 | compiled against the one library, `array[\(ZZ32,String)\](m)` at a size `m` computed at run time dies, 'ClassCastException: … PrimitiveArray⟦ConcreteTuple⟦FZZ32,String⟧,3⟧ cannot be cast to … Array⟦Tuple⟦FZZ32,String⟧,…⟧'; walk makes and reads the array | NEGATIVE-VERIFIED | implementation gap (runtime) | `basic/trait-parameters.tex`, "Nat and Int Parameters" | ProjectFortress/one_library_tests/XXXOneLibraryRunOpenedSizeTupleElement.test | climb batch 39 rung S's skeptic | siblings: R-1173, R-1353. R-1173's fix instantiates `__arr1` when the call runs through `RTHelpers.loadClosureClass`, which names the instance by each descriptor's Java class (`RTTI.className`, `compiler/runtimeValues/RTTI.java:55-60`, at da4f875a0d): a tuple's descriptor names `ConcreteTuple⟦…⟧` where the code generator names the type `Tuple⟦…⟧`, so the array's class is not below `Array⟦Tuple⟦…⟧,…⟧`. An arrow type's names `AbstractArrow⟦…⟧` (read, not run). On the base c065187c33 the call died at load, 'NoClassDefFoundError: n#1$RTTIc' (R-1173). Linked by `OneLibraryRunOpenedSizeTupleElementLink.test`. Workaround: an array of a trait or object type. |
+
+### Row 1388
+
+closed by 3a681df65
+
+| 1388 | on the compiled path under the one library, the ilk of a string literal is `FlatString` and of a `QQ` value `Ratio`, the names of the objects that hold them, where the ilk is the trait's name, `String` and `QQ`, as walk now prints | NEGATIVE-VERIFIED | implementation gap (runtime) | silent | `ProjectFortress/one_library_tests/XXXObjectIlkAtTraitOneLibrary.fss` | climb batch 39 rung V | The curator's decision: the ilk is the trait's name on both paths, and no object that holds a value of a trait of the language is a type a program prints. `stringOps.typeName` (`ProjectFortress/src/com/sun/fortress/nativeHelpers/stringOps.java:97-107` at 229ff3c188) names the value's class, the one library's `FlatString` or `Ratio`; the compiler's prelude not run. Run: 'FAIL: J10/0:FlatString =/= J6/0:String'. `Cell(q)`'s ilk is `Cell[\QQ\]` on both paths. Walk prints `String` and `QQ` (6ee9b8b1ad, d93f1b21bf). |
+
+### Row 1368
+
+closed by 3a681df65
+
+| 1368 | compiled, a dotted call at a pair's elements on a generic trait that an object instantiates at the pair dies, 'NoSuchMethodError: … Grid⟦Tuple⟦FZZ32,FZZ32⟧⟧.pick(FZZ32, FZZ32)', where the trait also declares the method at two parameters; walk runs the body at the pair | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/expressions/method-invocation.tex`, "Dotted Method Invocations" | ProjectFortress/one_library_tests/XXXOneLibraryRunTupleElementsThroughGenericTrait.test | climb batch 39 rung S's skeptic | siblings: R-1171, R-1056. `Grid[\J\] extends Getter[\J\]`, with `Getter`'s `pick(i: I)` and `Grid`'s `pick(i: ZZ32, s: String)`: `g.pick(1, 2)` names the method at the elements (`CodeGen.callTakesTupleBoxed` is false beside the two-parameter one), which the class loader writes in a class instantiated at the tuple, never in an interface (`runtimeSystem/Instantiater.java:109-165`), and which R-1171's fix writes only where a trait's own `extends` clause fixes the tuple (`CodeGen.tupleElementsMethods`). The same on the base c065187c33 and at da4f875a0d. Linked by `OneLibraryRunTupleElementsThroughGenericTraitLink.test`. Workaround: no overload at two parameters. |
+
+### Row 1401
+
+closed by d093e0bbe
+
+| 1401 | against the one library the compiled checker crashes on a `while` clause that binds, 'NoSuchElementException: last of empty list' (`Misc.scala:544`), as `while i <- w.indexOf(' ') do ... end`, since the desugaring writes `while __whileCond(...) do end` with a `do` of no block; walk runs it | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/expressions/while.tex`, "While Loops" | explorations/compile-ladder/plan-40/probes/recheck/WhileBindCompiled.fss | plan-40 planner's probe | siblings: R-463. `ExprFactory.makeWhile(Span, Expr)` (`nodes_util/ExprFactory.java:1573-1577` at 5591d372a1) builds `makeDo(sp, Collections.<Block>emptyList())`, beside the team's comment 'empty Do may be naughty'; its callers are `PreTypeCheckDesugaringVisitor.forWhile` (`:360`) and `PreDisambiguationDesugaringVisitor` (`:413`); the checker's `SDo` case reads `fs.last` (`scala_src/typechecker/impls/Misc.scala:533-546`). Walk prints 'k 2 w ef'. An `if` that binds compiles and runs. The Fable C5's `load` meets it. |
