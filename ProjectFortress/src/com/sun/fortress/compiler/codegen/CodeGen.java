@@ -8155,21 +8155,25 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         pushVoid();
     }
     
+    /*
+     * Whether the static argument x names a static parameter of the code that holds the call:
+     * a type variable or a size by its name, anywhere in it, also inside a tuple or an arrow
+     * type, as the receiver's Indexed[\(ZZ32,T),ZZ32\] of a call in a method of the trait
+     * ReadableArray1[\T,b0,s0\].  The call's string of static arguments is then made when the
+     * class loader instantiates the code (Naming.hashMethod, RTHelpers.symbolicLdc), and not
+     * written as a constant that names the parameter.
+     */
     private static final F<StaticArg, Boolean> isSymbolic = new F<StaticArg, Boolean>() {
 
         @Override
         public Boolean apply(StaticArg x) {
-            if (x instanceof TypeArg) {
-                Type t = ((TypeArg) x).getTypeArg();
-                if (t instanceof VarType) {
-                    return Boolean.TRUE;
-                }
-                if (t instanceof TraitType) {
-                    return Useful.orReduction(((TraitType)t).getArgs(), this);
-                }
-            }
-            if (x instanceof IntArg) {
-                return ((IntArg) x).getIntVal() instanceof IntRef;
+            if (x instanceof TypeArg || x instanceof IntArg) {
+                final boolean[] found = { false };
+                x.accept(new com.sun.fortress.nodes.NodeDepthFirstVisitor_void() {
+                    @Override public void forVarType(VarType v) { found[0] = true; }
+                    @Override public void forIntRef(IntRef r) { found[0] = true; }
+                });
+                return found[0];
             }
             return Boolean.FALSE;
         }
