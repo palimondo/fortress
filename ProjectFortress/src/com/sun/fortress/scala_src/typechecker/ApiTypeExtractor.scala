@@ -239,9 +239,9 @@ class ApiTypeExtractor(component: ComponentIndex,
   /* The parameter types of each abstract method named as f, of as many parameters
    * and without static parameters of its own, that a type of supers declares or
    * inherits, at the instance that supers gives, where each parameter other than
-   * self that f types has its type (ExportChecker.equalTypes). A method is abstract as
-   * AbstractMethodChecker reads it: the abstract modifier, or no body in a trait of
-   * the component. */
+   * self that f types has its type (ExportChecker.equalTypes). A method is abstract by
+   * its modifier, or where it has no body outside an api. A supertype that an api's
+   * trait names without its api is found only among the component's own types. */
   private def implemented(f: FnDecl, supers: List[TraitType], seen: Set[String]): List[List[Option[Type]]] =
     supers.flatMap { t =>
       val key = t.toString
@@ -254,7 +254,8 @@ class ApiTypeExtractor(component: ComponentIndex,
                        case fd: FnDecl => fd }
           val ps = toListFromImmutable(NodeUtil.getParams(f))
           val own = fds.filter { fd =>
-            (NodeUtil.getMods(fd).isAbstract || (fd.getBody.isNone && t.getName.getApiName.isNone)) &&
+            (NodeUtil.getMods(fd).isAbstract ||
+             (fd.getBody.isNone && !NodeUtil.getSpan(fd).getFileName.endsWith(".fsi"))) &&
             NodeUtil.getStaticParams(fd).isEmpty
           }.map(fd => toListFromImmutable(NodeUtil.getParams(fd)).map(q =>
             toOption(q.getIdType).collect { case ty: Type => replacer.replaceIn(ty) })).filter { qs =>
