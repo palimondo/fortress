@@ -247,7 +247,7 @@ if (r) {
   const overlaps = (id) => (/\*\*Overlaps by file\.\*\* ([^\n]*)/.exec(section(id) || '') || [, ''])[1]
   const gatherLine = /^- The gather's order is the script's: [^\n]*$/m.test(rule)
   if (RUN === '1') {
-    say(/^- \*\*Run 1\.\*\* No two rungs edit one file of the code, the library or the tests\. F alone edits the specification, `Specification\/appendices\/changes\.tex` at R-448's sentence \(`:4964-4965`\);[^\n]*$/m.test(rule) && gatherLine,
+    say(/^- \*\*Run 1\.\*\* No two rungs edit one file of the code, the library or the tests\. F alone edits the specification, `Specification\/appendices\/changes\.tex` at R-448's sentence \(`:5024-5025`\);[^\n]*$/m.test(rule) && gatherLine,
       'section 4\'s rule for run 1: no two rungs on one file of the code, the library or the tests; F alone edits the specification, at R-448\'s sentence of changes.tex; the gather\'s order is the script\'s')
   } else {
     say(/^- \*\*Run 2\.\*\* No two rungs edit one file of the code, the library or the tests\. D alone edits the specification, `Specification\/appendices\/changes\.tex`,[^\n]* Its sections are read again on run 1's landed tree before the launch\.$/m.test(rule) && gatherLine,
@@ -356,7 +356,7 @@ if (r) {
       note('the comparand\'s figures, for the record\'s reading before the launch: ' + sum.length + ' suites, ' + total + ' tests, ' + atomic + ' atomic runs PASS')
     }
     const tracksNamed = RUN === '1'
-      ? /^- `testFast`: the compiler track gains F's and R's tests and promotions; the onelibrary track F's, R's, Y's and M's\.$/m.test(gateSec) && /^- `testSystem`: Y's walk tests and its three respelled ones\.$/m.test(gateSec)
+      ? /^- `testFast`: the compiler track gains F's and R's tests and promotions; the onelibrary track F's, R's, Y's and M's\.$/m.test(gateSec) && /^- `testSystem`: Y's walk tests and its five respelled ones\.$/m.test(gateSec)
       : /^- For run 2 the comparands are run 1's gate\. `testFast`'s compiler track gains D's, C's and N's tests and promotions, and its onelibrary track D's and N's; `testSystem` W's walk tests\.$/m.test(gateSec)
     say(tracksNamed && /^- \*\*writes state:\*\* no\. \*\*joins the gate:\*\* none: every new or promoted test is in a gated folder\./m.test(rec),
       'the record\'s gate section names the tracks that gain tests for run ' + RUN + ': ' + { 1: 'the compiler and onelibrary tracks and the system suite', 2: 'the compiler and onelibrary tracks and the system suite' }[RUN] + ', and no rung joins the gate')
