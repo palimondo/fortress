@@ -1,0 +1,39 @@
+(* Arrays of functions of none, one and two parameters passed as varargs arrays, read through the library's generic code, give their sizes and call each function. *)
+component OneLibraryRunArrowIndexedArrays
+export Executable
+
+count(fs: (ZZ32 -> ZZ32)...): ZZ32 = |fs|
+
+total(fs: (ZZ32 -> ZZ32)...): ZZ32 = do
+  var s: ZZ32 = 0
+  for f <- seq(fs) do s += f(1) end
+  s
+end
+
+countTwo(fs: ((ZZ32, ZZ32) -> ZZ32)...): ZZ32 = |fs|
+
+totalTwo(fs: ((ZZ32, ZZ32) -> ZZ32)...): ZZ32 = do
+  var s: ZZ32 = 0
+  for f <- seq(fs) do s += f(2, 3) end
+  s
+end
+
+countNone(fs: (() -> ZZ32)...): ZZ32 = |fs|
+
+inc(x: ZZ32): ZZ32 = x + 1
+dbl(x: ZZ32): ZZ32 = 2 x
+add(x: ZZ32, y: ZZ32): ZZ32 = x + y
+mul(x: ZZ32, y: ZZ32): ZZ32 = x y
+one(): ZZ32 = 1
+two(): ZZ32 = 2
+
+run(): () = do
+  assert(count(inc, dbl), 2, "|fs| counts the two functions of one parameter")
+  assert(total(inc, dbl), 4, "seq(fs) calls each function of one parameter")
+  assert(countTwo(add, mul), 2, "|fs| counts the two functions of two parameters")
+  assert(totalTwo(add, mul), 11, "seq(fs) calls each function of two parameters")
+  assert(countNone(one, two, one), 3, "|fs| counts the three functions of no parameter")
+  println("PASS")
+end
+
+end

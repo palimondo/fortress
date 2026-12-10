@@ -57,11 +57,23 @@ public abstract class ArrowRTTI extends RTTI {
 	     return true;
 	 }
 	
+	 /* The name of the arrow type where a static argument's name is formed from it
+	    (RTHelpers), as the code generator names the type (NamingCzar.makeAnArrowDescriptor):
+	    Arrow, not AbstractArrow, which stays the stem of the class of a function value, and its
+	    domain one type, the snowman for none and a tuple for several. */
 	 public String className() {
-	     StringBuilder ret = new StringBuilder(Naming.ABSTRACT_ARROW + Naming.LEFT_OXFORD);
-	     for (RTTI input : this.inputsRTTI)
-	         ret.append(input.className() + Naming.GENERIC_SEPARATOR);
-	     ret.append(outputRTTI.className() + Naming.RIGHT_OXFORD);
+	     StringBuilder ret = new StringBuilder(Naming.ARROW_TAG + Naming.LEFT_OXFORD);
+	     if (this.inputsRTTI.length == 0) {
+	         ret.append(Naming.SNOWMAN);
+	     } else if (this.inputsRTTI.length == 1) {
+	         ret.append(this.inputsRTTI[0].className());
+	     } else {
+	         ret.append(Naming.TUPLE_TAG + Naming.LEFT_OXFORD);
+	         for (int i = 0; i < this.inputsRTTI.length; i++)
+	             ret.append((i == 0 ? "" : Naming.GENERIC_SEPARATOR) + this.inputsRTTI[i].className());
+	         ret.append(Naming.RIGHT_OXFORD);
+	     }
+	     ret.append(Naming.GENERIC_SEPARATOR + outputRTTI.className() + Naming.RIGHT_OXFORD);
 	     return ret.toString();
 	 }
 	 
