@@ -135,8 +135,9 @@ As of March 2008, the Fortress library provides \EXP{\TYP{Array}k} types for
 $1 \le k \le 3$.}, and where \VAR{T}, for an expression that writes no
 static argument, is as follows.
 Where the expression stands at a place whose declared type is an array type,
-\VAR{T} is that type's element type, into which each numeral among the element
-expressions converts.
+\VAR{T} is that type's element type, and each element expression is of that
+type or converts into it, as a value does at a place of that type, a numeral
+from its exact value.
 Elsewhere \VAR{T} is the narrowest type that each element expression is or
 converts into, chosen as for the arguments of a type parameter that is the
 whole type of the parameters at which they are passed

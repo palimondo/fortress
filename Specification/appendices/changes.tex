@@ -7148,7 +7148,8 @@ expression no longer gives its element type \VAR{T} as the union type of the
 types of the element expressions.
 For an expression that writes no static argument, \VAR{T} is the element type
 of the array type that the expression's place declares, where it stands at
-such a place, each numeral converting into it; elsewhere it is the narrowest
+such a place, each element being of that type or converting into it; elsewhere
+it is the narrowest
 type that each element expression is or converts into, chosen as for the
 arguments of a type parameter that is the whole type of the parameters at
 which they are passed (\secref{static-arg-inference}), numerals alone at the
@@ -7175,7 +7176,9 @@ type parameter takes there, which would lose the type that the elements share.
 A reversal would restore the union of the types of the element expressions, and
 then decide the type of a numeral among them.
 \item[Effect] An array expression of numerals alone, or of values of one type,
-has the same type on both implementations as the text gives; the code
+has the same type on both implementations as the text gives, and so has one
+that stands at a place whose declared type is an array type on the interpreter;
+the code
 generator compiles no array expression yet (row~1245 of the revival's gap
 ledger), so the compiled path's departures are of its type checker alone.
 The interpreter builds an array expression of a typed value beside a numeral
@@ -7190,6 +7193,12 @@ the union of their types without converting them, as \EXP{[k\;l]} for
 \EXP{\mathbb{Z}32 \cup \mathbb{Z}64} where the text gives \EXP{\mathbb{Z}64}
 (row~NEW-A-3), and keeps a numeral's own type in the union beside a typed value
 that does not take the numeral (row~1373).
+At a place whose declared type is an array type it converts the numerals among
+the elements into the element type but types the literal at the union of the
+other elements' types, so that it refuses \EXP{s\COLON\TYP{Sh}[2] = [\TYP{Ci}\;\TYP{Sq}]}
+for two objects of a trait \TYP{Sh}, and
+\EXP{m\COLON\mathbb{R}64[2] = [k\;2.5]} for \EXP{k\COLON\mathbb{Z}32}, which
+the interpreter runs (row~NEW-A-4).
 \item[Original text] \nolinkurl{Specification-1.0-frozen/basic/expressions/aggregate.tex},
 lines 129--137:
 \begin{quote}
