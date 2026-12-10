@@ -4,9 +4,8 @@
 
 The consequential items that stay after the triages of 2026-11-23 and 2026-12-08, grouped by the work on PLAN's road that needs his word, in PLAN's order; each line gives the question and its default, and the item's own text in (b) gives the other way, the cost, the home and its "Needed by" line. A landing files only its consequential items here, each with its "Needed by" line, and brings this section and its counts in line; its other defaults go to FACTS or the gap ledger (`coordinator/tools/record-landing/routing.md`).
 
-**Counts**, 29 open items, all consequential:
+**Counts**, 28 open items, all consequential:
 - Before climb batch 40's commit stage: 1.
-- Before climb batch 40's run 2: 1.
 - Before climb batch 40's walk rung: 1.
 - Before the checker rung that takes R-1348 and R-834: 1.
 - Before the switch-over: 5.
@@ -17,9 +16,6 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
 
 **Before climb batch 40's commit stage** (PLAN, "Where we stand", "Next.": the commit stage runs the walk check).
 - **649.** Each of the walk check's three quick programs timed against its own last run (P-30, P-29). Default: as P-30 reads, the three at once in less than two minutes.
-
-**Before climb batch 40's run 2** (its amendment after run 1's landing, `coordinator/CLIMB-BATCH-40.md`).
-- **653.** The loaders' `parseRow` line, `FlatData.fss:45` and `FlatData2.fss:48`, a model line under P-87 whose one-line diff waits for his word, or a line of the data component that a rung changes and lists (Q1 of climb batch 40). Default: a model line; the diff waits.
 
 **Before climb batch 40's walk rung** (PLAN, phase 4, "Beside the steps", "Walk": the rung that takes R-1387).
 - **539.** A rank-3 array literal's horizontal elements on the last index, as the triage answered, or on index 1, as the team's library and three team tests put them (R-1387). Default: the triage's answer.
@@ -140,7 +136,7 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
    - Home: `reviews/phase3-exit/judgement.md`, section 3.1, item 2; POSITIONS P-75; item 21; R-575
    - Needed by: the switch-over (PLAN, phase 4, "His answers needed before the switch-over"), with item 21, which the withdrawal settles.
 
-### Sizes and arrays (10)
+### Sizes and arrays (9)
 
 634. **When do the array design and the model's sized types come, now that the prelude's deletion comes last?** Decision D1 of PLAN's consolidation of 2026-12-07 (`process-engineering/plan-consolidation-2026-12-07/REPORT.md`). P-85 brings the array design's three questions back "after the switch-over", with decisions A (how an array of a number type gets its unboxed store, `RR64`'s `double[]` first) and B (where unboxed arithmetic happens); P-87 does the same for decision D, the sized types in the model's own text. Both were written when the switch-over was one step before phase 5. His decision of 2026-11-17 on item 512 (P-33) takes microGPT's slice first under the one library and puts the prelude's deletion last, so "after the switch-over" now reads two ways. The compiled ladder (`compile-ladder/plan-38/probes/ladder.md`) puts walls 7 and 9, the model's sizes, under decision D. Items 229, 230 and 37 hold the parts of the array design that wait.
    - Landed: nothing; PLAN keeps both decisions as written. No default on record.
@@ -202,13 +198,6 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
    - Its cost: Under the default, R-1410's repair in the checker. Under the other way, walk's reading and its test respelled. No line of microGPT changes either way.
    - Home: F-368; R-1410 and R-12; `compile-ladder/climb-batch-39d/RECORD.md`, "Items for the curator, and where each is in `PLAN.md`"; `reviews/batch-39d-review.md`, section 3; PLAN, "Climb batch 39d, listed for his review", H.worker.1 and H.skeptic.1
    - Needed by: no planned work; R-1410's repair waits for his answer (set by the landing workflow).
-
-653. **Is the loaders' `parseRow` line a model line under P-87, or a line of the data component that a rung may change?** C4's and the APL program's loaders, `explorations/run-c4/src/FlatData.fss:45` and `explorations/apl/mg/FlatData2.fss:48`, declare `parseRow[\nat s\](line: String, out: Vector[\RR64,s\], off: ZZ32): ZZ32`. The compiled checker refuses its four call sites, two in each loader, which pass the unsized `Array[\RR64,ZZ32\]` that the vocabulary's `zeros` answers; the body never reads `s`, and walk runs the calls. P-87 names the model, microGPT's three programs, and the vocabularies, and names the loaders neither way; the record calls them the data component (F-450, "vocabulary, loaders and model"). Climb batch 40's plan asked it as Q1.
-   - Landed: nothing; climb batch 40's run 1 launched on the default, and no rung edits either loader. Default: a model line; the one-line diff waits for his word, and the four sites stay refused by the checker.
-   - The other way: a line of the data component; a rung changes it to `parseRow(line: String, out: Array[\RR64,ZZ32\], off: ZZ32): ZZ32` and lists it as a point to report, and later loader lines go the same way.
-   - Its cost: no value changes either way. Under the default, an ask for each loader line that needs a fix; under the other way, the loaders leave P-87's diff-first rule.
-   - Home: `compile-ladder/plan-40/model-diff.md`, section 1; `coordinator/CLIMB-BATCH-40.md`, section 3, "Q1. The loaders' line".
-   - Needed by: climb batch 40's run 2, at its amendment after run 1's landing.
 
 ### The library's generators, strings and comparisons (1)
 
@@ -813,8 +802,9 @@ Each with the ground that settles it: a decision of his, a landed fix, a row tha
 - **347, Should a binding over `NN32`, `NN64` or `Char` to a helper with several…**
 - **351, An allow rule for walk guards run with the base build's own `harness-one.sh`?**
 
-### Answered by a decision of his (116)
+### Answered by a decision of his (117)
 
+- **653, the loaders' `parseRow` line (Q1 of climb batch 40): a model line whose one-line diff waits for his word, or a line that a rung changes and lists.** His answer of 2026-12-10 14:2x UTC: "2, with the caveat: they are model programs but you can fix them and inform me how and why without asking for my permission first." P-87 holds it. The diff, `parseRow(line: String, out: Array[\RR64,ZZ32\], off: ZZ32)` in `FlatData.fss` and `FlatData2.fss`, goes into climb batch 40's run 2. Home: `compile-ladder/plan-40/model-diff.md`, section 1; `coordinator/CLIMB-BATCH-40.md`, section 3, "Q1. The loaders' line".
 - **635, When does the compiled code stop checking for a transaction at a local variable that no closure captures?** Answered 2026-12-08: his "It sounds reasonable to go with option 2" (09:0x UTC), widened to walk at 09:3x UTC: "we are fixing work for correctness and we know how to do the same thing where we would not check atomic transactions on local objects ... it seems like it goes together and can be fixed together, made correct and faster at the same time". Climb batch 39 takes two rungs: the code generator drops the check on a mutable local that no closure, local function or task captures (the review's way 2, on `atomic.tex:63-67`: a block undoes only what existed before it began); walk fixes R-985 and R-952 and skips its transaction bookkeeping for such locals, marked by a pass at load. The coordinator's, not his words: a local that a task captures keeps the check on both paths until item 510, and the specification's full shared and local objects goes with item 510. Home: `reviews/transaction-checks-ways-2026-11-17.md`, section 7, "His answer of 2026-12-08".
 - **637, Does a typed binding's declared array type fix the type of its literal's numerals?** Answered 2026-12-08: P-173, his "Of course, on 637, the type of the numerals is RR64. There is no rational reading that would say otherwise." (07:2x UTC) and "Type declaration on the array variable tells you what the expected type. That is the fixing the numeral." (07:3x UTC). R-1151 is the checker's gap; its fix, with the numerals audit's (`reviews/numeral-places-audit-2026-12-08.md`), goes to climb batch 39.
 - **638, Does an untyped `if` or `try` whose branches end in `4` and `5.5` take the numerals' narrowest default?** Settled 2026-12-08 by P-173's text, `Specification/basic/inference.tex:374-376`: "The branches of an `if` or `case` expression whose value is bound to a variable declared without a type are read in the same way: numerals there take the narrowest default that holds them all." The compiled join, `4.0`, is right; walk's `4` is its gap, R-1296; a `try` reads the same way (the coordinator's reading). Told him at 07:0x and 07:1x UTC.
