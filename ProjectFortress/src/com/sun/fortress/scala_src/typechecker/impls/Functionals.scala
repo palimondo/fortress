@@ -396,14 +396,25 @@ trait Functionals { self: STypeChecker with Common =>
     // narrowest default that holds them all; where no candidate is found so,
     // it is chosen as any other parameter.
     def numeralsAlone(n: IdOrOp) = own(n).nonEmpty && own(n).forall(p => NumeralConversion.isNumeral(p._2))
-    val byDefault = context.isEmpty && promote.isEmpty && chosen.exists(numeralsAlone)
+    // The expected type fixes a type parameter only where the declared return
+    // type mentions it other than as its whole type (inference.tex, "The
+    // Static Arguments of a Call"), so idg(0.5) for idg[\T\](x: T): T takes
+    // the numeral's default also at a declared QQ.
+    val range = arrow.getRange
+    def fixedByContext(n: IdOrOp) = context.isDefined && bare(range) != Some(n) && mentioned(range)(n)
+    def byDefaultAt(n: IdOrOp) = numeralsAlone(n) && !fixedByContext(n)
+    val byDefault = promote.isEmpty && chosen.exists(byDefaultAt)
+    // Where the expected type fixes no static parameter, the attempt at the
+    // numerals' default is made without it: the call's result is then held
+    // against the expected type as any call's is, by subtyping or coercion.
+    val contextFixesNone = !names.exists(fixedByContext)
     def choicesOf(useDefault: Boolean): List[List[Option[Type]]] = chosen.map { n =>
       promote match {
         case Some(sargs) => valueOf(sargs, n) match {
           case Some(_: UnionType) => None :: named(n).map(Some(_))
           case v => List(v)
         }
-        case None if useDefault && numeralsAlone(n) => numeralDefault(own(n).map(_._2)).toList.map(Some(_))
+        case None if useDefault && byDefaultAt(n) => numeralDefault(own(n).map(_._2)).toList.map(Some(_))
         case None => None :: named(n).map(Some(_))
       }
     }
@@ -413,7 +424,7 @@ trait Functionals { self: STypeChecker with Common =>
       choices.foldRight(List(List[Option[Type]]())) { (cs, acc) => for (c <- cs; m <- acc) yield c :: m }
     val combos = combosOf(choicesOf(byDefault))
     if (combos.size > 64) return notApplicable
-    def attempt(combo: List[Option[Type]]): Option[AppCandidate] = {
+    def attempt(combo: List[Option[Type]], useContext: Boolean = true): Option[AppCandidate] = {
       val pick = Map(chosen.zip(combo): _*)
       // Only the positions that fix a static parameter by subtyping, the
       // chosen types and the context constrain the inference.
@@ -422,7 +433,7 @@ trait Functionals { self: STypeChecker with Common =>
         case None => if (mentioned(d).isEmpty) None else Some(a)
       }}
       def constraint(inf: ArrowType, ops: Map[Op, Op]): CFormula =
-        Formula.and(context.map(c => analyzer.subtype(inf.getRange, c)).toList ++
+        Formula.and(context.filter(_ => useContext).map(c => analyzer.subtype(inf.getRange, c)).toList ++
                     zipWithDomain(tys, inf.getDomain).collect { case (Some(t), d) => analyzer.subtype(t, d) })
       val (resultArrow, sargs) =
         inferStaticParamsHelper(arrow, constraint, false, true, true).getOrElse(return None)
@@ -435,7 +446,7 @@ trait Functionals { self: STypeChecker with Common =>
       if (!isSubtype(NF.makeMaybeTupleType(NF.typeSpan, toJavaList(newArgTypes)), resultArrow.getDomain)) return None
       Some(AppCandidate(resultArrow, sargs, newArgs, preCandidate.overloading, preCandidate.fnl))
     }
-    val found = combos.flatMap(attempt(_)) match {
+    val found = combos.flatMap(attempt(_, !(byDefault && contextFixesNone))) match {
       case Nil if byDefault =>
         val plain = combosOf(choicesOf(false))
         if (plain.size > 64) return notApplicable
