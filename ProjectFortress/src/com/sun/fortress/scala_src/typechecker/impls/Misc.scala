@@ -373,6 +373,13 @@ trait Misc { self: STypeChecker with Common with Functionals =>
       val recvrType = getType(checkedObj).getOrElse(return expr)
       val fieldType = getGetterType(field, recvrType)
       fieldType match {
+        // a getter read on a receiver assumed at a type whose getter is
+        // abstract selects that getter, which has no body to run
+        // (type-annotation.tex, "Type Assumption")
+        case Some(_) if checkedObj.isInstanceOf[AsIfExpr] && abstractGetter(field, recvrType) =>
+          signal(expr, "The type assumptions of this call select an abstract declaration of " +
+                       field + ", which has no body to run.")
+          expr
         case Some(_) => SFieldRef(SExprInfo(span, parens, fieldType), checkedObj, field)
         case None =>
           signal(expr,"%s has no getter called %s".format(recvrType, field))
@@ -1071,6 +1078,22 @@ trait Misc { self: STypeChecker with Common with Functionals =>
     case Some(t) if !isNumeralType(t) && !isSubtype(getType(n).get, t) =>
       coercions.buildCoercion(n, t).getOrElse(n)
     case _ => n
+  }
+
+  /** Whether the trait t declares its getter of the name abstract: by its modifier, or with no body outside an api. */
+  private def abstractGetter(field: Id, t: Type): Boolean = t match {
+    case tt: TraitType => toOption(traits.typeCons(tt.getName)) match {
+      case Some(ti: TraitIndex) =>
+        toSet(ti.getters.entrySet).exists { en =>
+          en.getKey.getText == field.getText && (toOption(en.getValue.fnDecl) match {
+            case Some(f) => NU.getMods(f).isAbstract ||
+                            (f.getBody.isNone && !NU.getSpan(f).getFileName.endsWith(".fsi"))
+            case None => false
+          })
+        }
+      case _ => false
+    }
+    case _ => false
   }
 
   /**

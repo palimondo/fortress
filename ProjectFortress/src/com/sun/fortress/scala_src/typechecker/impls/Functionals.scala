@@ -2172,10 +2172,10 @@ trait Functionals { self: STypeChecker with Common =>
     // invocations include only a single arg.
     val AppCandidate(bestArrow, bestSargs, List(bestArg), Some(bestOver), bestFnl) = candidates.head
     val newSargs = if (sargs.isEmpty) bestSargs.filter(!_.isLifted) else sargs
-    // A receiver and arguments that are all type assumptions select the
-    // declaration that runs, as at a function's call.
-    if (checkedObj.isInstanceOf[AsIfExpr] && getArgList(bestArg).forall(_.isInstanceOf[AsIfExpr]) &&
-        bestFnl.exists(isAbstractMethod)) {
+    // A receiver that is a type assumption selects the declaration that
+    // runs, whatever the arguments: a dotted call's receiver is no argument,
+    // and the assumed type's declaration of the method is the one called.
+    if (checkedObj.isInstanceOf[AsIfExpr] && bestFnl.exists(isAbstractMethod)) {
       signal(expr, "The type assumptions of this call select an abstract declaration of " +
                    NU.nameString(method) + ", which has no body to run.")
       return expr

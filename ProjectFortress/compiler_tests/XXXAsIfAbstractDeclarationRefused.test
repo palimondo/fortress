@@ -1,5 +1,5 @@
-# A call whose type assumptions select an abstract declaration is refused, a functional method's and a dotted method's.
+# A call whose type assumptions select an abstract declaration is refused: a functional method's, a dotted method's whatever its arguments, and a getter's.
 tests=AsIfAbstractDeclarationRefused
 compile
-compile_err_contains=File AsIfAbstractDeclarationRefused.fss has 2 errors.
-compile_err_WImatches=(?=.*AsIfAbstractDeclarationRefused\\.fss:18:[0-9:-]* The type assumptions of this call select an abstract declaration of tag, which has no body to run\\.)(?=.*AsIfAbstractDeclarationRefused\\.fss:19:[0-9:-]* The type assumptions of this call select an abstract declaration of name, which has no body to run\\.).*
+compile_err_contains=File AsIfAbstractDeclarationRefused.fss has 4 errors.
+compile_err_WImatches=(?=.*AsIfAbstractDeclarationRefused\\.fss:22:[0-9:-]* The type assumptions of this call select an abstract declaration of tag, which has no body to run\\.)(?=.*AsIfAbstractDeclarationRefused\\.fss:23:[0-9:-]* The type assumptions of this call select an abstract declaration of name, which has no body to run\\.)(?=.*AsIfAbstractDeclarationRefused\\.fss:25:[0-9:-]* The type assumptions of this call select an abstract declaration of mark, which has no body to run\\.)(?=.*AsIfAbstractDeclarationRefused\\.fss:26:[0-9:-]* The type assumptions of this call select an abstract declaration of nm, which has no body to run\\.).*
