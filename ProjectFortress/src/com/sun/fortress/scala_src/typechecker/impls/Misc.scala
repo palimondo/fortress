@@ -883,7 +883,16 @@ trait Misc { self: STypeChecker with Common with Functionals =>
     // This case is only called for single element arrays ( e.g., [5] )
     // and not for pieces of ArrayElements
     case SArrayElement(SExprInfo(span, paren, _), sargs, element) => {
-      val newElement = checkExpr(element, expected.flatMap(arrayElementType))
+      // At a place of an array type, each element stands at its element
+      // type: converted into it where it is not of it (aggregate.tex, "Array
+      // Expressions"; P-173).
+      val placed = expected.flatMap(arrayElementType)
+      val checkedElement = checkExpr(element, placed)
+      val newElement = placed match {
+        case Some(t) if getType(checkedElement).exists(x => !isSubtype(x, t)) =>
+          coercions.buildCoercion(checkedElement, t).getOrElse(checkedElement)
+        case _ => checkedElement
+      }
       val ind = toOption(traits.typeCons(Types.getArrayKName(1))) match {
         case None => toOption(traits.typeCons(Types.ARRAY_NAME)) match {
           case None =>
@@ -962,7 +971,10 @@ trait Misc { self: STypeChecker with Common with Functionals =>
       val first = dims.head
       var same_size = true
       dims.foreach(d => if (!d.equals(first)) same_size = false)
-      val arrayType = self.analyzer.join(types)
+      // at a place of an array type, the elements that its element type
+      // holds are of that type
+      val arrayType = expected.flatMap(arrayElementType).filter(t => types.forall(isSubtype(_, t))).
+                        getOrElse(self.analyzer.join(types))
       if (!same_size) signal(expr, "Not all subarrays are the same size.")
       // Now try to get array type for the dimension we have
       val ind = toOption(traits.typeCons(Types.getArrayKName(dimension))) match {
@@ -1061,8 +1073,10 @@ trait Misc { self: STypeChecker with Common with Functionals =>
       case _ => None
     }
     val ls = es.flatMap(leaves)
-    if (!outermost || ls.isEmpty || !ls.exists(NumeralConversion.isNumeral)) es
-    else numeralMeeting(ls).flatMap { d =>
+    if (!outermost || ls.isEmpty) es
+    else (if (ls.exists(NumeralConversion.isNumeral)) numeralMeeting(ls)
+          else if (ls.forall(getType(_).isDefined)) typedMeeting(ls.map(getType(_).get))
+          else None).flatMap { d =>
       val nes = es.map(into(_, d))
       if (nes.forall(_.isDefined)) Some(nes.map(_.get)) else None
     }.getOrElse(es)
