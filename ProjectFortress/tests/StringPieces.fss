@@ -1,4 +1,4 @@
-(* The string library's flat, concatenated, sub- and empty strings, called under walk through the declarations the compiled checker could not type, with the values they answer. *)
+(* The string library's flat, concatenated, sub- and empty strings, called through their declarations at the static types that the compiled checker reads, with the values they answer. *)
 component StringPieces
 import String.{...}
 import FlatString.{...}
@@ -42,8 +42,13 @@ run() = do
     assert(pieceKind(cs), "CatString", "two twenty-character strings concatenate into a CatString")
     assert((cs.left, cs.asFlatString.left), (Just[\Char\]('a'), Just[\Char\]('a')), "a concatenated string's left getter is String's and answers Just of the first character as its flat form does, its halves being fields of other names (traits.tex, section Abstract Field Declarations)")
     assert((cs.right, cs.asFlatString.right), (Just[\Char\]('u'), Just[\Char\]('u')), "a concatenated string's right getter is String's and answers Just of the last character as its flat form does (traits.tex, section Abstract Field Declarations)")
-    assert(cs.first, a, "the first half of the concatenated string is its first twenty characters")
-    assert(cs.second, b, "the second half of the concatenated string is its last twenty characters")
+    typecase cs of
+        c: CatString => do
+            assert(c.first, a, "the first half of the concatenated string is its first twenty characters")
+            assert(c.second, b, "the second half of the concatenated string is its last twenty characters")
+          end
+        else => assert(false, "two twenty-character strings concatenate into a CatString")
+    end
     assert(cs.size, 40, "the concatenated string has forty characters")
     assert(cs.bounds = (0#40), true, "the concatenated string's bounds are 0#40")
     assert(pieceKind(cs.asFlatString), "FlatString", "a concatenated string flattens to a FlatString")
@@ -101,9 +106,9 @@ run() = do
     assert(flat[3:], "", "abc from 3 is empty")
     assert(flat[#2], "ab", "the first two characters of abc are ab")
     assert(flat[0#0], "", "zero characters of abc are empty")
-    shouldRaise[\IndexOutOfBounds[\ZZ32\]\](fn () => flat[2#5])
+    shouldRaise[\IndexOutOfBounds[\ZZ32\]\](fn (): () => ignore(flat[2#5]))
     assert("abcdef"[2#3], "cde", "three characters of abcdef from 2 are cde")
-    assert("abcdef".javaSubstr(2), "cdef", "the Java substring of abcdef from 2 is cdef")
+    assert("abcdef"[2:], "cdef", "abcdef from 2, its Java substring, is cdef")
 
     assert(reverse("abc"), "cba", "abc reversed is cba")
     assert(reverse(""), "", "the empty string reversed is empty")
@@ -113,8 +118,13 @@ run() = do
     assert(cs.asDebugString, "BC40/1:" || newline || spaces(8) || "J20/0:" || a || newline || spaces(8) || "J20/0:" || b, "a concatenated string's debug form indents its halves by eight")
     assert(EmptyString.asDebugString, "E0/0", "the empty string's debug form")
 
-    assert(flatConcat("ab", "cd"), "abcd", "flatConcat of ab and cd is abcd")
-    assert(flatConcat("ab", 'c'), "abc", "flatConcat of ab and c is abc")
+    typecase ("ab", "cd") of
+        (x: FlatString, y: FlatString) => do
+            assert(flatConcat(x, y), "abcd", "flatConcat of ab and cd is abcd")
+            assert(flatConcat(x, 'c'), "abc", "flatConcat of ab and c is abc")
+          end
+        else => assert(false, "the literals ab and cd are flat strings")
+    end
     small = "ab" || CatString("cd", "ef")
     assert(small, "abcdef", "a short flat string and a short concatenated string concatenate to abcdef")
     assert(pieceKind(small), "FlatString", "a short concatenation is flattened")
@@ -144,7 +154,7 @@ run() = do
 
     assert(EmptyString[0#0], "", "the empty string indexed by an empty range is empty")
     assert(EmptyString.bounds.asString, "[]", "the empty string's bounds are the empty range")
-    shouldRaise[\IndexOutOfBounds[\ZZ32\]\](fn () => EmptyString.get(0))
+    shouldRaise[\IndexOutOfBounds[\ZZ32\]\](fn (): () => ignore(EmptyString.get(0)))
     out = PieceCollector()
     out.print("ab", 'c', 1, (2, 3))
     assert(out.collected, "abc1(2,3)", "print writes its arguments' strings in order")

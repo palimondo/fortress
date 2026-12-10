@@ -35,7 +35,7 @@ run():() = do
   assert(false NOTIN b,"F IN Just(T)")
   for x <- a do
     println("WRONG: Generated stuff from Nothing.")
-    fail(x)
+    fail("" || x)
   end
   times: ZZ32 := 0
   for x <- b do
