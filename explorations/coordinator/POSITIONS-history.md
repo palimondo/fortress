@@ -4892,3 +4892,21 @@ pointer words refreshed in: F-27, F-76, F-175
 ### P-30
 
 2026-12-10 15:07Z · noted · correcting the 1st block of 2026-12-10 15:07Z · by coordinator: The time of his message that this block quotes, 'I'm not saying that there's a wrong reading ...', is 2026-12-10T15:07:12Z by the transcript, not 14:5x UTC as the block says.
+
+### P-184
+
+2026-12-10 15:24Z · added · by coordinator: His answer of 2026-12-10 15:2x UTC to review-queue item 539, on the coordinator's options 1 (planes first, the triage's answer of 2026-12-08, the default that landed) and 2 (planes last, the team's layout): 'Of course, option 2, the worker fucked up, correct it to the team's layout.'
+
+### P-184
+
+2026-12-10 16:44Z · rewritten · by coordinator: Attribution corrected: git blame stops at 5a68404fdf (David Chase, 2012-07-19), a commit where the conversion cut the parent links; the literal entered array3test in f95d0488e6 (jmaessen, 2007-11-07), and the printing with ';;' in 9afe5fb396 (black, 2008-12-11), by git log -S. The curator was told of the correction at 2026-12-10 16:0x UTC, before item 651.
+
+- P-184 **A rank-3 array literal fills its indices as the team's code does: index 0 is the row, index 1 the position along the row, and index 2 the plane.** So `[1 2; 3 4;; 5 6; 7 8]` holds 2 at `[0,1,0]` and 5 at `[0,0,1]`: a rank-2 literal's indices stay as they are, and the dimension that `;;` adds is the last index. The specification states the layout only at rank 2, where a row's elements are on the second index (`Specification/basic/expressions/aggregate.tex`, "Array Expressions"), and it gains a sentence for rank 3 in the revision form (P-96). The planes-first reading, index 0 the plane and the row's elements on the last index, is not taken. Why: the team's code agrees at rank 3 and the specification does not speak there: David Chase's `ProjectFortress/tests/array3test.fss` of July 2012 declares `c: ZZ32[3,4,2]` for three rows of four on each of two planes and asserts those bounds, the library's `Array3.asString` prints index 1 along a row and index 2 as the plane (`Library/FortressLibrary.fss:3368-3392`), and the team's tests `arrayTest2` and `BadBounds` write the same layout; walk builds it.
+
+### P-185
+
+2026-12-10 16:46Z · added · by coordinator: His position of 2026-12-10T15:46:38Z on review-queue item 651, after the coordinator's options 1 (element type alone, as landed), 2 (the whole list) and 3 (both): 'So I think the checker should accept the short or the long form if the long form matches the values that are derived from it.' ('like, I think we should not refuse RR64 and then 1, 2, 3, because the size of this is obviously 3, so that static parameter can be derived from the literal. Same with the index or lower bound 0'); the coordinator restated it as both forms, a mismatched whole list refused, both paths alike, and at 15:54:23Z he answered 'your summarization of the array literal types looks good to me.'
+
+### P-184
+
+2026-12-10 16:46Z · noted · correcting the block of 2026-12-10 16:44Z · by coordinator: The block's 'told ... at 2026-12-10 16:0x UTC' is wrong: the correction went to him in the coordinator's reply to his 'next question' of 2026-12-10T15:36:07Z, the message that put item 651.
