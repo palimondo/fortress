@@ -666,6 +666,14 @@ trait Misc { self: STypeChecker with Common with Functionals =>
           signal(v, errorMsg("The varargs parameter ", checkedId, " is used, whose type ", ty,
                              " the libraries do not declare."))
           return expr
+        // A built-in type whose values are the libraries' payload objects, as
+        // the number types, is a type of many values and no singleton object:
+        // its name denotes no value (objects.tex, "Object Declarations").
+        case STraitType(_, name, Nil, _)
+          if sargs.isEmpty && name.getText == id.getText &&
+             com.sun.fortress.compiler.NamingCzar.payloadObjectClass(ty) != null =>
+          signal(v, id.getText + " is a type of many values, not a value.")
+          return expr
         case _ =>
       }
       if ( !sargs.isEmpty )
