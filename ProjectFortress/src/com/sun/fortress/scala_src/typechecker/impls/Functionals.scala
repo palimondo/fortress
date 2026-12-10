@@ -1540,14 +1540,14 @@ trait Functionals { self: STypeChecker with Common =>
    * type is found, or a result has no type: the results stay as they are. A
    * result of type Bottom, an exit or a throw, gives no value.
    */
-  def numeralMeeting(leaves: List[Expr]): Option[Type] = {
+  def numeralMeeting(leaves: List[Expr], more: List[Type] = Nil): Option[Type] = {
     val numerals = leaves.filter(NumeralConversion.isNumeral)
     // a numeral without a type is one whose check failed, as in a non-last
     // expression refused for its value, and is left as it is
     if (numerals.isEmpty || numerals.exists(getType(_).isEmpty)) return None
     val typed = leaves.filter(l => !NumeralConversion.isNumeral(l) &&
                                    !getType(l).exists(_.isInstanceOf[BottomType]))
-    val types = typed.map(l => getType(l).getOrElse(return None))
+    val types = typed.map(l => getType(l).getOrElse(return None)) ++ more
     val default = numeralDefault(numerals)
     if (types.isEmpty) return default
     val j = normalize(analyzer.join(types))
@@ -1832,29 +1832,59 @@ trait Functionals { self: STypeChecker with Common =>
         case _ => super.walk(node)
       }
     }
-    domain.foreach { case (_, d) => if (bare(d).isEmpty) finder(d) }
+    // A tuple argument at a parameter type that is a tuple of its size stands
+    // element by element, each element at its own declared type, as an
+    // argument stands at its parameter type: so the order on pairs meets the
+    // numerals 2 and 2.5 of (1,2) < (1,2.5) at their second position. An
+    // argument of a tuple type that is no tuple expression gives its
+    // elements' types (Right).
+    type Arg = Either[Either[Expr, FnExpr], Type]
+    def flat(a: Arg, d: Type): List[(Arg, Type)] = (a, d) match {
+      case (Left(Left(STupleExpr(_, es, None, Nil, _))), STupleType(_, ds, None, Nil)) if es.size == ds.size =>
+        es.zip(ds).flatMap { case (e, t) => flat(Left(Left(e)), t) }
+      case (Left(Left(e)), STupleType(_, ds, None, Nil)) if !mayDefault(e) => getType(e) match {
+        case Some(t@STupleType(_, ts, None, Nil)) if ts.size == ds.size => flat(Right(t), d)
+        case _ => List((a, d))
+      }
+      case (Right(STupleType(_, ts, None, Nil)), STupleType(_, ds, None, Nil)) if ts.size == ds.size =>
+        ts.zip(ds).flatMap { case (t, x) => flat(Right(t), x) }
+      case _ => List((a, d))
+    }
+    val flatDomain = domain.flatMap { case (a, d) => flat(Left(a), d) }
+    flatDomain.foreach { case (_, d) => if (bare(d).isEmpty) finder(d) }
     val groups: Map[IdOrOp, Type] =
       if (context.isDefined) Map()
-      else domain.flatMap(p => bare(p._2)).distinct.filterNot(elsewhere).flatMap { n =>
+      else flatDomain.flatMap(p => bare(p._2)).distinct.filterNot(elsewhere).flatMap { n =>
         // the arguments at one type parameter meet by the one meeting rule:
         // numerals, joins of numerals and typed values (numeralMeeting)
-        val at = domain.collect { case (a, d) if bare(d) == Some(n) => a }
-        if (at.forall(_.isLeft) && at.exists(a => NumeralConversion.isNumeral(a.left.get) || numeralResult(a.left.get)))
-          numeralMeeting(at.flatMap(a => resultLeaves(a.left.get))).map(n -> _)
+        val at = flatDomain.collect { case (a, d) if bare(d) == Some(n) => a }
+        val exprs = at.collect { case Left(Left(e)) => e }
+        if (at.exists { case Left(Right(_)) => true; case _ => false }) None
+        else if (exprs.exists(e => NumeralConversion.isNumeral(e) || numeralResult(e)))
+          numeralMeeting(exprs.flatMap(resultLeaves), at.collect { case Right(t) => t }).map(n -> _)
         else None
       }.toMap
-    domain.map {
-      case (Left(e), d) if NumeralConversion.isNumeral(e) => bare(d) match {
-        case Some(n) => Left(groups.get(n).flatMap(numeralInto(e, _)).getOrElse(e))
+    def converted(e: Expr, d: Type): Expr = (e, d) match {
+      case (t@STupleExpr(SExprInfo(sp, p, _), es, None, Nil, inApp), STupleType(_, ds, None, Nil)) if es.size == ds.size =>
+        val nes = es.zip(ds).map { case (x, xt) => converted(x, xt) }
+        if (nes.zip(es).forall(q => q._1 eq q._2) || nes.exists(getType(_).isEmpty)) t
+        else STupleExpr(SExprInfo(sp, p, Some(NF.makeTupleType(sp, toJavaList(nes.map(getType(_).get))))),
+                        nes, None, Nil, inApp)
+      case _ if NumeralConversion.isNumeral(e) => bare(d) match {
+        case Some(n) => groups.get(n).flatMap(numeralInto(e, _)).getOrElse(e)
         case None => d match {
           case t: TraitType if NumeralConversion.defaultName(e).exists(_ == t.getName.getText) &&
                                t.getArgs.isEmpty =>
-            Left(coercions.buildCoercion(e, t).filter(NumeralConversion.isDefault).getOrElse(e))
-          case _ => Left(e)
+            coercions.buildCoercion(e, t).filter(NumeralConversion.isDefault).getOrElse(e)
+          case _ => e
         }
       }
-      case (Left(e), d) if numeralResult(e) && bare(d).exists(groups.contains) =>
-        Left(joinInto(e, groups(bare(d).get)).getOrElse(e))
+      case _ if numeralResult(e) && bare(d).exists(groups.contains) =>
+        joinInto(e, groups(bare(d).get)).getOrElse(e)
+      case _ => e
+    }
+    domain.map {
+      case (Left(e), d) => Left(converted(e, d))
       case (a, _) => a
     }
   }

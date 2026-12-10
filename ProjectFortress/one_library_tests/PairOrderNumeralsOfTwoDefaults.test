@@ -1,0 +1,5 @@
+# Pairs whose second elements are the numerals 2 and 2.5 compare by the pair order, compiled under the one library.
+tests=PairOrderNumeralsOfTwoDefaults
+link
+run
+run_out_contains=PASS
