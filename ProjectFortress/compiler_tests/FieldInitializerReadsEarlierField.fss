@@ -1,0 +1,21 @@
+(* A field's initializer reads a field declared before it in the same object, with or without a type, whose name is in scope there at its initializer's type (objects.tex, section "Field Declarations"). *)
+component FieldInitializerReadsEarlierField
+export Executable
+
+object Pair(a: ZZ32, b: ZZ32)
+    sz = a + b
+    twice: ZZ32 = sz + sz
+end
+
+object TypedPair(a: ZZ32, b: ZZ32)
+    sz: ZZ32 = a + b
+    twice: ZZ32 = sz + sz
+end
+
+run(): () = do
+    assert(Pair(2, 3).twice, 10, "twice reads the field sz before it, declared without a type")
+    assert(TypedPair(2, 3).twice, 10, "twice reads the field sz before it, declared with a type")
+    println("PASS")
+end
+
+end

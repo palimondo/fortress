@@ -5974,6 +5974,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         // 1) add field to the class
         // 2) add field along with initializer to list of instance fields to put in the constructor
         // 3) add field to scope for use in methods
+        // 4) add field to scope for the initializers of the fields after it, read from the
+        //    object being built, which the constructor fills in the fields' order
+        //    (Specification/basic/objects.tex, section "Field Declarations")
         for (Decl d : header.getDecls()) {
             if (d instanceof VarDecl) {
          	   // A var field is kept in a cell, as a var value parameter is; any other field
@@ -6026,6 +6029,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 
          		   //3) add field to scope for method codegen
          		   addStaticVar(fieldVcg);
+
+         		   //4) add field to scope for the later fields' initializers
+         		   initCodeGen.addStaticVar(fieldVcg);
                 }
                if (tupleFields != null)
                    initCodeGen.instanceFields.put(

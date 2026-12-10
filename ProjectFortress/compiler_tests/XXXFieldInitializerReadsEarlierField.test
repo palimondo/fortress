@@ -1,4 +1,0 @@
-# The program whose field initializer reads an earlier field of its object runs and prints PASS; today it dies in the object's constructor after REACHED.
-tests=XXXFieldInitializerReadsEarlierField
-run
-run_out_contains=REACHED
