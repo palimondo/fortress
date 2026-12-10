@@ -1,0 +1,5 @@
+# The program that reads the reverse of an array's map through three static types links under the one library's selection and runs.
+tests=OneLibraryMappedArrayReverse
+link
+run
+run_out_contains=PASS

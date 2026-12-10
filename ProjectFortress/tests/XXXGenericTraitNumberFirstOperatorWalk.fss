@@ -1,0 +1,26 @@
+component XXXGenericTraitNumberFirstOperatorWalk
+export Executable
+
+(* Under walk, a generic trait's functional + with the number first loads beside AdditiveGroup's own +, the two excluding at their second parameters, since the trait excludes every multiplicative ring (advanced/overloading.tex, "Declarations with Static Parameters"). *)
+
+trait Vec[\T extends { Number, MultiplicativeRing[\T\] }\] extends AdditiveGroup[\Vec[\T\]\]
+        excludes { AnyMultiplicativeRing }
+    getter x(): T
+    opr +(self, v: Vec[\T\]): Vec[\T\] = V[\T\](self.x + v.x)
+    opr -(self): Vec[\T\] = V[\T\](- self.x)
+    opr +(other: T, self): Vec[\T\] = V[\T\](other + self.x)
+end
+
+object V[\T extends { Number, MultiplicativeRing[\T\] }\](x0: T) extends Vec[\T\]
+    getter x(): T = x0
+    getter zero(): Vec[\T\] = V[\T\](x0 - x0)
+end
+
+run(): () = do
+    v = V[\RR64\](4.0)
+    w = 1.0 + v
+    assert(w.x, 5.0, "a number plus a Vec, the number first")
+    println("PASS")
+end
+
+end

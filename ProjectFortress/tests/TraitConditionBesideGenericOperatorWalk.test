@@ -1,0 +1,2 @@
+# Walk refuses at load a generic trait's functional MIN under a where condition on the trait's parameter beside a generic MIN bounded by the same condition.
+load_exception_contains=fails the Meet Rule

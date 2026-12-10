@@ -19,8 +19,6 @@ each⟦nat r, nat c⟧(f: RR64 → RR64, a: Matrix⟦RR64,r,c⟧): Matrix⟦RR64
 opr ⊙⟦T extends { Number, MultiplicativeRing⟦T⟧ }, nat n⟧(a: Vector⟦T,n⟧, b: Vector⟦T,n⟧): Vector⟦T,n⟧
 opr ⊙⟦T extends { Number, MultiplicativeRing⟦T⟧ }, nat r, nat c⟧(a: Matrix⟦T,r,c⟧, b: Matrix⟦T,r,c⟧): Matrix⟦T,r,c⟧
 opr /⟦nat n⟧(a: Vector⟦RR64,n⟧, b: Vector⟦RR64,n⟧): Vector⟦RR64,n⟧
-opr +⟦nat n⟧(a: Vector⟦RR64,n⟧, x: RR64): Vector⟦RR64,n⟧
-opr -⟦nat n⟧(a: Vector⟦RR64,n⟧, x: RR64): Vector⟦RR64,n⟧
 opr √⟦nat n⟧(a: Vector⟦RR64,n⟧): Vector⟦RR64,n⟧
 exp⟦nat n⟧(a: Vector⟦RR64,n⟧): Vector⟦RR64,n⟧
 log⟦nat n⟧(a: Vector⟦RR64,n⟧): Vector⟦RR64,n⟧

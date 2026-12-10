@@ -1,0 +1,5 @@
+# A list comprehension over two generators gives its body's values in the generators' order, compiled under the one library's selection, as walk does.
+tests=OneLibraryListComprehension
+link
+run
+run_out_contains=PASS

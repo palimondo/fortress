@@ -10,7 +10,10 @@ run(): () = do
     a = <|[\ZZ32\] 1, 2|>
     c = a || <|[\String\] "x"|>
     assert(kinds(c), "ZZ32:false Number:false Object:true", "|| of a list of ZZ32 and a list of String")
-    assert(|c|, 3, "|| keeps every element")
+    typecase c of
+        l: List[\Object\] => assert(|l|, 3, "|| keeps every element")
+        else => assert(false, "|| of a list of ZZ32 and a list of String is a list of Object")
+    end
     d: List[\ZZ32\] = a.addLeft(0)
     assert(kinds(d), "ZZ32:true Number:false Object:false", "addLeft of a ZZ32 to a list of ZZ32")
     e: List[\ZZ32\] = a.addRight(3)

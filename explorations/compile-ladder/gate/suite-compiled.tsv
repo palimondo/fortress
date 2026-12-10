@@ -139,6 +139,7 @@ tests/LocalFunctionRecursiveWalk.fss	prelude
 tests/LocalFunctionValueWalk.fss	prelude
 tests/LocalRevertsInAtomicWalk.fss	one
 tests/MapExprTest.fss	one
+tests/MappedArrayReverseWalk.fss	one
 tests/MaybeIsNothingWalk.fss	one
 tests/MethodStaticArgInference.fss	one
 tests/MethodStaticArgInheritedGeneric.fss	prelude
@@ -239,8 +240,10 @@ tests/TypecaseTypeOnlyElementWalk.fss	one
 tests/TypecaseTypeParamArmWalk.fss	prelude
 tests/UnderscoreId.fss	one
 tests/UnwrittenBigMinMaxWalk.fss	one
+tests/UnwrittenComprehensionDeclaredTypeWalk.fss	one
 tests/UnwrittenEmptyFloatSumWalk.fss	one
 tests/UnwrittenReductionWalk.fss	one
+tests/UnwrittenSequentialReductionWalk.fss	one
 tests/ValueObjectCC64Walk.fss	one
 tests/Variable.VarWTypes.fss	prelude
 tests/VectorNormElementTypesWalk.fss	one
@@ -298,6 +301,7 @@ tests/atomic4.fss	prelude
 tests/atomic5.fss	one
 tests/atomicArrayOps.fss	one
 tests/atomicTest.fss	prelude
+tests/bigEncloserCall.fss	one
 tests/buffons.fss	one
 tests/chain0.fss	one
 tests/chain2.fss	one
@@ -336,6 +340,7 @@ tests/han.fss	prelude
 tests/ifGetter.fss	one
 tests/ifTest.fss	one
 tests/immutableTopLevel.fss	one
+tests/importBig.fss	one
 tests/infixBars.fss	prelude
 tests/initOrder.fss	prelude
 tests/instantiateNatParam.fss	prelude
@@ -374,6 +379,7 @@ tests/restTest2a.fss	one
 tests/returnAndMutateTuple.fss	one
 tests/rshiftbug.fss	one
 tests/seqLoop.fss	one
+tests/simpleBig.fss	one
 tests/simpleExp.fss	one
 tests/simplify1.fss	one
 tests/taskTrace2.fss	one

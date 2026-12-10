@@ -1,0 +1,5 @@
+# Under the one library's selection, the program that writes a file and reads its lines back with FileReadStream links, with File and FileSupport, and runs.
+tests=OneLibraryFileRead
+link
+run
+run_out_contains=PASS

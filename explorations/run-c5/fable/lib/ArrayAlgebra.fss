@@ -18,8 +18,6 @@ each⟦nat r, nat c⟧(f: RR64 → RR64, a: Matrix⟦RR64,r,c⟧): Matrix⟦RR64
 opr ⊙⟦T extends { Number, MultiplicativeRing⟦T⟧ }, nat n⟧(a: Vector⟦T,n⟧, b: Vector⟦T,n⟧): Vector⟦T,n⟧ = a.pmul(b)
 opr ⊙⟦T extends { Number, MultiplicativeRing⟦T⟧ }, nat r, nat c⟧(a: Matrix⟦T,r,c⟧, b: Matrix⟦T,r,c⟧): Matrix⟦T,r,c⟧ = a.pmul(b)
 opr /⟦nat n⟧(a: Vector⟦RR64,n⟧, b: Vector⟦RR64,n⟧): Vector⟦RR64,n⟧ = tabulatedVector⟦RR64,n⟧(fn i ⇒ a[i] / b[i])
-opr +⟦nat n⟧(a: Vector⟦RR64,n⟧, x: RR64): Vector⟦RR64,n⟧ = each(fn e ⇒ e + x, a)
-opr -⟦nat n⟧(a: Vector⟦RR64,n⟧, x: RR64): Vector⟦RR64,n⟧ = each(fn e ⇒ e - x, a)
 opr √⟦nat n⟧(a: Vector⟦RR64,n⟧): Vector⟦RR64,n⟧ = each(fn e ⇒ √e, a)
 exp⟦nat n⟧(a: Vector⟦RR64,n⟧): Vector⟦RR64,n⟧ = each(fn e ⇒ exp e, a)
 log⟦nat n⟧(a: Vector⟦RR64,n⟧): Vector⟦RR64,n⟧ = each(fn e ⇒ log e, a)

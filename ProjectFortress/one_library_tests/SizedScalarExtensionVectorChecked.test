@@ -1,0 +1,3 @@
+# The program that binds a Vector plus or minus a number, the vector first, at its sized type compiles under the one library's selection.
+tests=SizedScalarExtensionVectorChecked
+compile

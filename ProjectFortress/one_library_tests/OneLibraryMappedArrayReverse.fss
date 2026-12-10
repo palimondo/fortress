@@ -1,0 +1,21 @@
+(* Under the one library's selection, the reverse of an array's map generates the mapped elements back to front and has the array's size, read through the map's own type, Generator and Indexed. *)
+component OneLibraryMappedArrayReverse
+export Executable
+
+run(): () = do
+    a: Array[\ZZ32,ZZ32\] = array[\ZZ32\](4).fill(0)
+    a[0] := 10
+    a[1] := 20
+    a[2] := 30
+    a[3] := 40
+    m = a.map[\ZZ32\](fn (x: ZZ32): ZZ32 => x + 1)
+    assert(BIG ||[x <- m.reverse] (" " x), " 41 31 21 11", "the reverse of the mapped array generates its mapped elements back to front")
+    assert(|m.reverse|, 4, "the reverse of the mapped array has the array's size")
+    g: Generator[\ZZ32\] = m
+    assert(BIG ||[x <- g.reverse] (" " x), " 41 31 21 11", "the reverse read through Generator")
+    i: Indexed[\ZZ32,ZZ32\] = m
+    assert(BIG ||[x <- i.reverse] (" " x), " 41 31 21 11", "the reverse read through Indexed")
+    println("PASS")
+end
+
+end
