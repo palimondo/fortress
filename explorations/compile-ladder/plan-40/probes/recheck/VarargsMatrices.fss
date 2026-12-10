@@ -1,0 +1,10 @@
+(* the size of a varargs array of matrices, compiled on the one library *)
+component VarargsMatrices
+export Executable
+count(ms: Array[\RR64,(ZZ32,ZZ32)\]...): ZZ32 = |ms|
+run(): () = do
+    a = matrix[\RR64,2,3\]().fill(1.5)
+    b = matrix[\RR64,3,2\]().fill(2.5)
+    println "n " count(a, b)
+  end
+end

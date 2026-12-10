@@ -1,0 +1,13 @@
+(* a generic object's own generic functional operator, compiled *)
+component GenObjGenOpr
+export Executable
+object Bx[\nat p, nat r\](v: ZZ32)
+    opr juxtaposition[\nat e\](self, b: Bx[\r,e\]): Bx[\p,e\] = Bx[\p,e\](v + b.v)
+end
+run(): () = do
+    a = Bx[\2,3\](1)
+    b = Bx[\3,4\](2)
+    c = a b
+    println "v " c.v
+  end
+end

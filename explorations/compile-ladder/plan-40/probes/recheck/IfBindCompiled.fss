@@ -1,0 +1,8 @@
+(* an if clause that binds a generator's value, compiled *)
+component IfBindCompiled
+export Executable
+f(s: String): ZZ32 = if i <- s.indexOf(' ') then i else -1 end
+run(): () = do
+    println "f " f("ab cd") " " f("abcd")
+  end
+end

@@ -1,0 +1,10 @@
+(* seq over a varargs array of strings, compiled on the one library *)
+component SeqStrings
+export Executable
+names(xs: String...): String = do
+    out: String := ""
+    for x <- seq(xs) do out := out || x end
+    out
+  end
+run(): () = do println "names " names("a", "b", "c") end
+end
