@@ -1,0 +1,11 @@
+(* An if clause without a binding whose value is a Maybe is no Boolean, so walk refuses it (if.tex, section "If Expressions"). *)
+component IfMaybeClauseRefusedWalk
+export Executable
+
+held: Maybe[\ZZ32\] = Just(3)
+
+chosen: String = if held then "then" else "else" end
+
+run(): () = println(chosen)
+
+end
