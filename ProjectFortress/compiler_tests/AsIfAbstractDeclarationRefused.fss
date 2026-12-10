@@ -5,15 +5,18 @@ export Executable
 trait S
   abstract tag(self, n: ZZ32): String
   abstract tag(self, s: String): String
+  abstract name(): String
 end
 
 object O extends S
   tag(self, n: ZZ32): String = "n"
   tag(self, s: String): String = s
+  name(): String = "O"
 end
 
 run(): () = do
   println(tag(O asif S, "d" asif String))
+  println((O asif S).name())
   println(tag(O, "e"))
 end
 

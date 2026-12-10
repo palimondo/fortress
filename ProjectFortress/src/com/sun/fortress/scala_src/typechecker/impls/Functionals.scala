@@ -94,18 +94,22 @@ trait Functionals { self: STypeChecker with Common =>
    * chosen overloading, an abstract method: the assumed types are the call's
    * static and dynamic types, so that the selected declaration's body would
    * run, and it has none (type-annotation.tex, "Type Assumption"). A method is
-   * abstract as AbstractMethodChecker reads it.
+   * abstract by its modifier, or where it has no body outside an api.
    */
   def selectsAbstractByAssumption(args: List[Expr], overloading: Option[Overloading]): Boolean =
     args.nonEmpty && args.forall(_.isInstanceOf[AsIfExpr]) &&
-    overloading.toList.flatMap(o => env.getFnIndices(o.getUnambiguousName).getOrElse(Nil)).exists {
-      case m: HasSelfType => m.ast match {
-        case f: FnDecl =>
-          NU.getMods(f).isAbstract || (f.getBody.isNone && m.declaringTrait.getApiName.isNone)
-        case _ => false
-      }
+    overloading.toList.flatMap(o => env.getFnIndices(o.getUnambiguousName).getOrElse(Nil)).exists(isAbstractMethod)
+
+  // A method of an api declares no body, and is abstract only by its modifier.
+  def isAbstractMethod(fnl: Functional): Boolean = fnl match {
+    case m: HasSelfType => m.ast match {
+      case f: FnDecl =>
+        NU.getMods(f).isAbstract ||
+        (f.getBody.isNone && !NU.getSpan(f).getFileName.endsWith(".fsi"))
       case _ => false
     }
+    case _ => false
+  }
 
 
   /**
@@ -2027,6 +2031,14 @@ trait Functionals { self: STypeChecker with Common =>
     // invocations include only a single arg.
     val AppCandidate(bestArrow, bestSargs, List(bestArg), Some(bestOver), bestFnl) = candidates.head
     val newSargs = if (sargs.isEmpty) bestSargs.filter(!_.isLifted) else sargs
+    // A receiver and arguments that are all type assumptions select the
+    // declaration that runs, as at a function's call.
+    if (checkedObj.isInstanceOf[AsIfExpr] && getArgList(bestArg).forall(_.isInstanceOf[AsIfExpr]) &&
+        bestFnl.exists(isAbstractMethod)) {
+      signal(expr, "The type assumptions of this call select an abstract declaration of " +
+                   NU.nameString(method) + ", which has no body to run.")
+      return expr
+    }
 
     if (bestFnl.isNone) {
        signal(expr, errorMsg("Method Invocation best Fnl is none"))
