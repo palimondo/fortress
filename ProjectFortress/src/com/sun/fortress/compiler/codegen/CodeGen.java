@@ -1095,6 +1095,34 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      (There may be some issues with normalized inheritance and
       comprises clauses.)
     */
+    /*
+     * The methods that dumpMethodChaining considers, in the order in which it writes their
+     * forwarders: by name, then by the declaration as it prints (its static parameters, its
+     * parameters and its return type), then by the type that declares it, then by its line and
+     * column.  The relation iterates in the order of its tuples' hashes, which add each
+     * Functional's identity hash, so that two compiles of one source wrote a class's methods
+     * in two orders (R-996).  The sort is stable, and reads no identity hash and no absolute path.
+     */
+    private static List<edu.rice.cs.plt.tuple.Pair<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>>
+        inWrittenOrder(Relation<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> methods) {
+        List<edu.rice.cs.plt.tuple.Pair<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>> out =
+            new ArrayList<edu.rice.cs.plt.tuple.Pair<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>>();
+        for (edu.rice.cs.plt.tuple.Pair<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> m : methods)
+            out.add(m);
+        Collections.sort(out, new Comparator<edu.rice.cs.plt.tuple.Pair<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>>() {
+            public int compare(edu.rice.cs.plt.tuple.Pair<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> a,
+                               edu.rice.cs.plt.tuple.Pair<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> b) {
+                int c = NodeUtil.nameString(a.first()).compareTo(NodeUtil.nameString(b.first()));
+                if (c == 0) c = a.second()._1().toString().compareTo(b.second()._1().toString());
+                if (c == 0) c = a.second()._3().toString().compareTo(b.second()._3().toString());
+                if (c == 0) c = Integer.compare(a.second()._1().getSpan().getBegin().getLine(), b.second()._1().getSpan().getBegin().getLine());
+                if (c == 0) c = Integer.compare(a.second()._1().getSpan().getBegin().column(), b.second()._1().getSpan().getBegin().column());
+                return c;
+            }
+        });
+        return out;
+    }
+
     private void dumpMethodChaining(String [] superInterfaces, boolean includeCurrent) {
         debug("Dump method chaining");
         /*
@@ -1162,7 +1190,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         Map<Functional, Functional> overriddenHere = overriddenNotProvided(hidden);
         debug("Considering chains for ", currentTraitObjectType, ": ", toConsider);
         for (edu.rice.cs.plt.tuple.Pair<IdOrOpOrAnonymousName,scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>
-                 assoc : toConsider) {
+                 assoc : inWrittenOrder(toConsider)) {
             scala.Tuple3<Functional, StaticTypeReplacer, TraitType> tup = assoc.second();
             TraitType tupTrait = tup._3();
             StaticTypeReplacer inst = tup._2();
