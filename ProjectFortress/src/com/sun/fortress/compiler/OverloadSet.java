@@ -729,6 +729,28 @@ nameTemp + "\n" +
     }
 
     /**
+     * The arrow type of the overloaded function that getSignature describes: each
+     * parameter type and the range joined over the members of t that take paramCount
+     * arguments.  A reference to an overloaded name that no arrow type receives makes its
+     * closure at this type (CodeGen.forFnRef).
+     */
+    public static ArrowType getArrow(IntersectionType t, int paramCount, TypeAnalyzer ta) {
+        Span span = NodeUtil.getSpan(t);
+        Type domain;
+        if (paramCount == 0) {
+            domain = NodeFactory.makeVoidType(span);
+        } else if (paramCount == 1) {
+            domain = getParamType(t, 0, 1, ta);
+        } else {
+            List<Type> elements = new ArrayList<Type>(paramCount);
+            for (int i = 0; i < paramCount; i++)
+                elements.add(getParamType(t, i, paramCount, ta));
+            domain = NodeFactory.makeTupleType(span, elements);
+        }
+        return NodeFactory.makeArrowType(span, domain, getRange(t, paramCount, ta));
+    }
+
+    /**
      * Checks the parameter count against the intersection type to see if
      * this is a real overloading, or one that can trivially be disambiguated
      * by counting parameters.

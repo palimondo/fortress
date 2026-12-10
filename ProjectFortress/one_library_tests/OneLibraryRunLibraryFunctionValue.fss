@@ -1,0 +1,15 @@
+(* A library function's overloaded name, passed where an arrow type receives it, runs the library's declaration at that arrow type. *)
+component OneLibraryRunLibraryFunctionValue
+export Executable
+
+say(g: String -> (), s: String): () = g(s)
+both(g: (String, String) -> Boolean, s: String, t: String): Boolean = g(s, t)
+num(g: String -> ZZ32, s: String): ZZ32 = g(s)
+
+run(): () = do
+  assert(both(match, "ab", "ab"), "match passed at (String, String) -> Boolean")
+  assert(num(strToInt, "42"), 42, "strToInt passed at String -> ZZ32")
+  say(println, "PASS")
+end
+
+end

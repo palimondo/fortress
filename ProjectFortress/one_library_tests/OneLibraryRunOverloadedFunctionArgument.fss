@@ -1,0 +1,28 @@
+(* A function's name beside a generic declaration of the name, passed in a generic function's body where an arrow type receives it, runs its declaration at that arrow type. *)
+component OneLibraryRunOverloadedFunctionArgument
+export Executable
+
+each[\nat n\](f: RR64 -> RR64, a: Vector[\RR64,n\]): Vector[\RR64,n\] = do
+  w: Vector[\RR64,n\] = vector[\RR64,n\]()
+  for i <- seq(0#n) do w[i] := f(a[i]) end
+  w
+end
+
+sgn(x: RR64): RR64 = if x > 0 then 1.0 elif x < 0 then -1.0 else 0.0 end
+sgn[\nat n\](v: Vector[\RR64,n\]): Vector[\RR64,n\] = each(sgn, v)
+
+signs[\nat n\](v: Vector[\RR64,n\]): Vector[\RR64,n\] = each(sgn, v)
+
+run(): () = do
+  a: Vector[\RR64,3\] = vector[\RR64,3\]()
+  a[0] := -2.5
+  a[1] := 4.0
+  a[2] := 0.0
+  s = signs(a)
+  t = sgn(a)
+  assert(s[0], -1.0, "signs passes sgn at RR64 -> RR64")
+  assert(t[1], 1.0, "the generic sgn passes sgn at RR64 -> RR64")
+  println("PASS")
+end
+
+end

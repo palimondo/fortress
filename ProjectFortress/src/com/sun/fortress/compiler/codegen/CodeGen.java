@@ -450,6 +450,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         this.ci = c.ci;
         this.env = c.env;
         this.orphanedFunctionalMethods = c.orphanedFunctionalMethods;
+        this.receivedFnRef = c.receivedFnRef;
+        this.receivedArrow = c.receivedArrow;
     }
 
     public CodeGen(Component c,
@@ -2514,6 +2516,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             // Generate descriptor for init method of task
             String init = taskConstructorDesc(freeVars);
 
+            receiveAt(arg, domain_types.get(i));
             String task = delegate(arg, tDesc, init, freeVars, fvts);
             tasks[i] = task;
             results[i] = tDesc;
@@ -2533,6 +2536,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         if (n > 1) mv.visitLabel(groupStart);
 
         // arg 0 gets compiled in place, rather than turned into work.
+        receiveAt(args.get(0), domain_types.get(0));
         args.get(0).accept(this);
         conditionallyCastParameter(args.get(0), domain_types.get(0));
         if (vcgs != null) vcgs.get(0).assignValue(mv);
@@ -5040,6 +5044,132 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         return getLocalVarOrNull(x.getOriginalName());
     }
 
+    /* The argument that a call's parameter of arrow type receives, and that type, while the
+       argument is compiled (receiveAt); forFnRef reads them for an overloaded name. */
+    private Expr receivedFnRef = null;
+    private Type receivedArrow = null;
+
+    private void receiveAt(Expr arg, Type t) {
+        if (arg instanceof FnRef && t instanceof ArrowType) {
+            receivedFnRef = arg;
+            receivedArrow = t;
+        }
+    }
+
+    private static void arrowsOf(Type t, List<ArrowType> out) {
+        if (t instanceof ArrowType) out.add((ArrowType) t);
+        else if (t instanceof IntersectionType)
+            for (Type e : ((IntersectionType) t).getElements()) arrowsOf(e, out);
+    }
+
+    private boolean lteqOrFalse(Type s, Type t) {
+        try {
+            return typeAnalyzer.lteq(s, t);
+        } catch (RuntimeException e) {
+            return false;
+        }
+    }
+
+    /*
+     * The declaration of an overloaded name, one of the arrows of its type it, that a value
+     * received at the arrow type received takes: the most specific declaration without
+     * static parameters whose domain holds received's, as a call with arguments of
+     * received's domain would choose (Specification/basic/functions.tex, "Function
+     * Applications").  Its plain name at its signature is the declaration, or the dispatch
+     * among it and the declarations more specific than it.  Null where nothing receives the
+     * value or no declaration is the most specific.
+     */
+    private ArrowType declarationReceivedAt(IntersectionType it, Type received) {
+        if (!(received instanceof ArrowType)) return null;
+        Type domain = ((ArrowType) received).getDomain();
+        List<ArrowType> arrows = new ArrayList<ArrowType>();
+        arrowsOf(it, arrows);
+        List<ArrowType> applicable = new ArrayList<ArrowType>();
+        for (ArrowType a : arrows)
+            if (a.getInfo().getStaticParams().isEmpty() && lteqOrFalse(domain, a.getDomain()))
+                applicable.add(a);
+        for (ArrowType a : applicable) {
+            boolean least = true;
+            for (ArrowType b : applicable)
+                if (b != a && !lteqOrFalse(a.getDomain(), b.getDomain())) { least = false; break; }
+            if (least) return a;
+        }
+        return null;
+    }
+
+    /* The declaration whose closure an overloaded name as a value is: the class and the
+       method that the closure invokes, the method's arrow type, and the api in which that
+       type's names are read. */
+    private static final class DeclaredValue {
+        final Pair<String, String> classAndMethod;
+        final ArrowType arrow;
+        final APIName typesIn;
+        DeclaredValue(Pair<String, String> classAndMethod, ArrowType arrow, APIName typesIn) {
+            this.classAndMethod = classAndMethod;
+            this.arrow = arrow;
+            this.typesIn = typesIn;
+        }
+    }
+
+    /*
+     * The declaration of the overloaded name x at the arrow taken: the member of x's overload
+     * declaration, which the overload rewriter wrote with each member's api, whose signature
+     * is taken's, by its own name in the component or api that declares it, as a call of it
+     * names it; where the api's cover drops the member, the api's uncovered declaration above
+     * it, which dispatches to it, as a direct call names it (coveredApiCallTarget).  Null where
+     * no member has that signature.
+     */
+    private DeclaredValue declarationAt(FunctionalRef x, ArrowType taken) {
+        String sig = NamingCzar.jvmMethodDesc(taken, component.getName());
+        String overloaded = x.getNames().get(0).getText();
+        for (Decl d : component.getDecls()) {
+            if (!(d instanceof _RewriteFnOverloadDecl) ||
+                !((_RewriteFnOverloadDecl) d).getName().getText().equals(overloaded))
+                continue;
+            for (IdOrOp fn : ((_RewriteFnOverloadDecl) d).getFns()) {
+                Option<APIName> fnapi = fn.getApiName();
+                APIName a = fnapi.isSome() ? fnapi.unwrap() : thisApi();
+                Set<Function> fs = fnapi.isSome() ?
+                    env.api(a).functions().matchFirst(NodeFactory.makeLocalIdOrOp(fn)) :
+                    ci.functions().matchFirst(fn);
+                for (Function f : fs) {
+                    if (!f.staticParameters().isEmpty() || !NamingCzar.jvmSignatureFor(f, a).equals(sig))
+                        continue;
+                    Function w = fnapi.isSome() ? apiDeclarationAbove(a, f) : null;
+                    if (w == null)
+                        return new DeclaredValue(new Pair<String, String>(NamingCzar.apiAndMethodToMethodOwner(a, f),
+                                                                          NamingCzar.apiAndMethodToMethod(a, f)),
+                                                 taken, thisApi());
+                    scala.Option<ArrowType> wa = STypesUtil.makeArrowFromFunctional(w, true);
+                    if (wa.isEmpty())
+                        return null;
+                    return new DeclaredValue(new Pair<String, String>(NamingCzar.apiAndMethodToMethodOwner(a, w),
+                                                                      NamingCzar.apiAndMethodToMethod(a, w)),
+                                             wa.get(), a);
+                }
+            }
+        }
+        return null;
+    }
+
+    /* The number of arguments that every declaration of an overloaded name as a value takes. */
+    private int overloadedValueArity(FnRef x, IntersectionType it) {
+        List<ArrowType> arrows = new ArrayList<ArrowType>();
+        arrowsOf(it, arrows);
+        int k = -1;
+        for (ArrowType a : arrows) {
+            Type d = a.getDomain();
+            int n = d instanceof TupleType ? ((TupleType) d).getElements().size() : 1;
+            if (!a.getInfo().getStaticParams().isEmpty() ||
+                (d instanceof TupleType && ((TupleType) d).getVarargs().isSome()) ||
+                (k >= 0 && n != k))
+                throw sayWhat(x, "Can't compile an overloaded function as a value that no arrow type receives yet, " +
+                              "where a declaration has static parameters or varargs, or the declarations take different numbers of arguments");
+            k = n;
+        }
+        return k;
+    }
+
     // Setting up the alias table which we will refer to at runtime.
     public void forFnRef(FnRef x) {
         debug("forFnRef ", x);
@@ -5091,18 +5221,40 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 
         } else { // not generic reference.
 
-            // If it's an overloaded type, oy.
             com.sun.fortress.nodes.Type arrow = exprType(x);
-            // Capture the overloading foo, mutilate that into the name of the thing that we want.
-            Pair<String, String> method_and_signature = resolveMethodAndSignature(
-                    x, arrow, pc_and_m.second());
+            com.sun.fortress.nodes.Type resolveAt = arrow;
+            APIName typesIn = thisApi();
+            int savedParamCount = paramCount;
+            Pair<String, String> method_and_signature;
+            try {
+                if (arrow instanceof IntersectionType) {
+                    /* An overloaded name as a value, which no application gives a number of
+                       arguments: its closure is the declaration that the receiving arrow type
+                       takes, else the overloaded function at the number of arguments that
+                       all its declarations take. */
+                    IntersectionType it = (IntersectionType) arrow;
+                    ArrowType taken = declarationReceivedAt(it, x == receivedFnRef ? receivedArrow : null);
+                    DeclaredValue declared = taken == null ? null : declarationAt(x, taken);
+                    if (declared != null) {
+                        arrow = resolveAt = declared.arrow;
+                        typesIn = declared.typesIn;
+                        pc_and_m = declared.classAndMethod;
+                    } else {
+                        paramCount = overloadedValueArity(x, it);
+                        arrow = OverloadSet.getArrow(it, paramCount, typeAnalyzer);
+                    }
+                }
+                method_and_signature = resolveMethodAndSignature(x, resolveAt, pc_and_m.second());
+            } finally {
+                paramCount = savedParamCount;
+            }
             /* we now have package+class, method name, and signature.
              * Emit a static reference to a field in package/class/method+envelope+mangled_sig.
              * Classloader will see this, and it will trigger demangling of the name, to figure
              * out the contents of the class to be loaded.
              */
-            String arrow_desc = NamingCzar.jvmTypeDesc(arrow, thisApi(), true);
-            String arrow_type = NamingCzar.jvmTypeDesc(arrow, thisApi(), false);
+            String arrow_desc = NamingCzar.jvmTypeDesc(arrow, typesIn, true);
+            String arrow_type = NamingCzar.jvmTypeDesc(arrow, typesIn, false);
             String PCN = pc_and_m.first() + "$" +
 
             method_and_signature.first() +
@@ -6565,6 +6717,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         if (vcgs == null) {
             int i = 0;
             for (Expr arg : args) {
+                receiveAt(arg, domain_types.get(i));
                 arg.accept(this);
                 conditionallyCastParameter(arg, domain_types.get(i++));
             }
@@ -8968,6 +9121,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                     for (int i = 0; i < l; i++) {
                         Expr expr = exprs.get(i);
                         Type t = arg_tts.get(i);
+                        receiveAt(expr, t);
                         expr.accept(this);
 
                         conditionallyCastParameter(expr, t);
@@ -9013,7 +9167,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             } else if (arg_t instanceof VarType ) { 
                 arg.accept(this);
                 conditionallyCastParameter(arg, arg_t);
-            } else if (domain_type instanceof ArrowType) { 
+            } else if (domain_type instanceof ArrowType) {
+                receiveAt(arg, domain_type);
                 arg.accept(this);
                 conditionallyCastParameter(arg, domain_type);
             } else {
@@ -9795,6 +9950,13 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                     refuseGenericAssumption((FunctionalRef) fn);
                 // Higher-order call.
                 fn.accept(this); // Puts the VarRef function on the stack.
+                /* A variable that holds an overloaded function, at the arrow type of the
+                   declaration that the call chooses: its closure is the overloaded function's
+                   at another arrow type (forFnRef), which the cast wraps. */
+                VarCodeGen held = fn instanceof VarRef ?
+                    getLocalVarOrNull(((VarRef) fn).getVarId(), ((VarRef) fn).getStaticArgs()) : null;
+                if (held != null && held.fortressType instanceof IntersectionType)
+                    conditionallyCastParameter((Expr) null, exprType(fn));
             }
             fnRefIsApply = false;
             Type domain_type = ((ArrowType)(x.getFunction().getInfo().getExprType().unwrap())).getDomain();
