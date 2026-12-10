@@ -1155,8 +1155,10 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         }
         /* The bridges of the classes of the supertraits that this class does not extend, ahead
          * of the forwarders below: a bridge to the declaration that replaces another at the same
-         * parameter types takes that declaration's name and descriptor. */
-        if (payloadObjectSuper == null) {
+         * parameter types takes that declaration's name and descriptor.  A payload object's
+         * class extends its payload class, the class of no supertrait, so it writes the
+         * bridges of every supertrait's class: alreadyIncluded is empty for it. */
+        {
             Set<Functional> viaFirst = Collections.newSetFromMap(new java.util.IdentityHashMap<Functional, Boolean>());
             for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> f : alreadyIncluded.secondSet())
                 viaFirst.add(f._1());
@@ -6296,7 +6298,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 	debug("Dump method chaining for ", x);
         dumpMethodChaining(superInterfaces, false);
         // dumpErasedMethodChaining(superInterfaces, false);
-        if (payload == null) narrowingBridges(STypesUtil.declToTraitType(currentTraitObjectDecl));
+        narrowingBridges(STypesUtil.declToTraitType(currentTraitObjectDecl));
 	debug("End of dump method chaining for ", x);
         
         /* RTTI stuff */

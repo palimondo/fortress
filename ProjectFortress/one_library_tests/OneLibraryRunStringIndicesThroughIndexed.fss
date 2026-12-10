@@ -1,5 +1,5 @@
 (* Under the one library's selection, a string read through the type Indexed answers its indices, which String narrows to a full range. *)
-component XXXOneLibraryRunStringIndicesThroughIndexed
+component OneLibraryRunStringIndicesThroughIndexed
 export Executable
 
 run(): () = do
