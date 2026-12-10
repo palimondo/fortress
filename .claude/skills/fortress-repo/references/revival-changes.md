@@ -1,20 +1,22 @@
 # What the revival changed in the team's Fortress
 
-This part gives the rules of revived Fortress where they differ from the team's Fortress and from Java, Scala, Haskell or Julia. A rule holds on both paths unless it names one. A sentence that names a POSITIONS entry (P-N) states a decision of the curator. A sentence without one states a fact of the tree. Build on it. When you cite it, cite the code or a test that shows it, not a POSITIONS entry.
+This part gives the rules of revived Fortress where they differ from the team's Fortress and from Java, Scala, Haskell or Julia. A rule holds on both paths unless it names one. A sentence that names a POSITIONS entry (P-N) states a decision of the curator. A sentence without one states a fact of the tree; build on it. To cite such a fact, cite the code or a test that shows it, not a POSITIONS entry.
 
-The team's later decision wins over its earlier one (P-26), so the type papers (`Papers/`) win over the Working Draft. The Working Draft is the unrevised specification, in `Specification-1.0-frozen/`. Do not copy its examples that the revised specification, `Specification/`, marks "Not allowed": they break the exclusion rule (P-97). An old note of the team, a team test and your training can be right about the team's walk and wrong here.
+The team's later decision wins over its earlier one (P-26), so the type papers (`Papers/`) win over the Working Draft, and the revival revises `Specification/` to follow them. The Working Draft is the unrevised specification, in `Specification-1.0-frozen/`. Do not copy its examples that the revised specification, `Specification/`, marks "Not allowed": they break the exclusion rule (P-97). An old note of the team, a team test and your training can be right about the team's walk and wrong here.
 
-A path that departs from a rule here has a defect. Where the two paths differ, the difference is a defect, not a rule (P-180). Record or fix it as `tests-writing.md`, "How a defect is recorded", says. If no rule here decides the case and no ledger row holds it, explore it. A program that one path accepts is not proven valid. Walk's load check also refuses some valid programs. If walk refuses a program, find the case in `interpreter.md`, "What walk checks", before you change the program or walk.
+A path that departs from a rule here has a defect. Where the two paths differ, the difference is a defect, not a rule (P-180). Record or fix it as `tests-writing.md`, "How a defect is recorded", says. If the record does not settle the case, explore it. A program that one path accepts is not proven valid. Walk's load check also refuses some valid programs. If walk refuses a program, find the case in `interpreter.md`, "What walk checks", before you change the program or walk.
 
 A ledger row (R-N) is a row of the gap ledger. It holds a defect, or a case that no rule decides yet. A FACTS entry (F-N) cited in place of a row names a known defect too. When you test such a defect, write the test as for a row, and cite the entry. A passage marked "Silent defect" names a defect that gives no error on at least one path.
 
-The rules hold for the one library, which walk runs and `fortress compile` reads with `FORTRESS_LIBRARY=one`. Until the switch-over, a compile without it checks against the compiler's prelude, which lacks rules of "Numbers" and "Traits and objects": `QQ`, `Index`, `=` over `Any`, `/` except at `RR64`, and some conversions and powers. `compiler.md`, "The compiler's prelude, until the switch-over", lists the gaps. Do not fix them in the prelude.
+The rules hold for the one library, which walk runs and `fortress compile` reads with `FORTRESS_LIBRARY=one`. Until the switch-over, a compile without it checks against the compiler's prelude, which lacks rules of "Numbers" and "Traits and objects", among them `QQ`, `Index`, `=` over `Any` and `/` except at `RR64`. `compiler.md`, "The compiler's prelude, until the switch-over", lists the gaps. Do not fix them in the prelude.
 
 ## Dispatch and overloading
 
-**Overloads may differ in their static parameters (P-45).** An example is `ident[\T extends Shape\](x: T): T` beside `ident[\T extends Round\](x: T): T`. A declaration's declared domain is the set of argument types that its parameter types accept at some instance within their bounds. The overloading rules of `SKILL.md` apply to declared domains. The more specific declaration's return type must be a subtype of the other's at every instance that the argument types allow. The most specific declaration runs, whatever the order of the declarations: not the first case written, as in a Scala or Haskell match.
+**Overloads may differ in their static parameters (P-45).** An example is `ident[\T extends Shape\](x: T): T` beside `ident[\T extends Round\](x: T): T`. A declaration's declared domain is the set of argument types that its parameter types accept at some instantiation within their bounds. The overloading rules of `SKILL.md` apply to declared domains. The more specific declaration's return type must be a subtype of the other's at every instantiation that the argument types allow. The most specific declaration runs, whatever the order of the declarations: not the first case written, as in a Scala or Haskell match.
 
-**Where declarations have static parameters, exclusion is read over the whole tuple of parameter types (P-152).** A value has at most one instance of a generic type, so `o[\T\](x: P[\T\], b: Box[\T\])` beside `o[\T\](x: Q[\T\], b: Box[\T\])` is valid where `P[\T\] excludes { Q[\T\] }`. `interpreter.md`, "What walk checks", gives the detail.
+**Where declarations have static parameters, exclusion is read over the whole tuple of parameter types (P-152).** A value has at most one instantiation of a generic type, so `o[\T\](x: P[\T\], b: Box[\T\])` beside `o[\T\](x: Q[\T\], b: Box[\T\])` is valid where `P[\T\] excludes { Q[\T\] }`. `interpreter.md`, "What walk checks", gives the detail.
+
+**A top-level function must not be more specific than a functional method of its name, also within one component** (`Specification/basic/overloading.tex:80-84`, `basic/components/source-code.tex:264-265`). So beside `opr +(self, other: S)` in a trait `S`, a top-level `opr +(a: V, b: V)` for a subtype `V` of `S` is refused. The checker says 'is more specific than the declaration of the functional method'. **Silent defect (R-1385):** walk runs such a function unless both the function and the trait have static parameters.
 
 **Two functional methods with equivalent parameter types are duplicates, wherever `self` stands.** Both paths also refuse these (P-149):
 
@@ -59,27 +61,27 @@ Two string literals of one text are one object (P-171). `≡` (`EQV`) and `≢` 
 
 ## Static parameters, `where` clauses and sizes
 
-**A type parameter that a call does not fix takes its bound, narrowed by the call's expected type (P-48).** If no declaration of the enclosing call applies as written, a call written as its argument takes as its expected type each such declaration's parameter type at that position (P-51). So for `takesBox64(b: BoxT[\ZZ64\])`, `takesBox64(mk())` instantiates `mk[\T\](): BoxT[\T\]` at `ZZ64`. `compiler.md`, "The checker's gaps", "Inference:", gives the detail.
+**A type parameter that a call does not fix takes its bound, narrowed by the call's expected type (P-48).** If no declaration of `f` applies to `f(g(x))` as written, `g(x)` takes as its expected type, in turn, each declaration's parameter type at its position (P-51). So for `takesBox64(b: BoxT[\ZZ64\])`, `takesBox64(mk())` instantiates `mk[\T\](): BoxT[\T\]` at `ZZ64`. `compiler.md`, "The checker's gaps", "Inference:", gives the detail.
 
 **Sizes are compared by their written form (P-55):** `2 3` is `6`, but `s0 s1` is not `s1 s0` (`compiler.md`, "The checker's gaps", "Sizes:").
 
 **Three `where` forms are built (P-151):**
 
-- conditional extension, an `extends` entry under a `where` clause of trait constraints alone, which holds only where they hold;
+- conditional extension, an `extends` entry under a `where` clause of constraints `T extends SomeTrait` alone, which holds only where they hold;
 - a function's or method's condition on its own static parameters, or a method's on its trait's, checked at the call;
 - a `where`-clause variable in a `comprises` clause, as `E` in `AnyList comprises List[\E\] where [\E\]`.
 
 `compiler.md`, "The checker's gaps", gives the detail. **Silent defects:**
 
 - the checker reads an `extends` entry under any other `where` clause as unconditional (F-255);
-- walk and the compiled runtime apply a conditional extension at every instance (R-774);
+- walk and the compiled runtime apply a conditional extension at every instantiation (R-774);
 - walk runs a dotted call that breaks a method's condition (R-777, R-1313).
 
 ## Numbers
 
 **The number types are flat siblings (P-43).** Seven are value objects (P-178): `ZZ32`, `ZZ64`, `ZZ`, `NN32`, `NN64`, `RR32` and `RR64`. `QQ` is a trait whose values are the value object `Ratio` (P-166). Declare a program's own number type below `Number` (P-160). No type can extend one of the seven. Walk says 'Attempt to extend object type ZZ32', the checker 'Invalid type in extends clause: ZZ32'.
 
-**The team's `Int`, `Long`, `Float`, `BigNum` and `UnsignedLong` do not exist.** Each is undefined: 'Float is undefined.' Write `ZZ32` for `Int`, `ZZ64` for `Long`, `RR64` for `Float`, `ZZ` for `BigNum` and `NN64` for `UnsignedLong`. A `typecase` arm at a name that names no type gets the same message. Write an arm over every value as `x: Any =>`: the team's `x =>` reads `x` as a type and is refused. In a tuple arm, an undefined name binds any element, with no message, so under walk `(NoSuchType, ZZ32) =>` takes `("s", 3)` (R-1064). Check that each name in a tuple arm names a type.
+**The team's `Int`, `Long`, `Float`, `BigNum` and `UnsignedLong` do not exist.** Each is undefined: 'Float is undefined.' Write `ZZ32` for `Int`, `ZZ64` for `Long`, `RR64` for `Float`, `ZZ` for `BigNum` and `NN64` for `UnsignedLong`. A `typecase` arm at a name that names no type gets the same message. Write an arm over every value as `x: Any =>`: the team's `x =>` reads `x` as a type and is refused. In a tuple arm, walk binds an undefined name to any element, with no message, so `(NoSuchType, ZZ32) =>` takes `("s", 3)` (R-1064). Check that each name in a tuple arm names a type.
 
 **A numeral converts where it stands (P-173, P-174).** Its own type is `NaturalNumeral[\n, r, v\]`, or `RadixPointNumeral[\n, m, r, v\]` with a radix point. `n` counts the digits, `m` those after the point, `r` is the radix, and `v` is the digits read as one integer in that radix. Both lie below `Numeral`, a sibling of the number types. No numeral value exists at run time, so a numeral type has no getters and no `=`. A numeral has no exponent: write `0.000000001`, since `1.0E-9` does not parse.
 
@@ -89,7 +91,7 @@ Elsewhere a numeral takes its default: `ZZ32`, or `ZZ64` or `ZZ` where it does n
 
 **A program's own number type takes a numeral only through a numeral coercion (P-174, P-176).** That is a coercion generic over the numeral's numbers, as `coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\])`. A numeral type is valid only as the parameter type of a coercion or an operator. The static arguments are naturals of any size. In the body, each converts as a numeral does where it stands, not as the `ZZ32` of a plain `nat` parameter, and is a `ZZ` where nothing fixes a type. A `where` clause on the coercion bounds the numerals that the type takes. Coercions do not chain, so a coercion from `ZZ32` never takes a numeral, unlike Haskell's `fromInteger`. `library.md` gives the form, with `Byte`.
 
-**An expression of numerals alone folds exactly before the checker (P-173).** The fold covers the arithmetic operators, `^` up to the exponent 4096, `MIN`, `MAX`, the comparisons, and `DIV`, `REM`, `MOD`, `GCD`, `LCM`, `CHOOSE` and `MINMAX` over integers. It leaves alone the wrapping, saturating and bitwise operators, the shifts, a division by zero, an integer base at a negative exponent, and a result that can be `-0.0`. A comparison folds to a boolean. Any other result is one exact constant that converts as a numeral does at a number type, or takes its default. A quotient that is not whole stays `n / d` and defaults to `QQ`. The string concatenation `||` of string literals folds too (P-171). So `2147483647 + 1` is the `ZZ64` 2147483648, and `(0.1 + 0.2 = 0.3)` is `true`. A test of run-time arithmetic needs a variable operand.
+**An expression of numerals alone folds exactly before the checker (P-173).** The fold covers, within size limits, the arithmetic operators, `^`, `MIN`, `MAX`, the comparisons, and `DIV`, `REM`, `MOD`, `GCD`, `LCM`, `CHOOSE` and `MINMAX` over integers. It leaves alone the wrapping, saturating and bitwise operators, the shifts, a division by zero, an integer base at a negative exponent, and a result that can be `-0.0`. A comparison folds to a boolean. Any other result is one exact constant that converts as a numeral does at a number type, or takes its default. A quotient that is not whole stays `n / d` and defaults to `QQ`. The string concatenation `||` of string literals folds too (P-171). So `2147483647 + 1` is the `ZZ64` 2147483648, and `(0.1 + 0.2 = 0.3)` is `true`. A test of run-time arithmetic needs a variable operand.
 
 A program's own number type takes a folded constant only through a coercion from the constant's default type, since coercions do not chain (P-174). So `b: Byte = 2 + 3` needs a coercion from `ZZ32`, and `h: Half = 10/20` one from `QQ`; a numeral coercion is not enough. A negated numeral, as `-3`, is the type's prefix `-` on the coercion's result for `3`.
 
@@ -117,6 +119,6 @@ A program's own number type takes a folded constant only through a coercion from
 
 ## Implementation limits
 
-**Write every parameter type.** The compiled checker refuses a parameter without a type, "Missing parameter type for", unless the exported api's declaration gives it. Walk runs it, except in a method that implements an abstract one. Inference of a parameter's type is not built (R-405). A function without a return type takes it from the one api declaration at its parameter types, else from its body.
+**Write every parameter type.** The compiled checker refuses a parameter without a type, "Missing parameter type for", unless the exported api's declaration gives it. Walk runs it, except in a method that implements an abstract one. Inference of a parameter's type is not built (R-405). A function without a return type takes it from the single api declaration at its parameter types, else from its body.
 
 **Silent defect (R-609): walk counts an implicit strided subscript from the wrong end.** `[:b:c]`, with the upper bound `b` and the stride `c`, counts from the left end of the axis, so `"abcdef"[:3:2]` is `"ac"`. Walk gives `"bd"` on an array, a list or a string.

@@ -1963,3 +1963,19 @@ The cold read of these changes, 2026-12-09, its flags settled by the writer (`ex
 - `revival-changes.md`, "Traits and objects": P-60 and P-147 reworded with no change of meaning.
 - `revival-changes.md`, "Numbers", P-165's `=`: the two pairs named apart. `library.md`, the coercion of `ZZ32` into `RR64`.
 - `revival-changes.md`, R-1008: "an object's method". Ledger R-1008.
+
+## Climb batch 39c's update, 2026-12-10
+
+The orientation workflow's update of `revival-changes.md` for climb batch 39c (`explorations/compile-ladder/climb-batch-39c/orientation/`), installed from its `orientation.md` by its `judgement.md`. Six sections installed. "Traits and objects" was held and keeps its old text. Base: `revival-changes.md` at `01910ba149`, 18,385 characters; after, 18,942.
+
+- "Dispatch and overloading": a new paragraph, a top-level function must not be more specific than a functional method of its name, also within one component, with the checker's message; "Silent defect (R-1385): walk runs such a function unless both the function and the trait have static parameters". F-318; ledger R-1385 and R-894; `Specification/basic/overloading.tex:80-84`, `basic/components/source-code.tex:264-265`; `scala_src/typechecker/OverloadingChecker.scala:691`; `OverloadedFunction.java:1083`.
+- "Numbers": "The fold covers, within size limits, …, `^`, …" in place of "`^` up to the exponent 4096". F-339; `compiler/desugarer/IntegerLiteralFoldingVisitor.java:88`, `:325`.
+- The opening: "To cite such a fact" in place of "When you cite it"; wording only.
+- The opening: "and the revival revises `Specification/` to follow them". POSITIONS P-26.
+- The opening: "If the record does not settle the case, explore it". `SKILL.md`, "Rules for every task".
+- The opening: the prelude's gaps given "among them", and "and some conversions and powers" cut. `compiler.md`, "The compiler's prelude, until the switch-over", keeps the full list.
+- "instance" made "instantiation" at P-45, P-152 and R-774. `SKILL.md`, "Fortress as a language".
+- "Static parameters", P-51: the rule stated with `f(g(x))`. POSITIONS P-51.
+- "Static parameters", conditional extension: "constraints `T extends SomeTrait`". `compiler.md`, "The checker's gaps", "Conditional extension".
+- "Numbers", R-1064: the clause names walk. Ledger R-1064, whose notes say that the checker refuses the arm.
+- "Implementation limits": "the single api declaration"; wording only.
