@@ -1,6 +1,6 @@
 # Rung Y (`rung-library-loaders-comprehension`): record lines for the gather
 
-Written by the rung worker of climb batch 40, run 1, for the gather's fold. The commits on `wip/rung-library-loaders-comprehension`: `c4e77175c7` (R-1172), `eb5aa76666` (R-1352, with R-96's list case and R-825's test), `319c8e3144` (R-1383, and R-339's new case), `670f24f305` (R-1342's `Vector` half in part, C5's two vocabulary lines), `9ba7585988` (R-1377, R-1397, R-1398, R-1419), `ae9ccb91fe` (R-96's map case), and the commit of this record. NEW-Y-1 is the placeholder of the one new row. REPORT.md beside this file holds the detail of each line.
+Written by the rung worker of climb batch 40, run 1, for the gather's fold. The commits on `wip/rung-library-loaders-comprehension`: `c4e77175c7` (R-1172), `eb5aa76666` (R-1352, with R-96's list case and R-825's test), `319c8e3144` (R-1383, and R-339's new case), `670f24f305` (R-1342's `Vector` half in part, C5's two vocabulary lines), `9ba7585988` (R-1377, R-1397, R-1398, R-1419), `ae9ccb91fe` (R-96's map case), `374729d265` (six programs join `explorations/compile-ladder/gate/suite-compiled.tsv`), and the commits of the report and this record. NEW-Y-1 is the placeholder of the one new row. REPORT.md beside this file holds the detail of each line.
 
 ## FACTS.md
 
@@ -69,7 +69,7 @@ Open rows that cite a file this rung edited and stay (fork X3, P-180), each with
 
 ## Handover line
 
-Climb batch 40, run 1, rung Y (the library's loaders, its comprehension and its own declarations) on `wip/rung-library-loaders-comprehension`: `File` and `FileSupport` pass the checker and a program that imports `File` links and runs (`OneLibraryFileRead`), a compiled list comprehension gives its elements (`OneLibraryListComprehension`, promoted), `SimpleMappedIndexed`'s `reverse` at the meet of its two getters, `v + one` and `v - one` keep a `Vector`'s size (the number-first two and `MIN`/`MAX` left, R-1342), R-1356 traced and left, five walk tests respelled; the count 0 and the distance 0, as the last gate; R-1172, R-1352, R-1383, R-1377, R-1397, R-1398, R-1419, R-96 and R-825 to close; R-1342, R-1356, R-747 and R-339 rewritten; one new row (NEW-Y-1, `XXXGenericTraitNumberFirstOperatorWalk`).
+Climb batch 40, run 1, rung Y (the library's loaders, its comprehension and its own declarations) on `wip/rung-library-loaders-comprehension`: `File` and `FileSupport` pass the checker and a program that imports `File` links and runs (`OneLibraryFileRead`), a compiled list comprehension gives its elements (`OneLibraryListComprehension`, promoted), `SimpleMappedIndexed`'s `reverse` at the meet of its two getters, `v + one` and `v - one` keep a `Vector`'s size (the number-first two and `MIN`/`MAX` left, R-1342), R-1356 traced and left, five walk tests respelled; six programs join the gate's compiled list; the count 0 and the distance 0, as the last gate; `ant testSystem` (1,005), `ant testQuick` (2,420) and `ant testOneLibrary` (175) green, microGPT's three quick checks 7 of 7 under walk; R-1172, R-1352, R-1383, R-1377, R-1397, R-1398, R-1419, R-96 and R-825 to close; R-1342, R-1356, R-747 and R-339 rewritten; one new row (NEW-Y-1, `XXXGenericTraitNumberFirstOperatorWalk`).
 
 ## Revival change
 
