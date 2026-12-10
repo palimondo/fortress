@@ -7245,9 +7245,9 @@ The type of a static call whose argument's static type stands between two
 traits with \KWD{comprises} clauses, where its most specific declarations, or a
 declaration more specific than them that the call may run, have static
 parameters, is not given (\secref{revival-meet}).
-Two parameter types exclude each other when the only static arguments at which
-they could meet are ones that a bound rules out, \TYP{BottomType} among them,
-which programmers must not write and inference never chooses
+Two parameter types exclude each other when every static argument at which
+they could meet is one that a bound rules out, or \TYP{BottomType}, which
+programmers must not write and inference never chooses
 (\secref{bottom-type}, \secref{static-arg-inference}): the revival decided so
 on 8~December 2026, settling the question that this section had listed.
 The compiled type checker takes them to exclude where the static argument that
