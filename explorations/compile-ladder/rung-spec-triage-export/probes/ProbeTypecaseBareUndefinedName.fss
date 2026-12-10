@@ -1,0 +1,15 @@
+(* A typecase tuple clause that writes a name that names no type beside an element with an identifier: the grammar reads x as a type, undefined, and refuses the clause. *)
+component ProbeTypecaseBareUndefinedName
+export Executable
+
+desc(a: Any): String = typecase a of
+    (x, k: ZZ32) => "bound"
+    else => "else"
+  end
+
+run(): () = do
+  good: Any = ("x", 3)
+  println(desc(good))
+end
+
+end

@@ -7039,11 +7039,18 @@ outside the text.
 The full reasoning is in
 \nolinkurl{explorations/compile-ladder/rung-spec-triage-export/decision-record.md}
 in the revival's repository.
-\item[Effect] None: both implementations bind such names as stated, on a
+\item[Effect] Both implementations bind such names as stated, on a
 selector of type \TYP{Any} at a single type, at each element of a tuple of
 types, and at a tuple type
 (\nolinkurl{explorations/compile-ladder/rung-spec-triage-export/probes/ProbeTypecaseClauseNames.fss}
 in the revival's repository).
+A name that names no type, written without an identifier beside an element
+written with one, as \VAR{x} in \EXP{(x, k\COLON\mathbb{Z}32) \Rightarrow e},
+is an undefined type by this grammar, so the clause is a static error; the
+parser reads it as an identifier bound without a type, the compiled type
+checker accepts the clause (row~NEW-A-6 of the revival's gap ledger), and the
+interpreter stops when the clause runs, ``typecase match failure!'', as the
+code generator stops on it (row~964).
 The binding form \EXP{\KWD{typecase}\;x = e\;\KWD{of}} of the grammar's
 \emph{TypecaseBindings}, which this change does not touch, is accepted by
 neither implementation (row~1209 of the revival's gap ledger), and a name bound
