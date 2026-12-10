@@ -153,6 +153,7 @@ CVSingleton(a:Any): AnyCovColl = Singleton(a)
 
 covariantCompr[\T,R\](unwrap:AnyCovColl->R):Comprehension[\T,R,AnyCovColl,AnyCovColl\] =
     Comprehension[\T,R,AnyCovColl,AnyCovColl\](
-        fn xs => unwrap(upward(Empty[\T\],xs)), CVReduction[\T\], CVSingleton)
+        fn xs => unwrap(upward(Empty[\T\],xs)), CVReduction[\T\],
+        fn (a: T): AnyCovColl => Singleton[\T\](a))
 
 end

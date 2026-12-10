@@ -3,7 +3,7 @@ import CovariantCollection.{...}
 import List.{...}
 export Executable
 
-(* Under walk, APPCOV of empty and non-empty covariant collections at a narrower and a wider element type answers a collection at the wider type, whose toImmutableArray, toArray and dirtyIAF give its elements, and a list comprehension, which goes through covariantCompr, holds its elements in order (aggregate.tex, subsection "List Expressions"). *)
+(* Under walk, APPCOV of empty and non-empty covariant collections at a narrower and a wider element type answers a collection at the wider type, whose toImmutableArray, toArray and dirtyIAF give its elements, and a list comprehension, which goes through covariantCompr, holds its elements in order, also values of two instantiations of one generic object (aggregate.tex, subsection "List Expressions"). *)
 
 shapeOf(c: AnyCovColl): String =
     typecase c of
@@ -80,6 +80,11 @@ run(): () = do
     assert(ws[2], 2, "the comprehension of Number holds the ZZ32 element in its place")
     es: List[\ZZ32\] = <|[\ZZ32\] x | x <- 0#0 |>
     assert(|es|, 0, "a list comprehension over an empty generator is empty")
+    m23 = matrix[\RR64,2,3\]().fill(1.0)
+    m43 = matrix[\RR64,4,3\]().fill(2.0)
+    ms = <| (if i = 0 then m23 else m43 end) | i <- 0#2 |>
+    assert(|ms|, 2, "a list comprehension whose values are matrices of two sizes holds each")
+    assert(ms[1][3,2], 2.0, "the comprehension's second matrix, of the other size, in its place")
     println("PASS")
   end
 
