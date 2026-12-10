@@ -12,7 +12,10 @@
 # run 4, climb batch 39d, E, C, H and A, on run 3's (RUNS; gen39.py and check39.js take --run). The briefings of runs 2
 # to 4 beside S, added at the coordinator's amendment of 2026-12-08, take PLAN's list beside the target. At the
 # amendment for run 3 (2026-12-09, after run 2's landing 2f1b01c2d1), D's briefing gains R-1280 and R-996 with their
-# facts, sites and the judges' instructions, and V's R-1359, R-1358 and R-713 with theirs, as section 1 gives them.
+# facts, sites and the judges' instructions, and V's R-1359, R-1358 and R-713 with theirs, as section 1 gives them. At the
+# amendment for run 4 (2026-12-10, after run 3's landing 5591d372a1), E's briefing gains R-1349 and R-996's rest with
+# F-354, their sites, TopSort's sort with a comparator and run 3's review's section on R-996; C's R-1350 with its site;
+# H's R-12 with F-459 and its site, and F-401, as section 1 gives them.
 # The keys are each rung's briefing bullets in section 1, in their order, each as the record writes it, its backticks
 # dropped and REC, SPEC and SRC spelled out as section 1's opening paragraph gives them, each with the record's
 # reason, its backticks dropped and its first letter capitalized but where it opens with a code name; a check is
@@ -299,14 +302,21 @@ E_BRIEFING = [
   ('ledger:890', "A try's finally clause skipped on an escape, which closes.", CHECK),
   ('ledger:987', 'The parallelism analyzer counts a call by where its function is declared, which closes.', CHECK),
   ('ledger:876', "drandom's values depend on the schedule, which closes.", CHECK),
+  ('ledger:1349', "A field's initializer that reads an earlier field dies compiled, which closes.", CHECK),
+  ('ledger:996', "A dispatch method's order of tests between arms that exclude each other follows the identity hashes, which closes.", CHECK),
   ('ledger:1040', "Walk's half of item 562, rung H's."),
   ('P-175', "A call's arguments run in parallel where the analyzer judges them worth it, every arm joined.", CHECK),
   ('P-180', 'A defect fixed as the work goes, and its workaround dropped.'),
   ('F-373', 'Exits through try, catch and finally, on each path.', CHECK),
   ('F-401', "An exit's leaving of atomic blocks."),
   ('F-350', "The parallelism analyzer's choices."),
+  ('F-354', 'Two compiles need not give the same bytes, since the order follows the identity hashes.'),
   (TRI + 'The code generator and the run time', "The triage's answers that you build: items 501, 511 and 562.", CHECK),
+  ("doc:explorations/reviews/batch-39c-review.md#R-996 at the curator's word, judged", "The curator's word, the rest of R-996, its site, the form of its fix and the compiles to compare.", CHECK),
   ('code:' + SRC + 'compiler/codegen/CodeGen.java#public void forTry(Try x) {', "R-890's site.", CHECK),
+  ('code:' + SRC + 'compiler/codegen/CodeGen.java#public void forVarRef(VarRef v) {', "R-1349's site, beside isSizeInValuePosition.", CHECK),
+  ('code:' + SRC + 'compiler/OverloadSet.java#public void split(boolean computeSubsets) {', "R-996's site, which sorts the arms in the order of a hash set.", CHECK),
+  ('code:' + SRC + 'useful/TopSort.java#public static <T extends TopSortItem<T>> List<T> prioritized(Iterable<T> unsorted, Comparator<T> comp) {', 'The topological sort that breaks ties by a comparator.'),
   (FORKS_SECTION, 'The defaults you build.', CHECK),
 ]
 
@@ -316,6 +326,7 @@ C_BRIEFING = [
   ('ledger:941', "A type assumption that selects an abstract declaration, which closes with H's half.", CHECK),
   ('ledger:405', 'An untyped parameter, whose method half you build; its function half stays.', CHECK),
   ('ledger:1064', "A tuple arm's undefined name bound over Any, which closes.", CHECK),
+  ('ledger:1350', "An object expression's field without a type, refused by the checker, which closes.", CHECK),
   ('ledger:962', "The run time's half of a size read as a value, rung D's."),
   ('P-174', "A numeral's type is written only as a coercion's or an operator's parameter type.", CHECK),
   ('P-151', "The condition's scope: the extension and its members."),
@@ -326,6 +337,7 @@ C_BRIEFING = [
   ('F-382', "The typecase tuple arm's names."),
   (TRI + 'The checker', "The triage's answers that you build: items 177, 463, 599, 422, 551, 592 and 34.", CHECK),
   ('code:' + SRC + 'scala_src/typechecker/TypeWellFormedChecker.scala#private def numeralTypeWritten(t: TraitType, name: Id): Boolean =', "Item 463's site.", CHECK),
+  ('code:' + SRC + 'scala_src/typechecker/impls/Misc.scala#case o@SObjectExpr(SExprInfo(span,parenthesized,_),', "R-1350's site, which binds the object expression's fields from their untyped lvalues.", CHECK),
   (FORKS_SECTION, 'The defaults you build.', CHECK),
 ]
 
@@ -336,13 +348,17 @@ H_BRIEFING = [
   ('ledger:941', 'A type assumption that selects an abstract declaration, whose walk half is yours.', CHECK),
   ('ledger:405', 'An untyped parameter, whose method half under walk is yours.'),
   ('ledger:1082', 'A built-in number type named as a value, whose walk half is yours.'),
+  ('ledger:12', "Walk ignores an array literal's written static arguments, which closes where small.", CHECK),
   ('P-12', 'Walk is the reference path until it runs the checker.'),
   ('P-180', 'A defect fixed as the work goes, and its workaround dropped.'),
   ('F-373', 'Exits through try, catch and finally, on each path.', CHECK),
+  ('F-401', "An exit's way out of atomic and tryatomic blocks under walk, which commits on LabelException."),
   ('F-239', "Walk's if on a Maybe."),
+  ('F-459', "A place's declared type under walk, which builds an array literal at its element type."),
   (TRI + 'Walk', "The triage's answer on the if clause, item 631.", CHECK),
   (TRI + 'The code generator and the run time', "The triage's answer on exits, item 562.", CHECK),
   ('doc:Specification/basic/expressions/label.tex#Label and Exit', 'Which evaluation an exit leaves, and what it runs on its way.'),
+  ('code:' + SRC + 'interpreter/evaluator/Evaluator.java#public FValue forArrayElements(ArrayElements x) {', "R-12's site, which reads no static argument.", CHECK),
   (FORKS_SECTION, 'The defaults you build.', CHECK),
 ]
 
