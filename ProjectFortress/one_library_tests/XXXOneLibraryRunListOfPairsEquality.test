@@ -1,0 +1,4 @@
+# Two lists of pairs compared by List's =, compiled under the one library's selection; today the run dies at the comparison, ClassCastException to StandardPartialOrder.
+tests=XXXOneLibraryRunListOfPairsEquality
+run
+run_out_contains=REACHED
