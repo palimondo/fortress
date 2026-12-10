@@ -4,16 +4,20 @@
 
 The consequential items that stay after the triages of 2026-11-23 and 2026-12-08, grouped by the work on PLAN's road that needs his word, in PLAN's order; each line gives the question and its default, and the item's own text in (b) gives the other way, the cost, the home and its "Needed by" line. A landing files only its consequential items here, each with its "Needed by" line, and brings this section and its counts in line; its other defaults go to FACTS or the gap ledger (`coordinator/tools/record-landing/routing.md`).
 
-**Counts**, 25 open items, all consequential:
-- Before climb batch 39c's commit stage: 1.
+**Counts**, 26 open items, all consequential:
+- Before climb batch 39d's commit stage: 1.
+- Before climb batch 40's walk rung: 1.
 - Before the switch-over: 5.
 - Q-walk, after the switch-over: 1.
 - Before microGPT compiles: 8.
 - Before microGPT runs fast: 1.
 - No planned work: 9.
 
-**Before climb batch 39c's commit stage** (PLAN, "Where we stand", "Next.": the commit stage runs the walk check).
+**Before climb batch 39d's commit stage** (PLAN, "Where we stand", "Next.": the commit stage runs the walk check).
 - **649.** Each of the walk check's three quick programs timed against its own last run (P-30, P-29). Default: as P-30 reads, the three at once in less than two minutes.
+
+**Before climb batch 40's walk rung** (PLAN, phase 4, "Beside the steps", "Walk": the rung that takes R-1387).
+- **539.** A rank-3 array literal's horizontal elements on the last index, as the triage answered, or on index 1, as the team's library and three team tests put them (R-1387). Default: the triage's answer.
 
 **Before the switch-over** (PLAN, phase 4: the names batch, which moves the compiled path onto the one library, and its line "His answers needed before the switch-over").
 - **21.** `NN32` into `RR64` against answer 8: the way to build P-75's coercion if it stays; one question with item 281. Default: not built.
@@ -127,7 +131,7 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
    - Home: `reviews/phase3-exit/judgement.md`, section 3.1, item 2; POSITIONS P-75; item 21; R-575
    - Needed by: the switch-over (PLAN, phase 4, "His answers needed before the switch-over"), with item 21, which the withdrawal settles.
 
-### Sizes and arrays (7)
+### Sizes and arrays (8)
 
 634. **When do the array design and the model's sized types come, now that the prelude's deletion comes last?** Decision D1 of PLAN's consolidation of 2026-12-07 (`process-engineering/plan-consolidation-2026-12-07/REPORT.md`). P-85 brings the array design's three questions back "after the switch-over", with decisions A (how an array of a number type gets its unboxed store, `RR64`'s `double[]` first) and B (where unboxed arithmetic happens); P-87 does the same for decision D, the sized types in the model's own text. Both were written when the switch-over was one step before phase 5. His decision of 2026-11-17 on item 512 (P-33) takes microGPT's slice first under the one library and puts the prelude's deletion last, so "after the switch-over" now reads two ways. The compiled ladder (`compile-ladder/plan-38/probes/ladder.md`) puts walls 7 and 9, the model's sizes, under decision D. Items 229, 230 and 37 hold the parts of the array design that wait.
    - Landed: nothing; PLAN keeps both decisions as written. No default on record.
@@ -176,6 +180,13 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
    - Home: `reviews/c4-fortress-way-2026-11-15.md`, sections 2.2, 2.3 and 6; P-9, P-27; item 37; `coordinator/postmortem-2026-11-24-held-list/evidence/held-lines-075-150.md`, line 121
    - Needed by: microGPT compiles: by his words, the work on compiled arrays (PLAN, phase 5, the array design).
 
+539. **What is the index order of a rank-3 array literal: its horizontal elements on the last index, or on index 1 as the team's library and tests put them?** The triage of 2026-12-08 answered this item: a rank-3 array literal puts its horizontal elements on the last index, so `[1 2; 3 4;; 5 6; 7 8]` gives `cube[0,0,1] = 2` and `cube[1,0,0] = 5`, by `Specification/basic/expressions/aggregate.tex:146-148`, whose example is rank 2. The triage was not his word, and it did not cite the team's sources at rank 3. The team's `Array3.asString` prints index 1 horizontal (`Library/FortressLibrary.fss:3368-3392`), and three team tests declare rank-3 literals at that layout (`ProjectFortress/tests/array3test.fss:15-22`, `arrayTest2.fss:17-24`, `BadBounds.fss:36-40`). So two of the team's sources disagree, and no decision says which wins. Under walk the literal puts its horizontal elements on index 1 today (R-1387). Climb batch 39c's rung V asked it (V.worker.1, V.skeptic.1), and its post-batch review judged it a real fork. No entry of POSITIONS and no INDEX line holds his word on it. The item's other question stays settled by the triage: R-323 is rewritten to what R-1023 measures, as a row whose claim is measured false is.
+   - Landed: the triage's answer, which `tests/XXXRankThreeLiteralOrderWalk.fss` holds as an expected failure and R-1387 records as walk's defect; nothing is respelled. Default: the triage's answer. It is reversible and touches no line of the model.
+   - The other way: the team's layout at rank 3, index 1 horizontal, as the library's printing and the three team tests have it; the triage's answer and the expected failure are then withdrawn, and R-1387 closes as no defect.
+   - Its cost: Under the default, walk's fix of R-1387 (`LHSEvaluator.libraryArrayAt`, `IndexedArrayWrapper.put` and `get`), with the three team tests and `Array3`'s printing respelled. Under the other way, the specification's sentence on rank 3 stated and the test withdrawn.
+   - Home: R-1387; `compile-ladder/rung-walk-overloading-names/REPORT.md:146`, "5. Rows not small"; `compile-ladder/climb-batch-39c/RECORD.md`, "Items for the curator, and where each is in `PLAN.md`"; `reviews/batch-39c-review.md`, section 3; `reviews/review-queue-triage-2026-12-08.md`, item 539; `PLAN-history.md`, "Climb batch 39c's landing, 2026-12-09", "Climb batch 39c, listed for his review"
+   - Needed by: climb batch 40's walk rung, which takes R-1387 after his answer (`reviews/batch-39c-review.md`, "For climb batch 40, not run 4", "His word first").
+
 ### The library's generators, strings and comparisons (1)
 
 224. **Does the bare `Nothing` wait for `where` clauses, or is it never tried (P-90)?** `Maybe`'s empty case is the team's parametric `Nothing[\T\]` (P-90). On 2026-09-21 at 21:20 UTC he kept that spelling and had the bare `Nothing`, one object for every `T`, recorded as future work, gated on `where` clauses. P-90 says so: "it needs a `where` clause that binds a type variable in an `extends` clause, which neither path implements, and it is not tried before then." The specification that his yes of 2026-09-26 ordered refuses the bare `Nothing` by instantiation exclusion, with or without a `where` clause, since one object would be a `Maybe` of every type at once (`Specification/basic-lib/convenience.tex`, its callout on `Nothing`; F-21, F-167). And the team's `where` forms are now being built (P-151), so the entry reads as if the gate were about to open. He held P-90 for his answer, so the entry is unchanged.
@@ -217,7 +228,7 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
    - The other way: The commit stage times each program and compares the time with that program's time at the last landing, within a stated margin.
    - Its cost: Under the default, nothing. Under the other way, a change of `coordinator/tools/mg-run.sh` and of the commit stage, a time kept for each program, a margin that no record states yet, and sentences of P-29 and P-30.
    - Home: POSITIONS P-30 and P-29; `coordinator/BOOT.md`, "His word of 15:07:33 UTC on 2026-12-09"; `coordinator/PLAN-history.md`, "The timed pairs of the walk check dropped, 2026-10-23"; `coordinator/tools/mg-run.sh`
-   - Needed by: climb batch 39c's commit stage, which runs the walk check (set by the landing workflow).
+   - Needed by: climb batch 39d's commit stage, which runs the walk check (set by the landing workflow). Climb batch 39c's commit stage ran it at the default, the three programs at once in about 55 s.
 
 ### The record, its tools and the repository (3)
 
@@ -433,7 +444,7 @@ Each settled by a decision of his or the specification's text, not by his word o
 - **648, Does the checker's retry of a call instantiate a generic function passed at an arrow-typed parameter by the types of the other arguments that it types again (R-1339; P-51)?** Settled at climb batch 39's landing, and landed at that answer by rung K (`412121e44a`): the retry instantiates the generic function also by the arguments that it types again, so `app(half, same(v))` checks as `app(half, v)` does. The team's text infers an identifier's static arguments "from the context of the function call" (`Specification/basic/expressions/var-ref.tex:34-39`, as at `a874948ac`), a generic declaration applies where some instance does (`inference.tex:54-56`), P-51 asks for one inference rule across contexts, and walk runs both calls, so by P-180 the refusal was a defect, not a fork. Home: `reviews/batch-39-review.md`, Part 1, finding 1, and section 3; PLAN-history, "Climb batch 39's landing, 2026-12-09", "Climb batch 39, listed for his review"; `coordinator/CLIMB-BATCH-39.md`, section 3, fork K1; R-1339, closed.
 - **650, Does the checker refuse `q: QQ = idg(0.5)` and `u: NN32 = idg(5)` for `idg[\T\](x: T): T`, as walk does (the numerals audit's open question 1)?** Settled at climb batch 39b's landing: the binding is refused, and the checker's acceptance is a defect. P-173 gives a numeral at an unbounded type parameter its default, and the expected type fixes only a type parameter that the return type mentions other than as its whole type (`Specification/basic/inference.tex:75-90`), so `T` is `RR64` or `ZZ32`. The audit's other reading contradicts P-173. Home: `reviews/numeral-places-audit-2026-12-08.md`, "Questions for the curator", item 1; `reviews/batch-39b-review.md`, Part 1, finding 4; PLAN, phase 4, "Beside the steps", the checker's line, where its row goes after its run on the landed build.
 
-### Settled at the triage of 2026-12-08 (76)
+### Settled at the triage of 2026-12-08 (75)
 
 Each settled, or found stale, by the triage of 2026-12-08 (`reviews/review-queue-triage-2026-12-08.md`), which judged part (b) against the team's text, the library as the team wrote it and his decisions, with the ruling's answer and its ground; a fix names the rows that climb batch 39 takes, and the triage's section on the item gives what in the tree departs.
 
@@ -494,7 +505,6 @@ Each settled, or found stale, by the triage of 2026-12-08 (`reviews/review-queue
 - **525, Fork W: walk has the numeral rule now, by the coordinator's reading of his words of 2026-11-10; does he confirm it?** Settled 2026-12-08 by the triage: confirmed, by P-46 ("no way that answers `false` is accepted") and P-173, which names R-1016 as where walk departs.
 - **527, What does the pair order answer for a pair of mixed numbers, as `(1,2) < (1,2.5)` (R-1211)?** Settled 2026-12-08 by the triage: `true`, since P-74's promotion and P-173's rule for several numerals fix the second position at `RR64`, and P-76 names coercion through tuple parameters as a walk gap. Fix for climb batch 39: R-1211.
 - **529, Is rung B's diff to the model's lines 32 to 36 held until the code generator compiles a typed array literal?** Settled 2026-12-08 by the triage: held, since the diff adds a wall on the model's compiled way until the code generator compiles a typed array literal, and P-87 shows it to him first.
-- **539, Is R-323 rewritten, and what is the index order of a rank-3 array literal?** Settled 2026-12-08 by the triage: a rank-3 array literal puts its horizontal elements on the last index, so `[1 2; 3 4;; 5 6; 7 8]` gives `cube[0,0,1] = 2` and `cube[1,0,0] = 5`, by `Specification/basic/expressions/aggregate.tex:146-148`, and R-323 is rewritten to what R-1023 measures, as a row whose claim is measured false is. Fix for climb batch 39: R-323 for the rewrite; no row for the order.
 - **551, Does a method take the types that it leaves out from the declaration that it implements (R-405)?** Settled 2026-12-08 by the triage: yes, the text states the rule and both paths build it, since the team prints this shape twice (`Specification-1.0-frozen/basic/traits.tex:536-544`, `objects.tex:224-231`) and its checker already copies left-out types from the exported api (F-370). Fix for climb batch 39: R-405, its method half.
 - **559, Is an object valid that reaches one trait's method along two paths, one of them through a trait that declares the method again at the same parameter types?** Settled 2026-12-08 by the triage: valid, and the redeclaring trait's lower declaration runs, since the object inherits both declarations (`Specification/basic/traits.tex:584-590`) and the lower one is strictly more specific by its receiver and keeps the Return Type Rule, with P-146 keeping the plain trait type in signatures. Fix for climb batch 39: R-1037, whose "not decided" goes.
 - **562, On `label` and `exit`, which of three answers does the compiled path keep, where walk answers each differently?** Settled 2026-12-08 by the triage: the specification's reading on all three, an exit leaving the label evaluation in which it was made, taken by no `catch` clause, and, after its block has completed, throwing the library's `LabelException`, which discards an enclosing `atomic` block's writes, by `Specification/basic/expressions/label.tex:39-78`, both libraries' `LabelException` (`Library/FortressLibrary.fss:2007`) and `Specification/basic/expressions/atomic.tex:63-67`. Fix for climb batch 39: R-1040, R-1041, R-1042, R-890.

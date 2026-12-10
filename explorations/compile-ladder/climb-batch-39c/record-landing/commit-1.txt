@@ -1,0 +1,10 @@
+Climb batch 39c's record landing: FACTS, POSITIONS and row 996 brought in line with run 3, climb batch 39b's held numerals cluster applied, P-183 recorded
+
+- FACTS: the pass on the entries that run 3 added or changed; F-461, F-462 and F-463 merged into F-318, F-349 and F-433; F-465 removed, its claims in F-277, F-250, F-372 and F-69; F-455 split, the ranges' own every and atMost into F-89.
+- FACTS: F-26, F-405 and F-341 made true again after rung V and the rows that the batch filed (R-1359, R-1358, R-1384, R-1376).
+- FACTS: climb batch 39b's held numerals cluster: F-457 merged into F-380 and F-459 into F-137; F-37, F-342, F-368 and F-448 split; the meeting rule takes the default only where each typed type is a subtype of it.
+- FACTS: F-460 and F-467 build P-183; F-460 marks the check outside the atomic blocks as a worker's choice; F-466 gains the ReadSet defect, read in the code.
+- POSITIONS: P-183 is new, his answer of 2026-12-08 to review-queue item 635, his words in the history.
+- POSITIONS: P-45, P-76 and P-176 lose the sentences that the tree made false, by the fewest words; P-175's citation moved; P-76's and P-176's titles name no entry.
+- Ledger: row 996 rewritten to the byte order's site read in the code, the fix's form and the measure's limits.
+- Held: F-232's change, which named the site of a class's method order that no one traced.

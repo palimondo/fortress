@@ -1,0 +1,8 @@
+Climb batch 39c's record landing: PLAN, PLAN-history and the review queue routed after run 3, item 539 reopened, and the run's folder
+
+- PLAN: climb batch 39c's line moved to PLAN-history in its landed form; climb batch 39d's line, run 4, in its place.
+- PLAN: "Where we stand" brought to run 3; ten built lines and one stale heading moved to PLAN-history.
+- PLAN: the checker, walk, code generator and library lines rewritten to their open parts: R-996's byte order, T's two probes and R-1387 after item 539 added.
+- PLAN: gather.1 added; judge-gate.3's citations corrected; phase 6's transaction checks and the grain's citation rewritten.
+- Review queue: item 539 reopened in part (b) with rung V's evidence; item 649 needed by climb batch 39d's commit stage.
+- The run's folder: the sort, the evidence, the writers' files and reports, the check, the cold read, the mechanical checks, and the judge's final.apply, final.rewrite and diff.md.
