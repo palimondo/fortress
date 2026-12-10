@@ -576,7 +576,7 @@ abstract class STypeChecker(val current: CompilationUnitIndex,
    * A division by zero, which the fold leaves as written too, has no exact
    * value: it stays the call of / that it is.
    */
-  private def foldedQuotientAt(expr: Expr, expected: Type): Option[Expr] = expr match {
+  def foldedQuotientAt(expr: Expr, expected: Type): Option[Expr] = literalOperands(expr) match {
     case SOpExpr(info, op, List(n, d)) if op.getOriginalName.getText == "/" &&
          List(n, d).forall(NumeralConversion.exactFloat(_, expected)) && !(d match {
            case i: IntLiteralExpr => i.getIntVal.signum == 0
@@ -584,10 +584,102 @@ abstract class STypeChecker(val current: CompilationUnitIndex,
            case _ => false }) =>
       val tryChecker = STypeCheckerFactory.makeTryChecker(this)
       val operands = List(n, d).map(x => tryChecker.tryCheckExpr(x, Some(expected)))
-      if (!operands.forall(_.exists(o => getType(o).exists(isSubtype(_, expected))))) None
+      if (!operands.forall(_.exists(o => getType(o).exists(isSubtype(_, expected))))) roundedQuotientAt(expr, expected)
       else tryChecker.tryCheckExpr(SOpExpr(info, op, operands.map(_.get)), Some(expected)).
-             filter(c => getType(c).exists(isSubtype(_, expected)))
+             filter(c => getType(c).exists(isSubtype(_, expected))).orElse(roundedQuotientAt(expr, expected))
+    case _ => roundedQuotientAt(expr, expected)
+  }
+
+  /**
+   * A checked argument that its parameter type places anew, as a numeral is
+   * placed where it stands: a folded quotient at a float type, and an array
+   * literal at an array type, whose numerals then convert into its element
+   * type as at a typed binding (P-173).
+   */
+  def placedAt(e: Expr, p: Type): Option[Expr] = foldedQuotientAt(e, p).orElse(arrayLiteralAt(e, p))
+
+  /**
+   * An array literal checked without an expected type, at an array type: the
+   * literal checked again at that type, each numeral that its own check gave
+   * its default taken as written.
+   */
+  private def arrayLiteralAt(e: Expr, p: Type): Option[Expr] = (e, p) match {
+    case (a: ArrayElements, t: TraitType) if a.isOutermost && a.getStaticArgs.isEmpty &&
+         t.getName.toString.startsWith(com.sun.fortress.nodes_util.NodeUtil.nameString(com.sun.fortress.compiler.Types.ARRAY_NAME)) =>
+      object asWritten extends Walker {
+        override def walk(node: Any): Any = node match {
+          case c: CoercionInvocation if NumeralConversion.isNumeral(c.getArg) => c.getArg
+          case _ => super.walk(node)
+        }
+      }
+      STypeCheckerFactory.makeTryChecker(this).tryCheckExpr(asWritten(a).asInstanceOf[Expr], Some(p)).
+        filter(c => getType(c).exists(isSubtype(_, p)))
     case _ => None
+  }
+
+  /**
+   * The quotient with each operand that a checked call converted, as a
+   * numeral into QQ's operand type, as the numeral that it converts.
+   */
+  private def literalOperands(expr: Expr): Expr = {
+    def literal(e: Expr): Expr = e match {
+      case c: CoercionInvocation if NumeralConversion.isNumeral(c.getArg) => c.getArg
+      case _ => e
+    }
+    expr match {
+      case SOpExpr(info, op, List(n, d)) if op.getOriginalName.getText == "/" => SOpExpr(info, op, List(literal(n), literal(d)))
+      case _ => expr
+    }
+  }
+
+  /**
+   * A quotient of two numerals, n / d, at a declared float type whose
+   * operands are not both exact in it: the exact quotient rounded once into
+   * the type, written as the numeral of that value, which converts exactly
+   * (literals.tex, "Literals", the revision box). The quotient is read at a
+   * precision past every tie of the type, its last digit set where it is
+   * inexact, so that the rounding of the decimal is the rounding of the
+   * quotient. None where an operand is no numeral, d is 0, or the value
+   * rounds to an infinity.
+   */
+  private def roundedQuotientAt(expr: Expr, expected: Type): Option[Expr] = {
+    import _root_.java.math.{BigDecimal, BigInteger, MathContext, RoundingMode}
+    def exact(e: Expr): Option[(BigInteger, BigInteger)] = e match {
+      case i: IntLiteralExpr => Some((i.getIntVal, BigInteger.ONE))
+      case f: FloatLiteralExpr =>
+        val den = BigInteger.valueOf(f.getDenomBase).pow(f.getDenomPower)
+        val num = f.getIntPart.multiply(den).add(f.getNumerator)
+        val neg = com.sun.fortress.nodes_util.NumeralNumbers.kindOf(f.getText) ==
+                  com.sun.fortress.nodes_util.NumeralNumbers.Kind.NEGATED
+        Some((if (neg) num.negate else num, den))
+      case _ => None
+    }
+    literalOperands(expr) match {
+      case SOpExpr(info, op, List(n, d)) if op.getOriginalName.getText == "/" =>
+        val name = NumeralConversion.numberTarget(expected).map(_.getName.getText).getOrElse(return None)
+        if (name != "RR64" && name != "RR32") return None
+        val ((nn, nd), (dn, dd)) = (exact(n).getOrElse(return None), exact(d).getOrElse(return None))
+        if (dn.signum == 0) return None
+        val num = nn.multiply(dd)
+        val den = nd.multiply(dn)
+        val mc = new MathContext(1200, RoundingMode.DOWN)
+        val q0 = new BigDecimal(num.abs).divide(new BigDecimal(den.abs), mc)
+        val inexact = q0.multiply(new BigDecimal(den.abs)).compareTo(new BigDecimal(num.abs)) != 0
+        val q = if (inexact) q0.add(new BigDecimal(BigInteger.ONE, q0.scale + 1)) else q0
+        val v: BigDecimal =
+          if (name == "RR64") { val x = q.doubleValue; if (x.isInfinite) return None; new BigDecimal(x) }
+          else { val x = q.floatValue; if (x.isInfinite) return None; new BigDecimal(x.toDouble) }
+        val plain = v.toPlainString
+        val text = if (plain.contains(".")) plain else plain + ".0"
+        val span = com.sun.fortress.nodes_util.NodeUtil.getSpan(expr)
+        val f = com.sun.fortress.nodes_util.ExprFactory.makeFloatLiteralExpr(span, text)
+        val numeral =
+          if (num.signum * den.signum >= 0) f
+          else new FloatLiteralExpr(f.getInfo, "-" + f.getText, f.getIntPart, f.getNumerator, f.getDenomBase, f.getDenomPower)
+        STypeCheckerFactory.makeTryChecker(this).tryCheckExpr(numeral, Some(expected)).
+          filter(c => getType(c).exists(isSubtype(_, expected)))
+      case _ => None
+    }
   }
 
   /**

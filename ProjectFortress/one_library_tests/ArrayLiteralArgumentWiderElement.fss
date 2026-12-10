@@ -1,0 +1,9 @@
+(* An array literal of numerals passed at a parameter of a wider element type stands at that element type, so its numerals convert into it (aggregate.tex, section "Array Expressions"). *)
+component ArrayLiteralArgumentWiderElement
+export Executable
+
+sumA(a: RR64[3]): RR64 = a[0] + a[2]
+
+run(): () = println(sumA([1 2 3]))
+
+end

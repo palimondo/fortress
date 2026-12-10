@@ -1,4 +1,0 @@
-# The checker refuses a folded quotient at an RR64 parameter, and at an RR64 return type where an operand is wider than 53 bits.
-tests=OneLibraryFoldedQuotientBeyondBinding
-compile
-compile_err_WImatches=(?=.*OneLibraryFoldedQuotientBeyondBinding\\.fss:6:[0-9:-]* Could not check call to function f .*is not applicable to an argument of type QQ\\.)(?=.*OneLibraryFoldedQuotientBeyondBinding\\.fss:7:[0-9:-]* .*has type QQ.*RR64.*).*

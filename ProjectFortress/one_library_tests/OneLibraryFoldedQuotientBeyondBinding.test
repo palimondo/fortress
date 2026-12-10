@@ -1,0 +1,5 @@
+# A folded quotient converts into RR64 at a parameter and where an operand is wider than 53 bits, compiled under the one library.
+tests=OneLibraryFoldedQuotientBeyondBinding
+link
+run
+run_out_contains=PASS

@@ -440,7 +440,8 @@ trait Functionals { self: STypeChecker with Common =>
       if (hasInferenceVars(resultArrow) || hasSizeInferenceVars(sargs)) return None
       val newArgs = zipWithDomain(checked.zip(argTypes), resultArrow.getDomain).map { case ((e, a), p) =>
         if (isSubtype(a, p)) defaultAtUnfixed(e, p)
-        else numeralJoinInto(e, p).orElse(coercions.buildCoercion(e, p)).orElse(defaultFits(e, p)).getOrElse(return None)
+        else numeralJoinInto(e, p).orElse(coercions.buildCoercion(e, p)).orElse(defaultFits(e, p)).
+               orElse(placedAt(e, p)).getOrElse(return None)
       }
       val newArgTypes = newArgs.zip(checked.zip(argTypes)).map { case (n, (e, a)) => if (n eq e) a else getType(n).get }
       if (!isSubtype(NF.makeMaybeTupleType(NF.typeSpan, toJavaList(newArgTypes)), resultArrow.getDomain)) return None
@@ -530,7 +531,8 @@ trait Functionals { self: STypeChecker with Common =>
         if (isSubtype(getType(checked).get, paramType))
           (Left(defaultAtUnfixed(checked, paramType)), None)
         else numeralJoinInto(checked, paramType).orElse(
-             coercions.buildCoercion(checked, paramType)).orElse(defaultFits(checked, paramType)) match {
+             coercions.buildCoercion(checked, paramType)).orElse(defaultFits(checked, paramType)).orElse(
+             placedAt(checked, paramType)) match {
           case Some(coercion) => (Left(coercion), None)
           case None =>
             return Right(errorFactory.makeNotApplicableError(originalArrow, args))
