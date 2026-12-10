@@ -5007,3 +5007,9 @@ Rewritten to climb batch 40's record as amended for run 2 after run 1's landing 
 ### Pavol's answers, in the order they are needed
 
 103. Ask, M.worker.1 and M.skeptic.1 of climb batch 40's rung M, with its reserved point M.reserved.1: C4 and the APL program stop at the checker at their models' `+`, `-` and `×` between arrays without sizes, which no vocabulary declaration at unsized types clears (F-478, F-58). (i) Decision D's sized types for C4 and the APL program now, reading P-87's "microGPT compiles" as C5 compiling; or (ii) P-87 as written, C4 and the APL program refused at the checker and C5 alone the compiled measure. No default on record; as landed, (ii). Review-queue item 634.
+
+## Decision D taken, 2026-12-10
+
+His decision of 2026-12-10 (P-87) changed the line on the model's static types; its earlier text, word for word:
+
+- The model's static types (decision D). As written today, nothing in microGPT passes the checker whatever the storage, because its arrays are unsized in its types (inventory B1 step 17; `reviews/array-design-review.md:13`). Nothing of decision D is applied before microGPT compiles, and each model line it changes is shown to him as a diff (P-87). Decision D's diff, the sized signatures of C4's vocabulary, is written and parked: 21 model lines out and 29 in, re-based on 2026-09-29 past climb batch 7's `tabulate` rename (`reviews/decision-d-diff.md`; the re-based patch in git only, in the parent of `84aef6a4f`, P-87); against today's one library C4 stops at its model's `+`, `-` and `×` between arrays without sizes, which decision D's sizes clear (F-58), so the diff of 2026-09-29 is stale against today's library (`reviews/plan-review-2026-11-10.md`, section 6.2, line 4). His answer is fork 5 of PLAN item 13 (review-queue item 37). With it:
