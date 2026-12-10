@@ -2531,7 +2531,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * its label from a loop's body, through the library's code and from
      * another task.  A group of forked arms joins its arms before the exit
      * passes it (joinForkedArms), and no catch clause takes it, since it is
-     * no FException.
+     * no FException.  The evaluation records that it has completed, by any
+     * way out of the block; an exit from it after that throws the library's
+     * LabelException, an FException (LabelExit.of).
      */
     private static final String LABEL_EXIT = "com/sun/fortress/runtimeSystem/LabelExit";
     private static final String LABEL_EXIT_TARGET = LABEL_EXIT + "$Target";
@@ -2559,17 +2561,20 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         mv.visitLabel(start);
         x.getBody().accept(cg);
         mv.visitLabel(end);
+        target.pushValue(mv);
+        mv.visitMethodInsn(INVOKESTATIC, LABEL_EXIT, "completed", "(Ljava/lang/Object;)V");
         mv.visitJumpInsn(GOTO, done);
 
         // After the body's code, so that the entry of a label, a try or an
         // atomic block nested in the body comes first in the exception table.
-        mv.visitTryCatchBlock(start, end, handler, LABEL_EXIT);
+        // It takes every throw, so that the evaluation records its completion.
+        mv.visitTryCatchBlock(start, end, handler, null);
 
-        // The exit's value is the block's, at the block's type.
+        // The exit's value is the block's, at the block's type; any other throw goes on.
         mv.visitLabel(handler);
         target.pushValue(mv);
-        mv.visitMethodInsn(INVOKEVIRTUAL, LABEL_EXIT, "valueAt",
-                           "(Ljava/lang/Object;)Ljava/lang/Object;");
+        mv.visitMethodInsn(INVOKESTATIC, LABEL_EXIT, "leave",
+                           "(Ljava/lang/Throwable;Ljava/lang/Object;)Ljava/lang/Object;");
         Option<Type> labelType = x.getInfo().getExprType();
         if (labelType.isNone())
             throw sayWhat(x, "Missing type information for a label block");
@@ -2598,7 +2603,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             pushVoid();
         target.pushValue(mv);
         mv.visitMethodInsn(INVOKESTATIC, LABEL_EXIT, "of",
-                           "(Ljava/lang/Object;Ljava/lang/Object;)L" + LABEL_EXIT + ";");
+                           "(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Error;");
         mv.visitInsn(ATHROW);
     }
 
