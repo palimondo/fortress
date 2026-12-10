@@ -264,6 +264,15 @@ public class Constructor extends NonPrimitive {
             inheritable.addAll(providedByTrait(s, provided, new HashSet<FType>(), declared));
         }
         List<MethodClosure> own = declaredIn(bte);
+        // a method that leaves out its parameter types takes them from the declaration that it implements
+        Map<MethodClosure, MethodClosure> typed = typedFromImplemented(own, inheritable);
+        for (int i = 0; i < own.size(); i++) {
+            MethodClosure t = typed.get(own.get(i));
+            if (t == null) continue;
+            signaturesToTraitsContainingMethods.remove(own.get(i));
+            signaturesToTraitsContainingMethods.putIfAbsent(t, selfType);
+            own.set(i, t);
+        }
         if (declared) checkOverrides(selfType, own, inheritable);
         Set<Applicable> notInherited = overriddenInTraits(provided, inheritable);
         for (MethodClosure m : inheritable) {
@@ -450,6 +459,87 @@ public class Constructor extends NonPrimitive {
         }
         bug(errorMsg("Unexpected symbolic method binding ", sf));
         return;
+    }
+
+    /**
+     * Each method of own that leaves out the type of a parameter other than
+     * self, and has no static parameters of its own, typed as the one
+     * abstract declaration among inheritable that it implements types it: a
+     * declaration of its name and self parameter position, without static
+     * parameters, of as many parameters, whose type at each parameter that
+     * the method types is the method's.  The method's closure is made again,
+     * each parameter that it leaves out at the declaration's type at that
+     * position; its return type stays its own.  A method that implements no
+     * such declaration, or several of different parameter types, is left as
+     * it is.  So an object's method takes the types that it leaves out from
+     * the abstract method that it implements (traits.tex, "Method
+     * Declarations"; objects.tex, the example of Cons).
+     */
+    private static Map<MethodClosure, MethodClosure> typedFromImplemented(List<MethodClosure> own,
+                                                                           List<MethodClosure> inheritable) {
+        Map<MethodClosure, MethodClosure> res = new IdentityHashMap<MethodClosure, MethodClosure>();
+        for (MethodClosure m : own) {
+            Applicable a = m.getDef();
+            if (!(a instanceof FnDecl) || !NodeUtil.getStaticParams(a).isEmpty()) continue;
+            List<Param> ps = NodeUtil.getParams(a);
+            List<Integer> left = new ArrayList<Integer>(); // the positions, in the domain, of the types left out
+            int at = 0;
+            for (int j = 0; j < ps.size(); j++) {
+                if (j == m.selfParameterIndex) continue;
+                Param p = ps.get(j);
+                if (p.getIdType().isNone() && !NodeUtil.isVarargsParam(p)) left.add(at);
+                at++;
+            }
+            if (left.isEmpty()) continue;
+            List<FType> found = null;
+            boolean several = false;
+            try {
+                List<FType> dm = m.getDomain();
+                for (MethodClosure k : inheritable) {
+                    Applicable ka = k.getDef();
+                    if (hasBody(k) || !(ka instanceof FnDecl) || !NodeUtil.getStaticParams(ka).isEmpty() ||
+                        k.selfParameterIndex != m.selfParameterIndex || !k.asMethodName().equals(m.asMethodName()))
+                        continue;
+                    List<FType> dk = k.getDomain();
+                    if (dk.size() != dm.size()) continue;
+                    boolean fits = true;
+                    for (int i = 0; fits && i < dm.size(); i++) {
+                        fits = left.contains(i) || sameType(dm.get(i), dk.get(i));
+                    }
+                    if (!fits) continue;
+                    if (found == null) found = dk;
+                    else if (!sameTypes(found, dk)) several = true;
+                }
+            }
+            catch (FortressException ex) {
+                continue;
+            }
+            if (found == null || several) continue;
+            List<Parameter> fparams = new ArrayList<Parameter>(EvalType.paramsToParameters(m.getEvalEnv(), ps));
+            at = 0;
+            for (int j = 0; j < fparams.size(); j++) {
+                if (j == m.selfParameterIndex) continue;
+                if (left.contains(at)) {
+                    Parameter p = fparams.get(j);
+                    fparams.set(j, new Parameter(p.getName(), found.get(at), p.getMutable()));
+                }
+                at++;
+            }
+            MethodClosure t = new MethodClosure(m.getWithin(), a, m.definer);
+            t.setParamsAndReturnType(fparams, m.returnType);
+            res.put(m, t);
+        }
+        return res;
+    }
+
+    private static boolean sameType(FType x, FType y) {
+        return x.subtypeOf(y) && y.subtypeOf(x);
+    }
+
+    private static boolean sameTypes(List<FType> x, List<FType> y) {
+        if (x.size() != y.size()) return false;
+        for (int i = 0; i < x.size(); i++) if (!sameType(x.get(i), y.get(i))) return false;
+        return true;
     }
 
     /** m's declaration has a body, or is a native. */

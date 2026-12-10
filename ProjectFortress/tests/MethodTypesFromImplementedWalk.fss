@@ -1,0 +1,30 @@
+(* A method that leaves out its parameter types takes them from the abstract method that it implements, in an object and in a generic object. *)
+component MethodTypesFromImplementedWalk
+export Executable
+
+trait Shape
+  abstract scaled(k: ZZ32, what: String): String
+end
+
+object Square(side: ZZ32) extends Shape
+  scaled(k, what) = what || ": " || (side k).asString
+end
+
+trait Stack[\T\]
+  abstract pushed(x: T): Stack[\T\]
+  abstract top(): T
+end
+
+object Cell[\T\](v: T) extends Stack[\T\]
+  pushed(x) = Cell[\T\](x)
+  top() = v
+end
+
+run(): () = do
+  s: Shape = Square(3)
+  assert(s.scaled(2, "side"), "side: 6", "the object's method runs at the types of the declaration that it implements")
+  c: Stack[\ZZ32\] = Cell[\ZZ32\](1)
+  assert(c.pushed(5).top(), 5, "the generic object's method runs at the types of the declaration that it implements")
+end
+
+end
