@@ -1,0 +1,13 @@
+component XXXProgramVectorPlusBesideLibraryMethodWalk
+export Executable
+
+(* A program's top-level + of a Vector and a number is more specific than the library's functional + of trait Vector with a number, a static error that walk refuses at load (components/source-code.tex, section "Import Statements"). *)
+
+opr +[\nat s\](a: Vector[\RR64,s\], x: RR64): Vector[\RR64,s\] = a
+
+run(): () = do
+    v = vector[\RR64,3\](4.0)
+    println((v + 1.0)[0])
+  end
+
+end
