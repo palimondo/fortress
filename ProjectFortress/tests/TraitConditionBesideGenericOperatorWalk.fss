@@ -1,0 +1,26 @@
+component TraitConditionBesideGenericOperatorWalk
+export Executable
+
+(* Under walk, a generic trait's functional MIN under a where condition on the trait's parameter is refused at load beside a generic MIN whose bound states the same condition, as the compiled checker refuses the pair. *)
+
+trait Box[\T\]
+    getter x(): T
+end
+
+trait Num[\T extends Number\] extends Box[\T\]
+    opr MIN(self, other: T): Num[\T\] where { T extends StandardMin[\T\] } = N[\T\](self.x MIN other)
+end
+
+object N[\T extends Number\](x0: T) extends Num[\T\]
+    getter x(): T = x0
+end
+
+opr MIN[\T extends { Number, StandardMin[\T\] }\](b: Box[\T\], y: T): Box[\T\] = N[\T\](b.x MIN y)
+
+run(): () = do
+    n = N[\RR64\](4.0)
+    m = n MIN 1.0
+    println("a Num MIN a number: " m.x)
+end
+
+end

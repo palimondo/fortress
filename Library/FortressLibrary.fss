@@ -2806,6 +2806,8 @@ trait Vector[\T extends { Number, MultiplicativeRing[\T\] }, nat s0\]
     opr -(self, v:Vector[\T,s0\]): Vector[\T,s0\] =
         cast[\Vector[\T,s0\]\](ivmap[\T\](fn (i:ZZ32, e: T):T => e - v.get(i)))
     opr -(self): Vector[\T,s0\] = cast[\Vector[\T,s0\]\](map[\T\](fn (e: T):T => - e))
+    opr +(self, other: T): Vector[\T,s0\] = cast[\Vector[\T,s0\]\](map[\T\](fn (e: T): T => e + other))
+    opr -(self, other: T): Vector[\T,s0\] = cast[\Vector[\T,s0\]\](map[\T\](fn (e: T): T => e - other))
     scale(t: T): Vector[\T,s0\] = cast[\Vector[\T,s0\]\](map[\T\](fn (v) => t v))
     pmul(v: Vector[\T,s0\]): Vector[\T,s0\] =
         cast[\Vector[\T,s0\]\](ivmap[\T\](fn (i:ZZ32, e: T):T => e v.get(i)))

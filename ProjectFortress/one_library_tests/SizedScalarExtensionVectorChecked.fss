@@ -1,0 +1,14 @@
+(* Under the one library's selection, a Vector plus or minus a number, the vector first, has its own sized type to the checker. *)
+component SizedScalarExtensionVectorChecked
+export Executable
+
+run(): () = do
+  v = vector[\RR64,3\](4.0)
+  one = 1.0
+  w = v + one
+  z: Vector[\RR64,3\] = w
+  d: Vector[\RR64,3\] = v - one
+  println(z[1] " " d[1])
+end
+
+end

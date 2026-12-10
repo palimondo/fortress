@@ -1787,6 +1787,8 @@ trait Vector[\T extends { Number, MultiplicativeRing[\T\] }, nat s0\]
     opr +(self, v:Vector[\T,s0\]): Vector[\T,s0\]
     opr -(self, v:Vector[\T,s0\]): Vector[\T,s0\]
     opr -(self): Vector[\T,s0\]
+    opr +(self, other: T): Vector[\T,s0\]
+    opr -(self, other: T): Vector[\T,s0\]
     scale(t: T): Vector[\T,s0\]
     pmul(v: Vector[\T,s0\]): Vector[\T,s0\]
     dot(v: Vector[\T,s0\]): T
@@ -2867,7 +2869,8 @@ opr SUFFIX_SUM(x: Array[\ZZ32,ZZ32\]): Array[\ZZ32,ZZ32\]
 (*) Scalar extension: an array of numbers and one number, either way round.
 (*) The eight on an Array return the unsized Array[\T,I\]; the eight on a Matrix, after
 (*) them, return the sized Matrix[\T,n,m\], as Matrix's scalar DOT and juxtaposition do, so
-(*) a static checker keeps a matrix's rank and size.  A Vector and a number still answer
+(*) a static checker keeps a matrix's rank and size.  A Vector's own functional + and -
+(*) with a number return the sized Vector[\T,n\]; a Vector MIN or MAX a number still answers
 (*) the unsized Array[\T,ZZ32\] to it.
 opr +[\T extends { Number, AdditiveGroup[\T\] }, I extends Index\](x: Array[\T,I\], y: T): Array[\T,I\]
 opr +[\T extends { Number, AdditiveGroup[\T\] }, I extends Index\](y: T, x: Array[\T,I\]): Array[\T,I\]
