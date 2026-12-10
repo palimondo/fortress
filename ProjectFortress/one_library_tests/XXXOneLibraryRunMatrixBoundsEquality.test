@@ -1,0 +1,4 @@
+# The program that compares two matrices' bounds and assigns one to the other runs and passes its checks: today the bounds compare unequal after REACHED.
+tests=XXXOneLibraryRunMatrixBoundsEquality
+run
+run_out_contains=REACHED

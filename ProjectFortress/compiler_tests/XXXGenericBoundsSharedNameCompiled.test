@@ -1,0 +1,4 @@
+# Two generic declarations whose type parameters share a name and differ in their bounds compile: today code generation stops on a duplicate jar entry.
+tests=XXXGenericBoundsSharedNameCompiled
+compile
+compile_exception_contains=duplicate entry
