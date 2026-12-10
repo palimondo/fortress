@@ -513,11 +513,48 @@ public class Evaluator extends EvaluatorBase<FValue> {
         return FString.make(result);
     }
 
+    /**
+     * One evaluation of a label block, bound in its body's environment under
+     * the label's name in the label namespace (labelKey), so that an exit, and
+     * a function made in the body, find the evaluation in which they were
+     * made.  It runs until its body completes.
+     */
+    static final class LabelEvaluation extends FValue {
+        volatile boolean running = true;
+
+        public FType type() {
+            return bug("The evaluation of a label block is no value");
+        }
+
+        public boolean seqv(FValue other) {
+            return this == other;
+        }
+    }
+
+    /**
+     * An exit to an evaluation of a label block that is running: it completes
+     * abruptly until that evaluation takes it, so no catch clause takes it
+     * and only the finally clauses on its way run (label.tex, "Label and
+     * Exit").
+     */
+    static final class ExitTo extends NamedLabelException {
+        final LabelEvaluation target;
+
+        ExitTo(HasAt loc, String name, FValue res, LabelEvaluation target) {
+            super(loc, name, res);
+            this.target = target;
+        }
+    }
+
+    /** The name under which a label block's evaluation is bound; the empty name binds the innermost one. */
+    private static String labelKey(String name) {
+        return "$label " + name;
+    }
+
     public FValue forExit(Exit x) {
         Option<Id> target = x.getTarget();
         Option<Expr> returnExpr = x.getReturnExpr();
         FValue res;
-        LabelException _e;
 
         if (returnExpr.isSome()) {
             res = returnExpr.unwrap().accept(new Evaluator(this));
@@ -525,13 +562,12 @@ public class Evaluator extends EvaluatorBase<FValue> {
             res = FVoid.V;
         }
 
-        if (target.isSome()) {
-            String t = target.unwrap().getText();
-            _e = new NamedLabelException(x, t, res);
-        } else {
-            _e = new LabelException(x, res);
-        }
-        throw _e;
+        String t = target.isSome() ? target.unwrap().getText() : "";
+        FValue made = e.getValueRaw(labelKey(t));
+        if (made instanceof LabelEvaluation && ((LabelEvaluation) made).running)
+            throw new ExitTo(x, t, res, (LabelEvaluation) made);
+        // Exiting without an enclosing label block: the library's exception, which a catch clause may take
+        throw new FortressError(x, e, (FObject) Driver.getFortressLibrary().getRootValue(WellKnownNames.labelException));
     }
 
     public FValue forExtentRange(ExtentRange x) {
@@ -635,8 +671,12 @@ public class Evaluator extends EvaluatorBase<FValue> {
         Id name = x.getName();
         Block body = x.getBody();
         FValue res = FVoid.V;
+        LabelEvaluation here = new LabelEvaluation();
         try {
-            Evaluator ev = new Evaluator(e.extendAt(body));
+            Environment inner = e.extendAt(body);
+            inner.putValueRaw(labelKey(name.getText()), here);
+            inner.putValueRaw(labelKey(""), here);
+            Evaluator ev = new Evaluator(inner);
             res = ev.forBlock(body);
         }
         catch (NamedLabelException e) {
@@ -644,8 +684,8 @@ public class Evaluator extends EvaluatorBase<FValue> {
                 return e.res();
             } else throw e;
         }
-        catch (LabelException e) {
-            return e.res();
+        finally {
+            here.running = false;
         }
         return res;
     }
@@ -1606,11 +1646,6 @@ public class Evaluator extends EvaluatorBase<FValue> {
         try {
             res = body.accept(this);
             return res;
-        }
-        catch (LabelException exc) {
-            return handleException(x,
-                                   (FObject) Driver.getFortressLibrary().getRootValue(WellKnownNames.labelException),
-                                   exc);
         }
         catch (FortressError exc) {
             return handleException(x, exc.getException(), exc);

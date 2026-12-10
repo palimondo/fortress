@@ -1,5 +1,5 @@
 (* An exit is no exception: a catch clause of every exception, in a try between the exit and its label, does not take it. label.tex, section "Label and Exit". *)
-component XXXExitThroughCatchWalk
+component ExitThroughCatchWalk
 export Executable
 
 var caught: ZZ32 = 0
