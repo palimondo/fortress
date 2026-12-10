@@ -1,0 +1,4 @@
+# The code generator refuses an overloaded function of declarations of different numbers of arguments as a value that no arrow type receives.
+tests=XXXOverloadedFnValueArities
+compile
+compile_exception_contains=Can't compile an overloaded function as a value that no arrow type receives yet

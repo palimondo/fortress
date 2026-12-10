@@ -1,0 +1,16 @@
+(* An overloaded function's name returned by a function of a declared arrow type is the overloaded function: a call of the result runs its most specific applicable declaration. *)
+component XXXOverloadedFnValueReturned
+export Executable
+
+hh(x: ZZ32): ZZ32 = 1
+hh(x: Any): ZZ32 = 2
+getH(): ZZ32 -> ZZ32 = hh
+
+run(): () = do
+    z: ZZ32 = 5
+    println("REACHED")
+    assert(getH()(z), 1, "the function that getH returns, applied to a ZZ32")
+    println("PASS")
+  end
+
+end

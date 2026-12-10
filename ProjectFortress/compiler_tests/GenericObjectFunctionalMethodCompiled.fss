@@ -1,0 +1,18 @@
+(* A generic object's own generic functional method, by name and as an operator, runs at the receiver's instance of the object's static parameters. *)
+component GenericObjectFunctionalMethodCompiled
+export Executable
+
+object Bx[\nat p, nat r\](v: ZZ32)
+    glue[\nat e\](self, b: Bx[\r,e\]): Bx[\p,e\] = Bx[\p,e\](v + b.v)
+    opr juxtaposition[\nat e\](self, b: Bx[\r,e\]): Bx[\p,e\] = Bx[\p,e\](v + b.v + 10)
+end
+
+run(): () = do
+    a = Bx[\2,3\](1)
+    b = Bx[\3,4\](2)
+    assert(glue(a, b).v, 3, "glue(a, b) for a of p 2, r 3 and b of p 3, r 4")
+    assert((a b).v, 13, "a b for a of p 2, r 3 and b of p 3, r 4")
+    println("PASS")
+  end
+
+end

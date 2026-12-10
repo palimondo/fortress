@@ -100,6 +100,7 @@ tests/GenericBesidePlainTupleReturnWalk.fss	prelude
 tests/GenericBesidePlainTwoBounds.fss	prelude
 tests/GenericBesideTraitMethodInsideWalk.fss	one
 tests/GenericFunctionAssignedWalk.fss	prelude
+tests/GenericFunctionalMethodWalk.fss	one
 tests/GenericMethodBesideAbstract1.fss	one
 tests/GenericMethodBesideAbstract2.fss	one
 tests/GenericMethodBesideAbstract3.fss	one
@@ -115,6 +116,7 @@ tests/GenericPairExcludesTogetherWalk.fss	prelude
 tests/GenericPairForcedObjectApartWalk.fss	prelude
 tests/GenericReturningAny.fss	prelude
 tests/GenericSizePairNestedWalk.fss	prelude
+tests/GenericTraitGenericFunctionalMethodWalk.fss	one
 tests/ImportedCoverMeetRuleWalk.fss	one
 tests/InferContravariantWalk.fss	prelude
 tests/InferLoneBoundWalk.fss	prelude
@@ -359,6 +361,7 @@ tests/oddJuxt.fss	one
 tests/operatorSynonym.fss	prelude
 tests/overloadTest1.fss	prelude
 tests/overloadTest2.fss	prelude
+tests/overloadTest6.fss	one
 tests/overloadTest7.fss	one
 tests/overloadTest8.fss	one
 tests/postfixTest.fss	prelude

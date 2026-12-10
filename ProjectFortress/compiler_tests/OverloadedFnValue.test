@@ -1,0 +1,5 @@
+# An overloaded function bound to a variable and passed as an argument links and runs, each call at its most specific declaration.
+tests=OverloadedFnValue
+link
+run
+run_out_contains=PASS

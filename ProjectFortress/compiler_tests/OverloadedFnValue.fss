@@ -1,0 +1,32 @@
+(* An overloaded function's name bound to a variable or passed as an argument is the overloaded function, and each call runs its most specific applicable declaration. *)
+component OverloadedFnValue
+export Executable
+
+hh(x: ZZ32): ZZ32 = 1
+hh(x: Any): ZZ32 = 2
+
+app(g: ZZ32 -> ZZ32, x: ZZ32): ZZ32 = g(x)
+appAny(g: Any -> ZZ32, x: Any): ZZ32 = g(x)
+twice(n: ZZ32): ZZ32 = 2 n
+work(n: ZZ32): ZZ32 = do
+    s: ZZ32 := 0
+    for i <- seq(0#n) do s := s + i end
+    s
+  end
+three(a: ZZ32, g: ZZ32 -> ZZ32, b: ZZ32): ZZ32 = a + g(b) + b
+
+run(): () = do
+    z: ZZ32 = 5
+    f = hh
+    assert(f(z), 1, "f bound to hh, applied to a ZZ32")
+    assert(f("s"), 2, "f bound to hh, applied to a string")
+    assert(app(hh, z), 1, "hh passed at ZZ32 -> ZZ32")
+    assert(appAny(hh, z), 1, "hh passed at Any -> ZZ32, applied to a ZZ32")
+    assert(appAny(hh, "s"), 2, "hh passed at Any -> ZZ32, applied to a string")
+    k: ZZ32 = twice(app(hh, z))
+    assert(k, 2, "hh passed at ZZ32 -> ZZ32 in the argument of a call of one argument")
+    assert(three(work(3), hh, work(4)), 10, "hh passed at ZZ32 -> ZZ32 beside arguments that fork")
+    println("PASS")
+  end
+
+end

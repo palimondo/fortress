@@ -1,0 +1,5 @@
+# The library's println, match and strToInt, each passed as a value at an arrow type, compile under the one library's selection and run.
+tests=OneLibraryRunLibraryFunctionValue
+compile
+run
+run_out_contains=PASS

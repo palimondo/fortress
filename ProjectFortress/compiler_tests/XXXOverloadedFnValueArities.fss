@@ -1,0 +1,16 @@
+(* An overloaded function whose declarations take different numbers of arguments, bound to a variable that no arrow type receives, is the overloaded function: each call runs the declaration of its number of arguments. *)
+component XXXOverloadedFnValueArities
+export Executable
+
+gg(x: ZZ32): ZZ32 = 1
+gg(x: ZZ32, y: ZZ32): ZZ32 = 2
+
+run(): () = do
+    z: ZZ32 = 5
+    f = gg
+    assert(f(z), 1, "f bound to gg, applied to one argument")
+    assert(f(z, z), 2, "f bound to gg, applied to two arguments")
+    println("PASS")
+  end
+
+end

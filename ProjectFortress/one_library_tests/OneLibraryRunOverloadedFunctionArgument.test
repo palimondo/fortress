@@ -1,0 +1,5 @@
+# A function passed beside a generic declaration of its name in a generic function's body, compiled under the one library's selection, runs and passes its checks.
+tests=OneLibraryRunOverloadedFunctionArgument
+compile
+run
+run_out_contains=PASS
