@@ -4190,6 +4190,9 @@ parameter that a function declaration leaves out, at top level, in a trait or
 object, or local to an expression block, and refuses the component with the
 message ``Missing parameter type for'' followed by the parameter's name; and
 that the inference the paragraph asks for is not yet described.
+Since 10~December 2026 the box also says that a method that implements an
+abstract method declaration takes such a type from it instead, by the rule of
+\secref{revival-implemented-types}.
 \item[Rationale] This change does not follow from route~A; it follows the
 revival's decision of 8~October 2026 that a local function whose parameter
 type is left out is refused with a message, as a top-level function is,
@@ -4213,7 +4216,9 @@ The full reasoning is in
 in the revival's repository.
 \item[Effect] The compiled path refuses a component that leaves out the type
 of a parameter of a function declaration other than the self parameter of a
-method.
+method, unless the declaration is a method that takes the type from the
+abstract method declaration that it implements
+(\secref{revival-implemented-types}).
 Among them is a keyword parameter, whose type \secref{function-decls} infers
 from its default expression; the compiled path does not yet read a keyword
 parameter as one, and the interpreter stops on a call that leaves out its
@@ -4222,8 +4227,11 @@ The parameter of a function expression is not affected: where the context
 expects an arrow type, the compiled type checker takes the parameter's type
 from it.
 The interpreter, which has no static types, runs a top-level or local function
-whose parameter type is left out, and stops on a method that leaves it out and
-implements an abstract declaration (row~405).
+whose parameter type is left out, at \TYP{Any}, and a method that leaves it out
+and implements no abstract declaration; of a method that implements one, it
+takes the type from that declaration where an object declares the method, and
+where a trait declares it, it still refuses at load an object that inherits the
+method, as not defining the abstract method (row~405).
 \item[Original text] The passage is unchanged:
 \nolinkurl{Specification-1.0-frozen/basic/components/type-inference.tex},
 lines 44--46:
@@ -7054,6 +7062,78 @@ and lines 94--95, after which the sentences are added:
 \begin{quote}
 A typecase clause matches if the type of the value bound to each identifier
 is a subtype of the corresponding type in the clause.
+\end{quote}
+\item[Route C] The same under route~C.
+\end{description}
+
+\subsection{The types that a method leaves out of the declaration it implements}
+\seclabel{revival-implemented-types}
+
+\begin{description}
+\item[Affected sections] \secref{methods}; \secref{object-decls}; the box of
+\secref{type-inference-components} (\secref{revival-paramtype}).
+\item[Change] After the example of \TYP{Enzyme} in \secref{methods}, the text
+says that a method declaration without static parameters of its own that leaves
+out the type of a parameter other than the self parameter takes it from the
+abstract method declaration that it implements: the one abstract method
+declaration without static parameters of its own that the enclosing trait or
+object inherits with the same name, the self parameter at the same position,
+the same number of parameters and the types that the method writes at its
+other parameters, at the instance at which the enclosing declaration extends
+the declaring trait; and that a method that implements no such declaration
+elides the type as \secref{type-inference-components} describes.
+After the example of \TYP{Cons} in \secref{object-decls}, a sentence applies
+the rule to its methods.
+Each passage gains a box, and the box of \secref{type-inference-components}
+says that such a method takes the type instead of inferring it.
+\item[Rationale] This change does not follow from route~A; it follows the
+decision of 8~December 2026, of the curator of the revival, that a method takes
+the types it leaves out from the declaration that it implements, that the text
+states the rule, and that both implementations build it.
+The Working Draft printed the shape twice: \TYP{Enzyme}'s method
+\VAR{catalyze}, which leaves out the type of the parameter of the abstract
+method of \TYP{Catalyst} that it implements, and \TYP{Cons}'s methods, which
+leave out the types of their parameters
+(\nolinkurl{Specification-1.0-frozen/basic/traits.tex}, lines 536--544, and
+\nolinkurl{Specification-1.0-frozen/basic/objects.tex}, lines 224--231), and
+it stated no rule for those types; the compiled type checker of the type group
+already copied into a component the types that it leaves out from the \apiN\
+that it exports, which is the same copying.
+The rule names the declaration that the method implements as the text of
+\secref{methods} defines it: the abstract declarations that an object must
+define, which a method defines with its parameter types.
+It takes the types of the parameters only; a return type that the method
+leaves out is elided as before.
+A method or an implemented declaration with static parameters of its own is
+outside the rule, since the static parameters of the two would first have to
+be matched.
+A reversal would remove the sentences and their boxes; the two examples would
+again leave out types that no rule gives.
+The full reasoning is in
+\nolinkurl{explorations/compile-ladder/rung-spec-triage-export/decision-record.md}
+in the revival's repository.
+\item[Effect] The compiled type checker types such a parameter so, for a
+method of a trait or of an object.
+The interpreter types it so for a method that an object declares; for a method
+that a trait declares, it keeps the parameter at \TYP{Any}, and refuses at load
+an object that inherits the method, as not defining the abstract method it
+implements (row~405 of the revival's gap ledger).
+In the example of \TYP{Cons} as the specification's examples run it, the trait
+\EXP{\TYP{List}\llbracket{}T\rrbracket} declares \VAR{append} and no
+\VAR{cons}, so the parameter of \VAR{cons} implements nothing and the compiled
+type checker refuses it, ``Missing parameter type for x''
+(\secref{revival-paramtype}).
+\item[Original text] No such sentences.
+\nolinkurl{Specification-1.0-frozen/basic/traits.tex}, lines 536--544, which
+the change follows:
+\begin{quote}
+Here is an example trait \TYP{Enzyme} which provides methods
+\VAR{reactionSpeed} and \VAR{catalyze}:
+[the example]
+\TYP{Enzyme} inherits the abstract method \VAR{mass} from
+\TYP{OrganicMolecule}, declares the abstract method \VAR{reactionSpeed}, and
+declares the concrete method \VAR{catalyze} which is inherited as an abstract
+method from its supertrait \TYP{Catalyst}.
 \end{quote}
 \item[Route C] The same under route~C.
 \end{description}

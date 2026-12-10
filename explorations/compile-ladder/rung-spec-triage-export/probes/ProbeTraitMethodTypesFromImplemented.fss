@@ -1,0 +1,25 @@
+(* A trait's method that leaves out the type of the abstract method of a supertrait that it implements, inherited by an object, made and called. *)
+component ProbeTraitMethodTypesFromImplemented
+export Executable
+
+trait Reaction
+  rate(): ZZ32
+end
+object Fast extends Reaction
+  rate(): ZZ32 = 7
+end
+trait Catalyst
+  catalyze(reaction: Reaction): ZZ32
+end
+trait Enzyme extends Catalyst
+  catalyze(reaction) = reaction.rate() + 1
+end
+object Lipase extends Enzyme end
+
+run(): () = do
+  e: Catalyst = Lipase
+  assert(e.catalyze(Fast), 8, "the inherited trait method runs at the implemented declaration's types")
+  println("PASS")
+end
+
+end

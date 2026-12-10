@@ -249,6 +249,14 @@ Note that this declaration introduces the ``factory'' function
 \EXP{\TYP{Cons}\llbracket{}T\rrbracket(\VAR{first}\COLONOP{}T,\VAR{rest}\COLONOP\TYP{List}\llbracket{}T\rrbracket)\COLONOP\TYP{Cons}\llbracket{}T\rrbracket}
 which is used in the body of the object declaration to define the \VAR{cons}
 and \VAR{append} methods.
+Where \EXP{\TYP{List}\llbracket{}T\rrbracket} declares abstract methods
+\VAR{cons} and \VAR{append} of one parameter each, the parameters \VAR{x} and
+\VAR{xs}, whose types the declaration of \TYP{Cons} leaves out, take the types
+that those declarations give them (\secref{methods}).
+\revision{revival-implemented-types}{The Working Draft of February 2011 stated
+no rule for these types; the revival decided on 8~December 2026 that a method
+takes the types of the parameters that it leaves out from the abstract method
+declaration that it implements.}
 Multiple factory functions can be defined by overloading an
 object constructor with functions.  For example:
 \input{\home/basic/examples/Object.Decl.ConsFn.tex}

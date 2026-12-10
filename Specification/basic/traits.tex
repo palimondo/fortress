@@ -692,6 +692,29 @@ declares the concrete method \VAR{catalyze}
 which is inherited as an abstract method
 from its supertrait \TYP{Catalyst}.
 
+A method declaration without static parameters of its own that leaves out the
+type of a parameter other than the self parameter takes it from the abstract
+method declaration that it implements: the one abstract method declaration
+without static parameters of its own that the enclosing trait or object
+inherits with the same name, the self parameter (if any) at the same position,
+the same number of parameters, and the types that the method declaration
+writes at its other parameters.
+The parameter takes the type that the implemented declaration gives it, at the
+instance at which the enclosing declaration extends the trait that declares it.
+So, where \TYP{Catalyst} declares
+\EXP{\VAR{catalyze}(\VAR{reaction}\COLON\TYP{Reaction})\COLON()}, the parameter
+\VAR{reaction} of \VAR{catalyze} above has the type \TYP{Reaction}.
+A method declaration that leaves out the type of a parameter and implements no
+such declaration elides it, as \secref{type-inference-components} describes.
+\revision{revival-implemented-types}{The Working Draft of February 2011 printed
+this example, and \TYP{Cons} in \secref{object-decls}, with methods that leave
+out the types of the abstract methods they implement, and stated no rule for
+those types.
+The revival decided on 8~December 2026 that such a method takes the types of
+its parameters from the declaration that it implements, as the compiled type
+checker takes the types that a component leaves out from the \apiN\ that it
+exports.}
+
 
 
 
