@@ -3503,15 +3503,17 @@ type parameter, and a value built from that type parameter shows it: for
 the call \EXP{\VAR{wrapAny}(z)} with \VAR{z} of type \EXP{\mathbb{Z}32} builds
 \EXP{\TYP{Box}\llbracket\TYP{Number}\rrbracket}, where the paragraph gave
 \EXP{\TYP{Box}\llbracket\mathbb{Z}32\rrbracket}.
-Neither implementation runs the rule yet where the value does not fix the type
-parameter.
+Neither implementation runs the rule yet in every case where the value does not
+fix the type parameter.
 The interpreter, which has no static types, takes the dynamic type of the
 argument, and builds \EXP{\TYP{Box}\llbracket\mathbb{Z}32\rrbracket} for that
 call, also where the argument's static type is \TYP{Number}.
 The compiled path runs a declaration that the static call selected at the
-instance inferred for the call, \EXP{\TYP{Box}\llbracket\mathbb{Z}32\rrbracket}
-for that call and \EXP{\TYP{Box}\llbracket\TYP{Number}\rrbracket} where the
-argument's static type is \TYP{Number}, and, since its dispatcher is not given
+instance inferred for the call, which is the rule's instance where the static
+type of the call fixes the type parameter, and is
+\EXP{\TYP{Box}\llbracket\mathbb{Z}32\rrbracket} for that call and
+\EXP{\TYP{Box}\llbracket\TYP{Number}\rrbracket} where the argument's static
+type is \TYP{Number}; and, since its dispatcher is not given
 the static type of the call, any other declaration at the dynamic type of the
 argument, gated as an expected failure; both are row~538 of the revival's gap
 ledger.

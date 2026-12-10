@@ -341,14 +341,15 @@ the union of the lower bounds and could not prove it correct.
 An amendment of 10~December 2026 states the paper's rule for the declaration
 that the static call selected too, where the text had kept the instance inferred
 for the call.
-Neither implementation of the revival runs the rule yet where the value does not
-fix the type parameter.
+Neither implementation of the revival runs the rule yet in every case where the
+value does not fix the type parameter.
 The interpreter takes the dynamic type of the argument, because it has no static
 types, and so no static type of the call to bound the instance, as with its
 choice of coercions (\secref{resolving-coercion}).
 The compiled path runs the declaration that the static call selected at the
-instance inferred for the call, and any other at the dynamic type of the
-argument, because its dispatcher reads the static arguments of a dispatched
+instance inferred for the call, which is the rule's instance where the static
+type of the call fixes the type parameter, and any other at the dynamic type of
+the argument, because its dispatcher reads the static arguments of a dispatched
 declaration from the value and is not given the static type of the call.
 Where the value fixes the type parameter, the rules give the same instance.
 The compiled path's departures are row~538 of the revival's gap ledger, gated
