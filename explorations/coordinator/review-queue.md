@@ -4,8 +4,7 @@
 
 The consequential items that stay after the triages of 2026-11-23 and 2026-12-08, grouped by the work on PLAN's road that needs his word, in PLAN's order; each line gives the question and its default, and the item's own text in (b) gives the other way, the cost, the home and its "Needed by" line. A landing files only its consequential items here, each with its "Needed by" line, and brings this section and its counts in line; its other defaults go to FACTS or the gap ledger (`coordinator/tools/record-landing/routing.md`).
 
-**Counts**, 28 open items, all consequential:
-- Before climb batch 40's commit stage: 1.
+**Counts**, 27 open items, all consequential:
 - Before climb batch 40's walk rung: 1.
 - Before the checker rung that takes R-1348 and R-834: 1.
 - Before the switch-over: 5.
@@ -13,9 +12,6 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
 - Before microGPT compiles: 8.
 - Before microGPT runs fast: 1.
 - No planned work: 10.
-
-**Before climb batch 40's commit stage** (PLAN, "Where we stand", "Next.": the commit stage runs the walk check).
-- **649.** Each of the walk check's three quick programs timed against its own last run (P-30, P-29). Default: as P-30 reads, the three at once in less than two minutes.
 
 **Before climb batch 40's walk rung** (PLAN, phase 4, "Beside the steps", "Walk": the rung that takes R-1387).
 - **539.** A rank-3 array literal's horizontal elements on the last index, as the triage answered, or on index 1, as the team's library and three team tests put them (R-1387). Default: the triage's answer.
@@ -233,7 +229,7 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
    - Home: `java-baseline/REPORT.md`, section 5, "What is not optimal in the baseline", and section 9, "Questions for the curator"; F-355; POSITIONS P-7
    - Needed by: microGPT fast, which measures against the baseline (PLAN, phase 6, the timing line).
 
-### How batches run (2)
+### How batches run (1)
 
 403. **Does a crash in the distance stage that no rung declared make a later gate red, as it does in the checker count?** The post-batch review's finding A. At climb batch 27's gate the distance held two `#crash` rows: the compiled checker crashed while it typed `value object Char`, so the zero did not cover `Char`'s body (R-929; F-334). Climb batch 28's rung K closed R-929 (`a3eba5067`; F-334), and that batch's gate reads `#crash none`, as climb batch 29's does (`reviews/batch-29-review.md`, section 1); the question stays for later gates. The distance stage is report-only until the switch-over (P-39), so it cannot fail a gate. The finding's first half, the push, is answered: his go of 14:0x UTC on 2026-11-07, "You have a go.", given after the probe of the crash (`coordinator/HELD.md`), and the row is filed as R-929.
    - Landed: (i), the distance report-only, as P-39 has it. Default: (i), the record's.
@@ -241,13 +237,6 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
    - Its cost: (ii) One step of the batch script's gate and one clause of P-39. Under (i), a crash such as R-929's never stops a push.
    - Home: `reviews/batch-27-review.md`, Findings, A, and section 7, point 6; POSITIONS P-39; F-53; R-929; PLAN, "Climb batch 27, listed for his review", finding A
    - Needed by: no planned work; each gate until the switch-over reads its distance at the default (P-39).
-
-649. **Does the walk check time each of its three quick programs against its own last run (P-30, P-29)?** On 2026-12-09 at 15:07:33 UTC he raised P-30's limit to two minutes and suggested: "Maybe we should be timing them individually and like considering their performance, that each of them runs approximately like it ran last time." The coordinator put it to him at 15:1x UTC and did not write it into P-30. P-30 now says that the limit is "there to spot a major performance regression". P-29 says that "no performance decision rests on walk's timings", and his ruling of 2026-10-23 dropped the timed pairs of the walk check. The suggestion reads both decisions anew. No entry of POSITIONS, no INDEX line and no row answers it.
-   - Landed: P-30 as it reads: the three quick programs run at once in less than two minutes, and no program is timed against its last run. Default: as P-30 reads.
-   - The other way: The commit stage times each program and compares the time with that program's time at the last landing, within a stated margin.
-   - Its cost: Under the default, nothing. Under the other way, a change of `coordinator/tools/mg-run.sh` and of the commit stage, a time kept for each program, a margin that no record states yet, and sentences of P-29 and P-30.
-   - Home: POSITIONS P-30 and P-29; `coordinator/BOOT.md`, "His word of 15:07:33 UTC on 2026-12-09"; `coordinator/PLAN-history.md`, "The timed pairs of the walk check dropped, 2026-10-23"; `coordinator/tools/mg-run.sh`
-   - Needed by: climb batch 40's commit stage, which runs the walk check (set by the landing workflow). Climb batch 39c's commit stage ran it at the default, the three programs at once in about 55 s on a 2.30 GHz host; climb batch 39d's ran it at the default too, the three at once in 93, 83 and 76 s, under P-30's two minutes, on a 2.10 GHz host.
 
 ### The record, its tools and the repository (3)
 
@@ -802,8 +791,9 @@ Each with the ground that settles it: a decision of his, a landed fix, a row tha
 - **347, Should a binding over `NN32`, `NN64` or `Char` to a helper with several…**
 - **351, An allow rule for walk guards run with the base build's own `harness-one.sh`?**
 
-### Answered by a decision of his (117)
+### Answered by a decision of his (118)
 
+- **649, each of the walk check's three quick programs timed against its own last run.** His word of 2026-12-10 14:25:32 UTC, "My relaxing of rule from 1 minute to two was meant for run of all three I then explained that I wanted it to be counted individually, per program.", on his message of 2026-12-09 15:07:33 UTC ("So we do not need to count them as a group, but individually"). P-30 holds it. The commit stage's comparison of each program with its last landing is owed to `mg-run.sh` before climb batch 40's run 2; the coordinator's proposed threshold, a flag at twice the last time, is not his. Home: P-30's history, the block of 2026-12-10.
 - **653, the loaders' `parseRow` line (Q1 of climb batch 40): a model line whose one-line diff waits for his word, or a line that a rung changes and lists.** His answer of 2026-12-10 14:2x UTC: "2, with the caveat: they are model programs but you can fix them and inform me how and why without asking for my permission first." P-87 holds it. The diff, `parseRow(line: String, out: Array[\RR64,ZZ32\], off: ZZ32)` in `FlatData.fss` and `FlatData2.fss`, goes into climb batch 40's run 2. Home: `compile-ladder/plan-40/model-diff.md`, section 1; `coordinator/CLIMB-BATCH-40.md`, section 3, "Q1. The loaders' line".
 - **635, When does the compiled code stop checking for a transaction at a local variable that no closure captures?** Answered 2026-12-08: his "It sounds reasonable to go with option 2" (09:0x UTC), widened to walk at 09:3x UTC: "we are fixing work for correctness and we know how to do the same thing where we would not check atomic transactions on local objects ... it seems like it goes together and can be fixed together, made correct and faster at the same time". Climb batch 39 takes two rungs: the code generator drops the check on a mutable local that no closure, local function or task captures (the review's way 2, on `atomic.tex:63-67`: a block undoes only what existed before it began); walk fixes R-985 and R-952 and skips its transaction bookkeeping for such locals, marked by a pass at load. The coordinator's, not his words: a local that a task captures keeps the check on both paths until item 510, and the specification's full shared and local objects goes with item 510. Home: `reviews/transaction-checks-ways-2026-11-17.md`, section 7, "His answer of 2026-12-08".
 - **637, Does a typed binding's declared array type fix the type of its literal's numerals?** Answered 2026-12-08: P-173, his "Of course, on 637, the type of the numerals is RR64. There is no rational reading that would say otherwise." (07:2x UTC) and "Type declaration on the array variable tells you what the expected type. That is the fixing the numeral." (07:3x UTC). R-1151 is the checker's gap; its fix, with the numerals audit's (`reviews/numeral-places-audit-2026-12-08.md`), goes to climb batch 39.
