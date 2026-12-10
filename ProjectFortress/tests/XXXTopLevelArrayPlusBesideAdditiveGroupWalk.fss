@@ -1,0 +1,14 @@
+component XXXTopLevelArrayPlusBesideAdditiveGroupWalk
+export Executable
+
+(*) Under walk, a program's top-level + over two arrays without sizes in their types is refused at load beside AdditiveGroup's functional +, since one type can extend both an array type and AdditiveGroup and no declaration covers their meet (advanced/overloading.tex, section "Meet Rule").
+
+opr +[\I extends Index\](a: Array[\RR64,I\], b: Array[\RR64,I\]): Array[\RR64,I\] = a.ivmap[\RR64\](fn (i: I, e: RR64): RR64 => e + b[i])
+
+run(): () = do
+    v: Array[\RR64,ZZ32\] = array[\RR64\](4).fill(1.0)
+    w: Array[\RR64,ZZ32\] = v[0#2]
+    assert((w + w)[1], 2.0, "the program's + runs where walk loads it")
+  end
+
+end
