@@ -1,0 +1,9 @@
+Routing: climb batch 40's landing, run 1: PLAN and the review queue in line; items 654 to 656 filed
+
+- PLAN, "Where we stand": climb batch 40's run 1 landed, its walk check's times, and run 2 next.
+- PLAN, phase 4: the run-1 line moves to PLAN-history in its landed form; the run-2 line takes the review's lists; built lines rewritten to their open parts or moved.
+- PLAN, phase 5: the index bound moved as built; C4 and the APL program stop at their models' operators between arrays without sizes.
+- PLAN item 103 points to review-queue item 634; climb batch 40's list names items 654, 655 and 656; Y.2 moves to the library line as the coordinator's choice.
+- PLAN-history: the landing's heading, its landed line, its defaults and every moved or rewritten line.
+- Review queue: item 634 takes item 103's evidence and ways; items 654, 655 and 656 filed, each with no default on record.
+- The record-landing run's folder: the sort, the evidence, the writers' files and reports, the checks, the judge's files and diff.md.
