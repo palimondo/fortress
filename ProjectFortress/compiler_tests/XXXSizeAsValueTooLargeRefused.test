@@ -1,0 +1,5 @@
+# A written size that a declaration reads as a value and that does not fit a ZZ32 is refused.
+tests=SizeAsValueTooLargeRefused
+compile
+compile_err_contains=File SizeAsValueTooLargeRefused.fss has 1 error.
+compile_err_WImatches=(?!.*SizeAsValueTooLargeRefused\\.fss:9:)(?!.*SizeAsValueTooLargeRefused\\.fss:10:)(?=.*SizeAsValueTooLargeRefused\\.fss:11:[0-9:-]* Ill-formed static argument: 2147483648 The static argument 2147483648, which sz reads as a value, is out of range for ZZ32, -2147483648 to 2147483647\\.).*

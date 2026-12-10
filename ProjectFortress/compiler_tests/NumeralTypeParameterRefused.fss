@@ -1,0 +1,21 @@
+(* A numeral type is written only as a coercion's or an operator's parameter type: as a function's, a method's or a function expression's parameter type it is refused; literals.tex, section "Literals". *)
+component NumeralTypeParameterRefused
+export Executable
+
+value object Byte(b: ZZ32)
+    coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) where { v < 256 } = Byte(v)
+    opr +(self, x: NaturalNumeral[\1, 10, 3\]): Byte = self
+end
+
+choose(b: Boolean, lo: NaturalNumeral[\1, 10, 4\], hi: ZZ32): ZZ32 = if b then 4 else hi end
+
+object Picker
+    pick(x: RadixPointNumeral[\2, 1, 10, 5\]): String = "pick"
+end
+
+run(): () = do
+    f = fn (x: NaturalNumeral[\1, 10, 3\]): ZZ32 => 3
+    println("unreachable")
+end
+
+end

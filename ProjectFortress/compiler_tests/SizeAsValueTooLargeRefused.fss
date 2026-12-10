@@ -1,0 +1,14 @@
+(* A size written as a static argument of a declaration that reads it as a value is a ZZ32 there, and one that does not fit a ZZ32 is a static error; a declaration that does not read it so takes it (trait-parameters.tex, section "Nat and Int Parameters"). *)
+component SizeAsValueTooLargeRefused
+export Executable
+
+sz[\nat k\](): ZZ32 = k
+keep[\nat k\](x: ZZ32): ZZ32 = x
+
+run(): () = do
+  println(keep[\2147483648\](1))
+  println(sz[\2147483647\]())
+  println(sz[\2147483648\]())
+end
+
+end

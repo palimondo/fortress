@@ -1,0 +1,5 @@
+# A typecase tuple arm whose element names no type is refused when names are bound.
+tests=TypecaseTupleArmUndefinedNameRefusedCompiled
+compile
+compile_err_contains=File TypecaseTupleArmUndefinedNameRefusedCompiled.fss has 1 error.
+compile_err_WImatches=(?s).*TypecaseTupleArmUndefinedNameRefusedCompiled\\.fss:7:[0-9:-]* NoSuchTypeHere is undefined\\..*

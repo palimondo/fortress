@@ -1,0 +1,11 @@
+(* A built-in number type named as a value is a static error, since ZZ32 is a type of many values and no singleton object (objects.tex, section "Object Declarations"). *)
+component NumberTypeAsValueCompiled
+export Executable
+
+run(): () = do
+  x: Object = ZZ32
+  println(x.asString)
+  println("PASS")
+end
+
+end

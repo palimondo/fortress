@@ -1,3 +1,4 @@
-tests=XXXNumberTypeAsValueCompiled
+# The compiled checker refuses a built-in number type named as a value.
+tests=NumberTypeAsValueCompiled
 compile
-compile_exception_contains=Can't compile the number type ZZ32 as a value yet
+compile_err_contains=ZZ32 is a type of many values, not a value.

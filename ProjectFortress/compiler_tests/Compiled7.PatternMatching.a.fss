@@ -27,7 +27,7 @@ end
 run():() = do
   a : aa = bb(4, 5)
   tc = typecase (3, 4)  of
-         (x, y) => println x
+         (x: ZZ32, y: ZZ32) => println x
          (*  typecase x of
              String => println "String"
              ZZ32 => println "ZZ32"

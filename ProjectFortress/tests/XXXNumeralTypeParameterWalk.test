@@ -1,0 +1,2 @@
+# Walk loads a function whose parameter type is a numeral type; the expected failure turns red when walk refuses it at load.
+load_exception_contains=NaturalNumeral can be written as a parameter's type only of a coercion or an operator

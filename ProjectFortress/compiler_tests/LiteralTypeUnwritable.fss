@@ -1,4 +1,4 @@
-(* A numeral type is written in a program only as a parameter's type: as a field's, variable's or return type, or as a static argument, it is refused, and a coercion generic over the four numbers is not. *)
+(* A numeral type is written in a program only as a coercion's or an operator's parameter type: as an object's value parameter's, a function's parameter's, a field's, variable's or return type, or as a static argument, it is refused, and a coercion generic over the four numbers is not. *)
 component LiteralTypeUnwritable
 export Executable
 

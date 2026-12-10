@@ -1,0 +1,11 @@
+(* A numeral type as a function's parameter type is refused at load, since a numeral type is written only as a coercion's or an operator's parameter type (literals.tex, section "Literals"). *)
+component XXXNumeralTypeParameterWalk
+export Executable
+
+choose(b: Boolean, lo: NaturalNumeral[\1, 10, 4\], hi: ZZ32): ZZ32 = if b then 4 else hi end
+
+run(): () = do
+    println("loaded")
+end
+
+end

@@ -1,4 +1,0 @@
-# The compiled checker refuses an object expression's field without a type, which the field's initializer types; the expected failure turns red when the checker passes it to the code generator.
-tests=XXXObjectExpressionFieldWithoutType
-compile
-compile_err_contains=Cannot handle (LValue

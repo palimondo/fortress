@@ -1,0 +1,18 @@
+(* An object expression's method that leaves out its parameter type takes it from the abstract declaration that it implements, as an object's method does (traits.tex, section "Method Declarations"). *)
+component XXXObjectExpressionMethodTypesFromImplemented
+export Executable
+
+trait Scaler
+    scale(k: ZZ32): ZZ32
+end
+
+mk(base: ZZ32): Scaler = object extends Scaler
+    scale(k) = base + k
+end
+
+run(): () = do
+    assert(mk(4).scale(3), 7, "the object expression's method takes its parameter's type from the trait's declaration")
+    println("PASS")
+end
+
+end

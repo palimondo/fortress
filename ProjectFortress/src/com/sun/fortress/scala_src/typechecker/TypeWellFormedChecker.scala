@@ -36,40 +36,54 @@ class TypeWellFormedChecker(compilation_unit: CompilationUnitIndex,
   var analyzer = typeAnalyzer
 
   // A numeral's own type is written in a program only as the type of a
-  // parameter of a function, method, coercion, operator or function
-  // expression; the library's own files are exempt. A type that the checker
-  // infers from such a parameter keeps the parameter type's span, and is not
-  // written where it stands.
+  // parameter of a coercion or an operator; the library's own files are
+  // exempt. A type that the checker infers from a parameter keeps the
+  // parameter type's span, and is not written where it stands.
   private val unitFile = NodeUtil.getSpan(compilation_unit.ast).getFileName
   private val libraryUnit = {
     val f = "/" + unitFile.replace('\\', '/')
     f.contains("/LibraryBuiltin/") || f.contains("/Library/")
   }
-  private lazy val parameterTypeSpans: Set[String] = {
+  // The spans of the parameter types of the unit's functions, methods,
+  // coercions, operators and function expressions, and of those of its
+  // coercions and operators.
+  private lazy val parameterTypeSpans: (Set[String], Set[String]) = {
     var spans = Set[String]()
-    def add(ps: List[Param]) = ps.foreach {
+    var allowed = Set[String]()
+    def add(ps: List[Param], ok: Boolean) = ps.foreach {
       case SParam(_, _, _, idType, _, varargsType) =>
-        (idType.toList ++ varargsType.toList).foreach(t => spans += NodeUtil.getSpan(t).toString)
+        (idType.toList ++ varargsType.toList).foreach { t =>
+          val s = NodeUtil.getSpan(t).toString
+          spans += s
+          if (ok) allowed += s
+        }
     }
     object finder extends Walker {
       override def walk(node: Any): Any = {
         node match {
-          case SFnDecl(_, SFnHeader(_, _, _, _, _, _, params, _), _, _, _) => add(params)
-          case SFnExpr(_, SFnHeader(_, _, _, _, _, _, params, _), _) => add(params)
+          case f@SFnDecl(_, SFnHeader(_, _, name, _, _, _, params, _), _, _, _) =>
+            add(params, name.isInstanceOf[Op] || NodeUtil.isCoercion(f) || NodeUtil.isLiftedCoercion(f))
+          case SFnExpr(_, SFnHeader(_, _, _, _, _, _, params, _), _) => add(params, false)
           case _ =>
         }
         super.walk(node)
       }
     }
     finder.walk(compilation_unit.ast)
-    spans
+    (spans, allowed)
   }
-  private def numeralTypeWritten(t: TraitType, name: Id): Boolean =
-    !libraryUnit &&
-    (name.getText == Types.INT_LITERAL.getName.getText || name.getText == Types.FLOAT_LITERAL.getName.getText) &&
-    NodeUtil.getSpan(t).getFileName == unitFile &&
-    toOption(name.getApiName).forall(a => Set("CompilerBuiltin", "CompilerLibrary", "FortressBuiltin", "FortressLibrary")(a.getText)) &&
-    !parameterTypeSpans(NodeUtil.getSpan(t).toString)
+  // The refusal of the numeral type t written where it stands, if any.
+  private def numeralTypeWritten(t: TraitType, name: Id): Option[String] =
+    if (!libraryUnit &&
+        (name.getText == Types.INT_LITERAL.getName.getText || name.getText == Types.FLOAT_LITERAL.getName.getText) &&
+        NodeUtil.getSpan(t).getFileName == unitFile &&
+        toOption(name.getApiName).forall(a => Set("CompilerBuiltin", "CompilerLibrary", "FortressBuiltin", "FortressLibrary")(a.getText))) {
+      val at = NodeUtil.getSpan(t).toString
+      if (parameterTypeSpans._2(at)) None
+      else if (parameterTypeSpans._1(at))
+        Some(name.getText + " can be written as a parameter's type only of a coercion or an operator.")
+      else Some(name.getText + " cannot be written in a program except as a parameter's type.")
+    } else None
 
   def check() = {
     walk(compilation_unit.ast)
@@ -200,6 +214,53 @@ class TypeWellFormedChecker(compilation_unit: CompilationUnitIndex,
       case (a, _) => walk(a)
     }
 
+  // A size written as a static argument of the unit's one generic function of
+  // the reference's name with as many static parameters, at a nat parameter
+  // that the function's body reads as a value: there it is a ZZ32, so one that
+  // fits a nat parameter but not a ZZ32 is refused; a size beyond a nat
+  // parameter's values sizeOutOfRange refuses. Written arguments only: the
+  // reference holds no others before the type check, which this walk precedes
+  // while the reference has no schemas.
+  private def sizesReadAsValues(name: IdOrOp, sargs: List[StaticArg]) = name match {
+    case SId(_, None, text) =>
+      toListFromImmutable(new java.util.ArrayList[com.sun.fortress.compiler.index.Function](
+          compilation_unit.functions.matchFirst(name))).collect {
+        case d: com.sun.fortress.compiler.index.DeclaredFunction => d.ast }.collect {
+        case fd: FnDecl if fd.getBody.isSome && NodeUtil.getStaticParams(fd).size == sargs.size => fd
+      } match {
+        case List(fd) =>
+          sargs.zip(toListFromImmutable(NodeUtil.getStaticParams(fd))).foreach {
+            case (a@SIntArg(_, _, e), sp) if sp.getKind.isInstanceOf[KindNat] =>
+              foldSize(e) match {
+                case b: IntBase =>
+                  val v = b.getIntVal.getIntVal
+                  if (v.compareTo(zz32Max) > 0 && v.compareTo(nn32Max) <= 0 &&
+                      readsAsValue(fd.getBody.unwrap, sp.getName.getText))
+                    error("Ill-formed static argument: " + a + "\n    The static argument " + v +
+                          ", which " + text + " reads as a value, is out of range for ZZ32, " +
+                          "-2147483648 to 2147483647.", a)
+                case _ =>
+              }
+            case _ =>
+          }
+        case _ =>
+      }
+    case _ =>
+  }
+
+  // Whether body reads the static parameter named name as a value.
+  private def readsAsValue(body: Expr, name: String): Boolean = {
+    var reads = false
+    object finder extends Walker {
+      override def walk(node: Any): Any = node match {
+        case SVarRef(_, SId(_, None, t), Nil, _) if t == name => reads = true; node
+        case _ => super.walk(node)
+      }
+    }
+    finder.walk(body)
+    reads
+  }
+
   private def getTypes(typ:Id) = {
     val types = typ match {
       case SId(info,Some(name),text) =>
@@ -257,8 +318,9 @@ class TypeWellFormedChecker(compilation_unit: CompilationUnitIndex,
         // extension's conditions,
         val header = oldAnalyzer.extend(sparams, where)
         analyzer = header
-        walk(sparams); walk(where); walk(throwsC); walk(contract)
-        // which hold while the value parameters and the members are checked,
+        // and so are the value parameters, which the constructor takes at every instance,
+        walk(sparams); walk(where); walk(throwsC); walk(contract); walk(params)
+        // which hold while the members are checked,
         val inDecl =
           if (extendsC.exists(e => !staticenv.KindEnv.extendsConditions(e).isEmpty))
             oldAnalyzer.extend(sparams, staticenv.KindEnv.withExtendsConditions(where, extendsC))
@@ -269,7 +331,7 @@ class TypeWellFormedChecker(compilation_unit: CompilationUnitIndex,
           if (extendsC.exists(e => !(e eq tw) && !staticenv.KindEnv.extendsConditions(e).isEmpty))
             analyzer = oldAnalyzer.extend(sparams, staticenv.KindEnv.withExtendsConditions(where, List(tw)))
           walk(tw); analyzer = inDecl }
-        walk(params); walk(decls); walk(self)
+        walk(decls); walk(self)
         analyzer = oldAnalyzer
       case SFnDecl(_,
               SFnHeader(sparams, _, _, where,
@@ -290,8 +352,7 @@ class TypeWellFormedChecker(compilation_unit: CompilationUnitIndex,
       case t@STraitSelfType(_, named, tys) => walk(named); tys.foreach(walk)
       case t@SObjectExprType(_, tys) => tys.foreach(walk)
       case t@STraitType(_, name, sargs, _) =>
-      if (numeralTypeWritten(t, name))
-        error(name.getText + " cannot be written in a program except as a parameter's type.", t)
+      numeralTypeWritten(t, name).foreach(m => error(m, t))
       getTypes(name) match {
         case si:TraitIndex => // Trait name should be defined.
         // Static arguments should satisfy the corresponding bounds.
@@ -364,12 +425,13 @@ class TypeWellFormedChecker(compilation_unit: CompilationUnitIndex,
       case _:DimBase => // OK
       case a:IntArg =>
         sizeOutOfRange(a, Nil).foreach(m => error("Ill-formed static argument: " + a + "\n    " + m, a))
-      case SFunctionalRef(_, args, _, _, _, _, newOverloadings, _, schema) if !args.isEmpty =>
+      case SFunctionalRef(_, args, _, name, _, _, newOverloadings, _, schema) if !args.isEmpty =>
         val schemas = newOverloadings.flatMap(o => toOption(o.getSchema).toList) ++ schema.toList
         // A coercion generic over a numeral's four numbers takes them at any size (P-174).
         val numeral = schemas.exists { case a: ArrowType => Types.isNumeralType(a.getDomain); case _ => false }
         if (numeral) args.foreach { case _: IntArg => ; case a => walk(a) }
         else walkStaticArgs(args, kindsAt(schemas, args.size))
+        if (schemas.isEmpty) sizesReadAsValues(name, args)
       case SFunctionalRef(_, args, _, _, _, _, _, _, _) =>
         // Only the static arguments are written at the reference site.  The two
         // overloading lists and the overloading type are assembled by overload

@@ -1,0 +1,5 @@
+# A numeral type as a function's, a method's or a function expression's parameter type is refused, and as a coercion's or an operator's it is not.
+tests=NumeralTypeParameterRefused
+typecheck
+typecheck_err_contains=File NumeralTypeParameterRefused.fss has 3 errors.
+typecheck_err_WImatches=(?!.*NumeralTypeParameterRefused\\.fss:6:)(?!.*NumeralTypeParameterRefused\\.fss:7:)(?=.*NumeralTypeParameterRefused\\.fss:10:[0-9:-]* NaturalNumeral can be written as a parameter's type only of a coercion or an operator\\.)(?=.*NumeralTypeParameterRefused\\.fss:13:[0-9:-]* RadixPointNumeral can be written as a parameter's type only of a coercion or an operator\\.)(?=.*NumeralTypeParameterRefused\\.fss:17:[0-9:-]* NaturalNumeral can be written as a parameter's type only of a coercion or an operator\\.).*
