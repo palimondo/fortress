@@ -30,7 +30,7 @@ Put each of these that you have in your report, in this form, whatever else your
 ## Timings and citations
 
 - If you take a timing that you will keep, run nothing else beside it. All agents of the session share the machine's cores (the `cloud-container` skill).
-- Name the machine with every timing: `nproc`, the CPU's model and MHz, the load at start, the JDK, `FORTRESS_THREADS`. Only a pair of timings taken in one run measures a difference.
+- Name the machine with every timing: `nproc`, the CPU, the boot time (`uptime -s`), the load at start, the JDK, `FORTRESS_THREADS`. For the CPU, give its model name, `cpu family`, `model` and MHz. Compare a timing only with one from the same host and boot time: two hosts with one model name can differ by 45%. Only a pair of timings taken in one run measures a difference.
 - If you take a measurement again because the code changed, say what changed.
 - In a report, cite the tree at file:line, and quote results, two to five lines, each with its command. Never cite a file under `tmp/`.
 
