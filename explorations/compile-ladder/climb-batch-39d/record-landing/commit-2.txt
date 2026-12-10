@@ -1,0 +1,7 @@
+Climb batch 39d's record landing: PLAN, PLAN-history and the review queue routed after run 4, items 651 and 652 filed, and the run's folder
+
+- PLAN: climb batch 39d's line moved to PLAN-history in its landed form; "Where we stand" brought to run 4.
+- PLAN: the built lines of climb batch 39's list and R-773's and walk's if-on-Maybe parked lines moved to PLAN-history; the checker, walk and code generator lines rewritten to their open parts, their citations re-mapped.
+- PLAN: climb batch 40's runs 1 and 2 gain the rows that the Fable check added and R-1401 and R-1402; R-1414 joins the Q-walk line; the two items of climb batch 39d's list cut to pointers.
+- Review queue: items 651 and 652 filed, an array literal's static argument and fork A1; item 649 needed by climb batch 40's commit stage; the triage's items name what run 4 built.
+- The run's folder: the sort, the evidence, the writers' files and reports, the check, the cold read, the mechanical checks, and the judge's final.apply, final.rewrite and diff.md.

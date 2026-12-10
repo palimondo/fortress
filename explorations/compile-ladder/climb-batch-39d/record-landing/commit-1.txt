@@ -1,0 +1,7 @@
+Climb batch 39d's record landing: FACTS and rows 996, 1064 and 1067 brought in line with run 4, F-471 merged into F-294, F-472 new
+
+- FACTS: the pass on the entries that run 4 added or changed; F-471 merged into F-294, the export rule's one entry; F-468's late exit moved to F-373; F-388's and F-395's claims on a number type's name as a value split into the new F-472.
+- FACTS: F-325, F-140 and F-342 made true again after rungs C and H (R-941 closed; R-1411, R-1408, R-1406).
+- FACTS: F-240 names the gate's host; F-368 marks the array literal's written static argument as a worker's choice; F-382, F-417 and F-255 gain R-1418 and R-1407.
+- Ledger: row 996 regains the absolute-path edge of its place order; row 1064 records the team's 2012 binder reading, weighed at the review; row 1067 loses a case that both paths now refuse.
+- Held: F-227's change, which defines a term that other entries use; F-354's change, which states a measure of one component as the whole prelude's.
