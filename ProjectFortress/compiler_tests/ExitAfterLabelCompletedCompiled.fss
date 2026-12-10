@@ -33,7 +33,7 @@ end
 
 run(): () = do
   completesNormally()
-  assert(thrownByKept(), "LabelException", "label.tex, section \"Label and Exit\": an exit after its label block completed normally throws LabelException")
+  assert(thrownByKept(), "LabelException", "an exit after its label block completed normally throws the library's LabelException")
   completesByItsExit()
   assert(thrownByKept(), "LabelException", "an exit after its label block completed by its exit throws LabelException")
   try

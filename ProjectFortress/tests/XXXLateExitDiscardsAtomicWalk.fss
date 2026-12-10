@@ -20,7 +20,7 @@ run(): () = do
   catch e
     LabelException => seen := "LabelException"
   end
-  assert(seen, "LabelException", "label.tex, section \"Label and Exit\": the late exit throws LabelException")
+  assert(seen, "LabelException", "the late exit throws the library's LabelException")
   assert(g, 0, "atomic.tex, section \"Atomic Expressions\": the LabelException discards the block's write")
 end
 
