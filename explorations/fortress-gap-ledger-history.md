@@ -21839,3 +21839,9 @@ closed by cf04c3bed
 rewritten
 
 | 987 | on the compiled path the parallelism analyzer counts a call as worth a task by where its function is declared, not by its work: every call of a named … | FIXED | implementation gap (codegen) | `basic/evaluation/parallelism.tex`, "Threads and Parallelism" | none | parallelism review; climb batch 30 rung P's skeptic | fixed `cf04c3bed`; settled by the review queue's triage of 2026-12-08, item 501: the analyzer's two defects are fixed, a call counted by its function's work; its test is the unit-test class ProjectFortress/src/com/sun/fortress/compiler/codegen/ForkByWorkJUTest.java, which close does not take; a for loop and a reduction count as work since the rung's skeptic's d405ec5394; full text: history, R-987 |
+
+### Row 747
+
+rewritten
+
+| 747 | the compiled checker types `fail`'s result-only `T` at its bound `Any` in the `else` of an `if` with a generator clause inside a reduction's body, 'ZZ32->ZZ32 is not applicable to an argument of type Any' | NEGATIVE-BOUNDED | implementation gap (checker) | silent | `explorations/perf-probes/integer-power/REPORT.md` | integer-power probe | siblings: 560, 642, 438. Its site, `strToInt`'s `SUM[\ZZ32\]`, now writes `fail[\ZZ32\]` (`Library/FortressLibrary.fss:4597`, at c124c6b65), so no stage shows it; its body was `if d <- digit(s[i], radix) then d radix^(n-i) else fail("…") end` (`fail[\T\]`, `Library/FortressLibrary.fsi:37`). The measure: the count stage on a copy with `fail(` there, in a seeded worktree; not run since `0856f3e6a`. Which context drops the expected type is not traced. Workaround: `fail[\T\]`. No compiled reproducer: `if d <- e` is refused first, 'Variable __cond is not defined' (`ProjectFortress/compiler_tests/XXXIfGeneratorClause.test`); program: `rung-integer-power/REPORT.md` §8. full text: history, row 747 |
