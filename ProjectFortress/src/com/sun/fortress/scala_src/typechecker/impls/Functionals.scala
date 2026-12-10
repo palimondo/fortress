@@ -1498,8 +1498,24 @@ trait Functionals { self: STypeChecker with Common =>
                       nes, None, Nil, inApp)
     case _ =>
       val leaves = resultLeaves(e)
-      if (leaves.exists(NumeralConversion.isNumeral)) numeralMeeting(leaves).flatMap(joinInto(e, _)).getOrElse(e)
+      if (leaves.exists(NumeralConversion.isNumeral))
+        numeralMeeting(leaves).flatMap(joinInto(e, _)).orElse(numeralsAtDefault(e, leaves)).getOrElse(e)
       else tupleJoin(e).getOrElse(e)
+  }
+
+  /**
+   * A join whose numerals and typed values meet at no one type, as a String
+   * beside 1: each numeral converts into the numerals' narrowest default, as
+   * where nothing fixes a type (P-173), and the join's type is the join of
+   * the typed values' types and that default.
+   */
+  private def numeralsAtDefault(e: Expr, leaves: List[Expr]): Option[Expr] = {
+    val numerals = leaves.filter(NumeralConversion.isNumeral)
+    if (numerals.exists(getType(_).isEmpty)) return None
+    val typed = leaves.filter(l => !NumeralConversion.isNumeral(l) &&
+                                   !getType(l).exists(_.isInstanceOf[BottomType]))
+    val types = typed.map(l => getType(l).getOrElse(return None))
+    numeralDefault(numerals).flatMap(d => joinInto(e, normalize(analyzer.join(types :+ d)), d))
   }
 
   /**
@@ -1526,7 +1542,17 @@ trait Functionals { self: STypeChecker with Common =>
     val j = normalize(analyzer.join(types))
     def converts(t: Type) = numerals.forall(n => !isSubtype(getType(n).get, t) && coercions.buildCoercion(n, t).isDefined)
     if (!hasInferenceVars(j) && converts(j)) Some(j)
-    else default.filter(d => types.forall(isSubtype(_, d)))
+    else default.filter(d => types.forall(isSubtype(_, d))).orElse {
+      // else the narrowest of the typed values' types, the default and the
+      // types they coerce to, that every typed value is substitutable for and
+      // every numeral converts into, as a type parameter's arguments meet
+      // (inference.tex, "The Static Arguments of a Call"): an NN32 value
+      // beside -1 meets at ZZ64
+      val cands = (types ++ default.toList).flatMap(t => t :: coercions.getCoercionTargetsFrom(t)).
+                    distinct.filter(t => !hasInferenceVars(t) && converts(t) &&
+                                         types.forall(coercions.substitutableFor(_, t)))
+      cands.find(c => cands.forall(coercions.noLessSpecific(c, _)))
+    }
   }
 
   /**
@@ -1633,15 +1659,21 @@ trait Functionals { self: STypeChecker with Common =>
     found.reverse
   }
 
-  /** The join with each numeral, or number, in its result positions converted into d, and its type d. */
-  private def joinInto(e: Expr, d: Type): Option[Expr] = {
+  /**
+   * The join with each numeral, or number, in its result positions converted
+   * into leaf, d unless given, each typed value that is not of type d coerced
+   * into it, and its type d.
+   */
+  private def joinInto(e: Expr, d: Type, leaf: Type = null): Option[Expr] = {
+    val into = if (leaf == null) d else leaf
+    def joinInto(x: Expr, t: Type): Option[Expr] = Functionals.this.joinInto(x, t, if (t eq d) into else null)
     def block(b: Block): Option[Block] = joinInto(b, d).map(_.asInstanceOf[Block])
     def each[A](as: List[A], f: A => Option[A]): Option[List[A]] = {
       val rs = as.map(f)
       if (rs.forall(_.isDefined)) Some(rs.map(_.get)) else None
     }
     e match {
-      case n if NumeralConversion.isNumeral(n) || coercions.isNumber(n) => numeralInto(n, d)
+      case n if NumeralConversion.isNumeral(n) || coercions.isNumber(n) => numeralInto(n, into)
       case SBlock(SExprInfo(sp, p, _), loc, at, wd, es) =>
         joinInto(es.last, d).map(l => SBlock(SExprInfo(sp, p, Some(d)), loc, at, wd, es.init :+ l))
       case SDo(SExprInfo(sp, p, _), List(front)) =>
@@ -1711,9 +1743,11 @@ trait Functionals { self: STypeChecker with Common =>
       // a result that the join's own typing coerced into its winner, as a
       // numeral or a ZZ32 variable beside a number into ZZ: its own value,
       // converted or coerced into d where it stands
-      case c: CoercionInvocation if getType(c.getArg).isDefined => numeralInto(c.getArg, d)
+      case c: CoercionInvocation if getType(c.getArg).isDefined => numeralInto(c.getArg, into)
       // a result that already has the type stays as it is
       case x if !NumeralConversion.isNumeral(x) && !numeralResult(x) && getType(x).exists(t => isSubtype(t, d)) => Some(x)
+      // a typed value of another type is coerced into it where it stands
+      case x if !NumeralConversion.isNumeral(x) && !numeralResult(x) && getType(x).isDefined => coercions.buildCoercion(x, d)
       case _ => None
     }
   }

@@ -1,0 +1,5 @@
+# A typecase selector that joins a numeral with a String takes the numeral at its default, ZZ32, and runs the ZZ32 clause.
+tests=TypecaseSelectorNumeralBesideValue
+link
+run
+run_out_contains=PASS
