@@ -177,6 +177,7 @@ tests/NumeralFoldWalk.fss	one
 tests/NumeralGenericOwnTypeWalk.fss	one
 tests/NumeralJoinNarrowestWalk.fss	one
 tests/NumeralListDisplayDeclaredWalk.fss	one
+tests/NumeralMeetingRuleWalk.fss	one
 tests/NumeralMinusOnceWalk.fss	one
 tests/NumeralMostSpecificWalk.fss	one
 tests/NumeralTest.fss	one
@@ -216,6 +217,7 @@ tests/ReplicaTest.fss	one
 tests/SequentialGeneratorMap.fss	one
 tests/ShouldRaiseNoExceptionWalk.fss	one
 tests/SignedAboveSignedRangeWalk.fss	one
+tests/StrictEquivalenceRuleWalk.fss	one
 tests/StrToFloatWalk.fss	one
 tests/StridedRange3DShiftWalk.fss	one
 tests/StringConcatenationFamiliesWalk.fss	one
@@ -237,6 +239,7 @@ tests/TransitiveImportMethodLookup.fss	one
 tests/TryFinallyNoCatchWalk.fss	one
 tests/TupleBinding.fss	prelude
 tests/TupleBinding2.fss	prelude
+tests/TupleOrderMixedWalk.fss	one
 tests/TypecaseNoMatchUncheckedWalk.fss	prelude
 tests/TypecaseTupleArmUndefinedNameRefusedWalk.fss	one
 tests/TypecaseTypeOnlyElementWalk.fss	one

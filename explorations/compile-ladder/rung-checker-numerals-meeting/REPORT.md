@@ -129,6 +129,8 @@ The distance, on 783df467bc, one code commit before the last (1e0356d39f changes
 
 - R-1373, R-1381, R-1380, R-1374, R-1375, R-1378, R-1379, R-1372, R-1415, R-1416, R-1411, R-1428, R-1410, R-1396: home 1, each fixed with its test.
 - The APL grammar's binding template still refused after R-1428's fix: home 3, NEW-N-1, since no gated test imports the grammar.
+- `tests/ExportAlignedMembersWalk.fss` compiled under the one library dies with `IndexOutOfBoundsException`: home 3, NEW-N-2, the site not traced.
+- R-956's example fixed by R-1375's fold: home 1, `tests/NumeralFoldNoPrefixMinusWalk.fss`; the row narrowed.
 - R-1390: open, its note in `record.md`; R-1362 and R-1370: open, not started.
 
 ## Not done
@@ -148,3 +150,14 @@ The distance, on 783df467bc, one code commit before the last (1e0356d39f changes
     system-3: Tests run: 249, Failures: 1 (ProjectFortress/tests/XXXNumeralFoldNoPrefixMinusWalk); system-0, -1, -2: 250, 260, 251, Failures: 0
 
 The one failure is R-1375's fold passing R-956's example; the test is promoted (c6e33d30a4) and passes through `harness-one.sh` (`OK (1 test)`); no code changed after the suite. The one-library tests again on 1e0356d39f after a fresh fill: `OK (22 tests)`. The count again on 1e0356d39f, from a fresh scratch folder: its table equals the landed gate's (`diff` prints nothing), `#total 0`.
+
+The demo driver on 1e0356d39f (`bash tmp/run-demos.sh tmp/demos`, its summary counted by hand, the driver's last line lost to text copied after the script): 52 run, 51 reached their end. `Generator2Demo` stops with `IntegerOverflow` at `RangeInternals.fss:1354` on its random data (`Generator2Demo.fss:62-64` draw from `random(10)`), which R-986 records; the old code's run of it gives other values on other data (`old-fortress.sh ... Generator2Demo.fss`, stopped at 120 s).
+
+The interpreter's suite on the compiled path: candidates written in `tmp/` under both libraries and run with `explorations/coordinator/tools/suite-compiled/run.sh <list> - <work> <out>`:
+
+    tests/TupleOrderMixedWalk.fss	one	listed	PASS
+    tests/NumeralMeetingRuleWalk.fss	one	listed	PASS
+    tests/ExportAlignedMembersWalk.fss	one	listed	FAIL	run exit 1: java.lang.IndexOutOfBoundsException
+    tests/StrictEquivalenceRuleWalk.fss	one	listed	PASS
+
+and each under the prelude FAIL at its compile. The three that pass are added to `explorations/compile-ladder/gate/suite-compiled.tsv` under `one`. `NumeralMeetingRuleWalk` passing compiled includes `pickb(u, -1)` at `ZZ64` (`tests/NumeralMeetingRuleWalk.fss:33`). `ExportAlignedMembersWalk`, which the checker accepts since R-1396's fix, dies at run time: NEW-N-2, home 3, not traced.
