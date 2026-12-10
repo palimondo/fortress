@@ -1571,9 +1571,9 @@ public class ExprFactory {
     }
 
     public static While makeWhile(Span sp, Expr cond) {
-        // Might not work; empty Do may be naughty.
+        // The body is a do of one empty block, as the parser builds a written "do end".
         return makeWhile(sp, makeGeneratorClause(NodeUtil.getSpan(cond), cond),
-                         makeDo(sp, Collections.<Block>emptyList()));
+                         makeDo(sp, Option.<Type>none(), Collections.<Expr>emptyList()));
     }
 
     public static While makeWhile(Span span,

@@ -1,0 +1,10 @@
+(* probe: a program's x over two arrays without sizes beside the library's MultiplicativeRing TIMES, as C4's vocabulary declares it *)
+component OvLibraryTimes
+export Executable
+opr ×[\I extends Index\](a: Array[\RR64,I\], b: Array[\RR64,I\]): Array[\RR64,I\] = a.ivmap[\RR64\](fn (i: I, e: RR64): RR64 => e b[i])
+run(): () = do
+    v: Array[\RR64,ZZ32\] = array[\RR64\](3).fill(2.0)
+    w = v × v
+    println("PASS " w[0])
+end
+end

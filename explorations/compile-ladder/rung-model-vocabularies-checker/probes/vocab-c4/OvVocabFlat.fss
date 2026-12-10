@@ -1,0 +1,26 @@
+(* The declarations of C4's vocabulary at arrays without sizes, beside the library's: each runs, the sized one where the run-time type is sized, its own forwarding body where it is not *)
+component OvVocabFlat
+export Executable
+import FlatArrays.{...}
+run(): () = do
+    v: Array[\RR64,ZZ32\] = vec(8, fn (i: ZZ32): RR64 => 1.0 i)
+    w: Array[\RR64,ZZ32\] = v[0#4]
+    assert(v DOT v, 140.0, "DOT of a vector at run time, the library's")
+    assert(w DOT w, 14.0, "DOT of a subarray, the forwarding body")
+    assert((2.0 w)[3], 6.0, "a number times a subarray")
+    assert((w 2.0)[3], 6.0, "a subarray times a number")
+    assert((2.0 v)[7], 14.0, "a number times a vector, the library's")
+    p = view(w, 1, 1, 3)
+    assert(p[0,2], 3.0, "a view of a subarray, the forwarding body")
+    q = view(v, 2, 2, 3)
+    assert(q[1,2], 7.0, "a view of a vector, the sized body")
+    m: Array[\RR64,(ZZ32,ZZ32)\] = mat(3, 2, fn (i: ZZ32, j: ZZ32): RR64 => 10.0 i + j)
+    n: Array[\RR64,(ZZ32,ZZ32)\] = m[(1,0)#(2,2)]
+    ks: Array[\ZZ32,ZZ32\] = keys(3, fn (i: ZZ32): ZZ32 => 2 - i)
+    g = gather(m, ks)
+    assert(g[0,1], 21.0, "gather at a matrix at run time, the sized body")
+    h = gather(n, ks[1#2])
+    assert(h[0,1], 21.0, "gather at a submatrix and subarray keys, the forwarding body")
+    println("PASS")
+end
+end

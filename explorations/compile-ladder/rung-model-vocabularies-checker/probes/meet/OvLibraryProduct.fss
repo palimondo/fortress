@@ -1,0 +1,10 @@
+(* probe: a program's matrix product over two matrices without sizes beside the library's MultiplicativeRing juxtaposition *)
+component OvLibraryProduct
+export Executable
+opr juxtaposition(a: Array[\RR64,(ZZ32,ZZ32)\], b: Array[\RR64,(ZZ32,ZZ32)\]): Array[\RR64,(ZZ32,ZZ32)\] = a
+run(): () = do
+    m: Array[\RR64,(ZZ32,ZZ32)\] = array[\RR64\](2, 2).fill(1.0)
+    w = m m
+    println("PASS " w[0,0])
+end
+end

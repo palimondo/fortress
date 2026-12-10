@@ -1,0 +1,14 @@
+(* probe: DOT at two arrays without sizes generic in the element type by the library's bound, beside a copy of the library's sized generic DOT, in one component *)
+component SkDotCopyGen
+export Executable
+
+opr ODOT[\T extends { Number, MultiplicativeRing[\T\] }, nat n\](a: Vector[\T,n\], b: Vector[\T,n\]): T = a.dot(b)
+opr ODOT[\T extends { Number, MultiplicativeRing[\T\] }\](a: Array[\T,ZZ32\], b: Array[\T,ZZ32\]): T = a[0] b[0]
+
+run(): () = do
+    v = array[\RR64\](3).fill(1.0)
+    w: Array[\RR64,ZZ32\] = v[0#2]
+    println("PASS " (v ODOT v) " " (w ODOT w))
+  end
+
+end

@@ -16,7 +16,7 @@ iota(n: ZZ32): Array[\ZZ32,ZZ32\]
    ONE declaration, generic in the element type as FlatArrays' gather is: two
    declarations differing only in ZZ32 against RR64 are rejected, "at least one
    pair of parameters must have excluding types" (checks/model_run.out.0) *)
-ravel[\T extends Number, nat r, nat c\](m: Matrix[\T,r,c\]): Array[\T,ZZ32\]
+ravel[\T extends { Number, MultiplicativeRing[\T\] }, nat r, nat c\](m: Matrix[\T,r,c\]): Array[\T,ZZ32\]
 
 (* m[;ks] -- a column slice by a ZZ32 index vector -- L13 *)
 cols[\nat r, nat c, nat k\](m: Matrix[\ZZ32,r,c\], ks: Vector[\ZZ32,k\]): Array[\ZZ32,(ZZ32,ZZ32)\]
@@ -38,7 +38,7 @@ outerLt[\nat s, nat k\](l: Vector[\ZZ32,s\], r: Vector[\ZZ32,k\]): Array[\RR64,(
 cycle[\nat s\](n: ZZ32, v: Vector[\ZZ32,s\]): Array[\ZZ32,ZZ32\]
 
 (* 1+⍳n -- an integer scalar added to an integer array, L13 *)
-opr +[\I\](s: ZZ32, a: Array[\ZZ32,I\]): Array[\ZZ32,I\]
+opr +[\I extends Index\](s: ZZ32, a: Array[\ZZ32,I\]): Array[\ZZ32,I\]
 
 (* s*t -- a real raised to an integer power, L7's mask constant and L29's two
    Adam corrections (MicroGptFlat.fss:79).  Written as a function because a
@@ -47,5 +47,9 @@ opr +[\I\](s: ZZ32, a: Array[\ZZ32,I\]): Array[\ZZ32,I\]
    mask was -10 instead of -1E10 (checks/model_run.out.1, diagnosed in
    NOTES-worker.md) *)
 pow(b: RR64, e: ZZ32): RR64
+
+(* the causal mask's comparison at the model's keys, whose types carry no
+   size: forwards to the sized one *)
+outerLt(l: Array[\ZZ32,ZZ32\], r: Array[\ZZ32,ZZ32\]): Array[\RR64,(ZZ32,ZZ32)\]
 
 end

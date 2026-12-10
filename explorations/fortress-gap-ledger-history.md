@@ -21929,3 +21929,27 @@ rewritten
 rewritten
 
 | 1380 | the compiled checker refuses the order on pairs whose elements at one position are numerals of two defaults: `(1,2) < (1,2.5)`, 'Could not check call to operator <', the pair order `[\A, B\]((A, B), (A, B))` not applicable to the pairs of numeral types; walk gives `true` | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/inference.tex`, "The Static Arguments of a Call" | `ProjectFortress/tests/TupleOrderMixedWalk.fss` | climb batch 39b's review | siblings: 1211, 1373. Step 7 of climb batch 39b's gate, both libraries, at `:6` and `:7`. A type parameter that numerals alone fix takes the narrowest default that holds them all, `RR64` from 2 and 2.5; here they stand as elements of a pair at a tuple parameter, which the checker's meeting rule does not reach (not traced). Walk gives `true` (`Library/FortressLibrary.fsi:2815`). Workaround: write `2.0`. Likely the same cause: under the one library, `r.left.get = (0,0)` for `r = ((0,0)#).atMost(2,1)` is refused, 'NaturalNumeral cannot be written in a program except as a parameter's type.' (`one_library_tests/XXXPairOfNumeralsEqualsPair`). |
+
+### Row 918
+
+rewritten
+
+| 918 | the compiled checker over the one library accepts a program's trait that declares its own functional `+` and excludes neither `Number` nor arrays beside the library's `+` between an array and a number, a pair that it refuses inside one component and walk refuses at load | NEGATIVE-VERIFIED | implementation gap (checker) | `Specification/basic/overloading.tex`, "Principles of Overloading" | `ProjectFortress/tests/NumberOpenTraitPlusBesideArrayWalk.fss` | climb batch 27 rung N | With `Number` open, walk's load check: 'fails the Meet Rule: neither is found to be more specific than the other or to exclude it' (the reproducer, `Library/FortressLibrary.fss:5061`). The count stage's driver over the reproducer: '### rc=0'; over a copy with the library's `opr +` declared in the program as `PLUS`: 'Invalid overloading of PLUS in component OpenPlusControl', 1 error. `tests/CoercionOverloadRungC.fss:6` now excludes `Number`. Its compiled half waits for the switch-over. `checkOverloading` judges a unit's own name against the implicit library's by the No Duplicates Rule only (`OverloadingChecker.scala:296-301` at d8df33331): this pair still passes. |
+
+### Row 1346
+
+rewritten
+
+| 1346 | the compiled checker reports a refused call inside a generic function as 'I is not in the kind env [s -> KindBinding(s,nat s)]' at a line of `FortressLibrary.fsi`, at no line of the program, and then reports no other error of the component | NEGATIVE-BOUNDED | implementation gap (checker) | silent | explorations/run-c5/fable/probes/FableKindEnv.fss | run-c5 Fable draft | siblings: R-1046, R-822. At 690f0eaa69, `FORTRESS_LIBRARY=one bin/fortress typecheck FableKindEnv.fss` (ArrayAlgebra beside it) printed 'FortressLibrary.fsi:2492:10-24: I is not in the kind env [s -> KindBinding(s,nat s)][][]', 1 error. The probe's `θ[:] -= m / (√v + 1.0)` is refused by R-54; with `θ[:] -= 2.0 g` the checker names the site. Also seen with `T` at `:294`, `I` at `:1784`. Common: the refused call's argument is a call of an overloaded generic operator whose own argument is another. Mechanism not traced. Workaround: replace statements to read the other errors. |
+
+### Row 1387
+
+rewritten
+
+| 1387 | under walk, a rank-3 array literal puts its horizontal elements on index 1, not its last: `[1 2; 3 4;; 5 6; 7 8]` holds 5 at (0,0,1) and 3 at (1,0,0), where the last index horizontal gives 2 and 5 | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/expressions/aggregate.tex`, "Array Expressions" | `ProjectFortress/tests/XXXRankThreeLiteralOrderWalk.fss` | climb batch 39 rung V | `LHSEvaluator.libraryArrayAt` (`interpreter/evaluator/LHSEvaluator.java:163-174` at 229ff3c188) swaps only the first two extents, and `IndexedArrayWrapper.put` and `get` (`interpreter/glue/IndexedArrayWrapper.java:49-87`) the first two indices. The team's library prints an `Array3` with index 1 horizontal (`Library/FortressLibrary.fss:3368-3392`), and the team's tests `array3test`, `arrayTest2` and `BadBounds` declare rank-3 literals at that layout, so the fix reaches them (read, not run). Compiled, 'Can't compile ArrayElements'. |
+
+### Row 1387
+
+rewritten
+
+| 1387 | under walk, a rank-3 array literal puts a row's elements on index 1 and its planes on index 2, the team's layout: `[1 2; 3 4;; 5 6; 7 8]` holds 5 at (0,0,1) and 3 at (1,0,0); not a defect | RETIRED | — | `basic/expressions/aggregate.tex`, "Array Expressions" | `ProjectFortress/tests/array3test.fss` | climb batch 39 rung V | Retired at the curator's answer of 2026-12-10 to review-queue item 539: the team's layout is the language's, index 0 the row, 1 along the row, 2 the plane, as David Chase's `array3test` (2012), `Array3.asString` (`Library/FortressLibrary.fss:3368-3392`) and the team's `arrayTest2` and `BadBounds` have it. The triage of 2026-12-08 had read the specification's rank-2 example as putting a row's elements on the last index at every rank. Climb batch 40's run 2 withdraws `tests/XXXRankThreeLiteralOrderWalk.fss` and states the layout at rank 3 in the specification. Compiled, 'Can't compile ArrayElements'. |

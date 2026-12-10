@@ -1,0 +1,17 @@
+(* probe: a number times an array without sizes beside a copy of a self-typed ring trait's functional juxtaposition that the number type implements, in one component *)
+component OvGroupCopyScalar
+export Executable
+trait AnyGroupCopy end
+trait GroupCopy[\T extends GroupCopy[\T\]\] extends AnyGroupCopy
+    abstract opr OTIMES(self, other: T): T
+end
+value object Num(x: RR64) extends { GroupCopy[\Num\] }
+    opr OTIMES(self, other: Num): Num = Num(x other.x)
+end
+opr OTIMES[\I extends Index\](s: Num, a: Array[\RR64,I\]): Array[\RR64,I\] = a.map[\RR64\](fn (e: RR64): RR64 => s.x e)
+run(): () = do
+    v = array[\RR64\](3).fill(1.0)
+    w = Num(2.0) OTIMES v
+    println("PASS " w[0])
+end
+end

@@ -1,0 +1,12 @@
+(* DOT at arrays without sizes whose run-time sizes differ, the longer first *)
+component SkDotMismatch
+import FlatArrays.{...}
+export Executable
+
+run(): () = do
+    a = vec(4, fn (i: ZZ32): RR64 => 1.0)
+    c = vec(3, fn (i: ZZ32): RR64 => 1.0)
+    println("long DOT short " (a DOT c))
+  end
+
+end

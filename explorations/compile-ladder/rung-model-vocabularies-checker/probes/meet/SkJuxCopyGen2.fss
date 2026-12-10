@@ -1,0 +1,21 @@
+(* probe: a number times an array without sizes generic in the element type, one declaration per rank, beside copies of the library's sized generic number-by-vector and number-by-matrix products, in one component *)
+component SkJuxCopyGen2
+export Executable
+
+opr OJUX[\T extends { Number, MultiplicativeRing[\T\] }, nat n\](other: T, me: Vector[\T,n\]): Vector[\T,n\] = me.scale(other)
+opr OJUX[\T extends { Number, MultiplicativeRing[\T\] }, nat n\](me: Vector[\T,n\], other: T): Vector[\T,n\] = me.scale(other)
+opr OJUX[\T extends { Number, MultiplicativeRing[\T\] }, nat n, nat m\](other: T, me: Matrix[\T,n,m\]): Matrix[\T,n,m\] = me.scale(other)
+opr OJUX[\T extends { Number, MultiplicativeRing[\T\] }, nat n, nat m\](me: Matrix[\T,n,m\], other: T): Matrix[\T,n,m\] = me.scale(other)
+opr OJUX[\T extends { Number, MultiplicativeRing[\T\] }\](s: T, a: Array[\T,ZZ32\]): Array[\T,ZZ32\] = a.map[\T\](fn (e: T): T => s e)
+opr OJUX[\T extends { Number, MultiplicativeRing[\T\] }\](a: Array[\T,ZZ32\], s: T): Array[\T,ZZ32\] = a.map[\T\](fn (e: T): T => e s)
+opr OJUX[\T extends { Number, MultiplicativeRing[\T\] }\](s: T, a: Array[\T,(ZZ32,ZZ32)\]): Array[\T,(ZZ32,ZZ32)\] = a.map[\T\](fn (e: T): T => s e)
+opr OJUX[\T extends { Number, MultiplicativeRing[\T\] }\](a: Array[\T,(ZZ32,ZZ32)\], s: T): Array[\T,(ZZ32,ZZ32)\] = a.map[\T\](fn (e: T): T => e s)
+
+run(): () = do
+    v = array[\RR64\](3).fill(1.0)
+    w: Array[\RR64,ZZ32\] = v[0#2]
+    m = array[\RR64\](2, 2).fill(1.0)
+    println("PASS " ((2.0 OJUX v)[0]) " " ((w OJUX 3.0)[1]) " " ((4.0 OJUX m)[1,1]))
+  end
+
+end

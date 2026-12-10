@@ -22,14 +22,14 @@ mat(r: ZZ32, c: ZZ32, f: (ZZ32,ZZ32) -> RR64): Array[\RR64,(ZZ32,ZZ32)\] = array
    times an array is the library's juxtaposition and is not redeclared;
    + and - between two arrays of one shape, and + - MIN MAX between an array
    and a scalar, are the library's. *)
-opr ×[\I\](a: Array[\RR64,I\], b: Array[\RR64,I\]): Array[\RR64,I\] = a.ivmap[\RR64\](fn (i: I, e: RR64): RR64 => e b[i])
-opr /[\I\](a: Array[\RR64,I\], b: Array[\RR64,I\]): Array[\RR64,I\] = a.ivmap[\RR64\](fn (i: I, e: RR64): RR64 => e / b[i])
-opr /[\I\](a: Array[\RR64,I\], s: RR64): Array[\RR64,I\] = a.map[\RR64\](fn (e: RR64): RR64 => e / s)
+opr ×[\I extends Index\](a: Array[\RR64,I\], b: Array[\RR64,I\]): Array[\RR64,I\] = a.ivmap[\RR64\](fn (i: I, e: RR64): RR64 => e b[i])
+opr /[\I extends Index\](a: Array[\RR64,I\], b: Array[\RR64,I\]): Array[\RR64,I\] = a.ivmap[\RR64\](fn (i: I, e: RR64): RR64 => e / b[i])
+opr /[\I extends Index\](a: Array[\RR64,I\], s: RR64): Array[\RR64,I\] = a.map[\RR64\](fn (e: RR64): RR64 => e / s)
 (* a comparison on an array is a 0/1 array *)
-opr >[\I\](a: Array[\RR64,I\], s: RR64): Array[\RR64,I\] = a.map[\RR64\](fn (e: RR64): RR64 => if e > s then 1.0 else 0.0 end)
-opr SQRT[\I\](a: Array[\RR64,I\]): Array[\RR64,I\] = a.map[\RR64\](fn (e: RR64): RR64 => SQRT e)
-exp[\I\](a: Array[\RR64,I\]): Array[\RR64,I\] = a.map[\RR64\](fn (e: RR64): RR64 => exp(e))
-log[\I\](a: Array[\RR64,I\]): Array[\RR64,I\] = a.map[\RR64\](fn (e: RR64): RR64 => log(e))
+opr >[\I extends Index\](a: Array[\RR64,I\], s: RR64): Array[\RR64,I\] = a.map[\RR64\](fn (e: RR64): RR64 => if e > s then 1.0 else 0.0 end)
+opr SQRT[\I extends Index\](a: Array[\RR64,I\]): Array[\RR64,I\] = a.map[\RR64\](fn (e: RR64): RR64 => SQRT e)
+exp[\I extends Index\](a: Array[\RR64,I\]): Array[\RR64,I\] = a.map[\RR64\](fn (e: RR64): RR64 => exp(e))
+log[\I extends Index\](a: Array[\RR64,I\]): Array[\RR64,I\] = a.map[\RR64\](fn (e: RR64): RR64 => log(e))
 (* diag(v) m scales the rows of m: the Dyalog's v ×⍤0 1 m.  A diagonal is a
    read-only Matrix view; the library's product forwards to its mul, which
    scales the rows without forming the matrix. *)
@@ -39,7 +39,7 @@ object Diag[\nat s\](d: Vector[\RR64,s\]) extends Matrix[\RR64,s,s\]
     init0(ij: (ZZ32,ZZ32), x: RR64): () = fail("a diagonal is read-only")
     replica[\U\](): Array2[\U,0,s,0,s\] = array2[\U,s,s\]()
     mul[\nat s2\](other: Matrix[\RR64,s,s2\]): Matrix[\RR64,s,s2\] =
-        other.ivmap[\RR64\](fn (ij: (ZZ32,ZZ32), e: RR64): RR64 => do (i, j) = ij; d[i] e end)
+        matrix[\RR64,s,s2\]().tabulate(fn (i: ZZ32, j: ZZ32): RR64 => d[i] other[i,j])
 end
 diag[\nat s\](v: Vector[\RR64,s\]): Diag[\s\] = Diag[\s\](v)
 
@@ -114,7 +114,7 @@ object PlaneView[\nat a, nat b, nat c\](base: Array3[\RR64,0,a,0,b,0,c\], p: ZZ3
     init0(ij: (ZZ32,ZZ32), x: RR64): () = do (i, j) = ij; base.init0((p, i, j), x) end
     replica[\U\](): Array2[\U,0,b,0,c\] = array2[\U,b,c\]()
 end
-plane[\nat a, nat b, nat c\](t: Array3[\RR64,0,a,0,b,0,c\], p: ZZ32): Array[\RR64,(ZZ32,ZZ32)\] = PlaneView[\a,b,c\](t, p)
+plane[\nat a, nat b, nat c\](t: Array3[\RR64,0,a,0,b,0,c\], p: ZZ32): Matrix[\RR64,b,c\] = PlaneView[\a,b,c\](t, p)
 object Transposed3[\nat a, nat b, nat c\](base: Array3[\RR64,0,a,0,b,0,c\]) extends Array3[\RR64,0,a,0,c,0,b\]
     get(ix: (ZZ32,ZZ32,ZZ32)): RR64 = do (p, i, j) = ix; base.get((p, j, i)) end
     put(ix: (ZZ32,ZZ32,ZZ32), x: RR64): () = do (p, i, j) = ix; base.put((p, j, i), x) end
@@ -124,11 +124,11 @@ end
 
 (* ------------------------------------------------- rank-3 algebra -------- *)
 (* +.×⍤2 : the library product on every pair of planes *)
-opr juxtaposition[\nat a, nat b, nat c, nat a2, nat b2, nat c2\](x: Array3[\RR64,0,a,0,b,0,c\], y: Array3[\RR64,0,a2,0,b2,0,c2\]): Array[\RR64,(ZZ32,ZZ32,ZZ32)\] = do
+opr juxtaposition[\nat a, nat b, nat c, nat e\](x: Array3[\RR64,0,a,0,b,0,c\], y: Array3[\RR64,0,a,0,c,0,e\]): Array[\RR64,(ZZ32,ZZ32,ZZ32)\] = do
     (np, n, d) = x.sizes
     (yp, yn, yd) = y.sizes
-    out = array[\RR64\](np, n, yd)
-    for p <- 0#np do (plane(out, p)).assign((plane(x, p)) (plane(y, p))) end
+    out = array3[\RR64,a,b,e\]()
+    for p <- 0#np do (plane(out, p))[:] := (plane(x, p)) (plane(y, p)) end
     out
   end
 (* m +⍤2 t : a matrix added to every plane *)
@@ -141,32 +141,32 @@ opr +[\nat r, nat c, nat a, nat b, nat d\](m: Matrix[\RR64,r,c\], t: Array3[\RR6
    A parallel for over the rows, each written through a row view. *)
 rows[\nat r, nat c\](f: Array[\RR64,ZZ32\] -> Array[\RR64,ZZ32\], m: Matrix[\RR64,r,c\]): Array[\RR64,(ZZ32,ZZ32)\] = do
     (n, d) = m.sizes
-    out = array[\RR64\](n, d)
-    for i <- 0#n do (row(out, i)).assign(f(row(m, i))) end
+    out = matrix[\RR64,r,c\]()
+    for i <- 0#n do (row(out, i))[:] := f(row(m, i)) end
     out
   end
 rows[\nat r, nat c, nat r2, nat c2\](f: (Array[\RR64,ZZ32\], Array[\RR64,ZZ32\]) -> Array[\RR64,ZZ32\], x: Matrix[\RR64,r,c\], y: Matrix[\RR64,r2,c2\]): Array[\RR64,(ZZ32,ZZ32)\] = do
     (n, d) = x.sizes
-    out = array[\RR64\](n, d)
-    for i <- 0#n do (row(out, i)).assign(f(row(x, i), row(y, i))) end
+    out = matrix[\RR64,r,c\]()
+    for i <- 0#n do (row(out, i))[:] := f(row(x, i), row(y, i)) end
     out
   end
 rows[\nat a, nat b, nat c\](f: Array[\RR64,ZZ32\] -> Array[\RR64,ZZ32\], t: Array3[\RR64,0,a,0,b,0,c\]): Array[\RR64,(ZZ32,ZZ32,ZZ32)\] = do
     (np, n, d) = t.sizes
-    out = array[\RR64\](np, n, d)
-    for p <- 0#np, i <- 0#n do (row3(out, p, i)).assign(f(row3(t, p, i))) end
+    out = array3[\RR64,a,b,c\]()
+    for p <- 0#np, i <- 0#n do (row3(out, p, i))[:] := f(row3(t, p, i)) end
     out
   end
 rows[\nat a, nat b, nat c, nat a2, nat b2, nat c2\](f: (Array[\RR64,ZZ32\], Array[\RR64,ZZ32\]) -> Array[\RR64,ZZ32\], x: Array3[\RR64,0,a,0,b,0,c\], y: Array3[\RR64,0,a2,0,b2,0,c2\]): Array[\RR64,(ZZ32,ZZ32,ZZ32)\] = do
     (np, n, d) = x.sizes
-    out = array[\RR64\](np, n, d)
-    for p <- 0#np, i <- 0#n do (row3(out, p, i)).assign(f(row3(x, p, i), row3(y, p, i))) end
+    out = array3[\RR64,a,b,c\]()
+    for p <- 0#np, i <- 0#n do (row3(out, p, i))[:] := f(row3(x, p, i), row3(y, p, i)) end
     out
   end
 
 (* ----------------------------------------------------------- keys -------- *)
 (* the rows of m at the keys: m[ks;]; the elements of v at the keys: v[ks] *)
-gather[\T extends Number, nat r, nat c, nat k\](m: Matrix[\T,r,c\], ks: Vector[\ZZ32,k\]): Array[\T,(ZZ32,ZZ32)\] = do
+gather[\T extends { Number, MultiplicativeRing[\T\] }, nat r, nat c, nat k\](m: Matrix[\T,r,c\], ks: Vector[\ZZ32,k\]): Array[\T,(ZZ32,ZZ32)\] = do
     (nr, nc) = m.sizes
     array[\T\](|ks|, nc).tabulate(fn (i: ZZ32, j: ZZ32): T => m[ks[i], j])
   end
@@ -181,10 +181,48 @@ flat(ms: Array[\RR64,(ZZ32,ZZ32)\]...): Array[\RR64,ZZ32\] = do
     out = zeros(SUM[\ZZ32\][m <- ms] |m|)
     off: ZZ32 := 0
     for m <- seq(ms) do
-        (nr, nc) = m.sizes
+        (r1, c1) = m.bounds.upper
+        (nr, nc) = (r1 + 1, c1 + 1)
         for i <- 0#nr, j <- 0#nc do out[off + i nc + j] := m[i,j] end
         off += nr nc
     end
     out
   end
+
+(* --------------------------------------- arrays without sizes in their types *)
+(* The model's arrays carry no size in their types (the constructors above
+   answer Array[\RR64,ZZ32\] and Array[\RR64,(ZZ32,ZZ32)\]); these take them
+   at those types.  An array whose run-time type is sized takes the sized
+   declaration, which is more specific; these bodies see the array at its size
+   through a view and forward to the sized declaration. *)
+object VectorView[\T extends { Number, MultiplicativeRing[\T\] }, nat n\](base: Array[\T,ZZ32\]) extends Vector[\T,n\]
+    get(j: ZZ32): T = base.get(j)
+    put(j: ZZ32, x: T): () = base.put(j, x)
+    init0(j: ZZ32, x: T): () = base.init0(j, x)
+    replica[\U\](): Array1[\U,0,n\] = array1[\U,n\]()
+end
+object MatrixView[\T extends { Number, MultiplicativeRing[\T\] }, nat r, nat c\](base: Array[\T,(ZZ32,ZZ32)\]) extends Matrix[\T,r,c\]
+    get(ij: (ZZ32,ZZ32)): T = base.get(ij)
+    put(ij: (ZZ32,ZZ32), x: T): () = base.put(ij, x)
+    init0(ij: (ZZ32,ZZ32), x: T): () = base.init0(ij, x)
+    replica[\U\](): Array2[\U,0,r,0,c\] = array2[\U,r,c\]()
+end
+opr DOT[\T extends { Number, MultiplicativeRing[\T\] }\](a: Array[\T,ZZ32\], b: Array[\T,ZZ32\]): T = dotN(a, b, reflect(|a|))
+dotN[\T extends { Number, MultiplicativeRing[\T\] }, nat n\](a: Array[\T,ZZ32\], b: Array[\T,ZZ32\], _: N[\n\]): T =
+    (VectorView[\T,n\](a)) DOT (VectorView[\T,n\](b))
+opr juxtaposition[\T extends { Number, MultiplicativeRing[\T\] }\](s: T, a: Array[\T,ZZ32\]): Array[\T,ZZ32\] = a.map[\T\](fn (e: T): T => s e)
+opr juxtaposition[\T extends { Number, MultiplicativeRing[\T\] }\](a: Array[\T,ZZ32\], s: T): Array[\T,ZZ32\] = a.map[\T\](fn (e: T): T => e s)
+opr juxtaposition[\T extends { Number, MultiplicativeRing[\T\] }\](s: T, a: Array[\T,(ZZ32,ZZ32)\]): Array[\T,(ZZ32,ZZ32)\] = a.map[\T\](fn (e: T): T => s e)
+opr juxtaposition[\T extends { Number, MultiplicativeRing[\T\] }\](a: Array[\T,(ZZ32,ZZ32)\], s: T): Array[\T,(ZZ32,ZZ32)\] = a.map[\T\](fn (e: T): T => e s)
+opr juxtaposition[\T extends { Number, MultiplicativeRing[\T\] }\](s: T, a: Array[\T,(ZZ32,ZZ32,ZZ32)\]): Array[\T,(ZZ32,ZZ32,ZZ32)\] = a.map[\T\](fn (e: T): T => s e)
+opr juxtaposition[\T extends { Number, MultiplicativeRing[\T\] }\](a: Array[\T,(ZZ32,ZZ32,ZZ32)\], s: T): Array[\T,(ZZ32,ZZ32,ZZ32)\] = a.map[\T\](fn (e: T): T => e s)
+view(p: Array[\RR64,ZZ32\], off: ZZ32, nr: ZZ32, nc: ZZ32): Array[\RR64,(ZZ32,ZZ32)\] = viewU(p, off, nr, nc, reflect(|p|))
+viewU[\nat s\](p: Array[\RR64,ZZ32\], off: ZZ32, nr: ZZ32, nc: ZZ32, _: N[\s\]): Array[\RR64,(ZZ32,ZZ32)\] =
+    view(VectorView[\RR64,s\](p), off, nr, nc)
+gather[\T extends { Number, MultiplicativeRing[\T\] }\](m: Array[\T,(ZZ32,ZZ32)\], ks: Array[\ZZ32,ZZ32\]): Array[\T,(ZZ32,ZZ32)\] = do
+    (r1, c1) = m.bounds.upper
+    gatherN(m, ks, reflect(r1 + 1), reflect(c1 + 1), reflect(|ks|))
+  end
+gatherN[\T extends { Number, MultiplicativeRing[\T\] }, nat r, nat c, nat k\](m: Array[\T,(ZZ32,ZZ32)\], ks: Array[\ZZ32,ZZ32\], _: N[\r\], _: N[\c\], _: N[\k\]): Array[\T,(ZZ32,ZZ32)\] =
+    gather(MatrixView[\T,r,c\](m), VectorView[\ZZ32,k\](ks))
 end

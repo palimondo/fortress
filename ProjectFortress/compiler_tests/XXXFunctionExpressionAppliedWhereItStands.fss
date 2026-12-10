@@ -1,0 +1,11 @@
+(* A function expression whose parameter has no written type, applied where it stands, takes its parameter's type from its argument (basic/components/type-inference.tex), so the program compiles and runs *)
+component XXXFunctionExpressionAppliedWhereItStands
+export Executable
+
+run(): () = do
+    k = (fn x => x + 1)(3)
+    assert(k, 4, "the function expression applied to 3")
+    println("PASS")
+end
+
+end

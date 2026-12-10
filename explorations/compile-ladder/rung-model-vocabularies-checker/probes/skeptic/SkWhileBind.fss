@@ -1,0 +1,44 @@
+(* while clauses that bind: a value-returning loop, a nested loop, an empty body and a loop as a function's last expression, compiled under the one library and under walk *)
+component SkWhileBind
+export Executable
+
+var budget: ZZ32 = 3
+tick(): Maybe[\ZZ32\] = if budget > 0 then do budget -= 1; Just[\ZZ32\](budget) end else Nothing[\ZZ32\] end
+
+countdown(n0: ZZ32): ZZ32 = do
+    n: ZZ32 := n0
+    total: ZZ32 := 0
+    while v <- (if n > 0 then Just[\ZZ32\](n) else Nothing[\ZZ32\] end) do
+        total += v
+        n -= 1
+    end
+    total
+  end
+
+nested(): ZZ32 = do
+    outer: ZZ32 := 3
+    count: ZZ32 := 0
+    while o <- (if outer > 0 then Just[\ZZ32\](outer) else Nothing[\ZZ32\] end) do
+        inner: ZZ32 := o
+        while k <- (if inner > 0 then Just[\ZZ32\](inner) else Nothing[\ZZ32\] end) do
+            count += k
+            inner -= 1
+        end
+        outer -= 1
+    end
+    count
+  end
+
+loopAsLast(s: String): () =
+    while i <- s.indexOf('x') do println("found x at " i); () end
+
+run(): () = do
+    assert(countdown(4), 10, "countdown sums 4+3+2+1")
+    assert(nested(), 10, "nested: 6 + 3 + 1")
+    while t <- tick() do end
+    assert(budget, 0, "an empty body runs until the clause yields nothing")
+    loopAsLast("abc")
+    println("PASS")
+  end
+
+end

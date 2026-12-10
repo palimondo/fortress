@@ -1,0 +1,14 @@
+(* probe: the same pair where the group trait excludes arrays, as the library's Vector excludes AnyMultiplicativeRing *)
+component OvGroupCopyExcluded
+export Executable
+trait AnyGroupCopy excludes { HasRank } end
+trait GroupCopy[\T extends GroupCopy[\T\]\] extends AnyGroupCopy
+    abstract opr OTIMES(self, other: T): T
+end
+opr OTIMES[\I extends Index\](a: Array[\RR64,I\], b: Array[\RR64,I\]): Array[\RR64,I\] = a
+run(): () = do
+    v = array[\RR64\](3).fill(1.0)
+    w = v OTIMES v
+    println("PASS " |w|)
+end
+end

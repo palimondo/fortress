@@ -1,0 +1,4 @@
+# The checker refuses a function expression with an untyped parameter applied where it stands.
+tests=XXXFunctionExpressionAppliedWhereItStands
+compile
+compile_err_contains=Could not determine all parameter types of function expression.

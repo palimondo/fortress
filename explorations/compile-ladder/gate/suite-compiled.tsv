@@ -400,3 +400,4 @@ tests/tupleTypeParam2.fss	prelude
 tests/typecaseSelf.fss	one
 tests/unicodeTest.fss	prelude
 tests/varTest.fss	prelude
+tests/whileTest.fss	one
