@@ -1,0 +1,5 @@
+# The ilks of a string literal and of a QQ value, compiled under the one library's selection, are String and QQ.
+tests=ObjectIlkAtTraitOneLibrary
+link
+run
+run_out_matches=(?s).*ilks String QQ\n.*PASS.*
