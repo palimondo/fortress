@@ -62,7 +62,7 @@ trait ReadStream extends { Closeable, Consumable }
 
     uncheckedReadChar():ZZ32
 
-    eofCheckedReadChar():ZZ32 = do
+    eofCheckedReadChar():Char = do
         r = uncheckedReadChar()
         if r = -1 then char(0) else char(r) end
       end
@@ -102,7 +102,7 @@ trait ReadStream extends { Closeable, Consumable }
         FileGenerator[\String\](self, n,
             fn (r:ReadStream): Maybe[\String\] => do
                s = r.uncheckedReadLine()
-               (if |s| = 0 AND: r.eof() then Nothing[\String\] else Just s)
+               (if |s| = 0 AND: r.eof then Nothing[\String\] else Just s)
             end)
       end
     lines():Generator[\String\] = lines(0)
@@ -127,7 +127,7 @@ trait ReadStream extends { Closeable, Consumable }
     chunks(n:ZZ32,m:ZZ32):Generator[\String\] = do
         consume()
         FileGenerator[\String\](self, m,
-            fn (r:ReadStream): Maybe[\String\] => (if r.eof() then Nothing[\String\] else Just r.uncheckedRead(n)))
+            fn (r:ReadStream): Maybe[\String\] => (if r.eof then Nothing[\String\] else Just r.uncheckedRead(n)))
       end
     chunks(n:ZZ32): Generator[\String\] = chunks(n,0)
     chunks(): Generator[\String\] = chunks(0,0)
@@ -157,7 +157,7 @@ object FileGenerator[\S\](reader:ReadStream, upper: ZZ32,
     generate[\R\](r: Reduction[\R\], body: S->R): R = do
         consume()
         go(n:ZZ32): R =
-            if reader.eof() then r.empty()
+            if reader.eof then r.empty()
             else
                 (* First read must block, and not check reader.ready() *)
                 bu: Array[\S,ZZ32\] = array[\S\](n)
@@ -167,7 +167,7 @@ object FileGenerator[\S\](reader:ReadStream, upper: ZZ32,
                     i := 1
                 end
                 (* Subsequent reads contingent on reader.ready() *)
-                while (i<n AND: NOT reader.eof() AND: reader.ready()) do
+                while (i<n AND: NOT reader.eof AND: reader.ready) do
                     if s <- readOne(reader) then
                         bu.init(i,s)
                         i += 1
@@ -188,7 +188,7 @@ object FileGenerator[\S\](reader:ReadStream, upper: ZZ32,
     loop(f:S->()): () = do
         consume()
         go(n:ZZ32): () =
-            if reader.eof() then ()
+            if reader.eof then ()
             else
                 (* First read must block, and not check reader.ready() *)
                 bu: Array[\S,ZZ32\] = array[\S\](n)
@@ -198,14 +198,17 @@ object FileGenerator[\S\](reader:ReadStream, upper: ZZ32,
                     i := 1
                 end
                 (* Subsequent reads contingent on reader.ready() *)
-                while (i<n AND: NOT reader.eof() AND: reader.ready()) do
+                while (i<n AND: NOT reader.eof AND: reader.ready) do
                     if s <- readOne(reader) then
                         bu.init(i,s)
                     end
                     i += 1
                 end
-                (bu[0#i].loop(f), go((2 n) MAX up))
-                ()
+                do
+                    bu[0#i].loop(f)
+                also do
+                    go((2 n) MAX up)
+                end
             end
         go(8 MIN up)
         reader.close()
@@ -223,7 +226,7 @@ object SeqFileGenerator[\S\](reader:ReadStream, readOne:ReadStream -> Maybe[\S\]
     generate[\R\](r: Reduction[\R\], body: S->R): R = do
         consume()
         a:R := r.empty()
-        while (NOT reader.eof()) do
+        while (NOT reader.eof) do
             if s <- readOne(reader) then
                 v = body(s)
                 a := r.join(a,v)
@@ -233,11 +236,11 @@ object SeqFileGenerator[\S\](reader:ReadStream, readOne:ReadStream -> Maybe[\S\]
         a
       end
 
-    seq(self): SequentialGenerator[\String\] = self
+    seq(self): SequentialGenerator[\S\] = self
 
     loop(body:S->()): () = do
         consume()
-        while (NOT reader.eof()) do
+        while (NOT reader.eof) do
             if s <- readOne(reader) then
                 body(s)
             end

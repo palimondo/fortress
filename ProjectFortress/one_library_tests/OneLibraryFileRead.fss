@@ -1,0 +1,51 @@
+(* Under the one library's selection, a program that imports File writes a file, reads its lines back with FileReadStream's readLine as a loader does, and reads them again through the sequential lines and characters generators, characters typed at Char. *)
+component OneLibraryFileRead
+import File.{...}
+import FileSupport.{...}
+export Executable
+
+countLines(path: String): ZZ32 = do
+    f = FileReadStream(path)
+    cnt: ZZ32 := 0
+    line: String := f.readLine()
+    while |line| > 0 do cnt += 1; line := f.readLine() end
+    f.close()
+    cnt
+  end
+
+charactersOf(r: ReadStream): Generator[\Char\] = r.characters()
+
+joinLines(path: String): String = do
+    s: String := ""
+    for l <- seq(FileReadStream(path).lines()) do s := s || l || "," end
+    s
+  end
+
+countCharacters(path: String): ZZ32 = do
+    cnt: ZZ32 := 0
+    for c <- seq(charactersOf(FileReadStream(path))) do cnt += 1 end
+    cnt
+  end
+
+run(): () = do
+    name = "OneLibraryFileRead.out"
+    w = FileWriteStream(name)
+    w.write("emma\n")
+    w.write("olivia\n")
+    w.write("ava\n")
+    w.close()
+    assert(countLines(name), 3, "the lines that readLine reads to the first empty one")
+    g = FileReadStream(name)
+    assert(g.fileName, name, "the read stream's fileName")
+    assert(g.readLine(), "emma", "the first line")
+    assert(g.readLine(), "olivia", "the second line")
+    assert(g.readLine(), "ava", "the third line")
+    assert(g.readLine(), "", "the line after the last")
+    assert(g.eof, true, "eof after the last line")
+    g.close()
+    assert(joinLines(name), "emma,olivia,ava,", "the lines that the sequential lines generator yields")
+    assert(countCharacters(name), 16, "the characters, newlines among them, that the sequential characters generator yields")
+    println("PASS")
+end
+
+end
