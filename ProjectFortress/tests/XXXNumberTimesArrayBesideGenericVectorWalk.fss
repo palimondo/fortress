@@ -1,0 +1,15 @@
+component XXXNumberTimesArrayBesideGenericVectorWalk
+export Executable
+
+(*) Under walk, a number-by-array product at RR64 beside a number-by-vector product generic in the element type is refused at load, since the two overlap at RR64, neither is more specific and no declaration covers their meet (advanced/overloading.tex, section "Declarations with Static Parameters").
+
+opr SCALE[\T extends { Number, MultiplicativeRing[\T\] }, nat n\](s: T, v: Vector[\T,n\]): Vector[\T,n\] = v.scale(s)
+opr SCALE[\I extends Index\](s: RR64, a: Array[\RR64,I\]): Array[\RR64,I\] = a.map[\RR64\](fn (e: RR64): RR64 => s e)
+
+run(): () = do
+    v = array[\RR64\](3).fill(1.0)
+    w: Array[\RR64,ZZ32\] = v[0#2]
+    assert((2.0 SCALE w)[1], 2.0, "the product at RR64 runs where walk loads it")
+  end
+
+end
