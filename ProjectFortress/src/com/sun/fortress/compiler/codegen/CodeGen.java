@@ -1310,12 +1310,6 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     }
 
     /*
-     * The declarations of a bridge's candidates in the order of their places, file then line
-     * then column, and then of the types that provide them, as the checker takes a tie's
-     * candidates: so that where two candidates tie, the bridge that a compile writes follows
-     * the source, and no identity hash of the JVM, which orders the set that holds them.
-     */
-    /*
      * The declarations of the component's overloaded names whose instances a closure table
      * caches, a generic one or a functional method of a generic trait, in the order in which
      * the component class declares the tables and its static initializer makes them: by name,
@@ -1349,6 +1343,12 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         return defs;
     }
 
+    /*
+     * The declarations of a bridge's candidates in the order of their places, file then line
+     * then column, and then of the types that provide them, as the checker takes a tie's
+     * candidates: so that where two candidates tie, the bridge that a compile writes follows
+     * the source, and no identity hash of the JVM, which orders the set that holds them.
+     */
     private static List<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> byPlace(Iterable<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> decls) {
         List<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> out = new ArrayList<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>();
         for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> d : decls) out.add(d);
