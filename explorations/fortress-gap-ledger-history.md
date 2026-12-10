@@ -21845,3 +21845,21 @@ rewritten
 rewritten
 
 | 747 | the compiled checker types `fail`'s result-only `T` at its bound `Any` in the `else` of an `if` with a generator clause inside a reduction's body, 'ZZ32->ZZ32 is not applicable to an argument of type Any' | NEGATIVE-BOUNDED | implementation gap (checker) | silent | `explorations/perf-probes/integer-power/REPORT.md` | integer-power probe | siblings: 560, 642, 438. Its site, `strToInt`'s `SUM[\ZZ32\]`, now writes `fail[\ZZ32\]` (`Library/FortressLibrary.fss:4597`, at c124c6b65), so no stage shows it; its body was `if d <- digit(s[i], radix) then d radix^(n-i) else fail("…") end` (`fail[\T\]`, `Library/FortressLibrary.fsi:37`). The measure: the count stage on a copy with `fail(` there, in a seeded worktree; not run since `0856f3e6a`. Which context drops the expected type is not traced. Workaround: `fail[\T\]`. No compiled reproducer: `if d <- e` is refused first, 'Variable __cond is not defined' (`ProjectFortress/compiler_tests/XXXIfGeneratorClause.test`); program: `rung-integer-power/REPORT.md` §8. full text: history, row 747 |
+
+### Row 996
+
+rewritten
+
+| 996 | two compiles of one source by one build can write a component class's closure-table fields, some classes' bridge methods and a generic function class's local slots in different orders, since the code generator meets them in an order that the JVM's identity hashes set | NEGATIVE-VERIFIED | implementation gap (codegen) | silent | none | probe Y | siblings: R-430, R-990. A dispatch method's tests and a trait's forwarders take one order (`DispatchOrderJUTest`, `ForwarderOrderJUTest`, `compiler/codegen/`). Two cold compiles at 85e5eb1568, one under `-XX:hashCode=0`, compared class by class: 3 of `CompilerBuiltin`'s 241 classes differ, 37 of the one library's 14 components' 2,189. Sites: the closure tables, a loop over a `HashSet` of `Functional`s (`compiler/codegen/CodeGen.java:2910-2913` at 85e5eb1568); the bridges, whose place order within a name stands; the locals, not traced. By reading, no method that runs changes. |
+
+### Row 1064
+
+rewritten
+
+| 1064 | a `typecase` arm that is a tuple of names binds each element whose name no declaration defines, so that element takes a value of every type: under … | FIXED | implementation gap (checker) | `basic/expressions/typecase.tex`, "Typecase Expressions" | `ProjectFortress/tests/TypecaseTupleArmUndefinedNameRefusedWalk.fss` | climb batch 33 rung D | fixed `4068ffc2a`; settled by the review queue's triage of 2026-12-08, item 592: an undefined name in a typecase tuple arm is refused, as in a bare arm (way 1b); full text: history, R-1064 |
+
+### Row 1067
+
+rewritten
+
+| 1067 | a compiled `typecase` clause's name bound at a trait above its selector's object type fails the JVM's verification at a method call on it: `typecase a of x: Shape => x.nm()` for `a: Sq`, `object Sq extends Shape`, alone and in a tuple pattern | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/expressions/typecase.tex`, "Typecase Expressions" | `ProjectFortress/compiler_tests/XXXTypecaseClauseNameAboveSelector.test` | climb batch 33 rung V's skeptic | siblings: R-351, R-964. The checker types the name as the meet of the selector's type and the guard, `Sq`, and the call is emitted on `Sq`'s class, but `bindAndGenerateClauseBody` and `bindElementsAndGenerateClauseBody` store the name at the guarding type (`compiler/codegen/CodeGen.java:2676-2684`, `:2696-2721` at 5657631793): 'Type 'Shape' (current frame, stack[0]) is not assignable to 'Sq''. Walk runs it. The base fails so for the single name. Workaround: read the selector itself, whose type already fits. Also at the guard `Any` that `(x, y)` gets (R-1064): `(x, y) => x + y` for `p: (ZZ32, ZZ32)`, one library, 'AnyType$Any ... not assignable to ... FZZ32'; walk runs it. |
