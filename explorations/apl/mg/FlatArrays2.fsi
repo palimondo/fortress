@@ -53,24 +53,24 @@ mat(r: ZZ32, c: ZZ32, f: (ZZ32,ZZ32) -> RR64): Array[\RR64,(ZZ32,ZZ32)\]
    a scalar times an array stays the library's juxtaposition, and + - MIN MAX
    between an array and a scalar are the library's scalar extension. *)
 (* the shared s: the two vectors are of ONE LENGTH *)
-opr ×[\T extends Number, nat s\](a: Vector[\T,s\], b: Vector[\T,s\]): Array[\T,ZZ32\]
+opr ×[\T extends { Number, MultiplicativeRing[\T\] }, nat s\](a: Vector[\T,s\], b: Vector[\T,s\]): Array[\T,ZZ32\]
 (* the shared n and d: the two matrices are of ONE SHAPE, n rows by d columns *)
-opr ×[\T extends Number, nat n, nat d\](a: Matrix[\T,n,d\], b: Matrix[\T,n,d\]): Array[\T,(ZZ32,ZZ32)\]
+opr ×[\T extends { Number, MultiplicativeRing[\T\] }, nat n, nat d\](a: Matrix[\T,n,d\], b: Matrix[\T,n,d\]): Array[\T,(ZZ32,ZZ32)\]
 (* the shared p, n and d: the same PLANE COUNT and the same plane shape *)
 opr ×[\T extends Number, nat p, nat n, nat d\](a: Array3[\T,0,p,0,n,0,d\], b: Array3[\T,0,p,0,n,0,d\]): Array[\T,(ZZ32,ZZ32,ZZ32)\]
 (* the shared s: the two vectors are of ONE LENGTH *)
-opr /[\T extends Number, nat s\](a: Vector[\T,s\], b: Vector[\T,s\]): Array[\T,ZZ32\]
+opr /[\T extends { Number, MultiplicativeRing[\T\] }, nat s\](a: Vector[\T,s\], b: Vector[\T,s\]): Array[\T,ZZ32\]
 (* the shared n and d: the two matrices are of ONE SHAPE, n rows by d columns *)
-opr /[\T extends Number, nat n, nat d\](a: Matrix[\T,n,d\], b: Matrix[\T,n,d\]): Array[\T,(ZZ32,ZZ32)\]
+opr /[\T extends { Number, MultiplicativeRing[\T\] }, nat n, nat d\](a: Matrix[\T,n,d\], b: Matrix[\T,n,d\]): Array[\T,(ZZ32,ZZ32)\]
 (* the shared p, n and d: the same PLANE COUNT and the same plane shape *)
 opr /[\T extends Number, nat p, nat n, nat d\](a: Array3[\T,0,p,0,n,0,d\], b: Array3[\T,0,p,0,n,0,d\]): Array[\T,(ZZ32,ZZ32,ZZ32)\]
 (* an array over a scalar: one array parameter, nothing to agree with, no nat *)
-opr /[\T extends Number, I\](a: Array[\T,I\], s: T): Array[\T,I\]
+opr /[\T extends Number, I extends Index\](a: Array[\T,I\], s: T): Array[\T,I\]
 (* a comparison on an array is a 0/1 array, the APL convention *)
-opr >[\T extends Number, I\](a: Array[\T,I\], s: T): Array[\RR64,I\]
-opr SQRT[\T extends Number, I\](a: Array[\T,I\]): Array[\RR64,I\]
-exp[\T extends Number, I\](a: Array[\T,I\]): Array[\RR64,I\]
-log[\T extends Number, I\](a: Array[\T,I\]): Array[\RR64,I\]
+opr >[\T extends Number, I extends Index\](a: Array[\T,I\], s: T): Array[\RR64,I\]
+opr SQRT[\T extends Number, I extends Index\](a: Array[\T,I\]): Array[\RR64,I\]
+exp[\T extends Number, I extends Index\](a: Array[\T,I\]): Array[\RR64,I\]
+log[\T extends Number, I extends Index\](a: Array[\T,I\]): Array[\RR64,I\]
 
 (* ----------------------------------------------------- the diagonal ------
    diag(v) m scales the rows of m: the Dyalog's v ×⍤0 1 m.  The s of the
@@ -123,7 +123,7 @@ opr +[\nat p, nat n, nat d\](m: Matrix[\RR64,n,d\], t: Array3[\RR64,0,p,0,n,0,d\
    of two arrays, so their shapes must agree: that is what the shared nats say,
    and it takes the rank pair back, because a shape can only be named inside a
    rank.  C4 writes the dyadic pair with four and six independent nats. *)
-rows[\I\](f: Array[\RR64,ZZ32\] -> Array[\RR64,ZZ32\], a: Array[\RR64,I\]): Array[\RR64,I\]
+rows[\I extends Index\](f: Array[\RR64,ZZ32\] -> Array[\RR64,ZZ32\], a: Array[\RR64,I\]): Array[\RR64,I\]
 rows[\nat n, nat d\](f: (Array[\RR64,ZZ32\], Array[\RR64,ZZ32\]) -> Array[\RR64,ZZ32\], x: Matrix[\RR64,n,d\], y: Matrix[\RR64,n,d\]): Array[\RR64,(ZZ32,ZZ32)\]
 rows[\nat p, nat n, nat d\](f: (Array[\RR64,ZZ32\], Array[\RR64,ZZ32\]) -> Array[\RR64,ZZ32\], x: Array3[\RR64,0,p,0,n,0,d\], y: Array3[\RR64,0,p,0,n,0,d\]): Array[\RR64,(ZZ32,ZZ32,ZZ32)\]
 

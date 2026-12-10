@@ -20,23 +20,23 @@ mat(r: ZZ32, c: ZZ32, f: (ZZ32,ZZ32) -> RR64): Array[\RR64,(ZZ32,ZZ32)\] = array
    one declaration per rank because the sizes are not in the index type (the
    two probes beside this file, and NOTES-swap.md) *)
 (* the shared s: the two vectors are of one length *)
-opr ×[\T extends Number, nat s\](a: Vector[\T,s\], b: Vector[\T,s\]): Array[\T,ZZ32\] = a.ivmap[\T\](fn (i, e) => e b[i])
+opr ×[\T extends { Number, MultiplicativeRing[\T\] }, nat s\](a: Vector[\T,s\], b: Vector[\T,s\]): Array[\T,ZZ32\] = a.ivmap[\T\](fn (i, e) => e b[i])
 (* the shared n and d: the two matrices are of one shape *)
-opr ×[\T extends Number, nat n, nat d\](a: Matrix[\T,n,d\], b: Matrix[\T,n,d\]): Array[\T,(ZZ32,ZZ32)\] = a.ivmap[\T\](fn (i, e) => e b[i])
+opr ×[\T extends { Number, MultiplicativeRing[\T\] }, nat n, nat d\](a: Matrix[\T,n,d\], b: Matrix[\T,n,d\]): Array[\T,(ZZ32,ZZ32)\] = a.ivmap[\T\](fn (i, e) => e b[i])
 (* the shared p, n and d: the same plane count and the same plane shape *)
 opr ×[\T extends Number, nat p, nat n, nat d\](a: Array3[\T,0,p,0,n,0,d\], b: Array3[\T,0,p,0,n,0,d\]): Array[\T,(ZZ32,ZZ32,ZZ32)\] = a.ivmap[\T\](fn (i, e) => e b[i])
 (* the shared s: the two vectors are of one length *)
-opr /[\T extends Number, nat s\](a: Vector[\T,s\], b: Vector[\T,s\]): Array[\T,ZZ32\] = a.ivmap[\T\](fn (i, e) => e / b[i])
+opr /[\T extends { Number, MultiplicativeRing[\T\] }, nat s\](a: Vector[\T,s\], b: Vector[\T,s\]): Array[\T,ZZ32\] = a.ivmap[\T\](fn (i, e) => e / b[i])
 (* the shared n and d: the two matrices are of one shape *)
-opr /[\T extends Number, nat n, nat d\](a: Matrix[\T,n,d\], b: Matrix[\T,n,d\]): Array[\T,(ZZ32,ZZ32)\] = a.ivmap[\T\](fn (i, e) => e / b[i])
+opr /[\T extends { Number, MultiplicativeRing[\T\] }, nat n, nat d\](a: Matrix[\T,n,d\], b: Matrix[\T,n,d\]): Array[\T,(ZZ32,ZZ32)\] = a.ivmap[\T\](fn (i, e) => e / b[i])
 (* the shared p, n and d: the same plane count and the same plane shape *)
 opr /[\T extends Number, nat p, nat n, nat d\](a: Array3[\T,0,p,0,n,0,d\], b: Array3[\T,0,p,0,n,0,d\]): Array[\T,(ZZ32,ZZ32,ZZ32)\] = a.ivmap[\T\](fn (i, e) => e / b[i])
 (* an array over a scalar: one array parameter, nothing to agree with, no nat *)
-opr /[\T extends Number, I\](a: Array[\T,I\], s: T): Array[\T,I\] = a.map[\T\](fn (e) => e / s)
-opr >[\T extends Number, I\](a: Array[\T,I\], s: T): Array[\RR64,I\] = a.map[\RR64\](fn (e) => if e > s then 1.0 else 0.0 end)
-opr SQRT[\T extends Number, I\](a: Array[\T,I\]): Array[\RR64,I\] = a.map[\RR64\](fn (e) => SQRT e)
-exp[\T extends Number, I\](a: Array[\T,I\]): Array[\RR64,I\] = a.map[\RR64\](exp)
-log[\T extends Number, I\](a: Array[\T,I\]): Array[\RR64,I\] = a.map[\RR64\](log)
+opr /[\T extends Number, I extends Index\](a: Array[\T,I\], s: T): Array[\T,I\] = a.map[\T\](fn (e) => e / s)
+opr >[\T extends Number, I extends Index\](a: Array[\T,I\], s: T): Array[\RR64,I\] = a.map[\RR64\](fn (e) => if e > s then 1.0 else 0.0 end)
+opr SQRT[\T extends Number, I extends Index\](a: Array[\T,I\]): Array[\RR64,I\] = a.map[\RR64\](fn (e) => SQRT e)
+exp[\T extends Number, I extends Index\](a: Array[\T,I\]): Array[\RR64,I\] = a.map[\RR64\](exp)
+log[\T extends Number, I extends Index\](a: Array[\T,I\]): Array[\RR64,I\] = a.map[\RR64\](log)
 
 (* ----------------------------------------------------- the diagonal ------ *)
 (* the s of the diagonal is the row count of the matrix; a read-only Matrix
@@ -133,7 +133,7 @@ object RowView[\nat r, nat c\](base: Matrix[\RR64,r,c\], i: ZZ32) extends Vector
 end
 row[\nat r, nat c\](m: Matrix[\RR64,r,c\], i: ZZ32): Array[\RR64,ZZ32\] = RowView[\r,c\](m, i)
 (* monadic: one array, nothing to agree with, the rank told apart at run time *)
-rows[\I\](f: Array[\RR64,ZZ32\] -> Array[\RR64,ZZ32\], a: Array[\RR64,I\]): Array[\RR64,I\] =
+rows[\I extends Index\](f: Array[\RR64,ZZ32\] -> Array[\RR64,ZZ32\], a: Array[\RR64,I\]): Array[\RR64,I\] =
     typecase a of
         AnyMatrix => do
             (n, d) = a.sizes

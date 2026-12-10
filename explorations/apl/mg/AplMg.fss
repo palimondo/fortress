@@ -9,7 +9,7 @@ tally[\nat s\](v: Vector[\ZZ32,s\]): ZZ32 = |v|
 
 iota(n: ZZ32): Array[\ZZ32,ZZ32\] = keys(n, fn (i: ZZ32): ZZ32 => i)
 
-ravel[\T extends Number, nat r, nat c\](m: Matrix[\T,r,c\]): Array[\T,ZZ32\] = do
+ravel[\T extends { Number, MultiplicativeRing[\T\] }, nat r, nat c\](m: Matrix[\T,r,c\]): Array[\T,ZZ32\] = do
     (nr, nc) = m.sizes
     array[\T\](nr nc).tabulate(fn (i: ZZ32): T => m[i DIV nc, i MOD nc])
   end
@@ -32,7 +32,7 @@ outerLt[\nat s, nat k\](l: Vector[\ZZ32,s\], r: Vector[\ZZ32,k\]): Array[\RR64,(
 cycle[\nat s\](n: ZZ32, v: Vector[\ZZ32,s\]): Array[\ZZ32,ZZ32\] =
     keys(n, fn (i: ZZ32): ZZ32 => v[i MOD |v|])
 
-opr +[\I\](s: ZZ32, a: Array[\ZZ32,I\]): Array[\ZZ32,I\] = a.map[\ZZ32\](fn (e: ZZ32): ZZ32 => s + e)
+opr +[\I extends Index\](s: ZZ32, a: Array[\ZZ32,I\]): Array[\ZZ32,I\] = a.map[\ZZ32\](fn (e: ZZ32): ZZ32 => s + e)
 
 pow(b: RR64, e: ZZ32): RR64 = b^e
 

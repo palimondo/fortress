@@ -12,13 +12,13 @@ keys(n: ZZ32, f: ZZ32 -> ZZ32): Array[\ZZ32,ZZ32\]
 mat(r: ZZ32, c: ZZ32, f: (ZZ32,ZZ32) -> RR64): Array[\RR64,(ZZ32,ZZ32)\]
 
 (* the elementwise algebra beyond the library's + - MIN MAX scalar extension, one declaration per operator for every rank *)
-opr ×[\I\](a: Array[\RR64,I\], b: Array[\RR64,I\]): Array[\RR64,I\]
-opr /[\I\](a: Array[\RR64,I\], b: Array[\RR64,I\]): Array[\RR64,I\]
-opr /[\I\](a: Array[\RR64,I\], s: RR64): Array[\RR64,I\]
-opr >[\I\](a: Array[\RR64,I\], s: RR64): Array[\RR64,I\]
-opr SQRT[\I\](a: Array[\RR64,I\]): Array[\RR64,I\]
-exp[\I\](a: Array[\RR64,I\]): Array[\RR64,I\]
-log[\I\](a: Array[\RR64,I\]): Array[\RR64,I\]
+opr ×[\I extends Index\](a: Array[\RR64,I\], b: Array[\RR64,I\]): Array[\RR64,I\]
+opr /[\I extends Index\](a: Array[\RR64,I\], b: Array[\RR64,I\]): Array[\RR64,I\]
+opr /[\I extends Index\](a: Array[\RR64,I\], s: RR64): Array[\RR64,I\]
+opr >[\I extends Index\](a: Array[\RR64,I\], s: RR64): Array[\RR64,I\]
+opr SQRT[\I extends Index\](a: Array[\RR64,I\]): Array[\RR64,I\]
+exp[\I extends Index\](a: Array[\RR64,I\]): Array[\RR64,I\]
+log[\I extends Index\](a: Array[\RR64,I\]): Array[\RR64,I\]
 (* diag(v) m scales the rows of m: a read-only Matrix view whose own mul, which the library's product forwards to, is the row scaling *)
 object Diag[\nat s\](d: Vector[\RR64,s\]) extends Matrix[\RR64,s,s\] end
 diag[\nat s\](v: Vector[\RR64,s\]): Diag[\s\]
@@ -49,7 +49,7 @@ rows[\nat a, nat b, nat c\](f: Array[\RR64,ZZ32\] -> Array[\RR64,ZZ32\], t: Arra
 rows[\nat a, nat b, nat c, nat a2, nat b2, nat c2\](f: (Array[\RR64,ZZ32\], Array[\RR64,ZZ32\]) -> Array[\RR64,ZZ32\], x: Array3[\RR64,0,a,0,b,0,c\], y: Array3[\RR64,0,a2,0,b2,0,c2\]): Array[\RR64,(ZZ32,ZZ32,ZZ32)\]
 
 (* keys *)
-gather[\T extends Number, nat r, nat c, nat k\](m: Matrix[\T,r,c\], ks: Vector[\ZZ32,k\]): Array[\T,(ZZ32,ZZ32)\]
+gather[\T extends { Number, MultiplicativeRing[\T\] }, nat r, nat c, nat k\](m: Matrix[\T,r,c\], ks: Vector[\ZZ32,k\]): Array[\T,(ZZ32,ZZ32)\]
 onehot[\nat k\](ks: Vector[\ZZ32,k\], width: ZZ32): Array[\RR64,(ZZ32,ZZ32)\]
 pick[\nat r, nat c, nat k\](m: Matrix[\RR64,r,c\], ks: Vector[\ZZ32,k\]): Array[\RR64,ZZ32\]
 flat(ms: Array[\RR64,(ZZ32,ZZ32)\]...): Array[\RR64,ZZ32\]
