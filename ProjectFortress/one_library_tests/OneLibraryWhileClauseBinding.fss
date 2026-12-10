@@ -1,0 +1,14 @@
+(* A while loop whose clause binds a generator's value compiles under the one library's selection and runs its body once for each value. *)
+component OneLibraryWhileClauseBinding
+export Executable
+
+run(): () = do
+    w: String := "ab cd ef"
+    k: ZZ32 := 0
+    while i <- w.indexOf(' ') do k += 1; w := w[(i + 1):] end
+    assert(k, 2, "the body ran once for each space")
+    assert(w = "ef", "the body dropped each word before a space")
+    println("PASS")
+end
+
+end

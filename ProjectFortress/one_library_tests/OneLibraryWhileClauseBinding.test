@@ -1,0 +1,5 @@
+# The program whose while clause binds a generator's value compiles under the one library's selection, runs and finds the body run twice.
+tests=OneLibraryWhileClauseBinding
+link
+run
+run_out_contains=PASS
