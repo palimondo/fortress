@@ -1,0 +1,4 @@
+# The checker refuses a body that subtracts from a String, after a binding and in a function expression applied to a String where it stands.
+tests=FunctionExpressionParameterMisuseRefused
+typecheck
+typecheck_err_WImatches=(?=.*FunctionExpressionParameterMisuseRefused\\.fss:7:[0-9:-]* Could not check call to operator -)(?=.*FunctionExpressionParameterMisuseRefused\\.fss:9:[0-9:-]* Could not check call to operator -).*

@@ -334,6 +334,18 @@ trait Operators { self: STypeChecker with Common =>
         }
       }
 
+      // A function expression with an untyped parameter, applied where it
+      // stands to a parenthesized argument, is a function application, whose
+      // check types its parameters from the argument (type-inference.tex,
+      // "Type Inference for Components").
+      front match {
+        case SFnExpr(_, SFnHeader(_, _, _, _, _, _, params, _), _)
+            if makeDomainType(params).isEmpty && isParenedExprItem(second) =>
+          return checkExpr(SMathPrimary(info, multi, infix,
+                                        EF.make_RewriteFnApp(front, second.asInstanceOf[ExprMI].getExpr),
+                                        remained), expected)
+        case _ =>
+      }
       // HANDLE THE FRONT ITEM
       val newFront = checkExpr(front)
       getType( newFront ) match {

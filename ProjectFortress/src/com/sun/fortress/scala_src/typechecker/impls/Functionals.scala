@@ -1497,6 +1497,26 @@ trait Functionals { self: STypeChecker with Common =>
     if (held) hold(app, msg) else signal(app, msg)
   }
 
+  /**
+   * A function expression applied where it stands, a parameter of which has
+   * no written type: each such parameter typed as a binding is typed, one
+   * name at its argument's static type as x = e gives it, its sizes kept,
+   * and a tuple of names at the elements of the argument's tuple type as
+   * (a, b) = e gives them (type-inference.tex, "Type Inference for
+   * Components"). None for any other function, or where the argument has no
+   * type or its type does not fit the parameters' form.
+   */
+  def typedWhereItStands(fn: Expr, arg: Expr): Option[Expr] = fn match {
+    case SFnExpr(fi, SFnHeader(a, b, c, d, e, f, params, rt), body)
+        if makeDomainType(params).isEmpty =>
+      // the argument is checked again as the call's: a first check that
+      // reports nothing
+      val checkedArg = STypeCheckerFactory.makeTryChecker(this).tryCheckExpr(arg, None).map(defaultNumeral)
+      checkedArg.flatMap(getType(_)).flatMap(t => addParamTypes(normalize(t), params)).
+        map(typed => SFnExpr(fi, SFnHeader(a, b, c, d, e, f, typed, rt), body))
+    case _ => None
+  }
+
   /** Whether the type is a numeral's own type. */
   def isNumeralType(t: Type): Boolean =
     Types.isNumeralType(t)
@@ -2274,7 +2294,8 @@ trait Functionals { self: STypeChecker with Common =>
         addType(addOverloadings(fn, checkedOverloadings, false), intersectionType))
     }
 
-    case app @ S_RewriteFnApp(SExprInfo(span, paren, _), fn, arg) => {
+    case app @ S_RewriteFnApp(SExprInfo(span, paren, _), fn0, arg) => {
+      val fn = typedWhereItStands(fn0, arg).getOrElse(fn0)
       val checkedFn = checkExpr(fn)
       val preCandidates = getCandidatesForFunction(checkedFn, expr).getOrElse(return expr)
       implicit val errorFactory =

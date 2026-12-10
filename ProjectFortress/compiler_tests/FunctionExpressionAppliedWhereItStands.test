@@ -1,0 +1,5 @@
+# A function expression with an untyped parameter applied where it stands takes the parameter's type from its argument, and runs.
+tests=FunctionExpressionAppliedWhereItStands
+link
+run
+run_out_contains=PASS
