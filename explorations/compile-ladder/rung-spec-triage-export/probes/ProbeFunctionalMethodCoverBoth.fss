@@ -1,0 +1,17 @@
+(* A component whose trait T meets the api's f(self, x: ZZ32) only by its f(self, x: Object), which the api also declares. *)
+component ProbeFunctionalMethodCoverBoth
+export { ProbeFunctionalMethodCoverBoth, Executable }
+
+trait T
+  f(self, x: Object): ZZ32 = 1
+end
+object O extends T end
+
+run(): () = do
+    n: ZZ32 = 3
+    assert(f(O, n), 1, "f(O, n) at ZZ32")
+    assert(f(O, "s"), 1, "f(O, s) at String")
+    println("PASS")
+  end
+
+end
