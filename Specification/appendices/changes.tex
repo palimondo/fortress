@@ -3434,7 +3434,8 @@ parameter of bound \TYP{Any} cannot be overloaded.
 \seclabel{revival-dispatch}
 
 \begin{description}
-\item[Affected section] \secref{resolving-overloading}.
+\item[Affected sections] \secref{resolving-overloading}; by the amendment of
+10~December 2026, \secref{static-arg-inference}.
 \item[Change] The paragraph on dispatch gains sentences: a declaration with
 static parameters is applicable to a call at run time when some instance of it
 within its bounds is, so the declaration to which a call dispatches may be one
@@ -3450,6 +3451,17 @@ the value does not fix the type parameter.
 Two examples follow the definition of ``more specific'': a generic declaration
 beside a plain one that is more specific, and a generic declaration that a call
 reaches only by dispatch, at the instance the value fixes, with a box.
+An amendment of 10~December 2026 has the declaration that the static call
+selected run at the same instance as any other to which the call dispatches,
+the intersection of the upper bounds placed on each type parameter, where the
+paragraph had it run at the instance inferred for the call; the instance
+inferred for the call gives the call its static type, which bounds the instance
+at which the declaration runs.
+\secref{static-arg-inference}, which said that the call invokes the instance
+that it infers and that the converted call runs it, says that it infers the
+instance at which the call is checked and its arguments are converted, and that
+the converted call dispatches, with a box; the box of the paragraph on dispatch
+gains the amendment and says what each implementation runs.
 \item[Rationale] This change does not follow from route~A.
 Which declaration runs follows from the revival's decision of 28~September 2026
 that declarations are compared on the parameter types they declare, a
@@ -3471,19 +3483,47 @@ Naden's notes of 2012 on instantiation at run time restricted by the return type
 type group's draft of that rule; the type group's paper of 2011 left the
 run-time inference of the static arguments of a dispatched declaration ``beyond
 the scope of this paper'' (\nolinkurl{Papers/Types/rules.tick}, lines 118--129).
-The paper's dispatcher solves every call so; this text keeps the instance
-inferred for the declaration that the static call selected, which differs from
-the paper's only for a type parameter that neither the static type of the call
-nor an invariant position in a parameter type constrains.
+The paper's dispatcher solves every call so; the revival's text of
+29~September 2026 kept the instance inferred for the declaration that the static
+call selected, which differs from the paper's only for a type parameter that
+neither the static type of the call nor an invariant position in a parameter
+type constrains.
+The amendment follows the revival's decision of 8~December 2026 that the
+paragraph states the paper's rule for that declaration too: a type parameter
+that a call's arguments do not fix, also where dispatch picks the declaration
+that the static call selected, takes its bound under the static type of the
+call, the rule that the revival took from the paper on 29~September 2026; the
+kept instance was the wording of an earlier judgement, which no decision of the
+revival had chosen over the paper's rule.
+A reversal of the amendment would restore the two sentences that it replaces
+and the sentence of \secref{static-arg-inference} that the converted call runs
+the instance that inference gives.
 The full reasoning is in
 \nolinkurl{explorations/compile-ladder/rung-spec-overloading/decision-record.md}
 in the revival's repository.
-\item[Effect] No value that a valid program computes changes.
-The interpreter, which has no static types, and the compiled path, whose
-dispatcher is not given the static type of the call, take the dynamic type of
-the argument where the value does not fix the type parameter; the compiled
-path's departure is gated as an expected failure (row~538 of the revival's gap
-ledger).
+\item[Effect] The change of 29~September 2026 changed no value that a valid
+program computes.
+The amendment changes the instance at which a declaration that the static call
+selected runs where neither the value nor the static type of the call fixes a
+type parameter, and a value built from that type parameter shows it: for
+\EXP{\VAR{wrapAny}\llbracket{}T \KWD{extends} \TYP{Number}\rrbracket(x\COLON{}T)\COLON\TYP{Any} = \TYP{Box}\llbracket{}T\rrbracket(x)},
+the call \EXP{\VAR{wrapAny}(z)} with \VAR{z} of type \EXP{\mathbb{Z}32} builds
+\EXP{\TYP{Box}\llbracket\TYP{Number}\rrbracket}, where the paragraph gave
+\EXP{\TYP{Box}\llbracket\mathbb{Z}32\rrbracket}.
+Neither implementation runs the rule yet in every case where the value does not
+fix the type parameter.
+The interpreter, which has no static types, takes the dynamic type of the
+argument, and builds \EXP{\TYP{Box}\llbracket\mathbb{Z}32\rrbracket} for that
+call, also where the argument's static type is \TYP{Number}.
+The compiled path runs a declaration that the static call selected at the
+instance inferred for the call, which is the rule's instance where the static
+type of the call fixes the type parameter, and is
+\EXP{\TYP{Box}\llbracket\mathbb{Z}32\rrbracket} for that call and
+\EXP{\TYP{Box}\llbracket\TYP{Number}\rrbracket} where the argument's static
+type is \TYP{Number}; and, since its dispatcher is not given
+the static type of the call, any other declaration at the dynamic type of the
+argument, gated as an expected failure; both are row~538 of the revival's gap
+ledger.
 The instance of a \KWD{nat} or \KWD{int} parameter that nothing fixes at run
 time is not described (\secref{revival-notrevised}).
 \item[Original text] The paragraph is unchanged:
@@ -3568,8 +3608,9 @@ asked their union to equal it, and, in its example, for a definition for every
 type listed in the \KWD{comprises} clause of \TYP{Molecule} or definitions that
 together cover those types, where it asked for one for every immediate subtype.
 Each of these four passages has a box.
-The draft note says ``all its listed types'' where it said ``all its immediate
-subtraits''; a draft note prints only in a draft build, so it has no box.
+The draft note's second item said ``all its listed types'' where it said ``all
+its immediate subtraits'', until \secref{revival-export-bodiless} took the item
+out; a draft note prints only in a draft build, so the change had no box.
 The effect of \secref{revival-comprises} no longer says that these passages are
 not revised.
 A correction of 9~October 2026 changes the last sentence of the box after the
@@ -4158,6 +4199,9 @@ parameter that a function declaration leaves out, at top level, in a trait or
 object, or local to an expression block, and refuses the component with the
 message ``Missing parameter type for'' followed by the parameter's name; and
 that the inference the paragraph asks for is not yet described.
+Since 10~December 2026 the box also says that a method that implements an
+abstract method declaration takes such a type from it instead, by the rule of
+\secref{revival-implemented-types}.
 \item[Rationale] This change does not follow from route~A; it follows the
 revival's decision of 8~October 2026 that a local function whose parameter
 type is left out is refused with a message, as a top-level function is,
@@ -4181,7 +4225,10 @@ The full reasoning is in
 in the revival's repository.
 \item[Effect] The compiled path refuses a component that leaves out the type
 of a parameter of a function declaration other than the self parameter of a
-method.
+method, unless the declaration is a method of a trait or object declaration
+that takes the type from the abstract method declaration that it implements
+(\secref{revival-implemented-types}); it still refuses such a method of an
+object expression (row~405).
 Among them is a keyword parameter, whose type \secref{function-decls} infers
 from its default expression; the compiled path does not yet read a keyword
 parameter as one, and the interpreter stops on a call that leaves out its
@@ -4190,8 +4237,11 @@ The parameter of a function expression is not affected: where the context
 expects an arrow type, the compiled type checker takes the parameter's type
 from it.
 The interpreter, which has no static types, runs a top-level or local function
-whose parameter type is left out, and stops on a method that leaves it out and
-implements an abstract declaration (row~405).
+whose parameter type is left out, at \TYP{Any}, and a method that leaves it out
+and implements no abstract declaration; of a method that implements one, it
+takes the type from that declaration where an object declaration or an object
+expression declares the method, and where a trait declares it, it still refuses at load an object that inherits the
+method, as not defining the abstract method (row~405).
 \item[Original text] The passage is unchanged:
 \nolinkurl{Specification-1.0-frozen/basic/components/type-inference.tex},
 lines 44--46:
@@ -6877,6 +6927,310 @@ list them as second short names of the three characters, as it lists
 \txt{EQUIV} beside \txt{EQV}, and the parser's operator table to read them.
 \end{description}
 
+\subsection{A method without a body that satisfies an exported method}
+\seclabel{revival-export-bodiless}
+
+\begin{description}
+\item[Affected section] \secref{export-statements}.
+\item[Change] After the sentence by which a set of method declarations
+satisfies an exported method declaration, a sentence states that a method
+declaration of an exported trait or object declaration that does not include
+the modifier \KWD{abstract} is not satisfied by a method declaration without a
+body, which \secref{methods} calls an abstract method declaration, even where
+the satisfying declaration is a trait declaration whose \KWD{comprises} clause
+lists only types that declare the method with a body.
+The second item of the draft note at the end of the section, which allowed
+such a trait to leave the method abstract in the component and not so declared
+in the \apiN, is taken out; the note's third and fourth items stand.
+The passage gains a box.
+\item[Rationale] This change does not follow from route~A; it follows the
+decision of 8~December 2026, of the curator of the revival, that the compiled
+export check's refusal of such a component is the rule and the draft note is
+answered in the text.
+The note is a draft note of 2009, which a release build hides, and no code of
+the team built it: the team's export check reads no type that a
+\KWD{comprises} clause lists to decide whether a member is defined.
+The type group's later work refused such a component.
+Tristan King's ``Bug fix: enforcement of abstract'' of 27~April 2012
+(commit \texttt{9f26d81d6}) made the export check compare the modifier
+\KWD{abstract} of an exported method with the component's, and had the
+compiled desugaring mark every method declaration without a body abstract
+before the check; his commit of
+3~May 2012 (\texttt{aadfc4bef}) wrote \KWD{abstract} in the \apisN\ wherever
+the component's method had no body.
+At the team's last commit, no component of the compiler's own library declares
+without a body a method that its \apiN\ declares without \KWD{abstract}.
+The type group's paper on multiple dispatch asks a component that exports an
+\apiN\ to provide ``a (concrete) definition corresponding to every declaration
+appearing in the API'' (\nolinkurl{Papers/Dispatch/body.tick}, lines
+1022--1030, in the revival's repository), and \secref{apis} asks a matching
+definition to include definitions for all declarations other than the methods
+and fields declared \KWD{abstract}; the revised sentence agrees with both.
+The code generator relies on the rule: a method that an imported \apiN's trait
+declares without \KWD{abstract} counts as a body of that trait, so a call
+through a trait that is not first in an \KWD{extends} clause is forwarded to
+it (\nolinkurl{explorations/compile-ladder/rung-method-forwarders/REPORT.md}
+in the revival's repository).
+A reversal would restore the note's item and build it in the export check,
+which would read the types that the satisfying trait's \KWD{comprises} clause
+lists, recursively, and accept a method without a body where each of them
+defines the method; the code generator would then treat such an exported method
+as abstract in the trait's class, or forward a call to a body that the
+component lacks.
+The full reasoning is in
+\nolinkurl{explorations/compile-ladder/rung-spec-triage-export/decision-record.md}
+in the revival's repository.
+\item[Effect] The compiled type checker refuses such a component: the exported
+trait's declaration is unmatched, ``due to different method''
+(\nolinkurl{ProjectFortress/compiler_tests/XXXApiFunctionalMethodOfComprisedObject.test},
+a test of the right refusal).
+The interpreter compares no component with the \apisN\ it exports, so it loads
+and runs such a component (row~841 of the revival's gap ledger).
+\item[Original text] \nolinkurl{Specification-1.0-frozen/basic/components/source-code.tex},
+line 429, the second item of the draft note of lines 428--434, which the change
+takes out (the revival had changed ``immediate subtraits'' to ``listed
+types'', \secref{revival-covering}):
+\begin{quote}
+2. A trait with a comprises clause is considered to have a concrete method
+declaration with a particular signature even if its declaration is actually
+abstract provided that all its immediate subtraits are considered to have
+concrete method declaration with that signature.  Thus, such a trait can have
+a method declaration that is abstract in the component, but not so declared in
+the API.  (And we might also allow the analogous thing for top-level
+functions.)
+\end{quote}
+\item[Route C] The same under route~C.
+\end{description}
+
+\subsection{The names inside a typecase clause}
+\seclabel{revival-typecase-names}
+
+\begin{description}
+\item[Affected sections] \secref{typecase}; the grammar of \KWD{typecase}
+clauses in \appref{concrete-syntax}.
+\item[Change] The grammar of a typecase clause gains an optional identifier and
+colon before its guarding type, \EXP{x\COLON{}T \Rightarrow e}, and before each
+type of a parenthesized sequence of guarding types,
+\EXP{(a\COLON{}S, b\COLON{}T) \Rightarrow e}; an element of such a sequence
+written without an identifier is a type, as before.
+The text says that such an identifier is bound, in the clause's expression
+block, to the value that the clause tests, or to the corresponding element of
+the tuple value; that it is an immutable variable; and that its static type is
+the intersection of the static type of the value or element that it names and
+its guarding type, as for the identifiers of a \KWD{typecase} expression's
+bindings.
+The passage gains a box.
+The simplified grammar of \appref{concrete-syntax}, which the team marked as
+not up to date, gains the same rules without a box, since its tables hold
+none.
+\item[Rationale] This change does not follow from route~A; it follows the
+decision of 8~December 2026, of the curator of the revival, that the chapter
+states the typed names inside a clause, which every part of the revival's
+implementation binds, so that the text and the implementation agree.
+The team's parser reads a clause as an optional identifier and colon before a
+type or a pattern
+(\nolinkurl{ProjectFortress/src/com/sun/fortress/parser/DelimitedExpr.rats},
+the rule \emph{TypecaseClause}), the compiled type checker gives each name the
+intersection of its guarding type and the static type of what it names, and
+\library\ write the names, as in \EXP{x'\COLON{}T \Rightarrow x'} in the
+function \VAR{cast} (\nolinkurl{Library/FortressLibrary.fss}, line 35) and
+the clause
+\EXP{(a'\COLON\TYP{List}\llbracket{}T\rrbracket, b'\COLON\TYP{List}\llbracket{}T\rrbracket)}
+of the function \VAR{app} (\nolinkurl{Library/List.fss}, line 93), in the
+revival's repository.
+The team's draft note at the head of the section, that it should be revised
+according to the pattern-matching proposal, stands: the change states only
+names at a type, not the patterns that the parser also reads.
+A reversal would restore the grammar and leave the names that \library\ write
+outside the text.
+The full reasoning is in
+\nolinkurl{explorations/compile-ladder/rung-spec-triage-export/decision-record.md}
+in the revival's repository.
+\item[Effect] Both implementations bind such names as stated, on a
+selector of type \TYP{Any} at a single type, at each element of a tuple of
+types, and at a tuple type
+(\nolinkurl{explorations/compile-ladder/rung-spec-triage-export/probes/ProbeTypecaseClauseNames.fss}
+in the revival's repository).
+A name that names no type, written without an identifier beside an element
+written with one, as \VAR{x} in \EXP{(x, k\COLON\mathbb{Z}32) \Rightarrow e},
+is an undefined type by this grammar, so the clause is a static error; the
+parser reads it as an identifier bound without a type, the compiled type
+checker accepts the clause (row~1418 of the revival's gap ledger), and the
+interpreter stops when the clause runs, ``typecase match failure!'', as the
+code generator stops on it (row~964).
+The binding form \EXP{\KWD{typecase}\;x = e\;\KWD{of}} of the grammar's
+\emph{TypecaseBindings}, which this change does not touch, is accepted by
+neither implementation (row~1209 of the revival's gap ledger), and a name bound
+inside a pattern other than a tuple of types is unbound on both (row~498).
+\item[Original text] \nolinkurl{Specification-1.0-frozen/basic/expressions/typecase.tex},
+lines 66--71, which the change replaces (and the same rules in
+\nolinkurl{Specification-1.0-frozen/appendices/grammars/concrete-syntax.tex},
+lines 1066--1071):
+\begin{quote}
+\begin{tabular}{lll}
+\emph{TypecaseClause} &::=&
+\emph{TypecaseTypes} \EXP{\Rightarrow} \emph{BlockElems} \\
+\emph{TypecaseTypes}
+&::=& \texttt{(} \emph{TypeList} \texttt{)}\\
+&$|$& \emph{Type} \\
+\end{tabular}
+\end{quote}
+and lines 94--95, after which the sentences are added:
+\begin{quote}
+A typecase clause matches if the type of the value bound to each identifier
+is a subtype of the corresponding type in the clause.
+\end{quote}
+\item[Route C] The same under route~C.
+\end{description}
+
+\subsection{The types that a method leaves out of the declaration it implements}
+\seclabel{revival-implemented-types}
+
+\begin{description}
+\item[Affected sections] \secref{methods}; \secref{object-decls}; the box of
+\secref{type-inference-components} (\secref{revival-paramtype}).
+\item[Change] After the example of \TYP{Enzyme} in \secref{methods}, the text
+says that a method declaration without static parameters of its own that leaves
+out the type of a parameter other than the self parameter takes it from the
+abstract method declaration that it implements: the one abstract method
+declaration without static parameters of its own that the enclosing trait or
+object declaration, or object expression, inherits with the same name, the self
+parameter at the same position,
+the same number of parameters and the types that the method writes at its
+other parameters, at the instance at which the enclosing declaration extends
+the declaring trait; and that a method that implements no such declaration
+elides the type as \secref{type-inference-components} describes.
+After the example of \TYP{Cons} in \secref{object-decls}, a sentence applies
+the rule to its methods.
+Each passage gains a box, and the box of \secref{type-inference-components}
+says that such a method takes the type instead of inferring it.
+\item[Rationale] This change does not follow from route~A; it follows the
+decision of 8~December 2026, of the curator of the revival, that a method takes
+the types it leaves out from the declaration that it implements, that the text
+states the rule, and that both implementations build it.
+The Working Draft printed the shape twice: \TYP{Enzyme}'s method
+\VAR{catalyze}, which leaves out the type of the parameter of the abstract
+method of \TYP{Catalyst} that it implements, and \TYP{Cons}'s methods, which
+leave out the types of their parameters
+(\nolinkurl{Specification-1.0-frozen/basic/traits.tex}, lines 536--544, and
+\nolinkurl{Specification-1.0-frozen/basic/objects.tex}, lines 224--231), and
+it stated no rule for those types; the compiled type checker of the type group
+already copied into a component the types that it leaves out from the \apiN\
+that it exports, which is the same copying.
+The rule names the declaration that the method implements as the text of
+\secref{methods} defines it: the abstract declarations that an object must
+define, which a method defines with its parameter types.
+It takes the types of the parameters only; a return type that the method
+leaves out is elided as before.
+A method or an implemented declaration with static parameters of its own is
+outside the rule, since the static parameters of the two would first have to
+be matched.
+A reversal would remove the sentences and their boxes; the two examples would
+again leave out types that no rule gives.
+The full reasoning is in
+\nolinkurl{explorations/compile-ladder/rung-spec-triage-export/decision-record.md}
+in the revival's repository.
+\item[Effect] The compiled type checker types such a parameter so, for a
+method of a trait or object declaration; for a method of an object expression it
+does not, and refuses the component, ``Missing parameter type for'' followed by
+the parameter's name (row~405 of the revival's gap ledger).
+The interpreter types it so for a method that an object declaration or an
+object expression declares; for a method that a trait declares, it keeps the
+parameter at \TYP{Any}, and refuses at load an object that inherits the method,
+as not defining the abstract method it implements (row~405).
+In the example of \TYP{Cons} as the specification's examples run it, the trait
+\EXP{\TYP{List}\llbracket{}T\rrbracket} declares \VAR{append} and no
+\VAR{cons}, so the parameter of \VAR{cons} implements nothing and the compiled
+type checker refuses it, ``Missing parameter type for x''
+(\secref{revival-paramtype}).
+\item[Original text] No such sentences.
+\nolinkurl{Specification-1.0-frozen/basic/traits.tex}, lines 536--544, which
+the change follows:
+\begin{quote}
+Here is an example trait \TYP{Enzyme} which provides methods
+\VAR{reactionSpeed} and \VAR{catalyze}:
+[the example]
+\TYP{Enzyme} inherits the abstract method \VAR{mass} from
+\TYP{OrganicMolecule}, declares the abstract method \VAR{reactionSpeed}, and
+declares the concrete method \VAR{catalyze} which is inherited as an abstract
+method from its supertrait \TYP{Catalyst}.
+\end{quote}
+\item[Route C] The same under route~C.
+\end{description}
+
+\subsection{The element type of an array expression}
+\seclabel{revival-array-element-type}
+
+\begin{description}
+\item[Affected section] \secref{array-expr}.
+\item[Change] The sentence that gives the type of a $k$-dimensional array
+expression no longer gives its element type \VAR{T} as the union type of the
+types of the element expressions.
+For an expression that writes no static argument, \VAR{T} is the element type
+of the array type that the expression's place declares, where it stands at
+such a place, each element being of that type or converting into it; elsewhere
+it is the narrowest
+type that each element expression is or converts into, chosen as for the
+arguments of a type parameter that is the whole type of the parameters at
+which they are passed (\secref{static-arg-inference}), numerals alone at the
+narrowest default that holds them all; and where there is no such narrowest
+type, the union type of the types of the element expressions, each numeral at
+its default.
+The passage gains a box.
+\item[Rationale] This change does not follow from route~A; it follows the
+revival's decision on numerals, that a numeral converts where it stands, at the
+type that its place fixes, and into its default where nothing fixes one
+(\secref{revival-numerals}), by which an array expression at a place whose
+declared type is an array type stands at that type's element type, which no
+passage stated; and its decision of 8~December 2026 that the elements of an
+array expression that no type fixes meet by the one rule by which the arguments
+of a type parameter meet.
+A numeral's own type, the type of a numeral type's value, is no element type,
+so the union of the types of the element expressions named a type that no
+array of \library\ can hold; the rule of \secref{static-arg-inference} chooses
+among the types into which the elements convert, as a generic call over a
+\EXP{\mathbb{Z}32} and a \EXP{\mathbb{Z}64} runs at \EXP{\mathbb{Z}64}.
+Where no type is narrowest, the change keeps the union of the original text,
+the narrowest type that holds every element, and not the bound \TYP{Any} that a
+type parameter takes there, which would lose the type that the elements share.
+A reversal would restore the union of the types of the element expressions, and
+then decide the type of a numeral among them.
+\item[Effect] An array expression of numerals alone, or of values of one type,
+has the same type on both implementations as the text gives, and so has one
+that stands at a place whose declared type is an array type on the interpreter;
+the code
+generator compiles no array expression yet (row~1245 of the revival's gap
+ledger), so the compiled path's departures are of its type checker alone.
+The interpreter builds an array expression of a typed value beside a numeral
+that does not convert into the value's type at the join of their types, as
+\EXP{[k\;2.5]} for \EXP{k\COLON\mathbb{Z}32} at \TYP{Number}, where the text
+gives \EXP{\mathbb{R}64} (row~1413), and one of values none of whose types is
+narrowest at the join of their types, where the text gives their union, since
+its arrays are instantiated at a named type (row~1414).
+The compiled type checker types an array expression of typed values alone at
+the union of their types without converting them, as \EXP{[k\;l]} for
+\EXP{k\COLON\mathbb{Z}32} and \EXP{l\COLON\mathbb{Z}64} at
+\EXP{\mathbb{Z}32 \cup \mathbb{Z}64} where the text gives \EXP{\mathbb{Z}64}
+(row~1415), and keeps a numeral's own type in the union beside a typed value
+that does not take the numeral (row~1373).
+At a place whose declared type is an array type it converts the numerals among
+the elements into the element type but types the literal at the union of the
+other elements' types, so that it refuses \EXP{s\COLON\TYP{Sh}[2] = [\TYP{Ci}\;\TYP{Sq}]}
+for two objects of a trait \TYP{Sh}, and
+\EXP{m\COLON\mathbb{R}64[2] = [k\;2.5]} for \EXP{k\COLON\mathbb{Z}32}, which
+the interpreter runs (row~1416).
+\item[Original text] \nolinkurl{Specification-1.0-frozen/basic/expressions/aggregate.tex},
+lines 129--137:
+\begin{quote}
+The type of a $k$-dimensional array expression is
+\EXP{\TYP{Array}k\llbracket{}T, 0, n_{\mathrm{0}}, \cdots, 0, n_{k-1}\rrbracket},
+where \VAR{T} is the union type of the types of the element expressions and
+$n_0, ..., n_{k-1}$ are the sizes of the array in each dimension.
+This type can be abbreviated as \EXP{T [n_{\mathrm{0}}, \cdots, n_{k-1}]}.
+\end{quote}
+\item[Route C] The same under route~C.
+\end{description}
+
 \subsection{Passages not yet revised}
 \seclabel{revival-notrevised}
 
@@ -6907,10 +7261,13 @@ The type of a static call whose argument's static type stands between two
 traits with \KWD{comprises} clauses, where its most specific declarations, or a
 declaration more specific than them that the call may run, have static
 parameters, is not given (\secref{revival-meet}).
-Whether two parameter types exclude each other when the only static arguments
-at which they could meet are ones that a bound rules out is not settled: the
-compiled type checker takes them to exclude where the static argument that the
-two parameter types force is a named type that fails the bound, and where a
+Two parameter types exclude each other when every static argument at which
+they could meet is one that a bound rules out, or \TYP{BottomType}, which
+programmers must not write and inference never chooses
+(\secref{bottom-type}, \secref{static-arg-inference}): the revival decided so
+on 8~December 2026, settling the question that this section had listed.
+The compiled type checker takes them to exclude where the static argument that
+the two parameter types force is a named type that fails the bound, and where a
 static parameter that stands at the top of their meet, read as within its
 declared bounds, leaves the meet empty, as for row~713's pair, which the
 interpreter loads too; inside a static argument the compiled type checker

@@ -313,13 +313,14 @@ A declaration with static parameters is applicable to a call at run time, as
 to a static call, when some instance of it whose static arguments satisfy
 their bounds is applicable to the call, so the declaration to which a call
 dispatches may be one that the static call did not select.
-A declaration that the static call selected runs at the instance inferred for
-the call (\secref{static-arg-inference}); any other declaration runs at the
-instance in which each type parameter is the intersection of the upper bounds
-placed on it: its declared bound, \TYP{Any} if it has none
-(\secref{type-param}), and the bounds that the dynamic types of the arguments
-place on it through the parameter types and that the static type of the call
-places on it through the return type.
+The declaration to which a call dispatches, whether or not the static call
+selected it, runs at the instance in which each type parameter is the
+intersection of the upper bounds placed on it: its declared bound, \TYP{Any} if
+it has none (\secref{type-param}), and the bounds that the dynamic types of the
+arguments place on it through the parameter types and that the static type of
+the call places on it through the return type.
+The instance inferred for the call (\secref{static-arg-inference}) gives the
+call its static type, which bounds that instance through the return type.
 Where the type parameter is a static argument of a parameterized trait in a
 parameter type, as \VAR{X} is in \EXP{t\COLON\TYP{Tag}\llbracket{}X\rrbracket},
 the value of the argument fixes it, since no value belongs to two
@@ -327,7 +328,7 @@ instantiations of one parameterized trait (\secref{trait-types}); where it is
 the whole type of a parameter, the dynamic type of the argument is only a
 lower bound, and the type parameter is its bound under the static type of the
 call.
-The type parameters of a declaration that only dispatch reaches are never
+The type parameters of the declaration to which a call dispatches are never
 instantiated with \TYP{BottomType}, nor with the union of the types of the
 arguments.
 \revision{revival-dispatch}{The Working Draft of February 2011 did not say at
@@ -337,15 +338,22 @@ The rule stated is the one by which the dispatcher of the type group's paper of
 2019 instantiates a declaration (Park, Hong, Steele and Ryu, ``Polymorphic
 Symmetric Multiple Dispatch with Variance'', POPL 2019); the team had assumed
 the union of the lower bounds and could not prove it correct.
-Both implementations of the revival take the dynamic type of the argument where
-the value does not fix the type parameter: the interpreter because it has no
-static types, and so no static type of the call to bound the instance, as with
-its choice of coercions (\secref{resolving-coercion}); the compiled path because
-its dispatcher reads the static arguments of a dispatched declaration from the
-value and is not given the static type of the call.
-Where the value fixes the type parameter, the two rules give the same instance.
-The compiled path's departure is gated as an expected failure (row~538 of the
-revival's gap ledger).}
+An amendment of 10~December 2026 states the paper's rule for the declaration
+that the static call selected too, where the text had kept the instance inferred
+for the call.
+Neither implementation of the revival runs the rule yet in every case where the
+value does not fix the type parameter.
+The interpreter takes the dynamic type of the argument, because it has no static
+types, and so no static type of the call to bound the instance, as with its
+choice of coercions (\secref{resolving-coercion}).
+The compiled path runs the declaration that the static call selected at the
+instance inferred for the call, which is the rule's instance where the static
+type of the call fixes the type parameter, and any other at the dynamic type of
+the argument, because its dispatcher reads the static arguments of a dispatched
+declaration from the value and is not given the static type of the call.
+Where the value fixes the type parameter, the rules give the same instance.
+The compiled path's departures are row~538 of the revival's gap ledger, gated
+as an expected failure for a declaration that only dispatch reaches.}
 
 
 

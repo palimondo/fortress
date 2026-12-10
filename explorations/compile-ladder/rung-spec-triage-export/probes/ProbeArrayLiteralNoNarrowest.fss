@@ -1,0 +1,15 @@
+(* An untyped array literal of two objects of one trait, neither of whose types is narrowest: the union type of their types, whose array is no array of the trait. *)
+component ProbeArrayLiteralNoNarrowest
+export Executable
+
+trait Sh end
+object Ci extends Sh end
+object Sq extends Sh end
+
+run(): () = do
+  pair = [Ci Sq]
+  ws: Sh[2] = pair
+  println("an untyped literal of Ci and Sq bound to Sh[2]")
+end
+
+end

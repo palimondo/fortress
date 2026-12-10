@@ -1,0 +1,19 @@
+(* A component whose trait T declares, beside the api's n, a method k without a body that the api does not declare, and whose object O defines k. *)
+component ProbeAbstractMethodNotExported
+export { ProbeAbstractMethodNotExported, Executable }
+
+trait T
+  n(): ZZ32 = 2
+  k(): ZZ32
+end
+object O extends T
+  k(): ZZ32 = 3
+end
+
+run(): () = do
+    assert(O.n(), 2, "O.n()")
+    assert(O.k(), 3, "O.k()")
+    println("PASS")
+  end
+
+end

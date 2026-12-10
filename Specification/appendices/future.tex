@@ -290,9 +290,9 @@ within its bound, and where the two parameter types, or their elements at one
 position, are or extend instances of one parameterized trait, instantiation
 exclusion lets them meet only where the static arguments of those instances are
 the same.
-Whether a bound that rules out the only static arguments at which two parameter
-types could meet makes them exclude each other is not settled
-(\secref{revival-notrevised}).}
+Two parameter types that could meet only at static arguments that a bound
+rules out, or at \TYP{BottomType}, exclude each other, as the revival decided
+on 8~December 2026 (\secref{revival-notrevised}).}
 
 \item Identifying the intersection of any two types with \KWD{comprises} clauses with the union of their common subtypes
 

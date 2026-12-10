@@ -1,0 +1,17 @@
+(* A component whose trait T meets the api's m(x: ZZ32) only by its m(x: Object), which the api also declares. *)
+component ProbeMethodCoverBoth
+export { ProbeMethodCoverBoth, Executable }
+
+trait T
+  m(x: Object): ZZ32 = 1
+end
+object O extends T end
+
+run(): () = do
+    n: ZZ32 = 3
+    assert(O.m(n), 1, "O.m(n) at ZZ32")
+    assert(O.m("s"), 1, "O.m at String")
+    println("PASS")
+  end
+
+end

@@ -1,4 +1,4 @@
-# An api whose trait and the object that it comprises both declare a functional method of one name compiles.
+# A component whose trait declares without a body a method that the api's trait declares without abstract is refused, though each type that its comprises clause lists defines the method (source-code.tex, section "Export Statements").
 tests=XXXApiFunctionalMethodOfComprisedObject
 compile
 compile_err_contains=due to different method num

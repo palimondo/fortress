@@ -1,0 +1,28 @@
+(* The instance at which a generic declaration that the static call selects runs, where neither the call's static type nor the value fixes its type parameter: the paper's rule gives Box[Number]. *)
+component ProbeDispatchInstanceStatic
+export Executable
+
+object Box[\T\](v: Any) end
+
+wrapAny[\T extends Number\](x: T): Any = Box[\T\](x)
+
+run(): () = do
+  z: ZZ32 = 3
+  r: Any = wrapAny(z)
+  answer = typecase r of
+      Box[\Number\] => "Box[Number]"
+      Box[\ZZ32\] => "Box[ZZ32]"
+      else => "other"
+    end
+  println("single declaration, argument of static type ZZ32: " answer)
+  n: Number = z
+  r2: Any = wrapAny(n)
+  answer2 = typecase r2 of
+      Box[\Number\] => "Box[Number]"
+      Box[\ZZ32\] => "Box[ZZ32]"
+      else => "other"
+    end
+  println("single declaration, argument of static type Number: " answer2)
+end
+
+end
