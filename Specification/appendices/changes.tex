@@ -5015,16 +5015,20 @@ whose declaration above is generic names that one at the instance that the
 covered declaration's parameter types give it; before 9~December 2026 it
 named the covered declaration, which the component lacks, and failed
 (row~1333).
-A reference to such a function as a value, where an arrow type receives it,
-names the declaration above it too, and casts it to the receiving arrow type;
-before 10~December 2026 such a reference crashed the code generator
-(row~448).
+A reference to such a function as a value, passed where a call's parameter of
+arrow type receives it, names the declaration above it too, and casts it to
+the parameter's type; before 10~December 2026 such a reference crashed the
+code generator (row~448).
 A dispatch method's arm there, and a call where the covered declaration is
 generic, where either declaration has a varargs parameter or a tuple
 parameter, or where either is a functional method, does not yet, though no
 run shows one.
 It departs from the text in these ways, each a row of the revival's gap
 ledger.
+A reference to such a function as a value that no call's parameter receives,
+as a variable's initial value, is refused where the function's declarations
+take different numbers of parameters, as \VAR{println}'s do, or one of them
+has static parameters or a varargs parameter (row~NEW-F-1).
 Of each exported declaration that no other covers, the check asks one
 component declaration of the same header, its return type included: it refuses
 a set of declarations whose parameter types unite to the exported one's
