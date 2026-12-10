@@ -1,0 +1,23 @@
+(* The typed names inside a typecase clause: a name before the guarding type, and a name at each element of a tuple of guarding types, each bound to its value. *)
+component ProbeTypecaseClauseNames
+export Executable
+
+describe(v: Any): ZZ32 =
+  typecase v of
+    n: ZZ32 => n + 1
+    (s: String, k: ZZ32) => if s = "x" then k + 2 else 0 end
+    p: (String, String) => 100
+    else => 0
+  end
+
+run(): () = do
+  a: Any = 4
+  b: Any = ("x", 5)
+  c: Any = ("y", "z")
+  assert(describe(a), 5, "a name before the guarding type")
+  assert(describe(b), 7, "a name at each element of a tuple")
+  assert(describe(c), 100, "a name before a tuple of guarding types")
+  println("PASS")
+end
+
+end

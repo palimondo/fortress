@@ -6984,6 +6984,80 @@ functions.)
 \item[Route C] The same under route~C.
 \end{description}
 
+\subsection{The names inside a typecase clause}
+\seclabel{revival-typecase-names}
+
+\begin{description}
+\item[Affected sections] \secref{typecase}; the grammar of \KWD{typecase}
+clauses in \appref{concrete-syntax}.
+\item[Change] The grammar of a typecase clause gains an optional identifier and
+colon before its guarding type, \EXP{x\COLON{}T \Rightarrow e}, and before each
+type of a parenthesized sequence of guarding types,
+\EXP{(a\COLON{}S, b\COLON{}T) \Rightarrow e}; an element of such a sequence
+written without an identifier is a type, as before.
+The text says that such an identifier is bound, in the clause's expression
+block, to the value that the clause tests, or to the corresponding element of
+the tuple value; that it is an immutable variable; and that its static type is
+the intersection of the static type of the value or element that it names and
+its guarding type, as for the identifiers of a \KWD{typecase} expression's
+bindings.
+The passage gains a box.
+The simplified grammar of \appref{concrete-syntax}, which the team marked as
+not up to date, gains the same rules without a box, since its tables hold
+none.
+\item[Rationale] This change does not follow from route~A; it follows the
+decision of 8~December 2026, of the curator of the revival, that the chapter
+states the typed names inside a clause, which every part of the revival's
+implementation binds, so that the text and the implementation agree.
+The team's parser reads a clause as an optional identifier and colon before a
+type or a pattern
+(\nolinkurl{ProjectFortress/src/com/sun/fortress/parser/DelimitedExpr.rats},
+the rule \emph{TypecaseClause}), the compiled type checker gives each name the
+intersection of its guarding type and the static type of what it names, and
+\library\ write the names, as in \EXP{x'\COLON{}T \Rightarrow x'} in the
+function \VAR{cast} (\nolinkurl{Library/FortressLibrary.fss}, line 35) and
+the clause
+\EXP{(a'\COLON\TYP{List}\llbracket{}T\rrbracket, b'\COLON\TYP{List}\llbracket{}T\rrbracket)}
+of the function \VAR{app} (\nolinkurl{Library/List.fss}, line 93), in the
+revival's repository.
+The team's draft note at the head of the section, that it should be revised
+according to the pattern-matching proposal, stands: the change states only
+names at a type, not the patterns that the parser also reads.
+A reversal would restore the grammar and leave the names that \library\ write
+outside the text.
+The full reasoning is in
+\nolinkurl{explorations/compile-ladder/rung-spec-triage-export/decision-record.md}
+in the revival's repository.
+\item[Effect] None: both implementations bind such names as stated, on a
+selector of type \TYP{Any} at a single type, at each element of a tuple of
+types, and at a tuple type
+(\nolinkurl{explorations/compile-ladder/rung-spec-triage-export/probes/ProbeTypecaseClauseNames.fss}
+in the revival's repository).
+The binding form \EXP{\KWD{typecase}\;x = e\;\KWD{of}} of the grammar's
+\emph{TypecaseBindings}, which this change does not touch, is accepted by
+neither implementation (row~1209 of the revival's gap ledger), and a name bound
+inside a pattern other than a tuple of types is unbound on both (row~498).
+\item[Original text] \nolinkurl{Specification-1.0-frozen/basic/expressions/typecase.tex},
+lines 66--71, which the change replaces (and the same rules in
+\nolinkurl{Specification-1.0-frozen/appendices/grammars/concrete-syntax.tex},
+lines 1066--1071):
+\begin{quote}
+\begin{tabular}{lll}
+\emph{TypecaseClause} &::=&
+\emph{TypecaseTypes} \EXP{\Rightarrow} \emph{BlockElems} \\
+\emph{TypecaseTypes}
+&::=& \texttt{(} \emph{TypeList} \texttt{)}\\
+&$|$& \emph{Type} \\
+\end{tabular}
+\end{quote}
+and lines 94--95, after which the sentences are added:
+\begin{quote}
+A typecase clause matches if the type of the value bound to each identifier
+is a subtype of the corresponding type in the clause.
+\end{quote}
+\item[Route C] The same under route~C.
+\end{description}
+
 \subsection{Passages not yet revised}
 \seclabel{revival-notrevised}
 

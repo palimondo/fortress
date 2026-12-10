@@ -1064,11 +1064,13 @@ Each modifier should not appear multiple times in a declaration.
 \emph{TypecaseClauses} &::=& \emph{TypecaseClause}$^+$\\
 
 \emph{TypecaseClause} &::=&
-\emph{TypecaseTypes} \EXP{\Rightarrow} \emph{BlockElems} \\
+\options{\emph{BindId} \EXP{\COLON}} \emph{Type} \EXP{\Rightarrow} \emph{BlockElems} \\
+&$|$& \emph{TypecaseTypes} \EXP{\Rightarrow} \emph{BlockElems} \\
 
 \emph{TypecaseTypes}
-&::=& \texttt{(} \emph{TypeList} \texttt{)}\\
-&$|$& \emph{Type} \\
+&::=& \texttt{(} \emph{TypecaseType}(\EXP{,} \emph{TypecaseType})$^+$ \texttt{)}\\
+
+\emph{TypecaseType} &::=& \options{\emph{BindId} \EXP{\COLON}} \emph{Type} \\
 
 \emph{Catch} &::=& \KWD{catch} \emph{BindId} \emph{CatchClauses}\\
 

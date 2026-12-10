@@ -64,11 +64,13 @@ How about \EXP{\KWD{typecase} (x, \KWD{self}, y) \KWD{of} \ldots}?
 \emph{TypecaseClauses} &::=& \emph{TypecaseClause}$^+$\\
 
 \emph{TypecaseClause} &::=&
-\emph{TypecaseTypes} \EXP{\Rightarrow} \emph{BlockElems} \\
+\options{\emph{BindId} \EXP{\COLON}} \emph{Type} \EXP{\Rightarrow} \emph{BlockElems} \\
+&$|$& \emph{TypecaseTypes} \EXP{\Rightarrow} \emph{BlockElems} \\
 
 \emph{TypecaseTypes}
-&::=& \texttt{(} \emph{TypeList} \texttt{)}\\
-&$|$& \emph{Type} \\
+&::=& \texttt{(} \emph{TypecaseType}(\EXP{,} \emph{TypecaseType})$^+$ \texttt{)}\\
+
+\emph{TypecaseType} &::=& \options{\emph{BindId} \EXP{\COLON}} \emph{Type} \\
 
 \emph{CaseElse} &::=& \KWD{else} \EXP{\Rightarrow} \emph{BlockElems}\\
 
@@ -93,6 +95,21 @@ If there are multiple identifiers, the binding expression must be evaluated
 to a tuple value of the same number of elements.
 A typecase clause matches if the type of the value bound to each identifier
 is a subtype of the corresponding type in the clause.
+A typecase clause may also name what it matches.
+A clause written \EXP{x\COLON{}T \Rightarrow e} binds the identifier \VAR{x},
+in its expression block, to the value that the clause tests, and a
+parenthesized sequence of guarding types may write an identifier and a colon
+before any of its types, as in
+\EXP{(a\COLON{}S, b\COLON{}T) \Rightarrow e}, binding each such identifier to
+the corresponding element of the tuple value; an element written without an
+identifier is a type.
+Each such identifier is an immutable variable, and its static type in the
+expression block is the intersection of the static type of the value or the
+element that it names and its guarding type.
+\revision{revival-typecase-names}{The Working Draft of February 2011 gave a
+typecase clause guarding types only, and no names.
+The revival decided on 8~December 2026 that the text states the names inside a
+clause, which both implementations and \library\ use.}
 The expression block of the first matched clause
 (and only that clause) is evaluated (see \secref{block-expr}) to yield
 the value of the \KWD{typecase} expression.
