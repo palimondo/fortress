@@ -4369,8 +4369,11 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
              * Step 3: call the appropriate, returned, closure.
              */
             
+            /* The closure's class is a template over the trait's or object's static
+               parameters, followed by the method's own, as its schema lists them; a call
+               names it at the receiver's instance of the first (forFunctionalRef). */
             PCNforClosure pair = nonCollidingClosureName(new FnNameInfo(x, trait_sparams, thisApi()), Naming.NO_SELF, name,
-                    f_method_static_params, this.packageAndClassName);
+                    Useful.concat(trait_sparams, f_method_static_params), this.packageAndClassName);
             
             String PCN = pair.PCN;
             String PCNOuter = pair.PCNOuter;
@@ -5197,6 +5200,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         String decoration = NamingCzar.instantiatedGenericDecoration(sargs, thisApi());
         if (decoration.length() > 0) {
             // com.sun.fortress.nodes.Type arrow = exprType(x);
+            TraitType receiver = receiverOfTemplate(x, x.getOverloadingType().unwrap(null), sargs);
+            if (receiver != null)
+                sargs = templateStaticArgs(x, receiver, sargs);
 
             // debugging reexecute
             decoration = NamingCzar.instantiatedGenericDecoration(sargs, thisApi());
@@ -5274,6 +5280,38 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     /**
      * @param x
      */
+    /*
+     * The receiver's trait or object type, whose static arguments precede a call's own in the
+     * name of the template that the call names: where the called arrow is a functional
+     * method's, and the call gives no static arguments, or fewer than its schema's static
+     * parameters, which list the trait's or object's static parameters, then the method's
+     * own (functionalMethodWrapper).  A call whose static arguments are its schema's every
+     * one names its template by them alone; so does one of no method.  Null where none.
+     */
+    private TraitType receiverOfTemplate(FunctionalRef x, Type arrow, List<StaticArg> sargs) {
+        if (!(arrow instanceof ArrowType)) return null;
+        Option<MethodInfo> omi = ((ArrowType) arrow).getMethodInfo();
+        if (omi.isNone()) return null;
+        if (sargs.size() > 0 && sargs.size() >= schemaStaticParamCount(x)) return null;
+        Type self_t = omi.unwrap().getSelfType();
+        if (self_t instanceof TraitSelfType)
+            self_t = ((TraitSelfType) self_t).getNamed();
+        return self_t instanceof TraitType ? (TraitType) self_t : null;
+    }
+
+    private static int schemaStaticParamCount(FunctionalRef x) {
+        Option<Type> oschema = x.getOverloadingSchema();
+        return oschema.isSome() ? oschema.unwrap().getInfo().getStaticParams().size() : 0;
+    }
+
+    /* Trait static args, followed by method static args. */
+    private List<StaticArg> templateStaticArgs(FunctionalRef x, TraitType receiver, List<StaticArg> sargs) {
+        List<StaticArg> new_sargs = Useful.concat(receiver.getArgs(), sargs);
+        if (sargs.size() > 0 && new_sargs.size() != schemaStaticParamCount(x))
+            throw sayWhat(x, "The receiver's static arguments and the call's own are not the generic method's schema's");
+        return new_sargs;
+    }
+
     public void forFunctionalRef(FunctionalRef x) {
         debug("forFunctionalRef ", x);
 
@@ -5281,36 +5319,13 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         com.sun.fortress.nodes.ArrowType arrow = (ArrowType) exprType(x);
 
         List<StaticArg> sargs = x.getStaticArgs();
-        TraitType trait_self_t = null;
-        if (arrow instanceof ArrowType) {
-            /*
-             *  Note this does not yet deal with functional, generic methods
-             *  because it stomps on "sargs".
-             *  
-             *  This is also hacked because of uncertain results
-             *  with opr parameters; the args were repeated (why?)
-             */
-            Option<MethodInfo> omi = ((ArrowType) arrow).getMethodInfo();
-            
-            // sargs.size() == 0 is a hack to avoid doubled parameters.
-            if (omi.isSome() && sargs.size() == 0) {
-                MethodInfo mi = omi.unwrap();
-                // int self_i = mi.getSelfPosition();
-                Type self_t = mi.getSelfType();
-                if (self_t instanceof TraitSelfType)
-                    self_t = ((TraitSelfType)self_t).getNamed();
-                if (self_t instanceof TraitType) {
-                    trait_self_t = (TraitType) self_t;
-                    /* Trait static args, followed by method static args */
-                    List<StaticArg> new_sargs = Useful.concat(trait_self_t.getArgs(), sargs);
-                    if (sargs.size() > 0 && new_sargs.size() != sargs.size())
-                        throw new Error("Interesting case found");
-                    sargs = new_sargs;
-                }
-            }
-        } else {
-            System.err.println("non-arrowtype "+arrow);
-        }
+        /*
+         *  This is hacked because of uncertain results
+         *  with opr parameters; the args were repeated (why?)
+         */
+        TraitType trait_self_t = receiverOfTemplate(x, arrow, sargs);
+        if (trait_self_t != null)
+            sargs = templateStaticArgs(x, trait_self_t, sargs);
 
         String decoration = NamingCzar.instantiatedGenericDecoration(sargs, thisApi());
 

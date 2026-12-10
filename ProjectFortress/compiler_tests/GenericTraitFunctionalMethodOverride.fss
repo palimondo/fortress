@@ -1,5 +1,5 @@
 (* A generic functional method of a trait with static parameters overridden in a subtrait and inherited by an object: the program is valid and the call runs the subtrait's declaration. *)
-component XXXGenericTraitFunctionalMethodOverride
+component GenericTraitFunctionalMethodOverride
 export Executable
 
 trait Gen[\E\]

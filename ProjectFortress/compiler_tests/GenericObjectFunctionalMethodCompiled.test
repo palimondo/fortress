@@ -1,0 +1,5 @@
+# A generic object's own generic functional method and operator link and run, each call at the receiver's instance.
+tests=GenericObjectFunctionalMethodCompiled
+link
+run
+run_out_contains=PASS
