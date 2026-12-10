@@ -2021,3 +2021,15 @@ The orientation workflow's update of `revival-changes.md` for climb batch 39d (`
 - "Numbers", P-46: "strict subtypes of those of the declaration that fits its default type"; wording only. POSITIONS P-46.
 - "Reductions and comprehensions": "or untyped" cut from walk's refusal of `simpleJoin`. F-469, F-144.
 - "Implementation limits", "Write every parameter type": a trait's or object's method takes a left-out parameter type from the one abstract declaration that it implements; walk's rule for a function, an object's method and a trait's method; an object expression's method. F-469, F-266, F-370; ledger R-405; `compiler_tests/MethodTypesFromImplementedCompiled`, `XXXObjectExpressionMethodTypesFromImplemented`; `tests/XXXTraitMethodTypesFromImplementedWalk.fss`.
+
+## Climb batch 39d's landing, 2026-12-10
+
+The other parts, from the landing's list of the skill's sentences that it made false (`explorations/compile-ladder/climb-batch-39d/record-landing/owed.md`, C100 to C108, and `entries-report.md`, "For the skill writer").
+
+- `compiler.md`, "What the compiled path cannot compile yet": the bullet on a built-in number type named as a value cut; the checker refuses it, 'ZZ32 is a type of many values, not a value.' Ledger R-1082, fixed by `4068ffc2a`; `compiler_tests/XXXNumberTypeAsValueCompiled.test`.
+- `compiler.md`, "Traps of the compiled path": the sentences on `finally` and the `VerifyError` cut; the `forbid` sentence stays. F-468; ledger R-890 and R-891, fixed by `cf04c3bed`; `compiler_tests/FinallyOnEscape`, `TryFinallyNoCatch`.
+- `compiler.md`, the same list: arguments and operands fork where two or more are calls of functions that do work. F-350; ledger R-987, fixed by `cf04c3bed`; `compiler/codegen/ForkByWorkJUTest`.
+- `compiler.md`, the same list: the bullet on an `exit` after its `label` block has completed cut; both paths throw `LabelException`. F-373, F-470; ledger R-1041, fixed by `cf04c3bed`; `compiler_tests/ExitAfterLabelCompletedCompiled.test`.
+- `compiler.md`, the same list, the `typecase` tuple bullet: both paths refuse a bare name that names no type; the checker accepts one beside `name: Type`. F-382; ledger R-1064, fixed by `4068ffc2a`, and R-1418. Supersedes, above, the lines on R-1064.
+- `compiler.md`, "The checker's gaps", conditional extension: an object's value parameters are checked without the condition. F-255; `compiler_tests/XXXCondExtendValueParamsCompiled`.
+- `interpreter.md`: walk takes only a `Boolean` as an `if` condition; a `Maybe` tested by a binding or by `holds`. F-239; ledger R-746, fixed by `7e658f5af`; `Library/FortressLibrary.fsi:1018`.

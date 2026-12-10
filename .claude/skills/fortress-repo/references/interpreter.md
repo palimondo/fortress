@@ -32,7 +32,7 @@ A generic function passed as a value takes its instance from the arrow type that
 
 Walk chooses a coercion by the value at run time. The specification and the compiled path choose it statically. Walk has no static types, so it cannot choose statically. The expected-failure tests `ProjectFortress/tests/XXXCoercionStaticRungC.fss` and `XXXCoercionStaticNarrowRungC.fss` record the difference.
 
-Walk takes a `Maybe` as an `if` condition, `Just` as true and `Nothing` as false. The checker takes only a `Boolean`, so write a `Boolean` condition (ledger R-746).
+Walk, as the checker, takes only a `Boolean` as an `if` condition: 'If clause did not return boolean'. Test a `Maybe` by a binding, `if r <- m`, or by `m.holds`.
 
 A `tryatomic` expression acts as `atomic`, except that it can throw `TryAtomicFailure` and discard the effects of its body (`Specification/basic/expressions/atomic.tex:45-48`). The library's `abort()` aborts the current transaction. Walk runs a `tryatomic` inside an `atomic` block as a nested transaction (`Evaluator.forTryAtomicExpr`). A conflict in its body, or `abort()`, throws `TryAtomicFailure` for that `tryatomic` alone. An exception out of it discards its writes. To count the attempts of such a `tryatomic` in a test, add its successes to its `TryAtomicFailure`s, as `tests/nestedTransactions3.fss` does.
 
