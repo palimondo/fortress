@@ -1,0 +1,15 @@
+(* A generic object's own generic functional method, called with its own static argument written, runs at the receiver's instance of the object's static parameters. *)
+component XXXGenericObjectFunctionalMethodStaticArgWalk
+export Executable
+
+object Bx[\nat p, nat r\](v: ZZ32)
+    glue[\nat e\](self, b: Bx[\r,e\]): Bx[\p,e\] = Bx[\p,e\](v + b.v)
+end
+
+run(): () = do
+    a = Bx[\2,3\](1)
+    b = Bx[\3,4\](2)
+    assert(glue[\4\](a, b).v, 3, "glue with e written as 4, for a of p 2, r 3 and b of p 3, r 4")
+  end
+
+end

@@ -1,0 +1,17 @@
+(* An overloaded function's name bound to a variable that a function expression captures is the overloaded function: a call of the closure runs its most specific applicable declaration. *)
+component XXXOverloadedFnValueCaptured
+export Executable
+
+hh(x: ZZ32): ZZ32 = 1
+hh(x: Any): ZZ32 = 2
+
+run(): () = do
+    z: ZZ32 = 5
+    f = hh
+    println("REACHED")
+    c = fn (y: ZZ32): ZZ32 => f(y)
+    assert(c(z), 1, "a closure that captures f, applied to a ZZ32")
+    println("PASS")
+  end
+
+end
