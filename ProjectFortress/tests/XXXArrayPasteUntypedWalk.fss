@@ -1,0 +1,12 @@
+(* An untyped array literal whose elements are vectors pastes them along its row, as a literal at a declared type does (aggregate.tex, section "Array Expressions"). *)
+component XXXArrayPasteUntypedWalk
+export Executable
+
+run(): () = do
+  u = [1 2]
+  v = [3 4]
+  w = [u v]
+  assert(w[3], 4, "the second vector's last element is the pasted array's last")
+end
+
+end
