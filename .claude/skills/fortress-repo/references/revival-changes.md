@@ -16,20 +16,20 @@ The rules hold for the one library, which walk runs and `fortress compile` reads
 
 **Where declarations have static parameters, exclusion is read over the whole tuple of parameter types (P-152).** Two instantiations of a generic type share no value. For example, `o[\T\](x: P[\T\], b: Box[\T\])` beside `o[\T\](x: Q[\T\], b: Box[\T\])` is valid where `P[\T\] excludes { Q[\T\] }`. `interpreter.md`, "What walk checks", gives the detail.
 
-**A top-level function must not be more specific than a functional method of its name, also within one component** (`Specification/basic/overloading.tex:80-84`, `Specification/basic/components/source-code.tex:264-265`). For example, the checker refuses a top-level `opr +(a: V, b: V)` for a subtype `V` of a trait `S` that declares `opr +(self, other: S)`. The checker says 'is more specific than the declaration of the functional method'. Declare the narrower case as a functional method of the subtype, or give the function its own name. **Silent defect (R-1385, R-1425):** walk can load such a function. Beside a method of `FortressLibrary`, such as `Vector`'s `+`, the checker accepts it too. A call then runs the method under walk and the function on the compiled path.
+**A top-level function must not be more specific than a functional method of its name, also within one component** (`Specification/basic/overloading.tex:80-84`, `Specification/basic/components/source-code.tex:264-265`). For example, the checker refuses a top-level `opr +(a: V, b: V)` for a subtype `V` of a trait `S` that declares `opr +(self, other: S)`. The checker says 'is more specific than the declaration of the functional method'. Declare its body as a functional method of the subtype, or give the function its own name. **Silent defect (R-1385, R-1425):** walk loads such a function, except in the case that `interpreter.md`, "What walk checks", names. Beside a functional method of `FortressLibrary`, such as `Vector`'s `+`, the checker accepts it too. A call then runs the method under walk and the function on the compiled path.
 
 **Two functional methods with equivalent parameter types are duplicates, wherever `self` stands.** Both paths also refuse these (P-149):
 
 - a trait that declares one method both abstract and with a body at the same parameter types;
 - an object that inherits an abstract functional method from one trait and its body from another, and does not declare the method itself. Scala's linearization accepts it.
 
-**The Meet Rule reaches the library's operators (P-160).** The Meet Rule asks for a declaration that covers the meet of two overloads that neither exclude each other nor lie one inside the other. An abstract functional method is such an overload, so the checker refuses `h(self): ZZ32` in a trait `S` beside `h(x: String): ZZ32`. The library declares `+`, `-`, `MIN` and `MAX` between an array and a number. A program's trait with its own functional operator of these overlaps the library's, because a type can extend both the trait and `Number`. Do one of these, or walk refuses the program at load, "fails the Meet Rule":
+**The Meet Rule reaches the library's operators (P-160).** The Meet Rule asks for a declaration that covers the meet of two overloads that neither exclude each other nor lie one inside the other. An abstract functional method is such an overload, so the checker refuses `h(self): ZZ32` in a trait `S` beside `h(x: String): ZZ32`. `FortressLibrary` declares `+`, `-`, `MIN` and `MAX` between an array and a number. A program's trait with its own functional operator of these overlaps the library's, because a type can extend both the trait and `Number`. Do one of these, or walk refuses the program at load, "fails the Meet Rule":
 
 - declare the trait `excludes { Number }`;
 - if the trait extends `Number`, declare it `excludes { HasRank }`, the trait that arrays extend;
 - declare the operator in an object.
 
-**Silent defects:** walk refuses such a pair only with an empty cache, and loads it with a filled one (R-342). The checker refuses such a pair in one component, but accepts it against an operator of `FortressLibrary` (R-918).
+**Silent defects:** walk refuses a program's operator that overlaps the library's only with an empty cache, and loads it with a filled one (R-342; `interpreter.md`, "What walk checks"). The checker refuses such a pair in one component, but accepts it against an operator of `FortressLibrary` (R-918).
 
 ## Traits and objects
 
