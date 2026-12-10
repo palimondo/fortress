@@ -5970,3 +5970,38 @@ seq,utc,commit,ledger_rows,ledger_chars,facts_chars,positions_chars,index_chars,
 5968,2026-12-10 10:35:38Z,5151dc396,1418,1043550,539035,122942,442171,1046547,539208,123009,442294,,"fortress-repo: climb batch 39d's landing, compiler.md and interpreter.md brought in line"
 5969,2026-12-10 10:44:35Z,04687673d,1418,1043550,539035,122942,442171,1046547,539208,123009,442294,,fortress-repo: the cold read of climb batch 39d's landing
 5970,2026-12-10 10:56:01Z,89a6f0dd5,1418,1043550,539035,122942,442171,1046547,539208,123009,442294,,"Climb batch 39d's skill update after its landing: the writer's tasks and reports, the cold read, and the orientation upd"
+5971,2026-12-10 10:57:31Z,b1ce82784,1418,1043550,539035,122942,442171,1046547,539208,123009,442294,,"Revival page: where it stands at the landing of climb batch 39d, the record chart regenerated"
+5972,2026-12-10 10:58:18Z,8fd01bfc3,1418,1043550,539035,122942,442171,1046547,539208,123009,442294,,After climb batch 39d's landing: the orientation's regression key as the update left it; the page of fortress-repo chang
+5973,2026-12-10 10:58:18Z,4763f3153,1418,1043550,539035,122942,442171,1046547,539208,123009,442294,,Merge branch 'prep-40-2026-12-10'
+5974,2026-12-10 10:58:18Z,7bdb726e8,1418,1043550,539035,122942,442171,1046547,539208,123009,442294,,Merge branch 'ladder-after-run-4-2026-12-10'
+5975,2026-12-10 10:58:56Z,554283d4c,1418,1043550,539035,122942,442171,1046547,539208,123009,442294,,"Climb batch workflow: climb batch 40's run 1 spliced (const BATCH = '40', rungs F, R, Y, M), from the record as amended "
+5976,2026-12-10 10:59:16Z,206b7614a,1418,1043550,539035,122942,442171,1046547,539208,123009,442294,,Boot note: climb batch 39 finished; climb batch 40's run 1 launching; his questions in the order of the work
+5977,2026-12-10 12:42:26Z,be486d34d,1418,1043550,539035,122942,442171,1046547,539208,123009,442294,,"Boot note, rewritten whole for a compaction: climb batch 39 finished, climb batch 40's run 1 running, his five questions"
+5978,2026-12-10 12:46:18Z,d11220da6,1418,1043550,539035,122942,442171,1046547,539208,123009,442294,,"Review queue: item 653, the loaders' parseRow line (Q1 of climb batch 40), opened as it is put to him"
+5979,2026-12-10 12:46:30Z,379db0269,1418,1043550,539035,122942,442171,1046547,539208,123009,442294,,Boot note: Q1 put to him as item 653
+5980,2026-12-10 12:50:03Z,97f6268af,1418,1043550,539035,122942,442171,1046547,539208,123009,442294,,Boot note: climb batch 40's run 1 resumed after the VM restart of 12:49 UTC
+5981,2026-12-10 14:28:14Z,aa946a05d,1418,1043550,539035,123214,442171,1046547,539208,123281,442294,,"P-87: the loaders are model programs whose lines a worker fixes without a diff first, reporting how and why, at his answ"
+5982,2026-12-10 14:29:16Z,3910377c6,1418,1043550,539035,123214,442171,1046547,539208,123281,442294,,"Boot note: item 653 answered; his points on P-30's limit and the walk check's slowdown, with the scout and the investiga"
+5983,2026-12-10 14:31:19Z,a8dcd894e,1418,1043550,539035,123545,442171,1046547,539208,123612,442294,,"P-30 corrected to his words: two minutes for the three programs at once, and each program judged against its own last ru"
+5984,2026-12-10 14:31:30Z,6556279fe,1418,1043550,539035,123545,442171,1046547,539208,123612,442294,,"Boot note: item 649 answered, P-30 corrected; the per-program comparison owed to mg-run.sh before run 2"
+5985,2026-12-10 15:03:20Z,8c2cc0fa8,1418,1043550,539035,123472,442171,1046547,539208,123539,442294,,"P-30: the coordinator's reading of 'run at once' cut, at his word that it is the wrong interpretation; his limit kept in"
+5986,2026-12-10 15:07:57Z,44b326508,1418,1043550,539035,123472,442171,1046547,539208,123539,442294,,"P-30's history: his clarification of 15:07 UTC noted, that he did not call the reading wrong; the times of his two messa"
+5987,2026-12-10 15:11:27Z,e0d4ff0e5,1422,1047782,543333,123472,442171,1050799,543506,123539,442294,,"The code generator compiles an overloaded function passed as a value and a generic type's generic functional method, and"
+5988,2026-12-10 15:17:05Z,8b04e7417,1424,1050067,546610,123472,442171,1053090,546783,123539,442294,,"The library's File reads under the checker, a comprehension makes its singletons at its own element type, a mapped array"
+5989,2026-12-10 15:22:39Z,3a681df65,1425,1050972,548246,123472,442171,1054007,548439,123539,442294,,"The run time names a tuple and an arrow static argument as the code generator does, the compiled ilk names a string and "
+5990,2026-12-10 15:24:39Z,d093e0bbe,1428,1054132,552241,123472,442171,1057166,552437,123539,442294,,"A while clause that binds passes the compiled checker, and the vocabularies of C4 and of the APL program carry the index"
+5991,2026-12-10 15:27:54Z,f428b23f3,1428,1043173,552265,123472,442171,1046099,552461,123539,442294,,Close the rows climb batch 40 fixed
+5992,2026-12-10 15:43:31Z,3457e78d2,1428,1043173,552265,123472,442171,1046099,552461,123539,442294,,"Climb batch 40's record: the rungs' order and commits, the merged tree's tests, demos and specification, the rows and en"
+5993,2026-12-10 16:38:51Z,6c796d830,1431,1046558,552265,123472,442171,1049484,552461,123539,442294,,Fold the review's corrections
+5994,2026-12-10 16:43:13Z,eaf3b4ebc,1431,1046558,552259,123472,442171,1049484,552455,123539,442294,batch 40,Record the gate's tables and the microGPT walk check
+5995,2026-12-10 16:46:23Z,dcbf9f34f,1431,1046599,552262,125858,442171,1049525,552458,125925,442294,,"His answers to review-queue items 539 and 651: P-184, the team's rank-3 layout, with its attribution corrected to Maesse"
+5996,2026-12-10 16:46:33Z,e57fd77ff,1431,1046599,552262,125858,442171,1049525,552458,125925,442294,,Merge branch 'walk-time-2026-12-10'
+5997,2026-12-10 16:46:43Z,d76a841ab,1431,1046599,552262,125858,442725,1049525,552458,125925,442848,,INDEX: the walk-check-time probe
+5998,2026-12-10 16:48:36Z,444a184c6,1431,1046599,552262,125858,442725,1049525,552458,125925,442848,,Boot note: climb batch 40's run 1 landed; its review running; run 2's base building; M's finding for decision D
+5999,2026-12-10 17:17:09Z,954455b25,1431,1046599,552262,125858,444638,1049525,552458,125925,444761,,"Climb batch 40's post-batch review, run 1: four rungs landed, 18 rows closed and 13 opened; fork M1's 18 vocabulary decl"
+6000,2026-12-10 18:19:39Z,157c00517,1431,1046999,554101,125827,444638,1049926,554292,125894,444761,,"Record: climb batch 40's landing, run 1: the pass on 23 entries, F-480 new, 8 rows rewritten"
+6001,2026-12-10 18:19:40Z,a56ae8e2f,1431,1046999,554101,125827,444638,1049926,554292,125894,444761,,"Routing: climb batch 40's landing, run 1: PLAN and the review queue in line; items 654 to 656 filed"
+6002,2026-12-10 19:16:43Z,7bbdd2bc8,1431,1046999,554101,125827,444638,1049926,554292,125894,444761,,fortress-repo: climb batch 40's landing: install the orientation update of revival-changes.md
+6003,2026-12-10 19:17:11Z,1a650cbf1,1431,1046999,554101,125827,444638,1049926,554292,125894,444761,,fortress-repo: climb batch 40's landing: interpreter.md and records.md in line
+6004,2026-12-10 19:22:56Z,da957c7a6,1431,1046999,554101,125827,444638,1049926,554292,125894,444761,,fortress-repo: the cold read of climb batch 40's landing
+6005,2026-12-10 19:36:46Z,41259dc83,1431,1046999,554101,125827,444638,1049926,554292,125894,444761,,"Climb batch 40's skill update after its landing: the writer's tasks and reports, the cold read, and the orientation upda"
