@@ -21737,3 +21737,105 @@ note added
 rewritten
 
 | 538 | the compiled path instantiates a generic declaration reached only at run time at the value's type, where the specification gives its bound under the call's static return type: `wrap[\T extends Number\](x: T, k: Key): Box[\T\]` beside `wrap(x: Any, k: Any): Any` makes `Box⟦ZZ32⟧` | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/overloading.tex`, "Overloading Resolution"; `appendices/changes.tex`, "The instance at which a dispatched declaration runs" | `ProjectFortress/compiler_tests/XXXGenericInstanceUnfixed.test` | climb batch 7b rung C | siblings: R-496, R-699, R-706. Called `wrap(z, k)` with `z: ZZ32` and `k: Any` holding a `Key`, the call resolves to the plain declaration, and the run gives `Box⟦ZZ32⟧`, 'Box[ZZ32] =/= Box[Number]'; the text gives `Box[\Number\]`. The dispatcher reads a dispatched arm's static arguments from the value's descriptor (`OverloadSet.java:1484` at c124c6b65) and is not passed the call's static return type (`:2048`); PLAN phase 5. Where the value fixes the parameter at an invariant position (R-496, R-499) the two rules agree. The static checker builds the paper's rule (`Formula.solveToBounds`). full text: history, R-538 |
+
+### Row 890
+
+closed by cf04c3bed
+
+| 890 | on the compiled path a `try`'s `finally` clause does not run when an exception leaves the `try` block: one that no `catch` clause takes is passed on, and one the `forbid` clause lists is thrown on as a `ForbiddenException`, both before the `finally` clause runs | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/expressions/try.tex`, "Try Expressions" | `ProjectFortress/compiler_tests/XXXFinallyOnEscape.test` | climb batch 25 rung C's skeptic | siblings: 891. `CodeGen.forTry` emits the `finally` block only after the label that the body's normal completion and a taken `catch` clause reach; the rethrow (`ATHROW`) and `throwForbiddenException` throw before it (`ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:2533-2556` at 5657631793). A `catch` that misses and a `finally` that appends to a log leave the log empty; a listed `forbid` type takes the same order. Walk prints `finally` (`tests/FinallyOnEscapeWalk.fss`). Link test: `compiler_tests/FinallyOnEscapeLink.test`. No workaround is recorded. An `exit` that leaves the `try` for an enclosing `label` passes the `finally` clause too (the test's `exits`); walk runs it. |
+
+### Row 891
+
+closed by cf04c3bed
+
+| 891 | on the compiled path a function holding a `try` with a `finally` clause and no `catch` or `forbid` clause, whose block can throw, fails verification at class load: `VerifyError: Bad return type`, the handler's `FException` left on the stack | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/expressions/try.tex`, "Try Expressions" | `ProjectFortress/compiler_tests/XXXTryFinallyNoCatch.test` | climb batch 25 rung C's skeptic | siblings: R-890. `CodeGen.forTry` installs its handler whatever the clauses, and with neither a `catch` nor a `forbid` clause emits no rethrow, so the handler falls into the `finally` block with the exception on the stack (`ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:2546-2556` at 5657631793). The verifier: 'Type 'com/sun/fortress/compiler/runtimeValues/FException' (current frame, stack[0]) is not assignable to 'com/sun/fortress/compiler/runtimeValues/FVoid''; walk passes the exception on after the `finally` clause (`tests/TryFinallyNoCatchWalk.fss`). Link test: `compiler_tests/TryFinallyNoCatchLink.test`. Workaround: a `catch` clause, under R-890. |
+
+### Row 1041
+
+closed by cf04c3bed
+
+| 1041 | an `exit` that runs after its `label` block has completed, from a function made in the block and kept, ends a compiled program with an uncaught `LabelExit`; under walk a `try` around the call catches it as `LabelException` | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/expressions/label.tex`, "Label and Exit" | `ProjectFortress/compiler_tests/ExitAfterLabelCompletedCompiled.test` | climb batch 31 rung L | siblings: R-81, R-1039. Compiled: 'com.sun.fortress.runtimeSystem.LabelExit: exit from a label block that has completed', status 1; no `catch` takes it. Walk: without a `try`, 'exit from nonexistent label block gone'; `catch e LabelException` takes it (`interpreter/evaluator/Evaluator.java:1456-1459`). Codegen never throws the libraries' `LabelException` (`Library/CompilerLibrary.fss:191`). Such an exit commits the `atomic` blocks it leaves, on both paths, and under walk a `tryatomic` outside `atomic`, where a `try` catches it. The rule: it throws the libraries' `LabelException`, which a program may catch and which discards an enclosing `atomic` block's writes, as an exception does. |
+
+### Row 876
+
+closed by cf04c3bed
+
+| 876 | the compiled `drandom` and `drandomZZ32` (`DeterministicRandom`) give values that depend on the schedule above one thread: a binary tree of tasks that draws at every node sums to a different value in each of three runs at `FORTRESS_THREADS=4` | CONTESTED | implementation gap (runtime) | silent | none | natives shared-state audit | A draw advances the current task's pedigree (`DeterministicRandom.java:52-56`, `ProjectFortress/src/com/sun/fortress/runtimeSystem/BaseTask.java:108-111`); a compiled `compute` sets the current task and never restores it (`CodeGen.java:5028-5033`), `joinOrRun` restores it only round a forked join (`ProjectFortress/src/com/sun/fortress/runtimeSystem/BaseTask.java:146-177`), at c124c6b65. `draws(12)` (`explorations/reviews/natives-shared-state-audit.md`, 3.2) printed 4111.755423548555, 4111.368862987949, 4110.961144549375. Contested: the specification is silent; the name and the pedigree comment promise it (`ProjectFortress/src/com/sun/fortress/runtimeSystem/BaseTask.java:57-61`). |
+
+### Row 1349
+
+closed by cf04c3bed
+
+| 1349 | compiled, an object's field whose initializer reads a field declared before it dies when the object is built, 'NoClassDefFoundError: CONST', with or without types: `twice: ZZ32 = sz + sz` after `sz = a + b` or `sz: ZZ32 = a + b`; walk prints PASS | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/objects.tex`, "Field Declarations" | `ProjectFortress/compiler_tests/XXXFieldInitializerReadsEarlierField.test` | climb batch 39 rung K | siblings: 837, 313. Read in the code, at d503b733f2: the constructor's code for an initializer finds no binding for the earlier field (`CodeGen.forVarRef`, `ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:7345-7357`), and `isSizeInValuePosition` (`:7336-7343`) reads the `ZZ32` reference as a size, so the code calls `CONST`, which no class answers; the run names `Pair.<init>` at the initializer's line. The text puts every earlier field in scope of an initializer. Linked under the prelude, at d503b733f2 and after R-837's fix. Workaround: write the initializer from the value parameters, as `twice: ZZ32 = 2 (a + b)`. |
+
+### Row 1403
+
+closed by 7e658f5af
+
+| 1403 | under walk an `exit` that runs after its `label` block has completed, inside an `atomic` block, throws `LabelException`, which a `catch` takes, but the block commits its write as at an exit to an enclosing label; compiled, the write is discarded | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/expressions/atomic.tex`, "Atomic Expressions" | `ProjectFortress/tests/XXXLateExitDiscardsAtomicWalk.fss` | climb batch 39d rung E | siblings: R-1041, R-1040. The test's `g` is 7 after the `catch`: 'FAIL: a ZZ32: 7 =/= a ZZ32: 0'. Walk's atomic block commits on a `LabelException` as at a normal end (`interpreter/evaluator/tasks/FortressTaskRunner.java:133` at 08b29740aa), and walk's late exit is a `LabelException` too, so it cannot tell the two apart. The text retains an atomic block's writes only where it completes abruptly by exiting to an enclosing label; a late exit is no such exit and throws the library's `LabelException`, an exception, which discards them. Compiled: `compiler_tests/ExitAfterLabelCompletedCompiled`. |
+
+### Row 1082
+
+closed by 4068ffc2a
+
+| 1082 | on the compiled path a built-in number type named as a value does not compile: `x: Object = ZZ32` stops the code generator, 'Can't compile the number type ZZ32 as a value yet', where the type, a value object without value parameters, is a singleton declaration | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/objects.tex`, "Object Declarations" | `ProjectFortress/compiler_tests/XXXNumberTypeAsValueCompiled.test` | climb batch 33b rung N's skeptic | siblings: R-866, R-1003. A payload object's class has no field that holds a sole value (`ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java`, `forObjectDeclPrePass`, `isSingletonObject`), so `forVarRef` refuses its name. Before that refusal, at rung N's head f7ad195d7b, the program compiled and its run died, 'NoSuchFieldError: Class fortress.CompilerBuiltin$ZZ32 does not have member field ...FZZ32 ONLY'; on the base's code (c799851472) the checker refused it, 'Variable 'ZZ32' not found.'. Walk answers the type's zero: `ZZ32` prints 0, `RR64` 0.0. Which value the name denotes is not settled. |
+
+### Row 941
+
+closed by 4068ffc2a
+
+| 941 | under walk a call whose arguments are type assumptions stops with an internal error, 'has neither body nor def instanceof Method', where the assumed types choose an abstract functional method, as `tag(O asif S, "d" asif String)` with `S`'s `tag` abstract and the body in `O` | NEGATIVE-BOUNDED | implementation gap (walk) | `basic/expressions/type-annotation.tex`, "Type Assumption" | none | climb batch 28 rung T | siblings: R-940. Probe at 157323e51's walk: `trait S abstract tag(self, n: ZZ32): String; abstract tag(self, s: String): String end`, `object O extends S tag(self, n: ZZ32): String = "n"; tag(self, s: String): String = s end`, `run(): () = println(tag(O asif S, "d" asif String))`; `bin/fortress P.fss`: 'InterpreterBug ... ** bug! MethodClosure tag(self:S,s:FortressLibrary.String):FortressLibrary.String ... has neither body nor def instanceof Method', also with `S` in an imported api. The compiled path prints `d`. With `S`'s two methods given bodies walk runs `S`'s. The section does not say what such a call runs where the assumed types choose an abstract declaration. Mechanism not traced. |
+
+### Row 1064
+
+closed by 4068ffc2a
+
+| 1064 | a `typecase` arm that is a tuple of names binds each element whose name no declaration defines, so that element takes a value of every type: under walk `(NoSuchTypeHere, ZZ32) =>` takes `("s", 3)` and `(2.5, 3)`, where the chapter's grammar reads each element as a type | CONTESTED | implementation gap (checker) | `basic/expressions/typecase.tex`, "Typecase Expressions" | `ProjectFortress/tests/TypecaseTupleArmUndefinedNameBindsWalk.fss` | climb batch 33 rung D | siblings: R-959, R-964, R-498. The disambiguator spares only an element of a tuple arm from 'X is undefined.' and rewrites the arm into a pattern whose undefined names bind over `Any` (`compiler/disambiguator/TypeDisambiguator.java`, `forTypecaseClause`, `typeToPatternBinding`): the team's binding form, which `compiler_tests/Compiled7.PatternMatching.a.fss` uses (`AfterTypeChecking.test`). Unsettled: the grammar makes `(TypeList)` types, the note defers patterns to a proposal (`typecase.tex:15`), and no decision covers the form. Compiled, with an `Any` selector, the checker refuses the arm: 'The typecase clause, Pattern at ..., is unreachable.' Workaround: test `(String, ZZ32)`, then bind. |
+
+### Row 1350
+
+closed by 4068ffc2a
+
+| 1350 | the compiled checker refuses an object expression's field declared without a type, 'Cannot handle (LValue ...', where it types an object's from its initializer: `sz = a + b` in `object extends Sized ... end`; walk prints PASS | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/objects.tex`, "Field Declarations" | `ProjectFortress/compiler_tests/XXXObjectExpressionFieldWithoutType.test` | climb batch 39 rung K | siblings: 837. The object expression's case binds each field for its methods and later fields from the untyped lvalue (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Misc.scala:403-406` and `:416-418`, at d503b733f2), which `STypeEnv.extractNodeBindings` refuses. An object's field takes its initializer's type through `Thunker.typedFields`, R-837's repair, the way for these two sites. The code generator compiles no object expression, so the repaired check meets that wall next. Workaround: write the type. |
+
+### Row 746
+
+closed by 7e658f5af
+
+| 746 | walk's `if` takes a clause without a binding whose value is a `Just` or a `Nothing` of a trait named `Maybe` as true or false, where the chapter says such a clause "must be an expression of type Boolean"; every other value that is not a `Boolean` is refused | NEGATIVE-VERIFIED | implementation gap (walk) | `Specification/basic/expressions/if.tex`, "If Expressions" | `ProjectFortress/tests/maybeTest.fss` | climb batch 16 rung W | The reproducer asserts walk's reading, which departs from the chapter (`Specification/basic/expressions/if.tex:54`). `forIf` and `maybeType` test the names `Just`, `Nothing` and `Maybe` (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/Evaluator.java:595`, `:617-621`, at c124c6b65). The team's `maybeTest` and `naturalsTest` (their lines 21-22, at 5a68404fd) write `if` on a `Maybe`. The chapter's rule stands, as in the team's 2012 restart (`Documentation/Specification/Prose/Language/Expressions/if.tick:43`): a `Maybe` is tested by a binding, `if r <- b`, and the team's lines are respelled so. No gated test asserts the chapter's rule. |
+
+### Row 1040
+
+closed by 7e658f5af
+
+| 1040 | under walk a `catch` clause of `Exception`, in a `try` between an `exit` and its `label`, takes the exit: the clause's body runs and the label block goes on after the `try`; compiled, the exit passes the clause | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/expressions/label.tex`, "Label and Exit" | `ProjectFortress/tests/XXXExitThroughCatchWalk.fss` | climb batch 31 rung L | siblings: R-81. `leave(1)` of the test gives 101 for 1 and counts one catch. Walk's `try` offers an exit that passes it to the `catch` clauses as the library's object `LabelException`, an `UncheckedException` (`interpreter/evaluator/Evaluator.java:1453-1456`; `Library/FortressLibrary.fsi:1234`). The specification names no `LabelException`: an exit completes abruptly until its label takes it, and only `finally` clauses run on the way. Compiled, the exit is no `FException`, the only class a `try` catches (`compiler_tests/LabelExitCompiled`, `throughTry`). Workaround: keep the exit out of a `try` that catches `Exception`. |
+
+### Row 1042
+
+closed by 7e658f5af
+
+| 1042 | the paths differ on which evaluation of a `label` block an `exit` leaves where the block is evaluated again inside itself: compiled, the evaluation in which the exit's function was made; under walk, the innermost one running, matched by the label's name | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/expressions/label.tex`, "Label and Exit" | `ProjectFortress/compiler_tests/LabelEvaluationIdentityCompiled.test` | climb batch 31 rung L | siblings: R-81. A recursive `descend` whose body is `label here`: the function `fn () => exit here with 100`, made at depth 2 and called at depth 0, gives 102 compiled and 104 under walk. Walk's `forLabel` takes any exit of its name (`interpreter/evaluator/Evaluator.java:628-645`); `CodeGen.forLabel` gives each evaluation an identity. The specification scopes the target statically, and says that a label completes normally where its body completes abruptly with an exit whose target is its name, which the innermost evaluation's body does. The compiled answer stands, an exit leaving the evaluation in which it was made; the test asserts it. |
+
+### Row 12
+
+closed by 7e658f5af
+
+| 12 | under walk, an array literal's static arguments, the specification's `[[\T\] 1 2 3]`, parse but are ignored: bound without a type, `[[\RR64\] 1 2 3]` is the array of its elements' narrowest type, `ZZ32`; `[\T\ 1 2 3]`, not the specification's form, is an unmatched delimiter | NEGATIVE-VERIFIED | implementation gap (walk) | `Specification-1.0-frozen/basic/expressions/aggregate.tex:27`, "Aggregate Expressions" (`ArrayExpr ::= [ [StaticArgs] RectElements ]`) | none | ours | The form parses (`ProjectFortress/src/com/sun/fortress/parser/NoSpaceLiteral.rats:25-39`, `ExprFactory.addStaticArgsToArrayExpr`); walk's `forArrayElements` reads no static argument, and an untyped literal is built at its elements' meet (`Numerals.pasteDefault`, at d4dcc1e9b2 on wip/rung-walk-numeral-places): `a = [[\RR64\] 1 2 3]` then `a[0]` is the `ZZ32` 1, where it stopped, 'Can't infer element type for array construction', on the base. `[\ZZ32\ 1 2 3]` gives 'Unmatched delimiters "[\" and "]".' |
+
+### Row 770
+
+closed by 4fb4cbd29
+
+| 770 | the export section's note 2 says that a component trait's method without a body satisfies an api's method that is not `abstract` where each type its `comprises` clause lists defines it, against the export check, which rightly refuses `num(self): ZZ32` in `trait Q comprises { R }` | NEGATIVE-VERIFIED | implementation gap (specification) | `basic/components/source-code.tex`, "Export Statements" | `ProjectFortress/compiler_tests/XXXApiFunctionalMethodOfComprisedObject.test` | climb batch 17 rung C's skeptic | The refusal is the team's 2012 rule: `9f26d81d64` (Tristan King, "Bug fix: enforcement of abstract") made `equalMember` compare `abstract` (`ExportChecker.scala:1009-1020`, at 997e7f2ed6), which `AbstractDesugarer` puts on a bodiless method, and `aadfc4befe` wrote `abstract` in the api where the component's method had no body (`explorations/reviews/bodiless-export-636-archaeology-2026-12-08.md`, 3.1 and 4). The curator let it stand on 2026-12-08. Note 2 (`source-code.tex:461-467`, at 997e7f2ed6) is a 2009 `\note`, hidden in a release build. The test pins the right refusal, though its `XXX` name reads it as a gap. Workaround: `abstract` on the api's method. |
+
+### Row 987
+
+closed by cf04c3bed
+
+| 987 | on the compiled path the parallelism analyzer counts a call as worth a task by where its function is declared, not by its work: every call of a named function whose declaration starts above the call counts, a recursive call too, and a call of one declared below does not; by reading, not run | CONTESTED | implementation gap (codegen) | `basic/evaluation/parallelism.tex`, "Threads and Parallelism" | none | parallelism review; climb batch 30 rung P's skeptic | siblings: R-982, R-951. `ParallelismAnalyzer.forFnDeclDoFirst` adds a function's name to the compute-intensive set when the visit reaches its declaration; `forFnDeclOnly` removes the declaration's node, not the name, so no name leaves the set (`compiler/codegen/ParallelismAnalyzer.java:214-226` at d89fc0fda4). A call counts where its function's name is in the set (`:204-209`). A tuple, an operator or an argument tuple forks where two or more elements count (`:125-130`, `:186-192`). So two cheap calls fork, and two costly calls of functions declared later do not. The specification allows either. Its repair is due now; it is contested only as no run shows it. |
+
+### Row 987
+
+rewritten
+
+| 987 | on the compiled path the parallelism analyzer counts a call as worth a task by where its function is declared, not by its work: every call of a named … | FIXED | implementation gap (codegen) | `basic/evaluation/parallelism.tex`, "Threads and Parallelism" | none | parallelism review; climb batch 30 rung P's skeptic | fixed `cf04c3bed`; settled by the review queue's triage of 2026-12-08, item 501: the analyzer's two defects are fixed, a call counted by its function's work; its test is the unit-test class ProjectFortress/src/com/sun/fortress/compiler/codegen/ForkByWorkJUTest.java, which close does not take; a for loop and a reduction count as work since the rung's skeptic's d405ec5394; full text: history, R-987 |
