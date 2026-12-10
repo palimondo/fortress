@@ -183,7 +183,30 @@ The edit does not change the compiled checker, so the checker's time section doe
 
 ## 9. The compiled suite, microGPT under walk, the whole tracks
 
-RESULTS-PENDING
+**The compiled suite.** The list, written after the last edit of code, `tmp/rung-library-loaders-comprehension/suite-candidates.tsv`: 68 programs, each once under each library (decision 10). The run:
+
+    explorations/coordinator/tools/suite-compiled/run.sh tmp/rung-library-loaders-comprehension/suite-candidates.tsv - tmp/rung-library-loaders-comprehension/suite tmp/rung-library-loaders-comprehension/suite-out
+    LISTED	136	PASS 6	FAIL 130	LEAVES 0	GONE 0
+    tests/UnwrittenComprehensionDeclaredTypeWalk.fss	one	listed	PASS
+    tests/simpleBig.fss	one	listed	PASS
+
+Six pass under the one library and join `explorations/compile-ladder/gate/suite-compiled.tsv`, each under `one`: `tests/MappedArrayReverseWalk.fss`, `tests/UnwrittenComprehensionDeclaredTypeWalk.fss`, `tests/UnwrittenSequentialReductionWalk.fss`, `tests/bigEncloserCall.fss`, `tests/importBig.fss`, `tests/simpleBig.fss`. None passes under the prelude. Of the rest under the one library, 44 stop at a static error of their own and 18 at run time; among these, `AnyListElementTypeWalk` and `StringPieces` now compile and die at run, 'NoClassDefFoundError' and 'ClassCastException', walls of the code generator and the run time beyond this rung; and the programs that import `File` die at `FileSupport`'s first class ('NoClassDefFoundError: FileSupport$ReadStream', `NativeHelperReaderWalk`), since the suite's driver compiles a program without linking a library component outside the fourteen (its header, ledger R-1284), where `OneLibraryFileRead` links. No listed program of the gate's list is touched by this run: the gate's step 7 runs those.
+
+**MicroGPT under walk**, on the final library (`670f24f305` and later; C5's vocabulary without its two lines):
+
+    explorations/coordinator/tools/mg-run.sh <tree>/tmp/mg y
+    MicroGptAplQuick.txt: VERDICT: 7 PASS, 0 FAIL of 7 -- ALL PASS rc=0 secs=253
+    MicroGptFlatQuick.txt: VERDICT: 7 PASS, 0 FAIL of 7 -- ALL PASS rc=0 secs=241
+    MicroGptQuick.txt: VERDICT: 7 PASS, 0 FAIL of 7 -- ALL PASS rc=0 secs=233
+
+**The whole tracks**, on the final code (`ae9ccb91fe`; the later commits change `explorations/` only), one at a time:
+
+    ant testSystem
+    [junit] Tests run: 249, Failures: 0, Errors: 0, Skipped: 0   (and 246, 257, 253: 1,005 in four shards)
+    BUILD SUCCESSFUL
+    Total time: 13 minutes 21 seconds
+
+TRACKS-PENDING
 
 ## 10. What the specification settles, and sentences made false
 
