@@ -1,0 +1,10 @@
+component WitOprOther
+export Executable
+import NatReflect.{...}
+opr juxtaposition[\nat a, nat b\](x: N[\a\], y: N[\b\]): N[\a b\] = N[\a b\]
+run(): () = do
+    s: ZZ32 = 3
+    w = 2.0 s
+    println (if w = 6.0 then "PASS" else "FAIL" end)
+  end
+end

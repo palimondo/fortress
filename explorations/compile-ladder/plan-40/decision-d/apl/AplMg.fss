@@ -1,0 +1,41 @@
+(* AplMg -- the glue of the focused base, at sized types; see AplMg.fsi. *)
+component AplMg
+export AplMg
+import FlatArrays2.{...}
+import NatReflect.{...}
+
+witness[\nat n\](): N[\n\] = N[\n\]
+tally[\nat s\](v: Vector[\ZZ32,s\]): N[\s\] = N[\s\]
+(* the api gives the return type: written here, N[\a b\] stops every
+   juxtaposition under walk *)
+opr juxtaposition[\nat a, nat b\](x: N[\a\], y: N[\b\]) = N[\a b\]
+
+iota[\nat n\](_: N[\n\]): Vector[\ZZ32,n\] = tabulatedVector[\ZZ32,n\](fn (i: ZZ32): ZZ32 => i)
+
+ravel[\T extends { Number, MultiplicativeRing[\T\] }, nat r, nat c\](m: Matrix[\T,r,c\]): Vector[\T,r c\] =
+    tabulatedVector[\T,r c\](fn (i: ZZ32): T => m[i DIV c, i MOD c])
+
+cols[\nat r, nat c, nat k\](m: Matrix[\ZZ32,r,c\], ks: Vector[\ZZ32,k\]): Matrix[\ZZ32,r,k\] =
+    tabulatedMatrix[\ZZ32,r,k\](fn (i: ZZ32, j: ZZ32): ZZ32 => m[i, ks[j]])
+
+object Rows[\nat c\](base: Array[\ZZ32,(ZZ32,ZZ32)\]) end
+gather[\nat c, nat k\](m: Rows[\c\], ks: Vector[\ZZ32,k\]): Matrix[\ZZ32,k,c\] =
+    tabulatedMatrix[\ZZ32,k,c\](fn (i: ZZ32, j: ZZ32): ZZ32 => m.base[ks[i], j])
+
+gatherV[\nat k\](v: Array[\ZZ32,ZZ32\], ks: Vector[\ZZ32,k\]): Vector[\ZZ32,k\] =
+    tabulatedVector[\ZZ32,k\](fn (i: ZZ32): ZZ32 => v[ks[i]])
+
+outerGt[\nat s, nat k\](l: Vector[\ZZ32,s\], r: Vector[\ZZ32,k\]): Matrix[\RR64,s,k\] =
+    tabulatedMatrix[\RR64,s,k\](fn (i: ZZ32, j: ZZ32): RR64 => if l[i] > r[j] then 1.0 else 0.0 end)
+outerGe[\nat s, nat k\](l: Vector[\ZZ32,s\], r: Vector[\ZZ32,k\]): Matrix[\RR64,s,k\] =
+    tabulatedMatrix[\RR64,s,k\](fn (i: ZZ32, j: ZZ32): RR64 => if l[i] >= r[j] then 1.0 else 0.0 end)
+outerLt[\nat s, nat k\](l: Vector[\ZZ32,s\], r: Vector[\ZZ32,k\]): Matrix[\RR64,s,k\] =
+    tabulatedMatrix[\RR64,s,k\](fn (i: ZZ32, j: ZZ32): RR64 => if l[i] < r[j] then 1.0 else 0.0 end)
+
+cycle[\nat n, nat s\](_: N[\n\], v: Vector[\ZZ32,s\]): Vector[\ZZ32,n\] =
+    tabulatedVector[\ZZ32,n\](fn (i: ZZ32): ZZ32 => v[i MOD s])
+
+opr +[\T extends { Number, MultiplicativeRing[\T\] }, nat n\](y: T, x: Vector[\T,n\]): Vector[\T,n\] = x + y
+
+pow(b: RR64, e: ZZ32): RR64 = b^e
+end

@@ -1,0 +1,9 @@
+component WitFn
+export Executable
+import NatReflect.{...}
+prodW[\nat a, nat b\](x: N[\a\], y: N[\b\]): N[\a b\] = N[\a b\]
+run(): () = do
+    z = prodW(N[\2\], N[\3\])
+    println (if z.toZZ = 6 then "PASS" else "FAIL" end)
+  end
+end
