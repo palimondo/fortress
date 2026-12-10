@@ -1,0 +1,21 @@
+(* The declarations of the APL program's vocabulary and glue at arrays without sizes, beside the library's: each runs, the sized one where the run-time type is sized, its own forwarding body where it is not *)
+component OvVocabApl
+export Executable
+import FlatArrays2.{...}
+import AplMg.{...}
+run(): () = do
+    v: Array[\RR64,ZZ32\] = vec(8, fn (i: ZZ32): RR64 => 1.0 i)
+    w: Array[\RR64,ZZ32\] = v[0#4]
+    assert(v DOT v, 140.0, "DOT of a vector at run time, the library's")
+    assert(w DOT w, 14.0, "DOT of a subarray, the forwarding body")
+    assert((2.0 w)[3], 6.0, "a number times a subarray")
+    assert((w 2.0)[3], 6.0, "a subarray times a number")
+    ks: Array[\ZZ32,ZZ32\] = iota(4)
+    lt = outerLt(ks, ks)
+    assert(lt[1,2], 1.0, "outerLt at keys that are vectors at run time, the sized body")
+    sub = outerLt(ks[1#2], ks[0#3])
+    assert(sub[0,2], 1.0, "outerLt at subarray keys, the forwarding body")
+    assert(sub[1,0], 0.0, "outerLt at subarray keys, the forwarding body")
+    println("PASS")
+end
+end

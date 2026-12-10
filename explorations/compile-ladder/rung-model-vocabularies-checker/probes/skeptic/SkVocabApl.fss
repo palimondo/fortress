@@ -1,0 +1,38 @@
+(* the APL program's vocabulary under walk: rows, heads, unheads, plane, the rank-3 product, comparisons, SQRT and outerLt, at matrices, rank-3 arrays and subarrays *)
+component SkVocabApl
+import FlatArrays2.{...}
+import AplMg.{...}
+export Executable
+
+run(): () = do
+    m = mat(4, 6, fn (i: ZZ32, j: ZZ32): RR64 => (10 i + j) 1.0)
+    halve = fn (r: Array[\RR64,ZZ32\]): Array[\RR64,ZZ32\] => r / 2.0
+    r2 = rows(halve, m)
+    println("rows matrix " r2[3,5] " " r2[1,0])
+    t = heads(m, 2, 3, 2)
+    println("heads " t[0,1,1] " " t[5,1,0])
+    r3 = rows(halve, t)
+    println("rows rank3 " r3[5,1,0])
+    u = unheads(t, 3)
+    println("unheads " u[3,5] " " u[2,2])
+    pl = plane(t, 4)
+    println("plane " pl[1,1])
+    pr = t (transpose(t))
+    println("rank3 product " pr[0,0,1])
+    sm = m[(1,0)#(2,6)]
+    rs = rows(halve, sm)
+    println("rows sub " rs[1,5])
+    gt = m > 30.0
+    println("gt " gt[2,0] " " gt[3,1])
+    sq = SQRT (m / 100.0)
+    println("sqrt " sq[2,0])
+    ks = iota(4)
+    lt = outerLt(ks, ks)
+    println("outerLt " lt[1,2] " " lt[2,1])
+    sk = ks[1#3]
+    lts = outerLt(sk, sk)
+    println("outerLt sub " lts[0,2] " " lts[2,0])
+    println("DONE")
+  end
+
+end

@@ -1,0 +1,10 @@
+(* probe: a program's + over two arrays without sizes beside the library's AdditiveGroup + *)
+component OvLibraryPlus
+export Executable
+opr +[\I extends Index\](a: Array[\RR64,I\], b: Array[\RR64,I\]): Array[\RR64,I\] = a.ivmap[\RR64\](fn (i: I, e: RR64): RR64 => e + b[i])
+run(): () = do
+    v: Array[\RR64,ZZ32\] = array[\RR64\](3).fill(1.0)
+    w = v + v
+    println("PASS " w[0])
+end
+end
