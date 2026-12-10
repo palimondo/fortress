@@ -2542,6 +2542,10 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             if (!ot.isSome())
                 throw sayWhat(arg, "Missing type information for argument " + arg);
             Type t = ot.unwrap();
+            /* An overloaded name as a value has an intersection type, which no class names:
+               its task holds the closure at the arrow type that receives it (forFnRef). */
+            if (t instanceof IntersectionType && arg instanceof FnRef && domain_types.get(i) instanceof ArrowType)
+                t = domain_types.get(i);
             String tDesc = NamingCzar.jvmBoxedTypeDesc(t, component.getName());
             // Find free vars of arg
             List<VarCodeGen> freeVars = getFreeVars(arg);
