@@ -4,8 +4,9 @@
 
 The consequential items that stay after the triages of 2026-11-23 and 2026-12-08, grouped by the work on PLAN's road that needs his word, in PLAN's order; each line gives the question and its default, and the item's own text in (b) gives the other way, the cost, the home and its "Needed by" line. A landing files only its consequential items here, each with its "Needed by" line, and brings this section and its counts in line; its other defaults go to FACTS or the gap ledger (`coordinator/tools/record-landing/routing.md`).
 
-**Counts**, 28 open items, all consequential:
+**Counts**, 29 open items, all consequential:
 - Before climb batch 40's commit stage: 1.
+- Before climb batch 40's run 2: 1.
 - Before climb batch 40's walk rung: 1.
 - Before the checker rung that takes R-1348 and R-834: 1.
 - Before the switch-over: 5.
@@ -16,6 +17,9 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
 
 **Before climb batch 40's commit stage** (PLAN, "Where we stand", "Next.": the commit stage runs the walk check).
 - **649.** Each of the walk check's three quick programs timed against its own last run (P-30, P-29). Default: as P-30 reads, the three at once in less than two minutes.
+
+**Before climb batch 40's run 2** (its amendment after run 1's landing, `coordinator/CLIMB-BATCH-40.md`).
+- **653.** The loaders' `parseRow` line, `FlatData.fss:45` and `FlatData2.fss:48`, a model line under P-87 whose one-line diff waits for his word, or a line of the data component that a rung changes and lists (Q1 of climb batch 40). Default: a model line; the diff waits.
 
 **Before climb batch 40's walk rung** (PLAN, phase 4, "Beside the steps", "Walk": the rung that takes R-1387).
 - **539.** A rank-3 array literal's horizontal elements on the last index, as the triage answered, or on index 1, as the team's library and three team tests put them (R-1387). Default: the triage's answer.
@@ -136,7 +140,7 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
    - Home: `reviews/phase3-exit/judgement.md`, section 3.1, item 2; POSITIONS P-75; item 21; R-575
    - Needed by: the switch-over (PLAN, phase 4, "His answers needed before the switch-over"), with item 21, which the withdrawal settles.
 
-### Sizes and arrays (9)
+### Sizes and arrays (10)
 
 634. **When do the array design and the model's sized types come, now that the prelude's deletion comes last?** Decision D1 of PLAN's consolidation of 2026-12-07 (`process-engineering/plan-consolidation-2026-12-07/REPORT.md`). P-85 brings the array design's three questions back "after the switch-over", with decisions A (how an array of a number type gets its unboxed store, `RR64`'s `double[]` first) and B (where unboxed arithmetic happens); P-87 does the same for decision D, the sized types in the model's own text. Both were written when the switch-over was one step before phase 5. His decision of 2026-11-17 on item 512 (P-33) takes microGPT's slice first under the one library and puts the prelude's deletion last, so "after the switch-over" now reads two ways. The compiled ladder (`compile-ladder/plan-38/probes/ladder.md`) puts walls 7 and 9, the model's sizes, under decision D. Items 229, 230 and 37 hold the parts of the array design that wait.
    - Landed: nothing; PLAN keeps both decisions as written. No default on record.
@@ -198,6 +202,13 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
    - Its cost: Under the default, R-1410's repair in the checker. Under the other way, walk's reading and its test respelled. No line of microGPT changes either way.
    - Home: F-368; R-1410 and R-12; `compile-ladder/climb-batch-39d/RECORD.md`, "Items for the curator, and where each is in `PLAN.md`"; `reviews/batch-39d-review.md`, section 3; PLAN, "Climb batch 39d, listed for his review", H.worker.1 and H.skeptic.1
    - Needed by: no planned work; R-1410's repair waits for his answer (set by the landing workflow).
+
+653. **Is the loaders' `parseRow` line a model line under P-87, or a line of the data component that a rung may change?** C4's and the APL program's loaders, `explorations/run-c4/src/FlatData.fss:45` and `explorations/apl/mg/FlatData2.fss:48`, declare `parseRow[\nat s\](line: String, out: Vector[\RR64,s\], off: ZZ32): ZZ32`. The compiled checker refuses its four call sites, two in each loader, which pass the unsized `Array[\RR64,ZZ32\]` that the vocabulary's `zeros` answers; the body never reads `s`, and walk runs the calls. P-87 names the model, microGPT's three programs, and the vocabularies, and names the loaders neither way; the record calls them the data component (F-450, "vocabulary, loaders and model"). Climb batch 40's plan asked it as Q1.
+   - Landed: nothing; climb batch 40's run 1 launched on the default, and no rung edits either loader. Default: a model line; the one-line diff waits for his word, and the four sites stay refused by the checker.
+   - The other way: a line of the data component; a rung changes it to `parseRow(line: String, out: Array[\RR64,ZZ32\], off: ZZ32): ZZ32` and lists it as a point to report, and later loader lines go the same way.
+   - Its cost: no value changes either way. Under the default, an ask for each loader line that needs a fix; under the other way, the loaders leave P-87's diff-first rule.
+   - Home: `compile-ladder/plan-40/model-diff.md`, section 1; `coordinator/CLIMB-BATCH-40.md`, section 3, "Q1. The loaders' line".
+   - Needed by: climb batch 40's run 2, at its amendment after run 1's landing.
 
 ### The library's generators, strings and comparisons (1)
 
