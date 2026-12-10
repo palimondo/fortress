@@ -7377,16 +7377,16 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 
             Label do_ret = new Label();
             Label do_monitor_ret = new Label();
-            
-            
-            //debugging - catch exceptions thrown inside the monitor
-            Label debugTryStart = new Label();
-            Label debugTryEnd = new Label();
-            Label debugHandler = new Label();
-            mv.visitTryCatchBlock(debugTryStart, debugTryEnd, debugHandler, "java/lang/Throwable");
-            mv.visitLabel(debugTryStart);
-            //end debugging - more below    
-            
+
+            /* An exception thrown while the monitor is held leaves it: the handler exits the
+             * monitor and throws the exception again, so that it reaches the caller with its
+             * own class and message, as the handler that javac writes for a synchronized
+             * block does.  It keeps local 0, this, whose monitor it exits. */
+            Label monitorTryStart = new Label();
+            Label monitorTryEnd = new Label();
+            Label monitorHandler = new Label();
+            mv.visitTryCatchBlock(monitorTryStart, monitorTryEnd, monitorHandler, "java/lang/Throwable");
+
             // Double-checked locking.
             mv.visitVarInsn(ALOAD, 0);
             mv.visitFieldInsn(GETFIELD, rttiClassName, "initFlag", "Ljava/lang/Object;");
@@ -7394,6 +7394,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             
             mv.visitVarInsn(ALOAD, 0);
             mv.visitInsn(MONITORENTER);
+            mv.visitLabel(monitorTryStart);
 
             mv.visitVarInsn(ALOAD, 0);
             mv.visitFieldInsn(GETFIELD, rttiClassName, "initFlag", "Ljava/lang/Object;");
@@ -7424,28 +7425,22 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
            mv.visitVarInsn(ALOAD, 0);
            mv.visitFieldInsn(PUTFIELD, rttiClassName, "initFlag", "Ljava/lang/Object;");
            
-           //more debugging
-           mv.visitLabel(debugTryEnd);
-           Label debugPassCatch = new Label();
-           mv.visitJumpInsn(GOTO, debugPassCatch);
-           mv.visitLabel(debugHandler);
-           mv.visitFrame(Opcodes.F_SAME1, 0, null, 1, new Object[] {"java/lang/Throwable"});
-           mv.visitVarInsn(ASTORE, 0);
-           Label debugInternal = new Label();
-           mv.visitLabel(debugInternal);
-           mv.visitVarInsn(ALOAD, 0);
-           mv.visitMethodInsn(INVOKESTATIC, "com/sun/fortress/runtimeSystem/InstantiatingClassloader", "eep", "(Ljava/lang/Throwable;)V");
-           mv.visitLabel(debugPassCatch);
-           mv.visitFrame(Opcodes.F_SAME, 0, null, 0, null);
-           //end more debugging
-   
+           mv.visitLabel(monitorTryEnd);
            mv.visitLabel(do_monitor_ret);
 
            mv.visitVarInsn(ALOAD, 0);
            mv.visitInsn(MONITOREXIT);
            
            mv.visitLabel(do_ret);
-           voidEpilogue();
+           mv.visitInsn(RETURN);
+
+           // The exception, on the stack: exit the monitor, and throw it again.
+           mv.visitLabel(monitorHandler);
+           mv.visitVarInsn(ALOAD, 0);
+           mv.visitInsn(MONITOREXIT);
+           mv.visitInsn(ATHROW);
+           mv.visitMaxs(Naming.ignoredMaxsParameter, Naming.ignoredMaxsParameter);
+           mv.visitEnd();
         }
     
         /*
