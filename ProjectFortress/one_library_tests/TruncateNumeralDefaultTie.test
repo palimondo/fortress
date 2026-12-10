@@ -1,0 +1,5 @@
+# truncate(-2.5) and truncate(2.5) run RR64's truncate, compiled under the one library.
+tests=TruncateNumeralDefaultTie
+link
+run
+run_out_contains=PASS

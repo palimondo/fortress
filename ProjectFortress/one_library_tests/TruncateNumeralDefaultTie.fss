@@ -1,0 +1,11 @@
+(* A numeral that RR64's truncate and QQ's both take, neither more specific, runs the one that its default, RR64, fits (inference.tex, section "A Numeral Whose Conversions Tie"). *)
+component TruncateNumeralDefaultTie
+export Executable
+
+run(): () = do
+    assert(truncate(-2.5) = -2, "truncate(-2.5) is -2")
+    assert(truncate(2.5) = 2, "truncate(2.5) is 2")
+    println("PASS")
+end
+
+end
