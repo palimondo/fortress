@@ -1,0 +1,1194 @@
+<title>Arrays in Fortress</title>
+<meta name="claude:search" content="A long teaching page on arrays in the Fortress language: how an array is written, typed and stored, the chain from sized to unsized array types, the lowest index, array literals, and what the compiler and the class loader make of an array program in JVM bytecode. Small programs with their printed output, bytecode listings and a diagram of one array write. Reads like a technical primer or a compiler explainer.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="A teaching page for the curator, 17 November 2026, brought up to date on 10 December 2026: arrays in Fortress, written, typed and stored under walk; the sized and the unsized array types, the lowest index and the literal's static argument; then on the compiled path, from real bytecode on main: the classes the code generator writes and the class loader makes, what a[i] and a[i] := v compile to, where the boxes are, each way to unbox, why C4 and the APL program fail the compiled checker, and what still stands before the model compiles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root {
+  --bg: #f6f7f6; --surface: #ffffff; --fg: #1d2421; --muted: #5b6661; --rule: #d8dedb;
+  --accent: #1f6f5c; --code-bg: #eef1ef; --note-bg: #fbf4e4; --note-rule: #d9b45c;
+  --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #141917; --surface: #1b211f; --fg: #e3e8e5; --muted: #9aa6a0; --rule: #2d3632;
+  --accent: #6cc4a8; --code-bg: #222a27; --note-bg: #2a2518; --note-rule: #8a7333; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #141917; --surface: #1b211f; --fg: #e3e8e5; --muted: #9aa6a0; --rule: #2d3632;
+  --accent: #6cc4a8; --code-bg: #222a27; --note-bg: #2a2518; --note-rule: #8a7333; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.55; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 64px; }
+.page { max-width: 46rem; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+h1 { font-size: 1.9rem; line-height: 1.2; margin: 0; text-wrap: balance; }
+h2 { font-size: 1.35rem; margin: 0 0 .6rem; text-wrap: balance; }
+h3 { font-size: 1.08rem; margin: 1.3rem 0 .3rem; text-wrap: balance; }
+p { margin: 0 0 .8rem; }
+p, li { max-width: 65ch; }
+ul, ol { margin: 0 0 .9rem; padding-left: 1.2rem; }
+li { margin-bottom: .35rem; }
+li > ul, li > ol { margin: .35rem 0 .2rem; }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+code { font-family: var(--mono); font-size: .86em; background: var(--code-bg); padding: .08em .3em; border-radius: 3px; overflow-wrap: anywhere; }
+pre { font-family: var(--mono); font-size: .8rem; line-height: 1.45; background: var(--code-bg); padding: .55rem .7rem; border-radius: 4px; margin: .3rem 0 .9rem; overflow-x: auto; max-width: 100%; }
+pre code { background: none; padding: 0; font-size: inherit; overflow-wrap: normal; }
+pre.out { background: var(--surface); border: 1px solid var(--rule); }
+.cap { font-family: var(--mono); font-size: .74rem; color: var(--muted); margin: .2rem 0 .1rem; }
+strong { font-weight: 700; }
+
+header.masthead { display: flex; flex-direction: column; gap: .4rem; }
+.eyebrow { font-family: var(--mono); font-size: .78rem; color: var(--muted); letter-spacing: .02em; margin: 0; }
+.standfirst { color: var(--muted); margin: 0; }
+
+nav.parts { border-top: 1px solid var(--rule); padding-top: 14px; }
+nav.parts h2 { font-size: 1rem; margin: 0 0 .3rem; }
+nav.parts ol { columns: 2 16rem; margin: 0; }
+nav.parts li { break-inside: avoid; }
+
+section.part { border-top: 1px solid var(--rule); padding-top: 18px; min-width: 0; }
+section.part h2 .num { display: block; font-family: var(--mono); font-size: .78rem; font-weight: 400; color: var(--muted); letter-spacing: .02em; }
+
+.sources { font-size: .85rem; color: var(--muted); border-top: 1px dashed var(--rule); padding-top: .6rem; margin-top: 1rem; }
+.sources .label { font-weight: 700; display: block; margin-bottom: .25rem; }
+.sources ol { padding-left: 1.5rem; margin: 0; }
+.sources li { margin-bottom: .3rem; max-width: none; }
+.sources code { background: none; padding: 0; }
+
+footer.colophon { border-top: 1px solid var(--rule); padding-top: 12px; font-size: .88rem; color: var(--muted); }
+button.sel { font-family: var(--mono); font-size: .72rem; font-weight: 600; color: var(--accent); background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; padding: .2em .6em; margin-left: .6rem; vertical-align: .15em; cursor: pointer; -webkit-user-select: none; user-select: none; }
+button.sel::before { content: "Select"; }
+button.sel:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+header.parthead { border-top: 2px solid var(--accent); padding-top: 16px; margin-top: 8px; }
+header.parthead .eyebrow { margin: 0 0 .2rem; }
+header.parthead h2 { font-size: 1.55rem; margin: 0; }
+header.parthead p.lede { color: var(--muted); margin: .4rem 0 0; }
+nav.parts p.navpart { font-family: var(--mono); font-size: .76rem; color: var(--muted); margin: .7rem 0 .2rem; }
+section.part h3:first-of-type { margin-top: .4rem; }
+figure.fig { margin: .4rem 0 1rem; max-width: 26rem; }
+figure.fig svg { display: block; width: 100%; height: auto; }
+figure.fig figcaption { font-size: .85rem; color: var(--muted); margin-top: .4rem; max-width: 65ch; }
+.fig .bx { fill: var(--surface); stroke: var(--rule); stroke-width: 1; }
+.fig .bx.dash { stroke-dasharray: 4 3; fill: var(--code-bg); }
+.fig .bar-f { fill: var(--accent); }
+.fig .bar-g { fill: var(--note-rule); }
+.fig .bar-j { fill: var(--muted); }
+.fig .t1 { fill: var(--fg); font-family: var(--body); font-size: 12.5px; font-weight: 700; }
+.fig .t2 { fill: var(--muted); font-family: var(--mono); font-size: 10.5px; }
+.fig .t3 { fill: var(--muted); font-family: var(--body); font-size: 11px; }
+.fig .ar { stroke: var(--accent); stroke-width: 1.5; fill: none; }
+.fig .ah { fill: var(--accent); }
+li > pre { margin: .35rem 0 .5rem; }
+</style>
+
+<div class="page">
+<header class="masthead">
+<p class="eyebrow">Fortress revival &middot; a teaching page &middot; 17 November 2026, brought up to date 10 December 2026</p>
+<h1>Arrays in Fortress</h1>
+<p class="standfirst">You asked how arrays work, and mainly how they’ll run on the compiled path. Today you asked four more questions, and the page answers them first: what <code>Array</code>, <code>Array1</code> and <code>Vector</code> are against each other; what the lowest index of an array type does; what a literal’s written static argument means; and why C4 and the APL program fail the compiled checker where C5 passes. Part 1 teaches the language and the interpreter, from small programs run under walk. Part 2 follows array programs into JVM bytecode, compiled on <code>main</code> against the one library, and from that bytecode to the design. Each program on the page ran today, on today’s tree, and its output is shown as it printed.</p>
+</header>
+
+<nav class="parts" aria-label="Sections">
+<h2>Sections</h2>
+<ol start="1">
+<li><a href="#s1">The short answers</a></li>
+<li><a href="#s2">What changed since 18 November</a></li>
+</ol>
+<p class="navpart">Part 1. The language and the interpreter</p>
+<ol start="3">
+<li><a href="#s3">An array, written and typed</a></li>
+<li><a href="#s4">The syntax is the language’s, the types are the library’s</a></li>
+<li><a href="#s5"><code>Array</code>, <code>Array1</code> and <code>Vector</code>: which way a value passes</a></li>
+<li><a href="#s6">The lowest index</a></li>
+<li><a href="#s7">A literal’s written static argument, and its declared type</a></li>
+<li><a href="#s8">How the sizes ride in the type</a></li>
+<li><a href="#s9">Where the elements live today</a></li>
+</ol>
+<p class="navpart">Part 2. The compiled path</p>
+<ol start="10">
+<li><a href="#s10">Why C4 and the APL program fail the compiled checker, and C5 passes</a></li>
+<li><a href="#s11">What the compiler makes of an array program</a></li>
+<li><a href="#s12"><code>a[i]</code> and <code>a[i] := v</code>, layer by layer</a></li>
+<li><a href="#s13">Where the boxes are made, and where the JIT removes them</a></li>
+<li><a href="#s14">What the rehearsal timed, and why its loop was slow</a></li>
+<li><a href="#s15">The ways to an unboxed store, and to unboxed arithmetic</a></li>
+<li><a href="#s16">What runs compiled on <code>main</code>, and what still stops</a></li>
+<li><a href="#s17">The transaction checks</a></li>
+</ol>
+<p class="navpart">Closing. Your decisions, and the reports to read</p>
+<ol start="18">
+<li><a href="#s18">Your design questions</a></li>
+<li><a href="#s19">The deeper reports</a></li>
+</ol>
+</nav>
+
+<section id="s1" class="part">
+<h2><span class="num">1</span>The short answers</h2>
+
+<h3><code>Array</code>, <code>Array1</code> and <code>Vector</code></h3>
+<ul>
+<li><code>Array[\RR64, ZZ32\]</code> is an array of <code>RR64</code> indexed by a <code>ZZ32</code>. Its type holds no size and no lowest index.</li>
+<li><code>Array1[\RR64, 0, 16\]</code>, short form <code>RR64[16]</code>, is a one-dimensional array whose type holds its lowest index, 0, and its size, 16. It has no arithmetic.</li>
+<li><code>Vector[\RR64, 16\]</code> is an <code>Array1[\RR64, 0, 16\]</code> with arithmetic: <code>+</code>, <code>-</code>, <code>DOT</code> and the products with a matrix.</li>
+<li>The chain: <code>Vector[\RR64,16\]</code> extends <code>Array1[\RR64,0,16\]</code>, which extends <code>Array[\RR64,ZZ32\]</code>. A value passes toward the unsized end, never back: a vector goes where an <code>Array1</code> or an <code>Array</code> is asked, and an <code>Array</code> does not go where an <code>Array1</code> or a vector is asked.</li>
+<li>Walk decides by the value as it runs, and every <code>RR64</code> array that the library makes is a vector when it runs. So walk runs <code>x DOT x</code> for an <code>x</code> declared <code>RR64[3]</code> or <code>Array[\RR64,ZZ32\]</code>. The compiled checker decides by the declared type, and refuses both (section 5).</li>
+</ul>
+
+<h3>The lowest index</h3>
+<ul>
+<li>It is the index of the first element, written in the type: the 0 of <code>Array1[\RR64,0,16\]</code>. A vector’s is always 0. An <code>Array</code> has none in its type.</li>
+<li>It comes into play in three places: the bounds check, which subtracts it from the index; the views, <code>subarray</code> with a lowest index in its static arguments and <code>shift</code> with one known only as the program runs; and the printed form, <code>[1#4]</code> for 4 elements from index 1.</li>
+<li>A literal starts at 0 in every dimension. So <code>a: Array1[\RR64,1,3\] = [10 20 30]</code> is refused on both paths (section 6).</li>
+</ul>
+
+<h3>A literal’s written static argument</h3>
+<ul>
+<li><code>x: RR64[3] = [1 2 3]</code>: the declared type gives the element type, and the numerals convert to <code>RR64</code>.</li>
+<li><code>[[\RR64\] 1 2 3]</code>: the literal names its own element type, with no declared type. Walk builds it. The compiled checker refuses it today: it reads the static arguments as the whole type’s list.</li>
+<li>Your rule: a literal may write its element type alone, or the array type’s whole list where the list matches the literal, as <code>[[\RR64, 0, 3\] 1 2 3]</code>. Run 2 of climb batch 40 builds the whole list on both paths; today walk refuses it.</li>
+<li>A literal with no declared type and no static argument, <code>[1 2 3]</code>, is now built: its elements meet at the narrowest type that holds them, here <code>ZZ32</code>.</li>
+<li>At rank 3, your rule takes the team’s layout: index 0 is the row, index 1 the position along the row, index 2 the plane (section 7).</li>
+</ul>
+
+<h3>Why C4 and the APL program fail the checker, and C5 passes</h3>
+<ul>
+<li>C4 and the APL program keep their arrays unsized: <code>zeros(n)</code> answers an <code>Array[\RR64,ZZ32\]</code>. The library declares <code>DOT</code>, <code>+</code>, <code>-</code> and the products at <code>Vector</code> and <code>Matrix</code> only. So the checker refuses <code>x DOT x</code> and <code>dy - y ((y DOT dy) / |y|)</code> on them. C5 writes every size in its types, as <code>Vector⟦RR64,s⟧</code>, so the checker finds every operation.</li>
+<li>Climb batch 40’s run 1, landed today, took the record’s default: the vocabularies declare 18 operations at the unsized types, each passing the work to the library’s sized one, as <code>DOT</code> of two unsized arrays. The vocabularies have no checker error left. C4 went from 41 places to 2 and 3 stopped declarations, the APL program from 52 to 3 and 2.</li>
+<li>Five places stay, in the models’ own lines: <code>+</code>, <code>-</code> and <code>×</code> between two unsized arrays. The overloading rules refuse any declaration of them beside the library’s own <code>+</code> and <code>×</code>. Only sized types in the models clear them: your decision D.</li>
+<li>A probe wrote C4 with sizes, as the static parameters of one generic object: the checker finds 0 errors, and walk gives C4’s values exactly. When decision D comes is your open question (section 10).</li>
+</ul>
+
+<h3>The compiled path</h3>
+<ul>
+<li><strong>Array programs now run compiled on <code>main</code>, without hacks</strong>, with <code>FORTRESS_LIBRARY=one</code> and the JVM’s verifier on: the smallest array program printed <code>a[5] = 25</code>, the dot program <code>dot = 499500.0</code>, and a 2-by-2 matrix product printed walk’s numbers. 45 of the compiled ladder’s 53 microGPT-shaped programs run as written.</li>
+<li><strong>The compiler makes the library’s arrays as it makes any library code.</strong> Each generic trait and object becomes one template class. The class loader makes the class of each instance, such as <code>__DefaultVector⟦FRR64,1000⟧</code>, the first time a program uses it, with the sizes in its name. Where a body reads a size, the loader writes in the number.</li>
+<li><strong><code>a[i] := v</code> is 11 calls deep.</strong> The subscript operator, a bounds check against the size, the vector, the primitive array, the store’s trait, a generated wrapper, a Java helper, and the Java store, which asks whether a transaction is open. A read adds a cast.</li>
+<li><strong>Each element is a box in an <code>Object[]</code>:</strong> an object of the one library’s class <code>RR64</code>, which holds one <code>double</code>. The JIT can remove a temporary box where it inlines the whole chain down to it. It can’t remove an element’s box, or the box assigned to a mutable variable each iteration.</li>
+<li><strong>Five ways on file give a number array an unboxed store, and three say where the arithmetic runs on bare doubles.</strong> Only the class loader’s way, the team’s direction, changes no library line, and nothing of it exists.</li>
+<li><strong>Still not compiled:</strong> an array literal, and the printing of a whole array, which dies (section 16).</li>
+<li><strong>The only timing is still the rehearsal’s:</strong> its loop ran about 100 times slower than Java. Boxing explains 6 to 7 of that. Nothing was timed since.</li>
+</ul>
+<div class="sources"><span class="label">References</span>
+<ol type="1">
+<li>The types, the lowest index and the literals: sections 5, 6 and 7, each with its programs and its references.</li>
+<li>C4, the APL program and C5 under the checker: section 10; <a href="https://github.com/palimondo/fortress/blob/main/explorations/compile-ladder/rung-model-vocabularies-checker/REPORT.md">rung M’s report</a>; <a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/batch-40-review.md">batch-40-review.md</a>, “For the curator”.</li>
+<li>The compiled path: sections 11 to 17, from the compiler’s output in this page’s worktree on <code>eaf3b4ebc5</code>.</li>
+</ol>
+</div>
+</section>
+
+<section id="s2" class="part">
+<h2><span class="num">2</span>What changed since 18 November</h2>
+<p>One line for each change that this page reflects. The old page described a compiled path that ran arrays only in a scratch tree with hacks.</p>
+<ol type="1">
+<li>The one library’s 14 components compile to bytecode on <code>main</code>, and the code generator refuses none of their declarations.</li>
+<li>Programs compiled against the one library run, with the JVM’s verifier on. Every wall that the old section 11 listed is fixed.</li>
+<li>The store’s carrier, the Java class that holds the Java store as a Fortress value, is on <code>main</code>. The rehearsal had it only as a hack.</li>
+<li>The one library’s seven number types are value objects. A box of an <code>RR64</code> is an object of the library’s class <code>RR64</code>, which extends the hand-written <code>FRR64</code>.</li>
+<li>Matrices, the library’s <code>DOT</code>, the matrix products and rank-3 arrays run compiled.</li>
+<li>A size known only as the program runs, as in <code>array[\RR64\](n)</code>, now runs compiled. The old page said it failed the JVM’s verification.</li>
+<li>Sizes that are a generic object’s static parameters, or arithmetic on them, run compiled.</li>
+<li>45 of the 53 microGPT-shaped programs of the compiled ladder run compiled as written, against 8 before climb batch 39. The forward step prints walk’s loss.</li>
+<li>Walk builds a literal with no declared type. Its elements meet at the narrowest type that holds them, by your rule on numerals.</li>
+<li>A literal’s written static argument has your rule: the element type alone, or the whole matching list.</li>
+<li>A rank-3 literal’s layout has your rule: the team’s.</li>
+<li>The compiled checker types a literal of numerals at its declared element type. The code generator still compiles no literal.</li>
+<li>A mutable local that no closure, local function or task names no longer asks whether a transaction is open, on both paths: your rule.</li>
+<li>C4’s and the APL program’s vocabularies pass the checker. Five model places wait for decision D, which is your open question.</li>
+<li>Found today: printing a whole array on the compiled path dies.</li>
+</ol>
+<div class="sources"><span class="label">References</span>
+<ol type="1">
+<li>FACTS F-396, F-34; <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/PLAN.md">PLAN.md</a>, “Where we stand”, “Runs.”.</li>
+<li>Gap ledger rows 874, 993, 1062, 1076 and 1078, each fixed; this page’s runs, sections 11 and 16.</li>
+<li><a href="https://github.com/palimondo/fortress/blob/main/ProjectFortress/src-one/com/sun/fortress/compiler/runtimeValues/FJavaArrayStore.java">FJavaArrayStore.java</a>, in <code>src-one</code>; FACTS F-396.</li>
+<li>POSITIONS P-178; FACTS F-388 and F-396; <a href="https://github.com/palimondo/fortress/blob/main/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FRR64.java#L30-L45">FRR64.java</a>, lines 30 to 45.</li>
+<li><a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/PLAN.md">PLAN.md</a>, “Runs.”: <code>OneLibraryRunMatrixSizes</code>, <code>OneLibraryRunMatrixRead</code>, <code>OneLibraryRunRankThreeArray</code>, <code>OneLibraryRunVectorSum</code>.</li>
+<li>FACTS F-456 and F-129; <code>one_library_tests/OneLibraryRunArrayRunTimeSize</code>.</li>
+<li>FACTS F-451.</li>
+<li><a href="https://github.com/palimondo/fortress/blob/main/explorations/compile-ladder/plan-39/probes/ladder-after-run-4.md">ladder-after-run-4.md</a>; before: <code>compile-ladder/plan-38/probes/ladder.md</code>. A ladder run after climb batch 40’s run 1 was running as this page was written.</li>
+<li>FACTS F-368; POSITIONS P-173; gap ledger row 49, fixed.</li>
+<li>POSITIONS P-185; gap ledger row 1410.</li>
+<li>POSITIONS P-184; gap ledger row 1387, retired.</li>
+<li>FACTS F-448; gap ledger row 1245.</li>
+<li>POSITIONS P-183; FACTS F-460.</li>
+<li>FACTS F-58, F-478 and F-479; review-queue item 634.</li>
+<li>Section 16, <code>PrintVec</code>.</li>
+</ol>
+</div>
+</section>
+
+<header class="parthead" id="part1">
+<p class="eyebrow">Part 1</p>
+<h2>The language and the interpreter</h2>
+<p class="lede">Small programs run under walk, the interpreter: what an array is, in the language and in the library. Where the compiled checker reads a program otherwise, the page says so and shows its words.</p>
+</header>
+
+<section id="s3" class="part">
+<h2><span class="num">3</span>An array, written and typed</h2>
+<p>Start from the specification’s example, with a few lines added. <code>typecase</code> takes the first arm whose type matches the value as it runs, like Swift’s <code>switch</code> with <code>case is T</code>.</p>
+<pre><code>A: ZZ32[3,3] = [1 2 3; 4 5 6; 7 8 9]
+println(&quot;A[1,0] = &quot; A[1,0])
+println(&quot;|A| = &quot; |A|)
+v: RR64[3] = [1.0 2.0 3.0]
+println(&quot;v DOT v = &quot; (v DOT v))
+typecase v of
+  Vector[\RR64,3\] =&gt; println(&quot;v is a Vector[\\RR64,3\\]&quot;)
+  else =&gt; println(&quot;v is no vector&quot;)
+end
+s: String[2] = [&quot;ab&quot; &quot;cd&quot;]
+typecase s of
+  AnyVector =&gt; println(&quot;s is a vector&quot;)
+  Array1[\String,0,2\] =&gt; println(&quot;s is an Array1[\\String,0,2\\], no vector&quot;)
+  else =&gt; println(&quot;s is something else&quot;)
+end</code></pre>
+<p class="cap">Under walk, it printed:</p>
+<pre class="out"><code>A[1,0] = 4
+|A| = 9
+v DOT v = 14.0
+v is a Vector[\RR64,3\]
+s is an Array1[\String,0,2\], no vector</code></pre>
+<ul>
+<li>Spaces separate the elements of a row. A semicolon or a new line separates rows, and two semicolons separate the planes of a 3-dimensional array.</li>
+<li><code>ZZ32[3,3]</code> is the specification’s short form for <code>Array2[\ZZ32, 0, 3, 0, 3\]</code>: for each dimension, a lowest index, 0, and a size, 3. That’s the notation on the number type that you saw.</li>
+<li><code>A[1,0]</code> is row 1, column 0, counted from 0.</li>
+<li>One literal syntax gave a matrix, a <code>Vector</code> and a plain <code>Array1</code>. The library’s factory decides, by testing the element type against the eight number types.</li>
+<li><code>v DOT v</code> runs because <code>v</code> is a vector as the program runs. Its declared type, <code>RR64[3]</code>, is only an <code>Array1</code>. The compiled checker refuses the line: “Could not check call to operator DOT”. Section 5 shows why.</li>
+<li>The overview’s <code>RR^3</code>, a vector of 3, isn’t built. Walk reads it as a type of its own. Today <code>v: RR64^3 = [1.0 2.0 3.0]</code> bound, and the <code>println(v)</code> after it stopped: “Couldn’t figure out Matrix [\RR64\]^(3) &lt;: Object”.</li>
+</ul>
+<div class="sources"><span class="label">References</span>
+<ol type="1">
+<li>The literal, its type and the short form: <a href="https://github.com/palimondo/fortress/blob/main/Specification/basic/expressions/aggregate.tex#L117-L170">aggregate.tex</a>, lines 117 to 170; the example, <a href="https://github.com/palimondo/fortress/blob/main/SpecData/examples/basic/Expr.Array.a.fss">Expr.Array.a.fss</a>.</li>
+<li><code>T^n</code>: <a href="https://github.com/palimondo/fortress/blob/main/Specification/preliminaries/overview.tex#L741-L790">overview.tex</a>, lines 741 to 790 and 1047 to 1057; gap ledger row 24. The stopped <code>println</code> is a shape that the row doesn’t name.</li>
+<li>The factory’s test: <a href="https://github.com/palimondo/fortress/blob/main/Library/FortressLibrary.fss#L2853-L2867">FortressLibrary.fss</a>, lines 2853 to 2867; FACTS F-229.</li>
+<li>The runs: <code>Literal.fss</code> and <code>Power.fss</code>, by <code>bin/fortress</code>; the checker’s refusal, <code>FORTRESS_LIBRARY=one bin/fortress typecheck Literal.fss</code>, at <code>Literal.fss:9:25</code>. Every run of this page was in a worktree seeded from the base build at <code>eaf3b4ebc5</code>, climb batch 40’s run 1 as landed.</li>
+</ol>
+</div>
+</section>
+
+<section id="s4" class="part">
+<h2><span class="num">4</span>The syntax is the language’s, the types are the library’s</h2>
+<p>You took the array types for library types, and the literals for built-in syntax. Both are right. The language, its parser and walk, give:</p>
+<ul>
+<li>the literal, <code>[1 2 3; 4 5 6]</code>, and the short form <code>T[n, m]</code>;</li>
+<li>the subscript forms <code>a[i]</code>, <code>a[i, j]</code> and <code>a[i] := v</code>;</li>
+<li>static parameters, <code>[\T, nat n\]</code>, where <code>nat</code> marks a size that the type carries.</li>
+</ul>
+<p>The library gives:</p>
+<ul>
+<li><code>Array[\E, I\]</code>, with no size in its type. <code>I</code> is the index type: <code>ZZ32</code>, or a pair for rank 2.</li>
+<li><code>Array1[\T, nat b0, nat s0\]</code>, <code>Array2</code> and <code>Array3</code>, with a lowest index and a size for each dimension.</li>
+<li><code>Vector</code> and <code>Matrix</code>, for numbers only, with their arithmetic.</li>
+<li>the factories <code>array1[\T, n\]()</code>, <code>vector</code>, <code>matrix</code>, and <code>array[\T\](n)</code> for a size known only when the program runs.</li>
+<li>the subscript itself: <code>a[i]</code> calls the operator <code>opr[i:I]:E = get(offset(i))</code>, as Swift’s <code>a[i]</code> calls the type’s <code>subscript</code>.</li>
+</ul>
+<p>They meet at two names that walk knows: <code>Array</code> plus the rank, and <code>__builtinFactory</code> plus the rank. For <code>[1 2 3]</code> at a declared type, walk calls <code>__builtinFactory1[\ZZ32, 0, 3\]()</code> and copies the elements in. A literal with no declared type is built the same way, at the type at which its elements meet (section 7).</p>
+<p><code>Array1</code> isn’t in a component that you import, as <code>List</code> is. It’s in <code>FortressLibrary</code>, which every program sees.</p>
+<p>In your frames: Swift’s <code>[Double]</code> is short for the standard library’s <code>Array&lt;Double&gt;</code>. <code>RR64[3]</code> is short for the library’s <code>Array1[\RR64,0,3\]</code>, with the size in the type. Scala’s compiler makes <code>Array[Double]</code> a JVM <code>double[]</code>. Fortress has no such special case yet.</p>
+<div class="sources"><span class="label">References</span>
+<ol type="1">
+<li>The types and factories: <a href="https://github.com/palimondo/fortress/blob/main/Library/FortressLibrary.fsi#L1547-L1637">FortressLibrary.fsi</a>, lines 1547 to 1637, 1714 to 1816, 1905 and 1975; the subscript: <a href="https://github.com/palimondo/fortress/blob/main/Library/FortressLibrary.fss#L2393">FortressLibrary.fss</a>, line 2393.</li>
+<li>The two names: <a href="https://github.com/palimondo/fortress/blob/main/ProjectFortress/src/com/sun/fortress/compiler/WellKnownNames.java#L30-L35">WellKnownNames.java</a>, lines 30 to 35; <a href="https://github.com/palimondo/fortress/blob/main/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/LHSEvaluator.java#L183-L218">LHSEvaluator.java</a>, lines 183 to 218; the library’s word “enshrined”, <a href="https://github.com/palimondo/fortress/blob/main/Library/FortressLibrary.fsi#L1798-L1805">FortressLibrary.fsi</a>, lines 1798 to 1805.</li>
+<li>A literal with no declared type: FACTS F-368; gap ledger row 49, fixed. <code>FortressLibrary</code> as the prelude: POSITIONS P-37.</li>
+</ol>
+</div>
+</section>
+
+<section id="s5" class="part">
+<h2><span class="num">5</span><code>Array</code>, <code>Array1</code> and <code>Vector</code>: which way a value passes</h2>
+<p>The library declares three one-dimensional array types, each extending the next:</p>
+<figure class="fig">
+<svg viewBox="0 0 360 236" role="img" aria-labelledby="figC-t figC-d" xmlns="http://www.w3.org/2000/svg">
+<title id="figC-t">The chain of array types</title>
+<desc id="figC-d">Three boxes stacked from top to bottom, with an arrow marked extends between each. Top: Vector of RR64 and 16, which has a size, the lowest index 0, and arithmetic. Middle: Array1 of RR64, 0 and 16, short form RR64[16], which has a size and a lowest index and no arithmetic. Bottom: Array of RR64 and ZZ32, which has only an index type.</desc>
+<defs><marker id="figC-ah" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path class="ah" d="M0,0 L8,4 L0,8 z"/></marker></defs>
+<g transform="translate(0,6)">
+<rect class="bx" x="6" y="0" width="348" height="52" rx="5"/><rect class="bar-f" x="6" y="0" width="6" height="52" rx="2"/>
+<text class="t1" x="20" y="21">Vector[\RR64,16\]</text>
+<text class="t2" x="20" y="40">size 16, lowest index 0, + - DOT, products</text>
+</g>
+<g transform="translate(0,90)">
+<rect class="bx" x="6" y="0" width="348" height="52" rx="5"/><rect class="bar-g" x="6" y="0" width="6" height="52" rx="2"/>
+<text class="t1" x="20" y="21">Array1[\RR64,0,16\], short form RR64[16]</text>
+<text class="t2" x="20" y="40">size 16, lowest index 0, no arithmetic</text>
+</g>
+<g transform="translate(0,174)">
+<rect class="bx dash" x="6" y="0" width="348" height="52" rx="5"/><rect class="bar-j" x="6" y="0" width="6" height="52" rx="2"/>
+<text class="t1" x="20" y="21">Array[\RR64,ZZ32\]</text>
+<text class="t2" x="20" y="40">index type only: no size, no lowest index</text>
+</g>
+<path class="ar" d="M180 60 V92" marker-end="url(#figC-ah)"/>
+<text class="t3" x="190" y="80">extends</text>
+<path class="ar" d="M180 144 V176" marker-end="url(#figC-ah)"/>
+<text class="t3" x="190" y="164">extends</text>
+</svg>
+<figcaption>Each type extends the one below it. A value goes where its own type or a type below it is asked, never where a type above it is asked.</figcaption>
+</figure>
+<ul>
+<li><code>Array[\E, I\]</code>: <code>E</code> is the element type and <code>I</code> the index type. It holds <code>get</code>, <code>put</code>, the subscripts, <code>map</code> and the views. Its type says nothing of a size.</li>
+<li><code>Array1[\T, nat b0, nat s0\]</code>: <code>b0</code> is the lowest index and <code>s0</code> the size, each a <code>nat</code>, a size that the type carries. Its index type is <code>ZZ32</code>. <code>RR64[16]</code> is short for <code>Array1[\RR64,0,16\]</code>.</li>
+<li><code>Vector[\T, nat s0\]</code> extends <code>Array1[\T,0,s0\]</code>, so its lowest index is always 0. Only <code>Vector</code> and <code>Matrix</code> have an algebra: <code>+</code> and <code>-</code> between two vectors of one size, and the library’s <code>DOT</code> and products, which name a shared size once. <code>T</code> must be a number type.</li>
+</ul>
+<p>A program with three functions, one at each type, and a value of each type:</p>
+<pre><code>count(a: Array[\RR64,ZZ32\]): ZZ32 = |a|
+first(a: RR64[3]): RR64 = a[0]
+selfDot(v: Vector[\RR64,3\]): RR64 = v DOT v
+
+run(): () = do
+  v: Vector[\RR64,3\] = vector[\RR64,3\](2.0)
+  println(&quot;v: count &quot; count(v) &quot;, first &quot; first(v) &quot;, selfDot &quot; selfDot(v))
+  w: RR64[3] = array1[\RR64,3\](2.0)
+  println(&quot;w: count &quot; count(w) &quot;, first &quot; first(w))
+  u: Array[\RR64,ZZ32\] = array[\RR64\](3).fill(2.0)
+  println(&quot;u: count &quot; count(u))
+  println(&quot;the values as they run: &quot; v.ilkName &quot;, &quot; w.ilkName &quot;, &quot; u.ilkName)
+end</code></pre>
+<p class="cap">Under walk, and compiled against the one library, it printed the same:</p>
+<pre class="out"><code>v: count 3, first 2.0, selfDot 12.0
+w: count 3, first 2.0
+u: count 3
+the values as they run: __DefaultVector[\RR64,3\], __DefaultVector[\RR64,3\], __DefaultVector[\RR64,3\]</code></pre>
+<p>Each call passes a value toward the unsized end, so the compiled checker accepts all of them. <code>ilkName</code> names a value’s type as it runs: all three values are the library’s vector object, whatever their declared type, because the factories make a vector for each number type.</p>
+<p>Now the other way: a declared <code>RR64[3]</code> where a vector is asked, and a declared <code>Array</code> where an <code>RR64[3]</code> is asked. <code>w[#]</code> is a view of all of <code>w</code>.</p>
+<pre><code>w: RR64[3] = array1[\RR64,3\](2.0)
+u: Array[\RR64,ZZ32\] = array[\RR64\](3).fill(2.0)
+println(&quot;selfDot(w) = &quot; selfDot(w) &quot;, first(u) = &quot; first(u))
+view = w[#]
+println(&quot;w[#] as it runs: &quot; view.ilkName)
+println(&quot;selfDot(w[#]) = &quot; selfDot(view))</code></pre>
+<p class="cap">Under walk, it printed (the error shortened):</p>
+<pre class="out"><code>selfDot(w) = 12.0, first(u) = 2.0
+w[#] as it runs: __SimpleSubArray1[\RR64,0,3,0,3\]
+ChainBack.fss:13:30-41:
+Unification error: Closure/Constructor for selfDot param 1 (v:Vector[\RR64,3\]) got arg __SimpleSubArray1[\RR64,0,3,0,3\] ...</code></pre>
+<p class="cap">The compiled checker, <code>FORTRESS_LIBRARY=one bin/fortress typecheck</code>, said:</p>
+<pre class="out"><code>ChainBack.fss:10:27-35:
+    Could not check call to function selfDot
+    - Vector[\RR64,3\]-&gt;RR64 is not applicable to an argument of type Array1[\RR64,0,3\].
+ChainBack.fss:10:54-60:
+    Could not check call to function first
+    - Array1[\RR64,0,3\]-&gt;RR64 is not applicable to an argument of type Array[\RR64,ZZ32\].
+ChainBack.fss:13:30-40:
+    Could not check call to function selfDot
+    - Vector[\RR64,3\]-&gt;RR64 is not applicable to an argument of type Array1[\RR64,0,3\].
+File ChainBack.fss has 3 errors.</code></pre>
+<ul>
+<li><strong>Walk</strong> looks only at the value. <code>w</code> and <code>u</code> are vectors as they run, so <code>selfDot(w)</code> and <code>first(u)</code> run. The view <code>w[#]</code> is a plain <code>Array1</code> object, no vector, so walk stops at <code>selfDot(view)</code>.</li>
+<li><strong>The compiled checker</strong> looks only at the declared type. It refuses all three calls, each a value passed toward the sized end.</li>
+<li>So the short form <code>RR64[3]</code> holds a size but no arithmetic. For arithmetic, declare <code>Vector[\RR64,3\]</code>. To move an unsized array into a sized type, a program makes a view of it at a size that it states, as C4’s vocabulary does with <code>reflect</code> (section 8).</li>
+<li>The specification says that an array of numbers “is” a vector, and its margin notes say that it “can be coerced to a vector”. The checker does neither: the declared type decides.</li>
+</ul>
+<div class="sources"><span class="label">References</span>
+<ol type="1">
+<li>The chain: <a href="https://github.com/palimondo/fortress/blob/main/Library/FortressLibrary.fsi#L1784-L1797">FortressLibrary.fsi</a>, lines 1784 to 1797 (<code>Vector</code>), 1760 to 1780 (<code>Array1</code>), 1692 (<code>StandardMutableArrayType</code>, which extends <code>Array</code>) and 1622 to 1637 (<code>Array</code>); only <code>Vector</code> and <code>Matrix</code> have an algebra: FACTS F-152; the element bound: F-151.</li>
+<li>The factories make a vector at each number type: FACTS F-229; <code>array[\E\](n)</code>, <a href="https://github.com/palimondo/fortress/blob/main/Library/FortressLibrary.fss#L2499-L2512">FortressLibrary.fss</a>, lines 2499 to 2512.</li>
+<li>The specification’s vector: <a href="https://github.com/palimondo/fortress/blob/main/Specification/basic/expressions/aggregate.tex#L171-L190">aggregate.tex</a>, lines 171 to 190; the contested case at <code>Number</code>: gap ledger row 729.</li>
+<li>The runs: <code>Chain.fss</code> and <code>ChainBack.fss</code> under walk; <code>Chain</code> compiled with <code>FORTRESS_LIBRARY=one bin/fortress link</code> and run with <code>bin/fortress run</code>, the verifier on; both typechecked with <code>FORTRESS_LIBRARY=one</code>, <code>Chain</code> with exit 0.</li>
+</ol>
+</div>
+</section>
+
+<section id="s6" class="part">
+<h2><span class="num">6</span>The lowest index</h2>
+<p>An <code>Array1[\T, b0, s0\]</code> has the indices <code>b0</code> to <code>b0 + s0 - 1</code>. Its elements sit in the store from 0 to <code>s0 - 1</code>. The bounds check, <code>offset</code>, moves an index from one count to the other:</p>
+<pre><code>offset(i: ZZ32): ZZ32 = do
+    r = i - b0
+    if NOT (0 &lt;= r &lt; s0) then oops(1, b0, s0, i) end
+    r
+end</code></pre>
+<p>A program that makes a literal, then two views of it with other lowest indices:</p>
+<pre><code>a: RR64[4] = [10 20 30 40]
+println(&quot;a = &quot; a &quot;, bounds &quot; a.bounds)
+b = a.shift(1)
+println(&quot;b = a.shift(1) = &quot; b &quot;, b[1] = &quot; b[1])
+b[1] := 11
+println(&quot;after b[1] := 11, a[0] = &quot; a[0])
+c = a.subarray[\1,2,2\](1)
+println(&quot;c = a.subarray[\\1,2,2\\](1) = &quot; c &quot;, c[1] = &quot; c[1])
+try
+  println(b[0])
+catch e
+  FailCalled =&gt; println(&quot;b[0] raised FailCalled&quot;)
+end
+println(&quot;a[4] = &quot; a[4])</code></pre>
+<p class="cap">Under walk, it printed (the error shortened):</p>
+<pre class="out"><code>a = [0#4][ 10.0 20.0 30.0 40.0 ], bounds [0,1,2,3]
+b = a.shift(1) = [1#4][ 10.0 20.0 30.0 40.0 ], b[1] = 10.0
+after b[1] := 11, a[0] = 11.0
+c = a.subarray[\1,2,2\](1) = [1#2][ 30.0 40.0 ], c[1] = 30.0
+FAIL: Index of dimension 1 out of bounds; got 0 which is not in 1#4
+b[0] raised FailCalled
+FAIL: Index of dimension 1 out of bounds; got 4 which is not in 0#4
+FortressLibrary.fss:56:5-23:
+FailCalled</code></pre>
+<ul>
+<li><strong>A literal starts at 0.</strong> <code>[0#4]</code> means lowest index 0, 4 elements.</li>
+<li><strong><code>shift(1)</code></strong> makes a view of the same elements, counted from 1. A write through the view changes <code>a</code>. The new lowest index is an argument, a value, so the view’s type can’t hold it: <code>shift</code> answers the unsized <code>Array[\T,ZZ32\]</code>.</li>
+<li><strong><code>subarray[\b, s, o\](m)</code></strong> makes a view whose lowest index <code>b</code> and size <code>s</code> are static arguments, starting at index <code>o</code> of the array and taking every <code>m</code>-th element. Here it takes <code>a[2]</code> and <code>a[3]</code> as <code>c[1]</code> and <code>c[2]</code>. Its type is sized: <code>Array1[\RR64,1,2\]</code>.</li>
+<li><strong>The bounds check</strong> refuses an index outside <code>b0#s0</code> with <code>FailCalled</code>, which a <code>catch</code> sees. <code>b[0]</code> is out of <code>1#4</code>, and <code>a[4]</code> out of <code>0#4</code>.</li>
+<li>A range subscript, <code>a[1#2]</code>, also makes a view, at the unsized type. <code>a[#]</code> makes one counted from 0, at <code>Array1[\T,0,s0\]</code>.</li>
+</ul>
+<p>A literal can’t take another lowest index from its declared type:</p>
+<pre><code>a: Array1[\RR64,1,3\] = [10 20 30]</code></pre>
+<p class="cap">Walk said, and the compiled checker said:</p>
+<pre class="out"><code>BoundsDeclared.fss:5:3-24:
+Type mismatch binding __DefaultVector[\RR64,3\] (type __DefaultVector[\RR64,3\]) to a (type Array1[\RR64,1,3\])
+
+BoundsDeclared.fss:5:28-34:
+    Right-hand side has type Array1[\RR64,0,3\], but declared type is Array1[\RR64,1,3\].</code></pre>
+<p>The specification types a literal at a lowest index of 0 in each dimension, and your rule on a literal’s static arguments refuses a lowest index of 1 written there too. For an array counted from 1, make the literal, then a view of it: <code>a.shift(1)</code> at the unsized type, or <code>b: Array1[\RR64,1,3\] = a.subarray[\1,3,0\](1)</code>, which keeps the size and the lowest index in the type. That line passes the checker, and walk printed <code>b = [1#3][ 10.0 20.0 30.0 ], b[1] = 10.0, b[3] = 30.0</code>. On the compiled path, the class loader writes the lowest index into the bounds check as a constant (section 12).</p>
+<div class="sources"><span class="label">References</span>
+<ol type="1">
+<li>The bounds check and the views: <a href="https://github.com/palimondo/fortress/blob/main/Library/FortressLibrary.fss#L2610-L2641">FortressLibrary.fss</a>, lines 2610 to 2641 (<code>ReadableArray1</code>, <code>offset</code> at 2633 to 2638), 2698 to 2728 (<code>Array1</code>’s <code>shift</code>, range subscript and <code>subarray</code>), 2763 to 2775 (<code>__SimpleSubArray1</code>), 2148 to 2151 (<code>oops</code>) and 2832 to 2838 (<code>__builtinFactory1</code>); the declarations, <a href="https://github.com/palimondo/fortress/blob/main/Library/FortressLibrary.fsi#L1707-L1780">FortressLibrary.fsi</a>, lines 1707 to 1780.</li>
+<li>A literal’s lowest index: <a href="https://github.com/palimondo/fortress/blob/main/Specification/basic/expressions/aggregate.tex#L129-L131">aggregate.tex</a>, lines 129 to 131, and line 164, “By default, arrays are indexed from 0”; POSITIONS P-185.</li>
+<li>A shifted or sliced <code>Array2</code> and <code>Array3</code> under walk: FACTS F-279; a shifted matrix’s rows compiled: gap ledger row 1161.</li>
+<li>The runs: <code>Bounds.fss</code>, <code>BoundsDeclared.fss</code> and <code>FromOne.fss</code> under walk, and each typechecked with <code>FORTRESS_LIBRARY=one</code>; <code>Bounds</code> and <code>FromOne</code> pass the checker.</li>
+</ol>
+</div>
+</section>
+
+<section id="s7" class="part">
+<h2><span class="num">7</span>A literal’s written static argument, and its declared type</h2>
+<p>A literal gets its element type in one of three ways: from the type declared where it stands, from a static argument written inside its brackets, or from its elements. A program with each, and a rank-3 literal:</p>
+<pre><code>x: RR64[3] = [1 2 3]
+y = [[\RR64\] 1 2 3]
+z = [1 2 3]
+k: ZZ64 = 5
+w = [k 2 3]
+println(&quot;x = &quot; x &quot;, &quot; x.ilkName)
+println(&quot;y = &quot; y &quot;, &quot; y.ilkName)
+println(&quot;z = &quot; z &quot;, &quot; z.ilkName)
+println(&quot;w = &quot; w &quot;, &quot; w.ilkName)
+t = [1 2; 3 4;; 5 6; 7 8]
+println(&quot;t[0,1,0] = &quot; t[0,1,0] &quot;, t[1,0,0] = &quot; t[1,0,0] &quot;, t[0,0,1] = &quot; t[0,0,1] &quot;, &quot; t.ilkName)</code></pre>
+<p class="cap">Under walk, it printed:</p>
+<pre class="out"><code>x = [0#3][ 1.0 2.0 3.0 ], __DefaultVector[\RR64,3\]
+y = [0#3][ 1.0 2.0 3.0 ], __DefaultVector[\RR64,3\]
+z = [0#3][ 1 2 3 ], __DefaultVector[\ZZ32,3\]
+w = [0#3][ 5 2 3 ], __DefaultVector[\ZZ64,3\]
+t[0,1,0] = 2, t[1,0,0] = 3, t[0,0,1] = 5, __DefaultArray3[\ZZ32,0,2,0,2,0,2\]</code></pre>
+<ul>
+<li><strong><code>x: RR64[3] = [1 2 3]</code>.</strong> The declared type is the place’s. Each numeral converts from its exact value to <code>RR64</code>, as at any typed binding. The binding also checks the size: 3 elements for <code>RR64[3]</code>.</li>
+<li><strong><code>[[\RR64\] 1 2 3]</code>.</strong> The static argument is part of the literal itself. It needs no declared type, so it serves where none is written: an untyped binding, a call’s argument, an operand.</li>
+<li><strong><code>[1 2 3]</code>, nothing written.</strong> The elements meet at the narrowest type that holds them all: the numerals’ default, <code>ZZ32</code>. Beside a <code>ZZ64</code> value, the numerals meet it at <code>ZZ64</code>.</li>
+<li><strong>Rank 3.</strong> Index 0 is the row, index 1 the position along the row, and index 2 the plane, which <code>;;</code> adds: 2 is at <code>[0,1,0]</code>, 3 at <code>[1,0,0]</code> and 5 at <code>[0,0,1]</code>. That is the team’s layout, as Maessen’s test of 2007 and the library’s printing have it, and your rule.</li>
+</ul>
+<p>The whole list, which your rule also accepts where it matches the literal:</p>
+<pre><code>v = [[\RR64,0,3\] 1 2 3]</code></pre>
+<p class="cap">Walk said:</p>
+<pre class="out"><code>LiteralWhole.fss:5:21-25:
+An array literal's static argument is its element type alone, not [FortressLibrary.RR64,0,3]</code></pre>
+<p class="cap">The compiled checker said, of the first program’s <code>y</code>, and of <code>v</code>:</p>
+<pre class="out"><code>LiteralArgs.fss:6:17-21:
+    Explicit static arguments do not match the required arguments for Array1 ([T, nat b0, nat s0].)
+
+Type checker generated.:0:0:
+    Array elements must be a subtype of explicitly declared type RR64.</code></pre>
+<ul>
+<li><strong>Your rule</strong>: the written static arguments give the element type alone, as <code>[[\RR64\] 1 2 3]</code>, or the array type’s whole list, as <code>[[\RR64, 0, 3\] 1 2 3]</code>, where its lowest indices and sizes match the literal’s own. So <code>[[\RR64, 0, 4\] 1 2 3]</code>, or a lowest index of 1, is refused. At rank 2 the whole list has five arguments, as <code>[[\ZZ32, 0, 2, 0, 2\] 11 12; 21 22]</code>.</li>
+<li><strong>Today</strong> walk builds the first form and refuses the second. The compiled checker refuses both: it reads the static arguments as the whole list only, and its message for the whole list is wrong. Run 2 of climb batch 40 builds your rule on both paths.</li>
+<li><strong>Against a declared type</strong>: <code>x: RR64[3] = [1 2 3]</code> and <code>x = [[\RR64\] 1 2 3]</code> give the same array. The declared type also states the size, which the binding checks, and it is what the compiled checker reads afterwards: <code>Array1[\RR64,0,3\]</code>, not <code>Vector</code> (section 5).</li>
+<li><strong>Compiled:</strong> the checker types a literal of numerals at its declared element type, as walk does, but refuses one passed as a call’s argument at a wider element type. The code generator has no case for any literal, so no program with one compiles.</li>
+</ul>
+<div class="sources"><span class="label">References</span>
+<ol type="1">
+<li>Your rules: POSITIONS P-185, the written static arguments, and P-184, the rank-3 layout; the specification’s form, <code>[ [StaticArgs] RectElements ]</code>, <a href="https://github.com/palimondo/fortress/blob/main/Specification/basic/expressions/aggregate.tex#L117-L154">aggregate.tex</a>, lines 117 to 154; the team’s tests, <a href="https://github.com/palimondo/fortress/blob/main/ProjectFortress/tests/explicitStaticArgsToAggregates.fss">explicitStaticArgsToAggregates.fss</a> and <a href="https://github.com/palimondo/fortress/blob/main/ProjectFortress/tests/array3test.fss">array3test.fss</a>; the printing, <a href="https://github.com/palimondo/fortress/blob/main/Library/FortressLibrary.fss#L3368-L3392">FortressLibrary.fss</a>, lines 3368 to 3392.</li>
+<li>Walk’s literal: FACTS F-368; the numerals’ meeting: POSITIONS P-173; the checker’s refusal: gap ledger row 1410; the whole list in run 2: <a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/batch-40-review.md">batch-40-review.md</a>, “For the curator”, “Your answers of today, in run 2”.</li>
+<li>The compiled checker’s literals: FACTS F-448; at a call’s argument, gap ledger row 1378; no literal compiled: row 1245.</li>
+<li>The runs: <code>LiteralArgs.fss</code> and <code>LiteralWhole.fss</code> under walk, and both typechecked with <code>FORTRESS_LIBRARY=one</code>.</li>
+</ol>
+</div>
+</section>
+
+<section id="s8" class="part">
+<h2><span class="num">8</span>How the sizes ride in the type</h2>
+<p>The library’s rank-1 array keeps no length field. It reads the size from its type:</p>
+<pre><code>trait ReadableArray1[\T, nat b0, nat s0\] ...
+    opr |self| : ZZ32 = s0
+    offset(i: ZZ32): ZZ32 = do
+        r = i - b0
+        if NOT (0 &lt;= r &lt; s0) then oops(1, b0, s0, i) end
+        r
+    end</code></pre>
+<p>A product names a shared size once, so the shapes must match. An n-by-m matrix times a vector of m gives a vector of n:</p>
+<pre><code>opr juxtaposition[\T extends { Number, MultiplicativeRing[\T\] }, nat n, nat m\]
+    (me: Matrix[\T,n,m\], v: Vector[\T,m\]): Vector[\T,n\]</code></pre>
+<p>A program that uses the sizes, with a 2-by-2 matrix to show that order matters:</p>
+<pre><code>len[\nat n\](x: Vector[\RR64,n\]): ZZ32 = n
+
+run(): () = do
+  u: RR64[3] = [1.0 2.0 3.0]
+  w: RR64[4] = [1.0 2.0 3.0 4.0]
+  println(&quot;len(u) = &quot; len(u) &quot;, len(w) = &quot; len(w))
+  q: RR64[2,2] = [1.0 2.0; 3.0 4.0]
+  x: RR64[2] = [1.0 1.0]
+  println(&quot;q x = &quot; (q x) &quot;, x q = &quot; (x q))
+  m: RR64[2,3] = [1.0 0.0 2.0; 0.0 1.0 1.0]
+  println(&quot;m u = &quot; (m u))
+  println(&quot;u + u = &quot; (u + u))
+  println(&quot;u + w = &quot; (u + w))
+end</code></pre>
+<p class="cap">Under walk, it printed (the error shortened):</p>
+<pre class="out"><code>len(u) = 3, len(w) = 4
+q x = [0#2][ 3.0 7.0 ], x q = [0#2][ 4.0 6.0 ]
+m u = [0#2][ 7.0 5.0 ]
+u + u = [0#3][ 2.0 4.0 6.0 ]
+Shapes.fss:16:23:
+Failed to find any matching overload, args = (__DefaultVector[\RR64,3\],__DefaultVector[\RR64,4\]), ...</code></pre>
+<p><code>[0#2]</code> means lowest index 0, 2 elements. <code>len</code> found <code>n</code> from its argument. No <code>+</code> takes a vector of 3 and a vector of 4.</p>
+<ul>
+<li><strong>Walk</strong> keeps the sizes in each object’s type: <code>__DefaultVector[\RR64,3\]</code> is the library’s vector object at size 3. As it makes the object, walk binds each <code>nat</code> parameter to its number, so a body reads <code>s0</code> as a value. It finds a mismatch only when the line runs.</li>
+<li><strong>The compiled checker</strong> refuses a mismatch before the compile. Two sizes are equal when written alike once numerals are computed: <code>2 3</code> equals <code>6</code>, but <code>m n</code> doesn’t equal <code>n m</code>. It refuses this program earlier, though: its arrays are declared with the short form, an <code>Array1</code>, so <code>len(u)</code> and <code>q x</code> find no declaration (section 5). Declared as <code>Vector</code> and <code>Matrix</code>, the same arithmetic compiles and runs (section 16).</li>
+<li><strong>The compiled run time</strong> carries the sizes too: in the name of each instance’s class, as one descriptor object per size, and as a constant where a body reads one. Section 11 shows each in bytecode.</li>
+</ul>
+<p>A size known only when the program runs comes through <code>reflect</code>:</p>
+<pre><code>make(n: ZZ32): Array[\RR64,ZZ32\] = array[\RR64\](n).fill(0.5)
+
+x = make(2 + 1)
+println(&quot;x = &quot; x)
+typecase x of
+  Vector[\RR64,3\] =&gt; println(&quot;x is a Vector[\\RR64,3\\] when it runs&quot;)
+  else =&gt; println(&quot;x has no size when it runs&quot;)
+end</code></pre>
+<pre class="out"><code>x = [0#3][ 0.5 0.5 0.5 ]
+x is a Vector[\RR64,3\] when it runs</code></pre>
+<p>The declared type holds no size. Inside the factory, <code>reflect(n)</code> makes a value <code>N[\3\]</code> that carries the number, and a function that takes <code>N[\n\]</code> binds <code>n</code> to 3 for that call. The checker reads such a size as fixed for that one call. <strong>Compiled, such a call now runs:</strong> the class loader makes the called function’s class as the call runs, at the size read off the value. The <code>u</code> of section 5 was made so, and ran compiled. microGPT’s flat program, C4, makes its arrays this way, so their types hold no size.</p>
+<div class="sources"><span class="label">References</span>
+<ol type="1">
+<li>The size from the type: <a href="https://github.com/palimondo/fortress/blob/main/Library/FortressLibrary.fss#L2610-L2641">FortressLibrary.fss</a>, lines 2610 to 2641; the product: <a href="https://github.com/palimondo/fortress/blob/main/Library/FortressLibrary.fsi#L1945-L1946">FortressLibrary.fsi</a>, lines 1945 and 1946; FACTS F-154.</li>
+<li>Walk: <a href="https://github.com/palimondo/fortress/blob/main/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/EvalType.java#L251-L262">EvalType.java</a>, lines 251 to 262; FACTS F-20.</li>
+<li>The checker: FACTS F-67, gated by <code>compiler_tests/XXXNatMismatchChecker</code>; F-146; POSITIONS P-55 and P-40. Its refusal of this program: <code>FORTRESS_LIBRARY=one bin/fortress typecheck Shapes.fss</code>, at <code>Shapes.fss:9:23-27</code> and <code>:12:21-23</code>.</li>
+<li>The run time: section 11.</li>
+<li>A run-time size: <a href="https://github.com/palimondo/fortress/blob/main/Library/FortressLibrary.fss#L2499-L2512">FortressLibrary.fss</a>, lines 2499 to 2512; <a href="https://github.com/palimondo/fortress/blob/main/ProjectFortress/LibraryBuiltin/NatReflect.fsi">NatReflect.fsi</a>; FACTS F-270; compiled, F-456 and <code>one_library_tests/OneLibraryRunArrayRunTimeSize</code>; a value that such a call returns at the opened size: gap ledger row 1369. The model’s factories: <a href="https://github.com/palimondo/fortress/blob/main/explorations/run-c4/src/FlatArrays.fsi#L9-L12">FlatArrays.fsi</a>, lines 9 to 12.</li>
+<li>The runs: <code>Shapes.fss</code> and <code>RunSize.fss</code> under walk.</li>
+</ol>
+</div>
+</section>
+
+<section id="s9" class="part">
+<h2><span class="num">9</span>Where the elements live today</h2>
+<p>A <code>Vector[\RR64,3\]</code> from <code>array1</code> is three objects deep. The vector, <code>__DefaultVector</code>, holds a <code>PrimitiveArray</code>. That holds a store, a <code>JavaArrayStore</code>. The store holds the elements in Java. A 2-by-3 matrix holds one store of <code>s0 s1</code> cells, 6, row by row: a size can be a product.</p>
+<ul>
+<li><strong>Under walk</strong>, the store is walk’s own <code>AtomicArray</code> of walk’s boxed values.</li>
+<li><strong>Compiled against the one library</strong>, it’s the Java class <code>FortressArrayStore</code>, an <code>Object[]</code> of boxes, each an object of the library’s number class, such as <code>RR64</code>. Inside <code>atomic</code>, each read and write of an element goes through the transaction. Section 12 follows one read and one write down to it.</li>
+<li><strong>Compiled against the prelude</strong>, the compiler’s own small library, which <code>main</code> still uses when <code>FORTRESS_LIBRARY=one</code> isn’t set, there’s no array type at all: “Array1 is undefined”.</li>
+</ul>
+<p><strong>The store over a bare double array</strong> is in <code>PrimImmutableRR64Array</code>, the team’s immutable <code>RR64</code> array in the one library’s <code>NativeArray</code>. Walk holds its elements in a <code>double[]</code>, and so does its compiled class, <code>FortressRR64ArrayStore</code>. It has <code>get</code> and <code>init</code>, no <code>put</code>. “Nothing chooses it” means this:</p>
+<pre><code>im = immutableArray1[\RR64,3\]()
+typecase im of
+  PrimImmutableRR64Array[\3\] =&gt; println(&quot;immutableArray1 chose the double[] store&quot;)
+  PrimImmutableArray[\RR64,3\] =&gt; println(&quot;immutableArray1 chose the general store&quot;)
+  else =&gt; println(&quot;immutableArray1 chose something else&quot;)
+end
+r = PrimImmutableRR64Array[\3\]()
+r.init0(0, 1.5)
+r.init0(1, 2.5)
+r.init0(2, 0.25)
+println(&quot;the double[] store, named by hand: r[0] + r[1] + r[2] = &quot; (r[0] + r[1] + r[2]))</code></pre>
+<pre class="out"><code>immutableArray1 chose the general store
+the double[] store, named by hand: r[0] + r[1] + r[2] = 4.25</code></pre>
+<p>The store works, and the factory doesn’t pick it. How a factory picks each element type’s store is your first open question.</p>
+<p><strong>The prelude’s native arrays are something else.</strong> The prelude has <code>ZZ32Vector</code>, over a Java <code>int[]</code>, and <code>StringVector</code>, over a <code>String[]</code>. The team wrote both by hand in August 2011. They have no type parameters, no size in the type and no <code>RR64</code> version. A <code>for</code> loop can’t run over one, and neither can be a type argument. Each read returns a new boxed <code>ZZ32</code>: the storage is unboxed, the traffic boxed. They go with the prelude, which is deleted at the switch-over.</p>
+<div class="sources"><span class="label">References</span>
+<ol type="1">
+<li>The objects: <a href="https://github.com/palimondo/fortress/blob/main/Library/FortressLibrary.fss#L2818-L2824">FortressLibrary.fss</a>, lines 2818 to 2824, 2536 to 2552 and 3215; <a href="https://github.com/palimondo/fortress/blob/main/ProjectFortress/LibraryBuiltin/NativeArray.fss">NativeArray.fss</a>, lines 15 to 45.</li>
+<li>The stores: FACTS F-333; POSITIONS P-169; <a href="https://github.com/palimondo/fortress/blob/main/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FortressArrayStore.java">FortressArrayStore.java</a>; <a href="https://github.com/palimondo/fortress/blob/main/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FortressRR64ArrayStore.java">FortressRR64ArrayStore.java</a>. The team’s: <code>NativeArray.fss</code> at <code>a874948ac</code>, line 43.</li>
+<li>No array type in the prelude: gap ledger row 305.</li>
+<li>The prelude’s vectors: <a href="https://github.com/palimondo/fortress/blob/main/ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi#L529-L556">CompilerBuiltin.fsi</a>, lines 529 to 556; <a href="https://github.com/palimondo/fortress/blob/main/explorations/compiler-probes/vectors/vectors.md">vectors.md</a>, sections 7 and 8; gap ledger row 408; their deletion: POSITIONS P-37.</li>
+<li>The run: <code>Store.fss</code> under walk.</li>
+</ol>
+</div>
+</section>
+
+<header class="parthead" id="part2">
+<p class="eyebrow">Part 2</p>
+<h2>The compiled path</h2>
+<p class="lede">Array programs compiled to JVM bytecode on <code>main</code>, against the one library, with no hack and with the JVM’s verifier on; from that bytecode to the design.</p>
+<p class="lede"><em>Written again on 10 December 2026. On 18 November every compile of this part came from a scratch tree with hacks. Each listing below is today’s; where it differs from the one of 18 November, the text says how.</em></p>
+</header>
+
+<section id="s10" class="part">
+<h2><span class="num">10</span>Why C4 and the APL program fail the compiled checker, and C5 passes</h2>
+<p>C4 makes its arrays with <code>zeros(n)</code> and <code>vec(n, f)</code>, which answer <code>Array[\RR64,ZZ32\]</code>: the size is a value, so the type holds none. The library declares its arithmetic at <code>Vector</code> and <code>Matrix</code>, where the size is in the type. A small program with the two shapes, unsized and sized:</p>
+<pre><code>normU(x: Array[\RR64,ZZ32\]): RR64 = x DOT x
+normS[\nat n\](x: Vector[\RR64,n\]): RR64 = x DOT x
+diffU(a: Array[\RR64,ZZ32\], b: Array[\RR64,ZZ32\]): Array[\RR64,ZZ32\] = a - b
+diffS[\nat n\](a: Vector[\RR64,n\], b: Vector[\RR64,n\]): Vector[\RR64,n\] = a - b
+
+run(): () = do
+  z: Array[\RR64,ZZ32\] = array[\RR64\](3).fill(2.0)
+  v: Vector[\RR64,3\] = vector[\RR64,3\](2.0)
+  println(&quot;normU(z) = &quot; normU(z) &quot;, normS(v) = &quot; normS(v))
+  println(&quot;diffU(z, z) = &quot; diffU(z, z) &quot;, diffS(v, v) = &quot; diffS(v, v))
+end</code></pre>
+<p class="cap">Under walk, it printed:</p>
+<pre class="out"><code>normU(z) = 12.0, normS(v) = 12.0
+diffU(z, z) = [0#3][ 0.0 0.0 0.0 ], diffS(v, v) = [0#3][ 0.0 0.0 0.0 ]</code></pre>
+<p class="cap">The compiled checker said, shortened to one candidate of each call’s 17:</p>
+<pre class="out"><code>Unsized.fss:4:38:
+    Could not check call to operator DOT
+    - [\T extends Number MultiplicativeRing[\T\], nat n\](Vector[\T,n\], Vector[\T,n\])-&gt;T
+      is not applicable to an argument of type (Array[\RR64,ZZ32\], Array[\RR64,ZZ32\]).
+Unsized.fss:6:75:
+    Could not check call to operator -
+    - (AdditiveGroup[\T\], T)-&gt;T is not applicable to an argument of type (Array[\RR64,ZZ32\], Array[\RR64,ZZ32\]).
+File Unsized.fss has 2 errors.</code></pre>
+<p>Walk runs both shapes, since <code>z</code> is a vector as it runs (section 5). The checker accepts the sized shape and refuses the unsized one. That is all of C4’s difference from C5:</p>
+<ul>
+<li><strong>C4</strong> writes <code>rmsn(x: Array[\RR64,ZZ32\]) = x / SQRT (epsilon + (x DOT x) / |x|)</code>.</li>
+<li><strong>C5</strong> writes <code>rmsn⟦nat s⟧(x: Vector⟦RR64,s⟧) = x / √(ε + (x·x)/s)</code>. Every array of C5 carries its size in its type, from the static parameters of one generic object, <code>Gpt⟦nat d, nat n, nat H, nat c, nat V⟧</code>, made once at the model’s numbers. So every operation finds the library’s sized declaration, and the checker reports nothing in C5’s four components.</li>
+<li><strong>The APL program</strong> is C4’s kind: unsized arrays, and a vocabulary of its own.</li>
+</ul>
+<p><strong>What climb batch 40’s run 1 did, landed today.</strong> The record’s default for this case kept every model line and repaired the vocabularies, the programs’ own files of array operations. A rung is one change of a batch, built by one worker and checked by a second. The run’s rung on the models, rung M, first gave each generic operation over an index type the bound <code>I extends Index</code>, which the library’s arrays ask, and repaired the vocabularies’ own places. Then it declared, in the vocabularies, the operations that the models apply to unsized arrays: 18 in all, as</p>
+<pre><code>opr DOT[\T extends { Number, MultiplicativeRing[\T\] }\](a: Array[\T,ZZ32\], b: Array[\T,ZZ32\]): T
+    = dotN(a, b, reflect(|a|))
+dotN[\T extends { Number, MultiplicativeRing[\T\] }, nat n\](a: Array[\T,ZZ32\], b: Array[\T,ZZ32\], _: N[\n\]): T
+    = (VectorView[\T,n\](a)) DOT (VectorView[\T,n\](b))</code></pre>
+<p>The body reads the size off the value, views both arrays as vectors of that size, and calls the library’s <code>DOT</code>. The checker’s places, counted by the record’s command, a floor, since the checker reads no further in a declaration after its first refusal:</p>
+<ul>
+<li><strong>C4:</strong> 41 before the rung; now 0 in its vocabulary, 2 in its loaders, and 3 declarations of the model stopped.</li>
+<li><strong>The APL program:</strong> 52 before; now 0 in its vocabulary, 2 in its loaders, 1 in its grammar, and 2 declarations of the model stopped.</li>
+<li><strong>C5:</strong> 0, and no crash.</li>
+</ul>
+<p><strong>What no declaration can clear.</strong> Five places in the models’ own lines apply <code>+</code>, <code>-</code> or <code>×</code> between two unsized arrays, as C4’s <code>rmsn_b</code>:</p>
+<pre><code>dy - y ((y DOT dy) / |y|)        (* dy and y are Array[\RR64,ZZ32\] *)</code></pre>
+<p>The library’s own <code>-</code> is the functional method of <code>AdditiveGroup[\X\]</code>, for any type <code>X</code> that extends it. A type can extend both <code>AdditiveGroup[\X\]</code> and an unsized array type, since neither excludes the other. So a <code>-</code> declared over two unsized arrays overlaps the library’s, neither is more specific, and no declaration covers the overlap: the Meet Rule refuses the pair. The same holds for <code>+</code>, and for <code>×</code> beside <code>MultiplicativeRing</code>. The library avoids it at <code>Vector</code> and <code>Matrix</code>, which exclude every ring. Today both paths miss this rule across the library, so a vocabulary could declare such an operator and pass; inside one component, both refuse it. C4’s vocabulary already declares such a <code>×</code>, and walk runs it only because walk misses the rule.</p>
+<p>So the five places need the models’ arrays sized: your decision D, which you hold until microGPT compiles, after the switch-over.</p>
+<ul>
+<li><strong>Decision D as written in September</strong> sized C4’s vocabulary and the model lines that this forces, through <code>reflect</code>: a diff on file, 21 model lines out, 29 in.</li>
+<li><strong>A probe of 8 December</strong> wrote C4 another way, as C5 is written: the sizes are the static parameters of one generic object, <code>Gpt[\16, 16, 4, 4, 27\]</code>, and every array of the step and of Adam is sized from them. Walk gave C4’s loss, gradient and Adam state, each difference 0.0, 17 of 17 checks. The checker found 0 errors in the model, against C4’s 42 then.</li>
+<li><strong>Your open question</strong> is when decision D comes, with the array design’s questions: in phase 5 on the one library before the prelude is deleted, after the deletion, or now. Until then C5 alone carries the compiled measure of the model.</li>
+<li>The loaders’ two places each are the line <code>parseRow</code>, which asks a sized vector. Your answer of today lets a worker fix it in run 2. The APL program’s grammar place is a checker gap, a function expression applied where it stands.</li>
+</ul>
+<div class="sources"><span class="label">References</span>
+<ol type="1">
+<li>The run: <code>Unsized.fss</code> under walk, and typechecked with <code>FORTRESS_LIBRARY=one</code>, exit 255.</li>
+<li>C4’s factories and <code>rmsn</code>: <a href="https://github.com/palimondo/fortress/blob/main/explorations/run-c4/src/FlatArrays.fsi#L9-L12">FlatArrays.fsi</a>, lines 9 to 12; <a href="https://github.com/palimondo/fortress/blob/main/explorations/run-c4/src/MicroGptFlat.fss">MicroGptFlat.fss</a>. C5: <a href="https://github.com/palimondo/fortress/blob/main/explorations/run-c5/fable/src/MicroGpt.fss#L18-L27">MicroGpt.fss</a>, lines 18 to 27.</li>
+<li>Rung M: <a href="https://github.com/palimondo/fortress/blob/main/explorations/compile-ladder/rung-model-vocabularies-checker/REPORT.md">its report</a>, “What changed and why”, “F-58’s command, step by step”, “The declarations at unsized types, and those not made” and “Reserved points: sites that only a model line clears”; the 18 declarations: <a href="https://github.com/palimondo/fortress/blob/main/explorations/run-c4/src/FlatArrays.fsi#L57-L67">FlatArrays.fsi</a>, lines 57 to 67, and <a href="https://github.com/palimondo/fortress/blob/main/explorations/apl/mg/FlatArrays2.fsi">FlatArrays2.fsi</a>; the review: <a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/batch-40-review.md">batch-40-review.md</a>, “Fork M1” and “For the curator”.</li>
+<li>The counts: FACTS F-58; the Meet Rule at unsized arrays: F-478, gap ledger rows 918 and 1427; the declarations generic in the element type: F-479; the rule: <a href="https://github.com/palimondo/fortress/blob/main/Specification/advanced/overloading.tex">overloading.tex</a>, “Meet Rule”; <code>Vector</code>’s exclusion: <a href="https://github.com/palimondo/fortress/blob/main/Library/FortressLibrary.fsi#L1784-L1786">FortressLibrary.fsi</a>, lines 1784 to 1786.</li>
+<li>Decision D: POSITIONS P-87 and P-85; <a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/decision-d-diff.md">decision-d-diff.md</a>. The probe: <a href="https://github.com/palimondo/fortress/blob/main/explorations/compile-ladder/plan-39/probes/static-hyperparameters/REPORT.md">static-hyperparameters/REPORT.md</a>, sections 3 and 5; FACTS F-450.</li>
+<li>Your open question: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/review-queue.md">review-queue.md</a>, item 634. The loaders: P-87, at your answer to item 653; the grammar: gap ledger row 1428.</li>
+</ol>
+</div>
+</section>
+
+<section id="s11" class="part">
+<h2><span class="num">11</span>What the compiler makes of an array program</h2>
+<p>Every compile, run and listing in this part came from <code>main</code>’s code as of climb batch 40’s run 1, in a worktree seeded from its base build, with <code>FORTRESS_LIBRARY=one</code>. No hack, and the JVM’s verifier on. The worktree’s caches held the one library’s 14 jars, as every gate compiles them.</p>
+<p>The two programs are the rehearsal’s. <code>Arr</code> is the smallest:</p>
+<pre><code>component Arr
+export Executable
+run(): () = do
+  a = array1[\ZZ32, 8\]()
+  for i &lt;- seq(0#8) do a[i] := i i end
+  println(&quot;a[5] = &quot; || a[5].asString)
+end
+end</code></pre>
+<p><code>Dot</code> is the dot program of section 14: two arrays of 1,000 <code>RR64</code>, filled in one loop, then <code>s += a[i] b[i]</code> in another.</p>
+<pre><code>component Dot
+export Executable
+run(): () = do
+  a: Array1[\RR64,0,1000\] = array1[\RR64,1000\]()
+  b: Array1[\RR64,0,1000\] = array1[\RR64,1000\]()
+  for i &lt;- seq(0#1000) do
+    a[i] := i.asRR64
+    b[i] := 1.0
+  end
+  var s: RR64 = 0.0
+  for i &lt;- seq(0#1000) do s += a[i] b[i] end
+  println(&quot;dot = &quot; || s.asString)
+end
+end</code></pre>
+<p class="cap">Compiled with <code>bin/fortress link</code> and run with <code>bin/fortress run</code>, they printed, as under walk:</p>
+<pre class="out"><code>a[5] = 25
+dot = 499500.0</code></pre>
+<p>In the listings, names are shortened: the box classes’ package, the escape marks in names, and the offsets are left out. <code>_[_]</code> and <code>_[_]:=</code> are the two subscript operators. A method ending in <code>♙</code> is a second entry point beside the first, which just calls it.</p>
+<p><strong>The library’s classes.</strong> The code generator writes one jar for each component. For each trait it writes a JVM interface, and a class of the trait’s bodies, the springboard, <code>T$DefaultTraitMethods</code>. A body there is a static method that takes the object first; the springboard also holds small instance methods that call those, and an object’s class extends a springboard of a trait that it extends. For each object it writes a class. For a trait, object or function with static parameters, it writes a template instead: a class file with empty brackets in its file name, and beside it a <code>.xlation</code> file that lists the static parameters. <code>ReadableArray1⟦⟧</code>’s list says that <code>T</code> is a type and that <code>b0</code> and <code>s0</code> are sizes. <code>FortressLibrary</code>’s jar holds 1.6K classes and 1.0K lists. The array family, cut:</p>
+<pre><code>FortressLibrary$ReadableArray1⟦⟧        trait: interface template
+FortressLibrary$ReadableArray1⟦⟧$DefaultTraitMethods
+FortressLibrary$Array1⟦⟧, $Vector⟦⟧     and their springboards
+FortressLibrary$__DefaultVector⟦⟧       object: class template
+FortressLibrary⚙$array1⟦⟧…              generic function: template
+FortressLibrary$JavaArrayStore          no static parameters: plain
+NativeArray$PrimitiveArray⟦⟧            in NativeArray’s jar</code></pre>
+<p><strong>An instance’s class, made at first use.</strong> No file is named <code>__DefaultVector⟦FRR64,1000⟧</code>. The first time <code>Dot</code> runs a line that names it, the JVM asks the Fortress class loader for it, and the loader:</p>
+<ol type="1">
+<li>sees the brackets in the name, and cuts off the stem;</li>
+<li>reads the template and its list;</li>
+<li>copies the template’s bytes with ASM, a Java library for class files, putting <code>FRR64</code> for <code>T</code> and <code>1000</code> for <code>s0</code> in every name, descriptor and constant;</li>
+<li>defines the result as a class. It never writes it to disk.</li>
+</ol>
+<p>C# makes a class per value type in this way; Java erases. A flag of the run saved the made classes for this page: 361 for <code>Dot</code>, 258 for <code>Arr</code>, against 269 and 153 in the scratch tree of 18 November. <code>Dot</code> made <code>Array1⟦X,0,1000⟧</code> for all eight number types: <code>array1</code>’s <code>typecase</code> tests the element type against one arm after another, <code>RR64</code> last, and each test loads its arm’s classes. <code>Arr</code>, at <code>ZZ32</code>, the first arm, made only <code>Array1⟦FZZ32,0,8⟧</code>.</p>
+<p><strong>The sizes, three ways.</strong></p>
+<ul>
+<li><strong>In the name.</strong> <code>1000</code> is part of the class’s name, as Swift mangles a type into a symbol. Two sizes give two classes.</li>
+<li><strong>As a descriptor</strong>, the object that stands for a static argument when a type is tested as the program runs. A size’s descriptor is one shared object per number. The template reads a placeholder; the instance builds the real one once, when its class starts:</li>
+</ul>
+<pre><code>// template PrimitiveArray⟦T,s0⟧, static {}
+getstatic     PrimitiveArray⟦T,s0⟧$RTTIc.ONLY
+// instance PrimitiveArray⟦FRR64,1000⟧, static {}
+getstatic     FRR64$RTTIc.ONLY
+ldc           &quot;1000&quot;
+invokestatic  RTTIsize.of(String)RTTI
+invokestatic  PrimitiveArray$RTTIc.factory(RTTI,RTTI)RTTI</code></pre>
+<ul>
+<li><strong>As a value.</strong> <code>PrimitiveArray</code> reads <code>s0</code> to make its store, <code>mem: JavaArrayStore = makeJavaArrayStore(s0)</code>. The template calls a placeholder, and the loader writes the number in, as a boxed <code>ZZ32</code>:</li>
+</ul>
+<pre><code>// template, the constructor
+invokestatic  CONST.Nat⟦s0⟧()FZZ32
+invokestatic  FortressLibrary.makeJavaArrayStore(FZZ32)FJavaArrayStore
+// instance ⟦FRR64,1000⟧, the constructor
+ldc           1000
+invokestatic  FZZ32.make(I)FZZ32
+invokestatic  FortressLibrary.makeJavaArrayStore(FZZ32)FJavaArrayStore</code></pre>
+<p>That’s your picture: sizes stamped into a class. Nothing uses the constant as an <code>int</code> yet. Each read of <code>s0</code> makes a new box, as the bounds check in section 12 shows. A size beyond 31 bits is written as its digits, and raises <code>IntegerOverflow</code> where it is made.</p>
+<div class="sources"><span class="label">References</span>
+<ol type="1">
+<li>The two programs: <a href="https://github.com/palimondo/fortress/blob/main/explorations/compile-ladder/plan-31/probes/switch-rehearsal.md">switch-rehearsal.md</a>, section 4; <code>Arr.fss</code> as in <a href="https://github.com/palimondo/fortress/blob/main/explorations/compile-ladder/plan-33/probes/programs/Arr.fss">plan-33/probes/programs</a>; <code>Dot.fss</code> written again, <code>i.asRR64</code> for the rehearsal’s <code>asFloat(i)</code>, which the library no longer declares. Their gated forms: <code>one_library_tests/OneLibraryArray1</code> and <code>OneLibraryDot</code>.</li>
+<li>The classes a trait gets: <a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/carriers-ways-2026-11-13.md">carriers-ways-2026-11-13.md</a>, “The words”, springboard; FACTS F-372 and F-436. The jar’s classes: <code>unzip -l</code> and <code>javap -c -p</code> of <code>caches-one/bytecode_cache</code>.</li>
+<li>The loader: <a href="https://github.com/palimondo/fortress/blob/main/ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiatingClassloader.java#L257-L441">InstantiatingClassloader.java</a>, lines 257 to 441, and the flag <code>fortress.bytecodes.expanded.directory</code> at lines 83 to 99; FACTS F-18; POSITIONS P-41.</li>
+<li>The sizes: FACTS F-129; <a href="https://github.com/palimondo/fortress/blob/main/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/RTTIsize.java">RTTIsize.java</a>; <a href="https://github.com/palimondo/fortress/blob/main/ProjectFortress/src/com/sun/fortress/runtimeSystem/MethodInstantiater.java#L236-L247">MethodInstantiater.java</a>, lines 236 to 247, and lines 165 to 172 for the descriptor; <a href="https://github.com/palimondo/fortress/blob/main/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java#L8065-L8078">CodeGen.java</a>, lines 8065 to 8078; no optimization reads a size: FACTS F-20 and F-40.</li>
+</ol>
+</div>
+</section>
+
+<section id="s12" class="part">
+<h2><span class="num">12</span><code>a[i]</code> and <code>a[i] := v</code>, layer by layer</h2>
+<p><code>Dot</code>’s loops compile to two closures: small classes whose <code>apply</code> method the range calls once for each index. The first loop’s body:</p>
+<pre><code>// Dot$fn@6.apply(FZZ32 i):   a[i] := i.asRR64;  b[i] := 1.0
+checkcast       ZZ32
+invokevirtual   ZZ32.asRR64()FRR64
+invokeinterface Array1⟦FRR64,0,1000⟧._[_]:=(FRR64,FZZ32)FVoid
+ldc2_w          1.0
+invokestatic    FRR64.make(D)FRR64
+invokeinterface Array1⟦FRR64,0,1000⟧._[_]:=(FRR64,FZZ32)FVoid</code></pre>
+<p><code>ZZ32</code> there is the one library’s class of the value object <code>ZZ32</code>, and <code>asRR64</code> its getter. On 18 November the line was a call of the function <code>asFloat</code>. The program sees only the interface <code>Array1⟦FRR64,0,1000⟧</code>. Behind it is a <code>__DefaultVector⟦FRR64,1000⟧</code>, which <code>array1</code> chose. One write goes down eight layers:</p>
+<figure class="fig">
+<svg viewBox="0 0 360 606" role="img" aria-labelledby="figL-t figL-d" xmlns="http://www.w3.org/2000/svg">
+<title id="figL-t">One write, a[i] := v, layer by layer</title>
+<desc id="figL-d">Ten boxes stacked from top to bottom. The loop body calls the interface Array1 at RR64, 0, 1000. Layers 1 to 5 are compiled from Fortress: the vector's forwarder, the subscript operator, the bounds check, the vector and the primitive array, and the store's trait. Layer 6 is the generated wrapper. Layers 7 and 8 are Java: the helper and the Java store, which asks for a transaction. At the bottom, an Object array of 1000 references, each to an RR64 object that holds one double.</desc>
+<g class="lg">
+<rect class="bar-f" x="8" y="6" width="10" height="10" rx="2"/>
+<text class="t3" x="24" y="15">compiled from Fortress</text>
+<rect class="bar-g" x="160" y="6" width="10" height="10" rx="2"/>
+<text class="t3" x="176" y="15">generated</text>
+<rect class="bar-j" x="250" y="6" width="10" height="10" rx="2"/>
+<text class="t3" x="266" y="15">Java</text>
+</g>
+<g transform="translate(0,28)">
+<rect class="bx" x="6" y="0" width="348" height="46" rx="5"/><rect class="bar-f" x="6" y="0" width="6" height="46" rx="2"/>
+<text class="t1" x="20" y="19">Dot’s loop body, a closure</text>
+<text class="t2" x="20" y="36">invokeinterface Array1⟦FRR64,0,1000⟧._[_]:=</text>
+</g>
+<g transform="translate(0,84)">
+<rect class="bx" x="6" y="0" width="348" height="46" rx="5"/><rect class="bar-f" x="6" y="0" width="6" height="46" rx="2"/>
+<text class="t1" x="20" y="19">1 · Vector’s springboard</text>
+<text class="t2" x="20" y="36">a forwarder to the body that Array declares</text>
+</g>
+<g transform="translate(0,140)">
+<rect class="bx" x="6" y="0" width="348" height="46" rx="5"/><rect class="bar-f" x="6" y="0" width="6" height="46" rx="2"/>
+<text class="t1" x="20" y="19">2 · Array’s subscript operator</text>
+<text class="t2" x="20" y="36">put(offset(i), v)</text>
+</g>
+<g transform="translate(0,196)">
+<rect class="bx" x="6" y="0" width="348" height="46" rx="5"/><rect class="bar-f" x="6" y="0" width="6" height="46" rx="2"/>
+<text class="t1" x="20" y="19">3 · ReadableArray1’s offset, the bounds check</text>
+<text class="t2" x="20" y="36">0 &lt;= i - b0 &lt; s0, with 0 and 1000 written in</text>
+</g>
+<g transform="translate(0,252)">
+<rect class="bx" x="6" y="0" width="348" height="46" rx="5"/><rect class="bar-f" x="6" y="0" width="6" height="46" rx="2"/>
+<text class="t1" x="20" y="19">4 · the vector, then the primitive array</text>
+<text class="t2" x="20" y="36">put(i, v) = mem.put(i, v), in each</text>
+</g>
+<g transform="translate(0,308)">
+<rect class="bx" x="6" y="0" width="348" height="46" rx="5"/><rect class="bar-f" x="6" y="0" width="6" height="46" rx="2"/>
+<text class="t1" x="20" y="19">5 · JavaArrayStore’s springboard</text>
+<text class="t2" x="20" y="36">builtinPrimitive: invokestatic the wrapper</text>
+</g>
+<g transform="translate(0,364)">
+<rect class="bx" x="6" y="0" width="348" height="46" rx="5"/><rect class="bar-g" x="6" y="0" width="6" height="46" rx="2"/>
+<text class="t1" x="20" y="19">6 · the wrapper, native.…arrayOps</text>
+<text class="t2" x="20" y="36">unbox the store and the index: getValue()</text>
+</g>
+<g transform="translate(0,420)">
+<rect class="bx" x="6" y="0" width="348" height="46" rx="5"/><rect class="bar-j" x="6" y="0" width="6" height="46" rx="2"/>
+<text class="t1" x="20" y="19">7 · the helper, arrayOps.put</text>
+<text class="t2" x="20" y="36">s.put(i, v)</text>
+</g>
+<g transform="translate(0,476)">
+<rect class="bx" x="6" y="0" width="348" height="46" rx="5"/><rect class="bar-j" x="6" y="0" width="6" height="46" rx="2"/>
+<text class="t1" x="20" y="19">8 · FortressArrayStore.put</text>
+<text class="t2" x="20" y="36">transaction()? TXWriteSlot : setVolatile</text>
+</g>
+<g transform="translate(0,540)">
+<rect class="bx dash" x="6" y="0" width="348" height="60" rx="5"/>
+<text class="t1" x="20" y="21">the elements: Object[1000]</text>
+<text class="t2" x="20" y="39">each slot a reference to an RR64 object,</text>
+<text class="t2" x="20" y="53">one double inside, 24 bytes</text>
+</g>
+<defs><marker id="figL-ah" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path class="ah" d="M0,0 L8,4 L0,8 z"/></marker></defs>
+<g class="arr"><path class="ar" d="M180 74 V80" marker-end="url(#figL-ah)"/><path class="ar" d="M180 130 V136" marker-end="url(#figL-ah)"/><path class="ar" d="M180 186 V192" marker-end="url(#figL-ah)"/><path class="ar" d="M180 242 V248" marker-end="url(#figL-ah)"/><path class="ar" d="M180 298 V304" marker-end="url(#figL-ah)"/><path class="ar" d="M180 354 V360" marker-end="url(#figL-ah)"/><path class="ar" d="M180 410 V416" marker-end="url(#figL-ah)"/><path class="ar" d="M180 466 V472" marker-end="url(#figL-ah)"/><path class="ar" d="M180 530 V536" marker-end="url(#figL-ah)"/></g>
+</svg>
+<figcaption>One write, <code>a[i] := v</code>, from <code>Dot</code>’s loop body down to the store. Each arrow is one or two calls. A read takes the same road, and casts the element on the way back up.</figcaption>
+</figure>
+<ol type="1">
+<li><p><strong>The vector’s forwarder.</strong> <code>__DefaultVector</code>’s class extends <code>Vector</code>’s springboard and inherits its <code>_[_]:=</code>, which passes the call to the body that the trait <code>Array</code> declares:</p>
+<pre><code>// Vector⟦FRR64,1000⟧$DefaultTraitMethods._[_]:=(FRR64 v, FZZ32 i)
+checkcast       Array⟦FRR64,FZZ32⟧
+invokestatic    Array⟦FRR64,FZZ32⟧$DefaultTraitMethods._[_]:=(…)FVoid</code></pre></li>
+<li><p><strong>The subscript operator</strong>, <code>opr[i:I]:=(v:E):() = put(offset(i),v)</code>:</p>
+<pre><code>invokeinterface Array⟦FRR64,FZZ32⟧.offset(FZZ32)FZZ32
+invokeinterface Array⟦FRR64,FZZ32⟧.put(FZZ32,FRR64)FVoid</code></pre></li>
+<li><p><strong>The bounds check</strong>, <code>offset</code>: <code>r = i - b0</code>, then <code>0 &lt;= r &lt; s0</code>, with <code>b0</code> and <code>s0</code> written in. Five calls and four new boxes for each element:</p>
+<pre><code>// ReadableArray1⟦FRR64,0,1000⟧$DefaultTraitMethods.offset
+ldc 0       ; invokestatic FZZ32.make(I)FZZ32      // b0
+invokestatic  FortressLibrary.-(FZZ32,FZZ32)FZZ32
+iconst_0    ; invokestatic FZZ32.make(I)FZZ32
+ldc 1000    ; invokestatic FZZ32.make(I)FZZ32      // s0
+invokestatic  FortressLibrary.&lt;=(FZZ32,FZZ32)FBoolean
+invokestatic  FortressLibrary.&lt;(FZZ32,FZZ32)FBoolean
+invokestatic  FortressLibrary.AND(FBoolean,FBoolean)FBoolean
+invokestatic  FortressLibrary.prefix NOT(FBoolean)FBoolean</code></pre></li>
+<li><p><strong>The vector object and the primitive array</strong>, each <code>put(i, v) = mem.put(i, v)</code> over the object below it:</p>
+<pre><code>// __DefaultVector⟦FRR64,1000⟧.put♙
+getfield        mem : PrimitiveArray⟦FRR64,1000⟧
+invokevirtual   PrimitiveArray⟦FRR64,1000⟧.put(FZZ32,FRR64)FVoid
+// PrimitiveArray⟦FRR64,1000⟧.put♙
+getfield        mem : FJavaArrayStore
+checkcast       AnyType$Any
+invokevirtual   FJavaArrayStore.put(FZZ32,Any)FVoid</code></pre>
+<p><code>FJavaArrayStore</code> is the store’s carrier: a hand-written class that holds the Java store in a field, so that a Fortress value can stand for it. On 18 November only the rehearsal’s hack had it. It is now on <code>main</code>, one of the twelve run-time classes that the one library’s build adds.</p></li>
+<li><p><strong>The store’s trait.</strong> <code>JavaArrayStore</code>’s <code>put</code> is bound with <code>builtinPrimitive</code> to a Java helper. The carrier extends the trait’s springboard, whose <code>put</code> calls the generated wrapper:</p>
+<pre><code>// JavaArrayStore$DefaultTraitMethods.put, static
+checkcast       FJavaArrayStore
+invokestatic    native.…nativeHelpers.arrayOps.put(FJavaArrayStore,FZZ32,Any)FVoid</code></pre></li>
+<li><p><strong>The wrapper</strong>, a class that the compile writes into the caches, takes the boxes apart and calls the helper with Java values:</p>
+<pre><code>// native.com.sun.fortress.nativeHelpers.arrayOps.put
+invokevirtual   FJavaArrayStore.getValue()FortressArrayStore
+invokevirtual   FZZ32.getValue()I
+invokestatic    nativeHelpers.arrayOps.put(FortressArrayStore,I,Object)V</code></pre></li>
+<li><p><strong>The helper</strong>, <code>arrayOps.put</code>, one line of Java: <code>s.put(i, v)</code>.</p></li>
+<li><p><strong>The Java store</strong>, <code>FortressArrayStore.put</code>, checks the index, asks for a transaction, and writes:</p>
+<pre><code>invokevirtual   checkIndex(I)V
+invokestatic    transaction()Transaction    // this task’s, or null
+ifnonnull       inside
+invokevirtual   VarHandle.setVolatile([Object;I,Object)V
+inside:
+invokevirtual   Transaction.TXWriteSlot([Object;I,Any)V</code></pre></li>
+</ol>
+<p>So one <code>a[i] := v</code> is 11 calls deep from the loop body, the bounds check’s own calls aside, and the index is checked twice, by Fortress and by Java.</p>
+<p><strong>A read, <code>a[i]</code>,</strong> takes the same road. Layer 2 is <code>opr[i:I]:E = get(offset(i))</code>. At the bottom, <code>get</code> makes a volatile read, or <code>TXReadSlot</code> inside <code>atomic</code>, and refuses an element that holds nothing. On the way up, the primitive array casts the element to <code>RR64</code> with the library’s <code>cast</code>, whose instance at <code>FRR64</code> the loader made, and the loop body casts it once more:</p>
+<pre><code>// PrimitiveArray⟦FRR64,1000⟧.get♙
+getstatic       FortressLibrary⚙$cast⟦FRR64⟧.✉      // the function cast[\RR64\]
+getfield        mem : FJavaArrayStore
+invokevirtual   FJavaArrayStore.get(FZZ32)Any
+invokeinterface Arrow⟦Any,FRR64⟧.apply(Any)FRR64    // instanceof FRR64, else throw</code></pre>
+<p><strong>What the transaction does at an element.</strong> Inside <code>atomic</code>, a read goes to <code>TXReadSlot</code> and a write to <code>TXWriteSlot</code>, keyed by the array and the index. The transaction keeps its writes in a table, and records each read with the value it saw. At commit it takes one global lock, checks each value it read, and writes its table back; if a check fails, the block runs again. The <code>double[]</code> store takes no part (section 17).</p>
+<div class="sources"><span class="label">References</span>
+<ol type="1">
+<li>The layers: <code>javap -c -p</code> of <code>Dot.jar</code>, of the classes that the run saved, of <code>FortressLibrary</code>’s and <code>NativeArray</code>’s jars, and of the wrapper in <code>caches-one/nativewrapper_cache</code>, in this page’s worktree.</li>
+<li>The source of each layer: <a href="https://github.com/palimondo/fortress/blob/main/Library/FortressLibrary.fss#L2466">FortressLibrary.fss</a>, line 2466, <code>Array</code>’s <code>opr[]:=</code>; line 2393, <code>ReadableArray</code>’s <code>opr[]</code>; lines 2633 to 2638, <code>offset</code>; lines 2818 to 2824, <code>__DefaultVector</code>; lines 2536 to 2540, <code>JavaArrayStore</code>; <a href="https://github.com/palimondo/fortress/blob/main/ProjectFortress/LibraryBuiltin/NativeArray.fss#L15-L25">NativeArray.fss</a>, lines 15 to 25; <a href="https://github.com/palimondo/fortress/blob/main/ProjectFortress/src/com/sun/fortress/nativeHelpers/arrayOps.java">arrayOps.java</a>; <a href="https://github.com/palimondo/fortress/blob/main/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FortressArrayStore.java#L35-L58">FortressArrayStore.java</a>, lines 35 to 58.</li>
+<li>The carrier: <a href="https://github.com/palimondo/fortress/blob/main/ProjectFortress/src-one/com/sun/fortress/compiler/runtimeValues/FJavaArrayStore.java">FJavaArrayStore.java</a>; FACTS F-396; the wrapper: F-301.</li>
+<li>The transaction: <a href="https://github.com/palimondo/fortress/blob/main/ProjectFortress/src/com/sun/fortress/runtimeSystem/Transaction.java#L216-L310">Transaction.java</a>, lines 216 to 310, and the global lock at line 83; FACTS F-351; <a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/parallelism-foundations-2026-11-08.md">parallelism-foundations-2026-11-08.md</a>, sections 1.4 and 1.5.</li>
+</ol>
+</div>
+</section>
+
+<section id="s13" class="part">
+<h2><span class="num">13</span>Where the boxes are made, and where the JIT removes them</h2>
+<p>A boxed number is held in a heap object: Java’s <code>Double</code> against <code>double</code>. On the compiled path an <code>RR64</code> is an object of the one library’s class <code>RR64</code>, which extends the hand-written payload class <code>FRR64</code>, which holds one <code>double</code>. The code generator boxes every number, so <code>Dot</code>’s own code holds no <code>dadd</code> or <code>dmul</code>. The multiply <code>a[i] b[i]</code> is a dispatch method, then four calls down to one <code>dmul</code>, between two unboxes and a box:</p>
+<pre><code>// FortressLibrary.juxtaposition(FRR64,FRR64): the dispatch method
+checkcast       RR64
+invokevirtual   RR64.juxtaposition☞0(FRR64)FRR64     // then its ♙ entry
+// RR64.juxtaposition☞0♙, a builtinPrimitive body
+invokestatic    native.…simpleDoubleArith.doubleMul(FRR64,FRR64)FRR64
+// the wrapper
+invokevirtual   FRR64.getValue()D                    // twice
+invokestatic    simpleDoubleArith.doubleMul(DD)D     // return a * b
+invokestatic    FRR64.make(D)FRR64                   // through a method handle: new RR64(d)</code></pre>
+<p>On 18 November the dispatch method called the trait <code>RR64</code>’s interface and its springboard. Now <code>RR64</code> is a value object, and the call goes to its class. <code>FRR64.make</code> calls that class’s <code>make</code> through a method handle found at the first value, and each call makes a new object.</p>
+<p>The second loop’s body, cut:</p>
+<pre><code>// Dot$fn@11.apply(FZZ32 i):   s += a[i] b[i]
+invokestatic    BaseTask.inATransaction()Z           // reading s
+invokevirtual   MutableFValue.getValue()Any          // or Transaction.TXRead
+invokeinterface Array1⟦FRR64,0,1000⟧._[_](FZZ32)FRR64      // a[i]
+invokeinterface Array1⟦FRR64,0,1000⟧._[_](FZZ32)FRR64      // b[i]
+invokestatic    FortressLibrary.juxtaposition(FRR64,FRR64)FRR64
+invokestatic    FortressLibrary.+(FRR64,FRR64)FRR64
+invokestatic    BaseTask.inATransaction()Z           // writing s
+invokevirtual   MutableFValue.setValue(Any)V         // or Transaction.TXWrite</code></pre>
+<p>One iteration of that loop makes these boxes:</p>
+<ul>
+<li>in the range’s own loop, which keeps its index in a mutable cell: the <code>1</code> of <code>i += 1</code>, and the new index, which the cell keeps;</li>
+<li>in each of <code>a[i]</code> and <code>b[i]</code>: none for the element, which the store holds already, but four in the bounds check;</li>
+<li>the product, from the wrapper;</li>
+<li>the sum, which <code>s</code>’s cell keeps.</li>
+</ul>
+<p>That’s two boxes kept and ten dropped, each iteration. In the first loop, <code>i.asRR64</code> and <code>1.0</code> each make a box that the array keeps: a literal is <code>FRR64.make</code> at every run.</p>
+<p><strong>Where the JIT removes a box.</strong> Once a loop is hot, C2, the JVM’s optimizing compiler, inlines the dispatch, the wrapper, the helper, <code>make</code> and the box’s constructors. Escape analysis then drops each box that nothing keeps, such as the product’s. It needs that whole chain inlined, and C2 stops at a depth of 16 by default. In the prelude’s measured loops, a box’s last constructor sat 10 to 12 calls below the loop. Here the bounds check’s <code>-</code> is already 6 calls below the range’s loop, and <code>make</code> now adds a method handle. So by count, this page’s reading, the bounds check’s boxes sit near or past the limit, and may stay. Not measured.</p>
+<p><strong>Where it can’t.</strong> An element’s box: the <code>Object[]</code> keeps it, so it escapes, 24 bytes an element plus its reference. The boxes of <code>s</code> and of the range’s index: each cell keeps its box, 24 and 16 bytes an iteration. And any box that crosses a call C2 doesn’t inline.</p>
+<p><strong>What the boxes cost.</strong> Java models of the compiled boxes, against <code>double[]</code>: a dot product over 4K elements, 6.3 times; a 16-by-16 matrix product, 6.5 times; the row lift, a function applied to each row, 2.6 times. An <code>Object[]</code> behind an interface, with a cast on each read, added only 1.6 to 9 %: the boxes cost, the generic container doesn’t. A <code>double[]</code> store alone buys nothing while each read still makes a box: a dot product over a <code>double[]</code> read through a boxing accessor ran at 8.9 times the bare loop, against 6.4 for boxed storage. So where the elements live and where the arithmetic runs unboxed are two decisions. The record observed the compiled boxes once, while the number types were traits, and not since they are value objects.</p>
+<p><strong>Boxed numbers now.</strong> Your decision makes each built-in number type one value object, an object without identity that no type can extend. Both libraries now have it: the code generator writes each number type’s class over a payload class, so <code>FRR64</code> keeps its <code>double</code>, and the library’s <code>RR64</code> extends it. The boxes stay the same boxes. What changes is that a value whose static type is <code>RR64</code> can only be that class, which unboxing by static type needs (section 15). For arrays that changes no decision. In your words: “All arrays must have the most efficient and performant implementation possible. Otherwise it will remain a research toy, not an HPC language.”</p>
+<div class="sources"><span class="label">References</span>
+<ol type="1">
+<li>Boxing and its cost: FACTS F-11; <a href="https://github.com/palimondo/fortress/blob/main/explorations/perf-probes/kernels/REPORT.md">kernels/REPORT.md</a>, sections 2 and 4. The boxes of <code>Dot</code>: <code>javap -c -p</code> of <code>Dot.jar</code>, of <code>RangeInternals</code>’ <code>CompactFullSeqScalarRange.loop</code>, of <code>FortressLibrary</code>’s <code>juxtaposition</code> and its class <code>RR64</code>, and of <code>simpleDoubleArith</code>’s wrapper, in this page’s worktree; <a href="https://github.com/palimondo/fortress/blob/main/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FRR64.java#L30-L45">FRR64.java</a>, lines 30 to 45, and <a href="https://github.com/palimondo/fortress/blob/main/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FZZ32.java#L40-L55">FZZ32.java</a>, lines 40 to 55, a new object at each <code>make</code>.</li>
+<li>What C2 removes and keeps: FACTS F-301 and F-302; the depths, by counting the frames of section 12; <a href="https://github.com/palimondo/fortress/blob/main/explorations/perf-probes/helper-calls/REPORT.md">helper-calls/REPORT.md</a>, sections 2 to 5.</li>
+<li>A <code>double[]</code> store with boxed traffic: <a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/array-design-review.md">array-design-review.md</a>, “Serious 4”.</li>
+<li>Value objects: POSITIONS P-178; FACTS F-388, the prelude’s, and F-396, the one library’s; the payload class, <a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/carriers-ways-2026-11-13.md">carriers-ways-2026-11-13.md</a>, “Way C”, form 2, and “Way D”.</li>
+<li>Your words, 8 November: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/POSITIONS-history.md">POSITIONS-history.md</a>, P-85, the block of 2026-11-08 02:17Z.</li>
+</ol>
+</div>
+</section>
+
+<section id="s14" class="part">
+<h2><span class="num">14</span>What the rehearsal timed, and why its loop was slow</h2>
+<p>The switch-over rehearsal of 10 November worked in a scratch tree. Two lines pointed its compiled path at the one library, and twelve marked hacks passed the walls that a hack could pass. Then the array program printed <code>a[5] = 25</code>, and the dot program <code>dot = 499500.0</code>. Probe Y, on 13 November, ran the same programs in one build that serves either library by one setting, <code>FORTRESS_LIBRARY=one</code>, which climb batch 33 put on <code>main</code>. Since then each wall has a fix on <code>main</code>, and the same two programs run there (section 11).</p>
+<p>The rehearsal timed the dot loop 5K times, 5M iterations: about 0.8 s compiled and 36 s under walk, without a one-line program’s time. Java over <code>double[]</code> takes 7.5 ms cold and 4.4 ms warm. So about 160 ns an iteration against about 1 ns. It’s one run each, in different sessions at different loads, with the JIT’s warm-up inside and the verifier off: an order of magnitude, no more. Nothing was timed since: the loop of that shape is a gated test on <code>main</code>, untimed.</p>
+<p>Boxing explains 6 to 7 times, by the Java models. The rest has no measured share. The record’s suspects, each seen in today’s bytecode:</p>
+<ul>
+<li>the layers of each read and write, 11 calls, with four boxes in each bounds check;</li>
+<li>the range <code>seq(0#1000)</code>, which calls the loop’s closure each iteration;</li>
+<li>the check for a transaction at a mutable variable. Your rule now drops it where no closure, local function or task names the variable. So the range’s index lost its four checks an iteration, and <code>s</code>, which the loop’s closure names, keeps its two. In another probe, a loop with no captured local fell from 20.75 to 8.03 ns an element, one smoke-test timing;</li>
+<li>a new box for <code>s</code>, and one for the index, each iteration.</li>
+</ul>
+<p>Read the number as a timing from a Swift debug build. It shows that the code runs and how far it is from the goal, not what it will cost. A profile to split the time is proposed, not run.</p>
+<div class="sources"><span class="label">References</span>
+<ol type="1">
+<li>The rehearsal: <a href="https://github.com/palimondo/fortress/blob/main/explorations/compile-ladder/plan-31/probes/switch-rehearsal.md">switch-rehearsal.md</a>, sections 1, 4 and 5; FACTS F-352. Probe Y: <a href="https://github.com/palimondo/fortress/blob/main/explorations/compile-ladder/plan-31/probes/probe-y.md">probe-y.md</a>, section 1; F-353; the setting: F-381.</li>
+<li>The timing: FACTS F-358; <a href="https://github.com/palimondo/fortress/blob/main/explorations/java-baseline/REPORT.md">java-baseline/REPORT.md</a>, section 7; the gated loop: <code>one_library_tests/OneLibraryDot</code>.</li>
+<li>The transaction check: POSITIONS P-183; FACTS F-460; gap ledger row 641, fixed; the range’s loop, <code>javap</code> of <code>RangeInternals</code>’ <code>CompactFullSeqScalarRange.loop♙</code>, which reads and writes its cell with no check. The profile: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/PLAN.md">PLAN.md</a>, phase 6.</li>
+</ol>
+</div>
+</section>
+
+<section id="s15" class="part">
+<h2><span class="num">15</span>The ways to an unboxed store, and to unboxed arithmetic</h2>
+<p>Your decisions set the goal and leave the way open. Unboxed doubles, and arrays of them, are required: “If this should have been high performance language, it cannot be boxed.” Every number type’s array is to be stored in a Java array of its primitive type, <code>double[]</code> first, with the sizes kept in the types. Each number type is one value object, so that compiled code can hold a bare <code>int</code>, <code>long</code> or <code>double</code>. Decision A, how a number type’s array gets its unboxed store, and decision B, where the arithmetic runs unboxed, are open, with no default. When they come is your open question, with decision D (section 18).</p>
+<p><strong>What every store way but A4 needs first.</strong> The tree has a Java store over <code>double[]</code>, <code>FortressRR64ArrayStore</code>, with its helpers, its library trait and, now on <code>main</code>, its carrier, <code>FJavaRR64ArrayStore</code>. It lacks a <code>put</code>, since the team’s only <code>RR64</code> array is immutable, and a mutable Fortress object written for <code>RR64</code> alone. With them, layers 5 to 8 of section 12 run over a <code>double[]</code>. The read’s wrapper already exists, for the immutable array:</p>
+<pre><code>// native.com.sun.fortress.nativeHelpers.arrayOps.getRR64
+invokevirtual   FJavaRR64ArrayStore.getValue()FortressRR64ArrayStore
+invokevirtual   FZZ32.getValue()I
+invokestatic    nativeHelpers.arrayOps.getRR64(FortressRR64ArrayStore,I)D
+invokestatic    FRR64.make(D)FRR64                  // a new box at each read</code></pre>
+<p>So the element lives bare, and each read makes a box at layer 6, which the JIT can drop if it inlines the reader. A write would unbox <code>v</code> with <code>getValue()</code> and store a <code>double</code>. Layers 1 to 4 stay as they are: their descriptors say <code>FRR64</code>.</p>
+<p><strong>Decision A, the store:</strong></p>
+<ul>
+<li><strong>A1, the library’s own type test in the factories.</strong> <code>array1</code>’s <code>typecase</code> already tests the element type to return a vector. Its <code>RR64</code> arm would return a vector object written for <code>RR64</code>, through the library’s <code>cast</code>: one more template, made as <code>__RR64Vector⟦1000⟧</code>, a size and no type in its name. <code>Dot</code>’s <code>invokeinterface Array1⟦FRR64,0,1000⟧</code> stays; the class behind it changes. The cost is one type test per array made, and, at the first array of each size, the classes of each arm tested, eight for <code>RR64</code> (section 11). A probe checked and ran this shape on both paths, in the prelude’s world. The team: Jan Maessen, 2008, of the immutable <code>RR64</code> array: “these should be used in preference to the boxed version”.</li>
+<li><strong>A2, a plain <code>RR64</code> factory beside the generic one, chosen by dispatch.</strong> The code generator writes a dispatch method for the pair, as for any overload; the store classes are A1’s. It compiled and dispatched in a probe. Walk refuses the pair at load today.</li>
+<li><strong>A3, a factory name for each element type</strong>, <code>rr64Vector[\s0\]()</code>. No test at all: the call makes <code>__RR64Vector⟦1000⟧</code> directly. The model must name it, and <code>vector[\RR64,s\]</code> stays boxed.</li>
+<li><strong>A4, the class loader makes an <code>RR64</code> instance’s class with a <code>double[]</code> field.</strong> The team’s direction, and your lean: “I would try to pursue the team’s direction unless we have a clear reason not to go there.” No library line changes and nothing selects. Making <code>PrimitiveArray⟦FRR64,1000⟧</code>, the loader would write a class whose <code>mem</code> is a <code>double[]</code>, with <code>daload</code> and <code>dastore</code> in <code>get</code> and <code>put</code>. Today it only renames: a field of type <code>T</code> becomes <code>LFRR64;</code>, and <code>[D</code> is no class name. So A4 is new work in the loader and in the code generator, which must mark the templates that can be made so and give them the bodies that renaming can’t. Nothing of it exists and no probe has run. What the team left: the loader’s branch for it, <code>if (false) { // Here will go all the magic expando-stuff. }</code>, empty since 2009; and David Chase’s plan, <code>compiler/optimization/Unbox.java</code>, 250 lines that list what to unbox (a primitive such as <code>RR64</code> as a <code>D</code>, an object without fields, unboxed fields, a <code>comprises</code> of unboxable types) and that nothing calls. A4 also needs one name per number type at run time, which each of the seven now has, its payload class’s, such as <code>FRR64</code>. Even with A4, a read through the <code>Array1⟦FRR64,0,1000⟧</code> interface returns an <code>FRR64</code>, unless decision B changes the descriptor.</li>
+<li><strong>A5, a special type</strong>, an <code>RR64Vector</code> that the code generator lowers to a hand-written Java class, as it lowers <code>ZZ32Vector</code> to <code>FZZ32Vector</code> over <code>int[]</code>. No type parameter, no size in its type, not in the specification, and the model names it. It goes against the sizes in the types.</li>
+</ul>
+<p><strong>Decision B, the arithmetic:</strong></p>
+<ul>
+<li><strong>B1, Java helpers over whole arrays.</strong> <code>Vector</code>’s <code>dot</code> would bind a helper that loops over two <code>double[]</code> in Java: one call per whole operation, plain Java inside. It needs a store from decision A, and it helps only whole-array operations: microGPT’s views read their elements one <code>get</code> at a time, boxed, measured at 8.9 times the bare loop in the Java model.</li>
+<li><strong>B2, unboxing by static type in generated code.</strong> Wherever the checker’s type is <code>RR64</code>, the code generator keeps a JVM <code>double</code>: <code>s</code> a <code>double</code>, <code>a[i] b[i]</code> a <code>dmul</code>, <code>f(x: RR64): RR64</code> a method of descriptor <code>(D)D</code>. It boxes only where the value meets <code>Any</code>, a trait above <code>RR64</code>, or a type parameter. In <code>Dot</code>, the loop’s own arithmetic becomes <code>dmul</code> and <code>dadd</code>, but the library’s generic code still sees <code>T</code>: the read through <code>Array1⟦FRR64,…⟧</code> still returns a box, unless A4, or a store object written for <code>RR64</code>, gives it a <code>D</code> descriptor. It needs the closed number types of your value-object decision, which both libraries now have, and a second set of descriptors, which the team named in a comment in <code>NamingCzar</code> and never built. It’s the team’s precedent, <code>Unbox.java</code>’s first case, and the largest code-generator work in the plan.</li>
+<li><strong>B3, both:</strong> B2 for element access and arithmetic, and helpers only where a whole-array kernel beats the JIT, as a measured remainder.</li>
+</ul>
+<div class="sources"><span class="label">References</span>
+<ol type="1">
+<li>Your decisions: POSITIONS P-17, P-84, P-85, P-178; your words of 19 September and 8 November: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/POSITIONS-history.md">POSITIONS-history.md</a>, P-84, the blocks of 2026-10-13 19:09Z and 2026-11-08 02:17Z; your lean, review-queue item 320.</li>
+<li>Decision A’s ways: <a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/array-design-ways.md">array-design-ways.md</a>, section 3, with the probes <code>WayACast</code>, <code>WayACastSized</code> and <code>WayASpec</code>; Maessen, commit <code>353818213</code>.</li>
+<li>Decision B’s ways: <a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/array-design-review.md">array-design-review.md</a>, section 3, B1 to B3, and “Serious 4”.</li>
+<li>What the team left: <a href="https://github.com/palimondo/fortress/blob/main/ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiatingClassloader.java#L163-L176">InstantiatingClassloader.java</a>, lines 163 to 176, first in <code>4179cee84</code>; <a href="https://github.com/palimondo/fortress/blob/main/ProjectFortress/src/com/sun/fortress/compiler/optimization/Unbox.java#L20-L27">Unbox.java</a>, lines 20 to 27, first in <code>bce8b45ae</code>; the descriptors’ comment, <a href="https://github.com/palimondo/fortress/blob/main/ProjectFortress/src/com/sun/fortress/compiler/NamingCzar.java#L265-L290">NamingCzar.java</a>, lines 265 to 290; FACTS F-18.</li>
+<li>The store and its lacks: <a href="https://github.com/palimondo/fortress/blob/main/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FortressRR64ArrayStore.java">FortressRR64ArrayStore.java</a>; <a href="https://github.com/palimondo/fortress/blob/main/ProjectFortress/src-one/com/sun/fortress/compiler/runtimeValues/FJavaRR64ArrayStore.java">FJavaRR64ArrayStore.java</a>; FACTS F-333 and F-396. The wrapper: <code>javap -c -p</code> of <code>caches-one/nativewrapper_cache</code>, in this page’s worktree.</li>
+<li>How a number type’s class holds a bare value: <a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/carriers-ways-2026-11-13.md">carriers-ways-2026-11-13.md</a>, “Way C”, “Way D”, “Way H” and “Way I”; as built: FACTS F-388 and F-396; two names of a carried type at run time: gap ledger row 995.</li>
+</ol>
+</div>
+</section>
+
+<section id="s16" class="part">
+<h2><span class="num">16</span>What runs compiled on <code>main</code>, and what still stops</h2>
+<p>A rung is one change, which one worker builds and a second checks. A run is one launch of a batch’s rungs. The gate is the full check before a run lands. On 18 November no program ran compiled against the one library on <code>main</code>. Since then the batches fixed every wall that this section listed: the carriers, the declarations that the code generator refused, the missing jars, the dispatch method’s package, the duplicate methods and the verifier’s refusal of the library.</p>
+<p><strong>What runs.</strong> The arithmetic of section 8, written with <code>Vector</code> and <code>Matrix</code> and the library’s factories:</p>
+<pre><code>len[\nat n\](x: Vector[\RR64,n\]): ZZ32 = n
+
+run(): () = do
+  u = vector[\RR64,3\]()
+  for i &lt;- seq(0#3) do u[i] := (i + 1).asRR64 end
+  q = matrix[\RR64,2,2\]()
+  q[0,0] := 1.0; q[0,1] := 2.0; q[1,0] := 3.0; q[1,1] := 4.0
+  x = vector[\RR64,2\](1.0)
+  qx = q x
+  xq = x q
+  uu = u + u
+  println(&quot;len(u) = &quot; len(u) &quot;, u DOT u = &quot; (u DOT u))
+  println(&quot;q x = &quot; qx[0] &quot; &quot; qx[1] &quot;, x q = &quot; xq[0] &quot; &quot; xq[1])
+  println(&quot;u + u = &quot; uu[0] &quot; &quot; uu[1] &quot; &quot; uu[2])
+end</code></pre>
+<p class="cap">Under walk, and compiled with the verifier on, it printed the same:</p>
+<pre class="out"><code>len(u) = 3, u DOT u = 14.0
+q x = 3.0 7.0, x q = 4.0 6.0
+u + u = 2.0 4.0 6.0</code></pre>
+<ul>
+<li>The gated tests also run compiled a matrix’s sizes and reads, a rank-3 array, a vector’s <code>SUM</code> and <code>BIG MAX</code>, a whole vector assigned, an array at a size read as the program runs, and arrays indexed by pairs.</li>
+<li>The compiled ladder, 53 microGPT-shaped programs from one printed line to one forward step: 45 run as written, and 51 when a program may take another spelling, mostly with its sizes written in its types. The forward step prints walk’s four values, <code>loss = 2.0245645145698967</code> among them. Of the 32 operations of C4’s vocabulary, 25 run as written and 31 written or sized.</li>
+<li>A varargs parameter is an array. In <code>count(xs: ZZ32...): ZZ32 = |xs|</code>, <code>xs</code> is an <code>ImmutableArray[\ZZ32, ZZ32\]</code>, a write-once array. For <code>count(4, 5, 6)</code>, the compiled call makes an <code>ImmutableArray1[\ZZ32, 0, 3\]</code> with the library’s factory <code>__immutableFactory1</code>, and fills it in order with <code>init</code>, as walk does. Compiled, the program printed <code>3</code>.</li>
+<li>C5, the model written with sizes: run 1 of climb batch 40 cleared six of its seven compiled walls, each by a gated test. The seventh, <code>seq(m)</code> over a matrix’s elements, is run 2’s first task. No stage has yet compiled C5 whole on the landed tree.</li>
+</ul>
+<p><strong>What still stops.</strong></p>
+<ul>
+<li><strong>An array literal.</strong> The code generator has no case for <code>[1 2 3]</code>, so a program with one doesn’t compile, though the checker accepts it.</li>
+<li><strong>Printing a whole array</strong>, found today. The library’s <code>asString</code> of an <code>Array1</code> folds its index-value pairs with <code>mapReduce</code>, and the class of that call’s closure keeps a type parameter unfilled:</li>
+</ul>
+<pre><code>u = vector[\RR64,3\](1.5)
+println(&quot;u[0] = &quot; u[0])
+println(&quot;u = &quot; u)</code></pre>
+<p class="cap">Under walk it printed both lines. Compiled, it printed (shortened):</p>
+<pre class="out"><code>u[0] = 1.5
+java.lang.NoClassDefFoundError
+Caused by: java.lang.NoClassDefFoundError: T$RTTIc
+	at \=AbstractArrow⟦Tuple⟦Indexed⟦Tuple⟦FZZ32,T⟧,FZZ32⟧,Arrow⟦Tuple⟦FZZ32,FRR64⟧,String⟧,…⟧,String⟧.&lt;clinit&gt;
+	at com.sun.fortress.runtimeSystem.RTHelpers.loadClosureClass(RTHelpers.java:138)
+	at com.sun.fortress.runtimeSystem.RTHelpers.findGenericMethodClosure(RTHelpers.java:119)</code></pre>
+<ul>
+<li><strong>A value returned at a size made as the program runs</strong> dies at its next use, and a shifted matrix’s rows are refused, since <code>shift</code> answers the unsized type.</li>
+<li><strong>The model’s unsized arrays</strong> under the checker (section 10), and C4’s and the APL program’s loaders, whose line run 2 fixes.</li>
+<li>Then the switch-over ends: the compiled tests move, and the prelude is deleted. microGPT compiles with its static types and the array design in phase 5, and runs fast in phase 6.</li>
+</ul>
+<div class="sources"><span class="label">References</span>
+<ol type="1">
+<li>The walls of 18 November, each fixed: gap ledger rows 874, the carriers; 1076, <code>__bigOperator2</code>; 993, <code>NN32</code>’s getters; 1062, no jars; 994, the dispatch method’s package; 1078, the verifier’s refusal; FACTS F-396 and F-443. <code>Arr</code>, <code>Dot</code> and <code>ShapesC</code> run past all of them with the verifier on.</li>
+<li>The runs: <code>ShapesC.fss</code>, <code>VarargsCount.fss</code> and <code>PrintVec.fss</code>, each under walk and with <code>FORTRESS_LIBRARY=one bin/fortress link</code> and <code>run</code>. No ledger row names <code>PrintVec</code>’s failure, by this page’s queries of the ledger today; its kind is that of rows 1430 and 1300. The library’s <code>asString</code>: <a href="https://github.com/palimondo/fortress/blob/main/Library/FortressLibrary.fss#L2616-L2627">FortressLibrary.fss</a>, lines 2616 to 2627.</li>
+<li>The gated runs: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/PLAN.md">PLAN.md</a>, “Where we stand”, “Runs.”; <code>one_library_tests/OneLibraryRunMatrixSizes</code>, <code>OneLibraryRunMatrixRead</code>, <code>OneLibraryRunRankThreeArray</code>, <code>OneLibraryRunVectorSum</code>, <code>OneLibraryRunReductionOverArray</code>, <code>OneLibraryRunWholeVectorAssign</code>, <code>OneLibraryRunArrayRunTimeSize</code>, <code>OneLibraryRunTupleIndexedArrays</code>.</li>
+<li>The ladder: <a href="https://github.com/palimondo/fortress/blob/main/explorations/compile-ladder/plan-39/probes/ladder-after-run-4.md">ladder-after-run-4.md</a>, on <code>f7f7f7edc4</code>, the counts and section 2; its run after climb batch 40’s run 1 was not finished when this page was written.</li>
+<li>Varargs: the factory, <a href="https://github.com/palimondo/fortress/blob/main/Library/FortressLibrary.fsi#L1807-L1811">FortressLibrary.fsi</a>, lines 1807 to 1811; <code>one_library_tests/OneLibraryVarargsCount</code>; a varargs method beside another of its arity: gap ledger rows 1086 and 1228.</li>
+<li>C5’s walls: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/CLIMB-BATCH-40.md">CLIMB-BATCH-40.md</a>, section 2, “Where the model stands today”; <a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/batch-40-review.md">batch-40-review.md</a>, “C5 compiled after run 1”; the seventh: gap ledger row 1300.</li>
+<li>What still stops: gap ledger rows 1245, the literal; 1369, the value at an opened size; 1161, a shifted matrix’s rows. The phases: POSITIONS P-33; <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/PLAN.md">PLAN.md</a>, phases 4 to 6.</li>
+</ol>
+</div>
+</section>
+
+<section id="s17" class="part">
+<h2><span class="num">17</span>The transaction checks</h2>
+<p>Two checks ask whether a transaction is open, inside <code>atomic</code> or not.</p>
+<ul>
+<li><strong>On a mutable variable.</strong> <code>var s: RR64</code> lives in a cell, <code>MutableFValue</code>, a small object with one volatile field. Before each read and each write of the cell, the generated code calls <code>BaseTask.inATransaction()</code>, as section 13’s listing shows. Inside <code>atomic</code> the access goes to the transaction; outside, it’s a volatile read or write. Your rule now drops the check where no closure, local function or task names the variable: one thread alone reaches it. Such a local still reverts when an <code>atomic</code> block that doesn’t enclose its declaration aborts. Walk takes the same rule. So in <code>Dot</code> the range’s index has no check, and <code>s</code>, which the loop’s closure names, keeps two each iteration. The record measured about 1 to 2 ns a check.</li>
+<li><strong>On an element.</strong> <code>FortressArrayStore.get</code> and <code>put</code> ask for the current transaction on every call (section 12). The transaction keys an element by array and index, and a nested transaction hands its reads and writes to its parent. An exit out of an <code>atomic</code> block commits its writes, on both paths. The <code>double[]</code> store takes no part in a transaction, so an <code>atomic</code> write into it isn’t tracked. How an unboxed store takes part is open: it stays outside, recorded as a departure; or a slot interface for <code>double</code>, compared by its bits, about 1 to 2 ns an element; or one check per whole-array operation.</li>
+</ul>
+<p>The parallelism review explains the two transaction systems and what they cost. A separate review lays out the ways to cut these checks, so this page leaves them to it.</p>
+<div class="sources"><span class="label">References</span>
+<ol type="1">
+<li><a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/parallelism-foundations-2026-11-08.md">parallelism-foundations-2026-11-08.md</a>, sections 1.4, 1.5, 3.3 and “Questions for the curator”, D1.</li>
+<li>The check on a variable: POSITIONS P-183; FACTS F-460, F-466, F-467 and F-12; gap ledger row 641, fixed; <a href="https://github.com/palimondo/fortress/blob/main/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/MutableFValue.java">MutableFValue.java</a>; <a href="https://github.com/palimondo/fortress/blob/main/ProjectFortress/src/com/sun/fortress/runtimeSystem/BaseTask.java#L281-L289">BaseTask.java</a>, lines 281 to 289.</li>
+<li>The check on an element: <a href="https://github.com/palimondo/fortress/blob/main/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FortressArrayStore.java#L35-L58">FortressArrayStore.java</a>, lines 35 to 58; <a href="https://github.com/palimondo/fortress/blob/main/ProjectFortress/src/com/sun/fortress/runtimeSystem/Transaction.java#L216-L310">Transaction.java</a>, lines 216 to 310; FACTS F-351 and F-401; POSITIONS P-169.</li>
+</ol>
+</div>
+</section>
+
+<header class="parthead" id="part3">
+<p class="eyebrow">Closing</p>
+<h2>Your decisions, and the reports to read</h2>
+<p class="lede">For both parts.</p>
+</header>
+
+<section id="s18" class="part">
+<h2><span class="num">18</span>Your design questions</h2>
+<p><strong>One question now has its evidence: when the array decisions and decision D come.</strong> Climb batch 40’s run 1 showed that C4 and the APL program can’t pass the checker without sized types in five of their model lines (section 10). Your rule holds decision D until microGPT compiles, after the switch-over. Since your decision of 17 November, the switch-over takes microGPT’s slice first and deletes the prelude last, so “after the switch-over” reads two ways. The question offers three ways, with no default on record:</p>
+<ol type="1">
+<li>in phase 5, on the one library, before the prelude is deleted;</li>
+<li>after the prelude is deleted, so microGPT compiles last;</li>
+<li>the array questions answered now, and decision D’s diff shown at microGPT’s first compile.</li>
+</ol>
+<p>Until it is answered, C5 alone carries the compiled measure of the model. A second consequence: walk runs C4’s own <code>×</code> over two unsized arrays only because walk misses the Meet Rule across the library, so a fix of walk’s miss would stop C4 under walk, and waits for decision D too.</p>
+<p><strong>Decided by you:</strong></p>
+<ul>
+<li>Unboxed doubles, and arrays of them, are required.</li>
+<li>Each number type’s array is stored unboxed in a Java array of its primitive type, <code>double[]</code> first, each array with the most efficient store for its element type. Sizes stay in the types as <code>nat</code> parameters, checked. A first version with sizes only as fields was rejected.</li>
+<li>Sizes are checked; a size travels at run time as a descriptor; a size may hold arithmetic. Built, apart from open rows.</li>
+<li>The model’s text is the notation, and a change to a model line comes to you as a diff. The loaders are model programs whose lines a worker fixes without a diff first, reporting how and why: your answer of today.</li>
+<li><code>+</code>, <code>-</code> and <code>MAX</code> between an array and a number come from the library. The diagonal keeps its own product.</li>
+<li>The store sits in a field, its helpers run on both paths, and each number type is one value object.</li>
+<li>A literal’s written static arguments: the element type alone, or the whole list where it matches the literal. A rank-3 literal takes the team’s layout. Both your answers of today; run 2 builds the first on both paths.</li>
+<li>A mutable local that nothing captures takes no transaction check, on both paths. Built.</li>
+</ul>
+<p><strong>Built at a default, waiting for your answer:</strong> the element bound of <code>Vector</code> and <code>Matrix</code>, a number that is a ring at its own type, one bound for the family or one per operation; and a size known only at run time, read as fixed for one call, by the team’s commented clause on <code>NatParam</code>.</p>
+<p><strong>Open, with no default,</strong> for the phase in which microGPT compiles:</p>
+<ul>
+<li>How the factory picks each element type’s store; whether the store also keeps the size as a field; whether a factory for a run-time size returns the unsized <code>Array[\E,I\]</code>.</li>
+<li>Decision A, how a number type’s array gets its unboxed store, A1 to A5 (section 15). A4, the class loader’s way, is on file as your lean to confirm.</li>
+<li>Decision B, where unboxed arithmetic happens, B1 to B3 (section 15).</li>
+<li>Decision D, the sizes in the model’s own types: September’s diff through <code>reflect</code>, or the probe’s form, the sizes as one generic object’s static parameters, as C5 has them (section 10).</li>
+<li>C4’s layout: one parameter vector with views, or nine sized matrices; and which of the vocabulary’s operations move into the library.</li>
+<li>Array comprehensions: left out, the size from the declared type, or the size from the generators. Default: left out for now.</li>
+<li>The element width, <code>RR64</code> or <code>RR32</code>; the default is <code>RR64</code>.</li>
+</ul>
+<div class="sources"><span class="label">References</span>
+<ol type="1">
+<li>The question of when: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/review-queue.md">review-queue.md</a>, item 634; <a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/batch-40-review.md">batch-40-review.md</a>, “For the curator”; walk’s miss: gap ledger row 1427; FACTS F-478.</li>
+<li>Decided: POSITIONS P-17, P-84, P-40, P-41, P-55, P-87, P-88, P-169, P-178, P-183, P-184 and P-185; built: FACTS F-67, F-129, F-146, F-333, F-460.</li>
+<li>At a default: FACTS F-151 and F-270; review-queue items 31 and 30.</li>
+<li>Open: POSITIONS P-85; decision A’s ways, <a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/array-design-ways.md">array-design-ways.md</a>, section 3; your lean, review-queue item 320; decision B’s ways, <a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/array-design-review.md">array-design-review.md</a>, B1 to B3; D, <a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/decision-d-diff.md">decision-d-diff.md</a> and <a href="https://github.com/palimondo/fortress/blob/main/explorations/compile-ladder/plan-39/probes/static-hyperparameters/REPORT.md">static-hyperparameters/REPORT.md</a>; C4’s layout, item 626; comprehensions, item 545; width, D and A, item 37.</li>
+</ol>
+</div>
+</section>
+
+<section id="s19" class="part">
+<h2><span class="num">19</span>The deeper reports</h2>
+<p>Each was checked against the tree and the record, on 17 November and again today for those that changed.</p>
+<ul>
+<li><a href="https://github.com/palimondo/fortress/blob/main/explorations/compile-ladder/rung-model-vocabularies-checker/REPORT.md">Rung M: the model’s programs under the checker</a>, 10 December. <strong>Current.</strong> Each vocabulary line before and after, the declarations at unsized types and those that can’t be made, and the five model places that only decision D clears.</li>
+<li><a href="https://github.com/palimondo/fortress/blob/main/explorations/compile-ladder/plan-39/probes/static-hyperparameters/REPORT.md">The hyperparameters as static parameters: C4’s sizes in its types</a>, 8 December. <strong>Current for walk and the checker.</strong> Its compiled walls, the loaders’ <code>File</code> and the matrix load, are fixed since.</li>
+<li><a href="https://github.com/palimondo/fortress/blob/main/explorations/compile-ladder/plan-39/probes/ladder-after-run-4.md">The compiled ladder after climb batch 39’s run 4</a>, 10 December. <strong>Current until the ladder after climb batch 40’s run 1 lands.</strong></li>
+<li><a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/batch-40-review.md">The review of climb batch 40’s run 1</a>, 10 December. <strong>Current.</strong> Its “For the curator” section is the short form of section 10.</li>
+<li><a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/array-design.md">The array design sketch</a>, 19 September. <strong>Out of date.</strong> It planned arrays in the compiler’s prelude, which your decision to add nothing there replaced. Since then the checker checks sizes, the store moved into a field and the vector’s bound changed. Its account of stamping and its boxing numbers still hold.</li>
+<li><a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/array-design-ways.md">The array questions, every way</a>, 29 September. <strong>Partly out of date.</strong> Its ways for the unboxed store and the model’s sizes are still the menu. Its questions on size arithmetic, run-time sizes and the bound have been built at defaults, its store account changed, and its probes’ folder is gone.</li>
+<li><a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/array-forks-now.md">The array forks now</a>, 9 October. <strong>Out of date.</strong> It sorted 94 checker refusals by question. The count on the one library is 0, and three of its questions are built.</li>
+<li><a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/array-fork2-judgement.md">The judgement on the vector’s bound</a>, 9 October. <strong>Out of date as a question:</strong> its bound is built and its checker crash fixed. Its reasons hold, and your answer is open.</li>
+<li><a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/array-fork3-judgement.md">The judgement on run-time sizes</a>, 9 October. <strong>Out of date as a question:</strong> its way is built in the checker, and the compiled call now runs. Your answer is open.</li>
+<li><a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/decision-d-diff.md">The diff for the model’s sizes</a>, 27 September. <strong>Partly out of date.</strong> It’s still the open decision’s diff, but its patch is only in git now, and its counts are of an older library. The static-hyperparameters probe wrote a second form.</li>
+<li><a href="https://github.com/palimondo/fortress/blob/main/explorations/compiler-probes/vectors/vectors.md">The prelude’s two vectors</a>, 25 September. <strong>Partly out of date.</strong> It holds for <code>ZZ32Vector</code> and <code>StringVector</code>, but its line numbers moved, and “there is no <code>double</code> counterpart” is no longer true: the one library’s <code>RR64</code> store has a compiled <code>double[]</code> class.</li>
+<li><a href="https://github.com/palimondo/fortress/blob/main/explorations/perf-probes/kernels/REPORT.md">microGPT-shaped kernels</a>, 15 September. <strong>Partly out of date.</strong> Its boxing models are still the record’s numbers. Its plan for a prelude <code>RR64</code> array was replaced, and the two loop defects it found are gone.</li>
+<li><a href="https://github.com/palimondo/fortress/blob/main/explorations/compile-ladder/plan-31/probes/switch-rehearsal.md">The switch-over rehearsal</a>, 10 November, and <a href="https://github.com/palimondo/fortress/blob/main/explorations/compile-ladder/plan-31/probes/probe-y.md">probe Y</a>, 13 November. <strong>History.</strong> Every wall they met is fixed on <code>main</code>; the rehearsal’s timing is still the only one.</li>
+</ul>
+<div class="sources"><span class="label">References</span>
+<ol type="1">
+<li>The sketch: POSITIONS P-37; FACTS F-67, F-333, F-151, F-18, F-11.</li>
+<li>Built at defaults: P-55 and F-146; F-270; F-151; the crash, gap ledger row 684, closed. The count of 0: FACTS F-53. The compiled call: F-456.</li>
+<li>The diff: POSITIONS P-87, the patch in the parent of <code>84aef6a4f</code>; the probe’s form, FACTS F-450.</li>
+<li>The vectors: <a href="https://github.com/palimondo/fortress/blob/main/ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi#L529-L556">CompilerBuiltin.fsi</a>, lines 529 to 556; F-333.</li>
+<li>The kernels: gap ledger row 302, closed; POSITIONS P-174, no numeral at run time.</li>
+<li>The rehearsal and probe Y: section 16’s first reference; FACTS F-358.</li>
+</ol>
+</div>
+</section>
+
+<footer class="colophon">
+<p>Written on 17 November 2026 for the curator, from the record and the tree at <code>main</code> <code>9f2ff9b04e</code>; Part 2 brought up to date on 18 November from the record at <code>4bcc1d8b81</code>. Brought up to date again on 10 December 2026, from the record at <code>main</code> <code>954455b257</code>. Every program on the page ran that day in a worktree seeded from the base build of climb batch 40’s run 1 at <code>eaf3b4ebc5</code>, whose code and library equal <code>main</code>’s: under walk, and on the compiled path with <code>FORTRESS_LIBRARY=one</code> and the JVM’s verifier on, with no hack. Each listing is <code>javap</code> of that worktree’s jars and of the classes that its runs saved. No timing was taken. The worktree was removed after.</p>
+</footer>
+</div>
+
+<script>
+{
+  var mk = function (h, sec, nextOf) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'sel';
+    b.setAttribute('aria-label', 'Select this part to have it read aloud');
+    h.appendChild(b);
+    b.addEventListener('click', function (e) {
+      e.preventDefault();
+      var r = document.createRange();
+      r.setStart(h, 0);
+      var end = nextOf(h);
+      if (end) r.setEndBefore(end); else r.setEnd(sec, sec.childNodes.length);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(r);
+    });
+  };
+  document.querySelectorAll('section.part').forEach(function (sec) {
+    var src = sec.querySelector(':scope > .sources');
+    var h2 = sec.querySelector(':scope > h2');
+    if (h2) mk(h2, sec, function () { return src; });
+    sec.querySelectorAll(':scope > h3').forEach(function (h3) {
+      mk(h3, sec, function (h) {
+        var n = h.nextElementSibling;
+        while (n && n.tagName !== 'H3' && !(n.classList && n.classList.contains('sources'))) n = n.nextElementSibling;
+        return n;
+      });
+    });
+  });
+}
+</script>
