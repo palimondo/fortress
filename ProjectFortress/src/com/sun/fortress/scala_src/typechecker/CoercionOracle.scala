@@ -93,9 +93,15 @@ class CoercionOracle(traits: TraitTable,
     isTrue(analyzer.subtype(t, u)) ||
       (analyzer.definitelyExcludes(t, u) && coercesTo(t, u) && rejects(t, u))
 
-  /** Determines if T rejects U. */
+  /**
+   * Determines if T rejects U. A numeral coercion's domain, a numeral type,
+   * excludes every type but a numeral type: no type extends a numeral type,
+   * which is valid only as a coercion's or an operator's parameter type, so
+   * ZZ64 rejects QQ and is no less specific than it (P-174).
+   */
   def rejects(t: Type, u: Type): Boolean =
-    getCoercionsTo(t).forall(ca => analyzer.definitelyExcludes(ca._2.getDomain, u))
+    getCoercionsTo(t).forall(ca => analyzer.definitelyExcludes(ca._2.getDomain, u) ||
+                                   (Types.isNumeralType(ca._2.getDomain) && !Types.isNumeralType(u)))
 
   /** The set of all arrow types for coercions from types T to U. */
   def getCoercionsTo(uu: Type): Set[LiftedCoercion] = {

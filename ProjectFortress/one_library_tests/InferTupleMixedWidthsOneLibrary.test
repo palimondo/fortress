@@ -1,0 +1,5 @@
+# A ZZ32 and a ZZ64 through a tuple parameter (T, T) both convert to ZZ64, compiled under the one library.
+tests=InferTupleMixedWidthsOneLibrary
+link
+run
+run_out_contains=PASS

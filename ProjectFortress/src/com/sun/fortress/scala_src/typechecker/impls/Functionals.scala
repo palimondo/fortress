@@ -371,14 +371,38 @@ trait Functionals { self: STypeChecker with Common =>
       case _ => t
     }
     val argTypes = checked.map(e => opened(normalize(getType(e).get)))
-    val positions = zipWithDomain(argTypes, arrow.getDomain)
+    // A tuple argument at a parameter type that is a tuple of its size stands
+    // element by element, so that a type parameter that is the whole type of
+    // its elements, as T of (T, T), takes the narrowest type into which the
+    // elements convert, as at parameters of type T.
+    def flatten(a: Type, d: Type, e: Expr): List[(Type, Type, Expr)] = (a, d) match {
+      case (STupleType(_, ts, None, Nil), STupleType(_, ds, None, Nil)) if ts.size == ds.size =>
+        val es = e match {
+          case STupleExpr(_, xs, None, Nil, _) if xs.size == ts.size => xs
+          case _ => ts.map(_ => e)
+        }
+        ts.zip(ds).zip(es).flatMap { case ((t, x), y) => flatten(t, x, y) }
+      case _ => List((a, d, e))
+    }
+    def flattenLike(a: Type, d: Type, x: Type): List[Type] = (a, d, x) match {
+      case (STupleType(_, ts, None, Nil), STupleType(_, ds, None, Nil), STupleType(_, xs, None, Nil))
+          if ts.size == ds.size && xs.size == ds.size =>
+        ts.zip(ds).zip(xs).flatMap { case ((t, dd), xx) => flattenLike(t, dd, xx) }
+      case _ => List(x)
+    }
+    val declared = zipWithDomain(argTypes, arrow.getDomain)
+    val flat = declared.zip(checked).flatMap { case ((a, d), e) => flatten(a, d, e) }
+    val positions = flat.map(p => (p._1, p._2))
+    val flatChecked = flat.map(_._3)
+    def flatDomain(dom: Type): List[Type] =
+      declared.zip(zipWithDomain(checked, dom).map(_._2)).flatMap { case ((a, d), x) => flattenLike(a, d, x) }
     val numerals = zipWithDomain(checked, arrow.getDomain).map(p => isNumeral(p._1))
     val fixedElsewhere = positions.filter(p => bare(p._2).isEmpty).flatMap(p => mentioned(p._2)).toSet
     val chosen = positions.flatMap(p => bare(p._2)).distinct.filterNot(fixedElsewhere)
     def valueOf(sargs: List[StaticArg], n: IdOrOp): Option[Type] =
       order.zip(sargs).collectFirst { case (sp, STypeArg(_, _, t)) if sp.getName == n => t }
     def own(n: IdOrOp): List[(Type, Expr)] =
-      positions.zip(checked).collect { case ((t, d), e) if bare(d) == Some(n) &&
+      positions.zip(flatChecked).collect { case ((t, d), e) if bare(d) == Some(n) &&
         !t.isInstanceOf[BottomType] && !hasInferenceVars(t) => (t, e) }
     // The types a chosen parameter may take: its args' types, the types they
     // coerce to, and its declared bound. None leaves it to its upper bounds.
@@ -434,7 +458,7 @@ trait Functionals { self: STypeChecker with Common =>
       }}
       def constraint(inf: ArrowType, ops: Map[Op, Op]): CFormula =
         Formula.and(context.filter(_ => useContext).map(c => analyzer.subtype(inf.getRange, c)).toList ++
-                    zipWithDomain(tys, inf.getDomain).collect { case (Some(t), d) => analyzer.subtype(t, d) })
+                    tys.zip(flatDomain(inf.getDomain)).collect { case (Some(t), d) => analyzer.subtype(t, d) })
       val (resultArrow, sargs) =
         inferStaticParamsHelper(arrow, constraint, false, true, true).getOrElse(return None)
       if (hasInferenceVars(resultArrow) || hasSizeInferenceVars(sargs)) return None
