@@ -139,8 +139,9 @@ FACTS,2026-12-07,coordinator edit,1764,-59,1705,2
 FACTS,2026-12-08,batch,17308,-1,17307,13
 FACTS,2026-12-08,coordinator edit,5699,0,5699,2
 FACTS,2026-12-08,worker (probe/judgement/review),12589,0,12589,5
-FACTS,2026-12-09,batch,19081,-4,19077,12
+FACTS,2026-12-09,batch,32157,-4,32153,18
 FACTS,2026-12-09,coordinator edit,3622,0,3622,2
+FACTS,2026-12-10,coordinator edit,7880,0,7880,1
 INDEX,2026-09-15,worker (probe/judgement/review),12328,0,12328,1
 INDEX,2026-09-16,worker (probe/judgement/review),1774,0,1774,2
 INDEX,2026-09-17,coordinator edit,2547,0,2547,4
@@ -278,7 +279,7 @@ INDEX,2026-12-07,worker (probe/judgement/review),3670,0,3670,5
 INDEX,2026-12-08,coordinator edit,3604,0,3604,6
 INDEX,2026-12-08,worker (probe/judgement/review),8793,0,8793,14
 INDEX,2026-12-09,coordinator edit,429,0,429,1
-INDEX,2026-12-09,worker (probe/judgement/review),2891,0,2891,2
+INDEX,2026-12-09,worker (probe/judgement/review),4401,0,4401,3
 POSITIONS,2026-09-15,coordinator edit,3846,0,3846,1
 POSITIONS,2026-09-15,worker (probe/judgement/review),836,0,836,3
 POSITIONS,2026-09-16,worker (probe/judgement/review),1357,0,1357,1
@@ -370,6 +371,7 @@ POSITIONS,2026-12-07,coordinator edit,2168,0,2168,4
 POSITIONS,2026-12-08,coordinator edit,460,-983,-523,6
 POSITIONS,2026-12-08,worker (probe/judgement/review),220,-61,159,2
 POSITIONS,2026-12-09,coordinator edit,485,-302,183,3
+POSITIONS,2026-12-10,coordinator edit,536,0,536,1
 ledger,2026-09-09,worker (probe/judgement/review),39643,0,39643,1
 ledger,2026-09-14,coordinator edit,5748,0,5748,1
 ledger,2026-09-14,worker (probe/judgement/review),195996,0,195996,7
@@ -500,5 +502,7 @@ ledger,2026-12-07,worker (probe/judgement/review),2139,0,2139,1
 ledger,2026-12-08,batch,31926,-21083,10843,12
 ledger,2026-12-08,coordinator edit,14856,-25,14831,6
 ledger,2026-12-08,worker (probe/judgement/review),17100,-198,16902,6
-ledger,2026-12-09,batch,28212,-32555,-4343,12
+ledger,2026-12-09,batch,46174,-43392,2782,17
 ledger,2026-12-09,coordinator edit,7512,0,7512,2
+ledger,2026-12-09,worker (probe/judgement/review),963,0,963,1
+ledger,2026-12-10,coordinator edit,206,0,206,1

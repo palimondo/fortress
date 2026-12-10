@@ -5924,3 +5924,24 @@ seq,utc,commit,ledger_rows,ledger_chars,facts_chars,positions_chars,index_chars,
 5922,2026-12-09 17:46:42Z,e494283fe,1379,1023520,504731,122406,438250,1026406,504904,122473,438373,,"fortress-repo: climb batch 39b's landing, the area parts brought in line with the fixed rows"
 5923,2026-12-09 17:53:22Z,01910ba14,1379,1023520,504731,122406,438250,1026406,504904,122473,438373,,fortress-repo: the cold read of climb batch 39b's landing
 5924,2026-12-09 18:11:30Z,080fc22e0,1379,1023520,504731,122406,438250,1026406,504904,122473,438373,,"Climb batch 39b's skill update after its landing: the writer's tasks and reports, the cold read, and the orientation upd"
+5925,2026-12-09 18:12:50Z,45cb96c70,1379,1023520,504731,122406,438250,1026406,504904,122473,438373,,"Revival page: where it stands at the landing of climb batch 39b, the record chart regenerated"
+5926,2026-12-09 18:13:26Z,207c30158,1379,1023520,504731,122406,438250,1026406,504904,122473,438373,,After climb batch 39b's landing: the orientation's regression key as the update left it; the page of fortress-repo chang
+5927,2026-12-09 18:14:27Z,f74c68126,1379,1023520,504731,122406,438250,1026406,504904,122473,438373,,"Boot note: run 2's record landed; run 3's preparation on the prep branch, its Fable check running"
+5928,2026-12-09 18:20:26Z,9cec951a4,1380,1024483,504731,122406,438250,1027365,504904,122473,438373,,Merge branch 'prep-39c-2026-12-09'
+5929,2026-12-09 18:20:59Z,229ff3c18,1380,1024483,504731,122406,438250,1027365,504904,122473,438373,,"Climb batch workflow: run 3's block spliced (const BATCH = '39c', rungs D, O, T, V), from the record as amended and chec"
+5930,2026-12-09 18:22:19Z,6c9e9c429,1380,1024483,504731,122406,438250,1027365,504904,122473,438373,,Boot note: climb batch 39's run 3 (39c) launched; its check-in file
+5931,2026-12-09 21:49:57Z,1232ddc85,1383,1027384,507819,122406,438250,1030266,507992,122473,438373,,"Compiled path: no transaction check at an uncaptured local, one value for a numeral at a generic place, IntegerOverflow "
+5932,2026-12-09 21:52:12Z,e3c1f5413,1387,1031493,509946,122406,438250,1034379,510119,122473,438373,,"Walk: refuse a top-level generic more specific than a functional method, read where clauses and written bounds, choose c"
+5933,2026-12-09 21:55:46Z,182160360,1394,1039259,512768,122406,438250,1042145,512941,122473,438373,,"Checker: overloads whose bounds exclude, a self-typed method redeclared on a second path, a where clause read as a bound"
+5934,2026-12-09 21:56:26Z,b8b4a41d3,1394,1039259,516870,122406,438250,1042145,517043,122473,438373,,"Walk: a nested atomic block's reads kept at the outer commit, tryatomic inside atomic as a nested transaction, and no tr"
+5935,2026-12-09 22:02:00Z,5392ffa5f,1394,1028422,516870,122406,438250,1031334,517043,122473,438373,,Close the rows climb batch 39c fixed
+5936,2026-12-09 22:22:06Z,a47dd4f1b,1394,1028422,516870,122406,438250,1031334,517043,122473,438373,,"Climb batch 39c's record: the rungs applied, their commits, rows, tests, demos, points to report and items for the curat"
+5937,2026-12-09 23:09:25Z,c0bf6d90a,1397,1031608,517785,122406,438250,1034520,517958,122473,438373,,Fold the review's corrections
+5938,2026-12-09 23:14:24Z,5591d372a,1397,1031608,517807,122406,438250,1034520,517980,122473,438373,batch 39c,Record the gate's tables and the microGPT walk check
+5939,2026-12-09 23:46:37Z,e62bfbded,1397,1031608,517807,122406,439760,1034520,517980,122473,439883,,"Climb batch 39c's post-batch review: R-996's bridge tie fixed at his word and its byte order without a home, Array2Slice"
+5940,2026-12-10 01:14:18Z,cd1d0737b,1397,1031814,525687,122942,439760,1034726,525860,123009,439883,,"Climb batch 39c's record landing: FACTS, POSITIONS and row 996 brought in line with run 3, climb batch 39b's held numera"
+5941,2026-12-10 01:14:18Z,8ea78b8dc,1397,1031814,525687,122942,439760,1034726,525860,123009,439883,,"Climb batch 39c's record landing: PLAN, PLAN-history and the review queue routed after run 3, item 539 reopened, and the"
+5942,2026-12-10 02:09:00Z,3ce723634,1397,1031814,525687,122942,439760,1034726,525860,123009,439883,,"fortress-repo: climb batch 39c's landing, the orientation update installed"
+5943,2026-12-10 02:10:14Z,294810ecb,1397,1031814,525687,122942,439760,1034726,525860,123009,439883,,"fortress-repo: climb batch 39c's landing, the other parts brought in line"
+5944,2026-12-10 02:21:59Z,662546d0a,1397,1031814,525687,122942,439760,1034726,525860,123009,439883,,fortress-repo: the cold read of climb batch 39c's landing
+5945,2026-12-10 02:44:03Z,2fd8502ef,1397,1031814,525687,122942,439760,1034726,525860,123009,439883,,"Climb batch 39c's skill update after its landing: the writer's tasks and reports, the cold read, and the orientation upd"
