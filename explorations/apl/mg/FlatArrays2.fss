@@ -200,4 +200,20 @@ flat(ms: Array[\RR64,(ZZ32,ZZ32)\]...): Array[\RR64,ZZ32\] = do
     end
     out
   end
+
+(* --------------------------------------- arrays without sizes in their types *)
+(* An array whose run-time type is sized takes the sized declaration, which is
+   more specific; these bodies see the array at its size through a view and
+   forward to the sized declaration. *)
+object VectorView[\T extends { Number, MultiplicativeRing[\T\] }, nat n\](base: Array[\T,ZZ32\]) extends Vector[\T,n\]
+    get(j: ZZ32): T = base.get(j)
+    put(j: ZZ32, x: T): () = base.put(j, x)
+    init0(j: ZZ32, x: T): () = base.init0(j, x)
+    replica[\U\](): Array1[\U,0,n\] = array1[\U,n\]()
+end
+opr DOT(a: Array[\RR64,ZZ32\], b: Array[\RR64,ZZ32\]): RR64 = dotN(a, b, reflect(|a|))
+dotN[\nat n\](a: Array[\RR64,ZZ32\], b: Array[\RR64,ZZ32\], _: N[\n\]): RR64 =
+    (VectorView[\RR64,n\](a)) DOT (VectorView[\RR64,n\](b))
+opr juxtaposition[\I extends Index\](s: RR64, a: Array[\RR64,I\]): Array[\RR64,I\] = a.map[\RR64\](fn (e: RR64): RR64 => s e)
+opr juxtaposition[\I extends Index\](a: Array[\RR64,I\], s: RR64): Array[\RR64,I\] = a.map[\RR64\](fn (e: RR64): RR64 => e s)
 end

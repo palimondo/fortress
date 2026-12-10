@@ -188,4 +188,37 @@ flat(ms: Array[\RR64,(ZZ32,ZZ32)\]...): Array[\RR64,ZZ32\] = do
     end
     out
   end
+
+(* --------------------------------------- arrays without sizes in their types *)
+(* The model's arrays carry no size in their types (the constructors above
+   answer Array[\RR64,ZZ32\] and Array[\RR64,(ZZ32,ZZ32)\]); these take them
+   at those types.  An array whose run-time type is sized takes the sized
+   declaration, which is more specific; these bodies see the array at its size
+   through a view and forward to the sized declaration. *)
+object VectorView[\T extends { Number, MultiplicativeRing[\T\] }, nat n\](base: Array[\T,ZZ32\]) extends Vector[\T,n\]
+    get(j: ZZ32): T = base.get(j)
+    put(j: ZZ32, x: T): () = base.put(j, x)
+    init0(j: ZZ32, x: T): () = base.init0(j, x)
+    replica[\U\](): Array1[\U,0,n\] = array1[\U,n\]()
+end
+object MatrixView[\T extends { Number, MultiplicativeRing[\T\] }, nat r, nat c\](base: Array[\T,(ZZ32,ZZ32)\]) extends Matrix[\T,r,c\]
+    get(ij: (ZZ32,ZZ32)): T = base.get(ij)
+    put(ij: (ZZ32,ZZ32), x: T): () = base.put(ij, x)
+    init0(ij: (ZZ32,ZZ32), x: T): () = base.init0(ij, x)
+    replica[\U\](): Array2[\U,0,r,0,c\] = array2[\U,r,c\]()
+end
+opr DOT(a: Array[\RR64,ZZ32\], b: Array[\RR64,ZZ32\]): RR64 = dotN(a, b, reflect(|a|))
+dotN[\nat n\](a: Array[\RR64,ZZ32\], b: Array[\RR64,ZZ32\], _: N[\n\]): RR64 =
+    (VectorView[\RR64,n\](a)) DOT (VectorView[\RR64,n\](b))
+opr juxtaposition[\I extends Index\](s: RR64, a: Array[\RR64,I\]): Array[\RR64,I\] = a.map[\RR64\](fn (e: RR64): RR64 => s e)
+opr juxtaposition[\I extends Index\](a: Array[\RR64,I\], s: RR64): Array[\RR64,I\] = a.map[\RR64\](fn (e: RR64): RR64 => e s)
+view(p: Array[\RR64,ZZ32\], off: ZZ32, nr: ZZ32, nc: ZZ32): Array[\RR64,(ZZ32,ZZ32)\] = viewU(p, off, nr, nc, reflect(|p|))
+viewU[\nat s\](p: Array[\RR64,ZZ32\], off: ZZ32, nr: ZZ32, nc: ZZ32, _: N[\s\]): Array[\RR64,(ZZ32,ZZ32)\] =
+    view(VectorView[\RR64,s\](p), off, nr, nc)
+gather[\T extends { Number, MultiplicativeRing[\T\] }\](m: Array[\T,(ZZ32,ZZ32)\], ks: Array[\ZZ32,ZZ32\]): Array[\T,(ZZ32,ZZ32)\] = do
+    (r1, c1) = m.bounds.upper
+    gatherN(m, ks, reflect(r1 + 1), reflect(c1 + 1), reflect(|ks|))
+  end
+gatherN[\T extends { Number, MultiplicativeRing[\T\] }, nat r, nat c, nat k\](m: Array[\T,(ZZ32,ZZ32)\], ks: Array[\ZZ32,ZZ32\], _: N[\r\], _: N[\c\], _: N[\k\]): Array[\T,(ZZ32,ZZ32)\] =
+    gather(MatrixView[\T,r,c\](m), VectorView[\ZZ32,k\](ks))
 end

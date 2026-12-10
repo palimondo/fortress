@@ -4,6 +4,7 @@
 component AplMg
 export AplMg
 import FlatArrays2.{...}
+import NatReflect.{...}
 
 tally[\nat s\](v: Vector[\ZZ32,s\]): ZZ32 = |v|
 
@@ -36,4 +37,7 @@ opr +[\I extends Index\](s: ZZ32, a: Array[\ZZ32,I\]): Array[\ZZ32,I\] = a.map[\
 
 pow(b: RR64, e: ZZ32): RR64 = b^e
 
+outerLt(l: Array[\ZZ32,ZZ32\], r: Array[\ZZ32,ZZ32\]): Array[\RR64,(ZZ32,ZZ32)\] = outerLtN(l, r, reflect(|l|), reflect(|r|))
+outerLtN[\nat s, nat k\](l: Array[\ZZ32,ZZ32\], r: Array[\ZZ32,ZZ32\], _: N[\s\], _: N[\k\]): Array[\RR64,(ZZ32,ZZ32)\] =
+    outerLt(VectorView[\ZZ32,s\](l), VectorView[\ZZ32,k\](r))
 end

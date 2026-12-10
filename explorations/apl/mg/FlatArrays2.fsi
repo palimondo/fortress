@@ -140,4 +140,13 @@ pick[\nat k, nat c\](m: Matrix[\RR64,k,c\], ks: Vector[\ZZ32,k\]): Array[\RR64,Z
 (* ⊃,/,¨ : the matrices ravelled and catenated into one vector, in order *)
 flat(ms: Array[\RR64,(ZZ32,ZZ32)\]...): Array[\RR64,ZZ32\]
 
+(* ------------------------------------- arrays without sizes in their types
+   The model's arrays carry no size in their types: the operations that it
+   applies to them, at those types, each forwarding to the sized one; and the
+   view of such an array at its size, which AplMg's forwarding uses too. *)
+object VectorView[\T extends { Number, MultiplicativeRing[\T\] }, nat n\](base: Array[\T,ZZ32\]) extends Vector[\T,n\] end
+opr DOT(a: Array[\RR64,ZZ32\], b: Array[\RR64,ZZ32\]): RR64
+opr juxtaposition[\I extends Index\](s: RR64, a: Array[\RR64,I\]): Array[\RR64,I\]
+opr juxtaposition[\I extends Index\](a: Array[\RR64,I\], s: RR64): Array[\RR64,I\]
+
 end

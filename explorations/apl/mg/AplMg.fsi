@@ -48,4 +48,8 @@ opr +[\I extends Index\](s: ZZ32, a: Array[\ZZ32,I\]): Array[\ZZ32,I\]
    NOTES-worker.md) *)
 pow(b: RR64, e: ZZ32): RR64
 
+(* the causal mask's comparison at the model's keys, whose types carry no
+   size: forwards to the sized one *)
+outerLt(l: Array[\ZZ32,ZZ32\], r: Array[\ZZ32,ZZ32\]): Array[\RR64,(ZZ32,ZZ32)\]
+
 end
