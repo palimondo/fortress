@@ -208,7 +208,19 @@ The gate's atomic runs (24 programs, three runs each at four threads), on `85e5e
 
 ## The whole tracks
 
-WHOLE-TRACKS-PLACEHOLDER
+Once each, on `85e5eb1568`'s code, after the last edit of code, from the worktree's root:
+
+    $ ant testQuick                       # 2026-12-10T04:01:06Z
+    [junit] Tests run: 86, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 86.039 sec
+    [junit] Tests run: 263, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 123.044 sec
+    [junit] Tests run: 2060, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 504.182 sec
+    BUILD SUCCESSFUL
+    Total time: 8 minutes 26 seconds
+    $ ant testOneLibrary                  # 04:09:38Z
+    [junit] Tests run: 166, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 318.732 sec
+    BUILD SUCCESSFUL
+
+The misc track's tests that read the build, by `ant testOnly -DtestPattern=<class>` on the same code: `MethodSizeJUTest` 'Tests run: 2, Failures: 0', `LocalTransactionCheckJUTest` 'Tests run: 3, Failures: 0', `ForkByWorkJUTest` 'Tests run: 3, Failures: 0', `ForwarderOrderJUTest` 'Tests run: 4, Failures: 0'; `DispatchOrderJUTest` 'Tests run: 6, Failures: 0' on `60eda9af65`'s code and 'OK (6 tests)' by hand under `-XX:hashCode=0` on `85e5eb1568`'s.
 
 ## Points to report
 
