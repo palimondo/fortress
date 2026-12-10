@@ -3427,7 +3427,8 @@ parameter of bound \TYP{Any} cannot be overloaded.
 \seclabel{revival-dispatch}
 
 \begin{description}
-\item[Affected section] \secref{resolving-overloading}.
+\item[Affected sections] \secref{resolving-overloading}; by the amendment of
+10~December 2026, \secref{static-arg-inference}.
 \item[Change] The paragraph on dispatch gains sentences: a declaration with
 static parameters is applicable to a call at run time when some instance of it
 within its bounds is, so the declaration to which a call dispatches may be one
@@ -3443,6 +3444,17 @@ the value does not fix the type parameter.
 Two examples follow the definition of ``more specific'': a generic declaration
 beside a plain one that is more specific, and a generic declaration that a call
 reaches only by dispatch, at the instance the value fixes, with a box.
+An amendment of 10~December 2026 has the declaration that the static call
+selected run at the same instance as any other to which the call dispatches,
+the intersection of the upper bounds placed on each type parameter, where the
+paragraph had it run at the instance inferred for the call; the instance
+inferred for the call gives the call its static type, which bounds the instance
+at which the declaration runs.
+\secref{static-arg-inference}, which said that the call invokes the instance
+that it infers and that the converted call runs it, says that it infers the
+instance at which the call is checked and its arguments are converted, and that
+the converted call dispatches, with a box; the box of the paragraph on dispatch
+gains the amendment and says what each implementation runs.
 \item[Rationale] This change does not follow from route~A.
 Which declaration runs follows from the revival's decision of 28~September 2026
 that declarations are compared on the parameter types they declare, a
@@ -3464,19 +3476,45 @@ Naden's notes of 2012 on instantiation at run time restricted by the return type
 type group's draft of that rule; the type group's paper of 2011 left the
 run-time inference of the static arguments of a dispatched declaration ``beyond
 the scope of this paper'' (\nolinkurl{Papers/Types/rules.tick}, lines 118--129).
-The paper's dispatcher solves every call so; this text keeps the instance
-inferred for the declaration that the static call selected, which differs from
-the paper's only for a type parameter that neither the static type of the call
-nor an invariant position in a parameter type constrains.
+The paper's dispatcher solves every call so; the revival's text of
+29~September 2026 kept the instance inferred for the declaration that the static
+call selected, which differs from the paper's only for a type parameter that
+neither the static type of the call nor an invariant position in a parameter
+type constrains.
+The amendment follows the revival's decision of 8~December 2026 that the
+paragraph states the paper's rule for that declaration too: a type parameter
+that a call's arguments do not fix, also where dispatch picks the declaration
+that the static call selected, takes its bound under the static type of the
+call, the rule that the revival took from the paper on 29~September 2026; the
+kept instance was the wording of an earlier judgement, which no decision of the
+revival had chosen over the paper's rule.
+A reversal of the amendment would restore the two sentences that it replaces
+and the sentence of \secref{static-arg-inference} that the converted call runs
+the instance that inference gives.
 The full reasoning is in
 \nolinkurl{explorations/compile-ladder/rung-spec-overloading/decision-record.md}
 in the revival's repository.
-\item[Effect] No value that a valid program computes changes.
-The interpreter, which has no static types, and the compiled path, whose
-dispatcher is not given the static type of the call, take the dynamic type of
-the argument where the value does not fix the type parameter; the compiled
-path's departure is gated as an expected failure (row~538 of the revival's gap
-ledger).
+\item[Effect] The change of 29~September 2026 changed no value that a valid
+program computes.
+The amendment changes the instance at which a declaration that the static call
+selected runs where neither the value nor the static type of the call fixes a
+type parameter, and a value built from that type parameter shows it: for
+\EXP{\VAR{wrapAny}\llbracket{}T \KWD{extends} \TYP{Number}\rrbracket(x\COLON{}T)\COLON\TYP{Any} = \TYP{Box}\llbracket{}T\rrbracket(x)},
+the call \EXP{\VAR{wrapAny}(z)} with \VAR{z} of type \EXP{\mathbb{Z}32} builds
+\EXP{\TYP{Box}\llbracket\TYP{Number}\rrbracket}, where the paragraph gave
+\EXP{\TYP{Box}\llbracket\mathbb{Z}32\rrbracket}.
+Neither implementation runs the rule yet where the value does not fix the type
+parameter.
+The interpreter, which has no static types, takes the dynamic type of the
+argument, and builds \EXP{\TYP{Box}\llbracket\mathbb{Z}32\rrbracket} for that
+call, also where the argument's static type is \TYP{Number}.
+The compiled path runs a declaration that the static call selected at the
+instance inferred for the call, \EXP{\TYP{Box}\llbracket\mathbb{Z}32\rrbracket}
+for that call and \EXP{\TYP{Box}\llbracket\TYP{Number}\rrbracket} where the
+argument's static type is \TYP{Number}, and, since its dispatcher is not given
+the static type of the call, any other declaration at the dynamic type of the
+argument, gated as an expected failure; both are row~538 of the revival's gap
+ledger.
 The instance of a \KWD{nat} or \KWD{int} parameter that nothing fixes at run
 time is not described (\secref{revival-notrevised}).
 \item[Original text] The paragraph is unchanged:

@@ -65,7 +65,10 @@ declaration more specific than the one that fits it at its default
 
 \emph{Instantiation.}
 The static arguments of the chosen declaration are then inferred, and with them
-the instance of the declaration that the call invokes:
+the instance of the declaration at which the call is checked and its arguments
+are converted; the instance at which the declaration runs is the one that
+\secref{resolving-overloading} gives, under the static type that this instance
+gives the call:
 \begin{itemize}
 \item A type parameter, or a \KWD{nat} or \KWD{int} parameter, that the
 declared type of a parameter mentions other than as the whole type, as
@@ -288,7 +291,14 @@ and \EXP{\VAR{op}(a\COLON\TYP{Any}, b\COLON\TYP{Any})}, the call
 type \EXP{\mathbb{Z}64}, chooses the first, which is applicable without
 coercion, since its instance at \TYP{Number} is, and is more specific than the
 second; the first is instantiated at \EXP{\mathbb{Z}64}, \VAR{z} is coerced,
-and the converted call runs that instance.
+and the converted call dispatches to the first.
+\revision{revival-dispatch}{The revival's text said that the call invokes the
+instance inferred here, and that the converted call runs it.
+An amendment of 10~December 2026 has the declaration that the static call
+selected run, as any other to which the call dispatches, at the instance that
+\secref{resolving-overloading} gives, the rule of the type group's paper of
+2019; neither implementation runs it yet where the value does not fix the type
+parameter.}
 \revision{revival-inference}{The interpreter has no static types and applies
 the same rule at dispatch, from the run-time types of the arguments: it infers
 the static arguments of a declaration with static parameters with coercion,
