@@ -13,6 +13,7 @@ package com.sun.fortress.compiler;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -1698,6 +1699,13 @@ nameTemp + "\n" +
                             		"generic instantiation analysis for overload dispatch");
                         }
                     }
+                    /* The places in the parameters' order, by their locals: instances is a set
+                     * that iterates in the order of the TypeStructures' identity hashes, so that
+                     * two compiles chose another first place and compared the others in another
+                     * order (R-996). */
+                    Collections.sort(invariantInstances);
+                    Collections.sort(covariantInstances);
+                    Collections.sort(contravariantInstances);
                     
                     // if any invariant instances, we must use that RTTI and check that 
                     //1) any other invariant instances are the same type (each subtypes the other)

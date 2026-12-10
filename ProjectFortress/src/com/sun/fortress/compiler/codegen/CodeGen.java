@@ -1911,8 +1911,12 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             // initial set of potential overloads is this trait/object's methods
             Set<Functional> perhapsOverloaded = new HashSet<Functional>(funcs);
             
+            /* The inherited declarations of the name in the order of their places, so that the
+             * bridges by which this type's own declarations narrow them are written in one order:
+             * toConsiderFixed holds them in sets that iterate in the order of the Functionals'
+             * identity hashes, so that two compiles of one source wrote them in two (R-996). */
             for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> overridden :
-                toConsiderFixed.getEmptyIfMissing(name)) {
+                byPlace(toConsiderFixed.getEmptyIfMissing(name))) {
                 // toConsider.matchFirst(name)) {
                 Functional super_func = overridden._1();
                 StaticTypeReplacer super_inst = overridden._2();
