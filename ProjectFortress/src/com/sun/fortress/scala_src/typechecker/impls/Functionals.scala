@@ -1588,8 +1588,28 @@ trait Functionals { self: STypeChecker with Common =>
       val cands = (types ++ default.toList).flatMap(t => t :: coercions.getCoercionTargetsFrom(t)).
                     distinct.filter(t => !hasInferenceVars(t) && converts(t) &&
                                          types.forall(coercions.substitutableFor(_, t)))
-      cands.find(c => cands.forall(coercions.noLessSpecific(c, _)))
+      // a numeral whose conversions tie, as 2.5's into QQ and RR64, reads
+      // its default (P-173)
+      cands.find(c => cands.forall(coercions.noLessSpecific(c, _))).orElse(
+        default.filter(d => cands.contains(d) && !cands.exists(c => c != d &&
+          coercions.noLessSpecific(c, d) && !coercions.noLessSpecific(d, c))))
     }
+  }
+
+  /**
+   * The narrowest type that typed values alone meet at, where their types
+   * differ and none holds the others: among their types and the types they
+   * coerce to, the narrowest that each is substitutable for, as a type
+   * parameter's arguments meet (inference.tex, "The Static Arguments of a
+   * Call"), so a ZZ32 beside a ZZ64 meets at ZZ64. None where one type holds
+   * the others, or no such type is found.
+   */
+  def typedMeeting(types: List[Type]): Option[Type] = {
+    val ts = types.distinct
+    if (ts.size < 2 || ts.exists(hasInferenceVars) || ts.exists(t => ts.forall(isSubtype(_, t)))) return None
+    val cands = ts.flatMap(t => t :: coercions.getCoercionTargetsFrom(t)).distinct.
+                  filter(c => ts.forall(coercions.substitutableFor(_, c)))
+    cands.find(c => cands.forall(coercions.noLessSpecific(c, _)))
   }
 
   /**

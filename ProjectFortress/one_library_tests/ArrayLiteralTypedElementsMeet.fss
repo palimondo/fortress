@@ -1,0 +1,17 @@
+(* The elements of an array literal that writes no static argument and stands at no typed place meet at the narrowest type into which they all convert, as the arguments of a type parameter that is their parameters' whole type do (aggregate.tex, section "Array Expressions"). *)
+component ArrayLiteralTypedElementsMeet
+export Executable
+
+run(): () = do
+  k: ZZ32 = 3
+  l: ZZ64 = 4
+  numerals = [1 2]
+  wn: ZZ32[2] = numerals
+  both = [k l]
+  wt: ZZ64[2] = both
+  mixed = [k 2.5]
+  wm: RR64[2] = mixed
+  println("" wn[0] " " wt[0] " " wm[0])
+end
+
+end
