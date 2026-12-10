@@ -7252,6 +7252,60 @@ This type can be abbreviated as \EXP{T [n_{\mathrm{0}}, \cdots, n_{k-1}]}.
 \item[Route C] The same under route~C.
 \end{description}
 
+\subsection{A method without a body that the API does not export}
+\seclabel{revival-export-unexported-abstract}
+
+\begin{description}
+\item[Affected section] \secref{export-statements}.
+\item[Change] After the sentence by which a satisfying trait or object
+declaration may contain method and field declarations that the \apiN\ does
+not export, a sentence states that each of its method declarations that has
+no body, which \secref{methods} calls an abstract method declaration, and
+does not include the modifier \KWD{private}, must be declared by the exported
+trait or object declaration.
+The passage gains a box.
+\item[Rationale] This change does not follow from route~A; it states the rule
+that the compiled export check has built since 2012, where the text and that
+check disagreed, as the revival's rule that a defect is fixed as the work goes
+asks of a disagreement between the text and an implementation.
+Tristan King's ``Bug fix: the export checker ensures that abstract method are
+revealed in API'' of 3~May 2012 (commit \texttt{aadfc4bef}) made the check
+refuse a component whose method without a body, in a trait or object of an
+exported declaration, the \apiN\ does not declare, ``Asbtract method \ldots\
+is not declared in the API''; the revival spares a private one.
+The code generator relies on the rule: a method that an imported \apiN's
+trait declares without \KWD{abstract} counts as a body of that trait
+(\secref{revival-export-bodiless}), so a method left abstract in the
+component and absent from the \apiN\ would leave the importer's class without
+the method's declaration.
+The sentence before it stands for a method or field with a body, which the
+\apiN\ need not export.
+A reversal would let the export check accept such a component, and would ask
+the code generator to name the abstract method in the trait's class from the
+component's declaration, which no importer reads.
+The full reasoning is in
+\nolinkurl{explorations/compile-ladder/rung-compiled-lazyinit-bridges/REPORT.md}
+in the revival's repository.
+\item[Effect] The compiled type checker refuses a component whose trait
+declares, beside the \apiN's methods, a method without a body that the \apiN\
+does not declare
+(\nolinkurl{explorations/compile-ladder/rung-spec-triage-export/probes/ProbeAbstractMethodNotExported.fss}
+in the revival's repository, a program that it refuses as the text now says).
+The interpreter compares no component with the \apisN\ it exports, so it loads
+and runs such a component (row~841 of the revival's gap ledger).
+\item[Original text] \nolinkurl{Specification-1.0-frozen/basic/components/source-code.tex},
+lines 409--414:
+\begin{quote}
+A satisfying trait or object declaration
+may contain method and field declarations not exported by the API
+but these might not be overloaded
+with method or field declarations provided by
+(contained in or inherited by)
+any declarations exported by the API.
+\end{quote}
+\item[Route C] The same under route~C.
+\end{description}
+
 \subsection{Passages not yet revised}
 \seclabel{revival-notrevised}
 

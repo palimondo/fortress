@@ -462,6 +462,17 @@ but these might not be overloaded
 with method or field declarations provided by
 (contained in or inherited by)
 any declarations exported by the API.
+Each method declaration of a satisfying trait or object declaration
+that has no body, which is an abstract method declaration (\secref{methods}),
+and does not include the modifier \KWD{private}
+must be declared by the exported trait or object declaration.
+\revision{revival-export-unexported-abstract}{The Working Draft of February 2011 let a
+satisfying trait or object declaration contain any method declaration that
+the \apiN\ does not export.
+The revival states beside it the rule of the type group's compiled type
+checker of 2012, which the code generator relies on: a component's method
+declaration without a body that is not private must be declared by the
+\apiN.}
 \note{
 Victor: is this true even for getters and setters?
 That is, can we not define both a getter and a setter
