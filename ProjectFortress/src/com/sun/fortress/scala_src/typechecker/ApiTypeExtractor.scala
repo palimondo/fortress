@@ -17,6 +17,7 @@ import com.sun.fortress.compiler.index.ApiIndex
 import com.sun.fortress.compiler.index.ComponentIndex
 import com.sun.fortress.compiler.index.ObjectTraitIndex
 import com.sun.fortress.compiler.index.TraitIndex
+import com.sun.fortress.compiler.typechecker.StaticTypeReplacer
 import com.sun.fortress.exceptions.StaticError
 import com.sun.fortress.exceptions.TypeError
 import com.sun.fortress.nodes._
@@ -31,12 +32,16 @@ import com.sun.fortress.scala_src.useful.Sets._
  * PropertyDecl is not yet handled.
  * Abstract function declarations coverage is not yet handled.
  * A varargs parameter writes its type, and is kept as written.
+ * A method's parameter that neither it nor the api types takes its type from
+ * the abstract declaration that the method implements.
  */
 class ApiTypeExtractor(component: ComponentIndex,
                        globalEnv: GlobalEnvironment) extends Walker {
 
   var exports = Map[APIName, ApiIndex]()
   var inTraitOrObject: Option[IdOrOpOrAnonymousName] = None
+  // The types that the trait or object being walked extends.
+  var inExtends: List[TraitType] = Nil
 
   def check() = {
     for ( api <- toSet(component.exports) ) {
@@ -214,6 +219,85 @@ class ApiTypeExtractor(component: ComponentIndex,
        same(toOption(p.getVarargsType), toOption(q.getVarargsType))) }
   }
 
+  private def baseTypes(extendsC: List[TraitTypeWhere]): List[TraitType] =
+    extendsC.flatMap(_.getBaseType match { case t: TraitType => List(t); case _ => Nil })
+
+  // The index of the trait that t names: the component's own, or an api's.
+  private def traitIndex(t: TraitType): Option[TraitIndex] = {
+    val n = t.getName
+    val tc = toOption(n.getApiName) match {
+      case Some(api) if globalEnv.definesApi(api) =>
+        globalEnv.api(api).typeConses.get(SId(n.getInfo, None, n.getText))
+      case Some(_) => null
+      case None => component.typeConses.get(n)
+    }
+    tc match { case ti: TraitIndex => Some(ti); case _ => None }
+  }
+
+  private def isSelf(p: Param) = p.getName.getText == "self"
+
+  /* The parameter types of each abstract method named as f, of as many parameters
+   * and without static parameters of its own, that a type of supers declares or
+   * inherits, at the instance that supers gives, where each parameter other than
+   * self that f types has its type (ExportChecker.equalTypes). A method is abstract as
+   * AbstractMethodChecker reads it: the abstract modifier, or no body in a trait of
+   * the component. */
+  private def implemented(f: FnDecl, supers: List[TraitType], seen: Set[String]): List[List[Option[Type]]] =
+    supers.flatMap { t =>
+      val key = t.toString
+      traitIndex(t) match {
+        case Some(ti) if !seen(key) && ti.staticParameters.size == t.getArgs.size =>
+          val replacer = new StaticTypeReplacer(ti.staticParameters, t.getArgs)
+          val name = NodeUtil.getName(f)
+          val fds = (toSet(ti.dottedMethods.matchFirst(name)).toList.map(_.ast) ++
+                     toSet(ti.functionalMethods.matchFirst(name)).toList.map(_.ast)).collect {
+                       case fd: FnDecl => fd }
+          val ps = toListFromImmutable(NodeUtil.getParams(f))
+          val own = fds.filter { fd =>
+            (NodeUtil.getMods(fd).isAbstract || (fd.getBody.isNone && t.getName.getApiName.isNone)) &&
+            NodeUtil.getStaticParams(fd).isEmpty
+          }.map(fd => toListFromImmutable(NodeUtil.getParams(fd)).map(q =>
+            toOption(q.getIdType).collect { case ty: Type => replacer.replaceIn(ty) })).filter { qs =>
+            qs.length == ps.length &&
+            ps.zip(qs).forall {
+              case (p, _) if paramWithoutType(p) || isSelf(p) => true
+              case (p, Some(q)) => toOption(p.getIdType).exists {
+                case pt: Type => ExportChecker.equalTypes(pt, q)
+                case _ => false
+              }
+              case _ => false
+            }
+          }
+          val ups = baseTypes(toListFromImmutable(ti.extendsTypes)).map(b =>
+            replacer.replaceIn(b).asInstanceOf[TraitType])
+          own ++ implemented(f, ups, seen + key)
+        case _ => Nil
+      }
+    }
+
+  /* f, a method of the trait or object being walked, with each parameter that it
+   * leaves untyped, other than self, typed as the one abstract declaration that it
+   * implements types it; f as it is where no such declaration or several give
+   * different types. */
+  private def fromImplemented(f: FnDecl): FnDecl = f match {
+    case SFnDecl(info, SFnHeader(sparams, mods, name, where, throwsC, contract, params, returnType),
+                 unambiguousName, body, impName)
+        if inTraitOrObject.isDefined && sparams.isEmpty &&
+           params.exists(p => paramWithoutType(p) && !isSelf(p)) =>
+      implemented(f, inExtends, Set()).groupBy(_.toString).values.map(_.head).toList match {
+        case List(qs) =>
+          val typed = params.zip(qs).map {
+            case (p@SParam(pinfo, pname, pmods, None, exp, None), Some(q)) if !isSelf(p) =>
+              SParam(pinfo, pname, pmods, Some(q), exp, None)
+            case (p, _) => p
+          }
+          SFnDecl(info, SFnHeader(sparams, mods, name, where, throwsC, contract, typed, returnType),
+                  unambiguousName, body, impName)
+        case _ => f
+      }
+    case _ => f
+  }
+
   override def walk(node:Any):Any = {
     node match {
       case t@STraitDecl(info,
@@ -221,6 +305,7 @@ class ApiTypeExtractor(component: ComponentIndex,
                                          throwsC, contract, extendsC, params, decls),
                         self, excludes, comprises, ellipses) =>
         inTraitOrObject = Some(name)
+        inExtends = baseTypes(extendsC)
         val newParams =
           if ( params.isSome && params.unwrap.exists(paramWithoutType) )
             isExported(t) match {
@@ -234,6 +319,7 @@ class ApiTypeExtractor(component: ComponentIndex,
                                          throwsC, contract, extendsC, newParams,
                                          walk(decls).asInstanceOf[List[Decl]])
         inTraitOrObject = None
+        inExtends = Nil
         STraitDecl(info, newHeader, self, excludes, comprises, ellipses)
 
       case o@SObjectDecl(info,
@@ -241,6 +327,7 @@ class ApiTypeExtractor(component: ComponentIndex,
                                           throwsC, contract, extendsC, params, decls),
                          self) =>
         inTraitOrObject = Some(name)
+        inExtends = baseTypes(extendsC)
         val newParams =
           if ( params.isSome && params.unwrap.exists(paramWithoutType) )
             isExported(o) match {
@@ -254,6 +341,7 @@ class ApiTypeExtractor(component: ComponentIndex,
                                          throwsC, contract, extendsC, newParams,
                                          walk(decls).asInstanceOf[List[Decl]])
         inTraitOrObject = None
+        inExtends = Nil
         SObjectDecl(info, newHeader, self)
 
       case f@SFnDecl(info,
@@ -271,11 +359,11 @@ class ApiTypeExtractor(component: ComponentIndex,
                 // get the type from the API api
                 case _ => Some(returnTypeInAPI)
               }
-              SFnDecl(info,
+              fromImplemented(SFnDecl(info,
                       SFnHeader(sparams, mods, name, where, throwsC, contract,
                                 forParams(params, paramTypeInAPI), newReturnType),
-                      unambiguousName, body, impName)
-            case _ => f
+                      unambiguousName, body, impName))
+            case _ => fromImplemented(f)
           }
         } else f
 

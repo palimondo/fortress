@@ -1,0 +1,36 @@
+(* A method that leaves out its parameter types takes them from the abstract declaration that it implements, at the instance that its type extends, as the specification's Cons does (objects.tex, section "Object Declarations"). *)
+component MethodTypesFromImplementedCompiled
+export Executable
+
+trait Seq[\T\]
+  append(xs: Seq[\T\]): Seq[\T\]
+  size(): ZZ32
+end
+
+object Empty[\E\]() extends Seq[\E\]
+  append(xs) = xs
+  size(): ZZ32 = 0
+end
+
+object Link[\E\](first: E, rest: Seq[\E\]) extends Seq[\E\]
+  append(xs) = Link[\E\](first, rest.append(xs))
+  size(): ZZ32 = 1 + rest.size()
+end
+
+trait Shape
+  scaled(self, k: ZZ32): ZZ32
+end
+
+object Square(side: ZZ32) extends Shape
+  scaled(self, k) = side + k
+end
+
+run(): () = do
+  a: Seq[\ZZ32\] = Link[\ZZ32\](1, Empty[\ZZ32\]())
+  b: Seq[\ZZ32\] = Link[\ZZ32\](2, Link[\ZZ32\](3, Empty[\ZZ32\]()))
+  assert(a.append(b).size(), 3, "a dotted method takes its parameter's type from the trait's declaration")
+  assert(scaled(Square(4), 3), 7, "a functional method takes its parameter's type from the trait's declaration")
+  println("PASS")
+end
+
+end

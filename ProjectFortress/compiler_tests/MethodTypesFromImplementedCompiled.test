@@ -1,0 +1,5 @@
+# A method that leaves out its parameter types takes them from the declaration that it implements, compiled and run.
+tests=MethodTypesFromImplementedCompiled
+link
+run
+run_out_contains=PASS
