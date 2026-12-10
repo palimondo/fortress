@@ -679,10 +679,10 @@ public class Evaluator extends EvaluatorBase<FValue> {
             Evaluator ev = new Evaluator(inner);
             res = ev.forBlock(body);
         }
-        catch (NamedLabelException e) {
-            if (e.match(name.getText())) {
-                return e.res();
-            } else throw e;
+        catch (ExitTo exit) {
+            // an exit leaves the evaluation in which it was made, not the innermost one of its name
+            if (exit.target == here) return exit.res();
+            throw exit;
         }
         finally {
             here.running = false;
