@@ -4216,9 +4216,10 @@ The full reasoning is in
 in the revival's repository.
 \item[Effect] The compiled path refuses a component that leaves out the type
 of a parameter of a function declaration other than the self parameter of a
-method, unless the declaration is a method that takes the type from the
-abstract method declaration that it implements
-(\secref{revival-implemented-types}).
+method, unless the declaration is a method of a trait or object declaration
+that takes the type from the abstract method declaration that it implements
+(\secref{revival-implemented-types}); it still refuses such a method of an
+object expression (row~405).
 Among them is a keyword parameter, whose type \secref{function-decls} infers
 from its default expression; the compiled path does not yet read a keyword
 parameter as one, and the interpreter stops on a call that leaves out its
@@ -4229,8 +4230,8 @@ from it.
 The interpreter, which has no static types, runs a top-level or local function
 whose parameter type is left out, at \TYP{Any}, and a method that leaves it out
 and implements no abstract declaration; of a method that implements one, it
-takes the type from that declaration where an object declares the method, and
-where a trait declares it, it still refuses at load an object that inherits the
+takes the type from that declaration where an object declaration or an object
+expression declares the method, and where a trait declares it, it still refuses at load an object that inherits the
 method, as not defining the abstract method (row~405).
 \item[Original text] The passage is unchanged:
 \nolinkurl{Specification-1.0-frozen/basic/components/type-inference.tex},
@@ -7077,7 +7078,8 @@ says that a method declaration without static parameters of its own that leaves
 out the type of a parameter other than the self parameter takes it from the
 abstract method declaration that it implements: the one abstract method
 declaration without static parameters of its own that the enclosing trait or
-object inherits with the same name, the self parameter at the same position,
+object declaration, or object expression, inherits with the same name, the self
+parameter at the same position,
 the same number of parameters and the types that the method writes at its
 other parameters, at the instance at which the enclosing declaration extends
 the declaring trait; and that a method that implements no such declaration
@@ -7113,11 +7115,13 @@ The full reasoning is in
 \nolinkurl{explorations/compile-ladder/rung-spec-triage-export/decision-record.md}
 in the revival's repository.
 \item[Effect] The compiled type checker types such a parameter so, for a
-method of a trait or of an object.
-The interpreter types it so for a method that an object declares; for a method
-that a trait declares, it keeps the parameter at \TYP{Any}, and refuses at load
-an object that inherits the method, as not defining the abstract method it
-implements (row~405 of the revival's gap ledger).
+method of a trait or object declaration; for a method of an object expression it
+does not, and refuses the component, ``Missing parameter type for'' followed by
+the parameter's name (row~405 of the revival's gap ledger).
+The interpreter types it so for a method that an object declaration or an
+object expression declares; for a method that a trait declares, it keeps the
+parameter at \TYP{Any}, and refuses at load an object that inherits the method,
+as not defining the abstract method it implements (row~405).
 In the example of \TYP{Cons} as the specification's examples run it, the trait
 \EXP{\TYP{List}\llbracket{}T\rrbracket} declares \VAR{append} and no
 \VAR{cons}, so the parameter of \VAR{cons} implements nothing and the compiled
