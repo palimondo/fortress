@@ -130,6 +130,15 @@ public abstract class BaseTask extends FortressExecutable {
         }
     }
 
+    /* For a group of arms that an error of the JVM itself leaves, as a
+     * stack overflow: takes this arm back where it was forked by this thread
+     * and has not started, so that it is not run, as an arm never forked is
+     * not; joinIfForked then waits only for an arm that has started. */
+    public final void unforkIfNotStarted() {
+        if (actuallyForked == FORKED && this.tryUnfork())
+            actuallyForked = UNFORKED;
+    }
+
     private static boolean unsafeWorthSpawning() {
         return (numThreads > 1 &&
                 (spawnThreshold < 0 || getSurplusQueuedTaskCount() <= spawnThreshold));

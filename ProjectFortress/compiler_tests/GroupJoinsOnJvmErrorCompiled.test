@@ -1,0 +1,5 @@
+tests=GroupJoinsOnJvmErrorCompiled
+link
+run
+run_exits_nonzero=true
+run_out_contains=at the group's end: started 1, flag 1

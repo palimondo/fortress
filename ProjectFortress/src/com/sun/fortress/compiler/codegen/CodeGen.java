@@ -2396,9 +2396,13 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * waits for every arm that was forked, and then throws that exception on.
      * The joins run in the arms' order and each throws what its arm threw,
      * so the exception caught is that of the first arm, in that order, that
-     * threw.  An arm that was never forked is not run.  The task locals stay
-     * live until the handler has read them.  The table entry is written after
-     * the code that it covers, so that a handler inside an arm comes first.
+     * threw.  An arm that was never forked is not run.  Where the exception
+     * is an error of the JVM itself, as a stack overflow, the handler first
+     * takes back the arms that have not started, last forked first, so that
+     * they are not run on a stack or a heap that the error found exhausted;
+     * it then joins the rest.  The task locals stay live until the handler
+     * has read them.  The table entry is written after the code that it
+     * covers, so that a handler inside an arm comes first.
      */
     private void joinForkedArms(Label groupStart, String[] tasks, int[] taskVars) {
         final int n = tasks.length;
@@ -2412,17 +2416,20 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         mv.visitLabel(handler);
         int thrown = mv.createCompilerLocal("thrown", "Ljava/lang/Throwable;");
         mv.visitVarInsn(ASTORE, thrown);
-        // An error of the JVM itself, as a stack overflow, can leave a forked
-        // arm that nothing will run: it is thrown on without the joins.
-        Label rethrow = new Label();
+        // An error of the JVM itself: the arms that have not started are taken back.
+        Label joins = new Label();
         mv.visitVarInsn(ALOAD, thrown);
         mv.visitTypeInsn(INSTANCEOF, "java/lang/VirtualMachineError");
-        mv.visitJumpInsn(IFNE, rethrow);
+        mv.visitJumpInsn(IFEQ, joins);
+        for (int i = n - 1; i >= 1; i--) {
+            mv.visitVarInsn(ALOAD, taskVars[i]);
+            mv.visitMethodInsn(INVOKEVIRTUAL, tasks[i], "unforkIfNotStarted", "()V");
+        }
+        mv.visitLabel(joins);
         for (int i = 1; i < n; i++) {
             mv.visitVarInsn(ALOAD, taskVars[i]);
             mv.visitMethodInsn(INVOKEVIRTUAL, tasks[i], "joinIfForked", "()V");
         }
-        mv.visitLabel(rethrow);
         mv.visitVarInsn(ALOAD, thrown);
         mv.disposeCompilerLocal(thrown);
         mv.visitInsn(ATHROW);

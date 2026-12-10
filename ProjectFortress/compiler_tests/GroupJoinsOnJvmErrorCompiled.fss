@@ -1,0 +1,39 @@
+(* A group whose first arm leaves by a stack overflow joins its other arm, which has started, before the group completes. *)
+component GroupJoinsOnJvmErrorCompiled
+export Executable
+
+var started: ZZ32 = 0
+var flag: ZZ32 = 0
+
+pause(nanos: RR64): () = do
+  t0: RR64 = nanoTime()
+  var spins: ZZ32 := 0
+  while nanoTime() - t0 < nanos do
+    spins := spins + 1
+  end
+end
+
+overflow(n: ZZ32): ZZ32 = overflow(n + 1) + 1
+
+deepVal(): ZZ32 = do
+  pause(50000000.0)
+  overflow(0)
+end
+
+slowVal(): ZZ32 = do
+  atomic do started := 1 end
+  pause(1000000000.0)
+  atomic do flag := 1 end
+  1
+end
+
+run(): () = do
+  try
+    (a, b) = (deepVal(), slowVal())
+    println(a + b)
+  finally
+    println("at the group's end: started " || started.asString || ", flag " || flag.asString)
+  end
+end
+
+end
