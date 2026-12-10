@@ -1,0 +1,3 @@
+# The compiled checker passes an object expression whose fields without a type take their initializers' types, read in a method and in a later field.
+tests=ObjectExpressionFieldWithoutType
+typecheck
