@@ -77,6 +77,7 @@ tests/ExclusionVectorScalarWalk.fss	one
 tests/ExitOutOfAtomicWalk.fss	prelude
 tests/ExpectedTypeFixMethodField.fss	one
 tests/ExtendsGenericAtAnyWalk.fss	prelude
+tests/FinallyOnEscapeWalk.fss	one
 tests/FixedWidthOverflowRungB.fss	prelude
 tests/FlatStringSplit.fss	one
 tests/FloatNextUpSignedZeroWalk.fss	one
@@ -220,6 +221,7 @@ tests/ToTheEOLComment.fss	one
 tests/TraitGenericMethodValueBoundWalk.fss	prelude
 tests/TraitTableApiTraitWalk.fss	one
 tests/TransitiveImportMethodLookup.fss	one
+tests/TryFinallyNoCatchWalk.fss	one
 tests/TupleBinding.fss	prelude
 tests/TupleBinding2.fss	prelude
 tests/TypecaseNoMatchUncheckedWalk.fss	prelude
