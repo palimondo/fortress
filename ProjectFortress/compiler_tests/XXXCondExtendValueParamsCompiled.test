@@ -1,0 +1,5 @@
+# An object's value parameter whose type is well formed only under a conditional extends entry's condition is refused.
+tests=CondExtendValueParamsCompiled
+typecheck
+typecheck_err_contains=File CondExtendValueParamsCompiled.fss has 1 error.
+typecheck_err_WImatches=(?s).*CondExtendValueParamsCompiled\\.fss:9:[0-9:-]* Ill-formed type: Box\\[\\\\E\\\\\\] The static argument E does not satisfy the corresponding bound Ord\\[\\\\E\\\\\\]\\..*

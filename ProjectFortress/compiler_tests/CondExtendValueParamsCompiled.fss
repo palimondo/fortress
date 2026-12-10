@@ -1,0 +1,15 @@
+(* An object's value parameters are checked with its header, which holds at every instance, not under a conditional extends entry's condition: Box[\E\] needs an E that extends Ord[\E\], which only that entry assumes; objects.tex, section "Object Declarations". *)
+component CondExtendValueParamsCompiled
+export Executable
+
+trait Ord[\T extends Ord[\T\]\]
+  lt(o: T): Boolean
+end
+object Box[\T extends Ord[\T\]\](x: T) end
+object Lst[\E\](b: Box[\E\]) extends { Ord[\Lst[\E\]\] where { E extends Ord[\E\] } }
+  lt(o: Lst[\E\]): Boolean = b.x.lt(o.b.x)
+end
+
+run(): () = println("unreachable")
+
+end

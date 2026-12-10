@@ -257,8 +257,9 @@ class TypeWellFormedChecker(compilation_unit: CompilationUnitIndex,
         // extension's conditions,
         val header = oldAnalyzer.extend(sparams, where)
         analyzer = header
-        walk(sparams); walk(where); walk(throwsC); walk(contract)
-        // which hold while the value parameters and the members are checked,
+        // and so are the value parameters, which the constructor takes at every instance,
+        walk(sparams); walk(where); walk(throwsC); walk(contract); walk(params)
+        // which hold while the members are checked,
         val inDecl =
           if (extendsC.exists(e => !staticenv.KindEnv.extendsConditions(e).isEmpty))
             oldAnalyzer.extend(sparams, staticenv.KindEnv.withExtendsConditions(where, extendsC))
@@ -269,7 +270,7 @@ class TypeWellFormedChecker(compilation_unit: CompilationUnitIndex,
           if (extendsC.exists(e => !(e eq tw) && !staticenv.KindEnv.extendsConditions(e).isEmpty))
             analyzer = oldAnalyzer.extend(sparams, staticenv.KindEnv.withExtendsConditions(where, List(tw)))
           walk(tw); analyzer = inDecl }
-        walk(params); walk(decls); walk(self)
+        walk(decls); walk(self)
         analyzer = oldAnalyzer
       case SFnDecl(_,
               SFnHeader(sparams, _, _, where,
