@@ -36,40 +36,54 @@ class TypeWellFormedChecker(compilation_unit: CompilationUnitIndex,
   var analyzer = typeAnalyzer
 
   // A numeral's own type is written in a program only as the type of a
-  // parameter of a function, method, coercion, operator or function
-  // expression; the library's own files are exempt. A type that the checker
-  // infers from such a parameter keeps the parameter type's span, and is not
-  // written where it stands.
+  // parameter of a coercion or an operator; the library's own files are
+  // exempt. A type that the checker infers from a parameter keeps the
+  // parameter type's span, and is not written where it stands.
   private val unitFile = NodeUtil.getSpan(compilation_unit.ast).getFileName
   private val libraryUnit = {
     val f = "/" + unitFile.replace('\\', '/')
     f.contains("/LibraryBuiltin/") || f.contains("/Library/")
   }
-  private lazy val parameterTypeSpans: Set[String] = {
+  // The spans of the parameter types of the unit's functions, methods,
+  // coercions, operators and function expressions, and of those of its
+  // coercions and operators.
+  private lazy val parameterTypeSpans: (Set[String], Set[String]) = {
     var spans = Set[String]()
-    def add(ps: List[Param]) = ps.foreach {
+    var allowed = Set[String]()
+    def add(ps: List[Param], ok: Boolean) = ps.foreach {
       case SParam(_, _, _, idType, _, varargsType) =>
-        (idType.toList ++ varargsType.toList).foreach(t => spans += NodeUtil.getSpan(t).toString)
+        (idType.toList ++ varargsType.toList).foreach { t =>
+          val s = NodeUtil.getSpan(t).toString
+          spans += s
+          if (ok) allowed += s
+        }
     }
     object finder extends Walker {
       override def walk(node: Any): Any = {
         node match {
-          case SFnDecl(_, SFnHeader(_, _, _, _, _, _, params, _), _, _, _) => add(params)
-          case SFnExpr(_, SFnHeader(_, _, _, _, _, _, params, _), _) => add(params)
+          case f@SFnDecl(_, SFnHeader(_, _, name, _, _, _, params, _), _, _, _) =>
+            add(params, name.isInstanceOf[Op] || NodeUtil.isCoercion(f) || NodeUtil.isLiftedCoercion(f))
+          case SFnExpr(_, SFnHeader(_, _, _, _, _, _, params, _), _) => add(params, false)
           case _ =>
         }
         super.walk(node)
       }
     }
     finder.walk(compilation_unit.ast)
-    spans
+    (spans, allowed)
   }
-  private def numeralTypeWritten(t: TraitType, name: Id): Boolean =
-    !libraryUnit &&
-    (name.getText == Types.INT_LITERAL.getName.getText || name.getText == Types.FLOAT_LITERAL.getName.getText) &&
-    NodeUtil.getSpan(t).getFileName == unitFile &&
-    toOption(name.getApiName).forall(a => Set("CompilerBuiltin", "CompilerLibrary", "FortressBuiltin", "FortressLibrary")(a.getText)) &&
-    !parameterTypeSpans(NodeUtil.getSpan(t).toString)
+  // The refusal of the numeral type t written where it stands, if any.
+  private def numeralTypeWritten(t: TraitType, name: Id): Option[String] =
+    if (!libraryUnit &&
+        (name.getText == Types.INT_LITERAL.getName.getText || name.getText == Types.FLOAT_LITERAL.getName.getText) &&
+        NodeUtil.getSpan(t).getFileName == unitFile &&
+        toOption(name.getApiName).forall(a => Set("CompilerBuiltin", "CompilerLibrary", "FortressBuiltin", "FortressLibrary")(a.getText))) {
+      val at = NodeUtil.getSpan(t).toString
+      if (parameterTypeSpans._2(at)) None
+      else if (parameterTypeSpans._1(at))
+        Some(name.getText + " can be written as a parameter's type only of a coercion or an operator.")
+      else Some(name.getText + " cannot be written in a program except as a parameter's type.")
+    } else None
 
   def check() = {
     walk(compilation_unit.ast)
@@ -291,8 +305,7 @@ class TypeWellFormedChecker(compilation_unit: CompilationUnitIndex,
       case t@STraitSelfType(_, named, tys) => walk(named); tys.foreach(walk)
       case t@SObjectExprType(_, tys) => tys.foreach(walk)
       case t@STraitType(_, name, sargs, _) =>
-      if (numeralTypeWritten(t, name))
-        error(name.getText + " cannot be written in a program except as a parameter's type.", t)
+      numeralTypeWritten(t, name).foreach(m => error(m, t))
       getTypes(name) match {
         case si:TraitIndex => // Trait name should be defined.
         // Static arguments should satisfy the corresponding bounds.
