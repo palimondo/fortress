@@ -1,5 +1,5 @@
 (* A constant that the numeral fold makes negative with a radix point converts where it stands, at RR32, as the numeral -0.5 does (literals.tex, section "Literals"). *)
-component XXXFoldedNegativeConstantAtRR32
+component FoldedNegativeConstantAtRR32
 export Executable
 
 run():() = do
