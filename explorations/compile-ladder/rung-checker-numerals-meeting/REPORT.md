@@ -3,7 +3,7 @@
 - problem: the rows of climb batch 39's runs 2 to 4 and run 1 of climb batch 40 in the compiled checker's numeral meeting and array literals, each with its reproducer: `explorations/fortress-gap-ledger.md:915` (R-1373), and R-1381, R-1380, R-1374, R-1375, R-1378, R-1379, R-1372, R-1396, R-1415, R-1416, R-1411, R-1428, R-1410 beside it; `explorations/coordinator/CLIMB-BATCH-40.md:587` (fork N1)
 - spec: `Specification/basic/inference.tex:45` ("The Static Arguments of a Call"); `Specification/basic/expressions/aggregate.tex:136` ("Array Expressions"); `Specification/basic/components/type-inference.tex` ("Type Inference for Components"); `Specification/basic/expressions/type-annotation.tex` ("Type Assumption")
 - precedent: `numeralMeeting` and `joinInto`, `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala:1543` (climb batch 39b rung N's one meeting rule); `foldedQuotientAt`, `scala_src/typechecker/STypeChecker.scala:579` at the base; the negated written numeral of the fold, `compiler/desugarer/IntegerLiteralFoldingVisitor.java:401-408`
-- deviation: R-1381's and R-1410's typecheck tests are in `one_library_tests/`, not `compiler_tests/`, since the prelude declares no `QQ` and no array type (`ProjectFortress/one_library_tests/IdentityNumeralAtDeclaredTypeRefused.fss:1`); R-1378's test is a typecheck test, since the code generator stops at an array literal (R-1245); R-1372's report is the point where the clause's pattern begins, not a span (`impls/Misc.scala:352`); R-1411's two cases join the existing `compiler_tests/AsIfAbstractDeclarationRefused.fss:1`, whose key's two lines move; R-1374 and R-1378 share one commit and one mechanism, `placedAt` (`STypeChecker.scala:579`); R-1415's `impls/Misc.scala` hunk landed in R-1416's commit a09bcf08b9
+- deviation: R-1381's and R-1410's typecheck tests are in `one_library_tests/`, not `compiler_tests/`, since the prelude declares no `QQ` and no array type (`ProjectFortress/one_library_tests/IdentityNumeralAtDeclaredTypeRefused.fss:1`); R-1378's test is a typecheck test, since the code generator stops at an array literal (R-1245); R-1372's report is the point where the clause's pattern begins where the met type's span ends in another file, the span kept where it ends in the program (`impls/Misc.scala:352`); R-1411's two cases join the existing `compiler_tests/AsIfAbstractDeclarationRefused.fss:1`, whose key's two lines move; R-1374 and R-1378 share one commit and one mechanism, `placedAt` (`STypeChecker.scala:579`); R-1415's `impls/Misc.scala` hunk landed in R-1416's commit a09bcf08b9
 - historical: `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala`, `impls/Misc.scala`, `impls/Operators.scala`, `STypeChecker.scala`, `CoercionOracle.scala`; `ProjectFortress/src/com/sun/fortress/compiler/desugarer/IntegerLiteralFoldingVisitor.java` (`NumeralFoldJUTest.java` is the revival's); `ProjectFortress/compiler_tests/XXX5r.test`
 
 ## What changed and why
@@ -18,7 +18,7 @@ Fourteen of the section's seventeen rows are fixed, each test first, failing on 
 | R-1375 | 028df7f6fd | `IntegerLiteralFoldingVisitor.written`: a negative radix-point constant written as one numeral under its minus, as a written `-0.5` is | `one_library_tests/FoldedNegativeConstantAtRR32` (promoted) |
 | R-1374, R-1378 | 599ce9f8a0 | `STypeChecker.placedAt`: `foldedQuotientAt` reads the operands through their conversions, `roundedQuotientAt` rounds a quotient whose operands are not exact once into `RR64` or `RR32`, `arrayLiteralAt` checks a literal again at an array parameter type; the argument admission of `checkApplicableWithCoercion` and `checkApplicableWithoutInference` tries it last | `one_library_tests/OneLibraryFoldedQuotientBeyondBinding` (promoted), `ArrayLiteralArgumentWiderElement` |
 | R-1379 | 1e1d09600b | `CoercionOracle.rejects`: a numeral coercion's domain excludes every type but a numeral type, so `ZZ64` is no less specific than `QQ` and the promotion of a `ZZ32` and a `ZZ64` finds `ZZ64`; `checkApplicableWithCoercion` reads a tuple argument at a tuple parameter element by element | `one_library_tests/InferTupleMixedWidthsOneLibrary` |
-| R-1372 | 55f293c5af | `checkClause`: the unreachable clause reported where its pattern begins | `compiler_tests/XXX5r` (key rewritten) |
+| R-1372 | 55f293c5af, 1e0356d39f | `checkClause`: the unreachable clause reported where its pattern begins where the met type's span ends in another file; the span kept where it ends in the program, as the team's `XXX6bm`, `XXX6bn`, `XXX5s` and `XXX5q` pin it | `compiler_tests/XXX5r` (key rewritten) |
 | R-1415 | 7e6524cdde (+ a09bcf08b9) | `typedMeeting`; `numeralsAtDefault` (Misc) meets typed elements alone; a tie of a numeral's conversions, as 2.5's into `QQ` and `RR64`, read at its default | `one_library_tests/ArrayLiteralTypedElementsMeet` |
 | R-1416 | a09bcf08b9 | `SArrayElement` converts an element into the place's element type; `SArrayElements` types the literal at it where it holds every element | `one_library_tests/ArrayLiteralTypedPlaceElements` |
 | R-1428 | 037b2986a4 | `typedWhereItStands` in the application's case; a tight juxtaposition of such a function expression and a parenthesized argument checked as that application (`impls/Operators.scala`) | `compiler_tests/FunctionExpressionAppliedWhereItStands` (promoted), `FunctionExpressionTupleParametersApplied`, `XXXFunctionExpressionParameterMisuseRefused` (refusal) |
@@ -84,9 +84,9 @@ Against the prototype's 1 site and 0 stopped, the sized form keeps its 1 site, a
 
 ## The stages and the checker's time
 
-The count, on 783df467bc (the last code commit; only tests changed after it): the table equals the last landed gate's (`diff explorations/compile-ladder/climb-batch-40/gate/checker-count.txt` prints nothing), `#total 0`, `#crash none`. Timed in one session on `nproc` 4, Intel(R) Xeon(R) Processor @ 2.30GHz, cpu family 6, model 173, 2300.000 MHz, boot 2026-12-10 20:52:30, load at start 2.88, openjdk 25.0.5.1, `FORTRESS_THREADS=1`: base (`/home/user/fortress-base40b`) 78 s, change 82 s. The two tables are equal, and the two `run.txt` files are equal after each tree's path is replaced by `TREE` (`cmp` prints nothing). No second pass was made: no profile was taken (see "Not done").
+The count, first on 783df467bc, then again on 1e0356d39f, the last code commit, whose only change after 783df467bc is R-1372's diagnostic span (its table in the section at the end): the table equals the last landed gate's (`diff explorations/compile-ladder/climb-batch-40/gate/checker-count.txt` prints nothing), `#total 0`, `#crash none`. Timed in one session on `nproc` 4, Intel(R) Xeon(R) Processor @ 2.30GHz, cpu family 6, model 173, 2300.000 MHz, boot 2026-12-10 20:52:30, load at start 2.88, openjdk 25.0.5.1, `FORTRESS_THREADS=1`: base (`/home/user/fortress-base40b`) 78 s, change 82 s. The two tables are equal, and the two `run.txt` files are equal after each tree's path is replaced by `TREE` (`cmp` prints nothing). No second pass was made: no profile was taken (see "Not done").
 
-The distance, on 783df467bc: `explorations/coordinator/tools/distance/compare.sh` against `climb-batch-40/gate/distance.txt` prints `DISTANCE SAME 0`; the tables differ only in their `#seconds` and `#machine` lines; `dist-post/errors.tsv` holds its header alone, so no site moved against `explorations/compile-ladder/gate/distance-sites.tsv`.
+The distance, on 783df467bc, one code commit before the last (1e0356d39f changes only where an unreachable clause is reported, no error's count): `explorations/coordinator/tools/distance/compare.sh` against `climb-batch-40/gate/distance.txt` prints `DISTANCE SAME 0`; the tables differ only in their `#seconds` and `#machine` lines; `dist-post/errors.tsv` holds its header alone, so no site moved against `explorations/compile-ladder/gate/distance-sites.tsv`.
 
 ## Suites
 
@@ -107,6 +107,7 @@ The distance, on 783df467bc: `explorations/coordinator/tools/distance/compare.sh
 - The count's and the distance's tables, and the checker's timing: above.
 - F-58's command over the APL program's sized form: 1 site, 0 stopped, the checker does not read step and Adam to their end.
 - Sentences of the specification made false: above.
+- R-956, beyond the section: R-1375's fold passes its example, so `tests/XXXNumeralFoldNoPrefixMinusWalk` went red under `ant testSystem` and is promoted to `tests/NumeralFoldNoPrefixMinusWalk.fss` (c6e33d30a4); R-956's whole new line, narrowed to its other forms, is in `record.md`.
 - Open rows citing a file I edited beyond my section's, each staying by fork X3 (the rung fixes no row beyond its section's): `impls/Functionals.scala` 470, 506, 507, 756, 764, 805, 1007, 1012, 1015, 400, 1009, 1286, 1292, 579, 1017, 1008, 480, 482, 1085, 1298; `impls/Misc.scala` 26, 392, 1239, 1071, 82, 604, 1294, 1297; `STypeChecker.scala` 392; `CoercionOracle.scala` 1131; `impls/Operators.scala` 320, 290; `IntegerLiteralFoldingVisitor.java` 956.
 - A refusal of the checker on the library or on microGPT's programs that is new: none on the library (the count equal, the distance the same); the APL program's site is the prototype's own.
 
@@ -117,7 +118,7 @@ The distance, on 783df467bc: `explorations/coordinator/tools/distance/compare.sh
 - R-1374: the exact quotient rounded once into the float type at compile time and written as the numeral of that value, in place of the type's own `/` on exact operands only. Way not taken: a run-time conversion of a `QQ`, which would round at run time and is no constant.
 - R-1375: the fold's form changed (shared phase) rather than the checker's typing of prefix minus, since a written `-0.5` already is one numeral; the fold's unit test asserts the new form.
 - R-1379: `rejects` reads a numeral type's domain as excluding every other type (no type extends a numeral type, P-174), the one cause found; way not taken: a special case for `QQ` in the promotion.
-- R-1372: the point where the pattern begins. Ways not taken: the pattern's span, which the parser gives as `17:3-19:2` for the second clause; the clause's span, which ends at `19:2` too.
+- R-1372: the point where the pattern begins, only where the met type's span ends in another file; the first commit reported the point everywhere, and the first `ant testQuick` showed the team's four tests that pin a span ending in the program red (`XXX6bm`, `XXX6bn`, `XXX5s`, `XXX5q`, 'Saw wrong failure. compile'), so 1e0356d39f keeps their span. Ways not taken: the pattern's span, which the parser gives as `17:3-19:2` for the second clause; the clause's span, which ends at `19:2` too.
 - R-1410: a written list whose bounds or sizes are not numerals is refused with its own message; the code that gave a literal with static arguments no type is gone.
 - R-1411: the getter's abstractness read from the trait index's getter declaration; an abstract field (a binding) is not read as abstract.
 - R-1428: the argument is first checked by a try checker, so that it reports nothing twice; the tight juxtaposition is turned into the application before its front is checked.
@@ -134,3 +135,16 @@ The distance, on 783df467bc: `explorations/coordinator/tools/distance/compare.sh
 
 - R-1362, R-1370: not started. R-1390: tried, withdrawn.
 - The checker's second pass and its profile (`compiler.md`, "The checker's time", step 3): not made; the change's 82 s against the base's 78 s.
+
+## Suites, demos and the compiled suite
+
+    $ ant testQuick          (first, on 783df467bc)
+    BUILD FAILED; CompilerJUTest Tests run: 2086, Failures: 4: compiler_tests/XXX6bm, XXX6bn, XXX5s, XXX5q, 'Saw wrong failure. compile'
+    $ ant testQuick          (on 1e0356d39f, after R-1372's narrowing)
+    BUILD SUCCESSFUL
+    Total time: 13 minutes 47 seconds
+    $ ant testSystem         (on 1e0356d39f)
+    BUILD FAILED
+    system-3: Tests run: 249, Failures: 1 (ProjectFortress/tests/XXXNumeralFoldNoPrefixMinusWalk); system-0, -1, -2: 250, 260, 251, Failures: 0
+
+The one failure is R-1375's fold passing R-956's example; the test is promoted (c6e33d30a4) and passes through `harness-one.sh` (`OK (1 test)`); no code changed after the suite. The one-library tests again on 1e0356d39f after a fresh fill: `OK (22 tests)`. The count again on 1e0356d39f, from a fresh scratch folder: its table equals the landed gate's (`diff` prints nothing), `#total 0`.
