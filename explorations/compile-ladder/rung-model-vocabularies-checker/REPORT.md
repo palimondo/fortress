@@ -457,7 +457,7 @@ The `DOT` and the two juxtapositions above, at `RR64` alone, overlap the library
          [\I extends Index\](RR64, Array[\RR64,I\])->Array[\RR64,I\] @ .../SkJuxCopy.fss:6:1-117
      and [\T extends Number MultiplicativeRing[\T\], nat n\](T, Vector[\T,n\])->Vector[\T,n\] @ .../SkJuxCopy.fss:5:1-126
 
-(walk loads `SkJuxCopy`, a gap of walk's: NEW-M-3, `ProjectFortress/tests/XXXNumberTimesArrayBesideGenericVectorWalk`, in record.md.) Declared generic in the element type by the library's own bound, as fork M2 gives `gather`, each lies outside the library's, whose sized declarations are then more specific: `SkDotCopyGen` and `SkJuxCopyGen2`, the second with all four of the library's sized number-by-array forms, typecheck with rc=0 and print `PASS` under walk with empty caches. The number-by-array products are declared once per rank: an index-generic one, `[\T extends { Number, MultiplicativeRing[\T\] }, I extends Index\]`, beside the library's `[\T, nat n\]` meets the checker's positional rule, 'the static parameters of [\T extends Number MultiplicativeRing[\T\], nat n\](T, Vector[\T,n\])->Vector[\T,n\] ... should correspond position by position to those of [\T extends Number MultiplicativeRing[\T\], I extends Index\](T, Array[\T,I\])->Array[\T,I\]' (`scala_src/typechecker/OverloadingChecker.scala:1059-1062`). The lines, before and after:
+(walk loads `SkJuxCopy`, a gap of walk's.) Declared generic in the element type by the library's own bound, as fork M2 gives `gather`, each lies outside the library's, whose sized declarations are then more specific: `SkDotCopyGen` and `SkJuxCopyGen2`, the second with all four of the library's sized number-by-array forms, typecheck with rc=0 and print `PASS` under walk with empty caches. The number-by-array products are declared once per rank: an index-generic one, `[\T extends { Number, MultiplicativeRing[\T\] }, I extends Index\]`, beside the library's `[\T, nat n\]` meets the checker's positional rule, 'the static parameters of [\T extends Number MultiplicativeRing[\T\], nat n\](T, Vector[\T,n\])->Vector[\T,n\] ... should correspond position by position to those of [\T extends Number MultiplicativeRing[\T\], I extends Index\](T, Array[\T,I\])->Array[\T,I\]' (`scala_src/typechecker/OverloadingChecker.scala:1059-1062`). The lines, before and after:
 
 ```diff
 diff --git a/explorations/apl/mg/FlatArrays2.fsi b/explorations/apl/mg/FlatArrays2.fsi
@@ -637,6 +637,7 @@ None of these is in my section, and each needs another area or another rung's fi
 - NEW-M-2, the checker refuses a function expression with an untyped parameter applied where it stands: home 2, `ProjectFortress/compiler_tests/XXXFunctionExpressionAppliedWhereItStands`.
 - R-1346's case outside a generic function: its row, NEGATIVE-BOUNDED; the reproducer is its own; my programs are the commands in REPORT.md's site section.
 - C4's `×` over two arrays without sizes: a vocabulary line, not a defect of the tree; the curator's item.
+- NEW-M-3 (the skeptic's), walk loads a number-by-array product at `RR64` beside one generic in the element type over vectors, which the Meet Rule and the checker refuse (the probe `probes/meet/SkJuxCopy.fss` beside this report): home 2, `ProjectFortress/tests/XXXNumberTimesArrayBesideGenericVectorWalk`, its row in record.md.
 
 The first `XXX` test, through the harness:
 
