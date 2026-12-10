@@ -127,7 +127,6 @@ The passing runs:
 - NEW-D-1: `FORTRESS_LIBRARY=one ... junit.sh arr ... OneLibraryComponents.test OneLibraryRunArrayAsString.test OneLibraryRunMatrixElements.test OneLibraryRunMatrixRead.test OneLibraryRunSeqOverStrings.test OneLibraryGenericAsString.test OneLibraryRunGenericAsString.test`: '. run ProjectFortress/one_library_tests/OneLibraryRunArrayAsString (1886ms) PASS', 'OK (24 tests)'.
 - The expected failures on the final code (`5b42143876`'s build): 'compile ProjectFortress/compiler_tests/XXXGenericBoundsSharedNameCompiled java.lang.RuntimeException: java.util.zip.ZipException: duplicate entry: ... OK Saw expected exception', 'OK (1 test)'; 'run ProjectFortress/one_library_tests/XXXOneLibraryRunMatrixBoundsEquality (1646ms) REACHED', 'FAIL: two 2 by 2 matrices have equal bounds', 'Saw expected failure (Exit code != 0)', 'OK (16 tests)'. The first of them shown red on a deliberate fix, the second declaration's parameter renamed `U` for one run and restored: 'Saw failure, but did not satisfy compile_exception_contains; expected duplicate entry', 'FAILURES!!!'.
 
-FINAL-RUNS-PLACEHOLDER
 
 ## 3. Where the fixes belong, and the precedents
 
@@ -155,7 +154,7 @@ The base's 33 of the one library: `List.class`, `List⚙$||…`, `RangeInternals
 - P-184: `Specification/basic/expressions/aggregate.tex:164-180`. Before: "The horizontal dimension of an array is the last dimension mentioned in the array index." After: "The horizontal dimension of a two-dimensional array is the last dimension mentioned in the array index. ... A three-dimensional array expression keeps the indices of its two-dimensional parts and adds the plane as the last index: index 0 is the row, index 1 the position along the row, and index 2 the plane, the dimension that the repeated semicolons separate. Thus [1 2; 3 4;; 5 6; 7 8] holds 2 at index [0,1,0] and 5 at index [0,0,1].", in the box `revival-array-rank-three` and its entry ("The indices of a three-dimensional array expression"). Walk builds it: a scratch program printed 'cube[0,1,0] = 2, cube[0,0,1] = 5, cube[1,0,0] = 3'.
 - The reasoning of both changes is here and in the entries; the brief asks for no decision record.
 - Sentences made false: none. `grep -rn '~<row>' Specification --include=*.tex` for the rows closed here (1300, 1426, 996, 1357, 1353, 1417) prints nothing; for the rows that stay, `changes.tex:1753` (R-1369) and `:3294` (R-1212) stay true. No passage of the specification speaks of `lazyInit`, a payload object's bridges or the byte orders (`grep -rni "IllegalMonitor\|lazyInit\|payload object" Specification --include=*.tex`).
-- SPEC-BUILD-PLACEHOLDER
+- The LaTeX: `(cd Specification/fortress && ./ant genSource && ./ant tex)` on the final tree: 'BUILD SUCCESSFUL' twice, and `grep -c 'LaTeX Warning: Reference\|LaTeX Warning: Label .* multiply defined\|LaTeX Warning: There were multiply-defined labels\|^! Undefined control sequence' Specification/fortress/fortress.log` printed 0; the build's files removed (`git clean -fXq -- Specification`).
 
 ## 6. Every defect, with its home
 
@@ -220,4 +219,26 @@ The base's 33 of the one library: `List.class`, `List⚙$||…`, `RangeInternals
 
 ## 10. The whole tracks
 
-TRACKS-PLACEHOLDER
+Once, on the final code (the build of `5b42143876`, whose code is the rung's last, `564085f8a0` adding only tests), after the measure, in one detached script (`tmp/`):
+
+    $ ant testQuick   (23:23:05Z)
+        [junit] Tests run: 86, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 146.956 sec
+        [junit] Tests run: 263, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 234.04 sec
+        [junit] Tests run: 2085, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 761.072 sec
+    BUILD SUCCESSFUL
+    Total time: 12 minutes 45 seconds
+    $ ant testOneLibrary   (23:35:52Z)
+        [junit] Tests run: 201, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 333.568 sec
+    BUILD SUCCESSFUL
+    Total time: 5 minutes 37 seconds
+
+The misc track's JUnit tests that read the build are the three new order tests and the three earlier ones, run by hand under both hash modes (section 2); `ant testSystem` is not run (no edit of walk or a shared phase). The four-thread atomic runs are the gate's (step 6): the rung's change of `lazyInit` alters only the path of an error inside an RTTI's initialisation, and no transaction or top-level variable.
+
+The interpreter's suite on the compiled path (the brief's step 10): a list of the programs of `ProjectFortress/tests/` that the gate's list does not hold, that `suite-compiled-2026-11-24/programs.tsv` shows stopping at the run, and that this rung's changes could reach (generic method calls, dispatch at run time, tuples), each under both libraries: `TraitGenericMethodInference`, `MethodStaticArgOverloadedReceiver`, `DispatchWrittenStaticArgWalk`, `DispatchConvertedAgain`, `InferLoneBoundMentionsParamWalk`, `TopLevelTupleBindingOnceWalk`, and R-1430's `AnyListElementTypeWalk`. `explorations/coordinator/tools/suite-compiled/run.sh <list> - tmp/.../suite tmp/.../suite-out` (23:41:29Z): 'LISTED 14 PASS 0 FAIL 14 LEAVES 0 GONE 0', each failing by its own verdict for another cause (an inference or a conversion that differs from walk's, 'IndexOutOfBoundsException' for `MethodStaticArgOverloadedReceiver`, `AnyListElementTypeWalk`'s 'NoClassDefFoundError' of R-1430 under the one library and 12 checker errors under the prelude). No program joins `explorations/compile-ladder/gate/suite-compiled.tsv`; no listed program was run, the gate's step 7 runs them.
+
+## 11. Names, commands, rules for the skills, questions
+
+- Competing declarations of the names added (`git grep -l <name> -- ProjectFortress/tests ProjectFortress/*_tests ProjectFortress/src/com/sun/fortress`): `OneLibraryRunMatrixElements`, `OneLibraryRunArrayAsString`, `GenericBoundsSharedNameCompiled`, `OneLibraryRunMatrixBoundsEquality`, `NarrowingBridgeOrder`, `DispatchInferenceOrder`, `GenericFinderOrder` and `pushUntypedTupleElements` are found only in their own files.
+- Commands worked out: the two cold compiles under the two hash modes and their class-by-class comparison, as section 4 describes them (scratch scripts, as run 4's E's); a JUnit test of the build run by hand under `-XX:hashCode=0` (run 4's E's command, `rung-compiled-exits-tasks/REPORT.md:272`); `javap` of a class whose name holds `⟦⟧` in a shell whose locale is not UTF-8: copy the class file to an ASCII name first ('Error: class not found: ...??????...' otherwise); C5's quick check compiled, laid out as `explorations/run-c5/fable/walk.sh` lays it out, with `FORTRESS_LIBRARY=one` and a private copy of `caches-one`, `compile` on `ArrayAlgebra`, `MicroGptData`, `MicroGpt`, then `link MicroGptQuick.fss` and `run MicroGptQuick`.
+- Rules for the skills: a loop of the code generator over a set of `Functional`s, of triples holding them or of `TypeStructure`s iterates in identity-hash order, so it writes bytes in an order that two compiles can disagree on; sort it, by place or by local (this rung's three tests). A script that `cd`s before a `fortress` command takes `FORTRESS_CACHES` as an absolute path: a relative one names a folder under the new directory (this rung's first measure wrote its caches under `ProjectFortress/tmp/` and was stopped and run again). `references/compiler.md`, "What the compiled path cannot compile yet", the sentence on R-1300 ('can die at run time with `IllegalMonitorStateException`'), is false now (`record.md`).
+- Questions for the curator: none. The items left open are settled fixes for the batch after (the result's `forCurator`).
