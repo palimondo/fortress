@@ -2993,76 +2993,117 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         mv.visitInsn(ATHROW);
     }
 
+    /*
+     * try (Specification/basic/expressions/try.tex, section "Try Expressions").
+     * The catch and forbid clauses take an FException that the try block
+     * throws.  The finally clause runs after the try block and any catch or
+     * forbid clause, on every way out of them: a normal completion, a catch
+     * clause that completes either way, an exception that no clause takes and
+     * is passed on, the ForbiddenException that a forbid clause throws, and an
+     * exit (a LabelExit) that leaves them.  Its one copy runs after the label
+     * that the normal ways reach; a handler of every Throwable over the block
+     * and the clauses keeps the escaping one in a local, runs the finally
+     * clause, and throws it on.
+     */
     public void forTry(Try x) {
          Label l0 = new Label();
          Label l1 = new Label();
          Label l2 = new Label();
-         Label lfinally = new Label();
+         Label normal = new Label(); // where the block and a taken catch clause complete normally
 
          Block body = x.getBody();
          Option<Catch> catchClauses = x.getCatchClause();
          List<BaseType> forbid = x.getForbidClause();
          Option<Block> finallyClause = x.getFinallyClause();
+         boolean handles = catchClauses.isSome() || !forbid.isEmpty();
 
          mv.visitLabel(l0);
          body.accept(this);
          mv.visitLabel(l1);
-         // After the body's code, so that the entry of a try or an atomic block nested in the
-         // body comes first in the exception table, where the JVM takes the first that covers a throw.
-         mv.visitTryCatchBlock(l0,l1,l2, "com/sun/fortress/compiler/runtimeValues/FException");
-         mv.visitJumpInsn(GOTO, lfinally);
-         mv.visitLabel(l2);
-         // We really should have desugared this into typecase, but for now...
-         
-         mv.visitFrame(Opcodes.F_SAME1, 0, null, 1, new Object[] {"com/sun/fortress/compiler/runtimeValues/FException"});
+         if (!handles && finallyClause.isNone()) return;
+         mv.visitJumpInsn(GOTO, normal);
 
-         
-         Label done = new Label(); // first statement after the whole try-catch statement
-         if (catchClauses.isSome()) {
-             Catch _catch = catchClauses.unwrap();
-             Id name = _catch.getName();
+         if (handles) {
+             // After the body's code, so that the entry of a try or an atomic block nested in the
+             // body comes first in the exception table, where the JVM takes the first that covers a throw.
+             mv.visitTryCatchBlock(l0,l1,l2, "com/sun/fortress/compiler/runtimeValues/FException");
+             mv.visitLabel(l2);
+             // We really should have desugared this into typecase, but for now...
 
-             List<CatchClause> clauses = _catch.getClauses();
-             for (CatchClause clause : clauses) {
-                 Label end = new Label(); // if catch clause does not match, skip clause body
-                 BaseType match = clause.getMatchType();
-                 
-                 mv.visitInsn(DUP); // Save Java exception while we fiddle with Fortress data
-                 mv.visitMethodInsn(INVOKEVIRTUAL, "com/sun/fortress/compiler/runtimeValues/FException", 
-                                    "getValue","()Lcom/sun/fortress/compiler/runtimeValues/FValue;");
+             mv.visitFrame(Opcodes.F_SAME1, 0, null, 1, new Object[] {"com/sun/fortress/compiler/runtimeValues/FException"});
 
-                 InstantiatingClassloader.generalizedInstanceOf(mv, NamingCzar.jvmBoxedTypeName(match, thisApi()));
-                 mv.visitJumpInsn(IFEQ, end);
+             if (catchClauses.isSome()) {
+                 Catch _catch = catchClauses.unwrap();
+                 Id name = _catch.getName();
+
+                 List<CatchClause> clauses = _catch.getClauses();
+                 for (CatchClause clause : clauses) {
+                     Label end = new Label(); // if catch clause does not match, skip clause body
+                     BaseType match = clause.getMatchType();
+
+                     mv.visitInsn(DUP); // Save Java exception while we fiddle with Fortress data
+                     mv.visitMethodInsn(INVOKEVIRTUAL, "com/sun/fortress/compiler/runtimeValues/FException",
+                                        "getValue","()Lcom/sun/fortress/compiler/runtimeValues/FValue;");
+
+                     InstantiatingClassloader.generalizedInstanceOf(mv, NamingCzar.jvmBoxedTypeName(match, thisApi()));
+                     mv.visitJumpInsn(IFEQ, end);
+                     mv.visitMethodInsn(INVOKEVIRTUAL, "com/sun/fortress/compiler/runtimeValues/FException",
+                                        "getValue","()Lcom/sun/fortress/compiler/runtimeValues/FValue;");
+                     bindAndGenerateClauseBody(name, match, clause.getBody());
+                     mv.visitJumpInsn(GOTO, normal);
+                     mv.visitLabel(end);
+                 }
+             }
+             // An exception that no catch clause took, of a type that the forbid
+             // clause lists, is thrown on as a ForbiddenException chained to it.
+             for (BaseType forbidden : forbid) {
+                 Label next = new Label(); // not of this type: try the next one
+                 mv.visitInsn(DUP);
                  mv.visitMethodInsn(INVOKEVIRTUAL, "com/sun/fortress/compiler/runtimeValues/FException",
                                     "getValue","()Lcom/sun/fortress/compiler/runtimeValues/FValue;");
-                 bindAndGenerateClauseBody(name, match, clause.getBody());
-                 mv.visitJumpInsn(GOTO, done);
-                 mv.visitLabel(end);
+                 InstantiatingClassloader.generalizedInstanceOf(mv, NamingCzar.jvmBoxedTypeName(forbidden, thisApi()));
+                 mv.visitJumpInsn(IFEQ, next);
+                 mv.visitMethodInsn(INVOKEVIRTUAL, "com/sun/fortress/compiler/runtimeValues/FException",
+                                    "getValue","()Lcom/sun/fortress/compiler/runtimeValues/FValue;");
+                 throwForbiddenException(x);
+                 mv.visitLabel(next);
              }
-         }
-         // An exception that no catch clause took, of a type that the forbid
-         // clause lists, is thrown on as a ForbiddenException chained to it.
-         for (BaseType forbidden : forbid) {
-             Label next = new Label(); // not of this type: try the next one
-             mv.visitInsn(DUP);
-             mv.visitMethodInsn(INVOKEVIRTUAL, "com/sun/fortress/compiler/runtimeValues/FException",
-                                "getValue","()Lcom/sun/fortress/compiler/runtimeValues/FValue;");
-             InstantiatingClassloader.generalizedInstanceOf(mv, NamingCzar.jvmBoxedTypeName(forbidden, thisApi()));
-             mv.visitJumpInsn(IFEQ, next);
-             mv.visitMethodInsn(INVOKEVIRTUAL, "com/sun/fortress/compiler/runtimeValues/FException",
-                                "getValue","()Lcom/sun/fortress/compiler/runtimeValues/FValue;");
-             throwForbiddenException(x);
-             mv.visitLabel(next);
-         }
-         if (catchClauses.isSome() || !forbid.isEmpty()) {
              mv.visitInsn(ATHROW); // Rethrow if no match
-             mv.visitLabel(done);
          }
-         mv.visitLabel(lfinally);
-         if (finallyClause.isSome()) {
-             finallyClause.unwrap().accept(this);
-             popAll(mv, 1);
+
+         if (finallyClause.isNone()) {
+             mv.visitLabel(normal);
+             return;
          }
+
+         // The escaping ways out: the handler's entry is written after the clauses' code,
+         // so that the entries of a try, a label or an atomic block nested in them come first.
+         Label covered = new Label();
+         Label escape = new Label();
+         Label runFinally = new Label();
+         Label completed = new Label();
+         mv.visitLabel(covered);
+         mv.visitTryCatchBlock(l0, covered, escape, null);
+
+         mv.visitLabel(escape);
+         int escaping = mv.createCompilerLocal("escaping", "Ljava/lang/Throwable;");
+         mv.visitVarInsn(ASTORE, escaping);
+         mv.visitInsn(ACONST_NULL); // in place of the provisional value, which the throw below discards
+         mv.visitJumpInsn(GOTO, runFinally);
+
+         mv.visitLabel(normal);
+         mv.visitInsn(ACONST_NULL);
+         mv.visitVarInsn(ASTORE, escaping);
+
+         mv.visitLabel(runFinally);
+         finallyClause.unwrap().accept(this);
+         popAll(mv, 1);
+         mv.visitVarInsn(ALOAD, escaping);
+         mv.visitJumpInsn(IFNULL, completed);
+         mv.visitVarInsn(ALOAD, escaping);
+         mv.visitInsn(ATHROW);
+         mv.visitLabel(completed);
+         mv.disposeCompilerLocal(escaping);
     }
 
     /**

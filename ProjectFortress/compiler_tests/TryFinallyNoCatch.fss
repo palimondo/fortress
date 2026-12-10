@@ -1,5 +1,5 @@
 (* A try with a finally clause and no catch or forbid clause passes on the exception its block throws, after the finally clause runs. *)
-component XXXTryFinallyNoCatch
+component TryFinallyNoCatch
 export Executable
 
 object Boom extends UncheckedException end
