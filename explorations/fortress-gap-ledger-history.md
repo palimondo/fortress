@@ -21695,3 +21695,9 @@ rewritten
 rewritten
 
 | 996 | two compiles of one source by one build can write a class's methods, and a dispatch method's tests between arms whose types exclude each other, in different orders, since the code generator meets them in sets that the JVM's identity hashes order; no method that a call reaches changes | NEGATIVE-VERIFIED | implementation gap (codegen) | silent | none | probe Y | siblings: R-430, R-990. Two cold compiles of `LibraryBuiltin/CompilerBuiltin.fss` on d06e4710e5, one with `-XX:+UnlockExperimentalVMOptions -XX:hashCode=0`: 17 of its 241 classes differ, 16 in a dispatch method's order of tests between excluding arms (`GreaterThan` before or after `Unordered`; `FZZ32`, `FZZ64`, `FNN64`), 1 in the order of its methods. A narrowing bridge's tie takes its candidates by place since d06e4710e5 (`compiler_tests/BridgeTieByPlaceCompiled`). |
+
+### Row 996
+
+rewritten
+
+| 996 | two compiles of one source by one build can write a dispatch method's tests between arms that neither is more specific than the other, and a class's methods, in different orders, since the code generator meets them in an order that the JVM's identity hashes set | NEGATIVE-VERIFIED | implementation gap (codegen) | silent | none | probe Y | siblings: R-430, R-990. Read in the code: `OverloadSet.split` takes arms from a set of `TaggedFunctionName`s hashed by identity, and `TopSort.depthFirstArray` keeps its order among unordered arms (`OverloadSet.java:139-141`, `:392-402`, `:466` at 5591d372a); fix: `TopSort.prioritized` by `TaggedFunctionName.compareTo`. Methods' site not traced. On d06e4710e5 two hash modes change 17 of `CompilerBuiltin`'s 241 classes; the one library not compared. By reading, no method that runs changes, save for a pair the checker wrongly accepts (R-918). The bridge's place order compares absolute paths (`CodeGen.java:1298`), so a program-library tie follows the disk layout, which no valid program reaches. |

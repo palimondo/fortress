@@ -1,18 +1,58 @@
-(* An exit that runs after its label block has completed ends the program: no label takes it. *)
+(* An exit that runs after its label block has completed, normally, by its own exit or by an exception, throws the library's LabelException, which a catch clause takes and which discards an enclosing atomic block's writes. *)
 component ExitAfterLabelCompletedCompiled
 export Executable
 
-var kept: () -> () = fn (): () => ()
+object Boom extends UncheckedException end
 
-make(): () = label gone
+var kept: () -> () = fn (): () => ()
+var g: ZZ32 = 0
+
+completesNormally(): () = label gone
     kept := fn (): () => exit gone
   end gone
 
+completesByItsExit(): () = label gone
+    kept := fn (): () => exit gone
+    exit gone
+  end gone
+
+completesByAnException(): () = label gone
+    kept := fn (): () => exit gone
+    throw Boom
+  end gone
+
+thrownByKept(): String = do
+  seen: String := "nothing thrown"
+  try
+    kept()
+  catch e
+    LabelException => seen := "LabelException"
+  end
+  seen
+end
+
 run(): () = do
-  make()
-  println("REACHED")
-  kept()
-  println("the exit returned")
+  completesNormally()
+  assert(thrownByKept(), "LabelException", "an exit after its label block completed normally throws the library's LabelException")
+  completesByItsExit()
+  assert(thrownByKept(), "LabelException", "an exit after its label block completed by its exit throws LabelException")
+  try
+    completesByAnException()
+  catch e
+    Boom => ()
+  end
+  assert(thrownByKept(), "LabelException", "an exit after its label block completed by an exception throws LabelException")
+  completesNormally()
+  try
+    atomic do
+      g := 7
+      kept()
+    end
+  catch e
+    LabelException => ()
+  end
+  assert(g, 0, "atomic.tex, section \"Atomic Expressions\": the LabelException discards the block's writes")
+  println("PASS")
 end
 
 end

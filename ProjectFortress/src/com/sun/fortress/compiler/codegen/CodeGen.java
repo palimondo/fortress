@@ -1095,6 +1095,34 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      (There may be some issues with normalized inheritance and
       comprises clauses.)
     */
+    /*
+     * The methods that dumpMethodChaining considers, in the order in which it writes their
+     * forwarders: by name, then by the declaration as it prints (its static parameters, its
+     * parameters and its return type), then by the type that declares it, then by its line and
+     * column.  The relation iterates in the order of its tuples' hashes, which add each
+     * Functional's identity hash, so that two compiles of one source wrote a class's methods
+     * in two orders (R-996).  The sort is stable, and reads no identity hash and no absolute path.
+     */
+    private static List<edu.rice.cs.plt.tuple.Pair<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>>
+        inWrittenOrder(Relation<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> methods) {
+        List<edu.rice.cs.plt.tuple.Pair<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>> out =
+            new ArrayList<edu.rice.cs.plt.tuple.Pair<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>>();
+        for (edu.rice.cs.plt.tuple.Pair<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> m : methods)
+            out.add(m);
+        Collections.sort(out, new Comparator<edu.rice.cs.plt.tuple.Pair<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>>() {
+            public int compare(edu.rice.cs.plt.tuple.Pair<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> a,
+                               edu.rice.cs.plt.tuple.Pair<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> b) {
+                int c = NodeUtil.nameString(a.first()).compareTo(NodeUtil.nameString(b.first()));
+                if (c == 0) c = a.second()._1().toString().compareTo(b.second()._1().toString());
+                if (c == 0) c = a.second()._3().toString().compareTo(b.second()._3().toString());
+                if (c == 0) c = Integer.compare(a.second()._1().getSpan().getBegin().getLine(), b.second()._1().getSpan().getBegin().getLine());
+                if (c == 0) c = Integer.compare(a.second()._1().getSpan().getBegin().column(), b.second()._1().getSpan().getBegin().column());
+                return c;
+            }
+        });
+        return out;
+    }
+
     private void dumpMethodChaining(String [] superInterfaces, boolean includeCurrent) {
         debug("Dump method chaining");
         /*
@@ -1162,7 +1190,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         Map<Functional, Functional> overriddenHere = overriddenNotProvided(hidden);
         debug("Considering chains for ", currentTraitObjectType, ": ", toConsider);
         for (edu.rice.cs.plt.tuple.Pair<IdOrOpOrAnonymousName,scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>
-                 assoc : toConsider) {
+                 assoc : inWrittenOrder(toConsider)) {
             scala.Tuple3<Functional, StaticTypeReplacer, TraitType> tup = assoc.second();
             TraitType tupTrait = tup._3();
             StaticTypeReplacer inst = tup._2();
@@ -2396,9 +2424,13 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * waits for every arm that was forked, and then throws that exception on.
      * The joins run in the arms' order and each throws what its arm threw,
      * so the exception caught is that of the first arm, in that order, that
-     * threw.  An arm that was never forked is not run.  The task locals stay
-     * live until the handler has read them.  The table entry is written after
-     * the code that it covers, so that a handler inside an arm comes first.
+     * threw.  An arm that was never forked is not run.  Where the exception
+     * is an error of the JVM itself, as a stack overflow, the handler first
+     * takes back the arms that have not started, last forked first, so that
+     * they are not run on a stack or a heap that the error found exhausted;
+     * it then joins the rest.  The task locals stay live until the handler
+     * has read them.  The table entry is written after the code that it
+     * covers, so that a handler inside an arm comes first.
      */
     private void joinForkedArms(Label groupStart, String[] tasks, int[] taskVars) {
         final int n = tasks.length;
@@ -2412,17 +2444,20 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         mv.visitLabel(handler);
         int thrown = mv.createCompilerLocal("thrown", "Ljava/lang/Throwable;");
         mv.visitVarInsn(ASTORE, thrown);
-        // An error of the JVM itself, as a stack overflow, can leave a forked
-        // arm that nothing will run: it is thrown on without the joins.
-        Label rethrow = new Label();
+        // An error of the JVM itself: the arms that have not started are taken back.
+        Label joins = new Label();
         mv.visitVarInsn(ALOAD, thrown);
         mv.visitTypeInsn(INSTANCEOF, "java/lang/VirtualMachineError");
-        mv.visitJumpInsn(IFNE, rethrow);
+        mv.visitJumpInsn(IFEQ, joins);
+        for (int i = n - 1; i >= 1; i--) {
+            mv.visitVarInsn(ALOAD, taskVars[i]);
+            mv.visitMethodInsn(INVOKEVIRTUAL, tasks[i], "unforkIfNotStarted", "()V");
+        }
+        mv.visitLabel(joins);
         for (int i = 1; i < n; i++) {
             mv.visitVarInsn(ALOAD, taskVars[i]);
             mv.visitMethodInsn(INVOKEVIRTUAL, tasks[i], "joinIfForked", "()V");
         }
-        mv.visitLabel(rethrow);
         mv.visitVarInsn(ALOAD, thrown);
         mv.disposeCompilerLocal(thrown);
         mv.visitInsn(ATHROW);
@@ -2531,7 +2566,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * its label from a loop's body, through the library's code and from
      * another task.  A group of forked arms joins its arms before the exit
      * passes it (joinForkedArms), and no catch clause takes it, since it is
-     * no FException.
+     * no FException.  The evaluation records that it has completed, by any
+     * way out of the block; an exit from it after that throws the library's
+     * LabelException, an FException (LabelExit.of).
      */
     private static final String LABEL_EXIT = "com/sun/fortress/runtimeSystem/LabelExit";
     private static final String LABEL_EXIT_TARGET = LABEL_EXIT + "$Target";
@@ -2559,17 +2596,20 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         mv.visitLabel(start);
         x.getBody().accept(cg);
         mv.visitLabel(end);
+        target.pushValue(mv);
+        mv.visitMethodInsn(INVOKESTATIC, LABEL_EXIT, "completed", "(Ljava/lang/Object;)V");
         mv.visitJumpInsn(GOTO, done);
 
         // After the body's code, so that the entry of a label, a try or an
         // atomic block nested in the body comes first in the exception table.
-        mv.visitTryCatchBlock(start, end, handler, LABEL_EXIT);
+        // It takes every throw, so that the evaluation records its completion.
+        mv.visitTryCatchBlock(start, end, handler, null);
 
-        // The exit's value is the block's, at the block's type.
+        // The exit's value is the block's, at the block's type; any other throw goes on.
         mv.visitLabel(handler);
         target.pushValue(mv);
-        mv.visitMethodInsn(INVOKEVIRTUAL, LABEL_EXIT, "valueAt",
-                           "(Ljava/lang/Object;)Ljava/lang/Object;");
+        mv.visitMethodInsn(INVOKESTATIC, LABEL_EXIT, "leave",
+                           "(Ljava/lang/Throwable;Ljava/lang/Object;)Ljava/lang/Object;");
         Option<Type> labelType = x.getInfo().getExprType();
         if (labelType.isNone())
             throw sayWhat(x, "Missing type information for a label block");
@@ -2598,7 +2638,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             pushVoid();
         target.pushValue(mv);
         mv.visitMethodInsn(INVOKESTATIC, LABEL_EXIT, "of",
-                           "(Ljava/lang/Object;Ljava/lang/Object;)L" + LABEL_EXIT + ";");
+                           "(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Error;");
         mv.visitInsn(ATHROW);
     }
 
@@ -2993,76 +3033,117 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         mv.visitInsn(ATHROW);
     }
 
+    /*
+     * try (Specification/basic/expressions/try.tex, section "Try Expressions").
+     * The catch and forbid clauses take an FException that the try block
+     * throws.  The finally clause runs after the try block and any catch or
+     * forbid clause, on every way out of them: a normal completion, a catch
+     * clause that completes either way, an exception that no clause takes and
+     * is passed on, the ForbiddenException that a forbid clause throws, and an
+     * exit (a LabelExit) that leaves them.  Its one copy runs after the label
+     * that the normal ways reach; a handler of every Throwable over the block
+     * and the clauses keeps the escaping one in a local, runs the finally
+     * clause, and throws it on.
+     */
     public void forTry(Try x) {
          Label l0 = new Label();
          Label l1 = new Label();
          Label l2 = new Label();
-         Label lfinally = new Label();
+         Label normal = new Label(); // where the block and a taken catch clause complete normally
 
          Block body = x.getBody();
          Option<Catch> catchClauses = x.getCatchClause();
          List<BaseType> forbid = x.getForbidClause();
          Option<Block> finallyClause = x.getFinallyClause();
+         boolean handles = catchClauses.isSome() || !forbid.isEmpty();
 
          mv.visitLabel(l0);
          body.accept(this);
          mv.visitLabel(l1);
-         // After the body's code, so that the entry of a try or an atomic block nested in the
-         // body comes first in the exception table, where the JVM takes the first that covers a throw.
-         mv.visitTryCatchBlock(l0,l1,l2, "com/sun/fortress/compiler/runtimeValues/FException");
-         mv.visitJumpInsn(GOTO, lfinally);
-         mv.visitLabel(l2);
-         // We really should have desugared this into typecase, but for now...
-         
-         mv.visitFrame(Opcodes.F_SAME1, 0, null, 1, new Object[] {"com/sun/fortress/compiler/runtimeValues/FException"});
+         if (!handles && finallyClause.isNone()) return;
+         mv.visitJumpInsn(GOTO, normal);
 
-         
-         Label done = new Label(); // first statement after the whole try-catch statement
-         if (catchClauses.isSome()) {
-             Catch _catch = catchClauses.unwrap();
-             Id name = _catch.getName();
+         if (handles) {
+             // After the body's code, so that the entry of a try or an atomic block nested in the
+             // body comes first in the exception table, where the JVM takes the first that covers a throw.
+             mv.visitTryCatchBlock(l0,l1,l2, "com/sun/fortress/compiler/runtimeValues/FException");
+             mv.visitLabel(l2);
+             // We really should have desugared this into typecase, but for now...
 
-             List<CatchClause> clauses = _catch.getClauses();
-             for (CatchClause clause : clauses) {
-                 Label end = new Label(); // if catch clause does not match, skip clause body
-                 BaseType match = clause.getMatchType();
-                 
-                 mv.visitInsn(DUP); // Save Java exception while we fiddle with Fortress data
-                 mv.visitMethodInsn(INVOKEVIRTUAL, "com/sun/fortress/compiler/runtimeValues/FException", 
-                                    "getValue","()Lcom/sun/fortress/compiler/runtimeValues/FValue;");
+             mv.visitFrame(Opcodes.F_SAME1, 0, null, 1, new Object[] {"com/sun/fortress/compiler/runtimeValues/FException"});
 
-                 InstantiatingClassloader.generalizedInstanceOf(mv, NamingCzar.jvmBoxedTypeName(match, thisApi()));
-                 mv.visitJumpInsn(IFEQ, end);
+             if (catchClauses.isSome()) {
+                 Catch _catch = catchClauses.unwrap();
+                 Id name = _catch.getName();
+
+                 List<CatchClause> clauses = _catch.getClauses();
+                 for (CatchClause clause : clauses) {
+                     Label end = new Label(); // if catch clause does not match, skip clause body
+                     BaseType match = clause.getMatchType();
+
+                     mv.visitInsn(DUP); // Save Java exception while we fiddle with Fortress data
+                     mv.visitMethodInsn(INVOKEVIRTUAL, "com/sun/fortress/compiler/runtimeValues/FException",
+                                        "getValue","()Lcom/sun/fortress/compiler/runtimeValues/FValue;");
+
+                     InstantiatingClassloader.generalizedInstanceOf(mv, NamingCzar.jvmBoxedTypeName(match, thisApi()));
+                     mv.visitJumpInsn(IFEQ, end);
+                     mv.visitMethodInsn(INVOKEVIRTUAL, "com/sun/fortress/compiler/runtimeValues/FException",
+                                        "getValue","()Lcom/sun/fortress/compiler/runtimeValues/FValue;");
+                     bindAndGenerateClauseBody(name, match, clause.getBody());
+                     mv.visitJumpInsn(GOTO, normal);
+                     mv.visitLabel(end);
+                 }
+             }
+             // An exception that no catch clause took, of a type that the forbid
+             // clause lists, is thrown on as a ForbiddenException chained to it.
+             for (BaseType forbidden : forbid) {
+                 Label next = new Label(); // not of this type: try the next one
+                 mv.visitInsn(DUP);
                  mv.visitMethodInsn(INVOKEVIRTUAL, "com/sun/fortress/compiler/runtimeValues/FException",
                                     "getValue","()Lcom/sun/fortress/compiler/runtimeValues/FValue;");
-                 bindAndGenerateClauseBody(name, match, clause.getBody());
-                 mv.visitJumpInsn(GOTO, done);
-                 mv.visitLabel(end);
+                 InstantiatingClassloader.generalizedInstanceOf(mv, NamingCzar.jvmBoxedTypeName(forbidden, thisApi()));
+                 mv.visitJumpInsn(IFEQ, next);
+                 mv.visitMethodInsn(INVOKEVIRTUAL, "com/sun/fortress/compiler/runtimeValues/FException",
+                                    "getValue","()Lcom/sun/fortress/compiler/runtimeValues/FValue;");
+                 throwForbiddenException(x);
+                 mv.visitLabel(next);
              }
-         }
-         // An exception that no catch clause took, of a type that the forbid
-         // clause lists, is thrown on as a ForbiddenException chained to it.
-         for (BaseType forbidden : forbid) {
-             Label next = new Label(); // not of this type: try the next one
-             mv.visitInsn(DUP);
-             mv.visitMethodInsn(INVOKEVIRTUAL, "com/sun/fortress/compiler/runtimeValues/FException",
-                                "getValue","()Lcom/sun/fortress/compiler/runtimeValues/FValue;");
-             InstantiatingClassloader.generalizedInstanceOf(mv, NamingCzar.jvmBoxedTypeName(forbidden, thisApi()));
-             mv.visitJumpInsn(IFEQ, next);
-             mv.visitMethodInsn(INVOKEVIRTUAL, "com/sun/fortress/compiler/runtimeValues/FException",
-                                "getValue","()Lcom/sun/fortress/compiler/runtimeValues/FValue;");
-             throwForbiddenException(x);
-             mv.visitLabel(next);
-         }
-         if (catchClauses.isSome() || !forbid.isEmpty()) {
              mv.visitInsn(ATHROW); // Rethrow if no match
-             mv.visitLabel(done);
          }
-         mv.visitLabel(lfinally);
-         if (finallyClause.isSome()) {
-             finallyClause.unwrap().accept(this);
-             popAll(mv, 1);
+
+         if (finallyClause.isNone()) {
+             mv.visitLabel(normal);
+             return;
          }
+
+         // The escaping ways out: the handler's entry is written after the clauses' code,
+         // so that the entries of a try, a label or an atomic block nested in them come first.
+         Label covered = new Label();
+         Label escape = new Label();
+         Label runFinally = new Label();
+         Label completed = new Label();
+         mv.visitLabel(covered);
+         mv.visitTryCatchBlock(l0, covered, escape, null);
+
+         mv.visitLabel(escape);
+         int escaping = mv.createCompilerLocal("escaping", "Ljava/lang/Throwable;");
+         mv.visitVarInsn(ASTORE, escaping);
+         mv.visitInsn(ACONST_NULL); // in place of the provisional value, which the throw below discards
+         mv.visitJumpInsn(GOTO, runFinally);
+
+         mv.visitLabel(normal);
+         mv.visitInsn(ACONST_NULL);
+         mv.visitVarInsn(ASTORE, escaping);
+
+         mv.visitLabel(runFinally);
+         finallyClause.unwrap().accept(this);
+         popAll(mv, 1);
+         mv.visitVarInsn(ALOAD, escaping);
+         mv.visitJumpInsn(IFNULL, completed);
+         mv.visitVarInsn(ALOAD, escaping);
+         mv.visitInsn(ATHROW);
+         mv.visitLabel(completed);
+         mv.disposeCompilerLocal(escaping);
     }
 
     /**
@@ -5921,6 +6002,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         // 1) add field to the class
         // 2) add field along with initializer to list of instance fields to put in the constructor
         // 3) add field to scope for use in methods
+        // 4) add field to scope for the initializers of the fields after it, read from the
+        //    object being built, which the constructor fills in the fields' order
+        //    (Specification/basic/objects.tex, section "Field Declarations")
         for (Decl d : header.getDecls()) {
             if (d instanceof VarDecl) {
          	   // A var field is kept in a cell, as a var value parameter is; any other field
@@ -5973,6 +6057,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 
          		   //3) add field to scope for method codegen
          		   addStaticVar(fieldVcg);
+
+         		   //4) add field to scope for the later fields' initializers
+         		   initCodeGen.addStaticVar(fieldVcg);
                 }
                if (tupleFields != null)
                    initCodeGen.instanceFields.put(

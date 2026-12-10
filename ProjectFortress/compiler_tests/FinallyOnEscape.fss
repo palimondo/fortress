@@ -1,5 +1,5 @@
-(* A try's finally clause runs when an exception leaves the try block, passed on or thrown on as a ForbiddenException, and when an exit leaves it for an enclosing label. *)
-component XXXFinallyOnEscape
+(* A try's finally clause runs when an exception leaves the try block, passed on or thrown on as a ForbiddenException, when a catch clause throws, and when an exit leaves it for an enclosing label. *)
+component FinallyOnEscape
 export Executable
 
 object Boom extends UncheckedException end
@@ -12,6 +12,16 @@ catchMisses(): () = do
     throw Boom
   catch e
     Bang => log := "caught"
+  finally
+    log := log || "finally"
+  end
+end
+
+catchThrows(): () = do
+  try
+    throw Boom
+  catch e
+    Boom => throw Bang
   finally
     log := log || "finally"
   end
@@ -43,6 +53,7 @@ thrownBy(f: () -> ()): String = do
   catch e
     ForbiddenException => seen := "forbidden"
     Boom => seen := "Boom passed on"
+    Bang => seen := "Bang thrown"
   end
   seen
 end
@@ -53,6 +64,10 @@ run(): () = do
   a = thrownBy(fn () => catchMisses())
   assert(a, "Boom passed on", "try.tex, section \"Try Expressions\": an exception no clause matches completes the try abruptly")
   assert(log, "finally", "try.tex, section \"Try Expressions\": the finally clause runs after a try block that an exception leaves")
+  log := ""
+  c = thrownBy(fn () => catchThrows())
+  assert(c, "Bang thrown", "try.tex, section \"Try Expressions\": a catch clause that completes abruptly completes the try abruptly")
+  assert(log, "finally", "try.tex, section \"Try Expressions\": the finally clause runs after a catch clause that throws")
   log := ""
   b = thrownBy(fn () => forbidden())
   assert(b, "forbidden", "try.tex, section \"Try Expressions\": a listed type gives a ForbiddenException")

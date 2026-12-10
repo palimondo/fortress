@@ -13,6 +13,7 @@ package com.sun.fortress.compiler;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -379,6 +380,41 @@ abstract public class OverloadSet implements Comparable<OverloadSet> {
      */
     abstract protected OverloadSet makeSubset(Set<TaggedFunctionName> childLSTSF, TaggedFunctionName _principalMember, OverloadSet parent);
 
+    /*
+     * The order in which a dispatch method tests arms that no edge orders, as arms whose
+     * parameter types exclude each other, so that every compile of one source writes one
+     * order: TaggedFunctionName.compareTo, which reads the name, the api and the parameter
+     * types as they print; where it finds two arms alike, as two generic declarations that
+     * differ only in their static parameters' bounds, their static parameters with their
+     * bounds, their return types, then their declarations' line and column, and the name of
+     * the declaring file without its folder.  It reads no identity hash and no absolute path.
+     * It must tell every two arms apart, since TopSort.prioritized keeps the waiting arms in
+     * a set ordered by it, which holds one of two items that compare alike.
+     */
+    private static final Comparator<TopSortItemImpl<TaggedFunctionName>> ARM_ORDER =
+        new Comparator<TopSortItemImpl<TaggedFunctionName>>() {
+            public int compare(TopSortItemImpl<TaggedFunctionName> ia, TopSortItemImpl<TaggedFunctionName> ib) {
+                if (ia == ib) return 0;
+                TaggedFunctionName a = ia.x;
+                TaggedFunctionName b = ib.x;
+                int c = a.compareTo(b);
+                if (c != 0) return c;
+                c = a.tagF.staticParameters().toString().compareTo(b.tagF.staticParameters().toString());
+                if (c != 0) return c;
+                c = String.valueOf(a.tagF.getReturnType()).compareTo(String.valueOf(b.tagF.getReturnType()));
+                if (c != 0) return c;
+                Span sa = a.tagF.getSpan();
+                Span sb = b.tagF.getSpan();
+                c = Integer.compare(sa.getBegin().getLine(), sb.getBegin().getLine());
+                if (c != 0) return c;
+                c = Integer.compare(sa.getBegin().column(), sb.getBegin().column());
+                if (c != 0) return c;
+                c = new java.io.File(sa.getFileName()).getName().compareTo(new java.io.File(sb.getFileName()).getName());
+                if (c != 0) return c;
+                throw new CompilerError("Two arms of a dispatch method that their order cannot tell apart: " + a + " and " + b);
+            }
+        };
+
     public void split(boolean computeSubsets) {
         /* First determine if there are any overload subsets.
            This matters because it may affect naming
@@ -463,7 +499,7 @@ abstract public class OverloadSet implements Comparable<OverloadSet> {
         TaggedFunctionName nameTemp = pofuns[0].x;
         List<TopSortItemImpl<TaggedFunctionName>> specificFirst;
         try {
-            specificFirst = TopSort.depthFirstArray(pofuns);
+            specificFirst = TopSort.prioritized(Arrays.asList(pofuns), ARM_ORDER);
         } catch (CycleInRelation ex) {
 
 	    for (int fi = 0; fi < pofuns.length; fi++) {

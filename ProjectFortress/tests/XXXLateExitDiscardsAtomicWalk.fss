@@ -1,0 +1,27 @@
+(* An exit that runs after its label block has completed throws LabelException, which, as an exception, discards the writes of the atomic block that it leaves (atomic.tex, section "Atomic Expressions"). *)
+component XXXLateExitDiscardsAtomicWalk
+export Executable
+
+var kept: () -> () = fn (): () => ()
+var g: ZZ32 = 0
+
+completesNormally(): () = label gone
+    kept := fn (): () => exit gone
+  end gone
+
+run(): () = do
+  completesNormally()
+  seen: String := "nothing thrown"
+  try
+    atomic do
+      g := 7
+      kept()
+    end
+  catch e
+    LabelException => seen := "LabelException"
+  end
+  assert(seen, "LabelException", "the late exit throws the library's LabelException")
+  assert(g, 0, "atomic.tex, section \"Atomic Expressions\": the LabelException discards the block's write")
+end
+
+end

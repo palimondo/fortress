@@ -1,0 +1,17 @@
+(* A field's initializer that names a top-level variable which a later field of its object shadows is refused, since neither declaration is in scope there (declarations.tex, section "Reach and Scope of Declarations"). *)
+component XXXFieldInitializerShadowedName
+export Executable
+
+n: ZZ32 = 5
+
+object P()
+  m: ZZ32 = n + 1
+  n: ZZ32 = 2
+end
+
+run(): () = do
+  println("REACHED")
+  println(P().m)
+end
+
+end

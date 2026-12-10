@@ -34,10 +34,11 @@ public final class LibraryNames {
     /**
      * The JVM name of the class of the exception object that a helper raises by its simple
      * name, as Utility.makeFortressException("IntegerOverflow"): in the compiler's prelude,
-     * CompilerLibrary declares FailCalled, CompilerBuiltin the others.
+     * CompilerLibrary declares FailCalled and LabelException, CompilerBuiltin the others.
      */
     public static String exceptionClass(String name) {
-        return (name.equals("FailCalled") ? "fortress.CompilerLibrary$" : PRELUDE_CLASS_PREFIX) + name;
+        return (name.equals("FailCalled") || name.equals("LabelException")
+                ? "fortress.CompilerLibrary$" : PRELUDE_CLASS_PREFIX) + name;
     }
 
     /** The JVM name of the library's trait String, the parameter type of an exception's constructor. */
