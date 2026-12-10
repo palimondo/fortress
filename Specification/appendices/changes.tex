@@ -7138,6 +7138,70 @@ method from its supertrait \TYP{Catalyst}.
 \item[Route C] The same under route~C.
 \end{description}
 
+\subsection{The element type of an array expression}
+\seclabel{revival-array-element-type}
+
+\begin{description}
+\item[Affected section] \secref{array-expr}.
+\item[Change] The sentence that gives the type of a $k$-dimensional array
+expression no longer gives its element type \VAR{T} as the union type of the
+types of the element expressions.
+For an expression that writes no static argument, \VAR{T} is the element type
+of the array type that the expression's place declares, where it stands at
+such a place, each numeral converting into it; elsewhere it is the narrowest
+type that each element expression is or converts into, chosen as for the
+arguments of a type parameter that is the whole type of the parameters at
+which they are passed (\secref{static-arg-inference}), numerals alone at the
+narrowest default that holds them all; and where there is no such narrowest
+type, the union type of the types of the element expressions, each numeral at
+its default.
+The passage gains a box.
+\item[Rationale] This change does not follow from route~A; it follows the
+revival's decision on numerals, that a numeral converts where it stands, at the
+type that its place fixes, and into its default where nothing fixes one
+(\secref{revival-numerals}), by which an array expression at a place whose
+declared type is an array type stands at that type's element type, which no
+passage stated; and its decision of 8~December 2026 that the elements of an
+array expression that no type fixes meet by the one rule by which the arguments
+of a type parameter meet.
+A numeral's own type, the type of a numeral type's value, is no element type,
+so the union of the types of the element expressions named a type that no
+array of \library\ can hold; the rule of \secref{static-arg-inference} chooses
+among the types into which the elements convert, as a generic call over a
+\EXP{\mathbb{Z}32} and a \EXP{\mathbb{Z}64} runs at \EXP{\mathbb{Z}64}.
+Where no type is narrowest, the change keeps the union of the original text,
+the narrowest type that holds every element, and not the bound \TYP{Any} that a
+type parameter takes there, which would lose the type that the elements share.
+A reversal would restore the union of the types of the element expressions, and
+then decide the type of a numeral among them.
+\item[Effect] An array expression of numerals alone, or of values of one type,
+has the same type on both implementations as the text gives; the code
+generator compiles no array expression yet (row~1245 of the revival's gap
+ledger), so the compiled path's departures are of its type checker alone.
+The interpreter builds an array expression of a typed value beside a numeral
+that does not convert into the value's type at the join of their types, as
+\EXP{[k\;2.5]} for \EXP{k\COLON\mathbb{Z}32} at \TYP{Number}, where the text
+gives \EXP{\mathbb{R}64} (row~NEW-A-1), and one of values none of whose types is
+narrowest at the join of their types, where the text gives their union, since
+its arrays are instantiated at a named type (row~NEW-A-2).
+The compiled type checker types an array expression of typed values alone at
+the union of their types without converting them, as \EXP{[k\;l]} for
+\EXP{k\COLON\mathbb{Z}32} and \EXP{l\COLON\mathbb{Z}64} at
+\EXP{\mathbb{Z}32 \cup \mathbb{Z}64} where the text gives \EXP{\mathbb{Z}64}
+(row~NEW-A-3), and keeps a numeral's own type in the union beside a typed value
+that does not take the numeral (row~1373).
+\item[Original text] \nolinkurl{Specification-1.0-frozen/basic/expressions/aggregate.tex},
+lines 129--137:
+\begin{quote}
+The type of a $k$-dimensional array expression is
+\EXP{\TYP{Array}k\llbracket{}T, 0, n_{\mathrm{0}}, \cdots, 0, n_{k-1}\rrbracket},
+where \VAR{T} is the union type of the types of the element expressions and
+$n_0, ..., n_{k-1}$ are the sizes of the array in each dimension.
+This type can be abbreviated as \EXP{T [n_{\mathrm{0}}, \cdots, n_{k-1}]}.
+\end{quote}
+\item[Route C] The same under route~C.
+\end{description}
+
 \subsection{Passages not yet revised}
 \seclabel{revival-notrevised}
 
@@ -7168,10 +7232,13 @@ The type of a static call whose argument's static type stands between two
 traits with \KWD{comprises} clauses, where its most specific declarations, or a
 declaration more specific than them that the call may run, have static
 parameters, is not given (\secref{revival-meet}).
-Whether two parameter types exclude each other when the only static arguments
-at which they could meet are ones that a bound rules out is not settled: the
-compiled type checker takes them to exclude where the static argument that the
-two parameter types force is a named type that fails the bound, and where a
+Two parameter types exclude each other when the only static arguments at which
+they could meet are ones that a bound rules out, \TYP{BottomType} among them,
+which programmers must not write and inference never chooses
+(\secref{bottom-type}, \secref{static-arg-inference}): the revival decided so
+on 8~December 2026, settling the question that this section had listed.
+The compiled type checker takes them to exclude where the static argument that
+the two parameter types force is a named type that fails the bound, and where a
 static parameter that stands at the top of their meet, read as within its
 declared bounds, leaves the meet empty, as for row~713's pair, which the
 interpreter loads too; inside a static argument the compiled type checker

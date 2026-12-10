@@ -129,11 +129,28 @@ of repeated semicolons.
 The type of a $k$-dimensional array expression is
 \EXP{\TYP{Array}k\llbracket{}T, 0, n_{\mathrm{0}}, \cdots,
          0, n_{k-1}\rrbracket},
-where \VAR{T} is the union type of the types of the element expressions and
-$n_0, ..., n_{k-1}$
+where $n_0, ..., n_{k-1}$
 are the sizes of the array in each dimension\footnote{
 As of March 2008, the Fortress library provides \EXP{\TYP{Array}k} types for
-$1 \le k \le 3$.}. This type can be abbreviated as
+$1 \le k \le 3$.}, and where \VAR{T}, for an expression that writes no
+static argument, is as follows.
+Where the expression stands at a place whose declared type is an array type,
+\VAR{T} is that type's element type, into which each numeral among the element
+expressions converts.
+Elsewhere \VAR{T} is the narrowest type that each element expression is or
+converts into, chosen as for the arguments of a type parameter that is the
+whole type of the parameters at which they are passed
+(\secref{static-arg-inference}), numerals alone at the narrowest default that
+holds every one of them; where there is no such narrowest type, \VAR{T} is the
+union type of the types of the element expressions, each numeral at its
+default.
+\revision{revival-array-element-type}{The Working Draft of February 2011 gave
+\VAR{T} as the union type of the types of the element expressions.
+A numeral's own type is no element type, and the type of an argument that a
+type parameter meets is chosen among the types into which the arguments
+convert; the revival decided on 8~December 2026 that the elements of an array
+expression meet by that rule.}
+This type can be abbreviated as
 \EXP{T [n_{\mathrm{0}}, \cdots, n_{k-1}]}.
 
 

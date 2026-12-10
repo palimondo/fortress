@@ -1,0 +1,20 @@
+(* The element type of an array literal that writes no static argument and stands at no typed place: the narrowest type into which its elements convert, as the arguments of a type parameter that is their parameters' whole type. *)
+component ProbeArrayLiteralElementType
+export Executable
+
+run(): () = do
+  k: ZZ32 = 3
+  l: ZZ64 = 4
+  numerals = [1 2]
+  wn: ZZ32[2] = numerals
+  println("numerals alone: ZZ32[2]")
+  both = [k l]
+  wt: ZZ64[2] = both
+  println("a ZZ32 beside a ZZ64: ZZ64[2]")
+  mixed = [k 2.5]
+  wm: RR64[2] = mixed
+  println("a ZZ32 beside a numeral with a radix point: RR64[2]")
+  println("PASS")
+end
+
+end
