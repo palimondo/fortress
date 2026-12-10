@@ -2033,3 +2033,13 @@ The other parts, from the landing's list of the skill's sentences that it made f
 - `compiler.md`, the same list, the `typecase` tuple bullet: both paths refuse a bare name that names no type; the checker accepts one beside `name: Type`. F-382; ledger R-1064, fixed by `4068ffc2a`, and R-1418. Supersedes, above, the lines on R-1064.
 - `compiler.md`, "The checker's gaps", conditional extension: an object's value parameters are checked without the condition. F-255; `compiler_tests/XXXCondExtendValueParamsCompiled`.
 - `interpreter.md`: walk takes only a `Boolean` as an `if` condition; a `Maybe` tested by a binding or by `holds`. F-239; ledger R-746, fixed by `7e658f5af`; `Library/FortressLibrary.fsi:1018`.
+
+The cold read of these changes, 2026-12-10, its flags settled by the writer (`explorations/compile-ladder/climb-batch-39d/skills/cold-read.md`).
+
+- `compiler.md`, "Traps of the compiled path": the `forbid` bullet cut; it named no trap once the `finally` sentences went.
+- `compiler.md`, the same list, forking: the calls that count stated by what their functions' bodies hold; a recursive function counts; a dotted method call and a call of another component's function do not. F-350; `ParallelismAnalyzer.forComponentDoFirst` and `for_RewriteFnAppOnly`.
+- `compiler.md`, the `typecase` tuple bullet: restated from the bare name beside `name: Type`; the refusal of `(x, ZZ32)` left to `revival-changes.md`, "Numbers". F-382; ledger R-1418, R-964.
+- `compiler.md`, "The checker's gaps", conditional extension: "every member declared in the body", and the parts checked without the condition as a list. F-255.
+- `interpreter.md`, `if` on a `Maybe`: walk stops when the `if` runs; `if r <- m then ... else ... end` and `m.holds` explained. F-239 (`Evaluator.ifValue`); `tests/maybeTest.fss:21-24`; `Library/FortressLibrary.fss:1846`, `:1876`.
+- `revival-changes.md`, "Numbers": "Bind each element"; "draws no static message" made "The checker and walk's load accept". F-382.
+- `revival-changes.md`, "Implementation limits": "the one inherited abstract method that it defines"; walk's types stated as types; the lint hit split; the object expression's case: walk follows the rule, the compiled checker refuses it; the differences named as defects. F-469, whose rule covers an object expression's method (`Specification/basic/traits.tex`, "Method Declarations"); ledger R-405.
