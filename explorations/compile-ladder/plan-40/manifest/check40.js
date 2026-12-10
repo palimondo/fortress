@@ -247,7 +247,7 @@ if (r) {
   const overlaps = (id) => (/\*\*Overlaps by file\.\*\* ([^\n]*)/.exec(section(id) || '') || [, ''])[1]
   const gatherLine = /^- The gather's order is the script's: [^\n]*$/m.test(rule)
   if (RUN === '1') {
-    say(/^- \*\*Run 1\.\*\* No two rungs edit one file of the code, the library or the tests\. F alone edits the specification, `Specification\/appendices\/changes\.tex` at R-448's sentence \(`:4963-4965`\);[^\n]*$/m.test(rule) && gatherLine,
+    say(/^- \*\*Run 1\.\*\* No two rungs edit one file of the code, the library or the tests\. F alone edits the specification, `Specification\/appendices\/changes\.tex` at R-448's sentence \(`:4964-4965`\);[^\n]*$/m.test(rule) && gatherLine,
       'section 4\'s rule for run 1: no two rungs on one file of the code, the library or the tests; F alone edits the specification, at R-448\'s sentence of changes.tex; the gather\'s order is the script\'s')
   } else {
     say(/^- \*\*Run 2\.\*\* No two rungs edit one file of the code, the library or the tests\. D alone edits the specification, `Specification\/appendices\/changes\.tex`,[^\n]* Its sections are read again on run 1's landed tree before the launch\.$/m.test(rule) && gatherLine,
