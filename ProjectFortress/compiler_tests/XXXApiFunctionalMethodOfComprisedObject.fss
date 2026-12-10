@@ -1,4 +1,4 @@
-(* An api's object that declares the abstract functional method of the trait comprising it, with the same parameter type, declares that one method, not a second declaration with the same parameter type (traits.tex, section "Method Declarations"). *)
+(* The export check refuses this component: its Q declares num(self) without a body where the api's Q declares it without abstract, though R, the one type that Q comprises, defines it. *)
 component XXXApiFunctionalMethodOfComprisedObject
 export { XXXApiFunctionalMethodOfComprisedObject, Executable }
 

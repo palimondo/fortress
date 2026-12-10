@@ -3561,8 +3561,9 @@ asked their union to equal it, and, in its example, for a definition for every
 type listed in the \KWD{comprises} clause of \TYP{Molecule} or definitions that
 together cover those types, where it asked for one for every immediate subtype.
 Each of these four passages has a box.
-The draft note says ``all its listed types'' where it said ``all its immediate
-subtraits''; a draft note prints only in a draft build, so it has no box.
+The draft note's second item said ``all its listed types'' where it said ``all
+its immediate subtraits'', until \secref{revival-export-bodiless} took the item
+out; a draft note prints only in a draft build, so the change had no box.
 The effect of \secref{revival-comprises} no longer says that these passages are
 not revised.
 A correction of 9~October 2026 changes the last sentence of the box after the
@@ -6868,6 +6869,81 @@ Here are some other common ASCII shorthands:
 A reversal to the overview's former names would need \appref{operators} to
 list them as second short names of the three characters, as it lists
 \txt{EQUIV} beside \txt{EQV}, and the parser's operator table to read them.
+\end{description}
+
+\subsection{A method without a body that satisfies an exported method}
+\seclabel{revival-export-bodiless}
+
+\begin{description}
+\item[Affected section] \secref{export-statements}.
+\item[Change] After the sentence by which a set of method declarations
+satisfies an exported method declaration, a sentence states that a method
+declaration of an exported trait or object declaration that does not include
+the modifier \KWD{abstract} is not satisfied by a method declaration without a
+body, which \secref{methods} calls an abstract method declaration, even where
+the satisfying declaration is a trait declaration whose \KWD{comprises} clause
+lists only types that declare the method with a body.
+The second item of the draft note at the end of the section, which allowed
+such a trait to leave the method abstract in the component and not so declared
+in the \apiN, is taken out; the note's third and fourth items stand.
+The passage gains a box.
+\item[Rationale] This change does not follow from route~A; it follows the
+decision of 8~December 2026, of the curator of the revival, that the compiled
+export check's refusal of such a component is the rule and the draft note is
+answered in the text.
+The note is a draft note of 2009, which a release build hides, and no code of
+the team built it: the team's export check reads no type that a
+\KWD{comprises} clause lists to decide whether a member is defined.
+The type group's later work refused such a component.
+Tristan King's ``Bug fix: enforcement of abstract'' of 27~April 2012
+(commit \texttt{9f26d81d6}) made the export check compare the modifier
+\KWD{abstract} of an exported method with the component's, and had the
+compiled desugaring mark every method declaration without a body abstract
+before the check; his commit of
+3~May 2012 (\texttt{aadfc4bef}) wrote \KWD{abstract} in the \apisN\ wherever
+the component's method had no body.
+At the team's last commit, no component of the compiler's own library declares
+without a body a method that its \apiN\ declares without \KWD{abstract}.
+The type group's paper on multiple dispatch asks a component that exports an
+\apiN\ to provide ``a (concrete) definition corresponding to every declaration
+appearing in the API'' (\nolinkurl{Papers/Dispatch/body.tick}, lines
+1022--1030, in the revival's repository), and \secref{apis} asks a matching
+definition to include definitions for all declarations other than the methods
+and fields declared \KWD{abstract}; the revised sentence agrees with both.
+The code generator relies on the rule: a method that an imported \apiN's trait
+declares without \KWD{abstract} counts as a body of that trait, so a call
+through a trait that is not first in an \KWD{extends} clause is forwarded to
+it (\nolinkurl{explorations/compile-ladder/rung-method-forwarders/REPORT.md}
+in the revival's repository).
+A reversal would restore the note's item and build it in the export check,
+which would read the types that the satisfying trait's \KWD{comprises} clause
+lists, recursively, and accept a method without a body where each of them
+defines the method; the code generator would then treat such an exported method
+as abstract in the trait's class, or forward a call to a body that the
+component lacks.
+The full reasoning is in
+\nolinkurl{explorations/compile-ladder/rung-spec-triage-export/decision-record.md}
+in the revival's repository.
+\item[Effect] The compiled type checker refuses such a component: the exported
+trait's declaration is unmatched, ``due to different method''
+(\nolinkurl{ProjectFortress/compiler_tests/XXXApiFunctionalMethodOfComprisedObject.test},
+a test of the right refusal).
+The interpreter compares no component with the \apisN\ it exports, so it loads
+and runs such a component (row~841 of the revival's gap ledger).
+\item[Original text] \nolinkurl{Specification-1.0-frozen/basic/components/source-code.tex},
+line 429, the second item of the draft note of lines 428--434, which the change
+takes out (the revival had changed ``immediate subtraits'' to ``listed
+types'', \secref{revival-covering}):
+\begin{quote}
+2. A trait with a comprises clause is considered to have a concrete method
+declaration with a particular signature even if its declaration is actually
+abstract provided that all its immediate subtraits are considered to have
+concrete method declaration with that signature.  Thus, such a trait can have
+a method declaration that is abstract in the component, but not so declared in
+the API.  (And we might also allow the analogous thing for top-level
+functions.)
+\end{quote}
+\item[Route C] The same under route~C.
 \end{description}
 
 \subsection{Passages not yet revised}

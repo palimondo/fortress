@@ -435,6 +435,23 @@ the union of whose parameter types
 is the parameter type of the exported declaration,
 and each of whose return types
 is a subtype of the return type of the exported declaration.
+A method declaration of an exported trait or object declaration
+that does not include the modifier \KWD{abstract}
+is not satisfied by a method declaration without a body,
+which is an abstract method declaration (\secref{methods}),
+even where the satisfying declaration is a trait declaration
+whose \KWD{comprises} clause lists only types
+that declare the method with a body.
+\revision{revival-export-bodiless}{A draft note of the Working Draft of
+February 2011, which a release build hides, considered a trait with a
+\KWD{comprises} clause to have a concrete declaration of a method that it
+declares abstract where all its immediate subtraits have one, so that its
+\apiN\ need not declare the method abstract.
+The revival decided on 8~December 2026 that the text states instead the rule
+of the type group's compiled type checker of 2012: a component's method
+declaration without a body satisfies only an exported method declaration that
+includes the modifier \KWD{abstract}.
+The note's item is taken out.}
 \note{
 Victor: need to be dotted iff exported decl is dotted.
 
@@ -459,8 +476,6 @@ it is not permitted to export some of them and not others.
 
 
 \note{
-2. A trait with a comprises clause is considered to have a concrete method declaration with a particular signature even if its declaration is actually abstract provided that all its listed types are considered to have concrete method declaration with that signature.  Thus, such a trait can have a method declaration that is abstract in the component, but not so declared in the API.  (And we might also allow the analogous thing for top-level functions.)
-
 3. A component may have a functional declaration that is not in the API provided that it is "covered" by some overloaded declaration.
 
 4. A component exporting an API with an "abstract function declaration" need not have that declaration (or any matching one).  It does, however, need matching declarations for the concrete functional declarations in that API.
