@@ -57,20 +57,20 @@ opr ×[\T extends { Number, MultiplicativeRing[\T\] }, nat s\](a: Vector[\T,s\],
 (* the shared n and d: the two matrices are of ONE SHAPE, n rows by d columns *)
 opr ×[\T extends { Number, MultiplicativeRing[\T\] }, nat n, nat d\](a: Matrix[\T,n,d\], b: Matrix[\T,n,d\]): Array[\T,(ZZ32,ZZ32)\]
 (* the shared p, n and d: the same PLANE COUNT and the same plane shape *)
-opr ×[\T extends Number, nat p, nat n, nat d\](a: Array3[\T,0,p,0,n,0,d\], b: Array3[\T,0,p,0,n,0,d\]): Array[\T,(ZZ32,ZZ32,ZZ32)\]
+opr ×[\T extends { Number, MultiplicativeRing[\T\] }, nat p, nat n, nat d\](a: Array3[\T,0,p,0,n,0,d\], b: Array3[\T,0,p,0,n,0,d\]): Array[\T,(ZZ32,ZZ32,ZZ32)\]
 (* the shared s: the two vectors are of ONE LENGTH *)
-opr /[\T extends { Number, MultiplicativeRing[\T\] }, nat s\](a: Vector[\T,s\], b: Vector[\T,s\]): Array[\T,ZZ32\]
+opr /[\nat s\](a: Vector[\RR64,s\], b: Vector[\RR64,s\]): Array[\RR64,ZZ32\]
 (* the shared n and d: the two matrices are of ONE SHAPE, n rows by d columns *)
-opr /[\T extends { Number, MultiplicativeRing[\T\] }, nat n, nat d\](a: Matrix[\T,n,d\], b: Matrix[\T,n,d\]): Array[\T,(ZZ32,ZZ32)\]
+opr /[\nat n, nat d\](a: Matrix[\RR64,n,d\], b: Matrix[\RR64,n,d\]): Array[\RR64,(ZZ32,ZZ32)\]
 (* the shared p, n and d: the same PLANE COUNT and the same plane shape *)
-opr /[\T extends Number, nat p, nat n, nat d\](a: Array3[\T,0,p,0,n,0,d\], b: Array3[\T,0,p,0,n,0,d\]): Array[\T,(ZZ32,ZZ32,ZZ32)\]
+opr /[\nat p, nat n, nat d\](a: Array3[\RR64,0,p,0,n,0,d\], b: Array3[\RR64,0,p,0,n,0,d\]): Array[\RR64,(ZZ32,ZZ32,ZZ32)\]
 (* an array over a scalar: one array parameter, nothing to agree with, no nat *)
-opr /[\T extends Number, I extends Index\](a: Array[\T,I\], s: T): Array[\T,I\]
+opr /[\I extends Index\](a: Array[\RR64,I\], s: RR64): Array[\RR64,I\]
 (* a comparison on an array is a 0/1 array, the APL convention *)
-opr >[\T extends Number, I extends Index\](a: Array[\T,I\], s: T): Array[\RR64,I\]
-opr SQRT[\T extends Number, I extends Index\](a: Array[\T,I\]): Array[\RR64,I\]
-exp[\T extends Number, I extends Index\](a: Array[\T,I\]): Array[\RR64,I\]
-log[\T extends Number, I extends Index\](a: Array[\T,I\]): Array[\RR64,I\]
+opr >[\T extends { Number, StandardPartialOrder[\T\] }, I extends Index\](a: Array[\T,I\], s: T): Array[\RR64,I\]
+opr SQRT[\I extends Index\](a: Array[\RR64,I\]): Array[\RR64,I\]
+exp[\I extends Index\](a: Array[\RR64,I\]): Array[\RR64,I\]
+log[\I extends Index\](a: Array[\RR64,I\]): Array[\RR64,I\]
 
 (* ----------------------------------------------------- the diagonal ------
    diag(v) m scales the rows of m: the Dyalog's v ×⍤0 1 m.  The s of the

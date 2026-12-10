@@ -36,10 +36,10 @@ row[\nat r, nat c\](m: Matrix[\RR64,r,c\], i: ZZ32): Array[\RR64,ZZ32\]
 row3[\nat a, nat b, nat c\](t: Array3[\RR64,0,a,0,b,0,c\], p: ZZ32, i: ZZ32): Array[\RR64,ZZ32\]
 heads[\nat br, nat bc\](base: Matrix[\RR64,br,bc\], p: ZZ32, nh: ZZ32, k: ZZ32): Array[\RR64,(ZZ32,ZZ32,ZZ32)\]
 unheads[\nat a, nat b, nat c\](t: Array3[\RR64,0,a,0,b,0,c\], nh: ZZ32): Array[\RR64,(ZZ32,ZZ32)\]
-plane[\nat a, nat b, nat c\](t: Array3[\RR64,0,a,0,b,0,c\], p: ZZ32): Array[\RR64,(ZZ32,ZZ32)\]
+plane[\nat a, nat b, nat c\](t: Array3[\RR64,0,a,0,b,0,c\], p: ZZ32): Matrix[\RR64,b,c\]
 
 (* the batched product and the plane-wise sum *)
-opr juxtaposition[\nat a, nat b, nat c, nat a2, nat b2, nat c2\](x: Array3[\RR64,0,a,0,b,0,c\], y: Array3[\RR64,0,a2,0,b2,0,c2\]): Array[\RR64,(ZZ32,ZZ32,ZZ32)\]
+opr juxtaposition[\nat a, nat b, nat c, nat e\](x: Array3[\RR64,0,a,0,b,0,c\], y: Array3[\RR64,0,a,0,c,0,e\]): Array[\RR64,(ZZ32,ZZ32,ZZ32)\]
 opr +[\nat r, nat c, nat a, nat b, nat d\](m: Matrix[\RR64,r,c\], t: Array3[\RR64,0,a,0,b,0,d\]): Array[\RR64,(ZZ32,ZZ32,ZZ32)\]
 
 (* the row lift, monadic and dyadic, over a matrix and over a rank-3 array *)

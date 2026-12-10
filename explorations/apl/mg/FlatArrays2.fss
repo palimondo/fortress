@@ -24,19 +24,19 @@ opr ×[\T extends { Number, MultiplicativeRing[\T\] }, nat s\](a: Vector[\T,s\],
 (* the shared n and d: the two matrices are of one shape *)
 opr ×[\T extends { Number, MultiplicativeRing[\T\] }, nat n, nat d\](a: Matrix[\T,n,d\], b: Matrix[\T,n,d\]): Array[\T,(ZZ32,ZZ32)\] = a.ivmap[\T\](fn (i, e) => e b[i])
 (* the shared p, n and d: the same plane count and the same plane shape *)
-opr ×[\T extends Number, nat p, nat n, nat d\](a: Array3[\T,0,p,0,n,0,d\], b: Array3[\T,0,p,0,n,0,d\]): Array[\T,(ZZ32,ZZ32,ZZ32)\] = a.ivmap[\T\](fn (i, e) => e b[i])
+opr ×[\T extends { Number, MultiplicativeRing[\T\] }, nat p, nat n, nat d\](a: Array3[\T,0,p,0,n,0,d\], b: Array3[\T,0,p,0,n,0,d\]): Array[\T,(ZZ32,ZZ32,ZZ32)\] = a.ivmap[\T\](fn (i, e) => e b[i])
 (* the shared s: the two vectors are of one length *)
-opr /[\T extends { Number, MultiplicativeRing[\T\] }, nat s\](a: Vector[\T,s\], b: Vector[\T,s\]): Array[\T,ZZ32\] = a.ivmap[\T\](fn (i, e) => e / b[i])
+opr /[\nat s\](a: Vector[\RR64,s\], b: Vector[\RR64,s\]): Array[\RR64,ZZ32\] = a.ivmap[\RR64\](fn (i, e) => e / b[i])
 (* the shared n and d: the two matrices are of one shape *)
-opr /[\T extends { Number, MultiplicativeRing[\T\] }, nat n, nat d\](a: Matrix[\T,n,d\], b: Matrix[\T,n,d\]): Array[\T,(ZZ32,ZZ32)\] = a.ivmap[\T\](fn (i, e) => e / b[i])
+opr /[\nat n, nat d\](a: Matrix[\RR64,n,d\], b: Matrix[\RR64,n,d\]): Array[\RR64,(ZZ32,ZZ32)\] = a.ivmap[\RR64\](fn (i, e) => e / b[i])
 (* the shared p, n and d: the same plane count and the same plane shape *)
-opr /[\T extends Number, nat p, nat n, nat d\](a: Array3[\T,0,p,0,n,0,d\], b: Array3[\T,0,p,0,n,0,d\]): Array[\T,(ZZ32,ZZ32,ZZ32)\] = a.ivmap[\T\](fn (i, e) => e / b[i])
+opr /[\nat p, nat n, nat d\](a: Array3[\RR64,0,p,0,n,0,d\], b: Array3[\RR64,0,p,0,n,0,d\]): Array[\RR64,(ZZ32,ZZ32,ZZ32)\] = a.ivmap[\RR64\](fn (i, e) => e / b[i])
 (* an array over a scalar: one array parameter, nothing to agree with, no nat *)
-opr /[\T extends Number, I extends Index\](a: Array[\T,I\], s: T): Array[\T,I\] = a.map[\T\](fn (e) => e / s)
-opr >[\T extends Number, I extends Index\](a: Array[\T,I\], s: T): Array[\RR64,I\] = a.map[\RR64\](fn (e) => if e > s then 1.0 else 0.0 end)
-opr SQRT[\T extends Number, I extends Index\](a: Array[\T,I\]): Array[\RR64,I\] = a.map[\RR64\](fn (e) => SQRT e)
-exp[\T extends Number, I extends Index\](a: Array[\T,I\]): Array[\RR64,I\] = a.map[\RR64\](exp)
-log[\T extends Number, I extends Index\](a: Array[\T,I\]): Array[\RR64,I\] = a.map[\RR64\](log)
+opr /[\I extends Index\](a: Array[\RR64,I\], s: RR64): Array[\RR64,I\] = a.map[\RR64\](fn (e) => e / s)
+opr >[\T extends { Number, StandardPartialOrder[\T\] }, I extends Index\](a: Array[\T,I\], s: T): Array[\RR64,I\] = a.map[\RR64\](fn (e) => if e > s then 1.0 else 0.0 end)
+opr SQRT[\I extends Index\](a: Array[\RR64,I\]): Array[\RR64,I\] = a.map[\RR64\](fn (e) => SQRT e)
+exp[\I extends Index\](a: Array[\RR64,I\]): Array[\RR64,I\] = a.map[\RR64\](exp)
+log[\I extends Index\](a: Array[\RR64,I\]): Array[\RR64,I\] = a.map[\RR64\](log)
 
 (* ----------------------------------------------------- the diagonal ------ *)
 (* the s of the diagonal is the row count of the matrix; a read-only Matrix
@@ -47,7 +47,7 @@ object Diag[\nat s\](d: Vector[\RR64,s\]) extends Matrix[\RR64,s,s\]
     init0(ij: (ZZ32,ZZ32), x: RR64): () = fail("a diagonal is read-only")
     replica[\U\](): Array2[\U,0,s,0,s\] = array2[\U,s,s\]()
     mul[\nat s2\](other: Matrix[\RR64,s,s2\]): Matrix[\RR64,s,s2\] =
-        other.ivmap[\RR64\](fn (ij: (ZZ32,ZZ32), e: RR64): RR64 => do (i, j) = ij; d[i] e end)
+        matrix[\RR64,s,s2\]().tabulate(fn (i: ZZ32, j: ZZ32): RR64 => d[i] other[i,j])
 end
 diag[\nat s\](v: Vector[\RR64,s\]): Diag[\s\] = Diag[\s\](v)
 
@@ -81,7 +81,8 @@ end
 headsN[\nat a, nat b, nat c\](base: Array[\RR64,(ZZ32,ZZ32)\], p: ZZ32, nh: ZZ32, k: ZZ32, _: N[\a\], _: N[\b\], _: N[\c\]): Array3[\RR64,0,a,0,b,0,c\] =
     HeadsView[\a,b,c\](base, p, nh, k)
 heads(base: Array[\RR64,(ZZ32,ZZ32)\], p: ZZ32, nh: ZZ32, k: ZZ32): Array[\RR64,(ZZ32,ZZ32,ZZ32)\] = do
-    (nr, nc) = base.sizes
+    (r1, c1) = base.bounds.upper
+    (nr, nc) = (r1 + 1, c1 + 1)
     headsN(base, p, nh, k, reflect((nr DIV p) nh), reflect(p), reflect(k))
   end
 object UnheadsView[\nat r, nat cc\](base: Array[\RR64,(ZZ32,ZZ32,ZZ32)\], nh: ZZ32, b: ZZ32, c: ZZ32) extends Matrix[\RR64,r,cc\]
@@ -93,7 +94,8 @@ end
 unheadsN[\nat r, nat cc\](base: Array[\RR64,(ZZ32,ZZ32,ZZ32)\], nh: ZZ32, b: ZZ32, c: ZZ32, _: N[\r\], _: N[\cc\]): Matrix[\RR64,r,cc\] =
     UnheadsView[\r,cc\](base, nh, b, c)
 unheads(t: Array[\RR64,(ZZ32,ZZ32,ZZ32)\], nh: ZZ32): Array[\RR64,(ZZ32,ZZ32)\] = do
-    (np, p, k) = t.sizes
+    (q1, p1, k1) = t.bounds.upper
+    (np, p, k) = (q1 + 1, p1 + 1, k1 + 1)
     unheadsN(t, nh, p, k, reflect((np DIV nh) p), reflect(nh k))
   end
 object PlaneView[\nat b, nat c\](base: Array[\RR64,(ZZ32,ZZ32,ZZ32)\], p: ZZ32) extends Matrix[\RR64,b,c\]
@@ -104,7 +106,8 @@ object PlaneView[\nat b, nat c\](base: Array[\RR64,(ZZ32,ZZ32,ZZ32)\], p: ZZ32) 
 end
 planeN[\nat b, nat c\](base: Array[\RR64,(ZZ32,ZZ32,ZZ32)\], p: ZZ32, _: N[\b\], _: N[\c\]): Matrix[\RR64,b,c\] = PlaneView[\b,c\](base, p)
 plane(t: Array[\RR64,(ZZ32,ZZ32,ZZ32)\], p: ZZ32): Array[\RR64,(ZZ32,ZZ32)\] = do
-    (np, b, c) = t.sizes
+    (q1, b1, c1) = t.bounds.upper
+    (np, b, c) = (q1 + 1, b1 + 1, c1 + 1)
     planeN(t, p, reflect(b), reflect(c))
   end
 
@@ -113,8 +116,8 @@ plane(t: Array[\RR64,(ZZ32,ZZ32,ZZ32)\], p: ZZ32): Array[\RR64,(ZZ32,ZZ32)\] = d
 opr juxtaposition[\nat p, nat n, nat d, nat m\](x: Array3[\RR64,0,p,0,n,0,d\], y: Array3[\RR64,0,p,0,d,0,m\]): Array[\RR64,(ZZ32,ZZ32,ZZ32)\] = do
     (np, xn, xd) = x.sizes
     (yp, yn, yd) = y.sizes
-    out = array[\RR64\](np, xn, yd)
-    for q <- 0#np do (plane(out, q)).assign((plane(x, q)) (plane(y, q))) end
+    out = array3[\RR64,p,n,m\]()
+    for q <- 0#np do (PlaneView[\n,m\](out, q))[:] := (PlaneView[\n,d\](x, q)) (PlaneView[\d,m\](y, q)) end
     out
   end
 (* the matrix's shape IS a plane's shape: n x d against p planes of n x d *)
@@ -125,30 +128,36 @@ opr +[\nat p, nat n, nat d\](m: Matrix[\RR64,n,d\], t: Array3[\RR64,0,p,0,n,0,d\
 (* a row of a matrix as a Vector, so the vector functions apply to it; the
    library's m[i,:] is an Array1, not a Vector (R-54), and five times slower
    to build (review probe v20).  Private: no caller outside this component. *)
-object RowView[\nat r, nat c\](base: Matrix[\RR64,r,c\], i: ZZ32) extends Vector[\RR64,c\]
+object RowView[\nat c\](base: Array[\RR64,(ZZ32,ZZ32)\], i: ZZ32) extends Vector[\RR64,c\]
     get(j: ZZ32): RR64 = base.get(i, j)
     put(j: ZZ32, x: RR64): () = base.put((i, j), x)
     init0(j: ZZ32, x: RR64): () = base.init0((i, j), x)
     replica[\U\](): Array1[\U,0,c\] = array1[\U,c\]()
 end
-row[\nat r, nat c\](m: Matrix[\RR64,r,c\], i: ZZ32): Array[\RR64,ZZ32\] = RowView[\r,c\](m, i)
+rowN[\nat c\](m: Array[\RR64,(ZZ32,ZZ32)\], i: ZZ32, _: N[\c\]): Vector[\RR64,c\] = RowView[\c\](m, i)
+row(m: Array[\RR64,(ZZ32,ZZ32)\], i: ZZ32): Array[\RR64,ZZ32\] = do
+    (r1, c1) = m.bounds.upper
+    rowN(m, i, reflect(c1 + 1))
+  end
 (* monadic: one array, nothing to agree with, the rank told apart at run time *)
 rows[\I extends Index\](f: Array[\RR64,ZZ32\] -> Array[\RR64,ZZ32\], a: Array[\RR64,I\]): Array[\RR64,I\] =
     typecase a of
-        AnyMatrix => do
-            (n, d) = a.sizes
+        m: Array[\RR64,(ZZ32,ZZ32)\] => do
+            (r1, c1) = m.bounds.upper
+            (n, d) = (r1 + 1, c1 + 1)
             out = array[\RR64\](n, d)
-            for i <- 0#n do (row(out, i)).assign(f(row(a, i))) end
-            out
+            for i <- 0#n do (row(out, i))[:] := f(row(m, i)) end
+            cast[\Array[\RR64,I\]\](out)
           end
-        else => do
-            (np, n, d) = a.sizes
+        t: Array[\RR64,(ZZ32,ZZ32,ZZ32)\] => do
+            (q1, r1, c1) = t.bounds.upper
+            (np, n, d) = (q1 + 1, r1 + 1, c1 + 1)
             out = array[\RR64\](np, n, d)
             for q <- 0#np do
-                (po, pa) = (plane(out, q), plane(a, q))
-                for i <- 0#n do (row(po, i)).assign(f(row(pa, i))) end
+                (po, pa) = (plane(out, q), plane(t, q))
+                for i <- 0#n do (row(po, i))[:] := f(row(pa, i)) end
             end
-            out
+            cast[\Array[\RR64,I\]\](out)
           end
     end
 (* dyadic: the rows are paired, so the two shapes must agree -- the shared nats
@@ -156,7 +165,7 @@ rows[\I extends Index\](f: Array[\RR64,ZZ32\] -> Array[\RR64,ZZ32\], a: Array[\R
 rows[\nat n, nat d\](f: (Array[\RR64,ZZ32\], Array[\RR64,ZZ32\]) -> Array[\RR64,ZZ32\], x: Matrix[\RR64,n,d\], y: Matrix[\RR64,n,d\]): Array[\RR64,(ZZ32,ZZ32)\] = do
     (nr, nc) = x.sizes
     out = array[\RR64\](nr, nc)
-    for i <- 0#nr do (row(out, i)).assign(f(row(x, i), row(y, i))) end
+    for i <- 0#nr do (row(out, i))[:] := f(row(x, i), row(y, i)) end
     out
   end
 rows[\nat p, nat n, nat d\](f: (Array[\RR64,ZZ32\], Array[\RR64,ZZ32\]) -> Array[\RR64,ZZ32\], x: Array3[\RR64,0,p,0,n,0,d\], y: Array3[\RR64,0,p,0,n,0,d\]): Array[\RR64,(ZZ32,ZZ32,ZZ32)\] = do
@@ -164,14 +173,15 @@ rows[\nat p, nat n, nat d\](f: (Array[\RR64,ZZ32\], Array[\RR64,ZZ32\]) -> Array
     out = array[\RR64\](np, nr, nc)
     for q <- 0#np do
         (po, px, py) = (plane(out, q), plane(x, q), plane(y, q))
-        for i <- 0#nr do (row(po, i)).assign(f(row(px, i), row(py, i))) end
+        for i <- 0#nr do (row(po, i))[:] := f(row(px, i), row(py, i)) end
     end
     out
   end
 
 (* ----------------------------------------------------------- keys -------- *)
 gather[\T extends Number\](m: Array[\T,(ZZ32,ZZ32)\], ks: Array[\ZZ32,ZZ32\]): Array[\T,(ZZ32,ZZ32)\] = do
-    (nr, nc) = m.sizes
+    (r1, c1) = m.bounds.upper
+    (nr, nc) = (r1 + 1, c1 + 1)
     array[\T\](|ks|, nc).tabulate(fn (i: ZZ32, j: ZZ32): T => m[ks[i], j])
   end
 onehot(ks: Array[\ZZ32,ZZ32\], width: ZZ32): Array[\RR64,(ZZ32,ZZ32)\] =
@@ -183,7 +193,8 @@ flat(ms: Array[\RR64,(ZZ32,ZZ32)\]...): Array[\RR64,ZZ32\] = do
     out = array[\RR64\](SUM[\ZZ32\][m <- ms] |m|).fill(0.0)
     off: ZZ32 := 0
     for m <- seq(ms) do
-        (nr, nc) = m.sizes
+        (r1, c1) = m.bounds.upper
+        (nr, nc) = (r1 + 1, c1 + 1)
         for i <- 0#nr, j <- 0#nc do out[off + i nc + j] := m[i,j] end
         off += nr nc
     end

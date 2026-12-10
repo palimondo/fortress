@@ -39,7 +39,7 @@ object Diag[\nat s\](d: Vector[\RR64,s\]) extends Matrix[\RR64,s,s\]
     init0(ij: (ZZ32,ZZ32), x: RR64): () = fail("a diagonal is read-only")
     replica[\U\](): Array2[\U,0,s,0,s\] = array2[\U,s,s\]()
     mul[\nat s2\](other: Matrix[\RR64,s,s2\]): Matrix[\RR64,s,s2\] =
-        other.ivmap[\RR64\](fn (ij: (ZZ32,ZZ32), e: RR64): RR64 => do (i, j) = ij; d[i] e end)
+        matrix[\RR64,s,s2\]().tabulate(fn (i: ZZ32, j: ZZ32): RR64 => d[i] other[i,j])
 end
 diag[\nat s\](v: Vector[\RR64,s\]): Diag[\s\] = Diag[\s\](v)
 
@@ -114,7 +114,7 @@ object PlaneView[\nat a, nat b, nat c\](base: Array3[\RR64,0,a,0,b,0,c\], p: ZZ3
     init0(ij: (ZZ32,ZZ32), x: RR64): () = do (i, j) = ij; base.init0((p, i, j), x) end
     replica[\U\](): Array2[\U,0,b,0,c\] = array2[\U,b,c\]()
 end
-plane[\nat a, nat b, nat c\](t: Array3[\RR64,0,a,0,b,0,c\], p: ZZ32): Array[\RR64,(ZZ32,ZZ32)\] = PlaneView[\a,b,c\](t, p)
+plane[\nat a, nat b, nat c\](t: Array3[\RR64,0,a,0,b,0,c\], p: ZZ32): Matrix[\RR64,b,c\] = PlaneView[\a,b,c\](t, p)
 object Transposed3[\nat a, nat b, nat c\](base: Array3[\RR64,0,a,0,b,0,c\]) extends Array3[\RR64,0,a,0,c,0,b\]
     get(ix: (ZZ32,ZZ32,ZZ32)): RR64 = do (p, i, j) = ix; base.get((p, j, i)) end
     put(ix: (ZZ32,ZZ32,ZZ32), x: RR64): () = do (p, i, j) = ix; base.put((p, j, i), x) end
@@ -124,11 +124,11 @@ end
 
 (* ------------------------------------------------- rank-3 algebra -------- *)
 (* +.×⍤2 : the library product on every pair of planes *)
-opr juxtaposition[\nat a, nat b, nat c, nat a2, nat b2, nat c2\](x: Array3[\RR64,0,a,0,b,0,c\], y: Array3[\RR64,0,a2,0,b2,0,c2\]): Array[\RR64,(ZZ32,ZZ32,ZZ32)\] = do
+opr juxtaposition[\nat a, nat b, nat c, nat e\](x: Array3[\RR64,0,a,0,b,0,c\], y: Array3[\RR64,0,a,0,c,0,e\]): Array[\RR64,(ZZ32,ZZ32,ZZ32)\] = do
     (np, n, d) = x.sizes
     (yp, yn, yd) = y.sizes
-    out = array[\RR64\](np, n, yd)
-    for p <- 0#np do (plane(out, p)).assign((plane(x, p)) (plane(y, p))) end
+    out = array3[\RR64,a,b,e\]()
+    for p <- 0#np do (plane(out, p))[:] := (plane(x, p)) (plane(y, p)) end
     out
   end
 (* m +⍤2 t : a matrix added to every plane *)
@@ -141,26 +141,26 @@ opr +[\nat r, nat c, nat a, nat b, nat d\](m: Matrix[\RR64,r,c\], t: Array3[\RR6
    A parallel for over the rows, each written through a row view. *)
 rows[\nat r, nat c\](f: Array[\RR64,ZZ32\] -> Array[\RR64,ZZ32\], m: Matrix[\RR64,r,c\]): Array[\RR64,(ZZ32,ZZ32)\] = do
     (n, d) = m.sizes
-    out = array[\RR64\](n, d)
-    for i <- 0#n do (row(out, i)).assign(f(row(m, i))) end
+    out = matrix[\RR64,r,c\]()
+    for i <- 0#n do (row(out, i))[:] := f(row(m, i)) end
     out
   end
 rows[\nat r, nat c, nat r2, nat c2\](f: (Array[\RR64,ZZ32\], Array[\RR64,ZZ32\]) -> Array[\RR64,ZZ32\], x: Matrix[\RR64,r,c\], y: Matrix[\RR64,r2,c2\]): Array[\RR64,(ZZ32,ZZ32)\] = do
     (n, d) = x.sizes
-    out = array[\RR64\](n, d)
-    for i <- 0#n do (row(out, i)).assign(f(row(x, i), row(y, i))) end
+    out = matrix[\RR64,r,c\]()
+    for i <- 0#n do (row(out, i))[:] := f(row(x, i), row(y, i)) end
     out
   end
 rows[\nat a, nat b, nat c\](f: Array[\RR64,ZZ32\] -> Array[\RR64,ZZ32\], t: Array3[\RR64,0,a,0,b,0,c\]): Array[\RR64,(ZZ32,ZZ32,ZZ32)\] = do
     (np, n, d) = t.sizes
-    out = array[\RR64\](np, n, d)
-    for p <- 0#np, i <- 0#n do (row3(out, p, i)).assign(f(row3(t, p, i))) end
+    out = array3[\RR64,a,b,c\]()
+    for p <- 0#np, i <- 0#n do (row3(out, p, i))[:] := f(row3(t, p, i)) end
     out
   end
 rows[\nat a, nat b, nat c, nat a2, nat b2, nat c2\](f: (Array[\RR64,ZZ32\], Array[\RR64,ZZ32\]) -> Array[\RR64,ZZ32\], x: Array3[\RR64,0,a,0,b,0,c\], y: Array3[\RR64,0,a2,0,b2,0,c2\]): Array[\RR64,(ZZ32,ZZ32,ZZ32)\] = do
     (np, n, d) = x.sizes
-    out = array[\RR64\](np, n, d)
-    for p <- 0#np, i <- 0#n do (row3(out, p, i)).assign(f(row3(x, p, i), row3(y, p, i))) end
+    out = array3[\RR64,a,b,c\]()
+    for p <- 0#np, i <- 0#n do (row3(out, p, i))[:] := f(row3(x, p, i), row3(y, p, i)) end
     out
   end
 
@@ -181,7 +181,8 @@ flat(ms: Array[\RR64,(ZZ32,ZZ32)\]...): Array[\RR64,ZZ32\] = do
     out = zeros(SUM[\ZZ32\][m <- ms] |m|)
     off: ZZ32 := 0
     for m <- seq(ms) do
-        (nr, nc) = m.sizes
+        (r1, c1) = m.bounds.upper
+        (nr, nc) = (r1 + 1, c1 + 1)
         for i <- 0#nr, j <- 0#nc do out[off + i nc + j] := m[i,j] end
         off += nr nc
     end
