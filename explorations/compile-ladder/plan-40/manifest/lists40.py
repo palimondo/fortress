@@ -8,7 +8,9 @@
 # holds a backslash, a backtick, a dollar sign or a double quote, which the script refuses; facts-extract matches a
 # heading without its backticks.
 # The record's two runs (section 6, "The generator"): run 1, climb batch 40, the rungs F, R, Y and M; run 2, climb
-# batch 40b, the rungs D, C, N and W, written on run 1's landed tree (RUNS; gen40.py and check40.js take --run).
+# batch 40b, the rungs D, C, N, W1 and W2, written on run 1's landed tree, and the optional Z, which a run holds only
+# where gen40.py and check40.js are given --with Z (RUNS, OPTIONAL; gen40.py and check40.js take --run). A rung's id
+# is a capital letter, or a capital and a digit (W1, W2).
 # The keys are each rung's briefing bullets in section 1, in their order, each as the record writes it, its backticks
 # dropped and REC, SPEC and SRC spelled out as section 1's opening paragraph gives them, each with the record's
 # reason, its backticks dropped and its first letter capitalized but where it opens with a code name; a check is
@@ -16,12 +18,12 @@
 # in every briefing once, as a check; M also reads REC "The consequential fork", fork M1.
 # KEY_FIXES: a key of the record that this file holds in another form, each with the reason; check40.js reads the
 # record's key through it. None in this record: no key of section 1 holds a backtick, a backslash or a double quote.
-# The lists of run 2 are read again on run 1's landed tree before its launch (the record's section 6, "Before the
-# launch").
+# The lists of run 2 were read again on run 1's landed tree at the record's amendment of 2026-12-10, W split into W1
+# and W2 and Z added (the record's section 6, "Before the launch").
 # lists(ids) gives the lists of the rungs ids; LISTS and REASONS are lists(IDS).
 # `python3 -B lists40.py [--run 1|2]` checks every key with facts-extract.sh --check (each must match exactly one
-# place) and every reason's form, in $FORTRESS_HOME (this checkout by default), for the rungs of that run, or of both
-# runs without --run, and prints the bytes of each rung's forks key; it is run again on the tree the batch is cut from.
+# place) and every reason's form, in $FORTRESS_HOME (this checkout by default), for the rungs of that run with its
+# optional ones, or of both runs without --run, and prints the bytes of each rung's forks key; it is run again on the tree the batch is cut from.
 import os
 SRC = 'ProjectFortress/src/com/sun/fortress/'
 REC = "doc:explorations/coordinator/CLIMB-BATCH-40.md#"
@@ -106,22 +108,27 @@ M_BRIEFING = [
 ]
 
 D_BRIEFING = [
-  ('ledger:1300', "A generic dispatch at a tuple static argument dying in the object's lazyInit, the last wall of C5, which closes.", CHECK),
+  ('ledger:1300', "A generic dispatch at a tuple static argument dying in the object's lazyInit, the last wall of C5, its first error traced by run 1's rung R, which closes.", CHECK),
+  ('ledger:1426', "The lazyInit handler's call of eep turning the first error into IllegalMonitorStateException, which closes with R-1300's step.", CHECK),
+  ('ledger:996', "The bridges within one name and a generic function class's locals written in an order that the identity hashes set, which closes where both take one order.", CHECK),
   ('ledger:1357', "A payload object's class without its traits' bridges, a String read through Indexed, which closes.", CHECK),
   ('ledger:1353', "A dispatch method's generic arm whose member's one parameter is a pair, which closes.", CHECK),
   ('ledger:1369', 'A value that a call returns at a size it opens, which closes where small.'),
   ('ledger:1212', 'Two generic declarations whose type parameters share a name stopping on a duplicate jar entry, which closes where small.'),
   ('ledger:1389', "An object's two generic methods that differ only in where bounds writing one closure table twice, which closes where small."),
-  ('ledger:996', "A component class's closure-table fields, the bridges within one name and a generic function class's locals written in an order that the identity hashes set, which closes where its three orders take one order.", CHECK),
+  ('ledger:1354', "An inherited generic arm beside a plain method dying in the class loader, its closure-table owner traced by run 1's rung R, which closes where small."),
+  ('ledger:1430', "A list concatenation dying in an arrow class's static initializer for a type variable's RTTI class, the kind of the array's printing, run once after its fix."),
   ('ledger:1417', "The export section's sentence that lets a trait declare a method its api does not export, beside the 2012 rule that the export check builds, which closes with its sentence."),
+  ('P-184', "A rank-3 array literal's layout, the team's, whose sentence you write in the revision form beside the rank-2 one.", CHECK),
   ('P-180', 'A defect fixed as the work goes, and its workaround dropped.'),
   ('P-41', "A size travels as a descriptor, which an opened size's value carries."),
-  ("doc:explorations/reviews/batch-39d-review.md#R-996 at the curator's word, judged", "The curator's word, what run 4 met, the three orders it left, their sites, and the test and the measure recommended.", CHECK),
+  ("doc:explorations/reviews/batch-40-review.md#R-996 at the curator's word, judged", "The curator's word, what run 1's F met, the two orders left with their sites, and their place right after R-1300.", CHECK),
   ('doc:explorations/compile-ladder/rung-compiled-exits-tasks/REPORT.md#R-996: the two compiles under the two hash modes', 'How run 4 compiled the prelude and the one library under the two hash modes, and each class that still differs.'),
-  ('code:' + SRC + 'compiler/codegen/CodeGen.java#// tables to cache dynamic instantiations of generic functions', "R-996's closure-table site, a loop over the overload sets in their hash order.", CHECK),
-  (SPEC + 'basic/overloading.tex#Overloading Resolution', 'The declaration that a generic dispatch runs.'),
-  ("doc:explorations/compile-ladder/plan-40/probes/rehearsal/REPORT.md#Wall 8: R-1300 on the library's own CompactFullRange2D", 'R-1300 on C5 and the lazyInit handler read in the code.', CHECK),
-  ("doc:explorations/compile-ladder/plan-40/probes/recheck/notes.md#2. C5's walls, in the order met", "C5's walls in order, the one you remove last.", CHECK),
+  ("doc:explorations/compile-ladder/rung-runtime-tuple-names/REPORT.md#R-1300: traced, for run 2's rung D (stays open)", "R-1300's first error, the handler's eep, and the scratch diff with which C5Step ran to its end.", CHECK),
+  ('doc:explorations/compile-ladder/rung-runtime-tuple-names/REPORT.md#R-1354: an inherited generic arm beside a plain method (traced; not small for this rung; stays open)', "R-1354's closure-table owner, traced to its member."),
+  ('code:' + SRC + 'compiler/codegen/CodeGen.java#PLACE_ORDER = new Comparator', "The order of a bridge's candidates within one name, whose ties keep the set's hash order.", CHECK),
+  (SPEC + 'basic/expressions/aggregate.tex#Array Expressions', "The rank-2 layout beside which you state rank 3's."),
+  ("doc:explorations/compile-ladder/plan-40/probes/recheck/notes.md#2. C5's walls, in the order met", "C5's walls in order, the one you remove last."),
   (FORKS_SECTION, 'The defaults you build.', CHECK),
 ]
 
@@ -135,18 +142,21 @@ C_BRIEFING = [
   ('ledger:1405', 'Walk running a field initializer that names a field declared after it, which closes where small with R-1404.'),
   ('P-157', 'How the checker reads exclusion and the self type in its overloading check.', CHECK),
   ('P-151', "The where forms that are built, the method's condition among them."),
+  ('P-87', "A loader's line is the worker's to fix, reported how and why, without a diff first.", CHECK),
   ('P-180', 'A defect fixed as the work goes, and its workaround dropped.'),
+  ('F-58', "C4's and the APL program's sites under the checker, the loaders' four among them, and the command that counts them."),
   (SPEC + 'advanced/overloading.tex#Meet Rule', "The rule that R-1382's pair breaks.", CHECK),
   (SPEC + 'basic/traits.tex#Method Declarations', "A method that implements an abstract one, and a getter's form."),
   (SPEC + 'basic/objects.tex#Field Declarations', "Only the previous fields are in scope of a field's initial-value expression."),
   ('doc:explorations/reviews/batch-39c-review.md#compiler_tests/BridgeTieByPlaceCompiled, judged against P-102, P-103 and P-180', "Why the bridge tie's test becomes a test of R-1382's refusal.", CHECK),
+  ('doc:explorations/compile-ladder/plan-40/model-diff.md#1. Lines that need the curator whichever way fork M1 goes', "The loaders' parseRow, its four sites and its one-line diff, which you make.", CHECK),
   (FORKS_SECTION, 'The defaults you build.', CHECK),
 ]
 
 N_BRIEFING = [
   ('ledger:1373', 'A numeral kept at its own type in an untyped join beside a value of another type, which closes.', CHECK),
   ('ledger:1381', 'A numeral through a generic identity into a declared type its default does not coerce into, which closes.', CHECK),
-  ('ledger:1380', 'The order on pairs whose elements are numerals of two defaults, which closes.', CHECK),
+  ('ledger:1380', 'The order on pairs whose elements are numerals of two defaults, with its cases under the one library, which closes.', CHECK),
   ('ledger:1374', 'A folded quotient of integer numerals at a float type as an argument, which closes.'),
   ('ledger:1375', 'A folded negative constant with a radix point at RR32, which closes.'),
   ('ledger:1378', "A numerals' array literal at a wider element type, which closes."),
@@ -159,7 +169,10 @@ N_BRIEFING = [
   ('ledger:1415', 'An untyped array literal of typed values alone typed at the union of their types, converting none, which closes where small.'),
   ('ledger:1416', 'An array literal at a typed array place whose numerals convert and whose other elements keep their union, which closes where small.'),
   ('ledger:1411', 'A dotted call or a getter on a receiver assumed at a trait whose method is abstract, accepted with an argument that is no assumption, which closes where small.'),
+  ('ledger:1428', 'A function expression whose parameter has no written type refused where it is applied where it stands, which closes where small.'),
+  ('ledger:1410', "An array literal that writes its element type alone refused, the checker's half of the curator's rule, which closes.", CHECK),
   ('P-173', 'A numeral converts where it stands, and an expression of numerals alone folds exactly.', CHECK),
+  ('P-185', "An array literal's written static arguments, its element type alone or the whole list that matches the literal, on both paths.", CHECK),
   ('P-48', 'A type parameter that a call does not fix takes its bound, narrowed by the expected type.'),
   ('P-51', "A call written as another call's argument takes each declaration's parameter type as its expected type."),
   ('P-180', 'A defect fixed as the work goes, and its workaround dropped.'),
@@ -167,7 +180,7 @@ N_BRIEFING = [
   (FORKS_SECTION, 'The defaults you build.', CHECK),
 ]
 
-W_BRIEFING = [
+W1_BRIEFING = [
   ('ledger:1385', 'A top-level function more specific than a functional method loading under walk, which closes.', CHECK),
   ('ledger:1386', 'A written static argument of two generic functions that differ in bounds refused at the call, which closes.', CHECK),
   ('ledger:1367', 'A plain declaration run over a more specific bool or opr generic one, which closes where small.', CHECK),
@@ -175,28 +188,60 @@ W_BRIEFING = [
   ('ledger:1393', "A generic functional method's own where condition unread at a call, which closes where small."),
   ('ledger:1394', 'An object that redeclares a generic method without its where clause loading, which closes where small.'),
   ('ledger:1360', 'A getter called with parentheses answering its value, which closes.', CHECK),
-  ('ledger:1361', "A generic object's extends clause with size arithmetic refused at load, which closes where small."),
-  ('ledger:1376', 'A folded constant that rounds to an infinity at RR64, which closes.'),
-  ('ledger:1399', "A folded quotient of integer numerals not converted at a float parameter, an array's init parameter among them, which closes."),
-  ('ledger:1384', "A numeral as a function expression's body not converted at its declared return type, which closes where small."),
-  ('ledger:1400', "An untyped join of an integer numeral and a folded quotient taken at the integer's default, which closes where small."),
   ('ledger:1395', 'A where-bounded generic method refused where it implements an abstract one; its walk half closes where small.'),
-  ('ledger:1412', 'An untyped array literal whose elements are arrays stopping where the text pastes them, which closes where small.'),
-  ('ledger:1413', 'An untyped array literal of a typed value beside a numeral that does not convert into its type built at their join, which closes where small.'),
+  ('ledger:1423', "A generic object's own generic functional method called with its static argument written stopping under walk, which closes where small."),
+  ('ledger:1424', "Two generic traits' functional methods that exclude refused at load, which closes where small."),
+  ('ledger:1425', "A program's function more specific than a library trait's functional method loading under walk, which closes where small."),
+  ('ledger:1429', 'A number-by-array product at RR64 loading beside one generic in the element type over vectors, which closes where small.'),
+  ('ledger:1427', "A program's operator over two arrays without sizes loading beside the library's, whose repair waits on decision D and which you leave."),
   ('P-45', 'Overloads may differ in their static parameters, read by declared domains.', CHECK),
   ('P-151', "The where forms that are built, and the method's condition checked at the call."),
-  ('P-173', 'A numeral converts where it stands, and its folded constant as a numeral does.'),
   ('P-180', 'A defect fixed as the work goes, and its workaround dropped.'),
   (SPEC + 'basic/overloading.tex#Overloading Resolution', 'The declaration that a call runs.', CHECK),
+  (SPEC + 'advanced/overloading.tex#Meet Rule', 'The rule that the pairs of R-1424, R-1425 and R-1429 are judged by.', CHECK),
+  (SPEC + 'basic/traits.tex#Method Declarations', 'A getter invoked with the field access syntax only.'),
+  (FORKS_SECTION, 'The defaults you build.', CHECK),
+]
+
+W2_BRIEFING = [
+  ('ledger:1361', "A generic object's extends clause with size arithmetic refused at load, which closes where small."),
+  ('ledger:1376', 'A folded constant that rounds to an infinity at RR64, which closes.', CHECK),
+  ('ledger:1399', "A folded quotient of integer numerals not converted at a float parameter, an array's init parameter among them, which closes.", CHECK),
+  ('ledger:1384', "A numeral as a function expression's body not converted at its declared return type, which closes where small."),
+  ('ledger:1400', "An untyped join of an integer numeral and a folded quotient taken at the integer's default, which closes where small."),
+  ('ledger:1412', 'An untyped array literal whose elements are arrays stopping where the text pastes them, which closes where small.'),
+  ('ledger:1413', 'An untyped array literal of a typed value beside a numeral that does not convert into its type built at their join, which closes where small.'),
+  ('ledger:1431', 'A walk test line that reads a list comprehension typed at Any, respelled with its value kept, which closes.'),
+  ('ledger:1410', "The checker's refusal of a literal's written element type, whose walk counterpart for the whole list you build."),
+  ('P-173', 'A numeral converts where it stands, and its folded constant as a numeral does.', CHECK),
+  ('P-185', "An array literal's written static arguments, its element type alone or the whole list that matches the literal, on both paths.", CHECK),
+  ('P-48', "A type parameter that a call does not fix takes its bound, never the union of its arguments' types."),
+  ('P-180', 'A defect fixed as the work goes, and its workaround dropped.'),
+  ('F-368', "How walk builds an array literal, at its place's element type or the narrowest type of its elements."),
+  (SPEC + 'basic/expressions/aggregate.tex#Array Expressions', "An array literal's type, its pasting and its written static arguments.", CHECK),
+  (FORKS_SECTION, 'The defaults you build.', CHECK),
+]
+
+Z_BRIEFING = [
+  ('P-87', "The model's text is the notation; a model line changes only as the diff that the curator saw gives it.", CHECK),
+  ('F-58', "C4's and the APL program's sites under the checker, by file and cause, and the command that counts them.", CHECK),
+  ('F-478', 'The operators between two arrays without sizes that no vocabulary declaration can clear, and sized types do.'),
+  ('F-479', "The vocabularies' declarations at the models' unsized types, which the diff removes."),
+  ('ledger:1427', "Walk loading C4's product over two arrays without sizes beside the library's, whose repair waits on decision D."),
+  ("doc:explorations/compile-ladder/rung-model-vocabularies-checker/REPORT.md#F-58's command, step by step", "How run 1's rung M ran F-58's command and what it counted.", CHECK),
+  ("doc:explorations/compile-ladder/plan-40/model-diff.md#2. Lines that need the curator only under fork M1's other way", "The models' sites that only sized types clear."),
   (FORKS_SECTION, 'The defaults you build.', CHECK),
 ]
 
 KEY_FIXES = {}
 
-RUNS = {'1': ('F', 'R', 'Y', 'M'), '2': ('D', 'C', 'N', 'W')}
-ORDER = RUNS['1'] + RUNS['2']
+RUNS = {'1': ('F', 'R', 'Y', 'M'), '2': ('D', 'C', 'N', 'W1', 'W2')}
+# The rungs that a run holds only where the coordinator asks for them, gen40.py's and check40.js's --with: rung Z,
+# decision D's diff, which the coordinator keeps or drops at run 2's launch (the record's section 6, "Before the launch").
+OPTIONAL = {'1': (), '2': ('Z',)}
+ORDER = RUNS['1'] + RUNS['2'] + OPTIONAL['2']
 _B = {'F': F_BRIEFING, 'R': R_BRIEFING, 'Y': Y_BRIEFING, 'M': M_BRIEFING, 'D': D_BRIEFING, 'C': C_BRIEFING, 'N': N_BRIEFING,
-      'W': W_BRIEFING}
+      'W1': W1_BRIEFING, 'W2': W2_BRIEFING, 'Z': Z_BRIEFING}
 IDS = tuple(r for r in ORDER if _B[r])
 assert all([e[0] for e in _B[r]].count(FORKS_SECTION) == 1 for r in IDS), 'each briefing names the forks once'
 
@@ -234,8 +279,8 @@ if __name__ == '__main__':
     print('tree', root)
     run = sys.argv[sys.argv.index('--run') + 1] if '--run' in sys.argv else None
     assert run is None or run in RUNS, 'usage: lists40.py [--run 1|2]'
-    CHECKED = RUNS[run] if run else IDS
-    print('rungs', ', '.join(CHECKED), '(run ' + run + ')' if run else '(all runs)')
+    CHECKED = RUNS[run] + OPTIONAL[run] if run else IDS
+    print('rungs', ', '.join(CHECKED), '(run ' + run + (', with the optional ' + ', '.join(OPTIONAL[run]) if OPTIONAL[run] else '') + ')' if run else '(all runs)')
     LISTS, REASONS = lists(IDS)
 
     def check(keys):
