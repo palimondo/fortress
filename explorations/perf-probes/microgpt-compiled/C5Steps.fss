@@ -1,0 +1,30 @@
+(* C5Steps -- a steady-state driver for the Fable form of C5
+   (explorations/run-c5/fable): the quick check's model, documents and weights,
+   run for MG_STEPS training steps (300 by default, at most 1000, since the
+   learning rate's schedule ends there), each step the forward and backward
+   pass of one document, then Adam, as Gpt.train does.  One line per step: its
+   loss, the microseconds of the step and of Adam.  Laid out and run by run.sh
+   beside this file, from a folder where ../../apl reaches the weights and the
+   corpus. *)
+component C5Steps
+export Executable
+import MicroGpt.{...}
+import MicroGptData.{...}
+import System.{...}
+
+run(): () = do
+    nSteps = strToInt(getEnvironment("MG_STEPS", "300"))
+    println "C5Steps | threads " (getProperty("fortress.threads", "?")) " | steps " nSteps
+    gpt = Gpt[\16, 16, 4, 4, 27\]()
+    θ = gpt.θ0()
+    (m, v) = (0 θ, 0 θ)
+    for t <- seq(1:nSteps) do
+        t0 = nanoTime()
+        (loss, g) = gpt.step(θ, vector[\ZZ32,1\]((t - 1) MOD |gpt.docs|))
+        t1 = nanoTime()
+        adam(θ, m, v, g, t)
+        t2 = nanoTime()
+        println "step " t " loss " loss " step_us " ((t1 - t0) DIV 1000) " adam_us " ((t2 - t1) DIV 1000)
+    end
+  end
+end
