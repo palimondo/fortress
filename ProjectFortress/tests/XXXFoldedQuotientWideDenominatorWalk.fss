@@ -1,0 +1,13 @@
+(* A quotient of integer numerals that the fold leaves converts from its exact value at a float type also where its denominator is beyond ZZ32's range (literals.tex, section "Literals"). *)
+component XXXFoldedQuotientWideDenominatorWalk
+export Executable
+
+g(x: RR64): RR64 = x
+
+run(): () = do
+    x: RR64 = 1/3000000000
+    assert(x, 1.0 / 3000000000.0, "1/3000000000 bound at RR64")
+    assert(g(1/3000000000), 1.0 / 3000000000.0, "1/3000000000 passed at a parameter of RR64")
+end
+
+end
