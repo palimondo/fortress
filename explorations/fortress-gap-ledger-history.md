@@ -22523,3 +22523,57 @@ rewritten
 rewritten
 
 | 1456 | against the one library the compiled checker refuses a `/` whose operands the fold leaves as numerals or a quotient of numerals, 'Ambiguous coercion in call to operator /' between `(QQ, QQ)->QQ` and `(RR32, RR32)->RR32`: `1/(0/1)` in `tests/RationalTest.fss:34`, which the base passes | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/inference.tex`, "A Numeral Whose Conversions Tie" | `ProjectFortress/tests/RationalTest.fss` | climb batch 40b's review | siblings: R-1374, R-1452, R-1396. Step 7 of climb batch 40b's gate, one library, two errors at `:34`, the program listed there and passing at climb batch 40's gate; also `1.0 / 3000000000.0`, folded to `1.0 / 3000000000` (`tests/XXXFoldedQuotientWideDenominatorWalk.fss:9`), on the base not run. Read in the code: `0/1`, left as written inside a division by zero, is a `QQ` value that `placedAt` (`scala_src/typechecker/STypeChecker.scala:626`, from `impls/Functionals.scala:559`), new in climb batch 40b, places at `RR32` as a folded quotient, so `RR32`'s `/` joins `QQ`'s; the numerals read at their defaults leave `QQ`'s alone. Walk runs both. |
+
+### Row 1435
+
+rewritten
+
+| 1435 | compiled against the one library, the bounds of two matrices of one shape compare unequal, so `m[:] := n` fails, 'Can't assign indexed with bounds ([0,1] BY [0,1]) to differently-sized subarray ([0,1] BY [0,1])'; walk compares them equal and assigns | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/overloading.tex`, "Overloading Resolution" | `ProjectFortress/one_library_tests/XXXOneLibraryRunMatrixBoundsEquality.test` | climb batch 40b rung D | siblings: R-1300, R-481. Met by decision D's probe `explorations/compile-ladder/plan-40/decision-d/probes/WholeAssign2D.fss` once R-1300 was fixed (4725926284): the library's subarray assignment compares `a0.bounds = s0.bounds` (`Library/FortressLibrary.fss:2471`); compiled, `m.bounds = n.bounds` prints `false` for two `matrix[\RR64,2,2\]()`, walk `true`, by `Range2D`'s own `=` (`Library/RangeInternals.fss:248`). Not traced. Linked by `OneLibraryRunMatrixBoundsEqualityLink.test`. |
+
+### Row 1436
+
+rewritten
+
+| 1436 | compiled against the one library, a generic object's generic functional method called from another component dies, 'Unable to read serialized data for MicroGpt⚙$juxtaposition⟦⟧✉$…Blocks⟦B H,n,n⟧…': C5's quick check, past its loader and corpus checks; walk passes its 7 checks | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/traits.tex`, "Method Declarations" | `explorations/run-c5/fable/check/MicroGptQuick.fss` | climb batch 40b rung D | siblings: R-1402. `Blocks⟦nat p, nat r, nat c⟧`'s `opr juxtaposition⟦nat e⟧(self, b: Blocks⟦p,c,e⟧)` (`explorations/run-c5/fable/lib/ArrayAlgebra.fss:60`), called in `MicroGpt`: the call names the closure's template in the caller's component and at the call's instance, where `ArrayAlgebra.jar` holds `ArrayAlgebra⚙$juxtaposition⟦⟧✉$\=✚Arrow⟦Tuple⟦…Blocks⟦p,r,c⟧,…Blocks⟦p,c,e⟧⟧,…Blocks⟦p,r,e⟧⟧`. Laid out as `explorations/run-c5/fable/walk.sh` lays it out, `FORTRESS_LIBRARY=one bin/fortress compile` its three components, `link MicroGptQuick.fss`, `run MicroGptQuick`, rc=1, at 564085f8a0. Not reduced; not traced. |
+
+### Row 1435
+
+note added
+
+| 1435 | compiled against the one library, the bounds of two matrices of one shape compare unequal, so `m[:] := n` fails, 'Can't assign indexed with bounds ([0,1] BY [0,1]) to differently-sized subarray ([0,1] BY [0,1])'; walk compares them equal and assigns | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/overloading.tex`, "Overloading Resolution" | `ProjectFortress/one_library_tests/XXXOneLibraryRunMatrixBoundsEquality.test` | climb batch 40b rung D | siblings: R-1457, R-1300, R-481. R-1457 in the library: `CompactFullRange2D` and `CompactFullRange3D` reach `Range2D`'s and `Range3D`'s `=` through a supertrait not their first (`Library/RangeInternals.fss:1420-1421`, `:1456-1457`), and their classes write no dispatch among `=`'s overloads, so `a0.bounds = s0.bounds` (`Library/FortressLibrary.fss:2471`) runs `Range`'s `=`, `false` (`:4344`), at e795b7e487. Scalar ranges list `FullScalarRange` first (`RangeInternals.fss:1300`). Fix and test: `explorations/compile-ladder/plan-41/probes/r1435/`. |
+
+### Row 1063
+
+rewritten
+
+| 1063 | under `FORTRESS_LIBRARY=one`, a program that imports a grammar api whose template binds an `Id` gap as a function's parameter, as `fn i => b` for `i:Id`, crashes the compiled checker on the api: 'IllegalArgumentException: Parameter 'apiName' to the IdOrOpOrAnonymousName constructor was null' | NEGATIVE-BOUNDED | implementation gap (checker) | silent | none | climb batch 33 rung S | siblings: R-288. The api imports `FortressAst.{...}` and `FortressSyntax.{...}` and declares `grammar Over extends {Expression, Identifier}` with `Expr \|:= over i:Id <- e:Expr do b:Expr end => <[ ((e).loop(fn i => b)) ]>`; the program `run(): () = println("PASS")` imports it. `FORTRESS_LIBRARY=one bin/fortress compile` of it: that message, rc=1, from `SId$.apply` under `TypeWellFormedChecker.check` (`TypeWellFormedChecker.scala:75`) and `StaticChecker.checkApis` (`StaticChecker.java:126`), at 21e155ea9e. Walk prints PASS. A grammar of `<[ e + e ]>` compiles under the selection; `syntax_abstraction_tests/ForUse.fss` crashes so. Without the selection, R-288's errors (1799). |
+
+### Row 1441
+
+rewritten
+
+| 1441 | the compiled checker refuses the APL grammar's binding template, `(fn (a, b) => (r))((e))` as expanded, in the APL program's sized `step` and `adam`: 'Could not determine all parameter types of function expression.' at `AplMgSyntax.fsi:1:2-66`, though the form written in a program checks | NEGATIVE-BOUNDED | implementation gap (checker) | `basic/components/type-inference.tex`, "Type Inference for Components" | explorations/compile-ladder/plan-40/decision-d/apl/run.sh | climb batch 40b rung N | siblings: 1428, 1063. `bash explorations/compile-ladder/plan-40/decision-d/apl/run.sh <tree> check` at 783df467bc: one site, `AplMgSyntax.fsi:1:2-66`, in the object `Gpt` (its `step`) and in `adam`, 0 declarations stopped. Written in a component, `(fn (a, b) => ((fn c => (a + b + c))((f(a)))))((1, 2))` checks. Tried: the parameters typed in the application's case (`typedWhereItStands`, `impls/Functionals.scala`) and at a tight juxtaposition (`impls/Operators.scala`); the node that the grammar's expansion makes is not traced. |
+
+### Row 290
+
+rewritten
+
+| 290 | a template's expansion arrives unparenthesized unless the template text writes the parentheses, so under `fortress compile` `println(m⦇ … ⦈)` is `Argument to function must be parenthesized.` for every template that does not wrap itself | NEGATIVE-VERIFIED | implementation gap (parser) | silent | none | grammar-compile probe | `<[ 42 ]>`, `<[ (a) ]>` and `<[ (a) + (a) ]>` fail; `<[ ((a) + (a)) ]>` compiles and prints `42`; bound to a variable (`x: ZZ32 = m1⦇ ⦈`) the unwrapped template compiles; parentheses at the use site, `println((m1⦇ ⦈))`, do not help. Where the expansion loses `isParenthesized` is not located; the checker raises the error at `scala_src/typechecker/impls/Operators.scala:243` (at c124c6b65), against the grammar api's line 1 (R-213). Walk, which does not type-check, misses it. Workaround: every template wraps itself in parentheses. Reachable only behind R-289's shims. Probe `explorations/perf-probes/grammar-compile/shim/MatrixC.fsi`, in the parent of fc89ee7a5. full text: history, R-290 |
+
+### Row 343
+
+rewritten
+
+| 343 | **under walk, a top-level variable exported through an api is undefined when the implicitly imported library declares its name too** (`shared`), and neither path reports the static error of two declarations of one name in one namespace | NEGATIVE-VERIFIED | implementation gap (walk) | `Specification-1.0-frozen/basic/declarations.tex:426-431`, "Reach and Scope of Declarations"; `Specification/basic/components/source-code.tex`, "Export Statements" | none | ours (rung X's skeptic) | Walk: `undefined variable [shared]`, against `shared[\T extends Any\](x:T):T` at `Library/FortressLibrary.fsi:45`. `BuildApiEnvironment.forVarDecl` (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/BuildApiEnvironment.java:118-140`) binds the name only when `getValueRaw(sname)` answers a value, else adds it to `api.unresolvedExports` (`:135`); `putValueRaw` (`:132`) copies the value. The compiled prelude has no `shared`; the static error belongs in the checker. Workaround: a free name works, mutable or immutable. Probes `explorations/compile-ladder/rung-export-var/probes/skeptic/SkKw*.fss`, in the parent of `ab067d9b6`. full text: history, R-343 |
+
+### Row 291
+
+note added
+
+| 291 | compiled, a template naming a function of the using component crashes the post-typecheck assertion: the type checker has no rules for template ASTs | NEGATIVE-VERIFIED | implementation gap (checker) | silent | none | grammar-compile probe | `ClassCastException: scala.runtime.BoxedUnit cannot be cast to AbstractNode` from `STypesUtil.scala:2150` (c124c6b65) ← `ProjectFortress/src/com/sun/fortress/compiler/StaticChecker.java:264` ← `:126` ← `TypeCheckPhase.java:43`: a `<[ … ]>` body still holds `OutAfterTypeChecking` nodes. `scala_src/typechecker/` has no `TemplateGap` or `_SyntaxTransformation` case. No import fixes it. It runs on walk; R-270 and R-282 hold under walk only. Probe `explorations/perf-probes/grammar-compile/shim/G_dblp.fsi`, in the parent of fc89ee7a5. full text: history, R-291 |
+
+### Row 1202
+
+note added
+
+| 1202 | compiled, a typed lambda written in a template is `Unbound type: ZZ32`: the type checker has no rules for template ASTs, and a template's type is never disambiguated | NEGATIVE-VERIFIED | implementation gap (checker) | silent | none | grammar-compile probe | siblings: R-291. `Unbound type` is `TypeWellFormedChecker.scala:252` (c124c6b65), a template's type the disambiguator never entered. `scala_src/typechecker/` has no `TemplateGap` or `_SyntaxTransformation` case. No import fixes it. It runs on walk; R-285 holds under walk only. Probes `explorations/perf-probes/grammar-compile/shim/G_lamp.fsi` and `G_app.fsi`, in the parent of fc89ee7a5. |
