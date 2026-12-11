@@ -907,8 +907,9 @@ public final class Numerals {
      * RR64; beside a value that is not a numeral, the narrowest of the
      * types of those values and the types they coerce into that each of
      * them is or coerces into and into which each numeral converts from its
-     * exact value (P-74, P-173); of typed values alone, the narrowest of
-     * those types that each of them is or coerces into.  Null where vals
+     * exact value (P-74, P-173), and where such types tie, the numerals'
+     * default where it is one of them; of typed values alone, the narrowest
+     * of those types that each of them is or coerces into.  Null where vals
      * are empty, or where no type is narrowest; within is the environment
      * whose coercions also count.
      */
@@ -956,7 +957,19 @@ public final class Numerals {
                 best = c;
             }
         }
-        return best;
+        if (best != null || widest == null) return best;
+        // A tie that a numeral makes reads it at its default: where the
+        // narrowest types that hold every value tie, and its default is one
+        // of them, they meet there (inference.tex, "A Numeral Whose
+        // Conversions Tie"): [k 2.5] for k: ZZ32 at RR64, of QQ and RR64.
+        FType d = defaultType(widest);
+        if (!admitted.contains(d)) return null;
+        for (FType c : admitted) {
+            boolean below = c != d && (c.subtypeOf(d) || Coercions.convertsInto(c, d));
+            boolean above = d.subtypeOf(c) || Coercions.convertsInto(d, c);
+            if (below && !above) return null;
+        }
+        return d;
     }
 
     /**
