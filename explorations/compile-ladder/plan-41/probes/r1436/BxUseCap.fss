@@ -1,0 +1,13 @@
+(* R-1436 across components: compiled with BxAlg, it died "Unable to read serialized data for BxUseCap⚙$glue⟦r⟧✉$✚fortress/AnyType$Any"; fixed it prints 3 and 13 *)
+component BxUseCap
+import BxAlg.{...}
+export Executable
+prodC[\nat k, nat m, nat r\](a: Bx[\k,m\], b: Bx[\m,r\]): Bx[\k,r\] = a b
+glueC[\nat k, nat m, nat r\](a: Bx[\k,m\], b: Bx[\m,r\]): Bx[\k,r\] = glue(a, b)
+run(): () = do
+    a = Bx[\2,3\](1)
+    b = Bx[\3,4\](2)
+    println "cap glue " glueC(a, b).v
+    println "cap jux " prodC(a, b).v
+  end
+end

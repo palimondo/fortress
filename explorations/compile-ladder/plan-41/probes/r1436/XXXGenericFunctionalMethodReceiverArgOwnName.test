@@ -1,0 +1,4 @@
+# The checker refuses a call of a generic object's generic functional method whose receiver's static argument names one of the method's own static parameters; walk runs it.
+tests=XXXGenericFunctionalMethodReceiverArgOwnName
+compile
+compile_err_contains=is not applicable to an argument of type

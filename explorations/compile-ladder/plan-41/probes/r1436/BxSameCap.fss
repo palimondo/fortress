@@ -1,0 +1,16 @@
+(* R-1436 in one component: each call's own static argument e is r, the name of By's second static parameter; compiled it died "Unable to read serialized data", walk printed 3 and 13 *)
+component BxSameCap
+export Executable
+object By[\nat p, nat r\](v: ZZ32)
+    opr juxtaposition[\nat e\](self, b: By[\r,e\]): By[\p,e\] = By[\p,e\](v + b.v + 10)
+    glue[\nat e\](self, b: By[\r,e\]): By[\p,e\] = By[\p,e\](v + b.v)
+end
+prodC[\nat k, nat m, nat r\](a: By[\k,m\], b: By[\m,r\]): By[\k,r\] = a b
+glueC[\nat k, nat m, nat r\](a: By[\k,m\], b: By[\m,r\]): By[\k,r\] = glue(a, b)
+run(): () = do
+    a = By[\2,3\](1)
+    b = By[\3,4\](2)
+    println "same glue " glueC(a, b).v
+    println "same jux " prodC(a, b).v
+  end
+end
