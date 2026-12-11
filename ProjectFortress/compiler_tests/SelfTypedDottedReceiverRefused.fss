@@ -1,0 +1,25 @@
+(* A self-typed trait's dotted method is ordered by its plain receiver: beside a plain trait's method at the same parameter type, with no declaration at their meet, the Meet Rule refuses the object, and accepts one that declares it. *)
+component SelfTypedDottedReceiverRefused
+export Executable
+
+trait Again[\T extends Again[\T\]\]
+  m(o: T): String = "Again"
+end
+
+trait Other
+  m(o: O): String = "Other"
+end
+
+trait OtherMet
+  m(o: Met): String = "OtherMet"
+end
+
+object O() extends { Again[\O\], Other } end
+
+object Met() extends { Again[\Met\], OtherMet }
+  m(o: Met): String = "Met"
+end
+
+run(): () = println("PASS")
+
+end

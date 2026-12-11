@@ -211,12 +211,29 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
       set.filter(p => p match { case (f, _, _) => isDeclaredMethod(f)})
          .toList.map(p => p match { case (f, replacer, _) =>
               val (sparams, apart) = ownStaticParamsApart(f)
-              (NF.makeArrowType(f.getSpan,
-	                        tupleParamSpread(replacer.replaceIn(apart(paramsToType(f.asInstanceOf[JavaMethod].selfType.unwrap, f.parameters, f.getSpan))), f),
-                		replacer.replaceIn(apart(f.getReturnType.unwrap)),
-				sparams),
+              def arrow(receiver: Type) =
+                NF.makeArrowType(f.getSpan,
+	                         tupleParamSpread(replacer.replaceIn(apart(paramsToType(receiver, f.parameters, f.getSpan))), f),
+                		 replacer.replaceIn(apart(f.getReturnType.unwrap)),
+				 sparams)
+              val self = f.asInstanceOf[JavaMethod].selfType.unwrap
+              val plain = plainReceiver(self)
+              val a = arrow(plain)
+              if (!(plain eq self)) exclusionArrows.put(a, arrow(self))
+              (a,
                None,
 	       Some(f))})
+
+    /* A dotted method's receiver as specificity, the Meet Rule and the Return Type Rule read it:
+     * where the declaring trait's self type comes from its F-bound, its self-type parameter the
+     * one type it lists, the plain trait type, as a functional method's self parameter is read
+     * (FunctionalMethod.parameters); the exclusion test alone reads the trait met with that
+     * parameter, through exclusionArrows (P-157). */
+    private def plainReceiver(self: Type): Type = self match {
+      case s@STraitSelfType(_, named, List(SVarType(_, _, _))) =>
+        new TraitSelfType(s.getInfo, named, java.util.Collections.emptyList[NamedType]())
+      case _ => self
+    }
 
     /* A dotted method's receiver and parameters, where its one parameter has a tuple type: the
      * receiver and the tuple's elements, as a method that takes them as its parameters has them,
