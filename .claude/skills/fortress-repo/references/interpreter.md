@@ -176,7 +176,7 @@ A helper runs on both paths, so it raises an exception as compiled code does: `t
 
 ## The model program
 
-MicroGPT runs only under walk, by hand, never in the gate. Check the model when your brief asks for it: run your tree's `explorations/coordinator/tools/mg-run.sh <work-dir> <label> [threads]`. `<work-dir>` is a folder under your tree's `tmp/`, and `threads` sets `FORTRESS_THREADS`, 1 by default. The script runs the three quick checks in parallel. Even at one thread, each check keeps about two cores busy: one for walk, one for the JVM's compiler threads. The three ask for about six cores, and the time of each depends on the other two. The three checks can take longer than the Bash tool's 120 s (`session.md`, "The Bash tool and waits"). Give the script's Bash call a `timeout` of 300000 ms.
+MicroGPT runs only under walk, by hand, never in the gate. Check the model when your brief asks for it: run your tree's `explorations/coordinator/tools/mg-run.sh <work-dir> <label> [threads]`. `<work-dir>` is a folder under your tree's `tmp/`, and `threads` sets `FORTRESS_THREADS`, 1 by default. The script runs the three quick checks one after another. As each check ends, the script prints a line with its time and host, beside the last landing's line for that check. It gives the ratio of the two times only if both lines name the same CPU model and thread count. The three checks can take longer than the Bash tool's 120 s (`session.md`, "The Bash tool and waits"). Give the script's Bash call a `timeout` of 300000 ms.
 
 - `MicroGptFlatQuick.fss` compares C4 with the reference values.
 - `MicroGptAplQuick.fss` compares the APL program with the reference values.

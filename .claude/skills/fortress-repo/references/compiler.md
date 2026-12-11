@@ -20,7 +20,7 @@ After the phases, each path has its own code for these:
 
 - Values: walk's `interpreter/evaluator/values/` (`FInt`, `FFloat`), and the compiled `compiler/runtimeValues/` (`FZZ32`, `FRR64`), payload classes, which hold the JVM value, as `FRR64` holds a `double`. The classes of the number objects of both compiled libraries, the prelude and the one library, extend them, and under the one library so do those of `Boolean`, `Char` and `FlatString`.
 - Number natives: walk's glue classes, in `interpreter/glue/prim/` (`ZZ32.java`, `ZZ64.java`).
-- Dispatch: walk searches at run time, in `OverloadedFunction`. The compiled path calls a dispatch method that `OverloadSet` generates.
+- Dispatch: walk searches at run time, in `OverloadedFunction`. The compiled path calls a dispatch method that `OverloadSet` generates. A compiled class gets a dispatch method only for a name that its type declares, and inherits code only from its first supertrait. If a later supertrait brings a narrower overload of an inherited name, the compiled path runs the wider body. Walk runs the narrower (F-490, ledger R-1457).
 - The run: `fortress run` starts a second JVM (`bin/run`), which never enters `Shell.java`.
 
 Both paths run the helpers, the public static methods of classes under `nativeHelpers/`.

@@ -2094,3 +2094,9 @@ The cold read of these changes, 2026-12-11, its flags settled by the writer (`ex
 - `interpreter.md`, "What walk checks": a generic trait's or object's functional method without static parameters of its own counted as generic in the check on declared domains; "a declaration without static parameters" for "a plain one"; walk's message stated with walk as its subject. `OverloadedFunction.validOnDeclaredDomains`, `traitMethod`; F-486.
 - `revival-changes.md`, "Dispatch and overloading": walk's message stated with walk as its subject; "the function's body". F-486.
 - `revival-changes.md`, "Implementation limits": the checker's refusal stated for a declaration's parameter; walk's type for a method's untyped parameter stated as the abstract method's parameter type; the checker's refusal of an object expression's untyped parameter stated also where an abstract method gives its type. Ledger R-405.
+
+## Three passages that the record made false, 2026-12-11
+
+- `interpreter.md`, "The model program": the three quick checks run one after another, each with a line beside the last landing's; the passage on six cores cut; the timeout kept, as the three take about 120 s on record (climb batch 40b's gate summary). `explorations/coordinator/tools/mg-run.sh`'s header, merged in `6151fdbc4d`. Settled by the coordinator.
+- `build-and-caches.md`, "DSL grammar": the APL program imports `AplMgSyntax` (`explorations/apl/mg/MicroGptApl.fss:17`). Settled by the coordinator.
+- `compiler.md`, "What the two paths share": a compiled class's dispatch methods only for the names that its type declares, and its code only from its first supertrait. F-490; ledger R-1457; `CodeGen.java`'s `dumpOverloadedMethodChaining`. Settled by the coordinator.

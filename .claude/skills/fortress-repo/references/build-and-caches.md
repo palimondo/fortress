@@ -32,7 +32,7 @@ The lines give the settings of `explorations/experiment/env.sh`, with two differ
 
 If your brief tells you to run `source env.sh` and then to point `TMPDIR` and `JAVA_FLAGS` at `tmp/`, use the lines above. They do the same.
 
-The library and microGPT import no DSL grammar, and of the gated tests only `ProjectFortress/syntax_abstraction_tests/ForUse.fss` does. The ungated tests beside it import one, and so do the APL experiments under `explorations/apl/`.
+The library, C4 and C5 import no DSL grammar. The APL program imports its grammar, `AplMgSyntax`, and so do the other APL experiments under `explorations/apl/`. Of the gated tests, only `ProjectFortress/syntax_abstraction_tests/ForUse.fss` imports one, and the ungated tests beside it do too.
 
 With the lines above, your runs that import a DSL grammar put their parser directories in `<tree>/tmp/`. A run deletes its own when its JVM exits, but a JVM killed with SIGKILL leaves it. So:
 
