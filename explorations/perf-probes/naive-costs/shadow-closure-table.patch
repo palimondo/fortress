@@ -1,0 +1,38 @@
+--- RTHelpers.java	2026-12-11 06:43:47.552841611 +0000
++++ RTHelpers.java	2026-12-11 06:43:47.563936546 +0000
+@@ -157,6 +157,9 @@
+         throw new Error("Not supposed to happen; some template class must be missing.");
+     }
+ 
++    private static final java.util.concurrent.ConcurrentHashMap<String, Object> PROBE_TABLE =
++        new java.util.concurrent.ConcurrentHashMap<String, Object>();
++
+     public static Object loadClosureClass(BAlongTree t, String stem, RTTI[] params) {
+         //compute hashed key from RTTIs
+         long hash = 0;
+@@ -168,6 +171,14 @@
+         Object o = t.get(hash);
+         if (o != null) 
+             return o;
++        // PROBE: a table that outlives the call, keyed by the stem and the hash, in front of
++        // the per-call table that CodeGen.openedSizeCall makes afresh at every call
++        String key = stem + "|" + hash;
++        o = PROBE_TABLE.get(key);
++        if (o != null) {
++            synchronized (t) { t.put(hash, o); }
++            return o;
++        }
+         
+         //otherwise, get new instance by building class to get
+         StringBuilder paramList = new StringBuilder(Naming.LEFT_OXFORD);
+@@ -178,7 +189,9 @@
+         String class_we_want = Naming.sepToDot(Naming.mangleFortressIdentifier(className));
+         
+         //load closure class and save into table
+-        return loadClosureClass(hash,t,class_we_want);   
++        o = loadClosureClass(hash,t,class_we_want);
++        PROBE_TABLE.putIfAbsent(key, o);
++        return o;
+     }
+ 
+     public static Object loadClosureClass(BAlongTree t, String stem, RTTI param1) {

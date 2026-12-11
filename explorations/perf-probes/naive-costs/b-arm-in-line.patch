@@ -1,0 +1,302 @@
+--- a/ProjectFortress/src/com/sun/fortress/runtimeSystem/BaseTask.java
++++ b/ProjectFortress/src/com/sun/fortress/runtimeSystem/BaseTask.java
+@@ -162,6 +162,72 @@
+         actuallyForked = FORKED;
+     }
+ 
++    /* Whether forkIfProfitable, asked now, would neither fork a task nor hand it to the pool,
++     * so that joinOrRun would only run it in line: the same test, asked before the task is
++     * made.  Where it holds, the code generator makes no task for the arm, and runs the arm
++     * in line at its join, under a stand-in for its task (enterArmInLine), as joinOrRun runs
++     * an arm that was not forked (CodeGen.genParallelExprs).  The task is still made, and
++     * offered to forkIfProfitable, wherever a fork can pay, as the header says. */
++    public static boolean armInLine() {
++        return ForkJoinTask.inForkJoinPool() && !unsafeWorthSpawning() &&
++               Thread.currentThread() instanceof FortressTaskRunner;
++    }
++
++    /* The stand-in for the task of an arm that runs in line: it takes from the current task
++     * what the constructor BaseTask(BaseTask) gives a new task, the pedigree and the
++     * transaction, so that a draw of DeterministicRandom in the arm, and a task that the arm
++     * makes, see the pedigree that they would see under the arm's own task, whether the arm
++     * was forked or not (its gamma taken by childGamma where the task would have been made).  One for each depth of arms in line on each worker thread
++     * (FortressTaskRunner.pushArmInLine), made once and taken again. */
++    static final class ArmInLine extends BaseTask {
++        ArmInLine() {
++            super();
++        }
++
++        void takeFrom(BaseTask p, long gamma) {
++            BaseTask t = this;   // the pedigree's fields are BaseTask's own
++            t.parent = p;
++            t.transaction = p.transaction;
++            t.depth = p.depth + 1;
++            t.nextMagicNumber = MagicNumbers.trulyRandomLongNumbers(t.depth + 1);
++            t.gamma = gamma;
++            t.dotProduct = gamma;
++        }
++
++        public void compute() {
++            throw new IllegalStateException("The stand-in of an arm in line is never run as a task");
++        }
++    }
++
++    /* The pedigree's value (gamma) of an arm that will run in line, taken from the current task
++     * where its task would have been made, at the group's start, so that the current task's
++     * children are numbered in the same order whether or not the arms are made as tasks.
++     * The code generator keeps it in two int locals until the arm's join (enterArmInLine). */
++    public static long childGamma() {
++        FortressTaskRunner ftr = (FortressTaskRunner) Thread.currentThread();
++        return ftr.task().makeNewChild();
++    }
++
++    /* Makes the stand-in of an arm that runs in line the current task, with the pedigree's
++     * value that childGamma took for it (its high and low 32 bits), and answers the task that
++     * was current, for leaveArmInLine. */
++    public static BaseTask enterArmInLine(int gammaHigh, int gammaLow) {
++        FortressTaskRunner ftr = (FortressTaskRunner) Thread.currentThread();
++        BaseTask current = ftr.task();
++        ArmInLine arm = ftr.pushArmInLine();
++        arm.takeFrom(current, ((long) gammaHigh << 32) | (gammaLow & 0xffffffffL));
++        ftr.setTask(arm);
++        return current;
++    }
++
++    /* Ends an arm that ran in line, by any way out: the task that was current is current
++     * again, as joinOrRun restores it round an arm that it runs. */
++    public static void leaveArmInLine(BaseTask saved) {
++        FortressTaskRunner ftr = (FortressTaskRunner) Thread.currentThread();
++        ftr.popArmInLine();
++        ftr.setTask(saved);
++    }
++
+     public final void forkIfProfitable() {
+         if (ForkJoinTask.inForkJoinPool()) {
+             if (unsafeWorthSpawning()) {
+--- a/ProjectFortress/src/com/sun/fortress/runtimeSystem/FortressTaskRunner.java
++++ b/ProjectFortress/src/com/sun/fortress/runtimeSystem/FortressTaskRunner.java
+@@ -69,6 +69,27 @@
+         return task;
+     }
+ 
++    /* The stand-ins of the arms that run in line on this thread, one for each depth
++       (BaseTask.enterArmInLine), and the depth now. */
++    private BaseTask.ArmInLine[] armsInLine = new BaseTask.ArmInLine[16];
++    private int armsInLineDepth = 0;
++
++    BaseTask.ArmInLine pushArmInLine() {
++        if (armsInLineDepth == armsInLine.length)
++            armsInLine = java.util.Arrays.copyOf(armsInLine, 2 * armsInLine.length);
++        BaseTask.ArmInLine arm = armsInLine[armsInLineDepth];
++        if (arm == null) {
++            arm = new BaseTask.ArmInLine();
++            armsInLine[armsInLineDepth] = arm;
++        }
++        armsInLineDepth++;
++        return arm;
++    }
++
++    void popArmInLine() {
++        armsInLineDepth--;
++    }
++
+     public static BaseTask getTask() {
+         FortressTaskRunner runner = (FortressTaskRunner) Thread.currentThread();
+         return runner.task;
+--- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
+@@ -2474,7 +2474,8 @@
+      * has read them.  The table entry is written after the code that it
+      * covers, so that a handler inside an arm comes first.
+      */
+-    private void joinForkedArms(Label groupStart, String[] tasks, int[] taskVars) {
++    private void joinForkedArms(Label groupStart, String[] tasks, int[] taskVars,
++                                boolean[] inLine, int[] gammaHigh, int[] gammaLow) {
+         final int n = tasks.length;
+         Label groupEnd = new Label();
+         Label handler = new Label();
+@@ -2492,13 +2493,21 @@
+         mv.visitTypeInsn(INSTANCEOF, "java/lang/VirtualMachineError");
+         mv.visitJumpInsn(IFEQ, joins);
+         for (int i = n - 1; i >= 1; i--) {
++            Label none = new Label();
++            mv.visitVarInsn(ALOAD, taskVars[i]);
++            mv.visitJumpInsn(IFNULL, none);     // an arm in line has no task
+             mv.visitVarInsn(ALOAD, taskVars[i]);
+             mv.visitMethodInsn(INVOKEVIRTUAL, tasks[i], "unforkIfNotStarted", "()V");
++            mv.visitLabel(none);
+         }
+         mv.visitLabel(joins);
+         for (int i = 1; i < n; i++) {
++            Label none = new Label();
++            mv.visitVarInsn(ALOAD, taskVars[i]);
++            mv.visitJumpInsn(IFNULL, none);
+             mv.visitVarInsn(ALOAD, taskVars[i]);
+             mv.visitMethodInsn(INVOKEVIRTUAL, tasks[i], "joinIfForked", "()V");
++            mv.visitLabel(none);
+         }
+         mv.visitVarInsn(ALOAD, thrown);
+         mv.disposeCompilerLocal(thrown);
+@@ -2508,8 +2517,71 @@
+         mv.visitTryCatchBlock(groupStart, groupEnd, handler, "java/lang/Throwable");
+ 
+         // Most recently created first.
+-        for (int i = 1; i < n; i++)
++        for (int i = 1; i < n; i++) {
++            if (inLine[i]) {
++                mv.disposeCompilerLocal(gammaLow[i]);
++                mv.disposeCompilerLocal(gammaHigh[i]);
++            }
+             mv.disposeCompilerLocal(taskVars[i]);
++        }
++    }
++
++    /*
++     * An arm of a group, after the first, that no task was made for (BaseTask.armInLine): it
++     * runs here, at its join, as arm 0 runs, under a stand-in for its task that takes the
++     * pedigree and transaction that the task would have taken (BaseTask.enterArmInLine), its
++     * pedigree's value taken at the group's start (BaseTask.childGamma, in gammaHigh and
++     * gammaLow, two int locals); the
++     * task that was current is current again by any way out of the arm, as joinOrRun restores
++     * it.  The handler's entry is written after the code that it covers, so that a handler
++     * inside the arm comes first.
++     */
++    private void runArmInLine(Expr arm, Type domain, int gammaHigh, int gammaLow) {
++        final String baseTaskDesc = Naming.internalToDesc(NamingCzar.fortressBaseTask);
++        int saved = mv.createCompilerLocal("armInLine$saved", baseTaskDesc);
++        mv.visitVarInsn(ILOAD, gammaHigh);
++        mv.visitVarInsn(ILOAD, gammaLow);
++        mv.visitMethodInsn(INVOKESTATIC, NamingCzar.fortressBaseTask, "enterArmInLine", "(II)" + baseTaskDesc);
++        mv.visitVarInsn(ASTORE, saved);
++        Label start = new Label();
++        Label end = new Label();
++        Label handler = new Label();
++        Label done = new Label();
++        mv.visitLabel(start);
++        receiveAt(arm, domain);
++        arm.accept(this);
++        mv.visitLabel(end);
++        mv.visitVarInsn(ALOAD, saved);
++        mv.visitMethodInsn(INVOKESTATIC, NamingCzar.fortressBaseTask, "leaveArmInLine", "(" + baseTaskDesc + ")V");
++        mv.visitJumpInsn(GOTO, done);
++        mv.visitLabel(handler);
++        mv.visitVarInsn(ALOAD, saved);
++        mv.visitMethodInsn(INVOKESTATIC, NamingCzar.fortressBaseTask, "leaveArmInLine", "(" + baseTaskDesc + ")V");
++        mv.visitInsn(ATHROW);
++        mv.visitLabel(done);
++        mv.visitTryCatchBlock(start, end, handler, null);
++        mv.disposeCompilerLocal(saved);
++    }
++
++    /*
++     * Whether an arm can run in line at its join (runArmInLine): where it holds no construct
++     * whose handler goes on with the operand stack that the handler clears, a try, a label
++     * block or an atomic block or expression (ledger R-322), since the results of the arms
++     * before it can be on the stack there.  Its task class is made all the same.
++     */
++    private static boolean mayRunInLine(Expr arm) {
++        final boolean[] handler = { false };
++        arm.accept(new com.sun.fortress.nodes.NodeDepthFirstVisitor_void() {
++            @Override public void forTry(Try x) { handler[0] = true; }
++            @Override public void forLabel(com.sun.fortress.nodes.Label x) { handler[0] = true; }
++            @Override public void forAtomicExpr(com.sun.fortress.nodes.AtomicExpr x) { handler[0] = true; }
++            @Override public void forTryAtomicExpr(com.sun.fortress.nodes.TryAtomicExpr x) { handler[0] = true; }
++            @Override public void forBlock(Block x) {
++                if (x.isAtomicBlock()) handler[0] = true;
++                else super.forBlock(x);
++            }
++        });
++        return !handler[0];
+     }
+ 
+     private void genParallelExprs(List<? extends Expr> args, Type domain_type, List<VarCodeGen> vcgs, boolean clearStackAtEnd) {
+@@ -2531,6 +2603,9 @@
+         String [] tasks = new String[n];
+         String [] results = new String[n];
+         int [] taskVars = new int[n];
++        boolean [] inLine = new boolean[n];
++        int [] gammaHigh = new int[n];
++        int [] gammaLow = new int[n];
+ 
+         if (vcgs != null && vcgs.size() != n) {
+             System.out.println("vcgs size = " + vcgs.size() + " n = " + n);
+@@ -2564,14 +2639,44 @@
+             String task = delegate(arg, tDesc, init, freeVars, fvts);
+             tasks[i] = task;
+             results[i] = tDesc;
+-            constructWithFreeVars(task, freeVars, init);
+-
+-            mv.visitInsn(DUP);
+             int taskVar = mv.createCompilerLocal(task, // Naming.mangleIdentifier(task),
+                                                  Naming.internalToDesc(task));
+             taskVars[i] = taskVar;
++
++            /* Where forkIfProfitable would not fork the arm, no task is made: the arm runs
++               in line at its join (runArmInLine), as joinOrRun would run it, with the
++               pedigree's value that the task's constructor would have taken here. */
++            inLine[i] = mayRunInLine(arg);
++            Label made = new Label();
++            if (inLine[i]) {
++                gammaHigh[i] = mv.createCompilerLocal("armInLine$gammaHigh", "I");
++                gammaLow[i] = mv.createCompilerLocal("armInLine$gammaLow", "I");
++                Label make = new Label();
++                mv.visitMethodInsn(INVOKESTATIC, NamingCzar.fortressBaseTask, "armInLine", "()Z");
++                mv.visitJumpInsn(IFEQ, make);
++                mv.visitMethodInsn(INVOKESTATIC, NamingCzar.fortressBaseTask, "childGamma", "()J");
++                mv.visitInsn(DUP2);
++                mv.visitInsn(L2I);
++                mv.visitVarInsn(ISTORE, gammaLow[i]);
++                mv.visitIntInsn(BIPUSH, 32);
++                mv.visitInsn(LUSHR);
++                mv.visitInsn(L2I);
++                mv.visitVarInsn(ISTORE, gammaHigh[i]);
++                mv.visitInsn(ACONST_NULL);
++                mv.visitVarInsn(ASTORE, taskVar);
++                mv.visitJumpInsn(GOTO, made);
++                mv.visitLabel(make);
++                mv.visitInsn(ICONST_0);           // a made task's arm reads neither
++                mv.visitVarInsn(ISTORE, gammaLow[i]);
++                mv.visitInsn(ICONST_0);
++                mv.visitVarInsn(ISTORE, gammaHigh[i]);
++            }
++            constructWithFreeVars(task, freeVars, init);
++
++            mv.visitInsn(DUP);
+             mv.visitVarInsn(ASTORE, taskVar);
+             mv.visitMethodInsn(INVOKEVIRTUAL, task, "forkIfProfitable", "()V");
++            if (inLine[i]) mv.visitLabel(made);
+         }
+ 
+         // The group's code: arg 0 and the joins.  Where it completes
+@@ -2589,17 +2694,30 @@
+         // join / perform work locally left to right, leaving results on stack.
+         for (int i = 1; i < n; i++) {
+             int taskVar = taskVars[i];
++            Label inLineArm = new Label();
++            Label joined = new Label();
+             mv.visitVarInsn(ALOAD, taskVar);
++            if (inLine[i]) {
++                mv.visitInsn(DUP);
++                mv.visitJumpInsn(IFNULL, inLineArm);
++            }
+             mv.visitInsn(DUP);
+             String task = tasks[i];
+             mv.visitMethodInsn(INVOKEVIRTUAL, task, "joinOrRun", "()V");
+             mv.visitFieldInsn(GETFIELD, task, "result", results[i]);
++            if (inLine[i]) {
++                mv.visitJumpInsn(GOTO, joined);
++                mv.visitLabel(inLineArm);
++                mv.visitInsn(POP);
++                runArmInLine(args.get(i), domain_types.get(i), gammaHigh[i], gammaLow[i]);
++                mv.visitLabel(joined);
++            }
+             conditionallyCastParameter(args.get(i), domain_types.get(i));
+             if (vcgs != null) vcgs.get(i).assignValue(mv);
+             if (clearStackAtEnd) popAll(mv, 1);  // URGH!!!  look into better stack management...            
+         }
+ 
+-        if (n > 1) joinForkedArms(groupStart, tasks, taskVars);
++        if (n > 1) joinForkedArms(groupStart, tasks, taskVars, inLine, gammaHigh, gammaLow);
+     }
+ 
+     /*

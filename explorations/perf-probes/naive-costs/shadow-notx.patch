@@ -1,0 +1,26 @@
+--- BaseTask.java	2026-12-11 06:34:09.908689018 +0000
++++ BaseTask.java	2026-12-11 06:34:09.925542299 +0000
+@@ -279,12 +279,6 @@
+     }
+ 
+     public static boolean inATransaction() {
+-        FortressTaskRunner ftr = (FortressTaskRunner) Thread.currentThread();
+-        if (debug) debug("inATransaction: ftr = " + ftr + " task = " + ftr.getTask());
+-
+-        if (ftr.getTask() != null) 
+-            if (ftr.getTask().transaction() != null)
+-                return true;
+         return false;
+     }
+ 
+--- FortressArrayStore.java	2026-12-11 06:34:09.908721200 +0000
++++ FortressArrayStore.java	2026-12-11 06:34:09.925660421 +0000
+@@ -33,7 +33,7 @@
+ 
+     /** The transaction of the current compiled task, or null outside one and off the compiled pool. */
+     private static Transaction transaction() {
+-        return Thread.currentThread() instanceof FortressTaskRunner ? BaseTask.getCurrentTransaction() : null;
++        return null;
+     }
+ 
+     /** A transaction stores its writes when it commits, so an index is checked before it is written. */
