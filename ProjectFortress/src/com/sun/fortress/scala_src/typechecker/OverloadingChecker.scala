@@ -312,29 +312,10 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
       case _ => d._3
     }
 
-    /* A functional's static parameters (getStaticParameters), each of its own bounded also by
-     * the bounds that a constraint of its where clause gives it, as by a bound in its header: a
-     * where condition on a function's or a method's own static parameters bounds them (P-151);
-     * a constraint on a trait's parameter, or on a where clause's own variable, is not read. */
-    private def boundedStaticParameters(f: JavaFunctional, lifted: Boolean): JavaList[StaticParam] = {
-      val all = getStaticParameters(f, lifted)
-      val where = f match {
-        case d: DeclaredFunction => toOption(d.ast.getHeader.getWhereClause)
-        case d: com.sun.fortress.compiler.index.DeclaredMethod => toOption(d.ast.getHeader.getWhereClause)
-        case d: JavaFunctionalMethod => toOption(d.ast.getHeader.getWhereClause)
-        case _ => None
-      }
-      val bounds = where.toList.flatMap(w => toListFromImmutable(w.getConstraints)).collect {
-        case SWhereExtends(_, n, supers) => (n.getText, supers) }
-      if (bounds.isEmpty) return all
-      val params = toListFromImmutable(all)
-      val ownFrom = params.size - toListFromImmutable(getStaticParameters(f, false)).size
-      toJavaList(params.zipWithIndex.map { case (sp, i) =>
-        val extra = if (i < ownFrom) Nil else bounds.collect { case (n, b) if n == sp.getName.getText => b }.flatten
-        if (extra.isEmpty) sp
-        else NF.makeStaticParam(sp, sp.getName.asInstanceOf[Id], toJavaList(toListFromImmutable(sp.getExtendsClause) ++ extra))
-      })
-    }
+    /* A functional's static parameters, each of its own bounded also by its where clause's
+     * constraints (OverloadingChecker.boundedStaticParameters, below). */
+    private def boundedStaticParameters(f: JavaFunctional, lifted: Boolean): JavaList[StaticParam] =
+      OverloadingChecker.boundedStaticParameters(f, lifted)
 
     /* An inherited method's own static parameters, each whose name is a static parameter
      * of the trait or object being checked renamed apart, so that the arguments the
@@ -1212,4 +1193,31 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
     private def coveredBy(f: JavaFunction, g: JavaFunction): Boolean =
       globalOracle.lteq(f, g) && !globalOracle.lteq(g, f) && globalOracle.satisfiesReturnTypeRule(f, g)
 
+}
+
+object OverloadingChecker {
+  /* A functional's static parameters (getStaticParameters), each of its own bounded also by
+   * the bounds that a constraint of its where clause gives it, as by a bound in its header: a
+   * where condition on a function's or a method's own static parameters bounds them (P-151);
+   * a constraint on a trait's parameter, or on a where clause's own variable, is not read; the
+   * abstract-method check reads them so too (AbstractMethodChecker.domainApart). */
+  def boundedStaticParameters(f: JavaFunctional, lifted: Boolean): JavaList[StaticParam] = {
+    val all = getStaticParameters(f, lifted)
+    val where = f match {
+      case d: DeclaredFunction => toOption(d.ast.getHeader.getWhereClause)
+      case d: com.sun.fortress.compiler.index.DeclaredMethod => toOption(d.ast.getHeader.getWhereClause)
+      case d: JavaFunctionalMethod => toOption(d.ast.getHeader.getWhereClause)
+      case _ => None
+    }
+    val bounds = where.toList.flatMap(w => toListFromImmutable(w.getConstraints)).collect {
+      case SWhereExtends(_, n, supers) => (n.getText, supers) }
+    if (bounds.isEmpty) return all
+    val params = toListFromImmutable(all)
+    val ownFrom = params.size - toListFromImmutable(getStaticParameters(f, false)).size
+    toJavaList(params.zipWithIndex.map { case (sp, i) =>
+      val extra = if (i < ownFrom) Nil else bounds.collect { case (n, b) if n == sp.getName.getText => b }.flatten
+      if (extra.isEmpty) sp
+      else NF.makeStaticParam(sp, sp.getName.asInstanceOf[Id], toJavaList(toListFromImmutable(sp.getExtendsClause) ++ extra))
+    })
+  }
 }
