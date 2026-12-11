@@ -1,0 +1,221 @@
+diff --git a/explorations/coordinator/tools/record-landing/evidence.py b/explorations/coordinator/tools/record-landing/evidence.py
+index 495d4be8f2..ff04ad4b27 100755
+--- a/explorations/coordinator/tools/record-landing/evidence.py
++++ b/explorations/coordinator/tools/record-landing/evidence.py
+@@ -14,11 +14,15 @@ plan.md's stale list is cut:
+                sections that it cites, each printed once at the end and cut at SECTION_BYTES
+   rows.md      each gap-ledger row that the range opened, closed, rewrote or noted, with its claim
+   cites.md     each other entry, review-queue item and INDEX line that names a changed entry or row, with
+-               its file, its line and the sentence that names it; each passage of the fortress-repo skill
+-               (a line of SKILL.md or of a part under references/) and each line of its references/sources.md
+-               that names one, with each row's change; then, linked or not, the skill's passages and the
+-               entries that share terms with each changed entry (code spans and rows), for the sort's search
+-               by subject, the entries last
++               its file, its line and the sentence that names it; each changed entry that names another changed
++               entry or row, now or at the base, with the sentence that names it, the base's for a name that the
++               range cut from it, as a closed row's number: the link to the claim that it rested on; each sentence
++               of an entry that names a changed entry or row, now or at the base, that says that something is not
++               measured, beside the sentences with a figure of what it names, a row's claim at the base too; each
++               passage of the fortress-repo skill (a line of SKILL.md or of a part under references/) and each line
++               of its references/sources.md that names one, with each row's change; then, linked or not, the
++               skill's passages and the entries that share terms with each changed entry (code spans and rows),
++               for the sort's search by subject, the entries last
+   plan.md      PLAN.md's headings, the PLAN lines that the batch added, the other PLAN lines that name
+                a changed entry or row, and the lines that look stale at AT: plan-moves.py --stale-at AT, each
+                line whose own review-queue item is settled, each list of items that disagrees with the
+@@ -370,6 +374,71 @@ def names(text):
+     return sorted({k for k, _ in ents}, key=R.sort_key), sorted({n for n, _ in rows}), [s for _, s in ents] + [s for _, s in rows]
+ 
+ 
++def names_of(text, own):
++    """{'F-N', 'P-N' or 'R-N': [its spans]} for each changed entry other than own, and each changed row, that text names."""
++    out = collections.defaultdict(list)
++    for k, s in entries_named(text, KEYS):
++        if k != own:
++            out[k].append(s)
++    for num, s in rows_named(text):
++        if num in ROWSET:
++            out['R-%d' % num].append(s)
++    return out
++
++
++NOT_MEASURED = re.compile(r'\b(?:no|not|never|nor)\b(?:[^.;:]|\.(?=\d)){0,60}?\b(?:measured|timed|profiled)\b|\bun(?:measured|timed)\b', re.I)
++FIGURE = re.compile(r'\d[\d.,]*(?: to \d[\d.,]*)?\s?(?:%|ns\b|µs\b|ms\b|s\b|seconds?\b|times\b|×)')
++
++
++def spans_of(rx, text):
++    return [m.span() for m in rx.finditer(text)]
++
++
++def unmeasured():
++    """cites.md's part on each sentence that says that something is not measured, in an entry that names a changed
++    entry or row now or at the base, beside the figures of each entry or row that it names: its line now, and for
++    a row its claim now and at the base."""
++    out = ['', '## The claims of no measurement beside a measurement', '',
++           'Each sentence that says that something is not measured or not timed, of an entry at %s that names a changed '
++           'entry or row now or named one at the base %s, then, for each such entry or row that holds a figure (a number '
++           'with %%, ns, ms, s or times), its sentences with a figure: an entry\'s line now, a row\'s claim now and at the '
++           'base. A figure of a closed row\'s claim leaves the live record with the claim.' % (AT, BASE), '']
++    n = 0
++    for k, name in R.FILES.items():
++        for e in R.RecordFile(k, name, show(AT, COORD + name)).entries:
++            if not e.key:
++                continue
++            neg = spans_of(NOT_MEASURED, e.line)
++            if not neg:
++                continue
++            named = dict(names_of(e.line, e.key))
++            b = E_BASE.get(e.key)
++            if b is not None and b.line != e.line:
++                for x in names_of(b.line, e.key):
++                    named.setdefault(x, [])
++            figs = []
++            for x in sorted(named, key=lambda x: (x[0] == 'R', R.sort_key(x) if x[0] != 'R' else int(x[2:]))):
++                if x[0] == 'R':
++                    num = int(x[2:])
++                    a, z = L_BASE.get(num), L_AT.get(num)
++                    texts = [('claim now', z.claim if z else '')] + ([('claim at the base', a.claim)] if a and (not z or a.claim != z.claim) else [])
++                    label = 'R-%d (%s)' % (num, ROW_CHANGES[num].replace(' (', ': ').rstrip(')'))
++                else:
++                    texts = [('now', E_AT[x].line if x in E_AT else '')]
++                    label = x
++                for where, t in texts:
++                    fs = spans_of(FIGURE, t)
++                    if fs:
++                        figs.append('%s, %s: %s' % (label, where, ' | '.join(sentences_at(t, fs))))
++            if figs:
++                n += 1
++                out.append('- %s (%s:%d): %s' % (e.key, name, e.lineno, ' | '.join(sentences_at(e.line, neg))))
++                out += ['  - %s' % f for f in figs]
++    if not n:
++        out.append('None.')
++    return out
++
++
+ def describe(ents, rows):
+     parts = []
+     if ents:
+@@ -401,7 +470,7 @@ def queue_items(text):
+ 
+ 
+ def cites_md():
+-    out = ['<!-- The record-landing workflow\'s evidence of what names a changed entry or row: each other FACTS or POSITIONS entry, review-queue item and INDEX line, and each passage of the fortress-repo skill and line of its sources.md, at %s that names an entry or a gap-ledger row that %s..%s changed, and the skill\'s passages and the entries that share terms with a changed entry, linked or not, written by evidence.py. -->' % (AT, BASE, AT), '',
++    out = ['<!-- The record-landing workflow\'s evidence of what names a changed entry or row: each other FACTS or POSITIONS entry, review-queue item and INDEX line, and each passage of the fortress-repo skill and line of its sources.md, at %s that names an entry or a gap-ledger row that %s..%s changed, each changed entry that names another such entry or row now or at the base, each claim of no measurement beside the figures of what its entry names, and the skill\'s passages and the entries that share terms with a changed entry, linked or not, written by evidence.py. -->' % (AT, BASE, AT), '',
+            '# What names a changed entry or row', '',
+            'The changed entries are those of `entries.md`, the changed rows those of `rows.md`. PLAN.md\'s lines are in `plan.md`. '
+            'Each line below: the file and line, what it names, then each sentence that names it.', '']
+@@ -418,6 +487,32 @@ def cites_md():
+                 out.append('- %s (%s:%d) names %s: %s' % (e.key, name, e.lineno, describe(ents, rows), ' | '.join(sentences_at(e.line, spans))))
+     if not n_rec:
+         out.append('None.')
++    out += ['', '## The changed entries that name a changed entry or row, now or at the base', '',
++            'Each entry of `entries.md` that stands at %s and names another entry of `entries.md` or a row of `rows.md`, '
++            'with each row\'s change as `rows.md` gives it: first what it names now, with each sentence that names it; '
++            'then, after "at the base only", what its line at the base %s named and its line now does not, with the '
++            'sentence at the base. A name that the range cut, as a closed row\'s number, is the link to the claim that '
++            'the entry rested on.' % (AT, BASE), '']
++    n = 0
++    for k in CHANGED:
++        e, b = E_AT.get(k), E_BASE.get(k)
++        if e is None:
++            continue
++        now = names_of(e.line, k)
++        said = []
++        if now:
++            ents, rows = sorted({x for x in now if x[0] in 'FP'}, key=R.sort_key), sorted({int(x[2:]) for x in now if x[0] == 'R'})
++            said.append('names %s: %s' % (describe_rows(ents, rows), ' | '.join(sentences_at(e.line, [s for x in now for s in now[x]]))))
++        lost = {x: s for x, s in names_of(b.line, k).items() if x not in now} if b is not None else {}
++        if lost:
++            ents, rows = sorted({x for x in lost if x[0] in 'FP'}, key=R.sort_key), sorted({int(x[2:]) for x in lost if x[0] == 'R'})
++            said.append('at the base only, %s: %s' % (describe_rows(ents, rows), ' | '.join(sentences_at(b.line, [s for x in lost for s in lost[x]]))))
++        if said:
++            n += 1
++            out.append('- %s (%s:%d) %s' % (k, R.FILES[k[0]], e.lineno, '; '.join(said)))
++    if not n:
++        out.append('None.')
++    out += unmeasured()
+     out += ['', '## Review-queue items', '']
+     n = 0
+     for num, ln, sec, text in queue_items(show(AT, COORD + 'review-queue.md')):
+diff --git a/explorations/coordinator/tools/record-landing/sort.md b/explorations/coordinator/tools/record-landing/sort.md
+index 5809debdef..c6ad2fba6c 100644
+--- a/explorations/coordinator/tools/record-landing/sort.md
++++ b/explorations/coordinator/tools/record-landing/sort.md
+@@ -16,7 +16,7 @@ What does the record owe after this landing, change by change? A change is one t
+ 
+ ## Where the sources are
+ 
+-First run the command that your launch message gives. It is `prepare.sh`. It makes the worktree and writes the evidence into the run's folder. Its six files: `entries.md` (each entry that the batch added or changed, its lines at the base and now, its history blocks with who wrote each, and the report sections that it cites); `rows.md` (each row that the batch opened, closed, rewrote or noted); `cites.md` (each other entry, queue item and INDEX line that names a changed entry or row; each passage of the `fortress-repo` skill, and each line of the skill's `references/sources.md`, that names one, with each row's change; the skill's passages that share terms with a changed entry; and, in its last part, the entries that share terms with a changed entry, linked or not); `plan.md` (PLAN's headings, the lines that the batch added, the other lines that name a changed entry or row, the finished lines left in PLAN (`DONE`: a batch's line in the landed form, a line whose own review-queue item is settled, an empty heading of the parked lists), and the lines that look stale (`LOOK`: a list of items that disagrees with the queue, a review finding that a later commit names, a line whose rows the batch closed)); `checks.md` (the record's checks at the worktree's head); `sources.md` (the queries that print the review's routing part, its findings and its part for the curator, and the batch record's items for the curator and what it left for the coordinator). Read all six, and print every query of `sources.md`. The last part of `entries.md`, "The cited sections", is the entries writer's: open a section of it only where a change's ground turns on it.
++First run the command that your launch message gives. It is `prepare.sh`. It makes the worktree and writes the evidence into the run's folder. Its six files: `entries.md` (each entry that the batch added or changed, its lines at the base and now, its history blocks with who wrote each, and the report sections that it cites); `rows.md` (each row that the batch opened, closed, rewrote or noted); `cites.md` (each other entry, queue item and INDEX line that names a changed entry or row; each changed entry that names another changed entry or row, now or at the base; each sentence of such an entry that says that something is not measured, beside the figures of what it names; each passage of the `fortress-repo` skill, and each line of the skill's `references/sources.md`, that names one, with each row's change; the skill's passages that share terms with a changed entry; and, in its last part, the entries that share terms with a changed entry, linked or not); `plan.md` (PLAN's headings, the lines that the batch added, the other lines that name a changed entry or row, the finished lines left in PLAN (`DONE`: a batch's line in the landed form, a line whose own review-queue item is settled, an empty heading of the parked lists), and the lines that look stale (`LOOK`: a list of items that disagrees with the queue, a review finding that a later commit names, a line whose rows the batch closed)); `checks.md` (the record's checks at the worktree's head); `sources.md` (the queries that print the review's routing part, its findings and its part for the curator, and the batch record's items for the curator and what it left for the coordinator). Read all six, and print every query of `sources.md`. The last part of `entries.md`, "The cited sections", is the entries writer's: open a section of it only where a change's ground turns on it.
+ 
+ You read the record only through `explorations/coordinator/tools/facts-extract.sh`, `record.py` and `ledger.py`, run from the worktree: `cd WORKTREE && explorations/coordinator/tools/facts-extract.sh 'QUERY'`. The main tree, `/home/user/fortress`, can hold a later record than the worktree, so you read none of its record files. You write no entry: entries are written only through `record.py`, from the entries writer's file. Change no file but `owed.md`. Commit nothing.
+ 
+@@ -40,7 +40,9 @@ What decides a line:
+ - Each entry that the batch added or changed gets one change of kind "the pass", whatever else it gets. The rungs wrote it as a draft. Its home follows its subject. A claim that the entry's opening does not cover, so that a search by the claim's words would not lead to the entry, is another subject: it moves to the entry whose opening covers it, or to a new entry. An entry whose claims answer different questions and change apart gets the home "F-N split", or "F-N merged into F-M" where another entry owns its subject, never "the pass" with a remark that it holds several subjects. For a pass of weight low or none, say that the entry holds one subject.
+ - Weight none on a pass is a verdict, not a shortcut. Give it only when you say that the entry, on what it writes, keeps "What an entry is" (its one subject, its opening, its body's parts, its rows by number, no skill, its evidence and its kind), states nothing false against its ground, and holds no claim that changes no decision of the coordinator or a worker (its question 6, the curator's rule of 2026-12-03, 23:2x); and quote nothing that fails one of these. That its citations were checked, or that its wording is in the record's form, is no ground for weight none.
+ - For each entry that the batch added, say which entry it supersedes or refines, or that it is new. Search FACTS by its subject, linked or not: the last part of `cites.md`, then `facts-extract.sh 'WORDS'` and `'section:HEADING'`. Where another entry owns the subject, put the new fact in that entry: the change's home is "F-N merged into F-M". One home per thing: point to it from elsewhere rather than restate it.
+-- For each behaviour or figure that the batch changed, check every other entry that states it, linked or not, by the same search. Each entry that the landing made false gets a change of kind "made false".
++- For each behaviour or figure that the batch changed or measured, check every other entry that states it, or states that it is not measured, not run or not known, linked or not, by the same search, and by a search of FACTS's text, since the title queries read titles only: `git -C WORKTREE grep -n -i 'WORDS' -- explorations/coordinator/FACTS.md`. Each entry that the landing made false gets a change of kind "made false".
++- Read whole each entry that names a changed entry or row, or named one at the base (`cites.md`'s parts "Other entries" and "The changed entries that name a changed entry or row, now or at the base", and each pointer that a change of yours writes), against what that entry or row says now and a closed or rewritten row's claim at the base (`rows.md`). Judge it by the check of consistency of "What an entry is": entries on the same subject agree, or state their different scopes or their conflict. A claim that fails is made false, also where the batch changed only a citation in the entry: it gets a change of its own, since the pass on that entry judges the batch's change. In the line of each entry of the second part, name the entry or row that you read it against.
++- Each entry of `cites.md`'s part "The claims of no measurement beside a measurement" says that something is not measured, beside a figure of an entry or row that it names or named. A figure of the same cost in another program or loop measures the same thing. Unless the entry says beside its claim that the cost was measured elsewhere, and where, it is made false: a change of its own, of kind "made false", weight high, whose ground is the figure and its source. Give weight none only where the claim and the figure are about different costs, and name both.
+ - A clause that the batch or its review owes the record goes to the entry that owns its question, found by the same search, or to a new entry where none does. The entry that the review names is its home only when it owns that question.
+ - Check the skill in the same way. `cites.md` lists the passages of the `fortress-repo` skill to check: each passage that names a changed entry or row, each passage whose line in the skill's `references/sources.md` names one, and each passage that shares terms with a changed entry. Search the skill further by the subject's words: `git -C WORKTREE grep -n -w 'WORD' -- .claude/skills/fortress-repo/`. A passage is made false when it states what a changed entry or row no longer says, or teaches a defect whose row the range closed. Put each such passage in "For the coordinator" as a change of its own, one passage to a change: its home is the passage's path and line, as `.claude/skills/fortress-repo/references/tests-writing.md:30`, and its ground the words that are false and the entry or row that makes them false. Give it no other home. This holds for every bullet of "For the coordinator" that names a passage of the skill, whatever its kind: one passage a bullet. The skill writer's task takes each such change whole, so a change that names two passages, or a passage and another home, reaches it as one. A passage that stays true gets no line.
+ - Each `DONE` line that `plan.md` lists, a finished line left in PLAN, gets one change, its home a PLAN line moved to PLAN-history, its kind from the `DONE` line's: the batch's line in the landed form and its planned line, built; a line whose own queue item is settled, answered or stale, by what settled the item; an empty heading under "Off the path, parked", stale. None of them gets weight none: `plan-moves.py` fails each one left. Each line that `plan.md` lists as looking stale (`LOOK`) gets one change: stale, built or answered, with its ground, or weight none with the reason that it stays.
+diff --git a/explorations/coordinator/tools/record-landing/test_evidence.py b/explorations/coordinator/tools/record-landing/test_evidence.py
+index 7b667aeda5..857ac418d8 100755
+--- a/explorations/coordinator/tools/record-landing/test_evidence.py
++++ b/explorations/coordinator/tools/record-landing/test_evidence.py
+@@ -30,7 +30,7 @@ def row(num, claim, status):
+ 
+ def ledger(status5, claim6):
+     return ('# The gap ledger (made up for this test)\n\n## 1. Syntax: made up\n\n' + HEAD
+-            + row(5, 'a nested subscript fails under walk', status5)
++            + row(5, 'a nested subscript fails under walk, at 1 to 2 ns a check and 64 % of a loop', status5)
+             + row(6, claim6, 'NEGATIVE-VERIFIED')
+             + row(50, 'a row that no commit changes', 'NEGATIVE-VERIFIED')
+             + row(55, 'another row that no commit changes', 'NEGATIVE-VERIFIED'))
+@@ -93,7 +93,7 @@ class EvidenceTest(unittest.TestCase):
+             cls.put(rel, '# Made up for this test\n\n## Part 4\n\nNothing.\n')
+         cls.git('init', '-q')
+         cls.commit('base', {
+-            'explorations/coordinator/FACTS.md': facts('It boxes each number.'),
++            'explorations/coordinator/FACTS.md': facts('It boxes each number, and pays the check of R-5 at each access.'),
+             'explorations/coordinator/POSITIONS.md': POSITIONS,
+             'explorations/coordinator/FACTS-history.md': '# FACTS history (made up for this test)\n',
+             'explorations/coordinator/POSITIONS-history.md': '# POSITIONS history (made up for this test)\n',
+@@ -106,9 +106,9 @@ class EvidenceTest(unittest.TestCase):
+             SKILL + 'references/sources.md': SOURCES,
+         })
+         cls.base = cls.head()
+-        # The landing changes F-2 and closes R-5; after it, the landing's own steps rewrite R-6's claim.
++        # The landing changes F-2, cutting its R-5, and closes R-5; after it, the landing's own steps rewrite R-6's claim.
+         cls.commit('landing', {
+-            'explorations/coordinator/FACTS.md': facts('It boxes each number, also inside a specialised class.'),
++            'explorations/coordinator/FACTS.md': facts('It boxes each number, also inside a specialised class. No share of its time is measured.'),
+             'explorations/fortress-gap-ledger.md': ledger('FIXED', 'a reduction cannot be an operand'),
+         })
+         cls.landing = cls.head()
+@@ -167,6 +167,23 @@ class EvidenceTest(unittest.TestCase):
+         self.assertNotIn('F-20', other)                                            # R-50 and R-55 are not R-5
+         self.assertNotRegex(other, r'(?m)^- P-1 ')                                  # F-20 is not F-2
+ 
++    # ---- the changed entries that name a changed entry or row, now or at the base
++
++    def test_changed_entry_keeps_the_row_it_named_at_the_base(self):
++        part = section(self.cites, 'The changed entries that name a changed entry or row')
++        self.assertIsNotNone(part, 'no section of the changed entries in cites.md:\n' + self.cites)
++        # F-2 named R-5 at the base; the landing cut the name and closed the row: the link to the claim it rested on
++        self.assertRegex(part, r'(?m)^- F-2 \(FACTS\.md:\d+\) at the base only, R-5 \(closed as FIXED\): .*It boxes each number, and pays the check of R-5 at each access\.')
++        self.assertNotRegex(part, r'(?m)^- F-1 ')                                    # F-1 is not changed: "Other entries" holds it
++
++    def test_claim_of_no_measurement_beside_the_figure_it_named(self):
++        part = section(self.cites, 'The claims of no measurement beside a measurement')
++        self.assertIsNotNone(part, 'no section of the claims of no measurement in cites.md:\n' + self.cites)
++        # F-2 says that its time is not measured; R-5, which it named at the base, holds a figure of the same check
++        self.assertRegex(part, r'(?m)^- F-2 \(FACTS\.md:\d+\): .*No share of its time is measured\.$')
++        self.assertRegex(part, r'(?m)^  - R-5 \(closed as FIXED\), claim now: .*1 to 2 ns a check and 64 % of a loop')
++        self.assertNotRegex(part, r'(?m)^- F-(1|20) ')                               # no claim of no measurement
++
+     # ---- the skill's passages
+ 
+     def test_skill_passages_name_changed_entries_and_rows(self):
