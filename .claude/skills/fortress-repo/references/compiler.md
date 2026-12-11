@@ -20,7 +20,7 @@ After the phases, each path has its own code for these:
 
 - Values: walk's `interpreter/evaluator/values/` (`FInt`, `FFloat`), and the compiled `compiler/runtimeValues/` (`FZZ32`, `FRR64`), payload classes, which hold the JVM value, as `FRR64` holds a `double`. The classes of the number objects of both compiled libraries, the prelude and the one library, extend them, and under the one library so do those of `Boolean`, `Char` and `FlatString`.
 - Number natives: walk's glue classes, in `interpreter/glue/prim/` (`ZZ32.java`, `ZZ64.java`).
-- Dispatch: walk searches at run time, in `OverloadedFunction`. The compiled path calls a dispatch method that `OverloadSet` generates. A compiled class gets a dispatch method only for a name that its type declares, and inherits code only from its first supertrait. If a later supertrait brings a narrower overload of an inherited name, the compiled path runs the wider body. Walk runs the narrower (F-490, ledger R-1457).
+- Dispatch: walk searches at run time, in `OverloadedFunction`. The compiled path calls a dispatch method that `OverloadSet` generates. A compiled class extends the class of the first type in its `extends` clause. The code generator writes the methods of the later supertraits into it, so a method that only a later supertrait declares runs (F-372). But the class gets a dispatch method only for a name that its own type declares. If a later supertrait brings a more specific overload of an inherited name, the compiled path runs the less specific body. Walk runs the more specific one (F-490, ledger R-1457).
 - The run: `fortress run` starts a second JVM (`bin/run`), which never enters `Shell.java`.
 
 Both paths run the helpers, the public static methods of classes under `nativeHelpers/`.
@@ -162,6 +162,7 @@ The wrapper generator writes the Fortress wrappers of each Java class that an `i
 - Until the switch-over, a matrix type at a declared return type, as `RR64[n,n]`, crashes the checker: 'Not in the trait table: CompilerLibrary.Array2' (ledger R-1087).
 - An api and the component that implements it must have the same name. If there is none, the link fails ("Could not find an implementation for API"), and the run dies with `NoClassDefFoundError`.
 - The compiled dispatch ignores the contravariance of a parameter of arrow type. The property `fortress.disable.contravariance` is true by default, so `OverloadSet` passes no variance. If a compiled call with function arguments picks another declaration than walk does, look here first.
+- The compiled path dispatches no overload that comes through a later supertrait ("What the two paths share", "Dispatch").
 
 ## The checker's gaps
 

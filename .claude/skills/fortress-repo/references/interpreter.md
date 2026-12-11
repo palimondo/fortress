@@ -176,13 +176,15 @@ A helper runs on both paths, so it raises an exception as compiled code does: `t
 
 ## The model program
 
-MicroGPT runs only under walk, by hand, never in the gate. Check the model when your brief asks for it: run your tree's `explorations/coordinator/tools/mg-run.sh <work-dir> <label> [threads]`. `<work-dir>` is a folder under your tree's `tmp/`, and `threads` sets `FORTRESS_THREADS`, 1 by default. The script runs the three quick checks one after another. As each check ends, the script prints a line with its time and host, beside the last landing's line for that check. It gives the ratio of the two times only if both lines name the same CPU model and thread count. The three checks can take longer than the Bash tool's 120 s (`session.md`, "The Bash tool and waits"). Give the script's Bash call a `timeout` of 300000 ms.
+MicroGPT runs only under walk, by hand, never in the gate. Check the model when your brief asks for it: run your tree's `explorations/coordinator/tools/mg-run.sh <work-dir> <label> [threads]`. `<work-dir>` is a folder under your tree's `tmp/`, and `threads` sets `FORTRESS_THREADS`, 1 by default. The script runs the three quick checks one after another. Together they can take longer than the Bash tool's 120 s (`session.md`, "The Bash tool and waits"). For the quick checks, give the script's Bash call a `timeout` of 300000 ms.
 
 - `MicroGptFlatQuick.fss` compares C4 with the reference values.
 - `MicroGptAplQuick.fss` compares the APL program with the reference values.
 - `MicroGptQuick.fss` compares C5 with C4, which it runs on the same inputs in the same run, and with the reference values.
 
-Each check starts from an empty private cache and writes `<work-dir>/<name>.txt`. A check passed if its `VERDICT:` line ends with `-- ALL PASS` and its last line starts with `rc=0`. The script exits 0 only if all three checks passed.
+Each check starts from an empty private cache and writes `<work-dir>/<name>.txt`. A check passed if its `VERDICT:` line ends with `-- ALL PASS` and its last line starts with `rc=0`. The script exits 0 only if all three checks passed. Read only these verdicts.
 
-- Add the word `full` only if your brief asks for it. For C4 and the APL program, it runs `MicroGptFlatCheck.fss` and `MicroGptAplCheck.fss`. C5 has no full check, so the script runs `MicroGptQuick.fss`. The script stops each check after 90 minutes.
+That last line is the check's time line. The last landing's line is the time line of the same check that the last landing's gate recorded. The time line gives the check's time and host beside it. Each landing compares the two to check P-30. Two hosts of one CPU model can differ in speed (the `cloud-container` skill, its machine part), so their ratio shows a regression only roughly. The script gives the ratio only if both lines name the same CPU model and thread count.
+
+- Add the word `full` only if your brief asks for it. For C4 and the APL program, it runs `MicroGptFlatCheck.fss` and `MicroGptAplCheck.fss`. C5 has no full check, so the script runs `MicroGptQuick.fss`. The script stops each check after 90 minutes. A full run takes far longer than the quick checks: run it as `session.md`, "Long commands", says.
 - If you change a line of the model, put the change in your report as a diff.
