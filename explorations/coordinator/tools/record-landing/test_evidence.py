@@ -30,7 +30,7 @@ def row(num, claim, status):
 
 def ledger(status5, claim6):
     return ('# The gap ledger (made up for this test)\n\n## 1. Syntax: made up\n\n' + HEAD
-            + row(5, 'a nested subscript fails under walk', status5)
+            + row(5, 'a nested subscript fails under walk, at 1 to 2 ns a check and 64 % of a loop', status5)
             + row(6, claim6, 'NEGATIVE-VERIFIED')
             + row(50, 'a row that no commit changes', 'NEGATIVE-VERIFIED')
             + row(55, 'another row that no commit changes', 'NEGATIVE-VERIFIED'))
@@ -93,7 +93,7 @@ class EvidenceTest(unittest.TestCase):
             cls.put(rel, '# Made up for this test\n\n## Part 4\n\nNothing.\n')
         cls.git('init', '-q')
         cls.commit('base', {
-            'explorations/coordinator/FACTS.md': facts('It boxes each number.'),
+            'explorations/coordinator/FACTS.md': facts('It boxes each number, and pays the check of R-5 at each access.'),
             'explorations/coordinator/POSITIONS.md': POSITIONS,
             'explorations/coordinator/FACTS-history.md': '# FACTS history (made up for this test)\n',
             'explorations/coordinator/POSITIONS-history.md': '# POSITIONS history (made up for this test)\n',
@@ -106,9 +106,9 @@ class EvidenceTest(unittest.TestCase):
             SKILL + 'references/sources.md': SOURCES,
         })
         cls.base = cls.head()
-        # The landing changes F-2 and closes R-5; after it, the landing's own steps rewrite R-6's claim.
+        # The landing changes F-2, cutting its R-5, and closes R-5; after it, the landing's own steps rewrite R-6's claim.
         cls.commit('landing', {
-            'explorations/coordinator/FACTS.md': facts('It boxes each number, also inside a specialised class.'),
+            'explorations/coordinator/FACTS.md': facts('It boxes each number, also inside a specialised class. No share of its time is measured.'),
             'explorations/fortress-gap-ledger.md': ledger('FIXED', 'a reduction cannot be an operand'),
         })
         cls.landing = cls.head()
@@ -166,6 +166,23 @@ class EvidenceTest(unittest.TestCase):
         self.assertRegex(other, r'(?m)^- F-1 \(FACTS\.md:\d+\) names R-5: ')      # R-5, closed at the landing
         self.assertNotIn('F-20', other)                                            # R-50 and R-55 are not R-5
         self.assertNotRegex(other, r'(?m)^- P-1 ')                                  # F-20 is not F-2
+
+    # ---- the changed entries that name a changed entry or row, now or at the base
+
+    def test_changed_entry_keeps_the_row_it_named_at_the_base(self):
+        part = section(self.cites, 'The changed entries that name a changed entry or row')
+        self.assertIsNotNone(part, 'no section of the changed entries in cites.md:\n' + self.cites)
+        # F-2 named R-5 at the base; the landing cut the name and closed the row: the link to the claim it rested on
+        self.assertRegex(part, r'(?m)^- F-2 \(FACTS\.md:\d+\) at the base only, R-5 \(closed as FIXED\): .*It boxes each number, and pays the check of R-5 at each access\.')
+        self.assertNotRegex(part, r'(?m)^- F-1 ')                                    # F-1 is not changed: "Other entries" holds it
+
+    def test_claim_of_no_measurement_beside_the_figure_it_named(self):
+        part = section(self.cites, 'The claims of no measurement beside a measurement')
+        self.assertIsNotNone(part, 'no section of the claims of no measurement in cites.md:\n' + self.cites)
+        # F-2 says that its time is not measured; R-5, which it named at the base, holds a figure of the same check
+        self.assertRegex(part, r'(?m)^- F-2 \(FACTS\.md:\d+\): .*No share of its time is measured\.$')
+        self.assertRegex(part, r'(?m)^  - R-5 \(closed as FIXED\), claim now: .*1 to 2 ns a check and 64 % of a loop')
+        self.assertNotRegex(part, r'(?m)^- F-(1|20) ')                               # no claim of no measurement
 
     # ---- the skill's passages
 

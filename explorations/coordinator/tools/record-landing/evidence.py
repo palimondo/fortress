@@ -14,11 +14,15 @@ plan.md's stale list is cut:
                sections that it cites, each printed once at the end and cut at SECTION_BYTES
   rows.md      each gap-ledger row that the range opened, closed, rewrote or noted, with its claim
   cites.md     each other entry, review-queue item and INDEX line that names a changed entry or row, with
-               its file, its line and the sentence that names it; each passage of the fortress-repo skill
-               (a line of SKILL.md or of a part under references/) and each line of its references/sources.md
-               that names one, with each row's change; then, linked or not, the skill's passages and the
-               entries that share terms with each changed entry (code spans and rows), for the sort's search
-               by subject, the entries last
+               its file, its line and the sentence that names it; each changed entry that names another changed
+               entry or row, now or at the base, with the sentence that names it, the base's for a name that the
+               range cut from it, as a closed row's number: the link to the claim that it rested on; each sentence
+               of an entry that names a changed entry or row, now or at the base, that says that something is not
+               measured, beside the sentences with a figure of what it names, a row's claim at the base too; each
+               passage of the fortress-repo skill (a line of SKILL.md or of a part under references/) and each line
+               of its references/sources.md that names one, with each row's change; then, linked or not, the
+               skill's passages and the entries that share terms with each changed entry (code spans and rows),
+               for the sort's search by subject, the entries last
   plan.md      PLAN.md's headings, the PLAN lines that the batch added, the other PLAN lines that name
                a changed entry or row, and the lines that look stale at AT: plan-moves.py --stale-at AT, each
                line whose own review-queue item is settled, each list of items that disagrees with the
@@ -370,6 +374,71 @@ def names(text):
     return sorted({k for k, _ in ents}, key=R.sort_key), sorted({n for n, _ in rows}), [s for _, s in ents] + [s for _, s in rows]
 
 
+def names_of(text, own):
+    """{'F-N', 'P-N' or 'R-N': [its spans]} for each changed entry other than own, and each changed row, that text names."""
+    out = collections.defaultdict(list)
+    for k, s in entries_named(text, KEYS):
+        if k != own:
+            out[k].append(s)
+    for num, s in rows_named(text):
+        if num in ROWSET:
+            out['R-%d' % num].append(s)
+    return out
+
+
+NOT_MEASURED = re.compile(r'\b(?:no|not|never|nor)\b(?:[^.;:]|\.(?=\d)){0,60}?\b(?:measured|timed|profiled)\b|\bun(?:measured|timed)\b', re.I)
+FIGURE = re.compile(r'\d[\d.,]*(?: to \d[\d.,]*)?\s?(?:%|ns\b|µs\b|ms\b|s\b|seconds?\b|times\b|×)')
+
+
+def spans_of(rx, text):
+    return [m.span() for m in rx.finditer(text)]
+
+
+def unmeasured():
+    """cites.md's part on each sentence that says that something is not measured, in an entry that names a changed
+    entry or row now or at the base, beside the figures of each entry or row that it names: its line now, and for
+    a row its claim now and at the base."""
+    out = ['', '## The claims of no measurement beside a measurement', '',
+           'Each sentence that says that something is not measured or not timed, of an entry at %s that names a changed '
+           'entry or row now or named one at the base %s, then, for each such entry or row that holds a figure (a number '
+           'with %%, ns, ms, s or times), its sentences with a figure: an entry\'s line now, a row\'s claim now and at the '
+           'base. A figure of a closed row\'s claim leaves the live record with the claim.' % (AT, BASE), '']
+    n = 0
+    for k, name in R.FILES.items():
+        for e in R.RecordFile(k, name, show(AT, COORD + name)).entries:
+            if not e.key:
+                continue
+            neg = spans_of(NOT_MEASURED, e.line)
+            if not neg:
+                continue
+            named = dict(names_of(e.line, e.key))
+            b = E_BASE.get(e.key)
+            if b is not None and b.line != e.line:
+                for x in names_of(b.line, e.key):
+                    named.setdefault(x, [])
+            figs = []
+            for x in sorted(named, key=lambda x: (x[0] == 'R', R.sort_key(x) if x[0] != 'R' else int(x[2:]))):
+                if x[0] == 'R':
+                    num = int(x[2:])
+                    a, z = L_BASE.get(num), L_AT.get(num)
+                    texts = [('claim now', z.claim if z else '')] + ([('claim at the base', a.claim)] if a and (not z or a.claim != z.claim) else [])
+                    label = 'R-%d (%s)' % (num, ROW_CHANGES[num].replace(' (', ': ').rstrip(')'))
+                else:
+                    texts = [('now', E_AT[x].line if x in E_AT else '')]
+                    label = x
+                for where, t in texts:
+                    fs = spans_of(FIGURE, t)
+                    if fs:
+                        figs.append('%s, %s: %s' % (label, where, ' | '.join(sentences_at(t, fs))))
+            if figs:
+                n += 1
+                out.append('- %s (%s:%d): %s' % (e.key, name, e.lineno, ' | '.join(sentences_at(e.line, neg))))
+                out += ['  - %s' % f for f in figs]
+    if not n:
+        out.append('None.')
+    return out
+
+
 def describe(ents, rows):
     parts = []
     if ents:
@@ -401,7 +470,7 @@ def queue_items(text):
 
 
 def cites_md():
-    out = ['<!-- The record-landing workflow\'s evidence of what names a changed entry or row: each other FACTS or POSITIONS entry, review-queue item and INDEX line, and each passage of the fortress-repo skill and line of its sources.md, at %s that names an entry or a gap-ledger row that %s..%s changed, and the skill\'s passages and the entries that share terms with a changed entry, linked or not, written by evidence.py. -->' % (AT, BASE, AT), '',
+    out = ['<!-- The record-landing workflow\'s evidence of what names a changed entry or row: each other FACTS or POSITIONS entry, review-queue item and INDEX line, and each passage of the fortress-repo skill and line of its sources.md, at %s that names an entry or a gap-ledger row that %s..%s changed, each changed entry that names another such entry or row now or at the base, each claim of no measurement beside the figures of what its entry names, and the skill\'s passages and the entries that share terms with a changed entry, linked or not, written by evidence.py. -->' % (AT, BASE, AT), '',
            '# What names a changed entry or row', '',
            'The changed entries are those of `entries.md`, the changed rows those of `rows.md`. PLAN.md\'s lines are in `plan.md`. '
            'Each line below: the file and line, what it names, then each sentence that names it.', '']
@@ -418,6 +487,32 @@ def cites_md():
                 out.append('- %s (%s:%d) names %s: %s' % (e.key, name, e.lineno, describe(ents, rows), ' | '.join(sentences_at(e.line, spans))))
     if not n_rec:
         out.append('None.')
+    out += ['', '## The changed entries that name a changed entry or row, now or at the base', '',
+            'Each entry of `entries.md` that stands at %s and names another entry of `entries.md` or a row of `rows.md`, '
+            'with each row\'s change as `rows.md` gives it: first what it names now, with each sentence that names it; '
+            'then, after "at the base only", what its line at the base %s named and its line now does not, with the '
+            'sentence at the base. A name that the range cut, as a closed row\'s number, is the link to the claim that '
+            'the entry rested on.' % (AT, BASE), '']
+    n = 0
+    for k in CHANGED:
+        e, b = E_AT.get(k), E_BASE.get(k)
+        if e is None:
+            continue
+        now = names_of(e.line, k)
+        said = []
+        if now:
+            ents, rows = sorted({x for x in now if x[0] in 'FP'}, key=R.sort_key), sorted({int(x[2:]) for x in now if x[0] == 'R'})
+            said.append('names %s: %s' % (describe_rows(ents, rows), ' | '.join(sentences_at(e.line, [s for x in now for s in now[x]]))))
+        lost = {x: s for x, s in names_of(b.line, k).items() if x not in now} if b is not None else {}
+        if lost:
+            ents, rows = sorted({x for x in lost if x[0] in 'FP'}, key=R.sort_key), sorted({int(x[2:]) for x in lost if x[0] == 'R'})
+            said.append('at the base only, %s: %s' % (describe_rows(ents, rows), ' | '.join(sentences_at(b.line, [s for x in lost for s in lost[x]]))))
+        if said:
+            n += 1
+            out.append('- %s (%s:%d) %s' % (k, R.FILES[k[0]], e.lineno, '; '.join(said)))
+    if not n:
+        out.append('None.')
+    out += unmeasured()
     out += ['', '## Review-queue items', '']
     n = 0
     for num, ln, sec, text in queue_items(show(AT, COORD + 'review-queue.md')):
