@@ -7,7 +7,6 @@
    and String.split is not a tokenizer (R-141). *)
 component FlatData
 export FlatData
-import FlatArrays.{...}
 import File.{...}
 
 (* decimal digits, optional '.', optional e/E exponent; leading '-' or '¯' *)
@@ -42,7 +41,7 @@ parseFloat(s: String): RR64 = do
   end
 
 (* the space-separated numbers of a line, into out[off..]; returns how many *)
-parseRow[\nat s\](line: String, out: Vector[\RR64,s\], off: ZZ32): ZZ32 = do
+parseRow(line: String, out: Array[\RR64,ZZ32\], off: ZZ32): ZZ32 = do
     n = |line|
     i: ZZ32 := 0
     k: ZZ32 := 0
@@ -60,9 +59,9 @@ parseRow[\nat s\](line: String, out: Vector[\RR64,s\], off: ZZ32): ZZ32 = do
   end
 (* the numbers of a line as a vector (two scans: count, then fill) *)
 numbersOf(line: String): Array[\RR64,ZZ32\] = do
-    cnt = parseRow(line, zeros(|line|), 0)
-    out = zeros(cnt)
-    parseRow(line, out, 0)
+    cnt = parseRow(line, array[\RR64\](|line|), 0)
+    out = array[\RR64\](cnt)
+    ignore(parseRow(line, out, 0))
     out
   end
 (* the lines of a file, up to the first empty one *)
@@ -81,45 +80,45 @@ readLines(path: String): Array[\String,ZZ32\] = do
 (* one number per line *)
 readVector(path: String, n: ZZ32): Array[\RR64,ZZ32\] = do
     f = FileReadStream(path)
-    v = zeros(n)
+    v = array[\RR64\](n)
     for i <- seq(0#n) do v[i] := parseFloat(f.readLine()) end
     f.close()
     v
   end
 
 (* the weights: files name(0) .. name(count-1) under dir, every line's numbers
-   appended in order into one vector of `total` values -- the layout is the
-   caller's table, the loader only concatenates *)
-loadParams(dir: String, name: ZZ32 -> String, count: ZZ32, total: ZZ32): Array[\RR64,ZZ32\] = do
-    p = zeros(total)
+   appended in order into one vector of s values -- the layout is the
+   caller's, the loader only concatenates *)
+loadParams[\nat s\](dir: String, name: ZZ32 -> String, count: ZZ32): Vector[\RR64,s\] = do
+    p = vector[\RR64,s\]()
     off: ZZ32 := 0
     for i <- seq(0#count) do
         for line <- seq(readLines(dir "/" name(i) ".txt")) do off += parseRow(line, p, off) end
     end
-    if off =/= total then fail("loaded " off " numbers, the layout has " total) end
+    if off =/= s then fail("loaded " off " numbers, the layout has " s) end
     p
   end
 
 (* the corpus: one document per line, interned a..z; the token matrix has
-   width block+1, BOS before and after each document and in every unused
+   width blk+1, BOS before and after each document and in every unused
    slot, and a length per document (its characters plus the leading BOS) *)
-object Corpus(tokm: Array[\ZZ32,(ZZ32,ZZ32)\], len: Array[\ZZ32,ZZ32\], blk: ZZ32)
+object Corpus[\nat blk\](tokm: Array[\ZZ32,(ZZ32,ZZ32)\], len: Array[\ZZ32,ZZ32\])
     size(): ZZ32 = |len|
     length(d: ZZ32): ZZ32 = len[d]
     token(d: ZZ32, j: ZZ32): ZZ32 = tokm[d, j]
     (* the keys of a batch b of documents, one row per (document, position):
        the tokens at position + off, the positions, and the 0/1 validity mask *)
-    tokens(b: Array[\ZZ32,ZZ32\], off: ZZ32): Array[\ZZ32,ZZ32\] =
-        keys(|b| blk, fn (r: ZZ32): ZZ32 => tokm[b[r DIV blk], (r MOD blk) + off])
-    positions(b: Array[\ZZ32,ZZ32\]): Array[\ZZ32,ZZ32\] =
-        keys(|b| blk, fn (r: ZZ32): ZZ32 => r MOD blk)
-    valid(b: Array[\ZZ32,ZZ32\]): Array[\RR64,ZZ32\] =
-        vec(|b| blk, fn (r: ZZ32): RR64 => if (r MOD blk) < len[b[r DIV blk]] then 1.0 else 0.0 end)
+    tokens[\nat nb\](b: Vector[\ZZ32,nb\], off: ZZ32) =
+        tabulatedVector[\ZZ32,nb blk\](fn (r: ZZ32): ZZ32 => tokm[b[r DIV blk], (r MOD blk) + off])
+    positions[\nat nb\](b: Vector[\ZZ32,nb\]) =
+        tabulatedVector[\ZZ32,nb blk\](fn (r: ZZ32): ZZ32 => r MOD blk)
+    valid[\nat nb\](b: Vector[\ZZ32,nb\]) =
+        tabulatedVector[\RR64,nb blk\](fn (r: ZZ32): RR64 => if (r MOD blk) < len[b[r DIV blk]] then 1.0 else 0.0 end)
 end
-loadCorpus(path: String, blk: ZZ32, bos: ZZ32): Corpus = do
+loadCorpus[\nat blk\](path: String, bos: ZZ32): Corpus[\blk\] = do
     names = readLines(path)
     tokm = array[\ZZ32\](|names|, blk + 1).fill(bos)
     for d <- seq(0#|names|), j <- seq(0#|names[d]|) do tokm[d, 1 + j] := names[d][j].codePoint - 'a'.codePoint end
-    Corpus(tokm, keys(|names|, fn (d: ZZ32): ZZ32 => 1 + |names[d]|), blk)
+    Corpus[\blk\](tokm, array[\ZZ32\](|names|).tabulate(fn (d: ZZ32): ZZ32 => 1 + |names[d]|))
   end
 end
