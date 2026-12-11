@@ -1,5 +1,5 @@
 (* A numeral as the body of a function expression whose return type is declared converts to that type, as it does at a function's declared return type. *)
-component XXXNumeralAtFnExprReturnWalk
+component NumeralAtFnExprReturnWalk
 export Executable
 
 kind(x: Any): String = typecase x of
@@ -9,11 +9,17 @@ kind(x: Any): String = typecase x of
     else => "other"
   end
 
+object Digit(d: ZZ)
+    coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) = Digit(v)
+end
+
 run(): () = do
   c = fn (u: ZZ32): RR64 => 8
   d = fn (u: ZZ32): ZZ64 => 9
   assert(kind(c(0)), "RR64", "literals.tex, section \"Literals\": the numeral 8 at a function expression's declared return type RR64 is an RR64")
   assert(kind(d(0)), "ZZ64", "literals.tex, section \"Literals\": the numeral 9 at a function expression's declared return type ZZ64 is a ZZ64")
+  g = fn (u: ZZ32): Digit => 7
+  assert(g(0).d, big(7), "the numeral 7 at a function expression's declared return type Digit converts by Digit's coercion")
 end
 
 end

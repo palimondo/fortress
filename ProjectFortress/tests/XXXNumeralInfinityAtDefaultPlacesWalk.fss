@@ -1,0 +1,13 @@
+(* A folded constant with a radix point that rounds to an infinity at RR64, its default, is refused at a local binding of type Any and in a tuple bound without a type (literals.tex, section "Literals"). *)
+component XXXNumeralInfinityAtDefaultPlacesWalk
+export Executable
+
+wide: Any = do
+    x: Any = 1.5 TIMES 10^400
+    x
+end
+pair = (1.5 TIMES 10^400, 1)
+
+run(): () = println(wide, pair)
+
+end

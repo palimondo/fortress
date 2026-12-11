@@ -1,0 +1,9 @@
+(* A folded constant with a radix point that rounds to an infinity at RR64 is refused as the receiver of a dotted call. *)
+component NumeralFoldedInfinityAtReceiverWalk
+export Executable
+
+wide: String = (1.5 TIMES 10^400).asString
+
+run(): () = println(wide)
+
+end

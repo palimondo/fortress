@@ -1,0 +1,12 @@
+(* An array literal whose written whole list gives an axis a size other than the literal's is refused. *)
+component ArrayLiteralWholeStaticArgsSizeWalk
+export Executable
+
+first: RR64 = do
+    a = [[\RR64, 0, 4\] 1 2 3]
+    a[0]
+end
+
+run(): () = println(first)
+
+end

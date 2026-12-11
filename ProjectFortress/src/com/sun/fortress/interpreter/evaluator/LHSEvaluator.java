@@ -189,6 +189,21 @@ public class LHSEvaluator extends NodeAbstractVisitor<Voidoid> {
     }
 
     /**
+     * The sizes of the paste's axes, in the order of the array type's static
+     * arguments: its rows first, then its columns, then its planes.
+     */
+    public static int[] literalSizes(IUOTuple paste) {
+        int[] sizes = (int[]) paste.resultExtents().clone();
+        // Transpose first two indices because of row/column peculiarity
+        if (sizes.length > 1) {
+            int t = sizes[0];
+            sizes[0] = sizes[1];
+            sizes[1] = t;
+        }
+        return sizes;
+    }
+
+    /**
      * The library array of the paste's rank and extents, of the element
      * type elementType, with the paste's elements copied in.
      */
@@ -197,13 +212,7 @@ public class LHSEvaluator extends NodeAbstractVisitor<Voidoid> {
 
         // Find and invoke the generic factory arrayK[\ T, size1, ..., sizeK \] ()
         String genericName = WellKnownNames.arrayMaker(rank);
-        int[] natParams = (int[]) paste.resultExtents().clone();
-        // Transpose first two indices because of row/column peculiarity
-        if (natParams.length > 1) {
-            int t = natParams[0];
-            natParams[0] = natParams[1];
-            natParams[1] = t;
-        }
+        int[] natParams = literalSizes(paste);
         Environment wknInstantiationEnv = Driver.getFortressLibrary();
 
         Simple_fcn f = Glue.instantiateGenericConstructor(wknInstantiationEnv,

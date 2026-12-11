@@ -26,6 +26,7 @@ import com.sun.fortress.interpreter.evaluator.tasks.TupleTask;
 import com.sun.fortress.interpreter.evaluator.types.BottomType;
 import com.sun.fortress.interpreter.evaluator.types.FType;
 import com.sun.fortress.interpreter.evaluator.types.FTypeTuple;
+import com.sun.fortress.interpreter.evaluator.types.IntNat;
 import com.sun.fortress.interpreter.evaluator.values.*;
 import com.sun.fortress.interpreter.glue.Glue;
 import com.sun.fortress.nodes.*;
@@ -582,7 +583,7 @@ public class Evaluator extends EvaluatorBase<FValue> {
     private FValue forFieldRefCommon(FieldRef x, Name fld) throws FortressException, ProgramError {
         String fname = NodeUtil.nameString(fld);
         Expr obj = x.getObj();
-        FValue fobj = obj.accept(this);
+        FValue fobj = receiver(obj);
         FValue gv = fobj.getValue();
         try {
             if (gv instanceof Selectable) {
@@ -599,9 +600,25 @@ public class Evaluator extends EvaluatorBase<FValue> {
         }
     }
 
+    /**
+     * The value of a dotted call's receiver, obj: a numeral there is its
+     * default, as where no place fixes a type, and is refused where that
+     * rounds to an infinity (literals.tex, "Literals").
+     */
+    private FValue receiver(Expr obj) {
+        FValue v = obj.accept(this);
+        if (!Numerals.isNumeral(v)) return v;
+        try {
+            return Numerals.atDefault(v);
+        }
+        catch (FortressException ex) {
+            throw ex.setContext(obj, e);
+        }
+    }
+
     public FValue forMethodInvocation(MethodInvocation x) {
         Expr obj = x.getObj();
-        FValue self = obj.accept(this);
+        FValue self = receiver(obj);
         Expr arg = x.getArg();
         List<FValue> args = argList(arg.accept(this));
 
@@ -812,7 +829,7 @@ public class Evaluator extends EvaluatorBase<FValue> {
 
     /** Adds the numerals at e's result positions to out; false where one is not a numeral. */
     private static boolean numeralResults(Expr e, List<Expr> out) {
-        if (e instanceof IntLiteralExpr || e instanceof FloatLiteralExpr) {
+        if (e instanceof IntLiteralExpr || e instanceof FloatLiteralExpr || quotientNumbers(e) != null) {
             out.add(e);
             return true;
         }
@@ -952,13 +969,22 @@ public class Evaluator extends EvaluatorBase<FValue> {
      * null otherwise, where it is evaluated as written, a QQ.
      */
     private static FValue quotientAt(Expr e, FType t) {
+        java.math.BigInteger[] q = quotientNumbers(e);
+        return q == null ? null : Numerals.quotientAt(t, q[0], q[1]);
+    }
+
+    /**
+     * The numerator and denominator of e where e is a quotient of two
+     * integer numerals that the fold left as written, as 7/2; else null.
+     */
+    static java.math.BigInteger[] quotientNumbers(Expr e) {
         if (!(e instanceof OpExpr)) return null;
         OpExpr o = (OpExpr) e;
         IdOrOp op = o.getOp().getOriginalName();
         if (!(op instanceof Op) || !((Op) op).getText().equals("/") || o.getArgs().size() != 2) return null;
         Expr n = o.getArgs().get(0), d = o.getArgs().get(1);
         if (!(n instanceof IntLiteralExpr) || !(d instanceof IntLiteralExpr)) return null;
-        return Numerals.quotientAt(t, ((IntLiteralExpr) n).getIntVal(), ((IntLiteralExpr) d).getIntVal());
+        return new java.math.BigInteger[] { ((IntLiteralExpr) n).getIntVal(), ((IntLiteralExpr) d).getIntVal() };
     }
 
     /**
@@ -1046,16 +1072,42 @@ public class Evaluator extends EvaluatorBase<FValue> {
         paste.finish();
         List<StaticArg> sargs = x.getStaticArgs();
         if (sargs.isEmpty()) return paste;
-        // a written static argument is the literal's element type (aggregate.tex, "Array Expressions")
-        if (sargs.size() != 1 || !(sargs.get(0) instanceof TypeArg))
-            return error(x, e, errorMsg("An array literal's static argument is its element type alone, not ", sargs));
+        // the written static arguments are the literal's element type alone, or the array type's
+        // whole list, the element type and each axis's lower bound and size, which are the literal's
+        int rank = paste.resultRank();
+        if (sargs.size() != 1 && sargs.size() != 1 + 2 * rank || !(sargs.get(0) instanceof TypeArg))
+            return error(x, e, errorMsg("An array literal of rank ", rank, " takes 1 or ", 1 + 2 * rank,
+                                        " static arguments: its element type alone, or the array type's whole list,",
+                                        " the element type and each axis's lower bound and size; not ", sargs));
         FType elementType = EvalType.getFType(((TypeArg) sargs.get(0)).getTypeArg(), e);
+        if (sargs.size() > 1) {
+            int[] sizes = LHSEvaluator.literalSizes(paste);
+            EvalType et = new EvalType(e);
+            for (int k = 0; k < rank; k++) {
+                long lower = staticSize(sargs.get(1 + 2 * k), et, x);
+                long size = staticSize(sargs.get(2 + 2 * k), et, x);
+                if (lower != 0)
+                    return error(x, e, errorMsg("The static arguments ", sargs, " of an array literal give axis ", k,
+                                                " the lower bound ", lower, ", where a literal has 0"));
+                if (size != sizes[k])
+                    return error(x, e, errorMsg("The static arguments ", sargs, " of an array literal give axis ", k,
+                                                " the size ", size, ", where the literal has ", sizes[k]));
+            }
+        }
         try {
             return LHSEvaluator.libraryArrayAt(paste, elementType, x);
         }
         catch (UnificationError ue) {
             return error(x, e, errorMsg("Unification error: ", ue.getMessage()), ue);
         }
+    }
+
+    /** The number that the static argument a of the array literal x gives as a lower bound or a size. */
+    private long staticSize(StaticArg a, EvalType et, HasAt x) {
+        FType t = a instanceof IntArg ? et.forIntArg((IntArg) a) : null;
+        if (!(t instanceof IntNat))
+            return error(x, e, errorMsg("An array literal's static argument ", a, " is not a lower bound or a size"));
+        return ((IntNat) t).getValue();
     }
 
     public FValue for_RewriteObjectExprRef(_RewriteObjectExprRef x) {
@@ -1134,6 +1186,14 @@ public class Evaluator extends EvaluatorBase<FValue> {
      * is ever created.
      */
     public FValue forOpExpr(OpExpr x) {
+        java.math.BigInteger[] q = quotientNumbers(x);
+        if (q == null) return opExprValue(x);
+        // a quotient of integer numerals that the fold left converts as a numeral does
+        FValue known = Numerals.knownQuotient(x);
+        return known != null ? known : Numerals.quotient(x, q[0], q[1], opExprValue(x));
+    }
+
+    private FValue opExprValue(OpExpr x) {
         FunctionalRef ref = x.getOp();
 
         IdOrOp op = ref.getOriginalName();
@@ -1480,7 +1540,7 @@ public class Evaluator extends EvaluatorBase<FValue> {
             FieldRef fld_sel = (FieldRef) fcnExpr;
             Expr obj = fld_sel.getObj();
             Id fld = fld_sel.getField();
-            FValue fobj = obj.accept(this);
+            FValue fobj = receiver(obj);
             return juxtMemberSelection(x, fobj, fld, exprs);
 
         } else if (fcnExpr instanceof _RewriteFnRef) {
@@ -1492,7 +1552,7 @@ public class Evaluator extends EvaluatorBase<FValue> {
             List<StaticArg> args = rfr.getStaticArgs();
             if (fn instanceof FieldRef) {
                 FieldRef arf = (FieldRef) fn;
-                FValue fobj = arf.getObj().accept(this);
+                FValue fobj = receiver(arf.getObj());
                 return invokeGenericMethod(fobj, NodeUtil.nameString(fldName(arf)), args, evalInvocationArgs(exprs), x);
             } else if (fn instanceof VarRef) {
                 // FALL OUT TO REGULAR FUNCTION CASE!

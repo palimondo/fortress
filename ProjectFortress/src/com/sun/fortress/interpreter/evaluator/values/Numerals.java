@@ -3,6 +3,7 @@ package com.sun.fortress.interpreter.evaluator.values;
 import com.sun.fortress.exceptions.FortressException;
 import static com.sun.fortress.exceptions.ProgramError.error;
 import static com.sun.fortress.exceptions.ProgramError.errorMsg;
+import com.sun.fortress.compiler.WellKnownNames;
 import com.sun.fortress.interpreter.Driver;
 import com.sun.fortress.interpreter.evaluator.Environment;
 import com.sun.fortress.interpreter.evaluator.types.FType;
@@ -10,6 +11,7 @@ import com.sun.fortress.interpreter.evaluator.types.FTypeRange;
 import com.sun.fortress.interpreter.evaluator.types.FTypeTop;
 import com.sun.fortress.interpreter.evaluator.types.FTypeVoid;
 import com.sun.fortress.interpreter.evaluator.types.FTypeTuple;
+import com.sun.fortress.interpreter.evaluator.types.FTypeObject;
 import com.sun.fortress.interpreter.evaluator.types.BottomType;
 import com.sun.fortress.nativeHelpers.simpleDoubleArith;
 import com.sun.fortress.interpreter.evaluator.Evaluator;
@@ -120,6 +122,24 @@ public final class Numerals {
             this.number = false;
         }
 
+        /**
+         * A quotient num/den of two integer numerals that the fold leaves, den
+         * positive: a static constant whose exact value is its numerator over
+         * its denominator, and whose default is a QQ.
+         */
+        Site(BigInteger num, int den) {
+            this.digits = num.abs().toString().length();
+            this.fractionDigits = 0;
+            this.radix = 10;
+            this.digitValue = num.abs();
+            this.radixPoint = false;
+            this.kind = NumeralNumbers.Kind.STATIC;
+            this.signed = num;
+            this.number = false;
+            this.denomBase = den;
+            this.denomPower = 1;
+        }
+
         /** One of a numeral coercion's four numbers, the natural v: a static integer whose default is a ZZ. */
         Site(BigInteger v) {
             this.digits = v.toString().length();
@@ -191,6 +211,20 @@ public final class Numerals {
 
         FloatNumeral(double x, Site s) {
             super(x);
+            site = s;
+        }
+
+        public Site site() {
+            return site;
+        }
+    }
+
+    /** A quotient of integer numerals at its default, a QQ: a Ratio object that is its site's numeral. */
+    static final class QuotientNumeral extends FOrdinaryObject implements Numeral {
+        private final Site site;
+
+        QuotientNumeral(FOrdinaryObject ratio, Site s) {
+            super((FTypeObject) ratio.type(), ratio.getLexicalEnv(), ratio.getSelfEnv());
             site = s;
         }
 
@@ -278,6 +312,40 @@ public final class Numerals {
         }
     }
 
+    /** The value of the quotient x of two integer numerals that the fold leaves, once known; or null. */
+    public static FValue knownQuotient(Object x) {
+        synchronized (Numerals.class) {
+            Site s = sites.get(x);
+            return s == null ? null : s.value;
+        }
+    }
+
+    /**
+     * The value of the quotient x, num/den, of two integer numerals that the
+     * fold leaves, whose value at its default is ratio, a QQ: a constant that
+     * converts as a numeral does where a place fixes a number type, from its
+     * exact value, and is ratio elsewhere (literals.tex, "Literals").  ratio
+     * itself where it is not an object, or no int holds the denominator.
+     */
+    public static FValue quotient(Object x, BigInteger num, BigInteger den, FValue ratio) {
+        if (den.signum() < 0) {
+            num = num.negate();
+            den = den.negate();
+        }
+        FType qq = libraryType("QQ");
+        if (!(ratio instanceof FOrdinaryObject) || qq == null || !ratio.type().subtypeOf(qq) ||
+            den.signum() == 0 || den.compareTo(INT_MAX) > 0) return ratio;
+        synchronized (Numerals.class) {
+            Site s = sites.get(x);
+            if (s != null) return s.value;
+            s = new Site(num, den.intValue());
+            s.plain = ratio;
+            s.value = new QuotientNumeral((FOrdinaryObject) ratio, s);
+            sites.put(x, s);
+            return s.value;
+        }
+    }
+
     public static boolean isNumeral(FValue v) {
         return v instanceof Numeral;
     }
@@ -313,13 +381,22 @@ public final class Numerals {
         return v;
     }
 
-    /** The scalar elements of the paste p, row by row, into out; false where an element is an array. */
+    /**
+     * The elements of the paste p, row by row, into out: a scalar as it is,
+     * and for an element that is an array, which is pasted, a stand-in of its
+     * element type (aggregate.tex, "Array Expressions"); false where an
+     * array's element type is not known.
+     */
     private static boolean pasteElements(IUOTuple p, List<FValue> out) {
         for (FValue v : p.getVals()) {
             if (v instanceof IUOTuple) {
                 if (!pasteElements((IUOTuple) v, out)) return false;
             } else if (Glue.arrayRank(v) > 0) {
-                return false;
+                int rank = Glue.arrayRank(v);
+                FType et = rank <= 3 ? Glue.typeFromGeneric(v.type(), WellKnownNames.arrayTrait(rank),
+                                                            WellKnownNames.arrayElementTypeName) : null;
+                if (et == null) return false;
+                out.add(new DummyValue(et));
             } else out.add(v);
         }
         return true;
@@ -329,8 +406,8 @@ public final class Numerals {
      * An array literal's paste where no type fixes its element type: the
      * library array of the narrowest type that holds its elements (meet),
      * each numeral converted into it, or of their join where none is
-     * narrowest (aggregate.tex, "Array Expressions"); the paste itself where
-     * an element is an array, or the array cannot be built.
+     * narrowest (aggregate.tex, "Array Expressions"), an element that is an
+     * array pasted; the paste itself where the array cannot be built.
      */
     static FValue pasteDefault(IUOTuple p) {
         List<FValue> es = new ArrayList<FValue>();
@@ -373,19 +450,26 @@ public final class Numerals {
      * there, as a type parameter that numerals alone fix takes the
      * narrowest default of them all (inference.tex, "A Numeral Whose
      * Conversions Tie"); a place that fixes a type still converts it from
-     * its exact value.  v itself where results is null or v is not a
-     * numeral.
+     * its exact value.  A result that is neither literal is a quotient of
+     * integer numerals that the fold left, whose default is QQ.  v itself
+     * where results is null or v is not a numeral.
      */
     public static FValue atJoin(FValue v, List<? extends com.sun.fortress.nodes.Expr> results) {
         if (results == null || !(v instanceof Numeral)) return v;
-        Numeral widest = (Numeral) v;
+        int own = defaultRank((Numeral) v), widest = own;
+        Numeral wide = null;
         for (com.sun.fortress.nodes.Expr r : results) {
             FValue n = r instanceof IntLiteralExpr ? integer((IntLiteralExpr) r)
                        : r instanceof FloatLiteralExpr ? radixPoint((FloatLiteralExpr) r) : null;
-            if (n instanceof Numeral && defaultRank((Numeral) n) > defaultRank(widest)) widest = (Numeral) n;
+            int k = n instanceof Numeral ? defaultRank((Numeral) n) : QUOTIENT_RANK;
+            if (k > widest) {
+                widest = k;
+                wide = n instanceof Numeral ? (Numeral) n : null;
+            }
         }
-        if (widest == v) return v;
-        return atDefaultOf((Numeral) v, widest.site().plain.type());
+        if (widest == own) return v;
+        FType t = wide != null ? wide.site().plain.type() : libraryType("QQ");
+        return t == null ? v : atDefaultOf((Numeral) v, t);
     }
 
     /** The numeral v at the default type t of a wider numeral: its own site, its default converted exactly. */
@@ -402,6 +486,7 @@ public final class Numerals {
         if (p instanceof FFloat) c.value = new FloatNumeral(((FFloat) p).getFloat(), c);
         else if (p instanceof FLong) c.value = new LongNumeral(((FLong) p).getLong(), c);
         else if (p instanceof FBigNum) c.value = new BigNumeral(((FBigNum) p).getBigInteger(), c);
+        else if (p instanceof FOrdinaryObject) c.value = new QuotientNumeral((FOrdinaryObject) p, c);
         else return (FValue) v;
         synchronized (s) {
             s.redefaulted.put(t, c.value);
@@ -787,13 +872,30 @@ public final class Numerals {
         return plain(v);
     }
 
-    /** The rank of a numeral's default among ZZ32, ZZ64, ZZ and RR64, the order in which each holds the one before. */
+    /** The rank of a quotient's default, QQ, among the defaults (defaultRank). */
+    private static final int QUOTIENT_RANK = 3;
+
+    /**
+     * The rank of a numeral's default among ZZ32, ZZ64, ZZ, QQ and RR64, the
+     * order in which each holds the one before; an RR64 is narrowest where a
+     * numeral has a radix point.
+     */
     private static int defaultRank(Numeral v) {
         FValue p = v.site().plain;
         if (p instanceof FInt) return 0;
         if (p instanceof FLong) return 1;
         if (p instanceof FBigNum) return 2;
-        return 3;
+        if (v instanceof QuotientNumeral) return QUOTIENT_RANK;
+        return 4;
+    }
+
+    /** The type of a numeral's default: a quotient's is the trait QQ, whose values are Ratio objects. */
+    private static FType defaultType(Numeral v) {
+        if (v instanceof QuotientNumeral) {
+            FType qq = libraryType("QQ");
+            if (qq != null) return qq;
+        }
+        return v.site().plain.type();
     }
 
     /**
@@ -805,8 +907,9 @@ public final class Numerals {
      * RR64; beside a value that is not a numeral, the narrowest of the
      * types of those values and the types they coerce into that each of
      * them is or coerces into and into which each numeral converts from its
-     * exact value (P-74, P-173); of typed values alone, the narrowest of
-     * those types that each of them is or coerces into.  Null where vals
+     * exact value (P-74, P-173), and where such types tie, the numerals'
+     * default where it is one of them; of typed values alone, the narrowest
+     * of those types that each of them is or coerces into.  Null where vals
      * are empty, or where no type is narrowest; within is the environment
      * whose coercions also count.
      */
@@ -819,7 +922,7 @@ public final class Numerals {
             } else typed.add(v);
         }
         if (widest == null && typed.isEmpty()) return null;
-        if (typed.isEmpty()) return widest.site().plain.type();
+        if (typed.isEmpty()) return defaultType(widest);
         java.util.LinkedHashSet<FType> candidates = new java.util.LinkedHashSet<FType>();
         for (FValue v : typed) {
             // its supertypes too: a value of the library's QQ is a Ratio, whose trait QQ takes a numeral
@@ -854,7 +957,19 @@ public final class Numerals {
                 best = c;
             }
         }
-        return best;
+        if (best != null || widest == null) return best;
+        // A tie that a numeral makes reads it at its default: where the
+        // narrowest types that hold every value tie, and its default is one
+        // of them, they meet there (inference.tex, "A Numeral Whose
+        // Conversions Tie"): [k 2.5] for k: ZZ32 at RR64, of QQ and RR64.
+        FType d = defaultType(widest);
+        if (!admitted.contains(d)) return null;
+        for (FType c : admitted) {
+            boolean below = c != d && (c.subtypeOf(d) || Coercions.convertsInto(c, d));
+            boolean above = d.subtypeOf(c) || Coercions.convertsInto(d, c);
+            if (below && !above) return null;
+        }
+        return d;
     }
 
     /**

@@ -1,0 +1,12 @@
+(* An array literal whose written whole list gives an axis a lower bound other than 0 is refused. *)
+component ArrayLiteralWholeStaticArgsLowerWalk
+export Executable
+
+first: RR64 = do
+    a = [[\RR64, 1, 3\] 1 2 3]
+    a[0]
+end
+
+run(): () = println(first)
+
+end

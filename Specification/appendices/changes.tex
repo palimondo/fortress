@@ -5787,12 +5787,7 @@ where the compiled type checker refuses such a size written as a static
 argument of a generic function of the component's own that is not overloaded,
 and the compiled path raises \TYP{IntegerOverflow} where the value is made in
 every other case, also where the type checker knows the size, which the
-revival decided on 8~December 2026 to refuse statically (row~1408); the
-interpreter leaves
-a numeral that is the body of a function expression with a declared return
-type at its default, so \EXP{\KWD{fn}\;(u\COLON\mathbb{Z}32)\COLON\mathbb{R}64
-\Rightarrow 8} answers the \EXP{\mathbb{Z}32} 8, where the compiled path
-answers the \EXP{\mathbb{R}64} (row~1384); and both
+revival decided on 8~December 2026 to refuse statically (row~1408); and both
 leave an expression of numerals alone
 as written where the form of its result needs a prefix \EXP{-} or a \EXP{/}
 that its component writes nowhere (row~956).
@@ -7225,15 +7220,13 @@ that stands at a place whose declared type is an array type on the interpreter;
 the code
 generator compiles no array expression yet (row~1245 of the revival's gap
 ledger), so the compiled path's departures are of its type checker alone.
-The interpreter builds an array expression of a typed value beside a numeral
-that does not convert into the value's type at the join of their types, as
-\EXP{[k\;2.5]} for \EXP{k\COLON\mathbb{Z}32} at \TYP{Number}, where the text
-gives \EXP{\mathbb{R}64} (row~1413), and one of values none of whose types is
+The interpreter builds an array expression of values none of whose types is
 narrowest at the join of their types, where the text gives their union, since
 its arrays are instantiated at a named type (row~1414).
-It stops on an array expression without a declared type whose elements are
-arrays, which the text pastes, ``Can't infer element type for array
-construction'' (row~1412).
+It builds an array expression whose rows are one-dimensional arrays, as
+\EXP{[u;\;v]}, or of one column, as \EXP{[1;\;2;\;3]}, as one vector, with or
+without a declared type, where the text gives rows, and it stops on one whose
+rows paste an array beside a scalar, as \EXP{[u\;5;\;v\;6]} (row~1450).
 The compiled type checker types an array expression of typed values alone at
 the narrowest type into which they convert, as \EXP{[k\;l]} for
 \EXP{k\COLON\mathbb{Z}32} and \EXP{l\COLON\mathbb{Z}64} at
