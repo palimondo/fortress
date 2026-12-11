@@ -1,4 +1,4 @@
-component XXXNumberTimesArrayBesideGenericVectorWalk
+component NumberTimesArrayBesideGenericVectorWalk
 export Executable
 
 (*) Under walk, a number-by-array product at RR64 beside a number-by-vector product generic in the element type is refused at load, since the two overlap at RR64, neither is more specific and no declaration covers their meet (advanced/overloading.tex, section "Declarations with Static Parameters").
