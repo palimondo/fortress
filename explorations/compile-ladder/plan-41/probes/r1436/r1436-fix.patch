@@ -1,0 +1,179 @@
+diff --git a/ProjectFortress/compiler_tests/GenericObjectFunctionalMethodCompiled.fss b/ProjectFortress/compiler_tests/GenericObjectFunctionalMethodCompiled.fss
+index f5cb1805bb..fe24c4fa37 100644
+--- a/ProjectFortress/compiler_tests/GenericObjectFunctionalMethodCompiled.fss
++++ b/ProjectFortress/compiler_tests/GenericObjectFunctionalMethodCompiled.fss
+@@ -1,4 +1,4 @@
+-(* A generic object's own generic functional method, by name and as an operator, runs at the receiver's instance of the object's static parameters. *)
++(* A generic object's own generic functional method, by name and as an operator, runs at the receiver's instance of the object's static parameters, also where the call's static argument names one of them. *)
+ component GenericObjectFunctionalMethodCompiled
+ export Executable
+ 
+@@ -7,11 +7,17 @@ object Bx[\nat p, nat r\](v: ZZ32)
+     opr juxtaposition[\nat e\](self, b: Bx[\r,e\]): Bx[\p,e\] = Bx[\p,e\](v + b.v + 10)
+ end
+ 
++(* Each call's static argument e is r, the name of Bx's second static parameter. *)
++glueAt[\nat k, nat m, nat r\](a: Bx[\k,m\], b: Bx[\m,r\]): Bx[\k,r\] = glue(a, b)
++productAt[\nat k, nat m, nat r\](a: Bx[\k,m\], b: Bx[\m,r\]): Bx[\k,r\] = a b
++
+ run(): () = do
+     a = Bx[\2,3\](1)
+     b = Bx[\3,4\](2)
+     assert(glue(a, b).v, 3, "glue(a, b) for a of p 2, r 3 and b of p 3, r 4")
+     assert((a b).v, 13, "a b for a of p 2, r 3 and b of p 3, r 4")
++    assert(glueAt(a, b).v, 3, "glue(a, b) at the static argument e named r")
++    assert(productAt(a, b).v, 13, "a b at the static argument e named r")
+     println("PASS")
+   end
+ 
+diff --git a/ProjectFortress/compiler_tests/GenericObjectFunctionalMethodCompiled.test b/ProjectFortress/compiler_tests/GenericObjectFunctionalMethodCompiled.test
+index dca1648194..103069eaeb 100644
+--- a/ProjectFortress/compiler_tests/GenericObjectFunctionalMethodCompiled.test
++++ b/ProjectFortress/compiler_tests/GenericObjectFunctionalMethodCompiled.test
+@@ -1,4 +1,4 @@
+-# A generic object's own generic functional method and operator link and run, each call at the receiver's instance.
++# A generic object's own generic functional method and operator link and run, each call at the receiver's instance, also at a static argument that names one of the object's static parameters.
+ tests=GenericObjectFunctionalMethodCompiled
+ link
+ run
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala b/ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala
+index 21f180efc3..3d0e1d293d 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala
+@@ -699,6 +699,48 @@ object STypesUtil {
+     if (sparamsAndSargs.size != sargs.size) return None
+     if (!staticArgsMatchStaticParams(sparamsAndSargs)) return None
+ 
++    // Clear the static params.
++
++    val cleared = clearStaticParams(body,sparams.filter { s => (s.isLifted && applyLifted) || (!s.isLifted && applyUnlifted) })
++
++    //    val cleared =
++//    		if (applyUnlifted)
++//    			clearStaticParams(body)
++//    		else clearStaticParams(body,sparams.filter { s =>
++//    			(s.isLifted && applyLifted) || (!s.isLifted && applyUnlifted) })
++
++    // Get the replaced type
++    Some(replaceStaticParams(cleared, sparamsAndSargs))
++  }
++
++  /**
++   * Instantiates the lifted static params of body at liftedSargs and its
++   * unlifted ones at unliftedSargs, each list as staticInstantiation applies
++   * it, in one substitution: an arg of one list that names a static param of
++   * the other stays that arg, as `e := r` does for a functional method's own
++   * `e` beside its trait's `r`, which a second substitution would replace.
++   * An empty list leaves its params as they are.  None where
++   * staticInstantiation of a non-empty list would be None.
++   */
++  def staticInstantiationLiftedAndUnlifted(liftedSargs: List[StaticArg],
++    unliftedSargs: List[StaticArg],
++    body: Type)(implicit analyzer: TypeAnalyzer): Option[Type] = {
++    val sparams = getStaticParams(body)
++    def applied(lifted: Boolean, sargs: List[StaticArg]): Option[(List[StaticParam], List[(StaticParam, StaticArg)])] =
++      if (sargs.isEmpty) Some((Nil, Nil))
++      else {
++        val ps = sparams.filter(_.isLifted == lifted)
++        val pairs = ps zip sargs
++        if (pairs.size != sargs.size || !staticArgsMatchStaticParams(pairs)) None else Some((ps, pairs))
++      }
++    for ((lps, lpairs) <- applied(true, liftedSargs); (ups, upairs) <- applied(false, unliftedSargs))
++      yield replaceStaticParams(clearStaticParams(body, lps ++ ups), lpairs ++ upairs)
++  }
++
++  /* body with every occurrence of a static param of sparamsAndSargs as a variable
++   * replaced by its arg, in one pass. */
++  private def replaceStaticParams(body: Type, sparamsAndSargs: List[(StaticParam, StaticArg)]): Type = {
++
+     // Create mapping from parameter names to static args.
+     val paramMap = Map(sparamsAndSargs.map(pa => (pa._1.getName, pa._2)): _*)
+ 
+@@ -713,16 +755,6 @@ object STypesUtil {
+       case _ => bug("unexpected kind of static arg")
+     }
+ 
+-    // Clear the static params.
+-
+-    val cleared = clearStaticParams(body,sparams.filter { s => (s.isLifted && applyLifted) || (!s.isLifted && applyUnlifted) })
+-    
+-    //    val cleared = 
+-//    		if (applyUnlifted) 
+-//    			clearStaticParams(body)
+-//    		else clearStaticParams(body,sparams.filter { s =>
+-//    			(s.isLifted && applyLifted) || (!s.isLifted && applyUnlifted) })
+-    
+     // Replaces all the occurrences of static params as variables with args.
+     object staticReplacer extends Walker {
+       override def walk(node: Any): Any = node match {
+@@ -736,8 +768,7 @@ object STypesUtil {
+       }
+     }
+ 
+-    // Get the replaced type
+-    Some(staticReplacer(cleared).asInstanceOf[Type])
++    staticReplacer(body).asInstanceOf[Type]
+   }
+ 
+     def staticInstantiationForApp(sargs: List[StaticArg],
+@@ -1190,17 +1221,11 @@ object STypesUtil {
+     var newOvType: ArrowType = ovType
+     val bestArrowDomainAndSelfType = getDomainAndSelfType(bestArrow)
+ 
+-    // If unlifted static args, then instantiate the unlifted static params.
+-    if (!unliftedSargs.isEmpty)
+-      newOvType = staticInstantiation(unliftedSargs, newOvType)
+-        .getOrElse(return None).asInstanceOf[ArrowType]
+-
+-    // If there were lifted, inferred static args, then instantiate those.
+-    if (!liftedSargs.isEmpty)
+-      newOvType = staticInstantiation(liftedSargs,
+-        newOvType,
+-        applyLifted = true,
+-        applyUnlifted = false)
++    // Instantiate the unlifted static params at the unlifted static args, and
++    // the lifted ones at the lifted, inferred static args, in one substitution:
++    // an unlifted arg may name a lifted param, as r names the trait's own r.
++    if (!unliftedSargs.isEmpty || !liftedSargs.isEmpty)
++      newOvType = staticInstantiationLiftedAndUnlifted(liftedSargs, unliftedSargs, newOvType)
+         .getOrElse(return None).asInstanceOf[ArrowType]
+ 
+     // If there are still some static params in it, then we can't infer them
+diff --git a/ProjectFortress/compiler_tests/XXXGenericFunctionalMethodReceiverArgOwnName.fss b/ProjectFortress/compiler_tests/XXXGenericFunctionalMethodReceiverArgOwnName.fss
+new file mode 100644
+index 0000000000..6db61ea657
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/XXXGenericFunctionalMethodReceiverArgOwnName.fss
+@@ -0,0 +1,22 @@
++(* A generic object's own generic functional method is applicable where the receiver's static argument names one of the method's own static parameters. *)
++component XXXGenericFunctionalMethodReceiverArgOwnName
++export Executable
++
++object Bx[\nat p, nat r\](v: ZZ32)
++    glue[\nat e\](self, b: Bx[\r,e\]): Bx[\p,e\] = Bx[\p,e\](v + b.v)
++    opr juxtaposition[\nat e\](self, b: Bx[\r,e\]): Bx[\p,e\] = Bx[\p,e\](v + b.v + 10)
++end
++
++(* The receiver's static argument p is e, the name of each method's own static parameter. *)
++glueAt[\nat e, nat m\](a: Bx[\e,m\], b: Bx[\m,4\]): Bx[\e,4\] = glue(a, b)
++productAt[\nat e, nat m\](a: Bx[\e,m\], b: Bx[\m,4\]): Bx[\e,4\] = a b
++
++run(): () = do
++    a = Bx[\2,3\](1)
++    b = Bx[\3,4\](2)
++    assert(glueAt(a, b).v, 3, "glue(a, b) at the receiver's static argument p named e")
++    assert(productAt(a, b).v, 13, "a b at the receiver's static argument p named e")
++    println("PASS")
++  end
++
++end
+diff --git a/ProjectFortress/compiler_tests/XXXGenericFunctionalMethodReceiverArgOwnName.test b/ProjectFortress/compiler_tests/XXXGenericFunctionalMethodReceiverArgOwnName.test
+new file mode 100644
+index 0000000000..39a78f2147
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/XXXGenericFunctionalMethodReceiverArgOwnName.test
+@@ -0,0 +1,4 @@
++# The checker refuses a call of a generic object's generic functional method whose receiver's static argument names one of the method's own static parameters; walk runs it.
++tests=XXXGenericFunctionalMethodReceiverArgOwnName
++compile
++compile_err_contains=is not applicable to an argument of type

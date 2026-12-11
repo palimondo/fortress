@@ -1,0 +1,8 @@
+(* The component of BxAlg, for BxUseCap *)
+component BxAlg
+export BxAlg
+object Bx[\nat p, nat r\](v: ZZ32)
+    opr juxtaposition[\nat e\](self, b: Bx[\r,e\]): Bx[\p,e\] = Bx[\p,e\](v + b.v + 10)
+    glue[\nat e\](self, b: Bx[\r,e\]): Bx[\p,e\] = Bx[\p,e\](v + b.v)
+end
+end

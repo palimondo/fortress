@@ -1,0 +1,16 @@
+(* The sibling: the receiver's static argument p is e, the name of the method's own static parameter; the compiled checker refuses both calls, walk printed 3 and 13 *)
+component BxSameCap2
+export Executable
+object By[\nat p, nat r\](v: ZZ32)
+    opr juxtaposition[\nat e\](self, b: By[\r,e\]): By[\p,e\] = By[\p,e\](v + b.v + 10)
+    glue[\nat e\](self, b: By[\r,e\]): By[\p,e\] = By[\p,e\](v + b.v)
+end
+prodE[\nat e, nat m\](a: By[\e,m\], b: By[\m,4\]): By[\e,4\] = a b
+glueE[\nat e, nat m\](a: By[\e,m\], b: By[\m,4\]): By[\e,4\] = glue(a, b)
+run(): () = do
+    a = By[\2,3\](1)
+    b = By[\3,4\](2)
+    println "rev glue " glueE(a, b).v
+    println "rev jux " prodE(a, b).v
+  end
+end
