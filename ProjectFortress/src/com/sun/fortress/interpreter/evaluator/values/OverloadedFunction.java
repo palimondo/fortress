@@ -406,11 +406,6 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
                     min = l1;
                 }
 
-                if (topLevelInsideFunctionalMethod(o1, o2) || topLevelInsideFunctionalMethod(o2, o1)) {
-                    exclDumpSkip();
-                    error(o1, o2, within, ruleFailure(DomainReading.TOP_LEVEL_INSIDE_METHOD, o1, o2));
-                }
-
                 //    if (!do_continue) {
 
 
@@ -574,8 +569,12 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
 
             if (!distinct && !overloadOk()) {
                 DomainReading read = validOnDeclaredDomains(o1, o2, new_overloads);
-                if (read == DomainReading.VALID) return;
-                if (unrelated != -1 && !sawSymbolic1 && !sawSymbolic2 && overlapCovered(o1, pl1, o2, pl2, new_overloads)) return;
+                if (read == DomainReading.VALID
+                    || unrelated != -1 && !sawSymbolic1 && !sawSymbolic2
+                       && overlapCovered(o1, pl1, o2, pl2, new_overloads)) {
+                    refuseTopLevelInsideMethod(o1, o2, within);
+                    return;
+                }
                 if (read != DomainReading.NOT_READ) {
                     exclDumpSkip();
                     error(o1, o2, within, ruleFailure(read, o1, o2));
@@ -586,8 +585,22 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
             }
 
             describeOverloadingFailure(o1, o2, within, pl1, pl2);
+            refuseTopLevelInsideMethod(o1, o2, within);
 
             return;
+        }
+
+        /**
+         * Refuses a pair that no rule above refused where one is a top-level
+         * function more specific than the other, a functional method
+         * (topLevelInsideFunctionalMethod), so that a rule that refuses the
+         * pair names itself first.
+         */
+        private void refuseTopLevelInsideMethod(Overload o1, Overload o2, Environment within) {
+            if (topLevelInsideFunctionalMethod(o1, o2) || topLevelInsideFunctionalMethod(o2, o1)) {
+                exclDumpSkip();
+                error(o1, o2, within, ruleFailure(DomainReading.TOP_LEVEL_INSIDE_METHOD, o1, o2));
+            }
         }
 
         public boolean overloadOk() {
@@ -1010,7 +1023,8 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
      * functional method (Specification/basic/components/source-code.tex,
      * section "Import Statements"), also within one component.  The pair is
      * read whatever its parameter-by-parameter reading, which takes an
-     * object type to exclude a type that it extends.
+     * object type to exclude a type that it extends, once no other rule has
+     * refused it.
      */
     static private boolean topLevelInsideFunctionalMethod(Overload fn, Overload meth) {
         if (!topLevelFunction(fn) || meth instanceof Overload.MethodOverload || meth.getSelfParameterIndex() < 0) {
@@ -3399,22 +3413,25 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
         /**
          * The overloaded function at the static arguments args that a call
          * writes: the instance at args of each generic declaration whose
-         * static parameters take them and whose bounds they meet
-         * (boundsHold), as a declaration with static parameters is
-         * applicable only at an instance whose static arguments satisfy
-         * their bounds (P-45); of a generic trait's or object's functional
-         * method with static parameters of its own, the instance at args of
-         * those alone (ownArgsInstance), where no instance of the same
-         * declaration at an instance of the trait takes args.  Of two
-         * instances whose domains are equal at args, the one whose
-         * declaration's declared domain lies strictly inside the other's
-         * stands alone, as the most specific declaration runs.  One instance is answered as itself, several
-         * as an overloaded function that chooses among them by the call's
-         * arguments.
+         * static parameters take them; of a generic trait's or object's
+         * functional method with static parameters of its own, the instance
+         * at args of those alone (ownArgsInstance), where no instance of the
+         * same declaration at an instance of the trait takes args.  Of two
+         * instances whose domains are equal at args, one whose declaration's
+         * bounds args meet (boundsHold) stands alone beside one whose bounds
+         * they do not, as a declaration with static parameters is applicable
+         * only at an instance whose static arguments satisfy their bounds
+         * (P-45), and otherwise the one whose declaration's declared domain
+         * lies strictly inside the other's, as the most specific declaration
+         * runs.  An instance whose domain no other shares stays, its bounds
+         * unread, as a generic function's instance reads none.  One instance
+         * is answered as itself, several as an overloaded function that
+         * chooses among them by the call's arguments.
          */
         public Fcn make(List<FType> args, HasAt location) {
             List<SingleFcn> instances = new ArrayList<SingleFcn>();
             List<SingleFcn> declared = new ArrayList<SingleFcn>();
+            List<Boolean> bounded = new ArrayList<Boolean>();
             List<GenericFunctionalMethod> ownOnly = new ArrayList<GenericFunctionalMethod>();
 
             for (Overload ol : getOverloads()) {
@@ -3422,9 +3439,9 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
                 if (!(sfcn instanceof GenericFunctionOrMethod)) continue;
                 GenericFunctionOrMethod gf = (GenericFunctionOrMethod) sfcn;
                 if (compatible(args, gf.getStaticParams())) {
-                    if (!boundsHold(gf, args, location)) continue;
                     instances.add(gf.typeApply(args, location));
                     declared.add(sfcn);
+                    bounded.add(Boolean.valueOf(boundsHold(gf, args, location)));
                 } else if (sfcn instanceof GenericFunctionalMethod) {
                     ownOnly.add((GenericFunctionalMethod) sfcn);
                 }
@@ -3439,14 +3456,17 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
                 if (tf == null) continue;
                 instances.add(tf);
                 declared.add(gfm);
+                bounded.add(Boolean.TRUE);
             }
 
             List<SingleFcn> kept = new ArrayList<SingleFcn>();
             for (int i = 0; i < instances.size(); i++) {
                 boolean outer = false;
                 for (int j = 0; j < instances.size() && !outer; j++) {
-                    outer = j != i && sameInstanceDomain(instances.get(i), instances.get(j))
-                            && declaredStrictlyInside(declared.get(j), declared.get(i));
+                    if (j == i || !sameInstanceDomain(instances.get(i), instances.get(j))) continue;
+                    boolean bi = bounded.get(i).booleanValue();
+                    boolean bj = bounded.get(j).booleanValue();
+                    outer = bj && !bi || bj == bi && declaredStrictlyInside(declared.get(j), declared.get(i));
                 }
                 if (!outer) kept.add(instances.get(i));
             }
