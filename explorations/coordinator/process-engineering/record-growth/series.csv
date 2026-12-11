@@ -6005,3 +6005,56 @@ seq,utc,commit,ledger_rows,ledger_chars,facts_chars,positions_chars,index_chars,
 6003,2026-12-10 19:17:11Z,1a650cbf1,1431,1046999,554101,125827,444638,1049926,554292,125894,444761,,fortress-repo: climb batch 40's landing: interpreter.md and records.md in line
 6004,2026-12-10 19:22:56Z,da957c7a6,1431,1046999,554101,125827,444638,1049926,554292,125894,444761,,fortress-repo: the cold read of climb batch 40's landing
 6005,2026-12-10 19:36:46Z,41259dc83,1431,1046999,554101,125827,444638,1049926,554292,125894,444761,,"Climb batch 40's skill update after its landing: the writer's tasks and reports, the cold read, and the orientation upda"
+6006,2026-12-10 19:38:29Z,327fd4d5a,1431,1046999,554101,125827,444638,1049926,554292,125894,444761,,"Revival page: where it stands at the landing of climb batch 40, the record chart regenerated"
+6007,2026-12-10 19:39:09Z,c9aa09d38,1431,1046999,554101,125827,444638,1049926,554292,125894,444761,,After climb batch 40's landing: the orientation's regression key and questions as the update left them
+6008,2026-12-10 19:39:09Z,76cd0862d,1431,1046999,554101,125827,444638,1049926,554292,125894,444761,,Merge branch 'ladder-after-batch-40-run-1-2026-12-10'
+6009,2026-12-10 19:39:09Z,c4859a0bb,1431,1046999,554101,125827,444638,1049926,554292,125894,444761,,Merge branch 'arrays-page-2026-12-10'
+6010,2026-12-10 19:40:55Z,1ed8478b2,1431,1046999,554101,125827,444638,1049926,554292,125894,444761,,"Boot note: run 1's landing steps done; run 2's amendment, decision D's diff and mg-run.sh's form in flight"
+6011,2026-12-10 19:41:04Z,765d12eb7,1431,1046999,554101,125827,444638,1049926,554292,125894,444761,,"Boot note: decision D's direction marked as the coordinator's proposal, his words quoted"
+6012,2026-12-10 19:41:18Z,21578df03,1431,1046999,554101,125827,444638,1049926,554292,125894,444761,,"The page of fortress-repo changes, version 21, published after climb batch 40's landing"
+6013,2026-12-10 19:54:46Z,6151fdbc4,1431,1046999,554101,125827,444638,1049926,554292,125894,444761,,Merge branch 'mg-run-form-2026-12-10'
+6014,2026-12-10 19:55:25Z,d6b166e66,1431,1046999,554101,125827,444638,1049926,554292,125894,444761,,Merge branch 'decision-d-2026-12-10'
+6015,2026-12-10 20:11:12Z,af10ee5a9,1431,1046999,554101,125827,444638,1049926,554292,125894,444761,,Merge branch 'prep-40b-2026-12-10'
+6016,2026-12-10 20:12:31Z,7190e97f9,1431,1046999,554101,125827,444638,1049926,554292,125894,444761,,"Batch workflow: the review's placeholder grep matches the rungs' NEW-W1-n and NEW-W2-n as well as NEW-X-n, and the scena"
+6017,2026-12-10 20:17:46Z,fd4113b81,1431,1046999,554101,125827,444638,1049926,554292,125894,444761,,"PLAN brought in line with climb batch 40's run-2 amendment (bba9f7bd7c): climb batch 40b's rungs D, C, N, W1, W2 and an "
+6018,2026-12-10 20:56:31Z,5125fcd39,1431,1046999,554101,126247,444638,1049926,554292,126314,444761,,"P-87: decision D taken at his word: C4 sized by the decision-d diff, the APL program's source unchanged and its translat"
+6019,2026-12-10 20:56:46Z,09239c1e7,1431,1046999,554101,126247,444638,1049926,554292,126314,444761,,PLAN-history: the decision D line as it stood before his decision of 2026-12-10
+6020,2026-12-10 20:56:56Z,08a04222f,1431,1046999,554101,126247,444638,1049926,554292,126314,444761,,"Boot note: his standing go to finish climb batch 40's runs, and decision D taken"
+6021,2026-12-10 21:04:58Z,19f7c2a7f,1431,1046999,554101,126247,444638,1049926,554292,126314,444761,,"Boot note, rewritten whole for a compaction: run 1 landed and recorded; run 2's amendment merged, its Fable check and th"
+6022,2026-12-10 21:05:09Z,a372d38fe,1431,1046999,554101,126247,444638,1049926,554292,126314,444761,,"Boot note: the principle marked as the coordinator's words, his own quoted"
+6023,2026-12-10 21:08:16Z,93f8a8efb,1431,1046999,554101,126247,444638,1049926,554292,126314,444761,,"Climb batch 40's record checked after run 2's amendment: Z applies decision D's diff to C4 only, the sized types as the "
+6024,2026-12-10 21:23:11Z,98838fe5b,1431,1046999,554101,126247,444638,1049926,554292,126314,444761,,Merge branch 'decision-d-apl-2026-12-10'
+6025,2026-12-10 21:57:01Z,0f595ad34,1432,1048162,554101,126247,444638,1051089,554292,126314,444761,,"Climb batch 40's record for run 2 after decision D: rung Z applies both diffs, C4's and the APL program's; R-1433 filed;"
+6026,2026-12-10 21:58:27Z,7623af5a8,1432,1048162,554101,126247,444638,1051089,554292,126314,444761,,Boot note: climb batch 40's run 2 launching on 0f595ad34f with rung Z (both diffs); the check-in file batch40/checkins.t
+6027,2026-12-11 04:59:24Z,9c7b8e514,1436,1052529,558878,126247,444638,1055553,559073,126314,444761,,"Compiled path: an RTTI's lazyInit passes its error, a tuple's or an arrow's RTTI is built, bytes in one order, payload b"
+6028,2026-12-11 05:00:46Z,21eeec2f3,1439,1055480,562338,126247,444638,1058504,562533,126314,444761,,"Checker: the Meet Rule for dotted methods at a tuple-typed parameter, a self-typed method's plain receiver, a where-boun"
+6029,2026-12-11 05:03:47Z,3b3156b10,1443,1059310,565715,126247,444638,1062334,565910,126314,444761,,"Checker: numerals and typed values meet by one rule, arguments placed at their parameter types, an array literal's writt"
+6030,2026-12-11 05:05:19Z,e2a872773,1445,1061600,569683,126247,444638,1064622,569878,126314,444761,,"Walk: a top-level function more specific than a functional method refused at load, bounds at written static arguments, F"
+6031,2026-12-11 05:07:44Z,6c678da92,1453,1069779,571233,126247,444638,1072803,571428,126314,444761,,"Walk: sizes computed from symbolic sizes, a numeral's default at self and a receiver, a folded quotient as a numeral, a "
+6032,2026-12-11 05:09:45Z,5c15ef575,1453,1070004,572371,126247,444638,1073026,572563,126314,444761,,"Decision D for C4 and the APL program: their arrays sized from one object's static parameters, as its two diffs give the"
+6033,2026-12-11 05:10:59Z,965a7cd3b,1453,1044255,572371,126247,444638,1047307,572563,126314,444761,,Close the rows climb batch 40b fixed
+6034,2026-12-11 05:30:07Z,8f138278c,1453,1044255,572371,126247,444638,1047307,572563,126314,444761,,"Climb batch 40b's record: the rungs' order and commits, the merged tree's tests, demos and specification, the rows and e"
+6035,2026-12-11 06:32:30Z,5c955e8c2,1455,1046298,572733,126247,444638,1049350,572925,126314,444761,,Fold the review's corrections
+6036,2026-12-11 06:44:40Z,43a921d48,1455,1046298,572733,126247,444638,1049350,572925,126314,444761,,Climb batch 40b's review judge: repair the tie that leaves a folded constant unread
+6037,2026-12-11 07:04:33Z,235febbc7,1455,1046298,572733,126247,444638,1049350,572925,126314,444761,,Checker: a constant that the fold wrote read at its default in a tie of coercions
+6038,2026-12-11 07:18:34Z,f3a61e53a,1455,1046324,572733,126247,444638,1049376,572925,126314,444761,,"Climb batch 40b's review repair: its record, R-1456 rewritten to its base case, its PLAN clause in line"
+6039,2026-12-11 10:03:16Z,f0dc7e8ab,1455,1046324,572862,126247,444638,1049376,573054,126314,444761,batch 40b,Record the gate's tables and the microGPT walk check
+6040,2026-12-11 10:06:11Z,c91e1c2e6,1455,1046324,572862,126247,444638,1049376,573054,126314,444761,,"Boot note, rewritten whole for a compaction: climb batch 40b landed (f0dc7e8ab3), its review running; seven probes for c"
+6041,2026-12-11 10:06:23Z,15b7442e0,1455,1046324,572862,126247,444638,1049376,573054,126314,444761,,"Boot note: his words on the record correction quoted exactly, with their time"
+6042,2026-12-11 10:29:29Z,5fe57de18,1455,1046324,572862,126247,445852,1049376,573054,126314,445975,,"Climb batch 40b's post-batch review, run 2: six rungs landed, 40 rows closed and 23 opened; R-1300 fixed and C5 compiled"
+6043,2026-12-11 10:30:09Z,984ed9ef3,1455,1046324,572862,126247,445852,1049376,573054,126314,445975,,Merge branch 'probe-mg-compiled-2026-12-11'
+6044,2026-12-11 10:30:09Z,0bf40b036,1455,1046324,572862,126247,445852,1049376,573054,126314,445975,,Merge branch 'probe-r1435-2026-12-11'
+6045,2026-12-11 10:30:09Z,45d10017f,1455,1046324,572862,126247,445852,1049376,573054,126314,445975,,Merge branch 'probe-r1436-2026-12-11'
+6046,2026-12-11 10:30:10Z,c1c432f4b,1455,1046324,572862,126247,445852,1049376,573054,126314,445975,,Merge branch 'probe-apl-compiled-2026-12-11'
+6047,2026-12-11 10:30:10Z,bb00613e6,1455,1046324,572862,126247,445852,1049376,573054,126314,445975,,Merge branch 'probe-prelude-harvest-2026-12-11'
+6048,2026-12-11 10:30:10Z,e847df147,1455,1046324,572862,126247,445852,1049376,573054,126314,445975,,Merge branch 'probe-unboxed-store-2026-12-11'
+6049,2026-12-11 10:31:06Z,e795b7e48,1455,1046324,572862,126247,445852,1049376,573054,126314,445975,,"Boot note: the review done, six probes merged, the record correction and the probes' ledger rows in flight, then the rec"
+6050,2026-12-11 10:42:34Z,b37811996,1459,1051297,572862,126247,445852,1054299,573054,126314,445975,,"Ledger: file today's probes' rows: R-1457, R-1458, R-1459 and R-1460 added; R-1435, R-1436, R-1063, R-1441, R-290 and R-"
+6051,2026-12-11 10:43:44Z,9f5ddbc47,1459,1051297,594075,126411,449095,1054299,594281,126478,449218,,Record correction: boxing is not the main cost; the STM check's measured share; the pass over today's probes
+6052,2026-12-11 10:44:48Z,6c105cfd9,1459,1051297,594075,126411,449095,1054299,594281,126478,449218,,Boot note: the record correction and the probes' rows done; climb batch 40b's record-landing running
+6053,2026-12-11 11:55:13Z,224f1fbd7,1459,1051297,590360,126211,449095,1054299,590554,126278,449218,,"Record: climb batch 40b's landing: the pass on 43 entries, F-485 merged into F-380, F-494 removed"
+6054,2026-12-11 11:55:14Z,43ca3b62d,1459,1051297,590360,126211,449096,1054299,590554,126278,449219,,Routing: climb batch 40b's landing: PLAN and the review queue in line; item 657 filed
+6055,2026-12-11 12:45:35Z,331632274,1459,1051297,590360,126211,449096,1054299,590554,126278,449219,,fortress-repo: climb batch 40b's landing: install the orientation update
+6056,2026-12-11 12:46:23Z,33f98ee7d,1459,1051297,590360,126211,449096,1054299,590554,126278,449219,,fortress-repo: climb batch 40b's landing: area parts in line
+6057,2026-12-11 12:53:31Z,e4c7f1e27,1459,1051297,590360,126211,449096,1054299,590554,126278,449219,,fortress-repo: the cold read of climb batch 40b's landing
+6058,2026-12-11 13:07:07Z,0d1905f37,1459,1051297,590360,126211,449096,1054299,590554,126278,449219,,"Climb batch 40b's skill update after its landing: the writer's tasks and reports, the cold read, and the orientation upd"
