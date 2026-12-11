@@ -1,0 +1,4 @@
+# The checker refuses c: CC = 0.25 - 0.75 for a type CC with numeral coercions and no coercion from RR64.
+tests=NumeralFoldedNegativeOwnTypeRefused
+compile
+compile_err_contains=Right-hand side has type RR64, but declared type is CC.

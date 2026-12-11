@@ -1,0 +1,15 @@
+(* A negative constant with a radix point that the fold makes, 0.25 - 0.75, reaches a program's own number type only through a coercion from its default, RR64, not through the type's numeral coercions. *)
+component NumeralFoldedNegativeOwnTypeRefusedWalk
+export Executable
+
+value object CC(re: RR64)
+  coerce[\nat n, nat m, nat r, nat v\](x: RadixPointNumeral[\n, m, r, v\]) = CC(1.0)
+  coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) = CC(1.0)
+  opr -(self): CC = CC(-re)
+end
+
+c: CC = 0.25 - 0.75
+
+run() = println("FAIL: 0.25 - 0.75 reached CC through its numeral coercion, " c.re)
+
+end

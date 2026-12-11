@@ -1,0 +1,13 @@
+(* A constant that the numeral fold makes negative with a radix point converts where it stands in a tuple assignment at RR32, as the numeral -0.5 does (literals.tex, section "Literals"). *)
+component XXXFoldedNegativeConstantTupleAssignment
+export Executable
+
+run():() = do
+  var s: RR32 = 1.0
+  var t: RR32 = 2.0
+  (s, t) := (0.25 - 0.75, 1.5 - 2.0)
+  assert(s.asRR64 = -0.5 AND t.asRR64 = -0.5, "0.25 - 0.75 and 1.5 - 2.0 assigned at RR32 in a tuple")
+  println("PASS")
+end
+
+end

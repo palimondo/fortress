@@ -1,10 +1,18 @@
-(* A constant that the numeral fold makes negative with a radix point converts where it stands, at RR32, as the numeral -0.5 does (literals.tex, section "Literals"). *)
+(* A constant that the numeral fold makes negative with a radix point converts where it stands, at RR32, as the numeral -0.5 does: at a binding, an assignment, an argument and a declared return type (literals.tex, section "Literals"). *)
 component FoldedNegativeConstantAtRR32
 export Executable
+
+g(x: RR32): RR32 = x
+h(): RR32 = 0.25 - 0.75
 
 run():() = do
   r: RR32 = 0.25 - 0.75
   assert(r.asRR64 = -0.5, "0.25 - 0.75 bound at RR32")
+  var s: RR32 = 1.0
+  s := 0.25 - 0.75
+  assert(s.asRR64 = -0.5, "0.25 - 0.75 assigned at RR32")
+  assert((g(0.25 - 0.75)).asRR64 = -0.5, "0.25 - 0.75 as an argument at RR32")
+  assert(h().asRR64 = -0.5, "0.25 - 0.75 at a declared return type RR32")
   println("PASS")
 end
 

@@ -149,7 +149,9 @@ public class NumeralFoldJUTest extends TestCaseWrapper {
         assertRadixPoint("2.50 MAX 1, the written digits", "(2.50)", fold(infix("MAX", dec("2.50"), num(1))));
         Node t = fold(ExprFactory.makeTupleExpr(S, prefix("-", dec("0.5")), infix("-", dec("0.1"), dec("0.3"))));
         Expr negative = ((TupleExpr) t).getExprs().get(1);
-        assertRadixPoint("0.1 - 0.3 folds into one numeral under its minus", "-0.2", negative);
+        assertTrue("0.1 - 0.3 folds into prefix minus on a numeral", negative instanceof OpExpr);
+        assertEquals("0.1 - 0.3: its operator", "-", ((Op) ((OpExpr) negative).getOp().getOriginalName()).getText());
+        assertRadixPoint("0.1 - 0.3", "(0.2)", ((OpExpr) negative).getArgs().get(0));
     }
 
     public void testQuotientsAreQuotientsOfNumerals() {

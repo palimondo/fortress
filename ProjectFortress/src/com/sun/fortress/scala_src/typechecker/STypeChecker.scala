@@ -548,7 +548,7 @@ abstract class STypeChecker(val current: CompilationUnitIndex,
         // a numeral at a type that declares none from its own, its default.
         numeralJoinInto(checkedExpr, expected).orElse(
         coercions.buildCoercion(checkedExpr, expected)).orElse(defaultFits(checkedExpr, expected)).orElse(
-        foldedQuotientAt(expr, expected)).getOrElse {
+        foldedQuotientAt(expr, expected)).orElse(foldedNegativeAt(expr, expected)).getOrElse {
           msgAndLoc match {
             case Some((message, location)) =>
               NumeralConversion.outOfRangeAt(checkedExpr, expected).orElse(
@@ -591,15 +591,41 @@ abstract class STypeChecker(val current: CompilationUnitIndex,
   }
 
   /**
+   * A negative constant with a radix point that the fold writes as prefix
+   * minus on its numeral, -(0.5) for 0.25 - 0.75, at a declared type of the
+   * library's numbers: the numeral with its minus, as a written -0.5 is,
+   * which converts where it stands (literals.tex, "Literals"). At a
+   * program's own type it stays the folded constant that it is, which
+   * reaches the type only through its coercion from the constant's default.
+   */
+  def foldedNegativeAt(expr: Expr, expected: Type): Option[Expr] = expr match {
+    case SOpExpr(SExprInfo(span, paren, _), op, List(arg)) if op.getOriginalName.getText == "-" &&
+         NumeralConversion.libraryTarget(expected) => (arg match {
+        case c: CoercionInvocation => c.getArg
+        case x => x
+      }) match {
+        case SFloatLiteralExpr(_, text, i, n, b, p) if com.sun.fortress.nodes_util.NumeralNumbers.kindOf(text) ==
+                                                       com.sun.fortress.nodes_util.NumeralNumbers.Kind.STATIC =>
+          val numeral = SFloatLiteralExpr(SExprInfo(span, paren, None), "-" + text.substring(1, text.length - 1), i, n, b, p)
+          STypeCheckerFactory.makeTryChecker(this).tryCheckExpr(numeral, Some(expected)).
+            filter(c => getType(c).exists(isSubtype(_, expected)))
+        case _ => None
+      }
+    case _ => None
+  }
+
+  /**
    * A checked argument that its parameter type places anew, as a numeral is
-   * placed where it stands: a folded quotient at a float type, and an array
+   * placed where it stands: a folded quotient at a float type, a folded
+   * negative constant at a type of the library's numbers, and an array
    * literal at an array type, whose numerals then convert into its element
    * type as at a typed binding (P-173). It ranks as a coercion, so that a
    * declaration that takes the argument as it is runs (inference.tex, "The
    * Static Arguments of a Call").
    */
   def placedAt(e: Expr, p: Type): Option[Expr] =
-    foldedQuotientAt(e, p).orElse(arrayLiteralAt(e, p)).map(NumeralConversion.countsAsCoercion)
+    foldedQuotientAt(e, p).orElse(foldedNegativeAt(e, p)).orElse(arrayLiteralAt(e, p)).
+      map(NumeralConversion.countsAsCoercion)
 
   /**
    * An array literal checked without an expected type, at an array type: the

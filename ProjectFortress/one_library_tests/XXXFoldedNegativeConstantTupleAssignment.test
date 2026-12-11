@@ -1,0 +1,4 @@
+# The checker refuses (s, t) := (0.25 - 0.75, 1.5 - 2.0) for s, t: RR32, where the numerals -0.5 convert.
+tests=XXXFoldedNegativeConstantTupleAssignment
+compile
+compile_err_contains=Could not assign an expression of type RR64 to variable s of type RR32.

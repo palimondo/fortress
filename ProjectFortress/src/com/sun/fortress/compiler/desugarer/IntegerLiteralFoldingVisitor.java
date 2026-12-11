@@ -217,21 +217,10 @@ public class IntegerLiteralFoldingVisitor extends NodeUpdateVisitor {
 	}
 
 	/**
-	 * A negative numeral with a radix point, written as the text under its
-	 * minus, as a written -0.5 is: one numeral, its node the magnitude, which
-	 * converts where it stands (literals.tex, "Literals").
-	 */
-	private static Expr negatedRadixPoint(ExprInfo info, String text) {
-		FloatLiteralExpr f = ExprFactory.makeFloatLiteralExpr(info.getSpan(), text);
-		return new FloatLiteralExpr(info, "-" + f.getText(), f.getIntPart(), f.getNumerator(), f.getDenomBase(), f.getDenomPower());
-	}
-
-	/**
 	 * The expression that writes a constant: an integer numeral; n / d for a
 	 * quotient; for a constant of radix-point kind a decimal numeral where the
-	 * denominator divides a power of ten, negative as one numeral under its
-	 * minus, else p.0 / d, both exact doubles, negative by prefix minus on
-	 * the numeral with a radix point. Null where
+	 * denominator divides a power of ten, else p.0 / d, both exact doubles;
+	 * negative by prefix minus on the numeral with a radix point. Null where
 	 * the form needs an operator the component does not write, or p and d
 	 * are not both exact doubles.
 	 */
@@ -252,7 +241,7 @@ public class IntegerLiteralFoldingVisitor extends NodeUpdateVisitor {
 			if (r.equals(BigInteger.ONE)) {
 				int k = Math.max(Math.max(twos, fives), 1);
 				String text = new BigDecimal(m.multiply(BigInteger.TEN.pow(k)).divide(c.den), k).toPlainString();
-				return negative ? negatedRadixPoint(info, text) : radixPoint(info, text);
+				return negative ? negated(info, radixPoint(NodeFactory.makeExprInfo(span), text)) : radixPoint(info, text);
 			}
 			if (m.compareTo(DOUBLE_EXACT) > 0 || c.den.compareTo(DOUBLE_EXACT) > 0) return null;
 			Expr p = radixPoint(NodeFactory.makeExprInfo(span), m.toString() + ".0");

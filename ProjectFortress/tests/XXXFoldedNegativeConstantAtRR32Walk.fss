@@ -1,0 +1,11 @@
+(* A constant that the numeral fold makes negative with a radix point converts where it stands, at RR32, as the numeral -0.5 does (literals.tex, section "Literals"). *)
+component XXXFoldedNegativeConstantAtRR32Walk
+export Executable
+
+run():() = do
+  r: RR32 = 0.25 - 0.75
+  assert(r.asRR64 = -0.5, "0.25 - 0.75 bound at RR32")
+  println("PASS")
+end
+
+end
