@@ -22235,3 +22235,39 @@ rewritten
 rewritten
 
 | 1452 | against the one library the compiled checker types a quotient of integer numerals that the fold leaves as a `QQ` value at a call, not as a constant whose default is `QQ`: `k(7/2)` runs `k(x: Any)` beside `k(x: RR64)`, and `two(7/2, 2.5)` for `two[\T\](a: T, b: T)` instantiates `T` at `QQ` | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/expressions/literals.tex`, "Literals" | none | climb batch 40b rung W2's skeptic | siblings: R-1374, R-1399. A folded quotient converts as a numeral does, and a numeral runs the most specific declaration its conversion reaches, so `k(7/2)` runs `k(x: RR64)`; numerals alone at a type parameter take the narrowest default of them all, an `RR64` where one has a radix point. Walk gives both since R-1399's fix. `FORTRESS_LIBRARY=one old-fortress.sh ... compile` and `run` of a program with both calls, on the base 0f595ad34f, print 'k(7/2): k Any QQ 7/2' and 'two(7/2, 2.5): QQ 7/2, QQ 5/2'. Likely R-1374's cause: a call's argument is checked without its parameter type. |
+
+### Row 1427
+
+rewritten
+
+| 1427 | walk loads a program's top-level operator over two arrays without sizes in their types beside the library's `AdditiveGroup` `+` or `MultiplicativeRing` `TIMES`, as `opr +[\I extends Index\](a: Array[\RR64,I\], b: Array[\RR64,I\])`, a pair the Meet Rule refuses and walk refuses inside one component | NEGATIVE-VERIFIED | implementation gap (walk) | `advanced/overloading.tex`, "Meet Rule" | `ProjectFortress/tests/XXXTopLevelArrayPlusBesideAdditiveGroupWalk.fss` | climb batch 40 rung M | siblings: R-918, R-1385. One type can extend both an array type without sizes and `AdditiveGroup[\X\]`, and no declaration covers their meet; a functional method and a function are judged by the Meet Rule for functions. With empty caches walk loads and runs the reproducer; with a copy of the group trait declared in the program it refuses, 'fails the Meet Rule: neither is found to be more specific than the other or to exclude it'. C4's vocabulary's `×` over two such arrays, beside `TIMES`, is such a pair (`explorations/run-c4/src/FlatArrays.fss:25`). So its repair stops C4's walk check at load until C4's arrays carry sizes (decision D, the curator's to decide). |
+
+### Row 918
+
+rewritten
+
+| 918 | the compiled checker over the one library judges a program's own operator against the library's by the No Duplicates Rule only, so it accepts pairs that the Meet Rule refuses: a trait's functional `+` beside the array-and-number `+`, and a top-level `+` over unsized arrays beside `AdditiveGroup`'s | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/overloading.tex`, "Principles of Overloading" | `ProjectFortress/tests/NumberOpenTraitPlusBesideArrayWalk.fss` | climb batch 27 rung N | siblings: R-1427. `checkOverloading` applies the No Duplicates Rule alone against the implicit library (`OverloadingChecker.scala:296-301` at d8df33331). Inside one component the checker refuses both shapes, 'Invalid overloading of PLUS' for the trait's case and 'Invalid overloading of OTIMES' for a group-trait copy beside a top-level `OTIMES` over two arrays; both pass against the library. Walk refuses the trait's case at load (the reproducer) and loads the top-level case (R-1427). The compiled half waits for the switch-over. The repair refuses C4's own `×` (`explorations/run-c4/src/FlatArrays.fss:25`) until C4's arrays carry sizes (decision D, the curator's to decide). |
+
+### Row 286
+
+rewritten
+
+| 286 | a **template that writes the host's caret drops its right operand silently**: `<[ (1.0 (l)) ^ (r) ]>` expands to `1.0 (l)` with no diagnostic, so `apl⦇ 10*10 ⦈` is `10.0` and `apl⦇ 2*3 ⦈` is `2.0` | NEGATIVE-VERIFIED | implementation gap (parser) | silent | none | apl rung 4b | In the template translator; `^` is also the exponent and postfix-operator character (R-133, R-144, R-158). To reproduce, write the `*` rule at `explorations/apl/mg/AplMgSyntax.fsi:234` as `<[ (1.0 (l)) ^ (r) ]>` and run `explorations/apl/mg/MicroGptApl.fss`. The causal mask was `-10` instead of `-1E10`, moving every loss from the seventh digit (step 1 `3.3659665281147144` against the golden `3.365966947584851`). Workaround: a glue function, `pow` (`explorations/apl/mg/AplMg.fss:37`, `b^e`), as line 234 does. Checks, in the parent of `1ee3b0bc5`: `explorations/apl/mg/checks/model_run.out.1` (the caret), `explorations/apl/mg/checks/model_run.out` (through `pow`). full text: history, R-286 |
+
+### Row 1002
+
+rewritten
+
+| 1002 | Fortify sets the static parameters of a postfix operator declaration inside the exponent: `opr (m: Matrix[\RR64,r,c\])^T[\nat r, nat c\]` gives `^{T\llbracket\KWD{nat} r, \KWD{nat} c\rrbracket}` | NEGATIVE-VERIFIED | typesetter (tools) | `Specification-1.0-frozen/basic/operators/opr-overview.tex:87-91`, "Superscript Operators" | explorations/run-c4/src/FlatArrays.fss | microGPT walk-through, notation switch | siblings: R-63, R-64. Lines 50 and 51 of the reproducer; R-64's form has no static parameters. Run `emacs -batch FILE -l Fortify/fortify.el -l explorations/microgpt-walk/fragments.el -f walk-file` on a copy of the file named FILE.tic and read FILE.tex. Workaround: the walk-through's build moves the parameters out of the exponent (`OVERRIDES` in `explorations/microgpt-walk/notation.py`). |
+
+### Row 1092
+
+note added
+
+| 1092 | the one library's `RR32` declares no `exp`, `log` or trigonometric function, where `RR64` declares `sin` to `exp`, so by reading `exp(r)` for an `RR32` `r` converts the argument to `RR64` and answers an `RR64`, on both paths | NEGATIVE-BOUNDED | implementation gap (library) | silent | none | the speed plan's check of a handover at the source | `ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi:41-81` (`RR32`, with `SQRT`) against `Library/FortressLibrary.fsi:366-374` (`RR64`'s `sin`, `cos`, `tan`, `asin`, `acos`, `atan`, `atan2`, `log`, `exp`), at `a62e1e30e6`; read, not run: the conversion is `RR64`'s `coerce(x: RR32)`. It blocks a `float` softmax and loss in the flat program (`MicroGptFlat.fss:23`, `:56`; `FlatArrays.fss:31-32`). P-27's plainest case: a form that the library has for one number type and lacks for another. |
+
+### Row 62
+
+note added
+
+| 62 | Fortify typesets `x_h[t]` as `x_{\mathrm{h}}_{t}`, which LaTeX refuses with `! Double subscript` | NEGATIVE-VERIFIED | typesetter (tools) | `Specification-1.0-frozen/basic/lexical-structure.tex:1506-1516`, "Rendering of Fortress Programs", "Identifiers" (an underscore makes a subscript) | none | blinded, astra | Workaround: rename to `xh`, or bind the row first. Probe `explorations/gap-ledger-probes/g14.fss` and its output `g14.tex` (run `latex` on the fragment), in the parent of `e879b6a44`. Also after a name that ends in a digit: `g0[i]` gives `g_0_{i}` (`explorations/run-c4/src/MicroGptFlatQuick.fss:49`); the microGPT walk-through sets `g_0[i]` (`OVERRIDES` in `explorations/microgpt-walk/notation.py`). |
