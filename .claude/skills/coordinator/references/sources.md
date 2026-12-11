@@ -583,3 +583,7 @@ Paths: `overnight-2026-12-04/` is `explorations/coordinator/overnight-2026-12-04
 ## The Fable form of C5 as a third model program, 2026-12-08
 
 - `SKILL.md`, the consequential decision: "a line of its three programs". The curator in chat, 2026-12-08, 22:09 UTC: "The fable form of C5 into our tests. Like we have the [C4] and the APL form." And 22:18 UTC: "When I tell you to add C5 the same way we have C4 and the APL version of C4 to the landing, like all the same things should apply."
+
+## A corrected premise corrected everywhere, 2026-12-11
+
+- `record.md`, "Reading and writing": when the curator corrects a premise, every line that states it is corrected in the same session. The coordinator's proposal, and the curator's yes in chat, 2026-12-11, 15:48 UTC: "YES! This sounds like changes to skill and landing workflow prompts. So yes, approved. Go." The failure behind it: his correction of 2026-12-07 ("Cost is STM") reached only `explorations/reviews/arrays-timing-2026-12-07.md`, and F-11, F-358, P-17, PLAN's phase 6 and the "Arrays in Fortress" page kept the old premise until `9f5ddbc478` on 2026-12-11. Placed in `record.md` by the coordinator's brief, not in `SKILL.md`'s bullet on findings, which sorts a worker's findings.

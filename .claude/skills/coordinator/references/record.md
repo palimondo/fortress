@@ -74,6 +74,7 @@ Before you write or check the first entries of a consolidation, read the five wo
 - Before every commit, run `record.py check --base <the commit before your edits>`. It shows that nothing was lost. Its list of entries over 600 characters is a measure, and asks for no action.
 - Commit the record file and its history together.
 - Write a decision into POSITIONS in the next commit after the curator states it. A proposal of yours enters only at the curator's yes.
+- When the curator corrects a premise, search for every line that still states it: in FACTS, POSITIONS, PLAN, the pages and the skills. Correct them all in the same session, the skills by the skill writer's method. A line that you miss keeps the work aimed by the false premise.
 - The record is public and names models on purpose. Hold nothing back from it for that.
 
 ## The pass
