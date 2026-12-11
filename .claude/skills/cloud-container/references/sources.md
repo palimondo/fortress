@@ -142,3 +142,4 @@ From `cold-read-2.md` (the coordinator's scratchpad, `skill-outline/checks/`), w
 ## Hosts of one CPU name, 2026-12-11
 
 - `machine.md`, "The machine": two hosts that report the same CPU name differ in speed; a timing names its host's MHz and boot time. `explorations/perf-probes/walk-check-time/REPORT.md`: the count stage took 90.2 s and 131 s on two 2.10 GHz placements of 2026-12-10. Settled by the coordinator.
+- The same bullet, 2026-12-11: the host defined, told apart by its boot time and `cpu MHz`, "half again as long", "CPU model". The cold read `explorations/coordinator/skill-cold-reads/2026-12-11-premises.md` (commit `deeea9a6b0`), its fixes settled by the coordinator.
