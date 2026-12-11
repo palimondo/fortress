@@ -1,0 +1,157 @@
+diff --git a/ProjectFortress/LibraryBuiltin/NativeArray.fss b/ProjectFortress/LibraryBuiltin/NativeArray.fss
+index 116f096504..bdafdb2d8b 100644
+--- a/ProjectFortress/LibraryBuiltin/NativeArray.fss
++++ b/ProjectFortress/LibraryBuiltin/NativeArray.fss
+@@ -12,8 +12,18 @@
+ component NativeArray
+ export NativeArray
+ 
++(* PROBE (explorations/perf-probes/unboxed-store): at RR64, the store of a PrimitiveArray is a double[],
++   chosen by a witness typecase as array1 chooses a vector; every other element type keeps the boxed store. *)
++__witness[\T\](): T = throw ForbiddenException(CallerViolation)
++__makeRR64ElementStore(n: ZZ32): JavaArrayStore =
++    builtinPrimitive("com.sun.fortress.nativeHelpers.arrayOps.makeRR64Elements")
++
+ object PrimitiveArray[\T, nat s0\]() extends Array1[\T,0,s0\]
+-  mem: JavaArrayStore = makeJavaArrayStore(s0)
++  mem: JavaArrayStore =
++      typecase __witness[\T\] of
++          () -> RR64 => __makeRR64ElementStore(s0)
++          else => makeJavaArrayStore(s0)
++      end
+   opr [i:ZZ32]:T = self.get(i)
+   get(i:ZZ32):T = cast[\T\](mem.get(i))
+   opr [i:ZZ32] := (v:T) : () = self.put(i,v)
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FortressArrayStore.java b/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FortressArrayStore.java
+index b36bf267e1..83af8ba8ea 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FortressArrayStore.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FortressArrayStore.java
+@@ -18,7 +18,7 @@ import fortress.AnyType.Any;
+  * cell's volatile semantics.  An element is initialised once: a second initialisation leaves the first
+  * value and answers false.  A read of an element that holds nothing raises IllegalStateException.
+  */
+-public final class FortressArrayStore {
++public class FortressArrayStore {
+     private static final VarHandle ELEMENT = MethodHandles.arrayElementVarHandle(Object[].class);
+ 
+     private final Object[] elements;
+@@ -27,12 +27,17 @@ public final class FortressArrayStore {
+         elements = new Object[size];
+     }
+ 
++    /** PROBE (perf-probes/unboxed-store): a subclass that holds its elements in its own Java array. */
++    protected FortressArrayStore() {
++        elements = null;
++    }
++
+     public int size() {
+         return elements.length;
+     }
+ 
+     /** The transaction of the current compiled task, or null outside one and off the compiled pool. */
+-    private static Transaction transaction() {
++    static Transaction transaction() {
+         return Thread.currentThread() instanceof FortressTaskRunner ? BaseTask.getCurrentTransaction() : null;
+     }
+ 
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FortressRR64ElementStore.java b/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FortressRR64ElementStore.java
+new file mode 100644
+index 0000000000..fb00952b4b
+--- /dev/null
++++ b/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FortressRR64ElementStore.java
+@@ -0,0 +1,53 @@
++package com.sun.fortress.compiler.runtimeValues;
++
++import java.lang.invoke.MethodHandles;
++import java.lang.invoke.VarHandle;
++
++/**
++ * PROBE (explorations/perf-probes/unboxed-store): the store of a mutable array of RR64 values behind
++ * FortressLibrary's trait JavaArrayStore, its elements in a double[].  A read answers a new RR64 box of
++ * the element (FRR64.make), and a write or an initialisation stores the box's double.  The element access
++ * has FortressArrayStore's volatile semantics, and each access asks for the current transaction as
++ * FortressArrayStore's does; the store takes no part in a transaction and refuses an access inside one.
++ * An initialisation writes the element and answers true, as FortressRR64ArrayStore's does.  An element
++ * never written reads 0.0.
++ */
++public final class FortressRR64ElementStore extends FortressArrayStore {
++    private static final VarHandle ELEMENT = MethodHandles.arrayElementVarHandle(double[].class);
++
++    private final double[] elements;
++
++    public FortressRR64ElementStore(int size) {
++        super();
++        elements = new double[size];
++    }
++
++    public int size() {
++        return elements.length;
++    }
++
++    private static void outsideTransaction() {
++        if (transaction() != null)
++            throw new UnsupportedOperationException("probe: an RR64 element store takes no part in a transaction");
++    }
++
++    public Object get(int i) {
++        outsideTransaction();
++        return FRR64.make((double) ELEMENT.getVolatile(elements, i));
++    }
++
++    public void put(int i, Object v) {
++        outsideTransaction();
++        ELEMENT.setVolatile(elements, i, ((FRR64) v).getValue());
++    }
++
++    public boolean init(int i, Object v) {
++        outsideTransaction();
++        ELEMENT.setVolatile(elements, i, ((FRR64) v).getValue());
++        return true;
++    }
++
++    public String toString() {
++        return "[RR64 element store of " + elements.length + "]";
++    }
++}
+diff --git a/ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/ArrayOps.java b/ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/ArrayOps.java
+index 30de1a4c35..17d6775fa0 100644
+--- a/ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/ArrayOps.java
++++ b/ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/ArrayOps.java
+@@ -28,6 +28,13 @@ public class ArrayOps {
+         }
+     }
+ 
++    /** PROBE (perf-probes/unboxed-store): walk keeps its AtomicArray for an array of RR64 values. */
++    public static final class makeRR64Elements extends NativeFn1 {
++        protected FValue applyToArgs(FValue size) {
++            return JavaArrayStoreObject.make(size.getInt());
++        }
++    }
++
+     public static final class get extends NativeMeth1 {
+         public FValue applyMethod(FObject self, FValue ii) {
+             AtomicArray v = (AtomicArray) self;
+diff --git a/ProjectFortress/src/com/sun/fortress/nativeHelpers/arrayOps.java b/ProjectFortress/src/com/sun/fortress/nativeHelpers/arrayOps.java
+index 03741a6512..3b2131ea09 100644
+--- a/ProjectFortress/src/com/sun/fortress/nativeHelpers/arrayOps.java
++++ b/ProjectFortress/src/com/sun/fortress/nativeHelpers/arrayOps.java
+@@ -2,6 +2,7 @@ package com.sun.fortress.nativeHelpers;
+ 
+ import com.sun.fortress.compiler.runtimeValues.FortressArrayStore;
+ import com.sun.fortress.compiler.runtimeValues.FortressRR64ArrayStore;
++import com.sun.fortress.compiler.runtimeValues.FortressRR64ElementStore;
+ 
+ /**
+  * The helpers of FortressLibrary's array stores: JavaArrayStore, over a FortressArrayStore, and
+@@ -28,6 +29,11 @@ public class arrayOps {
+         return s.init(i, v);
+     }
+ 
++    /** PROBE (perf-probes/unboxed-store): a JavaArrayStore whose elements, RR64 values, are a double[]. */
++    public static FortressArrayStore makeRR64Elements(int size) {
++        return new FortressRR64ElementStore(size);
++    }
++
+     public static FortressRR64ArrayStore makeRR64(int size) {
+         return new FortressRR64ArrayStore(size);
+     }
