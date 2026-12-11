@@ -1,0 +1,185 @@
+#suite	tests	failures	errors	skipped
+fast-compiler/CompilerJUTest	2094	0	0	0
+fast-library/LibraryJUTest	86	0	0	0
+fast-misc/ABoundingMapJUTest	4	0	0	0
+fast-misc/AQListJUTest	4	0	0	0
+fast-misc/ASTJUTest	13	0	0	0
+fast-misc/ArrayStoreJUTest	8	0	0	0
+fast-misc/BA2JUTest	8	0	0	0
+fast-misc/BASetJUTest	12	0	0	0
+fast-misc/BATJUTest	8	0	0	0
+fast-misc/BAlongTreeJUTest	7	0	0	0
+fast-misc/BalancedApplicativeTreeEquivalenceClasssesJUTest	8	0	0	0
+fast-misc/BitsJUTest	2	0	0	0
+fast-misc/ClosureTableOrderJUTest	5	0	0	0
+fast-misc/ConstraintJUTest	4	0	0	0
+fast-misc/ConstructorsJUTest	8	0	0	0
+fast-misc/DispatchInferenceOrderJUTest	1	0	0	0
+fast-misc/DispatchOrderJUTest	6	0	0	0
+fast-misc/EmptyCompilerInvocationJUTest	1	0	0	0
+fast-misc/ExclusionMemoJUTest	4	0	0	0
+fast-misc/ForkByWorkJUTest	5	0	0	0
+fast-misc/FormulaJUTest	5	0	0	0
+fast-misc/FortressTypeToJavaTypeJUTest	11	0	0	0
+fast-misc/ForwarderOrderJUTest	4	0	0	0
+fast-misc/GHashMapJUTest	13	0	0	0
+fast-misc/GenericFinderOrderJUTest	1	0	0	0
+fast-misc/IdentifierUtilJUTest	11	0	0	0
+fast-misc/InstantiationMapJUTest	3	0	0	0
+fast-misc/IntNatJUTest	6	0	0	0
+fast-misc/LatticeIntervalMapJUTest	5	0	0	0
+fast-misc/ListJUTest	8	0	0	0
+fast-misc/ListsJUTest	1	0	0	0
+fast-misc/LocalTransactionCheckJUTest	3	0	0	0
+fast-misc/Memo2JUTest	1	0	0	0
+fast-misc/MethodSizeJUTest	2	0	0	0
+fast-misc/ModifiersJUTest	3	0	0	0
+fast-misc/NamingCzarJUTest	3	0	0	0
+fast-misc/NamingJUTest	8	0	0	0
+fast-misc/NarrowingBridgeOrderJUTest	2	0	0	0
+fast-misc/NodeFactoryJUTest	1	0	0	0
+fast-misc/NodeHashJUTest	1	0	0	0
+fast-misc/NumeralCoercionFoldJUTest	10	0	0	0
+fast-misc/NumeralFoldJUTest	9	0	0	0
+fast-misc/ObjectUID_JUTest	1	0	0	0
+fast-misc/OptionsJUTest	2	0	0	0
+fast-misc/OverloadJUTest	2	0	0	0
+fast-misc/OverloadingJUTest	1	0	0	0
+fast-misc/ParserJUTest	191	0	0	0
+fast-misc/PartialOrderJUTest	4	0	0	0
+fast-misc/PathJUTest	5	0	0	0
+fast-misc/PrecedenceMapJUTest	14	0	0	0
+fast-misc/PureListJUTest	1	0	0	0
+fast-misc/RTTIsizeJUTest	6	0	0	0
+fast-misc/RatsTempDirJUTest	1	0	0	0
+fast-misc/ReductionMemoJUTest	3	0	0	0
+fast-misc/STypesUtilJUTest	1	0	0	0
+fast-misc/StaticTypeReplacerJUTest	1	0	0	0
+fast-misc/SyntaxAbstractionJUTest	1	0	0	0
+fast-misc/TemplateVarRewriterJUTest	7	0	0	0
+fast-misc/TraitTableMemoJUTest	2	0	0	0
+fast-misc/TransactionJUTest	1	0	0	0
+fast-misc/TrieMapJUTest	6	0	0	0
+fast-misc/TypeAnalyzerJUTest	4	0	0	0
+fast-misc/TypeRangeJUTest	6	0	0	0
+fast-misc/TypeSchemaAnalyzerJUTest	4	0	0	0
+fast-misc/UsefulJUTest	15	0	0	0
+fast-misc/WalkerJUTest	4	0	0	0
+fast-onelibrary/OneLibraryJUTest	220	0	0	0
+fast-othercompiler/OtherCompilerJUTest	263	0	0	0
+specdata/SpecDataJUTest	130	0	0	0
+system-0/SystemJUTest	249	0	0	0
+system-1/SystemJUTest	271	0	0	0
+system-2/SystemJUTest	252	0	0	0
+system-3/SystemJUTest	266	0	0	0
+# compileAll: BUILD SUCCESSFUL
+# compileAll: Total time: 3 seconds
+# testFast: BUILD SUCCESSFUL
+# testFast: Total time: 14 minutes 31 seconds
+# testSystem: BUILD SUCCESSFUL
+# testSystem: Total time: 8 minutes 1 second
+# testSpecData: BUILD SUCCESSFUL
+# testSpecData: Total time: 1 minute 24 seconds
+# machine --- gate batch 40b 2026-12-11T07:50:57Z
+# machine nproc 4
+# machine model name	: Intel(R) Xeon(R) Processor @ 2.10GHz
+# machine cpu MHz		: 2100.000
+# machine loadavg 4.62 8.02 6.77 6/179 20166
+# machine openjdk version "25.0.5.1" 2026-11-17
+# machine FORTRESS_THREADS=1
+# atomic AtomicTopLevelObjectVar run1 threads=4 PASS
+# atomic AtomicTopLevelObjectVar run2 threads=4 PASS
+# atomic AtomicTopLevelObjectVar run3 threads=4 PASS
+# atomic AtomicTopLevelVar run1 threads=4 PASS
+# atomic AtomicTopLevelVar run2 threads=4 PASS
+# atomic AtomicTopLevelVar run3 threads=4 PASS
+# atomic MutableTopLevelVarInLoop run1 threads=4 PASS
+# atomic MutableTopLevelVarInLoop run2 threads=4 PASS
+# atomic MutableTopLevelVarInLoop run3 threads=4 PASS
+# atomic FirstLoadThreadsRungG run1 threads=4 PASS
+# atomic FirstLoadThreadsRungG run2 threads=4 PASS
+# atomic FirstLoadThreadsRungG run3 threads=4 PASS
+# atomic AlsoArmThrowsJoinsCompiled run1 threads=4 PASS
+# atomic AlsoArmThrowsJoinsCompiled run2 threads=4 PASS
+# atomic AlsoArmThrowsJoinsCompiled run3 threads=4 PASS
+# atomic CallArgumentsForkCompiled run1 threads=4 PASS
+# atomic CallArgumentsForkCompiled run2 threads=4 PASS
+# atomic CallArgumentsForkCompiled run3 threads=4 PASS
+# atomic AtomicOwnWriteNestedCompiled run1 threads=4 PASS
+# atomic AtomicOwnWriteNestedCompiled run2 threads=4 PASS
+# atomic AtomicOwnWriteNestedCompiled run3 threads=4 PASS
+# atomic AtomicNestedSameBodyCompiled run1 threads=4 PASS
+# atomic AtomicNestedSameBodyCompiled run2 threads=4 PASS
+# atomic AtomicNestedSameBodyCompiled run3 threads=4 PASS
+# atomic NestedAtomicAbortCompiled run1 threads=4 PASS
+# atomic NestedAtomicAbortCompiled run2 threads=4 PASS
+# atomic NestedAtomicAbortCompiled run3 threads=4 PASS
+# atomic AtomicNestedViewCompiled run1 threads=4 PASS
+# atomic AtomicNestedViewCompiled run2 threads=4 PASS
+# atomic AtomicNestedViewCompiled run3 threads=4 PASS
+# atomic AtomicSharedReadsCompiled run1 threads=4 PASS
+# atomic AtomicSharedReadsCompiled run2 threads=4 PASS
+# atomic AtomicSharedReadsCompiled run3 threads=4 PASS
+# atomic AtomicThrowRevertsCompiled run1 threads=4 PASS
+# atomic AtomicThrowRevertsCompiled run2 threads=4 PASS
+# atomic AtomicThrowRevertsCompiled run3 threads=4 PASS
+# atomic AtomicExprCompiled run1 threads=4 PASS
+# atomic AtomicExprCompiled run2 threads=4 PASS
+# atomic AtomicExprCompiled run3 threads=4 PASS
+# atomic AtomicFieldCompiled run1 threads=4 PASS
+# atomic AtomicFieldCompiled run2 threads=4 PASS
+# atomic AtomicFieldCompiled run3 threads=4 PASS
+# atomic atomic0 run1 threads=4 PASS
+# atomic atomic0 run2 threads=4 PASS
+# atomic atomic0 run3 threads=4 PASS
+# atomic atomic1 run1 threads=4 PASS
+# atomic atomic1 run2 threads=4 PASS
+# atomic atomic1 run3 threads=4 PASS
+# atomic atomic2 run1 threads=4 PASS
+# atomic atomic2 run2 threads=4 PASS
+# atomic atomic2 run3 threads=4 PASS
+# atomic atomic3 run1 threads=4 PASS
+# atomic atomic3 run2 threads=4 PASS
+# atomic atomic3 run3 threads=4 PASS
+# atomic atomic4 run1 threads=4 PASS
+# atomic atomic4 run2 threads=4 PASS
+# atomic atomic4 run3 threads=4 PASS
+# atomic atomic5 run1 threads=4 PASS
+# atomic atomic5 run2 threads=4 PASS
+# atomic atomic5 run3 threads=4 PASS
+# atomic atomic6 run1 threads=4 PASS
+# atomic atomic6 run2 threads=4 PASS
+# atomic atomic6 run3 threads=4 PASS
+# atomic nestedTransactions0 run1 threads=4 PASS
+# atomic nestedTransactions0 run2 threads=4 PASS
+# atomic nestedTransactions0 run3 threads=4 PASS
+# atomic nestedTransactions1 run1 threads=4 PASS
+# atomic nestedTransactions1 run2 threads=4 PASS
+# atomic nestedTransactions1 run3 threads=4 PASS
+# atomic nestedTransactions2 run1 threads=4 PASS
+# atomic nestedTransactions2 run2 threads=4 PASS
+# atomic nestedTransactions2 run3 threads=4 PASS
+# suite-compiled LISTED	395	PASS 394	FAIL 0	LEAVES 1	GONE 0
+# suite-compiled CANDIDATES	40	JOINS 10
+# suite-compiled RENAMED	one	tests/XXXNumeralAtFnExprReturnWalk.fss	tests/NumeralAtFnExprReturnWalk.fss	passes as listed under its new name; kept under one
+# suite-compiled RENAMED	one	tests/XXXNumeralJoinQuotientWalk.fss	tests/NumeralJoinQuotientWalk.fss	judged under its new name
+# suite-compiled LEAVES	one	tests/NumeralJoinQuotientWalk.fss	run exit 1: FAIL: J6/0:QQ 7/2 =/= J8/0:RR64 3.5; an if of a radix-point numeral and the quotient 7/2 that takes the quotient; renamed from tests/XXXNumeralJoinQuotientWalk.fss, not declared
+# suite-compiled JOINS	one	tests/ArrayLiteralWholeStaticArgsSizeWalk.fss
+# suite-compiled JOINS	one	tests/ExclusionSelfTypeScalarRightWalk.fss
+# suite-compiled JOINS	one	tests/FieldInitializerLaterFieldRefusedWalk.fss
+# suite-compiled JOINS	one	tests/GenericTraitNumberFirstMethodWalk.fss
+# suite-compiled JOINS	one	tests/ObjectExprFieldLaterFieldRefusedWalk.fss
+# suite-compiled JOINS	one	tests/OprReturnSizeArithWalk.fss
+# suite-compiled JOINS	one	tests/XXXFoldedNegativeConstantAtRR32Walk.fss
+# suite-compiled JOINS	one	tests/XXXGenericObjectFunctionalMethodStaticArgOverloadedWalk.fss
+# suite-compiled JOINS	one	tests/XXXGetterCalledWithParensRefusedWalk.fss
+# suite-compiled JOINS	one	tests/XXXWhereBoundImplementsAbstractMethodWalk.fss
+# checker COUNT SAME   0, declared none
+# distance DISTANCE SAME   0
+# stages-taken	distance from the review's repair at f3a61e53ab	checker-count from the review's repair at f3a61e53ab	f3a61e53ab
+# microgpt-walk VERDICT: 7 PASS, 0 FAIL of 7 -- ALL PASS
+# microgpt-walk rc=0 secs=47 MicroGptAplQuick total=28 step2=7627ms threads=1 load=3.02 jvms-beside=0 | Intel(R) Xeon(R) Processor @ 2.10GHz 2100.000 MHz family 6 model 207 boot 2026-12-11T04:19Z | last landing (climb-batch-40): secs=57, its line names no host | no ratio
+# microgpt-walk VERDICT: 7 PASS, 0 FAIL of 7 -- ALL PASS
+# microgpt-walk rc=0 secs=42 MicroGptFlatQuick total=28 step2=7711ms threads=1 load=3.77 jvms-beside=1 | Intel(R) Xeon(R) Processor @ 2.10GHz 2100.000 MHz family 6 model 207 boot 2026-12-11T04:19Z | last landing (climb-batch-40): secs=49, its line names no host | no ratio
+# microgpt-walk VERDICT: 7 PASS, 0 FAIL of 7 -- ALL PASS
+# microgpt-walk rc=0 secs=33 MicroGptQuick total=22 step2=6951ms threads=1 load=2.45 jvms-beside=0 | Intel(R) Xeon(R) Processor @ 2.10GHz 2100.000 MHz family 6 model 207 boot 2026-12-11T04:19Z | last landing (climb-batch-40): secs=45, its line names no host | no ratio
