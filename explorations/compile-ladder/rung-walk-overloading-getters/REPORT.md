@@ -85,7 +85,12 @@ The load check and the instance factory are `OverloadedFunction`'s (`exploration
 
 ## Sentences of the specification made false
 
-None found: `grep -rn '~1385\b\|~1386\b\|~1367\b\|~1360\b\|~1395\b\|~1423\b\|~1424\b\|~1425\b\|~1429\b\|~1392\b\|~1393\b\|~1394\b' Specification --include=*.tex` prints nothing, and no sentence of `basic/overloading.tex`, `advanced/overloading.tex`, `basic/traits.tex`, `basic/components/source-code.tex` or `basic/trait-parameters.tex` says what walk does at these rows (grep for "interpreter" and "walk" there prints only `trait-parameters.tex:59`, on a bound's default, which stays true).
+The rows' own grep, `grep -rn '~1385\b\|~1386\b\|~1367\b\|~1360\b\|~1395\b\|~1423\b\|~1424\b\|~1425\b\|~1429\b\|~1392\b\|~1393\b\|~1394\b' Specification --include=*.tex`, prints nothing. A grep of the text for what the interpreter does with a `bool` parameter finds two, both from R-1367's `bool` half, for the batch after (rung D edits the specification in this run):
+
+- `Specification/basic/inference.tex:530-533`, made false. Before: "Neither implementation infers a \KWD{bool} parameter yet: the compiled type checker refuses by name to infer a \KWD{bool}, \KWD{dim} or \KWD{unit} parameter, and the interpreter does not unify a \KWD{bool} one (row~307 of the revival's gap ledger)." After, in substance: the compiled type checker refuses by name to infer a `bool`, `dim` or `unit` parameter (row 307); the interpreter unifies a `bool` static argument with the `bool` parameter that a parameter type writes, as it does a size, but not an operator one (row 1367).
+- `Specification/appendices/changes.tex:6794-6796`, "\KWD{bool} is not usable (row~307), and the interpreter stops on an object whose \KWD{opr} static parameter names an operator method of that object (row~1157)": made false for the interpreter, which now runs a declaration generic in a `bool` parameter at a `bool` argument (`tests/GenericArmBoolWalk.fss`); true still of the compiled checker.
+
+No sentence of `basic/overloading.tex`, `advanced/overloading.tex`, `basic/traits.tex`, `basic/components/source-code.tex` or `basic/trait-parameters.tex` says what walk does at the other rows; `appendices/changes.tex:3273-3280` (an object type over a static parameter read as excluding, R-788's shape) stays true, since R-1429's reading changes an F-bound at an object, not `Box[\T\]` beside `Box[\ZZ32\]`.
 
 ## Points to report
 
@@ -95,7 +100,7 @@ None found: `grep -rn '~1385\b\|~1386\b\|~1367\b\|~1360\b\|~1395\b\|~1423\b\|~14
 - Rows not small, each with its whole new line in record.md: R-1367 (its `opr` half), R-1393, R-1394, R-1395 (walk's half), R-1360, R-1425.
 - Programs that walk refuses after the change: none of the library, of microGPT or of the walk suites (testSystem green; mg-run 7 of 7 three times). The suite's run on b45ff13166 found two that the first forms refused or ran differently, `tests/ReflectTest` through `Library/Set.fss:86` and `:110` and `tests/GenericInsideTraitMethodReturnRuleWalk`; 88feb07c20 changed the code, not the programs.
 - Open rows that cite a file edited, beyond the section, each staying by fork X3 (the rung fixes no row beyond its section's): on `OverloadedFunction.java` R-416, R-97, R-384, R-539, R-589, R-697, R-779, R-785, R-787, R-788, R-806, R-893, R-999, R-1044, R-1221, R-1270, R-1271, R-1289, R-611 (R-1187, R-615, R-1016 and R-458 are not defects of the file's code); on `FTraitOrObject.java` R-371, R-846; on `SymbolicType.java` R-407.
-- Sentences of the specification made false: none.
+- Sentences of the specification made false: `basic/inference.tex:530-533` and `appendices/changes.tex:6794-6796`, each before and after in "Sentences of the specification made false".
 - Files edited: the four Java files above, the tests above, `explorations/compile-ladder/gate/suite-compiled.tsv`; `Bool.java` and `SymbolicType.java` lie beyond the files that the section names (`SymbolicType.excludesOtherInner` is where R-1429's trace put the cause; `Bool` is `IntNat`'s sibling for `bool` arguments).
 
 ## Decisions
@@ -125,7 +130,7 @@ None found: `grep -rn '~1385\b\|~1386\b\|~1367\b\|~1360\b\|~1395\b\|~1423\b\|~14
 `FORTRESS_LIBRARY=one bin/fortress typecheck`, once each with this build, from a copy under `tmp/`:
 
 - `GenericTraitNumberFirstMethodWalk.fss`: no error, rc=0, so the checker accepts the pair that walk now loads.
-- `GenericArmBoolWalk.fss`: 'Static argument inference for the bool static parameter b is not supported by the type checker.', rc=255. That is the checker's own limit (R-307), not a rule of the specification, which infers a `bool` static argument as any other (`basic/inference.tex`); the walk test pins the valid case.
+- `GenericArmBoolWalk.fss`: 'Static argument inference for the bool static parameter b is not supported by the type checker.', rc=255. That is the checker's own limit (R-307); the static call's inference of a `bool` argument is a case that `basic/inference.tex:427-429` does not yet describe, and the walk test asserts the dispatch at run time, where `basic/overloading.tex`, "Overloading Resolution" makes the generic declaration applicable at the instance that the value fixes.
 - `GenericObjectFunctionalMethodStaticArgWalk` and `GenericTraitNumberFirstOperatorWalk` are on the gate's compiled list, renamed there, and the gate judges them; `GenericTraitNumberFirstOperatorWalk`'s added `HasRank` exclusion is not seen by the compiled path before the gate.
 
 ## Questions for the curator
