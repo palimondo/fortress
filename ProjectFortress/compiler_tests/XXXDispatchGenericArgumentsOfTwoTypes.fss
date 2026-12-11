@@ -1,0 +1,22 @@
+(* A generic declaration whose type parameter types two arguments, or a pair's two elements, applies at dispatch to values of two types below its bound (overloading.tex, section "Overloading Resolution"). *)
+component XXXDispatchGenericArgumentsOfTwoTypes
+export Executable
+
+both[\T extends Object\](a: T, b: T): String = "generic"
+both(a: Any, b: Any): String = "any"
+pairOf[\T extends Object\](p: (T, T)): String = "generic pair"
+pairOf(x: Any): String = "any"
+
+run(): () = do
+  n: Any = 1
+  m: Any = 2
+  s: Any = "s"
+  ns: Any = (1, "s")
+  assert(both(n, m), "generic", "two numbers run the generic declaration")
+  println("REACHED")
+  assert(both(n, s), "generic", "a number and a string run the generic declaration, at an instance that holds both")
+  assert(pairOf(ns), "generic pair", "a pair of a number and a string runs the generic declaration, at an instance that holds both")
+  println("PASS")
+end
+
+end
