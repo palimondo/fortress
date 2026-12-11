@@ -341,7 +341,7 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
         extendWithMethods(inheritedMs ++ fns)
         val old_inTraitOrObject = inTraitOrObject
         inTraitOrObject = true
-        val new_decls = walk(decls).asInstanceOf[List[Decl]]
+        val new_decls = walkFieldsInOrder(decls)
         inTraitOrObject = old_inTraitOrObject
         val result = SObjectExpr(info,
                                  STraitTypeHeader(sparams, mods, name, where, throwsC,
@@ -719,29 +719,34 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
     extendWithVarsNoCheck(vars)
 
   /* The names of the field whose initial-value expression the walk is in and of the fields
-   * that the object declaration being walked declares after it: only the fields declared
-   * before it are in scope there (objects.tex, "Field Declarations"), though the field and a
-   * later field shadow a name of an enclosing scope in all of the object (declarations.tex,
-   * "Reach and Scope of Declarations"). Empty elsewhere, in a method among them. */
+   * that the object declaration or object expression being walked declares after it: only
+   * the fields declared before it are in scope there (objects.tex, "Field Declarations"),
+   * though the field and a later field shadow a name of an enclosing scope in all of the
+   * object (declarations.tex, "Reach and Scope of Declarations"). They stay so in an object
+   * expression within that initial-value expression, save those that its own fields declare
+   * again; empty elsewhere, in an object declaration's method among them. */
   private var laterFields = Set[String]()
 
-  /* An object declaration's members, each field's initial-value expression walked with the
-   * field and the fields declared after it in laterFields, and each other member with none. */
+  /* The members of an object declaration or an object expression, each field's initial-value
+   * expression walked with the field and the fields declared after it in laterFields, beside
+   * an enclosing field's laterFields that these fields do not declare again, and each other
+   * member with those enclosing ones alone. */
   private def walkFieldsInOrder(decls: List[Decl]): List[Decl] = {
     val names = decls.map {
       case SVarDecl(_, lhs, _) => lhs.map(_.getName.getText).toSet
       case _ => Set[String]()
     }
-    decls.zipWithIndex.map { case (d, i) =>
-      val outer = laterFields
+    val outer = laterFields
+    val enclosing = outer -- names.flatten
+    val result = decls.zipWithIndex.map { case (d, i) =>
       laterFields = d match {
-        case SVarDecl(_, _, Some(_)) => names.drop(i).flatten.toSet
-        case _ => Set[String]()
+        case SVarDecl(_, _, Some(_)) => enclosing ++ names.drop(i).flatten
+        case _ => enclosing
       }
-      val result = walk(d).asInstanceOf[Decl]
-      laterFields = outer
-      result
+      walk(d).asInstanceOf[Decl]
     }
+    laterFields = outer
+    result
   }
 
   private def extendWithVars(vars: Set[Id]) = {

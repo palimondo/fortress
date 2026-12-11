@@ -1,0 +1,18 @@
+(* An object expression's field initializer that names a field of the object expression declared after it is a static error, since only the earlier fields are in scope there, so walk refuses the program at load (objects.tex, section "Field Declarations"). *)
+component ObjectExprFieldLaterFieldRefusedWalk
+export Executable
+
+trait Hd
+  getter num(): ZZ32
+end
+
+mk(a: ZZ32): Hd =
+  object extends Hd
+    early: ZZ32 = later + 1
+    later: ZZ32 = a
+    getter num(): ZZ32 = early
+  end
+
+run(): () = println(mk(2).num)
+
+end

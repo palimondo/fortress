@@ -1,4 +1,4 @@
-(* The fields of object expressions are their own: two object expressions may each declare a field data, beside a top-level variable data. *)
+(* The fields of object expressions are their own: two object expressions may each declare a field data, beside a top-level variable data, and one in a field's initializer beside a later field data of its object (declarations.tex, section "Reach and Scope of Declarations"). *)
 component ObjectExprFieldNamesWalk
 export Executable
 
@@ -20,10 +20,21 @@ two(): Hd =
     getter num(): ZZ32 = data
   end
 
+object Holder()
+  held: Hd =
+    object extends Hd
+      data: ZZ32 = 3
+      getter num(): ZZ32 = data
+    end
+  data: ZZ32 = 4
+end
+
 run(): () = do
   assert(one().num, 1, "the first object expression reads its own field data")
   assert(two().num, 2, "the second object expression reads its own field data")
   assert(data, 100, "the top-level variable data")
+  assert(Holder().held.num, 3, "an object expression in a field's initializer reads its own field data, not its object's later field data")
+  assert(Holder().data, 4, "the object's own field data")
 end
 
 end
