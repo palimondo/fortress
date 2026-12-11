@@ -1,8 +1,11 @@
-(* AdamC4 -- C4's Adam and learning rate (explorations/run-c4/src/MicroGptFlat.fss)
-   under names of their own, for C5's quick check. *)
+(* AdamC4 -- C4's step, Adam and learning rate (explorations/run-c4/src/MicroGptFlat.fss)
+   under names of their own, for C5's checks. *)
 component AdamC4
 export AdamC4
-import MicroGptFlat.{ adam, learningRate }
-adam4(p, m, v, g, t, lr) = adam(p, m, v, g, t, lr)
+import MicroGptFlat.{ Gpt, adam, learningRate }
+gpt4 = Gpt[\16, 16, 4, 4, 27\]()
+step4[\nat nb, nat np\](p: Vector[\RR64,np\], b: Vector[\ZZ32,nb\]) = gpt4.step(p, b)
+adam4[\nat np\](p: Vector[\RR64,np\], m: Vector[\RR64,np\], v: Vector[\RR64,np\], g: Vector[\RR64,np\], t: ZZ32, lr: RR64) =
+    adam(p, m, v, g, t, lr)
 learningRate4(s) = learningRate(s)
 end
