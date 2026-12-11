@@ -1,0 +1,4 @@
+tests=FieldInitializerShadowedNameRefused
+compile
+compile_err_contains=File FieldInitializerShadowedNameRefused.fss has 1 error.
+compile_err_WIcontains=Variable n is not defined here: a field's initial value names only the fields declared before it.

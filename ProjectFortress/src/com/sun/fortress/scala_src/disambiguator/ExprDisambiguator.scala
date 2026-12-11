@@ -258,7 +258,7 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
                                                   walk(contract).asInstanceOf[Option[Contract]],
                                                   extendsClause,
                                                   walk(old_params).asInstanceOf[Option[List[Param]]],
-                                                  walk(decls).asInstanceOf[List[Decl]]),
+                                                  walkFieldsInOrder(decls)),
                                  self)
         env = old_env
         inTraitOrObject = false
@@ -384,6 +384,11 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
           else {
             error("Name may refer to " + NU.namesString(objs) + ".", vref); vref
           }
+        } else if (id.getApiName.isNone && laterFields.contains(id.getText)) {
+          // a field declared after the field whose initial value this is
+          error("Variable " + id + " is not defined here: a field's initial value " +
+                "names only the fields declared before it.", id)
+          vref
         } else {
           var api = toOption(name.getApiName)
           var fields = List[Id]()
@@ -712,6 +717,32 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
 
   private def extendWithFields(vars: Set[Id]) =
     extendWithVarsNoCheck(vars)
+
+  /* The names of the fields that the object declaration being walked declares after the
+   * field whose initial-value expression the walk is in: only the fields declared before it
+   * are in scope there (objects.tex, "Field Declarations"), though a later field shadows a
+   * name of an enclosing scope in all of the object (declarations.tex, "Reach and Scope of
+   * Declarations"). Empty elsewhere, in a method among them. */
+  private var laterFields = Set[String]()
+
+  /* An object declaration's members, each field's initial-value expression walked with the
+   * fields declared after it in laterFields, and each other member with none. */
+  private def walkFieldsInOrder(decls: List[Decl]): List[Decl] = {
+    val names = decls.map {
+      case SVarDecl(_, lhs, _) => lhs.map(_.getName.getText).toSet
+      case _ => Set[String]()
+    }
+    decls.zipWithIndex.map { case (d, i) =>
+      val outer = laterFields
+      laterFields = d match {
+        case SVarDecl(_, _, Some(_)) => names.drop(i + 1).flatten.toSet
+        case _ => Set[String]()
+      }
+      val result = walk(d).asInstanceOf[Decl]
+      laterFields = outer
+      result
+    }
+  }
 
   private def extendWithVars(vars: Set[Id]) = {
     checkForShadowingVars(vars); extendWithVarsNoCheck(vars)
