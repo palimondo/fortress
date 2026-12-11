@@ -67,6 +67,15 @@ abstract public class SymbolicType extends FTypeTrait {
             for (FType t1 : getExtends()) {
                 for (FType t2 : other.getExtends()) {
                     exclDump("Checking exclusion of upper bounds; ");
+                    // an F-bound beside the other's bound that cannot be extended, read at it
+                    Boolean atLeaf = boundAtLeaf(t1, t2);
+                    if (atLeaf == null) atLeaf = ((SymbolicType) other).boundAtLeaf(t2, t1);
+                    if (atLeaf != null) {
+                        if (!atLeaf.booleanValue()) continue;
+                        exclDumpln("upper bound ", t1, " at ", t2, " excludes.");
+                        addExclude(other);
+                        return true;
+                    }
                     if (t1.excludesOther(t2)) {
                         exclDumpln("upper bounds ", t1, " and ", t2, " exclude.");
                         addExclude(other);
