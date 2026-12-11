@@ -1,0 +1,13 @@
+component ExpGenMain
+import ExpGenA.{...}
+export Executable
+trait R2[\I\] extends R[\I\]
+  opr =(self, other: R2[\I\]): Boolean = true
+end
+object First[\I\](k: ZZ32) extends { R2[\I\], Q[\I\] } end
+object Later[\I\](k: ZZ32) extends { Q[\I\], R2[\I\] } end
+run(): () = do
+  println("generic object, R2 first: " eqq[\ZZ32\](First[\ZZ32\](1), First[\ZZ32\](1)))
+  println("generic object, R2 later: " eqq[\ZZ32\](Later[\ZZ32\](1), Later[\ZZ32\](1)))
+end
+end

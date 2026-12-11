@@ -1,0 +1,22 @@
+(* A method that a trait overloads more specifically, reached through an object's supertrait other than its first, runs where another component calls the wider method (overloading.tex, section "Overloading Resolution"). *)
+component OverloadLaterPrint
+import OverloadLaterWide.{...}
+export Executable
+
+trait Narrow extends Wide
+  pairKind(self, other: Narrow): String = "narrow"
+  dottedKind(other: Narrow): String = "narrow"
+end
+object NarrowFirst extends { Narrow, Plain } end
+object NarrowLater extends { Plain, Narrow } end
+
+run(): () = do
+  println("functional method, Narrow the first supertrait" || ": " || pairKindAtWide(NarrowFirst, NarrowFirst))
+  println("functional method, Narrow a later supertrait" || ": " || pairKindAtWide(NarrowLater, NarrowLater))
+  println("dotted method, Narrow the first supertrait" || ": " || dottedKindAtWide(NarrowFirst, NarrowFirst))
+  println("dotted method, Narrow a later supertrait" || ": " || dottedKindAtWide(NarrowLater, NarrowLater))
+  println("functional method, two objects of Narrow" || ": " || pairKindAtWide(NarrowLater, NarrowFirst))
+  println("PASS")
+end
+
+end

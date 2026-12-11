@@ -1,0 +1,155 @@
+diff --git a/ProjectFortress/compiler_tests/OverloadLaterWide.fsi b/ProjectFortress/compiler_tests/OverloadLaterWide.fsi
+new file mode 100644
+index 0000000000..1a316e35dc
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/OverloadLaterWide.fsi
+@@ -0,0 +1,13 @@
++(* A trait Wide with a functional and a dotted method, and calls of both at Wide's type, for OverloadThroughLaterSupertrait. *)
++api OverloadLaterWide
++
++trait Wide
++  pairKind(self, other: Wide): String
++  dottedKind(other: Wide): String
++end
++trait Plain extends Wide end
++
++pairKindAtWide(a: Wide, b: Wide): String
++dottedKindAtWide(a: Wide, b: Wide): String
++
++end
+diff --git a/ProjectFortress/compiler_tests/OverloadLaterWide.fss b/ProjectFortress/compiler_tests/OverloadLaterWide.fss
+new file mode 100644
+index 0000000000..0380b644d2
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/OverloadLaterWide.fss
+@@ -0,0 +1,14 @@
++(* A trait Wide with a functional and a dotted method, and calls of both at Wide's type, for OverloadThroughLaterSupertrait. *)
++component OverloadLaterWide
++export OverloadLaterWide
++
++trait Wide
++  pairKind(self, other: Wide): String = "wide"
++  dottedKind(other: Wide): String = "wide"
++end
++trait Plain extends Wide end
++
++pairKindAtWide(a: Wide, b: Wide): String = pairKind(a, b)
++dottedKindAtWide(a: Wide, b: Wide): String = a.dottedKind(b)
++
++end
+diff --git a/ProjectFortress/compiler_tests/OverloadThroughLaterSupertrait.fss b/ProjectFortress/compiler_tests/OverloadThroughLaterSupertrait.fss
+new file mode 100644
+index 0000000000..ddd2df18b4
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/OverloadThroughLaterSupertrait.fss
+@@ -0,0 +1,22 @@
++(* A method that a trait overloads more specifically, reached through an object's supertrait other than its first, runs where another component calls the wider method (overloading.tex, section "Overloading Resolution"). *)
++component OverloadThroughLaterSupertrait
++import OverloadLaterWide.{...}
++export Executable
++
++trait Narrow extends Wide
++  pairKind(self, other: Narrow): String = "narrow"
++  dottedKind(other: Narrow): String = "narrow"
++end
++object NarrowFirst extends { Narrow, Plain } end
++object NarrowLater extends { Plain, Narrow } end
++
++run(): () = do
++  assert(pairKindAtWide(NarrowFirst, NarrowFirst), "narrow", "functional method, Narrow the first supertrait")
++  assert(pairKindAtWide(NarrowLater, NarrowLater), "narrow", "functional method, Narrow a later supertrait")
++  assert(dottedKindAtWide(NarrowFirst, NarrowFirst), "narrow", "dotted method, Narrow the first supertrait")
++  assert(dottedKindAtWide(NarrowLater, NarrowLater), "narrow", "dotted method, Narrow a later supertrait")
++  assert(pairKindAtWide(NarrowLater, NarrowFirst), "narrow", "functional method, two objects of Narrow")
++  println("PASS")
++end
++
++end
+diff --git a/ProjectFortress/compiler_tests/OverloadThroughLaterSupertrait.test b/ProjectFortress/compiler_tests/OverloadThroughLaterSupertrait.test
+new file mode 100644
+index 0000000000..af2101ca62
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/OverloadThroughLaterSupertrait.test
+@@ -0,0 +1,5 @@
++# The program whose object reaches a trait's more specific functional and dotted methods through a supertrait not its first, called from another component at the wider trait's type, links and runs them.
++tests=OverloadThroughLaterSupertrait
++link
++run
++run_out_contains=PASS
+diff --git a/ProjectFortress/one_library_tests/OneLibraryRunMatrixBoundsEquality.fss b/ProjectFortress/one_library_tests/OneLibraryRunMatrixBoundsEquality.fss
+new file mode 100644
+index 0000000000..218bd839ff
+--- /dev/null
++++ b/ProjectFortress/one_library_tests/OneLibraryRunMatrixBoundsEquality.fss
+@@ -0,0 +1,19 @@
++(* The bounds of two matrices, or of two rank-3 arrays, of one shape are equal, by the range's own =, so a whole array assigns to another (overloading.tex, section "Overloading Resolution"). *)
++component OneLibraryRunMatrixBoundsEquality
++export Executable
++
++run(): () = do
++  m = matrix[\RR64,2,2\]()
++  n = matrix[\RR64,2,2\]().fill(1.0)
++  assert(m.bounds = n.bounds, "two 2 by 2 matrices have equal bounds")
++  m[:] := n
++  assert(m[1,0], 1.0, "m[:] := n copies n's elements")
++  t = array3[\RR64,2,2,2\]()
++  u = array3[\RR64,2,2,2\]().fill(1.0)
++  assert(t.bounds = u.bounds, "two 2 by 2 by 2 arrays have equal bounds")
++  t[:] := u
++  assert(t[1,0,1], 1.0, "t[:] := u copies u's elements")
++  println("PASS")
++end
++
++end
+diff --git a/ProjectFortress/one_library_tests/OneLibraryRunMatrixBoundsEquality.test b/ProjectFortress/one_library_tests/OneLibraryRunMatrixBoundsEquality.test
+new file mode 100644
+index 0000000000..f6ee67e928
+--- /dev/null
++++ b/ProjectFortress/one_library_tests/OneLibraryRunMatrixBoundsEquality.test
+@@ -0,0 +1,5 @@
++# The program that compares two matrices' and two rank-3 arrays' bounds and assigns one array to the other runs and passes its checks.
++tests=OneLibraryRunMatrixBoundsEquality
++link
++run
++run_out_contains=PASS
+diff --git a/ProjectFortress/one_library_tests/OneLibraryRunMatrixBoundsEqualityLink.test b/ProjectFortress/one_library_tests/OneLibraryRunMatrixBoundsEqualityLink.test
+index e0fe5e4f89..d57694a1a4 100644
+--- a/ProjectFortress/one_library_tests/OneLibraryRunMatrixBoundsEqualityLink.test
++++ b/ProjectFortress/one_library_tests/OneLibraryRunMatrixBoundsEqualityLink.test
+@@ -1,3 +1,3 @@
+-# The program that compares two matrices' bounds and assigns one to the other links under the one library's selection.
+-tests=XXXOneLibraryRunMatrixBoundsEquality
++# The program that compares two matrices' and two rank-3 arrays' bounds and assigns one array to the other links under the one library's selection.
++tests=OneLibraryRunMatrixBoundsEquality
+ link
+diff --git a/ProjectFortress/one_library_tests/XXXOneLibraryRunMatrixBoundsEquality.fss b/ProjectFortress/one_library_tests/XXXOneLibraryRunMatrixBoundsEquality.fss
+deleted file mode 100644
+index 36adfafad4..0000000000
+--- a/ProjectFortress/one_library_tests/XXXOneLibraryRunMatrixBoundsEquality.fss
++++ /dev/null
+@@ -1,15 +0,0 @@
+-(* The bounds of two matrices of one shape are equal, by the two-dimensional range's own =, so a whole matrix assigns to another (overloading.tex, section "Overloading Resolution"). *)
+-component XXXOneLibraryRunMatrixBoundsEquality
+-export Executable
+-
+-run(): () = do
+-  m = matrix[\RR64,2,2\]()
+-  n = matrix[\RR64,2,2\]().fill(1.0)
+-  println("REACHED")
+-  assert(m.bounds = n.bounds, "two 2 by 2 matrices have equal bounds")
+-  m[:] := n
+-  assert(m[1,0], 1.0, "m[:] := n copies n's elements")
+-  println("PASS")
+-end
+-
+-end
+diff --git a/ProjectFortress/one_library_tests/XXXOneLibraryRunMatrixBoundsEquality.test b/ProjectFortress/one_library_tests/XXXOneLibraryRunMatrixBoundsEquality.test
+deleted file mode 100644
+index 14423ad7dd..0000000000
+--- a/ProjectFortress/one_library_tests/XXXOneLibraryRunMatrixBoundsEquality.test
++++ /dev/null
+@@ -1,4 +0,0 @@
+-# The program that compares two matrices' bounds and assigns one to the other runs and passes its checks: today the bounds compare unequal after REACHED.
+-tests=XXXOneLibraryRunMatrixBoundsEquality
+-run
+-run_out_contains=REACHED
