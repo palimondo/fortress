@@ -1,0 +1,20 @@
+component XXXWhereBoundImplementsAbstractMethodWalk
+export Executable
+
+(* An object's generic method whose where condition bounds its own static parameter as the header of an inherited abstract method does implements that method (traits.tex, section "Method Declarations"; trait-parameters.tex, section "Where Clauses"). *)
+
+trait A end
+object Oa extends A end
+
+trait T
+    m[\U extends A\](u: U): String
+end
+object O extends T
+    m[\U\](u: U): String where { U extends A } = "O"
+end
+
+run(): () = do
+    assert(O.m(Oa), "O", "the where-bounded method implements the header-bounded abstract one")
+  end
+
+end

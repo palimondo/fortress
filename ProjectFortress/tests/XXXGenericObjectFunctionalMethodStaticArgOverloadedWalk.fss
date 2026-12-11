@@ -1,0 +1,19 @@
+component XXXGenericObjectFunctionalMethodStaticArgOverloadedWalk
+export Executable
+
+(* A generic object's own generic functional method, called with its own static argument written, runs at the receiver's instance of the object's static parameters also where a top-level function of its name is overloaded with it, which runs where its arguments select it (basic/overloading.tex, section "Overloading Resolution"). *)
+
+object Bx[\nat p, nat r\](v: ZZ32)
+    glue[\nat e\](self, b: Bx[\r,e\]): ZZ32 = v + b.v + e
+end
+glue[\nat e\](x: ZZ32, y: ZZ32): ZZ32 = x + y + e
+
+run(): () = do
+    a = Bx[\2,3\](1)
+    b = Bx[\3,4\](2)
+    n: ZZ32 = 1
+    assert(glue[\4\](a, b), 7, "the method with e written as 4, for a of p 2, r 3 and b of p 3, r 4")
+    assert(glue[\4\](n, 2), 7, "the top-level function with e written as 4")
+  end
+
+end

@@ -1,10 +1,10 @@
-component XXXGenericTraitNumberFirstOperatorWalk
+component GenericTraitNumberFirstOperatorWalk
 export Executable
 
-(* Under walk, a generic trait's functional + with the number first loads beside AdditiveGroup's own +, the two excluding at their second parameters, since the trait excludes every multiplicative ring (advanced/overloading.tex, "Declarations with Static Parameters"). *)
+(* Under walk, a generic trait's functional + with the number first loads beside AdditiveGroup's own +, the two excluding at their second parameters, since the trait excludes every multiplicative ring, and beside the library's number-first + of an array, since it excludes every array (advanced/overloading.tex, "Declarations with Static Parameters"). *)
 
 trait Vec[\T extends { Number, MultiplicativeRing[\T\] }\] extends AdditiveGroup[\Vec[\T\]\]
-        excludes { AnyMultiplicativeRing }
+        excludes { AnyMultiplicativeRing, HasRank }
     getter x(): T
     opr +(self, v: Vec[\T\]): Vec[\T\] = V[\T\](self.x + v.x)
     opr -(self): Vec[\T\] = V[\T\](- self.x)

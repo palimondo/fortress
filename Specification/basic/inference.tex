@@ -527,10 +527,12 @@ outside its object, at a supertype of that type, and at an overloaded call
 The third item of the team's draft note below asks whether inference may give a
 static parameter \TYP{BottomType}; the rule of \secref{static-arg-inference},
 taken from the type group's paper of 2019, answers that it may not.
-Neither implementation infers a \KWD{bool} parameter yet: the compiled type
-checker refuses by name to infer a \KWD{bool}, \KWD{dim} or \KWD{unit}
-parameter, and the interpreter does not unify a \KWD{bool} one (row~307 of
+The compiled type checker does not infer a \KWD{bool} parameter yet: it refuses
+by name to infer a \KWD{bool}, \KWD{dim} or \KWD{unit} parameter (row~307 of
 the revival's gap ledger).
+The interpreter unifies a \KWD{bool} static argument with the \KWD{bool}
+parameter that a parameter type writes, as it does a size, but not an
+\KWD{opr} one (row~1367).
 The example of \secref{boolparams}, a coercion whose \KWD{bool} parameter only
 its parameter type mentions, can be applied only if its argument fixes that
 parameter.}

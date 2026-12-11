@@ -1,0 +1,17 @@
+component XXXTopLevelBesideSelfTypedMethodOverlapRefusedWalk
+export Executable
+
+(* A top-level function on an object and any value beside a self-typed trait's functional method that the object inherits overlap at the object paired with itself, neither more specific and no declaration at their meet, and are refused at load (advanced/overloading.tex, section "Meet Rule"). *)
+
+trait AddG[\T extends AddG[\T\]\]
+    glom(self, other: T): String = "group"
+end
+object Ww extends AddG[\Ww\] end
+
+glom(x: Ww, y: Any): String = "plain"
+
+run(): () = do
+    println(glom(Ww, Ww))
+  end
+
+end

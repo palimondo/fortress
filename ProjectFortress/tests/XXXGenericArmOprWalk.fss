@@ -1,0 +1,25 @@
+(* Under walk, a call dispatched over a plain declaration and one generic in an opr static parameter runs the generic one where it is more specific. *)
+component XXXGenericArmOprWalk
+export Executable
+
+trait Shape
+  tag(): ZZ32
+end
+object OpBox[\opr ODOT\]() extends Shape
+  tag(): ZZ32 = 3
+end
+object Plain() extends Shape
+  tag(): ZZ32 = 1
+end
+
+pickO(x: Shape): Shape = Plain()
+pickO[\opr ODOT\](x: OpBox[\ODOT\]): OpBox[\ODOT\] = x
+
+shapeOf(x: Shape): Shape = x
+
+run(): () = do
+  o: Shape = shapeOf(OpBox[\+\]())
+  assert(pickO(o).tag(), 3, "overloading.tex, section \"Overloading Resolution\": the opr arm takes an OpBox")
+end
+
+end

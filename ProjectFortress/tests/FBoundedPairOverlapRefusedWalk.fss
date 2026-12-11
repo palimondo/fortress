@@ -1,0 +1,16 @@
+component FBoundedPairOverlapRefusedWalk
+export Executable
+
+(* Two generic functions that overlap where one parameter is F-bounded and the other bounded by an object that extends that trait, neither more specific and no declaration at their meet, are refused at load (advanced/overloading.tex, section "Meet Rule"). *)
+
+trait Cmp[\T\] end
+object K extends Cmp[\K\] end
+
+g[\T extends Cmp[\T\]\](x: T, y: String): String = "cmp"
+g[\U extends K\](x: U, y: Any): String = "k"
+
+run(): () = do
+    println(g(K, "s"))
+  end
+
+end

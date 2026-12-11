@@ -22181,3 +22181,45 @@ rewritten
 rewritten
 
 | 1375 | against the one library the compiled checker refuses, at `RR32`, a constant that the numeral fold makes negative with a radix point: `r: RR32 = 0.25 - 0.75` gives 'Right-hand side has type RR64, but declared type is RR32.', where the numeral `-0.5` converts | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/expressions/literals.tex`, "Literals" | `ProjectFortress/one_library_tests/XXXFoldedNegativeConstantAtRR32.test` | climb batch 39b rung B's skeptic | siblings: 956, 1179, 1328. The fold writes a negative constant with a radix point as prefix minus on a parenthesized numeral (`IntegerLiteralFoldingVisitor.written`, `compiler/desugarer/IntegerLiteralFoldingVisitor.java`), where a written `-0.5` becomes one numeral; the step that types the written form `RR64` is not traced. A single assignment and a tuple assignment are refused alike: `r := 0.25 - 0.75`, 'Could not assign an expression of type RR64 to variable r of type RR32.'. With rung N's checker commits of climb batch 39b in the tree, its `XXX` test stays an expected failure ('Saw expected failure', the gather's run on the merged tree). Workaround: write the numeral, `-0.5`. |
+
+### Row 1367
+
+rewritten
+
+| 1367 | under walk, a call dispatched over a plain declaration and one generic in a `bool` or `opr` static parameter runs the plain one where the generic one is more specific: `pickO(o)` for an `OpBox[\+\]` runs `pickO(x: Shape)`, not `pickO[\opr ODOT\](x: OpBox[\ODOT\])` | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/overloading.tex`, "Overloading Resolution" | ProjectFortress/tests/XXXGenericArmBoolOprWalk.fss | climb batch 39 rung S | siblings: R-761, R-1157. Walk's inference does not unify a `bool` or `opr` static argument, so the generic arm is no candidate: `onlyB(BoolBox[\true\]())` for `onlyB[\bool b\](x: BoolBox[\b\])` alone stops, 'Cannot unify BoolBox[\true\] … with BoolBox[\b\]'. `FTraitOrObject.unifyNonVarGeneric` (`interpreter/evaluator/types/FTraitOrObject.java:303-310` at 229ff3c188) unifies a type and a `nat` argument only; `FTypeOpr.unifyStaticArg` (`types/FTypeOpr.java:61-66`) is unimplemented. The checker refuses the bool form (R-307), crashes on the opr one (R-1366). |
+
+### Row 1360
+
+rewritten
+
+| 1360 | walk runs a getter invoked with `()`: `t.g()` for `getter g(): Boolean` declared in a trait `T` answers the getter's value, where the specification invokes a getter only with the field access syntax and the compiled checker refuses the call, 'No such method T.g.' | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/traits.tex`, "Method Declarations" | explorations/compile-ladder/plan-40/probes/loaders/GetterParens.fss | plan-40 loaders probe | Walk prints 'field access: true' and 'with parentheses: true'; `FORTRESS_LIBRARY=one fortress compile` refuses line 15. The form let `FileSupport.fss` call `eof()` and `ready()` at ten sites that walk ran and the checker refused (18 of its 24 errors); R-633 fixed three such library sites. A rule settles it: a gated `XXX` walk test. |
+
+### Row 1393
+
+rewritten
+
+| 1393 | under walk, a call of a generic functional method among overloads runs a declaration whose own `where` condition the argument breaks: `hf(Hh, Ob)` gives "A" for `hf[\U\](self, u: U): String where { U extends A }` beside `hf[\V\](self, v: V): String where { V extends B }` in trait `H`, `Ob` a `B` | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/trait-parameters.tex`, "Where Clauses" | none | climb batch 39c rung O's skeptic | siblings: R-1313, R-777. A `where` condition on a method's own static parameters is checked at the call, by the curator's decision. With the bounds in the headers walk prints 'A', 'B'; with the clauses, 'A', 'A', on fd5548e2d1 and 2f1b01c2d1, `A excludes { B }`, `object Hh extends H`. The compiled checker accepts the pair; the code generator then stops as for its header twin, R-724's 'ClassCastException: FunctionalMethod cannot be cast to Method'. The same on e3c1f54137, with climb batch 39c rung V's walk; its gated expected failure is owed. Workaround: bound the parameters in the headers. |
+
+### Row 1394
+
+rewritten
+
+| 1394 | walk loads an object that declares again without its `where` clause a generic method whose `where` condition in a trait bounds the method's own static parameter: `m[\U\](u: U): String where { U extends A }` in `T`, `m[\U\](u: U): String` in `object O extends T`; it refuses the header-bound form | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/traits.tex`, "Method Declarations"; `basic/trait-parameters.tex`, "Where Clauses" | none | climb batch 39c rung O's skeptic | siblings: R-1314. A `where` condition on a method's own static parameters bounds them, by the curator's decision, so `O`'s declaration does not replace `T`'s, whose parameter type differs; `O` provides both, which meet at `(O, A)` with no declaration there. With `U extends A` in the header walk refuses at load, 'Overloading of m[\U extends A\]', and the compiled checker refuses both forms, 'Invalid overloading of m in object O' (fd5548e2d1; the checker accepted the `where` form at 2f1b01c2d1). Walk runs `O.m(Oa)` as 'O', also on e3c1f54137, with climb batch 39c rung V's walk. |
+
+### Row 1395
+
+rewritten
+
+| 1395 | walk refuses at load an object whose generic method bounds its static parameter by a `where` condition, where the abstract method it implements has the bound in its header: `m[\U\](u: U): String where { U extends A }` in `object O extends T`, abstract `m[\U extends A\](u: U): String` in `T` | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/traits.tex`, "Method Declarations"; `basic/trait-parameters.tex`, "Where Clauses" | none | climb batch 39c rung O's skeptic | siblings: R-871. A `where` condition on a method's own static parameters bounds them, by the curator's decision, so `O`'s method implements `T`'s. Walk refuses at load: 'Object O does not define an abstract method declared in type T' (`interpreter/evaluator/values/Constructor.java:434`). The compiled checker reads the condition in its abstract-method check as in its overloading check (`OverloadingChecker.boundedStaticParameters`), and the program compiles and runs (`compiler_tests/WhereBoundImplementsAbstract`). |
+
+### Row 1425
+
+rewritten
+
+| 1425 | under walk, a program's top-level function more specific than a library trait's functional method of its name loads, and a call runs the method: `opr +[\nat s\](a: Vector[\RR64,s\], x: RR64)` beside `Vector`'s `opr +(self, other: T)`, a static error; the compiled run takes the program's body | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/components/source-code.tex`, "Import Statements" | ProjectFortress/tests/XXXProgramVectorPlusBesideLibraryMethodWalk.fss | climb batch 40 rung Y's skeptic | siblings: R-1385, R-918, R-342, R-237. Walk checks a program's declarations of a library operator name against the library's only where the program declares two or more of the name, and only on a cold cache; the same pair inside one component it refuses at load, on a cold cache (R-342). On the base, 206b7614a0, the same with `Vector`'s own `+` of two vectors beside a program's `opr +[\nat s\](a: Vector[\RR64,s\], b: Vector[\RR64,s\])`: walk 8.0, the library's, compiled 12.0, the program's. The checker accepts the program by R-918's cause. C5's vocabulary declared the number form until 670f24f305. |
+
+### Row 307
+
+rewritten
+
+| 307 | **the compiled checker refuses by name to infer a `bool`, `dim` or `unit` static parameter** | NEGATIVE-VERIFIED | implementation gap (checker) | `Specification/basic/trait-parameters.tex`, "Bool Parameters"; `Specification/basic/inference.tex`, "Type Inference" | `ProjectFortress/compiler_tests/XXXNatBoolChecker.test` | ours (prelude probe) | siblings: R-761, R-763, R-764. `makeInferenceArg` throws '… bool static parameter b is not supported by the type checker.' (`STypesUtil.scala:585-606` at `63e420a33`) at the declaration's parameter, not the call, hiding the component's other errors; `nat` and `int` ones are inferred. So it refuses `pick(x: Shape)` beside `pick[\bool b\](x: BoolBox[\b\])` (probe at `2ac58ab65c`). Walk does not unify a `bool` one. A size that `reflect` makes at run time runs compiled, read back, dispatched on or opened at a call (`tests/NatReflectTest.fss`, `compiler_tests/NatOpenRun`). full text: history, R-307 |

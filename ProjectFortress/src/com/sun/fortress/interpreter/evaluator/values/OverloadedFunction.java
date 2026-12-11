@@ -569,8 +569,12 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
 
             if (!distinct && !overloadOk()) {
                 DomainReading read = validOnDeclaredDomains(o1, o2, new_overloads);
-                if (read == DomainReading.VALID) return;
-                if (unrelated != -1 && !sawSymbolic1 && !sawSymbolic2 && overlapCovered(o1, pl1, o2, pl2, new_overloads)) return;
+                if (read == DomainReading.VALID
+                    || unrelated != -1 && !sawSymbolic1 && !sawSymbolic2
+                       && overlapCovered(o1, pl1, o2, pl2, new_overloads)) {
+                    refuseTopLevelInsideMethod(o1, o2, within);
+                    return;
+                }
                 if (read != DomainReading.NOT_READ) {
                     exclDumpSkip();
                     error(o1, o2, within, ruleFailure(read, o1, o2));
@@ -581,8 +585,22 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
             }
 
             describeOverloadingFailure(o1, o2, within, pl1, pl2);
+            refuseTopLevelInsideMethod(o1, o2, within);
 
             return;
+        }
+
+        /**
+         * Refuses a pair that no rule above refused where one is a top-level
+         * function more specific than the other, a functional method
+         * (topLevelInsideFunctionalMethod), so that a rule that refuses the
+         * pair names itself first.
+         */
+        private void refuseTopLevelInsideMethod(Overload o1, Overload o2, Environment within) {
+            if (topLevelInsideFunctionalMethod(o1, o2) || topLevelInsideFunctionalMethod(o2, o1)) {
+                exclDumpSkip();
+                error(o1, o2, within, ruleFailure(DomainReading.TOP_LEVEL_INSIDE_METHOD, o1, o2));
+            }
         }
 
         public boolean overloadOk() {
@@ -808,6 +826,12 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
      * own generic and a functional method of a generic trait, without static
      * parameters of its own, is read as two own generics are, the trait's
      * static parameters standing for the method's own (traitMethodPairValid).
+     * A pair of two generic traits' functional methods, neither with static
+     * parameters of its own, is read as two own generics are, each trait's
+     * static parameters standing for the method's own.  A functional method
+     * of a generic trait, without static parameters of its own, beside a
+     * declaration without static parameters is read as an own generic is,
+     * the trait's static parameters standing for the method's own.
      * A pair of two generic dotted methods' symbolic instances is read as two
      * own generics are, each with its receiver (methodPairValid).
      * The reading names the rule that refuses the pair, or says that the
@@ -822,12 +846,13 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
         }
         if (ownGeneric(f1) && traitMethod(f2)) return traitMethodPairValid(o1, o2, all, false);
         if (ownGeneric(f2) && traitMethod(f1)) return traitMethodPairValid(o2, o1, all, true);
+        if (traitMethod(f1) && traitMethod(f2)) return genericPairValid(o1, o2, all);
         Overload gen;
         Overload plain;
-        if (ownGeneric(f1) && !(f2 instanceof GenericFunctionOrMethod)) {
+        if ((ownGeneric(f1) || traitMethod(f1)) && !(f2 instanceof GenericFunctionOrMethod)) {
             gen = o1;
             plain = o2;
-        } else if (ownGeneric(f2) && !(f1 instanceof GenericFunctionOrMethod)) {
+        } else if ((ownGeneric(f2) || traitMethod(f2)) && !(f1 instanceof GenericFunctionOrMethod)) {
             gen = o2;
             plain = o1;
         } else {
@@ -989,6 +1014,44 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
         if (read == DomainReading.FIRST_RETURN_TYPE) return DomainReading.SECOND_RETURN_TYPE;
         if (read == DomainReading.SECOND_RETURN_TYPE) return DomainReading.FIRST_RETURN_TYPE;
         return read;
+    }
+
+    /**
+     * fn is a top-level function, with or without static parameters, and
+     * meth a functional method whose declared domain holds fn's: an
+     * instance of meth holds fn's declared domain where meth is generic, in
+     * its trait's static parameters or its own, and otherwise fn's declared
+     * domain, each static parameter of fn standing for itself, is a subtype
+     * of meth's.  No top-level function may be more specific than a
+     * functional method (Specification/basic/components/source-code.tex,
+     * section "Import Statements"), also within one component.  The pair is
+     * read whatever its parameter-by-parameter reading, which takes an
+     * object type to exclude a type that it extends, once no other rule has
+     * refused it.
+     */
+    static private boolean topLevelInsideFunctionalMethod(Overload fn, Overload meth) {
+        if (!topLevelFunction(fn) || meth instanceof Overload.MethodOverload || meth.getSelfParameterIndex() < 0) {
+            return false;
+        }
+        List<FType> df = fn.getParams();
+        List<FType> dm = meth.getParams();
+        if (hasRest(df) || hasRest(dm) || df.size() != dm.size()) return false;
+        SingleFcn m = meth.getFn();
+        try {
+            return m instanceof GenericFunctionOrMethod ? instanceHolding(m, df, true) != null :
+                   FTypeTuple.make(df).subtypeOf(FTypeTuple.make(dm));
+        }
+        catch (FortressException ex) {
+            return false;
+        }
+    }
+
+    /** o is a top-level function's declaration, with or without static parameters, and no method. */
+    static private boolean topLevelFunction(Overload o) {
+        if (o instanceof Overload.MethodOverload || o.getSelfParameterIndex() >= 0) return false;
+        SingleFcn f = o.getFn();
+        if (f instanceof HasSelfParameter || f instanceof MethodClosure) return false;
+        return f instanceof FGenericFunction || f instanceof FunctionClosure;
     }
 
     /**
@@ -1240,8 +1303,9 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
     }
 
     /**
-     * The declared domains of an own generic function f (o1) and an own
-     * generic function or a declaration without static parameters g (o2),
+     * The declared domains of an own generic function, or a generic trait's
+     * functional method, f (o1) and an own generic function or such a method
+     * or a declaration without static parameters g (o2),
      * each over its own static parameters (Apart), exclude each other read
      * whole, by existential reduction: a value of both has, at each position,
      * one instance of each generic type that the two parameter types there
@@ -1253,7 +1317,7 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
      * so made equal read as one (meetParams), the two parameter types at some
      * position exclude at every instance of the static parameters they still
      * mention (excludesAtMeet).  Static arguments that may be equal but do not
-     * match so are left apart, which shows less.  Where g is a functional
+     * match so are left apart, which shows less.  Where f or g is a functional
      * method of a self-typed trait (selfTypeParameter), its self parameter
      * type at the meet is the intersection of the trait's instance and the
      * self-type parameter X there, which excludes a type where one of its
@@ -1343,9 +1407,19 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
                     selfX = gMeet.get(gArgs.indexOf(x));
                 }
             }
+            int fSelfAt = -1;
+            FType fSelfX = null;
+            if (f instanceof GenericFunctionalMethod) {
+                FType x = selfTypeParameter((GenericFunctionalMethod) f, fArgs, d1);
+                if (x != null) {
+                    fSelfAt = ((GenericFunctionalMethod) f).getSelfParameterIndex();
+                    fSelfX = fMeet.get(fArgs.indexOf(x));
+                }
+            }
             for (int k = 0; k < m1.size(); k++) {
                 if (excludesAtMeet(deRest(m1.get(k)), deRest(m2.get(k)))) return true;
                 if (k == selfAt && excludesAtMeet(deRest(m1.get(k)), selfX)) return true;
+                if (k == fSelfAt && excludesAtMeet(fSelfX, deRest(m2.get(k)))) return true;
             }
             return false;
         }
@@ -3350,45 +3424,184 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
 
     private class Factory implements Factory1P<List<FType>, Fcn, HasAt> {
 
+        /**
+         * The overloaded function at the static arguments args that a call
+         * writes: the instance at args of each generic declaration whose
+         * static parameters take them; of a generic trait's or object's
+         * functional method with static parameters of its own, the instance
+         * at args of those alone (ownArgsInstance), where no instance of the
+         * same declaration at an instance of the trait takes args.  Of two
+         * instances whose domains are equal at args, one whose declaration's
+         * bounds args meet (boundsHold) stands alone beside one whose bounds
+         * they do not, as a declaration with static parameters is applicable
+         * only at an instance whose static arguments satisfy their bounds
+         * (P-45), and otherwise the one whose declaration's declared domain
+         * lies strictly inside the other's, as the most specific declaration
+         * runs.  An instance whose domain no other shares stays, its bounds
+         * unread, as a generic function's instance reads none.  One instance
+         * is answered as itself, several as an overloaded function that
+         * chooses among them by the call's arguments.
+         */
         public Fcn make(List<FType> args, HasAt location) {
-            // TODO finish this.
-
-            SingleFcn f = null;
-            OverloadedFunction of = null;
+            List<SingleFcn> instances = new ArrayList<SingleFcn>();
+            List<SingleFcn> declared = new ArrayList<SingleFcn>();
+            List<Boolean> bounded = new ArrayList<Boolean>();
+            List<GenericFunctionalMethod> ownOnly = new ArrayList<GenericFunctionalMethod>();
 
             for (Overload ol : getOverloads()) {
                 SingleFcn sfcn = ol.getFn();
-                if (sfcn instanceof GenericFunctionOrMethod) {
-                    GenericFunctionOrMethod gf = (GenericFunctionOrMethod) sfcn;
-
-                    // Check that args matches the static parameters of the generic function
-                    // TODO -- can a generic instantiation result in an unfulfillable overloading?
-
-                    if (compatible(args, gf.getStaticParams())) {
-
-                        SingleFcn tf = gf.typeApply(args, location);
-                        if (f == null) {
-                            f = tf;
-                        } else if (of == null) {
-                            of = new OverloadedFunction(getFnName(), getWithin());
-                            of.addOverload(f);
-                            of.addOverload(tf);
-                        } else {
-                            of.addOverload(tf);
-                        }
-                    }
-
+                if (!(sfcn instanceof GenericFunctionOrMethod)) continue;
+                GenericFunctionOrMethod gf = (GenericFunctionOrMethod) sfcn;
+                if (compatible(args, gf.getStaticParams())) {
+                    instances.add(gf.typeApply(args, location));
+                    declared.add(sfcn);
+                    bounded.add(Boolean.valueOf(boundsHold(gf, args, location)));
+                } else if (sfcn instanceof GenericFunctionalMethod) {
+                    ownOnly.add((GenericFunctionalMethod) sfcn);
                 }
             }
-            if (of != null) {
+            for (GenericFunctionalMethod gfm : ownOnly) {
+                boolean taken = false;
+                for (SingleFcn d : declared) {
+                    taken |= d instanceof FGenericFunction && ((FGenericFunction) d).getFnDecl() == gfm.getFnDecl();
+                }
+                if (taken) continue;
+                SingleFcn tf = ownArgsInstance(gfm, args, location);
+                if (tf == null) continue;
+                instances.add(tf);
+                declared.add(gfm);
+                bounded.add(Boolean.TRUE);
+            }
+
+            List<SingleFcn> kept = new ArrayList<SingleFcn>();
+            for (int i = 0; i < instances.size(); i++) {
+                boolean outer = false;
+                for (int j = 0; j < instances.size() && !outer; j++) {
+                    if (j == i || !sameInstanceDomain(instances.get(i), instances.get(j))) continue;
+                    boolean bi = bounded.get(i).booleanValue();
+                    boolean bj = bounded.get(j).booleanValue();
+                    outer = bj && !bi || bj == bi && declaredStrictlyInside(declared.get(j), declared.get(i));
+                }
+                if (!outer) kept.add(instances.get(i));
+            }
+            if (kept.size() == 1) return kept.get(0);
+            if (kept.size() > 1) {
+                OverloadedFunction of = new OverloadedFunction(getFnName(), getWithin());
+                for (SingleFcn tf : kept) of.addOverload(tf);
                 of.finishInitializing();
                 return of;
             }
-            if (f != null) return f;
             return error(location, errorMsg("No matches for instantiation of overloaded function ",
                                             OverloadedFunction.this,
                                             " with ",
                                             Useful.listInParens(args)));
+        }
+    }
+
+    /**
+     * The static arguments args meet the bounds that the generic declaration
+     * g declares for its type parameters, in its header and in its own where
+     * clause, which bounds them as its header does (P-151), each bound read
+     * with g's static parameters at args.  A bound that cannot be evaluated,
+     * a symbolic argument and a where clause that introduces variables of its
+     * own are taken as met.
+     */
+    static private boolean boundsHold(GenericFunctionOrMethod g, List<FType> args, HasAt site) {
+        if (!(g instanceof FGenericFunction)) return true;
+        FGenericFunction gf = (FGenericFunction) g;
+        List<StaticParam> params = gf.getStaticParams();
+        if (params.size() != args.size() || FType.anyAreSymbolic(args)) return true;
+        try {
+            Environment env = gf.getEnv().extendAt(site);
+            EvalType.bindGenericParameters(params, args, env, site, gf.getFnDecl());
+            env.bless();
+            EvalType et = new EvalType(env);
+            for (int i = 0; i < params.size(); i++) {
+                StaticParam p = params.get(i);
+                if (!NodeUtil.isTypeParam(p)) continue;
+                for (Type b : p.getExtendsClause()) {
+                    if (!args.get(i).subtypeOf(et.evalType(b))) return false;
+                }
+            }
+            Option<WhereClause> where = gf.getWhere();
+            if (where.isNone() || !where.unwrap().getBindings().isEmpty()) return true;
+            for (WhereConstraint w : where.unwrap().getConstraints()) {
+                if (!(w instanceof WhereExtends)) continue;
+                WhereExtends we = (WhereExtends) w;
+                String n = NodeUtil.nameString(we.getName());
+                for (int i = 0; i < params.size(); i++) {
+                    if (!NodeUtil.isTypeParam(params.get(i)) || !NodeUtil.getName(params.get(i)).equals(n)) continue;
+                    for (BaseType st : we.getSupers()) {
+                        if (!args.get(i).subtypeOf(et.evalType(st))) return false;
+                    }
+                }
+            }
+        }
+        catch (FortressException ex) {
+            return true;
+        }
+        return true;
+    }
+
+    /**
+     * The instance of the functional method gfm of a generic trait or object,
+     * which declares static parameters of its own, at a call that writes
+     * args, the static arguments of the method's own static parameters
+     * alone: the written arguments instantiate the method's own static
+     * parameters (Specification/basic/overloading.tex, section
+     * "Applicability to Named Functional Calls"), and the receiver fixes the
+     * trait's, which stay symbolic here.  The instance invokes the
+     * receiver's method at args (GenericFunctionalMethod.OwnClosure).  Null
+     * where args do not fit the method's own static parameters.
+     */
+    static private SingleFcn ownArgsInstance(GenericFunctionalMethod gfm, List<FType> args, HasAt location) {
+        List<StaticParam> own = NodeUtil.getStaticParams(gfm.getFnDecl());
+        if (own.isEmpty() || !compatible(args, own)) return null;
+        Simple_fcn sym = gfm.getSymbolic();
+        if (!(sym instanceof FunctionClosure) || ((FunctionClosure) sym).instArgs == null) return null;
+        List<FType> symArgs = ((FunctionClosure) sym).instArgs;
+        int k = symArgs.size() - own.size();
+        if (k < 0) return null;
+        List<FType> traitArgs = new ArrayList<FType>(symArgs.subList(0, k));
+        List<FType> instArgs = new ArrayList<FType>(traitArgs);
+        instArgs.addAll(args);
+        Environment clenv = gfm.getEnv().extendAt(location);
+        EvalType.bindGenericParameters(gfm.getStaticParams(), instArgs, clenv, location, gfm.getFnDecl());
+        FTraitOrObjectOrGeneric self = gfm.getSelfParameterTypeAsGeneric().make(traitArgs, gfm.getFnDecl());
+        FunctionalMethod cl = new GenericFunctionalMethod.OwnClosure(clenv, gfm.getFnDecl(), instArgs, args,
+                                                                     gfm.getSelfParameterIndex(), self);
+        cl.finishInitializing();
+        return cl;
+    }
+
+    /** The domains of the two instances are equal. */
+    static private boolean sameInstanceDomain(SingleFcn f, SingleFcn g) {
+        try {
+            FType df = FTypeTuple.make(f.getDomain());
+            FType dg = FTypeTuple.make(g.getDomain());
+            return df.subtypeOf(dg) && dg.subtypeOf(df);
+        }
+        catch (FortressException ex) {
+            return false;
+        }
+    }
+
+    /**
+     * The declared domain of f lies strictly inside that of g, each an own
+     * generic, whose declared domain is read over its own instances, or a
+     * declaration without static parameters (declaredInside).
+     */
+    static private boolean declaredStrictlyInside(SingleFcn f, SingleFcn g) {
+        if (!(ownGeneric(f) || !(f instanceof GenericFunctionOrMethod))
+            || !(ownGeneric(g) || !(g instanceof GenericFunctionOrMethod))) return false;
+        List<FType> df = f.getNormalizedDomain();
+        List<FType> dg = g.getNormalizedDomain();
+        if (hasRest(df) || hasRest(dg) || df.size() != dg.size()) return false;
+        try {
+            return declaredInside(df, g, dg) && !declaredInside(dg, f, df);
+        }
+        catch (FortressException ex) {
+            return false;
         }
     }
 

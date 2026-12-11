@@ -6795,9 +6795,11 @@ abruptly, and its \VAR{val} throws it; on the compiled path a spawned
 thread has no methods (row~82).
 An underscore before a digit is read as a radix (row~15).
 Of the static parameters that are not types, \KWD{nat} and \KWD{int} are
-built; \KWD{bool} is not usable (row~307), and the interpreter
-stops on an object whose \KWD{opr} static parameter names an operator method
-of that object (row~1157).
+built; \KWD{bool} is not usable on the compiled path, whose type checker
+refuses to infer it (row~307), and the interpreter unifies a \KWD{bool} static
+argument at a call but not an \KWD{opr} one (row~1367), and stops on an object
+whose \KWD{opr} static parameter names an operator method of that object
+(row~1157).
 A function with the modifier \KWD{test} runs; a test with generators and a
 property stop their component (rows~121 and~122).
 Three forms of \KWD{where} clauses are built (\secref{revival-where},

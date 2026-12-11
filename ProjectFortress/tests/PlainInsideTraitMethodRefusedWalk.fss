@@ -1,4 +1,4 @@
-component XXXPlainInsideTraitMethodRefusedWalk
+component PlainInsideTraitMethodRefusedWalk
 export Executable
 
 (* A top-level function over an object, beside the functional method of the object's trait, is more specific than the functional method, a static error that walk refuses at load (components/source-code.tex, section "Import Statements"). *)
