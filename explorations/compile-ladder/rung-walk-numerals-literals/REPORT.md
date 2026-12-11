@@ -173,6 +173,7 @@ No other sentence: no Appendix I entry or note says how the interpreter treats a
 7. **P-185: the whole list checked against the literal's counted sizes, by axis.** Ways not taken: building at the list's sizes and letting the copy fail, whose message names no axis; accepting a list and ignoring its bounds, which the rule refuses. The order of the list's sizes is the array type's, rows first (`LHSEvaluator.literalSizes`), pinned by a two-by-three literal in the test.
 8. **Test names by topic,** not the probes' names, as `tests-writing.md` asks ("Names, comments, citations"); the brief's "under its own name" read so.
 9. **R-1337 left open** although its probe passes (fork X3; section 12).
+10. **NEW-W2-3 filed with no compiled test.** Ways not taken: an expected-failure pair in `one_library_tests/`, whose plain link test turns red the moment the checker refuses the program, possibly by rung N's change in this same run; a fix in the checker, rung N's files. Evidence: the brief's "Files", "Not: … the checker, C's and N's".
 
 ## 9. Defects, each with its home
 
@@ -182,6 +183,7 @@ No other sentence: no Appendix I entry or note says how the interpreter treats a
 - P-185's walk half, every whole list refused on the base: home 1, NEW-W2-1 in record.md for the gather to add and close.
 - R-1431: home 1, the test respelled.
 - Every program that imports `List.{...}` and `Map.{...}` is refused by the compiled checker under the one library, `singleton`'s Return Type Rule: home 3, NEW-W2-2 (reproducer none, the command and output in its notes). It shows on `CovariantCollectionArmsWalk.fss` once :88 no longer stops the checker first.
+- The compiled checker accepts a radix-point numeral, written or folded, that rounds to an infinity at `RR64` as an operand of `RR64`'s `+` or prefix `-` (section 11): home 2 by P-173, which settles it, but its gated expected failure is a compiled test of the checker's behaviour, rung N's area, which rung N's numeral rows (R-1375's prefix minus among them) may change in this run, so that a test written here could turn the gate red on the merged tree; NEW-W2-3 in record.md, its test left to the checker's rung (a settled fix for the batch after).
 - R-1337's case passes on the rung's code: no new home; its row stays open (section 12).
 
 ## 10. The stages and STAGE_BLIND
@@ -210,6 +212,23 @@ On the final code (the last code commit ba019dcc3d; 64cdc68266 changes a test on
     rc=0 secs=23 MicroGptQuick total=14 ...
     VERDICT: 7 PASS, 0 FAIL of 7 -- ALL PASS   (each of the three)
 
+    bash tmp/run-demos.sh tmp/demos   (the driver of rung-team-demos/REPORT.md, "Commands worked out"; 64cdc68266)
+    demos: 52 run, 52 reached their end
+
+All the rung's tests together, after the last change of code:
+
+    $H1 $PWD/tmp/h6 <the sixteen tests of section 1 and their .test files>   (d23c856bd4)
+    OK (16 tests)
+
+The checker's reading of the new plain tests (step 10: the change is walk's, but the tests assert what the checker also judges), `FORTRESS_LIBRARY=one bin/fortress typecheck ProjectFortress/tests/<name>.fss` once each on 64cdc68266's build, each refusal read against the rules:
+
+- Accepted (rc=0): `ExtendsClauseSizeArithWalk`, `OprReturnSizeArithWalk`, `NumeralAtFnExprReturnWalk`, `NumeralJoinQuotientWalk`, `ArrayLiteralUntypedWalk`.
+- `FoldedQuotientAtParameterWalk`: ':14:12-16: Could not check call to function g - RR64->String is not applicable to an argument of type QQ.' (R-1374), ':15:19-23: Right-hand side has type Array1[\OR(QQ,RR64),0,2\], but declared type is Array1[\RR64,0,2\].' (R-1416), ':17:19-23: Explicit static arguments do not match the required arguments for Array1' (R-1410): each a checker row of rung N's; P-173 and P-185 give walk's answer.
+- `ArrayPasteUntypedWalk`: ':10:19-21' and ':10:34-36', 'Explicit static arguments do not match …' (R-1410); the untyped paste of arrays, `:9`, is accepted.
+- `ArrayLiteralWholeStaticArgsWalk`, `…SizeWalk`, `…LowerWalk`: 'Type checker generated.:0:0: Array elements must be a subtype of explicitly declared type RR64.': the checker's half of P-185 (R-1410, rung N's), which reads the whole list but converts no numeral into its element type, and names no place; `…CountWalk`: ':6:22-26: Explicit static arguments do not match …', a refusal the rule gives too.
+- `NumeralFoldedInfinityAtReceiverWalk`: ':5:17-18: The numeral (150…0.0) rounds to infinity in RR64.', as walk.
+- `NumeralFoldedInfinityAtOperandWalk`, `NumeralFoldedInfinityNegatedWalk`, `NumeralPointInfinityAtOperandWalk`: accepted (rc=0), where P-173 refuses them statically: a checker gap, NEW-W2-3 (section 9).
+
 ## 12. Open rows that cite an edited file, beyond the section's (P-180, fork X3)
 
 `python3 explorations/coordinator/tools/ledger.py find --open --all --cites FILE` for each edited file; each row below stays open by fork X3 ("the rung fixes no row beyond its section's"), with the reason it is not this rung's:
@@ -227,3 +246,7 @@ For FACTS: record.md holds the entry the rung earns and the sentences of F-341 a
 
 - `references/interpreter.md`, "How walk evaluates a program", the departures from "Numbers": "A numeral body converts, except in a function expression: `fn (u: ZZ32): RR64 => 8` answers the `ZZ32` 8 (ledger R-1384)" is false since 7c2576c12c; a function expression's declared return type converts its numeral body (`tests/NumeralAtFnExprReturnWalk.fss`).
 - Set a scratch variable in every Bash call that names it: one call of this rung copied `MethodClosure.java` to `$W/MethodClosure.java.orig` without the setup line that sets `W`, so the copy went to `/MethodClosure.java.orig`, in the container's root, outside every tree (8744 bytes). The removal was refused by the session's safety check and is left to a person.
+
+## 14. Names added, and their competitors
+
+Grepped in `ProjectFortress/src/com/sun/fortress/` whole and in both test corpora (`ProjectFortress/tests`, `ProjectFortress/*_tests`): the Java members `EvalType.symbolicSize`, `isSize`, `symbolicSizes`; `Evaluator.receiver`, `quotientNumbers`, `opExprValue`, `staticSize`; `LHSEvaluator.literalSizes`; `Numerals.QuotientNumeral`, `knownQuotient`, `quotient`, `QUOTIENT_RANK`, `defaultType` are each declared once; `quotient(` also names private methods of `parser_util/precedence_resolver/TypeResolver.java` and `compiler/desugarer/IntegerLiteralFoldingVisitor.java`, other classes, so no competitor. Each new test's component name occurs in its own file only. The tests' own declarations (`Sized`, `Blocks`, `Padded`, `kind`, `Digit`, `second`, `m43s`) are local to their components.
