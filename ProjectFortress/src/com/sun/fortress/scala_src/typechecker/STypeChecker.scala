@@ -594,9 +594,12 @@ abstract class STypeChecker(val current: CompilationUnitIndex,
    * A checked argument that its parameter type places anew, as a numeral is
    * placed where it stands: a folded quotient at a float type, and an array
    * literal at an array type, whose numerals then convert into its element
-   * type as at a typed binding (P-173).
+   * type as at a typed binding (P-173). It ranks as a coercion, so that a
+   * declaration that takes the argument as it is runs (inference.tex, "The
+   * Static Arguments of a Call").
    */
-  def placedAt(e: Expr, p: Type): Option[Expr] = foldedQuotientAt(e, p).orElse(arrayLiteralAt(e, p))
+  def placedAt(e: Expr, p: Type): Option[Expr] =
+    foldedQuotientAt(e, p).orElse(arrayLiteralAt(e, p)).map(NumeralConversion.countsAsCoercion)
 
   /**
    * An array literal checked without an expected type, at an array type: the

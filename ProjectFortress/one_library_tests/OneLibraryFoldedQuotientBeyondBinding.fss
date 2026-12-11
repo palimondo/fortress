@@ -1,14 +1,17 @@
-(* A folded quotient of integer numerals converts from its exact value, rounded once, at a declared RR64 also as a call's argument and where an operand is wider than RR64's 53 bits. *)
+(* A folded quotient of integer numerals converts from its exact value, rounded once, at a declared RR64 also as a call's argument and where an operand is wider than RR64's 53 bits, and a declaration that takes it as it is, at QQ, runs before one that needs the conversion. *)
 component OneLibraryFoldedQuotientBeyondBinding
 export Executable
 
 f(x: RR64): RR64 = x
 asArgument(): RR64 = f(7/2)
 wideOperand(): RR64 = 9007199254740993/2
+ovq(x: QQ): String = "QQ"
+ovq(x: RR64): String = "RR64"
 
 run(): () = do
   assert(asArgument() = 3.5, "f(7/2) for f(x: RR64)")
   assert(wideOperand() = 4503599627370496.0, "9007199254740993/2 at RR64, the tie rounded to even")
+  assert(ovq(7/2), "QQ", "ovq(7/2) runs the declaration at QQ, which takes the quotient as it is")
   println("PASS")
 end
 
