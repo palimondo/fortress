@@ -1,4 +1,0 @@
-# The program that reads a string's indices through the type Indexed runs: today it dies after REACHED, since the string's class answers indices at String's descriptor only.
-tests=XXXOneLibraryRunStringIndicesThroughIndexed
-run
-run_out_contains=REACHED

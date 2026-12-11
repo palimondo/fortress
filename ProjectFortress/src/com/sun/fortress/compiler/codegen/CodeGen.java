@@ -1155,8 +1155,10 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         }
         /* The bridges of the classes of the supertraits that this class does not extend, ahead
          * of the forwarders below: a bridge to the declaration that replaces another at the same
-         * parameter types takes that declaration's name and descriptor. */
-        if (payloadObjectSuper == null) {
+         * parameter types takes that declaration's name and descriptor.  A payload object's
+         * class extends its payload class, the class of no supertrait, so it writes the
+         * bridges of every supertrait's class: alreadyIncluded is empty for it. */
+        {
             Set<Functional> viaFirst = Collections.newSetFromMap(new java.util.IdentityHashMap<Functional, Boolean>());
             for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> f : alreadyIncluded.secondSet())
                 viaFirst.add(f._1());
@@ -1911,8 +1913,12 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             // initial set of potential overloads is this trait/object's methods
             Set<Functional> perhapsOverloaded = new HashSet<Functional>(funcs);
             
+            /* The inherited declarations of the name in the order of their places, so that the
+             * bridges by which this type's own declarations narrow them are written in one order:
+             * toConsiderFixed holds them in sets that iterate in the order of the Functionals'
+             * identity hashes, so that two compiles of one source wrote them in two (R-996). */
             for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> overridden :
-                toConsiderFixed.getEmptyIfMissing(name)) {
+                byPlace(toConsiderFixed.getEmptyIfMissing(name))) {
                 // toConsider.matchFirst(name)) {
                 Functional super_func = overridden._1();
                 StaticTypeReplacer super_inst = overridden._2();
@@ -3709,9 +3715,13 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         if (receiverType instanceof TraitSelfType)
             receiverType = ((TraitSelfType) receiverType).getNamed();
         if (!(receiverType instanceof TraitType)) return schemaName;
-        for (edu.rice.cs.plt.tuple.Pair<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>
-                 assoc : STypesUtil.allMethods((TraitType) receiverType, typeAnalyzer)) {
-            Functional f = assoc.second()._1();
+        /* The declarations by place, so that where two give schemaName, as a declaration and
+         * the receiver's own declaration again at the instance, one compile names the same
+         * finder as another: allMethods holds them in a set that iterates in the order of the
+         * Functionals' identity hashes (R-996).  The receiver's class has both finders. */
+        for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType>
+                 decl : byPlace(STypesUtil.allMethods((TraitType) receiverType, typeAnalyzer).secondSet())) {
+            Functional f = decl._1();
             if (!(f instanceof HasSelfType) || f.staticParameters().size() != sargCount ||
                 !f.name().getText().equals(method.getText()))
                 continue;
@@ -3719,7 +3729,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             String declared = genericMethodName(f, self_index);
             if (declared.equals(schemaName)) return declared;
             ArrowType atInstance =
-                (ArrowType) assoc.second()._2().replaceIn(FnNameInfo.fndeclToType(f, self_index));
+                (ArrowType) decl._2().replaceIn(FnNameInfo.fndeclToType(f, self_index));
             ArrowType schema = new FnNameInfo(f.staticParameters(), Collections.<StaticParam>emptyList(),
                     atInstance.getRange(), atInstance.getDomain(), thisApi(), method, f.getSpan())
                 .normalizedSchema(atInstance);
@@ -6288,7 +6298,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 	debug("Dump method chaining for ", x);
         dumpMethodChaining(superInterfaces, false);
         // dumpErasedMethodChaining(superInterfaces, false);
-        if (payload == null) narrowingBridges(STypesUtil.declToTraitType(currentTraitObjectDecl));
+        narrowingBridges(STypesUtil.declToTraitType(currentTraitObjectDecl));
 	debug("End of dump method chaining for ", x);
         
         /* RTTI stuff */
@@ -7377,16 +7387,16 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 
             Label do_ret = new Label();
             Label do_monitor_ret = new Label();
-            
-            
-            //debugging - catch exceptions thrown inside the monitor
-            Label debugTryStart = new Label();
-            Label debugTryEnd = new Label();
-            Label debugHandler = new Label();
-            mv.visitTryCatchBlock(debugTryStart, debugTryEnd, debugHandler, "java/lang/Throwable");
-            mv.visitLabel(debugTryStart);
-            //end debugging - more below    
-            
+
+            /* An exception thrown while the monitor is held leaves it: the handler exits the
+             * monitor and throws the exception again, so that it reaches the caller with its
+             * own class and message, as the handler that javac writes for a synchronized
+             * block does.  It keeps local 0, this, whose monitor it exits. */
+            Label monitorTryStart = new Label();
+            Label monitorTryEnd = new Label();
+            Label monitorHandler = new Label();
+            mv.visitTryCatchBlock(monitorTryStart, monitorTryEnd, monitorHandler, "java/lang/Throwable");
+
             // Double-checked locking.
             mv.visitVarInsn(ALOAD, 0);
             mv.visitFieldInsn(GETFIELD, rttiClassName, "initFlag", "Ljava/lang/Object;");
@@ -7394,6 +7404,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             
             mv.visitVarInsn(ALOAD, 0);
             mv.visitInsn(MONITORENTER);
+            mv.visitLabel(monitorTryStart);
 
             mv.visitVarInsn(ALOAD, 0);
             mv.visitFieldInsn(GETFIELD, rttiClassName, "initFlag", "Ljava/lang/Object;");
@@ -7424,28 +7435,22 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
            mv.visitVarInsn(ALOAD, 0);
            mv.visitFieldInsn(PUTFIELD, rttiClassName, "initFlag", "Ljava/lang/Object;");
            
-           //more debugging
-           mv.visitLabel(debugTryEnd);
-           Label debugPassCatch = new Label();
-           mv.visitJumpInsn(GOTO, debugPassCatch);
-           mv.visitLabel(debugHandler);
-           mv.visitFrame(Opcodes.F_SAME1, 0, null, 1, new Object[] {"java/lang/Throwable"});
-           mv.visitVarInsn(ASTORE, 0);
-           Label debugInternal = new Label();
-           mv.visitLabel(debugInternal);
-           mv.visitVarInsn(ALOAD, 0);
-           mv.visitMethodInsn(INVOKESTATIC, "com/sun/fortress/runtimeSystem/InstantiatingClassloader", "eep", "(Ljava/lang/Throwable;)V");
-           mv.visitLabel(debugPassCatch);
-           mv.visitFrame(Opcodes.F_SAME, 0, null, 0, null);
-           //end more debugging
-   
+           mv.visitLabel(monitorTryEnd);
            mv.visitLabel(do_monitor_ret);
 
            mv.visitVarInsn(ALOAD, 0);
            mv.visitInsn(MONITOREXIT);
            
            mv.visitLabel(do_ret);
-           voidEpilogue();
+           mv.visitInsn(RETURN);
+
+           // The exception, on the stack: exit the monitor, and throw it again.
+           mv.visitLabel(monitorHandler);
+           mv.visitVarInsn(ALOAD, 0);
+           mv.visitInsn(MONITOREXIT);
+           mv.visitInsn(ATHROW);
+           mv.visitMaxs(Naming.ignoredMaxsParameter, Naming.ignoredMaxsParameter);
+           mv.visitEnd();
         }
     
         /*
@@ -7769,7 +7774,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     }
 
 
-    /* A tuple static argument: its elements' RTTIs, then its tuple RTTI's factory. */
+    /* A tuple static argument: its elements' RTTIs, then its tuple RTTI's factory, in the RTTI
+     * class, which MethodInstantiater.rttiReference names through Naming.stemClassToRTTIclass. */
     private void generateTupleTypeReference(CodeGenMethodVisitor mv2, TupleType tt, String rttiClassName, HashSet<String> spns) {
         List<Type> tupleElts = tt.getElements();
         if (tupleElts.size() == 0) {
@@ -7779,26 +7785,25 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         } else {
             for (Type it : tupleElts)
                 generateElementTypeReference(mv2, it, rttiClassName, spns);
-            String rttiClass = Naming.tupleRTTIclass(tupleElts.size());
+            String rttiClass = Naming.stemClassToRTTIclass(Naming.tupleRTTIclass(tupleElts.size()));
             String tupleFactorySig = InstantiatingClassloader.jvmSignatureForNTypes(tupleElts.size(),
                     Naming.RTTI_CONTAINER_TYPE, Naming.RTTI_CONTAINER_DESC);
             mv2.visitMethodInsn(INVOKESTATIC, rttiClass, "factory", tupleFactorySig);
         }
     }
 
-    /* An arrow static argument: the RTTIs of its domain's elements and its range, then its arrow RTTI's factory. */
+    /* An arrow static argument: the RTTIs of its domain, one type, and its range, then its arrow
+     * RTTI's factory, in the RTTI class, named as for a tuple.  The domain of no parameters is
+     * the void type and that of several a tuple, as the arrow's name writes it
+     * (NamingCzar.makeAnArrowDescriptor), from which MethodInstantiater.rttiReference builds the
+     * RTTI of a function value's type. */
     private void generateArrowTypeReference(CodeGenMethodVisitor mv2, ArrowType at, String rttiClassName, HashSet<String> spns) {
-        Type dom = at.getDomain();
-        //upack the tuple input since RTTI counts each part of the tuple as a separate input
         List<Type> arrowTypeParts = new ArrayList<Type>();
-        if (dom instanceof TupleType)
-            arrowTypeParts.addAll(((TupleType) dom).getElements());
-        else
-            arrowTypeParts.add(dom);
+        arrowTypeParts.add(at.getDomain());
         arrowTypeParts.add(at.getRange());
         for (Type it : arrowTypeParts)
             generateElementTypeReference(mv2, it, rttiClassName, spns);
-        String rttiClass = Naming.arrowRTTIclass(arrowTypeParts.size());
+        String rttiClass = Naming.stemClassToRTTIclass(Naming.arrowRTTIclass(arrowTypeParts.size()));
         String arrowFactorySig = InstantiatingClassloader.jvmSignatureForNTypes(arrowTypeParts.size(),
                 Naming.RTTI_CONTAINER_TYPE, Naming.RTTI_CONTAINER_DESC);
         mv2.visitMethodInsn(INVOKESTATIC, rttiClass, "factory", arrowFactorySig);
@@ -8148,21 +8153,25 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         pushVoid();
     }
     
+    /*
+     * Whether the static argument x names a static parameter of the code that holds the call:
+     * a type variable or a size by its name, anywhere in it, also inside a tuple or an arrow
+     * type, as the receiver's Indexed[\(ZZ32,T),ZZ32\] of a call in a method of the trait
+     * ReadableArray1[\T,b0,s0\].  The call's string of static arguments is then made when the
+     * class loader instantiates the code (Naming.hashMethod, RTHelpers.symbolicLdc), and not
+     * written as a constant that names the parameter.
+     */
     private static final F<StaticArg, Boolean> isSymbolic = new F<StaticArg, Boolean>() {
 
         @Override
         public Boolean apply(StaticArg x) {
-            if (x instanceof TypeArg) {
-                Type t = ((TypeArg) x).getTypeArg();
-                if (t instanceof VarType) {
-                    return Boolean.TRUE;
-                }
-                if (t instanceof TraitType) {
-                    return Useful.orReduction(((TraitType)t).getArgs(), this);
-                }
-            }
-            if (x instanceof IntArg) {
-                return ((IntArg) x).getIntVal() instanceof IntRef;
+            if (x instanceof TypeArg || x instanceof IntArg) {
+                final boolean[] found = { false };
+                x.accept(new com.sun.fortress.nodes.NodeDepthFirstVisitor_void() {
+                    @Override public void forVarType(VarType v) { found[0] = true; }
+                    @Override public void forIntRef(IntRef r) { found[0] = true; }
+                });
+                return found[0];
             }
             return Boolean.FALSE;
         }

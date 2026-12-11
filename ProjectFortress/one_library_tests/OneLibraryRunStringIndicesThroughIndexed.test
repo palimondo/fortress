@@ -1,0 +1,5 @@
+# The program that reads a string's indices through the type Indexed, under the one library's selection, runs and passes its check.
+tests=OneLibraryRunStringIndicesThroughIndexed
+link
+run
+run_out_contains=PASS

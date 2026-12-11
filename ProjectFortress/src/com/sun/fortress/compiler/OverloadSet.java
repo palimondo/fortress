@@ -13,6 +13,7 @@ package com.sun.fortress.compiler;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -1698,6 +1699,13 @@ nameTemp + "\n" +
                             		"generic instantiation analysis for overload dispatch");
                         }
                     }
+                    /* The places in the parameters' order, by their locals: instances is a set
+                     * that iterates in the order of the TypeStructures' identity hashes, so that
+                     * two compiles chose another first place and compared the others in another
+                     * order (R-996). */
+                    Collections.sort(invariantInstances);
+                    Collections.sort(covariantInstances);
+                    Collections.sort(contravariantInstances);
                     
                     // if any invariant instances, we must use that RTTI and check that 
                     //1) any other invariant instances are the same type (each subtypes the other)
@@ -1917,7 +1925,15 @@ nameTemp + "\n" +
                 mv.visitMethodInsn(Opcodes.INVOKESTATIC, Naming.RT_HELPERS, "loadClosureClass", ic_sig);
                 
                 //cast to object arrow
+                /* A member whose one parameter is a tuple takes the tuple's elements, one
+                 * parameter each, as its closure's apply does: the arm passes the elements, of
+                 * the tuple that this dispatch method takes as one value (tuple_arms), or as it
+                 * takes them (element_arms), as the plain arm below does. */
                 int numParams = f.getParameters().size();
+                if (tuple_arms[i] != null)
+                    numParams = tuple_arms[i].getElements().size();
+                else if (element_arms[i])
+                    numParams = f_type_structures.length;
                 String objectAbstractArrow = NamingCzar.objectAbstractArrowTypeForNParams(numParams);
                 InstantiatingClassloader.generalizedCastTo(mv, objectAbstractArrow);
                 
@@ -1930,6 +1946,8 @@ nameTemp + "\n" +
                     if (j != selfIndex()) {
                         mv.visitVarInsn(Opcodes.ALOAD, j ); // DRC back this out+ one_if_method_closure); // + firstArgIndex); KBN if a method, parameters already converted
                         //no cast needed here - done by apply method
+                        if (tuple_arms[i] != null)
+                            pushUntypedTupleElements(mv, numParams);
                     }
                 }
                 
@@ -1983,6 +2001,19 @@ nameTemp + "\n" +
 
             if (lookahead != null)
                 mv.visitLabel(lookahead);
+        }
+    }
+
+    /* The n elements of the tuple on the stack, each as an Object, through its AnyTuple
+     * interface, in place of the tuple: for a generic arm, whose closure's apply takes Objects. */
+    private static void pushUntypedTupleElements(MethodVisitor mv, int n) {
+        String owner = InstantiatingClassloader.ANY_TUPLE + Naming.LEFT_OXFORD + n + Naming.RIGHT_OXFORD;
+        InstantiatingClassloader.generalizedCastTo(mv, owner);
+        for (int k = 0; k < n; k++) {
+            String m = InstantiatingClassloader.TUPLE_OBJECT_ELT_PFX + (k + Naming.TUPLE_ORIGIN);
+            if (k < n-1) mv.visitInsn(Opcodes.DUP);
+            mv.visitMethodInsn(Opcodes.INVOKEINTERFACE, owner, m, "()" + Naming.internalToDesc(Naming.ANY_TYPE_CLASS));
+            if (k < n-1) mv.visitInsn(Opcodes.SWAP);
         }
     }
 

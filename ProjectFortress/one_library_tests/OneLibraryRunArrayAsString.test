@@ -1,0 +1,5 @@
+# The program that converts a whole vector to a string, under the one library's selection, links, runs and passes its checks.
+tests=OneLibraryRunArrayAsString
+link
+run
+run_out_contains=PASS

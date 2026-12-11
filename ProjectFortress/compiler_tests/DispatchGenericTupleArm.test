@@ -1,0 +1,5 @@
+# A generic function at a pair beside a plain one runs at a pair that only dispatch reaches, compiled as walk does.
+tests=DispatchGenericTupleArm
+link
+run
+run_out_contains=PASS

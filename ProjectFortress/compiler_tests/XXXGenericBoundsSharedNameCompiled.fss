@@ -1,0 +1,19 @@
+(* Two generic declarations whose type parameters share a name and differ in their bounds each run where theirs is the most specific declaration (advanced/overloading.tex, section "Declarations with Static Parameters"). *)
+component XXXGenericBoundsSharedNameCompiled
+export Executable
+
+trait Shape end
+trait Round extends Shape end
+object Circle extends Round end
+object Square extends Shape end
+
+name[\T extends Shape\](x: T): String = "shape"
+name[\T extends Round\](x: T): String = "round"
+
+run(): () = do
+  assert(name(Circle), "round", "a Circle gets the declaration bounded by Round")
+  assert(name(Square), "shape", "a Square gets the declaration bounded by Shape")
+  println("PASS")
+end
+
+end

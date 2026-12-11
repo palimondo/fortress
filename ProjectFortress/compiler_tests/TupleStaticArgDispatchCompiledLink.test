@@ -1,2 +1,2 @@
-tests=XXXTupleStaticArgDispatchCompiled
+tests=TupleStaticArgDispatchCompiled
 link

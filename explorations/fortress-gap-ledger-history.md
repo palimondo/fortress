@@ -22121,3 +22121,33 @@ rewritten
 rewritten
 
 | 1428 | the compiled checker refuses a function expression whose parameter has no written type applied where it stands, as `(fn x => x + 1)(3)`, 'Could not determine all parameter types of function expression.', since it types such a parameter only from an expected arrow type; walk runs it | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/components/type-inference.tex`, "Type Inference for Components" | `ProjectFortress/compiler_tests/XXXFunctionExpressionAppliedWhereItStands.test` | climb batch 40 rung M | siblings: R-405, R-1199. The `SFnExpr` case (`scala_src/typechecker/impls/Functionals.scala:2255-2269` at 206b7614a0) takes parameter types from `expected` only. The APL program's grammar writes each binding statement so, `(fn (a, b) => (r))((e))` (`explorations/apl/mg/AplMgSyntax.fsi:77-107`): F-58's command reports it once in `MicroGptApl`'s `step` and once in `adam`, at `AplMgSyntax.fsi:1:2`, and the checker reads nothing more of either. |
+
+### Row 1354
+
+rewritten
+
+| 1354 | on the compiled path an object's own method beside a generic method that it inherits dies where a call reaches the inherited arm, 'IndexOutOfBoundsException' in the class loader: `Sm[\ZZ32\].distribute(Sm[\ZZ32\])`, `Red`'s `distribute[\K\]` beside `Sm`'s `distribute(r: Mx[\T\])`; walk gives `none` | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/overloading.tex`, "Applicability to Dotted Method Calls" | ProjectFortress/compiler_tests/XXXInheritedGenericBesidePlainMethod.test | the generic-distribute probe | siblings: R-495, R-21. The dispatch's inherited arm reads its closure table from `Red⟦T⟧$DefaultTraitMethods`, which the method dispatch's `generateClosureTableOwner` (`ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java:2796` at 79dc0a5472) names at the receiver's static parameters, `Sm`'s `T`, where `Red` takes two, `Sm` extending `Red[\T, T\]`: the loader maps [R, L] onto [FZZ32], 'Index 1 out of bounds for length 1' (`runtimeSystem/InstantiatingClassloader.java:476`). Linked by `InheritedGenericBesidePlainMethodLink.test`. |
+
+### Row 1212
+
+rewritten
+
+| 1212 | two generic declarations of one name whose type parameters share a name and have different bounds stop code generation on a duplicate jar entry for the arms' arrow class: `name[\T extends Shape\](x: T)` beside `name[\T extends Round\](x: T)` | NEGATIVE-VERIFIED | implementation gap (codegen) | `advanced/overloading.tex`, "Declarations with Static Parameters"; `appendices/changes.tex`, "Overloading with static parameters" | none | the overload-static-params-ways note | siblings: R-537. `bin/fortress compile GenBoundedFix.fss`, rc=1: 'java.util.zip.ZipException: duplicate entry: GenBoundedFix?$name????$\=?Arrow?T,...' (`reviews/overload-static-params-ways.md` §2.2, §2.3; probe `explorations/reviews/overload-static-params-ways/probes/GenBoundedFix.fss`, from 55ee35080, deleted by 84aef6a4f). With the second parameter renamed `U` the compile passes and the run dies (R-537). The checker accepts the set, also with the bounds as `where` conditions, `h[\U\](u: U): String where { U extends A }` beside the same with `B` (`compiler_tests/WhereBoundOverloadCompiled`, typechecked). PLAN phase 5 (`reviews/overloading-judgement.md` §3.7). |
+
+### Row 1389
+
+rewritten
+
+| 1389 | the code generator names a generic dotted method's closure table by its erased header, so an object's two generic methods that differ only in `where` bounds, as `h[\U\](u: U) where { U extends A }` beside `h[\V\](v: V) where { V extends B }`, write one field twice, 'ClassFormatError' | NEGATIVE-VERIFIED | implementation gap (codegen) | `advanced/overloading.tex`, "Declarations with Static Parameters" | `ProjectFortress/compiler_tests/XXXWhereBoundMethodOverloadCompiled.test` | climb batch 39c rung O | siblings: R-1212, R-537. The field is `\=h??Arrow?fortress\|CompilerBuiltin\%Object,fortress\|CompilerBuiltin\%String??table` for both (`Naming.cacheTableName`, `compiler/codegen/CodeGen.java:3478` at 19f229e8b6, read in the code). With the bounds in the headers, `h[\U extends A\]` beside `h[\V extends B\]`, the object loads and each call runs its own method. The checker accepts the pair, a `where` condition on a method's own static parameter bounding it. Walk runs the first method for both calls, 'A' (R-1313). |
+
+### Row 1369
+
+rewritten
+
+| 1369 | compiled, a value that a call returns at a size the call opens dies at a later use: `w = filled(reflect(n))`, `filled[\nat k\](v: N[\k\]): Vector[\RR64,k\]`, then `\|w\|` 'ClassCastException … to ReadableArray1⟦FRR64,0,n#1⟧' and `w[0] := 2.5` 'IncompatibleClassChangeError'; walk runs | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/trait-parameters.tex`, "Nat and Int Parameters" | ProjectFortress/one_library_tests/XXXOneLibraryRunOpenedSizeResult.test | climb batch 39 rung S's skeptic | siblings: R-1173, R-751. R-1173's fix instantiates the call when it runs and casts its answer to its nearest supertype naming no opened size (`CodeGen.openedSizeCall`, `supertypeNamingNoOpenedSize`, at da4f875a0d), but the checker types `w` at `Vector[\RR64,n#1\]`, and a later dotted or functional call on it writes the opened size into the class that it names. A generic call that opens it again runs, as `sizeOf(w)` for `sizeOf[\nat k\](v: Vector[\RR64,k\])`. On the base c065187c33 the call itself died, before REACHED. Linked by `OneLibraryRunOpenedSizeResultLink.test`. Workaround: return the value at a type that names no size, as C4's `view` does. |
+
+### Row 1430
+
+note added
+
+| 1430 | compiled against the one library, `AnyList`'s `\|\|` of two lists of different element types dies at run time, 'NoClassDefFoundError: E#160$RTTIc': `a \|\| <\|[\String\] "x"\|>` for `a = <\|[\ZZ32\] 1, 2\|>`; walk answers a list of the three elements | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/trait-parameters.tex`, "Where Clauses" | `ProjectFortress/tests/AnyListElementTypeWalk.fss` | climb batch 40's review | siblings: R-867, R-1274. Step 7 of climb batch 40's gate, one library, at `:11`: the program compiles, and its run dies in the static initializer of the arrow class of the instance of `app` that `AnyList`'s `opr \|\|(self, f:AnyList): AnyList = app(self,f)` calls (`Library/List.fss:88`, `app` at `:91`), whose name holds the `where`-clause variables `E#160` and `E#161` of `AnyList comprises { List[\E\] } where [\E\]` (`:86-87`) and their union; no RTTI class of such a variable exists. Not traced further. Workaround: concatenate two lists of one element type, by `List`'s own `\|\|` (`:121`). |

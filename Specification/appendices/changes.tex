@@ -3528,6 +3528,10 @@ type is \TYP{Number}; and, since its dispatcher is not given
 the static type of the call, any other declaration at the dynamic type of the
 argument, gated as an expected failure; both are row~538 of the revival's gap
 ledger.
+The compiled dispatch also requires each place of a type parameter, two
+arguments or a pair's two elements, to hold one run-time type, so it does not
+apply a generic declaration to values of two run-time types, where the rule
+applies any instance whose static arguments satisfy their bounds (row~1437).
 The instance of a \KWD{nat} or \KWD{int} parameter that nothing fixes at run
 time is not described (\secref{revival-notrevised}).
 \item[Original text] The paragraph is unchanged:
@@ -7248,6 +7252,107 @@ The type of a $k$-dimensional array expression is
 where \VAR{T} is the union type of the types of the element expressions and
 $n_0, ..., n_{k-1}$ are the sizes of the array in each dimension.
 This type can be abbreviated as \EXP{T [n_{\mathrm{0}}, \cdots, n_{k-1}]}.
+\end{quote}
+\item[Route C] The same under route~C.
+\end{description}
+
+\subsection{A method without a body that the API does not export}
+\seclabel{revival-export-unexported-abstract}
+
+\begin{description}
+\item[Affected section] \secref{export-statements}.
+\item[Change] After the sentence by which a satisfying trait or object
+declaration may contain method and field declarations that the \apiN\ does
+not export, a sentence states that each of its method declarations that has
+no body, which \secref{methods} calls an abstract method declaration, and
+does not include the modifier \KWD{private}, must be declared by the exported
+trait or object declaration.
+The passage gains a box.
+\item[Rationale] This change does not follow from route~A; it states the rule
+that the compiled export check has built since 2012, where the text and that
+check disagreed, as the revival's rule that a defect is fixed as the work goes
+asks of a disagreement between the text and an implementation.
+Tristan King's ``Bug fix: the export checker ensures that abstract method are
+revealed in API'' of 3~May 2012 (commit \texttt{aadfc4bef}) made the check
+refuse a component whose method without a body, in a trait or object of an
+exported declaration, the \apiN\ does not declare, ``Asbtract method \ldots\
+is not declared in the API''; the revival spares a private one.
+By a reading of the code generator, which no run shows, since the compiled
+type checker refuses such a component first, the code generator relies on the
+rule: a method that an imported \apiN's
+trait declares without \KWD{abstract} counts as a body of that trait
+(\secref{revival-export-bodiless}), so a method left abstract in the
+component and absent from the \apiN\ would leave the importer's class without
+the method's declaration.
+The sentence before it stands for a method or field with a body, which the
+\apiN\ need not export.
+A reversal would let the export check accept such a component, and would ask
+the code generator to name the abstract method in the trait's class from the
+component's declaration, which no importer reads.
+The full reasoning is in
+\nolinkurl{explorations/compile-ladder/rung-compiled-lazyinit-bridges/REPORT.md}
+in the revival's repository.
+\item[Effect] The compiled type checker refuses a component whose trait
+declares, beside the \apiN's methods, a method without a body that the \apiN\
+does not declare
+(\nolinkurl{explorations/compile-ladder/rung-spec-triage-export/probes/ProbeAbstractMethodNotExported.fss}
+in the revival's repository, a program that it refuses as the text now says).
+The interpreter compares no component with the \apisN\ it exports, so it loads
+and runs such a component (row~841 of the revival's gap ledger).
+\item[Original text] \nolinkurl{Specification-1.0-frozen/basic/components/source-code.tex},
+lines 409--414:
+\begin{quote}
+A satisfying trait or object declaration
+may contain method and field declarations not exported by the API
+but these might not be overloaded
+with method or field declarations provided by
+(contained in or inherited by)
+any declarations exported by the API.
+\end{quote}
+\item[Route C] The same under route~C.
+\end{description}
+
+\subsection{The indices of a three-dimensional array expression}
+\seclabel{revival-array-rank-three}
+
+\begin{description}
+\item[Affected section] \secref{array-expr}.
+\item[Change] The sentence that makes the horizontal dimension of an array
+the last index now speaks of a two-dimensional array, and two sentences give
+the indices of a three-dimensional array expression: index 0 is the row,
+index 1 the position along the row, and index 2 the plane, the dimension that
+the repeated semicolons separate, so that
+\EXP{[1\;2; 3\;4;; 5\;6; 7\;8]} holds \EXP{2} at index \EXP{[0,1,0]} and
+\EXP{5} at index \EXP{[0,0,1]}.
+The passage gains a box.
+\item[Rationale] This change does not follow from route~A; it follows the
+decision of 10~December 2026, of the curator of the revival, that a
+three-dimensional array expression fills its indices as the team's code does.
+The text states the layout only at two dimensions, where a row's elements are
+on the last index, and does not speak at three.
+The team's code agrees at three: Jan-Willem Maessen's literal of November 2007
+in \nolinkurl{ProjectFortress/tests/array3test.fss} declares
+\EXP{c\COLON\mathbb{Z}32[3,4,2]} for three rows of four on each of two planes
+and asserts those bounds, the library's \VAR{asString} of a
+three-dimensional array prints index 1 along a row and index 2 as the plane,
+and the team's tests \VAR{arrayTest2} and \VAR{BadBounds} write the same
+layout; the interpreter builds it.
+A reversal would read the planes first, index 0 the plane and a row's elements
+on the last index, which keeps the two-dimensional sentence's ``last''
+at every rank, and would ask the interpreter's array expressions, the
+library's printing and the team's tests to change.
+The full reasoning is in
+\nolinkurl{explorations/compile-ladder/rung-compiled-lazyinit-bridges/REPORT.md}
+in the revival's repository.
+\item[Effect] The interpreter builds the layout that the text gives.
+The code generator compiles no array expression yet (row~1245 of the
+revival's gap ledger).
+\item[Original text] \nolinkurl{Specification-1.0-frozen/basic/expressions/aggregate.tex},
+lines 146--150:
+\begin{quote}
+By default, arrays are indexed from 0.  The
+horizontal dimension of an array is the last dimension mentioned in the
+array index.  For example:
 \end{quote}
 \item[Route C] The same under route~C.
 \end{description}

@@ -1,0 +1,4 @@
+# A generic declaration applies at dispatch to arguments of two types below its bound: today the compiled dispatch runs the plain declaration after REACHED.
+tests=XXXDispatchGenericArgumentsOfTwoTypes
+run
+run_out_contains=REACHED

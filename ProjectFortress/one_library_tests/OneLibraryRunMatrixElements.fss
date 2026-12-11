@@ -1,0 +1,13 @@
+(* seq(m) over a matrix's elements visits each element once, so their sum is the matrix's total. *)
+component OneLibraryRunMatrixElements
+export Executable
+
+run(): () = do
+  m = matrix[\RR64,2,3\]().fill(1.5)
+  s: RR64 := 0.0
+  for e <- seq(m) do s := s + e end
+  assert(s, 9.0, "the sum of seq(m) over a 2 by 3 matrix of 1.5")
+  println("PASS")
+end
+
+end

@@ -1,0 +1,5 @@
+# The program that sums seq(m) over a matrix's elements, compiled under the one library's selection, runs and passes its check.
+tests=OneLibraryRunMatrixElements
+compile
+run
+run_out_contains=PASS
