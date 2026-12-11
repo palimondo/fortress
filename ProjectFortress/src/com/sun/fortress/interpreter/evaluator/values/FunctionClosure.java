@@ -209,7 +209,9 @@ public class FunctionClosure extends NonPrimitive implements Scope {
         } else {
             Evaluator eval = new Evaluator(buildEnvFromParams(args));
             Expr body = getBody();
-            boolean declared = def instanceof FnDecl && ((FnDecl) def).getHeader().getReturnType().isSome();
+            // a function expression's declared return type converts its body as a function's does
+            boolean declared = def instanceof FnDecl && ((FnDecl) def).getHeader().getReturnType().isSome() ||
+                               def instanceof FnExpr && ((FnExpr) def).getHeader().getReturnType().isSome();
             FValue res;
             if (declared) {
                 // the body at the declared return type: a call's static arguments, and a reduction or a
