@@ -2085,3 +2085,12 @@ The other parts, from the landing's list of the skill's sentences that it made f
 - `interpreter.md`, "How walk evaluates a program": a function expression's numeral body converts at its declared return type. F-341; ledger R-1384, fixed by `6c678da92`; `tests/NumeralAtFnExprReturnWalk.fss`.
 - `interpreter.md`, "What walk checks", the pairs on the team's check: two generic traits' functional methods, and such a method beside a plain declaration, read on declared domains. F-486; ledger R-1424, fixed by `e2a872773`; `OverloadedFunction.validOnDeclaredDomains`.
 - `interpreter.md`, "What walk checks", R-1385's bullet: walk refuses such a function, plain or generic, beside a trait of the same component, and a pair that another rule refuses keeps that rule's message; beside a functional method of `FortressLibrary` it loads the function. F-486, F-318; ledger R-1385, fixed by `e2a872773`; R-1425.
+
+The cold read of these changes, 2026-12-11, its flags settled by the writer (`explorations/compile-ladder/climb-batch-40b/skills/cold-read.md`).
+
+- `compiler.md`, a tuple or an arrow type as a generic trait's static argument: the library named, the compiler's prelude; the clause on the dispatch cut. F-268; `compiler_tests/ExtendsGenericAtTupleOfAny.test`, `TupleStaticArgDispatchCompiled.test`.
+- `compiler.md`, "Inference:": "applied directly to an argument" for "applied where it stands"; the refusal named for a DSL grammar's expansion, with its message. Ledger R-1441; `scala_src/typechecker/impls/Functionals.scala:2414`.
+- `interpreter.md`, "How walk evaluates a program": "A numeral body converts" after "Write the value at the declared type". F-341.
+- `interpreter.md`, "What walk checks": a generic trait's or object's functional method without static parameters of its own counted as generic in the check on declared domains; "a declaration without static parameters" for "a plain one"; walk's message stated with walk as its subject. `OverloadedFunction.validOnDeclaredDomains`, `traitMethod`; F-486.
+- `revival-changes.md`, "Dispatch and overloading": walk's message stated with walk as its subject; "the function's body". F-486.
+- `revival-changes.md`, "Implementation limits": the checker's refusal stated for a declaration's parameter; walk's type for a method's untyped parameter stated as the abstract method's parameter type; the checker's refusal of an object expression's untyped parameter stated also where an abstract method gives its type. Ledger R-405.
