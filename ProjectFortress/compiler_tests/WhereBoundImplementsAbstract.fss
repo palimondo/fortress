@@ -1,0 +1,23 @@
+(* An object's generic method whose where clause bounds its static parameter implements the abstract method that has the same bound in its header, and a call through the trait runs it. *)
+component WhereBoundImplementsAbstract
+export Executable
+
+trait A end
+
+object B() extends A end
+
+trait T
+  m[\U extends A\](u: U): String
+end
+
+object O() extends T
+  m[\U\](u: U): String where { U extends A } = "O"
+end
+
+run(): () = do
+  t: T = O()
+  assert(t.m(B()), "O", "traits.tex, section \"Method Declarations\": O's m implements T's abstract m")
+  println("PASS")
+end
+
+end

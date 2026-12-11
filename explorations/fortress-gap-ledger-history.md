@@ -22151,3 +22151,21 @@ rewritten
 note added
 
 | 1430 | compiled against the one library, `AnyList`'s `\|\|` of two lists of different element types dies at run time, 'NoClassDefFoundError: E#160$RTTIc': `a \|\| <\|[\String\] "x"\|>` for `a = <\|[\ZZ32\] 1, 2\|>`; walk answers a list of the three elements | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/trait-parameters.tex`, "Where Clauses" | `ProjectFortress/tests/AnyListElementTypeWalk.fss` | climb batch 40's review | siblings: R-867, R-1274. Step 7 of climb batch 40's gate, one library, at `:11`: the program compiles, and its run dies in the static initializer of the arrow class of the instance of `app` that `AnyList`'s `opr \|\|(self, f:AnyList): AnyList = app(self,f)` calls (`Library/List.fss:88`, `app` at `:91`), whose name holds the `where`-clause variables `E#160` and `E#161` of `AnyList comprises { List[\E\] } where [\E\]` (`:86-87`) and their union; no RTTI class of such a variable exists. Not traced further. Workaround: concatenate two lists of one element type, by `List`'s own `\|\|` (`:121`). |
+
+### Row 1366
+
+rewritten
+
+| 1366 | the compiled checker crashes, 'ClassCastException: NamedOp cannot be cast to Id' (`SNodeUtil.alphaRenameTypeSchema`), comparing a declaration whose type has an `opr` static parameter: `pick[\opr ODOT\](x: OpBox[\ODOT\])` beside `pick(x: Shape)`, or an object `OpBox[\opr ODOT\]` with a trait's method | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/overloading.tex`, "Overloading Resolution" | ProjectFortress/compiler_tests/XXXOprArmDispatch.test | climb batch 39 rung S | siblings: R-366, R-1157. Stack: `SNodeUtil.scala:197`, `TypeSchemaAnalyzer.subtypeEDInner` (`:167`), `OverloadingOracle.lteq` (`:71`), at `ac5c0f3140`. `object Op[\opr ODOT\]() end` (`compiler_tests/OprParamOnlyObjectCompiled`) compiles. Walk runs both forms, its dispatch apart (R-1367). So a dispatch arm whose return type names an `opr` static parameter is not reached compiled. |
+
+### Row 1264
+
+rewritten
+
+| 1264 | the compiled export check accepts a component's trait that overloads an exported member with a member its api does not export, which the text forbids: a trait `Shape` declaring `area(self, tag: String)` beside its api's `area(self, scale: ZZ32)` compiles | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/components/source-code.tex`, "Export Statements" | none | item 616's probes | siblings: R-1263, R-816. The text: a satisfying trait "may contain method and field declarations not exported by the API but these might not be overloaded with method or field declarations provided by ... any declarations exported by the API" (`source-code.tex:442-447`). `equalListMembers` asks only that each api member have a component member (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala:844-871` at aa41be33d). The library's `String` no longer shows it, its api declaring `\|\|` at four to six elements (R-1263). Probe: component and api `ExportExtraOverload` as in the claim; `fortress compile ExportExtraOverload.fss` exits 0 on both libraries at 6485178651. |
+
+### Row 1395
+
+rewritten
+
+| 1395 | both paths refuse an object whose generic method bounds its static parameter by a `where` condition, where the abstract method it implements has the bound in its header: `m[\U\](u: U): String where { U extends A } = "O"` in `object O extends T`, abstract `m[\U extends A\](u: U): String` in `T` | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/traits.tex`, "Method Declarations"; `basic/trait-parameters.tex`, "Where Clauses" | none | climb batch 39c rung O's skeptic | siblings: R-871. A `where` condition on a method's own static parameters bounds them, by the curator's decision, so `O`'s method implements `T`'s. The overloading check reads it so (`OverloadingChecker.boundedStaticParameters`), the abstract-method check does not: 'The inherited abstract method m[\U extends A\](u:U):String from the trait T has no concrete implementation in the object O' (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/AbstractMethodChecker.scala:116` at fd5548e2d1). Walk refuses at load: 'Object O does not define an abstract method declared in type T' (`interpreter/evaluator/values/Constructor.java:434`). |

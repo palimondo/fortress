@@ -211,12 +211,39 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
       set.filter(p => p match { case (f, _, _) => isDeclaredMethod(f)})
          .toList.map(p => p match { case (f, replacer, _) =>
               val (sparams, apart) = ownStaticParamsApart(f)
-              (NF.makeArrowType(f.getSpan,
-	                        replacer.replaceIn(apart(paramsToType(f.asInstanceOf[JavaMethod].selfType.unwrap, f.parameters, f.getSpan))),
-                		replacer.replaceIn(apart(f.getReturnType.unwrap)),
-				sparams),
+              def arrow(receiver: Type) =
+                NF.makeArrowType(f.getSpan,
+	                         tupleParamSpread(replacer.replaceIn(apart(paramsToType(receiver, f.parameters, f.getSpan))), f),
+                		 replacer.replaceIn(apart(f.getReturnType.unwrap)),
+				 sparams)
+              val self = f.asInstanceOf[JavaMethod].selfType.unwrap
+              val plain = plainReceiver(self)
+              val a = arrow(plain)
+              if (!(plain eq self)) exclusionArrows.put(a, arrow(self))
+              (a,
                None,
 	       Some(f))})
+
+    /* A dotted method's receiver as specificity, the Meet Rule and the Return Type Rule read it:
+     * where the declaring trait's self type comes from its F-bound, its self-type parameter the
+     * one type it lists, the plain trait type, as a functional method's self parameter is read
+     * (FunctionalMethod.parameters); the exclusion test alone reads the trait met with that
+     * parameter, through exclusionArrows (P-157). */
+    private def plainReceiver(self: Type): Type = self match {
+      case s@STraitSelfType(_, named, List(SVarType(_, _, _))) =>
+        new TraitSelfType(s.getInfo, named, java.util.Collections.emptyList[NamedType]())
+      case _ => self
+    }
+
+    /* A dotted method's receiver and parameters, where its one parameter has a tuple type: the
+     * receiver and the tuple's elements, as a method that takes them as its parameters has them,
+     * since a dotted call passes its arguments as one tuple; the Meet Rule for dotted methods
+     * then reads the two at one parameter type (overloading.tex, "Meet Rule"). */
+    private def tupleParamSpread(dom: Type, f: JavaFunctional): Type = dom match {
+      case STupleType(info, receiver :: STupleType(_, elems, None, Nil) :: Nil, None, Nil)
+           if f.parameters.size == 1 && elems.size > 1 => STupleType(info, receiver :: elems, None, Nil)
+      case _ => dom
+    }
 
     // a getter, as toMethodArrows reads a dotted method, its receiver its one parameter; the
     // receiver is the plain type that declares it, at the instance that the checked type
@@ -285,29 +312,10 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
       case _ => d._3
     }
 
-    /* A functional's static parameters (getStaticParameters), each of its own bounded also by
-     * the bounds that a constraint of its where clause gives it, as by a bound in its header: a
-     * where condition on a function's or a method's own static parameters bounds them (P-151);
-     * a constraint on a trait's parameter, or on a where clause's own variable, is not read. */
-    private def boundedStaticParameters(f: JavaFunctional, lifted: Boolean): JavaList[StaticParam] = {
-      val all = getStaticParameters(f, lifted)
-      val where = f match {
-        case d: DeclaredFunction => toOption(d.ast.getHeader.getWhereClause)
-        case d: com.sun.fortress.compiler.index.DeclaredMethod => toOption(d.ast.getHeader.getWhereClause)
-        case d: JavaFunctionalMethod => toOption(d.ast.getHeader.getWhereClause)
-        case _ => None
-      }
-      val bounds = where.toList.flatMap(w => toListFromImmutable(w.getConstraints)).collect {
-        case SWhereExtends(_, n, supers) => (n.getText, supers) }
-      if (bounds.isEmpty) return all
-      val params = toListFromImmutable(all)
-      val ownFrom = params.size - toListFromImmutable(getStaticParameters(f, false)).size
-      toJavaList(params.zipWithIndex.map { case (sp, i) =>
-        val extra = if (i < ownFrom) Nil else bounds.collect { case (n, b) if n == sp.getName.getText => b }.flatten
-        if (extra.isEmpty) sp
-        else NF.makeStaticParam(sp, sp.getName.asInstanceOf[Id], toJavaList(toListFromImmutable(sp.getExtendsClause) ++ extra))
-      })
-    }
+    /* A functional's static parameters, each of its own bounded also by its where clause's
+     * constraints (OverloadingChecker.boundedStaticParameters, below). */
+    private def boundedStaticParameters(f: JavaFunctional, lifted: Boolean): JavaList[StaticParam] =
+      OverloadingChecker.boundedStaticParameters(f, lifted)
 
     /* An inherited method's own static parameters, each whose name is a static parameter
      * of the trait or object being checked renamed apart, so that the arguments the
@@ -1185,4 +1193,31 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
     private def coveredBy(f: JavaFunction, g: JavaFunction): Boolean =
       globalOracle.lteq(f, g) && !globalOracle.lteq(g, f) && globalOracle.satisfiesReturnTypeRule(f, g)
 
+}
+
+object OverloadingChecker {
+  /* A functional's static parameters (getStaticParameters), each of its own bounded also by
+   * the bounds that a constraint of its where clause gives it, as by a bound in its header: a
+   * where condition on a function's or a method's own static parameters bounds them (P-151);
+   * a constraint on a trait's parameter, or on a where clause's own variable, is not read; the
+   * abstract-method check reads them so too (AbstractMethodChecker.domainApart). */
+  def boundedStaticParameters(f: JavaFunctional, lifted: Boolean): JavaList[StaticParam] = {
+    val all = getStaticParameters(f, lifted)
+    val where = f match {
+      case d: DeclaredFunction => toOption(d.ast.getHeader.getWhereClause)
+      case d: com.sun.fortress.compiler.index.DeclaredMethod => toOption(d.ast.getHeader.getWhereClause)
+      case d: JavaFunctionalMethod => toOption(d.ast.getHeader.getWhereClause)
+      case _ => None
+    }
+    val bounds = where.toList.flatMap(w => toListFromImmutable(w.getConstraints)).collect {
+      case SWhereExtends(_, n, supers) => (n.getText, supers) }
+    if (bounds.isEmpty) return all
+    val params = toListFromImmutable(all)
+    val ownFrom = params.size - toListFromImmutable(getStaticParameters(f, false)).size
+    toJavaList(params.zipWithIndex.map { case (sp, i) =>
+      val extra = if (i < ownFrom) Nil else bounds.collect { case (n, b) if n == sp.getName.getText => b }.flatten
+      if (extra.isEmpty) sp
+      else NF.makeStaticParam(sp, sp.getName.asInstanceOf[Id], toJavaList(toListFromImmutable(sp.getExtendsClause) ++ extra))
+    })
+  }
 }

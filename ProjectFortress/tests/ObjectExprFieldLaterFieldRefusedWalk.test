@@ -1,0 +1,1 @@
+load_exception_contains=Variable later is not defined here: a field's initial value names only the fields declared before it.

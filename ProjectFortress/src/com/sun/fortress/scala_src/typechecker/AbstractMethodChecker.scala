@@ -184,10 +184,12 @@ class AbstractMethodChecker(component: ComponentIndex,
    * own static parameters, each whose name is a static parameter of the object being
    * checked renamed apart, so that the arguments the replacer puts in place of the
    * declaring trait's parameters are not captured, as the overloading checker's
-   * ownStaticParamsApart does; the declaring trait's parameters are left to the replacer. */
+   * ownStaticParamsApart does; the declaring trait's parameters are left to the replacer.
+   * A constraint of the method's where clause on its own static parameter bounds it, as a
+   * bound in its header does (P-151), as the overloading checker reads it. */
   private def domainApart(f: JavaFunctional): Type = {
     val a = makeArrowWithoutSelfFromFunctional(f).get
-    val own = toListFromImmutable(getStaticParameters(f, false))
+    val own = toListFromImmutable(OverloadingChecker.boundedStaticParameters(f, false))
     val env = typeAnalyzer.env
     val taken = own.map(_.getName.getText).toSet
     val clash = own.filter(p => env.contains(p.getName))

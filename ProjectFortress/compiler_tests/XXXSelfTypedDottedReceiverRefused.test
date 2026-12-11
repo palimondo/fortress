@@ -1,0 +1,4 @@
+tests=SelfTypedDottedReceiverRefused
+typecheck
+typecheck_err_contains=File SelfTypedDottedReceiverRefused.fss has 1 error.
+typecheck_err_WIcontains=Invalid overloading of m in object O:
