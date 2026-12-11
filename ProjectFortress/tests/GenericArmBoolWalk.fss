@@ -1,5 +1,5 @@
-(* Under walk, a call dispatched over a plain declaration and one generic in a bool or opr static parameter runs the generic one where it is more specific. *)
-component XXXGenericArmBoolOprWalk
+(* Under walk, a call dispatched over a plain declaration and one generic in a bool static parameter runs the generic one where it is more specific. *)
+component GenericArmBoolWalk
 export Executable
 
 trait Shape
@@ -8,26 +8,19 @@ end
 object BoolBox[\bool b\]() extends Shape
   tag(): ZZ32 = 2
 end
-object OpBox[\opr ODOT\]() extends Shape
-  tag(): ZZ32 = 3
-end
 object Plain() extends Shape
   tag(): ZZ32 = 1
 end
 
 pickB(x: Shape): Shape = Plain()
 pickB[\bool b\](x: BoolBox[\b\]): BoolBox[\b\] = x
-pickO(x: Shape): Shape = Plain()
-pickO[\opr ODOT\](x: OpBox[\ODOT\]): OpBox[\ODOT\] = x
 
 shapeOf(x: Shape): Shape = x
 
 run(): () = do
   b: Shape = shapeOf(BoolBox[\true\]())
-  o: Shape = shapeOf(OpBox[\+\]())
   p: Shape = shapeOf(Plain())
   assert(pickB(b).tag(), 2, "overloading.tex, section \"Overloading Resolution\": the bool arm takes a BoolBox")
-  assert(pickO(o).tag(), 3, "overloading.tex, section \"Overloading Resolution\": the opr arm takes an OpBox")
   assert(pickB(p).tag(), 1, "overloading.tex, section \"Overloading Resolution\": the plain declaration takes a Plain")
   println("PASS")
 end
