@@ -1,0 +1,9 @@
+(* A negative folded constant with a radix point that rounds to an infinity at an RR64 binding is refused. *)
+component NumeralFoldedInfinityNegatedWalk
+export Executable
+
+wide: RR64 = -1.5 TIMES 10^400
+
+run(): () = println(wide)
+
+end

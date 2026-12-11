@@ -135,7 +135,10 @@ public class MethodClosure extends FunctionClosure implements Method {
         }
         // We're a functional method instance, so fish out self and
         // chain to applyMethod.
-        FObject self = (FObject) args.get(selfParameterIndex).getValue();
+        // self is a parameter of its type: a numeral is its default there, as at
+        // another parameter (NonPrimitive.buildEnvFromParams), and is refused
+        // where that rounds to an infinity
+        FObject self = (FObject) Numerals.atDefault(args.get(selfParameterIndex).getValue());
         args = Useful.removeIndex(selfParameterIndex, args);
         return applyMethod(self, args);
     }

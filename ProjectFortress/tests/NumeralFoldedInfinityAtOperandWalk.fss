@@ -1,0 +1,10 @@
+(* A folded constant with a radix point that rounds to an infinity at RR64 is refused as an operand of RR64's +. *)
+component NumeralFoldedInfinityAtOperandWalk
+export Executable
+
+d: RR64 = 1.0
+wide: RR64 = (1.5 TIMES 10^400) + d
+
+run(): () = println(wide)
+
+end

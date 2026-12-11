@@ -582,7 +582,7 @@ public class Evaluator extends EvaluatorBase<FValue> {
     private FValue forFieldRefCommon(FieldRef x, Name fld) throws FortressException, ProgramError {
         String fname = NodeUtil.nameString(fld);
         Expr obj = x.getObj();
-        FValue fobj = obj.accept(this);
+        FValue fobj = receiver(obj);
         FValue gv = fobj.getValue();
         try {
             if (gv instanceof Selectable) {
@@ -599,9 +599,25 @@ public class Evaluator extends EvaluatorBase<FValue> {
         }
     }
 
+    /**
+     * The value of a dotted call's receiver, obj: a numeral there is its
+     * default, as where no place fixes a type, and is refused where that
+     * rounds to an infinity (literals.tex, "Literals").
+     */
+    private FValue receiver(Expr obj) {
+        FValue v = obj.accept(this);
+        if (!Numerals.isNumeral(v)) return v;
+        try {
+            return Numerals.atDefault(v);
+        }
+        catch (FortressException ex) {
+            throw ex.setContext(obj, e);
+        }
+    }
+
     public FValue forMethodInvocation(MethodInvocation x) {
         Expr obj = x.getObj();
-        FValue self = obj.accept(this);
+        FValue self = receiver(obj);
         Expr arg = x.getArg();
         List<FValue> args = argList(arg.accept(this));
 
@@ -1480,7 +1496,7 @@ public class Evaluator extends EvaluatorBase<FValue> {
             FieldRef fld_sel = (FieldRef) fcnExpr;
             Expr obj = fld_sel.getObj();
             Id fld = fld_sel.getField();
-            FValue fobj = obj.accept(this);
+            FValue fobj = receiver(obj);
             return juxtMemberSelection(x, fobj, fld, exprs);
 
         } else if (fcnExpr instanceof _RewriteFnRef) {
@@ -1492,7 +1508,7 @@ public class Evaluator extends EvaluatorBase<FValue> {
             List<StaticArg> args = rfr.getStaticArgs();
             if (fn instanceof FieldRef) {
                 FieldRef arf = (FieldRef) fn;
-                FValue fobj = arf.getObj().accept(this);
+                FValue fobj = receiver(arf.getObj());
                 return invokeGenericMethod(fobj, NodeUtil.nameString(fldName(arf)), args, evalInvocationArgs(exprs), x);
             } else if (fn instanceof VarRef) {
                 // FALL OUT TO REGULAR FUNCTION CASE!
