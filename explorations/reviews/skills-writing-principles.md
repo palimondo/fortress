@@ -42,6 +42,8 @@ The curator reads for duplication at every scale: a word written twice, a fact s
 - Marked: "Do not pipe `ant` through `tail`: `tail` prints only after the command ends, and only its last lines. If the Bash tool's time limit stops the run first, you see nothing [...]"
 - Accepted: "Do not pipe `ant` through `tail`: if the Bash tool's time limit stops the command, it shows nothing."
 
+His words, 2026-12-08, on two bullets of one structure: "Concise and precise is the name of the game." The coordinator's reading: a sentence frame repeated for each item is repetition. State the frame once, as a mapping or a list.
+
 Misapplied: a word repeated for two things (the `walk` command walks the tree) is not duplication; the rule is one word for one thing, and a pronoun for the second mention of the same thing.
 
 ## 7. Put knowledge in the part loaded when it is needed; name a note only with a trigger and a narrow read
