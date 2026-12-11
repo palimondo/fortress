@@ -1,0 +1,12 @@
+(* An array literal whose written static arguments are neither its element type alone nor the array type's whole list is refused. *)
+component ArrayLiteralWholeStaticArgsCountWalk
+export Executable
+
+first: RR64 = do
+    a = [[\RR64, 0\] 1 2 3]
+    a[0]
+end
+
+run(): () = println(first)
+
+end

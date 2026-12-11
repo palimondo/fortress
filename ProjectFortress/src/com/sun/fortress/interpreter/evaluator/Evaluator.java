@@ -26,6 +26,7 @@ import com.sun.fortress.interpreter.evaluator.tasks.TupleTask;
 import com.sun.fortress.interpreter.evaluator.types.BottomType;
 import com.sun.fortress.interpreter.evaluator.types.FType;
 import com.sun.fortress.interpreter.evaluator.types.FTypeTuple;
+import com.sun.fortress.interpreter.evaluator.types.IntNat;
 import com.sun.fortress.interpreter.evaluator.values.*;
 import com.sun.fortress.interpreter.glue.Glue;
 import com.sun.fortress.nodes.*;
@@ -1071,16 +1072,42 @@ public class Evaluator extends EvaluatorBase<FValue> {
         paste.finish();
         List<StaticArg> sargs = x.getStaticArgs();
         if (sargs.isEmpty()) return paste;
-        // a written static argument is the literal's element type (aggregate.tex, "Array Expressions")
-        if (sargs.size() != 1 || !(sargs.get(0) instanceof TypeArg))
-            return error(x, e, errorMsg("An array literal's static argument is its element type alone, not ", sargs));
+        // the written static arguments are the literal's element type alone, or the array type's
+        // whole list, the element type and each axis's lower bound and size, which are the literal's
+        int rank = paste.resultRank();
+        if (sargs.size() != 1 && sargs.size() != 1 + 2 * rank || !(sargs.get(0) instanceof TypeArg))
+            return error(x, e, errorMsg("An array literal of rank ", rank, " takes 1 or ", 1 + 2 * rank,
+                                        " static arguments: its element type alone, or the array type's whole list,",
+                                        " the element type and each axis's lower bound and size; not ", sargs));
         FType elementType = EvalType.getFType(((TypeArg) sargs.get(0)).getTypeArg(), e);
+        if (sargs.size() > 1) {
+            int[] sizes = LHSEvaluator.literalSizes(paste);
+            EvalType et = new EvalType(e);
+            for (int k = 0; k < rank; k++) {
+                long lower = staticSize(sargs.get(1 + 2 * k), et, x);
+                long size = staticSize(sargs.get(2 + 2 * k), et, x);
+                if (lower != 0)
+                    return error(x, e, errorMsg("The static arguments ", sargs, " of an array literal give axis ", k,
+                                                " the lower bound ", lower, ", where a literal has 0"));
+                if (size != sizes[k])
+                    return error(x, e, errorMsg("The static arguments ", sargs, " of an array literal give axis ", k,
+                                                " the size ", size, ", where the literal has ", sizes[k]));
+            }
+        }
         try {
             return LHSEvaluator.libraryArrayAt(paste, elementType, x);
         }
         catch (UnificationError ue) {
             return error(x, e, errorMsg("Unification error: ", ue.getMessage()), ue);
         }
+    }
+
+    /** The number that the static argument a of the array literal x gives as a lower bound or a size. */
+    private long staticSize(StaticArg a, EvalType et, HasAt x) {
+        FType t = a instanceof IntArg ? et.forIntArg((IntArg) a) : null;
+        if (!(t instanceof IntNat))
+            return error(x, e, errorMsg("An array literal's static argument ", a, " is not a lower bound or a size"));
+        return ((IntNat) t).getValue();
     }
 
     public FValue for_RewriteObjectExprRef(_RewriteObjectExprRef x) {
