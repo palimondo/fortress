@@ -1,0 +1,20 @@
+component XXXWhereDroppedRedeclarationRefusedWalk
+export Executable
+
+(* An object that declares again, without its where clause, a trait's generic method whose where condition bounds the method's own static parameter provides both declarations, which meet with no declaration at their meet, and is refused at load (traits.tex, section "Method Declarations"; trait-parameters.tex, section "Where Clauses"). *)
+
+trait A end
+object Oa extends A end
+
+trait T
+    m[\U\](u: U): String where { U extends A } = "T"
+end
+object O extends T
+    m[\U\](u: U): String = "O"
+end
+
+run(): () = do
+    println(O.m(Oa))
+  end
+
+end

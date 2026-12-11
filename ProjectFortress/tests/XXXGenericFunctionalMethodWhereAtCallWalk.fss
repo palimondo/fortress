@@ -1,0 +1,22 @@
+component XXXGenericFunctionalMethodWhereAtCallWalk
+export Executable
+
+(* A call of a generic functional method among overloads runs only a declaration whose own where condition its argument meets (trait-parameters.tex, section "Where Clauses"). *)
+
+trait A excludes { B } end
+trait B end
+object Oa extends A end
+object Ob extends B end
+
+trait H
+    hf[\U\](self, u: U): String where { U extends A } = "A"
+    hf[\V\](self, v: V): String where { V extends B } = "B"
+end
+object Hh extends H end
+
+run(): () = do
+    assert(hf(Hh, Oa), "A", "an A meets only the first declaration's where condition")
+    assert(hf(Hh, Ob), "B", "a B meets only the second declaration's where condition")
+  end
+
+end

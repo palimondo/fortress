@@ -1,0 +1,20 @@
+component XXXGetterCalledWithParensRefusedWalk
+export Executable
+
+(* A getter is invoked with the field access syntax only, so a call of it with parentheses, here in a top-level variable's initialiser, is refused (traits.tex, section "Method Declarations"). *)
+
+trait T
+    getter g(): Boolean
+end
+object O extends T
+    getter g(): Boolean = true
+end
+
+t: T = O
+withParens: Boolean = t.g()
+
+run(): () = do
+    println(withParens)
+  end
+
+end
