@@ -828,7 +828,7 @@ public class Evaluator extends EvaluatorBase<FValue> {
 
     /** Adds the numerals at e's result positions to out; false where one is not a numeral. */
     private static boolean numeralResults(Expr e, List<Expr> out) {
-        if (e instanceof IntLiteralExpr || e instanceof FloatLiteralExpr) {
+        if (e instanceof IntLiteralExpr || e instanceof FloatLiteralExpr || quotientNumbers(e) != null) {
             out.add(e);
             return true;
         }

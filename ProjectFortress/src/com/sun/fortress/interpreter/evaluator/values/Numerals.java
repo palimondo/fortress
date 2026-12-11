@@ -440,19 +440,26 @@ public final class Numerals {
      * there, as a type parameter that numerals alone fix takes the
      * narrowest default of them all (inference.tex, "A Numeral Whose
      * Conversions Tie"); a place that fixes a type still converts it from
-     * its exact value.  v itself where results is null or v is not a
-     * numeral.
+     * its exact value.  A result that is neither literal is a quotient of
+     * integer numerals that the fold left, whose default is QQ.  v itself
+     * where results is null or v is not a numeral.
      */
     public static FValue atJoin(FValue v, List<? extends com.sun.fortress.nodes.Expr> results) {
         if (results == null || !(v instanceof Numeral)) return v;
-        Numeral widest = (Numeral) v;
+        int own = defaultRank((Numeral) v), widest = own;
+        Numeral wide = null;
         for (com.sun.fortress.nodes.Expr r : results) {
             FValue n = r instanceof IntLiteralExpr ? integer((IntLiteralExpr) r)
                        : r instanceof FloatLiteralExpr ? radixPoint((FloatLiteralExpr) r) : null;
-            if (n instanceof Numeral && defaultRank((Numeral) n) > defaultRank(widest)) widest = (Numeral) n;
+            int k = n instanceof Numeral ? defaultRank((Numeral) n) : QUOTIENT_RANK;
+            if (k > widest) {
+                widest = k;
+                wide = n instanceof Numeral ? (Numeral) n : null;
+            }
         }
-        if (widest == v) return v;
-        return atDefaultOf((Numeral) v, widest.site().plain.type());
+        if (widest == own) return v;
+        FType t = wide != null ? wide.site().plain.type() : libraryType("QQ");
+        return t == null ? v : atDefaultOf((Numeral) v, t);
     }
 
     /** The numeral v at the default type t of a wider numeral: its own site, its default converted exactly. */
@@ -469,6 +476,7 @@ public final class Numerals {
         if (p instanceof FFloat) c.value = new FloatNumeral(((FFloat) p).getFloat(), c);
         else if (p instanceof FLong) c.value = new LongNumeral(((FLong) p).getLong(), c);
         else if (p instanceof FBigNum) c.value = new BigNumeral(((FBigNum) p).getBigInteger(), c);
+        else if (p instanceof FOrdinaryObject) c.value = new QuotientNumeral((FOrdinaryObject) p, c);
         else return (FValue) v;
         synchronized (s) {
             s.redefaulted.put(t, c.value);
