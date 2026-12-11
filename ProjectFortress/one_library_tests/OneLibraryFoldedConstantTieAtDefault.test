@@ -1,0 +1,5 @@
+# A folded constant at a tie of declarations that take it only by coercion is read at its default, QQ for a quotient and RR64 with a radix point, compiled under the one library.
+tests=OneLibraryFoldedConstantTieAtDefault
+link
+run
+run_out_contains=PASS

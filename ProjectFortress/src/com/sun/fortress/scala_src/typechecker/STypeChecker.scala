@@ -577,11 +577,8 @@ abstract class STypeChecker(val current: CompilationUnitIndex,
    * value: it stays the call of / that it is.
    */
   def foldedQuotientAt(expr: Expr, expected: Type): Option[Expr] = literalOperands(expr) match {
-    case SOpExpr(info, op, List(n, d)) if op.getOriginalName.getText == "/" &&
-         List(n, d).forall(NumeralConversion.exactFloat(_, expected)) && !(d match {
-           case i: IntLiteralExpr => i.getIntVal.signum == 0
-           case f: FloatLiteralExpr => f.getIntPart.signum == 0
-           case _ => false }) =>
+    case q@SOpExpr(info, op, List(n, d)) if foldedConstant(q) &&
+         List(n, d).forall(NumeralConversion.exactFloat(_, expected)) =>
       val tryChecker = STypeCheckerFactory.makeTryChecker(this)
       val operands = List(n, d).map(x => tryChecker.tryCheckExpr(x, Some(expected)))
       if (!operands.forall(_.exists(o => getType(o).exists(isSubtype(_, expected))))) roundedQuotientAt(expr, expected)
@@ -589,6 +586,33 @@ abstract class STypeChecker(val current: CompilationUnitIndex,
              filter(c => getType(c).exists(isSubtype(_, expected))).orElse(roundedQuotientAt(expr, expected))
     case _ => roundedQuotientAt(expr, expected)
   }
+
+  /**
+   * Whether the expression is a constant that the numeral fold wrote and that
+   * placedAt places anew: a quotient of two numerals with a nonzero
+   * denominator, n / d, or prefix minus on a numeral with a radix point,
+   * -(0.5). Such a constant takes its default as a numeral does, QQ for a
+   * quotient and RR64 with a radix point (literals.tex, "Literals").
+   */
+  def foldedConstant(expr: Expr): Boolean = literalOperands(expr) match {
+    case SOpExpr(_, op, List(n, d)) if op.getOriginalName.getText == "/" =>
+      List(n, d).forall(NumeralConversion.isNumeral) && !(d match {
+        case i: IntLiteralExpr => i.getIntVal.signum == 0
+        case f: FloatLiteralExpr => f.getIntPart.signum == 0
+        case _ => false })
+    case SOpExpr(_, op, List(arg)) if op.getOriginalName.getText == "-" => underMinus(arg).isDefined
+    case _ => false
+  }
+
+  /** The numeral with a radix point under a folded negative constant's minus, as the fold wrote it. */
+  private def underMinus(arg: Expr): Option[FloatLiteralExpr] = (arg match {
+      case c: CoercionInvocation => c.getArg
+      case x => x
+    }) match {
+      case f: FloatLiteralExpr if com.sun.fortress.nodes_util.NumeralNumbers.kindOf(f.getText) ==
+                                  com.sun.fortress.nodes_util.NumeralNumbers.Kind.STATIC => Some(f)
+      case _ => None
+    }
 
   /**
    * A negative constant with a radix point that the fold writes as prefix
@@ -599,13 +623,9 @@ abstract class STypeChecker(val current: CompilationUnitIndex,
    * reaches the type only through its coercion from the constant's default.
    */
   def foldedNegativeAt(expr: Expr, expected: Type): Option[Expr] = expr match {
-    case SOpExpr(SExprInfo(span, paren, _), op, List(arg)) if op.getOriginalName.getText == "-" &&
-         NumeralConversion.libraryTarget(expected) => (arg match {
-        case c: CoercionInvocation => c.getArg
-        case x => x
-      }) match {
-        case SFloatLiteralExpr(_, text, i, n, b, p) if com.sun.fortress.nodes_util.NumeralNumbers.kindOf(text) ==
-                                                       com.sun.fortress.nodes_util.NumeralNumbers.Kind.STATIC =>
+    case SOpExpr(SExprInfo(span, paren, _), _, List(arg)) if foldedConstant(expr) &&
+         NumeralConversion.libraryTarget(expected) => underMinus(arg) match {
+        case Some(SFloatLiteralExpr(_, text, i, n, b, p)) =>
           val numeral = SFloatLiteralExpr(SExprInfo(span, paren, None), "-" + text.substring(1, text.length - 1), i, n, b, p)
           STypeCheckerFactory.makeTryChecker(this).tryCheckExpr(numeral, Some(expected)).
             filter(c => getType(c).exists(isSubtype(_, expected)))

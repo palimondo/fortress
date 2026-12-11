@@ -1274,7 +1274,9 @@ trait Functionals { self: STypeChecker with Common =>
     // A tie of a call with a numeral argument, whether the tied candidates
     // differ only where the argument is a numeral or elsewhere too:
     // each numeral is read as its default, ZZ32 (ZZ64 or ZZ by magnitude) or
-    // RR64 with a radix point, and the call
+    // RR64 with a radix point, and each constant that the fold wrote, n / d
+    // or -(0.5), as its own default, the type its check gave it, QQ for a
+    // quotient and RR64 with a radix point; the call
     // resolves as an argument of that type would, over every candidate: of
     // those the readings fit, the ones they fit without coercion first. At a
     // position whose declared type is a bare type parameter, a reading fits a
@@ -1283,8 +1285,10 @@ trait Functionals { self: STypeChecker with Common =>
       val exprs = args.map(_.left.toOption)
       val n = exprs.size
       if (top.exists(c => paramTypes(c).size != n)) return None
-      if (!exprs.exists(_.exists(isNumeral))) return None
-      val readings = (0 until n).toList.flatMap(i => exprs(i).filter(isNumeral).map(e => (i, numeralReading(List(e)))))
+      def read(e: Expr) = isNumeral(e) || foldedConstant(e)
+      if (!exprs.exists(_.exists(read))) return None
+      val readings = (0 until n).toList.flatMap(i => exprs(i).filter(read).map(e =>
+        (i, if (isNumeral(e)) numeralReading(List(e)) else getType(e))))
       if (readings.exists(_._2.isEmpty)) return None
       // The types a reading must fit at position i of a candidate.
       def targets(c: Ranked, i: Int, r: Type): List[Type] = {

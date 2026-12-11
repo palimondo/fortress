@@ -1,0 +1,23 @@
+(* A folded constant at a call that two declarations take only by coercion is read at its default, QQ for a quotient and RR64 with a radix point, and the declaration that the default fits runs. *)
+component OneLibraryFoldedConstantTieAtDefault
+export Executable
+
+kind(x: Any): String = typecase x of
+    RR32 => "RR32"
+    RR64 => "RR64"
+    QQ => "QQ"
+    else => "other"
+  end
+
+run(): () = do
+  assert(1/(0/1), 1/(0/(-1)), "zero has no sign")
+  assert(kind(1/(0/1)), "QQ", "1/(0/1) runs QQ's /")
+  x: ZZ32 = 3
+  byHalf = x / (1/2)
+  assert((kind(byHalf) = "QQ") AND (byHalf = 6), "x / (1/2) for x: ZZ32 runs QQ's /")
+  byNegativeHalf = x / (0.25 - 0.75)
+  assert((kind(byNegativeHalf) = "RR64") AND (byNegativeHalf = -6.0), "x / (0.25 - 0.75) for x: ZZ32 runs RR64's /")
+  println("PASS")
+end
+
+end
