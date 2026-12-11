@@ -1,0 +1,18 @@
+(* Two generic declarations whose return types compute sizes from their static parameters load where the more specific one's instance makes the two sizes one written form, and each runs. *)
+component ReturnTypeRuleSizeArithWalk
+export Executable
+
+trait Sz[\nat n\]
+    size(): ZZ32 = n
+end
+object Bx[\nat n\]() extends Sz[\n\] end
+
+f[\nat a, nat b\](x: Bx[\a\], y: Bx[\b\]): Bx[\a b\] = Bx[\a b\]()
+f[\nat c\](x: Bx[\c\], y: Bx[\c\]): Bx[\c c\] = Bx[\c c\]()
+
+run(): () = do
+    assert(f(Bx[\2\](), Bx[\3\]()).size(), 6, "the sizes 2 and 3 multiplied")
+    assert(f(Bx[\3\](), Bx[\3\]()).size(), 9, "the size 3 squared, by the more specific declaration")
+end
+
+end
