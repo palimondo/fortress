@@ -1132,7 +1132,9 @@ trait Misc { self: STypeChecker with Common with Functionals =>
    * The elements of an array literal without static arguments where no
    * expected type reaches them, met by the one meeting rule (numeralMeeting):
    * each numeral converted into the narrowest type that holds every numeral
-   * and every typed element, and each typed element as it is.
+   * and every typed element, and each typed element as it is; where no type
+   * holds them all, each numeral at its default beside the typed elements,
+   * whose union types the literal (aggregate.tex, "Array Expressions").
    */
   private def numeralsAtDefault(outermost: Boolean, es: List[ArrayExpr]): List[ArrayExpr] = {
     def leaves(a: ArrayExpr): List[Expr] = a match {
@@ -1149,6 +1151,11 @@ trait Misc { self: STypeChecker with Common with Functionals =>
         if (nas.forall(_.isDefined)) Some(SArrayElements(info, sa, dim, nas.map(_.get), out)) else None
       case _ => None
     }
+    def atDefault(a: ArrayExpr): ArrayExpr = a match {
+      case SArrayElement(info, sa, el) if NumeralConversion.isNumeral(el) => SArrayElement(info, sa, defaultNumeral(el))
+      case SArrayElements(info, sa, dim, as, out) => SArrayElements(info, sa, dim, as.map(atDefault), out)
+      case _ => a
+    }
     val ls = es.flatMap(leaves)
     if (!outermost || ls.isEmpty) es
     else (if (ls.exists(NumeralConversion.isNumeral)) numeralMeeting(ls)
@@ -1156,7 +1163,7 @@ trait Misc { self: STypeChecker with Common with Functionals =>
           else None).flatMap { d =>
       val nes = es.map(into(_, d))
       if (nes.forall(_.isDefined)) Some(nes.map(_.get)) else None
-    }.getOrElse(es)
+    }.getOrElse(if (ls.exists(NumeralConversion.isNumeral)) es.map(atDefault) else es)
   }
 
   /** A type checker that signals an error if a spawn expr occurs inside it. */
