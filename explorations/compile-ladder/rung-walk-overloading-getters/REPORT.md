@@ -117,3 +117,17 @@ None found: `grep -rn '~1385\b\|~1386\b\|~1367\b\|~1360\b\|~1395\b\|~1423\b\|~14
 - R-1424's reproducer breaking the Meet Rule beside the library's number-first array `+`: no defect of the tree; walk refuses it on an empty cache only, R-342's defect, its row open.
 
 ## testQuick
+
+`ant testQuick` on 88feb07c20 (the compiler, othercompiler and library tracks; the rung changes none of their code, and the brief asks for the run): `BUILD SUCCESSFUL`, `Total time: 10 minutes 22 seconds`.
+
+## The checker on the plain tests that assert a valid program
+
+`FORTRESS_LIBRARY=one bin/fortress typecheck`, once each with this build, from a copy under `tmp/`:
+
+- `GenericTraitNumberFirstMethodWalk.fss`: no error, rc=0, so the checker accepts the pair that walk now loads.
+- `GenericArmBoolWalk.fss`: 'Static argument inference for the bool static parameter b is not supported by the type checker.', rc=255. That is the checker's own limit (R-307), not a rule of the specification, which infers a `bool` static argument as any other (`basic/inference.tex`); the walk test pins the valid case.
+- `GenericObjectFunctionalMethodStaticArgWalk` and `GenericTraitNumberFirstOperatorWalk` are on the gate's compiled list, renamed there, and the gate judges them; `GenericTraitNumberFirstOperatorWalk`'s added `HasRank` exclusion is not seen by the compiled path before the gate.
+
+## Questions for the curator
+
+One fork, met by decision 1 and not taken: whether a tuple type whose elements are totally ordered meets a `StandardTotalOrder[\T\]` bound. P-154 leaves the tuples' rule open; the library as the team wrote it instantiates bounded declarations at tuple types (`Library/Set.fss:86`, `:110`, a set of pairs in `tests/ReflectTest.fss:175`), and the subtype rules make no tuple type a subtype of a trait. The rung's fix reads bounds only between instances of equal domain, which leaves the question as it was.
