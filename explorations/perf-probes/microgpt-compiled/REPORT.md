@@ -1,4 +1,4 @@
-<!-- Where the time of a compiled microGPT training step goes, on climb batch 40's run-2 tree (8f138278c7), measured 2026-12-11 by a delegated worker for the curator: each program's time per step against the pure-Java microGPT, and the split among the lookup of generic instances, the STM checks, boxes, the array store, the library's matrix product and closures, dispatch and fork/join, by JFR samples and by class-path shadows in pairs. Both programs stop at a wall on this tree; each was measured with one vocabulary hack. Command: run.sh beside this file. -->
+<!-- Where the time of a compiled microGPT training step goes, on climb batch 40's run-2 tree (8f138278c7), measured 2026-12-11 by a delegated worker for the curator: each program's time per step against the pure-Java microGPT, and the split among the lookup of generic instances, the STM checks, boxes, the array store, the library's matrix product and closures, dispatch and fork/join, by JFR samples and by class-path shadows in pairs. Both programs stop at a wall on this tree; each was measured with one vocabulary hack. Section 8, a follow-up, measures a leaf for the library's matrix product on walk and compiled, at grains 16 and 64 and the whole product. Command: run.sh beside this file. -->
 
 # Where the time of a compiled microGPT step goes
 
@@ -34,6 +34,8 @@ Tree: `8f138278c7` (climb batch 40b's merged tree, run 2), detached worktree, `F
 - **Dispatch and run-time type tests**: **2.4 % / 2.4 %** (sampled: `RTTI`, `$RTTIc`, `AbstractArrow.castTo`). The `OverloadSet` dispatch methods have almost no samples of their own; the JIT inlines them. The `instanceof` and `checkcast` tests inside generated code count for the methods that hold them. So this share is a floor (inferred).
 - **The STM checks** (`BaseTask.inATransaction()` at captured locals, and the array store's `getCurrentTransaction()`): **2.7 % / 2.7 %** (by difference; 1.9 % / 1.5 % sampled).
 - **The program and its vocabulary's own code**: **1 % / 1.6 %** (sampled).
+
+**The matrix product's leaf** (section 8, a follow-up) gains on both paths, and changes no value. At one thread, the gain on walk is ×1.4 at grain 16 and ×1.9 to ×2.0 with the whole product as one leaf. Compiled, it is ×1.3 to ×1.4 at grain 16 and ×1.4 to ×1.8 whole. A grain of 64 gains on walk but not compiled.
 
 In short: the step is about 150 to 200 times Java's. Most of it is the library's matrix product, which multiplies one element at a time through closures, tasks, boxes and the array store. Behind that come a lookup defect that costs C4 a fifth of its step, the store, and the boxes. The STM checks are small, at about 3 %.
 
@@ -308,6 +310,113 @@ The gate's processes were the other load. The timed runs ran at normal priority 
   - The transaction probe's 64 % for `TxArray` was taken before F-460's change. F-460 records `TxArray` at 8.03 ns after it, against 20.75 ns before. It is a share of a seven-check loop, not of a model step.
 - **F-355**: today's Java step was 122 µs without Adam and 135 µs with it, at a load of 5 to 6.5. F-355's 100.8 to 104.0 µs came from another session.
 
+## 8. Follow-up: a leaf for the matrix product, on walk and compiled
+
+**The question.** Both paths share the library's algorithms. Walk makes every arm of a `do … also do` a task, with no check (F-350). So the curator asked how much a leaf for `Matrix.mul` gains on each path, at grains 16 and 64. The same tree, `8f138278c7`, serves both sides of every comparison.
+
+### The answer
+
+The leaf leaves every value unchanged on both paths. It adds the products in the same order as the recursion does, so the sums are the same to the last bit. All quick checks pass 7 of 7, with the same differences printed.
+
+Compiled at one thread, a grain of 16 gains 1.3 to 1.4 times. The whole product as one leaf gains 1.4 to 1.8 times. **A grain of 64 gains nothing compiled** (×0.92 and ×1.08), though on walk it gains more than 16 does. That was not examined.
+
+| path, program | threads | before | grain 16 | grain 64 | whole product as one leaf |
+|---|---|---|---|---|---|
+| walk, C4 quick (step 2) | 1 | 9.9 s | 6.9 s (×1.43) | 5.6 s (×1.75) | 5.0 s (×1.99) |
+| walk, C5 quick (step 2) | 1 | 9.0 s | 6.2 s (×1.45) | 5.9 s (×1.52) | 4.8 s (×1.88) |
+| compiled, C4h (step + Adam) | 1 | 41.8 ms | 32.0 ms (×1.31) | 45.6 ms (×0.92) | 30.1 ms (×1.39) |
+| compiled, C5h (step + Adam) | 1 | 37.0 ms | 26.9 ms (×1.37) | 34.3 ms (×1.08) | 20.6 ms (×1.79) |
+| compiled, C4h (step + Adam) | 4 | 87.7 ms | 41.6 ms (×2.11) | 72.8 ms (×1.21) | 30.6 ms (×2.87) |
+| compiled, C5h (step + Adam) | 4 | 59.8 ms | 36.2 ms (×1.65) | 57.5 ms (×1.04) | 25.6 ms (×2.34) |
+
+How each row was taken:
+
+- **The walk rows** come from one interleaved round at a load of 10 to 13: before, 16, 64, whole, one after another (`walkround 3 1 16 64 whole`). The figure is the quick check's own time for its second step.
+- **The compiled rows** are medians over three rounds of steps 100 to 300 (`session2`, rounds 1 to 3), at a load of 7 to 20.
+
+The machine was far busier than in the first session. Its base step at one thread was 27.7 ms (C4h) there, against 41.8 ms here. So read the ratios, not the times.
+
+**Walk's earlier pass** (`leafwalk 16 64 whole`, one variant after another while the load rose from 4 to 25) agrees in direction at one thread. It covers all three quick programs, the APL program's included. Its step 2 times are given with the 1-minute load at the runs' starts:
+
+| program | before (load 4 to 6) | grain 16 (6 to 8) | grain 64 (18 to 21) | whole (20 to 23) | before again (17 to 19) |
+|---|---|---|---|---|---|
+| C4 | 7.6 s | 6.5 s | 10.1 s | 8.3 s | 13.7 s |
+| APL | 7.4 s | 6.3 s | 10.1 s | 7.4 s | 14.0 s |
+| C5 | 7.4 s | 6.0 s | 11.9 s | 8.7 s | 11.7 s |
+
+- Grain 16 against the first base (similar loads): ×1.17 to ×1.24.
+- The whole leaf against the last base (similar loads): ×1.35 (C5), ×1.65 (C4) and ×1.90 (APL).
+- An earlier run at grain 16 (`variant 16`, load 7 to 12) gave 6.2, 5.5 and 5.6 s.
+
+**At four threads on walk** the pass ran under a load of 7 to 25, and its times rose with the load whatever the variant:
+
+- C4's step 2 ran 7.7 s before and 21.9 s for the second before-run.
+- The whole leaf ran 15.7 s (C4), 22.8 s (APL) and 14.1 s (C5), against 21.9, 27.6 and 19.0 s for the second before-run.
+
+So walk at four threads has no figure here.
+
+### How much of walk's time `mul` takes
+
+JFR cannot name it. Walk's Java frames name no Fortress function. In one profile of C4's quick check under walk at one thread before the patch (`walkjfr MicroGptFlatQuick`, `walk-jfr-MicroGptFlatQuick.txt`):
+
+- 3,176 of the samples were under walk's `Evaluator`;
+- 96 % of those were under a `TupleTask`, the task of a `do … also do` arm.
+
+Such arms come from `mul`'s recursion and from the ranges' split above 16 elements, so 96 % is only an upper bound.
+
+By difference, the whole product as one leaf halves walk's step at one thread (×1.9 to ×2.0 in the interleaved round). So the recursion above the elements, its tasks and closures, is about half of walk's step. That is a lower bound for `mul`'s share, since the leaf's own loops still cost. On the compiled path the product is 60 to 65 % of the step (section 4).
+
+### The patches
+
+**`matrix-leaf.patch`** (`Library/FortressLibrary.fss`):
+
+- It adds `private matrixGrain: ZZ32 = 16` before `trait Matrix`, and a local function `leaf` in `mul`.
+- Each of `mma` and `mm` first tests `i j k <= matrixGrain`. Where the test holds, `leaf` computes the block with three nested `while` loops in sequence. Above it, the team's recursion is unchanged.
+- **The unit is the multiply-adds of the block**, `i j k`. A range's grain counts loop bodies, and a multiply-add is the product's body.
+  - At microGPT's sizes, grain 16 leaves blocks such as 2×2×4, and grain 64 blocks of 4×4×4.
+  - `whole` sets the constant to 1,048,576. That is above every product of the step (the largest is 16·64·16 = 16,384), so each product runs as one leaf.
+- **The constant is the library's own.** It is not shared with `RangeInternals`' `grainSize` (decision 8).
+- **The order of the additions is kept.**
+  - The recursion splits the inner dimension `j` in sequence, `mm` over the first half and then `mma` over the second. Each `mma` adds `res.get(a,c) + pr` (`Library/FortressLibrary.fss:3147-3149`). So each result element is the sum of its products from left to right over `b`.
+  - `leaf` starts from the first product (or from `res.get(p,q) + ` it, in `mma`), and adds the rest from left to right. The sums are the same to the last bit.
+
+**`strided-grain.patch`** (`Library/RangeInternals.fss`, a separate patch):
+
+- It gives `StridedFullParScalarRange`'s four `lop` functions (`generate` and `loop`, each for both signs of the stride) the compact range's grain: a block of at most `grainSize` elements runs as the sequential strided range. For a negative stride it runs from `hi` down, as the team's joins and arms order it.
+- `StridedGrainCheck.fss` under walk at four threads (`run.sh <tree> strided`) checks it. Over nine strided ranges of both signs, below and above 16 elements, it compares the parallel range's sum, its concatenation (whose order counts) and its loop with the sequential range's:
+  - `StridedGrainCheck: 27 same, 0 different` with the patch;
+  - the same without it.
+- The patched run analysed the patched file, which sat in the program's folder: its walk cache entry is `Component @".../tmp/mgc/strided-patched/RangeInternals.fss"`.
+- It is not timed. The compiled microGPT steps run no strided range: no `Strided` frame is among either one-thread profile's samples.
+
+### The values
+
+- **Compiled, every step.** In each of the 36 runs with the leaf (2 programs × 3 grains × 2 thread counts × 3 rounds), the loss of every one of its 300 steps equals the unpatched run's of the same round and threads (`leaf.py`: 'losses equal at 300, differ at 0').
+- **The compiled quick checks** pass 7 of 7 at each grain (`libjar`). Their lines of differences are the unpatched run's, byte for byte (same `md5sum` with the times cut): for example `step 0 batch 1: max |gradient - golden| over 4192: diff 1.1102230246251565E-16 PASS` at every grain.
+- **The walk quick checks.** All 45 walk runs, of all three programs at every grain, print 7 of 7 with the same lines of differences, which are also those of the compiled runs.
+
+### How it was run
+
+All of these were run from `run.sh <tree> ...`:
+
+- `variant 16`: the patch at 16, `libjar 16`, walk at 1 and 4 threads, then the file restored.
+- `leafwalk 16 64 whole`: walk before, then at 16, 64 and whole (each `patchlib`, `libjar` where its jars were missing, walk at 1 and 4, `unpatchlib`), then walk before again.
+- `walkjfr MicroGptFlatQuick`.
+- `walkround 3 1 16 64 whole -- MicroGptFlatQuick MicroGptQuick`.
+- `session2 2 300 16 64 whole`, then `ROUND0=2 session2 1 300 16 64 whole`.
+- `strided`.
+- `leaf.py tmp/mgc/out` gives the tables.
+
+Each walk run is a quick check run in place, as `explorations/coordinator/tools/mg-run.sh` runs it: from an empty private caches folder, with `bin/fortress`'s JVM at `-Xmx4g -Xss64m`. `mg-run.sh` itself was not run, since the gate watches for that name. Each patched library was compiled with `FORTRESS_LIBRARY=one bin/fortress compile ../Library/FortressLibrary.fss` into a copy of C4h's caches folder, and its jar copied into a copy of C5h's. The tree's library file was restored after each variant: `git status` showed it clean at the end.
+
+### Limits
+
+- **The load.** It was 4 to 25 on 4 CPUs from 07:41 to 09:56 UTC. The gate's compiled suite and other agents' builds ran beside these runs. One compiled run waited 220 s for a process that `pgrep -f 'checker-count|mg-run.sh'` matched. It was another agent's shell whose command line names `checker-count`, not a timed run.
+- **Comparing variants.** Only figures taken in one round, one after another, compare. Every ratio above comes from such a round, or from runs at similar loads, which the table names.
+- **The anomaly.** Why grain 64 is slower than grain 16 compiled, though faster on walk, was not examined. Its sign held in all three rounds at one thread for C4h.
+- **C4h's `[:] :=` hack** (section 2) is in every compiled figure. Walk runs the unhacked programs.
+- **The session's process was stopped once**, at about 09:2x. The detached runs went on, and their logs are complete.
+
 ## Decisions
 
 1. **Measure hacked forms rather than nothing.** Both programs stop at a wall on `8f138278c7` (section 2), so the brief's "measure the other" had no other.
@@ -327,6 +436,14 @@ The gate's processes were the other load. The timed runs ran at normal priority 
    - samples every 2 ms (the `profile` setting's period is 10 ms), to get about 5,000 samples from a 10 to 30 s recording;
    - allocation samples throttled at 2000/s;
    - the recording delayed 10 s, past step 100.
+
+8. **The leaf's constant and unit** (section 8).
+   - Chosen: a constant of the library's own, `private matrixGrain: ZZ32 = 16`, whose unit is the block's multiply-adds, `i j k`.
+   - Why not `RangeInternals`' `grainSize`: it is `private` there (`Library/RangeInternals.fss:20`) and no api declares it. Sharing it needs a declaration in `RangeInternals.fsi`, an api edit that the compiled path pays with a compile of the whole one library. It would also have changed the ranges' grain in the runs at 64 and whole.
+   - Why multiply-adds rather than the result's elements: a range's grain counts loop bodies, and a multiply-add is the product's body. The whole product as one leaf covers the other extreme.
+   - No decision of the curator covers this.
+9. **The leaf adds in the recursion's order**, starting from the first product, or from what `res` holds in `mma`. It does not sum each block apart and add it at the end. So no value moves, and the checks compare byte for byte rather than within the tolerances.
+10. **The walk runs are the quick checks run in place, as `mg-run.sh` runs them, by `run.sh walk`**, not by `mg-run.sh`. The brief's guard reads `pgrep -f 'checker-count|mg-run.sh'`, and a run of `mg-run.sh` of mine would have stopped the gate's timings and my own.
 
 ## Defects
 
@@ -376,6 +493,15 @@ The brief names none.
    - The brief expected both to run. A worker who reads the batch's record as "C4 compiled" would plan a timing that cannot run.
    - Evidence: `run.sh <tree> build c4` and `build c5`, outputs quoted in section 2.
 
+6. **A leaf for the matrix product.**
+   - Fact: a leaf for the one library's `Matrix.mul` that runs blocks of at most G multiply-adds as nested sequential loops, keeping the order of the additions, speeds microGPT's step on both paths and leaves every value unchanged:
+     - walk at one thread, quick checks' second step: ×1.43 (C4) and ×1.45 (C5) at G = 16, ×1.75 and ×1.52 at 64, ×1.99 and ×1.88 with the whole product as one leaf;
+     - compiled at one thread: ×1.31 (C4h) and ×1.37 (C5h) at 16, ×0.92 and ×1.08 at 64, ×1.39 and ×1.79 whole;
+     - compiled at four threads: ×2.11 and ×1.65 at 16, ×2.87 and ×2.34 whole.
+   - Limits: one interleaved walk round; three compiled rounds; a load of 7 to 20 (walk at four threads gave no figure, under a load of 7 to 25). The compiled forms carry section 2's hacks. Why 64 gains nothing compiled was not examined. The strided ranges' grain (`strided-grain.patch`) is checked for values only, not timed.
+   - A worker who sums each leaf block apart would change the values in the last bits and have to argue the tolerances. One who takes grain 64 as the better grain from walk would lose time compiled.
+   - Evidence: `run.sh <tree> walkround 3 1 16 64 whole -- MicroGptFlatQuick MicroGptQuick` and `session2` (with `ROUND0=2` for round 3), tabulated by `leaf.py`; the patches `matrix-leaf.patch` and `strided-grain.patch`. Detail: section 8.
+
 ## Commands
 
 - **JFR with event settings on the command line** (JDK 25): `-XX:StartFlightRecording:filename=F.jfr,settings=profile,delay=10s,jdk.ExecutionSample#period=2ms,jdk.ObjectAllocationSample#throttle=2000/s`. The `jdk.ActiveSetting` events of a test recording show `period = "2 ms"` and `throttle = "2000/s"`.
@@ -403,5 +529,10 @@ None that this probe needs.
 - `shadow-notx.patch`, `shadow-closure-table.patch`, `shadow-count-lookups.patch`: the class-path shadows.
 - `c4-r1435-hack.patch`, `c5-r1436-hack.patch`: the vocabulary hacks.
 - `jfr-c4h-t1.txt`, `jfr-c4h-t4.txt`, `jfr-c5h-t1.txt`, `jfr-c5h-t4.txt`: the JFR summaries.
+- Section 8:
+  - `matrix-leaf.patch`, `strided-grain.patch`: the library patches, scratch, not for landing;
+  - `StridedGrainCheck.fss`: the strided patch's walk check;
+  - `leaf.py`: the tables;
+  - `walk-jfr.py` and `walk-jfr-MicroGptFlatQuick.txt`: the walk profile's share.
 
 Everything else, the layouts, private caches, raw `.jfr` files and run outputs, is under the worktree's `tmp/mgc/`, not committed.

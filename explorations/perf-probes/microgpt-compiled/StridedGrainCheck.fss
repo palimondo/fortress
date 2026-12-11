@@ -1,0 +1,31 @@
+(* StridedGrainCheck -- a walk check of strided-grain.patch beside this file: over
+   strided ranges of both signs, below and above the grain of 16 elements, the
+   parallel range's reduction (a sum, and a concatenation, whose order counts)
+   and its loop (each element marked once) against the sequential range's.  Run
+   by run.sh <tree> strided, with the patched RangeInternals.fss beside it. *)
+component StridedGrainCheck
+export Executable
+
+ok: ZZ32 := 0
+bad: ZZ32 := 0
+same(name: String, x: String, y: String): () =
+    if x = y then ok += 1 else do bad += 1; println "BAD " name ": " x " against " y end end
+
+check(l: ZZ32, r: ZZ32, s: ZZ32): () = do
+    name = l ":" r ":" s
+    same(name " sum", "" (SUM[i <- l:r:s] i), "" (SUM[i <- seq(l:r:s)] i))
+    same(name " order", BIG ||[i <- l:r:s] (" " i), BIG ||[i <- seq(l:r:s)] (" " i))
+    marks = array1[\ZZ32, 1000\](0)
+    for i <- l:r:s do marks[i] := marks[i] + 1 end
+    seqMarks = array1[\ZZ32, 1000\](0)
+    for i <- seq(l:r:s) do seqMarks[i] := seqMarks[i] + 1 end
+    same(name " loop", "" (SUM[k <- 0#1000] (k + 1) marks[k]), "" (SUM[k <- 0#1000] (k + 1) seqMarks[k]))
+  end
+
+run(): () = do
+    check(0, 9, 3); check(0, 99, 3); check(1, 301, 2); check(7, 7, 5); check(2, 996, 7)
+    check(9, 0, -3); check(99, 0, -3); check(301, 1, -2); check(996, 2, -7)
+    println "StridedGrainCheck: " ok " same, " bad " different"
+    if bad > 0 then fail("StridedGrainCheck: " bad " different") end
+  end
+end
