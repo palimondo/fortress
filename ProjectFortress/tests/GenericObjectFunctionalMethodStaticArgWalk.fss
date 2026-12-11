@@ -1,5 +1,5 @@
 (* A generic object's own generic functional method, called with its own static argument written, runs at the receiver's instance of the object's static parameters. *)
-component XXXGenericObjectFunctionalMethodStaticArgWalk
+component GenericObjectFunctionalMethodStaticArgWalk
 export Executable
 
 object Bx[\nat p, nat r\](v: ZZ32)

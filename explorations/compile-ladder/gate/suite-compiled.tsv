@@ -271,7 +271,7 @@ tests/XXXGenericMethodBoundUnimportedApiWalk.fss	one
 tests/XXXGenericMethodReceiverEqualDomainWalk.fss	one
 tests/XXXGenericMethodSharedKeyMeetWalk.fss	one
 tests/XXXGenericMethodTraitWhereWalk.fss	prelude
-tests/XXXGenericObjectFunctionalMethodStaticArgWalk.fss	one
+tests/GenericObjectFunctionalMethodStaticArgWalk.fss	one
 tests/XXXGenericPairWhereExcludesTogetherWalk.fss	prelude
 tests/XXXGenericTraitNumberFirstOperatorWalk.fss	one
 tests/XXXImportedCoverExportedWalk.fss	one

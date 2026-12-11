@@ -3398,16 +3398,20 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
          * static parameters take them and whose bounds they meet
          * (boundsHold), as a declaration with static parameters is
          * applicable only at an instance whose static arguments satisfy
-         * their bounds (P-45).  Of two instances whose domains are equal
-         * at args, the one whose declaration's declared domain lies
-         * strictly inside the other's stands alone, as the most specific
-         * declaration runs.  One instance is answered as itself, several
+         * their bounds (P-45); of a generic trait's or object's functional
+         * method with static parameters of its own, the instance at args of
+         * those alone (ownArgsInstance), where no instance of the same
+         * declaration at an instance of the trait takes args.  Of two
+         * instances whose domains are equal at args, the one whose
+         * declaration's declared domain lies strictly inside the other's
+         * stands alone, as the most specific declaration runs.  One instance is answered as itself, several
          * as an overloaded function that chooses among them by the call's
          * arguments.
          */
         public Fcn make(List<FType> args, HasAt location) {
             List<SingleFcn> instances = new ArrayList<SingleFcn>();
             List<SingleFcn> declared = new ArrayList<SingleFcn>();
+            List<GenericFunctionalMethod> ownOnly = new ArrayList<GenericFunctionalMethod>();
 
             for (Overload ol : getOverloads()) {
                 SingleFcn sfcn = ol.getFn();
@@ -3417,7 +3421,20 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
                     if (!boundsHold(gf, args, location)) continue;
                     instances.add(gf.typeApply(args, location));
                     declared.add(sfcn);
+                } else if (sfcn instanceof GenericFunctionalMethod) {
+                    ownOnly.add((GenericFunctionalMethod) sfcn);
                 }
+            }
+            for (GenericFunctionalMethod gfm : ownOnly) {
+                boolean taken = false;
+                for (SingleFcn d : declared) {
+                    taken |= d instanceof FGenericFunction && ((FGenericFunction) d).getFnDecl() == gfm.getFnDecl();
+                }
+                if (taken) continue;
+                SingleFcn tf = ownArgsInstance(gfm, args, location);
+                if (tf == null) continue;
+                instances.add(tf);
+                declared.add(gfm);
             }
 
             List<SingleFcn> kept = new ArrayList<SingleFcn>();
@@ -3486,6 +3503,37 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
             return true;
         }
         return true;
+    }
+
+    /**
+     * The instance of the functional method gfm of a generic trait or object,
+     * which declares static parameters of its own, at a call that writes
+     * args, the static arguments of the method's own static parameters
+     * alone: the written arguments instantiate the method's own static
+     * parameters (Specification/basic/overloading.tex, section
+     * "Applicability to Named Functional Calls"), and the receiver fixes the
+     * trait's, which stay symbolic here.  The instance invokes the
+     * receiver's method at args (GenericFunctionalMethod.OwnClosure).  Null
+     * where args do not fit the method's own static parameters.
+     */
+    static private SingleFcn ownArgsInstance(GenericFunctionalMethod gfm, List<FType> args, HasAt location) {
+        List<StaticParam> own = NodeUtil.getStaticParams(gfm.getFnDecl());
+        if (own.isEmpty() || !compatible(args, own)) return null;
+        Simple_fcn sym = gfm.getSymbolic();
+        if (!(sym instanceof FunctionClosure) || ((FunctionClosure) sym).instArgs == null) return null;
+        List<FType> symArgs = ((FunctionClosure) sym).instArgs;
+        int k = symArgs.size() - own.size();
+        if (k < 0) return null;
+        List<FType> traitArgs = new ArrayList<FType>(symArgs.subList(0, k));
+        List<FType> instArgs = new ArrayList<FType>(traitArgs);
+        instArgs.addAll(args);
+        Environment clenv = gfm.getEnv().extendAt(location);
+        EvalType.bindGenericParameters(gfm.getStaticParams(), instArgs, clenv, location, gfm.getFnDecl());
+        FTraitOrObjectOrGeneric self = gfm.getSelfParameterTypeAsGeneric().make(traitArgs, gfm.getFnDecl());
+        FunctionalMethod cl = new GenericFunctionalMethod.OwnClosure(clenv, gfm.getFnDecl(), instArgs, args,
+                                                                     gfm.getSelfParameterIndex(), self);
+        cl.finishInitializing();
+        return cl;
     }
 
     /** The domains of the two instances are equal. */
