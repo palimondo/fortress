@@ -1,0 +1,12 @@
+(* A function expression of a tuple of untyped parameters applied to a pair where it stands types each parameter at the pair's element type, as (a, b) = (1, 2) does (type-inference.tex, section "Type Inference for Components"). *)
+component FunctionExpressionTupleParametersApplied
+export Executable
+
+run(): () = do
+    k = (fn (a, b) => a + b)((1, 2))
+    s = (fn (a, b) => a || b)(("x", "y"))
+    println(k)
+    println(s)
+end
+
+end

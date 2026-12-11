@@ -93,9 +93,15 @@ class CoercionOracle(traits: TraitTable,
     isTrue(analyzer.subtype(t, u)) ||
       (analyzer.definitelyExcludes(t, u) && coercesTo(t, u) && rejects(t, u))
 
-  /** Determines if T rejects U. */
+  /**
+   * Determines if T rejects U. A numeral coercion's domain, a numeral type,
+   * excludes every type but a numeral type: no type extends a numeral type,
+   * which is valid only as a coercion's or an operator's parameter type, so
+   * ZZ64 rejects QQ and is no less specific than it (P-174).
+   */
   def rejects(t: Type, u: Type): Boolean =
-    getCoercionsTo(t).forall(ca => analyzer.definitelyExcludes(ca._2.getDomain, u))
+    getCoercionsTo(t).forall(ca => analyzer.definitelyExcludes(ca._2.getDomain, u) ||
+                                   (Types.isNumeralType(ca._2.getDomain) && !Types.isNumeralType(u)))
 
   /** The set of all arrow types for coercions from types T to U. */
   def getCoercionsTo(uu: Type): Set[LiftedCoercion] = {
@@ -218,7 +224,8 @@ class CoercionOracle(traits: TraitTable,
       case nn if nn != null && nn.kind == NumeralNumbers.Kind.NEGATED &&
                  (!NumeralConversion.libraryTarget(u) || !NumeralConversion.signedConstant(u)) =>
         val pos = NumeralConversion.positive(e)
-        checkCoercion(getType(pos).get, u, Some(pos)).flatMap(o => o).flatMap(c => negator(c, u))
+        checkCoercion(getType(pos).get, u, Some(pos)).flatMap(o => o).flatMap(c => negator(c, u)).
+          map(NumeralConversion.countsAsCoercion)
       case _ => checkCoercion(getType(e).get, u, Some(e)).flatMap(o => o)
     }
 
@@ -651,6 +658,17 @@ object NumeralConversion {
   /** The conversions of numbers that the checker builds, which rank as coercions a call needs. */
   private val numberConversions = java.util.Collections.synchronizedSet(
     java.util.Collections.newSetFromMap(new java.util.IdentityHashMap[Expr, java.lang.Boolean]()))
+
+  /**
+   * A conversion that is no coercion invocation, as a negated numeral's into
+   * QQ, the type's prefix minus on the numeral's coercion, ranked as the
+   * coercion that it makes: so truncate(-2.5) runs RR64's truncate, which
+   * the numeral's default fits, not QQ's (P-173).
+   */
+  def countsAsCoercion(e: Expr): Expr = {
+    numberConversions.add(e)
+    e
+  }
 
   /**
    * The number e converted where it stands into t: the reference typed at t,

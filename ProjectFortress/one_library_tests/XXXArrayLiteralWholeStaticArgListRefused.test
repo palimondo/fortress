@@ -1,0 +1,4 @@
+# The checker refuses [[\RR64, 0, 4\] 1 2 3] for its size and [[\RR64, 1, 3\] 1 2 3] for its lower bound.
+tests=ArrayLiteralWholeStaticArgListRefused
+typecheck
+typecheck_err_WImatches=(?=.*ArrayLiteralWholeStaticArgListRefused\\.fss:5:[0-9:-]* The static arguments of an array literal give axis 0 the size 4, where the literal has 3)(?=.*ArrayLiteralWholeStaticArgListRefused\\.fss:6:[0-9:-]* The static arguments of an array literal give axis 0 the lower bound 1, where an array literal's lower bound is 0).*

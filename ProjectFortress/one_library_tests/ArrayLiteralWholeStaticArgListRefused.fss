@@ -1,0 +1,10 @@
+(* An array literal whose whole list of static arguments gives a size or a lower bound other than the literal's own is refused: its lower bounds are 0 and its sizes are counted from its elements (aggregate.tex, section "Array Expressions"). *)
+component ArrayLiteralWholeStaticArgListRefused
+export Executable
+
+sized(): RR64[4] = [[\RR64, 0, 4\] 1 2 3]
+lowered(): RR64[3] = [[\RR64, 1, 3\] 1 2 3]
+
+run(): () = println("" (sized())[0] " " (lowered())[1])
+
+end

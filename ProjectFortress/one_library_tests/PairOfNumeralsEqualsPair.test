@@ -1,0 +1,5 @@
+# A pair of numerals compared by = with a pair of ZZ32 values converts each numeral to ZZ32, compiled and run under the one library.
+tests=PairOfNumeralsEqualsPair
+link
+run
+run_out_contains=PASS

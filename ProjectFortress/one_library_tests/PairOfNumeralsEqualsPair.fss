@@ -1,5 +1,5 @@
 (* A pair of numerals compared by = with a pair of ZZ32 values converts each numeral to ZZ32, and the compiled checker accepts it. *)
-component XXXPairOfNumeralsEqualsPair
+component PairOfNumeralsEqualsPair
 export Executable
 
 run(): () = do

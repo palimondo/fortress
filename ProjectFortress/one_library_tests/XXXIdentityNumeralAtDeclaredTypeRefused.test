@@ -1,0 +1,4 @@
+# The checker refuses q: QQ = idg(0.5) and u: NN32 = idg(5), idg the identity, where p: QQ = 0.5 is accepted.
+tests=IdentityNumeralAtDeclaredTypeRefused
+typecheck
+typecheck_err_WImatches=(?=.*IdentityNumeralAtDeclaredTypeRefused\\.fss:8:[0-9:-]* .*declared type is QQ)(?=.*IdentityNumeralAtDeclaredTypeRefused\\.fss:9:[0-9:-]* .*declared type is NN32)(?!.*IdentityNumeralAtDeclaredTypeRefused\\.fss:10:).*

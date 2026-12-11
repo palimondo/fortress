@@ -1,0 +1,18 @@
+(* An array literal at a place that declares its array type stands at its element type: each element is of that type or converts into it (aggregate.tex, section "Array Expressions"). *)
+component ArrayLiteralTypedPlaceElements
+export Executable
+
+trait Sh end
+object Ci extends Sh end
+object Sq extends Sh end
+
+run(): () = do
+  k: ZZ32 = 3
+  l: ZZ64 = 4
+  m: RR64[2] = [k 2.5]
+  w: ZZ64[2] = [k l]
+  ws: Sh[2] = [Ci Sq]
+  println("" m[0] " " w[0] " " ws[0])
+end
+
+end

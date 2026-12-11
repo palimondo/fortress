@@ -1,0 +1,14 @@
+(* A numeral through a generic identity at a declared type takes its default, which the identity's result keeps, so a declared type that the default does not coerce into is refused (inference.tex, section "The Static Arguments of a Call"). *)
+component IdentityNumeralAtDeclaredTypeRefused
+export Executable
+
+idg[\T\](x: T): T = x
+
+run(): () = do
+    q: QQ = idg(0.5)
+    u: NN32 = idg(5)
+    p: QQ = 0.5
+    println("q = " q ", u = " u ", p = " p)
+  end
+
+end

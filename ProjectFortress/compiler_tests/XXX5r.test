@@ -11,9 +11,9 @@ tests=Compiled5.r
 STATIC_TESTS_DIR=${FORTRESS_AUTOHOME}/ProjectFortress/compiler_tests
 compile
 compile_err_equals=\
-${STATIC_TESTS_DIR}/Compiled5.r.fss:16:3-${FORTRESS_AUTOHOME}/ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:210:16:\n\
+${STATIC_TESTS_DIR}/Compiled5.r.fss:16:3:\n\
 \    The typecase clause, (String, ZZ32), is unreachable.\n\
-${STATIC_TESTS_DIR}/Compiled5.r.fss:17:3-${FORTRESS_AUTOHOME}/ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:210:16:\n\
+${STATIC_TESTS_DIR}/Compiled5.r.fss:17:3:\n\
 \    The typecase clause, (ZZ32, String), is unreachable.\n\
 File Compiled5.r.fss has 2 errors.\n
 compile_out_equals=

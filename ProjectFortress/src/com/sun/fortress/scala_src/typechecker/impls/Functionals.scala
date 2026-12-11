@@ -371,14 +371,38 @@ trait Functionals { self: STypeChecker with Common =>
       case _ => t
     }
     val argTypes = checked.map(e => opened(normalize(getType(e).get)))
-    val positions = zipWithDomain(argTypes, arrow.getDomain)
+    // A tuple argument at a parameter type that is a tuple of its size stands
+    // element by element, so that a type parameter that is the whole type of
+    // its elements, as T of (T, T), takes the narrowest type into which the
+    // elements convert, as at parameters of type T.
+    def flatten(a: Type, d: Type, e: Expr): List[(Type, Type, Expr)] = (a, d) match {
+      case (STupleType(_, ts, None, Nil), STupleType(_, ds, None, Nil)) if ts.size == ds.size =>
+        val es = e match {
+          case STupleExpr(_, xs, None, Nil, _) if xs.size == ts.size => xs
+          case _ => ts.map(_ => e)
+        }
+        ts.zip(ds).zip(es).flatMap { case ((t, x), y) => flatten(t, x, y) }
+      case _ => List((a, d, e))
+    }
+    def flattenLike(a: Type, d: Type, x: Type): List[Type] = (a, d, x) match {
+      case (STupleType(_, ts, None, Nil), STupleType(_, ds, None, Nil), STupleType(_, xs, None, Nil))
+          if ts.size == ds.size && xs.size == ds.size =>
+        ts.zip(ds).zip(xs).flatMap { case ((t, dd), xx) => flattenLike(t, dd, xx) }
+      case _ => List(x)
+    }
+    val declared = zipWithDomain(argTypes, arrow.getDomain)
+    val flat = declared.zip(checked).flatMap { case ((a, d), e) => flatten(a, d, e) }
+    val positions = flat.map(p => (p._1, p._2))
+    val flatChecked = flat.map(_._3)
+    def flatDomain(dom: Type): List[Type] =
+      declared.zip(zipWithDomain(checked, dom).map(_._2)).flatMap { case ((a, d), x) => flattenLike(a, d, x) }
     val numerals = zipWithDomain(checked, arrow.getDomain).map(p => isNumeral(p._1))
     val fixedElsewhere = positions.filter(p => bare(p._2).isEmpty).flatMap(p => mentioned(p._2)).toSet
     val chosen = positions.flatMap(p => bare(p._2)).distinct.filterNot(fixedElsewhere)
     def valueOf(sargs: List[StaticArg], n: IdOrOp): Option[Type] =
       order.zip(sargs).collectFirst { case (sp, STypeArg(_, _, t)) if sp.getName == n => t }
     def own(n: IdOrOp): List[(Type, Expr)] =
-      positions.zip(checked).collect { case ((t, d), e) if bare(d) == Some(n) &&
+      positions.zip(flatChecked).collect { case ((t, d), e) if bare(d) == Some(n) &&
         !t.isInstanceOf[BottomType] && !hasInferenceVars(t) => (t, e) }
     // The types a chosen parameter may take: its args' types, the types they
     // coerce to, and its declared bound. None leaves it to its upper bounds.
@@ -396,14 +420,25 @@ trait Functionals { self: STypeChecker with Common =>
     // narrowest default that holds them all; where no candidate is found so,
     // it is chosen as any other parameter.
     def numeralsAlone(n: IdOrOp) = own(n).nonEmpty && own(n).forall(p => NumeralConversion.isNumeral(p._2))
-    val byDefault = context.isEmpty && promote.isEmpty && chosen.exists(numeralsAlone)
+    // The expected type fixes a type parameter only where the declared return
+    // type mentions it other than as its whole type (inference.tex, "The
+    // Static Arguments of a Call"), so idg(0.5) for idg[\T\](x: T): T takes
+    // the numeral's default also at a declared QQ.
+    val range = arrow.getRange
+    def fixedByContext(n: IdOrOp) = context.isDefined && bare(range) != Some(n) && mentioned(range)(n)
+    def byDefaultAt(n: IdOrOp) = numeralsAlone(n) && !fixedByContext(n)
+    val byDefault = promote.isEmpty && chosen.exists(byDefaultAt)
+    // Where the expected type fixes no static parameter, the attempt at the
+    // numerals' default is made without it: the call's result is then held
+    // against the expected type as any call's is, by subtyping or coercion.
+    val contextFixesNone = !names.exists(fixedByContext)
     def choicesOf(useDefault: Boolean): List[List[Option[Type]]] = chosen.map { n =>
       promote match {
         case Some(sargs) => valueOf(sargs, n) match {
           case Some(_: UnionType) => None :: named(n).map(Some(_))
           case v => List(v)
         }
-        case None if useDefault && numeralsAlone(n) => numeralDefault(own(n).map(_._2)).toList.map(Some(_))
+        case None if useDefault && byDefaultAt(n) => numeralDefault(own(n).map(_._2)).toList.map(Some(_))
         case None => None :: named(n).map(Some(_))
       }
     }
@@ -413,7 +448,7 @@ trait Functionals { self: STypeChecker with Common =>
       choices.foldRight(List(List[Option[Type]]())) { (cs, acc) => for (c <- cs; m <- acc) yield c :: m }
     val combos = combosOf(choicesOf(byDefault))
     if (combos.size > 64) return notApplicable
-    def attempt(combo: List[Option[Type]]): Option[AppCandidate] = {
+    def attempt(combo: List[Option[Type]], useContext: Boolean = true): Option[AppCandidate] = {
       val pick = Map(chosen.zip(combo): _*)
       // Only the positions that fix a static parameter by subtyping, the
       // chosen types and the context constrain the inference.
@@ -422,20 +457,21 @@ trait Functionals { self: STypeChecker with Common =>
         case None => if (mentioned(d).isEmpty) None else Some(a)
       }}
       def constraint(inf: ArrowType, ops: Map[Op, Op]): CFormula =
-        Formula.and(context.map(c => analyzer.subtype(inf.getRange, c)).toList ++
-                    zipWithDomain(tys, inf.getDomain).collect { case (Some(t), d) => analyzer.subtype(t, d) })
+        Formula.and(context.filter(_ => useContext).map(c => analyzer.subtype(inf.getRange, c)).toList ++
+                    tys.zip(flatDomain(inf.getDomain)).collect { case (Some(t), d) => analyzer.subtype(t, d) })
       val (resultArrow, sargs) =
         inferStaticParamsHelper(arrow, constraint, false, true, true).getOrElse(return None)
       if (hasInferenceVars(resultArrow) || hasSizeInferenceVars(sargs)) return None
       val newArgs = zipWithDomain(checked.zip(argTypes), resultArrow.getDomain).map { case ((e, a), p) =>
         if (isSubtype(a, p)) defaultAtUnfixed(e, p)
-        else numeralJoinInto(e, p).orElse(coercions.buildCoercion(e, p)).orElse(defaultFits(e, p)).getOrElse(return None)
+        else numeralJoinInto(e, p).orElse(coercions.buildCoercion(e, p)).orElse(defaultFits(e, p)).
+               orElse(placedAt(e, p)).getOrElse(return None)
       }
       val newArgTypes = newArgs.zip(checked.zip(argTypes)).map { case (n, (e, a)) => if (n eq e) a else getType(n).get }
       if (!isSubtype(NF.makeMaybeTupleType(NF.typeSpan, toJavaList(newArgTypes)), resultArrow.getDomain)) return None
       Some(AppCandidate(resultArrow, sargs, newArgs, preCandidate.overloading, preCandidate.fnl))
     }
-    val found = combos.flatMap(attempt(_)) match {
+    val found = combos.flatMap(attempt(_, !(byDefault && contextFixesNone))) match {
       case Nil if byDefault =>
         val plain = combosOf(choicesOf(false))
         if (plain.size > 64) return notApplicable
@@ -519,7 +555,8 @@ trait Functionals { self: STypeChecker with Common =>
         if (isSubtype(getType(checked).get, paramType))
           (Left(defaultAtUnfixed(checked, paramType)), None)
         else numeralJoinInto(checked, paramType).orElse(
-             coercions.buildCoercion(checked, paramType)).orElse(defaultFits(checked, paramType)) match {
+             coercions.buildCoercion(checked, paramType)).orElse(defaultFits(checked, paramType)).orElse(
+             placedAt(checked, paramType)) match {
           case Some(coercion) => (Left(coercion), None)
           case None =>
             return Right(errorFactory.makeNotApplicableError(originalArrow, args))
@@ -1460,6 +1497,26 @@ trait Functionals { self: STypeChecker with Common =>
     if (held) hold(app, msg) else signal(app, msg)
   }
 
+  /**
+   * A function expression applied where it stands, a parameter of which has
+   * no written type: each such parameter typed as a binding is typed, one
+   * name at its argument's static type as x = e gives it, its sizes kept,
+   * and a tuple of names at the elements of the argument's tuple type as
+   * (a, b) = e gives them (type-inference.tex, "Type Inference for
+   * Components"). None for any other function, or where the argument has no
+   * type or its type does not fit the parameters' form.
+   */
+  def typedWhereItStands(fn: Expr, arg: Expr): Option[Expr] = fn match {
+    case SFnExpr(fi, SFnHeader(a, b, c, d, e, f, params, rt), body)
+        if makeDomainType(params).isEmpty =>
+      // the argument is checked again as the call's: a first check that
+      // reports nothing
+      val checkedArg = STypeCheckerFactory.makeTryChecker(this).tryCheckExpr(arg, None).map(defaultNumeral)
+      checkedArg.flatMap(getType(_)).flatMap(t => addParamTypes(normalize(t), params)).
+        map(typed => SFnExpr(fi, SFnHeader(a, b, c, d, e, f, typed, rt), body))
+    case _ => None
+  }
+
   /** Whether the type is a numeral's own type. */
   def isNumeralType(t: Type): Boolean =
     Types.isNumeralType(t)
@@ -1498,8 +1555,24 @@ trait Functionals { self: STypeChecker with Common =>
                       nes, None, Nil, inApp)
     case _ =>
       val leaves = resultLeaves(e)
-      if (leaves.exists(NumeralConversion.isNumeral)) numeralMeeting(leaves).flatMap(joinInto(e, _)).getOrElse(e)
+      if (leaves.exists(NumeralConversion.isNumeral))
+        numeralMeeting(leaves).flatMap(joinInto(e, _)).orElse(numeralsAtDefault(e, leaves)).getOrElse(e)
       else tupleJoin(e).getOrElse(e)
+  }
+
+  /**
+   * A join whose numerals and typed values meet at no one type, as a String
+   * beside 1: each numeral converts into the numerals' narrowest default, as
+   * where nothing fixes a type (P-173), and the join's type is the join of
+   * the typed values' types and that default.
+   */
+  private def numeralsAtDefault(e: Expr, leaves: List[Expr]): Option[Expr] = {
+    val numerals = leaves.filter(NumeralConversion.isNumeral)
+    if (numerals.exists(getType(_).isEmpty)) return None
+    val typed = leaves.filter(l => !NumeralConversion.isNumeral(l) &&
+                                   !getType(l).exists(_.isInstanceOf[BottomType]))
+    val types = typed.map(l => getType(l).getOrElse(return None))
+    numeralDefault(numerals).flatMap(d => joinInto(e, normalize(analyzer.join(types :+ d)), d))
   }
 
   /**
@@ -1513,20 +1586,50 @@ trait Functionals { self: STypeChecker with Common =>
    * type is found, or a result has no type: the results stay as they are. A
    * result of type Bottom, an exit or a throw, gives no value.
    */
-  def numeralMeeting(leaves: List[Expr]): Option[Type] = {
+  def numeralMeeting(leaves: List[Expr], more: List[Type] = Nil): Option[Type] = {
     val numerals = leaves.filter(NumeralConversion.isNumeral)
     // a numeral without a type is one whose check failed, as in a non-last
     // expression refused for its value, and is left as it is
     if (numerals.isEmpty || numerals.exists(getType(_).isEmpty)) return None
     val typed = leaves.filter(l => !NumeralConversion.isNumeral(l) &&
                                    !getType(l).exists(_.isInstanceOf[BottomType]))
-    val types = typed.map(l => getType(l).getOrElse(return None))
+    val types = typed.map(l => getType(l).getOrElse(return None)) ++ more
     val default = numeralDefault(numerals)
     if (types.isEmpty) return default
     val j = normalize(analyzer.join(types))
     def converts(t: Type) = numerals.forall(n => !isSubtype(getType(n).get, t) && coercions.buildCoercion(n, t).isDefined)
     if (!hasInferenceVars(j) && converts(j)) Some(j)
-    else default.filter(d => types.forall(isSubtype(_, d)))
+    else default.filter(d => types.forall(isSubtype(_, d))).orElse {
+      // else the narrowest of the typed values' types, the default and the
+      // types they coerce to, that every typed value is substitutable for and
+      // every numeral converts into, as a type parameter's arguments meet
+      // (inference.tex, "The Static Arguments of a Call"): an NN32 value
+      // beside -1 meets at ZZ64
+      val cands = (types ++ default.toList).flatMap(t => t :: coercions.getCoercionTargetsFrom(t)).
+                    distinct.filter(t => !hasInferenceVars(t) && converts(t) &&
+                                         types.forall(coercions.substitutableFor(_, t)))
+      // a numeral whose conversions tie, as 2.5's into QQ and RR64, reads
+      // its default (P-173)
+      cands.find(c => cands.forall(coercions.noLessSpecific(c, _))).orElse(
+        default.filter(d => cands.contains(d) && !cands.exists(c => c != d &&
+          coercions.noLessSpecific(c, d) && !coercions.noLessSpecific(d, c))))
+    }
+  }
+
+  /**
+   * The narrowest type that typed values alone meet at, where their types
+   * differ and none holds the others: among their types and the types they
+   * coerce to, the narrowest that each is substitutable for, as a type
+   * parameter's arguments meet (inference.tex, "The Static Arguments of a
+   * Call"), so a ZZ32 beside a ZZ64 meets at ZZ64. None where one type holds
+   * the others, or no such type is found.
+   */
+  def typedMeeting(types: List[Type]): Option[Type] = {
+    val ts = types.distinct
+    if (ts.size < 2 || ts.exists(hasInferenceVars) || ts.exists(t => ts.forall(isSubtype(_, t)))) return None
+    val cands = ts.flatMap(t => t :: coercions.getCoercionTargetsFrom(t)).distinct.
+                  filter(c => ts.forall(coercions.substitutableFor(_, c)))
+    cands.find(c => cands.forall(coercions.noLessSpecific(c, _)))
   }
 
   /**
@@ -1633,15 +1736,21 @@ trait Functionals { self: STypeChecker with Common =>
     found.reverse
   }
 
-  /** The join with each numeral, or number, in its result positions converted into d, and its type d. */
-  private def joinInto(e: Expr, d: Type): Option[Expr] = {
+  /**
+   * The join with each numeral, or number, in its result positions converted
+   * into leaf, d unless given, each typed value that is not of type d coerced
+   * into it, and its type d.
+   */
+  private def joinInto(e: Expr, d: Type, leaf: Type = null): Option[Expr] = {
+    val into = if (leaf == null) d else leaf
+    def joinInto(x: Expr, t: Type): Option[Expr] = Functionals.this.joinInto(x, t, if (t eq d) into else null)
     def block(b: Block): Option[Block] = joinInto(b, d).map(_.asInstanceOf[Block])
     def each[A](as: List[A], f: A => Option[A]): Option[List[A]] = {
       val rs = as.map(f)
       if (rs.forall(_.isDefined)) Some(rs.map(_.get)) else None
     }
     e match {
-      case n if NumeralConversion.isNumeral(n) || coercions.isNumber(n) => numeralInto(n, d)
+      case n if NumeralConversion.isNumeral(n) || coercions.isNumber(n) => numeralInto(n, into)
       case SBlock(SExprInfo(sp, p, _), loc, at, wd, es) =>
         joinInto(es.last, d).map(l => SBlock(SExprInfo(sp, p, Some(d)), loc, at, wd, es.init :+ l))
       case SDo(SExprInfo(sp, p, _), List(front)) =>
@@ -1711,9 +1820,11 @@ trait Functionals { self: STypeChecker with Common =>
       // a result that the join's own typing coerced into its winner, as a
       // numeral or a ZZ32 variable beside a number into ZZ: its own value,
       // converted or coerced into d where it stands
-      case c: CoercionInvocation if getType(c.getArg).isDefined => numeralInto(c.getArg, d)
+      case c: CoercionInvocation if getType(c.getArg).isDefined => numeralInto(c.getArg, into)
       // a result that already has the type stays as it is
       case x if !NumeralConversion.isNumeral(x) && !numeralResult(x) && getType(x).exists(t => isSubtype(t, d)) => Some(x)
+      // a typed value of another type is coerced into it where it stands
+      case x if !NumeralConversion.isNumeral(x) && !numeralResult(x) && getType(x).isDefined => coercions.buildCoercion(x, d)
       case _ => None
     }
   }
@@ -1787,29 +1898,59 @@ trait Functionals { self: STypeChecker with Common =>
         case _ => super.walk(node)
       }
     }
-    domain.foreach { case (_, d) => if (bare(d).isEmpty) finder(d) }
+    // A tuple argument at a parameter type that is a tuple of its size stands
+    // element by element, each element at its own declared type, as an
+    // argument stands at its parameter type: so the order on pairs meets the
+    // numerals 2 and 2.5 of (1,2) < (1,2.5) at their second position. An
+    // argument of a tuple type that is no tuple expression gives its
+    // elements' types (Right).
+    type Arg = Either[Either[Expr, FnExpr], Type]
+    def flat(a: Arg, d: Type): List[(Arg, Type)] = (a, d) match {
+      case (Left(Left(STupleExpr(_, es, None, Nil, _))), STupleType(_, ds, None, Nil)) if es.size == ds.size =>
+        es.zip(ds).flatMap { case (e, t) => flat(Left(Left(e)), t) }
+      case (Left(Left(e)), STupleType(_, ds, None, Nil)) if !mayDefault(e) => getType(e) match {
+        case Some(t@STupleType(_, ts, None, Nil)) if ts.size == ds.size => flat(Right(t), d)
+        case _ => List((a, d))
+      }
+      case (Right(STupleType(_, ts, None, Nil)), STupleType(_, ds, None, Nil)) if ts.size == ds.size =>
+        ts.zip(ds).flatMap { case (t, x) => flat(Right(t), x) }
+      case _ => List((a, d))
+    }
+    val flatDomain = domain.flatMap { case (a, d) => flat(Left(a), d) }
+    flatDomain.foreach { case (_, d) => if (bare(d).isEmpty) finder(d) }
     val groups: Map[IdOrOp, Type] =
       if (context.isDefined) Map()
-      else domain.flatMap(p => bare(p._2)).distinct.filterNot(elsewhere).flatMap { n =>
+      else flatDomain.flatMap(p => bare(p._2)).distinct.filterNot(elsewhere).flatMap { n =>
         // the arguments at one type parameter meet by the one meeting rule:
         // numerals, joins of numerals and typed values (numeralMeeting)
-        val at = domain.collect { case (a, d) if bare(d) == Some(n) => a }
-        if (at.forall(_.isLeft) && at.exists(a => NumeralConversion.isNumeral(a.left.get) || numeralResult(a.left.get)))
-          numeralMeeting(at.flatMap(a => resultLeaves(a.left.get))).map(n -> _)
+        val at = flatDomain.collect { case (a, d) if bare(d) == Some(n) => a }
+        val exprs = at.collect { case Left(Left(e)) => e }
+        if (at.exists { case Left(Right(_)) => true; case _ => false }) None
+        else if (exprs.exists(e => NumeralConversion.isNumeral(e) || numeralResult(e)))
+          numeralMeeting(exprs.flatMap(resultLeaves), at.collect { case Right(t) => t }).map(n -> _)
         else None
       }.toMap
-    domain.map {
-      case (Left(e), d) if NumeralConversion.isNumeral(e) => bare(d) match {
-        case Some(n) => Left(groups.get(n).flatMap(numeralInto(e, _)).getOrElse(e))
+    def converted(e: Expr, d: Type): Expr = (e, d) match {
+      case (t@STupleExpr(SExprInfo(sp, p, _), es, None, Nil, inApp), STupleType(_, ds, None, Nil)) if es.size == ds.size =>
+        val nes = es.zip(ds).map { case (x, xt) => converted(x, xt) }
+        if (nes.zip(es).forall(q => q._1 eq q._2) || nes.exists(getType(_).isEmpty)) t
+        else STupleExpr(SExprInfo(sp, p, Some(NF.makeTupleType(sp, toJavaList(nes.map(getType(_).get))))),
+                        nes, None, Nil, inApp)
+      case _ if NumeralConversion.isNumeral(e) => bare(d) match {
+        case Some(n) => groups.get(n).flatMap(numeralInto(e, _)).getOrElse(e)
         case None => d match {
           case t: TraitType if NumeralConversion.defaultName(e).exists(_ == t.getName.getText) &&
                                t.getArgs.isEmpty =>
-            Left(coercions.buildCoercion(e, t).filter(NumeralConversion.isDefault).getOrElse(e))
-          case _ => Left(e)
+            coercions.buildCoercion(e, t).filter(NumeralConversion.isDefault).getOrElse(e)
+          case _ => e
         }
       }
-      case (Left(e), d) if numeralResult(e) && bare(d).exists(groups.contains) =>
-        Left(joinInto(e, groups(bare(d).get)).getOrElse(e))
+      case _ if numeralResult(e) && bare(d).exists(groups.contains) =>
+        joinInto(e, groups(bare(d).get)).getOrElse(e)
+      case _ => e
+    }
+    domain.map {
+      case (Left(e), d) => Left(converted(e, d))
       case (a, _) => a
     }
   }
@@ -2031,10 +2172,10 @@ trait Functionals { self: STypeChecker with Common =>
     // invocations include only a single arg.
     val AppCandidate(bestArrow, bestSargs, List(bestArg), Some(bestOver), bestFnl) = candidates.head
     val newSargs = if (sargs.isEmpty) bestSargs.filter(!_.isLifted) else sargs
-    // A receiver and arguments that are all type assumptions select the
-    // declaration that runs, as at a function's call.
-    if (checkedObj.isInstanceOf[AsIfExpr] && getArgList(bestArg).forall(_.isInstanceOf[AsIfExpr]) &&
-        bestFnl.exists(isAbstractMethod)) {
+    // A receiver that is a type assumption selects the declaration that
+    // runs, whatever the arguments: a dotted call's receiver is no argument,
+    // and the assumed type's declaration of the method is the one called.
+    if (checkedObj.isInstanceOf[AsIfExpr] && bestFnl.exists(isAbstractMethod)) {
       signal(expr, "The type assumptions of this call select an abstract declaration of " +
                    NU.nameString(method) + ", which has no body to run.")
       return expr
@@ -2153,7 +2294,8 @@ trait Functionals { self: STypeChecker with Common =>
         addType(addOverloadings(fn, checkedOverloadings, false), intersectionType))
     }
 
-    case app @ S_RewriteFnApp(SExprInfo(span, paren, _), fn, arg) => {
+    case app @ S_RewriteFnApp(SExprInfo(span, paren, _), fn0, arg) => {
+      val fn = typedWhereItStands(fn0, arg).getOrElse(fn0)
       val checkedFn = checkExpr(fn)
       val preCandidates = getCandidatesForFunction(checkedFn, expr).getOrElse(return expr)
       implicit val errorFactory =

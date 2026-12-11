@@ -1,0 +1,5 @@
+# Two pairs of a string and a numeral compare by the pair's =, compiled and run under the one library.
+tests=OneLibraryRunPairWithNumeralsEquality
+link
+run
+run_out_contains=PASS

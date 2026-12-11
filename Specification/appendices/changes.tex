@@ -7233,17 +7233,15 @@ It stops on an array expression without a declared type whose elements are
 arrays, which the text pastes, ``Can't infer element type for array
 construction'' (row~1412).
 The compiled type checker types an array expression of typed values alone at
-the union of their types without converting them, as \EXP{[k\;l]} for
+the narrowest type into which they convert, as \EXP{[k\;l]} for
 \EXP{k\COLON\mathbb{Z}32} and \EXP{l\COLON\mathbb{Z}64} at
-\EXP{\mathbb{Z}32 \cup \mathbb{Z}64} where the text gives \EXP{\mathbb{Z}64}
-(row~1415), and keeps a numeral's own type in the union beside a typed value
-that does not take the numeral (row~1373).
-At a place whose declared type is an array type it converts the numerals among
-the elements into the element type but types the literal at the union of the
-other elements' types, so that it refuses \EXP{s\COLON\TYP{Sh}[2] = [\TYP{Ci}\;\TYP{Sq}]}
-for two objects of a trait \TYP{Sh}, and
-\EXP{m\COLON\mathbb{R}64[2] = [k\;2.5]} for \EXP{k\COLON\mathbb{Z}32}, which
-the interpreter runs (row~1416).
+\EXP{\mathbb{Z}64}, as the text gives, and gives a numeral beside a typed value
+that does not take the numeral its default.
+At a place whose declared type is an array type it converts each element into
+the element type and gives the literal the place's type, so that it accepts
+\EXP{s\COLON\TYP{Sh}[2] = [\TYP{Ci}\;\TYP{Sq}]} for two objects of a trait
+\TYP{Sh}, and \EXP{m\COLON\mathbb{R}64[2] = [k\;2.5]} for
+\EXP{k\COLON\mathbb{Z}32}, as the interpreter runs them.
 \item[Original text] \nolinkurl{Specification-1.0-frozen/basic/expressions/aggregate.tex},
 lines 129--137:
 \begin{quote}

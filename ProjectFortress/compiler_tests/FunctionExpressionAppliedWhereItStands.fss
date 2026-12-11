@@ -1,5 +1,5 @@
 (* A function expression whose parameter has no written type, applied where it stands, takes its parameter's type from its argument (basic/components/type-inference.tex), so the program compiles and runs *)
-component XXXFunctionExpressionAppliedWhereItStands
+component FunctionExpressionAppliedWhereItStands
 export Executable
 
 run(): () = do

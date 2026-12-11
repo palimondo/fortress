@@ -1,4 +1,0 @@
-# Two pairs of a string and a numeral compared by the pair's =, compiled under the one library's selection; today the run dies at the comparison, ClassCastException to NaturalNumeral.
-tests=XXXOneLibraryRunPairWithNumeralsEquality
-run
-run_out_contains=REACHED

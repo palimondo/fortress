@@ -1,0 +1,5 @@
+# A folded negative constant with a radix point converts at RR32 as the numeral -0.5 does, at a binding, an assignment, an argument and a return type, compiled under the one library.
+tests=FoldedNegativeConstantAtRR32
+link
+run
+run_out_contains=PASS

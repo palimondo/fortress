@@ -349,8 +349,16 @@ trait Misc { self: STypeChecker with Common with Functionals =>
     }))
     // Redundancy check : signals an error if a type in a type clause exclusives the type of the selector 
     
+    // reported at the type met with the selector's, whose span runs from the
+    // clause's pattern to the selector type's declaration; where that is in
+    // another file, as a library type's, at the point where the pattern
+    // begins, since a tuple pattern's own span can run past the clause
     if (self.analyzer.excludes (checkedType, checkLeft._1)==True){
-      signal (checkLeft._1, "The typecase clause, " + matchType + ", is unreachable.")
+      val met = NU.getSpan(checkLeft._1)
+      val begin = NU.getSpan(matchType).getBegin
+      val at: com.sun.fortress.useful.HasAt = if (met.getEnd.getFileName == begin.getFileName) checkLeft._1
+                      else NF.makeId(new com.sun.fortress.nodes_util.Span(begin, begin), "clause")
+      signal (at, "The typecase clause, " + matchType + ", is unreachable.")
     } 
     var idty_list : List[(Id, Type)] = checkLeft._2
     idty_list = if (nameOpt.isDefined) (nameOpt.get, checkLeft._1) :: idty_list
@@ -368,6 +376,13 @@ trait Misc { self: STypeChecker with Common with Functionals =>
       val recvrType = getType(checkedObj).getOrElse(return expr)
       val fieldType = getGetterType(field, recvrType)
       fieldType match {
+        // a getter read on a receiver assumed at a type whose getter is
+        // abstract selects that getter, which has no body to run
+        // (type-annotation.tex, "Type Assumption")
+        case Some(_) if checkedObj.isInstanceOf[AsIfExpr] && abstractGetter(field, recvrType) =>
+          signal(expr, "The type assumptions of this call select an abstract declaration of " +
+                       field + ", which has no body to run.")
+          expr
         case Some(_) => SFieldRef(SExprInfo(span, parens, fieldType), checkedObj, field)
         case None =>
           signal(expr,"%s has no getter called %s".format(recvrType, field))
@@ -878,7 +893,17 @@ trait Misc { self: STypeChecker with Common with Functionals =>
     // This case is only called for single element arrays ( e.g., [5] )
     // and not for pieces of ArrayElements
     case SArrayElement(SExprInfo(span, paren, _), sargs, element) => {
-      val newElement = checkExpr(element, expected.flatMap(arrayElementType))
+      // At a place of an array type, each element stands at its element
+      // type: converted into it where it is not of it (aggregate.tex, "Array
+      // Expressions"; P-173).
+      val written = writtenElementType(sargs, 1)
+      val placed = written.orElse(expected.flatMap(arrayElementType))
+      val checkedElement = checkExpr(element, placed)
+      val newElement = placed match {
+        case Some(t) if getType(checkedElement).exists(x => !isSubtype(x, t)) =>
+          coercions.buildCoercion(checkedElement, t).getOrElse(checkedElement)
+        case _ => checkedElement
+      }
       val ind = toOption(traits.typeCons(Types.getArrayKName(1))) match {
         case None => toOption(traits.typeCons(Types.ARRAY_NAME)) match {
           case None =>
@@ -895,26 +920,35 @@ trait Misc { self: STypeChecker with Common with Functionals =>
           val size = NF.makeIntArgVal(NU.getSpan(expr), "1")
           Some(Types.makeArrayKType(1, Useful.list(NF.makeTypeArg(elemType),
                                                    lower, size)))
+        case _ if written.isDefined &&
+                  (sargs.size == 1 || (staticInt(sargs(1)).exists(_.signum == 0) &&
+                                       staticInt(sargs(2)).exists(_.intValue == 1))) =>
+          val typ = written.get
+          isSubtype(elemType, typ, elemType,
+                    elemType + " must be a subtype of " + typ + ".")
+          Some(Types.makeArrayKType(1, Useful.list(NF.makeTypeArg(typ),
+                                                   NF.makeIntArgVal(NU.getSpan(expr), "0"),
+                                                   NF.makeIntArgVal(NU.getSpan(expr), "1"))))
         case _ =>
-          if (staticArgsMatchStaticParams(sargs, toListFromImmutable(ind.staticParameters))) {
-            val typ = sargs.head.asInstanceOf[TypeArg].getTypeArg
-            isSubtype(elemType, typ, elemType,
-                      elemType + " must be a subtype of " + typ + ".")
-            Some(Types.makeArrayKType(1, toJavaList(sargs)))
-          } else {
-            signal(expr, "Explicit static arguments do not match the required " +
-                   "arguments for Array1 (" + ind.staticParameters + ".)")
-            None
-          }
+          signal(expr, "Explicit static arguments do not match the required " +
+                 "arguments for Array1 (" + ind.staticParameters + ".)")
+          None
       }
       SArrayElement(SExprInfo(span, paren, newTy), sargs, newElement)
     }
 
     case SArrayElements(SExprInfo(span, paren, _),
                         sargs, dimension, elements, outermost) => {
+      // A literal's written static arguments give its element type alone, or
+      // the array type's whole list, its element type then each axis's lower
+      // bound and size (P-185); the element type is the place of each element.
+      val written = writtenElementType(sargs, dimension)
+      val place = written.map(t => Types.makeArrayKType(1, Useful.list(NF.makeTypeArg(t),
+                                    NF.makeIntArgVal(NU.getSpan(expr), "0"), NF.makeIntArgVal(NU.getSpan(expr), "1")))).
+                    orElse(expected.filter(arrayElementType(_).isDefined))
       // Each row and element has the expected array type's element type.
       val newElements = numeralsAtDefault(outermost && sargs.isEmpty,
-                                          elements.map(checkExpr(_, expected.filter(arrayElementType(_).isDefined))).
+                                          elements.map(checkExpr(_, place)).
                                             asInstanceOf[List[ArrayExpr]])
       // We have to create a new visitor that visits ArrayElements and ArrayElement
       // knowing that we are inside of another ArrayElement.
@@ -957,7 +991,10 @@ trait Misc { self: STypeChecker with Common with Functionals =>
       val first = dims.head
       var same_size = true
       dims.foreach(d => if (!d.equals(first)) same_size = false)
-      val arrayType = self.analyzer.join(types)
+      // at a place of an array type, the elements that its element type
+      // holds are of that type
+      val arrayType = place.flatMap(arrayElementType).filter(t => types.forall(isSubtype(_, t))).
+                        getOrElse(self.analyzer.join(types))
       if (!same_size) signal(expr, "Not all subarrays are the same size.")
       // Now try to get array type for the dimension we have
       val ind = toOption(traits.typeCons(Types.getArrayKName(dimension))) match {
@@ -984,22 +1021,44 @@ trait Misc { self: STypeChecker with Common with Functionals =>
           }
           // then instantiate and return
           Some(Types.makeArrayKType(dimension, toJavaList(inferredArgs)))
-        case _ =>
-          if (staticArgsMatchStaticParams(sargs, toListFromImmutable(ind.staticParameters))) {
-            // First arg MUST BE a TypeArg, and it must be a supertype of the elements
-            val typ = sargs.head.asInstanceOf[TypeArg].getTypeArg
-            isSubtype(arrayType, typ, arrayType,
+        case _ => written match {
+          case Some(typ) =>
+            isSubtype(arrayType, typ, expr,
                       "Array elements must be a subtype of explicitly declared " +
                       "type " + typ + ".")
-            // Check infered dims against explicit dims
-            Some(Types.makeArrayKType(dimension, toJavaList(sargs)))
-
-          } else {
+            // the lower bounds and sizes of a whole list against the literal's own
+            val sizes = newElements.size :: (0 until dimension - 1).toList.map(i => first.apply(i).intValue)
+            var matches = true
+            if (sargs.size > 1) sizes.zipWithIndex.foreach { case (n, axis) =>
+              (staticInt(sargs(1 + 2 * axis)), staticInt(sargs(2 + 2 * axis))) match {
+                case (Some(lo), Some(sz)) =>
+                  if (lo.signum != 0) {
+                    matches = false
+                    signal(expr, "The static arguments of an array literal give axis " + axis + " the lower bound " +
+                           lo + ", where an array literal's lower bound is 0.")
+                  }
+                  if (sz.intValue != n || sz.bitLength > 31) {
+                    matches = false
+                    signal(expr, "The static arguments of an array literal give axis " + axis + " the size " +
+                           sz + ", where the literal has " + n + (if (n == 1) " element" else " elements") + " there.")
+                  }
+                case _ =>
+                  matches = false
+                  signal(expr, "The static arguments of an array literal give axis " + axis +
+                         " a lower bound and a size that are not numerals.")
+              }
+            }
+            if (!matches) None
+            else {
+              var args = List[StaticArg](NF.makeTypeArg(typ))
+              sizes.foreach(n => args ++= List(NF.makeIntArgVal(span, "0"), NF.makeIntArgVal(span, n.toString)))
+              Some(Types.makeArrayKType(dimension, toJavaList(args)))
+            }
+          case None =>
             signal(expr, "Explicit static arguments do not match the required " +
                    "arguments for Array1 (" + ind.staticParameters + ".)")
             None
-          }
-          None
+        }
       }
       SArrayElements(SExprInfo(span, paren, newTy),
                      sargs, dimension, newElements, outermost)
@@ -1024,6 +1083,41 @@ trait Misc { self: STypeChecker with Common with Functionals =>
     case _ => n
   }
 
+  /** Whether the trait t declares its getter of the name abstract: by its modifier, or with no body outside an api. */
+  private def abstractGetter(field: Id, t: Type): Boolean = t match {
+    case tt: TraitType => toOption(traits.typeCons(tt.getName)) match {
+      case Some(ti: TraitIndex) =>
+        toSet(ti.getters.entrySet).exists { en =>
+          en.getKey.getText == field.getText && (toOption(en.getValue.fnDecl) match {
+            case Some(f) => NU.getMods(f).isAbstract ||
+                            (f.getBody.isNone && !NU.getSpan(f).getFileName.endsWith(".fsi"))
+            case None => false
+          })
+        }
+      case _ => false
+    }
+    case _ => false
+  }
+
+  /**
+   * The element type that an array literal's written static arguments give:
+   * one type argument alone, or the first of the array type's whole list,
+   * a type and a lower bound and a size for each of its axes (P-185).
+   */
+  private def writtenElementType(sargs: List[StaticArg], dimension: Int): Option[Type] = sargs match {
+    case (ta: TypeArg) :: rest if rest.isEmpty || rest.size == 2 * dimension => Some(ta.getTypeArg)
+    case _ => None
+  }
+
+  /** The value of a static argument written as a numeral. */
+  private def staticInt(a: StaticArg): Option[BigInteger] = a match {
+    case ia: IntArg => ia.getIntVal match {
+      case ib: IntBase => Some(ib.getIntVal.getIntVal)
+      case _ => None
+    }
+    case _ => None
+  }
+
   /** The element type of an array type, its first static argument. */
   private def arrayElementType(t: Type): Option[Type] = t match {
     case ty: TraitType if ty.getName.toString.startsWith(NU.nameString(Types.ARRAY_NAME)) && !ty.getArgs.isEmpty =>
@@ -1038,7 +1132,9 @@ trait Misc { self: STypeChecker with Common with Functionals =>
    * The elements of an array literal without static arguments where no
    * expected type reaches them, met by the one meeting rule (numeralMeeting):
    * each numeral converted into the narrowest type that holds every numeral
-   * and every typed element, and each typed element as it is.
+   * and every typed element, and each typed element as it is; where no type
+   * holds them all, each numeral at its default beside the typed elements,
+   * whose union types the literal (aggregate.tex, "Array Expressions").
    */
   private def numeralsAtDefault(outermost: Boolean, es: List[ArrayExpr]): List[ArrayExpr] = {
     def leaves(a: ArrayExpr): List[Expr] = a match {
@@ -1055,12 +1151,19 @@ trait Misc { self: STypeChecker with Common with Functionals =>
         if (nas.forall(_.isDefined)) Some(SArrayElements(info, sa, dim, nas.map(_.get), out)) else None
       case _ => None
     }
+    def atDefault(a: ArrayExpr): ArrayExpr = a match {
+      case SArrayElement(info, sa, el) if NumeralConversion.isNumeral(el) => SArrayElement(info, sa, defaultNumeral(el))
+      case SArrayElements(info, sa, dim, as, out) => SArrayElements(info, sa, dim, as.map(atDefault), out)
+      case _ => a
+    }
     val ls = es.flatMap(leaves)
-    if (!outermost || ls.isEmpty || !ls.exists(NumeralConversion.isNumeral)) es
-    else numeralMeeting(ls).flatMap { d =>
+    if (!outermost || ls.isEmpty) es
+    else (if (ls.exists(NumeralConversion.isNumeral)) numeralMeeting(ls)
+          else if (ls.forall(getType(_).isDefined)) typedMeeting(ls.map(getType(_).get))
+          else None).flatMap { d =>
       val nes = es.map(into(_, d))
       if (nes.forall(_.isDefined)) Some(nes.map(_.get)) else None
-    }.getOrElse(es)
+    }.getOrElse(if (ls.exists(NumeralConversion.isNumeral)) es.map(atDefault) else es)
   }
 
   /** A type checker that signals an error if a spawn expr occurs inside it. */

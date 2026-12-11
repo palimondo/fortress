@@ -1,0 +1,13 @@
+(* A function expression's untyped parameter applied where it stands has its argument's type, so a body that misuses it is refused as the same body is after the binding s = "a" (type-inference.tex, section "Type Inference for Components"). *)
+component FunctionExpressionParameterMisuseRefused
+export Executable
+
+bound(): ZZ32 = do
+    s = "a"
+    s - 1
+end
+applied(): ZZ32 = (fn s => s - 1)("a")
+
+run(): () = println(bound() + applied())
+
+end
