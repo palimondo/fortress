@@ -1,0 +1,58 @@
+(* StoreCheck -- the arrays that the patches of this folder change, at RR64 and at other element types:
+   each value against the value worked out by hand (exact in binary).  Run compiled and under walk by
+   run.sh's mode storecheck.  One line per value, then a verdict. *)
+component StoreCheck
+export Executable
+
+var fails: ZZ32 := 0
+verdict(what: String, ok: Boolean): () = do
+    if ok then println(what || " PASS") else do fails += 1; println(what || " FAIL") end end
+  end
+checkR(what: String, got: RR64, want: RR64): () = do
+    print what " = " got " want " want ": "; verdict("", (got = want))
+  end
+checkZ(what: String, got: ZZ32, want: ZZ32): () = do
+    print what " = " got " want " want ": "; verdict("", (got = want))
+  end
+checkS(what: String, got: String, want: String): () = do
+    print what " = " got " want " want ": "; verdict("", (got = want))
+  end
+
+run(): () = do
+    a = matrix[\RR64,2,3\]().tabulate(fn (i: ZZ32, j: ZZ32): RR64 => 1.5 (i + 1) + j)
+    b = matrix[\RR64,3,2\]().tabulate(fn (i: ZZ32, j: ZZ32): RR64 => 0.25 (i - j))
+    c = a b
+    checkR("RR64 product [0,0]", c[0,0], 2.375)
+    checkR("RR64 product [0,1]", c[0,1], 0.5)
+    checkR("RR64 product [1,0]", c[1,0], 3.5)
+    checkR("RR64 product [1,1]", c[1,1], 0.5)
+    d = a b + c
+    checkR("RR64 sum [1,0]", d[1,0], 7.0)
+    bT = b.t(); aT = a.t()
+    e = bT aT
+    checkR("RR64 transposed product [0,1]", e[0,1], 3.5)
+    z = matrix[\ZZ32,2,3\]().tabulate(fn (i: ZZ32, j: ZZ32): ZZ32 => i + j)
+    w = matrix[\ZZ32,3,2\]().tabulate(fn (i: ZZ32, j: ZZ32): ZZ32 => i - j + 1)
+    y = z w
+    checkZ("ZZ32 product [0,0]", y[0,0], 8)
+    checkZ("ZZ32 product [0,1]", y[0,1], 5)
+    checkZ("ZZ32 product [1,0]", y[1,0], 14)
+    checkZ("ZZ32 product [1,1]", y[1,1], 8)
+    v = vector[\RR64,4\]().tabulate(fn (i: ZZ32): RR64 => 0.5 i)
+    checkR("RR64 vector sum [3]", (v + v)[3], 3.0)
+    checkR("RR64 dot", v.dot(v), 3.5)
+    v[2] := 7.25
+    checkR("RR64 vector put", v[2], 7.25)
+    t = array3[\RR64,2,2,2\](0.5)
+    t[1,1,1] := 2.0
+    checkR("RR64 rank 3 [1,1,1]", t[1,1,1], 2.0)
+    checkR("RR64 rank 3 [0,1,0]", t[0,1,0], 0.5)
+    r = array[\RR64\](3).fill(1.25)
+    checkR("RR64 run-time size [2]", r[2], 1.25)
+    s = array1[\String,2\]().fill("x")
+    checkS("String array [1]", s[1], "x")
+    n = vector[\ZZ32,3\]().tabulate(fn (i: ZZ32): ZZ32 => 10 i)
+    checkZ("ZZ32 vector [2]", n[2], 20)
+    if fails = 0 then println "VERDICT: 0 FAIL -- ALL PASS" else println "VERDICT: " fails " FAIL" end
+  end
+end

@@ -1,0 +1,16 @@
+(* UnitCastWitness -- a generic function whose body is cast[\T\](()), the empty tuple cast to its static
+   parameter, used as a witness in a typecase, as the first draft of store.patch did.  Compiled against the
+   one library, its closure's class fails the JVM's verification as it loads; run.sh's mode unitcast runs
+   it.  The library's own witness body, throw ForbiddenException(CallerViolation), loads. *)
+component UnitCastWitness
+export Executable
+
+w[\T\](): T = cast[\T\](())
+
+run(): () = do
+    typecase w[\ZZ32\] of
+        () -> ZZ32 => println "a ZZ32 witness"
+        else => println "another witness"
+    end
+  end
+end
