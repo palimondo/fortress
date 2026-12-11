@@ -1,0 +1,10 @@
+component G3Dbl
+import G3.{...}
+export Executable
+mydoublec(x: ZZ32): ZZ32 = x + x
+run(): () = do
+  k: ZZ32 = 21
+  assert(dblp⦇ k ⦈, 42, "dblp")
+  println("PASS")
+end
+end

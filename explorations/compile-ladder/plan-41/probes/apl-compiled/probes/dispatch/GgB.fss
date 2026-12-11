@@ -1,0 +1,12 @@
+component GgB
+import GgA.{...}
+export GgB
+trait Rt extends Rg[\(ZZ32,ZZ32)\]
+    opr =(self, b: Rt): Boolean = true
+end
+trait Rz extends Rg[\ZZ32\]
+    opr =(self, b: Rz): Boolean = true
+end
+object Ot extends Rt end
+object Oz extends Rz end
+end

@@ -1,0 +1,9 @@
+component XcB
+import XcA.{...}
+export XcB
+trait Rg2 extends Rg
+    opr =(self, b: Rg2): Boolean = true
+    same(self, b: Rg2): Boolean = true
+end
+object Ob extends Rg2 end
+end

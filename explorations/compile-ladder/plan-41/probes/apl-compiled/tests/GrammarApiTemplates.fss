@@ -1,0 +1,8 @@
+component GrammarApiTemplates
+export GrammarApiTemplates
+
+object Small(v: ZZ32)
+    coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) = Small(v)
+end
+
+end

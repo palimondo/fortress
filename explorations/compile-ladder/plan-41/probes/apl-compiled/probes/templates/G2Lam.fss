@@ -1,0 +1,9 @@
+component G2Lam
+import G2.{...}
+export Executable
+run(): () = do
+  k: ZZ32 = 32
+  assert(lamp⦇ k ⦈, 42, "lamp")
+  println("PASS")
+end
+end

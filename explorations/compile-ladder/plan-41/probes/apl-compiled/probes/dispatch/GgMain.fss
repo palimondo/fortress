@@ -1,0 +1,11 @@
+component GgMain
+import GgA.{...}
+import GgB.{...}
+export Executable
+run(): () = do
+  println("tuple arg, in main " (Ot = Ot))
+  println("tuple arg, generic in A " viaTrait(Ot, Ot))
+  println("ZZ32 arg, in main " (Oz = Oz))
+  println("ZZ32 arg, generic in A " viaTrait(Oz, Oz))
+end
+end

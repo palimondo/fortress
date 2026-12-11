@@ -1,0 +1,13 @@
+component GrammarNum
+export GrammarNum
+
+object Wide(z: ZZ)
+    coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) = do
+        println("wide")
+        Wide(kept(v))
+    end
+end
+
+kept(z: ZZ): ZZ = z
+
+end

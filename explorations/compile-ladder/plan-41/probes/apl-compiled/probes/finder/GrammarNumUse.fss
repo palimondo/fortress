@@ -1,0 +1,5 @@
+component GrammarNumUse
+import GrammarNum.{...}
+export Executable
+run(): () = println("PASS")
+end

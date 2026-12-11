@@ -1,0 +1,8 @@
+component G2Bare
+import G2.{...}
+export Executable
+run(): () = do
+  println((bare⦇ ⦈))
+  println("PASS")
+end
+end

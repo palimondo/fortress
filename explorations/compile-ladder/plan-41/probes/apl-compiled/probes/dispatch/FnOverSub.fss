@@ -1,0 +1,19 @@
+component FnOverSub
+export Executable
+trait Rg
+    opr =(self, b: Rg): Boolean = false
+    same(self, b: Rg): Boolean = false
+end
+trait Rg2 extends Rg
+    opr =(self, b: Rg2): Boolean = true
+    same(self, b: Rg2): Boolean = true
+end
+object Ob extends Rg2 end
+viaTrait(x: Rg, y: Rg): Boolean = x = y
+sameTrait(x: Rg, y: Rg): Boolean = same(x, y)
+run(): () = do
+  println("eq at Rg2 " (Ob = Ob))
+  println("eq at Rg " viaTrait(Ob, Ob))
+  println("same at Rg " sameTrait(Ob, Ob))
+end
+end
