@@ -1,0 +1,13 @@
+component PowProbe
+export Executable
+
+run(): () = do
+  b: RR64 = 0.85
+  c: RR64 = 0.99
+  t5: ZZ32 = 5
+  t3: ZZ32 = 3
+  println("0.85^5 = " || (b^t5).asString)
+  println("0.99^3 = " || (c^t3).asString)
+end
+
+end
