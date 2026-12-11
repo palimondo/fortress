@@ -1,0 +1,24 @@
+shift-<<<	<<<
+ZZ32Vector	\b(ZZ32Vector|makeZZ32Vector|__makeZZ32Vector|fill2)\b
+StringVector	\b(StringVector|makeStringVector)\b
+CompilerSystem	CompilerSystem
+GeneratorZZ32-family	\b(GeneratorZZ32|SeqGeneratorZZ32|ReductionZZ32|ReductionString|ZZ32Addition|ZZ32Max|StringConcatenation|FilteredRange|SeqGenZZ32)\b
+Option-family	\b(Option|Some|NoneObject|None)\b
+Maybe-NothingObject	\bNothingObject\b
+Character-type	\bCharacter\b
+JavaString	\b(JavaString|asJavaString)\b
+debugString	\bdebugString\b
+drandom	\bdrandom(ZZ32)?\b
+floor-ceilingAverage	\b(floorAverage|ceilingAverage)\b
+MINNUMMAX	\b(MINNUMMAX|MINMAXNUM)\b
+int-constants	\b(ZZ32_MIN|ZZ32_MAX|ZZ64_MIN|ZZ64_MAX|NN32_MIN|NN32_MAX|NN64_MIN|NN64_MAX)\b
+char-constants	\bcharacter[A-Z][A-Za-z]*\b
+makeCharacter	\bmakeCharacter\b
+asRR64-method	asRR64\(\)
+CONVERSE	\bCONVERSE\b
+Zilch	\bZilch\b
+CastException	\bCastException\b
+NoValueForKey-IntegerDomainError	\b(NoValueForKey|IntegerDomainError|CompilerFailureDetectedAtRunTime)\b
+JavaBuffered	\b(JavaBufferedReader|JavaBufferedWriter|makeJavaBufferedReader|makeJavaBufferedWriter)\b
+String-backto-before-lastIndexOf	\.(backto|before|lastIndexOf)\(
+nanoTime-RR64	RR64 *= *nanoTime|nanoTime\(\) *[-+] *[0-9]+\.[0-9]
