@@ -1,0 +1,24 @@
+(* A generic object whose extends clause computes its sizes loads beside a function declared for it and for its trait. *)
+component ExtendsClauseSizeArithWalk
+export Executable
+
+trait Sized[\nat n\]
+    size(): ZZ32 = n
+end
+object Blocks[\nat p, nat r\]() extends Sized[\p r\] end
+object Padded[\nat p\]() extends Sized[\p + 2\] end
+
+kind[\nat n\](x: Sized[\n\]): String = "sized"
+kind[\nat p, nat r\](x: Blocks[\p, r\]): String = "blocks"
+kind[\nat p\](x: Padded[\p\]): String = "padded"
+
+run(): () = do
+    b = Blocks[\2, 3\]()
+    assert(b.size(), 6, "2 blocks of 3 have size 6")
+    assert(kind(b), "blocks", "the declaration for Blocks is the more specific")
+    q = Padded[\4\]()
+    assert(q.size(), 6, "4 padded by 2 have size 6")
+    assert(kind(q), "padded", "the declaration for Padded is the more specific")
+end
+
+end

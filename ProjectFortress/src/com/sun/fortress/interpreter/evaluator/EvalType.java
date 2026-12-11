@@ -438,8 +438,7 @@ public class EvalType extends NodeAbstractVisitor<FType> {
     public FType forIntArg(IntArg intArg) {
 	IntExpr i = intArg.getIntVal();
 	return i.accept(new NodeAbstractVisitor<FType>() {
-	    private long longify(IntExpr ie) {
-		FType t = ie.accept(this);
+	    private long longify(IntExpr ie, FType t) {
 		if (!(t instanceof IntNat)) {
 		    error(ie, errorMsg("IntExpr ", ie, " evaluated to ", t, " (instead of IntNat)"));
 		}
@@ -466,8 +465,13 @@ public class EvalType extends NodeAbstractVisitor<FType> {
 	    }
 
 	    public FType forIntBinaryOp(IntBinaryOp n) {
-		long left = longify(n.getLeft());
-		long right = longify(n.getRight());
+		FType l = n.getLeft().accept(this);
+		FType r = n.getRight().accept(this);
+		// a symbolic size, where walk checks a declaration through a stand-in, makes a symbolic size
+		if (isSize(l) && isSize(r) && (l.isSymbolic() || r.isSymbolic()))
+		    return symbolicSize(n.getOp().getText(), l, r);
+		long left = longify(n.getLeft(), l);
+		long right = longify(n.getRight(), r);
 		try {
 		    if (n.getOp().getText().equals("+")) return IntNat.make(Math.addExact(left, right));
 		    else if (n.getOp().getText().equals("-")) return IntNat.make(Math.subtractExact(left, right));
@@ -493,6 +497,34 @@ public class EvalType extends NodeAbstractVisitor<FType> {
 		return bug(x, errorMsg("EvalType: ", x.getClass(), " is not a subtype of IntExpr."));
 	    }
 	});
+    }
+
+    /** t is a size: a number, or a symbolic size. */
+    private static boolean isSize(FType t) {
+        return t instanceof IntNat || t instanceof SymbolicNat;
+    }
+
+    /** The symbolic sizes that arithmetic on symbolic sizes makes, one for each operator and operands. */
+    private static final java.util.Map<List<Object>, SymbolicNat> symbolicSizes =
+        new java.util.HashMap<List<Object>, SymbolicNat>();
+
+    /**
+     * The size that the operator op makes of the sizes l and r, of which one
+     * at least is symbolic, where walk checks a generic declaration once for
+     * all its instances (a stand-in's static arguments): a symbolic size, the
+     * same one for the same operator and operands, as two sizes of one written
+     * form are one size.
+     */
+    private static SymbolicNat symbolicSize(String op, FType l, FType r) {
+        List<Object> key = java.util.Arrays.<Object>asList(op, l, r);
+        synchronized (symbolicSizes) {
+            SymbolicNat s = symbolicSizes.get(key);
+            if (s == null) {
+                s = new SymbolicNat(op.equals(" ") ? l + " " + r : l + op + r);
+                symbolicSizes.put(key, s);
+            }
+            return s;
+        }
     }
 
     /* (non-Javadoc)

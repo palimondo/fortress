@@ -1,0 +1,16 @@
+(* A generic juxtaposition whose declared return type computes a size loads, and it and other juxtapositions run. *)
+component OprReturnSizeArithWalk
+export Executable
+import NatReflect.{...}
+
+opr juxtaposition[\nat a, nat b\](x: N[\a\], y: N[\b\]): N[\a b\] = N[\a b\]
+
+run(): () = do
+    s: ZZ32 = 3
+    assert(2.0 s, 6.0, "a float by an integer")
+    (x, y) = (N[\2\], N[\3\])
+    z = x y
+    assert(z.toZZ, 6, "the sizes 2 and 3 multiplied")
+end
+
+end
