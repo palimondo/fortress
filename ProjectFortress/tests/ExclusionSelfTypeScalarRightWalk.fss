@@ -1,0 +1,28 @@
+component ExclusionSelfTypeScalarRightWalk
+export Executable
+
+(* An operator on an array of a number and that number, without static parameters, beside a self-typed additive group's own operator is a valid overloading, since the group's self is then that number, which no array is, and each call runs the declaration its arguments select (advanced/overloading.tex, sections "Incompatibility Rule" and "Declarations with Static Parameters"). *)
+
+trait AnyAddG end
+trait AddG[\T extends AddG[\T\]\] extends AnyAddG
+    opr PLUS(self, other: T): String
+end
+trait Numb end
+trait HasRk excludes { Numb } end
+object Rr extends { Numb, AddG[\Rr\] }
+    opr PLUS(self, other: Rr): String = "number"
+end
+trait Arry[\E\] extends HasRk end
+object Vv extends { Arry[\Rr\], AddG[\Vv\] }
+    opr PLUS(self, other: Vv): String = "vector"
+end
+
+opr PLUS(x: Arry[\Rr\], y: Rr): String = "array and number"
+
+run(): () = do
+    assert(Rr PLUS Rr, "number", "two numbers run the number's own operator")
+    assert(Vv PLUS Vv, "vector", "two vectors run the vector's own operator")
+    assert(Vv PLUS Rr, "array and number", "a vector and a number run the array's operator")
+  end
+
+end

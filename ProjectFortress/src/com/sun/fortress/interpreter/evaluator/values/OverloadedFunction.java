@@ -828,7 +828,10 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
      * static parameters standing for the method's own (traitMethodPairValid).
      * A pair of two generic traits' functional methods, neither with static
      * parameters of its own, is read as two own generics are, each trait's
-     * static parameters standing for the method's own.
+     * static parameters standing for the method's own.  A functional method
+     * of a generic trait, without static parameters of its own, beside a
+     * declaration without static parameters is read as an own generic is,
+     * the trait's static parameters standing for the method's own.
      * A pair of two generic dotted methods' symbolic instances is read as two
      * own generics are, each with its receiver (methodPairValid).
      * The reading names the rule that refuses the pair, or says that the
@@ -846,10 +849,10 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
         if (traitMethod(f1) && traitMethod(f2)) return genericPairValid(o1, o2, all);
         Overload gen;
         Overload plain;
-        if (ownGeneric(f1) && !(f2 instanceof GenericFunctionOrMethod)) {
+        if ((ownGeneric(f1) || traitMethod(f1)) && !(f2 instanceof GenericFunctionOrMethod)) {
             gen = o1;
             plain = o2;
-        } else if (ownGeneric(f2) && !(f1 instanceof GenericFunctionOrMethod)) {
+        } else if ((ownGeneric(f2) || traitMethod(f2)) && !(f1 instanceof GenericFunctionOrMethod)) {
             gen = o2;
             plain = o1;
         } else {
@@ -1300,8 +1303,9 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
     }
 
     /**
-     * The declared domains of an own generic function f (o1) and an own
-     * generic function or a declaration without static parameters g (o2),
+     * The declared domains of an own generic function, or a generic trait's
+     * functional method, f (o1) and an own generic function or such a method
+     * or a declaration without static parameters g (o2),
      * each over its own static parameters (Apart), exclude each other read
      * whole, by existential reduction: a value of both has, at each position,
      * one instance of each generic type that the two parameter types there
@@ -1313,7 +1317,7 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
      * so made equal read as one (meetParams), the two parameter types at some
      * position exclude at every instance of the static parameters they still
      * mention (excludesAtMeet).  Static arguments that may be equal but do not
-     * match so are left apart, which shows less.  Where g is a functional
+     * match so are left apart, which shows less.  Where f or g is a functional
      * method of a self-typed trait (selfTypeParameter), its self parameter
      * type at the meet is the intersection of the trait's instance and the
      * self-type parameter X there, which excludes a type where one of its
@@ -1403,9 +1407,19 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
                     selfX = gMeet.get(gArgs.indexOf(x));
                 }
             }
+            int fSelfAt = -1;
+            FType fSelfX = null;
+            if (f instanceof GenericFunctionalMethod) {
+                FType x = selfTypeParameter((GenericFunctionalMethod) f, fArgs, d1);
+                if (x != null) {
+                    fSelfAt = ((GenericFunctionalMethod) f).getSelfParameterIndex();
+                    fSelfX = fMeet.get(fArgs.indexOf(x));
+                }
+            }
             for (int k = 0; k < m1.size(); k++) {
                 if (excludesAtMeet(deRest(m1.get(k)), deRest(m2.get(k)))) return true;
                 if (k == selfAt && excludesAtMeet(deRest(m1.get(k)), selfX)) return true;
+                if (k == fSelfAt && excludesAtMeet(fSelfX, deRest(m2.get(k)))) return true;
             }
             return false;
         }
