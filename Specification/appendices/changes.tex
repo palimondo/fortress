@@ -7273,7 +7273,9 @@ revealed in API'' of 3~May 2012 (commit \texttt{aadfc4bef}) made the check
 refuse a component whose method without a body, in a trait or object of an
 exported declaration, the \apiN\ does not declare, ``Asbtract method \ldots\
 is not declared in the API''; the revival spares a private one.
-The code generator relies on the rule: a method that an imported \apiN's
+By a reading of the code generator, which no run shows, since the compiled
+type checker refuses such a component first, the code generator relies on the
+rule: a method that an imported \apiN's
 trait declares without \KWD{abstract} counts as a body of that trait
 (\secref{revival-export-bodiless}), so a method left abstract in the
 component and absent from the \apiN\ would leave the importer's class without
