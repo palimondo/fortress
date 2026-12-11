@@ -1,0 +1,14 @@
+--- FlatArrays.fss	2026-12-11 06:36:49.243750096 +0000
++++ FlatArrays.fss	2026-12-11 06:36:49.256079320 +0000
+@@ -120,7 +120,10 @@
+ (* +.×⍤2 : the library product on every pair of planes *)
+ opr juxtaposition[\nat a, nat b, nat c, nat e\](x: Array3[\RR64,0,a,0,b,0,c\], y: Array3[\RR64,0,a,0,c,0,e\]): Array3[\RR64,0,a,0,b,0,e\] = do
+     out = array3[\RR64,a,b,e\]()
+-    for p <- 0#a do (plane(out, p))[:] := (plane(x, p)) (plane(y, p)) end
++    for p <- 0#a do   (* PROBE: past R-1435, the library's loop of [:] := without its comparison of the bounds *)
++        z = (plane(x, p)) (plane(y, p)); o = plane(out, p)
++        for (ij, v) <- z.indexValuePairs do o.put(ij, v) end
++    end
+     out
+   end
+ (* m +⍤2 t : a matrix added to every plane *)

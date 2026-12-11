@@ -1,0 +1,29 @@
+--- a/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/Evaluator.java
++++ b/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/Evaluator.java
+@@ -269,6 +269,26 @@
+             return res;
+         }
+ 
++        if (!TupleTask.worthSpawning()) {
++            /* A task for each block is not worth it, as evalExprListParallel judges the
++               elements of a tuple: the blocks run here, in order, each in the scope that its
++               task would give it (TupleTask.compute).  A block that completes abruptly ends
++               the group, and the blocks after it do not run, as an element does there
++               (Specification/basic/evaluation/parallelism.tex: a thread of a group that
++               completes abruptly may not run at all). */
++            for (int i = 0; i < s; i++) {
++                Block f = x.getFronts().get(i);
++                if (f.getLoc().isSome()) {
++                    Expr regionExp = f.getLoc().unwrap();
++                    regionExp.accept(this);
++                }
++                Expr arm = f.isAtomicBlock() ? ExprFactory.makeAtomicExpr(NodeUtil.getSpan(x), f) : f;
++                Evaluator ev = f.isAtomicBlock() ? this : new Evaluator(this);
++                arm.accept(new Evaluator(ev.e.extendAt(arm)));
++            }
++            return FVoid.V;
++        }
++
+         List<TupleTask> tasks = new ArrayList<TupleTask>();
+ 
+         for (int i = 0; i < s; i++) {
