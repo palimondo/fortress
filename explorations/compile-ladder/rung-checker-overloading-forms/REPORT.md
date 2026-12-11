@@ -2,7 +2,7 @@
 
 - problem: the seven ledger rows of the rung's section, R-1382, R-1391, R-1395, R-1366, R-1264, R-1404, R-1405 (`explorations/coordinator/CLIMB-BATCH-40.md:770`; the rows at `explorations/fortress-gap-ledger.md:734`, `:737`, `:738`, `:733`, `:436`, `:1411`, `:451`)
 - spec: the Meet Rule for dotted methods (`Specification/advanced/overloading.tex:417`); a method's self in a self-typed trait (`Specification/basic/traits.tex:610`); an abstract method's definition (`Specification/basic/traits.tex`, "Method Declarations", the paragraph of the abstract method declaration); the export rule (`Specification/basic/components/source-code.tex:459-464`); a field's initial-value expression (`Specification/basic/objects.tex:310-316`)
-- precedent: `OverloadingChecker.paramsWithoutSelf`, which reads one tuple-typed parameter as the tuple (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala:197` at the base); `FunctionalMethod.parameters`, the plain self of a functional method (`ProjectFortress/src/com/sun/fortress/compiler/index/FunctionalMethod.java:153`); `OverloadingChecker.boundedStaticParameters` (`OverloadingChecker.scala:292` at the base); the disambiguator's own undefined-variable refusal (`ProjectFortress/src/com/sun/fortress/scala_src/disambiguator/ExprDisambiguator.scala:454` at the base)
+- precedent: `OverloadingChecker.paramsWithoutSelf`, which reads one tuple-typed parameter as the tuple (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala:197` at the base); `FunctionalMethod.parameters`, the plain self of a functional method (`ProjectFortress/src/com/sun/fortress/compiler/index/FunctionalMethod.java:156`); `OverloadingChecker.boundedStaticParameters` (`OverloadingChecker.scala:292` at the base); the disambiguator's own undefined-variable refusal (`ProjectFortress/src/com/sun/fortress/scala_src/disambiguator/ExprDisambiguator.scala:454` at the base)
 - deviation: a dotted method's receiver is plain only where its trait's self type comes from its F-bound, not for a trait with a `comprises` clause, which `FunctionalMethod.parameters` also makes plain (`OverloadingChecker.scala:232`); the disambiguator's message adds "here: a field's initial value names only the fields declared before it." to its "Variable x is not defined" (`ExprDisambiguator.scala:387`)
 - historical: `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala`, `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/AbstractMethodChecker.scala`, `ProjectFortress/src/com/sun/fortress/scala_src/disambiguator/ExprDisambiguator.scala`
 
@@ -101,7 +101,7 @@ The harness's "Saw failure" is its wording for any unmet key; `bin/fortress type
     1) .../SelfTypedDottedReceiverRefused(...CommandTest)junit.framework.AssertionFailedError: Saw wrong failure. typecheck
     Tests run: 1,  Failures: 1,  Errors: 0
 
-Passing (`junit.sh r1391fix`, with R-1382's test): "(Again[\O\], O)->String ... and (Other, O)->String", "File SelfTypedDottedReceiverRefused.fss has 1 error.", "Saw expected failure", "OK (2 tests)". Beside it, the 49 `.test` files of `compiler_tests/` over the 47 programs that declare a self-typed trait ran on this build in one JVM: `OK (79 tests)`.
+Passing (`junit.sh r1391fix`, with R-1382's test): "(Again[\O\], O)->String ... and (Other, O)->String", "File SelfTypedDottedReceiverRefused.fss has 1 error.", "Saw expected failure", "OK (2 tests)". Beside it, the 48 other `.test` files of `compiler_tests/` over the programs that declare a self-typed trait (49 files, the new one apart) ran on this build in one JVM: `OK (79 tests)`.
 
 **R-1395.**
 
@@ -172,7 +172,20 @@ Both, once, on 921b98d2b6 after its build (the checker's Scala and a phase both 
     BUILD SUCCESSFUL
     Total time: 5 minutes 46 seconds
 
-DEMOS_AND_MG
+The team demos under walk, by the demo driver of `compile-ladder/rung-team-demos/REPORT.md`, "Commands worked out", once on 921b98d2b6 (a phase that both paths run changed):
+
+    $ bash tmp/run-demos.sh tmp/demos
+    demos: 52 run, 52 reached their end
+
+The microGPT quick checks under walk, once on 921b98d2b6:
+
+    $ explorations/coordinator/tools/mg-run.sh <tree>/tmp/mg c
+    rc=0 secs=35 MicroGptFlatQuick total=19 step2=5182ms threads=1 load=12.49 jvms-beside=5 | ...
+    rc=0 secs=45 MicroGptAplQuick total=18 step2=5081ms threads=1 load=13.60 jvms-beside=5 | ...
+    rc=0 secs=33 MicroGptQuick total=17 step2=5006ms threads=1 load=12.98 jvms-beside=5 | ...
+    all 3: secs=114 passed=3 of 3 | under P-30's two minutes
+
+Each program's own verdict: "VERDICT: 7 PASS, 0 FAIL of 7 -- ALL PASS".
 
 ## The count, the distance and the checker's time
 
@@ -198,7 +211,7 @@ The two tables are equal (`diff tmp/count/base.txt tmp/count/change.txt` prints 
 
 ## Where the fixes belong, and the precedents
 
-`explorations/coordinator/map/modules-and-phases.md`, B.4 disambiguation and B.7 overloading, and the section's Files list place each fix: the overloading check's arrows (`OverloadingChecker.scala`), the abstract-method check (`AbstractMethodChecker.scala`) and the disambiguator's object walk (`ExprDisambiguator.scala`). The ways the language and the library offer, and the precedent followed, are in Decisions.
+`explorations/coordinator/map/modules-and-phases.md`, B.4 (the disambiguator, where a bare name becomes a `VarRef` or an `FnRef`, run by both paths) and B.6 (the checker's overloading rules and export check after the type check, `compiler/StaticChecker.java:268-290`), and the section's Files list place each fix: the overloading check's arrows (`OverloadingChecker.scala`), the abstract-method check (`AbstractMethodChecker.scala`) and the disambiguator's object walk (`ExprDisambiguator.scala`). The ways the language and the library offer, and the precedent followed, are in Decisions.
 
 - R-1382: the precedent `paramsWithoutSelf` reads a single tuple-typed parameter as the tuple (`STypesUtil.paramsToType` of one parameter answers its type); `toMethodArrows` was the one site in `OverloadingChecker.scala` that built a dotted method's domain with the receiver in front of the parameters, and `withDeclaredReceiver` and `dropReceiver` work on its result.
 - R-1391: the precedent `FunctionalMethod.parameters` and `selfTyped`'s `exclusionArrows` (`OverloadingChecker.scala`, the comment above `exclusionArrows`). Sites in `OverloadingChecker.scala` that read a dotted method's self type: three; `toMethodArrows` fixed, `getterArrow` and `withDeclaredReceiver` already reading the plain receiver (`receiverOf`), which keeps an object expression's own self type.
@@ -221,7 +234,12 @@ The Meet Rule for dotted methods (`advanced/overloading.tex:417`) asks a declara
 
 ## The interpreter's suite on the compiled path
 
-No list: the one acceptance that this rung adds on the compiled path is R-1395's, a method under a `where` bound that implements an abstract method, and no program of `ProjectFortress/tests/` has that shape (`grep` for a generic method or function with a `where` clause finds eight files, `GenericWhereBesideUnboundedWalk`, `GenericWhereOverloadsSameParamNameWalk`, `OverrideObjectExpressionWhereBoundWalk`, `WhereBoundFunctionCallWalk`, `XXXGenericMethodTraitWhereWalk`, `XXXGenericPairWhereExcludesTogetherWalk`, `XXXWhereBoundOwnParamMethodCallWalk`, `XXXWhereVariableMethodWalk`, and none declares an abstract method that such a method implements). The rest are refusals, which make no program pass. `explorations/compile-ladder/gate/suite-compiled.tsv` is unchanged.
+No list: the one acceptance that this rung adds on the compiled path is R-1395's, a method under a `where` bound that implements an abstract method, and no program of `ProjectFortress/tests/` has that shape (`grep` for a generic method or function with a `where` clause finds eight files, `GenericWhereBesideUnboundedWalk`, `GenericWhereOverloadsSameParamNameWalk`, `OverrideObjectExpressionWhereBoundWalk`, `WhereBoundFunctionCallWalk`, `XXXGenericMethodTraitWhereWalk`, `XXXGenericPairWhereExcludesTogetherWalk`, `XXXWhereBoundOwnParamMethodCallWalk`, `XXXWhereVariableMethodWalk`, and none declares an abstract method that such a method implements). The rest are refusals, which make no program pass. `explorations/compile-ladder/gate/suite-compiled.tsv` is unchanged. The plain walk test that this rung adds asserts a refusal that the compiled path judges too, and `fortress typecheck` on it with this build gives the same refusal, which the specification asks (`basic/objects.tex:310-316`):
+
+    $ cd ProjectFortress && ../bin/fortress typecheck tests/FieldInitializerLaterFieldRefusedWalk.fss
+    .../ProjectFortress/tests/FieldInitializerLaterFieldRefusedWalk.fss:7:17-20:
+        Variable later is not defined here: a field's initial value names only the fields declared before it.
+    File FieldInitializerLaterFieldRefusedWalk.fss has 1 error.
 
 ## Sentences of the specification made false
 
