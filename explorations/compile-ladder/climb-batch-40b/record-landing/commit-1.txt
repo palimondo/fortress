@@ -1,0 +1,16 @@
+Record: climb batch 40b's landing: the pass on 43 entries, F-485 merged into F-380, F-494 removed
+
+- F-11 and F-489: the compiled step's box shares move to F-489; F-11 keeps the code generator's boxing.
+- F-350, F-356 and F-456: the step's restated figures become pointers to F-489; F-488's opening keeps the step's time; F-489's unlanded leaf goes.
+- F-358 and F-460: the transaction checks' measured share moves to F-460.
+- F-380, with F-485 merged in: rung N's meeting rule, its fallback and its tie; F-73 points to it.
+- F-486: narrowed to the refusal of a more specific top-level function, with F-318's sentences; its other claims move to F-252, F-258 and F-433; F-257 lists F-252's cases.
+- F-339, F-342 and F-448: limits by R-1452, R-1456 and R-1449.
+- F-354: the opening states what is shown, one build's compiles agree; probe Y's two builds kept.
+- F-443: the walls found after the landing, R-1436, R-1457, R-1458 and R-1459, and microGPT's walls.
+- F-372, F-483, F-455 and F-232: the overloading check's clause in F-483 only; the place order's tests by F-354.
+- F-474, F-491, F-492, F-493 and F-496: the rows' messages and causes cut to their rows.
+- F-18, F-59, F-119, F-250, F-341, F-364, F-376, F-436, F-481, F-482 and F-484: the pass's cuts and evidence words.
+- F-494 removed: every claim is R-1459's.
+- P-17: the step's figures go, a cut only. P-185: the sentence on R-1410 goes, false since its fix.
+- Held: F-487, with F-58 and F-450, since F-487's opening names P-87.

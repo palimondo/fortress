@@ -1,0 +1,12 @@
+Routing: climb batch 40b's landing: PLAN and the review queue in line; item 657 filed
+
+- PLAN, "Where we stand": run 2 landed, its walk check's times over P-30, the programs' compiled walls, and the new "Next."
+- PLAN, phase 4: the run-2 line moves to PLAN-history in its landed form; built lines rewritten to their open parts; R-1063, R-1435 and R-1436 traced.
+- PLAN, phase 5: decision D built; item 103 and item 13's fork 5 move as answered; the APL program's one site and first compiled wall.
+- PLAN, phase 6: item 523's answer, item 524, and F-489 for the step's box shares.
+- PLAN, "Work that can start now": review.1's line; judge-gate.3's last change.
+- PLAN-history: the landing's heading, its landed line, and every moved or rewritten line.
+- Review queue: item 657 filed, P-30's limit; item 634 narrowed to the array design; items 37 and 320 in line with P-87 and F-333; items 422, 522 and 651 cite their fixes.
+- INDEX: line 798 names R-1459 for the removed F-494.
+- CLIMB-BATCH-40.md and the meeting rung's REPORT.md: notes on what changed after run 2.
+- The record-landing run's folder: the sort, the evidence, the writers' files and reports, the checks, the judge's files and diff.md.
