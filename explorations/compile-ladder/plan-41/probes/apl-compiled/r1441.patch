@@ -1,0 +1,84 @@
+diff --git a/ProjectFortress/one_library_tests/GrammarParenGap.fsi b/ProjectFortress/one_library_tests/GrammarParenGap.fsi
+new file mode 100644
+index 0000000000..45c003ea19
+--- /dev/null
++++ b/ProjectFortress/one_library_tests/GrammarParenGap.fsi
+@@ -0,0 +1,11 @@
++(* A grammar whose template applies a function expression to a gap that it writes in parentheses. *)
++api GrammarParenGap
++
++import FortressAst.{...}
++import FortressSyntax.{...}
++
++grammar Bindv extends { Expression, Identifier }
++    Expr |:= bindv x:Id gets e:Expr inv b:Expr endv => <[ (fn x => (b))((e)) ]>
++end
++
++end
+diff --git a/ProjectFortress/one_library_tests/GrammarParenGap.fss b/ProjectFortress/one_library_tests/GrammarParenGap.fss
+new file mode 100644
+index 0000000000..3f53645a7a
+--- /dev/null
++++ b/ProjectFortress/one_library_tests/GrammarParenGap.fss
+@@ -0,0 +1,3 @@
++component GrammarParenGap
++export GrammarParenGap
++end
+diff --git a/ProjectFortress/one_library_tests/GrammarParenGapUse.fss b/ProjectFortress/one_library_tests/GrammarParenGapUse.fss
+new file mode 100644
+index 0000000000..1929fe44b9
+--- /dev/null
++++ b/ProjectFortress/one_library_tests/GrammarParenGapUse.fss
+@@ -0,0 +1,13 @@
++(* A template's gap written in parentheses gives its value in parentheses, so (fn x => (b))((e)) applies the function expression and types x from e. *)
++component GrammarParenGapUse
++import GrammarParenGap.{...}
++export Executable
++
++twice(k: ZZ32): ZZ32 = bindv n gets k + 1 inv n + n endv
++
++run(): () = do
++    assert(twice(20), 42, "bindv n gets 20 + 1 inv n + n endv")
++    println("PASS")
++end
++
++end
+diff --git a/ProjectFortress/one_library_tests/GrammarParenGapUse.test b/ProjectFortress/one_library_tests/GrammarParenGapUse.test
+new file mode 100644
+index 0000000000..efc4247383
+--- /dev/null
++++ b/ProjectFortress/one_library_tests/GrammarParenGapUse.test
+@@ -0,0 +1,5 @@
++# Under the one library's selection, a grammar's binding template (fn x => (b))((e)) compiles: the gap written in parentheses keeps them, so the checker applies the function expression and types its parameter from the argument.
++tests=GrammarParenGapUse
++compile
++link
++run
+diff --git a/ProjectFortress/src/com/sun/fortress/nodes_util/ExprFactory.java b/ProjectFortress/src/com/sun/fortress/nodes_util/ExprFactory.java
+index 7563a8b693..58339a4d9a 100644
+--- a/ProjectFortress/src/com/sun/fortress/nodes_util/ExprFactory.java
++++ b/ProjectFortress/src/com/sun/fortress/nodes_util/ExprFactory.java
+@@ -1976,7 +1976,7 @@ public class ExprFactory {
+                                      e.getStaticArgs());
+         }
+         public Expr forTemplateGapExpr(TemplateGapExpr e) {
+-            return new TemplateGapExpr(NodeFactory.makeExprInfo(NodeUtil.getSpan(e)),
++            return new TemplateGapExpr(NodeFactory.makeExprInfo(NodeUtil.getSpan(e), true),
+                                        e.getGapId(), e.getTemplateParams());
+         }
+ 
+diff --git a/ProjectFortress/src/com/sun/fortress/syntax_abstractions/phases/Transform.java b/ProjectFortress/src/com/sun/fortress/syntax_abstractions/phases/Transform.java
+index aeca7326f3..15f8014bd4 100644
+--- a/ProjectFortress/src/com/sun/fortress/syntax_abstractions/phases/Transform.java
++++ b/ProjectFortress/src/com/sun/fortress/syntax_abstractions/phases/Transform.java
+@@ -549,6 +549,10 @@ public class Transform extends TemplateUpdateVisitor {
+         // Node n = ((Node) lookupVariable(gapId_result, templateParams_result).get_object()).accept(this);
+         /* another annoying cast */
+         Node n = ((Node) lookupVariable(gapId_result, templateParams_result).get_object());
++        // A gap that the template writes in parentheses gives its value in them.
++        if (that instanceof Expr && NodeUtil.isParenthesized((Expr) that) &&
++            n instanceof Expr && !NodeUtil.isParenthesized((Expr) n))
++            n = ExprFactory.makeInParentheses((Expr) n);
+         // Debug.debug( Debug.Type.SYNTAX, 3, "Hash code for ", n, " is ", n.generateHashCode() );
+         Debug.debug(Debug.Type.SYNTAX, 3, "Result for gapid ", gapId_result, " is ", n.getClass(), " ", n);
+         return n;

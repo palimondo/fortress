@@ -1,0 +1,114 @@
+diff --git a/ProjectFortress/one_library_tests/GrammarApiTemplates.fsi b/ProjectFortress/one_library_tests/GrammarApiTemplates.fsi
+new file mode 100644
+index 0000000000..d7aa79210a
+--- /dev/null
++++ b/ProjectFortress/one_library_tests/GrammarApiTemplates.fsi
+@@ -0,0 +1,17 @@
++(* A grammar api whose templates bind an Id gap as a function expression's parameter, name a function of the program that uses them, and write a typed function expression, beside a number type whose numeral coercion the api writes. *)
++api GrammarApiTemplates
++
++import FortressAst.{...}
++import FortressSyntax.{...}
++
++object Small(v: ZZ32)
++    coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\])
++end
++
++grammar Templates extends { Expression, Identifier }
++    Expr |:= over i:Id <- e:Expr do b:Expr end => <[ ((e).loop(fn i => b)) ]>
++           | dblp⦇ a:Expr ⦈ => <[ (userDouble(a)) ]>
++           | lamp⦇ a:Expr ⦈ => <[ ((fn (w: ZZ32): ZZ32 => (a) + w)(10)) ]>
++end
++
++end
+diff --git a/ProjectFortress/one_library_tests/GrammarApiTemplates.fss b/ProjectFortress/one_library_tests/GrammarApiTemplates.fss
+new file mode 100644
+index 0000000000..1d1eee6500
+--- /dev/null
++++ b/ProjectFortress/one_library_tests/GrammarApiTemplates.fss
+@@ -0,0 +1,8 @@
++component GrammarApiTemplates
++export GrammarApiTemplates
++
++object Small(v: ZZ32)
++    coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) = Small(v)
++end
++
++end
+diff --git a/ProjectFortress/one_library_tests/GrammarApiTemplatesUse.fss b/ProjectFortress/one_library_tests/GrammarApiTemplatesUse.fss
+new file mode 100644
+index 0000000000..d6729f55b6
+--- /dev/null
++++ b/ProjectFortress/one_library_tests/GrammarApiTemplatesUse.fss
+@@ -0,0 +1,23 @@
++(* A program that imports a grammar api is checked against the api without its templates: each template is checked where it expands. *)
++component GrammarApiTemplatesUse
++import GrammarApiTemplates.{...}
++export Executable
++
++bound(i: ZZ32): () = do
++    assert(i, 7, "the binder i is the generator's one element")
++    println("BOUND")
++end
++
++userDouble(x: ZZ32): ZZ32 = x + x
++
++run(): () = do
++    over i <- 7#1 do bound(i) end
++    k: ZZ32 = 21
++    assert(dblp⦇ k ⦈, 42, "a template that names the program's function")
++    assert(lamp⦇ k ⦈, 31, "a template's typed function expression")
++    s: Small = 5
++    assert(s.v, 5, "the api's numeral coercion gives Small(5)")
++    println("PASS")
++end
++
++end
+diff --git a/ProjectFortress/one_library_tests/GrammarApiTemplatesUse.test b/ProjectFortress/one_library_tests/GrammarApiTemplatesUse.test
+new file mode 100644
+index 0000000000..a5ae507997
+--- /dev/null
++++ b/ProjectFortress/one_library_tests/GrammarApiTemplatesUse.test
+@@ -0,0 +1,6 @@
++# Under the one library's selection, a program that imports a grammar api compiles, links and runs: the checker leaves the api's templates, which bind an Id gap as a function's parameter, name the program's function and write a typed function expression, to their expansions, also where the api writes a numeral type.
++tests=GrammarApiTemplatesUse
++compile
++link
++run
++run_out_contains=BOUND
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TypeWellFormedChecker.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TypeWellFormedChecker.scala
+index 0181e00cf5..0da5b9411e 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TypeWellFormedChecker.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TypeWellFormedChecker.scala
+@@ -66,7 +66,7 @@ class TypeWellFormedChecker(compilation_unit: CompilationUnitIndex,
+           case SFnExpr(_, SFnHeader(_, _, _, _, _, _, params, _), _) => add(params, false)
+           case _ =>
+         }
+-        super.walk(node)
++        if (node.isInstanceOf[GrammarDecl]) node else super.walk(node)
+       }
+     }
+     finder.walk(compilation_unit.ast)
+@@ -472,6 +472,9 @@ class TypeWellFormedChecker(compilation_unit: CompilationUnitIndex,
+       case SDimUnaryOp(_, dimVal, op) =>
+       case SDimBinaryOp(_, left, right, op) =>
+       */
++      // A grammar's templates are checked where they expand, as the disambiguator
++      // leaves them; a template gap is no node of the class it stands for.
++      case _: GrammarDecl =>
+       case _ => super.walk(node)
+     }
+     enclosingExpr = outer
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala b/ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala
+index 21f180efc3..5820606cd1 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala
+@@ -2375,6 +2375,8 @@ object STypesUtil {
+       override def walk(node: Any) =
+         if (node.isInstanceOf[OutAfterTypeChecking])
+           result = true
++        // a grammar's templates are checked where they expand
++        else if (node.isInstanceOf[GrammarDecl]) node
+         else super.walk(node)
+     }
+     outFinder(ast)

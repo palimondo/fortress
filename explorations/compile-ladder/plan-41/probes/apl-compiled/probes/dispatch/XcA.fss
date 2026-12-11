@@ -1,0 +1,9 @@
+component XcA
+export XcA
+trait Rg
+    opr =(self, b: Rg): Boolean = false
+    same(self, b: Rg): Boolean = false
+end
+viaTrait(x: Rg, y: Rg): Boolean = x = y
+sameTrait(x: Rg, y: Rg): Boolean = same(x, y)
+end

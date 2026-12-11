@@ -1,0 +1,5 @@
+# Under the one library's selection, a grammar's binding template (fn x => (b))((e)) compiles: the gap written in parentheses keeps them, so the checker applies the function expression and types its parameter from the argument.
+tests=GrammarParenGapUse
+compile
+link
+run

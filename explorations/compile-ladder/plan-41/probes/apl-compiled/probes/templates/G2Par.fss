@@ -1,0 +1,9 @@
+component G2Par
+import G2.{...}
+export Executable
+run(): () = do
+  k: ZZ32 = 42
+  println(parp⦇ k ⦈)
+  println("PASS")
+end
+end

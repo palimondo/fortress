@@ -1,0 +1,10 @@
+component XcMain
+import XcA.{...}
+import XcB.{...}
+export Executable
+run(): () = do
+  println("eq in main " (Ob = Ob))
+  println("eq in A " viaTrait(Ob, Ob))
+  println("same in A " sameTrait(Ob, Ob))
+end
+end
