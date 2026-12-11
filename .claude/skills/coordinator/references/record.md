@@ -74,7 +74,12 @@ Before you write or check the first entries of a consolidation, read the five wo
 - Before every commit, run `record.py check --base <the commit before your edits>`. It shows that nothing was lost. Its list of entries over 600 characters is a measure, and asks for no action.
 - Commit the record file and its history together.
 - Write a decision into POSITIONS in the next commit after the curator states it. A proposal of yours enters only at the curator's yes.
-- When the curator corrects a premise, search for every line that still states it: in FACTS, POSITIONS, PLAN, the pages and the skills. Correct them all in the same session, the skills by the skill writer's method. A line that you miss keeps the work aimed by the false premise.
+- When the curator corrects a premise, correct every live text that states it. Do it before more work rests on that text, in the same turn where you can. A live text is one that work still reads and acts on:
+  - the record, PLAN, the review queue and the boot note;
+  - the page sources under `explorations/coordinator/pages/`;
+  - the skills, and the briefs of tools and workflows.
+
+  A history file, a `sources.md` or a finished report records a past moment: leave it. Search by the claim's own words and by its subject, because each text words the premise its own way. Change a skill by the skill writer's method, and a workflow's brief by the order of "The consolidation tools". A skill change that waits for the curator's yes goes to the page of skill drafts (`SKILL.md`, "The curator's role and decisions"). Each text that you leave makes the next worker or session act on the false premise.
 - The record is public and names models on purpose. Hold nothing back from it for that.
 
 ## The pass
