@@ -1,0 +1,17 @@
+component FBoundedSupertypeLeafOverlapRefusedWalk
+export Executable
+
+(* A generic function whose parameter is F-bounded beside a function on an object whose supertype meets that bound at itself overlap where the parameter is that supertype, neither more specific and no declaration at their meet, and are refused at load (advanced/overloading.tex, section "Meet Rule"). *)
+
+trait Cmp[\T\] end
+trait Animal extends Cmp[\Animal\] end
+object Dog extends Animal end
+
+g[\T extends Cmp[\T\]\](x: T, y: String): String = "cmp"
+g(x: Dog, y: Any): String = "dog"
+
+run(): () = do
+    println(g(Dog, "s"))
+  end
+
+end
