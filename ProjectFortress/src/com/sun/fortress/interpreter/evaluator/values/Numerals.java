@@ -3,6 +3,7 @@ package com.sun.fortress.interpreter.evaluator.values;
 import com.sun.fortress.exceptions.FortressException;
 import static com.sun.fortress.exceptions.ProgramError.error;
 import static com.sun.fortress.exceptions.ProgramError.errorMsg;
+import com.sun.fortress.compiler.WellKnownNames;
 import com.sun.fortress.interpreter.Driver;
 import com.sun.fortress.interpreter.evaluator.Environment;
 import com.sun.fortress.interpreter.evaluator.types.FType;
@@ -380,13 +381,22 @@ public final class Numerals {
         return v;
     }
 
-    /** The scalar elements of the paste p, row by row, into out; false where an element is an array. */
+    /**
+     * The elements of the paste p, row by row, into out: a scalar as it is,
+     * and for an element that is an array, which is pasted, a stand-in of its
+     * element type (aggregate.tex, "Array Expressions"); false where an
+     * array's element type is not known.
+     */
     private static boolean pasteElements(IUOTuple p, List<FValue> out) {
         for (FValue v : p.getVals()) {
             if (v instanceof IUOTuple) {
                 if (!pasteElements((IUOTuple) v, out)) return false;
             } else if (Glue.arrayRank(v) > 0) {
-                return false;
+                int rank = Glue.arrayRank(v);
+                FType et = rank <= 3 ? Glue.typeFromGeneric(v.type(), WellKnownNames.arrayTrait(rank),
+                                                            WellKnownNames.arrayElementTypeName) : null;
+                if (et == null) return false;
+                out.add(new DummyValue(et));
             } else out.add(v);
         }
         return true;
@@ -396,8 +406,8 @@ public final class Numerals {
      * An array literal's paste where no type fixes its element type: the
      * library array of the narrowest type that holds its elements (meet),
      * each numeral converted into it, or of their join where none is
-     * narrowest (aggregate.tex, "Array Expressions"); the paste itself where
-     * an element is an array, or the array cannot be built.
+     * narrowest (aggregate.tex, "Array Expressions"), an element that is an
+     * array pasted; the paste itself where the array cannot be built.
      */
     static FValue pasteDefault(IUOTuple p) {
         List<FValue> es = new ArrayList<FValue>();
