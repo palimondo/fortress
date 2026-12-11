@@ -1,0 +1,4 @@
+tests=MeetRuleDottedTupleParamRefused
+typecheck
+typecheck_err_contains=File MeetRuleDottedTupleParamRefused.fss has 1 error.
+typecheck_err_WIcontains=Invalid overloading of m in object Both:

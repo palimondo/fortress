@@ -212,11 +212,21 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
          .toList.map(p => p match { case (f, replacer, _) =>
               val (sparams, apart) = ownStaticParamsApart(f)
               (NF.makeArrowType(f.getSpan,
-	                        replacer.replaceIn(apart(paramsToType(f.asInstanceOf[JavaMethod].selfType.unwrap, f.parameters, f.getSpan))),
+	                        tupleParamSpread(replacer.replaceIn(apart(paramsToType(f.asInstanceOf[JavaMethod].selfType.unwrap, f.parameters, f.getSpan))), f),
                 		replacer.replaceIn(apart(f.getReturnType.unwrap)),
 				sparams),
                None,
 	       Some(f))})
+
+    /* A dotted method's receiver and parameters, where its one parameter has a tuple type: the
+     * receiver and the tuple's elements, as a method that takes them as its parameters has them,
+     * since a dotted call passes its arguments as one tuple; the Meet Rule for dotted methods
+     * then reads the two at one parameter type (overloading.tex, "Meet Rule"). */
+    private def tupleParamSpread(dom: Type, f: JavaFunctional): Type = dom match {
+      case STupleType(info, receiver :: STupleType(_, elems, None, Nil) :: Nil, None, Nil)
+           if f.parameters.size == 1 && elems.size > 1 => STupleType(info, receiver :: elems, None, Nil)
+      case _ => dom
+    }
 
     // a getter, as toMethodArrows reads a dotted method, its receiver its one parameter; the
     // receiver is the plain type that declares it, at the instance that the checked type

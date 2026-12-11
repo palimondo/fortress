@@ -1,0 +1,25 @@
+(* The Meet Rule for dotted methods refuses an object's two methods at one parameter type, one taking the pair as one parameter and one its elements, with no declaration at their meet, and accepts one that declares it. *)
+component MeetRuleDottedTupleParamRefused
+export Executable
+
+trait Wide[\I\]
+  m(x: I): Wide[\I\] = WideMark[\I\]()
+end
+
+trait Pairs
+  m(a: ZZ32, b: ZZ32): Pairs = PairsMark()
+end
+
+object WideMark[\I\]() extends Wide[\I\] end
+
+object PairsMark() extends Pairs end
+
+object Both() extends { Wide[\(ZZ32, ZZ32)\], Pairs } end
+
+object Met() extends { Wide[\(ZZ32, ZZ32)\], Pairs }
+  m(a: ZZ32, b: ZZ32): Met = Met()
+end
+
+run(): () = println("PASS")
+
+end
