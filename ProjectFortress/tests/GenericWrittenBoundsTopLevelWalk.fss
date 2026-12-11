@@ -1,5 +1,5 @@
 (* A top-level call that writes the static argument of two generic functions differing in their bounds runs the most specific declaration whose bound the argument meets (overloading.tex, section "Declarations with Static Parameters"). *)
-component XXXGenericWrittenBoundsTopLevelWalk
+component GenericWrittenBoundsTopLevelWalk
 export Executable
 
 g[\T extends Object\](x: T): String = "obj"

@@ -3392,45 +3392,130 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
 
     private class Factory implements Factory1P<List<FType>, Fcn, HasAt> {
 
+        /**
+         * The overloaded function at the static arguments args that a call
+         * writes: the instance at args of each generic declaration whose
+         * static parameters take them and whose bounds they meet
+         * (boundsHold), as a declaration with static parameters is
+         * applicable only at an instance whose static arguments satisfy
+         * their bounds (P-45).  Of two instances whose domains are equal
+         * at args, the one whose declaration's declared domain lies
+         * strictly inside the other's stands alone, as the most specific
+         * declaration runs.  One instance is answered as itself, several
+         * as an overloaded function that chooses among them by the call's
+         * arguments.
+         */
         public Fcn make(List<FType> args, HasAt location) {
-            // TODO finish this.
-
-            SingleFcn f = null;
-            OverloadedFunction of = null;
+            List<SingleFcn> instances = new ArrayList<SingleFcn>();
+            List<SingleFcn> declared = new ArrayList<SingleFcn>();
 
             for (Overload ol : getOverloads()) {
                 SingleFcn sfcn = ol.getFn();
-                if (sfcn instanceof GenericFunctionOrMethod) {
-                    GenericFunctionOrMethod gf = (GenericFunctionOrMethod) sfcn;
-
-                    // Check that args matches the static parameters of the generic function
-                    // TODO -- can a generic instantiation result in an unfulfillable overloading?
-
-                    if (compatible(args, gf.getStaticParams())) {
-
-                        SingleFcn tf = gf.typeApply(args, location);
-                        if (f == null) {
-                            f = tf;
-                        } else if (of == null) {
-                            of = new OverloadedFunction(getFnName(), getWithin());
-                            of.addOverload(f);
-                            of.addOverload(tf);
-                        } else {
-                            of.addOverload(tf);
-                        }
-                    }
-
+                if (!(sfcn instanceof GenericFunctionOrMethod)) continue;
+                GenericFunctionOrMethod gf = (GenericFunctionOrMethod) sfcn;
+                if (compatible(args, gf.getStaticParams())) {
+                    if (!boundsHold(gf, args, location)) continue;
+                    instances.add(gf.typeApply(args, location));
+                    declared.add(sfcn);
                 }
             }
-            if (of != null) {
+
+            List<SingleFcn> kept = new ArrayList<SingleFcn>();
+            for (int i = 0; i < instances.size(); i++) {
+                boolean outer = false;
+                for (int j = 0; j < instances.size() && !outer; j++) {
+                    outer = j != i && sameInstanceDomain(instances.get(i), instances.get(j))
+                            && declaredStrictlyInside(declared.get(j), declared.get(i));
+                }
+                if (!outer) kept.add(instances.get(i));
+            }
+            if (kept.size() == 1) return kept.get(0);
+            if (kept.size() > 1) {
+                OverloadedFunction of = new OverloadedFunction(getFnName(), getWithin());
+                for (SingleFcn tf : kept) of.addOverload(tf);
                 of.finishInitializing();
                 return of;
             }
-            if (f != null) return f;
             return error(location, errorMsg("No matches for instantiation of overloaded function ",
                                             OverloadedFunction.this,
                                             " with ",
                                             Useful.listInParens(args)));
+        }
+    }
+
+    /**
+     * The static arguments args meet the bounds that the generic declaration
+     * g declares for its type parameters, in its header and in its own where
+     * clause, which bounds them as its header does (P-151), each bound read
+     * with g's static parameters at args.  A bound that cannot be evaluated,
+     * a symbolic argument and a where clause that introduces variables of its
+     * own are taken as met.
+     */
+    static private boolean boundsHold(GenericFunctionOrMethod g, List<FType> args, HasAt site) {
+        if (!(g instanceof FGenericFunction)) return true;
+        FGenericFunction gf = (FGenericFunction) g;
+        List<StaticParam> params = gf.getStaticParams();
+        if (params.size() != args.size() || FType.anyAreSymbolic(args)) return true;
+        try {
+            Environment env = gf.getEnv().extendAt(site);
+            EvalType.bindGenericParameters(params, args, env, site, gf.getFnDecl());
+            env.bless();
+            EvalType et = new EvalType(env);
+            for (int i = 0; i < params.size(); i++) {
+                StaticParam p = params.get(i);
+                if (!NodeUtil.isTypeParam(p)) continue;
+                for (Type b : p.getExtendsClause()) {
+                    if (!args.get(i).subtypeOf(et.evalType(b))) return false;
+                }
+            }
+            Option<WhereClause> where = gf.getWhere();
+            if (where.isNone() || !where.unwrap().getBindings().isEmpty()) return true;
+            for (WhereConstraint w : where.unwrap().getConstraints()) {
+                if (!(w instanceof WhereExtends)) continue;
+                WhereExtends we = (WhereExtends) w;
+                String n = NodeUtil.nameString(we.getName());
+                for (int i = 0; i < params.size(); i++) {
+                    if (!NodeUtil.isTypeParam(params.get(i)) || !NodeUtil.getName(params.get(i)).equals(n)) continue;
+                    for (BaseType st : we.getSupers()) {
+                        if (!args.get(i).subtypeOf(et.evalType(st))) return false;
+                    }
+                }
+            }
+        }
+        catch (FortressException ex) {
+            return true;
+        }
+        return true;
+    }
+
+    /** The domains of the two instances are equal. */
+    static private boolean sameInstanceDomain(SingleFcn f, SingleFcn g) {
+        try {
+            FType df = FTypeTuple.make(f.getDomain());
+            FType dg = FTypeTuple.make(g.getDomain());
+            return df.subtypeOf(dg) && dg.subtypeOf(df);
+        }
+        catch (FortressException ex) {
+            return false;
+        }
+    }
+
+    /**
+     * The declared domain of f lies strictly inside that of g, each an own
+     * generic, whose declared domain is read over its own instances, or a
+     * declaration without static parameters (declaredInside).
+     */
+    static private boolean declaredStrictlyInside(SingleFcn f, SingleFcn g) {
+        if (!(ownGeneric(f) || !(f instanceof GenericFunctionOrMethod))
+            || !(ownGeneric(g) || !(g instanceof GenericFunctionOrMethod))) return false;
+        List<FType> df = f.getNormalizedDomain();
+        List<FType> dg = g.getNormalizedDomain();
+        if (hasRest(df) || hasRest(dg) || df.size() != dg.size()) return false;
+        try {
+            return declaredInside(df, g, dg) && !declaredInside(dg, f, df);
+        }
+        catch (FortressException ex) {
+            return false;
         }
     }
 
