@@ -813,6 +813,9 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
      * own generic and a functional method of a generic trait, without static
      * parameters of its own, is read as two own generics are, the trait's
      * static parameters standing for the method's own (traitMethodPairValid).
+     * A pair of two generic traits' functional methods, neither with static
+     * parameters of its own, is read as two own generics are, each trait's
+     * static parameters standing for the method's own.
      * A pair of two generic dotted methods' symbolic instances is read as two
      * own generics are, each with its receiver (methodPairValid).
      * The reading names the rule that refuses the pair, or says that the
@@ -827,6 +830,7 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
         }
         if (ownGeneric(f1) && traitMethod(f2)) return traitMethodPairValid(o1, o2, all, false);
         if (ownGeneric(f2) && traitMethod(f1)) return traitMethodPairValid(o2, o1, all, true);
+        if (traitMethod(f1) && traitMethod(f2)) return genericPairValid(o1, o2, all);
         Overload gen;
         Overload plain;
         if (ownGeneric(f1) && !(f2 instanceof GenericFunctionOrMethod)) {

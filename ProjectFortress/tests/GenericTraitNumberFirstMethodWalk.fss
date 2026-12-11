@@ -1,0 +1,30 @@
+component GenericTraitNumberFirstMethodWalk
+export Executable
+
+(* Under walk, a generic trait's functional method with the element first loads beside a self-typed trait's own method of its name, the two excluding at their second parameters, since the trait excludes every ring and an element's group parameter is the element itself (advanced/overloading.tex, "Declarations with Static Parameters"). *)
+
+trait AnyRing end
+trait Grp[\G extends Grp[\G\]\]
+    plus(self, other: G): G
+end
+trait Ring[\R extends Ring[\R\]\] extends { Grp[\R\], AnyRing } end
+object Num(n: ZZ32) extends Ring[\Num\]
+    plus(self, other: Num): Num = Num(n + other.n)
+end
+
+trait Vc[\T extends Ring[\T\]\] extends Grp[\Vc[\T\]\] excludes { AnyRing }
+    getter x(): T
+    plus(self, v: Vc[\T\]): Vc[\T\] = V[\T\](plus(self.x, v.x))
+    plus(other: T, self): Vc[\T\] = V[\T\](plus(other, self.x))
+end
+object V[\T extends Ring[\T\]\](x0: T) extends Vc[\T\]
+    getter x(): T = x0
+end
+
+run(): () = do
+    v = V[\Num\](Num(4))
+    assert(plus(Num(1), v).x.n, 5, "an element plus a Vc, the element first")
+    assert(plus(v, v).x.n, 8, "a Vc plus a Vc")
+  end
+
+end
