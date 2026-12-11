@@ -1,0 +1,544 @@
+<!-- The record sweep of 2026-12-11: the record-landing workflow's new contradiction check (d8869e320a) run once over all of FACTS and POSITIONS at 879ce89324, step 3 of "The consolidation tools", with the candidates it found, the four FACTS entries rewritten, the entries judged sound, the conflicts left open and one POSITIONS sentence proposed. -->
+
+# The record sweep of 2026-12-11
+
+This is step 3 of `.claude/skills/coordinator/references/record.md`, "The consolidation tools", for the check that `d8869e320a` added to the record-landing workflow (`contradicted-entries-2026-12-11.md` beside this file): the corrected evidence and sort, run once over the whole record, not only over one landing's entries. The base is `879ce89324`.
+
+## 1. The answer
+
+- **Candidates: 452**, on 347 distinct entries of the 494 (381 FACTS, 113 POSITIONS):
+  - 71 entries with a sentence that says that something is not measured, not run, not tested or has no share: 13 of them beside a figure of an entry or row that they name, 58 with no figure beside them;
+  - 309 pairs of an entry and an entry that it names or that names it, on the same subject;
+  - 63 citations of a closed row by an entry;
+  - 9 citations of an open row whose claim changed after the entry's line was last written.
+- **Made false or stale, and rewritten: 4 FACTS entries**, F-340 first:
+  - F-340: a place with no JVM constant is filled before `run()` only where its type names no type parameter (section 3).
+  - F-348: the same scope for its root task and the first output; found beside F-340 by a search of FACTS's text, outside the candidate lists (section 3).
+  - F-487: "no compiled run was measured" was stale against F-491's runs (section 4).
+  - F-41: "The library's `DOT` was not run compiled" was stale: C4's compiled step runs it (section 4).
+- **Judged sound: 447 candidates**, one line each in section 7.
+- **Unsettled: 1.** P-44's clause that walk refuses the library at load with `AnyIntegral`'s `where` clause, beside R-804 closed. Only a run settles it (section 5).
+- **POSITIONS: 1 sentence proposed**, in P-44, for the coordinator to bring to the curator (section 5). POSITIONS is unchanged.
+
+## 2. How the candidates were found
+
+`evidence.py` takes only a landing's range, so a driver beside this report, `record-sweep-2026-12-11.py`, lifts the script's own functions and patterns out of its source by name (`sentences_at`, `rows_named`, `entries_named`, `names_of`, `spans_of`, `terms_of`, `NOT_MEASURED`, `FIGURE`, `SPAN`, `COMMON`) and runs them with every entry and every row counted as changed:
+
+    python3 explorations/coordinator/tools/record-landing/evidence/record-sweep-2026-12-11.py --rev 879ce89324 OUT.md
+    wrote OUT.md: part 1 13 with figures, 58 bare; part 2 309 pairs, 63 closed-row citations, 9 open rows changed since
+
+What it widens beyond the landing's parts:
+
+- **Part 1**, the claims of no measurement. The pattern is `NOT_MEASURED` with "not run", "not tested", "untested" and "no share" added, as the task asks. Beside each claim stand the sentences with a figure of each entry and row that its entry names. For a closed row, it also gives the row's claim before its close, from its "closed by" block in `explorations/fortress-gap-ledger-history.md`, because the close moves the figures there. That is the R-641 case of F-358. The claims with no figure beside them are listed too (1b).
+- **Part 2**, the linked entries on the same subject. Each pair of an entry and an entry that it names counts once. The pair is kept where the two share terms by the rule of `evidence.py`'s `shared()`: two terms, one row, or one term that at most three entries hold. A term is a code span of four characters or more, or a row number. A term that more than 15 entries hold is left out. The pass reads `facts-extract.sh 'F-N+'` from both sides.
+- **2b** lists each entry that names a closed row. **2c** lists each entry that names an open row whose claim changed after the entry was last written: `git blame` gives the commit of the entry's line, and the driver compares the row's claim in the ledger at that commit with its claim now.
+
+The driver writes only its output file, and this sweep ran no program. Every verdict below comes from reading the record, the cited reports and the source.
+
+## 3. F-340 and F-348: the place's fill, settled by F-347
+
+- **The conflict.** F-340 said: "A place whose value is no JVM constant is filled before `run()` (F-347), so a coercion that raises stops the program before `run()`." F-347, which it names, says that a place whose type names a type parameter is "filled once, at the place's first evaluation, by a synchronized method of that class". R-957's fix, in `1232ddc856`, built that.
+- **The source.** `compile-ladder/rung-compiled-transaction-numerals/REPORT.md`, "R-957: a numeral's one value at a place whose type names a type parameter (`93a553b609`)": "The field is filled at the first evaluation, not in a static initializer, because the classes that hold such places ... write their initializers elsewhere."
+- **The scope of F-340's test.** `compiler_tests/NumeralCoercionRaisesCompiled.fss` raises in the coercion of `object Odd`, a type with no type parameter, and checks `run_err_contains=NumeralCoercionRaisesCompiled.<clinit>`. So the test holds the old sentence only for such a place. No test raises at a place whose type names a type parameter: `NumeralGenericPlaceCompiled` checks that the place holds one value for each instance.
+- **F-340, rewritten.** The sentence is now: "A place whose value is no JVM constant and whose type names no type parameter is filled before `run()`, so a coercion that raises there stops the program before `run()`; a place whose type names a type parameter is filled at its first evaluation (F-347, the place's one value), so a coercion that raises there raises at that evaluation, read in the code, which no test runs." Question 2 keeps it: a worker who writes a test of a raising coercion at a generic place would otherwise expect the stop before `run()`. Question 4 keeps the evidence's kind.
+- **F-348, found by the same claim.** A search of FACTS's text for "before `run`" and "first output" found that F-348 states the same thing: "So a numeral's place is filled inside a task with no transaction, and the coercion's side effects come before the program's first output." F-347 names F-348, but the two share no term by part 2's rule, so the lists missed the pair. The sentence is now: "So a numeral's place whose type names no type parameter is filled inside a task with no transaction, and the coercion's side effects come before the program's first output; a place whose type names a type parameter is filled at its first evaluation instead (F-347, the place's one value)." Question 2 keeps it: a generic place's side effects can come after output, and inside a transaction.
+- **The other texts.** P-176 already states the generic place's fill at its first evaluation. The skill's `references/compiler.md:97` already bounds the static initializer to the non-generic place. No PLAN line or review-queue item restates the claim.
+
+## 4. F-487 and F-41: compiled runs that the entries did not know
+
+- **F-487.** Its limits said "no compiled run was measured" of C4 and the APL program in decision D's sized form. F-491 records runs of those programs compiled against the one library, on `8f138278c7` and `f3a61e53ab`. `8f138278c7` holds the sized C4 of `5c15ef575c` (`git merge-base --is-ancestor 5c15ef575c 8f138278c7`; `MicroGptFlat.fss:37` there declares `object Gpt[\nat nEmbd, ...\]`). C4 passes its loader and corpus checks there and stops in its first step at R-1435. The APL program stops at its link (R-1063) (`perf-probes/microgpt-compiled/REPORT.md`, "2. The walls met on `8f138278c7`"). The limit now reads: "compiled, C4 stops in its first step and the APL program at its link (F-491, the programs' compiled walls)." Question 2 keeps it.
+- **F-41.** It said: "The library's `DOT` was not run compiled; by reading, the matrix product's shared inner size takes the same check." C4's `rmsn[\nat s\](x: Vector[\RR64,s\]) = x / SQRT (epsilon + (x DOT x) / |x|)` (`explorations/run-c4/src/MicroGptFlat.fss:24`) applies the library's `opr DOT[\T, nat n\](me: Vector[\T,n\], other: Vector[\T,n\])` (`Library/FortressLibrary.fss:2883-2884`). The vocabulary `FlatArrays.fss` declares no `DOT`. The step calls `rows(rmsn, x)` at line 50, before the wall at line 52 that F-491 names. With the probe's vocabulary patch, which leaves `DOT` alone (`c4-r1435-hack.patch`), the quick check passes 7 of 7 against the goldens. The sentence now reads: "The library's `DOT` of two vectors runs compiled at one size, 16, in C4's `rmsn` (`explorations/run-c4/src/MicroGptFlat.fss:24`), which C4's compiled step runs before its wall (F-491, the programs' compiled walls), but no compiled run gives it two sizes that differ: inferred from that run and the program's source. By reading, the matrix product's shared inner size takes the same check." Question 2 keeps it: the case that no run covers is the mismatch, not `DOT` itself.
+- **F-451, judged sound after a check.** It says that the library's `scale` "is not run at a vector sized by a generic object's parameters". The compiled runs give Adam's `beta1 m` vectors of the literal size 4192 (`MicroGptFlatQuick.fss:35`, `perf-probes/microgpt-compiled/C4Steps.fss:21`), through `adam`'s own size `np`. Only `Gpt.train` sizes them from `Gpt`'s parameters (`MicroGptFlat.fss:69-71`), and F-491 records that the five-step training was not run compiled. So the limit stands.
+
+## 5. Unsettled, and the POSITIONS sentence proposed
+
+- **P-44, walk's load of the library with the `where` clause.** P-44 says: "The `where` form is built (P-151), but neither path takes this clause yet: the front end of both paths refuses it on a trait that declares a coercion (R-831), and walk refuses the library at load with it (R-804)." R-804 is closed (fixed `c41c3d2b0`). Its claim before the close, in the ledger's history, gave the cause of the refusal: walk proved `Number` and `AdditiveGroup[\T'\]` exclusive by reading `Number`'s `comprises` down to non-extensible types, so with `Integral[\I\]` listed it "would refuse them". Since then the fix has changed walk's reading (F-318), and `Number`'s clause is gone (F-324, P-160). So the sentence rests on a closed row. No run shows whether walk refuses the library with the clause now. The front end refuses the clause first (R-831), so a run needs a patch past R-831, as the `AnyIntegral` probe had (F-62). Review-queue item 284 already records the measurement that R-804's fix makes due, as a worker's probe.
+  - Old sentence: "The `where` form is built (P-151), but neither path takes this clause yet: the front end of both paths refuses it on a trait that declares a coercion (R-831), and walk refuses the library at load with it (R-804)."
+  - Proposed: "The `where` form is built (P-151), but neither path takes this clause yet: the front end of both paths refuses it on a trait that declares a coercion (R-831)."
+  - It is the fewest words, under the curator's rule of 2026-10-31. Whether walk loads the library with the clause is the probe's question. P-44's decision does not change.
+
+No other conflict needs a run or a decision.
+
+## 6. Limits
+
+- Part 2's subject rule misses a linked pair that shares no code span or row. F-347 and F-348 were such a pair, and a text search found F-348. Other such pairs were reached only through the part 1 and 2b lists and through each pair's sentences.
+- Of the 580 citations of open rows, the sweep read only those whose claim moved after the entry was last written (2c). A citation whose claim has not moved since the entry was written cannot be made false by a later landing.
+- Part 1's widened pattern also matches behaviours, such as "the run failed" and "does not run under walk". Each was judged as a behaviour.
+- PLAN, the review queue and the skill were searched only for the four changed claims (section 3; PLAN.md:107 cites F-487 without its limit).
+
+## 7. Each candidate judged
+
+### 7.1 The claims of no measurement beside a figure (13)
+
+- F-12: sound: corrected on 2026-12-11 (`9f5ddbc478`); "no other share" is of `bench1t`'s loop, and F-460's and F-11's figures are of other costs or are the share it states.
+- F-18: sound: the A4 loader is not built; F-11 and F-129 measure other costs.
+- F-20: sound: `T[n]`'s unification (R-23) and R-214's `Vector[\RR64,s\]` are different forms, and the entry states both.
+- F-302: sound: the depth of the value-object form is a cost that F-11 does not measure.
+- F-350: sound: F-489 measures the fork/join code, "though nothing forks at one thread", which agrees; F-356 is the matrix product, which the entry names apart.
+- F-357: sound: F-355 times the Java baseline, not a Fortress run of the parser.
+- F-358: sound: corrected on 2026-12-11 (`9f5ddbc478`); it names where the check was measured.
+- F-36: sound: F-129's figure is a size's lookup, not a `dim`, `unit` or `opr` argument.
+- F-65: sound: F-235 and F-240 time the memo on; the time with it off is a different measurement.
+- F-450: sound: its limits are the probe's copy's, and F-491's compiled runs are of C4 itself, a different program.
+- F-487: **stale**: F-491 ran C4 and the APL program compiled on `8f138278c7`, past decision D (section 4).
+- F-141: sound: R-612 is another case than the one read in the code.
+- P-41: sound: a decision; F-129's figure is of a size's descriptor, not of an operator argument.
+
+### 7.2 The claims of no measurement, run, test or share with no figure beside them (58)
+
+- F-21: sound: a behaviour, "measured" naming its evidence.
+- F-269: sound: the probe's refusal is bounded to before R-341's fix.
+- F-291: sound: R-339, R-470 and R-1056 are open.
+- F-449: sound: a behaviour, the run that failed.
+- F-466: sound: read in the code; R-353 is open.
+- F-467: sound: read in the code.
+- F-37: sound: R-340 is open and its shape not run since.
+- F-39: sound: "no reader at run time" is its Detail's section title, no claim of no run.
+- F-41: **stale**: C4's compiled step runs the library's `DOT` (section 4).
+- F-43: sound: a limit of its own evidence, which nothing that it names runs or measures.
+- F-45: sound: a behaviour of a probe's patched copy that never landed, not a claim of no run.
+- F-46: sound: the same, a probe's patched copy.
+- F-47: sound: R-331 is open; R-389 is cited as a fix.
+- F-53: sound: a rule of the count stage, not a claim of no run.
+- F-57: sound: a limit of its own evidence, which nothing that it names runs or measures.
+- F-63: sound: read in the code; R-1348 is contested.
+- F-71: sound: R-1128's fix is cited as such.
+- F-85: sound: its tests run the fused branch, as it says.
+- F-92: sound: a limit of its own evidence, which nothing that it names runs or measures.
+- F-242: sound: a limit of its own evidence, which nothing that it names runs or measures.
+- F-250: sound: a rule of its test.
+- F-268: sound: its limits; R-1300 and R-1426 are cited as fixed.
+- F-282: sound: read in the code (`ExportChecker.returnBelowAtInstance`); R-1332 and R-1333 are cited as fixed.
+- F-376: sound: R-307 and R-1367 are open.
+- F-409: sound: R-1244 is contested, its programs refused before any class.
+- F-444: sound: R-1332 and R-1333 are the generic cover's fixed rows, and the arm at the cover is another case.
+- F-452: sound: the limit is the test's write; F-456 is the call at an opened size.
+- F-479: sound: the probe was not run again.
+- F-491: sound: the microGPT probe's 300-step runs are of patched forms through drivers, and the entry's limit is the programs as written.
+- F-496: sound: the limit of its own sample.
+- F-97: sound: "never against an earlier run" is a rule of the check, no claim of no run.
+- F-111: sound: a limit of its own evidence, which nothing that it names runs or measures.
+- F-114: sound: a limit of its own evidence, which nothing that it names runs or measures.
+- F-203: sound: a behaviour of `env.sh`.
+- F-234: sound: the limit of its own measurement.
+- F-354: sound: R-996 is cited as fixed, and no run compares builds since.
+- F-118: sound: which numerals reach the fallback is not measured; F-340, F-341, F-342 and F-347 state other places.
+- F-128: sound: the varargs element is read in the code, and R-387 is the measured case.
+- F-129: sound: F-489's 16 % is the opened size's instance lookup (F-456, R-1460), not the classes, bytes or loop costs of the descriptors.
+- F-134: sound: R-498 and R-1067 are open.
+- F-136: sound: its own limit; F-45 is cited for the parameters.
+- F-137: sound: read in the code; the rows named are other cases.
+- F-144: sound: R-665 is open.
+- F-340: **made false** by F-347 (section 3).
+- F-367: sound: a behaviour under walk (R-1020, open).
+- F-373: sound: a behaviour at one thread.
+- F-377: sound: R-1070 is open.
+- F-385: sound: read in the code.
+- F-437: sound: R-1255 is open.
+- F-451: sound: the compiled runs give Adam's `scale` vectors sized 4192 by a literal (`MicroGptFlatQuick.fss:35`, `C4Steps.fss:21`), through `adam`'s own size, not by `Gpt`'s parameters; `Gpt.train`, which sizes them so, was not run compiled (F-491).
+- F-468: sound: read in the code.
+- F-472: sound: R-1409 is open.
+- F-151: sound: no entry named measures the scalar `T` against `String`.
+- F-154: sound: a behaviour, R-254's stop.
+- F-155: sound: the probe's refusal is bounded to before R-341's fix (F-269).
+- F-229: sound: R-729 is contested.
+- F-183: sound: F-460's `TxArray` loop over a `ZZ32Vector` is a probe, not a gated test.
+- P-84: sound: the A4 loader is unmeasured (F-18).
+
+### 7.3 The linked pairs on the same subject (309), with the terms they share
+
+- F-9 / P-12 (`FORTRESS_LIBRARY=one`, `fortress typecheck`): agree.
+- F-11 / F-302 (`perf-probes/helper-calls/REPORT.md`): agree.
+- F-11 / F-358 (`double[]`, `one_library_tests/OneLibraryDot.test`): agree; F-358 corrected on 2026-12-11 (`9f5ddbc478`).
+- F-12 / F-460 (`TxScalar`, `perf-probes/transactions/REPORT.md`): agree; F-12 corrected on 2026-12-11 (`9f5ddbc478`).
+- F-11 / F-18 (`double[]`, `javap`): agree.
+- F-18 / F-333 (`PrimitiveArray`, `double[]`): agree.
+- F-20 / F-140 (R-387, `compile-ladder/rung-size-range/REPORT.md`): agree on R-387.
+- F-21 / P-90 (`Nothing[\T\]`, `Nothing`): agree.
+- F-24 / F-336 (`LibraryNames`, `catch`): agree.
+- F-24 / F-312 (`DivisionByZero`, `LibraryNames`): agree.
+- F-27 / P-45 (R-539): agree.
+- F-27 / F-250 (`f(x: B): ZZ32`, `f[\T\](x: T): ZZ32 where { T extends A }`): agree.
+- F-27 / F-252 (R-539): agree.
+- F-29 / F-171 (R-487): agree on R-487.
+- F-301 / F-388 (`make`): agree.
+- F-350 / P-175 (`CodeGen.genParallelExprs`, `ParallelismAnalyzer`): agree.
+- F-351 / F-401 (`BaseTask.leaveTransaction`, `LabelExit`, `atomic`): agree.
+- F-395 / F-472 (`Boolean`, `Char`): agree.
+- F-335 / F-418 (R-82, `FailCalled`, `Thread`, ...): agree.
+- F-488 / F-489 (`8f138278c7`, `perf-probes/microgpt-compiled/REPORT.md`): agree.
+- F-488 / F-491 (R-1435, R-1436, `8f138278c7`, ...): agree on the walls and the patch.
+- F-460 / F-489 (`BaseTask.inATransaction()`): agree: F-489 measures the check that F-460 leaves.
+- F-489 / F-491 (`8f138278c7`, `f3a61e53ab`, `perf-probes/microgpt-compiled/REPORT.md`): agree.
+- F-32 / F-298 (`Reflect`, `builtinPrimitive`): agree.
+- F-32 / F-299 (`arrayOps`, `builtinPrimitive`, `runtime`): agree.
+- F-32 / F-332 (`JavaBufferedWriter`, `Writer`, `fileOps`, ...): agree.
+- F-32 / F-314 (`nanoTime`): agree.
+- F-32 / P-170 (`System`, `args`, `getProgramArgsPrim`): agree.
+- F-32 / F-337 (`programArgs`): agree.
+- F-32 / F-333 (`NativeArray`, `arrayOps`): agree.
+- F-32 / F-335 (`Thread`, `abort`, `builtinPrimitive`, ...): agree.
+- F-34 / F-396 (`FORTRESS_LIBRARY=one`, `OneLibraryJUTest`, `one_library_tests/OneLibraryComponents.test`): agree.
+- F-36 / F-67 (`bool`, `unit`): agree.
+- F-36 / F-129 (`RTTIsize.of`): agree.
+- F-47 / F-167 (R-331, `Nothing[\String\]`): agree.
+- F-49 / F-158 (`fill`, `tabulate`): agree.
+- F-50 / F-174 (R-537): agree.
+- F-50 / F-69 (R-400): agree.
+- F-51 / F-137 (`tests/InferCoercionRungK.fss`): agree.
+- F-53 / F-288 (`CovariantCollection`, `List`, `OneShotFlag`): agree.
+- F-53 / F-334 (`#crash none`, `value object Char`): agree.
+- F-53 / P-39 (`expectedCheckerCrash`): agree.
+- F-58 / P-156 (`I extends Index`): agree.
+- F-58 / F-478 (`FlatArrays2`, `compile-ladder/rung-model-vocabularies-checker/REPORT.md`): agree.
+- F-58 / F-450 (`adam`, `sites.py`): agree; F-450's limits bound to the probe's copy, not C4.
+- F-58 / F-366 (`1.0 s`): agree.
+- F-59 / P-78 (R-436, `PROD`, `SUM e`, ...): agree.
+- F-59 / F-364 (`InferBigOperatorUnwritten`, `PROD`, `compiler_tests/InferBigOperatorSelfBound`): agree.
+- F-60 / P-78 (`BIG MAX`, `BIG MIN`, `EmptyReduction`): agree.
+- F-62 / P-44 (R-831, `AnyIntegral`, `Integral[\I\]`, ...): agree on the clause kept as a comment; P-44's walk clause is listed apart (section 5).
+- F-62 / F-72 (`compile-ladder/rung-comprises-checker/REPORT.md`): agree.
+- F-62 / F-171 (`comprises Integral[\I\] where [\I\]`): agree.
+- F-63 / F-286 (`List`, `abstract`, `splitWithOffsets`, ...): agree.
+- F-63 / F-64 (`compile-ladder/rung-library-defects/REPORT.md`): agree.
+- F-67 / F-342 (`compile-ladder/rung-numeral-checker/REPORT.md`, `getType`, `scala_src/typechecker/staticenv/KindEnv.scala`): agree.
+- F-48 / F-67 (R-406): agree.
+- F-67 / P-40 (R-406): agree.
+- F-69 / P-40 (R-400): agree.
+- F-72 / P-44 (R-487): agree.
+- F-73 / F-78 (R-507, `fn x => x`): agree.
+- F-73 / P-49 (`u: NN32`): agree.
+- F-73 / F-380 (`compile-ladder/rung-checker-numeral-places/REPORT.md`, `compile-ladder/rung-checker-numerals-meeting/REPORT.md`, `impls/Functionals.scala`, ...): agree.
+- F-75 / F-119 (`compile-ladder/rung-library-scalar-float/REPORT.md`): agree.
+- F-75 / F-376 (`OverloadReturnObjectDomain`, `compile-ladder/rung-return-rule-object/REPORT.md`): agree.
+- F-75 / F-174 (R-1048): agree.
+- F-79 / F-341 (`NaturalNumeral`, `NumeralOwnTypeWalk.fss`, `RadixPointNumeral`, ...): agree.
+- F-79 / P-174 (`NaturalNumeral`, `Numeral`, `RadixPointNumeral`): agree.
+- F-80 / F-223 (`XXXNoDuplicatesRuleAbstract`, `compile-ladder/rung-checker-abstract-callsite/REPORT.md`): agree.
+- F-43 / F-80 (`compile-ladder/rung-overloading-checker/REPORT.md`): agree.
+- F-82 / F-89 (`tests/RangeDeclarations.fss`): agree.
+- F-82 / F-278 (`Index`, `Indexed`): agree.
+- F-83 / F-286 (`CatString`, `SubString`, `abstract`, ...): agree.
+- F-83 / F-259 (`opr ||(a:FlatString, self)`): agree.
+- F-83 / P-53 (`Just(c)`, `Maybe[\Char\]`, `left`, ...): agree.
+- F-84 / P-48 (`Bottom`, `List`, `builtinPrimitive`, ...): agree.
+- F-85 / F-264 (`__builtinFactory1`): agree.
+- F-86 / F-390 (`ImmutableArray[\T, ZZ32\]`): agree.
+- F-87 / P-50 (`exit`, `label`): agree.
+- F-88 / F-442 (`compile-ladder/rung-checker-overriding-export/REPORT.md`, `override`, `scala_src/typechecker/OverloadingChecker.scala`): agree.
+- F-88 / F-400 (`compile-ladder/rung-override-compiled/REPORT.md`, `override`): agree.
+- F-89 / F-455 (`atMost`, `compile-ladder/rung-compiled-transaction-numerals/REPORT.md`, `every`): agree.
+- F-90 / F-264 (`__immutableFactory1`, `replica`): agree.
+- F-91 / P-52 (`narrowToRange`): agree.
+- F-221 / F-364 (`InferBigOperatorExpectedType`): agree.
+- F-225 / P-146 (`C[\X\] & X`, `C[\X\]`, `Integral`, ...): agree.
+- F-225 / F-277 (`C[\X\] & X`, `compile-ladder/rung-self-type-exclusion/REPORT.md`): agree.
+- F-232 / F-370 (`ApiTypeExtractor`): agree.
+- F-231 / F-236 (`WalkerJUTest`, `Walker`): agree.
+- F-242 / F-433 (`tests/DottedStaticArgsPlainBesideGenericWalk.fss`): agree.
+- F-242 / P-151 (`distribute`): agree.
+- F-250 / F-256 (R-470): agree.
+- F-251 / P-151 (`AnyList`, `List`, `addLeft`, ...): agree.
+- F-88 / F-255 (`STypesUtil.providedAndOverridden`, `compile-ladder/rung-checker-overriding-export/REPORT.md`, `override`): agree.
+- F-266 / F-370 (R-1032, R-405): agree.
+- F-266 / F-469 (R-405): agree.
+- F-249 / F-276 (`compile-ladder/rung-symbolic-library/REPORT.md`, `tests/StringConcatenationFamiliesWalk.fss`): agree.
+- F-277 / P-157 (`AdditiveGroup`, `C[\X\] & X`): agree.
+- F-282 / F-297 (`ExportAbstractGetterField`, `ExportAbstractMemberBodyless`, `ExportAbstractMemberDefined`, ...): agree.
+- F-282 / F-444 (R-1332, R-1333, `compile-ladder/plan-39/probes/owed-rows/REPORT.md`, ...): agree.
+- F-282 / F-286 (`ExportVarObjectParameter`, `abstract`, `compile-ladder/rung-export-align/REPORT.md`, ...): agree.
+- F-53 / F-286 (`CovariantCollection`, `List`): agree.
+- F-290 / F-321 (`System`, `compile-ladder/rung-system-natives/REPORT.md`): agree.
+- F-290 / F-475 (`FileSupport`, `File`): agree.
+- F-288 / F-290 (`CovariantCollection`, `OneShotFlag`, `reviews/batch-28-review.md`): agree.
+- F-293 / P-37 (`CompilerSystem`): agree.
+- F-111 / F-296 (`Shell.useCompilerLibraries()`, `compile-ladder/rung-bound-any/REPORT.md`, `compile`): agree.
+- F-298 / P-58 (`Reflect`, `builtinPrimitive`, `import java`): agree.
+- F-180 / F-298 (R-845, `builtinPrimitive`, `import java`): agree.
+- F-298 / F-308 (`Char`, `builtinPrimitive`): agree.
+- F-299 / F-328 (`OWN_OPERATIONS`, `equality.sEquiv`, `interpreter/glue/NativeApp.java`, ...): agree.
+- F-299 / F-335 (`OWN_OPERATIONS`, `builtinPrimitive`, `interpreter/glue/NativeApp.java`, ...): agree.
+- F-306 / F-312 (`compile-ladder/rung-natives-integers/REPORT.md`): agree.
+- F-306 / F-314 (`CHOOSE`, `simpleArbitraryPrecisionArith`, `simpleIntArith`, ...): agree.
+- F-311 / P-165 (`asRR64`, `x.asRR64`): agree.
+- F-308 / F-312 (`compile-ladder/rung-natives-hard/REPORT.md`): agree.
+- F-315 / F-468 (`ForbiddenException`, `catch`, `finally`, ...): agree.
+- F-321 / F-337 (`compile-ladder/rung-system-natives/REPORT.md`, `programArgs`, `systemOps.getArgs`): agree.
+- F-323 / P-165 (`asRR64`, `atan2`, `printThreadInfo`, ...): agree.
+- F-323 / P-162 (`AnyIntegral`, `asString`, `atan2`, ...): agree.
+- F-323 / F-420 (`Char`, `asString`): agree.
+- F-327 / P-69 (`LSHIFT`, `RSHIFT`, `shift`): agree.
+- F-328 / F-335 (`OWN_OPERATIONS`, `interpreter/glue/NativeApp.java`, `runtime`): agree.
+- F-332 / F-336 (`FileNotFoundException`, `IOFailure`, `catch`): agree.
+- F-335 / P-58 (`abort`, `builtinPrimitive`): agree.
+- F-335 / P-169 (R-82, `Thread`, `abort`, ...): agree.
+- F-336 / F-396 (`FJavaString`, `LibraryNames`, `OneLibraryRunHelperRaiseSingleton.test`, ...): agree.
+- F-338 / F-391 (`compile-ladder/rung-api-method-index/REPORT.md`): agree.
+- F-79 / F-342 (`NaturalNumeral`, `RadixPointNumeral`): agree.
+- F-342 / P-174 (`NaturalNumeral`, `RadixPointNumeral`): agree.
+- F-123 / F-344 (`Cell(3)`, `Cell[\String\]`, `Cell[\ZZ32\]`, ...): agree.
+- F-370 / F-469 (R-405, `ExportChecker.equalTypes`): agree.
+- F-136 / F-376 (`OverloadSet`, `bool`, `compiler_tests/DispatchMethodArmRungG`, ...): agree.
+- F-381 / F-396 (`FORTRESS_LIBRARY=one`, `OneLibraryRunHello.test`, `compile-ladder/rung-first-run-one-library/REPORT.md`): agree.
+- F-381 / F-390 (`FORTRESS_LIBRARY=one`, `compile-ladder/rung-first-run-one-library/REPORT.md`): agree.
+- F-388 / F-390 (`FORTRESS_LIBRARY=one`, `compile-ladder/rung-first-run-one-library/REPORT.md`): agree.
+- F-390 / F-396 (`FORTRESS_LIBRARY=one`, `compile-ladder/rung-first-run-one-library/REPORT.md`): agree.
+- F-390 / P-182 (`println(Any)`, `println`): agree.
+- F-325 / F-391 (`AsIfApiTraitCompiled.test`, `compile-ladder/rung-api-method-index/REPORT.md`): agree.
+- F-394 / F-442 (`XXXObjectExpressionDottedReturnType`, `XXXObjectExpressionGetterReturnType`, `compile-ladder/rung-checker-overriding-export/REPORT.md`): agree.
+- F-388 / F-396 (`FORTRESS_LIBRARY=one`, `LibraryNames`, `compile-ladder/rung-first-run-one-library/REPORT.md`): agree.
+- F-396 / F-443 (`FORTRESS_LIBRARY=one`, `compile-ladder/rung-compiled-one-library-walls/REPORT.md`, `s[2:]`): agree.
+- F-408 / F-444 (`CrossComponentCoveredTieSwapped`): agree.
+- F-377 / F-408 (`ComprisesSelfListedTypeCompiled`, `compile-ladder/rung-checker-most-specific/REPORT.md`): agree.
+- F-32 / F-427 (`natLineSeparator`): agree.
+- F-307 / F-428 (`Char`, `asExprString`, `codePoint`, ...): agree.
+- F-331 / F-428 (`asNN32`, `signed`): agree.
+- F-329 / F-428 (`Char`, `asExprString`): agree.
+- F-269 / F-429 (R-342): agree.
+- F-436 / F-455 (`compile-ladder/rung-compiled-generic-bridges/REPORT.md`, `compiler/codegen/CodeGen.java`, `laterSupertraitBridges`, ...): agree.
+- F-443 / F-490 (R-1435, R-1457, `compile-ladder/plan-41/probes/r1435/REPORT.md`, ...): agree on R-1435 and R-1457.
+- F-443 / F-474 (R-1436, R-1458, `compile-ladder/plan-41/probes/r1436/REPORT.md`): agree.
+- F-443 / F-491 (R-1435, R-1436, `compile-ladder/plan-41/probes/r1435/REPORT.md`, ...): agree on the walls.
+- F-366 / F-443 (R-1277, `AnyIntegral`): agree.
+- F-380 / F-448 (R-1452, `compile-ladder/rung-checker-numeral-places/REPORT.md`, `compile-ladder/rung-checker-numerals-meeting/REPORT.md`, ...): agree.
+- F-339 / F-448 (R-1452, `compile-ladder/rung-checker-numeral-places/REPORT.md`, `fortress typecheck`): agree.
+- F-448 / P-185 (`[[\RR64\] 1 2 3]`, `scala_src/typechecker/impls/Misc.scala`): agree.
+- F-452 / F-458 (`AssignmentAndSubscriptDesugarer`, `PreTypeCheckDesugarer`): agree.
+- F-452 / F-464 (`Index`, `tests/SubscriptAssignTupleIndexWalk.fss`): agree.
+- F-354 / F-455 (R-996, `compile-ladder/rung-compiled-lazyinit-bridges/REPORT.md`): agree.
+- F-143 / F-476 (`tests/OpenParameterListComprehensionWalk.fss`): agree.
+- F-429 / F-478 (R-1427, R-918): agree.
+- F-268 / F-481 (R-1300, R-1426, `compile-ladder/rung-compiled-lazyinit-bridges/REPORT.md`): agree.
+- F-58 / F-487 (R-1441, `AplMgSyntax.fsi:1:2`, `adam`, ...): agree on the checker's sites; F-487's compiled limit was stale against F-491, not F-58 (section 4).
+- F-490 / F-491 (R-1435, `compile-ladder/plan-41/probes/r1435/REPORT.md`, `f3a61e53ab`): agree.
+- F-474 / F-491 (R-1436, `Blocks`, `Gpt.step`, ...): agree on R-1436.
+- F-491 / F-492 (R-1063, `compile-ladder/plan-41/probes/apl-compiled/REPORT.md`, `f3a61e53ab`): agree on R-1063.
+- F-491 / F-493 (R-1063, R-1441, `compile-ladder/plan-41/probes/apl-compiled/REPORT.md`): agree on R-1063 and R-1441.
+- F-293 / F-496 (`CompilerSystem`, `compiler_tests/`, `other_compiler_tests/`): agree.
+- F-99 / F-203 (`JAVA_FLAGS`, `env.sh`, `explorations/coordinator/process-engineering/build-efficiency.md`): agree.
+- F-102 / F-383 (`.test`, `ProjectFortress/src/com/sun/fortress/tests/unit_tests/FileTests.java`, `load_`): agree.
+- F-102 / F-103 (`.test`, `tests-writing.md`): agree.
+- F-99 / F-107 (`JAVA_FLAGS`, `bin/run`, `build.xml`, ...): agree.
+- F-283 / P-79 (R-817, `DemoTests`, `trips.fss`): agree.
+- F-118 / F-340 (`compile-ladder/rung-static-numerals/REPORT.md`, `forIntLiteralExpr`): agree.
+- F-119 / F-264 (`Array`, `CastError`, `tabulate`): agree.
+- F-123 / F-342 (`compiler_tests/LiteralDefaultCompiled`): agree.
+- F-125 / P-69 (`LSHIFT`, `RSHIFT`, `shift(x, k)`, ...): agree.
+- F-129 / P-41 (`RTTIsize.of`, `Vec[\3\]`): agree.
+- F-129 / F-140 (`compiler_tests/SizeAsValueOverflowCompiled`): agree.
+- F-129 / F-183 (R-408, `ZZ32Vector`): agree on R-408; F-183's "no gated test" stands, the `TxArray` loop of F-460 being a probe.
+- F-48 / F-129 (R-414): agree.
+- F-129 / F-155 (R-416): agree.
+- F-79 / F-131 (`NaturalNumeral`, `Numeral`, `RadixPointNumeral`): agree.
+- F-131 / F-342 (`NaturalNumeral`, `RadixPointNumeral`): agree.
+- F-131 / F-341 (`NaturalNumeral`, `RadixPointNumeral`): agree.
+- F-131 / P-75 (R-575): agree.
+- F-132 / P-73 (R-523, R-524, R-525, ...): agree.
+- F-132 / P-161 (`narrow`, `signed`, `unsigned`, ...): agree.
+- F-132 / F-331 (`narrow`, `signed`, `unsigned`, ...): agree.
+- F-125 / F-132 (`LSHIFT`, `RSHIFT`, `walk`): agree.
+- F-141 / P-48 (R-587, R-591, R-612): agree.
+- F-141 / F-447 (`BoundingIntervals.joinPut`, `compile-ladder/rung-walk-evaluator-where/REPORT.md`): agree.
+- F-144 / F-228 (`compile-ladder/rung-walk-elements/REPORT.md`): agree.
+- F-145 / P-147 (R-665, R-725, R-728): agree.
+- F-146 / F-176 (R-767, `compile-ladder/rung-checker-four-rows/REPORT.md`): agree.
+- F-140 / F-146 (R-675): agree.
+- F-140 / F-222 (R-675): agree.
+- F-252 / F-318 (`domainsExcludeTogether`): agree.
+- F-252 / F-274 (`NoDuplicatesRuleSizeWalk`, `NoDuplicatesRuleWalk`, `compile-ladder/rung-walk-generic-pairs/REPORT.md`): agree.
+- F-252 / F-258 (R-787, `compile-ladder/rung-walk-overloading-getters/REPORT.md`, `domainsExcludeTogether`): agree.
+- F-252 / F-257 (R-539, `GenericBoundsNoMeetWalk`, `GenericOverloadInstancesApartWalk`, ...): agree.
+- F-253 / F-447 (`compile-ladder/rung-walk-trait-method-bounds/REPORT.md`): agree.
+- F-242 / F-253 (`distribute`): agree.
+- F-27 / F-257 (R-539): agree.
+- F-257 / F-435 (R-1270): agree.
+- F-257 / F-274 (`NoDuplicatesRuleSizeWalk`, `NoDuplicatesRuleWalk`): agree.
+- F-258 / F-277 (R-713, `OverloadingOracle.excludes`, `compiler_tests/ExclusionExcludingBoundsBox`, ...): agree.
+- F-263 / P-153 (R-441, R-523, `2.0^(-1)`, ...): agree.
+- F-270 / P-85 (`Array[\E,I\]`): agree.
+- F-270 / F-456 (R-1370): agree.
+- F-29 / F-270 (`compile-ladder/rung-size-expressions/REPORT.md`): agree.
+- F-274 / F-296 (`g(a: Any)`, `g[\T\](a: T)`): agree.
+- F-132 / F-316 (`CHOOSE`, `tests/PowChooseLcmRungE.fss`): agree.
+- F-324 / P-160 (`.fsi`, `AnyIntegral`, `asFloat`): agree.
+- F-324 / P-165 (`asFloat`, `asRR64`, `x.asRR64 = y`): agree.
+- F-329 / P-163 (`Char`, `asExprString`, `nativeHelpers/simpleChar.charToExprString`): agree.
+- F-340 / F-347 (`compile-ladder/rung-static-numerals/REPORT.md`, `compiler/codegen/CodeGen.java`): made false; settled in section 3.
+- F-341 / F-407 (`interpreter/evaluator/values/Numerals.java`): agree.
+- F-341 / F-366 (`case`, `h = 0.5`, `h: QQ = 1/2`, ...): agree.
+- F-366 / P-173 (R-1016, R-1017, `u = 0`): agree.
+- F-366 / P-46 (`false`, `u = 0`): agree.
+- F-365 / F-367 (R-1012, `rows(rmsn, x)`): agree; F-365's "no test compiles it" stands, the compiled microGPT runs being probes.
+- F-372 / P-47 (`StandardMinMax`, `StandardTotalOrder`): agree.
+- F-294 / F-372 (`Specification/basic/components/source-code.tex`, `abstract`): agree.
+- F-372 / F-399 (`FunctionalMethodMeetNarrowedSelfNotFirst`): agree.
+- F-373 / F-401 (`LabelException`, `LabelExit`, `atomic`, ...): agree.
+- F-373 / F-470 (`LabelException`, `catch`, `exit`, ...): agree.
+- F-373 / F-468 (`FException`, `catch`, `compile-ladder/rung-compiled-exits-tasks/REPORT.md`, ...): agree.
+- F-373 / P-50 (`exit`, `label`): agree.
+- F-374 / F-460 (`BaseTask.inATransaction()`, `atomic`): agree.
+- F-377 / F-406 (`ComprisesSelfAbstractFunctionalMethodCall`): agree.
+- F-378 / F-453 (`one_library_tests/OneLibraryRunMatrixRead`): agree.
+- F-380 / F-440 (`finally`, `scala_src/typechecker/impls/Misc.scala`): agree.
+- F-342 / F-380 (`XXXNumeralJoinBeyondRange.test`, `case`): agree.
+- F-388 / P-178 (`reviews/carriers-ways-2026-11-13.md`, `value object`): agree.
+- F-401 / F-466 (`Evaluator.forTryAtomicExpr`, `atomic`, `doItOnce`, ...): agree.
+- F-402 / P-174 (`opr ||`): agree.
+- F-405 / F-435 (R-1271, `compile-ladder/rung-walk-generic-method-load/REPORT.md`): agree.
+- F-407 / P-174 (R-1131, R-1132): agree.
+- F-403 / F-411 (`Boolean`, `compile-ladder/gate/suite-compiled.tsv`): agree.
+- F-382 / F-417 (R-1418, R-964, `name: Type`): agree.
+- F-437 / P-74 (`widens`): agree.
+- F-456 / F-477 (`array[\(ZZ32,String)\](m)`): agree.
+- F-464 / P-156 (`Index`, `m[i, j]`): agree.
+- F-401 / F-470 (`LabelException`, `catch`): agree.
+- F-151 / F-229 (`T extends { Number, MultiplicativeRing[\T\] }`, `Vector[\Number,n\]`, `array1`, ...): agree.
+- F-119 / F-151 (`MultiplicativeRing[\T\]`): agree.
+- F-155 / F-252 (R-416, `Array`, `compile-ladder/rung-walk-generic-pairs/REPORT.md`): agree.
+- F-155 / F-269 (R-341, `apl/mg/elemwise_nat_probe.fss`, `compile-ladder/rung-walk-generic-pairs/REPORT.md`): agree: both bound the refusal to before R-341's fix.
+- F-158 / P-89 (`fill`, `tabulate`): agree.
+- F-158 / F-264 (`fill`, `tabulate`, `tabulatedVector`): agree.
+- F-119 / F-317 (`Array`, `Library/FortressLibrary.fsi`): agree.
+- F-368 / P-185 (`Specification/basic/expressions/aggregate.tex`, `[[\RR64\] 1 2 3]`): agree.
+- F-368 / F-448 (R-1245, `[[\RR64\] 1 2 3]`, `k: ZZ32`, ...): agree.
+- F-368 / P-184 (`Specification/basic/expressions/aggregate.tex`): agree.
+- F-379 / P-178 (`BigNum`, `Float`, `Long`, ...): agree.
+- F-163 / P-96 (`Specification-1.0-frozen/`, `\note`, `fortress.1.0.pdf`): agree.
+- F-166 / P-25 (`Specification/`, `covariant`): agree.
+- F-166 / F-271 (`Documentation/Specification/`): agree.
+- F-168 / P-80 (`Specification/advanced-lib/numbers-advanced.tex`): agree.
+- F-173 / P-48 (R-587): agree.
+- F-174 / P-45 (R-1268, R-1269, R-1270, ...): agree.
+- F-176 / P-55 (`s0 s1`, `s1 s0`): agree.
+- F-273 / P-48 (R-538): agree.
+- F-319 / P-159 (`FloatingComparisonError`, `RationalComparisonError`, `Unordered`, ...): agree.
+- F-345 / P-174 (`NaturalNumeral`, `Numeral`): agree.
+- F-371 / F-469 (R-405, `Cons`, `Specification/basic/traits.tex`): agree.
+- F-180 / P-58 (`builtinPrimitive("…")`, `builtinPrimitive`, `import java`): agree.
+- F-181 / F-255 (R-774, R-781): agree.
+- F-184 / P-90 (R-331, `Nothing`): agree.
+- P-9 / P-87 (`FlatArrays.fss`): agree.
+- P-9 / P-10 (`explorations/apl/mg/MicroGptApl.fss`): agree.
+- F-165 / P-19 (`8fe1daa8f`, `FTypeArrayList`, `TreeSet`, ...): agree.
+- P-25 / P-97 (`Documentation/Specification/Prose/Language/types.tick`, `Specification/basic/types-vals-vars.tex`, `covariant`): agree.
+- F-350 / P-186 (`FORTRESS_LOOP_CHUNK`, `compile-ladder/plan-41/probes/prelude-harvest/REPORT.md`, `grainSize`): agree on the grain and the chunk.
+- F-313 / P-38 (R-348): agree.
+- P-46 / P-173 (`u = 0`, `u: NN32 = 0`): agree.
+- P-54 / P-68 (`ceiling`, `floor`, `round`, ...): agree.
+- F-32 / P-58 (`Reflect`, `abort`, `builtinPrimitive("…")`, ...): agree.
+- P-58 / P-167 (`SEQV`, `builtinPrimitive("…")`, `builtinPrimitive`, ...): agree.
+- P-58 / P-169 (`abort`, `builtinPrimitive("…")`, `builtinPrimitive`): agree.
+- P-44 / P-146 (`AnyIntegral`, `Integral`): agree.
+- F-181 / P-151 (R-774): agree.
+- P-45 / P-152 (R-787, R-788): agree.
+- P-151 / P-154 (R-774, `List`): agree.
+- P-155 / P-156 (`Specification/appendices/future.tex:186-207`): agree.
+- P-44 / P-160 (R-804, `AnyIntegral`): P-160 agrees with R-804 closed; P-44's clause is listed apart (section 5).
+- P-58 / P-162 (`SEQV`, `builtinPrimitive("…")`, `ilkName`): agree.
+- P-162 / P-167 (`SEQV`, `asString`, `builtinPrimitive("…")`, ...): agree.
+- F-332 / P-164 (`BufferedWriter`, `FileReadStream`, `FileWriteStream`, ...): agree.
+- F-335 / P-167 (`builtinPrimitive`, `interpreter/glue/NativeApp.java`): agree.
+- P-167 / P-169 (`builtinPrimitive("…")`, `builtinPrimitive`): agree.
+- P-91 / P-167 (R-321, `asString`): agree.
+- P-167 / P-168 (`SEQV`, `equality.sEquiv`, `reviews/any-carrier-2026-11-06.md`): agree.
+- F-333 / P-169 (`AtomicArray`, `Object[]`, `PrimImmutableArray`, ...): agree.
+- P-169 / P-174 (`FloatLiteral`, `IntLiteral`): agree.
+- F-321 / P-170 (`System`, `args`, `systemOps`): agree.
+- F-337 / P-170 (`MainWrapper`): agree.
+- P-169 / P-170 (`args`, `coordinator/CLIMB-BATCH-28.md`): agree.
+- P-76 / P-174 (`IntLiteral`, `NaturalNumeral`): agree.
+- F-364 / P-78 (`BIG MAX`, `BIG MIN`, `PROD`): agree.
+- P-161 / P-165 (`asZZ32`, `asZZ`): agree.
+- P-166 / P-168 (`SEQV`, `Specification/basic/objects.tex`, `reviews/any-carrier-2026-11-06.md`, ...): agree.
+- P-168 / P-171 (`SEQV`, `equality.sEquiv`): agree.
+- F-326 / P-168 (R-908, `SEQV`, `equality.sEquiv`, ...): agree.
+- P-172 / P-174 (`3.125`, `RadixPointNumeral`): agree.
+- P-172 / P-173 (`1/2 = 0.5`): agree.
+- F-347 / P-176 (`double`, `float`, `long`): agree: P-176 states the generic place at its first evaluation.
+- P-95 / P-96 (`Specification-1.0-frozen/`): agree.
+
+### 7.4 The citations of a closed row (63)
+
+- F-269, R-341: sound: "before R-341 was fixed".
+- F-460, R-641: sound: it cites the closed row's report section or its fix, not an open gap.
+- F-47, R-389: sound: "since the fix of R-389".
+- F-58, R-1428: sound: "since R-1428's fix".
+- F-71, R-1128: sound: it cites the closed row's report section or its fix, not an open gap.
+- F-89, R-1280: sound: it cites the closed row's report section or its fix, not an open gap.
+- F-268, R-1426: sound: it cites the closed row's report section or its fix, not an open gap.
+- F-268, R-1300: sound: it cites the closed row's report section or its fix, not an open gap.
+- F-277, R-713: sound: R-713's pair accepted and run.
+- F-282, R-1332: sound: it cites the closed row's report section or its fix, not an open gap.
+- F-282, R-1333: sound: it cites the closed row's report section or its fix, not an open gap.
+- F-307, R-857: sound: it cites the closed row's report section or its fix, not an open gap.
+- F-334, R-929: sound: "is gone".
+- F-364, R-731: sound: it cites the closed row's report section or its fix, not an open gap.
+- F-365, R-758: sound: it cites the closed row's report section or its fix, not an open gap.
+- F-429, R-184: sound: it cites the closed row's report section or its fix, not an open gap.
+- F-443, R-1300: sound: "once R-1300 was fixed".
+- F-444, R-1332: sound: it cites the closed row's report section or its fix, not an open gap.
+- F-444, R-1333: sound: it cites the closed row's report section or its fix, not an open gap.
+- F-455, R-1357: sound: it cites the closed row's report section or its fix, not an open gap.
+- F-455, R-996: sound: it cites the closed row's report section or its fix, not an open gap.
+- F-475, R-1172: sound: it cites the closed row's report section or its fix, not an open gap.
+- F-476, R-1352: sound: it cites the closed row's report section or its fix, not an open gap.
+- F-481, R-1300: sound: "as it now is (F-268)".
+- F-481, R-1426: sound: it cites the closed row's report section or its fix, not an open gap.
+- F-482, R-1434: sound: it cites the closed row's report section or its fix, not an open gap.
+- F-483, R-1382: sound: it cites the closed row's report section or its fix, not an open gap.
+- F-483, R-1391: sound: it cites the closed row's report section or its fix, not an open gap.
+- F-484, R-1404: sound: it cites the closed row's report section or its fix, not an open gap.
+- F-484, R-1405: sound: it cites the closed row's report section or its fix, not an open gap.
+- F-354, R-996: sound: "Before these orders were fixed".
+- F-124, R-386: sound: it states the fixed behaviour.
+- F-228, R-718: sound: it cites the closed row's report section or its fix, not an open gap.
+- F-239, R-673: sound: it cites the closed row's report section or its fix, not an open gap.
+- F-252, R-373: sound: it cites the closed row's report section or its fix, not an open gap.
+- F-258, R-713: sound: R-713's pair, a test.
+- F-339, R-1330: sound: it cites the closed row's report section or its fix, not an open gap.
+- F-341, R-981: sound: it cites the closed row's report section or its fix, not an open gap.
+- F-347, R-957: sound: it cites the closed row's report section or its fix, not an open gap.
+- F-375, R-1058: sound: it cites the closed row's report section or its fix, not an open gap.
+- F-403, R-184: sound: it cites the closed row's report section or its fix, not an open gap.
+- F-433, R-744: sound: it cites the closed row's report section or its fix, not an open gap.
+- F-433, R-1358: sound: it cites the closed row's report section or its fix, not an open gap.
+- F-453, R-1054: sound: the workaround "is not needed".
+- F-453, R-1353: sound: it cites the closed row's report section or its fix, not an open gap.
+- F-456, R-1173: sound: it cites the closed row's report section or its fix, not an open gap.
+- F-155, R-341: sound: "before R-341 was fixed".
+- F-368, R-1323: sound: "R-1323: closed", a section title.
+- F-171, R-547: sound: it states that Appendix I still names R-547's departure, which `Specification/appendices/changes.tex:3866-3867` does.
+- F-179, R-302: sound: it states where the fix is.
+- P-44, R-804: **stale**, a POSITIONS sentence: "walk refuses the library at load with it (R-804)" (section 5).
+- P-155, R-584: sound: its report section.
+- P-156, R-783: sound: its report section.
+- P-158, R-816: sound: a condition, "without the declaration".
+- P-160, R-804: sound: its walk half, built.
+- P-159, R-672: sound: "R-672 closed with that edit".
+- P-168, R-909: sound: what each path changes, which the fixes built.
+- P-168, R-113: sound: the same.
+- P-168, R-906: sound: the same.
+- P-168, R-907: sound: the same.
+- P-173, R-946: sound: the fixed behaviour.
+- P-178, R-866: sound: the past program, in the past tense.
+- P-98, R-461: sound: a condition, "without the parent".
+
+### 7.5 The citations of an open row whose claim changed since the entry was written (9)
+
+- F-7, R-833: sound: the claim changed a pointer's words only.
+- F-291, R-339: sound: the claim added `NoSuchMethodError`; the entry says "fails".
+- F-39, R-1157: sound: the claim now stops with 'Missing value: +'; the entry says walk dies and the compiled path runs it.
+- F-287, R-834: sound: "method" became "operator"; the entry agrees.
+- F-370, R-405: sound: the claim added walk's reading; the entry speaks of the compiled checker.
+- F-399, R-724: sound: the claim added a trait that an object extends; the entry agrees.
+- P-48, R-538: sound: the claim narrowed the gap to a declaration that only dispatch reaches, as P-48's sentence says.
+- P-79, R-817: sound: the claim counts 17 errors past the demo's own assignment and a crash; P-79 says that the checker refuses the demo.
+- P-168, R-908: sound: the claim added strings; P-168 says only that the prelude's `===` keeps R-908.
+
+## 8. For the coordinator
+
+- **For FACTS:** F-340, F-348, F-487 and F-41 rewritten, each with its provenance in `FACTS-history.md` ("the record sweep of 2026-12-11 after the landing's contradiction check").
+- **Defects:** none.
+- **Rules for the skills:** none. The skill's `references/compiler.md:97` already holds the bounded fill.
+- **Questions for the curator:** P-44's sentence (section 5), as a decision not taken: keep the walk clause, drop it as proposed, or keep it until the probe that review-queue item 284 names has run.
+- **For the workflow:** part 2's subject rule missed the F-347 and F-348 pair, which shares no code span or row. The sort's search of FACTS's text, which `sort.md` asks for each changed behaviour, is what reaches such a pair.
