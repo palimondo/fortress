@@ -968,13 +968,22 @@ public class Evaluator extends EvaluatorBase<FValue> {
      * null otherwise, where it is evaluated as written, a QQ.
      */
     private static FValue quotientAt(Expr e, FType t) {
+        java.math.BigInteger[] q = quotientNumbers(e);
+        return q == null ? null : Numerals.quotientAt(t, q[0], q[1]);
+    }
+
+    /**
+     * The numerator and denominator of e where e is a quotient of two
+     * integer numerals that the fold left as written, as 7/2; else null.
+     */
+    static java.math.BigInteger[] quotientNumbers(Expr e) {
         if (!(e instanceof OpExpr)) return null;
         OpExpr o = (OpExpr) e;
         IdOrOp op = o.getOp().getOriginalName();
         if (!(op instanceof Op) || !((Op) op).getText().equals("/") || o.getArgs().size() != 2) return null;
         Expr n = o.getArgs().get(0), d = o.getArgs().get(1);
         if (!(n instanceof IntLiteralExpr) || !(d instanceof IntLiteralExpr)) return null;
-        return Numerals.quotientAt(t, ((IntLiteralExpr) n).getIntVal(), ((IntLiteralExpr) d).getIntVal());
+        return new java.math.BigInteger[] { ((IntLiteralExpr) n).getIntVal(), ((IntLiteralExpr) d).getIntVal() };
     }
 
     /**
@@ -1150,6 +1159,14 @@ public class Evaluator extends EvaluatorBase<FValue> {
      * is ever created.
      */
     public FValue forOpExpr(OpExpr x) {
+        java.math.BigInteger[] q = quotientNumbers(x);
+        if (q == null) return opExprValue(x);
+        // a quotient of integer numerals that the fold left converts as a numeral does
+        FValue known = Numerals.knownQuotient(x);
+        return known != null ? known : Numerals.quotient(x, q[0], q[1], opExprValue(x));
+    }
+
+    private FValue opExprValue(OpExpr x) {
         FunctionalRef ref = x.getOp();
 
         IdOrOp op = ref.getOriginalName();

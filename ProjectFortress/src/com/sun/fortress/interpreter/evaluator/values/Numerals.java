@@ -10,6 +10,7 @@ import com.sun.fortress.interpreter.evaluator.types.FTypeRange;
 import com.sun.fortress.interpreter.evaluator.types.FTypeTop;
 import com.sun.fortress.interpreter.evaluator.types.FTypeVoid;
 import com.sun.fortress.interpreter.evaluator.types.FTypeTuple;
+import com.sun.fortress.interpreter.evaluator.types.FTypeObject;
 import com.sun.fortress.interpreter.evaluator.types.BottomType;
 import com.sun.fortress.nativeHelpers.simpleDoubleArith;
 import com.sun.fortress.interpreter.evaluator.Evaluator;
@@ -120,6 +121,24 @@ public final class Numerals {
             this.number = false;
         }
 
+        /**
+         * A quotient num/den of two integer numerals that the fold leaves, den
+         * positive: a static constant whose exact value is its numerator over
+         * its denominator, and whose default is a QQ.
+         */
+        Site(BigInteger num, int den) {
+            this.digits = num.abs().toString().length();
+            this.fractionDigits = 0;
+            this.radix = 10;
+            this.digitValue = num.abs();
+            this.radixPoint = false;
+            this.kind = NumeralNumbers.Kind.STATIC;
+            this.signed = num;
+            this.number = false;
+            this.denomBase = den;
+            this.denomPower = 1;
+        }
+
         /** One of a numeral coercion's four numbers, the natural v: a static integer whose default is a ZZ. */
         Site(BigInteger v) {
             this.digits = v.toString().length();
@@ -191,6 +210,20 @@ public final class Numerals {
 
         FloatNumeral(double x, Site s) {
             super(x);
+            site = s;
+        }
+
+        public Site site() {
+            return site;
+        }
+    }
+
+    /** A quotient of integer numerals at its default, a QQ: a Ratio object that is its site's numeral. */
+    static final class QuotientNumeral extends FOrdinaryObject implements Numeral {
+        private final Site site;
+
+        QuotientNumeral(FOrdinaryObject ratio, Site s) {
+            super((FTypeObject) ratio.type(), ratio.getLexicalEnv(), ratio.getSelfEnv());
             site = s;
         }
 
@@ -273,6 +306,40 @@ public final class Numerals {
             if (nn.kind == NumeralNumbers.Kind.NEGATED) d = -d;   // -0.0 keeps its sign
             s.value = new FloatNumeral(d, s);
             s.plain = FFloat.make(d);
+            sites.put(x, s);
+            return s.value;
+        }
+    }
+
+    /** The value of the quotient x of two integer numerals that the fold leaves, once known; or null. */
+    public static FValue knownQuotient(Object x) {
+        synchronized (Numerals.class) {
+            Site s = sites.get(x);
+            return s == null ? null : s.value;
+        }
+    }
+
+    /**
+     * The value of the quotient x, num/den, of two integer numerals that the
+     * fold leaves, whose value at its default is ratio, a QQ: a constant that
+     * converts as a numeral does where a place fixes a number type, from its
+     * exact value, and is ratio elsewhere (literals.tex, "Literals").  ratio
+     * itself where it is not an object, or no int holds the denominator.
+     */
+    public static FValue quotient(Object x, BigInteger num, BigInteger den, FValue ratio) {
+        if (den.signum() < 0) {
+            num = num.negate();
+            den = den.negate();
+        }
+        FType qq = libraryType("QQ");
+        if (!(ratio instanceof FOrdinaryObject) || qq == null || !ratio.type().subtypeOf(qq) ||
+            den.signum() == 0 || den.compareTo(INT_MAX) > 0) return ratio;
+        synchronized (Numerals.class) {
+            Site s = sites.get(x);
+            if (s != null) return s.value;
+            s = new Site(num, den.intValue());
+            s.plain = ratio;
+            s.value = new QuotientNumeral((FOrdinaryObject) ratio, s);
             sites.put(x, s);
             return s.value;
         }
@@ -787,13 +854,30 @@ public final class Numerals {
         return plain(v);
     }
 
-    /** The rank of a numeral's default among ZZ32, ZZ64, ZZ and RR64, the order in which each holds the one before. */
+    /** The rank of a quotient's default, QQ, among the defaults (defaultRank). */
+    private static final int QUOTIENT_RANK = 3;
+
+    /**
+     * The rank of a numeral's default among ZZ32, ZZ64, ZZ, QQ and RR64, the
+     * order in which each holds the one before; an RR64 is narrowest where a
+     * numeral has a radix point.
+     */
     private static int defaultRank(Numeral v) {
         FValue p = v.site().plain;
         if (p instanceof FInt) return 0;
         if (p instanceof FLong) return 1;
         if (p instanceof FBigNum) return 2;
-        return 3;
+        if (v instanceof QuotientNumeral) return QUOTIENT_RANK;
+        return 4;
+    }
+
+    /** The type of a numeral's default: a quotient's is the trait QQ, whose values are Ratio objects. */
+    private static FType defaultType(Numeral v) {
+        if (v instanceof QuotientNumeral) {
+            FType qq = libraryType("QQ");
+            if (qq != null) return qq;
+        }
+        return v.site().plain.type();
     }
 
     /**
@@ -819,7 +903,7 @@ public final class Numerals {
             } else typed.add(v);
         }
         if (widest == null && typed.isEmpty()) return null;
-        if (typed.isEmpty()) return widest.site().plain.type();
+        if (typed.isEmpty()) return defaultType(widest);
         java.util.LinkedHashSet<FType> candidates = new java.util.LinkedHashSet<FType>();
         for (FValue v : typed) {
             // its supertypes too: a value of the library's QQ is a Ratio, whose trait QQ takes a numeral

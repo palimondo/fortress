@@ -1,5 +1,5 @@
 (* A quotient of integer numerals that the fold leaves converts from its exact value at a parameter of a float type, as a numeral does (literals.tex, section "Literals"). *)
-component XXXFoldedQuotientAtParameterWalk
+component FoldedQuotientAtParameterWalk
 export Executable
 
 tn(x: Any): String = typecase x of
@@ -12,6 +12,10 @@ g(x: RR64): String = tn(x)
 
 run(): () = do
     assert(g(7/2), "RR64 3.5", "7/2 passed at a parameter of RR64")
+    b: RR64[2] = [1/2 1]
+    assert(tn(b[0]), "RR64 0.5", "1/2 in a literal bound at RR64[2]")
+    c = [[\RR64\] 1/2 1]
+    assert(tn(c[0]), "RR64 0.5", "1/2 in a literal that writes its element type RR64")
 end
 
 end
