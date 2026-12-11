@@ -5,6 +5,8 @@
 
 ## Held in chat (2026-12-11)
 
+- 21:24 **He is reading back through the day's messages turn by turn ("I am in the wall of text spiral again") and asks to hold, with no compaction yet, since a compacted session would not know what he reacts to; context at 712K.** Hold each point until he says the reading is done; then decide compaction or clear with him.
+
 - 15:48 **His yes to two rules of the coordinator's, proposed at about 08:0x UTC after his record correction of the morning (his words: "YES! This sounds like changes to skill and landing workflow prompts. So yes, approved. Go.").** (1) When the curator corrects a premise, the coordinator searches every live line that states it, in FACTS, POSITIONS, PLAN, the pages and the skills, and corrects them all in the same session, not only the review where he raised it (his STM correction of 2026-12-07 reached `reviews/arrays-timing-2026-12-07.md` only). For the skill writer: the coordinator skill, `references/record.md` (or where the cold read places it); a rule's yes to its idea, not to the skill's words. (2) The record-landing workflow's pass checks every entry that a newly landed fact contradicts (F-460 landed on 2026-12-09 and F-358 kept "no measured share"). For the record-landing workflow's briefs (`explorations/coordinator/tools/record-landing/`), by `references/record.md`, "The consolidation tools": a worker finds why the pass missed it, the change is proved in a pilot, then every later landing runs it.
 ## Held from his page comments on the page of skill drafts, version 53 (2026-12-08)
 
