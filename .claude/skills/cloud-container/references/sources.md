@@ -138,3 +138,7 @@ From `cold-read-2.md` (the coordinator's scratchpad, `skill-outline/checks/`), w
 - `stops.md`, "What a stop kills and keeps here": a /clear keeps the process and the machine, so a hung Workflow run can be resumed. The coordinating session's observation of 2026-12-07, 17:38 to 17:46 UTC, seen once.
 - The cold read of `295757d7a`, 2026-12-07, flags 5 and 6: "session" read two ways, and "can resume". The cold reader's text, settled by the coordinator.
 - `stops.md`, the same sentence, 2026-12-08: a running Workflow run goes on after a /clear. The 2026-12-07 text came from a misreading. Evidence in the transcript backup (branch `transcripts-blinded`, `projects/-home-user-fortress/`): run `wf_cee35a67-7b3`'s two agents end under the old session's folder at 17:38:29 and 17:38:26, and run on under the new one from 17:38:44 and 17:38:56 to 17:46:41, when the coordinator's TaskStop killed them mid-work (`explorations/reviews/batch-38b-review.md`, Part 1, finding 1). Settled by the coordinator.
+
+## Hosts of one CPU name, 2026-12-11
+
+- `machine.md`, "The machine": two hosts that report the same CPU name differ in speed; a timing names its host's MHz and boot time. `explorations/perf-probes/walk-check-time/REPORT.md`: the count stage took 90.2 s and 131 s on two 2.10 GHz placements of 2026-12-10. Settled by the coordinator.

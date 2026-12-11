@@ -4,6 +4,7 @@
 
 - 4 CPUs (Intel Xeon, at 2.1 or 2.8 GHz, which differs between sessions), about 15 GB of memory, and no swap. `nproc`, `free -g` and `/proc/cpuinfo` read them.
 - Compare no absolute seconds across sessions: the same work has run 40 % slower in another session.
+- Two hosts that report the same CPU name can differ in speed by half. Give with each timing its host's MHz and boot time, and compare two timings only if they ran on one host.
 - A Workflow run starts at most two agents at a time on this machine. The others wait for a free slot. Two agents that build share the four cores.
 
 ## The disk allowance
