@@ -2067,3 +2067,11 @@ The cold read of these changes, 2026-12-10, its flags settled by the writer (`ex
 - `interpreter.md`: the two busy cores at one thread moved from "Running a program" to "The model program", beside the script that runs the three quick checks at once. F-480.
 - `records.md`, "Timings and citations": the CPU lines named as lines of `/proc/cpuinfo`; a timing set beside an earlier one only where both name the same CPU lines and boot time, and one with no boot time beside none; the 45% cut. The walk-check-time probe report, section 7.
 - `revival-changes.md`, "Dispatch and overloading": "Declare its body" for "the narrower case"; "walk loads such a function, except in the case that `interpreter.md` names" for "can load"; "functional method of `FortressLibrary`"; the cache defect stated for a program's operator that overlaps the library's, with a pointer to `interpreter.md`; "`FortressLibrary` declares" the array operators (`Library/FortressLibrary.fsi:2875-2891`). Ledger R-1385, R-1425, R-342.
+
+## Climb batch 40b's update, 2026-12-11
+
+The orientation workflow's update of `revival-changes.md` for climb batch 40b (`explorations/compile-ladder/climb-batch-40b/orientation/`), installed whole from its `orientation.md` by its `judgement.md`. No section was held. Base: `revival-changes.md` at `43ca3b62d8`, 20,488 characters; after, 20,614. The judge let the size stand over the budget. `sources-mapping.md` in that folder gives each change's source.
+
+- "Dispatch and overloading", 2026-12-11: F-486 and F-318; R-1385 `FIXED` at `e2a8727730`; the line keeps R-1425. The sentence on walk's refusal within one component: F-486, after the regression quiz's case 23 failed without it. Its installed words, split in two for the lint by the judgement's third condition: "Beside a trait of the same component, walk refuses it at load: 'the top-level function is more specific than the functional method'. A pair that another rule refuses keeps that rule's message."
+- "Implementation limits", 2026-12-11: the object expression's sentence reworded for one reading, after the cold read; R-405.
+- "Implementation limits", 2026-12-11: F-58 and F-493; R-1428 `FIXED` at `3b3156b104`; the sentence narrowed to a declaration's parameter type, as the revision box `revival-paramtype` states it.
