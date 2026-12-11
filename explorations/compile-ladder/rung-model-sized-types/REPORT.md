@@ -4,7 +4,7 @@
 
 - problem: F-58's command on the base stops C4 at its model's `+` and `-` between arrays without sizes (3 declarations stopped, 2 sites) and the APL program at its `-` and `×` (2 stopped, 3 sites): `explorations/run-c4/src/MicroGptFlat.fss:27` at `0f595ad34f`
 - spec: `Specification/basic/trait-parameters.tex:82-147`, "Nat and Int Parameters" (a size is a `nat` static parameter used in parameter and return types, as `makeVector`'s `s0`)
-- precedent: decision D's two diffs as written (`explorations/compile-ladder/plan-40/decision-d/MicroGptFlatQuick.fss.diff:1`, `.../decision-d/apl/MicroGptAplQuick.fss.diff:1`) for the checks; C5's `object Gpt` (`explorations/run-c5/fable/src/MicroGpt.fsi:6`); the shim's renaming of C4's members (`explorations/run-c5/src/AdamC4.fss:5` at `0f595ad34f`)
+- precedent: decision D's two diffs as written (`explorations/compile-ladder/plan-40/decision-d/MicroGptFlatQuick.fss.diff:1`, `.../decision-d/apl/MicroGptAplQuick.fss.diff:1`) for the checks; C5's `object Gpt` (`explorations/run-c5/fable/src/MicroGpt.fsi:6`); the shim's renaming of C4's members (`explorations/run-c5/src/AdamC4.fss:6-7` at `0f595ad34f`)
 - deviation: the full checks' `checkFd` takes `gpt` and `p0` as parameters (`explorations/run-c4/src/MicroGptFlatCheck.fss:29`), and its `eps` moved into it; `singles` is the library's `vector[\RR64,4\](0.0)` (`:86`); the shim makes one C4 `Gpt` as a top-level `gpt4` (`explorations/run-c5/src/AdamC4.fss:6`): none of these is in a diff, which adapt the quick checks only
 - historical: none
 
@@ -57,7 +57,7 @@ How and why. `parseRow` fills an array from a line and is called with arrays who
 
 `git grep -n -E 'import +(FlatArrays2?|FlatData2?|AplMg|MicroGptFlat|MicroGptApl)\b'` names every importer. Adapted, as the two diffs adapt the quick checks:
 
-**C4's full check, `explorations/run-c4/src/MicroGptFlatCheck.fss`** (and the APL program's, `explorations/apl/mg/MicroGptAplCheck.fss`, line for line the same but for its header, its path `../reference/dzaima/w` and its name; `diff` of the two after the header shows those three lines only). Before (`0f595ad34f`) and after:
+**C4's full check, `explorations/run-c4/src/MicroGptFlatCheck.fss`** (and the APL program's, `explorations/apl/mg/MicroGptAplCheck.fss`, line for line the same but for its header, its path `../reference/dzaima/w` and its names; `diff` of the two past the header comment shows only the component's name, its three imports, its title line, the path and the name in its `fail` line, as on the base). Before (`0f595ad34f`) and after:
 
 | before | after |
 |---|---|
