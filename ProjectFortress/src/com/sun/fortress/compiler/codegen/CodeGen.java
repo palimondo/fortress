@@ -7792,16 +7792,14 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         }
     }
 
-    /* An arrow static argument: the RTTIs of its domain's elements and its range, then its arrow
-     * RTTI's factory, in the RTTI class, named as for a tuple. */
+    /* An arrow static argument: the RTTIs of its domain, one type, and its range, then its arrow
+     * RTTI's factory, in the RTTI class, named as for a tuple.  The domain of no parameters is
+     * the void type and that of several a tuple, as the arrow's name writes it
+     * (NamingCzar.makeAnArrowDescriptor), from which MethodInstantiater.rttiReference builds the
+     * RTTI of a function value's type. */
     private void generateArrowTypeReference(CodeGenMethodVisitor mv2, ArrowType at, String rttiClassName, HashSet<String> spns) {
-        Type dom = at.getDomain();
-        //upack the tuple input since RTTI counts each part of the tuple as a separate input
         List<Type> arrowTypeParts = new ArrayList<Type>();
-        if (dom instanceof TupleType)
-            arrowTypeParts.addAll(((TupleType) dom).getElements());
-        else
-            arrowTypeParts.add(dom);
+        arrowTypeParts.add(at.getDomain());
         arrowTypeParts.add(at.getRange());
         for (Type it : arrowTypeParts)
             generateElementTypeReference(mv2, it, rttiClassName, spns);
