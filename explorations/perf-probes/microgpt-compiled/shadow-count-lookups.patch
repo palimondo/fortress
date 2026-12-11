@@ -1,0 +1,34 @@
+--- RTHelpers.java	2026-12-11 07:04:09.416544395 +0000
++++ RTHelpers.java	2026-12-11 06:43:01.186577477 +0000
+@@ -157,6 +157,16 @@
+         throw new Error("Not supposed to happen; some template class must be missing.");
+     }
+ 
++    static final java.util.concurrent.atomic.AtomicLong DIAG_CALLS = new java.util.concurrent.atomic.AtomicLong(), DIAG_MISSES = new java.util.concurrent.atomic.AtomicLong();
++    static final java.util.concurrent.ConcurrentHashMap<String, Long> DIAG_KEYS = new java.util.concurrent.ConcurrentHashMap<String, Long>();
++    static final java.util.Set<Integer> DIAG_TREES = java.util.concurrent.ConcurrentHashMap.newKeySet();
++    static {
++        Runtime.getRuntime().addShutdownHook(new Thread(() -> {
++            System.err.println("DIAG loadClosureClass(RTTI[]) calls " + DIAG_CALLS + " misses " + DIAG_MISSES + " distinct miss keys " + DIAG_KEYS.size() + " distinct trees " + DIAG_TREES.size());
++            DIAG_KEYS.entrySet().stream().sorted((a, b) -> Long.compare(b.getValue(), a.getValue())).limit(12)
++                .forEach(e -> System.err.println("DIAG " + e.getValue() + " " + e.getKey()));
++        }));
++    }
+     public static Object loadClosureClass(BAlongTree t, String stem, RTTI[] params) {
+         //compute hashed key from RTTIs
+         long hash = 0;
+@@ -166,8 +176,14 @@
+         
+         //look in tree
+         Object o = t.get(hash);
++        DIAG_CALLS.incrementAndGet();
+         if (o != null) 
+             return o;
++        DIAG_MISSES.incrementAndGet();
++        { StringBuilder k = new StringBuilder(stem.length() > 60 ? stem.substring(0, 60) : stem); k.append(" |");
++          for (RTTI r : params) k.append(' ').append(r.toString()).append('/').append(r.getClass().getName());
++          DIAG_KEYS.merge(k.toString(), 1L, Long::sum);
++          DIAG_TREES.add(System.identityHashCode(t)); }
+         
+         //otherwise, get new instance by building class to get
+         StringBuilder paramList = new StringBuilder(Naming.LEFT_OXFORD);

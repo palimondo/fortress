@@ -1,0 +1,33 @@
+--- ArrayAlgebra.fsi	2026-12-11 06:35:28.274876836 +0000
++++ ArrayAlgebra.fsi	2026-12-11 06:35:28.286618304 +0000
+@@ -55,10 +55,10 @@
+ object Blocks⟦nat p, nat r, nat c⟧(m: Matrix⟦RR64,p r,c⟧)
+     opr +(self, b: Blocks⟦p,r,c⟧): Blocks⟦p,r,c⟧
+     opr /(self, x: RR64): Blocks⟦p,r,c⟧
+-    opr juxtaposition⟦nat e⟧(self, b: Blocks⟦p,c,e⟧): Blocks⟦p,r,e⟧
+     opr (self)^T: Blocks⟦p,c,r⟧
+     whole⟦nat a, nat w⟧(): Matrix⟦RR64,a,w⟧
+ end
++opr juxtaposition⟦nat p, nat r, nat c, nat e⟧(a: Blocks⟦p,r,c⟧, b: Blocks⟦p,c,e⟧): Blocks⟦p,r,e⟧
+ blocks⟦nat p, nat r, nat c⟧(a: Array⟦RR64,(ZZ32,ZZ32)⟧): Blocks⟦p,r,c⟧
+ rows⟦nat p, nat r, nat c⟧(f: Vector⟦RR64,c⟧ → Vector⟦RR64,c⟧, a: Blocks⟦p,r,c⟧): Blocks⟦p,r,c⟧
+ rows⟦nat p, nat r, nat c⟧(f: (Vector⟦RR64,c⟧, Vector⟦RR64,c⟧) → Vector⟦RR64,c⟧, a: Blocks⟦p,r,c⟧, b: Blocks⟦p,r,c⟧): Blocks⟦p,r,c⟧
+--- ArrayAlgebra.fss	2026-12-11 06:35:28.274906783 +0000
++++ ArrayAlgebra.fss	2026-12-11 06:35:28.286780119 +0000
+@@ -57,13 +57,14 @@
+ object Blocks⟦nat p, nat r, nat c⟧(m: Matrix⟦RR64,p r,c⟧)
+     opr +(self, b: Blocks⟦p,r,c⟧): Blocks⟦p,r,c⟧ = Blocks⟦p,r,c⟧(m + b.m)
+     opr /(self, x: RR64): Blocks⟦p,r,c⟧ = Blocks⟦p,r,c⟧(m / x)
+-    opr juxtaposition⟦nat e⟧(self, b: Blocks⟦p,c,e⟧): Blocks⟦p,r,e⟧ = Blocks⟦p,r,e⟧(tabulatedMatrix⟦RR64,p r,e⟧(fn (i, j) ⇒
+-        do s: RR64 := 0; for l ← seq(0#c) do s += m[i,l] b.m[(i ÷ r) c + l, j] end; s end))
+     opr (self)^T: Blocks⟦p,c,r⟧ = Blocks⟦p,c,r⟧(tabulatedMatrix⟦RR64,p c,r⟧(fn (i, j) ⇒ m[(i ÷ c) r + j, i MOD c]))
+     (* the blocks side by side, w ÷ c to a row of blocks, as one matrix of a by w *)
+     whole⟦nat a, nat w⟧(): Matrix⟦RR64,a,w⟧ =
+         tabulatedMatrix⟦RR64,a,w⟧(fn (i, j) ⇒ m[((i ÷ r) (w ÷ c) + j ÷ c) r + (i MOD r), j MOD c])
+ end
++(* PROBE: the product at top level, past R-1436 (a generic object's generic functional method called from another component) *)
++opr juxtaposition⟦nat p, nat r, nat c, nat e⟧(a: Blocks⟦p,r,c⟧, b: Blocks⟦p,c,e⟧): Blocks⟦p,r,e⟧ = Blocks⟦p,r,e⟧(tabulatedMatrix⟦RR64,p r,e⟧(fn (i, j) ⇒
++        do s: RR64 := 0; for l ← seq(0#c) do s += a.m[i,l] b.m[(i ÷ r) c + l, j] end; s end))
+ (* the blocks of r by c of a matrix, row of blocks by row of blocks *)
+ blocks⟦nat p, nat r, nat c⟧(a: Array⟦RR64,(ZZ32,ZZ32)⟧): Blocks⟦p,r,c⟧ = do
+     (_, w) = a.bounds.upper; q = (w + 1) ÷ c

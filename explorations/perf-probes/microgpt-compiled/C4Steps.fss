@@ -1,0 +1,31 @@
+(* C4Steps -- a steady-state driver for C4, the flat program in its sized form
+   (explorations/run-c4/src): the quick check's model, documents and weights,
+   run for MG_STEPS training steps (300 by default, at most 1000, since the
+   learning rate's schedule ends there), each step the forward and backward
+   pass of one document, then Adam, as Gpt.train does.  One line per step: its
+   loss, the microseconds of the step and of Adam.  Laid out and run by run.sh
+   beside this file, from a folder where ../../apl reaches the weights and the
+   corpus. *)
+component C4Steps
+export Executable
+import MicroGptFlat.{...}
+import FlatArrays.{...}
+import FlatData.{...}
+import System.{...}
+
+run(): () = do
+    nSteps = strToInt(getEnvironment("MG_STEPS", "300"))
+    println "C4Steps | threads " (getProperty("fortress.threads", "?")) " | steps " nSteps
+    gpt = Gpt[\16, 16, 4, 4, 27\]()
+    p0 = loadParams[\4192\]("../../apl/reference/dzaima/w", matName, 9)
+    (p, m, v): Vector[\RR64,4192\]... := (p0, 0 p0, 0 p0)
+    for s <- seq(0#nSteps) do
+        t0 = nanoTime()
+        (l, g) = gpt.step(p, tabulatedVector[\ZZ32,1\](fn (i: ZZ32): ZZ32 => s MOD gpt.corpus.size()))
+        t1 = nanoTime()
+        (p, m, v) := adam(p, m, v, g, s + 1, learningRate(s))
+        t2 = nanoTime()
+        println "step " (s + 1) " loss " l " step_us " ((t1 - t0) DIV 1000) " adam_us " ((t2 - t1) DIV 1000)
+    end
+  end
+end

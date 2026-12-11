@@ -1,0 +1,38 @@
+--- Library/RangeInternals.fss	2026-12-11 07:41:33.103712477 +0000
++++ Library/RangeInternals.fss	2026-12-11 07:41:33.125864053 +0000
+@@ -1531,6 +1531,8 @@
+                 lop(lo:ZZ32,hi:ZZ32): T =
+                     if lo=hi then
+                         body(lo)
++                    elif (hi - lo) DIV str < grainSize then   (* PROBE: the grain of the compact range *)
++                        StridedFullSeqScalarRange(lo,hi,str).generate[\T\](red,body)
+                     else
+                         (* Identify power-of-2 boundary *)
+                         split = partitionL((lo BITXOR hi) DOTPLUS 1)
+@@ -1551,6 +1553,8 @@
+                 lop(lo:ZZ32,hi:ZZ32): T =
+                     if lo=hi then
+                         body(lo)
++                    elif (hi - lo) DIV str' < grainSize then   (* PROBE: the grain, from hi down to lo as the joins below *)
++                        StridedFullSeqScalarRange(hi,lo,str).generate[\T\](red,body)
+                     else
+                         (* Identify power-of-2 boundary *)
+                         split = partitionL((lo BITXOR hi) DOTPLUS 1)
+@@ -1572,6 +1576,8 @@
+                 lop(lo:ZZ32,hi:ZZ32): () =
+                     if lo=hi then
+                         body(lo)
++                    elif (hi - lo) DIV str < grainSize then   (* PROBE: the grain of the compact range *)
++                        StridedFullSeqScalarRange(lo,hi,str).loop(body)
+                     else
+                         (* Identify power-of-2 boundary *)
+                         split = partitionL((lo BITXOR hi) DOTPLUS 1)
+@@ -1596,6 +1602,8 @@
+                 lop(lo:ZZ32,hi:ZZ32): () =
+                     if lo=hi then
+                         body(lo)
++                    elif (hi - lo) DIV str' < grainSize then   (* PROBE: the grain, from hi down to lo as the arms below *)
++                        StridedFullSeqScalarRange(hi,lo,str).loop(body)
+                     else
+                         (* Identify power-of-2 boundary *)
+                         split = partitionL((lo BITXOR hi) DOTPLUS 1)

@@ -1,0 +1,3 @@
+# walk-jfr-MicroGptFlatQuick: rc=0 secs=80 cpu=80 MicroGptFlatQuick total=42 step1=11151ms step2=9714ms  allpass=1 threads=1 load after '9.73 10.67 13.41'
+# JAVA_FLAGS added: -XX:FlightRecorderOptions:stackdepth=2048 -XX:StartFlightRecording:filename=<out>/walkjfr-MicroGptFlatQuick.jfr,settings=profile
+4660 execution samples; 3176 under walk's Evaluator; of those, 3138 (98.8%) under Evaluator.forDo, 3047 (95.9%) under a TupleTask; 2040 stacks cut at 400 frames

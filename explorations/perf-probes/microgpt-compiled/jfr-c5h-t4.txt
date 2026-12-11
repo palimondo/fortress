@@ -1,0 +1,217 @@
+# jfr-c5h-t4: the run's lines (out/jfr-c5h-t4.txt), then jfr-breakdown.py, then jfr's own views
+machine: date 2026-12-11T06:57:14Z, boot 2026-12-11 04:19:36, nproc 4, cpu 'Intel(R) Xeon(R) Processor @ 2.10GHz' (family 6, model 207), MHz 2100.000 2100.000 2100.000 2100.000 , load '4.66 3.85 2.81', jdk 'OpenJDK Runtime Environment (build 25.0.5.1+2-1-24.04.1-Ubuntu)'
+variant base, FORTRESS_THREADS=4, MG_STEPS=600, flags -Xmx4g -Xss64m -Djava.io.tmpdir=/home/user/fortress-probe-mg/tmp -XX:StartFlightRecording:filename=/home/user/fortress-probe-mg/tmp/mgc/out/jfr-c5h-t4.jfr,settings=profile,delay=10s,jdk.ExecutionSample#period=2ms,jdk.ObjectAllocationSample#throttle=2000/s
+[0.606s][info][jfr,startup] Recording 1 scheduled to start in 10 s. No limit specified, using maxsize=250MB as default.
+[0.606s][info][jfr,startup] 
+[0.606s][info][jfr,startup] Use jcmd 9643 JFR.dump name=1 to copy recording data to file.
+C5Steps | threads 4 | steps 600
+load after '6.51 4.46 3.07', secs 47.318741488
+rc=0
+jfr-c5h-t4.txt: 600 steps, rc=0; first three (us) 4891357 399503 373660; losses 1,2 3.365966947584851 3.4242727838717717
+  steady steps 100..600 (501): step+adam q1 46930 median 54549 q3 61159 min 29015
+    step q1 40930 median 47047 q3 53473 min 25900; adam q1 4797 median 6506 q3 8385 min 2787
+
+# jfr-c5h-t4.jfr: 6826 execution samples of 10 worker thread(s) over 36.5 s; 28243 MB of sampled allocation weight, 775 MB/s
+## time by part (execution samples, leaf frame; lookup by the whole stack)
+lookup       1.5%  104
+stm          0.7%  49
+store        9.5%  647
+box         14.5%  992
+types        2.8%  189
+forkjoin    30.4%  2078
+numbers      1.6%  109
+mulrec      25.0%  1708
+libclos      5.9%  400
+libobj       5.1%  345
+program      1.4%  98
+jdk          0.5%  36
+other        1.0%  71
+## inclusive shares of named operations (a sample counts for each operation on its stack)
+ 60.8%  the library matrix product (Matrix.mul, its local mm and mma: FortressLibrary.fss:3141-3193)
+  7.4%  Adam (adam)
+  3.7%  the row lift (rows)
+  3.6%  a subarray assignment ([:] :=, Array's opr[r]:=)
+  0.2%  the loader of the weights and the corpus
+## allocation by part (bytes of sampled weight; box by the allocated class)
+lookup       0.4%  110 MB
+store        0.9%  267 MB
+box         61.2%  17294 MB
+types        0.0%  2 MB
+forkjoin    26.2%  7388 MB
+libclos      1.3%  380 MB
+tuples       9.7%  2739 MB
+libobj       0.1%  33 MB
+program      0.1%  30 MB
+## allocation by class (top 15)
+ 29.9%      8435 MB  box: fortress.FortressLibrary$ZZ32
+ 26.1%      7384 MB  tasks ($taskN)
+ 24.8%      7002 MB  box: fortress.FortressLibrary$RR64
+  9.7%      2739 MB  tuples
+  6.6%      1857 MB  box: fortress.FortressBuiltin$Boolean
+  0.9%       245 MB  java.lang.Object[]
+  0.7%       208 MB  closures ($=fn@...)
+  0.3%        78 MB  RangeInternals$CompactFullParScalarRange
+  0.2%        51 MB  RangeInternals$task6⟦☃⟧
+  0.1%        42 MB  RangeInternals$CompactFullSeqScalarRange
+  0.1%        41 MB  com.sun.fortress.compiler.runtimeValues.RTTI[]
+  0.1%        28 MB  byte[]
+  0.1%        27 MB  com.sun.fortress.compiler.runtimeValues.MutableFValue
+  0.0%        13 MB  java.util.regex.Matcher
+  0.0%        12 MB  fortress.FortressLibrary$\=Just⟦com\|sun\|fortress\|compiler\|runtimeValues\|FRR64⟧
+## top leaf frames of each part (top 4 each)
+lookup       0.9%  java.util.Vector.indexOf
+lookup       0.1%  java.lang.String.checkIndex
+lookup       0.1%  com.sun.fortress.runtimeSystem.RTHelpers.loadClosureClass
+lookup       0.1%  java.util.regex.Pattern$Start.match
+stm          0.5%  com.sun.fortress.runtimeSystem.BaseTask.getCurrentTask
+stm          0.1%  com.sun.fortress.runtimeSystem.BaseTask.inATransaction
+stm          0.1%  com.sun.fortress.runtimeSystem.BaseTask.getCurrentTransaction
+stm          0.0%  com.sun.fortress.compiler.runtimeValues.FortressArrayStore.transaction
+store        4.8%  com.sun.fortress.nativeHelpers.arrayOps.get
+store        4.2%  native.com.sun.fortress.nativeHelpers.arrayOps.get
+store        0.2%  java.lang.invoke.VarHandleReferences$Array.compareAndSet
+store        0.1%  com.sun.fortress.nativeHelpers.arrayOps.make
+box          4.4%  fortress.FortressLibrary$ZZ32.make
+box          3.3%  fortress.FortressLibrary$RR64.make
+box          2.9%  com.sun.fortress.compiler.runtimeValues.FBoolean.<init>
+box          2.1%  fortress.FortressBuiltin$Boolean.make
+types        0.7%  \=AbstractArrow⟦Tuple⟦com\|sun\|fortress\|compiler\|runtimeValues\|FZZ32,com\|sun\|fortress\|compiler\|runtime
+types        0.2%  com.sun.fortress.compiler.runtimeValues.RTTI.runtimeSupertypeOf
+types        0.2%  RangeInternals$CompactFullParScalarRange$RTTIc.lazyInit
+types        0.2%  fortress.FortressLibrary$FullRange$RTTIc.lazyInit
+forkjoin     4.9%  fortress.FortressLibrary$task3.compute
+forkjoin     4.5%  java.util.concurrent.ForkJoinPool$WorkQueue.push
+forkjoin     4.5%  java.util.concurrent.ForkJoinPool.deactivate
+forkjoin     4.1%  com.sun.fortress.runtimeSystem.BaseTask.joinOrRun
+numbers      0.4%  fortress.FortressLibrary$ZZ32.∸☞0
+numbers      0.3%  native.com.sun.fortress.nativeHelpers.simpleIntArith.intLT
+numbers      0.2%  fortress.FortressLibrary$ZZ32.\^☞0
+numbers      0.2%  native.com.sun.fortress.nativeHelpers.simpleIntArith.intOverflowingAdd
+mulrec       9.2%  FortressLibrary$\=fn@3144\!9-3169\!14⟦com\|sun\|fortress\|compiler\|runtimeValues\|FRR64,b0,b1,16,16,16⟧.apply
+mulrec       6.1%  FortressLibrary$\=fn@3144\!9-3169\!14⟦com\|sun\|fortress\|compiler\|runtimeValues\|FRR64,b0,b1,16,16,64⟧.apply
+mulrec       3.9%  FortressLibrary$\=fn@3144\!9-3169\!14⟦com\|sun\|fortress\|compiler\|runtimeValues\|FRR64,b0,b1,16,64,16⟧.apply
+mulrec       1.5%  FortressLibrary$\=fn@3144\!9-3169\!14⟦com\|sun\|fortress\|compiler\|runtimeValues\|FRR64,b0,b1,27,16,16⟧.apply
+libclos      0.9%  RangeInternals⚙$\=CompactFullSeqScalarRange☝generate⟦RangeInternals\%CompactFullSeqScalarRange,☃⟧✉$\=✚Arrow⟦Tu
+libclos      0.9%  RangeInternals$CompactFullSeqScalarRange.loop♙
+libclos      0.9%  FortressLibrary$\=fn@2811\!67-79⟦com\|sun\|fortress\|compiler\|runtimeValues\|FRR64⟧.apply
+libclos      0.5%  FortressLibrary$\=fn@2801\!13-32⟦com\|sun\|fortress\|compiler\|runtimeValues\|FRR64,4192⟧.apply
+libobj       1.9%  fortress.FortressLibrary$\=TransposedMatrix⟦com\|sun\|fortress\|compiler\|runtimeValues\|FRR64,16,16⟧.get♙
+libobj       0.2%  fortress.FortressLibrary⚙$\=Matrix☝mul⟦fortress\|FortressLibrary\%Matrix⟦com\|sun\|fortress\|compiler\|runtime
+libobj       0.2%  fortress.FortressLibrary$\=Matrix⟦com\|sun\|fortress\|compiler\|runtimeValues\|FRR64,64,4⟧$DefaultTraitMethods
+libobj       0.1%  fortress.FortressLibrary$\=Matrix⟦com\|sun\|fortress\|compiler\|runtimeValues\|FRR64,16,16⟧$DefaultTraitMethod
+program      0.2%  ArrayAlgebra$\=fn@66\!142-67\!90⟦4,16,4,16⟧.apply
+program      0.2%  MicroGpt⚙$\=Gpt☝step⟦MicroGpt\%Gpt⟦16,16,4,4,27⟧,1,4192,16,16,4,4,27⟧✉$\=✚Arrow⟦Tuple⟦☝,fortress\|FortressLibr
+program      0.1%  ArrayAlgebra⚙$flat⟦4192⟧✉$\=✚Arrow⟦fortress\|FortressLibrary\%ImmutableArray⟦fortress\|FortressLibrary\%Array⟦
+program      0.1%  ArrayAlgebra$\=fn@16\!90-103⟦16⟧.apply
+jdk          0.0%  jdk.internal.math.DoubleToDecimal.toDecimal
+jdk          0.0%  sun.nio.cs.UTF_8$Encoder.encodeArrayLoop
+jdk          0.0%  sun.nio.cs.StreamEncoder.writeBytes
+jdk          0.0%  sun.nio.cs.StreamEncoder.implWrite
+other        0.8%  \=ConcreteTuple⟦com\|sun\|fortress\|compiler\|runtimeValues\|FZZ32,com\|sun\|fortress\|compiler\|runtimeValues
+other        0.1%  com.sun.fortress.runtimeSystem.BAlongTreeNode.getObject
+other        0.0%  native.com.sun.fortress.nativeHelpers.simpleLongArith.longOverflowingDiv
+other        0.0%  native.com.sun.fortress.nativeHelpers.fileOps.jbwWriteString
+
+## jfr view hot-methods
+
+                                                                                                                                     Java Methods that Execute the Most
+
+Method                                                                                                                                                                                                                                                                                      Samples Percent
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- ------- -------
+FortressLibrary$\=fn@3144\!9-3169\!14?com\|sun\|fortress\|compiler\|runtimeValues\|FRR64,b0,b1,16,16,16?.apply(FZZ32, FZZ32, FZZ32, FZZ32, FZZ32, FZZ32)                                                                                                                                        628   9.18%
+FortressLibrary$\=fn@3144\!9-3169\!14?com\|sun\|fortress\|compiler\|runtimeValues\|FRR64,b0,b1,16,16,64?.apply(FZZ32, FZZ32, FZZ32, FZZ32, FZZ32, FZZ32)                                                                                                                                        413   6.04%
+fortress.FortressLibrary$task3.compute()                                                                                                                                                                                                                                                        337   4.93%
+com.sun.fortress.nativeHelpers.arrayOps.get(FortressArrayStore, int)                                                                                                                                                                                                                            328   4.80%
+java.util.concurrent.ForkJoinPool$WorkQueue.push(ForkJoinTask, ForkJoinPool, boolean)                                                                                                                                                                                                           309   4.52%
+java.util.concurrent.ForkJoinPool.deactivate(ForkJoinPool$WorkQueue, int)                                                                                                                                                                                                                       306   4.47%
+fortress.FortressLibrary$ZZ32.make(int)                                                                                                                                                                                                                                                         300   4.39%
+native.com.sun.fortress.nativeHelpers.arrayOps.get(FJavaArrayStore, FZZ32)                                                                                                                                                                                                                      290   4.24%
+com.sun.fortress.runtimeSystem.BaseTask.joinOrRun()                                                                                                                                                                                                                                             278   4.06%
+java.util.concurrent.RecursiveAction.exec()                                                                                                                                                                                                                                                     272   3.98%
+java.util.concurrent.ForkJoinTask.signalWaiters()                                                                                                                                                                                                                                               266   3.89%
+FortressLibrary$\=fn@3144\!9-3169\!14?com\|sun\|fortress\|compiler\|runtimeValues\|FRR64,b0,b1,16,64,16?.apply(FZZ32, FZZ32, FZZ32, FZZ32, FZZ32, FZZ32)                                                                                                                                        263   3.85%
+fortress.FortressLibrary$RR64.make(double)                                                                                                                                                                                                                                                      225   3.29%
+com.sun.fortress.compiler.runtimeValues.FBoolean.<init>(boolean)                                                                                                                                                                                                                                201   2.94%
+fortress.FortressBuiltin$Boolean.make(boolean)                                                                                                                                                                                                                                                  146   2.13%
+fortress.FortressLibrary$\=TransposedMatrix?com\|sun\|fortress\|compiler\|runtimeValues\|FRR64,16,16?.get?(FZZ32, FZZ32)                                                                                                                                                                        133   1.94%
+FortressLibrary$\=fn@3144\!9-3169\!14?com\|sun\|fortress\|compiler\|runtimeValues\|FRR64,b0,b1,27,16,16?.apply(FZZ32, FZZ32, FZZ32, FZZ32, FZZ32, FZZ32)                                                                                                                                        101   1.48%
+fortress.FortressLibrary$task2.compute()                                                                                                                                                                                                                                                         69   1.01%
+java.util.concurrent.ForkJoinPool.helpJoin(ForkJoinTask, ForkJoinPool$WorkQueue, boolean)                                                                                                                                                                                                        65   0.95%
+FortressLibrary$\=fn@3144\!9-3169\!14?com\|sun\|fortress\|compiler\|runtimeValues\|FRR64,b0,b1,64,16,16?.apply(FZZ32, FZZ32, FZZ32, FZZ32, FZZ32, FZZ32)                                                                                                                                         65   0.95%
+FortressLibrary$\=fn@3144\!9-3169\!14?com\|sun\|fortress\|compiler\|runtimeValues\|FRR64,b0,b1,16,27,16?.apply(FZZ32, FZZ32, FZZ32, FZZ32, FZZ32, FZZ32)                                                                                                                                         64   0.94%
+RangeInternals?$\=CompactFullSeqScalarRange?generate?RangeInternals\%CompactFullSeqScalarRange,???$\=?Arrow?Tuple??,fortress\|FortressLibrary\%Reduction?T?,Arrow?com\|sun\|fortress\|compiler\|runtimeValues\|FZZ32,T??,T?.the_function(...)                                                    62   0.91%
+java.util.Vector.indexOf(Object, int)                                                                                                                                                                                                                                                            61   0.89%
+FortressLibrary$\=fn@2811\!67-79?com\|sun\|fortress\|compiler\|runtimeValues\|FRR64?.apply(FRR64)                                                                                                                                                                                                59   0.86%
+RangeInternals$CompactFullSeqScalarRange.loop?(\=Arrow?com\|sun\|fortress\|compiler\|runtimeValues\|FZZ32,??)                                                                                                                                                                                    59   0.86%
+
+## jfr view allocation-by-class
+
+                                                                                                                                            Allocation by Class
+
+Object Type                                                                                                                                                                                                                                                                             Allocation Pressure
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -------------------
+fortress.FortressLibrary$ZZ32                                                                                                                                                                                                                                                                        40.79%
+fortress.FortressLibrary$RR64                                                                                                                                                                                                                                                                        20.65%
+fortress.FortressLibrary$task3                                                                                                                                                                                                                                                                       15.95%
+\=ConcreteTuple?com\|sun\|fortress\|compiler\|runtimeValues\|FZZ32,com\|sun\|fortress\|compiler\|runtimeValues\|FZZ32?                                                                                                                                                                                8.07%
+fortress.FortressBuiltin$Boolean                                                                                                                                                                                                                                                                      6.11%
+fortress.FortressLibrary$task2                                                                                                                                                                                                                                                                        3.72%
+fortress.FortressLibrary$task5                                                                                                                                                                                                                                                                        1.04%
+java.lang.Object[]                                                                                                                                                                                                                                                                                    0.72%
+RangeInternals$task7                                                                                                                                                                                                                                                                                  0.57%
+fortress.FortressLibrary$task4                                                                                                                                                                                                                                                                        0.53%
+RangeInternals$CompactFullParScalarRange                                                                                                                                                                                                                                                              0.23%
+int[]                                                                                                                                                                                                                                                                                                 0.15%
+RangeInternals$task6???                                                                                                                                                                                                                                                                               0.15%
+RangeInternals$CompactFullSeqScalarRange                                                                                                                                                                                                                                                              0.12%
+com.sun.fortress.compiler.runtimeValues.RTTI[]                                                                                                                                                                                                                                                        0.12%
+ArrayAlgebra$\=fn@67\!30-43?4,16,4,16?                                                                                                                                                                                                                                                                0.12%
+byte[]                                                                                                                                                                                                                                                                                                0.09%
+com.sun.fortress.compiler.runtimeValues.MutableFValue                                                                                                                                                                                                                                                 0.08%
+FortressLibrary$\=fn@4210\!55-76?com\|sun\|fortress\|compiler\|runtimeValues\|FZZ32,com\|sun\|fortress\|compiler\|runtimeValues\|FZZ32,??                                                                                                                                                             0.07%
+RangeInternals$\=fn@1345\!13-1355\!18???                                                                                                                                                                                                                                                              0.07%
+RangeInternals$\=fn@1362\!13-1376\!18                                                                                                                                                                                                                                                                 0.07%
+ArrayAlgebra$\=fn@67\!30-43?16,4,4,16?                                                                                                                                                                                                                                                                0.05%
+java.util.regex.Matcher                                                                                                                                                                                                                                                                               0.04%
+fortress.FortressLibrary$\=Just?com\|sun\|fortress\|compiler\|runtimeValues\|FRR64?                                                                                                                                                                                                                   0.04%
+FortressLibrary$\=fn@2801\!13-32?com\|sun\|fortress\|compiler\|runtimeValues\|FRR64,16?                                                                                                                                                                                                               0.04%
+
+## jfr view gc-pauses
+
+GC Pauses
+---------
+
+Total Pause Time: 411 ms
+
+Number of Pauses: 79
+
+Minimum Pause Time: 1.52 ms
+
+Median Pause Time: 4.52 ms
+
+Average Pause Time: 5.20 ms
+
+P90 Pause Time: 9.39 ms
+
+P95 Pause Time: 11.8 ms
+
+P99 Pause Time: 15.6 ms
+
+P99.9% Pause Time: 15.6 ms
+
+Maximum Pause Time: 15.6 ms
+
+## jfr view gc-cpu-time
+
+GC CPU Time
+-----------
+
+GC User Time: 330 ms
+
+GC System Time: 20.0 ms
+
+GC Wall Clock Time: 470 ms
+
+Total Time: 36.1 s
+
+GC Count: 79
