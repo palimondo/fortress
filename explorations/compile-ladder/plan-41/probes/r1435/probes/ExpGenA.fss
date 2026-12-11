@@ -1,0 +1,8 @@
+component ExpGenA
+export ExpGenA
+trait R[\I\]
+  opr =(self, b: R[\I\]): Boolean = false
+end
+trait Q[\I\] extends R[\I\] end
+eqq[\I\](a: R[\I\], b: R[\I\]): Boolean = a = b
+end

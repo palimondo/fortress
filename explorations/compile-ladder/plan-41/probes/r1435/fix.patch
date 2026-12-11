@@ -1,0 +1,87 @@
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java b/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
+index c6e060b3a7..20e03e2962 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
+@@ -1732,6 +1732,70 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+         return result;
+     }
+ 
++    /*
++     * The names that the current trait or object inherits two declarations of, one whose
++     * domain lies strictly below the other's, where the two do not both come through its
++     * first supertrait.  Its class extends the class of its first supertrait only
++     * (forTraitDecl), so the dispatch method that the class of a later supertrait holds for
++     * that supertrait's own more specific declaration (this method, run for that supertrait)
++     * is not inherited.  Without one of its own, the class runs the wider declaration's body
++     * where a call reaches it at the wider declaration's descriptor: a call through the wider
++     * trait's type, from a component whose own dispatch does not hold the narrower
++     * declaration, as Range's = for a CompactFullRange2D, whose first supertrait is
++     * CompactFullRange and whose Range2D comes through FullRange2D.  A payload object's class
++     * extends no supertrait's class, so no declaration comes through its first.  Left out,
++     * as by narrowingBridges: a name with a declaration that has static parameters of its own
++     * or is a parametric operator, and one whose domain at the current type names a static
++     * parameter.  inherited is properlyInheritedMethodsNotIdenticallyCovered by name.
++     */
++    private Set<IdOrOpOrAnonymousName> laterSupertraitOverloadNames(
++            List<TraitTypeWhere> extendsClause,
++            MultiMap<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> inherited,
++            OverloadingOracle oa) {
++        Set<Functional> viaFirst = Collections.newSetFromMap(new java.util.IdentityHashMap<Functional, Boolean>());
++        if (payloadObjectSuper == null && extendsClause.size() > 0 &&
++            extendsClause.get(0).getBaseType() instanceof TraitType)
++            for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> f :
++                     firstSupertraitMethods((TraitType) extendsClause.get(0).getBaseType()).secondSet())
++                viaFirst.add(f._1());
++        Set<IdOrOpOrAnonymousName> names = new HashSet<IdOrOpOrAnonymousName>();
++        for (Map.Entry<IdOrOpOrAnonymousName, Set<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>> e :
++                 inherited.entrySet()) {
++            List<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> decls = byPlace(e.getValue());
++            List<Type> domains = new ArrayList<Type>();
++            boolean plain = true;
++            for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> d : decls) {
++                Functional f = d._1();
++                if (!f.staticParameters().isEmpty() || f instanceof ParametricOperator || !(f instanceof HasSelfType)) {
++                    plain = false;
++                    break;
++                }
++                Type domain = d._2().replaceInEverything(oa.getNoSelfDomainType(f));
++                if (mentionsTypeVariable(domain)) {
++                    plain = false;
++                    break;
++                }
++                domains.add(domain);
++            }
++            if (!plain) continue;
++            search:
++            for (int i = 0; i < decls.size(); i++)
++                for (int j = 0; j < decls.size(); j++) {
++                    Functional narrow = decls.get(i)._1();
++                    Functional wide = decls.get(j)._1();
++                    if (i == j || narrow == wide ||
++                        ((HasSelfType) narrow).selfPosition() != ((HasSelfType) wide).selfPosition() ||
++                        (viaFirst.contains(narrow) && viaFirst.contains(wide)))
++                        continue;
++                    if (oa.lteq(domains.get(i), domains.get(j)) && !oa.lteq(domains.get(j), domains.get(i))) {
++                        names.add(e.getKey());
++                        break search;
++                    }
++                }
++        }
++        return names;
++    }
++
+     /**
+      * 
+      * Deals with overloading and narrowed signatures in the mapping
+@@ -1865,6 +1929,11 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+         for (edu.rice.cs.plt.tuple.Pair<IdOrOpOrAnonymousName, DeclaredMethod> ent : ti.dottedMethods()) {
+             nameToFSets.putItem(ent.first(), ent.second());
+         }
++        /* A name that this type does not declare, but among whose inherited declarations its
++         * class must dispatch (laterSupertraitOverloadNames): with no declaration of its own,
++         * the loop below gathers the inherited ones and writes the dispatch among them. */
++        for (IdOrOpOrAnonymousName name : laterSupertraitOverloadNames(extendsClause, toConsiderFixed, oa))
++            if (!nameToFSets.containsKey(name)) nameToFSets.putKey(name);
+         
+         /*
+          * The subtype-defined methods can overlap in several ways.

@@ -1,0 +1,25 @@
+component ExpRangeEq
+export Executable
+
+run(): () = do
+  m = matrix[\RR64,2,2\]()
+  n = matrix[\RR64,2,2\]().fill(1.0)
+  println("matrix bounds " (m.bounds = n.bounds))
+  mb = m.bounds
+  println("matrix bounds self " (mb = mb))
+  k: ZZ32 = 4
+  r = 0#k
+  s = 0#k
+  println("scalar 0#k = 0#k " (r = s))
+  println("scalar r = r " (r = r))
+  v = vector[\RR64,3\]()
+  w = vector[\RR64,3\]()
+  println("vector bounds " (v.bounds = w.bounds))
+  t = array3[\RR64,2,2,2\]()
+  u = array3[\RR64,2,2,2\]()
+  println("array3 bounds " (t.bounds = u.bounds))
+  p = (0,0)#(k,k)
+  q = (0,0)#(k,k)
+  println("pair ranges " (p = q))
+end
+end

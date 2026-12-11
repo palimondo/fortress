@@ -1,0 +1,14 @@
+(* A trait Wide with a functional and a dotted method, and calls of both at Wide's type, for OverloadThroughLaterSupertrait. *)
+component OverloadLaterWide
+export OverloadLaterWide
+
+trait Wide
+  pairKind(self, other: Wide): String = "wide"
+  dottedKind(other: Wide): String = "wide"
+end
+trait Plain extends Wide end
+
+pairKindAtWide(a: Wide, b: Wide): String = pairKind(a, b)
+dottedKindAtWide(a: Wide, b: Wide): String = a.dottedKind(b)
+
+end

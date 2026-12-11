@@ -1,0 +1,5 @@
+# The program that compares two matrices' and two rank-3 arrays' bounds and assigns one array to the other runs and passes its checks.
+tests=OneLibraryRunMatrixBoundsEquality
+link
+run
+run_out_contains=PASS

@@ -1,0 +1,3 @@
+# The program that compares two matrices' and two rank-3 arrays' bounds and assigns one array to the other links under the one library's selection.
+tests=OneLibraryRunMatrixBoundsEquality
+link

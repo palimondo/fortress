@@ -1,0 +1,26 @@
+component ExpTraitOrder
+export Executable
+
+trait R[\I\]
+  opr =(self, b: R[\I\]): Boolean = false
+end
+trait Q[\I\] extends R[\I\] end
+trait R2 extends R[\ZZ32\]
+  getter k(): ZZ32
+  opr =(self, other: R2): Boolean = self.k = other.k
+end
+object First(k: ZZ32) extends { R2, Q[\ZZ32\] } end
+object Second(k: ZZ32) extends { Q[\ZZ32\], R2 } end
+
+eqq[\I\](a: R[\I\], b: R[\I\]): Boolean = a = b
+eqz(a: R[\ZZ32\], b: R[\ZZ32\]): Boolean = a = b
+
+run(): () = do
+  a = First(1)
+  b = First(1)
+  println("first: direct " (a = b) ", at R " eqz(a, b) ", generic " eqq[\ZZ32\](a, b))
+  c = Second(1)
+  d = Second(1)
+  println("second: direct " (c = d) ", at R " eqz(c, d) ", generic " eqq[\ZZ32\](c, d))
+end
+end

@@ -1,0 +1,14 @@
+component ExpOrdMain
+import ExpOrdA.{...}
+import ExpOrdB.{...}
+export Executable
+
+run(): () = do
+  a = First(1)
+  b = First(1)
+  println("first: direct " (a = b) ", at R " eqz(a, b) ", generic " eqq[\ZZ32\](a, b))
+  c = Second(1)
+  d = Second(1)
+  println("second: direct " (c = d) ", at R " eqz(c, d) ", generic " eqq[\ZZ32\](c, d))
+end
+end

@@ -1,0 +1,27 @@
+component ExpRange2D
+export Executable
+
+eqAt(a: Range[\(ZZ32,ZZ32)\], b: Range[\(ZZ32,ZZ32)\]): Boolean = a = b
+eqAt3(a: Range[\(ZZ32,ZZ32,ZZ32)\], b: Range[\(ZZ32,ZZ32,ZZ32)\]): Boolean = a = b
+capAt(a: Range[\(ZZ32,ZZ32)\], b: Range[\(ZZ32,ZZ32)\]): Range[\(ZZ32,ZZ32)\] = a INTERSECTION b
+cmpAt(a: Range[\(ZZ32,ZZ32)\], b: Range[\(ZZ32,ZZ32)\]): Comparison = a CMP b
+fcmpAt(a: Range[\(ZZ32,ZZ32)\], b: Range[\(ZZ32,ZZ32)\]): Comparison = a FORWARD_CMP b
+
+run(): () = do
+  k: ZZ32 = 4
+  a = (0,0)#(k,k)
+  b = (1,1)#(2,2)
+  c = (0,0)#(k,k)
+  d = (0,0):(3,3)
+  println("eq a c " eqAt(a, c) ", eq a b " eqAt(a, b) ", eq a d " eqAt(a, d))
+  println("cap a b " capAt(a, b) ", cap b a " capAt(b, a))
+  println("cmp a b " cmpAt(a, b) ", cmp b a " cmpAt(b, a) ", cmp a c " cmpAt(a, c))
+  println("fcmp a b " fcmpAt(a, b) ", fcmp a c " fcmpAt(a, c))
+  m = matrix[\RR64,4,4\]().fill(2.0)
+  s = m[(1,1)#(2,2)]
+  println("sub " s.bounds " " s[0,0])
+  t = array3[\RR64,2,2,2\]()
+  u = (0,0,0)#(2,2,2)
+  println("3d eq " eqAt3(t.bounds, u))
+end
+end
