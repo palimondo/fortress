@@ -52,7 +52,8 @@
 // the skeptic's old-code tool, its check of the worker's REPORT.md and record.md on the branch and "You build
 // nothing to check"; no brief naming the journal fallback removed on 2026-12-08 (reportText, recordText,
 // journal-text.py, textCommands); the commit's one atomic push of
-// the three refs, its retry the same command whole (C6), and the quick microGPT check; the compiled check of the same
+// the three refs, its retry the same command whole (C6), and the quick microGPT check, the base build passed to it as MG_BASE so that
+// each program runs right after the base's run of it on the same host (review queue item 662, (c)); the compiled check of the same
 // three programs (step 0b, compile-ladder/plan-41/gate-step.md), started only after the walk check's EXIT=, never twice on a
 // resume (A18), its jars copied by the gate between testFast and testSystem, and a failure of it listed as microgpt-compiled.1
 // with the push not held (MC1 to MC3); a merged-tree repair's
@@ -618,6 +619,7 @@ function check(sc, out) {
       if (/git push origin main(:|,)/.test(p)) probs.push('the commit stage still pushes a ref alone')
       const mg = p.match(/mg-run\.sh[^']*'/)   // step 0's line, to the end of its nohup bash -c '...'
       if (!mg || / full/.test(mg[0])) probs.push('the commit stage does not run the quick microGPT check')
+      if (!/\[ -e \S*microgpt-walk\.txt \] \|\| nohup bash -c '\( MG_BASE=\S+ \S*\/mg-run\.sh \S*microgpt-walk batch-\S+ \)/.test(p) || p.indexOf("'( MG_BASE=" + BASE_BUILD + ' ') < 0) probs.push('the commit stage\'s step 0 does not pass the base build, ' + BASE_BUILD + ', to the walk check as MG_BASE, so no program is timed against the base on the same host (review queue item 662, (c))')
       const mgc = p.indexOf('/mg-compiled.sh '), walkEnd = p.search(/0b\. As soon as step 0's check has ended, and never beside it[^\n]*holds its EXIT= line \(wait_for \S*microgpt-walk\.txt\)/)
       if (mgc < 0 || !/\[ -e \S*microgpt-compiled\.txt \] \|\| nohup bash -c '\( \S*\/mg-compiled\.sh \S*microgpt-compiled batch-\S+ \)/.test(p)) probs.push('the commit stage does not start the compiled microGPT check, guarded against a second start (step 0b)')
       if (walkEnd < 0 || walkEnd > mgc || p.indexOf('/mg-run.sh') > walkEnd) probs.push('the commit stage does not start the compiled check only after the walk check\'s EXIT= (step 0b after step 0)')
