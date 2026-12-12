@@ -5098,3 +5098,15 @@ The fix round of the same routing (`check.md`, C1, C87 and the routing writer's 
 ### Pavol's answers, in the order they are needed
 
 13. The array questions of phase 5, six forks in the order the clean list gives (`reviews/array-design-ways.md` section 8; R6), each one question with its ways, the library's own way first; his ruling on R-40 holds, and so does the array decisions' place after the switch-over (P-85):
+
+## Moved at climb batch 41's plan, 2026-12-11
+
+The planner of climb batch 41 wrote the change (`compile-ladder/plan-41/plan-change.md`); the coordinator applied it. His word of 07:59 UTC on 2026-12-11, 'pack the next batch to the rim with smart decisions, eliminating naive work, eliminating all the gaps, rows that were detected that are blocking us, so that we get everything compiled', and his choice of one run.
+
+- Rewritten: in "Where we stand", the line "Next.", to climb batch 41 (the change's section 1), its draft rows named by the numbers they were filed under, R-1460's rewrite and R-1461 to R-1463.
+- Added: in phase 4's step 2, the paragraph of its third target, climb batch 41, and its two lines (the change's section 2), draft rows D-2 and D-4 named as R-1461 and R-1463.
+- Sections 3 to 6 of the change wait for the landing, where the landing bears them out.
+
+### Where we stand
+
+- **Next.** The batch after climb batch 40's two runs, phase 4's step 2, its second target, not yet planned: microGPT's three programs compiled and run on the one library. Its first walls are the four that the probes after run 2 traced, each with a fix and a test not yet landed: R-1435 (C4, and the APL program last), R-1436 (C5), R-1063 and R-1441 (the APL program); with the four, each program passes 7 of 7 compiled (F-491; `reviews/batch-40b-review.md`, Part 4, step 2). Its launch takes his go: the standing go of 15:07:33 UTC on 2026-12-09 covered climb batch 40's two runs. Still owed before its launch (`reviews/batch-40b-review.md`, "The steps due before the next launch"): a base build of the landed tree; finding 1 put to him (review-queue item 657); the probes' branches merged; the ladder and the three programs' compiled runs on the landed tree; the walk check timed once with nothing beside it. What is in flight, and the steps due before each launch, is `coordinator/BOOT.md`.
