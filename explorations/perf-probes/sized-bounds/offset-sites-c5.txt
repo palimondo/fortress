@@ -1,0 +1,19 @@
+offset: 114489 calls a step (588898 and 2878678 calls in the two runs, 20 steps between)
+   49140   42.9 %  ArrayAlgebra:61              read  rank 2
+   17843   15.6 %  ArrayAlgebra:16              read  rank 1
+   11441   10.0 %  ArrayAlgebra:41              read  rank 1
+    8390    7.3 %  ArrayAlgebra:20              read  rank 1
+    5786    5.1 %  ArrayAlgebra:87              read  rank 2
+    4190    3.7 %  ArrayAlgebra:81              write rank 1
+    3075    2.7 %  ArrayAlgebra:17              read  rank 2
+    2570    2.2 %  ArrayAlgebra:62              read  rank 2
+    2226    1.9 %  ArrayAlgebra:91              write rank 2
+    2226    1.9 %  ArrayAlgebra:91              read  rank 1
+    1809    1.6 %  ArrayAlgebra:96              write rank 2
+    1775    1.6 %  ArrayAlgebra:96              read  rank 1
+    1028    0.9 %  ArrayAlgebra:65              read  rank 2
+    1018    0.9 %  ArrayAlgebra:70              read  rank 2
+     514    0.4 %  ArrayAlgebra:42              read  rank 1
+     509    0.4 %  ArrayAlgebra:42              read  rank 2
+     432    0.4 %  ArrayAlgebra:36              read  rank 2
+     432    0.4 %  ArrayAlgebra:36              read  rank 1

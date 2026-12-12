@@ -1,0 +1,11 @@
+nmethod 2: mul, shared by all sizes, 1682 instructions, 32 unsigned compare-and-branch in all
+  loop: 19 instructions, 1 multiplies, 1 unsigned compare-and-exit:
+      cmp    ebp,r8d ; jae    0x7f2f948f54c6
+  loop: 32 instructions, 2 multiplies, 4 unsigned compare-and-exit:
+      cmp    r9d,r11d ; jae    0x7f2f948f5280
+      cmp    r9d,r8d ; jae    0x7f2f948f5308
+      cmp    r9d,r11d ; jae    0x7f2f948f5282
+      cmp    r9d,r8d ; jae    0x7f2f948f530a
+  loop: 18 instructions, 1 multiplies, 2 unsigned compare-and-exit:
+      cmp    r9d,r11d ; jae    0x7f2f948f5563
+      cmp    r9d,r8d ; jae    0x7f2f948f556f

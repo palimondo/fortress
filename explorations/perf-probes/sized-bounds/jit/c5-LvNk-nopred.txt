@@ -1,0 +1,33 @@
+nmethod 3: kDD, sizes 16,16,16, 220 instructions, 8 unsigned compare-and-branch in all
+  loop: 17 instructions, 4 multiplies, 0 unsigned compare-and-exit
+  loop: 14 instructions, 1 multiplies, 2 unsigned compare-and-exit:
+      cmp    edx,ebx ; jae    0x7f59ec8fe107
+      cmp    edx,r9d ; jae    0x7f59ec8fe156
+nmethod 6: kDD, sizes 16,64,16, 226 instructions, 8 unsigned compare-and-branch in all
+  loop: 17 instructions, 4 multiplies, 0 unsigned compare-and-exit
+  loop: 14 instructions, 1 multiplies, 2 unsigned compare-and-exit:
+      cmp    r9d,r10d ; jae    0x7f59ec92600f
+      cmp    r8d,r11d ; jae    0x7f59ec926062
+nmethod 7: kDD, sizes 16,16,64, 226 instructions, 8 unsigned compare-and-branch in all
+  loop: 17 instructions, 4 multiplies, 0 unsigned compare-and-exit
+  loop: 14 instructions, 1 multiplies, 2 unsigned compare-and-exit:
+      cmp    r9d,r10d ; jae    0x7f59ec922e8f
+      cmp    r8d,r11d ; jae    0x7f59ec922ee2
+nmethod 11: kDD, sizes 27,16,16, 220 instructions, 8 unsigned compare-and-branch in all
+  loop: 17 instructions, 4 multiplies, 0 unsigned compare-and-exit
+  loop: 14 instructions, 1 multiplies, 2 unsigned compare-and-exit:
+      cmp    edx,ebx ; jae    0x7f59ec95c507
+      cmp    edx,r9d ; jae    0x7f59ec95c556
+nmethod 13: kDD, sizes 16,16,27, 287 instructions, 8 unsigned compare-and-branch in all
+  loop: 15 instructions, 1 multiplies, 2 unsigned compare-and-exit:
+      cmp    r8d,esi ; jae    0x7f59ec969dc1
+      cmp    r8d,edi ; jae    0x7f59ec969e28
+  loop: 16 instructions, 4 multiplies, 0 unsigned compare-and-exit
+  loop: 14 instructions, 1 multiplies, 2 unsigned compare-and-exit:
+      cmp    r8d,esi ; jae    0x7f59ec969dc8
+      cmp    r8d,edi ; jae    0x7f59ec969e34
+nmethod 14: kDD, sizes 16,27,16, 229 instructions, 8 unsigned compare-and-branch in all
+  loop: 17 instructions, 4 multiplies, 0 unsigned compare-and-exit
+  loop: 14 instructions, 1 multiplies, 2 unsigned compare-and-exit:
+      cmp    r11d,r10d ; jae    0x7f59ec97d29b
+      cmp    ecx,r8d ; jae    0x7f59ec97d2f2

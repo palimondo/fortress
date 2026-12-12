@@ -1,0 +1,351 @@
+diff --git a/ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiatingClassloader.java b/ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiatingClassloader.java
+index 24080f0..2b9320a 100644
+--- a/ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiatingClassloader.java
++++ b/ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiatingClassloader.java
+@@ -488,6 +488,8 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
+         byte[] classData = cw.toByteArray();
+         // PROBE (perf-probes/unboxing-slice3): the hook of the specialised instance, after the expansion
+         classData = RR64Specialiser.afterExpansion(dename, xlation, classData);
++        // PROBE (perf-probes/sized-bounds): the sized kernels of N's product, and the count of offset's calls
++        classData = SizedBounds.afterExpansion(dename, xlation, classData);
+         if (ProjectProperties.getBoolean("fortress.bytecode.verify", false)) {
+             try {
+                 PrintWriter pw = new PrintWriter(System.out);
+diff --git a/ProjectFortress/src/com/sun/fortress/runtimeSystem/SizedBounds.java b/ProjectFortress/src/com/sun/fortress/runtimeSystem/SizedBounds.java
+new file mode 100644
+index 0000000..7d55572
+--- /dev/null
++++ b/ProjectFortress/src/com/sun/fortress/runtimeSystem/SizedBounds.java
+@@ -0,0 +1,332 @@
++/*******************************************************************************
++    PROBE (explorations/perf-probes/sized-bounds): the static sizes against the two bounds checks.
++ ******************************************************************************/
++
++package com.sun.fortress.runtimeSystem;
++
++import java.lang.invoke.VarHandle;
++import java.util.ArrayList;
++import java.util.List;
++import java.util.Map;
++import java.util.concurrent.ConcurrentHashMap;
++import java.util.concurrent.atomic.AtomicLong;
++
++import org.objectweb.asm.ClassReader;
++import org.objectweb.asm.ClassWriter;
++import org.objectweb.asm.Opcodes;
++import org.objectweb.asm.tree.*;
++
++import com.sun.fortress.compiler.runtimeValues.FZZ32;
++
++/**
++ * PROBE (explorations/perf-probes/sized-bounds).  Two things, both through slice 3's hook after the expansion
++ * of a generic class (RR64Specialiser.afterExpansion), both off unless their property is given:
++ * <ul>
++ * <li>fortress.sb.k: the Java product of slice 3's N (RR64Ops.mul) by a kernel for each layout of its two
++ *     operands (a row-major double[], or one read transposed), with int counters and the unit strides
++ *     written.  With k=o the loop is slice 3's own, its strides values of the run (kGen), reached through
++ *     mulK so that the timer of fortress.sb.time reads every form alike.  With k=s the kernels are this
++ *     class's own, and the sizes reach them as arguments.  With
++ *     k=k the hook copies {@link #mulK} and the four kernels into each expanded instance of Matrix's mul,
++ *     and writes that instance's sizes s0, s1, s2 into the copies as constants: the size of the type is
++ *     stamped into the specialised class.  With fortress.sb.exact each kernel first tests that its three
++ *     arrays have exactly the lengths that the sizes give.</li>
++ * <li>fortress.sb.count: a counter at the entry of each trait's offset (the library's bounds check), and a
++ *     sample of the callers' frames, printed when the JVM ends.</li>
++ * </ul>
++ * The kernels add each result element's products from left to right over the inner index, the first product
++ * added to nothing, as RR64Ops.mul and the library's leaf do, so no value moves.
++ */
++public final class SizedBounds implements Opcodes {
++
++    public static final String K = System.getProperty("fortress.sb.k", "");
++    public static final boolean EXACT = Boolean.getBoolean("fortress.sb.exact");
++    /** k=o: slice 3's own loop, the strides read at run time, through mulK (so that the timer below reads it too). */
++    public static final boolean GEN = K.equals("o");
++    /** fortress.sb.time: mulK times each call of a kernel (System.nanoTime), summed, printed when the JVM ends. */
++    public static final boolean TIME = Boolean.getBoolean("fortress.sb.time");
++    public static final boolean LOG = Boolean.getBoolean("fortress.sb.log");
++    public static final boolean COUNT = Boolean.getBoolean("fortress.sb.count");
++    public static final int EVERY = Integer.getInteger("fortress.sb.every", 97);
++
++    static final String ME = "com/sun/fortress/runtimeSystem/SizedBounds";
++    static final String MUL_DESC =
++        "(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Lcom/sun/fortress/compiler/runtimeValues/FZZ32;"
++        + "Lcom/sun/fortress/compiler/runtimeValues/FZZ32;Lcom/sun/fortress/compiler/runtimeValues/FZZ32;)Z";
++
++    static void log(String s) { if (LOG) System.err.println("[sb] " + s); }
++
++    /* ---------------- the hook ---------------- */
++
++    public static byte[] afterExpansion(String dename, Map<String, String> xlation, byte[] expanded) {
++        if (COUNT && dename.endsWith("$DefaultTraitMethods")) expanded = countOffsets(dename, expanded);
++        if (!K.isEmpty() && RR64Ops.ON && dename.startsWith("fortress/FortressLibrary⚙$Matrix☝mul⟦")
++            && RR64Specialiser.isRR64(xlation, "T"))
++            expanded = kernels(dename, xlation, expanded);
++        return expanded;
++    }
++
++    /** The expanded mul calls mulK in place of RR64Ops.mul: this class's (k=s), or its own copy with its sizes (k=k). */
++    static byte[] kernels(String dename, Map<String, String> xlation, byte[] expanded) {
++        ClassNode cn = new ClassNode();
++        new ClassReader(expanded).accept(cn, ClassReader.SKIP_FRAMES);
++        boolean stamp = K.equals("k");
++        int[] size = new int[3];
++        if (stamp) {
++            try {
++                size[0] = Integer.parseInt(xlation.get("s0")); size[1] = Integer.parseInt(xlation.get("s1"));
++                size[2] = Integer.parseInt(xlation.get("s2"));
++            } catch (RuntimeException e) {
++                log("mul " + dename + ": its sizes are not numerals (" + xlation + "): the kernels take them as arguments");
++                stamp = false;
++            }
++        }
++        int calls = 0;
++        for (MethodNode m : cn.methods)
++            for (AbstractInsnNode i = m.instructions.getFirst(); i != null; i = i.getNext())
++                if (i instanceof MethodInsnNode) {
++                    MethodInsnNode mi = (MethodInsnNode) i;
++                    if (mi.owner.equals(RR64Ops.ME) && mi.name.equals("mul") && mi.desc.equals(MUL_DESC)) {
++                        mi.owner = stamp ? cn.name : ME; mi.name = "mulK"; calls++;
++                    }
++                }
++        if (calls != 1) { log("mul " + dename + ": " + calls + " calls of RR64Ops.mul, left as expanded"); return expanded; }
++        if (stamp) {
++            ClassNode mine = new ClassNode();
++            try {
++                new ClassReader(SizedBounds.class.getResourceAsStream("SizedBounds.class")).accept(mine, ClassReader.SKIP_FRAMES);
++            } catch (java.io.IOException e) { throw new Error(e); }
++            int copied = 0;
++            for (MethodNode m : mine.methods) {
++                boolean kernel = m.name.length() == 3 && m.name.charAt(0) == 'k' && m.desc.equals("([D[D[DIII)V");
++                if (!kernel && !m.name.equals("mulK")) continue;
++                MethodNode c = new MethodNode(ACC_PUBLIC | ACC_STATIC, m.name, m.desc, null, null);
++                m.accept(c);
++                c.localVariables = null;
++                for (AbstractInsnNode i = c.instructions.getFirst(), next; i != null; i = next) {
++                    next = i.getNext();
++                    if (i instanceof MethodInsnNode) {
++                        MethodInsnNode mi = (MethodInsnNode) i;
++                        if (mi.owner.equals(ME) && mi.name.length() == 3 && mi.name.charAt(0) == 'k') mi.owner = cn.name;
++                    } else if (kernel && i instanceof VarInsnNode) {
++                        VarInsnNode v = (VarInsnNode) i;
++                        if (v.var >= 3 && v.var <= 5) {
++                            if (v.getOpcode() != ILOAD) throw new Error("sb: a kernel writes a size");
++                            c.instructions.set(v, new LdcInsnNode(Integer.valueOf(size[v.var - 3])));
++                        }
++                    }
++                }
++                cn.methods.add(c); copied++;
++            }
++            if (copied != 5) throw new Error("sb: " + copied + " of 5 methods copied into " + dename);
++        }
++        ClassWriter cw = new ClassWriter(ClassWriter.COMPUTE_MAXS);
++        cn.accept(cw);
++        log("mul " + dename + ": " + (stamp ? "kernels copied, sizes " + size[0] + ", " + size[1] + ", " + size[2] + " as constants"
++                                            : "kernels of SizedBounds, sizes as arguments") + (EXACT ? ", exact lengths tested" : ""));
++        return cw.toByteArray();
++    }
++
++    /* ---------------- run time: the product ---------------- */
++
++    /** What mulK needs of its operands: the three double[]s, the sizes, and the layout of a and b (0 DD, 1 DT, 2 TD, 3 TT). */
++    public static final class Prep {
++        public final double[] a, b, c; public final int n0, n1, n2, layout;
++        Prep(double[] a, double[] b, double[] c, int n0, int n1, int n2, int layout) {
++            this.a = a; this.b = b; this.c = c; this.n0 = n0; this.n1 = n1; this.n2 = n2; this.layout = layout;
++        }
++    }
++
++    public static final Prep DONE = new Prep(null, null, null, 0, 0, 0, -1);
++    static final AtomicLong[] BY_LAYOUT = { new AtomicLong(), new AtomicLong(), new AtomicLong(), new AtomicLong() };
++    static {
++        if (LOG && !K.isEmpty())
++            Runtime.getRuntime().addShutdownHook(new Thread(() ->
++                System.err.println("[sb] products by layout: DD " + BY_LAYOUT[0] + ", DT " + BY_LAYOUT[1] + ", TD " + BY_LAYOUT[2]
++                                   + ", TT " + BY_LAYOUT[3])));
++    }
++
++    /** As RR64Ops.mul up to its loops: null where the result is not a specialised __DefaultMatrix, DONE where a size is 0. */
++    public static Prep prep(Object a, Object b, Object r, FZZ32 s0, FZZ32 s1, FZZ32 s2) {
++        double[] C = r instanceof RR64Ops.DefaultRR64 ? RR64Ops.elements(r) : null;
++        if (C == null) return null;
++        int n0 = s0.getValue(), n1 = s1.getValue(), n2 = s2.getValue();
++        if (n0 == 0 || n1 == 0 || n2 == 0) return DONE;
++        if (RR64Specialiser.VOLATILE) RR64Specialiser.outsideTransaction();
++        RR64Ops.View A = RR64Ops.view(a, n0, n1), B = RR64Ops.view(b, n1, n2);
++        // a view with the column stride 1 is row-major (a transposed one with one row or column reads the same)
++        int layout = (A.cs != 1 ? 2 : 0) + (B.cs != 1 ? 1 : 0);
++        if (LOG) BY_LAYOUT[layout].incrementAndGet();
++        return new Prep(A.e, B.e, C, n0, n1, n2, layout);
++    }
++
++    public static void done() { VarHandle.fullFence(); }
++
++    /** r := a b.  Copied into each instance of mul with k=k, its calls of the kernels then the instance's own. */
++    public static boolean mulK(Object a, Object b, Object r, FZZ32 s0, FZZ32 s1, FZZ32 s2) {
++        Prep w = prep(a, b, r, s0, s1, s2);
++        if (w == null) return false;
++        if (w.layout < 0) return true;
++        long t0 = TIME ? System.nanoTime() : 0L;
++        if (GEN) kGen(w.a, w.b, w.c, w.n0, w.n1, w.n2, w.layout);
++        else switch (w.layout) {
++          case 0: kDD(w.a, w.b, w.c, w.n0, w.n1, w.n2); break;
++          case 1: kDT(w.a, w.b, w.c, w.n0, w.n1, w.n2); break;
++          case 2: kTD(w.a, w.b, w.c, w.n0, w.n1, w.n2); break;
++          default: kTT(w.a, w.b, w.c, w.n0, w.n1, w.n2); break;
++        }
++        if (TIME) note(System.nanoTime() - t0, w.n0 * w.n1 * w.n2);
++        done();
++        return true;
++    }
++
++    /** RR64Ops.mul's loop as slice 3 wrote it: one loop for every layout, its four strides values of the run. */
++    public static void kGen(double[] ae, double[] be, double[] C, int n0, int n1, int n2, int layout) {
++        int ars = (layout & 2) != 0 ? 1 : n1, acs = (layout & 2) != 0 ? n0 : 1;
++        int brs = (layout & 1) != 0 ? 1 : n2, bcs = (layout & 1) != 0 ? n1 : 1;
++        for (int p = 0; p < n0; p++) {
++            int pa = p * ars, pc = p * n2;
++            for (int q = 0; q < n2; q++) {
++                int qb = q * bcs;
++                double s = ae[pa] * be[qb];
++                for (int k = 1; k < n1; k++) s = s + ae[pa + k * acs] * be[k * brs + qb];
++                C[pc + q] = s;
++            }
++        }
++    }
++
++    /* The timer: the kernels' nanoseconds and multiply-adds, in all and from the call HALF on (the steady part
++       of a run: fortress.sb.time.from, a count of products). */
++    static final long FROM = Long.getLong("fortress.sb.time.from", 0L);
++    static final AtomicLong T_CALLS = new AtomicLong(), T_NS = new AtomicLong(), T_MA = new AtomicLong(),
++                            L_CALLS = new AtomicLong(), L_NS = new AtomicLong(), L_MA = new AtomicLong();
++    static {
++        if (TIME)
++            Runtime.getRuntime().addShutdownHook(new Thread(() -> {
++                if (T_CALLS.get() == 0) return;
++                System.err.println("[sb] kernels: " + T_CALLS.get() + " products, " + T_MA.get() + " multiply-adds, " + T_NS.get() + " ns");
++                System.err.println("[sb] kernels from product " + FROM + ": " + L_CALLS.get() + " products, " + L_MA.get()
++                                   + " multiply-adds, " + L_NS.get() + " ns");
++            }));
++    }
++
++    public static void note(long ns, int multiplyAdds) {
++        long n = T_CALLS.incrementAndGet(); T_NS.addAndGet(ns); T_MA.addAndGet(multiplyAdds);
++        if (n > FROM) { L_CALLS.incrementAndGet(); L_NS.addAndGet(ns); L_MA.addAndGet(multiplyAdds); }
++    }
++
++    /* The kernels: a of n0 by n1, b of n1 by n2, c of n0 by n2, row-major unless said.  No kernel assigns to
++       n0, n1 or n2: the copies replace each load of them by the instance's constant. */
++
++    /** a row-major, b row-major: a(p,k) = a[p n1 + k], b(k,q) = b[k n2 + q]. */
++    public static void kDD(double[] a, double[] b, double[] c, int n0, int n1, int n2) {
++        if (EXACT && (a.length != n0 * n1 || b.length != n1 * n2 || c.length != n0 * n2)) throw new IllegalStateException("sb: lengths");
++        for (int p = 0; p < n0; p++) {
++            int pa = p * n1, pc = p * n2;
++            for (int q = 0; q < n2; q++) {
++                double s = a[pa] * b[q];
++                for (int k = 1; k < n1; k++) s = s + a[pa + k] * b[k * n2 + q];
++                c[pc + q] = s;
++            }
++        }
++    }
++
++    /** a row-major, b read transposed: b(k,q) = b[q n1 + k]. */
++    public static void kDT(double[] a, double[] b, double[] c, int n0, int n1, int n2) {
++        if (EXACT && (a.length != n0 * n1 || b.length != n1 * n2 || c.length != n0 * n2)) throw new IllegalStateException("sb: lengths");
++        for (int p = 0; p < n0; p++) {
++            int pa = p * n1, pc = p * n2;
++            for (int q = 0; q < n2; q++) {
++                int qb = q * n1;
++                double s = a[pa] * b[qb];
++                for (int k = 1; k < n1; k++) s = s + a[pa + k] * b[qb + k];
++                c[pc + q] = s;
++            }
++        }
++    }
++
++    /** a read transposed, b row-major: a(p,k) = a[k n0 + p]. */
++    public static void kTD(double[] a, double[] b, double[] c, int n0, int n1, int n2) {
++        if (EXACT && (a.length != n0 * n1 || b.length != n1 * n2 || c.length != n0 * n2)) throw new IllegalStateException("sb: lengths");
++        for (int p = 0; p < n0; p++) {
++            int pc = p * n2;
++            for (int q = 0; q < n2; q++) {
++                double s = a[p] * b[q];
++                for (int k = 1; k < n1; k++) s = s + a[k * n0 + p] * b[k * n2 + q];
++                c[pc + q] = s;
++            }
++        }
++    }
++
++    /** a and b read transposed. */
++    public static void kTT(double[] a, double[] b, double[] c, int n0, int n1, int n2) {
++        if (EXACT && (a.length != n0 * n1 || b.length != n1 * n2 || c.length != n0 * n2)) throw new IllegalStateException("sb: lengths");
++        for (int p = 0; p < n0; p++) {
++            int pc = p * n2;
++            for (int q = 0; q < n2; q++) {
++                int qb = q * n1;
++                double s = a[p] * b[qb];
++                for (int k = 1; k < n1; k++) s = s + a[k * n0 + p] * b[qb + k];
++                c[pc + q] = s;
++            }
++        }
++    }
++
++    /* ---------------- the count of the library's bounds check ---------------- */
++
++    static final AtomicLong OFFSETS = new AtomicLong();
++    static final ConcurrentHashMap<String, AtomicLong> SITES = new ConcurrentHashMap<>();
++    static final StackWalker WALKER = StackWalker.getInstance();
++    static {
++        if (COUNT)
++            Runtime.getRuntime().addShutdownHook(new Thread(() -> {
++                long n = OFFSETS.get();
++                if (n == 0) return;
++                System.err.println("[sb] offset: " + n + " calls; sampled 1 in " + EVERY + ", by the callers' frames:");
++                List<Map.Entry<String, AtomicLong>> l = new ArrayList<>(SITES.entrySet());
++                l.sort((x, y) -> Long.compare(y.getValue().get(), x.getValue().get()));
++                for (Map.Entry<String, AtomicLong> e : l)
++                    System.err.println("[sb] site " + e.getValue().get() + " " + e.getKey());
++            }));
++    }
++
++    /** At the entry of a trait's offset. */
++    public static void countOffset() {
++        long n = OFFSETS.incrementAndGet();
++        if (n % EVERY != 0) return;
++        String site = WALKER.walk(s -> {
++            StringBuilder b = new StringBuilder(); int[] kept = { 0 };
++            s.skip(1).forEach(f -> {
++                if (kept[0] >= 6) return;
++                String c = f.getClassName(), m = f.getMethodName();
++                if (m.startsWith("offset") && kept[0] == 0) { if (b.length() == 0) b.append(shorten(c)).append(" <- "); return; }
++                b.append(shorten(c)).append('.').append(m).append(':').append(f.getLineNumber()).append(" <- ");
++                kept[0]++;
++            });
++            return b.toString();
++        });
++        SITES.computeIfAbsent(site, k -> new AtomicLong()).incrementAndGet();
++    }
++
++    static String shorten(String c) {
++        c = c.replace("com.sun.fortress.compiler.runtimeValues.", "").replace("com|sun|fortress|compiler|runtimeValues|", "")
++             .replace("fortress.FortressLibrary", "FL").replace("fortress|FortressLibrary", "FL");
++        return c.length() > 90 ? c.substring(0, 90) + "…" : c;
++    }
++
++    static byte[] countOffsets(String dename, byte[] expanded) {
++        ClassNode cn = new ClassNode();
++        new ClassReader(expanded).accept(cn, ClassReader.SKIP_FRAMES);
++        int n = 0;
++        for (MethodNode m : cn.methods)
++            if (m.name.equals("offset") && (m.access & ACC_STATIC) != 0 && m.instructions.size() > 0) {
++                m.instructions.insert(new MethodInsnNode(INVOKESTATIC, ME, "countOffset", "()V", false));
++                n++;
++            }
++        if (n == 0) return expanded;
++        ClassWriter cw = new ClassWriter(ClassWriter.COMPUTE_MAXS);
++        cn.accept(cw);
++        log("count: " + n + " offset of " + dename);
++        return cw.toByteArray();
++    }
++}

@@ -1,0 +1,39 @@
+nmethod 3: kDD, sizes 16,16,16, 143 instructions, 10 unsigned compare-and-branch in all
+  loop: 18 instructions, 4 multiplies, 0 unsigned compare-and-exit
+  loop: 8 instructions, 1 multiplies, 0 unsigned compare-and-exit
+nmethod 5: kDD, sizes 16,64,16, 151 instructions, 10 unsigned compare-and-branch in all
+  loop: 18 instructions, 4 multiplies, 0 unsigned compare-and-exit
+  loop: 8 instructions, 1 multiplies, 0 unsigned compare-and-exit
+nmethod 6: kDD, sizes 16,16,64, 151 instructions, 10 unsigned compare-and-branch in all
+  loop: 18 instructions, 4 multiplies, 0 unsigned compare-and-exit
+  loop: 8 instructions, 1 multiplies, 0 unsigned compare-and-exit
+nmethod 8: kDD, sizes 16,16,4, 144 instructions, 10 unsigned compare-and-branch in all
+  loop: 17 instructions, 4 multiplies, 0 unsigned compare-and-exit
+  loop: 7 instructions, 1 multiplies, 0 unsigned compare-and-exit
+nmethod 10: kDD, sizes 16,4,16, 193 instructions, 18 unsigned compare-and-branch in all
+  loop: 43 instructions, 8 multiplies, 4 unsigned compare-and-exit:
+      cmp    rbx,rax ; jae    0x7f61c135883f
+      cmp    rbx,rax ; jae    0x7f61c1358849
+      cmp    rbx,rax ; jae    0x7f61c135883c
+      cmp    rbx,rax ; jae    0x7f61c1358846
+  loop: 24 instructions, 4 multiplies, 2 unsigned compare-and-exit:
+      cmp    rbx,rax ; jae    0x7f61c135883f
+      cmp    rbx,rax ; jae    0x7f61c1358849
+nmethod 13: kDD, sizes 16,27,16, 153 instructions, 10 unsigned compare-and-branch in all
+  loop: 18 instructions, 4 multiplies, 0 unsigned compare-and-exit
+  loop: 8 instructions, 1 multiplies, 0 unsigned compare-and-exit
+nmethod 15: kDD, sizes 16,16,27, 147 instructions, 10 unsigned compare-and-branch in all
+  loop: 17 instructions, 4 multiplies, 0 unsigned compare-and-exit
+  loop: 7 instructions, 1 multiplies, 0 unsigned compare-and-exit
+nmethod 4: kTD, sizes 64,16,16, 147 instructions, 10 unsigned compare-and-branch in all
+  loop: 20 instructions, 4 multiplies, 0 unsigned compare-and-exit
+  loop: 10 instructions, 1 multiplies, 0 unsigned compare-and-exit
+nmethod 5: kTD, sizes 27,16,16, 144 instructions, 10 unsigned compare-and-branch in all
+  loop: 19 instructions, 4 multiplies, 0 unsigned compare-and-exit
+  loop: 9 instructions, 1 multiplies, 0 unsigned compare-and-exit
+nmethod 7: kTD, sizes 16,16,64, 147 instructions, 10 unsigned compare-and-branch in all
+  loop: 20 instructions, 4 multiplies, 0 unsigned compare-and-exit
+  loop: 10 instructions, 1 multiplies, 0 unsigned compare-and-exit
+nmethod 8: kTD, sizes 16,16,16, 138 instructions, 10 unsigned compare-and-branch in all
+  loop: 18 instructions, 4 multiplies, 0 unsigned compare-and-exit
+  loop: 8 instructions, 1 multiplies, 0 unsigned compare-and-exit

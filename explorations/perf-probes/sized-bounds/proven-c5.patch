@@ -1,0 +1,61 @@
+--- a/ArrayAlgebra.fss	2026-12-12 10:09:13.873901512 +0000
++++ b/ArrayAlgebra.fss	2026-12-12 10:09:13.900859580 +0000
+@@ -13,11 +13,11 @@
+ opr /⟦nat r, nat c⟧(a: Matrix⟦RR64,r,c⟧, x: RR64): Matrix⟦RR64,r,c⟧ = each(fn e ⇒ e / x, a)
+ 
+ (* ------------------------------------------------- element by element ---- *)
+-each⟦nat n⟧(f: RR64 → RR64, a: Vector⟦RR64,n⟧): Vector⟦RR64,n⟧ = tabulatedVector⟦RR64,n⟧(fn i ⇒ f(a[i]))
+-each⟦nat r, nat c⟧(f: RR64 → RR64, a: Matrix⟦RR64,r,c⟧): Matrix⟦RR64,r,c⟧ = tabulatedMatrix⟦RR64,r,c⟧(fn (i, j) ⇒ f(a[i,j]))
++each⟦nat n⟧(f: RR64 → RR64, a: Vector⟦RR64,n⟧): Vector⟦RR64,n⟧ = tabulatedVector⟦RR64,n⟧(fn i ⇒ f(a.get(i)))
++each⟦nat r, nat c⟧(f: RR64 → RR64, a: Matrix⟦RR64,r,c⟧): Matrix⟦RR64,r,c⟧ = tabulatedMatrix⟦RR64,r,c⟧(fn (i, j) ⇒ f(a.get(i,j)))
+ opr ⊙⟦T extends { Number, MultiplicativeRing⟦T⟧ }, nat n⟧(a: Vector⟦T,n⟧, b: Vector⟦T,n⟧): Vector⟦T,n⟧ = a.pmul(b)
+ opr ⊙⟦T extends { Number, MultiplicativeRing⟦T⟧ }, nat r, nat c⟧(a: Matrix⟦T,r,c⟧, b: Matrix⟦T,r,c⟧): Matrix⟦T,r,c⟧ = a.pmul(b)
+-opr /⟦nat n⟧(a: Vector⟦RR64,n⟧, b: Vector⟦RR64,n⟧): Vector⟦RR64,n⟧ = tabulatedVector⟦RR64,n⟧(fn i ⇒ a[i] / b[i])
++opr /⟦nat n⟧(a: Vector⟦RR64,n⟧, b: Vector⟦RR64,n⟧): Vector⟦RR64,n⟧ = tabulatedVector⟦RR64,n⟧(fn i ⇒ a.get(i) / b.get(i))
+ opr √⟦nat n⟧(a: Vector⟦RR64,n⟧): Vector⟦RR64,n⟧ = each(fn e ⇒ √e, a)
+ exp⟦nat n⟧(a: Vector⟦RR64,n⟧): Vector⟦RR64,n⟧ = each(fn e ⇒ exp e, a)
+ log⟦nat n⟧(a: Vector⟦RR64,n⟧): Vector⟦RR64,n⟧ = each(fn e ⇒ log e, a)
+@@ -33,16 +33,16 @@
+ (* diag(v) m scales the rows of m *)
+ object Diag⟦nat n⟧(d: Vector⟦RR64,n⟧) extends ReadOnly⟦n,n⟧
+     get(ij: (ZZ32,ZZ32)): RR64 = do (i, j) = ij; if i = j then d[i] else 0 end end
+-    mul⟦nat c⟧(m: Matrix⟦RR64,n,c⟧): Matrix⟦RR64,n,c⟧ = tabulatedMatrix⟦RR64,n,c⟧(fn (i, j) ⇒ d[i] m[i,j])
++    mul⟦nat c⟧(m: Matrix⟦RR64,n,c⟧): Matrix⟦RR64,n,c⟧ = tabulatedMatrix⟦RR64,n,c⟧(fn (i, j) ⇒ d.get(i) m.get(i,j))
+ end
+ diag⟦nat n⟧(v: Vector⟦RR64,n⟧): Diag⟦n⟧ = Diag⟦n⟧(v)
+ (* row i is row k[i] of the identity: s m takes the rows of m at k *)
+ object Select⟦nat r, nat c⟧(k: Vector⟦ZZ32,r⟧) extends ReadOnly⟦r,c⟧
+     get(ij: (ZZ32,ZZ32)): RR64 = do (i, j) = ij; if k[i] = j then 1 else 0 end end
+-    mul⟦nat s⟧(m: Matrix⟦RR64,c,s⟧): Matrix⟦RR64,r,s⟧ = tabulatedMatrix⟦RR64,r,s⟧(fn (i, j) ⇒ m[k[i],j])
++    mul⟦nat s⟧(m: Matrix⟦RR64,c,s⟧): Matrix⟦RR64,r,s⟧ = tabulatedMatrix⟦RR64,r,s⟧(fn (i, j) ⇒ m[k.get(i),j])
+ end
+ select⟦nat r, nat c⟧(f: ZZ32 → ZZ32): Select⟦r,c⟧ = Select⟦r,c⟧(tabulatedVector⟦ZZ32,r⟧(f))
+-pick⟦nat r, nat c⟧(m: Matrix⟦RR64,r,c⟧, s: Select⟦r,c⟧): Vector⟦RR64,r⟧ = tabulatedVector⟦RR64,r⟧(fn i ⇒ m[i, s.k[i]])
++pick⟦nat r, nat c⟧(m: Matrix⟦RR64,r,c⟧, s: Select⟦r,c⟧): Vector⟦RR64,r⟧ = tabulatedVector⟦RR64,r⟧(fn i ⇒ m[i, s.k.get(i)])
+ (* the r by c matrix at off in a vector, row by row; next is the window after it *)
+ object Window⟦nat r, nat c⟧(base: Array⟦RR64,ZZ32⟧, off: ZZ32) extends ReadOnly⟦r,c⟧
+     get(ij: (ZZ32,ZZ32)): RR64 = do (i, j) = ij; base.get(off + i c + j) end
+@@ -58,7 +58,7 @@
+     opr +(self, b: Blocks⟦p,r,c⟧): Blocks⟦p,r,c⟧ = Blocks⟦p,r,c⟧(m + b.m)
+     opr /(self, x: RR64): Blocks⟦p,r,c⟧ = Blocks⟦p,r,c⟧(m / x)
+     opr juxtaposition⟦nat e⟧(self, b: Blocks⟦p,c,e⟧): Blocks⟦p,r,e⟧ = Blocks⟦p,r,e⟧(tabulatedMatrix⟦RR64,p r,e⟧(fn (i, j) ⇒
+-        do s: RR64 := 0; for l ← seq(0#c) do s += m[i,l] b.m[(i ÷ r) c + l, j] end; s end))
++        do s: RR64 := 0; for l ← seq(0#c) do s += m.get(i,l) b.m[(i ÷ r) c + l, j] end; s end))
+     opr (self)^T: Blocks⟦p,c,r⟧ = Blocks⟦p,c,r⟧(tabulatedMatrix⟦RR64,p c,r⟧(fn (i, j) ⇒ m[(i ÷ c) r + j, i MOD c]))
+     (* the blocks side by side, w ÷ c to a row of blocks, as one matrix of a by w *)
+     whole⟦nat a, nat w⟧(): Matrix⟦RR64,a,w⟧ =
+@@ -88,12 +88,12 @@
+ (* f of every row, and of every pair of rows of two matrices *)
+ rows⟦nat r, nat c⟧(f: Vector⟦RR64,c⟧ → Vector⟦RR64,c⟧, m: Matrix⟦RR64,r,c⟧): Matrix⟦RR64,r,c⟧ = do
+     out = matrix⟦RR64,r,c⟧()
+-    for i ← 0#r do y = f(row(m, i)); for j ← 0#c do out[i,j] := y[j] end end
++    for i ← 0#r do y = f(row(m, i)); for j ← 0#c do out.put((i,j), y.get(j)) end end
+     out
+   end
+ rows⟦nat r, nat c⟧(f: (Vector⟦RR64,c⟧, Vector⟦RR64,c⟧) → Vector⟦RR64,c⟧, a: Matrix⟦RR64,r,c⟧, b: Matrix⟦RR64,r,c⟧): Matrix⟦RR64,r,c⟧ = do
+     out = matrix⟦RR64,r,c⟧()
+-    for i ← 0#r do y = f(row(a, i), row(b, i)); for j ← 0#c do out[i,j] := y[j] end end
++    for i ← 0#r do y = f(row(a, i), row(b, i)); for j ← 0#c do out.put((i,j), y.get(j)) end end
+     out
+   end
+ end

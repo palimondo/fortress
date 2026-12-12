@@ -1,0 +1,4 @@
+offset: 9017 calls a step (65819 and 246159 calls in the two runs, 20 steps between)
+    4224   46.8 %  FlatArrays:173               read  rank 2
+    4171   46.3 %  FlatArrays:173               write rank 1
+     514    5.7 %  FlatArrays:158               read  rank 2
