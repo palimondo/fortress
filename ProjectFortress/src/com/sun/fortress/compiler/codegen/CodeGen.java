@@ -2544,9 +2544,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         int saved = mv.createCompilerLocal("armInLine$saved", baseTaskDesc);
         mv.visitVarInsn(ILOAD, gammaHigh);
         mv.visitVarInsn(ILOAD, gammaLow);
-        mv.visitLdcInsn(task.replace('/', '.'));
+        mv.visitFieldInsn(GETSTATIC, task, TASK_TRACE_NAME, NamingCzar.descString);
         mv.visitMethodInsn(INVOKESTATIC, NamingCzar.fortressBaseTask, "enterArmInLine",
-                           "(IILjava/lang/String;)" + baseTaskDesc);
+                           "(II" + NamingCzar.descString + ")" + baseTaskDesc);
         mv.visitVarInsn(ASTORE, saved);
         Label start = new Label();
         Label end = new Label();
@@ -6787,6 +6787,20 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         voidEpilogue();
     }
 
+    /* The name of a task class's arm in the task trace, where the arm runs in line
+       (runArmInLine): a static field that the class's initializer fills with the name of the
+       class as it is loaded, for the instance of a generic arm the instance's name. */
+    private static final String TASK_TRACE_NAME = "traceName$";
+
+    private void generateTaskTraceName(String className) {
+        cw.visitField(ACC_PUBLIC + ACC_STATIC + ACC_FINAL, TASK_TRACE_NAME, NamingCzar.descString, null, null);
+        mv = cw.visitCGMethod(ACC_STATIC, "<clinit>", Naming.voidToVoid, null, null);
+        mv.visitCode();
+        mv.visitMethodInsn(INVOKESTATIC, NamingCzar.fortressBaseTask, "callerClassName", "()" + NamingCzar.descString);
+        mv.visitFieldInsn(PUTSTATIC, className, TASK_TRACE_NAME, NamingCzar.descString);
+        voidEpilogue();
+    }
+
     // I'm just a stub.  Someday I'll have a body that updates the changed local variables.
     private BATree<String, VarCodeGen> restoreFromTaskLexEnv(BATree<String,VarCodeGen> old, BATree<String,VarCodeGen> task) {
         return task;
@@ -6838,6 +6852,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         cg.generateTaskInit(NamingCzar.fortressBaseTask, init, freeVars);
 
         cg.generateTaskCompute(className, x, result);
+        cg.generateTaskTraceName(className);
 
         cg.cw.dumpClass(classFileName, xldata);
 

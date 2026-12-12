@@ -214,6 +214,15 @@ public abstract class BaseTask extends FortressExecutable {
         return getClass().getName();
     }
 
+    private static final StackWalker CALLER =
+        StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE);
+
+    /* The name of the class whose code calls this, as getClass().getName() gives it: a task
+     * class's initializer keeps it for the stand-in of its arm in line (CodeGen.delegate). */
+    public static String callerClassName() {
+        return CALLER.getCallerClass().getName();
+    }
+
     /* The pedigree's value (gamma) of an arm that will run in line, taken from the current task
      * where its task would have been made, at the group's start, so that the current task's
      * children are numbered in the same order whether or not the arms are made as tasks.
