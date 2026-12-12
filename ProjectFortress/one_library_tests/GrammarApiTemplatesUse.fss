@@ -1,0 +1,20 @@
+(* A program that imports a grammar api is checked against the api without its templates, each template checked where it expands. *)
+component GrammarApiTemplatesUse
+import GrammarApiTemplates.{...}
+export Executable
+
+bound(i: ZZ32): () = do
+    assert(i, 7, "the binder i is the generator's one element")
+    println("BOUND")
+end
+
+run(): () = do
+    over i <- 7#1 do bound(i) end
+    k: ZZ32 = 21
+    assert(lamp⦇ k ⦈, 31, "a template's typed function expression")
+    s: Small = 5
+    assert(s.v, 5, "the api's numeral coercion gives Small(5)")
+    println("PASS")
+end
+
+end

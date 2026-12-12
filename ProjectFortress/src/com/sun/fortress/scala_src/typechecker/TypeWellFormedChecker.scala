@@ -66,7 +66,7 @@ class TypeWellFormedChecker(compilation_unit: CompilationUnitIndex,
           case SFnExpr(_, SFnHeader(_, _, _, _, _, _, params, _), _) => add(params, false)
           case _ =>
         }
-        super.walk(node)
+        if (node.isInstanceOf[GrammarDecl]) node else super.walk(node)
       }
     }
     finder.walk(compilation_unit.ast)
@@ -472,6 +472,9 @@ class TypeWellFormedChecker(compilation_unit: CompilationUnitIndex,
       case SDimUnaryOp(_, dimVal, op) =>
       case SDimBinaryOp(_, left, right, op) =>
       */
+      // A grammar's templates are checked where they expand, as the disambiguator
+      // leaves them; a template gap is no node of the class that it stands for.
+      case _: GrammarDecl =>
       case _ => super.walk(node)
     }
     enclosingExpr = outer
