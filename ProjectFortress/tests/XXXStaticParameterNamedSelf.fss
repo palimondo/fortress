@@ -1,0 +1,11 @@
+(* A static parameter named Self takes a bound as any other does, since Self is not among the specification's reserved words. *)
+component XXXStaticParameterNamedSelf
+export Executable
+
+leftOf[\Self extends Number\](x: Self, y: Self): Self = x
+
+run(): () = do
+  assert(leftOf(3, 4), 3, "the first of two arguments at a static parameter named Self")
+end
+
+end
