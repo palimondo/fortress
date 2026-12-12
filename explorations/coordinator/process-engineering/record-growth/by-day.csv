@@ -145,8 +145,11 @@ FACTS,2026-12-10,batch,23428,-6,23422,13
 FACTS,2026-12-10,coordinator edit,12869,0,12869,3
 FACTS,2026-12-10,worker (probe/judgement/review),3,0,3,1
 FACTS,2026-12-11,batch,18761,0,18761,8
-FACTS,2026-12-11,coordinator edit,0,-3715,-3715,1
+FACTS,2026-12-11,coordinator edit,745,-3715,-2970,2
 FACTS,2026-12-11,worker (probe/judgement/review),21213,0,21213,1
+FACTS,2026-12-12,batch,13881,-126,13755,8
+FACTS,2026-12-12,coordinator edit,3004,0,3004,1
+FACTS,2026-12-12,worker (probe/judgement/review),17965,0,17965,1
 INDEX,2026-09-15,worker (probe/judgement/review),12328,0,12328,1
 INDEX,2026-09-16,worker (probe/judgement/review),1774,0,1774,2
 INDEX,2026-09-17,coordinator edit,2547,0,2547,4
@@ -288,6 +291,8 @@ INDEX,2026-12-09,worker (probe/judgement/review),4401,0,4401,3
 INDEX,2026-12-10,coordinator edit,2965,0,2965,3
 INDEX,2026-12-10,worker (probe/judgement/review),1913,0,1913,1
 INDEX,2026-12-11,worker (probe/judgement/review),4458,0,4458,3
+INDEX,2026-12-12,coordinator edit,1122,0,1122,2
+INDEX,2026-12-12,worker (probe/judgement/review),1919,0,1919,3
 POSITIONS,2026-09-15,coordinator edit,3846,0,3846,1
 POSITIONS,2026-09-15,worker (probe/judgement/review),836,0,836,3
 POSITIONS,2026-09-16,worker (probe/judgement/review),1357,0,1357,1
@@ -381,8 +386,10 @@ POSITIONS,2026-12-08,worker (probe/judgement/review),220,-61,159,2
 POSITIONS,2026-12-09,coordinator edit,485,-302,183,3
 POSITIONS,2026-12-10,coordinator edit,536,-31,505,2
 POSITIONS,2026-12-10,worker (probe/judgement/review),3409,-73,3336,5
-POSITIONS,2026-12-11,coordinator edit,0,-200,-200,1
+POSITIONS,2026-12-11,coordinator edit,3738,-254,3484,5
 POSITIONS,2026-12-11,worker (probe/judgement/review),164,0,164,1
+POSITIONS,2026-12-12,coordinator edit,0,-185,-185,1
+POSITIONS,2026-12-12,worker (probe/judgement/review),1382,0,1382,2
 ledger,2026-09-09,worker (probe/judgement/review),39643,0,39643,1
 ledger,2026-09-14,coordinator edit,5748,0,5748,1
 ledger,2026-09-14,worker (probe/judgement/review),195996,0,195996,7
@@ -521,3 +528,6 @@ ledger,2026-12-10,coordinator edit,2112,0,2112,4
 ledger,2026-12-10,worker (probe/judgement/review),3663,0,3663,3
 ledger,2026-12-11,batch,23911,-25749,-1838,9
 ledger,2026-12-11,coordinator edit,4973,0,4973,1
+ledger,2026-12-12,batch,14075,-10113,3962,8
+ledger,2026-12-12,coordinator edit,17,0,17,1
+ledger,2026-12-12,worker (probe/judgement/review),2488,0,2488,1
