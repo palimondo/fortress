@@ -1,0 +1,79 @@
+(* The offset-cost probe's check of the library's bounds error (perf-probes/offset-cost/REPORT.md): at a
+   rank-1 array, a vector, a rank-2 array, a matrix and a rank-3 array, a subscript one below and one past
+   the range at each dimension, read and written, raises FailCalled with the library's message, the first
+   dimension out of range named when two are; and the subscripts in range write and read their own elements.
+   It prints one line a case and a verdict; it runs under walk and compiled. *)
+component OffsetErrorCheck
+export Executable
+
+msg(s: ZZ32, got: ZZ32, sz: ZZ32): String =
+  "Index of dimension " s " out of bounds; got " got " which is not in 0#" sz
+
+check(what: String, got: String, want: String): ZZ32 =
+  if got = want then
+    println("ok   " what)
+    0
+  else
+    println("FAIL " what ": got '" got "', want '" want "'")
+    1
+  end
+
+read1(a: Array1[\ZZ32,0,4\], i: ZZ32): String =
+  try "no error: " a[i] catch e FailCalled => e.s end
+write1(a: Array1[\ZZ32,0,4\], i: ZZ32): String =
+  try a[i] := 7; "no error" catch e FailCalled => e.s end
+readV(a: Vector[\ZZ32,4\], i: ZZ32): String =
+  try "no error: " a[i] catch e FailCalled => e.s end
+read2(a: Array2[\ZZ32,0,3,0,4\], i: ZZ32, j: ZZ32): String =
+  try "no error: " a[i,j] catch e FailCalled => e.s end
+write2(a: Array2[\ZZ32,0,3,0,4\], i: ZZ32, j: ZZ32): String =
+  try a[i,j] := 7; "no error" catch e FailCalled => e.s end
+readM(a: Matrix[\ZZ32,3,4\], i: ZZ32, j: ZZ32): String =
+  try "no error: " a[i,j] catch e FailCalled => e.s end
+read3(a: Array[\ZZ32,(ZZ32,ZZ32,ZZ32)\], i: ZZ32, j: ZZ32, k: ZZ32): String =
+  try "no error: " a[i,j,k] catch e FailCalled => e.s end
+write3(a: Array[\ZZ32,(ZZ32,ZZ32,ZZ32)\], i: ZZ32, j: ZZ32, k: ZZ32): String =
+  try a[i,j,k] := 7; "no error" catch e FailCalled => e.s end
+
+run(): () = do
+  a = array1[\ZZ32,4\]()
+  for i <- seq(0#4) do a[i] := 10 i + 1 end
+  v = vector[\ZZ32,4\]()
+  for i <- seq(0#4) do v[i] := 10 i + 2 end
+  m = array2[\ZZ32,3,4\]()
+  for i <- seq(0#3), j <- seq(0#4) do m[i,j] := 10 i + j end
+  x = matrix[\ZZ32,3,4\]()
+  for i <- seq(0#3), j <- seq(0#4) do x[i,j] := 100 + 10 i + j end
+  t = array[\ZZ32\](2,3,4)
+  for i <- seq(0#2), j <- seq(0#3), k <- seq(0#4) do t[i,j,k] := 100 i + 10 j + k end
+  bad: ZZ32 := 0
+  bad += check("rank 1 read -1", read1(a, -1), msg(1, -1, 4))
+  bad += check("rank 1 read 4", read1(a, 4), msg(1, 4, 4))
+  bad += check("rank 1 write -1", write1(a, -1), msg(1, -1, 4))
+  bad += check("rank 1 write 4", write1(a, 4), msg(1, 4, 4))
+  bad += check("rank 1 read 3", read1(a, 3), "no error: 31")
+  bad += check("vector read -1", readV(v, -1), msg(1, -1, 4))
+  bad += check("vector read 4", readV(v, 4), msg(1, 4, 4))
+  bad += check("vector read 0", readV(v, 0), "no error: 2")
+  bad += check("rank 2 read -1,0", read2(m, -1, 0), msg(1, -1, 3))
+  bad += check("rank 2 read 3,0", read2(m, 3, 0), msg(1, 3, 3))
+  bad += check("rank 2 read 0,-1", read2(m, 0, -1), msg(2, -1, 4))
+  bad += check("rank 2 read 0,4", read2(m, 0, 4), msg(2, 4, 4))
+  bad += check("rank 2 read 3,4", read2(m, 3, 4), msg(1, 3, 3))
+  bad += check("rank 2 write -1,0", write2(m, -1, 0), msg(1, -1, 3))
+  bad += check("rank 2 write 0,4", write2(m, 0, 4), msg(2, 4, 4))
+  bad += check("rank 2 read 2,3", read2(m, 2, 3), "no error: 23")
+  bad += check("matrix read 3,0", readM(x, 3, 0), msg(1, 3, 3))
+  bad += check("matrix read 0,-1", readM(x, 0, -1), msg(2, -1, 4))
+  bad += check("matrix read 1,2", readM(x, 1, 2), "no error: 112")
+  bad += check("rank 3 read -1,0,0", read3(t, -1, 0, 0), msg(1, -1, 2))
+  bad += check("rank 3 read 0,3,0", read3(t, 0, 3, 0), msg(2, 3, 3))
+  bad += check("rank 3 read 0,0,4", read3(t, 0, 0, 4), msg(3, 4, 4))
+  bad += check("rank 3 read 0,-1,-1", read3(t, 0, -1, -1), msg(2, -1, 3))
+  bad += check("rank 3 write 2,0,0", write3(t, 2, 0, 0), msg(1, 2, 2))
+  bad += check("rank 3 write 0,0,-1", write3(t, 0, 0, -1), msg(3, -1, 4))
+  bad += check("rank 3 read 1,2,3", read3(t, 1, 2, 3), "no error: 123")
+  println(if bad = 0 then "VERDICT: 0 FAIL -- ALL PASS" else "VERDICT: " bad " FAIL" end)
+end
+
+end

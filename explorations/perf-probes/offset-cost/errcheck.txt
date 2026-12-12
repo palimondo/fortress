@@ -1,0 +1,47 @@
+# OffsetErrorCheck.fss, compiled against each variant's library and run under its shadow and flags (run.sh prog); O is the control: the check removed
+14:52:55 LvN compile rc=0 VERDICT: 0 FAIL -- ALL PASS rc=0 
+14:52:59 LvNO compile rc=0 rc=1 
+14:53:17 LvNL compile rc=0 VERDICT: 0 FAIL -- ALL PASS rc=0 
+14:53:30 LvNC compile rc=0 VERDICT: 0 FAIL -- ALL PASS rc=0 
+14:53:43 LvNB compile rc=0 VERDICT: 0 FAIL -- ALL PASS rc=0 
+14:53:56 LvNLB compile rc=0 VERDICT: 0 FAIL -- ALL PASS rc=0 
+14:54:09 LpUZpi compile rc=0 VERDICT: 0 FAIL -- ALL PASS rc=0 
+14:54:22 LpUZpiL compile rc=0 VERDICT: 0 FAIL -- ALL PASS rc=0 
+14:54:34 LpUZpiC compile rc=0 VERDICT: 0 FAIL -- ALL PASS rc=0 
+14:54:46 LpUZpiB compile rc=0 VERDICT: 0 FAIL -- ALL PASS rc=0 
+14:54:57 LpUZpiLB compile rc=0 VERDICT: 0 FAIL -- ALL PASS rc=0 
+14:55:09 LpUZpiO compile rc=0 rc=1 
+# the first line of each O run's end: the JVM's exception where the library's error was
+Caused by: java.lang.ArrayIndexOutOfBoundsException: Index -1 out of bounds for length 4
+Caused by: java.lang.ArrayIndexOutOfBoundsException: Index -1 out of bounds for length 4
+# under walk (walk.sh): the floor's library, and with offset-plain.patch
+floor: VERDICT: 0 FAIL -- ALL PASS rc=0 
+L: VERDICT: 0 FAIL -- ALL PASS rc=0 
+# the 26 cases, as one run prints them (compiled, LvNL)
+ok   rank 1 read -1
+ok   rank 1 read 4
+ok   rank 1 write -1
+ok   rank 1 write 4
+ok   rank 1 read 3
+ok   vector read -1
+ok   vector read 4
+ok   vector read 0
+ok   rank 2 read -1,0
+ok   rank 2 read 3,0
+ok   rank 2 read 0,-1
+ok   rank 2 read 0,4
+ok   rank 2 read 3,4
+ok   rank 2 write -1,0
+ok   rank 2 write 0,4
+ok   rank 2 read 2,3
+ok   matrix read 3,0
+ok   matrix read 0,-1
+ok   matrix read 1,2
+ok   rank 3 read -1,0,0
+ok   rank 3 read 0,3,0
+ok   rank 3 read 0,0,4
+ok   rank 3 read 0,-1,-1
+ok   rank 3 write 2,0,0
+ok   rank 3 write 0,0,-1
+ok   rank 3 read 1,2,3
+VERDICT: 0 FAIL -- ALL PASS

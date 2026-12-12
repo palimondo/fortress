@@ -1,0 +1,24 @@
+--- a/ProjectFortress/src-one/com/sun/fortress/compiler/runtimeValues/FBoolean.java
++++ b/ProjectFortress/src-one/com/sun/fortress/compiler/runtimeValues/FBoolean.java
+@@ -16,8 +16,20 @@
+     public String toString() { return String.valueOf(val); }
+     public boolean getValue() { return val; }
+ 
+-    /** A Boolean of the value x: an instance of the object's class, made by its make. */
++    /** A Boolean of the value x: one of the two instances of the object's class (Canon). */
+     public static FBoolean make(boolean x) {
++        return x ? Canon.TRUE : Canon.FALSE;
++    }
++
++    /**
++     * PROBE (perf-probes/offset-cost), rule B: the two Booleans, each made once by the object's
++     * class's make; a value object has no identity that a program can see (SEQV compares it by value).
++     */
++    private static final class Canon {
++        static final FBoolean TRUE = makeNew(true), FALSE = makeNew(false);
++    }
++
++    private static FBoolean makeNew(boolean x) {
+         try {
+             return (FBoolean) Make.MAKE.invokeExact(x);
+         } catch (RuntimeException | Error e) {

@@ -1,0 +1,398 @@
+# The offset-cost probe: the bytecode of the library's offset at rank 1 and rank 2, as the floor's one library holds them (fortress.FortressLibrary.jar, the templates' default trait methods), and of the vocabulary site ArrayAlgebra.fss:61, C5's block product (ArrayAlgebra.jar); javap -c -p, the runtime-value package names cut
+
+## rank 1: ReadableArray1's offset (FortressLibrary.fss:2633-2637)
+  public static FZZ32 offset(fortress.FortressLibrary$ReadableArray1⟦T,b0,s0⟧, FZZ32);
+    Code:
+         0: aload_1
+         1: checkcast     #63                 // class FZZ32
+         4: invokestatic  #26                 // Method CONST."\\=Nat\\,⟦b0⟧":()LFZZ32;
+         7: invokestatic  #141                // Method fortress/FortressLibrary."-":(LFZZ32;LFZZ32;)LFZZ32;
+        10: astore_2
+        11: iconst_0
+        12: invokestatic  #66                 // Method FZZ32.make:(I)LFZZ32;
+        15: astore_3
+        16: aload_2
+        17: astore        4
+        19: invokestatic  #19                 // Method CONST."\\=Nat\\,⟦s0⟧":()LFZZ32;
+        22: astore        5
+        24: aload_3
+        25: checkcast     #63                 // class FZZ32
+        28: aload         4
+        30: invokestatic  #144                // Method fortress/FortressLibrary."\\^=":(LFZZ32;LFZZ32;)LFBoolean;
+        33: aload         4
+        35: checkcast     #63                 // class FZZ32
+        38: aload         5
+        40: invokestatic  #147                // Method fortress/FortressLibrary."\\^":(LFZZ32;LFZZ32;)LFBoolean;
+        43: invokestatic  #151                // Method fortress/FortressLibrary.AND:(LFBoolean;LFBoolean;)LFBoolean;
+        46: invokestatic  #159                // Method fortress/FortressLibrary."prefix NOT":(LFBoolean;)LFBoolean;
+        49: invokevirtual #76                 // Method FBoolean.getValue:()Z
+        52: ifeq          72
+        55: iconst_1
+        56: invokestatic  #66                 // Method FZZ32.make:(I)LFZZ32;
+        59: invokestatic  #26                 // Method CONST."\\=Nat\\,⟦b0⟧":()LFZZ32;
+        62: invokestatic  #19                 // Method CONST."\\=Nat\\,⟦s0⟧":()LFZZ32;
+        65: aload_1
+        66: invokestatic  #163                // Method fortress/FortressLibrary.oops:(LFZZ32;LFZZ32;LFZZ32;LFZZ32;)LFVoid;
+        69: goto          75
+        72: invokestatic  #168                // Method FVoid.make:()LFVoid;
+        75: pop
+        76: aload_2
+        77: areturn
+
+## rank 2: Array2's offset (FortressLibrary.fss:2945-2953)
+  public static \=Tuple⟦FZZ32,FZZ32⟧ offset(fortress.FortressLibrary$Array2⟦T,b0,s0,b1,s1⟧, FZZ32, FZZ32);
+    Code:
+         0: aload_1
+         1: aload_2
+         2: invokestatic  #40                 // Method "\\=ConcreteTuple⟦com\\|sun\\|fortress\\|compiler\\|runtimeValues\\|FZZ32,com\\|sun\\|fortress\\|compiler\\|runtimeValues\\|FZZ32⟧".make:(LFZZ32;LFZZ32;)L\=Tuple⟦FZZ32,FZZ32⟧;
+         5: astore_3
+         6: aload_3
+         7: dup
+         8: swap
+         9: invokeinterface #185,  1          // InterfaceMethod "\\=Tuple⟦com\\|sun\\|fortress\\|compiler\\|runtimeValues\\|FZZ32,com\\|sun\\|fortress\\|compiler\\|runtimeValues\\|FZZ32⟧".e1:()LFZZ32;
+        14: astore        4
+        16: dup
+        17: swap
+        18: invokeinterface #188,  1          // InterfaceMethod "\\=Tuple⟦com\\|sun\\|fortress\\|compiler\\|runtimeValues\\|FZZ32,com\\|sun\\|fortress\\|compiler\\|runtimeValues\\|FZZ32⟧".e2:()LFZZ32;
+        23: astore        5
+        25: pop
+        26: aload         4
+        28: checkcast     #21                 // class FZZ32
+        31: invokestatic  #45                 // Method CONST."\\=Nat\\,⟦b0⟧":()LFZZ32;
+        34: invokestatic  #145                // Method fortress/FortressLibrary."-":(LFZZ32;LFZZ32;)LFZZ32;
+        37: astore        6
+        39: aload         5
+        41: checkcast     #21                 // class FZZ32
+        44: invokestatic  #48                 // Method CONST."\\=Nat\\,⟦b1⟧":()LFZZ32;
+        47: invokestatic  #145                // Method fortress/FortressLibrary."-":(LFZZ32;LFZZ32;)LFZZ32;
+        50: astore        7
+        52: iconst_0
+        53: invokestatic  #108                // Method FZZ32.make:(I)LFZZ32;
+        56: astore        8
+        58: aload         6
+        60: astore        9
+        62: invokestatic  #19                 // Method CONST."\\=Nat\\,⟦s0⟧":()LFZZ32;
+        65: astore        10
+        67: aload         8
+        69: checkcast     #21                 // class FZZ32
+        72: aload         9
+        74: invokestatic  #191                // Method fortress/FortressLibrary."\\^=":(LFZZ32;LFZZ32;)LFBoolean;
+        77: aload         9
+        79: checkcast     #21                 // class FZZ32
+        82: aload         10
+        84: invokestatic  #194                // Method fortress/FortressLibrary."\\^":(LFZZ32;LFZZ32;)LFBoolean;
+        87: invokestatic  #198                // Method fortress/FortressLibrary.AND:(LFBoolean;LFBoolean;)LFBoolean;
+        90: invokestatic  #206                // Method fortress/FortressLibrary."prefix NOT":(LFBoolean;)LFBoolean;
+        93: invokevirtual #117                // Method FBoolean.getValue:()Z
+        96: ifeq          117
+        99: iconst_1
+       100: invokestatic  #108                // Method FZZ32.make:(I)LFZZ32;
+       103: invokestatic  #45                 // Method CONST."\\=Nat\\,⟦b0⟧":()LFZZ32;
+       106: invokestatic  #19                 // Method CONST."\\=Nat\\,⟦s0⟧":()LFZZ32;
+       109: aload         4
+       111: invokestatic  #210                // Method fortress/FortressLibrary.oops:(LFZZ32;LFZZ32;LFZZ32;LFZZ32;)LFVoid;
+       114: goto          120
+       117: invokestatic  #136                // Method FVoid.make:()LFVoid;
+       120: pop
+       121: iconst_0
+       122: invokestatic  #108                // Method FZZ32.make:(I)LFZZ32;
+       125: astore        8
+       127: aload         7
+       129: astore        9
+       131: invokestatic  #24                 // Method CONST."\\=Nat\\,⟦s1⟧":()LFZZ32;
+       134: astore        10
+       136: aload         8
+       138: checkcast     #21                 // class FZZ32
+       141: aload         9
+       143: invokestatic  #191                // Method fortress/FortressLibrary."\\^=":(LFZZ32;LFZZ32;)LFBoolean;
+       146: aload         9
+       148: checkcast     #21                 // class FZZ32
+       151: aload         10
+       153: invokestatic  #194                // Method fortress/FortressLibrary."\\^":(LFZZ32;LFZZ32;)LFBoolean;
+       156: invokestatic  #198                // Method fortress/FortressLibrary.AND:(LFBoolean;LFBoolean;)LFBoolean;
+       159: invokestatic  #206                // Method fortress/FortressLibrary."prefix NOT":(LFBoolean;)LFBoolean;
+       162: invokevirtual #117                // Method FBoolean.getValue:()Z
+       165: ifeq          186
+       168: iconst_2
+       169: invokestatic  #108                // Method FZZ32.make:(I)LFZZ32;
+       172: invokestatic  #48                 // Method CONST."\\=Nat\\,⟦b1⟧":()LFZZ32;
+       175: invokestatic  #24                 // Method CONST."\\=Nat\\,⟦s1⟧":()LFZZ32;
+       178: aload         5
+       180: invokestatic  #210                // Method fortress/FortressLibrary.oops:(LFZZ32;LFZZ32;LFZZ32;LFZZ32;)LFVoid;
+       183: goto          189
+       186: invokestatic  #136                // Method FVoid.make:()LFVoid;
+       189: pop
+       190: aload         6
+       192: aload         7
+       194: invokestatic  #40                 // Method "\\=ConcreteTuple⟦com\\|sun\\|fortress\\|compiler\\|runtimeValues\\|FZZ32,com\\|sun\\|fortress\\|compiler\\|runtimeValues\\|FZZ32⟧".make:(LFZZ32;LFZZ32;)L\=Tuple⟦FZZ32,FZZ32⟧;
+       197: areturn
+
+## the site: ArrayAlgebra.fss:61, fn@61's apply, the body of the for loop over l
+  public FVoid apply(FZZ32);
+    Code:
+         0: invokestatic  #39                 // Method com/sun/fortress/runtimeSystem/BaseTask.inATransaction:()Z
+         3: ifeq          19
+         6: invokestatic  #43                 // Method com/sun/fortress/runtimeSystem/BaseTask.getCurrentTransaction:()Lcom/sun/fortress/runtimeSystem/Transaction;
+         9: aload_0
+        10: getfield      #31                 // Field s:LMutableFValue;
+        13: invokevirtual #49                 // Method com/sun/fortress/runtimeSystem/Transaction.TXRead:(LMutableFValue;)Lfortress/AnyType$Any;
+        16: goto          26
+        19: aload_0
+        20: getfield      #31                 // Field s:LMutableFValue;
+        23: invokevirtual #55                 // Method MutableFValue.getValue:()Lfortress/AnyType$Any;
+        26: checkcast     #57                 // class FRR64
+        29: astore_2
+        30: aload_2
+        31: checkcast     #57                 // class FRR64
+        34: aload_0
+        35: getfield      #23                 // Field "\\%m":Lfortress/FortressLibrary$\=Matrix⟦FRR64,p⎆r⎆ ,c⟧;
+        38: aload_0
+        39: getfield      #27                 // Field i:LFZZ32;
+        42: aload_1
+        43: invokeinterface #63,  3           // InterfaceMethod "fortress/FortressLibrary$\\=Matrix⟦com\\|sun\\|fortress\\|compiler\\|runtimeValues\\|FRR64,p⎆r⎆ ,c⟧"."\\=_\\{_\\}":(LFZZ32;LFZZ32;)LFRR64;
+        48: checkcast     #57                 // class FRR64
+        51: aload_0
+        52: getfield      #25                 // Field b:LArrayAlgebra$Blocks⟦p,c,e⟧;
+        55: invokevirtual #69                 // Method "ArrayAlgebra$Blocks⟦p,c,e⟧".m:()Lfortress/FortressLibrary$\=Matrix⟦FRR64,p⎆c⎆ ,e⟧;
+        58: aload_0
+        59: getfield      #27                 // Field i:LFZZ32;
+        62: checkcast     #71                 // class FZZ32
+        65: invokestatic  #77                 // Method CONST."\\=Nat\\,⟦r⟧":()LFZZ32;
+        68: invokestatic  #83                 // Method fortress/FortressLibrary.DIV:(LFZZ32;LFZZ32;)LFZZ32;
+        71: checkcast     #71                 // class FZZ32
+        74: invokestatic  #86                 // Method CONST."\\=Nat\\,⟦c⟧":()LFZZ32;
+        77: invokestatic  #89                 // Method fortress/FortressLibrary.juxtaposition:(LFZZ32;LFZZ32;)LFZZ32;
+        80: checkcast     #71                 // class FZZ32
+        83: aload_1
+        84: invokestatic  #92                 // Method fortress/FortressLibrary."+":(LFZZ32;LFZZ32;)LFZZ32;
+        87: aload_0
+        88: getfield      #29                 // Field j:LFZZ32;
+        91: invokeinterface #95,  3           // InterfaceMethod "fortress/FortressLibrary$\\=Matrix⟦com\\|sun\\|fortress\\|compiler\\|runtimeValues\\|FRR64,p⎆c⎆ ,e⟧"."\\=_\\{_\\}":(LFZZ32;LFZZ32;)LFRR64;
+        96: invokestatic  #98                 // Method fortress/FortressLibrary.juxtaposition:(LFRR64;LFRR64;)LFRR64;
+        99: invokestatic  #100                // Method fortress/FortressLibrary."+":(LFRR64;LFRR64;)LFRR64;
+       102: astore_3
+       103: aload_3
+       104: invokestatic  #39                 // Method com/sun/fortress/runtimeSystem/BaseTask.inATransaction:()Z
+       107: ifeq          125
+       110: invokestatic  #43                 // Method com/sun/fortress/runtimeSystem/BaseTask.getCurrentTransaction:()Lcom/sun/fortress/runtimeSystem/Transaction;
+       113: swap
+       114: aload_0
+       115: getfield      #31                 // Field s:LMutableFValue;
+       118: swap
+       119: invokevirtual #104                // Method com/sun/fortress/runtimeSystem/Transaction.TXWrite:(LMutableFValue;Lfortress/AnyType$Any;)V
+       122: goto          133
+       125: aload_0
+       126: getfield      #31                 // Field s:LMutableFValue;
+       129: swap
+       130: invokevirtual #108                // Method MutableFValue.setValue:(Lfortress/AnyType$Any;)V
+       133: invokestatic  #114                // Method FVoid.make:()LFVoid;
+       136: areturn
+}
+
+## rank 2 under L (offset-plain.patch): lib-L's Array2 offset
+  public static \=Tuple⟦FZZ32,FZZ32⟧ offset(fortress.FortressLibrary$Array2⟦T,b0,s0,b1,s1⟧, FZZ32, FZZ32);
+    Code:
+         0: aload_1
+         1: aload_2
+         2: invokestatic  #40                 // Method "\\=ConcreteTuple⟦com\\|sun\\|fortress\\|compiler\\|runtimeValues\\|FZZ32,com\\|sun\\|fortress\\|compiler\\|runtimeValues\\|FZZ32⟧".make:(LFZZ32;LFZZ32;)L\=Tuple⟦FZZ32,FZZ32⟧;
+         5: astore_3
+         6: aload_3
+         7: dup
+         8: swap
+         9: invokeinterface #185,  1          // InterfaceMethod "\\=Tuple⟦com\\|sun\\|fortress\\|compiler\\|runtimeValues\\|FZZ32,com\\|sun\\|fortress\\|compiler\\|runtimeValues\\|FZZ32⟧".e1:()LFZZ32;
+        14: astore        4
+        16: dup
+        17: swap
+        18: invokeinterface #188,  1          // InterfaceMethod "\\=Tuple⟦com\\|sun\\|fortress\\|compiler\\|runtimeValues\\|FZZ32,com\\|sun\\|fortress\\|compiler\\|runtimeValues\\|FZZ32⟧".e2:()LFZZ32;
+        23: astore        5
+        25: pop
+        26: aload         4
+        28: checkcast     #21                 // class FZZ32
+        31: invokestatic  #45                 // Method CONST."\\=Nat\\,⟦b0⟧":()LFZZ32;
+        34: invokestatic  #145                // Method fortress/FortressLibrary."-":(LFZZ32;LFZZ32;)LFZZ32;
+        37: astore        6
+        39: aload         5
+        41: checkcast     #21                 // class FZZ32
+        44: invokestatic  #48                 // Method CONST."\\=Nat\\,⟦b1⟧":()LFZZ32;
+        47: invokestatic  #145                // Method fortress/FortressLibrary."-":(LFZZ32;LFZZ32;)LFZZ32;
+        50: astore        7
+        52: aload         4
+        54: checkcast     #21                 // class FZZ32
+        57: invokestatic  #45                 // Method CONST."\\=Nat\\,⟦b0⟧":()LFZZ32;
+        60: invokestatic  #191                // Method fortress/FortressLibrary."\\^":(LFZZ32;LFZZ32;)LFBoolean;
+        63: invokevirtual #117                // Method FBoolean.getValue:()Z
+        66: ifeq          87
+        69: iconst_1
+        70: invokestatic  #108                // Method FZZ32.make:(I)LFZZ32;
+        73: invokestatic  #45                 // Method CONST."\\=Nat\\,⟦b0⟧":()LFZZ32;
+        76: invokestatic  #19                 // Method CONST."\\=Nat\\,⟦s0⟧":()LFZZ32;
+        79: aload         4
+        81: invokestatic  #195                // Method fortress/FortressLibrary.oops:(LFZZ32;LFZZ32;LFZZ32;LFZZ32;)LFVoid;
+        84: goto          90
+        87: invokestatic  #136                // Method FVoid.make:()LFVoid;
+        90: pop
+        91: aload         6
+        93: checkcast     #21                 // class FZZ32
+        96: invokestatic  #19                 // Method CONST."\\=Nat\\,⟦s0⟧":()LFZZ32;
+        99: invokestatic  #191                // Method fortress/FortressLibrary."\\^":(LFZZ32;LFZZ32;)LFBoolean;
+       102: invokevirtual #117                // Method FBoolean.getValue:()Z
+       105: ifeq          114
+       108: invokestatic  #136                // Method FVoid.make:()LFVoid;
+       111: goto          129
+       114: iconst_1
+       115: invokestatic  #108                // Method FZZ32.make:(I)LFZZ32;
+       118: invokestatic  #45                 // Method CONST."\\=Nat\\,⟦b0⟧":()LFZZ32;
+       121: invokestatic  #19                 // Method CONST."\\=Nat\\,⟦s0⟧":()LFZZ32;
+       124: aload         4
+       126: invokestatic  #195                // Method fortress/FortressLibrary.oops:(LFZZ32;LFZZ32;LFZZ32;LFZZ32;)LFVoid;
+       129: pop
+       130: aload         5
+       132: checkcast     #21                 // class FZZ32
+       135: invokestatic  #48                 // Method CONST."\\=Nat\\,⟦b1⟧":()LFZZ32;
+       138: invokestatic  #191                // Method fortress/FortressLibrary."\\^":(LFZZ32;LFZZ32;)LFBoolean;
+       141: invokevirtual #117                // Method FBoolean.getValue:()Z
+       144: ifeq          165
+       147: iconst_2
+       148: invokestatic  #108                // Method FZZ32.make:(I)LFZZ32;
+       151: invokestatic  #48                 // Method CONST."\\=Nat\\,⟦b1⟧":()LFZZ32;
+       154: invokestatic  #24                 // Method CONST."\\=Nat\\,⟦s1⟧":()LFZZ32;
+       157: aload         5
+       159: invokestatic  #195                // Method fortress/FortressLibrary.oops:(LFZZ32;LFZZ32;LFZZ32;LFZZ32;)LFVoid;
+       162: goto          168
+       165: invokestatic  #136                // Method FVoid.make:()LFVoid;
+       168: pop
+       169: aload         7
+       171: checkcast     #21                 // class FZZ32
+       174: invokestatic  #24                 // Method CONST."\\=Nat\\,⟦s1⟧":()LFZZ32;
+       177: invokestatic  #191                // Method fortress/FortressLibrary."\\^":(LFZZ32;LFZZ32;)LFBoolean;
+       180: invokevirtual #117                // Method FBoolean.getValue:()Z
+       183: ifeq          192
+       186: invokestatic  #136                // Method FVoid.make:()LFVoid;
+       189: goto          207
+       192: iconst_2
+       193: invokestatic  #108                // Method FZZ32.make:(I)LFZZ32;
+       196: invokestatic  #48                 // Method CONST."\\=Nat\\,⟦b1⟧":()LFZZ32;
+       199: invokestatic  #24                 // Method CONST."\\=Nat\\,⟦s1⟧":()LFZZ32;
+       202: aload         5
+       204: invokestatic  #195                // Method fortress/FortressLibrary.oops:(LFZZ32;LFZZ32;LFZZ32;LFZZ32;)LFVoid;
+       207: pop
+       208: aload         6
+       210: aload         7
+       212: invokestatic  #40                 // Method "\\=ConcreteTuple⟦com\\|sun\\|fortress\\|compiler\\|runtimeValues\\|FZZ32,com\\|sun\\|fortress\\|compiler\\|runtimeValues\\|FZZ32⟧".make:(LFZZ32;LFZZ32;)L\=Tuple⟦FZZ32,FZZ32⟧;
+       215: areturn
+
+## rank 2 under C (codegen-cmp.patch, the rule on): lib-C's Array2 offset
+  public static \=Tuple⟦FZZ32,FZZ32⟧ offset(fortress.FortressLibrary$Array2⟦T,b0,s0,b1,s1⟧, FZZ32, FZZ32);
+    Code:
+         0: aload_1
+         1: aload_2
+         2: invokestatic  #40                 // Method "\\=ConcreteTuple⟦com\\|sun\\|fortress\\|compiler\\|runtimeValues\\|FZZ32,com\\|sun\\|fortress\\|compiler\\|runtimeValues\\|FZZ32⟧".make:(LFZZ32;LFZZ32;)L\=Tuple⟦FZZ32,FZZ32⟧;
+         5: astore_3
+         6: aload_3
+         7: dup
+         8: swap
+         9: invokeinterface #187,  1          // InterfaceMethod "\\=Tuple⟦com\\|sun\\|fortress\\|compiler\\|runtimeValues\\|FZZ32,com\\|sun\\|fortress\\|compiler\\|runtimeValues\\|FZZ32⟧".e1:()LFZZ32;
+        14: astore        4
+        16: dup
+        17: swap
+        18: invokeinterface #190,  1          // InterfaceMethod "\\=Tuple⟦com\\|sun\\|fortress\\|compiler\\|runtimeValues\\|FZZ32,com\\|sun\\|fortress\\|compiler\\|runtimeValues\\|FZZ32⟧".e2:()LFZZ32;
+        23: astore        5
+        25: pop
+        26: aload         4
+        28: checkcast     #21                 // class FZZ32
+        31: invokestatic  #45                 // Method CONST."\\=Nat\\,⟦b0⟧":()LFZZ32;
+        34: invokestatic  #147                // Method fortress/FortressLibrary."-":(LFZZ32;LFZZ32;)LFZZ32;
+        37: astore        6
+        39: aload         5
+        41: checkcast     #21                 // class FZZ32
+        44: invokestatic  #48                 // Method CONST."\\=Nat\\,⟦b1⟧":()LFZZ32;
+        47: invokestatic  #147                // Method fortress/FortressLibrary."-":(LFZZ32;LFZZ32;)LFZZ32;
+        50: astore        7
+        52: iconst_0
+        53: invokestatic  #112                // Method FZZ32.make:(I)LFZZ32;
+        56: astore        8
+        58: aload         6
+        60: astore        9
+        62: invokestatic  #19                 // Method CONST."\\=Nat\\,⟦s0⟧":()LFZZ32;
+        65: astore        10
+        67: aload         8
+        69: checkcast     #21                 // class FZZ32
+        72: invokevirtual #109                // Method FZZ32.getValue:()I
+        75: aload         9
+        77: checkcast     #21                 // class FZZ32
+        80: invokevirtual #109                // Method FZZ32.getValue:()I
+        83: if_icmple     90
+        86: iconst_0
+        87: goto          91
+        90: iconst_1
+        91: invokestatic  #117                // Method FBoolean.make:(Z)LFBoolean;
+        94: aload         9
+        96: checkcast     #21                 // class FZZ32
+        99: invokevirtual #109                // Method FZZ32.getValue:()I
+       102: aload         10
+       104: checkcast     #21                 // class FZZ32
+       107: invokevirtual #109                // Method FZZ32.getValue:()I
+       110: if_icmplt     117
+       113: iconst_0
+       114: goto          118
+       117: iconst_1
+       118: invokestatic  #117                // Method FBoolean.make:(Z)LFBoolean;
+       121: invokestatic  #194                // Method fortress/FortressLibrary.AND:(LFBoolean;LFBoolean;)LFBoolean;
+       124: invokestatic  #202                // Method fortress/FortressLibrary."prefix NOT":(LFBoolean;)LFBoolean;
+       127: invokevirtual #119                // Method FBoolean.getValue:()Z
+       130: ifeq          151
+       133: iconst_1
+       134: invokestatic  #112                // Method FZZ32.make:(I)LFZZ32;
+       137: invokestatic  #45                 // Method CONST."\\=Nat\\,⟦b0⟧":()LFZZ32;
+       140: invokestatic  #19                 // Method CONST."\\=Nat\\,⟦s0⟧":()LFZZ32;
+       143: aload         4
+       145: invokestatic  #206                // Method fortress/FortressLibrary.oops:(LFZZ32;LFZZ32;LFZZ32;LFZZ32;)LFVoid;
+       148: goto          154
+       151: invokestatic  #138                // Method FVoid.make:()LFVoid;
+       154: pop
+       155: iconst_0
+       156: invokestatic  #112                // Method FZZ32.make:(I)LFZZ32;
+       159: astore        8
+       161: aload         7
+       163: astore        9
+       165: invokestatic  #24                 // Method CONST."\\=Nat\\,⟦s1⟧":()LFZZ32;
+       168: astore        10
+       170: aload         8
+       172: checkcast     #21                 // class FZZ32
+       175: invokevirtual #109                // Method FZZ32.getValue:()I
+       178: aload         9
+       180: checkcast     #21                 // class FZZ32
+       183: invokevirtual #109                // Method FZZ32.getValue:()I
+       186: if_icmple     193
+       189: iconst_0
+       190: goto          194
+       193: iconst_1
+       194: invokestatic  #117                // Method FBoolean.make:(Z)LFBoolean;
+       197: aload         9
+       199: checkcast     #21                 // class FZZ32
+       202: invokevirtual #109                // Method FZZ32.getValue:()I
+       205: aload         10
+       207: checkcast     #21                 // class FZZ32
+       210: invokevirtual #109                // Method FZZ32.getValue:()I
+       213: if_icmplt     220
+       216: iconst_0
+       217: goto          221
+       220: iconst_1
+       221: invokestatic  #117                // Method FBoolean.make:(Z)LFBoolean;
+       224: invokestatic  #194                // Method fortress/FortressLibrary.AND:(LFBoolean;LFBoolean;)LFBoolean;
+       227: invokestatic  #202                // Method fortress/FortressLibrary."prefix NOT":(LFBoolean;)LFBoolean;
+       230: invokevirtual #119                // Method FBoolean.getValue:()Z
+       233: ifeq          254
+       236: iconst_2
+       237: invokestatic  #112                // Method FZZ32.make:(I)LFZZ32;
+       240: invokestatic  #48                 // Method CONST."\\=Nat\\,⟦b1⟧":()LFZZ32;
+       243: invokestatic  #24                 // Method CONST."\\=Nat\\,⟦s1⟧":()LFZZ32;
+       246: aload         5
+       248: invokestatic  #206                // Method fortress/FortressLibrary.oops:(LFZZ32;LFZZ32;LFZZ32;LFZZ32;)LFVoid;
+       251: goto          257
+       254: invokestatic  #138                // Method FVoid.make:()LFVoid;
+       257: pop
+       258: aload         6
+       260: aload         7
+       262: invokestatic  #40                 // Method "\\=ConcreteTuple⟦com\\|sun\\|fortress\\|compiler\\|runtimeValues\\|FZZ32,com\\|sun\\|fortress\\|compiler\\|runtimeValues\\|FZZ32⟧".make:(LFZZ32;LFZZ32;)L\=Tuple⟦FZZ32,FZZ32⟧;
+       265: areturn
