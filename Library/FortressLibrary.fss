@@ -3120,6 +3120,14 @@ end
 
 trait AnyMatrix end
 
+(** The grain of the matrix product: a block of at most this many elements in
+    each of its three dimensions is not split, and runs as nested loops in
+    sequence.  It is the run time's grain knob, FORTRESS_LOOP_CHUNK, 16 where
+    unset, read once. **)
+private matrixGrain: ZZ32 = matrixGrainKnob()
+
+private matrixGrainKnob(): ZZ32 = builtinPrimitive("com.sun.fortress.nativeHelpers.runtime.loopChunk")
+
 trait Matrix[\T extends { Number, MultiplicativeRing[\T\] }, nat s0, nat s1\]
         extends { AnyMatrix, Array2[\T, 0, s0, 0, s1\], AdditiveGroup[\Matrix[\T,s0,s1\]\] }
         excludes { AnyMultiplicativeRing }
@@ -3141,8 +3149,31 @@ trait Matrix[\T extends { Number, MultiplicativeRing[\T\] }, nat s0, nat s1\]
         cast[\Matrix[\T,s0,s1\]\](ivmap[\T\](fn (i:(ZZ32,ZZ32), e:T):T => e v.get(i)))
     mul[\ nat s2 \](other: Matrix[\T,s1,s2\]): Matrix[\T,s0,s2\] = do
         res = matrix[\T,s0,s2\]()
+        (* The leaf: the block's i by k results, each the sum of its j products
+           from left to right, as the recursion below adds them; with acc, each
+           is added to what res holds, as mma adds. *)
+        leaf(a:ZZ32,i:ZZ32,b:ZZ32,j:ZZ32,c:ZZ32,k:ZZ32,acc:Boolean):() = do
+            p: ZZ32 := a
+            while p < a + i do
+                q: ZZ32 := c
+                while q < c + k do
+                    s: T := get(p,b) other.get(b,q)
+                    if acc then s := res.get(p,q) + s end
+                    r: ZZ32 := b + 1
+                    while r < b + j do
+                        s := s + get(p,r) other.get(r,q)
+                        r += 1
+                    end
+                    res.put((p,q), s)
+                    q += 1
+                end
+                p += 1
+            end
+          end
         mma(a:ZZ32,i:ZZ32,b:ZZ32,j:ZZ32,c:ZZ32,k:ZZ32):() =
-            if k>=i AND k>=j then
+            if i <= matrixGrain AND j <= matrixGrain AND k <= matrixGrain then
+                leaf(a,i,b,j,c,k,true)
+            elif k>=i AND k>=j then
               if k=1 then
                 pr : T = get(a,b) other.get(b,c)
                 (* If this were atomic, we could parallelize j-partition. *)
@@ -3168,7 +3199,9 @@ trait Matrix[\T extends { Number, MultiplicativeRing[\T\] }, nat s0, nat s1\]
                 end
             end
         mm(a:ZZ32,i:ZZ32,b:ZZ32,j:ZZ32,c:ZZ32,k:ZZ32):() =
-            if k>=i AND k>=j then
+            if i <= matrixGrain AND j <= matrixGrain AND k <= matrixGrain then
+                leaf(a,i,b,j,c,k,false)
+            elif k>=i AND k>=j then
               if k=1 then
                 res.put((a,c), get(a,b) other.get(b,c))
               else

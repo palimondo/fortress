@@ -16,8 +16,11 @@ export RangeInternals
 private printLimit = 5
 
 (** The grain of the parallel scalar range: a range of at most this many
-    elements is not split, and runs in sequence. *)
-private grainSize: ZZ32 = 16
+    elements is not split, and runs in sequence.  It is the run time's grain
+    knob, FORTRESS_LOOP_CHUNK, 16 where unset, read once. *)
+private grainSize: ZZ32 = grainKnob()
+
+private grainKnob(): ZZ32 = builtinPrimitive("com.sun.fortress.nativeHelpers.runtime.loopChunk")
 
 (************************************************************
 * Bounds juggling and modular arithmetic
@@ -59,6 +62,20 @@ atOrBelow(start:ZZ32, bound:ZZ32, stride:ZZ32): ZZ32 =
 atOrAbove(start:ZZ32, bound:ZZ32, stride:ZZ32): ZZ32 =
     if start >= bound then atOrAboveGoingDown(start,bound,stride)
     else atOrAboveGoingUp(start,bound,stride) end
+
+(* The number of strides str from l to r, where r - l is a multiple of str,
+   counted from each bound's quotient and remainder, so that a count that
+   fits in ZZ32 needs no r - l, which can leave it. *)
+private stridesBetween(l:ZZ32, r:ZZ32, str:ZZ32): ZZ32 =
+    if l = r then 0
+    elif str = 1 then r - l
+    elif str = -1 then l - r
+    else
+        rr = r REM str
+        rl = l REM str
+        adj: ZZ32 = if rr = rl then 0 elif (rr > rl) = (str > 0) then 1 else -1 end
+        ((r DIV str) - (l DIV str)) + adj
+    end
 
 (* Find meeting point given the two bounds; tries to avoid overflow. *)
 meetingPoint(init0:ZZ32, stride0:ZZ32, init1:ZZ32, stride1:ZZ32, stride:ZZ32): Maybe[\ZZ32\] =
@@ -124,6 +141,12 @@ opr PCMP(a:(ZZ32,ZZ32,ZZ32), b:(ZZ32,ZZ32,ZZ32)): Comparison = do
     (ai PCMP bi) SYMMETRIC_PARTIAL ((aj PCMP bj) SYMMETRIC_PARTIAL (ak PCMP bk))
   end
 
+
+(** An implicit range :b:c used as a subscript is l:b:c, l the left end of
+    the axis that it subscripts (Specification/basic/expressions/ranges.tex,
+    "Ranges"). *)
+private leftCompleted(axis: FullScalarRange, sub: RightScalarRange): FullScalarRange =
+    bounded1Range(axis.forward().left.get, sub.right.get).imposeStride(sub.stride)
 
 (** Bounds checks for narrowToRange *)
 checkSelection[\R extends Range[\ZZ32\]\]
@@ -200,7 +223,7 @@ trait ScalarRange extends { Range[\ZZ32\] }
         str = self.stride
         if str = 0 then fail(self.asDebugString ": Zero stride") end
         for l <- self.left, r <- self.right do
-            if (l-r) MOD str =/= 0 AND NOT self.isEmpty then
+            if (l MOD str) =/= (r MOD str) AND NOT self.isEmpty then
                 fail(self.asDebugString ": Bounds don't match stride.")
             end
         end
@@ -1069,11 +1092,11 @@ trait FullScalarRange
     imposeStride(s:ZZ32): FullScalarRange = do
         r = self.right.get
         l = self.left.get
-        dist = r-l
         str = s self.stride
-        if (str > 0) = (dist > 0) then
-            steps = dist DIV str (* Doesn't work for empty b/c DIV rounds to 0! *)
-            fullScalarRange(l, l + steps str, str)
+        if (str > 0) = (r > l) then
+            (* The last element from l by str that does not pass r:
+               r less (r - l) MOD str, computed from each bound's residue. *)
+            fullScalarRange(l, r - (((r MOD str) - (l MOD str)) MOD str), str)
         else
             fullScalarRange(l, r, str)
         end
@@ -1108,9 +1131,14 @@ trait FullScalarRange
         ((other.left.get PCMP self.left.get) SYMMETRIC_PARTIAL
          (self.right.get PCMP other.right.get))
     narrowToRange(other:Range[\ZZ32\]): FullRange[\ZZ32\] = do
-        r = self INTERSECTION other
+        o: Range[\ZZ32\] =
+            typecase other of
+                o':RightScalarRange => leftCompleted(self, o')
+                else => other
+            end
+        r = self INTERSECTION o
         typecase r of
-            r':FullRange[\ZZ32\] => checkSelection[\FullRange[\ZZ32\]\](self, other, r')
+            r':FullRange[\ZZ32\] => checkSelection[\FullRange[\ZZ32\]\](self, o, r')
             else => fail("Library error: FullRange INTERSECTION didn't yield FullRange")
         end
     end
@@ -1200,9 +1228,15 @@ trait FullRange2D
         ((other.left.get PCMP self.left.get) SYMMETRIC_PARTIAL
          (self.right.get PCMP other.right.get))
     narrowToRange(other:Range[\(ZZ32,ZZ32)\]): FullRange[\(ZZ32,ZZ32)\] = do
-        r = self INTERSECTION other
+        o: Range[\(ZZ32,ZZ32)\] =
+            typecase other of
+                o':RightRange2D =>
+                    combine2D(leftCompleted(self.range1, o'.range1), leftCompleted(self.range2, o'.range2))
+                else => other
+            end
+        r = self INTERSECTION o
         typecase r of
-            r':FullRange[\(ZZ32,ZZ32)\] => checkSelection2D[\FullRange[\(ZZ32,ZZ32)\]\](self, other, r')
+            r':FullRange[\(ZZ32,ZZ32)\] => checkSelection2D[\FullRange[\(ZZ32,ZZ32)\]\](self, o, r')
             else => fail("Library error: FullRange INTERSECTION didn't yield FullRange")
         end
     end
@@ -1282,9 +1316,16 @@ trait FullRange3D
         ((other.left.get PCMP self.left.get) SYMMETRIC_PARTIAL
          (self.right.get PCMP other.right.get))
     narrowToRange(other:Range[\(ZZ32,ZZ32,ZZ32)\]): FullRange[\(ZZ32,ZZ32,ZZ32)\] = do
-        r = self INTERSECTION other
+        o: Range[\(ZZ32,ZZ32,ZZ32)\] =
+            typecase other of
+                o':RightRange3D =>
+                    combine3D(leftCompleted(self.range1, o'.range1), leftCompleted(self.range2, o'.range2),
+                              leftCompleted(self.range3, o'.range3))
+                else => other
+            end
+        r = self INTERSECTION o
         typecase r of
-            r':FullRange[\(ZZ32,ZZ32,ZZ32)\] => checkSelection3D[\FullRange[\(ZZ32,ZZ32,ZZ32)\]\](self, other, r')
+            r':FullRange[\(ZZ32,ZZ32,ZZ32)\] => checkSelection3D[\FullRange[\(ZZ32,ZZ32,ZZ32)\]\](self, o, r')
             else => fail("Library error: FullRange INTERSECTION didn't yield FullRange")
         end
     end
@@ -1493,7 +1534,7 @@ trait StridedFullScalarRange
         extends { FullScalarRange, StridedFullRange[\ZZ32\] }
     getter size(): ZZ32 =
         if self.isEmpty then 0
-        else narrow((self.right.get-self.left.get) DIV self.stride + 1) end
+        else stridesBetween(self.left.get, self.right.get, self.stride) + 1 end
     getter isEmpty(): Boolean =
         if self.stride > 0 then (self.left.get>self.right.get)
                            else (self.left.get<self.right.get) end
@@ -1531,6 +1572,8 @@ object StridedFullParScalarRange(l:ZZ32, r:ZZ32, str:ZZ32) extends StridedFullSc
                 lop(lo:ZZ32,hi:ZZ32): T =
                     if lo=hi then
                         body(lo)
+                    elif (0 <= (hi DOTMINUS lo)) AND ((hi DOTMINUS lo) DIV str < grainSize) then
+                        StridedFullSeqScalarRange(lo,hi,str).generate[\T\](red,body)
                     else
                         (* Identify power-of-2 boundary *)
                         split = partitionL((lo BITXOR hi) DOTPLUS 1)
@@ -1551,6 +1594,8 @@ object StridedFullParScalarRange(l:ZZ32, r:ZZ32, str:ZZ32) extends StridedFullSc
                 lop(lo:ZZ32,hi:ZZ32): T =
                     if lo=hi then
                         body(lo)
+                    elif (0 <= (hi DOTMINUS lo)) AND ((hi DOTMINUS lo) DIV str' < grainSize) then
+                        StridedFullSeqScalarRange(hi,lo,str).generate[\T\](red,body)
                     else
                         (* Identify power-of-2 boundary *)
                         split = partitionL((lo BITXOR hi) DOTPLUS 1)
@@ -1572,6 +1617,8 @@ object StridedFullParScalarRange(l:ZZ32, r:ZZ32, str:ZZ32) extends StridedFullSc
                 lop(lo:ZZ32,hi:ZZ32): () =
                     if lo=hi then
                         body(lo)
+                    elif (0 <= (hi DOTMINUS lo)) AND ((hi DOTMINUS lo) DIV str < grainSize) then
+                        StridedFullSeqScalarRange(lo,hi,str).loop(body)
                     else
                         (* Identify power-of-2 boundary *)
                         split = partitionL((lo BITXOR hi) DOTPLUS 1)
@@ -1596,6 +1643,8 @@ object StridedFullParScalarRange(l:ZZ32, r:ZZ32, str:ZZ32) extends StridedFullSc
                 lop(lo:ZZ32,hi:ZZ32): () =
                     if lo=hi then
                         body(lo)
+                    elif (0 <= (hi DOTMINUS lo)) AND ((hi DOTMINUS lo) DIV str' < grainSize) then
+                        StridedFullSeqScalarRange(hi,lo,str).loop(body)
                     else
                         (* Identify power-of-2 boundary *)
                         split = partitionL((lo BITXOR hi) DOTPLUS 1)

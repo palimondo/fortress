@@ -22607,3 +22607,9 @@ rewritten
 note added
 
 | 1462 | under walk, every block of a `do … also do … end` group becomes a `TupleTask` (`Evaluator.forDo`), with no `TupleTask.worthSpawning` test, while a tuple's elements and a call's arguments ask it, and the compiled path asks `forkIfProfitable` for each arm | NEGATIVE-BOUNDED | implementation gap (walk) | silent | `explorations/perf-probes/naive-costs/walk-session.sh` | naive-costs probe | `Evaluator.java:252-295` at f3a61e53ab against `:350-376`; the test came in 426b7f10e0 for tuples only. The test in `forDo` (`naive-costs/c-walk-do-worth-spawning.patch`) leaves walk's quick checks within the rounds' spread at one thread and slower at four in 5 of 6 pairs: the difference is in speed only, and no Fortress program can observe it, since a group's blocks may run in any order. |
+
+### Row 986
+
+rewritten
+
+| 986 | the team demo `Generator2Demo` stops with `IntegerOverflow` on some of its random data: it draws 400 numbers from -5 to 4 and multiplies each prefix, so a run whose first fifty or so numbers hold no zero overflows; the 52 demos then reach 51 ends | NEGATIVE-BOUNDED | design limit (tests) | silent | none | climb batch 30's gather | siblings: R-640. `ProjectFortress/demos/Generator2Demo.fss:62` fills `xit` with `\|\\random(10)-5/\|`, and `:121` takes `PROD` of each prefix; the team's arithmetic wrapped, the revival's raises. Seen once in the gather's run of the 52 demos on 594da41299, 'IntegerOverflow' at `Library/FortressLibrary.fss:3634` under 'Applying GGs to Array'; two more runs there and one on the base reached their end. Not the batch's: a walk program that takes `PROD[\Number\]` of a list of sixty `4`s stops with the same error at the same line on the base 9d0147ff9e and on 594da41299. By reading, a run fails where no zero is among the first fifty or so numbers, about one run in 200. Workaround: run it again. |

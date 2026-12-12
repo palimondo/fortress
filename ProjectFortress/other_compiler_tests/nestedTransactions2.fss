@@ -16,9 +16,9 @@ export Executable
 test1():() = do
     var count : ZZ32 = 0
     atomic do
-        for i <- 1 # 5 do
+        for i <- 1 # 20 do
             atomic do
-                for j <- 1 # 5 do
+                for j <- 1 # 20 do
                     atomic do
                        count := count + 1
                     end
@@ -27,7 +27,7 @@ test1():() = do
         end
    end
    println("count = " || count)
-   assert(count=25)
+   assert(count=400)
    println("PASS")
 end
 

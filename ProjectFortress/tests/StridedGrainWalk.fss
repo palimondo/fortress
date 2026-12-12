@@ -1,0 +1,26 @@
+(* A parallel strided range of either sign, of fewer or more elements than the grain, gives the sequential range's sum and concatenation, and its for loop runs the body once for each element. *)
+component StridedGrainWalk
+export Executable
+
+check(l: ZZ32, r: ZZ32, s: ZZ32): () = do
+    name = l ":" r ":" s
+    assert(SUM[\ZZ32\][i <- l:r:s] i, SUM[\ZZ32\][i <- seq(l:r:s)] i, name " sum")
+    assert(BIG ||[i <- l:r:s] (" " i), BIG ||[i <- seq(l:r:s)] (" " i), name " concatenation")
+    marks = array1[\ZZ32, 1000\](0)
+    for i <- l:r:s do marks[i] := marks[i] + 1 end
+    seqMarks = array1[\ZZ32, 1000\](0)
+    for i <- seq(l:r:s) do seqMarks[i] := seqMarks[i] + 1 end
+    wrong: ZZ32 := 0
+    for k <- seq(0#1000) do
+        if marks[k] =/= seqMarks[k] then wrong += 1 end
+    end
+    assert(wrong, 0, name " loop: elements whose body ran other than once")
+  end
+
+run(): () = do
+    check(0, 9, 3); check(0, 99, 3); check(1, 301, 2); check(7, 7, 5); check(2, 996, 7)
+    check(9, 0, -3); check(99, 0, -3); check(301, 1, -2); check(996, 2, -7)
+    println("PASS")
+  end
+
+end

@@ -1,0 +1,3 @@
+# The program that checks the matrix product's elements against their sums from left to right links under the one library's selection.
+tests=OneLibraryRunMatrixProductLeaf
+link

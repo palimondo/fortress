@@ -1,6 +1,5 @@
-(*) explorations/compile-ladder/rung-size-range/REPORT.md
-
-component XXXStridedSpanWalk
+(* A strided range whose elements all fit in ZZ32 is built, and has its size, though a difference of its bounds leaves ZZ32; Specification/basic/expressions/ranges.tex, section "Ranges". *)
+component StridedSpanWalk
 export Executable
 
 run(): () = do

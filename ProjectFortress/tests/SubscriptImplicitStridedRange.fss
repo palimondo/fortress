@@ -1,0 +1,21 @@
+(* An implicit range :b:c used as a subscript of an array of rank 1, 2 or 3, a list or a string is completed as l:b:c from the lower bound l of the subscripted axis; Specification/basic/expressions/ranges.tex, section "Ranges". *)
+component SubscriptImplicitStridedRange
+import List.{...}
+export Executable
+
+run() = do
+    arr: ZZ32[6] = [10 11 12 13 14 15]
+    l = <|"a","b","c","d","e","f"|>
+    assert((arr[:3:2])[0], 10, "ranges.tex, section \"Ranges\": the implicit range :3:2 is treated as l:3:2, here 0:3:2, so the first element of arr[:3:2] is arr[0], 10")
+    assert(|arr[:3:2]|, 2, "ranges.tex, section \"Ranges\": arr[:3:2] is arr[0:3:2], two elements")
+    assert(l[:3:2], <|"a","c"|>, "ranges.tex, section \"Ranges\": the implicit range :3:2 is treated as 0:3:2, so the list's [:3:2] is a and c")
+    assert("abcdef"[:3:2], "ac", "ranges.tex, section \"Ranges\": the implicit range :3:2 is treated as 0:3:2, so \"abcdef\"[:3:2] is ac")
+    m = array2[\ZZ32,4,4\]().tabulate(fn (i:ZZ32, j:ZZ32):ZZ32 => 10 i + j)
+    assert((m[:(3,3):(2,2)])[0,0], 0, "ranges.tex, section \"Ranges\": :(3,3):(2,2) is treated as (0,0):(3,3):(2,2), so the first element of m[:(3,3):(2,2)] is m[0,0], 0")
+    assert((m[:(3,3):(2,2)])[1,1], 22, "ranges.tex, section \"Ranges\": m[:(3,3):(2,2)] at (1,1) is m[2,2], 22")
+    c = array3[\ZZ32,3,3,3\]().tabulate(fn (i:ZZ32, j:ZZ32, k:ZZ32):ZZ32 => 100 i + 10 j + k)
+    assert((c[:(2,2,2):(2,2,2)])[1,1,1], 222, "ranges.tex, section \"Ranges\": c[:(2,2,2):(2,2,2)] at (1,1,1) is c[2,2,2], 222")
+    println("PASS")
+  end
+
+end
