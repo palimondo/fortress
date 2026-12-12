@@ -1,0 +1,70 @@
+(* A numeral of a program's own number type written once in a later arm of a do ... also do group is one place however often the arm runs: its coercion runs once at its type, once at each instance of a generic type, and each evaluation gives one object. *)
+component ArmInLineNumeralOnceCompiled
+export Executable
+
+var plainRuns: ZZ32 := 0
+var genericRuns: ZZ32 := 0
+var mismatches: ZZ32 := 0
+
+object Tally(v: ZZ32) extends Number
+  coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) = do
+    atomic do plainRuns := plainRuns + 1 end
+    Tally(v)
+  end
+end
+
+object Tag[\T\](v: ZZ32) extends Number
+  coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) = do
+    atomic do genericRuns := genericRuns + 1 end
+    Tag[\T\](v)
+  end
+end
+
+sEq(a: Any, b: Any): Boolean = builtinPrimitive("com.sun.fortress.nativeHelpers.equality.sEquiv")
+
+seven(k: ZZ32): Tally = do
+  var a: ZZ32 := 0
+  var t: Tally := Tally(0)
+  do
+    a := k + 1
+  also do
+    t := 7
+  end
+  t
+end
+
+tagged[\T\](d: ZZ32): Tag[\T\] = do
+  var left: Tag[\T\] := Tag[\T\](0)
+  var right: Tag[\T\] := Tag[\T\](0)
+  var t: Tag[\T\] := Tag[\T\](0)
+  do
+    if d > 0 then left := tagged[\T\](d - 1) end
+  also do
+    if d > 0 then right := tagged[\T\](d - 1) end
+  also do
+    t := 9
+  end
+  if d > 0 AND NOT (sEq(left, t) AND sEq(right, t)) then
+    atomic do mismatches := mismatches + 1 end
+  end
+  t
+end
+
+run(): () = do
+  first = seven(0)
+  var same: ZZ32 := 0
+  for i <- seq(1#300) do
+    if sEq(seven(i), first) then same := same + 1 end
+  end
+  assert(first.v, 7, "the arm's numeral is 7")
+  assert(same, 300, "each evaluation of the arm's numeral is one object")
+  assert(plainRuns, 1, "the coercion runs once for the arm's one numeral")
+  t = tagged[\RR64\](9)
+  assert(t.v, 9, "the generic arm's numeral is 9")
+  assert(mismatches, 0, "each evaluation of the generic arm's numeral at one instance is one object")
+  assert(sEq(tagged[\RR64\](3), t), "a later evaluation at that instance is the same object")
+  assert(genericRuns, 1, "the coercion runs once for the generic arm's one numeral at its one instance")
+  println("PASS")
+end
+
+end
