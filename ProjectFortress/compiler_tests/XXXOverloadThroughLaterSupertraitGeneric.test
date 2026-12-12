@@ -1,0 +1,4 @@
+# The program whose generic object reaches a generic trait's more specific methods through a later supertrait runs them: today it fails after REACHED, the call through WideG running WideG's body.
+tests=XXXOverloadThroughLaterSupertraitGeneric
+run
+run_out_contains=REACHED
