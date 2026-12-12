@@ -30,7 +30,7 @@ chkOrder[\T\](a:Range[\T\], b:Range[\T\], expect: Comparison): () = do
     end
     assert(a CMP b, expect, "Comparing ", a, " and ", b)
 
-    assert(b CMP a, INVERSE expect, "InvComp ", a, " and ", b)
+    assert(b CMP a, CONVERSE expect, "InvComp ", a, " and ", b)
     typecase expect of
         LessThan =>
             assert(a < b, "Not <")

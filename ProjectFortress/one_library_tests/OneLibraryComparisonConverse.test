@@ -1,0 +1,5 @@
+# CONVERSE of the four comparisons and a flat string's CMP against a joined one, compiled under the one library's selection, link and run.
+tests=OneLibraryComparisonConverse
+link
+run
+run_out_contains=PASS

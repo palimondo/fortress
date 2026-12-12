@@ -21,7 +21,7 @@ trait Relation[\T\] extends ContainmentBySubset[\Relation[\T\]\] comprises {...}
   image(x:T): Set[\T\]
   preimage(y:T): Set[\T\]
   compose(other:Relation[\T\]): Relation[\T\]
-  opr INVERSE(self): Relation[\T\]
+  opr CONVERSE(self): Relation[\T\]
   opr UNION(self, other:Relation[\T\]): Relation[\T\]
   opr INTERSECTION(self, other:Relation[\T\]): Relation[\T\]
   opr DIFFERENCE(self, other:Relation[\T\]): Relation[\T\]

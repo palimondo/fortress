@@ -20,7 +20,7 @@ trait Comp
         false
       end
     opr LEXICO(self, other:Comp): Comp = Unord
-    opr INVERSE(self): Comp
+    opr CONVERSE(self): Comp
 end
 
 (** Unord is the outcome of a CMP b when a and b are partially
@@ -32,7 +32,7 @@ object Unord extends Comp
         true
       end
     opr LSTH(self, other:Comp): Boolean = do println("Unord LSTH"); false end
-    opr INVERSE(self): Comp = Unord
+    opr CONVERSE(self): Comp = Unord
 end
 
 trait TotalComp
@@ -51,7 +51,7 @@ trait TotalComp
     opr LSTH(self, other:Unord): Boolean = false
     opr LEXICO(self, other:TotalComp): TotalComp = self
     opr LEXICO(self, other:()->TotalComp): TotalComp = self
-    opr INVERSE(self): TotalComp
+    opr CONVERSE(self): TotalComp
 end
 
 object LessTh extends TotalComp
@@ -64,7 +64,7 @@ object LessTh extends TotalComp
     opr CMP(self, other:TotalComp): Comp = GreaterTh
     opr LSTH(self, other:LessTh): Boolean = false
     opr LSTH(self, other:TotalComp): Boolean = true
-    opr INVERSE(self): TotalComp = GreaterTh
+    opr CONVERSE(self): TotalComp = GreaterTh
 end
 
 object GreaterTh extends TotalComp
@@ -76,7 +76,7 @@ object GreaterTh extends TotalComp
     opr CMP(self, other:GreaterTh): Comp = EqTo
     opr CMP(self, other:TotalComp): Comp = LessTh
     opr LSTH(self, other:Comp): Boolean = false
-    opr INVERSE(self): TotalComp = LessTh
+    opr CONVERSE(self): TotalComp = LessTh
 end
 
 object EqTo extends TotalComp
@@ -85,12 +85,12 @@ object EqTo extends TotalComp
         println("EqTo EQL EqTo")
         true
       end
-    opr CMP(self, other:Comp): Comp = INVERSE other
+    opr CMP(self, other:Comp): Comp = CONVERSE other
     opr LSTH(self, other:LessTh): Boolean = true
     opr LSTH(self, other:TotalComp): Boolean = false
     opr LEXICO(self, other:TotalComp): TotalComp = other
     opr LEXICO(self, other:()->TotalComp): TotalComp = other()
-    opr INVERSE(self): TotalComp = EqTo
+    opr CONVERSE(self): TotalComp = EqTo
 end
 
 trait Equty[\T extends Equty[\T\]\]

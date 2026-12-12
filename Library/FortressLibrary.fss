@@ -144,7 +144,7 @@ trait Comparison
         result (EqualTo if everything's EqualTo). *)
     opr SYMMETRIC_PARTIAL(self, other:Comparison): Comparison = Unordered
     opr SYMMETRIC_PARTIAL(self, other:()->Comparison): Comparison = self SYMMETRIC_PARTIAL other()
-    opr INVERSE(self): Comparison
+    opr CONVERSE(self): Comparison
 end
 
 (** Unordered is the outcome of a CMP b when a and b are partially
@@ -154,7 +154,7 @@ object Unordered extends Comparison
     opr =(self, other:Unordered): Boolean = true
     opr <(self, other:Comparison): Boolean = false
     opr SYMMETRIC_PARTIAL(self, other:()->Comparison): Comparison = Unordered
-    opr INVERSE(self): Comparison = Unordered
+    opr CONVERSE(self): Comparison = Unordered
 end
 
 trait TotalComparison
@@ -179,7 +179,7 @@ trait TotalComparison
     opr LEXICO(self, other:Unordered): Comparison = self
     opr LEXICO(self, other:()->TotalComparison): TotalComparison = self
     opr LEXICO(self, other:()->Comparison): Comparison = self
-    opr INVERSE(self): TotalComparison
+    opr CONVERSE(self): TotalComparison
 end
 
 object LessThan extends TotalComparison
@@ -191,7 +191,7 @@ object LessThan extends TotalComparison
     opr <(self, other:TotalComparison): Boolean = true
     opr SYMMETRIC_PARTIAL(self, other:LessThan): LessThan = LessThan
     opr SYMMETRIC_PARTIAL(self, other:EqualTo): LessThan = LessThan
-    opr INVERSE(self): TotalComparison = GreaterThan
+    opr CONVERSE(self): TotalComparison = GreaterThan
 end
 
 object GreaterThan extends TotalComparison
@@ -202,13 +202,13 @@ object GreaterThan extends TotalComparison
     opr <(self, other:TotalComparison): Boolean = false
     opr SYMMETRIC_PARTIAL(self, other:GreaterThan): GreaterThan = GreaterThan
     opr SYMMETRIC_PARTIAL(self, other:EqualTo): GreaterThan = GreaterThan
-    opr INVERSE(self): TotalComparison = LessThan
+    opr CONVERSE(self): TotalComparison = LessThan
 end
 
 object EqualTo extends TotalComparison
     getter asString(): String = "EqualTo"
     opr =(self, other:EqualTo): Boolean = true
-    opr CMP(self, other:TotalComparison): TotalComparison = INVERSE other
+    opr CMP(self, other:TotalComparison): TotalComparison = CONVERSE other
     opr <(self, other:GreaterThan): Boolean = true
     opr <(self, other:TotalComparison): Boolean = false
     opr LEXICO(self, other:TotalComparison): TotalComparison = other
@@ -216,7 +216,7 @@ object EqualTo extends TotalComparison
     opr LEXICO(self, other:()->TotalComparison): TotalComparison = other()
     opr LEXICO(self, other:()->Comparison): Comparison = other()
     opr SYMMETRIC_PARTIAL(self, other: Comparison): Comparison = other
-    opr INVERSE(self): TotalComparison = EqualTo
+    opr CONVERSE(self): TotalComparison = EqualTo
 end
 
 (** StandardPartialOrder is partial ordering using <,>,<=,>=,=, and CMP.
@@ -4453,7 +4453,7 @@ trait FullRange[\I extends Index\] extends { RangeWithLeft[\I\], RangeWithRight[
     end
     narrowToRange(other:Range[\I\]): FullRange[\I\]
     opr IN(n:I, self): Boolean
-    opr FORWARD_CMP(self, other: Range[\I\]): Comparison = INVERSE (other FORWARD_CMP self)
+    opr FORWARD_CMP(self, other: Range[\I\]): Comparison = CONVERSE (other FORWARD_CMP self)
     opr FORWARD_CMP(self, other: FullRange[\I\]): Comparison
 end
 

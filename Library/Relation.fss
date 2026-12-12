@@ -40,10 +40,10 @@ object Relation[\T\](rel: Map[\T,Set[\T\]\]) extends ContainmentBySubset[\Relati
     Relation[\T\](relationCompose[\T\](rel, other.rel))
 
 (*
-  opr INVERSE(self): Relation[\T\] =
+  opr CONVERSE(self): Relation[\T\] =
     BIG RELATION[\T\][(x,y) <- self.pairs()] (y,x)
 *)
-  opr INVERSE(self): Relation[\T\] =
+  opr CONVERSE(self): Relation[\T\] =
     BIG RELATION[\T\][p <- self.pairs()] do (x:T,y:T) = p; (y,x) end
 
   opr UNION(self, other:Relation[\T\]): Relation[\T\] =
@@ -106,7 +106,7 @@ object Relation[\T\](rel: Map[\T,Set[\T\]\]) extends ContainmentBySubset[\Relati
   (* Closure operations *)
 
   symmetricClosure(): Relation[\T\] =
-    self UNION (INVERSE self)
+    self UNION (CONVERSE self)
 
   reflexiveClosure(): Relation[\T\] =
     Relation[\T\](relationUnion[\T\](self.rel, {[\T,Set[\T\]\] x |-> {[\T\] x}
@@ -243,7 +243,7 @@ test testRelationClosures():() = do
 
 (*
   println ("Relation is " || rel)
-  println ("Inverse is " || INVERSE rel)
+  println ("Inverse is " || CONVERSE rel)
   println ("Symmetric closure is " || rel.symmetricClosure())
   println ("Reflexive closure is " || rel.reflexiveClosure())
   println ("Transitive closure is " || rel.transitiveClosure())
