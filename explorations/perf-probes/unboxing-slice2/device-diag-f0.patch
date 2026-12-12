@@ -1,0 +1,281 @@
+diff -ruN a/Library/FortressLibrary.fsi dbg2/Library/FortressLibrary.fsi
+--- a/Library/FortressLibrary.fsi	2026-12-11 23:48:37.931296822 +0000
++++ dbg2/Library/FortressLibrary.fsi	2026-12-12 00:17:08.562711819 +0000
+@@ -1666,6 +1666,10 @@
+     get(i: ZZ32): Any
+     put(i: ZZ32, v: Any): ()
+     init(i: ZZ32, v: Any): Boolean
++    (* PROBE (perf-probes/unboxing-slice2): an RR64 element store's elements as RR64 values *)
++    isRR64Elements(): Boolean
++    getRR64(i: ZZ32): RR64
++    putRR64(i: ZZ32, v: RR64): ()
+ end
+ 
+ trait JavaRR64ArrayStore excludes { String, Number, Boolean, Char, JavaBufferedReader, JavaBufferedWriter,
+diff -ruN a/Library/FortressLibrary.fss dbg2/Library/FortressLibrary.fss
+--- a/Library/FortressLibrary.fss	2026-12-11 23:48:37.919366055 +0000
++++ dbg2/Library/FortressLibrary.fss	2026-12-12 00:22:40.701803956 +0000
+@@ -2537,6 +2537,10 @@
+     get(i: ZZ32): Any = builtinPrimitive("com.sun.fortress.nativeHelpers.arrayOps.get")
+     put(i: ZZ32, v: Any): () = builtinPrimitive("com.sun.fortress.nativeHelpers.arrayOps.put")
+     init(i: ZZ32, v: Any): Boolean = builtinPrimitive("com.sun.fortress.nativeHelpers.arrayOps.init")
++    (* PROBE (perf-probes/unboxing-slice2): an RR64 element store's elements as RR64 values *)
++    isRR64Elements(): Boolean = builtinPrimitive("com.sun.fortress.nativeHelpers.arrayOps.isRR64Elements")
++    getRR64(i: ZZ32): RR64 = builtinPrimitive("com.sun.fortress.nativeHelpers.arrayOps.getElementRR64")
++    putRR64(i: ZZ32, v: RR64): () = builtinPrimitive("com.sun.fortress.nativeHelpers.arrayOps.putElementRR64")
+ end
+ 
+ trait JavaRR64ArrayStore excludes { String, Number, Boolean, Char, JavaBufferedReader, JavaBufferedWriter,
+@@ -3118,6 +3122,68 @@
+         Row[\T,b,s\](mem.subarray[\0,1,b,s,0,o\](1,m))
+ end
+ 
++(* PROBE (perf-probes/unboxing-slice2): the matrix product written once more at RR64, over RR64 element
++   stores: mul's body as this floor has it, every element read and written through the stores' RR64 natives.
++   Element (i,j) of the left operand is sa's element i ra + j ca, of the right operand sb's i rb + j cb, of
++   the result sr's i s2 + j: an operand is a __DefaultMatrix (ra = its columns, ca = 1) or a TransposedMatrix
++   of one (ra = 1, ca = its rows).  False, having done nothing, where a store is not an RR64 element store. *)
++private __mulRR64Store(sa: JavaArrayStore, ra: ZZ32, ca: ZZ32, sb: JavaArrayStore, rb: ZZ32, cb: ZZ32,
++                       sr: JavaArrayStore, s0: ZZ32, s1: ZZ32, s2: ZZ32): Boolean =
++  if NOT (sa.isRR64Elements() AND sb.isRR64Elements() AND sr.isRR64Elements()) then false
++  else do
++    mma(a:ZZ32,i:ZZ32,b:ZZ32,j:ZZ32,c:ZZ32,k:ZZ32):() =
++        if k>=i AND k>=j then
++          if k=1 then
++            pr : RR64 = sa.getRR64(a ra + b ca) sb.getRR64(b rb + c cb)
++            sr.putRR64(a s2 + c, sr.getRR64(a s2 + c) + pr)
++          else
++            (k0,k1) = partition(k)
++            do
++              mma(a,i,b,j,c,k0)
++            also do
++              mma(a,i,b,j,c+k0,k1)
++            end
++          end
++        elif j>=i then
++            (j0,j1) = partition(j)
++            mma(a,i,b,j0,c,k)
++            mma(a,i,b+j0,j1,c,k)
++        else
++            (i0,i1) = partition(i)
++            do
++              mma(a,i0,b,j,c,k)
++            also do
++              mma(a+i0,i1,b,j,c,k)
++            end
++        end
++    mm(a:ZZ32,i:ZZ32,b:ZZ32,j:ZZ32,c:ZZ32,k:ZZ32):() =
++        if k>=i AND k>=j then
++          if k=1 then
++            sr.putRR64(a s2 + c, sa.getRR64(a ra + b ca) sb.getRR64(b rb + c cb))
++          else
++            (k0,k1) = partition(k)
++            do
++              mm(a,i,b,j,c,k0)
++            also do
++              mm(a,i,b,j,c+k0,k1)
++            end
++          end
++        elif j>=i then
++            (j0,j1) = partition(j)
++            mm(a,i,b,j0,c,k)
++            mma(a,i,b+j0,j1,c,k)
++        else
++            (i0,i1) = partition(i)
++            do
++              mm(a,i0,b,j,c,k)
++            also do
++              mm(a+i0,i1,b,j,c,k)
++            end
++        end
++    if s0=0 OR s1=0 OR s2=0 then () else mm(0,s0,0,s1,0,s2) end
++    true
++  end end
++
+ trait AnyMatrix end
+ 
+ trait Matrix[\T extends { Number, MultiplicativeRing[\T\] }, nat s0, nat s1\]
+@@ -3140,7 +3206,45 @@
+     pmul(v: Matrix[\T,s0,s1\]): Matrix[\T,s0,s1\] =
+         cast[\Matrix[\T,s0,s1\]\](ivmap[\T\](fn (i:(ZZ32,ZZ32), e:T):T => e v.get(i)))
+     mul[\ nat s2 \](other: Matrix[\T,s1,s2\]): Matrix[\T,s0,s2\] = do
+-        res = matrix[\T,s0,s2\]()
++        (* PROBE (perf-probes/unboxing-slice2): res is the object that matrix makes; at RR64, where each
++           operand is a __DefaultMatrix or a TransposedMatrix of one, over RR64 element stores, the product
++           written at RR64 *)
++        res = __DefaultMatrix[\T,s0,s2\]()
++        done: Boolean = typecase __thrower[\T\] of
++            () -> RR64 =>
++                typecase self of
++                    sd: __DefaultMatrix[\T,s0,s1\] =>
++                        typecase other of
++                            od: __DefaultMatrix[\T,s1,s2\] =>
++                                do println("DIAG DD"); __mulRR64Store(sd.mem.mem, s1, 1, od.mem.mem, s2, 1, res.mem.mem, s0, s1, s2) end
++                            ot: TransposedMatrix[\T,s1,s2\] =>
++                                typecase ot.mem of
++                                    od: __DefaultMatrix[\T,s2,s1\] =>
++                                        do println("DIAG DT"); __mulRR64Store(sd.mem.mem, s1, 1, od.mem.mem, 1, s1, res.mem.mem, s0, s1, s2) end
++                                    else => do println("DIAG miss 1"); false end
++                                end
++                            else => do println("DIAG miss 2"); false end
++                        end
++                    st: TransposedMatrix[\T,s0,s1\] =>
++                        typecase st.mem of
++                            sd: __DefaultMatrix[\T,s1,s0\] =>
++                                typecase other of
++                                    od: __DefaultMatrix[\T,s1,s2\] =>
++                                        do println("DIAG TD"); __mulRR64Store(sd.mem.mem, 1, s0, od.mem.mem, s2, 1, res.mem.mem, s0, s1, s2) end
++                                    ot: TransposedMatrix[\T,s1,s2\] =>
++                                        typecase ot.mem of
++                                            od: __DefaultMatrix[\T,s2,s1\] =>
++                                                do println("DIAG TT"); __mulRR64Store(sd.mem.mem, 1, s0, od.mem.mem, 1, s1, res.mem.mem, s0, s1, s2) end
++                                            else => do println("DIAG miss 3"); false end
++                                        end
++                                    else => do println("DIAG miss 4"); false end
++                                end
++                            else => do println("DIAG miss 5"); false end
++                        end
++                    else => do println("DIAG miss 6"); false end
++                end
++            else => do println("DIAG miss 7"); false end
++        end
+         mma(a:ZZ32,i:ZZ32,b:ZZ32,j:ZZ32,c:ZZ32,k:ZZ32):() =
+             if k>=i AND k>=j then
+               if k=1 then
+@@ -3191,7 +3295,7 @@
+                   mm(a+i0,i1,b,j,c,k)
+                 end
+             end
+-        if s0=0 OR s1=0 OR s2=0 then
++        if done OR s0=0 OR s1=0 OR s2=0 then
+           res
+         else
+           mm(0,s0,0,s1,0,s2)
+diff -ruN a/ProjectFortress/LibraryBuiltin/NativeArray.fsi dbg2/ProjectFortress/LibraryBuiltin/NativeArray.fsi
+--- a/ProjectFortress/LibraryBuiltin/NativeArray.fsi	2026-12-11 23:48:37.952844890 +0000
++++ dbg2/ProjectFortress/LibraryBuiltin/NativeArray.fsi	2026-12-12 00:17:08.563980576 +0000
+@@ -11,7 +11,10 @@
+ 
+ api NativeArray
+ 
+-object PrimitiveArray[\T, nat s0\]() extends Array1[\T,0,s0\] end
++object PrimitiveArray[\T, nat s0\]() extends Array1[\T,0,s0\]
++  (* PROBE (perf-probes/unboxing-slice2): the store, for the matrix product written at RR64 *)
++  mem: JavaArrayStore
++end
+ 
+ object PrimImmutableArray[\T, nat s0\]() extends ImmutableArray1[\T,0,s0\] end
+ 
+diff -ruN a/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FortressArrayStore.java dbg2/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FortressArrayStore.java
+--- a/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FortressArrayStore.java	2026-12-11 23:48:38.007670431 +0000
++++ dbg2/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FortressArrayStore.java	2026-12-12 00:17:08.559385912 +0000
+@@ -37,6 +37,21 @@
+     }
+ 
+     /** The transaction of the current compiled task, or null outside one and off the compiled pool. */
++    /** PROBE (perf-probes/unboxing-slice2): whether the elements are RR64 values in a double[]. */
++    public boolean isRR64Elements() {
++        return false;
++    }
++
++    /** PROBE (perf-probes/unboxing-slice2): element i as a double; an RR64 element store's access. */
++    public double getD(int i) {
++        throw new UnsupportedOperationException("probe: getD on a boxed array store");
++    }
++
++    /** PROBE (perf-probes/unboxing-slice2): element i becomes v; an RR64 element store's access. */
++    public void putD(int i, double v) {
++        throw new UnsupportedOperationException("probe: putD on a boxed array store");
++    }
++
+     static Transaction transaction() {
+         return Thread.currentThread() instanceof FortressTaskRunner ? BaseTask.getCurrentTransaction() : null;
+     }
+diff -ruN a/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FortressRR64ElementStore.java dbg2/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FortressRR64ElementStore.java
+--- a/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FortressRR64ElementStore.java	2026-12-11 23:48:38.007738837 +0000
++++ dbg2/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FortressRR64ElementStore.java	2026-12-12 00:17:08.559490556 +0000
+@@ -47,6 +47,23 @@
+         return true;
+     }
+ 
++    /** PROBE (perf-probes/unboxing-slice2): the RR64 natives' access to the elements, as doubles. */
++    public boolean isRR64Elements() {
++        return true;
++    }
++
++    /** Element i, with get's access costs (volatile, the transaction asked), and no box. */
++    public double getD(int i) {
++        outsideTransaction();
++        return (double) ELEMENT.getVolatile(elements, i);
++    }
++
++    /** Element i becomes v, with put's access costs. */
++    public void putD(int i, double v) {
++        outsideTransaction();
++        ELEMENT.setVolatile(elements, i, v);
++    }
++
+     public String toString() {
+         return "[RR64 element store of " + elements.length + "]";
+     }
+diff -ruN a/ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/ArrayOps.java dbg2/ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/ArrayOps.java
+--- a/ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/ArrayOps.java	2026-12-11 23:48:38.007738837 +0000
++++ dbg2/ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/ArrayOps.java	2026-12-12 00:17:08.562387622 +0000
+@@ -9,6 +9,7 @@
+ import com.sun.fortress.interpreter.evaluator.values.FValue;
+ import com.sun.fortress.interpreter.evaluator.values.FVoid;
+ import com.sun.fortress.interpreter.glue.NativeFn1;
++import com.sun.fortress.interpreter.glue.NativeMeth0;
+ import com.sun.fortress.interpreter.glue.NativeMeth1;
+ import com.sun.fortress.interpreter.glue.NativeMeth2;
+ 
+@@ -22,6 +23,26 @@
+  */
+ public class ArrayOps {
+ 
++    /** PROBE (perf-probes/unboxing-slice2): walk's store is never an RR64 element store, so walk never
++        calls the two others. */
++    public static final class isRR64Elements extends NativeMeth0 {
++        public FValue applyMethod(FObject self) {
++            return FBool.make(false);
++        }
++    }
++
++    public static final class getElementRR64 extends NativeMeth1 {
++        public FValue applyMethod(FObject self, FValue i) {
++            return error("probe: getElementRR64 on walk's array store");
++        }
++    }
++
++    public static final class putElementRR64 extends NativeMeth2 {
++        public FValue applyMethod(FObject self, FValue i, FValue v) {
++            return error("probe: putElementRR64 on walk's array store");
++        }
++    }
++
+     public static final class make extends NativeFn1 {
+         protected FValue applyToArgs(FValue size) {
+             return JavaArrayStoreObject.make(size.getInt());
+diff -ruN a/ProjectFortress/src/com/sun/fortress/nativeHelpers/arrayOps.java dbg2/ProjectFortress/src/com/sun/fortress/nativeHelpers/arrayOps.java
+--- a/ProjectFortress/src/com/sun/fortress/nativeHelpers/arrayOps.java	2026-12-11 23:48:38.007738837 +0000
++++ dbg2/ProjectFortress/src/com/sun/fortress/nativeHelpers/arrayOps.java	2026-12-12 00:17:08.559540505 +0000
+@@ -34,6 +34,19 @@
+         return new FortressRR64ElementStore(size);
+     }
+ 
++    /** PROBE (perf-probes/unboxing-slice2): JavaArrayStore's natives over an RR64 element store. */
++    public static boolean isRR64Elements(FortressArrayStore s) {
++        return s.isRR64Elements();
++    }
++
++    public static double getElementRR64(FortressArrayStore s, int i) {
++        return s.getD(i);
++    }
++
++    public static void putElementRR64(FortressArrayStore s, int i, double v) {
++        s.putD(i, v);
++    }
++
+     public static FortressRR64ArrayStore makeRR64(int size) {
+         return new FortressRR64ArrayStore(size);
+     }

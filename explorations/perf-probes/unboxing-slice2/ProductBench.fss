@@ -1,0 +1,32 @@
+(* ProductBench -- slice 2 of the unboxing probes (REPORT.md beside this file): the library's matrix product
+   alone, at the shapes and in the form that microGPT's products take where both operands are library
+   matrices (a __DefaultMatrix by the transpose of one, as C5's 7 such products a step and C4's 5 are), timed
+   product by product, so that the product written at RR64 (text-f1.patch) and the code generator's rule (G,
+   M, Z) can be set side by side where they reach.  Each repetition: a (16 by 16) times the transpose of
+   b (64 by 16), and c (16 by 64) times the transpose of d (16 by 64).  One line a repetition, in the form of
+   the speed probe's drivers so that their readers read it: as its loss, the sum of every element of both
+   results, which must not move between variants; as its step_us, the two products' microseconds; adam_us 0.
+   The repetitions are MG_STEPS (2000 by default). *)
+component ProductBench
+export Executable
+import System.{...}
+
+run(): () = do
+    reps = strToInt(getEnvironment("MG_STEPS", "2000"))
+    a = matrix[\RR64,16,16\]().tabulate(fn (i: ZZ32, j: ZZ32): RR64 => (i - j) / 7.0)
+    b = matrix[\RR64,64,16\]().tabulate(fn (i: ZZ32, j: ZZ32): RR64 => (i + 2 j) / 13.0 - 3.0)
+    c = matrix[\RR64,16,64\]().tabulate(fn (i: ZZ32, j: ZZ32): RR64 => (3 i - j) / 11.0)
+    d = matrix[\RR64,16,64\]().tabulate(fn (i: ZZ32, j: ZZ32): RR64 => (i j MOD 17) / 5.0 - 1.5)
+    println "ProductBench | threads " (getProperty("fortress.threads", "?")) " | repetitions " reps
+    for r <- seq(0#reps) do
+        t0 = nanoTime()
+        x = a (b.t())
+        y = c (d.t())
+        t1 = nanoTime()
+        sx: RR64 := 0.0
+        for i <- seq(0#16) do for j <- seq(0#64) do sx := sx + x[i,j] end end
+        for i <- seq(0#16) do for j <- seq(0#16) do sx := sx + y[i,j] end end
+        println "step " (r + 1) " loss " sx " step_us " ((t1 - t0) DIV 1000) " adam_us 0"
+    end
+  end
+end

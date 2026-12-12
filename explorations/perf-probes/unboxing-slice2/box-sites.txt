@@ -1,0 +1,26 @@
+# box-sites.txt: the class of each site of an RR64 or ZZ32 box, read by jfr-breakdown.py (perf-probes/unboxing-slice2).
+# A site is the first frame of the allocation sample that is not a make, a constructor or java.lang.invoke, with its line.
+# One rule a line: the class, a tab, a regular expression on the site; the first rule that matches wins; no rule: other.
+# The classes (the plan, section 2, item 4): store read; arithmetic; crossing (into a closure, a task or a call);
+# generic place (a place typed T or Any); cell (a mutable variable's cell); other.
+store read	FortressRR64ElementStore\.get\b|FortressArrayStore\.get\b|FortressRR64ArrayStore\.get\b|nativeHelpers\.arrayOps\.(get|getRR64|getElementRR64)\b|FJavaRR64ArrayStore
+arithmetic	^native\.com\.sun\.fortress\.nativeHelpers\.simple(Double|Int)Arith|runtimeValues\.F(ZZ32|RR64)\.(plus|minus|times)
+# The product's closures, by the span in their class names (fn@<line>!<col>-): F1's text puts the generic
+# leaf, mma and mm at fn@3152!9, fn@3170!9, fn@3198!9; with T (text-f1.patch) T's leaf, mma and mm are at
+# fn@3134!5, fn@3152!5, fn@3179!5 and the generic ones at fn@3278!9, fn@3296!9, fn@3324!9.  A body run through
+# Z's entry is the method apply$ZZ32, which a frame names \=apply\%ZZ32.
+# G: T's leaf boxes s's sum where the cell of the mutable s takes it (lines 3139, 3140, 3143)
+cell	fn@3134\\!5-.*\.(apply|\\=apply\\%ZZ32) line (3139|3140|3143)$
+# Z: the cells of p, q and r in a leaf take an int (p := a, q := c, r := b + 1, and each += 1)
+cell	fn@3134\\!5-.*\.\\=apply\\%ZZ32 line (3135|3137|3141|3144|3147|3149)$
+cell	fn@3152\\!9-.*\.\\=apply\\%ZZ32 line (3153|3155|3159|3162|3165|3167)$
+cell	fn@3278\\!9-.*\.\\=apply\\%ZZ32 line (3279|3281|3285|3288|3291|3293)$
+# Z: an int index crossing into a call: the generic leaf's get and put take (p, b) and the like as a tuple; mma and mm box their indices for partition and for an arm that forks
+crossing	fn@3152\\!9-.*\.\\=apply\\%ZZ32 line (3157|3158|3161|3164)$
+crossing	fn@3278\\!9-.*\.\\=apply\\%ZZ32 line (3283|3284|3287|3290)$
+crossing	fn@(3170|3198|3296|3324)\\!9-.*\.\\=apply\\%ZZ32 line
+crossing	fn@(3152|3179)\\!5-.*\.\\=apply\\%ZZ32 line
+# a size parameter read as a value in a generic class: the instance gives the number, and each read boxes it (CONST.Nat)
+generic place	__Default(Matrix|Vector|Array2|Array3)⟦⟧\.\w+♙|DefaultTraitMethods\.(offset|zeroIndices|bounds|toIndex|stride)|HeadsView⟦⟧\.get♙|ArrayAlgebra\$\\=fn@60
+# a value given to cast[\T\] in additiveIdentity and multiplicativeIdentity, returned at T
+generic place	(additiveIdentity|multiplicativeIdentity)⟦⟧
