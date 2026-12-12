@@ -5109,7 +5109,7 @@ natives of \library\ that it can call.
 The full reasoning is in
 \nolinkurl{explorations/compile-ladder/rung-natives-walk/decision-record.md}
 in the revival's repository.
-\item[Effect] 373 of the 401 bindings of \library\ name a helper:
+\item[Effect] 375 of the 403 bindings of \library\ name a helper:
 the operators \EXP{=}, \EXP{<}, the prefix and infix \EXP{-} and
 \EXP{\dotminus}, \EXP{+}, \EXP{\dotplus}, \EXP{\cdot}, \EXP{\times},
 juxtaposition, \EXP{\dottimes}, \EXP{\div}, \OPR{REM}, \OPR{MOD}, \OPR{GCD},
@@ -5143,7 +5143,8 @@ stores of the arrays of \library; the methods \VAR{wait}, \VAR{ready} and
 \VAR{stop} of the object \TYP{Thread} and the private method under its
 \VAR{val}; the count and the $i$th of the program's arguments, from which
 \VAR{args} is built; and the functions \VAR{abort}, \VAR{printTaskTrace}, \VAR{char}, \VAR{fromRawBits},
-\VAR{nanoTime}, \VAR{random} and \VAR{match}, with \VAR{printThreadInfo},
+\VAR{nanoTime}, \VAR{random}, \VAR{drandom}, the private function under
+\VAR{drandomZZ32} and \VAR{match}, with \VAR{printThreadInfo},
 \VAR{printWithThread}, \VAR{printlnWithThread}, \VAR{getEnvironment} and
 \VAR{getProperty}, each of these five declared over \TYP{FlatString} beside an
 overload over \TYP{String} that flattens its argument, and \VAR{match} beside

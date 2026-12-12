@@ -15,7 +15,7 @@ export Executable
 
 cmp(a:Set[\ZZ32\], b:Set[\ZZ32\], c:Comparison): () = do
     assert(a SETCMP b, c, " unexpected set comparison")
-    assert(b SETCMP a, INVERSE c, " inverse set comparison")
+    assert(b SETCMP a, CONVERSE c, " inverse set comparison")
     assert(a SUBSET b, c<EqualTo,a," SUBSET ",b)
     assert(a SUBSETEQ b, c<=EqualTo,a," SUBSETEQ ",b)
     assert(a SUPSET b, c>EqualTo,a," SUPSET ",b)

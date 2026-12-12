@@ -1,0 +1,17 @@
+(* Under walk, drandomZZ32 at every node of a binary tree of tasks sums to the value that each node's place in walk's tree of tasks fixes, whatever the schedule. *)
+component DrandomScheduleFreeWalk
+export Executable
+
+draws(d: ZZ32): ZZ32 =
+  if d = 0 then drandomZZ32(1000)
+  else do
+    (a, b) = (draws(d - 1), draws(d - 1))
+    a + b + drandomZZ32(1000)
+  end end
+
+run(): () = do
+  s: ZZ32 = draws(12)
+  assert(s, 4093851, "the sum of the tree's draws")
+end
+
+end

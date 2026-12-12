@@ -22601,3 +22601,9 @@ rewritten
 rewritten
 
 | 1287 | `Library/QuickCheck.fss` imports `List` and `Set` on demand and refers to `singleton`, so its overload set holds `List`'s and `Set`'s `singleton[\E\](e: E)`, two declarations of one signature, which the No Duplicates Rule refuses; walk loads it | NEGATIVE-VERIFIED | library bug (library) | `basic/components/source-code.tex`, "Import Statements" | none | climb batch 38b rung V | siblings: R-1147, R-101. QuickCheck's call writes `singleton[\K,V\]`, `Map`'s (`Library/QuickCheck.fss:478`). Walk compares no import that declares a name once (R-1147); with that check (dae037f67), `ant testSystem` on 9dd37a250 stopped five programs that import QuickCheck at load, tests/QuickCheckTest.fss among them: 'Overloading of singleton[\E\](e:E):List.List[\E\] ... and singleton[\E\](x:E):Set.Set[\E\] ... fails because their parameter lists have the same types' (`Library/List.fss:497`, `Library/Set.fss:71`). Workaround: `except { singleton }` on QuickCheck's imports of `List` and `Set`. |
+
+### Row 1462
+
+note added
+
+| 1462 | under walk, every block of a `do … also do … end` group becomes a `TupleTask` (`Evaluator.forDo`), with no `TupleTask.worthSpawning` test, while a tuple's elements and a call's arguments ask it, and the compiled path asks `forkIfProfitable` for each arm | NEGATIVE-BOUNDED | implementation gap (walk) | silent | `explorations/perf-probes/naive-costs/walk-session.sh` | naive-costs probe | `Evaluator.java:252-295` at f3a61e53ab against `:350-376`; the test came in 426b7f10e0 for tuples only. The test in `forDo` (`naive-costs/c-walk-do-worth-spawning.patch`) leaves walk's quick checks within the rounds' spread at one thread and slower at four in 5 of 6 pairs: the difference is in speed only, and no Fortress program can observe it, since a group's blocks may run in any order. |

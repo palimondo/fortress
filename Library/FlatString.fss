@@ -72,10 +72,10 @@ object FlatString extends { String, DelegatedIndexed⟦Char, ZZ32⟧ }
     opr >(self, other: FlatString): Boolean = self.cmp(other) > 0
     opr >=(self, other: FlatString): Boolean = self.cmp(other) ≥ 0
     opr CMP(self, other: FlatString): TotalComparison =  self.cmp(other) CMP 0
-    opr CMP(self, other:String):TotalComparison = INVERSE (other CMP self)
+    opr CMP(self, other:String):TotalComparison = CONVERSE (other CMP self)
     opr CASE_INSENSITIVE_CMP(self, other:FlatString): TotalComparison =
       self.cicmp(other) CMP 0
-    opr CASE_INSENSITIVE_CMP(self, other:String): TotalComparison = INVERSE (other CASE_INSENSITIVE_CMP self)
+    opr CASE_INSENSITIVE_CMP(self, other:String): TotalComparison = CONVERSE (other CASE_INSENSITIVE_CMP self)
 
     (** get skips bounds checking. **)
     get(i:ZZ32): Char =

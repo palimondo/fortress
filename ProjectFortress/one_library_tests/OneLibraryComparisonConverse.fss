@@ -1,0 +1,25 @@
+(* CONVERSE flips each of the four comparisons, and a flat string's CMP against a joined one, which FlatString answers through CONVERSE, flips with its operands. *)
+component OneLibraryComparisonConverse
+import FlatString.FlatString
+export Executable
+
+run(): () = do
+  assert(CONVERSE Unordered = Unordered, "CONVERSE Unordered")
+  assert(CONVERSE LessThan = GreaterThan, "CONVERSE LessThan")
+  assert(CONVERSE GreaterThan = LessThan, "CONVERSE GreaterThan")
+  assert(CONVERSE EqualTo = EqualTo, "CONVERSE EqualTo")
+  tail: String = "0123456789012345678901234567890123456789"
+  flat: String = "abc"
+  joined: String = "abd" || tail
+  joinedIsFlat: Boolean = typecase joined of
+      FlatString => true
+      else => false
+    end
+  assert(NOT joinedIsFlat, "the joined string is no FlatString")
+  assert((flat CMP joined) = LessThan, "flat CMP joined")
+  assert((joined CMP flat) = GreaterThan, "joined CMP flat")
+  assert(CONVERSE (flat CMP joined) = (joined CMP flat), "CONVERSE of flat CMP joined")
+  println("PASS")
+end
+
+end

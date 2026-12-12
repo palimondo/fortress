@@ -1,0 +1,12 @@
+(* A bounded range and a left range that neither holds compare Unordered by CMP, either way round, compiled under the one library's selection. *)
+component XXXOneLibraryRunRangeAgainstLeftRange
+export Executable
+
+run(): () = do
+  println("REACHED")
+  assert(((0#3) CMP (1:)) = Unordered, "0#3 CMP 1:")
+  assert(((2:) CMP (0#5)) = Unordered, "2: CMP 0#5")
+  println("PASS")
+end
+
+end

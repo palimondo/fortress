@@ -1,0 +1,16 @@
+(* Under walk, each spawned thread draws from drandomZZ32 in the next child's place of the task that spawns it, so two spawned threads and their spawner draw apart. *)
+component DrandomSpawnWalk
+export Executable
+
+run(): () = do
+  t = spawn do drandomZZ32(1000000) end
+  u = spawn do drandomZZ32(1000000) end
+  a = t.val()
+  b = u.val()
+  c = drandomZZ32(1000000)
+  assert(a, 775317, "the first spawned thread's draw")
+  assert(b, 275985, "the second spawned thread's draw")
+  assert(c, 691653, "the spawner's own first draw")
+end
+
+end

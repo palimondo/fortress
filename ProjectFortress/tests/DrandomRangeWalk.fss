@@ -1,0 +1,25 @@
+(* Under walk, a reduction over a range and nested parallel groups draw from drandomZZ32 the values that each draw's place in the tree of tasks fixes, whatever the schedule. *)
+component DrandomRangeWalk
+export Executable
+
+blocks(): ZZ32 = do
+  var p: ZZ32 = 0
+  var q: ZZ32 = 0
+  do
+    p := drandomZZ32(1000) + (SUM[j <- 0#40] drandomZZ32(1000))
+  also do
+    q := drandomZZ32(1000)
+  end
+  p + 1000 q
+end
+
+run(): () = do
+  s: ZZ32 = SUM[i <- 0#1000] drandomZZ32(1000)
+  (x, y, z) = (drandomZZ32(1000), blocks(), drandomZZ32(1000))
+  assert(s, 489792, "the sum of a draw at each index of 0#1000")
+  assert(x, 129, "the draw of the tuple's first element")
+  assert(y, 367523, "the draws of the parallel blocks")
+  assert(z, 685, "the draw of the tuple's third element")
+end
+
+end

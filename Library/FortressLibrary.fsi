@@ -106,7 +106,7 @@ trait Comparison
     opr LEXICO(self, other:Comparison): Comparison
     opr LEXICO(self, other:()->Comparison): Comparison
     opr SYMMETRIC_PARTIAL(self, other:Comparison): Comparison
-    abstract opr INVERSE(self): Comparison
+    abstract opr CONVERSE(self): Comparison
 end
 
 (** Unordered is the outcome of %a CMP b% when %a% and %b% are partially
@@ -114,7 +114,7 @@ end
 object Unordered extends Comparison
     opr =(self, other:Unordered): Boolean
     opr <(self, other:Comparison): Boolean
-    opr INVERSE(self): Comparison
+    opr CONVERSE(self): Comparison
 end
 
 (** %TotalComparison% is both a partial order (including %Unordered%)
@@ -137,7 +137,7 @@ trait TotalComparison
     opr LEXICO(self, other:Unordered): Comparison
     opr LEXICO(self, other:()->TotalComparison): TotalComparison
     opr LEXICO(self, other:()->Comparison): Comparison
-    abstract opr INVERSE(self): TotalComparison
+    abstract opr CONVERSE(self): TotalComparison
 end
 
 object LessThan extends TotalComparison
@@ -148,7 +148,7 @@ object LessThan extends TotalComparison
     opr <(self, other:TotalComparison): Boolean
     opr SYMMETRIC_PARTIAL(self, other:LessThan): LessThan
     opr SYMMETRIC_PARTIAL(self, other:EqualTo): LessThan
-    opr INVERSE(self): TotalComparison
+    opr CONVERSE(self): TotalComparison
 end
 
 object GreaterThan extends TotalComparison
@@ -158,7 +158,7 @@ object GreaterThan extends TotalComparison
     opr <(self, other:TotalComparison): Boolean
     opr SYMMETRIC_PARTIAL(self, other:GreaterThan): GreaterThan
     opr SYMMETRIC_PARTIAL(self, other:EqualTo): GreaterThan
-    opr INVERSE(self): TotalComparison
+    opr CONVERSE(self): TotalComparison
 end
 
 object EqualTo extends TotalComparison
@@ -171,7 +171,7 @@ object EqualTo extends TotalComparison
     opr LEXICO(self, other:()->TotalComparison): TotalComparison
     opr LEXICO(self, other:()->Comparison): Comparison
     opr SYMMETRIC_PARTIAL(self, other: Comparison): Comparison
-    opr INVERSE(self): TotalComparison
+    opr CONVERSE(self): TotalComparison
 end
 
 (** StandardPartialOrder is partial ordering using %<%,%>%,%<=%,%>=%,%=%, and %CMP%.
@@ -2725,6 +2725,14 @@ fromRawBits(a:ZZ64):RR64
 
 random(a:RR64):RR64
 randomZZ32(x:ZZ32): ZZ32
+
+(** %drandom(i)% draws a number at least 0 and less than %i%, and
+    %drandomZZ32(x)% one at least 0 and less than %x%.  A draw depends only
+    on the place in the tree of tasks of the task that draws and on how many
+    draws that task made before it, so a program draws the same numbers at
+    every schedule. **)
+drandom(i: RR64): RR64
+drandomZZ32(x: ZZ32): ZZ32
 
 match(regex:FlatString,some:FlatString):Boolean
 match(regex:String, some:String):Boolean

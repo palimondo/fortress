@@ -1,0 +1,3 @@
+# The program that compares a bounded range with a left range by CMP links under the one library's selection.
+tests=XXXOneLibraryRunRangeAgainstLeftRange
+link
