@@ -1,0 +1,55 @@
+# jfr-c5-LvUp.jfr: the boxes left by site (shares of the sampled weight, scaled to perstep.py's MB a step)
+## RR64: 4.60 MB a step, 191,667 boxes a step
+  store     54.5%    2.51 MB    104,526 boxes
+  arith     43.6%    2.01 MB     83,662 boxes
+  other      1.8%    0.08 MB      3,478 boxes
+### RR64: sites of 1 % or more
+  store     26.6%    1.22 MB     50,896 boxes  NativeArray$\=PrimitiveArray⟦FRR64,4192⟧.get♙
+  arith     19.7%    0.91 MB     37,799 boxes  native.simpleDoubleArith.doubleMul
+  arith     13.0%    0.60 MB     25,004 boxes  native.simpleDoubleArith.doubleAdd
+  store     12.0%    0.55 MB     22,994 boxes  NativeArray$\=PrimitiveArray⟦FRR64,256⟧.get♙
+  store      7.9%    0.36 MB     15,062 boxes  NativeArray$\=PrimitiveArray⟦FRR64,1024⟧.get♙
+  store      7.2%    0.33 MB     13,738 boxes  NativeArray$\=PrimitiveArray⟦FRR64,16⟧.get♙
+  arith      5.5%    0.25 MB     10,502 boxes  native.simpleDoubleArith.doubleDiv
+  arith      2.7%    0.13 MB      5,249 boxes  native.simpleDoubleArith.doubleSub
+  arith      1.3%    0.06 MB      2,467 boxes  native.simpleDoubleArith.doubleSQRT
+### RR64: the code that made them, 1 % or more
+   26.6%    1.22 MB     50,896 boxes  NativeArray$\=PrimitiveArray⟦FRR64,4192⟧.get♙
+   12.0%    0.55 MB     22,994 boxes  NativeArray$\=PrimitiveArray⟦FRR64,256⟧.get♙
+    9.6%    0.44 MB     18,489 boxes  fortress.FortressLibrary⚙$\=juxtaposition⟦FRR64⟧✉$\=✚Arrow⟦Tuple⟦fortress\|FortressLibrary\%MultiplicativeRing⟦T⟧,T⟧,T⟧.the_function
+    8.9%    0.41 MB     17,015 boxes  ArrayAlgebra$\=fn@61\!30-43⟦16,4,4,16⟧.apply
+    7.9%    0.36 MB     15,062 boxes  NativeArray$\=PrimitiveArray⟦FRR64,1024⟧.get♙
+    7.2%    0.33 MB     13,738 boxes  NativeArray$\=PrimitiveArray⟦FRR64,16⟧.get♙
+    6.7%    0.31 MB     12,878 boxes  fortress.FortressLibrary⚙$\=+⟦FRR64⟧✉$\=✚Arrow⟦Tuple⟦fortress\|FortressLibrary\%AdditiveGroup⟦T⟧,T⟧,T⟧.the_function
+    6.1%    0.28 MB     11,668 boxes  ArrayAlgebra$\=fn@61\!30-43⟦4,16,4,16⟧.apply
+    3.7%    0.17 MB      7,026 boxes  ArrayAlgebra$\=fn@12\!65-78.apply
+    2.7%    0.13 MB      5,249 boxes  fortress.FortressLibrary⚙$\=-⟦FRR64⟧✉$\=✚Arrow⟦Tuple⟦fortress\|FortressLibrary\%AdditiveGroup⟦T⟧,T⟧,T⟧.the_function
+    1.4%    0.07 MB      2,752 boxes  ArrayAlgebra$\=fn@36\!83-105⟦27,16⟧.apply
+    1.3%    0.06 MB      2,409 boxes  ArrayAlgebra$\=fn@21\!56-66.apply
+    1.1%    0.05 MB      2,181 boxes  ArrayAlgebra$\=fn@20\!94-111⟦4192⟧.apply
+## ZZ32: 13.00 MB a step, 812,500 boxes a step
+  arith     73.8%    9.59 MB    599,418 boxes
+  cross      0.2%    0.02 MB      1,494 boxes
+  inmul     24.9%    3.23 MB    202,072 boxes
+  other      1.2%    0.15 MB      9,516 boxes
+### ZZ32: sites of 1 % or more
+  arith     66.7%    8.67 MB    542,131 boxes  native.simpleIntArith.intOverflowingAdd
+  inmul     13.8%    1.80 MB    112,438 boxes  FortressLibrary$\=fn@3152\!9-3169\!12⟦FRR64,b0,b1,16,16,16⟧.apply
+  arith      5.7%    0.74 MB     46,491 boxes  native.simpleIntArith.intOverflowingSub
+  inmul      5.6%    0.73 MB     45,341 boxes  FortressLibrary$\=fn@3152\!9-3169\!12⟦FRR64,b0,b1,16,16,64⟧.apply
+  inmul      4.2%    0.55 MB     34,290 boxes  FortressLibrary$\=fn@3152\!9-3169\!12⟦FRR64,b0,b1,16,64,16⟧.apply
+  inmul      1.2%    0.15 MB      9,488 boxes  FortressLibrary$\=fn@3152\!9-3169\!12⟦FRR64,b0,b1,27,16,16⟧.apply
+### ZZ32: the code that made them, 1 % or more
+   28.6%    3.72 MB    232,310 boxes  FortressLibrary$\=fn@3152\!9-3169\!12⟦FRR64,b0,b1,16,16,16⟧.apply
+   17.2%    2.24 MB    139,975 boxes  FortressLibrary$\=fn@3152\!9-3169\!12⟦FRR64,b0,b1,16,16,64⟧.apply
+   11.1%    1.45 MB     90,590 boxes  FortressLibrary$\=fn@3152\!9-3169\!12⟦FRR64,b0,b1,16,64,16⟧.apply
+    8.8%    1.14 MB     71,199 boxes  RangeInternals$CompactFullSeqScalarRange.loop♙
+    7.3%    0.95 MB     59,498 boxes  fortress.FortressLibrary$\=ReadableArray1⟦FRR64,0,4192⟧$DefaultTraitMethods.toIndex
+    4.8%    0.63 MB     39,230 boxes  FortressLibrary$\=fn@3152\!9-3169\!12⟦FRR64,b0,b1,27,16,16⟧.apply
+    2.6%    0.34 MB     21,474 boxes  FortressLibrary$\=fn@3152\!9-3169\!12⟦FRR64,b0,b1,64,16,16⟧.apply
+    2.4%    0.31 MB     19,103 boxes  fortress.FortressLibrary$\=Array2⟦FRR64,0,64,0,4⟧$DefaultTraitMethods.offset
+    1.8%    0.23 MB     14,338 boxes  RangeInternals⚙$\=CompactFullSeqScalarRange☝generate⟦RangeInternals\%CompactFullSeqScalarRange,☃⟧✉$\=✚Arrow⟦Tuple⟦☝,fortress\|FortressLibrary\%Reducti
+    1.8%    0.23 MB     14,303 boxes  fortress.FortressLibrary$\=ReadableArray1⟦FRR64,0,16⟧$DefaultTraitMethods.toIndex
+    1.4%    0.18 MB     11,465 boxes  fortress.FortressLibrary$\=Array2⟦FRR64,0,16,0,16⟧$DefaultTraitMethods.offset
+    1.1%    0.14 MB      8,630 boxes  fortress.FortressLibrary$\=Array2⟦FRR64,0,64,0,16⟧$DefaultTraitMethods.toIndex
+    1.0%    0.14 MB      8,502 boxes  FortressLibrary$\=fn@3170\!9-3197\!14⟦FRR64,b0,b1,16,16,16⟧.apply

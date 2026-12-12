@@ -1,0 +1,691 @@
+diff --git a/ProjectFortress/src/com/sun/fortress/runtimeSystem/RR64Specialiser.java b/ProjectFortress/src/com/sun/fortress/runtimeSystem/RR64Specialiser.java
+index 43f9c44..cca64cd 100644
+--- a/ProjectFortress/src/com/sun/fortress/runtimeSystem/RR64Specialiser.java
++++ b/ProjectFortress/src/com/sun/fortress/runtimeSystem/RR64Specialiser.java
+@@ -76,12 +76,13 @@ public final class RR64Specialiser implements Opcodes {
+ 
+     /** The expanded class's bytes, or the specialised class. */
+     public static byte[] afterExpansion(String dename, Map<String, String> xlation, byte[] expanded) {
+-        if (!ON) return expanded;
++        // PROBE (perf-probes/unboxing-sliceH): U, the pass over the expanded bytes, after the layout and N
++        if (!ON) return RR64Unboxer.afterExpansion(dename, xlation, expanded);
+         if (LOG && (dename.contains("PrimitiveArray") || dename.contains("Matrix")))
+             log("expand " + dename + " " + xlation);
+         if (dename.startsWith("NativeArray$PrimitiveArray⟦") && isRR64(xlation, "T"))
+             return layout(dename, expanded);
+-        return RR64Ops.afterExpansion(dename, xlation, expanded);
++        return RR64Unboxer.afterExpansion(dename, xlation, RR64Ops.afterExpansion(dename, xlation, expanded));
+     }
+ 
+     /* ---------------- the layout ---------------- */
+diff --git a/ProjectFortress/src/com/sun/fortress/runtimeSystem/RR64Unboxer.java b/ProjectFortress/src/com/sun/fortress/runtimeSystem/RR64Unboxer.java
+new file mode 100644
+index 0000000..1416cc0
+--- /dev/null
++++ b/ProjectFortress/src/com/sun/fortress/runtimeSystem/RR64Unboxer.java
+@@ -0,0 +1,665 @@
++/*******************************************************************************
++    PROBE (explorations/perf-probes/unboxing-sliceH): U, the code generator's rule by static type
++    applied by the class loader to code expanded at T := RR64.
++ ******************************************************************************/
++
++package com.sun.fortress.runtimeSystem;
++
++import java.util.ArrayList;
++import java.util.HashMap;
++import java.util.HashSet;
++import java.util.LinkedHashMap;
++import java.util.List;
++import java.util.Map;
++import java.util.Set;
++import java.util.concurrent.atomic.AtomicLongArray;
++import java.util.regex.Matcher;
++import java.util.regex.Pattern;
++
++import org.objectweb.asm.ClassReader;
++import org.objectweb.asm.ClassWriter;
++import org.objectweb.asm.Opcodes;
++import org.objectweb.asm.Type;
++import org.objectweb.asm.tree.*;
++import org.objectweb.asm.tree.analysis.Analyzer;
++import org.objectweb.asm.tree.analysis.AnalyzerException;
++import org.objectweb.asm.tree.analysis.Frame;
++import org.objectweb.asm.tree.analysis.SourceInterpreter;
++import org.objectweb.asm.tree.analysis.SourceValue;
++
++/**
++ * PROBE (explorations/perf-probes/unboxing-sliceH): where the class loader has expanded a template of the
++ * library at T := RR64 (InstantiatingClassloader.readAndExpandGenericThing, through RR64Specialiser's hook),
++ * a pass over the expanded bytes does, within one method, on JVM descriptors what slice 2's rule G does on
++ * static types.  In such a class T reads FRR64, so the pass sees it.  Its rules, chosen by the letters of the
++ * property fortress.ubH.u (empty: the pass is off):
++ * <ul>
++ * <li>a: a call of the library's generic +, - or juxtaposition at T := RR64 (the dispatching
++ *     the_function of FortressLibrary⚙$=op⟦FRR64⟧, reached through AdditiveGroup⟦RR64⟧ or
++ *     MultiplicativeRing⟦RR64⟧) becomes the double helper that RR64's own declaration binds
++ *     (simpleDoubleArith.doubleAdd, doubleSub, doubleMul, doubleNeg), its operands opened, its result boxed;</li>
++ * <li>c: a mutable local's cell (a MutableFValue that the method makes and only reads and writes, through
++ *     getValue and setValue on the local itself) becomes a slot of the method: a double slot where every read
++ *     casts to RR64, an object slot where the reads cast to anything but ZZ32;</li>
++ * <li>i: the same for a cell whose reads all cast to ZZ32: an int slot (the leaf's counters);</li>
++ * <li>r: a call of get(i, j) or put((i, j), v) on a matrix at RR64 of numeric sizes (Matrix⟦RR64,r,c⟧'s
++ *     interface) tests the receiver: a __DefaultMatrix over a specialised PrimitiveArray (RR64Specialiser's
++ *     layout) is read or written in its double[] at i c + j, a TransposedMatrix of one at j r + i (get only);
++ *     any other receiver keeps the call.  The put's index pair is then not made as a tuple on the fast path.
++ *     The receiver's class is not known in the method, so this is the plan's getD and putD "where the
++ *     receiver's class is known", widened by a test, as slice 3 widened N.  The indices are opened once at
++ *     the call, and boxed again only on the path that keeps the call.</li>
++ * </ul>
++ * After the rules, each box made and opened at once (FRR64.make then getValue, FZZ32.make then getValue,
++ * with only casts between) is removed; a box made and opened further apart is left to C2's escape analysis,
++ * unless the letter p is given: then an FRR64 made and opened further apart in the same straight code, the box
++ * lying untouched on the stack in between, is removed too, the double staying on the stack.
++ * Nothing crosses a method unboxed: every descriptor keeps FRR64.  The classes: with
++ * fortress.ubH.table=mul (the default), the plan's table: the closures of Matrix's mul at T := RR64 (a class
++ * with the fields res and other of a Matrix type), mul's own class, the Matrix springboard, __DefaultMatrix
++ * and __DefaultVector at T := RR64; with fortress.ubH.table=all, every class of FortressLibrary expanded
++ * with RR64 among its static arguments.  Under r, __DefaultMatrix and TransposedMatrix at T := RR64 answer
++ * {@link Dense} and {@link DenseT}.  The arithmetic calls the same helpers, in the same order, as the boxed
++ * code, so no value moves.
++ */
++public final class RR64Unboxer implements Opcodes {
++
++    public static final String RULES = System.getProperty("fortress.ubH.u", "");
++    public static final boolean ON = !RULES.isEmpty();
++    static final boolean ARITH = RULES.indexOf('a') >= 0, CELLS = RULES.indexOf('c') >= 0,
++        ICELLS = RULES.indexOf('i') >= 0, READS = RULES.indexOf('r') >= 0, APART = RULES.indexOf('p') >= 0;
++    static final boolean ALL = System.getProperty("fortress.ubH.table", "mul").equals("all");
++    static final boolean LOG = Boolean.getBoolean("fortress.ubH.log");
++
++    /** What a __DefaultMatrix at RR64 answers: the double[] of its specialised store, or null. */
++    public interface Dense { double[] rr64$d(); }
++    /** What a TransposedMatrix at RR64 answers: the double[] of the matrix that it transposes, or null. */
++    public interface DenseT { double[] rr64$dT(); }
++
++    static final String RV = "com/sun/fortress/compiler/runtimeValues/";
++    static final String FRR64 = RV + "FRR64", FZZ32 = RV + "FZZ32", FVOID = RV + "FVoid", CELL = RV + "MutableFValue";
++    static final String ME = "com/sun/fortress/runtimeSystem/RR64Unboxer";
++    static final String DENSE = ME + "$Dense", DENSET = ME + "$DenseT";
++    static final String SPEC = "com/sun/fortress/runtimeSystem/RR64Specialiser";
++    static final String ELEMENTS = SPEC + "$Elements";
++    static final String DARITH = "com/sun/fortress/nativeHelpers/simpleDoubleArith";
++    static final String RR64ARG = "com\\|sun\\|fortress\\|compiler\\|runtimeValues\\|FRR64";
++    static final Pattern MATRIX = Pattern.compile("fortress/FortressLibrary\\$\\\\=Matrix⟦" + Pattern.quote(RR64ARG) + ",(\\d+),(\\d+)⟧");
++    static final String OPS = "fortress/FortressLibrary⚙$\\=";
++    static final String[] OP_NAMES = { "+", "-", "juxtaposition" };
++
++    /* counts of the rewrites, and of the paths taken at run time (r, under fortress.ubH.log) */
++    static final String[] WHAT = { "cells D", "cells I", "cells A", "gets", "puts", "arith", "pairs", "pairs apart" };
++    static final int[] TOTAL = new int[WHAT.length];
++    static final String[] PATH = { "get direct", "get transposed", "get by the call", "put direct", "put by the call" };
++    static final AtomicLongArray HITS = new AtomicLongArray(PATH.length);
++    static {
++        if (ON && LOG)
++            Runtime.getRuntime().addShutdownHook(new Thread(() -> {
++                StringBuilder b = new StringBuilder("[ubH] rewrites:");
++                for (int k = 0; k < WHAT.length; k++) b.append(' ').append(WHAT[k]).append(' ').append(TOTAL[k]).append(';');
++                b.append(" paths:");
++                for (int k = 0; k < PATH.length; k++) b.append(' ').append(PATH[k]).append(' ').append(HITS.get(k)).append(';');
++                System.err.println(b);
++            }));
++    }
++
++    public static void hit(int k) { HITS.incrementAndGet(k); }
++
++    static void log(String s) { if (LOG) System.err.println("[ubH] " + s); }
++
++    static boolean anyRR64(Map<String, String> xlation) {
++        for (String k : xlation.keySet()) if (RR64Specialiser.isRR64(xlation, k)) return true;
++        return false;
++    }
++
++    public static byte[] afterExpansion(String dename, Map<String, String> xlation, byte[] expanded) {
++        if (!ON) return expanded;
++        boolean t = RR64Specialiser.isRR64(xlation, "T");
++        if (!t && !(ALL && anyRR64(xlation))) return expanded;
++        ClassNode cn = new ClassNode();
++        new ClassReader(expanded).accept(cn, ClassReader.SKIP_FRAMES);
++        boolean changed = false;
++        if (READS && t && dename.startsWith("fortress/FortressLibrary$__DefaultMatrix⟦"))
++            changed |= answer(cn, DENSE, "rr64$d", "PrimitiveArray", ELEMENTS, "rr64$elements");
++        if (READS && t && dename.startsWith("fortress/FortressLibrary$TransposedMatrix⟦"))
++            changed |= answer(cn, DENSET, "rr64$dT", "Matrix⟦", DENSE, "rr64$d");
++        if (inTable(dename, cn, t)) {
++            int[] n = new int[WHAT.length];
++            for (MethodNode m : cn.methods) changed |= rewrite(cn, m, n);
++            StringBuilder b = new StringBuilder();
++            for (int k = 0; k < WHAT.length; k++) { TOTAL[k] += n[k]; if (n[k] > 0) b.append(' ').append(WHAT[k]).append(' ').append(n[k]); }
++            if (b.length() > 0) log("U " + RULES + " " + dename + ":" + b);
++        }
++        if (!changed) return expanded;
++        ClassWriter cw = new ClassWriter(ClassWriter.COMPUTE_MAXS);
++        cn.accept(cw);
++        return cw.toByteArray();
++    }
++
++    static boolean inTable(String dename, ClassNode cn, boolean t) {
++        if (ALL) return dename.startsWith("fortress/FortressLibrary") || dename.startsWith("FortressLibrary");
++        if (!t) return false;
++        if (dename.startsWith("fortress/FortressLibrary$__DefaultMatrix⟦") || dename.startsWith("fortress/FortressLibrary$__DefaultVector⟦")
++            || dename.startsWith("fortress/FortressLibrary$Matrix⟦") || dename.startsWith("fortress/FortressLibrary⚙$Matrix☝mul⟦"))
++            return true;
++        return field(cn, "res", "Matrix⟦") != null && field(cn, "other", "Matrix⟦") != null;   // a closure of mul
++    }
++
++    static FieldNode field(ClassNode cn, String suffix, String type) {
++        for (FieldNode f : cn.fields)
++            if ((f.access & ACC_STATIC) == 0 && f.name.endsWith(suffix) && f.desc.contains(type)) return f;
++        return null;
++    }
++
++    /** The class implements iface, whose one method answers the double[] of its field mem, through inner's method. */
++    static boolean answer(ClassNode cn, String iface, String method, String type, String inner, String innerMethod) {
++        FieldNode mem = field(cn, "mem", type);
++        if (mem == null) { log("no field mem in " + cn.name); return false; }
++        cn.interfaces.add(iface);
++        MethodNode m = new MethodNode(ACC_PUBLIC, method, "()[D", null, null);
++        LabelNode l = new LabelNode();
++        InsnList il = m.instructions;
++        il.add(new VarInsnNode(ALOAD, 0));
++        il.add(new FieldInsnNode(GETFIELD, cn.name, mem.name, mem.desc));
++        il.add(new InsnNode(DUP));
++        il.add(new TypeInsnNode(INSTANCEOF, inner));
++        il.add(new JumpInsnNode(IFNE, l));
++        il.add(new InsnNode(POP));
++        il.add(new InsnNode(ACONST_NULL));
++        il.add(new InsnNode(ARETURN));
++        il.add(l);
++        il.add(new TypeInsnNode(CHECKCAST, inner));
++        il.add(new MethodInsnNode(INVOKEINTERFACE, inner, innerMethod, "()[D", true));
++        il.add(new InsnNode(ARETURN));
++        cn.methods.add(m);
++        return true;
++    }
++
++    /* ---------------- the pass, one method ---------------- */
++
++    /** The method's new locals, above those it had. */
++    static final class Temps {
++        int next;
++        final Map<String, Integer> named = new HashMap<>();
++        Temps(int first) { next = first; }
++        int alloc(int size) { int k = next; next += size; return k; }
++        int get(String name, int size) { Integer k = named.get(name); if (k == null) { k = alloc(size); named.put(name, k); } return k; }
++    }
++
++    static boolean rewrite(ClassNode cn, MethodNode m, int[] n) {
++        if ((m.access & (ACC_ABSTRACT | ACC_NATIVE)) != 0 || m.name.equals("<init>") || m.name.equals("<clinit>")) return false;
++        Temps tp = new Temps(m.maxLocals);
++        boolean ch = false;
++        try {
++            if (CELLS || ICELLS) ch |= cells(cn, m, tp, n);
++            if (READS) { ch |= puts(cn, m, tp, n); ch |= gets(m, tp, n); }
++            if (ARITH) ch |= arith(m, tp, n);
++            if (ch) peephole(m, n);
++            if (ch && APART) apart(cn, m, tp, n);
++        } catch (AnalyzerException e) {
++            log("no analysis of " + cn.name + "." + m.name + ": " + e.getMessage());
++        }
++        m.maxLocals = Math.max(m.maxLocals, tp.next);
++        m.maxStack += 8;
++        return ch;
++    }
++
++    static boolean real(AbstractInsnNode x) { return !(x instanceof LineNumberNode || x instanceof FrameNode); }
++    static AbstractInsnNode next(AbstractInsnNode x) { do { x = x.getNext(); } while (x != null && !real(x)); return x; }
++    static AbstractInsnNode prev(AbstractInsnNode x) { do { x = x.getPrevious(); } while (x != null && !real(x)); return x; }
++
++    static boolean isCall(AbstractInsnNode x, int op, String owner, String name) {
++        return x instanceof MethodInsnNode && x.getOpcode() == op && ((MethodInsnNode) x).owner.equals(owner)
++            && ((MethodInsnNode) x).name.equals(name);
++    }
++
++    static Frame<SourceValue>[] frames(String owner, MethodNode m, Temps tp) throws AnalyzerException {
++        m.maxLocals = Math.max(m.maxLocals, tp.next);
++        m.maxStack += 8;
++        return new Analyzer<SourceValue>(new SourceInterpreter()).analyze(owner, m);
++    }
++
++    /* c and i: the cells */
++
++    static boolean creation(AbstractInsnNode s) {
++        AbstractInsnNode a = prev(s);
++        if (isCall(a, INVOKESTATIC, CELL, "make")) return true;
++        if (!isCall(a, INVOKESPECIAL, CELL, "<init>") || !((MethodInsnNode) a).desc.equals("()V")) return false;
++        AbstractInsnNode b = prev(a), c = b == null ? null : prev(b);
++        return b != null && b.getOpcode() == DUP && c != null && c.getOpcode() == NEW && ((TypeInsnNode) c).desc.equals(CELL);
++    }
++
++    static char kindOf(AbstractInsnNode c) {
++        if (c == null || c.getOpcode() != CHECKCAST) return 'A';
++        String d = ((TypeInsnNode) c).desc;
++        return d.equals(FRR64) ? 'D' : d.equals(FZZ32) ? 'I' : 'A';
++    }
++
++    static boolean cells(ClassNode cn, MethodNode m, Temps tp, int[] n) throws AnalyzerException {
++        InsnList il = m.instructions;
++        Map<AbstractInsnNode, List<VarInsnNode>> webs = new LinkedHashMap<>();
++        for (AbstractInsnNode x : il.toArray())
++            if (x.getOpcode() == ASTORE && creation(x)) webs.put(x, new ArrayList<VarInsnNode>());
++        if (webs.isEmpty()) return false;
++        Frame<SourceValue>[] f = frames(cn.name, m, tp);
++        Set<AbstractInsnNode> bad = new HashSet<>();
++        for (AbstractInsnNode x : il.toArray()) {
++            if (x.getOpcode() != ALOAD) continue;
++            Frame<SourceValue> fr = f[il.indexOf(x)];
++            if (fr == null) continue;
++            VarInsnNode a = (VarInsnNode) x;
++            Set<AbstractInsnNode> defs = fr.getLocal(a.var).insns;
++            boolean hit = false;
++            for (AbstractInsnNode d : defs) if (webs.containsKey(d)) hit = true;
++            if (!hit) continue;
++            if (defs.size() != 1) { bad.addAll(defs); continue; }
++            webs.get(defs.iterator().next()).add(a);
++        }
++        boolean ch = false;
++        for (Map.Entry<AbstractInsnNode, List<VarInsnNode>> e : webs.entrySet()) {
++            AbstractInsnNode s = e.getKey();
++            if (bad.contains(s)) continue;
++            char kind = 0;
++            boolean ok = true;
++            List<AbstractInsnNode[]> reads = new ArrayList<>(), writes = new ArrayList<>();
++            for (VarInsnNode a : e.getValue()) {
++                AbstractInsnNode x = next(a);
++                if (isCall(x, INVOKEVIRTUAL, CELL, "getValue")) {
++                    char k = kindOf(next(x));
++                    kind = kind == 0 ? k : kind == k ? kind : 'A';
++                    reads.add(new AbstractInsnNode[] { a, x });
++                } else if (x != null && x.getOpcode() == SWAP && isCall(next(x), INVOKEVIRTUAL, CELL, "setValue")) {
++                    writes.add(new AbstractInsnNode[] { a, x, next(x) });
++                } else {
++                    ok = false;
++                    break;
++                }
++            }
++            if (!ok) continue;
++            if (kind == 0) kind = 'A';
++            if (kind == 'I' ? !ICELLS : !CELLS) continue;
++            int load = kind == 'D' ? DLOAD : kind == 'I' ? ILOAD : ALOAD, store = kind == 'D' ? DSTORE : kind == 'I' ? ISTORE : ASTORE;
++            int zero = kind == 'D' ? DCONST_0 : kind == 'I' ? ICONST_0 : ACONST_NULL;
++            int slot = tp.alloc(kind == 'D' ? 2 : 1);
++            InsnList init = new InsnList();
++            init.add(new InsnNode(zero));
++            init.add(new VarInsnNode(store, slot));
++            il.insert(init);
++            // the creation: the new cell is the slot set to zero, or to make's argument
++            AbstractInsnNode a = prev(s);
++            InsnList at = new InsnList();
++            if (isCall(a, INVOKESTATIC, CELL, "make")) {
++                unboxInto(at, kind, store, slot);
++                il.insert(s, at);
++                il.remove(a);
++            } else {
++                AbstractInsnNode b = prev(a), c = prev(b);
++                at.add(new InsnNode(zero));
++                at.add(new VarInsnNode(store, slot));
++                il.insert(s, at);
++                il.remove(a); il.remove(b); il.remove(c);
++            }
++            il.remove(s);
++            for (AbstractInsnNode[] r : reads) {
++                InsnList l = new InsnList();
++                l.add(new VarInsnNode(load, slot));
++                if (kind == 'D') l.add(new MethodInsnNode(INVOKESTATIC, FRR64, "make", "(D)L" + FRR64 + ";", false));
++                if (kind == 'I') l.add(new MethodInsnNode(INVOKESTATIC, FZZ32, "make", "(I)L" + FZZ32 + ";", false));
++                il.insert(r[1], l);
++                il.remove(r[0]); il.remove(r[1]);
++            }
++            for (AbstractInsnNode[] w : writes) {
++                InsnList l = new InsnList();
++                unboxInto(l, kind, store, slot);
++                il.insert(w[2], l);
++                il.remove(w[0]); il.remove(w[1]); il.remove(w[2]);
++            }
++            n[kind == 'D' ? 0 : kind == 'I' ? 1 : 2]++;
++            ch = true;
++        }
++        return ch;
++    }
++
++    static void unboxInto(InsnList l, char kind, int store, int slot) {
++        if (kind == 'D') {
++            l.add(new TypeInsnNode(CHECKCAST, FRR64));
++            l.add(new MethodInsnNode(INVOKEVIRTUAL, FRR64, "getValue", "()D", false));
++        } else if (kind == 'I') {
++            l.add(new TypeInsnNode(CHECKCAST, FZZ32));
++            l.add(new MethodInsnNode(INVOKEVIRTUAL, FZZ32, "getValue", "()I", false));
++        }
++        l.add(new VarInsnNode(store, slot));
++    }
++
++    /* r: the reads and writes of a matrix at RR64 */
++
++    static Matcher matrixCall(AbstractInsnNode x, String name) {
++        if (!(x instanceof MethodInsnNode) || x.getOpcode() != INVOKEINTERFACE) return null;
++        MethodInsnNode mi = (MethodInsnNode) x;
++        if (!mi.name.equals(name)) return null;
++        if (name.equals("get") && !mi.desc.equals("(L" + FZZ32 + ";L" + FZZ32 + ";)L" + FRR64 + ";")) return null;
++        if (name.equals("put") && !(mi.desc.startsWith("(L\\=Tuple⟦") && mi.desc.endsWith(";L" + FRR64 + ";)L" + FVOID + ";"))) return null;
++        Matcher mm = MATRIX.matcher(mi.owner);
++        return mm.matches() ? mm : null;
++    }
++
++    /** i c + j, from the ints in the locals i and j. */
++    static void index(InsnList l, int i, int c, int j) {
++        l.add(new VarInsnNode(ILOAD, i));
++        l.add(new LdcInsnNode(Integer.valueOf(c)));
++        l.add(new InsnNode(IMUL));
++        l.add(new VarInsnNode(ILOAD, j));
++        l.add(new InsnNode(IADD));
++    }
++
++    /** The two FZZ32s on top of the stack (i below j) into the int locals i and j, and the receiver into r. */
++    static void indices(InsnList l, int r, int i, int j) {
++        l.add(new TypeInsnNode(CHECKCAST, FZZ32));
++        l.add(new MethodInsnNode(INVOKEVIRTUAL, FZZ32, "getValue", "()I", false));
++        l.add(new VarInsnNode(ISTORE, j));
++        l.add(new TypeInsnNode(CHECKCAST, FZZ32));
++        l.add(new MethodInsnNode(INVOKEVIRTUAL, FZZ32, "getValue", "()I", false));
++        l.add(new VarInsnNode(ISTORE, i));
++        l.add(new VarInsnNode(ASTORE, r));
++    }
++
++    /** The receiver and the two indices boxed again, for the call kept on the slow path. */
++    static void boxed(InsnList l, int r, int i, int j) {
++        l.add(new VarInsnNode(ALOAD, r));
++        l.add(new VarInsnNode(ILOAD, i));
++        l.add(new MethodInsnNode(INVOKESTATIC, FZZ32, "make", "(I)L" + FZZ32 + ";", false));
++        l.add(new VarInsnNode(ILOAD, j));
++        l.add(new MethodInsnNode(INVOKESTATIC, FZZ32, "make", "(I)L" + FZZ32 + ";", false));
++    }
++
++    static void count(InsnList l, int k) {
++        if (!LOG) return;
++        l.add(new LdcInsnNode(Integer.valueOf(k)));
++        l.add(new MethodInsnNode(INVOKESTATIC, ME, "hit", "(I)V", false));
++    }
++
++    /** The array, then the index: the element, as the layout reads it. */
++    static void read(InsnList l) {
++        if (RR64Specialiser.VOLATILE) l.add(new MethodInsnNode(INVOKESTATIC, SPEC, "getV", "([DI)D", false));
++        else l.add(new InsnNode(DALOAD));
++    }
++
++    static boolean gets(MethodNode m, Temps tp, int[] n) {
++        InsnList il = m.instructions;
++        boolean ch = false;
++        for (AbstractInsnNode x : il.toArray()) {
++            Matcher mm = matrixCall(x, "get");
++            if (mm == null) continue;
++            MethodInsnNode get = (MethodInsnNode) x;
++            int rows = Integer.parseInt(mm.group(1)), cols = Integer.parseInt(mm.group(2));
++            int r = tp.get("gr", 1), i = tp.get("gi", 1), j = tp.get("gj", 1);
++            LabelNode trans = new LabelNode(), transPop = new LabelNode(), slow = new LabelNode(), slowPop = new LabelNode(), done = new LabelNode();
++            InsnList l = new InsnList();
++            indices(l, r, i, j);
++            l.add(new VarInsnNode(ALOAD, r)); l.add(new TypeInsnNode(INSTANCEOF, DENSE)); l.add(new JumpInsnNode(IFEQ, trans));
++            l.add(new VarInsnNode(ALOAD, r)); l.add(new TypeInsnNode(CHECKCAST, DENSE));
++            l.add(new MethodInsnNode(INVOKEINTERFACE, DENSE, "rr64$d", "()[D", true));
++            l.add(new InsnNode(DUP)); l.add(new JumpInsnNode(IFNULL, transPop));
++            index(l, i, cols, j); read(l); count(l, 0);
++            l.add(new JumpInsnNode(GOTO, done));
++            l.add(transPop); l.add(new InsnNode(POP));
++            l.add(trans);
++            l.add(new VarInsnNode(ALOAD, r)); l.add(new TypeInsnNode(INSTANCEOF, DENSET)); l.add(new JumpInsnNode(IFEQ, slow));
++            l.add(new VarInsnNode(ALOAD, r)); l.add(new TypeInsnNode(CHECKCAST, DENSET));
++            l.add(new MethodInsnNode(INVOKEINTERFACE, DENSET, "rr64$dT", "()[D", true));
++            l.add(new InsnNode(DUP)); l.add(new JumpInsnNode(IFNULL, slowPop));
++            index(l, j, rows, i); read(l); count(l, 1);
++            l.add(new JumpInsnNode(GOTO, done));
++            l.add(slowPop); l.add(new InsnNode(POP));
++            l.add(slow);
++            boxed(l, r, i, j);
++            l.add(new MethodInsnNode(get.getOpcode(), get.owner, get.name, get.desc, get.itf));
++            l.add(new MethodInsnNode(INVOKEVIRTUAL, FRR64, "getValue", "()D", false));
++            count(l, 2);
++            l.add(done);
++            l.add(new MethodInsnNode(INVOKESTATIC, FRR64, "make", "(D)L" + FRR64 + ";", false));
++            il.insert(get, l);
++            il.remove(get);
++            n[3]++;
++            ch = true;
++        }
++        return ch;
++    }
++
++    static boolean puts(ClassNode cn, MethodNode m, Temps tp, int[] n) throws AnalyzerException {
++        InsnList il = m.instructions;
++        List<MethodInsnNode> sites = new ArrayList<>();
++        for (AbstractInsnNode x : il.toArray()) if (matrixCall(x, "put") != null) sites.add((MethodInsnNode) x);
++        if (sites.isEmpty()) return false;
++        Frame<SourceValue>[] f = frames(cn.name, m, tp);
++        Set<LabelNode> targets = targets(m);
++        List<AbstractInsnNode[]> found = new ArrayList<>();
++        for (MethodInsnNode put : sites) {
++            Frame<SourceValue> fr = f[il.indexOf(put)];
++            if (fr == null) continue;
++            int depth = fr.getStackSize() - 2;
++            Set<AbstractInsnNode> src = fr.getStack(depth).insns;
++            if (src.size() != 1) continue;
++            AbstractInsnNode to = src.iterator().next();
++            if (!(to instanceof MethodInsnNode) || to.getOpcode() != INVOKESTATIC || !((MethodInsnNode) to).name.equals("castTo")
++                || !((MethodInsnNode) to).owner.startsWith("\\=ConcreteTuple⟦")) continue;
++            AbstractInsnNode cc = prev(to), mk = cc == null ? null : prev(cc);
++            if (cc == null || cc.getOpcode() != CHECKCAST || !isCall(mk, INVOKESTATIC, ((MethodInsnNode) to).owner, "make")
++                || !((MethodInsnNode) mk).desc.startsWith("(L" + FZZ32 + ";L" + FZZ32 + ";)")) continue;
++            boolean ok = true;
++            for (AbstractInsnNode y = to.getNext(); y != put; y = y.getNext()) {
++                int op = y.getOpcode();
++                if (y instanceof JumpInsnNode || y instanceof LabelNode && targets.contains(y) || y instanceof TableSwitchInsnNode || y instanceof LookupSwitchInsnNode
++                    || op == SWAP || op == DUP || op == DUP_X1 || op == DUP_X2 || op == DUP2 || op == DUP2_X1 || op == DUP2_X2) { ok = false; break; }
++                Frame<SourceValue> fy = f[il.indexOf(y)];
++                if (fy == null || fy.getStackSize() <= depth) { ok = false; break; }
++            }
++            if (ok) found.add(new AbstractInsnNode[] { put, mk, cc, to });
++        }
++        for (AbstractInsnNode[] p : found) {
++            MethodInsnNode put = (MethodInsnNode) p[0];
++            Matcher mm = matrixCall(put, "put");
++            int cols = Integer.parseInt(mm.group(2));
++            int r = tp.get("pr", 1), i = tp.get("pi", 1), j = tp.get("pj", 1), v = tp.get("pv", 2);
++            LabelNode slow = new LabelNode(), slowPop = new LabelNode(), done = new LabelNode();
++            InsnList l = new InsnList();
++            l.add(new TypeInsnNode(CHECKCAST, FRR64));
++            l.add(new MethodInsnNode(INVOKEVIRTUAL, FRR64, "getValue", "()D", false));
++            l.add(new VarInsnNode(DSTORE, v));
++            indices(l, r, i, j);
++            l.add(new VarInsnNode(ALOAD, r)); l.add(new TypeInsnNode(INSTANCEOF, DENSE)); l.add(new JumpInsnNode(IFEQ, slow));
++            l.add(new VarInsnNode(ALOAD, r)); l.add(new TypeInsnNode(CHECKCAST, DENSE));
++            l.add(new MethodInsnNode(INVOKEINTERFACE, DENSE, "rr64$d", "()[D", true));
++            l.add(new InsnNode(DUP)); l.add(new JumpInsnNode(IFNULL, slowPop));
++            index(l, i, cols, j);
++            l.add(new VarInsnNode(DLOAD, v));
++            if (RR64Specialiser.VOLATILE) l.add(new MethodInsnNode(INVOKESTATIC, SPEC, "putV", "([DID)V", false));
++            else l.add(new InsnNode(DASTORE));
++            count(l, 3);
++            l.add(new MethodInsnNode(INVOKESTATIC, FVOID, "make", "()L" + FVOID + ";", false));
++            l.add(new JumpInsnNode(GOTO, done));
++            l.add(slowPop); l.add(new InsnNode(POP));
++            l.add(slow);
++            boxed(l, r, i, j);
++            l.add(p[1].clone(null)); l.add(p[2].clone(null)); l.add(p[3].clone(null));
++            l.add(new VarInsnNode(DLOAD, v));
++            l.add(new MethodInsnNode(INVOKESTATIC, FRR64, "make", "(D)L" + FRR64 + ";", false));
++            l.add(new MethodInsnNode(put.getOpcode(), put.owner, put.name, put.desc, put.itf));
++            count(l, 4);
++            l.add(done);
++            il.insert(put, l);
++            il.remove(put); il.remove(p[1]); il.remove(p[2]); il.remove(p[3]);
++            n[4]++;
++        }
++        return !found.isEmpty();
++    }
++
++    /** The labels that a jump, a switch or a handler names. */
++    static Set<LabelNode> targets(MethodNode m) {
++        Set<LabelNode> t = new HashSet<>();
++        for (AbstractInsnNode x = m.instructions.getFirst(); x != null; x = x.getNext()) {
++            if (x instanceof JumpInsnNode) t.add(((JumpInsnNode) x).label);
++            if (x instanceof TableSwitchInsnNode) { t.add(((TableSwitchInsnNode) x).dflt); t.addAll(((TableSwitchInsnNode) x).labels); }
++            if (x instanceof LookupSwitchInsnNode) { t.add(((LookupSwitchInsnNode) x).dflt); t.addAll(((LookupSwitchInsnNode) x).labels); }
++        }
++        if (m.tryCatchBlocks != null)
++            for (TryCatchBlockNode b : m.tryCatchBlocks) { t.add(b.start); t.add(b.end); t.add(b.handler); }
++        return t;
++    }
++
++    /* a: the arithmetic */
++
++    static String opOf(String owner) {
++        for (String op : OP_NAMES) if (owner.startsWith(OPS + op + "⟦" + RR64ARG + "⟧✉")) return op;
++        return null;
++    }
++
++    static boolean arith(MethodNode m, Temps tp, int[] n) {
++        InsnList il = m.instructions;
++        boolean ch = false;
++        for (AbstractInsnNode x : il.toArray()) {
++            if (x.getOpcode() != INVOKESTATIC) continue;
++            MethodInsnNode mi = (MethodInsnNode) x;
++            if (!mi.name.equals("the_function")) continue;
++            String op = opOf(mi.owner);
++            if (op == null) continue;
++            Type ret = Type.getReturnType(mi.desc);
++            Type[] args = Type.getArgumentTypes(mi.desc);
++            if (ret.getSort() != Type.OBJECT || !ret.getInternalName().equals(FRR64)) continue;
++            InsnList l = new InsnList();
++            if (args.length == 2 && args[1].getSort() == Type.OBJECT && args[1].getInternalName().equals(FRR64)) {
++                String h = op.equals("+") ? "doubleAdd" : op.equals("-") ? "doubleSub" : "doubleMul";
++                int t = tp.get("ad", 2);
++                l.add(new TypeInsnNode(CHECKCAST, FRR64));
++                l.add(new MethodInsnNode(INVOKEVIRTUAL, FRR64, "getValue", "()D", false));
++                l.add(new VarInsnNode(DSTORE, t));
++                l.add(new TypeInsnNode(CHECKCAST, FRR64));
++                l.add(new MethodInsnNode(INVOKEVIRTUAL, FRR64, "getValue", "()D", false));
++                l.add(new VarInsnNode(DLOAD, t));
++                l.add(new MethodInsnNode(INVOKESTATIC, DARITH, h, "(DD)D", false));
++            } else if (args.length == 1 && op.equals("-")) {
++                l.add(new TypeInsnNode(CHECKCAST, FRR64));
++                l.add(new MethodInsnNode(INVOKEVIRTUAL, FRR64, "getValue", "()D", false));
++                l.add(new MethodInsnNode(INVOKESTATIC, DARITH, "doubleNeg", "(D)D", false));
++            } else continue;
++            l.add(new MethodInsnNode(INVOKESTATIC, FRR64, "make", "(D)L" + FRR64 + ";", false));
++            il.insert(mi, l);
++            il.remove(mi);
++            n[5]++;
++            ch = true;
++        }
++        return ch;
++    }
++
++    /* p: the boxes made and opened apart */
++
++    /** How many stack slots from the top an instruction rearranges without consuming them. */
++    static int reach(int op) {
++        switch (op) {
++          case DUP: case POP: return 1;
++          case DUP_X1: case DUP2: case SWAP: case POP2: return 2;
++          case DUP_X2: case DUP2_X1: return 3;
++          case DUP2_X2: return 4;
++          default: return 0;
++        }
++    }
++
++    static AbstractInsnNode only(Set<AbstractInsnNode> src) { return src.size() == 1 ? src.iterator().next() : null; }
++
++    /**
++     * An FRR64.make whose box reaches one getValue through casts only, the box lying untouched on the stack in
++     * between (at one depth, on every path of the straight code between them, which no jump leaves or enters):
++     * the make and its casts and the getValue and its casts are removed, so the double stays on the stack.
++     */
++    static void apart(ClassNode cn, MethodNode m, Temps tp, int[] n) throws AnalyzerException {
++        for (int round = 0; round < 64; round++) {
++            InsnList il = m.instructions;
++            Frame<SourceValue>[] f = frames(cn.name, m, tp);
++            Set<LabelNode> targets = targets(m);
++            boolean done = false;
++            for (AbstractInsnNode g : il.toArray()) {
++                if (!isCall(g, INVOKEVIRTUAL, FRR64, "getValue") || !((MethodInsnNode) g).desc.equals("()D")) continue;
++                Frame<SourceValue> fg = f[il.indexOf(g)];
++                if (fg == null) continue;
++                // back from the getValue through the casts just before it
++                AbstractInsnNode lead = g;
++                while (prev(lead) != null && prev(lead).getOpcode() == CHECKCAST && prev(lead) == lead.getPrevious()) lead = prev(lead);
++                Frame<SourceValue> fl = f[il.indexOf(lead)];
++                if (fl == null) continue;
++                int depth = fl.getStackSize() - 1;
++                AbstractInsnNode end = only(fl.getStack(depth).insns);
++                // forward from a make through the casts just after it, to end
++                AbstractInsnNode mk = end;
++                while (mk != null && mk.getOpcode() == CHECKCAST) {
++                    Frame<SourceValue> fm = f[il.indexOf(mk)];
++                    if (fm == null) { mk = null; break; }
++                    AbstractInsnNode src = only(fm.getStack(fm.getStackSize() - 1).insns);
++                    if (src == null || src.getNext() != mk) { mk = null; break; }
++                    mk = src;
++                }
++                if (mk == null || !isCall(mk, INVOKESTATIC, FRR64, "make") || !((MethodInsnNode) mk).desc.equals("(D)L" + FRR64 + ";")) continue;
++                if (end.getNext() == lead) continue;   // adjacent: the peephole's
++                boolean ok = true;
++                for (AbstractInsnNode y = end.getNext(); y != lead; y = y.getNext()) {
++                    if (y == null) { ok = false; break; }
++                    if (y instanceof LabelNode && targets.contains(y)) {
++                        // a label inside may only be jumped to from inside
++                        for (AbstractInsnNode z = il.getFirst(); z != null && ok; z = z.getNext()) {
++                            if (z instanceof JumpInsnNode && ((JumpInsnNode) z).label == y && !between(end, lead, z)) ok = false;
++                            if (z instanceof TableSwitchInsnNode || z instanceof LookupSwitchInsnNode) ok = false;
++                        }
++                        if (m.tryCatchBlocks != null) for (TryCatchBlockNode b : m.tryCatchBlocks) if (b.handler == y) ok = false;
++                    }
++                    if (y instanceof JumpInsnNode && !between(end, lead, ((JumpInsnNode) y).label)) ok = false;
++                    if (y instanceof TableSwitchInsnNode || y instanceof LookupSwitchInsnNode) ok = false;
++                    int op = y.getOpcode();
++                    if (op >= IRETURN && op <= RETURN || op == ATHROW) ok = false;
++                    if (!ok) break;
++                    if (!real(y) || y instanceof LabelNode) continue;
++                    Frame<SourceValue> fy = f[il.indexOf(y)];
++                    if (fy == null) continue;   // not reached
++                    if (fy.getStackSize() <= depth || only(fy.getStack(depth).insns) != end) { ok = false; break; }
++                    if (fy.getStackSize() - reach(op) <= depth) { ok = false; break; }
++                }
++                if (!ok) continue;
++                for (AbstractInsnNode y = mk; ; ) { AbstractInsnNode nx = y.getNext(); il.remove(y); if (y == end) break; y = nx; }
++                for (AbstractInsnNode y = lead; ; ) { AbstractInsnNode nx = y.getNext(); il.remove(y); if (y == g) break; y = nx; }
++                n[7]++;
++                done = true;
++                break;   // the frames are stale: analyse again
++            }
++            if (!done) return;
++        }
++    }
++
++    static boolean between(AbstractInsnNode from, AbstractInsnNode to, AbstractInsnNode x) {
++        for (AbstractInsnNode y = from; y != null; y = y.getNext()) { if (y == x) return true; if (y == to) return false; }
++        return false;
++    }
++
++    /* the boxes made and opened at once */
++
++    static void peephole(MethodNode m, int[] n) {
++        InsnList il = m.instructions;
++        for (AbstractInsnNode x = il.getFirst(); x != null; ) {
++            AbstractInsnNode nx = x.getNext();
++            String box = null, prim = null;
++            if (isCall(x, INVOKESTATIC, FRR64, "make") && ((MethodInsnNode) x).desc.equals("(D)L" + FRR64 + ";")) { box = FRR64; prim = "()D"; }
++            if (isCall(x, INVOKESTATIC, FZZ32, "make") && ((MethodInsnNode) x).desc.equals("(I)L" + FZZ32 + ";")) { box = FZZ32; prim = "()I"; }
++            if (box != null) {
++                List<AbstractInsnNode> chain = new ArrayList<>();
++                chain.add(x);
++                AbstractInsnNode y = next(x);
++                while (y != null && y.getOpcode() == CHECKCAST && ((TypeInsnNode) y).desc.equals(box)) { chain.add(y); y = next(y); }
++                if (isCall(y, INVOKEVIRTUAL, box, "getValue") && ((MethodInsnNode) y).desc.equals(prim)) {
++                    chain.add(y);
++                    nx = y.getNext();
++                    for (AbstractInsnNode c : chain) il.remove(c);
++                    n[6]++;
++                }
++            }
++            x = nx;
++        }
++    }
++}
