@@ -1,4 +1,4 @@
-(* A generic trait WideG with a functional and a dotted method, and calls of both at WideG's type, for XXXOverloadThroughLaterSupertraitGeneric. *)
+(* A generic trait WideG with a functional and a dotted method, and calls of both at WideG's type, for OverloadThroughLaterSupertraitGeneric. *)
 api OverloadLaterWideGeneric
 
 trait WideG[\I\]

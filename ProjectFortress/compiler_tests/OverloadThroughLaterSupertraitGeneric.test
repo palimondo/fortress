@@ -1,0 +1,5 @@
+# The program whose generic object reaches a generic trait's more specific functional and dotted methods through a supertrait not its first, called from another component at the wider trait's type, links and runs them.
+tests=OverloadThroughLaterSupertraitGeneric
+link
+run
+run_out_contains=PASS

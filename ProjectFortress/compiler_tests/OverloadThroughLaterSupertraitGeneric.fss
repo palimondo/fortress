@@ -1,5 +1,5 @@
 (* A method that a generic trait overloads more specifically, reached through a generic object's supertrait other than its first, runs where another component calls the wider method (overloading.tex, section "Overloading Resolution"). *)
-component XXXOverloadThroughLaterSupertraitGeneric
+component OverloadThroughLaterSupertraitGeneric
 import OverloadLaterWideGeneric.{...}
 export Executable
 
@@ -11,7 +11,6 @@ object NarrowFirstG[\I\](k: ZZ32) extends { NarrowG[\I\], PlainG[\I\] } end
 object NarrowLaterG[\I\](k: ZZ32) extends { PlainG[\I\], NarrowG[\I\] } end
 
 run(): () = do
-  println("REACHED")
   assert(pairKindAtWideG[\ZZ32\](NarrowFirstG[\ZZ32\](1), NarrowFirstG[\ZZ32\](1)), "narrow", "functional method, NarrowG the first supertrait")
   assert(pairKindAtWideG[\ZZ32\](NarrowLaterG[\ZZ32\](1), NarrowLaterG[\ZZ32\](1)), "narrow", "functional method, NarrowG a later supertrait")
   assert(dottedKindAtWideG[\ZZ32\](NarrowFirstG[\ZZ32\](1), NarrowFirstG[\ZZ32\](1)), "narrow", "dotted method, NarrowG the first supertrait")

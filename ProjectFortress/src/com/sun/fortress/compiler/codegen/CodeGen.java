@@ -1743,10 +1743,14 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * trait's type, from a component whose own dispatch does not hold the narrower
      * declaration, as Range's = for a CompactFullRange2D, whose first supertrait is
      * CompactFullRange and whose Range2D comes through FullRange2D.  A payload object's class
-     * extends no supertrait's class, so no declaration comes through its first.  Left out,
-     * as by narrowingBridges: a name with a declaration that has static parameters of its own
-     * or is a parametric operator, and one whose domain at the current type names a static
-     * parameter.  inherited is properlyInheritedMethodsNotIdenticallyCovered by name.
+     * extends no supertrait's class, so no declaration comes through its first.  A domain that
+     * names the current type's own static parameters, as R2[\I\] at the instance that a
+     * generic object's extends clause gives its supertraits, is compared with those parameters
+     * in its scope, as dumpOverloadedMethodChaining compares a generic type's own declarations.
+     * Left out, as by narrowingBridges: a name with a declaration that has static parameters of
+     * its own or is a parametric operator, and one whose domain names a static parameter other
+     * than the current type's.  inherited is properlyInheritedMethodsNotIdenticallyCovered by
+     * name.
      */
     private Set<IdOrOpOrAnonymousName> laterSupertraitOverloadNames(
             List<TraitTypeWhere> extendsClause,
@@ -1758,6 +1762,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> f :
                      firstSupertraitMethods((TraitType) extendsClause.get(0).getBaseType()).secondSet())
                 viaFirst.add(f._1());
+        List<StaticParam> ownParams = currentTraitObjectDecl.getHeader().getStaticParams();
         Set<IdOrOpOrAnonymousName> names = new HashSet<IdOrOpOrAnonymousName>();
         for (Map.Entry<IdOrOpOrAnonymousName, Set<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>> e :
                  inherited.entrySet()) {
@@ -1771,11 +1776,12 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                     break;
                 }
                 Type domain = d._2().replaceInEverything(oa.getNoSelfDomainType(f));
-                if (mentionsTypeVariable(domain)) {
+                if (mentionsTypeVariableOtherThan(domain, ownParams)) {
                     plain = false;
                     break;
                 }
-                domains.add(domain);
+                domains.add(ownParams.isEmpty() ? domain :
+                            STypesUtil.insertStaticParams(STypesUtil.clearStaticParams(domain), ownParams));
             }
             if (!plain) continue;
             search:
@@ -9579,6 +9585,19 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     private static boolean numeralTyped(Expr x) {
         Option<Type> t = x.getInfo().getExprType();
         return t.isSome() && com.sun.fortress.compiler.Types.isNumeralType(t.unwrap());
+    }
+
+    /** Whether the type names a type variable other than the given static parameters. */
+    private static boolean mentionsTypeVariableOtherThan(Type t, List<StaticParam> params) {
+        final Set<String> named = new HashSet<String>();
+        for (StaticParam sp : params) named.add(sp.getName().getText());
+        final boolean[] found = { false };
+        t.accept(new com.sun.fortress.nodes.NodeDepthFirstVisitor_void() {
+            @Override public void forVarType(VarType v) {
+                if (!named.contains(v.getName().getText())) found[0] = true;
+            }
+        });
+        return found[0];
     }
 
     /** Whether the type names a type variable anywhere. */
