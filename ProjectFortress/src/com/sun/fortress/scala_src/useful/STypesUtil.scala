@@ -1053,6 +1053,10 @@ object STypesUtil {
    *     parameter that no lower bound fixes takes the intersection of its
    *     upper bounds, and never BottomType (Formula.solveToBounds). The
    *     default value is false.
+   * @param renameApart If true, a static parameter left uninferred whose name
+   *     an inferred static argument mentions is renamed apart before the
+   *     arguments are put into the type, so that it does not capture the
+   *     argument's name. The default value is false.
    * @return If successful, a pair of the instantiated type and the static args
    *     that instantiated it.
    */
@@ -1060,7 +1064,8 @@ object STypesUtil {
       				   	 constraintMaker: (T, Map[Op, Op]) => CFormula,
 					 inferLifted: Boolean = true,
 					 inferUnlifted: Boolean = true,
-					 toBounds: Boolean = false)(implicit analyzer: TypeAnalyzer):
+					 toBounds: Boolean = false,
+					 renameApart: Boolean = false)(implicit analyzer: TypeAnalyzer):
         Option[(T, List[StaticArg])] = {
 
     // Substitute inference variables for static parameters in typ.
@@ -1112,13 +1117,7 @@ object STypesUtil {
     val bounded = and(constraint, and(upperBounds,lowerBounds))
     val (tSub, oSub, nSub) = (if (toBounds) solveToBounds(bounded) else solve(bounded)).getOrElse(return None)
 
-    // 7. instantiate infArrow with [U_i] to get resultArrow
-    val prenorm = tSub(infTyp)
-    val extendedAnalyzer = analyzer.extendJ(prenorm.getInfo().getStaticParams(),None)
-    val resultTyp = extendedAnalyzer.normalize(prenorm).asInstanceOf[T]
-//   println("Static params helper normalized " + prenorm + " to " + resultTyp);
-
-    // 8. return (resultArrow,StaticArgs([U_i]))
+    // 8. the static args [U_i]
     val resultArgs = sargs.map {
       case STypeArg(info, lifted, typ) =>  STypeArg(info, lifted, tSub(typ))
       case SOpArg(info, lifted, op) => SOpArg(info, lifted, oSub(op))
@@ -1126,7 +1125,65 @@ object STypesUtil {
       case sarg => sarg
     }
 
+    // 7. instantiate infArrow with [U_i] to get resultArrow, the static params
+    // left uninferred renamed apart from the names that [U_i] mention first
+    // where renameApart
+    val apart = if (renameApart) renameStaticParamsApart(infTyp, resultArgs).asInstanceOf[T] else infTyp
+    val prenorm = tSub(apart)
+    val extendedAnalyzer = analyzer.extendJ(prenorm.getInfo().getStaticParams(),None)
+    val resultTyp = extendedAnalyzer.normalize(prenorm).asInstanceOf[T]
+//   println("Static params helper normalized " + prenorm + " to " + resultTyp);
+
+    // return (resultArrow,StaticArgs([U_i]))
     Some((resultTyp, resultArgs))
+  }
+
+  /**
+   * typ with each of its own static params whose name a static arg of args
+   * mentions renamed to a fresh name, at its binder and at each occurrence;
+   * typ itself where args mention none. So args put into typ afterwards keep
+   * their names: the receiver's static args of a call of a generic functional
+   * method, put into the method's arrow that still binds the method's own
+   * static params, as the receiver's argument e is put beside the method's own
+   * e. instantiateMethodApart renames a dotted method's own params apart so.
+   */
+  private def renameStaticParamsApart(typ: Type, args: List[StaticArg]): Type = {
+    val mentioned = MSet[String]()
+    object collect extends Walker {
+      override def walk(x: Any): Any = x match {
+        case t: VarType => mentioned += t.getName.getText; t
+        case r: IntRef => mentioned += r.getName.getText; r
+        case r: BoolRef => mentioned += r.getName.getText; r
+        case r: DimRef => mentioned += r.getName.getText; r
+        case r: UnitRef => mentioned += r.getName.getText; r
+        case _ => super.walk(x)
+      }
+    }
+    args.foreach(collect(_))
+    val sparams = getStaticParams(typ)
+    val clash = sparams.filter(p => p.getName.isInstanceOf[Id] && mentioned.contains(p.getName.getText))
+    if (clash.isEmpty) return typ
+    val taken = MSet[String]() ++ sparams.map(_.getName.getText) ++ mentioned
+    val fresh: Map[String, Id] = Map(clash.map { p =>
+      val n = p.getName.asInstanceOf[Id]
+      val f = Iterator.from(1).map(i => NF.makeId(NU.getSpan(n), n.getText + "$" + i))
+                      .find(f => !taken.contains(f.getText)).get
+      taken += f.getText
+      (n.getText, f) }: _*)
+    // Each occurrence, in the type and in the params' bounds, then each binder.
+    val renamedOccurrences = replaceStaticParams(typ,
+      clash.map(p => (p, staticParamToArg(NF.makeStaticParam(p, fresh(p.getName.getText), p.getExtendsClause)))))
+    object binders extends Walker {
+      override def walk(x: Any): Any = x match {
+        case STypeInfo(a, b, sps, w) =>
+          STypeInfo(a, b, sps.map { p => fresh.get(p.getName.getText) match {
+            case Some(f) if p.getName.isInstanceOf[Id] && p.getName.getApiName.isNone =>
+              NF.makeStaticParam(p, f, p.getExtendsClause)
+            case _ => p } }, w)
+        case _ => super.walk(x)
+      }
+    }
+    binders(renamedOccurrences).asInstanceOf[Type]
   }
 
   
@@ -1153,8 +1210,9 @@ object STypesUtil {
       and(tConstraint, oConstraint)
     }
 
-    // Do the inference.
-    inferStaticParamsHelper(fnType, makeConstraint, true, false, true)
+    // Do the inference, the method's own static params renamed apart from the
+    // receiver's static args.
+    inferStaticParamsHelper(fnType, makeConstraint, true, false, true, renameApart = true)
   }
 
   /**

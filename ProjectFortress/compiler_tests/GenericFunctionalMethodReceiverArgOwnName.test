@@ -1,0 +1,6 @@
+# A generic object's own generic functional method and operator compile, link and run where the receiver's static argument names the method's own static parameter.
+tests=GenericFunctionalMethodReceiverArgOwnName
+compile
+link
+run
+run_out_contains=PASS
