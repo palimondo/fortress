@@ -614,14 +614,19 @@ run():() =
     end
     println("\nnonempty indexed; expect some printing here, will die if unexpected")
     for i <- compactScalarRanges, NOT i.isEmpty, j <- testScalarRanges, NOT j.isEmpty do
-        jj = j.forward()
+        (* As a subscript, the implicit range :b:c is l:b:c, l the left end of i (ranges.tex, section "Ranges"). *)
+        jc = typecase j of
+                 j':RightScalarRange => (i.left.get : j'.right.get) : j'.stride
+                 else => j
+             end
+        jj = jc.forward()
         shouldThrow = (jj.left.holds AND: jj.left.get < i.left.get) OR
                       (jj.right.holds AND: jj.right.get > i.right.get)
         try
             f = i.narrowToRange(j)
             assert(shouldThrow, false,
                    "Missed IndexOutOfBounds on ",i,".narrowToRange(",j,") = ", f)
-            assert(dumpShow(f), dumpShow(i INTERSECTION j),
+            assert(dumpShow(f), dumpShow(i INTERSECTION jc),
                    "Doesn't match intersection ",i,".narrowToRange(",j,")")
         catch e IndexOutOfBounds[\ZZ32\] =>
             assert(shouldThrow, true,
