@@ -22577,3 +22577,9 @@ note added
 note added
 
 | 1202 | compiled, a typed lambda written in a template is `Unbound type: ZZ32`: the type checker has no rules for template ASTs, and a template's type is never disambiguated | NEGATIVE-VERIFIED | implementation gap (checker) | silent | none | grammar-compile probe | siblings: R-291. `Unbound type` is `TypeWellFormedChecker.scala:252` (c124c6b65), a template's type the disambiguator never entered. `scala_src/typechecker/` has no `TemplateGap` or `_SyntaxTransformation` case. No import fixes it. It runs on walk; R-285 holds under walk only. Probes `explorations/perf-probes/grammar-compile/shim/G_lamp.fsi` and `G_app.fsi`, in the parent of fc89ee7a5. |
+
+### Row 1460
+
+rewritten
+
+| 1460 | compiled, a call of a generic function at a size opened at run time, as `reflect(n)` gives, makes a fresh instance table at each call, so each call finds its callee's class by `RTHelpers.loadClosureClass`'s miss path: 21 % of C4's compiled step | NEGATIVE-VERIFIED | implementation gap (codegen) | silent | `explorations/perf-probes/microgpt-compiled/run.sh` | compiled microGPT speed probe | `run.sh <tree> build c4h`, `shadows`, `steps c4h 1 40 count-c4h cn`: 'calls 603852 misses 9628 distinct miss keys 24 distinct trees 9623' in 40 steps, at e795b7e487. `CodeGen.openedSizeCall` emits `NEW BAlongTree` at the call (`CodeGen.java:9795-9797`); the two other sites keep the table in a static field (`:2966-2979`, `:3806-3816`). A miss mangles the name by regular expressions and searches `InstantiatingClassloader.history`, a `Vector`, linearly (`:110`, `:261`). The calls are `Array1`'s `opr[r: Range[\ZZ32\]]` under the row views' `[:] :=`. A static table took 5.75 ms off C4h's 27.7 ms step at one thread (its REPORT.md, section 4, on 8f138278c7). Speed only. From `c27be39363`. |

@@ -15,8 +15,9 @@
 # in every briefing once, as a check.
 # KEY_FIXES: a key of the record that this file holds in another form, each with the reason; check41.js reads the
 # record's key through it. None in this record.
-# Draft rows D-2 and D-4 are cited by the headings of compile-ladder/plan-41/rows-to-file.md, which stay when the
-# coordinator files them (the record's section 6, "Before the launch", step 1).
+# Draft row D-2, filed before the launch as R-1461, is cited by its heading of compile-ladder/plan-41/rows-to-file.md,
+# which holds its runs and stays, its reason naming the row's number; D-4, filed as R-1463, is no key (the record's
+# section 6, "Before the launch", step 1).
 # lists(ids) gives the lists of the rungs ids; LISTS and REASONS are lists(IDS).
 # `python3 -B lists41.py` checks every key with facts-extract.sh --check (each must match exactly one place) and
 # every reason's form, in $FORTRESS_HOME (this checkout by default), and prints the bytes of each rung's forks key;
@@ -82,7 +83,7 @@ A_BRIEFING = [
 ]
 
 T_BRIEFING = [
-  ('doc:explorations/compile-ladder/plan-41/rows-to-file.md#D-2: every arm after the first is made a task before it is offered', 'The row that you close, its runs and its probe.', CHECK),
+  ('doc:explorations/compile-ladder/plan-41/rows-to-file.md#D-2: every arm after the first is made a task before it is offered', 'The row that you close, R-1461, its runs and its probe.', CHECK),
   ('P-187', 'The pedigree stays, and an arm run in place keeps its place in it.', CHECK),
   ('P-176', 'A numeral at a place denotes one value, made once.', CHECK),
   ('P-175', "The compiled path forks a call's arguments and a group's arms, and the range stops at a grain."),
