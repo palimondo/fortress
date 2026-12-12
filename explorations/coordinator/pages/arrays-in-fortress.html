@@ -1,5 +1,5 @@
 <title>Arrays in Fortress</title>
-<meta name="claude:search" content="A long teaching page on arrays in the Fortress language: how an array is written, typed and stored, the chain from sized to unsized array types, the lowest index, array literals, and what the compiler and the class loader make of an array program in JVM bytecode. Small programs with their printed output, bytecode listings and a diagram of one array write. Reads like a technical primer or a compiler explainer.">
+<meta name="claude:search" content="A long teaching page on arrays in the Fortress language: how an array is written, typed and stored, the chain from sized to unsized array types, the lowest index, array literals, what the compiler and the class loader make of an array program in JVM bytecode, and the seven design forks on unboxed arrays and arithmetic after the unboxing probes. Small programs with their printed output, bytecode listings and diagrams of one array write and of a view over a store. Reads like a technical primer or a compiler explainer.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="A teaching page for the curator, 17 November 2026, brought up to date on 10 December 2026: arrays in Fortress, written, typed and stored under walk; the sized and the unsized array types, the lowest index and the literal's static argument; then on the compiled path, from real bytecode on main: the classes the code generator writes and the class loader makes, what a[i] and a[i] := v compile to, where the boxes are, each way to unbox, why C4 and the APL program fail the compiled checker, and what still stands before the model compiles.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -80,6 +80,10 @@ figure.fig figcaption { font-size: .85rem; color: var(--muted); margin-top: .4re
 .fig .ar { stroke: var(--accent); stroke-width: 1.5; fill: none; }
 .fig .ah { fill: var(--accent); }
 li > pre { margin: .35rem 0 .5rem; }
+.fig .hl { fill: var(--code-bg); stroke: var(--accent); stroke-width: 1.5; }
+.fig .gl { fill: none; stroke: var(--rule); stroke-width: .8; }
+.fig .gb { fill: none; stroke: var(--muted); stroke-width: 1; }
+.fig .zl { fill: none; stroke: var(--muted); stroke-width: .8; stroke-dasharray: 3 2; }
 </style>
 
 <div class="page">
@@ -121,6 +125,7 @@ li > pre { margin: .35rem 0 .5rem; }
 <li><a href="#s18">Your design questions</a></li>
 <li><a href="#s19">The deeper reports</a></li>
 </ol>
+<p class="navpart"><a href="#part4">Part 3. The array design after the unboxing probes</a></p>
 </nav>
 
 <section id="s1" class="part">
@@ -1151,6 +1156,732 @@ Caused by: java.lang.NoClassDefFoundError: T$RTTIc
 <li>The vectors: <a href="https://github.com/palimondo/fortress/blob/main/ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi#L529-L556">CompilerBuiltin.fsi</a>, lines 529 to 556; F-333.</li>
 <li>The kernels: gap ledger row 302, closed; POSITIONS P-174, no numeral at run time.</li>
 <li>The rehearsal and probe Y: section 16’s first reference; FACTS F-358.</li>
+</ol>
+</div>
+</section>
+
+<header class="parthead" id="part4">
+<p class="eyebrow">Part 3</p>
+<h2>The array design after the unboxing probes</h2>
+<p class="lede">Seven decisions on unboxed arrays and arithmetic, block by block, as the review of 12 December lays them out. Four probes measured them on microGPT’s compiled step. Each fork opens with a small case from C4 or from the library. Then it says what the fork decides, gives each option with what it does, what it touches and what it costs, and says how the options weigh.</p>
+<p class="lede"><em>Added on 12 December 2026, from the review and the probes’ reports on <code>main</code> at <code>5d9db4dbaf</code>. Nothing was run for this part.</em></p>
+</header>
+
+<section id="s20" class="part">
+<h2><span class="num">20</span>What the forks share</h2>
+
+<h3>A matrix times a vector, then C4’s products</h3>
+<p>Start with a 2 × 2 matrix <code>q</code> times a vector <code>x</code> of 2. Each element of the result is one row of <code>q</code> times <code>x</code>, element by element, then added up:</p>
+<pre><code>q = matrix[\RR64,2,2\]()
+q[0,0] := 1.0; q[0,1] := 2.0; q[1,0] := 3.0; q[1,1] := 4.0
+x = vector[\RR64,2\](1.0)
+qx = q x     (* [1·1 + 2·1, 3·1 + 4·1] = [3.0 7.0] *)
+xq = x q     (* [1·1 + 1·3, 1·2 + 1·4] = [4.0 6.0] *)</code></pre>
+<p>Order matters: <code>q x</code> takes the rows of <code>q</code>, and <code>x q</code> takes its columns. This program printed <code>3.0 7.0</code> and <code>4.0 6.0</code>, under walk and compiled.</p>
+<p>A matrix times a matrix does the same for each column of the right matrix. Each element of the result is a sum of products: a row of the left matrix against a column of the right one. C4’s step does 47 such products. Three of them, with their shapes:</p>
+<pre><code>(q, k, v) = (x1 wq^T, x1 wk^T, x1 wv^T)   (* 16×16 times 16×16 *)
+m0 = x3 f1^T                              (* 16×16 times 16×64 *)
+pr = rows(sm, x4 lm^T)                    (* 16×16 times 16×27 *)</code></pre>
+<ul>
+<li><code>x1</code>, <code>x3</code> and <code>x4</code> hold 16 positions, each a row of 16 numbers.</li>
+<li><code>wq</code> is a 16 × 16 weight matrix of attention, <code>f1</code> the 64 × 16 feed-forward weights, and <code>lm</code> the 27 × 16 output table, one row for each of the 27 tokens.</li>
+<li><code>^T</code> is the transpose: rows become columns.</li>
+</ul>
+
+<h3>The library’s product, and its leaf</h3>
+<p>The library’s matrix product, <code>mul</code>, splits its work in halves, again and again, and runs the halves in parallel. A leaf is a block small enough to run as plain loops, in sequence. The grain is the size below which a block is a leaf. On <code>main</code> the split goes down to single elements. The probes ran on a leaf of at most 16 multiply-adds, and climb batch 41 lands a leaf of this kind. Its inner loop, cut:</p>
+<pre><code>s: T := get(p,b) other.get(b,q)
+r: ZZ32 := b + 1
+while r &lt; b + j do
+    s := s + get(p,r) other.get(r,q)
+    r += 1
+end
+res.put((p,q), s)</code></pre>
+<p><code>T</code> is the element type. The code is compiled once, as a template. The class loader makes its class for <code>T</code> = <code>RR64</code> at the first use: it copies the template and renames <code>T</code> to <code>RR64</code>. That is the expansion. In this leaf, on the compiled path today:</p>
+<ul>
+<li>each <code>get</code> answers a box, out of an <code>Object[]</code> of boxes;</li>
+<li>each juxtaposition, the multiply, makes a new box, and so does each <code>+</code>;</li>
+<li>the mutable sum <code>s</code> sits in a cell, the small object that holds a mutable variable’s value on the compiled path. Its value is a box too.</li>
+</ul>
+<p>Number boxes are about half of the bytes that the step allocates.</p>
+
+<h3>Decisions A and B</h3>
+<ul>
+<li><strong>Decision A</strong> is where the elements live. It is how an array of <code>RR64</code>, made through the library’s generic array traits, gets a Java <code>double[]</code> as its store. The store is the Java object that holds an array’s elements. Today every array keeps one store, an <code>Object[]</code> of boxes.</li>
+<li><strong>Decision B</strong> is where the arithmetic runs on bare <code>double</code>s: in a JVM local or on the JVM’s stack, with no object around the number.</li>
+<li>Your decisions set the goal. Unboxed doubles, and arrays of them, are required. Every number type’s array is to be stored in a Java array of its primitive type, <code>double[]</code> first, with the sizes kept in the types. Your words of 19 September: “If this should have been high performance language, it cannot be boxed.” And of 8 November, as the record holds them: “All numerical code in HPC settings must eventually run unboxed in the compiled path.”</li>
+<li>The other five forks follow from A and B: the store’s semantics, walk’s store, their order, their timing, and the views. A view is an object of a program’s own code that reads part of another array as a matrix, as C4 reads its weights out of one long vector (fork 7). The element width, <code>RR64</code> or <code>RR32</code>, stays apart. Every probe ran at <code>RR64</code>.</li>
+</ul>
+
+<h3>The four probes, and the floor</h3>
+<p>On 11 December you chose to measure before deciding. Four probes ran on C4’s and C5’s compiled step:</p>
+<ul>
+<li><strong>The store probe</strong>: a <code>double[]</code> store for every <code>RR64</code> array, chosen in one place of the library, and the leaf’s arithmetic done in that store’s Java code.</li>
+<li><strong>Slice 2</strong>: the code generator unboxes by static type.</li>
+<li><strong>Slice 3</strong>: the class loader gives an instance’s class a <code>double[]</code> field, and the product runs as one Java loop.</li>
+<li><strong>Slice H</strong>: the loader and the code generator together.</li>
+</ul>
+<p>Each variant is a scratch patch over a base tree, the floor. No probe changed a model line. Every variant passed C4’s and C5’s quick checks, 7 of 7, with the floor’s values to the last bit.</p>
+<ul>
+<li><strong>F0</strong> is <code>main</code> with four fixes that let C4 and C5 run compiled as written.</li>
+<li><strong>F1</strong> is F0 with the three fixes that climb batch 41 lands: a lookup table at each call site, parallel arms run in place where nothing forks, and the leaf in <code>mul</code>. So F1 is about the next floor.</li>
+<li><strong>A step</strong> is one training step of microGPT with its Adam update, at batch 1. A probe’s figure is the fastest of steps 100 to 300, at one thread unless said, then the median over several rounds. In a round, each variant runs once.</li>
+<li><strong>“Every round”</strong> means that each round’s difference had the same sign. <strong>“Mixed”</strong>, or “within the spread”, means that the sign changed, so no gain is shown.</li>
+<li><strong>A rung</strong> is one change of a batch, built by one worker and checked by a second. The costs below are in rungs.</li>
+</ul>
+
+<h3>The step today, against the pure-Java step</h3>
+<ul>
+<li>F0, at one thread: about 21 to 22 ms a step for C4, and 15 to 16 ms for C5 (slices 2 and 3).</li>
+<li>F1, at one thread: 12.7 to 14.4 ms for C4, and 12.6 to 14.1 ms for C5, in the four sessions of slices 2, 3 and H.</li>
+<li>The pure-Java microGPT, the same program in <code>double[]</code> and plain loops: about 0.11 to 0.135 ms a step with Adam.</li>
+<li>So F1 takes about 95 to 130 times Java’s step. Read the ratio as rough: the probes timed on a 2.30 GHz Xeon, the Java program on a 2.10 GHz one.</li>
+<li>Where F1’s step goes, by slice 3’s profile at one thread: the product 55 to 66 % of the samples, with all the work below it. By the innermost frame, the store takes 23 to 30 %, and box construction 19 to 29 %.</li>
+</ul>
+
+<h3>Why a store alone buys nothing</h3>
+<p>A <code>double[]</code> store holds bare numbers. But the code that reads an element still takes an object: the method’s descriptor, its JVM type, names <code>FRR64</code>, the box class. So each read from a <code>double[]</code> store makes a new box, a read box. The <code>Object[]</code> store made each box once, at the write. The <code>double[]</code> store makes one at every read.</p>
+<ul>
+<li>The store probe gave every <code>RR64</code> array of both programs a <code>double[]</code> store, and changed nothing else. On its own base, over three rounds, the step became 17 % slower for C4 and 21 % slower for C5, by medians. The <code>RR64</code> boxes rose from 12.7 to 29.3 MB a step for C4, and from 12.9 to 31.0 MB for C5.</li>
+<li>On F1 the same store was 9 % slower for C4, in every round of slice 2, and within the spread in the other columns and sessions of slices 2, 3 and H.</li>
+<li>So a store buys speed only with decision B, which removes the read box.</li>
+</ul>
+<div class="sources"><span class="label">References</span>
+<ol type="1">
+<li>The review: <a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/array-design-decisions-2026-12-12.md">array-design-decisions-2026-12-12.md</a>, sections 0 and 1.</li>
+<li>The 2 × 2 program and its printed values: this page, section 16, <code>ShapesC.fss</code>, run on 10 December.</li>
+<li>C4’s products: <a href="https://github.com/palimondo/fortress/blob/main/explorations/run-c4/src/MicroGptFlat.fss#L50-L63">MicroGptFlat.fss</a>, lines 50 to 63; the count of 47 products a step: <a href="https://github.com/palimondo/fortress/blob/main/explorations/perf-probes/unboxing-slice2/REPORT.md">slice 2’s report</a>, sections 1 and 2.</li>
+<li>The library’s product: <a href="https://github.com/palimondo/fortress/blob/main/Library/FortressLibrary.fss#L3142-L3199">FortressLibrary.fss</a>, lines 3142 to 3199; F1’s leaf: <a href="https://github.com/palimondo/fortress/blob/main/explorations/perf-probes/microgpt-compiled/matrix-leaf.patch">matrix-leaf.patch</a>; its inner line, <a href="https://github.com/palimondo/fortress/blob/main/explorations/perf-probes/unboxing-sliceH/REPORT.md">slice H’s report</a>, section 6. The expansion: FACTS F-18.</li>
+<li>The boxes and their share of the bytes: FACTS F-11 and F-489; <a href="https://github.com/palimondo/fortress/blob/main/explorations/perf-probes/microgpt-compiled/REPORT.md">microgpt-compiled/REPORT.md</a>.</li>
+<li>Your decisions: POSITIONS P-17, P-84 and P-85; your words: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/POSITIONS-history.md">POSITIONS-history.md</a>, P-84, the blocks of 2026-10-13 19:09Z and 2026-11-08 02:17Z; the element width: review-queue item 37.</li>
+<li>The probes: <a href="https://github.com/palimondo/fortress/blob/main/explorations/perf-probes/unboxed-store/REPORT.md">the store probe’s report</a>; <a href="https://github.com/palimondo/fortress/blob/main/explorations/perf-probes/unboxing-plan/PLAN.md">the unboxing plan</a>, section 2, the floors; <a href="https://github.com/palimondo/fortress/blob/main/explorations/perf-probes/unboxing-slice2/REPORT.md">slice 2</a>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/perf-probes/unboxing-slice3/REPORT.md">slice 3</a> and <a href="https://github.com/palimondo/fortress/blob/main/explorations/perf-probes/unboxing-sliceH/REPORT.md">slice H</a>.</li>
+<li>The step’s times: slice 2’s report, section 1; slice 3’s report, section 1; slice H’s report, section 1. The Java step: FACTS F-355 and F-488; <a href="https://github.com/palimondo/fortress/blob/main/explorations/java-baseline/REPORT.md">java-baseline/REPORT.md</a>, section 4.</li>
+<li>Where F1’s step goes: slice 3’s report, section 7.</li>
+<li>The store alone: the store probe’s report, sections 1 and 4; slice 2’s report, section 1, “The anchors”.</li>
+</ol>
+</div>
+</section>
+
+<section id="s21" class="part">
+<h2><span class="num">21</span>Fork 1, decision A: which code gives an <code>RR64</code> array its <code>double[]</code> store</h2>
+
+<h3>The case: one field below every factory</h3>
+<p>Every array that the one library makes keeps its elements in one object, <code>PrimitiveArray</code>. Its field <code>mem</code> holds the store:</p>
+<pre><code>object PrimitiveArray[\T, nat s0\]() extends Array1[\T,0,s0\]
+  mem: JavaArrayStore = makeJavaArrayStore(s0)
+  get(i:ZZ32):T = cast[\T\](mem.get(i))
+  put(i:ZZ32, v:T):() = mem.put(i, v)
+  ...
+end</code></pre>
+<p>A vector holds one. So does a matrix, which keeps its rows one after another in it:</p>
+<pre><code>object __DefaultMatrix[\T extends { Number, MultiplicativeRing[\T\] }, nat s0, nat s1\]()
+    extends Matrix[\T, s0, s1\]
+  mem:PrimitiveArray[\T, (s0 s1) \] = PrimitiveArray[\T, (s0 s1) \]()
+  get(t1:(ZZ32,ZZ32)):T = do (i,j)=t1; mem.get(i s1 + j) end
+  ...
+end</code></pre>
+<p>Every factory that C4 and C5 call reaches a <code>PrimitiveArray</code>: <code>vector</code>, <code>matrix</code>, <code>array1</code>, <code>array3</code> and the others. So one field chooses every array’s store. The store probe changed only that field. Its variant S chooses the store with a witness <code>typecase</code>:</p>
+<pre><code>mem: JavaArrayStore =
+    typecase __witness[\T\] of
+        () -&gt; RR64 =&gt; __makeRR64ElementStore(s0)
+        else =&gt; makeJavaArrayStore(s0)
+    end</code></pre>
+<p>A witness <code>typecase</code> is the library’s own way to choose by element type. <code>__witness[\T\]</code> is a function of type <code>() -&gt; T</code> that is never called. <code>typecase</code> tests its type, so the arm <code>() -&gt; RR64</code> runs only in the instance made at <code>T</code> = <code>RR64</code>. The library’s <code>array1</code> chooses a vector at each number type in the same way.</p>
+
+<h3>What the fork decides</h3>
+<p>Which code chooses the <code>double[]</code> store for an <code>RR64</code> array that the library’s generic traits make, and later the store of each other number type. Two ways were built and measured:</p>
+<ul>
+<li><strong>1a</strong>, the store probe’s variant S: the witness <code>typecase</code> above, 12 lines of <code>NativeArray.fss</code>, and one Java store class over a <code>double[]</code>.</li>
+<li><strong>1g</strong>, slice 3’s variants Lv and Lp: the class loader rewrites the class of <code>PrimitiveArray⟦RR64,n⟧</code> as it makes it, so that the class has a <code>double[]</code> field. 266 lines of Java, on a hook in the loader.</li>
+</ul>
+<p>Both kept every value. Neither removes a box: each read still makes a read box, since <code>get</code> still answers a box.</p>
+
+<h3>The options</h3>
+<ul>
+<li><strong>1a. The store object chooses, by the library’s witness <code>typecase</code>.</strong>
+<ul>
+<li>Does: <code>PrimitiveArray</code>’s field becomes the <code>typecase</code> above. Its <code>RR64</code> arm makes a store over a <code>double[]</code>, and its other arm the boxed store. Every <code>RR64</code> array of both programs gets a <code>double[]</code>, whatever its trait. Each other number type later gets an arm, and a store over its Java primitive array.</li>
+<li>Touches: <code>NativeArray.fss</code>; a store class beside <code>FortressArrayStore.java</code>; the Java helpers in <code>arrayOps.java</code>; walk’s <code>ArrayOps.java</code>. No change to the code generator, the loader, an api or a model line. Walk runs the same <code>typecase</code> (fork 4).</li>
+<li>Cost: about 2 to 3 rungs, with its elements tracked inside <code>atomic</code> blocks and the other number types. That is the review’s estimate.</li>
+</ul></li>
+<li><strong>1b. The Java store chooses, by the first value written.</strong>
+<ul>
+<li>Does: the store starts in one form and changes form when a value of another kind arrives, as V8’s elements kinds and PyPy’s list strategies do.</li>
+<li>Touches: the Java store only, no library line. It needs a safe change of form under parallel first writes and inside transactions.</li>
+<li>Cost: not built; the review gives no estimate.</li>
+</ul></li>
+<li><strong>1c. The four storing objects choose.</strong>
+<ul>
+<li>Does: the vector, the matrix and the two other array objects each make their <code>mem</code> with a store factory that holds the witness <code>typecase</code>.</li>
+<li>Touches: two apis and four fields. Each access then goes through a field typed by a trait.</li>
+<li>Cost: not built; no estimate.</li>
+</ul></li>
+<li><strong>1d. The generic factories choose.</strong>
+<ul>
+<li>Does: <code>vector</code>, <code>matrix</code> and <code>array3</code> return storing objects written for <code>RR64</code>, through <code>cast</code>. A probe checked this device and ran it on both paths.</li>
+<li>Touches: <code>FortressLibrary.fss</code>: three objects and three factories.</li>
+<li>Cost: not timed; no estimate.</li>
+</ul></li>
+<li><strong>1e. A plain <code>RR64</code> factory beside the generic one, chosen by dispatch.</strong>
+<ul>
+<li>Does: no <code>cast</code>. The call runs the more specific factory.</li>
+<li>Touches: the library’s factories. Walk refuses the pair at load today.</li>
+<li>Cost: not built; no estimate.</li>
+</ul></li>
+<li><strong>1f. A factory name for each element type</strong>, such as <code>rr64Vector</code>.
+<ul>
+<li>Does: the model names the unboxed factory itself.</li>
+<li>Touches: model lines, each a diff for you. <code>vector[\RR64,s\]</code> stays boxed.</li>
+<li>Cost: not built; no estimate.</li>
+</ul></li>
+<li><strong>1g. The class loader gives the instance <code>PrimitiveArray⟦RR64,n⟧</code> a <code>double[]</code> field.</strong>
+<ul>
+<li>Does: as it makes the class, the loader rewrites <code>get</code>, <code>put</code> and <code>init</code> to read and write the class’s own <code>double[]</code>. It adds <code>getD</code> and <code>putD</code> for code that can take a bare <code>double</code>. The class keeps its name, its interfaces and its type tests.</li>
+<li>Touches: <code>InstantiatingClassloader.java</code>, a hook where it makes a generic class; a new specialiser; <code>Instantiater.java</code>; a mark from the code generator in place of the probe’s table of names; <code>Transaction.java</code> and the stores. Walk: nothing, so walk keeps its boxed store.</li>
+<li>Cost: 4 to 6 rungs, by the plan: the hook and its mark, <code>PrimitiveArray</code> at <code>RR64</code> with its semantics, the transactions over its elements, the other number types, and the immutable arrays.</li>
+<li>Measured: the rewritten class verifies, and passes every type test of the template’s. The loader writes no stack-map frames, so its classes stay at class-file version 50. Each size makes a class.</li>
+<li>It is the way of your lean of 20 September.</li>
+</ul></li>
+<li><strong>1h. A special type</strong>, an <code>RR64Vector</code>, lowered by the code generator’s table as the prelude’s <code>ZZ32Vector</code> is.
+<ul>
+<li>Does: the model names a new type over a Java <code>double[]</code>.</li>
+<li>Touches: the code generator’s table, and model lines. The specification has no such type.</li>
+<li>Cost: not built; no estimate.</li>
+</ul></li>
+</ul>
+
+<h3>How they weigh</h3>
+<ul>
+<li><strong>Speed.</strong> No way is faster alone, and the store alone is slower. Slice 3 set the loader’s field against 1a’s store, with the same boxes and the same access costs: −0.06, −0.32, −0.45 and −1.16 ms, for C4 and C5 at one and at four threads, over five rounds. The first three were mixed. Only C5 at four threads kept one sign. In slice H’s rounds the field was 0.49 ms (3 %) faster for C4 at one thread, every round, and mixed elsewhere. So A is chosen by what B needs from it, by its cost, and by the library’s way.</li>
+<li><strong>What B needs.</strong> B needs the <code>double[]</code> in reach of the code that reads it. Slice 3’s Java product and slice H’s unboxed reads ran on 1g’s field. On 1a’s store the same array sits one object further down. No probe ran B on 1a; the review infers that it works alike.</li>
+<li><strong>The team.</strong> Jan-Willem Maessen’s unboxed store of 2008 was a library object, used when an <code>RR64</code> array is asked: the shape of 1a, 1c and 1d. His commit message says: “When you request an immutable array of RR64 these should be used in preference to the boxed version.” No factory of the team’s ever chose it. The loader’s branch for this work, <code>if (false) { // Here will go all the magic expando-stuff. }</code>, is empty since 2009. By your rule, code left as a stub is no decision.</li>
+<li><strong>Your lean</strong>, in your words of 20 September: “So specializing in the class loader is the team’s direction. So I don’t know why that would be in question. I would try to pursue the team’s direction unless we have a clear reason not to go there.” Three things are known since then. The store sits below the factories, so the loader is not needed to choose it. The loader’s layout measured no speed of its own. And the loader pays in decision B, where code typed <code>T</code> becomes <code>RR64</code> (fork 2). So the lean’s reason, specialization, holds in B, and A can follow the library.</li>
+<li><strong>The library’s way.</strong> 1a and 1d use its witness <code>typecase</code> and <code>cast</code>: 1a in one place, 1d in three factories. Walk refuses 1e today. 1f and 1h change model lines, and 1h adds a type that the specification lacks.</li>
+<li><strong>Cost and the two paths.</strong> 1a costs about 2 to 3 rungs, 1g 4 to 6. 1a keeps one text that both paths run. 1g serves the compiled path alone.</li>
+</ul>
+<div class="sources"><span class="label">References</span>
+<ol type="1">
+<li>The review: <a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/array-design-decisions-2026-12-12.md">array-design-decisions-2026-12-12.md</a>, section 2.</li>
+<li><code>PrimitiveArray</code>: <a href="https://github.com/palimondo/fortress/blob/main/ProjectFortress/LibraryBuiltin/NativeArray.fss#L15-L25">NativeArray.fss</a>, lines 15 to 25; <code>__DefaultMatrix</code>: <a href="https://github.com/palimondo/fortress/blob/main/Library/FortressLibrary.fss#L3215-L3221">FortressLibrary.fss</a>, lines 3215 to 3221; every factory reaches a <code>PrimitiveArray</code>: FACTS F-333, and <a href="https://github.com/palimondo/fortress/blob/main/explorations/perf-probes/unboxed-store/REPORT.md">the store probe’s report</a>, section 2, “What every way works with”.</li>
+<li>Variant S: <a href="https://github.com/palimondo/fortress/blob/main/explorations/perf-probes/unboxed-store/store.patch">store.patch</a>; the witness <code>typecase</code> of <code>array1</code>: <a href="https://github.com/palimondo/fortress/blob/main/Library/FortressLibrary.fss#L2853-L2867">FortressLibrary.fss</a>, lines 2853 to 2867.</li>
+<li>1g as built: <a href="https://github.com/palimondo/fortress/blob/main/explorations/perf-probes/unboxing-slice3/REPORT.md">slice 3’s report</a>, section 2; its cost: <a href="https://github.com/palimondo/fortress/blob/main/explorations/perf-probes/unboxing-plan/PLAN.md">the unboxing plan</a>, section 4.</li>
+<li>The other ways: the store probe’s report, section 2; <a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/array-design-ways.md">array-design-ways.md</a>, section 3; walk’s refusal of 1e’s pair: the review, section 2.</li>
+<li>Speed: slice 3’s report, section 1, “decision A, the layout’s own speed”; <a href="https://github.com/palimondo/fortress/blob/main/explorations/perf-probes/unboxing-sliceH/REPORT.md">slice H’s report</a>, section 1.</li>
+<li>The team: Maessen’s commit <code>3538182134</code>, 28 July 2008; <a href="https://github.com/palimondo/fortress/blob/main/ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/PrimImmutableRR64Array.java">PrimImmutableRR64Array.java</a>; the loader’s branch: <a href="https://github.com/palimondo/fortress/blob/main/ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiatingClassloader.java#L168-L172">InstantiatingClassloader.java</a>, lines 168 to 172; your rule on stubs: POSITIONS P-26.</li>
+<li>Your lean: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/review-queue.md">review-queue.md</a>, item 320.</li>
+</ol>
+</div>
+</section>
+
+<section id="s22" class="part">
+<h2><span class="num">22</span>Fork 2, decision B: where the arithmetic runs unboxed</h2>
+
+<h3>The case: one line of the leaf, and Adam</h3>
+<pre><code>s := s + get(p,r) other.get(r,q)</code></pre>
+<p>At <code>T</code> = <code>RR64</code>, each pass of this line costs these boxes on F1:</p>
+<ul>
+<li>the two <code>get</code>s answer boxes: today the boxes that the <code>Object[]</code> holds, and with a <code>double[]</code> store a new read box each;</li>
+<li>the juxtaposition, the multiply, makes a new box;</li>
+<li>the <code>+</code> makes a new box, which the cell of <code>s</code> keeps.</li>
+</ul>
+<p>The JIT does not remove these boxes. At <code>T</code> = <code>RR64</code>, the generic juxtaposition and <code>+</code> are dispatching functions of 374 and 783 bytes of bytecode. Each tests the number types one by one, then calls <code>RR64</code>’s own operator. C2, the JVM’s optimising compiler, inlines a hot method of at most 325 bytes on this JDK. It refuses both, so each result is a box made inside a call. Slice H showed this with C2’s own log of what it inlined.</p>
+<p>C4’s own code makes the same kind of boxes outside the product. Adam, the update of the parameters after each step, is three whole-vector lines:</p>
+<pre><code>m' = beta1 m + (1 - beta1) g
+v' = beta2 v + (1 - beta2) (g × g)
+p' = p - (lr (m' / (1 - beta1^t))) / (SQRT (v' / (1 - beta2^t)) + epsilon_A)</code></pre>
+<p>Each operator there runs over 4.2K elements, through the library’s generic code, with a box for each result.</p>
+
+<h3>What the fork decides</h3>
+<p>Where arithmetic on numbers runs on bare doubles. There are four places:</p>
+<ul>
+<li>in Java code bound to a few library sites;</li>
+<li>in whole Java kernels. A kernel is one Java method that does a whole operation, such as a matrix product, over the Java arrays;</li>
+<li>in the code generator, by static type;</li>
+<li>in the code generator and in the class loader, both. The loader’s part is a pass: code that reads compiled bytecode and writes it again, changed.</li>
+</ul>
+<p>No probe carried a <code>double</code> across a call, a field, a tuple, a closure or a task: every descriptor kept <code>FRR64</code>. No probe ran the code generator’s rules on the programs’ own code.</p>
+
+<h3>The options</h3>
+<ul>
+<li><strong>2a. The store’s Java code at the library’s sites.</strong>
+<ul>
+<li>Does: a store operation, such as a multiply-add, bound for each site that calls it. In the leaf, the multiply and the add run in the result’s <code>double[]</code> store, and the operands are still read as boxes.</li>
+<li>Touches: <code>FortressLibrary.fsi</code> and <code>.fss</code>; <code>NativeArray.fsi</code>; <code>arrayOps.java</code>; walk’s <code>ArrayOps.java</code>.</li>
+<li>Reach: only the sites written for it.</li>
+<li>Cost: about 1 rung for each family of sites, by the review’s estimate.</li>
+<li>Measured: on the store probe’s base, the step was 13 % faster for C4 and 6 % for C5, by medians of three rounds. On F1, 3 to 8 % at one thread: 8 % for C4 in every round of slice 2, and within the spread in slice 3.</li>
+</ul></li>
+<li><strong>2b. Whole operations as Java kernels.</strong>
+<ul>
+<li>Does: a kernel for the product, and later others, over the <code>double[]</code> stores. <code>Matrix.mul</code> calls it where both operands are unboxed stores, or views that answer theirs (fork 7). The Fortress body stays for every other case and for walk. The kernel adds in the leaf’s order, so both paths give the same values.</li>
+<li>Touches: a kernel class under <code>nativeHelpers/</code>; <code>Matrix.mul</code> in <code>FortressLibrary.fss</code>, bound with <code>builtinPrimitive</code>; the views’ protocol (fork 7); walk’s side of the binding.</li>
+<li>Cost: “a rung for each family of operations”, by the plan. The speed roadmap, the record’s plan of stages toward a fast step, makes this kernel with the views and walk’s side its stage 2: 3 or 4 rungs.</li>
+<li>Measured, slice 3, with the product as one Java loop: against F1, 9.1 ms (68 %) faster for C4 and 7.1 ms (55 %) for C5 at one thread; 12.3 and 8.4 ms (73 % and 58 %) at four threads. All 20 pairs had one sign. The step fell to 4.4 ms for C4 and 5.3 ms for C5. In slice H’s rounds it was 4.8 ms (C4) and 3.5 ms (C5) faster than 2d’s measured part.</li>
+<li>Reach: the product’s kernel, not Fortress code. Adam, the row lift and the programs’ own code keep their boxes. The row lift is a function applied to each row of a matrix, as C4’s <code>rows(rmsn, x)</code>. After the kernel, the product is 4 to 9 % of the step. Adam takes 31 to 34 %, the row lift 14 to 28 %, and C4’s subarray assignments 20 %. A subarray assignment writes a block of a larger array, as <code>(row(out, i))[:] := f(row(m, i))</code>.</li>
+<li>The team wrote the product in Fortress. The prelude’s unboxed <code>ZZ32Vector</code> has Fortress loops for its operators, so whole-array natives are not the team’s precedent.</li>
+</ul></li>
+<li><strong>2c. The code generator by static type.</strong>
+<ul>
+<li>Does: slice 2’s rules first. Rule G keeps a JVM <code>double</code> for each expression whose static type is <code>RR64</code>, inside one method. Rule M puts a mutable local that nothing captures in a JVM local, in place of its cell. Rule Z gives a local function’s <code>ZZ32</code> parameters JVM <code>int</code>s. Then numbers unboxed across descriptors: parameters and results, dispatch methods, closures, fields, cells, tasks and tuples. Then the other number types and <code>Boolean</code>.</li>
+<li>Touches: <code>CodeGen.java</code>, <code>VarCodeGen.java</code>, <code>FreeVariables.java</code> and the task classes; <code>NamingCzar.java</code>, <code>OverloadSet.java</code>, <code>ManglingMethodVisitor.java</code>; <code>Unbox.java</code> as the table; the loader’s made arrow, tuple and closure classes; <code>Instantiater.java</code>, <code>MethodInstantiater.java</code>; <code>MutableFValue.java</code>. Walk: nothing.</li>
+<li>Cost: 7 to 10 rungs, by the plan.</li>
+<li>Reach: code whose static type is a number type, the programs’ own included. Not the library’s code typed <code>T</code>.</li>
+<li>Measured, slice 2, on the product written once more at <code>RR64</code>, timed alone over three rounds: 0.68 ms, then 0.56 ms with G (18 %, every round), 0.49 ms with G and M, and 0.42 ms with G and Z. On the step, G’s gain was within the spread. The written product reached only 5 of C4’s 47 products a step and 7 of C5’s 23, since every other one has a view as an operand. Where the text is written at <code>RR64</code>, C2 already removed the boxes of the reads and products inside one method. Z also reaches the generic <code>mul</code>: 6 % for C4 and 15 % for C5 on top of G, every round.</li>
+</ul></li>
+<li><strong>2d. Both layers, one table.</strong>
+<ul>
+<li>Does: the class loader puts bare <code>double</code>s in code made at a number type, and the code generator in code typed at one. Both read one table of forms, the role of the team’s <code>Unbox.java</code>. Then descriptors that carry a <code>double</code> or an <code>int</code>, in both layers.</li>
+<li>Touches: the files of 2c; the loader’s hook in <code>InstantiatingClassloader.java</code>; <code>Instantiater.java</code> and <code>MethodInstantiater.java</code>, for a <code>T</code> whose values are <code>double</code>s; a pass beside the loader.</li>
+<li>Cost: 12 to 16 rungs by the plan, which counts 1g’s layout. With 1a in its place, about 10 to 13, by the review’s estimate.</li>
+<li>Measured, slice H’s pass U, run as the loader makes each class of <code>mul</code> at <code>T</code> = <code>RR64</code>. Its rule a replaces the generic <code>+</code>, <code>-</code> and juxtaposition by <code>RR64</code>’s own <code>double</code> helpers. Rule c puts the method’s own cells in JVM locals. Rule r reads and writes a library matrix’s <code>double[]</code> directly, behind a type test. Rule p removes a box made and opened apart. With Z and p, against F1: 4.5 ms (33 %) faster for C4 and 4.0 ms (30 %) for C5, every round of three, to 9.0 and 9.2 ms. Rules a and c with no <code>double[]</code> store: 13 % and 6 % off F1, every round. The pass is 665 lines of scratch Java.</li>
+<li>Risk: one template then has made forms that differ in more than names. A defect can show at one instantiation alone, so each generic’s tests must run at a number type and at an object type.</li>
+</ul></li>
+<li><strong>2e. 2d, with 2b’s product kernel beside it.</strong>
+<ul>
+<li>Does: the kernel takes the library products whose operands it can read. The two layers unbox the rest, the programs’ code included.</li>
+<li>Touches: the files of 2d and of 2b.</li>
+<li>Cost: 2d’s and 2b’s rungs together.</li>
+<li>Measured: each part apart, not both together. With the kernel in place, U’s gain, which is on the product, mostly goes: U over every library class at <code>RR64</code> gained nothing beyond the spread at one thread.</li>
+</ul></li>
+</ul>
+
+<h3>How they weigh</h3>
+<ul>
+<li><strong>Your goal.</strong> Your decisions ask for unboxed numbers in the language, and your words of 8 November ask it of all numerical code. 2d and 2e give it to all code. 2c gives it to code typed at a number type, not to the library’s generic code. 2a and 2b give it only to the sites and kernels written for them.</li>
+<li><strong>The team.</strong> Its sources point to 2d. The specification’s future work and <code>Unbox.java</code> hold one notion of an unboxed type, for a local, a field and an array element. The code generator’s comment “when we unbox, this will be type-dependent” puts the work there. Christine Flood’s optimizer of 2010 and 2011 is a pass over bytecode. U is her kind of pass, run as the loader makes each class, where <code>T</code> has become <code>RR64</code>. A pass over the saved jar never sees that code. Her code does not run on today’s class files, so U starts from ASM, as slice H did.</li>
+<li><strong>Reach.</strong> 2c alone does not reach the library’s generic code, where slice H found the boxes that C2 cannot remove. 2d is the one option whose rules reach both the library’s code typed <code>T</code> and the programs’ own.</li>
+<li><strong>Gain per rung.</strong> 2b buys most now: 55 to 73 % off F1 for 3 or 4 rungs, against 30 to 33 % for 2d’s part inside one method. After 2b, what is left of the step is Adam, the row lift, the subarray assignments and the indices: code that only 2d, with descriptors, reaches.</li>
+<li><strong>Toward the goal.</strong> 2b leaves the step about 30 to 55 times Java’s, and 2d’s measured part about 65 to 85 times. Only 2d built for real aims at the bound of the library’s shape, about 0.15 to 0.65 ms a step.</li>
+</ul>
+<div class="sources"><span class="label">References</span>
+<ol type="1">
+<li>The review: <a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/array-design-decisions-2026-12-12.md">array-design-decisions-2026-12-12.md</a>, section 3.</li>
+<li>The leaf’s line and the boxes left at it: <a href="https://github.com/palimondo/fortress/blob/main/explorations/perf-probes/unboxing-sliceH/REPORT.md">slice H’s report</a>, section 6; the 374 and 783 bytes and C2’s log: the same report, sections 2 and 7.</li>
+<li>Adam: <a href="https://github.com/palimondo/fortress/blob/main/explorations/run-c4/src/MicroGptFlat.fss#L82-L87">MicroGptFlat.fss</a>, lines 82 to 87; the row lift and a subarray assignment: <a href="https://github.com/palimondo/fortress/blob/main/explorations/run-c4/src/FlatArrays.fss#L134-L138">FlatArrays.fss</a>, lines 134 to 138.</li>
+<li>2a: <a href="https://github.com/palimondo/fortress/blob/main/explorations/perf-probes/unboxed-store/REPORT.md">the store probe’s report</a>, sections 1 and 4; <a href="https://github.com/palimondo/fortress/blob/main/explorations/perf-probes/unboxing-slice2/REPORT.md">slice 2’s report</a>, section 1; <a href="https://github.com/palimondo/fortress/blob/main/explorations/perf-probes/unboxing-slice3/REPORT.md">slice 3’s report</a>, section 1.</li>
+<li>2b: slice 3’s report, sections 1, 2 and 7; slice H’s report, section 1; <a href="https://github.com/palimondo/fortress/blob/main/explorations/perf-probes/unboxing-plan/PLAN.md">the unboxing plan</a>, section 4; <a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/speed-roadmap-2026-11-20.md">speed-roadmap-2026-11-20.md</a>, section 5, stage 2; not the team’s precedent: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/array-design.md">array-design.md</a>, section 4(b).</li>
+<li>2c: slice 2’s report, sections 1, 2 and 5; the plan, section 3.</li>
+<li>2d: slice H’s report, sections 1, 3 and 11; the plan, section 6.</li>
+<li>2e: slice H’s report, section 1, “table all”.</li>
+<li>The team: <a href="https://github.com/palimondo/fortress/blob/main/Specification/appendices/future.tex#L29-L44">future.tex</a>, lines 29 to 44; <a href="https://github.com/palimondo/fortress/blob/main/ProjectFortress/src/com/sun/fortress/compiler/optimization/Unbox.java">Unbox.java</a>; <a href="https://github.com/palimondo/fortress/blob/main/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java#L6045">CodeGen.java</a>, line 6045; Flood’s <code>compiler/asmbytecodeoptimizer/</code>, first in <code>b54ba0abbd</code>, and why it does not run today: slice H’s report, section 3.</li>
+<li>Your decisions: POSITIONS P-17 and P-84; your words of 8 November: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/POSITIONS-history.md">POSITIONS-history.md</a>, P-84, the block of 2026-11-08 02:17Z. The bound: FACTS F-356.</li>
+</ol>
+</div>
+</section>
+
+<section id="s23" class="part">
+<h2><span class="num">23</span>Fork 3: the store’s semantics</h2>
+
+<h3>The case: the boxed store’s three rules</h3>
+<p>The library’s <code>PrimitiveArray</code> writes an element first with <code>init0</code>, and later with <code>put</code>:</p>
+<pre><code>init00(i:ZZ32, v:T):Boolean = mem.init(i, v)
+(* We used to validate the result of init00, but that doesn't work if
+   the ith element was initialized as part of a failed transaction. *)
+init0(i:ZZ32, v:T):() = do _ = init00(i,v); () end</code></pre>
+<p>Below it, the boxed Java store keeps three rules:</p>
+<ul>
+<li>It takes part in transactions, element by element. Inside an <code>atomic</code> block, each read and write of an element is tracked, keyed by the array and the index.</li>
+<li>A second initialisation of an element keeps the first value.</li>
+<li>A read of an element that holds nothing raises an error.</li>
+</ul>
+<p>Every prototype <code>double[]</code> store dropped all three.</p>
+<p>A transaction check is the store asking, at a read or a write, whether the running task is inside an <code>atomic</code> block. Inside one, the access goes through the transaction. Outside, it is a volatile access: a Java memory access that every thread sees in program order, dearer than a plain one.</p>
+
+<h3>What the fork decides</h3>
+<p>Three things about the <code>double[]</code> store: where it asks for the transaction, what a second initialisation does, and what a read of an element never written does.</p>
+<p>One part is settled. An array of unboxed numbers takes part in transactions: the triage of 8 December settled it, since every number type’s array is to be unboxed, so a compiled <code>atomic</code> write into any array needs that keying. Both placements below need transaction slots over a <code>double[]</code>, which compare a <code>double</code> by its bits. The runtime’s <code>Transaction.java</code> lacks them: its slots take an <code>Object[]</code>. They are one rung, in the plan’s list for slice 3.</p>
+
+<h3>The options: where the transaction is asked</h3>
+<ul>
+<li><strong>3a. At each access</strong>, as the boxed store does.
+<ul>
+<li>Does: each read and write asks, then makes a volatile access or goes through the transaction.</li>
+<li>Touches: the new store class only.</li>
+<li>Cost: no rung beyond the slots. Its price as it runs: slice 3 set plain access (Lp) against the boxed store’s volatile access with the check at each access (Lv), with the same boxes. Plain access was 1.97 ms (14 %) faster for C4 and 1.45 ms (11 %) for C5 at one thread, every pair of one sign. At four threads, 8 % for C4 in four of five rounds, and within the spread for C5. The record does not split that price between the volatile access and the check.</li>
+</ul></li>
+<li><strong>3b. Once per method that opens no <code>atomic</code> block.</strong>
+<ul>
+<li>Does: such a method asks once. Outside a transaction its accesses are then plain; inside one they go through the slots. A task’s transaction does not change inside such a method, so every access still takes part. The review found this by reading the code; it did not trace it.</li>
+<li>Touches: U’s pass or the code generator, inside 2d. Slice 3’s kernel already asked once per product in this way.</li>
+<li>Cost: no rung of its own, inside 2d, by the review’s estimate. Its gain lies between nothing and Lp’s 11 to 14 %.</li>
+<li>Not settled in the record: whether plain access meets the specification’s memory model.</li>
+</ul></li>
+</ul>
+
+<h3>The options: a second initialisation</h3>
+<p>The specification makes “at most once” the programmer’s duty. Its footnote says that the implementation of its day signalled a fatal error. The team’s <code>PrimitiveArray</code> stopped checking, as its comment above says.</p>
+<ul>
+<li><strong>3c. The second write wins</strong>, as Maessen’s unboxed store of 2008 does.
+<ul>
+<li>Does: a second <code>init</code> writes over the first value.</li>
+<li>Touches: the store only.</li>
+<li>Cost: none. An array of numbers then differs from an array of objects, on a program that breaks the rule. The record already holds that difference.</li>
+</ul></li>
+<li><strong>3d. The first value kept, by a written bit per element</strong> beside the <code>double[]</code>.
+<ul>
+<li>Does: the bit is set and tested only at initialisation, and tracked in transactions, as the boxed store’s empty slot is.</li>
+<li>Touches: the store and its transaction slots.</li>
+<li>Cost: about one rung, by the review’s estimate. Its cost at initialisation is not measured.</li>
+</ul></li>
+</ul>
+
+<h3>The options: an element never written</h3>
+<ul>
+<li><strong>3e. It reads zero</strong>, as Java’s arrays and Maessen’s store do.
+<ul>
+<li>Does: a program that breaks the rule reads <code>0.0</code> where an array of objects raises.</li>
+<li>Touches: nothing beyond the store.</li>
+<li>Cost: none.</li>
+</ul></li>
+<li><strong>3f. It raises, by the written bit</strong>, tested at each read.
+<ul>
+<li>Does: one more load and test on every read of the hot path. Not measured.</li>
+<li>Touches: the store’s read.</li>
+<li>Cost: with 3d, about one rung for both, by the review’s estimate.</li>
+</ul></li>
+</ul>
+
+<h3>How they weigh</h3>
+<ul>
+<li>Transactions are settled. 3a and 3b differ in price, and 3b keeps the settled answer at less of it.</li>
+<li>3c to 3f change only what a program sees that breaks the specification’s own rule. The specification puts that rule on the programmer. The team’s unboxed store took 3c and 3e.</li>
+<li>3d and 3f keep arrays of numbers like arrays of objects, at a cost that 3f puts on every read.</li>
+</ul>
+<div class="sources"><span class="label">References</span>
+<ol type="1">
+<li>The review: <a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/array-design-decisions-2026-12-12.md">array-design-decisions-2026-12-12.md</a>, section 4.</li>
+<li>The boxed store’s rules: <a href="https://github.com/palimondo/fortress/blob/main/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FortressArrayStore.java#L12-L19">FortressArrayStore.java</a>, lines 12 to 19; <code>init0</code>: <a href="https://github.com/palimondo/fortress/blob/main/ProjectFortress/LibraryBuiltin/NativeArray.fss#L21-L24">NativeArray.fss</a>, lines 21 to 24.</li>
+<li>Transactions settled: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/review-queue.md">review-queue.md</a>, item 509; POSITIONS P-169; <a href="https://github.com/palimondo/fortress/blob/main/Specification/basic/expressions/atomic.tex">atomic.tex</a>. The slots over <code>Object[]</code>: <a href="https://github.com/palimondo/fortress/blob/main/ProjectFortress/src/com/sun/fortress/runtimeSystem/Transaction.java#L216">Transaction.java</a>, lines 216 and 292; one rung: <a href="https://github.com/palimondo/fortress/blob/main/explorations/perf-probes/unboxing-plan/PLAN.md">the unboxing plan</a>, section 4.</li>
+<li>The price of the check: <a href="https://github.com/palimondo/fortress/blob/main/explorations/perf-probes/unboxing-slice3/REPORT.md">slice 3’s report</a>, section 1, “the store’s semantics”.</li>
+<li>At most once: <a href="https://github.com/palimondo/fortress/blob/main/Specification/advanced/parallelism-locality/arrays-distributed.tex#L71">arrays-distributed.tex</a>, line 71; the difference already on record: gap ledger row 466.</li>
+<li>Maessen’s store: <a href="https://github.com/palimondo/fortress/blob/main/ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/PrimImmutableRR64Array.java">PrimImmutableRR64Array.java</a>.</li>
+</ol>
+</div>
+</section>
+
+<section id="s24" class="part">
+<h2><span class="num">24</span>Fork 4: walk’s store for <code>RR64</code> arrays</h2>
+
+<h3>The case: one Fortress name, two Java bodies</h3>
+<p>The library binds a Fortress function to Java code with <code>builtinPrimitive</code>. The store probe bound the maker of the <code>double[]</code> store so:</p>
+<pre><code>__makeRR64ElementStore(n: ZZ32): JavaArrayStore =
+    builtinPrimitive("com.sun.fortress.nativeHelpers.arrayOps.makeRR64Elements")</code></pre>
+<p>Walk runs the same library text. So under 1a, walk runs the same witness <code>typecase</code> and calls this name. Walk answers each such name with its own Java code, apart from the compiled path’s. In the prototypes, walk answered with its boxed store, <code>AtomicArray</code>.</p>
+
+<h3>What the fork decides</h3>
+<p>Which store walk gives an <code>RR64</code> array: its boxed store, or a <code>double[]</code> store of its own that keeps fork 3’s rules. Your rule makes a difference between the two paths a defect to fix. Walk’s speed does not count, by your rule; the point is that both paths do the same.</p>
+
+<h3>The options</h3>
+<ul>
+<li><strong>4a. Walk answers with its boxed <code>AtomicArray</code>.</strong>
+<ul>
+<li>Does: walk’s arrays stay as they are.</li>
+<li>Touches: one operation in walk’s <code>ArrayOps.java</code>.</li>
+<li>Cost: the review counts no rung of its own for it.</li>
+<li>Under 3c or 3e, walk and the compiled path then differ on a program that breaks the specification’s rule.</li>
+</ul></li>
+<li><strong>4b. Walk answers with its own <code>double[]</code> store.</strong>
+<ul>
+<li>Does: walk’s <code>double[]</code> store gains <code>put</code>, the generic names, fork 3’s rules, and walk’s own transaction tracking, since walk’s array writes stay inside walk’s transactions.</li>
+<li>Touches: <code>interpreter/glue/prim/JavaRR64ArrayStoreObject.java</code> and walk’s <code>ArrayOps.java</code>.</li>
+<li>Cost: about 1 to 2 rungs, by the review’s estimate.</li>
+</ul></li>
+</ul>
+
+<h3>How they weigh</h3>
+<ul>
+<li>4a costs least, and leaves a difference only where a program breaks a rule.</li>
+<li>4b costs walk’s rungs, and leaves no difference.</li>
+<li>Under 3d and 3f, 4a leaves none either: walk’s boxed store already keeps the first value and raises at an unwritten read.</li>
+</ul>
+<div class="sources"><span class="label">References</span>
+<ol type="1">
+<li>The review: <a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/array-design-decisions-2026-12-12.md">array-design-decisions-2026-12-12.md</a>, section 5.</li>
+<li>The binding: <a href="https://github.com/palimondo/fortress/blob/main/explorations/perf-probes/unboxed-store/store.patch">store.patch</a>; walk’s answer in the prototypes: <a href="https://github.com/palimondo/fortress/blob/main/explorations/perf-probes/unboxed-store/REPORT.md">the store probe’s report</a>, section 2; FACTS F-333.</li>
+<li>Walk’s code: <a href="https://github.com/palimondo/fortress/blob/main/ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/ArrayOps.java">ArrayOps.java</a>; <a href="https://github.com/palimondo/fortress/blob/main/ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/JavaRR64ArrayStoreObject.java">JavaRR64ArrayStoreObject.java</a>.</li>
+<li>Your rules: a difference between the paths is a defect, POSITIONS P-180; walk’s speed, P-29; walk’s array writes inside walk’s transactions, P-169; <code>builtinPrimitive</code>, P-58.</li>
+</ol>
+</div>
+</section>
+
+<section id="s25" class="part">
+<h2><span class="num">25</span>Fork 5: the order of A and B</h2>
+
+<h3>The case: the read that needs both</h3>
+<pre><code>get(i:ZZ32):T = cast[\T\](mem.get(i))</code></pre>
+<p>This is <code>PrimitiveArray</code>’s read. With a <code>double[]</code> store and no B, <code>mem.get(i)</code> makes a new box at each read: that is the slowdown of A alone. B’s read rule, slice H’s rule r, reads the <code>double</code> straight out of the store, with no box. It needs A’s store to read from. B’s other rules, for the arithmetic and the cells, need no store.</p>
+
+<h3>What the fork decides</h3>
+<p>Which comes first, and so what each rung is measured against. By the plan’s rule for batches, a rung cannot build on another rung of its own batch. So work that needs the store lands in the store’s rung, or in a later batch. The review counts no rung for an order: an order sets the sequence of the rungs of forks 1 and 2.</p>
+
+<h3>The options</h3>
+<ul>
+<li><strong>5a. A first, alone; B after.</strong>
+<ul>
+<li>Does: lands the store with no gain: 17 to 21 % slower on the store probe’s base, up to 9 % slower on F1. Each later rung of B is measured against the slower store.</li>
+<li>Touches: the files of 1a or 1g first, then those of 2.</li>
+<li>Cost: the rungs of forks 1 and 2, in that order.</li>
+</ul></li>
+<li><strong>5b. B’s parts that need no store first, then A with B’s reads.</strong>
+<ul>
+<li>Does: first the loader’s hook with U’s arithmetic rule a, its cell rule c and rule p, and the code generator’s rules Z and M. Then A with U’s read rule, in one rung or in the next batch. Each step lands a gain.</li>
+<li>Measured: rules a and c with no <code>double[]</code> store took 13 % (C4) and 6 % (C5) off F1, every round of slice H. Z gained on top of U in every round.</li>
+<li>Touches and cost: those of forks 1 and 2, in this order.</li>
+</ul></li>
+<li><strong>5c. A with the product’s kernel first (2b), then 2d’s rules.</strong>
+<ul>
+<li>Does: the store never lands alone, and the largest measured gain comes first: 55 to 73 % off F1, measured by slice 3 on 1g’s field. On 1a’s store it was not run; the review infers that it gives the same.</li>
+<li>Touches and cost: those of forks 1 and 2, in this order.</li>
+</ul></li>
+<li><strong>5d. A and the whole of B in one batch.</strong>
+<ul>
+<li>Does: where B’s reads build on A’s store, this is 5b or 5c packed into fewer batches, with the part that needs the store in A’s rung.</li>
+<li>Touches and cost: the same rungs, in fewer batches.</li>
+</ul></li>
+</ul>
+
+<h3>How they weigh</h3>
+<ul>
+<li>5a is the one order that lands a measured slowdown.</li>
+<li>5b fits 2d alone, and 5c fits 2e. Both measure each step as it lands.</li>
+</ul>
+<div class="sources"><span class="label">References</span>
+<ol type="1">
+<li>The review: <a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/array-design-decisions-2026-12-12.md">array-design-decisions-2026-12-12.md</a>, section 6.</li>
+<li>The read: <a href="https://github.com/palimondo/fortress/blob/main/ProjectFortress/LibraryBuiltin/NativeArray.fss#L18">NativeArray.fss</a>, line 18; rule r: <a href="https://github.com/palimondo/fortress/blob/main/explorations/perf-probes/unboxing-sliceH/REPORT.md">slice H’s report</a>, sections 3 and 6.</li>
+<li>The rule for batches: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/PLAN.md">PLAN.md</a>, “The principle for the batches”.</li>
+<li>The figures: <a href="https://github.com/palimondo/fortress/blob/main/explorations/perf-probes/unboxed-store/REPORT.md">the store probe’s report</a>, section 4; slice H’s report, section 1, “Uac”; <a href="https://github.com/palimondo/fortress/blob/main/explorations/perf-probes/unboxing-slice3/REPORT.md">slice 3’s report</a>, section 1.</li>
+</ol>
+</div>
+</section>
+
+<section id="s26" class="part">
+<h2><span class="num">26</span>Fork 6: when the work happens</h2>
+
+<h3>The case: the line that climb batch 41 compiles</h3>
+<pre><code>run(): () = Gpt[\16, 16, 4, 4, 27\]().train[\1\]()</code></pre>
+<p>This is C4’s last line: the model’s sizes, written once, as the static parameters of one generic object. Climb batch 41 aims to compile and run C4, C5 and the APL program on the one library, with 7 of 7 quick checks each. It compiles them under the selection: the compile command’s reading of the one library, with <code>FORTRESS_LIBRARY=one</code>, beside the compiler’s prelude. The prelude is the compiler’s own three library files, which the switch-over deletes last.</p>
+
+<h3>What the fork decides</h3>
+<p>When the array work starts, against your order of phases:</p>
+<ul>
+<li>Phase 4 is the switch-over: microGPT’s slice first under the one library, and the move of the compiled tests and the prelude’s deletion last.</li>
+<li>Phase 5 is microGPT compiled: its static types, the array design and the code generator’s open gaps.</li>
+<li>Phase 6 is microGPT fast.</li>
+<li>Your phases also let code-generator work go on beside that order, under either library.</li>
+</ul>
+<p>Your rule on A and B brings them back after the switch-over. That rule was written when the switch-over was one step before phase 5. Since then it is settled that the compiled tests’ move and the prelude’s deletion come after microGPT compiles.</p>
+
+<h3>The options</h3>
+<ul>
+<li><strong>6a. After the prelude’s deletion</strong>, your rule as written.
+<ul>
+<li>Does: the names work, the move of the tests and the deletion come before any array work. The names work is the step that makes the one library the compiled path’s own by default.</li>
+<li>Touches: nothing new; it sets when forks 1 to 5 and 7 are built.</li>
+<li>Cost: 2 to 5 batches before any array rung, by the record’s estimate. Each array rung then serves one library.</li>
+</ul></li>
+<li><strong>6b. On the one library under the selection, after climb batch 41 lands and before the names work.</strong>
+<ul>
+<li>Does: reads “after the switch-over” as “once the compiled path runs microGPT on the one library”. Your phases list the array design in phase 5, which comes before the deletion.</li>
+<li>Touches: the prelude’s compiled tests, which each array rung keeps passing until the deletion, since one build serves both libraries.</li>
+<li>Cost: that extra check in each array rung. Nothing in A or B rests on the prelude: every probe ran under the selection, so the review infers it.</li>
+</ul></li>
+<li><strong>6c. Split: B’s compiled-path work now, A after the switch-over.</strong>
+<ul>
+<li>Does: U, Z and M are code-generator work, which your phases let go on beside the order. A’s store waits, and with it every gain that needs the store: U’s reads and the kernel.</li>
+<li>Touches: the files of fork 2 now, those of fork 1 later.</li>
+<li>Cost: no rung of its own. The largest gains wait for the names work.</li>
+</ul></li>
+</ul>
+
+<h3>How they weigh</h3>
+<ul>
+<li>6a delays a fast microGPT by the names work, for no reason that the probes found.</li>
+<li>6b keeps your list of phases, and reads your rule’s words anew. That reading is yours to make.</li>
+<li>6c keeps your rule’s words for A, and holds back the largest gains until after the names work.</li>
+</ul>
+<div class="sources"><span class="label">References</span>
+<ol type="1">
+<li>The review: <a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/array-design-decisions-2026-12-12.md">array-design-decisions-2026-12-12.md</a>, section 7.</li>
+<li>C4’s last line: <a href="https://github.com/palimondo/fortress/blob/main/explorations/run-c4/src/MicroGptFlat.fss#L91">MicroGptFlat.fss</a>, line 91; climb batch 41’s target and the selection: the review, sections 0 and 7; POSITIONS P-186; FACTS F-381.</li>
+<li>Your phases and rules: POSITIONS P-33, P-37 and P-85; the tests’ move and the deletion: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/review-queue.md">review-queue.md</a>, items 633 and 634.</li>
+<li>The names work: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/PLAN.md">PLAN.md</a>, phase 4, step 4; the 2 to 5 batches: <a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/arrays-timing-2026-12-07.md">arrays-timing-2026-12-07.md</a>, section 3.</li>
+</ol>
+</div>
+</section>
+
+<section id="s27" class="part">
+<h2><span class="num">27</span>Fork 7: how the product reaches the programs’ views</h2>
+
+<h3>The case: C4’s weights, read through views</h3>
+<p>C4 keeps all its weights in one vector <code>p</code> of 4.2K numbers, and reads each weight matrix through a view. A view is an object of the program’s own vocabulary that extends <code>Matrix</code> and reads another array’s elements:</p>
+<pre><code>object PView[\nat r, nat c\](base: Array[\RR64,ZZ32\], off: ZZ32) extends Matrix[\RR64,r,c\]
+    get(ij: (ZZ32,ZZ32)): RR64 = do (i, j) = ij; base.get(off + i c + j) end
+    ...
+    next[\nat r', nat c'\](): PView[\r',c'\] = PView[\r',c'\](base, off + r c)
+end</code></pre>
+<p>The step cuts <code>p</code> into nine views, each starting where the last one stops:</p>
+<pre><code>wte = view[\vocabSize,nEmbd\](p); wpe = wte.next[\blockSize,nEmbd\](); lm = wpe.next[\vocabSize,nEmbd\]()
+wq = lm.next[\nEmbd,nEmbd\](); wk = wq.next[\nEmbd,nEmbd\](); ...</code></pre>
+<p>Then <code>x1 wq^T</code> multiplies by a view, transposed. A view’s element <code>[i, j]</code> sits in the store at <code>off + i c + j</code>. That has three parts:</p>
+<ul>
+<li>the <strong>offset</strong>, <code>off</code>: where the view’s element <code>[0, 0]</code> sits in the store;</li>
+<li>the <strong>row stride</strong>, <code>c</code>: how far apart, in the store, two elements one row apart are;</li>
+<li>the <strong>column stride</strong>, 1: how far apart two neighbours in a row are.</li>
+</ul>
+<p>A plain library matrix reads its own store at <code>i s1 + j</code>: offset 0, row stride <code>s1</code>, column stride 1. A transposed matrix swaps the two strides. So a store, an offset and two strides describe both.</p>
+<figure class="fig">
+<svg viewBox="0 0 372 304" role="img" aria-labelledby="figV-t figV-d" xmlns="http://www.w3.org/2000/svg">
+<title id="figV-t">A view of the weights beside a plain matrix</title>
+<desc id="figV-d">Top: C4’s parameters p as one long store, indices 0 to 4191, cut into nine weight matrices: wte, wpe, lm, wq, wk, wv, wo, f1 and f2. The segment wq, from index 1120, is marked, and dashed lines open it out below into a 16 by 16 grid: wq, a view into p, with offset 1120, row stride 16 and column stride 1; its element [2,3] sits at 1120 + 32 + 3 = 1155, marked in the grid and on the store. Beside it, a plain 16 by 16 matrix with its own store, offset 0, row stride 16 and column stride 1; its element [2,3] sits at 0 + 32 + 3 = 35.</desc>
+<text class="t1" x="6" y="14">C4’s parameters p: one store, indices 0 to 4191</text>
+<text class="t2" x="6" y="30">0</text>
+<text class="t2" x="102.18" y="30" text-anchor="middle">1120</text>
+<text class="t2" x="366" y="30" text-anchor="end">4191</text>
+<rect class="bx" x="6" y="35" width="37.1" height="22"/>
+<rect class="bx" x="43.1" y="35" width="21.98" height="22"/>
+<rect class="bx" x="65.08" y="35" width="37.1" height="22"/>
+<rect class="hl" x="102.18" y="35" width="21.98" height="22"/>
+<rect class="bx" x="124.17" y="35" width="21.98" height="22"/>
+<rect class="bx" x="146.15" y="35" width="21.98" height="22"/>
+<rect class="bx" x="168.14" y="35" width="21.98" height="22"/>
+<rect class="bx" x="190.12" y="35" width="87.94" height="22"/>
+<rect class="bx" x="278.06" y="35" width="87.94" height="22"/>
+<text class="t2" x="24.55" y="50" text-anchor="middle">wte</text>
+<text class="t2" x="54.09" y="50" text-anchor="middle">wpe</text>
+<text class="t2" x="83.63" y="50" text-anchor="middle">lm</text>
+<text class="t2" x="113.18" y="50" text-anchor="middle">wq</text>
+<text class="t2" x="135.16" y="50" text-anchor="middle">wk</text>
+<text class="t2" x="157.15" y="50" text-anchor="middle">wv</text>
+<text class="t2" x="179.13" y="50" text-anchor="middle">wo</text>
+<text class="t2" x="234.09" y="50" text-anchor="middle">f1</text>
+<text class="t2" x="322.03" y="50" text-anchor="middle">f2</text>
+<path class="ar" d="M105.19 32 V41 M105.19 52 V60"/>
+<path class="zl" d="M102.18 57 L14 108 M124.17 57 L126 108"/>
+<rect class="bx" x="14" y="108" width="112" height="112"/>
+<rect class="bar-f" x="35" y="122" width="7" height="7"/>
+<path class="gl" d="M14 115H126M21 108V220M14 122H126M28 108V220M14 129H126M35 108V220M14 136H126M42 108V220M14 143H126M49 108V220M14 150H126M56 108V220M14 157H126M63 108V220M14 164H126M70 108V220M14 171H126M77 108V220M14 178H126M84 108V220M14 185H126M91 108V220M14 192H126M98 108V220M14 199H126M105 108V220M14 206H126M112 108V220M14 213H126M119 108V220"/>
+<rect class="gb" x="14" y="108" width="112" height="112"/>
+<rect class="bx" x="203" y="108" width="112" height="112"/>
+<rect class="bar-f" x="224" y="122" width="7" height="7"/>
+<path class="gl" d="M203 115H315M210 108V220M203 122H315M217 108V220M203 129H315M224 108V220M203 136H315M231 108V220M203 143H315M238 108V220M203 150H315M245 108V220M203 157H315M252 108V220M203 164H315M259 108V220M203 171H315M266 108V220M203 178H315M273 108V220M203 185H315M280 108V220M203 192H315M287 108V220M203 199H315M294 108V220M203 206H315M301 108V220M203 213H315M308 108V220"/>
+<rect class="gb" x="203" y="108" width="112" height="112"/>
+<text class="t1" x="14" y="238">wq: a view into p</text>
+<text class="t2" x="14" y="254">store: p, shared</text>
+<text class="t2" x="14" y="268">offset 1120</text>
+<text class="t2" x="14" y="282">strides: row 16, column 1</text>
+<text class="t2" x="14" y="296">[2,3] at 1120+32+3 = 1155</text>
+<text class="t1" x="203" y="238">a plain 16 × 16 matrix</text>
+<text class="t2" x="203" y="254">store: its own</text>
+<text class="t2" x="203" y="268">offset 0</text>
+<text class="t2" x="203" y="282">strides: row 16, column 1</text>
+<text class="t2" x="203" y="296">[2,3] at 0+32+3 = 35</text>
+</svg>
+<figcaption>The weights <code>wq</code> as a view into <code>p</code>, beside a plain 16 × 16 matrix. Both find element <code>[2, 3]</code> at the offset + 2 × 16 + 3. They differ only in their store and their offset. <code>wq^T</code> reads the same numbers with the strides swapped: row stride 1, column stride 16.</figcaption>
+</figure>
+
+<h3>What the fork decides</h3>
+<p>How the unboxed product reads a program’s views. No library text can name C4’s <code>PView</code> or C5’s <code>Window</code>. So U’s read rule keeps their <code>get</code> call and its box. Slice 3’s kernel gathered their elements through <code>get</code>, a box each, once a product.</p>
+<ul>
+<li>In C4, 39 % of the reads inside the product’s closures go through a program’s view: 194K of 497K reads a step. In C5, 28 %: 123K of 438K. Slice H counted them over 20 steps.</li>
+<li>Only 5 of C4’s 47 products a step, and 7 of C5’s 23, have two library matrices as operands. Every other one has a view or its transpose, by slice 2’s count.</li>
+<li>Left alone, a third of the product’s reads keep their boxes under every option of fork 2.</li>
+</ul>
+<p>Your notes of 15 November on C4’s layout stay open with no default. In your words: “when we start working on compiled arrays, we might have to reconsider some of this designs and explore alternatives that are split into several arrays”.</p>
+
+<h3>The options</h3>
+<ul>
+<li><strong>7a. A library protocol by which a matrix answers its store, offset and strides</strong>, a view included.
+<ul>
+<li>Does: the kernel and U’s read rule ask any matrix for these four things, and read its store directly, as in the picture.</li>
+<li>Touches: the library’s api, changed in the library’s own way. No model line.</li>
+<li>Cost: about 1 rung, by the review’s estimate. The speed roadmap counts it inside stage 2’s 3 or 4 rungs.</li>
+</ul></li>
+<li><strong>7b. The views made library matrices, or C4 split into nine sized matrices.</strong>
+<ul>
+<li>Does: answers your open question on C4’s layout.</li>
+<li>Touches: model or vocabulary lines, each shown to you as a diff.</li>
+<li>Cost: the review gives no estimate in rungs.</li>
+</ul></li>
+<li><strong>7c. The loader’s pass applied to the views’ own classes</strong>, which the loader makes at their sizes.
+<ul>
+<li>Does: the pass learns each view’s shape, by a table or a mark.</li>
+<li>Touches: the pass only. No library or model line.</li>
+<li>Cost: the review gives no estimate in rungs.</li>
+</ul></li>
+</ul>
+
+<h3>How they weigh</h3>
+<ul>
+<li>7a serves every view that a program writes, with no model line.</li>
+<li>7b answers your open question on C4’s layout, and changes the model.</li>
+<li>7c ties the pass to each program’s classes.</li>
+</ul>
+<div class="sources"><span class="label">References</span>
+<ol type="1">
+<li>The review: <a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/array-design-decisions-2026-12-12.md">array-design-decisions-2026-12-12.md</a>, section 8.</li>
+<li><code>PView</code> and <code>view</code>: <a href="https://github.com/palimondo/fortress/blob/main/explorations/run-c4/src/FlatArrays.fss#L53-L60">FlatArrays.fss</a>, lines 53 to 60; the nine views and <code>x1 wq^T</code>: <a href="https://github.com/palimondo/fortress/blob/main/explorations/run-c4/src/MicroGptFlat.fss#L45-L51">MicroGptFlat.fss</a>, lines 45 to 51; the 4,192 parameters: FACTS F-355 and F-357.</li>
+<li>The offsets in the picture, from those lines at C4’s sizes, 16, 16 and 27: <code>wte</code> at 0, <code>wpe</code> at 432, <code>lm</code> at 688, <code>wq</code> at 1120, <code>wk</code> at 1376, <code>wv</code> at 1632, <code>wo</code> at 1888, <code>f1</code> at 2144, <code>f2</code> at 3168.</li>
+<li>The plain matrix and its transpose: <a href="https://github.com/palimondo/fortress/blob/main/Library/FortressLibrary.fss#L3215-L3230">FortressLibrary.fss</a>, lines 3215 to 3230.</li>
+<li>The reads: <a href="https://github.com/palimondo/fortress/blob/main/explorations/perf-probes/unboxing-sliceH/REPORT.md">slice H’s report</a>, section 6, “The reach of r”; the products: <a href="https://github.com/palimondo/fortress/blob/main/explorations/perf-probes/unboxing-slice2/REPORT.md">slice 2’s report</a>, sections 1 and 2.</li>
+<li>Your notes: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/review-queue.md">review-queue.md</a>, item 626; a model line as a diff: POSITIONS P-87; an api change in the library’s way: P-27; stage 2: <a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/speed-roadmap-2026-11-20.md">speed-roadmap-2026-11-20.md</a>, section 5.</li>
+</ol>
+</div>
+</section>
+
+<section id="s28" class="part">
+<h2><span class="num">28</span>What reaches the goal, and how far each option gets</h2>
+
+<h3>Each option against Java’s step</h3>
+<p>At one thread, against the pure-Java step of 0.11 to 0.135 ms with Adam. The ratios are rough: the probes and the Java program ran on two machines.</p>
+<ul>
+<li>F1, about climb batch 41’s floor: 12.6 to 14.4 ms, about 95 to 130 times Java’s step. F1 with the whole product as one Fortress leaf: about 75 to 95 times.</li>
+<li>A alone, 1a or 1g: the floor, or up to 9 % slower.</li>
+<li>2a, the store’s Java code at the leaf: 3 to 8 % below the floor.</li>
+<li>2c on the product written at <code>RR64</code>: from within the spread of the floor to 7 % below it.</li>
+<li>2d’s part inside one method, U with Z and p: 9.0 and 9.2 ms, about 65 to 85 times.</li>
+<li>2b’s kernel for the product: 4.3 to 5.9 ms, about 30 to 55 times.</li>
+<li>The bound of a fully unboxed library shape: a Java model of the step in the library’s fork/join shape, with unboxed arrays and the product stopped at blocks of 16, runs 1.4 to 4.8 times as long as plain loops. That is about 0.15 to 0.65 ms a step, by inference.</li>
+</ul>
+
+<h3>What no option reaches yet</h3>
+<p>No measured option comes within ten times of Java’s step. What is left after the kernel is code whose numbers cross calls, closures and cells as boxes: Adam, the row lift, the subarray assignments and the indices. Only 2d with descriptors reaches it, and no probe built descriptors. The speed roadmap’s later stages, vector instructions, batches across cores and <code>float</code>, go past the scalar baseline and build on these.</p>
+<div class="sources"><span class="label">References</span>
+<ol type="1">
+<li>The review: <a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/array-design-decisions-2026-12-12.md">array-design-decisions-2026-12-12.md</a>, sections 1.4 and 9.</li>
+<li>The figures: <a href="https://github.com/palimondo/fortress/blob/main/explorations/perf-probes/unboxing-slice2/REPORT.md">slice 2’s report</a>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/perf-probes/unboxing-slice3/REPORT.md">slice 3’s report</a> and <a href="https://github.com/palimondo/fortress/blob/main/explorations/perf-probes/unboxing-sliceH/REPORT.md">slice H’s report</a>, each section 1; what is left after the kernel: slice 3’s report, section 7.</li>
+<li>The Java step: FACTS F-355 and F-488; the bound of the library’s shape: F-356; <a href="https://github.com/palimondo/fortress/blob/main/explorations/java-baseline/REPORT.md">java-baseline/REPORT.md</a>, section 6.</li>
+<li>The later stages: <a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/speed-roadmap-2026-11-20.md">speed-roadmap-2026-11-20.md</a>, sections 6 to 8.</li>
+</ol>
+</div>
+</section>
+
+<section id="s29" class="part">
+<h2><span class="num">29</span>The review’s recommendation</h2>
+<p><strong>This is the recommendation of the review and of the coordinator. It is not your decision: no answer of yours on these forks is on record.</strong></p>
+<ul>
+<li><strong>1a</strong>: the store chosen by the library’s witness <code>typecase</code> in <code>PrimitiveArray</code>, for every number type. It departs from your lean toward the loader for A, since the loader’s layout measured no speed of its own, and the loader pays in B.</li>
+<li><strong>2e</strong>: both layers for the language, the code generator and the loader’s pass, with the product’s kernel beside them.</li>
+<li><strong>3b, 3c and 3e</strong>: the transaction asked once per method; for a second write and an unwritten read, the way of the team’s own unboxed store.</li>
+<li><strong>4b</strong>: walk’s <code>RR64</code> arrays on walk’s own <code>double[]</code> store, so that both paths do the same.</li>
+<li><strong>5c</strong>: A with the kernel first, then 2d’s rules inside a method, then descriptors.</li>
+<li><strong>6b</strong>: on the one library, after climb batch 41 and before the names work.</li>
+<li><strong>7a</strong>: a library protocol by which any matrix, a view included, answers its store, offset and strides.</li>
+</ul>
+<p>These answers come to about 16 to 22 rungs in all: 1a 2 to 3, 2d 10 to 13, 2b 3 or 4 with the views’ protocol, and 4b 1 or 2. That is the review’s sum of its own estimates.</p>
+
+<h3>When each answer is needed</h3>
+<ul>
+<li>Climb batch 41 needs none of them.</li>
+<li>Fork 6’s answer is needed before any array rung.</li>
+<li>Forks 1, 3 and 5 are needed before the first array rung.</li>
+<li>Fork 2 is needed before B’s first rung.</li>
+<li>Forks 4 and 7 are needed before the rungs that touch walk’s store and the product’s reads.</li>
+</ul>
+<div class="sources"><span class="label">References</span>
+<ol type="1">
+<li>The review: <a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/array-design-decisions-2026-12-12.md">array-design-decisions-2026-12-12.md</a>, sections 9 and 10.</li>
+<li>Your lean: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/review-queue.md">review-queue.md</a>, item 320.</li>
 </ol>
 </div>
 </section>
