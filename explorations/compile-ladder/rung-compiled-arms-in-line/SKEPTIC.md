@@ -16,7 +16,7 @@ Head judged: `c349780da0` (the worker's two launches; the code is `182e188f7e`'s
    The probe's patch was applied at 01:36:37, after the test failed. The numeral test failed on the patch alone (01:38:45, `FAIL:  2 =/= 1; the coercion runs once for the arm's one numeral`) before the places were shared. The last edit of code is call `…DuLgze` (01:53:33), built by `…G8Xdrh`. After it, the tests passed: `ant testOnly` at 01:56:29 (`Tests run: 3, Failures: 0`; ForkByWorkJUTest `Tests run: 5, Failures: 0`), the groups at 01:57 (`OK (124 tests)`), and the direct runs at one thread and at four (`PASS=1 FAIL=0` each). The second launch changed no code. Its `ant testQuick` (`Tests run: 2098, Failures: 0`, `263`, `86`, `BUILD SUCCESSFUL`), `ant testOneLibrary` (`Tests run: 220, Failures: 0`) and step 7 list (`LISTED 404 PASS 404 FAIL 0 LEAVES 0 GONE 0`) are in its logs as the report quotes them.
 4. **The diff, line by line, against the section, P-187, P-176 and fork T1.**
    - The group's start asks `armInLine()` for each later arm in the base's right-to-left order, and takes `childGamma()` or makes the task, so the parent's children are numbered as the constructors numbered them.
-   - `ArmInLine.takeFrom` gives what `BaseTask(BaseTask)` gives (`BaseTask.java:81-91`): parent, transaction, depth, magic number, gamma and dot product.
+   - `ArmInLine.takeFrom` gives what `BaseTask(BaseTask)` gives (`BaseTask.java:83-94`): parent, transaction, depth, magic number, gamma and dot product.
    - Every way out of `runArmInLine` restores the current task: a catch-all handler that rethrows, written after the arm's own entries.
    - `joinForkedArms` skips a null task on both of its loops.
    - The local slots are created and disposed last-in first-out.
