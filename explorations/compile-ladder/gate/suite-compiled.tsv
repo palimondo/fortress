@@ -79,6 +79,7 @@ tests/ExclusionVectorScalarWalk.fss	one
 tests/ExitOutOfAtomicWalk.fss	prelude
 tests/ExitThroughCatchWalk.fss	one
 tests/ExpectedTypeFixMethodField.fss	one
+tests/ExtendsClauseSizeArithWalk.fss	one
 tests/ExtendsGenericAtAnyWalk.fss	prelude
 tests/FieldInitializerLaterFieldRefusedWalk.fss	one
 tests/FinallyOnEscapeWalk.fss	one

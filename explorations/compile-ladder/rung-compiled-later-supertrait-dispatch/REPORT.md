@@ -109,7 +109,12 @@ After the fix:
     . run ProjectFortress/compiler_tests/ExtendsClauseSizeArithCompiled (864ms) PASS
     OK (12 tests)
 
-@@FINALRUN@@
+**The last runs after the last change of code** (`0820a3710a`, R-1455's; the commit after it changes two check programs only). The whole tracks below hold every compiled test of the rung: in `ant testQuick`'s compiler track, `OverloadThroughLaterSupertrait`, `OverloadThroughLaterSupertraitGeneric`, `ExtendsClauseSizeArithCompiled` and `NatOpenRun` each 'Passed'; in `ant testOneLibrary`, `OneLibraryRunMatrixBoundsEquality` and `OneLibraryRunArrayRunTimeSize` 'Passed'. The JUnit test, last:
+
+    Expected on the final code: ant testOnly -DtestPattern=OpenedSizeTableJUTest reports 'Tests run: 2, Failures: 0' and BUILD SUCCESSFUL
+    $ ant testOnly -DtestPattern=OpenedSizeTableJUTest
+    [junit] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.28 sec
+    BUILD SUCCESSFUL
 
 ## 3. Where the fixes belong, and the precedents
 
@@ -127,7 +132,20 @@ After the fix:
 
 ## 5. Programs run old against new
 
-- C4's quick check compiled on the one library, `explorations/compile-ladder/plan-41/probes/r1435/run-c4-quick.sh <tree> k`, after row 1: 'VERDICT: 7 PASS, 0 FAIL of 7 -- ALL PASS', `rc=0`. The base's result is the record's (F-491: it stops at `FlatArrays.fss:123`); I did not run the base again.
+- C4's quick check compiled on the one library, `explorations/compile-ladder/plan-41/probes/r1435/run-c4-quick.sh <tree> k`, after row 1 (`d0787a8688`): 'VERDICT: 7 PASS, 0 FAIL of 7 -- ALL PASS', `rc=0`. The base's result is the record's (F-491: it stops at `FlatArrays.fss:123`); I did not run the base again. On the final code, the three quick checks, `explorations/compile-ladder/plan-41/probes/composition/run3.sh <tree> kquick`:
+
+      ## c4
+      batch 1 step 2 loss 3.4242727838717717 vs 3.424272783871772 (139 ms): diff 4.440892098500626E-16 PASS
+      VERDICT: 7 PASS, 0 FAIL of 7 -- ALL PASS
+      rc=0 secs=80
+      ## apl
+      Exception in thread "main" java.lang.IllegalArgumentException: Parameter 'apiName' to the IdOrOpOrAnonymousName constructor was null
+      rc=1 secs=26
+      ## c5
+      java.lang.Error: java.lang.Error: Unable to read serialized data for MicroGpt?$juxtaposition???$\=?Arrow?Tuple?ArrayAlgebra\%Blocks?B?H? ,n,n?, [cut]
+      rc=1 secs=41
+
+  The APL program's quick check stops at `fortress link`, at R-1063, before anything of mine is reached; C5's at R-1436.
 - The full checks and C5's check compiled, `FULL=1 explorations/compile-ladder/plan-41/probes/composition/run3.sh <tree> kfull`, on the final code (`36bc0e594e`):
 
       ## c4
@@ -139,7 +157,7 @@ After the fix:
       ## c5
       java.lang.Error: java.lang.Error: Unable to read serialized data for MicroGpt?$juxtaposition???$\=?Arrow?Tuple?ArrayAlgebra\%Blocks?B?H? ,n,n?,ArrayAlgebra\%Blocks?B?H? ,n,c??,ArrayAlgebra\%Blocks?B?H? ,n,c??, recommend you delete the Fortress bytecode cache and relink
 
-  C4's full check runs 40 of 40 compiled. The APL program's `fortress link MicroGptAplCheck.fss` stops at its first wall, the checker's walk of its grammar's api (R-1063, rung A's), and C5's `MicroGptAgainstC4` passes its two loader checks and dies at the template that no jar holds (R-1436, rung C's). The APL program's quick check stops at the same wall as its full check, before any line of mine.
+  C4's full check runs 40 of 40 compiled. The APL program's `fortress link MicroGptAplCheck.fss` stops at its first wall, the checker's walk of its grammar's api (R-1063, rung A's), and C5's `MicroGptAgainstC4` passes its two loader checks and dies at the template that no jar holds (R-1436, rung C's). The APL program's quick check stops at the same wall (above).
 - The full checks under walk, `explorations/coordinator/tools/mg-run.sh <tree>/tmp/mg-full k full`, on `36bc0e594e`: each 40 of 40, and C5's Fable form 7 of 7:
 
       VERDICT: 40 PASS, 0 FAIL of 40 -- ALL PASS
@@ -154,15 +172,45 @@ After the fix:
 
 ## 6. The listed programs and the rung's own list
 
-@@LISTED@@
+**The gate's step 7 list on the final code** (`36bc0e594e`), before the skeptic, as the gate will run it:
+
+    $ explorations/coordinator/tools/suite-compiled/run.sh explorations/compile-ladder/gate/suite-compiled.tsv - tmp/rung-compiled-later-supertrait-dispatch/listed tmp/rung-compiled-later-supertrait-dispatch/listed-out
+    LISTED	405	PASS 404	FAIL 1	LEAVES 0	GONE 0
+    CANDIDATES	0	JOINS 0
+    MISSING	one	tests/ExtendsClauseSizeArithWalk.fss	no result: its driver stopped
+
+The list held 404 programs at the base (`git show 76ef521a45:explorations/compile-ladder/gate/suite-compiled.tsv | grep -vc '^#'` prints 404), and all 404 pass: `verdicts.tsv` holds 404 `PASS` lines and the one `MISSING`. The `MISSING` line is my own doing: while the run went on, I added `tests/ExtendsClauseSizeArithWalk.fss` to the list (below), after the run had built its programs from the list as it stood, so the judge, reading the list at the end, found the new line without a result. No listed program fails, and none leaves the list.
+
+**Step 10, the rung's own list.** The programs of `ProjectFortress/tests/` that the list does not hold and that the fixes can reach, each under both libraries: `ExtendsClauseSizeArithWalk` (R-1455's objects under walk), and ten programs over 2-D and 3-D arrays and ranges or several supertraits that stopped at link or run under the one library in the count of 2026-11-24 or are newer than it (`ArrayOperatorsBesideLibrary`, `ArrayScalarExtension`, `CovariantCollectionArmsWalk`, `IndexValuePairsDefault`, `InferTwoCommonParentsWalk`, `VectorMatrixCastsWalk`, `SizedScalarExtensionWalk`, `XXXMatrixScalarOwnNumberType`, `InferLoneBoundMentionsParamWalk`, `transactionalFork`). The work folder's two caches were seeded from the listed run's pristine caches, made by the same script on the same code, which saves the one library's 764 s:
+
+    $ explorations/coordinator/tools/suite-compiled/run.sh tmp/rung-compiled-later-supertrait-dispatch/own-list.tsv - tmp/rung-compiled-later-supertrait-dispatch/suite tmp/rung-compiled-later-supertrait-dispatch/suite-out
+    LISTED	22	PASS 2	FAIL 20	LEAVES 0	GONE 0
+    $ grep PASS tmp/rung-compiled-later-supertrait-dispatch/suite-out/verdicts.tsv
+    tests/ExtendsClauseSizeArithWalk.fss	prelude	listed	PASS
+    tests/ExtendsClauseSizeArithWalk.fss	one	listed	PASS
+
+`tests/ExtendsClauseSizeArithWalk.fss` passes under both libraries and joins `explorations/compile-ladder/gate/suite-compiled.tsv` under `one`. The other ten fail under both, each for a cause of its own outside the rung's rows: under the prelude, the checker's errors (each 'File ... has N errors.', the prelude lacking the one library's names), and under the one library `java.lang.NoSuchMethodError` at run (`ArrayOperatorsBesideLibrary`, `ArrayScalarExtension`, `IndexValuePairsDefault`, `VectorMatrixCastsWalk`, `transactionalFork`), the checker's errors (`CovariantCollectionArmsWalk`, `SizedScalarExtensionWalk`), an inferred instance at `BoxU[Any]` where walk gives a named supertype (`InferTwoCommonParentsWalk`, `InferLoneBoundMentionsParamWalk`), and 'Cast error' (`XXXMatrixScalarOwnNumberType`). I did not run them on the base nor trace them: none is listed, and none of the failures names a member that the rung changed; they are no row of this rung.
 
 ## 7. Whole tracks
 
-@@TRACKS@@
+Both on the final code (`36bc0e594e`; no change of code followed), each once:
+
+    $ ant testQuick
+    [junit] Tests run: 86, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 543.904 sec      (library)
+    [junit] Tests run: 263, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 763.286 sec     (othercompiler)
+    [junit] Tests run: 2101, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1,934.021 sec  (compiler)
+    BUILD SUCCESSFUL
+    Total time: 32 minutes 25 seconds
+    $ ant testOneLibrary
+    [junit] Tests run: 221, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 561.087 sec
+    BUILD SUCCESSFUL
+    Total time: 9 minutes 26 seconds
+
+The track names are those of `ProjectFortress/TEST-RESULTS/fast-<track>/`. The times are of a machine at a load of 13 to 27 with other agents' runs. The misc track, which holds `OpenedSizeTableJUTest`, is the gate's; the test itself ran last (section 2).
 
 ## 8. The stages
 
-None ran, as the section says: every edit is in the code generator, its tests, and two check programs of `explorations/`. STAGE_BLIND files: `ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java`, `ProjectFortress/src/com/sun/fortress/compiler/codegen/OpenedSizeTableJUTest.java`, `ProjectFortress/compiler_tests/OverloadLaterWide.fsi`, `OverloadLaterWide.fss`, `OverloadThroughLaterSupertrait.fss`, `.test`, `OverloadLaterWideGeneric.fsi`, `OverloadLaterWideGeneric.fss`, `OverloadThroughLaterSupertraitGeneric.fss`, `.test`, `OverloadThroughLaterSupertraitGenericLink.test`, `ExtendsClauseSizeArithCompiled.fss`, `.test`, `ProjectFortress/one_library_tests/OneLibraryRunMatrixBoundsEquality.fss`, `.test`, `OneLibraryRunMatrixBoundsEqualityLink.test`, `explorations/run-c4/src/MicroGptFlatCheck.fss`, `explorations/apl/mg/MicroGptAplCheck.fss`. No file beyond the section's.
+None ran, as the section says: every edit is in the code generator, its tests, and two check programs of `explorations/`. STAGE_BLIND files: `ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java`, `ProjectFortress/src/com/sun/fortress/compiler/codegen/OpenedSizeTableJUTest.java`, `ProjectFortress/compiler_tests/OverloadLaterWide.fsi`, `OverloadLaterWide.fss`, `OverloadThroughLaterSupertrait.fss`, `.test`, `OverloadLaterWideGeneric.fsi`, `OverloadLaterWideGeneric.fss`, `OverloadThroughLaterSupertraitGeneric.fss`, `.test`, `OverloadThroughLaterSupertraitGenericLink.test`, `ExtendsClauseSizeArithCompiled.fss`, `.test`, `ProjectFortress/one_library_tests/OneLibraryRunMatrixBoundsEquality.fss`, `.test`, `OneLibraryRunMatrixBoundsEqualityLink.test`, `explorations/run-c4/src/MicroGptFlatCheck.fss`, `explorations/apl/mg/MicroGptAplCheck.fss`; and the gate's list, `explorations/compile-ladder/gate/suite-compiled.tsv`, one line, as step 10 asks. No file beyond the section's.
 
 ## 9. Sentences of the specification made false
 
@@ -171,6 +219,7 @@ None. `grep -rni 'first supertrait\|later supertrait' Specification/` prints not
 ## 10. Points to report
 
 - Each row's fix, by file and member: `CodeGen.java`, `laterSupertraitOverloadNames` (new) and five lines of `dumpOverloadedMethodChaining` (R-1435, R-1457's plain half); `laterSupertraitOverloadNames` and `mentionsTypeVariableOtherThan` (new) (R-1457's generic half); `openedSizeCall`, `openedSizeTable` (new) and the field `openedSizeTables`, set in both constructors (R-1460); `generateTypeReference`'s `IntArg` branch, `namesOnlySizeParameters`, `sizeParameterNames` and `computedSizeReference` (new), and the import of `IntBinaryOp` (R-1455).
+- A program of the compiled tracks that changes its verdict, besides the rung's tests (reserved point): `tests/ExtendsClauseSizeArithWalk.fss` now passes compiled under both libraries and joins the gate's step 7 list under `one` (section 6). Every listed program passes (section 6), and the whole tracks are green (section 7). Reversible; it holds nothing.
 - Each test, failing on the base and passing after: section 2. Promoted: `one_library_tests/XXXOneLibraryRunMatrixBoundsEquality` to `OneLibraryRunMatrixBoundsEquality`; `compiler_tests/XXXOverloadThroughLaterSupertraitGeneric` (added by this rung) to `OverloadThroughLaterSupertraitGeneric`.
 - The library jars whose methods change: `RangeInternals.jar`, the probe's 22 dispatch methods exactly; `fortress.FortressLibrary.jar`, the fourteen table methods of R-1460 (section 5). Reserved point reached: `fortress.FortressLibrary.jar` gains methods other than dispatch methods, the fourteen `openedSize` table methods that R-1460's fix writes; reversible, it holds nothing.
 - The generic half of R-1457: fixed, its test promoted (section 2).
@@ -184,7 +233,7 @@ None. `grep -rni 'first supertrait\|later supertrait' Specification/` prints not
 
 1. **R-1435 and R-1457: the probe's fix in the code generator**, not the library's `extends` clauses reordered (the way fork K1 names not taken), nor a typecase in `Range2D`'s `=`, nor a dispatch on the call's side. Evidence: the probe's sections 1 and 3; the gap holds for programs' own types (`OverloadThroughLaterSupertrait` against the prelude). Fork K1's default.
 2. **R-1457's generic half: fixed in the same method** rather than left as an expected failure. Evidence: 16 lines; the test passes; the jars of both libraries keep the same methods as under the plain half; the neighbouring tests stay green. Fork K1's "where small".
-3. **The generic test asserts a dotted method too**, beside the probe's functional `=`, and is written against the prelude with a named method in place of `=`: the prelude declares no `=` on `Any` (`compiler.md` of the skill; the prelude's limits), and the plain test asserts both kinds. Way not taken: a one-library test from `ExpGenMain.fss` as written.
+3. **The generic test is the plain test's shape made generic**: in `compiler_tests`, against the prelude, with the named functional method `pairKind` and the dotted method `dottedKind` in place of the probe's `=`, since the gap is the code generator's on either library and the plain test asserts both kinds of method. Way not taken: a one-library test from `ExpGenMain.fss` as written, `=` alone.
 4. **R-1460: the probe's static table per call site** (fork K1's default), not a table per callee nor one in `RTHelpers` (section 3).
 5. **R-1455: the size folded in the RTTI class by `Naming.foldSize`**, all in `CodeGen.java`, not a new helper in the run time (a file beyond the section's) nor a name (section 3). The test reads the size through a dispatch as well as `size()`, so that it sees the descriptor that the fix writes: `size()` alone runs through the class that the loader names, and would pass whatever the RTTI held. Way not taken: the brief's sizes alone.
 6. **R-1463: `ignore(...)`** (fork K1's default), not `else ()` nor a block (section 3).
