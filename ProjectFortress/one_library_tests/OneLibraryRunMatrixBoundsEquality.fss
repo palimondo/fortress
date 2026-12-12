@@ -1,0 +1,19 @@
+(* The bounds of two matrices, or of two rank-3 arrays, of one shape are equal, by the range's own =, so a whole array assigns to another (overloading.tex, section "Overloading Resolution"). *)
+component OneLibraryRunMatrixBoundsEquality
+export Executable
+
+run(): () = do
+  m = matrix[\RR64,2,2\]()
+  n = matrix[\RR64,2,2\]().fill(1.0)
+  assert(m.bounds = n.bounds, "two 2 by 2 matrices have equal bounds")
+  m[:] := n
+  assert(m[1,0], 1.0, "m[:] := n copies n's elements")
+  t = array3[\RR64,2,2,2\]()
+  u = array3[\RR64,2,2,2\]().fill(1.0)
+  assert(t.bounds = u.bounds, "two 2 by 2 by 2 arrays have equal bounds")
+  t[:] := u
+  assert(t[1,0,1], 1.0, "t[:] := u copies u's elements")
+  println("PASS")
+end
+
+end
