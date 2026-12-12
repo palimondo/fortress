@@ -1981,7 +1981,9 @@ public class ExprFactory {
         }
 
         public Expr for_SyntaxTransformationExpr(_SyntaxTransformationExpr e){
-            return e;
+            return new _SyntaxTransformationExpr(NodeFactory.makeExprInfo(NodeUtil.getSpan(e), true),
+                                                 e.getVariables(), e.getSyntaxParameters(),
+                                                 e.getSyntaxTransformer());
         }
 
         public Expr defaultCase(Node x) {

@@ -1,0 +1,5 @@
+# Under the one library, a template's use written as a function's argument compiles and runs, whether the template is a gap in parentheses or a bare numeral.
+tests=GrammarWholeTemplateUse
+compile
+link
+run

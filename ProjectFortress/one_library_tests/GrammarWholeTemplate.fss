@@ -1,0 +1,4 @@
+(* The component of the grammar api, which declares nothing. *)
+component GrammarWholeTemplate
+export GrammarWholeTemplate
+end

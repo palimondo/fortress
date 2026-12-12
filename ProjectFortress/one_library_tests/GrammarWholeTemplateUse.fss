@@ -1,0 +1,15 @@
+(* A use of a template written in parentheses keeps them in the expansion, so the template's value is a function's argument. *)
+component GrammarWholeTemplateUse
+import GrammarWholeTemplate.{...}
+export Executable
+
+same(x: ZZ32): ZZ32 = x
+
+run(): () = do
+    k: ZZ32 = 42
+    assert(same(parp⦇ k ⦈), 42, "the template (a) as a function's argument")
+    assert(same((bare⦇ ⦈)), 42, "the template 42 as a function's argument")
+    println("PASS")
+end
+
+end

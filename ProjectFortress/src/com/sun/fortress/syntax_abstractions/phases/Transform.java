@@ -653,6 +653,10 @@ public class Transform extends TemplateUpdateVisitor {
         Debug.debug(Debug.Type.SYNTAX, 2, "Invoking transformer ", that.getSyntaxTransformer());
         Node transformed = transformer.accept(new TransformerEvaluator(this.transformers, evaluated));
         checkFullyTransformed(transformed);
+        // A use of the template written in parentheses gives its expansion in them.
+        if (that instanceof Expr && NodeUtil.isParenthesized((Expr) that) &&
+            transformed instanceof Expr && !NodeUtil.isParenthesized((Expr) transformed))
+            transformed = ExprFactory.makeInParentheses((Expr) transformed);
         return transformed;
     }
 
