@@ -1,0 +1,12 @@
+(* SQCAP combines two comparisons by the product order, the team's later name for SYMMETRIC_PARTIAL, as the compiler's prelude states its rule. *)
+component XXXComparisonSqcapWalk
+export Executable
+
+run(): () = do
+  assert(LessThan SQCAP LessThan, LessThan, "LessThan SQCAP LessThan")
+  assert(LessThan SQCAP GreaterThan, Unordered, "LessThan SQCAP GreaterThan")
+  assert(EqualTo SQCAP GreaterThan, GreaterThan, "EqualTo SQCAP GreaterThan")
+  assert(Unordered SQCAP EqualTo, Unordered, "Unordered SQCAP EqualTo")
+end
+
+end
