@@ -5109,7 +5109,7 @@ natives of \library\ that it can call.
 The full reasoning is in
 \nolinkurl{explorations/compile-ladder/rung-natives-walk/decision-record.md}
 in the revival's repository.
-\item[Effect] 375 of the 403 bindings of \library\ name a helper:
+\item[Effect] 377 of the 405 bindings of \library\ name a helper:
 the operators \EXP{=}, \EXP{<}, the prefix and infix \EXP{-} and
 \EXP{\dotminus}, \EXP{+}, \EXP{\dotplus}, \EXP{\cdot}, \EXP{\times},
 juxtaposition, \EXP{\dottimes}, \EXP{\div}, \OPR{REM}, \OPR{MOD}, \OPR{GCD},
@@ -5142,7 +5142,8 @@ and the two methods and the factory of the trait \TYP{JavaRR64ArrayStore}, the
 stores of the arrays of \library; the methods \VAR{wait}, \VAR{ready} and
 \VAR{stop} of the object \TYP{Thread} and the private method under its
 \VAR{val}; the count and the $i$th of the program's arguments, from which
-\VAR{args} is built; and the functions \VAR{abort}, \VAR{printTaskTrace}, \VAR{char}, \VAR{fromRawBits},
+\VAR{args} is built; the two private functions that read the run time's grain
+knob, for the parallel ranges and for the matrix product; and the functions \VAR{abort}, \VAR{printTaskTrace}, \VAR{char}, \VAR{fromRawBits},
 \VAR{nanoTime}, \VAR{random}, \VAR{drandom}, the private function under
 \VAR{drandomZZ32} and \VAR{match}, with \VAR{printThreadInfo},
 \VAR{printWithThread}, \VAR{printlnWithThread}, \VAR{getEnvironment} and
