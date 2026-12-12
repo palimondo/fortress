@@ -1,0 +1,110 @@
+# jfr-c4-LvUiZ.jfr: 6079 execution samples of 1 worker thread(s) over 26.2 s; 35027 MB of sampled allocation weight, 1337 MB/s
+# exact allocation of the 1 worker thread(s) (jdk.ThreadAllocationStatistics): 1284 MB/s over 25.3 s; 34600 MB allocated by them from their start to their last event
+## time by part (execution samples, leaf frame; lookup by the whole stack)
+lookup       2.7%  166
+stm          0.0%  3
+store       14.9%  903
+box         28.5%  1734
+types        3.2%  193
+forkjoin     0.9%  57
+numbers      3.4%  204
+mulrec      17.6%  1070
+libclos      7.4%  450
+libobj       5.3%  323
+program      3.2%  194
+jdk          9.8%  597
+other        3.0%  185
+## inclusive shares of named operations (a sample counts for each operation on its stack)
+ 48.6%  the library matrix product (Matrix.mul, its local leaf, mma and mm, N's RR64Ops)
+ 14.3%  Adam (adam)
+ 11.2%  the row lift (rows)
+  9.4%  a subarray assignment ([:] :=, Array's opr[r]:=)
+  3.2%  the loader of the weights and the corpus
+## allocation by part (bytes of sampled weight; box by the allocated class)
+lookup       1.9%  664 MB
+store        1.6%  568 MB
+box         80.9%  28332 MB
+types        0.0%  2 MB
+libclos      1.1%  372 MB
+tuples       2.8%  990 MB
+libobj       0.6%  224 MB
+program      0.0%  17 MB
+jdk         10.8%  3770 MB
+other        0.2%  87 MB
+## allocation by class (top 25)
+ 38.6%     13507 MB  box: fortress.FortressLibrary$ZZ32
+ 31.1%     10895 MB  box: fortress.FortressLibrary$RR64
+ 11.2%      3915 MB  box: fortress.FortressBuiltin$Boolean
+  3.6%      1261 MB  int[]
+  2.8%       990 MB  tuples
+  1.9%       676 MB  byte[]
+  1.5%       541 MB  double[]
+  1.5%       514 MB  java.util.regex.Pattern
+  1.3%       443 MB  java.util.regex.Matcher
+  1.0%       344 MB  java.lang.Object[]
+  1.0%       337 MB  java.util.regex.Pattern$GroupHead[]
+  0.7%       258 MB  closures ($=fn@...)
+  0.5%       159 MB  fortress.FortressLibrary$\=Just⟦com\|sun\|fortress\|compiler\|runtimeValues\|FZZ32⟧
+  0.4%       157 MB  java.util.regex.Pattern$TreeInfo
+  0.4%       145 MB  java.util.regex.Pattern$Start
+  0.4%       143 MB  java.util.ArrayList
+  0.4%       141 MB  java.util.regex.Pattern$BmpCharProperty
+  0.3%        96 MB  java.util.regex.IntHashSet[]
+  0.3%        94 MB  java.util.regex.Pattern$$Lambda.0x800000027
+  0.3%        91 MB  RangeInternals$CompactFullParScalarRange
+  0.2%        69 MB  java.lang.String
+  0.1%        23 MB  com.sun.fortress.compiler.runtimeValues.RTTI[]
+  0.1%        22 MB  java.lang.StringBuilder
+  0.1%        19 MB  NativeArray$\=PrimitiveArray⟦com\|sun\|fortress\|compiler\|runtimeValues\|FRR64,16⟧
+  0.0%        16 MB  fortress.FortressLibrary$\=Just⟦com\|sun\|fortress\|compiler\|runtimeValues\|FRR64⟧
+## top leaf frames of each part (top 4 each)
+lookup       0.4%  java.util.regex.Pattern.expr
+lookup       0.2%  java.util.regex.Pattern$Start.match
+lookup       0.2%  java.lang.StringLatin1.charAt
+lookup       0.2%  java.util.regex.Pattern$Node.study
+stm          0.0%  com.sun.fortress.runtimeSystem.RR64Specialiser.outsideTransaction
+stm          0.0%  com.sun.fortress.runtimeSystem.BaseTask.getCurrentTransaction
+store       14.1%  java.lang.invoke.VarHandleDoubles$Array.setVolatile
+store        0.3%  java.lang.invoke.VarHandleDoubles$Array.getVolatile
+store        0.2%  com.sun.fortress.runtimeSystem.RR64Specialiser.make
+store        0.1%  NativeArray⚙$\=PrimitiveArray⟦com\|sun\|fortress\|compiler\|runtimeValues\|FRR64,4192⟧✉$\=✚Arrow⟦☃,NativeArray
+box         15.1%  fortress.FortressLibrary$ZZ32.make
+box          5.6%  fortress.FortressLibrary$RR64.make
+box          3.0%  com.sun.fortress.compiler.runtimeValues.FValue.<init>
+box          1.9%  fortress.FortressBuiltin$Boolean.make
+types        0.4%  fortress.FortressLibrary$StandardPartialOrder$RTTIc.lazyInit
+types        0.3%  fortress.FortressLibrary$StandardTotalOrder$RTTIc.lazyInit
+types        0.3%  fortress.FortressLibrary$ZZ32$RTTIc.lazyInit
+types        0.3%  fortress.FortressLibrary$Integral$RTTIc.lazyInit
+forkjoin     0.6%  com.sun.fortress.runtimeSystem.BaseTask.<init>
+forkjoin     0.2%  com.sun.fortress.runtimeSystem.BaseTask.leaveArmInLine
+forkjoin     0.1%  java.util.concurrent.ConcurrentHashMap.get
+forkjoin     0.0%  java.util.concurrent.locks.ReentrantLock$Sync.tryLock
+numbers      1.9%  com.sun.fortress.nativeHelpers.simpleIntArith.intOverflowingAdd
+numbers      0.4%  com.sun.fortress.nativeHelpers.simpleIntArith.intOverflowingMul
+numbers      0.2%  native.com.sun.fortress.nativeHelpers.simpleIntArith.intOverflowingAdd
+numbers      0.2%  native.com.sun.fortress.nativeHelpers.simpleIntArith.intOverflowingSub
+mulrec       7.6%  FortressLibrary$\=fn@3152\!9-3169\!12⟦com\|sun\|fortress\|compiler\|runtimeValues\|FRR64,b0,b1,16,16,16⟧.\=app
+mulrec       2.0%  FortressLibrary$\=fn@3152\!9-3169\!12⟦com\|sun\|fortress\|compiler\|runtimeValues\|FRR64,b0,b1,16,64,16⟧.\=app
+mulrec       1.8%  FortressLibrary$\=fn@3152\!9-3169\!12⟦com\|sun\|fortress\|compiler\|runtimeValues\|FRR64,b0,b1,16,16,64⟧.\=app
+mulrec       1.3%  FortressLibrary$\=fn@3152\!9-3169\!12⟦com\|sun\|fortress\|compiler\|runtimeValues\|FRR64,b0,b1,16,16,4⟧.\=appl
+libclos      0.7%  FortressLibrary$\=fn@2801\!13-32⟦com\|sun\|fortress\|compiler\|runtimeValues\|FRR64,4192⟧.apply
+libclos      0.7%  RangeInternals$CompactFullSeqScalarRange.loop♙
+libclos      0.6%  FortressLibrary$\=fn@2811\!67-79⟦com\|sun\|fortress\|compiler\|runtimeValues\|FRR64⟧.apply
+libclos      0.6%  RangeInternals$\=fn@1362\!13-1376\!18.apply
+libobj       0.4%  fortress.FortressLibrary$\=__DefaultMatrix⟦com\|sun\|fortress\|compiler\|runtimeValues\|FRR64,16,16⟧.rr64$d
+libobj       0.3%  fortress.FortressLibrary⚙$\=Matrix☝mul⟦fortress\|FortressLibrary\%Matrix⟦com\|sun\|fortress\|compiler\|runtime
+libobj       0.3%  fortress.FortressBuiltin$Object$DefaultTraitMethods.<init>
+libobj       0.2%  fortress.FortressLibrary$\=SubArray2⟦com\|sun\|fortress\|compiler\|runtimeValues\|FRR64,0,16,0,16,0,16,0,16⟧.i
+program      1.0%  FlatArrays$PView⟦64,16⟧.get♙
+program      0.4%  FlatArrays$UnheadsView⟦16,16⟧.get♙
+program      0.4%  MicroGptFlat⚙$\=Gpt☝step⟦MicroGptFlat\%Gpt⟦16,16,4,4,27⟧,1,4192,16,16,4,4,27⟧✉$\=✚Arrow⟦Tuple⟦☝,fortress\|Fort
+program      0.2%  FlatArrays$\=fn@173\!24-34⟦4192⟧.apply
+jdk          1.6%  java.util.regex.Pattern$Start.match
+jdk          1.4%  java.util.regex.Pattern.expr
+jdk          1.0%  java.lang.StringLatin1.charAt
+jdk          0.9%  java.util.regex.Pattern$Node.study
+other        0.5%  \=ConcreteTuple⟦com\|sun\|fortress\|compiler\|runtimeValues\|FZZ32,com\|sun\|fortress\|compiler\|runtimeValues
+other        0.5%  com.sun.fortress.runtimeSystem.Naming.mangleOrNotFortressIdentifier
+other        0.3%  com.sun.fortress.runtimeSystem.BAlongTreeNode.getObject
+other        0.1%  com.sun.fortress.runtimeSystem.InstantiationMap.nonVar
