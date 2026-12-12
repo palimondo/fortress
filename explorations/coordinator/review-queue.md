@@ -4,7 +4,8 @@
 
 The consequential items that stay after the triages of 2026-11-23 and 2026-12-08, grouped by the work on PLAN's road that needs his word, in PLAN's order; each line gives the question and its default, and the item's own text in (b) gives the other way, the cost, the home and its "Needed by" line. A landing files only its consequential items here, each with its "Needed by" line, and brings this section and its counts in line; its other defaults go to FACTS or the gap ledger (`coordinator/tools/record-landing/routing.md`).
 
-**Counts**, 29 open items, all consequential:
+**Counts**, 32 open items, all consequential:
+- Climb batch 41, which builds each at its default: 3.
 - Before the next landing's walk check: 1.
 - Before the checker rung that takes R-1348 and R-834: 1.
 - Before the checker rung that takes R-1432: 1.
@@ -13,6 +14,11 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
 - Before microGPT compiles: 8.
 - Before microGPT runs fast: 1.
 - No planned work: 11.
+
+**Climb batch 41** (PLAN, phase 4, step 2, its third target: the batch builds each at its default, and none holds its launch; `coordinator/CLIMB-BATCH-41.md`, section 3).
+- **658.** Fork G1: what the grain knob's number N means for the matrix product `mul`: (a) a dimension of at most N elements runs in sequence, a leaf of at most N by N by N, (b) a leaf of at most N multiply-adds, or (c) a result block of at most N. Default: (a).
+- **659.** Fork P0: whether P-188 also takes the prelude's `SQCAP` on comparisons, so that the team's `ComparisonTest1` runs on the one library as written. Default: (a), the rename alone, the test's first refusal reported.
+- **660.** Fork R1: whether walk's random draws equal the compiled path's: (a) each path schedule-free on its own fork tree, (b) both on the specification's implicit threads, or (c) walk on the compiled path's tree. Default: (a).
 
 **Before the next landing's walk check** (PLAN, "Where we stand", "Runs.": the commit stage of each batch times the walk check against P-30).
 - **657.** P-30's two minutes for the walk check's three quick programs, which took 123 s one after another, beside a probe, on the slower host: (a) kept as written, (b) scaled by the host's clock, about 131 s at 2.10 GHz, or (c) applied to the three programs run at once. Default: (a), as landed.
@@ -200,7 +206,21 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
    - Home: `reviews/c4-fortress-way-2026-11-15.md`, sections 2.2, 2.3 and 6; P-9, P-27; item 37; `coordinator/postmortem-2026-11-24-held-list/evidence/held-lines-075-150.md`, line 121
    - Needed by: microGPT compiles: by his words, the work on compiled arrays (PLAN, phase 5, the array design).
 
-### The library's generators, strings and comparisons (2)
+### The library's generators, strings and comparisons (4)
+
+658. **What does the grain knob's number N mean for the matrix product `mul`: a dimension of at most N elements in sequence, or a leaf of at most N multiply-adds (fork G1 of climb batch 41)?** P-186 decides one run-time knob, `FORTRESS_LOOP_CHUNK` read by `runtime.loopChunk()`, 16 where unset, which the scalar ranges, the strided ranges and `mul` take. What its number means for `mul` is the coordinator's proposal, not his decision. The scalar range runs a range of at most N elements in sequence (`Library/RangeInternals.fss:1348`), and the specification's blocked range bounds each generator's block element by element (`Specification/advanced/parallelism-locality/defining-generators.tex`, "Use and Definition of Generators"). microGPT's largest product is 16 by 64 by 16.
+   - Landed: nothing yet; climb batch 41's rung G builds (a). Default: (a), a dimension of at most N runs in sequence, so that `mm` and `mma` run their leaf where `i <= N AND j <= N AND k <= N`: a block of at most N by N by N, 4,096 multiply-adds at N = 16, and microGPT's products one to four leaves each.
+   - The other way: (b) by work, the leaf where `i j k <= N`, the speed probe's form (`perf-probes/microgpt-compiled/matrix-leaf.patch`), at most N multiply-adds while a range's block is at most N elements; (c) by the result block, `i k <= N`.
+   - Its cost: No way changes a value: each leaf adds in the recursion's order, and the planner's composition probe ran (a) at 16 with every other change of the batch, the three quick checks' difference lines unchanged, compiled and under walk. Speed, by the speed probe's figures: (a) is near its whole product as one leaf, which gained most on both paths and at both thread counts (x1.39 and x1.79 compiled at one thread, x2.87 and x2.34 at four, x1.99 and x1.88 under walk); (b) at 16 gained x1.31 and x1.37 compiled, and at 64 nothing compiled, which the probe did not explain; (c) lies between them. Reversible by two lines of `mul`, and per run by the knob's value. Consequential, since it touches microGPT's speed.
+   - Home: `coordinator/CLIMB-BATCH-41.md`, section 3, "The consequential forks", G1, and section 2, "The forks that wait for you"; POSITIONS P-186; `compile-ladder/plan-41/probes/composition/notes.md`, sections 4 and 5; `perf-probes/microgpt-compiled/`; PLAN, phase 6, the line of the library's own splits
+   - Needed by: climb batch 41, whose rung G builds the default (PLAN, phase 4, step 2, its third target).
+
+659. **Does P-188 also take the prelude's `SQCAP` on comparisons, so that the team's `ComparisonTest1` runs on the one library as written (fork P0 of climb batch 41)?** P-188 renames the comparison's flip `INVERSE` to `CONVERSE` everywhere and says that `library_tests/ComparisonTest1.fss` then runs on the one library as written. By reading, it does not: the test also writes `SQCAP` between two comparisons in 16 asserts (`ComparisonTest1.fss:72-87`), which the prelude declares on `Comparison` in the same block as `CONVERSE`, under one comment that states both rules (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:671-673`; `CompilerBuiltin.fss:1426-1445`), and which the one library declares only on its `Maybe` types (`Library/FortressLibrary.fsi:1084-1177`). No run shows the refusal yet: the planner read it, and rung P's step 1 runs it.
+   - Landed: nothing yet; climb batch 41's rung P builds (a). Default: (a), the rename alone, with tests of its own on both paths, and `ComparisonTest1` compiled once on the one library, its first refusal reported, expected at `SQCAP`, since the harvest's D3, the prelude's late vocabulary, waits for his word.
+   - The other way: (b) with the rename, `SQCAP` on `Comparison` and its subtypes in the one library, as the prelude's block gives it, so that the team's test runs as written.
+   - Its cost: Under (a), the team's test stays refused on the one library until `SQCAP` on comparisons comes with the harvest's D3; rung P files the refusal as a row (`NEW-P-1`) where its run shows it. Under (b), one more small step of rung P's step 1, its section otherwise unchanged; taken only where he answers before the launch. For microGPT: none. Consequential, since it reads P-188 anew.
+   - Home: `coordinator/CLIMB-BATCH-41.md`, section 3, "The consequential forks", P0, and section 8, "P-188's last sentence"; POSITIONS P-188; PLAN, "Where we stand", "Next."
+   - Needed by: climb batch 41, whose rung P builds the default, and before its launch where he takes (b) (PLAN, phase 4, step 2, its third target).
 
 224. **Does the bare `Nothing` wait for `where` clauses, or is it never tried (P-90)?** `Maybe`'s empty case is the team's parametric `Nothing[\T\]` (P-90). On 2026-09-21 at 21:20 UTC he kept that spelling and had the bare `Nothing`, one object for every `T`, recorded as future work, gated on `where` clauses. P-90 says so: "it needs a `where` clause that binds a type variable in an `extends` clause, which neither path implements, and it is not tried before then." The specification that his yes of 2026-09-26 ordered refuses the bare `Nothing` by instantiation exclusion, with or without a `where` clause, since one object would be a `Maybe` of every type at once (`Specification/basic-lib/convenience.tex`, its callout on `Nothing`; F-21, F-167). And the team's `where` forms are now being built (P-151), so the entry reads as if the gate were about to open. He held P-90 for his answer, so the entry is unchanged.
    - Landed: The entry as it reads: the bare form waits for `where` clauses. Default: as it reads, until he answers.
@@ -232,7 +252,14 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
    - Home: F-294; R-1348 and R-834; `compile-ladder/rung-spec-triage-export/REPORT.md`, section 3; `compile-ladder/climb-batch-39d/RECORD.md`, "Items for the curator, and where each is in `PLAN.md`"; `reviews/batch-39d-review.md`, section 3; PLAN, "Climb batch 39d, listed for his review", fork A1
    - Needed by: the checker rung that takes R-1348 and R-834 (PLAN, phase 4, "Beside the steps", "The checker") (set by the landing workflow).
 
-### Code generation and the run time (1)
+### Code generation and the run time (2)
+
+660. **Do walk's random draws equal the compiled path's (fork R1 of climb batch 41)?** A draw of `drandom` or `drandomZZ32` mixes the current task's pedigree, its place in the tree of forked tasks (P-187). The two paths fork differently: compiled, a group's first arm runs in its parent and the later arms are children, and a call's arguments fork only where `ParallelismAnalyzer` marks them; walk makes every block of a `do ... also do` a task, and forks a tuple's elements and a call's arguments where `TupleTask.worthSpawning` judges it worth it (F-350). So the two trees differ, and a program's draws can differ between the paths.
+   - Landed: nothing yet; climb batch 41's rung P builds (a). Default: (a), each path schedule-free on its own tree: a draw depends on the task's place in that path's fork tree and on nothing else, so that a program's draws are the same at one thread and at four on each path, and may differ between the paths; P-187's own words, "a draw ... depends on that place and not on the schedule".
+   - The other way: (b) both paths follow the specification's implicit threads, every arm and every argument of a call a child, forked or not (`Specification/basic/evaluation/parallelism.tex`, "Threads and Parallelism"), so that the draws agree; (c) walk follows the compiled path's tree, its first arm in its parent and its arguments by the compiled analysis.
+   - Its cost: Under (a), rung P reports the team's `DrandomScheduleFreeCompiled` sum under walk beside the compiled 4114035, and a difference is filed as a row (`NEW-P-2`) whose repair is his choice between (b) and (c). Under (b), the compiled code numbers a child at every argument that it does not fork, on the step's hot path, and the team's test asserts another value than 4114035. Under (c), walk's tasks change to follow the compiled path's tree. For microGPT: none; the model draws no random number. Consequential, since the record does not settle it.
+   - Home: `coordinator/CLIMB-BATCH-41.md`, section 3, "The consequential forks", R1; POSITIONS P-187; F-350; `compile-ladder/climb-batch-41/`, rung P's report, after the landing
+   - Needed by: climb batch 41, whose rung P builds the default (PLAN, phase 4, step 2, its third target).
 
 524. **Is the baseline that P-7 names the careful scalar Java program, or the fastest Java that keeps the checks?** The Java baseline's question. P-7 calls the pure-Java microGPT "the optimal result, the one to aim at". The program in `java-baseline/` is plain loops over `double[]` on one thread, with the arithmetic of the Fortress source: 0.10 ms a step. It is not the fastest Java for this model: the Vector API in the products alone gives 75 µs, and other savings are not measured (F-355).
    - Landed: The scalar program is the baseline, as its worker's brief said, with the Vector API variant measured beside it. Not a decision of his.
