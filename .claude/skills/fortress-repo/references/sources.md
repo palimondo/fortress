@@ -2120,3 +2120,13 @@ The other parts, from the landing's list of the skill's sentences that it made f
 - `tests-writing.md`, "Names, comments, citations", the parallel range: the grain knob on both paths. F-506; `Library/RangeInternals.fss:21-23`, `:1389`.
 - `interpreter.md`, "The model program": the gate's steps do not run microGPT; the walk check named as such; the compiled check by `mg-compiled.sh`. F-491; `explorations/coordinator/tools/mg-compiled.sh`'s header; `climb-batch-41/gate/summary.txt:169-181`.
 - `gate.md`, "What it writes": the `# microgpt-compiled` lines. `climb-batch-41/gate/summary.txt:175-181`; the orientation admission's "Outside the orientation", item 7.
+
+The cold read of these changes, 2026-12-12, its flags settled by the writer (`explorations/compile-ladder/climb-batch-41/skills/cold-read.md`).
+
+- `compiler.md`, "Dispatch": the method named per name; the whole name left without dispatch where one inherited overload is of the three kinds; the parametric operator defined; the domain read with the supertrait's static arguments put in, against the compiled type's own parameters. `CodeGen.java:1773-1793` (`plain = false; break` and `continue`); `compiler/index/ParametricOperator.java:23`.
+- `compiler.md`, the dispatch trap: the three kinds named by pointer, with no error. F-490; R-1464.
+- `compiler.md` and `tests-writing.md`, the parallel `for`: `FORTRESS_LOOP_CHUNK` named as the environment variable it is; 17 elements on the one library, 18 on the prelude. `runtimeSystem/LoopChunk.java:7`, `:19`; `Library/RangeInternals.fss:1389`; `Library/CompilerLibrary.fss:357-366`.
+- `compiler.md`, the `where` gap: R-1465's example from its row.
+- `compiler.md`, "Inference": the later compile in a new process; the first compile passes and the next fails. F-493; R-1468.
+- `interpreter.md`, "The model program": the compiled check moved after the walk check's bullets; asked for by the brief; no `full`; its own `<work-dir>`; the jars reused and never compiled again. `mg-compiled.sh:11-15`, `:27`, `:53-54`, `:108-119`.
+- `gate.md`, "What it writes": the two prefixes, each with its script. `climb-batch-41/gate/summary.txt:169-181`.

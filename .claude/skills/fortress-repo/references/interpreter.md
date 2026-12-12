@@ -184,9 +184,11 @@ The gate's steps do not run microGPT. Check the model under walk when your brief
 
 Each check starts from an empty private cache and writes `<work-dir>/<name>.txt`. A check passed if its `VERDICT:` line ends with `-- ALL PASS` and its last line starts with `rc=0`. The script exits 0 only if all three checks passed. Read only these verdicts.
 
-To check the three programs compiled on the one library, run `mg-compiled.sh`, beside `mg-run.sh`, with the same arguments. Run it in the background, as `session.md`, "Long commands", says. It writes the same lines. If `<work-dir>/../onelib-jars` holds no compiled one library, the script first compiles one, for up to about 8 minutes.
-
 That last line is the check's time line. The last landing's line is the time line of the same check that the last landing's gate recorded. The time line gives the check's time and host beside it. Each landing compares the two to check P-30. Two hosts of one CPU model can differ in speed (the `cloud-container` skill, its machine part), so their ratio shows a regression only roughly. The script gives the ratio only if both lines name the same CPU model and thread count.
 
 - Add the word `full` only if your brief asks for it. For C4 and the APL program, it runs `MicroGptFlatCheck.fss` and `MicroGptAplCheck.fss`. C5 has no full check, so the script runs `MicroGptQuick.fss`. The script stops each check after 90 minutes. A full run takes far longer than the quick checks: run it as `session.md`, "Long commands", says.
 - If you change a line of the model, put the change in your report as a diff.
+
+When your brief asks for the compiled check, run `mg-compiled.sh <work-dir> <label> [threads]`, beside `mg-run.sh`. It compiles the three quick checks on the one library and runs them. It takes no `full`. Run it in the background, as `session.md`, "Long commands", says. It writes the same files and lines as `mg-run.sh`, with a time line beside the last landing's, so give it a `<work-dir>` of its own.
+
+The script uses the compiled one library in `<work-dir>/../onelib-jars`, or else in `<work-dir>/onelib-jars`. If neither holds it, the script first compiles it there, for up to about 8 minutes. It never compiles those files again. After you change the library or the compiler, give it a new `<work-dir>` whose parent holds no `onelib-jars`.
