@@ -1,0 +1,14 @@
+Record: climb batch 41's landing: the pass on 41 entries, four splits, the three quick checks compiled, five POSITIONS lines by the fewest words
+
+- F-58 and F-487: the loaders' and vocabularies' sizes move to F-487; the checker's counts stay F-58's, the APL program's zero by its link; F-450 points to F-487 for decision D's form.
+- F-491: microGPT's three quick checks compile and run 7 of 7 on the landed tree; the walls of each rung's tree go to the history; the full checks owed.
+- F-70 and F-503: the bound check of a written static argument at a top-level call moves to F-70; F-433 points there; F-503 adds a defect read in the code.
+- F-83 and F-91: the implicit strided subscript's completion moves to `narrowToRange`'s entry.
+- F-11, F-41, F-443, F-455 and F-488: sentences that the landing made false, corrected or removed; F-488's opening dated, with the floor F1's step.
+- F-12 and F-358: where the shares that they leave unmeasured are measured.
+- F-133, F-456 and F-504: defects read in the code by rungs G, T and A, with no run.
+- F-505, F-506 and F-507: the draws and the grain under the prelude, the four-thread limit, the floating-point limit in the present, and what an arm in line equals.
+- F-350, F-356, F-489, F-497 to F-501: one home for the knob, the pedigree and the floor F1; the measured commit's grains and lines.
+- F-32: 377 of 405 live bindings. F-99, F-133, F-135, F-490, F-492, F-493: rows' and reports' detail to their homes.
+- P-84, P-186, P-187, P-188 and P-189: by the fewest words under the curator's rule of 2026-10-31; each decision unchanged.
+- R-1471: its notes state the decision in words.
