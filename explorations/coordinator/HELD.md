@@ -2,6 +2,10 @@
 
 # Held list
 
+## Held in chat (2026-12-12)
+
+- 13:11 **His rule against compiler fast paths, now P-190; for the skill writer and for analysis.** His words: "You are putting hacks into the compiler that build fast paths only for specific library functions that we are optimizing now for performance?? What kind of fucked up reward hacking sloperator taught you this shit? You call this software engineering?!?" The table of library functions that the checker would trust (fork 8's way 8c) came from the Fable 5.2 bounds probe's question 2, option (a); the Opus review worker chose and recommended it, and the coordinator passed it on as its own recommendation without naming the flaw. For the skill writer: `coordinator`'s `SKILL.md`, "The curator's role and decisions", the sort of a worker's options, and `references/delegating.md`, "What a brief holds": a review or a probe names any option that keys a compiler path to a named library function as against P-190, and the coordinator checks every recommendation against the project's design rules, not only against its measured gain and the specification's text (waits for his yes to the words). For analysis: why neither the review nor the coordinator caught it.
+
 
 ## Held in chat (2026-12-11)
 

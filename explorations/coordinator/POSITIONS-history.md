@@ -5028,3 +5028,17 @@ pointer words refreshed in: F-27, F-76, F-175
 2026-12-12 12:19Z · rewritten · from `explorations/compile-ladder/climb-batch-41/record-landing/owed.md`, "The entries that the batch added or changed: the pass" · commit `b8fccfd90` · by climb batch 41 landing workflow (Opus): "`SQCAP` is the team's later word:" cut, a reason that holds for every decision (P-26); the case's own grounds kept: the prelude's declarations in the block that names `CONVERSE`, `Maybe`'s meet already `SQCAP`, `ComparisonTest1`'s asserts; his words and his decision unchanged
 
 - P-189 **The comparisons' meet, the operator that combines two comparisons axis by axis, is named `SQCAP` (⊓) in the one library, and its name `SYMMETRIC_PARTIAL` is renamed everywhere.** His words: "I concur with the recommended option 3: Rename SYMMETRIC_PARTIAL to SQCAP everywhere". `LessThan SQCAP EqualTo` is `LessThan`, and `LessThan SQCAP GreaterThan` is `Unordered`. `SQCAP` is the team's later word: the compiler's prelude declares it on `Comparison`, `Unordered`, `LessThan`, `GreaterThan` and `EqualTo` (`LibraryBuiltin/CompilerBuiltin.fss:1459-1460`, `:1482`, `:1514-1515`, `:1524`, `:1533-1534`), in the block that names the flip `CONVERSE` (P-188), where the interpreter's library spells the same declarations `SYMMETRIC_PARTIAL` (`Library/FortressLibrary.fss:145-146`, `:156`, `:192-193`, `:203-204`, `:218`); and the one library already names the `Maybe` types' meet `SQCAP` (`Library/FortressLibrary.fsi:1084-1177`). The rename reaches `Library/RangeInternals.fss`, whose ranges compare their corners by it. With P-188, the team's test `library_tests/ComparisonTest1.fss`, whose 16 asserts write `SQCAP` between comparisons, runs on the one library as written. Detail: `coordinator/climb-batch-41-review.md`, check 5.
+
+### P-190
+
+2026-12-12 13:26Z · added · by coordinator: his rule of 2026-12-12 13:3x UTC in chat, on fork 8's way 8c, the checker's table of library functions
+
+### P-190
+
+2026-12-12 13:26Z · rewritten · by coordinator: title and body cut to his own words; the positive form, an optimization as a general mechanism, was the coordinator's and is left out
+
+- P-190 **The compiler holds no fast path keyed to a named library function: an optimization is a general mechanism that any code, the library's or a program's, can use.** His words, on the table of library operations that the checker would trust, proposed for the bounds checks (fork 8 of review-queue item 661): "You are putting hacks into the compiler that build fast paths only for specific library functions that we are optimizing now for performance?? ... You call this software engineering?!?" The compiler here is the checker, the code generator and the class loader. None of them names a library function, or a function of microGPT's programs, to give it a speed or a proof that other code cannot get by the same rule. So fork 8's way 8c, a table in the checker of the library operations that call a function only inside a range, is declined. Why: the goal is a language that runs fast for any program, measured by microGPT (P-7), not a compiler tuned to the functions that microGPT calls today.
+
+### P-190
+
+2026-12-12 13:27Z · noted · correcting the 1st block of 2026-12-12 13:26Z · by coordinator: the rule's message is of 2026-12-12T13:11:12Z, not 13:3x; his answer "Yes, 8c and 8f" before it is of 13:04:52Z
