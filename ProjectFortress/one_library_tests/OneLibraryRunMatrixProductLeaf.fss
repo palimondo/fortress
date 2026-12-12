@@ -1,0 +1,30 @@
+(* Compiled under the one library, the matrix product gives each element of its result the sum of its products from left to right, at sizes below, across and above the grain in each dimension. *)
+component OneLibraryRunMatrixProductLeaf
+export Executable
+
+left(i: ZZ32, j: ZZ32): RR64 = (7 i + 3 j + 1).asRR64 / 11.0
+right(j: ZZ32, k: ZZ32): RR64 = 1.0 / (2 j + 5 k + 1).asRR64
+
+check[\nat n, nat m, nat p\](): () = do
+    a = matrix[\RR64,n,m\]().tabulate(fn (i: ZZ32, j: ZZ32): RR64 => left(i, j))
+    b = matrix[\RR64,m,p\]().tabulate(fn (j: ZZ32, k: ZZ32): RR64 => right(j, k))
+    c = a b
+    wrong: ZZ32 := 0
+    for x <- seq(0#n) do
+        for z <- seq(0#p) do
+            s: RR64 := a[x,0] b[0,z]
+            for y <- seq(1#(m-1)) do s := s + a[x,y] b[y,z] end
+            if NOT (c[x,z] = s) then wrong += 1 end
+        end
+    end
+    assert(wrong, 0, "elements of the " n " by " m " by " p " product other than their sum from left to right")
+  end
+
+run(): () = do
+    check[\2,3,4\]()
+    check[\16,64,16\]()
+    check[\20,17,33\]()
+    println("PASS")
+  end
+
+end
