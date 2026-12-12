@@ -2107,3 +2107,16 @@ The cold read of these changes, 2026-12-11, its flags settled by the writer (`ex
 The orientation workflow's update of `revival-changes.md` for climb batch 41 (`explorations/compile-ladder/climb-batch-41/orientation/`), installed whole from its `orientation.md` by its `judgement.md`. No section was held. Base: `revival-changes.md` at `e4c7f1e27d`, 20,746 characters; after, 20,481. The judge let the size stand over the budget. `sources-mapping.md` in that folder gives each change's source.
 
 - "Implementation limits", 2026-12-12: the R-609 silent-defect line removed. R-609 `FIXED` at `47804212ca`; F-91 and F-83 changed with it; `tests/SubscriptImplicitStridedRange.fss` gates the fix. No line replaces it: at a positive stride, the left-end rule is Python's slice default.
+
+## Climb batch 41's landing, 2026-12-12
+
+The other parts, from the landing's list of the skill's sentences that it made false (`explorations/compile-ladder/climb-batch-41/record-landing/owed.md`, C149 to C154 and C156, and `entries-report.md`, "For the skill writer"), and from the orientation judgement's fourth condition (`explorations/compile-ladder/climb-batch-41/orientation/judgement.md`).
+
+- `compiler.md`, "What the two paths share", "Dispatch": a later supertrait's more specific overload dispatched, as walk does; the cases that the dispatch leaves out. F-490; ledger R-1457 `FIXED`, R-1464; `CodeGen.laterSupertraitOverloadNames` (`CodeGen.java:1763-1792`).
+- `compiler.md`, "Traps of the compiled path", the dispatch bullet: "does not dispatch every overload" for "dispatches no overload". F-490.
+- `compiler.md`, "Traps of the compiled path", the fork bullet: a compiled parallel `for` runs at once only over a range longer than the grain knob, and on the prelude longer than the knob plus one. F-506; `Library/CompilerLibrary.fss:358-359`; `compiler_tests/RuntimeOwnOperationsCompiled.fss:41` respelled to `0#40`.
+- `compiler.md`, "The checker's gaps", the `where` bullet: the top-level call's gap narrowed to a bound that names a static parameter that the call writes no argument for. F-70; ledger R-470 `FIXED`, R-1465.
+- `compiler.md`, "The checker's gaps", "Inference": a DSL grammar's expansion accepted, but where a later JVM reads the api back from the analyzed cache. F-493; ledger R-1441 `FIXED`, R-1468.
+- `tests-writing.md`, "Names, comments, citations", the parallel range: the grain knob on both paths. F-506; `Library/RangeInternals.fss:21-23`, `:1389`.
+- `interpreter.md`, "The model program": the gate's steps do not run microGPT; the walk check named as such; the compiled check by `mg-compiled.sh`. F-491; `explorations/coordinator/tools/mg-compiled.sh`'s header; `climb-batch-41/gate/summary.txt:169-181`.
+- `gate.md`, "What it writes": the `# microgpt-compiled` lines. `climb-batch-41/gate/summary.txt:175-181`; the orientation admission's "Outside the orientation", item 7.
