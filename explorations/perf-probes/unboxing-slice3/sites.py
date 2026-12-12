@@ -7,14 +7,17 @@ put in one class, by the first rule that it meets:
   store      a read from a store: the element store's and NativeArray's get, and the helpers under them
   arith      the result of arithmetic: a number type's operator or function, the arithmetic natives, Math
   cross      a value crossing into a closure, a task or a call: a range's or generator's index handed to a loop
-             body or a reduction's closure (RangeInternals, the library's generators), a task's argument
+             body or a reduction's closure (RangeInternals, the library's generators), a task's argument, and
+             the indices that N's gathering hands to a view's get (RR64Ops.view)
   generic    a value at a generic place (T, Any): a cast, a coercion, a numeral made for a static parameter
   cell       a mutable variable's cell (MutableFValue)
   other      the rest: a literal made in a method's own code, a program's or the library's other methods
 Per class and per site: the share of the type's sampled weight (JFR's estimate of the bytes each sample stands
 for), then MB a step and boxes a step (bytes over 24 for an RR64, over 16 for a ZZ32): the share times the
 type's MB a step that perstep.py gives (the exact allocation split by the sampled shares).  Sites under 1 %
-of their type's weight are not listed."""
+of their type's weight are not listed.  Then, for each type, the code that made its boxes: the first frame above
+the site that is not a native helper's wrapper, a number type's own method or a top-level operator of the
+library (as the leaf's closure for a product's doubleMul), its 1 % and more."""
 import collections, os, re, subprocess, sys
 
 JFR = os.path.join(os.environ.get('JAVA_HOME', '/usr/lib/jvm/java-25-openjdk-amd64'), 'bin', 'jfr')
@@ -48,6 +51,7 @@ def events(path):
         elif line.startswith('}'):
             yield ev; ev = None
 
+OWN = re.compile(r'^native\.|^fortress\.Fortress(Library|Builtin)\$(RR64|ZZ32|ZZ64|Boolean)\.|^fortress\.FortressLibrary\.[^$]*\(|^com\.sun\.fortress\.nativeHelpers\.')
 SKIP = re.compile(r'\.<init>\(|\.make\(|^java\.lang\.invoke\.|LambdaForm|^jdk\.internal\.|\.makeSize\(')
 
 RULES = [
@@ -55,9 +59,9 @@ RULES = [
     ('cell', r'MutableFValue'),
     ('arith', r'simpleDoubleArith|simpleIntArith|^java\.lang\.(Math|StrictMath)|runtimeValues\.F(RR64|ZZ32)\.(plus|minus|times|negate)'
               r'|^fortress\.FortressLibrary\$(RR64|ZZ32)\.|^fortress\.FortressLibrary\.(\+|-|DOT|juxtaposition|/|\^|sqrt|exp|log|MAX|MIN|DIV|MOD|=|<|>)'
-              r'|RR64Ops'),
+              ),
     ('generic', r'cast|coerce|Numeral|\\=Nat|CONST\.'),
-    ('cross', r'^RangeInternals|Generator|\$task\d+|BaseTask|FortressTaskRunner|loop|generate|seq|reduce'),
+    ('cross', r'RR64Ops\.view|^RangeInternals|Generator|\$task\d+|BaseTask|FortressTaskRunner|loop|generate|seq|reduce'),
 ]
 
 def klass(site):
@@ -72,15 +76,17 @@ def short(f):
 
 def main():
     path = sys.argv[1]; per = {'RR64': float(sys.argv[2]) * 1e6, 'ZZ32': float(sys.argv[3]) * 1e6}
-    seen = set(); w = collections.Counter(); ws = collections.Counter(); site_class = {}
+    seen = set(); w = collections.Counter(); ws = collections.Counter(); wc = collections.Counter()
     for ev in events(path):
         if 'ForkJoinPool' not in ev['thread'] or not ev['frames']: continue
         if ev['thread'] not in seen:
             seen.add(ev['thread']); continue
         b = BOX.get(ev['cls'])
         if not b: continue
-        site = next((f for f in ev['frames'] if not SKIP.search(f)), ev['frames'][-1])
-        site = re.sub(r'\(.*', '', site)
+        i = next((j for j, f in enumerate(ev['frames']) if not SKIP.search(f)), len(ev['frames']) - 1)
+        site = re.sub(r'\(.*', '', ev['frames'][i])
+        caller = next((re.sub(r'\(.*', '', f) for f in ev['frames'][i:] if not SKIP.search(f) and not OWN.search(f)), site)
+        wc[(b[0], caller)] += ev['weight']
         k = klass(site)
         w[(b[0], k)] += ev['weight']; ws[(b[0], k, site)] += ev['weight']
     print(f'# {os.path.basename(path)}: the boxes left by site (shares of the sampled weight, scaled to perstep.py\'s MB a step)')
@@ -98,5 +104,11 @@ def main():
             v = v / tot
             if v < 0.01: break
             print(f'  {k:8s} {100 * v:5.1f}%  {v * P / 1e6:6.2f} MB  {v * P / size:9,.0f} boxes  {short(s)}')
+        print(f'### {t}: the code that made them, 1 % or more')
+        for (tt, c), v in sorted(wc.items(), key=lambda x: -x[1]):
+            if tt != t: continue
+            v = v / tot
+            if v < 0.01: break
+            print(f'  {100 * v:5.1f}%  {v * P / 1e6:6.2f} MB  {v * P / size:9,.0f} boxes  {short(c)}')
 
 main()

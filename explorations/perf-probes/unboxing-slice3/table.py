@@ -11,7 +11,8 @@ rc, and the 1-minute load average at its start and end."""
 import glob, os, re, statistics, sys, collections
 
 PAIRS = [('F1S', 'F1'), ('F1Lv', 'F1'), ('F1Lv', 'F1S'), ('F1Lp', 'F1Lv'), ('F1LvN', 'F1Lv'), ('F1LvN', 'F1w'),
-         ('F1w', 'F1'), ('F1LvN', 'F1B1'), ('F1B1', 'F1'), ('F1LvN', 'F1'), ('F0Lv', 'F0'), ('F1', 'F0')]
+         ('F1w', 'F1'), ('F1LvN', 'F1B1'), ('F1B1', 'F1'), ('F1LvN', 'F1'), ('F1LvNe', 'F1LvN'), ('F1LvNe', 'F1'),
+         ('F0Lv', 'F0'), ('F1', 'F0')]
 
 def stat(xs, how):
     xs = sorted(xs)

@@ -5,7 +5,8 @@ perf-probes/unboxed-store/jfr-breakdown.py, itself the speed probe's script with
 FortressRR64ElementStore, the matrix product's closures' lines as an argument and the worker threads' exact
 allocation.  Changes for slice 3 (perf-probes/unboxing-slice3): the store part also holds the specialised
 array's run-time helpers (RR64Specialiser) and the specialised classes' own methods (NativeArray, as before);
-a part nops holds N's Java product (RR64Ops); the default lines are F1's (3152|3170|3198: the leaf, mma, mm).
+a part nops holds N's Java product (RR64Ops); the stm part holds the specialiser's transaction lookup; the
+default lines are F1's (3152|3170|3198: the leaf, mma, mm).
 
 Time: the execution samples of the Fortress worker threads (ForkJoinPool-*), each put in one part by the
 first rule below that it meets.  Rule 1 reads the whole stack; the others read the sample's leaf frame,
@@ -53,7 +54,7 @@ def part(frames):
     leaf = re.sub(r'\(.*', '', frames[0])
     rules = [
         ('stm', r'BaseTask\.(inATransaction|getCurrentTransaction|getCurrentTask)$|FortressTaskRunner\.(getTask|task)$'
-                r'|FortressArrayStore\.transaction$|FortressRR64ElementStore\.outsideTransaction$|runtimeSystem\.Transaction|Thread\.currentThread$'),
+                r'|FortressArrayStore\.transaction$|FortressRR64ElementStore\.outsideTransaction$|RR64Specialiser\.(transaction|outsideTransaction)$|runtimeSystem\.Transaction|Thread\.currentThread$'),
         ('cell', r'MutableFValue'),
         ('nops', r'runtimeSystem\.RR64Ops'),
         ('store', r'nativeHelpers\.arrayOps|FortressArrayStore|FortressRR64ElementStore|FJavaArrayStore|FortressRR64ArrayStore|FJavaRR64ArrayStore|runtimeSystem\.RR64Specialiser'

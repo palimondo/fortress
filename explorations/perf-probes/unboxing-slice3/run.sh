@@ -23,7 +23,8 @@
 #   jfr <prog> <v> <steps> <delay>   one run of the driver with JFR at one thread: out/jfr-<prog>-<v>.{txt,jfr}.
 #   storecheck <v>      unboxed-store's StoreCheck.fss, compiled, under variant v (out/storecheck-<v>.txt).
 # The variants (variant () below): base; S (store.patch: lib-S, shadow-S); B1 (b1-leaf.patch: lib-B1, shadow-B1);
-# whole (whole.patch: lib-whole); Lv, Lp, LvN (lib-base, shadow-L, -Dfortress.ub3.layout=v|p, -Dfortress.ub3.ops=true).
+# whole (whole.patch: lib-whole); Lv, Lp, LvN (lib-base, shadow-L, -Dfortress.ub3.layout=v|p, -Dfortress.ub3.ops=true);
+# LvNe (lib-base, shadow-L2, which adds loader-ops-ew.patch, and -Dfortress.ub3.ew=true).
 # Each timed run (steps) first waits while the gate's timed runs (checker-count, mg-run.sh) or another tree's
 # C4Steps or C5Steps driver are live, every 10 s for at most 30 minutes.  Every compile and run is under nice -n 19.
 set -u
@@ -76,6 +77,8 @@ variant () {
       Lp)    echo "base L -Dfortress.ub3.layout=p" ;;
       LvN)   echo "base L -Dfortress.ub3.layout=v -Dfortress.ub3.ops=true" ;;
       LvNlog) echo "base L -Dfortress.ub3.layout=v -Dfortress.ub3.ops=true -Dfortress.ub3.log=true" ;;
+      LvNe)  echo "base L2 -Dfortress.ub3.layout=v -Dfortress.ub3.ops=true -Dfortress.ub3.ew=true" ;;
+      LvNelog) echo "base L2 -Dfortress.ub3.layout=v -Dfortress.ub3.ops=true -Dfortress.ub3.ew=true -Dfortress.ub3.log=true" ;;
       Lvlog) echo "base L -Dfortress.ub3.layout=v -Dfortress.ub3.log=true" ;;
       *) echo "unknown variant $1" >&2; return 1 ;;
     esac
