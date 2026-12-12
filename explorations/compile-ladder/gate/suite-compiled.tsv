@@ -123,6 +123,7 @@ tests/GenericSizePairNestedWalk.fss	prelude
 tests/GenericTraitGenericFunctionalMethodWalk.fss	one
 tests/GenericTraitNumberFirstMethodWalk.fss	one
 tests/GenericTraitNumberFirstOperatorWalk.fss	one
+tests/GrainKnobDefaultWalk.fss	one
 tests/ImportedCoverMeetRuleWalk.fss	one
 tests/InferContravariantWalk.fss	prelude
 tests/InferLoneBoundWalk.fss	prelude
@@ -146,6 +147,7 @@ tests/LocalFunctionValueWalk.fss	prelude
 tests/LocalRevertsInAtomicWalk.fss	one
 tests/MapExprTest.fss	one
 tests/MappedArrayReverseWalk.fss	one
+tests/MatrixProductLeafWalk.fss	one
 tests/MaybeIsNothingWalk.fss	one
 tests/MethodStaticArgInference.fss	one
 tests/MethodStaticArgInheritedGeneric.fss	prelude
@@ -209,6 +211,7 @@ tests/OverloadZZ32BesideUserTraitWalk.fss	prelude
 tests/OverloadedGenericValueBoundWalk.fss	prelude
 tests/OverrideAfterWhereBoundWalk.fss	one
 tests/OverrideInTraitWalk.fss	prelude
+tests/ParRangeGrainWalk.fss	one
 tests/PostfixAfterExponentiation.fss	one
 tests/PowChooseLcmRungE.fss	one
 tests/QQPowerExponent.fss	one
