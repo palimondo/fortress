@@ -1,0 +1,4 @@
+# The program whose object's generic dotted method, declared again by a subtrait at a narrower parameter type, is called at the trait's type runs the subtrait's declaration.
+tests=XXXGenericMethodNarrowedBySubtrait
+run
+run_out_contains=REACHED

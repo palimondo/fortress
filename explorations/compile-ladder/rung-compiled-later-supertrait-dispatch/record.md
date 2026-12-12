@@ -11,7 +11,7 @@
 
 ## For FACTS
 
-**A compiled class dispatches among a method's inherited overloads where a more specific one comes through a supertrait not its first, generic or not.** Compiled path, both libraries, functional and dotted methods; `CodeGen.laterSupertraitOverloadNames` and `dumpOverloadedMethodChaining`. Left out: declarations with static parameters of their own, parametric operators, and domains that name a static parameter other than the type's own. Tests: `compiler_tests/OverloadThroughLaterSupertrait`, `compiler_tests/OverloadThroughLaterSupertraitGeneric`, `one_library_tests/OneLibraryRunMatrixBoundsEquality`. Detail: `compile-ladder/rung-compiled-later-supertrait-dispatch/REPORT.md`, "1. What changed and why, row by row" and "2. The tests". This is F-490's subject as it now stands.
+**A compiled class dispatches among a method's inherited overloads where a more specific one comes through a supertrait not its first, generic or not.** Compiled path, both libraries, functional and dotted methods; `CodeGen.laterSupertraitOverloadNames` and `dumpOverloadedMethodChaining`. Left out: declarations with static parameters of their own, parametric operators, and domains that name a static parameter other than the type's own. A generic dotted method that a subtrait declares again at a narrower parameter type runs the trait's body where a call reaches the object at the trait's type, whatever the order of the object's `extends` clause (NEW-K-1, `compiler_tests/XXXGenericMethodNarrowedBySubtrait`), so that exception is no matter of the supertrait's place. Tests: `compiler_tests/OverloadThroughLaterSupertrait`, `compiler_tests/OverloadThroughLaterSupertraitGeneric`, `one_library_tests/OneLibraryRunMatrixBoundsEquality`. Detail: `compile-ladder/rung-compiled-later-supertrait-dispatch/REPORT.md`, "1. What changed and why, row by row" and "2. The tests". This is F-490's subject as it now stands.
 
 Sentences of FACTS entries that the rung makes false, with the words that make them true:
 
@@ -27,7 +27,11 @@ Sentences of FACTS entries that the rung makes false, with the words that make t
 
 ## The gap ledger
 
-No new row. No row's line changes. The gather closes, after the merge:
+One new row, from the skeptic's programs, for the gather's `ledger.py add` in section 5, "Overloading on the compiled path: checker and dispatch"; its reproducer is the `XXX` pair `compiler_tests/GenericMethodNarrowedBySubtraitLink.test` and `XXXGenericMethodNarrowedBySubtrait.test`:
+
+| NEW-K-1 | on the compiled path a trait's generic dotted method that a subtrait declares again at a narrower parameter type runs the trait's body where a call reaches an object of the subtrait at the trait's type: `w.kind[\String\](Only, "s")` gives `"wide"` for `w: Wide = Only` | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/overloading.tex`, "Overloading Resolution" | `ProjectFortress/compiler_tests/XXXGenericMethodNarrowedBySubtrait.test` | climb batch 41 rung K's skeptic | siblings: R-1457, R-724, R-1389. Prelude, on 76ef521a45 and on b612414ea2, with the subtrait first or later in the object's extends clause, and from the declaring component or another; the later-supertrait dispatch (`CodeGen.laterSupertraitOverloadNames`) leaves out a declaration with static parameters of its own. A call on the object's own type, `Only.kind[\String\](Only, "s")`, runs the narrower one. Walk runs the narrower one. A generic functional method so narrowed stops the compile (R-724). Not traced. |
+
+No row's line changes. The gather closes, after the merge:
 
 - R-1435: `ledger.py close 1435 --commit d0787a8688 --test OneLibraryRunMatrixBoundsEquality`.
 - R-1457: both halves fixed; `ledger.py close 1457 --commit f6ff1bdc93 --test OverloadThroughLaterSupertraitGeneric` (the plain half's test, `OverloadThroughLaterSupertrait`, from `d0787a8688`).
@@ -39,7 +43,7 @@ The hashes are those of the rung's branch; the gather takes the merged commits'.
 
 ## For the skill writer
 
-The skill's `references/compiler.md`, "What the two paths share", the "Dispatch" bullet's sentences "But the class gets a dispatch method only for a name that its own type declares. If a later supertrait brings a more specific overload of an inherited name, the compiled path runs the less specific body. Walk runs the more specific one (F-490, ledger R-1457).", and "Traps of the compiled path", its last line, "The compiled path dispatches no overload that comes through a later supertrait", are false on this tree.
+The skill's `references/compiler.md`, "What the two paths share", the "Dispatch" bullet's sentences "But the class gets a dispatch method only for a name that its own type declares. If a later supertrait brings a more specific overload of an inherited name, the compiled path runs the less specific body. Walk runs the more specific one (F-490, ledger R-1457).", and "Traps of the compiled path", its last line, "The compiled path dispatches no overload that comes through a later supertrait", are false on this tree. In their place: the compiled class dispatches among a method's overloads that come through a later supertrait, generic type or not; it does not dispatch to a generic dotted method that a subtrait declares again at a narrower parameter type, where a call reaches the object at the trait's type, whatever the supertrait's place (NEW-K-1).
 
 ## Handover
 
