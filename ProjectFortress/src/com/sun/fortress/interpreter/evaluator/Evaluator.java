@@ -352,8 +352,22 @@ public class Evaluator extends EvaluatorBase<FValue> {
         int sz = exprs.size();
         ArrayList<FValue> resList = new ArrayList<FValue>(sz);
         ArrayList<TupleTask> TupleTasks = new ArrayList<TupleTask>(sz);
-        if (sz < 2 || !TupleTask.worthSpawning()) {
+        if (sz < 2) {
             evalExprList(exprs, resList);
+        } else if (!TupleTask.worthSpawning()) {
+            // Each element runs in the place in the tree of tasks that its own task would
+            // take, the next child's, so that what it draws (nativeHelpers.DeterministicRandom)
+            // does not depend on whether a task was worth spawning.
+            Thread thread = Thread.currentThread();
+            BaseTask current = thread instanceof FortressTaskRunner ? ((FortressTaskRunner) thread).task() : null;
+            for (Expr expr : exprs) {
+                BaseTask.Pedigree saved = current == null ? null : current.enterChildPlace();
+                try {
+                    resList.add(expr.accept(this));
+                } finally {
+                    if (current != null) current.leaveChildPlace(saved);
+                }
+            }
         } else {
             for (Expr expr : exprs)
             // We want to add things to the front of the list.

@@ -18,11 +18,12 @@ import com.sun.fortress.exceptions.transactions.OrphanedException;
 import com.sun.fortress.interpreter.evaluator.transactions.ContentionManager;
 import com.sun.fortress.interpreter.evaluator.transactions.Transaction;
 import com.sun.fortress.interpreter.evaluator.transactions.manager.GreedyManager;
+import com.sun.fortress.nativeHelpers.TaskPedigree;
 import java.util.concurrent.ForkJoinWorkerThread;
 
 import java.util.concurrent.Callable;
 
-public class FortressTaskRunner extends ForkJoinWorkerThread {
+public class FortressTaskRunner extends ForkJoinWorkerThread implements TaskPedigree {
 
     private static ContentionManager manager = new GreedyManager();
     public volatile BaseTask task;
@@ -50,6 +51,11 @@ public class FortressTaskRunner extends ForkJoinWorkerThread {
 
     public BaseTask task() {
         return task;
+    }
+
+    /** The current task's next random draw, for nativeHelpers.DeterministicRandom. */
+    public long makeNewRandom() {
+        return task.makeNewRandom();
     }
 
     public static BaseTask getTask() {

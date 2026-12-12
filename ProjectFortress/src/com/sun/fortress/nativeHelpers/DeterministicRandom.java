@@ -50,8 +50,15 @@ public class DeterministicRandom {
     /** Returns a deterministic random number in the interval 
      ** [0, exclusiveMax) */
     public static double deterministicRandomDouble(double exclusiveMax) {
-        FortressTaskRunner ftr = (FortressTaskRunner) Thread.currentThread();
-        long dotProduct = ftr.task().makeNewRandom();
+        Thread thread = Thread.currentThread();
+        long dotProduct;
+        if (thread instanceof FortressTaskRunner) {
+            FortressTaskRunner ftr = (FortressTaskRunner) thread;
+            dotProduct = ftr.task().makeNewRandom();
+        } else {
+            /* Walk's task runner, whose current task keeps the pedigree too. */
+            dotProduct = ((TaskPedigree) thread).makeNewRandom();
+        }
         return fromLong(mixBits(dotProduct)) * exclusiveMax;
     }
 
