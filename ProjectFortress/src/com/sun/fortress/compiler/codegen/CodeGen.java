@@ -305,6 +305,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     private List<NumeralCoercionSite> numeralCoercionSites;
     /* The number of places of a numeral whose type names a type variable, over the component. */
     private int[] genericNumeralPlaces;
+    /* The number of tables of calls at an opened size (openedSizeTable), over the component. */
+    private int[] openedSizeTables;
     
     
     /**
@@ -445,6 +447,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         this.initializedInstanceFields_O = c.initializedInstanceFields_O;
         this.numeralCoercionSites = c.numeralCoercionSites;
         this.genericNumeralPlaces = c.genericNumeralPlaces;
+        this.openedSizeTables = c.openedSizeTables;
       
         this.component = c.component;
         this.ci = c.ci;
@@ -462,6 +465,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         closureClassNames = new HashSet<String>();
         numeralCoercionSites = new ArrayList<NumeralCoercionSite>();
         genericNumeralPlaces = new int[1];
+        openedSizeTables = new int[1];
         packageAndClassName = NamingCzar.javaPackageClassForApi(c.getName());
         String dotted = NamingCzar.javaPackageClassForApi(c.getName(), ".");
         JarOutputStream jos;
@@ -9879,10 +9883,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         }
 
         /* The callee's template, as a call that writes its static arguments names it
-           (forFunctionalRef), instantiated at the static arguments' descriptors. */
-        mv.visitTypeInsn(NEW, Naming.CACHE_TABLE_TYPE);
-        mv.visitInsn(DUP);
-        mv.visitMethodInsn(INVOKESPECIAL, Naming.CACHE_TABLE_TYPE, "<init>", "()V");
+           (forFunctionalRef), instantiated at the static arguments' descriptors, through
+           the call's own table of instances (openedSizeTable). */
+        openedSizeTable();
         Pair<String, String> calleeInfo = functionalRefToPackageClassAndMethod(fn);
         String schema = NamingCzar.jvmTypeDesc(fn.getOverloadingSchema().unwrap(), thisApi(), false);
         mv.visitLdcInsn(Naming.genericFunctionPkgClass(calleeInfo.first(), calleeInfo.second(),
@@ -9935,6 +9938,55 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         if (answer != null)
             InstantiatingClassloader.generalizedCastTo(mv, NamingCzar.jvmBoxedTypeName(answer, thisApi()));
         return true;
+    }
+
+    /*
+     * Pushes the table of the callee's instances for a call at an opened size: a static field
+     * of the class that holds the call, made at the call's first run (as genericNumeralPlace
+     * makes its value), so that the class loader is asked only for an instance that the table
+     * lacks, as a dispatch method's generic arm keeps its instances in the component's table
+     * (OverloadSet) and a generic method's finder in its own (generateGenericMethodClosureFinder).
+     * The key, the hash of the static arguments' descriptors (RTHelpers.loadClosureClass),
+     * names one instance of the one callee of the call.  In an interface, which holds no such
+     * method, a fresh table each time.
+     */
+    private void openedSizeTable() {
+        String owner = cw.className();
+        if (owner == null || cw.isInterface()) {
+            mv.visitTypeInsn(NEW, Naming.CACHE_TABLE_TYPE);
+            mv.visitInsn(DUP);
+            mv.visitMethodInsn(INVOKESPECIAL, Naming.CACHE_TABLE_TYPE, "<init>", "()V");
+            return;
+        }
+        int k = openedSizeTables[0]++;
+        String field = "openedSize$table$" + k;
+        String init = "openedSize$table$init$" + k;
+        String desc = Naming.CACHE_TABLE_DESC;
+        cw.visitField(ACC_PUBLIC + ACC_STATIC, field, desc, null, null);
+        CodeGenMethodVisitor savedMv = mv;
+        try {
+            mv = cw.visitCGMethod(ACC_PUBLIC + ACC_STATIC + ACC_SYNCHRONIZED, init, "()" + desc, null, null);
+            mv.visitCode();
+            org.objectweb.asm.Label done = new org.objectweb.asm.Label();
+            mv.visitFieldInsn(GETSTATIC, owner, field, desc);
+            mv.visitJumpInsn(IFNONNULL, done);
+            mv.visitTypeInsn(NEW, Naming.CACHE_TABLE_TYPE);
+            mv.visitInsn(DUP);
+            mv.visitMethodInsn(INVOKESPECIAL, Naming.CACHE_TABLE_TYPE, "<init>", "()V");
+            mv.visitFieldInsn(PUTSTATIC, owner, field, desc);
+            mv.visitLabel(done);
+            mv.visitFieldInsn(GETSTATIC, owner, field, desc);
+            methodReturnAndFinish();
+        } finally {
+            mv = savedMv;
+        }
+        org.objectweb.asm.Label have = new org.objectweb.asm.Label();
+        mv.visitFieldInsn(GETSTATIC, owner, field, desc);
+        mv.visitInsn(DUP);
+        mv.visitJumpInsn(IFNONNULL, have);
+        mv.visitInsn(POP);
+        mv.visitMethodInsn(INVOKESTATIC, owner, init, "()" + desc);
+        mv.visitLabel(have);
     }
 
     /* Whether the static arguments of the type t are types and sizes only, so that its
