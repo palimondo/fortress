@@ -120,7 +120,7 @@ No sentence gives the library's grain, or says that a split's block runs in sequ
 ## 5. Programs run old against new
 
 - `tests/GrainKnobDefaultWalk.fss` with `-verbose:class`, walk, new and old: section 1, the classes loaded.
-- `tmp`'s wide strided probe, `zMin:zMax:2^30` (four elements), walk: the new code gives `size 4`, a sequential and a parallel sum of ones 4 and a parallel loop's count 4; the old code stops at construction, `RangeInternals.fss:1072:16: IntegerOverflow` (R-522), so the strided grain's wrapping test splits a span beyond `ZZ32` without overflow.
+- A probe program of the rung's scratch over the strided range `zMin:zMax:2^30` (four elements), walk, by `bin/fortress` and by `old-fortress.sh`: the new code gives `size 4`, a sequential and a parallel sum of ones 4 and a parallel loop's count 4; the old code stops at construction, `RangeInternals.fss:1072:16: IntegerOverflow` (R-522), so the strided grain's wrapping test splits a span beyond `ZZ32` without overflow.
 - The three microGPT quick checks under walk, new by `mg-run.sh`, old through `old-fortress.sh` on the same programs: section 8.
 
 ## 6. Points to report reached
@@ -149,7 +149,7 @@ All on `cb726a8a86`, the code's last commit, built once after the Java edit of `
 
 - **`ant testQuick`** (the compiler, othercompiler and library tracks, the prelude's tests that the knob's default reaches among them): 'BUILD SUCCESSFUL', 'Total time: 14 minutes 56 seconds'; `[junit] Tests run: 86, Failures: 0, Errors: 0` (library), `Tests run: 263, Failures: 0, Errors: 0` (othercompiler), `Tests run: 2096, Failures: 0, Errors: 0` (compiler).
 - **`ant testOneLibrary`**: 'BUILD SUCCESSFUL', 'Total time: 11 minutes 11 seconds'; `[junit] Tests run: 223, Failures: 0, Errors: 0`.
-- **`ant testSystem`**: {{SYSTEM}}
+- **`ant testSystem`**: 'BUILD SUCCESSFUL', 'Total time: 23 minutes 42 seconds'; the four shards `Tests run: 256`, `254`, `263` and `268`, each `Failures: 0, Errors: 0`, 1,041 in all, the last landed gate's 1,038 (`climb-batch-40b/gate/summary.txt`) and the rung's three new programs of `tests/`.
 - **The count stage** (`explorations/coordinator/tools/checker-count/run.sh`, started 03:53Z on `cb726a8a86`): '#total 0', '#crash none'; `diff` against `explorations/compile-ladder/climb-batch-40b/gate/checker-count.txt` prints nothing, the table the same byte for byte. The checker is not changed, so its time is not taken.
 - **The distance stage** (`explorations/coordinator/tools/distance/run.sh`, started 03:53Z on `cb726a8a86`): '#total 0', every kind 0, '#crash none', '#seconds 164 FortressLibrary 107'; `explorations/coordinator/tools/distance/compare.sh explorations/compile-ladder/climb-batch-40b/gate/distance.txt <post>` prints 'DISTANCE SAME   0'; `dist-post/errors.tsv` holds its header alone and `explorations/compile-ladder/gate/distance-sites.tsv` none, so no site moved. Its table differs from the gate's in its `#seconds` and `#machine` lines only.
 - **The demos** (`bash tmp/run-demos.sh tmp/demos`, the driver of `compile-ladder/rung-team-demos/REPORT.md`, section 13): {{DEMOS}}
