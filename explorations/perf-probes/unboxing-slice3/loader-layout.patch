@@ -1,0 +1,289 @@
+--- a/ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiatingClassloader.java
++++ b/ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiatingClassloader.java
+@@ -475,6 +475,8 @@
+ 
+         Map<String, String> xlation  = Useful.map(xl, sargs);
+         Map<String, String> opr_xlation  = Useful.map(xl, sargs, xldata.isOprKind());
++        // PROBE (perf-probes/unboxing-slice3): the hook of the specialised instance, before the expansion
++        templateClassData = RR64Specialiser.beforeExpansion(dename, xlation, templateClassData);
+ 
+         ManglingClassWriter cw = new ManglingClassWriter(ClassWriter.COMPUTE_MAXS|ClassWriter.COMPUTE_FRAMES);
+         ClassReader cr = new ClassReader(templateClassData);
+@@ -484,6 +486,8 @@
+         Instantiater instantiater = new Instantiater(cvcw, xlation, opr_xlation, dename, this);
+         cr.accept(instantiater, 0);
+         byte[] classData = cw.toByteArray();
++        // PROBE (perf-probes/unboxing-slice3): the hook of the specialised instance, after the expansion
++        classData = RR64Specialiser.afterExpansion(dename, xlation, classData);
+         if (ProjectProperties.getBoolean("fortress.bytecode.verify", false)) {
+             try {
+                 PrintWriter pw = new PrintWriter(System.out);
+--- /dev/null
++++ b/ProjectFortress/src/com/sun/fortress/runtimeSystem/RR64Specialiser.java
+@@ -0,0 +1,266 @@
++/*******************************************************************************
++    PROBE (explorations/perf-probes/unboxing-slice3): the class loader's specialised instance at RR64.
++ ******************************************************************************/
++
++package com.sun.fortress.runtimeSystem;
++
++import java.lang.invoke.MethodHandles;
++import java.lang.invoke.VarHandle;
++import java.util.ArrayList;
++import java.util.List;
++import java.util.Map;
++
++import org.objectweb.asm.ClassReader;
++import org.objectweb.asm.ClassWriter;
++import org.objectweb.asm.Opcodes;
++import org.objectweb.asm.tree.*;
++
++import com.sun.fortress.compiler.runtimeValues.FRR64;
++import com.sun.fortress.compiler.runtimeValues.FZZ32;
++
++/**
++ * PROBE (explorations/perf-probes/unboxing-slice3): where the class loader has expanded the template of
++ * NativeArray's PrimitiveArray at the static argument RR64, it rewrites the expanded class before it
++ * defines it (InstantiatingClassloader.readAndExpandGenericThing calls afterExpansion):
++ * <ul>
++ * <li>the elements live in a double[] field of the instance, made at the length s0 in the constructor;
++ *     the field mem, the JavaArrayStore of the template, is left null, and its getter throws;</li>
++ * <li>the bodies of get, put and init00 read and write that double[], boxing and unboxing at their
++ *     boundary as the template's descriptors ask (T is FRR64 there);</li>
++ * <li>two more methods, getD(int): double and putD(int, double), read and write it bare, and the class
++ *     implements {@link Elements}, which names them.</li>
++ * </ul>
++ * Two forms of the access, chosen by the property fortress.ub3.layout: "v" mirrors the boxed store's
++ * costs (volatile element access through a VarHandle, and the current transaction asked at each access,
++ * as perf-probes/unboxed-store's FortressRR64ElementStore does); "p" is plain array access.  Any other
++ * value (the default) leaves every class as the loader expands it.  The store takes no part in a
++ * transaction: in the form "v" an access inside one is refused; an initialisation always writes and
++ * answers true; an element never written reads 0.0.  The class keeps its name, superclass, interfaces
++ * (one added), RTTI and methods.  beforeExpansion and the ops table are RR64Ops's (loader-ops.patch).
++ */
++public final class RR64Specialiser implements Opcodes {
++
++    public static final String LAYOUT = System.getProperty("fortress.ub3.layout", "");
++    public static final boolean VOLATILE = LAYOUT.equals("v");
++    public static final boolean ON = VOLATILE || LAYOUT.equals("p");
++    public static final boolean LOG = Boolean.getBoolean("fortress.ub3.log");
++
++    /** What a specialised PrimitiveArray at RR64 answers, beside its Fortress methods. */
++    public interface Elements {
++        double[] rr64$elements();
++        double getD(int i);
++        void putD(int i, double v);
++    }
++
++    static final String RV = "com/sun/fortress/compiler/runtimeValues/";
++    static final String FRR64_ = RV + "FRR64", FZZ32_ = RV + "FZZ32", FVOID = RV + "FVoid", FBOOLEAN = RV + "FBoolean";
++    static final String FJAS = RV + "FJavaArrayStore";
++    static final String ME = "com/sun/fortress/runtimeSystem/RR64Specialiser";
++    static final String ELEMENTS = ME + "$Elements";
++    static final String DFIELD = "rr64$elements";
++
++    static void log(String s) { if (LOG) System.err.println("[ub3] " + s); }
++
++    /** Whether the static argument named name of an instance is RR64. */
++    static boolean isRR64(Map<String, String> xlation, String name) {
++        String a = xlation.get(name);
++        return a != null && (a.equals("com|sun|fortress|compiler|runtimeValues|FRR64")
++                             || a.equals("com/sun/fortress/compiler/runtimeValues/FRR64"));
++    }
++
++    /** The template's bytes, or a rewrite of them that the expansion then renames (N's). */
++    public static byte[] beforeExpansion(String dename, Map<String, String> xlation, byte[] template) {
++        if (!ON) return template;
++        return template;
++    }
++
++    /** The expanded class's bytes, or the specialised class. */
++    public static byte[] afterExpansion(String dename, Map<String, String> xlation, byte[] expanded) {
++        if (!ON) return expanded;
++        if (LOG && (dename.contains("PrimitiveArray") || dename.contains("Matrix")))
++            log("expand " + dename + " " + xlation);
++        if (dename.startsWith("NativeArray$PrimitiveArray⟦") && isRR64(xlation, "T"))
++            return layout(dename, expanded);
++        return expanded;
++    }
++
++    /* ---------------- the layout ---------------- */
++
++    static byte[] layout(String dename, byte[] expanded) {
++        ClassNode cn = new ClassNode();
++        new ClassReader(expanded).accept(cn, ClassReader.SKIP_FRAMES);
++        FieldNode mem = null;
++        for (FieldNode f : cn.fields)
++            if (f.desc.equals("L" + FJAS + ";") && (f.access & ACC_STATIC) == 0) mem = f;
++        if (mem == null) { log("no store field in " + dename + ": left as expanded"); return expanded; }
++        cn.fields.add(new FieldNode(ACC_PUBLIC | ACC_FINAL, DFIELD, "[D", null, null));
++        cn.interfaces.add(ELEMENTS);
++        int rewritten = 0;
++        for (MethodNode m : cn.methods) {
++            if (m.name.equals("<init>")) { rewritten += constructor(cn, m, mem); continue; }
++            String kind = storeUse(m, mem);
++            if (kind == null) continue;
++            switch (kind) {
++              case "get": m.instructions = getBody(cn); break;
++              case "put": m.instructions = putBody(cn, false); break;
++              case "init": m.instructions = putBody(cn, true); break;
++              default: m.instructions = refuse("the field mem of a specialised PrimitiveArray at RR64"); break;
++            }
++            m.tryCatchBlocks.clear(); m.localVariables = null;
++            rewritten++;
++        }
++        cn.methods.add(getD(cn)); cn.methods.add(putD(cn)); cn.methods.add(elements(cn));
++        ClassWriter cw = new ClassWriter(ClassWriter.COMPUTE_MAXS);
++        cn.accept(cw);
++        log("layout " + (VOLATILE ? "v" : "p") + " " + dename + ": " + rewritten + " methods rewritten");
++        return cw.toByteArray();
++    }
++
++    /** The constructor: makeJavaArrayStore(n) becomes a new double[n], stored in the new field. */
++    static int constructor(ClassNode cn, MethodNode m, FieldNode mem) {
++        int n = 0;
++        for (AbstractInsnNode i = m.instructions.getFirst(), next; i != null; i = next) {
++            next = i.getNext();   // InsnList.set unlinks the node that it replaces
++            if (i instanceof MethodInsnNode) {
++                MethodInsnNode mi = (MethodInsnNode) i;
++                if (mi.getOpcode() == INVOKESTATIC && mi.desc.equals("(L" + FZZ32_ + ";)L" + FJAS + ";")) {
++                    m.instructions.set(mi, new MethodInsnNode(INVOKESTATIC, ME, "make", "(L" + FZZ32_ + ";)[D", false));
++                    n++;
++                }
++            } else if (i instanceof FieldInsnNode) {
++                FieldInsnNode fi = (FieldInsnNode) i;
++                if (fi.getOpcode() == PUTFIELD && fi.name.equals(mem.name) && fi.desc.equals(mem.desc)) {
++                    m.instructions.set(fi, new FieldInsnNode(PUTFIELD, cn.name, DFIELD, "[D"));
++                    n++;
++                }
++            }
++        }
++        if (n != 2) throw new Error("ub3: the constructor of " + cn.name + " is not the template's (" + n + " of 2 rewritten)");
++        return 1;
++    }
++
++    /** Which store operation a method's body is: "get", "put", "init", "other" (it reads mem), or null. */
++    static String storeUse(MethodNode m, FieldNode mem) {
++        boolean reads = false; String op = null;
++        for (AbstractInsnNode i = m.instructions.getFirst(); i != null; i = i.getNext()) {
++            if (i instanceof FieldInsnNode && ((FieldInsnNode) i).name.equals(mem.name)
++                && ((FieldInsnNode) i).desc.equals(mem.desc)) reads = true;
++            if (i instanceof MethodInsnNode && ((MethodInsnNode) i).owner.equals(FJAS)) {
++                String n = ((MethodInsnNode) i).name;
++                if (n.equals("get") || n.equals("put") || n.equals("init")) op = n;
++            }
++        }
++        if (!reads) return null;
++        return op == null ? "other" : op;
++    }
++
++    static InsnList getBody(ClassNode cn) {
++        InsnList l = new InsnList();
++        l.add(new VarInsnNode(ALOAD, 0));
++        l.add(new FieldInsnNode(GETFIELD, cn.name, DFIELD, "[D"));
++        l.add(new VarInsnNode(ALOAD, 1));
++        l.add(new MethodInsnNode(INVOKEVIRTUAL, FZZ32_, "getValue", "()I", false));
++        if (VOLATILE) {
++            l.add(new MethodInsnNode(INVOKESTATIC, ME, "getV", "([DI)D", false));
++        } else {
++            l.add(new InsnNode(DALOAD));
++        }
++        l.add(new MethodInsnNode(INVOKESTATIC, FRR64_, "make", "(D)L" + FRR64_ + ";", false));
++        l.add(new InsnNode(ARETURN));
++        return l;
++    }
++
++    /** put(i, v): (); init00(i, v): Boolean, which always writes and answers true. */
++    static InsnList putBody(ClassNode cn, boolean init) {
++        InsnList l = new InsnList();
++        l.add(new VarInsnNode(ALOAD, 0));
++        l.add(new FieldInsnNode(GETFIELD, cn.name, DFIELD, "[D"));
++        l.add(new VarInsnNode(ALOAD, 1));
++        l.add(new MethodInsnNode(INVOKEVIRTUAL, FZZ32_, "getValue", "()I", false));
++        l.add(new VarInsnNode(ALOAD, 2));
++        l.add(new TypeInsnNode(CHECKCAST, FRR64_));
++        l.add(new MethodInsnNode(INVOKEVIRTUAL, FRR64_, "getValue", "()D", false));
++        if (VOLATILE) {
++            l.add(new MethodInsnNode(INVOKESTATIC, ME, "putV", "([DID)V", false));
++        } else {
++            l.add(new InsnNode(DASTORE));
++        }
++        if (init) {
++            l.add(new InsnNode(ICONST_1));
++            l.add(new MethodInsnNode(INVOKESTATIC, FBOOLEAN, "make", "(Z)L" + FBOOLEAN + ";", false));
++        } else {
++            l.add(new MethodInsnNode(INVOKESTATIC, FVOID, "make", "()L" + FVOID + ";", false));
++        }
++        l.add(new InsnNode(ARETURN));
++        return l;
++    }
++
++    static InsnList refuse(String what) {
++        InsnList l = new InsnList();
++        l.add(new TypeInsnNode(NEW, "java/lang/UnsupportedOperationException"));
++        l.add(new InsnNode(DUP));
++        l.add(new LdcInsnNode("probe ub3: " + what));
++        l.add(new MethodInsnNode(INVOKESPECIAL, "java/lang/UnsupportedOperationException", "<init>", "(Ljava/lang/String;)V", false));
++        l.add(new InsnNode(ATHROW));
++        return l;
++    }
++
++    static MethodNode getD(ClassNode cn) {
++        MethodNode m = new MethodNode(ACC_PUBLIC, "getD", "(I)D", null, null);
++        m.instructions.add(new VarInsnNode(ALOAD, 0));
++        m.instructions.add(new FieldInsnNode(GETFIELD, cn.name, DFIELD, "[D"));
++        m.instructions.add(new VarInsnNode(ILOAD, 1));
++        if (VOLATILE) m.instructions.add(new MethodInsnNode(INVOKESTATIC, ME, "getV", "([DI)D", false));
++        else m.instructions.add(new InsnNode(DALOAD));
++        m.instructions.add(new InsnNode(DRETURN));
++        return m;
++    }
++
++    static MethodNode putD(ClassNode cn) {
++        MethodNode m = new MethodNode(ACC_PUBLIC, "putD", "(ID)V", null, null);
++        m.instructions.add(new VarInsnNode(ALOAD, 0));
++        m.instructions.add(new FieldInsnNode(GETFIELD, cn.name, DFIELD, "[D"));
++        m.instructions.add(new VarInsnNode(ILOAD, 1));
++        m.instructions.add(new VarInsnNode(DLOAD, 2));
++        if (VOLATILE) m.instructions.add(new MethodInsnNode(INVOKESTATIC, ME, "putV", "([DID)V", false));
++        else m.instructions.add(new InsnNode(DASTORE));
++        m.instructions.add(new InsnNode(RETURN));
++        return m;
++    }
++
++    static MethodNode elements(ClassNode cn) {
++        MethodNode m = new MethodNode(ACC_PUBLIC, DFIELD, "()[D", null, null);
++        m.instructions.add(new VarInsnNode(ALOAD, 0));
++        m.instructions.add(new FieldInsnNode(GETFIELD, cn.name, DFIELD, "[D"));
++        m.instructions.add(new InsnNode(ARETURN));
++        return m;
++    }
++
++    /* ---------------- run time: the store's operations ---------------- */
++
++    private static final VarHandle ELEMENT = MethodHandles.arrayElementVarHandle(double[].class);
++
++    public static double[] make(FZZ32 n) {
++        return new double[n.getValue()];
++    }
++
++    /** As FortressArrayStore.transaction(): the transaction of the current compiled task, or null. */
++    static Transaction transaction() {
++        return Thread.currentThread() instanceof FortressTaskRunner ? BaseTask.getCurrentTransaction() : null;
++    }
++
++    static void outsideTransaction() {
++        if (transaction() != null)
++            throw new UnsupportedOperationException("probe ub3: a specialised RR64 array takes no part in a transaction");
++    }
++
++    public static double getV(double[] e, int i) {
++        outsideTransaction();
++        return (double) ELEMENT.getVolatile(e, i);
++    }
++
++    public static void putV(double[] e, int i, double v) {
++        outsideTransaction();
++        ELEMENT.setVolatile(e, i, v);
++    }
++}
