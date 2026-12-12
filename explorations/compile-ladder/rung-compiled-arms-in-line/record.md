@@ -1,6 +1,6 @@
 # Rung T (`rung-compiled-arms-in-line`), climb batch 41: record lines for the gather
 
-The fix: `81d263d543` and `182e188f7e` on `wip/rung-compiled-arms-in-line` (tests `98e58463a3`). Detail: `REPORT.md` beside this file.
+The fix: `81d263d543` and `182e188f7e` on `wip/rung-compiled-arms-in-line` (tests `98e58463a3`). Two launches worked the rung; the second changed no code and ran the whole tracks and the gate's step 7 list on `182e188f7e`. Detail: `REPORT.md` beside this file.
 
 ## Record lines
 
@@ -10,6 +10,7 @@ The fix: `81d263d543` and `182e188f7e` on `wip/rung-compiled-arms-in-line` (test
 4. **`runtime.printTaskTrace` reads `BaseTask.parent` (by reflection), and an arm in line gives the trace its task class's name as loaded.** Evidence: `ProjectFortress/src/com/sun/fortress/nativeHelpers/runtime.java:40-90`; on the probe's patch alone, `RuntimeOwnOperationsCompiled` at one thread printed `Task: com.sun.fortress.runtimeSystem.BaseTask$ArmInLine` where the base printed `Task: fortress.CompilerLibrary$task0`, and with a string constant a generic arm printed its template's name; on the final code both print the base's lines (direct runs at `FORTRESS_THREADS=1`). Meaning: the naive-costs probe's "nothing reads `BaseTask.parent`" (`explorations/perf-probes/naive-costs/REPORT.md:263`) is wrong; a change to how tasks are linked must keep that chain.
 5. **The class loader rewrites a field's or method's owner per instance, but passes an `ldc` constant through unchanged.** Evidence: `ProjectFortress/src/com/sun/fortress/runtimeSystem/MethodInstantiater.java:71-72`, `:199-201`; the generic-arm trace above. Meaning: generated code that names an instance class does it through an owner (here a static field `traceName$` that each task class fills in its initializer, `BaseTask.callerClassName`).
 6. **R-640 does not reproduce at `76ef521a45`.** Evidence: `library_tests/TimingRungT.fss`'s run step at `FORTRESS_THREADS=4`, `JAVA_FLAGS` unset, 12 of 12 pass with no `StackOverflowError` on the base (`old-fortress.sh /home/user/fortress-base41`), after `81d263d543`, and after `182e188f7e` (REPORT.md, "R-640, run once after the fix"). Meaning: the row stays open, rewritten below; its status's word, "the failure reproduces", no longer holds at the base (`forCurator`, form).
+7. **`compiler_tests/GroupJoinsOnJvmErrorCompiled` asserts what a group does where its later arm forks, so it passes at four threads only.** At one thread its second arm is never forked, and an arm not forked is not run when the first arm leaves by a `StackOverflowError`, so the program prints `at the group's end: started 0, flag 0` and its `run_out_contains` (`started 1, flag 1`) fails; the base does the same at one thread (`old-fortress.sh /home/user/fortress-base41 … run GroupJoinsOnJvmErrorCompiled` at `FORTRESS_THREADS=1`: `at the group's end: started 0, flag 0`, rc 1), and so does the final code. Conditions: the suites run it at four threads, where it passes (`junit.sh`, `OK (124 tests)` with it). Meaning: run directly at one thread, it is not a check of the arms in line; the other 15 compiled tests of exits and groups pass there by their keys (REPORT.md, "The tests, failing and passing").
 
 ## FACTS.md
 
@@ -35,7 +36,7 @@ Sentences of FACTS that this change makes false or narrows (no entry edited here
 
 ## Handover state line
 
-Climb batch 41, rung T (`rung-compiled-arms-in-line`): compiled, a group's later arm runs in line where nothing forks, in its task's pedigree place, with its numeral places shared and the task trace as before (R-1461; `ArmInLineJUTest` red on the base, green after; `ArmInLineNumeralOnceCompiled`, `ArmInLinePedigreeCompiled` green at one thread and four); 124 compiled tests of groups, exits, atomic arms and numerals and 96 atomic runs pass; R-640 does not reproduce on the base (12 of 12 before and after), rewritten, not closed.
+Climb batch 41, rung T (`rung-compiled-arms-in-line`): compiled, a group's later arm runs in line where nothing forks, in its task's pedigree place, with its numeral places shared and the task trace as before (R-1461; `ArmInLineJUTest` red on the base, green after; `ArmInLineNumeralOnceCompiled`, `ArmInLinePedigreeCompiled` green at one thread and four); 124 compiled tests of groups, exits, atomic arms and numerals and 96 atomic runs pass, and the tests of exits and groups directly at one thread as on the base; `ant testQuick` (2098, 263 and 86 tests, no failure) and `ant testOneLibrary` (220, no failure) pass, and the gate's step 7 list passes 404 of 404 at one thread; R-640 does not reproduce on the base (12 of 12 before and after), rewritten, not closed.
 
 ## Revival change
 

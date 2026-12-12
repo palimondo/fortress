@@ -1,14 +1,14 @@
 # Rung T, climb batch 41: a group's later arm runs in line where nothing forks
 
 problem: the compiled step makes a task object for every arm of a parallel group after the first, also where nothing forks, 10 to 12 % of C4's and C5's step at one thread (R-1461, `explorations/fortress-gap-ledger.md:1593`; the naive-costs probe's measurement, `explorations/perf-probes/naive-costs/REPORT.md:115-130`)
-spec: `Specification/basic/evaluation/parallelism.tex:89-99`, "Threads and Parallelism": implicit threads run fork-join style, and an implementation may serialize portions of any group of implicit threads
+spec: "Threads and Parallelism": implicit threads run fork-join style, and an implementation may serialize portions of any group of implicit threads, `Specification/basic/evaluation/parallelism.tex:89-99`
 precedent: the naive-costs probe's final form, `explorations/perf-probes/naive-costs/b-arm-in-line.patch:1-302`; `BaseTask.joinOrRun`'s save and restore of the current task round an arm it runs (`ProjectFortress/src/com/sun/fortress/runtimeSystem/BaseTask.java:265-285`); `CodeGen.genericNumeralPlace`'s read of a place's static field (`ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:9598`)
-deviation: a numeral place whose code is compiled twice is one place, found by its node (`CodeGen.placeOf`, `CodeGen.java:9491`), where the probe made two
-deviation: the stand-in gives the task trace its task class's name as loaded (`BaseTask.traceName`, `BaseTask.java:202-215`; `CodeGen.generateTaskTraceName`, `CodeGen.java:6793-6803`; `nativeHelpers/runtime.java:45`), where the probe's printed `BaseTask$ArmInLine`
-deviation: `nativeHelpers/runtime.java` is edited, one line, beyond the files that the section names (`runtime.java:45`)
-historical: `ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java`, `ProjectFortress/src/com/sun/fortress/runtimeSystem/BaseTask.java`, `ProjectFortress/src/com/sun/fortress/runtimeSystem/FortressTaskRunner.java`, `ProjectFortress/src/com/sun/fortress/nativeHelpers/runtime.java` (all four are in `a874948ac`)
+deviation: where the probe made two numeral places for a place whose code is compiled twice, it is one place, found by its node, `CodeGen.placeOf`, `ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:9491`
+deviation: where the probe's trace printed `BaseTask$ArmInLine`, the stand-in gives the task trace its task class's name as loaded: `BaseTask.traceName`, `ProjectFortress/src/com/sun/fortress/runtimeSystem/BaseTask.java:202-215`; `CodeGen.generateTaskTraceName`, `ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:6793-6803`; `ProjectFortress/src/com/sun/fortress/nativeHelpers/runtime.java:45`
+deviation: one line is edited in a file beyond those that the section names, `ProjectFortress/src/com/sun/fortress/nativeHelpers/runtime.java:45`
+historical: four files of the team's last commit, `a874948ac`: `ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java`, `ProjectFortress/src/com/sun/fortress/runtimeSystem/BaseTask.java`, `ProjectFortress/src/com/sun/fortress/runtimeSystem/FortressTaskRunner.java`, `ProjectFortress/src/com/sun/fortress/nativeHelpers/runtime.java`
 
-One launch worked this rung. Branch `wip/rung-compiled-arms-in-line`, cut from `76ef521a45`; seeded from `/home/user/fortress-base41` with `seed-worktree.sh` (exit 0). Commits: `98e58463a3` (the tests), `81d263d543` (the fix), `182e188f7e` (the trace's name for an arm of a generic function), then this report. The final code is `182e188f7e`.
+Two launches worked this rung. Branch `wip/rung-compiled-arms-in-line`, cut from `76ef521a45`; seeded from `/home/user/fortress-base41` with `seed-worktree.sh` (exit 0). The first launch made the commits `98e58463a3` (the tests), `81d263d543` (the fix), `182e188f7e` (the trace's name for an arm of a generic function) and `152ab4e0c3` (this report's first form, pushed); a restart of the machine (boot 2026-12-12 02:08:46, `uptime -s`) ended it during `ant testQuick`, whose log stops without its verdict. The second launch took over at `152ab4e0c3`: it read the first launch's transcript for the order of the test, its failure and the fix (below, as quoted), read each finished log's verdict and ran none of them again, ran the seeding command again ("already has a build; left as it is") and `ant compileAll` (nothing compiled; "Caches … caches kept", "caches-one kept"), so the build is `182e188f7e`'s, and then ran what had not run: the whole tracks, the gate's step 7 list, and the compiled tests of exits and groups directly at one thread (below). The final code is `182e188f7e`; the second launch changed no code.
 
 ## What changed and why
 
@@ -97,6 +97,25 @@ The 74 files of the groups run, in one JVM (the probe's own 21 are named in the 
 
 The four-thread atomic runs (`gate.md`, "The atomic runs"), with a fourth run of each at one thread, where every eligible arm runs in line: 24 programs, 96 runs, `PASS` in 96 (`# atomic <P> threads=<4|1> PASS`), on `81d263d543` (01:52Z) and again on the final code (02:01Z).
 
+The compiled tests of exits and groups, run directly at one thread on the final code by the second launch (ended 02:15Z), each compiled, run with `FORTRESS_THREADS=1`, and judged by its `.test`'s keys (`run_out_contains`, `run_exits_nonzero`, `run_err_contains`, no `FAIL`):
+
+    echo "Expected: each passes by its .test keys at one thread, where every arm without a handler runs in line"
+    cd ProjectFortress; ../bin/fortress compile compiler_tests/<P>.fss; FORTRESS_THREADS=1 ../bin/fortress run <P>
+        # one-thread LabelExitCompiled compile-rc=0 run-rc=0 judged=yes
+        # one-thread ExitAfterLabelCompletedCompiled compile-rc=0 run-rc=0 judged=yes
+        # one-thread ExitOutOfAtomicCompiled compile-rc=0 run-rc=0 judged=yes
+        # one-thread GroupJoinsOnJvmErrorCompiled compile-rc=0 run-rc=1 judged=no
+        # one-thread ForkedArgumentsStackOverflowCompiled compile-rc=0 run-rc=1 judged=yes
+
+15 of 16 by their keys: also `LabelEvaluationIdentityCompiled`, `LabelNumeralValueCompiled`, `TaskArmLocalSlot`, `TryInArmRungG`, `LocalBindingForkedNumeralCompiled`, `LocalFunctionGenericContextCompiled`, `NatRtTask`, `AtomicEndsArmCompiled`, `AtomicNestedReadsKeptCompiled`, `AlsoArmThrowsJoinsCompiled`, `CallArgumentsForkCompiled`. `GroupJoinsOnJvmErrorCompiled` asserts what four threads do (its second arm started on another worker and joined); at one thread its second arm is never forked, so it is not run (F-350), and the final code prints `at the group's end: started 0, flag 0` and exits 1. The base does the same:
+
+    echo "Expected: the base at one thread prints the same line, 'started 0, flag 0', and exits non-zero"
+    $OLD run GroupJoinsOnJvmErrorCompiled          # OLD: old-fortress.sh /home/user/fortress-base41 <tree>/tmp/old-caches, FORTRESS_THREADS=1, after $OLD compile
+        at the group's end: started 0, flag 0
+        base run rc=1
+
+At four threads it passes (the groups run above).
+
 ## R-640, run once after the fix
 
 Its row's command: `library_tests/TimingRungT.fss` compiled, its run step at `FORTRESS_THREADS=4` with `JAVA_FLAGS` unset (`bin/run`'s `-Xmx1536m`, the JVM's default 1 MB thread stacks), twelve runs on the base's code (`old-fortress.sh /home/user/fortress-base41 <tree>/tmp/old-caches`) and twelve on the tree, each `StackOverflowError` counted:
@@ -125,6 +144,7 @@ The ways the language and the run time offer, and the choice: see "Decisions".
 - `RuntimeOwnOperationsCompiled` at one thread: base prints `Task: fortress.CompilerLibrary$task0` then `Task: RuntimeOwnOperationsCompiled`; the final code prints the same two lines.
 - `GenericArmTrace` (scratch probe) at one thread: the final code prints the base's lines (above).
 - `TimingRungT` at four threads, default stacks: 12 of 12 on both (above).
+- `GroupJoinsOnJvmErrorCompiled` at one thread: base and final both print `at the group's end: started 0, flag 0` and exit 1 (above).
 - A program's own numeral coercion in an arm run in line: it runs once on the base, twice on the probe's patch alone, once on the final code (`plainRuns`, asserted 1; the `Tag[\RR64\]` place, asserted 1).
 
 ## Sentences of the specification made false
@@ -137,7 +157,27 @@ None, as the section says (STAGE_BLIND): the edits are in the code generator, th
 
 ## Whole tracks and the listed programs
 
-`ant testQuick`, `ant testOneLibrary` and the gate's step 7 list (`explorations/coordinator/tools/suite-compiled/run.sh explorations/compile-ladder/gate/suite-compiled.tsv - tmp/rung-compiled-arms-in-line/listed tmp/rung-compiled-arms-in-line/listed-out`) run on `182e188f7e`, in that order; their verdicts follow in the next commit of this report.
+On the final code, `182e188f7e`, run by the second launch one after another, each once (the first launch's `ant testQuick` was cut off by the restart and gave no verdict):
+
+    ant testQuick                  # 02:15Z to 02:31Z
+        [junit] Tests run: 86, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 192.776 sec      (LibraryJUTest)
+        [junit] Tests run: 263, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 279.822 sec     (OtherCompilerJUTest)
+        [junit] Tests run: 2098, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 917.507 sec    (CompilerJUTest)
+        BUILD SUCCESSFUL
+        Total time: 15 minutes 24 seconds
+    ant testOneLibrary             # 02:31Z to 02:39Z
+        [junit] Tests run: 220, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 454.932 sec     (OneLibraryJUTest)
+        BUILD SUCCESSFUL
+        Total time: 7 minutes 39 seconds
+
+The gate's step 7 list on the same code, as the gate runs it (each program at `FORTRESS_THREADS=1`, where every eligible arm runs in line; 294 under the one library, 110 under the prelude):
+
+    explorations/coordinator/tools/suite-compiled/run.sh explorations/compile-ladder/gate/suite-compiled.tsv - tmp/rung-compiled-arms-in-line/listed tmp/rung-compiled-arms-in-line/listed-out    # 02:39Z to 03:26Z
+        LISTED	404	PASS 404	FAIL 0	LEAVES 0	GONE 0
+        CANDIDATES	0	JOINS 0
+        EXIT=0
+
+No listed program fails, none leaves, and the list after the run equals `explorations/compile-ladder/gate/suite-compiled.tsv` (`diff` of the two, less their `#` lines, prints nothing). No step-10 list was run: no program outside the list can pass by this change (decision 10).
 
 ## Points to report reached
 
@@ -145,7 +185,7 @@ None, as the section says (STAGE_BLIND): the edits are in the code generator, th
 2. **Each test, failing on the base and passing after, and the runs at one thread and four.** Above: `ArmInLineJUTest` 2 of 3 failing on the base, 3 of 3 after; the two run tests green on the base and after at `FORTRESS_THREADS=1` and `4`, the numeral test failing on the probe's patch alone.
 3. **The pedigree.** `DrandomScheduleFreeCompiled` at one thread and at four, base and final: `PASS` in all four runs (sum 4114035); `ArmInLinePedigreeCompiled` likewise (253020).
 4. **A program's own numeral coercion in an arm run in line.** Once on the base, twice on the probe's patch alone (`FAIL:  2 =/= 1`), once on the final code, at one thread and at four.
-5. **The compiled tests of groups, exits, atomic arms and forked arguments, once on the final tree.** `OK (124 tests)` over 74 files in one JVM, and `ForkByWorkJUTest` `Tests run: 5, Failures: 0`.
+5. **The compiled tests of groups, exits, atomic arms and forked arguments, once on the final tree.** `OK (124 tests)` over 74 files in one JVM, the probe's 21 among them (decision 8), and `ForkByWorkJUTest` `Tests run: 5, Failures: 0`; and 16 of them directly at one thread, 15 passing by their keys and `GroupJoinsOnJvmErrorCompiled`, a test of four threads, printing at one thread what the base prints (decision 13).
 6. **R-640 run once after the fix.** 12 of 12 pass at four threads before and after, no `StackOverflowError`; the row stays open, with a note.
 7. **Each open row that cites a file I edited, beyond the section's, and why it stays.** `BaseTask.java`: R-640 (above) and R-1461 (this rung's). `FortressTaskRunner.java`, `runtime.java`: none. `CodeGen.java` (`ledger.py find --open --all --cites ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java`, 39 rows): R-1255, R-406, R-320, R-375, R-594, R-1212, R-1257, R-1310, R-1389, R-1420, R-1422, R-1457, R-352, R-353, R-526, R-304, R-377, R-701, R-964, R-995, R-1001, R-1055, R-1067, R-1070, R-1088, R-1106, R-1203, R-1204, R-1217, R-1218, R-1219, R-1230, R-1245, R-1251, R-1344, R-1345, R-1455, R-1460, R-1461. Each but R-1461 is a defect of another construct or declaration (dispatch, overloading, assumptions, `typecase`, local functions, overrides, literals, tuples, contracts, the RTTI writer, the opened-size table, top-level variables), which this change neither reaches nor repairs, and the rung fixes no row beyond its section's (fork X3). R-526 and its sibling R-322 are the reason an arm with a `try`, `label` or `atomic` keeps its task (`mayRunInLine`); they stay open, as walls of a call's later argument. The rows that cite `CodeGen.java` by line past `:2474` now point some lines off (the file grew by 175 lines there); none was rewritten.
 8. **The files edited, for STAGE_BLIND, and a file beyond those named.** Listed under "The stages"; `nativeHelpers/runtime.java` is beyond the section's files (one line, `printTaskTrace`), for the trace (decision 4). It is rung G's file too (`runtime.loopChunk`); the two edits are in different declarations.
@@ -161,10 +201,12 @@ No step taken cannot be undone or acts against a decision on record. The reserve
 5. **The name from a static field that each task class fills in its initializer** (`BaseTask.callerClassName`, a `StackWalker`'s caller class), not a string constant (the class loader does not rewrite a constant, `MethodInstantiater.java:199-201`: an arm of a generic function printed its template's name, measured), not a class constant (not rewritten either, so it would name a class that the loader cannot make), and not `MethodHandles.lookup()` in the generated initializer, which would put names with `$` that the loader's renaming reads into generated code (not tried). The field's owner is rewritten per instance like any field owner.
 6. **An arm with a `try`, a `label` or an `atomic` keeps its task**, as the probe has it, not an operand stack cleared round an arm in line (the probe's decision 6); R-322 and R-526 are the same wall for a call's later arguments.
 7. **The tests**: the JUnit test with a third case, an arm with a `try` that keeps its task, as the guard of `mayRunInLine`; the numeral test with a generic place beside the plain one, since the sharing covers both (its generic case catches a second place only where both paths run, at four threads; its plain case catches it at any thread count); the pedigree test's value from the base at one thread and at four (253020 at both).
-8. **The groups run over a superset of 74 files**, since the record names the probe's 21 only by their first and last; `CompilerBuiltinComponent` and `CompilerLibraryComponent` left out, since `junit.sh` removes the named components' jars from the tree's caches.
+8. **The groups run over a superset of 74 files**, since the record names the probe's 21 only by their first and last; `CompilerBuiltinComponent` and `CompilerLibraryComponent` left out, since `junit.sh` removes the named components' jars from the tree's caches. The probe's own run named these 21 (its `junit.sh groups` call in the probe's worktree), each among the 74: AlsoArmThrowsJoinsCompiled, AtomicEndsArmCompiled, AtomicNestedReadsKeptCompiled, AtomicNestedViewCompiled, AtomicOwnWriteNestedCompiled, AtomicSharedReadsCompiled, AtomicTopLevelVar, CallArgumentsForkCompiled, LabelExitCompiled, LocalFunctionGenericContextCompiled, MutableTopLevelVarInLoop, NatRtTaskLink, NatRtTask, TaskArmLocalSlotLink, TaskArmLocalSlot, TryInArmRungGLink, TryInArmRungG, DrandomScheduleFreeCompiled, ForkedArgumentsStackOverflowCompiled, GroupJoinsOnJvmErrorCompiled, LocalBindingForkedNumeralCompiled (each `.test`).
 9. **R-640's before on the base's code through `old-fortress.sh`**, as the section asks for twelve runs before and after; a run's count is not a timing.
 10. **No step-10 list of programs to add**: the change alters no value that a program computes or prints (the pedigree, the trace, the numeral places, verified above), so no program outside the gate's list can pass because of it. Of the 39 programs of `ProjectFortress/tests/` that stopped at their run in `explorations/compile-ladder/suite-compiled-2026-11-24/programs.tsv` and are not listed, none holds an `also` group, a draw or a task trace, and none stopped on a stack overflow.
 11. **The team's header comment of `BaseTask` (`:26-37`) left as written**; `armInLine`'s comment says that the task is still made wherever a fork can pay, as the header says.
+12. **No closure table of an arm to share on this branch**, so the sharing that fork T1 names covers the numeral places only. On the base no expression's code makes a static table: a generic declaration's closure table is the class's, one per declaration, made in the class's static initializer (`generateGenericMethodClosureFinder`, `CodeGen.java:3930-3949`; the component's tables, `:3094-3102`, in `tabledInWrittenOrder`'s order, `:1326`), and a call at an opened size makes a fresh table at each run (`openedSizeCall`, `:9903`, its `new` at `:9970`), which rung K's fix replaces by a static table per call site. A function expression in an arm compiled twice becomes two classes, neither with static state (`forFnExpr`, `:4870-4935`): code only. Ways not taken: a general per-node registry that K's table would read, which edits `openedSizeCall`, K's declaration (fork X1); and fork T1's other way, the task's body as a static method that both paths call, since the numeral places were small. After the merge, K's per-site table in an arm compiled twice is two tables (defect 5).
+13. **The compiled tests of exits and groups run once more, directly at one thread** (16 programs), since the suites and the groups run go at four threads, where most arms fork, and only at one thread does every eligible arm run in line; judged by each `.test`'s keys. One of them, `GroupJoinsOnJvmErrorCompiled`, is a test of four threads: at one thread its second arm is never forked, so it is not run, and the base prints the same line and exit code (below).
 
 ## Defects and their homes
 
@@ -174,6 +216,10 @@ No step taken cannot be undone or acts against a decision on record. The reserve
 4. **R-640 does not reproduce at `76ef521a45`**: 12 of 12 pass before and after. Home 3's row exists; a note with the counts (`record.md`).
 5. **No run shows it: rung K's per-call table at an opened size, in a later arm compiled twice, will be made twice** once K's `openedSizeTable` (the probe's `a-opened-size-table.patch:56-92`) and this change are merged: each copy keeps its own static field. A table holds the same instances, so only its cost doubles. Not on this branch; for the batch after (`forCurator`).
 6. **No run shows it: a numeral place whose type names a type variable, in code held by an interface, has no place** (`genericNumeralPlace` answers false where `cw.isInterface()`, `CodeGen.java:9601`), so its coercion runs at each evaluation; read in the code, unchanged by this rung.
+
+## Competing declarations
+
+Each name that the rung adds was grepped, whole word, over `ProjectFortress/src/com/sun/fortress`, `ProjectFortress/src-one`, `ProjectFortress/tests`, `ProjectFortress/*_tests`, `Library` and `ProjectFortress/LibraryBuiltin` (`.java`, `.scala`, `.fss`, `.fsi`, `.test`): `ArmInLineJUTest`, `ArmInLineNumeralOnceCompiled`, `ArmInLinePedigreeCompiled`, `armInLine`, `childGamma`, `enterArmInLine`, `leaveArmInLine`, `ArmInLine`, `traceName`, `callerClassName`, `pushArmInLine`, `popArmInLine`, `armsInLine`, `runArmInLine`, `mayRunInLine`, `placeOf`, `readPlace`, `TASK_TRACE_NAME`, `generateTaskTraceName`. Each is found only in the rung's own files (`BaseTask.java`, `FortressTaskRunner.java`, `CodeGen.java`, `runtime.java`, `ArmInLineJUTest.java` and the two tests): no competing declaration. `src-one` holds no copy of `BaseTask`, `FortressTaskRunner` or `runtime`, so no second set needed the change.
 
 ## Commands worked out
 
