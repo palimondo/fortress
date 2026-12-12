@@ -1,5 +1,5 @@
 <title>Arrays in Fortress</title>
-<meta name="claude:search" content="A long teaching page on arrays in the Fortress language: how an array is written, typed and stored, the chain from sized to unsized array types, the lowest index, array literals, what the compiler and the class loader make of an array program in JVM bytecode, and the seven design forks on unboxed arrays and arithmetic after the unboxing probes. Small programs with their printed output, bytecode listings and diagrams of one array write and of a view over a store. Reads like a technical primer or a compiler explainer.">
+<meta name="claude:search" content="A long teaching page on arrays in the Fortress language: how an array is written, typed and stored, the chain from sized to unsized array types, the lowest index, array literals, what the compiler and the class loader make of an array program in JVM bytecode, and the eight design forks on unboxed arrays, arithmetic and bounds checks after the unboxing probes. Small programs with their printed output, bytecode listings and diagrams of one array write and of a view over a store. Reads like a technical primer or a compiler explainer.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="A teaching page for the curator, 17 November 2026, brought up to date on 10 December 2026: arrays in Fortress, written, typed and stored under walk; the sized and the unsized array types, the lowest index and the literal's static argument; then on the compiled path, from real bytecode on main: the classes the code generator writes and the class loader makes, what a[i] and a[i] := v compile to, where the boxes are, each way to unbox, why C4 and the APL program fail the compiled checker, and what still stands before the model compiles.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -102,11 +102,14 @@ figure.fig.p3 svg { -webkit-user-select: none; user-select: none; }
 .fig .ahm { fill: var(--muted); }
 .fig .cell { fill: var(--surface); stroke: var(--muted); stroke-width: 1; }
 .fig .wn { fill: var(--note-bg); stroke: var(--note-rule); stroke-width: 1.5; }
+dl.gloss { margin: 0; }
+dl.gloss dt { font-weight: 700; margin-top: .5em; }
+dl.gloss dd { margin: .1em 0 0 1.5em; max-width: 65ch; }
 </style>
 
 <div class="page">
 <header class="masthead">
-<p class="eyebrow">Fortress revival &middot; a teaching page &middot; 17 November 2026, brought up to date 10 December 2026</p>
+<p class="eyebrow">Fortress revival &middot; a teaching page &middot; 17 November 2026, brought up to date 10 December 2026 &middot; version 8, 12 December 2026</p>
 <h1>Arrays in Fortress</h1>
 <p class="standfirst">You asked how arrays work, and mainly how they’ll run on the compiled path. Today you asked four more questions, and the page answers them first: what <code>Array</code>, <code>Array1</code> and <code>Vector</code> are against each other; what the lowest index of an array type does; what a literal’s written static argument means; and why C4 and the APL program fail the compiled checker where C5 passes. Part 1 teaches the language and the interpreter, from small programs run under walk. Part 2 follows array programs into JVM bytecode, compiled on <code>main</code> against the one library, and from that bytecode to the design. Each program on the page ran today, on today’s tree, and its output is shown as it printed.</p>
 </header>
@@ -1181,8 +1184,8 @@ Caused by: java.lang.NoClassDefFoundError: T$RTTIc
 <header class="parthead" id="part4">
 <p class="eyebrow">Part 3</p>
 <h2>The array design after the unboxing probes</h2>
-<p class="lede">Seven decisions on unboxed arrays and arithmetic, block by block, as the review of 12 December lays them out. Four probes measured them on microGPT’s compiled step. Each fork opens with a small case from C4 or from the library. Then it says what the fork decides, gives each option with what it does, what it touches and what it costs, and says how the options weigh.</p>
-<p class="lede"><em>Added on 12 December 2026, from the review and the probes’ reports on <code>main</code> at <code>5d9db4dbaf</code>. Nothing was run for this part.</em></p>
+<p class="lede">Eight decisions on unboxed arrays, arithmetic and bounds checks, block by block, as the review of 12 December lays them out. Five probes measured them on microGPT’s compiled step. Each fork opens with a small case from C4 or from the library. Then it says what the fork decides, gives each option with what it does, what it touches and what it costs, and says how the options weigh.</p>
+<p class="lede"><em>Added on 12 December 2026, from the review and the probes’ reports on <code>main</code> at <code>5d9db4dbaf</code>. Version 8 of the page, the same day, adds fork 8, the bounds checks, from the sized-bounds probe’s report on <code>main</code> at <code>945c1cfb93</code>, and a glossary of its words. Nothing was run for this part.</em></p>
 </header>
 
 <section id="s20" class="part">
@@ -1228,7 +1231,7 @@ res.put((p,q), s)</code></pre>
 <li><strong>Decision A</strong> is where the elements live. It is how an array of <code>RR64</code>, made through the library’s generic array traits, gets a Java <code>double[]</code> as its store. The store is the Java object that holds an array’s elements. Today every array keeps one store, an <code>Object[]</code> of boxes.</li>
 <li><strong>Decision B</strong> is where the arithmetic runs on bare <code>double</code>s: in a JVM local or on the JVM’s stack, with no object around the number.</li>
 <li>Your decisions set the goal. Unboxed doubles, and arrays of them, are required. Every number type’s array is to be stored in a Java array of its primitive type, <code>double[]</code> first, with the sizes kept in the types. Your words of 19 September: “If this should have been high performance language, it cannot be boxed.” And of 8 November, as the record holds them: “All numerical code in HPC settings must eventually run unboxed in the compiled path.”</li>
-<li>The other five forks follow from A and B: the store’s semantics, walk’s store, their order, their timing, and the views. A view is an object of a program’s own code that reads part of another array as a matrix, as C4 reads its weights out of one long vector (fork 7). The element width, <code>RR64</code> or <code>RR32</code>, stays apart. Every probe ran at <code>RR64</code>.</li>
+<li>The other five forks follow from A and B: the store’s semantics, walk’s store, their order, their timing, and the views. A view is an object of a program’s own code that reads part of another array as a matrix, as C4 reads its weights out of one long vector (fork 7). The element width, <code>RR64</code> or <code>RR32</code>, stays apart. Every probe ran at <code>RR64</code>. Fork 8, the bounds checks, comes from your question of 12 December.</li>
 </ul>
 
 <figure class="fig p3">
@@ -2461,7 +2464,201 @@ wq = lm.next[\nEmbd,nEmbd\](); wk = wq.next[\nEmbd,nEmbd\](); ...</code></pre>
 </section>
 
 <section id="s28" class="part">
-<h2><span class="num">28</span>What reaches the goal, and how far each option gets</h2>
+<h2><span class="num">28</span>Fork 8: the bounds checks that the static sizes can remove</h2>
+
+<h3>The case: one row copied, and two checks at each subscript</h3>
+<p>C5’s row lift copies the rows of a result into a new matrix:</p>
+<pre><code>rows⟦nat r, nat c⟧(f: Vector⟦RR64,c⟧ → Vector⟦RR64,c⟧, m: Matrix⟦RR64,r,c⟧): Matrix⟦RR64,r,c⟧ = do
+    out = matrix⟦RR64,r,c⟧()
+    for i ← 0#r do y = f(row(m, i)); for j ← 0#c do out[i,j] := y[j] end end
+    out
+  end</code></pre>
+<p>On the compiled path each subscript, <code>out[i,j]</code> and <code>y[j]</code>, passes two checks:</p>
+<ul>
+<li><strong>The bounds check</strong> is the library’s. Its <code>offset</code> tests each index against the array’s range, <code>0 &lt;= i - b0 &lt; s0</code>, and raises an error outside it.</li>
+<li><strong>The range check</strong> is the JVM’s. At each read or write of a Java array, the JVM tests that the index lies from 0 to the array’s length less 1.</li>
+</ul>
+<p>Here neither check can fail: <code>j</code> runs over <code>0#c</code>, and <code>c</code> is the size that the types of <code>out</code> and <code>y</code> hold. Nothing in the compiler uses that today.</p>
+<p>The library’s product reads by <code>get</code>, which skips the bounds check. So every bounds check of a step comes from the programs’ vocabularies, the array operations that a program declares outside the library: 114K a step in C5 and 40K in C4. The product’s reads, 438K a step in C5 and 497K in C4, pass the range check alone.</p>
+
+<figure class="fig p3">
+<svg viewBox="0 0 372 286" role="img" aria-labelledby="figK-t figK-d" xmlns="http://www.w3.org/2000/svg">
+<title id="figK-t">The checks at a subscript, and at the product’s read</title>
+<desc id="figK-d">Two columns. Left, a subscript in a program’s vocabulary, out[i,j] := y[j], made 114K times a step in C5 and 40K in C4. It passes check 1, the library’s bounds check, offset, which tests 0 &lt;= i - b0 &lt; s0, then check 2, the JVM’s range check, which tests 0 &lt;= k &lt; length at the Java array. Right, a read inside the library’s product, get(p,r) times other.get(r,q), made 438K times a step in C5 and 497K in C4. It makes no bounds check, since get is 0-based and unchecked, and passes only check 2, the JVM’s range check. Options 8a to 8e act on check 1. Options 8f and 8g act on check 2, in the kernel of option 2b.</desc>
+<defs><marker id="figK-ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L8,4 L0,8 z"/></marker></defs>
+<text class="t1" x="6" y="14">A subscript</text>
+<text class="t1" x="192" y="14">The product’s read</text>
+<rect class="bx" x="6" y="22" width="174" height="44" rx="5"/>
+<text class="tc" x="15" y="39">out[i,j] := y[j]</text>
+<text class="t2" x="15" y="56">C5 114K, C4 40K a step</text>
+<rect class="bx" x="192" y="22" width="174" height="44" rx="5"/>
+<text class="tc" x="201" y="39">get(p,r) other.get(r,q)</text>
+<text class="t2" x="201" y="56">C5 438K, C4 497K a step</text>
+<path class="ar" d="M93,66 V84" marker-end="url(#figK-ah)"/>
+<path class="ar" d="M279,66 V84" marker-end="url(#figK-ah)"/>
+<rect class="wn" x="6" y="86" width="174" height="44" rx="5"/>
+<text class="t1" x="15" y="103">1 · the bounds check</text>
+<text class="t2" x="15" y="120">offset: 0 &lt;= i - b0 &lt; s0</text>
+<rect class="bx dash" x="192" y="86" width="174" height="44" rx="5"/>
+<text class="t4" x="201" y="103">no bounds check</text>
+<text class="t2" x="201" y="120">get: 0-based, unchecked</text>
+<path class="ar" d="M93,130 V148" marker-end="url(#figK-ah)"/>
+<path class="ar" d="M279,130 V148" marker-end="url(#figK-ah)"/>
+<rect class="wn" x="6" y="150" width="174" height="44" rx="5"/>
+<text class="t1" x="15" y="167">2 · the range check</text>
+<text class="t2" x="15" y="184">JVM: 0 &lt;= k &lt; length</text>
+<rect class="wn" x="192" y="150" width="174" height="44" rx="5"/>
+<text class="t1" x="201" y="167">2 · the range check</text>
+<text class="t2" x="201" y="184">JVM: 0 &lt;= k &lt; length</text>
+<path class="ar" d="M93,194 V210" marker-end="url(#figK-ah)"/>
+<path class="ar" d="M279,194 V210" marker-end="url(#figK-ah)"/>
+<rect class="hl" x="51" y="212" width="21" height="16"/>
+<rect class="hl" x="72" y="212" width="21" height="16"/>
+<rect class="hl" x="93" y="212" width="21" height="16"/>
+<rect class="hl" x="114" y="212" width="21" height="16"/>
+<rect class="hl" x="237" y="212" width="21" height="16"/>
+<rect class="hl" x="258" y="212" width="21" height="16"/>
+<rect class="hl" x="279" y="212" width="21" height="16"/>
+<rect class="hl" x="300" y="212" width="21" height="16"/>
+<text class="t2" x="6" y="224">store</text>
+<text class="t2" x="192" y="224">store</text>
+<text class="t3f" x="6" y="256">Options 8a to 8e act on check 1.</text>
+<text class="t3f" x="6" y="272">Options 8f and 8g act on check 2, in 2b’s kernel.</text>
+</svg>
+<figcaption>A subscript in a program’s vocabulary passes the library’s bounds check, then the JVM’s range check. The library’s product reads by <code>get</code>, and passes the range check alone.</figcaption>
+</figure>
+<h3>Where the checks are, and who put them there</h3>
+<ul>
+<li><strong>The bounds check</strong> is Jan-Willem Maessen’s, in the repository’s first commit, January 2007. The array type already held its lowest index and its size as static parameters: <code>Array1[\T, nat b0, nat s0\]</code>.</li>
+<li>In September 2007, in the trait that all arrays share, he wrote above <code>get</code> “0-based non-bounds-checked indexing”. Library code that knows its range, as the product’s leaf, calls <code>get</code>. That is the library’s own way: the author knows the range, and nothing proves it.</li>
+<li><strong>The range check</strong> is the JVM’s, at every array instruction.</li>
+<li><strong>The team’s earlier text.</strong> The specification’s lowest-level array, the memory sequence, has a subscript at a constant index: “If the subscript is a static expression, then its validity is checked statically, and no exception will occur at run time.” A loop’s index is no constant, and the library has none of its index types. The FAQ asks how to “take advantage of the static bounds checking offered by the language”, and links to a wiki page that no longer exists.</li>
+<li><strong>The team’s later word.</strong> From 2009 the class loader puts each instance’s sizes in its class name, and writes a size that a body reads in as a constant: half of your picture. Nothing of the team’s uses the constant to remove a check.</li>
+</ul>
+
+<h3>What other languages do</h3>
+<ul>
+<li><strong>Java</strong> checks every array access. C2 removes the range checks of a loop whose index is the counter times a constant, plus a value fixed in the loop. Loop predication tests a few times before the loop. Range-check elimination splits the loop, so that its main part needs no check.</li>
+<li><strong>Swift</strong> checks each subscript. The optimizer removes a check that it can prove, and <code>-Ounchecked</code> removes them all. A specialized copy of generic code has its arguments in its mangled name, and since Swift 6.2 a count can be an argument, as in <code>InlineArray&lt;4, Double&gt;</code>.</li>
+<li><strong>Rust</strong> checks each <code>a[i]</code>. LLVM removes a check that it can prove, and unsafe code can skip it with <code>get_unchecked</code>. An array <code>[T; N]</code> has its size in its type.</li>
+<li><strong>Julia</strong> checks each access, and <code>@inbounds</code> skips the checks of a block. The package StaticArrays puts the size in the type.</li>
+<li><strong>Fortran</strong> compilers check nothing by default. A flag adds the checks.</li>
+<li>None of the five proves an index safe in its type checker from a size in a type.</li>
+</ul>
+
+<h3>What the fork decides</h3>
+<p>Your question of today: “Does the array designs have an alternative that can use static sizes to eliminate bounds checks completely by proving the access patterns will always be safe, so that we get performance advantage from the reified sized types.” A fifth probe, the sized-bounds probe, measured it on F1 and on 2b’s kernel, each variant with the floor’s values. It has two layers, one for each check:</p>
+<ul>
+<li><strong>The bounds check.</strong> The sizes prove 55 % of C5’s bounds checks and 77 % of C4’s, by two rules. Rule A: an index bound by a range written with the array’s size, as <code>j</code> above. It covers 7 % of C5’s and none of C4’s. Rule B: the parameter of a function given to a tabulator of that size. A tabulator makes an array by calling a function once for each index, as <code>tabulatedVector⟦RR64,n⟧(fn i ⇒ a[i] / b[i])</code>.</li>
+<li>The probe rewrote those sites by hand to read by <code>get</code>. With 2b’s kernel in, C5’s step was 1.12 ms (19 %) shorter, every round of seven, and C4’s was within the spread. On F1, C5’s gain was within the spread. The gain is all in the rank-2 bounds check: about 68K calls a step in C5, about 15 ns each.</li>
+<li><strong>The range check.</strong> In slice 3’s Java product, one loop for all sizes, C2 keeps a range check at both reads of every multiply-add. With the sizes stamped into each instance of <code>mul</code> as constants, it keeps none in the inner loop. The kernel’s time halves, every round. On the step that is 0.07 to 0.09 ms, about 1.5 %, below what the step’s timing resolves.</li>
+<li>On a Fortress leaf, C2 removes no range check until the leaf’s counters are JVM <code>int</code>s and the store’s access is plain. Plain access is fork 3’s question.</li>
+</ul>
+
+<h3>The options: the bounds check</h3>
+<ul>
+<li><strong>8a. The checker proves an index bound by a range written with the size, and the compiler reads by <code>get</code>.</strong>
+<ul>
+<li>Does: a <code>for</code> loop reaches the checker as the range’s <code>loop</code> with a function, so the function’s parameter lies in the range. Where that range is the array’s own, the checker marks the subscript, and the desugarer writes <code>get</code> or <code>put</code> in its place. Walk keeps every check. A proven check never fails, so the paths agree.</li>
+<li>Touches: the checker’s rule for a subscript; the subscript’s desugarer; tests on both paths. No library, model or vocabulary line.</li>
+<li>Reach: 7 % of C5’s bounds checks, none of C4’s. Gain: not measured alone.</li>
+<li>Cost: 1 rung, by the probe’s estimate.</li>
+</ul></li>
+<li><strong>8b. 8a, and the tabulators’ promise stated in a type.</strong>
+<ul>
+<li>Does: the library states that a tabulator calls its function only inside its range, by a new type for the function’s parameter. A program’s own tabulator states it in its signature, and the checker checks its body.</li>
+<li>Touches: 8a’s files; the library’s tabulators; the new type, with its own subscripts, since no type extends <code>ZZ32</code>; vocabulary lines. The review infers these.</li>
+<li>Reach: 55 % of C5’s bounds checks and 77 % of C4’s. Gain with 2b’s kernel: C5’s step 1.12 ms (19 %) shorter, C4’s within the spread.</li>
+<li>Cost: 2 to 3 rungs, by the probe’s estimate.</li>
+</ul></li>
+<li><strong>8c. 8a, and the tabulators’ promise kept in a table of the checker.</strong>
+<ul>
+<li>Does: the checker lists the library’s operations that call a function only inside their range: the range’s <code>loop</code>, which 8a uses, then <code>tabulate</code>, <code>tabulatedVector</code> and <code>ivmap</code>. No api change.</li>
+<li>Reach and gain: as 8b, where the list also covers <code>tabulatedMatrix</code>, which both vocabularies declare and the library lacks. The review infers this.</li>
+<li>Cost: 2 to 3 rungs, by the probe’s estimate.</li>
+</ul></li>
+<li><strong>8d. The vocabularies read by <code>get</code> where the sizes prove the index, as the library’s own code does.</strong>
+<ul>
+<li>Does: 9 lines of C5’s vocabulary and 11 of C4’s call <code>get</code> and <code>put</code> in place of the subscript, as the probe timed. A vocabulary line is no model line.</li>
+<li>Gain: as 8b, with no compiler rung.</li>
+<li>Loss: the library no longer reports a wrong index at those sites. At rank 2, a column past the row’s end reads the next row’s element, with no error. The review infers this.</li>
+</ul></li>
+<li><strong>8e. Every bounds check stays</strong>, as today. No rung, no gain.</li>
+</ul>
+
+<h3>The options: the range check</h3>
+<ul>
+<li><strong>8f. The class loader stamps each instance of the product’s kernel with its sizes.</strong>
+<ul>
+<li>Does: with 2b’s kernel, the loader copies the kernel into each instance of <code>mul</code>, one copy for each layout of the operands, with that instance’s sizes written in as constants.</li>
+<li>Touches: the loader’s hook and 2b’s kernel class: 130 lines in the probe.</li>
+<li>Gain: the kernel’s time 50 % shorter in C5 and 43 % in C4, every round. The step: 0.24 and 0.07 ms shorter, within the spread.</li>
+<li>Cost: 1 rung on top of 2b, by the probe’s estimate. Each instance of <code>mul</code> gets five more methods; their cost at load was not measured.</li>
+</ul></li>
+<li><strong>8g. One kernel for all sizes</strong>, as slice 3 built it. C2 keeps the range checks in its inner loop. No rung.</li>
+</ul>
+<p>Under 2d without the kernel, a Fortress leaf loses its range checks once 2d’s <code>int</code> counters, direct reads and plain access are built.</p>
+
+<figure class="fig p3">
+<svg viewBox="0 0 372 274" role="img" aria-labelledby="figJ-t figJ-d" xmlns="http://www.w3.org/2000/svg">
+<title id="figJ-t">One kernel for all sizes, against the sizes stamped into each instance</title>
+<desc id="figJ-d">Top, option 8g: one copy of the product’s kernel serves all sizes. Its read b[k·n2 + q] has the stride n2, a value of the run, passed to the kernel. C2’s inner loop in C5 keeps 4 range checks and does 2 multiplies a pass: 0.93 nanoseconds a multiply-add. Then the class loader copies the kernel into each instance of mul, and writes that instance’s sizes in as constants. Bottom, option 8f: the instance of mul at 16, 16 and 16 reads b[k·16 + q], whose stride is a constant. C2’s inner loop has no range check and is unrolled 4 times: 0.42 nanoseconds a multiply-add. Its only test compares the counter with a constant: lea ebx,[rsi+0x4]; cmp ebx,0xd; jl.</desc>
+<defs><marker id="figJ-ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L8,4 L0,8 z"/></marker></defs>
+<text class="t1" x="6" y="14">8g: one kernel for all sizes</text>
+<rect class="bx" x="6" y="22" width="174" height="72" rx="5"/>
+<text class="tc" x="15" y="41">b[k·n2 + q]</text>
+<text class="t2" x="15" y="58">n2: a value of the run,</text>
+<text class="t2" x="15" y="73">passed to the kernel</text>
+<path class="ar" d="M181,58 H190" marker-end="url(#figJ-ah)"/>
+<rect class="wn" x="192" y="22" width="174" height="72" rx="5"/>
+<text class="t4" x="201" y="41">C2’s inner loop, C5</text>
+<text class="t2" x="201" y="58">4 range checks</text>
+<text class="t2" x="201" y="73">2 multiplies a pass</text>
+<text class="t2" x="201" y="88">0.93 ns a multiply-add</text>
+<path class="ar" d="M93,94 V128" marker-end="url(#figJ-ah)"/>
+<text class="t3f" x="104" y="108">the loader copies it into each instance</text>
+<text class="t3f" x="104" y="122">of mul, its sizes written in as constants</text>
+<text class="t1" x="6" y="148">8f: the sizes stamped in</text>
+<rect class="hl" x="6" y="156" width="174" height="72" rx="5"/>
+<text class="tc" x="15" y="175">b[k·16 + q]</text>
+<text class="t2" x="15" y="192">mul at 16, 16, 16:</text>
+<text class="t2" x="15" y="207">the stride a constant</text>
+<path class="ar" d="M181,192 H190" marker-end="url(#figJ-ah)"/>
+<rect class="hl" x="192" y="156" width="174" height="72" rx="5"/>
+<text class="t4" x="201" y="175">C2’s inner loop, C5</text>
+<text class="t2" x="201" y="192">no range check</text>
+<text class="t2" x="201" y="207">unrolled 4 times</text>
+<text class="t2" x="201" y="222">0.42 ns a multiply-add</text>
+<text class="t3" x="6" y="250">The inner loop’s only test, at 16 by 16 by 16:</text>
+<text class="tc" x="6" y="267">lea ebx,[rsi+0x4]; cmp ebx,0xd; jl</text>
+</svg>
+<figcaption>Your picture: the loader writes each instance’s sizes into its copy of the kernel, as Swift writes a copy’s arguments into its name. With constant strides, C2 drops the inner loop’s range checks.</figcaption>
+</figure>
+<h3>How they weigh</h3>
+<ul>
+<li><strong>A proof.</strong> 8a, 8b and 8c prove from the sizes, in the checker. 8f lets C2 prove the kernel’s indices from stamped constants: your picture. 8d gains the same with no compiler work, on the author’s word, the library’s own way. It drops the report of a wrong index at 20 sites.</li>
+<li><strong>Where the gain is.</strong> About 1 ms of C5’s step, once the kernel is in. C4 has few rank-2 subscripts, and shows nothing. The probe infers that without its check, <code>offset</code> is small enough for C2 to inline. If so, part of the gain may come without a proof.</li>
+<li><strong>8b against 8c.</strong> 8a already rests on one operation’s promise, the range’s <code>loop</code>. 8c lists more, with no new type. 8b states the promise in the library’s text, where the checker checks it. But it adds a type that the specification lacks, and changes signatures and vocabulary lines.</li>
+<li><strong>The range check.</strong> 8f halves the kernel, which is 0.16 ms of a 4.5 to 5.8 ms step today. As 2d shrinks the rest toward 0.15 to 0.65 ms, the kernel becomes a larger share, the review infers. 8f is your lean, specialization in the loader, paying in decision B, as fork 1 found.</li>
+<li><strong>What no option reaches.</strong> An index read from data, or computed by arithmetic, keeps its bounds check: 45 % of C5’s bounds checks and 23 % of C4’s.</li>
+</ul>
+<div class="sources"><span class="label">References</span>
+<ol type="1">
+<li>The review: <a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/array-design-decisions-2026-12-12.md">array-design-decisions-2026-12-12.md</a>, section 9; <a href="https://github.com/palimondo/fortress/blob/main/explorations/perf-probes/sized-bounds/REPORT.md">the sized-bounds probe’s report</a>.</li>
+<li>The case: <a href="https://github.com/palimondo/fortress/blob/main/explorations/run-c5/fable/lib/ArrayAlgebra.fss#L89-L93">ArrayAlgebra.fss</a>, lines 89 to 93; <code>offset</code>: <a href="https://github.com/palimondo/fortress/blob/main/Library/FortressLibrary.fss#L2631-L2638">FortressLibrary.fss</a>, lines 2631 to 2638 and 2945 to 2953; the counts: the probe’s report, section 3; FACTS F-499 and F-129.</li>
+<li>Who put the checks there: commits <a href="https://github.com/palimondo/fortress/commit/72ae6881b1">72ae6881b1</a> and <a href="https://github.com/palimondo/fortress/commit/bb0f48ae45">bb0f48ae45</a>; FortressLibrary.fss, lines 2393 and 2405. The memory sequence: <a href="https://github.com/palimondo/fortress/blob/main/Specification/advanced-lib/binary.tex#L233-L262">binary.tex</a>, lines 233 to 262; the FAQ: <a href="https://github.com/palimondo/fortress/blob/main/Specification/appendices/FAQ.tex#L55-L57">FAQ.tex</a>, lines 55 to 57; the stamping: <a href="https://github.com/palimondo/fortress/blob/main/Papers/Implementation/MethodMapping.tex#L134-L151">MethodMapping.tex</a>, lines 134 to 151, and F-129.</li>
+<li>Other languages: Java, the probe’s report, section 4; Swift, <a href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0452-integer-generic-parameters.md">SE-0452</a> and <a href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0453-vector.md">SE-0453</a>; Rust, <a href="https://doc.rust-lang.org/std/primitive.slice.html#method.get_unchecked"><code>get_unchecked</code></a>; Julia, <a href="https://docs.julialang.org/en/v1/devdocs/boundscheck/">bounds checking</a>; Fortran, <a href="https://gcc.gnu.org/onlinedocs/gfortran/Code-Gen-Options.html">gfortran’s options</a>.</li>
+<li>What the fork decides: your question in chat, 12 December; the probe’s report, sections 1, 3, 4 and 5; plain access: the review, sections 4 and 9.</li>
+<li>The bounds check’s options: the probe’s report, sections 3 and 9, questions 1 and 2; <a href="https://github.com/palimondo/fortress/blob/main/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala#L2209">Functionals.scala</a>, line 2209; 8d’s lines: <a href="https://github.com/palimondo/fortress/blob/main/explorations/perf-probes/sized-bounds/proven-c5.patch">proven-c5.patch</a>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/perf-probes/sized-bounds/proven-c4.patch">proven-c4.patch</a>.</li>
+<li>The range check’s options: the probe’s report, sections 4, 5 and 9, question 3; <a href="https://github.com/palimondo/fortress/blob/main/explorations/perf-probes/sized-bounds/sized-kernels.patch">sized-kernels.patch</a>.</li>
+<li>How they weigh: the probe’s report, sections 3 and 8; FACTS F-356; your lean: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/review-queue.md">review-queue.md</a>, item 320.</li>
+</ol>
+</div>
+
+</section>
+
+<section id="s29" class="part">
+<h2><span class="num">29</span>What reaches the goal, and how far each option gets</h2>
 
 <h3>Each option against Java’s step</h3>
 <p>At one thread, against the pure-Java step of 0.11 to 0.135 ms with Adam. The ratios are rough: the probes and the Java program ran on two machines.</p>
@@ -2472,6 +2669,7 @@ wq = lm.next[\nEmbd,nEmbd\](); wk = wq.next[\nEmbd,nEmbd\](); ...</code></pre>
 <li>2c on the product written at <code>RR64</code>: from within the spread of the floor to 7 % below it.</li>
 <li>2d’s part inside one method, U with Z and p: 9.0 and 9.2 ms, about 65 to 85 times.</li>
 <li>2b’s kernel for the product: 4.3 to 5.9 ms, about 30 to 55 times.</li>
+<li>Fork 8 with 2b’s kernel: the bounds checks that the sizes prove, read by <code>get</code>, took 1.12 ms (19 %) off C5’s step, and C4’s moved within the spread. The stamped kernel took 0.07 to 0.09 ms off the step, within its spread.</li>
 <li>The bound of a fully unboxed library shape: a Java model of the step in the library’s fork/join shape, with unboxed arrays and the product stopped at blocks of 16, runs 1.4 to 4.8 times as long as plain loops. That is about 0.15 to 0.65 ms a step, by inference.</li>
 </ul>
 
@@ -2529,7 +2727,7 @@ wq = lm.next[\nEmbd,nEmbd\](); wk = wq.next[\nEmbd,nEmbd\](); ...</code></pre>
 <p>No measured option comes within ten times of Java’s step. What is left after the kernel is code whose numbers cross calls, closures and cells as boxes: Adam, the row lift, the subarray assignments and the indices. Only 2d with descriptors reaches it, and no probe built descriptors. The speed roadmap’s later stages, vector instructions, batches across cores and <code>float</code>, go past the scalar baseline and build on these.</p>
 <div class="sources"><span class="label">References</span>
 <ol type="1">
-<li>The review: <a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/array-design-decisions-2026-12-12.md">array-design-decisions-2026-12-12.md</a>, sections 1.4 and 9.</li>
+<li>The review: <a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/array-design-decisions-2026-12-12.md">array-design-decisions-2026-12-12.md</a>, sections 1.4 and 10; fork 8: <a href="https://github.com/palimondo/fortress/blob/main/explorations/perf-probes/sized-bounds/REPORT.md">the sized-bounds probe’s report</a>, section 1.</li>
 <li>The figures: <a href="https://github.com/palimondo/fortress/blob/main/explorations/perf-probes/unboxing-slice2/REPORT.md">slice 2’s report</a>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/perf-probes/unboxing-slice3/REPORT.md">slice 3’s report</a> and <a href="https://github.com/palimondo/fortress/blob/main/explorations/perf-probes/unboxing-sliceH/REPORT.md">slice H’s report</a>, each section 1; what is left after the kernel: slice 3’s report, section 7.</li>
 <li>The Java step: FACTS F-355 and F-488; the bound of the library’s shape: F-356; <a href="https://github.com/palimondo/fortress/blob/main/explorations/java-baseline/REPORT.md">java-baseline/REPORT.md</a>, section 6.</li>
 <li>The later stages: <a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/speed-roadmap-2026-11-20.md">speed-roadmap-2026-11-20.md</a>, sections 6 to 8.</li>
@@ -2537,59 +2735,66 @@ wq = lm.next[\nEmbd,nEmbd\](); wk = wq.next[\nEmbd,nEmbd\](); ...</code></pre>
 </div>
 </section>
 
-<section id="s29" class="part">
-<h2><span class="num">29</span>The review’s recommendation</h2>
+<section id="s30" class="part">
+<h2><span class="num">30</span>The review’s recommendation</h2>
 <p><strong>This is the recommendation of the review and of the coordinator. It is not your decision: no answer of yours on these forks is on record.</strong></p>
 <ul>
 <li><strong>1a</strong>: the store chosen by the library’s witness <code>typecase</code> in <code>PrimitiveArray</code>, for every number type. It departs from your lean toward the loader for A, since the loader’s layout measured no speed of its own, and the loader pays in B.</li>
 <li><strong>2e</strong>: both layers for the language, the code generator and the loader’s pass, with the product’s kernel beside them.</li>
 <li><strong>3b, 3c and 3e</strong>: the transaction asked once per method; for a second write and an unwritten read, the way of the team’s own unboxed store.</li>
 <li><strong>4b</strong>: walk’s <code>RR64</code> arrays on walk’s own <code>double[]</code> store, so that both paths do the same.</li>
-<li><strong>5c</strong>: A with the kernel first, then 2d’s rules inside a method, then descriptors.</li>
+<li><strong>5c</strong>: A with the kernel first, then fork 8’s two rungs, then 2d’s rules inside a method, then descriptors. Fork 8’s gain is measured with the kernel in.</li>
 <li><strong>6b</strong>: on the one library, after climb batch 41 and before the names work.</li>
 <li><strong>7a</strong>: a library protocol by which any matrix, a view included, answers its store, offset and strides.</li>
+<li><strong>8c and 8f</strong>: the checker proves from the sizes that an index bound by a range or a library tabulator is in range, by a table that extends its rule for ranges, and the compiler reads those subscripts by <code>get</code>. The class loader stamps each instance of the product’s kernel with its sizes, so that C2 drops the range checks from its inner loop. Both come after the kernel lands, since neither gain shows before it. 8c over 8b, since it adds no type that the specification lacks; over 8d, since you asked for a proof.</li>
 </ul>
-<p>These answers come to about 16 to 22 rungs in all: 1a 2 to 3, 2d 10 to 13, 2b 3 or 4 with the views’ protocol, and 4b 1 or 2. That is the review’s sum of its own estimates.</p>
+<p>These answers come to about 19 to 26 rungs in all: 1a 2 to 3, 2d 10 to 13, 2b 3 or 4 with the views’ protocol, 4b 1 or 2, and 8c 2 to 3 with 8f 1. That is the review’s sum of its own estimates and, for fork 8, the probe’s.</p>
 
 <figure class="fig p3">
-<svg viewBox="0 0 372 220" role="img" aria-labelledby="figN-t figN-d" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 372 254" role="img" aria-labelledby="figN-t figN-d" xmlns="http://www.w3.org/2000/svg">
 <title id="figN-t">The recommended answers, in rungs</title>
-<desc id="figN-d">Bars of the review’s estimates in rungs, each from its low to its high figure. 1a, the store by the witness typecase: 2 to 3. 2d, both layers, with 1a in place: 10 to 13. 2b with 7a, the kernel and the views’ protocol: 3 or 4. 4b, walk’s own double array store: 1 or 2. All four together: 16 to 22.</desc>
+<desc id="figN-d">Bars of the estimates in rungs, each from its low to its high figure. 1a, the store by the witness typecase: 2 to 3. 2d, both layers, with 1a in place: 10 to 13. 2b with 7a, the kernel and the views’ protocol: 3 or 4. 4b, walk’s own double array store: 1 or 2. 8c and 8f, the checker’s proof and the stamped kernel: 3 or 4. All five together: 19 to 26.</desc>
 
-<path class="base" d="M8,8 V196"/>
-<text class="t2" x="8" y="212" text-anchor="start">0</text>
-<path class="grid" d="M76,8 V196"/>
-<text class="t2" x="76" y="212" text-anchor="middle">5</text>
-<path class="grid" d="M144,8 V196"/>
-<text class="t2" x="144" y="212" text-anchor="middle">10</text>
-<path class="grid" d="M212,8 V196"/>
-<text class="t2" x="212" y="212" text-anchor="middle">15</text>
-<path class="grid" d="M280,8 V196"/>
-<text class="t2" x="280" y="212" text-anchor="middle">20</text>
-<text class="t3" x="366" y="212" text-anchor="end">rungs</text>
+<path class="base" d="M8,8 V230"/>
+<text class="t2" x="8" y="246" text-anchor="start">0</text>
+<path class="grid" d="M63,8 V230"/>
+<text class="t2" x="63" y="246" text-anchor="middle">5</text>
+<path class="grid" d="M118,8 V230"/>
+<text class="t2" x="118" y="246" text-anchor="middle">10</text>
+<path class="grid" d="M173,8 V230"/>
+<text class="t2" x="173" y="246" text-anchor="middle">15</text>
+<path class="grid" d="M228,8 V230"/>
+<text class="t2" x="228" y="246" text-anchor="middle">20</text>
+<path class="grid" d="M283,8 V230"/>
+<text class="t2" x="283" y="246" text-anchor="middle">25</text>
+<text class="t3" x="366" y="246" text-anchor="end">rungs</text>
 <text class="t4 halo" x="6" y="20">1a: the store by the witness typecase</text>
-<path class="s1w" d="M8.0,26 H45.8 A3,3 0 0 1 48.8,29 V31 A3,3 0 0 1 45.8,34 H8.0 Z"><title>1a: the store by the witness typecase: 2 to 3 rungs</title></path>
-<path class="s1" d="M8.0,26 H32.2 A3,3 0 0 1 35.2,29 V31 A3,3 0 0 1 32.2,34 H8.0 Z"></path>
-<text class="tv" x="54.8" y="34">2 to 3</text>
+<path class="s1w" d="M8.0,26 H38.0 A3,3 0 0 1 41.0,29 V31 A3,3 0 0 1 38.0,34 H8.0 Z"><title>1a: the store by the witness typecase: 2 to 3 rungs</title></path>
+<path class="s1" d="M8.0,26 H27.0 A3,3 0 0 1 30.0,29 V31 A3,3 0 0 1 27.0,34 H8.0 Z"></path>
+<text class="tv" x="47.0" y="34">2 to 3</text>
 <text class="t4 halo" x="6" y="54">2d: both layers, with 1a in place</text>
-<path class="s1w" d="M8.0,60 H181.8 A3,3 0 0 1 184.8,63 V65 A3,3 0 0 1 181.8,68 H8.0 Z"><title>2d: both layers, with 1a in place: 10 to 13 rungs</title></path>
-<path class="s1" d="M8.0,60 H141.0 A3,3 0 0 1 144.0,63 V65 A3,3 0 0 1 141.0,68 H8.0 Z"></path>
-<text class="tv" x="190.8" y="68">10 to 13</text>
+<path class="s1w" d="M8.0,60 H148.0 A3,3 0 0 1 151.0,63 V65 A3,3 0 0 1 148.0,68 H8.0 Z"><title>2d: both layers, with 1a in place: 10 to 13 rungs</title></path>
+<path class="s1" d="M8.0,60 H115.0 A3,3 0 0 1 118.0,63 V65 A3,3 0 0 1 115.0,68 H8.0 Z"></path>
+<text class="tv" x="157.0" y="68">10 to 13</text>
 <text class="t4 halo" x="6" y="88">2b with 7a: the kernel, the views’ protocol</text>
-<path class="s1w" d="M8.0,94 H59.4 A3,3 0 0 1 62.4,97 V99 A3,3 0 0 1 59.4,102 H8.0 Z"><title>2b with 7a: the kernel, the views’ protocol: 3 or 4 rungs</title></path>
-<path class="s1" d="M8.0,94 H45.8 A3,3 0 0 1 48.8,97 V99 A3,3 0 0 1 45.8,102 H8.0 Z"></path>
-<text class="tv" x="68.4" y="102">3 or 4</text>
+<path class="s1w" d="M8.0,94 H49.0 A3,3 0 0 1 52.0,97 V99 A3,3 0 0 1 49.0,102 H8.0 Z"><title>2b with 7a: the kernel, the views’ protocol: 3 or 4 rungs</title></path>
+<path class="s1" d="M8.0,94 H38.0 A3,3 0 0 1 41.0,97 V99 A3,3 0 0 1 38.0,102 H8.0 Z"></path>
+<text class="tv" x="58.0" y="102">3 or 4</text>
 <text class="t4 halo" x="6" y="122">4b: walk’s own double[] store</text>
-<path class="s1w" d="M8.0,128 H32.2 A3,3 0 0 1 35.2,131 V133 A3,3 0 0 1 32.2,136 H8.0 Z"><title>4b: walk’s own double[] store: 1 or 2 rungs</title></path>
-<path class="s1" d="M8.0,128 H18.6 A3,3 0 0 1 21.6,131 V133 A3,3 0 0 1 18.6,136 H8.0 Z"></path>
-<text class="tv" x="41.2" y="136">1 or 2</text>
-<path class="grid" d="M6,145 H366"/>
-<text class="t1 halo" x="6" y="160">All four together</text>
-<path class="s1w" d="M8.0,166 H304.2 A3,3 0 0 1 307.2,169 V171 A3,3 0 0 1 304.2,174 H8.0 Z"><title>All four together: 16 to 22 rungs</title></path>
-<path class="s1" d="M8.0,166 H222.6 A3,3 0 0 1 225.6,169 V171 A3,3 0 0 1 222.6,174 H8.0 Z"></path>
-<text class="tv" x="313.2" y="174">16 to 22</text>
+<path class="s1w" d="M8.0,128 H27.0 A3,3 0 0 1 30.0,131 V133 A3,3 0 0 1 27.0,136 H8.0 Z"><title>4b: walk’s own double[] store: 1 or 2 rungs</title></path>
+<path class="s1" d="M8.0,128 H16.0 A3,3 0 0 1 19.0,131 V133 A3,3 0 0 1 16.0,136 H8.0 Z"></path>
+<text class="tv" x="36.0" y="136">1 or 2</text>
+<text class="t4 halo" x="6" y="156">8c and 8f: the proof and the stamp</text>
+<path class="s1w" d="M8.0,162 H49.0 A3,3 0 0 1 52.0,165 V167 A3,3 0 0 1 49.0,170 H8.0 Z"><title>8c and 8f: the proof and the stamp: 3 or 4 rungs</title></path>
+<path class="s1" d="M8.0,162 H38.0 A3,3 0 0 1 41.0,165 V167 A3,3 0 0 1 38.0,170 H8.0 Z"></path>
+<text class="tv" x="58.0" y="170">3 or 4</text>
+<path class="grid" d="M6,179 H366"/>
+<text class="t1 halo" x="6" y="194">All five together</text>
+<path class="s1w" d="M8.0,200 H291.0 A3,3 0 0 1 294.0,203 V205 A3,3 0 0 1 291.0,208 H8.0 Z"><title>All five together: 19 to 26 rungs</title></path>
+<path class="s1" d="M8.0,200 H214.0 A3,3 0 0 1 217.0,203 V205 A3,3 0 0 1 214.0,208 H8.0 Z"></path>
+<text class="tv" x="300.0" y="208">19 to 26</text>
 </svg>
-<figcaption>The review’s estimate of the recommended answers in rungs, each bar solid to its low figure and pale to its high one: 2d is more than half of the 16 to 22.</figcaption>
+<figcaption>The estimate of the recommended answers in rungs, each bar solid to its low figure and pale to its high one: 2d is about half of the 19 to 26.</figcaption>
 </figure>
 <h3>When each answer is needed</h3>
 <ul>
@@ -2598,13 +2803,29 @@ wq = lm.next[\nEmbd,nEmbd\](); wk = wq.next[\nEmbd,nEmbd\](); ...</code></pre>
 <li>Forks 1, 3 and 5 are needed before the first array rung.</li>
 <li>Fork 2 is needed before B’s first rung.</li>
 <li>Forks 4 and 7 are needed before the rungs that touch walk’s store and the product’s reads.</li>
+<li>Fork 8 is needed before the rungs that follow the kernel: 8f builds on it, and 8c’s gain shows only with it.</li>
 </ul>
 <div class="sources"><span class="label">References</span>
 <ol type="1">
-<li>The review: <a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/array-design-decisions-2026-12-12.md">array-design-decisions-2026-12-12.md</a>, sections 9 and 10.</li>
+<li>The review: <a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/array-design-decisions-2026-12-12.md">array-design-decisions-2026-12-12.md</a>, sections 10 and 11; fork 8’s rungs: <a href="https://github.com/palimondo/fortress/blob/main/explorations/perf-probes/sized-bounds/REPORT.md">the sized-bounds probe’s report</a>, section 9.</li>
 <li>Your lean: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/review-queue.md">review-queue.md</a>, item 320.</li>
 </ol>
 </div>
+</section>
+
+<section id="s31" class="part">
+<h2><span class="num">31</span>Glossary</h2>
+<p>The words that fork 8 adds. Each is also defined where fork 8 uses it.</p>
+<dl class="gloss">
+<div><dt>bounds check</dt><dd>Test, in the library’s <code>offset</code>, that each index of a subscript lies in the array’s range.</dd></div>
+<div><dt>range check</dt><dd>Test that the JVM makes at each read or write of a Java array, that the index lies from 0 to the array’s length less 1.</dd></div>
+<div><dt>vocabulary</dt><dd>Array operations that a program declares outside the library: C4’s <code>FlatArrays.fss</code> and C5’s <code>ArrayAlgebra.fss</code>.</dd></div>
+<div><dt>tabulator</dt><dd>Operation that makes an array by calling a given function once for each index of the array’s range, such as <code>tabulatedVector⟦T,n⟧(f)</code>.</dd></div>
+<div><dt>multiply-add</dt><dd>One product of two elements added to a sum: one pass of a matrix product’s inner loop.</dd></div>
+<div><dt>stamped kernel</dt><dd>Copy of the product’s Java kernel that the class loader puts into one instance of <code>mul</code>, with that instance’s sizes written in as constants.</dd></div>
+<div><dt>loop predication</dt><dd>C2’s removal of a loop’s range checks by a few tests before the loop, in place of one test at each pass.</dd></div>
+<div><dt>range-check elimination</dt><dd>C2’s removal of a loop’s range checks by splitting the loop, so that its main part needs none.</dd></div>
+</dl>
 </section>
 
 <footer class="colophon">
