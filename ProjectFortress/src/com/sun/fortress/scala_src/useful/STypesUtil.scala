@@ -699,6 +699,48 @@ object STypesUtil {
     if (sparamsAndSargs.size != sargs.size) return None
     if (!staticArgsMatchStaticParams(sparamsAndSargs)) return None
 
+    // Clear the static params.
+
+    val cleared = clearStaticParams(body,sparams.filter { s => (s.isLifted && applyLifted) || (!s.isLifted && applyUnlifted) })
+
+    //    val cleared =
+//    		if (applyUnlifted)
+//    			clearStaticParams(body)
+//    		else clearStaticParams(body,sparams.filter { s =>
+//    			(s.isLifted && applyLifted) || (!s.isLifted && applyUnlifted) })
+
+    // Get the replaced type
+    Some(replaceStaticParams(cleared, sparamsAndSargs))
+  }
+
+  /**
+   * Instantiates the lifted static params of body at liftedSargs and its
+   * unlifted ones at unliftedSargs, each list as staticInstantiation applies
+   * it, in one substitution: an arg of one list that names a static param of
+   * the other stays that arg, as `e := r` does for a functional method's own
+   * `e` beside its trait's `r`, which a second substitution would replace.
+   * An empty list leaves its params as they are.  None where
+   * staticInstantiation of a non-empty list would be None.
+   */
+  def staticInstantiationLiftedAndUnlifted(liftedSargs: List[StaticArg],
+    unliftedSargs: List[StaticArg],
+    body: Type)(implicit analyzer: TypeAnalyzer): Option[Type] = {
+    val sparams = getStaticParams(body)
+    def applied(lifted: Boolean, sargs: List[StaticArg]): Option[(List[StaticParam], List[(StaticParam, StaticArg)])] =
+      if (sargs.isEmpty) Some((Nil, Nil))
+      else {
+        val ps = sparams.filter(_.isLifted == lifted)
+        val pairs = ps zip sargs
+        if (pairs.size != sargs.size || !staticArgsMatchStaticParams(pairs)) None else Some((ps, pairs))
+      }
+    for ((lps, lpairs) <- applied(true, liftedSargs); (ups, upairs) <- applied(false, unliftedSargs))
+      yield replaceStaticParams(clearStaticParams(body, lps ++ ups), lpairs ++ upairs)
+  }
+
+  /* body with every occurrence of a static param of sparamsAndSargs as a variable
+   * replaced by its arg, in one pass. */
+  private def replaceStaticParams(body: Type, sparamsAndSargs: List[(StaticParam, StaticArg)]): Type = {
+
     // Create mapping from parameter names to static args.
     val paramMap = Map(sparamsAndSargs.map(pa => (pa._1.getName, pa._2)): _*)
 
@@ -713,16 +755,6 @@ object STypesUtil {
       case _ => bug("unexpected kind of static arg")
     }
 
-    // Clear the static params.
-
-    val cleared = clearStaticParams(body,sparams.filter { s => (s.isLifted && applyLifted) || (!s.isLifted && applyUnlifted) })
-    
-    //    val cleared = 
-//    		if (applyUnlifted) 
-//    			clearStaticParams(body)
-//    		else clearStaticParams(body,sparams.filter { s =>
-//    			(s.isLifted && applyLifted) || (!s.isLifted && applyUnlifted) })
-    
     // Replaces all the occurrences of static params as variables with args.
     object staticReplacer extends Walker {
       override def walk(node: Any): Any = node match {
@@ -736,8 +768,7 @@ object STypesUtil {
       }
     }
 
-    // Get the replaced type
-    Some(staticReplacer(cleared).asInstanceOf[Type])
+    staticReplacer(body).asInstanceOf[Type]
   }
 
     def staticInstantiationForApp(sargs: List[StaticArg],
@@ -1190,17 +1221,11 @@ object STypesUtil {
     var newOvType: ArrowType = ovType
     val bestArrowDomainAndSelfType = getDomainAndSelfType(bestArrow)
 
-    // If unlifted static args, then instantiate the unlifted static params.
-    if (!unliftedSargs.isEmpty)
-      newOvType = staticInstantiation(unliftedSargs, newOvType)
-        .getOrElse(return None).asInstanceOf[ArrowType]
-
-    // If there were lifted, inferred static args, then instantiate those.
-    if (!liftedSargs.isEmpty)
-      newOvType = staticInstantiation(liftedSargs,
-        newOvType,
-        applyLifted = true,
-        applyUnlifted = false)
+    // Instantiate the unlifted static params at the unlifted static args, and
+    // the lifted ones at the lifted, inferred static args, in one substitution:
+    // an unlifted arg may name a lifted param, as r names the trait's own r.
+    if (!unliftedSargs.isEmpty || !liftedSargs.isEmpty)
+      newOvType = staticInstantiationLiftedAndUnlifted(liftedSargs, unliftedSargs, newOvType)
         .getOrElse(return None).asInstanceOf[ArrowType]
 
     // If there are still some static params in it, then we can't infer them

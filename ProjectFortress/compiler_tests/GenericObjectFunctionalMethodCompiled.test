@@ -1,4 +1,4 @@
-# A generic object's own generic functional method and operator link and run, each call at the receiver's instance.
+# A generic object's own generic functional method and operator link and run, each call at the receiver's instance, also at a static argument that names one of the object's static parameters.
 tests=GenericObjectFunctionalMethodCompiled
 link
 run
