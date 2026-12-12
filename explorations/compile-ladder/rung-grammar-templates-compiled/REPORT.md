@@ -96,7 +96,7 @@ and in `ant testOneLibrary` on the same code (section 6). Under walk, from `Proj
     FAIL: Can't assign indexed with bounds ([0,1,2,3,... 15] BY [0,1,2,3,... 15])
     rc=1 secs=54
 
-C4 stops at the same message (R-1435) and C5 at R-1436, as on the base. FINAL-RUN3
+C4 stops at the same message (R-1435) and C5 at R-1436 ('Unable to read serialized data for MicroGpt?$juxtaposition…'), as on the base. On the final code (`23a8cdb106`, `run3.sh <tree> final`) the same: the APL program's link rc=0, its loader and corpus checks `PASS`, then 'FAIL: Can't assign indexed with bounds ([0,1,2,3,... 15] BY [0,1,2,3,... 15])', 'rc=1 secs=49'.
 
 ## 4. R-290, traced
 
@@ -134,7 +134,7 @@ All on the final code, `23a8cdb106`:
 
 **The count stage** (`explorations/coordinator/tools/checker-count/run.sh tmp/rung-grammar-templates-compiled/checker-count-postedit.txt tmp/rung-grammar-templates-compiled/cc-post`, on `23a8cdb106`): `#total 0`, `#locations 0`, `#crash none`, every api 0. `diff` against the last landed gate's `explorations/compile-ladder/climb-batch-40b/gate/checker-count.txt` prints nothing.
 
-**The distance stage**: DISTANCE
+**The distance stage** (`explorations/coordinator/tools/distance/run.sh tmp/rung-grammar-templates-compiled/distance-postedit.txt tmp/rung-grammar-templates-compiled/dist-post`, started at 06:41 UTC on `23a8cdb106`, with no change of code after it): `#total 0`, every `#kind` 0, `#crash none`, '#seconds 172 FortressLibrary 117'. `explorations/coordinator/tools/distance/compare.sh explorations/compile-ladder/climb-batch-40b/gate/distance.txt tmp/rung-grammar-templates-compiled/distance-postedit.txt` prints 'DISTANCE SAME   0'. `dist-post/errors.tsv` holds its header line only, as `explorations/compile-ladder/gate/distance-sites.tsv` does: no site moved, by row or by class.
 
 **The checker's timing** (P-148; compiler.md, "The checker's time"). The same command, `time explorations/coordinator/tools/checker-count/run.sh <out> <scratch>` under `nice -n 19`, in this worktree: `base` before any edit was built (the seeded base build, at 05:08 UTC, load 9.86), `change` on `23a8cdb106` (06:00 UTC, load 5.04). Machine: nproc 4, 'Intel(R) Xeon(R) Processor @ 2.30GHz', cpu family 6, model 173, cpu MHz 2300.000, booted 2026-12-12 02:08:46, OpenJDK 25, `FORTRESS_THREADS=1`.
 
@@ -149,10 +149,10 @@ No slowdown; the difference is the load. The two tables are equal (`diff` prints
 
 ## 7. The team's programs, old against new
 
-- **The team's grammar programs under walk**: all seventeen `ProjectFortress/syntax_abstraction_tests/*Use.fss`, `ForUse`, `CaseUse` and `GeneratorClauseUse` among them, run on the old code (`old-fortress.sh /home/user/fortress-base41 <private caches> P.fss`) and on this tree's (`bin/fortress P.fss`), each under `timeout -k 5 120`, from that folder. Exit codes the same (fourteen 0; `SXXGrammarExtendsNonExistingGrammarUse` and `SXXSyntaxGrammarImportsUse` 255, `SXXKeywordNotIdUse` 1, on both), and every output the same once Rats!'s lines are cut (`diff` prints nothing), on step 2's code (`e321abaa76`) and on the final code. WALKTEAM-FINAL
-- **microGPT's quick checks under walk** (`explorations/coordinator/tools/mg-run.sh <tree>/tmp/rung-grammar-templates-compiled/mg a`): on step 2's code, 'VERDICT: 7 PASS, 0 FAIL of 7 -- ALL PASS' for each of `MicroGptFlatQuick`, `MicroGptAplQuick` and `MicroGptQuick` ('all 3: secs=128 passed=3 of 3'). MG-FINAL
-- **The demos**: DEMOS
-- **The listed programs** (the gate's step 7 on this tree): LISTED
+- **The team's grammar programs under walk**: all seventeen `ProjectFortress/syntax_abstraction_tests/*Use.fss`, `ForUse`, `CaseUse` and `GeneratorClauseUse` among them, run on the old code (`old-fortress.sh /home/user/fortress-base41 <private caches> P.fss`) and on this tree's (`bin/fortress P.fss`), each under `timeout -k 5 120`, from that folder. Exit codes the same (fourteen 0; `SXXGrammarExtendsNonExistingGrammarUse` and `SXXSyntaxGrammarImportsUse` 255, `SXXKeywordNotIdUse` 1, on both), and every output the same once Rats!'s lines are cut (`diff` prints nothing), on step 2's code (`e321abaa76`). On the final code (`23a8cdb106`) twice: in the tree's caches, whose entries `SyntaxAbstractionJUTestAll` had just written on the same code, the outputs differ only by the blank lines that Rats! prints when it generates a parser (`diff -B` prints nothing); from an empty private caches folder (`FORTRESS_CACHES`, the script's `fresh` mode), every output and exit code is the same as the old code's (`diff` prints nothing).
+- **microGPT's quick checks under walk** (`explorations/coordinator/tools/mg-run.sh <tree>/tmp/rung-grammar-templates-compiled/mg a`): on step 2's code, 'VERDICT: 7 PASS, 0 FAIL of 7 -- ALL PASS' for each of `MicroGptFlatQuick`, `MicroGptAplQuick` and `MicroGptQuick` ('all 3: secs=128 passed=3 of 3'); on the final code (`tmp/rung-grammar-templates-compiled/mg-final`) the same three verdicts, 'all 3: secs=86 passed=3 of 3 | under P-30's two minutes'.
+- **The demos** (`bash tmp/run-demos.sh tmp/demos`, the driver of `compile-ladder/rung-team-demos/REPORT.md`, section 13, on `23a8cdb106`): 'demos: 52 run, 52 reached their end'.
+- **The listed programs** (the gate's step 7 on this tree, `explorations/coordinator/tools/suite-compiled/run.sh explorations/compile-ladder/gate/suite-compiled.tsv - tmp/rung-grammar-templates-compiled/listed tmp/rung-grammar-templates-compiled/listed-out`, on `23a8cdb106`): 'LISTED 404 PASS 404 FAIL 0 LEAVES 0 GONE 0' and 'CANDIDATES 0 JOINS 0'. No program leaves the list and none joins it.
 - **Step 10's list**: empty. No program of `ProjectFortress/tests/`, `test_library/` or `not_working_library_tests/` imports `FortressSyntax` or declares a grammar (`grep -rl 'FortressSyntax\|^grammar ' ProjectFortress/tests ProjectFortress/test_library ProjectFortress/not_working_library_tests` prints nothing), and the rung's changes reach only a grammar's api and its expansion, so no program outside the list can pass by them.
 
 ## 8. Where the fixes belong
@@ -186,7 +186,7 @@ The ways the language and the implementation offer, and the ones taken, are unde
 2. **R-291's case committed with R-1441's fix, in `GrammarApiTemplatesUse`.** Evidence: step 1's run, 'Argument to function must be parenthesized.' at its line. Not taken: the case in R-1063's commit, whose test would then fail on its own commit; the case in `GrammarParenGapUse`, which the section does not name for R-291.
 3. **R-1441 in the expansion** (fork A1). Not taken: the checker accepting an unparenthesized argument from a template, against `juxtameaning.tex:157-163`; the grammar's text, which has no spelling that survives (the probe's REPORT, section 7).
 4. **NEW-A-1 reported, not fixed** (fork X3). Its fix is in `NodeReflection.getPrintableFields`, outside the section's files and members; a scratch build of the two-line fix shows it works (section 5). Not taken: the fix in this rung. And R-1441 closes with its test, NEW-A-1 holding the cache's case: the cache's loss is its own gap, at its own site, and reaches every template gap's info, not only R-1441's (records.md, "A new gap gets a new row"). Not taken: R-1441 kept open with its claim narrowed to a later JVM.
-5. **R-290 at the parse and the expansion of a macro use.** Not taken: every expansion put in parentheses, which would mark a use that its text does not parenthesize and can change walk's reading of a postfix operand (`Evaluator.java:1215`); a change of the parser's `Parenthesized` rule (`DelimitedExpr.rats:208-210`), which would rebuild the parser for one node class that `makeInParentheses` already handles; the checker's `toMathItem`, against the rule.
+5. **R-290 at the parse and the expansion of a macro use.** Not taken: every expansion put in parentheses, which would mark a use that its text does not parenthesize and can change walk's reading of a postfix operand (`Evaluator.java:1215`); a change of the parser's `Parenthesized` rule (`DelimitedExpr.rats:207-209`), which would rebuild the parser for one node class that `makeInParentheses` already handles; the checker's `toMathItem`, against the rule.
 6. **R-290's test asserts through a program's own function, `same`**, so that each value is asserted; the probe's `println` form prints and asserts nothing.
 7. **R-1177 leaves a gap's value out of the hygiene lookup.** Evidence: the paper's hygiene renames the bindings a macro introduces (`research/extracts/growing-a-syntax.md:97-98`), and a gap-bound binder is not gensymmed (R-201, `renameId`). Not taken: the value looked up in the hygiene environment after substitution, which lets a template's own binder of the same text capture it (the test's `shadowv` case would read 0); the substitution in the template parser.
 8. **`GrammarParenGapUse` asserts `twice(3) = 8`**, as the section gives it, not the probe's `twice(20) = 42`.
@@ -205,12 +205,25 @@ No decision of the curator covers 2, 5 to 8, 10 and 11; they follow the section 
 - **R-290**: home 1, `GrammarWholeTemplateUse.test` (`e76f670ea5`).
 - **R-1177**: home 1, `GrammarIdGapReadUse.test` (`23a8cdb106`); walk too.
 - **NEW-A-1**, the analyzed cache drops a template gap's info: home 3, a ledger row with reproducer `none` and the commands in its notes. A rule settles it (the program checks on a cold cache), but no gated test can show it: the suites compile each track in one JVM, whose repository keeps the api in memory (section 5).
-- **R-202** (a name read through an `Id` gap as the whole template or parenthesised): its consequence "a sub-language's reference must be one grammar alternative per name" is false now that a juxtaposed read works (`GrammarIdGapReadUse`); its two parse failures are in the template parser, which the rung does not touch. Its whole new line is in `record.md`. R202-RUN
+- **R-202** (a name read through an `Id` gap as the whole template or parenthesised): its consequence "a sub-language's reference must be one grammar alternative per name" is false now that a juxtaposed read works (`GrammarIdGapReadUse`); its two parse failures are in the template parser, which the rung does not touch. Its whole new line is in `record.md`. On the final code under walk, the row's probe (`explorations/apl/v1-probes/q02b_g.fsi` from history, with a use `println(qbare⦇ x ⦈)`) still fails: 'MacroError: Could not parse ' <!@#$%^&*<Id n >*&^%$#@!>  '' … 'Parameter 'text' to the IdOrOp constructor was null', rc=1. R-1177's own probe (`q03_g.fsi` and `q03_ref.fss` from history), which died on the old code with the `apiName` crash, rc=1, now reads its names: its cases a to d print 41, 2, 41 and 7, rc=0; its case e, `qref⦇ v ← 1 ⋄ v ← 2 ⋄ v ⦈`, is refused, 'Variable v is already declared.', since its expansion nests a parameter `v` in the reach of another (`Specification/basic/declarations.tex:533`, "No other shadowing is permitted in a Fortress program"), a right refusal.
 
-## 12. Revival change
+## 12. Commands, rules for the skills, questions
+
+**Commands worked out.**
+- The old code on a one-library test: `cd ProjectFortress && FORTRESS_LIBRARY=one FORTRESS_THREADS=4 ../explorations/coordinator/tools/old-fortress.sh /home/user/fortress-base41 <tree>/tmp/<dir>/old-caches-one junit <tree>/ProjectFortress/one_library_tests/X.test`, the private folder first made as a copy of the base build's `default_repository/caches-one` (the probe's REPORT, section 11).
+- A tree after the grammar phase: `FORTRESS_LIBRARY=one FORTRESS_CACHES=<caches> bin/fortress grammar -out <file>.tfs P.fss`; the dump writes `_parenthesized=true` in an `ExprInfo` that holds it. Where the component's analyzed entry is up to date, the command writes that entry, later phases included.
+- A JFR profile of the count stage's checker: its `java` line (`checker-count/run.sh:95-97`) with `-XX:StartFlightRecording=filename=<f>.jfr,settings=profile` and a fresh `-Dfortress.caches`, over the classes that a count run compiled into its scratch; then `jfr view hot-methods <f>.jfr`, and `jfr print --events jdk.ExecutionSample --stack-depth 128` grouped by the first frame outside `scala_src.nodes`, `scala.`, `java.` and `com.sun.fortress.nodes.`.
+
+**Rules for the skills.**
+- Under `FORTRESS_LIBRARY=one`, `junit.sh` removes the named components' entries from `default_repository/caches` only, so a run case can pass on a jar that an earlier run's link left in `caches-one`; remove the components' entries from `caches-one` before a run that must show a failure (section 2, the run `step2red`).
+- A second compile of a grammar program over the same caches can refuse what the first accepted: the analyzed cache drops a template gap's info (NEW-A-1). A comparison of grammar programs runs each from an empty private caches folder, or reports where the api's entry came from.
+
+**Questions for the curator**: none. NEW-A-1 has one fix that the code and the tests settle (`record.md`), work for the batch after; the `junit.sh` item is a question of the tools' form, for the coordinator.
+
+## 13. Revival change
 
 See `record.md`, "Revival change".
 
-## 13. For FACTS, the skill writer, and the record's form
+## 14. For FACTS, the skill writer, and the record's form
 
 In `record.md`.
