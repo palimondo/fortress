@@ -1,0 +1,47 @@
+(* drandomZZ32 drawn in the later arms of nested groups, in an arm that throws out of its group, and after the catch round that group sums to one value at every schedule. *)
+component ArmInLinePedigreeCompiled
+export Executable
+
+object Stop extends CheckedException end
+
+tree(d: ZZ32): ZZ32 = do
+  var a: ZZ32 := 0
+  var b: ZZ32 := 0
+  var c: ZZ32 := 0
+  if d > 0 then
+    do
+      a := tree(d - 1)
+    also do
+      b := tree(d - 1) + drandomZZ32(1000)
+    also do
+      c := drandomZZ32(1000)
+    end
+  end
+  a + b + c + drandomZZ32(1000)
+end
+
+thrown(d: ZZ32): ZZ32 = do
+  var a: ZZ32 := 0
+  var caught: ZZ32 := 0
+  try
+    do
+      a := tree(d)
+    also do
+      ignore(drandomZZ32(1000))
+      throw Stop
+    also do
+      ignore(drandomZZ32(1000))
+    end
+  catch e
+    Stop => caught := 1
+  end
+  a + caught + drandomZZ32(1000)
+end
+
+run(): () = do
+  s: ZZ32 = thrown(7)
+  assert(s, 253020, "the sum of the draws, at every schedule")
+  println("PASS")
+end
+
+end
