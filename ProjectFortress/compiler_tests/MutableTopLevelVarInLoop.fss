@@ -35,7 +35,7 @@ inArmA: ZZ32 := 0
 inArmB: ZZ32 := 0
 
 run(): () = do
-    for i <- 1#10 do
+    for i <- 1#40 do
         atomic do inLoop := inLoop + 1 end
     end
     do
@@ -43,10 +43,10 @@ run(): () = do
     also do
         inArmB := 9
     end
-    if inLoop = 10 AND inArmA = 7 AND inArmB = 9 then
+    if inLoop = 40 AND inArmA = 7 AND inArmB = 9 then
         println("PASS")
     else
-        println("FAIL: inLoop = " inLoop " (expected 10), inArmA = " inArmA
+        println("FAIL: inLoop = " inLoop " (expected 40), inArmA = " inArmA
                 " (expected 7), inArmB = " inArmB " (expected 9)")
     end
   end

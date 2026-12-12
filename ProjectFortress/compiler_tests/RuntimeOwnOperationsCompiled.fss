@@ -38,7 +38,7 @@ run(): () = do
   assert(x = 10, "abort rolls back the try that calls it, and the atomic block runs again")
   assert(committedAt >= deadline, "the try that commits runs once the clock has passed the deadline")
 
-  for i <- 0#4 do traceC() end
+  for i <- 0#40 do traceC() end
   assert(valRaises(), "Thread's val helper raises FailCalled until spawn compiles")
   println("PASS")
 end

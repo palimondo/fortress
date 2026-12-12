@@ -18,14 +18,14 @@ run():()=do
    var dracula:ZZ32 := 0
 
 
-   for i <- 1#10 do
+   for i <- 1#40 do
       atomic do count := count + 1 end
       atomic do dracula := dracula + count end
    end
 
    println("count = " || count)
    println("dracula = " || dracula)
-   assert(count = 10)
+   assert(count = 40)
    println("PASS");
 end
 end
