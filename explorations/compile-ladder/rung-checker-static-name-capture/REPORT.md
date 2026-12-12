@@ -70,6 +70,10 @@ The walk `XXX` test, green, then red on a deliberate change (the call made the d
 
 All three rows are in the compiled checker's static instantiation (`explorations/coordinator/map/modules-and-phases.md`, B.6, the type check). The members are those that the brief names. Ways the code offers, and the one taken for each, are in "Decisions". Precedents: the probe's patch for R-1436 (one site; no other site of `isDynamicallyApplicable` makes two substitutions: its other caller, `reachedOverloadings`, passes both lists empty); `instantiateMethodApart`, the one renaming apart in the file, for R-1458; `staticArgsMatchStaticParamsForApp`, the one bound check of written static arguments, for R-470 (its one caller, `Functionals.scala:2066`, the dotted call). Of `staticInstantiation`'s ten callers (`TypeSchemaAnalyzer.scala:307`, `:310`; `OverloadingOracle.scala:179`, `:183`; `CoercionOracle.scala:128`; `Functionals.scala:777`, `:2268`; `STypesUtil.scala:1148`, `:1161`, `:1171`, in inference), only `Functionals.scala:2268` takes written arguments; it alone sets `checkBounds`.
 
+Competing declarations: `grep -rlw` of each added name over `ProjectFortress/src/com/sun/fortress/`, `ProjectFortress/tests` and every `ProjectFortress/*_tests` folder finds only the rung's own (`staticInstantiationLiftedAndUnlifted`, `replaceStaticParams`, `renameStaticParamsApart`, `renameApart`, `checkBounds`, `unmetStaticArgBound`, `unmetWrittenStaticArgBound`, and the components `GenericFunctionalMethodReceiverArgOwnName`, `StaticArgBoundTopLevelCall`, `StaticArgWhereTopLevelCall`, `XXXStaticArgBoundTopLevelWalk`), and one field of another class, `StaticTypeReplacer.replaceStaticParams` (`compiler/typechecker/StaticTypeReplacer.java:65`), a Java boolean that the private Scala method does not meet.
+
+For the skill writer: `references/compiler.md`, "The checker's gaps", the third sub-bullet of "A `where` clause's constraint", "a static argument written at a top-level call, against its parameter's bound (ledger R-470)", holds after this rung only for a bound that names a static parameter the call does not write (NEW-C-1); `record.md`, "Revival change", gives the material.
+
 ## 4. What the specification settles
 
 A functional method is a top-level function over its own and its type's static parameters (`Specification/basic/traits.tex`, "Method Declarations"), and the names of one declaration's static parameters do not reach another's: a call's own argument `r` and the type's parameter `r` are different variables, so neither capture is a rule. Rule T-Invk requires an invocation's static arguments to satisfy their bounds (`Specification-1.0-frozen/appendices/calculi/basic/static.tex:190-201`, the premise at `:195`), as R-470's row cites; the revised specification's prose says only that static arguments are written or inferred. No sentence of `Specification/` names R-1436, R-1458 or R-470: `grep -rn '~1436\|~1458\|~470' Specification --include=*.tex` prints nothing.
@@ -100,7 +104,7 @@ The results are the same: each table equals `base`'s (`diff` empty), and each `r
 
 `explorations/compile-ladder/plan-41/probes/composition/run3.sh <tree> c` on `8d32d70a88`, at one thread, against the fourteen jars that `OneLibraryComponents.test` built ('OK (14 tests)'):
 
-- C5, `MicroGptQuick`: 'VERDICT: 7 PASS, 0 FAIL of 7 -- ALL PASS', rc=0, no change to its programs.
+- C5, `MicroGptQuick`: 'VERDICT: 7 PASS, 0 FAIL of 7 -- ALL PASS', rc=0, no change to its programs; and at four threads (`run3.sh <tree> c4t 4`, its header 'threads 4'), 'VERDICT: 7 PASS, 0 FAIL of 7 -- ALL PASS', rc=0.
 - C4, `MicroGptFlatQuick`: the loader and corpus pass; then 'FAIL: Can't assign indexed with bounds ([0,1,2,3,... 15] BY [0,1,2,3,... 15]) to differently-sized subarray', R-1435, rung K's.
 - The APL program: `fortress link MicroGptAplQuick` crashes, 'Parameter 'apiName' to the IdOrOpOrAnonymousName constructor was null', R-1063, rung A's.
 
@@ -108,7 +112,21 @@ The results are the same: each table equals `base`'s (`diff` empty), and each `r
 
 ## 8. The interpreter's suite on the compiled path
 
-LISTED_PLACEHOLDER
+The gate's list, on `8d32d70a88`, as the gate's step 7 runs it:
+
+    $ explorations/coordinator/tools/suite-compiled/run.sh explorations/compile-ladder/gate/suite-compiled.tsv - tmp/rung-checker-static-name-capture/listed tmp/rung-checker-static-name-capture/listed-out
+    LISTED	404	PASS 404	FAIL 0	LEAVES 0	GONE 0
+    CANDIDATES	0	JOINS 0
+
+No listed program fails; none leaves the list.
+
+Step 10's candidates: the five programs of `ProjectFortress/tests/` that the list does not hold and that call a generic functional method of a generic trait or object (`FunctionalMethodStaticArgsWalk`, `GenericFunctionalMethodBesidePlainWalk`, `GenericFunctionalMethodsExcludingWalk`, `GenericTraitFunctionalMethodsNestedWalk`, `InheritedGenericFunctionalMethodBesidePlain`), each under both libraries:
+
+    $ explorations/coordinator/tools/suite-compiled/run.sh <tree>/tmp/rung-checker-static-name-capture/candidates.tsv - tmp/rung-checker-static-name-capture/suite tmp/rung-checker-static-name-capture/suite-out
+    LISTED	10	PASS 0	FAIL 10	LEAVES 0	GONE 0
+    FAIL	one	tests/FunctionalMethodStaticArgsWalk.fss	compile exit 1: Exception in thread "main" java.lang.ClassCastException: class com.sun.fortress.compiler.index.FunctionalMethod cannot be cast to class com.sun.fortress.compiler.index.Method ...
+
+All ten stop in the code generator, `OverloadSet$ForTraitOrObject.getFunctionToCall` (`OverloadSet.java:2952`), R-724, a generic functional method overloaded beside a plain one; the old code stops each the same way under the prelude (`old-fortress.sh <base-build> <private> compile P.fss`, rc=1, the same `ClassCastException`). None joins the list, so `explorations/compile-ladder/gate/suite-compiled.tsv` is unchanged.
 
 ## 9. Sentences of the specification made false
 
@@ -118,12 +136,12 @@ None. No sentence of `Specification/` or of Appendix I states what the compiled 
 
 - Each row's fix, by file and member: R-1436, `STypesUtil.scala` `isDynamicallyApplicable`, `staticInstantiationLiftedAndUnlifted` (new), `replaceStaticParams` (factored out of `staticInstantiation`); R-1458, `inferStaticParamsHelper` (`renameApart`), `renameStaticParamsApart` (new), `inferLiftedStaticParams`; R-470, `staticInstantiation` (`checkBounds`), `unmetStaticArgBound` and `unmetWrittenStaticArgBound` (new), and `Functionals.scala`'s `FunctionalRef` case.
 - Each test failing on the base and passing after: section 2. No expected failure promoted. Two revival tests' keys respelled (section 1).
-- C5's quick check 7 of 7 at one thread; its check beside C4 stops at C4's R-1435 (section 7).
+- C5's quick check 7 of 7 at one thread and at four; its check beside C4 stops at C4's R-1435 (section 7).
 - The count's and the distance's tables equal the last gate's; the checker's time (section 6).
 - A row not small: R-470's bound that names a static parameter the call writes no argument for (NEW-C-1), left open.
 - Open rows that cite a file the rung edited, beyond its section's, and why each stays (fork X3, P-180): `STypesUtil.scala`: R-307 (a `bool`, `dim` or `unit` parameter refused by name at inference), R-853 (specificity by a `Bottom` instance), R-1306, R-1307 and R-1308 (the code generator's dispatch to another component), each its own member that the rung does not edit; R-291 and R-1063, rung A's. `Functionals.scala`: R-506, R-507 (the coercion attempt), R-756 (a `where` variable's member), R-764 (a method's own `bool` argument at a dotted call), R-805, R-1007, R-1012 (a reference to a generic function off an arrow type, at `instantiatedReference`, not the static instantiation), R-1015, R-400, R-1009, R-1286, R-1292, R-1390, R-579, R-1017, R-1444, R-1456, R-1008, R-480, R-482, R-1085, R-1298: numerals, inference, coercion, overloading and reductions, none at the `FunctionalRef` case's static instantiation that the rung edits.
 - Reserved point: a refusal that R-470's check brings to the one library: `Set.fss:86`, a component that neither stage checks and that the checker already refused (section 5; NEW-C-2). The count's `FortressLibrary` and the distance's fourteen components show none.
-- Reserved point: programs of the compiled tracks that the checker newly refuses or accepts besides the rung's tests: none in `ant testQuick` (the two respelled tests are refused before and after); the listed programs, section 8.
+- Reserved point: programs of the compiled tracks that the checker newly refuses or accepts besides the rung's tests: none. `ant testQuick` passes with the two respelled tests, refused before and after; the gate's list passes 404 of 404 (section 8).
 - Sentences of the specification made false: none (section 9).
 
 ## 11. Decisions
@@ -136,7 +154,7 @@ None. No sentence of `Specification/` or of Appendix I states what the compiled 
 6. A second refusal test for a `where` constraint (`XXXStaticArgWhereTopLevelCall`), since F-250 names the case. Not taken: one program with both calls, whose two refusals one `compile_err_contains` key cannot both pin.
 7. Walk's half of R-470 as a walk `XXX` test and row NEW-C-3. Not taken: closing R-470 with walk's half uncited (F-433 cites R-470 for it).
 8. The base timing run in this worktree before the first build, the base's code. Not taken: the base build, where the brief allows only `old-fortress.sh`.
-9. The quick check at one thread, `run3.sh`'s default; not at four (the probe ran both).
+9. The quick check at one thread, `run3.sh`'s default, and once at four, as the probe ran it; the check beside C4 at one thread only, since it stops at C4's wall.
 
 ## 12. Defects and their homes
 
