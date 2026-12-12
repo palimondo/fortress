@@ -1,0 +1,73 @@
+nmethod 0: \=apply\%ZZ32, sizes 16,64,16, 1843 instructions, 13 unsigned compare-and-branch in all
+  loop: 124 instructions, 1 multiplies, 3 unsigned compare-and-exit:
+      cmp    r10d,r11d ; jae    0x7f27b4b5c4a4
+      cmp    r10d,r11d ; jae    0x7f27b4b5c4f4
+      cmp    r10,QWORD PTR [r15+0x1d8] ; jae    0x7f27b4b5c28d
+nmethod 2: \=apply\%ZZ32, sizes 64,16,16, 1759 instructions, 15 unsigned compare-and-branch in all
+  loop: 115 instructions, 1 multiplies, 3 unsigned compare-and-exit:
+      cmp    r10d,r11d ; jae    0x7f27b4bb4890
+      cmp    r8d,r10d ; jae    0x7f27b4bb48e0
+      cmp    r10,QWORD PTR [r15+0x1d8] ; jae    0x7f27b4bb4649
+  loop: 130 instructions, 1 multiplies, 3 unsigned compare-and-exit:
+      cmp    r10d,r11d ; jae    0x7f27b4bb4890
+      cmp    r8d,r10d ; jae    0x7f27b4bb48e0
+      cmp    r10,QWORD PTR [r15+0x1d8] ; jae    0x7f27b4bb4649
+nmethod 4: \=apply\%ZZ32, sizes 16,16,16, 2862 instructions, 25 unsigned compare-and-branch in all
+  loop: 173 instructions, 1 multiplies, 3 unsigned compare-and-exit:
+      cmp    r8d,r11d ; jae    0x7f27b4bb7178
+      cmp    r10d,r11d ; jae    0x7f27b4bb72b8
+      cmp    r10,QWORD PTR [r15+0x1d8] ; jae    0x7f27b4bb7049
+  loop: 263 instructions, 1 multiplies, 5 unsigned compare-and-exit:
+      cmp    r8d,r11d ; jae    0x7f27b4bb7178
+      cmp    r10d,r11d ; jae    0x7f27b4bb72b8
+      cmp    r10,QWORD PTR [r15+0x1d8] ; jae    0x7f27b4bb7049
+      cmp    r9d,ebp ; jae    0x7f27b4bb8090
+      cmp    r14d,r11d ; jae    0x7f27b4bb7d80
+  loop: 303 instructions, 1 multiplies, 5 unsigned compare-and-exit:
+      cmp    r10d,r11d ; jae    0x7f27b4bb72b8
+      cmp    r10,QWORD PTR [r15+0x1d8] ; jae    0x7f27b4bb7049
+      cmp    r9d,ebp ; jae    0x7f27b4bb8090
+      cmp    r14d,r11d ; jae    0x7f27b4bb7d80
+      cmp    r11d,ebp ; jae    0x7f27b4bb8140
+  loop: 234 instructions, 1 multiplies, 5 unsigned compare-and-exit:
+      cmp    r10,QWORD PTR [r15+0x1d8] ; jae    0x7f27b4bb7049
+      cmp    r9d,ebp ; jae    0x7f27b4bb8090
+      cmp    r14d,r11d ; jae    0x7f27b4bb7d80
+      cmp    r11d,ebp ; jae    0x7f27b4bb8140
+      cmp    r10d,ebx ; jae    0x7f27b4bb7dd4
+nmethod 6: \=apply\%ZZ32, sizes 16,64,16, 2380 instructions, 19 unsigned compare-and-branch in all
+  loop: 250 instructions, 1 multiplies, 4 unsigned compare-and-exit:
+      cmp    r8d,r10d ; jae    0x7f27b4bd5224
+      cmp    ebx,ebp ; jae    0x7f27b4bd5834
+      cmp    ebx,ebp ; jae    0x7f27b4bd5360
+      cmp    r10,QWORD PTR [r15+0x1d8] ; jae    0x7f27b4bd511f
+  loop: 172 instructions, 1 multiplies, 3 unsigned compare-and-exit:
+      cmp    ebx,ebp ; jae    0x7f27b4bd5834
+      cmp    ebx,ebp ; jae    0x7f27b4bd5360
+      cmp    r10,QWORD PTR [r15+0x1d8] ; jae    0x7f27b4bd511f
+nmethod 7: \=apply\%ZZ32, sizes 16,16,16, 3102 instructions, 28 unsigned compare-and-branch in all
+nmethod 8: \=apply\%ZZ32, sizes 16,16,64, 2898 instructions, 23 unsigned compare-and-branch in all
+  loop: 192 instructions, 1 multiplies, 3 unsigned compare-and-exit:
+      cmp    r14d,ebp ; jae    0x7f27b4be8780
+      cmp    r13d,r9d ; jae    0x7f27b4be806c
+      cmp    r13d,r11d ; jae    0x7f27b4be8100
+nmethod 9: \=apply\%ZZ32, sizes 16,16,27, 1838 instructions, 13 unsigned compare-and-branch in all
+  loop: 126 instructions, 1 multiplies, 3 unsigned compare-and-exit:
+      cmp    r8d,r10d ; jae    0x7f27b4bf84e8
+      cmp    r10d,r8d ; jae    0x7f27b4bf8538
+      cmp    r10,QWORD PTR [r15+0x1d8] ; jae    0x7f27b4bf8325
+nmethod 10: \=apply\%ZZ32, sizes 16,27,16, 1762 instructions, 13 unsigned compare-and-branch in all
+  loop: 119 instructions, 1 multiplies, 3 unsigned compare-and-exit:
+      cmp    r9d,r10d ; jae    0x7f27b4bfe623
+      cmp    r11d,r10d ; jae    0x7f27b4bfe674
+      cmp    r10,QWORD PTR [r15+0x1d8] ; jae    0x7f27b4bfe546
+nmethod 11: \=apply\%ZZ32, sizes 27,16,16, 2379 instructions, 22 unsigned compare-and-branch in all
+  loop: 272 instructions, 1 multiplies, 8 unsigned compare-and-exit:
+      cmp    r8d,ebp ; jae    0x7f27b4c033dc
+      cmp    r10,QWORD PTR [r15+0x1d8] ; jae    0x7f27b4c02b91
+      cmp    r10,QWORD PTR [r15+0x1d8] ; jae    0x7f27b4c02c35
+      cmp    r10,QWORD PTR [r15+0x1d8] ; jae    0x7f27b4c02bf5
+      cmp    r10,QWORD PTR [r15+0x1d8] ; jae    0x7f27b4c02bb1
+      cmp    r8d,r10d ; jae    0x7f27b4c02ef4
+      cmp    r11d,r10d ; jae    0x7f27b4c02cc0
+      cmp    r10,QWORD PTR [r15+0x1d8] ; jae    0x7f27b4c02b27

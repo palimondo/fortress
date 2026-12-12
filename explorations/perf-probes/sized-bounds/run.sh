@@ -7,6 +7,7 @@
 # compile again, and the compiler's JVM properties in $UBPROPS, as slice 2's.  Variants (lib, shadow, flags):
 #   base                        the floor F1
 #   LvN                         slice 3's layout (form v) and its product as one Java operation, N
+#   LvNo                        N, its own loop (strides read at run time) through this probe's dispatcher and timer
 #   LvNs                        N with a kernel per layout of the operands, unit strides written, sizes passed
 #   LvNk                        N with those kernels copied into each instance of mul, its sizes as constants
 #   LvNx                        LvNk, and each kernel first tests that its arrays have exactly the sizes' lengths
@@ -40,15 +41,15 @@ machine () {
 others () {
     ps -eo pid,args | grep -E 'java|ant|mg-run|mg-compiled|suite-compiled' | grep '/home/user/fortress/' | grep -v grep | grep -q .
 }
-wait_others () {   # until no such process has been seen for 30 s
+wait_others () {   # until two looks 3 s apart see no such process
     local n=0 clear=0
-    while [ $clear -lt 3 ]; do
+    while :; do
         if others; then clear=0; else clear=$((clear + 1)); fi
-        [ $clear -ge 3 ] && break
+        [ $clear -ge 2 ] && break
         [ $n -ge 1800 ] && { echo "a process of the batch stayed live for 30 minutes: not started"; return 1; }
-        sleep 10; n=$((n + 10))
+        sleep 3; n=$((n + 3))
     done
-    [ $n -gt 20 ] && echo "waited ${n}s for the batch's processes"
+    [ $n -gt 3 ] && echo "waited ${n}s for the batch's processes"
     return 0
 }
 driver () { case $1 in c5|c5g) echo C5Steps ;; c4|c4g) echo C4Steps ;; *) return 1 ;; esac; }
@@ -63,6 +64,7 @@ variant () {
       base)   echo "base LH $log" ;;
       O)      echo "O LH $log" ;;
       LvN)    echo "base LH $N $log" ;;
+      LvNo)   echo "base LH $N -Dfortress.sb.k=o $log" ;;
       LvNs)   echo "base LH $N -Dfortress.sb.k=s $log" ;;
       LvNk)   echo "base LH $N -Dfortress.sb.k=k $log" ;;
       LvNx)   echo "base LH $N -Dfortress.sb.k=k -Dfortress.sb.exact=true $log" ;;

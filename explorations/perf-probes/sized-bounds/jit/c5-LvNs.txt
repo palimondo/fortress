@@ -1,0 +1,24 @@
+nmethod 1: kDD, shared by all sizes, 274 instructions, 14 unsigned compare-and-branch in all
+  loop: 15 instructions, 1 multiplies, 0 unsigned compare-and-exit
+  loop: 57 instructions, 4 multiplies, 4 unsigned compare-and-exit:
+      cmp    r8d,r9d ; jae    0x7f92948cb67f
+      cmp    r8d,r9d ; jae    0x7f92948cb686
+      cmp    r8d,r9d ; jae    0x7f92948cb682
+      cmp    r8d,r9d ; jae    0x7f92948cb686
+  loop: 17 instructions, 1 multiplies, 1 unsigned compare-and-exit:
+      cmp    r8d,r9d ; jae    0x7f92948cb6de
+nmethod 1: kTD, shared by all sizes, 269 instructions, 14 unsigned compare-and-branch in all
+  loop: 22 instructions, 1 multiplies, 2 unsigned compare-and-exit:
+      cmp    r10d,esi ; jae    0x7f92948f807b
+      cmp    r10d,r14d ; jae    0x7f92948f8088
+  loop: 15 instructions, 1 multiplies, 0 unsigned compare-and-exit
+  loop: 42 instructions, 2 multiplies, 4 unsigned compare-and-exit:
+      cmp    r10d,esi ; jae    0x7f92948f7fb8
+      cmp    r10d,r14d ; jae    0x7f92948f8018
+      cmp    r10d,esi ; jae    0x7f92948f7fc0
+      cmp    r10d,r14d ; jae    0x7f92948f8020
+  loop: 61 instructions, 2 multiplies, 4 unsigned compare-and-exit:
+      cmp    r10d,esi ; jae    0x7f92948f7fb8
+      cmp    r10d,r14d ; jae    0x7f92948f8018
+      cmp    r10d,esi ; jae    0x7f92948f7fc0
+      cmp    r10d,r14d ; jae    0x7f92948f8020

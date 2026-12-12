@@ -1,0 +1,54 @@
+nmethod 3: kDD, sizes 16,16,16, 230 instructions, 12 unsigned compare-and-branch in all
+  loop: 30 instructions, 4 multiplies, 4 unsigned compare-and-exit:
+      cmp    edi,r10d ; jae    0x7f47908fdf93
+      cmp    r8d,ebx ; jae    0x7f47908fdfe6
+      cmp    ecx,r10d ; jae    0x7f47908fdf8f
+      cmp    edi,ebx ; jae    0x7f47908fdfe0
+  loop: 14 instructions, 1 multiplies, 2 unsigned compare-and-exit:
+      cmp    edi,r10d ; jae    0x7f47908fe02c
+      cmp    r8d,ebx ; jae    0x7f47908fe04a
+nmethod 5: kDD, sizes 16,16,64, 232 instructions, 12 unsigned compare-and-branch in all
+  loop: 30 instructions, 4 multiplies, 4 unsigned compare-and-exit:
+      cmp    edi,r10d ; jae    0x7f4790937823
+      cmp    edx,ebx ; jae    0x7f4790937872
+      cmp    r13d,r10d ; jae    0x7f479093781e
+      cmp    edi,ebx ; jae    0x7f479093786c
+  loop: 14 instructions, 1 multiplies, 2 unsigned compare-and-exit:
+      cmp    edi,r10d ; jae    0x7f47909378c0
+      cmp    edx,ebx ; jae    0x7f47909378ca
+nmethod 6: kDD, sizes 16,64,16, 228 instructions, 12 unsigned compare-and-branch in all
+  loop: 30 instructions, 4 multiplies, 4 unsigned compare-and-exit:
+      cmp    edi,r10d ; jae    0x7f479093e920
+      cmp    edx,ebx ; jae    0x7f479093e96e
+      cmp    r13d,r10d ; jae    0x7f479093e91b
+      cmp    edi,ebx ; jae    0x7f479093e968
+  loop: 14 instructions, 1 multiplies, 2 unsigned compare-and-exit:
+      cmp    edi,r10d ; jae    0x7f479093e9bc
+      cmp    edx,ebx ; jae    0x7f479093e9c6
+nmethod 10: kDD, sizes 16,16,27, 230 instructions, 12 unsigned compare-and-branch in all
+  loop: 29 instructions, 4 multiplies, 4 unsigned compare-and-exit:
+      cmp    ebx,r10d ; jae    0x7f479094e5a3
+      cmp    ecx,edi ; jae    0x7f479094e5f6
+      cmp    edx,r10d ; jae    0x7f479094e59e
+      cmp    ebx,edi ; jae    0x7f479094e5f0
+  loop: 13 instructions, 1 multiplies, 2 unsigned compare-and-exit:
+      cmp    ebx,r10d ; jae    0x7f479094e63c
+      cmp    ecx,edi ; jae    0x7f479094e646
+nmethod 11: kDD, sizes 27,16,16, 230 instructions, 12 unsigned compare-and-branch in all
+  loop: 30 instructions, 4 multiplies, 4 unsigned compare-and-exit:
+      cmp    edi,r10d ; jae    0x7f4790950413
+      cmp    r8d,ebx ; jae    0x7f4790950466
+      cmp    ecx,r10d ; jae    0x7f479095040f
+      cmp    edi,ebx ; jae    0x7f4790950460
+  loop: 14 instructions, 1 multiplies, 2 unsigned compare-and-exit:
+      cmp    edi,r10d ; jae    0x7f47909504ac
+      cmp    r8d,ebx ; jae    0x7f47909504ca
+nmethod 12: kDD, sizes 16,27,16, 228 instructions, 12 unsigned compare-and-branch in all
+  loop: 30 instructions, 4 multiplies, 4 unsigned compare-and-exit:
+      cmp    ebx,r10d ; jae    0x7f4790951327
+      cmp    ecx,edi ; jae    0x7f479095137a
+      cmp    edx,r10d ; jae    0x7f4790951322
+      cmp    ebx,edi ; jae    0x7f4790951374
+  loop: 14 instructions, 1 multiplies, 2 unsigned compare-and-exit:
+      cmp    ebx,r10d ; jae    0x7f47909513c0
+      cmp    ecx,edi ; jae    0x7f47909513ca

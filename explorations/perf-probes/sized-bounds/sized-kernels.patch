@@ -13,10 +13,10 @@ index 24080f0..2b9320a 100644
                  PrintWriter pw = new PrintWriter(System.out);
 diff --git a/ProjectFortress/src/com/sun/fortress/runtimeSystem/SizedBounds.java b/ProjectFortress/src/com/sun/fortress/runtimeSystem/SizedBounds.java
 new file mode 100644
-index 0000000..b8e3a19
+index 0000000..7d55572
 --- /dev/null
 +++ b/ProjectFortress/src/com/sun/fortress/runtimeSystem/SizedBounds.java
-@@ -0,0 +1,288 @@
+@@ -0,0 +1,332 @@
 +/*******************************************************************************
 +    PROBE (explorations/perf-probes/sized-bounds): the static sizes against the two bounds checks.
 + ******************************************************************************/
@@ -43,7 +43,9 @@ index 0000000..b8e3a19
 + * <ul>
 + * <li>fortress.sb.k: the Java product of slice 3's N (RR64Ops.mul) by a kernel for each layout of its two
 + *     operands (a row-major double[], or one read transposed), with int counters and the unit strides
-+ *     written.  With k=s the kernels are this class's own, and the sizes reach them as arguments.  With
++ *     written.  With k=o the loop is slice 3's own, its strides values of the run (kGen), reached through
++ *     mulK so that the timer of fortress.sb.time reads every form alike.  With k=s the kernels are this
++ *     class's own, and the sizes reach them as arguments.  With
 + *     k=k the hook copies {@link #mulK} and the four kernels into each expanded instance of Matrix's mul,
 + *     and writes that instance's sizes s0, s1, s2 into the copies as constants: the size of the type is
 + *     stamped into the specialised class.  With fortress.sb.exact each kernel first tests that its three
@@ -58,6 +60,10 @@ index 0000000..b8e3a19
 +
 +    public static final String K = System.getProperty("fortress.sb.k", "");
 +    public static final boolean EXACT = Boolean.getBoolean("fortress.sb.exact");
++    /** k=o: slice 3's own loop, the strides read at run time, through mulK (so that the timer below reads it too). */
++    public static final boolean GEN = K.equals("o");
++    /** fortress.sb.time: mulK times each call of a kernel (System.nanoTime), summed, printed when the JVM ends. */
++    public static final boolean TIME = Boolean.getBoolean("fortress.sb.time");
 +    public static final boolean LOG = Boolean.getBoolean("fortress.sb.log");
 +    public static final boolean COUNT = Boolean.getBoolean("fortress.sb.count");
 +    public static final int EVERY = Integer.getInteger("fortress.sb.every", 97);
@@ -179,15 +185,53 @@ index 0000000..b8e3a19
 +    public static boolean mulK(Object a, Object b, Object r, FZZ32 s0, FZZ32 s1, FZZ32 s2) {
 +        Prep w = prep(a, b, r, s0, s1, s2);
 +        if (w == null) return false;
-+        switch (w.layout) {
++        if (w.layout < 0) return true;
++        long t0 = TIME ? System.nanoTime() : 0L;
++        if (GEN) kGen(w.a, w.b, w.c, w.n0, w.n1, w.n2, w.layout);
++        else switch (w.layout) {
 +          case 0: kDD(w.a, w.b, w.c, w.n0, w.n1, w.n2); break;
 +          case 1: kDT(w.a, w.b, w.c, w.n0, w.n1, w.n2); break;
 +          case 2: kTD(w.a, w.b, w.c, w.n0, w.n1, w.n2); break;
-+          case 3: kTT(w.a, w.b, w.c, w.n0, w.n1, w.n2); break;
-+          default: return true;
++          default: kTT(w.a, w.b, w.c, w.n0, w.n1, w.n2); break;
 +        }
++        if (TIME) note(System.nanoTime() - t0, w.n0 * w.n1 * w.n2);
 +        done();
 +        return true;
++    }
++
++    /** RR64Ops.mul's loop as slice 3 wrote it: one loop for every layout, its four strides values of the run. */
++    public static void kGen(double[] ae, double[] be, double[] C, int n0, int n1, int n2, int layout) {
++        int ars = (layout & 2) != 0 ? 1 : n1, acs = (layout & 2) != 0 ? n0 : 1;
++        int brs = (layout & 1) != 0 ? 1 : n2, bcs = (layout & 1) != 0 ? n1 : 1;
++        for (int p = 0; p < n0; p++) {
++            int pa = p * ars, pc = p * n2;
++            for (int q = 0; q < n2; q++) {
++                int qb = q * bcs;
++                double s = ae[pa] * be[qb];
++                for (int k = 1; k < n1; k++) s = s + ae[pa + k * acs] * be[k * brs + qb];
++                C[pc + q] = s;
++            }
++        }
++    }
++
++    /* The timer: the kernels' nanoseconds and multiply-adds, in all and from the call HALF on (the steady part
++       of a run: fortress.sb.time.from, a count of products). */
++    static final long FROM = Long.getLong("fortress.sb.time.from", 0L);
++    static final AtomicLong T_CALLS = new AtomicLong(), T_NS = new AtomicLong(), T_MA = new AtomicLong(),
++                            L_CALLS = new AtomicLong(), L_NS = new AtomicLong(), L_MA = new AtomicLong();
++    static {
++        if (TIME)
++            Runtime.getRuntime().addShutdownHook(new Thread(() -> {
++                if (T_CALLS.get() == 0) return;
++                System.err.println("[sb] kernels: " + T_CALLS.get() + " products, " + T_MA.get() + " multiply-adds, " + T_NS.get() + " ns");
++                System.err.println("[sb] kernels from product " + FROM + ": " + L_CALLS.get() + " products, " + L_MA.get()
++                                   + " multiply-adds, " + L_NS.get() + " ns");
++            }));
++    }
++
++    public static void note(long ns, int multiplyAdds) {
++        long n = T_CALLS.incrementAndGet(); T_NS.addAndGet(ns); T_MA.addAndGet(multiplyAdds);
++        if (n > FROM) { L_CALLS.incrementAndGet(); L_NS.addAndGet(ns); L_MA.addAndGet(multiplyAdds); }
 +    }
 +
 +    /* The kernels: a of n0 by n1, b of n1 by n2, c of n0 by n2, row-major unless said.  No kernel assigns to
