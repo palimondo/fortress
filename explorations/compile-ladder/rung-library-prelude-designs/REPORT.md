@@ -266,6 +266,7 @@ Run once each on 4c73033bb1 (the code of 873cef6244), one after another under `n
 - The base's walk could not run the helper at all ('ClassCastException' above): home 1, repaired by 873cef6244, asserted by the three walk `drandom` tests.
 - The one library lacked `CONVERSE`, `drandom` and `drandomZZ32`: home 1, asserted by `OneLibraryComparisonConverse`, `OneLibraryRunDrandomScheduleFree` and the renamed walk tests.
 - **NEW-P-4**, filed by the skeptic: a draw inside an `atomic` block that a conflict makes run again draws again, on both paths: the row in `record.md` only, since no gated test fails reliably where only contention shows it (`SKEPTIC.md`).
+- **NEW-P-5**, filed by the skeptic: compiled against the one library, `CMP` of a bounded range and a left range dies with 'NoSuchMethodError: ... Union$RTTIc.factory', on the old code too, the wall of `RangeTest`'s compiled run named above: home 2, `one_library_tests/XXXOneLibraryRunRangeAgainstLeftRange` with its `Link` test, and the row in `record.md`.
 
 ## For FACTS
 

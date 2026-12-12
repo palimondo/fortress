@@ -1,0 +1,4 @@
+# A bounded range against a left range by CMP, compiled under the one library's selection; today the run dies at the first comparison, NoSuchMethodError at Union$RTTIc.factory.
+tests=XXXOneLibraryRunRangeAgainstLeftRange
+run
+run_out_contains=REACHED
