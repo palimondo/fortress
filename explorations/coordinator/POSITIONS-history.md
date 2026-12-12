@@ -4982,3 +4982,13 @@ pointer words refreshed in: F-27, F-76, F-175
 ### P-188
 
 2026-12-11 23:49Z · added · from `explorations/compile-ladder/plan-41/probes/prelude-harvest/REPORT.md`, "Questions for the curator: decisions not taken" · by coordinator: his decision on the harvest's D3 name question, 2026-12-11
+
+### P-189
+
+2026-12-12 05:57Z · added · from `explorations/coordinator/climb-batch-41-review.md`, "Check 5: the forks" · by coordinator: his answer to review-queue item 659, fork P0 of climb batch 41, at 05:5x UTC on 2026-12-12: option 3
+
+### P-188
+
+2026-12-12 05:57Z · rewritten · by coordinator: its sentence on ComparisonTest1 held only with the meet renamed too: his answer to item 659 (P-189)
+
+- P-188 **The comparison's flip, the operator that turns `a CMP b` into `b CMP a`, is named `CONVERSE` in the one library, and its name `INVERSE` is renamed everywhere.** His words: "rename INVERSE to CONVERSE everywhere". `CONVERSE` is the team's later word: Steele renamed the operation in the compiler's prelude on 2011-07-15, with its rule stated, `CONVERSE (a CMP b) = (b CMP a)` (`LibraryBuiltin/CompilerBuiltin.fss:1426-1445`), where the interpreter's library spells it `INVERSE` (Jan-Willem Maessen, 2007-12-13; `Library/FortressLibrary.fsi:109`, `:117`, `:140`, `:151`, and about 33 uses outside the compiler's files). The specification names neither. In mathematics the converse of a relation swaps its operands, and an inverse undoes an operation. The team's test `library_tests/ComparisonTest1.fss` then runs on the one library as written. Detail: `compile-ladder/plan-41/probes/prelude-harvest/REPORT.md`, H12 and D3.
