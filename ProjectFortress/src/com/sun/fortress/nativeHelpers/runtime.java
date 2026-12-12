@@ -14,16 +14,19 @@ import com.sun.fortress.compiler.runtimeValues.Utility;
 import com.sun.fortress.runtimeSystem.BaseTask;
 import com.sun.fortress.runtimeSystem.FortressExecutable;
 import com.sun.fortress.runtimeSystem.FortressTaskRunner;
+import com.sun.fortress.runtimeSystem.LoopChunk;
 import com.sun.fortress.runtimeSystem.TransactionAbortException;
 
 /**
  * The run time's own operations over the compiled run time.  Walk answers the
  * names of abort, printTaskTrace and Thread's four with its own glue
  * (interpreter/glue/NativeApp.java, OWN_OPERATIONS), so only the compiled path
- * runs these bodies.  Every method has a signature that maps to Fortress.
+ * runs those bodies; both paths run loopChunk, the grain knob, which reads
+ * LoopChunk and so makes no task-runner group.  Every method has a signature
+ * that maps to Fortress.
  */
 public class runtime {
-    public static int loopChunk()  { return FortressExecutable.loopChunk;}
+    public static int loopChunk()  { return LoopChunk.value;}
     public static int numThreads() { return FortressExecutable.numThreads;}
 
     private static final String FAIL_CALLED = "FailCalled";

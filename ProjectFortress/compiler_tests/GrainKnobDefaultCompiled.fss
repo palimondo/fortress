@@ -1,0 +1,14 @@
+(* Compiled against the compiler's prelude, the run time's grain knob, read through the helper nativeHelpers runtime.loopChunk, is 16 where FORTRESS_LOOP_CHUNK is unset. *)
+component GrainKnobDefaultCompiled
+export Executable
+
+loopChunkC(): ZZ32 = builtinPrimitive("com.sun.fortress.nativeHelpers.runtime.loopChunk")
+
+run(): () = do
+  k = loopChunkC()
+  println("loop chunk " k)
+  assert(k, 16, "the grain knob where FORTRESS_LOOP_CHUNK is unset")
+  println("PASS")
+end
+
+end
