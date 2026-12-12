@@ -121,7 +121,11 @@ public class Transform extends TemplateUpdateVisitor {
     @Override
     public Node forVarRef(VarRef that) {
         Option<Type> exprType_result = recurOnOptionOfType(NodeUtil.getExprType(that));
-        Id var_result = syntaxEnvironment.lookup(that.getVarId());
+        // A name read through an Id gap is the gap's value, the use site's name, which
+        // the template's own binders do not rename.
+        Id var_result = that.getVarId() instanceof TemplateGapId ?
+                        (Id) that.getVarId().accept(this) :
+                        syntaxEnvironment.lookup(that.getVarId());
         Debug.debug(Debug.Type.SYNTAX,
                     2,
                     "Looking up var ref ",

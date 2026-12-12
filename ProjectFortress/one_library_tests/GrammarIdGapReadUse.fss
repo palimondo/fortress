@@ -1,0 +1,15 @@
+(* A name read through a template's Id gap is the use site's name, also where the template binds a name of the same text itself. *)
+component GrammarIdGapReadUse
+import GrammarIdGapRead.{...}
+export Executable
+
+sameZZ32(x: ZZ32): ZZ32 = x
+
+run(): () = do
+    k: ZZ32 = 42
+    assert(readv⦇ k ⦈, 42, "the template reads k through its Id gap")
+    assert(shadowv⦇ k ⦈, 42, "the template's own binder k does not capture the k read through the gap")
+    println("PASS")
+end
+
+end
