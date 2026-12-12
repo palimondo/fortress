@@ -4,14 +4,14 @@
 
 The consequential items that stay after the triages of 2026-11-23 and 2026-12-08, grouped by the work on PLAN's road that needs his word, in PLAN's order; each line gives the question and its default, and the item's own text in (b) gives the other way, the cost, the home and its "Needed by" line. A landing files only its consequential items here, each with its "Needed by" line, and brings this section and its counts in line; its other defaults go to FACTS or the gap ledger (`coordinator/tools/record-landing/routing.md`).
 
-**Counts**, 31 open items, all consequential:
+**Counts**, 32 open items, all consequential:
 - Climb batch 41, which builds each at its default: 2.
 - Before the next landing's walk check: 1.
 - Before the checker rung that takes R-1348 and R-834: 1.
 - Before the checker rung that takes R-1432: 1.
 - Before the switch-over: 5.
 - Q-walk, after the switch-over: 1.
-- Before microGPT compiles: 8.
+- Before microGPT compiles: 9.
 - Before microGPT runs fast: 1.
 - No planned work: 11.
 
@@ -47,6 +47,7 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
 - **545.** Array comprehensions (R-50): left out, the size from the declared type, or the size from the generators. Default: left out for now, which builds nothing.
 - **626.** C4's layout, one parameter vector with views or nine sized matrices, and which vocabulary operations move into the library (the C4 review's questions 2 and 6). No default on record.
 - **634.** (Decision D answered on 2026-12-10, P-87, and built by climb batch 40b's rung Z, `5c15ef575`; the array design's part stays open.) When the array design (P-85's three questions, decisions A and B) comes, now that P-33 puts the prelude's deletion last: in phase 5 on the one library, after the deletion, or the array questions now. No default on record.
+- **661.** The array design after the four unboxing probes, as a whole: seven forks (decision A, decision B, the store's rules, walk's store, their order, when against P-33 and P-85, and the programs' views of the weights), each with options, weights and a recommendation in `reviews/array-design-decisions-2026-12-12.md`; it answers 37, 320 and 634 with it, and bears on 626. No default on record: the review's recommendation is 1a, 2e, 3b 3c 3e, 4b, 5c, 6b, 7a.
 
 **Before microGPT runs fast** (PLAN, phase 6: unboxed arithmetic, the timing against the Java baseline, and compiled parallelism).
 - **524.** The baseline that P-7 names: the careful scalar Java program, or the fastest Java that keeps the checks. As built: the scalar program.
@@ -156,8 +157,14 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
    - Home: `reviews/phase3-exit/judgement.md`, section 3.1, item 2; POSITIONS P-75; item 21; R-575
    - Needed by: the switch-over (PLAN, phase 4, "His answers needed before the switch-over"), with item 21, which the withdrawal settles.
 
-### Sizes and arrays (7)
+### Sizes and arrays (8)
 
+661. **How are unboxed arrays and unboxed arithmetic built, and when, now that four probes have measured the ways (P-84, P-85, P-17)?** The store probe and the unboxing plan's slices 2, 3 and H measured decision A's ways and decision B's places on C4's and C5's compiled step (F-497 to F-502). The review `reviews/array-design-decisions-2026-12-12.md` puts the subject as one ask in seven forks: (1) decision A, how an array made through the library's generic traits gets its `double[]` store; (2) decision B, where arithmetic runs on bare doubles; (3) the store's rules: the transaction check's placement (that an unboxed store takes part in transactions is settled, item 509), a second write, an unwritten read; (4) walk's store; (5) the order of A and B; (6) when, against P-33's order and P-85's 'after the switch-over'; (7) the programs' views of the weights, which a third of the product's reads go through.
+   - Landed: nothing; the probes changed no code on `main`. No default on record.
+   - The other way: each fork's options are in the review, with their sizes in rungs where the plan or the review estimates them.
+   - Its cost: the review's recommendation, 1a, 2e, 3b 3c 3e, 4b, 5c, 6b, 7a, is about 16 to 22 rungs. For microGPT: the measured ways take 0 to 73 % off a compiled step of about 13 to 14 ms; none comes within ten times of the pure-Java step.
+   - Home: `reviews/array-design-decisions-2026-12-12.md`; the probes' reports under `perf-probes/unboxed-store/`, `unboxing-slice2/`, `unboxing-slice3/`, `unboxing-sliceH/`; POSITIONS P-84, P-85; items 37, 320, 634, 626.
+   - Needed by: the batch after climb batch 41, whose target the answer to fork 6 sets (PLAN, phases 5 and 6).
 634. **When do the array design and the model's sized types come, now that the prelude's deletion comes last?** Decision D1 of PLAN's consolidation of 2026-12-07 (`process-engineering/plan-consolidation-2026-12-07/REPORT.md`). P-85 brings the array design's three questions back "after the switch-over", with decisions A (how an array of a number type gets its unboxed store, `RR64`'s `double[]` first) and B (where unboxed arithmetic happens); P-87 does the same for decision D, the sized types in the model's own text. Both were written when the switch-over was one step before phase 5. His decision of 2026-11-17 on item 512 (P-33) takes microGPT's slice first under the one library and puts the prelude's deletion last, so "after the switch-over" now reads two ways. The compiled ladder (`compile-ladder/plan-38/probes/ladder.md`) puts walls 7 and 9, the model's sizes, under decision D. Items 229, 230 and 37 hold the parts of the array design that wait. Climb batch 40's rung M added evidence, its PLAN item 103 (M.worker.1, M.skeptic.1, M.reserved.1): fork M1's default landed, 18 vocabulary declarations at the models' unsized types with no model line changed, and no valid declaration clears `+`, `-` and `×` between two arrays without sizes, by the Meet Rule beside `AdditiveGroup`'s and `MultiplicativeRing`'s functional operators (F-478). His answer on decision D, P-87 of 2026-12-10, gave the model programs sized array types now, and climb batch 40b's rung Z built them (`5c15ef575`; F-487): under the checker C4 has no site, and the APL program one, at its grammar's binding template (R-1441; F-58). The array design's part stays open.
    - Landed: decision D, by his answer (P-87); for the array design, nothing. No default on record.
    - The ways: (a) "after the switch-over" read as on the one library under the selection, so the array design comes in phase 5, before the prelude's deletion; (b) after the prelude's deletion, so microGPT compiles last; (c) the array questions answered now.
