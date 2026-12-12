@@ -128,6 +128,12 @@ opr PCMP(a:(ZZ32,ZZ32,ZZ32), b:(ZZ32,ZZ32,ZZ32)): Comparison = do
   end
 
 
+(** An implicit range :b:c used as a subscript is l:b:c, l the left end of
+    the axis that it subscripts (Specification/basic/expressions/ranges.tex,
+    "Ranges"). *)
+private leftCompleted(axis: FullScalarRange, sub: RightScalarRange): FullScalarRange =
+    bounded1Range(axis.forward().left.get, sub.right.get).imposeStride(sub.stride)
+
 (** Bounds checks for narrowToRange *)
 checkSelection[\R extends Range[\ZZ32\]\]
               (this:Range[\ZZ32\], other: Range[\ZZ32\], r:R): R = do
@@ -1111,9 +1117,14 @@ trait FullScalarRange
         ((other.left.get PCMP self.left.get) SYMMETRIC_PARTIAL
          (self.right.get PCMP other.right.get))
     narrowToRange(other:Range[\ZZ32\]): FullRange[\ZZ32\] = do
-        r = self INTERSECTION other
+        o: Range[\ZZ32\] =
+            typecase other of
+                o':RightScalarRange => leftCompleted(self, o')
+                else => other
+            end
+        r = self INTERSECTION o
         typecase r of
-            r':FullRange[\ZZ32\] => checkSelection[\FullRange[\ZZ32\]\](self, other, r')
+            r':FullRange[\ZZ32\] => checkSelection[\FullRange[\ZZ32\]\](self, o, r')
             else => fail("Library error: FullRange INTERSECTION didn't yield FullRange")
         end
     end
@@ -1203,9 +1214,15 @@ trait FullRange2D
         ((other.left.get PCMP self.left.get) SYMMETRIC_PARTIAL
          (self.right.get PCMP other.right.get))
     narrowToRange(other:Range[\(ZZ32,ZZ32)\]): FullRange[\(ZZ32,ZZ32)\] = do
-        r = self INTERSECTION other
+        o: Range[\(ZZ32,ZZ32)\] =
+            typecase other of
+                o':RightRange2D =>
+                    combine2D(leftCompleted(self.range1, o'.range1), leftCompleted(self.range2, o'.range2))
+                else => other
+            end
+        r = self INTERSECTION o
         typecase r of
-            r':FullRange[\(ZZ32,ZZ32)\] => checkSelection2D[\FullRange[\(ZZ32,ZZ32)\]\](self, other, r')
+            r':FullRange[\(ZZ32,ZZ32)\] => checkSelection2D[\FullRange[\(ZZ32,ZZ32)\]\](self, o, r')
             else => fail("Library error: FullRange INTERSECTION didn't yield FullRange")
         end
     end
@@ -1285,9 +1302,16 @@ trait FullRange3D
         ((other.left.get PCMP self.left.get) SYMMETRIC_PARTIAL
          (self.right.get PCMP other.right.get))
     narrowToRange(other:Range[\(ZZ32,ZZ32,ZZ32)\]): FullRange[\(ZZ32,ZZ32,ZZ32)\] = do
-        r = self INTERSECTION other
+        o: Range[\(ZZ32,ZZ32,ZZ32)\] =
+            typecase other of
+                o':RightRange3D =>
+                    combine3D(leftCompleted(self.range1, o'.range1), leftCompleted(self.range2, o'.range2),
+                              leftCompleted(self.range3, o'.range3))
+                else => other
+            end
+        r = self INTERSECTION o
         typecase r of
-            r':FullRange[\(ZZ32,ZZ32,ZZ32)\] => checkSelection3D[\FullRange[\(ZZ32,ZZ32,ZZ32)\]\](self, other, r')
+            r':FullRange[\(ZZ32,ZZ32,ZZ32)\] => checkSelection3D[\FullRange[\(ZZ32,ZZ32,ZZ32)\]\](self, o, r')
             else => fail("Library error: FullRange INTERSECTION didn't yield FullRange")
         end
     end
