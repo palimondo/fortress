@@ -63,6 +63,20 @@ atOrAbove(start:ZZ32, bound:ZZ32, stride:ZZ32): ZZ32 =
     if start >= bound then atOrAboveGoingDown(start,bound,stride)
     else atOrAboveGoingUp(start,bound,stride) end
 
+(* The number of strides str from l to r, where r - l is a multiple of str,
+   counted from each bound's quotient and remainder, so that a count that
+   fits in ZZ32 needs no r - l, which can leave it. *)
+private stridesBetween(l:ZZ32, r:ZZ32, str:ZZ32): ZZ32 =
+    if l = r then 0
+    elif str = 1 then r - l
+    elif str = -1 then l - r
+    else
+        rr = r REM str
+        rl = l REM str
+        adj: ZZ32 = if rr = rl then 0 elif (rr > rl) = (str > 0) then 1 else -1 end
+        ((r DIV str) - (l DIV str)) + adj
+    end
+
 (* Find meeting point given the two bounds; tries to avoid overflow. *)
 meetingPoint(init0:ZZ32, stride0:ZZ32, init1:ZZ32, stride1:ZZ32, stride:ZZ32): Maybe[\ZZ32\] =
     if init0 = init1 then Just[\ZZ32\](init0)
@@ -209,7 +223,7 @@ trait ScalarRange extends { Range[\ZZ32\] }
         str = self.stride
         if str = 0 then fail(self.asDebugString ": Zero stride") end
         for l <- self.left, r <- self.right do
-            if (l-r) MOD str =/= 0 AND NOT self.isEmpty then
+            if (l MOD str) =/= (r MOD str) AND NOT self.isEmpty then
                 fail(self.asDebugString ": Bounds don't match stride.")
             end
         end
@@ -1078,11 +1092,11 @@ trait FullScalarRange
     imposeStride(s:ZZ32): FullScalarRange = do
         r = self.right.get
         l = self.left.get
-        dist = r-l
         str = s self.stride
-        if (str > 0) = (dist > 0) then
-            steps = dist DIV str (* Doesn't work for empty b/c DIV rounds to 0! *)
-            fullScalarRange(l, l + steps str, str)
+        if (str > 0) = (r > l) then
+            (* The last element from l by str that does not pass r:
+               r less (r - l) MOD str, computed from each bound's residue. *)
+            fullScalarRange(l, r - (((r MOD str) - (l MOD str)) MOD str), str)
         else
             fullScalarRange(l, r, str)
         end
@@ -1520,7 +1534,7 @@ trait StridedFullScalarRange
         extends { FullScalarRange, StridedFullRange[\ZZ32\] }
     getter size(): ZZ32 =
         if self.isEmpty then 0
-        else narrow((self.right.get-self.left.get) DIV self.stride + 1) end
+        else stridesBetween(self.left.get, self.right.get, self.stride) + 1 end
     getter isEmpty(): Boolean =
         if self.stride > 0 then (self.left.get>self.right.get)
                            else (self.left.get<self.right.get) end
