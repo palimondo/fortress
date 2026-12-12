@@ -2,7 +2,7 @@
 
 # Boot note
 
-**State at 23:42 UTC on 2026-12-12** (00:42 his time on 12-13). The session runs on Opus. He is here and asked "Compaction?".
+**State at 00:1x UTC on 2026-12-13** (01:1x his time). The session was compacted and booted; he switched it to Fable 5 (`claude-fable-5`) and said "🥾🆙". The P-190 record pass is merged (`2693831d2f`) and the Arrays page published at version 10.
 
 **Boot:** load `fortress-repo`, then `coordinator`, with the Skill tool, and take every step of the coordinator skill's "The boot", the calibration check included. Read the curator profile at the first explanation.
 
@@ -18,13 +18,13 @@
 ## Now
 
 - **Running: the test's designer** (Opus xhigh, Agent `aaf3712b3cf1817b3`, launched 23:3x UTC): `explorations/coordinator/process-engineering/model-regression-test/DESIGN.md`, committed on `main`, not pushed. When it ends: launch two fresh Opus attackers on the design, in parallel (one on fairness and priming, one on cost and statistical power), each writing its attack to a file beside the design; send both attacks to the designer by SendMessage to revise; then push and present the design to him with its cost. Do not run the test.
-- **Running: the P-190 record pass** (Opus xhigh, Agent `a27195dc671d309f4`, launched 23:2x UTC, local branch `record-p190-2026-12-13`): every live text that presents a build keyed to named library classes marked as ruled out by P-190; FACTS by `record.py`, PLAN, the review queue and the page sources edited; changes to POSITIONS, the boot note, the held list and the skills only proposed. When it ends: read its summary and diff, merge, push; bring the skill changes to the skill writer.
+- **Done: the P-190 record pass** (Agent `a27195dc671d309f4`), merged `2693831d2f`: F-18, F-497, F-500, F-501 rewritten, PLAN phase 6, review-queue items 37, 320 and 661, the Arrays page source at version 10, published. Its report: `process-engineering/p190-record-pass-2026-12-13.md`. Carried out by the coordinator: P-84's prototype sentence now says the loader prototype's keying is ruled out by P-190 (the pass's words); the held list's 13:11 and 15:5x lines extended. Still open from it: the P-43 rewording (section 3, POSITIONS item 2) waits for his yes; the five skill changes (section 3, "The skills") go to the skill writer at the next opportunity.
 - **The ask open with him (14:0x UTC):** does a Java body for the matrix product fit P-190: (a) a library native, (b) a general mark, (c) no Java product; the coordinator recommends (c), as version 9 of the Arrays page does.
 - **Owed after the offset-cost probe** (`perf-probes/offset-cost/REPORT.md`, merged `614b4babe1`, told him): the three `offset`s rewritten with plain `<` tests keep all of the check's cost away, with the error kept; fork 8's text (review and page) to take it before the array-design question returns to him; review-queue item 661's line still says the review is to be redone under P-190 (done in version 9).
 
 ## Owed by the coordinator
 
-- The FACTS pass over the hand-overs of the sized-bounds probe, the same-host worker (`process-engineering/mg-same-host-2026-12-12.md`) and the offset-cost probe; the same-host worker's skill points (`interpreter.md:179` and `:187` on `MG_BASE`, and the false 'MicroGPT runs only under walk') for the skill writer.
+- The FACTS pass over the hand-overs of the sized-bounds probe, the same-host worker (`process-engineering/mg-same-host-2026-12-12.md`) and the offset-cost probe; the same-host worker's skill points (`interpreter.md:179` and `:187` on `MG_BASE`, and the false 'MicroGPT runs only under walk') for the skill writer. The pass writes the sized-bounds hand-over's item 3 with the stamped kernels' keying, a hook that names `mul`, which P-190 rules out, and their general form, 8h; its item 5's proof made in the checker over `loop`, as 8a, which P-190's words reach; its item 1's counter, put in by a loader hook, as a measuring device. The offset-cost hand-over's items are general.
 - The held list's points for the skill writer: P-190 into every brief that touches an optimization; a brief for a comparison of models withholds what the first model lacked; and the earlier ones.
 - R-343's claim and class; the judge's three held changes of climb batch 40b's record-landing (F-487, F-58, F-450); the skill-writer points from 40b's landing.
 - The page of `fortress-repo` changes is 713K bytes, and a publish needs it read whole: propose a cut.
@@ -38,7 +38,7 @@
 
 ## The record, the machine, the pages
 
-- Pages: skill drafts https://claude.ai/artifact/9tX3rwtAgYHgbu8XZQtNhr (version 64, next item 151); `fortress-repo` changes https://claude.ai/artifact/Jo2YVmkhWec3rTqnqZhB9P (version 24, next change 282); revival https://claude.ai/artifact/8Gg1f2ZRXg462qmhcwx1T5 (version 57); frozen https://claude.ai/artifact/4MiaAx2EmfK59E8d4DP9J3; Arrays in Fortress https://claude.ai/artifact/7TVTSHjAtY6AvZjDztnq8q (version 9, source `explorations/coordinator/pages/arrays-in-fortress.html`, watched; a publish may be refused once with the live diff: check it holds only the wrapper, then publish again); C5 by Fable https://claude.ai/artifact/RTaXCs2TaRvQx4okBoei7q.
+- Pages: skill drafts https://claude.ai/artifact/9tX3rwtAgYHgbu8XZQtNhr (version 64, next item 151); `fortress-repo` changes https://claude.ai/artifact/Jo2YVmkhWec3rTqnqZhB9P (version 24, next change 282); revival https://claude.ai/artifact/8Gg1f2ZRXg462qmhcwx1T5 (version 57); frozen https://claude.ai/artifact/4MiaAx2EmfK59E8d4DP9J3; Arrays in Fortress https://claude.ai/artifact/7TVTSHjAtY6AvZjDztnq8q (version 10, source `explorations/coordinator/pages/arrays-in-fortress.html`, watched; a publish may be refused once with the live diff: check it holds only the wrapper, then publish again); C5 by Fable https://claude.ai/artifact/RTaXCs2TaRvQx4okBoei7q.
 - Worktrees: `/home/user/fortress-transcripts-blinded` (the backup; never remove it); `/home/user/fortress-base41` (batch 41's base build); `/home/user/fortress-skills-1207` (the skill writer's); the leftovers above.
 - The machine restarted at 14:25:05 UTC on 2026-12-12, no rollback. Next process stop about 13 hours after the process started, near 03:25 UTC. No check-in is armed; arm `send_later` check-ins 45 minutes apart for any long run. Check-ins and run notes in `<scratchpad>/batch41/checkins.txt`.
 - After any restart or stop: the backup's last line, `git status` and `git log origin/main..main`, resume what stopped.

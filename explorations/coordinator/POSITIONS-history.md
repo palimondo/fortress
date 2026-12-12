@@ -5042,3 +5042,9 @@ pointer words refreshed in: F-27, F-76, F-175
 ### P-190
 
 2026-12-12 13:27Z · noted · correcting the 1st block of 2026-12-12 13:26Z · by coordinator: the rule's message is of 2026-12-12T13:11:12Z, not 13:3x; his answer "Yes, 8c and 8f" before it is of 13:04:52Z
+
+### P-84
+
+2026-12-12 23:48Z · rewritten · from `explorations/coordinator/process-engineering/p190-record-pass-2026-12-13.md`, "POSITIONS" · by coordinator: P-190 rules out the loader prototype's keying to the library class PrimitiveArray; the pass's proposed words, applied by the coordinator since they state his P-190, no new decision
+
+- P-84 **On the compiled path, the array of every number type is to be stored unboxed, in a Java array of its primitive type, and every array is to have the most efficient store that its element type allows; arrays keep the team's `nat` sizes in their types.** `RR64` goes in a `double[]`, `ZZ32` in an `int[]`, and so on, for each number type that has a Java primitive type; `RR64`'s `double[]`, the model's, is the first case. Why: a high-performance language cannot box its array elements, and the sizes are central to the team's design. So the storage and the sizes are one design: the sizes stay in the array types as `nat` static parameters, as the library's `Vector` and `Matrix` declare them, and the compiled checker checks them. The sizes do not wait while a first version of the store carries them only as run-time fields. Both halves follow the library's own patterns (P-27, on extending the library in its own way). The compiled checker checks `nat` static parameters (F-67). The class loader, as it makes a generic instance's class, only renames the type parameter, so it gives no instance a `double[]` field; a loader that would, way A4 of array decision A (P-85), is prototyped and measured (F-497).
