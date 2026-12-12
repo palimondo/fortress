@@ -2265,7 +2265,11 @@ trait Functionals { self: STypeChecker with Common =>
         case ov@SOverloading(_, _, _, Some(ty), _) if sargs.isEmpty => Some(ov)
 
         case SOverloading(info, name, origName, Some(ty), schema) =>
-          staticInstantiation(sargs, ty).map { t =>
+          // A generic functional method's lifted static params renamed apart
+          // from the written args first, so that an arg named as one of them
+          // stays the caller's.
+          staticInstantiation(sargs, renameStaticParamsApart(ty, sargs, _.isLifted),
+                              checkBounds = true).map { t =>
             SOverloading(info, name, origName, Some(t.asInstanceOf[ArrowType]), schema)
           }
 
@@ -2281,8 +2285,19 @@ trait Functionals { self: STypeChecker with Common =>
       // of the overloadings failed to get a type
       if (checkedOverloadings.isEmpty) {
         if (!hadNoType) {
-          signal(expr, errorMsg("Wrong number or kind of static arguments for function: ",
-                                name))
+          // A written static argument that breaks its parameter's bound is
+          // named with the bound, as in an ill-formed type.
+          justcheckedOverloadings.iterator.flatMap {
+            case SOverloading(_, _, _, Some(ty), _) => unmetWrittenStaticArgBound(sargs, ty)
+            case _ => None
+          }.nextOption() match {
+            case Some((arg, bound)) =>
+              signal(expr, "Ill-formed call of " + name + ":\n    The static argument " + arg +
+                           " does not satisfy the corresponding bound " + bound + ".")
+            case None =>
+              signal(expr, errorMsg("Wrong number or kind of static arguments for function: ",
+                                    name))
+          }
         }
         return expr
       }

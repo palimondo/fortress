@@ -1,0 +1,11 @@
+(* A top-level call that writes a static argument breaking the bound of the generic function's one declaration is refused, here at a top-level variable's initialization: a Boolean is no String. *)
+component XXXStaticArgBoundTopLevelWalk
+export Executable
+
+g[\T extends String\](x: T): T = x
+
+broken: Boolean = g[\Boolean\](true)
+
+run(): () = println(broken)
+
+end

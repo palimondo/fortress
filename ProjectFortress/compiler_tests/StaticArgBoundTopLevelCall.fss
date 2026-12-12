@@ -1,0 +1,9 @@
+(* A static argument written at a call of a top-level function is refused where it is not a subtype of its parameter's bound: a String is no Number. *)
+component StaticArgBoundTopLevelCall
+export Executable
+
+n[\T extends Number\](s: String): T = n[\T\](s)
+
+run(): () = println(n[\String\]("d"))
+
+end

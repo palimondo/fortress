@@ -679,6 +679,9 @@ object STypesUtil {
    *     static params. Should always be given as a named arg. Default is false.
    * @param applyUnlifted If true, the static args should instantiate unlifted
    *     static params. Should always be given as a named arg. Default is true.
+   * @param checkBounds If true, the static args are those written at a call,
+   *     and each type arg must meet its param's bounds (unmetStaticArgBound).
+   *     Should always be given as a named arg. Default is false.
    * @return An option of a type identical to body but with every occurrence of
    *         one of its declared static parameters replaced by corresponding
    *         static args. If None, then the instantiation failed.
@@ -688,7 +691,8 @@ object STypesUtil {
   def staticInstantiation(sargs: List[StaticArg],
     body: Type,
     applyLifted: Boolean = false,
-    applyUnlifted: Boolean = true)(implicit analyzer: TypeAnalyzer): Option[Type] = {
+    applyUnlifted: Boolean = true,
+    checkBounds: Boolean = false)(implicit analyzer: TypeAnalyzer): Option[Type] = {
 
     val sparams = getStaticParams(body)
     val sparamsAndSargs = sparams.filter { s =>
@@ -698,6 +702,49 @@ object STypesUtil {
     // Need to add a check to ensure if aliased is true all the args have names
     if (sparamsAndSargs.size != sargs.size) return None
     if (!staticArgsMatchStaticParams(sparamsAndSargs)) return None
+    if (checkBounds && unmetStaticArgBound(sparamsAndSargs, sparams).isDefined) return None
+
+    // Clear the static params.
+
+    val cleared = clearStaticParams(body,sparams.filter { s => (s.isLifted && applyLifted) || (!s.isLifted && applyUnlifted) })
+
+    //    val cleared =
+//    		if (applyUnlifted)
+//    			clearStaticParams(body)
+//    		else clearStaticParams(body,sparams.filter { s =>
+//    			(s.isLifted && applyLifted) || (!s.isLifted && applyUnlifted) })
+
+    // Get the replaced type
+    Some(replaceStaticParams(cleared, sparamsAndSargs))
+  }
+
+  /**
+   * Instantiates the lifted static params of body at liftedSargs and its
+   * unlifted ones at unliftedSargs, each list as staticInstantiation applies
+   * it, in one substitution: an arg of one list that names a static param of
+   * the other stays that arg, as `e := r` does for a functional method's own
+   * `e` beside its trait's `r`, which a second substitution would replace.
+   * An empty list leaves its params as they are.  None where
+   * staticInstantiation of a non-empty list would be None.
+   */
+  def staticInstantiationLiftedAndUnlifted(liftedSargs: List[StaticArg],
+    unliftedSargs: List[StaticArg],
+    body: Type)(implicit analyzer: TypeAnalyzer): Option[Type] = {
+    val sparams = getStaticParams(body)
+    def applied(lifted: Boolean, sargs: List[StaticArg]): Option[(List[StaticParam], List[(StaticParam, StaticArg)])] =
+      if (sargs.isEmpty) Some((Nil, Nil))
+      else {
+        val ps = sparams.filter(_.isLifted == lifted)
+        val pairs = ps zip sargs
+        if (pairs.size != sargs.size || !staticArgsMatchStaticParams(pairs)) None else Some((ps, pairs))
+      }
+    for ((lps, lpairs) <- applied(true, liftedSargs); (ups, upairs) <- applied(false, unliftedSargs))
+      yield replaceStaticParams(clearStaticParams(body, lps ++ ups), lpairs ++ upairs)
+  }
+
+  /* body with every occurrence of a static param of sparamsAndSargs as a variable
+   * replaced by its arg, in one pass. */
+  private def replaceStaticParams(body: Type, sparamsAndSargs: List[(StaticParam, StaticArg)]): Type = {
 
     // Create mapping from parameter names to static args.
     val paramMap = Map(sparamsAndSargs.map(pa => (pa._1.getName, pa._2)): _*)
@@ -713,16 +760,6 @@ object STypesUtil {
       case _ => bug("unexpected kind of static arg")
     }
 
-    // Clear the static params.
-
-    val cleared = clearStaticParams(body,sparams.filter { s => (s.isLifted && applyLifted) || (!s.isLifted && applyUnlifted) })
-    
-    //    val cleared = 
-//    		if (applyUnlifted) 
-//    			clearStaticParams(body)
-//    		else clearStaticParams(body,sparams.filter { s =>
-//    			(s.isLifted && applyLifted) || (!s.isLifted && applyUnlifted) })
-    
     // Replaces all the occurrences of static params as variables with args.
     object staticReplacer extends Walker {
       override def walk(node: Any): Any = node match {
@@ -736,8 +773,7 @@ object STypesUtil {
       }
     }
 
-    // Get the replaced type
-    Some(staticReplacer(cleared).asInstanceOf[Type])
+    staticReplacer(body).asInstanceOf[Type]
   }
 
     def staticInstantiationForApp(sargs: List[StaticArg],
@@ -845,6 +881,64 @@ object STypesUtil {
     sparamsAndSargs.forall(argMatchesParam)
   }
   
+  /**
+   * The first type arg of sparamsAndSargs that is not a subtype of an upper
+   * bound of its param or not a supertype of a lower bound, with that bound,
+   * the paired params taking their args in the bounds, as
+   * staticArgsMatchStaticParamsForApp checks a dotted call's written static
+   * args; None where each meets its bounds. A function's where clause
+   * constraint on its own param is one of the param's upper bounds in its
+   * arrow. A bound that names a param of sparams with no arg here, a lifted
+   * param or a where clause's variable, is left to the inference that fixes
+   * that param.
+   */
+  def unmetStaticArgBound(sparamsAndSargs: List[(StaticParam, StaticArg)],
+                          sparams: List[StaticParam])(implicit analyzer: TypeAnalyzer): Option[(StaticArg, Type)] = {
+    val paired = sparamsAndSargs.map(_._1.getName.getText).toSet
+    val unfixed = sparams.map(_.getName.getText).filterNot(paired).toSet
+    def namesUnfixed(b: Type): Boolean = {
+      var found = false
+      object names extends Walker {
+        override def walk(x: Any): Any = x match {
+          case t: VarType => if (unfixed(t.getName.getText)) found = true; t
+          case r: IntRef => if (unfixed(r.getName.getText)) found = true; r
+          case r: BoolRef => if (unfixed(r.getName.getText)) found = true; r
+          case r: DimRef => if (unfixed(r.getName.getText)) found = true; r
+          case r: UnitRef => if (unfixed(r.getName.getText)) found = true; r
+          case _ => super.walk(x)
+        }
+      }
+      names(b)
+      found
+    }
+    val replacer = new StaticTypeReplacer(toJavaList(sparamsAndSargs.map(_._1)),
+                                          toJavaList(sparamsAndSargs.map(_._2)))
+    sparamsAndSargs.iterator.flatMap {
+      case (param, arg: TypeArg) if param.getKind.isInstanceOf[KindType] =>
+        val typ = arg.getTypeArg
+        val upper = toListFromImmutable(param.getExtendsClause).filterNot(namesUnfixed).map(replacer.replaceIn)
+          .find(b => !isSubtype(typ, b))
+        val lower = toListFromImmutable(param.getDominatesClause).filterNot(namesUnfixed).map(replacer.replaceIn)
+          .find(b => !isSubtype(b, typ))
+        upper.orElse(lower).map(b => (arg: StaticArg, b))
+      case _ => None
+    }.nextOption()
+  }
+
+  /**
+   * Where sargs, written at a call, take body's unlifted static params by
+   * number and kind as staticInstantiation pairs them, the first of them that
+   * breaks a bound of its param, with that bound (unmetStaticArgBound); else
+   * None.
+   */
+  def unmetWrittenStaticArgBound(sargs: List[StaticArg], body: Type)
+                                (implicit analyzer: TypeAnalyzer): Option[(StaticArg, Type)] = {
+    val sparams = getStaticParams(body)
+    val sparamsAndSargs = sparams.filter(!_.isLifted) zip sargs
+    if (sparamsAndSargs.size != sargs.size || !staticArgsMatchStaticParams(sparamsAndSargs)) None
+    else unmetStaticArgBound(sparamsAndSargs, sparams)
+  }
+
   /** Same as the other overloading but checks two explicit lists. */
   def staticArgsMatchStaticParams(sargs: List[StaticArg],
     sparams: List[StaticParam])(implicit analyzer: TypeAnalyzer): Boolean =
@@ -1022,6 +1116,10 @@ object STypesUtil {
    *     parameter that no lower bound fixes takes the intersection of its
    *     upper bounds, and never BottomType (Formula.solveToBounds). The
    *     default value is false.
+   * @param renameApart If true, a static parameter left uninferred whose name
+   *     an inferred static argument mentions is renamed apart before the
+   *     arguments are put into the type, so that it does not capture the
+   *     argument's name. The default value is false.
    * @return If successful, a pair of the instantiated type and the static args
    *     that instantiated it.
    */
@@ -1029,7 +1127,8 @@ object STypesUtil {
       				   	 constraintMaker: (T, Map[Op, Op]) => CFormula,
 					 inferLifted: Boolean = true,
 					 inferUnlifted: Boolean = true,
-					 toBounds: Boolean = false)(implicit analyzer: TypeAnalyzer):
+					 toBounds: Boolean = false,
+					 renameApart: Boolean = false)(implicit analyzer: TypeAnalyzer):
         Option[(T, List[StaticArg])] = {
 
     // Substitute inference variables for static parameters in typ.
@@ -1081,13 +1180,7 @@ object STypesUtil {
     val bounded = and(constraint, and(upperBounds,lowerBounds))
     val (tSub, oSub, nSub) = (if (toBounds) solveToBounds(bounded) else solve(bounded)).getOrElse(return None)
 
-    // 7. instantiate infArrow with [U_i] to get resultArrow
-    val prenorm = tSub(infTyp)
-    val extendedAnalyzer = analyzer.extendJ(prenorm.getInfo().getStaticParams(),None)
-    val resultTyp = extendedAnalyzer.normalize(prenorm).asInstanceOf[T]
-//   println("Static params helper normalized " + prenorm + " to " + resultTyp);
-
-    // 8. return (resultArrow,StaticArgs([U_i]))
+    // 8. the static args [U_i]
     val resultArgs = sargs.map {
       case STypeArg(info, lifted, typ) =>  STypeArg(info, lifted, tSub(typ))
       case SOpArg(info, lifted, op) => SOpArg(info, lifted, oSub(op))
@@ -1095,7 +1188,70 @@ object STypesUtil {
       case sarg => sarg
     }
 
+    // 7. instantiate infArrow with [U_i] to get resultArrow, the static params
+    // left uninferred renamed apart from the names that [U_i] mention first
+    // where renameApart
+    val apart = if (renameApart) renameStaticParamsApart(infTyp, resultArgs).asInstanceOf[T] else infTyp
+    val prenorm = tSub(apart)
+    val extendedAnalyzer = analyzer.extendJ(prenorm.getInfo().getStaticParams(),None)
+    val resultTyp = extendedAnalyzer.normalize(prenorm).asInstanceOf[T]
+//   println("Static params helper normalized " + prenorm + " to " + resultTyp);
+
+    // return (resultArrow,StaticArgs([U_i]))
     Some((resultTyp, resultArgs))
+  }
+
+  /**
+   * typ with each of its own static params whose name a static arg of args
+   * mentions renamed to a fresh name, at its binder and at each occurrence;
+   * typ itself where args mention none. So args put into typ afterwards keep
+   * their names: the receiver's static args of a call of a generic functional
+   * method, put into the method's arrow that still binds the method's own
+   * static params, as the receiver's argument e is put beside the method's own
+   * e, and the static args written at its call, put into its arrow that still
+   * binds its type's lifted params, as the written argument r is put beside the
+   * type's own r. instantiateMethodApart renames a dotted method's own params
+   * apart so. Only the params that renamed selects are renamed.
+   */
+  def renameStaticParamsApart(typ: Type, args: List[StaticArg],
+                              renamed: StaticParam => Boolean = _ => true): Type = {
+    val mentioned = MSet[String]()
+    object collect extends Walker {
+      override def walk(x: Any): Any = x match {
+        case t: VarType => mentioned += t.getName.getText; t
+        case r: IntRef => mentioned += r.getName.getText; r
+        case r: BoolRef => mentioned += r.getName.getText; r
+        case r: DimRef => mentioned += r.getName.getText; r
+        case r: UnitRef => mentioned += r.getName.getText; r
+        case _ => super.walk(x)
+      }
+    }
+    args.foreach(collect(_))
+    val sparams = getStaticParams(typ)
+    val clash = sparams.filter(p => renamed(p) && p.getName.isInstanceOf[Id] && mentioned.contains(p.getName.getText))
+    if (clash.isEmpty) return typ
+    val taken = MSet[String]() ++ sparams.map(_.getName.getText) ++ mentioned
+    val fresh: Map[String, Id] = Map(clash.map { p =>
+      val n = p.getName.asInstanceOf[Id]
+      val f = Iterator.from(1).map(i => NF.makeId(NU.getSpan(n), n.getText + "$" + i))
+                      .find(f => !taken.contains(f.getText)).get
+      taken += f.getText
+      (n.getText, f) }: _*)
+    // Each occurrence, in the type and in the params' bounds, then each binder.
+    val renamedOccurrences = replaceStaticParams(typ,
+      clash.map(p => (p, staticParamToArg(NF.makeStaticParam(p, fresh(p.getName.getText), p.getExtendsClause)))))
+    object binders extends Walker {
+      override def walk(x: Any): Any = x match {
+        case STypeInfo(a, b, sps, w) =>
+          STypeInfo(a, b, sps.map { p => fresh.get(p.getName.getText) match {
+            case Some(f) if p.getName.isInstanceOf[Id] && p.getName.getApiName.isNone =>
+              val SStaticParam(i, v, _, ext, dom, dim, abs, k, lifted) = p
+              SStaticParam(i, v, f, ext, dom, dim, abs, k, lifted)
+            case _ => p } }, w)
+        case _ => super.walk(x)
+      }
+    }
+    binders(renamedOccurrences).asInstanceOf[Type]
   }
 
   
@@ -1122,8 +1278,9 @@ object STypesUtil {
       and(tConstraint, oConstraint)
     }
 
-    // Do the inference.
-    inferStaticParamsHelper(fnType, makeConstraint, true, false, true)
+    // Do the inference, the method's own static params renamed apart from the
+    // receiver's static args.
+    inferStaticParamsHelper(fnType, makeConstraint, true, false, true, renameApart = true)
   }
 
   /**
@@ -1190,17 +1347,11 @@ object STypesUtil {
     var newOvType: ArrowType = ovType
     val bestArrowDomainAndSelfType = getDomainAndSelfType(bestArrow)
 
-    // If unlifted static args, then instantiate the unlifted static params.
-    if (!unliftedSargs.isEmpty)
-      newOvType = staticInstantiation(unliftedSargs, newOvType)
-        .getOrElse(return None).asInstanceOf[ArrowType]
-
-    // If there were lifted, inferred static args, then instantiate those.
-    if (!liftedSargs.isEmpty)
-      newOvType = staticInstantiation(liftedSargs,
-        newOvType,
-        applyLifted = true,
-        applyUnlifted = false)
+    // Instantiate the unlifted static params at the unlifted static args, and
+    // the lifted ones at the lifted, inferred static args, in one substitution:
+    // an unlifted arg may name a lifted param, as r names the trait's own r.
+    if (!unliftedSargs.isEmpty || !liftedSargs.isEmpty)
+      newOvType = staticInstantiationLiftedAndUnlifted(liftedSargs, unliftedSargs, newOvType)
         .getOrElse(return None).asInstanceOf[ArrowType]
 
     // If there are still some static params in it, then we can't infer them

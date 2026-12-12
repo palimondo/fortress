@@ -1,0 +1,5 @@
+# A static argument written at a top-level call that breaks its parameter's bound is refused.
+tests=StaticArgBoundTopLevelCall
+compile
+compile_err_WIcontains=Ill-formed call of n: The static argument String does not satisfy the corresponding bound Number.
+compile_err_contains=File StaticArgBoundTopLevelCall.fss has 1 error.

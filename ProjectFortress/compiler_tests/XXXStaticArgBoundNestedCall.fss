@@ -1,7 +1,7 @@
 component XXXStaticArgBoundNestedCall
 export Executable
 
-(* A call whose static argument does not satisfy the bound of the callee's result type, passed to another call of the same callee at the same static argument, is reported at the inner call, and the outer call is not reported. *)
+(* A call whose static argument does not satisfy the bound of the callee's result type, passed to another call of the same callee at the same static argument, is reported once, at the outer call, whose refusal leaves the inner call unchecked. *)
 
 trait K comprises { A, B } end
 object A extends K end

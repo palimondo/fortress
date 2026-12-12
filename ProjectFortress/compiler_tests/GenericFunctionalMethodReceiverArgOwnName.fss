@@ -1,0 +1,21 @@
+(* A generic object's own generic functional method, by name and as an operator, runs where the receiver's static argument names the method's own static parameter. *)
+component GenericFunctionalMethodReceiverArgOwnName
+export Executable
+
+object Bx[\nat p, nat r\](v: ZZ32)
+    glue[\nat e\](self, b: Bx[\r,e\]): Bx[\p,e\] = Bx[\p,e\](v + b.v)
+    opr juxtaposition[\nat e\](self, b: Bx[\r,e\]): Bx[\p,e\] = Bx[\p,e\](v + b.v + 10)
+end
+
+glueAt[\nat e, nat m\](a: Bx[\e,m\], b: Bx[\m,4\]): Bx[\e,4\] = glue(a, b)
+productAt[\nat e, nat m\](a: Bx[\e,m\], b: Bx[\m,4\]): Bx[\e,4\] = a b
+
+run(): () = do
+    a = Bx[\2,3\](1)
+    b = Bx[\3,4\](2)
+    assert(glueAt(a, b).v, 3, "glue(a, b) at the receiver's static argument p named e")
+    assert(productAt(a, b).v, 13, "a b at the receiver's static argument p named e")
+    println("PASS")
+  end
+
+end

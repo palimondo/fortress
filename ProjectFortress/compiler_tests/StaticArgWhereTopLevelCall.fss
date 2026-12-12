@@ -1,0 +1,13 @@
+(* A static argument written at a call of a top-level function is refused where it breaks the function's own where constraint: a String does not extend Shows. *)
+component StaticArgWhereTopLevelCall
+export Executable
+
+trait Shows
+  show(): String
+end
+
+g[\U\](u: U): String where { U extends Shows } = u.show()
+
+run(): () = println(g[\String\]("s"))
+
+end

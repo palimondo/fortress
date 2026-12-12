@@ -1,0 +1,5 @@
+# A static argument written at a top-level call that breaks the function's own where constraint is refused.
+tests=StaticArgWhereTopLevelCall
+compile
+compile_err_WIcontains=Ill-formed call of g: The static argument String does not satisfy the corresponding bound Shows.
+compile_err_contains=File StaticArgWhereTopLevelCall.fss has 1 error.
