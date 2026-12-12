@@ -1,0 +1,5 @@
+# The program of drandomZZ32 over a binary tree of tasks and drandom(1.0), compiled under the one library's selection, links and runs.
+tests=OneLibraryRunDrandomScheduleFree
+link
+run
+run_out_contains=PASS

@@ -1,0 +1,20 @@
+(* Under the one library, drandomZZ32 at every node of a binary tree of tasks sums to the value that each node's place in the tree fixes, and drandom(1.0) lies in [0, 1). *)
+component OneLibraryRunDrandomScheduleFree
+export Executable
+
+draws(d: ZZ32): ZZ32 =
+  if d = 0 then drandomZZ32(1000)
+  else do
+    (a, b) = (draws(d - 1), draws(d - 1))
+    a + b + drandomZZ32(1000)
+  end end
+
+run(): () = do
+  s: ZZ32 = draws(12)
+  assert(s, 4114035, "the sum of the tree's draws")
+  r: RR64 = drandom(1.0)
+  assert((0.0 <= r) AND (r < 1.0), "drandom(1.0) lies in [0, 1)")
+  println("PASS")
+end
+
+end

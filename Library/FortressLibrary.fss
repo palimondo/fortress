@@ -4838,6 +4838,10 @@ fromRawBits(a:ZZ64):RR64 = builtinPrimitive("com.sun.fortress.nativeHelpers.simp
 
 random(a:RR64):RR64 = builtinPrimitive("com.sun.fortress.nativeHelpers.LocalRandom.scaledRandomDouble")
 randomZZ32(x:ZZ32):ZZ32 = narrow |\random(x)/|
+drandom(i: RR64): RR64 = builtinPrimitive("com.sun.fortress.nativeHelpers.DeterministicRandom.deterministicRandomDouble")
+drandomZZ32(x: ZZ32): ZZ32 = __drandomBetween(0, x)
+__drandomBetween(least: ZZ32, exclusiveMax: ZZ32): ZZ32 =
+    builtinPrimitive("com.sun.fortress.nativeHelpers.DeterministicRandom.deterministicRandomInt")
 
 char(a:ZZ32):Char = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleChar.charMakeCharacterWithSpecialCompilerHackForCharacterResultType")
 

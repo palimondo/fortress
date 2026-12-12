@@ -2726,6 +2726,14 @@ fromRawBits(a:ZZ64):RR64
 random(a:RR64):RR64
 randomZZ32(x:ZZ32): ZZ32
 
+(** %drandom(i)% draws a number at least 0 and less than %i%, and
+    %drandomZZ32(x)% one at least 0 and less than %x%.  A draw depends only
+    on the place in the tree of tasks of the task that draws and on how many
+    draws that task made before it, so a program draws the same numbers at
+    every schedule. **)
+drandom(i: RR64): RR64
+drandomZZ32(x: ZZ32): ZZ32
+
 match(regex:FlatString,some:FlatString):Boolean
 match(regex:String, some:String):Boolean
 
