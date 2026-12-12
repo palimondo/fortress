@@ -1,0 +1,3 @@
+# The program whose object's generic dotted method is declared again by a subtrait at a narrower parameter type compiles and links.
+tests=XXXGenericMethodNarrowedBySubtrait
+link

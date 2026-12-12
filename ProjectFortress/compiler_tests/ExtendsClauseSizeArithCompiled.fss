@@ -1,0 +1,26 @@
+(* A generic object whose extends clause gives a trait a size computed from the object's own sizes compiles, and its value has that size, also where dispatch reads it (trait-parameters.tex, section "Nat and Int Parameters"). *)
+component ExtendsClauseSizeArithCompiled
+export Executable
+
+trait Sized[\nat n\]
+    size(): ZZ32 = n
+end
+object Blocks[\nat p, nat r\]() extends Sized[\p r\] end
+object Padded[\nat p\]() extends Sized[\p + 2\] end
+
+sizeAt[\nat n\](x: Sized[\n\]): ZZ32 = n
+sizeAt(x: Any): ZZ32 = 0 - 1
+
+run(): () = do
+    b = Blocks[\2, 3\]()
+    assert(b.size(), 6, "2 blocks of 3 have size 6")
+    q = Padded[\4\]()
+    assert(q.size(), 6, "4 padded by 2 have size 6")
+    a: Any = b
+    assert(sizeAt(a), 6, "dispatch reads the size 6 of 2 blocks of 3")
+    c: Any = q
+    assert(sizeAt(c), 6, "dispatch reads the size 6 of 4 padded by 2")
+    println("PASS")
+end
+
+end

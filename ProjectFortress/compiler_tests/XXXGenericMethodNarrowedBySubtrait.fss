@@ -1,0 +1,20 @@
+(* A trait's generic dotted method that a subtrait declares again at a narrower parameter type runs the subtrait's declaration where a call reaches an object of the subtrait at the trait's type (overloading.tex, section "Overloading Resolution"). *)
+component XXXGenericMethodNarrowedBySubtrait
+export Executable
+
+trait Wide
+  kind[\T extends Object\](other: Wide, t: T): String = "wide"
+end
+trait Narrow extends Wide
+  kind[\T extends Object\](other: Narrow, t: T): String = "narrow"
+end
+object Only extends Narrow end
+
+run(): () = do
+  w: Wide = Only
+  println("REACHED")
+  assert(w.kind[\String\](Only, "s"), "narrow", "generic dotted method called at the trait's type")
+  println("PASS")
+end
+
+end

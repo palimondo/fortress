@@ -101,6 +101,7 @@ import com.sun.fortress.nodes.ImportNames;
 import com.sun.fortress.nodes.ImportStar;
 import com.sun.fortress.nodes.IntArg;
 import com.sun.fortress.nodes.IntBase;
+import com.sun.fortress.nodes.IntBinaryOp;
 import com.sun.fortress.nodes.IntExpr;
 import com.sun.fortress.nodes.IntLiteralExpr;
 import com.sun.fortress.nodes.IntRef;
@@ -305,6 +306,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     private List<NumeralCoercionSite> numeralCoercionSites;
     /* The number of places of a numeral whose type names a type variable, over the component. */
     private int[] genericNumeralPlaces;
+    /* The number of tables of calls at an opened size (openedSizeTable), over the component. */
+    private int[] openedSizeTables;
     
     
     /**
@@ -445,6 +448,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         this.initializedInstanceFields_O = c.initializedInstanceFields_O;
         this.numeralCoercionSites = c.numeralCoercionSites;
         this.genericNumeralPlaces = c.genericNumeralPlaces;
+        this.openedSizeTables = c.openedSizeTables;
       
         this.component = c.component;
         this.ci = c.ci;
@@ -462,6 +466,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         closureClassNames = new HashSet<String>();
         numeralCoercionSites = new ArrayList<NumeralCoercionSite>();
         genericNumeralPlaces = new int[1];
+        openedSizeTables = new int[1];
         packageAndClassName = NamingCzar.javaPackageClassForApi(c.getName());
         String dotted = NamingCzar.javaPackageClassForApi(c.getName(), ".");
         JarOutputStream jos;
@@ -1732,6 +1737,76 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         return result;
     }
 
+    /*
+     * The names that the current trait or object inherits two declarations of, one whose
+     * domain lies strictly below the other's, where the two do not both come through its
+     * first supertrait.  Its class extends the class of its first supertrait only
+     * (forTraitDecl), so the dispatch method that the class of a later supertrait holds for
+     * that supertrait's own more specific declaration (this method, run for that supertrait)
+     * is not inherited.  Without one of its own, the class runs the wider declaration's body
+     * where a call reaches it at the wider declaration's descriptor: a call through the wider
+     * trait's type, from a component whose own dispatch does not hold the narrower
+     * declaration, as Range's = for a CompactFullRange2D, whose first supertrait is
+     * CompactFullRange and whose Range2D comes through FullRange2D.  A payload object's class
+     * extends no supertrait's class, so no declaration comes through its first.  A domain that
+     * names the current type's own static parameters, as R2[\I\] at the instance that a
+     * generic object's extends clause gives its supertraits, is compared with those parameters
+     * in its scope, as dumpOverloadedMethodChaining compares a generic type's own declarations.
+     * Left out, as by narrowingBridges: a name with a declaration that has static parameters of
+     * its own or is a parametric operator, and one whose domain names a static parameter other
+     * than the current type's.  inherited is properlyInheritedMethodsNotIdenticallyCovered by
+     * name.
+     */
+    private Set<IdOrOpOrAnonymousName> laterSupertraitOverloadNames(
+            List<TraitTypeWhere> extendsClause,
+            MultiMap<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> inherited,
+            OverloadingOracle oa) {
+        Set<Functional> viaFirst = Collections.newSetFromMap(new java.util.IdentityHashMap<Functional, Boolean>());
+        if (payloadObjectSuper == null && extendsClause.size() > 0 &&
+            extendsClause.get(0).getBaseType() instanceof TraitType)
+            for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> f :
+                     firstSupertraitMethods((TraitType) extendsClause.get(0).getBaseType()).secondSet())
+                viaFirst.add(f._1());
+        List<StaticParam> ownParams = currentTraitObjectDecl.getHeader().getStaticParams();
+        Set<IdOrOpOrAnonymousName> names = new HashSet<IdOrOpOrAnonymousName>();
+        for (Map.Entry<IdOrOpOrAnonymousName, Set<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>> e :
+                 inherited.entrySet()) {
+            List<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> decls = byPlace(e.getValue());
+            List<Type> domains = new ArrayList<Type>();
+            boolean plain = true;
+            for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> d : decls) {
+                Functional f = d._1();
+                if (!f.staticParameters().isEmpty() || f instanceof ParametricOperator || !(f instanceof HasSelfType)) {
+                    plain = false;
+                    break;
+                }
+                Type domain = d._2().replaceInEverything(oa.getNoSelfDomainType(f));
+                if (mentionsTypeVariableOtherThan(domain, ownParams)) {
+                    plain = false;
+                    break;
+                }
+                domains.add(ownParams.isEmpty() ? domain :
+                            STypesUtil.insertStaticParams(STypesUtil.clearStaticParams(domain), ownParams));
+            }
+            if (!plain) continue;
+            search:
+            for (int i = 0; i < decls.size(); i++)
+                for (int j = 0; j < decls.size(); j++) {
+                    Functional narrow = decls.get(i)._1();
+                    Functional wide = decls.get(j)._1();
+                    if (i == j || narrow == wide ||
+                        ((HasSelfType) narrow).selfPosition() != ((HasSelfType) wide).selfPosition() ||
+                        (viaFirst.contains(narrow) && viaFirst.contains(wide)))
+                        continue;
+                    if (oa.lteq(domains.get(i), domains.get(j)) && !oa.lteq(domains.get(j), domains.get(i))) {
+                        names.add(e.getKey());
+                        break search;
+                    }
+                }
+        }
+        return names;
+    }
+
     /**
      * 
      * Deals with overloading and narrowed signatures in the mapping
@@ -1865,6 +1940,11 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         for (edu.rice.cs.plt.tuple.Pair<IdOrOpOrAnonymousName, DeclaredMethod> ent : ti.dottedMethods()) {
             nameToFSets.putItem(ent.first(), ent.second());
         }
+        /* A name that this type does not declare, but among whose inherited declarations its
+         * class must dispatch (laterSupertraitOverloadNames): with no declaration of its own,
+         * the loop below gathers the inherited ones and writes the dispatch among them. */
+        for (IdOrOpOrAnonymousName name : laterSupertraitOverloadNames(extendsClause, toConsiderFixed, oa))
+            if (!nameToFSets.containsKey(name)) nameToFSets.putKey(name);
         
         /*
          * The subtype-defined methods can overlap in several ways.
@@ -7734,6 +7814,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                     } else if (ie instanceof IntBase) {
                         MethodInstantiater.sizeReference(mv2, sta.accept(NamingCzar.spkTagger(null)).getB());
                         continue;
+                    } else if (ie instanceof IntBinaryOp && namesOnlySizeParameters(ie, spns)) {
+                        computedSizeReference(mv2, sta, ie, rttiClassName);
+                        continue;
                     }
                 } else if (sta instanceof OpArg) {
                     continue; // skip opr args pushing to factory
@@ -7750,6 +7833,56 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         
     }
     
+    /* Whether the size names, besides numerals, only size parameters of the type whose RTTI
+       class is written, each of which that class holds in a field of its name. */
+    private static boolean namesOnlySizeParameters(IntExpr ie, Set<String> spns) {
+        if (ie instanceof IntBase) return true;
+        if (ie instanceof IntRef) return spns.contains(((IntRef) ie).getName().getText());
+        if (ie instanceof IntBinaryOp)
+            return namesOnlySizeParameters(((IntBinaryOp) ie).getLeft(), spns) &&
+                   namesOnlySizeParameters(((IntBinaryOp) ie).getRight(), spns);
+        return false;
+    }
+
+    private static void sizeParameterNames(IntExpr ie, Set<String> names) {
+        if (ie instanceof IntRef) names.add(((IntRef) ie).getName().getText());
+        else if (ie instanceof IntBinaryOp) {
+            sizeParameterNames(((IntBinaryOp) ie).getLeft(), names);
+            sizeParameterNames(((IntBinaryOp) ie).getRight(), names);
+        }
+    }
+
+    /*
+     * Pushes the descriptor of a size computed from the sizes of the type whose RTTI class is
+     * written, as p r or p + 2 in an extends clause: the size's spelling (NamingCzar), with each
+     * size parameter that it names mapped to the text of that parameter's descriptor, which the
+     * RTTI class holds in a field of its name, folded by the class loader's size arithmetic
+     * (Naming.foldSize), as the loader folds the same spelling in a class's name, and the
+     * descriptor of the result (RTTIsize.of).
+     */
+    private static void computedSizeReference(MethodVisitor mv2, StaticArg sta, IntExpr ie, String rttiClassName) {
+        Set<String> names = new java.util.TreeSet<String>();
+        sizeParameterNames(ie, names);
+        mv2.visitLdcInsn(sta.accept(NamingCzar.spkTagger(null)).getB());
+        mv2.visitTypeInsn(NEW, "java/util/HashMap");
+        mv2.visitInsn(DUP);
+        mv2.visitMethodInsn(INVOKESPECIAL, "java/util/HashMap", "<init>", "()V");
+        for (String n : names) {
+            mv2.visitInsn(DUP);
+            mv2.visitLdcInsn(n);
+            mv2.visitVarInsn(ALOAD, 0);
+            mv2.visitFieldInsn(GETFIELD, rttiClassName, n, Naming.RTTI_CONTAINER_DESC);
+            mv2.visitMethodInsn(INVOKEVIRTUAL, Naming.RTTI_CONTAINER_TYPE, "className", "()Ljava/lang/String;");
+            mv2.visitMethodInsn(INVOKEVIRTUAL, "java/util/HashMap", "put",
+                                "(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;");
+            mv2.visitInsn(POP);
+        }
+        mv2.visitMethodInsn(INVOKESTATIC, "com/sun/fortress/runtimeSystem/Naming", "foldSize",
+                            "(Ljava/lang/String;Ljava/util/Map;)Ljava/lang/String;");
+        mv2.visitMethodInsn(INVOKESTATIC, Naming.SIZE_RTTI_CONTAINER_TYPE, Naming.SIZE_RTTI_FACTORY,
+                            "(Ljava/lang/String;)" + Naming.RTTI_CONTAINER_DESC);
+    }
+
     // List<Pair<String,String>> kind_param_list
     
     private List<String> oprsFromStaticArgs(List<StaticArg> ti_args) {
@@ -9512,6 +9645,19 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         return t.isSome() && com.sun.fortress.compiler.Types.isNumeralType(t.unwrap());
     }
 
+    /** Whether the type names a type variable other than the given static parameters. */
+    private static boolean mentionsTypeVariableOtherThan(Type t, List<StaticParam> params) {
+        final Set<String> named = new HashSet<String>();
+        for (StaticParam sp : params) named.add(sp.getName().getText());
+        final boolean[] found = { false };
+        t.accept(new com.sun.fortress.nodes.NodeDepthFirstVisitor_void() {
+            @Override public void forVarType(VarType v) {
+                if (!named.contains(v.getName().getText())) found[0] = true;
+            }
+        });
+        return found[0];
+    }
+
     /** Whether the type names a type variable anywhere. */
     private static boolean mentionsTypeVariable(Type t) {
         final boolean[] found = { false };
@@ -9791,10 +9937,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         }
 
         /* The callee's template, as a call that writes its static arguments names it
-           (forFunctionalRef), instantiated at the static arguments' descriptors. */
-        mv.visitTypeInsn(NEW, Naming.CACHE_TABLE_TYPE);
-        mv.visitInsn(DUP);
-        mv.visitMethodInsn(INVOKESPECIAL, Naming.CACHE_TABLE_TYPE, "<init>", "()V");
+           (forFunctionalRef), instantiated at the static arguments' descriptors, through
+           the call's own table of instances (openedSizeTable). */
+        openedSizeTable();
         Pair<String, String> calleeInfo = functionalRefToPackageClassAndMethod(fn);
         String schema = NamingCzar.jvmTypeDesc(fn.getOverloadingSchema().unwrap(), thisApi(), false);
         mv.visitLdcInsn(Naming.genericFunctionPkgClass(calleeInfo.first(), calleeInfo.second(),
@@ -9847,6 +9992,55 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         if (answer != null)
             InstantiatingClassloader.generalizedCastTo(mv, NamingCzar.jvmBoxedTypeName(answer, thisApi()));
         return true;
+    }
+
+    /*
+     * Pushes the table of the callee's instances for a call at an opened size: a static field
+     * of the class that holds the call, made at the call's first run (as genericNumeralPlace
+     * makes its value), so that the class loader is asked only for an instance that the table
+     * lacks, as a dispatch method's generic arm keeps its instances in the component's table
+     * (OverloadSet) and a generic method's finder in its own (generateGenericMethodClosureFinder).
+     * The key, the hash of the static arguments' descriptors (RTHelpers.loadClosureClass),
+     * names one instance of the one callee of the call.  In an interface, which holds no such
+     * method, a fresh table each time.
+     */
+    private void openedSizeTable() {
+        String owner = cw.className();
+        if (owner == null || cw.isInterface()) {
+            mv.visitTypeInsn(NEW, Naming.CACHE_TABLE_TYPE);
+            mv.visitInsn(DUP);
+            mv.visitMethodInsn(INVOKESPECIAL, Naming.CACHE_TABLE_TYPE, "<init>", "()V");
+            return;
+        }
+        int k = openedSizeTables[0]++;
+        String field = "openedSize$table$" + k;
+        String init = "openedSize$table$init$" + k;
+        String desc = Naming.CACHE_TABLE_DESC;
+        cw.visitField(ACC_PUBLIC + ACC_STATIC, field, desc, null, null);
+        CodeGenMethodVisitor savedMv = mv;
+        try {
+            mv = cw.visitCGMethod(ACC_PUBLIC + ACC_STATIC + ACC_SYNCHRONIZED, init, "()" + desc, null, null);
+            mv.visitCode();
+            org.objectweb.asm.Label done = new org.objectweb.asm.Label();
+            mv.visitFieldInsn(GETSTATIC, owner, field, desc);
+            mv.visitJumpInsn(IFNONNULL, done);
+            mv.visitTypeInsn(NEW, Naming.CACHE_TABLE_TYPE);
+            mv.visitInsn(DUP);
+            mv.visitMethodInsn(INVOKESPECIAL, Naming.CACHE_TABLE_TYPE, "<init>", "()V");
+            mv.visitFieldInsn(PUTSTATIC, owner, field, desc);
+            mv.visitLabel(done);
+            mv.visitFieldInsn(GETSTATIC, owner, field, desc);
+            methodReturnAndFinish();
+        } finally {
+            mv = savedMv;
+        }
+        org.objectweb.asm.Label have = new org.objectweb.asm.Label();
+        mv.visitFieldInsn(GETSTATIC, owner, field, desc);
+        mv.visitInsn(DUP);
+        mv.visitJumpInsn(IFNONNULL, have);
+        mv.visitInsn(POP);
+        mv.visitMethodInsn(INVOKESTATIC, owner, init, "()" + desc);
+        mv.visitLabel(have);
     }
 
     /* Whether the static arguments of the type t are types and sizes only, so that its
