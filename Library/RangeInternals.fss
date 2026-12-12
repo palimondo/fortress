@@ -1534,6 +1534,8 @@ object StridedFullParScalarRange(l:ZZ32, r:ZZ32, str:ZZ32) extends StridedFullSc
                 lop(lo:ZZ32,hi:ZZ32): T =
                     if lo=hi then
                         body(lo)
+                    elif (0 <= (hi DOTMINUS lo)) AND ((hi DOTMINUS lo) DIV str < grainSize) then
+                        StridedFullSeqScalarRange(lo,hi,str).generate[\T\](red,body)
                     else
                         (* Identify power-of-2 boundary *)
                         split = partitionL((lo BITXOR hi) DOTPLUS 1)
@@ -1554,6 +1556,8 @@ object StridedFullParScalarRange(l:ZZ32, r:ZZ32, str:ZZ32) extends StridedFullSc
                 lop(lo:ZZ32,hi:ZZ32): T =
                     if lo=hi then
                         body(lo)
+                    elif (0 <= (hi DOTMINUS lo)) AND ((hi DOTMINUS lo) DIV str' < grainSize) then
+                        StridedFullSeqScalarRange(hi,lo,str).generate[\T\](red,body)
                     else
                         (* Identify power-of-2 boundary *)
                         split = partitionL((lo BITXOR hi) DOTPLUS 1)
@@ -1575,6 +1579,8 @@ object StridedFullParScalarRange(l:ZZ32, r:ZZ32, str:ZZ32) extends StridedFullSc
                 lop(lo:ZZ32,hi:ZZ32): () =
                     if lo=hi then
                         body(lo)
+                    elif (0 <= (hi DOTMINUS lo)) AND ((hi DOTMINUS lo) DIV str < grainSize) then
+                        StridedFullSeqScalarRange(lo,hi,str).loop(body)
                     else
                         (* Identify power-of-2 boundary *)
                         split = partitionL((lo BITXOR hi) DOTPLUS 1)
@@ -1599,6 +1605,8 @@ object StridedFullParScalarRange(l:ZZ32, r:ZZ32, str:ZZ32) extends StridedFullSc
                 lop(lo:ZZ32,hi:ZZ32): () =
                     if lo=hi then
                         body(lo)
+                    elif (0 <= (hi DOTMINUS lo)) AND ((hi DOTMINUS lo) DIV str' < grainSize) then
+                        StridedFullSeqScalarRange(hi,lo,str).loop(body)
                     else
                         (* Identify power-of-2 boundary *)
                         split = partitionL((lo BITXOR hi) DOTPLUS 1)
