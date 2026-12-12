@@ -101,6 +101,7 @@ import com.sun.fortress.nodes.ImportNames;
 import com.sun.fortress.nodes.ImportStar;
 import com.sun.fortress.nodes.IntArg;
 import com.sun.fortress.nodes.IntBase;
+import com.sun.fortress.nodes.IntBinaryOp;
 import com.sun.fortress.nodes.IntExpr;
 import com.sun.fortress.nodes.IntLiteralExpr;
 import com.sun.fortress.nodes.IntRef;
@@ -7813,6 +7814,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                     } else if (ie instanceof IntBase) {
                         MethodInstantiater.sizeReference(mv2, sta.accept(NamingCzar.spkTagger(null)).getB());
                         continue;
+                    } else if (ie instanceof IntBinaryOp && namesOnlySizeParameters(ie, spns)) {
+                        computedSizeReference(mv2, sta, ie, rttiClassName);
+                        continue;
                     }
                 } else if (sta instanceof OpArg) {
                     continue; // skip opr args pushing to factory
@@ -7829,6 +7833,56 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         
     }
     
+    /* Whether the size names, besides numerals, only size parameters of the type whose RTTI
+       class is written, each of which that class holds in a field of its name. */
+    private static boolean namesOnlySizeParameters(IntExpr ie, Set<String> spns) {
+        if (ie instanceof IntBase) return true;
+        if (ie instanceof IntRef) return spns.contains(((IntRef) ie).getName().getText());
+        if (ie instanceof IntBinaryOp)
+            return namesOnlySizeParameters(((IntBinaryOp) ie).getLeft(), spns) &&
+                   namesOnlySizeParameters(((IntBinaryOp) ie).getRight(), spns);
+        return false;
+    }
+
+    private static void sizeParameterNames(IntExpr ie, Set<String> names) {
+        if (ie instanceof IntRef) names.add(((IntRef) ie).getName().getText());
+        else if (ie instanceof IntBinaryOp) {
+            sizeParameterNames(((IntBinaryOp) ie).getLeft(), names);
+            sizeParameterNames(((IntBinaryOp) ie).getRight(), names);
+        }
+    }
+
+    /*
+     * Pushes the descriptor of a size computed from the sizes of the type whose RTTI class is
+     * written, as p r or p + 2 in an extends clause: the size's spelling (NamingCzar), with each
+     * size parameter that it names mapped to the text of that parameter's descriptor, which the
+     * RTTI class holds in a field of its name, folded by the class loader's size arithmetic
+     * (Naming.foldSize), as the loader folds the same spelling in a class's name, and the
+     * descriptor of the result (RTTIsize.of).
+     */
+    private static void computedSizeReference(MethodVisitor mv2, StaticArg sta, IntExpr ie, String rttiClassName) {
+        Set<String> names = new java.util.TreeSet<String>();
+        sizeParameterNames(ie, names);
+        mv2.visitLdcInsn(sta.accept(NamingCzar.spkTagger(null)).getB());
+        mv2.visitTypeInsn(NEW, "java/util/HashMap");
+        mv2.visitInsn(DUP);
+        mv2.visitMethodInsn(INVOKESPECIAL, "java/util/HashMap", "<init>", "()V");
+        for (String n : names) {
+            mv2.visitInsn(DUP);
+            mv2.visitLdcInsn(n);
+            mv2.visitVarInsn(ALOAD, 0);
+            mv2.visitFieldInsn(GETFIELD, rttiClassName, n, Naming.RTTI_CONTAINER_DESC);
+            mv2.visitMethodInsn(INVOKEVIRTUAL, Naming.RTTI_CONTAINER_TYPE, "className", "()Ljava/lang/String;");
+            mv2.visitMethodInsn(INVOKEVIRTUAL, "java/util/HashMap", "put",
+                                "(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;");
+            mv2.visitInsn(POP);
+        }
+        mv2.visitMethodInsn(INVOKESTATIC, "com/sun/fortress/runtimeSystem/Naming", "foldSize",
+                            "(Ljava/lang/String;Ljava/util/Map;)Ljava/lang/String;");
+        mv2.visitMethodInsn(INVOKESTATIC, Naming.SIZE_RTTI_CONTAINER_TYPE, Naming.SIZE_RTTI_FACTORY,
+                            "(Ljava/lang/String;)" + Naming.RTTI_CONTAINER_DESC);
+    }
+
     // List<Pair<String,String>> kind_param_list
     
     private List<String> oprsFromStaticArgs(List<StaticArg> ti_args) {

@@ -1,0 +1,5 @@
+# The program of a generic object whose extends clause computes a trait's size from the object's sizes compiles, links and runs, each value at its size.
+tests=ExtendsClauseSizeArithCompiled
+link
+run
+run_out_contains=PASS
