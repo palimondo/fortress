@@ -1,0 +1,20 @@
+| entry | C4: ns a multiply-add | C4: kernels, ms a step | C5: ns a multiply-add | C5: kernels, ms a step |
+|---|---|---|---|---|
+| LvNo | 0.774 [3] | 0.158 | 0.927 [3] | 0.166 |
+| LvNooff | 0.844 [3] | 0.172 | 0.879 [3] | 0.158 |
+| LvNs | 0.908 [3] | 0.185 | 0.907 [3] | 0.163 |
+| LvNk | 0.425 [3] | 0.087 | 0.415 [3] | 0.074 |
+| LvNkoff | 0.547 [3] | 0.111 | 0.574 [3] | 0.103 |
+| LvNx | 0.500 [3] | 0.102 | 0.418 [3] | 0.075 |
+c4: 47.0 products and 203776 multiply-adds a step
+c5: 23.0 products and 179200 multiply-adds a step
+
+pairs: median over the rounds of (option - base) inside a round, ns a multiply-add; share of the base; [rounds; range; signs]
+| pair | C4 | C5 |
+|---|---|---|
+| a kernel per layout, sizes passed, against one loop with strides read at run time: (LvNs) - (LvNo) | +0.135 (+17.4 %) [3; +0.014 to +0.230; all +] | -0.062 (-6.7 %) [3; -0.122 to +0.121; mixed] |
+| the sizes stamped, against one loop with strides read at run time: (LvNk) - (LvNo) | -0.335 (-43.3 %) [3; -0.349 to -0.280; all -] | -0.466 (-50.3 %) [3; -0.614 to -0.461; all -] |
+| the sizes stamped against the sizes passed: (LvNk) - (LvNs) | -0.483 (-53.2 %) [3; -0.565 to -0.293; all -] | -0.492 (-54.3 %) [3; -0.581 to -0.404; all -] |
+| the exact lengths tested, on the stamped kernels: (LvNx) - (LvNk) | +0.087 (+20.5 %) [3; -0.076 to +0.284; mixed] | +0.003 (+0.7 %) [3; -0.060 to +0.045; mixed] |
+| C2's two eliminations off, on the stamped kernels: (LvNkoff) - (LvNk) | +0.108 (+25.4 %) [3; +0.017 to +0.155; all +] | +0.142 (+34.2 %) [3; +0.113 to +0.273; all +] |
+| C2's two eliminations off, on the one loop: (LvNooff) - (LvNo) | +0.034 (+4.4 %) [3; +0.001 to +0.317; all +] | +0.030 (+3.2 %) [3; -0.149 to +0.204; mixed] |

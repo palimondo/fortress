@@ -1,0 +1,54 @@
+nmethod 0: \=apply\%ZZ32, sizes 16,16,16, 1025 instructions, 13 unsigned compare-and-branch in all
+  loop: 70 instructions, 1 multiplies, 2 unsigned compare-and-exit:
+      cmp    r9d,ecx ; jae    0x7fb5a8572b4c
+      cmp    r10d,r11d ; jae    0x7fb5a8572af4
+nmethod 1: \=apply\%ZZ32, sizes 16,16,64, 771 instructions, 9 unsigned compare-and-branch in all
+  loop: 21 instructions, 1 multiplies, 0 unsigned compare-and-exit
+nmethod 2: \=apply\%ZZ32, sizes 16,64,16, 456 instructions, 9 unsigned compare-and-branch in all
+  loop: 21 instructions, 1 multiplies, 0 unsigned compare-and-exit
+nmethod 4: \=apply\%ZZ32, sizes 64,16,16, 733 instructions, 11 unsigned compare-and-branch in all
+  loop: 19 instructions, 1 multiplies, 0 unsigned compare-and-exit
+  loop: 121 instructions, 1 multiplies, 3 unsigned compare-and-exit:
+      cmp    r13d,r8d ; jae    0x7fb5a859f89c
+      cmp    r10d,r9d ; jae    0x7fb5a859f8e0
+      cmp    r8d,r9d ; jae    0x7fb5a859f978
+nmethod 6: \=apply\%ZZ32, sizes 27,16,16, 657 instructions, 9 unsigned compare-and-branch in all
+  loop: 18 instructions, 1 multiplies, 0 unsigned compare-and-exit
+nmethod 8: \=apply\%ZZ32, sizes 16,16,16, 1941 instructions, 33 unsigned compare-and-branch in all
+nmethod 9: \=apply\%ZZ32, sizes 16,64,16, 1553 instructions, 15 unsigned compare-and-branch in all
+  loop: 181 instructions, 1 multiplies, 3 unsigned compare-and-exit:
+      cmp    ecx,r8d ; jae    0x7fb5a85cc99e
+      cmp    r10d,ecx ; jae    0x7fb5a85ccce0
+      cmp    r10d,ecx ; jae    0x7fb5a85cc9e8
+nmethod 10: \=apply\%ZZ32, sizes 16,16,64, 1850 instructions, 21 unsigned compare-and-branch in all
+nmethod 11: \=apply\%ZZ32, sizes 16,16,4, 1045 instructions, 11 unsigned compare-and-branch in all
+  loop: 84 instructions, 1 multiplies, 4 unsigned compare-and-exit:
+      cmp    r10,QWORD PTR [r15+0x1d8] ; jae    0x7fb5a85c0435
+      cmp    r10,QWORD PTR [r15+0x1d8] ; jae    0x7fb5a85c0454
+      cmp    r10,QWORD PTR [r15+0x1d8] ; jae    0x7fb5a85c0474
+      cmp    r10,QWORD PTR [r15+0x1d8] ; jae    0x7fb5a85c04a2
+nmethod 12: \=apply\%ZZ32, sizes 16,4,16, 980 instructions, 11 unsigned compare-and-branch in all
+  loop: 84 instructions, 1 multiplies, 4 unsigned compare-and-exit:
+      cmp    r10,QWORD PTR [r15+0x1d8] ; jae    0x7fb5a85d0c18
+      cmp    r10,QWORD PTR [r15+0x1d8] ; jae    0x7fb5a85d0c38
+      cmp    r10,QWORD PTR [r15+0x1d8] ; jae    0x7fb5a85d0c58
+      cmp    r10,QWORD PTR [r15+0x1d8] ; jae    0x7fb5a85d0c86
+  loop: 124 instructions, 1 multiplies, 4 unsigned compare-and-exit:
+      cmp    r10,QWORD PTR [r15+0x1d8] ; jae    0x7fb5a85d0ccc
+      cmp    r10,QWORD PTR [r15+0x1d8] ; jae    0x7fb5a85d0cec
+      cmp    r10,QWORD PTR [r15+0x1d8] ; jae    0x7fb5a85d0d1a
+      cmp    r11d,r9d ; jb     0x7fb5a85d0650
+  loop: 118 instructions, 1 multiplies, 3 unsigned compare-and-exit:
+      cmp    r10,QWORD PTR [r15+0x1d8] ; jae    0x7fb5a85d0cec
+      cmp    r10,QWORD PTR [r15+0x1d8] ; jae    0x7fb5a85d0d1a
+      cmp    r11d,r9d ; jb     0x7fb5a85d0650
+  loop: 103 instructions, 1 multiplies, 2 unsigned compare-and-exit:
+      cmp    r10,QWORD PTR [r15+0x1d8] ; jae    0x7fb5a85d0d1a
+      cmp    r11d,r9d ; jb     0x7fb5a85d0650
+  loop: 97 instructions, 1 multiplies, 1 unsigned compare-and-exit:
+      cmp    r11d,r9d ; jb     0x7fb5a85d0650
+nmethod 13: \=apply\%ZZ32, sizes 16,16,27, 764 instructions, 9 unsigned compare-and-branch in all
+  loop: 21 instructions, 1 multiplies, 0 unsigned compare-and-exit
+nmethod 14: \=apply\%ZZ32, sizes 16,27,16, 791 instructions, 8 unsigned compare-and-branch in all
+  loop: 35 instructions, 1 multiplies, 1 unsigned compare-and-exit:
+      cmp    r10d,ecx ; jae    0x7fb5a85dbcef
