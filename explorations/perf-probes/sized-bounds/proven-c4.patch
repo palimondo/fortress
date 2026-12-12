@@ -1,0 +1,59 @@
+--- a/FlatArrays.fss	2026-12-12 10:09:13.877868693 +0000
++++ b/FlatArrays.fss	2026-12-12 10:09:13.901043854 +0000
+@@ -21,15 +21,15 @@
+    library's. *)
+ opr ×[\T extends { Number, MultiplicativeRing[\T\] }, nat s\](a: Vector[\T,s\], b: Vector[\T,s\]): Vector[\T,s\] = a.pmul(b)
+ opr ×[\T extends { Number, MultiplicativeRing[\T\] }, nat r, nat c\](a: Matrix[\T,r,c\], b: Matrix[\T,r,c\]): Matrix[\T,r,c\] = a.pmul(b)
+-opr /[\nat s\](a: Vector[\RR64,s\], b: Vector[\RR64,s\]): Vector[\RR64,s\] = tabulatedVector[\RR64,s\](fn (i: ZZ32): RR64 => a[i] / b[i])
+-opr /[\nat s\](a: Vector[\RR64,s\], x: RR64): Vector[\RR64,s\] = tabulatedVector[\RR64,s\](fn (i: ZZ32): RR64 => a[i] / x)
++opr /[\nat s\](a: Vector[\RR64,s\], b: Vector[\RR64,s\]): Vector[\RR64,s\] = tabulatedVector[\RR64,s\](fn (i: ZZ32): RR64 => a.get(i) / b.get(i))
++opr /[\nat s\](a: Vector[\RR64,s\], x: RR64): Vector[\RR64,s\] = tabulatedVector[\RR64,s\](fn (i: ZZ32): RR64 => a.get(i) / x)
+ opr /[\nat a, nat b, nat c\](t: Array3[\RR64,0,a,0,b,0,c\], x: RR64): Array3[\RR64,0,a,0,b,0,c\] = t.map[\RR64\](fn (e: RR64): RR64 => e / x)
+ (* a comparison on an array is a 0/1 array *)
+ opr >[\nat r, nat c\](a: Matrix[\RR64,r,c\], x: RR64): Matrix[\RR64,r,c\] =
+-    tabulatedMatrix[\RR64,r,c\](fn (i: ZZ32, j: ZZ32): RR64 => if a[i,j] > x then 1.0 else 0.0 end)
+-opr SQRT[\nat s\](a: Vector[\RR64,s\]): Vector[\RR64,s\] = tabulatedVector[\RR64,s\](fn (i: ZZ32): RR64 => SQRT a[i])
+-exp[\nat s\](a: Vector[\RR64,s\]): Vector[\RR64,s\] = tabulatedVector[\RR64,s\](fn (i: ZZ32): RR64 => exp(a[i]))
+-log[\nat s\](a: Vector[\RR64,s\]): Vector[\RR64,s\] = tabulatedVector[\RR64,s\](fn (i: ZZ32): RR64 => log(a[i]))
++    tabulatedMatrix[\RR64,r,c\](fn (i: ZZ32, j: ZZ32): RR64 => if a.get(i,j) > x then 1.0 else 0.0 end)
++opr SQRT[\nat s\](a: Vector[\RR64,s\]): Vector[\RR64,s\] = tabulatedVector[\RR64,s\](fn (i: ZZ32): RR64 => SQRT a.get(i))
++exp[\nat s\](a: Vector[\RR64,s\]): Vector[\RR64,s\] = tabulatedVector[\RR64,s\](fn (i: ZZ32): RR64 => exp(a.get(i)))
++log[\nat s\](a: Vector[\RR64,s\]): Vector[\RR64,s\] = tabulatedVector[\RR64,s\](fn (i: ZZ32): RR64 => log(a.get(i)))
+ (* diag(v) m scales the rows of m: the Dyalog's v ×⍤0 1 m.  A diagonal is a
+    read-only Matrix view; the library's product forwards to its mul, which
+    scales the rows without forming the matrix. *)
+@@ -39,7 +39,7 @@
+     init0(ij: (ZZ32,ZZ32), x: RR64): () = fail("a diagonal is read-only")
+     replica[\U\](): Array2[\U,0,s,0,s\] = array2[\U,s,s\]()
+     mul[\nat s2\](other: Matrix[\RR64,s,s2\]): Matrix[\RR64,s,s2\] =
+-        matrix[\RR64,s,s2\]().tabulate(fn (i: ZZ32, j: ZZ32): RR64 => d[i] other[i,j])
++        matrix[\RR64,s,s2\]().tabulate(fn (i: ZZ32, j: ZZ32): RR64 => d.get(i) other.get(i,j))
+ end
+ diag[\nat s\](v: Vector[\RR64,s\]): Diag[\s\] = Diag[\s\](v)
+ 
+@@ -125,7 +125,7 @@
+   end
+ (* m +⍤2 t : a matrix added to every plane *)
+ opr +[\nat a, nat b, nat c\](m: Matrix[\RR64,b,c\], t: Array3[\RR64,0,a,0,b,0,c\]): Array3[\RR64,0,a,0,b,0,c\] =
+-    t.ivmap[\RR64\](fn (ix: (ZZ32,ZZ32,ZZ32), e: RR64): RR64 => do (p, i, j) = ix; m[i,j] + e end)
++    t.ivmap[\RR64\](fn (ix: (ZZ32,ZZ32,ZZ32), e: RR64): RR64 => do (p, i, j) = ix; m.get(i,j) + e end)
+ 
+ (* -------------------------------------------------- the row lift --------- *)
+ (* f⍤1 : f on every row of m, the results stacked; the dyadic form pairs the
+@@ -155,13 +155,13 @@
+ (* ----------------------------------------------------------- keys -------- *)
+ (* the rows of m at the keys: m[ks;] *)
+ gather[\T extends { Number, MultiplicativeRing[\T\] }, nat r, nat c, nat k\](m: Matrix[\T,r,c\], ks: Vector[\ZZ32,k\]): Matrix[\T,k,c\] =
+-    tabulatedMatrix[\T,k,c\](fn (i: ZZ32, j: ZZ32): T => m[ks[i], j])
++    tabulatedMatrix[\T,k,c\](fn (i: ZZ32, j: ZZ32): T => m[ks.get(i), j])
+ (* ks ∘.= ⍳w, as 0/1 *)
+ onehot[\nat k, nat w\](ks: Vector[\ZZ32,k\], _: N[\w\]): Matrix[\RR64,k,w\] =
+-    tabulatedMatrix[\RR64,k,w\](fn (i: ZZ32, j: ZZ32): RR64 => if ks[i] = j then 1.0 else 0.0 end)
++    tabulatedMatrix[\RR64,k,w\](fn (i: ZZ32, j: ZZ32): RR64 => if ks.get(i) = j then 1.0 else 0.0 end)
+ (* ks ⌷⍤0 1 m : element ks[i] of row i *)
+ pick[\nat k, nat c\](m: Matrix[\RR64,k,c\], ks: Vector[\ZZ32,k\]): Vector[\RR64,k\] =
+-    tabulatedVector[\RR64,k\](fn (i: ZZ32): RR64 => m[i, ks[i]])
++    tabulatedVector[\RR64,k\](fn (i: ZZ32): RR64 => m[i, ks.get(i)])
+ (* ⊃,/,¨ : the matrices ravelled and catenated into one vector, in order, of
+    the size s that the call writes *)
+ flat[\nat s\](ms: Array[\RR64,(ZZ32,ZZ32)\]...): Vector[\RR64,s\] = do
