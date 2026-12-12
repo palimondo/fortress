@@ -22619,3 +22619,105 @@ rewritten
 rewritten
 
 | 640 | on the compiled path at four threads, a 1,000-deep recursion whose operands are forked, `one() + countDown(n - one())`, overflows a worker thread's stack in 8 of 12 runs under the JVM's default 1 MB thread stacks; at one thread, or with `-Xss64m`, 12 of 12 pass | NEGATIVE-BOUNDED | implementation gap (runtime) | silent | `ProjectFortress/library_tests/TimingRungT.fss` | build efficiency work | The test's run step with `FORTRESS_THREADS=4` and no `JAVA_FLAGS` (`bin/run`'s `-Xmx1536m`): `StackOverflowError` at `TimingRungT.fss:39` via `BaseTask.joinOrRun` (`runtimeSystem/BaseTask.java:190`) and `ForkJoinTask.join`. The frames per Fortress call were not measured. Workaround: `fastTrack` pins `JAVA_FLAGS` to `-Xmx4g -Xss64m` (`build.xml`, `840368f92`). `explorations/coordinator/process-engineering/build-efficiency.md` section 6.1. A call's arguments fork as an operator's operands do (`CodeGen.evalArg`), so `add(one(), countDown(n - 1))`, 1,000 deep, meets it: 'StackOverflowError' in 9 of 12 runs at four threads and default stacks, at 728c0fde79. |
+
+### Row 1435
+
+closed by c731a5355
+
+| 1435 | compiled against the one library, the bounds of two matrices of one shape compare unequal, so `m[:] := n` fails, 'Can't assign indexed with bounds ([0,1] BY [0,1]) to differently-sized subarray ([0,1] BY [0,1])'; walk compares them equal and assigns | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/overloading.tex`, "Overloading Resolution" | `ProjectFortress/one_library_tests/XXXOneLibraryRunMatrixBoundsEquality.test` | climb batch 40b rung D | siblings: R-1457, R-1300, R-481. R-1457 in the library: `CompactFullRange2D` and `CompactFullRange3D` reach `Range2D`'s and `Range3D`'s `=` through a supertrait not their first (`Library/RangeInternals.fss:1420-1421`, `:1456-1457`), and their classes write no dispatch among `=`'s overloads, so `a0.bounds = s0.bounds` (`Library/FortressLibrary.fss:2471`) runs `Range`'s `=`, `false` (`:4344`), at e795b7e487. Scalar ranges list `FullScalarRange` first (`RangeInternals.fss:1300`). Fix and test: `explorations/compile-ladder/plan-41/probes/r1435/`. Met by the APL program's compiled quick check too, at `FlatArrays2.fss:128`; as `assign` it passes 7 of 7 (plan-41/probes/apl-compiled, section 4). |
+
+### Row 1457
+
+closed by c731a5355
+
+| 1457 | on the compiled path an object that reaches a trait's more specific overload of an inherited method through a supertrait not its first runs the wider body where a call reaches it at the wider declaration from another component: `pairKind(self, other: Narrow)` loses to `pairKind(self, other: Wide)` | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/overloading.tex`, "Overloading Resolution" | `explorations/compile-ladder/plan-41/probes/r1435/tests/OverloadThroughLaterSupertrait.fss` | plan 41 probe r1435 | siblings: R-1435, R-1307. A type's class extends its first supertrait's class only (`CodeGen.java:5970`, `:7017` at f3a61e53ab) and writes a dispatch among a method's overloads only for a name it declares itself (`dumpOverloadedMethodChaining`, `:1850-1867`). Functional and dotted methods, either library: the probe's `probes/OverloadLaterPrint.fss` (prelude) and `probes/ExpOrdMain.fss` (one library) at e795b7e487. In one component the caller's dispatch hides it for a functional method. Walk runs the narrower one. The probe's `fix.patch` repairs it where no declaration or domain names a static parameter; a generic object stays (`probes/ExpGenMain.fss`). |
+
+### Row 1460
+
+closed by c731a5355
+
+| 1460 | compiled, a call of a generic function at a size opened at run time, as `reflect(n)` gives, makes a fresh instance table at each call, so each call finds its callee's class by `RTHelpers.loadClosureClass`'s miss path: 21 % of C4's compiled step | NEGATIVE-VERIFIED | implementation gap (codegen) | silent | `explorations/perf-probes/naive-costs/a-test-OpenedSizeTableJUTest.patch` | compiled microGPT speed probe | `CodeGen.openedSizeCall` emits `NEW BAlongTree` at the call (`CodeGen.java:9795-9797` at f3a61e53ab), where the team's tables are static fields (`:2942-2979`, `:3786-3871`). 40 steps of C4h: 'calls 603852 misses 9628 distinct miss keys 24 distinct trees 9623'; with one static table per call site made at its first run (`naive-costs/a-opened-size-table.patch`), 'misses 24 ... distinct trees 16', and C4h's step 26.9 to 21.1 ms at one thread. The patch's JUnit test fails on f3a61e53ab, 2 of 2, and passes with it. From `c27be39363`. Speed only; walk does not run it. |
+
+### Row 1455
+
+closed by c731a5355
+
+| 1455 | the code generator stops on a generic object whose `extends` clause gives a trait a size computed from the object's own sizes, as `Sized[\p r\]` or `Sized[\p + 2\]`: 'CompilerError: Only emitting RTTI for types right now'; walk runs it | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/trait-parameters.tex`, "Nat and Int Parameters" | `ProjectFortress/tests/ExtendsClauseSizeArithWalk.fss` | climb batch 40b's review | siblings: R-1361, R-406. Step 7 of climb batch 40b's gate, both libraries: `object Blocks[\nat p, nat r\]() extends Sized[\p r\] end` and `object Padded[\nat p\]() extends Sized[\p + 2\] end` stop `fortress compile` in the RTTI class writer's static arguments (`compiler/codegen/CodeGen.java:7745`, at 8f138278c7), which emit an `IntArg` only as a size parameter of the type or a literal size, not as a sum or a product: read in the code. Not traced further. Walk runs it since R-1361's fix. |
+
+### Row 1463
+
+closed by c731a5355
+
+| 1463 | the full checks of C4 and the APL program are ill-typed under the static rules, which walk does not check: `if s = 0 then g0.assign(fn (i: ZZ32): RR64 => g[i]) end`, an `if` without `else` whose clause is not of type `()` | NEGATIVE-VERIFIED | library bug (tests) | `basic/expressions/if.tex`, "If Expressions" | `explorations/compile-ladder/plan-41/probes/composition/run3.sh` | plan 41 composition probe | At `explorations/run-c4/src/MicroGptFlatCheck.fss:71` and `explorations/apl/mg/MicroGptAplCheck.fss:73`. The compiled checker, `FORTRESS_LIBRARY=one`, on 734c73269f with the four wall fixes of plan 41's probes: 'An 'if' clause without corresponding 'else' has type Array1[\RR64,0,4192\] instead of type ()', so neither full check links; written `if s = 0 then ignore(g0.assign(fn (i: ZZ32): RR64 => g[i])) end`, each links and runs compiled, 'VERDICT: 40 PASS, 0 FAIL of 40 -- ALL PASS'. Walk runs both as written. |
+
+### Row 1436
+
+closed by cd55a3573
+
+| 1436 | compiled, a generic type's generic functional method dies at a call whose own static argument names one of the type's static parameters, 'Unable to read serialized data for' a template of the calling component: C5's `a v` in `Gpt.step`, `e := c` beside `Blocks`' own `c`; walk runs it | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/traits.tex`, "Method Declarations" | `explorations/compile-ladder/plan-41/probes/r1436/BxSameCap.fss` | climb batch 40b rung D | siblings: R-1458, R-1402, R-627. `STypesUtil.isDynamicallyApplicable` (`scala_src/useful/STypesUtil.scala:1193-1204` at f3a61e53ab) instantiates the method's own static params, then the type's lifted ones, so the second substitution captures an own argument named as a lifted param: the overloading is dropped, the call keeps none, and the code generator names `<caller>⚙$<name>⟦<own args>⟧` at the instance arrow. Not cross-component: one component shows it, both libraries, at e795b7e487. Fix: the probe's `r1436-fix.patch`, one substitution. |
+
+### Row 1458
+
+closed by cd55a3573
+
+| 1458 | the compiled checker refuses a call of a generic type's generic functional method whose receiver's static argument names one of the method's own static parameters: `glue(a, b)` at `a: Bx[\e,m\]` in `glueAt[\nat e, nat m\]`, for `Bx[\nat p, nat r\]`'s `glue[\nat e\]`; walk runs it | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/traits.tex`, "Method Declarations" | `explorations/compile-ladder/plan-41/probes/r1436/XXXGenericFunctionalMethodReceiverArgOwnName.fss` | plan 41 probe r1436 | siblings: R-1436, R-627. '[\nat e\](Bx[\p,r\], Bx[\r,e\])->Bx[\p,e\] is not applicable to an argument of type (Bx[\e,m\], Bx[\m,4\])', for `glue` and for `a b`, both libraries, at e795b7e487; walk prints PASS. Read in the code, not traced: `inferLiftedStaticParams` (`scala_src/useful/STypesUtil.scala:1103` at f3a61e53ab) puts the receiver's arguments into an arrow that still binds the method's own `e` (`inferStaticParamsHelper`, its step 7), which captures the argument `e`. Workaround: rename the caller's static parameter. |
+
+### Row 470
+
+closed by cd55a3573
+
+| 470 | the compiled checker does not check a static argument written at a top-level function call against its parameter's bound: it accepts `n[\String\]("d")` for `n[\T extends Number\](s: String): T` and `k[\(ZZ32, ZZ32)\]((1, 2))` for `k[\T extends Object\](x: T)`; walk accepts them too | NEGATIVE-VERIFIED | implementation gap (checker) | `Specification-1.0-frozen/appendices/calculi/basic/static.tex:190-201`, "Static Semantics" (rule T-Invk, the premise at `:195`) | none | climb batch 7 rung B | A dotted call checks it (`staticInstantiationForApp`, `scala_src/useful/STypesUtil.scala:729-741`, at d4d454f9d). A top-level call takes `staticInstantiation` (`scala_src/typechecker/impls/Functionals.scala:1774`), which matches kinds only (`STypesUtil.scala:782-801`), so a `where` constraint goes unchecked too. The bound is checked where the argument is inferred and in a type. So `id[\(ZZ32,ZZ32)\]` and `id[\ZZ32->ZZ32\]` for `id[\T extends Object\](x: T)` compile and run (`explorations/perf-probes/bound-any-compiled/REPORT.md`). No gated test can hold it: the harness has no form for a program that the specification refuses and the checker accepts. full text: history, R-470 |
+
+### Row 1063
+
+closed by 1c23053c8
+
+| 1063 | under `FORTRESS_LIBRARY=one`, a program that imports a grammar api whose template binds an `Id` gap as a function's parameter, as `fn i => b` for `i:Id`, crashes the compiled checker on the api: 'IllegalArgumentException: Parameter 'apiName' to the IdOrOpOrAnonymousName constructor was null' | NEGATIVE-VERIFIED | implementation gap (checker) | silent | `explorations/compile-ladder/plan-41/probes/apl-compiled/tests/GrammarApiTemplatesUse.fss` | climb batch 33 rung S | siblings: R-288, R-291, R-1202. Its compile, rc=1, at e795b7e487; walk prints PASS. Three of the checker's walks of an api enter its `GrammarDecl`, where the disambiguator stops (`ExprDisambiguator.scala:321`): `TypeWellFormedChecker.walk` and its `parameterTypeSpans` finder (`TypeWellFormedChecker.scala:475`, `:61`) and `assertAfterTypeChecking`'s `outFinder` (`STypesUtil.scala:2374`). The generated `Walker` has no case for a template gap: a `TemplateGapId` matches `SId` and is rebuilt from its null `apiName` (`FortressAst.scala:643`), at f3a61e53ab. A fix that skips `GrammarDecl` in the three: `explorations/compile-ladder/plan-41/probes/apl-compiled/r1063.patch`. |
+
+### Row 1202
+
+closed by 1c23053c8
+
+| 1202 | compiled, a typed lambda written in a template is `Unbound type: ZZ32`: the type checker has no rules for template ASTs, and a template's type is never disambiguated | NEGATIVE-VERIFIED | implementation gap (checker) | silent | none | grammar-compile probe | siblings: R-291. `Unbound type` is `TypeWellFormedChecker.scala:252` (c124c6b65), a template's type the disambiguator never entered. `scala_src/typechecker/` has no `TemplateGap` or `_SyntaxTransformation` case. No import fixes it. It runs on walk; R-285 holds under walk only. Probes `explorations/perf-probes/grammar-compile/shim/G_lamp.fsi` and `G_app.fsi`, in the parent of fc89ee7a5. Under FORTRESS_LIBRARY=one 'Unbound type: ZZ32' stands at e795b7e487, on the api; plan-41/probes/apl-compiled/r1063.patch, which skips a GrammarDecl in the checker's walks of an api, compiles and runs the template (that folder's REPORT.md, section 2). |
+
+### Row 291
+
+closed by 1c23053c8
+
+| 291 | compiled, a template naming a function of the using component crashes the post-typecheck assertion: the type checker has no rules for template ASTs | NEGATIVE-VERIFIED | implementation gap (checker) | silent | none | grammar-compile probe | `ClassCastException: scala.runtime.BoxedUnit cannot be cast to AbstractNode` from `STypesUtil.scala:2150` (c124c6b65) ← `ProjectFortress/src/com/sun/fortress/compiler/StaticChecker.java:264` ← `:126` ← `TypeCheckPhase.java:43`: a `<[ … ]>` body still holds `OutAfterTypeChecking` nodes. `scala_src/typechecker/` has no `TemplateGap` or `_SyntaxTransformation` case. No import fixes it. It runs on walk; R-270 and R-282 hold under walk only. Probe `explorations/perf-probes/grammar-compile/shim/G_dblp.fsi`, in the parent of fc89ee7a5. Under FORTRESS_LIBRARY=one, plan-41/probes/apl-compiled/r1063.patch compiles and runs it (that folder's REPORT.md, section 2). full text: history, R-291 |
+
+### Row 1441
+
+closed by 1c23053c8
+
+| 1441 | the compiled checker refuses the APL grammar's binding template, `(fn (a, b) => (r))((e))` as expanded, in the APL program's sized `step` and `adam`: 'Could not determine all parameter types of function expression.' at `AplMgSyntax.fsi:1:2-66`, though the form written in a program checks | NEGATIVE-VERIFIED | implementation gap (parser) | `basic/components/type-inference.tex`, "Type Inference for Components" | explorations/compile-ladder/plan-40/decision-d/apl/run.sh | climb batch 40b rung N | siblings: R-1428, R-1063, R-290. The expansion drops the parentheses that the template writes round a gap, so `((e))` arrives unparenthesized and the tight juxtaposition's rule for an applied function expression (`impls/Operators.scala:341-348`) does not fire: `ExprFactory.makeInParentheses` makes a `TemplateGapExpr` unparenthesized (`ExprFactory.java:1978-1981`), and `Transform.forTemplateGapOnly` returns the gap's value as it is (`Transform.java:541-555`), at f3a61e53ab. A compile meets it behind R-1063. Fix and test: `explorations/compile-ladder/plan-41/probes/apl-compiled/r1441.patch`. |
+
+### Row 290
+
+closed by 1c23053c8
+
+| 290 | a template's expansion arrives unparenthesized unless the template text writes the parentheses, so under `fortress compile` `println(m⦇ … ⦈)` is `Argument to function must be parenthesized.` for every template that does not wrap itself | NEGATIVE-VERIFIED | implementation gap (parser) | silent | none | grammar-compile probe | siblings: R-1441. `<[ 42 ]>`, `<[ (a) ]>` and `<[ (a) + (a) ]>` fail; `<[ ((a) + (a)) ]>` compiles; bound to a variable, `x: ZZ32 = m1⦇ ⦈`, an unwrapped one compiles; `println((m1⦇ ⦈))` fails. The checker's error is `scala_src/typechecker/impls/Operators.scala:243` (at c124c6b65), against the grammar api's line 1 (R-213). Walk misses it. Workaround: every template wraps itself. Only behind R-289's shims. Probe `explorations/perf-probes/grammar-compile/shim/MatrixC.fsi`, in the parent of fc89ee7a5. The gap case is R-1441's; with its patch, `<[ (a) ]>` at `println(parp⦇ k ⦈)` and `<[ 42 ]>` at `println((bare⦇ ⦈))` still fail (plan-41/probes/apl-compiled, section 3). full text: history, R-290 |
+
+### Row 1177
+
+closed by 1c23053c8
+
+| 1177 | a name cannot be **read** through an `Id` gap juxtaposed, as in `<[ q03ref n ]>`: the template parses, but `Transform.forVarRef` never substitutes a gap inside a `VarRef`, so a sub-language's reference must be one grammar alternative per name | NEGATIVE-VERIFIED | implementation gap (parser) | `Specification/advanced/domain-specific-languages.tex`, "Support for Domain-Specific Languages" | none | apl rung 2b | siblings: R-202. `Parameter 'apiName' to the IdOrOpOrAnonymousName constructor was null`: `Transform.forVarRef` (`Transform.java:122-124`) looks a `VarRef`'s id up in the hygiene environment, never substituting a gap inside it. As a call argument a name reads. The paper's Fig. 5 substitutes into any term position. Probe `explorations/apl/v1-probes/q03_g.fsi`, in the parent of 1ee3b0bc5. |
+
+### Row 609
+
+closed by 47804212c
+
+| 609 | an implicit strided range `:b:c` used as a subscript is completed by counting back from `b` in steps of `c`, not as `l:b:c`: under walk `<\|a,b,c,d,e,f\|>[:3:2]` is `<\|b, d\|>` and `"abcdef"[:3:2]` is `bd` | NEGATIVE-VERIFIED | library bug (library) | `Specification/basic/expressions/ranges.tex`, "Ranges" (the implicit range `:b:c` is treated as `l:b:c`) | `ProjectFortress/tests/XXXSubscriptImplicitStridedRange.fss` | climb batch 9 rung S's skeptic | `RightScalarRange`'s `opr IN` tests `stride DIVIDES (r-n)` and `atMost` builds `r-(n-1)str` up to `r` (`Library/RangeInternals.fss:873-877` at c124c6b65), so `(0#6).narrowToRange(:3:2)` is `[1,3]` where `0:3:2`, the indices 0 and 2, is meant; an array's `[:3:2]` gives its elements 1 and 3. String inherits the completion through `self.bounds.narrowToRange(r0)` in its `opr[r0]` (`Library/FortressLibrary.fss:4383`). Workaround: write the left end, `[0:3:2]`. Repair, in `RangeInternals`: complete `:b:c` from the left end of the axis it subscripts. full text: history, R-609 |
+
+### Row 522
+
+closed by 47804212c
+
+| 522 | under walk, a strided range whose elements all fit raises `IntegerOverflow` at construction when a difference of its bounds leaves `ZZ32`: `MAX:MIN:1` (empty), `MIN:MAX:3` and `0:MIN:MIN` (two elements) raise | NEGATIVE-VERIFIED | library bug (library) | `Specification/basic/expressions/ranges.tex`, "Ranges" | `ProjectFortress/tests/XXXStridedSpanWalk.fss` | climb batch 6.5b rung E and its skeptic | In `Library/RangeInternals.fss` at c124c6b65: `imposeStride` computes `dist = r-l` before it tests the stride's sign (`:1045-1055`, `:1048`); `ScalarRange.check()` computes `(l-r) MOD str` (`:195-202`, `:199`), which `fullScalarRange` (`:1713-1719`) reaches for every stride, 1 included; by reading, `StridedFullScalarRange.size`'s `right.get-left.get` (`:1458-1460`) overflows on a nonempty span beyond `ZZ32` whose size fits. Fix, without leaving `ZZ32` and keeping the checked operators (POSITIONS, "Fixed-width overflow raises `IntegerOverflow` under `walk`"): sign before distance; divisibility without `l-r`, stride `MIN` included; size split at zero. full text: history, R-522 |
+
+### Row 1461
+
+closed by 2afa47988
+
+| 1461 | compiled, every arm of a parallel group after the first is made a task before `forkIfProfitable` decides, so where nothing forks, always at one thread, each arm's task is made, run in line and dropped: 10 to 12 % of C4's and C5's step at one thread | NEGATIVE-BOUNDED | design limit (codegen) | silent | `explorations/perf-probes/naive-costs/session.sh` | naive-costs probe | `CodeGen.genParallelExprs` (`CodeGen.java:2544-2597` at f3a61e53ab), `BaseTask.java:26-37`, the team's order: make the task, then ask. Asking first and running the arm in line under a stand-in that takes the task's pedigree at the group's start (`naive-costs/b-arm-in-line.patch`) saves 2.7 ms of C4h's 26.9 and 2.2 of C5h's 20.0 at one thread, nothing at four. Taken at the join, the pedigree's order changes and `DrandomScheduleFreeCompiled` fails, 4110706 against 4114035. |
