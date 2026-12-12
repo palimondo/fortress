@@ -16,8 +16,11 @@ export RangeInternals
 private printLimit = 5
 
 (** The grain of the parallel scalar range: a range of at most this many
-    elements is not split, and runs in sequence. *)
-private grainSize: ZZ32 = 16
+    elements is not split, and runs in sequence.  It is the run time's grain
+    knob, FORTRESS_LOOP_CHUNK, 16 where unset, read once. *)
+private grainSize: ZZ32 = grainKnob()
+
+private grainKnob(): ZZ32 = builtinPrimitive("com.sun.fortress.nativeHelpers.runtime.loopChunk")
 
 (************************************************************
 * Bounds juggling and modular arithmetic
