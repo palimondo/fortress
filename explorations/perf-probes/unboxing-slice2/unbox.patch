@@ -1,0 +1,664 @@
+diff -ruN a/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java b/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
+--- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java	2026-12-11 23:54:56.923320563 +0000
++++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java	2026-12-12 00:30:19.118802517 +0000
+@@ -436,6 +436,9 @@
+         this.lexEnv = new BATree<String,VarCodeGen>(c.lexEnv);
+         this.localFunctionNames = c.localFunctionNames;
+         this.closureClassNames = c.closureClassNames;
++        this.ubLocalFns = c.ubLocalFns;
++        this.ubIfaces = c.ubIfaces;
++        this.ubIntRegion = c.ubIntRegion;
+ 
+         this.inATrait = c.inATrait;
+         this.inAnObject = c.inAnObject;
+@@ -463,6 +466,8 @@
+         component = c;
+         localFunctionNames = new HashSet<String>();
+         closureClassNames = new HashSet<String>();
++        ubLocalFns = new HashMap<String, UbLocalFn>();
++        ubIfaces = new HashSet<String>();
+         numeralCoercionSites = new ArrayList<NumeralCoercionSite>();
+         genericNumeralPlaces = new int[1];
+         openedSizeTables = new int[1];
+@@ -2906,6 +2911,14 @@
+ 
+         Expr rhs = x.getRhs();
+ 
++        /* PROBE (perf-probes/unboxing-slice2): a local in a double or int slot takes the value unboxed. */
++        VarCodeGen ubTarget = getLocalVarOrNull(((VarRef) lhs).getVarId());
++        if (ubTarget instanceof VarCodeGen.PrimLocalVar) {
++            ubEmit(rhs, ((VarCodeGen.PrimLocalVar) ubTarget).isDouble ? UB_D : UB_I);
++            ((VarCodeGen.PrimLocalVar) ubTarget).assignPrim(mv);
++            pushVoid();
++            return;
++        }
+         rhs.accept(this);
+         VarRef vr = (VarRef) lhs;
+         Id var = vr.getVarId();
+@@ -5048,9 +5061,13 @@
+         // Make each closure, its siblings left null for now.
+         List<String> classNames = new ArrayList<String>(n);
+         List<List<VarCodeGen>> siblings = new ArrayList<List<VarCodeGen>>(n);
++        /* PROBE (perf-probes/unboxing-slice2), Z: each closure's class named before any body is compiled,
++           so that a call from a sibling compiled earlier can name the unboxed entry of a later one. */
++        List<String> ubBases = new ArrayList<String>(n);
++        for (int i = 0; i < n; i++) ubBases.add(UB_Z ? cg.ubPlanLocalFunction(fns.get(i), x) : null);
+         for (int i = 0; i < n; i++) {
+             List<VarCodeGen> sibs = new ArrayList<VarCodeGen>();
+-            classNames.add(cg.localFunctionClosure(fns.get(i), group.get(i), group, sibs));
++            classNames.add(cg.localFunctionClosure(fns.get(i), group.get(i), group, sibs, ubBases.get(i)));
+             siblings.add(sibs);
+             group.get(i).assignValue(mv);
+         }
+@@ -5091,7 +5108,7 @@
+      * whole group is made (forLetFn).  Those siblings go in sibsOut.
+      */
+     private String localFunctionClosure(FnDecl f, VarCodeGen me, List<VarCodeGen> group,
+-                                        List<VarCodeGen> sibsOut) {
++                                        List<VarCodeGen> sibsOut, String ubPresetName) {
+         FnHeader header = f.getHeader();
+         List<Param> params = header.getParams();
+         Type rt = header.getReturnType().unwrap();
+@@ -5116,7 +5133,8 @@
+         cg.cw = new CodeGenClassWriter(ClassWriter.COMPUTE_FRAMES, cw);
+         cg.cw.visitSource(NodeUtil.getSpan(f).begin.getFileName(), null);
+ 
+-        String className = NamingCzar.gensymArrowClassName(Naming.deDot(thisApi().getText()), f.getInfo().getSpan(),
++        String className = ubPresetName != null ? ubPresetName :
++            NamingCzar.gensymArrowClassName(Naming.deDot(thisApi().getText()), f.getInfo().getSpan(),
+                                                             closureClassNames);
+         String classFileName = className;
+         Naming.XlationData xldata = null;
+@@ -5135,14 +5153,21 @@
+         if (namesItself)
+             cg.lexEnv.put(me.getName(), new LocalFunctionSelfVar(me));
+ 
++        UbLocalFn ubz0 = UB_Z ? ubLocalFns.get(f.getUnambiguousName().getText()) : null;   // PROBE Z
+         cg.cw.visit(InstantiatingClassloader.JVM_BYTECODE_VERSION, ACC_PUBLIC + ACC_SUPER,
+-                    className, null, desc, new String[] {idesc});
++                    className, null, desc, ubz0 == null ? new String[] {idesc} : new String[] {idesc, ubz0.iface});
+ 
+         String init = taskConstructorDesc(freeVars);
+         cg.generateFnExprInit(desc, init, freeVars);
+ 
+         String applyDesc = NamingCzar.jvmSignatureFor(params, NamingCzar.jvmBoxedTypeDesc(rt, thisApi()),
+                                                       thisApi());
++        UbLocalFn ubz = UB_Z ? ubLocalFns.get(f.getUnambiguousName().getText()) : null;
++        if (ubz != null && !ubz.className.equals(className))
++            throw sayWhat(f, "probe Z: the closure's class " + className + " is not the one named before, " + ubz.className);
++        if (ubz != null) {
++            cg.ubLocalFunctionEntries(ubz, params, body, rt, applyDesc);
++        } else {
+         cg.mv = cg.cw.visitCGMethod(ACC_PUBLIC, Naming.APPLY_METHOD, applyDesc, null, null);
+         cg.mv.visitCode();
+         cg.mv.reserveSlot0();
+@@ -5152,6 +5177,7 @@
+         cg.castToTypeBelow(body, rt);
+ 
+         cg.methodReturnAndFinish();
++        }
+         cg.cw.dumpClass(classFileName, xldata);
+         constructWithFreeVars(className, freeVars, init);
+         return className;
+@@ -5259,6 +5285,460 @@
+      *  shared by every CodeGen of one component. */
+     private Set<String> localFunctionNames;
+ 
++    /* ======================================================================================
++     * PROBE (perf-probes/unboxing-slice2): the code generator unboxes by static type.
++     * G (fortress.probe.unbox.g): within one compiled method, an expression of static type RR64 leaves
++     *   a double on the JVM stack where it is a float literal, a read of an immutable local that no
++     *   closure, local function or task names (the local lives in a double slot), a call of one of the
++     *   library's RR64 operators whose body is a builtinPrimitive of a simpleDoubleArith helper (the
++     *   helper is called itself, on doubles), or a read of JavaArrayStore's getRR64 (its arrayOps helper,
++     *   called itself); it is boxed with make where its consumer needs an object.  A comparison of two
++     *   such operands calls its helper on them and keeps its boxed Boolean.
++     * M (fortress.probe.unbox.m): also a mutable local that no closure, local function, task or atomic
++     *   block names lives in a slot, in place of its cell.
++     * Z (fortress.probe.unbox.z): the same rule for ZZ32 at one boundary: a local function that only its
++     *   own block calls, with ZZ32 parameters, gets a second entry whose ZZ32 parameters are ints, and
++     *   the block's calls use it; inside that entry's body the rule holds for ZZ32 as G's for RR64.
++     * fortress.probe.unbox.trace prints each site that the rule compiles.
++     * ====================================================================================== */
++    private static final boolean UB_G = Boolean.getBoolean("fortress.probe.unbox.g");
++    private static final boolean UB_M = Boolean.getBoolean("fortress.probe.unbox.m");
++    private static final boolean UB_Z = Boolean.getBoolean("fortress.probe.unbox.z");
++    private static final boolean UB_TRACE = Boolean.getBoolean("fortress.probe.unbox.trace");
++    private static final int UB_NO = 0, UB_D = 1, UB_I = 2;
++    private static final String UB_FBOOL = "com/sun/fortress/compiler/runtimeValues/FBoolean";
++    private static final String UB_DARITH = "com/sun/fortress/nativeHelpers/simpleDoubleArith";
++    private static final String UB_IARITH = "com/sun/fortress/nativeHelpers/simpleIntArith";
++    private static final String UB_STORE = "com/sun/fortress/compiler/runtimeValues/FortressArrayStore";
++    private static final String UB_FSTORE = "com/sun/fortress/compiler/runtimeValues/FJavaArrayStore";
++    private static final String UB_APPLY_Z = "apply$ZZ32";
++
++    /** Z: the local functions of the component that get an unboxed entry, by unambiguous name. */
++    private Map<String, UbLocalFn> ubLocalFns;
++    /** Z: the interfaces of the unboxed entries emitted so far in the component, one for each descriptor. */
++    private Set<String> ubIfaces;
++    /** Z: whether the code being compiled is the body of such an entry (and what it holds). */
++    private boolean ubIntRegion;
++
++    /** Z: a local function's unboxed entry.  A call reaches it through iface, an interface of the
++        component with that one method, since a call can sit in a class that the class loader does not expand,
++        as a forked arm's task inside a generic method is, where the closure's class name would stay the
++        template's. */
++    private static final class UbLocalFn {
++        final String className, desc, iface;
++        final boolean[] intParam;
++        UbLocalFn(String className, String desc, String iface, boolean[] intParam) {
++            this.className = className; this.desc = desc; this.iface = iface; this.intParam = intParam;
++        }
++    }
++
++    /** An operator call that the rule compiles: the helper, and how its result is read. */
++    private static final class UbOp {
++        final int kind; final String owner, name, desc; final boolean bool, swap, not;
++        UbOp(int kind, String owner, String name, String desc, boolean bool, boolean swap, boolean not) {
++            this.kind = kind; this.owner = owner; this.name = name; this.desc = desc;
++            this.bool = bool; this.swap = swap; this.not = not;
++        }
++    }
++
++    private void ubTrace(ASTNode x, String what) {
++        if (UB_TRACE) System.err.println("UNBOX " + what + " at " + NodeUtil.getSpan(x));
++    }
++
++    private int ubKindOf(Type t) {
++        if (t != null) t = withoutSelfType(t);   // a functional method's self parameter
++        if (!(t instanceof TraitType) || !((TraitType) t).getArgs().isEmpty()) return UB_NO;
++        String n = ((TraitType) t).getName().getText();
++        if (!n.equals("RR64") && !n.equals("ZZ32")) return UB_NO;
++        String d;
++        try {
++            d = NamingCzar.jvmBoxedTypeDesc(t, thisApi());
++        } catch (RuntimeException e) {
++            return UB_NO;
++        }
++        if (d.equals(NamingCzar.descFortressRR64)) return UB_D;
++        if (d.equals(NamingCzar.descFortressZZ32)) return UB_I;
++        return UB_NO;
++    }
++
++    private boolean ubOn(int kind) {
++        return kind == UB_D ? UB_G : kind == UB_I ? (UB_Z && ubIntRegion) : false;
++    }
++
++    private int ubExprKind(Expr e) {
++        Option<Type> t = e.getInfo().getExprType();
++        return t.isSome() ? ubKindOf(t.unwrap()) : UB_NO;
++    }
++
++    private static boolean ubLibraryName(IdOrOp n) {
++        return n.getApiName().isNone() || n.getApiName().unwrap().getText().equals("FortressLibrary");
++    }
++
++    /** The helper of an operator call that the rule compiles here, or null. */
++    private UbOp ubOp(OpExpr x) {
++        if (!UB_G && !(UB_Z && ubIntRegion)) return null;
++        FunctionalRef op = x.getOp();
++        if (op.getNames().size() != 1 || !op.getStaticArgs().isEmpty()) return null;
++        if (!ubLibraryName(op.getNames().get(0))) return null;
++        Option<Type> ot = op.getInfo().getExprType();
++        if (ot.isNone() || !(ot.unwrap() instanceof ArrowType)) return null;
++        ArrowType at = (ArrowType) ot.unwrap();
++        List<Expr> args = x.getArgs();
++        List<Type> dom = at.getDomain() instanceof TupleType ? ((TupleType) at.getDomain()).getElements()
++                                                             : Collections.singletonList(at.getDomain());
++        if (dom.size() != args.size() || dom.isEmpty() || dom.size() > 2) return null;
++        int kind = ubKindOf(dom.get(0));
++        if (kind == UB_NO || !ubOn(kind)) return null;
++        for (Type t : dom) if (ubKindOf(t) != kind) return null;
++        for (Expr a : args) if (ubExprKind(a) != kind) return null;
++        if (pa.worthParallelizing(x)) return null;
++        String name = op.getOriginalName().getText();
++        boolean d = kind == UB_D;
++        int range = ubKindOf(at.getRange());
++        if (args.size() == 1) {
++            if (range != kind || !name.equals("-")) return null;
++            return d ? new UbOp(kind, UB_DARITH, "doubleNeg", "(D)D", false, false, false)
++                     : new UbOp(kind, UB_IARITH, "intOverflowingNeg", "(I)I", false, false, false);
++        }
++        String two = d ? "(DD)D" : "(II)I", cmp = d ? "(DD)Z" : "(II)Z";
++        String owner = d ? UB_DARITH : UB_IARITH;
++        if (range == kind) {
++            if (name.equals("+")) return new UbOp(kind, owner, d ? "doubleAdd" : "intOverflowingAdd", two, false, false, false);
++            if (name.equals("-")) return new UbOp(kind, owner, d ? "doubleSub" : "intOverflowingSub", two, false, false, false);
++            if (name.equals("juxtaposition") || name.equals(" ") || name.equals("DOT") || name.equals("TIMES"))
++                return new UbOp(kind, owner, d ? "doubleMul" : "intOverflowingMul", two, false, false, false);
++            if (d && name.equals("/")) return new UbOp(kind, owner, "doubleDiv", two, false, false, false);
++            if (d && name.equals("MIN")) return new UbOp(kind, owner, "doubleMin", two, false, false, false);
++            if (d && name.equals("MAX")) return new UbOp(kind, owner, "doubleMax", two, false, false, false);
++            return null;
++        }
++        if (!isBooleanType(at.getRange())) return null;
++        if (d) {
++            if (name.equals("<")) return new UbOp(kind, owner, "doubleLT", cmp, true, false, false);
++            if (name.equals("<=")) return new UbOp(kind, owner, "doubleLE", cmp, true, false, false);
++            if (name.equals(">")) return new UbOp(kind, owner, "doubleGT", cmp, true, false, false);
++            if (name.equals(">=")) return new UbOp(kind, owner, "doubleGE", cmp, true, false, false);
++            if (name.equals("=")) return new UbOp(kind, owner, "doubleEQ", cmp, true, false, false);
++            if (name.equals("=/=")) return new UbOp(kind, owner, "doubleNE", cmp, true, false, false);
++            return null;
++        }
++        /* ZZ32's < and = are helpers; its >, >= and <= are written over < (FortressLibrary.fss, ZZ32). */
++        if (name.equals("<")) return new UbOp(kind, owner, "intLT", cmp, true, false, false);
++        if (name.equals(">")) return new UbOp(kind, owner, "intLT", cmp, true, true, false);
++        if (name.equals(">=")) return new UbOp(kind, owner, "intLT", cmp, true, false, true);
++        if (name.equals("<=")) return new UbOp(kind, owner, "intLT", cmp, true, true, true);
++        if (name.equals("=")) return new UbOp(kind, owner, "intEQ", cmp, true, false, false);
++        return null;
++    }
++
++    private static boolean isBooleanType(Type t) {
++        return t instanceof TraitType && ((TraitType) t).getName().getText().equals("Boolean") &&
++               ((TraitType) t).getArgs().isEmpty();
++    }
++
++    private void ubEmitOp(OpExpr x, UbOp op) {
++        for (Expr a : x.getArgs()) ubEmit(a, op.kind);
++        if (op.swap) mv.visitInsn(SWAP);
++        mv.visitMethodInsn(INVOKESTATIC, op.owner, op.name, op.desc);
++        if (op.not) {
++            mv.visitInsn(ICONST_1);
++            mv.visitInsn(IXOR);
++        }
++    }
++
++    /** An operator call whose consumer needs an object: the unboxed call, then its box. */
++    private boolean ubOpExprBoxed(OpExpr x) {
++        UbOp op = ubOp(x);
++        if (op == null) return false;
++        addLineNumberInfo(x);
++        ubEmitOp(x, op);
++        if (op.bool) mv.visitMethodInsn(INVOKESTATIC, UB_FBOOL, NamingCzar.make, "(Z)L" + UB_FBOOL + ";");
++        else VarCodeGen.PrimLocalVar.box(mv, op.kind == UB_D);
++        ubTrace(x, (op.kind == UB_D ? "D " : "I ") + op.name + " boxed");
++        return true;
++    }
++
++    /** Leaves e's value unboxed: by the rule where a form applies, else its box opened. */
++    private void ubEmit(Expr e, int kind) {
++        if (ubDirect(e, kind)) return;
++        e.accept(this);
++        VarCodeGen.PrimLocalVar.unbox(mv, kind == UB_D);
++    }
++
++    private boolean ubDirect(Expr e, int kind) {
++        if (!ubOn(kind)) return false;
++        /* A numeral's own type is a numeral type: its target decides (numeralTarget). */
++        if (!(e instanceof FloatLiteralExpr || e instanceof IntLiteralExpr) && ubExprKind(e) != kind) return false;
++        if (e instanceof FloatLiteralExpr && kind == UB_D) {
++            FloatLiteralExpr x = (FloatLiteralExpr) e;
++            String typed = numeralTarget(x);
++            if (typed.equals("RR32")) return false;
++            BigInteger den = BigInteger.valueOf(x.getDenomBase()).pow(x.getDenomPower());
++            BigInteger num = x.getIntPart().multiply(den).add(x.getNumerator());
++            double val = roundToDouble(num, den);
++            if (com.sun.fortress.nodes_util.NumeralNumbers.kindOf(x.getText()) ==
++                com.sun.fortress.nodes_util.NumeralNumbers.Kind.NEGATED) val = -val;
++            mv.visitLdcInsn(Double.valueOf(val));
++            ubTrace(e, "D literal");
++            return true;
++        }
++        if (e instanceof IntLiteralExpr) {
++            IntLiteralExpr x = (IntLiteralExpr) e;
++            String typed = numeralTarget(x);
++            if (kind == UB_I && typed.equals("ZZ32")) {
++                pushInteger(x.getIntVal().intValue());
++                ubTrace(e, "I literal");
++                return true;
++            }
++            if (kind == UB_D && typed.equals("RR64")) {
++                mv.visitLdcInsn(Double.valueOf(roundToDouble(x.getIntVal(), BigInteger.ONE)));
++                ubTrace(e, "D literal");
++                return true;
++            }
++            return false;
++        }
++        if (e instanceof VarRef) {
++            VarRef v = (VarRef) e;
++            if (!v.getStaticArgs().isEmpty()) return false;
++            VarCodeGen vcg = getLocalVarOrNull(v.getVarId(), v.getStaticArgs());
++            if (vcg instanceof VarCodeGen.PrimLocalVar && ((VarCodeGen.PrimLocalVar) vcg).isDouble == (kind == UB_D)) {
++                addLineNumberInfo(v);
++                ((VarCodeGen.PrimLocalVar) vcg).pushPrim(mv);
++                return true;
++            }
++            return false;
++        }
++        if (e instanceof OpExpr) {
++            UbOp op = ubOp((OpExpr) e);
++            if (op == null || op.bool || op.kind != kind) return false;
++            addLineNumberInfo(e);
++            ubEmitOp((OpExpr) e, op);
++            ubTrace(e, (kind == UB_D ? "D " : "I ") + op.name);
++            return true;
++        }
++        if (e instanceof MethodInvocation && kind == UB_D)
++            return ubStoreRead((MethodInvocation) e);
++        return false;
++    }
++
++    private static List<Expr> ubArgs(Expr arg) {
++        if (arg instanceof TupleExpr) {
++            TupleExpr t = (TupleExpr) arg;
++            if (t.getVarargs().isSome() || !t.getKeywords().isEmpty()) return null;
++            return t.getExprs();
++        }
++        return Collections.singletonList(arg);
++    }
++
++    /** A call of JavaArrayStore's getRR64 or putRR64 that the rule compiles: its argument list, or null. */
++    private List<Expr> ubStoreArgs(MethodInvocation x, String name, int n) {
++        if (!UB_G || !x.getMethod().getText().equals(name) || !x.getStaticArgs().isEmpty()) return null;
++        Type t = exprType(x.getObj());
++        if (!(t instanceof TraitType) || !((TraitType) t).getName().getText().equals("JavaArrayStore") ||
++            !((TraitType) t).getArgs().isEmpty() || !ubLibraryName(((TraitType) t).getName())) return null;
++        List<Expr> args = ubArgs(x.getArg());
++        return args != null && args.size() == n ? args : null;
++    }
++
++    /** The store of a JavaArrayStore value, the FortressArrayStore that FJavaArrayStore holds. */
++    private void ubStoreOf(Expr obj) {
++        obj.accept(this);
++        mv.visitTypeInsn(CHECKCAST, UB_FSTORE);
++        mv.visitMethodInsn(INVOKEVIRTUAL, UB_FSTORE, "getValue", "()L" + UB_STORE + ";");
++    }
++
++    private boolean ubStoreRead(MethodInvocation x) {
++        List<Expr> args = ubStoreArgs(x, "getRR64", 1);
++        if (args == null) return false;
++        addLineNumberInfo(x);
++        ubStoreOf(x.getObj());
++        ubEmit(args.get(0), UB_I);
++        mv.visitMethodInsn(INVOKESTATIC, "com/sun/fortress/nativeHelpers/arrayOps", "getElementRR64",
++                           "(L" + UB_STORE + ";I)D");
++        ubTrace(x, "D getRR64");
++        return true;
++    }
++
++    /** getRR64 where an object is needed, and putRR64, whose double the rule leaves unboxed. */
++    private boolean ubStoreCall(MethodInvocation x) {
++        if (ubStoreRead(x)) {
++            VarCodeGen.PrimLocalVar.box(mv, true);
++            return true;
++        }
++        List<Expr> args = ubStoreArgs(x, "putRR64", 2);
++        if (args == null) return false;
++        addLineNumberInfo(x);
++        ubStoreOf(x.getObj());
++        ubEmit(args.get(0), UB_I);
++        ubEmit(args.get(1), UB_D);
++        mv.visitMethodInsn(INVOKESTATIC, "com/sun/fortress/nativeHelpers/arrayOps", "putElementRR64",
++                           "(L" + UB_STORE + ";ID)V");
++        pushVoid();
++        ubTrace(x, "D putRR64");
++        return true;
++    }
++
++    /** A local of static type RR64 (G) or ZZ32 (in Z's entries) in a slot of its own. */
++    private boolean ubLocalVarDecl(LocalVarDecl d) {
++        List<LValue> lhs = d.getLhs();
++        if (lhs.size() != 1 || d.getRhs().isNone()) return false;
++        LValue v = lhs.get(0);
++        if (v.getIdType().isNone()) return false;
++        Type ty = (Type) v.getIdType().unwrap();
++        int kind = ubKindOf(ty);
++        if (kind == UB_NO || !ubOn(kind)) return false;
++        if (v.isMutable() && !UB_M) return false;
++        Expr rhs = d.getRhs().unwrap();
++        if (ubExprKind(rhs) != kind || pa.worthParallelizing(rhs)) return false;
++        boolean[] uses = mutableLocalUses(v.getName(), d.getBody());
++        if (uses[0] || (v.isMutable() && uses[1])) return false;
++        VarCodeGen.PrimLocalVar pv = new VarCodeGen.PrimLocalVar(v.getName(), ty, this, kind == UB_D);
++        ubEmit(rhs, kind);
++        pv.assignPrim(mv);
++        ubTrace(d, (kind == UB_D ? "D " : "I ") + (v.isMutable() ? "mutable " : "") + "local " + v.getName().getText());
++        CodeGen cg = new CodeGen(this);
++        cg.addLocalVar(pv);
++        cg.doStatements(d.getBody().getExprs());
++        pv.outOfScope(mv);
++        return true;
++    }
++
++    /** Z: the base name of a local function's closure class, and its unboxed entry where it gets one. */
++    private String ubPlanLocalFunction(FnDecl f, LetFn letFn) {
++        String base = NamingCzar.gensymArrowClassName(Naming.deDot(thisApi().getText()), f.getInfo().getSpan(),
++                                                      closureClassNames);
++        List<Param> params = f.getHeader().getParams();
++        if (params.isEmpty() || (params.size() == 1 && params.get(0).getIdType().isSome() &&
++                                 params.get(0).getIdType().unwrap() instanceof TupleType)) return base;
++        boolean[] intParam = new boolean[params.size()];
++        boolean any = false;
++        for (int i = 0; i < params.size(); i++) {
++            Param p = params.get(i);
++            if (p.getIdType().isNone() || p.getVarargsType().isSome()) return base;
++            intParam[i] = ubKindOf((Type) p.getIdType().unwrap()) == UB_I;
++            any |= intParam[i];
++        }
++        if (!any) return base;
++        String name = f.getUnambiguousName().getText();
++        List<Node> scopes = new ArrayList<Node>();
++        scopes.add(letFn.getBody());
++        for (FnDecl g : letFn.getFns()) scopes.add(g.getBody().unwrap());
++        if (!ubOnlyCalled(name, scopes)) return base;
++        BASet<VarType> fvts = new BASet<VarType>(NodeComparator.varTypeComparer);
++        BASet<VarType> declared = fvt.freeVarTypes(f);
++        if (declared != null) fvts.addAll(declared);
++        getFreeVars(f.getBody().unwrap(), fvts);
++        String className = base + (fvts.size() > 0 ? Useful.listInDelimiters(Naming.LEFT_OXFORD, fvts, Naming.RIGHT_OXFORD) : "");
++        Type rt = f.getHeader().getReturnType().unwrap();
++        String applyDesc = NamingCzar.jvmSignatureFor(params, NamingCzar.jvmBoxedTypeDesc(rt, thisApi()), thisApi());
++        org.objectweb.asm.Type[] ats = org.objectweb.asm.Type.getArgumentTypes(applyDesc);
++        if (ats.length != params.size()) return base;
++        StringBuilder sb = new StringBuilder("(");
++        for (int i = 0; i < ats.length; i++) sb.append(intParam[i] ? "I" : ats[i].getDescriptor());
++        sb.append(")").append(org.objectweb.asm.Type.getReturnType(applyDesc).getDescriptor());
++        String zdesc = sb.toString();
++        if (zdesc.indexOf(Naming.LEFT_OXFORD) >= 0) return base;   // a descriptor that names a static parameter
++        for (VarType v : fvts) if (zdesc.contains("L" + v.getName().getText() + ";")) return base;
++        String iface = packageAndClassName + "$ZZ32Entry$" + Integer.toHexString(zdesc.hashCode());
++        if (ubIfaces.add(iface)) {
++            CodeGenClassWriter icw = new CodeGenClassWriter(ClassWriter.COMPUTE_FRAMES, cw);
++            icw.visit(InstantiatingClassloader.JVM_BYTECODE_VERSION, ACC_PUBLIC | ACC_ABSTRACT | ACC_INTERFACE,
++                      iface, null, NamingCzar.internalObject, new String[0]);
++            icw.visitMethod(ACC_PUBLIC | ACC_ABSTRACT, UB_APPLY_Z, zdesc, null, null).visitEnd();
++            icw.dumpClass(iface);
++        }
++        ubLocalFns.put(name, new UbLocalFn(className, zdesc, iface, intParam));
++        ubTrace(f, "Z local function " + name + " entry " + sb);
++        return base;
++    }
++
++    /** Whether every reference to the local function name in the scopes is the function of a call. */
++    private static boolean ubOnlyCalled(final String name, List<Node> scopes) {
++        final boolean[] bad = new boolean[1];
++        com.sun.fortress.nodes.NodeDepthFirstVisitor_void v = new com.sun.fortress.nodes.NodeDepthFirstVisitor_void() {
++            private boolean names(FnRef r) {
++                for (IdOrOp n : r.getNames()) if (n.getText().equals(name)) return true;
++                return false;
++            }
++            @Override public void for_RewriteFnApp(_RewriteFnApp a) {
++                if (a.getFunction() instanceof FnRef && names((FnRef) a.getFunction()) &&
++                    ((FnRef) a.getFunction()).getStaticArgs().isEmpty() && ubArgs(a.getArgument()) != null) {
++                    a.getArgument().accept(this);
++                    return;
++                }
++                super.for_RewriteFnApp(a);
++            }
++            @Override public void forFnRef(FnRef r) {
++                if (names(r)) bad[0] = true;
++                super.forFnRef(r);
++            }
++            @Override public void forVarRef(VarRef r) {
++                if (r.getVarId().getText().equals(name)) bad[0] = true;
++                super.forVarRef(r);
++            }
++        };
++        for (Node s : scopes) s.accept(v);
++        return !bad[0];
++    }
++
++    /** Z: the closure's two entries: the body, with its ZZ32 parameters ints; and the arrow's apply,
++     *  which opens their boxes and calls it. */
++    private void ubLocalFunctionEntries(UbLocalFn z, List<Param> params, Expr body, Type rt, String applyDesc) {
++        mv = cw.visitCGMethod(ACC_PUBLIC, UB_APPLY_Z, z.desc, null, null);
++        mv.visitCode();
++        mv.reserveSlot0();
++        for (int i = 0; i < params.size(); i++) {
++            Param p = params.get(i);
++            if (z.intParam[i]) addLocalVar(new VarCodeGen.PrimLocalVar(p.getName(), (Type) p.getIdType().unwrap(), this, false));
++            else addParam(p);
++        }
++        ubIntRegion = true;
++        body.accept(this);
++        castToTypeBelow(body, rt);
++        methodReturnAndFinish();
++        ubIntRegion = false;
++        MethodVisitor bm = cw.visitMethod(ACC_PUBLIC, Naming.APPLY_METHOD, applyDesc, null, null);
++        bm.visitCode();
++        bm.visitVarInsn(ALOAD, 0);
++        org.objectweb.asm.Type[] ats = org.objectweb.asm.Type.getArgumentTypes(applyDesc);
++        for (int i = 0; i < ats.length; i++) {
++            bm.visitVarInsn(ALOAD, i + 1);
++            if (z.intParam[i]) VarCodeGen.PrimLocalVar.unbox(bm, false);
++        }
++        bm.visitMethodInsn(INVOKEVIRTUAL, z.className, UB_APPLY_Z, z.desc);
++        bm.visitInsn(ARETURN);
++        bm.visitMaxs(Naming.ignoredMaxsParameter, Naming.ignoredMaxsParameter);
++        bm.visitEnd();
++    }
++
++    /** Z: a call of a local function that has an unboxed entry. */
++    private boolean ubLocalFnCall(_RewriteFnApp x, FnRef fn, Expr arg) {
++        if (!UB_Z || localFunctionOrNull(fn) == null || fn.getNames().size() != 1) return false;
++        UbLocalFn z = ubLocalFns.get(fn.getNames().get(0).getText());
++        if (z == null) return false;
++        List<Expr> args = ubArgs(arg);
++        if (args == null || args.size() != z.intParam.length || pa.worthParallelizing(arg)) return false;
++        Type dt = ((ArrowType) fn.getInfo().getExprType().unwrap()).getDomain();
++        List<Type> dts = args.size() > 1 && dt instanceof TupleType ? ((TupleType) dt).getElements()
++                                                                     : Collections.singletonList(dt);
++        if (dts.size() != args.size()) return false;
++        addLineNumberInfo(x);
++        fn.accept(this);
++        mv.visitTypeInsn(CHECKCAST, z.iface);
++        for (int i = 0; i < args.size(); i++) {
++            if (z.intParam[i]) {
++                ubEmit(args.get(i), UB_I);
++            } else {
++                receiveAt(args.get(i), dts.get(i));
++                args.get(i).accept(this);
++                conditionallyCastParameter(args.get(i), dts.get(i));
++            }
++        }
++        mv.visitMethodInsn(INVOKEINTERFACE, z.iface, UB_APPLY_Z, z.desc, true);
++        ubTrace(x, "Z call " + fn.getNames().get(0).getText());
++        return true;
++    }
++
+     /** The class names given so far to the function expressions and local
+      *  functions of the component (NamingCzar.gensymArrowClassName), and to
+      *  the dispatch methods of its calls with a type assumption at some
+@@ -5948,6 +6428,7 @@
+ 
+     public void forLocalVarDecl(LocalVarDecl d) {
+         debug("forLocalVarDecl", d);
++        if (ubLocalVarDecl(d)) return;   // PROBE (perf-probes/unboxing-slice2)
+ 
+         List<LValue> lhs = d.getLhs();
+         int n = lhs.size();
+@@ -6994,6 +7475,7 @@
+         if (negated != null && negated != emittingNumeralSite &&
+             genericNumeralPlace(x, negated, x.getInfo().getExprType().unwrap()))
+             return;
++        if (ubOpExprBoxed(x)) return;   // PROBE (perf-probes/unboxing-slice2)
+         FunctionalRef op = x.getOp();
+         List<Expr> args = x.getArgs();
+ 
+@@ -8660,6 +9142,7 @@
+               " static args = ", x.getStaticArgs(),
+               " args = ", x.getArg(),
+               " overloading type = " + x.getOverloadingType());
++        if (ubStoreCall(x)) return;   // PROBE (perf-probes/unboxing-slice2)
+         IdOrOp method = x.getMethod();
+         Expr obj = x.getObj();
+         List<StaticArg> method_sargs = x.getStaticArgs();
+@@ -10224,6 +10707,7 @@
+         try {
+             Expr arg = x.getArgument();
+             Expr fn = x.getFunction();
++            if (fn instanceof FnRef && ubLocalFnCall(x, (FnRef) fn, arg)) return;   // PROBE (perf-probes/unboxing-slice2)
+             
+             // need to use closure if fn is generic and instantiating with a
+             // tuple type for the entire parameter list.
+diff -ruN a/ProjectFortress/src/com/sun/fortress/compiler/codegen/VarCodeGen.java b/ProjectFortress/src/com/sun/fortress/compiler/codegen/VarCodeGen.java
+--- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/VarCodeGen.java	2026-12-11 23:54:56.923475276 +0000
++++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/VarCodeGen.java	2026-12-11 23:57:38.065598867 +0000
+@@ -461,6 +461,65 @@
+             mv.visitTypeInsn(Opcodes.CHECKCAST, NamingCzar.jvmTypeDesc(fortressType, ifNone, false));
+     }
+ 
++    /**
++     * PROBE (perf-probes/unboxing-slice2): a local of static type RR64 or ZZ32, or a ZZ32 parameter of a
++     * local function's unboxed entry, that the code generator keeps in a double (two slots) or an int slot.
++     * A read where an object is needed makes a box; a write of an object opens it.
++     */
++    public static class PrimLocalVar extends VarCodeGen {
++        public final boolean isDouble;
++        private final int offset;
++        private final int hi;
++
++        public PrimLocalVar(IdOrOp name, Type fortressType, CodeGen cg, boolean isDouble) {
++            super(name, fortressType);
++            this.isDouble = isDouble;
++            this.offset = cg.mv.createCompilerLocal(name.getText(), isDouble ? "D" : "I");
++            this.hi = isDouble ? cg.mv.createCompilerLocal(name.getText() + "$hi", null) : -1;
++        }
++
++        public void pushPrim(CodeGenMethodVisitor mv) {
++            mv.visitVarInsn(isDouble ? Opcodes.DLOAD : Opcodes.ILOAD, offset);
++        }
++
++        public void assignPrim(CodeGenMethodVisitor mv) {
++            mv.visitVarInsn(isDouble ? Opcodes.DSTORE : Opcodes.ISTORE, offset);
++        }
++
++        public void pushValue(CodeGenMethodVisitor mv) {
++            pushPrim(mv);
++            box(mv, isDouble);
++        }
++
++        public void assignValue(CodeGenMethodVisitor mv) {
++            unbox(mv, isDouble);
++            assignPrim(mv);
++        }
++
++        public void outOfScope(CodeGenMethodVisitor mv) {
++            if (hi >= 0) mv.disposeCompilerLocal(hi);
++            mv.disposeCompilerLocal(offset);
++        }
++
++        static final String FRR64 = "com/sun/fortress/compiler/runtimeValues/FRR64";
++        static final String FZZ32 = "com/sun/fortress/compiler/runtimeValues/FZZ32";
++
++        public static void box(MethodVisitor mv, boolean isDouble) {
++            if (isDouble) mv.visitMethodInsn(Opcodes.INVOKESTATIC, FRR64, "make", "(D)L" + FRR64 + ";");
++            else mv.visitMethodInsn(Opcodes.INVOKESTATIC, FZZ32, "make", "(I)L" + FZZ32 + ";");
++        }
++
++        public static void unbox(MethodVisitor mv, boolean isDouble) {
++            String c = isDouble ? FRR64 : FZZ32;
++            mv.visitTypeInsn(Opcodes.CHECKCAST, c);
++            mv.visitMethodInsn(Opcodes.INVOKEVIRTUAL, c, "getValue", isDouble ? "()D" : "()I");
++        }
++
++        public String toString() {
++            return "VarCodeGen[PrimLocalVar] " + name + ":" + fortressType + (isDouble ? " in a double slot" : " in an int slot");
++        }
++    }
++
+     public static class LocalMutableVar extends VarCodeGen {
+         // LocalMutableVar's must be MutableFValues
+         int offset;

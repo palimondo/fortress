@@ -1,0 +1,146 @@
+# jfr-c5-base-t1.jfr: 5046 execution samples of 1 worker thread(s) over 16.5 s; 31091 MB of sampled allocation weight, 1880 MB/s
+# exact allocation of the 1 worker thread(s) (jdk.ThreadAllocationStatistics): 1796 MB/s over 16.1 s; 49200 MB allocated by them from their start to their last event
+## time by part (execution samples, leaf frame; lookup by the whole stack)
+lookup       1.3%  66
+stm          1.2%  62
+store       18.5%  931
+box         15.5%  780
+types        2.5%  127
+forkjoin    12.1%  612
+numbers      0.2%  8
+mulrec      34.1%  1722
+libclos      8.0%  404
+libobj       4.6%  234
+program      0.9%  47
+jdk          0.1%  4
+other        1.0%  49
+## inclusive shares of named operations (a sample counts for each operation on its stack)
+ 64.1%  the library matrix product (Matrix.mul, its local mm and mma: FortressLibrary.fss:3141-3193)
+ 14.0%  Adam (adam)
+  3.8%  the row lift (rows)
+  4.4%  a subarray assignment ([:] :=, Array's opr[r]:=)
+  0.1%  the loader of the weights and the corpus
+## allocation by part (bytes of sampled weight; box by the allocated class)
+lookup       0.3%  78 MB
+store        1.1%  349 MB
+box         59.9%  18625 MB
+forkjoin    27.9%  8675 MB
+libclos      1.1%  345 MB
+tuples       9.5%  2962 MB
+libobj       0.1%  27 MB
+program      0.1%  30 MB
+jdk          0.0%  2 MB
+## allocation by class (top 25)
+ 29.6%      9205 MB  box: fortress.FortressLibrary$ZZ32
+ 27.9%      8675 MB  tasks ($taskN)
+ 24.8%      7698 MB  box: fortress.FortressLibrary$RR64
+  9.5%      2962 MB  tuples
+  5.5%      1720 MB  box: fortress.FortressBuiltin$Boolean
+  1.0%       322 MB  java.lang.Object[]
+  0.6%       184 MB  closures ($=fn@...)
+  0.2%        68 MB  RangeInternals$CompactFullParScalarRange
+  0.2%        48 MB  RangeInternals$task6⟦☃⟧
+  0.1%        45 MB  RangeInternals$CompactFullSeqScalarRange
+  0.1%        30 MB  com.sun.fortress.compiler.runtimeValues.MutableFValue
+  0.1%        24 MB  byte[]
+  0.1%        19 MB  int[]
+  0.0%        13 MB  com.sun.fortress.compiler.runtimeValues.FortressArrayStore
+  0.0%        12 MB  java.util.regex.Pattern
+  0.0%        11 MB  fortress.FortressLibrary$\=Just⟦com\|sun\|fortress\|compiler\|runtimeValues\|FRR64⟧
+  0.0%         9 MB  NativeArray$\=PrimitiveArray⟦com\|sun\|fortress\|compiler\|runtimeValues\|FRR64,16⟧
+  0.0%         8 MB  fortress.FortressLibrary$\=__DefaultVector⟦com\|sun\|fortress\|compiler\|runtimeValues\|FRR64,16⟧
+  0.0%         6 MB  NativeArray$\=PrimitiveArray⟦com\|sun\|fortress\|compiler\|runtimeValues\|FRR64,256⟧
+  0.0%         4 MB  fortress.FortressLibrary$\=BigReduction⟦com\|sun\|fortress\|compiler\|runtimeValues\|FRR64,com\|sun\|fortress\|compiler\|runtimeValues\|FRR64⟧
+  0.0%         4 MB  java.util.regex.Pattern$GroupHead[]
+  0.0%         3 MB  java.lang.String
+  0.0%         3 MB  java.util.ArrayList
+  0.0%         3 MB  com.sun.fortress.compiler.runtimeValues.FJavaArrayStore
+  0.0%         2 MB  java.util.regex.Pattern$Start
+## boxes by site (RR64 and ZZ32 allocation samples; share of all sampled weight; class; site)
+class ZZ32  29.28%  arithmetic
+class RR64  24.02%  arithmetic
+class RR64   0.74%  other
+class ZZ32   0.32%  other
+site  ZZ32  15.866%  arithmetic    native.com.sun.fortress.nativeHelpers.simpleIntArith.intOverflowingAdd
+site  RR64  11.948%  arithmetic    native.com.sun.fortress.nativeHelpers.simpleDoubleArith.doubleMul
+site  RR64  10.229%  arithmetic    native.com.sun.fortress.nativeHelpers.simpleDoubleArith.doubleAdd
+site  ZZ32   7.590%  arithmetic    native.com.sun.fortress.nativeHelpers.simpleIntArith.intOverflowingSub
+site  ZZ32   5.607%  arithmetic    native.com.sun.fortress.nativeHelpers.simpleIntArith.intPartition
+site  RR64   0.994%  arithmetic    native.com.sun.fortress.nativeHelpers.simpleDoubleArith.doubleDiv
+site  RR64   0.530%  other         ArrayAlgebra$Select⟦⟧.get♙ line 41
+site  RR64   0.421%  arithmetic    native.com.sun.fortress.nativeHelpers.simpleDoubleArith.doubleSub
+site  RR64   0.214%  arithmetic    native.com.sun.fortress.nativeHelpers.simpleDoubleArith.doubleSQRT
+site  RR64   0.168%  other         ArrayAlgebra$\=fn@60\!113-61\!88⟦⟧.apply line 61
+site  ZZ32   0.151%  arithmetic    native.com.sun.fortress.nativeHelpers.simpleIntArith.intBitAnd
+site  RR64   0.151%  arithmetic    native.com.sun.fortress.nativeHelpers.simpleDoubleArith.doubleMax
+site  ZZ32   0.105%  other         ArrayAlgebra$\=fn@60\!113-61\!88⟦⟧.apply line 61
+site  ZZ32   0.053%  other         fortress.FortressLibrary$\=ReadableArray1⟦⟧$DefaultTraitMethods.zeroIndices line 2640
+site  RR64   0.049%  arithmetic    native.com.sun.fortress.nativeHelpers.simpleDoubleArith.doubleExp
+site  ZZ32   0.049%  other         fortress.FortressLibrary$\=Array2⟦⟧$DefaultTraitMethods.offset line 2951
+site  ZZ32   0.036%  arithmetic    native.com.sun.fortress.nativeHelpers.simpleIntArith.intBitNot
+site  ZZ32   0.026%  other         RangeInternals$\=fn@1345\!13-1355\!18⟦⟧.apply line 1352
+site  RR64   0.023%  other         MicroGpt$\=fn@40\!62-115⟦⟧.apply line 40
+site  ZZ32   0.020%  other         RangeInternals$\=fn@1362\!13-1376\!18.apply line 1372
+site  ZZ32   0.020%  other         fortress.FortressLibrary$\=Array2⟦⟧$DefaultTraitMethods.offset line 2950
+site  RR64   0.016%  arithmetic    native.com.sun.fortress.nativeHelpers.simpleDoubleArith.doubleNeg
+site  ZZ32   0.013%  arithmetic    native.com.sun.fortress.nativeHelpers.simpleIntArith.intWrappingSub
+site  ZZ32   0.010%  other         RangeInternals$\=fn@1345\!13-1355\!18⟦⟧.apply line 1354
+site  ZZ32   0.010%  other         RangeInternals.sized1Range line 1786
+site  RR64   0.010%  other         fortress.FortressLibrary⚙$\=additiveIdentity⟦⟧✉$✚Arrow⟦⟧.the_function line 3706
+site  ZZ32   0.010%  other         ArrayAlgebra$\=fn@96\!9-17⟦⟧.apply line 96
+site  ZZ32   0.007%  arithmetic    native.com.sun.fortress.nativeHelpers.simpleIntArith.intWrappingAdd
+site  ZZ32   0.007%  other         RangeInternals$\=fn@1345\!13-1355\!18⟦⟧.apply line 1353
+site  RR64   0.007%  other         ArrayAlgebra.signum line 24
+site  ZZ32   0.007%  arithmetic    native.com.sun.fortress.nativeHelpers.simpleIntArith.intBitXor
+## top leaf frames of each part (top 4 each)
+lookup       0.7%  java.util.Vector.indexOf
+lookup       0.1%  java.lang.StringLatin1.charAt
+lookup       0.1%  java.lang.String.replaceAll
+lookup       0.1%  com.sun.fortress.runtimeSystem.RTHelpers.loadClosureClass
+stm          0.9%  com.sun.fortress.runtimeSystem.BaseTask.getCurrentTask
+stm          0.2%  com.sun.fortress.runtimeSystem.BaseTask.inATransaction
+stm          0.0%  com.sun.fortress.compiler.runtimeValues.FortressArrayStore.transaction
+stm          0.0%  com.sun.fortress.runtimeSystem.BaseTask.getCurrentTransaction
+store       17.9%  native.com.sun.fortress.nativeHelpers.arrayOps.get
+store        0.4%  java.lang.invoke.VarHandleReferences$Array.compareAndSet
+store        0.1%  com.sun.fortress.nativeHelpers.arrayOps.make
+store        0.0%  NativeArray⚙$\=PrimitiveArray⟦com\|sun\|fortress\|compiler\|runtimeValues\|FRR64,1024⟧✉$\=✚Arrow⟦☃,NativeArray
+box          7.1%  fortress.FortressLibrary$ZZ32.make
+box          4.1%  fortress.FortressLibrary$RR64.make
+box          2.8%  com.sun.fortress.compiler.runtimeValues.FBoolean.<init>
+box          0.8%  com.sun.fortress.compiler.runtimeValues.FValue.<init>
+types        0.7%  \=AbstractArrow⟦Tuple⟦com\|sun\|fortress\|compiler\|runtimeValues\|FZZ32,com\|sun\|fortress\|compiler\|runtime
+types        0.2%  RangeInternals$CompactFullParScalarRange$RTTIc.lazyInit
+types        0.2%  fortress.FortressLibrary$Indexed$RTTIc.lazyInit
+types        0.2%  com.sun.fortress.compiler.runtimeValues.RTTI.runtimeSupertypeOf
+forkjoin     7.0%  fortress.FortressLibrary$task3.compute
+forkjoin     2.3%  com.sun.fortress.runtimeSystem.BaseTask.joinOrRun
+forkjoin     1.5%  fortress.FortressLibrary$task2.compute
+forkjoin     0.5%  fortress.FortressLibrary$task5.compute
+numbers      0.1%  native.com.sun.fortress.nativeHelpers.simpleIntArith.intOverflowingAdd
+numbers      0.0%  com.sun.fortress.nativeHelpers.simpleIntArith.intOverflowingAdd
+numbers      0.0%  fortress.FortressLibrary$ZZ32.\^☞0
+numbers      0.0%  com.sun.fortress.nativeHelpers.simpleIntArith.intOverflowingMul
+mulrec      10.7%  FortressLibrary$\=fn@3144\!9-3169\!14⟦com\|sun\|fortress\|compiler\|runtimeValues\|FRR64,b0,b1,16,16,64⟧.apply
+mulrec       6.6%  FortressLibrary$\=fn@3144\!9-3169\!14⟦com\|sun\|fortress\|compiler\|runtimeValues\|FRR64,b0,b1,16,16,16⟧.apply
+mulrec       6.3%  FortressLibrary$\=fn@3144\!9-3169\!14⟦com\|sun\|fortress\|compiler\|runtimeValues\|FRR64,b0,b1,16,64,16⟧.apply
+mulrec       3.5%  FortressLibrary$\=fn@3144\!9-3169\!14⟦com\|sun\|fortress\|compiler\|runtimeValues\|FRR64,b0,b1,64,16,16⟧.apply
+libclos      1.7%  FortressLibrary$\=fn@2743\!33-63⟦com\|sun\|fortress\|compiler\|runtimeValues\|FRR64,com\|sun\|fortress\|compil
+libclos      1.2%  RangeInternals⚙$\=CompactFullSeqScalarRange☝generate⟦RangeInternals\%CompactFullSeqScalarRange,☃⟧✉$\=✚Arrow⟦Tu
+libclos      1.0%  FortressLibrary$\=fn@2811\!67-79⟦com\|sun\|fortress\|compiler\|runtimeValues\|FRR64⟧.apply
+libclos      0.8%  RangeInternals$CompactFullSeqScalarRange.loop♙
+libobj       3.0%  fortress.FortressLibrary$\=TransposedMatrix⟦com\|sun\|fortress\|compiler\|runtimeValues\|FRR64,16,16⟧.get♙
+libobj       0.1%  fortress.FortressLibrary⚙$\=Matrix☝mul⟦fortress\|FortressLibrary\%Matrix⟦com\|sun\|fortress\|compiler\|runtime
+libobj       0.1%  fortress.FortressLibrary$\=Matrix⟦com\|sun\|fortress\|compiler\|runtimeValues\|FRR64,16,16⟧$DefaultTraitMethod
+libobj       0.1%  fortress.FortressLibrary$\=Array2⟦com\|sun\|fortress\|compiler\|runtimeValues\|FRR64,0,64,0,4⟧$DefaultTraitMet
+program      0.3%  ArrayAlgebra$\=fn@16\!90-103⟦16⟧.apply
+program      0.1%  MicroGpt⚙$\=Gpt☝step⟦MicroGpt\%Gpt⟦16,16,4,4,27⟧,1,4192,16,16,4,4,27⟧✉$\=✚Arrow⟦Tuple⟦☝,fortress\|FortressLibr
+program      0.1%  ArrayAlgebra$\=fn@60\!113-61\!88⟦4,16,4,16⟧.apply
+program      0.1%  ArrayAlgebra$\=fn@61\!30-43⟦4,16,4,16⟧.apply
+jdk          0.0%  sun.nio.cs.StreamEncoder.implWrite
+jdk          0.0%  jdk.jfr.internal.event.EventConfiguration.shouldThrottleCommit
+jdk          0.0%  java.lang.System$Out.write
+jdk          0.0%  java.lang.System$1.uncheckedEncodeASCII
+other        0.8%  \=ConcreteTuple⟦com\|sun\|fortress\|compiler\|runtimeValues\|FZZ32,com\|sun\|fortress\|compiler\|runtimeValues
+other        0.2%  com.sun.fortress.runtimeSystem.BAlongTreeNode.getObject
+other        0.0%  \=ConcreteTuple⟦ArrayAlgebra\%Select⟦16,27⟧,ArrayAlgebra\%Select⟦16,16⟧,ArrayAlgebra\%Select⟦16,27⟧,fortress\|
