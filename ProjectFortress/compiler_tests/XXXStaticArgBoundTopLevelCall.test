@@ -1,0 +1,5 @@
+# A static argument written at a top-level call that breaks its parameter's bound is refused.
+tests=StaticArgBoundTopLevelCall
+compile
+compile_err_contains=Wrong number or kind of static arguments for function: n
+compile_err_WIcontains=File StaticArgBoundTopLevelCall.fss has 1 error.

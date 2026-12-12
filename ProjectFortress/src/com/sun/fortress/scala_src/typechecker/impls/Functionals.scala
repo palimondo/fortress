@@ -2265,7 +2265,7 @@ trait Functionals { self: STypeChecker with Common =>
         case ov@SOverloading(_, _, _, Some(ty), _) if sargs.isEmpty => Some(ov)
 
         case SOverloading(info, name, origName, Some(ty), schema) =>
-          staticInstantiation(sargs, ty).map { t =>
+          staticInstantiation(sargs, ty, checkBounds = true).map { t =>
             SOverloading(info, name, origName, Some(t.asInstanceOf[ArrowType]), schema)
           }
 

@@ -679,6 +679,9 @@ object STypesUtil {
    *     static params. Should always be given as a named arg. Default is false.
    * @param applyUnlifted If true, the static args should instantiate unlifted
    *     static params. Should always be given as a named arg. Default is true.
+   * @param checkBounds If true, the static args are those written at a call,
+   *     and each type arg must meet its param's bounds (staticArgsMeetBounds).
+   *     Should always be given as a named arg. Default is false.
    * @return An option of a type identical to body but with every occurrence of
    *         one of its declared static parameters replaced by corresponding
    *         static args. If None, then the instantiation failed.
@@ -688,7 +691,8 @@ object STypesUtil {
   def staticInstantiation(sargs: List[StaticArg],
     body: Type,
     applyLifted: Boolean = false,
-    applyUnlifted: Boolean = true)(implicit analyzer: TypeAnalyzer): Option[Type] = {
+    applyUnlifted: Boolean = true,
+    checkBounds: Boolean = false)(implicit analyzer: TypeAnalyzer): Option[Type] = {
 
     val sparams = getStaticParams(body)
     val sparamsAndSargs = sparams.filter { s =>
@@ -698,6 +702,7 @@ object STypesUtil {
     // Need to add a check to ensure if aliased is true all the args have names
     if (sparamsAndSargs.size != sargs.size) return None
     if (!staticArgsMatchStaticParams(sparamsAndSargs)) return None
+    if (checkBounds && !staticArgsMeetBounds(sparamsAndSargs, sparams)) return None
 
     // Clear the static params.
 
@@ -876,6 +881,47 @@ object STypesUtil {
     sparamsAndSargs.forall(argMatchesParam)
   }
   
+  /**
+   * Whether each type arg of sparamsAndSargs is a subtype of each upper bound
+   * of its param and a supertype of each lower bound, the paired params taking
+   * their args in the bounds, as staticArgsMatchStaticParamsForApp checks a
+   * dotted call's written static args; a function's where clause constraint on
+   * its own param is one of the param's upper bounds in its arrow. A bound
+   * that names a param of sparams with no arg here, a lifted param or a where
+   * clause's variable, is left to the inference that fixes that param.
+   */
+  def staticArgsMeetBounds(sparamsAndSargs: List[(StaticParam, StaticArg)],
+                           sparams: List[StaticParam])(implicit analyzer: TypeAnalyzer): Boolean = {
+    val paired = sparamsAndSargs.map(_._1.getName.getText).toSet
+    val unfixed = sparams.map(_.getName.getText).filterNot(paired).toSet
+    def namesUnfixed(b: Type): Boolean = {
+      var found = false
+      object names extends Walker {
+        override def walk(x: Any): Any = x match {
+          case t: VarType => if (unfixed(t.getName.getText)) found = true; t
+          case r: IntRef => if (unfixed(r.getName.getText)) found = true; r
+          case r: BoolRef => if (unfixed(r.getName.getText)) found = true; r
+          case r: DimRef => if (unfixed(r.getName.getText)) found = true; r
+          case r: UnitRef => if (unfixed(r.getName.getText)) found = true; r
+          case _ => super.walk(x)
+        }
+      }
+      names(b)
+      found
+    }
+    val replacer = new StaticTypeReplacer(toJavaList(sparamsAndSargs.map(_._1)),
+                                          toJavaList(sparamsAndSargs.map(_._2)))
+    sparamsAndSargs.forall {
+      case (param, arg: TypeArg) if param.getKind.isInstanceOf[KindType] =>
+        val typ = arg.getTypeArg
+        toListFromImmutable(param.getExtendsClause).forall(b =>
+          namesUnfixed(b) || isSubtype(typ, replacer.replaceIn(b))) &&
+        toListFromImmutable(param.getDominatesClause).forall(b =>
+          namesUnfixed(b) || isSubtype(replacer.replaceIn(b), typ))
+      case _ => true
+    }
+  }
+
   /** Same as the other overloading but checks two explicit lists. */
   def staticArgsMatchStaticParams(sargs: List[StaticArg],
     sparams: List[StaticParam])(implicit analyzer: TypeAnalyzer): Boolean =
