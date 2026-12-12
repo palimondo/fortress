@@ -7,16 +7,16 @@
 <style>
 :root {
   --bg: #f6f7f6; --surface: #ffffff; --fg: #1d2421; --muted: #5b6661; --rule: #d8dedb;
-  --accent: #1f6f5c; --code-bg: #eef1ef; --note-bg: #fbf4e4; --note-rule: #d9b45c;
+  --accent: #1f6f5c; --code-bg: #eef1ef; --note-bg: #fbf4e4; --note-rule: #d9b45c; --viz-1: #257de0; --viz-2: #f47230;
   --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg: #141917; --surface: #1b211f; --fg: #e3e8e5; --muted: #9aa6a0; --rule: #2d3632;
-  --accent: #6cc4a8; --code-bg: #222a27; --note-bg: #2a2518; --note-rule: #8a7333; color-scheme: dark } }
+  --accent: #6cc4a8; --code-bg: #222a27; --note-bg: #2a2518; --note-rule: #8a7333; --viz-1: #338ced; --viz-2: #e76624; color-scheme: dark } }
 :root[data-theme="dark"] {
   --bg: #141917; --surface: #1b211f; --fg: #e3e8e5; --muted: #9aa6a0; --rule: #2d3632;
-  --accent: #6cc4a8; --code-bg: #222a27; --note-bg: #2a2518; --note-rule: #8a7333; color-scheme: dark }
+  --accent: #6cc4a8; --code-bg: #222a27; --note-bg: #2a2518; --note-rule: #8a7333; --viz-1: #338ced; --viz-2: #e76624; color-scheme: dark }
 body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.55; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 64px; }
 .page { max-width: 46rem; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
 h1 { font-size: 1.9rem; line-height: 1.2; margin: 0; text-wrap: balance; }
@@ -84,6 +84,24 @@ li > pre { margin: .35rem 0 .5rem; }
 .fig .gl { fill: none; stroke: var(--rule); stroke-width: .8; }
 .fig .gb { fill: none; stroke: var(--muted); stroke-width: 1; }
 .fig .zl { fill: none; stroke: var(--muted); stroke-width: .8; stroke-dasharray: 3 2; }
+figure.fig.p3 svg { -webkit-user-select: none; user-select: none; }
+.fig .t4 { fill: var(--fg); font-family: var(--body); font-size: 11.5px; }
+.fig .t3f { fill: var(--fg); font-family: var(--body); font-size: 11px; }
+.fig .tc { fill: var(--fg); font-family: var(--mono); font-size: 10.5px; }
+.fig .tv { fill: var(--fg); font-family: var(--mono); font-size: 10px; }
+.fig .halo { paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; }
+.fig .s1 { fill: var(--viz-1); }
+.fig .s2 { fill: var(--viz-2); }
+.fig .s1w { fill: var(--viz-1); opacity: .35; }
+.fig .inf { fill: none; stroke: var(--viz-1); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.fig .band { fill: var(--accent); opacity: .16; }
+.fig .grid { fill: none; stroke: var(--rule); stroke-width: 1; }
+.fig .base { fill: none; stroke: var(--muted); stroke-width: 1; }
+.fig .ref { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.fig .arm { fill: none; stroke: var(--muted); stroke-width: 1.2; }
+.fig .ahm { fill: var(--muted); }
+.fig .cell { fill: var(--surface); stroke: var(--muted); stroke-width: 1; }
+.fig .wn { fill: var(--note-bg); stroke: var(--note-rule); stroke-width: 1.5; }
 </style>
 
 <div class="page">
@@ -1213,6 +1231,57 @@ res.put((p,q), s)</code></pre>
 <li>The other five forks follow from A and B: the store’s semantics, walk’s store, their order, their timing, and the views. A view is an object of a program’s own code that reads part of another array as a matrix, as C4 reads its weights out of one long vector (fork 7). The element width, <code>RR64</code> or <code>RR32</code>, stays apart. Every probe ran at <code>RR64</code>.</li>
 </ul>
 
+<figure class="fig p3">
+<svg viewBox="0 0 372 260" role="img" aria-labelledby="figM-t figM-d" xmlns="http://www.w3.org/2000/svg">
+<title id="figM-t">A boxed RR64 array beside a double[]</title>
+<desc id="figM-d">Top: the store of the 2 by 2 matrix q today, an Object array of four references. Each reference points to its own RR64 box, an object of class FRR64 with a header and one double: 1.0, 2.0, 3.0 and 4.0. A box takes 24 bytes. Bottom: decision A, the same four numbers side by side in one double array, 8 bytes each, with no object around a number.</desc>
+<defs><marker id="figM-ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L8,4 L0,8 z"/></marker></defs>
+<text class="t1" x="6" y="14">Today: an Object[] of references to boxes</text>
+<text class="t2" x="6" y="30">Object[4]: the store of q</text>
+<rect class="cell" x="6" y="38" width="90" height="24"/>
+<circle class="ah" cx="51" cy="50" r="3"/>
+<path class="ar" d="M51,50 V88" marker-end="url(#figM-ah)"/>
+<rect class="bx" x="9" y="90" width="84" height="30" rx="4"/>
+<path class="gb" d="M55,90 V120"/>
+<text class="t2" x="32" y="109" text-anchor="middle">header</text>
+<text class="tc" x="74" y="109" text-anchor="middle">1.0</text>
+<rect class="cell" x="96" y="38" width="90" height="24"/>
+<circle class="ah" cx="141" cy="50" r="3"/>
+<path class="ar" d="M141,50 V88" marker-end="url(#figM-ah)"/>
+<rect class="bx" x="99" y="90" width="84" height="30" rx="4"/>
+<path class="gb" d="M145,90 V120"/>
+<text class="t2" x="122" y="109" text-anchor="middle">header</text>
+<text class="tc" x="164" y="109" text-anchor="middle">2.0</text>
+<rect class="cell" x="186" y="38" width="90" height="24"/>
+<circle class="ah" cx="231" cy="50" r="3"/>
+<path class="ar" d="M231,50 V88" marker-end="url(#figM-ah)"/>
+<rect class="bx" x="189" y="90" width="84" height="30" rx="4"/>
+<path class="gb" d="M235,90 V120"/>
+<text class="t2" x="212" y="109" text-anchor="middle">header</text>
+<text class="tc" x="254" y="109" text-anchor="middle">3.0</text>
+<rect class="cell" x="276" y="38" width="90" height="24"/>
+<circle class="ah" cx="321" cy="50" r="3"/>
+<path class="ar" d="M321,50 V88" marker-end="url(#figM-ah)"/>
+<rect class="bx" x="279" y="90" width="84" height="30" rx="4"/>
+<path class="gb" d="M325,90 V120"/>
+<text class="t2" x="302" y="109" text-anchor="middle">header</text>
+<text class="tc" x="344" y="109" text-anchor="middle">4.0</text>
+<text class="t3" x="6" y="138">4 RR64 boxes, objects of class FRR64:</text>
+<text class="t3" x="6" y="152">a header and one double, 24 bytes each</text>
+<text class="t1" x="6" y="186">Decision A: one double[] of the numbers</text>
+<text class="t2" x="6" y="202">double[4]: the store of q</text>
+<rect class="hl" x="6" y="210" width="90" height="24"/>
+<text class="tc" x="51" y="226" text-anchor="middle">1.0</text>
+<rect class="hl" x="96" y="210" width="90" height="24"/>
+<text class="tc" x="141" y="226" text-anchor="middle">2.0</text>
+<rect class="hl" x="186" y="210" width="90" height="24"/>
+<text class="tc" x="231" y="226" text-anchor="middle">3.0</text>
+<rect class="hl" x="276" y="210" width="90" height="24"/>
+<text class="tc" x="321" y="226" text-anchor="middle">4.0</text>
+<text class="t3" x="6" y="252">8 bytes each, and no object around a number</text>
+</svg>
+<figcaption>The four elements of the matrix <code>q</code> in today’s store, an <code>Object[]</code> of references to four boxes, and in a <code>double[]</code>, where the numbers lie side by side.</figcaption>
+</figure>
 <h3>The four probes, and the floor</h3>
 <p>On 11 December you chose to measure before deciding. Four probes ran on C4’s and C5’s compiled step:</p>
 <ul>
@@ -1239,8 +1308,120 @@ res.put((p,q), s)</code></pre>
 <li>Where F1’s step goes, by slice 3’s profile at one thread: the product 55 to 66 % of the samples, with all the work below it. By the innermost frame, the store takes 23 to 30 %, and box construction 19 to 29 %.</li>
 </ul>
 
+<figure class="fig p3">
+<svg viewBox="0 0 372 522" role="img" aria-labelledby="figS-t figS-d" xmlns="http://www.w3.org/2000/svg">
+<title id="figS-t">Where F1’s compiled step goes, at one thread</title>
+<desc id="figS-d">Bars for C4 and C5, as shares of the step’s execution samples in slice 3’s profile of the floor F1. By operation, with all the work below it: the matrix product 66.2 and 54.7 percent, Adam 13.0 and 17.2, the row lift 7.5 and 5.1. By the innermost frame: the store’s own code 29.7 and 23.3 percent, making boxes 19.3 and 29.1, the product’s own closures 23.4 and 18.5, other library objects 9.5 and 9.1, other library closures 7.6 and 11.6, and tasks, lookups and transaction checks together 2.2 and 1.1.</desc>
+
+<rect class="s1" x="6" y="5" width="10" height="10" rx="2"/>
+<text class="t3" x="21" y="14">C4</text>
+<rect class="s2" x="49.1" y="5" width="10" height="10" rx="2"/>
+<text class="t3" x="64.1" y="14">C5</text>
+<text class="t3" x="366" y="14" text-anchor="end">% of the step’s samples</text>
+<path class="base" d="M8,22 V498"/>
+<text class="t2" x="8" y="514" text-anchor="start">0</text>
+<path class="grid" d="M90,22 V498"/>
+<text class="t2" x="90" y="514" text-anchor="middle">20 %</text>
+<path class="grid" d="M172,22 V498"/>
+<text class="t2" x="172" y="514" text-anchor="middle">40 %</text>
+<path class="grid" d="M254,22 V498"/>
+<text class="t2" x="254" y="514" text-anchor="middle">60 %</text>
+<text class="t1 halo" x="6" y="38">By operation, with all the work below it</text>
+<text class="t4 halo" x="6" y="57">The matrix product</text>
+<path class="s1" d="M8.0,63 H276.4 A3,3 0 0 1 279.4,66 V68 A3,3 0 0 1 276.4,71 H8.0 Z"><title>The matrix product, C4: 66.2 % of the samples</title></path>
+<text class="tv halo" x="284.42" y="71">66.2</text>
+<path class="s2" d="M8.0,75 H229.3 A3,3 0 0 1 232.3,78 V80 A3,3 0 0 1 229.3,83 H8.0 Z"><title>The matrix product, C5: 54.7 % of the samples</title></path>
+<text class="tv halo" x="237.27" y="83">54.7</text>
+<text class="t4 halo" x="6" y="103">Adam</text>
+<path class="s1" d="M8.0,109 H58.3 A3,3 0 0 1 61.3,112 V114 A3,3 0 0 1 58.3,117 H8.0 Z"><title>Adam, C4: 13.0 % of the samples</title></path>
+<text class="tv halo" x="66.3" y="117">13.0</text>
+<path class="s2" d="M8.0,121 H75.5 A3,3 0 0 1 78.5,124 V126 A3,3 0 0 1 75.5,129 H8.0 Z"><title>Adam, C5: 17.2 % of the samples</title></path>
+<text class="tv halo" x="83.52" y="129">17.2</text>
+<text class="t4 halo" x="6" y="149">The row lift</text>
+<path class="s1" d="M8.0,155 H35.8 A3,3 0 0 1 38.8,158 V160 A3,3 0 0 1 35.8,163 H8.0 Z"><title>The row lift, C4: 7.5 % of the samples</title></path>
+<text class="tv halo" x="43.75" y="163">7.5</text>
+<path class="s2" d="M8.0,167 H25.9 A3,3 0 0 1 28.9,170 V172 A3,3 0 0 1 25.9,175 H8.0 Z"><title>The row lift, C5: 5.1 % of the samples</title></path>
+<text class="tv halo" x="33.91" y="175">5.1</text>
+<text class="t1 halo" x="6" y="204">By the innermost frame</text>
+<text class="t4 halo" x="6" y="223">The store’s own code</text>
+<path class="s1" d="M8.0,229 H126.8 A3,3 0 0 1 129.8,232 V234 A3,3 0 0 1 126.8,237 H8.0 Z"><title>The store’s own code, C4: 29.7 % of the samples</title></path>
+<text class="tv halo" x="134.77" y="237">29.7</text>
+<path class="s2" d="M8.0,241 H100.5 A3,3 0 0 1 103.5,244 V246 A3,3 0 0 1 100.5,249 H8.0 Z"><title>The store’s own code, C5: 23.3 % of the samples</title></path>
+<text class="tv halo" x="108.53" y="249">23.3</text>
+<text class="t4 halo" x="6" y="269">Making boxes</text>
+<path class="s1" d="M8.0,275 H84.1 A3,3 0 0 1 87.1,278 V280 A3,3 0 0 1 84.1,283 H8.0 Z"><title>Making boxes, C4: 19.3 % of the samples</title></path>
+<text class="tv halo" x="92.13" y="283">19.3</text>
+<path class="s2" d="M8.0,287 H124.3 A3,3 0 0 1 127.3,290 V292 A3,3 0 0 1 124.3,295 H8.0 Z"><title>Making boxes, C5: 29.1 % of the samples</title></path>
+<text class="tv halo" x="132.31" y="295">29.1</text>
+<text class="t4 halo" x="6" y="315">The product’s own closures</text>
+<path class="s1" d="M8.0,321 H100.9 A3,3 0 0 1 103.9,324 V326 A3,3 0 0 1 100.9,329 H8.0 Z"><title>The product’s own closures, C4: 23.4 % of the samples</title></path>
+<text class="tv halo" x="108.94" y="329">23.4</text>
+<path class="s2" d="M8.0,333 H80.8 A3,3 0 0 1 83.8,336 V338 A3,3 0 0 1 80.8,341 H8.0 Z"><title>The product’s own closures, C5: 18.5 % of the samples</title></path>
+<text class="tv halo" x="88.85" y="341">18.5</text>
+<text class="t4 halo" x="6" y="361">Other library objects</text>
+<path class="s1" d="M8.0,367 H43.9 A3,3 0 0 1 46.9,370 V372 A3,3 0 0 1 43.9,375 H8.0 Z"><title>Other library objects, C4: 9.5 % of the samples</title></path>
+<text class="tv halo" x="51.95" y="375">9.5</text>
+<path class="s2" d="M8.0,379 H42.3 A3,3 0 0 1 45.3,382 V384 A3,3 0 0 1 42.3,387 H8.0 Z"><title>Other library objects, C5: 9.1 % of the samples</title></path>
+<text class="tv halo" x="50.31" y="387">9.1</text>
+<text class="t4 halo" x="6" y="407">Other library closures</text>
+<path class="s1" d="M8.0,413 H36.2 A3,3 0 0 1 39.2,416 V418 A3,3 0 0 1 36.2,421 H8.0 Z"><title>Other library closures, C4: 7.6 % of the samples</title></path>
+<text class="tv halo" x="44.16" y="421">7.6</text>
+<path class="s2" d="M8.0,425 H52.6 A3,3 0 0 1 55.6,428 V430 A3,3 0 0 1 52.6,433 H8.0 Z"><title>Other library closures, C5: 11.6 % of the samples</title></path>
+<text class="tv halo" x="60.56" y="433">11.6</text>
+<text class="t4 halo" x="6" y="453">Tasks, lookups and transaction checks</text>
+<path class="s1" d="M8.0,459 H14.0 A3,3 0 0 1 17.0,462 V464 A3,3 0 0 1 14.0,467 H8.0 Z"><title>Tasks, lookups and transaction checks, C4: 2.2 % of the samples</title></path>
+<text class="tv halo" x="22.02" y="467">2.2</text>
+<path class="s2" d="M8.0,471 H10.3 A2.255,2.255 0 0 1 12.5,473.255 V476.745 A2.255,2.255 0 0 1 10.3,479 H8.0 Z"><title>Tasks, lookups and transaction checks, C5: 1.1 % of the samples</title></path>
+<text class="tv halo" x="17.51" y="479">1.1</text>
+</svg>
+<figcaption>Where the step of the floor F1 goes at one thread, as shares of the samples in slice 3’s profile: the matrix product takes more than half, and the store, the boxes and the product’s own closures are the three largest parts.</figcaption>
+</figure>
 <h3>Why a store alone buys nothing</h3>
 <p>A <code>double[]</code> store holds bare numbers. But the code that reads an element still takes an object: the method’s descriptor, its JVM type, names <code>FRR64</code>, the box class. So each read from a <code>double[]</code> store makes a new box, a read box. The <code>Object[]</code> store made each box once, at the write. The <code>double[]</code> store makes one at every read.</p>
+<figure class="fig p3">
+<svg viewBox="0 0 372 262" role="img" aria-labelledby="figR-t figR-d" xmlns="http://www.w3.org/2000/svg">
+<title id="figR-t">One read of an element, from each store</title>
+<desc id="figR-d">Top: today’s Object array store. The leaf calls get, PrimitiveArray’s get calls the store’s get, and the store answers the box that the write put there: no new object. Bottom: a double array store with no decision B. The same calls, but get still answers an FRR64, so the store makes a new box from the double at every read. In the store probe the RR64 boxes rose from 12.7 to 29.3 megabytes a step for C4 and from 12.9 to 31.0 for C5.</desc>
+<defs><marker id="figR-ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L8,4 L0,8 z"/></marker><marker id="figR-ahm" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="ahm" d="M0,0 L8,4 L0,8 z"/></marker></defs>
+<text class="t1" x="6" y="14">Object[] store, today</text>
+<rect class="bx" x="6" y="24" width="70" height="44" rx="5"/>
+<text class="t4" x="15" y="40">the leaf</text>
+<text class="tc" x="15" y="54">get(p,r)</text>
+<rect class="bx" x="94" y="24" width="130" height="44" rx="5"/>
+<text class="tc" x="103" y="40">PrimitiveArray.get</text>
+<text class="t2" x="103" y="54">answers an FRR64</text>
+<rect class="bx" x="242" y="24" width="124" height="44" rx="5"/>
+<text class="t4" x="251" y="40">the store</text>
+<text class="tc" x="251" y="54">elements[i]</text>
+<path class="ar" d="M78,38 H92" marker-end="url(#figR-ah)"/>
+<path class="arm" d="M92,55 H78" marker-end="url(#figR-ahm)"/>
+<path class="ar" d="M226,38 H240" marker-end="url(#figR-ah)"/>
+<path class="arm" d="M240,55 H226" marker-end="url(#figR-ahm)"/>
+<text class="t3" x="6" y="86">It answers the box that the write put there: no new object.</text>
+<text class="t1" x="6" y="124">double[] store, with no decision B</text>
+<rect class="bx" x="6" y="134" width="70" height="44" rx="5"/>
+<text class="t4" x="15" y="150">the leaf</text>
+<text class="tc" x="15" y="164">get(p,r)</text>
+<rect class="bx" x="94" y="134" width="130" height="44" rx="5"/>
+<text class="tc" x="103" y="150">PrimitiveArray.get</text>
+<text class="t2" x="103" y="164">answers an FRR64</text>
+<rect class="wn" x="242" y="134" width="124" height="44" rx="5"/>
+<text class="t4" x="251" y="150">the store</text>
+<text class="tc" x="251" y="164">FRR64.make(e[i])</text>
+<path class="ar" d="M78,148 H92" marker-end="url(#figR-ah)"/>
+<path class="arm" d="M92,165 H78" marker-end="url(#figR-ahm)"/>
+<path class="ar" d="M226,148 H240" marker-end="url(#figR-ah)"/>
+<path class="arm" d="M240,165 H226" marker-end="url(#figR-ahm)"/>
+<text class="t3" x="6" y="196">It makes a new box from the double, at every read.</text>
+<text class="t3" x="6" y="222">RR64 boxes a step, Object[] to double[], the store probe:</text>
+<text class="tc" x="6" y="238">C4 12.7 to 29.3 MB, C5 12.9 to 31.0 MB</text>
+<path class="ar" d="M6,252 h22"/>
+<text class="t3" x="32" y="256">call</text>
+<path class="arm" d="M70,252 h22"/>
+<text class="t3" x="96" y="256">answer</text>
+</svg>
+<figcaption>A read still goes through <code>get</code>, which answers a box, so a <code>double[]</code> store makes a new box at every read where the <code>Object[]</code> store answers the box that it holds.</figcaption>
+</figure>
 <ul>
 <li>The store probe gave every <code>RR64</code> array of both programs a <code>double[]</code> store, and changed nothing else. On its own base, over three rounds, the step became 17 % slower for C4 and 21 % slower for C5, by medians. The <code>RR64</code> boxes rose from 12.7 to 29.3 MB a step for C4, and from 12.9 to 31.0 MB for C5.</li>
 <li>On F1 the same store was 9 % slower for C4, in every round of slice 2, and within the spread in the other columns and sessions of slices 2, 3 and H.</li>
@@ -1296,6 +1477,64 @@ end</code></pre>
 </ul>
 <p>Both kept every value. Neither removes a box: each read still makes a read box, since <code>get</code> still answers a box.</p>
 
+<figure class="fig p3">
+<svg viewBox="0 0 372 338" role="img" aria-labelledby="figA-t figA-d" xmlns="http://www.w3.org/2000/svg">
+<title id="figA-t">From a factory to the double[], by 1a and by 1g</title>
+<desc id="figA-d">Top: every factory, such as vector, matrix, array1 and array3, makes an object that holds a PrimitiveArray; here a __DefaultMatrix of RR64, 2 by 2, whose field mem is a PrimitiveArray of RR64 and 4. Then two ways. Left, 1a, the library chooses: the class of PrimitiveArray stays as the template gives it, and its field mem is chosen by the witness typecase. The arm for RR64 makes a Java store object over a double array of 4; the other arm makes the boxed store over an Object array. Right, 1g, the loader chooses: the class loader copies the template PrimitiveArray of T and s0, puts RR64 for T, and rewrites the class, which then has its own double array field, with get, put and init rewritten and getD and putD added.</desc>
+<defs><marker id="figA-ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L8,4 L0,8 z"/></marker><marker id="figA-ahm" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="ahm" d="M0,0 L8,4 L0,8 z"/></marker></defs>
+<rect class="bx" x="6" y="6" width="360" height="40" rx="5"/>
+<text class="t1" x="15" y="22">Every factory: vector, matrix, array1, array3</text>
+<text class="t2" x="15" y="37">each makes an object that holds a PrimitiveArray</text>
+<path class="ar" d="M186,46 V60" marker-end="url(#figA-ah)"/>
+<rect class="bx" x="6" y="62" width="360" height="40" rx="5"/>
+<text class="tc" x="15" y="78">__DefaultMatrix⟦RR64,2,2⟧</text>
+<text class="t2" x="15" y="92">mem: PrimitiveArray⟦RR64,4⟧</text>
+<path class="ar" d="M20,102 V134" marker-end="url(#figA-ah)"/>
+<path class="ar" d="M352,102 V134" marker-end="url(#figA-ah)"/>
+<text class="t1" x="30" y="124">1a: the library</text>
+<text class="t1" x="342" y="124" text-anchor="end">1g: the loader</text>
+<rect class="bx" x="6" y="136" width="174" height="58" rx="5"/>
+<text class="tc" x="15" y="152">PrimitiveArray⟦RR64,4⟧</text>
+<text class="t2" x="15" y="166">the class as the template</text>
+<text class="t2" x="15" y="180">gives it</text>
+<path class="ar" d="M20,194 V236" marker-end="url(#figA-ah)"/>
+<path class="zl" d="M138,194 V236"/>
+<text class="t2" x="30" y="211">mem = typecase</text>
+<text class="t2" x="30" y="224">__witness[\T\]</text>
+<rect class="hl" x="6" y="238" width="84" height="60" rx="5"/>
+<text class="t2" x="15" y="254">() -&gt; RR64</text>
+<text class="t4" x="15" y="268">store</text>
+<text class="t4" x="15" y="282">object</text>
+<rect class="bx dash" x="96" y="238" width="84" height="60" rx="5"/>
+<text class="t2" x="105" y="254">else</text>
+<text class="t4" x="105" y="268">boxed</text>
+<text class="t4" x="105" y="282">store</text>
+<path class="ar" d="M48,298 V312" marker-end="url(#figA-ah)"/>
+<rect class="hl" x="6" y="314" width="21" height="16"/>
+<rect class="hl" x="27" y="314" width="21" height="16"/>
+<rect class="hl" x="48" y="314" width="21" height="16"/>
+<rect class="hl" x="69" y="314" width="21" height="16"/>
+<text class="t2" x="96" y="326">double[4]</text>
+<rect class="hl" x="192" y="136" width="174" height="72" rx="5"/>
+<text class="tc" x="201" y="152">PrimitiveArray⟦RR64,4⟧</text>
+<text class="t2" x="201" y="166">its own field: double[4]</text>
+<text class="t2" x="201" y="180">get, put, init rewritten</text>
+<text class="t2" x="201" y="194">getD, putD added</text>
+<rect class="hl" x="192" y="216" width="21" height="16"/>
+<rect class="hl" x="213" y="216" width="21" height="16"/>
+<rect class="hl" x="234" y="216" width="21" height="16"/>
+<rect class="hl" x="255" y="216" width="21" height="16"/>
+<text class="t2" x="282" y="228">double[4]</text>
+<path class="arm" d="M352,294 V212" marker-end="url(#figA-ahm)"/>
+<text class="t3" x="196" y="258">the loader copies it,</text>
+<text class="t3" x="196" y="272">puts RR64 for T,</text>
+<text class="t3" x="196" y="286">and rewrites it</text>
+<rect class="bx dash" x="192" y="296" width="174" height="36" rx="5"/>
+<text class="tc" x="201" y="312">PrimitiveArray⟦T,s0⟧</text>
+<text class="t2" x="201" y="326">the template</text>
+</svg>
+<figcaption>The path from a factory to the store: by 1a the library’s witness <code>typecase</code> puts a store object over a <code>double[]</code> in the field <code>mem</code>, and by 1g the class loader gives its own class of <code>PrimitiveArray⟦RR64,n⟧</code> a <code>double[]</code> field.</figcaption>
+</figure>
 <h3>The options</h3>
 <ul>
 <li><strong>1a. The store object chooses, by the library’s witness <code>typecase</code>.</strong>
@@ -1385,6 +1624,45 @@ end</code></pre>
 <li>the <code>+</code> makes a new box, which the cell of <code>s</code> keeps.</li>
 </ul>
 <p>The JIT does not remove these boxes. At <code>T</code> = <code>RR64</code>, the generic juxtaposition and <code>+</code> are dispatching functions of 374 and 783 bytes of bytecode. Each tests the number types one by one, then calls <code>RR64</code>’s own operator. C2, the JVM’s optimising compiler, inlines a hot method of at most 325 bytes on this JDK. It refuses both, so each result is a box made inside a call. Slice H showed this with C2’s own log of what it inlined.</p>
+<figure class="fig p3">
+<svg viewBox="0 0 372 388" role="img" aria-labelledby="figL2-t figL2-d" xmlns="http://www.w3.org/2000/svg">
+<title id="figL2-t">One pass of the leaf’s line at RR64, and the two generic functions against C2’s limit</title>
+<desc id="figL2-d">The line s := s + get(p,r) other.get(r,q), at T = RR64 on the floor F1. The two gets each answer a box out of the Object array. The juxtaposition, the multiply, is a call of a generic function of 374 bytes of bytecode and returns a new box. The plus is a call of a generic function of 783 bytes and returns a new box, which the cell of s keeps. Below, bars of the two sizes against a dashed line at 325 bytes, the largest hot method that C2 inlines on this JDK: both are over the line.</desc>
+<defs><marker id="figL2-ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L8,4 L0,8 z"/></marker></defs>
+<text class="t1" x="6" y="14">One pass of the leaf’s line, T = RR64, on F1</text>
+<text class="tc" x="6" y="32">s := s + get(p,r) other.get(r,q)</text>
+<rect class="bx" x="6" y="44" width="174" height="40" rx="5"/>
+<text class="tc" x="15" y="60">get(p,r)</text>
+<text class="t2" x="15" y="74">a box out of the Object[]</text>
+<rect class="bx" x="192" y="44" width="174" height="40" rx="5"/>
+<text class="tc" x="201" y="60">other.get(r,q)</text>
+<text class="t2" x="201" y="74">a box out of the Object[]</text>
+<path class="ar" d="M93,84 V104" marker-end="url(#figL2-ah)"/>
+<path class="ar" d="M279,84 V104" marker-end="url(#figL2-ah)"/>
+<rect class="wn" x="6" y="106" width="360" height="40" rx="5"/>
+<text class="t1" x="15" y="122">juxtaposition: the multiply</text>
+<text class="t2" x="15" y="137">a call of a generic function: a new box</text>
+<path class="ar" d="M186,146 V166" marker-end="url(#figL2-ah)"/>
+<rect class="wn" x="6" y="168" width="360" height="40" rx="5"/>
+<text class="t1" x="15" y="184">+: the add</text>
+<text class="t2" x="15" y="199">a call of a generic function: a new box</text>
+<path class="ar" d="M186,208 V228" marker-end="url(#figL2-ah)"/>
+<rect class="bx" x="6" y="230" width="360" height="40" rx="5"/>
+<text class="t1" x="15" y="246">the cell of s</text>
+<text class="t2" x="15" y="261">keeps that box until the next pass</text>
+<text class="t1" x="6" y="296">Bytes of bytecode, slice H</text>
+<text class="t4 halo" x="6" y="315">juxtaposition at RR64</text>
+<path class="s1" d="M8.0,320 H154.6 A3,3 0 0 1 157.6,323 V325 A3,3 0 0 1 154.6,328 H8.0 Z"><title>juxtaposition at RR64: 374 bytes of bytecode</title></path>
+<text class="tv" x="162.6" y="328">374</text>
+<text class="t4 halo" x="6" y="347">+ at RR64</text>
+<path class="s1" d="M8.0,352 H318.2 A3,3 0 0 1 321.2,355 V357 A3,3 0 0 1 318.2,360 H8.0 Z"><title>+ at RR64: 783 bytes of bytecode</title></path>
+<text class="tv" x="326.2" y="360">783</text>
+<path class="base" d="M8,306 V366"/>
+<path class="ref" d="M138,300 V366"/>
+<text class="t3 halo" x="143" y="310">C2 inlines at most 325</text>
+</svg>
+<figcaption>One pass of the leaf’s line makes a box at the multiply and a box at the <code>+</code>, because both generic functions are longer than the 325 bytes that C2 inlines.</figcaption>
+</figure>
 <p>C4’s own code makes the same kind of boxes outside the product. Adam, the update of the parameters after each step, is three whole-vector lines:</p>
 <pre><code>m' = beta1 m + (1 - beta1) g
 v' = beta2 v + (1 - beta2) (g × g)
@@ -1401,6 +1679,54 @@ p' = p - (lr (m' / (1 - beta1^t))) / (SQRT (v' / (1 - beta2^t)) + epsilon_A)</co
 </ul>
 <p>No probe carried a <code>double</code> across a call, a field, a tuple, a closure or a task: every descriptor kept <code>FRR64</code>. No probe ran the code generator’s rules on the programs’ own code.</p>
 
+<figure class="fig p3">
+<svg viewBox="0 0 372 330" role="img" aria-labelledby="figC2-t figC2-d" xmlns="http://www.w3.org/2000/svg">
+<title id="figC2-t">Where each option of fork 2 cuts in</title>
+<desc id="figC2-d">Four stations from top to bottom, with what cuts in at each. One: the library’s text, the leaf typed T. Option 2a cuts in here: the leaf calls the store’s Java code for the multiply and the add. Option 2b cuts in here too: mul gives the whole product to one Java loop, the kernel. Two: the code generator compiles the text once, as a template class. Options 2c and 2d put rules G and M here, which unbox code typed RR64; this line is typed T, so its numbers stay boxed. Three: the class loader makes the class with RR64 for T. Option 2d’s pass U rewrites the made class here, with rules a, c, r and p. Four: C2 compiles the running class and cannot inline the generic plus and juxtaposition, so today the boxes stay.</desc>
+<defs><marker id="figC2-ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L8,4 L0,8 z"/></marker></defs>
+<rect class="bx" x="6" y="8" width="152" height="84" rx="5"/>
+<text class="t1" x="15" y="24">Library text</text>
+<text class="t2" x="15" y="39">the leaf, typed T</text>
+<rect class="hl" x="176" y="8" width="190" height="34" rx="5"/>
+<text class="t3f" x="184" y="22">2a: the leaf calls Java code</text>
+<text class="t3f" x="184" y="35.5">for the multiply and the add</text>
+<path class="gb" d="M158,25 H176"/>
+<rect class="hl" x="176" y="58" width="190" height="34" rx="5"/>
+<text class="t3f" x="184" y="72">2b: mul calls a Java kernel</text>
+<text class="t3f" x="184" y="85.5">for the whole product</text>
+<path class="gb" d="M158,75 H176"/>
+<rect class="bx" x="6" y="112" width="152" height="56" rx="5"/>
+<text class="t1" x="15" y="128">Code generator</text>
+<text class="t2" x="15" y="143">compiles it once,</text>
+<text class="t2" x="15" y="157">as a template class</text>
+<rect class="bx" x="176" y="112" width="190" height="56" rx="5"/>
+<text class="t3f" x="184" y="127">2c, 2d: rules G and M unbox</text>
+<text class="t3f" x="184" y="140.5">code typed RR64. This line</text>
+<text class="t3f" x="184" y="154">is typed T: its boxes stay.</text>
+<path class="gb" d="M158,140 H176"/>
+<rect class="bx" x="6" y="188" width="152" height="56" rx="5"/>
+<text class="t1" x="15" y="204">Class loader</text>
+<text class="t2" x="15" y="219">makes the class:</text>
+<text class="t2" x="15" y="233">T becomes RR64</text>
+<rect class="hl" x="176" y="188" width="190" height="56" rx="5"/>
+<text class="t3f" x="184" y="203">2d: pass U rewrites the made</text>
+<text class="t3f" x="184" y="216.5">class, with its rules</text>
+<text class="t3f" x="184" y="230">a, c, r and p</text>
+<path class="gb" d="M158,216 H176"/>
+<rect class="bx" x="6" y="264" width="152" height="56" rx="5"/>
+<text class="t1" x="15" y="280">C2, at run time</text>
+<text class="t2" x="15" y="295">cannot inline the</text>
+<text class="t2" x="15" y="309">generic + or multiply</text>
+<rect class="bx dash" x="176" y="264" width="190" height="56" rx="5"/>
+<text class="t3" x="184" y="278">today: each of them is a call</text>
+<text class="t3" x="184" y="291.5">that returns a new box</text>
+<path class="gb" d="M158,292 H176"/>
+<path class="ar" d="M82,92 V111" marker-end="url(#figC2-ah)"/>
+<path class="ar" d="M82,168 V187" marker-end="url(#figC2-ah)"/>
+<path class="ar" d="M82,244 V263" marker-end="url(#figC2-ah)"/>
+</svg>
+<figcaption>The life of the leaf’s line from the library’s text to machine code, and the place where each option removes boxes: 2a and 2b in the library’s text, 2c in the code generator, and 2d there and in the class loader’s pass.</figcaption>
+</figure>
 <h3>The options</h3>
 <ul>
 <li><strong>2a. The store’s Java code at the library’s sites.</strong>
@@ -1445,6 +1771,82 @@ p' = p - (lr (m' / (1 - beta1^t))) / (SQRT (v' / (1 - beta2^t)) + epsilon_A)</co
 </ul></li>
 </ul>
 
+<figure class="fig p3">
+<svg viewBox="0 0 372 610" role="img" aria-labelledby="figV2-t figV2-d" xmlns="http://www.w3.org/2000/svg">
+<title id="figV2-t">The measured step of each variant, in milliseconds at one thread</title>
+<desc id="figV2-d">Bars for C4 and C5, the fastest step with Adam in milliseconds at one thread, in three sessions, each with its own floor. Slice 3, rounds 3 to 5: F1 12.73 and 12.86; A alone, 1a’s store, 13.93 and 13.92; 2a, the store’s Java code at the leaf, 12.57 and 12.57; 2b, the product as one Java loop, 4.36 and 5.30. Slice H, five rounds: F1 14.35 and 14.13; 2c, the product written at RR64 with rule G, 13.50 and 13.10; 2d, the loader’s pass U with rules a, c and r, 11.75 and 12.10. Slice H, three later rounds: F1 13.48 and 13.15; 2d, pass U with rules Z and p, 9.03 and 9.16; 2b, the product as one Java loop, 4.25 and 5.62. A dashed line marks the pure-Java step, 0.11 to 0.135 milliseconds, next to zero.</desc>
+
+<rect class="s1" x="6" y="5" width="10" height="10" rx="2"/>
+<text class="t3" x="21" y="14">C4</text>
+<rect class="s2" x="49.1" y="5" width="10" height="10" rx="2"/>
+<text class="t3" x="64.1" y="14">C5</text>
+<text class="t3" x="366" y="14" text-anchor="end">ms a step with Adam</text>
+<path class="base" d="M8,38 V586"/>
+<text class="t2" x="8" y="602" text-anchor="start">0</text>
+<path class="grid" d="M105.5,38 V586"/>
+<text class="t2" x="105.5" y="602" text-anchor="middle">5 ms</text>
+<path class="grid" d="M203,38 V586"/>
+<text class="t2" x="203" y="602" text-anchor="middle">10 ms</text>
+<path class="grid" d="M300.5,38 V586"/>
+<text class="t2" x="300.5" y="602" text-anchor="middle">15 ms</text>
+<path class="ref" d="M10.4,32 V586"/>
+<text class="t3 halo" x="15.3887" y="32">Java’s step: 0.11 to 0.135 ms</text>
+<text class="t1 halo" x="6" y="52">Slice 3, rounds 3 to 5</text>
+<text class="t4 halo" x="6" y="71">F1, the floor</text>
+<path class="s1" d="M8.0,77 H253.2 A3,3 0 0 1 256.2,80 V82 A3,3 0 0 1 253.2,85 H8.0 Z"><title>F1, the floor, C4: 12.73 ms</title></path>
+<text class="tv halo" x="261.235" y="85">12.73</text>
+<path class="s2" d="M8.0,89 H255.8 A3,3 0 0 1 258.8,92 V94 A3,3 0 0 1 255.8,97 H8.0 Z"><title>F1, the floor, C5: 12.86 ms</title></path>
+<text class="tv halo" x="263.77" y="97">12.86</text>
+<text class="t4 halo" x="6" y="117">A alone: 1a’s store</text>
+<path class="s1" d="M8.0,123 H276.6 A3,3 0 0 1 279.6,126 V128 A3,3 0 0 1 276.6,131 H8.0 Z"><title>A alone: 1a’s store, C4: 13.93 ms</title></path>
+<text class="tv halo" x="284.635" y="131">13.93</text>
+<path class="s2" d="M8.0,135 H276.4 A3,3 0 0 1 279.4,138 V140 A3,3 0 0 1 276.4,143 H8.0 Z"><title>A alone: 1a’s store, C5: 13.92 ms</title></path>
+<text class="tv halo" x="284.44" y="143">13.92</text>
+<text class="t4 halo" x="6" y="163">2a: the store’s Java code at the leaf</text>
+<path class="s1" d="M8.0,169 H250.1 A3,3 0 0 1 253.1,172 V174 A3,3 0 0 1 250.1,177 H8.0 Z"><title>2a: the store’s Java code at the leaf, C4: 12.57 ms</title></path>
+<text class="tv halo" x="258.115" y="177">12.57</text>
+<path class="s2" d="M8.0,181 H250.1 A3,3 0 0 1 253.1,184 V186 A3,3 0 0 1 250.1,189 H8.0 Z"><title>2a: the store’s Java code at the leaf, C5: 12.57 ms</title></path>
+<text class="tv halo" x="258.115" y="189">12.57</text>
+<text class="t4 halo" x="6" y="209">2b: the product as one Java loop</text>
+<path class="s1" d="M8.0,215 H90.0 A3,3 0 0 1 93.0,218 V220 A3,3 0 0 1 90.0,223 H8.0 Z"><title>2b: the product as one Java loop, C4: 4.36 ms</title></path>
+<text class="tv halo" x="98.02" y="223">4.36</text>
+<path class="s2" d="M8.0,227 H108.3 A3,3 0 0 1 111.3,230 V232 A3,3 0 0 1 108.3,235 H8.0 Z"><title>2b: the product as one Java loop, C5: 5.30 ms</title></path>
+<text class="tv halo" x="116.35" y="235">5.30</text>
+<text class="t1 halo" x="6" y="264">Slice H, five rounds</text>
+<text class="t4 halo" x="6" y="283">F1, the floor</text>
+<path class="s1" d="M8.0,289 H284.8 A3,3 0 0 1 287.8,292 V294 A3,3 0 0 1 284.8,297 H8.0 Z"><title>F1, the floor, C4: 14.35 ms</title></path>
+<text class="tv halo" x="292.825" y="297">14.35</text>
+<path class="s2" d="M8.0,301 H280.5 A3,3 0 0 1 283.5,304 V306 A3,3 0 0 1 280.5,309 H8.0 Z"><title>F1, the floor, C5: 14.13 ms</title></path>
+<text class="tv halo" x="288.535" y="309">14.13</text>
+<text class="t4 halo" x="6" y="329">2c: the product written at RR64, rule G</text>
+<path class="s1" d="M8.0,335 H268.2 A3,3 0 0 1 271.2,338 V340 A3,3 0 0 1 268.2,343 H8.0 Z"><title>2c: the product written at RR64, rule G, C4: 13.50 ms</title></path>
+<text class="tv halo" x="276.25" y="343">13.50</text>
+<path class="s2" d="M8.0,347 H260.4 A3,3 0 0 1 263.4,350 V352 A3,3 0 0 1 260.4,355 H8.0 Z"><title>2c: the product written at RR64, rule G, C5: 13.10 ms</title></path>
+<text class="tv halo" x="268.45" y="355">13.10</text>
+<text class="t4 halo" x="6" y="375">2d: the loader’s pass U, rules a, c, r</text>
+<path class="s1" d="M8.0,381 H234.1 A3,3 0 0 1 237.1,384 V386 A3,3 0 0 1 234.1,389 H8.0 Z"><title>2d: the loader’s pass U, rules a, c, r, C4: 11.75 ms</title></path>
+<text class="tv halo" x="242.125" y="389">11.75</text>
+<path class="s2" d="M8.0,393 H240.9 A3,3 0 0 1 243.9,396 V398 A3,3 0 0 1 240.9,401 H8.0 Z"><title>2d: the loader’s pass U, rules a, c, r, C5: 12.10 ms</title></path>
+<text class="tv halo" x="248.95" y="401">12.10</text>
+<text class="t1 halo" x="6" y="430">Slice H, three later rounds</text>
+<text class="t4 halo" x="6" y="449">F1, the floor</text>
+<path class="s1" d="M8.0,455 H267.9 A3,3 0 0 1 270.9,458 V460 A3,3 0 0 1 267.9,463 H8.0 Z"><title>F1, the floor, C4: 13.48 ms</title></path>
+<text class="tv halo" x="275.86" y="463">13.48</text>
+<path class="s2" d="M8.0,467 H261.4 A3,3 0 0 1 264.4,470 V472 A3,3 0 0 1 261.4,475 H8.0 Z"><title>F1, the floor, C5: 13.15 ms</title></path>
+<text class="tv halo" x="269.425" y="475">13.15</text>
+<text class="t4 halo" x="6" y="495">2d: pass U with rules Z and p</text>
+<path class="s1" d="M8.0,501 H181.1 A3,3 0 0 1 184.1,504 V506 A3,3 0 0 1 181.1,509 H8.0 Z"><title>2d: pass U with rules Z and p, C4: 9.03 ms</title></path>
+<text class="tv halo" x="189.085" y="509">9.03</text>
+<path class="s2" d="M8.0,513 H183.6 A3,3 0 0 1 186.6,516 V518 A3,3 0 0 1 183.6,521 H8.0 Z"><title>2d: pass U with rules Z and p, C5: 9.16 ms</title></path>
+<text class="tv halo" x="191.62" y="521">9.16</text>
+<text class="t4 halo" x="6" y="541">2b: the product as one Java loop</text>
+<path class="s1" d="M8.0,547 H87.9 A3,3 0 0 1 90.9,550 V552 A3,3 0 0 1 87.9,555 H8.0 Z"><title>2b: the product as one Java loop, C4: 4.25 ms</title></path>
+<text class="tv halo" x="95.875" y="555">4.25</text>
+<path class="s2" d="M8.0,559 H114.6 A3,3 0 0 1 117.6,562 V564 A3,3 0 0 1 114.6,567 H8.0 Z"><title>2b: the product as one Java loop, C5: 5.62 ms</title></path>
+<text class="tv halo" x="122.59" y="567">5.62</text>
+</svg>
+<figcaption>The measured step of each variant at one thread, each beside the floor F1 of its own session: only the kernel and the loader’s pass move far from the floor, and the pure-Java step lies next to zero.</figcaption>
+</figure>
 <h3>How they weigh</h3>
 <ul>
 <li><strong>Your goal.</strong> Your decisions ask for unboxed numbers in the language, and your words of 8 November ask it of all numerical code. 2d and 2e give it to all code. 2c gives it to code typed at a number type, not to the library’s generic code. 2a and 2b give it only to the sites and kernels written for them.</li>
@@ -1508,6 +1910,46 @@ init0(i:ZZ32, v:T):() = do _ = init00(i,v); () end</code></pre>
 </ul></li>
 </ul>
 
+<figure class="fig p3">
+<svg viewBox="0 0 372 204" role="img" aria-labelledby="figT-t figT-d" xmlns="http://www.w3.org/2000/svg">
+<title id="figT-t">Where the store asks for the transaction: at each access, or once per method</title>
+<desc id="figT-d">Top, 3a: four accesses of one method, and before each of them a check, then a volatile access. Bottom, 3b: one check at the start of a method that opens no atomic block, then four accesses, plain outside a transaction and through the slots inside one. Slice 3 set plain access against the check with a volatile access at each access, with the same boxes: 1.97 milliseconds, 14 percent, faster for C4 and 1.45 milliseconds, 11 percent, for C5 at one thread.</desc>
+
+<text class="t1" x="6" y="14">3a: ask at each access</text>
+<rect class="wn" x="6" y="24" width="32" height="30" rx="4"/>
+<text class="t3" x="22" y="43" text-anchor="middle">ask</text>
+<rect class="bx" x="40" y="24" width="50" height="30" rx="4"/>
+<text class="t3" x="65" y="43" text-anchor="middle">access</text>
+<rect class="wn" x="98" y="24" width="32" height="30" rx="4"/>
+<text class="t3" x="114" y="43" text-anchor="middle">ask</text>
+<rect class="bx" x="132" y="24" width="50" height="30" rx="4"/>
+<text class="t3" x="157" y="43" text-anchor="middle">access</text>
+<rect class="wn" x="190" y="24" width="32" height="30" rx="4"/>
+<text class="t3" x="206" y="43" text-anchor="middle">ask</text>
+<rect class="bx" x="224" y="24" width="50" height="30" rx="4"/>
+<text class="t3" x="249" y="43" text-anchor="middle">access</text>
+<rect class="wn" x="282" y="24" width="32" height="30" rx="4"/>
+<text class="t3" x="298" y="43" text-anchor="middle">ask</text>
+<rect class="bx" x="316" y="24" width="50" height="30" rx="4"/>
+<text class="t3" x="341" y="43" text-anchor="middle">access</text>
+<text class="t3" x="6" y="72">each access: a check, then a volatile access</text>
+<text class="t1" x="6" y="104">3b: ask once in a method with no atomic block</text>
+<rect class="wn" x="6" y="114" width="32" height="30" rx="4"/>
+<text class="t3" x="22" y="133" text-anchor="middle">ask</text>
+<rect class="bx" x="40" y="114" width="50" height="30" rx="4"/>
+<text class="t3" x="65" y="133" text-anchor="middle">access</text>
+<rect class="bx" x="92" y="114" width="50" height="30" rx="4"/>
+<text class="t3" x="117" y="133" text-anchor="middle">access</text>
+<rect class="bx" x="144" y="114" width="50" height="30" rx="4"/>
+<text class="t3" x="169" y="133" text-anchor="middle">access</text>
+<rect class="bx" x="196" y="114" width="50" height="30" rx="4"/>
+<text class="t3" x="221" y="133" text-anchor="middle">access</text>
+<text class="t3" x="6" y="162">outside a transaction: plain accesses</text>
+<text class="t3" x="6" y="176">inside one: each access through the slots</text>
+<text class="tc" x="6" y="198">plain against 3a’s kind: 14 % (C4), 11 % (C5), slice 3</text>
+</svg>
+<figcaption>Four accesses of one method under 3a, with a transaction check and a volatile access each time, and under 3b, with one check for the method and plain accesses after it.</figcaption>
+</figure>
 <h3>The options: a second initialisation</h3>
 <p>The specification makes “at most once” the programmer’s duty. Its footnote says that the implementation of its day signalled a fatal error. The team’s <code>PrimitiveArray</code> stopped checking, as its comment above says.</p>
 <ul>
@@ -1541,6 +1983,41 @@ init0(i:ZZ32, v:T):() = do _ = init00(i,v); () end</code></pre>
 </ul></li>
 </ul>
 
+<figure class="fig p3">
+<svg viewBox="0 0 372 250" role="img" aria-labelledby="figB-t figB-d" xmlns="http://www.w3.org/2000/svg">
+<title id="figB-t">What each store does at a second write and at an unwritten read</title>
+<desc id="figB-d">Three stores, each with three elements: one written once with 1.0, one written twice with 1.0 and then 2.0, and one never written and then read. The boxed store of today: 1.0; the first value is kept, 1.0; the read raises. A double array alone, options 3c and 3e: 1.0; the second write wins, 2.0; the read answers 0.0. A double array with a written bit for each element, options 3d and 3f: 1.0 with bit 1; the first value is kept, 1.0, with bit 1; the bit is 0, so the read raises.</desc>
+
+<text class="t4" x="6" y="12">written once</text>
+<text class="t2" x="6" y="26">init 1.0</text>
+<text class="t4" x="128" y="12">written twice</text>
+<text class="t2" x="128" y="26">1.0, then 2.0</text>
+<text class="t4" x="250" y="12">never written</text>
+<text class="t2" x="250" y="26">then read</text>
+<text class="t1" x="6" y="54">The boxed store, today</text>
+<rect class="cell" x="6" y="62" width="116" height="28"/>
+<text class="tc" x="64" y="80" text-anchor="middle">1.0</text>
+<rect class="cell" x="128" y="62" width="116" height="28"/>
+<text class="tc" x="186" y="80" text-anchor="middle">first kept: 1.0</text>
+<rect class="cell" x="250" y="62" width="116" height="28"/>
+<text class="tc" x="308" y="80" text-anchor="middle">the read raises</text>
+<text class="t1" x="6" y="122">A double[] alone: 3c and 3e</text>
+<rect class="cell" x="6" y="130" width="116" height="28"/>
+<text class="tc" x="64" y="148" text-anchor="middle">1.0</text>
+<rect class="wn" x="128" y="130" width="116" height="28"/>
+<text class="tc" x="186" y="148" text-anchor="middle">second wins: 2.0</text>
+<rect class="wn" x="250" y="130" width="116" height="28"/>
+<text class="tc" x="308" y="148" text-anchor="middle">the read: 0.0</text>
+<text class="t1" x="6" y="190">A double[] and a bit each: 3d and 3f</text>
+<rect class="cell" x="6" y="198" width="116" height="28"/>
+<text class="tc" x="64" y="216" text-anchor="middle">1.0, bit 1</text>
+<rect class="hl" x="128" y="198" width="116" height="28"/>
+<text class="tc" x="186" y="216" text-anchor="middle">first kept: 1.0</text>
+<rect class="hl" x="250" y="198" width="116" height="28"/>
+<text class="tc" x="308" y="216" text-anchor="middle">bit 0: it raises</text>
+</svg>
+<figcaption>An element written once, written twice and never written, in today’s boxed store, in a <code>double[]</code> alone (3c and 3e) and in a <code>double[]</code> with a written bit for each element (3d and 3f).</figcaption>
+</figure>
 <h3>How they weigh</h3>
 <ul>
 <li>Transactions are settled. 3a and 3b differ in price, and 3b keeps the settled answer at less of it.</li>
@@ -1588,6 +2065,46 @@ init0(i:ZZ32, v:T):() = do _ = init00(i,v); () end</code></pre>
 </ul></li>
 </ul>
 
+<figure class="fig p3">
+<svg viewBox="0 0 372 252" role="img" aria-labelledby="figW-t figW-d" xmlns="http://www.w3.org/2000/svg">
+<title id="figW-t">One library name, answered by each path’s own Java code</title>
+<desc id="figW-d">Top: the library’s function __makeRR64ElementStore of n, bound with builtinPrimitive to the name arrayOps.makeRR64Elements. Left, the compiled path: the helper in nativeHelpers, arrayOps, makes a store over a double array. Right, walk: its own class ArrayOps in interpreter, glue, prim answers the same name, and fork 4 chooses what it makes: by 4a its boxed AtomicArray, as in the prototypes, or by 4b walk’s own double array store.</desc>
+<defs><marker id="figW-ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L8,4 L0,8 z"/></marker></defs>
+<rect class="bx" x="6" y="6" width="360" height="56" rx="5"/>
+<text class="t1" x="15" y="22">One name in the library’s text</text>
+<text class="tc" x="15" y="37">__makeRR64ElementStore(n) =</text>
+<text class="tc" x="15" y="51">builtinPrimitive("…arrayOps.makeRR64Elements")</text>
+<path class="ar" d="M20,62 V96" marker-end="url(#figW-ah)"/>
+<path class="ar" d="M352,62 V96" marker-end="url(#figW-ah)"/>
+<text class="t1" x="30" y="86">The compiled path</text>
+<text class="t1" x="342" y="86" text-anchor="end">Walk</text>
+<rect class="bx" x="6" y="98" width="174" height="44" rx="5"/>
+<text class="tc" x="15" y="114">nativeHelpers/arrayOps</text>
+<text class="t2" x="15" y="128">the compiled helper</text>
+<rect class="bx" x="192" y="98" width="174" height="44" rx="5"/>
+<text class="tc" x="201" y="114">glue/prim/ArrayOps</text>
+<text class="t2" x="201" y="128">walk’s own class</text>
+<path class="ar" d="M93,142 V176" marker-end="url(#figW-ah)"/>
+<path class="ar" d="M238,142 V176" marker-end="url(#figW-ah)"/>
+<path class="ar" d="M328,142 V176" marker-end="url(#figW-ah)"/>
+<rect class="hl" x="6" y="178" width="174" height="62" rx="5"/>
+<text class="t4" x="15" y="194">a store over</text>
+<text class="t4" x="15" y="208">a double[]</text>
+<rect class="hl" x="16" y="216" width="21" height="14"/>
+<rect class="hl" x="37" y="216" width="21" height="14"/>
+<rect class="hl" x="58" y="216" width="21" height="14"/>
+<rect class="hl" x="79" y="216" width="21" height="14"/>
+<rect class="bx dash" x="192" y="178" width="92" height="62" rx="5"/>
+<text class="t1" x="201" y="194">4a</text>
+<text class="t2" x="201" y="209">AtomicArray:</text>
+<text class="t2" x="201" y="223">boxes</text>
+<rect class="hl" x="290" y="178" width="76" height="62" rx="5"/>
+<text class="t1" x="299" y="194">4b</text>
+<text class="t2" x="299" y="209">its own</text>
+<text class="t2" x="299" y="223">double[]</text>
+</svg>
+<figcaption>The library’s one name for the maker of the store, which the compiled path answers with a store over a <code>double[]</code>, and which walk answers with its boxed <code>AtomicArray</code> (4a) or with a <code>double[]</code> store of its own (4b).</figcaption>
+</figure>
 <h3>How they weigh</h3>
 <ul>
 <li>4a costs least, and leaves a difference only where a program breaks a rule.</li>
@@ -1640,6 +2157,58 @@ init0(i:ZZ32, v:T):() = do _ = init00(i,v); () end</code></pre>
 </ul></li>
 </ul>
 
+<figure class="fig p3">
+<svg viewBox="0 0 372 344" role="img" aria-labelledby="figO-t figO-d" xmlns="http://www.w3.org/2000/svg">
+<title id="figO-t">The four orders of A and B, as the rungs land</title>
+<desc id="figO-d">Four rows, each a sequence of rungs from left to right. 5a: A, the store alone, which is 0 to 9 percent slower on F1; then B’s rungs, each measured against the slower store. 5b: B’s parts that need no store, the rules a, c and p of pass U with Z and M, where a and c took 13 and 6 percent off F1; then A with U’s read rule r. 5c: A with the kernel, option 2b, 55 to 73 percent off F1; then 2d’s rules inside a method; then descriptors. 5d: A and all of B in one batch, which is 5b or 5c in fewer batches.</desc>
+
+<rect class="bar-g" x="6" y="5" width="10" height="10" rx="2"/>
+<text class="t3" x="21" y="14">A: the store</text>
+<rect class="bar-f" x="109.6" y="5" width="10" height="10" rx="2"/>
+<text class="t3" x="124.6" y="14">B: the arithmetic</text>
+<text class="t1" x="6" y="37">5a: A first, alone</text>
+<rect class="wn" x="6" y="44" width="162" height="44" rx="5"/>
+<rect class="bar-g" x="6" y="44" width="6" height="44" rx="2"/>
+<text class="t4" x="19" y="60">A: the store alone</text>
+<text class="t2" x="19" y="74">0 to 9 % slower on F1</text>
+<path class="ahm" d="M170,62.0 l6,4 l-6,4 z"/>
+<rect class="bx" x="178" y="44" width="188" height="44" rx="5"/>
+<rect class="bar-f" x="178" y="44" width="6" height="44" rx="2"/>
+<text class="t4" x="191" y="60">B’s rungs</text>
+<text class="t2" x="191" y="74">against the slower store</text>
+<text class="t1" x="6" y="113">5b: B’s parts that need no store first</text>
+<rect class="bx" x="6" y="120" width="188" height="44" rx="5"/>
+<rect class="bar-f" x="6" y="120" width="6" height="44" rx="2"/>
+<text class="t4" x="19" y="136">B: rules a, c, p, Z, M</text>
+<text class="t2" x="19" y="150">a, c: 13 %, 6 % off F1</text>
+<path class="ahm" d="M196,138.0 l6,4 l-6,4 z"/>
+<rect class="bx" x="204" y="120" width="162" height="44" rx="5"/>
+<rect class="bar-g" x="204" y="120" width="6" height="44" rx="2"/>
+<text class="t4" x="217" y="136">A with U’s rule r</text>
+<text class="t2" x="217" y="150">the reads gain</text>
+<text class="t1" x="6" y="189">5c: A with the kernel first</text>
+<rect class="bx" x="6" y="196" width="150" height="44" rx="5"/>
+<rect class="bar-g" x="6" y="196" width="6" height="44" rx="2"/>
+<text class="t4" x="19" y="212">A with the kernel, 2b</text>
+<text class="t2" x="19" y="226">55 to 73 % off F1</text>
+<path class="ahm" d="M158,214.0 l6,4 l-6,4 z"/>
+<rect class="bx" x="166" y="196" width="102" height="44" rx="5"/>
+<rect class="bar-f" x="166" y="196" width="6" height="44" rx="2"/>
+<text class="t4" x="179" y="212">2d’s rules</text>
+<text class="t2" x="179" y="226">in a method</text>
+<path class="ahm" d="M270,214.0 l6,4 l-6,4 z"/>
+<rect class="bx" x="278" y="196" width="88" height="44" rx="5"/>
+<rect class="bar-f" x="278" y="196" width="6" height="44" rx="2"/>
+<text class="t4" x="291" y="212">descriptors</text>
+<text class="t2" x="291" y="226">2d’s rest</text>
+<text class="t1" x="6" y="265">5d: A and all of B in one batch</text>
+<rect class="bx" x="6" y="272" width="360" height="44" rx="5"/>
+<rect class="bar-g" x="6" y="272" width="6" height="44" rx="2"/>
+<text class="t4" x="19" y="288">A and B’s rungs together</text>
+<text class="t2" x="19" y="302">5b or 5c, in fewer batches</text>
+</svg>
+<figcaption>The four orders of A and B as the rungs land from left to right, each rung with its measured effect on the floor F1: only 5a lands the store alone, and with it a slowdown.</figcaption>
+</figure>
 <h3>How they weigh</h3>
 <ul>
 <li>5a is the one order that lands a measured slowdown.</li>
@@ -1694,6 +2263,68 @@ init0(i:ZZ32, v:T):() = do _ = init00(i,v); () end</code></pre>
 </ul></li>
 </ul>
 
+<figure class="fig p3">
+<svg viewBox="0 0 372 296" role="img" aria-labelledby="figP-t figP-d" xmlns="http://www.w3.org/2000/svg">
+<title id="figP-t">When the array rungs come, against the switch-over’s last steps</title>
+<desc id="figP-d">Three rows, each a sequence from left to right, and each starting with climb batch 41, in which microGPT compiles on the one library. 6a: then the switch-over’s last steps of phase 4, the names work, the tests’ move and the prelude’s deletion, 2 to 5 batches; then the array rungs A and B, on one library. 6b: then the array rungs A and B at once, each keeping the prelude’s compiled tests passing; then the names work, the tests’ move and the deletion. 6c: then B’s compiled-path rules U, Z and M; then the names work, the tests’ move and the deletion; then A’s store with U’s reads and the kernel, the largest gains, last. The array rungs lead to phase 6, microGPT fast.</desc>
+
+<rect class="bar-j" x="6" y="5" width="10" height="10" rx="2"/>
+<text class="t3" x="21" y="14">phase 4’s last steps</text>
+<rect class="bar-f" x="158" y="5" width="10" height="10" rx="2"/>
+<text class="t3" x="173" y="14">the array design’s rungs</text>
+<rect class="bx dash" x="6" y="21" width="10" height="10" rx="2"/>
+<text class="t3" x="21" y="30">climb batch 41: microGPT compiles, phase 5’s goal</text>
+<text class="t1" x="6" y="51">6a: after the prelude’s deletion</text>
+<rect class="bx dash" x="6" y="58" width="64" height="44" rx="5"/>
+<text class="t4" x="15" y="74">batch 41</text>
+<text class="t2" x="15" y="88">compiles</text>
+<path class="ahm" d="M72,76.0 l6,4 l-6,4 z"/>
+<rect class="bx" x="80" y="58" width="150" height="44" rx="5"/>
+<rect class="bar-j" x="80" y="58" width="6" height="44" rx="2"/>
+<text class="t4" x="93" y="74">names, move, deletion</text>
+<text class="t2" x="93" y="88">2 to 5 batches</text>
+<path class="ahm" d="M232,76.0 l6,4 l-6,4 z"/>
+<rect class="bx" x="240" y="58" width="126" height="44" rx="5"/>
+<rect class="bar-f" x="240" y="58" width="6" height="44" rx="2"/>
+<text class="t4" x="253" y="74">arrays: A and B</text>
+<text class="t2" x="253" y="88">one library</text>
+<text class="t1" x="6" y="127">6b: after batch 41, before the names work</text>
+<rect class="bx dash" x="6" y="134" width="64" height="44" rx="5"/>
+<text class="t4" x="15" y="150">batch 41</text>
+<text class="t2" x="15" y="164">compiles</text>
+<path class="ahm" d="M72,152.0 l6,4 l-6,4 z"/>
+<rect class="bx" x="80" y="134" width="126" height="44" rx="5"/>
+<rect class="bar-f" x="80" y="134" width="6" height="44" rx="2"/>
+<text class="t4" x="93" y="150">arrays: A and B</text>
+<text class="t2" x="93" y="164">both libraries</text>
+<path class="ahm" d="M208,152.0 l6,4 l-6,4 z"/>
+<rect class="bx" x="216" y="134" width="150" height="44" rx="5"/>
+<rect class="bar-j" x="216" y="134" width="6" height="44" rx="2"/>
+<text class="t4" x="229" y="150">names, move, deletion</text>
+<text class="t2" x="229" y="164">2 to 5 batches</text>
+<text class="t1" x="6" y="203">6c: B now, A after the switch-over</text>
+<rect class="bx dash" x="6" y="210" width="64" height="44" rx="5"/>
+<text class="t4" x="15" y="226">batch 41</text>
+<text class="t2" x="15" y="240">compiles</text>
+<path class="ahm" d="M72,228.0 l6,4 l-6,4 z"/>
+<rect class="bx" x="80" y="210" width="82" height="44" rx="5"/>
+<rect class="bar-f" x="80" y="210" width="6" height="44" rx="2"/>
+<text class="t4" x="93" y="226">B: U, Z, M</text>
+<text class="t2" x="93" y="240">no store</text>
+<path class="ahm" d="M164,228.0 l6,4 l-6,4 z"/>
+<rect class="bx" x="172" y="210" width="106" height="44" rx="5"/>
+<rect class="bar-j" x="172" y="210" width="6" height="44" rx="2"/>
+<text class="t4" x="185" y="226">names, move,</text>
+<text class="t4" x="185" y="240">deletion</text>
+<path class="ahm" d="M280,228.0 l6,4 l-6,4 z"/>
+<rect class="bx" x="288" y="210" width="78" height="44" rx="5"/>
+<rect class="bar-f" x="288" y="210" width="6" height="44" rx="2"/>
+<text class="t4" x="301" y="226">A, reads,</text>
+<text class="t4" x="301" y="240">kernel</text>
+<text class="t3" x="6" y="274">The array rungs lead to phase 6, microGPT fast.</text>
+</svg>
+<figcaption>The three timings from left to right, each after climb batch 41: the array rungs after the switch-over’s last steps (6a), before them (6b), or split around them (6c).</figcaption>
+</figure>
 <h3>How they weigh</h3>
 <ul>
 <li>6a delays a fast microGPT by the names work, for no reason that the probes found.</li>
@@ -1844,6 +2475,56 @@ wq = lm.next[\nEmbd,nEmbd\](); wk = wq.next[\nEmbd,nEmbd\](); ...</code></pre>
 <li>The bound of a fully unboxed library shape: a Java model of the step in the library’s fork/join shape, with unboxed arrays and the product stopped at blocks of 16, runs 1.4 to 4.8 times as long as plain loops. That is about 0.15 to 0.65 ms a step, by inference.</li>
 </ul>
 
+<figure class="fig p3">
+<svg viewBox="0 0 372 366" role="img" aria-labelledby="figG-t figG-d" xmlns="http://www.w3.org/2000/svg">
+<title id="figG-t">Each option’s step against the pure-Java step, on a log scale</title>
+<desc id="figG-d">Ranges of the step at one thread, in milliseconds on a log scale from 0.1 to 20. F1, about climb batch 41’s floor: 12.6 to 14.4, about 95 to 130 times Java’s step. F1 with the whole product as one leaf: 10.1 to 10.6, about 75 to 95 times. A alone, 1a or 1g: the floor, or up to 9 percent slower. 2a, the store’s Java code at the leaf: 3 to 8 percent below the floor. 2c on the product written at RR64: 0 to 7 percent below the floor. 2d’s part inside one method: 9.0 and 9.2, about 65 to 85 times. 2b, the kernel for the product: 4.3 to 5.9, about 30 to 55 times. The bound of a fully unboxed library shape, inferred and not measured: about 0.15 to 0.65. The pure-Java step: 0.11 to 0.135. A shaded band marks Java’s step down the whole chart; every measured option lies more than a factor of ten to its right.</desc>
+
+<rect class="band" x="14.8843" y="22" width="10.495" height="318"/>
+<path class="grid" d="M10.0,22 V340"/>
+<text class="t2" x="10" y="356" text-anchor="start">0.1 ms</text>
+<path class="grid" d="M128.0,22 V340"/>
+<text class="t2" x="128" y="356" text-anchor="middle">1 ms</text>
+<path class="grid" d="M246.0,22 V340"/>
+<text class="t2" x="246" y="356" text-anchor="middle">10 ms</text>
+<text class="t3" x="366" y="356" text-anchor="end">log scale</text>
+<text class="t3" x="6" y="14">The step at one thread</text>
+<text class="t3" x="366" y="14" text-anchor="end">a step with Adam</text>
+<text class="t4 halo" x="6" y="36">F1, about climb batch 41’s floor</text>
+<text class="tv halo" x="366" y="36" text-anchor="end">12.6 to 14.4 ms</text>
+<rect class="s1" x="257.8" y="42" width="6.8" height="8" rx="3"><title>F1, about climb batch 41’s floor: 12.6 to 14.4 ms</title></rect>
+<text class="t2 halo" x="270.687" y="50">95 to 130 times</text>
+<text class="t4 halo" x="6" y="70">F1, the whole product as one leaf</text>
+<text class="tv halo" x="366" y="70" text-anchor="end">10.1 to 10.6 ms</text>
+<rect class="s1" x="244.6" y="76" width="6.0" height="8" rx="3"><title>F1, the whole product as one leaf: 10.1 to 10.6 ms</title></rect>
+<text class="t2 halo" x="256.645" y="84">75 to 95 times</text>
+<text class="t4 halo" x="6" y="104">A alone, 1a or 1g</text>
+<text class="tv halo" x="366" y="104" text-anchor="end">the floor, or up to 9 % slower</text>
+<rect class="s1" x="257.8" y="110" width="11.3" height="8" rx="3"><title>A alone, 1a or 1g: the floor, or up to 9 % slower</title></rect>
+<text class="t4 halo" x="6" y="138">2a: the store’s Java code at the leaf</text>
+<text class="tv halo" x="366" y="138" text-anchor="end">3 to 8 % below the floor</text>
+<rect class="s1" x="253.6" y="144" width="9.6" height="8" rx="3"><title>2a: the store’s Java code at the leaf: 3 to 8 % below the floor</title></rect>
+<text class="t4 halo" x="6" y="172">2c on the product written at RR64</text>
+<text class="tv halo" x="366" y="172" text-anchor="end">0 to 7 % below the floor</text>
+<rect class="s1" x="254.1" y="178" width="10.6" height="8" rx="3"><title>2c on the product written at RR64: 0 to 7 % below the floor</title></rect>
+<text class="t4 halo" x="6" y="206">2d’s part inside one method</text>
+<text class="tv halo" x="366" y="206" text-anchor="end">9.0 and 9.2 ms</text>
+<rect class="s1" x="238.2" y="212" width="6.0" height="8" rx="3"><title>2d’s part inside one method: 9.0 and 9.2 ms</title></rect>
+<text class="t2 halo" x="250.164" y="220">65 to 85 times</text>
+<text class="t4 halo" x="6" y="240">2b: the kernel for the product</text>
+<text class="tv halo" x="366" y="240" text-anchor="end">4.3 to 5.9 ms</text>
+<rect class="s1" x="202.7" y="246" width="16.2" height="8" rx="3"><title>2b: the kernel for the product: 4.3 to 5.9 ms</title></rect>
+<text class="t2 halo" x="224.961" y="254">30 to 55 times</text>
+<text class="t4 halo" x="6" y="274">Bound of the unboxed library shape</text>
+<text class="tv halo" x="366" y="274" text-anchor="end">0.15 to 0.65 ms</text>
+<rect class="inf" x="30.8" y="280" width="75.1" height="8" rx="3"><title>Bound of the unboxed library shape: 0.15 to 0.65 ms</title></rect>
+<text class="t2 halo" x="111.924" y="288">inferred, not measured</text>
+<text class="t4 halo" x="6" y="308">The pure-Java step</text>
+<text class="tv halo" x="366" y="308" text-anchor="end">0.11 to 0.135 ms</text>
+<rect class="bar-j" x="14.9" y="314" width="10.5" height="8" rx="3"><title>The pure-Java step: 0.11 to 0.135 ms</title></rect>
+</svg>
+<figcaption>Each option’s step at one thread on a log scale, from the reports of slices 2, 3 and H, against the pure-Java step: every measured option lies more than ten times to the right of Java’s band.</figcaption>
+</figure>
 <h3>What no option reaches yet</h3>
 <p>No measured option comes within ten times of Java’s step. What is left after the kernel is code whose numbers cross calls, closures and cells as boxes: Adam, the row lift, the subarray assignments and the indices. Only 2d with descriptors reaches it, and no probe built descriptors. The speed roadmap’s later stages, vector instructions, batches across cores and <code>float</code>, go past the scalar baseline and build on these.</p>
 <div class="sources"><span class="label">References</span>
@@ -1870,6 +2551,46 @@ wq = lm.next[\nEmbd,nEmbd\](); wk = wq.next[\nEmbd,nEmbd\](); ...</code></pre>
 </ul>
 <p>These answers come to about 16 to 22 rungs in all: 1a 2 to 3, 2d 10 to 13, 2b 3 or 4 with the views’ protocol, and 4b 1 or 2. That is the review’s sum of its own estimates.</p>
 
+<figure class="fig p3">
+<svg viewBox="0 0 372 220" role="img" aria-labelledby="figN-t figN-d" xmlns="http://www.w3.org/2000/svg">
+<title id="figN-t">The recommended answers, in rungs</title>
+<desc id="figN-d">Bars of the review’s estimates in rungs, each from its low to its high figure. 1a, the store by the witness typecase: 2 to 3. 2d, both layers, with 1a in place: 10 to 13. 2b with 7a, the kernel and the views’ protocol: 3 or 4. 4b, walk’s own double array store: 1 or 2. All four together: 16 to 22.</desc>
+
+<path class="base" d="M8,8 V196"/>
+<text class="t2" x="8" y="212" text-anchor="start">0</text>
+<path class="grid" d="M76,8 V196"/>
+<text class="t2" x="76" y="212" text-anchor="middle">5</text>
+<path class="grid" d="M144,8 V196"/>
+<text class="t2" x="144" y="212" text-anchor="middle">10</text>
+<path class="grid" d="M212,8 V196"/>
+<text class="t2" x="212" y="212" text-anchor="middle">15</text>
+<path class="grid" d="M280,8 V196"/>
+<text class="t2" x="280" y="212" text-anchor="middle">20</text>
+<text class="t3" x="366" y="212" text-anchor="end">rungs</text>
+<text class="t4 halo" x="6" y="20">1a: the store by the witness typecase</text>
+<path class="s1w" d="M8.0,26 H45.8 A3,3 0 0 1 48.8,29 V31 A3,3 0 0 1 45.8,34 H8.0 Z"><title>1a: the store by the witness typecase: 2 to 3 rungs</title></path>
+<path class="s1" d="M8.0,26 H32.2 A3,3 0 0 1 35.2,29 V31 A3,3 0 0 1 32.2,34 H8.0 Z"></path>
+<text class="tv" x="54.8" y="34">2 to 3</text>
+<text class="t4 halo" x="6" y="54">2d: both layers, with 1a in place</text>
+<path class="s1w" d="M8.0,60 H181.8 A3,3 0 0 1 184.8,63 V65 A3,3 0 0 1 181.8,68 H8.0 Z"><title>2d: both layers, with 1a in place: 10 to 13 rungs</title></path>
+<path class="s1" d="M8.0,60 H141.0 A3,3 0 0 1 144.0,63 V65 A3,3 0 0 1 141.0,68 H8.0 Z"></path>
+<text class="tv" x="190.8" y="68">10 to 13</text>
+<text class="t4 halo" x="6" y="88">2b with 7a: the kernel, the views’ protocol</text>
+<path class="s1w" d="M8.0,94 H59.4 A3,3 0 0 1 62.4,97 V99 A3,3 0 0 1 59.4,102 H8.0 Z"><title>2b with 7a: the kernel, the views’ protocol: 3 or 4 rungs</title></path>
+<path class="s1" d="M8.0,94 H45.8 A3,3 0 0 1 48.8,97 V99 A3,3 0 0 1 45.8,102 H8.0 Z"></path>
+<text class="tv" x="68.4" y="102">3 or 4</text>
+<text class="t4 halo" x="6" y="122">4b: walk’s own double[] store</text>
+<path class="s1w" d="M8.0,128 H32.2 A3,3 0 0 1 35.2,131 V133 A3,3 0 0 1 32.2,136 H8.0 Z"><title>4b: walk’s own double[] store: 1 or 2 rungs</title></path>
+<path class="s1" d="M8.0,128 H18.6 A3,3 0 0 1 21.6,131 V133 A3,3 0 0 1 18.6,136 H8.0 Z"></path>
+<text class="tv" x="41.2" y="136">1 or 2</text>
+<path class="grid" d="M6,145 H366"/>
+<text class="t1 halo" x="6" y="160">All four together</text>
+<path class="s1w" d="M8.0,166 H304.2 A3,3 0 0 1 307.2,169 V171 A3,3 0 0 1 304.2,174 H8.0 Z"><title>All four together: 16 to 22 rungs</title></path>
+<path class="s1" d="M8.0,166 H222.6 A3,3 0 0 1 225.6,169 V171 A3,3 0 0 1 222.6,174 H8.0 Z"></path>
+<text class="tv" x="313.2" y="174">16 to 22</text>
+</svg>
+<figcaption>The review’s estimate of the recommended answers in rungs, each bar solid to its low figure and pale to its high one: 2d is more than half of the 16 to 22.</figcaption>
+</figure>
 <h3>When each answer is needed</h3>
 <ul>
 <li>Climb batch 41 needs none of them.</li>
