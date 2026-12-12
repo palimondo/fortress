@@ -2265,7 +2265,11 @@ trait Functionals { self: STypeChecker with Common =>
         case ov@SOverloading(_, _, _, Some(ty), _) if sargs.isEmpty => Some(ov)
 
         case SOverloading(info, name, origName, Some(ty), schema) =>
-          staticInstantiation(sargs, ty, checkBounds = true).map { t =>
+          // A generic functional method's lifted static params renamed apart
+          // from the written args first, so that an arg named as one of them
+          // stays the caller's.
+          staticInstantiation(sargs, renameStaticParamsApart(ty, sargs, _.isLifted),
+                              checkBounds = true).map { t =>
             SOverloading(info, name, origName, Some(t.asInstanceOf[ArrowType]), schema)
           }
 

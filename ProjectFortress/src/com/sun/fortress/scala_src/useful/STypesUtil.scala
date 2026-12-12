@@ -1208,9 +1208,13 @@ object STypesUtil {
    * their names: the receiver's static args of a call of a generic functional
    * method, put into the method's arrow that still binds the method's own
    * static params, as the receiver's argument e is put beside the method's own
-   * e. instantiateMethodApart renames a dotted method's own params apart so.
+   * e, and the static args written at its call, put into its arrow that still
+   * binds its type's lifted params, as the written argument r is put beside the
+   * type's own r. instantiateMethodApart renames a dotted method's own params
+   * apart so. Only the params that renamed selects are renamed.
    */
-  private def renameStaticParamsApart(typ: Type, args: List[StaticArg]): Type = {
+  def renameStaticParamsApart(typ: Type, args: List[StaticArg],
+                              renamed: StaticParam => Boolean = _ => true): Type = {
     val mentioned = MSet[String]()
     object collect extends Walker {
       override def walk(x: Any): Any = x match {
@@ -1224,7 +1228,7 @@ object STypesUtil {
     }
     args.foreach(collect(_))
     val sparams = getStaticParams(typ)
-    val clash = sparams.filter(p => p.getName.isInstanceOf[Id] && mentioned.contains(p.getName.getText))
+    val clash = sparams.filter(p => renamed(p) && p.getName.isInstanceOf[Id] && mentioned.contains(p.getName.getText))
     if (clash.isEmpty) return typ
     val taken = MSet[String]() ++ sparams.map(_.getName.getText) ++ mentioned
     val fresh: Map[String, Id] = Map(clash.map { p =>
@@ -1241,7 +1245,8 @@ object STypesUtil {
         case STypeInfo(a, b, sps, w) =>
           STypeInfo(a, b, sps.map { p => fresh.get(p.getName.getText) match {
             case Some(f) if p.getName.isInstanceOf[Id] && p.getName.getApiName.isNone =>
-              NF.makeStaticParam(p, f, p.getExtendsClause)
+              val SStaticParam(i, v, _, ext, dom, dim, abs, k, lifted) = p
+              SStaticParam(i, v, f, ext, dom, dim, abs, k, lifted)
             case _ => p } }, w)
         case _ => super.walk(x)
       }
