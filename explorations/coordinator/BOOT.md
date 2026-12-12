@@ -2,7 +2,7 @@
 
 # Boot note
 
-**State at 13:27 UTC on 2026-12-12** (14:27 his time). The session runs on Opus. He is here. Booted after the compaction at about 12:2x UTC.
+**State at 14:28 UTC on 2026-12-12** (15:28 his time). The session runs on Opus. He is here. Booted after the compaction at about 12:2x UTC.
 
 **Boot:** load `fortress-repo`, then `coordinator`, with the Skill tool, and take every step of the coordinator skill's "The boot", the calibration check included. Read the curator profile at the first explanation.
 
@@ -16,7 +16,9 @@
 
 ## Now
 
-- **The review and the Arrays page are redone under P-190** (an Opus worker at xhigh, launched 13:2x UTC, local branch `page-arrays-p190-2026-12-12`): every option of the eight forks tested against P-190, fork 8 written again with general ways, fork 2 and any other changed fork weighed again, the page as version 9. When it ends: read its summary, merge, publish the page by its URL (https://claude.ai/artifact/7TVTSHjAtY6AvZjDztnq8q; the tool may refuse once and show the live diff: check it holds only the wrapper, then publish again), and put item 661 to him again in chat with what changed.
+- **The array design under P-190 is published:** the review and the Arrays page, version 9 (`48b6e82a91`): 2d in its general forms, 5b, and 8i, 8l and 8h recommended. Fable 5.1 reviewed the bounds probe at his word (`reviews/sized-bounds-review-2026-12-12.md`, `83d36923a5`): no compiler proof now; first the probe of the 15 ns check; the vocabularies' operations moved into the library; no typed index. **The ask put at 14:0x UTC and not yet answered:** does a Java body for the matrix product fit P-190: (a) a library native, (b) a general mark, (c) no Java product; the coordinator recommends (c).
+- **The offset-cost probe runs** (Opus, launched 14:27 UTC at his word "Run the probe that the Fable 5.1 asked for"; local branch `probe-offset-cost-2026-12-12`; about 3M tokens written estimated): why the rank-2 bounds check costs about 15 ns, and cheaper checks that keep the error, on N and on the 2d leaf. Check-ins at 15:12, 15:57 and 16:42 UTC. When it ends: merge, the FACTS pass, tell him the result.
+- **The machine restarted at 14:25:05 UTC**, no rollback; the backup was run by hand.
 - **Merged today after the compaction:** the bounds probe (`945c1cfb93`); fork 8 on the page, version 8 (`de81d6fe68`); the commit stage's same-host timing (`de9ee5962a`, item 662 settled by P-30, way c; climb batch 41 against its base: 0.87, 0.87, 0.84 of the base's time for C4, the APL program and C5).
 - **His other open items** in queue order: 657 (P-30's two minutes), 658 (the grain for `mul`), 660 (the random draws and the grain).
 
