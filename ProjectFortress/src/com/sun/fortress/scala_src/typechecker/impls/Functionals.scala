@@ -2281,8 +2281,19 @@ trait Functionals { self: STypeChecker with Common =>
       // of the overloadings failed to get a type
       if (checkedOverloadings.isEmpty) {
         if (!hadNoType) {
-          signal(expr, errorMsg("Wrong number or kind of static arguments for function: ",
-                                name))
+          // A written static argument that breaks its parameter's bound is
+          // named with the bound, as in an ill-formed type.
+          justcheckedOverloadings.iterator.flatMap {
+            case SOverloading(_, _, _, Some(ty), _) => unmetWrittenStaticArgBound(sargs, ty)
+            case _ => None
+          }.nextOption() match {
+            case Some((arg, bound)) =>
+              signal(expr, "Ill-formed call of " + name + ":\n    The static argument " + arg +
+                           " does not satisfy the corresponding bound " + bound + ".")
+            case None =>
+              signal(expr, errorMsg("Wrong number or kind of static arguments for function: ",
+                                    name))
+          }
         }
         return expr
       }
