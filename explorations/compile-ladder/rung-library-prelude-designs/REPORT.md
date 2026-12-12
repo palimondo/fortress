@@ -111,7 +111,7 @@ Under A the sum differs between one thread and four: without the child's place, 
 
 - The rename is the library's text and its tests' (`library.md`, "Designing a change"); the prelude already spells `CONVERSE` (`CompilerBuiltin.fsi:670-673`, `.fss:1442-1444`), so no file of the compiler's own changes.
 - The declarations follow the prelude's headers and bodies (`CompilerBuiltin.fsi:742-743`, `.fss:1591-1592`) and the one library's form for a native, a `builtinPrimitive` binding of a helper (`random`, `FortressLibrary.fss:4839`; `library.md`, "Designing a change"). The private two-argument binding follows the component's own helpers that its api does not export, as `__arr1` (`FortressLibrary.fss:2507`).
-- The pedigree under walk belongs to walk's tasks (`interpreter/evaluator/tasks/`), where the compiled path keeps it in its `BaseTask` (`runtimeSystem/BaseTask.java:57-111`); walk's fork sites are two, `forDo` and `evalExprListParallel` (`Evaluator.java:288`, `:379`, every `invokeAll` under `interpreter/`), and every other parallel evaluation goes through the second (`LHSToLValue.java:49`, `Evaluator.java:761`, `:1049`, `:1230-1236`, `:1299`, `:1332`, `:1665`). The helper's read follows `runtime.abort`'s test of the thread (`nativeHelpers/runtime.java:35`).
+- The pedigree under walk belongs to walk's tasks (`interpreter/evaluator/tasks/`), where the compiled path keeps it in its `BaseTask` (`runtimeSystem/BaseTask.java:57-111`); walk's fork sites are two, `forDo` and `evalExprListParallel` (`Evaluator.java:288`, `:379`, every `invokeAll` under `interpreter/`), and every other parallel evaluation goes through the second (`LHSToLValue.java:49`, `Evaluator.java:761`, `:1049`, `:1230-1236`, `:1299`, `:1332`, `:1665`, and a tuple's elements at `:1750`). The helper's read follows `runtime.abort`'s test of the thread (`nativeHelpers/runtime.java:35`).
 - No precedent repaired the same defect: the prelude's `drandom` never ran under walk, and no other helper reads a task.
 
 ## What the specification settles
@@ -265,6 +265,7 @@ Run once each on 4c73033bb1 (the code of 873cef6244), one after another under `n
 - **NEW-P-3**, a static parameter named `Self` takes no bound: home 2, `tests/XXXStaticParameterNamedSelf.fss`, and the row in `record.md`; the specification's reserved words settle it.
 - The base's walk could not run the helper at all ('ClassCastException' above): home 1, repaired by 873cef6244, asserted by the three walk `drandom` tests.
 - The one library lacked `CONVERSE`, `drandom` and `drandomZZ32`: home 1, asserted by `OneLibraryComparisonConverse`, `OneLibraryRunDrandomScheduleFree` and the renamed walk tests.
+- **NEW-P-4**, filed by the skeptic: a draw inside an `atomic` block that a conflict makes run again draws again, on both paths: the row in `record.md` only, since no gated test fails reliably where only contention shows it (`SKEPTIC.md`).
 
 ## For FACTS
 
