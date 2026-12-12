@@ -1,0 +1,11 @@
+--- a/Library/FortressLibrary.fss
++++ b/Library/FortressLibrary.fss
+@@ -3123,7 +3123,7 @@
+ (** PROBE: the grain of the matrix product: a block of at most this many
+     multiply-adds is not split, and runs as plain nested loops in sequence;
+     the value of RangeInternals' grainSize, which is private there. **)
+-private matrixGrain: ZZ32 = 16
++private matrixGrain: ZZ32 = 1048576
+ 
+ trait Matrix[\T extends { Number, MultiplicativeRing[\T\] }, nat s0, nat s1\]
+         extends { AnyMatrix, Array2[\T, 0, s0, 0, s1\], AdditiveGroup[\Matrix[\T,s0,s1\]\] }

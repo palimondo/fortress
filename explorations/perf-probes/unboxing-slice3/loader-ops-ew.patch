@@ -1,0 +1,139 @@
+--- a/ProjectFortress/src/com/sun/fortress/runtimeSystem/RR64Ops.java
++++ b/ProjectFortress/src/com/sun/fortress/runtimeSystem/RR64Ops.java
+@@ -7,6 +7,8 @@
+ import java.lang.invoke.MethodHandle;
+ import java.lang.invoke.MethodHandles;
+ import java.lang.invoke.VarHandle;
++import java.util.ArrayList;
++import java.util.List;
+ import java.util.Map;
+ import java.util.concurrent.atomic.AtomicLong;
+ 
+@@ -50,6 +52,9 @@
+ 
+     public static final boolean ON = RR64Specialiser.ON && Boolean.getBoolean("fortress.ub3.ops");
+ 
++    /** The element-wise operations too (loader-ops-ew.patch): Matrix's +, -, pmul and scale. */
++    public static final boolean EW = ON && Boolean.getBoolean("fortress.ub3.ew");
++
+     /** What a specialised __DefaultMatrix at RR64 answers, beside its Fortress methods. */
+     public interface DefaultRR64 {
+         Object rr64$mem();
+@@ -89,6 +94,9 @@
+             return answer(dename, expanded, DEFAULT, "rr64$mem", "PrimitiveArray");
+         if (dename.startsWith("fortress/FortressLibrary$TransposedMatrix⟦") && RR64Specialiser.isRR64(xlation, "T"))
+             return answer(dename, expanded, TRANSPOSED, "rr64$inner", "Matrix");
++        if (EW && dename.startsWith("fortress/FortressLibrary$Matrix⟦") && dename.endsWith("$DefaultTraitMethods")
++            && RR64Specialiser.isRR64(xlation, "T"))
++            return elementWise(dename, expanded);
+         return expanded;
+     }
+ 
+@@ -170,6 +178,107 @@
+         return cw.toByteArray();
+     }
+ 
++    /* ---------------- the element-wise operations (loader-ops-ew.patch) ---------------- */
++
++    static final AtomicLong EW_FAST = new AtomicLong(), EW_KEPT = new AtomicLong();
++    static {
++        if (EW && RR64Specialiser.LOG)
++            Runtime.getRuntime().addShutdownHook(new Thread(() ->
++                System.err.println("[ub3] element-wise: " + EW_FAST.get() + " in Java, " + EW_KEPT.get() + " by the kept body")));
++    }
++
++    /**
++     * In the springboard Matrix⟦RR64,s0,s1⟧$DefaultTraitMethods, the static bodies of +, -, pmul and scale
++     * (their first parameter self) are kept under name$kept, and each new body asks RR64Ops for the
++     * result, and calls the kept body where it answers null.
++     */
++    static byte[] elementWise(String dename, byte[] expanded) {
++        ClassNode cn = new ClassNode();
++        new ClassReader(expanded).accept(cn, ClassReader.SKIP_FRAMES);
++        List<MethodNode> added = new ArrayList<MethodNode>();
++        int n = 0;
++        for (MethodNode m : cn.methods) {
++            if ((m.access & ACC_STATIC) == 0) continue;
++            String op;
++            if (m.name.equals("+\u261e0")) op = "add";
++            else if (m.name.equals("-\u261e0")) op = "sub";
++            else if (m.name.equals("pmul")) op = "pmul";
++            else if (m.name.equals("scale")) op = "scale";
++            else continue;
++            org.objectweb.asm.Type[] ps = org.objectweb.asm.Type.getArgumentTypes(m.desc);
++            if (ps.length != 2) continue;
++            String ret = org.objectweb.asm.Type.getReturnType(m.desc).getInternalName();
++            String kept = m.name + "$kept";
++            MethodNode g = new MethodNode(m.access, m.name, m.desc, null, null);
++            InsnList l = g.instructions;
++            LabelNode k = new LabelNode();
++            l.add(new VarInsnNode(ALOAD, 0));
++            l.add(new VarInsnNode(ALOAD, 1));
++            l.add(new MethodInsnNode(INVOKESTATIC, ME, op, "(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;", false));
++            l.add(new InsnNode(DUP));
++            l.add(new JumpInsnNode(IFNULL, k));
++            l.add(new TypeInsnNode(CHECKCAST, ret));
++            l.add(new InsnNode(ARETURN));
++            l.add(k);
++            l.add(new InsnNode(POP));
++            l.add(new VarInsnNode(ALOAD, 0));
++            l.add(new VarInsnNode(ALOAD, 1));
++            l.add(new MethodInsnNode(INVOKESTATIC, cn.name, kept, m.desc, false));
++            l.add(new InsnNode(ARETURN));
++            m.name = kept;
++            added.add(g);
++            n++;
++        }
++        cn.methods.addAll(added);
++        ClassWriter cw = new ClassWriter(ClassWriter.COMPUTE_MAXS);
++        cn.accept(cw);
++        RR64Specialiser.log("element-wise " + dename + ": " + n + " bodies kept and tested");
++        return cw.toByteArray();
++    }
++
++    /** The public no-argument constructor of a __DefaultMatrix class. */
++    static final ClassValue<MethodHandle> NEW = new ClassValue<MethodHandle>() {
++        protected MethodHandle computeValue(Class<?> c) {
++            try {
++                return MethodHandles.publicLookup().unreflectConstructor(c.getConstructor());
++            } catch (ReflectiveOperationException e) {
++                throw new Error("probe ub3: no constructor of " + c.getName(), e);
++            }
++        }
++    };
++
++    /** a op b, element by element, where a and b are __DefaultMatrix objects over specialised arrays of one
++     *  length; the result a new object of a's class, as replica gives at RR64 (matrix[\RR64,s0,s1\]()). */
++    static Object ew(Object a, Object b, int op, double t) {
++        double[] A = a instanceof DefaultRR64 ? elements(a) : null;
++        double[] B = op == 3 ? A : (b instanceof DefaultRR64 ? elements(b) : null);
++        if (A == null || B == null || A.length != B.length) { if (RR64Specialiser.LOG) EW_KEPT.incrementAndGet(); return null; }
++        Object r;
++        try { r = NEW.get(a.getClass()).invoke(); } catch (RuntimeException | Error x) { throw x; } catch (Throwable x) { throw new Error(x); }
++        double[] R = elements(r);
++        if (R == null || R.length != A.length) { if (RR64Specialiser.LOG) EW_KEPT.incrementAndGet(); return null; }
++        if (RR64Specialiser.VOLATILE) RR64Specialiser.outsideTransaction();
++        int n = A.length;
++        switch (op) {
++          case 0: for (int i = 0; i < n; i++) R[i] = A[i] + B[i]; break;
++          case 1: for (int i = 0; i < n; i++) R[i] = A[i] - B[i]; break;
++          case 2: for (int i = 0; i < n; i++) R[i] = A[i] * B[i]; break;
++          default: for (int i = 0; i < n; i++) R[i] = t * A[i]; break;
++        }
++        VarHandle.fullFence();
++        if (RR64Specialiser.LOG) EW_FAST.incrementAndGet();
++        return r;
++    }
++
++    /** self + v: e + v.get(i) */
++    public static Object add(Object a, Object b) { return ew(a, b, 0, 0); }
++    /** self - v: e - v.get(i) */
++    public static Object sub(Object a, Object b) { return ew(a, b, 1, 0); }
++    /** pmul: e v.get(i) */
++    public static Object pmul(Object a, Object b) { return ew(a, b, 2, 0); }
++    /** scale(t1): t1 e */
++    public static Object scale(Object a, Object t) { return ew(a, null, 3, ((FRR64) t).getValue()); }
++
+     /* ---------------- run time ---------------- */
+ 
+     static double[] elements(Object m) {

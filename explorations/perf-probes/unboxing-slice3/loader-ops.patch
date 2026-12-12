@@ -1,0 +1,275 @@
+--- a/ProjectFortress/src/com/sun/fortress/runtimeSystem/RR64Specialiser.java
++++ b/ProjectFortress/src/com/sun/fortress/runtimeSystem/RR64Specialiser.java
+@@ -71,7 +71,7 @@
+     /** The template's bytes, or a rewrite of them that the expansion then renames (N's). */
+     public static byte[] beforeExpansion(String dename, Map<String, String> xlation, byte[] template) {
+         if (!ON) return template;
+-        return template;
++        return RR64Ops.beforeExpansion(dename, xlation, template);
+     }
+ 
+     /** The expanded class's bytes, or the specialised class. */
+@@ -81,7 +81,7 @@
+             log("expand " + dename + " " + xlation);
+         if (dename.startsWith("NativeArray$PrimitiveArray⟦") && isRR64(xlation, "T"))
+             return layout(dename, expanded);
+-        return expanded;
++        return RR64Ops.afterExpansion(dename, xlation, expanded);
+     }
+ 
+     /* ---------------- the layout ---------------- */
+--- /dev/null
++++ b/ProjectFortress/src/com/sun/fortress/runtimeSystem/RR64Ops.java
+@@ -0,0 +1,252 @@
++/*******************************************************************************
++    PROBE (explorations/perf-probes/unboxing-slice3): N, the arithmetic as whole operations.
++ ******************************************************************************/
++
++package com.sun.fortress.runtimeSystem;
++
++import java.lang.invoke.MethodHandle;
++import java.lang.invoke.MethodHandles;
++import java.lang.invoke.VarHandle;
++import java.util.Map;
++import java.util.concurrent.atomic.AtomicLong;
++
++import org.objectweb.asm.ClassReader;
++import org.objectweb.asm.ClassWriter;
++import org.objectweb.asm.Opcodes;
++import org.objectweb.asm.tree.*;
++
++import com.sun.fortress.compiler.runtimeValues.FRR64;
++import com.sun.fortress.compiler.runtimeValues.FZZ32;
++
++/**
++ * PROBE (explorations/perf-probes/unboxing-slice3): N, the library matrix product at RR64 as one Java
++ * operation over the specialised arrays' double[]s (B2), put in by the class loader with the layout L
++ * (RR64Specialiser), under the property fortress.ub3.ops.  Its table has one entry:
++ * <ul>
++ * <li>Matrix's mul, the generic method's closure class FortressLibrary⚙$Matrix☝mul⟦…⟧, at T := RR64.
++ *     Before the expansion, the template's body the_function is kept as the_function$kept, and a new
++ *     the_function asks {@link #canMul} of its operands; where it holds, it makes the result as the
++ *     kept body does (matrix[\T,s0,s2\]()) and fills it by {@link #mul}; where either fails, it
++ *     calls the kept body.</li>
++ * <li>__DefaultMatrix at T := RR64: after the expansion, the class implements {@link DefaultRR64},
++ *     whose rr64$mem answers its field mem, the PrimitiveArray of its elements.</li>
++ * <li>TransposedMatrix at T := RR64: after the expansion, the class implements {@link TransposedRR64},
++ *     whose rr64$inner answers its field mem, the matrix that it transposes.</li>
++ * </ul>
++ * The plan's test, both operands __DefaultMatrix objects, holds at no product of microGPT's two programs:
++ * every library product there has a TransposedMatrix or a view of the program's own vocabulary as an
++ * operand (REPORT.md, section 3).  So the operation reads each operand by the first of these that fits:
++ * a __DefaultMatrix over a specialised PrimitiveArray, its double[]; a TransposedMatrix over one, the
++ * same double[] with the strides exchanged; any other matrix, its elements gathered once into a new
++ * double[] through its own get(i, j), each read a box as the kept body's.  The result is always the
++ * __DefaultMatrix that matrix[\T,s0,s2\]() makes.
++ * The product adds each result element's products from left to right over the inner index, the first
++ * product not added to anything, as the library's leaf and its recursion add them, so no value moves.
++ * It reads and writes the double[]s plainly, asks for the transaction once in the layout "v", and ends
++ * with a full fence.  canMul holds for every pair of operands; mul fails, and the kept body runs, only
++ * where the result is not a __DefaultMatrix over a specialised array.
++ */
++public final class RR64Ops implements Opcodes {
++
++    public static final boolean ON = RR64Specialiser.ON && Boolean.getBoolean("fortress.ub3.ops");
++
++    /** What a specialised __DefaultMatrix at RR64 answers, beside its Fortress methods. */
++    public interface DefaultRR64 {
++        Object rr64$mem();
++    }
++
++    /** What a specialised TransposedMatrix at RR64 answers, beside its Fortress methods. */
++    public interface TransposedRR64 {
++        Object rr64$inner();
++    }
++
++    static final String ME = "com/sun/fortress/runtimeSystem/RR64Ops";
++    static final String DEFAULT = ME + "$DefaultRR64";
++    static final String TRANSPOSED = ME + "$TransposedRR64";
++    static final String KEPT = "the_function$kept";
++
++    static final AtomicLong FAST = new AtomicLong(), KEPT_CALLS = new AtomicLong();
++    static final AtomicLong DIRECT = new AtomicLong(), TRANSPOSED_READS = new AtomicLong(), GATHERED = new AtomicLong();
++    static {
++        if (ON && RR64Specialiser.LOG)
++            Runtime.getRuntime().addShutdownHook(new Thread(() ->
++                System.err.println("[ub3] mul: " + FAST.get() + " products in Java, " + KEPT_CALLS.get() + " by the kept body; operands "
++                                   + DIRECT.get() + " direct, " + TRANSPOSED_READS.get() + " transposed, " + GATHERED.get() + " gathered")));
++    }
++
++    /** Before the expansion: the template of Matrix's mul at T := RR64 gets its test and call. */
++    public static byte[] beforeExpansion(String dename, Map<String, String> xlation, byte[] template) {
++        if (!ON) return template;
++        if (dename.startsWith("fortress/FortressLibrary⚙$Matrix☝mul⟦") && RR64Specialiser.isRR64(xlation, "T"))
++            return mulTemplate(dename, template);
++        return template;
++    }
++
++    /** After the expansion: __DefaultMatrix at T := RR64 answers its store. */
++    public static byte[] afterExpansion(String dename, Map<String, String> xlation, byte[] expanded) {
++        if (!ON) return expanded;
++        if (dename.startsWith("fortress/FortressLibrary$__DefaultMatrix⟦") && RR64Specialiser.isRR64(xlation, "T"))
++            return answer(dename, expanded, DEFAULT, "rr64$mem", "PrimitiveArray");
++        if (dename.startsWith("fortress/FortressLibrary$TransposedMatrix⟦") && RR64Specialiser.isRR64(xlation, "T"))
++            return answer(dename, expanded, TRANSPOSED, "rr64$inner", "Matrix");
++        return expanded;
++    }
++
++    static byte[] mulTemplate(String dename, byte[] template) {
++        ClassNode cn = new ClassNode();
++        new ClassReader(template).accept(cn, ClassReader.SKIP_FRAMES);
++        MethodNode f = null;
++        for (MethodNode m : cn.methods) if (m.name.equals("the_function") && (m.access & ACC_STATIC) != 0) f = m;
++        if (f == null) { RR64Specialiser.log("mul: no the_function in " + dename); return template; }
++        FieldInsnNode make = null; MethodInsnNode apply = null;
++        MethodInsnNode[] size = new MethodInsnNode[3];
++        String[] names = { "s0", "s1", "s2" };
++        for (AbstractInsnNode i = f.instructions.getFirst(); i != null; i = i.getNext()) {
++            if (make == null && i.getOpcode() == GETSTATIC) make = (FieldInsnNode) i;
++            else if (make != null && apply == null && i.getOpcode() == INVOKEINTERFACE
++                     && ((MethodInsnNode) i).name.equals("apply")) apply = (MethodInsnNode) i;
++            if (i.getOpcode() == INVOKESTATIC && ((MethodInsnNode) i).owner.equals("CONST"))
++                for (int k = 0; k < 3; k++)
++                    if (size[k] == null && ((MethodInsnNode) i).name.endsWith("⟦" + names[k] + "⟧"))
++                        size[k] = (MethodInsnNode) i;
++        }
++        if (make == null || apply == null || size[0] == null || size[1] == null || size[2] == null) {
++            RR64Specialiser.log("mul: the body of " + dename + " is not the template's: left as it is");
++            return template;
++        }
++        f.name = KEPT;
++        f.access = (f.access & ~(ACC_PUBLIC | ACC_PROTECTED)) | ACC_PUBLIC;
++        MethodNode g = new MethodNode(ACC_PUBLIC | ACC_STATIC, "the_function", f.desc, null, null);
++        String ret = f.desc.substring(f.desc.indexOf(')') + 1);
++        InsnList l = g.instructions;
++        LabelNode kept = new LabelNode();
++        l.add(new VarInsnNode(ALOAD, 0));
++        l.add(new VarInsnNode(ALOAD, 1));
++        l.add(new MethodInsnNode(INVOKESTATIC, ME, "canMul", "(Ljava/lang/Object;Ljava/lang/Object;)Z", false));
++        l.add(new JumpInsnNode(IFEQ, kept));
++        l.add(make.clone(null));
++        l.add(apply.clone(null));
++        l.add(new VarInsnNode(ASTORE, 2));
++        l.add(new VarInsnNode(ALOAD, 0));
++        l.add(new VarInsnNode(ALOAD, 1));
++        l.add(new VarInsnNode(ALOAD, 2));
++        for (int k = 0; k < 3; k++) l.add(size[k].clone(null));
++        l.add(new MethodInsnNode(INVOKESTATIC, ME, "mul",
++              "(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Lcom/sun/fortress/compiler/runtimeValues/FZZ32;"
++              + "Lcom/sun/fortress/compiler/runtimeValues/FZZ32;Lcom/sun/fortress/compiler/runtimeValues/FZZ32;)Z", false));
++        l.add(new JumpInsnNode(IFEQ, kept));
++        l.add(new VarInsnNode(ALOAD, 2));
++        l.add(new TypeInsnNode(CHECKCAST, ret.substring(1, ret.length() - 1)));
++        l.add(new InsnNode(ARETURN));
++        l.add(kept);
++        l.add(new VarInsnNode(ALOAD, 0));
++        l.add(new VarInsnNode(ALOAD, 1));
++        l.add(new MethodInsnNode(INVOKESTATIC, cn.name, KEPT, f.desc, false));
++        l.add(new InsnNode(ARETURN));
++        cn.methods.add(g);
++        ClassWriter cw = new ClassWriter(ClassWriter.COMPUTE_MAXS);
++        cn.accept(cw);
++        RR64Specialiser.log("mul: " + dename + ": the_function tests its operands, the template's body kept");
++        return cw.toByteArray();
++    }
++
++    /** The class implements the interface iface, whose one method answers the field mem (of a type that names what). */
++    static byte[] answer(String dename, byte[] expanded, String iface, String method, String what) {
++        ClassNode cn = new ClassNode();
++        new ClassReader(expanded).accept(cn, ClassReader.SKIP_FRAMES);
++        FieldNode mem = null;
++        for (FieldNode f : cn.fields)
++            if ((f.access & ACC_STATIC) == 0 && f.name.endsWith("mem") && f.desc.contains(what)) mem = f;
++        if (mem == null) { RR64Specialiser.log("no field mem in " + dename); return expanded; }
++        cn.interfaces.add(iface);
++        MethodNode m = new MethodNode(ACC_PUBLIC, method, "()Ljava/lang/Object;", null, null);
++        m.instructions.add(new VarInsnNode(ALOAD, 0));
++        m.instructions.add(new FieldInsnNode(GETFIELD, cn.name, mem.name, mem.desc));
++        m.instructions.add(new InsnNode(ARETURN));
++        cn.methods.add(m);
++        ClassWriter cw = new ClassWriter(ClassWriter.COMPUTE_MAXS);
++        cn.accept(cw);
++        RR64Specialiser.log(dename + " answers its field " + mem.name);
++        return cw.toByteArray();
++    }
++
++    /* ---------------- run time ---------------- */
++
++    static double[] elements(Object m) {
++        Object s = ((DefaultRR64) m).rr64$mem();
++        return s instanceof RR64Specialiser.Elements ? ((RR64Specialiser.Elements) s).rr64$elements() : null;
++    }
++
++    /** The public get(ZZ32, ZZ32): RR64 of a matrix's class. */
++    static final ClassValue<MethodHandle> GET = new ClassValue<MethodHandle>() {
++        protected MethodHandle computeValue(Class<?> c) {
++            try {
++                return MethodHandles.publicLookup().unreflect(c.getMethod("get", FZZ32.class, FZZ32.class));
++            } catch (ReflectiveOperationException e) {
++                throw new Error("probe ub3: no get(ZZ32, ZZ32) in " + c.getName(), e);
++            }
++        }
++    };
++
++    /** An operand of rows by cols: element (i, j) is e[i rs + j cs]. */
++    static final class View {
++        final double[] e; final int rs, cs;
++        View(double[] e, int rs, int cs) { this.e = e; this.rs = rs; this.cs = cs; }
++    }
++
++    static View view(Object m, int rows, int cols) {
++        if (m instanceof DefaultRR64) {
++            double[] e = elements(m);
++            if (e != null) { if (RR64Specialiser.LOG) DIRECT.incrementAndGet(); return new View(e, cols, 1); }
++        }
++        if (m instanceof TransposedRR64) {
++            Object in = ((TransposedRR64) m).rr64$inner();      // cols by rows
++            if (in instanceof DefaultRR64) {
++                double[] e = elements(in);
++                if (e != null) { if (RR64Specialiser.LOG) TRANSPOSED_READS.incrementAndGet(); return new View(e, 1, rows); }
++            }
++        }
++        MethodHandle get = GET.get(m.getClass());
++        double[] e = new double[rows * cols];
++        try {
++            for (int i = 0; i < rows; i++)
++                for (int j = 0; j < cols; j++)
++                    e[i * cols + j] = ((FRR64) get.invoke(m, FZZ32.make(i), FZZ32.make(j))).getValue();
++        } catch (RuntimeException | Error x) {
++            throw x;
++        } catch (Throwable t) {
++            throw new Error(t);
++        }
++        if (RR64Specialiser.LOG) GATHERED.incrementAndGet();
++        return new View(e, cols, 1);
++    }
++
++    /** Every operand can be read (view); the test is the result's, in mul. */
++    public static boolean canMul(Object a, Object b) {
++        return true;
++    }
++
++    /** r := a b, a of s0 by s1, b of s1 by s2; r row-major (__DefaultMatrix's i s1 + j). */
++    public static boolean mul(Object a, Object b, Object r, FZZ32 s0, FZZ32 s1, FZZ32 s2) {
++        double[] C = r instanceof DefaultRR64 ? elements(r) : null;
++        if (C == null) { if (RR64Specialiser.LOG) KEPT_CALLS.incrementAndGet(); return false; }
++        int n0 = s0.getValue(), n1 = s1.getValue(), n2 = s2.getValue();
++        if (n0 == 0 || n1 == 0 || n2 == 0) return true;
++        if (RR64Specialiser.VOLATILE) RR64Specialiser.outsideTransaction();
++        View A = view(a, n0, n1), B = view(b, n1, n2);
++        double[] ae = A.e, be = B.e;
++        int ars = A.rs, acs = A.cs, brs = B.rs, bcs = B.cs;
++        for (int p = 0; p < n0; p++) {
++            int pa = p * ars, pc = p * n2;
++            for (int q = 0; q < n2; q++) {
++                int qb = q * bcs;
++                double s = ae[pa] * be[qb];
++                for (int k = 1; k < n1; k++) s = s + ae[pa + k * acs] * be[k * brs + qb];
++                C[pc + q] = s;
++            }
++        }
++        VarHandle.fullFence();
++        if (RR64Specialiser.LOG) FAST.incrementAndGet();
++        return true;
++    }
++}
