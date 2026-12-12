@@ -1,0 +1,327 @@
+== compile 3574 ArrayAlgebra$\=fn@61\!30-43⟦16,4,4,16⟧ apply (Lcom/sun/fortress/compiler/runtimeValues/FZZ32;)Lcom/sun/fortress/compiler/runtimeValues/FVoid; (141 bytes)
+  @0 com.sun.fortress.runtimeSystem.BaseTask::inATransaction (59 bytes, compiled c2 4): INLINE inline (hot)
+    @0 java.lang.Thread::currentThread (0 bytes): INLINE intrinsic _currentThread
+    @10 java.lang.Boolean::booleanValue (5 bytes, compiled c1 1): INLINE accessor
+    @38 com.sun.fortress.runtimeSystem.FortressTaskRunner::getTask (12 bytes, compiled c2 4): INLINE inline (hot)
+      @0 java.lang.Thread::currentThread (0 bytes): INLINE intrinsic _currentThread
+    @46 com.sun.fortress.runtimeSystem.FortressTaskRunner::getTask (12 bytes, compiled c2 4): INLINE inline (hot)
+      @0 java.lang.Thread::currentThread (0 bytes): INLINE intrinsic _currentThread
+    @49 com.sun.fortress.runtimeSystem.BaseTask::transaction (5 bytes, compiled c1 1): INLINE accessor
+  @23 MutableFValue::getValue (5 bytes, compiled c1 1): INLINE accessor
+  @43 FL$\=Matrix⟦FRR64,64,16⟧$DefaultTraitMethods::\=_\{_\} (12 bytes, compiled c2 4): INLINE inline (hot)
+    @3 \=ConcreteTuple⟦FZZ32,FZZ32⟧::make (10 bytes, compiled c2 4): INLINE inline (hot)
+    @6 FL$\=Matrix⟦FRR64,64,16⟧$DefaultTraitMethods::\=_\{_\} (9 bytes, compiled c1 3): INLINE inline (hot)
+      @5 FL$\=ReadableArray⟦FRR64,Tuple⟦FZZ32,FZZ32⟧⟧$DefaultTraitMethods::\=_\{_\} (14 bytes, compiled c2 4): INLINE inline (hot)
+        @3 FL$\=Matrix⟦FRR64,64,16⟧$DefaultTraitMethods::offset (32 bytes, compiled c2 4): INLINE inline (hot)
+          @3 \=ConcreteTuple⟦FZZ32,FZZ32⟧::e1 (5 bytes, compiled c1 1): INLINE accessor
+          @12 \=ConcreteTuple⟦FZZ32,FZZ32⟧::e2 (5 bytes, compiled c1 1): INLINE accessor
+          @20 FL$\=Matrix⟦FRR64,64,16⟧$DefaultTraitMethods::offset (16 bytes, compiled c1 3): INLINE inline (hot)
+            @6 FL$\=Array2⟦FRR64,0,64,0,16⟧$DefaultTraitMethods::offset (244 bytes, compiled c2 4): INLINE inline (hot)
+              @2 \=ConcreteTuple⟦FZZ32,FZZ32⟧::make (10 bytes, compiled c2 4): INLINE inline (hot)
+              @9 \=ConcreteTuple⟦FZZ32,FZZ32⟧::e1 (5 bytes, compiled c1 1): INLINE accessor
+              @18 \=ConcreteTuple⟦FZZ32,FZZ32⟧::e2 (5 bytes, compiled c1 1): INLINE accessor
+              @33 FZZ32::make (21 bytes, compiled c2 4): INLINE inline (hot)
+              @36 fortress.FortressLibrary::- (9 bytes, compiled c2 4): INLINE inline (hot)
+                @5 FL$ZZ32::-☞0 (6 bytes, compiled c1 3): INLINE inline (hot)
+                  @2 FL$ZZ32::-☞0♙ (9 bytes, compiled c1 3): INLINE inline (hot)
+                    @5 native.com.sun.fortress.nativeHelpers.simpleIntArith::intOverflowingSub (15 bytes, compiled c1 3): INLINE inline (hot)
+                      @1 FZZ32::getValue (5 bytes, compiled c1 1): INLINE accessor
+                      @5 FZZ32::getValue (5 bytes, compiled c1 1): INLINE accessor
+                      @8 com.sun.fortress.nativeHelpers.simpleIntArith::intOverflowingSub (22 bytes, compiled c2 4): INLINE inline (hot)
+                      @11 FZZ32::make (21 bytes, compiled c2 4): INLINE inline (hot)
+              @48 FZZ32::make (21 bytes, compiled c2 4): INLINE inline (hot)
+              @51 fortress.FortressLibrary::- (9 bytes, compiled c2 4): INLINE inline (hot)
+                @5 FL$ZZ32::-☞0 (6 bytes, compiled c1 3): INLINE inline (hot)
+                  @2 FL$ZZ32::-☞0♙ (9 bytes, compiled c1 3): INLINE inline (hot)
+                    @5 native.com.sun.fortress.nativeHelpers.simpleIntArith::intOverflowingSub (15 bytes, compiled c1 3): INLINE inline (hot)
+                      @1 FZZ32::getValue (5 bytes, compiled c1 1): INLINE accessor
+                      @5 FZZ32::getValue (5 bytes, compiled c1 1): INLINE accessor
+                      @8 com.sun.fortress.nativeHelpers.simpleIntArith::intOverflowingSub (22 bytes, compiled c2 4): INLINE inline (hot)
+                      @11 FZZ32::make (21 bytes, compiled c2 4): INLINE inline (hot)
+              @63 FZZ32::make (21 bytes, compiled c2 4): INLINE inline (hot)
+              @66 fortress.FortressLibrary::\^ (9 bytes, compiled c2 4): INLINE inline (hot)
+                @5 FL$ZZ32::\^☞0 (6 bytes, compiled c1 3): INLINE inline (hot)
+                  @2 FL$ZZ32::\^☞0♙ (9 bytes, compiled c1 3): INLINE inline (hot)
+                    @5 native.com.sun.fortress.nativeHelpers.simpleIntArith::intLT (15 bytes, compiled c2 4): INLINE inline (hot)
+                      @1 FZZ32::getValue (5 bytes, compiled c1 1): INLINE accessor
+                      @5 FZZ32::getValue (5 bytes, compiled c1 1): INLINE accessor
+                      @8 com.sun.fortress.nativeHelpers.simpleIntArith::intLT (11 bytes, compiled c1 3): INLINE inline (hot)
+                      @11 FBoolean::make (21 bytes, compiled c2 4): INLINE inline (hot)
+              @69 FBoolean::getValue (5 bytes, compiled c1 1): INLINE accessor
+              @97 FVoid::make (4 bytes, compiled c2 4): INLINE inline (hot)
+              @108 FZZ32::make (21 bytes, compiled c2 4): INLINE inline (hot)
+              @111 fortress.FortressLibrary::\^ (9 bytes, compiled c2 4): INLINE inline (hot)
+                @5 FL$ZZ32::\^☞0 (6 bytes, compiled c1 3): INLINE inline (hot)
+                  @2 FL$ZZ32::\^☞0♙ (9 bytes, compiled c1 3): INLINE inline (hot)
+                    @5 native.com.sun.fortress.nativeHelpers.simpleIntArith::intLT (15 bytes, compiled c2 4): INLINE inline (hot)
+                      @1 FZZ32::getValue (5 bytes, compiled c1 1): INLINE accessor
+                      @5 FZZ32::getValue (5 bytes, compiled c1 1): INLINE accessor
+                      @8 com.sun.fortress.nativeHelpers.simpleIntArith::intLT (11 bytes, compiled c1 3): INLINE inline (hot)
+                      @11 FBoolean::make (21 bytes, compiled c2 4): INLINE inline (hot)
+              @114 FBoolean::getValue (5 bytes, compiled c1 1): INLINE accessor
+              @120 FVoid::make (4 bytes, compiled c2 4): INLINE inline (hot)
+              @153 FZZ32::make (21 bytes, compiled c2 4): INLINE inline (hot)
+              @156 fortress.FortressLibrary::\^ (9 bytes, compiled c2 4): INLINE inline (hot)
+                @5 FL$ZZ32::\^☞0 (6 bytes, compiled c1 3): INLINE inline (hot)
+                  @2 FL$ZZ32::\^☞0♙ (9 bytes, compiled c1 3): INLINE inline (hot)
+                    @5 native.com.sun.fortress.nativeHelpers.simpleIntArith::intLT (15 bytes, compiled c2 4): INLINE inline (hot)
+                      @1 FZZ32::getValue (5 bytes, compiled c1 1): INLINE accessor
+                      @5 FZZ32::getValue (5 bytes, compiled c1 1): INLINE accessor
+                      @8 com.sun.fortress.nativeHelpers.simpleIntArith::intLT (11 bytes, compiled c1 3): INLINE inline (hot)
+                      @11 FBoolean::make (21 bytes, compiled c2 4): INLINE inline (hot)
+              @159 FBoolean::getValue (5 bytes, compiled c1 1): INLINE accessor
+              @187 FVoid::make (4 bytes, compiled c2 4): INLINE inline (hot)
+              @198 FZZ32::make (21 bytes, compiled c2 4): INLINE inline (hot)
+              @201 fortress.FortressLibrary::\^ (9 bytes, compiled c2 4): INLINE inline (hot)
+                @5 FL$ZZ32::\^☞0 (6 bytes, compiled c1 3): INLINE inline (hot)
+                  @2 FL$ZZ32::\^☞0♙ (9 bytes, compiled c1 3): INLINE inline (hot)
+                    @5 native.com.sun.fortress.nativeHelpers.simpleIntArith::intLT (15 bytes, compiled c2 4): INLINE inline (hot)
+                      @1 FZZ32::getValue (5 bytes, compiled c1 1): INLINE accessor
+                      @5 FZZ32::getValue (5 bytes, compiled c1 1): INLINE accessor
+                      @8 com.sun.fortress.nativeHelpers.simpleIntArith::intLT (11 bytes, compiled c1 3): INLINE inline (hot)
+                      @11 FBoolean::make (21 bytes, compiled c2 4): INLINE inline (hot)
+              @204 FBoolean::getValue (5 bytes, compiled c1 1): INLINE accessor
+              @210 FVoid::make (4 bytes, compiled c2 4): INLINE inline (hot)
+              @240 \=ConcreteTuple⟦FZZ32,FZZ32⟧::make (10 bytes, compiled c2 4): INLINE inline (hot)
+            @12 \=ConcreteTuple⟦FZZ32,FZZ32⟧::castTo (22 bytes, compiled c2 4): INLINE inline (hot)
+              @1 \=ConcreteTuple⟦FZZ32,FZZ32⟧::o1 (5 bytes, compiled c1 1): INLINE accessor
+              @10 \=ConcreteTuple⟦FZZ32,FZZ32⟧::o2 (5 bytes, compiled c1 1): INLINE accessor
+              @18 \=ConcreteTuple⟦FZZ32,FZZ32⟧::make (10 bytes, compiled c2 4): INLINE inline (hot)
+          @28 \=ConcreteTuple⟦FZZ32,FZZ32⟧::castTo (22 bytes, compiled c2 4): INLINE inline (hot)
+            @1 \=ConcreteTuple⟦FZZ32,FZZ32⟧::o1 (5 bytes, compiled c1 1): INLINE accessor
+            @10 \=ConcreteTuple⟦FZZ32,FZZ32⟧::o2 (5 bytes, compiled c1 1): INLINE accessor
+            @18 \=ConcreteTuple⟦FZZ32,FZZ32⟧::make (10 bytes, compiled c2 4): INLINE inline (hot)
+        @8 FL$\=__DefaultMatrix⟦FRR64,64,16⟧::get (24 bytes, compiled c2 4): INLINE inline (hot)
+          @3 \=ConcreteTuple⟦FZZ32,FZZ32⟧::e1 (5 bytes, compiled c1 1): INLINE accessor
+          @12 \=ConcreteTuple⟦FZZ32,FZZ32⟧::e2 (5 bytes, compiled c1 1): INLINE accessor
+          @20 FL$\=__DefaultMatrix⟦FRR64,64,16⟧::get (7 bytes, compiled c1 3): INLINE inline (hot)
+            @3 FL$\=__DefaultMatrix⟦FRR64,64,16⟧::get♙ (55 bytes, compiled c2 4): INLINE inline (hot)
+              @2 \=ConcreteTuple⟦FZZ32,FZZ32⟧::make (10 bytes, compiled c2 4): INLINE inline (hot)
+              @9 \=ConcreteTuple⟦FZZ32,FZZ32⟧::e1 (5 bytes, compiled c1 1): INLINE accessor
+              @18 \=ConcreteTuple⟦FZZ32,FZZ32⟧::e2 (5 bytes, compiled c1 1): INLINE accessor
+              @37 FZZ32::make (21 bytes, compiled c2 4): INLINE inline (hot)
+              @40 fortress.FortressLibrary::juxtaposition (9 bytes, compiled c2 4): INLINE inline (hot)
+                @5 FL$ZZ32::juxtaposition☞0 (6 bytes, compiled c1 3): INLINE inline (hot)
+                  @2 FL$ZZ32::juxtaposition☞0♙ (9 bytes, compiled c1 3): INLINE inline (hot)
+                    @5 native.com.sun.fortress.nativeHelpers.simpleIntArith::intOverflowingMul (15 bytes, compiled c1 3): INLINE inline (hot)
+                      @1 FZZ32::getValue (5 bytes, compiled c1 1): INLINE accessor
+                      @5 FZZ32::getValue (5 bytes, compiled c1 1): INLINE accessor
+                      @8 com.sun.fortress.nativeHelpers.simpleIntArith::intOverflowingMul (9 bytes, compiled c1 3): INLINE inline (hot)
+                        @5 com.sun.fortress.nativeHelpers.simpleIntArith::longOverflowingToInt (18 bytes, compiled c2 4): INLINE inline (hot)
+                      @11 FZZ32::make (21 bytes, compiled c2 4): INLINE inline (hot)
+              @48 fortress.FortressLibrary::+ (9 bytes, compiled c2 4): INLINE inline (hot)
+                @5 FL$ZZ32::+☞0 (6 bytes, compiled c1 3): INLINE inline (hot)
+                  @2 FL$ZZ32::+☞0♙ (9 bytes, compiled c1 3): INLINE inline (hot)
+                    @5 native.com.sun.fortress.nativeHelpers.simpleIntArith::intOverflowingAdd (15 bytes, compiled c1 3): INLINE inline (hot)
+                      @1 FZZ32::getValue (5 bytes, compiled c1 1): INLINE accessor
+                      @5 FZZ32::getValue (5 bytes, compiled c1 1): INLINE accessor
+                      @8 com.sun.fortress.nativeHelpers.simpleIntArith::intOverflowingAdd (22 bytes, compiled c2 4): INLINE inline (hot)
+                      @11 FZZ32::make (21 bytes, compiled c2 4): INLINE inline (hot)
+              @51 NativeArray$\=PrimitiveArray⟦FRR64,1024⟧::get (6 bytes, compiled c2 4): INLINE inline (hot)
+                @2 NativeArray$\=PrimitiveArray⟦FRR64,1024⟧::get♙ (15 bytes, compiled c1 3): INLINE inline (hot)
+                  @5 FZZ32::getValue (5 bytes, compiled c1 1): INLINE accessor
+                  @8 com.sun.fortress.runtimeSystem.RR64Specialiser::getV (12 bytes, compiled c2 4): INLINE inline (hot)
+                    @0 com.sun.fortress.runtimeSystem.RR64Specialiser::outsideTransaction (18 bytes, compiled c1 3): INLINE inline (hot)
+                      @0 com.sun.fortress.runtimeSystem.RR64Specialiser::transaction (17 bytes, compiled c2 4): INLINE inline (hot)
+                        @0 java.lang.Thread::currentThread (0 bytes): INLINE intrinsic _currentThread
+                        @9 com.sun.fortress.runtimeSystem.BaseTask::getCurrentTransaction (47 bytes, compiled c2 4): INLINE inline (hot)
+                          @0 java.lang.Thread::currentThread (0 bytes): INLINE intrinsic _currentThread
+                          @10 java.lang.Boolean::booleanValue (5 bytes, compiled c1 1): INLINE accessor
+                          @30 com.sun.fortress.runtimeSystem.FortressTaskRunner::getTask (12 bytes, compiled c2 4): INLINE inline (hot)
+                            @0 java.lang.Thread::currentThread (0 bytes): INLINE intrinsic _currentThread
+                          @38 com.sun.fortress.runtimeSystem.FortressTaskRunner::getTask (12 bytes, compiled c2 4): INLINE inline (hot)
+                            @0 java.lang.Thread::currentThread (0 bytes): INLINE intrinsic _currentThread
+                          @41 com.sun.fortress.runtimeSystem.BaseTask::transaction (5 bytes, compiled c1 1): INLINE accessor
+                    @8 java.lang.invoke.VarHandleGuards::guard_LI_D (78 bytes, compiled c1 2): INLINE force inline by annotation
+                      @2 java.lang.invoke.VarHandle::checkAccessModeThenIsDirect (29 bytes, compiled c2 4): INLINE force inline by annotation
+                      @42 java.lang.invoke.VarForm::getMemberName (38 bytes, compiled c2 4): INLINE force inline by annotation
+                      @45 java.lang.invoke.VarHandleDoubles$Array::getVolatile (42 bytes, compiled c1 2): INLINE force inline by annotation
+                        @23 jdk.internal.util.Preconditions::checkIndex (18 bytes, compiled c2 4): INLINE intrinsic _Preconditions_checkIndex
+                        @38 jdk.internal.misc.Unsafe::getDoubleVolatile (0 bytes): INLINE intrinsic _getDoubleVolatile
+                  @11 FRR64::make (21 bytes, compiled c2 4): INLINE inline (hot)
+  @55 ArrayAlgebra$Blocks⟦4,16,4⟧::m (5 bytes, compiled c1 3): INLINE inline (hot)
+    @1 ArrayAlgebra$Blocks⟦4,16,4⟧::m♙ (5 bytes, compiled c1 1): INLINE accessor
+  @67 FZZ32::make (21 bytes, compiled c2 4): INLINE inline (hot)
+  @70 fortress.FortressLibrary::DIV (9 bytes, compiled c2 4): INLINE inline (hot)
+    @5 FL$ZZ32::DIV☞0 (6 bytes, compiled c1 3): INLINE inline (hot)
+      @2 FL$ZZ32::DIV☞0♙ (9 bytes, compiled c1 3): INLINE inline (hot)
+        @5 native.com.sun.fortress.nativeHelpers.simpleIntArith::intOverflowingDiv (15 bytes, compiled c1 3): INLINE inline (hot)
+          @1 FZZ32::getValue (5 bytes, compiled c1 1): INLINE accessor
+          @5 FZZ32::getValue (5 bytes, compiled c1 1): INLINE accessor
+          @8 com.sun.fortress.nativeHelpers.simpleIntArith::intOverflowingDiv (31 bytes, compiled c2 4): INLINE inline (hot)
+          @11 FZZ32::make (21 bytes, compiled c2 4): INLINE inline (hot)
+  @78 FZZ32::make (21 bytes, compiled c2 4): INLINE inline (hot)
+  @81 fortress.FortressLibrary::juxtaposition (9 bytes, compiled c2 4): INLINE inline (hot)
+    @5 FL$ZZ32::juxtaposition☞0 (6 bytes, compiled c1 3): INLINE inline (hot)
+      @2 FL$ZZ32::juxtaposition☞0♙ (9 bytes, compiled c1 3): INLINE inline (hot)
+        @5 native.com.sun.fortress.nativeHelpers.simpleIntArith::intOverflowingMul (15 bytes, compiled c1 3): INLINE inline (hot)
+          @1 FZZ32::getValue (5 bytes, compiled c1 1): INLINE accessor
+          @5 FZZ32::getValue (5 bytes, compiled c1 1): INLINE accessor
+          @8 com.sun.fortress.nativeHelpers.simpleIntArith::intOverflowingMul (9 bytes, compiled c1 3): INLINE inline (hot)
+            @5 com.sun.fortress.nativeHelpers.simpleIntArith::longOverflowingToInt (18 bytes, compiled c2 4): INLINE inline (hot)
+          @11 FZZ32::make (21 bytes, compiled c2 4): INLINE inline (hot)
+  @88 fortress.FortressLibrary::+ (9 bytes, compiled c2 4): INLINE inline (hot)
+    @5 FL$ZZ32::+☞0 (6 bytes, compiled c1 3): INLINE inline (hot)
+      @2 FL$ZZ32::+☞0♙ (9 bytes, compiled c1 3): INLINE inline (hot)
+        @5 native.com.sun.fortress.nativeHelpers.simpleIntArith::intOverflowingAdd (15 bytes, compiled c1 3): INLINE inline (hot)
+          @1 FZZ32::getValue (5 bytes, compiled c1 1): INLINE accessor
+          @5 FZZ32::getValue (5 bytes, compiled c1 1): INLINE accessor
+          @8 com.sun.fortress.nativeHelpers.simpleIntArith::intOverflowingAdd (22 bytes, compiled c2 4): INLINE inline (hot)
+          @11 FZZ32::make (21 bytes, compiled c2 4): INLINE inline (hot)
+  @95 FL$\=Matrix⟦FRR64,64,4⟧$DefaultTraitMethods::\=_\{_\} (12 bytes, compiled c2 4): INLINE inline (hot)
+    @3 \=ConcreteTuple⟦FZZ32,FZZ32⟧::make (10 bytes, compiled c2 4): INLINE inline (hot)
+    @6 FL$\=Matrix⟦FRR64,64,4⟧$DefaultTraitMethods::\=_\{_\} (9 bytes, compiled c1 3): INLINE inline (hot)
+      @5 FL$\=ReadableArray⟦FRR64,Tuple⟦FZZ32,FZZ32⟧⟧$DefaultTraitMethods::\=_\{_\} (14 bytes, compiled c2 4): INLINE inline (hot)
+        @3 FL$\=Matrix⟦FRR64,64,4⟧$DefaultTraitMethods::offset (32 bytes, compiled c2 4): INLINE inline (hot)
+          @3 \=ConcreteTuple⟦FZZ32,FZZ32⟧::e1 (5 bytes, compiled c1 1): INLINE accessor
+          @12 \=ConcreteTuple⟦FZZ32,FZZ32⟧::e2 (5 bytes, compiled c1 1): INLINE accessor
+          @20 FL$\=Matrix⟦FRR64,64,4⟧$DefaultTraitMethods::offset (16 bytes, compiled c1 3): INLINE inline (hot)
+            @6 FL$\=Array2⟦FRR64,0,64,0,4⟧$DefaultTraitMethods::offset (244 bytes, compiled c2 4): INLINE inline (hot)
+              @2 \=ConcreteTuple⟦FZZ32,FZZ32⟧::make (10 bytes, compiled c2 4): INLINE inline (hot)
+              @9 \=ConcreteTuple⟦FZZ32,FZZ32⟧::e1 (5 bytes, compiled c1 1): INLINE accessor
+              @18 \=ConcreteTuple⟦FZZ32,FZZ32⟧::e2 (5 bytes, compiled c1 1): INLINE accessor
+              @33 FZZ32::make (21 bytes, compiled c2 4): INLINE inline (hot)
+              @36 fortress.FortressLibrary::- (9 bytes, compiled c2 4): INLINE inline (hot)
+                @5 FL$ZZ32::-☞0 (6 bytes, compiled c1 3): INLINE inline (hot)
+                  @2 FL$ZZ32::-☞0♙ (9 bytes, compiled c1 3): INLINE inline (hot)
+                    @5 native.com.sun.fortress.nativeHelpers.simpleIntArith::intOverflowingSub (15 bytes, compiled c1 3): INLINE inline (hot)
+                      @1 FZZ32::getValue (5 bytes, compiled c1 1): INLINE accessor
+                      @5 FZZ32::getValue (5 bytes, compiled c1 1): INLINE accessor
+                      @8 com.sun.fortress.nativeHelpers.simpleIntArith::intOverflowingSub (22 bytes, compiled c2 4): INLINE inline (hot)
+                      @11 FZZ32::make (21 bytes, compiled c2 4): INLINE inline (hot)
+              @48 FZZ32::make (21 bytes, compiled c2 4): INLINE inline (hot)
+              @51 fortress.FortressLibrary::- (9 bytes, compiled c2 4): INLINE inline (hot)
+                @5 FL$ZZ32::-☞0 (6 bytes, compiled c1 3): INLINE inline (hot)
+                  @2 FL$ZZ32::-☞0♙ (9 bytes, compiled c1 3): INLINE inline (hot)
+                    @5 native.com.sun.fortress.nativeHelpers.simpleIntArith::intOverflowingSub (15 bytes, compiled c1 3): INLINE inline (hot)
+                      @1 FZZ32::getValue (5 bytes, compiled c1 1): INLINE accessor
+                      @5 FZZ32::getValue (5 bytes, compiled c1 1): INLINE accessor
+                      @8 com.sun.fortress.nativeHelpers.simpleIntArith::intOverflowingSub (22 bytes, compiled c2 4): INLINE inline (hot)
+                      @11 FZZ32::make (21 bytes, compiled c2 4): INLINE inline (hot)
+              @63 FZZ32::make (21 bytes, compiled c2 4): INLINE inline (hot)
+              @66 fortress.FortressLibrary::\^ (9 bytes, compiled c2 4): INLINE inline (hot)
+                @5 FL$ZZ32::\^☞0 (6 bytes, compiled c1 3): INLINE inline (hot)
+                  @2 FL$ZZ32::\^☞0♙ (9 bytes, compiled c1 3): INLINE inline (hot)
+                    @5 native.com.sun.fortress.nativeHelpers.simpleIntArith::intLT (15 bytes, compiled c2 4): INLINE inline (hot)
+                      @1 FZZ32::getValue (5 bytes, compiled c1 1): INLINE accessor
+                      @5 FZZ32::getValue (5 bytes, compiled c1 1): INLINE accessor
+                      @8 com.sun.fortress.nativeHelpers.simpleIntArith::intLT (11 bytes, compiled c1 3): INLINE inline (hot)
+                      @11 FBoolean::make (21 bytes, compiled c2 4): INLINE inline (hot)
+              @69 FBoolean::getValue (5 bytes, compiled c1 1): INLINE accessor
+              @97 FVoid::make (4 bytes, compiled c2 4): INLINE inline (hot)
+              @108 FZZ32::make (21 bytes, compiled c2 4): INLINE inline (hot)
+              @111 fortress.FortressLibrary::\^ (9 bytes, compiled c2 4): INLINE inline (hot)
+                @5 FL$ZZ32::\^☞0 (6 bytes, compiled c1 3): INLINE inline (hot)
+                  @2 FL$ZZ32::\^☞0♙ (9 bytes, compiled c1 3): INLINE inline (hot)
+                    @5 native.com.sun.fortress.nativeHelpers.simpleIntArith::intLT (15 bytes, compiled c2 4): INLINE inline (hot)
+                      @1 FZZ32::getValue (5 bytes, compiled c1 1): INLINE accessor
+                      @5 FZZ32::getValue (5 bytes, compiled c1 1): INLINE accessor
+                      @8 com.sun.fortress.nativeHelpers.simpleIntArith::intLT (11 bytes, compiled c1 3): INLINE inline (hot)
+                      @11 FBoolean::make (21 bytes, compiled c2 4): INLINE inline (hot)
+              @114 FBoolean::getValue (5 bytes, compiled c1 1): INLINE accessor
+              @120 FVoid::make (4 bytes, compiled c2 4): INLINE inline (hot)
+              @153 FZZ32::make (21 bytes, compiled c2 4): INLINE inline (hot)
+              @156 fortress.FortressLibrary::\^ (9 bytes, compiled c2 4): INLINE inline (hot)
+                @5 FL$ZZ32::\^☞0 (6 bytes, compiled c1 3): INLINE inline (hot)
+                  @2 FL$ZZ32::\^☞0♙ (9 bytes, compiled c1 3): INLINE inline (hot)
+                    @5 native.com.sun.fortress.nativeHelpers.simpleIntArith::intLT (15 bytes, compiled c2 4): INLINE inline (hot)
+                      @1 FZZ32::getValue (5 bytes, compiled c1 1): INLINE accessor
+                      @5 FZZ32::getValue (5 bytes, compiled c1 1): INLINE accessor
+                      @8 com.sun.fortress.nativeHelpers.simpleIntArith::intLT (11 bytes, compiled c1 3): INLINE inline (hot)
+                      @11 FBoolean::make (21 bytes, compiled c2 4): INLINE inline (hot)
+              @159 FBoolean::getValue (5 bytes, compiled c1 1): INLINE accessor
+              @187 FVoid::make (4 bytes, compiled c2 4): INLINE inline (hot)
+              @198 FZZ32::make (21 bytes, compiled c2 4): INLINE inline (hot)
+              @201 fortress.FortressLibrary::\^ (9 bytes, compiled c2 4): INLINE inline (hot)
+                @5 FL$ZZ32::\^☞0 (6 bytes, compiled c1 3): INLINE inline (hot)
+                  @2 FL$ZZ32::\^☞0♙ (9 bytes, compiled c1 3): INLINE inline (hot)
+                    @5 native.com.sun.fortress.nativeHelpers.simpleIntArith::intLT (15 bytes, compiled c2 4): INLINE inline (hot)
+                      @1 FZZ32::getValue (5 bytes, compiled c1 1): INLINE accessor
+                      @5 FZZ32::getValue (5 bytes, compiled c1 1): INLINE accessor
+                      @8 com.sun.fortress.nativeHelpers.simpleIntArith::intLT (11 bytes, compiled c1 3): INLINE inline (hot)
+                      @11 FBoolean::make (21 bytes, compiled c2 4): INLINE inline (hot)
+              @204 FBoolean::getValue (5 bytes, compiled c1 1): INLINE accessor
+              @210 FVoid::make (4 bytes, compiled c2 4): INLINE inline (hot)
+              @240 \=ConcreteTuple⟦FZZ32,FZZ32⟧::make (10 bytes, compiled c2 4): INLINE inline (hot)
+            @12 \=ConcreteTuple⟦FZZ32,FZZ32⟧::castTo (22 bytes, compiled c2 4): INLINE inline (hot)
+              @1 \=ConcreteTuple⟦FZZ32,FZZ32⟧::o1 (5 bytes, compiled c1 1): INLINE accessor
+              @10 \=ConcreteTuple⟦FZZ32,FZZ32⟧::o2 (5 bytes, compiled c1 1): INLINE accessor
+              @18 \=ConcreteTuple⟦FZZ32,FZZ32⟧::make (10 bytes, compiled c2 4): INLINE inline (hot)
+          @28 \=ConcreteTuple⟦FZZ32,FZZ32⟧::castTo (22 bytes, compiled c2 4): INLINE inline (hot)
+            @1 \=ConcreteTuple⟦FZZ32,FZZ32⟧::o1 (5 bytes, compiled c1 1): INLINE accessor
+            @10 \=ConcreteTuple⟦FZZ32,FZZ32⟧::o2 (5 bytes, compiled c1 1): INLINE accessor
+            @18 \=ConcreteTuple⟦FZZ32,FZZ32⟧::make (10 bytes, compiled c2 4): INLINE inline (hot)
+        @8 FL$\=__DefaultMatrix⟦FRR64,64,4⟧::get (24 bytes, compiled c2 4): INLINE inline (hot)
+          @3 \=ConcreteTuple⟦FZZ32,FZZ32⟧::e1 (5 bytes, compiled c1 1): INLINE accessor
+          @12 \=ConcreteTuple⟦FZZ32,FZZ32⟧::e2 (5 bytes, compiled c1 1): INLINE accessor
+          @20 FL$\=__DefaultMatrix⟦FRR64,64,4⟧::get (7 bytes, compiled c1 3): INLINE inline (hot)
+            @3 FL$\=__DefaultMatrix⟦FRR64,64,4⟧::get♙ (55 bytes, compiled c2 4): INLINE inline (hot)
+              @2 \=ConcreteTuple⟦FZZ32,FZZ32⟧::make (10 bytes, compiled c2 4): INLINE inline (hot)
+              @9 \=ConcreteTuple⟦FZZ32,FZZ32⟧::e1 (5 bytes, compiled c1 1): INLINE accessor
+              @18 \=ConcreteTuple⟦FZZ32,FZZ32⟧::e2 (5 bytes, compiled c1 1): INLINE accessor
+              @37 FZZ32::make (21 bytes, compiled c2 4): INLINE inline (hot)
+              @40 fortress.FortressLibrary::juxtaposition (9 bytes, compiled c2 4): INLINE inline (hot)
+                @5 FL$ZZ32::juxtaposition☞0 (6 bytes, compiled c1 3): INLINE inline (hot)
+                  @2 FL$ZZ32::juxtaposition☞0♙ (9 bytes, compiled c1 3): INLINE inline (hot)
+                    @5 native.com.sun.fortress.nativeHelpers.simpleIntArith::intOverflowingMul (15 bytes, compiled c1 3): INLINE inline (hot)
+                      @1 FZZ32::getValue (5 bytes, compiled c1 1): INLINE accessor
+                      @5 FZZ32::getValue (5 bytes, compiled c1 1): INLINE accessor
+                      @8 com.sun.fortress.nativeHelpers.simpleIntArith::intOverflowingMul (9 bytes, compiled c1 3): INLINE inline (hot)
+                        @5 com.sun.fortress.nativeHelpers.simpleIntArith::longOverflowingToInt (18 bytes, compiled c2 4): INLINE inline (hot)
+                      @11 FZZ32::make (21 bytes, compiled c2 4): INLINE inline (hot)
+              @48 fortress.FortressLibrary::+ (9 bytes, compiled c2 4): INLINE inline (hot)
+                @5 FL$ZZ32::+☞0 (6 bytes, compiled c1 3): INLINE inline (hot)
+                  @2 FL$ZZ32::+☞0♙ (9 bytes, compiled c1 3): INLINE inline (hot)
+                    @5 native.com.sun.fortress.nativeHelpers.simpleIntArith::intOverflowingAdd (15 bytes, compiled c1 3): INLINE inline (hot)
+                      @1 FZZ32::getValue (5 bytes, compiled c1 1): INLINE accessor
+                      @5 FZZ32::getValue (5 bytes, compiled c1 1): INLINE accessor
+                      @8 com.sun.fortress.nativeHelpers.simpleIntArith::intOverflowingAdd (22 bytes, compiled c2 4): INLINE inline (hot)
+                      @11 FZZ32::make (21 bytes, compiled c2 4): INLINE inline (hot)
+              @51 NativeArray$\=PrimitiveArray⟦FRR64,256⟧::get (6 bytes, compiled c1 3): INLINE inline (hot)
+                @2 NativeArray$\=PrimitiveArray⟦FRR64,256⟧::get♙ (15 bytes, compiled c1 3): INLINE inline (hot)
+                  @5 FZZ32::getValue (5 bytes, compiled c1 1): INLINE accessor
+                  @8 com.sun.fortress.runtimeSystem.RR64Specialiser::getV (12 bytes, compiled c2 4): INLINE inline (hot)
+                    @0 com.sun.fortress.runtimeSystem.RR64Specialiser::outsideTransaction (18 bytes, compiled c1 3): INLINE inline (hot)
+                      @0 com.sun.fortress.runtimeSystem.RR64Specialiser::transaction (17 bytes, compiled c2 4): INLINE inline (hot)
+                        @0 java.lang.Thread::currentThread (0 bytes): INLINE intrinsic _currentThread
+                        @9 com.sun.fortress.runtimeSystem.BaseTask::getCurrentTransaction (47 bytes, compiled c2 4): INLINE inline (hot)
+                          @0 java.lang.Thread::currentThread (0 bytes): INLINE intrinsic _currentThread
+                          @10 java.lang.Boolean::booleanValue (5 bytes, compiled c1 1): INLINE accessor
+                          @30 com.sun.fortress.runtimeSystem.FortressTaskRunner::getTask (12 bytes, compiled c2 4): INLINE inline (hot)
+                            @0 java.lang.Thread::currentThread (0 bytes): INLINE intrinsic _currentThread
+                          @38 com.sun.fortress.runtimeSystem.FortressTaskRunner::getTask (12 bytes, compiled c2 4): INLINE inline (hot)
+                            @0 java.lang.Thread::currentThread (0 bytes): INLINE intrinsic _currentThread
+                          @41 com.sun.fortress.runtimeSystem.BaseTask::transaction (5 bytes, compiled c1 1): INLINE accessor
+                    @8 java.lang.invoke.VarHandleGuards::guard_LI_D (78 bytes, compiled c1 2): INLINE force inline by annotation
+                      @2 java.lang.invoke.VarHandle::checkAccessModeThenIsDirect (29 bytes, compiled c2 4): INLINE force inline by annotation
+                      @42 java.lang.invoke.VarForm::getMemberName (38 bytes, compiled c2 4): INLINE force inline by annotation
+                      @45 java.lang.invoke.VarHandleDoubles$Array::getVolatile (42 bytes, compiled c1 2): INLINE force inline by annotation
+                        @23 jdk.internal.util.Preconditions::checkIndex (18 bytes, compiled c2 4): INLINE intrinsic _Preconditions_checkIndex
+                        @38 jdk.internal.misc.Unsafe::getDoubleVolatile (0 bytes): INLINE intrinsic _getDoubleVolatile
+                  @11 FRR64::make (21 bytes, compiled c2 4): INLINE inline (hot)
+  @100 fortress.FortressLibrary::juxtaposition (9 bytes, compiled c2 4): INLINE inline (hot)
+    @5 FL$RR64::juxtaposition☞0 (6 bytes, compiled c1 2): INLINE inline (hot)
+      @2 FL$RR64::juxtaposition☞0♙ (9 bytes, compiled c1 2): INLINE inline (hot)
+        @5 native.com.sun.fortress.nativeHelpers.simpleDoubleArith::doubleMul (15 bytes, compiled c1 2): INLINE inline (hot)
+          @1 FRR64::getValue (5 bytes, compiled c1 1): INLINE accessor
+          @5 FRR64::getValue (5 bytes, compiled c1 1): INLINE accessor
+          @8 com.sun.fortress.nativeHelpers.simpleDoubleArith::doubleMul (4 bytes, compiled c1 2): INLINE inline (hot)
+          @11 FRR64::make (21 bytes, compiled c2 4): INLINE inline (hot)
+  @103 fortress.FortressLibrary::+ (9 bytes, compiled c2 4): INLINE inline (hot)
+    @5 FL$RR64::+☞0 (6 bytes, compiled c1 3): INLINE inline (hot)
+      @2 FL$RR64::+☞0♙ (9 bytes, compiled c1 3): INLINE inline (hot)
+        @5 native.com.sun.fortress.nativeHelpers.simpleDoubleArith::doubleAdd (15 bytes, compiled c1 3): INLINE inline (hot)
+          @1 FRR64::getValue (5 bytes, compiled c1 1): INLINE accessor
+          @5 FRR64::getValue (5 bytes, compiled c1 1): INLINE accessor
+          @8 com.sun.fortress.nativeHelpers.simpleDoubleArith::doubleAdd (4 bytes, compiled c1 3): INLINE inline (hot)
+          @11 FRR64::make (21 bytes, compiled c2 4): INLINE inline (hot)
+  @108 com.sun.fortress.runtimeSystem.BaseTask::inATransaction (59 bytes, compiled c2 4): INLINE inline (hot)
+    @0 java.lang.Thread::currentThread (0 bytes): INLINE intrinsic _currentThread
+    @10 java.lang.Boolean::booleanValue (5 bytes, compiled c1 1): INLINE accessor
+    @38 com.sun.fortress.runtimeSystem.FortressTaskRunner::getTask (12 bytes, compiled c2 4): INLINE inline (hot)
+      @0 java.lang.Thread::currentThread (0 bytes): INLINE intrinsic _currentThread
+    @46 com.sun.fortress.runtimeSystem.FortressTaskRunner::getTask (12 bytes, compiled c2 4): INLINE inline (hot)
+      @0 java.lang.Thread::currentThread (0 bytes): INLINE intrinsic _currentThread
+    @49 com.sun.fortress.runtimeSystem.BaseTask::transaction (5 bytes, compiled c1 1): INLINE accessor
+  @134 MutableFValue::setValue (6 bytes, compiled c1 1): INLINE accessor
+  @137 FVoid::make (4 bytes, compiled c2 4): INLINE inline (hot)

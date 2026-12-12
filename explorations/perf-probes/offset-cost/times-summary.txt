@@ -1,0 +1,234 @@
+
+min of step+Adam over steps >= 100 (ms), median over the rounds [rounds]
+| entry | C4 t1 | C5 t1 |
+|---|---|---|
+| N | 4.40 [7] | 5.61 [7] |
+| NO | 4.28 [7] | 5.14 [7] |
+| NL | 4.12 [7] | 4.74 [7] |
+| NC | 4.36 [7] | 4.81 [7] |
+| NCO | 4.34 [7] | 4.86 [7] |
+| NB | 4.38 [7] | 5.01 [7] |
+| NBO | 4.32 [7] | 5.02 [7] |
+| NLB | 4.58 [7] | 4.47 [7] |
+| P | 7.05 [7] | 7.14 [7] |
+| PO | 6.87 [7] | 5.73 [7] |
+| PL | 6.52 [7] | 5.94 [7] |
+| PC | 6.89 [7] | 6.23 [7] |
+| PCO | 6.95 [7] | 5.71 [7] |
+| PB | 6.83 [7] | 6.03 [7] |
+| PBO | 7.31 [7] | 6.47 [7] |
+| PLB | 7.03 [7] | 6.47 [7] |
+
+median of step+Adam over steps >= 100 (ms), median over the rounds [rounds]
+| entry | C4 t1 | C5 t1 |
+|---|---|---|
+| N | 5.25 [7] | 6.26 [7] |
+| NO | 5.63 [7] | 5.91 [7] |
+| NL | 5.34 [7] | 5.66 [7] |
+| NC | 5.24 [7] | 5.91 [7] |
+| NCO | 5.13 [7] | 5.67 [7] |
+| NB | 5.19 [7] | 5.36 [7] |
+| NBO | 5.19 [7] | 5.84 [7] |
+| NLB | 5.24 [7] | 5.21 [7] |
+| P | 8.02 [7] | 8.04 [7] |
+| PO | 8.20 [7] | 6.83 [7] |
+| PL | 7.70 [7] | 6.89 [7] |
+| PC | 7.82 [7] | 7.46 [7] |
+| PCO | 8.10 [7] | 6.61 [7] |
+| PB | 7.93 [7] | 7.03 [7] |
+| PBO | 8.25 [7] | 7.57 [7] |
+| PLB | 7.79 [7] | 6.89 [7] |
+
+min of the step alone over steps >= 100 (ms), median over the rounds [rounds]
+| entry | C4 t1 | C5 t1 |
+|---|---|---|
+| N | 2.61 [7] | 3.57 [7] |
+| NO | 2.63 [7] | 2.98 [7] |
+| NL | 2.47 [7] | 2.53 [7] |
+| NC | 2.70 [7] | 2.86 [7] |
+| NCO | 2.66 [7] | 2.77 [7] |
+| NB | 2.63 [7] | 2.63 [7] |
+| NBO | 2.47 [7] | 2.91 [7] |
+| NLB | 2.67 [7] | 2.39 [7] |
+| P | 5.72 [7] | 5.55 [7] |
+| PO | 5.49 [7] | 4.20 [7] |
+| PL | 5.28 [7] | 4.29 [7] |
+| PC | 5.58 [7] | 4.61 [7] |
+| PCO | 5.60 [7] | 4.20 [7] |
+| PB | 5.38 [7] | 4.26 [7] |
+| PBO | 6.03 [7] | 4.63 [7] |
+| PLB | 5.59 [7] | 4.42 [7] |
+
+min of Adam alone over steps >= 100 (ms), median over the rounds [rounds]
+| entry | C4 t1 | C5 t1 |
+|---|---|---|
+| N | 1.58 [7] | 1.85 [7] |
+| NO | 1.65 [7] | 1.96 [7] |
+| NL | 1.56 [7] | 2.07 [7] |
+| NC | 1.54 [7] | 1.85 [7] |
+| NCO | 1.55 [7] | 1.98 [7] |
+| NB | 1.61 [7] | 2.20 [7] |
+| NBO | 1.64 [7] | 2.04 [7] |
+| NLB | 1.73 [7] | 2.01 [7] |
+| P | 1.34 [7] | 1.48 [7] |
+| PO | 1.27 [7] | 1.53 [7] |
+| PL | 1.20 [7] | 1.52 [7] |
+| PC | 1.24 [7] | 1.55 [7] |
+| PCO | 1.22 [7] | 1.45 [7] |
+| PB | 1.43 [7] | 1.70 [7] |
+| PBO | 1.27 [7] | 1.78 [7] |
+| PLB | 1.34 [7] | 1.86 [7] |
+
+pairs by the min (ms): median over the rounds of (option - base) inside a round; share of the base; [rounds; range; signs]
+| pair | C4 t1 | C5 t1 |
+|---|---|---|
+| on N: O, the check removed: O - F | -0.06 (-1.3 %) [7; -0.74 to +2.55; mixed] | -0.58 (-10.2 %) [7; -1.44 to -0.13; all -] |
+| on N: L, offset written with plain < tests: L - F | -0.10 (-2.2 %) [7; -0.65 to +0.47; mixed] | -0.88 (-15.6 %) [7; -1.50 to -0.73; all -] |
+| on N: what L leaves of the check: L - O | -0.10 (-2.4 %) [7; -2.63 to +0.42; mixed] | -0.29 (-5.7 %) [7; -0.79 to +0.34; mixed] |
+| on N: C, ZZ32 comparisons as JVM compares: C - F | +0.03 (+0.6 %) [7; -0.42 to +0.63; mixed] | -0.70 (-12.4 %) [7; -1.27 to +0.20; mixed] |
+| on N: C with the check removed: CO - F | -0.09 (-2.0 %) [7; -0.74 to +0.62; mixed] | -0.48 (-8.6 %) [7; -1.41 to +0.25; mixed] |
+| on N: the check under C: C - CO | +0.01 (+0.3 %) [7; -0.25 to +0.72; mixed] | -0.04 (-0.8 %) [7; -0.76 to +0.48; mixed] |
+| on N: B, two canonical Booleans: B - F | -0.09 (-2.1 %) [7; -0.69 to +0.62; mixed] | -0.73 (-13.1 %) [7; -1.12 to -0.25; all -] |
+| on N: B with the check removed: BO - F | -0.01 (-0.2 %) [7; -0.70 to +0.50; mixed] | -0.55 (-9.8 %) [7; -1.68 to +0.20; mixed] |
+| on N: the check under B: B - BO | -0.05 (-1.2 %) [7; -0.91 to +0.41; mixed] | -0.18 (-3.7 %) [7; -1.29 to +0.56; mixed] |
+| on N: L and B: LB - F | -0.13 (-2.9 %) [7; -0.20 to +0.98; mixed] | -1.27 (-22.6 %) [7; -1.71 to -0.35; all -] |
+| on N: the check under L and B: LB - BO | +0.03 (+0.7 %) [7; -0.68 to +1.02; mixed] | -0.46 (-9.1 %) [7; -1.47 to +0.20; mixed] |
+| on N: C against O: C - O | -0.03 (-0.8 %) [7; -2.53 to +0.49; mixed] | -0.20 (-3.9 %) [7; -0.37 to +0.75; mixed] |
+| on N: B against O: B - O | -0.19 (-4.5 %) [7; -1.93 to +0.36; mixed] | -0.21 (-4.1 %) [7; -0.65 to +0.47; mixed] |
+| on N: L and B against O: LB - O | +0.16 (+3.7 %) [7; -2.68 to +1.04; mixed] | -0.39 (-7.6 %) [7; -0.87 to +0.08; mixed] |
+| on the leaf (LpUZpi): O, the check removed: O - F | -0.12 (-1.7 %) [7; -0.98 to +0.64; mixed] | -1.27 (-17.8 %) [7; -2.51 to -0.05; all -] |
+| on the leaf (LpUZpi): L, offset written with plain < tests: L - F | +0.05 (+0.7 %) [7; -1.52 to +0.59; mixed] | -1.45 (-20.3 %) [7; -1.94 to -0.45; all -] |
+| on the leaf (LpUZpi): what L leaves of the check: L - O | -0.07 (-1.1 %) [7; -0.92 to +0.46; mixed] | +0.06 (+1.1 %) [7; -0.40 to +0.78; mixed] |
+| on the leaf (LpUZpi): C, ZZ32 comparisons as JVM compares: C - F | -0.30 (-4.3 %) [7; -0.82 to +1.08; mixed] | -0.60 (-8.4 %) [7; -2.07 to +0.12; mixed] |
+| on the leaf (LpUZpi): C with the check removed: CO - F | +0.03 (+0.4 %) [7; -0.93 to +0.86; mixed] | -1.40 (-19.7 %) [7; -2.57 to -0.50; all -] |
+| on the leaf (LpUZpi): the check under C: C - CO | +0.11 (+1.6 %) [7; -1.00 to +0.40; mixed] | +0.58 (+10.1 %) [7; +0.11 to +1.51; all +] |
+| on the leaf (LpUZpi): B, two canonical Booleans: B - F | +0.05 (+0.7 %) [7; -1.13 to +0.74; mixed] | -1.08 (-15.1 %) [7; -2.29 to -0.16; all -] |
+| on the leaf (LpUZpi): B with the check removed: BO - F | -0.08 (-1.1 %) [7; -0.63 to +2.19; mixed] | -0.67 (-9.4 %) [7; -1.69 to +0.11; mixed] |
+| on the leaf (LpUZpi): the check under B: B - BO | +0.06 (+0.8 %) [7; -1.44 to +0.52; mixed] | -0.41 (-6.3 %) [7; -0.98 to +0.26; mixed] |
+| on the leaf (LpUZpi): L and B: LB - F | +0.12 (+1.7 %) [7; -1.44 to +1.61; mixed] | -0.95 (-13.2 %) [7; -2.35 to +0.26; mixed] |
+| on the leaf (LpUZpi): the check under L and B: LB - BO | -0.28 (-3.8 %) [7; -1.97 to +1.38; mixed] | -0.28 (-4.3 %) [7; -0.65 to +0.95; mixed] |
+| on the leaf (LpUZpi): C against O: C - O | -0.13 (-1.8 %) [7; -1.11 to +1.06; mixed] | +0.50 (+8.7 %) [7; -0.10 to +1.35; mixed] |
+| on the leaf (LpUZpi): B against O: B - O | +0.22 (+3.2 %) [7; -1.17 to +0.72; mixed] | +0.23 (+4.1 %) [7; -0.58 to +0.85; mixed] |
+| on the leaf (LpUZpi): L and B against O: LB - O | +0.11 (+1.6 %) [7; -0.54 to +1.49; mixed] | +0.48 (+8.3 %) [7; -0.67 to +1.54; mixed] |
+
+pairs by the median (ms): median over the rounds of (option - base) inside a round; share of the base; [rounds; range; signs]
+| pair | C4 t1 | C5 t1 |
+|---|---|---|
+| on N: O, the check removed: O - F | -0.27 (-5.2 %) [7; -0.87 to +2.38; mixed] | -0.35 (-5.7 %) [7; -2.12 to +0.51; mixed] |
+| on N: L, offset written with plain < tests: L - F | +0.33 (+6.4 %) [7; -0.92 to +1.33; mixed] | -0.60 (-9.6 %) [7; -1.26 to +0.25; mixed] |
+| on N: what L leaves of the check: L - O | -0.40 (-7.1 %) [7; -1.74 to +1.60; mixed] | +0.08 (+1.3 %) [7; -0.94 to +0.86; mixed] |
+| on N: C, ZZ32 comparisons as JVM compares: C - F | -0.17 (-3.3 %) [7; -1.54 to +1.08; mixed] | -0.28 (-4.4 %) [7; -1.41 to +0.61; mixed] |
+| on N: C with the check removed: CO - F | +0.03 (+0.6 %) [7; -1.03 to +1.27; mixed] | -0.46 (-7.4 %) [7; -2.07 to +2.11; mixed] |
+| on N: the check under C: C - CO | +0.13 (+2.5 %) [7; -2.09 to +0.86; mixed] | -0.27 (-4.7 %) [7; -1.56 to +1.79; mixed] |
+| on N: B, two canonical Booleans: B - F | +0.08 (+1.6 %) [7; -1.68 to +1.51; mixed] | -0.77 (-12.3 %) [7; -1.97 to +1.79; mixed] |
+| on N: B with the check removed: BO - F | -0.05 (-0.9 %) [7; -0.97 to +0.35; mixed] | +0.08 (+1.2 %) [7; -1.96 to +1.26; mixed] |
+| on N: the check under B: B - BO | +0.46 (+8.8 %) [7; -1.30 to +1.15; mixed] | -0.48 (-8.2 %) [7; -2.59 to +2.20; mixed] |
+| on N: L and B: LB - F | -0.09 (-1.8 %) [7; -1.47 to +0.33; mixed] | -1.04 (-16.6 %) [7; -2.90 to +0.14; mixed] |
+| on N: the check under L and B: LB - BO | +0.03 (+0.6 %) [7; -1.09 to +0.88; mixed] | -0.85 (-14.6 %) [7; -2.61 to +0.27; mixed] |
+| on N: C against O: C - O | -0.80 (-14.1 %) [7; -2.42 to +0.59; mixed] | +0.16 (+2.7 %) [7; -1.20 to +1.85; mixed] |
+| on N: B against O: B - O | -0.87 (-15.5 %) [7; -1.45 to +0.94; mixed] | -0.45 (-7.6 %) [7; -1.29 to +2.41; mixed] |
+| on N: L and B against O: LB - O | -0.95 (-16.8 %) [7; -2.81 to +0.78; mixed] | -0.75 (-12.6 %) [7; -0.92 to +0.07; mixed] |
+| on the leaf (LpUZpi): O, the check removed: O - F | -0.40 (-5.1 %) [7; -1.49 to +2.61; mixed] | -1.06 (-13.2 %) [7; -5.27 to +0.41; mixed] |
+| on the leaf (LpUZpi): L, offset written with plain < tests: L - F | -0.12 (-1.5 %) [7; -2.48 to +4.94; mixed] | -1.51 (-18.8 %) [7; -4.26 to +1.57; mixed] |
+| on the leaf (LpUZpi): what L leaves of the check: L - O | +0.43 (+5.2 %) [7; -3.23 to +5.51; mixed] | -0.17 (-2.5 %) [7; -1.01 to +1.54; mixed] |
+| on the leaf (LpUZpi): C, ZZ32 comparisons as JVM compares: C - F | -0.41 (-5.2 %) [7; -1.95 to +3.92; mixed] | -0.33 (-4.1 %) [7; -3.68 to +1.52; mixed] |
+| on the leaf (LpUZpi): C with the check removed: CO - F | +0.09 (+1.1 %) [7; -2.24 to +3.49; mixed] | -1.75 (-21.8 %) [7; -5.29 to -0.44; all -] |
+| on the leaf (LpUZpi): the check under C: C - CO | +0.31 (+3.8 %) [7; -0.50 to +0.88; mixed] | +1.60 (+24.2 %) [7; -0.55 to +3.27; mixed] |
+| on the leaf (LpUZpi): B, two canonical Booleans: B - F | -0.03 (-0.4 %) [7; -1.92 to +2.36; mixed] | -0.58 (-7.3 %) [7; -5.00 to +0.86; mixed] |
+| on the leaf (LpUZpi): B with the check removed: BO - F | -0.13 (-1.6 %) [7; -0.85 to +4.02; mixed] | -0.42 (-5.3 %) [7; -4.35 to +0.04; mixed] |
+| on the leaf (LpUZpi): the check under B: B - BO | -0.21 (-2.5 %) [7; -2.84 to +1.96; mixed] | -0.46 (-6.1 %) [7; -1.46 to +1.97; mixed] |
+| on the leaf (LpUZpi): L and B: LB - F | +0.05 (+0.6 %) [7; -1.11 to +2.81; mixed] | -1.09 (-13.6 %) [7; -4.37 to +2.91; mixed] |
+| on the leaf (LpUZpi): the check under L and B: LB - BO | +0.02 (+0.3 %) [7; -3.87 to +1.89; mixed] | -0.38 (-5.0 %) [7; -0.97 to +4.02; mixed] |
+| on the leaf (LpUZpi): C against O: C - O | -0.25 (-3.1 %) [7; -3.04 to +3.94; mixed] | +0.14 (+2.0 %) [7; -0.44 to +2.58; mixed] |
+| on the leaf (LpUZpi): B against O: B - O | -0.01 (-0.1 %) [7; -3.64 to +2.94; mixed] | +0.22 (+3.2 %) [7; -0.62 to +0.61; mixed] |
+| on the leaf (LpUZpi): L and B against O: LB - O | -0.17 (-2.1 %) [7; -2.53 to +4.30; mixed] | +0.50 (+7.4 %) [7; -1.12 to +2.50; mixed] |
+
+pairs by the min of the step alone (ms): median over the rounds of (option - base) inside a round; share of the base; [rounds; range; signs]
+| pair | C4 t1 | C5 t1 |
+|---|---|---|
+| on N: O, the check removed: O - F | -0.02 (-0.7 %) [7; -0.52 to +1.71; mixed] | -0.63 (-17.7 %) [7; -1.29 to -0.39; all -] |
+| on N: L, offset written with plain < tests: L - F | -0.06 (-2.5 %) [7; -0.53 to +0.45; mixed] | -0.94 (-26.3 %) [7; -1.44 to -0.90; all -] |
+| on N: what L leaves of the check: L - O | -0.09 (-3.4 %) [7; -1.70 to +0.33; mixed] | -0.31 (-10.4 %) [7; -0.67 to +0.06; mixed] |
+| on N: C, ZZ32 comparisons as JVM compares: C - F | -0.03 (-1.1 %) [7; -0.31 to +0.46; mixed] | -0.72 (-20.1 %) [7; -1.01 to +0.00; mixed] |
+| on N: C with the check removed: CO - F | +0.03 (+1.3 %) [7; -0.60 to +0.43; mixed] | -0.65 (-18.2 %) [7; -1.19 to -0.17; all -] |
+| on N: the check under C: C - CO | +0.04 (+1.4 %) [7; -0.34 to +0.57; mixed] | +0.18 (+6.4 %) [7; -0.39 to +0.37; mixed] |
+| on N: B, two canonical Booleans: B - F | -0.14 (-5.2 %) [7; -0.65 to +0.27; mixed] | -0.97 (-27.1 %) [7; -1.22 to -0.70; all -] |
+| on N: B with the check removed: BO - F | -0.04 (-1.4 %) [7; -0.57 to +0.33; mixed] | -0.80 (-22.5 %) [7; -1.43 to -0.10; all -] |
+| on N: the check under B: B - BO | -0.08 (-3.2 %) [7; -0.58 to +0.35; mixed] | -0.21 (-7.0 %) [7; -1.12 to +0.25; mixed] |
+| on N: L and B: LB - F | -0.12 (-4.6 %) [7; -0.35 to +0.42; mixed] | -1.24 (-34.7 %) [7; -1.56 to -0.81; all -] |
+| on N: the check under L and B: LB - BO | +0.01 (+0.3 %) [7; -0.56 to +0.56; mixed] | -0.46 (-15.8 %) [7; -1.14 to -0.03; all -] |
+| on N: C against O: C - O | -0.06 (-2.2 %) [7; -1.74 to +0.37; mixed] | -0.08 (-2.6 %) [7; -0.25 to +0.56; mixed] |
+| on N: B against O: B - O | -0.26 (-9.8 %) [7; -1.44 to +0.18; mixed] | -0.36 (-11.9 %) [7; -0.64 to +0.16; mixed] |
+| on N: L and B against O: LB - O | -0.04 (-1.7 %) [7; -1.73 to +0.44; mixed] | -0.42 (-14.0 %) [7; -0.73 to -0.20; all -] |
+| on the leaf (LpUZpi): O, the check removed: O - F | -0.12 (-2.2 %) [7; -0.61 to +0.46; mixed] | -1.25 (-22.4 %) [7; -2.29 to -0.36; all -] |
+| on the leaf (LpUZpi): L, offset written with plain < tests: L - F | +0.01 (+0.2 %) [7; -0.99 to +0.44; mixed] | -1.37 (-24.6 %) [7; -1.89 to -0.63; all -] |
+| on the leaf (LpUZpi): what L leaves of the check: L - O | -0.17 (-3.2 %) [7; -0.61 to +0.33; mixed] | +0.01 (+0.2 %) [7; -0.28 to +0.62; mixed] |
+| on the leaf (LpUZpi): C, ZZ32 comparisons as JVM compares: C - F | -0.11 (-1.9 %) [7; -0.59 to +1.05; mixed] | -0.73 (-13.2 %) [7; -1.97 to -0.11; all -] |
+| on the leaf (LpUZpi): C with the check removed: CO - F | +0.11 (+1.9 %) [7; -0.70 to +0.72; mixed] | -1.32 (-23.8 %) [7; -2.28 to -0.74; all -] |
+| on the leaf (LpUZpi): the check under C: C - CO | +0.10 (+1.8 %) [7; -0.83 to +0.33; mixed] | +0.48 (+11.4 %) [7; +0.00 to +1.09; all +] |
+| on the leaf (LpUZpi): B, two canonical Booleans: B - F | -0.03 (-0.5 %) [7; -0.72 to +0.53; mixed] | -1.23 (-22.1 %) [7; -2.23 to -0.50; all -] |
+| on the leaf (LpUZpi): B with the check removed: BO - F | +0.13 (+2.3 %) [7; -0.55 to +2.20; mixed] | -0.87 (-15.6 %) [7; -1.87 to -0.08; all -] |
+| on the leaf (LpUZpi): the check under B: B - BO | -0.16 (-2.7 %) [7; -1.67 to +0.30; mixed] | -0.36 (-7.8 %) [7; -0.71 to +0.06; mixed] |
+| on the leaf (LpUZpi): L and B: LB - F | -0.11 (-1.9 %) [7; -1.04 to +1.30; mixed] | -1.21 (-21.7 %) [7; -2.30 to -0.40; all -] |
+| on the leaf (LpUZpi): the check under L and B: LB - BO | -0.28 (-4.7 %) [7; -2.09 to +1.16; mixed] | -0.29 (-6.2 %) [7; -0.57 to +0.46; mixed] |
+| on the leaf (LpUZpi): C against O: C - O | +0.03 (+0.5 %) [7; -0.89 to +0.94; mixed] | +0.41 (+9.7 %) [7; +0.04 to +0.99; all +] |
+| on the leaf (LpUZpi): B against O: B - O | +0.04 (+0.8 %) [7; -1.07 to +0.43; mixed] | +0.06 (+1.4 %) [7; -0.49 to +0.44; mixed] |
+| on the leaf (LpUZpi): L and B against O: LB - O | +0.01 (+0.1 %) [7; -0.57 to +1.12; mixed] | +0.18 (+4.3 %) [7; -0.57 to +0.84; mixed] |
+
+pairs by the min of Adam alone (ms): median over the rounds of (option - base) inside a round; share of the base; [rounds; range; signs]
+| pair | C4 t1 | C5 t1 |
+|---|---|---|
+| on N: O, the check removed: O - F | +0.07 (+4.5 %) [7; -0.11 to +0.67; mixed] | +0.11 (+5.9 %) [7; -0.14 to +0.30; mixed] |
+| on N: L, offset written with plain < tests: L - F | +0.01 (+0.5 %) [7; -0.18 to +0.05; mixed] | +0.13 (+6.8 %) [7; -0.01 to +0.22; mixed] |
+| on N: what L leaves of the check: L - O | -0.07 (-4.2 %) [7; -0.64 to +0.04; mixed] | +0.05 (+2.7 %) [7; -0.29 to +0.32; mixed] |
+| on N: C, ZZ32 comparisons as JVM compares: C - F | -0.03 (-1.7 %) [7; -0.17 to +0.17; mixed] | +0.02 (+1.2 %) [7; -0.25 to +0.30; mixed] |
+| on N: C with the check removed: CO - F | -0.05 (-3.2 %) [7; -0.14 to +0.09; mixed] | +0.09 (+5.1 %) [7; -0.21 to +0.43; mixed] |
+| on N: the check under C: C - CO | -0.01 (-0.5 %) [7; -0.11 to +0.18; mixed] | -0.12 (-5.9 %) [7; -0.35 to +0.10; mixed] |
+| on N: B, two canonical Booleans: B - F | +0.06 (+3.6 %) [7; -0.16 to +0.31; mixed] | +0.24 (+13.1 %) [7; +0.03 to +0.48; all +] |
+| on N: B with the check removed: BO - F | +0.15 (+9.2 %) [7; -0.11 to +0.21; mixed] | +0.20 (+11.0 %) [7; -0.12 to +0.31; mixed] |
+| on N: the check under B: B - BO | -0.01 (-0.3 %) [7; -0.37 to +0.17; mixed] | +0.17 (+8.1 %) [7; -0.21 to +0.23; mixed] |
+| on N: L and B: LB - F | +0.10 (+6.5 %) [7; -0.15 to +0.55; mixed] | +0.06 (+3.1 %) [7; -0.09 to +0.45; mixed] |
+| on N: the check under L and B: LB - BO | +0.01 (+0.6 %) [7; -0.36 to +0.41; mixed] | -0.07 (-3.6 %) [7; -0.18 to +0.24; mixed] |
+| on N: C against O: C - O | -0.06 (-3.4 %) [7; -0.70 to +0.02; mixed] | -0.11 (-5.8 %) [7; -0.20 to +0.24; mixed] |
+| on N: B against O: B - O | -0.05 (-3.2 %) [7; -0.36 to +0.14; mixed] | +0.24 (+12.2 %) [7; -0.09 to +0.45; mixed] |
+| on N: L and B against O: LB - O | +0.00 (+0.2 %) [7; -0.75 to +0.46; mixed] | +0.05 (+2.3 %) [7; -0.09 to +0.26; mixed] |
+| on the leaf (LpUZpi): O, the check removed: O - F | -0.07 (-5.4 %) [7; -0.27 to +0.06; mixed] | +0.01 (+0.8 %) [7; -0.25 to +0.26; mixed] |
+| on the leaf (LpUZpi): L, offset written with plain < tests: L - F | -0.12 (-8.8 %) [7; -0.42 to +0.15; mixed] | -0.02 (-1.7 %) [7; -0.20 to +0.25; mixed] |
+| on the leaf (LpUZpi): what L leaves of the check: L - O | +0.00 (+0.4 %) [7; -0.20 to +0.09; mixed] | -0.03 (-2.2 %) [7; -0.11 to +0.20; mixed] |
+| on the leaf (LpUZpi): C, ZZ32 comparisons as JVM compares: C - F | -0.05 (-3.9 %) [7; -0.20 to +0.01; mixed] | +0.16 (+10.4 %) [7; -0.15 to +0.26; mixed] |
+| on the leaf (LpUZpi): C with the check removed: CO - F | -0.06 (-4.6 %) [7; -0.33 to +0.11; mixed] | -0.04 (-2.8 %) [7; -0.24 to +0.19; mixed] |
+| on the leaf (LpUZpi): the check under C: C - CO | +0.05 (+4.5 %) [7; -0.20 to +0.13; mixed] | +0.08 (+5.3 %) [7; -0.02 to +0.24; mixed] |
+| on the leaf (LpUZpi): B, two canonical Booleans: B - F | +0.10 (+7.4 %) [7; -0.30 to +0.28; mixed] | +0.14 (+9.4 %) [7; -0.09 to +0.46; mixed] |
+| on the leaf (LpUZpi): B with the check removed: BO - F | -0.04 (-3.1 %) [7; -0.12 to +0.34; mixed] | +0.21 (+14.3 %) [7; +0.09 to +0.35; all +] |
+| on the leaf (LpUZpi): the check under B: B - BO | +0.12 (+9.7 %) [7; -0.18 to +0.20; mixed] | -0.03 (-1.9 %) [7; -0.25 to +0.10; mixed] |
+| on the leaf (LpUZpi): L and B: LB - F | +0.09 (+6.8 %) [7; -0.31 to +0.28; mixed] | +0.26 (+17.9 %) [7; -0.04 to +0.43; mixed] |
+| on the leaf (LpUZpi): the check under L and B: LB - BO | +0.05 (+3.5 %) [7; -0.22 to +0.32; mixed] | +0.07 (+4.0 %) [7; -0.21 to +0.17; mixed] |
+| on the leaf (LpUZpi): C against O: C - O | -0.01 (-0.8 %) [7; -0.15 to +0.11; mixed] | +0.10 (+6.3 %) [7; -0.10 to +0.25; mixed] |
+| on the leaf (LpUZpi): B against O: B - O | +0.11 (+8.9 %) [7; -0.03 to +0.31; mixed] | +0.16 (+10.6 %) [7; -0.12 to +0.36; mixed] |
+| on the leaf (LpUZpi): L and B against O: LB - O | +0.06 (+4.9 %) [7; -0.12 to +0.39; mixed] | +0.28 (+18.0 %) [7; -0.01 to +0.46; mixed] |
+
+share of O's gain kept, by the min: 1 - (V - V without the check) / (F - O), the medians of the paired differences
+| floor, variant | C4 t1 | C5 t1 |
+|---|---|---|
+| N, L | 280 % (O -0.06, left -0.10) | 151 % (O -0.58, left -0.29) |
+| N, C | 75 % (O -0.06, left +0.01) | 107 % (O -0.58, left -0.04) |
+| N, B | 193 % (O -0.06, left -0.05) | 132 % (O -0.58, left -0.18) |
+| N, L and B | 46 % (O -0.06, left +0.03) | 180 % (O -0.58, left -0.46) |
+| leaf, L | 160 % (O -0.12, left -0.07) | 95 % (O -1.27, left +0.06) |
+| leaf, C | 9 % (O -0.12, left +0.11) | 55 % (O -1.27, left +0.58) |
+| leaf, B | 52 % (O -0.12, left +0.06) | 132 % (O -1.27, left -0.41) |
+| leaf, L and B | 329 % (O -0.12, left -0.28) | 122 % (O -1.27, left -0.28) |
+
+share of O's gain kept, by the median: 1 - (V - V without the check) / (F - O), the medians of the paired differences
+| floor, variant | C4 t1 | C5 t1 |
+|---|---|---|
+| N, L | 247 % (O -0.27, left -0.40) | 78 % (O -0.35, left +0.08) |
+| N, C | 54 % (O -0.27, left +0.13) | 175 % (O -0.35, left -0.27) |
+| N, B | -68 % (O -0.27, left +0.46) | 235 % (O -0.35, left -0.48) |
+| N, L and B | 88 % (O -0.27, left +0.03) | 339 % (O -0.35, left -0.85) |
+| leaf, L | -5 % (O -0.40, left +0.43) | 116 % (O -1.06, left -0.17) |
+| leaf, C | 23 % (O -0.40, left +0.31) | -51 % (O -1.06, left +1.60) |
+| leaf, B | 151 % (O -0.40, left -0.21) | 143 % (O -1.06, left -0.46) |
+| leaf, L and B | 94 % (O -0.40, left +0.02) | 136 % (O -1.06, left -0.38) |
+
+224 runs read; 0 not at the goldens or not rc=0; 0 ended beside a process of the batch; loads at the runs' starts 1.0 to 2.7, median 1.7

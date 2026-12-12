@@ -1,0 +1,82 @@
+--- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
+@@ -6997,4 +6997,5 @@
+         FunctionalRef op = x.getOp();
+         List<Expr> args = x.getArgs();
++        if (cmpZZ32(x)) return;   // PROBE (perf-probes/offset-cost): rule C
+ 
+         Type domain_type = ((ArrowType)(op.getInfo().getExprType().unwrap())).getDomain();
+@@ -7052,4 +7053,73 @@
+     }
+ 
++    /* PROBE (perf-probes/offset-cost), rule C, on by fortress.probe.cmp.z: a comparison <, <=, >, >= or =
++     * whose two operands and two parameters have the static type ZZ32 compiles to the JVM's own comparison
++     * of the two ints, and its Boolean is made from the result, in place of the call of the operator.  ZZ32's
++     * < and = are the helpers intLT and intEQ, and its >, >= and <= are written over < (FortressLibrary.fss,
++     * ZZ32), so the values are the same.  Operands that would fork keep the call. */
++    private static final boolean CMP_Z = Boolean.getBoolean("fortress.probe.cmp.z");
++    private static final boolean CMP_Z_TRACE = Boolean.getBoolean("fortress.probe.cmp.trace");
++
++    private boolean cmpIsZZ32(Type t) {
++        if (t != null) t = withoutSelfType(t);   // a functional method's self parameter
++        if (!(t instanceof TraitType) || !((TraitType) t).getArgs().isEmpty()) return false;
++        if (!((TraitType) t).getName().getText().equals("ZZ32")) return false;
++        try {
++            return NamingCzar.jvmBoxedTypeDesc(t, thisApi()).equals(NamingCzar.descFortressZZ32);
++        } catch (RuntimeException e) {
++            return false;
++        }
++    }
++
++    private boolean cmpZZ32(OpExpr x) {
++        if (!CMP_Z) return false;
++        FunctionalRef op = x.getOp();
++        if (op.getNames().size() != 1 || !op.getStaticArgs().isEmpty()) return false;
++        IdOrOp n = op.getNames().get(0);
++        if (!(n.getApiName().isNone() || n.getApiName().unwrap().getText().equals("FortressLibrary"))) return false;
++        List<Expr> args = x.getArgs();
++        if (args.size() != 2) return false;
++        Option<Type> ot = op.getInfo().getExprType();
++        if (ot.isNone() || !(ot.unwrap() instanceof ArrowType)) return false;
++        ArrowType at = (ArrowType) ot.unwrap();
++        Type range = at.getRange();
++        if (!(range instanceof TraitType) || !((TraitType) range).getName().getText().equals("Boolean")
++            || !((TraitType) range).getArgs().isEmpty()) return false;
++        if (!(at.getDomain() instanceof TupleType)) return false;
++        List<Type> dom = ((TupleType) at.getDomain()).getElements();
++        if (dom.size() != 2) return false;
++        for (Type t : dom) if (!cmpIsZZ32(t)) return false;
++        for (Expr a : args) {
++            Option<Type> et = a.getInfo().getExprType();
++            if (et.isNone() || !cmpIsZZ32(et.unwrap())) return false;
++        }
++        if (pa.worthParallelizing(x)) return false;
++        String name = op.getOriginalName().getText();
++        int jump;   // the jump taken where the comparison holds
++        if (name.equals("<")) jump = IF_ICMPLT;
++        else if (name.equals("<=")) jump = IF_ICMPLE;
++        else if (name.equals(">")) jump = IF_ICMPGT;
++        else if (name.equals(">=")) jump = IF_ICMPGE;
++        else if (name.equals("=")) jump = IF_ICMPEQ;
++        else return false;
++        addLineNumberInfo(x);
++        for (Expr a : args) {
++            a.accept(this);
++            mv.visitTypeInsn(CHECKCAST, NamingCzar.internalFortressZZ32);
++            mv.visitMethodInsn(INVOKEVIRTUAL, NamingCzar.internalFortressZZ32, "getValue", "()I");
++        }
++        Label holds = new Label(), done = new Label();
++        mv.visitJumpInsn(jump, holds);
++        mv.visitInsn(ICONST_0);
++        mv.visitJumpInsn(GOTO, done);
++        mv.visitLabel(holds);
++        mv.visitInsn(ICONST_1);
++        mv.visitLabel(done);
++        mv.visitMethodInsn(INVOKESTATIC, NamingCzar.internalFortressBoolean, NamingCzar.make,
++                           Naming.makeMethodDesc(NamingCzar.descBoolean, NamingCzar.descFortressBoolean));
++        if (CMP_Z_TRACE) System.err.println("CMPZ " + name + " at " + NodeUtil.getSpan(x));
++        return true;
++    }
++
+     public void forOpRef(OpRef x) {
+         forFunctionalRef(x);

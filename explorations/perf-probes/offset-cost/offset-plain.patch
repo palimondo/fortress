@@ -1,0 +1,41 @@
+--- a/Library/FortressLibrary.fss
++++ b/Library/FortressLibrary.fss
+@@ -2632,7 +2632,8 @@
+        bounds checking en route *)
+     offset(i:ZZ32):ZZ32 = do
+         r = i - b0
+-        if NOT (0 <= r < s0) then oops(1, b0, s0, i) end
++        if i < b0 then oops(1, b0, s0, i) end
++        if r < s0 then () else oops(1, b0, s0, i) end
+         r
+     end
+     toIndex(i:ZZ32):ZZ32 = i + b0
+@@ -2947,8 +2948,10 @@
+     (a0,a1) = t1
+     c0 = a0 - b0
+     c1 = a1 - b1
+-    if NOT (0 <= c0 < s0) then oops(1, b0, s0, a0) end
+-    if NOT (0 <= c1 < s1) then oops(2, b1, s1, a1) end
++    if a0 < b0 then oops(1, b0, s0, a0) end
++    if c0 < s0 then () else oops(1, b0, s0, a0) end
++    if a1 < b1 then oops(2, b1, s1, a1) end
++    if c1 < s1 then () else oops(2, b1, s1, a1) end
+     (c0,c1)
+   end
+   toIndex(t1:(ZZ32,ZZ32)):(ZZ32,ZZ32) = do (a0,a1)=t1; (a0+b0,a1+b1) end
+@@ -3430,9 +3433,12 @@
+     offset(t:(ZZ32,ZZ32,ZZ32)):(ZZ32,ZZ32,ZZ32) = do
+       (a0,a1,a2)=t
+       c0 = a0 - b0; c1 = a1 - b1; c2 = a2 - b2
+-      if NOT (0 <= c0 < s0) then oops(1, b0, s0, a0); end
+-      if NOT (0 <= c1 < s1) then oops(2, b1, s1, a1); end
+-      if NOT (0 <= c2 < s2) then oops(3, b2, s2, a2); end
++      if a0 < b0 then oops(1, b0, s0, a0) end
++      if c0 < s0 then () else oops(1, b0, s0, a0) end
++      if a1 < b1 then oops(2, b1, s1, a1) end
++      if c1 < s1 then () else oops(2, b1, s1, a1) end
++      if a2 < b2 then oops(3, b2, s2, a2) end
++      if c2 < s2 then () else oops(3, b2, s2, a2) end
+       (c0,c1,c2)
+     end
+     toIndex(t:(ZZ32,ZZ32,ZZ32)):(ZZ32,ZZ32,ZZ32) =

@@ -1,0 +1,31 @@
+ArrayAlgebra signum [compile 4688, nmethod 424 B]: inlined 81, offset 0, makes {'FBoolean': 2}; not inlined: 0
+ArrayAlgebra$Select⟦16,27⟧ get [compile 4732, nmethod 1352 B]: inlined 223, offset 2, makes {'ConcreteTuple': 1, 'FZZ32': 4, 'FBoolean': 6}; not inlined: 0
+ArrayAlgebra$Select⟦16,27⟧ get♙ [compile 4733, nmethod 1352 B]: inlined 222, offset 2, makes {'ConcreteTuple': 1, 'FZZ32': 4, 'FBoolean': 6}; not inlined: 0
+ArrayAlgebra$Window⟦16,16⟧ get [compile 4329, nmethod 1000 B]: inlined 117, offset 0, makes {'ConcreteTuple': 1, 'FZZ32': 4}; not inlined: 0
+ArrayAlgebra$Window⟦16,16⟧ get♙ [compile 4337, nmethod 1000 B]: inlined 116, offset 0, makes {'ConcreteTuple': 1, 'FZZ32': 4}; not inlined: 0
+ArrayAlgebra$Window⟦16,64⟧ get [compile 4385, nmethod 1000 B]: inlined 117, offset 0, makes {'ConcreteTuple': 1, 'FZZ32': 4}; not inlined: 0
+ArrayAlgebra$Window⟦16,64⟧ get♙ [compile 4362, nmethod 1000 B]: inlined 116, offset 0, makes {'ConcreteTuple': 1, 'FZZ32': 4}; not inlined: 0
+ArrayAlgebra$Window⟦27,16⟧ get [compile 4701, nmethod 1000 B]: inlined 117, offset 0, makes {'ConcreteTuple': 1, 'FZZ32': 4}; not inlined: 0
+ArrayAlgebra$Window⟦27,16⟧ get♙ [compile 4663, nmethod 1000 B]: inlined 116, offset 0, makes {'ConcreteTuple': 1, 'FZZ32': 4}; not inlined: 0
+ArrayAlgebra$Window⟦64,16⟧ get [compile 4372, nmethod 1000 B]: inlined 117, offset 0, makes {'ConcreteTuple': 1, 'FZZ32': 4}; not inlined: 0
+ArrayAlgebra$Window⟦64,16⟧ get♙ [compile 4374, nmethod 1000 B]: inlined 116, offset 0, makes {'ConcreteTuple': 1, 'FZZ32': 4}; not inlined: 0
+ArrayAlgebra$\=fn@12\!65-78 apply [compile 3834, nmethod 376 B]: inlined 20, offset 0, makes {}; not inlined: 0
+ArrayAlgebra$\=fn@16\!90-103⟦16⟧ apply [compile 4067, nmethod 968 B]: inlined 174, offset 2, makes {'FZZ32': 4, 'FBoolean': 5}; not inlined: 1: 1x apply (virtual call)
+ArrayAlgebra$\=fn@16\!90-103⟦27⟧ apply [compile 4735, nmethod 1192 B]: inlined 216, offset 2, makes {'FZZ32': 4, 'FBoolean': 5}; not inlined: 0
+ArrayAlgebra$\=fn@16\!90-103⟦4192⟧ apply [compile 3837, nmethod 1176 B]: inlined 216, offset 2, makes {'FZZ32': 4, 'FBoolean': 5}; not inlined: 0
+ArrayAlgebra$\=fn@17\!103-123⟦16,64⟧ apply [compile 4370, nmethod 1168 B]: inlined 424, offset 3, makes {'ConcreteTuple': 6, 'FZZ32': 11, 'FBoolean': 10}; not inlined: 0
+ArrayAlgebra$\=fn@17\!103-123⟦64,16⟧ apply [compile 4675, nmethod 1456 B]: inlined 486, offset 3, makes {'ConcreteTuple': 6, 'FZZ32': 11, 'FBoolean': 12}; not inlined: 0
+ArrayAlgebra$\=fn@20\!94-111⟦4192⟧ apply [compile 4127, nmethod 1328 B]: inlined 368, offset 4, makes {'FZZ32': 8, 'FBoolean': 10}; not inlined: 0
+ArrayAlgebra$\=fn@22\!54-67 apply [compile 4529, nmethod 352 B]: inlined 20, offset 0, makes {}; not inlined: 0
+ArrayAlgebra$\=fn@60\!113-61\!88⟦4,16,4,16⟧ apply [compile 4375, nmethod 7360 B]: inlined 902, offset 6, makes {'FZZ32': 28, 'FBoolean': 19, 'ConcreteTuple': 8}; not inlined: 26: 6x <init> (inlining too deep); 3x FZZ32::make (NodeCountInliningCutoff); 2x FBoolean::make (NodeCountInliningCutoff); 2x castTo (NodeCountInliningCutoff); 2x + (NodeCountInliningCutoff); 2x inATransaction (NodeCountInliningCutoff); 2x \^ (NodeCountInliningCutoff); 1x the_function (hot method too big); 1x AND (NodeCountInliningCutoff); 1x prefix NOT (NodeCountInliningCutoff); 1x \=ConcreteTuple⟦FZZ32,FZZ32⟧::make (NodeCountInliningCutoff); 1x get (NodeCountInliningCutoff); 1x juxtaposition (NodeCountInliningCutoff); 1x apply (NodeCountInliningCutoff)
+ArrayAlgebra$\=fn@61\!30-43⟦16,4,4,16⟧ apply [compile 3755, nmethod 3064 B]: inlined 906, offset 6, makes {'ConcreteTuple': 12, 'FZZ32': 27, 'FBoolean': 20}; not inlined: 3: 1x juxtaposition (NodeCountInliningCutoff); 1x + (NodeCountInliningCutoff); 1x inATransaction (NodeCountInliningCutoff)
+ArrayAlgebra$\=fn@61\!30-43⟦4,16,4,16⟧ <init> [compile 4376, nmethod 1736 B]: inlined 3, offset 0, makes {}; not inlined: 0
+ArrayAlgebra$\=fn@61\!30-43⟦4,16,4,16⟧ apply [compile 3882, nmethod 3064 B]: inlined 906, offset 6, makes {'ConcreteTuple': 12, 'FZZ32': 27, 'FBoolean': 20}; not inlined: 3: 1x juxtaposition (NodeCountInliningCutoff); 1x + (NodeCountInliningCutoff); 1x inATransaction (NodeCountInliningCutoff)
+ArrayAlgebra$\=fn@62\!77-113⟦16,4,16⟧ apply [compile 4393, nmethod 1120 B]: inlined 524, offset 3, makes {'FZZ32': 18, 'ConcreteTuple': 6, 'FBoolean': 10}; not inlined: 0
+ArrayAlgebra$\=fn@65\!35-97⟦4,4,16,16⟧ apply [compile 4682, nmethod 1320 B]: inlined 678, offset 3, makes {'FZZ32': 27, 'ConcreteTuple': 6, 'FBoolean': 10}; not inlined: 0
+ArrayAlgebra$\=fn@87\!91-103⟦16,16⟧ apply [compile 4333, nmethod 1016 B]: inlined 403, offset 3, makes {'ConcreteTuple': 6, 'FZZ32': 11, 'FBoolean': 10}; not inlined: 0
+ArrayAlgebra$\=fn@87\!91-103⟦16,64⟧ apply [compile 4250, nmethod 1016 B]: inlined 403, offset 3, makes {'ConcreteTuple': 6, 'FZZ32': 11, 'FBoolean': 10}; not inlined: 0
+ArrayAlgebra$\=fn@91\!42-50⟦b0,b1,16,16,s0,s1⟧ apply [compile 4773, nmethod 1392 B]: inlined 567, offset 5, makes {'FZZ32': 15, 'FBoolean': 15, 'ConcreteTuple': 6}; not inlined: 0
+ArrayAlgebra$\=fn@91\!42-50⟦b0,b1,16,64,s0,s1⟧ apply [compile 4673, nmethod 1392 B]: inlined 567, offset 5, makes {'FZZ32': 15, 'FBoolean': 15, 'ConcreteTuple': 6}; not inlined: 0
+ArrayAlgebra$\=fn@96\!53-61⟦b0,b1,16,64,s0,s1⟧ apply [compile 4679, nmethod 1392 B]: inlined 567, offset 5, makes {'FZZ32': 15, 'FBoolean': 15, 'ConcreteTuple': 6}; not inlined: 0
+ArrayAlgebra$signum✉$\=Arrow⟦FRR64,FRR64⟧ apply [compile 4678, nmethod 440 B]: inlined 82, offset 0, makes {'FBoolean': 2}; not inlined: 0

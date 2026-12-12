@@ -1,0 +1,64 @@
+### LvN
+total 19.39 MB a step
+   7.580 MB a step   39.1 %  FL$RR64
+   5.850 MB a step   30.2 %  FL$ZZ32
+   2.755 MB a step   14.2 %  fortress/FortressBuiltin$Boolean
+   1.829 MB a step    9.4 %  \=ConcreteTuple⟦FZZ32,FZZ32⟧
+   0.679 MB a step    3.5 %  [D
+   0.565 MB a step    2.9 %  [I
+### LvNO
+total 14.73 MB a step
+   6.839 MB a step   46.4 %  FL$ZZ32
+   5.876 MB a step   39.9 %  FL$RR64
+   0.620 MB a step    4.2 %  [D
+   0.545 MB a step    3.7 %  \=ConcreteTuple⟦FZZ32,FZZ32⟧
+   0.377 MB a step    2.6 %  fortress/FortressBuiltin$Boolean
+   0.359 MB a step    2.4 %  [B
+### LvNL
+total 13.34 MB a step
+   5.786 MB a step   43.4 %  FL$RR64
+   5.444 MB a step   40.8 %  FL$ZZ32
+   0.772 MB a step    5.8 %  [D
+   0.450 MB a step    3.4 %  [I
+   0.369 MB a step    2.8 %  fortress/FortressBuiltin$Boolean
+   0.229 MB a step    1.7 %  \=ConcreteTuple⟦FZZ32,FZZ32⟧
+### LvNC
+total 14.72 MB a step
+   7.583 MB a step   51.5 %  FL$RR64
+   5.306 MB a step   36.0 %  FL$ZZ32
+   0.691 MB a step    4.7 %  [D
+   0.372 MB a step    2.5 %  \=ConcreteTuple⟦FZZ32,FZZ32⟧
+   0.178 MB a step    1.2 %  [Ljava/lang/Object;
+   0.134 MB a step    0.9 %  java/util/regex/Pattern$Start
+### LvNB
+total 12.58 MB a step
+   5.696 MB a step   45.3 %  FL$ZZ32
+   5.446 MB a step   43.3 %  FL$RR64
+   0.661 MB a step    5.3 %  [D
+   0.152 MB a step    1.2 %  \=ConcreteTuple⟦FZZ32,FZZ32⟧
+   0.112 MB a step    0.9 %  java/util/regex/Pattern$TreeInfo
+   0.109 MB a step    0.9 %  java/util/ArrayList
+### LpUZpi
+total 24.71 MB a step
+   8.741 MB a step   35.4 %  FL$ZZ32
+   8.500 MB a step   34.4 %  FL$RR64
+   3.943 MB a step   16.0 %  fortress/FortressBuiltin$Boolean
+   2.239 MB a step    9.1 %  \=ConcreteTuple⟦FZZ32,FZZ32⟧
+   0.688 MB a step    2.8 %  [D
+   0.489 MB a step    2.0 %  [I
+### LpUZpiO
+total 19.46 MB a step
+   9.016 MB a step   46.3 %  FL$ZZ32
+   6.333 MB a step   32.5 %  FL$RR64
+   2.224 MB a step   11.4 %  fortress/FortressBuiltin$Boolean
+   0.618 MB a step    3.2 %  \=ConcreteTuple⟦FZZ32,FZZ32⟧
+   0.609 MB a step    3.1 %  [D
+   0.237 MB a step    1.2 %  java/util/regex/Pattern$TreeInfo
+### LpUZpiL
+total 18.09 MB a step
+   7.501 MB a step   41.5 %  FL$ZZ32
+   6.223 MB a step   34.4 %  FL$RR64
+   2.625 MB a step   14.5 %  fortress/FortressBuiltin$Boolean
+   0.667 MB a step    3.7 %  [D
+   0.391 MB a step    2.2 %  \=ConcreteTuple⟦FZZ32,FZZ32⟧
+   0.147 MB a step    0.8 %  RangeInternals$CompactFullParScalarRange
