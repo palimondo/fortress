@@ -22583,3 +22583,21 @@ note added
 rewritten
 
 | 1460 | compiled, a call of a generic function at a size opened at run time, as `reflect(n)` gives, makes a fresh instance table at each call, so each call finds its callee's class by `RTHelpers.loadClosureClass`'s miss path: 21 % of C4's compiled step | NEGATIVE-VERIFIED | implementation gap (codegen) | silent | `explorations/perf-probes/microgpt-compiled/run.sh` | compiled microGPT speed probe | `run.sh <tree> build c4h`, `shadows`, `steps c4h 1 40 count-c4h cn`: 'calls 603852 misses 9628 distinct miss keys 24 distinct trees 9623' in 40 steps, at e795b7e487. `CodeGen.openedSizeCall` emits `NEW BAlongTree` at the call (`CodeGen.java:9795-9797`); the two other sites keep the table in a static field (`:2966-2979`, `:3806-3816`). A miss mangles the name by regular expressions and searches `InstantiatingClassloader.history`, a `Vector`, linearly (`:110`, `:261`). The calls are `Array1`'s `opr[r: Range[\ZZ32\]]` under the row views' `[:] :=`. A static table took 5.75 ms off C4h's 27.7 ms step at one thread (its REPORT.md, section 4, on 8f138278c7). Speed only. From `c27be39363`. |
+
+### Row 202
+
+rewritten
+
+| 202 | a name cannot be **read** through an `Id` gap as the whole template or parenthesised, neither parsing as a template, only as a call argument, so a sub-language's reference must be one grammar alternative per name, a closed name set | NEGATIVE-VERIFIED | implementation gap (parser) | `Specification/advanced/domain-specific-languages.tex`, "Support for Domain-Specific Languages" | none | apl rung 2b | As the whole template, `Parameter 'text' to the IdOrOp constructor was null` at `TemplateParser4.pExpression$AssignLeft`. Parenthesised (R-182, its duplicate): `MacroError: Could not parse '( <!@#$%^&*<Id i >*&^%$#@!> ) + 1 '`; workaround `⍎(v)`. The paper's Fig. 5 substitutes into any term position. Probe `explorations/apl/v1-probes/q02b_g.fsi`, in the parent of 1ee3b0bc5. full text: history, R-202 |
+
+### Row 286
+
+rewritten
+
+| 286 | a **template that writes the host's caret drops its right operand silently**: `<[ (1.0 (l)) ^ (r) ]>` expands to `1.0 (l)` with no diagnostic, so `apl⦇ 10*10 ⦈` is `10.0` and `apl⦇ 2*3 ⦈` is `2.0` | NEGATIVE-VERIFIED | implementation gap (parser) | silent | none | apl rung 4b | In the template translator; `^` is also the exponent and postfix-operator character (R-133, R-144, R-158). To reproduce, write the `*` rule at `explorations/apl/mg/AplMgSyntax.fsi:238` as `<[ (1.0 (l)) ^ (r) ]>` and run `explorations/apl/mg/MicroGptApl.fss`. The causal mask was `-10` instead of `-1E10`, moving every loss from the seventh digit (step 1 `3.3659665281147144` against the golden `3.365966947584851`). Workaround: a glue function, `pow` (`explorations/apl/mg/AplMg.fss:40`, `b^e`), as line 238 does. Checks, in the parent of `1ee3b0bc5`: `explorations/apl/mg/checks/model_run.out.1` (the caret), `explorations/apl/mg/checks/model_run.out` (through `pow`). full text: history, R-286 |
+
+### Row 1287
+
+rewritten
+
+| 1287 | `Library/QuickCheck.fss` imports `List` and `Set` on demand and refers to `singleton`, so its overload set holds `List`'s and `Set`'s `singleton[\E\](e: E)`, two declarations of one signature, which the No Duplicates Rule refuses; walk loads it | NEGATIVE-VERIFIED | library bug (library) | `basic/components/source-code.tex`, "Import Statements" | none | climb batch 38b rung V | siblings: R-1147, R-101. QuickCheck's call writes `singleton[\K,V\]`, `Map`'s (`Library/QuickCheck.fss:478`). Walk compares no import that declares a name once (R-1147); with that check (dae037f67), `ant testSystem` on 9dd37a250 stopped five programs that import QuickCheck at load, tests/QuickCheckTest.fss among them: 'Overloading of singleton[\E\](e:E):List.List[\E\] ... and singleton[\E\](x:E):Set.Set[\E\] ... fails because their parameter lists have the same types' (`Library/List.fss:497`, `Library/Set.fss:71`). Workaround: `except { singleton }` on QuickCheck's imports of `List` and `Set`. |

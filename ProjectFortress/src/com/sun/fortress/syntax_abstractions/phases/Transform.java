@@ -121,7 +121,11 @@ public class Transform extends TemplateUpdateVisitor {
     @Override
     public Node forVarRef(VarRef that) {
         Option<Type> exprType_result = recurOnOptionOfType(NodeUtil.getExprType(that));
-        Id var_result = syntaxEnvironment.lookup(that.getVarId());
+        // A name read through an Id gap is the gap's value, the use site's name, which
+        // the template's own binders do not rename.
+        Id var_result = that.getVarId() instanceof TemplateGapId ?
+                        (Id) that.getVarId().accept(this) :
+                        syntaxEnvironment.lookup(that.getVarId());
         Debug.debug(Debug.Type.SYNTAX,
                     2,
                     "Looking up var ref ",
@@ -549,6 +553,10 @@ public class Transform extends TemplateUpdateVisitor {
         // Node n = ((Node) lookupVariable(gapId_result, templateParams_result).get_object()).accept(this);
         /* another annoying cast */
         Node n = ((Node) lookupVariable(gapId_result, templateParams_result).get_object());
+        // A gap that the template writes in parentheses gives its value in them.
+        if (that instanceof Expr && NodeUtil.isParenthesized((Expr) that) &&
+            n instanceof Expr && !NodeUtil.isParenthesized((Expr) n))
+            n = ExprFactory.makeInParentheses((Expr) n);
         // Debug.debug( Debug.Type.SYNTAX, 3, "Hash code for ", n, " is ", n.generateHashCode() );
         Debug.debug(Debug.Type.SYNTAX, 3, "Result for gapid ", gapId_result, " is ", n.getClass(), " ", n);
         return n;
@@ -649,6 +657,10 @@ public class Transform extends TemplateUpdateVisitor {
         Debug.debug(Debug.Type.SYNTAX, 2, "Invoking transformer ", that.getSyntaxTransformer());
         Node transformed = transformer.accept(new TransformerEvaluator(this.transformers, evaluated));
         checkFullyTransformed(transformed);
+        // A use of the template written in parentheses gives its expansion in them.
+        if (that instanceof Expr && NodeUtil.isParenthesized((Expr) that) &&
+            transformed instanceof Expr && !NodeUtil.isParenthesized((Expr) transformed))
+            transformed = ExprFactory.makeInParentheses((Expr) transformed);
         return transformed;
     }
 

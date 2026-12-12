@@ -2526,6 +2526,8 @@ object STypesUtil {
       override def walk(node: Any) =
         if (node.isInstanceOf[OutAfterTypeChecking])
           result = true
+        // a grammar's templates are checked where they expand
+        else if (node.isInstanceOf[GrammarDecl]) node
         else super.walk(node)
     }
     outFinder(ast)

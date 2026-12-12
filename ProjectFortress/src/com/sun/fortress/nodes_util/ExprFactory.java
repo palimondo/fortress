@@ -1976,12 +1976,14 @@ public class ExprFactory {
                                      e.getStaticArgs());
         }
         public Expr forTemplateGapExpr(TemplateGapExpr e) {
-            return new TemplateGapExpr(NodeFactory.makeExprInfo(NodeUtil.getSpan(e)),
+            return new TemplateGapExpr(NodeFactory.makeExprInfo(NodeUtil.getSpan(e), true),
                                        e.getGapId(), e.getTemplateParams());
         }
 
         public Expr for_SyntaxTransformationExpr(_SyntaxTransformationExpr e){
-            return e;
+            return new _SyntaxTransformationExpr(NodeFactory.makeExprInfo(NodeUtil.getSpan(e), true),
+                                                 e.getVariables(), e.getSyntaxParameters(),
+                                                 e.getSyntaxTransformer());
         }
 
         public Expr defaultCase(Node x) {

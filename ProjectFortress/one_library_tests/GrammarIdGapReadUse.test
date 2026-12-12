@@ -1,0 +1,5 @@
+# Under the one library, a template that reads a name through an Id gap juxtaposed with a function compiles and runs, and the name is the use site's, not a binder of the template.
+tests=GrammarIdGapReadUse
+compile
+link
+run
