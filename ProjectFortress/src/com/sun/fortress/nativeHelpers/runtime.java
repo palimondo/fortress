@@ -42,7 +42,7 @@ public class runtime {
         if (!(java.lang.Thread.currentThread() instanceof FortressTaskRunner)) return;
         StringBuilder lines = new StringBuilder();
         for (BaseTask t = BaseTask.getCurrentTask(); t != null; t = TaskParent.of(t))
-            lines.append("Task: ").append(t.getClass().getName()).append('\n');
+            lines.append("Task: ").append(t.traceName()).append('\n');
         System.out.print(lines);
         System.out.flush();
     }

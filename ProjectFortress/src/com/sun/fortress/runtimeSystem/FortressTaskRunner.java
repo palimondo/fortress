@@ -69,6 +69,27 @@ public class FortressTaskRunner extends ForkJoinWorkerThread {
         return task;
     }
 
+    /* The stand-ins of the arms that run in line on this thread, one for each depth
+       (BaseTask.enterArmInLine), and the depth now. */
+    private BaseTask.ArmInLine[] armsInLine = new BaseTask.ArmInLine[16];
+    private int armsInLineDepth = 0;
+
+    BaseTask.ArmInLine pushArmInLine() {
+        if (armsInLineDepth == armsInLine.length)
+            armsInLine = java.util.Arrays.copyOf(armsInLine, 2 * armsInLine.length);
+        BaseTask.ArmInLine arm = armsInLine[armsInLineDepth];
+        if (arm == null) {
+            arm = new BaseTask.ArmInLine();
+            armsInLine[armsInLineDepth] = arm;
+        }
+        armsInLineDepth++;
+        return arm;
+    }
+
+    void popArmInLine() {
+        armsInLineDepth--;
+    }
+
     public static BaseTask getTask() {
         FortressTaskRunner runner = (FortressTaskRunner) Thread.currentThread();
         return runner.task;

@@ -162,6 +162,87 @@ public abstract class BaseTask extends FortressExecutable {
         actuallyForked = FORKED;
     }
 
+    /* Whether forkIfProfitable, asked now, would neither fork a task nor hand it to the pool,
+     * so that joinOrRun would only run it in line: the same test, asked before the task is
+     * made.  Where it holds, the code generator makes no task for the arm, and runs the arm
+     * in line at its join, under a stand-in for its task (enterArmInLine), as joinOrRun runs
+     * an arm that was not forked (CodeGen.genParallelExprs).  The task is still made, and
+     * offered to forkIfProfitable, wherever a fork can pay, as the header says. */
+    public static boolean armInLine() {
+        return ForkJoinTask.inForkJoinPool() && !unsafeWorthSpawning() &&
+               Thread.currentThread() instanceof FortressTaskRunner;
+    }
+
+    /* The stand-in for the task of an arm that runs in line: it takes from the current task
+     * what the constructor BaseTask(BaseTask) gives a new task, its parent, the pedigree and
+     * the transaction, so that a draw of DeterministicRandom in the arm, and a task that the
+     * arm makes, see the pedigree that they would see under the arm's own task, whether the
+     * arm was forked or not (its gamma taken by childGamma where the task would have been
+     * made); and it gives the trace the name of that task's class.  One for each depth of arms
+     * in line on each worker thread (FortressTaskRunner.pushArmInLine), made once and taken
+     * again. */
+    static final class ArmInLine extends BaseTask {
+        private String taskClass;
+
+        ArmInLine() {
+            super();
+        }
+
+        void takeFrom(BaseTask p, long gamma, String taskClass) {
+            BaseTask t = this;   // the pedigree's fields are BaseTask's own
+            t.parent = p;
+            t.transaction = p.transaction;
+            t.depth = p.depth + 1;
+            t.nextMagicNumber = MagicNumbers.trulyRandomLongNumbers(t.depth + 1);
+            t.gamma = gamma;
+            t.dotProduct = gamma;
+            this.taskClass = taskClass;
+        }
+
+        public String traceName() {
+            return taskClass;
+        }
+
+        public void compute() {
+            throw new IllegalStateException("The stand-in of an arm in line is never run as a task");
+        }
+    }
+
+    /* The name that the task trace gives this task (runtime.printTaskTrace): its class's, and
+     * for the stand-in of an arm in line, its task's class's. */
+    public String traceName() {
+        return getClass().getName();
+    }
+
+    /* The pedigree's value (gamma) of an arm that will run in line, taken from the current task
+     * where its task would have been made, at the group's start, so that the current task's
+     * children are numbered in the same order whether or not the arms are made as tasks.
+     * The code generator keeps it in two int locals until the arm's join (enterArmInLine). */
+    public static long childGamma() {
+        FortressTaskRunner ftr = (FortressTaskRunner) Thread.currentThread();
+        return ftr.task().makeNewChild();
+    }
+
+    /* Makes the stand-in of an arm that runs in line the current task, with the pedigree's
+     * value that childGamma took for it (its high and low 32 bits) and the name of the arm's
+     * task class, and answers the task that was current, for leaveArmInLine. */
+    public static BaseTask enterArmInLine(int gammaHigh, int gammaLow, String taskClass) {
+        FortressTaskRunner ftr = (FortressTaskRunner) Thread.currentThread();
+        BaseTask current = ftr.task();
+        ArmInLine arm = ftr.pushArmInLine();
+        arm.takeFrom(current, ((long) gammaHigh << 32) | (gammaLow & 0xffffffffL), taskClass);
+        ftr.setTask(arm);
+        return current;
+    }
+
+    /* Ends an arm that ran in line, by any way out: the task that was current is current
+     * again, as joinOrRun restores it round an arm that it runs. */
+    public static void leaveArmInLine(BaseTask saved) {
+        FortressTaskRunner ftr = (FortressTaskRunner) Thread.currentThread();
+        ftr.popArmInLine();
+        ftr.setTask(saved);
+    }
+
     public final void forkIfProfitable() {
         if (ForkJoinTask.inForkJoinPool()) {
             if (unsafeWorthSpawning()) {

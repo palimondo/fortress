@@ -298,9 +298,12 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     private List<InitializedStaticField> initializedStaticFields_TO;
 
     /**
-     * The numeral sites at a program's own type in this component, which the
-     * component's class initializes when it loads (forNumeralCoercionSite).
-     * One list for the component, shared by every nested code generator.
+     * The numeral places of this component: those at a program's own type, which the
+     * component's class initializes when it loads (numeralSite), and those whose type
+     * names a type variable, each held by the class that its code is in
+     * (genericNumeralPlace), by the node of each place, so that a place whose code is
+     * compiled twice reads one value (placeOf).  One list for the component, shared by
+     * every nested code generator.
      */
     private List<NumeralCoercionSite> numeralCoercionSites;
     /* The number of places of a numeral whose type names a type variable, over the component. */
@@ -2474,7 +2477,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * has read them.  The table entry is written after the code that it
      * covers, so that a handler inside an arm comes first.
      */
-    private void joinForkedArms(Label groupStart, String[] tasks, int[] taskVars) {
+    private void joinForkedArms(Label groupStart, String[] tasks, int[] taskVars,
+                                boolean[] inLine, int[] gammaHigh, int[] gammaLow) {
         final int n = tasks.length;
         Label groupEnd = new Label();
         Label handler = new Label();
@@ -2492,13 +2496,21 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         mv.visitTypeInsn(INSTANCEOF, "java/lang/VirtualMachineError");
         mv.visitJumpInsn(IFEQ, joins);
         for (int i = n - 1; i >= 1; i--) {
+            Label none = new Label();
+            mv.visitVarInsn(ALOAD, taskVars[i]);
+            mv.visitJumpInsn(IFNULL, none);     // an arm in line has no task
             mv.visitVarInsn(ALOAD, taskVars[i]);
             mv.visitMethodInsn(INVOKEVIRTUAL, tasks[i], "unforkIfNotStarted", "()V");
+            mv.visitLabel(none);
         }
         mv.visitLabel(joins);
         for (int i = 1; i < n; i++) {
+            Label none = new Label();
+            mv.visitVarInsn(ALOAD, taskVars[i]);
+            mv.visitJumpInsn(IFNULL, none);
             mv.visitVarInsn(ALOAD, taskVars[i]);
             mv.visitMethodInsn(INVOKEVIRTUAL, tasks[i], "joinIfForked", "()V");
+            mv.visitLabel(none);
         }
         mv.visitVarInsn(ALOAD, thrown);
         mv.disposeCompilerLocal(thrown);
@@ -2508,8 +2520,73 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         mv.visitTryCatchBlock(groupStart, groupEnd, handler, "java/lang/Throwable");
 
         // Most recently created first.
-        for (int i = 1; i < n; i++)
+        for (int i = 1; i < n; i++) {
+            if (inLine[i]) {
+                mv.disposeCompilerLocal(gammaLow[i]);
+                mv.disposeCompilerLocal(gammaHigh[i]);
+            }
             mv.disposeCompilerLocal(taskVars[i]);
+        }
+    }
+
+    /*
+     * An arm of a group, after the first, that no task was made for (BaseTask.armInLine): it
+     * runs here, at its join, as arm 0 runs, under a stand-in for its task that takes the
+     * pedigree and transaction that the task would have taken (BaseTask.enterArmInLine), its
+     * pedigree's value taken at the group's start (BaseTask.childGamma, in gammaHigh and
+     * gammaLow, two int locals), and the name of its task class for the task trace; the
+     * task that was current is current again by any way out of the arm, as joinOrRun restores
+     * it.  The handler's entry is written after the code that it covers, so that a handler
+     * inside the arm comes first.
+     */
+    private void runArmInLine(Expr arm, Type domain, int gammaHigh, int gammaLow, String task) {
+        final String baseTaskDesc = Naming.internalToDesc(NamingCzar.fortressBaseTask);
+        int saved = mv.createCompilerLocal("armInLine$saved", baseTaskDesc);
+        mv.visitVarInsn(ILOAD, gammaHigh);
+        mv.visitVarInsn(ILOAD, gammaLow);
+        mv.visitLdcInsn(task.replace('/', '.'));
+        mv.visitMethodInsn(INVOKESTATIC, NamingCzar.fortressBaseTask, "enterArmInLine",
+                           "(IILjava/lang/String;)" + baseTaskDesc);
+        mv.visitVarInsn(ASTORE, saved);
+        Label start = new Label();
+        Label end = new Label();
+        Label handler = new Label();
+        Label done = new Label();
+        mv.visitLabel(start);
+        receiveAt(arm, domain);
+        arm.accept(this);
+        mv.visitLabel(end);
+        mv.visitVarInsn(ALOAD, saved);
+        mv.visitMethodInsn(INVOKESTATIC, NamingCzar.fortressBaseTask, "leaveArmInLine", "(" + baseTaskDesc + ")V");
+        mv.visitJumpInsn(GOTO, done);
+        mv.visitLabel(handler);
+        mv.visitVarInsn(ALOAD, saved);
+        mv.visitMethodInsn(INVOKESTATIC, NamingCzar.fortressBaseTask, "leaveArmInLine", "(" + baseTaskDesc + ")V");
+        mv.visitInsn(ATHROW);
+        mv.visitLabel(done);
+        mv.visitTryCatchBlock(start, end, handler, null);
+        mv.disposeCompilerLocal(saved);
+    }
+
+    /*
+     * Whether an arm can run in line at its join (runArmInLine): where it holds no construct
+     * whose handler goes on with the operand stack that the handler clears, a try, a label
+     * block or an atomic block or expression (ledger R-322), since the results of the arms
+     * before it can be on the stack there.  Its task class is made all the same.
+     */
+    private static boolean mayRunInLine(Expr arm) {
+        final boolean[] handler = { false };
+        arm.accept(new com.sun.fortress.nodes.NodeDepthFirstVisitor_void() {
+            @Override public void forTry(Try x) { handler[0] = true; }
+            @Override public void forLabel(com.sun.fortress.nodes.Label x) { handler[0] = true; }
+            @Override public void forAtomicExpr(com.sun.fortress.nodes.AtomicExpr x) { handler[0] = true; }
+            @Override public void forTryAtomicExpr(com.sun.fortress.nodes.TryAtomicExpr x) { handler[0] = true; }
+            @Override public void forBlock(Block x) {
+                if (x.isAtomicBlock()) handler[0] = true;
+                else super.forBlock(x);
+            }
+        });
+        return !handler[0];
     }
 
     private void genParallelExprs(List<? extends Expr> args, Type domain_type, List<VarCodeGen> vcgs, boolean clearStackAtEnd) {
@@ -2531,6 +2608,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         String [] tasks = new String[n];
         String [] results = new String[n];
         int [] taskVars = new int[n];
+        boolean [] inLine = new boolean[n];
+        int [] gammaHigh = new int[n];
+        int [] gammaLow = new int[n];
 
         if (vcgs != null && vcgs.size() != n) {
             System.out.println("vcgs size = " + vcgs.size() + " n = " + n);
@@ -2564,14 +2644,44 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             String task = delegate(arg, tDesc, init, freeVars, fvts);
             tasks[i] = task;
             results[i] = tDesc;
-            constructWithFreeVars(task, freeVars, init);
-
-            mv.visitInsn(DUP);
             int taskVar = mv.createCompilerLocal(task, // Naming.mangleIdentifier(task),
                                                  Naming.internalToDesc(task));
             taskVars[i] = taskVar;
+
+            /* Where forkIfProfitable would not fork the arm, no task is made: the arm runs
+               in line at its join (runArmInLine), as joinOrRun would run it, with the
+               pedigree's value that the task's constructor would have taken here. */
+            inLine[i] = mayRunInLine(arg);
+            Label made = new Label();
+            if (inLine[i]) {
+                gammaHigh[i] = mv.createCompilerLocal("armInLine$gammaHigh", "I");
+                gammaLow[i] = mv.createCompilerLocal("armInLine$gammaLow", "I");
+                Label make = new Label();
+                mv.visitMethodInsn(INVOKESTATIC, NamingCzar.fortressBaseTask, "armInLine", "()Z");
+                mv.visitJumpInsn(IFEQ, make);
+                mv.visitMethodInsn(INVOKESTATIC, NamingCzar.fortressBaseTask, "childGamma", "()J");
+                mv.visitInsn(DUP2);
+                mv.visitInsn(L2I);
+                mv.visitVarInsn(ISTORE, gammaLow[i]);
+                mv.visitIntInsn(BIPUSH, 32);
+                mv.visitInsn(LUSHR);
+                mv.visitInsn(L2I);
+                mv.visitVarInsn(ISTORE, gammaHigh[i]);
+                mv.visitInsn(ACONST_NULL);
+                mv.visitVarInsn(ASTORE, taskVar);
+                mv.visitJumpInsn(GOTO, made);
+                mv.visitLabel(make);
+                mv.visitInsn(ICONST_0);           // a made task's arm reads neither
+                mv.visitVarInsn(ISTORE, gammaLow[i]);
+                mv.visitInsn(ICONST_0);
+                mv.visitVarInsn(ISTORE, gammaHigh[i]);
+            }
+            constructWithFreeVars(task, freeVars, init);
+
+            mv.visitInsn(DUP);
             mv.visitVarInsn(ASTORE, taskVar);
             mv.visitMethodInsn(INVOKEVIRTUAL, task, "forkIfProfitable", "()V");
+            if (inLine[i]) mv.visitLabel(made);
         }
 
         // The group's code: arg 0 and the joins.  Where it completes
@@ -2589,17 +2699,30 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         // join / perform work locally left to right, leaving results on stack.
         for (int i = 1; i < n; i++) {
             int taskVar = taskVars[i];
+            Label inLineArm = new Label();
+            Label joined = new Label();
             mv.visitVarInsn(ALOAD, taskVar);
+            if (inLine[i]) {
+                mv.visitInsn(DUP);
+                mv.visitJumpInsn(IFNULL, inLineArm);
+            }
             mv.visitInsn(DUP);
             String task = tasks[i];
             mv.visitMethodInsn(INVOKEVIRTUAL, task, "joinOrRun", "()V");
             mv.visitFieldInsn(GETFIELD, task, "result", results[i]);
+            if (inLine[i]) {
+                mv.visitJumpInsn(GOTO, joined);
+                mv.visitLabel(inLineArm);
+                mv.visitInsn(POP);
+                runArmInLine(args.get(i), domain_types.get(i), gammaHigh[i], gammaLow[i], task);
+                mv.visitLabel(joined);
+            }
             conditionallyCastParameter(args.get(i), domain_types.get(i));
             if (vcgs != null) vcgs.get(i).assignValue(mv);
             if (clearStackAtEnd) popAll(mv, 1);  // URGH!!!  look into better stack management...            
         }
 
-        if (n > 1) joinForkedArms(groupStart, tasks, taskVars);
+        if (n > 1) joinForkedArms(groupStart, tasks, taskVars, inLine, gammaHigh, gammaLow);
     }
 
     /*
@@ -9317,10 +9440,12 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     }
 
     /**
-     * A numeral's place whose value the component's class makes once, when it
-     * loads (P-176): the expression it computes, the call of the numeral's
-     * coercion or a program's type's own minus on that call, and the static
-     * field of the component's class that holds the result.
+     * A numeral's place whose value is made once (P-176): the expression it computes, the
+     * call of the numeral's coercion or a program's type's own minus on that call, and the
+     * static field that holds the result and the method that fills it.  The component's
+     * class makes it when it loads (owner null), or, where the place's type names a type
+     * variable, the class that holds the field makes it at the place's first evaluation in
+     * each of its instances (genericNumeralPlace).
      */
     private static final class NumeralCoercionSite {
         final Expr whole;
@@ -9328,26 +9453,57 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         final String field;
         final String init;
         final String desc;
+        final String owner;
         NumeralCoercionSite(Expr whole, _RewriteFnApp app, int k, String desc) {
             this.whole = whole; this.app = app; this.desc = desc;
             this.field = "numeral$coercion$" + k;
             this.init = "numeral$init$" + k;
+            this.owner = null;
+        }
+        NumeralCoercionSite(Expr whole, _RewriteFnApp app, String owner, String field, String init, String desc) {
+            this.whole = whole; this.app = app; this.desc = desc;
+            this.field = field;
+            this.init = init;
+            this.owner = owner;
         }
     }
 
-    /** A new numeral's place of this component, read here. */
-    private void numeralSite(Expr whole, _RewriteFnApp app, String desc) {
-        NumeralCoercionSite site = new NumeralCoercionSite(whole, app, numeralCoercionSites.size(), desc);
-        numeralCoercionSites.add(site);
-        // The static initializer fills each place in turn; a place that code
-        // run there reads before its turn is filled at that read.
+    /**
+     * The place already made for this node, or null: the code of a later arm of a group is
+     * compiled twice, in its task class and in line (runArmInLine), and both copies read the
+     * place that the first made, so that its numeral is one value (P-176).
+     */
+    private NumeralCoercionSite placeOf(Expr whole, _RewriteFnApp app) {
+        for (NumeralCoercionSite site : numeralCoercionSites)
+            if (site.app == app && site.whole == whole) return site;
+        return null;
+    }
+
+    /** Reads a place's field, filling it first where it is not yet filled. */
+    private void readPlace(NumeralCoercionSite site) {
+        String owner = site.owner != null ? site.owner : packageAndClassName;
         org.objectweb.asm.Label have = new org.objectweb.asm.Label();
-        mv.visitFieldInsn(GETSTATIC, packageAndClassName, site.field, site.desc);
+        mv.visitFieldInsn(GETSTATIC, owner, site.field, site.desc);
         mv.visitInsn(DUP);
         mv.visitJumpInsn(IFNONNULL, have);
         mv.visitInsn(POP);
-        mv.visitMethodInsn(INVOKESTATIC, packageAndClassName, site.init, "()" + site.desc);
+        mv.visitMethodInsn(INVOKESTATIC, owner, site.init, "()" + site.desc);
         mv.visitLabel(have);
+    }
+
+    /** A numeral's place of this component, new or already made for this node, read here. */
+    private void numeralSite(Expr whole, _RewriteFnApp app, String desc) {
+        NumeralCoercionSite site = placeOf(whole, app);
+        if (site == null) {
+            int k = 0;
+            for (NumeralCoercionSite s : numeralCoercionSites)
+                if (s.owner == null) k++;
+            site = new NumeralCoercionSite(whole, app, k, desc);
+            numeralCoercionSites.add(site);
+        }
+        // The static initializer fills each place in turn; a place that code
+        // run there reads before its turn is filled at that read.
+        readPlace(site);
     }
 
     /** The coercion call that the static initializer is computing for its site, which it calls in place. */
@@ -9420,13 +9576,19 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * A numeral's place whose type names a type variable of its generic declaration: one value
      * for each instance (P-176), held in a static field of the class that the place's code is
      * in, which the class loader makes for each instance, and filled once, at the first
-     * evaluation, by a synchronized method of that class.  False, having emitted nothing, where
+     * evaluation, by a synchronized method of that class.  A place already made for this node
+     * is read where the first copy holds it (placeOf).  False, having emitted nothing, where
      * that class is an interface or the type is no trait's.
      */
     private boolean genericNumeralPlace(Expr whole, _RewriteFnApp app, Type type) {
         String owner = cw.className();
         type = withoutSelfType(type);
         if (owner == null || cw.isInterface() || !(type instanceof TraitType)) return false;
+        NumeralCoercionSite made = placeOf(whole, app);
+        if (made != null) {
+            readPlace(made);
+            return true;
+        }
         String desc = NamingCzar.jvmBoxedTypeDesc(type, thisApi());
         int k = genericNumeralPlaces[0]++;
         String field = "numeral$place$" + k;
@@ -9451,13 +9613,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             mv = savedMv;
             emittingNumeralSite = savedSite;
         }
-        org.objectweb.asm.Label have = new org.objectweb.asm.Label();
-        mv.visitFieldInsn(GETSTATIC, owner, field, desc);
-        mv.visitInsn(DUP);
-        mv.visitJumpInsn(IFNONNULL, have);
-        mv.visitInsn(POP);
-        mv.visitMethodInsn(INVOKESTATIC, owner, init, "()" + desc);
-        mv.visitLabel(have);
+        NumeralCoercionSite site = new NumeralCoercionSite(whole, app, owner, field, init, desc);
+        numeralCoercionSites.add(site);
+        readPlace(site);
         return true;
     }
 
@@ -9469,6 +9627,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      */
     private void emitNumeralCoercionSites() {
         for (NumeralCoercionSite site : numeralCoercionSites) {
+            if (site.owner != null) continue;
             mv.visitMethodInsn(INVOKESTATIC, packageAndClassName, site.init, "()" + site.desc);
             mv.visitInsn(POP);
         }
@@ -9482,6 +9641,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         CodeGenMethodVisitor savedMv = mv;
         try {
             for (NumeralCoercionSite site : numeralCoercionSites) {
+                if (site.owner != null) continue;
                 cw.visitField(ACC_PUBLIC + ACC_STATIC + ACC_FINAL, site.field, site.desc, null, null);
                 mv = cw.visitCGMethod(ACC_PUBLIC + ACC_STATIC, site.init, "()" + site.desc, null, null);
                 mv.visitCode();
