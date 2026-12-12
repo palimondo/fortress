@@ -549,6 +549,10 @@ public class Transform extends TemplateUpdateVisitor {
         // Node n = ((Node) lookupVariable(gapId_result, templateParams_result).get_object()).accept(this);
         /* another annoying cast */
         Node n = ((Node) lookupVariable(gapId_result, templateParams_result).get_object());
+        // A gap that the template writes in parentheses gives its value in them.
+        if (that instanceof Expr && NodeUtil.isParenthesized((Expr) that) &&
+            n instanceof Expr && !NodeUtil.isParenthesized((Expr) n))
+            n = ExprFactory.makeInParentheses((Expr) n);
         // Debug.debug( Debug.Type.SYNTAX, 3, "Hash code for ", n, " is ", n.generateHashCode() );
         Debug.debug(Debug.Type.SYNTAX, 3, "Result for gapid ", gapId_result, " is ", n.getClass(), " ", n);
         return n;

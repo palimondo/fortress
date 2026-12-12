@@ -1976,7 +1976,7 @@ public class ExprFactory {
                                      e.getStaticArgs());
         }
         public Expr forTemplateGapExpr(TemplateGapExpr e) {
-            return new TemplateGapExpr(NodeFactory.makeExprInfo(NodeUtil.getSpan(e)),
+            return new TemplateGapExpr(NodeFactory.makeExprInfo(NodeUtil.getSpan(e), true),
                                        e.getGapId(), e.getTemplateParams());
         }
 

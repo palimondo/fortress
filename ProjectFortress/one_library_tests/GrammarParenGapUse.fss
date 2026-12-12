@@ -1,0 +1,13 @@
+(* A template's gap written in parentheses gives its value in parentheses, so (fn x => (b))((e)) applies the function expression and types x from e. *)
+component GrammarParenGapUse
+import GrammarParenGap.{...}
+export Executable
+
+twice(k: ZZ32): ZZ32 = bindv n gets k + 1 inv n + n endv
+
+run(): () = do
+    assert(twice(3), 8, "bindv n gets 3 + 1 inv n + n endv")
+    println("PASS")
+end
+
+end

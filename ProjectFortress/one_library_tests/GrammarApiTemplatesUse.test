@@ -1,4 +1,4 @@
-# Under the one library, a program that imports a grammar api compiles, links and runs: the checker leaves to their expansions the api's templates, which bind an Id gap as a function's parameter and write a typed function expression, also where the api writes a numeral type.
+# Under the one library, a program that imports a grammar api compiles, links and runs: the checker leaves to their expansions the api's templates, which bind an Id gap as a function's parameter, name the program's function and write a typed function expression, also where the api writes a numeral type.
 tests=GrammarApiTemplatesUse
 compile
 link
