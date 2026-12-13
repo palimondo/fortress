@@ -1,0 +1,84 @@
+(* The benchmark of the stored form of the CC64 stress test (P-192), sized for the compiled path: each sweep builds the 512 x 256 grid of c into an array2 of CC64, writes the escape counts (cap 256) and the final z's into two more arrays, and reads the total and spot cells back, timed pass after pass (a pass being one or 16 sweeps) so that the JIT settles. The passes run for a time budget (at least minPasses, at most maxPasses); every sweep asserts the pinned total and the spot cells, so the walk run, which gets only minPasses, is a check of the same code. *)
+component CC64MandelbrotStoredBench
+export Executable
+
+value object CC64(re: RR64, im: RR64)
+  getter norm2(): RR64 = (re re) + (im im)
+  opr +(self, other: CC64): CC64 = CC64(re + other.re, im + other.im)
+  opr TIMES(self, other: CC64): CC64 =
+    CC64((re other.re) - (im other.im), (im other.re) + (re other.im))
+end
+
+maxIter: ZZ32 = 256
+w: ZZ32 = 512
+h: ZZ32 = 256
+dx: RR64 = 4.0 / 512.0
+dy: RR64 = 4.0 / 256.0
+pinnedTotal: ZZ32 = 3610246
+
+budgetNs: ZZ64 = 45000000000
+minPasses: ZZ32 = 2
+maxPasses: ZZ32 = 400
+
+(* A timed pass is sweeps stored sweeps, so that a compiled pass lasts about a second and the collector's noise averages out. The count is chosen by the first probe sweep: 16 if it took under two seconds (compiled), 1 if not (walk, which so checks the same code in minutes). *)
+sweepsFor(probeNs: ZZ64): ZZ32 = if probeNs < 2000000000 then 16 else 1 end
+
+cell(r: ZZ32, k: ZZ32): CC64 = CC64(-2.0 + k dx, -2.0 + r dy)
+
+orbit(c: CC64): (ZZ32, CC64) = do
+  var z: CC64 := CC64(0.0, 0.0)
+  var i: ZZ32 := 0
+  var go: Boolean := true
+  while go do
+    z := (z TIMES z) + c
+    i := i + 1
+    go := (z.norm2 <= 4.0) AND (i < maxIter)
+  end
+  (i, z)
+end
+
+storedPass(): ZZ32 = do
+  cs = array2[\CC64, 256, 512\]()
+  for r <- 0#h, k <- 0#w do cs[r, k] := cell(r, k) end
+  ns = array2[\ZZ32, 256, 512\]()
+  zs = array2[\CC64, 256, 512\]()
+  for r <- 0#h, k <- 0#w do
+    (n, z) = orbit(cs[r, k])
+    ns[r, k] := n
+    zs[r, k] := z
+  end
+  assert(cs[90, 300] = CC64(0.34375, -0.59375), "stored c at (90,300)")
+  assert(ns[128, 256] = 256, "stored count at (128,256)")
+  assert(ns[150, 150] = 8, "stored count at (150,150)")
+  assert(zs[160, 320] = CC64(3.28515625, 1.34375), "stored z at (160,320)")
+  assert(zs[100, 200] = CC64(-0.3667180339217571, -0.252388887087326), "stored z at (100,200)")
+  assert(zs[200, 100] = CC64(-2.8359975814819336, 4.3562164306640625), "stored z at (200,100)")
+  SUM[r <- 0#h, k <- 0#w] ns[r, k]
+end
+
+run(): () = do
+  p0 = nanoTime()
+  pt = storedPass()
+  p1 = nanoTime()
+  assert(pt = pinnedTotal, "probe sweep total is " || pt)
+  sweeps = sweepsFor(p1 - p0)
+  println("probe sweep (stored): " || ((p1 - p0) DIV 1000) || " us; " || sweeps || " sweeps a pass")
+
+  var passes: ZZ32 := 0
+  var elapsed: ZZ64 := 0
+  t0 = nanoTime()
+  while (passes < minPasses) OR ((elapsed < budgetNs) AND (passes < maxPasses)) do
+    a0 = nanoTime()
+    for sw <- seq(0#sweeps) do
+      t = storedPass()
+      assert(t = pinnedTotal, "stored sweep total is " || t)
+    end
+    a1 = nanoTime()
+    println("stored pass " || passes || ": " || ((a1 - a0) DIV 1000) || " us")
+    passes := passes + 1
+    elapsed := a1 - t0
+  end
+  println("PASS")
+end
+
+end

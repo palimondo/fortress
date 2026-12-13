@@ -10,6 +10,7 @@ The curator's criterion of 2026-12-13 (P-192): the array and representation work
 |---|---|
 | `CC64Mandelbrot.fss` | The arithmetic form. Adapted from `explorations/mandelbrot_swifty.fss`: `value object CC64` with `+`, `TIMES` and a getter `norm2`, an imperative orbit (`while`) and a functional one (tail recursion), over a 64 x 32 grid of [-2,2) x [-2,2), cap 64 iterations. No CC64 is stored in an array. |
 | `CC64MandelbrotStored.fss` | The stored form. The same CC64 and orbit; the grid of `c`, the escape counts and the final `z` written into library arrays by three factories, `array2[\CC64,32,64\]()`, `array1[\CC64,2048\]()` (row-major) and the plain `array[\CC64\](h, w)`, and every checksum read back from them. |
+| `CC64MandelbrotBench.fss`, `CC64MandelbrotStoredBench.fss` | The two forms at benchmark size for the compiled path: section 6. |
 | `probes/VectorBare.fss`, `VectorNumber.fss`, `VectorRing.fss`, `VectorNumberRing.fss`, `MatrixBare.fss` | What `vector`/`matrix` (the sized `Vector`/`Matrix`) ask of CC64: CC64 extending nothing, `Number` alone, `MultiplicativeRing[\CC64\]` alone, both. Each builds a `vector[\CC64,4\]()` and a `matrix[\CC64,2,2\]()`, writes and reads elements, then calls the library's `v + v`. |
 
 The expected values come from a Python reference that repeats the same IEEE operations in the same order (`(z TIMES z) + c`, `c = (-2.0 + k dx, -2.0 + r dy)`, `dx = 1/16`, `dy = 1/8`, both exact).
@@ -136,7 +137,10 @@ Both pass every assert.
 
 No wall: both forms check, generate, load and run compiled, with every assert passing, the value object, its functional-method operators, tuple returns `(ZZ32, CC64)`, `while` with `var` of CC64, the tail-recursive counter, `SUM` over two generators, and the plain, `Array1` and `Array2` factories at CC64 (writes, reads, the arrays as generators) included. The only walls met are those of section 2: the bound of `vector`/`matrix` (by design, F-151), `AnyIntegral` arithmetic in `^`, and `Vector`'s `+` (R-1356). No ledger row holds `CC64` (`ledger-find:CC64`: not found).
 
-## 5. Timings: the boxed baseline
+## 5. Timings: the first rough cut (superseded by section 6)
+
+This was the first cut, on the checked programs' toy grid: five passes of a few ms each, still inside the JIT's warm-up. Section 6 replaces it as the baseline.
+
 
 One run of each, with in-process repetitions, `FORTRESS_THREADS=1`, at fddda816bc (no code change from 13e683a145). Machine: `nproc` 4; `model name: Intel(R) Xeon(R) Processor @ 2.30GHz`, `cpu family: 6`, `model: 173`, `cpu MHz: 2300.000`; boot 2026-12-13 22:14:43 (`uptime -s`); load at start 1.52 1.03 0.47 (the 1-minute figure from this task's own walk runs just before; no other JVM was running at the check after); JDK `openjdk version "25.0.5.1" 2026-11-17`, build 25.0.5.1+2-1-24.04.1-Ubuntu. The machine was not quite idle and the reps are short, so the numbers are rough.
 
@@ -150,6 +154,70 @@ One pass = 2048 cells, 19046 orbit steps.
 
 The compiled reps still fall from rep to rep (HotSpot has not settled in five passes of a few ms), so the medians overstate the steady state; the first unrepeated compiled pass of the imperative counter took 283 ms (class loading and the first instantiations). Per orbit step, the compiled imperative median is about 150 ns and the functional about 65 ns, each step allocating boxed CC64 and RR64 objects. A later measurement of the unboxed work should raise `reps` (a top-level constant in each program) or the grid, and set both runs side by side in one session.
 
+## 6. The benchmark forms and the steady boxed baseline
+
+This section replaces section 5's table as the boxed baseline that the unboxing work is measured against. Section 5 stays as the first rough cut: its grid was a toy, and its five passes of a few ms never left the JIT's warm-up.
+
+### What was built
+
+| file | what it is |
+|---|---|
+| `CC64MandelbrotBench.fss` | The arithmetic form at benchmark size: the same CC64, orbit and counters as `CC64Mandelbrot.fss`, over a 512 x 256 grid of [-2,2) x [-2,2) (dx = 1/128, dy = 1/64, both exact) with a cap of 256: 3,610,246 orbit steps a sweep, 12,533 cells at the cap. |
+| `CC64MandelbrotStoredBench.fss` | The stored form at the same size: a sweep builds the grid of `c` into `array2[\CC64,256,512\]()`, writes the counts and final `z` into an `array2` of `ZZ32` and one of CC64, reads six spot cells back and `SUM`s the stored counts. |
+
+How a run goes:
+- The arithmetic benchmark first checks nine spot cells, each by both counters, with its exact final `z`, at (128,256), (128,0), (0,0), (160,320), (80,176), (100,200), (150,150), (90,300) and (200,100). Counts 256, 256, 1, 5, 5, 256, 8, 16 and 3, from the same Python reference as before.
+- Then one probe sweep picks the pass length. A pass is 16 sweeps if the probe took under 2 s, which is the compiled case: about 1 s a pass, so a few collector pauses or a scheduling hiccup weigh less. A pass is 1 sweep if the probe took longer, which is walk.
+- Then each counter runs timed passes for a time budget: 40 s each for the arithmetic form, 45 s for the stored form. Each counter gets at least 2 passes and at most 400. Every sweep asserts the pinned total 3,610,246, so the imperative and functional counters agree on every sweep. The stored sweeps also assert their spot cells.
+- So walk runs the same code with the same checks, at 2 passes of 1 sweep each.
+
+Walk check, once each (`nice -n 19 ../../bin/fortress P.fss`): `CC64MandelbrotBench` printed `PASS` in 147 s (a sweep about 28 s: imperative 27.6 and 28.2 s, functional 29.6 and 29.3 s). `CC64MandelbrotStoredBench` printed `PASS` in 116 s (a stored sweep about 37 s).
+
+Compiled: `FORTRESS_LIBRARY=one nice -n 19 ../../bin/fortress compile P.fss` (exit 0, no output for each), then `FORTRESS_LIBRARY=one nice -n 19 ../../bin/fortress run P`, both printing `PASS`.
+
+### Machine
+
+- Commit: fddda816bc (tree) with these files; `FORTRESS_THREADS=1`; `JAVA_FLAGS="-Xmx4g -Xss64m"` (the skill's setup), default collector (G1).
+- `nproc` 4; `model name: Intel(R) Xeon(R) Processor @ 2.30GHz`, `cpu family: 6`, `model: 173`, `cpu MHz: 2300.000`; boot 2026-12-13 22:14:43.
+- JDK `openjdk version "25.0.5.1" 2026-11-17`, build 25.0.5.1+2-1-24.04.1-Ubuntu.
+- Run at `nice -n 19`. Other agents share this machine, but during these runs no other JVM was running: `ps` showed none. Load averages at the starts and ends of the runs ranged from 0.67 to 1.16 (first figure of `/proc/loadavg`), which is this benchmark's own single thread plus the session.
+
+### The warm-up curve
+
+Compiled run 2, ms per 16-sweep pass, from the first pass:
+
+    imperative: 1313 1060 914 882 839 806 806 958 1073 1058 977 988 ...
+    functional:  546  515 467 467 506 502 519 579 552 504 462 545 ...
+    stored:     2448 1986 1835 1938 1700 1890 1805 1879 1728 1992 1893 1582 ...
+
+Run 3:
+
+    imperative: 1284 1028 902 756 764 874 748 817 940 952 1020 950 ...
+    functional:  626  571 580 570 553 570 584 572 521 632 580 608 ...
+    stored:     2099 1441 1353 1453 1392 1459 1393 1366 1595 1397 1351 1357 ...
+
+The probe sweeps before them took 265 ms and 239 ms (imperative), and 891 ms and 1034 ms (stored). A settled sweep takes about 57 ms and 100 ms.
+
+The JIT settles within the first two or three passes, which is 35 to 50 sweeps counting the probe, or about 2 to 3 s of running. After that no trend remains, but the passes do not come within a few per cent of each other. They scatter about plus or minus 10% without trend: the standard deviation over the mean is 6 to 12% per phase.
+
+- The scatter is not the collector. A diagnostic run of the arithmetic benchmark logged the collector (`-Xlog:gc`): 866 young pauses, 1.26 s in all, about 1.5% of the run.
+- It is not CPU steal: `vmstat 5` showed `st 0` throughout, with one core busy.
+- Medians also differ between runs: the imperative counter's was 877 ms, 914 ms and 955 ms in three runs (the last with the logging on).
+- So a comparison against this baseline needs several runs, or a difference well beyond 10 to 15%.
+- The cause of the scatter is not found; it may be the virtual machine's host. No run here separates it.
+
+### The steady baseline (boxed)
+
+The table gives the median of the passes from pass 5 on, from compiled runs 2 and 3 pooled. Run 4 carried the collector log and is left out.
+
+| benchmark | passes pooled | median per 16-sweep pass | per sweep | per orbit step | p10 to p90 per pass | median run 2, run 3 |
+|---|---|---|---|---|---|---|
+| arithmetic, imperative (`while`, `var z: CC64`) | 79 | 912 ms | 57.0 ms | 15.8 ns | 774 to 1019 ms | 877, 914 ms |
+| arithmetic, functional (tail recursion) | 138 | 540 ms | 33.8 ms | 9.3 ns | 468 to 632 ms | 509, 571 ms |
+| stored (3 x `array2` of 131,072 elements, build, write, read, `SUM`) | 46 | 1597 ms | 99.8 ms | 27.6 ns (all work per orbit step) | 1398 to 1840 ms | 1659, 1537 ms |
+
+For the walk check, a sweep takes about 28 s (arithmetic) and 37 s (stored), roughly 500 and 370 times the compiled sweep. Walk's time does not matter (P-29).
+
 ## Defects
 
 - R-1356 (seen again, no new row): the library's `Vector` `+` raises `CastError` at a program's own number type, on both paths; reproduced by `probes/VectorNumberRing.fss` (walk at `Library/FortressLibrary.fss:36`, compiled at `:2805`).
@@ -157,6 +225,9 @@ The compiled reps still fall from rep to rep (HotSpot has not settled in five pa
 - No new defect: both programs run on both paths.
 
 ## Decisions
+
+- The benchmark size is a 512 x 256 grid with a cap of 256, run as 16-sweep passes of about 1 s compiled under a time budget of 40 to 45 s, so that each phase gives 26 to 80 settled passes. Alternatives: a single larger grid, which walk could not check in minutes; or the toy grid with many repetitions, whose 2 to 60 ms passes scattered more (an earlier compiled run at 1 sweep a pass gave passes of 55 ms plus or minus 10 to 20% and hit the 400-pass cap for the functional counter). The curator's instruction asked that the JIT settle and that walk still check the program. Acted on: one file per form, whose probe sweep chooses 16 sweeps a pass compiled and 1 under walk, so that both paths run the same code and asserts.
+- The baseline is the pooled median of two default-flag runs from pass 5 on. The collector-logging run is excluded because it changes the flags.
 
 - The grid is 64 x 32 with a cap of 64 (the Swifty port's grid; its cap of 16 raised so that 215 cells reach it and the orbit loop dominates), so that walk runs each program in 6 to 8 s. Alternatives: a larger grid, which walk would take minutes on. No decision of the curator sizes it; the brief asks for seconds.
 - The stored form's CC64 extends nothing, since the plain arrays ask nothing; the sized `Vector`/`Matrix` were probed apart (`probes/`) rather than made part of the stored form, because their `+` stops on both paths (R-1356) and the brief asks for the stored form to pass.
@@ -167,7 +238,7 @@ The compiled reps still fall from rep to rep (HotSpot has not settled in five pa
 
 - A program's own `value object CC64(re: RR64, im: RR64)` with functional-method `+` and `TIMES` runs a Mandelbrot escape count (while loop with `var` of CC64, tail recursion, tuple returns, `SUM` over two generators) with every assert passing under walk and compiled on the one library (`FORTRESS_LIBRARY=one`), and so does its stored form through `array`, `array1` and `array2` at CC64 (element writes and reads, the arrays as generators of `SUM`). Limits: `FORTRESS_THREADS=1` only; boxed on both paths; at 13e683a145/fddda816bc on the 2.30 GHz Xeon model 173 host. A later worker would otherwise assume the compiled path has a wall here and look for one. Evidence: `explorations/cc64-stress/CC64Mandelbrot.fss` and `CC64MandelbrotStored.fss`, their run lines in sections 3 and 4. Detail: this report, sections 1, 3, 4.
 - The plain arrays (`array`, `array1`, `array2`) take a program's own value object that extends no trait, on both paths; the sized `vector` and `matrix` take it, compiled, only if it extends `Number` and `MultiplicativeRing[\T\]`, and then oblige `one`, `TIMES`, `^` (on `AnyIntegral`, written without arithmetic on it) and `+`. The compiled checker names only the first unmet conjunct at a call. Walk checks neither conjunct (R-53). Once built, `Vector`'s `+` raises `CastError` on both paths (R-1356). Evidence: `explorations/cc64-stress/probes/*.fss`, the refusals in section 2. Detail: section 2.
-- The boxed baseline: compiled one-library medians of 2.9 ms (imperative), 1.2 ms (functional) and 2.7 ms (stored pass) per 2048-cell, 19046-step pass, walk 182, 184 and 319 ms; rough (rising JIT, light load). Detail: section 5.
+- The boxed baseline of the CC64 benchmarks was measured compiled on the one library, `FORTRESS_THREADS=1`, at fddda816bc on the 2.30 GHz Xeon (family 6, model 173) booted 2026-12-13 22:14:43, JDK 25.0.5.1. Over a 512 x 256 grid with a cap of 256 (3,610,246 orbit steps a sweep), the median sweep takes 57.0 ms for the imperative counter (15.8 ns a step), 33.8 ms for the functional one (9.3 ns a step) and 99.8 ms for the stored sweep. Limits: the JIT settles within 2 to 3 passes of 16 sweeps; after that passes scatter by about 10% and run medians by up to about 10%, from a cause not found (not the collector, not steal); one thread only. A later worker comparing an unboxed run against this baseline must use the same benchmark files, several runs, and the same host and boot. Evidence: `explorations/cc64-stress/CC64MandelbrotBench.fss` and `CC64MandelbrotStoredBench.fss`, whose output prints each pass. Detail: section 6. The first rough cut, section 5, is superseded.
 
 ## Commands
 

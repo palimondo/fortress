@@ -1,0 +1,114 @@
+(* The benchmark of the arithmetic form of the CC64 stress test (P-192), sized for the compiled path: the escape count of CC64Mandelbrot.fss over a 512 x 256 grid of [-2,2) x [-2,2) with a cap of 256 (3,610,246 orbit steps a sweep), timed pass after pass (a pass being one or 16 sweeps of the grid) so that the JIT settles. Each counter runs for a time budget (at least minPasses passes, at most maxPasses); every sweep asserts the pinned total, so the walk run, which gets only minPasses, is a check of the same code. *)
+component CC64MandelbrotBench
+export Executable
+
+value object CC64(re: RR64, im: RR64)
+  getter norm2(): RR64 = (re re) + (im im)
+  opr +(self, other: CC64): CC64 = CC64(re + other.re, im + other.im)
+  opr TIMES(self, other: CC64): CC64 =
+    CC64((re other.re) - (im other.im), (im other.re) + (re other.im))
+end
+
+maxIter: ZZ32 = 256
+w: ZZ32 = 512
+h: ZZ32 = 256
+dx: RR64 = 4.0 / 512.0
+dy: RR64 = 4.0 / 256.0
+pinnedTotal: ZZ32 = 3610246
+
+(* the time budget of each counter's timed passes, in nanoseconds, and its bounds in passes *)
+budgetNs: ZZ64 = 40000000000
+minPasses: ZZ32 = 2
+maxPasses: ZZ32 = 400
+
+(* A timed pass is sweeps sweeps of the grid, so that a compiled pass lasts about a second and the collector's noise averages out. The count is chosen by the first, untimed-as-steady probe sweep: 16 if it took under two seconds (compiled), 1 if not (walk, which so checks the same code in minutes). *)
+sweepsFor(probeNs: ZZ64): ZZ32 = if probeNs < 2000000000 then 16 else 1 end
+
+cell(r: ZZ32, k: ZZ32): CC64 = CC64(-2.0 + k dx, -2.0 + r dy)
+
+orbit(c: CC64): (ZZ32, CC64) = do
+  var z: CC64 := CC64(0.0, 0.0)
+  var i: ZZ32 := 0
+  var go: Boolean := true
+  while go do
+    z := (z TIMES z) + c
+    i := i + 1
+    go := (z.norm2 <= 4.0) AND (i < maxIter)
+  end
+  (i, z)
+end
+
+imperative(c: CC64): ZZ32 = do
+  (n, _) = orbit(c)
+  n
+end
+
+countOrbit(z0: CC64, c: CC64, i: ZZ32): ZZ32 = do
+  z = (z0 TIMES z0) + c
+  j = i + 1
+  if (z.norm2 <= 4.0) AND (j < maxIter) then countOrbit(z, c, j) else j end
+end
+
+functional(c: CC64): ZZ32 = countOrbit(CC64(0.0, 0.0), c, 0)
+
+imperativePass(): ZZ32 = SUM[r <- 0#h, k <- 0#w] imperative(cell(r, k))
+functionalPass(): ZZ32 = SUM[r <- 0#h, k <- 0#w] functional(cell(r, k))
+
+spot(r: ZZ32, k: ZZ32, n: ZZ32, zre: RR64, zim: RR64): () = do
+  (m, z) = orbit(cell(r, k))
+  assert(m = n, "escape count at (" || r || "," || k || ") is " || m)
+  assert(z = CC64(zre, zim), "final z at (" || r || "," || k || ") is " || z.re || "," || z.im)
+  assert(functional(cell(r, k)) = n, "functional count at (" || r || "," || k || ")")
+end
+
+run(): () = do
+  spot(128, 256, 256, 0.0, 0.0)
+  spot(128, 0, 256, 2.0, 0.0)
+  spot(0, 0, 1, -2.0, -2.0)
+  spot(160, 320, 5, 3.28515625, 1.34375)
+  spot(80, 176, 5, 1.8624238581709314, 1.6546916337064204)
+  spot(100, 200, 256, -0.3667180339217571, -0.252388887087326)
+  spot(150, 150, 8, -0.948045549250973, -2.2584873184578704)
+  spot(90, 300, 16, 1.021014677701502, 2.2190752921803365)
+  spot(200, 100, 3, -2.8359975814819336, 4.3562164306640625)
+
+  p0 = nanoTime()
+  pt = imperativePass()
+  p1 = nanoTime()
+  assert(pt = pinnedTotal, "probe sweep total is " || pt)
+  sweeps = sweepsFor(p1 - p0)
+  println("probe sweep (imperative): " || ((p1 - p0) DIV 1000) || " us; " || sweeps || " sweeps a pass")
+
+  var passes: ZZ32 := 0
+  var elapsed: ZZ64 := 0
+  t0 = nanoTime()
+  while (passes < minPasses) OR ((elapsed < budgetNs) AND (passes < maxPasses)) do
+    a0 = nanoTime()
+    for sw <- seq(0#sweeps) do
+      t = imperativePass()
+      assert(t = pinnedTotal, "imperative sweep total is " || t)
+    end
+    a1 = nanoTime()
+    println("imperative pass " || passes || ": " || ((a1 - a0) DIV 1000) || " us")
+    passes := passes + 1
+    elapsed := a1 - t0
+  end
+
+  passes := 0
+  elapsed := 0
+  f0 = nanoTime()
+  while (passes < minPasses) OR ((elapsed < budgetNs) AND (passes < maxPasses)) do
+    a0 = nanoTime()
+    for sw <- seq(0#sweeps) do
+      t = functionalPass()
+      assert(t = pinnedTotal, "functional sweep total is " || t)
+    end
+    a1 = nanoTime()
+    println("functional pass " || passes || ": " || ((a1 - a0) DIV 1000) || " us")
+    passes := passes + 1
+    elapsed := a1 - f0
+  end
+  println("PASS")
+end
+
+end
