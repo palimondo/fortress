@@ -24,7 +24,7 @@ Every change of the text has the four parts below, so that no disagreement betwe
    - what a reversal to the alternative not taken would need;
    - the decision of the curator that it follows (its POSITIONS entry), or the reason that your brief gives.
 
-   For the form, print one entry, about 2 KB: `$T 'doc:Specification/appendices/changes.tex#choice of a coercion'`.
+   For the form, print one entry: `$T 'doc:Specification/appendices/changes.tex#choice of a coercion'`.
 
 2. At each changed passage, a callout that prints in every build, unlike a `\note`:
 
@@ -34,7 +34,7 @@ Every change of the text has the four parts below, so that no disagreement betwe
 
 3. The front matter's one paragraph on the revision, in `Specification/fortress/preamble.tex`. If your change makes it false, correct it.
 
-4. The full reasoning, in `decision-record.md` in the folder of your work under `explorations/`: each changed passage, the original and the new text, the reason, and the way back. For the form, print one passage of an earlier record, about 4 KB: `$T 'doc:explorations/compile-ladder/rung-spec-route-a/decision-record.md#3.3'`.
+4. The full reasoning, in `decision-record.md` in the folder of your work under `explorations/`: each changed passage, the original and the new text, the reason, and the way back. For the form, print one passage of an earlier record: `$T 'doc:explorations/compile-ladder/rung-spec-route-a/decision-record.md#3.3'`.
 
 If the revision refuses an example, keep the example in the text, marked "Not allowed", as the specification itself does. If your change contradicts a calculus of Appendix A, keep the calculus's rules and soundness claims. Add a callout to it that says what it predates.
 
