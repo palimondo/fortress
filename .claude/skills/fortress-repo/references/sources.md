@@ -2130,3 +2130,9 @@ The cold read of these changes, 2026-12-12, its flags settled by the writer (`ex
 - `compiler.md`, "Inference": the later compile in a new process; the first compile passes and the next fails. F-493; R-1468.
 - `interpreter.md`, "The model program": the compiled check moved after the walk check's bullets; asked for by the brief; no `full`; its own `<work-dir>`; the jars reused and never compiled again. `mg-compiled.sh:11-15`, `:27`, `:53-54`, `:108-119`.
 - `gate.md`, "What it writes": the two prefixes, each with its script. `climb-batch-41/gate/summary.txt:169-181`.
+
+## P-190 in the parts, 2026-12-13
+
+- `library.md`, "How loops and reductions call the library": the desugarer's library calls are no precedent for a fast path of one library function. P-190, "No fast path is built for specific library functions"; `compiler/WellKnownNames.java:62`, `:68`. The P-190 record pass, `explorations/coordinator/process-engineering/p190-record-pass-2026-12-13.md`, section 3, skills item 1: the blind review of 2026-12-12 had cited these names as precedent (`explorations/reviews/sized-bounds-blind-2026-12-12.md:40`). Words settled by the coordinator.
+- `compiler.md`, "What the code generator does": the array entries printed by number, with P-190, also for a task on unboxing. The same pass, skills item 2; P-190 added to the command by the coordinator.
+- `records.md`, the hand-over: a build whose compiler or class loader names library code is said to be so, with the general rule or that none is known. The same pass, skills item 3; P-190.

@@ -17,6 +17,8 @@ The desugarer, which both paths share, turns these forms into calls of the libra
 
 These functions work on the library's generators and reductions: `trait Generator` and `trait Reduction` in `FortressLibrary.fsi`, and `RangeInternals.fss` for ranges. `FortressLibrary.fss` also defines `__loop`, but no desugaring calls it. So a failure inside a loop or a reduction is most often in the library's code, and its fix is a library edit.
 
+These calls name library functions, but they give none of them a speed or a proof. Every generator, a program's own included, answers them by the same rule. They are therefore no precedent for a fast path of one library function, which P-190 rules out.
+
 ## The curator's decisions on the library
 
 - Scalar ranges are over `ZZ32` only. A range over another integer type is a static error, and walk stops when it builds one. Write a wider counter as a `ZZ32` loop that widens its index.

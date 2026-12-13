@@ -92,6 +92,7 @@ Before you edit a file of the original tree, list the ledger rows that cite it, 
   - the number that a decision rests on, if any, with what it counts; if its parts belong to different ledger rows, the part of each row;
   - each defect that is not fixed, by its ledger row as `R-307`, or by its `XXX` test if it has no row, or by its file:line if you only read it in the code, with a few words. If the row's notes say whose decision its repair is, say whose, as "its repair the curator's to decide". If POSITIONS holds that decision, cite its `P-` number instead;
   - its evidence and its kind: the test that fails if the fact stops holding, or the command and the output that show it; for a measurement, also the commit and the machine that it measured. If you read the fact in the code or inferred it, say so, and say that no run shows it;
+  - if your evidence comes from a build whose compiler or class loader names a library class or function, say so. P-190 rules out that build as a design. Name the general rule that would give every program the same gain, or say that none is known;
   - the section of your report that holds the detail.
 - In an entry or a hand-over, cite the code, the specification, a test or a command, never this skill or its parts.
 - If your brief lets you write FACTS, rewrite a wrong entry in place. Otherwise say in your hand-over that the entry is wrong, with the evidence.
