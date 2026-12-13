@@ -2,7 +2,12 @@
 
 # Boot note
 
-**State at 03:20 UTC on 2026-12-13** (04:20 his time). He said good night, then asked about compacting. Nothing is running. He set the session to `claude-fable-5` at about 00:1x UTC; turns since have been served by Opus (Opus 4.8, then Opus 5.5), which the model check allows.
+**State at 03:25 UTC on 2026-12-13** (04:25 his time). He will compact, then sleep. Nothing is running. He set `claude-fable-5`; Fable 5 served until 01:58 UTC; then the platform served Opus 4.8, with no word of his, from 01:59 to 03:21 UTC (171 replies); at 03:21 he set `claude-opus-5-5`. The coordinator saw the switch at 01:59 and did not tell him, since the model check alarms only on a model that is neither Opus nor Fable.
+
+## First after the boot: review what Opus 4.8 wrote (his word of 03:2x UTC on 12-13)
+
+- Launch a fresh Opus worker, at xhigh, to review the coordinator's record writes made while Opus 4.8 served, 01:59 to 03:21 UTC on 12-13, before any work builds on them: `5549aab33f` (F-491, F-508, F-488 and PLAN, the pass after the base measurements), `acec3bb62b` (item 657 closed), `97eadd3b8a` and `c2af222da1` (the SplitMix extract and its correction), `a4826d4249` (item 660's text), and the boot notes `0423a19f94`, `a7c435fa8d`, `8de87de73d`, `f7549d1666`, `5011373ea5`. Each against its sources (the base-measures report, P-30's history and his messages on it, the SplitMix paper at https://gee.cs.oswego.edu/dl/papers/oopsla14.pdf, the code of `DeterministicRandom.java` and `BaseTask.java`). The workers' commits in that window (`c06b9e724b`, `a5553149ba`, `7b7a1acd71`, `da683896c7`) were Opus workers; the reviewer checks from their transcripts which model served them, and reviews them too if it was Opus 4.8. Report to `process-engineering/opus48-review-2026-12-13.md`; bring its findings to him sorted by the skill's rules.
+- The coordinator's proposal, waiting for his word: the model check also alarms when the serving model differs from the one that he set, an older Opus included (`.claude/hooks/model-check.sh` and the coordinator skill).
 
 **Boot:** load `fortress-repo`, then `coordinator`, with the Skill tool, and take every step of the coordinator skill's "The boot", the calibration check included. Read the curator profile at the first explanation.
 
