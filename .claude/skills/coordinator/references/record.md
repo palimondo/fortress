@@ -95,7 +95,7 @@ The pass owns each entry's final wording. A rung writes its findings as draft en
    - The entry keeps the source's scope: the path (walk or the compiled path), the call form (a dotted method call against a top-level call), the range of values and the conditions. Ask: does the entry let a reader conclude more than the evidence shows?
    - If a behaviour changed, grep FACTS for it, linked or not. Each entry that states it is updated, or says how it differs.
    - Each removal passes the questions above, and the search before a removal finds no line that still cites the claim.
-   - An entry that rests on a build whose compiler or class loader names a library class or function says so. It says that P-190 rules out that build as a design. It names the general rule that would give every program the same gain, where the record holds one.
+   - Check that an entry says so if it rests on a compiled path that treats a named library class or function unlike a program's own. Check that it says that P-190 rules out such a build as a design. Check that it names the general rule that would give every program the same gain, or says that none is known.
 4. Cut any plan or status from each entry (above). If the cut text named a PLAN item or a review-queue item, check that the item names the entry.
 5. For each entry, report each sentence that the pass added, with the question that keeps it. Remove a sentence that no question keeps.
 
