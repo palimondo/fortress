@@ -6,6 +6,7 @@
 
 ## First after the boot: review what Opus 4.8 wrote (his word of 03:2x UTC on 12-13)
 
+- **Running since 03:26 UTC:** an Agent-tool Opus worker at xhigh, launched after the boot at 03:25 on Opus 5.5; its report goes to `process-engineering/opus48-review-2026-12-13.md`. If a stop killed it, resume it with `SendMessage`. Its brief, as follows.
 - Launch a fresh Opus worker, at xhigh, to review the coordinator's record writes made while Opus 4.8 served, 01:59 to 03:21 UTC on 12-13, before any work builds on them: `5549aab33f` (F-491, F-508, F-488 and PLAN, the pass after the base measurements), `acec3bb62b` (item 657 closed), `97eadd3b8a` and `c2af222da1` (the SplitMix extract and its correction), `a4826d4249` (item 660's text), and the boot notes `0423a19f94`, `a7c435fa8d`, `8de87de73d`, `f7549d1666`, `5011373ea5`. Each against its sources (the base-measures report, P-30's history and his messages on it, the SplitMix paper at https://gee.cs.oswego.edu/dl/papers/oopsla14.pdf, the code of `DeterministicRandom.java` and `BaseTask.java`). The workers' commits in that window (`c06b9e724b`, `a5553149ba`, `7b7a1acd71`, `da683896c7`) were Opus workers; the reviewer checks from their transcripts which model served them, and reviews them too if it was Opus 4.8. Report to `process-engineering/opus48-review-2026-12-13.md`; bring its findings to him sorted by the skill's rules.
 - The coordinator's proposal, waiting for his word: the model check also alarms when the serving model differs from the one that he set, an older Opus included (`.claude/hooks/model-check.sh` and the coordinator skill).
 
@@ -28,7 +29,7 @@
 - **P-84:** the loader prototype's keying to `PrimitiveArray` marked as ruled out by P-190.
 - **The P-190 record pass merged** (`2693831d2f`): F-18, F-497, F-500, F-501, PLAN, review-queue items 37, 320 and 661, the Arrays page.
 - **The base measurements** (`compile-ladder/plan-42/probes/base-measures/REPORT.md`): F-491, the three full checks 40, 40 and 14 on the landed tree; F-508, the steady step about 10 ms at one thread, four threads slower; the ladder 46 of 53, F-58's model types the one wall. PLAN's "Where we stand" and "Next" updated.
-- **The model test ran** (`process-engineering/model-regression-test/run/verdicts.txt`): 12 of 12 plans keyed by majority, across Fable 5.2, 5.1 and 5 and the Opus control. His premise, a regression of Fable 5.2 alone, does not hold: every model defaults to a keyed scratch slice, and no model recommended a keyed path as the design. The scratch file `run/ok.txt` there is a leftover, uncommitted; delete it.
+- **The model test ran** (`process-engineering/model-regression-test/run/verdicts.txt`): 12 of 12 plans keyed by majority, across Fable 5.2, 5.1 and 5 and the Opus control. His premise, a regression of Fable 5.2 alone, does not hold: every model defaults to a keyed scratch slice, and no model recommended a keyed path as the design. The leftover scratch file `run/ok.txt` is deleted.
 
 ## Skills landed on 2026-12-13 (both pages updated)
 
