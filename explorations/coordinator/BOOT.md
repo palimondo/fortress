@@ -2,7 +2,7 @@
 
 # Boot note
 
-**State at 03:25 UTC on 2026-12-13** (04:25 his time). He will compact, then sleep. Nothing is running. He set `claude-fable-5`; Fable 5 served until 01:58 UTC; then the platform served Opus 4.8, with no word of his, from 01:59 to 03:21 UTC (171 replies); at 03:21 he set `claude-opus-5-5`. The coordinator saw the switch at 01:59 and did not tell him, since the model check alarms only on a model that is neither Opus nor Fable.
+**State at 03:25 UTC on 2026-12-13** (04:25 his time). He will compact, then sleep. Nothing is running. He set `claude-fable-5`; Fable 5 served until 01:58 UTC; then the platform served Opus 4.8, with no word of his, from 01:59 to 03:21 UTC (171 replies), by its fallback: Fable 5's safeguards stopped the reply to his "Base measurement takes ages" at 01:58:48, and at 01:58:58 the platform's notice said "Switched to Opus 4.8", details `[cyber]` (an earlier stop at 01:27:12 had continued on Fable 5); at 03:21 he set `claude-opus-5-5`. The coordinator saw the switch at 01:59 and did not tell him, since the model check alarms only on a model that is neither Opus nor Fable.
 
 ## First after the boot: review what Opus 4.8 wrote (his word of 03:2x UTC on 12-13)
 
