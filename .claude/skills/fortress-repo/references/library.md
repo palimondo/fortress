@@ -17,7 +17,7 @@ The desugarer, which both paths share, turns these forms into calls of the libra
 
 These functions work on the library's generators and reductions: `trait Generator` and `trait Reduction` in `FortressLibrary.fsi`, and `RangeInternals.fss` for ranges. `FortressLibrary.fss` also defines `__loop`, but no desugaring calls it. So a failure inside a loop or a reduction is most often in the library's code, and its fix is a library edit.
 
-These calls name library functions, but they give none of them a speed or a proof. Every generator, a program's own included, answers them by the same rule. They are therefore no precedent for a fast path of one library function, which P-190 rules out.
+These calls name library functions, but the checker, the code generator and the class loader give those functions no special code or special trust. A program's own generator is called through the same methods as the library's. P-190 rules out code that names one library function to make it faster or to trust it. These calls are no precedent for such code.
 
 ## The curator's decisions on the library
 
