@@ -1,0 +1,144 @@
+(* The stored form of the CC64 stress test (P-192): the computation of CC64Mandelbrot.fss, with the grid of c values, the escape counts and the final z values held in the library's arrays at the program's own value object CC64, through three factories: the plain array (array), the sized one-dimensional array (array1) and the sized two-dimensional array (array2). Every checksum is read back from the arrays. *)
+component CC64MandelbrotStored
+export Executable
+
+value object CC64(re: RR64, im: RR64)
+  getter norm2(): RR64 = (re re) + (im im)
+  opr +(self, other: CC64): CC64 = CC64(re + other.re, im + other.im)
+  opr TIMES(self, other: CC64): CC64 =
+    CC64((re other.re) - (im other.im), (im other.re) + (re other.im))
+end
+
+maxIter: ZZ32 = 64
+w: ZZ32 = 64
+h: ZZ32 = 32
+dx: RR64 = 4.0 / 64.0
+dy: RR64 = 4.0 / 32.0
+
+cell(r: ZZ32, k: ZZ32): CC64 = CC64(-2.0 + k dx, -2.0 + r dy)
+
+orbit(c: CC64): (ZZ32, CC64) = do
+  var z: CC64 := CC64(0.0, 0.0)
+  var i: ZZ32 := 0
+  var go: Boolean := true
+  while go do
+    z := (z TIMES z) + c
+    i := i + 1
+    go := (z.norm2 <= 4.0) AND (i < maxIter)
+  end
+  (i, z)
+end
+
+(* The sum of the final z's real parts over the grid, by a sequential loop in row-major order: the reference for the stored sums, which a parallel SUM may add in another order. *)
+zReSumRef(): RR64 = do
+  var s: RR64 := 0.0
+  for r <- seq(0#h), k <- seq(0#w) do
+    (_, z) = orbit(cell(r, k))
+    s := s + z.re
+  end
+  s
+end
+
+near(a: RR64, b: RR64): Boolean = |a - b| <= 0.000000001
+
+checkAt(tag: String, c: CC64, n: ZZ32, z: CC64, r: ZZ32, k: ZZ32): () = do
+  (m, zz) = orbit(cell(r, k))
+  assert(c = cell(r, k), tag || ": stored c at (" || r || "," || k || ")")
+  assert(n = m, tag || ": stored count at (" || r || "," || k || ") is " || n)
+  assert(z = zz, tag || ": stored z at (" || r || "," || k || ")")
+end
+
+(* One timed pass of the stored form: the grid into an array2 of CC64, then the counts and final z's into two more, then the total read back. *)
+storedPass(): ZZ32 = do
+  cs = array2[\CC64, 32, 64\]()
+  for r <- 0#h, k <- 0#w do cs[r, k] := cell(r, k) end
+  ns = array2[\ZZ32, 32, 64\]()
+  zs = array2[\CC64, 32, 64\]()
+  for r <- 0#h, k <- 0#w do
+    (n, z) = orbit(cs[r, k])
+    ns[r, k] := n
+    zs[r, k] := z
+  end
+  SUM[r <- 0#h, k <- 0#w] ns[r, k]
+end
+
+reps: ZZ32 = 5
+
+run(): () = do
+  ref = zReSumRef()
+  assert(ref = -470.30029335429936, "row-major sum of final z.re is " || ref)
+
+  (* array2: the grid, counts and final z's in sized 2-D arrays *)
+  cs2 = array2[\CC64, 32, 64\]()
+  for r <- 0#h, k <- 0#w do cs2[r, k] := cell(r, k) end
+  ns2 = array2[\ZZ32, 32, 64\]()
+  zs2 = array2[\CC64, 32, 64\]()
+  for r <- 0#h, k <- 0#w do
+    (n, z) = orbit(cs2[r, k])
+    ns2[r, k] := n
+    zs2[r, k] := z
+  end
+  total2 = SUM[r <- 0#h, k <- 0#w] ns2[r, k]
+  inside2 = SUM[r <- 0#h, k <- 0#w] (if ns2[r, k] = maxIter then 1 else 0 end)
+  zre2 = SUM[r <- 0#h, k <- 0#w] zs2[r, k].re
+  assert(total2 = 19046, "array2: total of stored counts is " || total2)
+  assert(inside2 = 215, "array2: stored counts at the cap: " || inside2)
+  total2g = SUM[n <- ns2] n
+  assert(total2g = 19046, "array2 as a generator: total of stored counts is " || total2g)
+  assert(near(zre2, ref), "array2: sum of stored z.re is " || zre2 || ", reference " || ref)
+  for r <- 0#h, k <- 0#w do checkAt("array2", cs2[r, k], ns2[r, k], zs2[r, k], r, k) end
+  assert(zs2[20, 40] = CC64(3.28515625, 1.34375), "array2: stored z at (20,40)")
+  assert(ns2[16, 0] = 64, "array2: stored count at (16,0)")
+
+  (* array1: the same grid flattened row-major into sized 1-D arrays *)
+  cs1 = array1[\CC64, 2048\]()
+  for r <- 0#h, k <- 0#w do cs1[r w + k] := cell(r, k) end
+  ns1 = array1[\ZZ32, 2048\]()
+  zs1 = array1[\CC64, 2048\]()
+  for j <- 0#2048 do
+    (n, z) = orbit(cs1[j])
+    ns1[j] := n
+    zs1[j] := z
+  end
+  total1 = SUM[j <- 0#2048] ns1[j]
+  zre1 = SUM[j <- 0#2048] zs1[j].re
+  assert(total1 = 19046, "array1: total of stored counts is " || total1)
+  (* the arrays as generators of their elements *)
+  total1g = SUM[n <- ns1] n
+  zre1g = SUM[z <- zs1] z.re
+  inside1g = SUM[z <- zs1] (if z.norm2 <= 4.0 then 1 else 0 end)
+  assert(total1g = 19046, "array1 as a generator: total of stored counts is " || total1g)
+  assert(near(zre1g, ref), "array1 as a generator: sum of stored z.re is " || zre1g)
+  assert(inside1g = 215, "array1 as a generator: stored z still in the disc: " || inside1g)
+  assert(near(zre1, ref), "array1: sum of stored z.re is " || zre1)
+  for r <- 0#h, k <- 0#w do checkAt("array1", cs1[r w + k], ns1[r w + k], zs1[r w + k], r, k) end
+
+  (* array: the plain factory, 2-D, indexed by a pair *)
+  csP = array[\CC64\](h, w)
+  for r <- 0#h, k <- 0#w do csP[r, k] := cell(r, k) end
+  nsP = array[\ZZ32\](h, w)
+  zsP = array[\CC64\](h, w)
+  for r <- 0#h, k <- 0#w do
+    (n, z) = orbit(csP[r, k])
+    nsP[r, k] := n
+    zsP[r, k] := z
+  end
+  totalP = SUM[r <- 0#h, k <- 0#w] nsP[r, k]
+  zreP = SUM[r <- 0#h, k <- 0#w] zsP[r, k].re
+  assert(totalP = 19046, "array: total of stored counts is " || totalP)
+  assert(near(zreP, ref), "array: sum of stored z.re is " || zreP)
+  for r <- 0#h, k <- 0#w do checkAt("array", csP[r, k], nsP[r, k], zsP[r, k], r, k) end
+
+  (* timing: reps stored passes, in microseconds *)
+  for rep <- seq(0#reps) do
+    a0 = nanoTime()
+    t = storedPass()
+    a1 = nanoTime()
+    assert(t = 19046, "timed stored pass total")
+    println("rep " || rep || ": stored pass " || ((a1 - a0) DIV 1000) || " us")
+  end
+  println("totals " || total2 || " " || total1 || " " || totalP || "; sum of z.re " || ref)
+  println("PASS")
+end
+
+end

@@ -1,0 +1,14 @@
+(* Probe: a matrix of a CC64 that extends no trait, with no vector beside it. *)
+component MatrixBare
+export Executable
+
+value object CC64(re: RR64, im: RR64) end
+
+run(): () = do
+  m = matrix[\CC64, 2, 2\]()
+  for i <- 0#2, j <- 0#2 do m[i, j] := CC64(1.0, 0.0) end
+  assert(m[1, 0] = CC64(1.0, 0.0), "matrix element read back")
+  println("PASS")
+end
+
+end

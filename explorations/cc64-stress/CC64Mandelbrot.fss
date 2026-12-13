@@ -1,0 +1,92 @@
+(* The arithmetic form of the CC64 stress test (P-192): a Mandelbrot escape count over a 64 x 32 grid of [-2,2) x [-2,2), with the program's own value object CC64. The orbit loop generates CC64 values and stores none in an array. Its asserts are the verdict: the total of the escape counts, the count of cells that reach the cap, both orbit counters agreeing, and spot cells with their final z. *)
+component CC64Mandelbrot
+export Executable
+
+value object CC64(re: RR64, im: RR64)
+  getter norm2(): RR64 = (re re) + (im im)
+  opr +(self, other: CC64): CC64 = CC64(re + other.re, im + other.im)
+  opr TIMES(self, other: CC64): CC64 =
+    CC64((re other.re) - (im other.im), (im other.re) + (re other.im))
+end
+
+maxIter: ZZ32 = 64
+reps: ZZ32 = 5
+w: ZZ32 = 64
+h: ZZ32 = 32
+dx: RR64 = 4.0 / 64.0
+dy: RR64 = 4.0 / 32.0
+
+cell(r: ZZ32, k: ZZ32): CC64 = CC64(-2.0 + k dx, -2.0 + r dy)
+
+(* imperative orbit: Swift's repeat/while, emulated; returns the count and the last z *)
+orbit(c: CC64): (ZZ32, CC64) = do
+  var z: CC64 := CC64(0.0, 0.0)
+  var i: ZZ32 := 0
+  var go: Boolean := true
+  while go do
+    z := (z TIMES z) + c
+    i := i + 1
+    go := (z.norm2 <= 4.0) AND (i < maxIter)
+  end
+  (i, z)
+end
+
+imperative(c: CC64): ZZ32 = do
+  (n, _) = orbit(c)
+  n
+end
+
+(* functional orbit: tail-recursive, the same escape rule *)
+countOrbit(z0: CC64, c: CC64, i: ZZ32): ZZ32 = do
+  z = (z0 TIMES z0) + c
+  j = i + 1
+  if (z.norm2 <= 4.0) AND (j < maxIter) then countOrbit(z, c, j) else j end
+end
+
+functional(c: CC64): ZZ32 = countOrbit(CC64(0.0, 0.0), c, 0)
+
+totalImperative(): ZZ32 = SUM[r <- 0#h, k <- 0#w] imperative(cell(r, k))
+totalFunctional(): ZZ32 = SUM[r <- 0#h, k <- 0#w] functional(cell(r, k))
+insideCells(): ZZ32 = SUM[r <- 0#h, k <- 0#w] (if imperative(cell(r, k)) = maxIter then 1 else 0 end)
+
+spot(r: ZZ32, k: ZZ32, n: ZZ32, zre: RR64, zim: RR64): () = do
+  (m, z) = orbit(cell(r, k))
+  assert(m = n, "escape count at (" || r || "," || k || ") is " || m)
+  assert(z = CC64(zre, zim), "final z at (" || r || "," || k || ") is " || z.re || "," || z.im)
+  assert(functional(cell(r, k)) = n, "functional count at (" || r || "," || k || ")")
+end
+
+run(): () = do
+  t0 = nanoTime()
+  ti = totalImperative()
+  t1 = nanoTime()
+  tf = totalFunctional()
+  t2 = nanoTime()
+  assert(ti = 19046, "imperative total of escape counts is " || ti)
+  assert(tf = 19046, "functional total of escape counts is " || tf)
+  inside = insideCells()
+  assert(inside = 215, "cells reaching the cap: " || inside)
+  spot(16, 32, 64, 0.0, 0.0)
+  spot(16, 0, 64, 2.0, 0.0)
+  spot(0, 0, 1, -2.0, -2.0)
+  spot(16, 16, 64, 0.0, 0.0)
+  spot(20, 40, 5, 3.28515625, 1.34375)
+  spot(12, 40, 5, 3.28515625, -1.34375)
+  spot(10, 22, 5, 1.8624238581709314, 1.6546916337064204)
+  assert(CC64(1.0, 2.0) TIMES CC64(3.0, 4.0) = CC64(-5.0, 10.0), "(1+2i)(3+4i) = -5+10i")
+  println("imperative total " || ti || " in " || ((t1 - t0) DIV 1000000) || " ms")
+  println("functional total " || tf || " in " || ((t2 - t1) DIV 1000000) || " ms")
+  (* timing: reps passes over the grid by each counter, in microseconds, after the first pass above *)
+  for rep <- seq(0#reps) do
+    a0 = nanoTime()
+    ai = totalImperative()
+    a1 = nanoTime()
+    af = totalFunctional()
+    a2 = nanoTime()
+    assert((ai = 19046) AND (af = 19046), "timed pass totals")
+    println("rep " || rep || ": imperative " || ((a1 - a0) DIV 1000) || " us, functional " || ((a2 - a1) DIV 1000) || " us")
+  end
+  println("PASS")
+end
+
+end

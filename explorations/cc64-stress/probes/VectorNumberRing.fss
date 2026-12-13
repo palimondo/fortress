@@ -1,0 +1,41 @@
+(* Probe: vector and matrix of a CC64 that extends Number and MultiplicativeRing[\CC64\], the bound of Vector and Matrix. *)
+component VectorNumberRing
+export Executable
+
+value object CC64(re: RR64, im: RR64) extends { Number, MultiplicativeRing[\CC64\] }
+  getter zero(): CC64 = CC64(0.0, 0.0)
+  getter one(): CC64 = CC64(1.0, 0.0)
+  opr +(self, other: CC64): CC64 = CC64(re + other.re, im + other.im)
+  opr -(self): CC64 = CC64(-re, -im)
+  opr -(self, other: CC64): CC64 = CC64(re - other.re, im - other.im)
+  opr TIMES(self, other: CC64): CC64 =
+    CC64((re other.re) - (im other.im), (im other.re) + (re other.im))
+  opr ^(self, other: AnyIntegral): CC64 =
+    typecase other of
+      e: ZZ32 => powZ(self, e)
+      else => throw CastError
+    end
+end
+
+powZ(z: CC64, e: ZZ32): CC64 = if e <= 0 then CC64(1.0, 0.0) else z TIMES powZ(z, e - 1) end
+
+run(): () = do
+  v = vector[\CC64, 4\]()
+  for j <- 0#4 do v[j] := CC64(2.0, 1.0) end
+  assert(v[2] = CC64(2.0, 1.0), "vector element read back")
+  isVec = typecase v of
+      Vector[\CC64, 4\] => true
+      else => false
+    end
+  println("v is a Vector: " || isVec)
+  m = matrix[\CC64, 2, 2\]()
+  for i <- 0#2, j <- 0#2 do m[i, j] := CC64(1.0, 0.0) end
+  assert(m[1, 0] = CC64(1.0, 0.0), "matrix element read back")
+  println("vector and matrix built, written and read back")
+  (* the library's Vector + (R-1356): CastError at a program's own element type on both paths *)
+  u = v + v
+  assert(u[2] = CC64(4.0, 2.0), "vector sum read back")
+  println("PASS")
+end
+
+end
