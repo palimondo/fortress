@@ -100,9 +100,7 @@ Until the switch-over, a compiled test uses none of these. If a test needs one, 
 - It runs a program's own `coerce` from a numeral once for each numeral in the source text, in the component class's static initializer. The runtime initializes the class of each component that the program's classes name before `run()`, in one task. So a coercion's output comes before the program's first line, and the parallel parts of a coercion's body run one after another there. A coercion that raises there stops the program before `run()`. Where the place's type names a type parameter, the coercion runs instead inside `run()`, the first time that the place is evaluated at each instantiation. A test of a coercion that raises sets `run_exits_nonzero=true` (`tests-writing.md`).
 - The class loader rewrites a template's bytes with ASM. The emitted classfiles stay at version 1.6, because this rewriting keeps no stack-map frames. Do not raise the version.
 - The `value` modifier adds the mark interface `ValueObjectMark` to the object's class. The compiled `SEQV` (`nativeHelpers/equality.java`) reads the mark. The modifier does not inline or unbox the fields.
-- An array of `RR64` values is to be stored as an unboxed `double[]`. The code generator does not build it yet. If your task touches this storage or how numbers are unboxed, first print these decisions:
-
-      explorations/coordinator/tools/facts-extract.sh 'P-84' 'P-85' 'P-190' 'P-191'
+- An array of `RR64` values is to be stored as an unboxed `double[]`. The code generator does not build it yet. If your task touches this storage or how numbers are unboxed, first print P-84, P-85, P-190 and P-191.
 
 ## The runtime
 
@@ -220,11 +218,11 @@ Two notes under `explorations/coordinator/map/` help you find where a fix belong
 
 - Before you add or fix a language feature, print its row of the feature table. WORD names the feature, such as `spawn`, `coercion` or `typecase`. A row is about 1 KB. It names the feature's section of the specification, its parser rule, checker class, walk site, code-generator site, prelude declaration and ledger rows.
 
-      explorations/coordinator/tools/facts-extract.sh 'map:spec-to-implementation.md#Feature by feature@WORD'
+      $T 'map:spec-to-implementation.md#Feature by feature@WORD'
 
 - If your edit is in one phase, and you need what runs before and after it on each path, print that phase's section. Name the section by its number and the first word of its title. A section is 1 to 3 KB. B.1 is the phase list, B.4 disambiguation, B.5 desugaring, B.6 type checking, B.7 overloading, B.10 the caches, B.11 the runtime and B.12 the natives.
 
-      explorations/coordinator/tools/facts-extract.sh 'map:modules-and-phases.md#B.5 Desugaring'
+      $T 'map:modules-and-phases.md#B.5 Desugaring'
 
 - Before you change the text of a diagnostic, grep the `.test` files for it. A `.test` file can pin a whole diagnostic with `compile_err_equals`, its `file:line:column` included. `grep -l 'TEXT' ProjectFortress/*tests/*.test`, with words of the diagnostic as TEXT, lists the files that pin it. Update each of those in the same commit. A line that you add to or remove from a compiler test program moves the pinned spans below it.
 
@@ -289,6 +287,6 @@ If you change the checker:
 
 To find where the time goes, use JFR on the count stage's checker, instrumented copies compiled into a scratch folder ahead of the build on the class path, and the methods over 8,000 bytes that `MethodSizeJUTest` lists in its source. A profiled or instrumented run is neither a timed run nor a run to compare. Print the commands of two earlier speed probes (about 8 KB):
 
-    explorations/coordinator/tools/facts-extract.sh 'doc:explorations/perf-probes/checker-speed-2/REPORT.md#Decisions, findings' 'doc:explorations/perf-probes/checker-speed/REPORT.md#Decisions, findings'
+    $T 'doc:explorations/perf-probes/checker-speed-2/REPORT.md#Decisions, findings' 'doc:explorations/perf-probes/checker-speed/REPORT.md#Decisions, findings'
 
 If your brief asks you to review a change of the checker, run the count stage yourself. Time the base build and the worker's commit of step 1 once each, as step 2 says, with the commit and the worker's head in worktrees seeded at them (`worktrees.md`). Check that your times are the worker's, in order of size. Check that the commit's and the head's results are the same.

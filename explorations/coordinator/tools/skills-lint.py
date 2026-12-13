@@ -6,8 +6,12 @@ The agenda sets and their scopes are the "Lint pattern list" of
 explorations/reviews/skills-agenda-audit.md:
 
   fortress-repo and cloud-container, SKILL.md and parts: every set but sources;
-  coordinator, SKILL.md and parts: handles (coordinator form), status, stale;
+  coordinator, SKILL.md and parts: handles (coordinator form), status, stale,
+  toolpath;
   every references/sources.md: the sources set only.
+
+The toolpath set flags the full path of facts-extract.sh: a part writes the
+`$T` that fortress-repo's records.md defines, or an entry's number alone.
 
 A file's skill is the folder after "skills/" in its path, so a copy made with
 `git show REV:.claude/skills/...` into a folder of the same layout is linted
@@ -106,6 +110,11 @@ STRUCTURE = [
     r"\bthe revival's batches\b",
     r"\bwhen the results land\b",
 ]
+# The full path of the record's reader: a part writes `$T`, which records.md
+# defines, or an entry's number alone.
+TOOLPATH = [
+    r"explorations/coordinator/tools/facts-extract\.sh",
+]
 SOURCES = [
     r"\b(unanswered|not (yet )?answered|has not answered|awaiting|still open|leaves the question|to be applied|next batch)\b|\bpending\b(?![- ](script-)?edit)",
 ]
@@ -114,8 +123,10 @@ def compiled(sets):
     return [(name, [re.compile(p, re.I) for p in pats]) for name, pats in sets]
 
 EVERY = compiled([("handles", HANDLES), ("status", STATUS), ("provenance", PROVENANCE),
-                  ("authority", AUTHORITY), ("stale", STALE), ("structure", STRUCTURE)])
-COORDINATOR = compiled([("handles", HANDLES_COORDINATOR), ("status", STATUS), ("stale", STALE)])
+                  ("authority", AUTHORITY), ("stale", STALE), ("structure", STRUCTURE),
+                  ("toolpath", TOOLPATH)])
+COORDINATOR = compiled([("handles", HANDLES_COORDINATOR), ("status", STATUS), ("stale", STALE),
+                        ("toolpath", TOOLPATH)])
 SOURCES_ONLY = compiled([("sources", SOURCES)])
 
 # Hits the audit read and passed: (path ending, set, substring of the line).
@@ -125,6 +136,12 @@ ALLOW = [
     ("coordinator/references/agents.md", "stale", "45K tokens"),
     ("coordinator/references/boot.md", "stale", "25K tokens"),
     ("coordinator/references/decisions.md", "stale", "the next batch"),
+    # The lines that introduce the record's reader, and the shorthand's definition.
+    ("fortress-repo/SKILL.md", "toolpath", "Read a slice of the record with"),
+    ("coordinator/SKILL.md", "toolpath", "Search the record with"),
+    ("fortress-repo/references/records.md", "toolpath", "T=explorations/coordinator/tools/facts-extract.sh"),
+    # cloud-container's readers do not load records.md, so `$T` is not defined there.
+    ("cloud-container/references/hooks.md", "toolpath", "#Three traps"),
 ]
 
 REPO = os.path.realpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))

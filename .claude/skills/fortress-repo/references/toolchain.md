@@ -5,7 +5,7 @@ The build needs JDK 25: every javac task compiles at level 25 (`javaSourceVersio
 Scala 2.13.18 and ASM 9.10.1 are vendored in `ProjectFortress/third_party/`. scalac runs through `scala.tools.nsc.Main`, because Scala 2.13 has no ant tasks. All sources compile as UTF-8.
 
 - In `compiler/asmbytecodeoptimizer/`, Fortress's own `Opcodes` hides `org.objectweb.asm.Opcodes`. Write ASM's constants there fully qualified.
-- Before you change the version of a tool, read its step in the modernization plan. TOOL is `JDK`, `Scala` or `ASM`. It prints 4 to 7 KB: `explorations/coordinator/tools/facts-extract.sh 'doc:explorations/modernization-plan.md#The ladder@TOOL'`.
+- Before you change the version of a tool, read its step in the modernization plan. TOOL is `JDK`, `Scala` or `ASM`. It prints 4 to 7 KB: `$T 'doc:explorations/modernization-plan.md#The ladder@TOOL'`.
 
 ## Generated sources
 
