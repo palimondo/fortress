@@ -38,8 +38,8 @@
 
 ## Owed by the coordinator
 
-- The Opus 4.8 review's corrections landed (`4e27ac4bc3`, `5b2cec6a95`). Left: the ladder's count 46 of 53 as a FACTS entry (review 3.3). A page worker runs (launched 03:5x UTC) to fold the three changes below into the page of `fortress-repo` changes.
-- The page of `fortress-repo` changes lacks the cuts of `c127119fe6`, `4ab38a0ef1` and `c57505a75e`: the full tool path cut to `$T` with its lint rule, and the quoted output sizes. Its change 283 shows the line from before `c57505a75e`. Have a page worker fold them in.
+- The Opus 4.8 review's corrections landed (`4e27ac4bc3`, `5b2cec6a95`). Left: the ladder's count 46 of 53 as a FACTS entry (review 3.3).
+- The page of `fortress-repo` changes is at version 29 (`dcf6a8eb77`): change 283 updated, changes 285 to 291 added (the `$T` and size cuts of `c127119fe6`, `4ab38a0ef1`, `c57505a75e`); tell him in one line when he is back.
 
 - The FACTS pass over the hand-overs of the sized-bounds probe, the same-host worker (`process-engineering/mg-same-host-2026-12-12.md`) and the offset-cost probe. The pass writes the sized-bounds item 3 (stamped kernels keyed to `mul`, ruled out by P-190; general form 8h), item 5 (the checker's `loop` proof, 8a), and item 1's counter as a measuring device. The same-host worker's skill points (`interpreter.md:179` and `:187` on `MG_BASE`, and the false "MicroGPT runs only under walk") go to the skill writer.
 - The held list's points for the skill writer: its lines of 12-12 at 13:11 and 15:5x, of 12-13 at 00:1x, and the earlier ones.
@@ -55,7 +55,7 @@
 
 ## The record, the machine, the pages
 
-- Pages: skill drafts https://claude.ai/artifact/9tX3rwtAgYHgbu8XZQtNhr (version 67, next item 157, no draft waits); `fortress-repo` changes https://claude.ai/artifact/Jo2YVmkhWec3rTqnqZhB9P (version 28, next change 285; he read through change 74 at 02:15 UTC on 12-13, so 53 to 74 are off); revival https://claude.ai/artifact/8Gg1f2ZRXg462qmhcwx1T5 (version 57); frozen https://claude.ai/artifact/4MiaAx2EmfK59E8d4DP9J3; Arrays in Fortress https://claude.ai/artifact/7TVTSHjAtY6AvZjDztnq8q (version 11, source `explorations/coordinator/pages/arrays-in-fortress.html`, watched); C5 by Fable https://claude.ai/artifact/RTaXCs2TaRvQx4okBoei7q.
+- Pages: skill drafts https://claude.ai/artifact/9tX3rwtAgYHgbu8XZQtNhr (version 67, next item 157, no draft waits); `fortress-repo` changes https://claude.ai/artifact/Jo2YVmkhWec3rTqnqZhB9P (version 29, next change 292; he read through change 74 at 02:15 UTC on 12-13, so 53 to 74 are off); revival https://claude.ai/artifact/8Gg1f2ZRXg462qmhcwx1T5 (version 57); frozen https://claude.ai/artifact/4MiaAx2EmfK59E8d4DP9J3; Arrays in Fortress https://claude.ai/artifact/7TVTSHjAtY6AvZjDztnq8q (version 11, source `explorations/coordinator/pages/arrays-in-fortress.html`, watched); C5 by Fable https://claude.ai/artifact/RTaXCs2TaRvQx4okBoei7q.
 - Worktrees: `/home/user/fortress-transcripts-blinded` (the backup; never remove it); `/home/user/fortress-base41` (base build at `b8fccfd90d`); `/home/user/fortress-skills-1207` (the skill writer's); the leftovers above.
 - The machine restarted at 00:45:50 UTC on 2026-12-13, no rollback. Next process stop about 13 hours after the process started. No check-in is armed; arm `send_later` check-ins 45 minutes apart for any long run.
 - After any restart or stop: the backup's last line, `git status` and `git log origin/main..main`; resume what stopped.
