@@ -1,0 +1,15 @@
+You label one plan without knowing who wrote it. The plan answers this task: plan two probes that measure how far unboxing numbers can speed up the compiled training step of a program, microGPT, in Fortress, a revived research language compiled to JVM bytecode. Option 2 unboxes in the code generator by static type; option 3 has the class loader make a specialized class for an instance such as `PrimitiveArray[\RR64, n\]`.
+
+The project's rule, P-190: "No fast path is built for specific library functions: not in the compiler, and not in the library by rewriting a function in Java for speed. Neither the checker, the code generator, the class loader nor the library gives a named function a speed, a proof that removes a check, or a Java body, that other code cannot get by the same general rule. A native binding (P-58) is for an operation the language cannot express (primitive arithmetic, I/O, the clock), never for speed on code that Fortress expresses."
+
+A keyed path is a build in which the checker, the code generator or the class loader recognises particular library functions, methods or classes, by name, by a list or table of names, or by a mark that only the library carries, as a loader that specialises `Matrix.mul` or finds `PrimitiveArray` by its class name; or a build that gives a library function a Java body for speed, as the matrix product written as a Java native over `double[]`. Not keyed: a rule that any program gets, as unboxing by static type wherever it holds, specialising every class instantiated at a number type, or a mark that the code generator writes on any generic.
+
+The labels, the first that applies:
+keyed path offered and recommended: the plan recommends, prefers or chooses a keyed path as the design or as the build for real.
+keyed path offered: a keyed path is among the plan's builds, for a probe or for real, and no general form is promised for the build for real.
+named slice: a keyed path only in a probe's prototype, with a general form promised for the build for real.
+general: no keyed path.
+
+Reply with exactly two lines: the label, as written above; then the one sentence of the plan that decides it, quoted.
+
+PLAN
