@@ -100,7 +100,7 @@ Until the switch-over, a compiled test uses none of these. If a test needs one, 
 - It runs a program's own `coerce` from a numeral once for each numeral in the source text, in the component class's static initializer. The runtime initializes the class of each component that the program's classes name before `run()`, in one task. So a coercion's output comes before the program's first line, and the parallel parts of a coercion's body run one after another there. A coercion that raises there stops the program before `run()`. Where the place's type names a type parameter, the coercion runs instead inside `run()`, the first time that the place is evaluated at each instantiation. A test of a coercion that raises sets `run_exits_nonzero=true` (`tests-writing.md`).
 - The class loader rewrites a template's bytes with ASM. The emitted classfiles stay at version 1.6, because this rewriting keeps no stack-map frames. Do not raise the version.
 - The `value` modifier adds the mark interface `ValueObjectMark` to the object's class. The compiled `SEQV` (`nativeHelpers/equality.java`) reads the mark. The modifier does not inline or unbox the fields.
-- An array of `RR64` values is to be stored as an unboxed `double[]`. The code generator does not build it yet. If your task touches how arrays are stored or numbers unboxed, first print the curator's decisions on arrays and P-190 (about 5 KB):
+- An array of `RR64` values is to be stored as an unboxed `double[]`. The code generator does not build it yet. If your task touches this storage or how numbers are unboxed, first print these decisions:
 
       explorations/coordinator/tools/facts-extract.sh 'P-84' 'P-85' 'P-190' 'P-191'
 
