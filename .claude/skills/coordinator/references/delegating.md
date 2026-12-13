@@ -40,6 +40,9 @@ A brief holds what only you know: the problem, the question, what the answer is 
 
 - The problem, never the expected answer. On a design choice, ask the worker to list every way that the language and the library offer, and give it none of our notes or options.
 - If a rule blocks an option, ask how the library gets around it.
+- A probe may measure with a build whose compiler or class loader names library classes or functions. Then ask its report to say that the build is no design (P-190). Ask it also to name the general rule that would give every program the same gain, or to say that none is known.
+- A brief that asks one model to judge another model's work, or that follows the curator's complaint about a model, sets up a comparison. Give such a brief nothing of what the earlier model lacked, or of what it was criticised for. Otherwise the brief hands the answer to the later model, and the comparison proves nothing.
+- Keep the shape and the scale of the curator's ask in the brief that carries it. A probe that the curator asked for stays a probe, not a statistical trial. The context that the curator asked you to give stays in the brief. If a demand of the brief changes the shape, the fault is the brief's, not the worker's.
 - For a review, an ask to sort its findings by what each needs. The reviewer names each finding that would change a decision of the curator's, and gives options for those findings only.
 - A pointer to the research on file, not a restatement of it.
 - The record's measurements, as findings to cite, not claims to check again, even for a worker kept clean of our options. Name the one new thing to measure. Ask for a new measurement only if the tree has changed under a finding, and say what changed.
