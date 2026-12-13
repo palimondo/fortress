@@ -4,8 +4,7 @@
 
 The consequential items that stay after the triages of 2026-11-23 and 2026-12-08, grouped by the work on PLAN's road that needs his word, in PLAN's order; each line gives the question and its default, and the item's own text in (b) gives the other way, the cost, the home and its "Needed by" line. A landing files only its consequential items here, each with its "Needed by" line, and brings this section and its counts in line; its other defaults go to FACTS or the gap ledger (`coordinator/tools/record-landing/routing.md`).
 
-**Counts**, 32 open items, all consequential:
-- Before the next landing's walk check: 1.
+**Counts**, 31 open items, all consequential:
 - Before the steady step's measurement on the landed tree: 1.
 - Before the checker rung that takes R-1348 and R-834: 1.
 - Before the checker rung that takes R-1432: 1.
@@ -15,9 +14,6 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
 - Before microGPT compiles: 9.
 - Before microGPT runs fast: 1.
 - No planned work: 11.
-
-**Before the next landing's walk check** (PLAN, "Where we stand", "Runs.": the commit stage of each batch times the walk check against P-30).
-- **657.** P-30's two minutes for the walk check's three quick programs, which took 123 s one after another, beside a probe, on the slower host, and 89 s at climb batch 41's landing on the faster one: (a) kept as written, (b) scaled by the host's clock, about 131 s at 2.10 GHz, or (c) applied to the three programs run at once; or the item kept open until a landing on the slower host. Default: (a), as landed.
 
 **Before the steady step's measurement on the landed tree** (PLAN, "Where we stand", "Next.", and phase 6, the library's own splits).
 - **658.** Fork G1: what the grain knob's number N means for the matrix product `mul`: (a) a dimension of at most N elements runs in sequence, a leaf of at most N by N by N, (b) a leaf of at most N multiply-adds, or (c) a result block of at most N. Default: (a), as landed by climb batch 41's rung G.
@@ -271,7 +267,7 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
    - Home: `java-baseline/REPORT.md`, section 5, "What is not optimal in the baseline", and section 9, "Questions for the curator"; F-355; POSITIONS P-7
    - Needed by: microGPT fast, which measures against the baseline (PLAN, phase 6, the timing line).
 
-### How batches run (3)
+### How batches run (2)
 
 403. **Does a crash in the distance stage that no rung declared make a later gate red, as it does in the checker count?** The post-batch review's finding A. At climb batch 27's gate the distance held two `#crash` rows: the compiled checker crashed while it typed `value object Char`, so the zero did not cover `Char`'s body (R-929; F-334). Climb batch 28's rung K closed R-929 (`a3eba5067`; F-334), and that batch's gate reads `#crash none`, as climb batch 29's does (`reviews/batch-29-review.md`, section 1); the question stays for later gates. The distance stage is report-only until the switch-over (P-39), so it cannot fail a gate. The finding's first half, the push, is answered: his go of 14:0x UTC on 2026-11-07, "You have a go.", given after the probe of the crash (`coordinator/HELD.md`), and the row is filed as R-929.
    - Landed: (i), the distance report-only, as P-39 has it. Default: (i), the record's.
@@ -279,14 +275,6 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
    - Its cost: (ii) One step of the batch script's gate and one clause of P-39. Under (i), a crash such as R-929's never stops a push.
    - Home: `reviews/batch-27-review.md`, Findings, A, and section 7, point 6; POSITIONS P-39; F-53; R-929; PLAN, "Climb batch 27, listed for his review", finding A
    - Needed by: no planned work; each gate until the switch-over reads its distance at the default (P-39).
-
-657. **Does P-30's limit of two minutes change, now that the walk check took 123 s beside a probe on the slower host?** The post-batch review of climb batch 40b, Part 1, finding 1. At that batch's commit stage the three quick programs ran one after another: the APL program took 47 s, C4 42 s and C5 33 s, 123 s in all, on the 2.10 GHz host, with a probe's JVM beside C4's run (`compile-ladder/climb-batch-40b/gate/summary.txt`). P-30 says that the check "must take less than two minutes for its three quick programs, and each program's time is counted on its own, against its own last run". Each program ran faster than at climb batch 40's run 1, but on another host and in another form, so no ratio holds. Before the launch, the probe of the check's time had warned of 130 to 165 s for this form on a slow host. At climb batch 41's landing the APL program, C4 and C5 took 35, 30 and 24 s, 89 s in all, on the 2.30 GHz host, with a probe's JVM beside C4's first 15 s; by the clock alone the check would take about 97 s on the 2.10 GHz host. Rung G's leaf for the matrix product about halved walk's second step, by a reading scaled by the clock across the two hosts, inferred and not measured (`reviews/batch-41-review.md`, section 6, and Part 1, finding 1).
-   - Landed: (a), P-30 as written: the commit stage reported OVER and held nothing. Default: (a), the review's recommendation: the excess is 3 s with a JVM beside, and the per-program lines, which begin with this landing, serve P-30's purpose, "to spot a major performance regression".
-   - The other way: (b) the two minutes stated for the faster host, at 2.30 GHz, or scaled by the host's clock, about 131 s at 2.10 GHz, so that a slow host alone does not read as OVER; (c) the two minutes applied to the three programs run at once, as before item 649, and the one-after-another runs kept for each program's comparison; or, by climb batch 41's review, the item kept open until a landing on the 2.10 GHz host shows the check's time there. That review recommends (a): the check has 31 s of margin, and P-30's purpose is the per-program comparison's, item 662.
-   - Its cost: Under (a), nothing; the next landing's check runs with nothing beside it, to show whether the sum is the host's or the code's. Under (b), one clause of P-30 and of the commit stage's check. Under (c), a second run of about one minute at each landing.
-   - Home: `reviews/batch-40b-review.md`, Part 1, finding 1, and "For the curator", "The decision for you"; `reviews/batch-41-review.md`, Part 1, finding 1, and "For the curator", decision 1; POSITIONS P-30; items 649 and 662; `coordinator/tools/mg-run.sh`
-   - Needed by: the next landing's commit stage, which runs the walk check (set by the landing workflow).
-
 
 ### The record, its tools and the repository (3)
 
@@ -494,11 +482,12 @@ Each with its verdict, on `main` at `6a36bd3e6e`: settled or stale, with what se
 - **619, The reserved points that climb batch 34b's rung C reached: two run tests against the one library that…** Settled or stale. Told: P-180 and the list for the batch after hold the repairs, R-1101 and R-1102 with fork C3's question and R-1103 (PLAN, phase 4, climb batch 34b's line).
 - **620, The record's forks of run 2 that no other item holds.** Not consequential: climb batch 34b's forks, which the same go took at the planner's defaults; F-396 states what rung C built, and R-1100 the dispatch that follows the JVM's history.
 
-### Settled or stale at a landing (4)
+### Settled or stale at a landing (5)
 
 Each settled by a decision of his or the specification's text, not by his word on the item, with what settled it.
 
 - **662, P-30's comparison of each program with its own last run, across hosts.** Settled at climb batch 41's landing by P-30, his rule that each program's time is counted against its own last run: the commit stage now runs each of the base build's three quick programs on the same host, one after the other with the landed one, and gives each program's ratio, way (c), which is that comparison carried out, not a change of P-30's form (`3cf70eb5ee`, `coordinator/process-engineering/mg-same-host-2026-12-12.md`). Its first run, climb batch 41 against its base on the 2.30 GHz host: landed over base 0.87, 0.87 and 0.84 for C4, the APL program and C5.
+- **657, P-30's two-minute limit on the walk check, after a slow host took 123 s.** Settled at 02:2x UTC on 2026-12-13 by his answer (a): P-30 stays as written. The limit is his deliberate soft tripwire to spot a major performance regression (his words of 2026-12-09, "its purpose is to spot major performance regressions"), not a measure of Fortress's performance, which walk never gives (P-29); a slow host that reads OVER is read against the per-program ratios (item 662). The margin on the 2.30 GHz host is 31 s. Home: `reviews/batch-41-review.md`, Part 1, finding 1; POSITIONS P-30, P-29; items 662, 649.
 - **374, The checker over the one library accepts a program trait's functional `+` beside the library's imported array `+` (R-918): a gap to fix, or overloading across an import outside the rules.** Settled at climb batch 38's landing (`31a63ffb3`). The declarations that a component declares or imports satisfy the overloading rules (`Specification/basic/components/source-code.tex:257-259`, `:306`), so the checker's acceptance across an import is a gap, R-918's checker half. P-180 fixes such a gap with the work; it is on the list for the batch after the three runs of climb batch 38 (PLAN, phase 4, climb batch 37b's line). Home: PLAN-history, "Climb batch 38's landing, 2026-12-07", "Pavol's answers, in the order they are needed", answer 70; `compile-ladder/climb-batch-38/RECORD.md`, gather.1; R-918.
 - **648, Does the checker's retry of a call instantiate a generic function passed at an arrow-typed parameter by the types of the other arguments that it types again (R-1339; P-51)?** Settled at climb batch 39's landing, and landed at that answer by rung K (`412121e44a`): the retry instantiates the generic function also by the arguments that it types again, so `app(half, same(v))` checks as `app(half, v)` does. The team's text infers an identifier's static arguments "from the context of the function call" (`Specification/basic/expressions/var-ref.tex:34-39`, as at `a874948ac`), a generic declaration applies where some instance does (`inference.tex:54-56`), P-51 asks for one inference rule across contexts, and walk runs both calls, so by P-180 the refusal was a defect, not a fork. Home: `reviews/batch-39-review.md`, Part 1, finding 1, and section 3; PLAN-history, "Climb batch 39's landing, 2026-12-09", "Climb batch 39, listed for his review"; `coordinator/CLIMB-BATCH-39.md`, section 3, fork K1; R-1339, closed.
 - **650, Does the checker refuse `q: QQ = idg(0.5)` and `u: NN32 = idg(5)` for `idg[\T\](x: T): T`, as walk does (the numerals audit's open question 1)?** Settled at climb batch 39b's landing: the binding is refused, and the checker's acceptance is a defect. P-173 gives a numeral at an unbounded type parameter its default, and the expected type fixes only a type parameter that the return type mentions other than as its whole type (`Specification/basic/inference.tex:75-90`), so `T` is `RR64` or `ZZ32`. The audit's other reading contradicts P-173. Home: `reviews/numeral-places-audit-2026-12-08.md`, "Questions for the curator", item 1; `reviews/batch-39b-review.md`, Part 1, finding 4; PLAN, phase 4, "Beside the steps", the checker's line, where its row goes after its run on the landed build.
