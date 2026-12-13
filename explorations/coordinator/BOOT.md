@@ -38,7 +38,7 @@
 
 ## Owed by the coordinator
 
-- The Opus 4.8 review's corrections landed (`4e27ac4bc3`, `5b2cec6a95`). Left: the ladder's count 46 of 53 as a FACTS entry (review 3.3).
+- The Opus 4.8 window is checked: its record writes (`process-engineering/opus48-review-2026-12-13.md`, corrections `4e27ac4bc3`, `5b2cec6a95`), its chat replies (`process-engineering/opus48-chat-review-2026-12-13.md`, `492c534266`), the ladder count now F-509 (`b96f99eb4c`). When item 660 is put: two questions, each with its own options (the grain: (a) or (b); the paths: (a), (b) both follow the specification's implicit threads, (c) walk follows the compiled tree); freeing the draws of the grain does not make the paths agree (F-350, R-1469); P-187's "depends on that place and not on the schedule" is the record's words, not his.
 - The page of `fortress-repo` changes is at version 29 (`dcf6a8eb77`): change 283 updated, changes 285 to 291 added (the `$T` and size cuts of `c127119fe6`, `4ab38a0ef1`, `c57505a75e`); tell him in one line when he is back.
 
 - The FACTS pass over the hand-overs of the sized-bounds probe, the same-host worker (`process-engineering/mg-same-host-2026-12-12.md`) and the offset-cost probe. The pass writes the sized-bounds item 3 (stamped kernels keyed to `mul`, ruled out by P-190; general form 8h), item 5 (the checker's `loop` proof, 8a), and item 1's counter as a measuring device. The same-host worker's skill points (`interpreter.md:179` and `:187` on `MG_BASE`, and the false "MicroGPT runs only under walk") go to the skill writer.
