@@ -26,11 +26,11 @@ The team's later work is outside the original tree. It is in these places:
 - `research/extracts/`: the POPL 2019 paper, Steele's talks of 2015 and 2016, and the project's web sites with the post of July 2012 that ended the project;
 - the reading of the team's 2012 patents: `explorations/reviews/mie-probes/patents-forest-rule.md`.
 
-If a conflict or a decision not taken needs the designers' reason for a rule, print the row of its design area. WORD is a word of the area, such as `coercion`, `juxtaposition`, `dispatch` or `Arrays`. A word can match several rows, each about 1 to 2 KB.
+If a conflict or a decision not taken needs the designers' reason for a rule, print the row of its design area. WORD is a word of the area, such as `coercion`, `juxtaposition`, `dispatch` or `Arrays`. A word can match several rows.
 
     $T 'map:design-intent-sources.md#The map, by design area@WORD'
 
-Then open the sources that the row names. Among them are the `\note{}` boxes and the team's written rationale in the Internal Document appendix: `Specification/appendices/FAQ.tex` and `future.tex`. The row also names the later works that speak to its area, after the words "after the repository (§7)". To read what one of them covers and does not cover, print its row of the map's section "After the repository". WORD is a word of its title, such as `Polymorphic`, `patents`, `JuliaCon` or `Wrapping`. A row is about 1 to 2 KB.
+Then open the sources that the row names. Among them are the `\note{}` boxes and the team's written rationale in the Internal Document appendix: `Specification/appendices/FAQ.tex` and `future.tex`. The row also names the later works that speak to its area, after the words "after the repository (§7)". To read what one of them covers and does not cover, print its row of the map's section "After the repository". WORD is a word of its title, such as `Polymorphic`, `patents`, `JuliaCon` or `Wrapping`.
 
     $T 'map:design-intent-sources.md#After the repository@WORD'
 

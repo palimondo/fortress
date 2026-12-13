@@ -111,7 +111,7 @@ In a row, its notes included, cite no FACTS or POSITIONS entry. Where a row rest
 
 To add a row:
 
-1. Print the row template, about 3 KB: `$T 'doc:explorations/fortress-gap-ledger.md#The row template'`.
+1. Print the row template: `$T 'doc:explorations/fortress-gap-ledger.md#The row template'`.
 2. Write the row as one line in a file under your tree's `tmp/`, with `?` in its number cell.
 3. Run `$L add FILE --section TITLE`. It numbers the row and puts it in that section. If the row breaks the template, it adds nothing and prints each rule broken. `$L sections` lists the titles.
 

@@ -216,11 +216,11 @@ A small program compiles in about 5 s and runs in about 1 s.
 
 Two notes under `explorations/coordinator/map/` help you find where a fix belongs. A status or a line number in them can be stale. Before you rely on a status, read the ledger rows that it cites. Before you rely on a line number, grep for the method's name.
 
-- Before you add or fix a language feature, print its row of the feature table. WORD names the feature, such as `spawn`, `coercion` or `typecase`. A row is about 1 KB. It names the feature's section of the specification, its parser rule, checker class, walk site, code-generator site, prelude declaration and ledger rows.
+- Before you add or fix a language feature, print its row of the feature table. WORD names the feature, such as `spawn`, `coercion` or `typecase`. It names the feature's section of the specification, its parser rule, checker class, walk site, code-generator site, prelude declaration and ledger rows.
 
       $T 'map:spec-to-implementation.md#Feature by feature@WORD'
 
-- If your edit is in one phase, and you need what runs before and after it on each path, print that phase's section. Name the section by its number and the first word of its title. A section is 1 to 3 KB. B.1 is the phase list, B.4 disambiguation, B.5 desugaring, B.6 type checking, B.7 overloading, B.10 the caches, B.11 the runtime and B.12 the natives.
+- If your edit is in one phase, and you need what runs before and after it on each path, print that phase's section. Name the section by its number and the first word of its title. B.1 is the phase list, B.4 disambiguation, B.5 desugaring, B.6 type checking, B.7 overloading, B.10 the caches, B.11 the runtime and B.12 the natives.
 
       $T 'map:modules-and-phases.md#B.5 Desugaring'
 
@@ -285,7 +285,7 @@ If you change the checker:
 5. If the pass reuses an answer that the checker computed earlier, as a memo does, give the memo a key that holds every input that the answer reads: its arguments, and each state of the checker that it reads, such as the context. Audit the reuse on one full run. Put the audit in an instrumented copy ("Testing an edit here"), never in the tree. In the audit, compute each reused answer again and compare the two. If any answer differs, the reuse is wrong: fix it or drop it, then repeat step 4. Report the count of reuses and of differences.
 6. In your report, give each run's seconds, the diff of the `base` and `change` tables, the comparison of their `run.txt` files, and that `pass` has the same results as `change`.
 
-To find where the time goes, use JFR on the count stage's checker, instrumented copies compiled into a scratch folder ahead of the build on the class path, and the methods over 8,000 bytes that `MethodSizeJUTest` lists in its source. A profiled or instrumented run is neither a timed run nor a run to compare. Print the commands of two earlier speed probes (about 8 KB):
+To find where the time goes, use JFR on the count stage's checker, instrumented copies compiled into a scratch folder ahead of the build on the class path, and the methods over 8,000 bytes that `MethodSizeJUTest` lists in its source. A profiled or instrumented run is neither a timed run nor a run to compare. Print the commands of two earlier speed probes:
 
     $T 'doc:explorations/perf-probes/checker-speed-2/REPORT.md#Decisions, findings' 'doc:explorations/perf-probes/checker-speed/REPORT.md#Decisions, findings'
 
