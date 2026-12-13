@@ -195,17 +195,19 @@ Give each decision a default, the option that stands unless the curator picks an
 **Pages.**
 
 - Send a document for approval as a page with the Artifact tool. Put each ask, and any other question for the curator, in chat, never on a page.
-- On the page, each rewritten entry or section is one item, so that the curator judges each change in its context. An item has no collapsed current text. It holds, in this order:
-  - its title: the subject of the change. A fold leaves the title unchanged;
-  - the legend: one short line, the same on every item, that says how added and cut words are marked;
-  - its place: only the file, the section, the lines and the changed passage;
+- On the page, each rewritten entry or section is one item, so that the curator judges each change in its context. An item has no collapsed current text. To fold a change is to add it to the item of an earlier change to its passage, not to a new item (below). An item holds, in this order:
+  - its title: the subject of the change. Keep the title when you fold a change into the item;
+  - the legend, outside the item's Select range: one short line, the same on every item, that names every mark that the page uses, the fold mark included;
+  - its place: the file, the section, and the lines in the current text, with the passage named in a few words, not quoted;
   - the changed sentences, with the added words marked and the cut words struck through, the text around them only where they need it, and "..." for the rest;
-  - the reason, inside the item's Select range: at most three sentences, which say what was wrong, why, and what the text says now.
-- Put a pointer to another item in the section's references, not in the place or the legend.
-- Use code font only for code that a reader would type. Write a file name, a row number or a quoted message in plain text.
-- On the page of skill drafts and the page of `fortress-repo` changes, an item of a change that landed has the same form. Its reason never cites a cold read's flag, a judge's ruling or an item of a task by its code or number. An item that the curator has not said they read stays current. If a later change touches its passage, fold the change into that item, with its own reason.
-- A fold's reason does not retell the fold before it. When a fold replaces an earlier fold's words, cut the earlier fold's reason to one line. Put first wordings, a cold read's story, how a fault was found and clock times in the references, or leave them in the git history.
-- On every page, every text names the coordinating session in the third person, as "the coordinator", never as "you", the "why" of a proposed item included. The curator reads "you" on a page as the curator.
+  - its reasons, inside the item's Select range: one for each change, oldest first.
+- Each reason has at most three sentences. They say what was wrong or missing, why, and what the text says now. The label of a new rule at the reason's head does not count toward the three.
+- Keep out of the reason the earlier wordings of the passage, what a cold read reported, how a fault was found and clock times. Put them in the section's references only where the curator needs them.
+- Put a pointer to any other item, on this page or another, in the section's references, never in the item.
+- Use code font only for code that a reader would type. Write a file name, a row number or a quoted message in plain text. Inside the changed sentences, keep the skill's own code font.
+- On the page of skill drafts and the page of `fortress-repo` changes, an item of a change that landed has the same form. Its reason never cites a cold read's flag, a judge's ruling or an item of a task by its code or number. An item that the curator has not said they read stays current. If a later change touches its passage, fold the change into that item.
+- A folded change gets its own reason, after the earlier reasons. That reason does not retell the earlier changes. When a later change replaces the words of an earlier one, the item's first change included, cut the earlier reason to one sentence.
+- On every page, every text names the coordinating session as "the coordinator", never as "you", the reason of a proposed item included. The curator reads "you" on a page as the curator.
 - The curator listens to a page with iOS Speak at a fast rate. So every page has a Select button beside each larger section's heading, and beside each item of a section. A section's button selects the section for Speak, its items included. An item's button selects that item.
 - Put a section's references at its bottom, numbered by item, never inside the items. The Select button leaves them out, so that Speak never reads citations.
 - Give every page the house style: the CSS and the Select button's script of https://claude.ai/artifact/FoTnH7KzXt5MtGk3tTcZ8W, the plan's page.
