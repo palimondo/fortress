@@ -109,7 +109,7 @@ dl.gloss dd { margin: .1em 0 0 1.5em; max-width: 65ch; }
 
 <div class="page">
 <header class="masthead">
-<p class="eyebrow">Fortress revival &middot; a teaching page &middot; 17 November 2026, brought up to date 10 December 2026 &middot; version 10, 12 December 2026</p>
+<p class="eyebrow">Fortress revival &middot; a teaching page &middot; 17 November 2026, brought up to date 10 December 2026 &middot; version 11, 13 December 2026</p>
 <h1>Arrays in Fortress</h1>
 <p class="standfirst">You asked how arrays work, and mainly how they’ll run on the compiled path. Today you asked four more questions, and the page answers them first: what <code>Array</code>, <code>Array1</code> and <code>Vector</code> are against each other; what the lowest index of an array type does; what a literal’s written static argument means; and why C4 and the APL program fail the compiled checker where C5 passes. Part 1 teaches the language and the interpreter, from small programs run under walk. Part 2 follows array programs into JVM bytecode, compiled on <code>main</code> against the one library, and from that bytecode to the design. Each program on the page ran today, on today’s tree, and its output is shown as it printed.</p>
 </header>
@@ -1009,9 +1009,9 @@ invokestatic    FRR64.make(D)FRR64                  // a new box at each read</c
 </ul>
 <p><strong>Decision B, the arithmetic:</strong></p>
 <ul>
-<li><strong>B1, Java helpers over whole arrays.</strong> <code>Vector</code>’s <code>dot</code> would bind a helper that loops over two <code>double[]</code> in Java: one call per whole operation, plain Java inside. It needs a store from decision A, and it helps only whole-array operations: microGPT’s views read their elements one <code>get</code> at a time, boxed, measured at 8.9 times the bare loop in the Java model. Under your rule P-190, a helper bound in the library’s own form lies outside the rule’s words, since no path of the compiler names it, but against its reason, since it gives one library function a speed that no Fortress code gets by the same rule (section 22, 2a and 2b).</li>
+<li><strong>B1, Java helpers over whole arrays.</strong> <code>Vector</code>’s <code>dot</code> would bind a helper that loops over two <code>double[]</code> in Java: one call per whole operation, plain Java inside. It needs a store from decision A, and it helps only whole-array operations: microGPT’s views read their elements one <code>get</code> at a time, boxed, measured at 8.9 times the bare loop in the Java model. Your rule P-190 rules it out. Its letter now covers the library too: no function gets a Java body written for speed on code that Fortress expresses, and a loop over two arrays is such code (section 22, 2a and 2b).</li>
 <li><strong>B2, unboxing by static type in generated code.</strong> Wherever the checker’s type is <code>RR64</code>, the code generator keeps a JVM <code>double</code>: <code>s</code> a <code>double</code>, <code>a[i] b[i]</code> a <code>dmul</code>, <code>f(x: RR64): RR64</code> a method of descriptor <code>(D)D</code>. It boxes only where the value meets <code>Any</code>, a trait above <code>RR64</code>, or a type parameter. In <code>Dot</code>, the loop’s own arithmetic becomes <code>dmul</code> and <code>dadd</code>, but the library’s generic code still sees <code>T</code>: the read through <code>Array1⟦FRR64,…⟧</code> still returns a box, unless A4, or a store object written for <code>RR64</code>, gives it a <code>D</code> descriptor. It needs the closed number types of your value-object decision, which both libraries now have, and a second set of descriptors, which the team named in a comment in <code>NamingCzar</code> and never built. It’s the team’s precedent, <code>Unbox.java</code>’s first case, and the largest code-generator work in the plan.</li>
-<li><strong>B3, both:</strong> B2 for element access and arithmetic, and helpers only where a whole-array kernel beats the JIT, as a measured remainder. Its helpers stand under your rule P-190 as B1’s do.</li>
+<li><strong>B3, both:</strong> B2 for element access and arithmetic, and helpers only where a whole-array kernel beats the JIT, as a measured remainder. Its helpers are Java bodies for speed, which your rule P-190 rules out as it rules out B1’s. Without them, B3 is B2.</li>
 </ul>
 <div class="sources"><span class="label">References</span>
 <ol type="1">
@@ -1135,7 +1135,7 @@ Caused by: java.lang.NoClassDefFoundError: T$RTTIc
 <ul>
 <li>How the factory picks each element type’s store; whether the store also keeps the size as a field; whether a factory for a run-time size returns the unsized <code>Array[\E,I\]</code>.</li>
 <li>Decision A, how a number type’s array gets its unboxed store, A1 to A5 (section 15). A4, the class loader’s way, is on file as your lean to confirm. As a probe built it, it names <code>PrimitiveArray</code> in a table of the loader, which your rule P-190 rules out (section 21, 1g).</li>
-<li>Decision B, where unboxed arithmetic happens, B1 to B3 (section 15). The Java helpers of B1 and B3 lie outside P-190’s words and against its reason (section 22).</li>
+<li>Decision B, where unboxed arithmetic happens, B1 to B3 (section 15). The Java helpers of B1 and B3 are ruled out by P-190’s letter, which now covers the library’s Java bodies; you answered fork 2’s question on a Java product on 13 December: none (section 22).</li>
 <li>Decision D, the sizes in the model’s own types: September’s diff through <code>reflect</code>, or the probe’s form, the sizes as one generic object’s static parameters, as C5 has them (section 10).</li>
 <li>C4’s layout: one parameter vector with views, or nine sized matrices; and which of the vocabulary’s operations move into the library.</li>
 <li>Array comprehensions: left out, the size from the declared type, or the size from the generators. Default: left out for now.</li>
@@ -1187,6 +1187,7 @@ Caused by: java.lang.NoClassDefFoundError: T$RTTIc
 <p class="lede">Eight decisions on unboxed arrays, arithmetic and bounds checks, block by block, as the review of 12 December lays them out. Five probes measured them on microGPT’s compiled step. Each fork opens with a small case from C4 or from the library. Then it says what the fork decides, gives each option with what it does, what it touches, what it costs and whether your rule P-190 reaches it, and says how the options weigh.</p>
 <p class="lede"><em>Added on 12 December 2026, from the review and the probes’ reports on <code>main</code> at <code>5d9db4dbaf</code>. Version 8 of the page, the same day, adds fork 8, the bounds checks, from the sized-bounds probe’s report on <code>main</code> at <code>945c1cfb93</code>, and a glossary of its words. Nothing was run for this part.</em></p>
 <p class="lede"><strong>What changed in version 9.</strong> After you answered fork 8 “Yes, 8c and 8f”, you refused 8c, and your rule P-190 now says that the compiler, which is the checker, the code generator and the class loader, holds no fast path built only for specific library functions. Version 9 tests every option of the eight forks against that rule, writes fork 8 again with the ways that any code can use, and changes the recommendation for forks 2, 5 and 8: 2d in place of 2e, 5b in place of 5c, and 8i, 8l and 8h in place of 8c and 8f. Fork 8’s 8c stays on the page, marked as declined, so that the record shows why.</p>
+<p class="lede"><strong>What changed in version 11.</strong> You rewrote your rule P-190. Its letter now covers the library as well as the compiler: no function gets a Java body written for speed on code that Fortress expresses, and a native binding (P-58) is only for what the language cannot express. So the Java bodies that version 10 judged outside the rule’s words but against its reason are now inside its words: the Java code of 2a, the kernel of 2b and 2e, 8g, 7c’s table, and B1’s and B3’s helpers. And you answered fork 2’s question on a Java product, at 00:0x UTC on 13 December 2026: (c), no Java product. The matrix product stays Fortress. The other forks are still open.</p>
 <p class="lede"><strong>What changed in version 10.</strong> Parts 1 and 2 and the glossary now test what they name against your rule P-190: the class loader’s way and the stamped kernel, as probes built them, name a library class or function, and the special type would name one, which the rule rules out; B1’s and B3’s Java helpers lie outside its words and against its reason. Where the record holds a general form, they name it. Section 4 says that the names that turn a literal or a loop into library calls are no fast path.</p>
 </header>
 
@@ -1435,11 +1436,12 @@ res.put((p,q), s)</code></pre>
 
 <h3>Your rule P-190, and how each option is tested</h3>
 <ul>
-<li><strong>The rule.</strong> The compiler holds no fast path built only for specific library functions. The compiler is the checker, the code generator and the class loader. None of them names a library function to give it a speed, or a proof that removes a check, that other code cannot get by the same rule. Its reason: the goal is a language that runs fast for any program, measured by microGPT, not a compiler tuned to the functions that microGPT calls today.</li>
-<li><strong>Two words.</strong> A fast path is code that the compiler runs in place of a function’s own code, or a proof that lets it skip part of that code. A general rule is one that any code, a program’s own included, can use the same way: through its types, through overloading, through the class loader’s ordinary expansion, or through C2’s own rules.</li>
-<li><strong>The test.</strong> Each option below has a line “P-190”. It says whether the option keys a path of the checker, the code generator or the class loader to a named library function, or gives one function a speed or a proof that other code cannot get by the same rule. The answer is one of four: not reached; reached by the rule’s words; outside its words but against its reason; or cannot tell. The last two give their reason.</li>
+<li><strong>The rule.</strong> No fast path is built for specific library functions: not in the compiler, and not in the library by rewriting a function in Java for speed. Neither the checker, the code generator, the class loader nor the library gives a named function a speed, a proof that removes a check, or a Java body, that other code cannot get by the same general rule. A native binding (P-58) is for an operation that the language cannot express, such as primitive arithmetic, I/O or the clock. It is never for speed on code that Fortress expresses. The team wrote the matrix product in Fortress. Its reason: the goal is a language that runs fast for any program, measured by microGPT, not an implementation tuned to the functions that microGPT calls today.</li>
+<li><strong>Its letter, rewritten.</strong> You rewrote the rule on 13 December 2026. Its first letter, of 12 December, covered only the compiler: the checker, the code generator and the class loader. Version 10 of this page judged the library’s Java bodies outside that letter but against its reason. The new letter names the library, so they are inside it.</li>
+<li><strong>Two words.</strong> A fast path is code that runs in place of a function’s own Fortress code, or a proof that lets it skip part of that code. The compiler can hold it, or the library, as a Java body. A general rule is one that any code, a program’s own included, can use the same way: through its types, through overloading, through the class loader’s ordinary expansion, or through C2’s own rules.</li>
+<li><strong>The test.</strong> Each option below has a line “P-190”. It says whether the option keys a path of the checker, the code generator or the class loader to a named function, gives one function a Java body for speed on code that Fortress expresses, or gives one function a speed or a proof that other code cannot get by the same rule. The answer is one of three: not reached; reached by the rule’s words; or cannot tell, with its reason. Version 10 had a fourth, outside its words but against its reason. The new letter takes every option that it held into its words.</li>
 <li><strong>A probe’s build is not an option.</strong> To measure in one session, several probes named library classes in a table: slice 2’s rule G, slice 3’s Java product, slice H’s pass U, and the sized-bounds probe’s stamped kernels. Where an option was measured on such a build, its line says what the option needs when built for real, and names its general form: the same option, done by a general rule.</li>
-<li><strong>What it reaches.</strong> By its words: 1g, 1h, 8a, 8b through 8a, 8c and 8f, and the probes’ builds of 2c’s rule G and 2d’s pass U. Outside its words but against its reason: the Java code of 2a, the Java kernel of 2b and 2e, 8g, which needs that kernel, and 7c. Cannot tell: 8j. Every other option is not reached.</li>
+<li><strong>What it reaches.</strong> By its words: 1g, 1h, 8a, 8b through 8a, 8c and 8f, and the probes’ builds of 2c’s rule G and 2d’s pass U. Now by its words too: the Java code of 2a, the Java kernel of 2b and 2e, 8g, which needs that kernel, 7c, and the helpers of Part 2’s B1 and B3. Cannot tell: 8j. The new letter adds Java bodies in the library, and 8j holds none: its question is still whether the checker’s typing of a static range is a rule of the language or a path keyed to the library’s <code>#</code>. Every other option is not reached.</li>
 </ul>
 <div class="sources"><span class="label">References</span>
 <ol type="1">
@@ -1453,7 +1455,7 @@ res.put((p,q), s)</code></pre>
 <li>The step’s times: slice 2’s report, section 1; slice 3’s report, section 1; slice H’s report, section 1. The Java step: FACTS F-355 and F-488; <a href="https://github.com/palimondo/fortress/blob/main/explorations/java-baseline/REPORT.md">java-baseline/REPORT.md</a>, section 4.</li>
 <li>Where F1’s step goes: slice 3’s report, section 7.</li>
 <li>The store alone: the store probe’s report, sections 1 and 4; slice 2’s report, section 1, “The anchors”.</li>
-<li>Your rule: POSITIONS P-190, beside P-7; your answer to fork 8 and its refusal: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/review-queue.md">review-queue.md</a>, item 661; the test: the review, section 1.6.</li>
+<li>Your rule: POSITIONS P-190, beside P-7, and its first letter: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/POSITIONS-history.md">POSITIONS-history.md</a>, P-190, the block of 2026-12-13 00:07Z; native bindings: P-58; your answer to fork 2’s Java-body question, and to fork 8 and its refusal: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/review-queue.md">review-queue.md</a>, item 661; the test: the review, section 1.6.</li>
 </ol>
 </div>
 </section>
@@ -1639,6 +1641,7 @@ end</code></pre>
 
 <section id="s22" class="part">
 <h2><span class="num">22</span>Fork 2, decision B: where the arithmetic runs unboxed</h2>
+<p><strong>Your answer, 13 December 2026.</strong> The coordinator put fork 2’s Java-body question to you at 14:0x UTC on 12 December: (a) a library native, (b) a general mark, or (c) no Java product. You answered (c) at 00:0x UTC on 13 December: no Java product. In your words, the question “answers itself by applying principles that are already on record”. The matrix product stays Fortress. So 2a, 2b and 2e’s kernel are declined, and your rewritten rule P-190 rules them out by its words. They stay on the page, marked so, to show why. Between 2c and 2d, no answer is on record.</p>
 
 <h3>The case: one line of the leaf, and Adam</h3>
 <pre><code>s := s + get(p,r) other.get(r,q)</code></pre>
@@ -1761,7 +1764,7 @@ p' = p - (lr (m' / (1 - beta1^t))) / (SQRT (v' / (1 - beta2^t)) + epsilon_A)</co
 <li>Reach: only the sites written for it.</li>
 <li>Cost: about 1 rung for each family of sites, by the review’s estimate.</li>
 <li>Measured: on the store probe’s base, the step was 13 % faster for C4 and 6 % for C5, by medians of three rounds. On F1, 3 to 8 % at one thread: 8 % for C4 in every round of slice 2, and within the spread in slice 3.</li>
-<li>P-190: outside its words, against its reason. The Java code is the library’s, bound in the library’s own form, so no path of the compiler names it. But each piece is Java bound for one library site, written because that site is hot in microGPT’s step. No Fortress code, a program’s own loop or another library function, gets that speed by the same rule.</li>
+<li>P-190: reached by its words. Each piece is a Java body in the library, bound for one library site, written for speed because that site is hot in microGPT’s step. A multiply-add is code that Fortress expresses. No Fortress code, a program’s own loop or another library function, gets that speed by the same rule. Declined by your answer to fork 2.</li>
 </ul></li>
 <li><strong>2b. Whole operations as Java kernels.</strong>
 <ul>
@@ -1771,7 +1774,7 @@ p' = p - (lr (m' / (1 - beta1^t))) / (SQRT (v' / (1 - beta2^t)) + epsilon_A)</co
 <li>Measured, slice 3, with the product as one Java loop: against F1, 9.1 ms (68 %) faster for C4 and 7.1 ms (55 %) for C5 at one thread; 12.3 and 8.4 ms (73 % and 58 %) at four threads. All 20 pairs had one sign. The step fell to 4.4 ms for C4 and 5.3 ms for C5. In slice H’s rounds it was 4.8 ms (C4) and 3.5 ms (C5) faster than 2d’s measured part.</li>
 <li>Reach: the product’s kernel, not Fortress code. Adam, the row lift and the programs’ own code keep their boxes. The row lift is a function applied to each row of a matrix, as C4’s <code>rows(rmsn, x)</code>. After the kernel, the product is 4 to 9 % of the step. Adam takes 31 to 34 %, the row lift 14 to 28 %, and C4’s subarray assignments 20 %. A subarray assignment writes a block of a larger array, as <code>(row(out, i))[:] := f(row(m, i))</code>.</li>
 <li>The team wrote the product in Fortress. The prelude’s unboxed <code>ZZ32Vector</code> has Fortress loops for its operators, so whole-array natives are not the team’s precedent.</li>
-<li>P-190: outside its words as written, against its reason. As written, <code>mul</code>’s Fortress text calls the kernel through <code>builtinPrimitive</code>, so no path of the compiler names <code>mul</code>. Slice 3 built it inside the words: a table of the loader named <code>mul</code> and put the Java loop in its place, and 2b must not be built that way. Against the reason: the kernel gives one library function a speed, in Java, that no Fortress code gets by the same rule, and it was chosen because the product is 55 to 66 % of microGPT’s step today. The product would then also be Java set against the pure-Java baseline, not the language set against Java, the review infers.</li>
+<li>P-190: reached by its words, built either way. Slice 3 built it with a table of the loader that named <code>mul</code> and put the Java loop in its place. As the plan writes it, <code>mul</code> binds the kernel through <code>builtinPrimitive</code>: a Java body in the library, written for speed on a product that Fortress expresses, which the new letter rules out. It gives one library function a speed that no Fortress code gets by the same rule, and it was chosen because the product is 55 to 66 % of microGPT’s step today. Declined by your answer to fork 2: no Java product. The product would then also be Java set against the pure-Java baseline, not the language set against Java, the review infers.</li>
 </ul></li>
 <li><strong>2c. The code generator by static type.</strong>
 <ul>
@@ -1797,7 +1800,7 @@ p' = p - (lr (m' / (1 - beta1^t))) / (SQRT (v' / (1 - beta2^t)) + epsilon_A)</co
 <li>Touches: the files of 2d and of 2b.</li>
 <li>Cost: 2d’s and 2b’s rungs together.</li>
 <li>Measured: each part apart, not both together. With the kernel in place, U’s gain, which is on the product, mostly goes: U over every library class at <code>RR64</code> gained nothing beyond the spread at one thread.</li>
-<li>P-190: as its parts. 2d in its general forms is not reached; the kernel is outside the words and against the reason, as in 2b.</li>
+<li>P-190: as its parts. 2d in its general forms is not reached; the kernel is reached by the words, as in 2b. Declined by your answer to fork 2, for its kernel.</li>
 </ul></li>
 </ul>
 
@@ -1882,10 +1885,11 @@ p' = p - (lr (m' / (1 - beta1^t))) / (SQRT (v' / (1 - beta2^t)) + epsilon_A)</co
 <li><strong>Your goal.</strong> Your decisions ask for unboxed numbers in the language, and your words of 8 November ask it of all numerical code. 2d and 2e give it to all code. 2c gives it to code typed at a number type, not to the library’s generic code. 2a and 2b give it only to the sites and kernels written for them.</li>
 <li><strong>The team.</strong> Its sources point to 2d. The specification’s future work and <code>Unbox.java</code> hold one notion of an unboxed type, for a local, a field and an array element. The code generator’s comment “when we unbox, this will be type-dependent” puts the work there. Christine Flood’s optimizer of 2010 and 2011 is a pass over bytecode. U is her kind of pass, run as the loader makes each class, where <code>T</code> has become <code>RR64</code>. A pass over the saved jar never sees that code. Her code does not run on today’s class files, so U starts from ASM, as slice H did.</li>
 <li><strong>Reach.</strong> 2c alone does not reach the library’s generic code, where slice H found the boxes that C2 cannot remove. 2d is the one option whose rules reach both the library’s code typed <code>T</code> and the programs’ own.</li>
-<li><strong>P-190.</strong> Its words reach the probes’ builds of 2c and 2d, not 2c and 2d built in their general forms. Its reason reaches the Java code of 2a and the kernel of 2b and 2e. 2d in its general forms is the one option that the rule reaches neither by its words nor by its reason, and that reaches both the library’s code typed <code>T</code> and the programs’ own.</li>
+<li><strong>P-190.</strong> Its words reach the probes’ builds of 2c and 2d, not 2c and 2d built in their general forms. Its words, as rewritten, also reach the Java code of 2a and the kernel of 2b and 2e. 2d in its general forms is the one option that the rule does not reach and that reaches both the library’s code typed <code>T</code> and the programs’ own.</li>
+<li><strong>Your answer.</strong> (c), no Java product, at 00:0x UTC on 13 December 2026. The product stays Fortress. 2a, 2b and 2e’s kernel leave the fork. 2c and 2d remain, with no answer on record between them.</li>
 <li><strong>Gain per rung.</strong> 2b buys most now: 55 to 73 % off F1 for 3 or 4 rungs, against 30 to 33 % for 2d’s part inside one method. The sized-bounds probe also timed the leaf under 2d’s rules with plain access and <code>int</code> counters: 7.19 ms for C4 and 7.70 ms for C5, against 4.54 and 5.80 ms with the kernel, in the same rounds. So the kernel was 2.65 and 1.90 ms faster. That leaf read through rule r; the general reads are not measured. After 2b, what is left of the step is Adam, the row lift, the subarray assignments and the indices: code that only 2d, with descriptors, reaches.</li>
 <li><strong>Toward the goal.</strong> 2b leaves the step about 30 to 55 times Java’s, 2d’s measured part about 65 to 85 times, and 2d’s leaf with plain access and <code>int</code> counters about 55 to 70 times. Only 2d built for real aims at the bound of the library’s shape, about 0.15 to 0.65 ms a step.</li>
-<li><strong>The change.</strong> The review now recommends 2d in its general forms in place of 2e. It gives up the kernel’s measured lead of 1.9 to 2.7 ms over that leaf, for a speed that any code gets by the same rules.</li>
+<li><strong>The change.</strong> The review now recommends 2d in its general forms in place of 2e. It gives up the kernel’s measured lead of 1.9 to 2.7 ms over that leaf, for a speed that any code gets by the same rules. Your answer of 13 December declines the kernel.</li>
 </ul>
 <div class="sources"><span class="label">References</span>
 <ol type="1">
@@ -1898,7 +1902,7 @@ p' = p - (lr (m' / (1 - beta1^t))) / (SQRT (v' / (1 - beta2^t)) + epsilon_A)</co
 <li>2d: slice H’s report, sections 1, 3 and 11, and decision 6, U’s table; the plan, section 6. The leaf with plain access and <code>int</code> counters: <a href="https://github.com/palimondo/fortress/blob/main/explorations/perf-probes/sized-bounds/REPORT.md">the sized-bounds probe’s report</a>, section 2.</li>
 <li>2e: slice H’s report, section 1, “table all”.</li>
 <li>The team: <a href="https://github.com/palimondo/fortress/blob/main/Specification/appendices/future.tex#L29-L44">future.tex</a>, lines 29 to 44; <a href="https://github.com/palimondo/fortress/blob/main/ProjectFortress/src/com/sun/fortress/compiler/optimization/Unbox.java">Unbox.java</a>; <a href="https://github.com/palimondo/fortress/blob/main/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java#L6045">CodeGen.java</a>, line 6045; Flood’s <code>compiler/asmbytecodeoptimizer/</code>, first in <code>b54ba0abbd</code>, and why it does not run today: slice H’s report, section 3.</li>
-<li>Your decisions: POSITIONS P-17, P-84 and P-190; your words of 8 November: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/POSITIONS-history.md">POSITIONS-history.md</a>, P-84, the block of 2026-11-08 02:17Z. The bound: FACTS F-356.</li>
+<li>Your decisions: POSITIONS P-17, P-84 and P-190; your answer to the Java-body question: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/review-queue.md">review-queue.md</a>, item 661; your words of 8 November: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/POSITIONS-history.md">POSITIONS-history.md</a>, P-84, the block of 2026-11-08 02:17Z. The bound: FACTS F-356.</li>
 </ol>
 </div>
 </section>
@@ -2095,7 +2099,7 @@ init0(i:ZZ32, v:T):() = do _ = init00(i,v); () end</code></pre>
 <li>Touches: one operation in walk’s <code>ArrayOps.java</code>.</li>
 <li>Cost: the review counts no rung of its own for it.</li>
 <li>Under 3c or 3e, walk and the compiled path then differ on a program that breaks the specification’s rule.</li>
-<li>P-190: not reached. Walk is outside the rule’s compiler, and walk’s loader answers the store’s name for every array.</li>
+<li>P-190: not reached. The store is an array’s memory, which the language cannot express, so its Java code is a native binding of the kind that P-58 allows. Walk’s loader answers the store’s name for every array alike.</li>
 </ul></li>
 <li><strong>4b. Walk answers with its own <code>double[]</code> store.</strong>
 <ul>
@@ -2192,7 +2196,7 @@ init0(i:ZZ32, v:T):() = do _ = init00(i,v); () end</code></pre>
 <ul>
 <li>Does: the store never lands alone, and the largest measured gain comes first: 55 to 73 % off F1, measured by slice 3 on 1g’s field. On 1a’s store it was not run; the review infers that it gives the same.</li>
 <li>Touches and cost: those of forks 1 and 2, in this order.</li>
-<li>P-190: it puts 2b’s kernel first, which lies outside the rule’s words but against its reason (fork 2).</li>
+<li>P-190: it puts 2b’s kernel first, which the rule’s words now reach, and which your answer to fork 2 declined.</li>
 </ul></li>
 <li><strong>5d. A and the whole of B in one batch.</strong>
 <ul>
@@ -2258,7 +2262,7 @@ init0(i:ZZ32, v:T):() = do _ = init00(i,v); () end</code></pre>
 <ul>
 <li>5a is the one order that lands a measured slowdown.</li>
 <li>5b fits 2d alone, and 5c fits 2e. Both measure each step as it lands.</li>
-<li>With fork 2’s recommendation now 2d in its general forms, 5b is the order that fits it. 5c starts with the kernel that P-190’s reason reaches.</li>
+<li>With fork 2’s recommendation now 2d in its general forms, 5b is the order that fits it. 5c starts with the kernel that P-190’s words reach and that your answer to fork 2 declined.</li>
 </ul>
 <div class="sources"><span class="label">References</span>
 <ol type="1">
@@ -2490,7 +2494,7 @@ wq = lm.next[\nEmbd,nEmbd\](); wk = wq.next[\nEmbd,nEmbd\](); ...</code></pre>
 <li>Does: the pass learns each view’s shape, by a table or a mark.</li>
 <li>Touches: the pass only. No library or model line.</li>
 <li>Cost: the review gives no estimate in rungs.</li>
-<li>P-190: outside its words, against its reason. Its words name library functions, and 7c’s table names a program’s own classes, C4’s <code>PView</code> and C5’s <code>Window</code>. But it is a path of the loader keyed to the functions that microGPT calls today, which is what the reason names.</li>
+<li>P-190: reached by its words. 7c’s table names a program’s own classes, C4’s <code>PView</code> and C5’s <code>Window</code>, not library functions. But the letter now says that the class loader gives no named function a speed that other code cannot get by the same general rule, and 7c’s path is keyed to the classes that microGPT uses today.</li>
 </ul></li>
 </ul>
 
@@ -2498,7 +2502,7 @@ wq = lm.next[\nEmbd,nEmbd\](); wk = wq.next[\nEmbd,nEmbd\](); ...</code></pre>
 <ul>
 <li>7a serves every view that a program writes, with no model line.</li>
 <li>7b answers your open question on C4’s layout, and changes the model.</li>
-<li>7c ties the pass to each program’s classes, which P-190’s reason reaches.</li>
+<li>7c ties the pass to each program’s classes, which P-190’s words reach.</li>
 <li>Under P-190, 7a also carries the reads that 2d’s rule r made through two named classes. So fork 7’s answer comes before 2d’s read rung.</li>
 </ul>
 <div class="sources"><span class="label">References</span>
@@ -2618,7 +2622,7 @@ wq = lm.next[\nEmbd,nEmbd\](); wk = wq.next[\nEmbd,nEmbd\](); ...</code></pre>
 </ul>
 <p>You answered “Yes, 8c and 8f”. Then, told that 8c is a table inside the checker of named library functions whose promise the checker trusts, you refused it. Your rule P-190 declines 8c, and no answer to this fork is on record. So the fork is written again: the first options keep their letters, each says whether P-190 reaches it, and the ways that any code can use come as 8h to 8m.</p>
 <ul>
-<li>P-190’s words also reach 8a, whose rule names the range’s <code>loop</code>, 8b through 8a, and 8f, whose loader copies a Java kernel into one named function, <code>mul</code>. Its reason reaches 8g, which needs 2b’s kernel.</li>
+<li>P-190’s words also reach 8a, whose rule names the range’s <code>loop</code>, 8b through 8a, and 8f, whose loader copies a Java kernel into one named function, <code>mul</code>. Its words, as rewritten, also reach 8g, which needs 2b’s kernel.</li>
 <li>For the bounds check, the general ways are a typed index chosen by overloading (8i), the specification’s static range under it (8j, which P-190 may reach), and the specification’s static index (8k). With no proof, they are the author’s <code>get</code> (8d), a cheaper check (8l), and a switch that drops the checks of a run (8m).</li>
 <li>For the range check, the general way is C2’s own rules, on any instance that the loader stamps (8h).</li>
 <li>The options combine across the two checks. 8l can stand beside any other option of the bounds check, since it changes only the checks that stay, and 8j builds on 8i. The other options of the bounds check exclude each other.</li>
@@ -2744,9 +2748,9 @@ wq = lm.next[\nEmbd,nEmbd\](); wk = wq.next[\nEmbd,nEmbd\](); ...</code></pre>
 <li>Touches: the loader’s hook and 2b’s kernel class: 130 lines in the probe.</li>
 <li>Gain: the kernel’s time 50 % shorter in C5 and 43 % in C4, every round. The step: 0.24 and 0.07 ms shorter, within the spread.</li>
 <li>Cost: 1 rung on top of 2b, by the probe’s estimate. Each instance of <code>mul</code> gets five more methods; their cost at load was not measured.</li>
-<li>P-190: reached by its words. The loader’s hook copies a Java kernel into each instance of one named library function, <code>Matrix</code>’s <code>mul</code>, with its sizes written in. No other function, and no program’s own loop, gets the copies by the same rule. It also needs 2b’s kernel, which P-190’s reason reaches. Its general form is 8h: the stamp that the loader already gives every instance, on code that the language compiles.</li>
+<li>P-190: reached by its words. The loader’s hook copies a Java kernel into each instance of one named library function, <code>Matrix</code>’s <code>mul</code>, with its sizes written in. No other function, and no program’s own loop, gets the copies by the same rule. It also needs 2b’s kernel, which P-190’s words reach and your answer to fork 2 declined. Its general form is 8h: the stamp that the loader already gives every instance, on code that the language compiles.</li>
 </ul></li>
-<li><strong>8g. One kernel for all sizes</strong>, as slice 3 built it. C2 keeps the range checks in its inner loop. No rung. P-190: outside its words but against its reason, as 2b’s kernel, on which it rests.</li>
+<li><strong>8g. One kernel for all sizes</strong>, as slice 3 built it. C2 keeps the range checks in its inner loop. No rung. P-190: reached by its words, as 2b’s kernel, on which it rests: a Java body in the library for speed.</li>
 <li><strong>8h. C2’s own removal of the range checks, on any instance that the loader stamps, under 2d.</strong>
 <ul>
 <li>Does: no code of its own. The loader already writes each size of an instance in as a constant: a boxed <code>ZZ32</code> today, and a bare <code>int</code> under 2d, the review infers. Where 2d’s <code>int</code> counters, fork 3’s plain access (3b) and a read whose stride is such a constant meet in one loop, C2 removes the loop’s range checks by its own rules. That holds for any generic code: the library’s leaf, and a program’s own loop alike.</li>
@@ -2794,7 +2798,7 @@ wq = lm.next[\nEmbd,nEmbd\](); wk = wq.next[\nEmbd,nEmbd\](); ...</code></pre>
 </figure>
 <h3>How they weigh</h3>
 <ul>
-<li><strong>P-190.</strong> Its words reach 8a, 8b through 8a, 8c and 8f. Its reason reaches 8g, with 2b’s kernel. It may reach 8j. It leaves 8d, 8e, 8i, 8k, 8l and 8m for the bounds check, and 8h for the range check.</li>
+<li><strong>P-190.</strong> Its words reach 8a, 8b through 8a, 8c, 8f and, as rewritten, 8g, with 2b’s kernel. It may reach 8j. It leaves 8d, 8e, 8i, 8k, 8l and 8m for the bounds check, and 8h for the range check.</li>
 <li><strong>A proof.</strong> You asked for one. Of the ways that P-190 leaves, 8i proves from the sizes, in a type that any code can state and the checker checks at each use. 8k proves a constant index only, and reaches none of the step’s checks. 8h has C2 prove the indices from the constants that the loader writes into every instance: your picture, by the team’s stamp. 8d, 8l and 8m prove nothing: 8d rests on the author’s word, 8l keeps every check, and 8m drops every check for a run.</li>
 <li><strong>Where the gain is.</strong> About 1 ms of C5’s step, measured with 2b’s kernel in, all in the rank-2 bounds check. Nothing measurable in C4, or on F1. Without the kernel, which fork 2 now leaves out, 1 ms against C5’s 7.7 ms on 2d’s leaf would be about 13 %, the review infers. It is not measured.</li>
 <li><strong>A proof or a cheaper check.</strong> The upper bound and the proven sites gained alike, and the probe infers that the cost is the call of <code>offset</code>, not its test. If so, 8l keeps most of the gain for every subscript, with no new type and no lost error, and 8i then adds the proof and little speed. Neither is measured.</li>
@@ -2831,7 +2835,7 @@ wq = lm.next[\nEmbd,nEmbd\](); wk = wq.next[\nEmbd,nEmbd\](); ...</code></pre>
 <li>2c on the product written at <code>RR64</code>: from within the spread of the floor to 7 % below it.</li>
 <li>2d’s part inside one method, U with Z and p: 9.0 and 9.2 ms, about 65 to 85 times.</li>
 <li>2d’s leaf with plain access and <code>int</code> counters, timed by the sized-bounds probe: 7.2 and 7.7 ms, about 55 to 70 times. Its reads went through rule r, which names two library classes; the general reads are not measured.</li>
-<li>2b’s kernel for the product: 4.3 to 5.9 ms, about 30 to 55 times. P-190’s reason reaches it (fork 2).</li>
+<li>2b’s kernel for the product: 4.3 to 5.9 ms, about 30 to 55 times. P-190’s words reach it, and your answer to fork 2 declined it.</li>
 <li>Fork 8, measured only with 2b’s kernel in: the bounds checks that the sizes prove, read by <code>get</code>, took 1.12 ms (19 %) off C5’s step, and no bounds check at all 0.98 ms; C4’s step moved within the spread. The stamped kernel took 0.07 to 0.09 ms off the step, within its spread. On 2d’s leaf, fork 8 is not measured.</li>
 <li>The bound of a fully unboxed library shape: a Java model of the step in the library’s fork/join shape, with unboxed arrays and the product stopped at blocks of 16, runs 1.4 to 4.8 times as long as plain loops. That is about 0.15 to 0.65 ms a step, by inference.</li>
 </ul>
@@ -2904,10 +2908,10 @@ wq = lm.next[\nEmbd,nEmbd\](); wk = wq.next[\nEmbd,nEmbd\](); ...</code></pre>
 
 <section id="s30" class="part">
 <h2><span class="num">30</span>The review’s recommendation</h2>
-<p><strong>This is the recommendation of the review and of the coordinator. It is not your decision: no answer of yours on these forks is on record. Version 9 changes it for forks 2, 5 and 8, under your rule P-190.</strong></p>
+<p><strong>This is the recommendation of the review and of the coordinator. It is not your decision. Of these forks, you have answered one question only: fork 2’s Java product, (c), none, on 13 December 2026. Version 9 changes the recommendation for forks 2, 5 and 8, under your rule P-190.</strong></p>
 <ul>
 <li><strong>1a</strong>: the store chosen by the library’s witness <code>typecase</code> in <code>PrimitiveArray</code>, for every number type. It departs from your lean toward the loader for A, since the loader’s layout measured no speed of its own, and the loader pays in B. P-190 reaches 1g and 1h, not 1a.</li>
-<li><strong>2d</strong>, in place of 2e: both layers for the language, the code generator and the loader’s pass, in their general forms. The loader’s rules run at every class that it makes at a number type, rule a at every generic call whose types the loader fixes, and the reads of any matrix go through 7a’s protocol, in place of rule r’s two named classes. Not 2b’s kernel, which lies outside P-190’s words but against its reason. Its measured lead over 2d’s leaf is 1.9 to 2.7 ms.</li>
+<li><strong>2d</strong>, in place of 2e: both layers for the language, the code generator and the loader’s pass, in their general forms. The loader’s rules run at every class that it makes at a number type, rule a at every generic call whose types the loader fixes, and the reads of any matrix go through 7a’s protocol, in place of rule r’s two named classes. Not 2b’s kernel, which P-190’s words now reach and which your answer to fork 2 declined. Its measured lead over 2d’s leaf is 1.9 to 2.7 ms.</li>
 <li><strong>3b, 3c and 3e</strong>: the transaction asked once per method; for a second write and an unwritten read, the way of the team’s own unboxed store.</li>
 <li><strong>4b</strong>: walk’s <code>RR64</code> arrays on walk’s own <code>double[]</code> store, so that both paths do the same.</li>
 <li><strong>5b</strong>, in place of 5c: B’s parts that need no store first, in their general forms: rules a, c and p at every class that the loader makes at a number type, and the code generator’s Z and M. Then A with the reads through 7a’s protocol. Then descriptors, and 8i after them. 8l comes after 2d’s rules inside a method, and 8h comes with 2d and 3b.</li>
@@ -2991,7 +2995,7 @@ wq = lm.next[\nEmbd,nEmbd\](); wk = wq.next[\nEmbd,nEmbd\](); ...</code></pre>
 <div><dt>stamped kernel</dt><dd>Copy of the product’s Java kernel that the class loader puts into one instance of <code>mul</code>, with that instance’s sizes written in as constants. A probe’s build: its hook names <code>mul</code>, which your rule P-190 rules out. Its general form is 8h, the stamp that the loader gives every instance, on code that the language compiles.</dd></div>
 <div><dt>loop predication</dt><dd>C2’s removal of a loop’s range checks by a few tests before the loop, in place of one test at each pass.</dd></div>
 <div><dt>range-check elimination</dt><dd>C2’s removal of a loop’s range checks by splitting the loop, so that its main part needs none.</dd></div>
-<div><dt>fast path</dt><dd>Code that the compiler runs in place of a function’s own code, or proof that lets it skip part of that code, so that the function runs faster.</dd></div>
+<div><dt>fast path</dt><dd>Code that runs in place of a function’s own Fortress code, or proof that lets it skip part of that code, so that the function runs faster. The compiler can hold it, or the library, as a Java body. Your rule P-190 rules out both for a named function.</dd></div>
 <div><dt>general rule</dt><dd>Rule that any code, a program’s own included, can use the same way: through its types, overloading, the class loader’s ordinary expansion or C2’s own rules.</dd></div>
 <div><dt>general form</dt><dd>Option done by a general rule, in place of a probe’s table of named classes or functions.</dd></div>
 <div><dt>static index</dt><dd>Index known when the program compiles, which the specification’s memory sequence takes at the type <code>IntegerStatic⟦k⟧</code>.</dd></div>
@@ -3003,7 +3007,7 @@ wq = lm.next[\nEmbd,nEmbd\](); wk = wq.next[\nEmbd,nEmbd\](); ...</code></pre>
 </section>
 
 <footer class="colophon">
-<p>Written on 17 November 2026 for the curator, from the record and the tree at <code>main</code> <code>9f2ff9b04e</code>; Part 2 brought up to date on 18 November from the record at <code>4bcc1d8b81</code>. Brought up to date again on 10 December 2026, from the record at <code>main</code> <code>954455b257</code>. Every program on the page ran that day in a worktree seeded from the base build of climb batch 40’s run 1 at <code>eaf3b4ebc5</code>, whose code and library equal <code>main</code>’s: under walk, and on the compiled path with <code>FORTRESS_LIBRARY=one</code> and the JVM’s verifier on, with no hack. Each listing is <code>javap</code> of that worktree’s jars and of the classes that its runs saved. No timing was taken. The worktree was removed after. Part 3 was added on 12 December from the review of that day, and version 9, the same day, weighs it again under your rule P-190, from the review and the record at <code>main</code> <code>0757d77a71</code>. Nothing was run for Part 3.</p>
+<p>Written on 17 November 2026 for the curator, from the record and the tree at <code>main</code> <code>9f2ff9b04e</code>; Part 2 brought up to date on 18 November from the record at <code>4bcc1d8b81</code>. Brought up to date again on 10 December 2026, from the record at <code>main</code> <code>954455b257</code>. Every program on the page ran that day in a worktree seeded from the base build of climb batch 40’s run 1 at <code>eaf3b4ebc5</code>, whose code and library equal <code>main</code>’s: under walk, and on the compiled path with <code>FORTRESS_LIBRARY=one</code> and the JVM’s verifier on, with no hack. Each listing is <code>javap</code> of that worktree’s jars and of the classes that its runs saved. No timing was taken. The worktree was removed after. Part 3 was added on 12 December from the review of that day, and version 9, the same day, weighs it again under your rule P-190, from the review and the record at <code>main</code> <code>0757d77a71</code>. Nothing was run for Part 3. Version 11, on 13 December, follows your rule P-190 as rewritten and your answer to fork 2, from the record at <code>main</code> <code>06fe06a1c5</code>.</p>
 </footer>
 </div>
 
