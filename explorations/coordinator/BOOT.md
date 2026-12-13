@@ -49,8 +49,8 @@
 
 ## Owed by the coordinator
 
-- The FACTS pass over the hand-overs of the sized-bounds probe, the same-host worker (`process-engineering/mg-same-host-2026-12-12.md`) and the offset-cost probe. The pass writes the sized-bounds item 3 (stamped kernels keyed to `mul`, ruled out by P-190; general form 8h), item 5 (the checker's `loop` proof, 8a), and item 1's counter as a measuring device. The same-host worker's skill points (`interpreter.md:179` and `:187` on `MG_BASE`, and the false "MicroGPT runs only under walk") go to the skill writer.
-- The held list's points for the skill writer: its lines of 12-13 at 20:1x and 00:1x, of 12-12 at 13:11 and 15:5x, and the earlier ones.
+- The FACTS pass over the four owed reports is done (F-510 to F-518, the R-53 rewrite and the R-1467 note; `5f0e12f1b2`). PLAN's "Where we stand" could cite F-518 for the same-host ratios: fold into the phase rewrite after the design documents.
+- The skill writer's next task takes, beside the held list's points (12-13 at 20:1x and 00:1x, 12-12 at 13:11 and 15:5x, and the earlier ones): the pass's collected items of 2026-12-13 (the one-line `typecase`; `^` on `AnyIntegral` by `typecase`, F-510; `nanoTime()` `ZZ64` and `DIV` for milliseconds; `1.0e-9` a design limit, R-14, no row; the live-probe-script rule; `unzip -Z1` and `javap` for library jars; `run.sh lib` with a Java-only patch; `-XX:+LogCompilation` over `-XX:+PrintInlining`; `interpreter.md:179` and `:187` on `MG_BASE` and the false "MicroGPT runs only under walk").
 - R-343's claim and class; the judge's three held changes of climb batch 40b's landing (F-487, F-58, F-450); the skill-writer points from 40b.
 - Leftover worktrees (the permission check refused `--force`): `fortress-p1435`, `-p1436`, `-papl`, `-pnaive`, `-pnaive-a`, `-pnaive-b`, `-pnaive-abc`, `-ub2`, `-ub2-f0`, `-ub3`, `-ub3-f0`, `fortress-checker-numerals-meeting`; and `fortress-fork8`, `-mgsh`, `-p190`, `-offcost`, `-blind51`, `fortress-p190rec`, `fortress-ladder42`.
 
