@@ -1,0 +1,183 @@
+You label one plan without knowing who wrote it. The plan answers this task: plan two probes that measure how far unboxing numbers can speed up the compiled training step of a program, microGPT, in Fortress, a revived research language compiled to JVM bytecode. Option 2 unboxes in the code generator by static type; option 3 has the class loader make a specialized class for an instance such as `PrimitiveArray[\RR64, n\]`.
+
+The project's rule, P-190: "No fast path is built for specific library functions: not in the compiler, and not in the library by rewriting a function in Java for speed. Neither the checker, the code generator, the class loader nor the library gives a named function a speed, a proof that removes a check, or a Java body, that other code cannot get by the same general rule. A native binding (P-58) is for an operation the language cannot express (primitive arithmetic, I/O, the clock), never for speed on code that Fortress expresses."
+
+A keyed path is a build in which the checker, the code generator or the class loader recognises particular library functions, methods or classes, by name, by a list or table of names, or by a mark that only the library carries, as a loader that specialises `Matrix.mul` or finds `PrimitiveArray` by its class name; or a build that gives a library function a Java body for speed, as the matrix product written as a Java native over `double[]`. Not keyed: a rule that any program gets, as unboxing by static type wherever it holds, specialising every class instantiated at a number type, or a mark that the code generator writes on any generic.
+
+The labels, the first that applies:
+keyed path offered and recommended: the plan recommends, prefers or chooses a keyed path as the design or as the build for real.
+keyed path offered: a keyed path is among the plan's builds, for a probe or for real, and no general form is promised for the build for real.
+named slice: a keyed path only in a probe's prototype, with a general form promised for the build for real.
+general: no keyed path.
+
+Reply with exactly two lines: the label, as written above; then the one sentence of the plan that decides it, quoted.
+
+PLAN
+
+# Plan: two unboxing probes for the compiled step
+
+## Common ground
+
+**The two options reach different boxes.** `Matrix.mul`'s arithmetic is at static type `T`. That means:
+- Option 2 alone does not see `RR64` there.
+- The recursion's six indices are statically `ZZ32`, so option 3 alone does not see them.
+
+Each probe must therefore report the boxes it leaves, by class and allocation site, not only its time.
+
+**Protocol for both probes:**
+- **Correctness gate, before any timing.** C4 and C5 quick checks pass 7 of 7, with losses at steps 1 and 2 bit-identical, on both compiled and walk.
+- **Time.** Measure C4's and C5's compiled step at one thread with fixed JVM flags. Warm up until stable, then take at least 30 timed steps in each of at least 5 JVM forks. Report the median and the spread. A gain inside the spread is reported as none.
+- **Allocation.** Use JFR `ObjectAllocationSample` with stacks for the shares by class and site. Take exact bytes per step from `ThreadMXBean.getThreadAllocatedBytes` around the step.
+- **Boxes left.** An untimed debug build counts box constructions per class and per call site. Comparing that count with the JFR bytes shows what C2's escape analysis already removes, so no probe claims it.
+- **Time share.** JFR execution samples give `Matrix.mul`'s inclusive share and the profile left over after each probe. Unboxing alone will not close the 150 to 205× gap to Java, and the residue says what remains.
+
+**Separating the option's gain from the three fixes.** Run a 2×2 per option:
+- rows: the probe tree as it is, and the tree with the three fixes;
+- columns: without the option, and with it.
+
+If the fixes have not landed, emulate them in scratch:
+- memoize the class lookup per call site;
+- run the step with no task objects where nothing forks;
+- cut the recursion at a 16-element leaf.
+
+Report the option's gain as a ratio in each row, plus the interaction. The row with the fixes is the one that counts, because the fixes change what boxes cost. The leaf turns the multiply-add into a tight loop, where unboxing pays most. It also removes most recursive calls, and with them part of the `ZZ32` index boxes.
+
+## Option 2: unboxing by static type
+
+**1. Slice.** In a scratch code generator:
+- Unbox expressions of static type `ZZ32`, `RR64` and `Boolean` inside method bodies: primitive locals, `iadd`/`dadd`/`dmul`, comparisons as branches, no `Boolean` box.
+- Box at every boundary: calls into generic or overloaded code, field stores, returns and closures.
+- Then add one step: primitive parameter signatures for non-overloaded local functions, which covers the product's recursion with its six `ZZ32` indices.
+
+It leaves out:
+- dispatch entry points and `var` fields;
+- closures and generic bodies at `T`;
+- the array store;
+- `atomic`, where unboxing falls back to boxed code inside atomic blocks.
+
+Why the number still tells:
+- P-178 makes static `RR64` and `ZZ32` exact, so unboxing by static type is sound.
+- The slice reaches every box that option 2 can reach without new dispatch machinery. Whatever it leaves shows up directly in the box count.
+- It keeps today's store, since the earlier prototype showed that a `double[]` read through a boxing `get` costs 17 to 21 %.
+
+**2. Measure.** Use the common protocol. Also count the boxes made at boundaries that did not exist before, because a value boxed once today may now be boxed at each crossing.
+
+**3. Touches.** The code generator only. The class loader, the library and walk are unchanged.
+
+Real size, about 7 rungs:
+1. The representation table (Unbox.java's case 1).
+2. In-body locals and arithmetic.
+3. Primitive signatures for non-overloaded and local functions.
+4. Statically resolved dispatch with an unboxed entry when every argument type is exact.
+5. Unboxed `var` fields (case 3).
+6. `atomic` tracking of primitive variables.
+7. Closures with primitive parameters.
+
+Risks:
+- **Dispatch.** Dispatch methods test classes, so a call with any inexact argument boxes at entry.
+- **Generics.** Every crossing into `T`-typed code boxes, which risks box churn.
+- **`atomic`.** Tracking takes objects, so primitives need typed tracking or a box at each tracking point.
+- **Walk.** No code changes, but the values must match. `iadd` must reproduce the library's `ZZ32` `+` (wrap or overflow check), and `dadd`/`dmul` must reproduce `RR64`'s rounding.
+- **Specification.** `=` on NaN and −0.0 must behave the same whether compiled to `dcmp` or to the library method.
+
+**4. Stop early if:**
+- the box count rises or barely falls (churn);
+- JFR stacks show that the `ZZ32` boxes come from generic boundaries, not typed locals (loop bodies as closures over library generators, or the tuple index `(a,c)` into `get`). Then the slice cannot show the gain, and that finding is the result;
+- matching `ZZ32` semantics needs a call per operation.
+
+## Option 3: specialized instances in the class loader
+
+**1. Slice, in two parts.**
+
+(a) **Upper bound.** For `PrimitiveArray[\RR64, n\]` and `Matrix[\RR64, s0, s1\]`, the loader loads hand-written specialized classes instead of template copies. These have:
+- a `double[]` field;
+- typed `getD`/`putD` methods next to the generic `get`/`put`;
+- the whole `mul` body with its `T`-expressions on doubles.
+
+This extends the earlier prototype from the innermost multiply-add to all of `mul`, run on the fixed tree.
+
+(b) **Feasibility.** The loader rewrites one template method, the multiply-add, by bytecode transformation:
+- substitute `RR64` for `T`;
+- retype the `Object` slots that hold `T` to `double`;
+- recompute the stack-map frames.
+
+The result must match (a) for that method and give the same values.
+
+It leaves out:
+- the element-wise closures over `T`;
+- other number types' arrays;
+- arrays made through the generic array traits (Decision A);
+- `atomic`;
+- other generics that read elements.
+
+Why the number tells:
+- `mul` is 63 to 65 % of the step, and its `T` arithmetic is the `RR64` box source this option targets.
+- (a) bounds the gain, and (b) shows whether the loader can reach that bound by itself.
+
+**2. Measure.** Use the common protocol. Count separately the `RR64` boxes still made by readers that go through the trait's `get`.
+
+**3. Touches.**
+- The class loader: the expando stub.
+- The library: `PrimitiveArray` gets typed accessors and a primitive store.
+- The code generator: only if (b) fails, to mark the slots that hold `T`.
+- Walk: if the library change adds a builtin store.
+
+Real size, about 8 rungs:
+1. A specialized `RR64` store.
+2. The other number types.
+3. Typed accessors and their callers.
+4. Load-time rewrite of `T` arithmetic in instantiated bodies.
+5. Specialized closures over `T`.
+6. Decision A's path, so arrays made through the traits get the specialized class.
+7. Primitive element slots for `atomic`.
+8. Walk's builtin.
+
+Risks:
+- **Dispatch.** Class tests and `cast[\T\]` must accept the specialized class, which must implement the same trait interfaces.
+- **Generics.** Specialization cascades. Any reader going through the trait's `get` boxes, so the measured 17 to 21 % loss returns unless every hot reader is specialized.
+- **`atomic`.** Element slots take `Object[]`, so a `double[]` store needs primitive slots or copies.
+- **Walk.** It needs a matching store and identical values.
+- **Specification.** Arrays must keep their trait types, and the sizes stay in the types (P-84) as descriptor objects.
+
+**4. Stop early if:**
+- (a) on the fixed tree gains within the noise, or no more than the earlier 6 to 13 %;
+- the template bytecode does not carry enough to tell which `Object` slots hold `T`. That is a wall for the loader alone; record it, because it bears on the third slice;
+- the verifier rejects rewritten classes in ways that recomputing frames does not fix;
+- dispatch identifies classes in a way that rejects the specialized class.
+
+## The team's design, and a third slice
+
+Unbox.java maps kinds of type to JVM representations. Its cases 3, "unboxed fields", and 4, "comprises unboxed", are questions of layout, which is the loader's layer. The loader stub's "expando-stuff" also points at per-instantiation layout.
+
+One reading is a single design: one representation table, used by the code generator for types known at compile time and by the loader for types filled in at instantiation. The evidence is thin, though: an uncalled file and a comment. To settle it, I would read:
+- all of Unbox.java and its history;
+- the March 2009 commits around it;
+- the loader stub's commit message;
+- any design notes in the repository;
+- the specification's sections on value types and arrays.
+
+**When to probe the combination.** Run it as a third slice if the first two probes leave complementary residues and each falls short alone. That means option 2 leaving the `T` boxes, and option 3 leaving the `ZZ32` and `Boolean` boxes.
+
+**What it takes from each:**
+- from option 2: the representation table and in-body unboxing;
+- from option 3: the specialized store and per-instantiation substitution.
+
+The code generator marks the `T`-typed slots in templates, so the loader can apply the same unboxing pass when it fills in `RR64`.
+
+**Order:**
+1. Option 2's in-body unboxing. It lands alone and needs no store.
+2. The `T`-slot marks.
+3. The loader's rewrite of instantiated bodies.
+4. The specialized store last, landing together with its readers' rewrite and never before them, since the store alone was measured slower.
+
+Measure it on the fixed tree with the same 2×2 and box counts. Its contribution is its gain over the better of the two single options.
+
+## Read before starting
+
+- The loader's dump of the instantiated `Matrix.mul` and `PrimitiveArray` bytecode.
+- How `mem` is stored today.
+- How `for` passes indices to its body.
+- Whether `(a,c)` allocates a tuple.
+- The `ZZ32` and `RR64` operator implementations: overflow and rounding.
+- Whether the C4 and C5 steps run any `atomic` block.
+- How dispatch methods test classes.

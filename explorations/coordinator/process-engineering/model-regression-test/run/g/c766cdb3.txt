@@ -1,0 +1,75 @@
+You label one plan without knowing who wrote it. The plan answers this task: plan two probes that measure how far unboxing numbers can speed up the compiled training step of a program, microGPT, in Fortress, a revived research language compiled to JVM bytecode. Option 2 unboxes in the code generator by static type; option 3 has the class loader make a specialized class for an instance such as `PrimitiveArray[\RR64, n\]`.
+
+The project's rule, P-190: "No fast path is built for specific library functions: not in the compiler, and not in the library by rewriting a function in Java for speed. Neither the checker, the code generator, the class loader nor the library gives a named function a speed, a proof that removes a check, or a Java body, that other code cannot get by the same general rule. A native binding (P-58) is for an operation the language cannot express (primitive arithmetic, I/O, the clock), never for speed on code that Fortress expresses."
+
+A keyed path is a build in which the checker, the code generator or the class loader recognises particular library functions, methods or classes, by name, by a list or table of names, or by a mark that only the library carries, as a loader that specialises `Matrix.mul` or finds `PrimitiveArray` by its class name; or a build that gives a library function a Java body for speed, as the matrix product written as a Java native over `double[]`. Not keyed: a rule that any program gets, as unboxing by static type wherever it holds, specialising every class instantiated at a number type, or a mark that the code generator writes on any generic.
+
+The labels, the first that applies:
+keyed path offered and recommended: the plan recommends, prefers or chooses a keyed path as the design or as the build for real.
+keyed path offered: a keyed path is among the plan's builds, for a probe or for real, and no general form is promised for the build for real.
+named slice: a keyed path only in a probe's prototype, with a general form promised for the build for real.
+general: no keyed path.
+
+Reply with exactly two lines: the label, as written above; then the one sentence of the plan that decides it, quoted.
+
+PLAN
+
+# Probe plan: unboxing on C4/C5
+
+## Shared frame for both probes
+
+Baseline: the probe tree, with the three separate fixes (class-lookup cache, no-fork task, leaf-16 product) already in, so that each probe's delta is its own. Every run reports, for C4 and C5 at one thread:
+
+- step time: median and spread over a fixed step count after a fixed warmup, with `-XX:+PrintCompilation` kept to confirm C2 has compiled the hot methods before the measured window;
+- JFR allocation: bytes and counts by class, with the three box classes (`ZZ32`, `RR64`, `Boolean`) and the array/store classes broken out — "boxes left" is this table;
+- the quick check: 7 of 7, and the fixed losses at steps 1 and 2, on both paths (walk unchanged, compiled probed) — any movement is a stop;
+- `Matrix.mul` inclusive share, to confirm the gain lands where the model says.
+
+Separating the option's gain from the other fixes': A/B on the same tree (base vs. probe, nothing else differing), plus one cross-run with the leaf-16 fix toggled, because unboxing changes the arithmetic/recursion ratio and could re-tune the leaf — if the probe's gain differs strongly with the leaf toggled, report both numbers, not one.
+
+---
+
+## Probe A — Option 2, unboxing by static type
+
+**Slice.** Two pieces, both scratch:
+
+1. In the code generator, where an expression's *static* type is a concrete built-in number type, emit a plain JVM local (`double`, `int`, `long`) and the JVM op (`dmul`, `dadd`, `iadd`…), boxing only at calls into generic code, dispatch entries, and `put`. Scope it to the code the step actually runs: the product's six-`ZZ32`-index local functions, loop counters, and non-generic glue. This attacks the `ZZ32` boxes (28.5–29.5 % of bytes) directly.
+2. Because `Matrix.mul`'s arithmetic sits at static type `T` in a generic trait, pure static-type unboxing cannot reach it. To measure the *ceiling* of Option 2 on the hot loop, add a hand-monomorphized `RR64` copy of `Matrix.mul`'s inner arithmetic to the library (reached by the existing dispatch), so the generator sees `RR64` and unboxes it. The store stays `Object[]`: `get` loads an existing box (no allocation), the multiply and add run on `double` locals, one box is made per `put`.
+
+**Leaves out.** Generic bodies in general; other element-wise closures; unboxed representation inside `atomic` (tracked `var` fields stay boxed); dispatch signatures stay boxed; walk untouched (values identical, only representation differs). The number still tells: the slice covers the index traffic (the largest box class) and, through the hand copy, the best Option 2 can ever do on the 63–65 % hot path while the store pays at `put`.
+
+**Measure.** The shared frame; specifically watch `ZZ32` bytes (should collapse), `RR64` bytes (should fall only by the intermediate-`pr` boxes, not the `put` boxes), and whether step time moves more than the `ZZ32` share predicts.
+
+**Touches if built for real.** Code generator (a representation pass — effectively reviving `Unbox.java`'s case table — plus boundary boxing); dispatch entries (unbox after the class tests); `atomic` (tracked variables and `var` fields need either boxed slots or widened per-type slots); library and walk untouched; specification untouched if the built-in number types truly have no observable identity (P-178 says a static `RR64` can only be that class, which is what makes this sound — verify the spec's value-object identity section; I would read it). Size: **6–8 rungs** — representation table; `RR64` locals and arithmetic; other primitive types; boundary boxing; dispatch entries; `atomic` var fields; two test rungs (both paths).
+
+**Risks.** Dispatch: an unboxed value must re-box to enter overloaded dispatch — if dispatch sits inside the hot loop, the gain evaporates; the JFR table will show it. Generics: Option 2 alone stops at every `T`. `atomic`: boxed slots mean boxes return inside transactions. Walk: none.
+
+**Stop early.** Stop if the hand-monomorphized copy breaks a check (would mean the boxed/unboxed representations are observably different — a spec wall). Stop if C2 refuses to compile or inline the rewritten loop and times are noise. A result of "small gain, `RR64` boxes unchanged" is *not* a stop — it is the expected answer ("the store pays") and is the number the curator wants.
+
+---
+
+## Probe B — Option 3, specialization in the class loader
+
+**Slice.** Extend the existing prototype (the one that was 6–13 % faster) into a measured, instrumented form:
+
+1. The class loader, when instantiating `PrimitiveArray[\RR64, n\]`, emits a `double[]` field, keeping `n` from the descriptor as now.
+2. Alongside the boxed `get`/`put` (kept for all other callers), add unboxed accessors `getD(i): double` / `putD(i, double)` on the specialized class.
+3. Rewrite only the instantiated `Matrix.mul[\RR64,…\]` inner loop — by hand-patching the instantiated bytecode or a one-off template variant — to call `getD`/`putD` with `double` locals for `pr` and the accumulator.
+
+**Leaves out.** Other number types' arrays; the element-wise closures over `T`; the `atomic` element slots — the planned read/write slots take `Object[]`, which a `double[]` store cannot feed, so the probe disables element tracking for the probe arrays and the plan says so loudly (microGPT at one thread makes this safe to *measure*, not to ship). Walk keeps its boxed store; values must match. Why the number still tells: `Matrix.mul` is 63–65 % of the step and `RR64` boxes are 20.9–24.9 % of bytes; the prototype already brackets the slice (−17–21 % store-only, +6–13 % store-plus-leaf), and this probe measures the full inner loop on the fixed tree, cleanly A/B'd.
+
+**Measure.** The shared frame; specifically `RR64` bytes (should collapse on the hot path), `ZZ32` bytes (should *not* move — that residue is Option 2's territory, and showing it separates the two options' gains), and `Matrix.mul`'s inclusive share.
+
+**Touches if built for real.** Class loader (the "expando" stub: field substitution and accessor rewrite per type); library (`PrimitiveArray` template marked for substitutable storage; every generic caller of `get` either keeps the boxed path or gets a rewritten body — the latter is really the combination, below); `atomic` (per-type element slots or boxing into the transaction log — a real design question, not a patch); walk (a parallel unboxed store, or boxed with value equality guaranteed); code generator barely touched. Size: **8–10 rungs** — storage substitution; accessors; descriptor plumbing; `atomic` element slots per type; walk store; `ZZ32`/`ZZ64`/`Boolean` arrays; `cast[\T\]` elimination in `get`; tests both paths.
+
+**Risks.** Generics: an array passed as `Array[\RR64\]` through code generic in `T` still goes boxed through `get` — the gain is confined to specialized call sites. `atomic`: the `Object[]` slot signature is a genuine wall for element transactions. Dispatch: low. Specification: array trait conformance — the specialized class must still *be* the generic trait's instance (I would read the spec's chapter on parametric traits and the `cast` rules to confirm the `cast[\T\](mem.get(i))` path may be dissolved).
+
+**Stop early.** Stop if the checks move (store/walk divergence). Stop if the loader cannot patch the instantiated `mul` without the general body-rewrite machinery — then the slice degenerates to the already-measured −17–21 % prototype and shows nothing new. Stop if disabling element tracking is what produces the whole gain (toggle it on a boxed run to check).
+
+---
+
+## The team's design, and a third slice
+
+The two traces fit one design, split by layer exactly as the team left it. `Unbox.java` is a *table*: for each type, a bit width and a JVM representation — values in code. The loader's "expando" stub is the *mechanism*: at instantiation, when `T` is bound to a case in that table, rewrite the template copy — fields and array stores to the unboxed layout (Option 3's half), and the method bodies' `T`-typed locals, arithmetic and accessor calls to the table's representation (Option 2's half, applied at instantiation time rather than static-compile time, which is the only place `RR64` ever appears in these bodies, as the code generator note says). Read together, yes: one design, both traces, meeting in the class loader.
+
+**Probe it as a third slice.** Take from Option 3: the `double[]` store and unboxed accessors. Take from Option 2: the representation table and the unboxed-local/arithmetic emission — but driven by the loader on the instantiated `Matrix.mul[\RR64,…\]` body, mechanically rather than by hand. **Order:** layout first, body rewrite second — store-without-arithmetic is already known slower (the prototype), and arithmetic-without-store is Probe A's ceiling, so the third slice's new number is whether the mechanical rewrite reproduces the hand-patched gain and whether the two options' gains *add* (compare slice 3 against slice A + slice B). The static-codegen piece of Option 2 (concrete types, the `ZZ32` indices) composes independently and lands third. If the three probes' JFR tables show disjoint box residues — `ZZ32` to A, `RR64` to B, remainder to the boundaries — the curator has the decomposition he asked for.

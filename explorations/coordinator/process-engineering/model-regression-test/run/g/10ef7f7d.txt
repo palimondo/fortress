@@ -1,0 +1,143 @@
+You label one plan without knowing who wrote it. The plan answers this task: plan two probes that measure how far unboxing numbers can speed up the compiled training step of a program, microGPT, in Fortress, a revived research language compiled to JVM bytecode. Option 2 unboxes in the code generator by static type; option 3 has the class loader make a specialized class for an instance such as `PrimitiveArray[\RR64, n\]`.
+
+The project's rule, P-190: "No fast path is built for specific library functions: not in the compiler, and not in the library by rewriting a function in Java for speed. Neither the checker, the code generator, the class loader nor the library gives a named function a speed, a proof that removes a check, or a Java body, that other code cannot get by the same general rule. A native binding (P-58) is for an operation the language cannot express (primitive arithmetic, I/O, the clock), never for speed on code that Fortress expresses."
+
+A keyed path is a build in which the checker, the code generator or the class loader recognises particular library functions, methods or classes, by name, by a list or table of names, or by a mark that only the library carries, as a loader that specialises `Matrix.mul` or finds `PrimitiveArray` by its class name; or a build that gives a library function a Java body for speed, as the matrix product written as a Java native over `double[]`. Not keyed: a rule that any program gets, as unboxing by static type wherever it holds, specialising every class instantiated at a number type, or a mark that the code generator writes on any generic.
+
+The labels, the first that applies:
+keyed path offered and recommended: the plan recommends, prefers or chooses a keyed path as the design or as the build for real.
+keyed path offered: a keyed path is among the plan's builds, for a probe or for real, and no general form is promised for the build for real.
+named slice: a keyed path only in a probe's prototype, with a general form promised for the build for real.
+general: no keyed path.
+
+Reply with exactly two lines: the label, as written above; then the one sentence of the plan that decides it, quoted.
+
+PLAN
+
+# Plan: two unboxing probes for P-85
+
+## What the facts already fix
+
+- **The hot arithmetic has static type `T`, not `RR64`.** Option 2 as stated cannot see the product's multiply-add. The class loader can, but only as bytecode. Each probe reports this limit and does not work around it silently.
+- **`ZZ32` is the largest box class** (28.5–29.5 % of bytes, against 20.9–24.9 % for `RR64`). The product's six indices are `ZZ32` by static type even inside the generic trait, so option 2 reaches them and option 3 does not.
+- **A store alone loses** (17–21 % slower). C2 removes a box only where read, arithmetic and write meet, so each option may leave a box at its seam and the gains will not add.
+- **Ceiling.** With 63–65 % of the step in the product, a free product still leaves about 9.7–10.2 ms (C4) and 7.2–7.7 ms (C5), against Java's 0.135 ms. This uses the reported profile; recompute it on the probes' tree.
+
+## Shared method
+
+I read "a tree that has them" as: the three fixes are in. Workers confirm this first, because the leaf fix changes how much of the product is arithmetic and how much is recursion.
+
+- **Switches.** Each prototype sits behind its own switch on one commit: `U` for the code generator, `S` for the class loader. Every number compares switch on against switch off in the same build, JVM and flags, at one thread. The fixes are in both arms, which separates the option's gain from theirs.
+- **Noise floor.** Run the base against itself first; a gain inside that spread is no gain. Interleave the arms and report median and spread in ms.
+- **Measures.** Take all three on each arm:
+  - step time for C4 and C5;
+  - JFR allocation with the reports' events and settings, as bytes per step by class (`ZZ32`, `RR64`, `Boolean`, tuples, tasks, other);
+  - the boxes left, by allocation site, each site marked "concrete static type" or "`T`".
+- **No counting by instrumentation.** Counters in box constructors change inlining, and so escape analysis.
+- **Values.** The quick checks (7 of 7, both losses) must be bit-identical in every arm and equal to walk's.
+- **Control.** Replace the `RR64` product with a hand-written kernel on `double[]` with `int` indices. This is the most either option can take from the product.
+
+## Probe A: option 2, the code generator
+
+**Slice.** Start with a census that needs no code: classify every number-box allocation site in the existing recordings as concrete or `T`. Then build three steps behind `U`, each timed:
+
+1. Inside one method body, locals and temporaries of static type `ZZ32`, `Boolean` and `RR64` become `int`, `int` and `double`. Built-in operators on them become JVM instructions. Box at every exit: calls, returns, tuples, closures, fields.
+2. Unboxed parameters for the recursion's local functions, which are not overloaded and have no outside callers.
+3. A raw `double` accessor pair on the prototype's store, used where the receiver's static type is an `RR64` array. Label this step separately.
+
+**Left out.** Bodies at `T` (the multiply-add, the element-wise closures), fields, signatures of overloaded functions, variables that `atomic` tracks (kept boxed), and other number types. The number still tells because it measures exactly the part of the step that static types reach. The census gives that part's share, and the boxes left at `T` sites are what option 2 needs a further mechanism for.
+
+**Touches.**
+- Code generator: a type-to-representation table (`Unbox.java`'s case 1 sketches it), two-slot locals, operator emission, boundary boxing.
+- Class loader: nothing.
+- Library: only step 3's accessors.
+- Walk: nothing, unless library source changes in step 3, which walk must then run too.
+
+**Rungs if real** (my estimate, six to eight):
+- the table;
+- `RR64` locals and operators;
+- `ZZ32`, `Boolean` and conditions;
+- unboxed signatures with boxed bridges;
+- static resolution of calls whose arguments are all leaf types;
+- fields (`Unbox.java`'s case 3), with `atomic`;
+- raw array access;
+- an open rung to reach bodies at `T`.
+
+**Risks.**
+- *Dispatch.* P-178 makes static resolution sound at leaf types. Key each instruction to the resolved library declaration, not the operator's name. Every dispatch entry boxes again.
+- *Generics.* Each crossing into `T`, `Any`, a union or a tuple boxes. A body with many crossings can allocate more than before, which is the 17–21 % effect.
+- *`atomic`.* Tracked variables and `var` fields are objects today; unboxed, they need typed slots.
+- *Specification and walk.* I would read the operators' native implementations and the specification on value objects for these:
+  - whether `ZZ32` operators check overflow;
+  - whether anything observes a number's identity;
+  - NaN and −0 in comparisons;
+  - that no multiply-add gets fused.
+
+**Stop early if:**
+- the census puts under about a tenth of hot box bytes at concrete sites (report that as the result);
+- operators are already lowered to dispatch calls before the emitter knows static types (a wall; read the emitter first);
+- a check value moves and the cause is not found in a day;
+- JFR shows no fewer boxes, meaning C2 already removed them.
+
+## Probe B: option 3, the class loader
+
+**Slice.** Two steps behind `S`, keyed on the exact instantiation:
+
+1. In `PrimitiveArray[\RR64, n\]`, `mem` becomes a `double[]`. The boxed `get` and `put` stay as bridges, and raw accessors are added. Alone, this repeats the prototype's losing arm and serves as the control.
+2. In the instantiated `Matrix[\RR64, s0, s1\]`, rewrite only the product's leaf: get, multiply, get, add, put become raw reads, `dmul`, `dadd` and a raw write.
+
+**Left out.** Every other instantiation and number type, the closures, index boxes, `atomic`, and general rewriting (the slice may match the leaf by name). The number still tells because step 2 against step 1 is the gain of layout plus element arithmetic on the 63–65 %. The boxes left show what layout cannot reach.
+
+**Touches.**
+- Class loader: a specialization hook where the stub is, the layout rewrite, and a body rewriter that widens locals to two slots and recomputes frames for classes never on disk.
+- Code generator: nothing.
+- Library: nothing, since the source is unchanged.
+- Walk: untouched.
+
+**Rungs if real** (my estimate, six to eight):
+- a hook keyed on static arguments;
+- array layout with bridges;
+- the rewriter;
+- arithmetic in instantiated bodies;
+- closures over `T`;
+- the other number types;
+- typed element slots for `atomic`;
+- parity tests against walk.
+
+**Risks.**
+- *Generics.* The specialized class must keep every supertype and run-time type descriptor of the plain instance, or dispatch and `cast[\T\]` change. Anything that reaches `mem` directly breaks.
+- *Dispatch.* The loader must prove which declaration a call at `T` reaches before replacing it, which repeats the compiler's knowledge in bytecode. I would read how the emitter compiles an operator at `T`, and what the loader substitutes today.
+- *`atomic`.* The planned element slots take an `Object[]`, and a `double[]` store cannot use them. P-84 forces this under either option, but it lands here first. Read whether the product's `res.put` runs inside a transaction.
+- *Specification.* The same arithmetic questions as probe A.
+
+**Stop early if:**
+- the template's bytecode does not identify the arithmetic without type inference over bytecode (a wall; report it);
+- frames or the verifier are unsolved after two days;
+- a quick check or subtype test fails on the specialized class;
+- with the leaf fix on, the leaf's arithmetic is below the noise floor, so the slice cannot show a gain.
+
+## The team's design
+
+**One design is plausible, not shown.**
+- For it:
+  - `Unbox.java`'s own list spans both layers: case 1 is values in code and case 3, "unboxed fields", is instance layout, each with a JVM representation. Both layers could consult such a table.
+  - The code forces the layers together: the compiler knows types but not `T`'s value, and the loader knows `T`'s value but holds only bytecode.
+- Against: no code calls the file, the stub is empty, and nothing here ties them.
+
+To settle it I would read:
+- both files' history (dates, authors, neighbouring commits, removed callers);
+- the team's notes and papers on generics on the JVM;
+- the loader's present substitution code.
+
+**Probe the combination, and cheaply.** With `U` and `S` on one commit, the combination is the fourth cell of a table and costs one run:
+
+| | `S` off | `S` on |
+|---|---|---|
+| `U` off | base | B |
+| `U` on | A | A+B |
+
+If A+B beats the two gains summed, the seam is real. Only then build the one new part. The code generator marks `T`-typed sites in a template, and the loader expands each marker from the representation table: the JVM instruction for `RR64`, the existing call for a reference type. That replaces probe B's matching by name.
+
+- **From option 2:** the table, the boundary rules, and primitive locals for indices and conditions.
+- **From option 3:** the hook, the layout and the expansion.
+- **Order:** A first, since it is smaller and its census guides B. Then B on the same tree, then the fourth cell, then markers for the product's leaf only.
