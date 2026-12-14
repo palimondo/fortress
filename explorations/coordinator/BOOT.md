@@ -29,7 +29,7 @@
 
 ## Standing items
 
-- Item 660 parked at his word (his use-case and test-case words are on the item); A4 (torn multi-slot) waits with items 504/510 before S3/C7a; A3's twin-test confirmation rides with the first measurement rung's brief.
+- Item 660 parked at his word (his use-case and test-case words are on the item); A4 (torn multi-slot) waits with items 504/510 before S3/C7a; A3's twin-test confirmation rides with the first measurement rung's brief; by F-511's pollution limit and the JVM report's recipe, each counter and its twin run in a JVM of their own, or the comparison is not like with like (the record writer's note of 12-14, from `representation-design/01-table-and-codegen.md` section 7.4).
 - For analysis and the skill writer: the coordinator's claimed-not-done pattern, THREE instances on 12-13/14 (the 660 note; the open-doors writer; the queued pinning programs) — held list, "For analysis". The curator chose Fable 5 as coordinator for the array design; the model check's set-model alarm proposal still waits for his word.
 - Owed, carried from the note of `8672dbb7de` (the whole-rewrite of 09:3x dropped them; restored by his persistence check of ~09:5x): R-343's claim and class; the judge's three held changes of climb batch 40b's landing (F-487, F-58, F-450); the skill-writer points from 40b. Also owed: document 1's one named-limit sentence on sub-word storage (PLAN's parked line beside R-1092 holds the content), foldable into agenda step 2.
 - The held list's older points and the reports of skill changes held for his return stand as the list has them. One such report, never delivered and owed since 12-13: the page of `fortress-repo` changes is at version 29 (`dcf6a8eb77`), change 283 updated and changes 285 to 291 added.
