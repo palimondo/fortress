@@ -1,0 +1,584 @@
+AbstractFunctionalMethodImplementedByComprised	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+AbstractFunctionalMethodOfGenericTrait	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+AbstractMethodCoveredPairs	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+AlsoArmThrowsJoinsCompiled	one-compiler	a2	link,run	nanoTime(): the prelude's answers RR64, the one library's ZZ64 (CompilerBuiltin.fsi:23, FortressLibrary.fsi:2716)
+AnyNativesIntrinsicCompiled	one-compiler	c	link,run	 JavaString
+ApiPostfixExponentOpCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+ApiTraitMethodNotFirstCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+ApiTraitOverloadCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+ApiTraitShadowedNameCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+ArmInLinePedigreeCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+ArrowClauseBindRungG	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+ArrowCoercionFnExprCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+AsIfApiTraitCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+AsIfApiTraitOverrideCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+AsIfCallsCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+AsIfNumberOrderCompiled	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+AsIfPartialCallCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+AsIfPartialDispatchCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+AtomicEndsArmCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+AtomicExprCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+AtomicExprNumeralArms	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+AtomicExprNumeralBody	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+AtomicFieldCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+AtomicNestedReadsKeptCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+AtomicNestedSameBodyCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+AtomicNestedViewCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+AtomicOwnWriteNestedCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+AtomicSharedReadsCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+AtomicThrowRevertsCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+AtomicTopLevelObjectVar	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+AtomicTopLevelVar	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+BlockBindingScopeCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+BlockEndsInTupleOfNumeralCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+CallArgumentsForkCompiled	one-compiler	a2	link,run	nanoTime() at RR64, as above
+CallerOverloadArm	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+CallerOverloadArmCovered	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+CallerParamTwoBoundsClosedTrait	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+CallerParamTwoGroundBoundsClosedTrait	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+CastBindRungG	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+CharAsStringSupplementaryCompiled	one-compiler	a2	link,run	makeCharacter
+CharCodePointOutOfRangeCompiled	one-compiler	a2	link,run	Character
+CharLiteralSupplementaryCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+ChooseHelperCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+ChooseHelperZZ64Compiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+ChooseTableCompiledRungE	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+ChooseZZOutOfRangeCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+CoerceTwoBoundsClosedTrait	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+CoercionAnyOverloadRungC	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+CoercionTieCovered	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled0	one-compiler	c	compile,link,run	 asJavaString
+Compiled1	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled10.Chain	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled100	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled11	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled11.a	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled11.c	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled12.a0	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled12.a1	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled12.b0	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled12.b1	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled12.c1	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled12.inherit	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled12.inherit2	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled12.inheritFunc	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled12.inheritFuncFullyGeneric	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled12.inheritFuncPartiallyGeneric	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled12.invariantInference	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled12.invariantInference2	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled13	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled13a	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled13b	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled14	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled15	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled15a	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled15b	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled15c	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled16	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled16a	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled16b	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled16c	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled16d	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled16e	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled16f	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled17	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled17a	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled17b	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled17c	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled17d	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled17ddd	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled17dddd	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled17ddddd	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled17e	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled17h	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled17i	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled2	one-compiler	b	compile,link,run	imports CompilerSystem
+Compiled2.i	one-compiler	b	compile	imports CompilerSystem
+Compiled2.j	one-compiler	b	compile	imports CompilerSystem
+Compiled2.k	one-compiler	b	compile	imports CompilerSystem
+Compiled2.l	one-compiler	b	compile	imports CompilerSystem
+Compiled2.m	one-compiler	b	compile	imports CompilerSystem
+Compiled2.n	one-compiler	b	compile	imports CompilerSystem
+Compiled2.o	one-compiler	b	compile	imports CompilerSystem
+Compiled2.p	one-compiler	b	compile	imports CompilerSystem
+Compiled260	one-compiler	b	compile,link,run	imports CompilerSystem
+Compiled2PreTest	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled3	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled3.u	one-compiler	a2	compile	+ on two Strings, which the prelude declares
+Compiled3.x	one-compiler	b	typecheck	imports CompilerSystem
+Compiled4	one-compiler	b	compile,link,run	imports CompilerSystem
+Compiled4.a	one-compiler	b	compile	imports CompilerSystem
+Compiled4.b	one-compiler	b	compile	imports CompilerSystem
+Compiled4.c	one-compiler	b	compile	imports CompilerSystem
+Compiled5	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled5.Binding	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled5.Elif	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled5.ar	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled5.ax.A	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled5.e	one-compiler	b	typecheck	imports CompilerSystem
+Compiled5.f	one-compiler	b	compile	imports CompilerSystem
+Compiled5.h	one-compiler	b	compile,link,run	imports CompilerSystem
+Compiled5.j	one-compiler	b	compile	imports CompilerSystem
+Compiled5.seq	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled6	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled6.at	one-compiler	a3	compile	XXX6at.test pins a refusal; the one library refuses at + on a String first
+Compiled6.au	one-compiler	f	compile	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled6.bi	one-compiler	a2	compile	+ on two Strings
+Compiled6.u	one-compiler	b2	typecheck	the prelude's own files, or one imported by name
+Compiled7	one-compiler	b	compile,link,run	imports CompilerSystem
+Compiled7.Comprehensions1	one-compiler	a2	compile,link,run	StringConcatenation, a prelude-only type
+Compiled7.ForLoops	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled7.Print17	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled9	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled9.AsString	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled9.CompiledCoercions	one-compiler	f	build,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled9.DiamondOverriding	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled9.MultipleOverriding	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled9.Overriding	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled9.ParametricFields	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled9.RedundantOverriding	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled9.SimpleOverriding	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled9.SingleInheritanceNotUsed	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+Compiled9.ad.fss	one-compiler	a3	compile	pinned compile_err_equals; the one library's Exception comprises its two kinds, so a direct subtype is refused first
+Compiled9.ae.fss	one-compiler	a3	compile	as Compiled9.ad
+Compiled9.af.fss	one-compiler	a3	compile	as Compiled9.ad
+Compiled9.ag.fss	one-compiler	a3	compile	as Compiled9.ad
+Compiled9.ah	one-compiler	a2	typecheck	GeneratorZZ32
+Compiled90	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+CompilerBuiltin	one-compiler	b2	compile	the prelude's own files, or one imported by name
+CompilerBuiltin.fsi	one-compiler	b2	compile	the prelude's own files, or one imported by name
+CompilerLibrary	one-compiler	b2	compile	the prelude's own files, or one imported by name
+CompilerLibrary.fsi	one-compiler	b2	compile	the prelude's own files, or one imported by name
+ComprisesBetweenTwoClosed	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+ComprisesDottedMethodNarrowedReturn	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+ComprisesFunctionalMethodNarrowedReturn	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+ComprisesGenericSubtrait	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+ComprisesMeetCompiled	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+ComprisesMeetFunctionalMethod	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+ComprisesMeetGenericTrait	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+ComprisesOwnParameterNarrowedReturn	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+ComprisesSelfAbstractFunctionalMethodCall	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+ComprisesSelfListedTypeCompiled	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+ComprisesValueAtConditionalArmRun	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+ComprisesValueAtListedTypeCompiled	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+ComprisesValueFromClosureRun	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+ComprisesWhereMemberCompiled	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+ConcatenateCharSupplementaryCompiled	one-compiler	a2	link,run	makeCharacter
+CondExtendInheritedMember	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+ConditionalParentExclusionChecker	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+ConditionalReductionCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+CoverWiderArm	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+CoverWiderCall	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+CoverageReturnGenericFamily	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+CoverageReturnGood	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+CoverageReturnGoodReversed	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+CoverageReturnInferred	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+CoverageReturnMethodCall	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+CrossComponentCoveredTie	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+CrossComponentDispatch	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+CrossComponentDispatchArity	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+CrossComponentDispatchAssumption	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+CrossComponentDispatchGeneric	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+DefaultRenderRungS	one-compiler	c	link,run	makeStringVector and the prelude's None
+DiamondInheritance1	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+DiamondInheritance2	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+DiamondInheritance3	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+DiamondInheritance4	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+DiamondInheritance5	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+DiamondInheritance6	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+DiamondInheritanceAbstract	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+DispatchGenericTupleArm	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+DispatchMethodArmRungG	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+DispatchRenamedArmRungG	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+DispatchSwappedArmRungG	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+DispatchSymmetricSorted	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+DispatchZZ32ArmRungG	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+DrandomScheduleFreeCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+DuplicateExtendsEntry	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+EmptyDoEnd	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+ExclusionExcludingBoundsBox	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+ExitOutOfAtomicCompiled	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+ExpectedTypeChoice	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+ExpectedTypeChoiceWrittenRungT	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+ExpectedTypeFnChoice	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+ExportAbstractGetterField	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+ExportAbstractMemberBodyless	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+ExportComprisesEllipsisAbstract	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+ExportFieldByGetterRead	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+ExportOperatorMatch	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+ExportPrivateAbstractMember	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+ExportVarRungX	one-compiler	e	link,run	R-343: the exported variable collides with the library's shared (F-496)
+ExtendsAnyIsObject	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+ExtendsClauseSizeArithCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+ExtendsGenericAtAnyCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+ExtendsGenericAtTupleOfAny	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+FieldBesideInheritedGetter	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+FieldInitializerReadsEarlierField	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+FieldTupleBindingCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+FileOpsRaiseCaughtCompiled	one-compiler	c	link,run	 JavaString
+FinallyOnEscape	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+FloatLiteralValuePrint	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+FloatNumeralOneRounding	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+ForbidClauseCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+FunctionExpressionAppliedWhereItStands	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+FunctionalMethodComprisedObject	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+FunctionalMethodCoverSelfSecond	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+FunctionalMethodMeetCoverWithoutSelf	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+FunctionalMethodMeetInheritedFromApi	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+FunctionalMethodMeetNarrowedSelfNotFirst	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+FunctionalMethodMeetSelfSecond	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+FunctionalMethodOverloadSelfLast	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+FunctionalMethodSelfSecondReceiverTested	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+GenericBesidePlainStatic	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+GenericBesidePlainZZ32	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+GenericCoverCall	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+GenericFunctionAsValueCompiled	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+GenericFunctionAsValueSameNameCompiled	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+GenericFunctionalMethodReceiverArgOwnName	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+GenericMethodClosureSelfThroughTrait	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+GenericMethodTupleParameterCompiled	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+GenericReferenceBesideGenericCall	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+GenericTiesDeclaredCompiled	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+GenericTraitExcludesKindEnv	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+GenericTraitFunctionalMethodOverride	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+GenericTraitGenericFunctionalMethod	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+GrainKnobDefaultCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+GroupJoinsOnJvmErrorCompiled	one-compiler	a2	link,run	nanoTime() at RR64, as above
+HelperRaiseMessageCompiled	one-compiler	c	link,run	makeJavaBufferedReader at a String, which the one library binds at FlatString: the prelude's String is its JavaString
+HelperRaiseSingletonCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+ImportExceptByName	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+ImportExceptOverload	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+InferBigOperatorExpectedType	one-compiler	a2	compile,link,run	GeneratorZZ32
+InferBigOperatorSelfBound	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+InferBigOperatorUnwritten	one-compiler	a2	compile,link,run	GeneratorZZ32
+InferBoundMeetsExpectedTrait	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+InferCallArgumentContext	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+InferCallArgumentForms	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+InferCallArgumentGeneric	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+InferCallArgumentKeepsFit	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+InferCallArgumentMultifix	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+InferCallArgumentOverloaded	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+InferCallArgumentWrittenStaticArgs	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+InferCallerTwoBoundsClosedTrait	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+InferCallerTwoGroundBoundsToClosedTrait	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+InferCoercionShapes	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+InferContextKeepsFit	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+InferDependentBound	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+InferLoneBound	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+InferLoneBoundThree	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+InferLoneUnbounded	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+InferLooseJuxtContext	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+InferNumeralTie	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+InferO2Meet	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+InferO2Num	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+InferO2Z64	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+InferOpAnyZW	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+InferRepeatedOperatorContext	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+InferResultOnlyAfterLocalDecl	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+InferResultOnlyAny	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+InferResultOnlyIfWithoutElse	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+InferResultOnlyOverloaded	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+InferResultOnlyTypecaseBranch	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+InferSigmaWhole	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+InferTightJuxtContext	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+InferUnionCoercedArg	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+InheritedAbstractMethodStaticParamSameName	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+InheritedGenericMethodCalledByName	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+InheritedMethodStaticParamSameName	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+IntSemanticsRungB	one-compiler	a1	link,run	R-348's operators: <<< DOTCROSS
+IntegerConversionHelpersCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+IntegrationStats	one-compiler	b	compile,link,run	imports CompilerSystem
+IntersectionApiTraitCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+LabelEvaluationIdentityCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+LabelExitCompiled	one-compiler	a2	link,run	NothingObject
+LiteralDefaultCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+LiteralDefaultResultCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+LiteralFoldCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+LocalFunctionCaptureCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+LocalFunctionGenericContextCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+LocalFunctionValueCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+LocalRevertsInAtomicCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+LocalTupleBindingMixedTypes	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+MethodStaticArgReceiverSameName	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+MethodStaticArgsBoundNamesOther	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+MethodStaticArgsBoundNamesOtherSameName	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+MultipleInheritanceAbstract	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+MutableTopLevelVar	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+MutableTopLevelVarInLoop	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+NN64WrappingNegationHelperCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+NYI.Compiled5.n	one-compiler	b	compile	imports CompilerSystem
+NarrowingBridgeTargetParameterName	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+NatArgRungS	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+NatArithBeyondRun	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+NatArithClass	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+NatArithInferChecker	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+NatArithSize	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+NatBoundDisp	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+NatDispArmChecker	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+NatExcludeOverload	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+NatKnownSizeArm	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+NatLitArgChecker	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+NatOpenRun	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+NatOverrideChecker	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+NatRtBigSize	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+NatRtCaseGen	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+NatRtClosure	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+NatRtDisp	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+NatRtDispSize	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+NatRtDispTrait	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+NatRtDot	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+NatRtExtLit	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+NatRtExtends1	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+NatRtExtends2	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+NatRtGetter	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+NatRtMethBoth	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+NatRtMethSym	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+NatRtOver	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+NatRtTask	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+NatRtUnbox	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+NatRtVec	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+NatValueZZ32Compiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+NatZeroArm	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+NativeHelperBindingCompiled	one-compiler	c	link,run	 JavaString
+NativeHelperFamilyAsFloatCompiled	one-compiler	c	link,run	 JavaString
+NativeHelperFamilyCharCompiled	one-compiler	c	link,run	 JavaString
+NativeHelperFamilyDivisorsCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+NativeHelperFamilyFloatBitsCompiled	one-compiler	c	link,run	 JavaString
+NativeHelperFamilyFloatCompiled	one-compiler	c	link,run	 JavaString
+NativeHelperFamilyFloatMixedCompiled	one-compiler	c	link,run	 JavaString
+NativeHelperFamilyIntegersCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+NativeHelperFamilyNN32Compiled	one-compiler	c	link,run	 JavaString
+NativeHelperFamilyNN64Compiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+NativeHelperFamilyRR32Compiled	one-compiler	c	link,run	 JavaString
+NativeHelperFamilyReaderCompiled	one-compiler	c	link,run	 JavaString
+NativeHelperFamilyRemainderCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+NativeHelperFamilyShiftPowerCompiled	one-compiler	c	link,run	 JavaString
+NativeHelperFamilySmallCompiled	one-compiler	c	link,run	 JavaString
+NativeHelperFamilyStringCompiled	one-compiler	c	link,run	 JavaString
+NativeHelperFamilyUnsignedCompiled	one-compiler	c	link,run	 JavaString
+NativeHelperFamilyWriterCompiled	one-compiler	c	link,run	 JavaString
+NativeHelperPrivateUnmappedCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+NativeHelperProgramArgsCompiled	one-compiler	c	link,run	 JavaString
+NativeHelperProgramArgsPassedCompiled	one-compiler	c	link,run	 JavaString
+NativeHelperTransferCompiled	one-compiler	c	link,run	 JavaString
+NegativeNumeralOwnType	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+NestedAtomicAbortCompiled	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+NestedTryInnerCatch	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+NumberObjectsCompiled	one-compiler	a2	link,run	k.asRR64(): a getter called with parentheses; the prelude declares a method
+NumeralAcrossComponent	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+NumeralBeyondWidthMax	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+NumeralCoercionBodyCompiled	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+NumeralCoercionGenericTypeCompiled	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+NumeralCoercionOnceCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+NumeralCoercionRaisesCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+NumeralCoercionSpawnCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+NumeralCoercionSpawnImported	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+NumeralDivByZeroCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+NumeralEndsBlockAfterDeclarationCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+NumeralEndsUntypedBlockCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+NumeralEndsUntypedTryCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+NumeralEqualsNumberCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+NumeralGenericPlaceCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+NumeralMinusOnceCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+NumeralMostSpecificCompiled	one-compiler	d	run	x^3 = x (x x) for x = 1.3: the one library's ^ is Math.pow's 2.197, the product 2.1970000000000005; walk answers as the compiled one library
+NumeralNaturalAtFloatCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+NumeralNotEqualsFloatCompiled	one-compiler	a4	compile	the XXX compile now succeeds: its pinned refusal is gone
+NumeralPrintRungR	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+NumeralStaticDesignCompiled	one-compiler	a2	link,run	String.substring, the prelude's String method (CompilerBuiltin.fsi:42)
+NumeralTieDefaultCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+NumeralTryAfterDeclarationCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+NumeralTupleBranchesUntypedCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+NumeralTypecaseSelector	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+ObjectFieldWithoutType	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+OmittedMethodReturnTypeFromApi	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+OmittedReturnTypeFromApi	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+OperatorPrefixInfixImport	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+OprParamOnlyObjectCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+OverloadBoundNamesForced	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+OverloadGenericAgreeByPosition	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+OverloadGenericBesidePlain	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+OverloadGenericObjectTwoParams	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+OverloadReturnObjectDomain	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+OverloadThroughLaterSupertrait	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+OverloadThroughLaterSupertraitGeneric	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+OverloadTwoBoundsClosedFamily	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+OverloadTwoBoundsClosedTrait	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+OverloadTwoBoundsClosedTraitExclusion	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+OverloadZZ32BesideUserTraitCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+OverloadedFnValue	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+OverloadedMethodTupleParameterCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+OverrideBridgeInheritedTarget	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+OverrideBridgesCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+OverrideModifierCodeGeneration	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+OwnDeclarationBridgeParameterName	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+PartialOrderCandidatesCompiled	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+PostfixOperatorTupleOperandCompiled	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+RadixPointLeadingZerosCompiled	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+RecursiveApiTest3c	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+ReturnRuleTwoBoundsClosedTrait	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+ReturnRuleTwoGroundBoundsClosedTrait	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+RuntimeOwnOperationsCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+SelfTypeArmRun	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+SelfTypeFromClosureRun	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+SelfTypeParameterReceiverRun	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+SelfTypeReturnSelfAtTraitRun	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+SelfTypeReturnSelfRun	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+SelfTypedGetterNarrowedReturn	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+SelfTypedMethodNarrowedReturn	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+SingleInheritance	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+SingleInheritanceAbstract	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+SingletonImportAndUse	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+SizeAsValueOverflowCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+StrictEquivalenceRuleCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+StringLiteralIdentityCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+SubscriptThenSuperscriptCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+SumSignAccumulatorCompiled	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+SuperscriptAfterDottedAccessCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+SuperscriptAfterParenthesisedCallCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+TaskArmLocalSlot	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+TestModifierCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+TieAmongMostSpecificCompiled	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+TopLevelTupleBindingCompiled	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+TopLevelVarByAssignImport	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+TraitBridgesWrittenOnce	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+TraitMethodDiamondRedeclaredCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+TraitMethodDiamondRedeclaredGenericCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+TraitOwnMethodBesideInheritedCompiled	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+TraitTableApiTraitCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+TreapAndTest	one-compiler	d	run	R-76: the prelude's string juxtaposition inserts spaces, and the test pins them
+TryCompareCoerceRungE	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+TryFinallyNoCatch	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+TryFinallyValueCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+TryInArmRungG	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+TupleAssignRightSideFirstCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+TupleBridgeThroughLaterSupertrait	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+TupleIndexMethodCompiled	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+TupleLocalVarCompiled	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+TupleNamedComponentGenericParam	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+TupleStaticArgDispatchCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+TupleVarFieldCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+TypeBoundDisp	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+TypeVariableReceiverGenericMethod	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+TypecaseBindRungG	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+TypecaseBinderMethodCall	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+TypecaseBodyCoerceRungG	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+TypecaseGenericArmsCompiled	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+TypecaseNarrowsVariable	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+TypecaseNestedPatternNameCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+TypecaseSelectorNumeralBesideValue	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+TypecaseTupleNamesCompiled	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+TypecaseTypeParamArmCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+TypecaseUnrelatedClauseMembers	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+TypecaseUnrelatedClauseRuns	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+UnsignedLongToStringHelperCompiled	one-compiler	c	link,run	 JavaString
+UnsignedPrintingCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+VarFieldAssignedSubtypeRun	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+VarFieldCapturedCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+WhereBoundBesideUnboundedCompiled	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+WhereBoundFunctionCompiled	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+WhereBoundMethodCompiled	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+WhereBoundObjectCompiled	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+WhereBoundTraitMethodCompiled	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+WitnessIdentityRungG	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+WriterCharSupplementaryCompiled	one-compiler	c	link,run	 JavaString
+XXXArrowCoercionThunk	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+XXXAtomicBlockLaterArgument	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+XXXBoolStaticArgRun	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+XXXBoxDotSpellingsRungW	one-compiler	a1	link,run	R-348's operators: ⊞
+XXXCharacterBeforeStringConcatenationCompiled	one-compiler	a2	compile	Character
+XXXComprisesValueAtTypecaseArmRun	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+XXXCrossComponentDispatchGenericReach	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+XXXCrossComponentDispatchMethod	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+XXXCrossComponentDispatchTupleParam	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+XXXDispatchGenericArgumentsOfTwoTypes	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+XXXDottedStaticArgsPlainBesideGenericCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+XXXFortToStringRungS	one-compiler	a4	run	the XXX run now reaches its end: its pinned failure is gone
+XXXFunctionalMethodValueGenericTraitCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+XXXGenericBoundsMeet	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+XXXGenericFunctionalMethodSelfSecond	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+XXXGenericInstanceUnfixed	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+XXXGenericMethodNarrowedBySubtrait	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+XXXGenericOperatorTupleOperandCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+XXXGenericPositionalBox	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+XXXGenericPositionalFixed	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+XXXIfGeneratorClause	one-compiler	a4	compile	the XXX compile now succeeds: its pinned refusal is gone
+XXXIllFormedTypeAtDeclarationOnce	one-compiler	a3	compile	pinned text; the one library reports the ill-formed type three times
+XXXInferPromoteNN32	one-compiler	a4	run	the XXX run now reaches its end: its pinned failure is gone
+XXXInheritedGenericBesidePlainMethod	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+XXXIntegerPowerContractCompiled	one-compiler	a4	run	the XXX run now reaches its end: its pinned failure is gone
+XXXIntersectionClosureResult	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+XXXJuxtConcatRungS	one-compiler	a4	run	the XXX run now reaches its end: its pinned failure is gone
+XXXMaxNN32IntoZZ64RungM	one-compiler	a4	run	the XXX run now reaches its end: its pinned failure is gone
+XXXNNGcdLcmRungP	one-compiler	a4	compile	the XXX compile now succeeds: its pinned refusal is gone
+XXXNNShiftRungP	one-compiler	a4	compile	the XXX compile now succeeds: its pinned refusal is gone
+XXXNatExtendsTwice	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+XXXNativeHelperLocalFunctionCompiled	one-compiler	a4	compile	the XXX compile now succeeds: its pinned refusal is gone
+XXXNativeHelperMisfitCompiled	one-compiler	f	compile	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+XXXNativeHelperOutsidePackageCompiled	one-compiler	a4	compile	the XXX compile now succeeds: its pinned refusal is gone
+XXXNativeHelperOverloadedNN32Compiled	one-compiler	c	compile	 JavaString
+XXXNativeHelperOwnCharCompiled	one-compiler	a2	compile	the program's own Char collides with FortressBuiltin.Char
+XXXNativeHelperOwnUnsignedLongCompiled	one-compiler	f	compile	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+XXXNativeHelperVarargsCompiled	one-compiler	a4	compile	the XXX compile now succeeds: its pinned refusal is gone
+XXXNumeralCoercionNumberAtCallCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+XXXNumeralCoercionNumberRangeImported	one-compiler	f	link	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+XXXNumeralEqualsRR32Compiled	one-compiler	a4	compile	the XXX compile now succeeds: its pinned refusal is gone
+XXXOverloadExistentialMeet	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+XXXOverloadTwoGenericBare	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+XXXOverloadedFnValueCaptured	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+XXXPairCallAtAnyCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+XXXPowNN32CompiledRungE	one-compiler	a4	run	the XXX run now reaches its end: its pinned failure is gone
+XXXPowNN64CompiledRungE	one-compiler	a4	run	the XXX run now reaches its end: its pinned failure is gone
+XXXPowZZ32CompiledRungE	one-compiler	a4	run	the XXX run now reaches its end: its pinned failure is gone
+XXXRangeEqRungJ	one-compiler	a4	run	the XXX run now reaches its end: its pinned failure is gone
+XXXRangeInRungJ	one-compiler	a4	run	the XXX run now reaches its end: its pinned failure is gone
+XXXSeqHashBoundsRungO	one-compiler	a4	run	the XXX run now reaches its end: its pinned failure is gone
+XXXSeqMidpointRungO	one-compiler	a4	run	the XXX run now reaches its end: its pinned failure is gone
+XXXShiftDeclRungI	one-compiler	a4	compile	the XXX compile now succeeds: its pinned refusal is gone
+XXXStaticArgsPlainBesideGenericCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+XXXStridedRangeRungT	one-compiler	e	compile	R-661: a strided range is a Range[\ZZ32\], no generator; the test pins R-514's prelude text
+XXXTryOperandRungE	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+XXXTypecaseClauseNameAboveSelector	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+XXXUnionReturnRungS	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+XXXVarargsBodyIterates	one-compiler	a4	compile	the XXX compile now succeeds: its pinned refusal is gone
+XXXVarargsCodeGeneration	one-compiler	a4	compile	the XXX compile now succeeds: its pinned refusal is gone
+XXXVarargsContractUse	one-compiler	e	compile	R-701: a function with a contract; the code generator refuses it once the one library's ImmutableArray lets the checker through
+XXXVarargsFunctionExpressionUse	one-compiler	a4	compile	the XXX compile now succeeds: its pinned refusal is gone
+XXXVarargsMethodCodeGeneration	one-compiler	a4	compile	the XXX compile now succeeds: its pinned refusal is gone
+XXXVarargsParamNotItsElement	one-compiler	a3	compile	pinned R-604's text; the one library declares ImmutableArray, and the body's type is refused instead
+XXXVecCtorLoad	one-compiler	c	link,run	 ZZ32Vector
+XXXWhereVariableCallCompiled	one-compiler	f	link,run	R-1299: failed only in the whole track's JVM, after a failed Java-import link; passes in a rerun
+XXXWhileGeneratorClause	one-compiler	a3	compile	pinned text; the one library stops at the prelude's NothingObject spelling first
+XXXZZNarrowRungP	one-compiler	a4	compile	the XXX compile now succeeds: its pinned refusal is gone
+patternMatching1	one-compiler	a2	disambiguate	the program's own CastError collides with the one library's
+AssertRung4	one-library	a2	link,run	Character
+AverageTest	one-library	a2	compile,link,run	floorAverage
+ComparisonTest1	one-library	a2	link,run	SQCAP on Comparison, the prelude's (CompilerBuiltin.fsi:671); the one library and the specification have LEXICO
+ComparisonTest2	one-library	d	run	L CMP U: the prelude's CMP on Comparison answers L, the one library's another value
+Integer3	one-library	a1	compile,link,run	R-348's operators: BOXCROSS BOXDOT DOTCROSS ⊞ ⊟
+Integer4	one-library	a1	compile,link,run	R-348's operators: BOXCROSS BOXDOT DOTCROSS ⊞ ⊟
+IntegralOpsRungN	one-library	a2	link,run	<< and >> on integers, the prelude's shifts; the one library's are LSHIFT and RSHIFT
+LineConcatRung5	one-library	a2	link,run	makeCharacter
+MaybeRungM	one-library	a2	link,run	NothingObject
+MaybeTest9	one-library	a2	compile,link,run	objects extend Equality without =, which the prelude's CompilerAlgebra gives; the one library's is abstract (FortressLibrary.fsi:74)
+RR64FunctionsRungF	one-library	e	link,run	R-1000: the one library's RR64 declares round only in its component
+ShiftTest	one-library	a2	compile,link,run	<<<, the prelude-only rotate
+ShiftTest2	one-library	a1	compile,link,run	R-348's operators: BOXCROSS
+XXXRR32EqualityRungV	one-library	a4	run	the XXX run's pinned failure (a StackOverflowError under the prelude) is gone
+Char3	one-other	a2	compile,link,run	javaDigit
+GenMet0	one-other	d	run	R-76: the prelude's string juxtaposition inserts a space, and the test pins 'b cat'
+GenMet1	one-other	d	run	R-76: the prelude's string juxtaposition inserts a space, and the test pins 'b cat'
+GenMet2	one-other	d	run	R-76: the prelude's string juxtaposition inserts a space, and the test pins 'b cat'
+GenMet3	one-other	d	run	R-76: the prelude's string juxtaposition inserts a space, and the test pins 'b cat'
+GenMet4	one-other	d	run	R-76: the prelude's string juxtaposition inserts a space, and the test pins 'b cat'
+GenMet5	one-other	d	run	R-76: the prelude's string juxtaposition inserts a space, and the test pins 'b cat'
+GenMet6	one-other	d	run	R-76: the prelude's string juxtaposition inserts a space, and the test pins 'b cat'
+GenMet8	one-other	d	run	R-76: the prelude's string juxtaposition inserts a space, and the test pins 'b cat'
+GenMet9	one-other	d	run	R-76: the prelude's string juxtaposition inserts a space, and the test pins 'b cat'
+MaybeTest16	one-other	b2	link,run	the prelude's own files, or one imported by name
+SimpleOverload	one-other	c	compile,link,run	 asJavaString
+SimpleOverload2	one-other	c	compile,link,run	 asJavaString
+SimpleOverload3	one-other	c	compile,link,run	 asJavaString
+SimpleOverload4	one-other	c	compile,link,run	 asJavaString
+SimpleOverload5	one-other	c	compile,link,run	 asJavaString
+SimpleOverload6	one-other	c	compile,link,run	 asJavaString
+SimpleOverload7	one-other	c	compile,link,run	 asJavaString
