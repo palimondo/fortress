@@ -18803,3 +18803,29 @@ pointers to F-352 rewritten to F-396 in: P-33
 ### F-520
 
 2026-12-13 23:38Z · added · from `explorations/perf-probes/readbit-cost/REPORT.md`, "For FACTS" · commit `acd40089d` · by record writer: the read-bit probe's hand-over, in the form of F-11's Java models
+
+### F-521
+
+2026-12-14 08:10Z · added · from `explorations/reviews/valhalla-state-2026-12-14.md`, "5. What the tree's class files are today (measured)" · from `explorations/reviews/valhalla-state-2026-12-14.md`, "For FACTS" · commit `9de2f31db` · by record writer: the version-50 fallback fact; its defect filed as R-1477
+
+### F-290
+
+2026-12-14 08:10Z · rewritten · from `explorations/perf-probes/switchover-inventory/REPORT.md`, "1. The library under the checker, re-measured by F-290's method" · from `explorations/perf-probes/switchover-inventory/REPORT.md`, "For FACTS" · commit `fed68d9ed` · by record writer: re-measured on b8fccfd90d by the same driver; the climb batch 22 counts kept as the comparison; hand-overs 1 to 4 folded in; rows R-1479, R-1480, R-1481 filed
+
+- F-290 **The compiled checker finds errors in the library's components and apis that the distance does not check.** Measured once on climb batch 22's code, with the distance stage's driver over the components outside the twelve that the distance then checked, without the compiler's three files and `GeneratorLibrary`, and with an api counted only up to its first failing stage: 624 component errors in 30 of the library's 40 other components, at least 92 api errors in 10 apis, and 25 crashes. `Avl.fss`, a program kept in the library, stops at name binding on both paths (R-830) and is not among the 40. MicroGPT's imports, each checked alone on that code: `System` 2 and `FortressAst` 1. On `832f7d0d91`, by the same driver, `System` reads no error (F-321, the checker reads a binding's whole helper class). `File` and `FileSupport` read no error (F-475, a program that imports `File` compiles). None of `System`, `File` and `FileSupport` is among the distance's fourteen components. Two of the 40, `CovariantCollection` (12 errors, 2 crashes) and `OneShotFlag` (1), are among the fourteen since climb batch 22c, at 0 there (F-288). No test checks it. Detail: `compile-ladder/plan-31/probes/model-closure-check.md`, "1. The counts"; `reviews/phase3-exit/zero-audit.md`, "A.2 Scope"; `compile-ladder/rung-system-natives/REPORT.md`, "The checker over System"; `reviews/batch-28-review.md`, section 6.
+
+### F-522
+
+2026-12-14 08:10Z · added · from `explorations/perf-probes/switchover-inventory/REPORT.md`, "2. The compiled tests' exposure to the prelude, by grep" · commit `fed68d9ed` · by record writer: hand-over 5 of the switch-over inventory
+
+### F-97
+
+2026-12-14 08:10Z · rewritten · from `explorations/perf-probes/switchover-inventory/REPORT.md`, "2. The compiled tests' exposure to the prelude, by grep" · commit `fed68d9ed` · by record writer: hand-over 6: step 7 runs 110 of its 408 programs under the prelude only
+
+- F-97 **The gate's step 7 runs the interpreter's suite on the compiled path, each program judged by its own verdict, never against an earlier run.** That is P-103's rule: the suite's verdict is the check. It runs each program of `compile-ladder/gate/suite-compiled.tsv` under its library, and tries under both libraries each program of `ProjectFortress/tests/` that the batch added or changed; a listed program that fails is red unless a rung declared it leaving the list (`expectedMoves`), and a tried one that passes joins it. MicroGPT's eighteen components are not compiled in step 7: at climb batch 35b's gate, the last that measured them, all 18 stopped at the disambiguate phase under the prelude, each at a type that the prelude does not declare, as 'Array is undefined.' (`compile-ladder/climb-batch-35b/gate/ladder/microgpt-phase.md`). Read in the tool. Detail: `coordinator/tools/suite-compiled/README.md`.
+
+### F-293
+
+2026-12-14 08:10Z · rewritten · from `explorations/perf-probes/switchover-inventory/REPORT.md`, "2. The compiled tests' exposure to the prelude, by grep" · commit `fed68d9ed` · by record writer: hand-over 5 refines the count: 28 by a raw grep, 27 live
+
+- F-293 **`CompilerSystem` is a fourth file of the compiler's library, outside its prelude, and compiled tests import it by name.** `Library/CompilerSystem.fsi` and `.fss` are the compiled path's own `System` api (`args`, `getProperty`), and `CompilerSystem.fss` imports `systemOps`' `getArgs` and `getProperty`. No program imports it by default: the compiled path's default imports are the prelude's three files and `AnyType` (`WellKnownNames.useCompilerLibraries`), or the one library's under its selection (F-381). 27 programs of `compiler_tests/` and one of `other_compiler_tests/` import it. It goes with the prelude at the switch-over, and its 28 programs take the one library's `System`: it builds P-37, the one library, which the curator meant for the whole second library (`reviews/review-queue-triage-2026-12-08.md`, "Settled, landed right"); until then nothing deletes it. Read in the tree. Detail: `reviews/phase3-exit/zero-audit.md`, "A.2 Scope".

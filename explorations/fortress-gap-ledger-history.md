@@ -22745,3 +22745,15 @@ rewritten
 note added
 
 | 1467 | under walk, a top-level call that writes a static argument outside the bound of the generic function's one declaration runs it: `g[\Boolean\](true)` for `g[\T extends String\](x: T): T` gives `true`, where walk refuses the dotted form, 'a bound is not met', and the compiled checker refuses it | NEGATIVE-VERIFIED | implementation gap (walk) | `Specification-1.0-frozen/appendices/calculi/basic/static.tex:190-201`, "Static Semantics" (rule T-Invk, the premise at `:195`) | `ProjectFortress/tests/XXXStaticArgBoundTopLevelWalk.fss` | climb batch 41 rung C | siblings: R-470. Walk reads the bounds of a written argument at a top-level call only between instances of equal domain (`OverloadedFunction.Factory.make`, `boundsHold`). Its test is green while walk loads and runs it ('loaded and ran, not refused at load'), and was red with the call made the dotted `Q.n[\Boolean\](true)`: 'No matches for instantiation of method n[\T extends FortressLibrary.String\](x:T):T ... a bound is not met'. |
+
+### Row 1479
+
+rewritten
+
+| 1479 | the compiled checker's check that no intermediate node is left after the type check dies with `ClassCastException` where it finds one, in place of its 'Result of typechecking still contains intermediate nodes' report | NEGATIVE-VERIFIED | implementation gap (checker) | silent | none | switch-over inventory probe | At b8fccfd90d, `FORTRESS_LIBRARY=one fortress compile Library/SetClosure.fss`: 'class scala.runtime.BoxedUnit cannot be cast to class com.sun.fortress.nodes.Expr' at `STypesUtil.assertAfterTypeChecking` (`ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala:2523-2535`): its walker's `walk` answers `()` (the assignment `result = true`) for the node it finds, and the walker puts that value in the parent's place. The distance stage's driver prints it as a crash of the stage `leftover`. Run: `explorations/perf-probes/switchover-inventory/REPORT.md`, "Defects". |
+
+### Row 1096
+
+rewritten
+
+| 1096 | the compiled checker's overloading stage crashes on three components of the one library that no stage checks: `Format` and `Generator2` with `OptionUnwrapException`, `PureList` with `NoSuchElementException: None.get` in `AbstractMethodChecker.domainApart` | NEGATIVE-BOUNDED | implementation gap (checker) | silent | none | climb batch 34 rung G | `explorations/coordinator/tools/distance/run.sh` with its components the library's 40 others, at 721bd2b25b: '@@SC CRASH component Format overloading edu.rice.cs.plt.tuple.OptionUnwrapException'. Format's in `toFunctionArrows` (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala:129`), Generator2's in `toMethodArrows` (`:215`) from the per-provider check (`:416`), PureList's at `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/AbstractMethodChecker.scala:189`. No frame is in code that 0579b62a7f changed; the run was not made on the base build. The crash hides the component's later checks. |
