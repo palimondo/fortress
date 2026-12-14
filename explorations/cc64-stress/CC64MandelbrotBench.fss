@@ -1,4 +1,4 @@
-(* The benchmark of the arithmetic form of the CC64 stress test (P-192), sized for the compiled path: the escape count of CC64Mandelbrot.fss over a 512 x 256 grid of [-2,2) x [-2,2) with a cap of 256 (3,610,246 orbit steps a sweep), timed pass after pass (a pass being one or 16 sweeps of the grid) so that the JIT settles. Each counter runs for a time budget (at least minPasses passes, at most maxPasses); every sweep asserts the pinned total, so the walk run, which gets only minPasses, is a check of the same code. *)
+(* The benchmark of the arithmetic form of the CC64 stress test (P-192), sized for the compiled path: the escape count of CC64Mandelbrot.fss over a 512 x 256 grid of [-2,2) x [-2,2) with a cap of 256 (3,610,246 orbit steps a sweep), timed pass after pass (a pass being one or 16 sweeps of the grid) so that the JIT settles. Each timed sweep prints one line, `<label> sweep <i>: <us> us at <nanoTime at the sweep's end>`, its time excluding the printing of the line before; the pass lines stay. Each counter runs for a time budget (at least minPasses passes, at most maxPasses); every sweep asserts the pinned total, so the walk run, which gets only minPasses, is a check of the same code. *)
 component CC64MandelbrotBench
 export Executable
 
@@ -84,9 +84,13 @@ run(): () = do
   t0 = nanoTime()
   while (passes < minPasses) OR ((elapsed < budgetNs) AND (passes < maxPasses)) do
     a0 = nanoTime()
+    var s0: ZZ64 := a0
     for sw <- seq(0#sweeps) do
       t = imperativePass()
       assert(t = pinnedTotal, "imperative sweep total is " || t)
+      s1 = nanoTime()
+      println("imperative sweep " || (passes sweeps + sw) || ": " || ((s1 - s0) DIV 1000) || " us at " || s1)
+      s0 := nanoTime()
     end
     a1 = nanoTime()
     println("imperative pass " || passes || ": " || ((a1 - a0) DIV 1000) || " us")
@@ -99,9 +103,13 @@ run(): () = do
   f0 = nanoTime()
   while (passes < minPasses) OR ((elapsed < budgetNs) AND (passes < maxPasses)) do
     a0 = nanoTime()
+    var s0: ZZ64 := a0
     for sw <- seq(0#sweeps) do
       t = functionalPass()
       assert(t = pinnedTotal, "functional sweep total is " || t)
+      s1 = nanoTime()
+      println("functional sweep " || (passes sweeps + sw) || ": " || ((s1 - s0) DIV 1000) || " us at " || s1)
+      s0 := nanoTime()
     end
     a1 = nanoTime()
     println("functional pass " || passes || ": " || ((a1 - a0) DIV 1000) || " us")

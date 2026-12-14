@@ -1,4 +1,4 @@
-(* The benchmark of the stored form of the CC64 stress test (P-192), sized for the compiled path: each sweep builds the 512 x 256 grid of c into an array2 of CC64, writes the escape counts (cap 256) and the final z's into two more arrays, and reads the total and spot cells back, timed pass after pass (a pass being one or 16 sweeps) so that the JIT settles. The passes run for a time budget (at least minPasses, at most maxPasses); every sweep asserts the pinned total and the spot cells, so the walk run, which gets only minPasses, is a check of the same code. *)
+(* The benchmark of the stored form of the CC64 stress test (P-192), sized for the compiled path: each sweep builds the 512 x 256 grid of c into an array2 of CC64, writes the escape counts (cap 256) and the final z's into two more arrays, and reads the total and spot cells back, timed pass after pass (a pass being one or 16 sweeps) so that the JIT settles. Each timed sweep prints one line, `<label> sweep <i>: <us> us at <nanoTime at the sweep's end>`, its time excluding the printing of the line before; the pass lines stay. The passes run for a time budget (at least minPasses, at most maxPasses); every sweep asserts the pinned total and the spot cells, so the walk run, which gets only minPasses, is a check of the same code. *)
 component CC64MandelbrotStoredBench
 export Executable
 
@@ -69,9 +69,13 @@ run(): () = do
   t0 = nanoTime()
   while (passes < minPasses) OR ((elapsed < budgetNs) AND (passes < maxPasses)) do
     a0 = nanoTime()
+    var s0: ZZ64 := a0
     for sw <- seq(0#sweeps) do
       t = storedPass()
       assert(t = pinnedTotal, "stored sweep total is " || t)
+      s1 = nanoTime()
+      println("stored sweep " || (passes sweeps + sw) || ": " || ((s1 - s0) DIV 1000) || " us at " || s1)
+      s0 := nanoTime()
     end
     a1 = nanoTime()
     println("stored pass " || passes || ": " || ((a1 - a0) DIV 1000) || " us")

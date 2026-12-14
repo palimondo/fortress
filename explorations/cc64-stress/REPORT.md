@@ -10,7 +10,8 @@ The curator's criterion of 2026-12-13 (P-192): the array and representation work
 |---|---|
 | `CC64Mandelbrot.fss` | The arithmetic form. Adapted from `explorations/mandelbrot_swifty.fss`: `value object CC64` with `+`, `TIMES` and a getter `norm2`, an imperative orbit (`while`) and a functional one (tail recursion), over a 64 x 32 grid of [-2,2) x [-2,2), cap 64 iterations. No CC64 is stored in an array. |
 | `CC64MandelbrotStored.fss` | The stored form. The same CC64 and orbit; the grid of `c`, the escape counts and the final `z` written into library arrays by three factories, `array2[\CC64,32,64\]()`, `array1[\CC64,2048\]()` (row-major) and the plain `array[\CC64\](h, w)`, and every checksum read back from them. |
-| `CC64MandelbrotBench.fss`, `CC64MandelbrotStoredBench.fss` | The two forms at benchmark size for the compiled path: section 6. |
+| `CC64MandelbrotBench.fss`, `CC64MandelbrotStoredBench.fss` | The two forms at benchmark size for the compiled path, with one stamped line a sweep: sections 6 and 7. |
+| `../perf-probes/bench-stats.py` | The distribution statistics of benchmark samples, per process and across processes: section 7. |
 | `probes/VectorBare.fss`, `VectorNumber.fss`, `VectorRing.fss`, `VectorNumberRing.fss`, `MatrixBare.fss` | What `vector`/`matrix` (the sized `Vector`/`Matrix`) ask of CC64: CC64 extending nothing, `Number` alone, `MultiplicativeRing[\CC64\]` alone, both. Each builds a `vector[\CC64,4\]()` and a `matrix[\CC64,2,2\]()`, writes and reads elements, then calls the library's `v + v`. |
 
 The expected values come from a Python reference that repeats the same IEEE operations in the same order (`(z TIMES z) + c`, `c = (-2.0 + k dx, -2.0 + r dy)`, `dx = 1/16`, `dy = 1/8`, both exact).
@@ -156,6 +157,8 @@ The compiled reps still fall from rep to rep (HotSpot has not settled in five pa
 
 ## 6. The benchmark forms and the steady boxed baseline
 
+(Its medians are superseded as the statistic by the diagnosis that section 7 cites; the per-sweep lines of section 7 are the sample unit from now on.)
+
 This section replaces section 5's table as the boxed baseline that the unboxing work is measured against. Section 5 stays as the first rough cut: its grid was a toy, and its five passes of a few ms never left the JIT's warm-up.
 
 ### What was built
@@ -218,6 +221,78 @@ The table gives the median of the passes from pass 5 on, from compiled runs 2 an
 
 For the walk check, a sweep takes about 28 s (arithmetic) and 37 s (stored), roughly 500 and 370 times the compiled sweep. Walk's time does not matter (P-29).
 
+## 7. Per-sweep instrumentation, the statistics script, and `_JAVA_OPTIONS`
+
+`explorations/reviews/swift-benchmarking-method-2026-12-14.md`, section 7, diagnoses section 6's scatter.
+- The 16-sweep pass is the wrong sample unit: successive passes are serially correlated, with lag-1 from +0.41 to +0.62.
+- The pooled median is the wrong statistic.
+- Two runs are too few.
+
+So **section 6's medians are superseded as the statistic.** Restating that baseline as per-run p10 and minimum, from the data already taken, is the review's proposal 1 and a task for a record worker; it is not done here. This section adds the review's proposals 2 and 3. No timing was taken, because the machine is busy with other work.
+
+### Per-sweep stamps (proposal 2)
+
+Each timed sweep of `CC64MandelbrotBench.fss` (both counters) and `CC64MandelbrotStoredBench.fss` now prints one line:
+
+    <label> sweep <i>: <us> us at <ns>
+
+- `<label>` is `imperative`, `functional` or `stored`.
+- `<i>` counts the timed sweeps of the phase from 0, as passes × sweeps + sw.
+- `<us>` is the sweep's time, from `nanoTime()` before the sweep to `nanoTime()` after it and after its assert. The `println` of the line before is excluded: `s0` is reset after printing.
+- `<ns>` is the `nanoTime()` stamp at the sweep's end, as a `ZZ64`.
+
+The pass lines, the budget and the walk check are unchanged. The pass time now includes the 16 `println`s.
+
+A run with a 1 ns budget and one pass, from a scratch copy (not a timing), printed:
+
+    imperative sweep 0: 285405 us at 5066002486542
+    imperative sweep 1: 65940 us at 5066068676519
+    ...
+    imperative pass 0: 1969541 us
+    stored sweep 0: 182849 us at 5089396112068
+
+Both files compile with `FORTRESS_LIBRARY=one` (exit 0).
+
+### `explorations/perf-probes/bench-stats.py` (proposal 3)
+
+The script reads one file per process, of lines of the form `<label> (pass|sweep|step) <i>: <us> us [at <ns>]`, or, with `--appendix`, the review's Appendix A series.
+- Warm-up: it drops 5 passes, or 50 sweeps or steps (`--warmup N` overrides).
+- Per process and series, it prints n, min, p05, p10, q1, median, q3, p90 and max (R-1 quantiles), the count above Q3 + 1.5 IQR, lag-1, n_eff and the delta-encoded ventiles.
+- Across processes, it prints the median and the range of the per-process p10.
+
+Its first test is Appendix A:
+
+    $ python3 explorations/perf-probes/bench-stats.py --appendix explorations/reviews/swift-benchmarking-method-2026-12-14.md
+    run 2 | while pass (dropped 5): n 39, min 760.0, p05 772.0, p10 775.0, q1 794.0, median 877.0, q3 978.0, p90 1059.0, max 1179.0 ms; above Q3+1.5IQR 0; lag-1 +0.60, n_eff 9.9
+    run 1 | while sweep (dropped 50): n 273, min 50.6, p05 53.1, p10 54.3, q1 56.4, median 61.1, q3 63.6, p90 66.4, max 83.3 ms; above Q3+1.5IQR 6; lag-1 +0.62, n_eff 64.7
+        ventiles, delta-encoded (ms): 50.6 +2.5 +1.2 +0.5 +0.7 +0.9 +1.5 +0.8 +1.3 +0.7 +0.4 +0.6 +0.6 +0.4 +0.6 +0.3 +0.5 +1.1 +1.2 +3.0 +13.9
+    across processes, per-process p10:
+      stored pass: 2 processes, median 1427.0 ms, range 1367.0 to 1487.0 ms (8.8 %)
+      tail-recursive pass: 2 processes, median 482.5 ms, range 463.0 to 502.0 ms (8.4 %)
+      while pass: 2 processes, median 772.5 ms, range 770.0 to 775.0 ms (0.6 %)
+
+Its per-run rows reproduce the review's section 7 tables: the same min, p10, q1, median, q3, p90, max, lag-1 and n_eff for runs 2 and 3, and the same n, quantiles, fence counts and lag-1 for run 1. The p10 spreads between runs, 0.6 %, 8.4 % and 8.8 %, are the review's too.
+
+### `_JAVA_OPTIONS`
+
+Every JVM here prints `Picked up _JAVA_OPTIONS: ...`. Its full value:
+
+    $ echo "$_JAVA_OPTIONS"
+    -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock
+
+**Where it comes from: the container's launcher.**
+- It is not set by any profile or by the repository: `/etc/environment`, `/etc/profile`, `/etc/bash.bashrc`, `/root/.bashrc`, `/root/.profile`, the Claude settings files and the repository's `bin/` and tools hold no such setting.
+- It is already in the environment of PID 361. That process is a `/bin/sh` (`/usr/bin/dash`) whose parent is PID 1, `/process_api --firecracker-init`, the VM's init process. From PID 361 it passes to `/usr/local/bin/environment-manager` (PID 362) and to the Claude Code process.
+- PID 1's own environment cannot be read (`Permission denied`), and the `environment-manager` binary does not contain the string. So the variable is set by the platform's process API when it starts the session. Its environment also sets `JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64`, which the skill's setup lines override.
+
+**What it disables:** HotSpot's intrinsic stubs `_base64_encodeBlock` and `_base64_decodeBlock`. These are hand-written vector routines, AVX2/AVX-512 on x86, that replace `java.util.Base64.Encoder.encodeBlock` and `java.util.Base64.Decoder.decodeBlock` when they are compiled. Without them those two methods run as ordinary JIT-compiled Java. `-XX:+UnlockDiagnosticVMOptions` only permits the diagnostic flag and changes no code generation. This is read from the flags' names and HotSpot's intrinsic list; no run of mine shows it.
+
+**Does it touch numeric code?** Not plausibly. Only Base64 encoding and decoding change, and neither the CC64 forms, the library's arithmetic nor the runtime's number classes call `java.util.Base64` on the hot path. That `Base64` is not reached was checked by reading, not by a run.
+
+**Why it is set:** not found. It may work around a defect of the AVX-512 Base64 stub on this CPU (family 6, model 173). Changed nothing.
+
+It is still worth recording among the JVM options of every kept timing, as the review's proposal 5 says.
+
 ## Defects
 
 - R-1356 (seen again, no new row): the library's `Vector` `+` raises `CastError` at a program's own number type, on both paths; reproduced by `probes/VectorNumberRing.fss` (walk at `Library/FortressLibrary.fss:36`, compiled at `:2805`).
@@ -241,6 +316,9 @@ For the walk check, a sweep takes about 28 s (arithmetic) and 37 s (stored), rou
 - The boxed baseline of the CC64 benchmarks was measured compiled on the one library, `FORTRESS_THREADS=1`, at fddda816bc on the 2.30 GHz Xeon (family 6, model 173) booted 2026-12-13 22:14:43, JDK 25.0.5.1. Over a 512 x 256 grid with a cap of 256 (3,610,246 orbit steps a sweep), the median sweep takes 57.0 ms for the imperative counter (15.8 ns a step), 33.8 ms for the functional one (9.3 ns a step) and 99.8 ms for the stored sweep. Limits: the JIT settles within 2 to 3 passes of 16 sweeps; after that passes scatter by about 10% and run medians by up to about 10%, from a cause not found (not the collector, not steal); one thread only. A later worker comparing an unboxed run against this baseline must use the same benchmark files, several runs, and the same host and boot. Evidence: `explorations/cc64-stress/CC64MandelbrotBench.fss` and `CC64MandelbrotStoredBench.fss`, whose output prints each pass. Detail: section 6. The first rough cut, section 5, is superseded.
 
 ## Commands
+
+- `python3 explorations/perf-probes/bench-stats.py FILE...` (one benchmark output per JVM process), or `--appendix NOTE` for a review's Appendix A series: section 7.
+- Where `_JAVA_OPTIONS` comes from: `tr '\0' '\n' < /proc/<pid>/environ | grep JAVA`, walking up the parents from the shell's PPID (`ps -o ppid= -p <pid>`).
 
 - Expected values: a Python script that repeats the orbit with the same operation order (`(zr*zr - zi*zi) + cre`, `(zi*zr + zr*zi) + cim`) gives the totals, spot cells and row-major `z.re` sum. Not committed (scratch); the numbers are in the asserts.
 
