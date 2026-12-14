@@ -1,0 +1,92 @@
+#distance	setting any; -Dprobe.tolerant=true -Dprobe.all=true -Dfortress.analyzer.overload.cache=false; 43 components in one JVM (DistanceMulti -order check)
+#total	none: 1 target(s) stopped with errors the stage does not count: Library/Avl.fss rc=-1 (File Avl.fss has 25 errors.)
+#kind	exclusion	1
+#kind	comprises	6
+#kind	overloading	12
+#kind	return-type	30
+#kind	abstract-method	2
+#kind	bound-Object	0
+#kind	wellformed	31
+#kind	typecheck	517
+#kind	export	21
+#kind	other/overloading	3
+#class	H1	1	exclusion: the comparisons, Maybe, Condition
+#class	H2	6	comprises: AnyIntegral's clause
+#class	L1	4	overloading: the static-parameter sentence's families
+#class	M1	8	overloading: the Meet Rule
+#class	R3	30	return type: other declared-type slips
+#class	D2	2	abstract method: RangeInternals' CAP, IN, |_|
+#class	X1	21	export: component against api
+#class	I2	1	integers in generic code: the dummy-ZZ32 device of # and :
+#class	I3	16	integers in generic code: a numeral where a type parameter is expected
+#class	V1	12	arrays: element type bounded by Number, which declares no arithmetic
+#class	V2	1	arrays: a sized array's body or factory (sizes lost in joins and factories)
+#class	MB	1	Maybe: Just and Nothing do not join to Maybe
+#class	BR	1	big operators: a reduction's body typed as the element, not the BigReduction or Comprehension declared
+#class	NM	138	names the api does not declare (getters and methods of Range, String, Generator)
+#class	GF	10	generators: a filter that failed for another reason
+#class	OT	371	other body errors (one-off library slips and checker limits)
+#unit	component CaseInsensitiveString	7
+#unit	component ChunkedSparseArray	5
+#unit	component CovariantCollection	12
+#unit	component File	2
+#unit	component FileSupport	24
+#unit	component Format	2
+#unit	component FortressAst	1
+#unit	component FortressAstUtil	7
+#unit	component Generator2	35
+#unit	component Heap	40
+#unit	component IntMap	33
+#unit	component Lazy	15
+#unit	component Map	15
+#unit	component OneShotFlag	1
+#unit	component PrefixMap	29
+#unit	component PrefixSet	38
+#unit	component PureList	35
+#unit	component QuickCheck	48
+#unit	component QuickSort	1
+#unit	component Random	63
+#unit	component Reflect	29
+#unit	component ReflectiveQuickCheck	63
+#unit	component Relation	9
+#unit	component Set	11
+#unit	component SetClosure	2
+#unit	component Shuffle	1
+#unit	component SkipList	57
+#unit	component Sparse	35
+#unit	component System	2
+#unit	component Treap	1
+#crash	decl	FnDecl Format.fss:229:1-235:2	TypeError	Format.fss:229:26-28: Missing parameter type for args
+#crash	decl	FnDecl Format.fss:237:1-243:2	TypeError	Format.fss:237:32-33: Missing parameter type for arg
+#crash	decl	FnDecl Format.fss:245:1-253:2	TypeError	Format.fss:245:28-29: Missing parameter type for arg
+#crash	decl	FnDecl Format.fss:255:1-261:2	TypeError	Format.fss:255:28-30: Missing parameter type for args
+#crash	decl	FnDecl Format.fss:263:1-265:15	TypeError	Format.fss:263:10-11: Missing parameter type for arg
+#crash	decl	FnDecl Format.fss:266:1-275:2	TypeError	Format.fss:267:10-14: Missing parameter type for params
+#crash	decl	FnDecl Format.fss:277:1-287:2	TypeError	Format.fss:278:10-14: Missing parameter type for params
+#crash	decl	FnDecl Format.fss:289:1-298:2	TypeError	Format.fss:290:10-14: Missing parameter type for params
+#crash	decl	FnDecl Format.fss:300:1-309:2	TypeError	Format.fss:301:10-14: Missing parameter type for params
+#crash	decl	FnDecl Format.fss:311:1-319:2	TypeError	Format.fss:312:10-14: Missing parameter type for params
+#crash	decl	FnDecl Format.fss:321:1-329:2	TypeError	Format.fss:322:10-14: Missing parameter type for params
+#crash	decl	FnDecl Format.fss:331:1-339:2	TypeError	Format.fss:332:10-14: Missing parameter type for params
+#crash	decl	FnDecl Map.fss:157:1-170:4	TypeError	Map.fss:158:8-9: Missing parameter type for kv1
+#crash	decl	ObjectDecl CovariantCollection.fss:123:1-134:2	TypeError	CovariantCollection.fss:125:5: Cannot handle (LValue @"CovariantCollection.fss":125:5 _info=(SpanInfo) _mods="" _name=(Id _info=(SpanInfo) _...
+#crash	decl	ObjectDecl PureList.fss:498:1-580:2	TypeError	PureList.fss:499:3: Cannot handle (LValue @"PureList.fss":499:3 _info=(SpanInfo) _mods="" _name=(Id _info=(SpanInfo) _text="ls"))
+#crash	decl	ObjectDecl PureList.fss:582:1-682:2	TypeError	PureList.fss:583:3: Cannot handle (LValue @"PureList.fss":583:3 _info=(SpanInfo) _mods="" _name=(Id _info=(SpanInfo) _text="ls"))
+#crash	decl	ObjectDecl PureList.fss:684:1-805:2	TypeError	PureList.fss:685:3: Cannot handle (LValue @"PureList.fss":685:3 _info=(SpanInfo) _mods="" _name=(Id _info=(SpanInfo) _text="ls"))
+#crash	decl	ObjectDecl PureList.fss:807:1-981:2	TypeError	PureList.fss:810:3: Cannot handle (LValue @"PureList.fss":810:3 _info=(SpanInfo) _mods="" _name=(Id _info=(SpanInfo) _text="ls"))
+#crash	decl	TraitDecl PrefixMap.fss:37:1-373:2	TypeError	PrefixMap.fss:356:22: Missing parameter type for p
+#crash	stage	component CovariantCollection thunker	TypeError	CovariantCollection.fss:125:5-126:6: Must provide type for initializer List(sz)
+#crash	stage	component Format overloading	OptionUnwrapException	null
+#crash	stage	component Generator2 overloading	OptionUnwrapException	null
+#crash	stage	component Generator22D apiextract	InterpreterBug	** bug! Generator22D.fsi:87:33 Type is not inferred.
+#crash	stage	component PureList overloading	NoSuchElementException	None.get
+#crash	stage	component PureList thunker	TypeError	PureList.fss:499:3-32: Must provide type for initializer List(ls)
+#seconds	164	FortressLibrary 110
+#machine	nproc=4; Intel(R) Xeon(R) Processor @ 2.30GHz; 2300.000 MHz; load at start 2.50 1.35 0.81; Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock; FORTRESS_THREADS=1
+#shadow	every shadow edit matched the tracked sources
+# distance: full output <scratch>/run.txt, rc=0; errors.py's tally <scratch>/tally.txt
+
+real	2m47.839s
+user	4m5.097s
+sys	0m2.697s
+EXIT=1

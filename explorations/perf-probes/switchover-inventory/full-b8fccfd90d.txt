@@ -1,0 +1,78 @@
+#distance	setting compile; -Dprobe.tolerant=true -Dprobe.all=true -Dfortress.analyzer.overload.cache=false -Dprobe.bottomCompare=true -Dprobe.skipOverloads=true -Dprobe.dumpErrors=true; 40 components in one JVM (DistanceMulti -order full)
+#total	none: 1 target(s) stopped with errors the stage does not count: Library/Avl.fss rc=-1 (File Avl.fss has 25 errors.); 9 api(s) with errors that print no line the stage counts, checked only by a later target: Generator22D errors=4; IntMap errors=2; Pairs errors=2; PrefixMap errors=8; PrefixSet errors=4; Random errors=40; QuickCheck errors=18; Relation errors=6; Sparse errors=16
+#kind	exclusion	1
+#kind	comprises	6
+#kind	overloading	13
+#kind	return-type	42
+#kind	abstract-method	2
+#kind	bound-Object	0
+#kind	wellformed	27
+#kind	typecheck	490
+#kind	export	18
+#kind	other/overloading	6
+#class	H1	1	exclusion: the comparisons, Maybe, Condition
+#class	H2	6	comprises: AnyIntegral's clause
+#class	L1	4	overloading: the static-parameter sentence's families
+#class	M1	8	overloading: the Meet Rule
+#class	O1	1	overloading: same parameter type (LEXICO, INVERSE, SQCAP)
+#class	R3	42	return type: other declared-type slips
+#class	D2	2	abstract method: RangeInternals' CAP, IN, |_|
+#class	X1	18	export: component against api
+#class	V1	11	arrays: element type bounded by Number, which declares no arithmetic
+#class	MB	2	Maybe: Just and Nothing do not join to Maybe
+#class	NM	126	names the api does not declare (getters and methods of Range, String, Generator)
+#class	GF	10	generators: a filter that failed for another reason
+#class	OT	374	other body errors (one-off library slips and checker limits)
+#unit	component CaseInsensitiveString	7
+#unit	component ChunkedSparseArray	4
+#unit	component Format	2
+#unit	component FortressAst	1
+#unit	component FortressAstUtil	7
+#unit	component Generator2	35
+#unit	component Heap	40
+#unit	component IntMap	34
+#unit	component Lazy	15
+#unit	component Map	15
+#unit	component Pairs	1
+#unit	component PrefixMap	29
+#unit	component PrefixSet	38
+#unit	component PureList	65
+#unit	component QuickCheck	53
+#unit	component QuickSort	1
+#unit	component Random	71
+#unit	component Reflect	25
+#unit	component ReflectiveQuickCheck	38
+#unit	component Relation	13
+#unit	component Set	11
+#unit	component Shuffle	1
+#unit	component SkipList	57
+#unit	component Sparse	41
+#unit	component Treap	1
+#crash	decl	FnDecl Format.fss:229:1-235:2	TypeError	Format.fss:229:26-28: Missing parameter type for args
+#crash	decl	FnDecl Format.fss:237:1-243:2	TypeError	Format.fss:237:32-33: Missing parameter type for arg
+#crash	decl	FnDecl Format.fss:245:1-253:2	TypeError	Format.fss:245:28-29: Missing parameter type for arg
+#crash	decl	FnDecl Format.fss:255:1-261:2	TypeError	Format.fss:255:28-30: Missing parameter type for args
+#crash	decl	FnDecl Format.fss:263:1-265:15	TypeError	Format.fss:263:10-11: Missing parameter type for arg
+#crash	decl	FnDecl Format.fss:266:1-275:2	TypeError	Format.fss:267:10-14: Missing parameter type for params
+#crash	decl	FnDecl Format.fss:277:1-287:2	TypeError	Format.fss:278:10-14: Missing parameter type for params
+#crash	decl	FnDecl Format.fss:289:1-298:2	TypeError	Format.fss:290:10-14: Missing parameter type for params
+#crash	decl	FnDecl Format.fss:300:1-309:2	TypeError	Format.fss:301:10-14: Missing parameter type for params
+#crash	decl	FnDecl Format.fss:311:1-319:2	TypeError	Format.fss:312:10-14: Missing parameter type for params
+#crash	decl	FnDecl Format.fss:321:1-329:2	TypeError	Format.fss:322:10-14: Missing parameter type for params
+#crash	decl	FnDecl Format.fss:331:1-339:2	TypeError	Format.fss:332:10-14: Missing parameter type for params
+#crash	decl	FnDecl Map.fss:157:1-170:4	TypeError	Map.fss:158:8-9: Missing parameter type for kv1
+#crash	decl	TraitDecl PrefixMap.fss:37:1-373:2	TypeError	PrefixMap.fss:356:22: Missing parameter type for p
+#crash	stage	component Format overloading	OptionUnwrapException	null
+#crash	stage	component Generator2 overloading	OptionUnwrapException	null
+#crash	stage	component Generator22D apiextract	InterpreterBug	** bug! Generator22D.fsi:87:33 Type is not inferred.
+#crash	stage	component PureList overloading	OptionUnwrapException	null
+#crash	stage	component SetClosure leftover	ClassCastException	class scala.runtime.BoxedUnit cannot be cast to class com.sun.fortress.nodes.Expr (scala.runtime.BoxedUnit and com.sun.fortress.nodes.Expr a...
+#seconds	198	FortressLibrary 97
+#machine	nproc=4; Intel(R) Xeon(R) Processor @ 2.30GHz; 2300.000 MHz; load at start 0.13 0.83 0.89; openjdk version "25.0.5.1" 2026-11-17; FORTRESS_THREADS=1
+#shadow	every shadow edit matched the tracked sources
+# distance: full output <scratch>/run.txt, rc=0; errors.py's tally <scratch>/tally.txt
+
+real	3m20.880s
+user	5m3.929s
+sys	0m2.792s
+EXIT=1
