@@ -15,6 +15,8 @@ His instruction of about 07:5x UTC on 2026-12-14 (the transcript holds the exact
 
 ## Held in chat (2026-12-14)
 
+- 10:4x **He is in wall-of-text recovery mode: hold the open points, no new page in answer to each utterance.** The coordinator's post-compaction calibration check broke it. Reply short, hold everything until he says the reading is done.
+
 - 08:3x **The verifier and class-version confrontation: addressed in a clean session once the probes land, with a transcript dossier first.** His words: "This worry was at the back of my head since I learned about it early in the Fortress explorations. I kept pushing it away. Seems like it must be confronted now. Your context is at 666k, so I think we should start addressing this in a clean session when probes land. Put it on the held list and boot note — you scout first for Verifier and class version mentions in whole transcript and then we'll discuss its implications. We'll need invokedynamic to optimize dynamic dispatch, since this is Fortress's signature calling card, am I right?) and later improvements, so we cannot punt on this in our performance story anymore." The ground: R-1477, F-521 (seven number classes on the version-50 verifier fallback; a raise dies with VerifyError; the class writer's Object fallback). The dossier worker runs; its report is the clean session's input, with his invokedynamic question answered from sources in it.
 
 ## Held in chat (2026-12-13)
