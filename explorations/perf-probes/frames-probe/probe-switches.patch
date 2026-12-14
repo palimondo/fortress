@@ -1,0 +1,561 @@
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGenClassWriter.java b/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGenClassWriter.java
+index 7b55d77de5..2634fe338a 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGenClassWriter.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGenClassWriter.java
+@@ -53,10 +53,16 @@ public class CodeGenClassWriter extends ManglingClassWriter {
+     private final List<MethodNode> bridges = new ArrayList<MethodNode>();
+     private int bridging = 0;
+ 
++    /* Probe (frames-probe, scratch): in mode registry the classes of a component's jar are held
++       here, shared by the root writer and its nested writers, and written when the root closes
++       the jar, each with its frames computed again (ManglingClassWriter.recomputeFrames). */
++    private final List<Object[]> pending;
++
+     public CodeGenClassWriter(int flags, JarOutputStream jos) {
+         super(flags);
+         this.jos = jos;
+         this.isRoot = true;
++        this.pending = ManglingClassWriter.CSC_MODE.equals("registry") ? new ArrayList<Object[]>() : null;
+         if (jos==null) throw new Error("CodeGenClassWriter: null JarOutputStream to constructor");
+     }
+ 
+@@ -64,6 +70,7 @@ public class CodeGenClassWriter extends ManglingClassWriter {
+         super(flags);
+         this.jos = parent==null ? null : parent.jos;
+         this.isRoot = false;
++        this.pending = parent==null ? null : parent.pending;
+     }
+ 
+     /* The class's name as its own code names it, static parameters and all; null before visit. */
+@@ -142,12 +149,19 @@ public class CodeGenClassWriter extends ManglingClassWriter {
+             CheckClassAdapter.verify(new ClassReader(bytes), true, pw);
+         }
+ 
+-        ByteCodeWriter.writeJarredClass(jos, file, bytes);
++        ManglingClassWriter.noteBytes(file, "class", bytes);
++        if (pending != null) pending.add(new Object[] { file, bytes });
++        else ByteCodeWriter.writeJarredClass(jos, file, bytes);
+         return file;
+     }
+ 
+     private void dumpClass1() {
+         if (!isRoot) return;
++        if (pending != null) {
++            for (Object[] fb : pending)
++                ByteCodeWriter.writeJarredClass(jos, (String) fb[0], ManglingClassWriter.recomputeFrames((byte[]) fb[1]));
++            pending.clear();
++        }
+         try {
+             jos.close();
+         } catch (IOException e) {
+@@ -166,7 +180,9 @@ public class CodeGenClassWriter extends ManglingClassWriter {
+             dumpClass(unmangledFileName);
+         } else {
+             String file = dumpClass0( unmangledFileName );
+-            ByteCodeWriter.writeJarredFile(jos, file, "xlation", splist.toBytes());
++            byte[] xb = splist.toBytes();
++            ManglingClassWriter.noteBytes(file, "xlation", xb);
++            ByteCodeWriter.writeJarredFile(jos, file, "xlation", xb);
+             Debug.debug(Debug.Type.CODEGEN,1,"Wrote generic class ", file);
+             dumpClass1();
+         }
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/codegen/ManglingClassWriter.java b/ProjectFortress/src/com/sun/fortress/compiler/codegen/ManglingClassWriter.java
+index 3fd1748f7a..3874c77be4 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/ManglingClassWriter.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/ManglingClassWriter.java
+@@ -30,15 +30,401 @@ public class ManglingClassWriter extends ClassVisitor {
+     public final static boolean TRACE_METHODS = ProjectProperties.getBoolean("fortress.bytecode.list", false);
+     public final static boolean TWEAK_ERASED_UNIONS = true;
+ 
++    /*
++     * Probe (explorations/perf-probes/frames-probe, scratch): how getCommonSuperClass answers.
++     *   FORTRESS_CSC_MODE (or -Dfortress.csc.mode): old, the team's (ASM loads both classes, else
++     *     java/lang/Object); current, the class under construction answered from its own visit,
++     *     every other name as ASM does; registry, every name answered from class-file headers,
++     *     never loading a class.
++     *   FORTRESS_CSC_LOG (or -Dfortress.csc.log): a directory; each JVM writes csc-<pid>.log with
++     *     one line for each query, and in mode old the answers of the other two modes beside it.
++     */
++    static final String CSC_MODE = probeSetting("fortress.csc.mode", "FORTRESS_CSC_MODE", "old");
++    static final String CSC_LOG_DIR = probeSetting("fortress.csc.log", "FORTRESS_CSC_LOG", null);
++    static final String JAVA_OBJECT = "java/lang/Object";
++
++    public static String probeSetting(String prop, String env, String dflt) {
++        String s = System.getProperty(prop);
++        if (s == null) s = System.getenv(env);
++        return s == null ? dflt : s;
++    }
++
++    /** A class's header: what getCommonSuperClass needs of a class, and where it was read. */
++    static final class Header {
++        final int access; final String superName; final String[] interfaces; final String source;
++        Header(int access, String superName, String[] interfaces, String source) {
++            this.access = access; this.superName = superName;
++            this.interfaces = interfaces == null ? new String[0] : interfaces; this.source = source;
++        }
++        boolean isInterface() { return (access & Opcodes.ACC_INTERFACE) != 0; }
++    }
++
++    /** A name that a lookup could not answer. */
++    static final class Unknown extends Exception {
++        final String name;
++        Unknown(String name) { super(name, null, false, false); this.name = name; }
++    }
++
++    interface Lookup { Header header(String internalName) throws Unknown; }
++
++    /** Every class that a writer of this JVM began, by its internal name: the registry of mode registry. */
++    static final java.util.concurrent.ConcurrentHashMap<String, Header> WRITTEN =
++        new java.util.concurrent.ConcurrentHashMap<String, Header>();
++
++    private static final java.util.concurrent.ConcurrentHashMap<String, Object> JARS =
++        new java.util.concurrent.ConcurrentHashMap<String, Object>();
++    private static final java.util.concurrent.ConcurrentHashMap<String, Header> READ =
++        new java.util.concurrent.ConcurrentHashMap<String, Header>();
++    private static final Object NO_JAR = new Object();
++
++    /** The component whose jar holds a class: the top-level name, as InstantiatingClassloader.topLevelName. */
++    static String topLevel(String internal) {
++        int n = 0;
++        while (n < internal.length()) {
++            char c = internal.charAt(n);
++            if (c == '$' || !(c == '/' || Character.isJavaIdentifierPart(c))) break;
++            n++;
++        }
++        return n == 0 ? null : internal.substring(0, n).replace('/', '.');
++    }
++
++    static Header readHeader(java.io.InputStream in, String source) throws java.io.IOException {
++        try {
++            ClassReader cr = new ClassReader(in);
++            return new Header(cr.getAccess(), cr.getSuperName(), cr.getInterfaces(), source);
++        } finally {
++            in.close();
++        }
++    }
++
++    /** A header read from a class file, never loading it: the bytecode cache's jars, then the class path. */
++    static Header headerFromBytes(String name) {
++        Header h = READ.get(name);
++        if (h != null) return h;
++        String top = topLevel(name);
++        if (top != null) {
++            String jarPath = ProjectProperties.BYTECODE_CACHE_DIR + "/" + top + ".jar";
++            Object jf = JARS.get(jarPath);
++            if (jf == null) {
++                try {
++                    java.io.File f = new java.io.File(jarPath);
++                    jf = f.exists() ? new java.util.jar.JarFile(f) : NO_JAR;
++                } catch (java.io.IOException e) {
++                    jf = NO_JAR;   // a jar being written has no central directory yet
++                }
++                if (jf != NO_JAR) JARS.put(jarPath, jf);   // NO_JAR is not kept: the jar may appear later
++            }
++            if (jf != NO_JAR) {
++                java.util.jar.JarFile jar = (java.util.jar.JarFile) jf;
++                java.util.jar.JarEntry e = jar.getJarEntry(name + ".class");
++                if (e != null) {
++                    try {
++                        h = readHeader(jar.getInputStream(e), "jar");
++                    } catch (java.io.IOException ex) {
++                        h = null;
++                    }
++                }
++            }
++        }
++        if (h == null) {
++            java.net.URL u = ClassLoader.getSystemResource(name + ".class");
++            if (u != null) {
++                String us = u.toString();
++                String source = name.startsWith("fortress/") && (us.contains("/ProjectFortress/build/") || us.contains("/ProjectFortress/build-one/")) ? "stub"
++                    : us.startsWith("jrt:") ? "jdk" : us.contains("/bytecode_cache/") ? "cachecp" : us.contains("/nativewrapper_cache") ? "wrapper" : "cp";
++                try {
++                    h = readHeader(u.openStream(), source);
++                } catch (java.io.IOException ex) {
++                    h = null;
++                }
++            }
++        }
++        if (h != null) READ.put(name, h);
++        return h;
++    }
++
++    /** Class-file and xlation bytes that the code generator of this JVM wrote, by "name.class" / "name.xlation". */
++    static final java.util.concurrent.ConcurrentHashMap<String, byte[]> BYTES =
++        new java.util.concurrent.ConcurrentHashMap<String, byte[]>();
++
++    public static void noteBytes(String internalName, String suffix, byte[] bytes) {
++        if (CSC_MODE.equals("registry") || CSC_LOG_DIR != null) BYTES.put(internalName + "." + suffix, bytes);
++    }
++
++    /** The bytes of a class file or an xlation, never loading: this JVM's code generator, the cache's jars, the class path. */
++    static byte[] rawBytes(String name, String suffix) {
++        byte[] b = BYTES.get(name + "." + suffix);
++        if (b != null) return b;
++        try {
++            String top = topLevel(name);
++            if (top != null) {
++                String jarPath = ProjectProperties.BYTECODE_CACHE_DIR + "/" + top + ".jar";
++                Object jf = JARS.get(jarPath);
++                if (jf == null) {
++                    java.io.File f = new java.io.File(jarPath);
++                    try { jf = f.exists() ? new java.util.jar.JarFile(f) : NO_JAR; } catch (java.io.IOException e) { jf = NO_JAR; }
++                    if (jf != NO_JAR) JARS.put(jarPath, jf);
++                }
++                if (jf != NO_JAR) {
++                    java.util.jar.JarFile jar = (java.util.jar.JarFile) jf;
++                    java.util.jar.JarEntry e = jar.getJarEntry(name + "." + suffix);
++                    if (e != null) return jar.getInputStream(e).readAllBytes();
++                }
++            }
++            java.io.InputStream in = ClassLoader.getSystemResourceAsStream(name + "." + suffix);
++            if (in != null) try { return in.readAllBytes(); } finally { in.close(); }
++        } catch (java.io.IOException e) {
++            return null;
++        }
++        return null;
++    }
++
++    private static final java.util.concurrent.ConcurrentHashMap<String, Header> STAMPED =
++        new java.util.concurrent.ConcurrentHashMap<String, Header>();
++
++    private static String[] mangleAll(String[] a) {
++        if (a == null) return new String[0];
++        String[] r = new String[a.length];
++        for (int i = 0; i < a.length; i++) r[i] = Naming.mangleFortressIdentifier(a[i]);
++        return r;
++    }
++
++    /**
++     * The header that InstantiatingClassloader would give a stamped name, computed without loading
++     * or defining it: the fixed shapes of the synthesised tuple, arrow and union classes, and for a
++     * generic type the template's header put through Instantiater (its visit alone, the code
++     * skipped), as readAndExpandGenericThing does.  Null where no rule applies.
++     */
++    static Header stampedHeader(String name) {
++        if (name.indexOf(Naming.LEFT_OXFORD_CHAR) < 0) return null;
++        if (name.contains(Naming.ENVELOPE) || name.contains(Naming.GEAR)) return null;   // closures, generic functions: not measured
++        Header h = STAMPED.get(name);
++        if (h != null) return h;
++        String dename = Naming.demangleFortressIdentifier(name);
++        int left = dename.indexOf(Naming.LEFT_OXFORD_CHAR);
++        int right = dename.lastIndexOf(Naming.RIGHT_OXFORD_CHAR);
++        if (left < 0 || right < left) return null;
++        String stem = dename.substring(0, left);
++        String rest = dename.substring(right + 1);
++        int itf = Opcodes.ACC_INTERFACE | Opcodes.ACC_ABSTRACT;
++        if (rest.length() == 0 && (stem.equals("Arrow") || stem.equals("Tuple") || stem.equals("AnyTuple"))) {
++            h = new Header(itf, JAVA_OBJECT, null, "rule");          // interfaces (InstantiatingClassloader.instantiateArrow, instantiateTuple, instantiateAnyTuple)
++        } else if (rest.length() == 0 && (stem.equals("Union") || stem.equals("AnyConcreteTuple"))) {
++            h = new Header(0, JAVA_OBJECT, null, "rule");            // classes over Object (instantiateUnion, instantiateAnyConcreteTuple)
++        } else if (rest.length() == 0 && stem.equals("ConcreteTuple")) {
++            java.util.List<String> ps = com.sun.fortress.runtimeSystem.InstantiationMap.extractStringParameters(dename, left, right, new java.util.ArrayList<String>());
++            h = new Header(0, Naming.mangleFortressIdentifier("AnyConcreteTuple" + Naming.LEFT_OXFORD + ps.size() + Naming.RIGHT_OXFORD),
++                           null, "rule");                            // instantiateConcreteTuple; its tuple interface is left out
++        } else if (stem.equals("AbstractArrow") || stem.equals("WrappedArrow") || stem.indexOf('/') < 0 && stem.indexOf('$') < 0) {
++            return null;                                             // not measured
++        } else {
++            try {
++                java.util.ArrayList<String> sargs = new java.util.ArrayList<String>();
++                String template = Naming.mangleFortressIdentifier(
++                    com.sun.fortress.runtimeSystem.InstantiationMap.canonicalizeStaticParameters(dename, left, right, sargs));
++                byte[] xb = rawBytes(template, "xlation");
++                byte[] tb = rawBytes(template, "class");
++                if (xb == null || tb == null) return null;
++                Naming.XlationData xl = Naming.XlationData.fromBytes(xb);
++                java.util.Map<String, String> xlation = Useful.map(xl.staticParameterNames(), sargs);
++                java.util.Map<String, String> opr_xlation = Useful.map(xl.staticParameterNames(), sargs, xl.isOprKind());
++                final Header[] got = new Header[1];
++                final RuntimeException done = new RuntimeException("header read");
++                ClassVisitor recorder = new ClassVisitor(Opcodes.ASM9) {
++                    public void visit(int version, int access, String n, String sig, String sup, String[] ifs) {
++                        got[0] = new Header(access, sup == null ? null : Naming.mangleFortressIdentifier(sup), mangleAll(ifs), "stamp");
++                        throw done;   // the header is all that is wanted: stop before the fields and methods
++                    }
++                };
++                try {
++                    new ClassReader(tb).accept(new com.sun.fortress.runtimeSystem.Instantiater(recorder, xlation, opr_xlation, dename, null),
++                                               ClassReader.SKIP_CODE | ClassReader.SKIP_DEBUG | ClassReader.SKIP_FRAMES);
++                } catch (RuntimeException e) {
++                    if (e != done) throw e;
++                }
++                h = got[0];
++            } catch (Throwable t) {
++                return null;
++            }
++        }
++        if (h != null) STAMPED.put(name, h);
++        return h;
++    }
++
++    /** The superclass chain of a class, itself first, to java/lang/Object. */
++    static java.util.List<String> superChain(String t, Lookup lk, java.util.Set<String> used) throws Unknown {
++        java.util.List<String> chain = new java.util.ArrayList<String>();
++        for (String c = t; c != null; ) {
++            chain.add(c);
++            if (c.equals(JAVA_OBJECT)) break;
++            Header hc = lk.header(c);
++            used.add(hc.source);
++            c = hc.superName;
++        }
++        return chain;
++    }
++
++    /**
++     * Mode registry's answer: ASM's, except that where one of the two is an interface and the
++     * interfaces above the other cannot all be read, it answers java/lang/Object, which the
++     * type-checking verifier takes wherever an interface type is wanted (JVMS 4.10.1.2,
++     * isJavaAssignable); between two classes only their superclass chains are read.
++     */
++    static String commonReg(String t1, String t2, Lookup lk, java.util.Set<String> used) throws Unknown {
++        Header h1 = lk.header(t1); used.add(h1.source);
++        Header h2 = lk.header(t2); used.add(h2.source);
++        if (h1.isInterface() || h2.isInterface()) {
++            try {
++                if (assignable(t1, t2, lk, used)) return t1;
++                if (assignable(t2, t1, lk, used)) return t2;
++            } catch (Unknown u) {
++                used.add("ifaceObject");
++            }
++            return JAVA_OBJECT;
++        }
++        java.util.List<String> c2 = superChain(t2, lk, used);
++        if (c2.contains(t1)) return t1;
++        java.util.List<String> c1 = superChain(t1, lk, used);
++        if (c1.contains(t2)) return t2;
++        for (String c : c1) if (c2.contains(c)) return c;
++        return JAVA_OBJECT;
++    }
++
++    /**
++     * The second pass of mode registry: the class's frames computed again once every class of its
++     * component has been written, so that the registry knows them all.
++     */
++    public static byte[] recomputeFrames(byte[] bytes) {
++        ClassReader cr = new ClassReader(bytes);
++        // Not new ClassWriter(cr, ...): that copies an unchanged method as is, frames and all.
++        FortressClassWriter w = new FortressClassWriter(ClassWriter.COMPUTE_FRAMES);
++        w.pass = 2;
++        w.noteThis(cr.getAccess(), cr.getClassName(), cr.getSuperName(), cr.getInterfaces());
++        cr.accept(w, ClassReader.SKIP_FRAMES);
++        return w.toByteArray();
++    }
++
++    /** Whether b is a or a subtype of a, by names: Class.isAssignableFrom over headers. */
++    static boolean assignable(String a, String b, Lookup lk, java.util.Set<String> used) throws Unknown {
++        if (a.equals(b) || a.equals(JAVA_OBJECT)) return true;
++        Header hb = lk.header(b);
++        used.add(hb.source);
++        if (hb.superName != null && assignable(a, hb.superName, lk, used)) return true;
++        for (String i : hb.interfaces)
++            if (assignable(a, i, lk, used)) return true;
++        return false;
++    }
++
++    /** ASM's default getCommonSuperClass (ClassWriter.java:1056-1084), over headers in place of loaded classes. */
++    static String common(String t1, String t2, Lookup lk, java.util.Set<String> used) throws Unknown {
++        if (assignable(t1, t2, lk, used)) return t1;
++        if (assignable(t2, t1, lk, used)) return t2;
++        Header h1 = lk.header(t1), h2 = lk.header(t2);
++        if (h1.isInterface() || h2.isInterface()) return JAVA_OBJECT;
++        String c = t1;
++        do {
++            Header hc = lk.header(c);
++            used.add(hc.source);
++            c = hc.superName;
++            if (c == null) return JAVA_OBJECT;
++        } while (!assignable(c, t2, lk, used));
++        return c;
++    }
++
++    private static java.io.PrintWriter LOG;
++    private static synchronized void log(String line) {
++        if (CSC_LOG_DIR == null) return;
++        if (LOG == null) {
++            try {
++                new java.io.File(CSC_LOG_DIR).mkdirs();
++                LOG = new java.io.PrintWriter(new java.io.BufferedWriter(new java.io.OutputStreamWriter(
++                    new java.io.FileOutputStream(CSC_LOG_DIR + "/csc-" + ProcessHandle.current().pid() + ".log", true),
++                    java.nio.charset.StandardCharsets.UTF_8)));
++                LOG.println("#\tcmd=" + System.getProperty("sun.java.command") + "\tmode=" + CSC_MODE
++                            + "\tversion=" + probeSetting("fortress.classfile.version", "FORTRESS_CLASSFILE_VERSION", "50"));
++                final java.io.PrintWriter w = LOG;
++                Runtime.getRuntime().addShutdownHook(new Thread() { public void run() { synchronized (ManglingClassWriter.class) { w.flush(); } } });
++            } catch (java.io.IOException e) {
++                throw new Error(e);
++            }
++        }
++        LOG.println(line);
++    }
++
+     private static class FortressClassWriter extends ClassWriter {
+         FortressClassWriter(int flags) {
+             super(flags);
+         }
+ 
+-        @Override
+-        protected String getCommonSuperClass(String type1, String type2) {
+-            // We may need to do something interesting here.
+-            // Consider doing it pre-emptively rather than copping out on failure.
++        FortressClassWriter(ClassReader cr, int flags) {
++            super(cr, flags);
++        }
++
++        /* 1, or 2 in the second pass of mode registry (recomputeFrames). */
++        int pass = 1;
++
++        /* The class under construction, as its visit gave it (names mangled). */
++        String thisName;
++        Header thisHeader;
++
++        void noteThis(int access, String name, String superName, String[] interfaces) {
++            thisName = name;
++            thisHeader = new Header(access, superName, interfaces, "this");
++            WRITTEN.put(name, new Header(access, superName, interfaces, "reg"));
++        }
++
++        /* Mode current: the class under construction from its visit, every other class loaded as ASM loads it. */
++        private final Lookup currentLookup = new Lookup() {
++            public Header header(String n) throws Unknown {
++                if (n.equals(thisName)) return thisHeader;
++                Class<?> c;
++                try {
++                    c = Class.forName(n.replace('/', '.'), false, getClassLoader());
++                } catch (Throwable t) {
++                    throw new Unknown(n);
++                }
++                Class<?> s = c.getSuperclass();
++                Class<?>[] is = c.getInterfaces();
++                String[] ins = new String[is.length];
++                for (int k = 0; k < is.length; k++) ins[k] = is[k].getName().replace('.', '/');
++                String src = "load";
++                if (n.startsWith("fortress/")) {
++                    java.security.CodeSource cs = c.getProtectionDomain().getCodeSource();
++                    String loc = cs == null || cs.getLocation() == null ? "" : cs.getLocation().toString();
++                    if (loc.contains("/ProjectFortress/build/") || loc.contains("/ProjectFortress/build-one/")) src = "loadstub";
++                }
++                return new Header(c.isInterface() ? Opcodes.ACC_INTERFACE : 0,
++                                  s == null ? (c.isInterface() ? JAVA_OBJECT : null) : s.getName().replace('.', '/'), ins, src);
++            }
++        };
++
++        /* Mode registry: never loads; the class under construction, the registry, then class files. */
++        private final Lookup registryLookup = new Lookup() {
++            public Header header(String n) throws Unknown {
++                if (n.equals(thisName)) return thisHeader;
++                Header h = WRITTEN.get(n);
++                if (h != null) return h;
++                h = headerFromBytes(n);
++                if (h != null) return h;
++                h = stampedHeader(n);
++                if (h != null) return h;
++                throw new Unknown(n);
++            }
++        };
++
++        private String tryMode(String t1, String t2, Lookup lk, StringBuilder note) {
++            java.util.Set<String> used = new java.util.TreeSet<String>();
++            try {
++                String a = lk == registryLookup ? commonReg(t1, t2, lk, used) : common(t1, t2, lk, used);
++                note.append(String.join(",", used));
++                return a;
++            } catch (Unknown u) {
++                note.append("unknown:").append(u.name);
++                return null;
++            }
++        }
++
++        private String oldAnswer(String type1, String type2, StringBuilder note) {
+             try {
+                 return super.getCommonSuperClass(type1, type2);
+             } catch (Throwable e) {
+@@ -52,9 +438,35 @@ public class ManglingClassWriter extends ClassVisitor {
+                 // do the same.
+                 //
+                 // That said, it still feels wrong.
++                note.append("fallback:").append(e instanceof TypeNotPresentException ? ((TypeNotPresentException) e).typeName() : e.toString());
+                 return Naming.javaObject;
+             }
+         }
++
++        @Override
++        protected String getCommonSuperClass(String type1, String type2) {
++            StringBuilder oldNote = new StringBuilder(), curNote = new StringBuilder(), regNote = new StringBuilder();
++            String answer, oldA = "-", curA = "-", regA = "-";
++            if (CSC_MODE.equals("current")) {
++                curA = tryMode(type1, type2, currentLookup, curNote);
++                answer = curA == null ? Naming.javaObject : curA;
++                if (CSC_LOG_DIR != null) regA = tryMode(type1, type2, registryLookup, regNote);
++            } else if (CSC_MODE.equals("registry")) {
++                regA = tryMode(type1, type2, registryLookup, regNote);
++                answer = regA == null ? Naming.javaObject : regA;
++            } else {
++                oldA = oldAnswer(type1, type2, oldNote);
++                answer = oldA;
++                if (CSC_LOG_DIR != null) {
++                    curA = tryMode(type1, type2, currentLookup, curNote);
++                    regA = tryMode(type1, type2, registryLookup, regNote);
++                }
++            }
++            if (CSC_LOG_DIR != null)
++                log((pass == 2 ? "@2 " : "") + thisName + "\t" + type1 + "\t" + type2 + "\t" + answer
++                    + "\told=" + oldA + "\t" + oldNote + "\tcur=" + curA + "\t" + curNote + "\treg=" + regA + "\t" + regNote);
++            return answer;
++        }
+     }
+ 
+     private final ClassWriter writer;
+@@ -125,6 +537,8 @@ public class ManglingClassWriter extends ClassVisitor {
+             System.out.println(name  + " extends " + superName + " implements " + Useful.listInCurlies(interfaces));
+         }
+ 
++        if (writer instanceof FortressClassWriter)
++            ((FortressClassWriter) writer).noteThis(access, name, superName, _interfaces);
+         super.visit(version, access, name, signature, superName, _interfaces);
+     }
+ 
+diff --git a/ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiatingClassloader.java b/ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiatingClassloader.java
+index 67ccd7ff8e..cd9567ae3c 100644
+--- a/ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiatingClassloader.java
++++ b/ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiatingClassloader.java
+@@ -75,7 +75,12 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
+     public static final String ANY_CONCRETE_TUPLE = "Any" + CONCRETE_ + Naming.TUPLE_TAG;
+     public static final String ANY_TUPLE = "Any" + Naming.TUPLE_TAG;
+ 
+-    public static final int JVM_BYTECODE_VERSION = Opcodes.V1_6;
++    /* Probe (explorations/perf-probes/frames-probe, scratch): FORTRESS_CLASSFILE_VERSION (or
++       -Dfortress.classfile.version) sets the major version that the code generator and this loader
++       write, 50 (Opcodes.V1_6) by default.  Not a compile-time constant, so CodeGen reads it at run. */
++    public static final int JVM_BYTECODE_VERSION = Integer.parseInt(
++        com.sun.fortress.compiler.codegen.ManglingClassWriter.probeSetting(
++            "fortress.classfile.version", "FORTRESS_CLASSFILE_VERSION", String.valueOf(Opcodes.V1_6)));
+     // TODO make this depends on properties/env w/o dragging in all of the world.
+     private static final boolean LOG_LOAD_CHOICES = false;
+     static final boolean LOG_LOADS = false;
+diff --git a/ProjectFortress/src/com/sun/fortress/runtimeSystem/MainWrapper.java b/ProjectFortress/src/com/sun/fortress/runtimeSystem/MainWrapper.java
+index 869356949f..b177902b01 100644
+--- a/ProjectFortress/src/com/sun/fortress/runtimeSystem/MainWrapper.java
++++ b/ProjectFortress/src/com/sun/fortress/runtimeSystem/MainWrapper.java
+@@ -50,6 +50,22 @@ public class MainWrapper {
+      * @throws ClassNotFoundException
+      */
+     public static void main(String[] args) {
++        /* Probe (explorations/perf-probes/frames-probe, scratch): with FORTRESS_VERIFY_LOG set to a
++           directory, the JVM's verification log of this run goes to verif-<pid>.log there, as
++           -Xlog:verification=info:file=... would, also where JAVA_FLAGS is pinned. */
++        String vdir = System.getenv("FORTRESS_VERIFY_LOG");
++        if (vdir != null) {
++            try {
++                new java.io.File(vdir).mkdirs();
++                java.lang.management.ManagementFactory.getPlatformMBeanServer().invoke(
++                    new javax.management.ObjectName("com.sun.management:type=DiagnosticCommand"), "vmLog",
++                    new Object[] { new String[] { "output=file=" + vdir + "/verif-" + ProcessHandle.current().pid() + ".log",
++                                                  "what=verification=info" } },
++                    new String[] { String[].class.getName() });
++            } catch (Exception e) {
++                throw new Error(e);
++            }
++        }
+         int l = args.length;
+         if (l == 0) {
+             System.err.println("The wrapper class needs the name of a class to run.");

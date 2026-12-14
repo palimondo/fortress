@@ -1,0 +1,13 @@
+diff --git a/ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiatingClassloader.java b/ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiatingClassloader.java
+index 67ccd7ff8e..9fa3557dd1 100644
+--- a/ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiatingClassloader.java
++++ b/ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiatingClassloader.java
+@@ -75,7 +75,7 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
+     public static final String ANY_CONCRETE_TUPLE = "Any" + CONCRETE_ + Naming.TUPLE_TAG;
+     public static final String ANY_TUPLE = "Any" + Naming.TUPLE_TAG;
+ 
+-    public static final int JVM_BYTECODE_VERSION = Opcodes.V1_6;
++    public static final int JVM_BYTECODE_VERSION = Opcodes.V1_7;
+     // TODO make this depends on properties/env w/o dragging in all of the world.
+     private static final boolean LOG_LOAD_CHOICES = false;
+     static final boolean LOG_LOADS = false;

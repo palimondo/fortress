@@ -1,0 +1,103 @@
+--- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/ManglingClassWriter.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/ManglingClassWriter.java
+@@ -35,8 +35,29 @@
+             super(flags);
+         }
+ 
++        /*
++         * The class under construction, as ManglingClassWriter.visit hands it on (names mangled).
++         * ASM cannot load it, so its own answer for a join with it fails; ASM's documentation names
++         * this case (ClassWriter.getCommonSuperClass).
++         */
++        private String thisName;
++        private int thisAccess;
++        private String thisSuper;
++        private String[] thisInterfaces = new String[0];
++
++        void noteThis(int access, String name, String superName, String[] interfaces) {
++            thisName = name;
++            thisAccess = access;
++            thisSuper = superName;
++            thisInterfaces = interfaces == null ? new String[0] : interfaces;
++        }
++
+         @Override
+         protected String getCommonSuperClass(String type1, String type2) {
++            if (type1.equals(thisName) || type2.equals(thisName)) {
++                String answer = commonWithThis(type1, type2);
++                if (answer != null) return answer;
++            }
+             // We may need to do something interesting here.
+             // Consider doing it pre-emptively rather than copping out on failure.
+             try {
+@@ -55,6 +76,61 @@
+                 return Naming.javaObject;
+             }
+         }
++
++        /*
++         * ASM's rule (ClassWriter.getCommonSuperClass) by names: the class under construction is read
++         * from its visit, every other class is loaded as ASM loads it.  Null where one cannot be.
++         */
++        private String commonWithThis(String t1, String t2) {
++            try {
++                if (assignable(t1, t2)) return t1;
++                if (assignable(t2, t1)) return t2;
++                if (isInterface(t1) || isInterface(t2)) return Naming.javaObject;
++                String c = t1;
++                do {
++                    c = superName(c);
++                    if (c == null) return Naming.javaObject;
++                } while (!assignable(c, t2));
++                return c;
++            } catch (ClassNotFoundException e) {
++                return null;
++            } catch (LinkageError e) {
++                return null;
++            }
++        }
++
++        /* Whether b is a or below it. */
++        private boolean assignable(String a, String b) throws ClassNotFoundException {
++            if (a.equals(b) || a.equals(Naming.javaObject)) return true;
++            String s = superName(b);
++            if (s != null && assignable(a, s)) return true;
++            for (String i : interfaces(b))
++                if (assignable(a, i)) return true;
++            return false;
++        }
++
++        private Class<?> load(String n) throws ClassNotFoundException {
++            return Class.forName(n.replace('/', '.'), false, getClassLoader());
++        }
++
++        private boolean isInterface(String n) throws ClassNotFoundException {
++            return n.equals(thisName) ? (thisAccess & Opcodes.ACC_INTERFACE) != 0 : load(n).isInterface();
++        }
++
++        private String superName(String n) throws ClassNotFoundException {
++            if (n.equals(thisName)) return thisSuper;
++            Class<?> c = load(n);
++            if (c.getSuperclass() != null) return c.getSuperclass().getName().replace('.', '/');
++            return c.isInterface() ? Naming.javaObject : null;
++        }
++
++        private String[] interfaces(String n) throws ClassNotFoundException {
++            if (n.equals(thisName)) return thisInterfaces;
++            Class<?>[] is = load(n).getInterfaces();
++            String[] r = new String[is.length];
++            for (int k = 0; k < is.length; k++) r[k] = is[k].getName().replace('.', '/');
++            return r;
++        }
+     }
+ 
+     private final ClassWriter writer;
+@@ -125,6 +201,8 @@
+             System.out.println(name  + " extends " + superName + " implements " + Useful.listInCurlies(interfaces));
+         }
+ 
++        if (writer instanceof FortressClassWriter)
++            ((FortressClassWriter) writer).noteThis(access, name, superName, _interfaces);
+         super.visit(version, access, name, signature, superName, _interfaces);
+     }
+ 
