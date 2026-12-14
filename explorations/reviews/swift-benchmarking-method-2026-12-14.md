@@ -231,7 +231,7 @@ Per-sweep stamps make all four line up: the forms already call `nanoTime()`, and
 | 9. yield before the slice ends | no | Fortress has no yield, and preemption is not the problem on idle cores. The related lever is priority: at `nice -n 19` the benchmark gives way to every other agent's work whenever cores are busy, which is kind to the others and bad for the measurement (in his thread, one reply recommended raising the priority instead). The curator's to weigh (section "Questions"). |
 | 10. Benchmark Doctor | yes, several rules | Below. |
 | 11. controlled load | yes | The a-to-e experiment, here: 0 to 3 busy loops on the other vCPUs, a few minutes each, to see which statistic stays put. |
-| 12. statistics for a change | yes | Compare two trees by interleaved processes (A B B A ...), at least five pairs, and report the paired differences of the per-process p10 with their range; naive-costs already reports "the median, over the rounds, of the difference inside each round". A rank test such as Mann-Whitney fits once there are 10 values a side. |
+| 12. statistics for a change | yes | Compare two trees by interleaved processes (A B B A ...), at least five pairs, and report the paired differences of the per-process p10 with their range; naive-costs already reports "the median, over the rounds, of the difference inside each round". A rank test such as Mann-Whitney fits once there are 10 values a side. **Note of 2026-12-14:** "at least five pairs" and "10 values a side" are fixed counts; by the correction's principle (the correction sections at the end), counts and test units are decided by statistics at the design review, never fixed in advance. |
 
 Benchmark Doctor's rules here, and whether each would have caught or explained the scatter:
 
@@ -259,9 +259,10 @@ No rule of the Doctor sees a slowdown of the host itself; that needs the canary.
 8. **Rules for the records part** (proposals only; the skill changes by its own method):
    - A kept timing names its sample unit (one sweep, one step), the warm-up dropped, the number of JVM processes, and its location and spread; proposed: the per-process p10, then the median and range over processes.
    - A timing reports its distribution: per process, the five-number summary, p10 and p90; and the lag-1 of its sample series. A lag-1 well above zero means the count of samples overstates the evidence.
-   - A difference between two trees is measured on interleaved processes, at least five pairs, and reported as the paired differences with their range. (This refines "Only a pair of timings taken in one run measures a difference.")
+   - A difference between two trees is measured on interleaved processes, at least five pairs, and reported as the paired differences with their range. (This refines "Only a pair of timings taken in one run measures a difference.") **Note of 2026-12-14:** "at least five pairs" is a fixed count; by the correction's principle (the correction sections at the end), counts and test units are decided by statistics at the design review, never fixed in advance.
    - The machine line names the JVM options in effect, `_JAVA_OPTIONS` included.
    - "Run nothing else beside it" cannot be enforced on a shared container; record what ran beside (`vmstat 1`, load), and prefer a statistic that tolerates it.
+   - **Note of 2026-12-14:** the curator struck timing rules for workers on 2026-12-14 at 16:40 UTC ("I don't want rules for benchmarking for workers. We'll design a benchmark suite later-ish."); these candidate rules wait as the later design's input.
 9. **A shared measurement convention under `explorations/perf-probes/`**: yes, as a convention, not a framework: the line format of proposal 2, the script of proposal 3, a small run wrapper for proposals 4 and 5, and a one-page note of the rules of proposal 8, so that every probe measures alike. Size: about 250 lines in all. Whether to build it is the curator's.
 
 ## Defects
@@ -300,6 +301,8 @@ The brief's points: his principles with his quoted words and sources (sections 1
 - The statistics of section 7: Appendix B.
 
 ## Rules for the skills
+
+**Note of 2026-12-14:** the curator struck timing rules for workers on 2026-12-14 at 16:40 UTC ("I don't want rules for benchmarking for workers. We'll design a benchmark suite later-ish."); the candidate timing rules below (the lag-1 and `_JAVA_OPTIONS` ones) wait as the later design's input.
 
 - In this container, `gh api` refuses repositories outside the session ("GitHub access to this repository is not enabled for this session"), and the proxy refuses `curl` of github.com pages for them. A public repository still reads by `git clone` or `git fetch` over https, by raw.githubusercontent.com, and by a web fetch of its pages. Evidence: the refusals and the successful clones above.
 - Before treating repeated in-process timings as samples, compute their lag-1 autocorrelation: the CC64 passes show +0.4 to +0.6, so their count overstates the evidence (For FACTS, first item).
@@ -401,6 +404,7 @@ What the same raw data shows about per-run statistics (μs):
 
 - The per-series minimum ranges from 823 to 905: the extreme samples he doubted (823 is his rare minimum, "literally 1-5 times in 7000 samples", `detecting-changes.md:44`).
 - The per-series p10 is 873 in 8 of 10 series. The last two processes, `i2c` and `i2d`, sit a level higher as wholes (p10 908, median 912 and 913). In `c10R` the same: p10 873 in 8 of 10, and its last two processes, `i1d` and `i1e`, at 898 and 908. This is his "later series reach a different stable performance level", in his own data.
+  - **Note of 2026-12-14, his correction of 15:42 UTC:** "the i2c and i2d were running alongside other benchmarks that were probably messing with their cache or branch predictor and created a lot of averages noise. In i2a and i2b ones were lucky and the multimodal structure was still apparent." On his own reading, contention beside `i2c` and `i2d` corrupted cache and branch predictor, with the averaging's noise on top, and `i2a` and `i2b` were lucky. The attribution in the bullet above to his "later series reach a different stable performance level" is withdrawn as the sole cause.
 - So pooled raw samples are not independent draws, and a test that counts them as such finds changes that are not there. A two-sided Mann-Whitney U-test (normal approximation, ties corrected) over pooled clean samples of two measurements of this benchmark at the same load and the same iteration count, c10's six `i1` series (5,508 samples, median 898) against c10R's five `i1` series (4,355 samples, median 909): z = −23.5, p ≈ 8 × 10^-122. Against c10R's first three `i1` series alone, medians 898 and 898: z = −8.1, p ≈ 8 × 10^-16. Within c10, `i1a` to `i1c` against `i1d` to `i1f`: z = 1.4, p = 0.16. For a test, the unit of independence is the series, the process, not the sample.
 
 ### Where section 1 and proposal 4 stand after this

@@ -365,6 +365,8 @@ The brief's points: the hazards with mechanism, effect on our suite and counter-
 
 ## Rules for the skills
 
+**Note of 2026-12-14:** the curator struck timing rules for workers on 2026-12-14 at 16:40 UTC ("I don't want rules for benchmarking for workers. We'll design a benchmark suite later-ish."); these candidate rules wait as the later design's input.
+
 Candidate timing rules for the records part, each a proposal:
 
 - A kept timing runs one benchmark per JVM process; two benchmarks in one JVM share the library's compiled code and its profiles (For FACTS, second item).

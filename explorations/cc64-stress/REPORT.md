@@ -291,6 +291,8 @@ Every JVM here prints `Picked up _JAVA_OPTIONS: ...`. Its full value:
 
 **Why it is set:** not found. It may work around a defect of the AVX-512 Base64 stub on this CPU (family 6, model 173). Changed nothing.
 
+**Note of 2026-12-14:** found: the platform's mitigation of CVE-2026-114938, a heap overflow in HotSpot's AVX-512 Base64 decode intrinsic. The curator recalled it as a recent AI-discovered vulnerability, and a search confirmed it.
+
 It is still worth recording among the JVM options of every kept timing, as the review's proposal 5 says.
 
 ## Defects
