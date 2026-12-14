@@ -44,6 +44,10 @@ A brief holds what only you know: the problem, the question, what the answer is 
   - which build did so;
   - that P-190 rules out such a build as a design;
   - which general change would give every program the same effect, or that none is known.
+- If a review or a probe may offer an option that closes the high-performance path, ask its report to name it as against P-193. Such an option does one of these:
+  - makes a value's representation observable to a program;
+  - gives programs a store's identity;
+  - puts knowledge of representations outside the representation table.
 - A comparison is a brief whose question, from the curator, is about the models, not about the work. It takes one of two forms:
   - One model gets another model's task or work, after the curator complained about that model.
   - Several models do one task, so that their results compare.

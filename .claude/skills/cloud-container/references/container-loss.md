@@ -29,7 +29,7 @@ If the session cannot go on, start a new session in a container that has the che
 
 The tracked `.claude/settings.json` already registers the hook (`hooks.md`). The pass is good when the log's line reads `copier_rc=0` and either `commit=<hash>` with `push=ok`, or `commit=none ahead=0 push=none`. `--run` waits for a runner at work, then makes its pass.
 
-Sessions created from `blinded-fable` back up to `transcripts-blinded`. Earlier coordinating sessions are on `transcripts`. If you arm a backup to `transcripts`, first copy the reference copies (`hooks.md`) into its `scripts/`. Never merge the two branches. When you search the transcripts, search both.
+Sessions created from `blinded-fable` back up to `transcripts-blinded`, which starts on 2026-09-08. Earlier coordinating sessions are on `transcripts`, from 2026-08-19 to 2026-09-17. A transcript before 2026-09-08 is only there. If you arm a backup to `transcripts`, first copy the reference copies (`hooks.md`) into its `scripts/`. Never merge the two branches. When you search the transcripts, search both.
 
 ## Reading another session's transcript
 
@@ -40,6 +40,7 @@ Any session reads another's from the backup branches, with no switch or clone. `
     git grep -l 'some string' origin/transcripts origin/transcripts-blinded -- 'projects/*'
 
 - A transcript up to 64 MiB is `<session>.jsonl`. A larger one is stored as `<session>.jsonl.parts/NNN.jsonl`, cut at line ends. Join it with `cat <session>.jsonl.parts/*.jsonl`.
+- A record of role `user` is not always the curator's words. It can be a hook's message, a tool result, a task notification, a summary or a worker's report. To find the curator's words, first class each record by its author, then read each hit.
 - Workflow agents' transcripts and journals are under `projects/<project>/<session>/subagents/workflows/<run>/`, and the launched scripts under `projects/<project>/<session>/workflows/scripts/`.
 - For a long search, check a branch out as a worktree, a second copy on disk, after you check Avail (`machine.md`): `git worktree add /home/user/fortress-transcripts transcripts`.
 

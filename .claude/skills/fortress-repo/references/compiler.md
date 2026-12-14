@@ -98,7 +98,7 @@ Until the switch-over, a compiled test uses none of these. If a test needs one, 
 
 - It emits no primitive `double` arithmetic.
 - It runs a program's own `coerce` from a numeral once for each numeral in the source text, in the component class's static initializer. The runtime initializes the class of each component that the program's classes name before `run()`, in one task. So a coercion's output comes before the program's first line, and the parallel parts of a coercion's body run one after another there. A coercion that raises there stops the program before `run()`. Where the place's type names a type parameter, the coercion runs instead inside `run()`, the first time that the place is evaluated at each instantiation. A test of a coercion that raises sets `run_exits_nonzero=true` (`tests-writing.md`).
-- The class loader rewrites a template's bytes with ASM. The emitted classfiles stay at version 1.6, because this rewriting keeps no stack-map frames. Do not raise the version.
+- The class loader rewrites a template's bytes with ASM. Every class file is version 50 (`JVM_BYTECODE_VERSION` in `runtimeSystem/InstantiatingClassloader.java`), with stack-map frames that ASM computes. Seven of the one library's number classes have wrong frames (F-521, ledger R-1477). They load only through the verifier fall-back that the JVM allows at version 50 alone. Do not raise the version. JDK 25 has no option that turns the fall-back off: read its "Fail over" lines in `-Xlog:verification=info`. A version-50 class can call a method handle held in a static field. Only `invokedynamic` and method-handle constants need version 51 (F-535). A raise past version 71 also needs a newer ASM: the loader's ASM 9.10.1 refuses version 72 (ledger R-1483).
 - The `value` modifier adds the mark interface `ValueObjectMark` to the object's class. The compiled `SEQV` (`nativeHelpers/equality.java`) reads the mark. The modifier does not inline or unbox the fields.
 - An array of `RR64` values is to be stored as an unboxed `double[]`. The code generator does not build it yet. If your task touches this storage or how numbers are unboxed, first print P-84, P-85, P-190 and P-191.
 
@@ -211,6 +211,7 @@ A small program compiles in about 5 s and runs in about 1 s.
 
 - A crash of the checker prints one line and hides the Java stack. To see the stack, put `-debug stacktrace` before the file: `../bin/fortress compile -debug stacktrace <path>/P.fss`.
 - A failed compile of a program leaves a 0-byte jar in `bytecode_cache/`. A run of the program then prints "Could not load P" and "Resource not found". Read the compile's error instead.
+- Plain `unzip` of a library jar fails on its long class names. List the jar's entries with `unzip -Z1 <jar>`, and read one class with `javap -cp <jar> '<class>'`.
 
 ## Before an edit
 

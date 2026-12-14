@@ -43,6 +43,8 @@ Run `wait_for` until it returns 0, each time in a new Bash call. Give that call 
         grep -n '^BUILD \|^Total time:\|^OK (\|^FAILURES!!!\|^Tests run:\|^EXIT=' "$1"
     }
 
+To change a script that is running, write the new text to another file, and `mv` it over the old one. Bash reads a running script as it goes, so an edit in place breaks the run.
+
 If your brief says that you run beside a batch, a run of other agents that build and test at the same time, run every build, suite, stage and program under `nice -n 19`, after `nohup`. Run one command of your own at a time that starts a JVM. The JVMs that it starts count with it.
 
 - Start such a command only when the `available` column of `free -g` shows 6 GB or more. If it shows less, check again in each call of a wait, as `wait_for` waits, for at most 30 minutes. If it still shows less, start nothing and report back.

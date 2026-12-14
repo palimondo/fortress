@@ -143,3 +143,9 @@ From `cold-read-2.md` (the coordinator's scratchpad, `skill-outline/checks/`), w
 
 - `machine.md`, "The machine": two hosts that report the same CPU name differ in speed; a timing names its host's MHz and boot time. `explorations/perf-probes/walk-check-time/REPORT.md`: the count stage took 90.2 s and 131 s on two 2.10 GHz placements of 2026-12-10. Settled by the coordinator.
 - The same bullet, 2026-12-11: the host defined, told apart by its boot time and `cpu MHz`, "half again as long", "CPU model". The cold read `explorations/coordinator/skill-cold-reads/2026-12-11-premises.md` (commit `deeea9a6b0`), its fixes settled by the coordinator.
+
+## The skill batch of 2026-12-14
+
+- `container-loss.md`, "Re-arming the backup" and "Reading another session's transcript": the two branches' date ranges, and a `user` record classed by its author. `explorations/reviews/verifier-class-version-dossier-2026-12-14.md`, "Rules for the skills" and "Decisions"; settled by the coordinator.
+- `machine.md`, "The network": `gh api` and `curl` of `github.com` refused for a repository outside the session's scope, `git clone`, `git fetch`, `raw.githubusercontent.com` and a web fetch not refused. A worker's report of 2026-12-13; settled by the coordinator.
+- `machine.md`, "The caches and the JVM's instruments", and `SKILL.md`, "The parts": `explorations/reviews/jvm-benchmarking-method-2026-12-14.md`, sections 3 (the machine line), 4.7, 4.8, 4.9, 4.10 and 5. `LogCompilation` over `PrintInlining`: the same note, 4.10 and 5, and `explorations/perf-probes/offset-cost/REPORT.md:196`. The `_JAVA_OPTIONS` reason: `explorations/cc64-stress/REPORT.md`, its note of 2026-12-14. Platform facts, settled by the coordinator; no timing rule, by the curator's words of 16:40 UTC 2026-12-14.

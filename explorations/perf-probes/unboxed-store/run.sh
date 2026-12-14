@@ -9,7 +9,9 @@
 #                       components whose .fss or .fsi the patch changes (and FortressLibrary where NativeArray.fsi
 #                       changes) into tmp/ub/lib-<v>, a copy of tmp/ub/lib-base less the native wrappers of the
 #                       helper classes that the patch changes, with the shadow first on the class path; then take
-#                       the patch off, and give the patched files their dates again.
+#                       the patch off, and give the patched files their dates again.  A patch that touches
+#                       only Java compiles no component and still exits 0: for the library to rebuild, the
+#                       patch must touch a file of Library/FortressLibrary.  The zero exit is no proof.
 #   build <prog>        lay out <prog> (c4h, c5h; also c4, c5 unhacked) in tmp/ub/<prog>/w/src as the speed
 #                       probe's run.sh does, link its quick check and driver against tmp/ub/lib-base, and run
 #                       the quick check at FORTRESS_THREADS=1 (out/run-<prog>-base.txt).
