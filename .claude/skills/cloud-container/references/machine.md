@@ -8,16 +8,16 @@
 - On a host of the same CPU model, the same work can take up to half again as long. Give each timing its host's MHz and boot time, and compare two timings only if they ran on one host.
 - A Workflow run starts at most two agents at a time on this machine. The others wait for a free slot. Two agents that build share the four cores.
 
-## The caches and the JVM's instruments
+## The CPU caches and the JVM's profiling tools
 
-- The caches: L1 data 48 KiB and L2 2 MiB for each vCPU, and L3 504 MiB, which the host's other tenants share.
-- The guest cannot see the clock speed. It has no `cpufreq` folder under `/sys/devices/system/cpu/cpu0/`, and `cpu MHz` reads a constant.
-- It has no hardware performance counters and no `perf` binary. Only software events, such as `cpu-clock`, count.
+- The CPU caches: L1 data 48 KiB and L2 2 MiB for each CPU, and L3 504 MiB, which the host's other tenants share.
+- The machine cannot see its current clock speed. There is no `cpufreq` folder under `/sys/devices/system/cpu/cpu0/`, and the `cpu MHz` line gives a fixed value for each host. That value tells hosts apart, so keep recording it with timings. It does not show the speed of a run.
+- It has no hardware performance counters and no `perf` binary.
 - `System.nanoTime()` costs about 23 ns a call, and it advances in steps of about the same size.
 - It has no `hsdis`, so `-XX:+PrintAssembly` prints the code as hex. Ubuntu's `libhsdis0-fcml` does not work with JDK 25. `explorations/java-baseline/asm-count.py` cuts the hex by method and disassembles it with `objdump`.
 - Read C2's inlining decisions with `-XX:+LogCompilation -XX:LogFile=<file>`, not with `-XX:+PrintInlining`, whose lines from different compiler threads interleave. `explorations/perf-probes/offset-cost/lcsum.py` and `lctree.py` read the log.
-- JITWatch needs JavaFX, so it does not run in the container. Open the `LogCompilation` file with it on a desktop.
-- The platform sets `_JAVA_OPTIONS` to `-XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock`, and each JVM prints a line `Picked up _JAVA_OPTIONS` on its error stream. It is the platform's mitigation of CVE-2026-114938, a heap overflow in HotSpot's AVX-512 Base64 decode intrinsic. It unlocks the diagnostic options and turns the two Base64 intrinsics off.
+- JITWatch needs JavaFX, which this container lacks: read the `LogCompilation` file directly.
+- The platform sets `_JAVA_OPTIONS` to `-XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock`, and each JVM prints a line `Picked up _JAVA_OPTIONS` on its error stream. It is the platform's mitigation of CVE-2026-114938, a heap overflow in HotSpot's AVX-512 Base64 decode intrinsic. It unlocks the diagnostic options and turns the two Base64 intrinsics off. Ignore the `Picked up _JAVA_OPTIONS` line when you read a JVM's error output, and leave the variable set.
 
 ## The disk allowance
 
@@ -30,7 +30,7 @@
 
 ## The network
 
-Outbound HTTPS goes through the session's proxy, which blocks some hosts. `web.archive.org` resets the connection, and the proxy refuses `labs.oracle.com`. For a GitHub repository outside the session's scope, the proxy refuses `gh api` and `curl` of `github.com`. `git clone`, `git fetch`, `raw.githubusercontent.com` and a web fetch of it work.
+Outbound HTTPS goes through the session's proxy, which blocks some hosts. `web.archive.org` resets the connection, and the proxy refuses `labs.oracle.com`. For a GitHub repository that is not attached to this session, the proxy refuses `gh api` and `curl` to `github.com`. `git clone` and `git fetch` of it work, and `raw.githubusercontent.com` serves its files.
 
 - If you need a research PDF from these hosts, name it in your report. Only the curator can upload it into the session.
 - To read an archived page that is not a PDF, fetch it through the pure.md reader relay: `https://pure.md/https://web.archive.org/web/<timestamp>if_/<url>`. The `if_` after the timestamp is required.

@@ -47,6 +47,7 @@ Until the switch-over, the prelude lacks these rules of `revival-changes.md` and
 - Its `RR64` converts only an `RR32` and a numeral, and its `RR32` only a numeral. So a `ZZ32` value where an `RR64` is expected is refused (ledger R-442). It declares no `isInfinite`.
 - It declares integer powers only at `ZZ32`, `NN32` and `NN64`, with an exponent of the base's type. Its `RR64` power takes an `RR64` or `ZZ32` exponent. At a negative exponent, its `ZZ32` power gives 0 for a base other than 1, -1 and 0, and at the base 0 throws a Java exception that no `catch` sees (ledger R-441, R-523).
 - It declares `/` only at `RR64`, so a compiled `7 / 2` is a static error. It declares `DIV` in each integer type, so `DIV` truncates on both paths.
+- Its `nanoTime()` answers an `RR64`, so `DIV` does not apply to it.
 - Its `BOXPLUS`, `BOXMINUS`, `BOXDOT` and `BOXCROSS` wrap. Its `DOTPLUS`, `DOTMINUS` and `DOTCROSS` saturate, where the one library's `DOTPLUS`, `DOTMINUS` and `DOTTIMES` wrap. It declares no `DOTTIMES` (ledger R-348).
 
 ## What the compiled path cannot compile yet
@@ -98,7 +99,7 @@ Until the switch-over, a compiled test uses none of these. If a test needs one, 
 
 - It emits no primitive `double` arithmetic.
 - It runs a program's own `coerce` from a numeral once for each numeral in the source text, in the component class's static initializer. The runtime initializes the class of each component that the program's classes name before `run()`, in one task. So a coercion's output comes before the program's first line, and the parallel parts of a coercion's body run one after another there. A coercion that raises there stops the program before `run()`. Where the place's type names a type parameter, the coercion runs instead inside `run()`, the first time that the place is evaluated at each instantiation. A test of a coercion that raises sets `run_exits_nonzero=true` (`tests-writing.md`).
-- The class loader rewrites a template's bytes with ASM. Every class file is version 50 (`JVM_BYTECODE_VERSION` in `runtimeSystem/InstantiatingClassloader.java`), with stack-map frames that ASM computes. Seven of the one library's number classes have wrong frames (F-521, ledger R-1477). They load only through the verifier fall-back that the JVM allows at version 50 alone. Do not raise the version. JDK 25 has no option that turns the fall-back off: read its "Fail over" lines in `-Xlog:verification=info`. A version-50 class can call a method handle held in a static field. Only `invokedynamic` and method-handle constants need version 51 (F-535). A raise past version 71 also needs a newer ASM: the loader's ASM 9.10.1 refuses version 72 (ledger R-1483).
+- The class loader rewrites a template's bytes with ASM. Every class file is version 50 (`JVM_BYTECODE_VERSION` in `runtimeSystem/InstantiatingClassloader.java`), with stack-map frames that ASM computes. Seven of the one library's number classes have wrong frames (F-521, ledger R-1477). They load only through the verifier fall-back. When a class's stack-map frames fail, the JVM checks the class with its older verifier, which infers types. The JVM falls back only at version 50. Do not raise the version. To see which classes load through the fall-back, run the JVM with `-Xlog:verification=info` and read its "Fail over" lines. JDK 25 has no option that turns the fall-back off. A version-50 class can call a method handle held in a static field. Only `invokedynamic` and method-handle constants need version 51 (F-535). If the version is ever raised past 71, the loader also needs a newer ASM: its ASM 9.10.1 refuses version 72 (ledger R-1483).
 - The `value` modifier adds the mark interface `ValueObjectMark` to the object's class. The compiled `SEQV` (`nativeHelpers/equality.java`) reads the mark. The modifier does not inline or unbox the fields.
 - An array of `RR64` values is to be stored as an unboxed `double[]`. The code generator does not build it yet. If your task touches this storage or how numbers are unboxed, first print P-84, P-85, P-190 and P-191.
 
@@ -211,7 +212,7 @@ A small program compiles in about 5 s and runs in about 1 s.
 
 - A crash of the checker prints one line and hides the Java stack. To see the stack, put `-debug stacktrace` before the file: `../bin/fortress compile -debug stacktrace <path>/P.fss`.
 - A failed compile of a program leaves a 0-byte jar in `bytecode_cache/`. A run of the program then prints "Could not load P" and "Resource not found". Read the compile's error instead.
-- Plain `unzip` of a library jar fails on its long class names. List the jar's entries with `unzip -Z1 <jar>`, and read one class with `javap -cp <jar> '<class>'`.
+- Extracting a jar of `bytecode_cache/` with plain `unzip` fails: its class names are too long for file names. List the jar's entries with `unzip -Z1 <jar>`, and read one class with `javap -cp <jar> '<class>'`.
 
 ## Before an edit
 

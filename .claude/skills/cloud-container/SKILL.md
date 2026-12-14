@@ -1,6 +1,6 @@
 ---
 name: cloud-container
-description: "How the cloud platform this repository is worked on behaves, apart from Claude Code and the repository: the machine (4 CPUs, about 15 GB of memory, no swap, timings that differ between sessions), the disk allowance and why df misleads, a disk full with no space left on device and what to delete, the network proxy and its blocked hosts (web.archive.org, labs.oracle.com), the platform's stop of the session's process about every 13 hours, idle stops and VM restarts, a VM restart that rolls the disk back, the weekly usage limit stopping a run, send_later check-ins that keep the session busy across a stop, the transcript backup and its blind spots, reading another session's transcript, the platform's git-check Stop hook, and a lost container: re-provisioning, re-arming the backup, recovering the work. Load it when the disk fills or df looks wrong, when a host cannot be reached, after the session's process was stopped or the VM restarted, when commits are missing after a restart, before arming check-ins for a long wait, when the backup fails to push, and when a container is lost or a session must go on in another."
+description: "How the cloud platform this repository is worked on behaves, apart from Claude Code and the repository: the machine (4 CPUs, about 15 GB of memory, no swap, timings that differ between sessions), profiling (no perf, no hsdis, LogCompilation), the disk allowance and why df misleads, a disk full with no space left on device and what to delete, the network proxy and its blocked hosts (web.archive.org, labs.oracle.com), the platform's stop of the session's process about every 13 hours, idle stops and VM restarts, a VM restart that rolls the disk back, the weekly usage limit stopping a run, send_later check-ins that keep the session busy across a stop, the transcript backup and its blind spots, reading another session's transcript, the platform's git-check Stop hook, and a lost container: re-provisioning, re-arming the backup, recovering the work. Load it when the disk fills or df looks wrong, when a host cannot be reached, after the session's process was stopped or the VM restarted, when commits are missing after a restart, before arming check-ins for a long wait, when the backup fails to push, and when a container is lost or a session must go on in another."
 ---
 
 # The cloud container
@@ -41,7 +41,7 @@ The platform stops the session's process about every 13 hours and when the sessi
 
 ## The parts
 
-- `references/machine.md`, for every agent: the machine and its JVM instruments, timings across sessions, parallel agents, the disk allowance and a full disk, the blocked hosts.
+- `references/machine.md`, for every agent: the machine, its CPU caches and profiling tools, timings, parallel agents, the disk allowance and a full disk, the blocked hosts.
 - `references/stops.md`, for every agent: the kinds of process stop and their signs, a disk rolled back, the weekly usage limit, what a stop keeps here. Its section on check-ins is for the coordinating session.
 - `references/hooks.md`, for the coordinating session: the transcript backup and its blind spots, the git-check hook and how it is turned off.
 - `references/container-loss.md`, for the coordinating session: re-provisioning, re-arming the backup, reading another session's transcript, recovering the work.

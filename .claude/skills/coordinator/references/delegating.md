@@ -44,7 +44,7 @@ A brief holds what only you know: the problem, the question, what the answer is 
   - which build did so;
   - that P-190 rules out such a build as a design;
   - which general change would give every program the same effect, or that none is known.
-- If a review or a probe may offer an option that closes the high-performance path, ask its report to name it as against P-193. Such an option does one of these:
+- If a review or a probe may offer an option that P-193 rules out, ask its report to name it as against P-193. Such an option does one of these:
   - makes a value's representation observable to a program;
   - gives programs a store's identity;
   - puts knowledge of representations outside the representation table.

@@ -2151,3 +2151,10 @@ The cold read of these changes, 2026-12-12, its flags settled by the writer (`ex
 - `tests-writing.md`, "A test program": each `typecase` arm on its own line. A worker's report of 2026-12-13; settled by the coordinator.
 - `session.md`, "Long commands": a script changed during a live run of it is written to another file and moved over the old one. A worker's report of 2026-12-13; settled by the coordinator.
 - `explorations/perf-probes/unboxed-store/run.sh`, its header, not a part: the `lib` mode's zero exit for a patch of Java only. A worker's report of 2026-12-13; settled by the coordinator.
+- `compiler.md`, "What the code generator does": the verifier fall-back defined where used; how to see the classes that load through it; the ASM 9.10.1 limit stated as a condition of a raise past 71. The cold read of 2026-12-14 on commit dd2603e332; settled by the coordinator.
+- `compiler.md`, "Running": the failing `unzip` named as an extraction of a `bytecode_cache/` jar. The cold read of 2026-12-14; settled by the coordinator.
+- `compiler.md`, "The compiler's prelude, until the switch-over": the prelude's `nanoTime()` answers an `RR64`, moved here from `revival-changes.md`. The cold read of 2026-12-14; settled by the coordinator.
+- `interpreter.md`, "The model program": the stale pass count cut; the gate does not run microGPT; how `MG_BASE` is set, and its doubled time. The cold read of 2026-12-14; settled by the coordinator.
+- `revival-changes.md`, "Numbers": the exponent sentence shortened; a negative power of ten written as a division; the `AnyIntegral` sentence given its subject and the place of `ZZ32`'s `^`; `nanoTime() / 1000000` is a `QQ`. The cold read of 2026-12-14; settled by the coordinator.
+- `session.md`, "Long commands": a running script keeps its old text until its next start. The cold read of 2026-12-14; settled by the coordinator.
+- `tests-writing.md`, "A test program": the `typecase` form shown as a code block. The cold read of 2026-12-14; settled by the coordinator.

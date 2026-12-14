@@ -43,7 +43,7 @@ Run `wait_for` until it returns 0, each time in a new Bash call. Give that call 
         grep -n '^BUILD \|^Total time:\|^OK (\|^FAILURES!!!\|^Tests run:\|^EXIT=' "$1"
     }
 
-To change a script that is running, write the new text to another file, and `mv` it over the old one. Bash reads a running script as it goes, so an edit in place breaks the run.
+To change a script that is running, write the new text to another file, and `mv` it over the old one. Bash reads a running script as it goes, so an edit in place breaks the run. The run goes on with the text that it started with. The new text takes effect at the next start.
 
 If your brief says that you run beside a batch, a run of other agents that build and test at the same time, run every build, suite, stage and program under `nice -n 19`, after `nohup`. Run one command of your own at a time that starts a JVM. The JVMs that it starts count with it.
 
