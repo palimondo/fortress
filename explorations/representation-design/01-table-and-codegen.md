@@ -73,6 +73,7 @@ The base rows are the payload objects of today's table, `NamingCzar.payloadObjec
 - Two types with one layout stay two types. The layout says how a value travels. The type chooses its operations: `NN32`'s helpers give the unsigned meaning of an `int` (`nativeHelpers/simpleUnsignedIntArith.java`).
 - `Boolean` is in the team's first case, "1) primitive. ZZ{8,16,32,64}, RR{32,64}, Boolean" (`compiler/optimization/Unbox.java:20-28`).
 - `Char` is not named by P-192. It is a `value object` over an `int` payload (`ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi:188`; `payloadObjects`), so the same rule makes it flat. It has the lowest priority.
+- **A named limit: sub-word storage.** A value object over a sub-word bit pattern, such as the curator's bfloat16 case of 2026-11-08 or his Byte and Float16 question of 2026-11-22 (the speed roadmap's item 17), holds its bits in an `I` row's field, so the table as decided gives it an `int` slot and its arrays an `int[]` store, correct and unboxed but not compact; short and byte store kinds and the FP16 and BF16 arithmetic are not this work's, and go with the speed roadmap's `float` stage, parked beside R-1092 (`coordinator/PLAN.md`, "Off the path, parked").
 
 ### 2.2 The recursive rule
 
