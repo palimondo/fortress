@@ -18905,3 +18905,33 @@ pointers to F-352 rewritten to F-396 in: P-33
 ### F-529
 
 2026-12-14 11:37Z · added · from `explorations/reviews/jvm-benchmarking-method-2026-12-14.md`, "For FACTS" · from `explorations/reviews/jvm-benchmarking-method-2026-12-14.md`, "4.6 Garbage collection" · commit `998a53fbf` · by record writer: the JVM-method report's fifth hand-over: Epsilon on the boxed CC64 forms, its reach on this machine and its time without a pre-touched heap; the rule to pre-touch left to the skills
+
+### F-521
+
+2026-12-14 20:25Z · rewritten · from `explorations/perf-probes/valhalla-ea/REPORT.md`, "4.1 The classes as compiled, and the verifier" · by record worker: the seven on JDK 28 EA, a class outside them raised alone, R-1483's ASM block past 71, and JDK 25's missing FailOverToOldVerifier option (dossier 3.2) added
+
+- F-521 **The compiled path writes its class files at class-file version 50 with stack-map tables, and seven of the one library's number classes load only through the verifier fallback that the JVM allows at version 50 alone.** The version is the one constant `JVM_BYTECODE_VERSION` (`runtimeSystem/InstantiatingClassloader.java:78`, `Opcodes.V1_6`), which the code generator and the class loader read; their writers compute the frames with ASM's `COMPUTE_FRAMES`. The classes `fortress.FortressLibrary$ZZ`, `$ZZ32`, `$RR64`, `$ZZ64`, `$NN64`, `fortress.FortressBuiltin$NN32` and `$RR32` fail the JVM's type-checking verifier, because some of their frames record `java/lang/Object` at a join where the real type is needed (R-1477). So the class-file version cannot be raised until they are fixed, also for a later step that needs version 51 or above, such as `invokedynamic`: raised to 51, `ZZ32` fails to load with `VerifyError: Bad return type` (R-1477). No program fails today. Limits: one program, `CC64MandelbrotStored`, on the one library; the 559 stamped classes that it loaded passed the type checker; other programs' stamped classes and the compiler's prelude were not logged. Evidence: observed in one run at `e188e9ab72` on JDK 25.0.5.1, the class files counted (894 stamped, the 1,575 of `FortressLibrary`'s jar and the 64 of the program's, all version 50.0) and the JVM's verification log read, then a scratch run with two classes raised to 51; the cause read in the code (`compiler/codegen/ManglingClassWriter.java:39-55`). Detail: `reviews/valhalla-state-2026-12-14.md`, "5. What the tree's class files are today (measured)".
+
+### F-530
+
+2026-12-14 20:25Z · added · from `explorations/perf-probes/valhalla-ea/REPORT.md`, "3.3 Layouts, as the JVM prints them and reports them" · by record worker
+
+### F-531
+
+2026-12-14 20:25Z · added · from `explorations/perf-probes/valhalla-ea/REPORT.md`, "3.5 Scalarization across calls" · by record worker
+
+### F-532
+
+2026-12-14 20:25Z · added · from `explorations/perf-probes/valhalla-ea/REPORT.md`, "4.2 The conversion, and what each change is for" · by record worker
+
+### F-533
+
+2026-12-14 20:25Z · added · from `explorations/perf-probes/valhalla-ea/REPORT.md`, "4.4 Allocation and time against the unconverted program" · by record worker
+
+### F-534
+
+2026-12-14 20:25Z · added · from `explorations/perf-probes/valhalla-ea/REPORT.md`, "4.4 Allocation and time against the unconverted program" · by record worker
+
+### F-535
+
+2026-12-14 20:25Z · added · from `explorations/reviews/verifier-class-version-dossier-2026-12-14.md`, "4.3 The probe: what a version-50 class can and cannot do" · by record worker
