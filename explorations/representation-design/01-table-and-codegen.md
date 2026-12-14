@@ -129,6 +129,8 @@ The team's sketch packs a struct into integer words: `Contains` sums bit widths,
 - `FortressMethodAdapter`'s entries (`compiler/nativeInterface/FortressMethodAdapter.java:173-190`): each box class's `getValue` and `make` descriptors, for the native wrappers;
 - `NumeralCoercionFold.REPRESENTATION` (`compiler/codegen/NumeralCoercionFold.java:61-71`): each built-in type's Java type, for the numeral fold.
 
+**Six more places hold the same knowledge** (F-519; the compiler architecture review, `reviews/compiler-architecture-review-2026-12-14.md`, section 1.1): the run time's own maps (`runtimeSystem/Naming.java:276-323`), the numeral emitters with `numeralTarget`, `CodeGen.NUMBER_CONVERSIONS`, the literal and condition boxes, the loader's size box (`runtimeSystem/MethodInstantiater.java:236-247`), and the foreign tables that read a native helper's Java types back as Fortress types (`compiler/NamingCzar.java:416-497`).
+
 **The design.** One Java class, in the role of the team's `compiler/optimization/Unbox.java`, holds the table. P-192 cites that file as the rule's ground. The class holds:
 
 - the base rows: type, payload class, layout, and the methods that make and open a box;
@@ -139,7 +141,7 @@ The team's sketch packs a struct into integer words: `Contains` sums bit widths,
 - the flatten function of section 4.1;
 - the descriptor cap of section 4.2.
 
-It has two fronts. The compile-time front reads Fortress types (it needs the `nodes` classes). The run-time core reads JVM descriptors and records, and depends on no class of the checker, since the loader runs it in every program's JVM. The five places above read the table in place of their copies.
+It has two fronts. The compile-time front reads Fortress types (it needs the `nodes` classes). The run-time core reads JVM descriptors and records, and depends on no class of the checker, since the loader runs it in every program's JVM. The eleven places read the table in place of their copies: rung C1 makes the first ten read it, and rung K5 the foreign tables (`00-rungs.md`).
 
 **The record.** The loader sees a program's value type only as a class name in a static argument. It cannot run the checker. So the code generator writes each value object's layout into the object's class, and the loader reads it. Recommendation (Q2): a `static final String` constant field with a `ConstantValue`, such as `$layout = "re:D;im:D"`. A generic value object's template holds its field types with the static parameters named, such as `"x:T"`, and the loader substitutes them at stamping. The loader reads the constant from the class's bytes with ASM's `ClassReader`, and defines no class to read it (document 2, section 2.2). The alternatives: a custom class-file attribute, which works the same way and is harder to read; or computing the layout from the class's instance fields, which depends on field order and on how cells compile.
 
@@ -156,7 +158,7 @@ It has two fronts. The compile-time front reads Fortress types (it needs the `no
 
 - `compiler/optimization/UnboxJUTest` (new). It asserts the base rows; `CC64` gives DD; `Cell` gives ID; `(ZZ32, CC64)` gives IDD; `Named` is boxed; a value object with a `var` field is boxed; a recursive value object is boxed and the computation ends; a generic value object has no layout at an open parameter and D at `RR64`; `U`, with a body field, gives DD; a value object with no field and `()` give the empty layout; a descriptor whose slots would pass 255 words boxes its widest parameters. It fails first, since `Unbox.java` has no such methods.
 - A JUnit test that compiles `value object CC64(re: RR64, im: RR64)`, reads its class from the jar (as `compiler/codegen/ArmInLineJUTest.java` reads a compiled class), and asserts the record `re:D;im:D`. It also asserts that the run-time core computes from the record the same layout that the compile-time front computes from the types. It fails first, since no record is written.
-- **The quick checks unchanged.** The table changes no generated code: the five places read it and give the same answers. The three quick checks pass 7 of 7 at one and four threads, with every check line equal to the base's, the times cut.
+- **The quick checks unchanged.** The table changes no generated code but the layout record: the places read it and give the same answers. The compiler architecture review's byte oracle shows it (its section 3.1), with each value object's layout record the one difference named (`00-rungs.md`, "How each rung is verified"). The three quick checks pass 7 of 7 at one and four threads, with every check line equal to the base's, the times cut.
 
 ## 3. The code generator's rules inside one method
 
@@ -504,8 +506,8 @@ The criterion holds where the `CC64` form's time is within the rounds' spread of
 
 The rung table, with each rung's dependencies under the batch rules, its earliest batch, what it awaits and its size, and the totals counted once, is `00-rungs.md`; it holds where this section and it differ. This document's rungs, in fork 5's order, the arithmetic first (the coordinator's determination, item 661; the array review, section 6, option 5b):
 
-- **C1, the table** (section 2): the class in `Unbox.java`'s role, the five copies reading it, the layout record, zero-slot layouts. No speed of its own.
-- **C2a, one-slot arithmetic** (sections 3, 4.1, 4.2 and 5): unboxed entries in both forms, the native-binding template, G, M and Z's general form, at every one-slot type. Slice 2's 511 lines for G, M and Z at two types, without entries, are its prototype (measured).
+- **C1, the table** (section 2): the class in `Unbox.java`'s role, ten of the eleven places reading it (the eleventh, the foreign tables, through K5), the layout record, zero-slot layouts. No speed of its own.
+- **C2a, one-slot arithmetic** (sections 3, 4.1, 4.2 and 5): unboxed entries in both forms, the native-binding template, G, M and Z's general form, at every one-slot type; the template at `NN32`, `NN64` and `Char` is C8's, after K5. Slice 2's 511 lines for G, M and Z at two types, without entries, are its prototype (measured).
 - **C2b, the other value types** (sections 3, 4.1 and 4.2): the same rules at every value type of several slots or of none: static entries over a receiver's slots, constructions as slots with their body fields, field selection, multi-slot locals and parameters, `()` results as `V`; multi-slot results as boxes, staging until C4. The split keeps each type's locals with its operators' entries (section 3.4).
 - **C3, static choice and dispatch** (sections 4.4 and 4.5): the one choice function, static choice, the dispatch methods' flat positions and arms, and the arms data. Document 2's rule a lands after it.
 - **C4, the carrier** (sections 4.3 and 4.8): R2, tuples as results, the loader's carrier classes.
@@ -513,7 +515,8 @@ The rung table, with each rung's dependencies under the batch rules, its earlies
 - **C6, fields** (section 4.6), body fields included.
 - **C7a, cells** (section 4.7), with document 3's cell log (its section 3.5), after document 3's S1.
 - **C7b, tasks and tuple classes** (sections 4.8 and 4.10).
-- **C8, the remaining types:** `ZZ64`, `NN32`, `NN64`, `RR32` and `Char` through every rule, mostly tests.
+- **C8, the remaining types:** the template at `NN32`, `NN64` and `Char`, after K5; `ZZ64`, `NN32`, `NN64`, `RR32` and `Char` through every rule, mostly tests.
+- **The consolidation rungs before them** (the compiler architecture review, section 4.1): K1, flatten v0, in a batch of its own before C1; K2, K3, K4 and K5; and R-1477's frames fix. Their places and dependencies are in `00-rungs.md`.
 - **Later, optional:** C9, `SEQV` slot by slot (Q7); C10, the `native.` wrapper folded (Q8).
 
 **What each step is expected to give**, where a probe measured a prototype of it:
@@ -522,7 +525,7 @@ The rung table, with each rung's dependencies under the batch rules, its earlies
 - Document 2's L2a, with C2a's Z, reaches the library's generic code: on the prototypes, 30 % (C4) and 23 % (C5) off the step against the layout alone, and with p 33 % and 30 % off the floor F1, at one thread, every round (measured: slice H, sections 1 and 11). The prototypes named library classes and operators; the general forms are not measured.
 - Document 2's L4a, after L3a, reaches the store's reads. The sized-bounds probe timed the leaf under the loader's rules with plain access and `int` counters: 50 % and 44 % off its floor (measured, on rule r's named classes: the array review, section 3, "How they weigh").
 
-**Size.** Document 1's rungs come to 9.5 (estimate; `00-rungs.md`), against the plan's 7 to 10 for the code generator alone (`PLAN.md`, section 3). The difference is the multi-slot work that P-192 adds: the carrier and the value objects' own fields. The whole work, counted once, is in `00-rungs.md`.
+**Size.** Document 1's rungs come to 10 (estimate; `00-rungs.md`), C1 widened to eleven places included, against the plan's 7 to 10 for the code generator alone (`PLAN.md`, section 3). The difference is the multi-slot work that P-192 adds: the carrier and the value objects' own fields. The whole work, counted once, is in `00-rungs.md`.
 
 
 ## 10. Open risks
