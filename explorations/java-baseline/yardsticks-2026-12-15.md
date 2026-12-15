@@ -105,3 +105,38 @@ The command, from the run folder, with `LANG=C.UTF-8 LC_ALL=C.UTF-8`: `java -Dfi
 1. 2,000 steps with the first 500 dropped, as `python-comparison.md`'s section 4 records the method; the brief's "500 steps" is read as November's table's "after 500 steps". Alternative: a 500-step run, a statistic November did not take.
 2. Schedule 1,000, as above. Alternative: `2000 2000 1`, which keeps the learning rate positive but leaves the oracle from the third loss on.
 3. One run, as asked; the 16 % is not re-measured.
+
+## 8. Scalar Python at the flat programs' shape, measured later the same day
+
+At the curator's go, a twin of the Java baseline in bare CPython was written and timed once: `python-baseline/`, the Java program line for line in floats and lists (section 1's Java row), with the hand-written backward pass, 16 padded positions, the same Adam and hyperparameters, and no NumPy, `array` module or C extension. It answers what section 1's pure-Python row cannot: what bare CPython costs at the shape and the work of the flat programs. Karpathy's `microgpt.py` stays in the table as the historical reference; it differs in method (a graph of scalar `Value` objects) and in work (7.27 positions a step, sequential). This section adds to the table of section 1; the text above stands as written.
+
+**The figure.** **14.82 ms** a step with Adam, the mean of steps 21 to 320, 16 padded positions.
+
+    program                          step ms, 2026-12-15   positions   load at start   start, UTC
+    scalar Python (python-baseline)  14.82                 16          0.01            08:33:11
+
+- Statistic: as section 1's pure-Python row and `python-comparison.md`, section 4: a timer (`time.perf_counter`) around each step and its Adam update, 320 steps at batch 1 on documents 0 to 319 from the committed weights, the first 20 dropped, the mean of the 300 others. The first 20 steps averaged 12.09 ms; CPython has no compiler to warm up.
+- Spread over the 300 steps: median 14.99, p05 11.21, p25 11.55, p75 17.93, p95 18.71, min 11.00, max 22.54 ms. The steps fall in two groups, about 11 to 12 ms and about 18 ms; per-step times were not kept, so whether the slow steps cluster in time was not seen, and the cause is not known. Every step does the same work: 16 positions, all 16 by 16 attention entries.
+- Losses: the first five `3.3659669475848517 3.4242727838717717 3.177802125458052 3.066355684224198 3.2208830897506235`, the Java baseline's printed values and the oracle's to the checks' tolerances; step 320's loss 1.7968500689918918.
+- Beside the table, one boot (this one and section 7's): 1.3 times compiled Fortress at one thread (C4 11.80, C5 11.02 ms, sections 1 to 4, another boot, so set beside, not differenced), about level with dzaima/APL flat (15.05 ms, section 7, the same boot); 128 times the Java baseline (0.116 ms), 72 times NumPy (0.205 ms); 15 times faster a step than `microgpt.py` (222.0 ms at 7.27 positions), about 33 times a position (0.93 against 30.5 ms). The fastest steps, 11.0 to 11.5 ms, equal compiled Fortress's steady step.
+
+**Validation, before the timing.** From `explorations/run-c4/src`, as the Java baseline runs: `python-baseline/run.sh quick` printed `VERDICT: 7 PASS, 0 FAIL of 7 -- ALL PASS` and `run.sh check` `VERDICT: 40 PASS, 0 FAIL of 40 -- ALL PASS`, against the same files as `java-baseline/run.sh` (`apl/reference/dzaima/w/*.txt`, `apl/reference/dzaima/docs.txt`, `run-c/goldens/*`) at the same tolerances (loss and gradient 10^-12, finite differences 10^-8, loaders and the zero count 0). The differences equal the Java baseline's of `REPORT.md`, section 2: losses 8.9e-16 and 4.4e-16, gradient 8.3e-17, P after Adam 1.9e-16, 464 zero entries, finite differences at most 5.2e-10.
+
+**The machine.**
+
+    machine: date 2026-12-15T08:33:11Z, boot 2026-12-15 08:11:25, nproc 4,
+             cpu 'Intel(R) Xeon(R) Processor @ 2.30GHz' (family 6, model 173),
+             MHz 2300.000 2300.000 2300.000 2300.000
+             load at start 0.01 0.23 0.23; after 0.09 0.25 0.24
+             Python 3.11.18 (/usr/local/bin/python3)
+
+The boot of section 7, not of sections 1 to 4. `ps` before the run showed only the session's own `claude` process and the container's own services; no JVM, no other worker.
+
+**The command.** `explorations/python-baseline/run.sh bench`, which is `python3 -B bench.py 320 20` from `explorations/run-c4/src` with the machine lines before it. A smoke run of the script with 3 steps (`run.sh bench 3 1`) preceded it, to see the script work; it is not a measurement.
+
+**Decisions.**
+
+1. Sums are explicit loops left to right from 0.0, never the builtin `sum()`, so that the arithmetic order is the Java's in any CPython (3.12 changed `sum()` of floats to a compensated sum). Alternative: `sum()` of a generator, faster and in 3.11 the same order.
+2. The Java's four seams (`forRange` and its `RangeBody`) are plain loops here; `dot`, `sum` and `max` stay functions, as the Java's vocabulary has them. The seams serve the Java's variants, which this program has none of. Alternative: keep `forRange` with a closure, one more call a row.
+3. The step's lists are allocated once and reused, as the Java's `Work`; Adam updates in place. Alternative: new lists per step, as the Fortress makes new arrays.
+4. Locals bound only where the Java holds a local (`m0`, `mr`, `dL`), no further hand-tuning of the interpreted loops: the program is the plain twin, not the fastest CPython. Alternative: hoisting attribute lookups and `range` objects, rewriting inner loops as comprehensions, which would shift the figure by an unmeasured amount.
