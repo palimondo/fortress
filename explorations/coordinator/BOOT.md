@@ -16,6 +16,18 @@
 - **The monitor stays struck** at his word of 18:31 UTC 12-14; the unwiring rung rides the first batch (gate step 9's invocation removed from climb-batch-workflow.js, `tools/library-monitor/` retired). The census sweep stays on the shelf.
 - **Both skill pages are updated and the curator was told** (~23:1x UTC 12-14): the page of skill drafts is at version 68 (landed items 157 to 159, the three new coordinator rules; the principles-pipeline draft is item 160 under "Proposed changes", awaiting his yes to its exact words) and the page of fortress-repo changes at version 30 (items 292 to 295; the nanoTime, model-program and numbers changes folded into items 246, 269, 241 and 224). No curator comment newer than what the pages already reflect. Two small points on the draft, for the morning's step 2: the pre-launch review goes to him as one message listing the candidates, one subject seen as a whole (his "We will review it before we launch"), and the draft's "Opus writer" wording follows the delegating part's rule that every writer runs on Opus.
 
+## In flight, 2026-12-15 morning (plan clarity, his ask of ~06:5x UTC)
+
+He reframed the phases: the switch-over finished in spirit, not letter (the milestone F-491); phases 4, 5, 6 interleave since 11-17 (item 512), 12-13 (item 634) and 12-14 (filler word); phase 6 live. Verified against P-33's history. Two Opus workers run (estimate together ~400K written):
+
+1. **Rung classifier**: builds `process-engineering/record-growth/rungs.csv` (batch,landing_commit,landing_utc,rung,phase,label), every landed batch's rungs in phase buckets 1/2/2b/3/4/5/6/process, plus a report; joins per-batch.csv.
+2. **Plan + page + indicator** (xhigh): rewrites PLAN's phases to the interleaved picture (moved lines to PLAN-history under "Moved at the restatement of 2026-12-15"); reviews the revival page with that lens; new "Where it stands" block form with Speed bullet; update.py parses the new PLAN sentences and also writes `record-growth/status.json` + `docs/revival-story/status.json` for his iPhone widget. Lands all three together (the old script parses the sentence the rewrite cuts).
+
+Owed when they land:
+- Republish the revival page by its URL (revival-publish.md's steps; the coordinator publishes, the worker does not).
+- Give him a short paste-ready note for the widget session: the raw GitHub URLs of status.json and rungs.csv and their schemas, so the widget can show the phase overlap and the speed.
+- Forward rule to wire when the batch planner next runs (and into batch.md via the skill writer's next pile): each new batch's manifest classifies every rung by phase, and the record-landing workflow appends the landed rungs to rungs.csv.
+
 ## The morning agenda: the parts that need him, in order
 
 1. **The verifier discussion**, from the dossier's three questions, now grounded by the frames probe. Put as asks, one at a time:
