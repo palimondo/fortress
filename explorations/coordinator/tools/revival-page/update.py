@@ -5,7 +5,7 @@
 
 Reads every value from the record (PLAN.md's "Where we stand" and "The phases", the
 batches' lines in the landed form in PLAN-history.md, the batch's gate summary, FACTS' F-32,
-record-growth/per-batch.csv and, where it exists, record-growth/rungs.csv), rewrites the block
+record-growth/per-batch.csv and, where they exist, record-growth/rungs.csv and yardsticks.csv), rewrites the block
 between <!-- stand:begin --> and <!-- stand:end --> in revival-story.md and revival-story.html
 in its fixed form, writes the state file record-growth/state.json, adds to
 record-growth/landings.csv each missing row, the landing's and that of each landing that a
@@ -64,6 +64,8 @@ PLAN_FIRST = 'batch 5'
 PHASE_TABLE = {'1': ['batch 5'], '2': ['batch 6', 'batch 6b'], '2b': ['batch 6.5', 'batch 6.5b']}
 PHASE_3_RANGE = ('batch 7', 'batch 22c')   # every per-batch.csv row from the first to the second, but those above
 RUNGS_HEADER = ['batch', 'landing_commit', 'landing_utc', 'rung', 'phase', 'label']
+YARDSTICKS = os.path.join(RG, 'yardsticks.csv')                     # the cross-implementation step times; may be missing
+YARDSTICKS_HEADER = ['program', 'step_ms', 'positions', 'measured_utc', 'report']
 RUNG_PHASES = {'0', '1', '2', '2b', '3', '4', '5', '6', 'process'}   # 0: a rung that predates the plan of 2026-09-26
 
 
@@ -315,6 +317,39 @@ def read_rungs():
     return rows
 
 
+def read_yardsticks():
+    """yardsticks.csv's rows, in its order, each {"program", "step_ms", "positions"} with the two numbers as numbers;
+    None where the file is missing.  A header that is not YARDSTICKS_HEADER, an empty or repeated program, a step time
+    or a position count that is not a positive number, a time that is not YYYY-MM-DDTHH:MMZ, or a report that is not a
+    file of the repository stops the script."""
+    if not os.path.exists(YARDSTICKS):
+        return None
+    with open(YARDSTICKS, encoding='utf-8') as f:
+        reader = csv.reader(f)
+        header = next(reader, None)
+        if header != YARDSTICKS_HEADER:
+            stop('%s\'s header is %s, not %s' % (rel(YARDSTICKS), ','.join(header or []), ','.join(YARDSTICKS_HEADER)))
+        rows = [r for r in reader if r]
+    out, seen = [], set()
+    num = lambda x: int(x) if re.fullmatch(r'\d+', x) else float(x) if re.fullmatch(r'\d+\.\d+', x) else None
+    for r in rows:
+        if len(r) != len(YARDSTICKS_HEADER):
+            stop('%s: the row %s has %d cells, not %d' % (rel(YARDSTICKS), ','.join(r), len(r), len(YARDSTICKS_HEADER)))
+        d = dict(zip(YARDSTICKS_HEADER, r))
+        if not d['program'] or d['program'] in seen:
+            stop('%s: the program "%s" is empty or repeated' % (rel(YARDSTICKS), d['program']))
+        seen.add(d['program'])
+        ms, pos = num(d['step_ms']), num(d['positions'])
+        if not ms or not pos:
+            stop('%s: %s\'s step_ms "%s" or positions "%s" is not a positive number' % (rel(YARDSTICKS), d['program'], d['step_ms'], d['positions']))
+        if not re.fullmatch(r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?Z', d['measured_utc']):
+            stop('%s: %s\'s measured_utc "%s" is not YYYY-MM-DDTHH:MMZ' % (rel(YARDSTICKS), d['program'], d['measured_utc']))
+        if not os.path.isfile(os.path.join(ROOT, d['report'])):
+            stop('%s: %s\'s report %s is not a file of the repository' % (rel(YARDSTICKS), d['program'], d['report']))
+        out.append({'program': d['program'], 'step_ms': ms, 'positions': pos})
+    return out
+
+
 def phase_counts(v, rrows):
     """Each phase's batches and rungs for the state file.  The batches of the plan are per-batch.csv's rows and the
     landed-form lines landed no later than this landing; each has the phase it was planned under (the fixed table for
@@ -389,7 +424,8 @@ def phase_counts(v, rrows):
 def state(v):
     """The state file: the schema of the widget session's handover, Proposal A (fortress-widget-handover-2026-12-15.md),
     with "rungs" beside each phase's "batches", "rungs_before_plan", and the array "rungs": every row of rungs.csv, in
-    its order, its batch, rung, phase and label."""
+    its order, its batch, rung, phase and label; and, where yardsticks.csv exists, the array "yardsticks": its rows, in
+    its order, each program, step time in ms and positions a step."""
     rrows = read_rungs()
     counts, before, rungs_before = phase_counts(v, rrows)
     phases = []
@@ -398,7 +434,8 @@ def state(v):
         name = s['name'] if s['name'].startswith('microGPT') else s['name'][:1].upper() + s['name'][1:]
         phases.append({'n': int(p), 'name': name, 'status': s['status'], 'batches': counts[p]['batches'], 'rungs': counts[p]['rungs']})
     tally = lambda checks: {'pass': sum(ok for _, ok in checks), 'of': len(checks)}
-    return {
+    yard = read_yardsticks()
+    out = {
         'schema': 1,
         'batch': v['batch'],
         'landed_at': v['landed_at'],
@@ -415,6 +452,9 @@ def state(v):
         'next': v['next']['batch'] if v['next'] else None,
         'rungs': [{k: r[k] for k in ('batch', 'rung', 'phase', 'label')} for r in rrows or []],
     }
+    if yard is not None:
+        out['yardsticks'] = yard
+    return out
 
 
 def state_text(s):
