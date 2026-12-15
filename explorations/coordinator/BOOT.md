@@ -35,7 +35,6 @@
 - PLAN lines on C5 and on the review "after microGPT compiles"; the stale bucket "Before microGPT compiles" of the review queue.
 - Baselines re-taken at the benchmark suite's batch (compact headers moved them).
 - R-343's claim and class; the judge's three held changes of climb batch 40b (F-487, F-58, F-450).
-- `/MethodClosure.java.orig` at the filesystem root: a byte-for-byte copy of `MethodClosure.java` at `7e658f5aff`, left by a `patch` run on 12-11, so nothing is lost by removing it. Claude Code's built-in safety check refuses any `rm` of a path directly under `/` unless a person approves its prompt (tried 23:2x UTC 12-15, refused with no prompt shown).
 
 ## The record, the machine, the pages
 
