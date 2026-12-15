@@ -5,6 +5,7 @@
 The consequential items that stay after the triages of 2026-11-23 and 2026-12-08, grouped by the work on PLAN's road that needs his word, in PLAN's order; each line gives the question and its default, and the item's own text in (b) gives the other way, the cost, the home and its "Needed by" line. A landing files only its consequential items here, each with its "Needed by" line, and brings this section and its counts in line; its other defaults go to FACTS or the gap ledger (`coordinator/tools/record-landing/routing.md`).
 
 **Counts**, 42 open items, all consequential:
+- Before batch B0 (K1's byte-oracle check): 1.
 - Before the rung that changes `mul`'s leaf or measures the knob's value on the landed tree: 1.
 - Before the checker rung that takes R-1348 and R-834: 1.
 - Before the checker rung that takes R-1432: 1.
@@ -14,10 +15,14 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
 - Q-walk, after the switch-over: 1.
 - Before microGPT compiles: 6.
 - Before rung S1 lands: 1.
-- Before rung F1477, the verifier discussion: 4.
-- Before the first rung that measures the stress programs against their twins: 1.
+- Before rung F1477, the verifier discussion: 2.
+- Before rung C2a (batch B2): 1.
 - Before microGPT runs fast: 1.
+- The benchmark suite's design batch (deferred at his word of ~16:4x UTC 2026-12-15): 1.
 - No planned work: 12.
+
+**Before batch B0 (K1's byte-oracle check)** (PLAN, phase 6; `representation-design/00-rungs.md`, "Batch B0" and row K1).
+- **672.** The byte oracle on the one library: R-1484 fixed first, or its four classes excluded from the one-library byte checks, K1's in batch B0 the first and F1477a's after it. As written in the rung table: excluded.
 
 **Before the rung that changes `mul`'s leaf or measures the knob's value on the landed tree** (PLAN, phase 6, the library's own splits).
 - **658.** Fork G1: what the grain knob's number N means for the matrix product `mul`: (a) a dimension of at most N elements runs in sequence, a leaf of at most N by N by N, (b) a leaf of at most N multiply-adds, or (c) a result block of at most N. Default: (a), as landed by climb batch 41's rung G.
@@ -61,17 +66,18 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
 **Before rung S1 lands** (PLAN, phase 6, the representation program; `representation-design/00-rungs.md`, batch B1).
 - **675.** A1: what a read of a never-written array element answers. Default: the element type's zero where the type has one, a raise that a `catch` takes where it has none, the coordinator's derivation, overturnable before S1 lands.
 
-**Before rung F1477, the verifier discussion** (the boot note's agenda; `representation-design/00-rungs.md`, row F1477, placed in B2).
+**Before rung F1477, the verifier discussion** (items 670 and 671; the boot note's agenda; `representation-design/00-rungs.md`, row F1477, placed in B2).
 - **670.** Raise the class-file version now, and how wide: F1477a then 51 everywhere; F1477a then a version per class; or F1477a alone, 50 kept. No default on record.
 - **671.** May the frames model load classes: F1477a's way, the no-load registry, or the first now and the second when a step needs it. No default on record.
-- **672.** The byte oracle on the one library: R-1484 fixed first, or its four classes excluded from F1477a's check. As written in the rung table: excluded.
-- **673.** Compact object headers in compiled runs and measurements. Default: name the flag in every timing now; adopt it and take the baselines again at the first batch's measurement rung, under a method that he approves.
 
-**Before the first rung that measures the stress programs against their twins** (PLAN, phase 6; `representation-design/00-rungs.md`, rows C2b and L4b).
-- **676.** A3: `CC64` "runs as the native types run" read as within the rounds' spread of a twin of two `RR64`s. As written in document 1; his confirmation rides the first measurement rung's brief.
+**Before rung C2a (batch B2)** (PLAN, phase 6; `representation-design/00-rungs.md`, row C2a).
+- **676.** A3: `CC64` "runs as the native types run" read as within the rounds' spread of a twin of two `RR64`s. As written in document 1; his confirmation rides rung C2a's brief.
 
 **Before microGPT runs fast** (PLAN, phase 6: unboxed arithmetic, the timing against the Java baseline, and compiled parallelism).
 - **524.** The baseline that P-7 names: the careful scalar Java program, or the fastest Java that keeps the checks. As built: the scalar program.
+
+**The benchmark suite's design batch (deferred at his word of ~16:4x UTC 2026-12-15)** (the boot note).
+- **673.** Compact object headers in compiled runs and measurements. Default: name the flag in every timing now; adopt and re-take baselines at the suite's first measurement, under a method he approves there.
 
 **No planned work waits on them.** Each stays because it is consequential: it reads a decision of his, touches the model, or chooses where the record and the three principles do not settle. Several are among climb batch 35's "forks that wait for you" (`coordinator/CLIMB-BATCH-35.md`, section 2).
 - **215.** P-26's sentence "The implementers' later word also outweighs unfinished text.", which no word of his states. Default: as it reads.
