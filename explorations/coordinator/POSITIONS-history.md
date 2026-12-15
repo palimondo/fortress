@@ -5100,3 +5100,7 @@ pointer words refreshed in: F-27, F-76, F-175
 ### P-193
 
 2026-12-14 08:12Z · added · from `explorations/reviews/speed-roadmap-2026-11-20.md`, "10. Stage M: memory reuse, only if measured" · from `explorations/reviews/valhalla-state-2026-12-14.md`, "1. For the curator" · by curator: His words, dictated, of about 06:3x to 07:1x UTC on 2026-12-14: 'I don't want to rule [anything out] ... I want to leave the door open for the super high performance story. Like if Fortress was supposed to be HPC, then there are no stones that are to be left unturned. Do you get me? So is our roadmap there something that allows this level of flexibility?' Then: 'I worry that if it sits only in the plan or in the already designed documents, the workers might choose differently. So I want the core tenets be encoded in my positions, grounded in facts.' His earlier words, in the speed roadmap's section 10 (2026-11-20): 'I am also willing to go the way of LMAX Disruptor and Agrona with custom memory management if that will prove to be a performance bottleneck.' The coordinator framed the invariant, the standing tail and the duty to flag; the curator read the framing and did not correct it.
+
+### P-194
+
+2026-12-15 00:37Z · added · by coordinator: his words on the fortress-repo page, change 293's thread, 00:35 UTC 12-15, after F-538's count and the simulated saving: "It should be one rung in the plan. It's egregiously wasteful. We are not that filthy rich that we can afford this."
