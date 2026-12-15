@@ -1,0 +1,6 @@
+program,step_ms,positions,measured_utc,report
+java,0.116,16,2026-12-15T07:02Z,explorations/java-baseline/yardsticks-2026-12-15.md
+numpy,0.205,16,2026-12-15T07:02Z,explorations/java-baseline/yardsticks-2026-12-15.md
+python,222.0,7.27,2026-12-15T07:03Z,explorations/java-baseline/yardsticks-2026-12-15.md
+fortress_c4,11.80,16,2026-12-15T07:04Z,explorations/java-baseline/yardsticks-2026-12-15.md
+fortress_c5,11.02,16,2026-12-15T07:04Z,explorations/java-baseline/yardsticks-2026-12-15.md
