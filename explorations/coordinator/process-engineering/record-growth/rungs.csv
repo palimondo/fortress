@@ -1,31 +1,31 @@
 batch,landing_commit,landing_utc,rung,phase,label
-ladder climb,266e437a5,2026-09-17 14:38:04Z,1,5,Equality in the compiler prelude
-ladder climb,266e437a5,2026-09-17 14:38:04Z,2,5,HasRank in the compiler prelude
-ladder climb,266e437a5,2026-09-17 14:38:04Z,3,5,mutable top-level variables compiled
-ladder climb,266e437a5,2026-09-17 14:38:04Z,4,5,comparing assert forms in the prelude
-ladder climb,266e437a5,2026-09-17 14:38:04Z,5,5,line concatenation on String
-ladder climb,266e437a5,2026-09-17 14:38:04Z,6,5,IntLiteral comparisons in the prelude
-ladder climb,266e437a5,2026-09-17 14:38:04Z,7,5,IntLiteral arithmetic in the prelude
-ladder climb,266e437a5,2026-09-17 14:38:04Z,8,5,BIG + in the prelude
-repair batch,ec68f731b,2026-09-19 03:20:02Z,R1,5,top-level variable inside a transaction
-repair batch,ec68f731b,2026-09-19 03:20:02Z,R2,5,integer literal of 32 or 64 bits compiled
-batch 1,261fedd71,2026-09-19 11:33:30Z,F,5,RR64 functional methods in the prelude
-batch 1,261fedd71,2026-09-19 11:33:30Z,M,5,Maybe and Just and Nothing in the prelude
-batch 1,261fedd71,2026-09-19 11:33:30Z,N,5,named integral operators in the prelude
-batch 1,261fedd71,2026-09-19 11:33:30Z,T,5,recordTime and printTime in the prelude
-batch 2,28f3f308a,2026-09-20 10:43:10Z,X,5,exported top-level variable links
-batch 2,28f3f308a,2026-09-20 10:43:10Z,W,5,widen and narrow and signed conversions
-batch 2,28f3f308a,2026-09-20 10:43:10Z,B,5,TryAtomicFailure in the prelude
-batch 3,99c4715ac,2026-09-23 04:36:13Z,L,3,library api defects under the checker
-batch 3,99c4715ac,2026-09-23 04:36:13Z,C,3,four library comments
-batch 3,99c4715ac,2026-09-23 04:36:13Z,R,2,round on a float half to even
-batch 3,99c4715ac,2026-09-23 04:36:13Z,S,4,default rendering of a compiled object
-batch 3,99c4715ac,2026-09-23 04:36:13Z,M,3,checker memo for parents and excludes
-batch 3.5,666a24d06,2026-09-24 04:49:01Z,B,2,integer semantics on the compiled path
-batch 3.5,666a24d06,2026-09-24 04:49:01Z,I,2,integer semantics in walk
-batch 4,cb5bd2dd5,2026-09-26 07:02:38Z,N,1,size parameters in the compiled checker
-batch 4,cb5bd2dd5,2026-09-26 07:02:38Z,K,2,shift count of any integer type
-batch 4,cb5bd2dd5,2026-09-26 07:02:38Z,C,2,coercion at dispatch in walk
+ladder climb,266e437a5,2026-09-17 14:38:04Z,1,0,Equality in the compiler prelude
+ladder climb,266e437a5,2026-09-17 14:38:04Z,2,0,HasRank in the compiler prelude
+ladder climb,266e437a5,2026-09-17 14:38:04Z,3,0,mutable top-level variables compiled
+ladder climb,266e437a5,2026-09-17 14:38:04Z,4,0,comparing assert forms in the prelude
+ladder climb,266e437a5,2026-09-17 14:38:04Z,5,0,line concatenation on String
+ladder climb,266e437a5,2026-09-17 14:38:04Z,6,0,IntLiteral comparisons in the prelude
+ladder climb,266e437a5,2026-09-17 14:38:04Z,7,0,IntLiteral arithmetic in the prelude
+ladder climb,266e437a5,2026-09-17 14:38:04Z,8,0,BIG + in the prelude
+repair batch,ec68f731b,2026-09-19 03:20:02Z,R1,0,top-level variable inside a transaction
+repair batch,ec68f731b,2026-09-19 03:20:02Z,R2,0,integer literal of 32 or 64 bits compiled
+batch 1,261fedd71,2026-09-19 11:33:30Z,F,0,RR64 functional methods in the prelude
+batch 1,261fedd71,2026-09-19 11:33:30Z,M,0,Maybe and Just and Nothing in the prelude
+batch 1,261fedd71,2026-09-19 11:33:30Z,N,0,named integral operators in the prelude
+batch 1,261fedd71,2026-09-19 11:33:30Z,T,0,recordTime and printTime in the prelude
+batch 2,28f3f308a,2026-09-20 10:43:10Z,X,0,exported top-level variable links
+batch 2,28f3f308a,2026-09-20 10:43:10Z,W,0,widen and narrow and signed conversions
+batch 2,28f3f308a,2026-09-20 10:43:10Z,B,0,TryAtomicFailure in the prelude
+batch 3,99c4715ac,2026-09-23 04:36:13Z,L,0,library api defects under the checker
+batch 3,99c4715ac,2026-09-23 04:36:13Z,C,0,four library comments
+batch 3,99c4715ac,2026-09-23 04:36:13Z,R,0,round on a float half to even
+batch 3,99c4715ac,2026-09-23 04:36:13Z,S,0,default rendering of a compiled object
+batch 3,99c4715ac,2026-09-23 04:36:13Z,M,0,checker memo for parents and excludes
+batch 3.5,666a24d06,2026-09-24 04:49:01Z,B,0,integer semantics on the compiled path
+batch 3.5,666a24d06,2026-09-24 04:49:01Z,I,0,integer semantics in walk
+batch 4,cb5bd2dd5,2026-09-26 07:02:38Z,N,0,size parameters in the compiled checker
+batch 4,cb5bd2dd5,2026-09-26 07:02:38Z,K,0,shift count of any integer type
+batch 4,cb5bd2dd5,2026-09-26 07:02:38Z,C,0,coercion at dispatch in walk
 batch 5,ebc134652,2026-09-26 17:54:37Z,Z,1,sizes at run time
 batch 5,ebc134652,2026-09-26 17:54:37Z,S,1,specification for route A
 batch 5,ebc134652,2026-09-26 17:54:37Z,D,1,wrapping operators

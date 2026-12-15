@@ -4,47 +4,39 @@ The classification behind `rungs.csv` (this folder), written 2026-12-15 for the 
 
 ## The file
 
-`rungs.csv`, header `batch,landing_commit,landing_utc,rung,phase,label`: 263 rows, one per landed rung of each of the 66 landings in `per-batch.csv`. `batch`, `landing_commit` and `landing_utc` are copied from `per-batch.csv` byte for byte, so the two files join on them; the rows follow `per-batch.csv`'s order, and within a landing the rungs follow their order of application in its record. Every landing has named rungs, so no row carries the rung `-`: the ladder climb's rungs are `1` to `8` (`compile-ladder/CLIMB.md`, "The rungs landed") and the repair batch's are `R1` and `R2` (`compile-ladder/repair-r1-atomic-static/`, `repair-r2-literal-wrap/`). No label holds a comma, so no field is quoted.
+`rungs.csv`, header `batch,landing_commit,landing_utc,rung,phase,label`: 263 rows, one per landed rung of each of the 66 landings in `per-batch.csv`. `batch`, `landing_commit` and `landing_utc` are copied from `per-batch.csv` byte for byte, so the two files join on them; the rows follow `per-batch.csv`'s order, and within a landing the rungs follow their order of application in its record. Phase `0` means before the plan: the rungs of the seven landings that predate the plan's approval of 2026-09-26. Every landing has named rungs, so no row carries the rung `-`: the ladder climb's rungs are `1` to `8` (`compile-ladder/CLIMB.md`, "The rungs landed") and the repair batch's are `R1` and `R2` (`compile-ladder/repair-r1-atomic-static/`, `repair-r2-literal-wrap/`). No label holds a comma, so no field is quoted.
 
 ## Method
 
 1. **Which rungs landed.** For climb batches 3 to 41, from each `compile-ladder/climb-batch-*/RECORD.md`: its "landed commits" table or "order the rungs were applied in", its per-rung headings, and its "Not landed" section, which removes the rungs a brief named and the batch did not land (batch 3's P, batch 4's O and S, batch 6's O, which landed in 6b, batch 27's S, batch 30's Y and C). Batches 1 and 2 have no `RECORD.md`; their rungs are their briefs' (`CLIMB-BATCH-1.md`, `CLIMB-BATCH-2.md`), checked against the landing's code commits in `per-batch.csv` (`git log -1` of each: batch 1's four commits are rungs F, M, N and T; batch 2's are X, W and B and one review repair, which is no rung). The ladder climb's and the repair batch's rungs are their commits' (`1bd8d3ad1` to `40216550c`; `42d51c474`, `6a63980bb`).
 2. **Two rungs landed after their batch's landing commit, by hand**, and are listed under their own batch: batch 5's D (`ab914b6e0`, "Rung D landed as a follow-up to climb batch 5", `896fae47c`) and batch 6's R (`7278e11f7`, "Rung R landed as a follow-up to climb batch 6"), which git dates before batch 6b's landing.
 3. **The target.** Each rung's target is read from its brief: the section 4 heading (`### X. ...`) and, from batch 11 on, its manifest `blurb`; where those did not settle it, its section's "The mission" or "The answers this rung follows". No rung is classified by the files it touched.
-4. **The phase.** First the batch's phase as the record assigned it in the landed form (`PLAN-history.md`): the ladder climb and climb batches 1 to 4 under the steps of 2026-09-17 (`PLAN-history.md:717-725`); batch 5 phase 1 and batches 6 and 6b phase 2 (`:22-50`); 6.5 and 6.5b phase 2b (`:52-56`); batches 7 to 22c, with 7R, 7C, N and 7b, phase 3 (`:58` on, closed by 22c, `:1351`); batches 23 to 41 "phase 4's Nth batch" (`:1417`, `:2745`, `:5118`). Then each rung was put in the bucket that the brief's classification guide gives for its stated target, which differs from the batch's where the target is microGPT's own programs (5) or performance (6), or, before the plan of 2026-09-26, where the batch had no phase.
+4. **The phase.** First the batch's phase as the record assigned it in the landed form (`PLAN-history.md`): the ladder climb and climb batches 1 to 4 under the steps of 2026-09-17 (`PLAN-history.md:717-725`); batch 5 phase 1 and batches 6 and 6b phase 2 (`:22-50`); 6.5 and 6.5b phase 2b (`:52-56`); batches 7 to 22c, with 7R, 7C, N and 7b, phase 3 (`:58` on, closed by 22c, `:1351`); batches 23 to 41 "phase 4's Nth batch" (`:1417`, `:2745`, `:5118`). Every rung of the seven landings before the plan's approval of 2026-09-26 (the ladder climb, the repair batch, climb batches 1, 2, 3, 3.5 and 4) takes phase `0`, by the curator's answer to question 1 (below). Each later rung was put in the bucket that the brief's classification guide gives for its stated target, which differs from the batch's where the target is microGPT's own programs (5) or performance (6).
 
 ## Counts per phase
 
 | phase | rungs |
 |---|---|
-| 1 | 5 |
-| 2 | 8 |
+| 0 | 27 |
+| 1 | 4 |
+| 2 | 3 |
 | 2b | 4 |
-| 3 | 84 |
-| 4 | 121 |
-| 5 | 36 |
+| 3 | 81 |
+| 4 | 120 |
+| 5 | 19 |
 | 6 | 5 |
 | process | 0 |
 | total | 263 |
 
 No rung changed only the record, the skills, the tools or the workflow, so `process` is empty: the climb batches change the tree, and the record-only and skill-only work lands outside them.
 
-The landings whose rungs span more than one phase: batch 3 (3, 2, 4), batch 4 (1, 2), batch 6 (2, 1), batch 28 (4, 3), batch 30 (4, 6), batch 39 (5, 4), batch 39c (4, 6), batch 40b (4, 5), batch 41 (5, 4, 6). Phase 5 rungs before the plan are the compile ladder's prelude work (below); after it, phase 5 starts at batch 32, the model's notation, and returns at 39, 40, 40b and 41.
+The landings whose rungs span more than one phase: batch 6 (2, 1), batch 28 (4, 3), batch 30 (4, 6), batch 39 (5, 4), batch 39c (4, 6), batch 40b (4, 5), batch 41 (5, 4, 6). Phase 5 starts at batch 32, the model's notation, and returns at 39, 40, 40b and 41.
 
 ## The judgement calls
 
 Each rung whose target could be read in two phases, with the call and its reason.
 
-**Before the plan of 2026-09-26** (the record gives these batches no phase):
-
-- Ladder climb rungs 1 to 8, repair batch R1 and R2, batch 1's F, M, N, T and batch 2's X, W, B: **5**. The compiler prelude's names and the code generator's holes that the ladder of interpreter tests met on the way to microGPT compiled; the plan of 2026-09-26 put "the codegen holes the program hits" in phase 5 (`PLAN-history.md:724`), and the prelude climb (step 3, `:721`) was stopped, not moved to phase 4, which deletes the prelude.
-- Batch 2 X, the exported top-level variable: **5**, not 4. Export is phase 4's kind of work, but its brief's stated reason is that both microGPT programs export `corpus` this way (`CLIMB-BATCH-2.md:11`).
-- Batch 3 L, C and M: **3**. The batch is "the first batch of the library route", moving the checker's count over the interpreter's library (`CLIMB-BATCH-3.md:7`); C changes four comments of that library, M the checker's speed on it.
-- Batch 3 R, `round` half to even: **2**, a number semantics decision in two walk natives, with no checker error behind it.
-- Batch 3 S, the compiled default rendering of an object without `asString`: **4**. A compiled run-time behaviour, the one later routed to the switch-over ("From the reviews", `PLAN-history.md` phase 4, `:1417` section); not on the model's path.
-- Batch 3.5 B and I, and batch 4 K, integer semantics (shifts, zero guards, `GCD`, `narrow`): **2**, the integer half of the number work that phase 2 completed; no wrapping operator and no size.
-- Batch 4 N, size parameters in the compiled checker: **1**, sizes; the plan calls its run-time half "phase 1's run-time size rung" (`PLAN-history.md:722`).
-- Batch 4 C, coercion at dispatch in walk: **2**, route A's first step toward the flat tower (`CLIMB-BATCH-4.md`, section 1, rung C).
+**Before the plan of 2026-09-26:** no judgement call. All 27 rungs of the ladder climb, the repair batch and climb batches 1, 2, 3, 3.5 and 4 are phase `0`, by the curator's decision (question 1, below), also where a rung built what a later phase owns (batch 4's N, sizes in the checker; batch 3's L and M, the library under the checker; the integer semantics of 3.5 and 4).
 
 **Phases 1 to 3:**
 
@@ -85,7 +77,7 @@ None. No run was made; the work read the record and git history only.
 
 ## Decisions
 
-- **Pre-plan rungs into phase 5.** The ladder climb, the repair batch and climb batches 1 and 2 belong to no phase of the plan of 2026-09-26. Chosen: 5, by the plan's own mapping of the steps it replaced (`PLAN-history.md:721`, `:724`). Alternatives: 4 (prelude work, but phase 4 deletes the prelude), or a bucket of their own, which the brief's phase list does not allow. No decision of the curator covers it.
+- **Pre-plan rungs.** Taken by the curator, not here: every rung of the seven landings before 2026-09-26 is phase `0` (question 1, below). This file's first version had put the prelude rungs in 5 and batches 3 to 4 in phases 1 to 4.
 - **Rungs landed after their batch's landing commit** (5 D, 6 R) are rows of their own batch, at that batch's landing columns, not of the next landing. Alternative: the landing whose interval holds their commit (batch 6b for 6 R). Chosen so that a rung stays with its brief; no decision covers it.
 - **General code-generator and checker gaps** that the brief ties neither to the one library nor to microGPT's programs take the batch's phase (4 in batches 23 to 41), not 5, though P-33 lists "the code generator's open gaps" in phase 5. The guide's own wording for 5 ("gaps met on the model's path") decided it.
 - **Export-check rungs in phase 3 batches** stay 3 (above).
@@ -105,5 +97,5 @@ none
 
 ## Questions for the curator
 
-- **Which bucket the pre-plan prelude rungs take.** Decision not taken by him: the 17 rungs of the ladder climb, the repair batch and climb batches 1 and 2 are classified 5. Alternatives: (a) 5 as here, by the plan's mapping of the steps it replaced; (b) 4, as prelude work toward the compiled path; (c) a bucket of their own, such as `0`, which the widget's phase list would need. Default: (a).
-- **Batch 32's seven rungs.** The record calls it phase 4's tenth batch; its target is the model's notation, so the CSV puts it in 5, a day before item 512 began the interleaving. Alternatives: (a) 5 as here; (b) 4, the record's batch phase. Default: (a).
+- **Answered: which bucket the pre-plan rungs take.** The first version of this file put the 17 prelude-route rungs (the ladder climb, the repair batch, climb batches 1 and 2) in phase 5, by default. The curator rejected it, in his words that the phase-5 suggestion was ridiculous and the bucket is before the plan, and widened the answer: every rung of the seven landings that predate the plan's approval of 2026-09-26, climb batches 3, 3.5 and 4 included, takes phase `0`, even where a rung built what a later phase owns. His reasons, as relayed by the coordinator: the plan's phases did not exist when this work landed; the prelude climb was stopped at the pivot to the library route, not absorbed into phase 5; the record's landed lines assign phases only from batch 5 on, so putting pre-plan rungs into phases 1 to 5 inflates counts that the record does not recognize; and the widget's handover already counts these seven landings as `batches_before_plan`, so bucket 0 joins it cleanly. The CSV carries it.
+- **Batch 32's seven rungs** (stands; he did not object). The record calls it phase 4's tenth batch; its target is the model's notation, so the CSV puts it in 5, a day before item 512 began the interleaving. Alternatives: (a) 5 as here; (b) 4, the record's batch phase. Default: (a).
