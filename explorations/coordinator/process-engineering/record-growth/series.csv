@@ -6359,3 +6359,8 @@ seq,utc,commit,ledger_rows,ledger_chars,facts_chars,positions_chars,index_chars,
 6357,2026-12-15 07:07:23Z,81a8a1d1a,1483,1065941,696781,139610,470488,1068951,697011,139679,470612,,"Boot note: the yardsticks remeasure landed, nothing in flight"
 6358,2026-12-15 08:23:11Z,431aee286,1483,1065941,696781,139610,470488,1068951,697011,139679,470612,,"Boot note: the APL rerun in flight, the Python twin offered"
 6359,2026-12-15 08:26:57Z,f0e13a93b,1483,1065941,696781,139610,470488,1068951,697011,139679,470612,,"Yardsticks: dzaima/APL's flat microGPT step measured once, 15.05 ms against November's 12.98"
+6360,2026-12-15 08:27:49Z,648b17392,1483,1065941,696781,139610,470488,1068951,697011,139679,470612,,Revival page: state file regenerated for climb batch 41 with the apl_flat yardstick
+6361,2026-12-15 08:27:59Z,879a0304b,1483,1065941,696895,139610,470488,1068951,697125,139679,470612,,"FACTS: F-355's dzaima/APL figure re-measured once, 15.05 ms against November's 13"
+6362,2026-12-15 08:28:49Z,2f0402d7f,1483,1065941,696895,139610,470488,1068951,697125,139679,470612,,"Boot note: the APL rerun landed, both figures on record"
+6363,2026-12-15 08:30:45Z,04c736370,1483,1065941,696895,139610,470488,1068951,697125,139679,470612,,Boot note: the scalar-Python twin launched at his go
+6364,2026-12-15 08:34:11Z,53a942dd7,1483,1065941,696895,139610,470889,1068951,697125,139679,471013,,"Yardsticks: scalar-Python twin of the Java baseline, 14.82 ms a step at 16 positions, measured once"
