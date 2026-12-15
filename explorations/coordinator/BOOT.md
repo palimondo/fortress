@@ -23,9 +23,9 @@ He reframed the phases: the switch-over finished in spirit, not letter (the mile
 1. **Rung classifier**: builds `process-engineering/record-growth/rungs.csv` (batch,landing_commit,landing_utc,rung,phase,label), every landed batch's rungs in phase buckets 1/2/2b/3/4/5/6/process, plus a report; joins per-batch.csv.
 2. **Plan + page + indicator** (xhigh): rewrites PLAN's phases to the interleaved picture (moved lines to PLAN-history under "Moved at the restatement of 2026-12-15"); reviews the revival page with that lens; new "Where it stands" block form with Speed bullet; update.py parses the new PLAN sentences and also writes the state file for his iPhone widget. Lands all three together (the old script parses the sentence the rewrite cuts). The state file follows the widget session's handover (`process-engineering/fortress-widget-handover-2026-12-15.md`, its Proposal A): `docs/revival-story/state.json`, schema 1, extended with per-phase rung counts from rungs.csv; phase statuses from his morning framing: 1 to 3 done, 4 active (finished in spirit, the letter remains), 5 done (reached), 6 active. The compiled microGPT value reads the gate summary's verdict lines, not a PLAN sentence (the handover's finding 2). The handover's Proposal B, a `now.json` of what runs and what waits on him, is an open ask to him (default: not built until the state file proves itself).
 
-Owed when they land:
-- Republish the revival page by its URL (revival-publish.md's steps; the coordinator publishes, the worker does not).
-- Give him a short paste-ready note for the widget session: the raw GitHub URLs of status.json and rungs.csv and their schemas, so the widget can show the phase overlap and the speed.
+Landed by ~07:0x UTC: rungs.csv (263 rungs, pre-plan bucket 0 at his correction, `f55fd7e85d`), PLAN restated (`6dc827d857`), the page brought to 15 December with the new block and state.json (`562aed7ec9`, `ee87f11508`), the page republished (version 58), the paste-ready widget note given to him in chat. Still in flight: the worker lean-up of state.json at his word of ~07:1x — the "notes" list dropped, a "rungs" array embedded (name, phase, brief label each).
+
+Owed still:
 - Forward rule to wire when the batch planner next runs (and into batch.md via the skill writer's next pile): each new batch's manifest classifies every rung by phase, and the record-landing workflow appends the landed rungs to rungs.csv.
 
 ## The morning agenda: the parts that need him, in order
