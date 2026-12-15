@@ -36,6 +36,10 @@ Owed still:
 
 The boot-gap report landed (`0db8885d9f`, `process-engineering/boot-gap-2026-12-15.md`), and its fixes are applied by this commit and the four before it (`a8b6e2db95` to `82ca80bad5`).
 
+## In flight, 2026-12-15 afternoon: the pre-launch inventory
+
+At his word of ~16:1x UTC: before the next batch is planned and launched, every open decision, ask and promise to him is surfaced and ordered, the launch-gating ones first; he answers those, then the planner runs. An Opus worker (estimate ~150K written) builds the verified inventory from the boot note, the held list, the review queue, PLAN, the rung table and the boot-gap report, and proposes the order: `process-engineering/pre-launch-inventory-2026-12-15.md`. When it lands: the coordinator checks its order, then puts the asks to him one at a time, his principles review first (his gate of ~07:5x UTC 12-14); the planner runs only after the gating asks are answered, at his word.
+
 ## The morning agenda: the parts that need him, in order
 
 1. **The verifier discussion**, from the dossier's three questions, now grounded by the frames probe. Put as asks, one at a time:
