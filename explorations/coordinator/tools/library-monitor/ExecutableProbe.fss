@@ -1,4 +1,0 @@
-component ExecutableProbe
-export Executable
-run(): () = ()
-end
