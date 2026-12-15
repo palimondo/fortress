@@ -4,16 +4,20 @@
 
 The consequential items that stay after the triages of 2026-11-23 and 2026-12-08, grouped by the work on PLAN's road that needs his word, in PLAN's order; each line gives the question and its default, and the item's own text in (b) gives the other way, the cost, the home and its "Needed by" line. A landing files only its consequential items here, each with its "Needed by" line, and brings this section and its counts in line; its other defaults go to FACTS or the gap ledger (`coordinator/tools/record-landing/routing.md`).
 
-**Counts**, 28 open items, all consequential:
+**Counts**, 42 open items, all consequential:
 - Before the rung that changes `mul`'s leaf or measures the knob's value on the landed tree: 1.
 - Before the checker rung that takes R-1348 and R-834: 1.
 - Before the checker rung that takes R-1432: 1.
 - Before the rung that takes R-1469's repair or P-186's dynamic grain: 1.
 - Before the switch-over: 5.
+- Before the prelude's deletion rung: 7.
 - Q-walk, after the switch-over: 1.
 - Before microGPT compiles: 6.
+- Before rung S1 lands: 1.
+- Before rung F1477, the verifier discussion: 4.
+- Before the first rung that measures the stress programs against their twins: 1.
 - Before microGPT runs fast: 1.
-- No planned work: 11.
+- No planned work: 12.
 
 **Before the rung that changes `mul`'s leaf or measures the knob's value on the landed tree** (PLAN, phase 6, the library's own splits).
 - **658.** Fork G1: what the grain knob's number N means for the matrix product `mul`: (a) a dimension of at most N elements runs in sequence, a leaf of at most N by N by N, (b) a leaf of at most N multiply-adds, or (c) a result block of at most N. Default: (a), as landed by climb batch 41's rung G.
@@ -34,6 +38,15 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
 - **212.** The self-typed rule widened to the team's `Containment` mixins (P-146), or the mixins refused or edited. Default: widened, as built.
 - **281.** Withdraw P-75, `NN32` into `RR64` implicitly, so that item 21 is settled. Default: withdraw.
 
+**Before the prelude's deletion rung** (PLAN, phase 4, step 4: the deletion waits on his harvest gate, P-37; each design of the harvest's section 1.2 that the record does not decide is carried into the one library or declined by his word, and no default is on record for any).
+- **663.** The shifts `<<`, `>>` and the overflow-checked `<<<` (H10), with R-381 and R-383: carried or declined. No default on record.
+- **664.** `floorAverage` and `ceilingAverage` (H11): carried or declined. No default on record.
+- **665.** `MINNUMMAX` and `MINMAXNUM` (H13): carried or declined. No default on record.
+- **666.** The integer constants `ZZ32_MIN` to `NN64_MAX` (H14): carried or declined. No default on record.
+- **667.** `IntegerDomainError` (H17): carried or declined. No default on record.
+- **668.** The names of the character categories and directionalities (H15): carried or declined. No default on record.
+- **669.** `String`'s `backto`, `before` and `lastIndexOf` (H16): carried or declined. No default on record.
+
 **Q-walk** (PLAN, phase 4, the Q-walk line: the batch whose step gives walk the checker's static types, after the switch-over).
 - **232.** After the switch-over, the checker an option of a walk run, or walk refusing every program that the checker refuses (P-12). Default: as P-12 reads.
 
@@ -44,6 +57,18 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
 - **325.** P-78's F-bounded `SUM` and `PROD` against the POPL 2019 paper's rule. Default: as they are.
 - **545.** Array comprehensions (R-50): left out, the size from the declared type, or the size from the generators. Default: left out for now, which builds nothing.
 - **626.** C4's layout, one parameter vector with views or nine sized matrices, and which vocabulary operations move into the library (the C4 review's questions 2 and 6). No default on record.
+
+**Before rung S1 lands** (PLAN, phase 6, the representation program; `representation-design/00-rungs.md`, batch B1).
+- **675.** A1: what a read of a never-written array element answers. Default: the element type's zero where the type has one, a raise that a `catch` takes where it has none, the coordinator's derivation, overturnable before S1 lands.
+
+**Before rung F1477, the verifier discussion** (the boot note's agenda; `representation-design/00-rungs.md`, row F1477, placed in B2).
+- **670.** Raise the class-file version now, and how wide: F1477a then 51 everywhere; F1477a then a version per class; or F1477a alone, 50 kept. No default on record.
+- **671.** May the frames model load classes: F1477a's way, the no-load registry, or the first now and the second when a step needs it. No default on record.
+- **672.** The byte oracle on the one library: R-1484 fixed first, or its four classes excluded from F1477a's check. As written in the rung table: excluded.
+- **673.** Compact object headers in compiled runs and measurements. Default: name the flag in every timing now; adopt it and take the baselines again at the first batch's measurement rung, under a method that he approves.
+
+**Before the first rung that measures the stress programs against their twins** (PLAN, phase 6; `representation-design/00-rungs.md`, rows C2b and L4b).
+- **676.** A3: `CC64` "runs as the native types run" read as within the rounds' spread of a twin of two `RR64`s. As written in document 1; his confirmation rides the first measurement rung's brief.
 
 **Before microGPT runs fast** (PLAN, phase 6: unboxed arithmetic, the timing against the Java baseline, and compiled parallelism).
 - **524.** The baseline that P-7 names: the careful scalar Java program, or the fastest Java that keeps the checks. As built: the scalar program.
@@ -60,6 +85,7 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
 - **654.** `MIN` and `MAX` between a `Vector` and a number: declared at a sized `Vector` through a trait that `Vector` extends under a conditional `extends` entry, or left unsized. No default on record; as landed, unsized.
 - **655.** An `Indexed`'s `reverse`: generation order only, as the library runs, or its subscripts reversed too, as its doc comment and the specification say. No default on record; as landed, generation order only.
 - **621.** Fork K1: in a trait with a `comprises` clause, `self` read at the plain trait type in each declaration's signature, the bodies and the exclusion test keeping the meet, which narrows the Working Draft's sentence of February 2011 (`var-ref.tex:63-69`) to the bodies and takes P-146 past its words; or that sentence whole, the meet in the signature too and the declaration in the type below hiding the trait's (`traits.tex:584-590`), not probed. Default: the plain trait type in the signature, as climb batch 36 landed it.
+- **674.** The widget's Proposal B, a `now.json` of what runs and what waits on him. Default: not built until the state file proves itself.
 
 ## (b) Consequential, by theme
 
@@ -130,7 +156,7 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
    - Home: POSITIONS P-12; `coordinator/positions-audit/clarity/evidence/pilot/proposals.md`, "P-12", its question; `coordinator/positions-audit/clarity/evidence/pilot/check.md`, "P-12"; PLAN, phase 4, Q-walk, walk's half of the numeral switch
    - Needed by: Q-walk, the batch that gives walk the checker's static types (PLAN, phase 4, the Q-walk line).
 
-### Numbers and numerals (3)
+### Numbers and numerals (8)
 
 21. **`NN32` into `RR64` against answer 8 (item 37).** He decided that `NN32` converts into `RR64`, since it fits exactly. Built, that makes a `ZZ32` with an `NN32` ambiguous between `RR64`'s and `ZZ64`'s operators on both paths, where answer 8 gives `ZZ64`; two team tests go red.
    - Landed: Not built.
@@ -153,7 +179,42 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
    - Home: `reviews/phase3-exit/judgement.md`, section 3.1, item 2; POSITIONS P-75; item 21; R-575
    - Needed by: the switch-over (PLAN, phase 4, "His answers needed before the switch-over"), with item 21, which the withdrawal settles.
 
-### Sizes and arrays (5)
+663. **Does the one library carry the team's shifts `<<` and `>>` and the overflow-checked shift `<<<` (the harvest's H10), or decline them?** The compiler's prelude declares `<<` and `>>`, whose count is taken modulo the width, and `<<<`, an arithmetic shift that raises `IntegerOverflow` where bits would be lost and shifts right at a negative count, on all four fixed-width types at all four count types, and `<<<` on `ZZ` (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:723-734` on `ZZ32`; `nativeHelpers/simpleIntArith.java:379-393`). Steele wrote them (`4180a0dace`, a snapshot, 2012-05-18, "Shift operators << and >> and <<<"), the rule stated and alike for all four types, so they are the team's later word. The one library has `LSHIFT` and `RSHIFT` with P-69's meaning and `ZZ`'s `shift`; its own `<<` and `>>` shift a range (`Library/FortressLibrary.fsi:2364-2365`). The specification has `<<`, `>>` and `<<<` only as operator tokens (`Specification/basic/operators/operator-app.tex:26`). P-69 decides what `LSHIFT` and `RSHIFT` mean, not whether these three exist; `<<<` is the fixed-width shift that raises, as P-73 asks of fixed-width arithmetic; F-124 notes only that they keep their own rules. The same rung meets R-381 (a `ZZ32` shifted by a count of another integer type, and the compiled `ZZ64` shift) and R-383 (the specification's `shift`, declared under walk only), which PLAN's phase 4, step 4 ties to the switch-over. Asked under his harvest gate on the prelude's deletion (P-37): every design of the prelude's four files that the one library lacks or does differently, the 27 of the harvest report, is carried into the one library, decided by the record, or declined by his word, the undecided ones put to him first; his words of about 12:3x UTC on 2026-12-14: "So what I would like to do is like carry over every newer word from those compiler things where they are better than what is in the interpreter library." and "I want unified best of both worlds." No default is on record: his gate asks his word on each design. Opened 2026-12-15 at the boot-gap fixes.
+   - Landed: nothing; the prelude declares them and the one library does not, so the team's `library_tests/ShiftTest.fss` and `ShiftTest2.fss` (run by `library_tests/Integer.test`) and the revival's `compiler_tests/IntSemanticsRungB.fss:155` (`ZZ`'s `<<<`) run on the prelude only. No default on record.
+   - The other way: (i) carry them into the one library over the prelude's helpers, beside `LSHIFT`, `RSHIFT` and `shift`; (ii) decline them, and the three tests are respelled to the one library's shifts before the deletion; (iii) carry `<<<` alone, which the harvest names among the strongest of D3, as P-73's raising shift.
+   - Its cost: Under (i), the 49 shift overloads of D3's about 130 declarations, and the tests run unchanged; the fixed-width `<<` and `>>` must not collide with the range's. Under (ii), two team tests and one revival test respelled, which changes team tests. Under either, R-381 and R-383 close in the same rung.
+   - Home: `compile-ladder/plan-41/probes/prelude-harvest/REPORT.md`, section 1.2, H10, and "Questions for the curator: decisions not taken", D3; POSITIONS P-37; PLAN, phase 4, step 4; `coordinator/process-engineering/boot-gap-2026-12-15.md`, sections 2.1 and 4; P-69, P-73; F-124; R-381, R-383
+   - Needed by: the prelude's deletion rung (PLAN, phase 4, step 4).
+
+664. **Does the one library carry the team's `floorAverage` and `ceilingAverage`, the averages that cannot overflow (the harvest's H11), or decline them?** The compiler's prelude declares both on `ZZ32`, `ZZ64`, `NN32`, `NN64` and `ZZ` (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:746-747` and their siblings). Steele wrote them (`4180a0dace`, a snapshot, 2012-05-18, "new methods floorAverage and ceilingAverage do not risk overflow"), the rule stated and alike for all five types. Neither the one library nor the specification has them. R-453, the prelude's own midpoint overflow in its range generators, names them as its remedy. Asked under his harvest gate on the prelude's deletion (P-37; its words in item 663): carry the team's late design into the one library, or decline it. No default is on record: his gate asks his word on each design. Opened 2026-12-15 at the boot-gap fixes.
+   - Landed: nothing; the team's `library_tests/AverageTest.fss` (run by `library_tests/Integer.test`) runs on the prelude only. No default on record.
+   - The other way: (i) carry them into the one library on the five integer types; (ii) decline them, and `AverageTest` is respelled before the deletion. The harvest names the averages among the strongest of D3.
+   - Its cost: Under (i), ten declarations; the test runs unchanged. Under (ii), a team test respelled, which changes team tests.
+   - Home: `compile-ladder/plan-41/probes/prelude-harvest/REPORT.md`, section 1.2, H11, and "Questions for the curator: decisions not taken", D3; POSITIONS P-37; PLAN, phase 4, step 4; `coordinator/process-engineering/boot-gap-2026-12-15.md`, sections 2.1 and 4; R-453
+   - Needed by: the prelude's deletion rung (PLAN, phase 4, step 4).
+
+665. **Does the one library carry the team's `MINNUMMAX` and `MINMAXNUM` on `RR64`, the ordered pair with a NaN placed (the harvest's H13), or decline them?** The compiler's prelude declares both (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:915-916`; Steele, `da52915878`, 2011-07-22). The one library has `MINNUM`, `MAXNUM` and `MINMAX` only, and the specification names neither. No test uses them. Asked under his harvest gate on the prelude's deletion (P-37; its words in item 663): carry the team's late design into the one library, or decline it. No default is on record: his gate asks his word on each design. Opened 2026-12-15 at the boot-gap fixes.
+   - Landed: nothing; the prelude declares them and the one library does not. No default on record.
+   - The other way: (i) carry them into the one library beside `MINMAX`; (ii) decline them, and they go with the prelude.
+   - Its cost: Under (i), two declarations and a test of each. Under (ii), nothing; no test changes.
+   - Home: `compile-ladder/plan-41/probes/prelude-harvest/REPORT.md`, section 1.2, H13, and "Questions for the curator: decisions not taken", D3; POSITIONS P-37; PLAN, phase 4, step 4; `coordinator/process-engineering/boot-gap-2026-12-15.md`, sections 2.1 and 4
+   - Needed by: the prelude's deletion rung (PLAN, phase 4, step 4).
+
+666. **Does the one library carry the team's integer constants `ZZ32_MIN` to `NN64_MAX` (the harvest's H14), or decline them?** The compiler's prelude declares the least and greatest value of each fixed-width integer type as a top-level constant (`Library/CompilerLibrary.fss:643-650`; Steele, `e177c3e2c2`, a snapshot, 2012-05-22). The one library has the getters `minimum` and `maximum`, on `ZZ32` and `ZZ64` only (`Library/FortressLibrary.fsi:583-584`, `:655-656`). Asked under his harvest gate on the prelude's deletion (P-37; its words in item 663): carry the team's late design into the one library, or decline it. No default is on record: his gate asks his word on each design. Opened 2026-12-15 at the boot-gap fixes.
+   - Landed: nothing; the team's `library_tests/AverageTest.fss` uses the constants and runs on the prelude only. No default on record.
+   - The other way: (i) carry the constants into the one library; (ii) decline them, and `AverageTest` is respelled to the getters, which `NN32` and `NN64` then need too.
+   - Its cost: Under (i), eight constants. Under (ii), a team test respelled, which changes team tests, and the getters added on the unsigned types.
+   - Home: `compile-ladder/plan-41/probes/prelude-harvest/REPORT.md`, section 1.2, H14, and "Questions for the curator: decisions not taken", D3; POSITIONS P-37; PLAN, phase 4, step 4; `coordinator/process-engineering/boot-gap-2026-12-15.md`, sections 2.1 and 4; item 664, the same test
+   - Needed by: the prelude's deletion rung (PLAN, phase 4, step 4).
+
+667. **Does the one library carry the team's integer error `IntegerDomainError` (the harvest's H17), or decline it?** The compiler prelude's api of copyright 2011 declares it (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:717`), and no Java helper raises it (a grep of `ProjectFortress/src`). The one library does not declare it. No test uses it. Asked under his harvest gate on the prelude's deletion (P-37; its words in item 663): carry the team's late design into the one library, or decline it. No default is on record: his gate asks his word on each design. Opened 2026-12-15 at the boot-gap fixes.
+   - Landed: nothing; the prelude declares it and the one library does not. No default on record.
+   - The other way: (i) carry it into the one library; (ii) decline it, and it goes with the prelude.
+   - Its cost: Under (i), one declaration that nothing raises until a helper does. Under (ii), nothing; no test changes.
+   - Home: `compile-ladder/plan-41/probes/prelude-harvest/REPORT.md`, section 1.2, H17, and "Questions for the curator: decisions not taken", D3; POSITIONS P-37; PLAN, phase 4, step 4; `coordinator/process-engineering/boot-gap-2026-12-15.md`, sections 2.1 and 4
+   - Needed by: the prelude's deletion rung (PLAN, phase 4, step 4).
+
+### Sizes and arrays (6)
 
 30. **A size known only at run time: way 4a and his decision on sizes.** A size is a number used as a static parameter, as in `Array1[\RR64, n\]`. The library's `reflect` turns a number known only at run time into a value that carries it. Way 4a lets the checker read such an argument as a size fixed for that call.
    - Landed: Way 4a, built by batch 13 after his question of 2026-10-09T15:10:56Z whether forks 2 and 3 could go into the next batch, at the judgement's default; it waits for his review; ten library calls cleared. It reads an opened size as bound for the call, not as unknown. Since climb batch 39b's rung S (`c27be3936`) the compiled path runs such a call too: the code generator instantiates the callee when the call runs, the size read off the value (F-456; `compiler_tests/NatOpenRun`).
@@ -188,7 +249,14 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
    - Home: `reviews/c4-fortress-way-2026-11-15.md`, sections 2.2, 2.3 and 6; P-9, P-27; item 37; `coordinator/postmortem-2026-11-24-held-list/evidence/held-lines-075-150.md`, line 121
    - Needed by: microGPT compiles: by his words, the work on compiled arrays (PLAN, phase 5, the array design).
 
-### The library's generators, strings and comparisons (3)
+675. **What does a read of an array element that was never written answer (the rung table's A1)?** The consistency review's A1 (`reviews/representation-design-review-2026-12-13.md`, section 1): determination 3e of the design documents reads such an element, and the specification says that a program must not read values that were never written and must fail gracefully by throwing an exception (`Specification/basic/memory-model.tex:41-43`). Today such a read stops the program with an error that no `catch` takes, on both paths (R-1478). The coordinator put the derivation to him on 2026-12-14; at 08:50 UTC he said "these aren't really asks that need me, other than confirm a well thought out default", and has not objected since, so the gate was cleared on the default (`dfcbdb39b4`). Opened 2026-12-15 at the boot-gap fixes.
+   - Landed: the default, the coordinator's derivation from P-66, P-192 and P-193, not his word: option 2, the element type's zero where the type has one by its structure, and a raise that a `catch` takes where it has none, on every store and on walk alike; rung S1 builds it, with R-1478's fix and the specification's revision. He can overturn it before S1 lands.
+   - The other way: (a) determination 3e as documents 3 and 4 carry it: every never-written element reads as zero, which bends P-180 where the type's all-zero value is no value that its factory can make; (b) 3f: a written mark per element and a raise at every never-written read, as the specification's sentence reads.
+   - Its cost: Under the default, rung S1 as the table has it. Under (a), S1 drops the raise and P-180 is bent. Under (b), one more load and test on every read of the hot path, not measured (the consistency review, A1).
+   - Home: `representation-design/00-rungs.md`, "A1's default: the never-written read" and row S1; `reviews/representation-design-review-2026-12-13.md`, A1; R-1478; the boot note, "Where the work stands"; `coordinator/process-engineering/boot-gap-2026-12-15.md`, section 3
+   - Needed by: rung S1 (`representation-design/00-rungs.md`, batch B1).
+
+### The library's generators, strings and comparisons (5)
 
 658. **What does the grain knob's number N mean for the matrix product `mul`: a dimension of at most N elements in sequence, or a leaf of at most N multiply-adds (fork G1 of climb batch 41)?** P-186 decides one run-time knob, `FORTRESS_LOOP_CHUNK` read by `runtime.loopChunk()`, 16 where unset, which the scalar ranges, the strided ranges and `mul` take. What its number means for `mul` is the coordinator's proposal, not his decision. The scalar range runs a range of at most N elements in sequence (`Library/RangeInternals.fss:1348`), and the specification's blocked range bounds each generator's block element by element (`Specification/advanced/parallelism-locality/defining-generators.tex`, "Use and Definition of Generators"). microGPT's largest product is 16 by 64 by 16.
    - Landed: (a), by climb batch 41's rung G (`47804212ca`; F-506). Default: (a), a dimension of at most N runs in sequence, so that `mm` and `mma` run their leaf where `i <= N AND j <= N AND k <= N`: a block of at most N by N by N, 4,096 multiply-adds at N = 16, and microGPT's products one to four leaves each.
@@ -212,6 +280,20 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
    - Home: `compile-ladder/climb-batch-40/RECORD.md`, "Items for the curator", Y.worker.3 and Y.skeptic.3; `reviews/batch-40-review.md`, section 3; PLAN, "Climb batch 40, listed for his review", Y.3; no ledger row holds it
    - Needed by: no planned work (set by the landing workflow).
 
+668. **Does the one library carry the team's names for the character categories and directionalities (the harvest's H15), or decline them?** The compiler's prelude declares them as constants (`Library/CompilerLibrary.fss:656-713`; Steele, `2f5eb0a16e`, 2011-06-24), 53 of D3's about 130 declarations. The one library has `Char`'s `getType` and `getDirectionality`, with no names for the numbers that they answer. No test uses them. Asked under his harvest gate on the prelude's deletion (P-37; its words in item 663): carry the team's late design into the one library, or decline it. No default is on record: his gate asks his word on each design. Opened 2026-12-15 at the boot-gap fixes.
+   - Landed: nothing; the prelude declares them and the one library does not. No default on record.
+   - The other way: (i) carry the names into the one library beside `getType` and `getDirectionality`; (ii) decline them, and they go with the prelude.
+   - Its cost: Under (i), 53 constants. Under (ii), nothing; no test changes.
+   - Home: `compile-ladder/plan-41/probes/prelude-harvest/REPORT.md`, section 1.2, H15, and "Questions for the curator: decisions not taken", D3; POSITIONS P-37; PLAN, phase 4, step 4; `coordinator/process-engineering/boot-gap-2026-12-15.md`, sections 2.1 and 4
+   - Needed by: the prelude's deletion rung (PLAN, phase 4, step 4).
+
+669. **Does the one library carry the team's `String` methods `backto`, `before` and `lastIndexOf`, the last answering an `Option` (the harvest's H16), or decline them?** The compiler's prelude declares them (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:442-447`; Steele, `655e65d530`, 2012-06-05). The one library has `upto` and `beyond` (`Library/FortressLibrary.fsi:2650-2651`) and `Indexed`'s `indexOf`, which answers a `Maybe`; none of the three. No test uses them. Asked under his harvest gate on the prelude's deletion (P-37; its words in item 663): carry the team's late design into the one library, or decline it. No default is on record: his gate asks his word on each design. Opened 2026-12-15 at the boot-gap fixes.
+   - Landed: nothing; the prelude declares them and the one library does not. No default on record.
+   - The other way: (i) carry them into the one library, `lastIndexOf` answering a `Maybe` as `indexOf` does; (ii) decline them, and they go with the prelude.
+   - Its cost: Under (i), three methods and their tests. Under (ii), nothing; no test changes.
+   - Home: `compile-ladder/plan-41/probes/prelude-harvest/REPORT.md`, section 1.2, H16, and "Questions for the curator: decisions not taken", D3; POSITIONS P-37; PLAN, phase 4, step 4; `coordinator/process-engineering/boot-gap-2026-12-15.md`, sections 2.1 and 4
+   - Needed by: the prelude's deletion rung (PLAN, phase 4, step 4).
+
 ### The specification's text (2)
 
 215. **Does the implementers' later word also outweigh unfinished text (P-26)?** P-26 says that where the type group's later positions conflict with the specification's early text, the later positions win: the early text was a wish, and the type group then worked to make the language run and learned what is feasible. Near its end it adds: "The implementers' later word also outweighs unfinished text." Read plainly, what the implementers did later wins over text that the team left unfinished. The coordinator added the sentence on 2026-09-30 (`bc8902f47`), with no source named, and no message of his says it. Two of his words come near it, and neither says it. On 2026-09-24 at 01:02 UTC he weighed the patents' forest rule, a later team text that was never built, above the flattening that the team implemented, "because that was the teams last record"; he then chose route A, the implemented flattening, at 14:41 UTC. On 2026-10-12 at 23:15 UTC he wrote that where later work in the compiler or the type papers contradicts the original specification, the revival updates the specification; that is the early text of P-26's title, not unfinished text. Confirm the sentence, or strike it?
@@ -228,7 +310,7 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
    - Home: F-294; R-1348 and R-834; `compile-ladder/rung-spec-triage-export/REPORT.md`, section 3; `compile-ladder/climb-batch-39d/RECORD.md`, "Items for the curator, and where each is in `PLAN.md`"; `reviews/batch-39d-review.md`, section 3; PLAN, "Climb batch 39d, listed for his review", fork A1
    - Needed by: the checker rung that takes R-1348 and R-834 (PLAN, phase 4, "Beside the steps", "The checker") (set by the landing workflow).
 
-### Code generation and the run time (2)
+### Code generation and the run time (7)
 
 660. **Do walk's random draws equal the compiled path's, and may a program's draws depend on the grain knob's value (fork R1 of climb batch 41)?** A draw of `drandom` or `drandomZZ32` mixes the current task's pedigree, its place in the tree of forked tasks (P-187). The two paths fork differently: compiled, a group's first arm runs in its parent and the later arms are children, and a call's arguments fork only where `ParallelismAnalyzer` marks them; walk makes every block of a `do ... also do` a task, and forks a tuple's elements and a call's arguments where `TupleTask.worthSpawning` judges it worth it (F-350). So the two trees differ, and a program's draws can differ between the paths. Climb batch 41's review adds a second question (Part 1, finding 3): a program's draws depend on the grain knob's value. Compiled under the prelude, the team's `other_compiler_tests/deterministicRandomTest` printed 521.77 and 21 at the old knob of 1, and prints 463.25 and 15 at the new default of 16, at one thread and at four (G.reserved.3); the one library's ranges split at the same knob, so the same holds there, by reading. P-187's "not on the schedule" holds, since the knob is no schedule, but P-186's second half, a dynamic grain at each point of use, would tie the draws to whatever that choice reads. Its ways: (a) record that a program's draws are a function of the program and the knob's value, as in the team's prelude, and that a dynamic grain chooses only from the program's own values, never from the load or the threads; (b) free the draws of the grain, each element of a parallel range a child place in the pedigree; (c) leave it until P-186's second half is taken up. The review recommends (a). Parked at the curator's word of 2026-12-13 ("a side quest that is distracting just now, so let's park it for later"): no ask goes to him until he calls for it or a rung needs the answer; the landed state stands meanwhile. His use case of 2026-12-14, in his words: initializing a training's parameter arrays from a splittable PRNG, "we would split the large parameter space between workers ... we let Fortress to divide it using the fork join", `tabulate` from the pedigree draws, "the vision of the language: you work on a multi-core system and you do not have to think too much about it". The same day he asked to pick it up as a test case: a program that initializes an array from the pedigree draws, the grain knob forcing the split, its values asserted, walk against the compiled path; the cross-path half is this item's fork R1 in executable form, so the ask comes with that test's design. The ask's technical half is `reviews/splittable-prng-2026-12-14.md`: the pedigree-against-split-at-fork trade (the tree's pedigree draw is O(1) and schedule-free by task position; split-at-fork is constant too but its sequence depends on where the forks happen; the only grain-free form in either shape keys draws by the element's own index, this item's option (b), cheap in the pedigree shape since the dot product is linear); the slot-in upgrade, the pedigree sum with a modern finalizer at SplitMix64 cost, Julia's task RNG the same shape since 2023; and the generator's untested status and depth-1024 coefficient wrap (F-505).
    - Landed: (a), by climb batch 41's rung P (`7bb4fe9fc9`): the team's `DrandomScheduleFreeCompiled` sums to 4114035 compiled and 4093851 under walk, filed as R-1469 (`CONTESTED`). For the second question, no default on record; as landed, the draws depend on the knob's value. Default: (a), each path schedule-free on its own tree: a draw depends on the task's place in that path's fork tree and on nothing else, so that a program's draws are the same at one thread and at four on each path, and may differ between the paths; P-187's own words, "a draw ... depends on that place and not on the schedule".
@@ -244,6 +326,41 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
    - Home: `java-baseline/REPORT.md`, section 5, "What is not optimal in the baseline", and section 9, "Questions for the curator"; F-355; POSITIONS P-7
    - Needed by: microGPT fast, which measures against the baseline (PLAN, phase 6, the timing line).
 
+670. **Does the class-file version rise now, and how wide (the frames probe's question 1, the dossier's questions 1 and 3)?** The code generator and the class loader write class-file version 50, where the old verifier falls back for seven classes (R-1477). The frames probe's 78-line fix, F1477a, answers a join with the class under construction, and with it and the version at 51 the one-library track and `testQuick`'s three tracks pass; still unrun at 51 are `testSystem`, the misc track, `testSpecData`, the atomic runs and microGPT, which run inside rung F1477b's gate if he takes a raise (F-536). With it goes whether the loader pass's classes keep version 50, which works per class (the probe, section 6). His objection of 12:56 UTC on 2026-12-14 opens the discussion (the boot note). Opened 2026-12-15 at the boot-gap fixes.
+   - Landed: version 50, and F1477a measured, not landed. No default on record.
+   - The other way: (i) F1477a, then F1477b: version 51 for every class that the code generator and the loader write; (ii) F1477a, then a version for each class, 51 or more only where a class needs it (the dossier, section 5.5); (iii) F1477a alone, version 50 kept.
+   - Its cost: Each way starts with F1477a, one rung. Under (i), one rung more, the raise, with the suites at 51. Under (ii), the per-class choice in the writers. Under (iii), nothing more, and `invokedynamic`, method-handle constants and Valhalla stay out of reach.
+   - Home: `reviews/verifier-class-version-dossier-2026-12-14.md`, "Questions for the curator"; `perf-probes/frames-probe/REPORT.md`, "Questions for the curator" and section 6; F-534, F-536, F-537; R-1477, R-1484; `representation-design/00-rungs.md`, row F1477; the boot note's agenda; `coordinator/process-engineering/boot-gap-2026-12-15.md`, section 3
+   - Needed by: the verifier discussion now on the boot note's agenda, and rung F1477 (`representation-design/00-rungs.md`, its row, placed in B2).
+
+671. **May the frames model load classes (the frames probe's question 2)?** ASM computes a method's frames by asking the join of two classes, and loads both to answer; F1477a keeps that, loading as ASM does (a second copy of library classes in the system loader at run, the bootstrap stubs at compile). The probe's no-load registry answers every run query and all but 27 compile queries of the one-library suite, at a second pass over each jar, a registry that can go stale in a long-lived JVM, the cold order's cycles, and 31 more stamped classes in the stored stress program (F-537). The loader pass's design forbids loading while it writes (`representation-design/02-loader-pass.md`, section 2.2), so the registry is its prerequisite if it ever computes frames. Opened 2026-12-15 at the boot-gap fixes.
+   - Landed: classes are loaded, as ASM does; the registry is a scratch prototype, not landed. No default on record.
+   - The other way: (i) F1477a's way, loading as ASM does; (ii) the no-load registry, at F-537's costs; (iii) (i) now, and (ii) when the loader pass or another step needs it.
+   - Its cost: Under (i), nothing beyond F1477a. Under (ii), 2 to 3 rungs more (F1477c and F1477d). Under (iii), those rungs later, when a step needs them.
+   - Home: `reviews/verifier-class-version-dossier-2026-12-14.md`, "Questions for the curator"; `perf-probes/frames-probe/REPORT.md`, "Questions for the curator" and section 6; F-534, F-536, F-537; R-1477, R-1484; `representation-design/00-rungs.md`, row F1477; the boot note's agenda; `coordinator/process-engineering/boot-gap-2026-12-15.md`, section 3; `representation-design/02-loader-pass.md`
+   - Needed by: the verifier discussion now on the boot note's agenda, and rung F1477 (`representation-design/00-rungs.md`, its row, placed in B2).
+
+672. **Is R-1484 fixed before rung F1477a, or are its four classes excluded from F1477a's byte check (the frames probe's question 3)?** Two cold compiles of the one library by one build can write a different `narrowToRange` dispatch in `RangeInternals`' four classes `CompactFullRange2D`, `CompactFullRange3D`, `StridedFullRange2D` and `StridedFullRange3D`, by the compile JVM's identity-hash sequence (R-1484), so a byte oracle of a compiler change on the one library cannot compare them. Opened 2026-12-15 at the boot-gap fixes.
+   - Landed: the rung table excludes the four classes from any one-library byte check until R-1484 is fixed (`representation-design/00-rungs.md`, the note on F1477 above the table; F-354's exception). Not his word.
+   - The other way: R-1484 fixed first, so that F1477a's check compares every class.
+   - Its cost: Under the exclusion, nothing now, and four classes go unchecked by the oracle. Under the fix first, one rung before F1477a.
+   - Home: `reviews/verifier-class-version-dossier-2026-12-14.md`, "Questions for the curator"; `perf-probes/frames-probe/REPORT.md`, "Questions for the curator" and section 6; F-534, F-536, F-537; R-1477, R-1484; `representation-design/00-rungs.md`, row F1477; the boot note's agenda; `coordinator/process-engineering/boot-gap-2026-12-15.md`, section 3; F-354
+   - Needed by: the verifier discussion now on the boot note's agenda, and rung F1477 (`representation-design/00-rungs.md`, its row, placed in B2).
+
+673. **Do compiled runs and measurements turn on compact object headers?** JDK 28 turns `-XX:+UseCompactObjectHeaders` on by default; on JDK 25 it is a product flag, off. On JDK 25 it cuts the compiled boxed stored `CC64` benchmark's p10 from 92.3 to 73.0 ms and about a fifth of its bytes, so every compiled baseline moves with the setting (F-534). The choice was queued for the clean session at 14:09 UTC on 2026-12-14 and rides the verifier discussion; his rule of 16:40 UTC that day puts any benchmarking method before him before it runs. Opened 2026-12-15 at the boot-gap fixes.
+   - Landed: the flag off, as JDK 25 has it; earlier compiled timings ran with it off. Default, the coordinator's: name the flag in every timing now; adopt it and take the baselines again at the first batch's measurement rung, under a method that he approves there.
+   - The other way: turn it on now and take every baseline again; or keep it off until JDK 28.
+   - Its cost: Under the default, a flag named in each timing now, and one set of baselines taken again at the measurement rung. Turned on now, every baseline taken again before the representation batches. Kept off, the measurements stay away from the JVM's coming default.
+   - Home: F-534; `perf-probes/valhalla-ea/REPORT.md`, "4.4 Allocation and time against the unconverted program"; the boot note's agenda; `coordinator/process-engineering/boot-gap-2026-12-15.md`, section 2.3, case 22
+   - Needed by: the verifier discussion now on the boot note's agenda; under the default, the first measurement rung of the representation batches.
+
+676. **Is the criterion that `CC64` "runs as the native types run" met when the `CC64` form's time is within the rounds' spread of a twin that holds two `RR64`s (the rung table's A3)?** P-192 requires that the work succeed when `CC64` runs as the native types run, measured beside microGPT in two forms. Document 1 (section 7.4, Q9) makes it operational: each stress program beside a twin that carries the complex number as two `RR64` variables, the criterion holding where the `CC64` form's time is within the rounds' spread of its twin's and its orbit loop allocates no more. The consistency review's A3 calls that a reading of his acceptance criterion, which he confirms before a rung measures against it; the stored twin is the planar layout, so under the recommended interleaved layout a layout effect alone can fail it, and a switch to planar on a measurement is his (`reviews/representation-design-review-2026-12-13.md`, A3). Opened 2026-12-15 at the boot-gap fixes.
+   - Landed: the twin criterion as document 1 states it, not confirmed by him; the confirmation rides the first measurement rung's brief, each counter and its twin in a JVM of their own (the boot note).
+   - The other way: another reading of P-192's criterion, such as a twin with the same layout as the store.
+   - Its cost: Under the reading as written, nothing now. Another reading changes the stress programs' twins before the first measurement.
+   - Home: `representation-design/00-rungs.md`, rows C2b and L4b; `representation-design/01-table-and-codegen.md`, section 7.4; `reviews/representation-design-review-2026-12-13.md`, A3; POSITIONS P-192; the boot note, "Standing items"
+   - Needed by: the first rung that measures the stress programs against their twins; in the rung table, C2b (batch B3) and L4b await it.
+
 ### How batches run (2)
 
 403. **Does a crash in the distance stage that no rung declared make a later gate red, as it does in the checker count?** The post-batch review's finding A. At climb batch 27's gate the distance held two `#crash` rows: the compiled checker crashed while it typed `value object Char`, so the zero did not cover `Char`'s body (R-929; F-334). Climb batch 28's rung K closed R-929 (`a3eba5067`; F-334), and that batch's gate reads `#crash none`, as climb batch 29's does (`reviews/batch-29-review.md`, section 1); the question stays for later gates. The distance stage is report-only until the switch-over (P-39), so it cannot fail a gate. The finding's first half, the push, is answered: his go of 14:0x UTC on 2026-11-07, "You have a go.", given after the probe of the crash (`coordinator/HELD.md`), and the row is filed as R-929.
@@ -253,7 +370,7 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
    - Home: `reviews/batch-27-review.md`, Findings, A, and section 7, point 6; POSITIONS P-39; F-53; R-929; PLAN, "Climb batch 27, listed for his review", finding A
    - Needed by: no planned work; each gate until the switch-over reads its distance at the default (P-39).
 
-### The record, its tools and the repository (3)
+### The record, its tools and the repository (4)
 
 236. **May a worker correct a file's account of the tree's lineage while editing it for another reason, or does every such file wait for the lineage cleanup (P-19)?** P-19 says that the tree is not described as a third-party port's migration grafted onto the team's history. The port is a third-party port of the tree to Java 9, which commit `8fe1daa8f` copied onto the team's last commit. The files that still describe the tree so wait for the lineage cleanup, a task parked in PLAN ("Off the path, parked"); `coordinator/lineage.md`, "Files that still repeat it", lists them. On 2026-09-23 at 06:02 UTC he held the cleanup. At 06:33 UTC he gave a first cleanup its go (`a4e266faa`, 12 files), and the rest was parked. In the same message he said that he prefers that the record does not mislead anyone into thinking that the tree is built on the port, because it is not. That leans to correcting a file when it is touched. No message of his says which.
    - Landed: The entry as it reads. Default: every such file waits for the lineage cleanup, until he answers.
@@ -268,6 +385,13 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
 
 627. **Which published pages are kept, moved under `docs/` for GitHub Pages, or deleted, by his review of `coordinator/pages-inventory-2026-11-05.md`?** His order of 12:26:34 UTC on 2026-11-05: sort the published pages into one-offs and candidates for the permanent record, current and obsolete, for his manual review later. The sort is done (`ae376fd7da`: 65 pages; proposed 6 kept, 13 published, 46 deleted); his review was never put to him, and at 15:04 UTC on 2026-11-06 the coordinator told him that none had been deleted. No default on record.
    - Home: `coordinator/pages-inventory-2026-11-05.md`; `coordinator/postmortem-2026-11-24-held-list/evidence/held-lines-151-241.md`, line 153
+   - Needed by: no planned work.
+
+674. **Is the widget's Proposal B built: a second small file, `now.json`, of what runs and what waits on him?** The widget handover of 2026-12-15 proposes `docs/revival-story/now.json`, written with the boot note: what runs now and the asks that wait on him, the first the one to take first. The state file changes only at a landing, so between landings the widget's one fresh value is the latest commit. The handover itself says that it is one more file to keep true at every boot note, and to leave it out if that costs more than it gives. Opened 2026-12-15 at the boot-gap fixes.
+   - Landed: not built. Default, the coordinator's: not built until the state file `docs/revival-story/state.json` proves itself.
+   - The other way: build it now, written with every boot note.
+   - Its cost: Under the default, nothing. Built, one more file kept true at every boot note, and a schema the widget reads.
+   - Home: `coordinator/process-engineering/fortress-widget-handover-2026-12-15.md`, "Proposal B: what runs now, and what waits on Pavol"; `coordinator/process-engineering/boot-gap-2026-12-15.md`, section 2.3, case 27
    - Needed by: no planned work.
 
 ## (c) Routine, by theme

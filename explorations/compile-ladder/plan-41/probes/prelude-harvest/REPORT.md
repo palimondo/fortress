@@ -211,6 +211,7 @@ These make up D3, apart from H9's saturating test lines, which are D4.
   - Saturation itself is decided: P-73 puts it in "a later step of its own".
   - Open: what the tests' saturating lines do before that step (D4).
 - **A point.** At the deletion the saturating helpers stay in `nativeHelpers/`, bound by no library.
+- [2026-12-15, at the boot-gap fixes: **D4 is answered.** He answered it at 21:31 UTC on 2026-12-11 ("the first way, like your recommendation is to build them into one library, that's fine"), recorded at 23:41 UTC that day in P-73's rewrite (`6ef2a10267`): the one library declares the specification's saturating operators over the existing saturating helpers before the switch-over (R-797), and R-348's saturating test lines are respelled to them. The "Open" line above predates the answer; D4 needs no review-queue item (`coordinator/process-engineering/boot-gap-2026-12-15.md`, section 2.1).]
 
 **H10. The shifts `<<` and `>>` (count taken modulo the width) and `<<<` (an overflow-checked arithmetic shift).**
 
@@ -291,6 +292,7 @@ These make up D3, apart from H9's saturating test lines, which are D4.
 - **What it is.** `CompilerLibrary.fss:247`.
 - **Who and when.** Tristan King, `6864a52df4`, 2012-02-15.
 - **Record.** `prelude-lens.md`, section 6(b), a side finding, and no decision covers it. It matters once R-352's `throws` check is built.
+- [2026-12-15, at the boot-gap fixes: **decided by the record.** The one library's `CastError` is unchecked since `c156002034` (2026-12-09), before this probe's base: review-queue item 278, settled at the triage of 2026-12-08, made it so by the specification's `cast`, which throws `CastError` with no `throws` clause (`Specification/basic/expressions/casting.tex:24-34`), and F-426 states it, gated by `tests/CastErrorUncheckedWalk.fss`. So both libraries' cast failures are unchecked, the name is the specification's, and R-352's check meets no difference. H18 counts among the designs that the record decides, and has no review-queue item.]
 
 ### 1.3 Off microGPT's path: what the record decides, or what the one library already has
 
