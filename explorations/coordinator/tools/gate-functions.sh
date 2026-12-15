@@ -7,7 +7,13 @@
 #                         "# machine " lines from machine.sh with the label (default "gate")
 #   gate_compare <last-landed-summary> <this-summary>
 #                         prints the red lines (RED, EMPTY, COUNT DOWN, SUITE GONE), exit 1 if any;
-#                         the system-<i> rows are one suite split by sorted index, compared by their sum
+#                         the system-<i> rows are one suite split by sorted index, compared by their sum;
+#                         the four compiled tracks' rows (fast-compiler, fast-othercompiler, fast-library,
+#                         fast-onelibrary) are compared by their sum too, as "compiled-tracks", since a test
+#                         moved between corpora moves its count between tracks (CLIMB-BATCH-42.md, "The merge");
+#                         failures and empty suites still count per row, and where any of the four tracks'
+#                         own counts changed, one line, COUNT SUMMED (not red) or COUNT DOWN, gives the sum
+#                         and each track's count, before -> after
 #   last_landed_summary   prints the path of the newest landed summary.txt
 #   last_landed_checker_count
 #   last_landed_distance  print the path of the newest landed checker-count.txt and distance.txt, the
@@ -60,14 +66,25 @@ gate_summary () {
 
 gate_compare () {
     awk -F'\t' '
-      function key(s) { sub("^system-[0-9]+/", "system/", s) ; return s }
-      FNR == NR { if ($0 !~ /^#/ && NF == 5) base[key($1)] += $2 ; next }
+      function key(s) { sub("^system-[0-9]+/", "system/", s)
+                        if (s ~ /^fast-(compiler|othercompiler|library|onelibrary)\//) s = "compiled-tracks"
+                        return s }
+      function tracks(  i, n, p, t, out) { out = "" ; n = split("compiler othercompiler library onelibrary", p, " ")
+          for (i = 1; i <= n; i++) for (t in trk) if (index(t, "fast-" p[i] "/") == 1)
+              out = out (out == "" ? "" : ", ") t " " ((t in tb) ? tb[t] : "absent") " -> " ((t in tc) ? tc[t] : "absent")
+          return out }
+      FNR == NR { if ($0 !~ /^#/ && NF == 5) { k = key($1) ; base[k] += $2 ; if (k == "compiled-tracks") { tb[$1] += $2 ; trk[$1] = 1 } } ; next }
       $0 !~ /^#/ && NF == 5 {
           k = key($1) ; seen[k] = 1 ; cur[k] += $2
+          if (k == "compiled-tracks") { tc[$1] += $2 ; trk[$1] = 1 }
           if ($3 + 0 > 0 || $4 + 0 > 0)              { print "RED\t" $1 "\t" $3 " failures, " $4 " errors" ; bad++ }
           if ($2 + 0 == 0)                           { print "EMPTY\t" $1 ; bad++ }
       }
-      END { for (k in cur) if ((k in base) && cur[k] < base[k]) { print "COUNT DOWN\t" k "\t" base[k] " -> " cur[k] ; bad++ }
+      END { for (k in cur) if ((k in base) && cur[k] < base[k]) {
+                print "COUNT DOWN\t" k "\t" base[k] " -> " cur[k] (k == "compiled-tracks" ? "\t" tracks() : "") ; bad++ }
+            moved = 0 ; for (t in trk) if (!((t in tb) && (t in tc) && tb[t] == tc[t])) moved = 1
+            if (moved && ("compiled-tracks" in cur) && ("compiled-tracks" in base) && cur["compiled-tracks"] >= base["compiled-tracks"])
+                print "COUNT SUMMED\tcompiled-tracks\t" base["compiled-tracks"] " -> " cur["compiled-tracks"] "\t" tracks()
             for (s in base) if (!(s in seen)) { print "SUITE GONE\t" s "\t" base[s] " -> absent" ; bad++ }
             if (bad) exit 1 }' "$1" "$2"
 }
