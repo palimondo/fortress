@@ -4,6 +4,8 @@
 
 ## Held in chat (2026-12-15)
 
+- 16:5x **His rule, for the skill writer: the boot note is not rewritten at each turn — only when the session goes for compaction or clear.** His words: "You don't need to be rewriting boot note at each turn. Only when we go for compaction or clear." The coordinator's reading, not his words: a promise or an in-flight run made mid-conversation gets its durable carrier elsewhere (a review-queue item, PLAN, a brief, the launch itself as its trace), and the boot note is brought current once, before a compaction or clear.
+
 - ~06:2x **For analysis, a fresh instance of the letter-over-sense pattern (the shape of 07:3x on 12-08): the coordinator restated a classifier worker's framing to the curator as a default instead of sorting it.** The worker had put the pre-plan prelude climb (the ladder climb, batches 1 and 2) into phase 5, and the coordinator passed that on with "say if you want it different". His words: "you need to break out of its framing and apply some common sense reasoning. ... It's a ridiculous suggestion." The fix, the coordinator's reading of his correction, not his words: every rung of the 7 landings before the plan's approval of 2026-09-26 takes a bucket of its own, phase 0, before the plan — the cut the widget's handover already had as batches_before_plan.
 
 ## Principle candidates for POSITIONS, held for his review before the first representation batch (2026-12-14)
