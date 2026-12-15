@@ -126,7 +126,7 @@ RC=
 case "$SHADOW" in
   STALE*) : > "$SCRATCH/run.txt" ;;
   *) S=$(date +%s)
-     ( cd "$FH" && timeout -k 30 5400 java -Xmx4g -Xss64m -XX:-OmitStackTraceInFastThrow \
+     ( cd "$FH" && timeout -k 30 5400 java $(grep -v '^#' "$FH/bin/fortress_jvm_flags") -Xmx4g -Xss64m -XX:-OmitStackTraceInFastThrow \
            -Djava.io.tmpdir="$SCRATCH/tmp" -Dfortress.caches="$SCRATCH/caches" $FLAGS \
            -cp "$SCRATCH/shadow-classes:$SCRATCH/classes:$CP" DistanceMulti -order check -setting "$SETTING" $COMPONENTS
      ) > "$SCRATCH/run.txt" 2>&1

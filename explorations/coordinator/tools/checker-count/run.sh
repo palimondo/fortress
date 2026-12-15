@@ -93,7 +93,7 @@ fi
 
 # 2. run the compiler phase order through the checker over the interpreter's library under a
 #    private cache
-( cd "$FH" && timeout -k 10 900 java -Xmx4g -Xss64m -Dfortress.caches="$SCRATCH/caches" \
+( cd "$FH" && timeout -k 10 900 java $(grep -v '^#' "$FH/bin/fortress_jvm_flags") -Xmx4g -Xss64m -Dfortress.caches="$SCRATCH/caches" \
        -Dfortress.analyzer.overload.cache=$OVERLOAD_CACHE \
        -cp "$SCRATCH/classes:$CP" WorldFlip -stop check "$TARGET" ) > "$SCRATCH/run.txt" 2>&1
 RC=$?

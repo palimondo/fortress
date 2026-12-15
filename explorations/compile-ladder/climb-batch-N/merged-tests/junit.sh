@@ -17,7 +17,7 @@ export FORTRESS_HOME="$(cd "$(dirname "$0")/../../../.." && pwd)"
 unset JAVA_TOOL_OPTIONS
 export FORTRESS_THREADS=4
 mkdir -p "$FORTRESS_HOME/tmp"
-export JAVA_FLAGS="-Xmx4g -Xss64m -Djava.io.tmpdir=$FORTRESS_HOME/tmp"
+export JAVA_FLAGS="$(grep -v '^#' "$FORTRESS_HOME/bin/fortress_jvm_flags") -Xmx4g -Xss64m -Djava.io.tmpdir=$FORTRESS_HOME/tmp"
 FH=$FORTRESS_HOME; L=${1:?label}; D=$(cd "${2:?dir}" && pwd); shift 2
 cd "$FH/ProjectFortress"
 CP=$(../bin/fortress_classpath | tail -1)

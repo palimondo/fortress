@@ -58,7 +58,7 @@ for i in $(seq 0 $((N-1))); do
       grep -q '^rc=' "$W/log/$t.txt" 2>/dev/null && continue
       start=$(date +%s)
       FORTRESS_CACHES="$C" timeout -k 10 "$LIMIT" \
-        java -Xmx4g -Xss64m -Djava.io.tmpdir="$T" $FAST -Dfile.encoding=UTF-8 -cp "$CP" com.sun.fortress.Shell walk "$f" \
+        java $(grep -v '^#' "$FORTRESS_HOME/bin/fortress_jvm_flags") -Xmx4g -Xss64m -Djava.io.tmpdir="$T" $FAST -Dfile.encoding=UTF-8 -cp "$CP" com.sun.fortress.Shell walk "$f" \
         < /dev/null > "$W/log/$t.txt" 2>&1
       rc=$?
       printf '\nrc=%s secs=%s\n' "$rc" "$(( $(date +%s) - start ))" >> "$W/log/$t.txt"
