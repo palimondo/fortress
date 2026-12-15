@@ -5264,6 +5264,10 @@ Timed once, compiled on climb batch 40b's tree with one vocabulary line each pas
 
 ## Moved at the boot-gap fixes of 2026-12-15
 
+From "Off the path, parked", moved into phase 4 step 4, where the deletion bullet now carries R-797's rung before the respelling (the parked line had hidden the sequencing: P-73 puts the rung before the switch-over, and R-348's saturating lines have no target until it lands):
+
+- The specification's saturating operators, such as ⊞ (`BOXPLUS`): a step of their own, which no batch holds (P-73; R-797), beside the switch-over's respelling of the compiler prelude's spellings (R-348's note).
+
 PLAN's phase 4, step 4, its first bullet, at the fixes of the boot-gap report (`coordinator/process-engineering/boot-gap-2026-12-15.md`, section 4, fixes 4 and 1): the harvest's undecided designs named by their review-queue items, 663 to 669, and his gate quoted in his own words, where the line had "I want us to carry over"; the line as it stood before:
 
 ### Phase 4. The switch-over
