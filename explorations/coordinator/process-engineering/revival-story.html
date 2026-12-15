@@ -82,7 +82,7 @@ details.words dl.gloss dd { margin-left: 1em; }
 
 <div class="page">
 <header class="masthead">
-<p class="eyebrow"><time datetime="2026-11-23">23 November 2026</time></p>
+<p class="eyebrow"><time datetime="2026-12-15">15 December 2026</time></p>
 <h1>Fortress: the revival so far</h1>
 </header>
 
@@ -110,11 +110,11 @@ details.words dl.gloss dd { margin-left: 1em; }
 <div><dt>instantiation rule</dt><dd>Rule that no type extends two instantiations of one generic trait.</dd></div>
 <div><dt>interpreter</dt><dd>Team's implementation that runs programs without static types.</dd></div>
 <div><dt>library</dt><dd>Interpreter's library.</dd></div>
-<div><dt>microGPT</dt><dd>Karpathy's small GPT, in two Fortress programs.</dd></div>
+<div><dt>microGPT</dt><dd>Karpathy's small GPT, in three Fortress programs.</dd></div>
 <div><dt>microGPT's slice</dt><dd>Part of the switch-over that microGPT needs.</dd></div>
 <div><dt>native binding</dt><dd>Library function whose body is Java code.</dd></div>
-<div><dt>phase</dt><dd>One of the six parts of the curator's plan.</dd></div>
-<div><dt>quick check</dt><dd>Short run of microGPT under the interpreter.</dd></div>
+<div><dt>phase</dt><dd>One of the six parts of the curator's plan, which can run at the same time.</dd></div>
+<div><dt>quick check</dt><dd>Short run of microGPT's programs, under the interpreter and compiled.</dd></div>
 <div><dt>reading</dt><dd>One of several interpretations of a rule.</dd></div>
 <div><dt>record</dt><dd>Project's notes.</dd></div>
 <div><dt>reduction</dt><dd>Library object that combines the values of a big operator.</dd></div>
@@ -125,6 +125,7 @@ details.words dl.gloss dd { margin-left: 1em; }
 <div><dt>switch-over</dt><dd>Step at which the compiler starts to use the library.</dd></div>
 <div><dt>tower</dt><dd>Number types in which each is a subtype of the next.</dd></div>
 <div><dt>type group</dt><dd>Part of the team that built the checker and the compiler.</dd></div>
+<div><dt>unboxed</dt><dd>Held as a bare JVM value, such as a <code>double</code>, not as an object.</dd></div>
 <div><dt>Working Draft</dt><dd>Team's last full specification, of 2 February 2011.</dd></div>
 </dl>
 </details>
@@ -133,7 +134,7 @@ details.words dl.gloss dd { margin-left: 1em; }
 <p>Fortress was an experimental language for high-performance computing. A team at Sun Labs designed and built it from 2003 to 2012, led by Guy L. Steele Jr. and Eric Allen. Sukyoung Ryu, David Chase, Jan-Willem Maessen and Christine Flood were at its core. On this page, "the team" means that group. The <a href="https://github.com/palimondo/fortress">repository's README</a> tells its history.</p>
 <p>The team's lab, by then Oracle Labs, ended the project in summer 2012. Its hardest problem was still open: instantiating generic code at run time at a low cost. The team left a specification with features that it never built, an interpreter, and a partial compiler to JVM bytecode. By 2026 that code no longer built on current Java.</p>
 <p>The revival began on 18 August 2026. It finishes the team's design and doesn't redesign it. Its aim is one model, Andrej Karpathy's microGPT, a small GPT in Python. The revival wants it compiled from Fortress to JVM bytecode, and as fast as a version written in plain Java.</p>
-<p>In Fortress, microGPT is two programs. The flat program holds the model's data in flat, unnested arrays, after Aaron Hsu's style of APL. The APL program is written in an APL notation, which a grammar that the program imports turns into Fortress code.</p>
+<p>In Fortress, microGPT is three programs. The flat program holds the model's data in flat, unnested arrays, after Aaron Hsu's style of APL. The APL program is written in an APL notation, which a grammar that the program imports turns into Fortress code. The third, C5, added in December, writes the model in plain Fortress, with every array's size in its type.</p>
 <p>AI agents do the work: sessions of Anthropic's Claude, each started with written instructions for one task. They write the code, the tests and the project's notes, and one of them coordinates the others. The curator, the person in charge of the revival, directs them. He sets the goals and their order, decides what the team's sources leave open, and approves each step of the work before it starts.</p>
 </section>
 <section id="the-rule-and-the-teams-sources" class="part">
@@ -161,13 +162,14 @@ details.words dl.gloss dd { margin-left: 1em; }
 <h2>3. How the work runs</h2>
 <h3>Components and the plan</h3>
 <p>Fortress code comes in components. A component is a file of code that implements apis, its interfaces, and imports the apis that it uses. The library's core is the components that a program imports by default, and the components that those import. Every program that the interpreter runs loads the core, and so will every compiled program once the compiler uses the library.</p>
-<p>On 26 September the curator approved a plan of six phases. Phases 1 and 2 carried out work that he had already decided. The other four:</p>
+<p>On 26 September the curator approved a plan of six phases. Phases 1 and 2 carried out work that he had already decided. The other four, as the plan now gives them:</p>
 <ol start="3">
 <li>The checker reports no error on the library's core.</li>
 <li>The switch-over, the step at which the compiler starts to use the library and its own library is deleted, and the work it needs first.</li>
-<li>microGPT compiles. This needs its static types, the design of its arrays, and the end of the code generator's gaps. The code generator is the part of the compiler that writes bytecode, and a gap is something missing or broken. Phase 5 also takes on the team's open problem: the compiler will instantiate generic code at run time by the POPL 2019 paper's rule.</li>
-<li>microGPT runs fast, with unboxed numbers, measured against the plain Java version.</li>
+<li>microGPT compiles. This needs its static types, and the end of the code generator's gaps on its path. The code generator is the part of the compiler that writes bytecode, and a gap is something missing or broken. Phase 5 also takes on the team's open problem: the compiler will instantiate generic code at run time by the POPL 2019 paper's rule.</li>
+<li>microGPT runs fast, with unboxed numbers and arrays, measured against the plain Java version.</li>
 </ol>
+<p>The phases began as a sequence. Since 17 November they overlap: one batch can carry work of phases 4, 5 and 6, and a phase is done when its goal is reached, even while some of its tasks ride later batches.</p>
 <p>A native binding, the subject of much of phase 4, is a library function whose body is Java code.</p>
 <h3>A batch</h3>
 <p>The agents work in batches. A batch is a set of tasks that agents carry out at the same time and land together. To land is to commit to <code>main</code> and push it.</p>
@@ -181,7 +183,7 @@ details.words dl.gloss dd { margin-left: 1em; }
 <li>The gate runs: a full build and test of the combined changes. If it passes, the batch lands.</li>
 <li>An agent reviews the landed batch against the team's intent, and lists what it left open.</li>
 </ol>
-<p>The gate runs both implementations' test suites and counts the two measures below. After the gate, the quick check runs the flat and the APL program under the interpreter for a few training steps, against reference values.</p>
+<p>The gate runs both implementations' test suites and counts the two measures below. After the gate, the quick check runs microGPT's three programs for a few training steps, against reference values: under the interpreter, and since batch 41 compiled too.</p>
 <h3>The two measures</h3>
 <p>Two numbers measure how far the checker is from the switch-over. Both count its errors on the library's core. The checker works in stages: it runs one kind of check after another.</p>
 <ul>
@@ -193,18 +195,19 @@ details.words dl.gloss dd { margin-left: 1em; }
 </section>
 <section id="where-it-stands" class="part">
 <h2>4. Where it stands</h2>
-<p>A script rewrites the block below at each landing, from the plan and the gate. The rest of the page changes when a phase ends; it was last brought up to date on 23 November, at batch 35b.</p>
+<p>A script rewrites the block below at each landing, from the plan and the gate. The rest of the page changes as the story moves on; it was last brought up to date on 15 December, after batch 41.</p>
 <div class="intro">
 <!-- stand:begin -->
 <p><strong>Where it stands, at the landing of batch 41 on 12 December 2026</strong></p>
 <ul>
-<li><strong>Phase:</strong> 4 of 6, which ends with the switch-over, since 30 October.</li>
+<li><strong>Phase:</strong> 6 of 6, microGPT fast, is active; so is 4, the switch-over, finished in spirit, its last steps riding phase 6's batches; phases 1 to 3 and 5 are done. Since 17 November one batch can carry work of phases 4, 5 and 6.</li>
 <li><strong>Checker count:</strong> 0.</li>
 <li><strong>Distance:</strong> 0, under one reading that landed at its default (section 5, phase 3).</li>
 <li><strong>Native bindings that both implementations can call:</strong> 377 of 405.</li>
 <li><strong>microGPT under the interpreter:</strong> the flat program, the APL program and the Fable form of C5 pass the quick check.</li>
-<li><strong>microGPT on the compiler:</strong> the three programs stop at names that only the library declares, until the switch-over.</li>
-<li><strong>Next:</strong> no batch is planned yet; by the curator's decision, the rest of the switch-over takes microGPT's slice first.</li>
+<li><strong>microGPT on the compiler:</strong> compiled against the library, the flat program, the APL program and the Fable form of C5 pass the quick check.</li>
+<li><strong>Speed:</strong> compiled, a training step takes 10.81 ms for the flat program and 10.05 ms for C5 at one thread, against 0.113 ms in plain Java: about 96 and 89 times as long, measured at batch 41.</li>
+<li><strong>Next:</strong> no batch is planned yet; the next is the first batch of phase 6's representation program, B0, once the curator launches it.</li>
 </ul>
 <!-- stand:end -->
 </div>
@@ -255,13 +258,21 @@ details.words dl.gloss dd { margin-left: 1em; }
 <li>The distance covers the whole core, because <code>List</code>, a core component, compiles only with the components that it imports.</li>
 </ul>
 <p>The distance's zero holds under one reading, which landed at its default (section 3). An object's value parameter is a field set by its constructor, and <code>var</code> makes it changeable. Under this reading, a component's object may add <code>var</code> to a value parameter that its api declares without it. Under the other reading, the distance finds one error.</p>
-<h3>Phase 4, from 30 October: before the switch-over, 18 batches so far</h3>
+<h3>Phase 4, 30 October to 23 November: before the switch-over, 18 batches</h3>
 <p>The curator set the phase's order: the native bindings first, then the switch-over. Work on the code generator goes on beside that order, since the compiler must then write bytecode for the library, not only check it.</p>
 <p>Each native binding named a Java class of the interpreter, which takes the interpreter's boxed values, and compiled code can't pass those. So batches 23 to 28 moved the bindings to name a static Java method over plain Java values, which both implementations call. Fortress has no foreign-function interface, so the binding keeps the library's own form: a call of <code>builtinPrimitive</code> with the method's name. Of the library's 401 bindings, 373 now do. The other 28 belong to <code>Reflect</code>, the library's reflection, which has no compiled analogue and is off microGPT's path, so by the curator's decision they stay with the interpreter.</p>
 <p>Two decisions of the curator changed how both implementations treat numbers. The numerals were rebuilt as the Working Draft's numeral types (section 6). And each built-in number type, such as <code>ZZ32</code>, is now one value object, an object with fixed fields and no identity of its own; the interpreter's own number objects behind those types, such as <code>Int</code>, are gone. So compiled code can hold such a number as a bare JVM <code>int</code>, <code>long</code> or <code>double</code>.</p>
 <p>On 17 November the curator chose the order of the rest: microGPT's slice first. The compile command can now read the library instead of the compiler's own, chosen by a setting, so each obstacle that only the library shows is removed as one task with its own test, under the gate. Moving the compiler's tests and deleting its library come last. The code generator now compiles the whole core; since batch 34b every gate compiles it to bytecode, and a program compiled against it runs, so far one that prints a line.</p>
 <p>Since 23 November each batch also fixes, beside its main work, the defects that make the two implementations behave differently or depart from the specification. Batches 35 and 35b did only that.</p>
-<p>The plain Java version of microGPT, the yardstick of phase 6, is written. It passes the flat program's checks and takes about 0.1 ms a training step, on a model twice as wide as the first port's. microGPT itself doesn't compile yet: against the library the checker still finds errors in the flat program, most of them in the types of its arrays, which is phase 5's work.</p>
+<p>The plain Java version of microGPT, the yardstick of phase 6, is written. It passes the flat program's checks and takes about 0.1 ms a training step, on a model twice as wide as the first port's. On 23 November microGPT itself didn't compile yet: against the library the checker still found errors in the flat program, most of them in the types of its arrays, which was phase 5's work.</p>
+<h3>Phases 4 and 5 together, 24 November to 12 December: microGPT compiles, 14 batches</h3>
+<p>Batches 36 to 38c went on mainly with the defects that make the two implementations differ. From 7 December the curator turned the batches onto microGPT's path: each obstacle that a program shaped like microGPT meets when it is compiled against the library. Of 53 such programs, 8 ran compiled as written before batch 39, and 45 after batch 39d, on 10 December.</p>
+<p>Two decisions of the curator shaped the model itself. On 8 December he asked for a canonical Fortress form of microGPT, and an agent's draft of it became C5, the third program. On 10 December he decided that the flat and the APL program write their arrays' sizes in their types too, on the library's own sized operations, the APL program through its grammar, with its own text unchanged. Batch 40b built that.</p>
+<p>On 12 December batch 41 reached phase 5's goal. Compiled against the library, the three programs pass their quick checks, 7 of 7 each, and the flat and the APL program their full checks, 40 of 40. Since then every landing runs the quick checks compiled too. It was also the milestone that would have ended the switch-over, so the curator counts phase 4 as finished in spirit, though not in letter. What remains of it rides the next batches as filler: carrying the better designs of the compiler's own library into the library, moving the compiler's tests onto the library, making the library the compiler's default, and last, deleting the compiler's own library.</p>
+<h3>Phase 6, from 13 December: making it fast</h3>
+<p>Timed first on batch 40b's tree, a compiled training step took about 150 to 200 times the plain Java step. After batch 41 a steady step takes 10.81 ms for the flat program and 10.05 ms for C5 at one thread, against 0.113 ms in plain Java: about 96 and 89 times as long. Four threads are slower than one.</p>
+<p>Compiled code still makes an object, a box, for most numbers, and reaches each array element through the library's objects; a profile of the step before batch 41 put about a third of its time there. On 12 and 13 December the curator decided how phase 6 removes this and stays general. No library function gets a fast path of its own. The compiler owns each value's representation, chosen by its type from one table: a built-in number is its bare JVM value, a value object of the program's own whose fields all have such representations is those values laid out flat, and an array's elements follow their type. The test is a complex number that a program declares itself, <code>CC64</code>, which must run as the built-in numbers run.</p>
+<p>The design and its table of tasks landed on 13 and 14 December: about 30 to 37 tasks, in at most ten batches, the arithmetic first and then the arrays. No batch of it has run yet.</p>
 </section>
 <section id="the-changes-by-area" class="part">
 <h2>6. The changes by area</h2>
@@ -302,7 +313,7 @@ details.words dl.gloss dd { margin-left: 1em; }
 <section id="the-record" class="part">
 <h2>7. The record</h2>
 <p>The record is the project's notes, kept in the repository beside the team's code. Its main parts are the gap ledger (section 5), the list of facts, the list of the curator's decisions, and an index of all notes. An agent reads the parts its task needs before it starts, so no agent works out again what the record holds.</p>
-<figure><img src="record-growth.png" alt="The gap ledger&#x27;s characters and rows, and the sizes of the facts, the decisions and the index, commit by commit from 09-08 to 12-12, with each batch&#x27;s landing marked" width="900" height="1320"></figure>
+<figure><img src="record-growth.png" alt="The gap ledger&#x27;s characters and rows, and the sizes of the facts, the decisions and the index, commit by commit from 09-08 to 12-15, with each batch&#x27;s landing marked" width="900" height="1320"></figure>
 <p>The chart has three panels on one time axis, with a vertical line at each batch's landing. They show the ledger's characters, its rows, and the sizes of the facts, the decisions and the index. The ledger grows mostly while batches run, and the index by one line for each new note. Each sharp fall is a rewrite that shortened the entries, with the earlier text kept in history.</p>
 </section>
 <footer>

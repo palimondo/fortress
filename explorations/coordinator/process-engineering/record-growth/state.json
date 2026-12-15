@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "batch": "41",
+  "landed_at": "2026-12-12T10:48:17Z",
+  "commit": "b8fccfd90",
+  "phases": [
+    {"n": 1, "name": "What is decided", "status": "done", "batches": 2, "rungs": 4},
+    {"n": 2, "name": "The tower flips", "status": "done", "batches": 4, "rungs": 7},
+    {"n": 3, "name": "The checker at zero", "status": "done", "batches": 23, "rungs": 81},
+    {"n": 4, "name": "The switch-over", "status": "active", "batches": 30, "rungs": 120},
+    {"n": 5, "name": "microGPT compiles", "status": "done", "batches": 5, "rungs": 19},
+    {"n": 6, "name": "microGPT fast", "status": "active", "batches": 3, "rungs": 5}
+  ],
+  "batches_before_plan": 7,
+  "checker_count": 0,
+  "distance": 0,
+  "bindings": {"both": 377, "of": 405},
+  "microgpt": {"walk": {"pass": 3, "of": 3}, "compiled": {"pass": 3, "of": 3}},
+  "tests": {"run": 4391, "failed": 0},
+  "step_ms": {"c4": 10.81, "c5": 10.05, "java": 0.113, "facts": ["F-508", "F-355"]},
+  "next": null,
+  "notes": [
+    "Phase 2 counts phase 2b, the repair batch (batches 6.5 and 6.5b), with its own.",
+    "Batches and rungs from rungs.csv: a batch counts to each phase that one of its rungs is in, so with the interleaving one batch can count to several phases; a rung of the phase \"process\" counts to none. The 7 batches before the plan count to no phase, nor do their 27 rungs, which rungs.csv classifies too."
+  ]
+}

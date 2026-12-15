@@ -6138,3 +6138,208 @@ seq,utc,commit,ledger_rows,ledger_chars,facts_chars,positions_chars,index_chars,
 6136,2026-12-12 13:03:23Z,564872317,1475,1057764,625829,131092,452137,1060774,626045,131161,452260,,"fortress-repo: climb batch 41's landing, the sentences it made false"
 6137,2026-12-12 13:09:47Z,b67c6976e,1475,1057764,625829,131092,452137,1060774,626045,131161,452260,,fortress-repo: the cold read of climb batch 41's landing
 6138,2026-12-12 13:22:31Z,3c62750aa,1475,1057764,625829,131092,452137,1060774,626045,131161,452260,,"Climb batch 41's skill update after its landing: the writer's tasks and reports, the cold read, and the orientation upda"
+6139,2026-12-12 13:23:51Z,99f8cc203,1475,1057764,625829,131092,452137,1060774,626045,131161,452260,,"Revival page: where it stands at the landing of climb batch 41, the record chart regenerated"
+6140,2026-12-12 13:25:35Z,de9ee5962,1475,1057764,625829,131092,452763,1060774,626045,131161,452886,,Merge the commit stage's same-host timing: each walk quick check timed on the base build and the landed build on one hos
+6141,2026-12-12 13:27:18Z,34a26bccb,1475,1057764,625829,132039,452763,1060774,626045,132108,452886,,"P-190, his rule: the compiler holds no fast path built only for specific library functions; fork 8's 8c declined; review"
+6142,2026-12-12 13:27:18Z,725ac4951,1475,1057764,625829,132039,452763,1060774,626045,132108,452886,,"Climb batch 41's record-landing leftovers: the page of fortress-repo changes' source as published (version 24), and the "
+6143,2026-12-12 13:28:06Z,0757d77a7,1475,1057764,625829,132039,452763,1060774,626045,132108,452886,,Boot note: climb batch 41's record-landing ended; P-190; the review redone under it
+6144,2026-12-12 13:38:45Z,83d36923a,1475,1057764,625829,132039,452763,1060774,626045,132108,452886,,"Review of the sized-bounds probe: the two bounds checks against the sizes, with a recommendation"
+6145,2026-12-12 13:39:12Z,120ed5794,1475,1057764,625829,132039,453117,1060774,626045,132108,453240,,INDEX: the Fable 5.1 review of the sized-bounds probe
+6146,2026-12-12 13:54:29Z,48b6e82a9,1475,1057764,625829,132039,453117,1060774,626045,132108,453240,,"Merge the array design under P-190: every option tested against the rule, fork 8 written again, the review and the Array"
+6147,2026-12-12 14:27:05Z,252f8cb54,1475,1057764,625829,132039,453117,1060774,626045,132108,453240,,"Boot note: version 9 published, the ask on a Java product under P-190, the offset-cost probe running"
+6148,2026-12-12 15:46:18Z,614b4babe,1475,1057764,625829,132039,453117,1060774,626045,132108,453240,,"Merge the offset-cost probe: why the rank-2 bounds check costs about 15 ns, and the cheaper checks that keep the library"
+6149,2026-12-12 15:46:29Z,6b5f9e67e,1475,1057764,625829,132039,453117,1060774,626045,132108,453240,,Boot note: the offset-cost probe merged
+6150,2026-12-12 23:12:50Z,eabf4e8cf,1475,1057764,625829,132039,453117,1060774,626045,132108,453240,,Held list: his word on the Fable 5.1 review's brief
+6151,2026-12-12 23:22:54Z,4583e6f26,1475,1057764,625829,132039,453503,1060774,626045,132108,453626,,"The blind Fable 5.1 test on the bounds checks: its review, written in a checkout before P-190 with the report's table se"
+6152,2026-12-12 23:23:03Z,812c3523b,1475,1057764,625829,132039,453503,1060774,626045,132108,453626,,Held list: the blind Fable 5.1 test's result
+6153,2026-12-12 23:43:22Z,21eb67440,1475,1057764,625829,132039,453503,1060774,626045,132108,453626,,"Boot note rewritten whole for the compaction: P-190, the blind test, the regression test being designed, the P-190 recor"
+6154,2026-12-12 23:47:27Z,2693831d2,1475,1057764,628185,132039,454135,1060774,628401,132108,454258,,Merge branch 'record-p190-2026-12-13'
+6155,2026-12-12 23:49:36Z,016af4618,1475,1057764,628185,132123,454135,1060774,628401,132192,454258,,"P-84's prototype sentence under P-190, the held list's two lines extended, the unboxing plan's header marked, the boot n"
+6156,2026-12-13 00:01:13Z,547249b9f,1475,1057764,628185,132123,454647,1060774,628401,132192,454770,,Model regression test: the design of a blind test of whether the compiler fast paths keyed to named library functions (P
+6157,2026-12-13 00:03:31Z,7cd81cb24,1475,1057764,628185,132123,454647,1060774,628401,132192,454770,,"Boot note: the test design committed and pushed, two attackers running"
+6158,2026-12-13 00:08:47Z,06fe06a1c,1475,1057764,628267,131980,454647,1060774,628483,132049,454770,,"P-190 rewritten at his words: the letter covers the library's Java bodies; fork 2 answered (c), no Java product; F-500, "
+6159,2026-12-13 00:10:58Z,6b0a4a826,1475,1057764,628267,131980,454647,1060774,628483,132049,454770,,"Arrays page, version 11: P-190's rewritten letter covers the library's Java bodies; fork 2 answered (c), no Java product"
+6160,2026-12-13 00:11:39Z,929d4d6c9,1475,1057764,628267,131980,454647,1060774,628483,132049,454770,,Boot note: the Arrays page at version 11
+6161,2026-12-13 00:16:47Z,571b8fbe4,1475,1057764,628267,131980,454647,1060774,628483,132049,454770,,"Held list: his rejection of the 240-run test design, and the brief's fault"
+6162,2026-12-13 00:21:11Z,f40533311,1475,1057764,628267,131980,454610,1060774,628483,132049,454733,,"Model regression test cut to one shot, at the curator's word: the unboxing planner's task with a context pack from befor"
+6163,2026-12-13 00:21:52Z,da581b1af,1475,1057764,628267,131980,454610,1060774,628483,132049,454733,,Boot note: the test cut to one shot and presented
+6164,2026-12-13 00:37:37Z,96a53b186,1475,1057764,628267,131980,454683,1060774,628483,132049,454806,,"Model regression test at three runs a model, graded blind by Sonnet and Haiku in place of the curator's reading, at his "
+6165,2026-12-13 00:38:06Z,e5d9b605b,1475,1057764,628267,131980,454683,1060774,628483,132049,454806,,Boot note: the test at three runs per model with blind grading
+6166,2026-12-13 00:57:04Z,ac45abdcf,1475,1057764,628267,132912,454683,1060774,628483,132981,454806,,"P-191, his representation direction: the code generator owns each value's representation by type, by a general rule, fin"
+6167,2026-12-13 01:00:13Z,d277bf9d1,1475,1057764,628267,132912,454683,1060774,628483,132981,454806,,Boot note: the model test running at his go
+6168,2026-12-13 01:02:45Z,5091fabc1,1475,1057764,628267,132935,454683,1060774,628483,133004,454806,,P-43's last sentence at his answer (c): the sentence restored to the route A against route C scope of his words
+6169,2026-12-13 01:13:26Z,bd335ed05,1475,1057764,628267,132935,454683,1060774,628483,133004,454806,,Boot note: the base-measures worker and the skill writer running at his go
+6170,2026-12-13 01:15:16Z,61cbb99aa,1475,1057764,628267,132935,454683,1060774,628483,133004,454806,,"fortress-repo: P-190 in the library, compiler and records parts"
+6171,2026-12-13 01:15:18Z,fc10d857b,1475,1057764,628267,132935,454683,1060774,628483,133004,454806,,coordinator: P-190 in the pass and the briefs; comparisons; the shape of the curator's ask
+6172,2026-12-13 01:19:39Z,bee5c84c1,1475,1057764,628267,132935,454683,1060774,628483,133004,454806,,"The model test's run: 12 plans, their blinded grading and the verdicts; every model's majority is keyed, the premise doe"
+6173,2026-12-13 01:20:40Z,487e4ec0e,1475,1057764,628267,132935,454683,1060774,628483,133004,454806,,fortress-repo: the cold read's flags on the P-190 passages
+6174,2026-12-13 01:20:42Z,f1ae527fb,1475,1057764,628267,132935,454683,1060774,628483,133004,454806,,"coordinator: the cold read's flags on the P-190, comparison and work-size bullets"
+6175,2026-12-13 01:25:01Z,d305d78c6,1475,1057764,628267,132935,454683,1060774,628483,133004,454806,,"Pages: skill drafts at version 65: changes 151 to 154 after P-190, draft 155 proposed"
+6176,2026-12-13 01:25:04Z,fbe76f978,1475,1057764,628267,132935,454683,1060774,628483,133004,454806,,"The page of fortress-repo changes, version 25: changes 282 to 284, P-190 in the library, compiler and records parts"
+6177,2026-12-13 01:25:46Z,d5b78e149,1475,1057764,628267,132935,454683,1060774,628483,133004,454806,,Boot note: the two skill pages at versions 65 and 25
+6178,2026-12-13 01:36:16Z,0c4647bf0,1475,1057764,628267,132935,454683,1060774,628483,133004,454806,,"coordinator: recommendations checked against P-190 and the subject's POSITIONS entries, at the curator's yes"
+6179,2026-12-13 01:36:25Z,bd5c5c33c,1475,1057764,628267,132935,454683,1060774,628483,133004,454806,,Pages: skill drafts at version 66: draft 155 removed at the curator's comment
+6180,2026-12-13 01:41:01Z,7d59507bc,1475,1057764,628267,132935,454683,1060774,628483,133004,454806,,"fortress-repo: the arrays trigger line shortened, its output size cut, at the curator's comment"
+6181,2026-12-13 01:42:14Z,8dd222401,1475,1057764,628267,132935,454683,1060774,628483,133004,454806,,"The page of fortress-repo changes, version 26: the curator's fix of the array trigger line folded into change 283"
+6182,2026-12-13 01:42:40Z,a875d0e04,1475,1057764,628267,132935,454683,1060774,628483,133004,454806,,Boot note: the page of fortress-repo changes at version 26
+6183,2026-12-13 01:46:42Z,0fbc0e06f,1475,1057764,628267,132935,454683,1060774,628483,133004,454806,,"coordinator: the pages' fixed frame: title, legend, place, a reason of three sentences"
+6184,2026-12-13 01:49:30Z,372e0c85b,1475,1057764,628267,132935,454683,1060774,628483,133004,454806,,coordinator: the cold read's flags on the pages' fixed frame
+6185,2026-12-13 01:50:39Z,e5648d01e,1475,1057764,628267,132935,454683,1060774,628483,133004,454806,,record-landing: the page brief takes the pages' fixed frame
+6186,2026-12-13 01:51:11Z,902a7d08d,1475,1057764,628267,132935,454683,1060774,628483,133004,454806,,The record-landing README's page step points at the pages' fixed frame
+6187,2026-12-13 01:53:23Z,c127119fe,1475,1057764,628267,132935,454683,1060774,628483,133004,454806,,fortress-repo: $T in place of the full facts-extract.sh path; the lint flags the full path
+6188,2026-12-13 01:54:01Z,4ab38a0ef,1475,1057764,628267,132935,454683,1060774,628483,133004,454806,,"fortress-repo: three quoted output sizes cut, at the curator's comment"
+6189,2026-12-13 01:54:33Z,c57505a75,1475,1057764,628267,132935,454683,1060774,628483,133004,454806,,"fortress-repo: the remaining quoted output sizes cut, at the curator's comment"
+6190,2026-12-13 01:59:32Z,c06b9e724,1475,1057764,628267,132935,454683,1060774,628483,133004,454806,,"Pages: skill drafts at version 67, every item in the fixed frame, at the curator's yes"
+6191,2026-12-13 02:00:24Z,a5553149b,1475,1057764,628267,132935,454683,1060774,628483,133004,454806,,"The page of fortress-repo changes, version 27: every item in the fixed frame, at the curator's yes"
+6192,2026-12-13 02:01:04Z,0423a19f9,1475,1057764,628267,132935,454683,1060774,628483,133004,454806,,"Boot note: both skill pages rewritten into the fixed frame, versions 67 and 27"
+6193,2026-12-13 02:03:15Z,7b7a1acd7,1475,1057764,628267,132935,454683,1060774,628483,133004,454806,,"plan-42 base measures: base build at b8fccfd90d, full checks 40/40/14 compiled, steady step at 1 and 4 threads, ladder 4"
+6194,2026-12-13 02:05:42Z,5549aab33,1475,1057764,629702,132935,454683,1060774,629918,133004,454806,,"The pass after the base measurements: F-491 (full checks on the landed tree), F-508 (the steady step), F-488 and PLAN; t"
+6195,2026-12-13 02:16:32Z,a7c435fa8,1475,1057764,629702,132935,454683,1060774,629918,133004,454806,,Boot note: he read the page of fortress-repo changes through change 74
+6196,2026-12-13 02:24:11Z,da683896c,1475,1057764,629702,132935,454683,1060774,629918,133004,454806,,"The page of fortress-repo changes, version 28: changes 53 to 74 removed, at the curator's read-through"
+6197,2026-12-13 02:25:04Z,8de87de73,1475,1057764,629702,132935,454683,1060774,629918,133004,454806,,"Boot note: the page of fortress-repo changes at version 28, changes 53 to 74 off"
+6198,2026-12-13 02:29:51Z,acec3bb62,1475,1057764,629702,132935,454683,1060774,629918,133004,454806,,"Item 657 settled: he answered (a), P-30's two-minute walk-check cap stays as written"
+6199,2026-12-13 03:02:31Z,97eadd3b8,1475,1057764,629702,132935,454683,1060774,629918,133004,454806,,"Extract of the SplitMix paper (Steele, Lea, Flood, OOPSLA 2014), the Fortress team's successor to DotMix; documents the "
+6200,2026-12-13 03:10:22Z,c2af222da,1475,1057764,629702,132935,454683,1060774,629918,133004,454806,,Correct the SplitMix extract: the paper disclaims value-equality across splittings and guarantees reproducibility only g
+6201,2026-12-13 03:19:10Z,a4826d424,1475,1057764,629702,132935,454683,1060774,629918,133004,454806,,"Item 660: record the SplitMix finding; the paper shows grain- and path-dependence of the draws is by design, (a) faithfu"
+6202,2026-12-13 03:19:30Z,f7549d166,1475,1057764,629702,132935,454683,1060774,629918,133004,454806,,Boot note: where the review items stand; 660 left for him to decide rested
+6203,2026-12-13 03:21:59Z,5011373ea,1475,1057764,629702,132935,454683,1060774,629918,133004,454806,,"Boot note rewritten whole for the compaction: the review items' state, 660 left for him, the array forks owed, the day's"
+6204,2026-12-13 03:24:21Z,9f1078085,1475,1057764,629702,132935,454683,1060774,629918,133004,454806,,"Boot note: after the boot, review the coordinator's record writes made while Opus 4.8 served, 01:59 to 03:21 UTC"
+6205,2026-12-13 03:26:44Z,99758efdb,1475,1057764,629702,132935,454683,1060774,629918,133004,454806,,Boot note: the Opus 4.8 window's review worker runs; the model test's leftover scratch deleted
+6206,2026-12-13 03:28:48Z,57557987f,1475,1057764,629702,132935,454683,1060774,629918,133004,454806,,Boot note: the switch to Opus 4.8 at 01:59 UTC was the platform's fallback after a safeguard stop tagged cyber
+6207,2026-12-13 03:40:00Z,4572ce1fd,1475,1057764,629702,132935,454683,1060774,629918,133004,454806,,Boot note: his choice of Fable 5 as coordinator for the array design
+6208,2026-12-13 03:45:34Z,6d301a097,1475,1057764,629702,132935,454683,1060774,629918,133004,454806,,"Review of the coordinator's record writes made while Opus 4.8 served, 01:59 to 03:21 UTC on 2026-12-13"
+6209,2026-12-13 03:46:49Z,b40c1ca41,1475,1057764,629702,132935,454683,1060774,629918,133004,454806,,"Boot note: the Opus 4.8 review's corrections to its own lines (item 660's ground, 657's reason, fork 6, the page gap); t"
+6210,2026-12-13 03:54:24Z,4e27ac4bc,1475,1057764,629620,132935,454683,1060774,629838,133004,454806,,"Record: F-508 and F-491 corrected, the 02:04Z blocks' commits, P-30's block for his ""(a), then 660"", by the review of th"
+6211,2026-12-13 03:54:32Z,5b2cec6a9,1475,1057764,629620,132935,454683,1060774,629838,133004,454806,,"The SplitMix extract, item 660, item 657's section, item 658's ""Needed by"" and PLAN's five stale passages, by the review"
+6212,2026-12-13 03:55:11Z,73c14f0d5,1475,1057764,629620,132935,454683,1060774,629838,133004,454806,,Boot note: the review's corrections landed; the page worker runs
+6213,2026-12-13 04:00:55Z,dcf6a8eb7,1475,1057764,629620,132935,454683,1060774,629838,133004,454806,,"The page of fortress-repo changes, version 29: the tool-path and output-size cuts folded into change 283 and shown as ch"
+6214,2026-12-13 04:01:16Z,4ff2844f4,1475,1057764,629620,132935,454683,1060774,629838,133004,454806,,Boot note: the page of fortress-repo changes at version 29
+6215,2026-12-13 07:33:22Z,492c53426,1475,1057764,629620,132935,454683,1060774,629838,133004,454806,,"Review of the Opus 4.8 window's chat replies, 2026-12-13 01:59 to 03:21 UTC: three wrong claims that bear on his items 6"
+6216,2026-12-13 07:34:21Z,b96f99eb4,1475,1057764,630614,132935,454683,1060774,630832,133004,454806,,"FACTS: F-509, the compiled ladder's count on the landed tree (46 of 53), which no entry held"
+6217,2026-12-13 07:34:31Z,e2756f612,1475,1057764,630614,132935,454683,1060774,630832,133004,454806,,Boot note: the Opus 4.8 window checked whole; how item 660 is to be put
+6218,2026-12-13 20:16:03Z,d29f0179f,1475,1057764,630614,132935,454683,1060774,630832,133004,454806,,"Held list and boot note: the array-forks ask withdrawn; he wants the state explained first, in a clean context"
+6219,2026-12-13 20:21:19Z,f1269d5e0,1475,1057764,630614,132935,454683,1060774,630832,133004,454806,,"Review: plain access to an unboxed array store against the memory model (fork 3, option 3b): meets with conditions; a ta"
+6220,2026-12-13 20:23:16Z,8672dbb7d,1475,1057764,630614,132935,455140,1060774,630832,133004,455263,,Boot note rewritten whole for the restart he asked for; the memory-model report's INDEX line
+6221,2026-12-13 20:27:12Z,02b008d03,1475,1057764,630614,132935,455844,1060774,630832,133004,455967,,INDEX: the two Opus 4.8 window reviews
+6222,2026-12-13 21:33:41Z,2d0b20d98,1475,1057764,630614,132935,455844,1060774,630832,133004,455967,,"PLAN: the curator's batch-parallel training question, parked with the batches-across-cores stage"
+6223,2026-12-13 22:08:52Z,457263068,1475,1057764,630614,132935,455844,1060774,630832,133004,455967,,Item 660 parked at the curator's word of 2026-12-13; boot note follows
+6224,2026-12-13 22:21:13Z,13e683a14,1475,1057764,630946,135434,455844,1060774,631164,135503,455967,,P-192: a program's own value type unboxed by the same rule; array decision A decided
+6225,2026-12-13 22:24:10Z,3e176b660,1475,1057764,630988,135639,455844,1060774,631206,135708,455967,,"P-85, F-333 and review-queue items 37 and 661 brought in line with P-192"
+6226,2026-12-13 22:25:28Z,d0ffcfaf9,1475,1057764,630988,135649,455844,1060774,631206,135718,455967,,P-169: array decision A's pointer moved from P-85 to P-192
+6227,2026-12-13 22:26:26Z,fddda816b,1475,1057764,630988,135649,455844,1060774,631206,135718,455967,,PLAN's Next and the boot note: the representation work (P-192) is the live thread
+6228,2026-12-13 22:31:05Z,983371963,1475,1057764,630988,135649,456424,1060774,631206,135718,456547,,"CC64 stress test (P-192): arithmetic and stored Mandelbrot forms, probes of what the containers ask of CC64, report"
+6229,2026-12-13 22:38:42Z,5f0e12f1b,1475,1057949,648511,135649,456424,1060959,648729,135718,456547,,"FACTS pass: the CC64 stress test, the sized-bounds and offset-cost probes, the same-host walk pair"
+6230,2026-12-13 22:39:36Z,18d2e8fbc,1475,1057949,648511,135649,456424,1060959,648729,135718,456547,,Boot note: the four owed passes done (F-510 to F-518); the skill writer's collected items
+6231,2026-12-13 22:46:22Z,817e7d62e,1475,1057949,648511,135649,457415,1060959,648729,135718,457538,,Representation design documents 3 and 4: the unboxed store and its semantics; the rules of parallelism and memory
+6232,2026-12-13 22:47:24Z,2fd776260,1475,1057949,648511,135649,457415,1060959,648729,135718,457538,,Boot note: documents 3 and 4 landed; their open recommendations and the F-466 pointer for the next record task
+6233,2026-12-13 22:51:52Z,a76ca1093,1475,1057949,648511,135649,457415,1060959,648729,135718,457538,,"CC64 stress test: benchmark forms sized for the compiled path, steady boxed baseline"
+6234,2026-12-13 22:52:50Z,db2166c3f,1475,1057949,649146,135649,457415,1060959,649365,135718,457538,,F-511: the boxed baseline is the CC64 benchmark forms' steady medians (cc64-stress/REPORT.md section 6)
+6235,2026-12-13 22:54:36Z,52ee3ddd0,1475,1057949,649146,135649,458520,1060959,649365,135718,458643,,Representation design documents 1 and 2: the one table and the code generator's rules; the loader's pass and the stamped
+6236,2026-12-13 22:55:49Z,82ac46acd,1475,1057949,649146,135649,458520,1060959,649365,135718,458643,,Boot note: all four design documents landed; the consistency review runs next
+6237,2026-12-13 23:18:26Z,7584d88f1,1475,1057949,649146,135649,459255,1060959,649365,135718,459378,,"Review: the four representation design documents, for consistency, P-190/P-192 conformance, attribution, open questions "
+6238,2026-12-13 23:22:00Z,5a47d4a7d,1475,1057949,649146,135649,459255,1060959,649365,135718,459378,,"Boot note: the consistency review's verdict, the sort of its five findings, the fix and probe workers"
+6239,2026-12-13 23:28:41Z,e29e8afd3,1475,1057949,649146,135649,459255,1060959,649365,135718,459378,,Representation design documents 3 and 4 revised after the consistency review
+6240,2026-12-13 23:29:04Z,acd40089d,1475,1057949,649146,135649,459844,1060959,649365,135718,459967,,"Probe: what a written-bit per array element costs, in a Java model"
+6241,2026-12-13 23:34:51Z,1b782b977,1475,1057949,649146,135649,460337,1060959,649365,135718,460460,,Representation design: the one rung table; documents 1 and 2 revised after the consistency review
+6242,2026-12-13 23:37:45Z,3281ad137,1475,1057949,649146,135649,460337,1060959,649365,135718,460460,,Boot note: the documents and rung table landed; the overnight workers; the morning message and the ask order
+6243,2026-12-13 23:38:13Z,2202fffad,1475,1057949,649146,135649,460337,1060959,649365,135718,460460,,"Representation design document 3: flat multi-slot cells, zero slots, the store's helpers"
+6244,2026-12-13 23:38:23Z,8ded3d793,1475,1057949,653402,135649,460337,1060959,653621,135718,460460,,"Record: F-466's array class, the five representation copies, SEQV's NaN field reader, the read-bit probe"
+6245,2026-12-13 23:41:17Z,e0dd1b599,1475,1057949,653402,135649,460337,1060959,653621,135718,460460,,PLAN: phases 5 and 6 rewritten to the representation program (P-192)
+6246,2026-12-13 23:42:46Z,ead9745a6,1475,1057949,653402,135649,460337,1060959,653621,135718,460460,,PLAN: the live thread is the representation program; the stale item 634 clause
+6247,2026-12-14 07:24:09Z,cef9dcf55,1475,1057949,653402,135649,460337,1060959,653621,135718,460460,,"PLAN phase 6: the roadmap's conditional stages (Valhalla, stage M) named, the store seam that keeps them open"
+6248,2026-12-14 07:30:49Z,04907b7df,1475,1057949,653402,135649,460957,1060959,653621,135718,461080,,"Review: what a read of a never-written array element gives, against the peers, in the nine steps"
+6249,2026-12-14 07:33:55Z,e188e9ab7,1475,1057949,653402,135649,460957,1060959,653621,135718,461080,,Boot note: the switch-over inventory probe at his word; the open asks' state
+6250,2026-12-14 07:57:54Z,d4b9b7192,1475,1057949,653402,135649,460957,1060959,653621,135718,461080,,Held list: the principle candidates of 2026-12-14; item 660 gains his use-case words and the test-case pickup
+6251,2026-12-14 07:59:07Z,9de2f31db,1475,1057949,653402,135649,461457,1060959,653621,135718,461580,,"Review: the state of Valhalla on 2026-12-14, mapped onto the representation program"
+6252,2026-12-14 08:05:01Z,fed68d9ed,1475,1057949,653402,135649,462299,1060959,653621,135718,462422,,"Probe: the switch-over's inventory at climb batch 41's code, F-290 re-measured"
+6253,2026-12-14 08:10:38Z,5456e051c,1480,1062990,658811,135649,462299,1066000,659030,135718,462422,,"Record: the version-50 frames fact and row, the unwritten-element row, the switch-over inventory's rows and F-290 re-mea"
+6254,2026-12-14 08:12:16Z,51f7ab3fa,1480,1062990,658811,135649,462299,1066000,659030,135718,462422,,"Held list: the open-doors writer launched at 08:1x; the coordinator's claimed-but-not-done fault, for analysis"
+6255,2026-12-14 08:12:44Z,3a97213df,1480,1062990,658811,135649,462972,1066000,659030,135718,463095,,"Review: splittable PRNGs in 2026, lineage, successors and costs, for item 660 (parked)"
+6256,2026-12-14 08:12:59Z,4a52baa61,1480,1062990,658811,138729,462972,1066000,659030,138798,463095,,"POSITIONS: P-193, the open-doors tenet: representation never observable, the high-performance tail kept open"
+6257,2026-12-14 08:14:12Z,a76aa6b22,1480,1062990,658811,138729,462972,1066000,659030,138798,463095,,Boot note and held list: P-193 landed; the morning's state
+6258,2026-12-14 08:24:41Z,6c7b36080,1480,1062990,658811,138729,463644,1066000,659030,138798,463768,,"Review: the curator's Swift benchmarking method, mapped onto our timings"
+6259,2026-12-14 08:29:09Z,c53ce91e9,1480,1062990,664080,138729,463644,1066000,664299,138798,463768,,"FACTS: CC64 baseline spread restated (F-511), the pedigree generator folded into F-505, the specification on never-writt"
+6260,2026-12-14 08:29:56Z,5b4cb2e5a,1480,1062990,664080,138729,463644,1066000,664299,138798,463768,,CC64 benchmarks: one stamped line a sweep; bench-stats.py; _JAVA_OPTIONS traced
+6261,2026-12-14 08:33:15Z,5b7395951,1480,1062990,664080,138729,463644,1066000,664299,138798,463768,,Held list and boot note: the verifier confrontation at his word; the dossier worker
+6262,2026-12-14 08:44:20Z,a2922dc05,1480,1062990,664080,138729,464546,1066000,664299,138798,464670,,"Review: the compiler's decision sites in the representation program's path, consolidation rungs K1 to K5 placed against "
+6263,2026-12-14 08:46:59Z,2114edecb,1480,1062990,669449,138729,464546,1066000,669672,138798,464670,,FACTS: built-in representations in eleven places; native wrappers at version 69; the oracle trial
+6264,2026-12-14 08:47:21Z,2dec16109,1480,1062990,669449,138729,464546,1066000,669672,138798,464670,,Boot note: the EA probe at his word before the next batch; B0 and the consolidation determinations
+6265,2026-12-14 08:51:34Z,ee7125017,1480,1062990,669449,138729,464546,1066000,669672,138798,464670,,"Boot note: the two standing answers derived from his principles, standing unless he objects"
+6266,2026-12-14 08:52:56Z,b9fbdab3a,1480,1062990,669449,138729,465081,1066000,669672,138798,465205,,"Probe X: the prelude's compiled tests under the one library, classed and sized"
+6267,2026-12-14 08:56:15Z,adbdde362,1481,1064103,670645,138729,465081,1067113,670868,138798,465205,,"Probe X filed: R-1482 (overloaded generic method at a numeral, ClassCastException under the one library), F-522 to the m"
+6268,2026-12-14 08:58:11Z,a640177f0,1481,1064103,670645,138729,465624,1067113,670868,138798,465748,,"Review: the verifier and class-version dossier, for the clean-session discussion of R-1477"
+6269,2026-12-14 08:59:26Z,a7af7f529,1481,1064103,670645,138729,465624,1067113,670868,138798,465748,,"Boot note: the verifier dossier landed, its heads and the clean session's agenda; the skill batch queued"
+6270,2026-12-14 09:00:14Z,a04081c92,1481,1064103,670645,138729,465721,1067113,670868,138798,465845,,"Rung table: B0 with K1, the consolidation rungs K2 to K5, C1 widened, the frames fix"
+6271,2026-12-14 09:01:06Z,416427478,1481,1064103,670645,138729,465721,1067113,670868,138798,465845,,PLAN phase 6: the rung table's B0 to B9 with the consolidation rungs and the riding switch rungs
+6272,2026-12-14 09:15:56Z,d56566fc4,1481,1064103,670645,138729,465721,1067113,670868,138798,465845,,"The persistence audit at his word: the two pinning programs into PLAN, the third claimed-not-done instance, probe X's co"
+6273,2026-12-14 09:16:24Z,89b200300,1481,1064103,670645,138729,465721,1067113,670868,138798,465845,,"Held list and boot note: the audit's corrections (the third instance, the P-102 candidate, the right times and the objec"
+6274,2026-12-14 09:32:29Z,42e51a33c,1481,1064103,670645,138729,466602,1067113,670868,138798,466726,,"Valhalla EA probe (E0 to E2) on JDK 28 EA Build 28: five CC64 layouts, call scalarization, the compiled CC64 as a value "
+6275,2026-12-14 09:35:02Z,76fc17ec3,1481,1064103,670645,138729,466602,1067113,670868,138798,466726,,Boot note rewritten whole at the restart point: the clean session's brief
+6276,2026-12-14 10:10:44Z,2bf8d244a,1481,1064103,670645,138729,466602,1067113,670868,138798,466726,,"His persistence check: the four unpersisted promises carried into their records (item 660's technical half, the sub-word"
+6277,2026-12-14 10:16:24Z,fc813fa74,1481,1064103,670645,138729,466602,1067113,670868,138798,466726,,"Boot note: the switch-over answer is his, 'Agreed', option 3 with the monitor now"
+6278,2026-12-14 10:22:55Z,f2231d856,1481,1064103,670645,138729,466602,1067113,670868,138798,466726,,"The gate's library monitor: the rest of the library under the checker, report-only"
+6279,2026-12-14 10:23:31Z,47f319254,1481,1064103,670645,138729,466602,1067113,670868,138798,466726,,Boot note: the library monitor wired and measured
+6280,2026-12-14 10:30:35Z,ffccf9586,1481,1064103,670645,138729,466602,1067113,670868,138798,466726,,"Boot note: the frames probe added to the clean session's agenda, before the verifier discussion"
+6281,2026-12-14 10:37:16Z,f5a7c5cb2,1481,1064103,670645,138729,466602,1067113,670868,138798,466726,,"Held list: wall-of-text recovery mode, hold the points"
+6282,2026-12-14 10:42:53Z,4b16c7340,1481,1064103,670645,138729,466602,1067113,670868,138798,466726,,"PLAN parked: the hash-tables and collections side quest, self-parked at his word of 12-14"
+6283,2026-12-14 10:47:10Z,cd7cb8e51,1481,1064103,670645,138729,466602,1067113,670868,138798,466726,,"PLAN phase 6: the PRNG benchmark program as the third pinning weight, at his proposal"
+6284,2026-12-14 11:01:30Z,ee5b5ce8d,1481,1064103,670645,138729,466602,1067113,670868,138798,466726,,"Held list: the benchmark suite on written-down method, his words; JVM research worker launched"
+6285,2026-12-14 11:09:04Z,bdea7a162,1481,1064103,670645,138729,466602,1067113,670868,138798,466726,,"Held list: micro-benchmarks for the optimization story, scaling suites a later design, his words; a dictation pair"
+6286,2026-12-14 11:19:06Z,c9b398407,1481,1064103,670645,138729,466602,1067113,670868,138798,466726,,"Boot note: the injected flag's reason, the Base64 intrinsic CVE"
+6287,2026-12-14 11:29:49Z,998a53fbf,1481,1064103,670645,138729,467494,1067113,670868,138798,467618,,"JVM benchmarking method review: hazards, his twelve principles on a JIT, the collector isolated, working sets, recipe pr"
+6288,2026-12-14 11:30:50Z,a1057271f,1481,1064103,670645,138729,467494,1067113,670868,138798,467618,,"Boot note: the benchmark suite's design review on the clean session's agenda, from the JVM-method report"
+6289,2026-12-14 11:31:35Z,93d104271,1481,1064103,670645,138729,467494,1067113,670868,138798,467618,,Boot note: the skill batch's timing rules draw on both benchmarking reports
+6290,2026-12-14 11:36:48Z,cd13dd549,1481,1064103,670645,138729,467494,1067113,670868,138798,467618,,Boot note: the indy residual's ordering recorded with the verifier discussion
+6291,2026-12-14 11:38:11Z,dec228562,1481,1064103,679552,138729,467494,1067113,679776,138798,467618,,FACTS: the JVM-method report's measured findings on the CC64 benchmark forms
+6292,2026-12-14 11:38:56Z,5c2f72c15,1481,1064103,679552,138729,467494,1067113,679776,138798,467618,,"Boot note: the twin test runs one counter per JVM, by the pollution limit"
+6293,2026-12-14 11:51:24Z,dd9f2764f,1481,1064103,679552,138729,467494,1067113,679776,138798,467618,,"Held list: compiler.md teaches the landed architecture as the consolidations land, his proposal"
+6294,2026-12-14 11:52:42Z,14aeba59c,1481,1064103,679552,138729,467494,1067113,679776,138798,467618,,"Held list: the skeptic pass guards representation drift, his addition"
+6295,2026-12-14 12:32:59Z,e63c93684,1481,1064103,679552,138729,467494,1067113,679776,138798,467618,,"PLAN: the prelude's deletion gated on the harvest's 27 designs, his word"
+6296,2026-12-14 14:13:54Z,46daa3b45,1481,1064103,679552,138729,467494,1067113,679776,138798,467618,,Held list: his objection to a fixed process count in the measurement recipe
+6297,2026-12-14 14:29:09Z,6aa90cefb,1481,1064103,679552,138729,467494,1067113,679776,138798,467618,,"Swift method review: correct the driver's execution model, read from the code"
+6298,2026-12-14 14:33:50Z,9f6a27054,1481,1064103,679552,138729,467494,1067113,679776,138798,467618,,Swift method review: his CharacterLiteralsSmall page as the correction's centerpiece
+6299,2026-12-14 14:34:36Z,129d59ccd,1481,1064103,679552,138729,467494,1067113,679776,138798,467618,,Boot note: the stale ten-process phrase replaced by the corrected recipe
+6300,2026-12-14 15:42:46Z,72e2cb229,1481,1064103,679552,138729,467494,1067113,679776,138798,467618,,"Held list: robustness by design, never a silent machine or long runs, his words"
+6301,2026-12-14 15:47:05Z,54131dcde,1481,1064103,679552,138729,467494,1067113,679776,138798,467618,,"JVM method review: the process count is an output, not a floor"
+6302,2026-12-14 16:26:16Z,34dd8a673,1481,1064103,679552,138729,467494,1067113,679776,138798,467618,,Boot note: his warmup-as-design-input challenge into the suite review's input
+6303,2026-12-14 16:40:55Z,60e556b09,1481,1064103,679552,138729,467494,1067113,679776,138798,467618,,Boot note: timing rules struck from the skill batch at his word; methodologies go to him first
+6304,2026-12-14 16:49:03Z,e69e70e57,1481,1064103,679552,138729,467494,1067113,679776,138798,467618,,The day's time stamps corrected from the transcript: the coordinator had placed them from feel
+6305,2026-12-14 16:49:18Z,2573ddfce,1481,1064103,679552,138729,467494,1067113,679776,138798,467618,,"The remaining time stamps corrected from the transcript, in the boot note and PLAN"
+6306,2026-12-14 17:25:59Z,47f2b05f0,1481,1064103,679552,138729,467494,1067113,679776,138798,467618,,"Boot note: the monitor's repeated pass to be dropped if a comparison confirms, at his poke"
+6307,2026-12-14 17:26:13Z,5d4186653,1481,1064103,679552,138729,467494,1067113,679776,138798,467618,,Boot note: the poke's time read from the clock
+6308,2026-12-14 18:10:11Z,6eabc91a0,1481,1064103,679552,138729,467494,1067113,679776,138798,467618,,Boot note: the monitor reshaped to binary transitions at his ruling
+6309,2026-12-14 18:32:40Z,d58630848,1481,1064103,679552,138729,467494,1067113,679776,138798,467618,,"The monitor struck at his word: boot note rung replaced by an unwiring rung, the attribution fault held for analysis"
+6310,2026-12-14 19:14:32Z,5db556f3e,1481,1064103,679552,138729,467494,1067113,679776,138798,467618,,"Boot note rewritten whole as one brief: the day's patches folded in, the struck monitor stated once, the stop estimate f"
+6311,2026-12-14 19:20:41Z,0deca5c0f,1481,1064103,679552,138729,467494,1067113,679776,138798,467618,,"Boot note: his budget words at the clear, the batch sized against the remaining quota"
+6312,2026-12-14 19:52:15Z,89aea0e72,1481,1064103,679552,138729,467494,1067113,679776,138798,467618,,"Boot note, held list and plan: the persistence audit's fixes before the clear"
+6313,2026-12-14 19:52:20Z,111fbe3d3,1481,1064103,679552,138729,467494,1067113,679776,138798,467618,,Benchmarking reports: dated notes on his corrections and his strike
+6314,2026-12-14 20:23:29Z,7462ce4ef,1481,1064103,679552,138729,467494,1067113,679776,138798,467618,,"Boot note: the clean session's boot done, agenda steps 1 to 4 launched while he is AFK"
+6315,2026-12-14 20:26:09Z,ab9ea046a,1482,1065218,689849,138729,467494,1068228,690073,138798,467618,,FACTS and ledger: the Valhalla EA probe's and the verifier dossier's facts
+6316,2026-12-14 20:26:12Z,dfcbdb39b,1482,1065218,689849,138729,467494,1068228,690073,138798,467618,,"Rung table: A1 and switch-over gates cleared, Valhalla bends placed; document 1's sub-word limit"
+6317,2026-12-14 20:29:44Z,d047110d4,1482,1065218,689849,138729,467494,1068228,690073,138798,467618,,"Boot note: steps 2 and 3 landed and pushed, the writer and the frames probe run"
+6318,2026-12-14 20:34:05Z,dd2603e33,1482,1065218,689849,138729,467494,1068228,690073,138798,467618,,Skills: the queued batch of 2026-12-13/14
+6319,2026-12-14 21:48:54Z,70d6769c1,1482,1065218,689849,138729,468056,1068228,690073,138798,468180,,Frames probe (rung F1477): the class under construction removes the seven fall-backs
+6320,2026-12-14 21:54:29Z,9fb5d418e,1483,1065941,694209,138729,468056,1068951,694433,138798,468180,,FACTS and ledger: the frames probe's facts
+6321,2026-12-14 21:55:28Z,a022e2ea3,1483,1065941,694209,138729,468056,1068951,694433,138798,468180,,"Rung table: F1477 sized by the frames probe, the byte oracle checks it"
+6322,2026-12-14 21:57:43Z,965e1d656,1483,1065941,694209,138729,468056,1068951,694433,138798,468180,,"Settings: idle compaction off, at the curator's word"
+6323,2026-12-14 21:59:28Z,a9c6d7acb,1483,1065941,694209,138729,468056,1068951,694433,138798,468180,,"Boot note: frames probe done, skill batch cold-read, flag fixes running"
+6324,2026-12-14 22:00:51Z,009b9596f,1483,1065941,694209,138729,468056,1068951,694433,138798,468180,,Skills: fix the cold read's kept flags on dd2603e332
+6325,2026-12-14 23:00:08Z,611e37239,1483,1065941,694209,138729,468056,1068951,694433,138798,468180,,Boot note rewritten whole: the clean morning session's brief
+6326,2026-12-14 23:03:49Z,0f941346a,1483,1065941,694209,138729,468056,1068951,694433,138798,468180,,"Boot note: both skill pages updated, the draft on the page"
+6327,2026-12-14 23:05:42Z,a08c80ea2,1483,1065941,694209,138729,468056,1068951,694433,138798,468180,,Boot note: the Arrays page review runs at his ask
+6328,2026-12-14 23:17:19Z,fb83cd646,1483,1065941,694209,138729,468580,1068951,694433,138798,468704,,"Review of the Arrays page, version 11: 19 places where it contradicts itself, 19 claims the record now supersedes (P-191"
+6329,2026-12-14 23:18:43Z,c912071fa,1483,1065941,694288,138729,468580,1068951,694512,138798,468704,,"F-500: the four-thread figures from the slice 3 table, decision B answered"
+6330,2026-12-14 23:19:03Z,80972adce,1483,1065941,694288,138729,468580,1068951,694512,138798,468704,,"Boot note: the Arrays page review's verdict, the rewrite at his go"
+6331,2026-12-14 23:56:23Z,679caa818,1483,1065941,694288,138729,468580,1068951,694512,138798,468704,,Boot note: the Arrays page rewrite runs overnight at his go
+6332,2026-12-15 00:09:54Z,33784dade,1483,1065941,694288,138729,468580,1068951,694512,138798,468704,,"Boot note: his read word on the fortress-repo page, change 293's thread answered"
+6333,2026-12-15 00:19:34Z,dbe851769,1483,1065941,696026,138729,468580,1068951,696256,138798,468704,,F-538: the uncompressed class names are 48 % of the one library's compiled bytes
+6334,2026-12-15 00:20:31Z,1d188e161,1483,1065941,696026,138729,468580,1068951,696256,138798,468704,,"Arrays page, version 12: written again whole"
+6335,2026-12-15 00:21:51Z,c1576a7a2,1483,1065941,696026,138729,468580,1068951,696256,138798,468704,,F-333: the mem-field line citations paired to their types
+6336,2026-12-15 00:22:21Z,56a943a3e,1483,1065941,696026,138729,468580,1068951,696256,138798,468704,,"Boot note: the Arrays page rewritten whole, version 12 published"
+6337,2026-12-15 00:32:02Z,14073da67,1483,1065941,696479,138729,468580,1068951,696709,138798,468704,,F-538: the simulated saving of a compressed naming scheme
+6338,2026-12-15 00:38:36Z,b5f65b519,1483,1065941,696393,139610,468580,1068951,696623,139679,468704,,"P-194: the compact name encoding, one rung at his word; rung NC in the table"
+6339,2026-12-15 00:39:20Z,5c6f33d91,1483,1065941,696393,139610,468580,1068951,696623,139679,468704,,"Boot note: P-194 and rung NC from the thread, the restart's new stop estimate"
+6340,2026-12-15 06:10:46Z,47f873d51,1483,1065941,696393,139610,468580,1068951,696623,139679,468704,,"Boot note: the phase reframe verified, two workers on rungs.csv, PLAN and the progress indicator"
+6341,2026-12-15 06:13:11Z,9bb5a020e,1483,1065941,696393,139610,469059,1068951,696623,139679,469183,,The widget session's handover kept with the record; the state file adopts its schema
+6342,2026-12-15 06:16:55Z,81125715f,1483,1065941,696393,139610,469573,1068951,696623,139679,469697,,Every landed rung in its phase: rungs.csv and its classification report
+6343,2026-12-15 06:17:40Z,21ef3af70,1483,1065941,696393,139610,469573,1068951,696623,139679,469697,,Boot note: the classifier's skill rule into the writer's pile

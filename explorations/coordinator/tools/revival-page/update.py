@@ -1,24 +1,27 @@
 #!/usr/bin/env python3
-"""Keep the revival page's "Where it stands" block current at a landing.
+"""Keep the revival page's "Where it stands" block and its state file current at a landing.
 
     python3 explorations/coordinator/tools/revival-page/update.py [--check] [--landing N] [--run-start T]
 
-Reads every value from the record (PLAN.md's "Where we stand" and phase lines, the
+Reads every value from the record (PLAN.md's "Where we stand" and "The phases", the
 batches' lines in the landed form in PLAN-history.md, the batch's gate summary, FACTS' F-32,
-POSITIONS' P-33), rewrites the block between <!-- stand:begin -->
-and <!-- stand:end --> in revival-story.md and revival-story.html in its fixed form,
-adds to record-growth/landings.csv each missing row, the landing's and that of each
-landing that a landed line records before it, runs record-growth/measure.py and
-chart.py, and sets the end of the date range in the HTML's chart alt text to the
-data's last day; then it writes the GitHub Pages copy (docs/revival-story/, and docs/index.html, which keeps
-every other page's link that it holds).  --pages writes only that copy.  With --check it reads the values and prints
-the block it would write, and changes no file.  It never publishes: it prints the
-commit and the republish that the coordinator then runs.
+record-growth/per-batch.csv and, where it exists, record-growth/rungs.csv), rewrites the block
+between <!-- stand:begin --> and <!-- stand:end --> in revival-story.md and revival-story.html
+in its fixed form, writes the state file record-growth/state.json, adds to
+record-growth/landings.csv each missing row, the landing's and that of each landing that a
+landed line records before it, runs record-growth/measure.py and chart.py, and sets the end of
+the date range in the HTML's chart alt text to the data's last day; then it writes the GitHub
+Pages copy (docs/revival-story/ with state.json, and docs/index.html, which keeps every other
+page's link that it holds).  --pages writes only that copy.  With --check it reads the values
+and prints the block and the state file it would write, and changes no file.  It never
+publishes: it prints the commit and the republish that the coordinator then runs.
 
-Where a source's form is not the one this script parses, it says so and stops.
-The README beside this script names the source of each value.
+Where a source's form is not the one this script parses, it says so and stops; the one
+exception is rungs.csv, whose absence, or a landing it does not cover yet, leaves the rung
+counts null with a note.  The README beside this script names the source of each value.
 """
-import argparse, csv, hashlib, html, os, re, shutil, subprocess, sys
+import argparse, csv, hashlib, html, json, os, re, shutil, subprocess, sys
+from datetime import datetime, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = subprocess.run(['git', 'rev-parse', '--show-toplevel'], cwd=HERE, capture_output=True, text=True).stdout.strip()
@@ -33,19 +36,35 @@ RG = os.path.join(PE, 'record-growth')
 LANDINGS = os.path.join(RG, 'landings.csv')
 CHART = os.path.join(RG, 'record-growth.png')
 DATA = [os.path.join(RG, f) for f in ('series.csv', 'changes.csv', 'by-day.csv', 'top-additions.csv', 'per-batch.csv')]
+PER_BATCH = DATA[4]
+RUNGS = os.path.join(RG, 'rungs.csv')                               # another worker's file; may be missing
+STATE = os.path.join(RG, 'state.json')                              # the state file's source copy
 PAGE_URL = 'https://claude.ai/artifact/8Gg1f2ZRXg462qmhcwx1T5'   # the revival page (coordinator/BOOT.md, version 26)
 DOCS = os.path.join(ROOT, 'docs')                                  # GitHub Pages: branch main, folder /docs
 PAGES_DIR = os.path.join(DOCS, 'revival-story')
 PAGES_HTML, PAGES_CHART = os.path.join(PAGES_DIR, 'index.html'), os.path.join(PAGES_DIR, 'record-growth.png')
-PAGES_FILES = [PAGES_HTML, PAGES_CHART, os.path.join(DOCS, '.nojekyll'), os.path.join(DOCS, 'index.html')]
+PAGES_STATE = os.path.join(PAGES_DIR, 'state.json')                # what the curator's widget fetches
+PAGES_FILES = [PAGES_HTML, PAGES_CHART, os.path.join(DOCS, '.nojekyll'), os.path.join(DOCS, 'index.html'), PAGES_STATE]
 PAGES_URL = 'https://palimondo.github.io/fortress/revival-story/'
 BEGIN, END = '<!-- stand:begin -->', '<!-- stand:end -->'
 MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August',
           'September', 'October', 'November', 'December']
 LABELS = ['Phase', 'Checker count', 'Distance', 'Native bindings that both implementations can call',
-          'microGPT under the interpreter', 'microGPT on the compiler', 'Next']
+          'microGPT under the interpreter', 'microGPT on the compiler', 'Speed', 'Next']
+# The form before the restatement of 2026-12-15, which a run replaces with LABELS' form.
+LABELS_BEFORE = ['Phase', 'Checker count', 'Distance', 'Native bindings that both implementations can call',
+                 'microGPT under the interpreter', 'microGPT on the compiler', 'Next']
 NUMBER_WORDS = {'one': 1, 'two': 2, 'three': 3, 'paths': 4, 'five': 5}
 ALT = re.compile(r'(<img src="record-growth\.png" alt="[^"]*commit by commit from \d{2}-\d{2} to )(\d{2}-\d{2})([^"]*")')
+# The quick checks by the program that each gate line names (tools/mg-run.sh, tools/mg-compiled.sh), in the block's order.
+PROGRAMS = [('MicroGptFlatQuick', 'the flat program'), ('MicroGptAplQuick', 'the APL program'), ('MicroGptQuick', 'the Fable form of C5')]
+# The phases' batches where no line in the landed form names them: the batches before the plan, then phases 1, 2, 2b
+# and 3, by per-batch.csv's names (PLAN.md's paragraphs of phases 1 to 3; the landed-form lines start with phase 4).
+PLAN_FIRST = 'batch 5'
+PHASE_TABLE = {'1': ['batch 5'], '2': ['batch 6', 'batch 6b'], '2b': ['batch 6.5', 'batch 6.5b']}
+PHASE_3_RANGE = ('batch 7', 'batch 22c')   # every per-batch.csv row from the first to the second, but those above
+RUNGS_HEADER = ['batch', 'landing_commit', 'landing_utc', 'rung', 'phase', 'label']
+RUNG_PHASES = {'1', '2', '2b', '3', '4', '5', '6', 'process'}
 
 
 class Stop(Exception):
@@ -88,6 +107,30 @@ def section(text, heading_re, level):
     return rest[:n.start()] if n else rest
 
 
+def utc(commit):
+    """The commit's time in UTC."""
+    cdate = git('show', '-s', '--format=%cI', commit).strip()
+    if not cdate:
+        stop('commit %s is not in this repository' % commit)
+    return datetime.fromisoformat(cdate).astimezone(timezone.utc)
+
+
+def same_commit(a, b):
+    return bool(a) and bool(b) and (a.startswith(b) or b.startswith(a))
+
+
+def numbers_text(nums, ranges=True):
+    """[1, 2, 3, 5] -> '1 to 3 and 5'; with ranges=False, '1, 2, 3 and 5'."""
+    nums, items, i = sorted(nums), [], 0
+    while i < len(nums):
+        j = i
+        while j + 1 < len(nums) and nums[j + 1] == nums[j] + 1:
+            j += 1
+        items += ['%d to %d' % (nums[i], nums[j])] if ranges and j - i >= 2 else [str(n) for n in nums[i:j + 1]]
+        i = j + 1
+    return items[0] if len(items) == 1 else ', '.join(items[:-1]) + ' and ' + items[-1]
+
+
 # ---------------------------------------------------------------- the values
 
 def read_values(landing):
@@ -96,12 +139,11 @@ def read_values(landing):
     stand = section(plan, r'Where we stand', 2)
 
     live = one(r'^- \*\*The live thread\.\*\* (.*)$', stand, 'PLAN.md, "Where we stand", the live thread', re.M).group(1)
-    m = one(r'^Phase (\d+), ([^:]+): ', live, 'PLAN.md, the live thread\'s opening')
-    v['phase'], v['phase_name'] = int(m.group(1)), m.group(2)
     m = one(r'At the last landed gate, climb batch (\S+?)\'s \(`([0-9a-f]{7,40})`[^)]*\)', live, 'PLAN.md, the live thread\'s last landed gate')
     plan_last, plan_commit = m.group(1), m.group(2)
     v['batch'] = landing or plan_last
     current = v['batch'] == plan_last
+    v['current'] = current
     if current:
         v['count_plan'] = int(one(r'the checker count (\d+)\b', live, 'PLAN.md, the live thread\'s checker count').group(1))
         v['distance_plan'] = int(one(r'the distance is (\d+)\b', live, 'PLAN.md, the live thread\'s distance').group(1))
@@ -111,28 +153,46 @@ def read_values(landing):
 
     # the batch's line in the landed form, landed <date> at `<commit>`: in PLAN-history.md, under its landing, or in PLAN.md
     landed = landed_lines(plan)
+    v['landed'] = landed
     if v['batch'] not in landed:
         stop('PLAN-history.md and PLAN.md: no line of climb batch %s in the landed form' % v['batch'])
     _, v['date'], v['commit'] = landed[v['batch']]
-    if current and not plan_commit.startswith(v['commit']) and not v['commit'].startswith(plan_commit):
+    if current and not same_commit(plan_commit, v['commit']):
         stop('PLAN.md gives climb batch %s two commits: %s ("Where we stand") and %s (its phase line)' % (v['batch'], plan_commit, v['commit']))
-    cdate = git('show', '-s', '--format=%cI', v['commit']).strip()
-    if not cdate:
-        stop('commit %s, PLAN.md\'s landing of climb batch %s, is not in this repository' % (v['commit'], v['batch']))
-    from datetime import datetime, timezone
-    cutc = datetime.fromisoformat(cdate).astimezone(timezone.utc)
+    cutc = utc(v['commit'])
     if cutc.strftime('%Y-%m-%d') != v['date']:
         stop('PLAN.md dates climb batch %s\'s landing %s, but its commit %s is of %s UTC' % (v['batch'], v['date'], v['commit'], cutc.isoformat()))
+    v['landed_at'] = cutc.strftime('%Y-%m-%dT%H:%M:%SZ')
     summary_rel = 'explorations/compile-ladder/climb-batch-%s/gate/summary.txt' % v['batch']
     if not git('show', '--name-only', '--format=', v['commit'], '--', summary_rel).strip():
         stop('commit %s does not record %s, so it is not the gate\'s tables commit that landings.csv takes as the landing' % (v['commit'], summary_rel))
 
-    # the phase: its number of the phases, and the date its first batch landed
-    v['phases'] = max(int(x) for x in re.findall(r'^### Phase (\d+)\. ', plan, re.M))
-    firsts = sorted({d for b, (ph, d, c) in landed.items() if ph == v['phase'] and b in FIRST})
-    if len(firsts) != 1:
-        stop('PLAN-history.md and PLAN.md: %d dates for phase %d\'s first batch line in the landed form, not one' % (len(firsts), v['phase']))
-    v['phase_since'] = firsts[0]
+    # the phases: the "### Phase N." headings, and the preamble of "The phases" with its bullets "States." and "Interleaved."
+    heads = re.findall(r'^### Phase (\d+[a-z]?)\. ', plan, re.M)
+    v['phases'] = max(int(re.match(r'\d+', x).group()) for x in heads)
+    phases_text = section(plan, r'The phases', 2)
+    preamble = phases_text[:re.search(r'^### ', phases_text, re.M).start()]
+    states = one(r'^- \*\*States\.\*\* (.*)$', preamble, 'PLAN.md, "The phases", the bullet "States."', re.M).group(1)
+    entry = r'Phase (\d+[a-z]?), ([^:.]+): (done|active|open)(?:, ([^.]+))?\.'
+    if not re.fullmatch(r'%s(?: %s)*' % (entry, entry), states):
+        stop('PLAN.md, "The phases", the bullet "States.": not a run of "Phase N, NAME: done|active|open[, WORDS]." entries')
+    v['states'] = {m.group(1): {'name': m.group(2), 'status': m.group(3), 'words': m.group(4)} for m in re.finditer(entry, states)}
+    if sorted(v['states']) != sorted(heads) or len(re.findall(entry, states)) != len(heads):
+        stop('PLAN.md: the bullet "States." names phases %s, the "### Phase N." headings %s; each phase must be named once'
+             % (', '.join(re.findall(r'Phase (\S+),', states)), ', '.join(heads)))
+    for sub in [p for p in v['states'] if not p.isdigit()]:
+        base = re.match(r'\d+', sub).group()
+        if v['states'][sub]['status'] != v['states'][base]['status']:
+            stop('PLAN.md, "States.": phase %s is %s and phase %s %s; the block and the state file fold %s into %s and have no words for two states'
+                 % (base, v['states'][base]['status'], sub, v['states'][sub]['status'], sub, base))
+    if not any(s['status'] == 'active' for s in v['states'].values()):
+        stop('PLAN.md, "States.": no phase is active; the block\'s form has no words for that')
+    m = one(r'^- \*\*Interleaved\.\*\* Since (\d{4}-\d{2}-\d{2}) one batch can carry rungs of phases ([\d, ]+ and \d+)\.$',
+            preamble, 'PLAN.md, "The phases", the bullet "Interleaved."', re.M)
+    v['interleaved_since'] = m.group(1)
+    v['interleaved'] = re.findall(r'\d+', m.group(2))
+    if any(p not in v['states'] for p in v['interleaved']):
+        stop('PLAN.md, "Interleaved." names a phase that "States." does not: %s' % ', '.join(v['interleaved']))
 
     # the gate summary
     summary = open(os.path.join(ROOT, summary_rel), encoding='utf-8').read()
@@ -143,15 +203,27 @@ def read_values(landing):
     for k in ('count', 'distance'):
         if current and v[k] != v[k + '_plan']:
             stop('the %s is %d in PLAN.md but %d in %s' % (k, v[k + '_plan'], v[k], summary_rel))
-    verdicts = re.findall(r'^# microgpt-walk VERDICT: (.*)$', summary, re.M)
-    rcs = re.findall(r'^# microgpt-walk rc=(\d+)', summary, re.M)
+    walk = quick_checks(summary, 'microgpt-walk', summary_rel)
     # Two programs until climb batch 39 (C4 and the APL program), three from it (the Fable form of C5 too: tools/mg-run.sh).
-    if len(rcs) not in (2, 3) or len(verdicts) != len(rcs):
-        stop('%s has %d microgpt-walk VERDICT lines and %d rc lines, not two or three of each' % (summary_rel, len(verdicts), len(rcs)))
-    if not all(re.fullmatch(r'(\d+) PASS, 0 FAIL of \1 -- ALL PASS', x) for x in verdicts) or any(r != '0' for r in rcs):
-        stop('the quick check did not pass every program (%s; rc %s); the block\'s form has words only for every program passing'
-             % ('; '.join(verdicts), ', '.join(rcs)))
-    v['programs'] = len(rcs)
+    if len(walk) not in (2, 3):
+        stop('%s has %d microgpt-walk checks, not two or three' % (summary_rel, len(walk)))
+    if not all(ok for _, ok in walk):
+        stop('the quick check under walk did not pass every program (%s); the block\'s form has words only for every program passing'
+             % ', '.join('%s %s' % (p, 'passes' if ok else 'fails') for p, ok in walk))
+    v['walk'] = walk
+    # The compiled check: the commit stage's, report-only, since climb batch 41 (tools/mg-compiled.sh).
+    comp = quick_checks(summary, 'microgpt-compiled', summary_rel)
+    if not comp:
+        stop('%s has no microgpt-compiled lines; the commit stage writes them since climb batch 41, and the block\'s form '
+             'has no words for a landing without them' % summary_rel)
+    m = one(r'^# microgpt-compiled all (\d+): .*\bpassed=(\d+) of (\d+)$', summary, summary_rel + ', its microgpt-compiled total', re.M)
+    if (int(m.group(1)), int(m.group(3)), int(m.group(2))) != (len(comp), len(comp), sum(ok for _, ok in comp)):
+        stop('%s: its microgpt-compiled total "%s" does not agree with its %d checks' % (summary_rel, m.group(0), len(comp)))
+    v['compiled'] = comp
+    rows = re.findall(r'^[^#\s][^\t\n]*\t(\d+)\t(\d+)\t(\d+)\t(\d+)$', summary, re.M)
+    if not rows:
+        stop('%s: no row of the suites\' table (suite, tests, failures, errors, skipped)' % summary_rel)
+    v['tests'] = {'run': sum(int(r[0]) for r in rows), 'failed': sum(int(r[1]) + int(r[2]) for r in rows)}
 
     # the distance's open reading: phase 3's sentence on what the zero rests on
     if v['distance'] != 0:
@@ -166,10 +238,18 @@ def read_values(landing):
             stop('PLAN.md\'s phase 3 says the zero rests on "%s" readings; the block\'s form has words only for one' % m.group(1))
         v['reading_open'] = True
 
-    # the compiled path: PLAN's "Runs" line
-    runs = one(r'^- \*\*Runs\.\*\* (.*)$', stand, 'PLAN.md, "Where we stand", the runs', re.M).group(1)
-    one(r'On the compiled path,? microGPT\'s \d+ components stop at name resolution until the switch-over', runs,
-        'PLAN.md, the runs\' compiled path')
+    # the speed: PLAN's bullet "Speed.", the steady compiled step against the pure-Java step
+    m = one(r'^- \*\*Speed\.\*\* On climb batch (\S+?)\'s landed tree \(`([0-9a-f]{7,40})`\), microGPT\'s steady compiled training step '
+            r'takes ([\d.]+) ms for C4 and ([\d.]+) ms for C5 at one thread \((F-\d+)\), against ([\d.]+) ms for the pure-Java step '
+            r'with Adam \((F-\d+)\): about (\d+) and (\d+) times\b', stand, 'PLAN.md, "Where we stand", the bullet "Speed."', re.M)
+    v['speed_batch'], c4, c5, java = m.group(1), float(m.group(3)), float(m.group(4)), float(m.group(6))
+    if m.group(1) not in landed or not same_commit(landed[m.group(1)][2], m.group(2)):
+        stop('PLAN.md, "Speed.": climb batch %s\'s landed tree `%s` is not that batch\'s landing in the landed form' % (m.group(1), m.group(2)))
+    if (round(c4 / java), round(c5 / java)) != (int(m.group(8)), int(m.group(9))):
+        stop('PLAN.md, "Speed.": %s and %s ms against %s ms are about %d and %d times, not %s and %s'
+             % (c4, c5, java, round(c4 / java), round(c5 / java), m.group(8), m.group(9)))
+    v['step_ms'] = {'c4': c4, 'c5': c5, 'java': java, 'facts': [m.group(5), m.group(7)]}
+    v['times'] = (int(m.group(8)), int(m.group(9)))
 
     # the native bindings: F-32's count, in its body
     r = subprocess.run([FACTS_TOOL, 'F-32'], cwd=ROOT, capture_output=True, text=True)
@@ -187,27 +267,173 @@ def read_values(landing):
     order = sorted(landed, key=lambda b: (int(when[b]), b))
     v['earlier'] = [(b, landed[b][2]) for b in order[:order.index(v['batch'])]]
     # PLAN's batch lines under "The phases", in its order: a line not in the landed form plans a batch
-    lines = re.findall(r'^- \*\*Climb batch (\S+)\*\*, (.*)$', section(plan, r'The phases', 2), re.M)
+    lines = re.findall(r'^- \*\*Climb batch (\S+)\*\*, (.*)$', phases_text, re.M)
 
-    # the next batch: the first that PLAN plans, in its order, whatever its subject; with none, P-33's order of the rest of the switch-over
+    # the next batch: the first that PLAN plans, in its order, whatever its subject; with none, "Next."'s opening sentence
     planned = [p for p in planned_batches(lines) if p['batch'] not in landed]
     v['next'] = planned[0] if planned else None
     v['planned'] = [p['batch'] for p in planned]
-    if not planned:   # the order of the rest of the switch-over, from P-33's headline
-        r = subprocess.run([FACTS_TOOL, 'P-33'], cwd=ROOT, capture_output=True, text=True)
-        if r.returncode:
-            stop('facts-extract.sh P-33 failed: ' + r.stderr.strip())
-        head = one(r'^- P-33 \*\*(.*?)\*\*', r.stdout, 'POSITIONS P-33, its entry', re.M).group(1)
-        v['order'] = one(r'\band (the rest of the switch-over takes [^.]+ first)\.$', head, 'POSITIONS P-33, its headline\'s order of the switch-over').group(1)
+    if not planned:
+        v['next_words'] = one(r'^- \*\*Next\.\*\* No batch is planned yet; the next is ([^;]+?), once the curator launches it\. ',
+                              stand, 'PLAN.md, "Where we stand", the opening of "Next." with no batch planned', re.M).group(1)
     v['summary_rel'] = summary_rel
     return v
+
+
+def quick_checks(summary, tag, where):
+    """[(program, passed)] from a gate summary's '# TAG VERDICT:' and '# TAG rc=' lines, each VERDICT line followed by its
+    rc line, as tools/mg-run.sh and tools/mg-compiled.sh write them; in PROGRAMS' order."""
+    verdicts = re.findall(r'^# %s VERDICT: (.*)$' % tag, summary, re.M)
+    rcs = re.findall(r'^# %s rc=(\d+) secs=\d+ (\w+) ' % tag, summary, re.M)
+    if len(verdicts) != len(rcs):
+        stop('%s has %d %s VERDICT lines and %d rc lines, not one of each per program' % (where, len(verdicts), tag, len(rcs)))
+    known = dict(PROGRAMS)
+    out = {}
+    for verdict, (rc, prog) in zip(verdicts, rcs):
+        if prog not in known or prog in out:
+            stop('%s: a %s line names %s, which the block\'s form does not know or names twice' % (where, tag, prog))
+        out[prog] = bool(re.fullmatch(r'(\d+) PASS, 0 FAIL of \1 -- ALL PASS', verdict)) and rc == '0'
+    return [(p, out[p]) for p, _ in PROGRAMS if p in out]
+
+
+# ---------------------------------------------------------------- the phases' batches and rungs
+
+def phase_counts(v):
+    """Each phase's batches and rungs for the state file, with its notes.  The batches of the plan are per-batch.csv's
+    rows and the landed-form lines landed no later than this landing; each has the phase it was planned under (the fixed
+    table for phases 1 to 3, the landed-form line from phase 4 on).  Where rungs.csv covers every batch of the plan to
+    this landing, a batch counts to each phase that one of its rungs is in, and a phase's rungs are its rows there;
+    otherwise every phase's rungs are null and each batch counts to the phase it was planned under."""
+    cutoff = datetime.strptime(v['landed_at'], '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=timezone.utc)
+    rows = [r for r in csv.DictReader(open(PER_BATCH, encoding='utf-8'))]
+    if not rows or list(rows[0])[:3] != ['batch', 'landing_commit', 'landing_utc']:
+        stop('%s does not open with the columns batch, landing_commit, landing_utc' % rel(PER_BATCH))
+    names = [r['batch'] for r in rows]
+    for b in [PLAN_FIRST, *PHASE_3_RANGE] + [b for bs in PHASE_TABLE.values() for b in bs]:
+        if names.count(b) != 1:
+            stop('%s holds %d rows of %s, which the fixed table of phases 1 to 3 names' % (rel(PER_BATCH), names.count(b), b))
+    first, lo, hi = names.index(PLAN_FIRST), names.index(PHASE_3_RANGE[0]), names.index(PHASE_3_RANGE[1])
+    fixed = {b: p for p, bs in PHASE_TABLE.items() for b in bs}
+    batches = []   # (name, commit, phase it was planned under or None before the plan)
+    for i, r in enumerate(rows):
+        t = datetime.strptime(r['landing_utc'], '%Y-%m-%d %H:%M:%SZ').replace(tzinfo=timezone.utc)
+        if t > cutoff:
+            continue
+        b = r['batch']
+        short = b[len('batch '):] if b.startswith('batch ') else None
+        if i < first:
+            ph = None
+        elif b in fixed:
+            ph = fixed[b]
+        elif lo <= i <= hi:
+            ph = '3'
+        elif short in v['landed']:
+            ph = str(v['landed'][short][0])
+        else:
+            stop('%s\'s row %s has no phase: neither the fixed table of phases 1 to 3 nor a line in the landed form names it'
+                 % (rel(PER_BATCH), b))
+        if short in v['landed'] and not same_commit(v['landed'][short][2], r['landing_commit']):
+            stop('%s lands %s at %s, PLAN-history.md at %s' % (rel(PER_BATCH), b, r['landing_commit'], v['landed'][short][2]))
+        batches.append((b, r['landing_commit'], ph))
+    have = {b for b, _, _ in batches}
+    for short, (ph, _, c) in v['landed'].items():   # a landing that per-batch.csv lacks yet, as before measure.py's run
+        if 'batch ' + short not in have and utc(c) <= cutoff:
+            batches.append(('batch ' + short, c, str(ph)))
+    fold = lambda p: re.match(r'\d+', p).group()
+    numbered = sorted({fold(p) for p in v['states']}, key=int)
+    plan_batches = [(b, c, fold(ph)) for b, c, ph in batches if ph is not None]
+    for b, c, ph in plan_batches:
+        if ph not in numbered:
+            stop('%s is planned under phase %s, which "States." does not name' % (b, ph))
+    counts = {p: {'batches': sum(1 for _, _, ph in plan_batches if ph == p), 'rungs': None} for p in numbered}
+    notes = ['Phase 2 counts phase 2b, the repair batch (batches 6.5 and 6.5b), with its own.']
+
+    if not os.path.exists(RUNGS):
+        notes.append('rungs.csv is not in record-growth/ yet: every phase\'s rungs are null, and each batch counts to the '
+                     'phase it was planned under, so phases 5 and 6 count none of the batches of phase 4 that carried their rungs.')
+        return counts, sum(1 for _, _, ph in batches if ph is None), notes
+    with open(RUNGS, encoding='utf-8') as f:
+        reader = csv.reader(f)
+        header = next(reader, None)
+        if header != RUNGS_HEADER:
+            stop('%s\'s header is %s, not %s' % (rel(RUNGS), ','.join(header or []), ','.join(RUNGS_HEADER)))
+        rrows = [dict(zip(RUNGS_HEADER, r)) for r in reader if r]
+    by_batch = {}
+    for r in rrows:
+        if r['phase'] not in RUNG_PHASES:
+            stop('%s: rung %s of %s has the phase "%s", not one of %s' % (rel(RUNGS), r['rung'], r['batch'], r['phase'], ', '.join(sorted(RUNG_PHASES))))
+        match = [b for b, c, _ in batches if same_commit(c, r['landing_commit'])]
+        if len(match) > 1:
+            stop('%s: the landing commit %s of %s matches %d batches' % (rel(RUNGS), r['landing_commit'], r['batch'], len(match)))
+        if match:
+            by_batch.setdefault(match[0], []).append(r['phase'])
+    missing = [b for b, _, _ in plan_batches if b not in by_batch]
+    if missing:
+        notes.append('rungs.csv does not cover %d batch%s of the plan to this landing (%s): every phase\'s rungs are null, and each '
+                     'batch counts to the phase it was planned under.' % (len(missing), '' if len(missing) == 1 else 'es',
+                                                                         ', '.join(missing[:5]) + (', ...' if len(missing) > 5 else '')))
+        return counts, sum(1 for _, _, ph in batches if ph is None), notes
+    for p in numbered:
+        counts[p]['batches'] = sum(1 for b, _, _ in plan_batches if any(fold(x) == p for x in by_batch[b] if x != 'process'))
+        counts[p]['rungs'] = sum(1 for b, _, _ in plan_batches for x in by_batch[b] if x != 'process' and fold(x) == p)
+    before = [b for b, _, ph in batches if ph is None]
+    notes.append('Batches and rungs from rungs.csv: a batch counts to each phase that one of its rungs is in, so with the '
+                 'interleaving one batch can count to several phases; a rung of the phase "process" counts to none. The %d '
+                 'batches before the plan count to no phase, nor do their %d rungs, which rungs.csv classifies too.'
+                 % (len(before), sum(len(by_batch.get(b, [])) for b in before)))
+    return counts, len(before), notes
+
+
+def state(v):
+    """The state file: the schema of the widget session's handover, Proposal A (fortress-widget-handover-2026-12-15.md),
+    with "rungs" beside each phase's "batches" and the notes that say why a value is null or how it is counted."""
+    counts, before, notes = phase_counts(v)
+    phases = []
+    for p in sorted(counts, key=int):
+        s = v['states'][p]
+        name = s['name'] if s['name'].startswith('microGPT') else s['name'][:1].upper() + s['name'][1:]
+        phases.append({'n': int(p), 'name': name, 'status': s['status'], 'batches': counts[p]['batches'], 'rungs': counts[p]['rungs']})
+    tally = lambda checks: {'pass': sum(ok for _, ok in checks), 'of': len(checks)}
+    return {
+        'schema': 1,
+        'batch': v['batch'],
+        'landed_at': v['landed_at'],
+        'commit': v['commit'][:9],
+        'phases': phases,
+        'batches_before_plan': before,
+        'checker_count': v['count'],
+        'distance': v['distance'],
+        'bindings': {'both': v['bindings'], 'of': v['bindings_of']},
+        'microgpt': {'walk': tally(v['walk']), 'compiled': tally(v['compiled'])},
+        'tests': v['tests'],
+        'step_ms': v['step_ms'],
+        'next': v['next']['batch'] if v['next'] else None,
+        'notes': notes,
+    }
+
+
+def state_text(s):
+    """The state file as JSON, one key a line, each phase and each note on a line of its own."""
+    dumps = lambda x: json.dumps(x, ensure_ascii=False, separators=(', ', ': '))
+    out, items = ['{'], list(s.items())
+    for i, (k, val) in enumerate(items):
+        comma = ',' if i < len(items) - 1 else ''
+        if isinstance(val, list) and val and k != 'facts':
+            out.append('  %s: [' % dumps(k))
+            out += ['    %s%s' % (dumps(x), ',' if j < len(val) - 1 else '') for j, x in enumerate(val)]
+            out.append('  ]' + comma)
+        else:
+            out.append('  %s: %s%s' % (dumps(k), dumps(val), comma))
+    text = '\n'.join(out + ['}']) + '\n'
+    if json.loads(text) != s:
+        stop('the state file\'s text does not read back as its values')
+    return text
 
 
 # ---------------------------------------------------------------- the next batch
 
 LANDED = re.compile(r'phase \d+\'s \w+ batch, landed \d{4}-\d{2}-\d{2} at `([0-9a-f]{7,40})`')
 LANDED_LINE = re.compile(r'^- \*\*Climb batch (\S+)\*\*, phase (\d+)\'s (\w+) batch, landed (\d{4}-\d{2}-\d{2}) at `([0-9a-f]{7,40})`', re.M)
-FIRST = set()   # the batches whose landed line calls them their phase's first
 
 
 def landed_lines(plan):
@@ -218,10 +444,8 @@ def landed_lines(plan):
     seen = {}
     for m in LANDED_LINE.finditer(text):
         b, key = m.group(1), (int(m.group(2)), m.group(4), m.group(5))
-        if m.group(3) == 'first':
-            FIRST.add(b)
         k = seen.setdefault(b, key)
-        if k[:2] != key[:2] or not (k[2].startswith(key[2]) or key[2].startswith(k[2])):
+        if k[:2] != key[:2] or not same_commit(k[2], key[2]):
             stop('PLAN-history.md and PLAN.md give climb batch %s two landings: phase %d, %s at %s and phase %d, %s at %s'
                  % ((b,) + k + key))
         if len(key[2]) > len(k[2]):
@@ -258,10 +482,10 @@ def planned_batches(lines):
 
 
 def next_text(v):
-    """The words of the bullet "Next": the planned batch, or, with none, P-33's order of the rest of the switch-over."""
+    """The words of the bullet "Next": the planned batch, or, with none, the opening of PLAN's "Next."."""
     p = v['next']
     if not p:
-        return 'no batch is planned yet; by the curator\'s decision, %s.' % v['order']
+        return 'no batch is planned yet; the next is %s, once the curator launches it.' % v['next_words']
     if p['run_of']:
         return 'batch %s, the %s run of batch %s.' % (p['batch'], RUN_WORDS.get(p.get('run', 2), 'next'), p['run_of'])
     if p['go']:
@@ -271,18 +495,50 @@ def next_text(v):
 
 # ---------------------------------------------------------------- the block
 
+def phase_text(v):
+    """The bullet "Phase": the active phases, the highest first, with their words; the phases done and still to come;
+    the interleaving.  Phase 2b folds into phase 2 (read_values checks that they agree)."""
+    st = {p: s for p, s in v['states'].items() if p.isdigit()}
+    active = sorted((p for p, s in st.items() if s['status'] == 'active'), key=int, reverse=True)
+    part = lambda p, lead: (lead % (p, st[p]['name'])) + (', ' + st[p]['words'] if st[p]['words'] else '')
+    clauses = [part(active[0], '%%s of %d, %%s, is active' % v['phases'])]
+    clauses += [part(p, 'so is %s, %s') for p in active[1:]]
+    for status, one_word, many in (('done', 'phase %s is done', 'phases %s are done'),
+                                   ('open', 'phase %s is still to come', 'phases %s are still to come')):
+        ps = [int(p) for p, s in st.items() if s['status'] == status]
+        if ps:
+            clauses.append((one_word if len(ps) == 1 else many) % numbers_text(ps))
+    return '%s. Since %s one batch can carry work of phases %s.' % (
+        '; '.join(clauses), day_month(v['interleaved_since'], year=False), numbers_text([int(p) for p in v['interleaved']], ranges=False))
+
+
+def checks_text(checks, how):
+    names = dict(PROGRAMS)
+    passed = [names[p] for p, ok in checks if ok]
+    failed = [names[p] for p, ok in checks if not ok]
+    listing = lambda xs: xs[0] if len(xs) == 1 else ', '.join(xs[:-1]) + ' and ' + xs[-1]
+    if not failed:
+        return '%s, %s pass%s the quick check.' % (how, listing(passed), '' if len(passed) > 1 else 'es')
+    if not passed:
+        return '%s, %s fail%s the quick check.' % (how, listing(failed), '' if len(failed) > 1 else 's')
+    return '%s, %s pass%s the quick check, and %s fail%s it.' % (how, listing(passed), '' if len(passed) > 1 else 'es',
+                                                                 listing(failed), '' if len(failed) > 1 else 's')
+
+
 def block(v):
     heading = 'Where it stands, at the landing of batch %s on %s' % (v['batch'], day_month(v['date']))
+    s = v['step_ms']
     texts = [
-        '%d of %d, which ends with %s, since %s.' % (v['phase'], v['phases'], v['phase_name'], day_month(v['phase_since'], year=False)),
+        phase_text(v),
         '%d.' % v['count'],
         ('%d, under one reading that the curator has still to decide (section 5, phase 3).' if v.get('reading_open', True)
          else '%d, under one reading that landed at its default (section 5, phase 3).') % v['distance'],
         '%d of %d.' % (v['bindings'], v['bindings_of']),
-        ('the flat program, the APL program and the Fable form of C5 pass the quick check.' if v['programs'] == 3
+        ('the flat program, the APL program and the Fable form of C5 pass the quick check.' if len(v['walk']) == 3
          else 'the flat and the APL program pass the quick check.'),
-        ('the three programs stop at names that only the library declares, until the switch-over.' if v['programs'] == 3
-         else 'both programs stop at names that only the library declares, until the switch-over.'),
+        checks_text(v['compiled'], 'compiled against the library'),
+        'compiled, a training step takes %s ms for the flat program and %s ms for C5 at one thread, against %s ms in plain Java: '
+        'about %d and %d times as long, measured at batch %s.' % (s['c4'], s['c5'], s['java'], v['times'][0], v['times'][1], v['speed_batch']),
         next_text(v),
     ]
     md = '\n'.join(['**%s**' % heading, ''] + ['- **%s:** %s' % (l, t) for l, t in zip(LABELS, texts)])
@@ -301,14 +557,15 @@ def current_block(path):
 
 
 def check_form(path, inner, is_html):
-    """The block now in the file has the fixed form: the heading line and the seven labelled bullets."""
+    """The block now in the file has the fixed form: the heading line and the labelled bullets, LABELS' or, before
+    the restatement of 2026-12-15, LABELS_BEFORE's."""
     if is_html:
         heads = re.findall(r'^<p><strong>Where it stands, at the landing of batch \S+ on [^<]+</strong></p>$', inner, re.M)
         labels = re.findall(r'^<li><strong>([^<]+):</strong> ', inner, re.M)
     else:
         heads = re.findall(r'^\*\*Where it stands, at the landing of batch \S+ on .+\*\*$', inner, re.M)
         labels = re.findall(r'^- \*\*(.+?):\*\* ', inner, re.M)
-    if len(heads) != 1 or [html.unescape(x) for x in labels] != LABELS:
+    if len(heads) != 1 or [html.unescape(x) for x in labels] not in (LABELS, LABELS_BEFORE):
         stop('the block in %s is not in the fixed form (a heading line, then the bullets %s); the script stops' % (rel(path), ', '.join(LABELS)))
 
 
@@ -348,8 +605,7 @@ def landing_row(batch, commit, run_start, earlier=False):
         base = one(r'(?:from the base `([0-9a-f]{7,40})`|and `([0-9a-f]{7,40})` is an ancestor of `HEAD`|cut from `([0-9a-f]{7,40})`)',
                    text, rel(rec) + ', its base')
         base = base.group(1) or base.group(2) or base.group(3)
-        from datetime import datetime, timezone
-        start = datetime.fromisoformat(git('show', '-s', '--format=%cI', base).strip()).astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M')
+        start = utc(base).strftime('%Y-%m-%dT%H:%M')
         how = 'the time of the gather record\'s base commit %s' % base[:9]
     else:
         if not re.fullmatch(r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}', run_start):
@@ -415,13 +671,15 @@ def index_links():
 
 def write_pages():
     """docs/revival-story/index.html: the page's HTML, which the artifact service wraps, as a whole document,
-    its <title> in the head and the rest of the file, unchanged, as the body; the chart beside it; docs/.nojekyll;
-    docs/index.html, a refresh to revival-story/ and its link, then every other link that the file already holds
-    (index_links)."""
+    its <title> in the head and the rest of the file, unchanged, as the body; the chart beside it; the state file
+    beside them, copied from record-growth/state.json; docs/.nojekyll; docs/index.html, a refresh to revival-story/
+    and its link, then every other link that the file already holds (index_links)."""
     text = open(PAGE_HTML, encoding='utf-8').read()
     m = re.match(r'<title>([^<]*)</title>\n?', text)
     if not m or text.count('<title>') != 1:
         stop('%s does not open with its one <title>; the Pages copy takes its title from there' % rel(PAGE_HTML))
+    if not os.path.exists(STATE):
+        stop('%s is missing; a run without --pages writes it first' % rel(STATE))
     doc = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
            '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
            '<title>%s</title>\n</head>\n<body>\n%s%s</body>\n</html>\n'
@@ -435,6 +693,7 @@ def write_pages():
         with open(path, 'w', encoding='utf-8', newline='') as f:
             f.write(content)
     shutil.copyfile(CHART, PAGES_CHART)
+    shutil.copyfile(STATE, PAGES_STATE)
 
 
 # ---------------------------------------------------------------- main
@@ -444,11 +703,11 @@ def digest(p):
 
 
 def main():
-    ap = argparse.ArgumentParser(description='Keep the revival page\'s "Where it stands" block current at a landing.')
-    ap.add_argument('--check', action='store_true', help='read the values and print the block; change no file')
+    ap = argparse.ArgumentParser(description='Keep the revival page\'s "Where it stands" block and its state file current at a landing.')
+    ap.add_argument('--check', action='store_true', help='read the values and print the block and the state file; change no file')
     ap.add_argument('--landing', metavar='N', help='the landed batch as the record names it, such as 31b (default: the last that PLAN.md names)')
     ap.add_argument('--run-start', metavar='T', help='the run start for a new landings.csv row: YYYY-MM-DDTHH:MM UTC, or base')
-    ap.add_argument('--pages', action='store_true', help='write only the GitHub Pages copy from the HTML and the chart as they are')
+    ap.add_argument('--pages', action='store_true', help='write only the GitHub Pages copy from the HTML, the chart and the state file as they are')
     a = ap.parse_args()
     if a.pages:
         before = {p: digest(p) for p in PAGES_FILES}
@@ -459,18 +718,23 @@ def main():
         return
     v = read_values(a.landing)
     md, ht = block(v)
+    tally = lambda checks: '%d of %d' % (sum(ok for _, ok in checks), len(checks))
 
     print('Values for climb batch %s:' % v['batch'])
-    print('  landing          %s on %s (PLAN.md, the live thread; climb batch %s\'s line in the landed form, PLAN-history.md; git)' % (v['commit'], v['date'], v['batch']))
-    print('  phase            %d of %d, %s, since %s (PLAN.md: the live thread, the "### Phase N." headings; phase %d\'s first batch line, PLAN-history.md)'
-          % (v['phase'], v['phases'], v['phase_name'], v['phase_since'], v['phase']))
+    print('  landing          %s on %s, %s (PLAN.md, the live thread; climb batch %s\'s line in the landed form, PLAN-history.md; git)' % (v['commit'], v['date'], v['landed_at'], v['batch']))
+    print('  phases           %s of %d; interleaved since %s: %s (PLAN.md, "The phases": "States.", "Interleaved.", the "### Phase N." headings)'
+          % ('; '.join('%s %s' % (p, s['status']) for p, s in v['states'].items()), v['phases'], v['interleaved_since'], ', '.join(v['interleaved'])))
     print('  checker count    %d (%s, COUNT; PLAN.md)' % (v['count'], v['summary_rel']))
     print('  distance         %d, %s (%s, DISTANCE; PLAN.md; phase 3\'s reading)' % (v['distance'], 'one open reading' if v.get('reading_open', True) else 'its one reading landed', v['summary_rel']))
     print('  native bindings  %d of %d (FACTS F-32, its count of the bindings)' % (v['bindings'], v['bindings_of']))
-    print('  microGPT walk    all %d quick checks pass (%s, # microgpt-walk)' % (v['programs'], v['summary_rel']))
+    print('  microGPT walk    %s quick checks pass (%s, # microgpt-walk)' % (tally(v['walk']), v['summary_rel']))
+    print('  microGPT compiled %s quick checks pass (%s, # microgpt-compiled)' % (tally(v['compiled']), v['summary_rel']))
+    print('  tests            %d run, %d failed (%s, the suites\' table)' % (v['tests']['run'], v['tests']['failed'], v['summary_rel']))
+    print('  speed            %s and %s ms (C4, C5) against %s ms (Java), about %d and %d times, at batch %s (PLAN.md, "Speed."; %s)'
+          % (v['step_ms']['c4'], v['step_ms']['c5'], v['step_ms']['java'], v['times'][0], v['times'][1], v['speed_batch'], ', '.join(v['step_ms']['facts'])))
     print('  next             %s' % ('batch %s (PLAN.md, "The phases", %s%s)' % (v['next']['batch'], v['next']['source'],
                                      '; then %s' % ', '.join(v['planned'][1:]) if len(v['planned']) > 1 else '') if v['next']
-                                     else 'none planned (PLAN.md, "The phases"); %s (POSITIONS P-33, its headline)' % v['order']))
+                                     else 'none planned; the next is %s (PLAN.md, "Next.")' % v['next_words']))
     print()
     print(BEGIN); print(md); print(END)
     print()
@@ -487,6 +751,13 @@ def main():
     add = [] if a.check else [r for r in [landing_row(b, c, a.run_start, earlier=True) for b, c in v['earlier']] +
                                [landing_row(v['batch'], v['commit'], a.run_start)] if r]
     if a.check:
+        st = state_text(state(v))
+        print()
+        print(st, end='')
+        for path in (STATE, PAGES_STATE):
+            have = open(path, encoding='utf-8').read() if os.path.exists(path) else None
+            print('%s: %s' % (rel(path), 'is missing; the run writes it' if have is None else
+                              'is the same, byte for byte' if have == st else 'differs and would be rewritten'))
         names = {r['batch'] for r in csv.DictReader(open(LANDINGS, encoding='utf-8'))}
         for b, _ in v['earlier']:
             if 'batch %s' % b not in names:
@@ -496,7 +767,7 @@ def main():
         print('--check: no file changed.')
         return
 
-    tracked = [PAGE_MD, PAGE_HTML, LANDINGS, CHART] + DATA + PAGES_FILES
+    tracked = [PAGE_MD, PAGE_HTML, LANDINGS, CHART, STATE] + DATA + PAGES_FILES
     before = {p: digest(p) for p in tracked}
     for path, new, _ in files:
         text, s, e = current_block(path)
@@ -514,6 +785,11 @@ def main():
         if r.returncode:
             sys.stderr.write(r.stderr)
             stop('%s failed (rc %d)' % (script, r.returncode))
+    # the state file, after measure.py, so that per-batch.csv holds this landing
+    st = state_text(state(v))
+    if not os.path.exists(STATE) or open(STATE, encoding='utf-8').read() != st:
+        with open(STATE, 'w', encoding='utf-8', newline='') as f:
+            f.write(st)
 
     old, last = rewrite_alt()
     if old != last:
@@ -523,15 +799,15 @@ def main():
     print('Changed:')
     for p in tracked:
         print('  %-75s %s' % (rel(p), 'changed' if digest(p) != before[p] else 'unchanged'))
-    paths = [rel(p) for p in (PAGE_MD, PAGE_HTML, LANDINGS, CHART, PAGES_HTML, PAGES_CHART)]
+    paths = [rel(p) for p in (PAGE_MD, PAGE_HTML, LANDINGS, CHART, STATE, PAGES_HTML, PAGES_CHART, PAGES_STATE)]
     print()
     print('The coordinator then runs, from the repository root:')
-    print('  1. git add -- %s && git commit -m "Revival page: where it stands at the landing of climb batch %s, the record chart regenerated" -- %s'
+    print('  1. git add -- %s && git commit -m "Revival page: where it stands at the landing of climb batch %s, the record chart and the state file regenerated" -- %s'
           % (' '.join(paths), v['batch'], ' '.join(paths)))
     print('     (with the footer of the fortress-repo skill\'s committing part; measure.py also rewrote its data, %s: name them too to keep the chart\'s data with it)'
           % ', '.join(os.path.basename(p) for p in DATA))
     print('  2. Artifact publish, url %s, file_path %s, files {"record-growth.png": "%s"}' % (PAGE_URL, rel(PAGE_HTML), rel(CHART)))
-    print('  (the Pages copy, %s, is served at %s once main is pushed)' % (rel(PAGES_DIR), PAGES_URL))
+    print('  (the Pages copy, %s, with state.json, is served at %s once main is pushed)' % (rel(PAGES_DIR), PAGES_URL))
 
 
 if __name__ == '__main__':
