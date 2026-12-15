@@ -68,3 +68,40 @@ The Python sources are the repository's own files, written from history into scr
 ## 6. Defects
 
 None.
+
+## 7. dzaima/APL, flat layout, measured later the same day
+
+At the curator's word ("download the package, measure it, once"), dzaima/APL was fetched again and the flat APL program timed once, by `python-comparison.md`'s section 4 method. This section adds to the table of section 1; the text above stands as written at 07:07Z.
+
+**The figure.** **15.05 ms** a step with Adam, 16 padded positions, against November's 12.98 ms (median of five round means; its rounds 12.63 to 13.16 ms). Today's is 16 % slower and outside November's five rounds, inside today's own 100-step windows (12.83 to 18.44 ms, median 15.38). One run against a median of five, on another boot: F-355's "13 ms under dzaima/APL" is November's figure, and one session today did not reproduce it within November's spread.
+
+    program            step ms, 2026-12-15   step ms, November   positions   load at start   start, UTC
+    dzaima/APL flat    15.05                 12.98               16          1.32            08:24:12
+
+- Statistic: the span of `⎕MILLIS` from the end of step 500 to the end of step 2,000, divided by 1,500, as November's "span divided by 1,500"; the clock's resolution is 1 ms. Steps 501 to 1,000 ran at 15.26 ms a step, steps 1,001 to 2,000 at 14.95. The first 100 steps took 17.7 ms a step (November: 15 to 17). The whole process, start-up and load included, took 30.1 s of wall time.
+- Losses: the first five printed `3.36596694758485 3.42427278387177 3.17780212545805 3.0663556842242 3.22088308975062`, the oracle's `3.3659669475848504 3.4242727838717717 3.177802125458052 3.066355684224198 3.220883089750623` to the 15 digits dzaima prints; an untimed run of the unmodified program with `5 1000 1` printed the same five.
+- With a 1,000-step schedule, the learning rate `LR0×1-step÷NSTEPS` turns negative after step 1,000; the loss rose from 2.06 at step 1,100 to 323 at step 1,200 and printed `∞` from step 1,211 to 2,000 (790 steps). The time a step did not change with it (14.96 ms a step over steps 501 to 1,210, 14.95 over 1,001 to 2,000). November's note records 2,000 steps and losses equal to the oracle's, which needs a schedule of 1,000, but not the schedule; so this run's schedule is a reconstruction (below), and November's run may have diverged in the same way.
+
+**The machine.**
+
+    machine: date 2026-12-15T08:24:08Z, boot 2026-12-15 08:11:25, nproc 4,
+             cpu 'Intel(R) Xeon(R) Processor @ 2.30GHz' (family 6, model 173),
+             MHz 2300.000 2300.000 2300.000 2300.000
+             load at start 1.32 0.61 0.23 (08:24:12; the interpreter's build and the oracle check had just run); after 1.47
+
+Another boot than sections 1 to 4's (06:52:43), so this figure is set beside theirs, never differenced. JDK `OpenJDK Runtime Environment (build 25.0.5.1+2-1-24.04.1-Ubuntu)` (November: 25.0.4.1), with the environment's `_JAVA_OPTIONS` of section 2. `ps` at the start showed only the session's own `claude` process; no other JVM or worker ran.
+
+**The interpreter.** `git clone https://github.com/dzaima/APL.git`, checked out at `5eb0a4205e27afa6122096a25008474eec562dc0` (2021-10-17, "Merge pull request #6 from AndersonTorres/patch-2"), the commit November names and still the repository's head, so the same version. Built by its own `build` script (`javac -encoding UTF-8` over `src/APL`, then `jar cvfe APL.jar APL.Main`) with `javac 25.0.5.1`. `git archive --format=tar.gz 5eb0a420 | sha256sum` gives `5ec924eac6e28c72c450d108f7cce1d05943aefc4c7916b4ce3ceaaf02fe47da` (gzip output can vary between git versions; the commit hash is the identity); the built `APL.jar`, 343,562 bytes, has sha256 `018463e680f2f11692748552e839eb0b9f31c4c4d5dd9811c071671d2466b0d1` (a jar's timestamps make it unique to its build). It sits in a session scratch folder and is not in the repository.
+
+**The program.** `microgpt_flat.apl` is the repository's own file, written from history unmodified: `git show 1ee3b0bc54^:explorations/apl/reference/hsu-flat/microgpt_flat.apl`, 116 lines, sha256 `156bf6240e6698fa61a59354215b54e5e78b2957994790f3c86df0291b89baea`. Beside it in the run folder: `w/` and `docs.txt` copied from `explorations/apl/reference/dzaima/` (unchanged since `1ee3b0bc54^`: `git diff --stat 1ee3b0bc54^ HEAD` on both prints nothing). Reconstructed, because November's note does not record them byte for byte:
+
+1. The timed copy changes one line, the loop's last, `  l}¨⍳RUN` to `  l ⎕MILLIS}¨⍳RUN`, from November's "the loop returning `⎕MILLIS` beside each loss, the one changed line".
+2. `nsteps.txt` holds `2000 1000 1`: 2,000 steps from November's method, batch 1 from its configuration, and a schedule of 1,000 because it is the only one under which the first five losses equal the oracle's, as November says they did (the program's own `nsteps_flat.txt` held `5 1000 1`).
+
+The command, from the run folder, with `LANG=C.UTF-8 LC_ALL=C.UTF-8`: `java -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -jar <scratch>/APL.jar -f microgpt_flat_timed.apl`, then a parser over the printed (loss, `⎕MILLIS`) pairs.
+
+**Decisions.**
+
+1. 2,000 steps with the first 500 dropped, as `python-comparison.md`'s section 4 records the method; the brief's "500 steps" is read as November's table's "after 500 steps". Alternative: a 500-step run, a statistic November did not take.
+2. Schedule 1,000, as above. Alternative: `2000 2000 1`, which keeps the learning rate positive but leaves the oracle from the third loss on.
+3. One run, as asked; the 16 % is not re-measured.
