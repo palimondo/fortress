@@ -1,0 +1,466 @@
+<title>Climb batch 42: the plan</title>
+<meta name="claude:search" content="A short decision page for the curator of the Fortress revival on the plan of climb batch 42, the first batch of the representation program: six pieces of work in plain words, why these six, what the batch proves and cannot prove without timing, the questions it leaves to him, the one default he can flip, its cost in tokens against the weekly usage limit, and what his go launches. Lists with a Select button on each section for reading aloud, references at each section's bottom, and a glossary.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="The plan of climb batch 42, for the curator's launch decision, 15 December 2026: the first batch of the representation program, six pieces, no timing, what it proves, the questions it does not decide, the one default he can flip, the cost against the weekly limit, and what his go launches.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root {
+  --bg: #f6f7f6; --surface: #ffffff; --fg: #1d2421; --muted: #5b6661; --rule: #d8dedb;
+  --accent: #1f6f5c; --code-bg: #eef1ef; --note-bg: #fbf4e4; --note-rule: #d9b45c; --viz-1: #257de0; --viz-2: #f47230;
+  --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #141917; --surface: #1b211f; --fg: #e3e8e5; --muted: #9aa6a0; --rule: #2d3632;
+  --accent: #6cc4a8; --code-bg: #222a27; --note-bg: #2a2518; --note-rule: #8a7333; --viz-1: #338ced; --viz-2: #e76624; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #141917; --surface: #1b211f; --fg: #e3e8e5; --muted: #9aa6a0; --rule: #2d3632;
+  --accent: #6cc4a8; --code-bg: #222a27; --note-bg: #2a2518; --note-rule: #8a7333; --viz-1: #338ced; --viz-2: #e76624; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.55; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 64px; }
+.page { max-width: 46rem; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+h1 { font-size: 1.9rem; line-height: 1.2; margin: 0; text-wrap: balance; }
+h2 { font-size: 1.35rem; margin: 0 0 .6rem; text-wrap: balance; }
+h3 { font-size: 1.08rem; margin: 1.3rem 0 .3rem; text-wrap: balance; }
+p { margin: 0 0 .8rem; }
+p, li { max-width: 65ch; }
+ul, ol { margin: 0 0 .9rem; padding-left: 1.2rem; }
+li { margin-bottom: .35rem; }
+li > ul, li > ol { margin: .35rem 0 .2rem; }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+code { font-family: var(--mono); font-size: .86em; background: var(--code-bg); padding: .08em .3em; border-radius: 3px; overflow-wrap: anywhere; }
+pre { font-family: var(--mono); font-size: .8rem; line-height: 1.45; background: var(--code-bg); padding: .55rem .7rem; border-radius: 4px; margin: .3rem 0 .9rem; overflow-x: auto; max-width: 100%; }
+pre code { background: none; padding: 0; font-size: inherit; overflow-wrap: normal; }
+pre.out { background: var(--surface); border: 1px solid var(--rule); }
+.cap { font-family: var(--mono); font-size: .74rem; color: var(--muted); margin: .2rem 0 .1rem; }
+strong { font-weight: 700; }
+
+header.masthead { display: flex; flex-direction: column; gap: .4rem; }
+.eyebrow { font-family: var(--mono); font-size: .78rem; color: var(--muted); letter-spacing: .02em; margin: 0; }
+.standfirst { color: var(--muted); margin: 0; }
+
+nav.parts { border-top: 1px solid var(--rule); padding-top: 14px; }
+nav.parts h2 { font-size: 1rem; margin: 0 0 .3rem; }
+nav.parts ol { columns: 2 16rem; margin: 0; }
+nav.parts li { break-inside: avoid; }
+
+section.part { border-top: 1px solid var(--rule); padding-top: 18px; min-width: 0; }
+section.part h2 .num { display: block; font-family: var(--mono); font-size: .78rem; font-weight: 400; color: var(--muted); letter-spacing: .02em; }
+
+.sources { font-size: .85rem; color: var(--muted); border-top: 1px dashed var(--rule); padding-top: .6rem; margin-top: 1rem; }
+.sources .label { font-weight: 700; display: block; margin-bottom: .25rem; }
+.sources ol { padding-left: 1.5rem; margin: 0; }
+.sources li { margin-bottom: .3rem; max-width: none; }
+.sources code { background: none; padding: 0; }
+
+footer.colophon { border-top: 1px solid var(--rule); padding-top: 12px; font-size: .88rem; color: var(--muted); }
+button.sel { font-family: var(--mono); font-size: .72rem; font-weight: 600; color: var(--accent); background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; padding: .2em .6em; margin-left: .6rem; vertical-align: .15em; cursor: pointer; -webkit-user-select: none; user-select: none; }
+button.sel::before { content: "Select"; }
+button.sel:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+header.parthead { border-top: 2px solid var(--accent); padding-top: 16px; margin-top: 8px; }
+header.parthead .eyebrow { margin: 0 0 .2rem; }
+header.parthead h2 { font-size: 1.55rem; margin: 0; }
+header.parthead p.lede { color: var(--muted); margin: .4rem 0 0; }
+nav.parts p.navpart { font-family: var(--mono); font-size: .76rem; color: var(--muted); margin: .7rem 0 .2rem; }
+section.part h3:first-of-type { margin-top: .4rem; }
+figure.fig { margin: .4rem 0 1rem; max-width: 26rem; }
+figure.fig svg { display: block; width: 100%; height: auto; }
+figure.fig figcaption { font-size: .85rem; color: var(--muted); margin-top: .4rem; max-width: 65ch; }
+.fig .bx { fill: var(--surface); stroke: var(--rule); stroke-width: 1; }
+.fig .bx.dash { stroke-dasharray: 4 3; fill: var(--code-bg); }
+.fig .bar-f { fill: var(--accent); }
+.fig .bar-g { fill: var(--note-rule); }
+.fig .bar-j { fill: var(--muted); }
+.fig .t1 { fill: var(--fg); font-family: var(--body); font-size: 12.5px; font-weight: 700; }
+.fig .t2 { fill: var(--muted); font-family: var(--mono); font-size: 10.5px; }
+.fig .t3 { fill: var(--muted); font-family: var(--body); font-size: 11px; }
+.fig .ar { stroke: var(--accent); stroke-width: 1.5; fill: none; }
+.fig .ah { fill: var(--accent); }
+li > pre { margin: .35rem 0 .5rem; }
+.fig .hl { fill: var(--code-bg); stroke: var(--accent); stroke-width: 1.5; }
+.fig .gl { fill: none; stroke: var(--rule); stroke-width: .8; }
+.fig .gb { fill: none; stroke: var(--muted); stroke-width: 1; }
+.fig .zl { fill: none; stroke: var(--muted); stroke-width: .8; stroke-dasharray: 3 2; }
+figure.fig.p3 svg { -webkit-user-select: none; user-select: none; }
+.fig .t4 { fill: var(--fg); font-family: var(--body); font-size: 11.5px; }
+.fig .t3f { fill: var(--fg); font-family: var(--body); font-size: 11px; }
+.fig .tc { fill: var(--fg); font-family: var(--mono); font-size: 10.5px; }
+.fig .tv { fill: var(--fg); font-family: var(--mono); font-size: 10px; }
+.fig .halo { paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; }
+.fig .s1 { fill: var(--viz-1); }
+.fig .s2 { fill: var(--viz-2); }
+.fig .s1w { fill: var(--viz-1); opacity: .35; }
+.fig .inf { fill: none; stroke: var(--viz-1); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.fig .band { fill: var(--accent); opacity: .16; }
+.fig .grid { fill: none; stroke: var(--rule); stroke-width: 1; }
+.fig .base { fill: none; stroke: var(--muted); stroke-width: 1; }
+.fig .ref { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.fig .arm { fill: none; stroke: var(--muted); stroke-width: 1.2; }
+.fig .ahm { fill: var(--muted); }
+.fig .cell { fill: var(--surface); stroke: var(--muted); stroke-width: 1; }
+.fig .wn { fill: var(--note-bg); stroke: var(--note-rule); stroke-width: 1.5; }
+dl.gloss { margin: 0; }
+dl.gloss dt { font-weight: 700; margin-top: .5em; }
+dl.gloss dd { margin: .1em 0 0 1.5em; max-width: 65ch; }
+</style>
+
+<div class="page">
+<header class="masthead">
+<p class="eyebrow">Fortress revival &middot; a decision page &middot; 15 December 2026</p>
+<h1>Climb batch 42: the plan</h1>
+<p class="standfirst">The plan of the next batch, for your go. What it is, its six pieces, why these six, what it proves, what it leaves to you, what it costs, and what your go launches. Each term is explained where it first appears, and the words are gathered at the end. The full plan is the batch record, which you need not read.</p>
+</header>
+
+<nav class="parts" aria-label="Sections">
+<h2>Sections</h2>
+<ol start="1">
+<li><a href="#s1">What this batch is, in five lines</a></li>
+<li><a href="#s2">The six pieces</a></li>
+<li><a href="#s3">Why these six</a></li>
+<li><a href="#s4">What it proves, and what it cannot prove yet</a></li>
+<li><a href="#s5">The questions it does not decide</a></li>
+<li><a href="#s6">One default you can flip</a></li>
+<li><a href="#s7">Cost</a></li>
+<li><a href="#s8">The go</a></li>
+<li><a href="#words">The words this page uses</a></li>
+</ol>
+</nav>
+
+<section id="s1" class="part">
+<h2><span class="num">1</span>What this batch is, in five lines</h2>
+<ul>
+<li>It is the first batch of the representation program: the work that makes a program’s own value types, such as a complex number type, run as fast as the built-in numbers.</li>
+<li>It is loaded to the brim with work that is ready, at your word of 15 December: “load the next batch to the brim”.</li>
+<li>It has six pieces: one consolidation of the compiler, one fix of the class files’ type notes, two of your library decisions, and two moves of tests onto the one library.</li>
+<li>No piece takes a timing anywhere, since the benchmark suite comes later, in a batch of its own, at your word.</li>
+<li>The launch waits for your go.</li>
+</ul>
+<div class="sources"><span class="label">References</span>
+<ol type="1">
+<li>The batch record, <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/CLIMB-BATCH-42.md">CLIMB-BATCH-42.md</a>, section 2, “The go” and “The target”.</li>
+<li>POSITIONS P-192, a program’s own value type unboxed by the same rule as the number types.</li>
+</ol>
+</div>
+</section>
+
+<section id="s2" class="part">
+<h2><span class="num">2</span>The six pieces</h2>
+<p>The record calls each piece a rung. Each is built by one agent, the worker, and checked by a second, the skeptic. Each has a letter in the record, given here beside its name.</p>
+
+<h3>K1: tuple spreading as one function</h3>
+<p>A parameter whose type is a tuple travels today as the tuple’s elements, one JVM parameter each. The record calls this tuple spreading. The decision is written in six places: three in the code generator, which writes the class files, and three in the class loader, which makes classes while a program runs. About 110 call lines choose it by true-or-false flags.</p>
+<p>This piece writes one function, and the six places call it. Each call line then names what it computes, such as a declaration’s parameters or a result, in place of a pattern of flags. The record calls these names roles. Today’s exceptions become roles too.</p>
+<p>It changes nothing that a program does. A test of the new function comes first and is seen failing. Then the change. Then the byte comparison must find no class file changed. Then the suites. It is the largest of the six.</p>
+
+<h3>F: the frames fix</h3>
+<p>Stack-map frames are type notes that a class file carries for the JVM’s verifier, which checks each class as it loads. Seven of the one library’s number classes, <code>ZZ32</code>, <code>RR64</code> and five more, carry notes that the verifier refuses. They load only because the compiler writes class-file version 50, where the JVM falls back to an older verifier.</p>
+<p>The cause: where two types meet in the code, the compiler asks for their common supertype, and where one of them is the class being written, it answers <code>Object</code>. A probe of 14 December wrote a 78-line fix that answers from the class’s own header. With it the fall-backs go to zero, and exactly eight compiled classes change.</p>
+<p>This piece lands that fix, with a test first and the byte comparison expecting those eight classes. It keeps version 50. The raise is yours (section 5).</p>
+
+<h3>S: the comparisons’ meet renamed SQCAP</h3>
+<p>The meet combines two comparisons, axis by axis: less-than meet equal is less-than, and less-than meet greater-than is unordered. Your decision P-189 names it <code>SQCAP</code>, the prelude’s name of 2011, in place of the one library’s <code>SYMMETRIC_PARTIAL</code> of 2007, everywhere.</p>
+<p>This piece renames 42 lines in six files, the team’s lines among them. Then the team’s test <code>ComparisonTest1</code>, whose 16 checks write <code>SQCAP</code>, runs on the one library as written. Its expected failure, filed in climb batch 41, becomes a passing test. The other half of the rename pair, <code>INVERSE</code> to <code>CONVERSE</code>, landed with climb batch 41.</p>
+
+<h3>B: the saturating operators</h3>
+<p>Saturating arithmetic stops at the type’s largest or smallest value instead of overflowing. Wrapping arithmetic goes round. The specification has four saturating operators: box plus, box minus, box dot and box times (⊞, ⊟, ⊡, ⊠).</p>
+<p>Your decision P-73 asks for them in the one library. This piece declares them on the fixed-size integer types, each beside its wrapping sibling, over saturating helpers that the compiled path’s Java already has. On <code>ZZ</code>, the integer type that never overflows, each is the plain operation, as the specification says. A test under walk and a compiled test come first.</p>
+<p>The prelude swaps the two spellings: its box operators wrap, and its dot operators saturate. Its tests that check saturation are respelled only after this piece lands. This batch respells none.</p>
+
+<h3>M1: the compiler’s tests that pass as written, moved</h3>
+<p>The prelude is the compiler’s own small library, which the compiled tests still use. At the switch-over, the compiled path moves onto the one library for good, and the prelude is deleted, its tests kept.</p>
+<p>This piece moves the compiled tests that pass on the one library as written into the one library’s test folder, file for file. No line of a program changes. From then on they guard the one library. That is about 200 of the compiler’s 1.2K test files.</p>
+<p>It takes only what is truly mechanical. It leaves out any test that another piece touches, any test that names an operator this batch changes, the tests that the gate’s concurrency runs name, any test that the record or the skills cite by file, and every expected failure.</p>
+
+<h3>M2: the rest of the mechanical move</h3>
+<p>The same move for the team’s two smaller compiled test folders, about 30 test files.</p>
+<p>Also four defects of the one library that the prelude’s test tracks show. Each moves as an expected failure, a test that passes while its defect stands. That was a probe’s default, which you confirmed.</p>
+<p>Also step 7’s list: the gate’s list of walk test programs that it also compiles and runs, each under a named library. 107 of the 110 programs listed under the prelude pass under the one library as written, and their lines change to the one library. The other three are real defects. Each gets an expected failure on the one library, where the test harness can name its program.</p>
+
+<div class="sources"><span class="label">References</span>
+<ol type="1">
+<li>The batch record, section 2, “The six rungs”; section 4, each rung’s full brief.</li>
+<li>Tuple spreading: FACTS F-378; the six places from <a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/compiler-architecture-review-2026-12-14.md">the compiler architecture review</a>, section 1.2.</li>
+<li>The frames fix: gap ledger row R-1477; FACTS F-536; <a href="https://github.com/palimondo/fortress/blob/main/explorations/perf-probes/frames-probe/REPORT.md">the frames probe</a>, 14 December 2026.</li>
+<li>The rename: POSITIONS P-189 and P-188; gap ledger row R-1473.</li>
+<li>The saturating operators: POSITIONS P-73 and P-58; gap ledger rows R-797 and R-348.</li>
+<li>The moves: POSITIONS P-37; FACTS F-522; the four defects, rows R-343, R-1000, R-661 and R-701; the probe of the prelude’s tests on the one library, <a href="https://github.com/palimondo/fortress/blob/main/explorations/perf-probes/switchover-inventory/probe-x/REPORT.md">probe X</a>.</li>
+</ol>
+</div>
+</section>
+
+<section id="s3" class="part">
+<h2><span class="num">3</span>Why these six</h2>
+
+<h3>Consolidate before complicating</h3>
+<p>Your words of 14 December: “I fear we must perform some kind of refactoring of the existing code to simplify where things sit before we go and make the architecture more complex, because it will collapse under its own weight if we do not consolidate.” The principle waits on the held list for your review before it goes into POSITIONS.</p>
+<p>Tuple spreading as one function is the first such consolidation. Every later piece of the representation program extends it to value types. The table of representations builds on it, and four later pieces extend its function. Without it, each would add a seventh copy of a decision that stands in six places today. So it lands first, before any piece that changes how a value is represented.</p>
+
+<h3>The brim reopened two placements</h3>
+<p>On 14 December the coordinator had placed the frames fix in the program’s third batch, and kept the first batch to tuple spreading alone, so that its byte comparison would be clean. The coordinator’s plan also placed the rename in the second batch. Those were the coordinator’s placements, not your decisions. Your word to load the batch to the brim reopened them, so the frames fix and the rename come forward into this batch.</p>
+<p>The six pieces are the coordinator’s choice under your word. The batch’s planner, the agent that wrote the record, checked each against the batch rules, and narrowed the test moves.</p>
+
+<h3>Why that is safe</h3>
+<p>The batch rules: no two pieces change one declaration, and no piece builds on another of its batch, since every piece starts from the same base.</p>
+<ul>
+<li>The frames fix changes one class, the class writer. None of tuple spreading’s six places is in it, and it calls none of the functions that tuple spreading changes. A search found none.</li>
+<li>Each piece’s byte comparison runs on its own branch against the base. So the comparison for tuple spreading still measures tuple spreading alone. The first batch’s comparison stays clean in the sense that mattered.</li>
+<li>The frames fix holds under every answer on the class-file version. It loads no class that today’s code does not load.</li>
+<li>The rename and the saturating operators share two library files, but no declaration. The rename edits the comparison types, and the operators edit the integer types.</li>
+<li>The two moves take files from folders of their own.</li>
+</ul>
+
+<h3>What was not taken, and why</h3>
+<ul>
+<li>The rename of <code>INVERSE</code> to <code>CONVERSE</code>: already done, in climb batch 41.</li>
+<li>About 300 expected failures that the move’s rule would admit. Moved as written, one can pass on the one library for a different reason. Each needs its failure read against its defect, which is not mechanical. They wait for a later move.</li>
+<li>About 560 tests that the record or the skills cite by file. Moving them breaks those citations, and a piece may not edit the record or the skills. They wait for a move that carries the citations’ rewrite.</li>
+<li>The prelude’s tests that need a respelling. They do not pass as written, so they are not mechanical work.</li>
+<li>The four tests that your answers on the harvest decide. They wait for those answers (section 5).</li>
+<li>The 24 programs that the gate’s concurrency runs name. They stay where the gate looks for them.</li>
+<li>The prelude’s deletion. It waits for your harvest gate.</li>
+</ul>
+
+<div class="sources"><span class="label">References</span>
+<ol type="1">
+<li>The principle: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/HELD.md">HELD.md</a>, “Principle candidates for POSITIONS”; the batch record, section 3, “The curator’s principles this batch carries”.</li>
+<li>Why tuple spreading first: the batch record, section 2, “The target”; <a href="https://github.com/palimondo/fortress/blob/main/explorations/representation-design/00-rungs.md">the rung table</a>, row K1.</li>
+<li>The placements reopened: the rung table, “Batch B0” and “F1477 in B2”; PLAN, phase 6, “The batches”; the batch record, section 3, fork X1.</li>
+<li>Why safe, and what was not taken: the batch record, section 2, “What this record changes in the composition, and the pieces not taken”; section 3, “The move’s rule, for M1 and M2”.</li>
+</ol>
+</div>
+</section>
+
+<section id="s4" class="part">
+<h2><span class="num">4</span>What it proves, and what it cannot prove yet</h2>
+
+<h3>What proves it correct</h3>
+<ul>
+<li>Each piece’s tests, each seen failing first where a test can fail first.</li>
+<li>The byte comparison, for the two compiler pieces. The batch’s base build and the piece’s tree each compile the prelude, the one library, the two stress programs of a program’s own complex number type, and microGPT’s three quick checks, into empty caches. Then every class file is compared, entry by entry. For tuple spreading, no class file may differ. For the frames fix, exactly the eight expected classes may differ.</li>
+<li>For the frames fix, also: the list of fall-backs is empty, and the stored complex-number program makes 887 classes as it runs, not 894. The old verifier no longer loads seven of its own.</li>
+<li>For the moves: each moved test passes in its new place, and nothing is lost from the compiled tracks’ summed count.</li>
+<li>The gate, the full test pass on the merged tree: every suite green, step 7’s list with 107 lines under the one library, and the compiled checker’s error count still 0.</li>
+<li>Three defects close: the seven fall-backs, the team’s comparison test failing on the one library, and the missing saturating operators.</li>
+</ul>
+<p>The form of the consolidation’s proof, a test of the new function first and the byte comparison after, is the coordinator’s reading of your test-first rule. It waits on the held list for your review.</p>
+
+<h3>The gate’s count, the coordinator’s change</h3>
+<p>The gate is red where a suite’s count of tests falls. The moves take tests out of three compiled tracks and put them into the one library’s track. So the coordinator changed the gate on 15 December to compare the four tracks by their sum, as it already sums the system suite’s four shards. Each suite’s failures still count on their own. This is the coordinator’s choice, told to you.</p>
+
+<h3>What it cannot prove yet</h3>
+<p>No piece takes a timing, so the batch makes no claim about speed. No piece changes microGPT’s lines, and none changes its speed by design. Tuple spreading changes no byte. The frames fix changes only the type notes of eight classes. The other four change library text and tests.</p>
+<p>Every timing on record was taken with the compact object headers off. Baselines are taken again in the benchmark suite’s batch, not here.</p>
+
+<h3>The walk check still guards</h3>
+<p>The gate’s standing microGPT checks run as at every landing. Under walk, the three quick programs must finish within your two-minute limit, each against its own last run. Compiled on the one library, each passes 7 of 7.</p>
+<p>The walk check’s pair against the base build runs with the compact headers on both sides. Its comparison with climb batch 41’s landing crosses the flag, so it does not compare the code.</p>
+
+<div class="sources"><span class="label">References</span>
+<ol type="1">
+<li>The batch record, section 2, “The measures”; section 6, “The gate, and what it should show” and “After the landing”.</li>
+<li>The stamped count: FACTS F-536 and F-354. The test-first form: HELD.md, “Principle candidates for POSITIONS”, under POSITIONS P-102.</li>
+<li>The gate’s count: the batch record, section 6, “Before the launch”, step 2; commit <code>62978c980a</code> and <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/gate-sum-fix-2026-12-15.md">its note</a>.</li>
+<li>The walk check: POSITIONS P-30. The timings: FACTS F-508. The compact headers: FACTS F-534.</li>
+</ol>
+</div>
+</section>
+
+<section id="s5" class="part">
+<h2><span class="num">5</span>The questions it does not decide</h2>
+<p>None of these blocks this launch. Each waits for your word.</p>
+
+<h3>The class-file version, and how wide to raise it</h3>
+<p>The compiler writes class-file version 50. From version 51 on, there is no fall-back verifier. Version 51 and above are needed for later steps, such as <code>invokedynamic</code>, the JVM’s call that is bound as the program runs, and any step toward the JVM’s coming value classes.</p>
+<p>The choice: raise to 51 everywhere, give each class its own version, or keep 50. With it goes a second question: may the frames code load classes to answer its questions, or must it load none?</p>
+<p>The frames fix lands under every answer. The raise would be a later piece, at your word.</p>
+
+<h3>A never-written array element</h3>
+<p>What does a read of an array element that was never written answer? Today such a read stops the program with an error that no <code>catch</code> takes, on both paths. The specification asks for an exception.</p>
+<p>This sits in the next batch’s work, not this one. The coordinator’s default: the element type’s zero where the type has one, and an exception that a <code>catch</code> takes where it has none. You can overturn it before that piece lands.</p>
+
+<h3>The seven designs of the harvest</h3>
+<p>The harvest is the list of the prelude’s designs that the one library lacks or does differently. Before the prelude is deleted, each is carried into the one library or declined, at your word. Seven wait for it:</p>
+<ul>
+<li>the shifts left and right, and a third shift that raises when bits would be lost;</li>
+<li><code>floorAverage</code> and <code>ceilingAverage</code>, averages that cannot overflow;</li>
+<li><code>MINNUMMAX</code> and <code>MINMAXNUM</code>, the smaller and larger of two floats, with a NaN placed;</li>
+<li>the integer types’ least and greatest values as constants, from <code>ZZ32_MIN</code> to <code>NN64_MAX</code>;</li>
+<li>the integer error <code>IntegerDomainError</code>;</li>
+<li>the names of the character categories and directionalities;</li>
+<li><code>String</code>’s <code>backto</code>, <code>before</code> and <code>lastIndexOf</code>.</li>
+</ul>
+<p>This batch keeps out the four tests that the shifts, the averages and the constants decide.</p>
+
+<div class="sources"><span class="label">References</span>
+<ol type="1">
+<li>The batch record, section 2, “The questions this batch does not decide”.</li>
+<li>The class-file version: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/review-queue.md">review-queue</a> items 670 and 671; FACTS F-536 and F-537.</li>
+<li>The never-written element: review-queue item 675, the rung table’s A1; gap ledger row R-1478; <code>Specification/basic/memory-model.tex:41-43</code>.</li>
+<li>The harvest: review-queue items 663 to 669; POSITIONS P-37.</li>
+</ol>
+</div>
+</section>
+
+<section id="s6" class="part">
+<h2><span class="num">6</span>One default you can flip</h2>
+
+<h3>The defect</h3>
+<p>The one library’s compile is not quite reproducible. When one build compiles the one library twice from empty caches, four classes of its range code can come out two ways. In each, one dispatch method is written in one of two forms, chosen by the compiling JVM’s object hashes, which differ from run to run. Both forms call the same code, so programs behave the same. But the bytes differ, so a byte comparison cannot compare these four classes.</p>
+
+<h3>The default</h3>
+<p>Every byte comparison of this batch leaves the four classes out, and each piece’s report names them. The coordinator’s table of the representation work writes it so. For microGPT it changes nothing. It can be undone: once the defect is fixed, a later comparison includes the four.</p>
+
+<h3>The other way</h3>
+<p>Fix the defect first, as a piece before this batch. Its cause is not found, so its size is unknown, and tuple spreading and the frames fix wait for it. If you say nothing, the batch launches on the default.</p>
+
+<div class="sources"><span class="label">References</span>
+<ol type="1">
+<li>Review-queue item 672; gap ledger row R-1484; the four classes are <code>RangeInternals</code>’ <code>CompactFullRange2D</code>, <code>CompactFullRange3D</code>, <code>StridedFullRange2D</code> and <code>StridedFullRange3D</code>, and the dispatch is <code>narrowToRange</code>.</li>
+<li>The batch record, section 3, “The consequential forks”; the frames probe, section 7; the rung table, “How each rung is verified”.</li>
+</ol>
+</div>
+</section>
+
+<section id="s7" class="part">
+<h2><span class="num">7</span>Cost</h2>
+
+<h3>The batch</h3>
+<ul>
+<li>About 6.0M tokens written, 7.3M with the reserve. The range is 5.0M to 9.0M.</li>
+<li>About 9 hours, 11.5 with the reserve.</li>
+<li>Tuple spreading about 1.2M, the largest, part of it a guess. The frames fix and the rename about 0.6M each. The saturating operators about 0.75M. The two moves about 0.65M and 0.7M.</li>
+<li>The fixed roles, the merge, review, gate and commit, about 1.45M. The reserve, for a ruling, a repair and a second gate, about 1.35M.</li>
+<li>The rates come from climb batch 41, whose run wrote 7.0M in 9 hours and a half.</li>
+</ul>
+
+<h3>Around it</h3>
+<ul>
+<li>Before the launch: the fresh reader’s check on Fable, about 0.5M, and the coordinator’s preparation, about 0.3M.</li>
+<li>After the landing: the record’s landing and the post-batch review, 5.4M to 6.4M.</li>
+</ul>
+
+<h3>Against the weekly limit</h3>
+<ul>
+<li>Your reading on the evening of 14 December: 64% of the all-models limit used, 39% of Fable’s.</li>
+<li>From then to the afternoon of 15 December, about 10 to 14 points more: the all-models gauge near 74 to 78%, Fable’s near 57%.</li>
+<li>Launched now, the check and the run take the all-models gauge to about 80 to 88%. With the landing, about 85 to 95%, before the reset on Friday 18 December at 10:00 UTC.</li>
+<li>Launched after the reset, the batch, its check and its landing take about 11 to 17 points of a fresh week.</li>
+<li>Your threshold had been about 40% used at a launch.</li>
+</ul>
+<p>These are the record’s estimates, from one week’s ratio of tokens to points, not readings of the panel. The panel’s reading is yours, and so is when to launch.</p>
+
+<div class="sources"><span class="label">References</span>
+<ol type="1">
+<li>The batch record, section 2, “Cost and time”; section 9, the count of the transcripts by message time.</li>
+<li>The rates: <a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/batch-41-review.md">climb batch 41’s review</a>, sections 7 and 8.</li>
+<li>The threshold: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/BOOT.md">BOOT.md</a>, the batch planner’s standing item.</li>
+</ol>
+</div>
+</section>
+
+<section id="s8" class="part">
+<h2><span class="num">8</span>The go</h2>
+
+<h3>Saying “go”</h3>
+<ol>
+<li>Before the launch, the coordinator has a fresh reader on Fable check the batch record, and fixes what it finds in place. Then it writes the batch’s instructions from the record, checks them, and builds the base with the compact headers on.</li>
+<li>One run of the six pieces, two at a time, each with its worker and its skeptic. The coordinator checks in every 45 minutes, for up to about 11.5 hours.</li>
+<li>The six are merged, and the gate runs the full test pass on the merged tree. If it is green, the batch lands on <code>main</code>.</li>
+<li>After the landing: the record’s landing, the post-batch review, and one run of the stored complex-number program to confirm that no class falls back. That run is not a timing.</li>
+</ol>
+
+<h3>Saying “go after the reset”</h3>
+<p>The same, held until the weekly limit resets on Friday 18 December at 10:00 UTC. The batch, its check and its landing then take about 11 to 17 points of a fresh week.</p>
+
+<h3>What your go accepts</h3>
+<ul>
+<li>The composition: the frames fix and the rename brought forward, and the first two test moves, with the pieces not taken (section 3).</li>
+<li>The four classes that do not compile the same twice, left out of the byte comparison, unless you flip it (section 6).</li>
+<li>The team’s lines that change. The rename changes the team’s lines in one compiled test program and in the team’s unused library api of 2010. The moves move the team’s compiled tests file for file, and rewrite only each test file’s folder line. The second move rewrites the expected failure text of four tests to the one library’s failure.</li>
+<li>The gate’s count by the four tracks’ sum, the coordinator’s change, already made.</li>
+</ul>
+
+<div class="sources"><span class="label">References</span>
+<ol type="1">
+<li>The batch record, section 6, “Before the launch”, “The launch arguments” and “After the landing”; section 2, “Your review list from this record”.</li>
+<li>The fresh reader’s check: the <code>coordinator</code> skill, <code>references/batch.md</code>, “The go”.</li>
+<li>The team’s lines: the batch record, section 3, forks X6 and X9; section 4, S, M1 and M2. The compiled test program is <code>compiler_tests/Compiled17ee.fss</code>, and the api is <code>CompilerLibrary/FortressLibrary.fsi</code>.</li>
+</ol>
+</div>
+</section>
+
+<section id="words" class="part">
+<h2>The words this page uses</h2>
+<dl class="gloss">
+<div><dt>walk</dt><dd>The interpreter.</dd></div>
+<div><dt>compiled path</dt><dd>The other way to run a program. The checker checks its types, the code generator writes JVM class files, and the run time runs them.</dd></div>
+<div><dt>class loader</dt><dd>Part of the run time that makes classes while a program runs, one for each instance of a generic declaration. These are the stamped classes.</dd></div>
+<div><dt>one library</dt><dd>The interpreter’s library, which both paths use after the switch-over.</dd></div>
+<div><dt>prelude</dt><dd>The compiler’s own small library, which the compiled tests still use.</dd></div>
+<div><dt>switch-over</dt><dd>The compiled path’s move onto the one library for good. The prelude is then deleted, its tests kept.</dd></div>
+<div><dt>filler</dt><dd>Steps of the switch-over that ride the representation batches, by your “Agreed.” of 14 December.</dd></div>
+<div><dt>representation program</dt><dd>The work that makes a program’s own value types run as the built-in numbers run, through one table of representations that the code generator and the class loader both read.</dd></div>
+<div><dt>tuple spreading</dt><dd>A tuple-typed parameter that travels as its elements, one JVM parameter each. The design calls its general form, for every value type, the flatten.</dd></div>
+<div><dt>consolidation</dt><dd>A change that makes several copies of one decision in the compiler one place, and changes no behaviour.</dd></div>
+<div><dt>byte comparison</dt><dd>The proof of a consolidation, which the record calls the byte oracle: two builds compile the same programs into empty caches, and every class file is compared.</dd></div>
+<div><dt>stack-map frames</dt><dd>Type notes that a class file carries for the JVM’s verifier, which checks each class as it loads.</dd></div>
+<div><dt>fall-back</dt><dd>At class-file version 50, the JVM’s older verifier, which works the types out itself where the notes are wrong. From version 51 on there is none, and the class does not load.</dd></div>
+<div><dt>saturating, wrapping</dt><dd>Saturating arithmetic stops at the type’s largest or smallest value. Wrapping arithmetic goes round.</dd></div>
+<div><dt>meet</dt><dd>The combination of two comparisons, axis by axis, named <code>SQCAP</code>.</dd></div>
+<div><dt>piece, or rung</dt><dd>One change of a batch, built by a worker and checked by a skeptic.</dd></div>
+<div><dt>run</dt><dd>One launch of the batch workflow. This batch is one run.</dd></div>
+<div><dt>gate</dt><dd>The full test pass on the merged tree before the batch lands.</dd></div>
+<div><dt>tracks</dt><dd>The parts of the fast test suite that run side by side. The compiler track compiles the compiled tests against the prelude, the one library’s track against the one library.</dd></div>
+<div><dt>step 7’s list</dt><dd>The gate’s list of walk test programs that it also compiles and runs, each under a named library.</dd></div>
+<div><dt>expected failure</dt><dd>A test whose name starts with XXX, which passes while its defect stands.</dd></div>
+<div><dt>harvest</dt><dd>The list of the prelude’s designs that the one library lacks, each carried or declined at your word before the prelude is deleted.</dd></div>
+<div><dt>compact object headers</dt><dd>A JVM flag that shrinks each object’s header, on for every Fortress JVM at your word of 15 December. It changes no class file.</dd></div>
+</dl>
+<div class="sources"><span class="label">References</span>
+<ol type="1">
+<li>The batch record, section 2, “The words this record uses”.</li>
+</ol>
+</div>
+</section>
+
+<footer class="colophon">
+<p>Written on 15 December 2026 for your launch decision, from the record of climb batch 42, its sections 2 and 3, at <code>main</code> <code>62978c980a</code>. The record holds the whole plan; this page holds what the decision needs.</p>
+</footer>
+</div>
+
+<script>
+{
+  var mk = function (h, sec, nextOf) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'sel';
+    b.setAttribute('aria-label', 'Select this part to have it read aloud');
+    h.appendChild(b);
+    b.addEventListener('click', function (e) {
+      e.preventDefault();
+      var r = document.createRange();
+      r.setStart(h, 0);
+      var end = nextOf(h);
+      if (end) r.setEndBefore(end); else r.setEnd(sec, sec.childNodes.length);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(r);
+    });
+  };
+  document.querySelectorAll('section.part').forEach(function (sec) {
+    var src = sec.querySelector(':scope > .sources');
+    var h2 = sec.querySelector(':scope > h2');
+    if (h2) mk(h2, sec, function () { return src; });
+    sec.querySelectorAll(':scope > h3').forEach(function (h3) {
+      mk(h3, sec, function (h) {
+        var n = h.nextElementSibling;
+        while (n && n.tagName !== 'H3' && !(n.classList && n.classList.contains('sources'))) n = n.nextElementSibling;
+        return n;
+      });
+    });
+  });
+}
+</script>
