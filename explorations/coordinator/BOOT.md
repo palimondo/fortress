@@ -30,6 +30,10 @@ The yardsticks remeasure landed at his go (`ad66c78074`, `bb29e7053c`, `79c3e2d5
 Owed still:
 - Forward rule to wire when the batch planner next runs (and into batch.md via the skill writer's next pile): each new batch's manifest classifies every rung by phase, and the record-landing workflow appends the landed rungs to rungs.csv.
 
+## In flight, 2026-12-15 afternoon
+
+- An Opus archaeology worker (estimate ~150K written) reads the transcripts of 12-14/15 for every promise the coordinator made that something would be persisted or put to the curator in the clean session, checks each promise's carrier today, and compares against the confirmed gap: the prelude harvest's undecided designs (harvest report section 1.2) have no review-queue items, against the rule that a question's home is its item. Report: `process-engineering/boot-gap-2026-12-15.md`. When it lands: open the review-queue items its fixes name (the harvest's undecided designs at least), amend this note's agenda, and tell the curator the trace.
+
 ## The morning agenda: the parts that need him, in order
 
 1. **The verifier discussion**, from the dossier's three questions, now grounded by the frames probe. Put as asks, one at a time:
