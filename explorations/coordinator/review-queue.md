@@ -9,7 +9,7 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
 - Before the checker rung that takes R-1348 and R-834: 1.
 - Before the checker rung that takes R-1432: 1.
 - Before the rung that takes R-1469's repair or P-186's dynamic grain: 1.
-- Before the switch-over: 5.
+- Before the names rung: 5.
 - Before the prelude's deletion rung: 7.
 - Q-walk, after the switch-over: 1.
 - Before microGPT compiles: 6.
@@ -31,7 +31,7 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
 **Before the rung that takes R-1469's repair or P-186's dynamic grain** (PLAN, "Off the path, parked", "Climb batch 41, listed for his review", and phase 6, the library's own splits).
 - **660.** Fork R1: whether walk's random draws equal the compiled path's: (a) each path schedule-free on its own fork tree, (b) both on the specification's implicit threads, or (c) walk on the compiled path's tree; and whether a program's draws may depend on the grain knob's value. Default: (a), as landed by climb batch 41's rung P; for the knob, no default on record, and as landed the draws depend on it.
 
-**Before the switch-over** (PLAN, phase 4: the names batch, which moves the compiled path onto the one library, and its line "His answers needed before the switch-over").
+**Before the names rung** (PLAN, phase 4, step 4: the names batch, which moves the compiled path onto the one library, and its line "His answers needed before the switch-over").
 - **21.** `NN32` into `RR64` against answer 8: the way to build P-75's coercion if it stays; one question with item 281. Default: not built.
 - **30.** Way 4a, by which the checker reads a size known only at run time as fixed for one call, under his decision on sizes. Default: way 4a, as built.
 - **35.** A call above a sized declaration's domain (R-446): refused at the call, at the declaration, or a Fortress run-time error. No default.
@@ -345,21 +345,21 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
    - The other way: R-1484 fixed first, so that F1477a's check compares every class.
    - Its cost: Under the exclusion, nothing now, and four classes go unchecked by the oracle. Under the fix first, one rung before F1477a.
    - Home: `reviews/verifier-class-version-dossier-2026-12-14.md`, "Questions for the curator"; `perf-probes/frames-probe/REPORT.md`, "Questions for the curator" and section 6; F-534, F-536, F-537; R-1477, R-1484; `representation-design/00-rungs.md`, row F1477; the boot note's agenda; `coordinator/process-engineering/boot-gap-2026-12-15.md`, section 3; F-354
-   - Needed by: the verifier discussion now on the boot note's agenda, and rung F1477 (`representation-design/00-rungs.md`, its row, placed in B2).
+   - Needed by: K1's byte-oracle check, batch B0 (`representation-design/00-rungs.md`, "Batch B0" and row K1), the first byte check on the one library, not only rung F1477.
 
 673. **Do compiled runs and measurements turn on compact object headers?** JDK 28 turns `-XX:+UseCompactObjectHeaders` on by default; on JDK 25 it is a product flag, off. On JDK 25 it cuts the compiled boxed stored `CC64` benchmark's p10 from 92.3 to 73.0 ms and about a fifth of its bytes, so every compiled baseline moves with the setting (F-534). The choice was queued for the clean session at 14:09 UTC on 2026-12-14 and rides the verifier discussion; his rule of 16:40 UTC that day puts any benchmarking method before him before it runs. Opened 2026-12-15 at the boot-gap fixes.
    - Landed: the flag off, as JDK 25 has it; earlier compiled timings ran with it off. Default, the coordinator's: name the flag in every timing now; adopt it and take the baselines again at the first batch's measurement rung, under a method that he approves there.
    - The other way: turn it on now and take every baseline again; or keep it off until JDK 28.
    - Its cost: Under the default, a flag named in each timing now, and one set of baselines taken again at the measurement rung. Turned on now, every baseline taken again before the representation batches. Kept off, the measurements stay away from the JVM's coming default.
    - Home: F-534; `perf-probes/valhalla-ea/REPORT.md`, "4.4 Allocation and time against the unconverted program"; the boot note's agenda; `coordinator/process-engineering/boot-gap-2026-12-15.md`, section 2.3, case 22
-   - Needed by: the verifier discussion now on the boot note's agenda; under the default, the first measurement rung of the representation batches.
+   - Needed by: the benchmark suite's design batch, deferred to a later batch of its own at his word of ~16:4x UTC 2026-12-15 (the boot note); B0 and B1 hold no measurement rung.
 
 676. **Is the criterion that `CC64` "runs as the native types run" met when the `CC64` form's time is within the rounds' spread of a twin that holds two `RR64`s (the rung table's A3)?** P-192 requires that the work succeed when `CC64` runs as the native types run, measured beside microGPT in two forms. Document 1 (section 7.4, Q9) makes it operational: each stress program beside a twin that carries the complex number as two `RR64` variables, the criterion holding where the `CC64` form's time is within the rounds' spread of its twin's and its orbit loop allocates no more. The consistency review's A3 calls that a reading of his acceptance criterion, which he confirms before a rung measures against it; the stored twin is the planar layout, so under the recommended interleaved layout a layout effect alone can fail it, and a switch to planar on a measurement is his (`reviews/representation-design-review-2026-12-13.md`, A3). Opened 2026-12-15 at the boot-gap fixes.
    - Landed: the twin criterion as document 1 states it, not confirmed by him; the confirmation rides the first measurement rung's brief, each counter and its twin in a JVM of their own (the boot note).
    - The other way: another reading of P-192's criterion, such as a twin with the same layout as the store.
    - Its cost: Under the reading as written, nothing now. Another reading changes the stress programs' twins before the first measurement.
    - Home: `representation-design/00-rungs.md`, rows C2b and L4b; `representation-design/01-table-and-codegen.md`, section 7.4; `reviews/representation-design-review-2026-12-13.md`, A3; POSITIONS P-192; the boot note, "Standing items"
-   - Needed by: the first rung that measures the stress programs against their twins; in the rung table, C2b (batch B3) and L4b await it.
+   - Needed by: rung C2a's brief (batch B2; `representation-design/00-rungs.md`, row C2a).
 
 ### How batches run (2)
 
