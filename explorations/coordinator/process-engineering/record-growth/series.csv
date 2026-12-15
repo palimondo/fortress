@@ -6353,3 +6353,9 @@ seq,utc,commit,ledger_rows,ledger_chars,facts_chars,positions_chars,index_chars,
 6351,2026-12-15 06:35:35Z,ce12bd0d1,1483,1065941,696393,139610,470116,1068951,696623,139679,470240,,"Revival page: the state file embeds every rung and drops its notes, at the curator's word"
 6352,2026-12-15 06:36:15Z,fa7f999b0,1483,1065941,696393,139610,470116,1068951,696623,139679,470240,,Boot note: the state file's lean-up landed
 6353,2026-12-15 07:00:42Z,94f22410f,1483,1065941,696393,139610,470116,1068951,696623,139679,470240,,Boot note: the yardsticks remeasure in flight at his go
+6354,2026-12-15 07:06:34Z,ad66c7807,1483,1065941,696393,139610,470488,1068951,696623,139679,470612,,"Yardsticks re-measured once: Java, NumPy, pure Python, compiled C4 and C5 in one session"
+6355,2026-12-15 07:06:34Z,bb29e7053,1483,1065941,696781,139610,470488,1068951,697011,139679,470612,,"FACTS: F-355's one-session comparison re-run once, pure Python's figure not reproduced"
+6356,2026-12-15 07:06:34Z,79c3e2d5c,1483,1065941,696781,139610,470488,1068951,697011,139679,470612,,"Revival page: the state file embeds yardsticks.csv as ""yardsticks""; state file regenerated for climb batch 41"
+6357,2026-12-15 07:07:23Z,81a8a1d1a,1483,1065941,696781,139610,470488,1068951,697011,139679,470612,,"Boot note: the yardsticks remeasure landed, nothing in flight"
+6358,2026-12-15 08:23:11Z,431aee286,1483,1065941,696781,139610,470488,1068951,697011,139679,470612,,"Boot note: the APL rerun in flight, the Python twin offered"
+6359,2026-12-15 08:26:57Z,f0e13a93b,1483,1065941,696781,139610,470488,1068951,697011,139679,470612,,"Yardsticks: dzaima/APL's flat microGPT step measured once, 15.05 ms against November's 12.98"

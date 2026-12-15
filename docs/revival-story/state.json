@@ -289,6 +289,7 @@
     {"program": "java", "step_ms": 0.116, "positions": 16},
     {"program": "numpy", "step_ms": 0.205, "positions": 16},
     {"program": "python", "step_ms": 222.0, "positions": 7.27},
+    {"program": "apl_flat", "step_ms": 15.05, "positions": 16},
     {"program": "fortress_c4", "step_ms": 11.8, "positions": 16},
     {"program": "fortress_c5", "step_ms": 11.02, "positions": 16}
   ]
