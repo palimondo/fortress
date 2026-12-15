@@ -64,7 +64,7 @@ PLAN_FIRST = 'batch 5'
 PHASE_TABLE = {'1': ['batch 5'], '2': ['batch 6', 'batch 6b'], '2b': ['batch 6.5', 'batch 6.5b']}
 PHASE_3_RANGE = ('batch 7', 'batch 22c')   # every per-batch.csv row from the first to the second, but those above
 RUNGS_HEADER = ['batch', 'landing_commit', 'landing_utc', 'rung', 'phase', 'label']
-RUNG_PHASES = {'1', '2', '2b', '3', '4', '5', '6', 'process'}
+RUNG_PHASES = {'0', '1', '2', '2b', '3', '4', '5', '6', 'process'}   # 0: a rung that predates the plan of 2026-09-26
 
 
 class Stop(Exception):
@@ -303,7 +303,9 @@ def phase_counts(v):
     rows and the landed-form lines landed no later than this landing; each has the phase it was planned under (the fixed
     table for phases 1 to 3, the landed-form line from phase 4 on).  Where rungs.csv covers every batch of the plan to
     this landing, a batch counts to each phase that one of its rungs is in, and a phase's rungs are its rows there;
-    otherwise every phase's rungs are null and each batch counts to the phase it was planned under."""
+    otherwise every phase's rungs are null and each batch counts to the phase it was planned under.  The batches before
+    the plan, and their rungs, count to no phase: a rung of phase 0 predates the plan.  Returns the counts, the batches
+    and the rungs before the plan, and the notes."""
     cutoff = datetime.strptime(v['landed_at'], '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=timezone.utc)
     rows = [r for r in csv.DictReader(open(PER_BATCH, encoding='utf-8'))]
     if not rows or list(rows[0])[:3] != ['batch', 'landing_commit', 'landing_utc']:
@@ -351,7 +353,7 @@ def phase_counts(v):
     if not os.path.exists(RUNGS):
         notes.append('rungs.csv is not in record-growth/ yet: every phase\'s rungs are null, and each batch counts to the '
                      'phase it was planned under, so phases 5 and 6 count none of the batches of phase 4 that carried their rungs.')
-        return counts, sum(1 for _, _, ph in batches if ph is None), notes
+        return counts, sum(1 for _, _, ph in batches if ph is None), None, notes
     with open(RUNGS, encoding='utf-8') as f:
         reader = csv.reader(f)
         header = next(reader, None)
@@ -367,27 +369,30 @@ def phase_counts(v):
             stop('%s: the landing commit %s of %s matches %d batches' % (rel(RUNGS), r['landing_commit'], r['batch'], len(match)))
         if match:
             by_batch.setdefault(match[0], []).append(r['phase'])
-    missing = [b for b, _, _ in plan_batches if b not in by_batch]
+    missing = [b for b, _, _ in batches if b not in by_batch]
     if missing:
-        notes.append('rungs.csv does not cover %d batch%s of the plan to this landing (%s): every phase\'s rungs are null, and each '
+        notes.append('rungs.csv does not cover %d batch%s to this landing (%s): every rung count is null, and each '
                      'batch counts to the phase it was planned under.' % (len(missing), '' if len(missing) == 1 else 'es',
                                                                          ', '.join(missing[:5]) + (', ...' if len(missing) > 5 else '')))
-        return counts, sum(1 for _, _, ph in batches if ph is None), notes
+        return counts, sum(1 for _, _, ph in batches if ph is None), None, notes
+    early = [b for b, _, _ in plan_batches if '0' in by_batch[b]]
+    if early:
+        stop('%s gives the phase 0, before the plan, to a rung of %s, which landed under the plan' % (rel(RUNGS), ', '.join(early)))
     for p in numbered:
         counts[p]['batches'] = sum(1 for b, _, _ in plan_batches if any(fold(x) == p for x in by_batch[b] if x != 'process'))
         counts[p]['rungs'] = sum(1 for b, _, _ in plan_batches for x in by_batch[b] if x != 'process' and fold(x) == p)
     before = [b for b, _, ph in batches if ph is None]
     notes.append('Batches and rungs from rungs.csv: a batch counts to each phase that one of its rungs is in, so with the '
-                 'interleaving one batch can count to several phases; a rung of the phase "process" counts to none. The %d '
-                 'batches before the plan count to no phase, nor do their %d rungs, which rungs.csv classifies too.'
-                 % (len(before), sum(len(by_batch.get(b, [])) for b in before)))
-    return counts, len(before), notes
+                 'interleaving one batch can count to several phases; a rung of the phase "process" counts to none. The batches '
+                 'before the plan and their rungs count to no phase: they are batches_before_plan and rungs_before_plan, and a '
+                 'rung of phase 0 predates the plan.')
+    return counts, len(before), sum(len(by_batch[b]) for b in before), notes
 
 
 def state(v):
     """The state file: the schema of the widget session's handover, Proposal A (fortress-widget-handover-2026-12-15.md),
     with "rungs" beside each phase's "batches" and the notes that say why a value is null or how it is counted."""
-    counts, before, notes = phase_counts(v)
+    counts, before, rungs_before, notes = phase_counts(v)
     phases = []
     for p in sorted(counts, key=int):
         s = v['states'][p]
@@ -401,6 +406,7 @@ def state(v):
         'commit': v['commit'][:9],
         'phases': phases,
         'batches_before_plan': before,
+        'rungs_before_plan': rungs_before,
         'checker_count': v['count'],
         'distance': v['distance'],
         'bindings': {'both': v['bindings'], 'of': v['bindings_of']},

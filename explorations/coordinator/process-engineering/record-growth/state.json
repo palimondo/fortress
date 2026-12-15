@@ -12,6 +12,7 @@
     {"n": 6, "name": "microGPT fast", "status": "active", "batches": 3, "rungs": 5}
   ],
   "batches_before_plan": 7,
+  "rungs_before_plan": 27,
   "checker_count": 0,
   "distance": 0,
   "bindings": {"both": 377, "of": 405},
@@ -21,6 +22,6 @@
   "next": null,
   "notes": [
     "Phase 2 counts phase 2b, the repair batch (batches 6.5 and 6.5b), with its own.",
-    "Batches and rungs from rungs.csv: a batch counts to each phase that one of its rungs is in, so with the interleaving one batch can count to several phases; a rung of the phase \"process\" counts to none. The 7 batches before the plan count to no phase, nor do their 27 rungs, which rungs.csv classifies too."
+    "Batches and rungs from rungs.csv: a batch counts to each phase that one of its rungs is in, so with the interleaving one batch can count to several phases; a rung of the phase \"process\" counts to none. The batches before the plan and their rungs count to no phase: they are batches_before_plan and rungs_before_plan, and a rung of phase 0 predates the plan."
   ]
 }
