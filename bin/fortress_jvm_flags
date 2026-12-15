@@ -1,0 +1,4 @@
+# The JVM options of every Fortress JVM, one or more to a line; lines that start with # are comments.
+# Read by bin/fortress and bin/run, before JAVA_FLAGS, so that JAVA_FLAGS can override them,
+# and by build.xml's test JVMs.
+-XX:+UseCompactObjectHeaders

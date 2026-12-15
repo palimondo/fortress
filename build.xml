@@ -38,6 +38,15 @@ maintain proper indentation.
   <property name="interpreter.prefix" value="com.sun.fortress.interpreter"/>
   <property name="blahblahblah" value="com/sun/fortress"/>
   <property name="bigStack" value="-Xss32m"/>
+  <!-- The JVM options of every Fortress JVM, which bin/fortress and bin/run
+       read too; each test JVM below takes them as a jvmarg line. -->
+  <loadfile property="fortressJvmFlags" srcFile="${basedir}/bin/fortress_jvm_flags">
+    <filterchain>
+      <striplinecomments><comment value="#"/></striplinecomments>
+      <prefixlines prefix=" "/>
+      <striplinebreaks/>
+    </filterchain>
+  </loadfile>
 
   <!-- Directories in the ${PF} directory -->
   <property name="cache0" location="default_repository/caches"/>
@@ -1099,6 +1108,7 @@ testOtherCompiler, testCruiseControl
            failureProperty="tests.failed">
       <classpath refid="compile.classpath"/>
       <jvmarg value="-Djava.io.tmpdir=${PF}/test-tmp" />
+      <jvmarg line="${fortressJvmFlags}" />
       <jvmarg value="${bigStack}" />
       <formatter type="plain" usefile="false"/>
       <syspropertyset>
@@ -1258,6 +1268,7 @@ testOtherCompiler, testCruiseControl
         <env key="JAVA_FLAGS"
              value="-Xmx4g -Xss64m -Djava.io.tmpdir=${basedir}/${PF}/test-tmp"/>
         <jvmarg value="-Djava.io.tmpdir=${PF}/test-tmp" />
+        <jvmarg line="${fortressJvmFlags}" />
         <jvmarg value="${bigStack}" />
         <formatter type="plain" usefile="true"/>
         <batchtest fork="true" todir="${test.results}/fast-@{id}">
@@ -1330,6 +1341,7 @@ testOtherCompiler, testCruiseControl
            failureProperty="tests.failed">
       <classpath refid="compile.classpath"/>
       <jvmarg value="-Djava.io.tmpdir=${PF}/test-tmp" />
+      <jvmarg line="${fortressJvmFlags}" />
       <formatter type="plain" usefile="true"/>
       <batchtest fork="true" todir="${test.results}">
         <fileset dir="${build}">
@@ -1367,6 +1379,7 @@ testOtherCompiler, testCruiseControl
            failureProperty="tests.failed">
       <classpath refid="compile.classpath"/>
       <jvmarg value="-Djava.io.tmpdir=${PF}/test-tmp" />
+      <jvmarg line="${fortressJvmFlags}" />
       <formatter type="plain" usefile="true"/>
       <batchtest fork="true" todir="${junit.dir}">
         <formatter type="brief" usefile="false" />
@@ -1403,6 +1416,7 @@ testOtherCompiler, testCruiseControl
            failureProperty="tests.failed">
       <classpath refid="compile.classpath"/>
       <jvmarg value="-Djava.io.tmpdir=${PF}/test-tmp" />
+      <jvmarg line="${fortressJvmFlags}" />
       <formatter type="plain" usefile="true"/>
       <batchtest fork="true" todir="${junit.dir}">
         <formatter type="brief" usefile="false" />
@@ -1445,6 +1459,7 @@ testOtherCompiler, testCruiseControl
            failureProperty="tests.failed">
       <classpath refid="compile.classpath"/>
       <jvmarg value="-Djava.io.tmpdir=${PF}/test-tmp" />
+      <jvmarg line="${fortressJvmFlags}" />
       <formatter type="brief" usefile="true"/>
       <batchtest fork="true" todir="${test.results}">
         <fileset dir="${build}">
@@ -1470,6 +1485,7 @@ testOtherCompiler, testCruiseControl
            failureProperty="tests.failed">
       <classpath refid="compile.classpath"/>
       <jvmarg value="-Djava.io.tmpdir=${PF}/test-tmp" />
+      <jvmarg line="${fortressJvmFlags}" />
       <formatter type="plain" usefile="true"/>
       <batchtest fork="true" todir="${test.results}">
         <fileset dir="${build}">
@@ -1509,6 +1525,7 @@ testOtherCompiler, testCruiseControl
         <env key="FORTRESS_CACHES" value="${test.caches}/system-@{id}"/>
         <env key="FORTRESS_THREADS" value="4"/>
         <jvmarg value="-Djava.io.tmpdir=${PF}/test-tmp" />
+        <jvmarg line="${fortressJvmFlags}" />
         <jvmarg value="${bigStack}" />
         <formatter type="plain" usefile="true"/>
         <batchtest fork="true" todir="${test.results}/system-@{id}">
@@ -1549,6 +1566,7 @@ testOtherCompiler, testCruiseControl
            failureProperty="tests.failed">
       <classpath refid="compile.classpath"/>
       <jvmarg value="-Djava.io.tmpdir=${PF}/test-tmp" />
+      <jvmarg line="${fortressJvmFlags}" />
       <formatter type="plain" usefile="true"/>
       <batchtest fork="true" todir="${test.results}">
         <fileset dir="${build}">
@@ -1572,6 +1590,7 @@ testOtherCompiler, testCruiseControl
            failureProperty="tests.failed">
       <classpath refid="compile.classpath"/>
       <jvmarg value="-Djava.io.tmpdir=${PF}/test-tmp" />
+      <jvmarg line="${fortressJvmFlags}" />
       <formatter type="plain" usefile="true"/>
       <batchtest fork="true" todir="${test.results}">
         <fileset dir="${build}">
@@ -1597,6 +1616,7 @@ testOtherCompiler, testCruiseControl
            failureProperty="tests.failed">
       <classpath refid="compile.classpath"/>
       <jvmarg value="-Djava.io.tmpdir=${PF}/test-tmp" />
+      <jvmarg line="${fortressJvmFlags}" />
       <formatter type="plain" usefile="true"/>
       <batchtest fork="true" todir="${test.results}">
         <fileset dir="${build}">
@@ -1623,6 +1643,7 @@ testOtherCompiler, testCruiseControl
            failureProperty="tests.failed">
       <classpath refid="compile.classpath"/>
       <jvmarg value="-Djava.io.tmpdir=${PF}/test-tmp" />
+      <jvmarg line="${fortressJvmFlags}" />
       <jvmarg value="${bigStack}" />
       <formatter type="brief" usefile="true"/>
       <batchtest fork="true" todir="${test.results}">
