@@ -6348,3 +6348,5 @@ seq,utc,commit,ledger_rows,ledger_chars,facts_chars,positions_chars,index_chars,
 6346,2026-12-15 06:30:06Z,00b310f1d,1483,1065941,696393,139610,469573,1068951,696623,139679,469697,,"Held list: the letter-over-sense instance of 2026-12-15, for analysis"
 6347,2026-12-15 06:30:10Z,f55fd7e85,1483,1065941,696393,139610,470116,1068951,696623,139679,470240,,"rungs.csv: the seven pre-plan landings in phase 0, at the curator's answer"
 6348,2026-12-15 06:30:51Z,98d29f179,1483,1065941,696393,139610,470116,1068951,696623,139679,470240,,"Rungs classification: the bucket-0 reasons attributed to the coordinator, not the curator"
+6349,2026-12-15 06:31:31Z,ee87f1150,1483,1065941,696393,139610,470116,1068951,696623,139679,470240,,"Revival page: rungs of phase 0 before the plan, rungs_before_plan in the state file; the page's lens review"
+6350,2026-12-15 06:34:37Z,3299e1862,1483,1065941,696393,139610,470116,1068951,696623,139679,470240,,"Boot note: the morning's landings, the state-file lean-up in flight"

@@ -27,7 +27,7 @@ GitHub Pages serves the repository's `docs/` folder from `main`, at https://pali
 
 ## The state file
 
-`record-growth/state.json`, copied to `docs/revival-story/state.json`: the block's values as JSON, in the schema of the widget session's handover, its Proposal A (`process-engineering/fortress-widget-handover-2026-12-15.md`), with `"rungs"` beside each phase's `"batches"` and a list `"notes"`. One key a line, each phase and each note on a line of its own; a value that is not known is `null`, and its key stays. For climb batch 41:
+`record-growth/state.json`, copied to `docs/revival-story/state.json`: the block's values as JSON, in the schema of the widget session's handover, its Proposal A (`process-engineering/fortress-widget-handover-2026-12-15.md`), with `"rungs"` beside each phase's `"batches"`, `"rungs_before_plan"` beside `"batches_before_plan"`, and an array `"rungs"` of every landed rung. One key a line, each phase and each rung on a line of its own; a value that is not known is `null`, and its key stays. For climb batch 41:
 
 ```json
 {
@@ -49,16 +49,21 @@ GitHub Pages serves the repository's `docs/` folder from `main`, at https://pali
   "tests": {"run": 4391, "failed": 0},
   "step_ms": {"c4": 10.81, "c5": 10.05, "java": 0.113, "facts": ["F-508", "F-355"]},
   "next": null,
-  "notes": ["Phase 2 counts phase 2b, the repair batch (batches 6.5 and 6.5b), with its own.", "..."]
+  "rungs": [
+    {"batch": "ladder climb", "rung": "1", "phase": "0", "label": "Equality in the compiler prelude"},
+    ...
+    {"batch": "batch 41", "rung": "T", "phase": "6", "label": "arms run in line"}
+  ]
 }
 ```
 
 - `phases`: one entry for each phase from 1 to the highest `### Phase N.` heading; phase 2b, the repair batch, folds into phase 2, and its state must be phase 2's. `name` and `status` are PLAN's bullet "States.", the name with its first letter capitalized unless it starts with `microGPT`; `status` is `done`, `active` or `open`, and more than one phase can be `active`.
-- `batches` and `rungs`: the batches of the plan are the rows of `per-batch.csv` that landed no later than this landing, and each landed-form line that it lacks yet. The 7 rows before climb batch 5, the landings before the plan's approval of 2026-09-26, are the batches before the plan, `batches_before_plan`, and their rungs `rungs_before_plan`: they belong to no phase. Where `rungs.csv` (below) holds a rung of every batch to this landing, a batch counts to each phase that one of its rungs is in, so with the interleaving one batch can count to several phases, and a phase's `rungs` are its rows there; a rung of the phase `process` counts to none, and a rung of the phase `0` predates the plan and belongs to no phase's tower. Where `rungs.csv` is missing, or lacks a batch, every rung count is `null`, `rungs_before_plan` too, each batch counts to the phase that it was planned under, and a note says so: phase 1 batch 5; phase 2 batches 6, 6b, 6.5 and 6.5b; phase 3 every row of `per-batch.csv` from batch 7 to batch 22c but those; from climb batch 23 on, the phase of the batch's line in the landed form. The script's table `PHASE_TABLE` and `PHASE_3_RANGE` holds the first three, from PLAN's paragraphs of phases 1 to 3, since no line in the landed form names them.
+- `batches` and `rungs`: the batches of the plan are the rows of `per-batch.csv` that landed no later than this landing, and each landed-form line that it lacks yet. The 7 rows before climb batch 5, the landings before the plan's approval of 2026-09-26, are the batches before the plan, `batches_before_plan`, and their rungs `rungs_before_plan`: they belong to no phase. Where `rungs.csv` (below) holds a rung of every batch to this landing, a batch counts to each phase that one of its rungs is in, so with the interleaving one batch can count to several phases, and a phase's `rungs` are its rows there; a rung of the phase `process` counts to none, and a rung of the phase `0` predates the plan and belongs to no phase's tower. Where `rungs.csv` is missing, or lacks a batch, every rung count is `null`, `rungs_before_plan` too, and each batch counts to the phase that it was planned under, so phases 5 and 6, under which no batch was planned, count none of the batches of phase 4 that carried their rungs: phase 1 batch 5; phase 2 batches 6, 6b, 6.5 and 6.5b; phase 3 every row of `per-batch.csv` from batch 7 to batch 22c but those; from climb batch 23 on, the phase of the batch's line in the landed form. The script's table `PHASE_TABLE` and `PHASE_3_RANGE` holds the first three, from PLAN's paragraphs of phases 1 to 3, since no line in the landed form names them.
 - `microgpt.walk` and `microgpt.compiled`: the programs that pass, of those that ran, by the gate summary's `# microgpt-walk` and `# microgpt-compiled` lines.
 - `tests`: the gate summary's table of suites, its tests summed in `run`, its failures and errors in `failed`.
 - `step_ms`: PLAN's bullet "Speed.", with the facts that it cites.
 - `next`: the planned batch that the bullet Next names, or `null` where no batch is planned.
+- `rungs`: every row of `rungs.csv`, in its order, as `{"batch", "rung", "phase", "label"}`: the batch as `per-batch.csv` names it, by which a reader joins the landing's time; the rung's name; its phase as a string, since the values include `0`, `2b` and `process`; and its brief label. The file's landing commit and time are left out. Where `rungs.csv` is missing, the array is empty.
 
 `rungs.csv`, written by the rung classification (`record-growth/rungs-classification.md`), has the header `batch,landing_commit,landing_utc,rung,phase,label`, one row for each landed rung, its phase one of `0`, `1`, `2`, `2b`, `3`, `4`, `5`, `6` and `process`, where `0` is a rung of a landing before the plan. The script joins a rung to its batch by the landing commit, and counts a rung of a batch before the plan to `rungs_before_plan` whatever its phase cell holds. A header that is not that one, a phase that is not one of those, or the phase `0` on a batch of the plan stops the script; the file's absence, or a landing it does not cover yet, does not.
 
