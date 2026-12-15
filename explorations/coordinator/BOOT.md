@@ -40,6 +40,8 @@ The boot-gap report landed (`0db8885d9f`, `process-engineering/boot-gap-2026-12-
 
 At his word of ~16:1x UTC: before the next batch is planned and launched, every open decision, ask and promise to him is surfaced and ordered, the launch-gating ones first; he answers those, then the planner runs. An Opus worker (estimate ~150K written) builds the verified inventory from the boot note, the held list, the review queue, PLAN, the rung table and the boot-gap report, and proposes the order: `process-engineering/pre-launch-inventory-2026-12-15.md`. When it lands: the coordinator checks its order, then puts the asks to him one at a time, his principles review first (his gate of ~07:5x UTC 12-14); the planner runs only after the gating asks are answered, at his word.
 
+**His direction of ~16:4x UTC 12-15:** the benchmark suite is not planned now; it needs a lot more time, with probes and prototyping of a good system, so it comes later, as a batch of its own. The next batch is loaded to the brim. The coordinator's reading, not his words: the measurement-dependent asks (item 673 compact headers, item 676 the twin test, each measurement rung's timing method) defer to the suite's work; the coming batches land rungs proved by tests and the byte oracle, and the gains are measured once the suite exists; the brim is filler that shares no declaration with the batch's rows, such as the switch-over's mechanical test-move rungs, R-797, the P-189 rename and the monitor unwiring.
+
 ## The morning agenda: the parts that need him, in order
 
 1. **The verifier discussion**, from the dossier's three questions, now grounded by the frames probe. Put as asks, one at a time:
