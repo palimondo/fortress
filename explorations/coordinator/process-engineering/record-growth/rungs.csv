@@ -1,0 +1,264 @@
+batch,landing_commit,landing_utc,rung,phase,label
+ladder climb,266e437a5,2026-09-17 14:38:04Z,1,5,Equality in the compiler prelude
+ladder climb,266e437a5,2026-09-17 14:38:04Z,2,5,HasRank in the compiler prelude
+ladder climb,266e437a5,2026-09-17 14:38:04Z,3,5,mutable top-level variables compiled
+ladder climb,266e437a5,2026-09-17 14:38:04Z,4,5,comparing assert forms in the prelude
+ladder climb,266e437a5,2026-09-17 14:38:04Z,5,5,line concatenation on String
+ladder climb,266e437a5,2026-09-17 14:38:04Z,6,5,IntLiteral comparisons in the prelude
+ladder climb,266e437a5,2026-09-17 14:38:04Z,7,5,IntLiteral arithmetic in the prelude
+ladder climb,266e437a5,2026-09-17 14:38:04Z,8,5,BIG + in the prelude
+repair batch,ec68f731b,2026-09-19 03:20:02Z,R1,5,top-level variable inside a transaction
+repair batch,ec68f731b,2026-09-19 03:20:02Z,R2,5,integer literal of 32 or 64 bits compiled
+batch 1,261fedd71,2026-09-19 11:33:30Z,F,5,RR64 functional methods in the prelude
+batch 1,261fedd71,2026-09-19 11:33:30Z,M,5,Maybe and Just and Nothing in the prelude
+batch 1,261fedd71,2026-09-19 11:33:30Z,N,5,named integral operators in the prelude
+batch 1,261fedd71,2026-09-19 11:33:30Z,T,5,recordTime and printTime in the prelude
+batch 2,28f3f308a,2026-09-20 10:43:10Z,X,5,exported top-level variable links
+batch 2,28f3f308a,2026-09-20 10:43:10Z,W,5,widen and narrow and signed conversions
+batch 2,28f3f308a,2026-09-20 10:43:10Z,B,5,TryAtomicFailure in the prelude
+batch 3,99c4715ac,2026-09-23 04:36:13Z,L,3,library api defects under the checker
+batch 3,99c4715ac,2026-09-23 04:36:13Z,C,3,four library comments
+batch 3,99c4715ac,2026-09-23 04:36:13Z,R,2,round on a float half to even
+batch 3,99c4715ac,2026-09-23 04:36:13Z,S,4,default rendering of a compiled object
+batch 3,99c4715ac,2026-09-23 04:36:13Z,M,3,checker memo for parents and excludes
+batch 3.5,666a24d06,2026-09-24 04:49:01Z,B,2,integer semantics on the compiled path
+batch 3.5,666a24d06,2026-09-24 04:49:01Z,I,2,integer semantics in walk
+batch 4,cb5bd2dd5,2026-09-26 07:02:38Z,N,1,size parameters in the compiled checker
+batch 4,cb5bd2dd5,2026-09-26 07:02:38Z,K,2,shift count of any integer type
+batch 4,cb5bd2dd5,2026-09-26 07:02:38Z,C,2,coercion at dispatch in walk
+batch 5,ebc134652,2026-09-26 17:54:37Z,Z,1,sizes at run time
+batch 5,ebc134652,2026-09-26 17:54:37Z,S,1,specification for route A
+batch 5,ebc134652,2026-09-26 17:54:37Z,D,1,wrapping operators
+batch 6,6d4179307,2026-09-27 07:52:01Z,F,2,flat number tower
+batch 6,6d4179307,2026-09-27 07:52:01Z,T,2,number chapters of the specification
+batch 6,6d4179307,2026-09-27 07:52:01Z,R,1,unknown size in an overload set
+batch 6b,66c5fc7c8,2026-09-27 14:38:08Z,O,2,natives raise IntegerOverflow
+batch 7,deadeba01,2026-09-28 04:04:09Z,B,3,written bounds and MIN and MAX
+batch 7,deadeba01,2026-09-28 04:04:09Z,H,3,exclusion errors the flattening left
+batch 7,deadeba01,2026-09-28 04:04:09Z,A,3,fill renamed tabulate
+batch 7R,65f1e40ca,2026-09-28 11:57:37Z,J,3,ranges over ZZ32
+batch 7R,65f1e40ca,2026-09-28 11:57:37Z,U,3,ranges in the specification
+batch 7C,cd9305c2d,2026-09-28 16:48:12Z,Y,3,comprises reading in the checker
+batch 7C,cd9305c2d,2026-09-28 16:48:12Z,X,3,comprises reading in the specification
+batch 6.5,d9c62446e,2026-09-28 22:12:44Z,G,2b,generics at run time compiled
+batch 6.5,d9c62446e,2026-09-28 22:12:44Z,P,2b,integer rules text and owed tests
+batch N,3fb0cd8c1,2026-09-29 09:44:08Z,I,3,inference with coercion in the checker
+batch N,3fb0cd8c1,2026-09-29 09:44:08Z,K,3,inference with coercion in walk
+batch N,3fb0cd8c1,2026-09-29 09:44:08Z,T,3,type inference chapter
+batch N,3fb0cd8c1,2026-09-29 09:44:08Z,M,3,MIN and MAX and MINMAX per integer type
+batch 6.5b,e3214cbf1,2026-09-29 17:34:08Z,V,2b,RR32 a sibling of RR64
+batch 6.5b,e3214cbf1,2026-09-29 17:34:08Z,E,2b,value beyond its type's range
+batch 7b,b0eb41516,2026-09-30 08:08:59Z,C,3,return type rule and positional rule
+batch 7b,b0eb41516,2026-09-30 08:08:59Z,S,3,overloading chapters
+batch 7b,b0eb41516,2026-09-30 08:08:59Z,W,3,walk's choice of declaration
+batch 7b,b0eb41516,2026-09-30 08:08:59Z,L,3,overload families
+batch 8,6416d216f,2026-10-02 20:29:58Z,I,3,checker instance rule and attempt order
+batch 8,6416d216f,2026-10-02 20:29:58Z,Q,3,numeral type in the library
+batch 8,6416d216f,2026-10-02 20:29:58Z,O,3,overloading checker repairs
+batch 8,6416d216f,2026-10-02 20:29:58Z,M,3,Meet Rule library devices
+batch 9,cec70988b,2026-10-03 03:21:03Z,W,3,walk instances of static parameters
+batch 9,cec70988b,2026-10-03 03:21:03Z,K,3,walk load check and harness key
+batch 9,cec70988b,2026-10-03 03:21:03Z,R,3,range meets and declared types
+batch 9,cec70988b,2026-10-03 03:21:03Z,S,3,String slips
+batch 10,ec718967a,2026-10-03 10:58:18Z,N,3,number and order and List slips
+batch 10,ec718967a,2026-10-03 10:58:18Z,G,3,generator and Maybe and reduction slips
+batch 10,ec718967a,2026-10-03 10:58:18Z,W,3,walk Meet Rule for functional methods
+batch 10,ec718967a,2026-10-03 10:58:18Z,C,3,checker defects after batch 8
+batch 11,f9d3ec826,2026-10-09 04:05:32Z,E,3,checker expected type
+batch 11,f9d3ec826,2026-10-09 04:05:32Z,W,3,walk open self-bounded parameter
+batch 11,f9d3ec826,2026-10-09 04:05:32Z,C,3,checker overloading and export
+batch 11,f9d3ec826,2026-10-09 04:05:32Z,L,3,range library types
+batch 12,32b88cd3b,2026-10-09 14:39:53Z,C,3,checker label and operator contexts
+batch 12,32b88cd3b,2026-10-09 14:39:53Z,S,3,array and String library slips
+batch 12,32b88cd3b,2026-10-09 14:39:53Z,G,3,reduction Any devices typed
+batch 12,32b88cd3b,2026-10-09 14:39:53Z,R,3,range generic bodies
+batch 12,32b88cd3b,2026-10-09 14:39:53Z,W,3,walk load checks
+batch 13,738904f9a,2026-10-09 23:03:20Z,O,3,tuple comparison orders
+batch 13,738904f9a,2026-10-09 23:03:20Z,G,3,generator size and index
+batch 13,738904f9a,2026-10-09 23:03:20Z,N,3,checker size expressions
+batch 13,738904f9a,2026-10-09 23:03:20Z,V,3,checker bound lists and array bound
+batch 13,738904f9a,2026-10-09 23:03:20Z,W,3,walk override checks
+batch 14,7c2c7cd4b,2026-10-14 05:34:00Z,L,3,library loose ends
+batch 14,7c2c7cd4b,2026-10-14 05:34:00Z,A,3,checker argument retry
+batch 14,7c2c7cd4b,2026-10-14 05:34:00Z,P,3,POPL 2019 examples as tests
+batch 14,7c2c7cd4b,2026-10-14 05:34:00Z,W,3,walk coverage of inherited abstract methods
+batch 14,7c2c7cd4b,2026-10-14 05:34:00Z,S,3,checker self type from the F-bound
+batch 15,c40489978,2026-10-14 15:55:25Z,C,3,checker normal form and local functions
+batch 15,c40489978,2026-10-14 15:55:25Z,B,3,walk big operator by its elements
+batch 15,c40489978,2026-10-14 15:55:25Z,L,3,array factories and IntMap union
+batch 15,c40489978,2026-10-14 15:55:25Z,O,3,No Duplicates Rule and coverage
+batch 16,f98ad813f,2026-10-16 18:32:34Z,S,3,checker solver speed
+batch 16,f98ad813f,2026-10-16 18:32:34Z,H,3,syntax tree hashes
+batch 16,f98ad813f,2026-10-16 18:32:34Z,K,3,checker abstract functional methods
+batch 16,f98ad813f,2026-10-16 18:32:34Z,W,3,walk generic overload check
+batch 17,65c0cc463,2026-10-17 18:55:27Z,L,3,generic distribute and fusion pairs
+batch 17,65c0cc463,2026-10-17 18:55:27Z,A,3,AnyList comprises clause
+batch 17,65c0cc463,2026-10-17 18:55:27Z,G,3,walk load check of generic pairs
+batch 17,65c0cc463,2026-10-17 18:55:27Z,W,3,walk dotted method static arguments
+batch 17,65c0cc463,2026-10-17 18:55:27Z,C,3,four checker rows
+batch 18,e51759f57,2026-10-18 04:41:24Z,X,3,checker conditional extension
+batch 18,e51759f57,2026-10-18 04:41:24Z,K,3,where conditions checked
+batch 18,e51759f57,2026-10-18 04:41:24Z,W,3,walk trait method bounds
+batch 19,ebd39a6bd,2026-10-20 03:31:50Z,P,3,exclusion over the whole parameter type
+batch 19,ebd39a6bd,2026-10-20 03:31:50Z,S,3,three String sites
+batch 20,510fac459,2026-10-20 09:16:44Z,I,3,integer power by contract E
+batch 20,510fac459,2026-10-20 09:16:44Z,A,3,array sites by the library's devices
+batch 21,c53063bbd,2026-10-23 17:55:54Z,S,3,symbolic operators library fixes
+batch 21,c53063bbd,2026-10-23 17:55:54Z,X,3,self type in the exclusion test
+batch 21,c53063bbd,2026-10-23 17:55:54Z,B,3,index bound with the tuple rule
+batch 21,c53063bbd,2026-10-23 17:55:54Z,N,3,array slices and list equality
+batch 21b,32242b80d,2026-10-23 23:44:19Z,C,3,full check of symbolic operators
+batch 21b,32242b80d,2026-10-23 23:44:19Z,E,3,api aligned and export check
+batch 21b,32242b80d,2026-10-23 23:44:19Z,D,3,team demos running
+batch 22,2bff2fe23,2026-10-24 04:34:24Z,E,3,api's last export entries
+batch 22,2bff2fe23,2026-10-24 04:34:24Z,R,3,body errors library text
+batch 22,2bff2fe23,2026-10-24 04:34:24Z,T,3,String api members
+batch 22c,b81d86b75,2026-10-30 02:48:51Z,O,3,export check reads operators
+batch 22c,b81d86b75,2026-10-30 02:48:51Z,L,3,List imports cleared
+batch 22c,b81d86b75,2026-10-30 02:48:51Z,B,3,bound Any for fortress compile
+batch 22c,b81d86b75,2026-10-30 02:48:51Z,A,3,export check counts every member
+batch 23,df71bc585,2026-10-30 06:55:49Z,C,4,natives mechanism compiled half
+batch 23,df71bc585,2026-10-30 06:55:49Z,W,4,natives walk half and first family
+batch 24,25238e60c,2026-10-31 16:10:19Z,F,4,Float natives onto helpers
+batch 24,25238e60c,2026-10-31 16:10:19Z,K,4,CHOOSE helpers fixed and moved
+batch 24,25238e60c,2026-10-31 16:10:19Z,Z,4,ZZ64 and ZZ natives onto helpers
+batch 24,25238e60c,2026-10-31 16:10:19Z,S,4,small natives onto helpers
+batch 24,25238e60c,2026-10-31 16:10:19Z,W,4,walk check of a helper's self
+batch 24,25238e60c,2026-10-31 16:10:19Z,G,4,code generator header where clauses
+batch 24,25238e60c,2026-10-31 16:10:19Z,H,4,hard set natives over Char NN32 NN64
+batch 25,11d2d8764,2026-11-03 03:49:44Z,D,4,Float bit operations onto helpers
+batch 25,11d2d8764,2026-11-03 03:49:44Z,P,4,RR32 natives onto helpers
+batch 25,11d2d8764,2026-11-03 03:49:44Z,A,4,asFloat natives at RR64
+batch 25,11d2d8764,2026-11-03 03:49:44Z,R,4,REM and MOD onto helpers
+batch 25,11d2d8764,2026-11-03 03:49:44Z,U,4,unsigned helpers fixed and moved
+batch 25,11d2d8764,2026-11-03 03:49:44Z,N,4,integer divisors onto helpers
+batch 25,11d2d8764,2026-11-03 03:49:44Z,C,4,code generator walls Any forbid test
+batch 26,a12ab5c60,2026-11-05 22:42:12Z,W,4,walk generic operators of array and number
+batch 26,a12ab5c60,2026-11-05 22:42:12Z,S,4,NaN comparison sentences
+batch 26,a12ab5c60,2026-11-05 22:42:12Z,L,4,code generator local functions
+batch 26,a12ab5c60,2026-11-05 22:42:12Z,T,4,string natives onto helpers
+batch 27,29e52a3dc,2026-11-07 11:56:19Z,F,4,float natives without Number's asFloat
+batch 27,29e52a3dc,2026-11-07 11:56:19Z,N,4,Number opened and emptied
+batch 27,29e52a3dc,2026-11-07 11:56:19Z,G,4,code generator asif
+batch 27,29e52a3dc,2026-11-07 11:56:19Z,E,4,SEQV meaning on both paths
+batch 27,29e52a3dc,2026-11-07 11:56:19Z,I,4,integer shifts and powers onto helpers
+batch 27,29e52a3dc,2026-11-07 11:56:19Z,A,4,carrier of Any
+batch 27,29e52a3dc,2026-11-07 11:56:19Z,C,4,Char asExprString on its helper
+batch 27,29e52a3dc,2026-11-07 11:56:19Z,W,4,writer natives
+batch 28,f56d6516c,2026-11-08 08:46:24Z,V,4,integer conversion getters
+batch 28,f56d6516c,2026-11-08 08:46:24Z,R,4,reader natives
+batch 28,f56d6516c,2026-11-08 08:46:24Z,A,4,arrays store natives
+batch 28,f56d6516c,2026-11-08 08:46:24Z,K,3,checker sorts by a partial order
+batch 28,f56d6516c,2026-11-08 08:46:24Z,H,4,run time threads natives
+batch 28,f56d6516c,2026-11-08 08:46:24Z,S,4,System natives
+batch 28,f56d6516c,2026-11-08 08:46:24Z,T,4,code generator trait table
+batch 29,7daf51fe8,2026-11-09 08:49:18Z,F,4,numeral fold on both paths
+batch 29,7daf51fe8,2026-11-09 08:49:18Z,N,4,numeral types in the one library
+batch 29,7daf51fe8,2026-11-09 08:49:18Z,C,4,checker numerals
+batch 29,7daf51fe8,2026-11-09 08:49:18Z,S,4,string literals as one object
+batch 29,7daf51fe8,2026-11-09 08:49:18Z,G,4,walk types at language traits
+batch 29,7daf51fe8,2026-11-09 08:49:18Z,T,4,literals specification
+batch 29b,a2be3e9e1,2026-11-10 00:38:49Z,A,4,static numerals on both paths
+batch 29b,a2be3e9e1,2026-11-10 00:38:49Z,T,4,static numerals specification
+batch 30,d89fc0fda,2026-11-10 12:42:30Z,N,4,numerals leftovers in walk and prelude
+batch 30,d89fc0fda,2026-11-10 12:42:30Z,P,6,forked arms and arguments
+batch 30,d89fc0fda,2026-11-10 12:42:30Z,X,6,compiled transaction repairs
+batch 32,567c36dad,2026-11-16 05:35:01Z,P,5,parser api postfix operator and sigma
+batch 32,567c36dad,2026-11-16 05:35:01Z,S,5,superscript after a dotted access
+batch 32,567c36dad,2026-11-16 05:35:01Z,C,5,checker static arguments inferred
+batch 32,567c36dad,2026-11-16 05:35:01Z,N,5,numeral at a call most specific
+batch 32,567c36dad,2026-11-16 05:35:01Z,F,5,generic function value in walk
+batch 32,567c36dad,2026-11-16 05:35:01Z,B,5,top-level array literal in walk
+batch 32,567c36dad,2026-11-16 05:35:01Z,D,5,top-level tuple binding compiled
+batch 31,7858d0e97,2026-11-17 04:26:55Z,M,4,inherited method forwarders
+batch 31,7858d0e97,2026-11-17 04:26:55Z,L,4,label and exit compiled
+batch 31,7858d0e97,2026-11-17 04:26:55Z,A,4,atomic expression and field compiled
+batch 31,7858d0e97,2026-11-17 04:26:55Z,V,4,walk value-bound generics
+batch 31,7858d0e97,2026-11-17 04:26:55Z,X,4,Return Type Rule at an object domain
+batch 31,7858d0e97,2026-11-17 04:26:55Z,K,4,comprises cast compiled
+batch 31b,00dd16a89,2026-11-17 10:18:00Z,T,4,tuple parameter methods compiled
+batch 31b,00dd16a89,2026-11-17 10:18:00Z,O,4,number types as value objects
+batch 31b,00dd16a89,2026-11-17 10:18:00Z,E,4,numeral ending a block compiled
+batch 33,d3747846c,2026-11-17 22:36:00Z,S,4,one library selector
+batch 33,d3747846c,2026-11-17 22:36:00Z,D,4,typecase arm at an unbound name
+batch 33,d3747846c,2026-11-17 22:36:00Z,V,4,kind environment of generics compiled
+batch 33,d3747846c,2026-11-17 22:36:00Z,Q,4,self at arms and closures compiled
+batch 33,d3747846c,2026-11-17 22:36:00Z,I,4,intersection receiver compiled
+batch 33,d3747846c,2026-11-17 22:36:00Z,C,4,four checker small gaps
+batch 33b,ba3c7c876,2026-11-18 06:41:55Z,N,4,number payload objects
+batch 33b,ba3c7c876,2026-11-18 06:41:55Z,W,4,one class name per function expression
+batch 33b,ba3c7c876,2026-11-18 06:41:55Z,G,4,varargs compiled
+batch 33b,ba3c7c876,2026-11-18 06:41:55Z,R,4,api method index compiled
+batch 34,285efad80,2026-11-20 19:13:06Z,T,4,type variable receiver compiled
+batch 34,285efad80,2026-11-20 19:13:06Z,P,4,partial type assumption call
+batch 34,285efad80,2026-11-20 19:13:06Z,L,4,verifier and a label body's local
+batch 34,285efad80,2026-11-20 19:13:06Z,G,4,widening getter refused
+batch 34,285efad80,2026-11-20 19:13:06Z,F,4,FlatString without its name line
+batch 34b,295c215c2,2026-11-21 01:11:55Z,C,4,first run against the one library
+batch 35,0a83a7049,2026-11-23 14:31:42Z,R,4,radix point leading zeros
+batch 35,0a83a7049,2026-11-23 14:31:42Z,W,4,walk subscript and tuple binding
+batch 35,0a83a7049,2026-11-23 14:31:42Z,S,4,dispatch with self not first
+batch 35,0a83a7049,2026-11-23 14:31:42Z,O,4,override modifier compiled
+batch 35,0a83a7049,2026-11-23 14:31:42Z,A,4,exit out of an atomic block
+batch 35b,1caac80b3,2026-11-23 20:59:32Z,E,4,boolean equivalence in the one library
+batch 35b,1caac80b3,2026-11-23 20:59:32Z,L,4,walk generic and numeral load checks
+batch 35b,1caac80b3,2026-11-23 20:59:32Z,M,4,compiled missing methods
+batch 36,61b50cd34,2026-11-24 06:51:23Z,N,4,numeral coercion body
+batch 36,61b50cd34,2026-11-24 06:51:23Z,G,4,walk bounds and tuple and numeral type
+batch 36,61b50cd34,2026-11-24 06:51:23Z,K,4,checker most specific without hashes
+batch 36,61b50cd34,2026-11-24 06:51:23Z,C,4,one library run walls
+batch 36b,c1e4e3085,2026-11-29 21:44:57Z,F,4,asRR64 getter
+batch 36b,c1e4e3085,2026-11-29 21:44:57Z,Y,4,one library run time names
+batch 36b,c1e4e3085,2026-11-29 21:44:57Z,B,4,boolean xor nand nor and majority
+batch 36b,c1e4e3085,2026-11-29 21:44:57Z,T,4,walk tryatomic passes exits through
+batch 37,5e0ff14a7,2026-11-30 03:32:40Z,K,4,checker small defects
+batch 37,5e0ff14a7,2026-11-30 03:32:40Z,G,4,code generator and run time small defects
+batch 37,5e0ff14a7,2026-11-30 03:32:40Z,A,4,library arrays and lists and strings
+batch 37,5e0ff14a7,2026-11-30 03:32:40Z,P,4,front end and build small defects
+batch 37b,d56b64bcb,2026-11-30 08:22:17Z,W,4,walk evaluator small defects
+batch 37b,d56b64bcb,2026-11-30 08:22:17Z,L,4,walk load checks and coercion and spawn
+batch 37b,d56b64bcb,2026-11-30 08:22:17Z,U,4,characters past U+FFFF
+batch 37b,d56b64bcb,2026-11-30 08:22:17Z,N,4,library numbers and comparisons
+batch 38,31a63ffb3,2026-12-07 10:41:12Z,K,4,checker ties and imports
+batch 38,31a63ffb3,2026-12-07 10:41:12Z,W,4,walk generic method load checks
+batch 38,31a63ffb3,2026-12-07 10:41:12Z,G,4,compiled one library walls
+batch 38,31a63ffb3,2026-12-07 10:41:12Z,L,4,library apis and front end
+batch 38b,342b01da6,2026-12-08 02:49:44Z,V,4,walk overrides and imports
+batch 38b,342b01da6,2026-12-08 02:49:44Z,T,4,checker typing of expressions
+batch 38b,342b01da6,2026-12-08 02:49:44Z,M,4,code generator fields and frames
+batch 38b,342b01da6,2026-12-08 02:49:44Z,O,4,checker overriding and export
+batch 38c,7a2a4bde8,2026-12-08 09:30:38Z,D,4,compiled dispatch across components
+batch 38c,7a2a4bde8,2026-12-08 09:30:38Z,C,4,checker conditional parents
+batch 38c,7a2a4bde8,2026-12-08 09:30:38Z,E,4,walk evaluator and where clauses
+batch 39,ed7fe1a9a,2026-12-09 05:24:02Z,K,5,checker forms that C5 met
+batch 39,ed7fe1a9a,2026-12-09 05:24:02Z,P,5,pair dispatch arms for matrices
+batch 39,ed7fe1a9a,2026-12-09 05:24:02Z,L,5,scalar extension and float reader
+batch 39,ed7fe1a9a,2026-12-09 05:24:02Z,G,4,compiled generic bridges on the ladder
+batch 39b,2f1b01c2d,2026-12-09 15:02:46Z,S,4,pair subscript and run-time size
+batch 39b,2f1b01c2d,2026-12-09 15:02:46Z,N,4,checker numerals at their places
+batch 39b,2f1b01c2d,2026-12-09 15:02:46Z,B,4,shared numeral phases and library
+batch 39b,2f1b01c2d,2026-12-09 15:02:46Z,W,4,walk numerals at their places
+batch 39c,5591d372a,2026-12-09 23:14:24Z,D,6,transaction check and numerals compiled
+batch 39c,5591d372a,2026-12-09 23:14:24Z,V,4,walk overloading and native names
+batch 39c,5591d372a,2026-12-09 23:14:24Z,O,4,checker overloading triage
+batch 39c,5591d372a,2026-12-09 23:14:24Z,T,4,walk transactions
+batch 39d,f7f7f7edc,2026-12-10 08:17:57Z,E,4,compiled exits and finally and tasks
+batch 39d,f7f7f7edc,2026-12-10 08:17:57Z,C,4,checker declarations triage
+batch 39d,f7f7f7edc,2026-12-10 08:17:57Z,H,4,walk rules triage
+batch 39d,f7f7f7edc,2026-12-10 08:17:57Z,A,4,specification triage and export
+batch 40,eaf3b4ebc,2026-12-10 16:43:13Z,F,5,C5 walls in generic functional methods
+batch 40,eaf3b4ebc,2026-12-10 16:43:13Z,Y,5,C5 walls in loaders and comprehension
+batch 40,eaf3b4ebc,2026-12-10 16:43:13Z,R,5,C5 wall in tuple run time names
+batch 40,eaf3b4ebc,2026-12-10 16:43:13Z,M,5,model programs under the checker
+batch 40b,f0dc7e8ab,2026-12-11 10:03:16Z,D,5,C5's last wall in lazy init and bridges
+batch 40b,f0dc7e8ab,2026-12-11 10:03:16Z,C,4,checker overloading and export forms
+batch 40b,f0dc7e8ab,2026-12-11 10:03:16Z,N,4,checker numerals at their meeting
+batch 40b,f0dc7e8ab,2026-12-11 10:03:16Z,W1,4,walk overloading and getters
+batch 40b,f0dc7e8ab,2026-12-11 10:03:16Z,W2,4,walk numerals and sizes and literals
+batch 40b,f0dc7e8ab,2026-12-11 10:03:16Z,Z,5,decision D sized types for C4 and APL
+batch 41,b8fccfd90,2026-12-12 10:48:17Z,K,5,C4 wall in later supertrait dispatch
+batch 41,b8fccfd90,2026-12-12 10:48:17Z,C,5,C5 wall in static name capture
+batch 41,b8fccfd90,2026-12-12 10:48:17Z,A,5,APL walls in grammar templates
+batch 41,b8fccfd90,2026-12-12 10:48:17Z,P,4,prelude designs CONVERSE and drandom
+batch 41,b8fccfd90,2026-12-12 10:48:17Z,G,6,one grain knob
+batch 41,b8fccfd90,2026-12-12 10:48:17Z,T,6,arms run in line
