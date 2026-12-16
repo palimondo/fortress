@@ -1,0 +1,14 @@
+component VarSig
+export Executable
+
+f(x: ZZ32...): ZZ32 = 1
+f(a: ZZ32, b: ZZ32): ZZ32 = 2
+
+run(): () = do
+  y: ZZ32 = 4
+  z: Any = 5
+  println(f(y asif ZZ32, y))
+  println(f(y, y))
+end
+
+end
