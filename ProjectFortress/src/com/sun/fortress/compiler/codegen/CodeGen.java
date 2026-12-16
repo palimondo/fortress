@@ -311,6 +311,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     private int[] genericNumeralPlaces;
     /* The number of tables of calls at an opened size (openedSizeTable), over the component. */
     private int[] openedSizeTables;
+    /* The number of task classes named so far (NamingCzar.gensymTaskName), over the component. */
+    private int[] taskClasses;
     
     
     /**
@@ -452,6 +454,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         this.numeralCoercionSites = c.numeralCoercionSites;
         this.genericNumeralPlaces = c.genericNumeralPlaces;
         this.openedSizeTables = c.openedSizeTables;
+        this.taskClasses = c.taskClasses;
       
         this.component = c.component;
         this.ci = c.ci;
@@ -470,6 +473,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         numeralCoercionSites = new ArrayList<NumeralCoercionSite>();
         genericNumeralPlaces = new int[1];
         openedSizeTables = new int[1];
+        taskClasses = new int[1];
         packageAndClassName = NamingCzar.javaPackageClassForApi(c.getName());
         String dotted = NamingCzar.javaPackageClassForApi(c.getName(), ".");
         JarOutputStream jos;
@@ -6931,7 +6935,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     // Caveat: We create separate taskClasses for every task
     public String delegate(Expr x, String result, String init, List<VarCodeGen> freeVars, BASet<VarType> fvts) {
 
-        String className = NamingCzar.gensymTaskName(packageAndClassName);
+        String className = NamingCzar.gensymTaskName(packageAndClassName, taskClasses);
         String classFileName = className;
         Naming.XlationData xldata = null;
         if (fvts != null && fvts.size() > 0) {
