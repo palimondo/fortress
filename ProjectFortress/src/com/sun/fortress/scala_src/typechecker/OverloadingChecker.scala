@@ -800,7 +800,9 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                                  duplicateError(name, va, v._2, p._1, p._2, isMethod)
                                else if (!validOverloading(expanded, p, signatures, isMethod, oracle))
                                  invalidOverloadingError(containingKindAndName, name, va, p._1)
-                               else {
+                               // where the signatures are ordered, as a varargs type Any holds a tuple,
+                               // the loop above checked their return types
+                               else if (!oracle.lteq(p._1, v._1) && !oracle.lteq(v._1, p._1)) {
                                  returnTypeCheck(name, expanded, p, oracle)
                                  returnTypeCheck(name, p, expanded, oracle)
                                }

@@ -1,0 +1,4 @@
+# A varargs function's expansion at three arguments beside a more specific function of three parameters with an unrelated return type is refused.
+tests=XXXVarargsExpansionReturnType
+compile
+compile_err_contains=the return type of (ZZ32, String, String)->String
