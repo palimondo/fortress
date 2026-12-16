@@ -22769,3 +22769,9 @@ rewritten
 rewritten
 
 | 348 | the compiler prelude inverts the specification's wraparound and saturating spellings on its four fixed-size integer types: `BOXPLUS`, `BOXMINUS`, `BOXDOT` and `BOXCROSS` wrap, `DOTPLUS`, `DOTMINUS` and `DOTCROSS` saturate, and it declares no `DOTTIMES` | NEGATIVE-VERIFIED | library gap vs spec (prelude) | `Specification/basic/operators/opr-overview.tex`, "Multiplication, Division, Modulo, and Remainder Operators", "Addition and Subtraction Operators" | `ProjectFortress/compiler_tests/XXXBoxDotSpellingsRungW.test` | climb batch 2 rung W's skeptic | siblings: R-700, R-797. At de6d905f5, `ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:587-599` (`ZZ64`), `:672-684` (`ZZ32`), `:766-778` (`NN32`) and `:832-844` (`NN64`) bind `BOX` to the `Wrapping` helpers and `DOT` to the `Saturating` ones; the `NN32` maximum `BOXPLUS 1` is 0 and `DOTPLUS 1` is 4294967295. Walk's half is fixed: the one library's ∔, ∸ and ⨰ wrap (`ProjectFortress/tests/WrapOperatorsRungD.fss`). P-38: the compiled tests respell them at the switch-over; P-73: saturation is a step of its own (R-797). full text: history, R-348 |
+
+### Row 1484
+
+closed by 808c6ef23
+
+| 1484 | two cold compiles of the one library by one build can write a different `narrowToRange` dispatch in `RangeInternals`' `CompactFullRange2D`, `CompactFullRange3D`, `StridedFullRange2D` and `StridedFullRange3D`, with or without two redundant arms, by the compile JVM's identity-hash sequence | NEGATIVE-VERIFIED | implementation gap (codegen) | silent | none | frames probe | siblings: 996, 1099. At b8fccfd90d, `OneLibraryComponents.test` compiled cold twice by one build, default hashes against -XX:hashCode=0, differs in 3 of the 4 classes (21 against 19 `instanceof`); the two forms call the same bodies. The probe: `explorations/perf-probes/frames-probe/REPORT.md`, section 7. Source of the order not located. |
