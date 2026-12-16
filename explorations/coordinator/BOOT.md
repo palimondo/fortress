@@ -13,9 +13,12 @@
 - Why the iOS picker greys out Opus 5.5 and Fable 5.2: the environment runner reports an empty Claude Code version at every start (113 starts since 12-07 in `/tmp/env-manager.log`), so the server keeps the September version 2.1.263, below those models' minimums (2.1.280, 2.1.290). The binary is 2.1.348. Typing `/model <id>` works. A platform bug, his to report if he wants.
 - The weekly limit: status `allowed_warning`, resets Friday 18 Dec 10:00 UTC. Run `spend.py` before any launch ask.
 
-## Stopped: the determinism fix
+## In flight: the determinism probe and fix, not landing
 
-- Launched 00:2x UTC 12-16 and stopped at his word at 00:3x ("Stop the worker. You have briefed it with this bullshit instead of explaining it to me."): he had asked whether the coordinator understood why the project writes the test first and whether it applies here, and the coordinator launched instead of answering. Nothing was committed. Its check-ins are deleted. Its worktree `/home/user/fortress-det` (branch `fix-deterministic-compile`) is left as it stopped. Nothing relaunches until he has the explanation and says so.
+- The first worker was stopped at his word at 00:3x UTC 12-16, for a brief that prescribed a test before he had the explanation; nothing committed.
+- At his word of 00:3x ("Run the probe, find the cause and fix it"), one Opus worker (Agent tool, background, xhigh) runs: finds whether the hash-ordered output is isolated, finds the cause (R-1484, siblings R-996 and R-1099), fixes it on a branch in its worktree, writes no test, does NOT land; report `explorations/compile-ladder/fix-deterministic-compile/REPORT.md`, pushed alone. Estimate about 1M tokens written.
+- Check-ins: 01:19, 02:04, 02:49, 03:34 UTC.
+- His open question, to argue for him: that P-102 (test first) does not apply to this fix. The landing waits on his word on that. Then: the record pass (F-354's exception), base42 rebuilt at the new main, item 672's exclusion dropped from `CLIMB-BATCH-42.md` and the item closed.
 
 ## Waiting on his go: climb batch 42
 
