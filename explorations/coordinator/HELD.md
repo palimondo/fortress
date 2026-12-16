@@ -5,6 +5,7 @@
 ## Held in chat (2026-12-16)
 
 - 00:0x **His distrust of the state and of the path, after the evening's faults (the model picker, the compaction on Sonnet, the stale boot note, the unchecked claim on the stray file, the compressed boot summary) and the batch 42 plan that he saw only at the cinema.** His words: "I feel like we are in a weird state. I don't trust we're on a good path." Asked whether it is the evening's mess or the plan: "Both, compounding". No launch before Friday's reset in any case (quota 80 % all models at 23:5x UTC 12-15).
+- 00:1x **For analysis, beside the register failures: the coordinator cited "test first" as a badge of care** (the compact headers' change "test first, straight onto main"; the fix's brief "seen failing, then the fix, then seen passing"), not as what the step does or why. His words: "what was test first on switching one JVM option to use compact headers? What kind of cargo [cult] language is this?" and "do you understand what is the reason for the test first written in our principles? Does this apply here?" The coordinator's reading: P-102's reason is that the check stays in the suite so a later change cannot bring the defect back, and seeing it fail proves it detects the defect; for a hash-order defect that means a test that forces different hash sequences and fails every run on the broken compiler, on a small program.
 
 ## Held in chat (2026-12-15)
 

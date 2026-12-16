@@ -13,6 +13,12 @@
 - Why the iOS picker greys out Opus 5.5 and Fable 5.2: the environment runner reports an empty Claude Code version at every start (113 starts since 12-07 in `/tmp/env-manager.log`), so the server keeps the September version 2.1.263, below those models' minimums (2.1.280, 2.1.290). The binary is 2.1.348. Typing `/model <id>` works. A platform bug, his to report if he wants.
 - The weekly limit: status `allowed_warning`, resets Friday 18 Dec 10:00 UTC. Run `spend.py` before any launch ask.
 
+## In flight: the determinism fix (launched 00:2x UTC 12-16, at his word)
+
+- One Opus worker (Agent tool, background, xhigh) probes, finds and fixes the compiler's output that varies with identity hashes (R-1484, siblings R-996 and R-1099), and lands on `main` with its test. Estimate about 1 to 1.5M tokens written. Report: `explorations/compile-ladder/fix-deterministic-compile/REPORT.md`. It stops before landing if the cause is deep or the fix changes behaviour.
+- Check-ins armed, 45 minutes apart: 01:09, 01:54, 02:39, 03:24, 04:09 UTC.
+- When it lands: run the record pass on its hand-over (F-354's exception); check out `/home/user/fortress-base42` at the new main and rebuild it; drop item 672's exclusion from `CLIMB-BATCH-42.md` and close item 672 as fixed; tell him in one message.
+
 ## Waiting on his go: climb batch 42
 
 - The plan is ready: `coordinator/CLIMB-BATCH-42.md` (batch B0 of the representation program, six rungs: K1, the flatten consolidation, with the frames fix F1477a, the SQCAP rename, the saturating operators and two test-move rungs; no timing rung). Checked by a fresh Fable reader (`coordinator/climb-batch-42-review.md`, 31 checks, fixes in `aaf128e5f9`). Page: https://claude.ai/artifact/8uRgYye39Vt1cmsQLont7g (watched).
