@@ -2,6 +2,10 @@
 
 # Held list
 
+## Held in chat (2026-12-16)
+
+- 00:0x **His distrust of the state and of the path, after the evening's faults (the model picker, the compaction on Sonnet, the stale boot note, the unchecked claim on the stray file, the compressed boot summary) and the batch 42 plan that he saw only at the cinema.** His words: "I feel like we are in a weird state. I don't trust we're on a good path." Asked whether it is the evening's mess or the plan: "Both, compounding". No launch before Friday's reset in any case (quota 80 % all models at 23:5x UTC 12-15).
+
 ## Held in chat (2026-12-15)
 
 - 16:5x **For analysis, beside the register failures of 12-14: the coordinator wrote to him in compressed references — queue item numbers, rung codes, "the twin-test reading" — that he has not read.** His words: "Writing in this register, full of compressed references to stuff I haven't read is not helpful." The skill already forbids internal shorthand and labels not defined to him in conversation; this is a failure to follow it, not a new rule.
