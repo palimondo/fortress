@@ -1,0 +1,32 @@
+(* The checker types a getter read on a receiver of several trait types by the getter whose self type is least, and among getters of incomparable self types takes the first in its list (Common.scala, getGetterType, getters.min). Here T's two bounds each declare v, at Dog and at Animal; the bounds' written order decides the type of x.v, and so the static argument that tag infers from it, which the run shows. *)
+component ChkGetterBoundsRunBA
+export Executable
+
+trait Animal end
+object Dog extends Animal end
+
+trait Tag[\S extends Object\] end
+object TagO[\S extends Object\] extends Tag[\S\] end
+tag[\S extends Object\](s: S): Tag[\S\] = TagO[\S\]
+which(t: Any): String = typecase t of
+    TagO[\Dog\] => "Dog"
+    TagO[\Animal\] => "Animal"
+    else => "other"
+  end
+
+trait A
+  getter v(): Dog
+end
+trait B
+  getter v(): Animal
+end
+object C extends { A, B }
+  getter v(): Dog = Dog
+end
+
+rd[\T extends { B, A }\](x: T): String = which(tag(x.v))
+
+run(): () = do
+  println("tag(x.v) instantiates S at " || rd(C))
+end
+end

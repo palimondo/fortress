@@ -1,0 +1,17 @@
+(* In a trait's body the checker binds each dotted method by its name, one binding per declaration, into a map where the last one wins (STypeEnv.extendWithBindingsFromFnList), over the trait's methods in the order of a set of index entries, which hash by identity (Decls.scala, dottedMethods). A call of the top-level function m inside the body reads that binding's modifiers to refuse a getter (Functionals.scala, case SFunctionalRef). *)
+component ChkTraitBodyMods
+export Executable
+
+m(x: ZZ32): ZZ32 = x + 1
+
+trait T
+  getter m(): ZZ32 = 7
+  m(x: String): ZZ32 = 8
+  k(): ZZ32 = m(3)
+end
+object O extends T end
+
+run(): () = do
+  println("O.k() = " || O.k())
+end
+end

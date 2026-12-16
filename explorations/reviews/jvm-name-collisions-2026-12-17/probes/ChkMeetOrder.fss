@@ -1,0 +1,25 @@
+(* A type variable that no lower bound fixes takes the meet of its upper bounds (Formula.scala, slv), whose order is the order in which the constraints were met. Two calls that meet the same bounds in two orders infer one Fortress type, A & B, written in two orders; this probe asks whether the run sees one type. *)
+component ChkMeetOrder
+export Executable
+
+trait A end
+trait B end
+
+trait Tag[\S extends Object\] end
+object TagO[\S extends Object\] extends Tag[\S\] end
+
+fa(x: A): ZZ32 = 1
+fb(x: B): ZZ32 = 2
+
+tag2[\S extends Object\](f: S -> ZZ32, g: S -> ZZ32): Tag[\S\] = TagO[\S\]
+isTagOf[\S extends Object\](f: S -> ZZ32, g: S -> ZZ32, x: Any): Boolean = typecase x of
+    TagO[\S\] => true
+    else => false
+  end
+
+run(): () = do
+  t = tag2(fa, fb)
+  println("same order:     " || isTagOf(fa, fb, t))
+  println("reversed order: " || isTagOf(fb, fa, t))
+end
+end

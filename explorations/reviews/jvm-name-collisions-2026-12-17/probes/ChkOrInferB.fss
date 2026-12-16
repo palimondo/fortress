@@ -1,0 +1,22 @@
+(* The checker solves a disjunction of constraints by its first solvable branch (Formula.scala, slv, case Or). An overloaded function value passed where a generic arrow T -> U is expected gives one branch for each of its arrows; here the two branches fix T at ZZ32 or at String, and the first one met wins. *)
+component ChkOrInferB
+export Executable
+
+trait Tag[\T extends Object\] end
+object TagO[\T extends Object\] extends Tag[\T\] end
+
+which(t: Any): String = typecase t of
+    TagO[\ZZ32\] => "ZZ32"
+    TagO[\String\] => "String"
+    else => "other"
+  end
+
+hh(x: String): ZZ32 = 2
+hh(x: ZZ32): ZZ32 = 1
+
+app2[\T extends Object, U extends Object\](f: T -> U): Tag[\T\] = TagO[\T\]
+
+run(): () = do
+  println("app2(hh) instantiates T at " || which(app2(hh)))
+end
+end
