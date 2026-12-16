@@ -19,6 +19,8 @@
 
 - 01:5x **For analysis: the letter over the spirit again, on rung B.** The coordinator defended batch 42's plan that the about 65 test lines asserting the prelude's swapped saturating spellings (R-348, eleven programs) stay as they are and are respelled "by a later rung", since "rungs in one batch can't build on each other's work". His words: "Do you find this sane? ... Use common sense. ... Your lawyerly reading of rules without asking what the spirit of the law is instead of what the letter of the law is the reason why the RSI will never work." The common-sense reading, the coordinator's: the same rung B that adds the operators respells those lines and moves the eleven programs onto the one library as its own tests, so no later rung and no cross-rung dependency is needed, and no test keeps asserting the prelude's wrong meaning.
 
+- 02:1x **His words, after the coordinator's brief had kept the test-first step for S, M1 and M2 by a blanket reason:** "I don't trust you. I don't trust you. I don't trust you. I don't trust you. I don't trust you."
+
 ## Held in chat (2026-12-15)
 
 - 16:5x **For analysis, beside the register failures of 12-14: the coordinator wrote to him in compressed references — queue item numbers, rung codes, "the twin-test reading" — that he has not read.** His words: "Writing in this register, full of compressed references to stuff I haven't read is not helpful." The skill already forbids internal shorthand and labels not defined to him in conversation; this is a failure to follow it, not a new rule.
