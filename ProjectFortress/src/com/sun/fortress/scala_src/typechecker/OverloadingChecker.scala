@@ -731,16 +731,8 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                                   // two functional methods are duplicates wherever their self parameters stand
                         	  signatures.find(p => p match { case (at2, sp2, _) => oracle.equiv(at, at2) && (sp == sp2 || (sp.isDefined && sp2.isDefined)) &&
                                                                  !lowerByReceiver(at, at2, oracle) }) match {
-                                	case Some((at2: ArrowType,sp2,_)) =>
-                                	// the domain of the pair's declaration written first, whatever the order of the set
-                                	val (shown, shownSp) = if (writtenBefore(at2, at)) (at2, sp2) else (at, sp)
-                                	error(mergeSpan(at, at2),
-                                			"There are multiple declarations of " +
-                                					name + " with the same parameter type: " + (shownSp match {
-                                                                          // a functional method's domain without self, wherever it sits
-                                                                          case Some(i) if isMethod => globalOracle.sa.makeDomainFromArrow(withoutSelf(shown, i), false)
-                                                                          case _ => globalOracle.sa.makeDomainFromArrow(shown, isMethod) }))
-                                	case None =>	
+                                	case Some((at2: ArrowType,sp2,_)) => duplicateError(name, at, sp, at2, sp2, isMethod)
+                                	case None =>
                               }	
                               // a dotted method's parameters are those after its receiver
                               val params = if (isMethod && sp.isEmpty) dropReceiver(at.getDomain) else at.getDomain
@@ -780,15 +772,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                                            }
                                        }*/
                                        if (! a1 ) {
-                                	      val (fa, fsp, _) = first
-                                	      val (ga, gsp, _) = second
-                                	      val firstO = typeAndSpanToString(fa)
-                                	      val secondO = typeAndSpanToString(ga)
-                                	      val mismatch = if (firstO < secondO) firstO + "\n and " + secondO
-                                				         else secondO + "\n and " + firstO
-                                					      	error(mergeSpan(fa, ga),
-                                								"Invalid overloading of " + name + " in " + containingKindAndName +
-                                								":\n     " + mismatch)
+                                	      invalidOverloadingError(containingKindAndName, name, first._1, second._1)
                                        } else if (lowerByReceiver(first._1, second._1, oracle)) {
                                 	      returnTypeCheck(name, declaredArrows.get(first._1), declaredArrows.get(second._1), oracle)
                                 	      returnTypeCheck(name, declaredArrows.get(second._1), declaredArrows.get(first._1), oracle)
@@ -800,6 +784,76 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                                  )
                                  index += 1
                            }
+                           // A signature reads a varargs declaration at one varargs argument. A
+                           // declaration without varargs that takes another number of arguments, at
+                           // least its plain ones, meets it there, so the pair is read at that number,
+                           // as the expansion has it (overloading.tex, "Applicability for Functionals
+                           // with Varargs and Keyword Parameters").
+                           for (v <- signatures; d = varargsArity(v, isMethod); if d > 0;
+                                p <- signatures; if !(v eq p) && varargsArity(p, isMethod) == 0) {
+                             val n = p._1.getDomain match { case STupleType(_, es, None, Nil) => es.size; case _ => 1 }
+                             if (n >= d - 1 && n != d) expandedAt(v._1, d, n).foreach { va =>
+                               val e = exclusionArrows.get(v._1)
+                               if (e != null) expandedAt(e, d, n).foreach(exclusionArrows.put(va, _))
+                               val expanded = (va, v._2, v._3)
+                               if (oracle.equiv(va, p._1) && (v._2 == p._2 || (v._2.isDefined && p._2.isDefined)))
+                                 duplicateError(name, va, v._2, p._1, p._2, isMethod)
+                               else if (!validOverloading(expanded, p, signatures, isMethod, oracle))
+                                 invalidOverloadingError(containingKindAndName, name, va, p._1)
+                               else {
+                                 returnTypeCheck(name, expanded, p, oracle)
+                                 returnTypeCheck(name, p, expanded, oracle)
+                               }
+                             }
+                           }
+    }
+
+    private def duplicateError(name: IdOrOpOrAnonymousName, at: ArrowType, sp: Option[Int],
+                               at2: ArrowType, sp2: Option[Int], isMethod: Boolean): Unit = {
+      // the domain of the pair's declaration written first, whatever the order of the set
+      val (shown, shownSp) = if (writtenBefore(at2, at)) (at2, sp2) else (at, sp)
+      error(mergeSpan(at, at2),
+            "There are multiple declarations of " +
+            name + " with the same parameter type: " + (shownSp match {
+              // a functional method's domain without self, wherever it sits
+              case Some(i) if isMethod => globalOracle.sa.makeDomainFromArrow(withoutSelf(shown, i), false)
+              case _ => globalOracle.sa.makeDomainFromArrow(shown, isMethod) }))
+    }
+
+    private def invalidOverloadingError(containingKindAndName: String, name: IdOrOpOrAnonymousName,
+                                        fa: ArrowType, ga: ArrowType): Unit = {
+      val firstO = typeAndSpanToString(fa)
+      val secondO = typeAndSpanToString(ga)
+      val mismatch = if (firstO < secondO) firstO + "\n and " + secondO
+                     else secondO + "\n and " + firstO
+      error(mergeSpan(fa, ga),
+            "Invalid overloading of " + name + " in " + containingKindAndName +
+            ":\n     " + mismatch)
+    }
+
+    /* The number of elements of a varargs declaration's signature, its varargs parameter read
+     * as one argument, a dotted method's receiver counted; 0 for a declaration without a varargs
+     * parameter. */
+    private def varargsArity(s: (ArrowType,Option[Int],Option[JavaFunctional]), isMethod: Boolean): Int =
+      s._3 match {
+        case Some(f) if !f.parameters.isEmpty && NU.isVarargsParam(f.parameters.get(f.parameters.size - 1)) =>
+          f.parameters.size + (if (isMethod && s._2.isEmpty) 1 else 0)
+        case _ => 0
+      }
+
+    /* A varargs declaration's signature of d elements read at n arguments: its plain parameter
+     * types, then its varargs type n - d + 1 times. None where the signature has not d elements,
+     * as where a dotted method's one tuple parameter is spread (tupleParamSpread). */
+    private def expandedAt(a: ArrowType, d: Int, n: Int): Option[ArrowType] = {
+      val es = a.getDomain match {
+        case STupleType(_, es, None, Nil) if es.size == d => es
+        case t if d == 1 => List(t)
+        case _ => Nil
+      }
+      if (es.isEmpty) None
+      else Some(NF.makeArrowType(NU.getSpan(a),
+                                 NF.makeTupleTypeOrType(NU.getSpan(a.getDomain), toJavaList(es.init ++ List.fill(n - d + 1)(es.last))),
+                                 a.getRange, a.getInfo.getStaticParams))
     }
 
     /* A functional which takes a single parameter of a parametric type
