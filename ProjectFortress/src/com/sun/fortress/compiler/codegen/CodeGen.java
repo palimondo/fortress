@@ -1290,14 +1290,36 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * a type above it, from inheriting, and that the type does not provide, mapped to that
      * override, from the list that STypesUtil.overriddenNotProvided gives for the type (the
      * checker's table of what an override keeps from being inherited;
-     * Specification/basic/traits.tex, section "Method Declarations").
+     * Specification/basic/traits.tex, section "Method Declarations").  Where two overrides keep
+     * one declaration, it maps to the first by place, as overrideBridges takes it: the list
+     * comes in the order of the identity hashes, so that two compiles forwarded an object's
+     * inherited m(x: B) to its override m(x: A) in one and to its override m(x: Any) in the
+     * other.
      */
     private static Map<Functional, Functional> overriddenNotProvided(
             List<scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType>> hidden) {
         Map<Functional, Functional> result = new java.util.IdentityHashMap<Functional, Functional>();
-        for (scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType> t : hidden)
-            result.put(t._1(), t._4());
+        for (scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType> t : hiddenByPlace(hidden))
+            if (!result.containsKey(t._1()))
+                result.put(t._1(), t._4());
         return result;
+    }
+
+    /* STypesUtil.overriddenNotProvided's list by the places of the declarations kept from being
+     * inherited, then by those of the overrides (PLACE_ORDER). */
+    private static List<scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType>> hiddenByPlace(
+            List<scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType>> hidden) {
+        List<scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType>> byPlaceHidden = new ArrayList<scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType>>(hidden);
+        Collections.sort(byPlaceHidden, new Comparator<scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType>>() {
+            public int compare(scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType> a, scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType> b) {
+                int c = PLACE_ORDER.compare(new scala.Tuple3<Functional, StaticTypeReplacer, TraitType>(a._1(), a._2(), a._3()),
+                                            new scala.Tuple3<Functional, StaticTypeReplacer, TraitType>(b._1(), b._2(), b._3()));
+                if (c == 0) c = PLACE_ORDER.compare(new scala.Tuple3<Functional, StaticTypeReplacer, TraitType>(a._4(), a._2(), a._5()),
+                                                    new scala.Tuple3<Functional, StaticTypeReplacer, TraitType>(b._4(), b._2(), b._5()));
+                return c;
+            }
+        });
+        return byPlaceHidden;
     }
 
     /*
@@ -1399,16 +1421,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         Map<Functional, StaticTypeReplacer> instances = null;
         /* Each bridge where no method of the class has its name and descriptor (CodeGenClassWriter). */
         /* Where two overrides keep one declaration from tt, the bridge goes to the first by place. */
-        List<scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType>> byPlaceHidden = new ArrayList<scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType>>(hidden);
-        Collections.sort(byPlaceHidden, new Comparator<scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType>>() {
-            public int compare(scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType> a, scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType> b) {
-                int c = PLACE_ORDER.compare(new scala.Tuple3<Functional, StaticTypeReplacer, TraitType>(a._1(), a._2(), a._3()),
-                                            new scala.Tuple3<Functional, StaticTypeReplacer, TraitType>(b._1(), b._2(), b._3()));
-                if (c == 0) c = PLACE_ORDER.compare(new scala.Tuple3<Functional, StaticTypeReplacer, TraitType>(a._4(), a._2(), a._5()),
-                                                    new scala.Tuple3<Functional, StaticTypeReplacer, TraitType>(b._4(), b._2(), b._5()));
-                return c;
-            }
-        });
+        List<scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType>> byPlaceHidden = hiddenByPlace(hidden);
         cw.startBridges();
         for (scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType> t : byPlaceHidden) {
             if (typeAnalyzer.equiv(t._5(), tt) || viaFirst.contains(t._4()) || !bridged.add(t._1()))
@@ -6087,7 +6100,22 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * @param for_class_id
      */
     private void emitOrphanedFunctionalMethods(Id for_class_id) {
-        for (FunctionalMethod ofm : orphanedFunctionalMethods.getEmptyIfMissing(for_class_id)) {
+        /* In the order of their names, then of the declarations' lines and columns, then as
+         * they print: the set iterates in the order of the identity hashes, so that two
+         * compiles wrote the component class's methods for an object's two orphans in two
+         * orders. */
+        List<FunctionalMethod> orphans =
+            new ArrayList<FunctionalMethod>(orphanedFunctionalMethods.getEmptyIfMissing(for_class_id));
+        Collections.sort(orphans, new Comparator<FunctionalMethod>() {
+            public int compare(FunctionalMethod a, FunctionalMethod b) {
+                int c = a.name().getText().compareTo(b.name().getText());
+                if (c == 0) c = Integer.compare(a.getSpan().getBegin().getLine(), b.getSpan().getBegin().getLine());
+                if (c == 0) c = Integer.compare(a.getSpan().getBegin().column(), b.getSpan().getBegin().column());
+                if (c == 0) c = a.toString().compareTo(b.toString());
+                return c;
+            }
+        });
+        for (FunctionalMethod ofm : orphans) {
             System.err.println("Orphaned functional method, trait " + for_class_id + ", fmethod " + ofm);
             FnDecl x = ofm.ast();
             int selfIndex = ofm.selfPosition();

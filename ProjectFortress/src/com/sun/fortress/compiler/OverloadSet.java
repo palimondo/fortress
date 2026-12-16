@@ -439,6 +439,8 @@ abstract public class OverloadSet implements Comparable<OverloadSet> {
             }
         }
 
+        Map<TopSortItemImpl<TaggedFunctionName>, Integer> atOrBelow =
+            new java.util.IdentityHashMap<TopSortItemImpl<TaggedFunctionName>, Integer>();
         for (int fi = 0; fi < pofuns.length; fi++) {
             TaggedFunctionName f = pofuns[fi].x;
             int i = 1; // for self
@@ -457,6 +459,38 @@ abstract public class OverloadSet implements Comparable<OverloadSet> {
                     }
                 }
             }
+            atOrBelow.put(pofuns[fi], i);
+        }
+
+        TaggedFunctionName nameTemp = pofuns[0].x;
+        List<TopSortItemImpl<TaggedFunctionName>> specificFirst;
+        try {
+            specificFirst = TopSort.prioritized(Arrays.asList(pofuns), ARM_ORDER);
+        } catch (CycleInRelation ex) {
+
+	    for (int fi = 0; fi < pofuns.length; fi++) {
+		System.out.println("# " + pofuns[fi].x);
+	    }
+            throw new CompilerBug(
+"Likely bug in static analysis, apparently malformed overload set not rejected for\n" +
+nameTemp + "\n" +
+"Probable cause is a functional method and top level function with same signature.", ex);
+        }
+
+        /*
+         * The subsets, keyed by their principal members' signatures, made in the dispatch
+         * order, from the most specific member to the least.  Where two members have one
+         * signature, as a type's declaration and the declaration at that instance of a trait
+         * above it, more specific by self alone (FullRange2D's narrowToRange at
+         * Range[\(ZZ32,ZZ32)\] and FullRange's), the later subset replaces the earlier: the
+         * members at or below the less specific one, which hold those at or below the other;
+         * where neither is below the other, the later by ARM_ORDER.  Taken in the order of
+         * the members' set, which followed the identity hashes, two compiles of one source
+         * keyed either subset (R-1484).
+         */
+        for (TopSortItemImpl<TaggedFunctionName> item : specificFirst) {
+            TaggedFunctionName f = item.x;
+            int i = atOrBelow.get(item);
             if (computeSubsets) {
 
                 if (i > 1) {
@@ -497,21 +531,6 @@ abstract public class OverloadSet implements Comparable<OverloadSet> {
             }
         }
 
-        TaggedFunctionName nameTemp = pofuns[0].x;
-        List<TopSortItemImpl<TaggedFunctionName>> specificFirst;
-        try {
-            specificFirst = TopSort.prioritized(Arrays.asList(pofuns), ARM_ORDER);
-        } catch (CycleInRelation ex) {
-
-	    for (int fi = 0; fi < pofuns.length; fi++) {
-		System.out.println("# " + pofuns[fi].x);
-	    }
-            throw new CompilerBug(
-"Likely bug in static analysis, apparently malformed overload set not rejected for\n" +
-nameTemp + "\n" +
-"Probable cause is a functional method and top level function with same signature.", ex);
-        }
-        
         if (computeSubsets) {
             /*
              * After identifying all the subsets (which have principal
@@ -2571,11 +2590,38 @@ nameTemp + "\n" +
             this.cg = cg;
         }
 
+        /*
+         * The order by which make takes the member that names the set and places self: by the
+         * declaration's place, the name of its file without the folder, then its line and
+         * column, then by the declaration as it prints at its instance, then by the api.  It
+         * reads no identity hash and no absolute path, and, unlike ARM_ORDER, no parameter's
+         * type, so that it stops at no member.
+         */
+        private static final Comparator<TaggedFunctionName> MEMBER_ORDER = new Comparator<TaggedFunctionName>() {
+            public int compare(TaggedFunctionName a, TaggedFunctionName b) {
+                Span sa = a.tagF.getSpan();
+                Span sb = b.tagF.getSpan();
+                int c = new java.io.File(sa.getFileName()).getName().compareTo(new java.io.File(sb.getFileName()).getName());
+                if (c == 0) c = Integer.compare(sa.getBegin().getLine(), sb.getBegin().getLine());
+                if (c == 0) c = Integer.compare(sa.getBegin().column(), sb.getBegin().column());
+                if (c == 0) c = a.tagF.toString().compareTo(b.tagF.toString());
+                if (c == 0) c = a.tagA.toString().compareTo(b.tagA.toString());
+                return c;
+            }
+        };
+
         @Override
         public OverloadSet make(APIName apiname, IdOrOpOrAnonymousName name,
                 TypeAnalyzer ta, Set<Functional> defs, int n) {
             
-            Functional one_func = defs.iterator().next();
+            /* The member that names the set and places self: the first in MEMBER_ORDER.  The
+             * first of defs, which iterates in the order of the identity hashes, named a trait's
+             * set of opr *(self, s) and opr *(s, self) *?0 in one compile and *?1 in another. */
+            Functional one_func = null;
+            for (Functional f : defs)
+                if (one_func == null ||
+                    MEMBER_ORDER.compare(new TaggedFunctionName(apiname, f), new TaggedFunctionName(apiname, one_func)) < 0)
+                    one_func = f;
             int self_index = Naming.NO_SELF;
             if (one_func instanceof FunctionalMethod) {
                 self_index = ((FunctionalMethod) one_func).selfPosition();
