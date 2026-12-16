@@ -2099,6 +2099,23 @@ trait Functionals { self: STypeChecker with Common =>
     })
   }
 
+  /**
+   * Whether the overloading o is declared before p: by the place of its
+   * unambiguous name, the name of its file without the folder, then its line
+   * and column, then by its printed arrow.  It reads no identity hash and no
+   * folder.
+   */
+  private def declaredBefore(o: Overloading, p: Overloading): Boolean = {
+    val a = NU.getSpan(o.getUnambiguousName)
+    val b = NU.getSpan(p.getUnambiguousName)
+    var c = if (a.getFileName == b.getFileName) 0
+            else new java.io.File(a.getFileName).getName.compareTo(new java.io.File(b.getFileName).getName)
+    if (c == 0) c = Integer.compare(a.getBegin.getLine, b.getBegin.getLine)
+    if (c == 0) c = Integer.compare(a.getBegin.column, b.getBegin.column)
+    if (c == 0) c = o.getType.unwrap.toString.compareTo(p.getType.unwrap.toString)
+    c < 0
+  }
+
   // ---------------------------------------------------------------------------
   // CHECK IMPLEMENTATION ------------------------------------------------------
 
@@ -2302,15 +2319,21 @@ trait Functionals { self: STypeChecker with Common =>
         return expr
       }
 
-      // Make the intersection type of all the overloadings.
-      val overloadingTypes = checkedOverloadings.map(_.getType.unwrap)
+      // Make the intersection type of all the overloadings, its arrows in the
+      // order of their declarations (declaredBefore).
+      val byPlace = checkedOverloadings.sortWith(declaredBefore)
+      val overloadingTypes = byPlace.map(_.getType.unwrap)
       val intersectionType = NF.makeMaybeIntersectionType(toJavaList(overloadingTypes))
       // val intersectionType = analyzer.meet(overloadingTypes)
       
       // A reference to a generic function takes its static arguments from the
-      // arrow type that receives it.
+      // arrow type that receives it. Any other reference keeps its overloadings
+      // in their order, which calls read, and takes its overloading type and
+      // schema, which name a reference with written static arguments in the
+      // code, in the order of declarations.
       instantiatedReference(fn, checkedOverloadings, expected).getOrElse(
-        addType(addOverloadings(fn, checkedOverloadings, false), intersectionType))
+        addType(addOverloadings(addOverloadings(fn, byPlace, false), checkedOverloadings, true),
+                intersectionType))
     }
 
     case app @ S_RewriteFnApp(SExprInfo(span, paren, _), fn0, arg) => {
