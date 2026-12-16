@@ -1,0 +1,18 @@
+(* An object that inherits a getter x from its second supertrait and a method x() from its first *)
+component CgGetterBesideMethodQP
+export Executable
+
+trait P
+  getter x(): ZZ32 = 1
+end
+trait Q
+  x(): ZZ32 = 2
+end
+object O extends { Q, P } end
+
+run(): () = do
+  println(O.x)
+  println(O.x())
+end
+
+end

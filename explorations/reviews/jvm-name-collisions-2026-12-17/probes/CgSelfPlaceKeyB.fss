@@ -1,0 +1,28 @@
+(* Functional methods of one name with self at two places, the one with self second declared first *)
+component CgSelfPlaceKeyB
+export Executable
+
+trait Q end
+trait Q2 extends Q end
+trait V excludes { Q }
+  g(s: Q, self): String = "C"
+  g(s: Q2, self): String = "D"
+  g(self, s: V): String = "A"
+  g(self, s: V2): String = "B"
+end
+trait V2 extends V end
+object W extends V2 end
+object R extends Q2 end
+object R1 extends Q end
+
+run(): () = do
+  v: V = W
+  q: Q = R
+  q1: Q = R1
+  println("g(v, v) " || g(v, v))
+  println("g(q, v) " || g(q, v))
+  println("g(q1, v) " || g(q1, v))
+  println("g(R, W) " || g(R, W))
+end
+
+end

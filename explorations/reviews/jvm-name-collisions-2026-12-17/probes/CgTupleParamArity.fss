@@ -1,0 +1,15 @@
+(* One component's function of one tuple parameter beside one of two parameters, called at two arguments *)
+component CgTupleParamArity
+export Executable
+
+g(p: (ZZ32, ZZ32)): String = "tuple of ZZ32"
+g(x: Object, y: Object): String = "two Objects"
+
+run(): () = do
+  a: Object = 3
+  b: Object = 4
+  println("g(a, b) " || g(a, b))
+  println("g(3, 4) " || g(3, 4))
+end
+
+end

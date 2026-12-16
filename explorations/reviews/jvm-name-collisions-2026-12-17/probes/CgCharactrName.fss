@@ -1,0 +1,17 @@
+(* The control of CgCharacterName: the same program with its object named Charactr *)
+component CgCharactrName
+export Executable
+
+object Charactr(code: ZZ32)
+  describe(): String = "mine"
+end
+
+twice(c: Charactr): ZZ32 = 2 c.code
+
+run(): () = do
+  c = Charactr(65)
+  println(c.describe())
+  println(twice(c))
+end
+
+end

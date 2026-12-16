@@ -1,0 +1,17 @@
+(* A program's own top-level function whose name begins coerce_, beside a trait of the rest of its name *)
+component CgCoercePrefix
+export Executable
+
+trait Celsius
+  getter deg(): ZZ32
+end
+object C(deg: ZZ32) extends Celsius end
+
+coerce_Celsius(x: ZZ32): Celsius = C(x + 1000)
+
+run(): () = do
+  c: Celsius = 5
+  println(c.deg)
+end
+
+end

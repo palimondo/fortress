@@ -1,0 +1,18 @@
+(* The control of CgGetterBesideMethod: two dotted methods x() inherited from two traits *)
+component CgTwoMethodsInherited
+export Executable
+
+trait P
+  x(): ZZ32 = 1
+end
+trait Q
+  x(): ZZ32 = 2
+end
+object O extends { P, Q } end
+
+run(): () = do
+  println(O.x())
+  println(O.x())
+end
+
+end
