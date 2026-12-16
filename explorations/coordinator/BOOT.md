@@ -18,7 +18,7 @@
 - The first worker was stopped at his word at 00:3x UTC 12-16, for a brief that prescribed a test before he had the explanation; nothing committed.
 - At his word of 00:3x ("Run the probe, find the cause and fix it"), one Opus worker (Agent tool, background, xhigh) runs: finds whether the hash-ordered output is isolated, finds the cause (R-1484, siblings R-996 and R-1099), fixes it on a branch in its worktree, writes no test, does NOT land; report `explorations/compile-ladder/fix-deterministic-compile/REPORT.md`, pushed alone. Estimate about 1M tokens written.
 - Check-ins: 01:19, 02:04, 02:49, 03:34 UTC.
-- His open question, to argue for him: that P-102 (test first) does not apply to this fix. The landing waits on his word on that. Then: the record pass (F-354's exception), base42 rebuilt at the new main, item 672's exclusion dropped from `CLIMB-BATCH-42.md` and the item closed.
+- Landing, at his "Yes." of 00:5x UTC 12-16: when the worker reports, land its fix with no test (his argument, P-102 does not apply: no program behaves differently, and the byte comparison is where reproducibility is consumed and checked; the Fable reader's answer of 00:5x agreed), the report and the record noting in one line why no test; compile the library once and attach the four classes' diff; rebuild `/home/user/fortress-base42` at the new main; drop item 672's exclusion from `CLIMB-BATCH-42.md` and close item 672 and R-1484 (and any sibling fixed); run the record pass (F-354's exception); tell him in one message. No doubled compile, no gate step.
 
 ## Waiting on his go: climb batch 42
 
