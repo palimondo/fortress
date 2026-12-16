@@ -1,0 +1,31 @@
+(* A generic method's instance cache is keyed by a 64-bit hash of its static arguments' text
+   (CodeGen.emitFindGenericMethodClosure, RTHelpers.findGenericMethodClosure).  The two object
+   names below were chosen so that the texts of the two calls' static arguments hash alike.
+   Walk prints the first line, then the second; the compiled path runs the first instance twice. *)
+component LoaderMethodHash
+export Executable
+
+object Marker[\X\] end
+object Tvouafossg深 end
+object Tybrndbggz靯 end
+
+object Holder
+  pick[\X\](): Any = Marker[\X\]
+end
+
+name(m: Any): String = typecase m of
+    Marker[\Tvouafossg深\] => "Marker[Tvouafossg深]"
+    Marker[\Tybrndbggz靯\] => "Marker[Tybrndbggz靯]"
+    else => "other"
+  end
+
+run(): () = do
+  h = Holder
+  first = name(h.pick[\Tvouafossg深\]())
+  second = name(h.pick[\Tybrndbggz靯\]())
+  println("pick[Tvouafossg深] gives " || first)
+  println("pick[Tybrndbggz靯] gives " || second)
+  if second = "Marker[Tybrndbggz靯]" then println("RIGHT") else println("WRONG: the second call ran the first call's instance") end
+end
+
+end

@@ -1,0 +1,19 @@
+(* Two operator methods of one object that one instance names alike: opr ODOT and opr +, at the
+   instance Q[\+\].  The stamp renames ODOT to + (Instantiater.visitMethod), so the instance class
+   would hold two methods of one name and descriptor.  Today the compiled checker crashes first
+   (ledger R-1366), and walk refuses the instance when it is made. *)
+component LoaderOprMethod
+export Executable
+
+object Q[\opr ODOT\](v: ZZ32)
+  opr ODOT(self, o: Q[\ODOT\]): ZZ32 = 1
+  opr +(self, o: Q[\ODOT\]): ZZ32 = 2
+end
+
+run(): () = do
+  a = Q[\+\](3)
+  println("made")
+  println(a + a)
+end
+
+end
