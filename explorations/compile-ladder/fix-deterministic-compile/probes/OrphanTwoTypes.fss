@@ -1,0 +1,17 @@
+component OrphanTwoTypes
+export Executable
+
+trait Baz[\ opr OP \]
+  opr OP(self, y: ZZ32): ZZ32 = y + 1
+end
+
+trait L extends Baz[\BOXTIMES\] end
+object P extends L end
+object Q extends Baz[\BOXTIMES\] end
+
+run(): () = do
+  println(P BOXTIMES 3)
+  println(Q BOXTIMES 4)
+end
+
+end
