@@ -22775,3 +22775,9 @@ rewritten
 closed by 808c6ef23
 
 | 1484 | two cold compiles of the one library by one build can write a different `narrowToRange` dispatch in `RangeInternals`' `CompactFullRange2D`, `CompactFullRange3D`, `StridedFullRange2D` and `StridedFullRange3D`, with or without two redundant arms, by the compile JVM's identity-hash sequence | NEGATIVE-VERIFIED | implementation gap (codegen) | silent | none | frames probe | siblings: 996, 1099. At b8fccfd90d, `OneLibraryComponents.test` compiled cold twice by one build, default hashes against -XX:hashCode=0, differs in 3 of the 4 classes (21 against 19 `instanceof`); the two forms call the same bodies. The probe: `explorations/perf-probes/frames-probe/REPORT.md`, section 7. Source of the order not located. |
+
+### Row 1487
+
+closed by 9aacbb04c
+
+| 1487 | two compiles of one program by one build can write an overloaded function value's intersection type with its arrows in either order, by the compile JVM's identity-hash sequence: `XXXOverloadedFnValueCaptured`'s captured `f` is `Intersection⟦Arrow⟦Any,ZZ32⟧,Arrow⟦ZZ32,ZZ32⟧⟧` or the reverse | NEGATIVE-VERIFIED | implementation gap (checker) | silent | none | the determinism fix | siblings: 1484, 1421. At 808c6ef236 (the build in /home/user/fortress-base42), `compiler_tests/XXXOverloadedFnValueCaptured.fss` compiled cold, alone in its JVM, under the default flags and under -XX:hashCode=3 -XX:-UseCompactObjectHeaders differs in the component class and `$\=fn@12\!9-15\!4` (checkcast and constructor descriptor); with the compact headers on, the default and -XX:hashCode=0 to =4 gave one form. At 3bd0dea8a6 the default against =3 differed. Read in code: `STypeEnv.extractFunctionBindings` puts the arrows into a HashSet in the order of a set of Functionals (`scala_src/typechecker/staticenv/STypeEnv.scala:296`, `:325`). |
