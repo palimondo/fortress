@@ -1,0 +1,6 @@
+export Executable
+
+(* The same as MainName with the two functions in the other order. *)
+run(): () = println("run")
+
+main(): () = println("the program's main")

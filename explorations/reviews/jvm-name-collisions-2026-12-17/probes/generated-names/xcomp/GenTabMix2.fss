@@ -1,0 +1,16 @@
+export Executable
+import GenTab.{ ident }
+
+(* A component's own overload of an imported generic function: a call at a static type that both declarations take. *)
+object Sq(k: ZZ32)
+  getter nm(): String = "sq" || k
+end
+ident(x: Sq): Sq = Sq(x.k + 100)
+
+run(): () = do
+  s: Object = Sq(1)
+  typecase ident(s) of
+    q: Sq => println(q.nm)
+    else => println("not Sq")
+  end
+end

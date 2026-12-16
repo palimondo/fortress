@@ -1,0 +1,5 @@
+component GenTab
+export GenTab
+ident[\T extends Object\](x: T): T = x
+ident(x: ZZ32): ZZ32 = x + 1
+end

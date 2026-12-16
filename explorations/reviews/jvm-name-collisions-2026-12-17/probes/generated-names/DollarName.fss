@@ -1,0 +1,4 @@
+export Executable
+(* A type parameter named with a dollar sign, the form of the checker's fresh names. *)
+f[\T$1 extends Object\](x: T$1): T$1 = x
+run(): () = println(f("a"))

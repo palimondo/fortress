@@ -1,0 +1,14 @@
+export Executable
+
+(* Two functions of one name whose parameter is a pattern over one object type: the desugarer names both helpers alike. *)
+trait Tree comprises { Node, Leaf } end
+object Node(left: Tree, item: ZZ32, right: Tree) extends Tree end
+object Leaf(item: ZZ32) extends Tree end
+
+f(x: Node(Leaf, i, r)): ZZ32 = i
+f(x: Node(l, i, Leaf)): ZZ32 = 100 + i
+
+run(): () = do
+  t = Node(Node(Leaf(1), 2, Leaf(3)), 4, Leaf(5))
+  println(f(t))
+end
