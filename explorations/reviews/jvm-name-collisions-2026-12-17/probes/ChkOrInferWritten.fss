@@ -1,0 +1,22 @@
+(* ChkOrInferA with the static arguments written, app2[\String, ZZ32\](hh): the form a program uses where an overloaded function value leaves the instance open. The compiled run prints String, against ChkOrInferA's ZZ32 by declaration order. *)
+component ChkOrInferWritten
+export Executable
+
+trait Tag[\T extends Object\] end
+object TagO[\T extends Object\] extends Tag[\T\] end
+
+which(t: Any): String = typecase t of
+    TagO[\ZZ32\] => "ZZ32"
+    TagO[\String\] => "String"
+    else => "other"
+  end
+
+hh(x: ZZ32): ZZ32 = 1
+hh(x: String): ZZ32 = 2
+
+app2[\T extends Object, U extends Object\](f: T -> U): Tag[\T\] = TagO[\T\]
+
+run(): () = do
+  println("app2(hh) instantiates T at " || which(app2[\String, ZZ32\](hh)))
+end
+end

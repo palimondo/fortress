@@ -1,0 +1,26 @@
+(* A dotted method read on a receiver whose type is a type parameter of two bounds, each bound declaring m at a different return type: the control for the getter probes ChkGetterBoundsAB and ChkGetterBoundsBA. *)
+component ChkMethodBoundsAB
+export Executable
+
+trait Animal end
+object Dog extends Animal end
+
+trait A
+  m(): Dog
+end
+trait B
+  m(): Animal
+end
+object C extends { A, B }
+  m(): Dog = Dog
+end
+
+rd[\T extends { A, B }\](x: T): Dog = do
+  z: Dog = x.m()
+  z
+end
+
+run(): () = do
+  println("rd(C) ran")
+end
+end
