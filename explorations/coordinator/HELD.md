@@ -27,6 +27,8 @@
 
 - 00:5x on 12-17 **His point: an ask goes to him only after the team's rules and papers are worked through; a question they prescribe is not his.** His words: "Aren't these answers prescribed by the things like Meet rule, that is carried in several papers? I feel grossly unqualified to answer them from so little context." A research worker checks R-1491 and R-1113 against the specification, the restart, the papers and his decisions (`reviews/jvm-name-collisions-2026-12-17/SETTLED.md`) before either reaches him. The same holds for the operator diamond's options (R-1486) and the pattern parameters.
 
+- 07:2x on 12-17 **For analysis: the coordinator attributed the specification's work to him, twice in one night** ("your rule for `SEQV`", where the rule is the specification's, `Specification/basic/objects.tex`, which his decision P-168 has both paths follow; and "the curator's bfloat16 case", which was the coordinator's example). His words: "Be extra careful. You are putting specification's work into my mouth. I strongly dislike the taste!!!" Say whose a rule is by its source: the specification's, the team's code, or his decision that adopts one.
+
 ## Held in chat (2026-12-15)
 
 - 16:5x **For analysis, beside the register failures of 12-14: the coordinator wrote to him in compressed references — queue item numbers, rung codes, "the twin-test reading" — that he has not read.** His words: "Writing in this register, full of compressed references to stuff I haven't read is not helpful." The skill already forbids internal shorthand and labels not defined to him in conversation; this is a failure to follow it, not a new rule.
