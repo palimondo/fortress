@@ -1,0 +1,16 @@
+(* Two overloads that differ only by an alias and its expansion: the alias
+   makes no new type, so these are one declaration twice, and the program is refused. *)
+component AliasOverload
+export Executable
+
+type Idx = ZZ32
+
+g(x: Idx): ZZ32 = 1
+g(x: ZZ32): ZZ32 = 2
+
+run(): () = do
+  y: ZZ32 = 5
+  println("FAIL: accepted, g(y) = " g(y))
+end
+
+end

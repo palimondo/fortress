@@ -1,0 +1,11 @@
+(* A recursive alias is refused (Specification/basic/types-vals-vars.tex, "Type Aliases"). *)
+component AliasRec
+export Executable
+
+trait Wrap[\T\] end
+
+type R = Wrap[\R\]
+
+run(): () = println("FAIL: accepted")
+
+end

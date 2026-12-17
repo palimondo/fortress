@@ -1,0 +1,12 @@
+(* Mutually recursive aliases are refused. *)
+component AliasMutual
+export Executable
+
+trait Wrap[\T\] end
+
+type A = Wrap[\B\]
+type B = A
+
+run(): () = println("FAIL: accepted")
+
+end

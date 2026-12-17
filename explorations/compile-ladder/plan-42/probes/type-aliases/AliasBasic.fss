@@ -1,0 +1,22 @@
+(* Type aliases (Specification/basic/types-vals-vars.tex, "Type Aliases"):
+   a plain alias at top level, in a parameter, a return and a local's type. *)
+component AliasBasic
+export Executable
+
+type Idx = ZZ32
+type BinOp = (ZZ32, ZZ32) -> ZZ32
+
+next(i: Idx): Idx = i + 1
+
+apply2(f: BinOp, a: Idx, b: Idx): Idx = f(a, b)
+
+run(): () = do
+  x: Idx = 41
+  y: Idx = next(x)
+  assert(y, 42, "next(41)")
+  z: Idx = apply2(fn (a: ZZ32, b: ZZ32) => a + b, x, y)
+  assert(z, 83, "apply2")
+  println("PASS")
+end
+
+end

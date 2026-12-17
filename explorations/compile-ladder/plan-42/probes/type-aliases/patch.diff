@@ -1,0 +1,236 @@
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/PreTypeCheckDesugarer.java b/ProjectFortress/src/com/sun/fortress/compiler/PreTypeCheckDesugarer.java
+index c557a4a0a4..24e52001e6 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/PreTypeCheckDesugarer.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/PreTypeCheckDesugarer.java
+@@ -60,20 +60,23 @@ public class PreTypeCheckDesugarer {
+     public static ApiResult desugarApis(Map<APIName, ApiIndex> apis,
+                                         GlobalEnvironment env) {
+         HashSet<Api> desugaredApis = new HashSet<Api>();
++        List<StaticError> errors = new ArrayList<StaticError>();
+ 
+         for (ApiIndex apiIndex : apis.values()) {
+-            Api api = desugarApi(apiIndex,env);
++            Api api = desugarApi(apiIndex,env,errors);
+             desugaredApis.add(api);
+         }
+         return new ApiResult
+             (IndexBuilder.buildApis(desugaredApis,
+                                     env,
+                                     System.currentTimeMillis()).apis(),
+-             IterUtil.<StaticError>empty());
++             errors);
+     }
+ 
+-    public static Api desugarApi(ApiIndex apiIndex, GlobalEnvironment env) {
++    public static Api desugarApi(ApiIndex apiIndex, GlobalEnvironment env, List<StaticError> errors) {
+         Api api = (Api)apiIndex.ast();
++        // Expand the uses of type aliases (types-vals-vars.tex, "Type Aliases").
++        api = new TypeAliasExpander(env, apiIndex, errors).expand(api);
+         return api;
+     }
+ 
+@@ -93,10 +96,10 @@ public class PreTypeCheckDesugarer {
+                           GlobalEnvironment env)
+     {
+         HashSet<Component> desugaredComponents = new HashSet<Component>();
+-        Iterable<? extends StaticError> errors = new HashSet<StaticError>();
++        List<StaticError> errors = new ArrayList<StaticError>();
+ 
+         for (Map.Entry<APIName, ComponentIndex> component : components.entrySet()) {
+-            desugaredComponents.add(desugarComponent(component.getValue(), env));
++            desugaredComponents.add(desugarComponent(component.getValue(), env, errors));
+         }
+         return new ComponentResult
+             (IndexBuilder.buildComponents(desugaredComponents,
+@@ -105,9 +108,15 @@ public class PreTypeCheckDesugarer {
+     }
+ 
+     public static Component desugarComponent(ComponentIndex component,
+-                                             GlobalEnvironment env) {
++                                             GlobalEnvironment env,
++                                             List<StaticError> errors) {
+         Component comp = (Component) component.ast();
+ 
++        // Expand the uses of type aliases first, so that every later phase,
++        // the checker and walk alike, sees only the types they stand for
++        // (types-vals-vars.tex, "Type Aliases").
++        comp = new TypeAliasExpander(env, component, errors).expand(comp);
++
+         // Desugar compound/tuple assignments and all uses of subscripts.
+         if (Shell.getAssignmentDesugaring()) {
+             AssignmentAndSubscriptDesugarer assnDesugarer = new AssignmentAndSubscriptDesugarer();
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/TypeAliasExpander.java b/ProjectFortress/src/com/sun/fortress/compiler/TypeAliasExpander.java
+new file mode 100644
+index 0000000000..6669a68441
+--- /dev/null
++++ b/ProjectFortress/src/com/sun/fortress/compiler/TypeAliasExpander.java
+@@ -0,0 +1,106 @@
++/*******************************************************************************
++    Copyright 2008,2010, Oracle and/or its affiliates.
++    All rights reserved.
++
++
++    Use is subject to license terms.
++
++    This distribution may include materials developed by third parties.
++
++ ******************************************************************************/
++
++package com.sun.fortress.compiler;
++
++import java.util.ArrayList;
++import java.util.List;
++import java.util.Map;
++
++import com.sun.fortress.compiler.index.CompilationUnitIndex;
++import com.sun.fortress.compiler.index.TypeAliasIndex;
++import com.sun.fortress.compiler.index.TypeConsIndex;
++import com.sun.fortress.compiler.typechecker.StaticTypeReplacer;
++import com.sun.fortress.exceptions.StaticError;
++import com.sun.fortress.nodes.*;
++import com.sun.fortress.nodes_util.NodeFactory;
++import com.sun.fortress.nodes_util.NodeUtil;
++
++/**
++ * Expands every use of a type alias into the type it stands for, before type
++ * checking ("All uses of type aliases are expanded before type checking. Type
++ * aliases do not define new types nor nominal equivalence relations among
++ * types", Specification/basic/types-vals-vars.tex, "Type Aliases").  Runs after
++ * the disambiguator, which binds an alias's name as a type constructor
++ * (a TraitType), so both walk and the compiled path see only expanded types.
++ * A recursive alias, directly or through other aliases, is a static error.
++ * A component's own alias declarations are dropped once expanded; an api keeps
++ * its (expanded) declarations, which its importers' disambiguation reads.
++ */
++public class TypeAliasExpander extends NodeUpdateVisitor {
++    private final GlobalEnvironment env;
++    private final CompilationUnitIndex current;
++    private final List<StaticError> errors;
++    private final List<TypeAliasIndex> expanding = new ArrayList<TypeAliasIndex>();
++
++    public TypeAliasExpander(GlobalEnvironment env, CompilationUnitIndex current, List<StaticError> errors) {
++        this.env = env;
++        this.current = current;
++        this.errors = errors;
++    }
++
++    /** The alias that a disambiguated type constructor name denotes, else null. */
++    private TypeAliasIndex alias(Id name) {
++        Id plain = NodeFactory.makeId(NodeUtil.getSpan(name), name.getText());
++        CompilationUnit ast = current.ast();
++        Map<Id, TypeConsIndex> typeConses = null;
++        if (name.getApiName().isNone()
++            || ast.getName().equals(name.getApiName().unwrap())
++            || (ast instanceof Component && ((Component) ast).getExports().contains(name.getApiName().unwrap()))) {
++            typeConses = current.typeConses();
++        } else if (env.definesApi(name.getApiName().unwrap())) {
++            typeConses = env.api(name.getApiName().unwrap()).typeConses();
++        }
++        if (typeConses == null) return null;
++        TypeConsIndex t = typeConses.get(plain);
++        return (t instanceof TypeAliasIndex) ? (TypeAliasIndex) t : null;
++    }
++
++    @Override
++    public Node forTraitType(TraitType that) {
++        TraitType t = (TraitType) super.forTraitType(that);
++        TypeAliasIndex a = alias(t.getName());
++        if (a == null) return t;
++        if (expanding.contains(a)) {
++            errors.add(StaticError.make("Recursive type alias: " + NodeUtil.nameString(t.getName()), that));
++            return t;
++        }
++        List<StaticParam> params = a.staticParameters();
++        if (params.size() != t.getArgs().size()) {
++            errors.add(StaticError.make("Incorrect number of static arguments for type alias "
++                                        + NodeUtil.nameString(t.getName()), that));
++            return t;
++        }
++        Type def = params.isEmpty() ? a.type()
++            : new StaticTypeReplacer(params, t.getArgs()).replaceIn(a.type());
++        expanding.add(a);
++        try {
++            return def.accept(this);
++        } finally {
++            expanding.remove(expanding.size() - 1);
++        }
++    }
++
++    /** Expands the aliases in a component, and drops its alias declarations. */
++    public Component expand(Component c) {
++        Component e = (Component) c.accept(this);
++        List<Decl> decls = new ArrayList<Decl>();
++        for (Decl d : e.getDecls())
++            if (!(d instanceof TypeAlias)) decls.add(d);
++        return new Component(e.getInfo(), e.getName(), e.getImports(), decls,
++                             e.getComprises(), e.is_native(), e.getExports());
++    }
++
++    /** Expands the aliases in an api; its alias declarations stay, expanded. */
++    public Api expand(Api a) {
++        return (Api) a.accept(this);
++    }
++}
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/disambiguator/TypeDisambiguator.java b/ProjectFortress/src/com/sun/fortress/compiler/disambiguator/TypeDisambiguator.java
+index b35c7e7337..8ab3b6178b 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/disambiguator/TypeDisambiguator.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/disambiguator/TypeDisambiguator.java
+@@ -144,6 +144,20 @@ public class TypeDisambiguator extends NodeUpdateVisitor {
+                                  v.recurOnOptionOfSelfType(that.getSelfType()));
+     }
+ 
++    /**
++     * A type alias's static parameters are in scope in the type that it
++     * stands for (types-vals-vars.tex, "Type Aliases").
++     */
++    @Override
++    public Node forTypeAlias(final TypeAlias that) {
++        TypeDisambiguator v = this.extend(that.getStaticParams());
++        return forTypeAliasOnly(that,
++                                that.getInfo(),
++                                that.getName(),
++                                v.recurOnListOfStaticParam(that.getStaticParams()),
++                                (Type) that.getTypeDef().accept(v));
++    }
++
+     /**
+      * When recurring on a FnDecl, we first need to extend the
+      * environment with all the newly bound static parameters.
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/IndexBuilder.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/IndexBuilder.scala
+index 383c4e709a..67addd253e 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/IndexBuilder.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/IndexBuilder.scala
+@@ -32,6 +32,7 @@ import com.sun.fortress.compiler.StaticPhaseResult
+ import com.sun.fortress.compiler.index.ApiIndex
+ import com.sun.fortress.compiler.index.CompilationUnitIndex
+ import com.sun.fortress.compiler.index.ComponentIndex
++import com.sun.fortress.compiler.index.TypeAliasIndex
+ import com.sun.fortress.compiler.index.Coercion
+ import com.sun.fortress.compiler.index.{Constructor => JavaConstructor}
+ import com.sun.fortress.compiler.index.{DeclaredFunction => JavaDeclaredFunction}
+@@ -184,7 +185,7 @@ object IndexBuilder {
+         case d:DimDecl => buildDimension(d, dimensions)
+         case d:UnitDecl => buildUnit(d, units)
+         case d:GrammarDecl => if (isApi) buildGrammar(d, grammars, errors)
+-        case d:TypeAlias => bug("Not yet implemented: " + d)
++        case d:TypeAlias => typeConses.put(d.getName, new TypeAliasIndex(d))
+         case d:TestDecl => bug("Not yet implemented: " + d)
+         case d:PropertyDecl => bug("Not yet implemented: " + d)
+         case _ =>
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TraitTable.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TraitTable.scala
+index eb4e82d14f..9f3f03e52b 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TraitTable.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TraitTable.scala
+@@ -63,7 +63,11 @@ class TraitTable(current: CompilationUnitIndex, globalEnv: GlobalEnvironment) ex
+     }
+ 
+   private def findDeclared(text: String): Option[TypeConsIndex] =
+-    find(idx => text.equals(idx.ast().asInstanceOf[TraitObjectDecl].getHeader().getName().asInstanceOf[Id].getText()))
++    find(idx => idx.ast() match {
++      // A type alias of an api is no trait or object (types-vals-vars.tex, "Type Aliases").
++      case d: TraitObjectDecl => text.equals(d.getHeader().getName().asInstanceOf[Id].getText())
++      case _ => false
++    })
+ 
+   private def lookUpTypeCons(name: Id): JOption[TypeConsIndex] = {
+     val simpleName: Id = NodeFactory.makeId(NodeFactory.makeSpan(name), name.getText)

@@ -1,0 +1,8 @@
+component AliasLib
+export AliasLib
+
+type Idx = ZZ32
+
+inc(i: Idx): Idx = i + 1
+
+end

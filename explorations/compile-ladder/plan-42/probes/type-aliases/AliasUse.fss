@@ -1,0 +1,14 @@
+(* An alias declared in an api, used by a component that imports it. *)
+component AliasUse
+import AliasLib.{ Idx, inc }
+export Executable
+
+twice(i: Idx): Idx = inc(inc(i))
+
+run(): () = do
+  x: Idx = 40
+  assert(twice(x), 42, "twice")
+  println("PASS")
+end
+
+end

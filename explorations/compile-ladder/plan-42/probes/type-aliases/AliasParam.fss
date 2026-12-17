@@ -1,0 +1,23 @@
+(* A parameterized alias: a type and a nat parameter
+   (Specification/basic/types-vals-vars.tex, "Type Aliases"). *)
+component AliasParam
+export Executable
+
+object Box[\T, nat n\](v: T)
+  size(): ZZ32 = n
+end
+
+type Sized[\T, nat k\] = Box[\T, k\]
+type Three[\T\] = Sized[\T, 3\]
+
+total(b: Sized[\ZZ32, 3\]): ZZ32 = b.v + b.size()
+again(b: Three[\ZZ32\]): Three[\ZZ32\] = Box[\ZZ32, 3\](b.v + 1)
+
+run(): () = do
+  b: Three[\ZZ32\] = Box[\ZZ32, 3\](4)
+  assert(total(b), 7, "total")
+  assert(total(again(b)), 8, "again")
+  println("PASS")
+end
+
+end
