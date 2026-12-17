@@ -798,7 +798,11 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                                val expanded = (va, v._2, v._3)
                                if (oracle.equiv(va, p._1) && (v._2 == p._2 || (v._2.isDefined && p._2.isDefined)))
                                  duplicateError(name, va, v._2, p._1, p._2, isMethod)
-                               else if (!validOverloading(expanded, p, signatures, isMethod, oracle))
+                               // the Meet Rule's third can be a varargs declaration read at n
+                               else if (!validOverloading(expanded, p, signatures ++ signatures.flatMap(s => {
+                                          val k = varargsArity(s, isMethod)
+                                          if (k > 0 && n >= k - 1 && n != k) expandedAt(s._1, k, n).map((_, s._2, s._3)) else None }),
+                                        isMethod, oracle))
                                  invalidOverloadingError(containingKindAndName, name, va, p._1)
                                // where the signatures are ordered, as a varargs type Any holds a tuple,
                                // the loop above checked their return types

@@ -1,0 +1,3 @@
+# A varargs function's expansion that declares the meet of another's expansion and a function of three parameters makes the set valid.
+tests=VarargsExpansionMeetThird
+typecheck

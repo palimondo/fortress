@@ -1,0 +1,14 @@
+(* A varargs function's expansion at three arguments overlaps a function of three parameters, and another varargs function's expansion at three arguments, with no varargs argument, declares their meet, so the set is valid (overloading.tex, section "Applicability for Functionals with Varargs and Keyword Parameters"; advanced/overloading.tex, section "Meet Rule"). *)
+component VarargsExpansionMeetThird
+export Executable
+
+f(a: ZZ32, x: Any...): ZZ32 = 1
+f(a: Any, b: ZZ32, c: ZZ32): ZZ32 = 2
+f(a: ZZ32, b: ZZ32, c: ZZ32, x: ZZ32...): ZZ32 = 3
+
+run(): () = do
+    y: ZZ32 = 4
+    println(f(y, y, y))
+  end
+
+end
