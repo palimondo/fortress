@@ -31,6 +31,8 @@
 
 - 07:4x on 12-17 **His preference for the Fable tier of a review: Fable 5.1, or Fable 5, not Fable 5.2.** His words: "Fable 5.1 or even 5, those that aren't assholes like 5.2 in being RL trained into oblivion." For the skill writer (`references/delegating.md`, "Which tier runs what"), beside the rule that Fable 5.2 runs only where he names it.
 
+- 19:0x on 12-17 **For analysis: the coordinator named the team's table of representations (`compiler/optimization/Unbox.java`) and bytecode optimizer as dead code to delete, the very traces that P-191's representation program finishes, without reading P-191, F-502 or their archaeology first.** His words: "Your approach to this question scares me. Like, table of representation and code. Bytecode optimizer. Aren't these the things that we will be reviving? How are you proposing to delete them?" Nothing was written to a file; the claim was in chat only, and is withdrawn.
+
 ## Held in chat (2026-12-15)
 
 - 16:5x **For analysis, beside the register failures of 12-14: the coordinator wrote to him in compressed references — queue item numbers, rung codes, "the twin-test reading" — that he has not read.** His words: "Writing in this register, full of compressed references to stuff I haven't read is not helpful." The skill already forbids internal shorthand and labels not defined to him in conversation; this is a failure to follow it, not a new rule.
