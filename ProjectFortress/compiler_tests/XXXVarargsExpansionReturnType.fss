@@ -1,0 +1,14 @@
+(* A function of three parameters is more specific than a varargs function's expansion at three arguments, so its return type must be a subtype of the varargs function's (overloading.tex, section "Applicability for Functionals with Varargs and Keyword Parameters"; advanced/overloading.tex, section "Subtype Rule"). *)
+component XXXVarargsExpansionReturnType
+export Executable
+
+f(a: ZZ32, x: Any...): ZZ32 = 1
+f(a: ZZ32, b: String, c: String): String = "s"
+
+run(): () = do
+    y: ZZ32 = 4
+    t: String = "t"
+    println(f(y, t, t))
+  end
+
+end

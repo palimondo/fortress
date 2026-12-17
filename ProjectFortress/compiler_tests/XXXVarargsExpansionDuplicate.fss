@@ -1,0 +1,13 @@
+(* A varargs function's expansion at two arguments has the parameter types of a function of two parameters of its varargs type, so the pair is a static error (overloading.tex, section "Applicability for Functionals with Varargs and Keyword Parameters"). *)
+component XXXVarargsExpansionDuplicate
+export Executable
+
+f(x: ZZ32...): ZZ32 = 1
+f(a: ZZ32, b: ZZ32): ZZ32 = 2
+
+run(): () = do
+    y: ZZ32 = 4
+    println(f(y, y))
+  end
+
+end

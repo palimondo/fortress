@@ -1,0 +1,15 @@
+export Executable
+(* Control for GenTabMix2: the generic and the plain declarations in one component. *)
+ident[\T extends Object\](x: T): T = x
+ident(x: ZZ32): ZZ32 = x + 1
+object Sq(k: ZZ32)
+  getter nm(): String = "sq" || k
+end
+ident(x: Sq): Sq = Sq(x.k + 100)
+run(): () = do
+  s: Object = Sq(1)
+  typecase ident(s) of
+    q: Sq => println(q.nm)
+    else => println("not Sq")
+  end
+end

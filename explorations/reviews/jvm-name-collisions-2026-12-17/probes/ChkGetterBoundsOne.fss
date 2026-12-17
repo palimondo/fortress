@@ -1,0 +1,27 @@
+(* ChkGetterBoundsBA with the getter read through one bound, a: A = x, then a.v: the form a program uses where a read on a type variable of two bounds has no most specific getter. It compiles; ChkGetterBoundsBA is refused. *)
+component ChkGetterBoundsOne
+export Executable
+
+trait Animal end
+object Dog extends Animal end
+
+trait A
+  getter v(): Dog
+end
+trait B
+  getter v(): Animal
+end
+object C extends { A, B }
+  getter v(): Dog = Dog
+end
+
+rd[\T extends { B, A }\](x: T): Dog = do
+  a: A = x
+  z: Dog = a.v
+  z
+end
+
+run(): () = do
+  println("rd(C) ran")
+end
+end

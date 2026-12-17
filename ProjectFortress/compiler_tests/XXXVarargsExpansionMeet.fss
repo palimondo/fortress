@@ -1,0 +1,13 @@
+(* A varargs function's expansion at three arguments overlaps a function of three parameters, neither more specific, and no declaration covers their meet (overloading.tex, section "Applicability for Functionals with Varargs and Keyword Parameters"; advanced/overloading.tex, section "Meet Rule"). *)
+component XXXVarargsExpansionMeet
+export Executable
+
+f(a: ZZ32, x: Any...): ZZ32 = 1
+f(a: Any, b: ZZ32, c: ZZ32): ZZ32 = 2
+
+run(): () = do
+    y: ZZ32 = 4
+    println(f(y, y, y))
+  end
+
+end
