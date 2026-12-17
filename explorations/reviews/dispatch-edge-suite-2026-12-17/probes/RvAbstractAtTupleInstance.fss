@@ -1,0 +1,23 @@
+component RvAbstractAtTupleInstance
+export Executable
+trait A[\T\]
+    f(x: T): ZZ32
+end
+object B extends A[\(ZZ32, ZZ32)\]
+    f(a: ZZ32, b: ZZ32): ZZ32 = a + b
+end
+h(a: ZZ32, b: ZZ32): String = "h pair"
+h(t: (ZZ32, ZZ32, ZZ32)): String = "h triple"
+run(): () = do
+    a: ZZ32 = 3
+    b: ZZ32 = 4
+    t: (ZZ32, ZZ32) = (a, b)
+    x: A[\(ZZ32, ZZ32)\] = B
+    println(B.f(a, b))
+    println(B.f(t))
+    println(x.f(t))
+    println(h(a, b))
+    println(h((a, b, a)))
+    println("END")
+end
+end

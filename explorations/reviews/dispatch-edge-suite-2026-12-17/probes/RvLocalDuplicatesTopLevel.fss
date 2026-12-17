@@ -1,0 +1,10 @@
+component RvLocalDuplicatesTopLevel
+export Executable
+f(x: ZZ32): String = "top-level f(x: ZZ32)"
+run(): () = do
+    f(x: ZZ32): String = "local f(x: ZZ32)"
+    a: ZZ32 = 3
+    println(f(a))
+    println("END")
+end
+end

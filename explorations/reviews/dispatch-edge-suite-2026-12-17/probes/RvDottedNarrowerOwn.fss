@@ -1,0 +1,21 @@
+component RvDottedNarrowerOwn
+export Executable
+trait T
+    m(x: Any): String = "T.m(x: Any)"
+end
+object O extends T
+    m(x: ZZ32): String = "O.m(x: ZZ32)"
+end
+object P extends T end
+run(): () = do
+    a: ZZ32 = 3
+    x: Any = a
+    t: T = O
+    p: T = P
+    println(t.m(a))
+    println(t.m("s"))
+    println(t.m(x))
+    println(p.m(a))
+    println("END")
+end
+end

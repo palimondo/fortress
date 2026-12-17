@@ -1,0 +1,15 @@
+component RvArrowSpecificity
+export Executable
+f(g: ZZ32 -> ZZ32): String = "f(g: ZZ32 -> ZZ32)"
+f(g: Any -> ZZ32): String = "f(g: Any -> ZZ32)"
+h(x: Any): ZZ32 = 1
+k(x: ZZ32): ZZ32 = 2
+run(): () = do
+    hz: ZZ32 -> ZZ32 = h
+    println("h: " f(h))
+    println("k: " f(k))
+    println("hz: " f(hz))
+    println("fn Any: " f(fn (x: Any): ZZ32 => 3))
+    println("fn ZZ32: " f(fn (x: ZZ32): ZZ32 => 3))
+end
+end

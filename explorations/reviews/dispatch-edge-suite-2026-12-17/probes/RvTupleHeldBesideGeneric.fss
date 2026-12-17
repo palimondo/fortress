@@ -1,0 +1,17 @@
+component RvTupleHeldBesideGeneric
+export Executable
+f[\T\](x: T): String = "f[T](x: T)"
+f(a: ZZ32, b: ZZ32): String = "f(a: ZZ32, b: ZZ32)"
+object O
+    m(x: Any): String = "O.m(x: Any)"
+    m(a: ZZ32, b: ZZ32): String = "O.m(a: ZZ32, b: ZZ32)"
+end
+run(): () = do
+    t: Any = (3, 4)
+    p: Any = (3, "s")
+    println(f(t))
+    println(f(p))
+    println(O.m(t))
+    println(O.m(p))
+end
+end

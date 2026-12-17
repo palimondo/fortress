@@ -1,0 +1,12 @@
+component RvVarargsSubtypeMeetEmpty
+export Executable
+f(xs: ZZ32...): String = "ZZ32s"
+f(ys: Any...): String = "Anys"
+run(): () = do
+    a: ZZ32 = 3
+    println(f(a))
+    println(f("s"))
+    println(f())
+    println("END")
+end
+end

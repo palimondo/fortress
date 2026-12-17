@@ -4,10 +4,13 @@
 # bin/fortress and caches. Writes <work-dir>/out/<P>.<walk|prelude|one>.txt, each ending "rc=<exit>", and prints
 # for each run its last lines that are not blank. Set up the call as the fortress-repo skill says first
 # (JAVA_HOME, FORTRESS_HOME=<tree>, FORTRESS_THREADS=1, TMPDIR, JAVA_FLAGS). A probe that imports components
-# of its own folder is run from the copy of that whole folder.
+# of its own folder is run from the copy of that whole folder. Probe paths may be relative to the folder the script
+# starts in.
 T=$1 ; W=$2 ; shift 2
+S=$PWD
 mkdir -p "$W/out"
 for f in "$@" ; do
+  cd "$S" || exit 2
   d=$(cd "$(dirname "$f")" && pwd) ; p=$(basename "$f" .fss)
   c="$W/src/$(echo "$d" | md5sum | cut -c1-8)" ; mkdir -p "$c" ; cp -a "$d"/*.fss "$d"/*.fsi "$c"/ 2>/dev/null
   cd "$c" || continue

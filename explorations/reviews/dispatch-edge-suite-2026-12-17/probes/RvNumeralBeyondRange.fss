@@ -1,0 +1,13 @@
+component RvNumeralBeyondRange
+export Executable
+k(x: Any): String = "any"
+k(x: NN32): String = "nn32"
+kk(a: Any, b: Any): String = "any"
+kk(a: NN32, b: NN32): String = "nn32"
+run(): () = do
+    println(k(4294967295))
+    println(k(4294967296))
+    println(kk(1, 4294967296))
+    println(kk(1, 2))
+end
+end

@@ -1,0 +1,17 @@
+component RvNestedTupleNotFlattened
+export Executable
+f(a: ZZ32, b: ZZ32, c: ZZ32): String = "three"
+f(p: (ZZ32, ZZ32), c: ZZ32): String = "pair then one"
+f(a: ZZ32, q: (ZZ32, ZZ32)): String = "one then pair"
+run(): () = do
+    a: ZZ32 = 3
+    t: (ZZ32, ZZ32) = (a, a)
+    x: Any = t
+    println(f(a, a, a))
+    println(f((a, a), a))
+    println(f(a, (a, a)))
+    println(f(t, a))
+    println(f(a, t))
+    println("END")
+end
+end

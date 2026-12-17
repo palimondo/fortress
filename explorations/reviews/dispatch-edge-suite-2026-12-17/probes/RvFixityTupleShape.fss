@@ -1,0 +1,14 @@
+component RvFixityTupleShape
+export Executable
+opr OTIMES(p: (ZZ32, ZZ32)): String = "prefix at a pair"
+opr OTIMES(a: ZZ32, b: ZZ32): String = "infix"
+run(): () = do
+    a: ZZ32 = 3
+    b: ZZ32 = 4
+    t: (ZZ32, ZZ32) = (a, b)
+    println(a OTIMES b)
+    println(OTIMES t)
+    println(OTIMES (a, b))
+    println("END")
+end
+end

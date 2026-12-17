@@ -1,0 +1,16 @@
+component RvDottedAndFunctionalOneName
+export Executable
+trait T
+    m(x: String): String = "dotted"
+end
+trait U
+    m(self, x: ZZ32): String = "functional"
+end
+object O extends { T, U } end
+run(): () = do
+    a: ZZ32 = 3
+    println(O.m("s"))
+    println(m(O, a))
+    println("END")
+end
+end

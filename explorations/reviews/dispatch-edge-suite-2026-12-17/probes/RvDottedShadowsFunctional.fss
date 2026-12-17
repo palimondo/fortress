@@ -1,0 +1,17 @@
+component RvDottedShadowsFunctional
+export Executable
+trait U
+    m(self): String = "functional U.m(self)"
+end
+object Uo extends U end
+trait T
+    m(x: String): String = "dotted T.m(x: String)"
+    inner(u: U): String = m(u)
+end
+object O extends T end
+z: String = O.inner(Uo)
+run(): () = do
+    println(z)
+    println("END")
+end
+end

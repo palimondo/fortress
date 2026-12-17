@@ -1,0 +1,13 @@
+component RvNakedCallInherited
+export Executable
+m(x: ZZ32): String = "top-level m(x: ZZ32)"
+trait T
+    m(x: String): String = "T.m(x: String)"
+end
+object O extends T
+    inner(): String = m("s")
+end
+run(): () = do
+    println(O.inner())
+end
+end
