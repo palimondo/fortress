@@ -150,3 +150,46 @@ Each is a compiled test that fails on the base:
 3. From `GmMeetInherited`: 'Invalid overloading of v in trait BothG', 'has 4 errors'; the base has 2.
 4. From `GmBinderGetterRun`: 'Invalid overloading of side in object BothShape'. The base compiles it, and it runs 'binder 7'.
 5. Guards that pass on both, against a regression: `GmCallSubBound` (related bounds) and `GmSelfTypedZero` (the self-typed redeclared getter that crashed the first prototype).
+
+## The library part, built: the distance and the count at 0
+
+The coordinator asked for this second pass: finish the library part, so that rung C starts from a patch at 0 errors. `prototype.patch` now holds it. It was built in a new scratch worktree seeded from `fortress-base42` (`059a990bb5`) with the earlier patch applied, and the worktree is removed.
+
+**The declarations.** There are 13, each in the api and the component, in four files: `Library/FortressLibrary.fsi`, `Library/FortressLibrary.fss`, `Library/RangeInternals.fsi` and `Library/RangeInternals.fss` (31 added lines). Each is a declaration on the meet in the providing type, as F-82's range meets are. Each keeps the body that walk runs today, and the component's line names the meet in a comment.
+
+- `abstract getter holds(): Boolean` in `Maybe` and in `UniqueItem`. Abstract, because every listed object declares its own.
+- `getter isEmpty(): Boolean = |self| = 0` in `FullRange[\I\]`, the meet of `Indexed`'s and `Range`'s. It takes `Indexed`'s body; `Range`'s is abstract. It covers `CompactFullRange`, `StridedFullRange` and `FullScalarRange` below it.
+- `isEmpty` in `FullRange2D` and `FullRange3D`, the meet of `FullRange`'s and `Range2D`'s or `Range3D`'s. It takes `Range2D`'s or `Range3D`'s body, `self.range1.isEmpty OR self.range2.isEmpty` (and `OR self.range3.isEmpty`), as F-82 gives these two types `Range2D`'s `IN`. It covers `CompactFullRange2D/3D` and `StridedFullRange2D/3D`.
+- `isEmpty` in the eight objects `OpenRange2D`, `OpenRange3D`, `ExtentRange2D`, `ExtentRange3D`, `LeftRange2D`, `LeftRange3D`, `RightRange2D` and `RightRange3D`, the meet of the partial range's and `Range2D`'s or `Range3D`'s. Each takes `Range2D`'s or `Range3D`'s body.
+
+My first draft gave these eight objects the partial ranges' own body, `false`. Walk answers `true` today for `#(0,2)` and `#(2,0,2)`, which is `Range2D`'s and `Range3D`'s body. So the bodies follow walk's run, not the partial ranges' declarations. `ExtentRange`'s own `false` (`Library/FortressLibrary.fss:4438`) stays as it is. It is not what walk runs for these two objects.
+
+**The stages:**
+
+- **Distance stage** (`explorations/coordinator/tools/distance/run.sh`): `#total 0`, `#crash none`, 153 s. One misplaced api line first left 15 errors: `FullRange`'s `isEmpty` had gone into `CompactFullRange`'s api, and one export error with it. Moving it to `FullRange` cleared all 15.
+- **Count stage** (`explorations/coordinator/tools/checker-count/run.sh`): `#total 0`, `#locations 0`, `#crash none`. Its table equals the base's. Its `run.txt` equals the base's once each tree's path is replaced by one word: `diff` prints nothing.
+
+**The checker's time (P-148).** The count stage, now comparable, ran base and change in turn, alone on the machine. Machine: 4 CPUs; Intel(R) Xeon(R) Processor @ 2.30GHz, cpu family 6, model 167, cpu MHz 2300.000; booted 2026-12-17 17:23:56, a different boot and CPU model from the earlier section's; openjdk 25.0.5.1; `FORTRESS_THREADS=1`; load 1.3 to 1.5.
+
+| Run | Seconds |
+|---|---|
+| base | 96.5 |
+| change | 92.7 |
+| base again | 95.5 |
+| change again | 96.2 |
+
+No difference beyond the noise. The prototype still carries the one-candidate shortcut. The earlier section showed that it gives the full path's results exactly and saves no measurable time, so the rung can drop it.
+
+**Walk keeps today's answers:**
+
+- `GmRangeIsEmptyWalk.fss` (beside this file) reads `isEmpty` on 24 ranges, covering every type that gets a declaration: full ranges of one, two and three dimensions, empty and not, strided, and the 2D and 3D left, right, extent and open ranges. Its output under the base's walk (`old-fortress.sh` on `fortress-base42`) and under the edited library is the same: `diff` prints nothing.
+- The walk tests that exercise ranges all run to their end with exit 0 on the edited library: `RangeDeclarations` (F-82's gate), `RangeBodiesWalk`, `RangePrototype`, `RangeTest`, `RangeEmptyHashRungO`, `RangeSizeRungO`, `RangeKindBodies`, `RangeNarrowKinds`, `RangeBoundedEveryForward`, `StridedRange3DShiftWalk`, `RangeTupleShiftWalk`, `rangeOperators` and `OpenRangeCase`. Run directly, not through the harness.
+- The earlier section's `ExclusionRemainderRungH`, which reads `holds`, ran on the `holds` edit.
+
+**The 70 compiled getter and setter tests:** the same results as before. In one JVM with the three link tests the run tests need: 182 steps, one failure, `XXXGetterBoundOrderChecker`, now 'has 2 errors' where its key expects 1. That is the change the rung makes to it.
+
+**For the rung:**
+- The library part is 13 declarations in four files, all built and proven here.
+- The checker's part is about 100 lines plus the `declaredOf` line, less the prototype's switches and audit.
+- The stages are at 0, and the count stage shows no time cost.
+- Still for the rung: drop the shortcut and the switches, fold `getterArrow`, write the tests listed above, and run the whole tracks, which this probe did not run.
