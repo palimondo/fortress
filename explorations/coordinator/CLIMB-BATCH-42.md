@@ -1210,11 +1210,11 @@ Walk checks no static types until it runs the checker (P-12), and stays as it is
 
 **Specification.** `basic/types-vals-vars.tex`, "Type Aliases", and `basic/components/source-code.tex:288`, "Export Statements". Report any sentence that your change makes false.
 
-**Files.** `compiler/PreTypeCheckDesugarer.java`, the new `compiler/TypeAliasExpander.java`, `scala_src/typechecker/IndexBuilder.scala`, `compiler/disambiguator/TypeDisambiguator.java`, `scala_src/typechecker/TraitTable.scala`, and `scala_src/typechecker/ExportChecker.scala`, where the export check requires each alias of an exported api in the component and compares the two, as fork X21 settles; your tests, one of them a component whose alias differs from its api's, refused, and one that leaves it out, refused.
+**Files.** `compiler/PreTypeCheckDesugarer.java`, the new `compiler/TypeAliasExpander.java`, `scala_src/typechecker/IndexBuilder.scala`, `compiler/disambiguator/TypeDisambiguator.java`, `scala_src/typechecker/TraitTable.scala`, and `scala_src/typechecker/ExportChecker.scala`, where the export check requires each alias of an exported api in the component and compares the two, as fork X21 settles; `Library/FortressLibrary.fsi` and `.fss`, where the one library declares the double-struck spelling of each of its number types as an alias, `type ℤ32 = ZZ32` and so `ℤ64`, `ℤ`, `ℕ32`, `ℕ64`, `ℚ`, `ℝ32` and `ℝ64` (P-197), in the api and again in the component, with a test on walk and one compiled against the one library that declares, computes and prints through each; your tests, one of them a component whose alias differs from its api's, refused, and one that leaves it out, refused.
 
 **Reserved points.** A program of the tracks or of step 7's list whose verdict changes. A slowdown of the count stage of several times.
 
-**Overlaps by file.** None found by a grep of this record for the six files; the generator's overlap check confirms it.
+**Overlaps by file.** `Library/FortressLibrary.fsi` and `.fss`, which rungs S, B and the getter rung also edit, at other declarations; none on the other six files, by a grep of this record; the generator's overlap check confirms it.
 
 ### The rule the rungs keep, and how they meet
 
