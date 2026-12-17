@@ -5146,3 +5146,7 @@ pointer words refreshed in: F-27, F-76, F-175
 ### P-196
 
 2026-12-17 07:40Z · added · by curator: his answer at about 07:4x UTC on 2026-12-17 to decision 7 of reviews/value-types-overview-2026-12-17.md: 'If the specification already names ZZ8 and ZZ16, NN8 and NN16 ... We should build them now ... I feel strongly that we should try and go into the bit thingy ... I think we should weigh the implementation with all the specified things before we go and design the representation ... I'm not hearing you saying you'll go and tell the thing to prototype stuff on Valhalla to understand what's the value object story there, because that's what should dictate our implementation, so that we do not stray far from what will be running fast natively on JVM.'
+
+### P-197
+
+2026-12-17 08:16Z · added · by curator: his answer at about 08:0x UTC on 2026-12-17 to the coordinator's account of type aliases and of the restart's commented-out section (the scout's finding, 275b907733)
