@@ -25,6 +25,13 @@
 - `coordinator/CLIMB-BATCH-42.md`: K1, F, S, B, M1, M2; H, E, T, L, G, D (the collision fixes); U, W1, W2, Q (the edge-case suite). About 12.9M tokens written, 15.1M with the reserve, 15.5 to 19 hours; 19 to 28 points of a fresh week. Launch after Friday's reset, at his explicit go only.
 - Before the launch: the fresh Fable reader's check of the new and changed sections; steps 6 and 12 of "Before the launch" are stale (both fixes landed); disk cleanup; base42 at `059a990bb5` matches main's code (check `git diff --stat 059a990bb5 main -- ProjectFortress Library bin build.xml`); spend.py and the panel; the page republished (https://claude.ai/artifact/8uRgYye39Vt1cmsQLont7g); check-ins.
 
+## Since 03:5x UTC 12-17 (before the compaction)
+
+- P-195 (his): every floating-point rounding operator of the specification implemented; on the JVM by the exact software correction; the slowdown in the implementation's documentation, never the specification; hardware rounding for a later native backend. P-73's ⊡ (`BOXDOT`) kept as the specification's second spelling, at his word.
+- The value-types overview: `reviews/value-types-overview-2026-12-17.md` (`c76aa113f1`), with receipts; Fable 5.2 reviews and improves it now (in flight at the compaction: check its commit on `main`; relaunch by the same brief if absent). Then put his open decisions to him one at a time, sources first: (1) C1's rows with a storage kind narrower than `int` from the start, the overview's recommendation (b); (3) a mixed-kind stored stress program; (7) the specification's ZZ8 to NN16 and `BinaryWord`; (8) Float16 and bfloat16; (10) byte input and output. File the overview's draft row (F-326's NaN flaw, shown by probe P1) and fix the stale citations it lists.
+- Strings (`reviews/strings-in-fortress-2026-11-07.md`): `String` is stored and indexed in UTF-16 units, so `s[i]` can be half a character; the coordinator told him otherwise at 07:0x and corrected it. Its question 80 (code points or units) is unanswered.
+- Attribution, his word of 07:2x: name a rule by its source (the specification's, the team's code, or his decision that adopts one); never "his rule" for the specification's.
+
 ## Open, in order
 
 1. Before an ask, sources first: R-1486's options; L1 (a local function named like a top-level function, refused on every path; the design's section 9).
