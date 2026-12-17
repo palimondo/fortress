@@ -22781,3 +22781,9 @@ closed by 808c6ef23
 closed by 9aacbb04c
 
 | 1487 | two compiles of one program by one build can write an overloaded function value's intersection type with its arrows in either order, by the compile JVM's identity-hash sequence: `XXXOverloadedFnValueCaptured`'s captured `f` is `Intersection⟦Arrow⟦Any,ZZ32⟧,Arrow⟦ZZ32,ZZ32⟧⟧` or the reverse | NEGATIVE-VERIFIED | implementation gap (checker) | silent | none | the determinism fix | siblings: 1484, 1421. At 808c6ef236 (the build in /home/user/fortress-base42), `compiler_tests/XXXOverloadedFnValueCaptured.fss` compiled cold, alone in its JVM, under the default flags and under -XX:hashCode=3 -XX:-UseCompactObjectHeaders differs in the component class and `$\=fn@12\!9-15\!4` (checkcast and constructor descriptor); with the compact headers on, the default and -XX:hashCode=0 to =4 gave one form. At 3bd0dea8a6 the default against =3 differed. Read in code: `STypeEnv.extractFunctionBindings` puts the arrows into a HashSet in the order of a set of Functionals (`scala_src/typechecker/staticenv/STypeEnv.scala:296`, `:325`). |
+
+### Row 1485
+
+closed by 797e4a776
+
+| 1485 | the compiled checker accepts a varargs function beside a plain one of the same parameter types, `f(x: ZZ32...)` and `f(a: ZZ32, b: ZZ32)`, which the varargs expansion makes duplicates, and the code generator then stops: 'Likely bug in static analysis, apparently malformed overload set not rejected' | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/overloading.tex`, "Applicability for Functionals with Varargs and Keyword Parameters" | explorations/compile-ladder/fix-deterministic-compile/probes/VarSig.fss | the determinism fix, its skeptic | siblings: 1086, 1228. At 808c6ef236, `fortress compile VarSig.fss` exits 255 from `OverloadSet.split`, naming both declarations as `f(ZZ32, ZZ32)`; the same at 3bd0dea8a6. Walk refuses the pair at load: 'fails because of ambiguity in overlapping rest (...) parameters'. |
