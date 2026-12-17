@@ -1,0 +1,17 @@
+component VarDotInherit
+export Executable
+
+trait T
+  m(x: ZZ32, y: ZZ32): ZZ32 = 1
+end
+trait U extends T
+  m(x: ZZ32...): ZZ32 = 2
+end
+object O extends U end
+
+run(): () = do
+    y: ZZ32 = 3
+    println(O.m(y))
+  end
+
+end
