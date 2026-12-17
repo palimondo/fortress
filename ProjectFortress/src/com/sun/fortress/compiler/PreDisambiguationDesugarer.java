@@ -23,6 +23,7 @@ import com.sun.fortress.exceptions.StaticError;
 import com.sun.fortress.nodes.APIName;
 import com.sun.fortress.nodes.Api;
 import com.sun.fortress.nodes.Component;
+import com.sun.fortress.nodes_util.DesugarerUtil;
 import com.sun.fortress.scala_src.typechecker.IndexBuilder;
 
 import edu.rice.cs.plt.iter.IterUtil;
@@ -68,7 +69,12 @@ public class PreDisambiguationDesugarer {
 
     public static Api desugarApi(ApiIndex apiIndex, GlobalEnvironment env) {
         Api api = (Api)apiIndex.ast();
-        api = (Api) api.accept( new PreDisambiguationDesugaringVisitor() );
+        DesugarerUtil.beginUnit(api);
+        try {
+            api = (Api) api.accept( new PreDisambiguationDesugaringVisitor() );
+        } finally {
+            DesugarerUtil.endUnit();
+        }
         return api;
     }
 
@@ -90,7 +96,12 @@ public class PreDisambiguationDesugarer {
     public static Component desugarComponent(ComponentIndex component,
                                              GlobalEnvironment env) {
         Component comp = (Component) component.ast();
-        comp = (Component) comp.accept( new PreDisambiguationDesugaringVisitor() );
+        DesugarerUtil.beginUnit(comp);
+        try {
+            comp = (Component) comp.accept( new PreDisambiguationDesugaringVisitor() );
+        } finally {
+            DesugarerUtil.endUnit();
+        }
 
         // Desugar chain exprs into compound operator expressions.
         if (Shell.getChainExprDesugaring()) {

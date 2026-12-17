@@ -162,9 +162,14 @@ public class ManglingClassWriter extends ClassVisitor {
     }
 
 
+    /**
+     * A class's SourceFile attribute names its source file without the file's
+     * folders, as javac's does, so that the class does not depend on where the
+     * source sits on disk.
+     */
     @Override
     public void visitSource(String file, String debug) {
-        // TODO Auto-generated method stub
+        if (file != null) file = new java.io.File(file).getName();
         super.visitSource(file, debug);
     }
 

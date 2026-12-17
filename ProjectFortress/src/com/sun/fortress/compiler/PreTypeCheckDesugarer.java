@@ -23,6 +23,7 @@ import com.sun.fortress.nodes.Component;
 import com.sun.fortress.nodes.Api;
 import com.sun.fortress.nodes.APIName;
 import com.sun.fortress.nodes.Node;
+import com.sun.fortress.nodes_util.DesugarerUtil;
 import com.sun.fortress.nodes_util.Span;
 import com.sun.fortress.scala_src.typechecker.IndexBuilder;
 import com.sun.fortress.scala_src.typechecker.TraitTable;
@@ -125,7 +126,12 @@ public class PreTypeCheckDesugarer {
 	    comp = (Component) comp.accept(abstractDesugarer);
         }
         
-	comp = (Component) comp.accept( new PreTypeCheckDesugaringVisitor() );
+        DesugarerUtil.resumeUnit(comp);
+        try {
+            comp = (Component) comp.accept( new PreTypeCheckDesugaringVisitor() );
+        } finally {
+            DesugarerUtil.endUnit();
+        }
 
         return comp;
     }

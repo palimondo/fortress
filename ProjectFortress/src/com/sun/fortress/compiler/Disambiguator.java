@@ -41,6 +41,7 @@ import com.sun.fortress.nodes.GrammarDecl;
 import com.sun.fortress.nodes.Id;
 import com.sun.fortress.nodes.IdOrOpOrAnonymousName;
 import com.sun.fortress.nodes_util.ASTIO;
+import com.sun.fortress.nodes_util.DesugarerUtil;
 import com.sun.fortress.scala_src.disambiguator.ExprDisambiguator;
 import com.sun.fortress.scala_src.disambiguator.SelfParamDisambiguator;
 import com.sun.fortress.scala_src.linker.ExportExpander;
@@ -326,7 +327,12 @@ public class Disambiguator {
             }
 
             PatternMatchingDesugarer pm = new PatternMatchingDesugarer(index, globalEnv);
-            comp = (Component) pm.desugar();
+            DesugarerUtil.resumeUnit(comp);
+            try {
+                comp = (Component) pm.desugar();
+            } finally {
+                DesugarerUtil.endUnit();
+            }
             errors.addAll(pm.getErrors());
 
             comp = (Component) new PatternMatchingDesugaredSimplifier(comp).simplifier();
