@@ -1,5 +1,5 @@
 diff --git a/Library/FortressLibrary.fsi b/Library/FortressLibrary.fsi
-index 58d537cebb..9e3976d133 100644
+index 58d537cebb..bc7eb0f958 100644
 --- a/Library/FortressLibrary.fsi
 +++ b/Library/FortressLibrary.fsi
 @@ -1080,6 +1080,7 @@ just(t:Any):AnyMaybe
@@ -18,14 +18,14 @@ index 58d537cebb..9e3976d133 100644
      opr SQCAP(self, o: UniqueItem[\T\]): UniqueItem[\T\]
      opr SQCUP(self, o: UniqueItem[\T\]): UniqueItem[\T\]
      unique(self): Maybe[\T\]
-@@ -2446,6 +2448,7 @@ trait FullRange[\I extends Index\] extends { RangeWithLeft[\I\], RangeWithRight[
- end
+@@ -2438,6 +2440,7 @@ end
  
- trait CompactFullRange[\I extends Index\] extends FullRange[\I\]
+ trait FullRange[\I extends Index\] extends { RangeWithLeft[\I\], RangeWithRight[\I\], RangeWithExtent[\I\], Indexed[\I, I\] }
+     abstract getter extent(): Just[\I\]
 +    getter isEmpty(): Boolean
-     getter lower(): I
-     getter upper(): I
-     abstract opr |self| : ZZ32
+     narrowToRange(other:OpenRange[\I\]): FullRange[\I\]
+     abstract narrowToRange(other:Range[\I\]): FullRange[\I\]
+     abstract opr IN(n: I, self): Boolean
 diff --git a/Library/FortressLibrary.fss b/Library/FortressLibrary.fss
 index 9485d2523a..74ec25391b 100644
 --- a/Library/FortressLibrary.fss
