@@ -32,11 +32,11 @@
 - Strings (`reviews/strings-in-fortress-2026-11-07.md`): `String` is stored and indexed in UTF-16 units, so `s[i]` can be half a character; the coordinator told him otherwise at 07:0x and corrected it. Its question 80 (code points or units) is unanswered.
 - Attribution, his word of 07:2x: name a rule by its source (the specification's, the team's code, or his decision that adopts one); never "his rule" for the specification's.
 
-## Running since 07:5x UTC 12-17 (P-196's two workers, Opus, Agent tool)
+## Running since 13:3x UTC 12-17
 
-- The inventory of specified types against the design: `reviews/specified-types-inventory-2026-12-17.md`; estimate 2M to 4M tokens written.
-- The Valhalla probe of mixed and sub-word value classes on JDK 28 EA: `perf-probes/valhalla-mixed/REPORT.md`; estimate 2M to 4M tokens written.
-- When they end: report to him; then the design documents revised before C1 is briefed (PLAN's value-types line).
+- The getter probe, an Opus Agent-tool worker at `xhigh`, at his word ("Launch probe now", at 94 % of the week's quota): `compile-ladder/plan-42/probes/getter-method-checking/BRIEF.md`, its report `REPORT.md` beside it; estimate 1M to 2M tokens written. Its report may change climb batch 42's rung Q ("Before the launch" step 18).
+- P-196's two workers and the alias probe have finished; their reports are on `main`.
+- Check-in armed for the reset, 10:00 UTC 12-18: "Weekly reset: start the post-reset work".
 
 ## Open, in order
 
