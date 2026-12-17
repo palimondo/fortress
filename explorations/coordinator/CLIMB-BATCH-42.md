@@ -14,7 +14,7 @@
 
 ## 1. The manifest, rung by rung
 
-The batch's generator writes the manifest from this section. Each rung's `section` is its section 4 heading, word for word without its backticks. The batch is one run, climb batch 42, with the sixteen rungs K1, F, S, B, M1, M2, H, E, T, L, G, D, U, W1, W2 and Q in that order. A rung's id is a capital letter, with a digit where the rung table's name or a pair of rungs has one, as climb batch 40b's W1 and W2. No two rungs edit one declaration, method, trait body, operator or test file; S and B edit two library files each, in declarations of their own, and M1 and M2 add files to one folder, each under names of its own; K1 and H share `CodeGen.java`, and K1, T and L share `NamingCzar.java`, each in declarations of its own; W1 and W2 share walk's `OverloadedFunction.java`, and G and Q the checker's `STypesUtil.scala`, each in declarations of its own (section 4, "The rule the rungs keep, and how they meet"). The expected minutes order the scatter only. REC stands for `doc:explorations/coordinator/CLIMB-BATCH-42.md#`, SPEC for `doc:Specification/`, and SRC for `code:ProjectFortress/src/com/sun/fortress/`. A briefing key marked (check) is also in the rung's `checks` list, which its skeptic, a judge and a repair round read. Every key outside REC was checked with `facts-extract.sh --check` on `9138d2f6d0`, each matching one place, and the keys of U, W1, W2 and Q and K1's added key on `d90e35fd11`; REC's on this record as committed.
+The batch's generator writes the manifest from this section. Each rung's `section` is its section 4 heading, word for word without its backticks. The batch is one run, climb batch 42, with the seventeen rungs K1, F, S, B, M1, M2, H, E, T, L, G, D, U, W1, W2, Q and A in that order. A rung's id is a capital letter, with a digit where the rung table's name or a pair of rungs has one, as climb batch 40b's W1 and W2. No two rungs edit one declaration, method, trait body, operator or test file; S and B edit two library files each, in declarations of their own, and M1 and M2 add files to one folder, each under names of its own; K1 and H share `CodeGen.java`, and K1, T and L share `NamingCzar.java`, each in declarations of its own; W1 and W2 share walk's `OverloadedFunction.java`, and G and Q the checker's `STypesUtil.scala`, each in declarations of its own (section 4, "The rule the rungs keep, and how they meet"). The expected minutes order the scatter only. REC stands for `doc:explorations/coordinator/CLIMB-BATCH-42.md#`, SPEC for `doc:Specification/`, and SRC for `code:ProjectFortress/src/com/sun/fortress/`. A briefing key marked (check) is also in the rung's `checks` list, which its skeptic, a judge and a repair round read. Every key outside REC was checked with `facts-extract.sh --check` on `9138d2f6d0`, each matching one place, and the keys of U, W1, W2 and Q and K1's added key on `d90e35fd11`; REC's on this record as committed.
 
 | id | slug | title | phase | expected minutes |
 |---|---|---|---|---|
@@ -34,6 +34,7 @@ The batch's generator writes the manifest from this section. Each rung's `sectio
 | W1 | `rung-walk-load-check-overloads` | Walk's load check: four overload sets that the specification refuses | 4 | 200 |
 | W2 | `rung-walk-choice-varargs-numerals` | Walk's choice: a plain declaration over a varargs expansion, and numerals through a pair parameter | 4 | 120 |
 | Q | `rung-checker-two-ambiguous-reads` | A getter read through two bounds and an overloaded function value at a generic arrow refused as ambiguous | 4 | 180 |
+| A | `rung-front-type-aliases` | Type aliases, as the Working Draft defines them, expanded once before the checker on both paths | 6 | 150 |
 
 Fields common to the rungs:
 
@@ -451,6 +452,27 @@ Fields common to the rungs:
   - `doc:.claude/skills/fortress-repo/references/compiler.md#The checker's time`: the timing's steps and what you report.
   - REC `Forks the batch takes` (check): the defaults you build.
 
+### A
+- **slug:** `rung-front-type-aliases`
+- **worktree:** `/home/user/fortress-front-type-aliases`
+- **phase:** 6
+- **section:** `A. Type aliases, as the Working Draft defines them, expanded once before the checker on both paths (R-18; P-197)`
+- **blurb:** `type IntList = List[\ZZ64\]` stops both paths at the index builder today ("Not yet implemented: TypeAlias", R-18); the probe of 17 December made aliases work on both paths with one expander in the phase that both run before the checker, and this rung lands it with its tests, at the curator's word that the alias rung goes into this batch (P-197).
+- **points to report:**
+  - Each test, failing on the base with its expected failure echoed, and passing after.
+  - What the specification's export section says of an api's alias, and what you built for it (fork X21).
+  - The count's and the distance's tables after your change, against the last landed gate's.
+  - The checker's timing: each run's seconds, the diff of the base and change tables, and the second pass.
+  - The tracks' results and step 7's list.
+  - Each open row that cites a file you edited, beyond R-18, and why it stays (P-180; fork X3).
+  - Each sentence of the specification that your change makes false, before and after.
+- **briefing** (5 keys, 4 checks):
+  - ledger:18 (check): the refusal that closes.
+  - P-197 (check): the Working Draft's aliases, built.
+  - `doc:explorations/compile-ladder/plan-42/probes/type-aliases/REPORT.md#Where the change goes (paths under \`ProjectFortress/src/com/sun/fortress/\`)` (check): where the probe put the change, and its patch beside the report.
+  - P-148 (check): the checker's speed, timed before and after.
+  - `doc:.claude/skills/fortress-repo/references/compiler.md#The checker's time`: the timing's steps and what you report.
+
 ## 2. For the curator
 
 ### The words this record uses
@@ -597,6 +619,7 @@ Section 5 gives each its home: the rest of the rung table (batch B1 on: C1, S1, 
   - M1 about 0.65M and M2 about 0.7M: scripted lists and moves, runs of a few hundred tests; 0.15M and 0.1M of them guesses, for the helpers that tests share and for step 7's three.
   - H, E, T, L, G and D about 3.6M together, at climb batch 41's rates above (a code rung's worker 79K to 300K, a skeptic 320K to 452K): H about 0.65M, two tests, one with two names made to collide, a check in two caches, the atomic runs; E about 0.4M and T about 0.45M, half rungs, T with the atomic runs; L about 0.6M, two paths, the stages, three suites and step 7's list; G and D about 0.75M each, a change of the checker with the stages, the checker's timing and its second pass, the skeptic's own count stage, the tracks and step 7's list. About 0.5M of it is a guess, for G's site and D's rule.
   - U, W1, W2 and Q about 2.6M together, at the same rates: U about 0.55M, tests only, seven files, three renames, the keys read on walk and on both libraries, step 7's run and the system suite, its skeptic reading the keys again; W1 about 0.75M, four rules of walk's load check in two files, five refusal tests, a run with an empty cache, the system suite; W2 about 0.55M, two rules of walk's choice, a promotion, the system suite and two listed programs; Q about 0.75M, as G and D. About 0.4M of it is a guess, for W1's four rules in one rung. K1's guard, three passing cases in one renamed file, about 0.05M, inside K1's guess.
+  - A about 0.6M, added at the curator's word of 08:4x UTC on 17 December: the probe's patch exists; tests on both paths, the stages with the checker's timing, the tracks and the system suite. Not in the totals above.
   - The fixed roles about 2.2M, the gather and the merged-diff review reading sixteen rungs and the gather running their tests once (1.8M for twelve, 1.45M for six); the reserve, a ruling, a repair and a second gate, about 2.2M and 3 h 30 min, since sixteen rungs make a ruling or a repair likelier.
   - The scatter's 2,850 table minutes at two agents at a time: the longer lane about 1,425 minutes, longest first, at climb batch 41's 0.52 to 0.58 about 12 h 20 min to 13 h 50 min with the skeptics, and the fixed roles about 2 h 30 min after. Before the suite's rungs: 2,200 minutes, the longer lane about 1,100; before the six fix rungs: 1,340 minutes, the longer lane about 740.
 - **Around it:** before the launch, the fresh Fable reader's check of this record, about 0.5M on Fable (climb batch 41's took 531K), done (`coordinator/climb-batch-42-review.md`), and a fresh reader's check of the six added sections and the sections they changed, about 0.3M on Fable, and of the four sections added for the dispatch edge-case suite, K1's guard and the sections they changed, about 0.25M on Fable; the coordinator's generator, splice and base build, about 0.35M; after the landing, the record-landing and the post-batch review, about 6.5M to 8.0M for sixteen rungs (6.0M to 7.5M for twelve, 5.4M to 6.4M for six).
@@ -658,6 +681,7 @@ Each fork below builds within a decision on record or chooses where the record l
 18. **X18. U's forms, its operator, and the cases that wait.** The design's forms (its section 2): W7, a program that asserts which declaration a call runs; R, a refusal program whose key names walk's words and the checker's, `load_exception_matches=(?s).*(walk's|the checker's).*`, which walk's harness and step 7's judge both read; RF, a family of refused pairs in one program, keyed on walk's first refusal and the checker's count of errors, under walk held to one pair. The operator family uses `OTIMES`, which no library declares, in place of the probes' `BOXTIMES`, which rung B declares in the one library, and of O3's `+`: a program's own top-level operator would otherwise meet a library's. A case that a defect still breaks waits for the rung that fixes it, test first, and its row carries its probe (the design's section 5, "The rule for when a case goes in"; its section 10, "Judged wrong or open, and left for the coordinator"). This departs from `tests-writing.md`, "How a defect is recorded", where the next change in the tree writes a gated expected failure of each measured defect: such a test would be a second file beside its family's home, a case held twice, which the curator's rules forbid. **Default: so,** at the design's word, followed by the coordinator; the departure is in section 2, "Your review list". Way not taken: one expected-failure file beside each family's home, emptied case by case as the fixes land, about six files for a time.
 19. **X19. W1's and W2's sites.** Walk's `interpreter/evaluator/values/OverloadedFunction.java` holds both the load check (`finishInitializingSecondPart` and the pair rules that it calls, `:224-2600` at `d90e35fd11`) and the choice at a call (`addOverload` to `declaredStrictlyInside`, `:2617-3610`). W1 edits only the first, and `Constructor.java`'s overloaded methods; W2 only the second, and walk's numeral coercion where the reach lives outside it. A helper that both would change is not shared: each changes its own side, by a new helper where needed. W1's refusals: K4 by the Meet Rule for dotted methods with the receivers read, as `methodPairValid` already reads two generic dotted methods (F-435); A9 by the Return Type Rule over every instance that the bound admits, a tuple among them; V7 by two varargs declarations compared at their expansions at every number of arguments where both reach, none included; K9 by a type's dotted and functional methods of one name, declared or inherited. V7's two pairs are two programs: walk shows one refusal a program, and a fix that reads the element types alone passes one of the two. W2's choice: a varargs declaration read at its expansion against a plain one at the call's count; a numeral's coercion through a tuple parameter element by element. **Default: so.** Ways not taken: one walk rung of both, which the design keeps apart and which would make W1 larger; the dotted and functional methods refused in the disambiguator, which would serve both paths but is G's file in this batch.
 20. **X20. Q's rule.** Both reads are static errors in either order (P-181; `reviews/jvm-name-collisions-2026-12-17/SETTLED.md`): a getter or setter read through a type whose bounds give two that apply, neither more specific, is an ambiguous call, as the same read written as a method call already is; a call whose inference finds two instances that fit, with no rule that ranks them, is refused, and the program writes the static arguments, as the specification words the mirror case (`basic/inference.tex:252-256`). The refusal is made at the call's inference, not in `Formula.slv`, which every constraint of the checker solves. Nested domains, `hh(x: Shape)` beside `hh(x: Circle)`, which no text covers, are refused as well, since "the reading that needs no new rule is the static error wherever more than one instance fits" (`SETTLED.md`). **Default: so.** Ways not taken: the meet of the getters' types, which is P-60's exception, kept by P-181 for `comprises` alone; a new rule that picks an instance for R-1491, which no team source holds and which is the curator's to want (section 2, "The questions this batch does not decide").
+21. **X21. A's alias in an api.** Whether a component that exports an api must declare the api's aliases again: (a) it must, and the export check compares the two; (b) it sees them without declaring them; (c) it may declare them, unchecked, as the probe built. Default: what `Specification/basic/components/source-code.tex`, "Export Statements", says of an api's declarations; where it says nothing of aliases, (b), since an alias makes no new type and its expansion is the api's own; the rung reports the text it read, and a choice the text does not settle goes to the review queue as landed with its default.
 
 ### The curator's principles this batch carries
 
@@ -1165,6 +1189,32 @@ Walk checks no static types until it runs the checker (P-12), and stays as it is
 **Reserved points.** A declaration of the one library or a program of the tracks that the new refusals refuse, which the count and the tracks show. A program of step 7's list whose verdict changes. A slowdown of the count stage of several times.
 
 **Overlaps by file.** G: `STypesUtil.scala`, where G edits `exprInheritedMethods` (`:2270`) or a sibling of it and you `inferStaticParams` or its helper (`:1081-1202`), where your site is there; no declaration is shared, and the gather is expected to apply you first.
+
+### A. Type aliases, as the Working Draft defines them, expanded once before the checker on both paths (R-18; P-197)
+
+**The mission.** R-18: a type alias, `type Idx = ZZ32`, stops both paths at the index builder (`scala_src/typechecker/IndexBuilder.scala:187`, "Not yet implemented: TypeAlias"). The Working Draft defines aliases (`Specification/basic/types-vals-vars.tex`, "Type Aliases"): static parameters allowed, recursion refused, no new type, every use "expanded before type checking". The curator's P-197 builds them, after the probe of 17 December (`compile-ladder/plan-42/probes/type-aliases/REPORT.md`, with `patch.diff` and seven programs beside it), which made them work under walk and compiled, on both libraries, with one expander (`compiler/TypeAliasExpander.java`) run from `compiler/PreTypeCheckDesugarer.java`, the phase that both paths run before the checker, and fixed a crash of the checker's trait table on an api that keeps an alias (`scala_src/typechecker/TraitTable.scala:66`). Read the probe's report; take its patch as your start, and make it right: the probe ran no suite and measured no time.
+
+**The decisions this rung builds.** P-197, P-148, P-180, P-181 (two overloads that differ only by an alias are one declaration twice, a static error). Section 3's forks X3 and X21.
+
+**What you build, in order.**
+1. **The tests first,** in the probe's cases, each on walk and compiled against the one library where the program runs on it: a plain alias, an alias of an arrow type, a parameterized alias with a type and a `nat` parameter, an alias of an alias, an alias declared in an api and used by an importing component, two overloads that differ only by an alias and its expansion refused, and a direct and a mutual recursive alias refused. Group them in families, one file each, as the dispatch edge-case suite asks of tests (`reviews/dispatch-edge-suite-2026-12-17.md`), never one case in two files. Each fails on the base; echo the failure you expect, and see it.
+2. **The change,** from the probe's patch, with the checker's crash as a fix of its own (the test that shows it first).
+3. **The stages** once on your final tree, with the checker's timing (P-148): your change adds a pass over every program before the checker.
+4. **The whole tracks once,** `ant testFast` and `ant testOneLibrary`, on your final code, and the system suite, since every program runs the new pass under walk.
+
+**Not this rung.** An alias introduced by a `where` clause (the syntax tree's `WhereTypeAlias`), and aliases with `bool`, `int` or `opr` parameters: give each a ledger row with the run that shows it.
+
+**The listed programs.** Run the gate's step 7 list on your tree after your fix, as rung Q's section says.
+
+**Rows.** The gather closes R-18 with your tests; its line for `TypeAnalyzer.scala` (`:703`, now `scala_src/types/TypeAnalyzer.scala:716`) is stale.
+
+**Specification.** `basic/types-vals-vars.tex`, "Type Aliases", and `basic/components/source-code.tex:288`, "Export Statements". Report any sentence that your change makes false.
+
+**Files.** `compiler/PreTypeCheckDesugarer.java`, the new `compiler/TypeAliasExpander.java`, `scala_src/typechecker/IndexBuilder.scala`, `compiler/disambiguator/TypeDisambiguator.java`, `scala_src/typechecker/TraitTable.scala`; your tests.
+
+**Reserved points.** A program of the tracks or of step 7's list whose verdict changes. A slowdown of the count stage of several times.
+
+**Overlaps by file.** None found by a grep of this record for the five files; the generator's overlap check confirms it.
 
 ### The rule the rungs keep, and how they meet
 
