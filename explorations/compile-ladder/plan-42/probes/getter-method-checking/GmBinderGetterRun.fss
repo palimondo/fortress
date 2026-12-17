@@ -1,0 +1,19 @@
+(* A getter read on a typecase binder whose type is the intersection of two traits that each give a getter side, for an object that inherits both bodies and declares none at their meet: a program that the Meet Rule refuses (overloading.tex, "Meet Rule"), the shape that R-1073 holds and the checker accepts. The checker's FieldRef carries no arrow into the code generator, which picks the owner of side again among the intersection's conjuncts (CodeGen.java, intersectionMethodOwner: "where the call has no arrow, as a getter's ... the first is taken"). The same program written with a method side() is refused by the checker, so only the getter reaches a run. *)
+component GmBinderGetterRun
+export Executable
+
+trait Shape
+  getter side(): String = "shape side"
+end
+trait Marked
+  getter side(): ZZ32 = 7
+end
+object BothShape extends { Shape, Marked } end
+
+show(s: Shape): String = typecase s of
+    s': Marked => "binder " || s'.side
+    else => "no binder"
+  end
+
+run(): () = println(show(BothShape))
+end

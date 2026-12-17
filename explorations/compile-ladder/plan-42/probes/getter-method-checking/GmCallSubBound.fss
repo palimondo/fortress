@@ -1,0 +1,23 @@
+(* The same reads through a type parameter whose two bounds are a trait and a trait below it that declares the member again at a narrower return type, written once as a getter read, once as a dotted method call. Sub's declarations are more specific than A's: their receiver lies below A's and their parameter types are equal (overloading.tex:364-367, read with the inheritance of traits.tex:584-592). The getter path orders getters by their self types (Common.scala, smaller); the method path compares the candidates' instantiated arrows. *)
+component GmCallSubBound
+export Executable
+
+trait Animal end
+object Dog extends Animal end
+
+trait A
+  getter v(): Animal
+  m(): Animal
+end
+trait Sub extends A
+  getter v(): Dog
+  m(): Dog
+end
+
+readASub[\T extends { A, Sub }\](x: T): () = do z: Dog = x.v; () end
+readSubA[\T extends { Sub, A }\](x: T): () = do z: Dog = x.v; () end
+callASub[\T extends { A, Sub }\](x: T): () = do z: Dog = x.m(); () end
+callSubA[\T extends { Sub, A }\](x: T): () = do z: Dog = x.m(); () end
+
+run(): () = println("GmCallSubBound ran")
+end

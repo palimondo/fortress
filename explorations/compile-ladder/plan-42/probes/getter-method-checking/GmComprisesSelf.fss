@@ -1,0 +1,14 @@
+(* A member of the one listed type read on self in a trait with a comprises clause, written once as a getter read, once as a dotted method call. self has the type Q meet R, which is R (var-ref.tex, "Identifier References"); R-1071 holds the getter half. Both reads go through the one lookup, findMethodsInTraitHierarchy and traitTypesCallable, so they should get one verdict. *)
+component GmComprisesSelf
+export Executable
+
+trait Q comprises { R }
+  den(): ZZ32 = self.d
+  dm(): ZZ32 = self.mm()
+end
+object R(d: ZZ32) extends Q
+  mm(): ZZ32 = d
+end
+
+run(): () = println("GmComprisesSelf ran")
+end

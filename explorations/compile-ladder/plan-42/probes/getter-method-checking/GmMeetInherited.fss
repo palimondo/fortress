@@ -1,0 +1,29 @@
+(* The Meet Rule over what a trait inherits, written once with getters and setters, once with dotted methods. BothG inherits A's v at Dog and B's v at Animal, and A's setter over Dog and B's over Animal, and declares neither at the meet; BothM inherits the same shapes as methods m and s. By the specification the trait that provides both must provide one at their meet (overloading.tex, "Meet Rule", :411-429), getters and setters being dotted methods. The overloading check builds its dotted arrows from declared methods only (OverloadingChecker.scala, toMethodArrows), so the getters and setters are not judged. *)
+component GmMeetInherited
+export Executable
+
+trait Animal end
+object Dog extends Animal end
+
+trait A
+  getter v(): Dog
+  setter v(d: Dog): ()
+end
+trait B
+  getter v(): Animal
+  setter v(a: Animal): ()
+end
+trait BothG extends { A, B } end
+
+trait Ma
+  m(): Dog
+  s(d: Dog): ()
+end
+trait Mb
+  m(): Animal
+  s(a: Animal): ()
+end
+trait BothM extends { Ma, Mb } end
+
+run(): () = println("GmMeetInherited ran")
+end

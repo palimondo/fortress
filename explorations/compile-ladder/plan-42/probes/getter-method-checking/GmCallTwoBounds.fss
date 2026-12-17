@@ -1,0 +1,40 @@
+(* The same calls through a type parameter of two bounds, written once as getter reads and setter assignments, once as dotted method calls. A has v at Dog and m, s over Dog; B has v at Animal and m, s over Animal. By the specification, a field access is a call of a getter and an assignment to a field a call of its setter, both dotted methods (field-access.tex:24-27; traits.tex:547-570; overloading.tex:232-234), so each pair of lines below should get one verdict. The checker's method path judges applicability and refuses a tie; its getter and setter path takes the first of incomparable declarations (Common.scala, getGetterType, getSetterType). *)
+component GmCallTwoBounds
+export Executable
+
+trait Animal end
+object Dog extends Animal end
+
+trait A
+  getter v(): Dog
+  setter v(d: Dog): ()
+  m(): Dog
+  s(d: Dog): ()
+end
+trait B
+  getter v(): Animal
+  setter v(a: Animal): ()
+  m(): Animal
+  s(a: Animal): ()
+end
+
+(* 1. A read: both declarations apply, neither is more specific. *)
+readAB[\T extends { A, B }\](x: T): () = do z: Dog = x.v; () end
+readBA[\T extends { B, A }\](x: T): () = do z: Dog = x.v; () end
+callAB[\T extends { A, B }\](x: T): () = do z: Dog = x.m(); () end
+callBA[\T extends { B, A }\](x: T): () = do z: Dog = x.m(); () end
+
+(* 2. A write of an Animal: only B's declaration applies. *)
+setAnimalAB[\T extends { A, B }\](x: T, an: Animal): () = x.v := an
+setAnimalBA[\T extends { B, A }\](x: T, an: Animal): () = x.v := an
+sAnimalAB[\T extends { A, B }\](x: T, an: Animal): () = x.s(an)
+sAnimalBA[\T extends { B, A }\](x: T, an: Animal): () = x.s(an)
+
+(* 3. A write of a Dog: both apply, neither is more specific. *)
+setDogAB[\T extends { A, B }\](x: T): () = x.v := Dog
+setDogBA[\T extends { B, A }\](x: T): () = x.v := Dog
+sDogAB[\T extends { A, B }\](x: T): () = x.s(Dog)
+sDogBA[\T extends { B, A }\](x: T): () = x.s(Dog)
+
+run(): () = println("GmCallTwoBounds ran")
+end
