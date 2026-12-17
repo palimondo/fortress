@@ -1,0 +1,17 @@
+(* A program's own object named Character, a name that the one library does not declare *)
+component CgCharacterName
+export Executable
+
+object Character(code: ZZ32)
+  describe(): String = "mine"
+end
+
+twice(c: Character): ZZ32 = 2 c.code
+
+run(): () = do
+  c = Character(65)
+  println(c.describe())
+  println(twice(c))
+end
+
+end

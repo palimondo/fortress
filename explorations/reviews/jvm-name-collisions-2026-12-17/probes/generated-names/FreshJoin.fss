@@ -1,0 +1,14 @@
+export Executable
+
+(* Generic overloads whose return types are their own type parameters: the dispatch method joins the renamed returns. *)
+first[\T extends Object\](x: T, y: ZZ32): T = x
+first[\U extends Object\](x: ZZ32, y: U): U = y
+first(x: ZZ32, y: ZZ32): ZZ32 = x + y
+
+run(): () = do
+  a: Object = "a"
+  b: Object = "b"
+  println(first(a, 1))
+  println(first(1, b))
+  println(first(1, 2))
+end

@@ -1,0 +1,19 @@
+(* A generic trait's method at its type parameter beside one at ZZ32, used at the instance ZZ32 *)
+component CgGenericParamMeetsZZ32
+export Executable
+
+trait Box[\T extends Object\]
+  m(x: T): String = "at T"
+  m(x: ZZ32): String = "at ZZ32"
+end
+object B[\T extends Object\]() extends Box[\T\] end
+
+run(): () = do
+  s: Box[\String\] = B[\String\]()
+  println("String box, m(5): " || s.m(5))
+  println("String box, m(s): " || s.m("s"))
+  z: Box[\ZZ32\] = B[\ZZ32\]()
+  println("ZZ32 box, m(5): " || z.m(5))
+end
+
+end

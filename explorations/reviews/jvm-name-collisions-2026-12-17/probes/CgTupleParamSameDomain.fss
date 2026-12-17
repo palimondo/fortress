@@ -1,0 +1,12 @@
+(* A function of one pair parameter beside one of two parameters at the pair's element types *)
+component CgTupleParamSameDomain
+export Executable
+
+g(p: (ZZ32, ZZ32)): String = "pair"
+g(x: ZZ32, y: ZZ32): String = "two"
+
+run(): () = do
+  println("g(3, 4) " || g(3, 4))
+end
+
+end

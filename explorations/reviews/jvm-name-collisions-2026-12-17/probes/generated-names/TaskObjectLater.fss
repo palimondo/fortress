@@ -1,0 +1,19 @@
+export Executable
+
+(* An object named task1, beside one task class: alone the task is task0, after TaskFirst in one JVM it is task1. *)
+object task1
+  getter v(): ZZ32 = 7
+end
+
+work(n: ZZ32): ZZ32 = do
+  var s: ZZ32 = 0
+  for i <- seq(0#n) do s := s + i end
+  s
+end
+
+add(a: ZZ32, b: ZZ32): ZZ32 = a + b
+
+run(): () = do
+  println(add(work(3), work(4)))
+  println(task1.v)
+end

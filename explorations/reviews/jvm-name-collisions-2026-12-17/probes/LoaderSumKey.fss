@@ -1,0 +1,94 @@
+(* The instance cache of a generic arm of a dispatch method is keyed by the sum of each static
+   argument's serial number times a constant for its place (RTHelpers.loadClosureClass), and a hit
+   is not checked against the instance wanted.  Serial numbers are given in the order in which
+   descriptors are made, so the descriptors of O0 to O19 are made first, in order, by touch.
+   The two calls of pick then fix the static arguments (O2, O9, O0, O0, O0, O2) and
+   (O0, O0, O19, O19, O3, O0), whose serial numbers differ by a multiple of (2, 9, -19, -19, -3, 2): a vector
+   that the six constants send to 0.  Each argument is held as an Any, so that the dispatch
+   method chooses and instantiates the generic declaration when the call runs. *)
+component LoaderSumKey
+export Executable
+
+object Box[\X\] end
+object Marker[\A, B, C, D, E, F\] end
+object O0 end
+object O1 end
+object O2 end
+object O3 end
+object O4 end
+object O5 end
+object O6 end
+object O7 end
+object O8 end
+object O9 end
+object O10 end
+object O11 end
+object O12 end
+object O13 end
+object O14 end
+object O15 end
+object O16 end
+object O17 end
+object O18 end
+object O19 end
+
+touch[\A\](a: Box[\A\]): () = ()
+touch(a: Any): () = ()
+
+pick[\A, B, C, D, E, F\](a: Box[\A\], b: Box[\B\], c: Box[\C\], d: Box[\D\], e: Box[\E\], f: Box[\F\]): Any =
+  Marker[\A, B, C, D, E, F\]
+pick(a: Any, b: Any, c: Any, d: Any, e: Any, f: Any): Any = "plain"
+
+run(): () = do
+  p0: Any = Box[\O0\]
+  p1: Any = Box[\O1\]
+  p2: Any = Box[\O2\]
+  p3: Any = Box[\O3\]
+  p4: Any = Box[\O4\]
+  p5: Any = Box[\O5\]
+  p6: Any = Box[\O6\]
+  p7: Any = Box[\O7\]
+  p8: Any = Box[\O8\]
+  p9: Any = Box[\O9\]
+  p10: Any = Box[\O10\]
+  p11: Any = Box[\O11\]
+  p12: Any = Box[\O12\]
+  p13: Any = Box[\O13\]
+  p14: Any = Box[\O14\]
+  p15: Any = Box[\O15\]
+  p16: Any = Box[\O16\]
+  p17: Any = Box[\O17\]
+  p18: Any = Box[\O18\]
+  p19: Any = Box[\O19\]
+  touch(p0)
+  touch(p1)
+  touch(p2)
+  touch(p3)
+  touch(p4)
+  touch(p5)
+  touch(p6)
+  touch(p7)
+  touch(p8)
+  touch(p9)
+  touch(p10)
+  touch(p11)
+  touch(p12)
+  touch(p13)
+  touch(p14)
+  touch(p15)
+  touch(p16)
+  touch(p17)
+  touch(p18)
+  touch(p19)
+  first = pick(p2, p9, p0, p0, p0, p2)
+  println("first call done")
+  second = pick(p0, p0, p19, p19, p3, p0)
+  ok = typecase second of
+      Marker[\O0, O0, O19, O19, O3, O0\] => "RIGHT"
+      Marker[\O2, O9, O0, O0, O0, O2\] => "WRONG: the second call ran the first call's instance"
+      else => "other"
+    end
+  println(ok)
+end
+
+end

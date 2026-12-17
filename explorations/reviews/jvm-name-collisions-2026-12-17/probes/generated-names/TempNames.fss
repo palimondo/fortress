@@ -1,0 +1,11 @@
+export Executable
+
+(* A reduction, a compound assignment and a tuple binding: the desugarer names temporaries for each. *)
+run(): () = do
+  n: ZZ32 = 5
+  t: ZZ32 = SUM[i <- 0#n] (i + n)
+  var s: ZZ32 = 0
+  for i <- seq(0#n) do s += i n end
+  (a, b) = (t, s)
+  println(a + b)
+end

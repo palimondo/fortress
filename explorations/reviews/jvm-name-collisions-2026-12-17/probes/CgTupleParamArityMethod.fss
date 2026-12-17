@@ -1,0 +1,17 @@
+(* An object's dotted method of one pair parameter beside one of two parameters, called at two arguments *)
+component CgTupleParamArityMethod
+export Executable
+
+object O
+  g(p: (ZZ32, ZZ32)): String = "tuple of ZZ32"
+  g(x: Object, y: Object): String = "two Objects"
+end
+
+run(): () = do
+  a: Object = 3
+  b: Object = 4
+  println("O.g(a, b) " || O.g(a, b))
+  println("O.g(3, 4) " || O.g(3, 4))
+end
+
+end

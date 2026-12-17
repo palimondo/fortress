@@ -1,0 +1,15 @@
+(* In a trait's body the checker binds each dotted method by its name, one binding per declaration, into a map where the last one wins (STypeEnv.extendWithBindingsFromFnList), over the trait's methods in the order of a set of index entries that hash by identity (Decls.scala, dottedMethods). A bare use of the name reads that one binding. *)
+component ChkTraitBodyName
+export Executable
+
+trait T
+  m(x: ZZ32): ZZ32 = 1
+  m(x: String): ZZ32 = 2
+  k(): ZZ32 = do f = m; f(3) end
+end
+object O extends T end
+
+run(): () = do
+  println("O.k() = " || O.k())
+end
+end

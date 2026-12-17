@@ -1,0 +1,12 @@
+export Executable
+
+(* One task class, compiled first in the JVM: it takes the counter's first number. *)
+work(n: ZZ32): ZZ32 = do
+  var s: ZZ32 = 0
+  for i <- seq(0#n) do s := s + i end
+  s
+end
+
+add(a: ZZ32, b: ZZ32): ZZ32 = a + b
+
+run(): () = println(add(work(3), work(4)))

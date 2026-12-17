@@ -1,0 +1,19 @@
+export Executable
+
+(* An object named task0, beside the component's first task class, whose JVM name is the same. *)
+object task0
+  getter v(): ZZ32 = 7
+end
+
+work(n: ZZ32): ZZ32 = do
+  var s: ZZ32 = 0
+  for i <- seq(0#n) do s := s + i end
+  s
+end
+
+add(a: ZZ32, b: ZZ32): ZZ32 = a + b
+
+run(): () = do
+  println(add(work(3), work(4)))
+  println(task0.v)
+end

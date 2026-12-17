@@ -1,0 +1,27 @@
+(* Four arrows give four branches of one disjunction, which Scala keeps in insertion order (a Set of up to four elements), so the static argument follows the order of the declarations, not the identity hashes: the control for ChkOrInferFive. *)
+component ChkOrInferFour
+export Executable
+
+trait Tag[\T extends Object\] end
+object TagO[\T extends Object\] extends Tag[\T\] end
+
+which(t: Any): String = typecase t of
+    TagO[\ZZ32\] => "ZZ32"
+    TagO[\String\] => "String"
+    TagO[\Boolean\] => "Boolean"
+    TagO[\RR64\] => "RR64"
+    TagO[\ZZ64\] => "ZZ64"
+    else => "other"
+  end
+
+hh(x: ZZ32): ZZ32 = 1
+hh(x: String): ZZ32 = 2
+hh(x: Boolean): ZZ32 = 3
+hh(x: RR64): ZZ32 = 4
+
+app2[\T extends Object, U extends Object\](f: T -> U): Tag[\T\] = TagO[\T\]
+
+run(): () = do
+  println("app2(hh) instantiates T at " || which(app2(hh)))
+end
+end

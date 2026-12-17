@@ -1,0 +1,12 @@
+(* A dotted method, declared once, named as a value inside its own trait. The specification puts a dotted method's name in scope in its trait (basic/declarations.tex); walk runs it. The step 3 reproducer of the verifier's narrowing: overloading plays no part. *)
+component ChkTraitBodyOne
+export Executable
+trait T
+  m(x: ZZ32): ZZ32 = 1
+  k(): ZZ32 = do f = m; f(3) end
+end
+object O extends T end
+run(): () = do
+  println("O.k() = " || O.k())
+end
+end

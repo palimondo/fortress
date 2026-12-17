@@ -1,0 +1,23 @@
+(* The class loader stamps an instance of a generic object from its template (Instantiater).  A
+   method whose one parameter has a type parameter's type, instantiated at a tuple, also gets a
+   method at the tuple's elements (Instantiater.visitMethod), written without a check against the
+   methods that the class already has.  Beside a method declared at those elements, the instance
+   class holds two methods of one name and descriptor, and the JVM refuses it.  The checker accepts
+   the two declarations and the instance; walk refuses the instance when it is made: the two
+   declarations have the same parameter types there. *)
+component LoaderTupleDuplicate
+export Executable
+
+object Q[\T\]
+  m(x: T): String = "generic"
+  m(a: ZZ32, b: ZZ32): String = "pair"
+end
+
+run(): () = do
+  r = Q[\String\]
+  println("Q[String] made: " || r.m("x"))
+  q = Q[\(ZZ32, ZZ32)\]
+  println("Q[(ZZ32, ZZ32)] made")
+end
+
+end

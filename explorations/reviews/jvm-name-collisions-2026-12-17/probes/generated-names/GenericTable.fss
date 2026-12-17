@@ -1,0 +1,10 @@
+export Executable
+
+(* A generic function beside a plain one of its name: its instance table is a static field of the component class. *)
+ident[\T extends Object\](x: T): T = x
+ident(x: ZZ32): ZZ32 = x + 1
+
+run(): () = do
+  println(ident(3))
+  println(ident("a"))
+end

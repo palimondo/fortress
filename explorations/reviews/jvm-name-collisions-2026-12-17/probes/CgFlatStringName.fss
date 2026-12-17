@@ -1,0 +1,17 @@
+(* A program's own object named FlatString, a name that the one library's special-descriptor table enters bare, and that a program which does not import the api FlatString may declare *)
+component CgFlatStringName
+export Executable
+
+object FlatString(code: ZZ32)
+  describe(): String = "mine"
+end
+
+twice(c: FlatString): ZZ32 = 2 c.code
+
+run(): () = do
+  c = FlatString(65)
+  println(c.describe())
+  println(twice(c))
+end
+
+end

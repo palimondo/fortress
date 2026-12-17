@@ -1,0 +1,7 @@
+export Executable
+
+(* Another component with a reduction, compiled first in the same JVM. *)
+run(): () = do
+  n: ZZ32 = 3
+  println(SUM[i <- 0#n] i)
+end

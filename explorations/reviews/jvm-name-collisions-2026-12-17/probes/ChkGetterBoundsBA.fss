@@ -1,0 +1,26 @@
+(* The checker types a getter read on a receiver of several trait types by the getter whose self type is least, and among getters of incomparable self types takes the first in its list (Common.scala, getGetterType, getters.min). Here T's two bounds each declare v, at Dog and at Animal; the bounds' written order decides which type x.v gets. *)
+component ChkGetterBoundsBA
+export Executable
+
+trait Animal end
+object Dog extends Animal end
+
+trait A
+  getter v(): Dog
+end
+trait B
+  getter v(): Animal
+end
+object C extends { A, B }
+  getter v(): Dog = Dog
+end
+
+rd[\T extends { B, A }\](x: T): Dog = do
+  z: Dog = x.v
+  z
+end
+
+run(): () = do
+  println("rd(C) ran")
+end
+end

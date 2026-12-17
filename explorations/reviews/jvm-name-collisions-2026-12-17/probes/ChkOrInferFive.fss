@@ -1,0 +1,28 @@
+(* Five arrows give five branches of one disjunction, so the checker's set of branches is a hash set (Scala keeps insertion order only up to four elements). Each branch maps an inference variable, whose hash is an identity hash (NodeFactory.make_InferenceVarType), so the first solvable branch, and the static argument inferred, can follow the compile JVM's identity hashes. *)
+component ChkOrInferFive
+export Executable
+
+trait Tag[\T extends Object\] end
+object TagO[\T extends Object\] extends Tag[\T\] end
+
+which(t: Any): String = typecase t of
+    TagO[\ZZ32\] => "ZZ32"
+    TagO[\String\] => "String"
+    TagO[\Boolean\] => "Boolean"
+    TagO[\RR64\] => "RR64"
+    TagO[\ZZ64\] => "ZZ64"
+    else => "other"
+  end
+
+hh(x: ZZ32): ZZ32 = 1
+hh(x: String): ZZ32 = 2
+hh(x: Boolean): ZZ32 = 3
+hh(x: RR64): ZZ32 = 4
+hh(x: ZZ64): ZZ32 = 5
+
+app2[\T extends Object, U extends Object\](f: T -> U): Tag[\T\] = TagO[\T\]
+
+run(): () = do
+  println("app2(hh) instantiates T at " || which(app2(hh)))
+end
+end

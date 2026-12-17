@@ -1,0 +1,6 @@
+export Executable
+
+(* A top-level function named main, beside the static method main that the code generator writes into the component class. *)
+main(): () = println("the program's main")
+
+run(): () = println("run")
