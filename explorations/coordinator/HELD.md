@@ -25,6 +25,8 @@
 
 - 00:0x on 12-17 **His hesitation to let the coordinator change the batch workflow's test-first and skeptic prompts on a broad go.** His words: "I hesitate to give you such broad permissions. You are stupid clanker. I don't know how to deal with your lack of common sense here." Nothing changes in `climb-batch-workflow.js` until he has seen the exact words.
 
+- 00:5x on 12-17 **His point: an ask goes to him only after the team's rules and papers are worked through; a question they prescribe is not his.** His words: "Aren't these answers prescribed by the things like Meet rule, that is carried in several papers? I feel grossly unqualified to answer them from so little context." A research worker checks R-1491 and R-1113 against the specification, the restart, the papers and his decisions (`reviews/jvm-name-collisions-2026-12-17/SETTLED.md`) before either reaches him. The same holds for the operator diamond's options (R-1486) and the pattern parameters.
+
 ## Held in chat (2026-12-15)
 
 - 16:5x **For analysis, beside the register failures of 12-14: the coordinator wrote to him in compressed references — queue item numbers, rung codes, "the twin-test reading" — that he has not read.** His words: "Writing in this register, full of compressed references to stuff I haven't read is not helpful." The skill already forbids internal shorthand and labels not defined to him in conversation; this is a failure to follow it, not a new rule.
