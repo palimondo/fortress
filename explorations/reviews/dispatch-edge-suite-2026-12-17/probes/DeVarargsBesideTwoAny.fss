@@ -1,0 +1,20 @@
+component DeVarargsBesideTwoAny
+export Executable
+
+(* A varargs declaration whose expansion at two arguments lies inside a plain declaration of two parameters runs at two ZZ32 arguments. *)
+
+f(xs: ZZ32...): String = "f(xs: ZZ32...)"
+f(a: Any, b: Any): String = "f(a: Any, b: Any)"
+
+run(): () = do
+    a: ZZ32 = 3
+    s: String = "s"
+    println("f(a, a): " || f(a, a))
+    println("f(a, s): " || f(a, s))
+    println("f(a): " || f(a))
+    println("f(): " || f())
+    println("f(a, a, a): " || f(a, a, a))
+    println("END")
+  end
+
+end

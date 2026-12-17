@@ -1,0 +1,26 @@
+component DeNoDuplicatesFamily
+export Executable
+
+(* The form of a refusal family: four pairs that each declare one domain twice, so the No Duplicates Rule refuses each; the compiled checker reports all four, walk the first it meets. *)
+
+trait A end
+trait B end
+object C extends {A, B} end
+
+g(a: ZZ32, b: ZZ32): String = "g(a: ZZ32, b: ZZ32)"
+g(t: (ZZ32, ZZ32)): String = "g(t: (ZZ32, ZZ32))"
+
+u(): String = "u()"
+u(x: ()): String = "u(x: ())"
+
+v(xs: ZZ32...): String = "v(xs: ZZ32...)"
+v(p: (ZZ32, ZZ32)): String = "v(p: (ZZ32, ZZ32))"
+
+w[\T extends {A, B}\](x: T): String = "w[T extends {A, B}]"
+w[\U extends {B, A}\](x: U): String = "w[U extends {B, A}]"
+
+run(): () = do
+    println("END")
+  end
+
+end

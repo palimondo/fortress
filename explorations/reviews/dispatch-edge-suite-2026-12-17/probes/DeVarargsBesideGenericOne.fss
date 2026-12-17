@@ -1,0 +1,20 @@
+component DeVarargsBesideGenericOne
+export Executable
+
+(* A varargs declaration beside a generic one of one parameter of an unbounded type: the expansion is more specific at every number of arguments it takes. *)
+
+f[\T\](x: T): String = "f[T](x: T)"
+f(xs: ZZ32...): String = "f(xs: ZZ32...)"
+
+run(): () = do
+    a: ZZ32 = 3
+    s: String = "s"
+    println("f(a): " || f(a))
+    println("f(a, a): " || f(a, a))
+    println("f(): " || f())
+    println("f(s): " || f(s))
+    println("f(a, s): " || f(a, s))
+    println("END")
+  end
+
+end

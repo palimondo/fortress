@@ -1,0 +1,23 @@
+component DeNakedCallShadowed
+export Executable
+
+(* A trait's dotted method shadows the top-level function of its name inside the trait, and the top-level one runs outside it. *)
+
+m(x: ZZ32): String = "top-level m(x: ZZ32)"
+
+trait T
+  m(x: String): String = "T.m(x: String)"
+  inner(): String = m("s")
+end
+
+object O extends T end
+
+run(): () = do
+    n: ZZ32 = 3
+    println("O.inner(): " || O.inner())
+    println("O.m(s): " || O.m("s"))
+    println("m(n): " || m(n))
+    println("END")
+  end
+
+end

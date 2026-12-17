@@ -1,0 +1,16 @@
+component DeArrowParamsNoExclusion
+export Executable
+
+(* Two arrow types do not exclude each other, so declarations over ZZ32 -> ZZ32 and String -> ZZ32 overlap with nothing at their meet: the Meet Rule refuses them. *)
+
+f(g: ZZ32 -> ZZ32): String = "f(g: ZZ32 -> ZZ32)"
+f(g: String -> ZZ32): String = "f(g: String -> ZZ32)"
+
+k(x: ZZ32): ZZ32 = 2
+
+run(): () = do
+    println("f(k): " || f(k))
+    println("END")
+  end
+
+end

@@ -1,0 +1,28 @@
+component DeTwoBoundsBesideOneBound
+export Executable
+
+(* A generic declaration bounded by {A, B} lies inside a plain one over A, in either written order of the bounds, so a value of both runs the generic one and a value of A alone the plain one. *)
+
+trait A end
+trait B end
+object Both extends {A, B} end
+object OnlyA extends A end
+
+v[\T extends {A, B}\](x: T): String = "v[T extends {A, B}]"
+v(x: A): String = "v(x: A)"
+
+w(x: A): String = "w(x: A)"
+w[\T extends {B, A}\](x: T): String = "w[T extends {B, A}]"
+
+run(): () = do
+    println("v(Both): " || v(Both))
+    println("v(OnlyA): " || v(OnlyA))
+    println("w(Both): " || w(Both))
+    println("w(OnlyA): " || w(OnlyA))
+    ab: A = Both
+    println("v(ab), ab: A = Both: " || v(ab))
+    println("w(ab), ab: A = Both: " || w(ab))
+    println("END")
+  end
+
+end

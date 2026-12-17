@@ -1,0 +1,20 @@
+component DeOwnWiderMethodNoMeet
+export Executable
+
+(* An object's own m(x: Any) beside an inherited m(x: ZZ32), without override: neither is more specific with its receiver read, and nothing is at their meet, so the Meet Rule for dotted methods refuses them. *)
+
+trait T
+  m(x: ZZ32): String = "T.m(x: ZZ32)"
+end
+
+object O extends T
+  m(x: Any): String = "O.m(x: Any)"
+end
+
+run(): () = do
+    n: ZZ32 = 3
+    println("O.m(n): " || O.m(n))
+    println("END")
+  end
+
+end

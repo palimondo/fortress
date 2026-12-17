@@ -1,0 +1,24 @@
+component DeArrowAtAnyContravariant
+export Executable
+
+(* A function of type Any -> ZZ32 held at Any is a ZZ32 -> ZZ32 by contravariance, so it reaches the declaration over ZZ32 -> ZZ32 at run time. *)
+
+f(g: ZZ32 -> ZZ32): String = "f(g: ZZ32 -> ZZ32)"
+f(x: Any): String = "f(x: Any)"
+
+h(x: Any): ZZ32 = 1
+k(x: ZZ32): ZZ32 = 2
+
+run(): () = do
+    ha: Any = h
+    ka: Any = k
+    n: ZZ32 = 3
+    println("f(h): " || f(h))
+    println("f(k): " || f(k))
+    println("f(ha), ha: Any = h: " || f(ha))
+    println("f(ka), ka: Any = k: " || f(ka))
+    println("f(n): " || f(n))
+    println("END")
+  end
+
+end

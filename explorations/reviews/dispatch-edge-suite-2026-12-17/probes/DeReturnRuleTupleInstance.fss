@@ -1,0 +1,15 @@
+component DeReturnRuleTupleInstance
+export Executable
+
+(* f[T](x: T) has an instance at the pair (ZZ32, ZZ32), which returns a Box of the pair, not the Box of ZZ32 that the more specific f(a: ZZ32, b: ZZ32) returns: the Return Type Rule refuses the pair. *)
+
+object Box[\T\]() end
+
+f[\T\](x: T): Box[\T\] = Box[\T\]()
+f(a: ZZ32, b: ZZ32): Box[\ZZ32\] = Box[\ZZ32\]()
+
+run(): () = do
+    println("END")
+  end
+
+end

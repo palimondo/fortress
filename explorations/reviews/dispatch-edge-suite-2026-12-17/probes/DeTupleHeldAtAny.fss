@@ -1,0 +1,20 @@
+component DeTupleHeldAtAny
+export Executable
+
+(* A pair held at Any, passed as the one argument, reaches the declaration of two parameters at run time. *)
+
+f(x: Any): String = "f(x: Any)"
+f(a: ZZ32, b: ZZ32): String = "f(a: ZZ32, b: ZZ32)"
+
+run(): () = do
+    t: Any = (3, 4)
+    p: Any = (3, "s")
+    a: ZZ32 = 3
+    b: ZZ32 = 4
+    println("f(t), t: Any = (3, 4): " || f(t))
+    println("f(a, b): " || f(a, b))
+    println("f(p), p: Any = (3, s): " || f(p))
+    println("END")
+  end
+
+end

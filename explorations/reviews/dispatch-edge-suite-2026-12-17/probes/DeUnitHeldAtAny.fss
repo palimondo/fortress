@@ -1,0 +1,18 @@
+component DeUnitHeldAtAny
+export Executable
+
+(* () held at Any, passed as the one argument, reaches the declaration of no parameters at run time. *)
+
+f(): String = "f()"
+f(x: Any): String = "f(x: Any)"
+
+run(): () = do
+    u: Any = ()
+    n: ZZ32 = 3
+    println("f(): " || f())
+    println("f(u), u: Any = (): " || f(u))
+    println("f(n): " || f(n))
+    println("END")
+  end
+
+end

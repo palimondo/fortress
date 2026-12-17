@@ -1,0 +1,16 @@
+component DeNumeralTupleParam
+export Executable
+
+(* A pair of numerals reaches, by their own coercions, a declaration of one pair parameter more specific than the plain declaration of two parameters that their defaults fit. *)
+
+f(p: (NN32, NN32)): String = "f(p: (NN32, NN32))"
+f(a: Any, b: Any): String = "f(a: Any, b: Any)"
+
+run(): () = do
+    a: ZZ32 = 1
+    println("f(1, 2): " || f(1, 2))
+    println("f(a, a): " || f(a, a))
+    println("END")
+  end
+
+end

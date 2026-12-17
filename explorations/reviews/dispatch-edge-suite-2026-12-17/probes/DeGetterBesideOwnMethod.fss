@@ -1,0 +1,20 @@
+component DeGetterBesideOwnMethod
+export Executable
+
+(* An object that declares a method x() and inherits a getter x: getter names may not overlap ordinary method names, so the program is a static error. *)
+
+trait P
+  getter x(): ZZ32 = 1
+end
+
+object O extends P
+  x(): ZZ32 = 2
+end
+
+run(): () = do
+    println("O.x: " || O.x)
+    println("O.x(): " || O.x())
+    println("END")
+  end
+
+end

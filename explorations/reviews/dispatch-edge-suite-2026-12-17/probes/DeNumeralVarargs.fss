@@ -1,0 +1,17 @@
+component DeNumeralVarargs
+export Executable
+
+(* Numerals reach, by their own coercions, a varargs declaration over NN32 whose expansion at two arguments is more specific than the plain declaration of two parameters that their defaults fit. *)
+
+f(xs: NN32...): String = "f(xs: NN32...)"
+f(a: Any, b: Any): String = "f(a: Any, b: Any)"
+
+run(): () = do
+    a: ZZ32 = 1
+    println("f(1, 2): " || f(1, 2))
+    println("f(a, a): " || f(a, a))
+    println("f(1): " || f(1))
+    println("END")
+  end
+
+end

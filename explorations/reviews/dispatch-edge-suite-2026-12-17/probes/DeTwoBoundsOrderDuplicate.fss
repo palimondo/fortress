@@ -1,0 +1,18 @@
+component DeTwoBoundsOrderDuplicate
+export Executable
+
+(* T extends {A, B} and U extends {B, A} bound one intersection, so the two declarations are each applicable to every call to which the other is: the No Duplicates Rule refuses them. *)
+
+trait A end
+trait B end
+object C extends {A, B} end
+
+g[\T extends {A, B}\](x: T): String = "g[T extends {A, B}]"
+g[\U extends {B, A}\](x: U): String = "g[U extends {B, A}]"
+
+run(): () = do
+    println("g(C): " || g(C))
+    println("END")
+  end
+
+end

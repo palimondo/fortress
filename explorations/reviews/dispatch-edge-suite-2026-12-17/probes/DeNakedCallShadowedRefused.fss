@@ -1,0 +1,21 @@
+component DeNakedCallShadowedRefused
+export Executable
+
+(* Inside the trait, the dotted m shadows the top-level m, so m(n) at a ZZ32 has no applicable declaration: a static error. *)
+
+m(x: ZZ32): String = "top-level m(x: ZZ32)"
+
+trait T
+  m(x: String): String = "T.m(x: String)"
+  inner(n: ZZ32): String = m(n)
+end
+
+object O extends T end
+
+run(): () = do
+    n: ZZ32 = 3
+    println("O.inner(n): " || O.inner(n))
+    println("END")
+  end
+
+end

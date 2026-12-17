@@ -1,0 +1,14 @@
+component DeUnitParamDuplicate
+export Executable
+
+(* f() and f(x: ()) declare one domain, so the pair breaks the No Duplicates Rule. *)
+
+f(): String = "f()"
+f(x: ()): String = "f(x: ())"
+
+run(): () = do
+    println("f(): " || f())
+    println("END")
+  end
+
+end
