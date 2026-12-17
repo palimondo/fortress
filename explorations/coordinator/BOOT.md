@@ -35,6 +35,7 @@
 ## Running since 13:3x UTC 12-17
 
 - The getter probe finished (`9d88e7c32d`, about 290K tokens). Since 14:1x UTC its same worker, resumed at his word ("launch it now", at 95 % of the week's quota), builds the prototype of its draft rung C in a scratch worktree: `prototype.patch` and `PROTOTYPE.md` beside `compile-ladder/plan-42/probes/getter-method-checking/REPORT.md`; estimate 1M to 2M tokens written. Its results go into climb batch 42's plan before the launch ("Before the launch" step 18).
+- Since 23:1x UTC 12-17, the raise-to-69 probe, an Opus Agent-tool worker at `xhigh`, at his question whether the tree works at version 69 before batch 42 (review-queue item 670): the frames fix plus version 69 in a scratch worktree seeded from `fortress-base42`, every gate track, the atomic runs and microGPT compiled; report `perf-probes/frames-probe/raise-69/REPORT.md`; estimate 0.5M to 1.5M tokens written, one to two hours for the suites.
 - P-196's two workers and the alias probe have finished; their reports are on `main`.
 - Check-in armed for the reset, 10:00 UTC 12-18: "Weekly reset: start the post-reset work".
 
