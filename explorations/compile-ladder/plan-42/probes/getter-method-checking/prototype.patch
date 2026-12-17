@@ -227,8 +227,1183 @@ index 4067959166..9d65fbf5bd 100644
      getter extent(): Just[\(ZZ32,ZZ32,ZZ32)\] =
          Just[\(ZZ32,ZZ32,ZZ32)\]( |self.range1|, |self.range2| , |self.range3| )
      getter generator(): Generator[\(ZZ32,ZZ32,ZZ32)\] =
+diff --git a/ProjectFortress/astgen/Fortress.ast b/ProjectFortress/astgen/Fortress.ast
+index 95e1e98c20..1e83b153e2 100644
+--- a/ProjectFortress/astgen/Fortress.ast
++++ b/ProjectFortress/astgen/Fortress.ast
+@@ -795,8 +795,12 @@ interface Node() extends HasAt;
+                          * Names of "field" must be unqualified.
+                          * Primary ::= Primary . Id
+                          * e.g.) Empty.length
++                         * overloadingType: the arrow of the getter, or of the
++                         * setter where the field is assigned, that the checker
++                         * chose, as a MethodInvocation's
+                          */
+-                        FieldRef(Expr obj, Id field) implements Lhs;
++                        FieldRef(Expr obj, Id field,
++                                 Option<Type> overloadingType = Option.<Type>none()) implements Lhs;
+                         /**
+                          * named functional in functional applications
+                          */
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java b/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
+index d247ec00b3..27b4f1e5d4 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
+@@ -8785,9 +8785,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+             domain_type = sigtype.getDomain();
+             range_type = sigtype.getRange();
+         } else {
+-            // TODO: some method applications (particularly those
+-            // introduced during getter desugaring) don't have an
+-            // OverloadingType.  Fix?  Or live with it?
++            // A call without the checker's arrow: the read of a compound
++            // assignment to a field, whose field access holds the setter's.
+             domain_type = exprType(arg);
+             range_type = exprType(x);
+         }
+@@ -8798,21 +8797,15 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+            method's owner among the conjuncts, and the receiver is cast to it. */
+         TraitType receiverCast = null;
+         if (receiverType instanceof IntersectionType) {
+-            receiverCast = intersectionMethodOwner(x, (IntersectionType) receiverType, method, mt, domain_type);
++            receiverCast = intersectionMethodOwner(x, (IntersectionType) receiverType, method, mt);
+             receiverType = receiverCast;
+         }
+         /* A type variable, at a call of a generic method: the call goes to the method's
+            owner among the variable's bounds, and the receiver is cast to it. */
+         if (receiverType instanceof VarType && method_sargs.size() > 0) {
+-            receiverCast = typeVariableMethodOwner(x, (VarType) receiverType, method, mt, domain_type);
++            receiverCast = typeVariableMethodOwner(x, (VarType) receiverType, method, mt);
+             receiverType = receiverCast;
+         }
+-        /* A setter's call, which the desugarer made from an assignment to a field and which
+-           carries no arrow: the value is passed at the field's type. */
+-        if (mt.isNone() && method_sargs.isEmpty() && !(arg instanceof VoidLiteralExpr)) {
+-            Type setter = setterParamType(receiverType, method);
+-            if (setter != null) domain_type = setter;
+-        }
+ //        if (!(receiverType instanceof TraitType)) {
+ //            throw sayWhat(x, "receiver type "+receiverType+" is not TraitType in " + x);
+ //        }
+@@ -9014,56 +9007,6 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+         return boxed;
+     }
+ 
+-    /*
+-     * The parameter type, at the receiver's instance, of the setter that a dotted call
+-     * without the checker's arrow names: the receiver type's one method of the name, without
+-     * static parameters of its own, that takes one value and returns ().  An assignment to a
+-     * field, c.t := v, calls the field's setter (Specification/basic/expressions/bindings.tex,
+-     * section "Assignments"); the desugarer makes it the call c.t(v), which carries no arrow,
+-     * and the class declares the setter at the field's type, not at the value's.  A type
+-     * variable's receiver takes the setter of its bounds, read as typeVariableMethodOwner
+-     * reads them.  Null where the type holds no such method or more than one.
+-     */
+-    private Type setterParamType(Type receiver, IdOrOp method) {
+-        if (receiver instanceof VarType) {
+-            scala.Option<StaticParam> sp = typeAnalyzer.env().staticParam(((VarType) receiver).getName());
+-            List<TraitType> bounds = new ArrayList<TraitType>();
+-            if (sp.isDefined())
+-                for (BaseType b : sp.get().getExtendsClause()) traitConjuncts(b, bounds);
+-            Type found = null;
+-            for (TraitType b : bounds) {
+-                Type instance = setterParamType(b, method);
+-                if (instance == null) continue;
+-                if (found != null && 0 != NodeComparator.compare(found, instance)) return null;
+-                found = instance;
+-            }
+-            return found;
+-        }
+-        if (!(receiver instanceof TraitType)) return null;
+-        TraitType t = (TraitType) receiver;
+-        /* The replacer of a declaration that t's own trait makes holds no static argument
+-         * of t; this one gives them. */
+-        StaticTypeReplacer own = null;
+-        Option<TypeConsIndex> oti = typeAnalyzer.traits().typeCons(t.getName());
+-        if (!t.getArgs().isEmpty() && oti.isSome() && oti.unwrap() instanceof TraitIndex &&
+-            ((TraitIndex) oti.unwrap()).staticParameters().size() == t.getArgs().size())
+-            own = new StaticTypeReplacer(((TraitIndex) oti.unwrap()).staticParameters(), t.getArgs());
+-        Type found = null;
+-        for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> m :
+-                 methodsNamed(t, method, Naming.NO_SELF)) {
+-            Functional fnl = m._1();
+-            if (!fnl.staticParameters().isEmpty() || fnl.parameters().size() != 1) continue;
+-            Option<Type> rt = fnl.getReturnType();
+-            if (rt.isNone() || !NodeUtil.isVoidType(rt.unwrap())) continue;
+-            Type declared = NodeUtil.getParamType(fnl.parameters(), NodeUtil.getSpan(method));
+-            Type instance = m._2() == null ? declared : m._2().replaceIn(declared);
+-            if (own != null) instance = own.replaceIn(instance);
+-            if (found != null && 0 != NodeComparator.compare(found, instance)) return null;
+-            found = instance;
+-        }
+-        return found;
+-    }
+-
+     /* The argument of a call, of the tuple type domain_type, as one value. */
+     private void pushTupleBoxed(Expr arg, Type domain_type) {
+         arg.accept(this);
+@@ -9111,13 +9054,13 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+      * finds the method among the methods of the conjuncts that are trait types; where
+      * its arrow names the trait that declares the method, only the conjuncts that have
+      * that declaration qualify, so that the JVM finds the method at the call's
+-     * signature; where the call has no arrow, as a getter's, only the conjuncts with a
+-     * method of the name that takes the call's argument qualify.  Of several conjuncts
++     * signature; a getter's or setter's call carries the arrow too, which the checker
++     * records on the field access.  Of several conjuncts
+      * that neither lies below the other, each has that declaration and the object's
+      * class runs its own: the first is taken.
+      */
+     private TraitType intersectionMethodOwner(ASTNode x, IntersectionType it, IdOrOp method,
+-                                              Option<Type> overloadingType, Type domain) {
++                                              Option<Type> overloadingType) {
+         List<TraitType> conjuncts = new ArrayList<TraitType>();
+         traitConjuncts(it, conjuncts);
+         Id declaring = null;
+@@ -9132,8 +9075,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+         List<TraitType> owners = new ArrayList<TraitType>();
+         for (TraitType c : conjuncts)
+             for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> m : methodsNamed(c, method, Naming.NO_SELF))
+-                if (declaring == null ? takesArgumentOf(m._1(), domain)
+-                                      : sameTraitName(m._3().getName(), declaring)) {
++                if (declaring != null && sameTraitName(m._3().getName(), declaring)) {
+                     owners.add(c);
+                     break;
+                 }
+@@ -9157,7 +9099,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+      * a candidate.
+      */
+     private TraitType typeVariableMethodOwner(ASTNode x, VarType v, IdOrOp method,
+-                                              Option<Type> overloadingType, Type domain) {
++                                              Option<Type> overloadingType) {
+         scala.Option<StaticParam> sp = typeAnalyzer.env().staticParam(v.getName());
+         List<TraitType> bounds = new ArrayList<TraitType>();
+         if (sp.isDefined())
+@@ -9166,7 +9108,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+             throw sayWhat(x, "Can't find a trait among the bounds of " + v + " that has " + method.getText());
+         return intersectionMethodOwner(x, NodeFactory.makeIntersectionType(NodeUtil.getSpan(v),
+                                                                            new ArrayList<Type>(bounds)),
+-                                       method, overloadingType, domain);
++                                       method, overloadingType);
+     }
+ 
+     /* The trait types among the conjuncts of t, nested intersections opened, in their order. */
+@@ -9178,15 +9120,6 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+             into.add((TraitType) t);
+     }
+ 
+-    /* Whether a method can take a call's argument of the type domain by its number of
+-       parameters: none for the void type, one or the tuple's size for a tuple, else one. */
+-    private static boolean takesArgumentOf(Functional fnl, Type domain) {
+-        int k = fnl.parameters().size();
+-        if (NodeUtil.isVoidType(domain)) return k == 0;
+-        if (domain instanceof TupleType) return k == 1 || k == ((TupleType) domain).getElements().size();
+-        return k == 1;
+-    }
+-
+     /* Whether two trait names are one, the api compared where both name one. */
+     private static boolean sameTraitName(Id a, Id b) {
+         if (!a.getText().equals(b.getText())) return false;
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/desugarer/AssignmentAndSubscriptDesugarer.scala b/ProjectFortress/src/com/sun/fortress/compiler/desugarer/AssignmentAndSubscriptDesugarer.scala
+index 804df535ed..0b8423a8b1 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/desugarer/AssignmentAndSubscriptDesugarer.scala
++++ b/ProjectFortress/src/com/sun/fortress/compiler/desugarer/AssignmentAndSubscriptDesugarer.scala
+@@ -171,7 +171,7 @@ class AssignmentAndSubscriptDesugarer extends Walker {
+ 	((List(varLValue), List(lhvar)),
+ 	 (rhsLValue, varVar, EF.makeAssignment(assnSpan, lhvar, rhsVar)))
+       }
+-      case SFieldRef(info, obj, field) => {
++      case SFieldRef(info, obj, field, _) => {
+ 	val objSpan = NU.getSpan(obj);
+ 	val (objLValue, objVar) = naming.makeLValueAndVarRef(objSpan)
+ 	val newLhs = EF.makeFieldRef(lhSpan, objVar, field);
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/desugarer/AssignmentDesugarer.scala b/ProjectFortress/src/com/sun/fortress/compiler/desugarer/AssignmentDesugarer.scala
+index 7c85de26d2..495a205dce 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/desugarer/AssignmentDesugarer.scala
++++ b/ProjectFortress/src/com/sun/fortress/compiler/desugarer/AssignmentDesugarer.scala
+@@ -152,10 +152,10 @@ class AssignmentDesugarer extends Walker {
+       case e:VarRef => (e, Nil)
+ 
+       // Eval the receiver and recompose.
+-      case SFieldRef(v1, obj, v3) =>
++      case SFieldRef(v1, obj, v3, v4) =>
+         val evaledObj: VarRef = naming.makeVarRef(obj)
+         val objDecl = TempVarDecl(evaledObj, obj)
+-        (SFieldRef(v1, evaledObj, v3), List(objDecl))
++        (SFieldRef(v1, evaledObj, v3, v4), List(objDecl))
+ 
+       // Eval the receiver and args and recompose.
+       case SSubscriptExpr(v1 @ SExprInfo(span, _, _), obj, subs, v4, v5) =>
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/desugarer/DesugaringVisitor.java b/ProjectFortress/src/com/sun/fortress/compiler/desugarer/DesugaringVisitor.java
+index 03de7d7ed7..de3f83e969 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/desugarer/DesugaringVisitor.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/desugarer/DesugaringVisitor.java
+@@ -223,7 +223,7 @@ public class DesugaringVisitor extends NodeUpdateVisitor {
+                                                          NodeUtil.isParenthesized(rewrite),
+                                                          NodeUtil.optTypeOrPatternToType(field.getIdType()));
+                 body = (Expr)forFieldRefOnly(rewrite, info,
+-                                             obj, rewrite.getField());
++                                             obj, rewrite.getField(), rewrite.getOverloadingType());
+             } else {
+                 body = ExprFactory.makeVarRef(span, mangleName(name));
+             }
+@@ -396,7 +396,9 @@ public class DesugaringVisitor extends NodeUpdateVisitor {
+                         Expr obj = (Expr) lhs_that.getObj().accept(DesugaringVisitor.this);
+                         Expr rhs = rhs_result;
+                         if ( that.getAssignOp().isSome() ) {
+-                            Expr _lhs = (Expr)lhs_that.accept(DesugaringVisitor.this);
++                            // the read of a compound assignment: the lhs holds the setter's arrow
++                            Expr _lhs = ExprFactory.makeMethodInvocation(lhs_that, obj, lhs_that.getField(),
++                                            ExprFactory.makeVoidLiteralExpr(NodeUtil.getSpan(lhs_that)));
+                             FunctionalRef op;
+                             Option<Type> type;
+                             if (!that.getAssignmentInfos().isEmpty()) {
+@@ -415,7 +417,8 @@ public class DesugaringVisitor extends NodeUpdateVisitor {
+                         return ExprFactory.makeMethodInvocation(span, NodeUtil.isParenthesized(that),
+                                                                 voidType, obj,
+                                                                 lhs_that.getField(),
+-                                                                rhs);
++                                                                Collections.<StaticArg>emptyList(),
++                                                                rhs, lhs_that.getOverloadingType());
+                     }
+                 });
+     }
+@@ -492,9 +495,12 @@ public class DesugaringVisitor extends NodeUpdateVisitor {
+ 
+     @Override
+     public Node forFieldRefOnly(FieldRef that, ExprInfo info,
+-                                Expr obj_result, Id field_result) {
+-        return ExprFactory.makeMethodInvocation(that, obj_result, field_result,
+-                                                ExprFactory.makeVoidLiteralExpr(NodeUtil.getSpan(that)));
++                                Expr obj_result, Id field_result, Option<Type> overloadingType_result) {
++        return ExprFactory.makeMethodInvocation(NodeUtil.getSpan(that), NodeUtil.isParenthesized(that),
++                                                NodeUtil.getExprType(that), obj_result, field_result,
++                                                Collections.<StaticArg>emptyList(),
++                                                ExprFactory.makeVoidLiteralExpr(NodeUtil.getSpan(that)),
++                                                that.getOverloadingType());
+     }
+ 
+     @Override
+diff --git a/ProjectFortress/src/com/sun/fortress/nodes/AbstractNodeCollectingVisitor.java b/ProjectFortress/src/com/sun/fortress/nodes/AbstractNodeCollectingVisitor.java
+index efb9fb2fc8..982be3f7f8 100644
+--- a/ProjectFortress/src/com/sun/fortress/nodes/AbstractNodeCollectingVisitor.java
++++ b/ProjectFortress/src/com/sun/fortress/nodes/AbstractNodeCollectingVisitor.java
+@@ -334,8 +334,8 @@ public abstract class AbstractNodeCollectingVisitor<RetType> extends AbstractNod
+         return combine(that, varId_result, combine(staticArgs_result));
+     }
+ 
+-    public RetType forFieldRefOnly(FieldRef that, RetType obj_result, RetType field_result) {
+-        return combine(that, obj_result, field_result);
++    public RetType forFieldRefOnly(FieldRef that, RetType obj_result, RetType field_result, Option<RetType> overloadingType_result) {
++        return combine(that, obj_result, field_result, combine(overloadingType_result));
+     }
+ 
+     public RetType forFunctionalRefOnly(FunctionalRef that, List<RetType> staticArgs_result, RetType originalName_result, List<RetType> names_result, List<RetType> interpOverloadings_result, List<RetType> newOverloadings_result, Option<RetType> overloadingType_result, Option<RetType> overloadingSchema_result) {
+@@ -1298,8 +1298,8 @@ public abstract class AbstractNodeCollectingVisitor<RetType> extends AbstractNod
+         return combine(that, varId_result, combine(staticArgs_result));
+     }
+ 
+-    public RetType for_SyntaxTransformationFieldRefOnly(_SyntaxTransformationFieldRef that, RetType obj_result, RetType field_result) {
+-        return combine(that, obj_result, field_result);
++    public RetType for_SyntaxTransformationFieldRefOnly(_SyntaxTransformationFieldRef that, RetType obj_result, RetType field_result, Option<RetType> overloadingType_result) {
++        return combine(that, obj_result, field_result, combine(overloadingType_result));
+     }
+ 
+     public RetType for_SyntaxTransformationFunctionalRefOnly(_SyntaxTransformationFunctionalRef that, List<RetType> staticArgs_result, RetType originalName_result, List<RetType> names_result, List<RetType> interpOverloadings_result, List<RetType> newOverloadings_result, Option<RetType> overloadingType_result, Option<RetType> overloadingSchema_result) {
+diff --git a/ProjectFortress/src/com/sun/fortress/nodes/AbstractNodeDepthFirstVisitor.java b/ProjectFortress/src/com/sun/fortress/nodes/AbstractNodeDepthFirstVisitor.java
+index 6835d56910..ac728f01d9 100644
+--- a/ProjectFortress/src/com/sun/fortress/nodes/AbstractNodeDepthFirstVisitor.java
++++ b/ProjectFortress/src/com/sun/fortress/nodes/AbstractNodeDepthFirstVisitor.java
+@@ -355,7 +355,7 @@ public abstract class AbstractNodeDepthFirstVisitor<RetType> extends AbstractNod
+         return forPrimaryOnly(that);
+     }
+ 
+-    public RetType forFieldRefOnly(FieldRef that, RetType obj_result, RetType field_result) {
++    public RetType forFieldRefOnly(FieldRef that, RetType obj_result, RetType field_result, Option<RetType> overloadingType_result) {
+         return forPrimaryOnly(that);
+     }
+ 
+@@ -1319,8 +1319,8 @@ public abstract class AbstractNodeDepthFirstVisitor<RetType> extends AbstractNod
+         return forVarRefOnly(that, varId_result, staticArgs_result);
+     }
+ 
+-    public RetType for_SyntaxTransformationFieldRefOnly(_SyntaxTransformationFieldRef that, RetType obj_result, RetType field_result) {
+-        return forFieldRefOnly(that, obj_result, field_result);
++    public RetType for_SyntaxTransformationFieldRefOnly(_SyntaxTransformationFieldRef that, RetType obj_result, RetType field_result, Option<RetType> overloadingType_result) {
++        return forFieldRefOnly(that, obj_result, field_result, overloadingType_result);
+     }
+ 
+     public RetType for_SyntaxTransformationFunctionalRefOnly(_SyntaxTransformationFunctionalRef that, List<RetType> staticArgs_result, RetType originalName_result, List<RetType> names_result, List<RetType> interpOverloadings_result, List<RetType> newOverloadings_result, Option<RetType> overloadingType_result, Option<RetType> overloadingSchema_result) {
+@@ -2331,7 +2331,8 @@ public abstract class AbstractNodeDepthFirstVisitor<RetType> extends AbstractNod
+     public RetType forFieldRef(FieldRef that) {
+         RetType obj_result = recur(that.getObj());
+         RetType field_result = recur(that.getField());
+-        return forFieldRefOnly(that, obj_result, field_result);
++        Option<RetType> overloadingType_result = recurOnOptionOfType(that.getOverloadingType());
++        return forFieldRefOnly(that, obj_result, field_result, overloadingType_result);
+     }
+ 
+     public RetType forFnRef(FnRef that) {
+@@ -3531,7 +3532,8 @@ public abstract class AbstractNodeDepthFirstVisitor<RetType> extends AbstractNod
+     public RetType for_SyntaxTransformationFieldRef(_SyntaxTransformationFieldRef that) {
+         RetType obj_result = recur(that.getObj());
+         RetType field_result = recur(that.getField());
+-        return for_SyntaxTransformationFieldRefOnly(that, obj_result, field_result);
++        Option<RetType> overloadingType_result = recurOnOptionOfType(that.getOverloadingType());
++        return for_SyntaxTransformationFieldRefOnly(that, obj_result, field_result, overloadingType_result);
+     }
+ 
+     public RetType for_SyntaxTransformationFunctionalRef(_SyntaxTransformationFunctionalRef that) {
+diff --git a/ProjectFortress/src/com/sun/fortress/nodes/AbstractNodeDepthFirstVisitor_void.java b/ProjectFortress/src/com/sun/fortress/nodes/AbstractNodeDepthFirstVisitor_void.java
+index 812342670a..82cb26f9b1 100644
+--- a/ProjectFortress/src/com/sun/fortress/nodes/AbstractNodeDepthFirstVisitor_void.java
++++ b/ProjectFortress/src/com/sun/fortress/nodes/AbstractNodeDepthFirstVisitor_void.java
+@@ -6310,6 +6310,7 @@ public class AbstractNodeDepthFirstVisitor_void extends AbstractNodeVisitorRunna
+         recurOnExprInfo(that.getInfo());
+         recur(that.getObj());
+         recur(that.getField());
++        recurOnOptionOfType(that.getOverloadingType());
+         forFieldRefOnly(that);
+     }
+ 
+@@ -7948,6 +7949,7 @@ public class AbstractNodeDepthFirstVisitor_void extends AbstractNodeVisitorRunna
+         for_SyntaxTransformationFieldRefDoFirst(that);
+         recur(that.getObj());
+         recur(that.getField());
++        recurOnOptionOfType(that.getOverloadingType());
+         recurOnExprInfo(that.getInfo());
+         for_SyntaxTransformationFieldRefOnly(that);
+     }
+diff --git a/ProjectFortress/src/com/sun/fortress/nodes/AbstractNodeUpdateVisitor.java b/ProjectFortress/src/com/sun/fortress/nodes/AbstractNodeUpdateVisitor.java
+index bcae069aff..6ef48ff402 100644
+--- a/ProjectFortress/src/com/sun/fortress/nodes/AbstractNodeUpdateVisitor.java
++++ b/ProjectFortress/src/com/sun/fortress/nodes/AbstractNodeUpdateVisitor.java
+@@ -321,9 +321,9 @@ public abstract class AbstractNodeUpdateVisitor extends AbstractNodeVisitorLambd
+         else return new VarRef(info_result, varId_result, staticArgs_result, that.getLexicalDepth());
+     }
+ 
+-    public AbstractNode forFieldRefOnly(FieldRef that, ExprInfo info_result, Expr obj_result, Id field_result) {
+-        if (that.getInfo() == info_result && that.getObj() == obj_result && that.getField() == field_result) return that;
+-        else return new FieldRef(info_result, obj_result, field_result);
++    public AbstractNode forFieldRefOnly(FieldRef that, ExprInfo info_result, Expr obj_result, Id field_result, Option<Type> overloadingType_result) {
++        if (that.getInfo() == info_result && that.getObj() == obj_result && that.getField() == field_result && that.getOverloadingType() == overloadingType_result) return that;
++        else return new FieldRef(info_result, obj_result, field_result, overloadingType_result);
+     }
+ 
+     public AbstractNode forFnRefOnly(FnRef that, ExprInfo info_result, List<StaticArg> staticArgs_result, IdOrOp originalName_result, List<IdOrOp> names_result, List<Overloading> interpOverloadings_result, List<Overloading> newOverloadings_result, Option<Type> overloadingType_result, Option<Type> overloadingSchema_result) {
+@@ -1366,9 +1366,9 @@ public abstract class AbstractNodeUpdateVisitor extends AbstractNodeVisitorLambd
+         else return new _SyntaxTransformationVarRef(varId_result, staticArgs_result, that.getLexicalDepth(), info_result, that.getVariables(), that.getSyntaxParameters(), that.getSyntaxTransformer());
+     }
+ 
+-    public AbstractNode for_SyntaxTransformationFieldRefOnly(_SyntaxTransformationFieldRef that, Expr obj_result, Id field_result, ExprInfo info_result) {
+-        if (that.getObj() == obj_result && that.getField() == field_result && that.getInfo() == info_result) return that;
+-        else return new _SyntaxTransformationFieldRef(obj_result, field_result, info_result, that.getVariables(), that.getSyntaxParameters(), that.getSyntaxTransformer());
++    public AbstractNode for_SyntaxTransformationFieldRefOnly(_SyntaxTransformationFieldRef that, Expr obj_result, Id field_result, Option<Type> overloadingType_result, ExprInfo info_result) {
++        if (that.getObj() == obj_result && that.getField() == field_result && that.getOverloadingType() == overloadingType_result && that.getInfo() == info_result) return that;
++        else return new _SyntaxTransformationFieldRef(obj_result, field_result, overloadingType_result, info_result, that.getVariables(), that.getSyntaxParameters(), that.getSyntaxTransformer());
+     }
+ 
+     public AbstractNode for_SyntaxTransformationFunctionalRefOnly(_SyntaxTransformationFunctionalRef that, List<StaticArg> staticArgs_result, IdOrOp originalName_result, List<IdOrOp> names_result, List<Overloading> interpOverloadings_result, List<Overloading> newOverloadings_result, Option<Type> overloadingType_result, Option<Type> overloadingSchema_result, ExprInfo info_result) {
+@@ -4838,7 +4838,8 @@ public abstract class AbstractNodeUpdateVisitor extends AbstractNodeVisitorLambd
+         ExprInfo info_result = recurOnExprInfo(that.getInfo());
+         Expr obj_result = (Expr) recur(that.getObj());
+         Id field_result = (Id) recur(that.getField());
+-        return forFieldRefOnly(that, info_result, obj_result, field_result);
++        Option<Type> overloadingType_result = recurOnOptionOfType(that.getOverloadingType());
++        return forFieldRefOnly(that, info_result, obj_result, field_result, overloadingType_result);
+     }
+ 
+ 
+@@ -6476,8 +6477,9 @@ public abstract class AbstractNodeUpdateVisitor extends AbstractNodeVisitorLambd
+     public AbstractNode for_SyntaxTransformationFieldRef(_SyntaxTransformationFieldRef that) {
+         Expr obj_result = (Expr) recur(that.getObj());
+         Id field_result = (Id) recur(that.getField());
++        Option<Type> overloadingType_result = recurOnOptionOfType(that.getOverloadingType());
+         ExprInfo info_result = recurOnExprInfo(that.getInfo());
+-        return for_SyntaxTransformationFieldRefOnly(that, obj_result, field_result, info_result);
++        return for_SyntaxTransformationFieldRefOnly(that, obj_result, field_result, overloadingType_result, info_result);
+     }
+ 
+ 
+diff --git a/ProjectFortress/src/com/sun/fortress/nodes/ExprDepthFirstVisitor_void.java b/ProjectFortress/src/com/sun/fortress/nodes/ExprDepthFirstVisitor_void.java
+index cf10a3911e..de8a2386d7 100644
+--- a/ProjectFortress/src/com/sun/fortress/nodes/ExprDepthFirstVisitor_void.java
++++ b/ProjectFortress/src/com/sun/fortress/nodes/ExprDepthFirstVisitor_void.java
+@@ -1853,6 +1853,7 @@ public class ExprDepthFirstVisitor_void extends ExprVisitorRunnable1 {
+         recurOnExprInfo(that.getInfo());
+         recur(that.getObj());
+         recurOnId(that.getField());
++        recurOnOptionOfType(that.getOverloadingType());
+         forFieldRefOnly(that);
+     }
+ 
+@@ -2347,6 +2348,7 @@ public class ExprDepthFirstVisitor_void extends ExprVisitorRunnable1 {
+         for_SyntaxTransformationFieldRefDoFirst(that);
+         recur(that.getObj());
+         recurOnId(that.getField());
++        recurOnOptionOfType(that.getOverloadingType());
+         recurOnExprInfo(that.getInfo());
+         for_SyntaxTransformationFieldRefOnly(that);
+     }
+@@ -3292,6 +3294,10 @@ public class ExprDepthFirstVisitor_void extends ExprVisitorRunnable1 {
+         if (!that.isNone()) recurOnOp(that.unwrap());
+     }
+ 
++    public void recurOnOptionOfType(Option<Type> that) {
++        if (!that.isNone()) recurOnType(that.unwrap());
++    }
++
+     public void recurOnIdOrOp(IdOrOp that) {
+     }
+ 
+@@ -3310,10 +3316,6 @@ public class ExprDepthFirstVisitor_void extends ExprVisitorRunnable1 {
+         }
+     }
+ 
+-    public void recurOnOptionOfType(Option<Type> that) {
+-        if (!that.isNone()) recurOnType(that.unwrap());
+-    }
+-
+     public void recurOnLink(Link that) {
+     }
+ 
+diff --git a/ProjectFortress/src/com/sun/fortress/nodes/ExprUpdateVisitor.java b/ProjectFortress/src/com/sun/fortress/nodes/ExprUpdateVisitor.java
+index 05c2c1149e..b211b46520 100644
+--- a/ProjectFortress/src/com/sun/fortress/nodes/ExprUpdateVisitor.java
++++ b/ProjectFortress/src/com/sun/fortress/nodes/ExprUpdateVisitor.java
+@@ -201,9 +201,9 @@ public abstract class ExprUpdateVisitor extends ExprVisitorLambda<Expr> {
+         else return new VarRef(info_result, varId_result, staticArgs_result, that.getLexicalDepth());
+     }
+ 
+-    public Expr forFieldRefOnly(FieldRef that, ExprInfo info_result, Expr obj_result, Id field_result) {
+-        if (that.getInfo() == info_result && that.getObj() == obj_result && that.getField() == field_result) return that;
+-        else return new FieldRef(info_result, obj_result, field_result);
++    public Expr forFieldRefOnly(FieldRef that, ExprInfo info_result, Expr obj_result, Id field_result, Option<Type> overloadingType_result) {
++        if (that.getInfo() == info_result && that.getObj() == obj_result && that.getField() == field_result && that.getOverloadingType() == overloadingType_result) return that;
++        else return new FieldRef(info_result, obj_result, field_result, overloadingType_result);
+     }
+ 
+     public Expr forFnRefOnly(FnRef that, ExprInfo info_result, List<StaticArg> staticArgs_result, IdOrOp originalName_result, List<IdOrOp> names_result, List<Overloading> interpOverloadings_result, List<Overloading> newOverloadings_result, Option<Type> overloadingType_result, Option<Type> overloadingSchema_result) {
+@@ -506,9 +506,9 @@ public abstract class ExprUpdateVisitor extends ExprVisitorLambda<Expr> {
+         else return new _SyntaxTransformationVarRef(varId_result, staticArgs_result, that.getLexicalDepth(), info_result, that.getVariables(), that.getSyntaxParameters(), that.getSyntaxTransformer());
+     }
+ 
+-    public Expr for_SyntaxTransformationFieldRefOnly(_SyntaxTransformationFieldRef that, Expr obj_result, Id field_result, ExprInfo info_result) {
+-        if (that.getObj() == obj_result && that.getField() == field_result && that.getInfo() == info_result) return that;
+-        else return new _SyntaxTransformationFieldRef(obj_result, field_result, info_result, that.getVariables(), that.getSyntaxParameters(), that.getSyntaxTransformer());
++    public Expr for_SyntaxTransformationFieldRefOnly(_SyntaxTransformationFieldRef that, Expr obj_result, Id field_result, Option<Type> overloadingType_result, ExprInfo info_result) {
++        if (that.getObj() == obj_result && that.getField() == field_result && that.getOverloadingType() == overloadingType_result && that.getInfo() == info_result) return that;
++        else return new _SyntaxTransformationFieldRef(obj_result, field_result, overloadingType_result, info_result, that.getVariables(), that.getSyntaxParameters(), that.getSyntaxTransformer());
+     }
+ 
+     public Expr for_SyntaxTransformationFunctionalRefOnly(_SyntaxTransformationFunctionalRef that, List<StaticArg> staticArgs_result, IdOrOp originalName_result, List<IdOrOp> names_result, List<Overloading> interpOverloadings_result, List<Overloading> newOverloadings_result, Option<Type> overloadingType_result, Option<Type> overloadingSchema_result, ExprInfo info_result) {
+@@ -1461,7 +1461,8 @@ public abstract class ExprUpdateVisitor extends ExprVisitorLambda<Expr> {
+         ExprInfo info_result = recurOnExprInfo(that.getInfo());
+         Expr obj_result = recur(that.getObj());
+         Id field_result = recurOnId(that.getField());
+-        return forFieldRefOnly(that, info_result, obj_result, field_result);
++        Option<Type> overloadingType_result = recurOnOptionOfType(that.getOverloadingType());
++        return forFieldRefOnly(that, info_result, obj_result, field_result, overloadingType_result);
+     }
+ 
+ 
+@@ -1955,8 +1956,9 @@ public abstract class ExprUpdateVisitor extends ExprVisitorLambda<Expr> {
+     public Expr for_SyntaxTransformationFieldRef(_SyntaxTransformationFieldRef that) {
+         Expr obj_result = recur(that.getObj());
+         Id field_result = recurOnId(that.getField());
++        Option<Type> overloadingType_result = recurOnOptionOfType(that.getOverloadingType());
+         ExprInfo info_result = recurOnExprInfo(that.getInfo());
+-        return for_SyntaxTransformationFieldRefOnly(that, obj_result, field_result, info_result);
++        return for_SyntaxTransformationFieldRefOnly(that, obj_result, field_result, overloadingType_result, info_result);
+     }
+ 
+ 
+@@ -3281,6 +3283,15 @@ public abstract class ExprUpdateVisitor extends ExprVisitorLambda<Expr> {
+         }
+     }
+ 
++    public Option<Type> recurOnOptionOfType(Option<Type> that) {
++        if (that.isNone()) { return that; }
++        else {
++            Type original = that.unwrap();
++            Type updated = recurOnType(original);
++            return (original == updated) ? that : Option.<Type>some(updated);
++        }
++    }
++
+     public IdOrOp recurOnIdOrOp(IdOrOp that) {
+         return that;
+     }
+@@ -3311,15 +3322,6 @@ public abstract class ExprUpdateVisitor extends ExprVisitorLambda<Expr> {
+         return unchanged ? that : accum;
+     }
+ 
+-    public Option<Type> recurOnOptionOfType(Option<Type> that) {
+-        if (that.isNone()) { return that; }
+-        else {
+-            Type original = that.unwrap();
+-            Type updated = recurOnType(original);
+-            return (original == updated) ? that : Option.<Type>some(updated);
+-        }
+-    }
+-
+     public Link recurOnLink(Link that) {
+         return that;
+     }
+diff --git a/ProjectFortress/src/com/sun/fortress/nodes/FieldRef.java b/ProjectFortress/src/com/sun/fortress/nodes/FieldRef.java
+index 0cff493495..4924b5c2ef 100644
+--- a/ProjectFortress/src/com/sun/fortress/nodes/FieldRef.java
++++ b/ProjectFortress/src/com/sun/fortress/nodes/FieldRef.java
+@@ -23,12 +23,13 @@ import edu.rice.cs.plt.tuple.Option;
+ public class FieldRef extends Primary implements Lhs {
+     private final Expr _obj;
+     private final Id _field;
++    private final Option<Type> _overloadingType;
+ 
+     /**
+      * Constructs a FieldRef.
+      * @throws java.lang.IllegalArgumentException  If any parameter to the constructor is null.
+      */
+-    public FieldRef(ExprInfo in_info, Expr in_obj, Id in_field) {
++    public FieldRef(ExprInfo in_info, Expr in_obj, Id in_field, Option<Type> in_overloadingType) {
+         super(in_info);
+         if (in_obj == null) {
+             throw new java.lang.IllegalArgumentException("Parameter 'obj' to the FieldRef constructor was null");
+@@ -38,10 +39,22 @@ public class FieldRef extends Primary implements Lhs {
+             throw new java.lang.IllegalArgumentException("Parameter 'field' to the FieldRef constructor was null");
+         }
+         _field = in_field;
++        if (in_overloadingType == null) {
++            throw new java.lang.IllegalArgumentException("Parameter 'overloadingType' to the FieldRef constructor was null");
++        }
++        _overloadingType = in_overloadingType;
++    }
++
++    /**
++     * A constructor with some fields provided by default values.
++     */
++    public FieldRef(ExprInfo in_info, Expr in_obj, Id in_field) {
++        this(in_info, in_obj, in_field, Option.<Type>none());
+     }
+ 
+     final public Expr getObj() { return _obj; }
+     final public Id getField() { return _field; }
++    final public Option<Type> getOverloadingType() { return _overloadingType; }
+ 
+     public <RetType> RetType accept(ExprVisitor<RetType> visitor) {
+         return visitor.forFieldRef(this);
+@@ -87,6 +100,9 @@ public class FieldRef extends Primary implements Lhs {
+             Id temp_field = getField();
+             Id casted_field = casted.getField();
+             if (!(temp_field == casted_field || temp_field.equals(casted_field))) return false;
++            Option<Type> temp_overloadingType = getOverloadingType();
++            Option<Type> casted_overloadingType = casted.getOverloadingType();
++            if (!(temp_overloadingType == casted_overloadingType || temp_overloadingType.equals(casted_overloadingType))) return false;
+             return true;
+         }
+     }
+@@ -105,6 +121,8 @@ public class FieldRef extends Primary implements Lhs {
+         code ^= temp_obj.hashCode();
+         Id temp_field = getField();
+         code ^= temp_field.hashCode();
++        Option<Type> temp_overloadingType = getOverloadingType();
++        code ^= NodeHash.of(temp_overloadingType);
+         return code;
+     }
+ 
+@@ -115,6 +133,7 @@ public class FieldRef extends Primary implements Lhs {
+     protected FieldRef() {
+         _obj = null;
+         _field = null;
++        _overloadingType = null;
+     }
+ 
+     /**
+@@ -126,10 +145,11 @@ public class FieldRef extends Primary implements Lhs {
+         super(info);
+         _obj = null;
+         _field = null;
++        _overloadingType = null;
+     }
+ 
+     public void walk(TreeWalker w) {
+-        if (w.visitNode(this, "FieldRef", 3)) {
++        if (w.visitNode(this, "FieldRef", 4)) {
+             ExprInfo temp_info = getInfo();
+             if (w.visitNodeField("info", temp_info)) {
+                 temp_info.walk(w);
+@@ -145,7 +165,22 @@ public class FieldRef extends Primary implements Lhs {
+                 temp_field.walk(w);
+                 w.endNodeField("field", temp_field);
+             }
+-            w.endNode(this, "FieldRef", 3);
++            Option<Type> temp_overloadingType = getOverloadingType();
++            if (w.visitNodeField("overloadingType", temp_overloadingType)) {
++                if (temp_overloadingType.isNone()) {
++                    w.visitEmptyOption(temp_overloadingType);
++                }
++                else if (w.visitNonEmptyOption(temp_overloadingType)) {
++                    Type elt_temp_overloadingType = temp_overloadingType.unwrap();
++                    if (elt_temp_overloadingType == null) w.visitNull();
++                    else {
++                        elt_temp_overloadingType.walk(w);
++                    }
++                    w.endNonEmptyOption(temp_overloadingType);
++                }
++                w.endNodeField("overloadingType", temp_overloadingType);
++            }
++            w.endNode(this, "FieldRef", 4);
+         }
+     }
+ 
+diff --git a/ProjectFortress/src/com/sun/fortress/nodes/NodeCollectingVisitor.java b/ProjectFortress/src/com/sun/fortress/nodes/NodeCollectingVisitor.java
+index d1f2f4d6e4..466fb4ebfa 100644
+--- a/ProjectFortress/src/com/sun/fortress/nodes/NodeCollectingVisitor.java
++++ b/ProjectFortress/src/com/sun/fortress/nodes/NodeCollectingVisitor.java
+@@ -350,8 +350,8 @@ public abstract class NodeCollectingVisitor<RetType> extends NodeDepthFirstVisit
+         return combine(that, info_result, varId_result, combine(staticArgs_result));
+     }
+ 
+-    public RetType forFieldRefOnly(FieldRef that, RetType info_result, RetType obj_result, RetType field_result) {
+-        return combine(that, info_result, obj_result, field_result);
++    public RetType forFieldRefOnly(FieldRef that, RetType info_result, RetType obj_result, RetType field_result, Option<RetType> overloadingType_result) {
++        return combine(that, info_result, obj_result, field_result, combine(overloadingType_result));
+     }
+ 
+     public RetType forFunctionalRefOnly(FunctionalRef that, RetType info_result, List<RetType> staticArgs_result, RetType originalName_result, List<RetType> names_result, List<RetType> interpOverloadings_result, List<RetType> newOverloadings_result, Option<RetType> overloadingType_result, Option<RetType> overloadingSchema_result) {
+@@ -1482,8 +1482,8 @@ public abstract class NodeCollectingVisitor<RetType> extends NodeDepthFirstVisit
+         return combine(that, varId_result, combine(staticArgs_result), info_result);
+     }
+ 
+-    public RetType for_SyntaxTransformationFieldRefOnly(_SyntaxTransformationFieldRef that, RetType obj_result, RetType field_result, RetType info_result) {
+-        return combine(that, obj_result, field_result, info_result);
++    public RetType for_SyntaxTransformationFieldRefOnly(_SyntaxTransformationFieldRef that, RetType obj_result, RetType field_result, Option<RetType> overloadingType_result, RetType info_result) {
++        return combine(that, obj_result, field_result, combine(overloadingType_result), info_result);
+     }
+ 
+     public RetType for_SyntaxTransformationFunctionalRefOnly(_SyntaxTransformationFunctionalRef that, List<RetType> staticArgs_result, RetType originalName_result, List<RetType> names_result, List<RetType> interpOverloadings_result, List<RetType> newOverloadings_result, Option<RetType> overloadingType_result, Option<RetType> overloadingSchema_result, RetType info_result) {
+diff --git a/ProjectFortress/src/com/sun/fortress/nodes/NodeDepthFirstVisitor.java b/ProjectFortress/src/com/sun/fortress/nodes/NodeDepthFirstVisitor.java
+index 2e176c6e58..dcdbb99658 100644
+--- a/ProjectFortress/src/com/sun/fortress/nodes/NodeDepthFirstVisitor.java
++++ b/ProjectFortress/src/com/sun/fortress/nodes/NodeDepthFirstVisitor.java
+@@ -371,7 +371,7 @@ public abstract class NodeDepthFirstVisitor<RetType> extends NodeVisitorLambda<R
+         return forPrimaryOnly(that, info_result);
+     }
+ 
+-    public RetType forFieldRefOnly(FieldRef that, RetType info_result, RetType obj_result, RetType field_result) {
++    public RetType forFieldRefOnly(FieldRef that, RetType info_result, RetType obj_result, RetType field_result, Option<RetType> overloadingType_result) {
+         return forPrimaryOnly(that, info_result);
+     }
+ 
+@@ -1503,8 +1503,8 @@ public abstract class NodeDepthFirstVisitor<RetType> extends NodeVisitorLambda<R
+         return forVarRefOnly(that, info_result, varId_result, staticArgs_result);
+     }
+ 
+-    public RetType for_SyntaxTransformationFieldRefOnly(_SyntaxTransformationFieldRef that, RetType obj_result, RetType field_result, RetType info_result) {
+-        return forFieldRefOnly(that, info_result, obj_result, field_result);
++    public RetType for_SyntaxTransformationFieldRefOnly(_SyntaxTransformationFieldRef that, RetType obj_result, RetType field_result, Option<RetType> overloadingType_result, RetType info_result) {
++        return forFieldRefOnly(that, info_result, obj_result, field_result, overloadingType_result);
+     }
+ 
+     public RetType for_SyntaxTransformationFunctionalRefOnly(_SyntaxTransformationFunctionalRef that, List<RetType> staticArgs_result, RetType originalName_result, List<RetType> names_result, List<RetType> interpOverloadings_result, List<RetType> newOverloadings_result, Option<RetType> overloadingType_result, Option<RetType> overloadingSchema_result, RetType info_result) {
+@@ -2584,7 +2584,8 @@ public abstract class NodeDepthFirstVisitor<RetType> extends NodeVisitorLambda<R
+         RetType info_result = recur(that.getInfo());
+         RetType obj_result = recur(that.getObj());
+         RetType field_result = recur(that.getField());
+-        return forFieldRefOnly(that, info_result, obj_result, field_result);
++        Option<RetType> overloadingType_result = recurOnOptionOfType(that.getOverloadingType());
++        return forFieldRefOnly(that, info_result, obj_result, field_result, overloadingType_result);
+     }
+ 
+     public RetType forFnRef(FnRef that) {
+@@ -4127,8 +4128,9 @@ public abstract class NodeDepthFirstVisitor<RetType> extends NodeVisitorLambda<R
+     public RetType for_SyntaxTransformationFieldRef(_SyntaxTransformationFieldRef that) {
+         RetType obj_result = recur(that.getObj());
+         RetType field_result = recur(that.getField());
++        Option<RetType> overloadingType_result = recurOnOptionOfType(that.getOverloadingType());
+         RetType info_result = recur(that.getInfo());
+-        return for_SyntaxTransformationFieldRefOnly(that, obj_result, field_result, info_result);
++        return for_SyntaxTransformationFieldRefOnly(that, obj_result, field_result, overloadingType_result, info_result);
+     }
+ 
+     public RetType for_SyntaxTransformationFunctionalRef(_SyntaxTransformationFunctionalRef that) {
+diff --git a/ProjectFortress/src/com/sun/fortress/nodes/NodeDepthFirstVisitor_void.java b/ProjectFortress/src/com/sun/fortress/nodes/NodeDepthFirstVisitor_void.java
+index 9b6439fab7..9405b5a69c 100644
+--- a/ProjectFortress/src/com/sun/fortress/nodes/NodeDepthFirstVisitor_void.java
++++ b/ProjectFortress/src/com/sun/fortress/nodes/NodeDepthFirstVisitor_void.java
+@@ -6678,6 +6678,7 @@ public class NodeDepthFirstVisitor_void extends NodeVisitorRunnable1 {
+         recur(that.getInfo());
+         recur(that.getObj());
+         recur(that.getField());
++        recurOnOptionOfType(that.getOverloadingType());
+         forFieldRefOnly(that);
+     }
+ 
+@@ -8453,6 +8454,7 @@ public class NodeDepthFirstVisitor_void extends NodeVisitorRunnable1 {
+         for_SyntaxTransformationFieldRefDoFirst(that);
+         recur(that.getObj());
+         recur(that.getField());
++        recurOnOptionOfType(that.getOverloadingType());
+         recur(that.getInfo());
+         for_SyntaxTransformationFieldRefOnly(that);
+     }
+diff --git a/ProjectFortress/src/com/sun/fortress/nodes/NodeReader.java b/ProjectFortress/src/com/sun/fortress/nodes/NodeReader.java
+index de48ad2c63..c88ade4913 100644
+--- a/ProjectFortress/src/com/sun/fortress/nodes/NodeReader.java
++++ b/ProjectFortress/src/com/sun/fortress/nodes/NodeReader.java
+@@ -1648,7 +1648,9 @@ public class NodeReader {
+         Expr read_obj = (Expr) readNode();
+         readFieldDelim("field = ");
+         Id read_field = (Id) readNode();
+-        return new FieldRef(read_info, read_obj, read_field);
++        readFieldDelim("overloadingType = ");
++        Option<Type> read_overloadingType = readOptionOfType();
++        return new FieldRef(read_info, read_obj, read_field, read_overloadingType);
+     }
+ 
+     private FnRef readFnRefBody() throws java.io.IOException {
+@@ -4472,6 +4474,8 @@ public class NodeReader {
+         Expr read_obj = (Expr) readNode();
+         readFieldDelim("field = ");
+         Id read_field = (Id) readNode();
++        readFieldDelim("overloadingType = ");
++        Option<Type> read_overloadingType = readOptionOfType();
+         readFieldDelim("info = ");
+         ExprInfo read_info = (ExprInfo) readNode();
+         readFieldDelim("variables = ");
+@@ -4480,7 +4484,7 @@ public class NodeReader {
+         java.util.List<String> read_syntaxParameters = read_java_util_ListOfString();
+         readFieldDelim("syntaxTransformer = ");
+         String read_syntaxTransformer = readString();
+-        return new _SyntaxTransformationFieldRef(read_obj, read_field, read_info, read_variables, read_syntaxParameters, read_syntaxTransformer);
++        return new _SyntaxTransformationFieldRef(read_obj, read_field, read_overloadingType, read_info, read_variables, read_syntaxParameters, read_syntaxTransformer);
+     }
+ 
+     private _SyntaxTransformationFunctionalRef read_SyntaxTransformationFunctionalRefBody() throws java.io.IOException {
+diff --git a/ProjectFortress/src/com/sun/fortress/nodes/NodeUpdateVisitor.java b/ProjectFortress/src/com/sun/fortress/nodes/NodeUpdateVisitor.java
+index 3255218f71..fbe3cc8712 100644
+--- a/ProjectFortress/src/com/sun/fortress/nodes/NodeUpdateVisitor.java
++++ b/ProjectFortress/src/com/sun/fortress/nodes/NodeUpdateVisitor.java
+@@ -321,9 +321,9 @@ public abstract class NodeUpdateVisitor extends NodeVisitorLambda<Node> {
+         else return new VarRef(info_result, varId_result, staticArgs_result, that.getLexicalDepth());
+     }
+ 
+-    public Node forFieldRefOnly(FieldRef that, ExprInfo info_result, Expr obj_result, Id field_result) {
+-        if (that.getInfo() == info_result && that.getObj() == obj_result && that.getField() == field_result) return that;
+-        else return new FieldRef(info_result, obj_result, field_result);
++    public Node forFieldRefOnly(FieldRef that, ExprInfo info_result, Expr obj_result, Id field_result, Option<Type> overloadingType_result) {
++        if (that.getInfo() == info_result && that.getObj() == obj_result && that.getField() == field_result && that.getOverloadingType() == overloadingType_result) return that;
++        else return new FieldRef(info_result, obj_result, field_result, overloadingType_result);
+     }
+ 
+     public Node forFnRefOnly(FnRef that, ExprInfo info_result, List<StaticArg> staticArgs_result, IdOrOp originalName_result, List<IdOrOp> names_result, List<Overloading> interpOverloadings_result, List<Overloading> newOverloadings_result, Option<Type> overloadingType_result, Option<Type> overloadingSchema_result) {
+@@ -1464,9 +1464,9 @@ public abstract class NodeUpdateVisitor extends NodeVisitorLambda<Node> {
+         else return new _SyntaxTransformationVarRef(varId_result, staticArgs_result, that.getLexicalDepth(), info_result, that.getVariables(), that.getSyntaxParameters(), that.getSyntaxTransformer());
+     }
+ 
+-    public Node for_SyntaxTransformationFieldRefOnly(_SyntaxTransformationFieldRef that, Expr obj_result, Id field_result, ExprInfo info_result) {
+-        if (that.getObj() == obj_result && that.getField() == field_result && that.getInfo() == info_result) return that;
+-        else return new _SyntaxTransformationFieldRef(obj_result, field_result, info_result, that.getVariables(), that.getSyntaxParameters(), that.getSyntaxTransformer());
++    public Node for_SyntaxTransformationFieldRefOnly(_SyntaxTransformationFieldRef that, Expr obj_result, Id field_result, Option<Type> overloadingType_result, ExprInfo info_result) {
++        if (that.getObj() == obj_result && that.getField() == field_result && that.getOverloadingType() == overloadingType_result && that.getInfo() == info_result) return that;
++        else return new _SyntaxTransformationFieldRef(obj_result, field_result, overloadingType_result, info_result, that.getVariables(), that.getSyntaxParameters(), that.getSyntaxTransformer());
+     }
+ 
+     public Node for_SyntaxTransformationFunctionalRefOnly(_SyntaxTransformationFunctionalRef that, List<StaticArg> staticArgs_result, IdOrOp originalName_result, List<IdOrOp> names_result, List<Overloading> interpOverloadings_result, List<Overloading> newOverloadings_result, Option<Type> overloadingType_result, Option<Type> overloadingSchema_result, ExprInfo info_result) {
+@@ -4936,7 +4936,8 @@ public abstract class NodeUpdateVisitor extends NodeVisitorLambda<Node> {
+         ExprInfo info_result = (ExprInfo) recur(that.getInfo());
+         Expr obj_result = (Expr) recur(that.getObj());
+         Id field_result = (Id) recur(that.getField());
+-        return forFieldRefOnly(that, info_result, obj_result, field_result);
++        Option<Type> overloadingType_result = recurOnOptionOfType(that.getOverloadingType());
++        return forFieldRefOnly(that, info_result, obj_result, field_result, overloadingType_result);
+     }
+ 
+ 
+@@ -6711,8 +6712,9 @@ public abstract class NodeUpdateVisitor extends NodeVisitorLambda<Node> {
+     public Node for_SyntaxTransformationFieldRef(_SyntaxTransformationFieldRef that) {
+         Expr obj_result = (Expr) recur(that.getObj());
+         Id field_result = (Id) recur(that.getField());
++        Option<Type> overloadingType_result = recurOnOptionOfType(that.getOverloadingType());
+         ExprInfo info_result = (ExprInfo) recur(that.getInfo());
+-        return for_SyntaxTransformationFieldRefOnly(that, obj_result, field_result, info_result);
++        return for_SyntaxTransformationFieldRefOnly(that, obj_result, field_result, overloadingType_result, info_result);
+     }
+ 
+ 
+diff --git a/ProjectFortress/src/com/sun/fortress/nodes/TemplateAbstractNodeDepthFirstVisitor.java b/ProjectFortress/src/com/sun/fortress/nodes/TemplateAbstractNodeDepthFirstVisitor.java
+index bf009b5004..7f067d803d 100644
+--- a/ProjectFortress/src/com/sun/fortress/nodes/TemplateAbstractNodeDepthFirstVisitor.java
++++ b/ProjectFortress/src/com/sun/fortress/nodes/TemplateAbstractNodeDepthFirstVisitor.java
+@@ -342,7 +342,7 @@ public abstract class TemplateAbstractNodeDepthFirstVisitor<RetType> extends Abs
+         return forPrimaryOnly(that);
+     }
+ 
+-    public RetType forFieldRefOnly(FieldRef that, RetType obj_result, RetType field_result) {
++    public RetType forFieldRefOnly(FieldRef that, RetType obj_result, RetType field_result, Option<RetType> overloadingType_result) {
+         return forPrimaryOnly(that);
+     }
+ 
+@@ -1306,8 +1306,8 @@ public abstract class TemplateAbstractNodeDepthFirstVisitor<RetType> extends Abs
+         return forVarRefOnly(that, varId_result, staticArgs_result);
+     }
+ 
+-    public RetType for_SyntaxTransformationFieldRefOnly(_SyntaxTransformationFieldRef that, RetType obj_result, RetType field_result) {
+-        return forFieldRefOnly(that, obj_result, field_result);
++    public RetType for_SyntaxTransformationFieldRefOnly(_SyntaxTransformationFieldRef that, RetType obj_result, RetType field_result, Option<RetType> overloadingType_result) {
++        return forFieldRefOnly(that, obj_result, field_result, overloadingType_result);
+     }
+ 
+     public RetType for_SyntaxTransformationFunctionalRefOnly(_SyntaxTransformationFunctionalRef that, List<RetType> staticArgs_result, RetType originalName_result, List<RetType> names_result, List<RetType> interpOverloadings_result, List<RetType> newOverloadings_result, Option<RetType> overloadingType_result, Option<RetType> overloadingSchema_result) {
+@@ -4246,7 +4246,8 @@ public abstract class TemplateAbstractNodeDepthFirstVisitor<RetType> extends Abs
+     public RetType forFieldRef(FieldRef that) {
+         RetType obj_result = recur(that.getObj());
+         RetType field_result = recur(that.getField());
+-        return forFieldRefOnly(that, obj_result, field_result);
++        Option<RetType> overloadingType_result = recurOnOptionOfType(that.getOverloadingType());
++        return forFieldRefOnly(that, obj_result, field_result, overloadingType_result);
+     }
+ 
+     public RetType forFnRef(FnRef that) {
+@@ -5446,7 +5447,8 @@ public abstract class TemplateAbstractNodeDepthFirstVisitor<RetType> extends Abs
+     public RetType for_SyntaxTransformationFieldRef(_SyntaxTransformationFieldRef that) {
+         RetType obj_result = recur(that.getObj());
+         RetType field_result = recur(that.getField());
+-        return for_SyntaxTransformationFieldRefOnly(that, obj_result, field_result);
++        Option<RetType> overloadingType_result = recurOnOptionOfType(that.getOverloadingType());
++        return for_SyntaxTransformationFieldRefOnly(that, obj_result, field_result, overloadingType_result);
+     }
+ 
+     public RetType for_SyntaxTransformationFunctionalRef(_SyntaxTransformationFunctionalRef that) {
+diff --git a/ProjectFortress/src/com/sun/fortress/nodes/TemplateAbstractNodeDepthFirstVisitor_void.java b/ProjectFortress/src/com/sun/fortress/nodes/TemplateAbstractNodeDepthFirstVisitor_void.java
+index 731224edfa..dbc175fabd 100644
+--- a/ProjectFortress/src/com/sun/fortress/nodes/TemplateAbstractNodeDepthFirstVisitor_void.java
++++ b/ProjectFortress/src/com/sun/fortress/nodes/TemplateAbstractNodeDepthFirstVisitor_void.java
+@@ -8234,6 +8234,7 @@ public class TemplateAbstractNodeDepthFirstVisitor_void extends AbstractNodeVisi
+         recurOnExprInfo(that.getInfo());
+         recur(that.getObj());
+         recur(that.getField());
++        recurOnOptionOfType(that.getOverloadingType());
+         forFieldRefOnly(that);
+     }
+ 
+@@ -9872,6 +9873,7 @@ public class TemplateAbstractNodeDepthFirstVisitor_void extends AbstractNodeVisi
+         for_SyntaxTransformationFieldRefDoFirst(that);
+         recur(that.getObj());
+         recur(that.getField());
++        recurOnOptionOfType(that.getOverloadingType());
+         recurOnExprInfo(that.getInfo());
+         for_SyntaxTransformationFieldRefOnly(that);
+     }
+diff --git a/ProjectFortress/src/com/sun/fortress/nodes/TemplateExprDepthFirstVisitor_void.java b/ProjectFortress/src/com/sun/fortress/nodes/TemplateExprDepthFirstVisitor_void.java
+index 6f7414e8fb..aac6a049d8 100644
+--- a/ProjectFortress/src/com/sun/fortress/nodes/TemplateExprDepthFirstVisitor_void.java
++++ b/ProjectFortress/src/com/sun/fortress/nodes/TemplateExprDepthFirstVisitor_void.java
+@@ -2361,6 +2361,7 @@ public class TemplateExprDepthFirstVisitor_void extends ExprVisitorRunnable1 {
+         recurOnExprInfo(that.getInfo());
+         recur(that.getObj());
+         recurOnId(that.getField());
++        recurOnOptionOfType(that.getOverloadingType());
+         forFieldRefOnly(that);
+     }
+ 
+@@ -2855,6 +2856,7 @@ public class TemplateExprDepthFirstVisitor_void extends ExprVisitorRunnable1 {
+         for_SyntaxTransformationFieldRefDoFirst(that);
+         recur(that.getObj());
+         recurOnId(that.getField());
++        recurOnOptionOfType(that.getOverloadingType());
+         recurOnExprInfo(that.getInfo());
+         for_SyntaxTransformationFieldRefOnly(that);
+     }
+@@ -4056,6 +4058,10 @@ public class TemplateExprDepthFirstVisitor_void extends ExprVisitorRunnable1 {
+         if (!that.isNone()) recurOnOp(that.unwrap());
+     }
+ 
++    public void recurOnOptionOfType(Option<Type> that) {
++        if (!that.isNone()) recurOnType(that.unwrap());
++    }
++
+     public void recurOnIdOrOp(IdOrOp that) {
+     }
+ 
+@@ -4074,10 +4080,6 @@ public class TemplateExprDepthFirstVisitor_void extends ExprVisitorRunnable1 {
+         }
+     }
+ 
+-    public void recurOnOptionOfType(Option<Type> that) {
+-        if (!that.isNone()) recurOnType(that.unwrap());
+-    }
+-
+     public void recurOnLink(Link that) {
+     }
+ 
+diff --git a/ProjectFortress/src/com/sun/fortress/nodes/TemplateNodeDepthFirstVisitor.java b/ProjectFortress/src/com/sun/fortress/nodes/TemplateNodeDepthFirstVisitor.java
+index e4d4b9061b..d69bca407e 100644
+--- a/ProjectFortress/src/com/sun/fortress/nodes/TemplateNodeDepthFirstVisitor.java
++++ b/ProjectFortress/src/com/sun/fortress/nodes/TemplateNodeDepthFirstVisitor.java
+@@ -358,7 +358,7 @@ public abstract class TemplateNodeDepthFirstVisitor<RetType> extends NodeVisitor
+         return forPrimaryOnly(that, info_result);
+     }
+ 
+-    public RetType forFieldRefOnly(FieldRef that, RetType info_result, RetType obj_result, RetType field_result) {
++    public RetType forFieldRefOnly(FieldRef that, RetType info_result, RetType obj_result, RetType field_result, Option<RetType> overloadingType_result) {
+         return forPrimaryOnly(that, info_result);
+     }
+ 
+@@ -1490,8 +1490,8 @@ public abstract class TemplateNodeDepthFirstVisitor<RetType> extends NodeVisitor
+         return forVarRefOnly(that, info_result, varId_result, staticArgs_result);
+     }
+ 
+-    public RetType for_SyntaxTransformationFieldRefOnly(_SyntaxTransformationFieldRef that, RetType obj_result, RetType field_result, RetType info_result) {
+-        return forFieldRefOnly(that, info_result, obj_result, field_result);
++    public RetType for_SyntaxTransformationFieldRefOnly(_SyntaxTransformationFieldRef that, RetType obj_result, RetType field_result, Option<RetType> overloadingType_result, RetType info_result) {
++        return forFieldRefOnly(that, info_result, obj_result, field_result, overloadingType_result);
+     }
+ 
+     public RetType for_SyntaxTransformationFunctionalRefOnly(_SyntaxTransformationFunctionalRef that, List<RetType> staticArgs_result, RetType originalName_result, List<RetType> names_result, List<RetType> interpOverloadings_result, List<RetType> newOverloadings_result, Option<RetType> overloadingType_result, Option<RetType> overloadingSchema_result, RetType info_result) {
+@@ -4499,7 +4499,8 @@ public abstract class TemplateNodeDepthFirstVisitor<RetType> extends NodeVisitor
+         RetType info_result = recur(that.getInfo());
+         RetType obj_result = recur(that.getObj());
+         RetType field_result = recur(that.getField());
+-        return forFieldRefOnly(that, info_result, obj_result, field_result);
++        Option<RetType> overloadingType_result = recurOnOptionOfType(that.getOverloadingType());
++        return forFieldRefOnly(that, info_result, obj_result, field_result, overloadingType_result);
+     }
+ 
+     public RetType forFnRef(FnRef that) {
+@@ -6042,8 +6043,9 @@ public abstract class TemplateNodeDepthFirstVisitor<RetType> extends NodeVisitor
+     public RetType for_SyntaxTransformationFieldRef(_SyntaxTransformationFieldRef that) {
+         RetType obj_result = recur(that.getObj());
+         RetType field_result = recur(that.getField());
++        Option<RetType> overloadingType_result = recurOnOptionOfType(that.getOverloadingType());
+         RetType info_result = recur(that.getInfo());
+-        return for_SyntaxTransformationFieldRefOnly(that, obj_result, field_result, info_result);
++        return for_SyntaxTransformationFieldRefOnly(that, obj_result, field_result, overloadingType_result, info_result);
+     }
+ 
+     public RetType for_SyntaxTransformationFunctionalRef(_SyntaxTransformationFunctionalRef that) {
+diff --git a/ProjectFortress/src/com/sun/fortress/nodes/TemplateNodeDepthFirstVisitor_void.java b/ProjectFortress/src/com/sun/fortress/nodes/TemplateNodeDepthFirstVisitor_void.java
+index db067f13af..35fe371166 100644
+--- a/ProjectFortress/src/com/sun/fortress/nodes/TemplateNodeDepthFirstVisitor_void.java
++++ b/ProjectFortress/src/com/sun/fortress/nodes/TemplateNodeDepthFirstVisitor_void.java
+@@ -8602,6 +8602,7 @@ public class TemplateNodeDepthFirstVisitor_void extends NodeVisitorRunnable1 {
+         recur(that.getInfo());
+         recur(that.getObj());
+         recur(that.getField());
++        recurOnOptionOfType(that.getOverloadingType());
+         forFieldRefOnly(that);
+     }
+ 
+@@ -10377,6 +10378,7 @@ public class TemplateNodeDepthFirstVisitor_void extends NodeVisitorRunnable1 {
+         for_SyntaxTransformationFieldRefDoFirst(that);
+         recur(that.getObj());
+         recur(that.getField());
++        recurOnOptionOfType(that.getOverloadingType());
+         recur(that.getInfo());
+         for_SyntaxTransformationFieldRefOnly(that);
+     }
+diff --git a/ProjectFortress/src/com/sun/fortress/nodes/TemplateUpdateVisitor.java b/ProjectFortress/src/com/sun/fortress/nodes/TemplateUpdateVisitor.java
+index ec58708f21..85df068676 100644
+--- a/ProjectFortress/src/com/sun/fortress/nodes/TemplateUpdateVisitor.java
++++ b/ProjectFortress/src/com/sun/fortress/nodes/TemplateUpdateVisitor.java
+@@ -323,9 +323,9 @@ public abstract class TemplateUpdateVisitor extends NodeVisitorLambda<Node> {
+         else return new VarRef(info_result, varId_result, staticArgs_result, that.getLexicalDepth());
+     }
+ 
+-    public Node forFieldRefOnly(FieldRef that, ExprInfo info_result, Expr obj_result, Id field_result) {
+-        if (that.getInfo() == info_result && that.getObj() == obj_result && that.getField() == field_result) return that;
+-        else return new FieldRef(info_result, obj_result, field_result);
++    public Node forFieldRefOnly(FieldRef that, ExprInfo info_result, Expr obj_result, Id field_result, Option<Type> overloadingType_result) {
++        if (that.getInfo() == info_result && that.getObj() == obj_result && that.getField() == field_result && that.getOverloadingType() == overloadingType_result) return that;
++        else return new FieldRef(info_result, obj_result, field_result, overloadingType_result);
+     }
+ 
+     public Node forFnRefOnly(FnRef that, ExprInfo info_result, List<StaticArg> staticArgs_result, IdOrOp originalName_result, List<IdOrOp> names_result, List<Overloading> interpOverloadings_result, List<Overloading> newOverloadings_result, Option<Type> overloadingType_result, Option<Type> overloadingSchema_result) {
+@@ -4697,7 +4697,8 @@ public abstract class TemplateUpdateVisitor extends NodeVisitorLambda<Node> {
+         ExprInfo info_result = (ExprInfo) recur(that.getInfo());
+         Expr obj_result = (Expr) recur(that.getObj());
+         Id field_result = (Id) recur(that.getField());
+-        return forFieldRefOnly(that, info_result, obj_result, field_result);
++        Option<Type> overloadingType_result = recurOnOptionOfType(that.getOverloadingType());
++        return forFieldRefOnly(that, info_result, obj_result, field_result, overloadingType_result);
+     }
+ 
+ 
+@@ -6472,6 +6473,7 @@ public abstract class TemplateUpdateVisitor extends NodeVisitorLambda<Node> {
+     public Node for_SyntaxTransformationFieldRef(_SyntaxTransformationFieldRef that) {
+         Expr obj_result = (Expr) recur(that.getObj());
+         Id field_result = (Id) recur(that.getField());
++        Option<Type> overloadingType_result = recurOnOptionOfType(that.getOverloadingType());
+         ExprInfo info_result = (ExprInfo) recur(that.getInfo());
+         return for_SyntaxTransformationFieldRefOnly(that);
+     }
+diff --git a/ProjectFortress/src/com/sun/fortress/nodes/_SyntaxTransformationFieldRef.java b/ProjectFortress/src/com/sun/fortress/nodes/_SyntaxTransformationFieldRef.java
+index e3f03479ad..cf65002b70 100644
+--- a/ProjectFortress/src/com/sun/fortress/nodes/_SyntaxTransformationFieldRef.java
++++ b/ProjectFortress/src/com/sun/fortress/nodes/_SyntaxTransformationFieldRef.java
+@@ -29,8 +29,8 @@ public class _SyntaxTransformationFieldRef extends FieldRef implements _SyntaxTr
+      * Constructs a _SyntaxTransformationFieldRef.
+      * @throws java.lang.IllegalArgumentException  If any parameter to the constructor is null.
+      */
+-    public _SyntaxTransformationFieldRef(Expr in_obj, Id in_field, ExprInfo in_info, java.util.Map<String, Level> in_variables, java.util.List<String> in_syntaxParameters, String in_syntaxTransformer) {
+-        super(in_info, in_obj, in_field);
++    public _SyntaxTransformationFieldRef(Expr in_obj, Id in_field, Option<Type> in_overloadingType, ExprInfo in_info, java.util.Map<String, Level> in_variables, java.util.List<String> in_syntaxParameters, String in_syntaxTransformer) {
++        super(in_info, in_obj, in_field, in_overloadingType);
+         if (in_variables == null) {
+             throw new java.lang.IllegalArgumentException("Parameter 'variables' to the _SyntaxTransformationFieldRef constructor was null");
+         }
+@@ -45,11 +45,25 @@ public class _SyntaxTransformationFieldRef extends FieldRef implements _SyntaxTr
+         _syntaxTransformer = in_syntaxTransformer.intern();
+     }
+ 
++    /**
++     * A constructor with some fields provided by default values.
++     */
++    public _SyntaxTransformationFieldRef(Expr in_obj, Id in_field, Option<Type> in_overloadingType, java.util.Map<String, Level> in_variables, java.util.List<String> in_syntaxParameters, String in_syntaxTransformer) {
++        this(in_obj, in_field, in_overloadingType, NodeFactory.makeExprInfo(NodeFactory.macroSpan), in_variables, in_syntaxParameters, in_syntaxTransformer);
++    }
++
++    /**
++     * A constructor with some fields provided by default values.
++     */
++    public _SyntaxTransformationFieldRef(Expr in_obj, Id in_field, ExprInfo in_info, java.util.Map<String, Level> in_variables, java.util.List<String> in_syntaxParameters, String in_syntaxTransformer) {
++        this(in_obj, in_field, Option.<Type>none(), in_info, in_variables, in_syntaxParameters, in_syntaxTransformer);
++    }
++
+     /**
+      * A constructor with some fields provided by default values.
+      */
+     public _SyntaxTransformationFieldRef(Expr in_obj, Id in_field, java.util.Map<String, Level> in_variables, java.util.List<String> in_syntaxParameters, String in_syntaxTransformer) {
+-        this(in_obj, in_field, NodeFactory.makeExprInfo(NodeFactory.macroSpan), in_variables, in_syntaxParameters, in_syntaxTransformer);
++        this(in_obj, in_field, Option.<Type>none(), NodeFactory.makeExprInfo(NodeFactory.macroSpan), in_variables, in_syntaxParameters, in_syntaxTransformer);
+     }
+ 
+     final public java.util.Map<String, Level> getVariables() { return _variables; }
+@@ -97,6 +111,9 @@ public class _SyntaxTransformationFieldRef extends FieldRef implements _SyntaxTr
+             Id temp_field = getField();
+             Id casted_field = casted.getField();
+             if (!(temp_field == casted_field || temp_field.equals(casted_field))) return false;
++            Option<Type> temp_overloadingType = getOverloadingType();
++            Option<Type> casted_overloadingType = casted.getOverloadingType();
++            if (!(temp_overloadingType == casted_overloadingType || temp_overloadingType.equals(casted_overloadingType))) return false;
+             java.util.Map<String, Level> temp_variables = getVariables();
+             java.util.Map<String, Level> casted_variables = casted.getVariables();
+             if (!(temp_variables == casted_variables || temp_variables.equals(casted_variables))) return false;
+@@ -122,6 +139,8 @@ public class _SyntaxTransformationFieldRef extends FieldRef implements _SyntaxTr
+         code ^= temp_obj.hashCode();
+         Id temp_field = getField();
+         code ^= temp_field.hashCode();
++        Option<Type> temp_overloadingType = getOverloadingType();
++        code ^= NodeHash.of(temp_overloadingType);
+         java.util.Map<String, Level> temp_variables = getVariables();
+         code ^= temp_variables.hashCode();
+         java.util.List<String> temp_syntaxParameters = getSyntaxParameters();
+@@ -157,7 +176,7 @@ public class _SyntaxTransformationFieldRef extends FieldRef implements _SyntaxTr
+     }
+ 
+     public void walk(TreeWalker w) {
+-        if (w.visitNode(this, "_SyntaxTransformationFieldRef", 6)) {
++        if (w.visitNode(this, "_SyntaxTransformationFieldRef", 7)) {
+             Expr temp_obj = getObj();
+             if (w.visitNodeField("obj", temp_obj)) {
+                 temp_obj.walk(w);
+@@ -168,6 +187,21 @@ public class _SyntaxTransformationFieldRef extends FieldRef implements _SyntaxTr
+                 temp_field.walk(w);
+                 w.endNodeField("field", temp_field);
+             }
++            Option<Type> temp_overloadingType = getOverloadingType();
++            if (w.visitNodeField("overloadingType", temp_overloadingType)) {
++                if (temp_overloadingType.isNone()) {
++                    w.visitEmptyOption(temp_overloadingType);
++                }
++                else if (w.visitNonEmptyOption(temp_overloadingType)) {
++                    Type elt_temp_overloadingType = temp_overloadingType.unwrap();
++                    if (elt_temp_overloadingType == null) w.visitNull();
++                    else {
++                        elt_temp_overloadingType.walk(w);
++                    }
++                    w.endNonEmptyOption(temp_overloadingType);
++                }
++                w.endNodeField("overloadingType", temp_overloadingType);
++            }
+             ExprInfo temp_info = getInfo();
+             if (w.visitNodeField("info", temp_info)) {
+                 temp_info.walk(w);
+@@ -200,7 +234,7 @@ public class _SyntaxTransformationFieldRef extends FieldRef implements _SyntaxTr
+                 w.visitString(temp_syntaxTransformer);
+                 w.endNodeField("syntaxTransformer", temp_syntaxTransformer);
+             }
+-            w.endNode(this, "_SyntaxTransformationFieldRef", 6);
++            w.endNode(this, "_SyntaxTransformationFieldRef", 7);
+         }
+     }
+ 
+diff --git a/ProjectFortress/src/com/sun/fortress/nodes_util/ExprFactory.java b/ProjectFortress/src/com/sun/fortress/nodes_util/ExprFactory.java
+index 8a1fc23fa2..e538455460 100644
+--- a/ProjectFortress/src/com/sun/fortress/nodes_util/ExprFactory.java
++++ b/ProjectFortress/src/com/sun/fortress/nodes_util/ExprFactory.java
+@@ -185,6 +185,19 @@ public class ExprFactory {
+         return new MethodInvocation(info, obj, field, staticArgs, expr);
+     }
+ 
++    /** A dotted call with the arrow that the checker chose, as a getter's or setter's call. */
++    public static MethodInvocation makeMethodInvocation(Span span,
++                                                        boolean parenthesized,
++                                                        Option<Type> ty,
++                                                        Expr obj, IdOrOp field,
++                                                        List<StaticArg> staticArgs,
++                                                        Expr expr,
++                                                        Option<Type> overloadingType) {
++        ExprInfo info = NodeFactory.makeExprInfo(span, parenthesized, ty);
++        return new MethodInvocation(info, obj, field, staticArgs, expr, overloadingType,
++                                    Option.<Type>none());
++    }
++
+     public static OpExpr makeOpExpr(Span span, Op op) {
+         return makeOpExpr(span, makeOpRef(op));
+     }
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/disambiguator/ExprDisambiguator.scala b/ProjectFortress/src/com/sun/fortress/scala_src/disambiguator/ExprDisambiguator.scala
+index be2c01cfbf..969337b44a 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/disambiguator/ExprDisambiguator.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/disambiguator/ExprDisambiguator.scala
+@@ -466,7 +466,7 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
+           }
+           // result.isDefined is now true
+           var new_node = result.get
+-          for (field <- fields) { new_node = SFieldRef(info, new_node, field) }
++          for (field <- fields) { new_node = SFieldRef(info, new_node, field, None) }
+           new_node
+         }
+ 
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/nodes/FortressAst.scala b/ProjectFortress/src/com/sun/fortress/scala_src/nodes/FortressAst.scala
+index ccf1a31339..265ad0278b 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/nodes/FortressAst.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/nodes/FortressAst.scala
+@@ -550,9 +550,9 @@ object SExtentRange {
+ }
+ object SFieldRef {
+    def unapply(node:com.sun.fortress.nodes.FieldRef) = 
+-      Some((scalaify(node.getInfo()).asInstanceOf[com.sun.fortress.nodes.ExprInfo], scalaify(node.getObj()).asInstanceOf[com.sun.fortress.nodes.Expr], scalaify(node.getField()).asInstanceOf[com.sun.fortress.nodes.Id]))
+-   def apply(getInfo:com.sun.fortress.nodes.ExprInfo, getObj:com.sun.fortress.nodes.Expr, getField:com.sun.fortress.nodes.Id) = 
+-      new com.sun.fortress.nodes.FieldRef(javaify(getInfo).asInstanceOf[com.sun.fortress.nodes.ExprInfo], javaify(getObj).asInstanceOf[com.sun.fortress.nodes.Expr], javaify(getField).asInstanceOf[com.sun.fortress.nodes.Id])
++      Some((scalaify(node.getInfo()).asInstanceOf[com.sun.fortress.nodes.ExprInfo], scalaify(node.getObj()).asInstanceOf[com.sun.fortress.nodes.Expr], scalaify(node.getField()).asInstanceOf[com.sun.fortress.nodes.Id], scalaify(node.getOverloadingType()).asInstanceOf[Option[com.sun.fortress.nodes.Type]]))
++   def apply(getInfo:com.sun.fortress.nodes.ExprInfo, getObj:com.sun.fortress.nodes.Expr, getField:com.sun.fortress.nodes.Id, getOverloadingType:Option[com.sun.fortress.nodes.Type]) = 
++      new com.sun.fortress.nodes.FieldRef(javaify(getInfo).asInstanceOf[com.sun.fortress.nodes.ExprInfo], javaify(getObj).asInstanceOf[com.sun.fortress.nodes.Expr], javaify(getField).asInstanceOf[com.sun.fortress.nodes.Id], javaify(getOverloadingType).asInstanceOf[edu.rice.cs.plt.tuple.Option[com.sun.fortress.nodes.Type]])
+ }
+ object SFixedPointType {
+    def unapply(node:com.sun.fortress.nodes.FixedPointType) = 
+@@ -1923,8 +1923,8 @@ trait Walker {
+              SOpRef(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ExprInfo], walk(getStaticArgs).asInstanceOf[List[com.sun.fortress.nodes.StaticArg]], walk(getLexicalDepth).asInstanceOf[Int], walk(getOriginalName).asInstanceOf[com.sun.fortress.nodes.IdOrOp], walk(getNames).asInstanceOf[List[com.sun.fortress.nodes.IdOrOp]], walk(getInterpOverloadings).asInstanceOf[List[com.sun.fortress.nodes.Overloading]], walk(getNewOverloadings).asInstanceOf[List[com.sun.fortress.nodes.Overloading]], walk(getOverloadingType).asInstanceOf[Option[com.sun.fortress.nodes.Type]], walk(getOverloadingSchema).asInstanceOf[Option[com.sun.fortress.nodes.Type]])
+          case SFnRef(getInfo, getStaticArgs, getLexicalDepth, getOriginalName, getNames, getInterpOverloadings, getNewOverloadings, getOverloadingType, getOverloadingSchema) =>
+              SFnRef(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ExprInfo], walk(getStaticArgs).asInstanceOf[List[com.sun.fortress.nodes.StaticArg]], walk(getLexicalDepth).asInstanceOf[Int], walk(getOriginalName).asInstanceOf[com.sun.fortress.nodes.IdOrOp], walk(getNames).asInstanceOf[List[com.sun.fortress.nodes.IdOrOp]], walk(getInterpOverloadings).asInstanceOf[List[com.sun.fortress.nodes.Overloading]], walk(getNewOverloadings).asInstanceOf[List[com.sun.fortress.nodes.Overloading]], walk(getOverloadingType).asInstanceOf[Option[com.sun.fortress.nodes.Type]], walk(getOverloadingSchema).asInstanceOf[Option[com.sun.fortress.nodes.Type]])
+-         case SFieldRef(getInfo, getObj, getField) =>
+-             SFieldRef(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ExprInfo], walk(getObj).asInstanceOf[com.sun.fortress.nodes.Expr], walk(getField).asInstanceOf[com.sun.fortress.nodes.Id])
++         case SFieldRef(getInfo, getObj, getField, getOverloadingType) =>
++             SFieldRef(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ExprInfo], walk(getObj).asInstanceOf[com.sun.fortress.nodes.Expr], walk(getField).asInstanceOf[com.sun.fortress.nodes.Id], walk(getOverloadingType).asInstanceOf[Option[com.sun.fortress.nodes.Type]])
+          case SVarRef(getInfo, getVarId, getStaticArgs, getLexicalDepth) =>
+              SVarRef(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ExprInfo], walk(getVarId).asInstanceOf[com.sun.fortress.nodes.Id], walk(getStaticArgs).asInstanceOf[List[com.sun.fortress.nodes.StaticArg]], walk(getLexicalDepth).asInstanceOf[Int])
+          case SBooleanLiteralExpr(getInfo, getText, getBooleanVal) =>
 diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala
-index 4ccafc8341..dc623f42ae 100644
+index 4ccafc8341..82524f758c 100644
 --- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala
 +++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala
 @@ -206,9 +206,12 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
@@ -245,7 +1420,34 @@ index 4ccafc8341..dc623f42ae 100644
           .toList.map(p => p match { case (f, replacer, _) =>
                val (sparams, apart) = ownStaticParamsApart(f)
                def arrow(receiver: Type) =
-@@ -645,7 +648,17 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
+@@ -245,24 +248,8 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
+       case _ => dom
+     }
+ 
+-    // a getter, as toMethodArrows reads a dotted method, its receiver its one parameter; the
+-    // receiver is the plain type that declares it, at the instance that the checked type
+-    // reaches, as the Return Type Rule reads a self-typed trait's signature (traits.tex,
+-    // "Method Declarations"), not the self type that its bodies read
+-    private def getterArrow(d: (JavaFunctional, StaticTypeReplacer, TraitType))
+-                           : Option[(ArrowType,Option[Int],Option[JavaFunctional])] = d match {
+-      case (f: JavaMethod, replacer, owner) if f.getReturnType.isSome =>
+-        Some((NF.makeArrowType(f.getSpan,
+-                               paramsToType(receiverOf(d), f.parameters, f.getSpan),
+-                               replacer.replaceIn(f.getReturnType.unwrap),
+-                               getStaticParameters(f, false)),
+-              None,
+-              Some(f)))
+-      case _ => None
+-    }
+-
+-    // a dotted method, as toMethodArrows reads it, but its receiver the plain type that declares
+-    // it, at the instance that the checked type reaches, as getterArrow reads a getter's: the
++    // a dotted method, getters and setters among them, as toMethodArrows reads it, but its
++    // receiver the plain type that declares it, at the instance that the checked type reaches: the
+     // Return Type Rule reads a self-typed or comprising trait's signature at the plain trait
+     // type (traits.tex, "Method Declarations"), while the exclusion test keeps the self type
+     private def declaredReceiverArrow(d: (JavaFunctional, StaticTypeReplacer, TraitType))
+@@ -645,7 +632,13 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                        new OverloadingOracle()(typeAnalyzer) }
  	              val dottedMethods = mset.filter(x => x match { case (m, str, tt) => m.isInstanceOf[JavaMethod] &&
  	      	      		  		     	     	      m.asInstanceOf[JavaMethod].selfType.isSome })  // unsure why this second condition
@@ -256,15 +1458,39 @@ index 4ccafc8341..dc623f42ae 100644
 +	                                   dottedMethods.filter(d => isSetter(d._1)),
 +	                                   dottedMethods.filter(d => !isGetter(d._1) && !isSetter(d._1)))
 +	                   if kindSet.nonEmpty)
-+	              { val quiet = System.getenv("GM_MEET_QUIET") != null && (isGetter(kindSet.head._1) || isSetter(kindSet.head._1))
-+	                val held = errors
 +	                checkMethodOverloading(kindAndName, f, toMethodArrowsWithReceivers(kindSet), o)
-+	                // prototype switch: the getters' and setters' check runs, and its refusals are dropped
-+	                if (quiet) errors = held }
  	              val functionalMethods = mset.filter(x => x match { case (m, str, tt) => m.isInstanceOf[JavaFunction]})
  	              checkMethodOverloading(kindAndName, f, toFunctionalMethodArrows(functionalMethods, o), o)
                      typeAnalyzer = outerAnalyzer
-@@ -1164,6 +1177,11 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
+@@ -1038,7 +1031,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
+      * declaring it from inheriting (STypesUtil.providedAndOverridden). Where their parameter
+      * types are the same, the two are checked as the pair of an overloading was, o being the
+      * more specific, two getters among them, a dotted method's receiver read as the type that
+-     * declares it (declaredReceiverArrow, getterArrow) (overloading.tex, "Declarations with Static
++     * declares it (declaredReceiverArrow) (overloading.tex, "Declarations with Static
+      * Parameters", the Return Type Rule); where o has the modifier override and widens p's,
+      * o's return type must be a subtype of p's (traits.tex, "Method Declarations"): with static
+      * parameters, at every instance of p, and where both declare as many of their own, also
+@@ -1048,10 +1041,8 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
+                                           p: (JavaFunctional, StaticTypeReplacer, TraitType),
+                                           equal: Boolean,
+                                           oracle: OverloadingOracle): Unit = {
+-      val getters = isGetter(o._1) && isGetter(p._1)
+       def arrow(d: (JavaFunctional, StaticTypeReplacer, TraitType)) =
+         if (isFunctionalMethod(d._1)) toFunctionalMethodArrows(Set(d), oracle).headOption
+-        else if (getters) getterArrow(d)
+         else declaredReceiverArrow(d)
+       (arrow(o), arrow(p)) match {
+         case (Some(oa), Some(pa)) =>
+@@ -1102,7 +1093,6 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
+                                                              sameKind(o, p._1) && paramsWithoutSelf(p).isEmpty)) {
+         val shown =
+           (if (isFunctionalMethod(o)) toFunctionalMethodArrows(Set(d), oracle).headOption
+-           else if (isGetter(o)) getterArrow(d)
+            else toMethodArrows(Set(d)).headOption) match {
+             case Some((a, _, _)) => typeAndSpanToString(a)
+             case None => o.toString }
+@@ -1164,6 +1154,11 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
          case _ => false
      }
  
@@ -276,11 +1502,52 @@ index 4ccafc8341..dc623f42ae 100644
      def isFunction(f: JavaFunctional) = f match {
          case SDeclaredFunction(_) => true
          case SFunctionalMethod(_,_) => true
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Common.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Common.scala
+index faca29211d..53f18bd5ab 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Common.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Common.scala
+@@ -53,36 +53,6 @@ trait Common { self: STypeChecker =>
+     allMethods.getOrElse(methodName, List[Method]()).toSet
+   }
+ 
+-  def smaller(g1:FieldGetterOrSetterMethod, g2:FieldGetterOrSetterMethod): Boolean = 
+-    isSubtype(g1.selfType.unwrap, g2.selfType.unwrap)
+-  
+-  def getGetterType(fieldName: IdOrOp, receiverType: Type): Option[Type] = {
+-    // We can just assume there is a getter index for every field
+-    val methods = findMethodsInTraitHierarchy(fieldName, receiverType)
+-    def isGetter(m: Method): Option[FieldGetterMethod] = m match {
+-      case g:FieldGetterMethod => Some(g)
+-      case _ => None
+-    }
+-    val getters = methods.flatMap(isGetter).toList
+-    
+-    if (getters.isEmpty) None else 
+-    toOption(getters.min(Ordering.fromLessThan(smaller)).getReturnType)
+-    // getters.headOption.flatMap(g => toOption(g.getReturnType))
+-  }
+-
+-  def getSetterType(fieldName: IdOrOp, receiverType: Type): Option[Type] = {
+-    //We can just assume there is a getter for every field
+-    val methods = findMethodsInTraitHierarchy(fieldName, receiverType)
+-    def isSetter(m: Method): Option[FieldSetterMethod] = m match {
+-      case s:FieldSetterMethod => Some(s)
+-      case _ => None
+-    }
+-    val setters = methods.flatMap(isSetter).toList
+-    if (setters.isEmpty) None else
+-    makeArrowFromFunctional(setters.min(Ordering.fromLessThan(smaller))).map(_.getDomain)
+-    // setters.headOption.flatMap(s => makeArrowFromFunctional(s).map(_.getDomain))
+-  }
+-
+   /**
+    * Given a type, which could be a VarType, Intersection or Union, return the TraitTypes
+    * that this type could be used as for the purposes of calling methods and fields.
 diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala
-index f79c3bdb5e..38ac3e0696 100644
+index f79c3bdb5e..0169821c5d 100644
 --- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala
 +++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala
-@@ -46,6 +46,21 @@ import com.sun.fortress.compiler.codegen.FnNameInfo
+@@ -46,6 +46,16 @@ import com.sun.fortress.compiler.codegen.FnNameInfo
   * allows this trait to implement abstract members of STypeChecker and to
   * access its protected members.)
   */
@@ -292,17 +1559,22 @@ index f79c3bdb5e..38ac3e0696 100644
 +  val Method = 0
 +  val Getter = 1
 +  val Setter = 2
-+  /** Prototype switch: GM_FULL_PATH set sends a read or assignment with one candidate through
-+   *  the call machinery too, so that a run can compare the shortcut with the full path. */
-+  val fullPath: Boolean = System.getenv("GM_FULL_PATH") != null
-+  /** Prototype switch: GM_AUDIT set prints each read's and assignment's old and new answers. */
-+  val audit: Boolean = System.getenv("GM_AUDIT") != null
 +}
 +
  trait Functionals { self: STypeChecker with Common =>
  
    // ---------------------------------------------------------------------------
-@@ -1051,7 +1066,9 @@ trait Functionals { self: STypeChecker with Common =>
+@@ -102,6 +112,9 @@ trait Functionals { self: STypeChecker with Common =>
+ 
+   // A method of an api declares no body, and is abstract only by its modifier.
+   def isAbstractMethod(fnl: Functional): Boolean = fnl match {
++    // a getter or setter: its declaration, if it has one; a field's has a value
++    case g: FieldGetterOrSetterMethod => toOption(g.fnDecl).exists(f =>
++      NU.getMods(f).isAbstract || (f.getBody.isNone && !NU.getSpan(f).getFileName.endsWith(".fsi")))
+     case m: HasSelfType => m.ast match {
+       case f: FnDecl =>
+         NU.getMods(f).isAbstract ||
+@@ -1051,7 +1064,9 @@ trait Functionals { self: STypeChecker with Common =>
      def declaredOf(c: Ranked): ArrowType = {
        val schema = c._1.overloading.flatMap(o => toOption(o.getSchema)).orElse(c._2).getOrElse(c._1.arrow)
        atTrait(c._1.fnl match {
@@ -313,7 +1585,7 @@ index f79c3bdb5e..38ac3e0696 100644
          case _ => schema
        }).asInstanceOf[ArrowType]
      }
-@@ -1488,6 +1505,9 @@ trait Functionals { self: STypeChecker with Common =>
+@@ -1488,6 +1503,9 @@ trait Functionals { self: STypeChecker with Common =>
        case _: _RewriteFnApp => "function application"
        case o: OpExpr => "call to operator %s".format(o.getOp.getOriginalName)
        case m: MethodInvocation => "method invocation %s.%s".format(errorFactory.recvrType.getOrElse(""), m.getMethod)
@@ -323,7 +1595,7 @@ index f79c3bdb5e..38ac3e0696 100644
        case o: SubscriptExpr => "call to subscript operator %s.%s".format(errorFactory.recvrType.getOrElse(""), o.getOp.unwrap)
        case _ => "call"
      }
-@@ -1982,13 +2002,15 @@ trait Functionals { self: STypeChecker with Common =>
+@@ -1982,13 +2000,15 @@ trait Functionals { self: STypeChecker with Common =>
    def getCandidatesForMethod(recvrType: Type,
                               name: IdOrOp,
                               sargs: List[StaticArg],
@@ -346,47 +1618,143 @@ index f79c3bdb5e..38ac3e0696 100644
      var arrowsAndSchemataAndMethods = methods.flatMap{ m =>
        (makeArrowFromFunctional(m), makeArrowFromFunctional(m.originalMethod)) match {
          case (Some(s), Some(t)) => Some((s,t,m))
+@@ -2168,39 +2188,56 @@ trait Functionals { self: STypeChecker with Common =>
+       case _ => None
+     }
+ 
+-  /** Check a method invocation with its argument as written. */
+-  def checkMethodInvocation(expr: Expr, expected: Option[Type]): Expr = {
+-    val SMethodInvocation(SExprInfo(span, paren, _), obj, method, sargs, arg, _, _) = expr
++  /**
++   * A dotted call: its receiver checked, its candidates of the kind gathered (the methods of
++   * a call x.m(a), the getters of a field read x.v, the setters of an assignment x.v := a,
++   * each a call of a dotted method: field-access.tex:24-27, traits.tex "Method Declarations"),
++   * judged with the argument, and the most specific one, with the call's type. None where an
++   * error was signalled.
++   */
++  def checkDottedCall(expr: Expr, obj: Expr, name: IdOrOp, sargs: List[StaticArg], arg: Expr,
++                      expected: Option[Type], kind: Int): Option[(Expr, AppCandidate, Type)] = {
+     val checkedObj = defaultReceiver(checkExpr(obj),
+-      t => getCandidatesForMethod(t, method, sargs, expr).exists(_.nonEmpty))
+-    val recvrType = getType(checkedObj).getOrElse(return expr)
+-    val preCandidates = getCandidatesForMethod(recvrType, method, sargs, expr).getOrElse(return expr)
++      t => getCandidatesForMethod(t, name, sargs, expr, kind).exists(_.nonEmpty))
++    val recvrType = getType(checkedObj).getOrElse(return None)
++    val preCandidates = getCandidatesForMethod(recvrType, name, sargs, expr, kind).getOrElse(return None)
+     if (preCandidates.isEmpty) {
+-      signal(new NoSuchMethod(expr, recvrType))
+-      return expr
++      kind match {
++        case DottedKind.Getter => signal(expr, "%s has no getter called %s".format(recvrType, name))
++        case DottedKind.Setter => signal(expr, "%s has no setter called %s".format(recvrType, name))
++        case _ => signal(new NoSuchMethod(expr, recvrType))
++      }
++      return None
+     }
+     implicit val errorFactory =
+       new ApplicationErrorFactory(expr,
+                                   Some(recvrType),
+                                   preCandidates.length > 1)
+ 
+-    // Type check the application.
++    // Type check the application; the most specific candidate is the first.
+     val (candidates, callType) =
+-      typedApplicationOfArg(preCandidates, arg, expected, false).getOrElse(return expr)
+-
+-    // We only care about the most specific one. We know the args pattern
+-    // match succeeds because all app candidates generated for method
+-    // invocations include only a single arg.
+-    val AppCandidate(bestArrow, bestSargs, List(bestArg), Some(bestOver), bestFnl) = candidates.head
+-    val newSargs = if (sargs.isEmpty) bestSargs.filter(!_.isLifted) else sargs
++      typedApplicationOfArg(preCandidates, arg, expected, false).getOrElse(return None)
+     // A receiver that is a type assumption selects the declaration that
+     // runs, whatever the arguments: a dotted call's receiver is no argument,
+-    // and the assumed type's declaration of the method is the one called.
+-    if (checkedObj.isInstanceOf[AsIfExpr] && bestFnl.exists(isAbstractMethod)) {
++    // and the assumed type's declaration of the member is the one called.
++    if (checkedObj.isInstanceOf[AsIfExpr] && candidates.head.fnl.exists(isAbstractMethod)) {
+       signal(expr, "The type assumptions of this call select an abstract declaration of " +
+-                   NU.nameString(method) + ", which has no body to run.")
+-      return expr
++                   NU.nameString(name) + ", which has no body to run.")
++      return None
+     }
++    Some((checkedObj, candidates.head, callType))
++  }
++
++  /** Check a method invocation with its argument as written. */
++  def checkMethodInvocation(expr: Expr, expected: Option[Type]): Expr = {
++    val SMethodInvocation(SExprInfo(span, paren, _), obj, method, sargs, arg, _, _) = expr
++    val (checkedObj, best, callType) =
++      checkDottedCall(expr, obj, method, sargs, arg, expected, DottedKind.Method).getOrElse(return expr)
++
++    // We know the args pattern match succeeds because all app candidates
++    // generated for method invocations include only a single arg.
++    val AppCandidate(bestArrow, bestSargs, List(bestArg), Some(bestOver), bestFnl) = best
++    val newSargs = if (sargs.isEmpty) bestSargs.filter(!_.isLifted) else sargs
+ 
+     if (bestFnl.isNone) {
+        signal(expr, errorMsg("Method Invocation best Fnl is none"))
 diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Misc.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Misc.scala
-index bd6b032703..706ab7f5c9 100644
+index bd6b032703..ee92cbaa60 100644
 --- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Misc.scala
 +++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Misc.scala
-@@ -372,9 +372,32 @@ trait Misc { self: STypeChecker with Common with Functionals =>
+@@ -371,23 +371,13 @@ trait Misc { self: STypeChecker with Common with Functionals =>
+ 
    def checkExprMisc(expr: Expr, expected: Option[Type]): Expr = expr match {
  
-     case fr@SFieldRef(SExprInfo(span, parens, _),obj,field) => {
+-    case fr@SFieldRef(SExprInfo(span, parens, _),obj,field) => {
 -      val checkedObj = defaultReceiver(checkExpr(obj), t => getGetterType(field, t).isDefined)
-+      // A field access is a call of a getter, a dotted method (field-access.tex:24-27): its
-+      // getters are gathered and judged as a dotted call's methods are, with the argument ().
-+      val checkedObj = defaultReceiver(checkExpr(obj),
-+        t => getCandidatesForMethod(t, field, Nil, expr, DottedKind.Getter).exists(_.nonEmpty))
-       val recvrType = getType(checkedObj).getOrElse(return expr)
+-      val recvrType = getType(checkedObj).getOrElse(return expr)
 -      val fieldType = getGetterType(field, recvrType)
-+      val preCandidates = getCandidatesForMethod(recvrType, field, Nil, expr, DottedKind.Getter).getOrElse(return expr)
-+      val fieldType: Option[Type] = preCandidates match {
-+        case Nil => None
-+        // one getter: the call machinery's answer is its arrow's range, whatever the context
-+        case List(only) if !DottedKind.fullPath => Some(only.arrow.getRange)
-+        case _ =>
-+          implicit val errorFactory =
-+            new com.sun.fortress.exceptions.ApplicationErrorFactory(expr, Some(recvrType), preCandidates.length > 1)
-+          typedApplicationOfArg(preCandidates, EF.makeVoidLiteralExpr(span), expected, false) match {
-+            case Some((_, callType)) => Some(callType)
-+            case None =>
-+              if (DottedKind.audit) System.err.println("GMAUDIT getter refused " + span + " old=" + getGetterType(field, recvrType))
-+              return expr
-+          }
-+      }
-+      if (DottedKind.audit && fieldType.isDefined) {
-+        val old = getGetterType(field, recvrType)
-+        val same = old.exists(o => Formula.isTrue(analyzer.equivalent(o, fieldType.get))(analyzer))
-+        System.err.println("GMAUDIT getter " + (if (same) "same " else "differ ") + preCandidates.size + " " + span +
-+                           (if (same) "" else " old=" + old + " new=" + fieldType.get))
-+      }
-       fieldType match {
-         // a getter read on a receiver assumed at a type whose getter is
-         // abstract selects that getter, which has no body to run
+-      fieldType match {
+-        // a getter read on a receiver assumed at a type whose getter is
+-        // abstract selects that getter, which has no body to run
+-        // (type-annotation.tex, "Type Assumption")
+-        case Some(_) if checkedObj.isInstanceOf[AsIfExpr] && abstractGetter(field, recvrType) =>
+-          signal(expr, "The type assumptions of this call select an abstract declaration of " +
+-                       field + ", which has no body to run.")
+-          expr
+-        case Some(_) => SFieldRef(SExprInfo(span, parens, fieldType), checkedObj, field)
+-        case None =>
+-          signal(expr,"%s has no getter called %s".format(recvrType, field))
+-          expr
+-      }
++    // A field access is a call of a getter, a dotted method (field-access.tex:24-27): it is
++    // checked as a dotted call with the argument (), and records the getter that it calls.
++    case SFieldRef(SExprInfo(span, parens, _), obj, field, _) => {
++      val (checkedObj, best, callType) =
++        checkDottedCall(expr, obj, field, Nil, EF.makeVoidLiteralExpr(span), expected,
++                        DottedKind.Getter).getOrElse(return expr)
++      SFieldRef(SExprInfo(span, parens, Some(callType)), checkedObj, field, Some(best.arrow))
+     }
+ 
+     //ToDo: Why isn't this a Decl?
+@@ -1083,22 +1073,6 @@ trait Misc { self: STypeChecker with Common with Functionals =>
+     case _ => n
+   }
+ 
+-  /** Whether the trait t declares its getter of the name abstract: by its modifier, or with no body outside an api. */
+-  private def abstractGetter(field: Id, t: Type): Boolean = t match {
+-    case tt: TraitType => toOption(traits.typeCons(tt.getName)) match {
+-      case Some(ti: TraitIndex) =>
+-        toSet(ti.getters.entrySet).exists { en =>
+-          en.getKey.getText == field.getText && (toOption(en.getValue.fnDecl) match {
+-            case Some(f) => NU.getMods(f).isAbstract ||
+-                            (f.getBody.isNone && !NU.getSpan(f).getFileName.endsWith(".fsi"))
+-            case None => false
+-          })
+-        }
+-      case _ => false
+-    }
+-    case _ => false
+-  }
+-
+   /**
+    * The element type that an array literal's written static arguments give:
+    * one type argument alone, or the first of the array type's whole list,
 diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Operators.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Operators.scala
-index a40fad32b7..664d6b8d01 100644
+index a40fad32b7..d9faf0d76f 100644
 --- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Operators.scala
 +++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Operators.scala
 @@ -41,7 +41,7 @@ import com.sun.fortress.scala_src.useful.STypesUtil._
@@ -398,34 +1766,48 @@ index a40fad32b7..664d6b8d01 100644
  
    // ---------------------------------------------------------------------------
    // CHECK IMPLEMENTATION ------------------------------------------------------
-@@ -498,7 +498,29 @@ trait Operators { self: STypeChecker with Common =>
-           // Check the receiver and lookup the setter with this name.
-           val checkedObj = checkExpr(obj)
-           val receiverType = getType(checkedObj).getOrElse(return expr)
+@@ -494,22 +494,14 @@ trait Operators { self: STypeChecker with Common =>
+           if (getType(checkedRhs).isNone) return expr
+           (checkedLhs, checkedRhs)
+ 
+-        case SFieldRef(SExprInfo(span, paren, _), obj, field) =>
+-          // Check the receiver and lookup the setter with this name.
+-          val checkedObj = checkExpr(obj)
+-          val receiverType = getType(checkedObj).getOrElse(return expr)
 -          val fieldType = getSetterType(field, receiverType)
-+          // An assignment to a field is a call of its setter, a dotted method (traits.tex,
-+          // "Method Declarations"): the setters are judged as a dotted call's methods are, with
-+          // the right-hand side as the argument; the chosen one's domain types the field.
-+          val preCandidates = getCandidatesForMethod(receiverType, field, Nil, expr, DottedKind.Setter).getOrElse(return expr)
-+          val fieldType: Option[Type] = preCandidates match {
-+            case Nil => None
-+            case List(only) if !DottedKind.fullPath => Some(only.arrow.getDomain)
-+            case _ =>
-+              implicit val errorFactory =
-+                new com.sun.fortress.exceptions.ApplicationErrorFactory(expr, Some(receiverType), preCandidates.length > 1)
-+              typedApplicationOfArg(preCandidates, rhs, None, false) match {
-+                case Some((cands, _)) => Some(cands.head.arrow.getDomain)
-+                case None =>
-+                  if (DottedKind.audit) System.err.println("GMAUDIT setter refused " + span + " old=" + getSetterType(field, receiverType))
-+                  return expr
-+              }
-+          }
-+          if (DottedKind.audit && fieldType.isDefined) {
-+            val old = getSetterType(field, receiverType)
-+            val same = old.exists(o => isTrue(analyzer.equivalent(o, fieldType.get)))
-+            System.err.println("GMAUDIT setter " + (if (same) "same " else "differ ") + preCandidates.size + " " + span +
-+                               (if (same) "" else " old=" + old + " new=" + fieldType.get))
-+          }
-           val checkedLhs = fieldType match {
-             case Some(_) => SFieldRef(SExprInfo(span, paren, fieldType), checkedObj, field)
-             case None =>
+-          val checkedLhs = fieldType match {
+-            case Some(_) => SFieldRef(SExprInfo(span, paren, fieldType), checkedObj, field)
+-            case None =>
+-              signal(expr, "%s has no setter called %s".format(receiverType, field))
+-              return expr
+-          }
+-
+-          // Check the RHS with the expected type of the field ref's type.
+-          val checkedRhs = checkExpr(rhs, fieldType.get, "Could not assign an expression of type %s to field "+receiverType+"."+field+" of type %s.")
+-          if (getType(checkedRhs).isNone) return expr
+-          (checkedLhs, checkedRhs)
++        // An assignment to a field is a call of its setter, a dotted method (traits.tex,
++        // "Method Declarations"): it is checked as a dotted call with the right-hand side as
++        // the argument, and records the setter that it calls; its domain types the field.
++        case SFieldRef(SExprInfo(span, paren, _), obj, field, _) =>
++          val (checkedObj, best, _) =
++            checkDottedCall(expr, obj, field, Nil, rhs, None, DottedKind.Setter).getOrElse(return expr)
++          val AppCandidate(arrow, _, List(checkedRhs), _, _) = best
++          (SFieldRef(SExprInfo(span, paren, Some(arrow.getDomain)), checkedObj, field, Some(arrow)), checkedRhs)
+ 
+         case SSubscriptExpr(info @ SExprInfo(span, paren, _), obj, subs, Some(op), sargs) =>
+           // Check obj and subs ahead of time to make sure they all get typed.
+diff --git a/ProjectFortress/src/com/sun/fortress/tools/FortressAstToConcrete.java b/ProjectFortress/src/com/sun/fortress/tools/FortressAstToConcrete.java
+index af4b21d82b..88ed7b391a 100644
+--- a/ProjectFortress/src/com/sun/fortress/tools/FortressAstToConcrete.java
++++ b/ProjectFortress/src/com/sun/fortress/tools/FortressAstToConcrete.java
+@@ -1687,7 +1687,8 @@ public class FortressAstToConcrete extends NodeDepthFirstVisitor<String> {
+     }
+ 
+     @Override
+-    public String forFieldRefOnly(FieldRef that, String info, String obj_result, String field_result) {
++    public String forFieldRefOnly(FieldRef that, String info, String obj_result, String field_result,
++                                  Option<String> overloadingType_result) {
+         StringBuilder s = new StringBuilder();
+ 
+         s.append(obj_result).append(".").append(field_result);
