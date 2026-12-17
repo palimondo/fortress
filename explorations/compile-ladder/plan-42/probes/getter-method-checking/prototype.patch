@@ -483,6 +483,23 @@ index 03de7d7ed7..de3f83e969 100644
      }
  
      @Override
+diff --git a/ProjectFortress/src/com/sun/fortress/exceptions/ApplicationError.scala b/ProjectFortress/src/com/sun/fortress/exceptions/ApplicationError.scala
+index 33f182880d..943943125f 100644
+--- a/ProjectFortress/src/com/sun/fortress/exceptions/ApplicationError.scala
++++ b/ProjectFortress/src/com/sun/fortress/exceptions/ApplicationError.scala
+@@ -49,6 +49,12 @@ class ApplicationError(app: Expr,
+         "method invocation %s.%s".format(recvrType.get, f.getMethod)
+       case o:SubscriptExpr =>
+         "call to subscript operator %s.%s".format(recvrType.get, o.getOp.unwrap)
++      case f:FieldRef =>
++        "getter read %s.%s".format(recvrType.get, f.getField)
++      case a:Assignment =>
++        "assignment to field %s.%s".format(recvrType.get, a.getLhs.get(0) match {
++          case f:FieldRef => f.getField
++          case l => l })
+     }
+     val sortedSubErrors = overloadingErrors.sortWith((x,y) => x.compareTo(y) < 0)
+     val substrs = sortedSubErrors.map(_.toString())
 diff --git a/ProjectFortress/src/com/sun/fortress/nodes/AbstractNodeCollectingVisitor.java b/ProjectFortress/src/com/sun/fortress/nodes/AbstractNodeCollectingVisitor.java
 index efb9fb2fc8..982be3f7f8 100644
 --- a/ProjectFortress/src/com/sun/fortress/nodes/AbstractNodeCollectingVisitor.java

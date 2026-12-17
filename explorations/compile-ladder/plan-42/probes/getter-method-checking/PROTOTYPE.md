@@ -193,3 +193,103 @@ No difference beyond the noise. The prototype still carries the one-candidate sh
 - The checker's part is about 100 lines plus the `declaredOf` line, less the prototype's switches and audit.
 - The stages are at 0, and the count stage shows no time cost.
 - Still for the rung: drop the shortcut and the switches, fold `getterArrow`, write the tests listed above, and run the whole tracks, which this probe did not run.
+
+## The consolidated shape: one place, the copies deleted
+
+The coordinator's third follow-up asked for the prototype's final shape, by the curator's rule: a consolidation ends with one place, and every copy it replaces, and every piece it leaves without a caller, is deleted. `prototype.patch` is now that shape. It was built in a new scratch worktree seeded from `fortress-base42` (`059a990bb5`), which is removed.
+
+### What changed from the previous round
+
+**The checker** (`scala_src/typechecker/`):
+- **Deleted:** `Common.scala`'s `smaller`, `getGetterType` and `getSetterType`; `Misc.scala`'s `abstractGetter`; `OverloadingChecker.scala`'s `getterArrow`, whose two callers now take `declaredReceiverArrow` and `toMethodArrows`, which read a getter as they read a method.
+- **One entry, `checkDottedCall`** (`impls/Functionals.scala`). It checks the receiver, gathers the candidates of the kind asked (methods, getters or setters), judges them with the argument through `typedApplicationOfArg`, refuses a tie, and checks a type assumption at the receiver. Three callers use it:
+  - `checkMethodInvocation`, which keeps only its schema;
+  - the field read in `Misc.scala`, 6 lines, with the argument `()`;
+  - the field assignment in `Operators.scala`, 7 lines, with the right-hand side as the argument.
+
+  `isAbstractMethod` now reads a getter's or setter's declaration too, so the assumption check is one check.
+- **Removed from the prototype:** the switches `GM_FULL_PATH`, `GM_AUDIT` and `GM_MEET_QUIET`, the audit, and the one-candidate shortcut. Every read and assignment takes the full path.
+- **Changed message:** `exceptions/ApplicationError.scala` names a getter read and an assignment to a field in its 'Could not check ...' words. Without this, a refused assignment crashed the error's printing (`scala.MatchError` on `Compiled6.at.fss`).
+
+**Part 3, built.** The checker records its choice, and the code generator reads it:
+- `FieldRef` gains `Option<Type> overloadingType` (`astgen/Fortress.ast`), as `MethodInvocation` has. The checker fills it with the chosen getter's arrow on a read, and the chosen setter's on an assignment.
+- `DesugaringVisitor` copies the arrow into the `MethodInvocation` that it makes of a read or an assignment. It does so through a new `ExprFactory.makeMethodInvocation` that takes the arrow.
+- **Deleted from `compiler/codegen/CodeGen.java`:** `setterParamType` and its call; `intersectionMethodOwner`'s branch for a call without an arrow; `takesArgumentOf`, which only that branch called; the `domain` parameter of `intersectionMethodOwner` and `typeVariableMethodOwner`. An owner among an intersection's conjuncts is now always the trait that the checker's arrow names.
+- **One call still has no arrow:** the read inside a compound assignment to a field, `x.f += e`. Its field access holds the setter's arrow. On a receiver of trait type this changes nothing. On a receiver of intersection type, the code generator would now stop with 'Can't find the owner'. No test reaches this. The rung can record the read's arrow beside the compound assignment's operator, in `CompoundAssignmentInfo`.
+
+### Lines added and removed
+
+From `git diff --numstat` against the base, hand-written code by area:
+
+| Area | Added | Removed | Net |
+|---|---|---|---|
+| The checker, `scala_src/typechecker/` | 100 | 132 | -32 |
+| The code generator, `compiler/codegen/CodeGen.java` | 10 | 77 | -67 |
+| The AST, desugarer, factory and printer (`astgen/Fortress.ast`, `DesugaringVisitor.java`, the two `Assignment*Desugarer.scala`, `ExprDisambiguator.scala`, `ExprFactory.java`, `FortressAstToConcrete.java`) | 36 | 12 | +24 |
+| The error's words, `exceptions/ApplicationError.scala` | 6 | 0 | +6 |
+| **The compiler's hand-written code** | **152** | **221** | **-69** |
+| The library, `Library/` (four files) | 31 | 0 | +31 |
+| The generated node classes, 20 files under `nodes/` and `scala_src/nodes/FortressAst.scala`, which the build writes from `Fortress.ast` | 189 | 88 | +101 |
+
+The checker's files one by one:
+
+| File | Net | Added | Removed |
+|---|---|---|---|
+| `Common.scala` | -30 | 0 | 30 |
+| `Misc.scala` | -26 | 7 | 33 |
+| `Operators.scala` | -8 | 9 | 17 |
+| `OverloadingChecker.scala` | -5 | 19 | 24 |
+| `Functionals.scala` | +37 | 65 | 28 |
+
+`Functionals.scala` grows by the shared entry and the `DottedKind` kinds; `checkMethodInvocation` shrank.
+
+### The runs
+
+All of these ran on the consolidated tree, after `ant compileAll` and the library order.
+
+**The programs** (`bin/fortress compile`, as before):
+
+| Program | Result |
+|---|---|
+| `GmCallTwoBounds` | 4 errors: 'Ambiguous getter read T.v' at lines 22 and 23, 'Ambiguous method invocation T.m' at 24 and 25. `x.v := an` is accepted in both orders. |
+| `GmCallSubBound` | compiles; runs 'GmCallSubBound ran' |
+| `GmMeetInherited` | 4 errors, getter and setter `v` in `BothG`, `m` and `s` in `BothM` |
+| `GmComprisesSelf` | the same 2 errors as on the base |
+| `GmBinderGetterRun` | 'Invalid overloading of side in object BothShape' |
+| `GmSelfTypedZero` | compiles; runs 'GmSelfTypedZero ran' |
+
+These are the previous round's results.
+
+**The stages:**
+- Distance stage: `#total 0`, `#crash none`.
+- Count stage: `#total 0`, `#locations 0`, `#crash none`. Its table equals the base's, and its `run.txt` equals the base's once each tree's path is replaced by one word.
+
+**The 70 compiled getter and setter tests**, with the three link tests, in one JVM: 182 steps, one failure, `XXXGetterBoundOrderChecker` ('has 2 errors'), as in the previous rounds.
+
+**The six tests that pin the words 'has no getter called', 'has no setter called' or 'Could not assign ... to field'.** Five pass with their words unchanged.
+
+`XXX6at` (the team's program `Compiled6.at.fss`) fails on one of its six pinned errors. The assignment of a numeral to a `String` field at line 29 now reads:
+
+    Could not check assignment to field O.s
+    - String->() is not applicable to an argument of type NaturalNumeral[\1,10,3\].
+
+It used to read 'Could not assign an expression of type NaturalNumeral[\1,10,3\] to field O.s of type String.' at 29:47, and it now spans 29:5-49. The other five errors are unchanged. The rung rewrites that line of `XXX6at.test`, a point to report.
+
+**The checker's time**, count stage, alone on the machine. Machine: 4 CPUs; Intel(R) Xeon(R) Processor @ 2.30GHz, cpu family 6, model 167, cpu MHz 2300.000; booted 2026-12-17 18:51:14; openjdk 25.0.5.1; `FORTRESS_THREADS=1`; load 1.4 to 1.6.
+
+| Run | Seconds |
+|---|---|
+| base | 83.7 |
+| change | 84.6 |
+| base again | 81.9 |
+| change again | 82.5 |
+
+No difference beyond the noise.
+
+### Left for the rung
+
+- The compound-assignment read's arrow (above).
+- The tests listed in "The tests the rung writes first".
+- `XXX6at.test`'s one line.
+- The whole tracks, which this probe did not run.
+- `MethodSizeJUTest`, since `Fortress.ast` grew by one field and the generated `Walker` with it; not run here.
