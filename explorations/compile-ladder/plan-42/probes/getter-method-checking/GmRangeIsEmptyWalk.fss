@@ -1,0 +1,33 @@
+(* isEmpty of each range type that rung C's library part gives a declaration at its meet, read under walk before and after: the full ranges of one, two and three dimensions, empty and not, strided, and the 2D and 3D left, right, extent and open ranges. *)
+component GmRangeIsEmptyWalk
+export Executable
+
+show(name: String, b: Boolean): () = println(name || " " || b)
+
+run(): () = do
+  show("0:4", (0:4).isEmpty)
+  show("3:2", (3:2).isEmpty)
+  show("0#0", (0#0).isEmpty)
+  show("0#3", (0#3).isEmpty)
+  show("(0:9):2", ((0:9):2).isEmpty)
+  show("(0,0):(2,2)", ((0,0):(2,2)).isEmpty)
+  show("(1,1):(0,3)", ((1,1):(0,3)).isEmpty)
+  show("(0,0)#(0,3)", ((0,0)#(0,3)).isEmpty)
+  show("((0,0):(10,10)):(2,2)", (((0,0):(10,10)):(2,2)).isEmpty)
+  show("(0,0,0):(2,3,1)", ((0,0,0):(2,3,1)).isEmpty)
+  show("(0,0,0)#(2,0,1)", ((0,0,0)#(2,0,1)).isEmpty)
+  show("((0,0,0):(9,9,9)):(2,2,2)", (((0,0,0):(9,9,9)):(2,2,2)).isEmpty)
+  show("(5,5)#", ((5,5)#).isEmpty)
+  show(":(5,5)", (:(5,5)).isEmpty)
+  show("(5,5,5)#", ((5,5,5)#).isEmpty)
+  show(":(5,5,5)", (:(5,5,5)).isEmpty)
+  show("#(2,2)", (#(2,2)).isEmpty)
+  show("#(0,2)", (#(0,2)).isEmpty)
+  show("#(2,2,2)", (#(2,2,2)).isEmpty)
+  show("#(2,0,2)", (#(2,0,2)).isEmpty)
+  show("open2", (openRange[\(ZZ32,ZZ32)\]()).isEmpty)
+  show("open3", (openRange[\(ZZ32,ZZ32,ZZ32)\]()).isEmpty)
+  show("(5,5)# every", (((5,5)#).every(-1,-1)).isEmpty)
+  show(":(5,5,5) flip", ((:(5,5,5)).flip()).isEmpty)
+end
+end
