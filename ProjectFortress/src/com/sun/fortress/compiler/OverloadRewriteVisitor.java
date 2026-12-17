@@ -25,6 +25,7 @@ import com.sun.fortress.nodes_util.NodeFactory;
 import com.sun.fortress.nodes_util.NodeUtil;
 import com.sun.fortress.nodes_util.OprUtil;
 import com.sun.fortress.nodes_util.Span;
+import com.sun.fortress.runtimeSystem.Naming;
 import com.sun.fortress.useful.AnyListComparer;
 import com.sun.fortress.useful.BATree;
 import com.sun.fortress.useful.DefaultComparator;
@@ -121,7 +122,7 @@ public class OverloadRewriteVisitor extends NodeUpdateVisitor {
                 }
             }
             buffer.append('}');
-            String overloadingName = buffer.toString();
+            String overloadingName = Naming.withoutFolders(buffer.toString());
             // Type mismatch!!
             //if (!overloadedFunctions.containsKey(overloadingName)) {
                 overloadedFunctions.put(the_overloads,
@@ -187,7 +188,7 @@ public class OverloadRewriteVisitor extends NodeUpdateVisitor {
                 }
             }
             buffer.append('}');
-            String overloadingName = buffer.toString();
+            String overloadingName = Naming.withoutFolders(buffer.toString());
             // Type mismatch!!
             //if (!overloadedOperators.containsKey(overloadingName)) {
                 overloadedOperators.put(the_overloads, new TypedIdOrOpList(NodeUtil.getSpan(that),

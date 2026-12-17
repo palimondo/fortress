@@ -257,20 +257,20 @@ public class Naming {
         return withoutFolders(definitionID) + HEAVY_X + "table";
     }
 
-    /* A place's file in an unambiguous name (NodeFactory.uaName): the file's
-     * folders, each ended by '|', before its name, which ends in .fss or .fsi
-     * and is followed by the ':' of the line.  The place starts the name, or
-     * follows the '-' of a span that ends in another file. */
+    /* The folders of a place's file in a name made from unambiguous names
+     * (NodeFactory.uaName): '_' for the tree's root, or nothing for the root of
+     * the disk, then each folder ended by '|', before the file's name, which
+     * ends in .fss or .fsi and is followed by the ':' of the line. */
     private static final java.util.regex.Pattern FOLDERS_OF_PLACE =
-        java.util.regex.Pattern.compile("(?:^|(?<=-))(?:[^|:]*\\|)+([^|:]*\\.fs[si]:)");
+        java.util.regex.Pattern.compile("_?\\|(?:[^|:{},]*\\|)*(?=[^|:{},]*\\.fs[si]:)");
 
     /**
-     * definitionID with the folders of each source file that it names left out,
-     * so that a table named after a declaration's place names the component's
-     * file, and not where the file sits on disk.
+     * name with the folders of each source file that it names left out, so that
+     * a name made from a declaration's place names the component's file, and not
+     * where the file sits on disk.
      */
-    public static String withoutFolders(String definitionID) {
-        return FOLDERS_OF_PLACE.matcher(definitionID).replaceAll("$1");
+    public static String withoutFolders(String name) {
+        return FOLDERS_OF_PLACE.matcher(name).replaceAll("");
     }
     
     /* Sometimes a generated constant or string depends on a type parameter.
