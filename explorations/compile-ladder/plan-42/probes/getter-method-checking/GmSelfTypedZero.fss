@@ -1,0 +1,19 @@
+(* The algebra's shape at Integral: getters of a self-typed trait redeclared by a self-typed trait below it, read on self. *)
+component GmSelfTypedZero
+export Executable
+
+trait AGx[\T extends AGx[\T\]\]
+  abstract getter zero(): T
+end
+trait MRx[\T extends MRx[\T\]\] extends AGx[\T\]
+  abstract getter one(): T
+end
+trait Ix[\I extends Ix[\I\]\] extends MRx[\I\]
+  abstract getter zero(): I
+  abstract getter one(): I
+  pick(self): I = self.one
+  pick0(self): I = self.zero
+end
+
+run(): () = println("GmSelfTypedZero ran")
+end

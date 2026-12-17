@@ -1,0 +1,24 @@
+(* The library's shape behind the new refusal of Maybe's holds: a comprising trait that inherits one member with a body and one abstract, from two unrelated supertraits, and declares none; each listed object declares its own. Once as methods, once as getters. *)
+component GmMeetComprises
+export Executable
+
+trait C1
+  getter g(): Boolean = true
+  m(): Boolean = true
+end
+trait C2
+  abstract getter g(): Boolean
+  abstract m(): Boolean
+end
+trait Both extends { C1, C2 } comprises { J, N } end
+object J extends Both
+  getter g(): Boolean = true
+  m(): Boolean = true
+end
+object N extends Both
+  getter g(): Boolean = false
+  m(): Boolean = false
+end
+
+run(): () = println("GmMeetComprises ran")
+end

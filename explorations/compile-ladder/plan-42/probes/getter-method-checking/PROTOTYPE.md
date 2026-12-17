@@ -1,0 +1,152 @@
+<!-- The prototype of the getter probe's rung C, one dotted-member path in the compiled checker: what was built, the five programs before and after, the new refusals in the one library, the checker's time, and the tests the rung writes first; at base 059a990bb5 (code equal to main's at the probe's start). -->
+# Prototype of rung C: one dotted-member path in the checker
+
+## Short answer
+
+Parts 1 and 2 of the draft work as drafted. They needed one fix that the draft did not name, a one-line change in the call path's comparison of declared arrows. The patch is `prototype.patch` beside this file: about 100 lines in four Scala files, plus 4 lines of the library.
+
+**The programs.** All five of the report's programs give the specification's verdict:
+- a getter read through two bounds is refused as ambiguous in either order;
+- the setter assignment that only one setter can take compiles in either order;
+- inherited getters and setters with no declaration at their meet are refused, as methods are;
+- the binder read that the code generator answered by its own pick is now refused by the checker, so it never reaches the code generator.
+
+**The one library.** It meets new refusals of two shapes, both real breaks of the Meet Rule, refused the same way when written as methods:
+- `holds`, inherited by `Maybe` and `UniqueItem` from two unrelated traits. Four lines declaring it abstract at the meet remove the whole group: the distance falls from 82 to 41.
+- `isEmpty`, inherited by the range types from `Indexed` and `Range`, or from a partial range and `Range2D`/`Range3D`. 41 errors are left, all of this group. The rung declares `isEmpty` at each meet, with the body that runs today. Not built here.
+
+**The checker's time.** No change that a smoke test can see. The distance stage, which runs every stage whatever the errors, took 198 s and 193 s on the base and 202 s on the prototype, on one boot. The prototype's run, after the `holds` fix, met no crash. The shortcut for a read with one candidate gives exactly the full path's results on the library, and saves no measurable time, so the rung can drop it.
+
+**DR-2 does not fall out of this machinery.** It is in the comparison that every dotted call makes, not in the getter path.
+
+Part 3, recording the checker's choice for the code generator, was not built. Its cost is an AST field, eight Scala patterns, the desugarer and the code generator. After parts 1 and 2, none of the programs reaches the code generator's own pick.
+
+## What was built, and where it departs from the draft
+
+Built in the scratch worktree `/home/user/fortress-gmproto`. It was seeded from the batch's base build `/home/user/fortress-base42` (`059a990bb5`), whose code equals main's at `1d31b8481a`, and it is now removed. The edits, by part:
+
+**Part 1, one candidate function, `impls/Functionals.scala`, `impls/Misc.scala`, `impls/Operators.scala`.**
+- `getCandidatesForMethod` takes a `kind` argument: a dotted method, a getter or a setter. The old `noGetterSetter` filter becomes the kind filter.
+- The field read (`SFieldRef` in `Misc.scala`) gathers the getters and judges them with `typedApplicationOfArg`, with the argument `()`. The field assignment (`Operators.scala`) gathers the setters and judges them with the right-hand side as the argument. The chosen setter's domain types the field, and the right-hand side is then checked against it with the old words.
+- `signalAmbiguity` names the read: 'Ambiguous getter read T.v'. It names an assignment 'setter assignment T.v'.
+- `Operators`' self type gains `Functionals`.
+
+**Part 2, the overloading check, `OverloadingChecker.scala`.**
+- `toMethodArrows` also takes a getter, and a setter whose return type is known.
+- `checkProvider` checks getters, setters and the other dotted methods of a name, each kind as its own set.
+
+**The fix the draft did not name.** In the call path's comparison of the declared arrows of tied candidates, `declaredOf` (`Functionals.scala:1066-1072`) reads a `DeclaredMethod`'s declaration with its trait's static parameters lifted. It read every other candidate at its unlifted schema. A getter of a self-typed generic trait, such as `MultiplicativeRing[\T\]`'s `one`, then reached the comparison with its `T` free. The checker crashed with 'T is not in the kind env' at ten declarations of the one library: `Integral`, and nine range types. The fix matches any `Method`, as the dotted call already does for its own methods. `GmSelfTypedZero.fss` (beside this file) is the shape. The run with this fix met no crash.
+
+**Departures, each for the rung to finish:**
+- `getGetterType`, `getSetterType` and `smaller` stay, but only the prototype's audit (below) calls them. `abstractGetter` stays for the read's type-assumption check. `getterArrow` is not folded into `declaredReceiverArrow`.
+- For a read or assignment with one candidate, the prototype keeps a shortcut that takes that candidate's arrow without the machinery. It gives the full path's results exactly (below). It saves no measurable time, so the rung can drop it.
+- Three prototype switches, read from the environment, must not land: `GM_FULL_PATH` (no shortcut), `GM_AUDIT` (print each read's and assignment's old and new answers) and `GM_MEET_QUIET` (run part 2's check of getters and setters and drop its refusals, so that the count stage reaches the component).
+- The library: `abstract getter holds(): Boolean` in `Maybe` and in `UniqueItem`, in `Library/FortressLibrary.fsi` and `.fss`. The `isEmpty` declarations are not made.
+
+## The programs, before and after
+
+Each was compiled with `bin/fortress compile P.fss` on the compiler's prelude, in the worktree after `ant compileAll` and the library order. "Before" is the report's run at `1d31b8481a`.
+
+| Program | Before | After |
+|---|---|---|
+| `GmCallTwoBounds` | 4 errors: the getter read typed by the bounds' order (`{B,A}` refused at line 23, `{A,B}` accepted); `x.m()` ambiguous in both orders; `x.v := an` refused for `{A,B}` (line 28) | 4 errors: 'Ambiguous getter read T.v: ... ()->Dog; ()->Animal.' at lines 22 and 23; 'Ambiguous method invocation T.m' at 24 and 25; `x.v := an` accepted in both orders, as `x.s(an)` is |
+| `GmCallSubBound` | compiles | compiles |
+| `GmMeetInherited` | 2 errors, `m` and `s` in `BothM` | 4 errors: 'Invalid overloading of v in trait BothG' twice (getter `A->Dog` and `B->Animal`; setter `(A, Dog)->()` and `(B, Animal)->()`), and `m`, `s` in `BothM` |
+| `GmComprisesSelf` | 2 errors (getter and method on `self`, R-1071) | the same 2 errors |
+| `GmBinderGetterRun` | compiles; runs 'binder 7', walk 'binder shape side' | 'Invalid overloading of side in object BothShape: Marked->ZZ32 ... and Shape->String' |
+| `GmSelfTypedZero` (new) | compiles | before the fix in `declaredOf`, the checker crashed: 'T is not in the kind env'; after it, compiles |
+| `GmMeetComprises` (new) | `m` refused, 'Invalid overloading of m in trait Both' | `g` refused beside `m`, the same shape |
+
+`GmMeetComprises` is the library's `holds` shape: a comprising trait that inherits a body and an abstract declaration from two unrelated traits, and whose listed objects each declare their own. Written as methods, the checker already refuses it. So the library's refusals below are real.
+
+**Compiled tests.** The 70 tests of `ProjectFortress/compiler_tests/` whose programs declare or use a getter or setter (179 steps) ran in one JVM with `ONE_JVM=1 explorations/compile-ladder/climb-batch-N/merged-tests/junit.sh gm ProjectFortress/compiler_tests <list>`.
+- One changed result: `XXXGetterBoundOrderChecker`, now 'has 2 errors', both orders refused, where its key expects 1.
+- Three run tests reported 'Could not load' because their link tests were not in the list. With them (`InferContextKeepsFitLink`, `InferResultOnlyCoercedLink`, `InheritedGenericBesidePlainMethodLink` and the three run tests), `OK (6 tests)`.
+
+The whole tracks were not run.
+
+**Walk.** `ProjectFortress/tests/ExclusionRemainderRungH.fss`, which reads `holds`, runs on the edited library: 'comparisons, Maybe and relational conditions as before'.
+
+## New refusals in the one library
+
+**The distance stage** (`explorations/coordinator/tools/distance/run.sh`). The last landed gate's distance is 0 (F-53).
+
+| Tree | Total | Meet Rule | Type check | Crashes |
+|---|---|---|---|---|
+| part 1 and 2, before the fix in `declaredOf` | 64 | 40 | 24 | 10 declarations, 'T is not in the kind env' |
+| with the fix | 82 | 40 | 42 | none |
+| with the fix and `holds` declared in `Maybe` and `UniqueItem` | 41 | 34 (all `isEmpty`) | 7 (all `isEmpty`) | none |
+
+The causes:
+
+1. **`holds`** (6 Meet Rule, 14 ambiguous reads, 22 type errors that follow from them; gone with 4 lines).
+   - `Maybe[\T\]` extends `{ AnyMaybe, Condition[\T\], UniqueItem[\T\] }`. `UniqueItem[\T\]` extends `{ AnyUniqueItem, Condition[\T\] }`. `Condition` gives `getter holds()` with a body (`FortressLibrary.fsi:1018`), and `AnyMaybe`/`AnyUniqueItem` give it abstract (`:1066`, `:1140`).
+   - Neither trait declares `holds`. Its listed objects do, so walk runs.
+   - The library must declare `abstract getter holds(): Boolean` in both traits. That is the prototype's library edit.
+2. **`isEmpty`** (34 Meet Rule; 4 ambiguous reads and 3 type errors that follow). Two families:
+   - `Indexed[\I,I\]`'s `isEmpty` (body, `FortressLibrary.fsi:1413`) beside `Range[\I\]`'s (abstract, `:2344`) in `FullRange`, `CompactFullRange`, `StridedFullRange`, `RangeInternals`' `FullScalarRange`, `FullRange2D` and `FullRange3D`, and their objects;
+   - a partial range's `isEmpty` (`OpenRange`, `ExtentRange`, `LeftRange`, `RightRange`, `FortressLibrary.fsi:2374-2435`) beside `Range2D`'s or `Range3D`'s (`RangeInternals.fsi:104`, and the component's `:241`, `:305`) in the 2D and 3D objects of those ranges.
+
+   The library must declare `isEmpty` at each meet: in `FullRange`, which covers its subtypes on `Indexed`'s and `Range`'s line, in `FullRange2D` and `FullRange3D`, and in each 2D and 3D partial range object. Each takes the body that runs today, which walk's choice shows. By reading, about 12 to 14 declarations across `FortressLibrary` and `RangeInternals`, api and component. Not built.
+
+**The count stage** (`checker-count/run.sh`). The base is 0.
+- Parts 1 and 2 stop at the apis: 20 errors at 10 places, all Meet Rule refusals of `holds` and `isEmpty` in `FortressLibrary.fsi` and `RangeInternals.fsi`.
+- With part 2's refusals dropped (`GM_MEET_QUIET`), it reaches the component and stops at its type check: 12 errors at 6 places, the ambiguous `holds` and `isEmpty` reads and what follows from them.
+
+These are the same causes as the distance stage's.
+
+**The audit.** One count-stage run with `GM_MEET_QUIET` and `GM_AUDIT`, over `FortressLibrary`'s component:
+- 389 getter reads were checked. 381 have the same type as the old path's `min`: 240 with one candidate, 126 with two, 15 with three.
+- 8 are refused as ties where the old path typed `Boolean`: the `holds` and `isEmpty` reads above.
+- No read changed type.
+- No setter assignment on a receiver reached the check (0 audit lines), so the setter half rests on the probes alone.
+
+**The shortcut.** It gives exactly the full path's results. The count-stage runs with and without `GM_FULL_PATH` have equal tables, and equal `run.txt` files once the tree's path is replaced by one word.
+
+## The checker's time
+
+Machine: 4 CPUs; Intel(R) Xeon(R) Processor @ 2.30GHz, cpu family 6, model 173, cpu MHz 2300.000; booted 2026-12-17 14:12:04; openjdk 25.0.5.1; `FORTRESS_THREADS=1`; load 1.3 to 1.9 over the runs. Each run was alone on the machine, from the scripts in the worktree's `tmp/`.
+
+| Run | Seconds | `FortressLibrary` alone |
+|---|---|---|
+| distance, base | 198 | 116 |
+| distance, prototype | 202 | 120 |
+| distance, base again | 193 | 115 |
+| count, base | 96, then 87 | |
+| count, prototype, `GM_MEET_QUIET` | 66, then 68 | stops at the component's type check, so not comparable with the base |
+| count, prototype, `GM_MEET_QUIET`, `GM_FULL_PATH` | 67 | the same stopping point as the line above, so comparable with it |
+
+The distance stage is the comparable pair: it runs every stage of every unit whatever the errors. It shows no slowdown that a smoke test can see. A count-stage pair against the base must wait until the library's `isEmpty` declarations bring the count back to 0. The rung takes it then, with the second pass (P-148).
+
+## DR-2
+
+DR-2 does not fall out of this machinery. A getter has no parameters, so two getters at unrelated receivers always tie, and the machinery refuses the tie. DR-2's call, `x.s(Dog)` for `s(d: Dog)` in `A` and `s(a: Animal)` in `B`, is accepted by the comparison that every dotted call makes between two candidates: `above`, through `moreSpecificDeclared` (`Functionals.scala:1115`). It is accepted before and after. The cause in that comparison is not traced. A fix there changes every dotted call's choice in the library, so it needs its own audit, as this one did for reads. After this rung, the setter assignment `x.v := Dog` follows that comparison too, so one fix of DR-2 serves both.
+
+The prototype does not take DR-2 into rung C. It can be a second part of the rung, or a rung of its own, with its own audit.
+
+## What changes the rung's size, risks and overlaps
+
+- **Size:**
+  - the checker's change, about 100 lines, with the prototype's switches and the audit to remove;
+  - one line in `declaredOf`, which the draft did not name;
+  - the library: 4 lines for `holds` (done) and about 12 to 14 `isEmpty` declarations with their bodies (not done).
+
+  The library part is the larger, and walk's current choice must be read before each body is chosen.
+- **Risks:**
+  - each `isEmpty` body must keep what runs today;
+  - the crash shape (a declaration read unlifted) may have other sites for setters or generic getters that the library does not reach. `GmSelfTypedZero` guards the one found.
+
+  The time risk did not show.
+- **Overlaps with batch 42:**
+  - D: `OverloadingChecker.scala`, `checkProvider`'s dotted set and `toMethodArrows`. D works on the exclusion test elsewhere in the file.
+  - G: its refusal of a getter beside a method across supertraits makes the kind split exact. Without it, the split is still safe, as it keeps today's separation.
+  - Q: `Misc.scala` and `Operators.scala` are the same sites as Q's getter half, which rung C replaces. `declaredOf` is in `typedApplicationOfChecked` in `Functionals.scala`, near Q's R-1491 inference sites but not in the same function.
+
+## The tests the rung writes first
+
+Each is a compiled test that fails on the base:
+1. `XXXGetterBoundOrderChecker` renamed `XXXTwoBoundsMemberAmbiguousChecker`, as rung Q planned: reads and method calls in both orders. 'has 4 errors' and 'Ambiguous getter read'; the base has 3.
+2. A test from `GmCallTwoBounds` lines 27-31: `x.v := an` through `{A,B}` and `{B,A}`, beside `x.s(an)`. It compiles and runs to `PASS`; the base refuses it, 'Could not assign an expression of type Animal to field T.v of type Dog.'
+3. From `GmMeetInherited`: 'Invalid overloading of v in trait BothG', 'has 4 errors'; the base has 2.
+4. From `GmBinderGetterRun`: 'Invalid overloading of side in object BothShape'. The base compiles it, and it runs 'binder 7'.
+5. Guards that pass on both, against a regression: `GmCallSubBound` (related bounds) and `GmSelfTypedZero` (the self-typed redeclared getter that crashed the first prototype).
