@@ -5150,3 +5150,9 @@ pointer words refreshed in: F-27, F-76, F-175
 ### P-197
 
 2026-12-17 08:16Z · added · by curator: his answer at about 08:0x UTC on 2026-12-17 to the coordinator's account of type aliases and of the restart's commented-out section (the scout's finding, 275b907733)
+
+### P-197
+
+2026-12-17 08:20Z · rewritten · by curator: his word at about 08:1x UTC on 2026-12-17: 'We should run a probe to try implement the aliases before we commit it to the plan.'
+
+- P-197 **Type aliases are built as the Working Draft defines them, now, with P-196's weighing of the specified types.** A type alias, `type IntList = List[\ZZ64\]`, may take static parameters, may not be recursive, makes no new type, and is expanded before type checking (`Specification/basic/types-vals-vars.tex`, "Type Aliases"); the specification spells its byte and its bit so, `type Byte = BinaryWord[\3\]` (`Specification/advanced-lib/binary.tex:540-554`). The team's 2012 restart comments that one section out (Victor Luchangco, `275b907733`, 2012-05-31, "New types chapter (draft)") with no reason in the commit or the text, and no surviving source says that the team dropped aliases; the curator takes the Working Draft's section. Today both paths refuse an alias at the index builder (R-18). In his words: "We should do this. That is exactly the type of weighing/anchoring that I want us to carry now, as we are designing load bearing structures of the Fortress. We either manage to push through and validate the soundness of original team's design direction, or it will buckle/crumble and force us to abandon it and redesign, [and] it will be grounded in measured facts, not speculations in the abstract." Why: the representation work is weighed against the whole specified design (P-196), and the specified types are spelled through aliases.
