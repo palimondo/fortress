@@ -1,0 +1,16 @@
+component OprOwnOperator
+export Executable
+
+trait Baz[\ opr OP \]
+  opr OP(self, y: ZZ32): ZZ32 = y + 1
+end
+
+object Bar extends Baz[\BOXTIMES\] end
+
+opr BOXTIMES(a: Any, b: ZZ32): String = "s"
+
+run(): () = do
+  println(Bar BOXTIMES 3)
+end
+
+end

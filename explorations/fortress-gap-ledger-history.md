@@ -22805,3 +22805,9 @@ rewritten
 rewritten
 
 | 1310 | a compiled call never runs another component's more specific declaration of another number of parameters: `g(a, b)` at `a: Object = 3`, `b: Object = 4`, with one api's `g(p: (ZZ32, ZZ32))` and another's `g(x: Object, y: Object)`, runs the second | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/components/source-code.tex`, "Cross-Component Overloading" | ProjectFortress/compiler_tests/XXXCrossComponentDispatchTupleParam.test | climb batch 38c rung D, its skeptic | siblings: 1141. A caller's overload method groups its members by their number of parameters (`CodeGen.for_RewriteFnOverloadDecl`, `ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:9004` at 2b736ecd32), and the call reaches only its own group, though a tuple parameter is one JVM parameter per element. Walk prints 'tuple of ZZ32'; the base's compiled run 'two Objects'. |
+
+### Row 1485
+
+closed by 797e4a776
+
+| 1485 | the compiled checker accepts a varargs function beside a plain one of the same parameter types, `f(x: ZZ32...)` and `f(a: ZZ32, b: ZZ32)`, which the varargs expansion makes duplicates, and the code generator then stops: 'Likely bug in static analysis, apparently malformed overload set not rejected' | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/overloading.tex`, "Applicability for Functionals with Varargs and Keyword Parameters" | explorations/compile-ladder/fix-deterministic-compile/probes/VarSig.fss | the determinism fix, its skeptic | siblings: 1086, 1228. At 808c6ef236, `fortress compile VarSig.fss` exits 255 from `OverloadSet.split`, naming both declarations as `f(ZZ32, ZZ32)`; the same at 3bd0dea8a6. Walk refuses the pair at load: 'fails because of ambiguity in overlapping rest (...) parameters'. |

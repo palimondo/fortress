@@ -1,0 +1,4 @@
+# A varargs function beside a function of no parameters is refused as a duplicate.
+tests=XXXVarargsExpansionDuplicateEmpty
+compile
+compile_err_contains=There are multiple declarations of f with the same parameter type: ()

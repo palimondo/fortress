@@ -1,0 +1,15 @@
+component OrphanChain
+export Executable
+
+trait Baz[\ opr OP \]
+  opr OP(self, y: ZZ32): ZZ32 = y + 1
+end
+
+trait L extends Baz[\BOXTIMES\] end
+object Bar extends L end
+
+run(): () = do
+  println(Bar BOXTIMES 3)
+end
+
+end

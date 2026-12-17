@@ -1,0 +1,14 @@
+component VarargsMeetOnly
+export Executable
+f(a: ZZ32, b: Any): ZZ32 = 1
+f(a: Any, b: ZZ32): ZZ32 = 2
+f(x: ZZ32...): ZZ32 = 3
+run(): () = do
+  z: ZZ32 = 1
+  s: String = "s"
+  println(f(z, z))
+  println(f(z, s))
+  println(f(s, z))
+  println(f(z))
+end
+end
