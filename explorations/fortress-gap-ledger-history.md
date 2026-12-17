@@ -22787,3 +22787,21 @@ closed by 9aacbb04c
 closed by 45c00cbbf
 
 | 1488 | the code generator names a component's task classes by a counter over every component that the JVM compiles, so one component compiled alone and after others writes different task classes and closures | NEGATIVE-VERIFIED | implementation gap (codegen) | silent | none | the determinism fix | siblings: 1484. `NamingCzar.gensymTaskName` (`compiler/NamingCzar.java:995-997`). At 808c6ef236 (the build in /home/user/fortress-base42), RangeInternals compiled cold, alone in its JVM, against the same build's jar compiled by `OneLibraryComponents.test`: 18 entries in one only (`$task0⟦⟧` … `$task5` against `$task6⟦⟧` … `$task11`) and 6 closures differ; the same at 3bd0dea8a6. Workaround: a byte comparison compiles both sides the same way. |
+
+### Row 559
+
+rewritten
+
+| 559 | on the compiled path, a generic declaration instantiated at an intersection type dies loading its instance, 'Unable to read serialized data for Intersection??', and the checker gives such an instance by four routes | NEGATIVE-VERIFIED | implementation gap (runtime) | `basic/inference.tex`, "The Static Arguments of a Call"; `basic/types-vals-vars.tex`, "Intersection and Union Types" | `ProjectFortress/compiler_tests/XXXCoverageReturnInferred.test` | climb batch 8 rung I, its skeptic | siblings: R-448, R-616. No run-time class for an intersection type; each ends at `InstantiatingClassloader.java:2519` at c124c6b65 (`xlationForGeneric`). Route 1, an intersection argument fixes a bare type parameter: `pass[\X\](x: X): X` on `choose(m)` (`CoverageReturnInferred.test` gates the link). Route 2, an unfixed parameter takes the meet of its bound and an unrelated expected trait: `mk[\T extends A\](): T`, `g(): B = mk()` (`XXXInferBoundMeetsExpectedTrait.test`). Route 3, an overloaded function passed to `idy[\X\]`. Route 4, a function expression so typed, `fn () => choose(m)`, as its closure is made (`XXXIntersectionClosureResult.test`). Walk runs all four. full text: history, R-559 |
+
+### Row 1113
+
+rewritten
+
+| 1113 | the compiled checker takes a field's getter, or its setter, by `min(Ordering.fromLessThan(smaller))` over the subtyping of their self types, a partial order, so where two of them have unrelated self types the one taken, and the field's type, follows the order of their list | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/expressions/field-access.tex`, "Dotted Field Accesses" | `ProjectFortress/compiler_tests/XXXGetterBoundOrderChecker.test` | climb batch 28 rung K | siblings: R-935. The test, at eb486e094: with `fld: ZZ32` in `trait A` and `fld: String` in `trait B`, `x.fld` returned at `ZZ32` compiles for `x: X`, `X extends { A, B }`, and is refused for `X extends { B, A }`, 'Function body has type String, but declared return type is ZZ32.' The getters are taken at `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Common.scala:69`, the setters at `:82`, at `e03ad90feb`; `min` is a fold. The section types a field access by "its getter"; a bound `{ A, B }` is one intersection in either order. The setter half is not run. |
+
+### Row 1310
+
+rewritten
+
+| 1310 | a compiled call never runs another component's more specific declaration of another number of parameters: `g(a, b)` at `a: Object = 3`, `b: Object = 4`, with one api's `g(p: (ZZ32, ZZ32))` and another's `g(x: Object, y: Object)`, runs the second | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/components/source-code.tex`, "Cross-Component Overloading" | ProjectFortress/compiler_tests/XXXCrossComponentDispatchTupleParam.test | climb batch 38c rung D, its skeptic | siblings: 1141. A caller's overload method groups its members by their number of parameters (`CodeGen.for_RewriteFnOverloadDecl`, `ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:9004` at 2b736ecd32), and the call reaches only its own group, though a tuple parameter is one JVM parameter per element. Walk prints 'tuple of ZZ32'; the base's compiled run 'two Objects'. |
