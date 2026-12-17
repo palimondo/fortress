@@ -254,7 +254,23 @@ public class Naming {
     public static final String CACHE_TABLE_TYPE = "com/sun/fortress/runtimeSystem/BAlongTree";
     public static final String CACHE_TABLE_DESC = internalToDesc(CACHE_TABLE_TYPE);
     public static String cacheTableName(String definitionID) {
-        return definitionID + HEAVY_X + "table";
+        return withoutFolders(definitionID) + HEAVY_X + "table";
+    }
+
+    /* The folders of a place's file in a name made from unambiguous names
+     * (NodeFactory.uaName): '_' for the tree's root, or nothing for the root of
+     * the disk, then each folder ended by '|', before the file's name, which
+     * ends in .fss or .fsi and is followed by the ':' of the line. */
+    private static final java.util.regex.Pattern FOLDERS_OF_PLACE =
+        java.util.regex.Pattern.compile("_?\\|(?:[^|:{},]*\\|)*(?=[^|:{},]*\\.fs[si]:)");
+
+    /**
+     * name with the folders of each source file that it names left out, so that
+     * a name made from a declaration's place names the component's file, and not
+     * where the file sits on disk.
+     */
+    public static String withoutFolders(String name) {
+        return FOLDERS_OF_PLACE.matcher(name).replaceAll("");
     }
     
     /* Sometimes a generated constant or string depends on a type parameter.

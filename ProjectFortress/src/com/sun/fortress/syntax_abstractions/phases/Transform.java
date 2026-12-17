@@ -19,7 +19,6 @@ import com.sun.fortress.nodes_util.ExprFactory;
 import com.sun.fortress.nodes_util.NodeFactory;
 import com.sun.fortress.nodes_util.NodeUtil;
 import com.sun.fortress.nodes_util.Span;
-import com.sun.fortress.syntax_abstractions.rats.RatsUtil;
 import com.sun.fortress.useful.Debug;
 import com.sun.fortress.useful.Fn;
 import com.sun.fortress.useful.Useful;
@@ -44,15 +43,22 @@ public class Transform extends TemplateUpdateVisitor {
      * When it is true variables must be renamed hygienically.
      */
     private final boolean rename;
+    /* The count of hygienic names given in this compilation unit's expansion,
+     * shared by the Transforms of one call of transform, so that a renamed
+     * binder is numbered within its unit and not by what the JVM expanded
+     * before it. */
+    private final int[] fresh;
 
     private Transform(Map<String, Transformer> transformers,
                       Map<String, Level> variables,
                       SyntaxEnvironment syntaxEnvironment,
-                      boolean rename) {
+                      boolean rename,
+                      int[] fresh) {
         this.transformers = transformers;
         this.variables = variables;
         this.syntaxEnvironment = syntaxEnvironment;
         this.rename = rename;
+        this.fresh = fresh;
     }
 
     /* entry point to this class. Rewrite an AST with syntax abstraction
@@ -63,7 +69,8 @@ public class Transform extends TemplateUpdateVisitor {
                                             /* map of variables and their ellipses depth */
                                             new HashMap<String, Level>(),
                                             /* hygiene */
-                                            SyntaxEnvironment.identityEnvironment(), false);
+                                            SyntaxEnvironment.identityEnvironment(), false,
+                                            new int[1]);
         /* goes to defaultTransformationNodeCase */
         return node.accept(transform);
     }
@@ -108,13 +115,13 @@ public class Transform extends TemplateUpdateVisitor {
 
     /* generate a new unique id. a.k.a gensym */
     private Id generateId(Id original) {
-        return NodeFactory.makeId(original, RatsUtil.getFreshName(original.getText() + "-g"));
+        return NodeFactory.makeId(original, original.getText() + "-g" + (++fresh[0]));
     }
 
     /* generate a new unique id. a.k.a gensym, if the first parameter is not a TemplateGapId */
     private Id generateId(IdOrOpOrAnonymousName maybeTemplateGap, Id original) {
         if (maybeTemplateGap instanceof TemplateGapId) return original;
-        else return NodeFactory.makeId(original, RatsUtil.getFreshName(original.getText() + "-g"));
+        else return NodeFactory.makeId(original, original.getText() + "-g" + (++fresh[0]));
     }
 
     /* hygiene */
@@ -729,7 +736,7 @@ public class Transform extends TemplateUpdateVisitor {
             return that.getNode().accept(new Transform(transformers,
                                                        variables,
                                                        SyntaxEnvironment.identityEnvironment(),
-                                                       true));
+                                                       true, fresh));
         }
 
         @Override
@@ -911,7 +918,7 @@ public class Transform extends TemplateUpdateVisitor {
                 }
             }
 
-            all.add(new Transform(transformers, newVars, this.syntaxEnvironment, true));
+            all.add(new Transform(transformers, newVars, this.syntaxEnvironment, true, this.fresh));
         }
         return all;
     }

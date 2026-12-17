@@ -13,7 +13,9 @@ package com.sun.fortress.nodes_util;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import com.sun.fortress.nodes.*;
 import com.sun.fortress.compiler.WellKnownNames;
@@ -88,16 +90,46 @@ public class DesugarerUtil {
 
     /**
      * Used to generate temporary names when rewriting (for example)
-     * tuple initializations.
+     * tuple initializations.  tempCount is the counter of the compilation
+     * unit whose desugaring runs (beginUnit, resumeUnit), so that a unit's
+     * temporaries are numbered within the unit, whatever else the JVM
+     * desugared before it; outside a unit's desugaring, it is one counter
+     * over the JVM (jvmCount).
      */
-    private static int tempCount = 0;
+    private static final int[] jvmCount = new int[1];
+    private static int[] tempCount = jvmCount;
+    private static final Map<String, int[]> unitCounts = new HashMap<String, int[]>();
+
+    private static String unitKey(CompilationUnit cu) {
+        return (cu instanceof Api ? "api " : "component ") + cu.getName().getText();
+    }
+
+    /** Numbers the temporaries of cu from 1, where its analysis starts; end with endUnit. */
+    public static void beginUnit(CompilationUnit cu) {
+        tempCount = new int[1];
+        unitCounts.put(unitKey(cu), tempCount);
+    }
+
+    /** Numbers the temporaries of cu on from where its earlier desugaring left off; end with endUnit. */
+    public static void resumeUnit(CompilationUnit cu) {
+        int[] c = unitCounts.get(unitKey(cu));
+        if (c == null) {
+            c = new int[1];
+            unitCounts.put(unitKey(cu), c);
+        }
+        tempCount = c;
+    }
+
+    public static void endUnit() {
+        tempCount = jvmCount;
+    }
 
     public static int genSerNo() {
-        return (++tempCount);
+        return (++tempCount[0]);
     }
     
     public static String gensym(String prefix) {
-        return prefix + Naming.GENERATED + (++tempCount);
+        return prefix + Naming.GENERATED + (++tempCount[0]);
     }
 
     public static String gensym() {
