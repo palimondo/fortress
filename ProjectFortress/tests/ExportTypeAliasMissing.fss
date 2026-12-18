@@ -1,0 +1,11 @@
+(* A component that leaves out a type alias of the api that it exports does not satisfy the api (components/source-code.tex, section "Export Statements"). *)
+component ExportTypeAliasMissing
+export { ExportTypeAliasMissing, Executable }
+
+type Idx = ZZ32
+
+next(i: Idx): Idx = i + 1
+
+run(): () = println("ExportTypeAliasMissing accepted, next(1) = " next(1))
+
+end

@@ -1,0 +1,45 @@
+(* The one library spells each number type also with a double-struck capital, as an alias of it (types-vals-vars.tex, section "Type Aliases"; lexical-structure.tex, the rendering of a doubled capital): a value declared at each alias computes and prints as one of the type it stands for. *)
+component DoubleStruckNumberAliases
+export Executable
+
+halfOf(q: ℚ): ℚ = q / 2
+widened(a: ℤ32): ℤ64 = widen(a)
+
+run(): () = do
+    a: ℤ32 = 21
+    b: ℤ64 = 3000000000
+    c: ℤ = 12345678901234567890
+    d: ℕ32 = 4000000000
+    e: ℕ64 = 10000000000000000000
+    q: ℚ = 1/3
+    r: ℝ32 = 1.5
+    s: ℝ64 = 2.25
+    a2: ZZ32 = a + a
+    b2: ZZ64 = b + b
+    c2: ZZ = c + c
+    d2: NN32 = d DIV 2
+    e2: NN64 = e DIV 2
+    q2: QQ = q + q
+    r2: RR32 = r + r
+    s2: RR64 = s s
+    assert(a2 = 42, "ℤ32 is ZZ32")
+    assert(b2 = 6000000000, "ℤ64 is ZZ64")
+    assert(c2 = 24691357802469135780, "ℤ is ZZ")
+    assert(d2 = 2000000000, "ℕ32 is NN32")
+    assert(e2 = 5000000000000000000, "ℕ64 is NN64")
+    assert(q2 = 2/3, "ℚ is QQ")
+    assert(halfOf(q) = 1/6, "ℚ at a parameter and a return")
+    assert(r2 = 3.0, "ℝ32 is RR32")
+    assert(s2 = 5.0625, "ℝ64 is RR64")
+    assert(widened(a) = 21, "ℤ32 to ℤ64 by widen")
+    println("ℤ32 " a2)
+    println("ℤ64 " b2)
+    println("ℤ " c2)
+    println("ℕ32 " d2)
+    println("ℕ64 " e2)
+    println("ℚ " q2)
+    println("ℝ32 " r2)
+    println("ℝ64 " s2)
+end
+
+end

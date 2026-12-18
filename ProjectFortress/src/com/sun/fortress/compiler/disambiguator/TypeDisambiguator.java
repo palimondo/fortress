@@ -145,6 +145,20 @@ public class TypeDisambiguator extends NodeUpdateVisitor {
     }
 
     /**
+     * A type alias's static parameters are in scope in the type that it
+     * stands for (types-vals-vars.tex, "Type Aliases").
+     */
+    @Override
+    public Node forTypeAlias(final TypeAlias that) {
+        TypeDisambiguator v = this.extend(that.getStaticParams());
+        return forTypeAliasOnly(that,
+                                that.getInfo(),
+                                that.getName(),
+                                v.recurOnListOfStaticParam(that.getStaticParams()),
+                                (Type) that.getTypeDef().accept(v));
+    }
+
+    /**
      * When recurring on a FnDecl, we first need to extend the
      * environment with all the newly bound static parameters.
      */

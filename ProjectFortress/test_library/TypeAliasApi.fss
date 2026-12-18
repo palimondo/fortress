@@ -1,0 +1,22 @@
+(* The component of TypeAliasApi, which declares the api's type aliases again, the same (components/source-code.tex, section "Export Statements"). *)
+component TypeAliasApi
+export TypeAliasApi
+
+trait Shape
+    area(): ZZ32
+end
+object Square(side: ZZ32) extends Shape
+    area(): ZZ32 = side side
+end
+
+type Idx = ZZ32
+type Figure = Shape
+type Figures = (Figure, Figure)
+
+inc(i: Idx): Idx = i + 1
+sumAreas(fs: Figures): Idx = do
+    (f, g) = fs
+    f.area() + g.area()
+end
+
+end

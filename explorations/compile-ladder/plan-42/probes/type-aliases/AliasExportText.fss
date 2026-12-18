@@ -1,0 +1,14 @@
+(* An exported alias satisfied by a declaration whose text differs, type A = B with B an alias of ZZ32 for the api's type A = ZZ32: the specification's text refuses it (components/source-code.tex, "Export Statements", its footnote), a comparison after expansion accepts it. *)
+component AliasExportText
+export { AliasExportTextApi, Executable }
+
+type B = ZZ32
+type A = B
+
+run(): () = do
+    x: A = 5
+    assert(x, 5, "an alias of an alias")
+    println("AliasExportText accepted: type A = B satisfied type A = ZZ32")
+end
+
+end

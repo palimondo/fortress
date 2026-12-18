@@ -32,6 +32,7 @@ import com.sun.fortress.compiler.StaticPhaseResult
 import com.sun.fortress.compiler.index.ApiIndex
 import com.sun.fortress.compiler.index.CompilationUnitIndex
 import com.sun.fortress.compiler.index.ComponentIndex
+import com.sun.fortress.compiler.index.TypeAliasIndex
 import com.sun.fortress.compiler.index.Coercion
 import com.sun.fortress.compiler.index.{Constructor => JavaConstructor}
 import com.sun.fortress.compiler.index.{DeclaredFunction => JavaDeclaredFunction}
@@ -184,7 +185,7 @@ object IndexBuilder {
         case d:DimDecl => buildDimension(d, dimensions)
         case d:UnitDecl => buildUnit(d, units)
         case d:GrammarDecl => if (isApi) buildGrammar(d, grammars, errors)
-        case d:TypeAlias => bug("Not yet implemented: " + d)
+        case d:TypeAlias => typeConses.put(d.getName, new TypeAliasIndex(d))
         case d:TestDecl => bug("Not yet implemented: " + d)
         case d:PropertyDecl => bug("Not yet implemented: " + d)
         case _ =>

@@ -19101,3 +19101,25 @@ pointers to F-352 rewritten to F-396 in: P-33
 ### F-548
 
 2026-12-18 21:29Z · added · from `explorations/compile-ladder/rung-runtime-instance-caches-checked/REPORT.md`, "What changed and why" · from `explorations/compile-ladder/rung-runtime-instance-caches-checked/SKEPTIC.md`, "The fix" · by climb batch 42 gather: rung H record.md, The FACTS entry, folded
+
+### F-549
+
+2026-12-18 21:31Z · added · from `explorations/compile-ladder/rung-front-type-aliases/REPORT.md`, "What changed and why" · from `explorations/compile-ladder/rung-front-type-aliases/SKEPTIC.md`, "Findings and fixes" · by climb batch 42 gather: rung A record.md, FACTS, first entry, with the skeptic fixes
+
+### F-550
+
+2026-12-18 21:31Z · added · from `explorations/compile-ladder/rung-front-type-aliases/REPORT.md`, "What changed and why" · by climb batch 42 gather: rung A record.md, FACTS, second entry
+
+### F-551
+
+2026-12-18 21:31Z · added · from `explorations/compile-ladder/rung-front-type-aliases/REPORT.md`, "What changed and why" · by climb batch 42 gather: rung A record.md, FACTS, third entry
+
+### F-552
+
+2026-12-18 21:31Z · added · from `explorations/compile-ladder/plan-42/probes/type-aliases/REPORT.md`, "The patch, finished" · by climb batch 42 gather: rung A record.md, FACTS, fourth entry
+
+### F-182
+
+2026-12-18 21:31Z · rewritten · from `explorations/compile-ladder/rung-front-type-aliases/REPORT.md`, "What changed and why" · by climb batch 42 gather: rung A record.md, sentences made false: the type alias dropped, R-18 fixed
+
+- F-182 **Both paths refuse a `type` alias, a `test` declaration of the form `test Id[gens] = Expr`, and a `property` declaration, in the index builder that both paths run.** At top level, `IndexBuilder`'s match on a declaration answers `TypeAlias`, `TestDecl` and `PropertyDecl` with an internal error, `bug("Not yet implemented: " + d)` (`scala_src/typechecker/IndexBuilder.scala`). Each row holds its case's messages, the forms inside an object among them (inside an object, a `test` declaration does not parse): the type alias R-18, the `test` declaration R-121, and the `property` declaration R-122. R-18 observes the type alias under walk, `typecheck` and `compile`, and R-122 the top-level `property` declaration under walk and `compile`; the `test` declaration is observed under walk, and on the compiled path by reading, from the shared index builder. A function with the `test` modifier is another form, and it runs under `fortress test` (R-120, measured). Evidence: the three rows; `explorations/aliases-units-report.md`, "Q1.3 Probes".

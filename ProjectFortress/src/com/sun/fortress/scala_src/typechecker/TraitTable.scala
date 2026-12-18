@@ -63,7 +63,11 @@ class TraitTable(current: CompilationUnitIndex, globalEnv: GlobalEnvironment) ex
     }
 
   private def findDeclared(text: String): Option[TypeConsIndex] =
-    find(idx => text.equals(idx.ast().asInstanceOf[TraitObjectDecl].getHeader().getName().asInstanceOf[Id].getText()))
+    find(idx => idx.ast() match {
+      // A type alias of an api is no trait or object (types-vals-vars.tex, "Type Aliases").
+      case d: TraitObjectDecl => text.equals(d.getHeader().getName().asInstanceOf[Id].getText())
+      case _ => false
+    })
 
   private def lookUpTypeCons(name: Id): JOption[TypeConsIndex] = {
     val simpleName: Id = NodeFactory.makeId(NodeFactory.makeSpan(name), name.getText)

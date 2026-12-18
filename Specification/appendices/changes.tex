@@ -6803,6 +6803,8 @@ Three forms of \KWD{where} clauses are built (\secref{revival-where},
 \secref{revival-conditional}); the implementations apply a conditional
 extension where its condition fails (row~774), and compiled code checks no
 \KWD{where} clause.
+A type alias declared in a \KWD{where} clause is undefined in both
+implementations (row~1537).
 An abstract function declaration works in a trait, not at the top level.
 The interpreter runs a function's contract; the code generator refuses a
 function with one (row~701), and both implementations drop the contract of a

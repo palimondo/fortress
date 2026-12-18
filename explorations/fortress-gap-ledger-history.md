@@ -22847,3 +22847,9 @@ note added
 rewritten
 
 | 18 | a `type` alias stops its component on both paths: `type Idx = ZZ32` at top level gives `** bug! Not yet implemented: TypeAlias`, though the specification defines aliases | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/types-vals-vars.tex`, "Type Aliases"; `Specification-1.0-frozen/fortress/preamble.tex:81` | none | ours | The index builder that both paths run refuses the declaration (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/IndexBuilder.scala:187`); the checker's expansion of an alias is written but unreachable (`TypeAnalyzer.scala:703`, `TypeAliasIndex`). Walk, `typecheck` and `compile` on `type Idx = ZZ32`: `** bug! Not yet implemented: TypeAlias at …:8.1` (`explorations/aliases-units-report.md:97-101`). Workaround: a carrier object (a *new* type) or a comment. Probe `explorations/alias-units-probes/p2_alias_minimal.fss`, in the parent of `e879b6a44`. |
+
+### Row 764
+
+rewritten
+
+| 764 | the compiled checker stops on a method's own `bool` static parameter written at the call, 'ClassCastException: TraitType cannot be cast to BoolExpr': `O.unflag[\true\](Flag[\true\](7))` for `unflag[\bool b\](f: Flag[\b\])` in `object O` | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/trait-parameters.tex`, "Bool Parameters" | `ProjectFortress/compiler_tests/XXXBoolStaticArgMethodWritten.test` | climb batch 17 rung W | siblings: R-307, R-761, R-763. `FnNameInfo.normalizedSchema` (`ProjectFortress/src/com/sun/fortress/compiler/codegen/FnNameInfo.java:185-206` at c124c6b65), called from `Functionals.checkExprFunctionals` (`scala_src/typechecker/impls/Functionals.scala:1735`), replaces each static parameter by `boundsFor`, a type argument for a `bool` parameter (`FnNameInfo.java:168-182`), so the `BoolRef` `b` in `Flag[\b\]` becomes a `TraitType` (`compiler/typechecker/StaticTypeReplacer.java:121-131`). A generic function's written `[\true\]` passes the checker (763). |

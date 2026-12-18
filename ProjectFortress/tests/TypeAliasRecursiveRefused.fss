@@ -1,0 +1,13 @@
+(* A recursive type alias is refused, directly and through another alias (types-vals-vars.tex, section "Type Aliases"). *)
+component TypeAliasRecursiveRefused
+export Executable
+
+trait Wrap[\T\] end
+
+type R = Wrap[\R\]
+type A = Wrap[\B\]
+type B = A
+
+run(): () = println("TypeAliasRecursiveRefused accepted")
+
+end

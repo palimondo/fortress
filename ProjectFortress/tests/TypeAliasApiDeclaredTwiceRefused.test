@@ -1,0 +1,1 @@
+load_exception_matches=(?s).*TypeAliasTwiceApi\\.fsi:5:.*Type Twice is already declared.*

@@ -1,0 +1,22 @@
+(* A type alias that stands for no trait type is refused where only a trait type may stand: an extends clause, a comprises clause, a static parameter's bound and a catch clause (types-vals-vars.tex, section "Type Aliases"; traits.tex, section "Trait Declarations"). *)
+component TypeAliasNotTraitRefused
+export Executable
+
+type InExtends = (ZZ32, ZZ32)
+type InComprises = (String, ZZ32)
+type InBound = ZZ32 -> ZZ32
+type InCatch = (ZZ32, String)
+
+trait Extending extends InExtends end
+trait Comprising comprises { InComprises } end
+bounded[\T extends InBound\](x: T): ZZ32 = 1
+
+run(): () = do
+    try
+        println("TypeAliasNotTraitRefused accepted")
+    catch e
+        InCatch => println("caught")
+    end
+end
+
+end

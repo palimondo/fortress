@@ -1,0 +1,1 @@
+load_exception_matches=(?s).*(Overloading of g.*fails because their parameter lists have the same types|There are multiple declarations of g with the same parameter type: ZZ32).*

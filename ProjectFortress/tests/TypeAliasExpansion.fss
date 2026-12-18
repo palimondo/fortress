@@ -1,0 +1,89 @@
+(* Type aliases expand where they are used and make no new type (types-vals-vars.tex, section "Type Aliases"): a plain alias, an alias of an arrow type and of a tuple type, an alias with a type and a nat parameter, with an int parameter and with an opr parameter, an alias of an alias, and an alias as a static argument, a generic's parameter type, a typecase arm and an object's extends clause. *)
+component TypeAliasExpansion
+export Executable
+
+object Box[\T, nat n\](v: T)
+    size(): ZZ32 = n
+end
+
+object Shift[\int k\]()
+    by(): ZZ32 = k
+end
+
+object Folder[\opr ODOT\](seed: ZZ32)
+    fold(a: ZZ32, b: ZZ32): ZZ32 = a + b
+end
+
+trait Measured
+    abstract measure(): ZZ32
+    doubled(): ZZ32 = measure() + measure()
+end
+
+trait Holds[\T\]
+    abstract held(): T
+end
+
+type Idx = ZZ32
+type Count = Idx
+type BinOp = (ZZ32, ZZ32) -> ZZ32
+type Pair = (ZZ32, String)
+type Sized[\T, nat k\] = Box[\T, k\]
+type Three[\T\] = Sized[\T, 3\]
+type Shifted[\int j\] = Shift[\j\]
+type Combiner[\opr OP\] = Folder[\OP\]
+type Sizable = Measured
+type Holding[\T\] = Holds[\T\]
+
+object Ruler(n: ZZ32) extends Sizable
+    measure(): ZZ32 = n
+    quadrupled(): ZZ32 = doubled() + doubled()
+end
+
+object Cup(x: ZZ32) extends Holding[\ZZ32\]
+    held(): ZZ32 = x
+end
+
+next(i: Idx): Idx = i + 1
+counted(c: Count): ZZ32 = c
+apply2(f: BinOp, a: Idx, b: Idx): Idx = f(a, b)
+spelled(p: Pair): String = do
+    (k, s) = p
+    s || " " || k
+end
+total(b: Sized[\ZZ32, 3\]): ZZ32 = b.v + b.size()
+again(b: Three[\ZZ32\]): Three[\ZZ32\] = Box[\ZZ32, 3\](b.v + 1)
+unwrap[\T\](b: Three[\T\]): T = b.v
+amount(s: Shifted[\(0 - 2)\]): ZZ32 = s.by()
+combine(f: Combiner[\+\], a: ZZ32, b: ZZ32): ZZ32 = f.fold(a, b)
+kind(x: Any): String =
+    typecase x of
+        Idx => "an Idx"
+        else => "other"
+    end
+
+run(): () = do
+    x: Idx = 41
+    y: ZZ32 = next(x)
+    assert(y, 42, "a plain alias at a parameter, a return and a local")
+    assert(counted(y), 42, "an alias of an alias")
+    z: Idx = apply2(fn (a: ZZ32, b: ZZ32): ZZ32 => a + b, x, y)
+    assert(z, 83, "an alias of an arrow type")
+    p: Pair = (7, "seven")
+    assert(spelled(p), "seven 7", "an alias of a tuple type")
+    b: Three[\ZZ32\] = Box[\ZZ32, 3\](4)
+    assert(total(b), 7, "an alias with a type and a nat parameter")
+    assert(total(again(b)), 8, "an alias with a static argument of its own")
+    assert(amount(Shift[\(0 - 2)\]()), -2, "an alias with an int parameter")
+    assert(combine(Folder[\+\](0), 2, 3), 5, "an alias with an opr parameter")
+    w: Box[\Idx, 2\] = Box[\ZZ32, 2\](5)
+    assert(w.size(), 2, "an alias as a static argument")
+    s: Three[\String\] = Box[\String, 3\]("s")
+    assert(unwrap(s), "s", "an alias at a generic's parameter type")
+    assert(kind(y), "an Idx", "an alias as a typecase arm")
+    assert(kind("y"), "other", "an alias as a typecase arm, not taken")
+    assert(Ruler(4).quadrupled(), 16, "an alias in an object's extends clause, its inherited method called")
+    assert(Cup(6).held(), 6, "an alias with a static argument in an extends clause")
+    println("TypeAliasExpansion ran")
+end
+
+end

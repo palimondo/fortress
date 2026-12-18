@@ -2173,6 +2173,14 @@ object STypesUtil {
       gi(id) match {
         case Some(i: TraitIndex) =>
           uberInheritedMethods(i, Some(t.getArgs()))
+        // An alias, which the disambiguator meets before the expansion: the type that it
+        // stands for (types-vals-vars.tex, "Type Aliases"), once; the expansion refuses
+        // an alias that stands for no trait type.
+        case Some(a: TypeAliasIndex) =>
+          com.sun.fortress.compiler.TypeAliasExpander.instance(a, t.getArgs) match {
+            case s: BaseType if h.explore(a.`type`) => uberInheritedMethods(s)
+            case _ => List()
+          }
         case None =>
           e("The name" + id + " does not appear in the trait table.", id)
           List()
