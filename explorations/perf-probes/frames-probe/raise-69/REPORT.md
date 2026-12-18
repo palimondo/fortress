@@ -1,4 +1,4 @@
-<!-- The raise-69 probe of 2026-12-17, a scratch probe for the curator's question before climb batch 42: does the tree work with every class that the compiled path writes at class-file version 69 (JDK 25), on top of the frames probe's fix (F-536, rung F)? Written by a probe worker at the coordinator's brief, in the scratch worktree /home/user/fortress-r69, seeded (detached) from the base build /home/user/fortress-base42 at 059a990bb5 (the same code as main). Nothing of the original tree was changed on main; the scratch is raise-69.patch beside this report. Marks: "(inferred)" is reasoning with no run; "(read in source)" was read in code, with no run. Java paths without a prefix are under ProjectFortress/src/com/sun/fortress/. No timing was taken. Round 3 (2026-12-18, way (ii) of section 5, at the coordinator's message) ran in a second scratch worktree, /home/user/fortress-r69ii, seeded the same way. -->
+<!-- The raise-69 probe of 2026-12-17, a scratch probe for the curator's question before climb batch 42: does the tree work with every class that the compiled path writes at class-file version 69 (JDK 25), on top of the frames probe's fix (F-536, rung F)? Written by a probe worker at the coordinator's brief, in the scratch worktree /home/user/fortress-r69, seeded (detached) from the base build /home/user/fortress-base42 at 059a990bb5 (the same code as main). Nothing of the original tree was changed on main; the scratch is raise-69.patch beside this report. Marks: "(inferred)" is reasoning with no run; "(read in source)" was read in code, with no run. Java paths without a prefix are under ProjectFortress/src/com/sun/fortress/. No timing was taken. Round 3 (2026-12-18, way (ii) of section 5, at the coordinator's message) ran in a second scratch worktree, /home/user/fortress-r69ii, seeded the same way; round 4 (way (iii), dynamic constants, at the coordinator's message) in a third, /home/user/fortress-r69c, stopped at P-176 as the message directs. -->
 
 # The raise to class-file version 69: what passes, what fails, and why (2026-12-17)
 
@@ -22,6 +22,18 @@
 **It is not a failure of the frames, nor of a rule of version 52, nor of ASM.** Every failing test of round 1 dies with the one message `IllegalAccessError: Update to static final field ... =numeral%coercion%k attempted from a different method (=numeral%init%k) than the initializer method <clinit>`; no new `VerifyError` appears at 69 (the only ones are the six expected failures that fail at 50 and 51 alike). The version boundary, measured on the same code with the fields final: 51 passes, 52 passes, 53 fails (section 4). ASM 9.10.1 writes and reads 69 (its `ClassReader` refuses only above 71, R-1483).
 
 **Round 3 verified way (ii), which keeps the field final** (section 7): each place's value is made into a private non-final field by the place's method, and `<clinit>` alone writes the final field. At 69 it passes what round 2 passed (all five tracks with 0 failures, 72 of 72 atomic runs, 3 of 3 microGPT checks, no "Fail over" line), and `javap` shows each place's final field written in `static {}` alone. It is 18 lines added and 9 removed in `CodeGen.java`, 7 and 4 of them code.
+
+**Round 4 tried way (iii), a dynamic constant for each place, and stopped at P-176** (section 8). The value stays one at every place, but at a place whose type names a type parameter, four threads that evaluate it first at once each ran its coercion: 4 runs in 20 of 20 runs of a race program, where round 3's build ran it once in 10 of 10. The two ways side by side:
+
+| | way (ii), round 3 | way (iii), round 4 |
+|---|---|---|
+| lines, beyond the frames fix and the constant | `CodeGen.java` +18 −9, 7 and 4 of them code (measured) | `CodeGen.java` +55 −71, `ManglingMethodVisitor.java` +22, `MethodInstantiater.java` +20 (measured) |
+| what it deletes | nothing; adds a private field for each place of a component | every place's field, the read's null test, the generic place's synchronized method |
+| one value per place (P-176) | kept, on every path: all suites (measured) | kept, also across racing threads and in each stamped instance (measured: the place tests, the race program's identity check) |
+| made once (P-176) | kept: a component's place in `<clinit>`, a generic place by its synchronized method, unchanged (measured: race program, 1 run in 10 of 10) | a component's place: kept (inferred: made in `<clinit>`); **a generic place: not kept**, one coercion run per racing thread, which a program sees (measured: 4 runs in 20 of 20) |
+| the gate's runs at 69 | all pass (measured) | not run (stopped) |
+| a read at run time, after the first | a `getstatic` of a final field and a null test, which the JIT may fold to a constant (inferred, not timed) | an `invokestatic` of a method that is `ldc` of a resolved constant, which the JIT may inline to a constant (inferred, not timed) |
+| the loader's stamping | untouched | must rename each constant's handle and descriptor; 20 lines, measured on `NumeralGenericPlaceCompiled` |
 
 **What the raise costs after rung F:** the constant (`runtimeSystem/InstantiatingClassloader.java:78`, `Opcodes.V1_6` to `Opcodes.V25`) and the numeral places' change: way (ii), 7 lines of code added and 4 removed, measured in round 3; or way (i), 1 line, measured in round 2, which gives up the field's `final`. One rung, F1477b of the frames probe's table, grown by that change; the skill's sentence "Do not raise the version" (`.claude/skills/fortress-repo/references/compiler.md:102`) goes with it.
 
@@ -176,6 +188,62 @@ The code of way (ii) alone is 7 lines added and 4 removed.
     $ bin/fortress compile NumeralPlaceRace.fss ; for i in 1..10: FORTRESS_THREADS=4 bin/fortress run NumeralPlaceRace
          10 PASS: the coercion ran once
 
+## 8. Round 4: dynamic constants
+
+**Stopped at P-176: a dynamic constant keeps one value per place, but at a generic place the coercion runs once for each thread that first evaluates it at the same time, and a program sees each run.** The coordinator's message says to stop if a constraint cannot be kept and not to work around it. So round 4 built the change and ran the checks that decide this question, but not round 3's full suites. Patch: `raise-69-condy.patch` (round 1's tree, the frames fix and 69, plus way (iii)).
+
+**The change.** Each place gets two methods in the class that holds it. `make` computes the place's expression. `init` is `ldc` of a dynamic constant and `areturn`. The constant's bootstrap is `java/lang/invoke/ConstantBootstraps.invoke`, and its one argument is a method handle to `make` (`CodeGen.emitNumeralPlaceMethods`). It serves both kinds of place:
+
+- **A component's place.** `readPlace` becomes a single `invokestatic` of `init`, and `<clinit>` still calls each `init` at the place's turn (`emitNumeralCoercionSites`, unchanged), so the value is still made when the class loads. A task class or an arm's in-line copy calls the component's `init`, so every path reads one constant-pool entry.
+- **A generic place.** `genericNumeralPlace` makes the same two methods in the class that the place's code is in, so each stamped instance holds its own constant.
+
+What it deletes: every numeral place's field (the component's `static final` one and the generic place's non-final one), `readPlace`'s null test and its fall-back call, each place method's null test and field write, and the generic place's `synchronized` method.
+
+**Two consumers had to learn the constant:**
+- `ManglingMethodVisitor.visitLdcInsn` mangled only a `Type` constant (`compiler/codegen/ManglingMethodVisitor.java:150-158`). It now mangles a dynamic constant's descriptor as `visitFieldInsn` mangles a field's, and each method handle among its arguments as `visitMethodInsn` mangles a call.
+- **The loader's stamping did not carry a condy through renamed.** `MethodInstantiater.visitLdcInsn` passed every constant through unchanged (`runtimeSystem/MethodInstantiater.java:199-201`, read in source). A template's constant would have kept the template's owner and descriptor. It now instantiates the constant's descriptor with `xlation.getFieldDesc`, and the handle's owner, name and descriptor with `getTypeName`, `getMethodName` and `getMethodDesc`, as `visitMethodInsn` does for a call.
+
+| file | added | removed | of them comments (about) |
+|---|---|---|---|
+| `compiler/codegen/CodeGen.java` | 55 | 71 | 19 added, 14 removed |
+| `compiler/codegen/ManglingMethodVisitor.java` | 22 | 0 | 2 |
+| `runtimeSystem/MethodInstantiater.java` | 20 | 0 | 3 |
+| `compiler/codegen/ManglingClassWriter.java` (the frames fix) | 78 | 0 | |
+| `runtimeSystem/InstantiatingClassloader.java` (69) | 1 | 1 | |
+
+Way (iii) alone is 97 lines added and 71 removed in three files.
+
+**What ran.** The build, then the library order, then the place tests in one `junit.sh` call:
+
+    $ ONE_JVM=1 .../junit.sh smoke ProjectFortress/compiler_tests NumeralGenericPlaceCompiledLink.test \
+          NumeralGenericPlaceCompiled.test RadixPointLeadingZerosCompiled.test NumeralCoercionGenericTypeCompiled.test
+    OK (7 tests)
+
+`NumeralGenericPlaceCompiled` asserts that two evaluations at one instance's type are one object and that two instances' types give two objects. That holds for a generic function, a generic method, a generic object's method and a generic trait's method. So the loader, with its change, carries each template's constant into each instance, renamed. `javap -c -p -v` of the prelude's component class:
+
+    major version: 69; numeral fields: 0; putstatic of a numeral place: 0; ldc of a Dynamic: 5
+     \=numeral\%init\%0():  0: ldc_w #1771 // Dynamic #0:numeral:Lcom/sun/fortress/compiler/runtimeValues/FZZ;   3: areturn
+     BootstrapMethods: 0: REF_invokeStatic java/lang/invoke/ConstantBootstraps.invoke:(...)Ljava/lang/Object;
+       Method arguments: REF_invokeStatic fortress/CompilerBuiltin."\\=numeral\\%make\\%0":()Lcom/sun/fortress/compiler/runtimeValues/FZZ;
+
+**A first use from several threads at once.** `NumeralPlaceRace.fss` (appendix) evaluates a generic place for the first time in a parallel `for` of 64 iterations. The place's coercion counts its own runs. Round 3's build, whose generic places keep the base's field and synchronized method, ran the coercion once every time (section 7). On round 4's build:
+
+    $ bin/fortress compile NumeralPlaceRace.fss ; for i in 1..20: FORTRESS_THREADS=4 bin/fortress run NumeralPlaceRace
+         20 FAIL: the coercion ran  4  times
+
+The JVM ran the bootstrap, and so the coercion, in each of the four worker threads, and kept one result. A variant, `NumeralPlaceRaceSame.fss`, adds `sEq(a: Any, b: Any): Boolean = builtinPrimitive("com.sun.fortress.nativeHelpers.equality.sEquiv")` and asserts, in every iteration, `sEq(g, mk[\RR64\]())`: that the first value each task read is the one value of the place. Its asserts all held in 10 of 10 runs, which each ended on the same `FAIL: the coercion ran  4  times`. So:
+
+- **One value: kept** (measured). Every task read the one installed object.
+- **Made once: not kept at a generic place** (measured). A program sees the extra runs through its own type's coercion, by any effect of the coercion: here a counter that an `atomic` block increments, in the same way a `println`.
+- **The library's coercions** construct a number and have no other effect, so their extra runs are not seen, beyond the time and the discarded objects (inferred, no run).
+- **A component's place** is made in `<clinit>`. Another thread that reads it waits until the class is initialized (JVMS §5.5), so it is made once (inferred; the race program has no such place).
+
+P-176 says the place's value is "made once". F-347's generic place is "filled once, at the place's first evaluation, by a synchronized method". Way (iii) keeps the value but not the "once" at a generic place. Keeping it would need a lock and a mark that the coercion has run: state outside the constant, which is what the field is today. That is the workaround the message rules out, so it was not built.
+
+**Not run, because of the stop:** `testFast`, the atomic runs, microGPT and the verifier's logs. Also not run: how a coercion that raises is reported. A bootstrap's exception reaches the program wrapped in a `BootstrapMethodError`, where today `<clinit>` wraps it in an `ExceptionInInitializerError` (inferred from the JVM's linkage rules; no test was run).
+
+**P-190 and P-193.** Neither is touched (read in the change): no function gets a fast path, and no representation becomes visible. The constants hold the same boxed objects that the fields held.
+
 ## Defects
 
 - **New, no row yet: a numeral's place is a `static final` field that its own method writes, outside `<clinit>`; from class-file version 53 the JVM refuses the write with `IllegalAccessError` at the class's initialization.** Latent at version 50 today: no run fails. Measured: round 1 (768 compiled tests, 72 atomic runs, 3 microGPT checks at 69) and the boundary (53 fails, 52 and 51 pass). Draft row (not added: the brief lands only this report and the patch):
@@ -196,6 +264,8 @@ None. Nothing of the tree was changed on `main`.
 - **Not run again in round 2:** `testSystem` and `testSpecData` (walk; the edit is in the code generator only). Alternative: rerun them, about 5 minutes; the brief asks to run nothing twice that one run answers.
 - **The boundary run with two compiled tests and two library tests**, not whole suites: one build per version, each a different code state. The library tests at 51 and 52 were not run (a wrong file name in the script: `library_tests/Pattern1.test` does not exist, `Pattern.test` runs it); the compiler tests at 51 and 52 cover the same writer.
 - **The verifier's log through `_JAVA_OPTIONS`**, not the frames probe's `MainWrapper` hook: no code change, and it logs every JVM, compiles included. Cost: 737 MB of logs for round 2, deleted with the worktree.
+- **Round 4 stopped after the race program, before round 3's full suites.** The coordinator's message says to stop where a constraint cannot be kept. The race program shows that P-176's "made once" fails at a generic place (section 8), so `testFast`, the atomic runs and microGPT were not run on way (iii). Alternatives: run them anyway, which costs about 15 minutes and decides nothing that the stop leaves open; or build way (iii) at the component's places alone, which the message rules out as a workaround.
+- **Round 4's race measure is a counter in the coercion, incremented in `atomic`**, not a `println`. One output line is checked in the program itself, and the count does not depend on how the output of tasks interleaves.
 - No decision of the curator covers the class-file version (`positions:` finds none, per the dossier).
 
 ## Points to report
@@ -234,11 +304,13 @@ None. Nothing of the tree was changed on `main`.
 
 These are decisions not taken.
 
-1. **How the numeral places stop writing a final field.** Ways: (i) the field not final, 1 line, measured in round 2, giving up the JIT's folding of the place's read (inferred, not timed); (ii) the field kept final, written only in `<clinit>`, with a private non-final field for an early read: 7 lines of code added and 4 removed, measured in round 3 (section 7), every track, atomic run and microGPT check passing at 69; the coordinator takes (ii); (iii) a dynamic constant (`ldc` of a condy, version 55), which the JIT folds, but two classes that compile one place (a task class and its in-line copy, P-176) would hold two constants: a larger design. Evidence: sections 3, 5.
+1. **How the numeral places stop writing a final field.** Ways: (i) the field not final, 1 line, measured in round 2, giving up the JIT's folding of the place's read (inferred, not timed); (ii) the field kept final, written only in `<clinit>`, with a private non-final field for an early read: 7 lines of code added and 4 removed, measured in round 3 (section 7), every track, atomic run and microGPT check passing at 69; the coordinator takes (ii); (iii) a dynamic constant (`ldc` of a condy, version 55) for every place, tried in round 4 (section 8). It keeps one value on every path, including a task class and its in-line copy, because both call the holder's `init`, and each stamped instance, once the loader renames the constant. But at a generic place it runs the coercion once for each thread that first evaluates the place at the same time, which P-176's "made once" forbids and a program sees. Way (iii) at the component's places alone, with the generic places kept as today, was not built: the message rules out working around the constraint. Evidence: sections 3, 5, 7, 8.
 2. **To 69 at once, or to 52 first.** Ways: (i) 69 after rung F with the numeral change, as measured here; (ii) 52 after rung F with no numeral change (only the boundary's two tests ran at 52); (iii) per class, as the dossier's section 5.5 proposes. Evidence: sections 4, 6.
 3. **Walk's two writers at 49** (`ClosureMaker`, and `TopLevelEnvGen`, whose phase runs nowhere): raise them too, or leave them. Evidence: section 2.
 
 ## Appendix: `NumeralPlaceRace.fss`
+
+The race program of sections 7 and 8. `NumeralPlaceRaceSame.fss` is the same program under that name, with the `sEq` declaration of section 8 after `mk` and the assert `assert(sEq(g, mk[\RR64\]()), "every task's first value is the one value of the place")` after the loop's first assert.
 
 ```
 (* A numeral at a place whose type names a type parameter, first evaluated by

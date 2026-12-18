@@ -1,0 +1,391 @@
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java b/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
+index d247ec00b3..a82ca377b3 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
+@@ -29,6 +29,8 @@ import java.util.jar.JarOutputStream;
+ 
+ import org.objectweb.asm.ClassVisitor;
+ import org.objectweb.asm.ClassWriter;
++import org.objectweb.asm.ConstantDynamic;
++import org.objectweb.asm.Handle;
+ import org.objectweb.asm.Label;
+ import org.objectweb.asm.MethodVisitor;
+ import org.objectweb.asm.Opcodes;
+@@ -9621,28 +9623,29 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+ 
+     /**
+      * A numeral's place whose value is made once (P-176): the expression it computes, the
+-     * call of the numeral's coercion or a program's type's own minus on that call, and the
+-     * static field that holds the result and the method that fills it.  The component's
+-     * class makes it when it loads (owner null), or, where the place's type names a type
+-     * variable, the class that holds the field makes it at the place's first evaluation in
+-     * each of its instances (genericNumeralPlace).
++     * call of the numeral's coercion or a program's type's own minus on that call, the
++     * method that computes it (make) and the method that answers it (init), a dynamic constant
++     * of init's class (emitNumeralPlaceMethods).  The component's class makes it when it loads
++     * (owner null), or, where the place's type names a type variable, the class that holds
++     * the constant makes it at the place's first evaluation in each of its instances
++     * (genericNumeralPlace).
+      */
+     private static final class NumeralCoercionSite {
+         final Expr whole;
+         final _RewriteFnApp app;
+-        final String field;
++        final String make;
+         final String init;
+         final String desc;
+         final String owner;
+         NumeralCoercionSite(Expr whole, _RewriteFnApp app, int k, String desc) {
+             this.whole = whole; this.app = app; this.desc = desc;
+-            this.field = "numeral$coercion$" + k;
++            this.make = "numeral$make$" + k;
+             this.init = "numeral$init$" + k;
+             this.owner = null;
+         }
+-        NumeralCoercionSite(Expr whole, _RewriteFnApp app, String owner, String field, String init, String desc) {
++        NumeralCoercionSite(Expr whole, _RewriteFnApp app, String owner, String make, String init, String desc) {
+             this.whole = whole; this.app = app; this.desc = desc;
+-            this.field = field;
++            this.make = make;
+             this.init = init;
+             this.owner = owner;
+         }
+@@ -9659,16 +9662,41 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+         return null;
+     }
+ 
+-    /** Reads a place's field, filling it first where it is not yet filled. */
++    /** Reads a place: its constant, made at the first read. */
+     private void readPlace(NumeralCoercionSite site) {
+         String owner = site.owner != null ? site.owner : packageAndClassName;
+-        org.objectweb.asm.Label have = new org.objectweb.asm.Label();
+-        mv.visitFieldInsn(GETSTATIC, owner, site.field, site.desc);
+-        mv.visitInsn(DUP);
+-        mv.visitJumpInsn(IFNONNULL, have);
+-        mv.visitInsn(POP);
+         mv.visitMethodInsn(INVOKESTATIC, owner, site.init, "()" + site.desc);
+-        mv.visitLabel(have);
++    }
++
++    /** java.lang.invoke.ConstantBootstraps.invoke, a dynamic constant's bootstrap that calls its argument. */
++    private static final Handle CONSTANT_BY_CALL = new Handle(H_INVOKESTATIC, "java/lang/invoke/ConstantBootstraps", "invoke",
++        "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/invoke/MethodHandle;[Ljava/lang/Object;)Ljava/lang/Object;", false);
++
++    /**
++     * A place's two methods in the class being written: make computes the place's expression,
++     * and init answers an ldc of a dynamic constant (class-file version 55) whose bootstrap
++     * calls make.  The JVM makes the constant at the first ldc and keeps it in the class's
++     * constant pool, so every evaluation of the place is one value (P-176).
++     */
++    private void emitNumeralPlaceMethods(String owner, Expr whole, _RewriteFnApp app, String make, String init, String desc) {
++        CodeGenMethodVisitor savedMv = mv;
++        _RewriteFnApp savedSite = emittingNumeralSite;
++        try {
++            mv = cw.visitCGMethod(ACC_PUBLIC + ACC_STATIC, make, "()" + desc, null, null);
++            mv.visitCode();
++            emittingNumeralSite = app;
++            if (whole == app) emitNumeralCoercionCall(app);
++            else whole.accept(this);
++            methodReturnAndFinish();
++            mv = cw.visitCGMethod(ACC_PUBLIC + ACC_STATIC, init, "()" + desc, null, null);
++            mv.visitCode();
++            mv.visitLdcInsn(new ConstantDynamic("numeral", desc, CONSTANT_BY_CALL,
++                                                new Handle(H_INVOKESTATIC, owner, make, "()" + desc, false)));
++            methodReturnAndFinish();
++        } finally {
++            mv = savedMv;
++            emittingNumeralSite = savedSite;
++        }
+     }
+ 
+     /** A numeral's place of this component, new or already made for this node, read here. */
+@@ -9754,9 +9782,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+ 
+     /**
+      * A numeral's place whose type names a type variable of its generic declaration: one value
+-     * for each instance (P-176), held in a static field of the class that the place's code is
+-     * in, which the class loader makes for each instance, and filled once, at the first
+-     * evaluation, by a synchronized method of that class.  A place already made for this node
++     * for each instance (P-176), a dynamic constant of the class that the place's code is in,
++     * which the class loader makes for each instance, made at the first evaluation
++     * (emitNumeralPlaceMethods).  A place already made for this node
+      * is read where the first copy holds it (placeOf).  False, having emitted nothing, where
+      * that class is an interface or the type is no trait's.
+      */
+@@ -9771,29 +9799,10 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+         }
+         String desc = NamingCzar.jvmBoxedTypeDesc(type, thisApi());
+         int k = genericNumeralPlaces[0]++;
+-        String field = "numeral$place$" + k;
++        String make = "numeral$place$make$" + k;
+         String init = "numeral$place$init$" + k;
+-        cw.visitField(ACC_PUBLIC + ACC_STATIC, field, desc, null, null);
+-        CodeGenMethodVisitor savedMv = mv;
+-        _RewriteFnApp savedSite = emittingNumeralSite;
+-        try {
+-            mv = cw.visitCGMethod(ACC_PUBLIC + ACC_STATIC + ACC_SYNCHRONIZED, init, "()" + desc, null, null);
+-            mv.visitCode();
+-            org.objectweb.asm.Label done = new org.objectweb.asm.Label();
+-            mv.visitFieldInsn(GETSTATIC, owner, field, desc);
+-            mv.visitJumpInsn(IFNONNULL, done);
+-            emittingNumeralSite = app;
+-            if (whole == app) emitNumeralCoercionCall(app);
+-            else whole.accept(this);
+-            mv.visitFieldInsn(PUTSTATIC, owner, field, desc);
+-            mv.visitLabel(done);
+-            mv.visitFieldInsn(GETSTATIC, owner, field, desc);
+-            methodReturnAndFinish();
+-        } finally {
+-            mv = savedMv;
+-            emittingNumeralSite = savedSite;
+-        }
+-        NumeralCoercionSite site = new NumeralCoercionSite(whole, app, owner, field, init, desc);
++        emitNumeralPlaceMethods(owner, whole, app, make, init, desc);
++        NumeralCoercionSite site = new NumeralCoercionSite(whole, app, owner, make, init, desc);
+         numeralCoercionSites.add(site);
+         readPlace(site);
+         return true;
+@@ -9802,7 +9811,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+     /**
+      * Each numeral's place is one value (P-176), made once: the component's
+      * class computes it in its static initializer, when it loads, and keeps it
+-     * in a static field that each evaluation of the place reads. A coercion
++     * as a constant that each evaluation of the place reads. A coercion
+      * that raises fails the load of the component's class.
+      */
+     private void emitNumeralCoercionSites() {
+@@ -9813,36 +9822,11 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+         }
+     }
+ 
+-    /**
+-     * Each place's static field, and the method that fills it once, where it
+-     * is not yet filled, and answers it.
+-     */
++    /** Each place's two methods (emitNumeralPlaceMethods). */
+     private void emitNumeralSiteInitializers() {
+-        CodeGenMethodVisitor savedMv = mv;
+-        try {
+-            for (NumeralCoercionSite site : numeralCoercionSites) {
+-                if (site.owner != null) continue;
+-                cw.visitField(ACC_PUBLIC + ACC_STATIC + ACC_FINAL, site.field, site.desc, null, null);
+-                mv = cw.visitCGMethod(ACC_PUBLIC + ACC_STATIC, site.init, "()" + site.desc, null, null);
+-                mv.visitCode();
+-                org.objectweb.asm.Label done = new org.objectweb.asm.Label();
+-                mv.visitFieldInsn(GETSTATIC, packageAndClassName, site.field, site.desc);
+-                mv.visitJumpInsn(IFNONNULL, done);
+-                _RewriteFnApp saved = emittingNumeralSite;
+-                emittingNumeralSite = site.app;
+-                try {
+-                    if (site.whole == site.app) emitNumeralCoercionCall(site.app);
+-                    else site.whole.accept(this);
+-                } finally {
+-                    emittingNumeralSite = saved;
+-                }
+-                mv.visitFieldInsn(PUTSTATIC, packageAndClassName, site.field, site.desc);
+-                mv.visitLabel(done);
+-                mv.visitFieldInsn(GETSTATIC, packageAndClassName, site.field, site.desc);
+-                methodReturnAndFinish();
+-            }
+-        } finally {
+-            mv = savedMv;
++        for (NumeralCoercionSite site : numeralCoercionSites) {
++            if (site.owner != null) continue;
++            emitNumeralPlaceMethods(packageAndClassName, site.whole, site.app, site.make, site.init, site.desc);
+         }
+     }
+ 
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/codegen/ManglingClassWriter.java b/ProjectFortress/src/com/sun/fortress/compiler/codegen/ManglingClassWriter.java
+index e59066f923..6f380832c5 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/ManglingClassWriter.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/ManglingClassWriter.java
+@@ -35,8 +35,29 @@ public class ManglingClassWriter extends ClassVisitor {
+             super(flags);
+         }
+ 
++        /*
++         * The class under construction, as ManglingClassWriter.visit hands it on (names mangled).
++         * ASM cannot load it, so its own answer for a join with it fails; ASM's documentation names
++         * this case (ClassWriter.getCommonSuperClass).
++         */
++        private String thisName;
++        private int thisAccess;
++        private String thisSuper;
++        private String[] thisInterfaces = new String[0];
++
++        void noteThis(int access, String name, String superName, String[] interfaces) {
++            thisName = name;
++            thisAccess = access;
++            thisSuper = superName;
++            thisInterfaces = interfaces == null ? new String[0] : interfaces;
++        }
++
+         @Override
+         protected String getCommonSuperClass(String type1, String type2) {
++            if (type1.equals(thisName) || type2.equals(thisName)) {
++                String answer = commonWithThis(type1, type2);
++                if (answer != null) return answer;
++            }
+             // We may need to do something interesting here.
+             // Consider doing it pre-emptively rather than copping out on failure.
+             try {
+@@ -55,6 +76,61 @@ public class ManglingClassWriter extends ClassVisitor {
+                 return Naming.javaObject;
+             }
+         }
++
++        /*
++         * ASM's rule (ClassWriter.getCommonSuperClass) by names: the class under construction is read
++         * from its visit, every other class is loaded as ASM loads it.  Null where one cannot be.
++         */
++        private String commonWithThis(String t1, String t2) {
++            try {
++                if (assignable(t1, t2)) return t1;
++                if (assignable(t2, t1)) return t2;
++                if (isInterface(t1) || isInterface(t2)) return Naming.javaObject;
++                String c = t1;
++                do {
++                    c = superName(c);
++                    if (c == null) return Naming.javaObject;
++                } while (!assignable(c, t2));
++                return c;
++            } catch (ClassNotFoundException e) {
++                return null;
++            } catch (LinkageError e) {
++                return null;
++            }
++        }
++
++        /* Whether b is a or below it. */
++        private boolean assignable(String a, String b) throws ClassNotFoundException {
++            if (a.equals(b) || a.equals(Naming.javaObject)) return true;
++            String s = superName(b);
++            if (s != null && assignable(a, s)) return true;
++            for (String i : interfaces(b))
++                if (assignable(a, i)) return true;
++            return false;
++        }
++
++        private Class<?> load(String n) throws ClassNotFoundException {
++            return Class.forName(n.replace('/', '.'), false, getClassLoader());
++        }
++
++        private boolean isInterface(String n) throws ClassNotFoundException {
++            return n.equals(thisName) ? (thisAccess & Opcodes.ACC_INTERFACE) != 0 : load(n).isInterface();
++        }
++
++        private String superName(String n) throws ClassNotFoundException {
++            if (n.equals(thisName)) return thisSuper;
++            Class<?> c = load(n);
++            if (c.getSuperclass() != null) return c.getSuperclass().getName().replace('.', '/');
++            return c.isInterface() ? Naming.javaObject : null;
++        }
++
++        private String[] interfaces(String n) throws ClassNotFoundException {
++            if (n.equals(thisName)) return thisInterfaces;
++            Class<?>[] is = load(n).getInterfaces();
++            String[] r = new String[is.length];
++            for (int k = 0; k < is.length; k++) r[k] = is[k].getName().replace('.', '/');
++            return r;
++        }
+     }
+ 
+     private final ClassWriter writer;
+@@ -125,6 +201,8 @@ public class ManglingClassWriter extends ClassVisitor {
+             System.out.println(name  + " extends " + superName + " implements " + Useful.listInCurlies(interfaces));
+         }
+ 
++        if (writer instanceof FortressClassWriter)
++            ((FortressClassWriter) writer).noteThis(access, name, superName, _interfaces);
+         super.visit(version, access, name, signature, superName, _interfaces);
+     }
+ 
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/codegen/ManglingMethodVisitor.java b/ProjectFortress/src/com/sun/fortress/compiler/codegen/ManglingMethodVisitor.java
+index 279e2ea56a..1de024d792 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/ManglingMethodVisitor.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/ManglingMethodVisitor.java
+@@ -154,8 +154,30 @@ public class ManglingMethodVisitor extends MethodVisitor {
+             // this fails because Asm Type.getType fails for generic types
+             // desc = Naming.mangleFortressDescriptor(desc);
+             cst = Type.getType(desc);
++        } else if (cst instanceof ConstantDynamic) {
++            cst = mangled((ConstantDynamic) cst);
+         }
+         super.visitLdcInsn(cst);
+     }
+ 
++    /* A dynamic constant: its descriptor mangled as visitFieldInsn mangles a field's, and each
++       method handle among its bootstrap arguments as visitMethodInsn mangles a call. */
++    private static ConstantDynamic mangled(ConstantDynamic c) {
++        Object[] args = new Object[c.getBootstrapMethodArgumentCount()];
++        for (int i = 0; i < args.length; i++) {
++            Object a = c.getBootstrapMethodArgument(i);
++            if (a instanceof Handle) {
++                Handle h = (Handle) a;
++                StringBuilder erased = new StringBuilder();
++                String desc = Naming.mangleMethodSignature(h.getDesc(), erased, true);
++                boolean special = Naming.pointyDelimitedInitMethod(h.getName());
++                String name = Naming.mangleMemberName(ManglingClassWriter.TWEAK_ERASED_UNIONS && !special ? h.getName() + erased : h.getName());
++                a = new Handle(h.getTag(), Naming.mangleFortressIdentifier(h.getOwner()), name, desc, h.isInterface());
++            }
++            args[i] = a;
++        }
++        String desc = Naming.mangleFortressDescriptor(c.getDescriptor(), new StringBuilder(), true);
++        return new ConstantDynamic(c.getName(), desc, c.getBootstrapMethod(), args);
++    }
++
+ }
+diff --git a/ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiatingClassloader.java b/ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiatingClassloader.java
+index 67ccd7ff8e..39d2f78817 100644
+--- a/ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiatingClassloader.java
++++ b/ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiatingClassloader.java
+@@ -75,7 +75,7 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
+     public static final String ANY_CONCRETE_TUPLE = "Any" + CONCRETE_ + Naming.TUPLE_TAG;
+     public static final String ANY_TUPLE = "Any" + Naming.TUPLE_TAG;
+ 
+-    public static final int JVM_BYTECODE_VERSION = Opcodes.V1_6;
++    public static final int JVM_BYTECODE_VERSION = Opcodes.V25;
+     // TODO make this depends on properties/env w/o dragging in all of the world.
+     private static final boolean LOG_LOAD_CHOICES = false;
+     static final boolean LOG_LOADS = false;
+diff --git a/ProjectFortress/src/com/sun/fortress/runtimeSystem/MethodInstantiater.java b/ProjectFortress/src/com/sun/fortress/runtimeSystem/MethodInstantiater.java
+index f2bf275b3d..3ff117941d 100644
+--- a/ProjectFortress/src/com/sun/fortress/runtimeSystem/MethodInstantiater.java
++++ b/ProjectFortress/src/com/sun/fortress/runtimeSystem/MethodInstantiater.java
+@@ -16,6 +16,8 @@ import java.util.Map;
+ 
+ import org.objectweb.asm.AnnotationVisitor;
+ import org.objectweb.asm.Attribute;
++import org.objectweb.asm.ConstantDynamic;
++import org.objectweb.asm.Handle;
+ import org.objectweb.asm.Label;
+ // import org.objectweb.asm.MethodHandle;
+ import org.objectweb.asm.MethodVisitor;
+@@ -197,9 +199,27 @@ public class MethodInstantiater extends MethodVisitor {
+     }
+ 
+     public void visitLdcInsn(Object cst) {
++        if (cst instanceof ConstantDynamic) cst = instantiated((ConstantDynamic) cst);
+         mv.visitLdcInsn(cst);
+     }
+ 
++    /* A dynamic constant of the template: its descriptor instantiated as visitFieldInsn
++       instantiates a field's, and each method handle among its bootstrap arguments as
++       visitMethodInsn instantiates a call's owner, name and descriptor. */
++    private ConstantDynamic instantiated(ConstantDynamic c) {
++        Object[] args = new Object[c.getBootstrapMethodArgumentCount()];
++        for (int i = 0; i < args.length; i++) {
++            Object a = c.getBootstrapMethodArgument(i);
++            if (a instanceof Handle) {
++                Handle h = (Handle) a;
++                a = new Handle(h.getTag(), xlation.getTypeName(h.getOwner()), xlation.getMethodName(h.getName()),
++                               xlation.getMethodDesc(h.getDesc()), h.isInterface());
++            }
++            args[i] = a;
++        }
++        return new ConstantDynamic(c.getName(), xlation.getFieldDesc(c.getDescriptor()), c.getBootstrapMethod(), args);
++    }
++
+     public void visitLineNumber(int line, Label start) {
+         mv.visitLineNumber(line, start);
+     }
