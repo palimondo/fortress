@@ -67,20 +67,30 @@ public class TypeAliasExpander extends NodeUpdateVisitor {
             errors.add(StaticError.make("Recursive type alias: " + NodeUtil.nameString(t.getName()), that));
             return t;
         }
-        List<StaticParam> params = a.staticParameters();
-        if (params.size() != t.getArgs().size()) {
+        Type def = instance(a, t.getArgs());
+        if (def == null) {
             errors.add(StaticError.make("Incorrect number of static arguments for type alias "
                                         + NodeUtil.nameString(t.getName()), that));
             return t;
         }
-        Type def = params.isEmpty() ? a.type()
-            : new StaticTypeReplacer(params, t.getArgs()).replaceIn(a.type());
         expanding.add(a);
         try {
             return def.accept(this);
         } finally {
             expanding.remove(expanding.size() - 1);
         }
+    }
+
+    /**
+     * The type that an alias stands for at a use's static arguments, or null where
+     * their number is not that of its static parameters.  The expansion above calls
+     * it, and so does the disambiguator's gathering of inherited methods, which runs
+     * before the expansion (STypesUtil.uberInheritedMethods).
+     */
+    public static Type instance(TypeAliasIndex a, List<StaticArg> args) {
+        List<StaticParam> params = a.staticParameters();
+        if (params.size() != args.size()) return null;
+        return params.isEmpty() ? a.type() : new StaticTypeReplacer(params, args).replaceIn(a.type());
     }
 
     /**
