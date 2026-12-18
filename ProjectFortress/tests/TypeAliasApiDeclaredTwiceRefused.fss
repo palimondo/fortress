@@ -1,0 +1,11 @@
+(* An api that declares one type alias twice is refused where a component imports it (declarations.tex, sections "Kinds of Declarations" and "Reach and Scope of Declarations"). *)
+component TypeAliasApiDeclaredTwiceRefused
+import TypeAliasTwiceApi.{ Twice }
+export Executable
+
+run(): () = do
+    x: Twice = "twice"
+    println("TypeAliasApiDeclaredTwiceRefused accepted, " x)
+end
+
+end

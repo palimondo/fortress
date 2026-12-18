@@ -1,0 +1,7 @@
+(* The component of TypeAliasTwiceApi, which declares the alias once. *)
+component TypeAliasTwiceApi
+export TypeAliasTwiceApi
+
+type Twice = String
+
+end
