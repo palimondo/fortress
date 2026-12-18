@@ -23,7 +23,6 @@ public class StackMapJoinJUTest extends TestCaseWrapper implements Opcodes {
 
     private static final String FZZ32_NAME = "com/sun/fortress/compiler/runtimeValues/FZZ32";
 
-    /** Defines the given classes, by internal name, as they are asked for. */
     private static final class Loader extends ClassLoader {
         private final Map<String, byte[]> classes;
         Loader(Map<String, byte[]> classes) {
@@ -48,12 +47,10 @@ public class StackMapJoinJUTest extends TestCaseWrapper implements Opcodes {
         mv.visitEnd();
     }
 
-    /** One of the code generator's writers, seen through the methods that a class needs here. */
     private interface ClassVisitorWriter {
         MethodVisitor method(int access, String name, String desc);
     }
 
-    /** Emits "return flag ? a : b", the join of the values in locals a and b. */
     private static void pick(MethodVisitor mv, int flag, int a, int b) {
         Label second = new Label();
         Label join = new Label();
@@ -70,7 +67,6 @@ public class StackMapJoinJUTest extends TestCaseWrapper implements Opcodes {
         mv.visitEnd();
     }
 
-    /** A class that extends a run-time class, as ZZ32's extends FZZ32, joins itself with a value of that class. */
     public void testJoinWithClassUnderConstruction() throws Throwable {
         final ManglingClassWriter cw = new ManglingClassWriter(ClassWriter.COMPUTE_MAXS | ClassWriter.COMPUTE_FRAMES);
         ClassVisitorWriter w = new ClassVisitorWriter() {
@@ -101,7 +97,6 @@ public class StackMapJoinJUTest extends TestCaseWrapper implements Opcodes {
         assertSame("the join answers the superclass's value", other, m.invoke(num, other, false));
     }
 
-    /** A component's class joins two of its classes that the jar holds after it, below a third of them. */
     public void testJoinOfClassesWrittenLaterInTheJar() throws Throwable {
         File jar = File.createTempFile("StackMapJoinJUTest", ".jar");
         jar.deleteOnExit();
