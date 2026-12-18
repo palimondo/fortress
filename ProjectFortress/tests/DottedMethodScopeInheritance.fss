@@ -12,7 +12,7 @@
 component DottedMethodScopeInheritance
 export Executable
 
-(* Inside a trait and every type that extends it, a dotted method's name names that method and shadows a top-level function of the name, a name that no dotted method of the trait provides names the top-level function, and a call of an inherited or declared dotted method runs the most specific declaration with its receiver read (Specification/basic/declarations.tex, section "Reach and Scope of Declarations"; basic/overloading.tex). *)
+(* Inside a trait and every type that extends it, a dotted method's name names that method and shadows a top-level function of the name, a name that no dotted method of the trait provides names the top-level function, and a call of an inherited or declared dotted method runs the most specific declaration with its receiver read (Specification/basic/declarations.tex, section "Reach and Scope of Declarations"; basic/overloading.tex, section "Applicability to Dotted Method Calls"). *)
 
 trait Base
 end
