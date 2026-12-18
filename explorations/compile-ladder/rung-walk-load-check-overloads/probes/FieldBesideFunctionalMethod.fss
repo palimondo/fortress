@@ -1,0 +1,11 @@
+component FieldBesideFunctionalMethod
+export Executable
+object O(m: ZZ32)
+  m(self, x: ZZ32): ZZ32 = x
+end
+run(): () = do
+  n: ZZ32 = 3
+  println(O(5).m)
+  println(m(O(5), n))
+end
+end

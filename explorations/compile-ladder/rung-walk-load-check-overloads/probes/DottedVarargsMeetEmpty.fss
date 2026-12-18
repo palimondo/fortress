@@ -1,0 +1,11 @@
+component DottedVarargsMeetEmpty
+export Executable
+object O
+  m(xs: ZZ32...): String = "zz"
+  m(ys: String...): String = "str"
+end
+run(): () = do
+  n: ZZ32 = 3
+  println(O.m(n))
+end
+end

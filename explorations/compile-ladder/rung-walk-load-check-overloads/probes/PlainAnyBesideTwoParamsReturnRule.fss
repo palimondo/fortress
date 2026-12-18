@@ -1,0 +1,10 @@
+component PlainAnyBesideTwoParamsReturnRule
+export Executable
+f(x: Any): String = "any"
+f(a: ZZ32, b: ZZ32): ZZ32 = a + b
+run(): () = do
+  n: ZZ32 = 3
+  println(f(n, n))
+  println(f(n))
+end
+end
