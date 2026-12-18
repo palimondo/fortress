@@ -1,0 +1,19 @@
+component DottedVarargsMethodDispatch
+export Executable
+
+(* A dotted call runs the most specific expansion of the methods its receiver provides, receivers read: a subtrait's m(xs: ZZ32...) at two arguments is more specific than an inherited m(x: ZZ32, y: ZZ32) (basic/overloading.tex, section "Applicability for Functionals with Varargs and Keyword Parameters"). *)
+
+trait T
+  m(x: ZZ32, y: ZZ32): String = "T.m(x, y)"
+end
+trait U extends T
+  m(xs: ZZ32...): String = "U.m(xs...)"
+end
+object O extends U end
+
+run(): () = do
+    x: U = O
+    assert(x.m(1, 2), "U.m(xs...)", "x.m(1, 2) at x: U runs U's varargs m")
+  end
+
+end

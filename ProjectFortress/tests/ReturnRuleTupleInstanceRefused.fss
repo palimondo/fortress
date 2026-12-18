@@ -1,0 +1,17 @@
+component ReturnRuleTupleInstanceRefused
+export Executable
+
+(* f[\T\](x: T) at T = (ZZ32, ZZ32) returns Box[\(ZZ32, ZZ32)\], which the Box[\ZZ32\] of the more specific f(a: ZZ32, b: ZZ32) is not below, so the Return Type Rule refuses the pair at load (advanced/overloading.tex, section "Declarations with Static Parameters"). *)
+
+object Box[\T\]() end
+
+f[\T\](x: T): Box[\T\] = Box[\T\]()
+f(a: ZZ32, b: ZZ32): Box[\ZZ32\] = Box[\ZZ32\]()
+
+run(): () = do
+    n: ZZ32 = 3
+    b: Box[\ZZ32\] = f(n, n)
+    println("ran")
+  end
+
+end

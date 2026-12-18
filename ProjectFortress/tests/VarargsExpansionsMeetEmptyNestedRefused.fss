@@ -1,0 +1,13 @@
+component VarargsExpansionsMeetEmptyNestedRefused
+export Executable
+
+(* g(xs: ZZ32...) and g(ys: Any...), whose element types nest, are each g() at no arguments, so the No Duplicates Rule refuses the pair at load (basic/overloading.tex, section "Applicability for Functionals with Varargs and Keyword Parameters"). *)
+
+g(xs: ZZ32...): String = "ZZ32s"
+g(ys: Any...): String = "Anys"
+
+run(): () = do
+    println(g())
+  end
+
+end

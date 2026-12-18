@@ -1,0 +1,1 @@
+load_exception_matches=(?s).*must not have a functional method and a dotted method with the same name.*
