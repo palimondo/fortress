@@ -2,6 +2,10 @@
 
 # Held list
 
+## Held in chat (2026-12-18)
+
+- 00:2x **For analysis, beside 00:34 on 12-16: the coordinator's brief to a Sonnet scout narrated how to parse the transcript (the JSON lines, which messages to skip, python3, filters by keyword and time), the method the scout already knows, so the delegation saved nothing.** His words: "You don't need to micromanage Sonnet on how to dig stuff from the transcript. It knows it. You just wasted a ton of tokens on the job. It is as if you were narrating your own process. That you would execute yourself, but just gave the task to Sonnet. The whole point of delegating here is lost." The skill already holds the rule (`references/delegating.md`, "What a brief holds": the problem, and an order or steps only where they matter); a failure to follow it, not a new rule. The coordinator's reading, not his words: a scout's brief is the question, the window and where to look, in a few lines.
+
 ## Held in chat (2026-12-16)
 
 - 00:01 **His distrust of the state and of the path, after the evening's faults (the model picker, the compaction on Sonnet, the stale boot note, the unchecked claim on the stray file, the compressed boot summary) and the batch 42 plan that he saw only at the cinema.** His words: "I feel like we are in a weird state. I don't trust we're on a good path." Asked whether it is the evening's mess or the plan: "Both, compounding". No launch before Friday's reset in any case (quota 80 % all models at 23:5x UTC 12-15).
