@@ -1,0 +1,2 @@
+# A local function named like a top-level function of its component is refused.
+load_exception_contains=Local function f is already declared.

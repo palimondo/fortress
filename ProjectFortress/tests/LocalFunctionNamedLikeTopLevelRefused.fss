@@ -1,0 +1,15 @@
+component LocalFunctionNamedLikeTopLevelRefused
+export Executable
+
+(* A local function named like a top-level function of its component is a static error: the two reaches overlap in the block, and a local function neither shadows nor overloads a top-level one (Specification/basic/declarations.tex, section "Reach and Scope of Declarations"; basic/functions.tex, section "Local Function Declarations"). *)
+
+f(x: Any): String = "top-level f(x: Any)"
+
+run(): () = do
+    f(x: ZZ32): String = "local f(x: ZZ32)"
+    a: ZZ32 = 3
+    println(f(a))
+    println(f("s"))
+  end
+
+end
