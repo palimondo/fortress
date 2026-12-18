@@ -13,7 +13,7 @@
 
 ## Running
 
-- **The raise-to-69 probe**, an Opus Agent-tool worker at `xhigh`, since 23:1x UTC 12-17, at his question whether the tree works at class-file version 69 before batch 42: the frames fix (`perf-probes/frames-probe/a-current-class.patch`) plus version 69, in a scratch worktree seeded from `fortress-base42`; every gate track, the atomic runs, microGPT compiled, the verifier's log; failures at 69 also tried at 51. Report `perf-probes/frames-probe/raise-69/REPORT.md` with `raise-69.patch`; estimate 0.5M to 1.5M tokens. A compaction leaves it running; the quota can cut it off (what it pushed survives). When it ends: give him its result, then put review-queue item 670 again with it (the ask stands below).
+- **The raise-to-69 probe, round 3**, the same Opus Agent-tool worker (`a011dbfae3f2f489f`), resumed at 00:0x UTC 12-18 at his word ("This looks smart. Let that probe reverify that"): way (ii) for the numeral places (the final field written only in `<clinit>`, a non-final field for an early read), at version 69 on the frames fix; `testFast`'s compiled tracks, the atomic runs, microGPT compiled. Rounds 1 and 2 ended at `e62e9734af` (236K tokens); report `perf-probes/frames-probe/raise-69/REPORT.md`, section "Round 3: way (ii)", patch `raise-69-ii.patch`; estimate 150K to 400K tokens. When it ends: tell him its result in one line; item 670 is put (00:0x UTC 12-18), his answer pending.
 
 ## Asks waiting on him, in order
 
