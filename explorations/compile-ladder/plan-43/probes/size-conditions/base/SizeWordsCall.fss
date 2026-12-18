@@ -2,7 +2,7 @@
 component SizeWordsCall
 export Executable
 
-value object Word[\nat b\](bits: ZZ32) where { b <= 4 }
+value object Word[\nat b\](bits: ZZ32) where { b < 5 }
   coerce[\nat c\](x: Word[\c\]) where { c < b } = Word[\b\](x.bits)
   width(): ZZ32 = 2^b
 end

@@ -3,10 +3,12 @@ component SizeWordsBytes
 export Executable
 
 object Bytes[\nat k\](n: ZZ32) end
+object Octet(n: ZZ32) end
 
 value object Word[\nat b\](bits: ZZ32) where { b <= 4 }
   coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) where { v < 2^(2^b) } = Word[\b\](v)
   coerce[\nat k\](x: Bytes[\k\]) where { 2^b = 8 DOT k } = Word[\b\](x.n)
+  coerce(x: Octet) where { b >= 3 } = Word[\b\](x.n)
   lowHalf(): Word[\b-1\] where { b > 0 } = Word[\b-1\](bits MOD (2^(2^(b-1))))
   width(): ZZ32 = 2^b
 end

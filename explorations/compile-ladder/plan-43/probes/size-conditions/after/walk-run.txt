@@ -1,0 +1,87 @@
+===== SizeWords walk
+PASS
+exit=0
+===== SizeWordsBound walk
+com.sun.fortress.exceptions.ProgramError: TREE/tmp/probe/after/SizeWordsBound.fss:17:3-15:
+RHS expression type ZZ32 is not assignable to LHS type Word[\3\]
+Context:
+TREE/tmp/probe/after/SizeWordsBound.fss:17:3-15:
+TREE/tmp/probe/after/SizeWordsBound.fss:17:3-15:
+toplevel:
+
+Turn on "-debug interpreter" for Java-level stack trace.
+java.lang.Throwable
+exit=1
+===== SizeWordsBytes walk
+com.sun.fortress.exceptions.ProgramError: TREE/tmp/probe/after/SizeWordsBytes.fss:17:3-15:
+RHS expression type Bytes[\1\] is not assignable to LHS type Word[\4\]
+Context:
+TREE/tmp/probe/after/SizeWordsBytes.fss:17:3-15:
+TREE/tmp/probe/after/SizeWordsBytes.fss:17:3-15:
+toplevel:
+
+Turn on "-debug interpreter" for Java-level stack trace.
+java.lang.Throwable
+exit=1
+===== SizeWordsCallFn walk
+com.sun.fortress.exceptions.ProgramError: TREE/tmp/probe/after/SizeWordsCallFn.fss:15:1-64:
+Function halfWidth is not applicable: its where clause requires 1 > 1.
+Context:
+TREE/tmp/probe/after/SizeWordsCallFn.fss:15:1-64:
+TREE/tmp/probe/after/SizeWordsCallFn.fss:18:11-23:
+toplevel:
+
+Turn on "-debug interpreter" for Java-level stack trace.
+java.lang.Throwable
+exit=1
+===== SizeWordsEquation walk
+com.sun.fortress.exceptions.ProgramError: TREE/tmp/probe/after/SizeWordsEquation.fss:17:3-15:
+RHS expression type Bytes[\2\] is not assignable to LHS type Word[\4\]
+Context:
+TREE/tmp/probe/after/SizeWordsEquation.fss:17:3-15:
+TREE/tmp/probe/after/SizeWordsEquation.fss:17:3-15:
+toplevel:
+
+Turn on "-debug interpreter" for Java-level stack trace.
+java.lang.Throwable
+exit=1
+===== SizeWordsLowZero walk
+com.sun.fortress.exceptions.ProgramError: TREE/tmp/probe/after/SizeWordsLowZero.fss:12:3-78:
+Method lowHalf is not applicable: its where clause requires 0 > 0.
+Context:
+TREE/tmp/probe/after/SizeWordsLowZero.fss:12:3-78:
+TREE/tmp/probe/after/SizeWordsLowZero.fss:18:7-16:
+toplevel:
+
+Turn on "-debug interpreter" for Java-level stack trace.
+java.lang.Throwable
+exit=1
+===== SizeWordsNine walk
+com.sun.fortress.exceptions.ProgramError: TREE/tmp/probe/after/SizeWordsNine.fss:8:1-14:2:
+Word[\9\] does not meet the where clause of Word: 9 <= 4.
+Context:
+TREE/tmp/probe/after/SizeWordsNine.fss:8:1-14:2:
+toplevel:
+
+Turn on "-debug interpreter" for Java-level stack trace.
+java.lang.Throwable
+exit=1
+===== SizeWordsOctet walk
+com.sun.fortress.exceptions.ProgramError: TREE/tmp/probe/after/SizeWordsOctet.fss:17:3-15:
+RHS expression type Octet is not assignable to LHS type Word[\2\]
+Context:
+TREE/tmp/probe/after/SizeWordsOctet.fss:17:3-15:
+TREE/tmp/probe/after/SizeWordsOctet.fss:17:3-15:
+toplevel:
+
+Turn on "-debug interpreter" for Java-level stack trace.
+java.lang.Throwable
+exit=1
+===== SizeWordsOpen walk
+3
+REACHED: lowOfAny at k = 2 ran
+exit=0
+===== SizeWordsZero walk
+1
+REACHED: the one-bit word made
+exit=0

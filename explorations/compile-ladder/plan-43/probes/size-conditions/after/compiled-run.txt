@@ -1,0 +1,55 @@
+===== SizeWords compile
+exit=0
+===== SizeWords run
+PASS
+exit=0
+===== SizeWordsBound compile
+TREE/tmp/probe/after/SizeWordsBound.fss:17:18-19:
+    The numeral 256 does not meet the where clause of the coercion to Word.
+File SizeWordsBound.fss has 1 error.
+exit=255
+===== SizeWordsBytes compile
+TREE/tmp/probe/after/SizeWordsBytes.fss:17:18-29:
+    Right-hand side has type Bytes[\1\], but declared type is Word[\4\].
+File SizeWordsBytes.fss has 1 error.
+exit=255
+===== SizeWordsCallFn compile
+TREE/tmp/probe/after/SizeWordsCallFn.fss:18:11-22:
+    Could not check call to function halfWidth
+    - [\1\]Word[\k\]->ZZ32 is not applicable: its where clause requires 1 > 1.
+File SizeWordsCallFn.fss has 1 error.
+exit=255
+===== SizeWordsEquation compile
+exit=0
+===== SizeWordsEquation run
+PASS
+exit=0
+===== SizeWordsLowZero compile
+TREE/tmp/probe/after/SizeWordsLowZero.fss:18:7-16:
+    Could not check method invocation Word[\0\].lowHalf
+    - ()->Word[\0-1\] is not applicable: its where clause requires 0 > 0.
+File SizeWordsLowZero.fss has 1 error.
+exit=255
+===== SizeWordsNine compile
+TREE/tmp/probe/after/SizeWordsNine.fss:17:7-17:
+    Ill-formed type: Word[\9\]
+    Word[\9\] does not meet the where clause of Word: 9 <= 4.
+File SizeWordsNine.fss has 1 error.
+exit=255
+===== SizeWordsOctet compile
+TREE/tmp/probe/after/SizeWordsOctet.fss:17:18-24:
+    Right-hand side has type Octet, but declared type is Word[\2\].
+File SizeWordsOctet.fss has 1 error.
+exit=255
+===== SizeWordsOpen compile
+TREE/tmp/probe/after/SizeWordsOpen.fss:15:48-57:
+    Could not check method invocation Word[\k\].lowHalf
+    - ()->Word[\k-1\] is not applicable: its where clause requires k > 0, which nothing here states.
+File SizeWordsOpen.fss has 1 error.
+exit=255
+===== SizeWordsZero compile
+exit=0
+===== SizeWordsZero run
+1
+REACHED: the one-bit word made
+exit=0

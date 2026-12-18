@@ -1,0 +1,14 @@
+===== SizeWords walk
+nullTREE/tmp/probe/base/SizeWords.fss:5:53:
+    Syntax Error
+Turn on "-debug interpreter" for Java-level stack trace.
+java.lang.Throwable
+exit=1
+===== SizeWords compile
+TREE/tmp/probe/base/SizeWords.fss:5:53:
+    Syntax Error
+File SizeWords.fss has 1 error.
+exit=255
+===== SizeWordsBound walk
+nullTREE/tmp/probe/base/SizeWordsBound.fss:5:53:
+    Syntax Error

@@ -2,7 +2,7 @@
 component SizeWordsNine
 export Executable
 
-value object Word[\nat b\](bits: ZZ32) where { b <= 4 }
+value object Word[\nat b\](bits: ZZ32) where { b < 5 }
   width(): ZZ32 = 2^b
 end
 
