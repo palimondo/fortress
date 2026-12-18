@@ -1,0 +1,21 @@
+(* skeptic F probe: the type of an if whose branches are a ZZ32 value and a float numeral *)
+component SkIfJoinProbe
+export Executable
+
+kind(a: Any): String = typecase a of
+    ZZ32 => "ZZ32"
+    RR64 => "RR64"
+    else => "other"
+  end
+
+run(): () = do
+  var k: ZZ32 := 3
+  var b: Boolean := true
+  u = if b then k else 2.5 end
+  t: Any = if b then k else 2.5 end
+  println("untyped binding: " || kind(u))
+  println("binding at Any: " || kind(t))
+  println("argument at Any: " || kind(if b then k else 2.5 end))
+end
+
+end
