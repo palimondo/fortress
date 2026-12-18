@@ -18,6 +18,10 @@
 # dropped and REC, SPEC and SRC spelled out as section 1's opening paragraph gives them, each with the record's reason,
 # its backticks dropped and its first letter capitalized but where it opens with a code name; a check is marked on its
 # entry.
+# Changed before run 1's launch, after the finish-ups and the composition check (the record's section 9, "Before the
+# launch: the composition check on the finished patches"): the frames probe's key REPORT.md#Commands matched two places
+# once the finish-up wrote its own "Commands", so F holds it as two keys of one row each, #Commands@OneLibraryComponents
+# and #Commands@jars, and K1 as #Commands@jars; Z holds the binary-word link probe's DR-1, for the guard that it takes.
 # KEY_FIXES: a key of the record that this file holds in another form, each with the reason; check42.js reads the
 # record's key through it. None in this record.
 # lists(ids) gives the lists of the rungs ids; LISTS and REASONS are lists(IDS).
@@ -86,6 +90,7 @@ Z_BRIEFING = [
   ('doc:explorations/compile-ladder/plan-43/probes/size-conditions/REPORT.md#What was built', 'The patch, part by part, and its sites.', CHECK),
   ('doc:explorations/compile-ladder/plan-43/probes/size-conditions/REPORT.md#The gated tests', 'The tests, seen red on the base and green on the patch.'),
   ('doc:explorations/compile-ladder/plan-43/probes/size-conditions/REPORT.md#Not built', "What the patch leaves: the specification's text among it.", CHECK),
+  ('doc:explorations/compile-ladder/plan-43/probes/binary-word-link/REPORT.md#Defects, as draft rows@DR-1', 'The walk crash at load that the patch brings in, and the guard that fixes it.', CHECK),
   (DRIFT_SECTION, 'The decision sites that your skeptic names, and where to look in your rung.', CHECK),
   (FORKS_SECTION, 'The defaults you build.', CHECK),
 ]
@@ -101,7 +106,8 @@ F_BRIEFING = [
   ('F-539', 'Every class loads at 69 once the numeral places change.'),
   ('doc:explorations/perf-probes/frames-probe/REPORT.md#The patch, finished', 'The finished patch: what it holds, ran and leaves to the rung.', CHECK),
   ('doc:explorations/perf-probes/frames-probe/raise-69/REPORT.md#7. Round 3: way (ii)', 'Way (ii), its change and its runs at 69.', CHECK),
-  ('doc:explorations/perf-probes/frames-probe/REPORT.md#Commands', "The cold compile and the comparison of two trees' jars."),
+  ('doc:explorations/perf-probes/frames-probe/REPORT.md#Commands@OneLibraryComponents', 'The cold compile of the one library into a private caches folder.'),
+  ('doc:explorations/perf-probes/frames-probe/REPORT.md#Commands@jars', "The comparison of two trees' jars."),
   (DRIFT_SECTION, 'The decision sites that your skeptic names, and where to look in your rung.', CHECK),
   (FORKS_SECTION, 'The defaults you build.', CHECK),
 ]
@@ -182,7 +188,7 @@ K1_BRIEFING = [
   ('doc:explorations/reviews/compiler-architecture-review-2026-12-14.md#4.1 Needed: they block or de-risk named representation rungs', "K1's content, roles and placement."),
   ('doc:explorations/representation-design/01-table-and-codegen.md#4.1 Entries, and the flatten function', 'The flatten that the new function becomes.'),
   ('doc:explorations/representation-design/01-table-and-codegen.md#2.5 Where the table lives, and who reads it', "The run-time core's rule, no class of the checker."),
-  ('doc:explorations/perf-probes/frames-probe/REPORT.md#Commands', "A comparison of two trees' jars replaces the trees' paths first.", CHECK),
+  ('doc:explorations/perf-probes/frames-probe/REPORT.md#Commands@jars', "A comparison of two trees' jars replaces the trees' paths first.", CHECK),
   ('code:' + SRC + 'compiler/NamingCzar.java#    public static String jvmMethodDesc(com.sun.fortress.nodes.Type type,', 'The clone that folds into jvmTypeDesc.'),
   ('code:' + SRC + 'runtimeSystem/InstantiationMap.java#    public String getFieldDesc(String s, boolean flattening_tuples) {', "The loader's flag, one of the six places."),
   (REC + 'The rulings on tests written first, and the principles held for his review', 'No test first for a consolidation, a rename or a move, and the principles held for his review.', CHECK),
