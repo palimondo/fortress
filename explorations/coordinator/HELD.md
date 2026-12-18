@@ -4,6 +4,8 @@
 
 ## Held in chat (2026-12-18)
 
+- 01:2x **His point while reading, on the low-bits question: `narrow` and `widen` were decided in the move to the flat number types; are the integers binary words now, or could every number also be declared one?** Is there a link that the specification names between a number, its representation and a binary word? `narrow` does what `lowHalf` does only if that link exists; maybe the revival must create it. His words: "is there any connection between number, its representation, and the binary word that the specification would name? ... Maybe we need to create it."
+
 - 00:1x **For analysis, beside 00:34 on 12-16: the coordinator's brief to a Sonnet scout narrated how to parse the transcript (the JSON lines, which messages to skip, python3, filters by keyword and time), the method the scout already knows, so the delegation saved nothing.** His words: "You don't need to micromanage Sonnet on how to dig stuff from the transcript. It knows it. You just wasted a ton of tokens on the job. It is as if you were narrating your own process. That you would execute yourself, but just gave the task to Sonnet. The whole point of delegating here is lost." The skill already holds the rule (`references/delegating.md`, "What a brief holds": the problem, and an order or steps only where they matter); a failure to follow it, not a new rule. The coordinator's reading, not his words: a scout's brief is the question, the window and where to look, in a few lines.
 
 ## Held in chat (2026-12-16)
