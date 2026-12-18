@@ -245,6 +245,328 @@ index 95e1e98c20..1e83b153e2 100644
                          /**
                           * named functional in functional applications
                           */
+diff --git a/ProjectFortress/compiler_tests/CompoundAssignFieldIntersection.fss b/ProjectFortress/compiler_tests/CompoundAssignFieldIntersection.fss
+new file mode 100644
+index 0000000000..44205dedd0
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/CompoundAssignFieldIntersection.fss
+@@ -0,0 +1,31 @@
++(* A compound assignment to a field reads the field by its getter and writes it by its setter on a receiver whose type is an intersection: a typecase binder, and a type parameter of two bounds; expressions/assignments.tex, section "Assignments". *)
++component CompoundAssignFieldIntersection
++export Executable
++
++trait Counter
++  getter n(): ZZ32
++  setter n(k: ZZ32): ()
++end
++trait Named
++  getter name(): String
++end
++object Cell(var n: ZZ32) extends { Counter, Named }
++  getter name(): String = "cell"
++end
++
++bump[\T extends { Named, Counter }\](x: T): () = x.n += 1
++bumpBinder(c: Named): () = typecase c of
++    c': Counter => c'.n += 10
++    else => ()
++  end
++
++run(): () = do
++  c = Cell(1)
++  bump(c)
++  assert(c.n, 2, "compound assignment through { Named, Counter }")
++  bumpBinder(c)
++  assert(c.n, 12, "compound assignment on a binder of Named and Counter")
++  println("PASS")
++end
++
++end
+diff --git a/ProjectFortress/compiler_tests/CompoundAssignFieldIntersection.test b/ProjectFortress/compiler_tests/CompoundAssignFieldIntersection.test
+new file mode 100644
+index 0000000000..e169d24d9e
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/CompoundAssignFieldIntersection.test
+@@ -0,0 +1,4 @@
++tests=CompoundAssignFieldIntersection
++link
++run
++run_out_contains=PASS
+diff --git a/ProjectFortress/compiler_tests/GetterReadMostSpecific.fss b/ProjectFortress/compiler_tests/GetterReadMostSpecific.fss
+new file mode 100644
+index 0000000000..7afa827f1a
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/GetterReadMostSpecific.fss
+@@ -0,0 +1,55 @@
++(* A getter read takes the most specific getter: through a type parameter whose bounds are a trait and a trait below it that declares the getter again, in either order, and on self in a self-typed trait that redeclares its supertrait's getters; overloading.tex, section "Overloading Resolution". *)
++component GetterReadMostSpecific
++export Executable
++
++trait Animal
++  getter name(): String
++end
++object Dog extends Animal
++  getter name(): String = "dog"
++end
++object Cat extends Animal
++  getter name(): String = "cat"
++end
++
++trait A
++  getter v(): Animal
++end
++trait Sub extends A
++  getter v(): Dog
++end
++object S() extends Sub
++  getter v(): Dog = Dog
++end
++
++readASub[\T extends { A, Sub }\](x: T): Dog = x.v
++readSubA[\T extends { Sub, A }\](x: T): Dog = x.v
++
++trait AGx[\T extends AGx[\T\]\]
++  abstract getter zero(): T
++end
++trait MRx[\T extends MRx[\T\]\] extends AGx[\T\]
++  abstract getter one(): T
++end
++trait Ix[\I extends Ix[\I\]\] extends MRx[\I\]
++  abstract getter zero(): I
++  abstract getter one(): I
++  getter title(): String
++  pick(self): I = self.one
++  pick0(self): I = self.zero
++end
++object Two extends Ix[\Two\]
++  getter zero(): Two = Two
++  getter one(): Two = Two
++  getter title(): String = "two"
++end
++
++run(): () = do
++  assert(readASub(S()).name, "dog", "read through { A, Sub }")
++  assert(readSubA(S()).name, "dog", "read through { Sub, A }")
++  assert(pick(Two).title, "two", "self-typed one on self")
++  assert(pick0(Two).title, "two", "self-typed zero on self")
++  println("PASS")
++end
++
++end
+diff --git a/ProjectFortress/compiler_tests/GetterReadMostSpecific.test b/ProjectFortress/compiler_tests/GetterReadMostSpecific.test
+new file mode 100644
+index 0000000000..7b63da8e13
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/GetterReadMostSpecific.test
+@@ -0,0 +1,4 @@
++tests=GetterReadMostSpecific
++link
++run
++run_out_contains=PASS
+diff --git a/ProjectFortress/compiler_tests/SetterTwoBoundsOneApplies.fss b/ProjectFortress/compiler_tests/SetterTwoBoundsOneApplies.fss
+new file mode 100644
+index 0000000000..06fb99603d
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/SetterTwoBoundsOneApplies.fss
+@@ -0,0 +1,59 @@
++(* A setter assignment takes the setter that applies to its right-hand side, the most specific at run time, as the same call written as a dotted method does: through a type parameter of two bounds in either order, and on a receiver of an object or trait type; traits.tex, section "Method Declarations", and overloading.tex, section "Overloading Resolution". *)
++component SetterTwoBoundsOneApplies
++export Executable
++
++trait Animal end
++object Dog extends Animal end
++object Cat extends Animal end
++
++trait Noter
++  note(s: String): ()
++end
++trait A extends Noter
++  getter v(): Dog = Dog
++  setter v(d: Dog): () = note("A dog")
++  s(d: Dog): () = note("A dog")
++end
++trait B extends Noter
++  getter v(): Animal = Cat
++  setter v(a: Animal): () = note("B animal")
++  s(a: Animal): () = note("B animal")
++end
++object Both() extends { A, B }
++  var last: String = ""
++  getter v(): Dog = Dog
++  setter v(d: Dog): () = note("Both dog")
++  note(t: String): () = last := t
++  s(d: Dog): () = note("Both dog")
++end
++
++setAB[\T extends { A, B }\](x: T, an: Animal): () = x.v := an
++setBA[\T extends { B, A }\](x: T, an: Animal): () = x.v := an
++callAB[\T extends { A, B }\](x: T, an: Animal): () = x.s(an)
++callBA[\T extends { B, A }\](x: T, an: Animal): () = x.s(an)
++setOnB(b: B, an: Animal): () = b.v := an
++
++run(): () = do
++  o = Both()
++  setAB(o, Cat)
++  assert(o.last, "B animal", "setter through { A, B }, a Cat")
++  o.last := ""
++  setBA(o, Cat)
++  assert(o.last, "B animal", "setter through { B, A }, a Cat")
++  setAB(o, Dog)
++  assert(o.last, "Both dog", "setter through { A, B }, a Dog")
++  o.last := ""
++  setBA(o, Dog)
++  assert(o.last, "Both dog", "setter through { B, A }, a Dog")
++  callAB(o, Cat)
++  assert(o.last, "B animal", "method through { A, B }, a Cat")
++  callBA(o, Dog)
++  assert(o.last, "Both dog", "method through { B, A }, a Dog")
++  o.v := Cat
++  assert(o.last, "B animal", "setter on the object, a Cat")
++  setOnB(o, Dog)
++  assert(o.last, "Both dog", "setter on a trait receiver, a Dog")
++  println("PASS")
++end
++
++end
+diff --git a/ProjectFortress/compiler_tests/SetterTwoBoundsOneApplies.test b/ProjectFortress/compiler_tests/SetterTwoBoundsOneApplies.test
+new file mode 100644
+index 0000000000..91acb6019c
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/SetterTwoBoundsOneApplies.test
+@@ -0,0 +1,4 @@
++tests=SetterTwoBoundsOneApplies
++link
++run
++run_out_contains=PASS
+diff --git a/ProjectFortress/compiler_tests/XXX6at.test b/ProjectFortress/compiler_tests/XXX6at.test
+index 8eb902fcb2..2db6cdfea1 100644
+--- a/ProjectFortress/compiler_tests/XXX6at.test
++++ b/ProjectFortress/compiler_tests/XXX6at.test
+@@ -25,10 +25,11 @@ ${STATIC_TESTS_DIR}/Compiled6.at.fss:25:5-12:\n\
+ ${STATIC_TESTS_DIR}/Compiled6.at.fss:26:5-21:\n\
+ \ O has no setter called bar\n\
+ ${STATIC_TESTS_DIR}/Compiled6.at.fss:29:5-49:\n\
++\ Could not check assignment to field O.s\n\
++\ - String->() is not applicable to an argument of type NaturalNumeral[\\1,10,3\\].\n\
++${STATIC_TESTS_DIR}/Compiled6.at.fss:29:5-49:\n\
+ \ Could not check method invocation O._[_]:=\n\
+ \ - (String, ZZ32)->() is not applicable to an argument of type (NaturalNumeral[\\1,10,4\\], ZZ32).\n\
+-${STATIC_TESTS_DIR}/Compiled6.at.fss:29:47:\n\
+-\ Could not assign an expression of type NaturalNumeral[\\1,10,3\\] to field O.s of type String.\n\
+ ${STATIC_TESTS_DIR}/Compiled6.at.fss:33:5-21:\n\
+ \ Could not check call to operator ||\n\
+ \ - (String, Object)->String is not applicable to an argument of type ((String, String), (NaturalNumeral[\\1,10,1\\], NaturalNumeral[\\1,10,2\\])).\n\
+diff --git a/ProjectFortress/compiler_tests/XXXGetterBoundOrderChecker.fss b/ProjectFortress/compiler_tests/XXXGetterBoundOrderChecker.fss
+deleted file mode 100644
+index f3c5a3abc6..0000000000
+--- a/ProjectFortress/compiler_tests/XXXGetterBoundOrderChecker.fss
++++ /dev/null
+@@ -1,16 +0,0 @@
+-(* The type of a field read on a value whose bound has the field's getters at unrelated self types does not depend on the order in which the bound lists them; expressions/field-access.tex, section "Dotted Field Accesses". *)
+-component XXXGetterBoundOrderChecker
+-export Executable
+-
+-trait A
+-  fld: ZZ32
+-end
+-trait B
+-  fld: String
+-end
+-readAB[\X extends { A, B }\](x: X): ZZ32 = x.fld
+-readBA[\X extends { B, A }\](x: X): ZZ32 = x.fld
+-
+-run(): () = println("PASS")
+-
+-end
+diff --git a/ProjectFortress/compiler_tests/XXXGetterBoundOrderChecker.test b/ProjectFortress/compiler_tests/XXXGetterBoundOrderChecker.test
+deleted file mode 100644
+index 6e94c809a9..0000000000
+--- a/ProjectFortress/compiler_tests/XXXGetterBoundOrderChecker.test
++++ /dev/null
+@@ -1,3 +0,0 @@
+-tests=XXXGetterBoundOrderChecker
+-compile
+-compile_err_contains=File XXXGetterBoundOrderChecker.fss has 1 error.
+diff --git a/ProjectFortress/compiler_tests/XXXGetterSetterMeetRuleInherited.fss b/ProjectFortress/compiler_tests/XXXGetterSetterMeetRuleInherited.fss
+new file mode 100644
+index 0000000000..ca55eaaa6c
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/XXXGetterSetterMeetRuleInherited.fss
+@@ -0,0 +1,28 @@
++(* A type that inherits two getters, or two setters, of one name from unrelated traits must declare one at their meet, as for any dotted method; overloading.tex, section "Meet Rule". *)
++component XXXGetterSetterMeetRuleInherited
++export Executable
++
++trait Animal end
++object Dog extends Animal end
++
++trait A
++  getter v(): Dog
++  setter v(d: Dog): ()
++end
++trait B
++  getter v(): Animal
++  setter v(a: Animal): ()
++end
++trait BothG extends { A, B } end
++
++trait Shape
++  getter side(): String = "shape side"
++end
++trait Marked
++  getter side(): ZZ32 = 7
++end
++object BothShape extends { Shape, Marked } end
++
++run(): () = println("PASS")
++
++end
+diff --git a/ProjectFortress/compiler_tests/XXXGetterSetterMeetRuleInherited.test b/ProjectFortress/compiler_tests/XXXGetterSetterMeetRuleInherited.test
+new file mode 100644
+index 0000000000..066fc002ad
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/XXXGetterSetterMeetRuleInherited.test
+@@ -0,0 +1,4 @@
++tests=XXXGetterSetterMeetRuleInherited
++compile
++compile_err_contains=File XXXGetterSetterMeetRuleInherited.fss has 3 errors.
++compile_err_WIcontains=Invalid overloading of side in object BothShape
+diff --git a/ProjectFortress/compiler_tests/XXXTwoBoundsMemberAmbiguousChecker.fss b/ProjectFortress/compiler_tests/XXXTwoBoundsMemberAmbiguousChecker.fss
+new file mode 100644
+index 0000000000..a16573d95c
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/XXXTwoBoundsMemberAmbiguousChecker.fss
+@@ -0,0 +1,20 @@
++(* A member read through a type parameter whose two bounds each give it, neither more specific, is an ambiguous call in either order of the bounds, as a getter read and as a method call; overloading.tex, section "Overloading Resolution", and expressions/field-access.tex, section "Dotted Field Accesses". *)
++component XXXTwoBoundsMemberAmbiguousChecker
++export Executable
++
++trait A
++  fld: ZZ32
++  m(): ZZ32
++end
++trait B
++  fld: String
++  m(): String
++end
++readAB[\X extends { A, B }\](x: X): ZZ32 = x.fld
++readBA[\X extends { B, A }\](x: X): ZZ32 = x.fld
++callAB[\X extends { A, B }\](x: X): ZZ32 = x.m()
++callBA[\X extends { B, A }\](x: X): ZZ32 = x.m()
++
++run(): () = println("PASS")
++
++end
+diff --git a/ProjectFortress/compiler_tests/XXXTwoBoundsMemberAmbiguousChecker.test b/ProjectFortress/compiler_tests/XXXTwoBoundsMemberAmbiguousChecker.test
+new file mode 100644
+index 0000000000..abbdfea10c
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/XXXTwoBoundsMemberAmbiguousChecker.test
+@@ -0,0 +1,4 @@
++tests=XXXTwoBoundsMemberAmbiguousChecker
++compile
++compile_err_contains=File XXXTwoBoundsMemberAmbiguousChecker.fss has 4 errors.
++compile_err_WIcontains=Ambiguous getter read X.fld
 diff --git a/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java b/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
 index d247ec00b3..27b4f1e5d4 100644
 --- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
@@ -1828,3 +2150,166 @@ index af4b21d82b..88ed7b391a 100644
          StringBuilder s = new StringBuilder();
  
          s.append(obj_result).append(".").append(field_result);
+diff --git a/ProjectFortress/tests/CompoundAssignFieldIntersectionWalk.fss b/ProjectFortress/tests/CompoundAssignFieldIntersectionWalk.fss
+new file mode 100644
+index 0000000000..933d7a0d45
+--- /dev/null
++++ b/ProjectFortress/tests/CompoundAssignFieldIntersectionWalk.fss
+@@ -0,0 +1,31 @@
++(* A compound assignment to a field reads the field by its getter and writes it by its setter on a receiver whose type is an intersection: a typecase binder, and a type parameter of two bounds; expressions/assignments.tex, section "Assignments". *)
++component CompoundAssignFieldIntersectionWalk
++export Executable
++
++trait Counter
++  getter n(): ZZ32
++  setter n(k: ZZ32): ()
++end
++trait Named
++  getter name(): String
++end
++object Cell(var n: ZZ32) extends { Counter, Named }
++  getter name(): String = "cell"
++end
++
++bump[\T extends { Named, Counter }\](x: T): () = x.n += 1
++bumpBinder(c: Named): () = typecase c of
++    c': Counter => c'.n += 10
++    else => ()
++  end
++
++run(): () = do
++  c = Cell(1)
++  bump(c)
++  assert(c.n, 2, "compound assignment through { Named, Counter }")
++  bumpBinder(c)
++  assert(c.n, 12, "compound assignment on a binder of Named and Counter")
++  println("PASS")
++end
++
++end
+diff --git a/ProjectFortress/tests/GetterReadMostSpecificWalk.fss b/ProjectFortress/tests/GetterReadMostSpecificWalk.fss
+new file mode 100644
+index 0000000000..7847bfaa6e
+--- /dev/null
++++ b/ProjectFortress/tests/GetterReadMostSpecificWalk.fss
+@@ -0,0 +1,55 @@
++(* A getter read takes the most specific getter: through a type parameter whose bounds are a trait and a trait below it that declares the getter again, in either order, and on self in a self-typed trait that redeclares its supertrait's getters; overloading.tex, section "Overloading Resolution". *)
++component GetterReadMostSpecificWalk
++export Executable
++
++trait Animal
++  getter name(): String
++end
++object Dog extends Animal
++  getter name(): String = "dog"
++end
++object Cat extends Animal
++  getter name(): String = "cat"
++end
++
++trait A
++  getter v(): Animal
++end
++trait Sub extends A
++  getter v(): Dog
++end
++object S() extends Sub
++  getter v(): Dog = Dog
++end
++
++readASub[\T extends { A, Sub }\](x: T): Dog = x.v
++readSubA[\T extends { Sub, A }\](x: T): Dog = x.v
++
++trait AGx[\T extends AGx[\T\]\]
++  abstract getter zero(): T
++end
++trait MRx[\T extends MRx[\T\]\] extends AGx[\T\]
++  abstract getter one(): T
++end
++trait Ix[\I extends Ix[\I\]\] extends MRx[\I\]
++  abstract getter zero(): I
++  abstract getter one(): I
++  getter title(): String
++  pick(self): I = self.one
++  pick0(self): I = self.zero
++end
++object Two extends Ix[\Two\]
++  getter zero(): Two = Two
++  getter one(): Two = Two
++  getter title(): String = "two"
++end
++
++run(): () = do
++  assert(readASub(S()).name, "dog", "read through { A, Sub }")
++  assert(readSubA(S()).name, "dog", "read through { Sub, A }")
++  assert(pick(Two).title, "two", "self-typed one on self")
++  assert(pick0(Two).title, "two", "self-typed zero on self")
++  println("PASS")
++end
++
++end
+diff --git a/ProjectFortress/tests/SetterTwoBoundsOneAppliesWalk.fss b/ProjectFortress/tests/SetterTwoBoundsOneAppliesWalk.fss
+new file mode 100644
+index 0000000000..568ade60d6
+--- /dev/null
++++ b/ProjectFortress/tests/SetterTwoBoundsOneAppliesWalk.fss
+@@ -0,0 +1,59 @@
++(* A setter assignment takes the setter that applies to its right-hand side, the most specific at run time, as the same call written as a dotted method does: through a type parameter of two bounds in either order, and on a receiver of an object or trait type; traits.tex, section "Method Declarations", and overloading.tex, section "Overloading Resolution". *)
++component SetterTwoBoundsOneAppliesWalk
++export Executable
++
++trait Animal end
++object Dog extends Animal end
++object Cat extends Animal end
++
++trait Noter
++  note(s: String): ()
++end
++trait A extends Noter
++  getter v(): Dog = Dog
++  setter v(d: Dog): () = note("A dog")
++  s(d: Dog): () = note("A dog")
++end
++trait B extends Noter
++  getter v(): Animal = Cat
++  setter v(a: Animal): () = note("B animal")
++  s(a: Animal): () = note("B animal")
++end
++object Both() extends { A, B }
++  var last: String = ""
++  getter v(): Dog = Dog
++  setter v(d: Dog): () = note("Both dog")
++  note(t: String): () = last := t
++  s(d: Dog): () = note("Both dog")
++end
++
++setAB[\T extends { A, B }\](x: T, an: Animal): () = x.v := an
++setBA[\T extends { B, A }\](x: T, an: Animal): () = x.v := an
++callAB[\T extends { A, B }\](x: T, an: Animal): () = x.s(an)
++callBA[\T extends { B, A }\](x: T, an: Animal): () = x.s(an)
++setOnB(b: B, an: Animal): () = b.v := an
++
++run(): () = do
++  o = Both()
++  setAB(o, Cat)
++  assert(o.last, "B animal", "setter through { A, B }, a Cat")
++  o.last := ""
++  setBA(o, Cat)
++  assert(o.last, "B animal", "setter through { B, A }, a Cat")
++  setAB(o, Dog)
++  assert(o.last, "Both dog", "setter through { A, B }, a Dog")
++  o.last := ""
++  setBA(o, Dog)
++  assert(o.last, "Both dog", "setter through { B, A }, a Dog")
++  callAB(o, Cat)
++  assert(o.last, "B animal", "method through { A, B }, a Cat")
++  callBA(o, Dog)
++  assert(o.last, "Both dog", "method through { B, A }, a Dog")
++  o.v := Cat
++  assert(o.last, "B animal", "setter on the object, a Cat")
++  setOnB(o, Dog)
++  assert(o.last, "Both dog", "setter on a trait receiver, a Dog")
++  println("PASS")
++end
++
++end

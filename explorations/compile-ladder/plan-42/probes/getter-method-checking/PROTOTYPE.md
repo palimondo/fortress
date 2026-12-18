@@ -293,3 +293,9 @@ No difference beyond the noise.
 - `XXX6at.test`'s one line.
 - The whole tracks, which this probe did not run.
 - `MethodSizeJUTest`, since `Fortress.ast` grew by one field and the generated `Walker` with it; not run here.
+
+## The finish: the rung's tests, the open cases, the whole tracks
+
+The coordinator's fourth follow-up asked to finish the patch, so that rung C only applies it. Built in the scratch worktree `/home/user/fortress-gmfinish`, seeded from `fortress-base42` (`059a990bb5`), branch `gm-finish` (local, not pushed). `prototype.patch` now holds the tests below.
+
+**Status: in progress.** The tests are written, seen failing on the base, and pass on the patch. The whole tracks are not yet run. To resume: seed a worktree from a base build at `059a990bb5`, `git apply prototype.patch`, `ant compileAll`, the library order, then the steps of "Left" below.
