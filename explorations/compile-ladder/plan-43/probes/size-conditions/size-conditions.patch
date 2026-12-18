@@ -1,3 +1,541 @@
+diff --git a/ProjectFortress/compiler_tests/NatArithBeyondRun.fss b/ProjectFortress/compiler_tests/NatArithBeyondRun.fss
+index f92924753a..2e912cfc5d 100644
+--- a/ProjectFortress/compiler_tests/NatArithBeyondRun.fss
++++ b/ProjectFortress/compiler_tests/NatArithBeyondRun.fss
+@@ -1,4 +1,4 @@
+-(* A size computed at instantiation beyond its kind, below 0 for a nat, is made today on the compiled path, where walk refuses it. *)
++(* A size computed at instantiation beyond its kind, below 0 for a nat, is refused where the class loader makes its class, as walk refuses it where it binds it. *)
+ component NatArithBeyondRun
+ export Executable
+ 
+@@ -9,6 +9,7 @@ sz64[\nat k\](b: Box[\k\]): ZZ64 = k
+ prev[\nat k\](): ZZ64 = sz64[\k - 1\](Box[\k - 1\](0))
+ 
+ run(): () = do
++    println("REACHED")
+     println(prev[\0\]())
+     println("PASS")
+   end
+diff --git a/ProjectFortress/compiler_tests/NatArithBeyondRun.test b/ProjectFortress/compiler_tests/NatArithBeyondRun.test
+index f762274aee..a7bdd5725e 100644
+--- a/ProjectFortress/compiler_tests/NatArithBeyondRun.test
++++ b/ProjectFortress/compiler_tests/NatArithBeyondRun.test
+@@ -2,4 +2,7 @@ tests=NatArithBeyondRun
+ compile
+ link
+ run
+-run_out_equals=-1\nPASS\n
++run_exits_nonzero=true
++run_out_contains=REACHED
++run_out_does_not_contain=PASS
++run_err_contains=out of range for a nat parameter
+diff --git a/ProjectFortress/compiler_tests/SizeConditionCoercionRefusedCompiled.fss b/ProjectFortress/compiler_tests/SizeConditionCoercionRefusedCompiled.fss
+new file mode 100644
+index 0000000000..d9ca0e6405
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/SizeConditionCoercionRefusedCompiled.fss
+@@ -0,0 +1,19 @@
++(* A coercion whose condition names the target's size does not apply where it fails: an octet at the 4-bit word. *)
++component SizeConditionCoercionRefusedCompiled
++export Executable
++
++object Octet(n: ZZ32) end
++
++value object Word[\nat b\](bits: ZZ32) where { b <= 4 }
++  coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) where { v < 2^(2^b) } = Word[\b\](v)
++  coerce(x: Octet) where { b >= 3 } = Word[\b\](x.n)
++  lowHalf(): Word[\b-1\] where { b > 0 } = Word[\b-1\](bits MOD (2^(2^(b-1))))
++  width(): ZZ32 = 2^b
++end
++
++run(): () = do
++  small: Word[\2\] = Octet(5)
++  println(small.bits)
++end
++
++end
+diff --git a/ProjectFortress/compiler_tests/SizeConditionComparisonsCompiled.fss b/ProjectFortress/compiler_tests/SizeConditionComparisonsCompiled.fss
+new file mode 100644
+index 0000000000..c34f20cd30
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/SizeConditionComparisonsCompiled.fss
+@@ -0,0 +1,14 @@
++(* The comparisons <= and >= of a where clause parse and hold at their boundaries (concrete-syntax.tex, IntConstraint). *)
++component SizeConditionComparisonsCompiled
++export Executable
++
++atMost4[\nat k\](): ZZ32 where { k <= 4 } = k
++atLeast2[\nat k\](): ZZ32 where { k >= 2 } = k
++
++run(): () = do
++  assert(atMost4[\4\](), 4, "k <= 4 at its boundary")
++  assert(atLeast2[\2\](), 2, "k >= 2 at its boundary")
++  println("PASS")
++end
++
++end
+diff --git a/ProjectFortress/compiler_tests/SizeConditionComparisonsCompiled.test b/ProjectFortress/compiler_tests/SizeConditionComparisonsCompiled.test
+new file mode 100644
+index 0000000000..14c2685379
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/SizeConditionComparisonsCompiled.test
+@@ -0,0 +1,5 @@
++tests=SizeConditionComparisonsCompiled
++compile
++link
++run
++run_out_contains=PASS
+diff --git a/ProjectFortress/compiler_tests/SizeConditionEquationRefusedCompiled.fss b/ProjectFortress/compiler_tests/SizeConditionEquationRefusedCompiled.fss
+new file mode 100644
+index 0000000000..a299938b75
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/SizeConditionEquationRefusedCompiled.fss
+@@ -0,0 +1,21 @@
++(* A coercion whose equation of sizes fails does not apply: one byte at the 16-bit word. *)
++component SizeConditionEquationRefusedCompiled
++export Executable
++
++object Bytes[\nat k\](n: ZZ32) end
++object Octet(n: ZZ32) end
++
++value object Word[\nat b\](bits: ZZ32) where { b <= 4 }
++  coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) where { v < 2^(2^b) } = Word[\b\](v)
++  coerce[\nat k\](x: Bytes[\k\]) where { 2^b = 8 DOT k } = Word[\b\](x.n)
++  coerce(x: Octet) where { b >= 3 } = Word[\b\](x.n)
++  lowHalf(): Word[\b-1\] where { b > 0 } = Word[\b-1\](bits MOD (2^(2^(b-1))))
++  width(): ZZ32 = 2^b
++end
++
++run(): () = do
++  w: Word[\4\] = Bytes[\1\](5)
++  println(w.bits)
++end
++
++end
+diff --git a/ProjectFortress/compiler_tests/SizeConditionFunctionRefusedCompiled.fss b/ProjectFortress/compiler_tests/SizeConditionFunctionRefusedCompiled.fss
+new file mode 100644
+index 0000000000..43b3e5a057
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/SizeConditionFunctionRefusedCompiled.fss
+@@ -0,0 +1,20 @@
++(* A generic function whose condition fails at its static arguments is not applicable: k > 1 at k = 1. *)
++component SizeConditionFunctionRefusedCompiled
++export Executable
++
++object Octet(n: ZZ32) end
++
++value object Word[\nat b\](bits: ZZ32) where { b <= 4 }
++  coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) where { v < 2^(2^b) } = Word[\b\](v)
++  coerce(x: Octet) where { b >= 3 } = Word[\b\](x.n)
++  lowHalf(): Word[\b-1\] where { b > 0 } = Word[\b-1\](bits MOD (2^(2^(b-1))))
++  width(): ZZ32 = 2^b
++end
++
++halfWidth[\nat k\](x: Word[\k\]): ZZ32 where { k > 1 } = 2^(k-1)
++
++run(): () = do
++  println(halfWidth(Word[\1\](1)))
++end
++
++end
+diff --git a/ProjectFortress/compiler_tests/SizeConditionMethodRefusedCompiled.fss b/ProjectFortress/compiler_tests/SizeConditionMethodRefusedCompiled.fss
+new file mode 100644
+index 0000000000..f8ae9aa7ea
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/SizeConditionMethodRefusedCompiled.fss
+@@ -0,0 +1,19 @@
++(* A method whose condition fails at its receiver's size is not applicable: lowHalf of the one-bit word. *)
++component SizeConditionMethodRefusedCompiled
++export Executable
++
++object Octet(n: ZZ32) end
++
++value object Word[\nat b\](bits: ZZ32) where { b <= 4 }
++  coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) where { v < 2^(2^b) } = Word[\b\](v)
++  coerce(x: Octet) where { b >= 3 } = Word[\b\](x.n)
++  lowHalf(): Word[\b-1\] where { b > 0 } = Word[\b-1\](bits MOD (2^(2^(b-1))))
++  width(): ZZ32 = 2^b
++end
++
++run(): () = do
++  low = Word[\0\](1).lowHalf()
++  println(low.bits)
++end
++
++end
+diff --git a/ProjectFortress/compiler_tests/SizeConditionNumeralRefusedCompiled.fss b/ProjectFortress/compiler_tests/SizeConditionNumeralRefusedCompiled.fss
+new file mode 100644
+index 0000000000..7e0cffa144
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/SizeConditionNumeralRefusedCompiled.fss
+@@ -0,0 +1,19 @@
++(* A numeral beyond a coercion's bound that names the type's size is refused: 256 at the 8-bit word. *)
++component SizeConditionNumeralRefusedCompiled
++export Executable
++
++object Octet(n: ZZ32) end
++
++value object Word[\nat b\](bits: ZZ32) where { b <= 4 }
++  coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) where { v < 2^(2^b) } = Word[\b\](v)
++  coerce(x: Octet) where { b >= 3 } = Word[\b\](x.n)
++  lowHalf(): Word[\b-1\] where { b > 0 } = Word[\b-1\](bits MOD (2^(2^(b-1))))
++  width(): ZZ32 = 2^b
++end
++
++run(): () = do
++  big: Word[\3\] = 256
++  println(big.bits)
++end
++
++end
+diff --git a/ProjectFortress/compiler_tests/SizeConditionOpenCallRefusedCompiled.fss b/ProjectFortress/compiler_tests/SizeConditionOpenCallRefusedCompiled.fss
+new file mode 100644
+index 0000000000..736d9b923e
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/SizeConditionOpenCallRefusedCompiled.fss
+@@ -0,0 +1,21 @@
++(* A condition still open at a call, which no where clause around it states, is refused: lowHalf at k. *)
++component SizeConditionOpenCallRefusedCompiled
++export Executable
++
++object Octet(n: ZZ32) end
++
++value object Word[\nat b\](bits: ZZ32) where { b <= 4 }
++  coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) where { v < 2^(2^b) } = Word[\b\](v)
++  coerce(x: Octet) where { b >= 3 } = Word[\b\](x.n)
++  lowHalf(): Word[\b-1\] where { b > 0 } = Word[\b-1\](bits MOD (2^(2^(b-1))))
++  width(): ZZ32 = 2^b
++end
++
++lowOfAny[\nat k\](w: Word[\k\]): Word[\k-1\] = w.lowHalf()
++
++run(): () = do
++  w: Word[\2\] = 3
++  println(lowOfAny(w).bits)
++end
++
++end
+diff --git a/ProjectFortress/compiler_tests/SizeConditionOpenCoercionRefusedCompiled.fss b/ProjectFortress/compiler_tests/SizeConditionOpenCoercionRefusedCompiled.fss
+new file mode 100644
+index 0000000000..0ff0d253ba
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/SizeConditionOpenCoercionRefusedCompiled.fss
+@@ -0,0 +1,23 @@
++(* A coercion's condition still open, which no where clause around it states, is refused: an octet at the word at k. *)
++component SizeConditionOpenCoercionRefusedCompiled
++export Executable
++
++object Octet(n: ZZ32) end
++
++value object Word[\nat b\](bits: ZZ32) where { b <= 4 }
++  coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) where { v < 2^(2^b) } = Word[\b\](v)
++  coerce(x: Octet) where { b >= 3 } = Word[\b\](x.n)
++  lowHalf(): Word[\b-1\] where { b > 0 } = Word[\b-1\](bits MOD (2^(2^(b-1))))
++  width(): ZZ32 = 2^b
++end
++
++widenAny[\nat k\](o: Octet): Word[\k\] = do
++  w: Word[\k\] = o
++  w
++end
++
++run(): () = do
++  println(widenAny[\4\](Octet(9)).bits)
++end
++
++end
+diff --git a/ProjectFortress/compiler_tests/SizeConditionPowerRefusedCompiled.fss b/ProjectFortress/compiler_tests/SizeConditionPowerRefusedCompiled.fss
+new file mode 100644
+index 0000000000..7ea5424938
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/SizeConditionPowerRefusedCompiled.fss
+@@ -0,0 +1,12 @@
++(* A size condition whose power is not computed at numerals, an exponent above 4096, is refused (constant.tex, section "Static Expressions"). *)
++component SizeConditionPowerRefusedCompiled
++export Executable
++
++object Big[\nat b\](x: ZZ32) where { 2^b > 0 } end
++
++run(): () = do
++  big = Big[\5000\](0)
++  println(big.x)
++end
++
++end
+diff --git a/ProjectFortress/compiler_tests/SizeConditionTypeRefusedCompiled.fss b/ProjectFortress/compiler_tests/SizeConditionTypeRefusedCompiled.fss
+new file mode 100644
+index 0000000000..caa469394c
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/SizeConditionTypeRefusedCompiled.fss
+@@ -0,0 +1,19 @@
++(* A type at a size that breaks its own condition is ill-formed: the word at 9 under b <= 4. *)
++component SizeConditionTypeRefusedCompiled
++export Executable
++
++object Octet(n: ZZ32) end
++
++value object Word[\nat b\](bits: ZZ32) where { b <= 4 }
++  coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) where { v < 2^(2^b) } = Word[\b\](v)
++  coerce(x: Octet) where { b >= 3 } = Word[\b\](x.n)
++  lowHalf(): Word[\b-1\] where { b > 0 } = Word[\b-1\](bits MOD (2^(2^(b-1))))
++  width(): ZZ32 = 2^b
++end
++
++run(): () = do
++  nine = Word[\9\](0)
++  println(nine.bits)
++end
++
++end
+diff --git a/ProjectFortress/compiler_tests/SizeConditionsCompiled.fss b/ProjectFortress/compiler_tests/SizeConditionsCompiled.fss
+new file mode 100644
+index 0000000000..f078983dca
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/SizeConditionsCompiled.fss
+@@ -0,0 +1,43 @@
++(* Size conditions are decided where their sizes are numerals: a type's, a method's, a function's and a coercion's (trait-parameters.tex, section "Where Clauses"; constant.tex, section "Static Expressions"). *)
++component SizeConditionsCompiled
++export Executable
++
++object Bytes[\nat k\](n: ZZ32) end
++object Octet(n: ZZ32) end
++
++value object Word[\nat b\](bits: ZZ32) where { b <= 4 }
++  coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) where { v < 2^(2^b) } = Word[\b\](v)
++  coerce[\nat k\](x: Bytes[\k\]) where { 2^b = 8 DOT k } = Word[\b\](x.n)
++  coerce(x: Octet) where { b >= 3 } = Word[\b\](x.n)
++  lowHalf(): Word[\b-1\] where { b > 0 } = Word[\b-1\](bits MOD (2^(2^(b-1))))
++  width(): ZZ32 = 2^b
++end
++
++lowOf[\nat k\](w: Word[\k\]): Word[\k-1\] where { k > 0 } = w.lowHalf()
++widen[\nat k\](o: Octet): Word[\k\] where { k >= 3 } = do
++  w: Word[\k\] = o
++  w
++end
++halfWidth[\nat k\](x: Word[\k\]): ZZ32 where { k > 1 } = 2^(k-1)
++
++run(): () = do
++  w: Word[\3\] = 200
++  h = w.lowHalf()
++  q = lowOf(h)
++  o = q.lowHalf()
++  assert(h.bits, 8, "the low half of 200 at four bits")
++  assert(q.bits, 0, "the low half of 8 at two bits, through a condition stated around the call")
++  assert(o.width(), 1, "the one-bit word, whose lowHalf is not formed")
++  assert(halfWidth(w), 4, "a function's condition met at its call")
++  top: Word[\4\] = 65535
++  assert(top.bits, 65535, "the largest numeral under the bound that names the word's size")
++  wo: Word[\3\] = Octet(7)
++  assert(wo.bits, 7, "a coercion whose condition names the target's size, met at its boundary")
++  ww = widen[\4\](Octet(9))
++  assert(ww.bits, 9, "a coercion's open condition stated around it")
++  wb: Word[\4\] = Bytes[\2\](5)
++  assert(wb.bits, 5, "a coercion whose equation of sizes holds: two bytes as a 16-bit word")
++  println("PASS")
++end
++
++end
+diff --git a/ProjectFortress/compiler_tests/SizeConditionsCompiled.test b/ProjectFortress/compiler_tests/SizeConditionsCompiled.test
+new file mode 100644
+index 0000000000..4186b16f92
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/SizeConditionsCompiled.test
+@@ -0,0 +1,5 @@
++tests=SizeConditionsCompiled
++compile
++link
++run
++run_out_contains=PASS
+diff --git a/ProjectFortress/compiler_tests/SizeLoaderConditionCompiled.fss b/ProjectFortress/compiler_tests/SizeLoaderConditionCompiled.fss
+new file mode 100644
+index 0000000000..ed517ba0cd
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/SizeLoaderConditionCompiled.fss
+@@ -0,0 +1,18 @@
++(* The class loader refuses a class whose size, computed at instantiation, breaks its type's own condition: Small[\k + 1\] at k = 4 under b < 5. *)
++component SizeLoaderConditionCompiled
++export Executable
++
++value object Small[\nat b\](bits: ZZ32) where { b < 5 }
++  width(): ZZ32 = 2^b
++end
++
++grow[\nat k\](): Any = Small[\k + 1\](0)
++
++run(): () = do
++  g = grow[\3\]()
++  println("REACHED")
++  h = grow[\4\]()
++  println("PASS: the class at b = 5 under b < 5 was made")
++end
++
++end
+diff --git a/ProjectFortress/compiler_tests/SizeLoaderConditionCompiled.test b/ProjectFortress/compiler_tests/SizeLoaderConditionCompiled.test
+new file mode 100644
+index 0000000000..e4cfe361b0
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/SizeLoaderConditionCompiled.test
+@@ -0,0 +1,8 @@
++tests=SizeLoaderConditionCompiled
++compile
++link
++run
++run_exits_nonzero=true
++run_out_contains=REACHED
++run_out_does_not_contain=PASS
++run_err_contains=does not meet the where clause of its type: 5 < 5.
+diff --git a/ProjectFortress/compiler_tests/XXXSizeConditionCoercionRefusedCompiled.test b/ProjectFortress/compiler_tests/XXXSizeConditionCoercionRefusedCompiled.test
+new file mode 100644
+index 0000000000..f817c717c0
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/XXXSizeConditionCoercionRefusedCompiled.test
+@@ -0,0 +1,3 @@
++tests=SizeConditionCoercionRefusedCompiled
++compile
++compile_err_contains=Right-hand side has type Octet, but declared type is Word[\\2\\].
+diff --git a/ProjectFortress/compiler_tests/XXXSizeConditionEquationRefusedCompiled.test b/ProjectFortress/compiler_tests/XXXSizeConditionEquationRefusedCompiled.test
+new file mode 100644
+index 0000000000..319d052045
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/XXXSizeConditionEquationRefusedCompiled.test
+@@ -0,0 +1,3 @@
++tests=SizeConditionEquationRefusedCompiled
++compile
++compile_err_contains=Right-hand side has type Bytes[\\1\\], but declared type is Word[\\4\\].
+diff --git a/ProjectFortress/compiler_tests/XXXSizeConditionFunctionRefusedCompiled.test b/ProjectFortress/compiler_tests/XXXSizeConditionFunctionRefusedCompiled.test
+new file mode 100644
+index 0000000000..5da214a8d8
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/XXXSizeConditionFunctionRefusedCompiled.test
+@@ -0,0 +1,3 @@
++tests=SizeConditionFunctionRefusedCompiled
++compile
++compile_err_contains=is not applicable: its where clause requires 1 > 1.
+diff --git a/ProjectFortress/compiler_tests/XXXSizeConditionMethodRefusedCompiled.test b/ProjectFortress/compiler_tests/XXXSizeConditionMethodRefusedCompiled.test
+new file mode 100644
+index 0000000000..229eb5c8a8
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/XXXSizeConditionMethodRefusedCompiled.test
+@@ -0,0 +1,3 @@
++tests=SizeConditionMethodRefusedCompiled
++compile
++compile_err_contains=is not applicable: its where clause requires 0 > 0.
+diff --git a/ProjectFortress/compiler_tests/XXXSizeConditionNumeralRefusedCompiled.test b/ProjectFortress/compiler_tests/XXXSizeConditionNumeralRefusedCompiled.test
+new file mode 100644
+index 0000000000..501baa6369
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/XXXSizeConditionNumeralRefusedCompiled.test
+@@ -0,0 +1,3 @@
++tests=SizeConditionNumeralRefusedCompiled
++compile
++compile_err_contains=The numeral 256 does not meet the where clause of the coercion to Word.
+diff --git a/ProjectFortress/compiler_tests/XXXSizeConditionOpenCallRefusedCompiled.test b/ProjectFortress/compiler_tests/XXXSizeConditionOpenCallRefusedCompiled.test
+new file mode 100644
+index 0000000000..4e12868873
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/XXXSizeConditionOpenCallRefusedCompiled.test
+@@ -0,0 +1,3 @@
++tests=SizeConditionOpenCallRefusedCompiled
++compile
++compile_err_contains=its where clause requires k > 0, which nothing here states.
+diff --git a/ProjectFortress/compiler_tests/XXXSizeConditionOpenCoercionRefusedCompiled.test b/ProjectFortress/compiler_tests/XXXSizeConditionOpenCoercionRefusedCompiled.test
+new file mode 100644
+index 0000000000..1f3b57b79e
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/XXXSizeConditionOpenCoercionRefusedCompiled.test
+@@ -0,0 +1,3 @@
++tests=SizeConditionOpenCoercionRefusedCompiled
++compile
++compile_err_contains=Right-hand side has type Octet, but declared type is Word[\\k\\].
+diff --git a/ProjectFortress/compiler_tests/XXXSizeConditionPowerRefusedCompiled.test b/ProjectFortress/compiler_tests/XXXSizeConditionPowerRefusedCompiled.test
+new file mode 100644
+index 0000000000..417cc1bfae
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/XXXSizeConditionPowerRefusedCompiled.test
+@@ -0,0 +1,3 @@
++tests=SizeConditionPowerRefusedCompiled
++compile
++compile_err_contains=which is not computed.
+diff --git a/ProjectFortress/compiler_tests/XXXSizeConditionTypeRefusedCompiled.test b/ProjectFortress/compiler_tests/XXXSizeConditionTypeRefusedCompiled.test
+new file mode 100644
+index 0000000000..a417a71c39
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/XXXSizeConditionTypeRefusedCompiled.test
+@@ -0,0 +1,3 @@
++tests=SizeConditionTypeRefusedCompiled
++compile
++compile_err_contains=Word[\\9\\] does not meet the where clause of Word: 9 <= 4.
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/NamingCzar.java b/ProjectFortress/src/com/sun/fortress/compiler/NamingCzar.java
+index 27d0d948f2..a20bbe690d 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/NamingCzar.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/NamingCzar.java
+@@ -101,6 +101,9 @@ import com.sun.fortress.useful.Triple;
+ import com.sun.fortress.useful.Useful;
+ 
+ import edu.rice.cs.plt.tuple.Option;
++import com.sun.fortress.nodes.IntConstraint;
++import com.sun.fortress.nodes.WhereClause;
++import com.sun.fortress.nodes.WhereConstraint;
+ 
+ public class NamingCzar {
+     private NamingCzar() { super(); }
+@@ -2043,8 +2046,9 @@ public class NamingCzar {
+ 
+         @Override
+         public Triple<String,String,Integer> forKindNat(KindNat that) {
+-            // nats and ints go with same encoding; no distinction in args
+-            return p(Naming.XL_INTNAT);
++            // nats and ints go with the same encoding in arguments; a
++            // parameter's kind tells them apart, for the class loader
++            return p(Naming.XL_NAT);
+         }
+ 
+         @Override
+@@ -2186,6 +2190,22 @@ public class NamingCzar {
+      * @param ifMissing - default API
+      * @return
+      */
++    /**
++     * Adds to xldata the size conditions of a trait's or object's where clause,
++     * each comparison spelled in postfix as a size is, its operator last, so that
++     * the class loader decides them where it makes an instance.
++     */
++    public static void addSizeConditions(Naming.XlationData xldata, Option<WhereClause> where) {
++        if (xldata == null || where == null || where.isNone()) return;
++        NodeAbstractVisitor<Triple<String,String,Integer>> t = spkTagger(null);
++        for (WhereConstraint c : where.unwrap().getConstraints()) {
++            if (!(c instanceof IntConstraint)) continue;
++            IntConstraint ic = (IntConstraint) c;
++            xldata.addSizeCondition(ic.getLeft().accept(t).getB() + Naming.ENTER +
++                                    ic.getRight().accept(t).getB() + Naming.ENTER + ic.getOp().getText());
++        }
++    }
++
+     public static String genericDecoration(com.sun.fortress.nodes.Type receiverType, List<StaticParam> sparams,
+             Naming.XlationData xldata,
+             APIName ifMissing
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java b/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
+index d247ec00b3..6029873555 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
+@@ -6555,6 +6555,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+         optionalStaticsAndClassInitForTO(classId, cnb, isSingletonObject);
+         
+         if (cnb.isGeneric) {
++            // the object's size conditions, which the class loader decides where it makes an instance
++            NamingCzar.addSizeConditions(xldata, header.getWhereClause());
+             cw.dumpClass( cnb.fileName, xldata.setTraitObjectTag(Naming.OBJECT_GENERIC_TAG) );
+         } else {
+             cw.dumpClass( cnb.className );
+@@ -7241,6 +7243,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+         Id classId = NodeUtil.getName(x);
+         
+         ClassNameBundle cnb = new_ClassNameBundle(classId, original_static_params, xldata);
++        NamingCzar.addSizeConditions(xldata, header.getWhereClause());
+         
+         String erasedSuperI = EMIT_ERASED_GENERICS && cnb.isGeneric ?
+                 cnb.stemClassName
 diff --git a/ProjectFortress/src/com/sun/fortress/exceptions/ApplicationError.scala b/ProjectFortress/src/com/sun/fortress/exceptions/ApplicationError.scala
 index 33f182880d..1246d57a2c 100644
 --- a/ProjectFortress/src/com/sun/fortress/exceptions/ApplicationError.scala
@@ -53,7 +591,7 @@ index 2b913d418a..f3d4a12abc 100644
                  }
              }
 diff --git a/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/EvalType.java b/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/EvalType.java
-index b8675a36a7..09cc7097fd 100644
+index b8675a36a7..fcdf7ecef5 100644
 --- a/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/EvalType.java
 +++ b/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/EvalType.java
 @@ -25,6 +25,7 @@ import com.sun.fortress.interpreter.evaluator.values.Parameter;
@@ -90,7 +628,7 @@ index b8675a36a7..09cc7097fd 100644
 +        if (!SizeConditions.hasConditions(w)) return;
 +        java.util.Map<String, java.math.BigInteger> vals = sizesOf(env);
 +        WhereConstraint c = SizeConditions.firstFalse(w, vals);
-+        if (c != null) error(at, errorMsg(what, SizeConditions.show(c, vals), "."));
++        if (c != null) error(at, errorMsg(what, SizeConditions.explain(c, vals), "."));
 +    }
 +
      /**
@@ -127,7 +665,7 @@ index 06d30f13fd..026cc3b9e0 100644
              return newClosure(clenv, args);
          }
 diff --git a/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/FunctionClosure.java b/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/FunctionClosure.java
-index 325d29d5c2..f83e8bec0e 100644
+index 325d29d5c2..b88e04b643 100644
 --- a/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/FunctionClosure.java
 +++ b/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/FunctionClosure.java
 @@ -18,6 +18,7 @@ import com.sun.fortress.exceptions.transactions.AbortedException;
@@ -184,7 +722,7 @@ index 325d29d5c2..f83e8bec0e 100644
 +            java.util.Map<String, java.math.BigInteger> vals = EvalType.sizesOf(env);
 +            WhereConstraint c = SizeConditions.firstFalse(((FnDecl) x).getHeader().getWhereClause(), vals);
 +            if (c != null) {
-+                unmetCondition = SizeConditions.show(c, vals);
++                unmetCondition = SizeConditions.explain(c, vals);
 +                setParamsAndReturnType(java.util.Collections.<Parameter>emptyList(), BottomType.ONLY);
 +                return;
 +            }
@@ -304,10 +842,10 @@ index 726ce60a74..26bdb77d00 100644
      /**
 diff --git a/ProjectFortress/src/com/sun/fortress/nodes_util/SizeConditions.java b/ProjectFortress/src/com/sun/fortress/nodes_util/SizeConditions.java
 new file mode 100644
-index 0000000000..464e5d839c
+index 0000000000..e964d7ad03
 --- /dev/null
 +++ b/ProjectFortress/src/com/sun/fortress/nodes_util/SizeConditions.java
-@@ -0,0 +1,233 @@
+@@ -0,0 +1,274 @@
 +/*******************************************************************************
 +    Copyright 2012, Oracle and/or its affiliates.
 +    All rights reserved.
@@ -424,12 +962,53 @@ index 0000000000..464e5d839c
 +        return null;
 +    }
 +
-+    /** The first size condition of the where clause that is false at the bindings; null if none is. */
++    /**
++     * The first size condition of the where clause that the bindings do not
++     * meet: one false at them, or one whose names are all bound and that is
++     * still not computed (an exponent above 4096), which is refused as a size
++     * power that is not computed is (constant.tex, section "Static
++     * Expressions"); null if none. A condition that reads a name not bound
++     * is open, and passed over.
++     */
 +    public static WhereConstraint firstFalse(Option<WhereClause> w, Map<String, BigInteger> vals) {
 +        if (w == null || w.isNone()) return null;
 +        for (WhereConstraint c : w.unwrap().getConstraints())
-+            if (Boolean.FALSE.equals(decide(c, vals))) return c;
++            if (unmet(c, vals)) return c;
 +        return null;
++    }
++
++    /** Whether the condition is false at the bindings, or closed and not computed. */
++    public static boolean unmet(WhereConstraint c, Map<String, BigInteger> vals) {
++        if (!isCondition(c)) return false;
++        Boolean b = decide(c, vals);
++        return b == null ? isClosed(c, vals) : !b;
++    }
++
++    /** Whether every name that the condition reads is bound. */
++    public static boolean isClosed(WhereConstraint c, Map<String, BigInteger> vals) {
++        if (c instanceof IntConstraint)
++            return isClosed(((IntConstraint) c).getLeft(), vals) && isClosed(((IntConstraint) c).getRight(), vals);
++        if (c instanceof BoolConstraintExpr) return isClosed(((BoolConstraintExpr) c).getConstraint(), vals);
++        return false;
++    }
++
++    private static boolean isClosed(IntExpr e, Map<String, BigInteger> vals) {
++        if (e instanceof IntBase) return true;
++        if (e instanceof IntRef) return vals.get(((IntRef) e).getName().getText()) != null;
++        if (e instanceof IntBinaryOp) return isClosed(((IntBinaryOp) e).getLeft(), vals) && isClosed(((IntBinaryOp) e).getRight(), vals);
++        return false;
++    }
++
++    private static boolean isClosed(BoolExpr e, Map<String, BigInteger> vals) {
++        if (e instanceof BoolBase) return true;
++        if (e instanceof BoolUnaryOp) return isClosed(((BoolUnaryOp) e).getBoolVal(), vals);
++        if (e instanceof BoolBinaryOp) return isClosed(((BoolBinaryOp) e).getLeft(), vals) && isClosed(((BoolBinaryOp) e).getRight(), vals);
++        return false;
++    }
++
++    /** The condition as it reads at the bindings, with why it is unmet where it is not computed. */
++    public static String explain(WhereConstraint c, Map<String, BigInteger> vals) {
++        return show(c, vals) + (decide(c, vals) == null ? ", which is not computed" : "");
 +    }
 +
 +    /** The sizes that the static arguments give the nat and int parameters, by name, where an argument computes to a numeral. */
@@ -579,8 +1158,171 @@ index 472ecf83d8..d3b3e30304 100644
  transient String greaterthan      = ">":op  / "GT":op / "\u003e":op;
  
  transient String NOT     = "NOT":op / "\u00ac":op;
+diff --git a/ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiatingClassloader.java b/ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiatingClassloader.java
+index 67ccd7ff8e..8fb2baa8c4 100644
+--- a/ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiatingClassloader.java
++++ b/ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiatingClassloader.java
+@@ -472,6 +472,8 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
+             ArrayList<String> sargs, Naming.XlationData xldata,
+             byte[] templateClassData) {
+         List<String> xl = xldata.staticParameterNames();
++        String refused = Naming.refusedInstance(dename, xldata, sargs);
++        if (refused != null) throw new Error(refused);
+ 
+         Map<String, String> xlation  = Useful.map(xl, sargs);
+         Map<String, String> opr_xlation  = Useful.map(xl, sargs, xldata.isOprKind());
+diff --git a/ProjectFortress/src/com/sun/fortress/runtimeSystem/Naming.java b/ProjectFortress/src/com/sun/fortress/runtimeSystem/Naming.java
+index 0fa1f7ae49..2d355352fe 100644
+--- a/ProjectFortress/src/com/sun/fortress/runtimeSystem/Naming.java
++++ b/ProjectFortress/src/com/sun/fortress/runtimeSystem/Naming.java
+@@ -77,17 +77,42 @@ public class Naming {
+             return Naming.xlationSerializer.toBytes(data);
+         }
+         
++        /** The static parameters, without the size conditions. */
++        private List<Triple<String, String, Integer>> params() {
++            List<Triple<String, String, Integer>> all = data.getB();
++            List<Triple<String, String, Integer>> ps = null;
++            for (int i = 0; i < all.size(); i++) {
++                Triple<String, String, Integer> t = all.get(i);
++                if (XL_COND.equals(t.getA())) {
++                    if (ps == null) ps = new ArrayList<Triple<String, String, Integer>>(all.subList(0, i));
++                } else if (ps != null) ps.add(t);
++            }
++            return ps == null ? all : ps;
++        }
++
++        /** The size conditions of the trait's or object's where clause, each spelled in postfix. */
++        public List<String> sizeConditions() {
++            List<String> cs = new ArrayList<String>();
++            for (Triple<String, String, Integer> t : data.getB())
++                if (XL_COND.equals(t.getA())) cs.add(t.getB());
++            return cs;
++        }
++
++        public void addSizeCondition(String spelled) {
++            data.getB().add(new Triple<String, String, Integer>(XL_COND, spelled, 0));
++        }
++
+         public List<String> staticParameterNames() {
+             List<String> xl =
+                 new ProjectedList<Triple<String, String, Integer>, String>(
+-                        data.getB(),
++                        params(),
+                         new Triple.GetB<String, String, Integer>());
+             return xl;
+         }
+         public List<String> staticParameterKinds() {
+             List<String> xl =
+                 new ProjectedList<Triple<String, String, Integer>, String>(
+-                        data.getB(),
++                        params(),
+                         new Triple.GetA<String, String, Integer>());
+             return xl;
+         }
+@@ -103,14 +128,14 @@ public class Naming {
+         public List<Boolean> isOprKind() {
+             List<String> xl =
+                 new ProjectedList<Triple<String, String, Integer>, String>(
+-                        data.getB(),
++                        params(),
+                         new Triple.GetA<String, String, Integer>());
+             return Useful.applyToAll(xl, isOpr);
+         }
+         public List<Pair<String,String>> staticParameterKindNamePairs() {
+             List<Pair<String,String>> xl =
+                 new ProjectedList<Triple<String, String, Integer>, Pair<String,String>>(
+-                        data.getB(),
++                        params(),
+                         new Triple.GetAB<String, String, Integer>());
+             return xl;
+         }
+@@ -213,6 +238,10 @@ public class Naming {
+ 
+     public final static String XL_BOOL = "bool";
+     public final static String XL_INTNAT = "intnat";
++    /** A nat static parameter's kind, which the class loader tells from an int's. */
++    public final static String XL_NAT = "nat";
++    /** A size condition of a trait's or object's where clause, spelled in postfix. */
++    public final static String XL_COND = "cond";
+     public final static String XL_OPR = "opr";
+     public final static String XL_TYPE = "type";
+     public final static String XL_UNIT = "unit";
+@@ -1252,6 +1281,72 @@ public class Naming {
+         return null;
+     }
+ 
++    private static final java.math.BigInteger NN32_MAX = java.math.BigInteger.valueOf(4294967295L);
++
++    /**
++     * Why a generic's instance at these static arguments is not made: a size
++     * outside its parameter's kind (a nat below 0 or above NN32, an int
++     * outside ZZ32), or a size condition of the generic's where clause that
++     * is false, or not computed, at its sizes; null where none applies. A
++     * size that is not a numeral here is passed over.
++     */
++    public static String refusedInstance(String stem, XlationData xl, List<String> sargs) {
++        List<String> kinds = xl.staticParameterKinds();
++        List<String> names = xl.staticParameterNames();
++        Map<String, String> sizes = new java.util.HashMap<String, String>();
++        for (int i = 0; i < kinds.size() && i < sargs.size(); i++) {
++            String k = kinds.get(i), a = sargs.get(i);
++            if (!(XL_NAT.equals(k) || XL_INTNAT.equals(k)) || !isSizeNumeral(a)) continue;
++            java.math.BigInteger v = new java.math.BigInteger(a);
++            sizes.put(names.get(i), a);
++            if (XL_NAT.equals(k) && (v.signum() < 0 || v.compareTo(NN32_MAX) > 0))
++                return stem + ": the static argument " + a + " is out of range for a nat parameter, whose values are those of NN32, 0 to 4294967295.";
++            if (XL_INTNAT.equals(k) && v.bitLength() > 31)
++                return stem + ": the static argument " + a + " is out of range for an int parameter, whose values are those of ZZ32, -2147483648 to 2147483647.";
++        }
++        for (String c : xl.sizeConditions()) {
++            String[] ts = c.split(ENTER, -1);
++            ArrayList<java.math.BigInteger> stack = new ArrayList<java.math.BigInteger>();
++            StringBuilder shown = new StringBuilder();
++            boolean open = false, uncomputed = false;
++            Boolean holds = null;
++            ArrayList<String> shownStack = new ArrayList<String>();
++            for (int i = 0; i < ts.length; i++) {
++                String t = ts[i];
++                boolean cmp = i == ts.length - 1 && (t.equals("<") || t.equals("<=") || t.equals(">") || t.equals(">=") || t.equals("="));
++                boolean op = !cmp && i > 0 && (t.equals("+") || t.equals("-") || t.equals(" ") || t.equals("^"));
++                if ((cmp || op) && stack.size() >= 2) {
++                    java.math.BigInteger r = stack.remove(stack.size() - 1), l = stack.remove(stack.size() - 1);
++                    String rs = shownStack.remove(shownStack.size() - 1), ls = shownStack.remove(shownStack.size() - 1);
++                    if (cmp) {
++                        shownStack.add(ls + " " + t + " " + rs);
++                        if (l == null || r == null) { stack.add(null); continue; }
++                        int k = l.compareTo(r);
++                        holds = t.equals("<") ? k < 0 : t.equals("<=") ? k <= 0 : t.equals(">") ? k > 0 : t.equals(">=") ? k >= 0 : k == 0;
++                        stack.add(null);
++                    } else {
++                        shownStack.add("(" + ls + (t.equals(" ") ? " " : t.equals("^") ? "^" : " " + t + " ") + rs + ")");
++                        java.math.BigInteger v = l == null || r == null ? null : sizeOp(t, l, r);
++                        if (v == null && l != null && r != null) uncomputed = true;
++                        stack.add(v);
++                    }
++                } else {
++                    String s = isSizeNumeral(t) ? t : sizes.get(t);
++                    if (s == null) open = true;
++                    stack.add(s == null ? null : new java.math.BigInteger(s));
++                    shownStack.add(s == null ? t : s);
++                }
++            }
++            if (open) continue;
++            if (uncomputed || Boolean.FALSE.equals(holds)) {
++                String w = shownStack.isEmpty() ? c : shownStack.get(shownStack.size() - 1);
++                if (w.startsWith("(") && w.endsWith(")")) w = w.substring(1, w.length() - 1);
++                return stem + " does not meet the where clause of its type: " + w + (uncomputed ? ", which is not computed." : ".");
++            }
++        }
++        return null;
++    }
++
+     private static boolean isSizeNumeral(String s) {
+         int i = s.startsWith("-") ? 1 : 0;
+         if (i >= s.length()) return false;
 diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/CoercionOracle.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/CoercionOracle.scala
-index 6f11043491..2cd80f2c7f 100644
+index 6f11043491..c1244a93c7 100644
 --- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/CoercionOracle.scala
 +++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/CoercionOracle.scala
 @@ -14,6 +14,7 @@ package com.sun.fortress.scala_src.typechecker
@@ -606,18 +1348,19 @@ index 6f11043491..2cd80f2c7f 100644
                 checkCoercion(t, u, Some(pos)).flatMap(o => o).flatMap(c => negator(c, u)).isEmpty)
          Some("The numeral %s at %s needs a prefix minus on %s, which it does not declare.".format(e match {
            case i: IntLiteralExpr => i.getIntVal.toString
-@@ -256,48 +257,20 @@ class CoercionOracle(traits: TraitTable,
+@@ -256,47 +257,30 @@ class CoercionOracle(traits: TraitTable,
    }
  
    /**
 -   * Whether the coercion's where clause holds at its own static arguments:
 -   * each comparison of sizes, as v < 256, computed exactly; any other
--   * constraint is left to the checks that read it.
 +   * Whether the coercion's where clause holds at its own static arguments
 +   * and at the static arguments of its type, the target's: each size
 +   * condition, as v < 256 or v < 2^(2^b), decided exactly where its sizes
-+   * are numerals (SizeConditions); any other constraint, and a condition
-+   * still open, is left to the checks that read it.
++   * are numerals (SizeConditions), refused where it is still not computed
++   * there; a condition still open holds only where a where clause around
++   * the coercion states it alike (the design's decision 2). Any other
+    * constraint is left to the checks that read it.
     */
 -  def whereHolds(c: Coercion, sargs: List[StaticArg]): Boolean = {
 +  def whereHolds(c: Coercion, sargs: List[StaticArg], target: List[StaticArg]): Boolean = {
@@ -643,7 +1386,14 @@ index 6f11043491..2cd80f2c7f 100644
 -        case _ => None
 -      }
 -      case _ => None
--    }
++    val vals = SizeConditions.bindings(toJavaList(own), toJavaList(sargs))
++    SizeConditions.addBindings(vals, toJavaList(all.filter(_.isLifted)), toJavaList(target))
++    if (SizeConditions.firstFalse(header.getWhereClause, vals) != null) return false
++    val exprs = new java.util.HashMap[String, IntExpr]()
++    (all.filter(_.isLifted).zip(target) ++ own.zip(sargs)).foreach {
++      case (p, SIntArg(_, _, e)) => exprs.put(p.getName.getText, e)
++      case _ =>
+     }
 -    toOption(header.getWhereClause).toList.flatMap(w => toListFromImmutable(w.getConstraints)).forall {
 -      case SIntConstraint(_, l, r, op) => (eval(l), eval(r)) match {
 -        case (Some(a), Some(b)) =>
@@ -659,14 +1409,13 @@ index 6f11043491..2cd80f2c7f 100644
 -        case _ => true
 -      }
 -      case _ => true
--    }
-+    val vals = SizeConditions.bindings(toJavaList(own), toJavaList(sargs))
-+    SizeConditions.addBindings(vals, toJavaList(all.filter(_.isLifted)), toJavaList(target))
-+    SizeConditions.firstFalse(header.getWhereClause, vals) == null
++    toOption(header.getWhereClause).toList.flatMap(w => toListFromImmutable(w.getConstraints)).forall { k =>
++      !SizeConditions.isCondition(k) || SizeConditions.decide(k, vals) != null ||
++      analyzer.env.conditions.exists(h => SizeConditions.alike(h, SizeConditions.substitute(k, exprs)))
+     }
    }
  
-   /** Determines if T ~~> U and possibly builds a coercion. */
-@@ -366,7 +339,7 @@ class CoercionOracle(traits: TraitTable,
+@@ -366,7 +350,7 @@ class CoercionOracle(traits: TraitTable,
      }
      val allLiftedCoercions = getCoercionsTo(u).toList.sortBy(lc => place(lc._1))
      val coercionsAndArgs = allLiftedCoercions flatMap { liftedCoercion =>
@@ -676,7 +1425,7 @@ index 6f11043491..2cd80f2c7f 100644
           arrowAndSargs._1,
           liftedSargs ++ arrowAndSargs._2, // Prepend the lifted static args.
 diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TypeWellFormedChecker.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TypeWellFormedChecker.scala
-index d763c69541..9e879d4964 100644
+index d763c69541..c9449eab7d 100644
 --- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TypeWellFormedChecker.scala
 +++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TypeWellFormedChecker.scala
 @@ -21,6 +21,7 @@ import com.sun.fortress.exceptions.StaticError
@@ -697,13 +1446,13 @@ index d763c69541..9e879d4964 100644
 +          SizeConditions.firstFalse(NodeUtil.getWhereClause(si.ast), vals) match {
 +            case null =>
 +            case c => error("Ill-formed type: " + t + "\n    " + t + " does not meet the where clause of " +
-+                            name.getText + ": " + SizeConditions.show(c, vals) + ".", t)
++                            name.getText + ": " + SizeConditions.explain(c, vals) + ".", t)
 +          }
          } else error("Ill-formed type: " + t +
              "\n    The numbers of the static parameters and " +
              "the static arguments do not match.", t)
 diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala
-index f79c3bdb5e..d30a57bd87 100644
+index f79c3bdb5e..23b1cdf8fa 100644
 --- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala
 +++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala
 @@ -22,6 +22,7 @@ import com.sun.fortress.nodes_util.{ExprFactory => EF}
@@ -714,7 +1463,7 @@ index f79c3bdb5e..d30a57bd87 100644
  import com.sun.fortress.scala_src.nodes._
  import com.sun.fortress.scala_src.useful.Lists._
  import com.sun.fortress.scala_src.useful.Options._
-@@ -199,11 +200,50 @@ trait Functionals { self: STypeChecker with Common =>
+@@ -199,11 +200,51 @@ trait Functionals { self: STypeChecker with Common =>
          checkApplicableWithoutInference(liftedArrow, preCandidate, args)
  
      // If applicable, then inject the lifted static args into the result.
@@ -753,6 +1502,7 @@ index f79c3bdb5e..d30a57bd87 100644
 +          SizeConditions.decide(c, vals) match {
 +            case java.lang.Boolean.TRUE => None
 +            case java.lang.Boolean.FALSE => Some(SizeConditions.show(c, vals))
++            case _ if SizeConditions.isClosed(c, vals) => Some(SizeConditions.explain(c, vals))
 +            case _ =>
 +              val here = SizeConditions.substitute(c, exprs)
 +              if (analyzer.env.conditions.exists(h => SizeConditions.alike(h, here))) None
@@ -872,3 +1622,286 @@ index b5873bda9a..aa512ab789 100644
          case _ => none[WhereClause]
        }
        val info = f match {
+diff --git a/ProjectFortress/tests/SizeConditionCoercionRefusedWalk.fss b/ProjectFortress/tests/SizeConditionCoercionRefusedWalk.fss
+new file mode 100644
+index 0000000000..bebf876dd9
+--- /dev/null
++++ b/ProjectFortress/tests/SizeConditionCoercionRefusedWalk.fss
+@@ -0,0 +1,18 @@
++(* A coercion whose condition names the target's size does not apply where it fails: an octet at the 4-bit word. *)
++component SizeConditionCoercionRefusedWalk
++export Executable
++
++object Octet(n: ZZ32) end
++
++value object Word[\nat b\](bits: ZZ32) where { b <= 4 }
++  coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) where { v < 2^(2^b) } = Word[\b\](v)
++  coerce(x: Octet) where { b >= 3 } = Word[\b\](x.n)
++  lowHalf(): Word[\b-1\] where { b > 0 } = Word[\b-1\](bits MOD (2^(2^(b-1))))
++  width(): ZZ32 = 2^b
++end
++
++small: Word[\2\] = Octet(5)
++
++run() = println("FAIL: the refused initialiser above was accepted")
++
++end
+diff --git a/ProjectFortress/tests/SizeConditionCoercionRefusedWalk.test b/ProjectFortress/tests/SizeConditionCoercionRefusedWalk.test
+new file mode 100644
+index 0000000000..de5bafb606
+--- /dev/null
++++ b/ProjectFortress/tests/SizeConditionCoercionRefusedWalk.test
+@@ -0,0 +1 @@
++load_exception_contains=Type mismatch binding
+diff --git a/ProjectFortress/tests/SizeConditionComparisonsWalk.fss b/ProjectFortress/tests/SizeConditionComparisonsWalk.fss
+new file mode 100644
+index 0000000000..0ec3f80449
+--- /dev/null
++++ b/ProjectFortress/tests/SizeConditionComparisonsWalk.fss
+@@ -0,0 +1,13 @@
++(* The comparisons <= and >= of a where clause parse and hold at their boundaries (concrete-syntax.tex, IntConstraint). *)
++component SizeConditionComparisonsWalk
++export Executable
++
++atMost4[\nat k\](): ZZ32 where { k <= 4 } = k
++atLeast2[\nat k\](): ZZ32 where { k >= 2 } = k
++
++run(): () = do
++  assert(atMost4[\4\](), 4, "k <= 4 at its boundary")
++  assert(atLeast2[\2\](), 2, "k >= 2 at its boundary")
++end
++
++end
+diff --git a/ProjectFortress/tests/SizeConditionFunctionRefusedWalk.fss b/ProjectFortress/tests/SizeConditionFunctionRefusedWalk.fss
+new file mode 100644
+index 0000000000..c5d6cc6efb
+--- /dev/null
++++ b/ProjectFortress/tests/SizeConditionFunctionRefusedWalk.fss
+@@ -0,0 +1,20 @@
++(* A generic function whose condition fails at its static arguments is refused at the call: k > 1 at k = 1. *)
++component SizeConditionFunctionRefusedWalk
++export Executable
++
++object Octet(n: ZZ32) end
++
++value object Word[\nat b\](bits: ZZ32) where { b <= 4 }
++  coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) where { v < 2^(2^b) } = Word[\b\](v)
++  coerce(x: Octet) where { b >= 3 } = Word[\b\](x.n)
++  lowHalf(): Word[\b-1\] where { b > 0 } = Word[\b-1\](bits MOD (2^(2^(b-1))))
++  width(): ZZ32 = 2^b
++end
++
++halfWidth[\nat k\](x: Word[\k\]): ZZ32 where { k > 1 } = 2^(k-1)
++
++half = halfWidth(Word[\1\](1))
++
++run() = println("FAIL: the refused initialiser above was accepted")
++
++end
+diff --git a/ProjectFortress/tests/SizeConditionFunctionRefusedWalk.test b/ProjectFortress/tests/SizeConditionFunctionRefusedWalk.test
+new file mode 100644
+index 0000000000..fc46730ae1
+--- /dev/null
++++ b/ProjectFortress/tests/SizeConditionFunctionRefusedWalk.test
+@@ -0,0 +1 @@
++load_exception_contains=Function halfWidth is not applicable: its where clause requires 1 > 1.
+diff --git a/ProjectFortress/tests/SizeConditionMemberUnformedWalk.fss b/ProjectFortress/tests/SizeConditionMemberUnformedWalk.fss
+new file mode 100644
+index 0000000000..e24ac0b82f
+--- /dev/null
++++ b/ProjectFortress/tests/SizeConditionMemberUnformedWalk.fss
+@@ -0,0 +1,14 @@
++(* An object is made at a size where a member's condition fails: the member, whose type would be ill-formed there, is not formed. *)
++component SizeConditionMemberUnformedWalk
++export Executable
++
++value object Halves[\nat b\](bits: ZZ32)
++  lowHalf(): Halves[\b-1\] where { b > 0 } = Halves[\b-1\](bits)
++  width(): ZZ32 = 2^b
++end
++
++run(): () = do
++  assert(Halves[\0\](1).width(), 1, "the object at b = 0, whose lowHalf answers a type at -1")
++end
++
++end
+diff --git a/ProjectFortress/tests/SizeConditionMethodRefusedWalk.fss b/ProjectFortress/tests/SizeConditionMethodRefusedWalk.fss
+new file mode 100644
+index 0000000000..9fb82072dd
+--- /dev/null
++++ b/ProjectFortress/tests/SizeConditionMethodRefusedWalk.fss
+@@ -0,0 +1,18 @@
++(* A method whose condition fails at its object's size is refused at the call: lowHalf of the one-bit word. *)
++component SizeConditionMethodRefusedWalk
++export Executable
++
++object Octet(n: ZZ32) end
++
++value object Word[\nat b\](bits: ZZ32) where { b <= 4 }
++  coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) where { v < 2^(2^b) } = Word[\b\](v)
++  coerce(x: Octet) where { b >= 3 } = Word[\b\](x.n)
++  lowHalf(): Word[\b-1\] where { b > 0 } = Word[\b-1\](bits MOD (2^(2^(b-1))))
++  width(): ZZ32 = 2^b
++end
++
++low = Word[\0\](1).lowHalf()
++
++run() = println("FAIL: the refused initialiser above was accepted")
++
++end
+diff --git a/ProjectFortress/tests/SizeConditionMethodRefusedWalk.test b/ProjectFortress/tests/SizeConditionMethodRefusedWalk.test
+new file mode 100644
+index 0000000000..b6a829ce7a
+--- /dev/null
++++ b/ProjectFortress/tests/SizeConditionMethodRefusedWalk.test
+@@ -0,0 +1 @@
++load_exception_contains=Method lowHalf is not applicable: its where clause requires 0 > 0.
+diff --git a/ProjectFortress/tests/SizeConditionNumeralRefusedWalk.fss b/ProjectFortress/tests/SizeConditionNumeralRefusedWalk.fss
+new file mode 100644
+index 0000000000..bf32142c2c
+--- /dev/null
++++ b/ProjectFortress/tests/SizeConditionNumeralRefusedWalk.fss
+@@ -0,0 +1,18 @@
++(* A numeral beyond a coercion's bound that names the type's size is refused: 256 at the 8-bit word. *)
++component SizeConditionNumeralRefusedWalk
++export Executable
++
++object Octet(n: ZZ32) end
++
++value object Word[\nat b\](bits: ZZ32) where { b <= 4 }
++  coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) where { v < 2^(2^b) } = Word[\b\](v)
++  coerce(x: Octet) where { b >= 3 } = Word[\b\](x.n)
++  lowHalf(): Word[\b-1\] where { b > 0 } = Word[\b-1\](bits MOD (2^(2^(b-1))))
++  width(): ZZ32 = 2^b
++end
++
++big: Word[\3\] = 256
++
++run() = println("FAIL: the refused initialiser above was accepted")
++
++end
+diff --git a/ProjectFortress/tests/SizeConditionNumeralRefusedWalk.test b/ProjectFortress/tests/SizeConditionNumeralRefusedWalk.test
+new file mode 100644
+index 0000000000..8b92a1e1da
+--- /dev/null
++++ b/ProjectFortress/tests/SizeConditionNumeralRefusedWalk.test
+@@ -0,0 +1 @@
++load_exception_contains=Type mismatch binding 256
+diff --git a/ProjectFortress/tests/SizeConditionPowerRefusedWalk.fss b/ProjectFortress/tests/SizeConditionPowerRefusedWalk.fss
+new file mode 100644
+index 0000000000..0d6ccadf6a
+--- /dev/null
++++ b/ProjectFortress/tests/SizeConditionPowerRefusedWalk.fss
+@@ -0,0 +1,11 @@
++(* A size condition whose power is not computed at numerals, an exponent above 4096, is refused (constant.tex, section "Static Expressions"). *)
++component SizeConditionPowerRefusedWalk
++export Executable
++
++object Big[\nat b\](x: ZZ32) where { 2^b > 0 } end
++
++big = Big[\5000\](0)
++
++run() = println("FAIL: the refused initialiser above was accepted")
++
++end
+diff --git a/ProjectFortress/tests/SizeConditionPowerRefusedWalk.test b/ProjectFortress/tests/SizeConditionPowerRefusedWalk.test
+new file mode 100644
+index 0000000000..3550b38171
+--- /dev/null
++++ b/ProjectFortress/tests/SizeConditionPowerRefusedWalk.test
+@@ -0,0 +1 @@
++load_exception_contains=which is not computed.
+diff --git a/ProjectFortress/tests/SizeConditionTypeLoadsWalk.fss b/ProjectFortress/tests/SizeConditionTypeLoadsWalk.fss
+new file mode 100644
+index 0000000000..d9055b0607
+--- /dev/null
++++ b/ProjectFortress/tests/SizeConditionTypeLoadsWalk.fss
+@@ -0,0 +1,13 @@
++(* An object whose where clause holds a size condition loads, and is made at a size that meets it. *)
++component SizeConditionTypeLoadsWalk
++export Executable
++
++value object Small[\nat b\](bits: ZZ32) where { b < 5 }
++  width(): ZZ32 = 2^b
++end
++
++run(): () = do
++  assert(Small[\4\](0).width(), 16, "the object at b = 4 under b < 5")
++end
++
++end
+diff --git a/ProjectFortress/tests/SizeConditionTypeRefusedWalk.fss b/ProjectFortress/tests/SizeConditionTypeRefusedWalk.fss
+new file mode 100644
+index 0000000000..440dcca6f3
+--- /dev/null
++++ b/ProjectFortress/tests/SizeConditionTypeRefusedWalk.fss
+@@ -0,0 +1,18 @@
++(* A type at a size that breaks its own condition is refused where it is made: the word at 9 under b <= 4. *)
++component SizeConditionTypeRefusedWalk
++export Executable
++
++object Octet(n: ZZ32) end
++
++value object Word[\nat b\](bits: ZZ32) where { b <= 4 }
++  coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) where { v < 2^(2^b) } = Word[\b\](v)
++  coerce(x: Octet) where { b >= 3 } = Word[\b\](x.n)
++  lowHalf(): Word[\b-1\] where { b > 0 } = Word[\b-1\](bits MOD (2^(2^(b-1))))
++  width(): ZZ32 = 2^b
++end
++
++nine = Word[\9\](0)
++
++run() = println("FAIL: the refused initialiser above was accepted")
++
++end
+diff --git a/ProjectFortress/tests/SizeConditionTypeRefusedWalk.test b/ProjectFortress/tests/SizeConditionTypeRefusedWalk.test
+new file mode 100644
+index 0000000000..81323e3578
+--- /dev/null
++++ b/ProjectFortress/tests/SizeConditionTypeRefusedWalk.test
+@@ -0,0 +1 @@
++load_exception_contains=does not meet the where clause of Word: 9 <= 4.
+diff --git a/ProjectFortress/tests/SizeConditionsWalk.fss b/ProjectFortress/tests/SizeConditionsWalk.fss
+new file mode 100644
+index 0000000000..919c259e5b
+--- /dev/null
++++ b/ProjectFortress/tests/SizeConditionsWalk.fss
+@@ -0,0 +1,38 @@
++(* Size conditions are decided where their sizes are numerals: a type's, a method's, a function's and a coercion's (trait-parameters.tex, section "Where Clauses"; constant.tex, section "Static Expressions"). *)
++component SizeConditionsWalk
++export Executable
++
++object Octet(n: ZZ32) end
++
++value object Word[\nat b\](bits: ZZ32) where { b <= 4 }
++  coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) where { v < 2^(2^b) } = Word[\b\](v)
++  coerce(x: Octet) where { b >= 3 } = Word[\b\](x.n)
++  lowHalf(): Word[\b-1\] where { b > 0 } = Word[\b-1\](bits MOD (2^(2^(b-1))))
++  width(): ZZ32 = 2^b
++end
++
++lowOf[\nat k\](w: Word[\k\]): Word[\k-1\] where { k > 0 } = w.lowHalf()
++widen[\nat k\](o: Octet): Word[\k\] where { k >= 3 } = do
++  w: Word[\k\] = o
++  w
++end
++halfWidth[\nat k\](x: Word[\k\]): ZZ32 where { k > 1 } = 2^(k-1)
++
++run(): () = do
++  w: Word[\3\] = 200
++  h = w.lowHalf()
++  q = lowOf(h)
++  o = q.lowHalf()
++  assert(h.bits, 8, "the low half of 200 at four bits")
++  assert(q.bits, 0, "the low half of 8 at two bits, through a condition stated around the call")
++  assert(o.width(), 1, "the one-bit word, whose lowHalf is not formed")
++  assert(halfWidth(w), 4, "a function's condition met at its call")
++  top: Word[\4\] = 65535
++  assert(top.bits, 65535, "the largest numeral under the bound that names the word's size")
++  wo: Word[\3\] = Octet(7)
++  assert(wo.bits, 7, "a coercion whose condition names the target's size, met at its boundary")
++  ww = widen[\4\](Octet(9))
++  assert(ww.bits, 9, "a coercion's open condition stated around it")
++end
++
++end
