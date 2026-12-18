@@ -24,6 +24,17 @@ run(): () = do
   println(tag(O, "e"))
   println((O asif S).mark("f"))
   println((O asif S).nm)
+  (P asif V).lbl := "g"
+end
+
+trait V
+  getter lbl(): String
+  setter lbl(s: String): ()
+end
+
+object P extends V
+  getter lbl(): String = "P lbl"
+  setter lbl(s: String): () = ()
 end
 
 end
