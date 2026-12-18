@@ -1,0 +1,1 @@
+{"agentType":"general-purpose","isBuiltIn":true,"launchedOnNamedModel":true,"description":"Sources check: R-1486 and L1","toolUseId":"toolu_01AHgZtJKGg42hHx9GL16iST","spawnDepth":1,"requestShape":"background","requestNonInteractive":true,"model":"opus","effort":"xhigh","pickedEffortModel":"claude-opus-5-5"}
