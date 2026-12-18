@@ -13,7 +13,7 @@
 
 ## Running
 
-- **The raise-to-69 probe, round 3**, the same Opus Agent-tool worker (`a011dbfae3f2f489f`), resumed at 00:0x UTC 12-18 at his word ("This looks smart. Let that probe reverify that"): way (ii) for the numeral places (the final field written only in `<clinit>`, a non-final field for an early read), at version 69 on the frames fix; `testFast`'s compiled tracks, the atomic runs, microGPT compiled. Rounds 1 and 2 ended at `e62e9734af` (236K tokens); report `perf-probes/frames-probe/raise-69/REPORT.md`, section "Round 3: way (ii)", patch `raise-69-ii.patch`; estimate 150K to 400K tokens. When it ends: tell him its result in one line; item 670 is put (00:0x UTC 12-18), his answer pending.
+- **The raise-to-69 probe, rounds 3 and 4**, the same Opus Agent-tool worker (`a011dbfae3f2f489f`), resumed at 00:0x UTC 12-18 at his word ("This looks smart. Let that probe reverify that"): round 3, way (ii) for the numeral places (the final field written only in `<clinit>`, a non-final field for an early read); round 4, queued at 00:1x UTC at his question on dynamic constants, way (iii), each place a condy; both at version 69 on the frames fix, with `testFast`'s compiled tracks, the atomic runs and microGPT compiled. Rounds 1 and 2 ended at `e62e9734af` (236K tokens); report `perf-probes/frames-probe/raise-69/REPORT.md`, sections "Round 3: way (ii)" and "Round 4: dynamic constants"; estimate 300K to 800K tokens for both. When it ends: put the two ways to him (a way that changes P-176's words is his), then the planner's update takes it into rung F (PLAN, "Work that can start now"). Item 670 is answered (P-199).
 
 ## Asks waiting on him, in order
 
