@@ -1,7 +1,7 @@
 <title>Held rule drafts</title>
 <meta name="claude:search" content="A review page of changes to a project&#39;s coordinator skill, each a numbered item with its place, the changed sentences struck through or underlined, and a short reason. A reader goes through the landed changes oldest first and selects an item to have it read aloud. It looks like a change log or a tracked-changes review, with references and a glossary at the end.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Version 70, 18 December 2026: sixty-four landed changes of the coordinator skill, none read, each in the fixed frame that the curator approved: title, legend, place, the changed sentences, and a short reason for each change; those of kinds that wait for his yes, landed with their defaults by his go, are marked for his review; no draft waits.">
+<meta name="description" content="Version 71, 18 December 2026: sixty-five landed changes of the coordinator skill, none read, each in the fixed frame that the curator approved: title, legend, place, the changed sentences, and a short reason for each change; those of kinds that wait for his yes, landed with their defaults by his go, are marked for his review; no draft waits.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
@@ -122,8 +122,8 @@ section.part.group > details.beside { margin-top: 22px; }
 
 <div class="page">
 <header class="masthead">
-<p class="eyebrow">Fortress revival &middot; coordinator skill &middot; skill drafts &middot; version 70 &middot; 18 December 2026</p>
-<h1>Held rule drafts, version 70</h1>
+<p class="eyebrow">Fortress revival &middot; coordinator skill &middot; skill drafts &middot; version 71 &middot; 18 December 2026</p>
+<h1>Held rule drafts, version 71</h1>
 <p class="standfirst">Each change of the coordinator skill, as it reads now. A landed change stays here until the curator has read it, and a draft until he says yes.</p>
 </header>
 
@@ -200,6 +200,7 @@ section.part.group > details.beside { margin-top: 22px; }
 <li><a href="#l176">176 &middot; Each rung names the phase that it moves forward, and the landed rungs go into rungs.csv</a></li>
 <li><a href="#l177">177 &middot; Every Opus worker runs at xhigh effort, and the session&rsquo;s effort is checked before a launch</a></li>
 <li><a href="#l178">178 &middot; A Fable worker runs on Fable 5 where the curator names it, and the rules on Fable&rsquo;s text cover it</a></li>
+<li><a href="#l179">179 &middot; The skeptic checks that the test came first only where a Fortress program can observe the rung&rsquo;s goal</a></li>
 </ul>
 <h3>Proposed changes</h3>
 <ul>
@@ -209,7 +210,7 @@ section.part.group > details.beside { margin-top: 22px; }
 
 <section id="s1" class="part">
 <h2>Landed since the curator&rsquo;s last approval</h2>
-<p>Sixty-four items, oldest first, none read yet. You have read every earlier item, and item 148. Each reason opens with its kind: a new rule, a changed rule, or no new rule. In the quoted skill text, &ldquo;you&rdquo; is the coordinator.</p>
+<p>Sixty-five items, oldest first, none read yet. You have read every earlier item, and item 148. Each reason opens with its kind: a new rule, a changed rule, or no new rule. In the quoted skill text, &ldquo;you&rdquo; is the coordinator.</p>
 <p>An item headed &ldquo;Landed with its default, for your review&rdquo; holds a change of a kind that waits for your yes to its exact words. It landed on 18 December by your go of about 01:3x UTC that day, for your review after the fact. Say which to revert, on its item or in chat.</p>
 <section id="l103" class="part item">
 <h3><span class="num">Change 103</span>How an entry cites a gap, and how a row cites a decision</h3>
@@ -861,6 +862,15 @@ section.part.group > details.beside { margin-top: 22px; }
 </div></div>
 <div class="note"><p><strong>Changed rule.</strong> The curator named Fable 5 beside Fable 5.1 as a version that he trusts, and the part knew only 5.1 and gave no identifier for 5. The bullets now run a worker on Fable 5 where he names it, by its identifier, as a script of the tree runs it. The rules on Fable&rsquo;s text, which held only while Fable was at 5.1, now cover a worker on Fable 5, on 5.1, and on 5.2 where he asks for it.</p></div>
 </section>
+<section id="l179" class="part item">
+<h3><span class="num">Change 179</span>The skeptic checks that the test came first only where a Fortress program can observe the rung&rsquo;s goal</h3>
+<div class="change solo"><div><span class="side legend"></span>
+<p class="where-in">references/batch.md, &ldquo;The roles&rdquo;, lines 58 and 59, the bullet on the skeptic and the bullet after it</p>
+<ul><li>The skeptic checks a rung&rsquo;s result after its worker, and builds nothing to check. <span class="cut">It</span><span class="add">If a Fortress program can observe the rung&rsquo;s goal, the skeptic</span> reads from the worker&rsquo;s transcript whether the test came first and failed. <span class="add">If the worker wrote no test, the skeptic checks the worker&rsquo;s account of what shows the goal met.</span> It runs its own small programs on the rung&rsquo;s build, ...</li>
+<li>It checks the result against the library&rsquo;s way, the ledger, sibling sites and the decisions on <span class="cut">record, and fixes</span><span class="add">record. It fixes</span> what it finds, <span class="add">by <code>fortress-repo</code>&rsquo;s rule of</span> test first.</li></ul>
+</div></div>
+<div class="note"><p><strong>Changed rule.</strong> The skeptic read from every worker&rsquo;s transcript whether the test came first and failed, while the curator&rsquo;s decision P-102, in the words that he chose on 18 December, puts a test first only where a Fortress program can observe the change&rsquo;s goal. So a skeptic could refuse a rung that rightly wrote no test, and had nothing to check in its place. The skeptic now checks the test&rsquo;s order only where a program can observe the rung&rsquo;s goal, and otherwise the worker&rsquo;s account of what shows the goal met, and it makes its own fixes by the worker skill&rsquo;s rule of test first.</p></div>
+</section>
 <div class="sources"><span class="label">References</span>
 <ul>
 <li>103 to 108: <code>2a46ab298</code>, and the cold read&rsquo;s fixes, <code>bfbc8cf6a</code>, on main on 2 December, shown against <code>91a454afa</code>. Provenance: references/sources.md, &ldquo;The curator&rsquo;s held rules, 2026-12-02&rdquo;.</li>
@@ -925,6 +935,7 @@ section.part.group > details.beside { margin-top: 22px; }
 <li>176: the curator&rsquo;s words of 15 December, 06:03 UTC: &ldquo;when we are planning the next batch workflow, ... we&rsquo;ll classify each rank as belonging to phases 4, 5, and 6&rdquo;; explorations/coordinator/process-engineering/record-growth/rungs-classification.md, &ldquo;Rules for the skills&rdquo;.</li>
 <li>177: the curator&rsquo;s words of 17 December, 10:01 UTC: &ldquo;Switching now to xhigh effort, which is my default of Opus 5.5 as coordinator and workers.&rdquo;, and of 10:02 UTC: &ldquo;This is not a change, it is the standing practice&rdquo;.</li>
 <li>178: the curator&rsquo;s words of 17 December, 07:39 UTC: &ldquo;Fable 5.1 or even 5&rdquo;. The identifier comes from explorations/coordinator/process-engineering/model-regression-test/run.sh. The rules on Fable&rsquo;s text reached Fable 5.2 by a fix of the cold read.</li>
+<li>179: <code>138ab709b4</code>, and the cold read&rsquo;s fixes, <code>378aeead0d</code>, on main on 18 December, shown against <code>138ab709b4^</code>. P-102 in the words of explorations/reviews/p102-test-first-2026-12-18.md, &ldquo;Formulation 2&rdquo;, which the curator chose by his answer &ldquo;Option 2&rdquo; in chat at about 15:1x UTC that day. The writer&rsquo;s reports: tmp/skill-writer/run-20261218-p102.log and run-20261218-p102-fixes.log; the cold read: tmp/skill-writer/coldread-p102.md. Provenance: references/sources.md, the lines on P-102 at the end of &ldquo;The week review&rsquo;s points, 2026-12-18&rdquo;. The same pass changed fortress-repo: changes 305 and 306 of the page of fortress-repo changes.</li>
 <li>Not on this page: <code>bf8e946da</code>, 24 November, which struck three contradictions in references/batch.md and references/record.md at the curator&rsquo;s order, with no skill writer and no cold read.</li>
 </ul>
 </div>
@@ -989,6 +1000,7 @@ section.part.group > details.beside { margin-top: 22px; }
 </dl>
 </section>
 <footer class="colophon">
+<p>Version 71, 18 December 2026: P-102 as rewritten on 18 December, <code>138ab709b4</code> and <code>378aeead0d</code>, shown as change 179, a changed rule of the skeptic in references/batch.md. No comment of the curator since version 70. The next item is 180.</p>
 <p>Version 70, 18 December 2026: the two skill passes of 18 December, <code>ee2e802658</code> to <code>8f015e4beb</code> and <code>3c2718950e</code> to <code>4d309329e0</code>, shown as changes 163 to 178 and as folds into changes 140, 145 and 157. Twelve of them, of kinds that wait for the curator&rsquo;s yes, landed with their defaults by his go of about 01:3x UTC that day, and are marked &ldquo;Landed with its default, for your review&rdquo;; the legend names the mark. Draft 160 landed as change 172 and left &ldquo;Proposed changes&rdquo;. The line numbers of the items whose passages the new lines moved are brought up to date. No comment of the curator since version 69. The next item is 179.</p>
 <p>Version 69, 16 December 2026: changes 161 and 162 added, a new rule and a changed rule from the held list loop study&rsquo;s fixes 1 and 3; the change to the promise bullet folded into change 157; the line numbers of the items whose passages the new lines moved brought up to date; the next item is 163.</p>
 <p>Version 68, 14 December 2026: changes 157 to 159 added, three new rules from the skill batch of 14 December; draft 160 proposed; the line numbers of the items whose passages the new lines moved brought up to date; the glossary gains decision site, representation table and held list; the next item is 161.</p>
