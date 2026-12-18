@@ -1,0 +1,15 @@
+(* Two coercions of K from types that neither exclude each other nor lie one below the other, with none from their meet, are an invalid overloading (advanced/overloading.tex, section "Meet Rule"; conversions-coercions.tex, section "Coercion Resolution"). *)
+component CoercionTieUncovered
+export Executable
+
+trait S end
+trait T end
+
+object K(tag: String)
+  coerce(s: S) = K("coercion from S")
+  coerce(t: T) = K("coercion from T")
+end
+
+run(): () = println(K("plain").tag)
+
+end

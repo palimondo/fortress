@@ -1140,14 +1140,15 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
     }
 
     def isDeclaredName(f: IdOrOpOrAnonymousName) = f match {
-        case SId(_,_,str) => IdentifierUtil.validId(str)
+        case SId(_,_,str) => IdentifierUtil.validId(str) ||
+                             str.startsWith(com.sun.fortress.compiler.NamingCzar.LIFTED_COERCION_PREFIX)
         case SOp(_,_,str,_,_) => NU.validOp(str)
         case _ => false
     }
 
     // the names whose declarations the overloading rules are checked for: every operator,
     // symbolic ones such as + and the subscripts as well as those named by a word of
-    // capitals, and each identifier that isDeclaredName admits (overloading.tex,
+    // capitals, each identifier that isDeclaredName admits, and each lifted coercion (overloading.tex,
     // "Principles of Overloading"); the export check reads it too, with isDeclarationName
     def isCheckedName(f: IdOrOpOrAnonymousName) = f match {
         case SOp(_,_,_,_,_) => true
