@@ -19097,3 +19097,7 @@ pointers to F-352 rewritten to F-396 in: P-33
 ### F-547
 
 2026-12-18 10:55Z · added · from `explorations/reviews/size-conditions-design-2026-12-18.md`, "9. For the record" · by week-review record worker (Opus), at the coordinator's brief: owed since 2026-12-18 (BOOT.md, "Owed to the record"); the design read it in the code, and the probe's base runs and this worker's run show the compiled half and narrow the walk half
+
+### F-548
+
+2026-12-18 21:29Z · added · from `explorations/compile-ladder/rung-runtime-instance-caches-checked/REPORT.md`, "What changed and why" · from `explorations/compile-ladder/rung-runtime-instance-caches-checked/SKEPTIC.md`, "The fix" · by climb batch 42 gather: rung H record.md, The FACTS entry, folded

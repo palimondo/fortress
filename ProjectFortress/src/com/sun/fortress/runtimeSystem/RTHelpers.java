@@ -6,6 +6,7 @@ package com.sun.fortress.runtimeSystem;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 import org.objectweb.asm.MethodVisitor;
 import org.objectweb.asm.Opcodes;
@@ -97,7 +98,7 @@ public class RTHelpers {
         String class_we_want = tcn.substring(0,begin_static_params+1) + // self_class + ";" +
             sig.substring(1) + tcn.substring(envelope);
         class_we_want = Naming.mangleFortressIdentifier(class_we_want);
-        return RTHelpers.loadClosureClass(l, t, class_we_want);
+        return RTHelpers.loadClosureClass(l, t, class_we_want, sig);
     }
 
     //generic method in generic trait
@@ -116,28 +117,47 @@ public class RTHelpers {
         String class_we_want = tcn.substring(0,begin_static_params+1) + // self_class + ";" +
             Useful.substring(sig,1,-1) + Naming.GENERIC_SEPARATOR + trait_sig.substring(1) + tcn.substring(envelope);
         class_we_want = Naming.mangleFortressIdentifier(class_we_want);
-        return RTHelpers.loadClosureClass(l, t, class_we_want);
+        return RTHelpers.loadClosureClass(l, t, class_we_want, sig);
     }
 
     /**
+     * The closure of a generic method's instance that table t keeps under key l for the static
+     * arguments' text sig, or null.  The key is a hash of the text
+     * (CodeGen.emitFindGenericMethodClosure), so a hit compares the text that its closure was
+     * made for, by identity first.  The method's finder calls it
+     * (CodeGen.generateGenericMethodClosureFinder).
+     */
+    public static Object cachedGenericMethodClosure(BAlongTree t, long l, String sig) {
+        for (BAlongTree.Instance i = (BAlongTree.Instance) t.get(l); i != null; i = i.next)
+            if (i.madeFor == sig || sig.equals(i.madeFor))
+                return i.instance;
+        return null;
+    }
+
+    /**
+     * Loads class_we_want, and returns the closure that table t keeps under key l made for
+     * madeFor, the static arguments' text or serial numbers, making it and keeping it there
+     * where the table has none; one made for other static arguments under the same key stays.
      * @param l
      * @param t
      * @param class_we_want
+     * @param madeFor
      * @throws Error
      */
     static Object loadClosureClass(long l, BAlongTree t,
-            String class_we_want) throws Error {
+            String class_we_want, Object madeFor) throws Error {
         Class cl;
         try {
             ClassLoader icl = MainWrapper.icl;
             cl = icl.loadClass(Naming.sepToDot(class_we_want));
             // cl = Class.forName(class_we_want, true, icl);
             synchronized (t) {
-                Object o = t.get(l);
-                if (o == null) {
-                    o = cl.newInstance();
-                    t.put(l,o);
-                }
+                BAlongTree.Instance first = (BAlongTree.Instance) t.get(l);
+                for (BAlongTree.Instance i = first; i != null; i = i.next)
+                    if (Objects.deepEquals(i.madeFor, madeFor))
+                        return i.instance;
+                Object o = cl.newInstance();
+                t.put(l, new BAlongTree.Instance(madeFor, o, first));
                 return o;
             }
         } catch (VerifyError e) {
@@ -164,10 +184,11 @@ public class RTHelpers {
             hash = hash + params[i].getSN()*MagicNumbers.a(i);
         }
         
-        //look in tree
-        Object o = t.get(hash);
-        if (o != null) 
-            return o;
+        //look in tree: a hit is the closure made for these static arguments; a generic
+        //method's table also keeps its finder's closures, made for a text
+        for (BAlongTree.Instance i = (BAlongTree.Instance) t.get(hash); i != null; i = i.next)
+            if (i.madeFor instanceof long[] && sameSerialNumbers((long[]) i.madeFor, params))
+                return i.instance;
         
         //otherwise, get new instance by building class to get
         StringBuilder paramList = new StringBuilder(Naming.LEFT_OXFORD);
@@ -177,8 +198,18 @@ public class RTHelpers {
         String className = stem.substring(0,insertLoc) + paramList.toString() + stem.substring(insertLoc+2);
         String class_we_want = Naming.sepToDot(Naming.mangleFortressIdentifier(className));
         
-        //load closure class and save into table
-        return loadClosureClass(hash,t,class_we_want);   
+        //load closure class and save into table, with the serial numbers that it is made for
+        long[] serialNumbers = new long[params.length];
+        for (int i = 0; i < params.length; i++) serialNumbers[i] = params[i].getSN();
+        return loadClosureClass(hash,t,class_we_want,serialNumbers);   
+    }
+
+    /* Whether serialNumbers are those of the static arguments params. */
+    private static boolean sameSerialNumbers(long[] serialNumbers, RTTI[] params) {
+        if (serialNumbers.length != params.length) return false;
+        for (int i = 0; i < params.length; i++)
+            if (serialNumbers[i] != params[i].getSN()) return false;
+        return true;
     }
 
     public static Object loadClosureClass(BAlongTree t, String stem, RTTI param1) {
