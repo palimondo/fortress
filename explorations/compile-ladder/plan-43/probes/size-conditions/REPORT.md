@@ -132,12 +132,14 @@ Two corrections between the first run on the change and the last: the nine compi
 
 ### The suites, the count stage and the checker's time
 
-The suites, once each, on the prototype's last code state, in the worktree (`ant testSystem`, then `ant testQuick`, which build first):
+The suites, once each on the patch's last code state (the follow-up's), in the worktree (`ant testFast`, then `ant testSystem`, which build first):
 
-- `ant testSystem`: BUILD SUCCESSFUL, 5 minutes 10 seconds; shards 264, 258, 263 and 263 tests, 1048 in all, 0 failures, 0 errors (the batch-41 gate's four shards also sum to 1048).
-- `ant testQuick`: BUILD SUCCESSFUL, 10 minutes 19 seconds; compiler 2119 tests, library 86, othercompiler 263, 0 failures, 0 errors.
+- `ant testFast`: BUILD SUCCESSFUL, 24 minutes 55 seconds (the machine was loaded by other work, load average about 11); compiler 2137 tests, library 86, othercompiler 263, onelibrary 243, the misc track's unit tests, 0 failures, 0 errors. The onelibrary track runs because the code generator's `nat` tag changes every jar's translation data.
+- `ant testSystem`: BUILD SUCCESSFUL, 9 minutes 33 seconds; shards 266, 261, 266 and 265 tests, 1058 in all (1048 before the ten new walk tests), 0 failures, 0 errors.
+- The four-thread atomic runs (`gate.md`), since the change is in the class loader: the gate's loop of 24 programs, each compiled and then run three times at `FORTRESS_THREADS=4`, on the patch's build after the VM's restart (`ant compileAll` kept both caches folders: the build's stamp had not changed). 72 runs, each PASS; no COMPILE-FAILED, NO-PASS or TIMEOUT-TWICE. The same loop on the same build, before the restart, also gave 72 PASS.
+- At one thread, since the change is in the class loader (`tests-writing.md`; the harness ran them at four): the loader's two tests and the two compiled acceptance tests, compiled and run directly with `FORTRESS_THREADS=1`. `SizeLoaderConditionCompiled` prints `REACHED` and exits 1 with '...$Small⟦5⟧ does not meet the where clause of its type: 5 < 5.'; `NatArithBeyondRun` prints `REACHED` and exits 1 with '...: the static argument -1 is out of range for a nat parameter, whose values are those of NN32, 0 to 4294967295.'; `SizeConditionsCompiled` and `SizeConditionComparisonsCompiled` print `PASS` and exit 0. Each meets its `.test` keys.
 
-So no gated test changes its verdict: the existing numeral tests, the only gated programs with a size condition, keep theirs under the shared evaluator. Not run: `ant testOneLibrary`, `testSpecData` and the demos (no example of the specification and no demo holds a size condition, by grep).
+On the first form of the patch, before the follow-up: `ant testSystem` 1048 tests and `ant testQuick` 2468 tests, 0 failures each. No gated test other than `NatArithBeyondRun` changes its verdict: the existing numeral tests, the only gated programs with a size condition, keep theirs under the shared evaluator. Not run: `testSpecData` and the demos (no example of the specification and no demo holds a size condition, by grep).
 
 The count stage (`explorations/coordinator/tools/checker-count/run.sh`), the base from `fortress-base42`, the change from the worktree, one run each: the two tables are equal (total 0, locations 0, crash none), and the two `run.txt` files are equal once each run's tree path is replaced by one word. Time: base 2m12s, change 2m04s, real; within noise. No second pass for speed was made: the change adds, on every arrow made from a declaration, one scan of its where clause for a size condition, and on every kind environment extended with a where clause, one filter; on the library, which has no size condition, nothing more. Each conditioned call costs one evaluation of a few nodes, not measured.
 
