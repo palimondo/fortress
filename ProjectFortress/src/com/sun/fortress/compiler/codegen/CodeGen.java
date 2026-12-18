@@ -9623,7 +9623,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * A numeral's place whose value is made once (P-176): the expression it computes, the
      * call of the numeral's coercion or a program's type's own minus on that call, and the
      * static field that holds the result and the method that fills it.  The component's
-     * class makes it when it loads (owner null), or, where the place's type names a type
+     * class makes it when it loads (owner null; its field is final, and the method fills the
+     * field early), or, where the place's type names a type
      * variable, the class that holds the field makes it at the place's first evaluation in
      * each of its instances (genericNumeralPlace).
      */
@@ -9631,18 +9632,21 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         final Expr whole;
         final _RewriteFnApp app;
         final String field;
+        final String early;
         final String init;
         final String desc;
         final String owner;
         NumeralCoercionSite(Expr whole, _RewriteFnApp app, int k, String desc) {
             this.whole = whole; this.app = app; this.desc = desc;
             this.field = "numeral$coercion$" + k;
+            this.early = "numeral$early$" + k;
             this.init = "numeral$init$" + k;
             this.owner = null;
         }
         NumeralCoercionSite(Expr whole, _RewriteFnApp app, String owner, String field, String init, String desc) {
             this.whole = whole; this.app = app; this.desc = desc;
             this.field = field;
+            this.early = null;
             this.init = init;
             this.owner = owner;
         }
@@ -9802,20 +9806,24 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     /**
      * Each numeral's place is one value (P-176), made once: the component's
      * class computes it in its static initializer, when it loads, and keeps it
-     * in a static field that each evaluation of the place reads. A coercion
-     * that raises fails the load of the component's class.
+     * in a static final field that each evaluation of the place reads, written
+     * here alone: the JVM refuses a write of a final static field outside the
+     * static initializer from class-file version 53. A coercion that raises
+     * fails the load of the component's class.
      */
     private void emitNumeralCoercionSites() {
         for (NumeralCoercionSite site : numeralCoercionSites) {
             if (site.owner != null) continue;
             mv.visitMethodInsn(INVOKESTATIC, packageAndClassName, site.init, "()" + site.desc);
-            mv.visitInsn(POP);
+            mv.visitFieldInsn(PUTSTATIC, packageAndClassName, site.field, site.desc);
         }
     }
 
     /**
-     * Each place's static field, and the method that fills it once, where it
-     * is not yet filled, and answers it.
+     * Each place's static final field, and the method that makes its value once
+     * and answers it, called by the static initializer and by a read before the
+     * initializer's turn (readPlace); the value waits in a private field until
+     * the initializer writes the final one.
      */
     private void emitNumeralSiteInitializers() {
         CodeGenMethodVisitor savedMv = mv;
@@ -9823,10 +9831,11 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             for (NumeralCoercionSite site : numeralCoercionSites) {
                 if (site.owner != null) continue;
                 cw.visitField(ACC_PUBLIC + ACC_STATIC + ACC_FINAL, site.field, site.desc, null, null);
+                cw.visitField(ACC_PRIVATE + ACC_STATIC, site.early, site.desc, null, null);
                 mv = cw.visitCGMethod(ACC_PUBLIC + ACC_STATIC, site.init, "()" + site.desc, null, null);
                 mv.visitCode();
                 org.objectweb.asm.Label done = new org.objectweb.asm.Label();
-                mv.visitFieldInsn(GETSTATIC, packageAndClassName, site.field, site.desc);
+                mv.visitFieldInsn(GETSTATIC, packageAndClassName, site.early, site.desc);
                 mv.visitJumpInsn(IFNONNULL, done);
                 _RewriteFnApp saved = emittingNumeralSite;
                 emittingNumeralSite = site.app;
@@ -9836,9 +9845,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                 } finally {
                     emittingNumeralSite = saved;
                 }
-                mv.visitFieldInsn(PUTSTATIC, packageAndClassName, site.field, site.desc);
+                mv.visitFieldInsn(PUTSTATIC, packageAndClassName, site.early, site.desc);
                 mv.visitLabel(done);
-                mv.visitFieldInsn(GETSTATIC, packageAndClassName, site.field, site.desc);
+                mv.visitFieldInsn(GETSTATIC, packageAndClassName, site.early, site.desc);
                 methodReturnAndFinish();
             }
         } finally {
