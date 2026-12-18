@@ -65,7 +65,7 @@ committing within a week of its username starting, on the same files.
 | **Changhee Park** (8) | changhee.park | 2010-04 → 2012-06 | High — pattern-matching desugarer/typechecker; KAIST, Ryu's group |
 | **Claire Alvis** (7) | Claire Alvis | 2012-05 → 2012-07 | Certain by name — deterministic random numbers, contention management; Flood's commits mention "pair programming with calvis" |
 | senokay (19) | senokay | 2010-06 → 2010-08 | Unresolved — summer 2010, ReflectiveQuickCheck library (intern-shaped tenure) |
-| Crink (26) | Crink | 2008-10 → 2010-04 | Unresolved — editor support (GtkSourceView), library fixes "tested at work"; likely external SCA contributor |
+| Crink (26) | Crink | 2008-10 → 2010-04 | Unresolved — editor support (GtkSourceView), library fixes "tested at work"; likely external SCA contributor. The history's account of the handle (no name or address; commit messages that speak of the team as others; library code only, `ZZ`'s `narrow` and `widen` among it, corrected by the core team at least once): the exchange of 2026-10-31 09:16 to 09:43 UTC (`explorations/reviews/small-integer-conversions-2026-12-18/evidence/transcript-excerpts.md`, Episode 1) and `explorations/reviews/integer-conversions-2026-11-06.md`, section 3.2 |
 | joeuser (9) | joeuser | 2007-06 → 2007-07 | Unresolved — real ASTGen work under a placeholder account |
 | envia (2) | envia | 2010-06-15 | Unresolved — one-day DPLL-in-Fortress contribution |
 

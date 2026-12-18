@@ -280,6 +280,8 @@ None of the existing numeral tests changes: their clauses name only the four num
 
 ## 6. When, and where in PLAN
 
+**Since this note (2026-12-18, his words of 04:59 UTC):** Step 1 is a rung of climb batch 42: "I guess we should build this. If it needs to be split, then let the preparatory work be done here and the remaining in the next climb batch. If the Fable planner decides to split the climb batch 42 into several runs with dependent steps separated, the dependent rungs separated in different runs, we'll shove it in." The word rung goes in the next climb batch, or in a later run of batch 42. The table's "PLAN's home" for Step 1 below is the note's default as written before that word; PLAN holds the place.
+
 | step | needed | PLAN's home |
 |---|---|---|
 | Step 1, (a) to (d), (f), (g) | for the words' first form: their numerals (P-174), their bound, and which members each width has | phase 6: one rung of the checker and walk in the batch after 42, batch B1, beside the word rung and the small types' rung. It shares no file with them, since the word rung edits the library and Step 1 edits the checker, walk, the loader and the parser |
@@ -309,7 +311,7 @@ The link probe of the reset check-in (the link design's section 7) already asks 
 
 ## 8. Decisions not taken (for the curator)
 
-1. **When Step 1 is built.** Default: beside the word rung in batch B1, with part (e) before it if the probe shows the stop of questions 1 or 2. Other ways: all of Step 1 before the word rung; Step 1 inside the word rung.
+1. **When Step 1 is built.** Default: beside the word rung in batch B1, with part (e) before it if the probe shows the stop of questions 1 or 2. Other ways: all of Step 1 before the word rung; Step 1 inside the word rung. **Answered** by his words of 04:59 UTC on 2026-12-18 (section 6): Step 1 is a rung of batch 42, before the word rung.
 2. **An open condition at a call or a coercion.** Default: accepted only where the declaration's own clauses state it alike, and otherwise refused; open conditions at a type's use are left to where the type is made, as kinds are. Other way: every open condition left to the instance on both paths. That way accepts generic code such as `popCount` at once, but it needs the compiled path to check conditions at run time (for example a condition that the loader computes when it stamps, tested at the member's entry), or it adds a difference between the paths. And Step 2 would later refuse programs that it had accepted.
 3. **The exponent of a size.** Default: any bracketed size, in the parser and the specification's grammar. Other ways: a `where`-clause variable defined by an equation; no static bound on the word's numerals.
 4. **`maxBinaryWordBitLog`.** Default: its numeral, 6 until the 128-bit types. Other way: a static constant of kind `nat`, which no text defines.

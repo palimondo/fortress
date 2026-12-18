@@ -347,10 +347,10 @@ Review-queue item 661 places fork 8's residue, with 8c declined by P-190, inside
 
 ### 9.1 8l: a bounds check that C2 can inline (rung F8l)
 
-- **What it does.** The three `offset`s of `Library/FortressLibrary.fss` are written so that C2 inlines them: at rank 2 no tuple made, and the two comparisons in fewer bytes. The check and its error stay at every subscript.
-- **Why first.** It needs no store and no other answer, keeps every check and its error, and reaches every subscript of every program. The sized-bounds probe's variant O, which dropped the check's lines and kept the call and the tuple, took 0.98 ms (17 %) off C5's step with the product's kernel in, every round; on F1 it was within the spread for C5, and C4 was 0.31 ms slower in each of three rounds (measured: the array review, section 9, 8l). The probe inferred that the cost is the call, not the test; this rung measures that.
+- **What it does.** The three `offset`s of `Library/FortressLibrary.fss` test each index with plain `<` comparisons, with no chained comparison, `<=`, `NOT`, `AND` or literal (F-514; `perf-probes/offset-cost/offset-plain.patch`). The check and its error stay at every subscript.
+- **Why first.** It needs no store and no other answer, keeps every check and its error, and reaches every subscript of every program. The sized-bounds probe's variant O, which dropped the check's lines and kept the call and the tuple, took 0.98 ms (17 %) off C5's step with the product's kernel in, every round; on F1 it was within the spread for C5, and C4 was 0.31 ms slower in each of three rounds (measured: the array review, section 9, 8l). The offset-cost probe then measured the cause and the form. C2 already inlines `offset` at every compiled subscript of C5; the check costs by the size and the depth that its Boolean-valued calls bring into the compile, not by the call (F-513). The plain form took 0.88 ms (15.6 %) off C5's step on slice 3's Java product and 1.45 ms (20.3 %) on slice H's leaf, more than removing the test's lines, every round, with C4 within the spread (F-514). Its rank-2 `offset` has more bytes than today's: fewer and shallower Boolean-valued calls make it cheap, not fewer bytes or no tuple.
 - **Depends on** L2a, so that the step can show the gain (the array review: after 2d's rules inside a method).
-- **Test first.** The bounds check's error at a wrong index, at ranks 1 and 2, on both paths. Shape: the rank-2 `offset` makes no tuple.
+- **Test first.** The bounds check's error at a wrong index, at ranks 1 and 2, on both paths. Shape: no chained comparison, `<=`, `NOT` or `AND` in the three `offset`s (F-514).
 - **Size:** 1 rung with its measurement (the array review's estimate).
 
 ### 9.2 8i: a typed index (rungs F8i-a and F8i-b)
