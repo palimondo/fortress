@@ -22829,3 +22829,15 @@ rewritten
 rewritten
 
 | 444 | under walk, an overloading of a dotted method across inheritance that the Meet Rule refuses is accepted and dispatched: `m(x: ZZ32)` in `trait Tm` beside `m(x: Any)` in `object Om extends Tm` prints 1 and 2 | NEGATIVE-VERIFIED | implementation gap (walk) | `Specification/advanced/overloading.tex`, "Meet Rule" | none | climb batch 6 rung R's second skeptic | siblings: R-544, R-735. `Om` provides no `m` for `(Om, ZZ32)`, and neither `(Om, Any)` nor `(Tm, ZZ32)` is below the other; the checker refuses, 'Invalid overloading of m in trait Om'. With a size on `Tm`'s `m` (`m[\nat n\](x: ZZ32)`) too: both print `1` and `2`, cold, at c124c6b65. One `OverloadedMethod` compares an object's inherited and own `m` without the receiver (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Constructor.java:388`), save two generic dotted methods, read with theirs (`OverloadedFunction.methodPairValid`): that pair is refused (`tests/GenericMethodObjectWiderBoundNoMeetWalk.fss`). Probes and full text: history, R-444 |
+
+### Row 1486
+
+note added
+
+| 1486 | the code generator stops on an object that inherits one `opr`-parameterised functional method through two traits, `trait L extends Baz[\BOXTIMES\]`, `trait R extends Baz[\BOXTIMES\]`, `object Bar extends { L, R }`: 'Two arms of a dispatch method that their order cannot tell apart' | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/traits.tex`, "Method Declarations" | explorations/compile-ladder/fix-deterministic-compile/probes/OrphanDiamondB.fss | the determinism fix, its skeptic | At 808c6ef236, `fortress compile` stops with a CompilerError from `ARM_ORDER` (`compiler/OverloadSet.java:415`), in `TopSort.prioritized` called by `OverloadSet.split` from `CodeGen.generateTopLevelOverloads`; its two arms are `L.?(self:Baz[\?\], y:ZZ32):ZZ32` and `R.?(...)`, the one inherited method once for each trait. The same at 3bd0dea8a6. Walk refuses it at load: 'fails the Meet Rule' between Baz's OP and the library's juxtaposition. |
+
+### Row 1502
+
+note added
+
+| 1502 | the compiled checker does not hold an `opr`-parameter method to the overloading rules beside its component's operators: `opr OP(self, y: ZZ32): ZZ32` in `trait Baz[\opr OP\]` beside a top-level `opr BOXTIMES(a: Any, b: ZZ32): String` compiles, and `Bar BOXTIMES 3` prints 4 | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/trait-parameters.tex`, "Operator Parameters" | explorations/compile-ladder/fix-deterministic-compile/probes/OprOwnOperator.fss | the varargs expansion fix | siblings: 918, 1486, 1512. The specification asks such a method to satisfy the rules with every operator declaration of its component. At d90e35fd11 on both libraries; walk refuses the probe at load: 'fails the Return Type Rule: the second is more specific'. Against the library's operators walk refuses, with an empty cache, any such method of a trait that excludes nothing (probe OrphanSingle.fss, against the array-and-number `+`); the checker judges against the library by the No Duplicates Rule only (R-918). |
