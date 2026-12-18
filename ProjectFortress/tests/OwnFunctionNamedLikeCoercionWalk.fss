@@ -1,0 +1,17 @@
+(* A program's own top-level function named coerce_Celsius is a plain function that its call runs, coerce_Celsius being an identifier and no reserved word (lexical-structure.tex, section "Reserved Words"). *)
+component OwnFunctionNamedLikeCoercionWalk
+export Executable
+
+trait Celsius
+  getter deg(): ZZ32
+end
+object C(deg: ZZ32) extends Celsius end
+
+coerce_Celsius(x: ZZ32): Celsius = C(x + 1000)
+
+run(): () = do
+  c: Celsius = coerce_Celsius(5)
+  assert(c.deg, 1005, "coerce_Celsius(5) runs the program's own function")
+end
+
+end
