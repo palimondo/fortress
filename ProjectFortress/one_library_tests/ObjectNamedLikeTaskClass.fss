@@ -1,0 +1,23 @@
+(* An object named task0 beside a parallel call, whose first task class is the component's task 0, compiles, links and runs. *)
+component ObjectNamedLikeTaskClass
+export Executable
+
+object task0
+  getter v(): ZZ32 = 7
+end
+
+work(n: ZZ32): ZZ32 = do
+  var s: ZZ32 = 0
+  for i <- seq(0#n) do s := s + i end
+  s
+end
+
+add(a: ZZ32, b: ZZ32): ZZ32 = a + b
+
+run(): () = do
+  assert(add(work(3), work(4)), 9, "the parallel call's sum")
+  assert(task0.v, 7, "the object task0's getter")
+  println("PASS")
+end
+
+end
