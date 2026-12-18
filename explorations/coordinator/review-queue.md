@@ -4,11 +4,11 @@
 
 The consequential items that stay after the triages of 2026-11-23 and 2026-12-08, grouped by the work on PLAN's road that needs his word, in PLAN's order; each line gives the question and its default, and the item's own text in (b) gives the other way, the cost, the home and its "Needed by" line. A landing files only its consequential items here, each with its "Needed by" line, and brings this section and its counts in line; its other defaults go to FACTS or the gap ledger (`coordinator/tools/record-landing/routing.md`). PLAN's order since its consolidation of 2026-12-18: climb batch 42, the house-cleaning, first; then the optimization work, which starts with the representation program (his words of 05:21 UTC on 2026-12-18, PLAN, "Climb batch 42's content").
 
-**Counts**, 63 open items, all consequential:
+**Counts**, 64 open items, all consequential:
 - Before climb batch 42's launch: 2.
 - Before the planner's update of climb batch 42: 3.
 - Before the planner's update of climb batch 42, and at the latest before the prelude's deletion rung: 9.
-- Before the rung of the size conditions' Step 1 (climb batch 42): 2.
+- Before the rung of the size conditions' Step 1 (climb batch 42): 3.
 - Before the word rung: 8.
 - Before the rung that changes `mul`'s leaf or measures the knob's value on the landed tree: 1.
 - Before the checker rung that takes R-1348 and R-834: 1.
@@ -43,9 +43,10 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
 - **319.** `CompilerSystem` (H4): deleted with the prelude, its importers on the one library's `System`, or its better words carried first; reopened at his doubt of 12:31 UTC on 2026-12-14. No default on record.
 - **692.** P-37's gate in his words, written at the coordinator's decision of 2026-12-15, not at his yes: confirmed? Default: confirm as landed.
 
-**Before the rung of the size conditions' Step 1** (PLAN, "Climb batch 42's content": the probe's finished patch, which the rung applies, builds both defaults).
+**Before the rung of the size conditions' Step 1** (PLAN, "Climb batch 42's content": the probe's finished patch, which the rung applies, builds every default).
 - **682.** An open size condition at a call or a coercion: accepted only where the declaration's own clauses state it alike, or left to the instance on both paths. Default: the first, the design's, built in the patch.
 - **683.** The exponent of a size: any bracketed size, a `where`-clause variable defined by an equation, or no static bound on a word's numerals. Default: any bracketed size, the design's, built in the patch.
+- **701.** The class loader's refusal of a size outside its kind or of a class whose size condition fails: a `java.lang.Error`, or a Fortress exception that a program's `catch` takes. Default: the patch's `java.lang.Error`, the planner's at the update of climb batch 42 (its fork X23).
 
 **Before the word rung** (PLAN, "Climb batch 42's content": the binary words and the integers restated on them, in the batch after 42 or a later run of batch 42 at his words of 04:59 UTC on 2026-12-18; and the low-bits forms on the 8- and 16-bit types, which wait until batch 42 has landed by his words of 01:38 UTC).
 - **677.** `narrow` and `widen`: through the whole integer family, one step each, or nowhere, the low bits by the word's `lowHalf`; and whether `signed`, `unsigned` and `big` go with them. Default, the design's and the second Fable 5 reading's, not his: nowhere, `bitsAs…` kept; the deletion of `signed`, `unsigned` and `big` waits for his yes.
@@ -296,7 +297,7 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
    - Home: `reviews/binary-word-link-design-2026-12-18.md`, sections 5 and 10, item 8; `HELD.md`, the principle candidate of 02:4x; POSITIONS P-190, P-58
    - Needed by: the word rung.
 
-### Sizes and arrays (10)
+### Sizes and arrays (11)
 
 30. **A size known only at run time: way 4a and his decision on sizes.** A size is a number used as a static parameter, as in `Array1[\RR64, n\]`. The library's `reflect` turns a number known only at run time into a value that carries it. Way 4a lets the checker read such an argument as a size fixed for that call.
    - Landed: Way 4a, built by batch 13 after his question of 2026-10-09T15:10:56Z whether forks 2 and 3 could go into the next batch, at the judgement's default; it waits for his review; ten library calls cleared. It reads an opened size as bound for the call, not as unknown. Since climb batch 39b's rung S (`c27be3936`) the compiled path runs such a call too: the code generator instantiates the callee when the call runs, the size read off the value (F-456; `compiler_tests/NatOpenRun`).
@@ -365,6 +366,13 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
    - Its cost: Under the default, nothing now. Under (a), about 300 lines for Step 2 and an unsized rung for Step 4, each depending on Step 1. Step 3 cannot enter batch 42 at a default, since it revises P-55, a decision of his.
    - Home: `reviews/size-conditions-design-2026-12-18.md`, sections 3.2 to 3.5, 6 and 8, item 5; POSITIONS P-55; R-767; PLAN, "Off the path, parked"
    - Needed by: the planner's update of climb batch 42, which takes what he does not say waits.
+
+701. **When the class loader makes a generic instance at a size outside its kind, or a class whose size condition fails, does the run stop with a `java.lang.Error`, as the size conditions' patch builds it, or with a Fortress exception that a program's `catch` takes (climb batch 42's fork X23)?** The design makes the loader check, when it first makes a class at a size, the size's kind (R-675's repair) and the class's own condition, and says that a run that reaches such a class "stops with a defined error"; it names no type (`reviews/size-conditions-design-2026-12-18.md:114`). The probe's patch refuses with `throw new Error(refused)`, the condition's words its message, and leaves the type open: "The type is the curator's or the rung's choice." (`compile-ladder/plan-43/probes/size-conditions/REPORT.md:176`). A run reaches the refusal only from generic code whose open condition the checker left to the instance, as at a type's use (item 682). The specification, the team's library and the peers say nothing on it. Opened 2026-12-18 at the planner's update of climb batch 42.
+   - Landed: nothing on `main`; the patch's `java.lang.Error`, which rung Z of climb batch 42's run 1 applies whole. Default, the planner's, not his: the `java.lang.Error`, as the loader already refuses a template's stale or unreadable data (`runtimeSystem/InstantiatingClassloader.java:2589-2591` at `059a990bb5`).
+   - The other way: a Fortress exception that a program's `catch` takes, declared in the library, so that a program can recover from an instance that its sizes refuse.
+   - Its cost: Under the default, nothing more. Under the other way, one line of the loader and a declaration of the one library, with a test that catches it; the rung that makes it changes Z's tests that expect the `Error`.
+   - Home: `coordinator/CLIMB-BATCH-42.md`, section 3, fork X23, and rung Z; `compile-ladder/plan-43/probes/size-conditions/REPORT.md`, "Decisions not taken"; `reviews/size-conditions-design-2026-12-18.md`; R-675, whose repair is the loader's check of a size's kind
+   - Needed by: the rung of the size conditions' Step 1 in climb batch 42, which lands the default; a later rung changes it at his word.
 
 ### The library's generators, strings and comparisons (8)
 
