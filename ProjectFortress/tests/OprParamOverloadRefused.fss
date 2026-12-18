@@ -1,7 +1,7 @@
 component OprParamOverloadRefused
 export Executable
 
-(* Three instantiations of operator parameters break the overloading rules, so the program is refused: an operator parameter's method beside the component's own operator, two operator parameters given one operator, and an operator parameter given the name of another operator method of its object (Specification/basic/trait-parameters.tex, section "Operator Parameters"; basic/overloading.tex). *)
+(* Three instantiations of operator parameters break the overloading rules, so the program is refused: an operator parameter's method beside the component's own operator, two operator parameters given one operator, and an operator parameter given the name of another operator method of its object (Specification/basic/trait-parameters.tex, section "Operator Parameters"; basic/overloading.tex, section "Principles of Overloading"). *)
 
 trait Baz[\opr OP\]
   opr OP(self, y: ZZ32): ZZ32 = y

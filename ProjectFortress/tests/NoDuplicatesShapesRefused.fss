@@ -12,7 +12,7 @@
 component NoDuplicatesShapesRefused
 export Executable
 
-(* Each pair below declares one domain twice, as two parameter lists of one shape, as () and a parameter of type (), as a varargs expansion and a pair, or as one bound set written in two orders, so the No Duplicates Rule refuses each pair (Specification/basic/overloading.tex, "No Duplicates Rule"; basic/functions.tex, "Function Declarations"). *)
+(* Each pair below declares one domain twice, as two parameter lists of one shape, as () and a parameter of type (), as a varargs expansion and a pair, or as one bound set written in two orders, so the No Duplicates Rule refuses each pair (Specification/advanced/overloading.tex, section "Declarations with Static Parameters", the No Duplicates Rule; basic/functions.tex, section "Function Applications"). *)
 
 trait A end
 trait B end
