@@ -73,12 +73,15 @@ tests/DispatchRenamedGenericArmWalk.fss	prelude
 tests/DispatchSwappedGenericArmWalk.fss	prelude
 tests/DispatchSymmetricSortedWalk.fss	prelude
 tests/DivPrecedence.fss	prelude
+tests/DoubleStruckNumberAliases.fss	one
 tests/ExclusionArrayScalarLibraryShapeWalk.fss	one
 tests/ExclusionSelfTypeScalarRightWalk.fss	one
 tests/ExclusionVectorScalarWalk.fss	one
 tests/ExitOutOfAtomicWalk.fss	prelude
 tests/ExitThroughCatchWalk.fss	one
 tests/ExpectedTypeFixMethodField.fss	one
+tests/ExportTypeAliasDiffers.fss	one
+tests/ExportTypeAliasMissing.fss	one
 tests/ExtendsClauseSizeArithWalk.fss	one
 tests/ExtendsGenericAtAnyWalk.fss	prelude
 tests/FieldInitializerLaterFieldRefusedWalk.fss	one
@@ -253,6 +256,10 @@ tests/TryFinallyNoCatchWalk.fss	one
 tests/TupleBinding.fss	prelude
 tests/TupleBinding2.fss	prelude
 tests/TupleOrderMixedWalk.fss	one
+tests/TypeAliasExpansion.fss	one
+tests/TypeAliasImported.fss	one
+tests/TypeAliasOverloadRefused.fss	one
+tests/TypeAliasRecursiveRefused.fss	one
 tests/TypecaseNoMatchUncheckedWalk.fss	prelude
 tests/TypecaseTupleArmUndefinedNameRefusedWalk.fss	one
 tests/TypecaseTypeOnlyElementWalk.fss	one
