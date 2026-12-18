@@ -14,7 +14,8 @@
 
 - The size conditions' Step 1 finish-up: the probe worker, resumed, finishing its open items (gated tests, the loader's part of (e) with the code generator's `nat`/`int` tag, an open condition at a coercion refused, the exponent cap, the three defects' tests) in `/home/user/fortress-sizeprobe`; its folder `explorations/compile-ladder/plan-43/probes/size-conditions/` (`REPORT.md`, `size-conditions.patch`, resume line).
 - Rung C's finish-up: an Opus worker finishing the getter probe's patch (`plan-42/probes/getter-method-checking/`): tests first, the whole tracks, two unreached cases.
-- Next, one at a time: A's finish-up (`plan-42/probes/type-aliases/`), then F's (`perf-probes/frames-probe/` with `raise-69/` and the no-load registry). PLAN, the line "At his word of about 05:0x UTC": any the limit stops is resumed from its pushed work after the reset, beside the skills update, before the Fable read of the final plan.
+- Paused at his word of 05:2x, for after the reset, one at a time: A's finish-up (`plan-42/probes/type-aliases/`), then F's (`perf-probes/frames-probe/` with `raise-69/` and the no-load registry). He waits for the two running workers, then clears the session; the reset check-in wakes it.
+- The first step after the reset, before the planner's update (PLAN, the first line of "Work that can start now"): the past week's review of his and the coordinator's messages alone, for alignment and dropped promises, then the record corrected and PLAN consolidated under his rule that everything discussed belongs to batch 42 unless he said it waits. PLAN, the line "At his word of about 05:0x UTC": any the limit stops is resumed from its pushed work after the reset, beside the skills update, before the Fable read of the final plan.
 
 ## His go and his words of tonight (PLAN, "Work that can start now")
 
