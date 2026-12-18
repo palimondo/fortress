@@ -1,10 +1,9 @@
 package com.sun.fortress.compiler;
 
 import java.util.ArrayList;
-import java.util.HashSet;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 
 import com.sun.fortress.compiler.index.ApiIndex;
 import com.sun.fortress.compiler.index.CompilationUnitIndex;
@@ -191,14 +190,19 @@ public class TypeAliasExpander extends NodeUpdateVisitor {
     /**
      * An alias is a type declaration, and no two type declarations of a unit declare
      * one name (declarations.tex, "Reach and Scope of Declarations"); the disambiguator
-     * refuses two traits or objects of one name, not an alias.
+     * refuses two traits or objects of one name, not an alias.  A compound api holds a
+     * constituent's declaration once for each way that it comprises it, at one place.
      */
     private void refuseTypeNamedTwice(List<Decl> decls) {
-        Set<String> typeNames = new HashSet<String>();
+        Map<String, Decl> declared = new HashMap<String, Decl>();
         for (Decl d : decls) {
             Id name = (d instanceof TypeAlias) ? ((TypeAlias) d).getName()
                 : (d instanceof TraitObjectDecl) ? NodeUtil.getName((TraitObjectDecl) d) : null;
-            if (name != null && !typeNames.add(name.getText()))
+            if (name == null) continue;
+            Decl earlier = declared.get(name.getText());
+            if (earlier == null) declared.put(name.getText(), d);
+            else if ((earlier instanceof TypeAlias || d instanceof TypeAlias)
+                     && !NodeUtil.getSpan(earlier).equals(NodeUtil.getSpan(d)))
                 errors.add(StaticError.make("Type " + name.getText() + " is already declared.", name));
         }
     }
