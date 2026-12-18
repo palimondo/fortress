@@ -1,0 +1,19 @@
+component DottedOwnBesideShadowed
+export Executable
+
+(* Inside O, its dotted m(x: ZZ32) shadows the top-level m(x: ZZ32), so the call m(n) there runs O.m (Specification/basic/declarations.tex, section "Reach and Scope of Declarations"). *)
+
+m(x: ZZ32): String = "top-level m"
+
+object O
+  m(x: ZZ32): String = "O.m"
+  inner(n: ZZ32): String = m(n)
+end
+
+run(): () = do
+    n: ZZ32 = 3
+    assert(O.inner(n), "O.m", "inside O, m names its dotted method")
+    println("PASS")
+  end
+
+end

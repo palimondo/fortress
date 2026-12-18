@@ -175,7 +175,7 @@ The two unmet rows are what the brief foresaw: step 7 counts these two files, an
 
     explorations/coordinator/tools/suite-compiled/run.sh <a list of the two> - tmp/.../suite tmp/.../suite-out
 
-with the list `tests/DottedMethodScopeInheritance.fss one` (the list's `InheritedMethod.fss` line) and `tests/GenericBesidePlainTwoBounds.fss prelude`, on `a959a3f1a6`:
+with the list `tests/DottedMethodScopeInheritance.fss one` (the list's `InheritedMethod.fss` line) and `tests/GenericBesidePlainTwoBounds.fss prelude`, on `a03cf7699a` (16:06:26Z), whose two listed programs are those of the head:
 
     LISTED	2	PASS 2	FAIL 0	LEAVES 0	GONE 0
     CANDIDATES	0	JOINS 0
@@ -236,8 +236,8 @@ None ran. Every path the rung changes is under `ProjectFortress/tests/`, `Projec
 
 ## 9. Defects, and the home of each
 
-- NEW-U-1, the compiled checker accepts an operator parameter given the name of another operator method of its type (restriction 2), and the code generator stops: home 3, a ledger row, deferred to the checker's rung (the design's C3), with walk's half gated by `tests/OprParamOverloadRefused.fss`. Its program is in section 2, "The operator cases alone"; no compiled gated test holds it, by fork X18's rule that a case a defect breaks waits for the rung that fixes it.
-- The compiled halves of K3 (R-1511), O1 (R-1502), O2 (R-1512) and the family's crash (R-1366): open rows, which keep their probes; the new programs hold their walk halves. The family's crash is R-1366's shape at an `opr`-generic object's functional method beside a top-level operator, a note for R-1366.
+- NEW-U-1, the compiled checker accepts an operator parameter given the name of another operator method of its type (restriction 2), and the code generator stops: home 3, a ledger row, deferred to the checker's rung (the design's C3), its probe the program of section 2, "The operator cases alone", committed as `probes/OprO3.fss` beside this report (the skeptic's). No gated test holds the case on either path, by fork X18's rule that a case a defect breaks waits for the rung that fixes it: walk refuses it at load, but `tests/OprParamOverloadRefused.fss` is keyed on walk's refusal of O2, at which walk stops first, so it holds O2 alone under walk.
+- The compiled halves of K3 (R-1511), O1 (R-1502), O2 (R-1512) and the family's crash (R-1366): open rows, which keep their probes; the new programs' keys hold K3's and O2's walk halves, and no key holds O1's or O3's, since walk stops at O2 first. K3's case inside an object is R-1336, R-1511's sibling (`record.md`). The family's crash is R-1366's shape at an `opr`-generic object's functional method beside a top-level operator, a note for R-1366.
 - No defect is known here only from reading.
 
 ## 10. Sentences made false

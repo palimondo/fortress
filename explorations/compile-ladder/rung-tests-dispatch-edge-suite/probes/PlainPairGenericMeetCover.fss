@@ -1,0 +1,27 @@
+component PlainPairGenericMeetCover
+export Executable
+
+(* v(x: Aa) and v(x: Bb) overlap where a value is both, and the generic v over T bounded by both is more specific than each and applicable to every such call, so the set is a valid overloading (Specification/advanced/overloading.tex, section "Declarations with Static Parameters", the Meet Rule). *)
+
+trait Aa end
+trait Bb end
+object Both extends { Aa, Bb } end
+object OnlyA extends Aa end
+object OnlyB extends Bb end
+
+v[\T extends { Aa, Bb }\](x: T): String = "generic"
+v(x: Aa): String = "Aa"
+v(x: Bb): String = "Bb"
+
+run(): () = do
+    ab: Aa = Both
+    bb: Bb = Both
+    assert(v(Both), "generic", "Both")
+    assert(v(OnlyA), "Aa", "OnlyA")
+    assert(v(OnlyB), "Bb", "OnlyB")
+    assert(v(ab), "generic", "Both held at Aa")
+    assert(v(bb), "generic", "Both held at Bb")
+    println("PASS")
+  end
+
+end

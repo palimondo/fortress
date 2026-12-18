@@ -1,0 +1,12 @@
+component OprO3
+export Executable
+object R[\opr ODOT\](v: ZZ32)
+  opr ODOT(self, o: R[\ODOT\]): ZZ32 = 1
+  opr OTIMES(self, o: R[\ODOT\]): ZZ32 = 2
+end
+r = R[\OTIMES\](3)
+run(): () = do
+  println(r OTIMES r)
+  println("END")
+end
+end
