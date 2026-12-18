@@ -1,0 +1,2 @@
+# A call inside a trait of a name that its dotted method shadows, at an argument that only the shadowed top-level function takes, is refused.
+load_exception_matches=(?s).*Unification error.*m param 1 \\(x:String\\) got arg.*
