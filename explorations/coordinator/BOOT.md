@@ -2,45 +2,47 @@
 
 # Boot note
 
-**State at 00:4x UTC on 2026-12-18** (01:4x his time). Rewritten at his word ("Let's compact now, and I'll note the size of your context after boot."). Every commit is pushed; `main` at `330bca9e51` or later.
+**State at 05:1x UTC on 2026-12-18** (06:1x his time, CET; his clock is CET, never stamp his message times as UTC). Rewritten at his word of 05:1x ("You piss me off again. Probable cause: ... 577,4K"): the night's errors came with a bloated context. Every commit is pushed.
 
-**Boot:** load `fortress-repo`, then `coordinator`, with the Skill tool; take every step of "The boot", the calibration check included; read the curator profile at the first explanation. He is measuring the context's size after this boot, so read nothing beyond what the boot names until he has his number. Register: plain short sentences, no compressed references he has not read, no ritual words. Before any test, check or measurement goes into a brief or a plan, answer the three questions. Read the clock before writing a time; take a past message's time from the transcript. Before an ask, work the team's sources and his own past messages first; a short assent of his accepts the gist of what he was shown, never each clause of it. A brief to a scout is the question, the window and where to look, in a few lines: never the method (held, 00:1x UTC 12-18).
+**Boot:** load `fortress-repo`, then `coordinator`, with the Skill tool; take every step of "The boot", the calibration check included; read the curator profile at the first explanation. Register: plain short sentences, no compressed references or coined labels he has not read ("rides 42" confused him: say "a rung of batch 42"), no ritual words. Before any test, check or measurement goes into a brief or a plan, answer the three questions. Read the clock before writing a time. Before an ask, work the team's sources and his own past messages first; a scout fetching his words takes them from the transcripts (the live one and the backup's part files, `fortress-transcripts-blinded/projects/-home-user-fortress/fe616d40-….jsonl.parts/` and `….until-2026-11-07T23-09.jsonl.parts/`), never from the record's account (held, 01:5x). A scout's brief is the question, the window and where to look, in a few lines. Do archaeology by scouts, not by hand.
 
 ## The machine, the model, the quota
 
-- Model: Opus 5.5, `xhigh` effort, the standing practice. The machine restarted at 00:27:57 UTC 12-18; no rollback (every commit present). Disk 34 GiB free.
-- Weekly quota: 97 % at 00:3x UTC; resets Friday 18 Dec 10:00 UTC (11:00 CET). A check-in is armed for then: "Weekly reset: start the post-reset work" (`trig_01WrpsMowZP5RdqkM9pC7Dy7`).
+- Model: Opus 5.5, `xhigh` effort. Weekly quota: about 99 % all models at 05:1x; resets Friday 18 Dec 10:00 UTC (11:00 CET). The check-in "Weekly reset: start the post-reset work" (`trig_01WrpsMowZP5RdqkM9pC7Dy7`, updated 05:14 UTC) fires then with nine steps: the post-reset work and batch 42's launch under his go.
 
-## Running
+## Running (Agent-tool workers; the weekly limit may stop them)
 
-- Nothing. The raise-to-69 probe ended all four rounds (`9a435ba589`); its worktrees are removed.
+- The size conditions' Step 1 finish-up: the probe worker, resumed, finishing its open items (gated tests, the loader's part of (e) with the code generator's `nat`/`int` tag, an open condition at a coercion refused, the exponent cap, the three defects' tests) in `/home/user/fortress-sizeprobe`; its folder `explorations/compile-ladder/plan-43/probes/size-conditions/` (`REPORT.md`, `size-conditions.patch`, resume line).
+- Rung C's finish-up: an Opus worker finishing the getter probe's patch (`plan-42/probes/getter-method-checking/`): tests first, the whole tracks, two unreached cases.
+- Next, one at a time: A's finish-up (`plan-42/probes/type-aliases/`), then F's (`perf-probes/frames-probe/` with `raise-69/` and the no-load registry). PLAN, the line "At his word of about 05:0x UTC": any the limit stops is resumed from its pushed work after the reset, beside the skills update, before the Fable read of the final plan.
 
-## Asks waiting on him, in order
+## His go and his words of tonight (PLAN, "Work that can start now")
 
-1. **The boot's form for later boots** (put at 00:3x UTC): the full boot as now; your decisions whole without the facts' openings; or neither, with facts and decisions looked up when a question needs them. Counted since the last compaction: the boot read the facts' openings 179K characters, POSITIONS 149K, the held list 61K, the skills' parts about 60K, of about 840K characters in context by 00:3x. He is measuring this boot's size first.
-2. **Q-A, the low bits of a wider integer into an 8- or 16-bit type** (PLAN, the value-types line): his doubt of 23:53 UTC 12-17 is answered (P-161's "OPtIoN 6!" decided the 32- and 64-bit world; the masked form was the review's illustration, not his word). Before the ask, read his own messages of 2026-11-06 around 05:4x UTC: `grep -n 'OPtIoN 6' /root/.claude/projects/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d.jsonl` finds the message; a timestamp filter missed it.
-3. The rest of the queue walk, by effect on batch 42: R-1486 (the operator diamond's options) and L1 (a local function named like a top-level one) need a sources check by a research worker after the reset; then the questions that batch 42 does not touch (the inventory's Q-B to Q-D, A4's option (b), decisions 8 and 10, item 675, the harvest items 663 to 669, the names items, the items before microGPT compiles).
+- 01:3x: the steps before batch 42 and its launch after the reset, with no further word; a coordinator-skill change that waits for his yes lands with its default, and the page of skill drafts names those he is to review. He reverts what is off.
+- 04:5x: the size conditions' Step 1 is a rung of batch 42 (one shared evaluator, its tests, the `<=`/`>=` parse, part (e), walk's two fixes); the binary words and the integers restated on them come in the next batch, or a later run of 42 if the planner splits it into runs.
+- 05:0x: the probe patches of rungs C, A and F finished in turn before the launch, as Step 1's is.
+- 05:1x ("fuck yes!"): the 8- and 16-bit types are a rung of batch 42, as his words of 07:39 UTC on 12-17 had it ("We should build them now", "the small numerics should be trivial ... The bits will be trickier"): declared as `NN32` is, with checked getters, exact coercions, `bitsAs…` and numerals, no `narrow` or `widen` on them yet. They depend on neither the size conditions nor the words; the coordinator had wrongly bundled them with the words.
+- Before the compaction of 00:45: P-199 (class-file version 69) and P-200 (the no-load frames registry), both in rung F.
 
-## Decided and written since the last boot (12-18)
+## Asks waiting on him, in order (put none while he sleeps)
 
-- P-199 (his "Agreed option 2." of 00:07 UTC): every class of the compiled path at class-file version 69 after the frames fix. Review-queue item 670 answered.
-- P-200 (his words of 00:17 UTC: "why would we keep loading classes twice in memory?"): the no-load registry replaces the class writer's loading of classes. Item 671 answered. The coordinator had twice closed it wrongly as "load now, registry later"; the scout's replay of the exchange is in the transcript at 00:2x UTC.
-- Rung F of batch 42, the coordinator's call (PLAN, "Work that can start now"): the frames fix, then the registry, then the raise to 69, with the numeral places' way (ii) (the `static final` field written only in `<clinit>`, a private field for an early read; verified, `b9f7652d4c`). Way (iii), dynamic constants, which he asked about, runs a generic place's coercion once per racing thread, against P-176's "made once" (`9a435ba589`). The planner's update re-prices F.
-- Rung A's alias test: one program of the interpreter's suite, which step 7 runs compiled, not a second copy (`777ed05977`).
-- His worry for the Fable 5.1 read of the final plan (PLAN): eighteen rungs in one run, more than any run before, and shared files at the gather; the read weighs two runs or merged rungs. The one Fable read so far (12-15) checked the six-rung plan.
-- Held (12-18): the over-long scout brief, for analysis. A held line of 00:13 that called one remark of his a rule was removed at his correction.
+1. `narrow` and `widen`: through the whole integer family, or nowhere with the binary words' `lowHalf` in their place. Four Fable 5 readings and an Opus design: `reviews/small-integer-conversions-2026-12-18.md` (its sections hold the judgements; evidence beside it) and `reviews/binary-word-link-design-2026-12-18.md`. The second Fable reading judged nowhere; the coordinator withdrew its own "whole family" view (the team's last prelude had neither name; the revival added them on 2026-09-20). The fourth reading, after his correction, builds the integers on the words as `Vector` is built on an array: each fixed-width integer value object extends `BinaryWord[\b\]`, a plain leaf `Word[\b\]` holds bits, the readings named for their target sit on the leaf. Open in it: readings on the trait or the leaf; `word` or `bits`; a trait-typed slot's boxing (P-196's weighing).
+2. The size-conditions design's five defaults (`reviews/size-conditions-design-2026-12-18.md`, section 8); the link design's decisions (its section 10), among them deleting `signed`, `unsigned` and `big`, beyond what any judgement covered.
+3. Then the earlier queue: Q-B to Q-D of the specified-types inventory, A4(b), decisions 8 and 10, item 675, harvest items 663 to 669, the names items.
 
-## Owed to the record
+## Held tonight (HELD.md, "Held in chat (2026-12-18)" and the principle candidates)
 
-- The raise-69 probe's two facts (`perf-probes/frames-probe/raise-69/REPORT.md`, "For FACTS"), by the coordinator's pass; with the earlier owed entries (the NaN row, the inventory's rows and FACTS, the Valhalla facts, the alias TraitTable crash, R-18's stale path, F-502's citation, the Valhalla review's 8-byte Boolean).
+- 02:4x principle candidate: Fortress built from the bits up, words the substrate, the types adding semantics with sizes in the types; the team's text says it (`binary.tex:15-18`). For his rested review.
+- 01:5x: an archaeology scout finds his words in the transcripts, not in the record.
+- 01:2x: is there a link the specification names between a number, its representation and a binary word (now designed).
 
-## Before batch 42's launch (only at his explicit go)
+## Owed to the record (by the pass after the reset)
 
-In PLAN, "Work that can start now", and `CLIMB-BATCH-42.md`, "Before the launch" steps 16 to 18: after the reset, the alias probe's export check; the planner's update (rung C in, Q's getter half out, C's order with D, the getter rows DR-1 and DR-2 filed, F grown by the registry and the raise, the batch re-priced), held until the queue walk is done at his word; the skills brought up to date with the POSITIONS changes of 12-17 and 12-18, the coordinator skill's block for his reading; then the Fable 5.1 read of the final plan, with his worry above; the plan page republished (https://claude.ai/artifact/8uRgYye39Vt1cmsQLont7g); step 16's effort check; check-ins.
+- The raise-69 probe's two facts (`perf-probes/frames-probe/raise-69/REPORT.md`, "For FACTS"); the size-conditions design's one fact ("For FACTS"); rows for the three defects the size-conditions probe's runs showed (`<=`/`>=` do not parse in a `where` clause; walk stops at load on a size condition of a trait or object; walk forms a member's declared types as it makes an object); and the earlier owed entries (the NaN row, the inventory's rows and FACTS, the Valhalla facts, the alias TraitTable crash, R-18's stale path, F-502's citation, the Valhalla review's 8-byte Boolean).
 
 ## The record, the machine, the pages
 
-- Pages: skill drafts https://claude.ai/artifact/9tX3rwtAgYHgbu8XZQtNhr (v69); `fortress-repo` changes https://claude.ai/artifact/Jo2YVmkhWec3rTqnqZhB9P; revival https://claude.ai/artifact/8Gg1f2ZRXg462qmhcwx1T5; Arrays https://claude.ai/artifact/7TVTSHjAtY6AvZjDztnq8q; batch 42's plan https://claude.ai/artifact/8uRgYye39Vt1cmsQLont7g (stale).
-- Worktrees: `fortress-transcripts-blinded` (backup, never remove), `fortress-base42` (base build, matches main's code), `fortress-base41`.
+- Pages: skill drafts https://claude.ai/artifact/9tX3rwtAgYHgbu8XZQtNhr ; `fortress-repo` changes https://claude.ai/artifact/Jo2YVmkhWec3rTqnqZhB9P ; revival https://claude.ai/artifact/8Gg1f2ZRXg462qmhcwx1T5 ; Arrays https://claude.ai/artifact/7TVTSHjAtY6AvZjDztnq8q ; batch 42's plan https://claude.ai/artifact/8uRgYye39Vt1cmsQLont7g (stale).
+- Worktrees: `fortress-transcripts-blinded` (backup, never remove), `fortress-base42` (base build), `fortress-base41`, `fortress-sizeprobe` (the size-conditions probe's scratch tree), and the finish-up workers' own.
 - After any stop: the backup's last line, `git status`, `git log origin/main..main`, resume what stopped.
 - Push every commit with `git push --atomic origin main main:claude/worker-brief-fable-vnnuv8 main:blinded-fable`, its own Bash call; commit by named paths; the footer `Co-Authored-By: Claude <noreply@anthropic.com>` and the session line, no model name.
