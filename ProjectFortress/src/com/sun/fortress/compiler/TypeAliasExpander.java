@@ -94,6 +94,61 @@ public class TypeAliasExpander extends NodeUpdateVisitor {
     }
 
     /**
+     * A type where only a trait type may stand, expanded (traits.tex, "Trait
+     * Declarations"): an alias there that stands for another kind of type is
+     * refused, and kept as written.
+     */
+    private <T extends Type> T expandedAs(Class<T> kind, T that) {
+        Node e = recur(that);
+        if (kind.isInstance(e)) return kind.cast(e);
+        errors.add(StaticError.make("Type alias " + NodeUtil.nameString(((NamedType) that).getName())
+                                    + " stands for " + e + ", which is not a trait type.", that));
+        return that;
+    }
+
+    /** An extends clause's trait type. */
+    @Override
+    public Node forTraitTypeWhere(TraitTypeWhere that) {
+        return forTraitTypeWhereOnly(that, (ASTNodeInfo) recur(that.getInfo()),
+                                     expandedAs(BaseType.class, that.getBaseType()),
+                                     recurOnOptionOfWhereClause(that.getWhereClause()));
+    }
+
+    /** A catch clause's exception type. */
+    @Override
+    public Node forCatchClause(CatchClause that) {
+        return forCatchClauseOnly(that, (ASTNodeInfo) recur(that.getInfo()),
+                                  expandedAs(BaseType.class, that.getMatchType()),
+                                  (Block) recur(that.getBody()));
+    }
+
+    /** The types of an excludes clause, a bound or a where clause's extends constraint. */
+    @Override
+    public List<BaseType> recurOnListOfBaseType(List<BaseType> that) {
+        List<BaseType> result = new ArrayList<BaseType>();
+        boolean unchanged = true;
+        for (BaseType t : that) {
+            BaseType e = expandedAs(BaseType.class, t);
+            unchanged &= (e == t);
+            result.add(e);
+        }
+        return unchanged ? that : result;
+    }
+
+    /** The types of a comprises clause. */
+    @Override
+    public List<NamedType> recurOnListOfNamedType(List<NamedType> that) {
+        List<NamedType> result = new ArrayList<NamedType>();
+        boolean unchanged = true;
+        for (NamedType t : that) {
+            NamedType e = expandedAs(NamedType.class, t);
+            unchanged &= (e == t);
+            result.add(e);
+        }
+        return unchanged ? that : result;
+    }
+
+    /**
      * Expands the aliases in a component, checks its alias declarations against
      * those of the apis that it exports, and drops them.
      */

@@ -258,6 +258,7 @@ tests/TupleBinding2.fss	prelude
 tests/TupleOrderMixedWalk.fss	one
 tests/TypeAliasExpansion.fss	one
 tests/TypeAliasImported.fss	one
+tests/TypeAliasNotTraitRefused.fss	one
 tests/TypeAliasOverloadRefused.fss	one
 tests/TypeAliasRecursiveRefused.fss	one
 tests/TypecaseNoMatchUncheckedWalk.fss	prelude

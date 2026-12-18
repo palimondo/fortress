@@ -1,0 +1,1 @@
+load_exception_matches=(?s)(?=.*Type alias InExtends stands for \\(ZZ32, ZZ32\\), which is not a trait type)(?=.*Type alias InComprises stands for)(?=.*Type alias InBound stands for)(?=.*Type alias InCatch stands for).*
