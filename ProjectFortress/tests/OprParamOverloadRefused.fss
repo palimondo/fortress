@@ -1,0 +1,35 @@
+component OprParamOverloadRefused
+export Executable
+
+(* Three instantiations of operator parameters break the overloading rules, so the program is refused: an operator parameter's method beside the component's own operator, two operator parameters given one operator, and an operator parameter given the name of another operator method of its object (Specification/basic/trait-parameters.tex, section "Operator Parameters"; basic/overloading.tex, section "Principles of Overloading"). *)
+
+trait Baz[\opr OP\]
+  opr OP(self, y: ZZ32): ZZ32 = y
+end
+
+object Bar extends Baz[\OTIMES\] end
+
+opr OTIMES(a: Any, b: ZZ32): String = "top-level OTIMES"
+
+trait Q[\opr OPA, opr OPB\]
+  opr OPA(self, o: ZZ32): String = "OPA"
+  opr OPB(self, o: ZZ32): String = "OPB"
+end
+
+object O extends Q[\OTIMES, OTIMES\] end
+
+object R[\opr ODOT\](v: ZZ32)
+  opr ODOT(self, o: R[\ODOT\]): ZZ32 = 1
+  opr OTIMES(self, o: R[\ODOT\]): ZZ32 = 2
+end
+
+r = R[\OTIMES\](3)
+
+run(): () = do
+    n: ZZ32 = 3
+    println(Bar OTIMES n)
+    println(O OTIMES n)
+    println(r OTIMES r)
+  end
+
+end

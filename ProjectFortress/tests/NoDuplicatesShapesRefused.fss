@@ -1,0 +1,40 @@
+(*******************************************************************************
+    Copyright 2008,2009, Oracle and/or its affiliates.
+    All rights reserved.
+
+
+    Use is subject to license terms.
+
+    This distribution may include materials developed by third parties.
+
+ ******************************************************************************)
+
+component NoDuplicatesShapesRefused
+export Executable
+
+(* Each pair below declares one domain twice, as two parameter lists of one shape, as () and a parameter of type (), as a varargs expansion and a pair, or as one bound set written in two orders, so the No Duplicates Rule refuses each pair (Specification/advanced/overloading.tex, section "Declarations with Static Parameters", the No Duplicates Rule; basic/functions.tex, section "Function Applications"). *)
+
+trait A end
+trait B end
+
+v(xs: ZZ32...): String = "v(xs: ZZ32...)"
+v(p: (ZZ32, ZZ32)): String = "v(p: (ZZ32, ZZ32))"
+
+g(a:ZZ32, b:ZZ32) = "g untupled"
+g(t:(ZZ32, ZZ32)) = do
+  (a, b) = t
+  "g tupled"
+end
+
+u(): String = "u()"
+u(x: ()): String = "u(x: ())"
+
+w[\T extends {A, B}\](x: T): String = "w[T extends {A, B}]"
+w[\U extends {B, A}\](x: U): String = "w[U extends {B, A}]"
+
+run():() = do
+   println g(10, 3)
+   println g((10, 3))
+end
+
+end

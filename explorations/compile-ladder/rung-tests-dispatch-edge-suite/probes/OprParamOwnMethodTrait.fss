@@ -1,0 +1,19 @@
+component OprParamOwnMethodTrait
+export Executable
+
+(* Restriction 2 of operator parameters through a trait: Q2 declares an operator method for its parameter OP and one for OTIMES, and P passes OTIMES for OP, a static error. *)
+
+trait Q2[\opr OP\]
+  opr OP(self, o: ZZ32): ZZ32 = 1
+  opr OTIMES(self, o: ZZ32): ZZ32 = 2
+end
+
+object P extends Q2[\OTIMES\] end
+
+run(): () = do
+    n: ZZ32 = 3
+    println(P OTIMES n)
+    println("END")
+  end
+
+end

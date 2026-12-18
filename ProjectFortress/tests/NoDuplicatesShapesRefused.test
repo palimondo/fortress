@@ -1,0 +1,2 @@
+# Each of four pairs declares one domain twice, so the No Duplicates Rule refuses the program: walk at its first pair, v, the checker at all four.
+load_exception_matches=(?s).*(Overloading of v.*fails because of ambiguity in overlapping rest|NoDuplicatesShapesRefused\\.fss has 4 errors\\.).*

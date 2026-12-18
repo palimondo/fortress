@@ -1,0 +1,101 @@
+(*******************************************************************************
+    Copyright 2008,2009, Oracle and/or its affiliates.
+    All rights reserved.
+
+
+    Use is subject to license terms.
+
+    This distribution may include materials developed by third parties.
+
+ ******************************************************************************)
+
+component DottedMethodScopeInheritance
+export Executable
+
+(* Inside a trait and every type that extends it, a dotted method's name names that method and shadows a top-level function of the name, a name that no dotted method of the trait provides names the top-level function, and a call of an inherited or declared dotted method runs the most specific declaration with its receiver read (Specification/basic/declarations.tex, section "Reach and Scope of Declarations"; basic/overloading.tex, section "Applicability to Dotted Method Calls"). *)
+
+trait Base
+end
+
+trait Sub1 extends Base excludes {Sub2}
+end
+
+trait Sub2 extends Base excludes {Sub1}
+end
+
+f():ZZ32 = 5
+
+trait T1
+  a(x:Sub1, y:Base):ZZ32 = 1
+  g():ZZ32 = f()
+end
+
+trait T2
+  a(x:Base, y:Sub2):ZZ32 = 2
+end
+
+object O() extends {T1, T2}
+  a(x:Sub1, y:Sub2):ZZ32 = 3
+  f():ZZ32 = 4
+end
+
+object s1 extends Sub1
+end
+
+object s2 extends Sub2
+end
+
+m(x: ZZ32): String = "top-level m(x: ZZ32)"
+
+trait Tm
+  m(x: String): String = "Tm.m(x: String)"
+  inner(): String = m("s")
+end
+
+object Om extends Tm end
+
+object Ob extends Tm
+  below(): String = m("s")
+end
+
+trait Tk
+  k(x: Any): String = "Tk.k(x: Any)"
+end
+
+object Ok extends Tk
+  k(x: ZZ32): String = "Ok.k(x: ZZ32)"
+end
+
+object Pk extends Tk end
+
+t(s:String, expected:ZZ32, actual:ZZ32):() = do
+ if expected = actual then
+      println(s actual)
+  else
+     println("FAIL " s expected " but got " actual)
+  end
+end
+
+run():()=do
+  o:O = O()
+
+  t("o.a(s1, s1)=", 1, o.a(s1,s1))  (* T1.a *)
+  t("o.a(s2, s2)=", 2, o.a(s2,s2))  (* T2.a *)
+  t("o.a(s1, s2)=", 3,  o.a(s1,s2)) (* O.a *)
+  t("o.f()=", 4,  o.f())            (* o.f *)
+  t("o.g()=", 5,  o.g())            (* T1.g calls "f" from toplevel *)
+
+  n: ZZ32 = 3
+  assert(Om.inner(), "Tm.m(x: String)", "inside trait Tm, m names its dotted method")
+  assert(m(n), "top-level m(x: ZZ32)", "outside the trait, m names the top-level function")
+  assert(Ob.below(), "Tm.m(x: String)", "inside an object that extends Tm, m names Tm's dotted method")
+  x: Any = n
+  tk: Tk = Ok
+  pk: Tk = Pk
+  assert(tk.k(n), "Ok.k(x: ZZ32)", "Ok's own k over ZZ32 runs at a ZZ32")
+  assert(tk.k("s"), "Tk.k(x: Any)", "the inherited k over Any runs at a String")
+  assert(tk.k(x), "Ok.k(x: ZZ32)", "Ok's own k runs at a ZZ32 held at Any")
+  assert(pk.k(n), "Tk.k(x: Any)", "an object without its own k runs the inherited one")
+end
+
+end

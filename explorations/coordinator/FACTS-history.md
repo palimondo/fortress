@@ -19279,3 +19279,7 @@ pointers to F-352 rewritten to F-396 in: P-33
 ### F-558
 
 2026-12-18 21:41Z · added · from `explorations/compile-ladder/rung-compiled-entry-point/REPORT.md`, "1. What changed and why" · by climb batch 42 gather: rung E record.md, FACTS.md, the new entry, with the skeptic limit
+
+### F-559
+
+2026-12-18 21:42Z · added · from `explorations/compile-ladder/rung-tests-dispatch-edge-suite/REPORT.md`, "3. What the runs showed beyond the cases" · by climb batch 42 gather: rung U record.md, For FACTS

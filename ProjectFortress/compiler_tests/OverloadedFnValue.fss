@@ -1,4 +1,4 @@
-(* An overloaded function's name bound to a variable or passed as an argument is the overloaded function, and each call runs its most specific applicable declaration. *)
+(* An overloaded function's name bound to a variable or passed as an argument is the overloaded function, and each call runs its most specific applicable declaration, also among declarations over arrow types, an arrow type lying below another whose parameter type lies below its own. *)
 component OverloadedFnValue
 export Executable
 
@@ -15,6 +15,13 @@ work(n: ZZ32): ZZ32 = do
   end
 three(a: ZZ32, g: ZZ32 -> ZZ32, b: ZZ32): ZZ32 = a + g(b) + b
 
+arrowOrAny(g: ZZ32 -> ZZ32): String = "arrowOrAny(g: ZZ32 -> ZZ32)"
+arrowOrAny(x: Any): String = "arrowOrAny(x: Any)"
+twoArrows(g: ZZ32 -> ZZ32): String = "twoArrows(g: ZZ32 -> ZZ32)"
+twoArrows(g: Any -> ZZ32): String = "twoArrows(g: Any -> ZZ32)"
+hAny(x: Any): ZZ32 = 1
+kInt(x: ZZ32): ZZ32 = 2
+
 run(): () = do
     z: ZZ32 = 5
     f = hh
@@ -26,6 +33,17 @@ run(): () = do
     k: ZZ32 = twice(app(hh, z))
     assert(k, 2, "hh passed at ZZ32 -> ZZ32 in the argument of a call of one argument")
     assert(three(work(3), hh, work(4)), 10, "hh passed at ZZ32 -> ZZ32 beside arguments that fork")
+    ha: Any = hAny
+    ka: Any = kInt
+    assert(arrowOrAny(ha), "arrowOrAny(g: ZZ32 -> ZZ32)", "a function over Any held at Any runs the declaration over ZZ32 -> ZZ32")
+    assert(arrowOrAny(ka), "arrowOrAny(g: ZZ32 -> ZZ32)", "a function over ZZ32 held at Any runs the declaration over ZZ32 -> ZZ32")
+    assert(arrowOrAny(z), "arrowOrAny(x: Any)", "a ZZ32 runs the declaration over Any")
+    hz: ZZ32 -> ZZ32 = hAny
+    assert(twoArrows(hAny), "twoArrows(g: Any -> ZZ32)", "a function over Any runs the declaration over Any -> ZZ32")
+    assert(twoArrows(kInt), "twoArrows(g: ZZ32 -> ZZ32)", "a function over ZZ32 runs the declaration over ZZ32 -> ZZ32")
+    assert(twoArrows(hz), "twoArrows(g: Any -> ZZ32)", "a function over Any held at ZZ32 -> ZZ32 runs the declaration over Any -> ZZ32")
+    assert(twoArrows(fn (x: Any): ZZ32 => 3), "twoArrows(g: Any -> ZZ32)", "a function expression over Any runs the declaration over Any -> ZZ32")
+    assert(twoArrows(fn (x: ZZ32): ZZ32 => 3), "twoArrows(g: ZZ32 -> ZZ32)", "a function expression over ZZ32 runs the declaration over ZZ32 -> ZZ32")
     println("PASS")
   end
 

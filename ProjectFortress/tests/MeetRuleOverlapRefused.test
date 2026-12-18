@@ -1,0 +1,2 @@
+# Two pairs that overlap with nothing at their meet are refused by the Meet Rule: walk at its first pair, the arrow types, the checker at both.
+load_exception_matches=(?s).*(first parameters g:.*are unrelated \\(neither subtype, excludes, nor equal\\)|MeetRuleOverlapRefused\\.fss has 2 errors\\.).*

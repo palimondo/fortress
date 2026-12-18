@@ -1,0 +1,21 @@
+component DottedMethodShadowsRefused
+export Executable
+
+(* Inside a trait, its dotted method m(x: String) shadows the top-level m(x: ZZ32), so a call m(n) there at a ZZ32 has no applicable declaration and is refused (Specification/basic/declarations.tex, section "Reach and Scope of Declarations"; basic/overloading.tex, section "Principles of Overloading"). *)
+
+m(x: ZZ32): String = "top-level m(x: ZZ32)"
+
+trait T
+  m(x: String): String = "T.m(x: String)"
+  inner(n: ZZ32): String = m(n)
+end
+
+object O extends T end
+
+shadowed: String = O.inner(3)
+
+run(): () = do
+    println(shadowed)
+  end
+
+end

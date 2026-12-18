@@ -22871,3 +22871,27 @@ rewritten
 note added
 
 | 1313 | under walk, a dotted call of a generic method runs where its argument breaks the method's own `where` clause: `Holder.m(Ob)` gives `1` for `m[\T\](x: T): ZZ32 where { T extends A } = 1` in `object Holder` and `object Ob extends B` | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/trait-parameters.tex`, "Where Clauses" | `ProjectFortress/tests/XXXWhereBoundOwnParamMethodCallWalk.fss` | climb batch 38c rung E's skeptic | siblings: R-1256, R-777. The same for a generic object's method, `Hold[\ZZ32\](0).m(Ob)`, and on the base, bec5d583c4. A generic method's instance factory binds its static arguments and reads no `where` clause (`GenericMethod.Factory.make`, `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/GenericMethod.java:67-79`, at 8243ae9b71), where a generic function's refuses such an instance, 'Ob must subtype A' (`FGenericFunction.checkWhere`, R-1256). The compiled checker refuses the call: '[\T extends A\]T->ZZ32 is not applicable to an argument of type Ob.' Workaround: bound the parameter in the method's header. |
+
+### Row 1511
+
+rewritten
+
+| 1511 | the compiled checker accepts, inside a trait whose dotted `m(x: String)` shadows a top-level `m(x: ZZ32)`, a call `m(n)` at `n: ZZ32`, and the run calls the shadowed top-level function; so for another type's functional method `m(self)`; walk stops the call | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/declarations.tex`, "Reach and Scope of Declarations" | explorations/reviews/dispatch-edge-suite-2026-12-17/probes/DeNakedCallShadowedRefused.fss | the dispatch edge-suite design | A dotted method declaration in a trait shadows a top-level declaration of its name, and a functional method of its name that another type provides, within the trait, so `m` there names only the dotted method, which the argument does not fit: a static error. At d90e35fd11 both libraries compile the probe and print `top-level m(x: ZZ32)`, and `functional U.m(self)` for `m(u)` (`RvDottedShadowsFunctional.fss` beside the probe); walk stops each, 'Unification error: Closure/Constructor for m param 1 (x:String) got arg'. Where the calls fit (`DeNakedCallShadowed.fss`), the paths agree. |
+
+### Row 1336
+
+rewritten
+
+| 1336 | on the compiled path, inside an object, a naked call of the name of one of its dotted methods runs the top-level function of that name, which the method shadows: `pick(x, k, 100)` in `O`'s `pick(x: ZZ32)` prints PASS; walk calls the method and stops, 'Unification error ... got arg (1,5,100)' | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/declarations.tex`, "Reach and Scope of Declarations" | explorations/compile-ladder/plan-39/probes/static-hyperparameters/ShpShadow.fss | plan-39 static-hyperparameters probe | A dotted method declared in an object shadows a top-level function of its name within the object (`basic/declarations.tex`, "Reach and Scope of Declarations"; `advanced/overloading.tex`, "Principles of Overloading"), and a call without a receiver there is a naked method invocation (`basic/expressions/function-calls.tex`), so the call is a static error of arity. The checker accepts it and the code runs the top-level `pick`; not traced. Walk's answer is the rule's, at run time. Workaround: give the method and the function different names. |
+
+### Row 1512
+
+rewritten
+
+| 1512 | the compiled checker accepts one operator passed for two operator parameters with infix methods, `object O extends Q[\BOXTIMES, BOXTIMES\]` for `trait Q[\opr OPA, opr OPB\]`; the code generator then stops: 'Likely bug in static analysis, apparently malformed overload set not rejected' | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/trait-parameters.tex`, "Operator Parameters" | explorations/reviews/dispatch-edge-suite-2026-12-17/probes/DeOprSameActual.fss | the dispatch edge-suite design | siblings: 1366, 1486, 1502. Restriction 1: where a trait declares or inherits operator methods of one fixity for two operator parameters, the actual operators of an instantiation must differ. At d90e35fd11 walk refuses the object at load, its two methods 'fails because their parameter lists have the same types'; both libraries stop in the code generator. Restriction 2 is not reachable while R-1366 crashes the checker. |
+
+### Row 1366
+
+note added
+
+| 1366 | the compiled checker crashes, 'ClassCastException: NamedOp cannot be cast to Id', comparing a declaration whose type has an `opr` static parameter: `pick[\opr ODOT\](x: OpBox[\ODOT\])` beside `pick(x: Shape)`, or an object `OpBox[\opr ODOT\]` with a trait's method | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/overloading.tex`, "Overloading Resolution" | ProjectFortress/compiler_tests/XXXOprArmDispatch.test | climb batch 39 rung S | siblings: R-366, R-1157. Four sites read the parameter's name as an `Id`: `SNodeUtil.alphaRenameTypeSchema` (`scala_src/useful/SNodeUtil.scala:197`) and the inference variables of `TypeSchemaAnalyzer` (`scala_src/types/TypeSchemaAnalyzer.scala:353`, `:375`, `:497`), at 921b98d2b6. With the first renamed as an operator name and the others skipping it, in a scratch build, the checker refuses the valid pair by the Return Type Rule: 'the return type of [\opr ODOT\]OpBox[\ODOT\]->OpBox[\ODOT\] ... should be a subtype of the return type of Shape->Shape'. Walk runs both forms, its dispatch apart (R-1367). |
