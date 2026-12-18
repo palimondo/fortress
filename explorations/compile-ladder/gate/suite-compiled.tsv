@@ -54,6 +54,7 @@ tests/CoercionTupleOverload.fss	one
 tests/ColonOperator.fss	one
 tests/ComparisonAtNaNWalk.fss	one
 tests/ComparisonLazyLexico.fss	one
+tests/CompoundAssignFieldIntersectionWalk.fss	one
 tests/ComprisesCoverReturn.fss	prelude
 tests/ComprisesEligibleExtenders.fss	one
 tests/ComprisesMeetViaExclusion.fss	prelude
@@ -73,6 +74,9 @@ tests/DispatchRenamedGenericArmWalk.fss	prelude
 tests/DispatchSwappedGenericArmWalk.fss	prelude
 tests/DispatchSymmetricSortedWalk.fss	prelude
 tests/DivPrecedence.fss	prelude
+tests/DottedMethodMeetOwnWiderWalk.fss	one
+tests/DottedMethodScopeInheritance.fss	one
+tests/DottedVarargsMethodDispatch.fss	one
 tests/DoubleStruckNumberAliases.fss	one
 tests/ExclusionArrayScalarLibraryShapeWalk.fss	one
 tests/ExclusionSelfTypeScalarRightWalk.fss	one
@@ -127,6 +131,7 @@ tests/GenericSizePairNestedWalk.fss	prelude
 tests/GenericTraitGenericFunctionalMethodWalk.fss	one
 tests/GenericTraitNumberFirstMethodWalk.fss	one
 tests/GenericTraitNumberFirstOperatorWalk.fss	one
+tests/GetterReadMostSpecificWalk.fss	one
 tests/GrainKnobDefaultWalk.fss	one
 tests/ImportedCoverMeetRuleWalk.fss	one
 tests/InferContravariantWalk.fss	prelude
@@ -136,7 +141,6 @@ tests/InferTupleMixedWidthsWalk.fss	prelude
 tests/InferUnfixedBoundWalk.fss	one
 tests/InferredIntegerBindingWalk.fss	one
 tests/InferredStringStaticArgWalk.fss	prelude
-tests/InheritedMethod.fss	one
 tests/InheritedOverload2.fss	one
 tests/InitOrderWithMutable.fss	one
 tests/LabelEvaluationIdentityWalk.fss	one
@@ -146,6 +150,7 @@ tests/LineTerminatingComments.fss	one
 tests/LocalFunctionCallWalk.fss	prelude
 tests/LocalFunctionCaptureWalk.fss	prelude
 tests/LocalFunctionGenericContextWalk.fss	prelude
+tests/LocalFunctionNamedLikeTopLevelRefused.fss	one
 tests/LocalFunctionRecursiveWalk.fss	prelude
 tests/LocalFunctionValueWalk.fss	prelude
 tests/LocalRevertsInAtomicWalk.fss	one
@@ -153,6 +158,8 @@ tests/MapExprTest.fss	one
 tests/MappedArrayReverseWalk.fss	one
 tests/MatrixProductLeafWalk.fss	one
 tests/MaybeIsNothingWalk.fss	one
+tests/MeetRuleOverlapRefused.fss	one
+tests/MethodStaticArgDeclaredDomain.fss	one
 tests/MethodStaticArgInference.fss	one
 tests/MethodStaticArgInheritedGeneric.fss	prelude
 tests/MethodTypesFromImplementedWalk.fss	one
@@ -171,6 +178,7 @@ tests/NativeHelperFloatMixedWalk.fss	one
 tests/NativeHelperRationalArgumentWalk.fss	one
 tests/NativeStringsReadyAtLoadWalk.fss	one
 tests/NestedTryInnerCatchWalk.fss	prelude
+tests/NoDuplicatesShapesRefused.fss	one
 tests/NonValueBelowValueTypeWalk.fss	one
 tests/NonValueOfValue.fss	one
 tests/NotEqualNumeral.fss	one
@@ -215,6 +223,8 @@ tests/OverloadZZ32BesideUserTraitWalk.fss	prelude
 tests/OverloadedGenericValueBoundWalk.fss	prelude
 tests/OverrideAfterWhereBoundWalk.fss	one
 tests/OverrideInTraitWalk.fss	prelude
+tests/OwnFunctionNamedLikeCoercionIsNoCoercionWalk.fss	one
+tests/OwnFunctionNamedLikeCoercionWalk.fss	one
 tests/ParRangeGrainWalk.fss	one
 tests/PostfixAfterExponentiation.fss	one
 tests/PowChooseLcmRungE.fss	one
@@ -231,12 +241,15 @@ tests/RatioReadAtQQWalk.fss	one
 tests/RationalTest.fss	one
 tests/ReplicaTest.fss	one
 tests/SequentialGeneratorMap.fss	one
+tests/SetterTwoBoundsOneAppliesWalk.fss	one
 tests/ShouldRaiseNoExceptionWalk.fss	one
 tests/SignedAboveSignedRangeWalk.fss	one
 tests/SizeConditionComparisonsWalk.fss	one
 tests/SizeConditionFunctionalMethodUnformedWalk.fss	one
 tests/SizeConditionMemberUnformedWalk.fss	one
+tests/SizeConditionPowerRefusedWalk.fss	one
 tests/SizeConditionTypeLoadsWalk.fss	one
+tests/SizeConditionTypeRefusedWalk.fss	one
 tests/SizeConditionsWalk.fss	one
 tests/StrToFloatWalk.fss	one
 tests/StrictEquivalenceRuleWalk.fss	one
