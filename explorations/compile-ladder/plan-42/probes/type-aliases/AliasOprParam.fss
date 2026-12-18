@@ -1,0 +1,18 @@
+(* A type alias with an opr static parameter (types-vals-vars.tex, "Type Aliases"; trait-parameters.tex, "Operator Parameters"). *)
+component AliasOprParam
+export Executable
+
+object Folder[\opr ODOT\](seed: ZZ32)
+    fold(a: ZZ32, b: ZZ32): ZZ32 = a + b
+end
+
+type Combiner[\opr OP\] = Folder[\OP\]
+
+combine(f: Combiner[\+\], a: ZZ32, b: ZZ32): ZZ32 = f.fold(a, b)
+
+run(): () = do
+    assert(combine(Folder[\+\](0), 2, 3), 5, "opr-parameter alias")
+    println("PASS")
+end
+
+end

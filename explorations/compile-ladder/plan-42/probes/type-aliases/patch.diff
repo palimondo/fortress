@@ -1,3 +1,183 @@
+diff --git a/Library/FortressLibrary.fsi b/Library/FortressLibrary.fsi
+index 58d537cebb..7bebe2d446 100644
+--- a/Library/FortressLibrary.fsi
++++ b/Library/FortressLibrary.fsi
+@@ -781,6 +781,16 @@ value object ZZ extends { AnyIntegral, Integral[\ZZ\] }
+     shift(self, k:AnyIntegral): ZZ
+ end
+ 
++(** The double-struck spelling of each number type, an alias of the type. **)
++type ℤ32 = ZZ32
++type ℤ64 = ZZ64
++type ℤ = ZZ
++type ℕ32 = NN32
++type ℕ64 = NN64
++type ℚ = QQ
++type ℝ32 = RR32
++type ℝ64 = RR64
++
+ (************************************************************
+ * \subsection*{Generator support}
+ ************************************************************
+diff --git a/Library/FortressLibrary.fss b/Library/FortressLibrary.fss
+index 9485d2523a..c02f5bdcdb 100644
+--- a/Library/FortressLibrary.fss
++++ b/Library/FortressLibrary.fss
+@@ -1286,6 +1286,16 @@ value object ZZ extends { AnyIntegral, Integral[\ZZ\] }
+     big(self):ZZ = self
+ end
+ 
++(** The double-struck spelling of each number type, an alias of the type. **)
++type ℤ32 = ZZ32
++type ℤ64 = ZZ64
++type ℤ = ZZ
++type ℕ32 = NN32
++type ℕ64 = NN64
++type ℚ = QQ
++type ℝ32 = RR32
++type ℝ64 = RR64
++
+ (************************************************************
+ * Generator support
+ ************************************************************)
+diff --git a/ProjectFortress/one_library_tests/ExportTypeAliasDiffers.fsi b/ProjectFortress/one_library_tests/ExportTypeAliasDiffers.fsi
+new file mode 100644
+index 0000000000..6ee81c3058
+--- /dev/null
++++ b/ProjectFortress/one_library_tests/ExportTypeAliasDiffers.fsi
+@@ -0,0 +1,8 @@
++(* The api of ExportTypeAliasDiffers: three type aliases, of which its component declares the first at another type, the second with another static parameter's name, and the third the same. *)
++api ExportTypeAliasDiffers
++
++type Idx = ZZ32
++type Holder[\T\] = (T, ZZ32)
++type Same[\T\] = (T, String)
++
++end
+diff --git a/ProjectFortress/one_library_tests/ExportTypeAliasDiffers.fss b/ProjectFortress/one_library_tests/ExportTypeAliasDiffers.fss
+new file mode 100644
+index 0000000000..24464c606b
+--- /dev/null
++++ b/ProjectFortress/one_library_tests/ExportTypeAliasDiffers.fss
+@@ -0,0 +1,9 @@
++(* A type alias of an exported api is satisfied only by a declaration that is the same (components/source-code.tex, section "Export Statements"): an alias at another type, or with another static parameter's name, does not satisfy it. *)
++component ExportTypeAliasDiffers
++export ExportTypeAliasDiffers
++
++type Idx = ZZ64
++type Holder[\U\] = (U, ZZ32)
++type Same[\T\] = (T, String)
++
++end
+diff --git a/ProjectFortress/one_library_tests/ExportTypeAliasMissing.fsi b/ProjectFortress/one_library_tests/ExportTypeAliasMissing.fsi
+new file mode 100644
+index 0000000000..b622b794ad
+--- /dev/null
++++ b/ProjectFortress/one_library_tests/ExportTypeAliasMissing.fsi
+@@ -0,0 +1,9 @@
++(* The api of ExportTypeAliasMissing: two type aliases, of which its component declares only the first. *)
++api ExportTypeAliasMissing
++
++type Idx = ZZ32
++type Count = ZZ64
++
++next(i: Idx): Idx
++
++end
+diff --git a/ProjectFortress/one_library_tests/ExportTypeAliasMissing.fss b/ProjectFortress/one_library_tests/ExportTypeAliasMissing.fss
+new file mode 100644
+index 0000000000..351d5ac3ef
+--- /dev/null
++++ b/ProjectFortress/one_library_tests/ExportTypeAliasMissing.fss
+@@ -0,0 +1,9 @@
++(* A component that leaves out a type alias of the api that it exports does not satisfy the api (components/source-code.tex, section "Export Statements"). *)
++component ExportTypeAliasMissing
++export ExportTypeAliasMissing
++
++type Idx = ZZ32
++
++next(i: Idx): Idx = i + 1
++
++end
+diff --git a/ProjectFortress/one_library_tests/ExportTypeAliasSame.fsi b/ProjectFortress/one_library_tests/ExportTypeAliasSame.fsi
+new file mode 100644
+index 0000000000..d124215f63
+--- /dev/null
++++ b/ProjectFortress/one_library_tests/ExportTypeAliasSame.fsi
+@@ -0,0 +1,16 @@
++(* The api of ExportTypeAliasSame: type aliases, plain and with a static parameter, over types that it declares, and functions declared through them. *)
++api ExportTypeAliasSame
++
++object Box[\T\](v: T) end
++trait Tag end
++object Red extends Tag end
++
++type Idx = ZZ32
++type Boxed[\T\] = Box[\T\]
++type Tags = Box[\Tag\]
++
++pick(b: Boxed[\Idx\]): Idx
++pick(b: Box[\String\]): Idx
++name(t: Tags): String
++
++end
+diff --git a/ProjectFortress/one_library_tests/ExportTypeAliasSame.fss b/ProjectFortress/one_library_tests/ExportTypeAliasSame.fss
+new file mode 100644
+index 0000000000..c137829f1f
+--- /dev/null
++++ b/ProjectFortress/one_library_tests/ExportTypeAliasSame.fss
+@@ -0,0 +1,20 @@
++(* A component that declares each type alias of the api that it exports, the same, satisfies the api (components/source-code.tex, section "Export Statements"), and the checker compares instances of its generic types beside the api's aliases. *)
++component ExportTypeAliasSame
++export ExportTypeAliasSame
++
++object Box[\T\](v: T) end
++trait Tag end
++object Red extends Tag end
++
++type Idx = ZZ32
++type Boxed[\T\] = Box[\T\]
++type Tags = Box[\Tag\]
++
++pick(b: Boxed[\Idx\]): Idx = b.v
++pick(b: Box[\String\]): Idx = 0
++name(t: Tags): String = "tag"
++
++picked(): Idx = pick(Box[\ZZ32\](3)) + pick(Box[\String\]("s"))
++named(): String = name(Box[\Tag\](Red))
++
++end
+diff --git a/ProjectFortress/one_library_tests/ExportTypeAliasSame.test b/ProjectFortress/one_library_tests/ExportTypeAliasSame.test
+new file mode 100644
+index 0000000000..e8d5da7a6a
+--- /dev/null
++++ b/ProjectFortress/one_library_tests/ExportTypeAliasSame.test
+@@ -0,0 +1,2 @@
++tests=ExportTypeAliasSame
++compile
+diff --git a/ProjectFortress/one_library_tests/XXXExportTypeAliasDiffers.test b/ProjectFortress/one_library_tests/XXXExportTypeAliasDiffers.test
+new file mode 100644
+index 0000000000..2c027b7e22
+--- /dev/null
++++ b/ProjectFortress/one_library_tests/XXXExportTypeAliasDiffers.test
+@@ -0,0 +1,6 @@
++tests=ExportTypeAliasDiffers
++compile
++compile_err_WIcontains=The following declarations in API ExportTypeAliasDiffers are not matched by the declarations in component ExportTypeAliasDiffers.
++compile_err_contains=type Idx
++compile_err_matches=(?s).*type Holder.*
++compile_err_does_not_contain=type Same
+diff --git a/ProjectFortress/one_library_tests/XXXExportTypeAliasMissing.test b/ProjectFortress/one_library_tests/XXXExportTypeAliasMissing.test
+new file mode 100644
+index 0000000000..57ce02f365
+--- /dev/null
++++ b/ProjectFortress/one_library_tests/XXXExportTypeAliasMissing.test
+@@ -0,0 +1,5 @@
++tests=ExportTypeAliasMissing
++compile
++compile_err_WIcontains=Component ExportTypeAliasMissing exports API ExportTypeAliasMissing but does not define all declarations in ExportTypeAliasMissing.
++compile_err_contains=Missing declarations: {type Count
++compile_err_does_not_contain=type Idx
 diff --git a/ProjectFortress/src/com/sun/fortress/compiler/PreTypeCheckDesugarer.java b/ProjectFortress/src/com/sun/fortress/compiler/PreTypeCheckDesugarer.java
 index c557a4a0a4..24e52001e6 100644
 --- a/ProjectFortress/src/com/sun/fortress/compiler/PreTypeCheckDesugarer.java
@@ -61,27 +241,17 @@ index c557a4a0a4..24e52001e6 100644
              AssignmentAndSubscriptDesugarer assnDesugarer = new AssignmentAndSubscriptDesugarer();
 diff --git a/ProjectFortress/src/com/sun/fortress/compiler/TypeAliasExpander.java b/ProjectFortress/src/com/sun/fortress/compiler/TypeAliasExpander.java
 new file mode 100644
-index 0000000000..6669a68441
+index 0000000000..f4e640e704
 --- /dev/null
 +++ b/ProjectFortress/src/com/sun/fortress/compiler/TypeAliasExpander.java
-@@ -0,0 +1,106 @@
-+/*******************************************************************************
-+    Copyright 2008,2010, Oracle and/or its affiliates.
-+    All rights reserved.
-+
-+
-+    Use is subject to license terms.
-+
-+    This distribution may include materials developed by third parties.
-+
-+ ******************************************************************************/
-+
+@@ -0,0 +1,121 @@
 +package com.sun.fortress.compiler;
 +
 +import java.util.ArrayList;
 +import java.util.List;
 +import java.util.Map;
 +
++import com.sun.fortress.compiler.index.ApiIndex;
 +import com.sun.fortress.compiler.index.CompilationUnitIndex;
 +import com.sun.fortress.compiler.index.TypeAliasIndex;
 +import com.sun.fortress.compiler.index.TypeConsIndex;
@@ -90,6 +260,7 @@ index 0000000000..6669a68441
 +import com.sun.fortress.nodes.*;
 +import com.sun.fortress.nodes_util.NodeFactory;
 +import com.sun.fortress.nodes_util.NodeUtil;
++import com.sun.fortress.scala_src.typechecker.ExportChecker;
 +
 +/**
 + * Expands every use of a type alias into the type it stands for, before type
@@ -99,8 +270,11 @@ index 0000000000..6669a68441
 + * the disambiguator, which binds an alias's name as a type constructor
 + * (a TraitType), so both walk and the compiled path see only expanded types.
 + * A recursive alias, directly or through other aliases, is a static error.
-+ * A component's own alias declarations are dropped once expanded; an api keeps
-+ * its (expanded) declarations, which its importers' disambiguation reads.
++ * An api keeps its alias declarations, expanded, which its importers'
++ * disambiguation and expansion read.  A component's are compared with the
++ * aliases of each api that it exports, as the export rule asks
++ * (ExportChecker.checkTypeAliases), and then dropped, so that no later phase
++ * meets one.
 + */
 +public class TypeAliasExpander extends NodeUpdateVisitor {
 +    private final GlobalEnvironment env;
@@ -156,14 +330,35 @@ index 0000000000..6669a68441
 +        }
 +    }
 +
-+    /** Expands the aliases in a component, and drops its alias declarations. */
++    /**
++     * Expands the aliases in a component, checks its alias declarations against
++     * those of the apis that it exports, and drops them.
++     */
 +    public Component expand(Component c) {
 +        Component e = (Component) c.accept(this);
 +        List<Decl> decls = new ArrayList<Decl>();
-+        for (Decl d : e.getDecls())
-+            if (!(d instanceof TypeAlias)) decls.add(d);
++        List<TypeAlias> aliases = new ArrayList<TypeAlias>();
++        for (Decl d : e.getDecls()) {
++            if (d instanceof TypeAlias) aliases.add((TypeAlias) d);
++            else decls.add(d);
++        }
++        for (APIName exported : e.getExports()) {
++            if (!env.definesApi(exported)) continue;
++            ApiIndex api = env.api(exported);
++            List<TypeAlias> inApi = new ArrayList<TypeAlias>();
++            for (TypeConsIndex t : api.typeConses().values())
++                if (t instanceof TypeAliasIndex) inApi.add(expandedIn(api, ((TypeAliasIndex) t).ast()));
++            if (!inApi.isEmpty())
++                errors.addAll(ExportChecker.checkTypeAliases(e.getName(), aliases, exported, inApi));
++        }
++        if (aliases.isEmpty()) return e;
 +        return new Component(e.getInfo(), e.getName(), e.getImports(), decls,
 +                             e.getComprises(), e.is_native(), e.getExports());
++    }
++
++    /** An api's alias declaration with the uses of the api's aliases in it expanded. */
++    private TypeAlias expandedIn(ApiIndex api, TypeAlias a) {
++        return (TypeAlias) a.accept(new TypeAliasExpander(env, api, new ArrayList<StaticError>()));
 +    }
 +
 +    /** Expands the aliases in an api; its alias declarations stay, expanded. */
@@ -196,6 +391,94 @@ index b35c7e7337..8ab3b6178b 100644
      /**
       * When recurring on a FnDecl, we first need to extend the
       * environment with all the newly bound static parameters.
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala
+index 961eb38b64..fb8133386a 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala
+@@ -62,7 +62,6 @@ import com.sun.fortress.useful.HasAt
+  * in the Fortress language specification Version 1.0.
+  *
+  * The following declarations are not checked yet:
+- *     type aliases
+  *     dimensions
+  *     units
+  *     tests
+@@ -429,6 +428,49 @@ object ExportChecker {
+     errors
+   }
+   // End of checkExports
++
++  /* Called by com.sun.fortress.compiler.TypeAliasExpander, which expands every
++   * use of a type alias before the checker, on both paths, and then drops the
++   * component's alias declarations: so this half of the export check runs
++   * there, on each api that the component exports.
++   *
++   * From the spec:
++   * "Type aliases and dimension, unit, test and property declarations
++   *  are satisfied only by declarations that are the same."
++   * Each declaration is compared with the uses of aliases in it expanded, the
++   * api's in the api, the component's in the component.
++   */
++  def checkTypeAliases(componentName: APIName,
++                       inComp: JavaList[TypeAlias],
++                       apiName: APIName,
++                       inAPI: JavaList[TypeAlias]): JavaList[StaticError] = {
++    val errors = new ArrayList[StaticError]()
++    val comp = toListFromImmutable(inComp).map(a => (a.getName.getText, a)).toMap
++    var missing = List[TypeAlias]()
++    var wrong = List[TypeAlias]()
++    for ( a <- toListFromImmutable(inAPI) )
++      comp.get(a.getName.getText) match {
++        case Some(c) => if ( ! equalTypeAliases(a, c) ) wrong = a :: wrong
++        case None => missing = a :: missing
++      }
++    def bySpan(x: TypeAlias, y: TypeAlias) =
++      NodeUtil.getSpan(x).toString < NodeUtil.getSpan(y).toString
++    if ( ! missing.isEmpty )
++      error(errors, componentName,
++            "Component " + componentName + " exports API " + apiName +
++            "\n    but does not define all declarations in " + apiName +
++            ".\n    Missing declarations: {" +
++            missing.sortWith(bySpan).map(aliasMessage).mkString(",\n                           ") + "}")
++    if ( ! wrong.isEmpty )
++      error(errors, componentName,
++            "The following declarations in API " + apiName +
++            " are not matched\n    by the declarations in component " +
++            componentName + ".\n    Unmatched declarations: {\n        " +
++            wrong.sortWith(bySpan).map(a => "(" + aliasMessage(a) +
++                                       ",\n         due to a different declaration of the type alias)")
++                 .mkString(",\n        ") + "\n    }")
++    errors
++  }
+   
+   private def existsMatching(g: FnDecl, set: Set[FnDecl]): Boolean = {
+     for ( f <- set ) {
+@@ -453,6 +495,25 @@ object ExportChecker {
+     if ( NodeUtil.isTraitObjectDecl(n) ) n.toString
+     else n.toString + " at " + NodeUtil.getSpan(n)
+ 
++  /* A type alias as a message names it: its name, its static parameters, the
++   * type that it stands for, and its place.
++   */
++  private def aliasMessage(a: TypeAlias) = {
++    val sparams = toListFromImmutable(a.getStaticParams)
++    "type " + a.getName.getText +
++    (if (sparams.isEmpty) "" else sparams.mkString("[\\", ", ", "\\]")) +
++    " = " + a.getTypeDef + " at " + NodeUtil.getSpan(a)
++  }
++
++  /* Returns true if two type aliases are the same: the same name, the same
++   * static parameters and the same type.
++   */
++  private def equalTypeAliases(inAPI: TypeAlias, inComp: TypeAlias): Boolean =
++    inAPI.getName.getText == inComp.getName.getText &&
++    equalListStaticParams(toListFromImmutable(inAPI.getStaticParams),
++                          toListFromImmutable(inComp.getStaticParams)) &&
++    equalTypes(inAPI.getTypeDef, inComp.getTypeDef)
++
+   private def addMessage(original: String, added: String) =
+     if ( added.equals("") ) original
+     else if ( original.equals("") &&
 diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/IndexBuilder.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/IndexBuilder.scala
 index 383c4e709a..67addd253e 100644
 --- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/IndexBuilder.scala
@@ -234,3 +517,245 @@ index eb4e82d14f..9f3f03e52b 100644
  
    private def lookUpTypeCons(name: Id): JOption[TypeConsIndex] = {
      val simpleName: Id = NodeFactory.makeId(NodeFactory.makeSpan(name), name.getText)
+diff --git a/ProjectFortress/test_library/TypeAliasApi.fsi b/ProjectFortress/test_library/TypeAliasApi.fsi
+new file mode 100644
+index 0000000000..354c12d009
+--- /dev/null
++++ b/ProjectFortress/test_library/TypeAliasApi.fsi
+@@ -0,0 +1,18 @@
++(* An api that declares type aliases, of a number type, of a trait that it declares itself and of a tuple of aliases (types-vals-vars.tex, section "Type Aliases"). *)
++api TypeAliasApi
++
++trait Shape
++    abstract area(): ZZ32
++end
++object Square(side: ZZ32) extends Shape
++    area(): ZZ32
++end
++
++type Idx = ZZ32
++type Figure = Shape
++type Figures = (Figure, Figure)
++
++inc(i: Idx): Idx
++sumAreas(fs: Figures): Idx
++
++end
+diff --git a/ProjectFortress/test_library/TypeAliasApi.fss b/ProjectFortress/test_library/TypeAliasApi.fss
+new file mode 100644
+index 0000000000..1152d4b300
+--- /dev/null
++++ b/ProjectFortress/test_library/TypeAliasApi.fss
+@@ -0,0 +1,22 @@
++(* The component of TypeAliasApi, which declares the api's type aliases again, the same (components/source-code.tex, section "Export Statements"). *)
++component TypeAliasApi
++export TypeAliasApi
++
++trait Shape
++    area(): ZZ32
++end
++object Square(side: ZZ32) extends Shape
++    area(): ZZ32 = side side
++end
++
++type Idx = ZZ32
++type Figure = Shape
++type Figures = (Figure, Figure)
++
++inc(i: Idx): Idx = i + 1
++sumAreas(fs: Figures): Idx = do
++    (f, g) = fs
++    f.area() + g.area()
++end
++
++end
+diff --git a/ProjectFortress/tests/DoubleStruckNumberAliases.fss b/ProjectFortress/tests/DoubleStruckNumberAliases.fss
+new file mode 100644
+index 0000000000..ce36ab6271
+--- /dev/null
++++ b/ProjectFortress/tests/DoubleStruckNumberAliases.fss
+@@ -0,0 +1,45 @@
++(* The one library spells each number type also with a double-struck capital, as an alias of it (types-vals-vars.tex, section "Type Aliases"; lexical-structure.tex, the rendering of a doubled capital): a value declared at each alias computes and prints as one of the type it stands for. *)
++component DoubleStruckNumberAliases
++export Executable
++
++halfOf(q: ℚ): ℚ = q / 2
++widened(a: ℤ32): ℤ64 = widen(a)
++
++run(): () = do
++    a: ℤ32 = 21
++    b: ℤ64 = 3000000000
++    c: ℤ = 12345678901234567890
++    d: ℕ32 = 4000000000
++    e: ℕ64 = 10000000000000000000
++    q: ℚ = 1/3
++    r: ℝ32 = 1.5
++    s: ℝ64 = 2.25
++    a2: ZZ32 = a + a
++    b2: ZZ64 = b + b
++    c2: ZZ = c + c
++    d2: NN32 = d DIV 2
++    e2: NN64 = e DIV 2
++    q2: QQ = q + q
++    r2: RR32 = r + r
++    s2: RR64 = s s
++    assert(a2 = 42, "ℤ32 is ZZ32")
++    assert(b2 = 6000000000, "ℤ64 is ZZ64")
++    assert(c2 = 24691357802469135780, "ℤ is ZZ")
++    assert(d2 = 2000000000, "ℕ32 is NN32")
++    assert(e2 = 5000000000000000000, "ℕ64 is NN64")
++    assert(q2 = 2/3, "ℚ is QQ")
++    assert(halfOf(q) = 1/6, "ℚ at a parameter and a return")
++    assert(r2 = 3.0, "ℝ32 is RR32")
++    assert(s2 = 5.0625, "ℝ64 is RR64")
++    assert(widened(a) = 21, "ℤ32 to ℤ64 by widen")
++    println("ℤ32 " a2)
++    println("ℤ64 " b2)
++    println("ℤ " c2)
++    println("ℕ32 " d2)
++    println("ℕ64 " e2)
++    println("ℚ " q2)
++    println("ℝ32 " r2)
++    println("ℝ64 " s2)
++end
++
++end
+diff --git a/ProjectFortress/tests/TypeAliasExpansion.fss b/ProjectFortress/tests/TypeAliasExpansion.fss
+new file mode 100644
+index 0000000000..96f10f1a72
+--- /dev/null
++++ b/ProjectFortress/tests/TypeAliasExpansion.fss
+@@ -0,0 +1,53 @@
++(* Type aliases expand where they are used and make no new type (types-vals-vars.tex, section "Type Aliases"): a plain alias, an alias of an arrow type and of a tuple type, an alias with a type and a nat parameter, an alias of an alias, and an alias as a static argument, a generic's parameter type and a typecase arm. *)
++component TypeAliasExpansion
++export Executable
++
++object Box[\T, nat n\](v: T)
++    size(): ZZ32 = n
++end
++
++type Idx = ZZ32
++type Count = Idx
++type BinOp = (ZZ32, ZZ32) -> ZZ32
++type Pair = (ZZ32, String)
++type Sized[\T, nat k\] = Box[\T, k\]
++type Three[\T\] = Sized[\T, 3\]
++
++next(i: Idx): Idx = i + 1
++counted(c: Count): ZZ32 = c
++apply2(f: BinOp, a: Idx, b: Idx): Idx = f(a, b)
++spelled(p: Pair): String = do
++    (k, s) = p
++    s || " " || k
++end
++total(b: Sized[\ZZ32, 3\]): ZZ32 = b.v + b.size()
++again(b: Three[\ZZ32\]): Three[\ZZ32\] = Box[\ZZ32, 3\](b.v + 1)
++unwrap[\T\](b: Three[\T\]): T = b.v
++kind(x: Any): String =
++    typecase x of
++        Idx => "an Idx"
++        else => "other"
++    end
++
++run(): () = do
++    x: Idx = 41
++    y: ZZ32 = next(x)
++    assert(y, 42, "a plain alias at a parameter, a return and a local")
++    assert(counted(y), 42, "an alias of an alias")
++    z: Idx = apply2(fn (a: ZZ32, b: ZZ32): ZZ32 => a + b, x, y)
++    assert(z, 83, "an alias of an arrow type")
++    p: Pair = (7, "seven")
++    assert(spelled(p), "seven 7", "an alias of a tuple type")
++    b: Three[\ZZ32\] = Box[\ZZ32, 3\](4)
++    assert(total(b), 7, "an alias with a type and a nat parameter")
++    assert(total(again(b)), 8, "an alias with a static argument of its own")
++    w: Box[\Idx, 2\] = Box[\ZZ32, 2\](5)
++    assert(w.size(), 2, "an alias as a static argument")
++    s: Three[\String\] = Box[\String, 3\]("s")
++    assert(unwrap(s), "s", "an alias at a generic's parameter type")
++    assert(kind(y), "an Idx", "an alias as a typecase arm")
++    assert(kind("y"), "other", "an alias as a typecase arm, not taken")
++    println("TypeAliasExpansion ran")
++end
++
++end
+diff --git a/ProjectFortress/tests/TypeAliasImported.fss b/ProjectFortress/tests/TypeAliasImported.fss
+new file mode 100644
+index 0000000000..33f9db7200
+--- /dev/null
++++ b/ProjectFortress/tests/TypeAliasImported.fss
+@@ -0,0 +1,20 @@
++(* Type aliases that an api declares, used by a component that imports the api: an alias of a number type, of a trait of the api and of a tuple of aliases (types-vals-vars.tex, section "Type Aliases"). *)
++component TypeAliasImported
++import TypeAliasApi.{...}
++export Executable
++
++twice(i: Idx): Idx = inc(inc(i))
++larger(f: Figure, g: Figure): Figure = if f.area() >= g.area() then f else g end
++
++run(): () = do
++    x: Idx = 40
++    assert(twice(x), 42, "the api's alias of ZZ32")
++    a: Figure = Square(3)
++    b: Shape = Square(2)
++    assert(larger(a, b).area(), 9, "the api's alias of its own trait")
++    fs: Figures = (a, b)
++    assert(sumAreas(fs), 13, "the api's alias of a tuple of aliases")
++    println("TypeAliasImported ran")
++end
++
++end
+diff --git a/ProjectFortress/tests/TypeAliasOverloadRefused.fss b/ProjectFortress/tests/TypeAliasOverloadRefused.fss
+new file mode 100644
+index 0000000000..b6d7c481f9
+--- /dev/null
++++ b/ProjectFortress/tests/TypeAliasOverloadRefused.fss
+@@ -0,0 +1,15 @@
++(* An alias makes no new type, so two declarations that differ only by an alias and the type it stands for are one declaration twice (types-vals-vars.tex, section "Type Aliases"; overloading.tex, section "Principles of Overloading"). *)
++component TypeAliasOverloadRefused
++export Executable
++
++type Idx = ZZ32
++
++g(x: Idx): ZZ32 = 1
++g(x: ZZ32): ZZ32 = 2
++
++run(): () = do
++    y: ZZ32 = 5
++    println("TypeAliasOverloadRefused accepted, g(y) = " g(y))
++end
++
++end
+diff --git a/ProjectFortress/tests/TypeAliasOverloadRefused.test b/ProjectFortress/tests/TypeAliasOverloadRefused.test
+new file mode 100644
+index 0000000000..c924226dfc
+--- /dev/null
++++ b/ProjectFortress/tests/TypeAliasOverloadRefused.test
+@@ -0,0 +1 @@
++load_exception_matches=(?s).*(Overloading of g.*fails because their parameter lists have the same types|There are multiple declarations of g with the same parameter type: ZZ32).*
+diff --git a/ProjectFortress/tests/TypeAliasRecursiveRefused.fss b/ProjectFortress/tests/TypeAliasRecursiveRefused.fss
+new file mode 100644
+index 0000000000..d7c63baf92
+--- /dev/null
++++ b/ProjectFortress/tests/TypeAliasRecursiveRefused.fss
+@@ -0,0 +1,13 @@
++(* A recursive type alias is refused, directly and through another alias (types-vals-vars.tex, section "Type Aliases"). *)
++component TypeAliasRecursiveRefused
++export Executable
++
++trait Wrap[\T\] end
++
++type R = Wrap[\R\]
++type A = Wrap[\B\]
++type B = A
++
++run(): () = println("TypeAliasRecursiveRefused accepted")
++
++end
+diff --git a/ProjectFortress/tests/TypeAliasRecursiveRefused.test b/ProjectFortress/tests/TypeAliasRecursiveRefused.test
+new file mode 100644
+index 0000000000..46123aea0f
+--- /dev/null
++++ b/ProjectFortress/tests/TypeAliasRecursiveRefused.test
+@@ -0,0 +1 @@
++load_exception_matches=(?s)(?=.*Recursive type alias: R\\b)(?=.*Recursive type alias: A\\b)(?=.*Recursive type alias: B\\b).*

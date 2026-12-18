@@ -1,0 +1,18 @@
+(* A type alias with a bool static parameter (types-vals-vars.tex, "Type Aliases"; trait-parameters.tex, "Boolean Parameters"): the alias at a parameter type. *)
+component AliasBoolParamNoCall
+export Executable
+
+object Flag[\bool b\]()
+    isOn(): Boolean = b
+end
+
+type Flagged[\bool c\] = Flag[\c\]
+
+taken(f: Flagged[\true\]): ZZ32 = 1
+
+run(): () = do
+    assert(taken(Flag[\true\]()), 1, "bool-parameter alias at a parameter type")
+    println("PASS")
+end
+
+end

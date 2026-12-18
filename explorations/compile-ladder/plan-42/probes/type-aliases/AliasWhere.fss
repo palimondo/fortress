@@ -1,0 +1,12 @@
+(* A type alias declared in a where clause (declarations.tex, "type aliases in where clauses"), used as a parameter and a return type. *)
+component AliasWhere
+export Executable
+
+same[\T\](x: U): U where { type U = T } = x
+
+run(): () = do
+    assert(same[\ZZ32\](5), 5, "where-clause alias")
+    println("PASS")
+end
+
+end

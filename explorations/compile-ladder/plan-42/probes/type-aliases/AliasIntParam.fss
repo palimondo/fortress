@@ -1,0 +1,18 @@
+(* A type alias with an int static parameter (types-vals-vars.tex, "Type Aliases"; trait-parameters.tex, "Integer Parameters"). *)
+component AliasIntParam
+export Executable
+
+object Shift[\int k\]()
+    by(): ZZ32 = k
+end
+
+type Shifted[\int j\] = Shift[\j\]
+
+amount(s: Shifted[\(0 - 2)\]): ZZ32 = s.by()
+
+run(): () = do
+    assert(amount(Shift[\(0 - 2)\]()), -2, "int-parameter alias")
+    println("PASS")
+end
+
+end
