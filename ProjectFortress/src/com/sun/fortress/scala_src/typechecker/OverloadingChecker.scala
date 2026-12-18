@@ -738,7 +738,8 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                            var index = 1
                            for ( first <- signatures ) {
                                signatures.slice(index, signatures.length).foreach(second => {
-                                       val a1 = validOverloading(first, second, signatures, isMethod, oracle)
+                                       val (f1, s1) = atOneParameter(first, second, isMethod)
+                                       val a1 = validOverloading(f1, s1, signatures, isMethod, oracle)
                                       /* if (false) {
                                            val a2 = validOverloading(first, second, signatures, isMethod, oracle)
                                            val a3 = validOverloading(first, second, signatures, isMethod, oracle)
@@ -865,6 +866,46 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                        sp.getName.getText.equals(tyName) &&
                        toList(sp.getExtendsClause).exists(_.isInstanceOf[AnyType]))
       } else false
+
+    /* A dotted call passes its arguments as one tuple (tupleParamSpread), so a dotted method
+     * whose one parameter has a type parameter's type takes, at each instance where that type
+     * is a tuple, the calls of a method whose parameters, or whose one tuple parameter, are the
+     * tuple's elements. A declaration with static parameters is read over every instance that
+     * its bounds admit (overloading.tex, "Declarations with Static Parameters"), so the pair is
+     * read with the other's parameters as the one tuple that the type parameter holds: no rule
+     * then tells the two apart by their count of parameters, and they are judged as the type
+     * parameter beside any other one parameter type. A bound that admits no such tuple excludes
+     * it, as the count did. A varargs declaration is read at its expansions instead (the loop
+     * over them in checkOverloading). */
+    private def atOneParameter(first: (ArrowType,Option[Int],Option[JavaFunctional]),
+                               second: (ArrowType,Option[Int],Option[JavaFunctional]),
+                               isMethod: Boolean)
+                              : ((ArrowType,Option[Int],Option[JavaFunctional]),
+                                 (ArrowType,Option[Int],Option[JavaFunctional])) = {
+      def lone(s: (ArrowType,Option[Int],Option[JavaFunctional])) = s._1.getDomain match {
+        case STupleType(_, List(_, _: VarType), None, Nil) => true
+        case _ => false
+      }
+      def grouped(a: ArrowType): Option[ArrowType] = a.getDomain match {
+        case STupleType(info, receiver :: elems, None, Nil) if elems.size > 1 =>
+          Some(NF.makeArrowType(NU.getSpan(a),
+                                STupleType(info, List(receiver, NF.makeTupleType(NU.getSpan(a.getDomain), toJavaList(elems))), None, Nil),
+                                a.getRange, a.getInfo.getStaticParams))
+        case _ => None
+      }
+      def atOne(s: (ArrowType,Option[Int],Option[JavaFunctional])) = grouped(s._1) match {
+        case Some(g) =>
+          val e = exclusionArrows.get(s._1)
+          if (e != null) grouped(e).foreach(exclusionArrows.put(g, _))
+          (g, s._2, s._3)
+        case None => s
+      }
+      if (!isMethod || first._2.isDefined || second._2.isDefined ||
+          varargsArity(first, isMethod) > 0 || varargsArity(second, isMethod) > 0) (first, second)
+      else if (lone(first)) (first, atOne(second))
+      else if (lone(second)) (atOne(first), second)
+      else (first, second)
+    }
 
     /* A pair's validity depends on its two signatures as instantiated where it is checked,
      * on the other signatures there, on whether they are dotted methods and on the static
