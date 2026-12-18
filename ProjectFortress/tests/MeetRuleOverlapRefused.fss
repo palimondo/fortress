@@ -1,4 +1,4 @@
-component TwoTraitsNoMeetWalk
+component MeetRuleOverlapRefused
 export Executable
 
 (* Two declarations over two unrelated traits A and B, which an object may extend both of, with no declaration at their meet, are no valid overloading, so the program is refused at load, under walk (overloading.tex, section "Meet Rule"). *)

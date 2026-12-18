@@ -9,7 +9,7 @@
 
  ******************************************************************************)
 
-component XXXtupleTypeParam3
+component NoDuplicatesShapesRefused
 export Executable
 
 trait A[\T\]

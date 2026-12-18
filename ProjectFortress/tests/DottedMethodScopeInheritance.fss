@@ -9,7 +9,7 @@
 
  ******************************************************************************)
 
-component InheritedMethod
+component DottedMethodScopeInheritance
 export Executable
 
 trait Base

@@ -1,0 +1,2 @@
+# Two declarations of g, over two ZZ32 parameters and over one pair of ZZ32, declare one domain, so the No Duplicates Rule refuses the program at load.
+load_exception_matches=(?s).*Overloading of g.*fails because their parameter lists have the same types.*
