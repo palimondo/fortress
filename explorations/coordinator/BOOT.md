@@ -10,6 +10,8 @@
 
 - Model: Opus 5.5, `xhigh` effort. Weekly quota: about 99 % all models at 05:1x; resets Friday 18 Dec 10:00 UTC (11:00 CET). The check-in "Weekly reset: start the post-reset work" (`trig_01WrpsMowZP5RdqkM9pC7Dy7`, updated 05:14 UTC) fires then with nine steps: the post-reset work and batch 42's launch under his go.
 
+**Climb batch 42, run 1, launching on 2026-12-18 from a check-in's turn; its run ID and its check-ins' IDs are in the check-in file `/tmp/claude-0/s/942566632896/scratchpad/batch42/checkins.txt`** (the coordinator skill's `references/batch.md`, "While it runs"). Base `cc98657cc4`, base build `/home/user/fortress-base42`.
+
 ## Running (Agent-tool workers; the weekly limit may stop them)
 
 - The size conditions' Step 1 finish-up: the probe worker, resumed, finishing its open items (gated tests, the loader's part of (e) with the code generator's `nat`/`int` tag, an open condition at a coercion refused, the exponent cap, the three defects' tests) in `/home/user/fortress-sizeprobe`; its folder `explorations/compile-ladder/plan-43/probes/size-conditions/` (`REPORT.md`, `size-conditions.patch`, resume line).
