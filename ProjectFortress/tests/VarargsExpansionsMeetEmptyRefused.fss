@@ -1,0 +1,13 @@
+component VarargsExpansionsMeetEmptyRefused
+export Executable
+
+(* f(x: ZZ32...) and f(y: String...), whose element types exclude, are each f() at no arguments, so the No Duplicates Rule refuses the pair at load (basic/overloading.tex, section "Applicability for Functionals with Varargs and Keyword Parameters"). *)
+
+f(x: ZZ32...): ZZ32 = 1
+f(y: String...): ZZ32 = 2
+
+run(): () = do
+    println(f())
+  end
+
+end

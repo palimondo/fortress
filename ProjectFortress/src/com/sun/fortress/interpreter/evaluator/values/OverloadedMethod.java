@@ -20,7 +20,6 @@ import com.sun.fortress.useful.Useful;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.Set;
 
 
 public class OverloadedMethod extends OverloadedFunction implements Method {
@@ -31,11 +30,6 @@ public class OverloadedMethod extends OverloadedFunction implements Method {
 
     public OverloadedMethod(String fnName, Environment within) {
         super(NodeFactory.makeId(NodeFactory.interpreterSpan, fnName), within);
-        // TODO Auto-generated constructor stub
-    }
-
-    public OverloadedMethod(String fnName, Set<? extends Simple_fcn> ssf, Environment within) {
-        super(NodeFactory.makeId(NodeFactory.interpreterSpan, fnName), ssf, within);
         // TODO Auto-generated constructor stub
     }
 

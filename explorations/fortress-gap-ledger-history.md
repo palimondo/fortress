@@ -22895,3 +22895,27 @@ rewritten
 note added
 
 | 1366 | the compiled checker crashes, 'ClassCastException: NamedOp cannot be cast to Id', comparing a declaration whose type has an `opr` static parameter: `pick[\opr ODOT\](x: OpBox[\ODOT\])` beside `pick(x: Shape)`, or an object `OpBox[\opr ODOT\]` with a trait's method | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/overloading.tex`, "Overloading Resolution" | ProjectFortress/compiler_tests/XXXOprArmDispatch.test | climb batch 39 rung S | siblings: R-366, R-1157. Four sites read the parameter's name as an `Id`: `SNodeUtil.alphaRenameTypeSchema` (`scala_src/useful/SNodeUtil.scala:197`) and the inference variables of `TypeSchemaAnalyzer` (`scala_src/types/TypeSchemaAnalyzer.scala:353`, `:375`, `:497`), at 921b98d2b6. With the first renamed as an operator name and the others skipping it, in a scratch build, the checker refuses the valid pair by the Return Type Rule: 'the return type of [\opr ODOT\]OpBox[\ODOT\]->OpBox[\ODOT\] ... should be a subtype of the return type of Shape->Shape'. Walk runs both forms, its dispatch apart (R-1367). |
+
+### Row 1544
+
+rewritten
+
+| 1544 | on both paths an overloading of dotted methods that the Return Type Rule refuses at a tuple instance loads: `m[\U\](x: U): U` beside `m(a: ZZ32, b: ZZ32): ZZ32` in `object O`, where at `U = (ZZ32, ZZ32)` the generic returns the pair and the more specific `m` a `ZZ32` | NEGATIVE-VERIFIED | implementation gap (checker) | `advanced/overloading.tex`, "Declarations with Static Parameters" | none | climb batch 42 rung D's skeptic | siblings: R-1048, R-1515. The checker reads the rule at the written arrows, `(O, U)` and `(O, ZZ32, ZZ32)`, unordered by their lengths (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala:781` at 6659c41856); read at `atOneParameter`'s grouped pair (`:887`) it refuses this pair, and also the dotted form of R-1048's valid pair, so that reading waits for R-1048's repair. At 6659c41856 and cc98657cc4 `fortress compile` exits 0, `run` prints `o.m(1, 2) = 3`, walk too. Gated walk tests of the shape: `tests/GenericMethodBesideAbstract1.fss` to `3`, `genericMethod4.fss`, `GenericMethodOverloadSetWalk.fss`. |
+
+### Row 1501
+
+rewritten
+
+| 1501 | the compiled checker accepts two varargs functions of one name whose expansions meet, `f(x: ZZ32...)` beside `f(y: String...)`, both `f()` at no arguments, and the code generator then stops: 'Likely bug in static analysis, apparently malformed overload set not rejected' | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/overloading.tex`, "Applicability for Functionals with Varargs and Keyword Parameters" | explorations/compile-ladder/fix-deterministic-compile/probes/VarargsTwoEmpty.fss | the varargs expansion fix | siblings: 1485, 1518. The overloading check reads a varargs declaration at one varargs argument (`STypesUtil.paramToType`); R-1485's fix (c39d3ee3f5) reads it at other numbers only beside a declaration without varargs (`OverloadingChecker.checkOverloading`). `CodeGen.partitionByArgCount` expands both at no arguments. At d90e35fd11 on both libraries, and so for `f(xs: ZZ32...)` beside `f(ys: Any...)`, whose element types nest (`explorations/reviews/dispatch-edge-suite-2026-12-17/probes/RvVarargsSubtypeMeetEmpty.fss`). Walk loads the pair, R-1518. Workaround: give one of the two another name. |
+
+### Row 1516
+
+rewritten
+
+| 1516 | the compiled checker accepts a type that has a dotted method and a functional method of one name, in one body or inherited from two traits: `m(x: String)` beside `m(self, x: ZZ32)`; `O.m("s")` and `m(O, a)` each run | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/overloading.tex`, "Principles of Overloading" | explorations/reviews/dispatch-edge-suite-2026-12-17/probes/RvDottedAndFunctionalOneName.fss | the dispatch edge-suite design's review | siblings: 1517. "A trait or object declaration or object expression must not have a functional method declaration and a dotted method declaration with the same name, either directly or by inheritance." At d90e35fd11 both libraries compile both probes and print `dotted`, `functional`; one body: `RvDottedAndFunctionalOneBody.fss` beside the probe. Walk loads both too, R-1517. |
+
+### Row 1048
+
+note added
+
+| 1048 | the compiled checker's Return Type Rule refuses a generic declaration beside a plain one whose domain is a tuple of object types, a pair the rule accepts: `ident[\T\](x: T): T` beside `ident(x: (Circle, Circle)): (Circle, Circle)`, `Circle` an object | NEGATIVE-VERIFIED | implementation gap (checker) | `Specification/advanced/overloading.tex`, "Declarations with Static Parameters"; `Specification/basic/types-vals-vars.tex`, "Tuple Types" | `ProjectFortress/compiler_tests/XXXOverloadReturnTupleDomain.test` | climb batch 31 rung X's skeptic | siblings: R-542, R-853. Refused: 'the return type of (Circle, Circle)->(Circle, Circle) ...'. Every instance that takes a `(Circle, Circle)` has `T` at or above it. `meetingInstances` (`ProjectFortress/src/com/sun/fortress/scala_src/overloading/OverloadingOracle.scala:140` at f145926e3b) reads `T` as its union with an object type only where both domains have as many positions. Walk loads and runs the pair. An arrow type is not such a case (R-1049). |

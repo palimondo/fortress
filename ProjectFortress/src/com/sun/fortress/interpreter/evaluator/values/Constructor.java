@@ -392,8 +392,15 @@ public class Constructor extends NonPrimitive {
             Set<MethodClosure> s = ent.getValue();
             if (s.size() > 1) {
                 // This will pop an error if the set of defined functions is
-                // a bad overload.  Discard the value.
-                new OverloadedMethod(ent.getKey(), s, getWithin());
+                // a bad overload.  Discard the value.  A dotted method is
+                // compared with its receiver, the type that declares it
+                // (Overload.MethodOverload), as the rules for dotted methods
+                // read it (Specification/advanced/overloading.tex).
+                OverloadedMethod check = new OverloadedMethod(ent.getKey(), getWithin());
+                for (MethodClosure m : s) {
+                    check.addOverload(m.selfParameterIndex < 0 ? new Overload.MethodOverload(m) : new Overload(m));
+                }
+                check.finishInitializingSecondPart();
 
                 for (MethodClosure m : s) {
                     overloadMembership[methodsIndex.get(m).intValue()] = overloadIndex;

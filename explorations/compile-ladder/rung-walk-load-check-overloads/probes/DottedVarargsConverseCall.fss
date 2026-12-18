@@ -1,0 +1,17 @@
+component DottedVarargsConverseCall
+export Executable
+trait T
+  m(xs: ZZ32...): String = "T.var"
+end
+trait U extends T
+  m(x: ZZ32, y: ZZ32): String = "U.two"
+end
+object O extends U end
+run(): () = do
+  x: U = O
+  n: ZZ32 = 3
+  println(x.m(n))
+  println(x.m(n, n, n))
+  println(x.m(n, n))
+end
+end

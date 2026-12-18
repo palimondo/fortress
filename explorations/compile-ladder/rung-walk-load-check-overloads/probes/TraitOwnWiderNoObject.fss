@@ -1,0 +1,12 @@
+component TraitOwnWiderNoObject
+export Executable
+trait T
+  m(x: ZZ32): String = "T.zz"
+end
+trait U extends T
+  m(x: Any): String = "U.any"
+end
+run(): () = do
+  println("loaded")
+end
+end

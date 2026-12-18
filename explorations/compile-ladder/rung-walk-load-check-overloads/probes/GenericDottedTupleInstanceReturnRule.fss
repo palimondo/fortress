@@ -1,0 +1,13 @@
+component GenericDottedTupleInstanceReturnRule
+export Executable
+object Box[\T\]() end
+object O
+  m[\T\](x: T): Box[\T\] = Box[\T\]()
+  m(a: ZZ32, b: ZZ32): Box[\ZZ32\] = Box[\ZZ32\]()
+end
+run(): () = do
+  n: ZZ32 = 3
+  b: Box[\ZZ32\] = O.m(n, n)
+  println("ran")
+end
+end
