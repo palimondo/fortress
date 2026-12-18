@@ -1,4 +1,4 @@
-(* A type alias may not share its name with another type declaration of its component, an alias, a trait or an object (declarations.tex, sections "Declarations" and "Reach and Scope of Declarations"). *)
+(* A type alias may not share its name with another type declaration of its component, an alias, a trait or an object (declarations.tex, sections "Kinds of Declarations" and "Reach and Scope of Declarations"). *)
 component TypeAliasDeclaredTwiceRefused
 export Executable
 
