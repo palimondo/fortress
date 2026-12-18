@@ -5,7 +5,7 @@ description: "Use this skill whenever you touch the code of the Fortress languag
 
 # Working in the Fortress revival repository
 
-The team at Sun Labs built the Fortress language from 2003 to 2012 and left it unfinished. This repository finishes their design from what they left: the code, the specification and the papers. The goal is the whole language compiled to JVM bytecode and running fast, measured by the model program, microGPT.
+The team at Sun Labs built the Fortress language from 2003 to 2012 and left it unfinished. This repository finishes their design from what they left: the code, the specification and the papers. The goal is the whole language, compiled to JVM bytecode and running fast. The run time of the model program, microGPT, measures that speed.
 
 **curator**
 : Person in charge of this restoration.
@@ -26,7 +26,7 @@ The team at Sun Labs built the Fortress language from 2003 to 2012 and left it u
 : Other way to run a program: `bin/fortress compile P.fss` writes JVM bytecode, and `bin/fortress run P` runs it.
 
 **model program**
-: microGPT, the program by which the revival measures its speed. It has three programs. The flat program, which the record calls C4, is `explorations/run-c4/src/MicroGptFlat.fss`. The APL program is `explorations/apl/mg/MicroGptApl.fss`. The third program, which the record calls C5, is `explorations/run-c5/fable/src/MicroGpt.fss`. The quick checks are `MicroGptFlatQuick.fss` and `MicroGptAplQuick.fss` beside their programs, and `explorations/run-c5/fable/check/MicroGptQuick.fss`. A model line is a source line of any of the three programs. A program's vocabulary is the array operations that it declares outside the library: C4's `FlatArrays.fss` and C5's `explorations/run-c5/fable/lib/`. A vocabulary line is not a model line.
+: microGPT, the program whose run time is the measure of revived Fortress's speed. It has three programs. The flat program, which the record calls C4, is `explorations/run-c4/src/MicroGptFlat.fss`. The APL program is `explorations/apl/mg/MicroGptApl.fss`. The third program, which the record calls C5, is `explorations/run-c5/fable/src/MicroGpt.fss`. The quick checks are `MicroGptFlatQuick.fss` and `MicroGptAplQuick.fss` beside their programs, and `explorations/run-c5/fable/check/MicroGptQuick.fss`. A model line is a source line of any of the three programs. A program's vocabulary is the array operations that it declares outside the library: C4's `FlatArrays.fss` and C5's `explorations/run-c5/fable/lib/`. A vocabulary line is not a model line.
 
 **one library**
 : Interpreter's library, which both paths use after the switch-over (below).
@@ -174,8 +174,12 @@ When you switch, load `references/exploring.md`. It says which choices are yours
 - After an edit, take the step that `references/build-and-caches.md` gives for the kind of file that you edited.
 - Run long commands (a build, a suite) in the background with a log under your tree's `tmp/`, and poll the log (`references/session.md`). Do not pipe `ant` through `tail`: if the Bash tool's time limit stops the command, it shows nothing.
 - Before you design a change to the library, study how the library already does the same kind of thing, and follow its way (`references/library.md`).
-- Design each structure that later work rests on for everything that the team's sources specify for it (P-198). Examples are the table of representations, the array store, dispatch and the checker's rules. Write no special case for the model program: its speed must come from the language's general structure.
-- If your task consolidates code into one place, delete each copy that the place replaces. In the same change, delete the code that it leaves without a caller. A consolidation exists to leave one place.
+- Design a structure that later work rests on so that every case that the team's sources specify for it fits (P-198). Build what your brief asks for. Such structures are:
+  - dispatch and the checker's rules;
+  - the array store: `compiler/runtimeValues/FortressArrayStore.java` and the one library's traits `JavaArrayStore` and `JavaRR64ArrayStore`;
+  - the table of representations that P-191 and P-192 design, not yet in the code.
+- Key no code to the model program's names, its vocabulary or its lines. Make the model program faster only by changes that every program gets.
+- If your task consolidates code into one place, delete each copy that the place replaces. In the same change, delete each method, class or declaration that then has no caller. Search for callers in the Java, the Scala, and every `.fss`, `.fsi` and test file. A `builtinPrimitive` string or an `import java` names a Java method by its text. The compiler's prelude and the classes under `src-one` are copies that stay until the switch-over deletes them. A consolidation does not delete them.
 - Do not claim credit for the revival anywhere in a committed file. If git does not record who wrote something, reconstruct the authorship from the history. Do not guess it.
 - Commit only the paths that you wrote. Do not commit scratch, such as logs and captured output. Do not rename a file to get it past `.gitignore`. The patch, report and programs of a probe that your brief asks for are not scratch (`references/committing.md`).
 - End your work with a report. List in it the defects that you found, your decisions, and the points that your brief asks for. Put a question for the curator in it as a decision not taken (`references/records.md`).
