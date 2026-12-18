@@ -1,0 +1,67 @@
+<!-- Climb batch 42, rung Z: the record lines for the gather to fold (findings, the FACTS entry, ledger changes, sentences made false, the handover line, the revival change). -->
+
+# Rung Z, the size conditions' Step 1: for the record
+
+## Findings
+
+1. **Each size condition of a `where` clause is decided wherever its sizes are numerals, on both paths and in the class loader, through one evaluator.** Holds on the tree of this rung (`6d49b3be00` and after): the comparisons and equations of `nat` and `int` sizes, computed exactly (`Naming.sizeOp`; `2^(2^4)` is 65536). The checker decides one at a call whose static arguments it infers, at a type's use and at every coercion; an open one at a call or a coercion is met only where a clause around states it alike (review-queue item 682's default), and at a type's use is left to the instance. Walk decides at each instance and leaves a member unformed where its condition fails. The class loader refuses an instance whose size is outside its kind or whose type's comparison fails, with a `java.lang.Error` (X23's default, item 701). Evidence: `nodes_util/SizeConditions.java`; the gated tests `tests/SizeCondition*Walk.fss`, `compiler_tests/SizeCondition*Compiled`, `XXXSizeCondition*RefusedCompiled`, `SizeLoaderConditionCompiled`, `NatArithBeyondRun` (the probe's runs, `plan-43/probes/size-conditions/REPORT.md`, "The gated tests"). Meaning: the binary words' bounds can be written and are checked; the word rung builds on it.
+2. **The compiled checker does not decide a function's size condition at a call whose static arguments are written** (NEW-Z-2): `g[\1\]()` for `g[\nat n\](): ZZ32 where { n > 1 } = n` compiles and runs, where walk refuses it, 'Function g is not applicable: its where clause requires 1 > 1.' Mechanism read in the code: `STypesUtil.clearStaticParams` drops the arrow's where clause when written arguments instantiate it (`scala_src/useful/STypesUtil.scala:494-497`). Evidence: the rung's REPORT.md, section 9. Meaning: a path difference that the patch makes visible (on the base both paths ran the call); the fix is the checker's, at the explicit instantiation.
+3. **A `where` constraint on a `bool` static parameter is decided on neither path** (NEW-Z-1): `f[\true\]()` for `f[\bool p\](): ZZ32 where { NOT p } = 1` runs under walk ('REACHED 1') and compiles. A boolean constraint can name only `bool` parameters and literals (`parser/MayNewlineHeader.rats:347-363`), so no condition over sizes is a boolean constraint. Evidence: REPORT.md, section 9.
+4. **Under walk, a call of an inherited functional method that is unformed at its instance fails as no overload matching**: `s || s` on `object Six extends W[\6\]` with `opr ||(self, other: W[\b\]): ZZ32 where { b < 6 }` gives 'Failed to find any matching overload, args = (Six,Six)'. The guard (`MethodClosure.java:58`) lets the object be made; the condition's words at the call were not asked of this rung. Evidence: REPORT.md, section 9.
+5. **The class loader decides a type's comparisons in a postfix evaluator of its own** (`runtimeSystem/Naming.java:1316-1325`), beside `SizeConditions.compare` (`nodes_util/SizeConditions.java:61-69`); the arithmetic is shared (`Naming.sizeOp`). A drift-check finding, no wrong outcome shown: one comparison function beside `sizeOp`, called by both, makes one place.
+
+## The FACTS entry (replaces F-547)
+
+**Each size condition and equation of a `where` clause is computed exactly wherever its sizes are numerals, by one evaluator that the compiled checker and walk share (`nodes_util/SizeConditions.java`), and the class loader refuses an instance whose size is outside its kind or whose type's condition fails.** The checker decides at a call whose static arguments it infers, at a type's use and at every coercion; a condition open at a call or a coercion is met only where a clause around it states it alike, and at a type's use it is left to the instance. Walk decides at each instance and forms no member whose condition fails there. Limits: a call whose static arguments are written is not decided by the checker (NEW-Z-2); a constraint on a `bool` parameter is decided by neither path (NEW-Z-1); the overloading check reads no condition (the design's Step 4). Tests: `tests/SizeConditionsWalk`, `SizeConditionComparisonsWalk`, `SizeConditionTypeLoadsWalk`, `SizeConditionMemberUnformedWalk`, `SizeConditionFunctionalMethodUnformedWalk` and the walk refusals beside them; `compiler_tests/SizeConditionsCompiled`, `SizeLoaderConditionCompiled`, `NatArithBeyondRun`, the `XXXSizeCondition*RefusedCompiled` files. Detail: `compile-ladder/rung-size-conditions-step-one/REPORT.md`, sections 1, 9 and 14; `compile-ladder/plan-43/probes/size-conditions/REPORT.md`, "What was built".
+
+## Ledger: rows to close (the gather, after the landing)
+
+- R-675, test `NatArithBeyondRun`.
+- R-1521, test `SizeConditionComparisonsWalk`.
+- R-1522, test `SizeConditionTypeLoadsWalk`.
+- R-1523, test `SizeConditionMemberUnformedWalk`.
+
+## Ledger: a note
+
+- R-1313: `The factory now decides size conditions, not trait constraints.` (`ledger.py note 1313 ... --check`: fits, 7 characters of the notes left; the row with it passes `ledger.py check --rows`.)
+
+## Ledger: new rows
+
+Each linted by `ledger.py check --rows`: only the number rule fails, for the NEW- number. `changes.tex:7423` cites `row~NEW-Z-2`: the gather puts the row's number there too.
+
+| NEW-Z-1 | a `where` clause's constraint on a `bool` static parameter is decided on neither path: `f[\true\]()` for `f[\bool p\](): ZZ32 where { NOT p } = 1` runs under walk, prints 1, and compiles | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/trait-parameters.tex`, "Where Clauses" | none | climb batch 42 rung Z | siblings: R-406, R-763. The rule is the curator's that a function's or method's condition on its own static parameters is checked at the call. The shared evaluator (`nodes_util/SizeConditions.java`) reads a `bool` parameter as unbound, so the condition stays open: at a call it is not refused, and walk passes over it (`EvalType.sizesOf` reads sizes only). Command, on the size-conditions tree: `bin/fortress P.fss` prints 'REACHED 1', exit 0; `bin/fortress compile P.fss` exits 0. A size condition at a call is refused on both paths. |
+
+| NEW-Z-2 | the compiled checker does not decide a function's size condition at a call whose static arguments are written: `g[\1\]()` for `g[\nat n\](): ZZ32 where { n > 1 } = n` compiles and runs, printing 1, where walk refuses it, 'Function g is not applicable: its where clause requires 1 > 1.' | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/trait-parameters.tex`, "Where Clauses" | none | climb batch 42 rung Z | siblings: R-1313. Written static arguments instantiate the arrow before `Functionals.checkApplicable`, and `STypesUtil.clearStaticParams` drops the arrow's where clause there (`scala_src/useful/STypesUtil.scala:494-497`), so `unmetCondition` finds none (read in the code). Inferred arguments are decided (`compiler_tests/XXXSizeConditionFunctionRefusedCompiled`). On the base both paths ran the call. Command: `bin/fortress compile P.fss` exits 0, `bin/fortress run P` prints 'REACHED  1'; `bin/fortress P.fss` exits 1. |
+
+## Sentences of FACTS and of the skill made false
+
+FACTS (edit none; the words that make each true):
+
+- F-547, whole: "Of a `where` clause's size and boolean constraints, both paths check only a numeral coercion's comparisons over its own four numbers. ..." Replaced by the entry above.
+- F-140: "The compiled class loader checks no size that it computes at instantiation against its kind (R-675)." Words: "The compiled class loader refuses to make a class at a size outside its parameter's kind (`Naming.refusedInstance`; `compiler_tests/NatArithBeyondRun`)."
+- F-146: "The compiled class loader checks no size that it computes against its kind's range (F-140, R-675)." Words: "The compiled class loader refuses a size that it computes outside its kind's range (F-140)."
+- F-222: "On the compiled path the class loader checks no size that it computes (F-140), ..." Words: "On the compiled path the class loader refuses a computed size outside its kind (F-140), ..."; what a negative exponent does there no run of this rung shows.
+- F-181: "... and emits nothing for the clause." Words: "... and emits nothing for the clause but a trait's or object's size conditions, which it writes into the template's translation data for the class loader (`NamingCzar.addSizeConditions`)."
+- F-446, its limits: "not checked for ... a dotted generic method's own clause (R-1313)". Words: "a dotted generic method's own trait constraint (R-1313); its size conditions are decided (`GenericMethod.Factory.make`)".
+
+The skill (`.claude/skills/fortress-repo/references/`):
+
+- `revival-changes.md:68-72`, "Three `where` forms are built (P-151)": a fourth is built. Words: add "- a size condition or equation over `nat` and `int` parameters, computed exactly wherever its sizes are numerals: at a call, a type's use and a coercion by the checker, at each instance by walk and, for a type's own condition, by the class loader; an open condition at a call or coercion holds only where a clause around states it alike."
+- `revival-changes.md:78`, "walk runs a dotted call that breaks a method's condition (R-777, R-1313)". Words: "walk runs a dotted call that breaks a method's trait constraint (R-777, R-1313)".
+- `compiler.md:92`, "It compiles a declaration whose own header or `extends` entry has a `where` clause, and emits nothing for the clause." Words: as F-181's.
+- `compiler.md:177`, "A trait's or object's own constraint is checked where its type is used, also at a constructor call; only the checker reads it, and the compiled code does not check it." Words: "...; only the checker reads a trait constraint; a size condition the class loader also decides where it makes the instance's class."
+
+## Sentences of the specification made false, for the gather
+
+- `Specification/appendices/changes.tex:4466-4470` (`revival-sizes`, its effect): "it does not check a size computed at that time against its parameter's kind, and makes a size beyond N32 that the interpreter refuses (row~675 ...)". Words: "it checks a size computed at that time against its parameter's kind, and refuses to make a class at a size outside it (\nolinkurl{ProjectFortress/compiler_tests/NatArithBeyondRun.test})."
+- `Specification/fortress/preamble.tex:107-109`: "...; the check of a condition when a program runs". Words: "...; the check, when a program runs, of a condition other than a size condition".
+
+## Handover
+
+Rung Z landed the size conditions' Step 1 (the probe's patch, the link probe's guard of walk, the specification's text `revival-size-conditions`); open after it: NEW-Z-2 (the checker at written static arguments), the class loader's second evaluator of comparisons, NEW-Z-1 (`bool` conditions), and the binary chapter's `maxBinaryWordBitLog` for the word rung.
+
+## Revival change
+
+**The change.** The team's Working Draft lists arithmetic constraints among the forms of a `where` clause and says neither when one is decided nor what follows where one fails (`Specification-1.0-frozen/basic/trait-parameters.tex:319-337`); its grammar takes only a numeral or a name as the exponent of a size (`Specification-1.0-frozen/appendices/grammars/concrete-syntax.tex:546`). The team's walk stopped at load on any size condition of a trait or object ('InterpreterBug: Where clause IntConstraint', `BuildEnvironments.java:1074`, `:1105` at the base), its compiler read no such condition but a numeral coercion's, its parser refused the ASCII `<=` and `>=` in a where clause (`parser/Symbol.rats:217`, `:219` at the base), and its class loader made a `nat` size below 0. The tree now computes each size condition exactly wherever its sizes are numerals: the checker refuses a call (with inferred static arguments), a type's use and a coercion at which one is false; one that names a static parameter of the code around a call holds only where a clause around states it alike; walk decides at each instance and forms no member whose condition fails there; the class loader refuses an instance outside its kind or whose type's condition fails; `<=`, `>=` and a parenthesised exponent parse. Tests: `tests/SizeConditionsWalk.fss`, `SizeConditionMemberUnformedWalk.fss`, `SizeConditionFunctionalMethodUnformedWalk.fss`, `compiler_tests/SizeLoaderConditionCompiled.test`, `NatArithBeyondRun.test`, the `XXXSizeCondition*RefusedCompiled` files. The reason: a condition is a static expression, built from literals, operators and static parameters (`Specification/basic/expressions/constant.tex`, "Static Expressions and Values"), so it can be computed exactly; the binary chapter bounds its words with such conditions and writes `2^{b-1}` (`Specification/advanced-lib/binary.tex`); the base made a `Word[\0\]` impossible under walk ('Negative nats are unNATural: -1') and `prev[\0\]()` answer -1 compiled (R-675's reproducer).
+
+**Provenance.** The question: whether to build Step 1 of the size-conditions design, and how open conditions and exponents are read. The answer: the curator's word to build it ("I guess we should build this"), with the design's defaults for an open condition at a call (met only where a clause around states it alike) and for the exponent (any bracketed size), the class loader's error left as a `java.lang.Error` by default. Climb batch 42, run 1, rung Z.
