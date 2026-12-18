@@ -1,0 +1,19 @@
+(* skeptic F probe: a throw of a call whose declared result is an exception trait, not an object *)
+component SkThrowTraitValue
+export Executable
+
+object Odd extends UncheckedException end
+
+mkOdd(): UncheckedException = Odd
+
+run(): () = do
+  caught = try
+      throw mkOdd()
+      "none"
+    catch e
+      Odd => "odd"
+    end
+  println("caught: " || caught)
+end
+
+end

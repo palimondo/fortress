@@ -53,10 +53,33 @@ public class CodeGenClassWriter extends ManglingClassWriter {
     private final List<MethodNode> bridges = new ArrayList<MethodNode>();
     private int bridging = 0;
 
+    /*
+     * The files of the jar, held from each class's end until the root writer closes the jar, and
+     * written then in their order, each class with its frames computed again
+     * (ManglingClassWriter.recomputeFrames): a class's frames are first computed before the
+     * component's later classes are begun, which the frames registry then does not know yet.
+     * Shared by the root writer and its nested ones.
+     */
+    private static final class Held {
+        final String file;
+        final String suffix;
+        final byte[] bytes;
+        Held(String file, String suffix, byte[] bytes) {
+            this.file = file;
+            this.suffix = suffix;
+            this.bytes = bytes;
+            notePending(file + "." + suffix, bytes);
+        }
+    }
+
+    private final List<Held> pending;
+
     public CodeGenClassWriter(int flags, JarOutputStream jos) {
         super(flags);
         this.jos = jos;
         this.isRoot = true;
+        this.pending = new ArrayList<Held>();
+        clearPending();   // the files of a compile that stopped before its jar closed
         if (jos==null) throw new Error("CodeGenClassWriter: null JarOutputStream to constructor");
     }
 
@@ -64,6 +87,7 @@ public class CodeGenClassWriter extends ManglingClassWriter {
         super(flags);
         this.jos = parent==null ? null : parent.jos;
         this.isRoot = false;
+        this.pending = parent==null ? null : parent.pending;
     }
 
     /* The class's name as its own code names it, static parameters and all; null before visit. */
@@ -142,12 +166,18 @@ public class CodeGenClassWriter extends ManglingClassWriter {
             CheckClassAdapter.verify(new ClassReader(bytes), true, pw);
         }
 
-        ByteCodeWriter.writeJarredClass(jos, file, bytes);
+        pending.add(new Held(file, "class", bytes));
         return file;
     }
 
     private void dumpClass1() {
         if (!isRoot) return;
+        for (Held h : pending)
+            ByteCodeWriter.writeJarredFile(jos, h.file, h.suffix,
+                                           h.suffix.equals("class") ? recomputeFrames(h.bytes) : h.bytes);
+        for (Held h : pending)
+            forgetPending(h.file + "." + h.suffix);
+        pending.clear();
         try {
             jos.close();
         } catch (IOException e) {
@@ -166,7 +196,7 @@ public class CodeGenClassWriter extends ManglingClassWriter {
             dumpClass(unmangledFileName);
         } else {
             String file = dumpClass0( unmangledFileName );
-            ByteCodeWriter.writeJarredFile(jos, file, "xlation", splist.toBytes());
+            pending.add(new Held(file, "xlation", splist.toBytes()));
             Debug.debug(Debug.Type.CODEGEN,1,"Wrote generic class ", file);
             dumpClass1();
         }

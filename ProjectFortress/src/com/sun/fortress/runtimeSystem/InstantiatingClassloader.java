@@ -75,7 +75,7 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
     public static final String ANY_CONCRETE_TUPLE = "Any" + CONCRETE_ + Naming.TUPLE_TAG;
     public static final String ANY_TUPLE = "Any" + Naming.TUPLE_TAG;
 
-    public static final int JVM_BYTECODE_VERSION = Opcodes.V1_6;
+    public static final int JVM_BYTECODE_VERSION = Opcodes.V25;
     // TODO make this depends on properties/env w/o dragging in all of the world.
     private static final boolean LOG_LOAD_CHOICES = false;
     static final boolean LOG_LOADS = false;
@@ -220,7 +220,7 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
     }
 
     /** The dotted name of the top-level class that a class file's name for a class is or lies in; null for an array or a name that is none. */
-    private static String topLevelName(String internal) {
+    public static String topLevelName(String internal) {
         if (internal == null || internal.length() == 0 || internal.charAt(0) == '[') return null;
         int n = 0;
         while (n < internal.length()) {
@@ -573,7 +573,7 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
                 Naming.RIGHT_OXFORD_CHAR, sargs);
     }
 
-    private String genericTemplateName(String name, char left_char, char right_char, ArrayList<String> sargs) {
+    public static String genericTemplateName(String name, char left_char, char right_char, ArrayList<String> sargs) {
         int left_oxford = name.indexOf(left_char);
         int right_oxford = name.lastIndexOf(right_char);
 

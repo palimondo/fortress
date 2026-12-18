@@ -13,10 +13,22 @@ package com.sun.fortress.compiler.codegen;
 // This class allows us to wrap ClassWriters.
 // It gives us the ability to turn bytecode debugging on and off.
 
+import java.io.File;
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.jar.JarEntry;
+import java.util.jar.JarFile;
+
 import org.objectweb.asm.*;
 import org.objectweb.asm.util.*;
 
 import com.sun.fortress.repository.ProjectProperties;
+import com.sun.fortress.runtimeSystem.InstantiatingClassloader;
+import com.sun.fortress.runtimeSystem.Instantiater;
 import com.sun.fortress.runtimeSystem.Naming;
 import com.sun.fortress.useful.Useful;
 
@@ -30,40 +42,258 @@ public class ManglingClassWriter extends ClassVisitor {
     public final static boolean TRACE_METHODS = ProjectProperties.getBoolean("fortress.bytecode.list", false);
     public final static boolean TWEAK_ERASED_UNIONS = true;
 
+    /*
+     * The frames registry.  ASM computes a method's stack-map frames when the method ends, and
+     * asks getCommonSuperClass for the common superclass of the two class types at each join.
+     * ASM's own answer loads both classes; this one loads none.  It reads each class's header,
+     * its access, superclass and interfaces, from the first of:
+     *   - the class under construction, as its visit gives it;
+     *   - every class that a writer of this JVM has begun, the code generator's and the class
+     *     loader's alike, as its visit gave it (WRITTEN);
+     *   - the class's file: in the jar being written (PENDING), in the bytecode cache's jar of
+     *     its component, or on the class path;
+     *   - for a name that the class loader stamps from a template, the template's header put
+     *     through the loader's Instantiater, as the loader stamps it, without defining it.
+     * A join with a name that none of these holds answers java/lang/Object.  The code
+     * generator's classes are held until their jar closes, and their frames are then computed
+     * again (recomputeFrames), when every class of the component is known.
+     */
+
+    /** What a join needs of a class. */
+    private static final class Header {
+        final int access;
+        final String superName;
+        final String[] interfaces;
+        Header(int access, String superName, String[] interfaces) {
+            this.access = access;
+            this.superName = superName;
+            this.interfaces = interfaces == null ? new String[0] : interfaces;
+        }
+        boolean isInterface() {
+            return (access & Opcodes.ACC_INTERFACE) != 0;
+        }
+    }
+
+    /** A name whose header the registry does not hold. */
+    private static final class Unknown extends Exception {
+        Unknown(String name) {
+            super(name, null, false, false);
+        }
+    }
+
+    private static final Map<String, Header> WRITTEN = new ConcurrentHashMap<String, Header>();
+    private static final Map<String, byte[]> PENDING = new ConcurrentHashMap<String, byte[]>();
+    private static final Map<String, Header> READ = new ConcurrentHashMap<String, Header>();
+    private static final Map<String, OpenJar> JARS = new ConcurrentHashMap<String, OpenJar>();
+
+    /** A jar of the bytecode cache, open while its file is unchanged. */
+    private static final class OpenJar {
+        final JarFile jar;
+        final long modified;
+        final long length;
+        OpenJar(File f) throws IOException {
+            this.modified = f.lastModified();
+            this.length = f.length();
+            this.jar = new JarFile(f);
+        }
+    }
+
+    /** The bytecode cache's jar of the named class's component, or null. */
+    private static JarFile componentJar(String name) {
+        String top = InstantiatingClassloader.topLevelName(name);
+        if (top == null) return null;
+        File f = new File(ProjectProperties.fileName(ProjectProperties.BYTECODE_CACHE_DIR, top, "jar"));
+        OpenJar o = JARS.get(f.getPath());
+        if (o != null && o.modified == f.lastModified() && o.length == f.length()) return o.jar;
+        if (o != null) {
+            JARS.remove(f.getPath());
+            READ.clear();
+            try {
+                o.jar.close();
+            } catch (IOException e) {
+                // the old file is not read again
+            }
+        }
+        if (!f.isFile()) return null;
+        try {
+            o = new OpenJar(f);
+        } catch (IOException e) {
+            return null;   // a jar still being written has no central directory yet
+        }
+        JARS.put(f.getPath(), o);
+        return o.jar;
+    }
+
+    /** A class's file ("class") or a template's translation ("xlation"), as its jar or the class path holds it, or null. */
+    private static byte[] classFile(String name, String suffix) {
+        String file = name + "." + suffix;
+        byte[] b = PENDING.get(file);
+        if (b != null) return b;
+        try {
+            JarFile jar = componentJar(name);
+            JarEntry e = jar == null ? null : jar.getJarEntry(file);
+            InputStream in = e != null ? jar.getInputStream(e) : ClassLoader.getSystemResourceAsStream(file);
+            if (in == null) return null;
+            try {
+                return in.readAllBytes();
+            } finally {
+                in.close();
+            }
+        } catch (IOException e) {
+            return null;
+        }
+    }
+
+    /** The header of a class that the class under construction is not, or null. */
+    private static Header header(String name) {
+        Header h = WRITTEN.get(name);
+        if (h == null) h = READ.get(name);
+        if (h != null) return h;
+        byte[] b = classFile(name, "class");
+        if (b != null) {
+            ClassReader cr = new ClassReader(b);
+            h = new Header(cr.getAccess(), cr.getSuperName(), cr.getInterfaces());
+        } else {
+            h = stampedHeader(name);
+        }
+        if (h != null) READ.put(name, h);
+        return h;
+    }
+
+    /**
+     * The header that the class loader gives a name that it stamps from a template, worked out
+     * without defining it: the template's header put through the loader's Instantiater.  Null for
+     * a closure, a generic function's instance, a class that the loader makes from no template
+     * (an arrow, a tuple, a union), and a name of no class.
+     */
+    private static Header stampedHeader(String name) {
+        if (name.indexOf(Naming.LEFT_OXFORD_CHAR) < 0 || name.contains(Naming.ENVELOPE) || name.contains(Naming.GEAR))
+            return null;
+        String dename = Naming.demangleFortressIdentifier(name);
+        ArrayList<String> sargs = new ArrayList<String>();
+        String template = InstantiatingClassloader.genericTemplateName(dename, Naming.LEFT_OXFORD_CHAR, Naming.RIGHT_OXFORD_CHAR, sargs);
+        byte[] xb = classFile(template, "xlation");
+        byte[] tb = xb == null ? null : classFile(template, "class");
+        if (tb == null) return null;
+        final Header[] got = new Header[1];
+        try {
+            Naming.XlationData xl = Naming.XlationData.fromBytes(xb);
+            ClassVisitor recorder = new ClassVisitor(Opcodes.ASM9) {
+                public void visit(int version, int access, String n, String sig, String sup, String[] ifs) {
+                    String[] mangled = new String[ifs == null ? 0 : ifs.length];
+                    for (int i = 0; i < mangled.length; i++) mangled[i] = Naming.mangleFortressIdentifier(ifs[i]);
+                    got[0] = new Header(access, Naming.mangleFortressIdentifier(sup), mangled);
+                }
+            };
+            new ClassReader(tb).accept(new Instantiater(recorder, Useful.map(xl.staticParameterNames(), sargs),
+                                                        Useful.map(xl.staticParameterNames(), sargs, xl.isOprKind()),
+                                                        dename, null),
+                                       ClassReader.SKIP_CODE | ClassReader.SKIP_DEBUG | ClassReader.SKIP_FRAMES);
+        } catch (Exception e) {
+            return null;   // a template that does not fit the name gives no header
+        }
+        return got[0];
+    }
+
+    /** The class file with its frames computed again, now that the registry knows every class of its jar. */
+    static byte[] recomputeFrames(byte[] bytes) {
+        ClassReader cr = new ClassReader(bytes);
+        // Not new ClassWriter(cr, ...), which copies an unchanged method as it is, frames and all.
+        FortressClassWriter w = new FortressClassWriter(ClassWriter.COMPUTE_FRAMES);
+        w.noteThis(cr.getAccess(), cr.getClassName(), cr.getSuperName(), cr.getInterfaces());
+        cr.accept(w, ClassReader.SKIP_FRAMES);
+        return w.toByteArray();
+    }
+
+    /** A class file or translation of the jar being written, which the registry reads until the jar closes. */
+    static void notePending(String file, byte[] bytes) {
+        PENDING.put(file, bytes);
+    }
+
+    static void forgetPending(String file) {
+        PENDING.remove(file);
+    }
+
+    static void clearPending() {
+        PENDING.clear();
+    }
+
     private static class FortressClassWriter extends ClassWriter {
         FortressClassWriter(int flags) {
             super(flags);
         }
 
+        /* The class under construction, as its visit gives it (names mangled). */
+        private String thisName;
+        private Header thisHeader;
+
+        void noteThis(int access, String name, String superName, String[] interfaces) {
+            thisName = name;
+            thisHeader = new Header(access, superName, interfaces);
+            WRITTEN.put(name, thisHeader);
+        }
+
+        private Header lookup(String name) throws Unknown {
+            Header h = name.equals(thisName) ? thisHeader : header(name);
+            if (h == null) throw new Unknown(name);
+            return h;
+        }
+
+        /** Whether a is b or below it. */
+        private boolean below(String a, String b) throws Unknown {
+            if (a.equals(b) || b.equals(Naming.javaObject)) return true;
+            Header h = lookup(a);
+            if (h.superName != null && below(h.superName, b)) return true;
+            for (String i : h.interfaces)
+                if (below(i, b)) return true;
+            return false;
+        }
+
+        /** The class and its superclasses, to java/lang/Object. */
+        private List<String> superclasses(String t) throws Unknown {
+            List<String> chain = new ArrayList<String>();
+            for (String c = t; c != null; c = lookup(c).superName) {
+                chain.add(c);
+                if (c.equals(Naming.javaObject)) break;
+            }
+            return chain;
+        }
+
+        /**
+         * ASM's rule (ClassWriter.getCommonSuperClass), over headers: between two classes, the first
+         * superclass of the first that the second is below.  Where one is an interface, the other if it
+         * is below it, else java/lang/Object, which the type-checking verifier takes wherever an
+         * interface is wanted (JVMS 4.10.1.2); so also where an interface's supertypes are unknown.
+         */
         @Override
         protected String getCommonSuperClass(String type1, String type2) {
-            // We may need to do something interesting here.
-            // Consider doing it pre-emptively rather than copping out on failure.
             try {
-                return super.getCommonSuperClass(type1, type2);
-            } catch (Throwable e) {
-                // [added try/catch wrapper to get useful information out on failure - JWM]
-                // throw new Error("Couldn't getCommonSuperClass("+type1+", "+type2+")",e);
-
-                // Note: the following apparent cop-out was gleaned by perusing:
-                //   http://www.java2s.com/Open-Source/Java-Document/Byte-Code/asm/org/objectweb/asm/ClassWriterComputeFramesTest.java.htm
-                // This returns java.lang.Object as the CommonSuperClass of anything involving an interface
-                // type.  Since all Fortress traits correspond to interface types, we ought to be able to
-                // do the same.
-                //
-                // That said, it still feels wrong.
-                return Naming.javaObject;
+                if (lookup(type1).isInterface() || lookup(type2).isInterface()) {
+                    try {
+                        if (below(type2, type1)) return type1;
+                        if (below(type1, type2)) return type2;
+                    } catch (Unknown u) {
+                        // java/lang/Object
+                    }
+                    return Naming.javaObject;
+                }
+                List<String> second = superclasses(type2);
+                for (String c : superclasses(type1))
+                    if (second.contains(c)) return c;
+            } catch (Unknown u) {
+                // java/lang/Object
             }
+            return Naming.javaObject;
         }
     }
 
-    private final ClassWriter writer;
+    private final FortressClassWriter writer;
 
     public ManglingClassWriter(int flags) {
         this(new FortressClassWriter(flags));
     }
 
-    private ManglingClassWriter(ClassWriter writer) {
+    private ManglingClassWriter(FortressClassWriter writer) {
         super(Opcodes.ASM9, writer);
         this.writer = writer;
     }
@@ -125,6 +355,7 @@ public class ManglingClassWriter extends ClassVisitor {
             System.out.println(name  + " extends " + superName + " implements " + Useful.listInCurlies(interfaces));
         }
 
+        writer.noteThis(access, name, superName, _interfaces);
         super.visit(version, access, name, signature, superName, _interfaces);
     }
 
