@@ -1281,6 +1281,21 @@ public class Naming {
         return null;
     }
 
+    /**
+     * The value of a size condition's comparison of two numbers, the
+     * comparison as the parser writes it ("<", "<=", ">", ">=", "=");
+     * null for another operator.
+     */
+    public static Boolean sizeCompare(String op, java.math.BigInteger l, java.math.BigInteger r) {
+        int k = l.compareTo(r);
+        if (op.equals("<")) return k < 0;
+        if (op.equals("<=")) return k <= 0;
+        if (op.equals(">")) return k > 0;
+        if (op.equals(">=")) return k >= 0;
+        if (op.equals("=")) return k == 0;
+        return null;
+    }
+
     private static final java.math.BigInteger NN32_MAX = java.math.BigInteger.valueOf(4294967295L);
 
     /**
@@ -1313,7 +1328,7 @@ public class Naming {
             ArrayList<String> shownStack = new ArrayList<String>();
             for (int i = 0; i < ts.length; i++) {
                 String t = ts[i];
-                boolean cmp = i == ts.length - 1 && (t.equals("<") || t.equals("<=") || t.equals(">") || t.equals(">=") || t.equals("="));
+                boolean cmp = i == ts.length - 1 && sizeCompare(t, java.math.BigInteger.ZERO, java.math.BigInteger.ZERO) != null;
                 boolean op = !cmp && i > 0 && (t.equals("+") || t.equals("-") || t.equals(" ") || t.equals("^"));
                 if ((cmp || op) && stack.size() >= 2) {
                     java.math.BigInteger r = stack.remove(stack.size() - 1), l = stack.remove(stack.size() - 1);
@@ -1321,8 +1336,7 @@ public class Naming {
                     if (cmp) {
                         shownStack.add(ls + " " + t + " " + rs);
                         if (l == null || r == null) { stack.add(null); continue; }
-                        int k = l.compareTo(r);
-                        holds = t.equals("<") ? k < 0 : t.equals("<=") ? k <= 0 : t.equals(">") ? k > 0 : t.equals(">=") ? k >= 0 : k == 0;
+                        holds = sizeCompare(t, l, r);
                         stack.add(null);
                     } else {
                         shownStack.add("(" + ls + (t.equals(" ") ? " " : t.equals("^") ? "^" : " " + t + " ") + rs + ")");

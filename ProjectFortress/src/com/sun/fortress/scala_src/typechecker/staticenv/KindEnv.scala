@@ -152,16 +152,17 @@ object KindEnv extends StaticEnvCompanion[StaticParam] {
   /** Creates a fresh kind environment. */
   def makeFresh: KindEnv = EmptyKindEnv.extend(Nil)
 
-  /**
-   * The bindings that the where clause's trait constraints give: each type
-   * variable X named by a constraint X extends B, bound in the declared
-   * bindings or outside them, rebound with B added to its bounds.
-   */
+  /** The size conditions of the where clause. */
   def sizeConditions(where: Option[WhereClause]): List[WhereConstraint] = where match {
     case Some(SWhereClause(_, _, cs)) => cs.filter(com.sun.fortress.nodes_util.SizeConditions.isCondition)
     case _ => Nil
   }
 
+  /**
+   * The bindings that the where clause's trait constraints give: each type
+   * variable X named by a constraint X extends B, bound in the declared
+   * bindings or outside them, rebound with B added to its bounds.
+   */
   def constraintBounds(outer: KindEnv, declared: Iterable[KindBinding],
                        where: Option[WhereClause]): Iterable[KindBinding] = where match {
     case Some(SWhereClause(_, _, constraints)) =>

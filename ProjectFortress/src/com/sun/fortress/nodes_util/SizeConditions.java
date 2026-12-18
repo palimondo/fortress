@@ -1,14 +1,3 @@
-/*******************************************************************************
-    Copyright 2012, Oracle and/or its affiliates.
-    All rights reserved.
-
-
-    Use is subject to license terms.
-
-    This distribution may include materials developed by third parties.
-
- ******************************************************************************/
-
 package com.sun.fortress.nodes_util;
 
 import java.math.BigInteger;
@@ -58,16 +47,6 @@ public final class SizeConditions {
         return null;
     }
 
-    private static Boolean compare(String op, BigInteger l, BigInteger r) {
-        int k = l.compareTo(r);
-        if (op.equals("<")) return k < 0;
-        if (op.equals("<=")) return k <= 0;
-        if (op.equals(">")) return k > 0;
-        if (op.equals(">=")) return k >= 0;
-        if (op.equals("=")) return k == 0;
-        return null;
-    }
-
     /** The value of a boolean static expression; null where it reads a name that is not bound. */
     public static Boolean decide(BoolExpr e, Map<String, BigInteger> vals) {
         if (e instanceof BoolBase) return ((BoolBase) e).isBoolVal();
@@ -108,7 +87,7 @@ public final class SizeConditions {
             if (l == null) return null;
             BigInteger r = eval(ic.getRight(), vals);
             if (r == null) return null;
-            return compare(ic.getOp().getText(), l, r);
+            return Naming.sizeCompare(ic.getOp().getText(), l, r);
         }
         if (c instanceof BoolConstraintExpr) return decide(((BoolConstraintExpr) c).getConstraint(), vals);
         return null;
