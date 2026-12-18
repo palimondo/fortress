@@ -4464,10 +4464,9 @@ argument's type (row~767).
 The compiled path computes a size when it names a class, an operation on
 numerals when the program is compiled and the rest when the class is first
 loaded, so that \EXP{\TYP{Box}\llbracket{}2+1\rrbracket} and
-\EXP{\TYP{Box}\llbracket{}3\rrbracket} are one class; it does not check a size
-computed at that time against its parameter's kind, and makes a size beyond
-\EXP{\mathbb{N}32} that the interpreter refuses (row~675 of the revival's
-gap ledger).
+\EXP{\TYP{Box}\llbracket{}3\rrbracket} are one class; its class loader checks
+a size computed at that time against its parameter's kind, and refuses to make
+a class at a size outside it (\secref{revival-size-conditions}).
 The interpreter computes a sum, a difference, a product and a power exactly
 when it instantiates a type, refuses a power at a negative exponent, and
 refuses a size outside its kind.
