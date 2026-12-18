@@ -4,7 +4,7 @@
 
 - problem: ledger rows R-675, R-1521, R-1522, R-1523, and F-547 (a `where` clause's size condition checked only at a numeral's coercion); `explorations/compile-ladder/plan-43/probes/size-conditions/REPORT.md:60-131`
 - spec: `Specification/basic/trait-parameters.tex`, "Where Clauses", `:366-384` (the forms of a constraint, silent on when one is decided)
-- precedent: the probe's finished patch, `explorations/compile-ladder/plan-43/probes/size-conditions/size-conditions.patch` (applied byte for byte), and the link probe's guard, `explorations/compile-ladder/plan-43/probes/binary-word-link/unformed-functional-method-guard.patch`; the checker's trait constraint at a call (`Functionals.scala:204-212`, beside `unmetWhere`) and walk's `FGenericFunction.checkWhere` (`interpreter/evaluator/values/FGenericFunction.java:110-115`)
+- precedent: the probe's finished patch, `explorations/compile-ladder/plan-43/probes/size-conditions/size-conditions.patch` (applied byte for byte), and the link probe's guard, `explorations/compile-ladder/plan-43/probes/binary-word-link/unformed-functional-method-guard.patch`; the checker's method trait constraint at a dotted call (`Functionals.unmetWhere`, `scala_src/typechecker/impls/Functionals.scala:2053`), whose size twin the patch calls at a call (`unmetCondition`, `:204-212`), and walk's `FGenericFunction.checkWhere` (`interpreter/evaluator/values/FGenericFunction.java:130`, called at `:112`)
 - deviation: none from the patches; the specification's grammar takes `IntExpr ^ ( IntExpr )` beside `IntExpr ^ IntVal` where the parser writes `MulExpr ::= IntBase (^ IntBase)?` (`Specification/appendices/grammars/concrete-syntax.tex:547`, `parser/MayNewlineHeader.rats:284-285`)
 - historical: `compiler/NamingCzar.java`, `compiler/codegen/CodeGen.java`, `exceptions/ApplicationError.scala`, `interpreter/evaluator/BuildEnvironments.java`, `interpreter/evaluator/EvalType.java`, `interpreter/evaluator/types/FTypeGeneric.java`, `interpreter/evaluator/values/FGenericFunction.java`, `interpreter/evaluator/values/FunctionClosure.java`, `interpreter/evaluator/values/GenericMethod.java`, `interpreter/evaluator/values/MethodClosure.java`, `parser/MayNewlineHeader.rats`, `parser/Symbol.rats`, `runtimeSystem/InstantiatingClassloader.java`, `runtimeSystem/Naming.java`, `scala_src/typechecker/CoercionOracle.scala`, `scala_src/typechecker/TypeWellFormedChecker.scala`, `scala_src/typechecker/impls/Functionals.scala`, `scala_src/typechecker/staticenv/KindEnv.scala`, `scala_src/useful/STypesUtil.scala` (all under `ProjectFortress/src/com/sun/fortress/`), `Specification/appendices/changes.tex`, `Specification/appendices/grammars/concrete-syntax.tex`, `Specification/basic/trait-parameters.tex` (each in `a874948ac`; `git cat-file -e`)
 
@@ -100,7 +100,7 @@ Each sentence of the new text that says what a path does was shown by a run: the
 
 ## 9. Programs run, old code against new
 
-Programs under `tmp/rung-size-conditions-step-one/progs/`, each under `timeout -k 5 120`; the old code through `old-fortress.sh /home/user/fortress-base42 tmp/old-caches`.
+Programs of the rung's own, not committed, each quoted below by its declarations, each run under `timeout -k 5 120`; the old code through `old-fortress.sh /home/user/fortress-base42 tmp/old-caches`.
 
 - `SizeCondWrittenArg.fss`, `g[\nat n\](): ZZ32 where { n > 1 } = n` and `println("REACHED " g[\1\]())`:
   - old, compile: `rc=0`; old, walk: `REACHED 1`, `rc=0`;
@@ -113,7 +113,7 @@ Programs under `tmp/rung-size-conditions-step-one/progs/`, each under `timeout -
 
 ## 10. The interpreter's suite on the compiled path (step 10)
 
-The list `tmp/rung-size-conditions-step-one/suite-list.tsv`: the five plain walk programs of the size conditions and `tests/NumeralStaticDesignWalk.fss`, each under both libraries.
+The runner's list, scratch: the five plain walk programs of the size conditions and `tests/NumeralStaticDesignWalk.fss`, each under both libraries.
 
     $ explorations/coordinator/tools/suite-compiled/run.sh tmp/rung-size-conditions-step-one/suite-list.tsv - tmp/rung-size-conditions-step-one/suite tmp/rung-size-conditions-step-one/suite-out
     LISTED	12	PASS 10	FAIL 2	LEAVES 0	GONE 0
@@ -146,9 +146,9 @@ None, as the section says: the probe ran the count stage (section 5). Files of t
 
 ## 14. The drift check's places
 
-- A naming-table entry: `compiler/NamingCzar.java:2051`, a `nat` parameter's kind tagged `Naming.XL_NAT` (`runtimeSystem/Naming.java:242`) where it was `XL_INTNAT`; `NamingCzar.addSizeConditions` (`:2198-2207`) writes each comparison of a trait's or object's clause in postfix into the template's translation data, as `XL_COND` entries (`Naming.java:244`, `:81-103`), from `CodeGen.java:6559` (a generic object) and `:7246` (a trait).
-- A rewrite that the class loader makes: `InstantiatingClassloader.java:475-476` refuses the instance, with `Naming.refusedInstance` (`Naming.java:1293-1348`).
-- A second place that decides a size condition: `Naming.refusedInstance` evaluates the postfix comparisons itself (`Naming.java:1316-1325`), beside `SizeConditions.compare` (`nodes_util/SizeConditions.java:61-69`); the arithmetic is shared (`Naming.sizeOp`, `:1272`), the five comparisons are written twice. The patch's reason: the loader holds no syntax tree. Kept, as the brief applies the patch whole; one comparison function beside `sizeOp`, called by both, would make one place (forCurator, a settled fix).
+- A naming-table entry: `compiler/NamingCzar.java:2051`, a `nat` parameter's kind tagged `Naming.XL_NAT` (`runtimeSystem/Naming.java:242`) where it was `XL_INTNAT`; `NamingCzar.addSizeConditions` (`:2188-2197` after the skeptic's trim `4f19942be7`, `:2198-2207` on the worker's head) writes each comparison of a trait's or object's clause in postfix into the template's translation data, as `XL_COND` entries (`Naming.java:244`, `:81-103`), from `CodeGen.java:6559` (a generic object) and `:7246` (a trait).
+- A rewrite that the class loader makes: `InstantiatingClassloader.java:475-476` refuses the instance, with `Naming.refusedInstance` (`Naming.java:1308-1362` after the skeptic's trim `e5b4228e84`, `:1293-1348` on the worker's head).
+- A second place that decides a size condition: `Naming.refusedInstance` evaluates the postfix comparisons itself (`Naming.java:1316-1325`), beside `SizeConditions.compare` (`nodes_util/SizeConditions.java:61-69`); the arithmetic is shared (`Naming.sizeOp`, `:1272`), the five comparisons are written twice. The patch's reason: the loader holds no syntax tree. Kept, as the brief applies the patch whole; one comparison function beside `sizeOp`, called by both, would make one place (forCurator, a settled fix). The skeptic's trim `e5b4228e84` made that one place: `Naming.sizeCompare` (`Naming.java:1289-1297`), called by `refusedInstance` and by `SizeConditions.decide` (`nodes_util/SizeConditions.java:90`), `SizeConditions.compare` deleted (`SKEPTIC.md`).
 - Walk's sites all call `SizeConditions` (`EvalType.checkConditions`, `FunctionClosure.finishInitializing`, `Numerals.whereHolds`), and the checker's too (`Functionals.unmetCondition`, `CoercionOracle.whereHolds`, `TypeWellFormedChecker`, `KindEnv.conditions`).
 
 ## 15. Open rows that cite a file of the patch (P-180; fork X3)
