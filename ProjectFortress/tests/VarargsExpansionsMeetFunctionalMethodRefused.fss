@@ -1,0 +1,16 @@
+component VarargsExpansionsMeetFunctionalMethodRefused
+export Executable
+
+(* The functional methods m(self, xs: ZZ32...) and m(self, ys: String...) of one trait are each m(self) at the one argument self, so the pair is refused at load, its words naming that count (basic/overloading.tex, section "Applicability for Functionals with Varargs and Keyword Parameters"). *)
+
+trait T
+  m(self, xs: ZZ32...): String = "ZZ32s"
+  m(self, ys: String...): String = "Strings"
+end
+object O extends T end
+
+run(): () = do
+    println(m(O))
+  end
+
+end

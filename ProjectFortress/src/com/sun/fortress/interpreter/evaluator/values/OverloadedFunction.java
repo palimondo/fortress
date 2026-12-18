@@ -646,11 +646,17 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
             }
         }
 
-        /** The words that follow a refusal at two varargs declarations' expansions to fewer positions. */
+        /**
+         * The words that follow a refusal at two varargs declarations'
+         * expansions to fewer positions, counting the arguments of a call: a
+         * method's functional form reads its parameter types without self,
+         * which the call passes.
+         */
         private String atExpansion(Overload o1) {
             if (expansion < 0) return "";
             int arguments = o1 instanceof Overload.MethodOverload ? expansion - 1 : expansion;
-            return " at their expansions to " + arguments + " arguments";
+            if (o1.getFn() instanceof MethodClosure && ((MethodClosure) o1.getFn()).selfParameterIndex >= 0) arguments++;
+            return " at their expansions to " + arguments + (arguments == 1 ? " argument" : " arguments");
         }
 
         public boolean overloadOk() {
