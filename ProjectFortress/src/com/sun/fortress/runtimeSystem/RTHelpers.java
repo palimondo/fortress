@@ -184,9 +184,10 @@ public class RTHelpers {
             hash = hash + params[i].getSN()*MagicNumbers.a(i);
         }
         
-        //look in tree: a hit is the closure made for these static arguments
+        //look in tree: a hit is the closure made for these static arguments; a generic
+        //method's table also keeps its finder's closures, made for a text
         for (BAlongTree.Instance i = (BAlongTree.Instance) t.get(hash); i != null; i = i.next)
-            if (sameSerialNumbers((long[]) i.madeFor, params))
+            if (i.madeFor instanceof long[] && sameSerialNumbers((long[]) i.madeFor, params))
                 return i.instance;
         
         //otherwise, get new instance by building class to get
