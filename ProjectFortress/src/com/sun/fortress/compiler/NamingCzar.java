@@ -2181,16 +2181,6 @@ public class NamingCzar {
         return genericDecoration(null, sparams, xldata, ifMissing);
     }
     /**
-     * generates string representing the genericity based on the list of static type parameters
-     * adds information to xldata if non-null
-     *
-     * @param receiverType - Type of the receiver added when converting methods to java static methods.  May be null.
-     * @param sparams - static parameter list
-     * @param xldata - translation data: information added when used to generate output, can be null
-     * @param ifMissing - default API
-     * @return
-     */
-    /**
      * Adds to xldata the size conditions of a trait's or object's where clause,
      * each comparison spelled in postfix as a size is, its operator last, so that
      * the class loader decides them where it makes an instance.
@@ -2206,6 +2196,16 @@ public class NamingCzar {
         }
     }
 
+    /**
+     * generates string representing the genericity based on the list of static type parameters
+     * adds information to xldata if non-null
+     *
+     * @param receiverType - Type of the receiver added when converting methods to java static methods.  May be null.
+     * @param sparams - static parameter list
+     * @param xldata - translation data: information added when used to generate output, can be null
+     * @param ifMissing - default API
+     * @return
+     */
     public static String genericDecoration(com.sun.fortress.nodes.Type receiverType, List<StaticParam> sparams,
             Naming.XlationData xldata,
             APIName ifMissing
