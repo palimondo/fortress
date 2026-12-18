@@ -55,7 +55,7 @@ public class MethodClosure extends FunctionClosure implements Method {
      * to be called by the functional method wrapper.
      */
     protected List<Parameter> adjustParameterList(List<Parameter> params2) {
-        return selfParameterIndex == -1 ? params2 : Useful.removeIndex(selfParameterIndex, params2);
+        return selfParameterIndex == -1 || params2.isEmpty() ? params2 : Useful.removeIndex(selfParameterIndex, params2);
     }
 
     // The choice of evaluation environment is the only difference between applying
