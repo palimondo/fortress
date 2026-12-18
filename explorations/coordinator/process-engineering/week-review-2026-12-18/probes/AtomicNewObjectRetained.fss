@@ -1,0 +1,20 @@
+(* A write inside a failed atomic block to an object that the block itself allocated: atomic.tex, "Atomic Expressions": "Writes to newly allocated objects are retained." The block makes an object with a var field, writes the field, and throws an exception that carries the object out; the handler reads the field: 7 if the write is retained, 0 if it is discarded. *)
+component AtomicNewObjectRetained
+export Executable
+
+object Box(var v: ZZ32) end
+object CarryB(b: Box) extends UncheckedException end
+
+run(): () = do
+  try
+    atomic do
+      b = Box(0)
+      b.v := 7
+      throw CarryB(b)
+    end
+  catch e
+    CarryB => println("var field written in the failed block: " e.b.v)
+  end
+end
+
+end

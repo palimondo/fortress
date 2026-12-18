@@ -1,0 +1,19 @@
+(* Writes inside a failed atomic block to an array that the block itself allocated: atomic.tex, "Atomic Expressions": "all writes to objects allocated before the atomic expression began evaluation are discarded. Writes to newly allocated objects are retained." The block makes an array filled with 0, writes its element 1, and throws an exception that carries the array out; the handler reads the element: 7 if the writes are retained. AtomicNewObjectRetained.fss beside it does the same for a var field of an object. *)
+component AtomicNewArrayRetained
+export Executable
+
+object CarryA(a: Array1[\ZZ32, 0, 3\]) extends UncheckedException end
+
+run(): () = do
+  try
+    atomic do
+      a = array1[\ZZ32, 3\](0)
+      a[1] := 7
+      throw CarryA(a)
+    end
+  catch e
+    CarryA => println("array element written in the failed block: " e.a[1])
+  end
+end
+
+end
