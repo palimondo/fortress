@@ -46,6 +46,23 @@ public class MainWrapper {
     }
 
     /**
+     * The component class's static main of descriptor ()V, which the code
+     * generator writes to start the task pool and call the component's run.
+     * A program's own top-level main() is also a static main of no
+     * parameters, but its result is an object, FVoid for (), so the name
+     * and the parameters alone do not single the springboard out.
+     */
+    private static java.lang.reflect.Method springboard(Class cl) throws NoSuchMethodException {
+        for (java.lang.reflect.Method m : cl.getDeclaredMethods()) {
+            if (m.getName().equals("main") && m.getParameterCount() == 0
+                && m.getReturnType() == void.class
+                && java.lang.reflect.Modifier.isStatic(m.getModifiers()))
+                return m;
+        }
+        throw new NoSuchMethodException(cl.getName() + ".main()V");
+    }
+
+    /**
      * @param args
      * @throws ClassNotFoundException
      */
@@ -93,7 +110,7 @@ public class MainWrapper {
             // top-level variable may read them as its class is initialized.
             cachedArgs = subargs;
             Class cl = initializeInRootTask(whatToRun);
-            java.lang.reflect.Method m = cl.getDeclaredMethod("main");
+            java.lang.reflect.Method m = springboard(cl);
             try {
                 m.invoke(null);
             } finally {

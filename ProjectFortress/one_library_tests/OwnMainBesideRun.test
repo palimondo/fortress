@@ -1,0 +1,6 @@
+# A program with its own top-level main() beside run(), compiled under the one library, runs run and not main.
+tests=OwnMainBesideRun
+link
+run
+run_out_contains=PASS
+run_out_does_not_contain=own main ran

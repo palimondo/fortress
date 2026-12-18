@@ -535,8 +535,10 @@ for years (`repo-internals.md:152-160`).
 static field rather than passing them. It then initializes the named component's
 class, and the class of each component that it uses, through
 `InstantiatingClassloader.ONLY`, in a root task (F-348). Then it invokes the
-named class's no-argument `main` (`runtimeSystem/MainWrapper.java:19, 30-46,
-94-98`, at climb batch 30's landing, `d89fc0fda4`).
+named class's static `main` of descriptor `()V`, the springboard, which a
+program's own top-level `main()`, returning `FVoid`, does not match
+(`runtimeSystem/MainWrapper.java:55-63`, `:113`, since climb batch 42's rung E;
+`:19, 30-46, 94-95` at climb batch 30's landing, `d89fc0fda4`).
 
 **The class loader is where compiled Fortress stops being ordinary bytecode.**
 `InstantiatingClassloader.loadClass` (2,946 lines in the file; the method at
