@@ -1,9 +1,17 @@
-(* Type aliases expand where they are used and make no new type (types-vals-vars.tex, section "Type Aliases"): a plain alias, an alias of an arrow type and of a tuple type, an alias with a type and a nat parameter, an alias of an alias, and an alias as a static argument, a generic's parameter type and a typecase arm. *)
+(* Type aliases expand where they are used and make no new type (types-vals-vars.tex, section "Type Aliases"): a plain alias, an alias of an arrow type and of a tuple type, an alias with a type and a nat parameter, with an int parameter and with an opr parameter, an alias of an alias, and an alias as a static argument, a generic's parameter type and a typecase arm. *)
 component TypeAliasExpansion
 export Executable
 
 object Box[\T, nat n\](v: T)
     size(): ZZ32 = n
+end
+
+object Shift[\int k\]()
+    by(): ZZ32 = k
+end
+
+object Folder[\opr ODOT\](seed: ZZ32)
+    fold(a: ZZ32, b: ZZ32): ZZ32 = a + b
 end
 
 type Idx = ZZ32
@@ -12,6 +20,8 @@ type BinOp = (ZZ32, ZZ32) -> ZZ32
 type Pair = (ZZ32, String)
 type Sized[\T, nat k\] = Box[\T, k\]
 type Three[\T\] = Sized[\T, 3\]
+type Shifted[\int j\] = Shift[\j\]
+type Combiner[\opr OP\] = Folder[\OP\]
 
 next(i: Idx): Idx = i + 1
 counted(c: Count): ZZ32 = c
@@ -23,6 +33,8 @@ end
 total(b: Sized[\ZZ32, 3\]): ZZ32 = b.v + b.size()
 again(b: Three[\ZZ32\]): Three[\ZZ32\] = Box[\ZZ32, 3\](b.v + 1)
 unwrap[\T\](b: Three[\T\]): T = b.v
+amount(s: Shifted[\(0 - 2)\]): ZZ32 = s.by()
+combine(f: Combiner[\+\], a: ZZ32, b: ZZ32): ZZ32 = f.fold(a, b)
 kind(x: Any): String =
     typecase x of
         Idx => "an Idx"
@@ -41,6 +53,8 @@ run(): () = do
     b: Three[\ZZ32\] = Box[\ZZ32, 3\](4)
     assert(total(b), 7, "an alias with a type and a nat parameter")
     assert(total(again(b)), 8, "an alias with a static argument of its own")
+    assert(amount(Shift[\(0 - 2)\]()), -2, "an alias with an int parameter")
+    assert(combine(Folder[\+\](0), 2, 3), 5, "an alias with an opr parameter")
     w: Box[\Idx, 2\] = Box[\ZZ32, 2\](5)
     assert(w.size(), 2, "an alias as a static argument")
     s: Three[\String\] = Box[\String, 3\]("s")
