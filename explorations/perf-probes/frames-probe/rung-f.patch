@@ -1,0 +1,675 @@
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java b/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
+index d247ec00b3..5a69aebde9 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
+@@ -9623,7 +9623,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+      * A numeral's place whose value is made once (P-176): the expression it computes, the
+      * call of the numeral's coercion or a program's type's own minus on that call, and the
+      * static field that holds the result and the method that fills it.  The component's
+-     * class makes it when it loads (owner null), or, where the place's type names a type
++     * class makes it when it loads (owner null; its field is final, and the method fills the
++     * field early), or, where the place's type names a type
+      * variable, the class that holds the field makes it at the place's first evaluation in
+      * each of its instances (genericNumeralPlace).
+      */
+@@ -9631,18 +9632,21 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+         final Expr whole;
+         final _RewriteFnApp app;
+         final String field;
++        final String early;
+         final String init;
+         final String desc;
+         final String owner;
+         NumeralCoercionSite(Expr whole, _RewriteFnApp app, int k, String desc) {
+             this.whole = whole; this.app = app; this.desc = desc;
+             this.field = "numeral$coercion$" + k;
++            this.early = "numeral$early$" + k;
+             this.init = "numeral$init$" + k;
+             this.owner = null;
+         }
+         NumeralCoercionSite(Expr whole, _RewriteFnApp app, String owner, String field, String init, String desc) {
+             this.whole = whole; this.app = app; this.desc = desc;
+             this.field = field;
++            this.early = null;
+             this.init = init;
+             this.owner = owner;
+         }
+@@ -9802,20 +9806,24 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+     /**
+      * Each numeral's place is one value (P-176), made once: the component's
+      * class computes it in its static initializer, when it loads, and keeps it
+-     * in a static field that each evaluation of the place reads. A coercion
+-     * that raises fails the load of the component's class.
++     * in a static final field that each evaluation of the place reads, written
++     * here alone: the JVM refuses a write of a final static field outside the
++     * static initializer from class-file version 53. A coercion that raises
++     * fails the load of the component's class.
+      */
+     private void emitNumeralCoercionSites() {
+         for (NumeralCoercionSite site : numeralCoercionSites) {
+             if (site.owner != null) continue;
+             mv.visitMethodInsn(INVOKESTATIC, packageAndClassName, site.init, "()" + site.desc);
+-            mv.visitInsn(POP);
++            mv.visitFieldInsn(PUTSTATIC, packageAndClassName, site.field, site.desc);
+         }
+     }
+ 
+     /**
+-     * Each place's static field, and the method that fills it once, where it
+-     * is not yet filled, and answers it.
++     * Each place's static final field, and the method that makes its value once
++     * and answers it, called by the static initializer and by a read before the
++     * initializer's turn (readPlace); the value waits in a private field until
++     * the initializer writes the final one.
+      */
+     private void emitNumeralSiteInitializers() {
+         CodeGenMethodVisitor savedMv = mv;
+@@ -9823,10 +9831,11 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+             for (NumeralCoercionSite site : numeralCoercionSites) {
+                 if (site.owner != null) continue;
+                 cw.visitField(ACC_PUBLIC + ACC_STATIC + ACC_FINAL, site.field, site.desc, null, null);
++                cw.visitField(ACC_PRIVATE + ACC_STATIC, site.early, site.desc, null, null);
+                 mv = cw.visitCGMethod(ACC_PUBLIC + ACC_STATIC, site.init, "()" + site.desc, null, null);
+                 mv.visitCode();
+                 org.objectweb.asm.Label done = new org.objectweb.asm.Label();
+-                mv.visitFieldInsn(GETSTATIC, packageAndClassName, site.field, site.desc);
++                mv.visitFieldInsn(GETSTATIC, packageAndClassName, site.early, site.desc);
+                 mv.visitJumpInsn(IFNONNULL, done);
+                 _RewriteFnApp saved = emittingNumeralSite;
+                 emittingNumeralSite = site.app;
+@@ -9836,9 +9845,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+                 } finally {
+                     emittingNumeralSite = saved;
+                 }
+-                mv.visitFieldInsn(PUTSTATIC, packageAndClassName, site.field, site.desc);
++                mv.visitFieldInsn(PUTSTATIC, packageAndClassName, site.early, site.desc);
+                 mv.visitLabel(done);
+-                mv.visitFieldInsn(GETSTATIC, packageAndClassName, site.field, site.desc);
++                mv.visitFieldInsn(GETSTATIC, packageAndClassName, site.early, site.desc);
+                 methodReturnAndFinish();
+             }
+         } finally {
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGenClassWriter.java b/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGenClassWriter.java
+index 7b55d77de5..3f3dd1ce20 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGenClassWriter.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGenClassWriter.java
+@@ -53,10 +53,33 @@ public class CodeGenClassWriter extends ManglingClassWriter {
+     private final List<MethodNode> bridges = new ArrayList<MethodNode>();
+     private int bridging = 0;
+ 
++    /*
++     * The files of the jar, held from each class's end until the root writer closes the jar, and
++     * written then in their order, each class with its frames computed again
++     * (ManglingClassWriter.recomputeFrames): a class's frames are first computed before the
++     * component's later classes are begun, which the frames registry then does not know yet.
++     * Shared by the root writer and its nested ones.
++     */
++    private static final class Held {
++        final String file;
++        final String suffix;
++        final byte[] bytes;
++        Held(String file, String suffix, byte[] bytes) {
++            this.file = file;
++            this.suffix = suffix;
++            this.bytes = bytes;
++            notePending(file + "." + suffix, bytes);
++        }
++    }
++
++    private final List<Held> pending;
++
+     public CodeGenClassWriter(int flags, JarOutputStream jos) {
+         super(flags);
+         this.jos = jos;
+         this.isRoot = true;
++        this.pending = new ArrayList<Held>();
++        clearPending();   // the files of a compile that stopped before its jar closed
+         if (jos==null) throw new Error("CodeGenClassWriter: null JarOutputStream to constructor");
+     }
+ 
+@@ -64,6 +87,7 @@ public class CodeGenClassWriter extends ManglingClassWriter {
+         super(flags);
+         this.jos = parent==null ? null : parent.jos;
+         this.isRoot = false;
++        this.pending = parent==null ? null : parent.pending;
+     }
+ 
+     /* The class's name as its own code names it, static parameters and all; null before visit. */
+@@ -142,12 +166,18 @@ public class CodeGenClassWriter extends ManglingClassWriter {
+             CheckClassAdapter.verify(new ClassReader(bytes), true, pw);
+         }
+ 
+-        ByteCodeWriter.writeJarredClass(jos, file, bytes);
++        pending.add(new Held(file, "class", bytes));
+         return file;
+     }
+ 
+     private void dumpClass1() {
+         if (!isRoot) return;
++        for (Held h : pending)
++            ByteCodeWriter.writeJarredFile(jos, h.file, h.suffix,
++                                           h.suffix.equals("class") ? recomputeFrames(h.bytes) : h.bytes);
++        for (Held h : pending)
++            forgetPending(h.file + "." + h.suffix);
++        pending.clear();
+         try {
+             jos.close();
+         } catch (IOException e) {
+@@ -166,7 +196,7 @@ public class CodeGenClassWriter extends ManglingClassWriter {
+             dumpClass(unmangledFileName);
+         } else {
+             String file = dumpClass0( unmangledFileName );
+-            ByteCodeWriter.writeJarredFile(jos, file, "xlation", splist.toBytes());
++            pending.add(new Held(file, "xlation", splist.toBytes()));
+             Debug.debug(Debug.Type.CODEGEN,1,"Wrote generic class ", file);
+             dumpClass1();
+         }
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/codegen/ManglingClassWriter.java b/ProjectFortress/src/com/sun/fortress/compiler/codegen/ManglingClassWriter.java
+index e59066f923..3787857dec 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/ManglingClassWriter.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/ManglingClassWriter.java
+@@ -13,10 +13,22 @@ package com.sun.fortress.compiler.codegen;
+ // This class allows us to wrap ClassWriters.
+ // It gives us the ability to turn bytecode debugging on and off.
+ 
++import java.io.File;
++import java.io.IOException;
++import java.io.InputStream;
++import java.util.ArrayList;
++import java.util.List;
++import java.util.Map;
++import java.util.concurrent.ConcurrentHashMap;
++import java.util.jar.JarEntry;
++import java.util.jar.JarFile;
++
+ import org.objectweb.asm.*;
+ import org.objectweb.asm.util.*;
+ 
+ import com.sun.fortress.repository.ProjectProperties;
++import com.sun.fortress.runtimeSystem.InstantiatingClassloader;
++import com.sun.fortress.runtimeSystem.Instantiater;
+ import com.sun.fortress.runtimeSystem.Naming;
+ import com.sun.fortress.useful.Useful;
+ 
+@@ -30,40 +42,258 @@ public class ManglingClassWriter extends ClassVisitor {
+     public final static boolean TRACE_METHODS = ProjectProperties.getBoolean("fortress.bytecode.list", false);
+     public final static boolean TWEAK_ERASED_UNIONS = true;
+ 
++    /*
++     * The frames registry.  ASM computes a method's stack-map frames when the method ends, and
++     * asks getCommonSuperClass for the common superclass of the two class types at each join.
++     * ASM's own answer loads both classes; this one loads none.  It reads each class's header,
++     * its access, superclass and interfaces, from the first of:
++     *   - the class under construction, as its visit gives it;
++     *   - every class that a writer of this JVM has begun, the code generator's and the class
++     *     loader's alike, as its visit gave it (WRITTEN);
++     *   - the class's file: in the jar being written (PENDING), in the bytecode cache's jar of
++     *     its component, or on the class path;
++     *   - for a name that the class loader stamps from a template, the template's header put
++     *     through the loader's Instantiater, as the loader stamps it, without defining it.
++     * A join with a name that none of these holds answers java/lang/Object.  The code
++     * generator's classes are held until their jar closes, and their frames are then computed
++     * again (recomputeFrames), when every class of the component is known.
++     */
++
++    /** What a join needs of a class. */
++    private static final class Header {
++        final int access;
++        final String superName;
++        final String[] interfaces;
++        Header(int access, String superName, String[] interfaces) {
++            this.access = access;
++            this.superName = superName;
++            this.interfaces = interfaces == null ? new String[0] : interfaces;
++        }
++        boolean isInterface() {
++            return (access & Opcodes.ACC_INTERFACE) != 0;
++        }
++    }
++
++    /** A name whose header the registry does not hold. */
++    private static final class Unknown extends Exception {
++        Unknown(String name) {
++            super(name, null, false, false);
++        }
++    }
++
++    private static final Map<String, Header> WRITTEN = new ConcurrentHashMap<String, Header>();
++    private static final Map<String, byte[]> PENDING = new ConcurrentHashMap<String, byte[]>();
++    private static final Map<String, Header> READ = new ConcurrentHashMap<String, Header>();
++    private static final Map<String, OpenJar> JARS = new ConcurrentHashMap<String, OpenJar>();
++
++    /** A jar of the bytecode cache, open while its file is unchanged. */
++    private static final class OpenJar {
++        final JarFile jar;
++        final long modified;
++        final long length;
++        OpenJar(File f) throws IOException {
++            this.modified = f.lastModified();
++            this.length = f.length();
++            this.jar = new JarFile(f);
++        }
++    }
++
++    /** The bytecode cache's jar of the named class's component, or null. */
++    private static JarFile componentJar(String name) {
++        String top = InstantiatingClassloader.topLevelName(name);
++        if (top == null) return null;
++        File f = new File(ProjectProperties.fileName(ProjectProperties.BYTECODE_CACHE_DIR, top, "jar"));
++        OpenJar o = JARS.get(f.getPath());
++        if (o != null && o.modified == f.lastModified() && o.length == f.length()) return o.jar;
++        if (o != null) {
++            JARS.remove(f.getPath());
++            READ.clear();
++            try {
++                o.jar.close();
++            } catch (IOException e) {
++                // the old file is not read again
++            }
++        }
++        if (!f.isFile()) return null;
++        try {
++            o = new OpenJar(f);
++        } catch (IOException e) {
++            return null;   // a jar still being written has no central directory yet
++        }
++        JARS.put(f.getPath(), o);
++        return o.jar;
++    }
++
++    /** A class's file ("class") or a template's translation ("xlation"), as its jar or the class path holds it, or null. */
++    private static byte[] classFile(String name, String suffix) {
++        String file = name + "." + suffix;
++        byte[] b = PENDING.get(file);
++        if (b != null) return b;
++        try {
++            JarFile jar = componentJar(name);
++            JarEntry e = jar == null ? null : jar.getJarEntry(file);
++            InputStream in = e != null ? jar.getInputStream(e) : ClassLoader.getSystemResourceAsStream(file);
++            if (in == null) return null;
++            try {
++                return in.readAllBytes();
++            } finally {
++                in.close();
++            }
++        } catch (IOException e) {
++            return null;
++        }
++    }
++
++    /** The header of a class that the class under construction is not, or null. */
++    private static Header header(String name) {
++        Header h = WRITTEN.get(name);
++        if (h == null) h = READ.get(name);
++        if (h != null) return h;
++        byte[] b = classFile(name, "class");
++        if (b != null) {
++            ClassReader cr = new ClassReader(b);
++            h = new Header(cr.getAccess(), cr.getSuperName(), cr.getInterfaces());
++        } else {
++            h = stampedHeader(name);
++        }
++        if (h != null) READ.put(name, h);
++        return h;
++    }
++
++    /**
++     * The header that the class loader gives a name that it stamps from a template, worked out
++     * without defining it: the template's header put through the loader's Instantiater.  Null for
++     * a closure, a generic function's instance, a class that the loader makes from no template
++     * (an arrow, a tuple, a union), and a name of no class.
++     */
++    private static Header stampedHeader(String name) {
++        if (name.indexOf(Naming.LEFT_OXFORD_CHAR) < 0 || name.contains(Naming.ENVELOPE) || name.contains(Naming.GEAR))
++            return null;
++        String dename = Naming.demangleFortressIdentifier(name);
++        ArrayList<String> sargs = new ArrayList<String>();
++        String template = InstantiatingClassloader.genericTemplateName(dename, Naming.LEFT_OXFORD_CHAR, Naming.RIGHT_OXFORD_CHAR, sargs);
++        byte[] xb = classFile(template, "xlation");
++        byte[] tb = xb == null ? null : classFile(template, "class");
++        if (tb == null) return null;
++        final Header[] got = new Header[1];
++        try {
++            Naming.XlationData xl = Naming.XlationData.fromBytes(xb);
++            ClassVisitor recorder = new ClassVisitor(Opcodes.ASM9) {
++                public void visit(int version, int access, String n, String sig, String sup, String[] ifs) {
++                    String[] mangled = new String[ifs == null ? 0 : ifs.length];
++                    for (int i = 0; i < mangled.length; i++) mangled[i] = Naming.mangleFortressIdentifier(ifs[i]);
++                    got[0] = new Header(access, Naming.mangleFortressIdentifier(sup), mangled);
++                }
++            };
++            new ClassReader(tb).accept(new Instantiater(recorder, Useful.map(xl.staticParameterNames(), sargs),
++                                                        Useful.map(xl.staticParameterNames(), sargs, xl.isOprKind()),
++                                                        dename, null),
++                                       ClassReader.SKIP_CODE | ClassReader.SKIP_DEBUG | ClassReader.SKIP_FRAMES);
++        } catch (Exception e) {
++            return null;   // a template that does not fit the name gives no header
++        }
++        return got[0];
++    }
++
++    /** The class file with its frames computed again, now that the registry knows every class of its jar. */
++    static byte[] recomputeFrames(byte[] bytes) {
++        ClassReader cr = new ClassReader(bytes);
++        // Not new ClassWriter(cr, ...), which copies an unchanged method as it is, frames and all.
++        FortressClassWriter w = new FortressClassWriter(ClassWriter.COMPUTE_FRAMES);
++        w.noteThis(cr.getAccess(), cr.getClassName(), cr.getSuperName(), cr.getInterfaces());
++        cr.accept(w, ClassReader.SKIP_FRAMES);
++        return w.toByteArray();
++    }
++
++    /** A class file or translation of the jar being written, which the registry reads until the jar closes. */
++    static void notePending(String file, byte[] bytes) {
++        PENDING.put(file, bytes);
++    }
++
++    static void forgetPending(String file) {
++        PENDING.remove(file);
++    }
++
++    static void clearPending() {
++        PENDING.clear();
++    }
++
+     private static class FortressClassWriter extends ClassWriter {
+         FortressClassWriter(int flags) {
+             super(flags);
+         }
+ 
++        /* The class under construction, as its visit gives it (names mangled). */
++        private String thisName;
++        private Header thisHeader;
++
++        void noteThis(int access, String name, String superName, String[] interfaces) {
++            thisName = name;
++            thisHeader = new Header(access, superName, interfaces);
++            WRITTEN.put(name, thisHeader);
++        }
++
++        private Header lookup(String name) throws Unknown {
++            Header h = name.equals(thisName) ? thisHeader : header(name);
++            if (h == null) throw new Unknown(name);
++            return h;
++        }
++
++        /** Whether a is b or below it. */
++        private boolean below(String a, String b) throws Unknown {
++            if (a.equals(b) || b.equals(Naming.javaObject)) return true;
++            Header h = lookup(a);
++            if (h.superName != null && below(h.superName, b)) return true;
++            for (String i : h.interfaces)
++                if (below(i, b)) return true;
++            return false;
++        }
++
++        /** The class and its superclasses, to java/lang/Object. */
++        private List<String> superclasses(String t) throws Unknown {
++            List<String> chain = new ArrayList<String>();
++            for (String c = t; c != null; c = lookup(c).superName) {
++                chain.add(c);
++                if (c.equals(Naming.javaObject)) break;
++            }
++            return chain;
++        }
++
++        /**
++         * ASM's rule (ClassWriter.getCommonSuperClass), over headers: between two classes, the first
++         * superclass of the first that the second is below.  Where one is an interface, the other if it
++         * is below it, else java/lang/Object, which the type-checking verifier takes wherever an
++         * interface is wanted (JVMS 4.10.1.2); so also where an interface's supertypes are unknown.
++         */
+         @Override
+         protected String getCommonSuperClass(String type1, String type2) {
+-            // We may need to do something interesting here.
+-            // Consider doing it pre-emptively rather than copping out on failure.
+             try {
+-                return super.getCommonSuperClass(type1, type2);
+-            } catch (Throwable e) {
+-                // [added try/catch wrapper to get useful information out on failure - JWM]
+-                // throw new Error("Couldn't getCommonSuperClass("+type1+", "+type2+")",e);
+-
+-                // Note: the following apparent cop-out was gleaned by perusing:
+-                //   http://www.java2s.com/Open-Source/Java-Document/Byte-Code/asm/org/objectweb/asm/ClassWriterComputeFramesTest.java.htm
+-                // This returns java.lang.Object as the CommonSuperClass of anything involving an interface
+-                // type.  Since all Fortress traits correspond to interface types, we ought to be able to
+-                // do the same.
+-                //
+-                // That said, it still feels wrong.
+-                return Naming.javaObject;
++                if (lookup(type1).isInterface() || lookup(type2).isInterface()) {
++                    try {
++                        if (below(type2, type1)) return type1;
++                        if (below(type1, type2)) return type2;
++                    } catch (Unknown u) {
++                        // java/lang/Object
++                    }
++                    return Naming.javaObject;
++                }
++                List<String> second = superclasses(type2);
++                for (String c : superclasses(type1))
++                    if (second.contains(c)) return c;
++            } catch (Unknown u) {
++                // java/lang/Object
+             }
++            return Naming.javaObject;
+         }
+     }
+ 
+-    private final ClassWriter writer;
++    private final FortressClassWriter writer;
+ 
+     public ManglingClassWriter(int flags) {
+         this(new FortressClassWriter(flags));
+     }
+ 
+-    private ManglingClassWriter(ClassWriter writer) {
++    private ManglingClassWriter(FortressClassWriter writer) {
+         super(Opcodes.ASM9, writer);
+         this.writer = writer;
+     }
+@@ -125,6 +355,7 @@ public class ManglingClassWriter extends ClassVisitor {
+             System.out.println(name  + " extends " + superName + " implements " + Useful.listInCurlies(interfaces));
+         }
+ 
++        writer.noteThis(access, name, superName, _interfaces);
+         super.visit(version, access, name, signature, superName, _interfaces);
+     }
+ 
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/codegen/StackMapJoinJUTest.java b/ProjectFortress/src/com/sun/fortress/compiler/codegen/StackMapJoinJUTest.java
+new file mode 100644
+index 0000000000..6793fcffee
+--- /dev/null
++++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/StackMapJoinJUTest.java
+@@ -0,0 +1,161 @@
++package com.sun.fortress.compiler.codegen;
++
++import java.io.ByteArrayOutputStream;
++import java.io.File;
++import java.io.FileOutputStream;
++import java.io.InputStream;
++import java.util.HashMap;
++import java.util.Map;
++import java.util.jar.JarEntry;
++import java.util.jar.JarFile;
++import java.util.jar.JarOutputStream;
++
++import org.objectweb.asm.ClassWriter;
++import org.objectweb.asm.Label;
++import org.objectweb.asm.MethodVisitor;
++import org.objectweb.asm.Opcodes;
++
++import com.sun.fortress.compiler.runtimeValues.FZZ32;
++import com.sun.fortress.useful.TestCaseWrapper;
++
++/** The stack-map frame of a join names the two classes' common superclass, so that a class written at class-file version 69, which has no fall-back verifier, loads and runs. */
++public class StackMapJoinJUTest extends TestCaseWrapper implements Opcodes {
++
++    private static final String FZZ32_NAME = "com/sun/fortress/compiler/runtimeValues/FZZ32";
++
++    /** Defines the given classes, by internal name, as they are asked for. */
++    private static final class Loader extends ClassLoader {
++        private final Map<String, byte[]> classes;
++        Loader(Map<String, byte[]> classes) {
++            super(StackMapJoinJUTest.class.getClassLoader());
++            this.classes = classes;
++        }
++        protected Class<?> findClass(String name) throws ClassNotFoundException {
++            byte[] b = classes.get(name.replace('.', '/'));
++            if (b == null) throw new ClassNotFoundException(name);
++            return defineClass(name, b, 0, b.length);
++        }
++    }
++
++    private static void constructor(ClassVisitorWriter cw, String superName, String desc) {
++        MethodVisitor mv = cw.method(ACC_PUBLIC, "<init>", desc);
++        mv.visitCode();
++        mv.visitVarInsn(ALOAD, 0);
++        if (desc.equals("(I)V")) mv.visitVarInsn(ILOAD, 1);
++        mv.visitMethodInsn(INVOKESPECIAL, superName, "<init>", desc, false);
++        mv.visitInsn(RETURN);
++        mv.visitMaxs(0, 0);
++        mv.visitEnd();
++    }
++
++    /** One of the code generator's writers, seen through the methods that a class needs here. */
++    private interface ClassVisitorWriter {
++        MethodVisitor method(int access, String name, String desc);
++    }
++
++    /** Emits "return flag ? a : b", the join of the values in locals a and b. */
++    private static void pick(MethodVisitor mv, int flag, int a, int b) {
++        Label second = new Label();
++        Label join = new Label();
++        mv.visitCode();
++        mv.visitVarInsn(ILOAD, flag);
++        mv.visitJumpInsn(IFEQ, second);
++        mv.visitVarInsn(ALOAD, a);
++        mv.visitJumpInsn(GOTO, join);
++        mv.visitLabel(second);
++        mv.visitVarInsn(ALOAD, b);
++        mv.visitLabel(join);
++        mv.visitInsn(ARETURN);
++        mv.visitMaxs(0, 0);
++        mv.visitEnd();
++    }
++
++    /** A class that extends a run-time class, as ZZ32's extends FZZ32, joins itself with a value of that class. */
++    public void testJoinWithClassUnderConstruction() throws Throwable {
++        final ManglingClassWriter cw = new ManglingClassWriter(ClassWriter.COMPUTE_MAXS | ClassWriter.COMPUTE_FRAMES);
++        ClassVisitorWriter w = new ClassVisitorWriter() {
++            public MethodVisitor method(int access, String name, String desc) {
++                return cw.visitNoMangleMethod(access, name, desc, null, null);
++            }
++        };
++        cw.visit(V25, ACC_PUBLIC + ACC_SUPER, "stackmapjoin/Num", null, FZZ32_NAME, null);
++        constructor(w, FZZ32_NAME, "(I)V");
++        pick(w.method(ACC_PUBLIC, "pick", "(L" + FZZ32_NAME + ";Z)L" + FZZ32_NAME + ";"), 2, 0, 1);
++        cw.visitEnd();
++
++        Map<String, byte[]> classes = new HashMap<String, byte[]>();
++        classes.put("stackmapjoin/Num", cw.toByteArray());
++        Object num;
++        Object other;
++        java.lang.reflect.Method m;
++        try {
++            Class<?> c = new Loader(classes).loadClass("stackmapjoin.Num");
++            num = c.getConstructor(int.class).newInstance(7);
++            other = c.getConstructor(int.class).newInstance(3);
++            m = c.getMethod("pick", FZZ32.class, boolean.class);
++        } catch (VerifyError e) {
++            fail("the class that joins itself with its superclass fails verification: " + e.getMessage());
++            return;
++        }
++        assertSame("the join answers the class itself", num, m.invoke(num, other, true));
++        assertSame("the join answers the superclass's value", other, m.invoke(num, other, false));
++    }
++
++    /** A component's class joins two of its classes that the jar holds after it, below a third of them. */
++    public void testJoinOfClassesWrittenLaterInTheJar() throws Throwable {
++        File jar = File.createTempFile("StackMapJoinJUTest", ".jar");
++        jar.deleteOnExit();
++        final CodeGenClassWriter root = new CodeGenClassWriter(ClassWriter.COMPUTE_FRAMES,
++                                                               new JarOutputStream(new FileOutputStream(jar)));
++        root.visit(V25, ACC_PUBLIC + ACC_SUPER, "stackmapjoin/Use", null, "java/lang/Object", null);
++        pick(root.visitNoMangleMethod(ACC_PUBLIC + ACC_STATIC, "pick",
++                                      "(ZLstackmapjoin/Left;Lstackmapjoin/Right;)Lstackmapjoin/Base;", null, null),
++             0, 1, 2);
++
++        String[][] later = { { "stackmapjoin/Base", "java/lang/Object" },
++                             { "stackmapjoin/Left", "stackmapjoin/Base" },
++                             { "stackmapjoin/Right", "stackmapjoin/Base" } };
++        for (String[] cls : later) {
++            final CodeGenClassWriter cw = new CodeGenClassWriter(ClassWriter.COMPUTE_FRAMES, root);
++            cw.visit(V25, ACC_PUBLIC + ACC_SUPER, cls[0], null, cls[1], null);
++            constructor(new ClassVisitorWriter() {
++                public MethodVisitor method(int access, String name, String desc) {
++                    return cw.visitNoMangleMethod(access, name, desc, null, null);
++                }
++            }, cls[1], "()V");
++            cw.dumpClass(cls[0]);
++        }
++        root.dumpClass("stackmapjoin/Use");
++
++        Map<String, byte[]> classes = new HashMap<String, byte[]>();
++        JarFile jf = new JarFile(jar);
++        try {
++            for (java.util.Enumeration<JarEntry> es = jf.entries(); es.hasMoreElements();) {
++                JarEntry e = es.nextElement();
++                InputStream in = jf.getInputStream(e);
++                ByteArrayOutputStream bytes = new ByteArrayOutputStream();
++                byte[] buf = new byte[4096];
++                for (int n; (n = in.read(buf)) > 0;) bytes.write(buf, 0, n);
++                in.close();
++                classes.put(e.getName().substring(0, e.getName().length() - ".class".length()), bytes.toByteArray());
++            }
++        } finally {
++            jf.close();
++        }
++        assertEquals("the jar's classes", 4, classes.size());
++
++        Loader loader = new Loader(classes);
++        Object left = loader.loadClass("stackmapjoin.Left").getConstructor().newInstance();
++        Object right = loader.loadClass("stackmapjoin.Right").getConstructor().newInstance();
++        java.lang.reflect.Method m;
++        try {
++            m = loader.loadClass("stackmapjoin.Use").getMethod("pick", boolean.class, left.getClass(), right.getClass());
++            m.invoke(null, true, left, right);
++        } catch (VerifyError e) {
++            fail("the class that joins two classes below a third fails verification: " + e.getMessage());
++            return;
++        }
++        assertSame("the join answers the first class's value", left, m.invoke(null, true, left, right));
++        assertSame("the join answers the second class's value", right, m.invoke(null, false, left, right));
++    }
++}
+diff --git a/ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiatingClassloader.java b/ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiatingClassloader.java
+index 67ccd7ff8e..b02906f488 100644
+--- a/ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiatingClassloader.java
++++ b/ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiatingClassloader.java
+@@ -75,7 +75,7 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
+     public static final String ANY_CONCRETE_TUPLE = "Any" + CONCRETE_ + Naming.TUPLE_TAG;
+     public static final String ANY_TUPLE = "Any" + Naming.TUPLE_TAG;
+ 
+-    public static final int JVM_BYTECODE_VERSION = Opcodes.V1_6;
++    public static final int JVM_BYTECODE_VERSION = Opcodes.V25;
+     // TODO make this depends on properties/env w/o dragging in all of the world.
+     private static final boolean LOG_LOAD_CHOICES = false;
+     static final boolean LOG_LOADS = false;
+@@ -220,7 +220,7 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
+     }
+ 
+     /** The dotted name of the top-level class that a class file's name for a class is or lies in; null for an array or a name that is none. */
+-    private static String topLevelName(String internal) {
++    public static String topLevelName(String internal) {
+         if (internal == null || internal.length() == 0 || internal.charAt(0) == '[') return null;
+         int n = 0;
+         while (n < internal.length()) {
+@@ -571,7 +571,7 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
+                 Naming.RIGHT_OXFORD_CHAR, sargs);
+     }
+ 
+-    private String genericTemplateName(String name, char left_char, char right_char, ArrayList<String> sargs) {
++    public static String genericTemplateName(String name, char left_char, char right_char, ArrayList<String> sargs) {
+         int left_oxford = name.indexOf(left_char);
+         int right_oxford = name.lastIndexOf(right_char);
+ 
