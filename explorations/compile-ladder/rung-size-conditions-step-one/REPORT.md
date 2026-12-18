@@ -91,7 +91,7 @@ The Working Draft lists arithmetic constraints as a form of a where clause and s
 
 - "Where Clauses": `Specification/basic/trait-parameters.tex:386-429`, a new paragraph with the box `revival-size-conditions`; before: no such paragraph (the list of forms ends at `:384`).
 - The grammar's exponent: `Specification/appendices/grammars/concrete-syntax.tex:547`, `IntExpr ^ ( IntExpr )` beside `:546` `IntExpr ^ IntVal`, without a box.
-- Appendix I: `Specification/appendices/changes.tex:7355-7453`, the entry `revival-size-conditions` (`\subsection{Size conditions}`), its effect naming walk's refusal when the program runs, the unformed inherited functional method's call under walk, and the compiled checker at written static arguments (row NEW-Z-2, `changes.tex:7423`, a placeholder for the gather to number).
+- Appendix I: `Specification/appendices/changes.tex:7354-7452`, the entry `revival-size-conditions` (`\subsection{Size conditions}`), its effect naming walk's refusal when the program runs, the unformed inherited functional method's call under walk, and the compiled checker at written static arguments (row NEW-Z-2, `changes.tex:7422`, a placeholder for the gather to number).
 - The decision record: `decision-record.md` beside this report.
 
 The specification was not built by the rung (the section: the gather builds it once). The front matter's paragraph on the revision (`Specification/fortress/preamble.tex:60-70`) stays true.
@@ -139,7 +139,7 @@ None, as the section says: the probe ran the count stage (section 5). Files of t
 2. The build: section 3's verdict lines.
 3. The probe's runs cited for this code state (section 5), the count stage on the patch's first form.
 4. The guard's test failing on the patch's tree and passing with the guard (section 4).
-5. The specification's text as written (section 8): before, no paragraph and `IntExpr ^ IntVal` alone; after, `trait-parameters.tex:386-429`, `concrete-syntax.tex:547`, `changes.tex:7355-7453`.
+5. The specification's text as written (section 8): before, no paragraph and `IntExpr ^ IntVal` alone; after, `trait-parameters.tex:386-429`, `concrete-syntax.tex:547`, `changes.tex:7354-7452`.
 6. The drift check's places (section 14).
 7. The open rows that cite a file of the patch (section 15).
 8. The sentences of FACTS and of the skill that the patch makes false (`record.md`, "Sentences of FACTS and of the skill made false").

@@ -28,7 +28,7 @@
 
 ## Ledger: new rows
 
-Each linted by `ledger.py check --rows`: only the number rule fails, for the NEW- number. `changes.tex:7423` cites `row~NEW-Z-2`: the gather puts the row's number there too.
+Each linted by `ledger.py check --rows`: only the number rule fails, for the NEW- number. `changes.tex:7422` cites `row~NEW-Z-2`: the gather puts the row's number there too.
 
 | NEW-Z-1 | a `where` clause's constraint on a `bool` static parameter is decided on neither path: `f[\true\]()` for `f[\bool p\](): ZZ32 where { NOT p } = 1` runs under walk, prints 1, and compiles | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/trait-parameters.tex`, "Where Clauses" | none | climb batch 42 rung Z | siblings: R-406, R-763. The rule is the curator's that a function's or method's condition on its own static parameters is checked at the call. The shared evaluator (`nodes_util/SizeConditions.java`) reads a `bool` parameter as unbound, so the condition stays open: at a call it is not refused, and walk passes over it (`EvalType.sizesOf` reads sizes only). Command, on the size-conditions tree: `bin/fortress P.fss` prints 'REACHED 1', exit 0; `bin/fortress compile P.fss` exits 0. A size condition at a call is refused on both paths. |
 

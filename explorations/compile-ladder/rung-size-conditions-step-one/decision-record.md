@@ -36,7 +36,7 @@ The ASCII `<=` and `>=` of a where clause, which the patch makes parse (R-1521),
 
 ## 3. Appendix I
 
-New text: `Specification/appendices/changes.tex:7355-7453`, the entry `revival-size-conditions`, before "Passages not yet revised": affected sections, the change, the rationale with the way not taken, the effect with each departure (walk refuses when the program runs; a call of an unformed inherited functional method fails under walk as no overload matching; the compiled checker does not decide at a call whose static arguments are written, row NEW-Z-2), the original text, route C.
+New text: `Specification/appendices/changes.tex:7354-7452`, the entry `revival-size-conditions`, before "Passages not yet revised": affected sections, the change, the rationale with the way not taken, the effect with each departure (walk refuses when the program runs; a call of an unformed inherited functional method fails under walk as no overload matching; the compiled checker does not decide at a call whose static arguments are written, row NEW-Z-2), the original text, route C.
 
 ## 4. Sentences made false and not edited here
 
