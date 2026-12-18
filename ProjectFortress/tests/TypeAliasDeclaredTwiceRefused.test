@@ -1,0 +1,1 @@
+load_exception_matches=(?s)(?=.*Type Twice is already declared)(?=.*Type Shared is already declared)(?=.*Type Single is already declared).*

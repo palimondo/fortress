@@ -1,8 +1,10 @@
 package com.sun.fortress.compiler;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import com.sun.fortress.compiler.index.ApiIndex;
 import com.sun.fortress.compiler.index.CompilationUnitIndex;
@@ -156,9 +158,17 @@ public class TypeAliasExpander extends NodeUpdateVisitor {
         Component e = (Component) c.accept(this);
         List<Decl> decls = new ArrayList<Decl>();
         List<TypeAlias> aliases = new ArrayList<TypeAlias>();
+        Set<String> typeNames = new HashSet<String>();
         for (Decl d : e.getDecls()) {
             if (d instanceof TypeAlias) aliases.add((TypeAlias) d);
             else decls.add(d);
+            // An alias is a type declaration, and no two type declarations of a component
+            // declare one name (declarations.tex, "Reach and Scope of Declarations"); the
+            // disambiguator refuses two traits or objects of one name, not an alias.
+            Id name = (d instanceof TypeAlias) ? ((TypeAlias) d).getName()
+                : (d instanceof TraitObjectDecl) ? NodeUtil.getName((TraitObjectDecl) d) : null;
+            if (name != null && !typeNames.add(name.getText()))
+                errors.add(StaticError.make("Type " + name.getText() + " is already declared.", name));
         }
         for (APIName exported : e.getExports()) {
             if (!env.definesApi(exported)) continue;

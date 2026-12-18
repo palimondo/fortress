@@ -256,6 +256,7 @@ tests/TryFinallyNoCatchWalk.fss	one
 tests/TupleBinding.fss	prelude
 tests/TupleBinding2.fss	prelude
 tests/TupleOrderMixedWalk.fss	one
+tests/TypeAliasDeclaredTwiceRefused.fss	one
 tests/TypeAliasExpansion.fss	one
 tests/TypeAliasImported.fss	one
 tests/TypeAliasNotTraitRefused.fss	one

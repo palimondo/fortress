@@ -1,0 +1,14 @@
+(* A type alias may not share its name with another type declaration of its component, an alias, a trait or an object (declarations.tex, sections "Declarations" and "Reach and Scope of Declarations"). *)
+component TypeAliasDeclaredTwiceRefused
+export Executable
+
+type Twice = ZZ32
+type Twice = String
+trait Shared end
+type Shared = ZZ32
+type Single = ZZ32
+object Single end
+
+run(): () = println("TypeAliasDeclaredTwiceRefused accepted")
+
+end
