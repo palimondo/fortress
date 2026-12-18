@@ -1,7 +1,7 @@
 component DottedVarargsMethodDispatch
 export Executable
 
-(* A dotted call runs the most specific expansion of the methods its receiver provides, receivers read: a subtrait's m(xs: ZZ32...) at two arguments is more specific than an inherited m(x: ZZ32, y: ZZ32) (basic/overloading.tex, section "Applicability for Functionals with Varargs and Keyword Parameters"). *)
+(* A subtrait's dotted m(xs: ZZ32...) beside an inherited m(x: ZZ32, y: ZZ32) is a valid overloading, its expansion at two arguments more specific by its receiver, so walk loads it, and a call that only the varargs method takes runs it (basic/overloading.tex, section "Applicability for Functionals with Varargs and Keyword Parameters"). *)
 
 trait T
   m(x: ZZ32, y: ZZ32): String = "T.m(x, y)"
@@ -13,7 +13,8 @@ object O extends U end
 
 run(): () = do
     x: U = O
-    assert(x.m(1, 2), "U.m(xs...)", "x.m(1, 2) at x: U runs U's varargs m")
+    assert(x.m(1, 2, 3), "U.m(xs...)", "x.m(1, 2, 3) at x: U runs U's varargs m")
+    assert(x.m(1), "U.m(xs...)", "x.m(1) at x: U runs U's varargs m")
   end
 
 end
