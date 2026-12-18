@@ -1,7 +1,10 @@
 component MeetRuleOverlapRefused
 export Executable
 
-(* Two declarations over two unrelated traits A and B, which an object may extend both of, with no declaration at their meet, are no valid overloading, so the program is refused at load, under walk (overloading.tex, section "Meet Rule"). *)
+(* Two declarations whose parameter types neither exclude each other nor lie one inside the other, with no declaration at their meet, are no valid overloading, so the program is refused: two arrow types, which never exclude each other, and two unrelated traits A and B, which an object may extend both of (overloading.tex, section "Meet Rule"). *)
+
+f(g: ZZ32 -> ZZ32): String = "f(g: ZZ32 -> ZZ32)"
+f(g: String -> ZZ32): String = "f(g: String -> ZZ32)"
 
 trait A end
 trait B end
