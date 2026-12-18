@@ -98,7 +98,7 @@ If your brief does not let you edit the original tree, say in your report which 
 
 ## The order: the test, its failure, the fix, the pass
 
-This order holds where a Fortress program can observe your goal. Where none can, write no test: say in your report what shows the goal met.
+This order holds where your change makes true something that a Fortress program can observe and that does not hold on the base. That is your change's goal: the defect fixed or the behaviour added. Where the goal already holds on the base, write no new test: say in your report what shows that it still holds. Where no Fortress program can observe the goal, write no test: say in your report what shows the goal met.
 
 1. Write the test, with a plain name. Write the essence of the defect as a clean, minimal program, not the shape in which a probe met it.
 2. Run the test's program through the harness before you run it any other way. If your tree already holds the fix, first run the test on the old code instead, as `worktrees.md`, "Running the old code", says. In that Bash call, echo a line that starts `Expected failure:` before the command. In that line, say how the harness should report the failure, or, for a walk run on the old code, what the run should print and its exit code. Then see the test fail that way on the base's code (`harness-one.sh` or `junit.sh`, `tests-running.md`). Do this in a run that ends before you first build or compile your edit. Under walk, do it before you edit a library source that the test reads. If the test passes, or fails another way, find out why and correct it before you make the fix. Then echo the expected failure again in the Bash call that runs the test again. If the run meets a second defect, record it as "How a defect is recorded" says.
@@ -106,7 +106,7 @@ This order holds where a Fortress program can observe your goal. Where none can,
 
 The test needs no commit of its own. A test that comes with no fix has no failing run: see it pass through the harness.
 
-In your report, quote each `Expected failure:` line as the call echoed it, two to five lines of each failing run, and the passing line, each run with its command. Give the cause of each run that failed another way. When you edit the original tree, put each check that a Fortress program can make into a gated test, never into a one-off script. A task that only measures may use its own script. Assert a value with `assert` in an interpreter test. In a compiled test, assert it with `assert` (above), or print it and check it with a `run_out_equals` key.
+In your report, quote each `Expected failure:` line as the call echoed it, two to five lines of each failing run, and the passing line, each run with its command. Give the cause of each run that failed another way. When you edit the original tree, put each check that a Fortress program can make into a gated test, never into a one-off script. A check that no Fortress program can make, and a task that only measures, may use a script. Give its command and output in your report. Assert a value with `assert` in an interpreter test. In a compiled test, assert it with `assert` (above), or print it and check it with a `run_out_equals` key.
 
 An edit of prose in `Specification/` or `Documentation/` has no test. Check it as `specification.md`, "Changing the text: the revision form", says.
 
