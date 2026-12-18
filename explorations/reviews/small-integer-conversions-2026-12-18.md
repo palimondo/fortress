@@ -29,7 +29,7 @@ He disputed the first judgement's `narrow` and `widen` kept at 32 and 64 bits on
 
 **The coordinator's check.** The prelude's `narrow` and `widen` (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:206`, `:269`, `:328`, `:386`) are the revival's: `d980244258`, 2026-09-20; at the team's last commit `a874948ac` the prelude declares neither, so the reading's ground holds. The coordinator's own opinion before this reading, the whole family one step each, rested on taking the pair for the team's later word; it is withdrawn for the second judgement. No part names a library function for speed or makes a representation observable (P-190, P-193). The order the judgement implies: decide now; probe the link after the reset; build the link and the small types in the batch after 42, deleting `narrow` and `widen` in the rung that lands the word view, so no caller is left without a low-bits form.
 
-## The account across the family, after his two points of 03:4x UTC
+## The account across the family, after his two points of 02:3x and 02:4x UTC
 
 The Opus design of the link (`binary-word-link-design-2026-12-18.md`) was reviewed by a third Fable 5 reading (`evidence/fable5-third-answer.md`), which kept the word as a door below the numbers. The curator corrected the picture: the word is the substrate, and a number is a word with arithmetic on top, as a `Vector` is an array with algebra on top; and the sizes in types that the revival built for the arrays are the machinery the words needed. The fourth reading, in the same session (`evidence/fable5-fourth-answer.md`):
 

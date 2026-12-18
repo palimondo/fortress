@@ -1,4 +1,4 @@
-<!-- The fourth answer of a Fable 5 reader (claude-fable-5, headless, reading only), a follow-up in the third answer's session after the curator's two points of 03:4x UTC: the number types built on binary words as Vector is built on an array, and the size machinery as the enabler; word for word. -->
+<!-- The fourth answer of a Fable 5 reader (claude-fable-5, headless, reading only), a follow-up in the third answer's session after the curator's two points of 02:3x and 02:4x UTC (the prompt below says 03:4x, a slip: his clock is CET): the number types built on binary words as Vector is built on an array, and the size machinery as the enabler; word for word. -->
 
 I've read the library's array–vector–matrix family both in the api and the bodies, and the four positions. Here is the revised account.
 
