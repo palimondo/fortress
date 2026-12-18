@@ -12,13 +12,13 @@
 component NoDuplicatesShapesRefused
 export Executable
 
-trait A[\T\]
-   f(x:T):ZZ32
-end
+(* Each pair below declares one domain twice, as two parameter lists of one shape, as () and a parameter of type (), as a varargs expansion and a pair, or as one bound set written in two orders, so the No Duplicates Rule refuses each pair (Specification/basic/overloading.tex, "No Duplicates Rule"; basic/functions.tex, "Function Declarations"). *)
 
-object B extends A[\ (ZZ32, ZZ32) \]
-   f(a:ZZ32, b:ZZ32) = a+b
-end
+trait A end
+trait B end
+
+v(xs: ZZ32...): String = "v(xs: ZZ32...)"
+v(p: (ZZ32, ZZ32)): String = "v(p: (ZZ32, ZZ32))"
 
 g(a:ZZ32, b:ZZ32) = "g untupled"
 g(t:(ZZ32, ZZ32)) = do
@@ -26,18 +26,15 @@ g(t:(ZZ32, ZZ32)) = do
   "g tupled"
 end
 
-h(a:ZZ32, b:ZZ32) = "h untupled"
-h(t:(ZZ32, ZZ32, ZZ32)) = do
-  (a, b, c) = t
-  "h tupled"
-end
+u(): String = "u()"
+u(x: ()): String = "u(x: ())"
+
+w[\T extends {A, B}\](x: T): String = "w[T extends {A, B}]"
+w[\U extends {B, A}\](x: U): String = "w[U extends {B, A}]"
 
 run():() = do
-   println B.f(3, 4)
    println g(10, 3)
    println g((10, 3))
-   println h(10, 3)
-   println h((10, 3, 7))
 end
 
 end
