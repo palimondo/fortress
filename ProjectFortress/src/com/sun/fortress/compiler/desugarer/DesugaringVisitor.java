@@ -223,7 +223,7 @@ public class DesugaringVisitor extends NodeUpdateVisitor {
                                                          NodeUtil.isParenthesized(rewrite),
                                                          NodeUtil.optTypeOrPatternToType(field.getIdType()));
                 body = (Expr)forFieldRefOnly(rewrite, info,
-                                             obj, rewrite.getField());
+                                             obj, rewrite.getField(), rewrite.getOverloadingType());
             } else {
                 body = ExprFactory.makeVarRef(span, mangleName(name));
             }
@@ -396,7 +396,9 @@ public class DesugaringVisitor extends NodeUpdateVisitor {
                         Expr obj = (Expr) lhs_that.getObj().accept(DesugaringVisitor.this);
                         Expr rhs = rhs_result;
                         if ( that.getAssignOp().isSome() ) {
-                            Expr _lhs = (Expr)lhs_that.accept(DesugaringVisitor.this);
+                            // the read of a compound assignment: the lhs holds the setter's arrow
+                            Expr _lhs = ExprFactory.makeMethodInvocation(lhs_that, obj, lhs_that.getField(),
+                                            ExprFactory.makeVoidLiteralExpr(NodeUtil.getSpan(lhs_that)));
                             FunctionalRef op;
                             Option<Type> type;
                             if (!that.getAssignmentInfos().isEmpty()) {
@@ -415,7 +417,8 @@ public class DesugaringVisitor extends NodeUpdateVisitor {
                         return ExprFactory.makeMethodInvocation(span, NodeUtil.isParenthesized(that),
                                                                 voidType, obj,
                                                                 lhs_that.getField(),
-                                                                rhs);
+                                                                Collections.<StaticArg>emptyList(),
+                                                                rhs, lhs_that.getOverloadingType());
                     }
                 });
     }
@@ -492,9 +495,12 @@ public class DesugaringVisitor extends NodeUpdateVisitor {
 
     @Override
     public Node forFieldRefOnly(FieldRef that, ExprInfo info,
-                                Expr obj_result, Id field_result) {
-        return ExprFactory.makeMethodInvocation(that, obj_result, field_result,
-                                                ExprFactory.makeVoidLiteralExpr(NodeUtil.getSpan(that)));
+                                Expr obj_result, Id field_result, Option<Type> overloadingType_result) {
+        return ExprFactory.makeMethodInvocation(NodeUtil.getSpan(that), NodeUtil.isParenthesized(that),
+                                                NodeUtil.getExprType(that), obj_result, field_result,
+                                                Collections.<StaticArg>emptyList(),
+                                                ExprFactory.makeVoidLiteralExpr(NodeUtil.getSpan(that)),
+                                                that.getOverloadingType());
     }
 
     @Override

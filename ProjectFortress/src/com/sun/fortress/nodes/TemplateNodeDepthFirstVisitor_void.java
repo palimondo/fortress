@@ -8602,6 +8602,7 @@ public class TemplateNodeDepthFirstVisitor_void extends NodeVisitorRunnable1 {
         recur(that.getInfo());
         recur(that.getObj());
         recur(that.getField());
+        recurOnOptionOfType(that.getOverloadingType());
         forFieldRefOnly(that);
     }
 
@@ -10377,6 +10378,7 @@ public class TemplateNodeDepthFirstVisitor_void extends NodeVisitorRunnable1 {
         for_SyntaxTransformationFieldRefDoFirst(that);
         recur(that.getObj());
         recur(that.getField());
+        recurOnOptionOfType(that.getOverloadingType());
         recur(that.getInfo());
         for_SyntaxTransformationFieldRefOnly(that);
     }

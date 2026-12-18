@@ -206,9 +206,12 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
     }
 
     // for dotted methods
+    // a getter or setter is a dotted method too (traits.tex, "Method Declarations"): its
+    // receiver and, for a setter, its one parameter, as a declared method's are read
     private def toMethodArrows(set: Set[(JavaFunctional, StaticTypeReplacer, TraitType)])
                            : List[(ArrowType,Option[Int],Option[JavaFunctional])] =
-      set.filter(p => p match { case (f, _, _) => isDeclaredMethod(f)})
+      set.filter(p => p match { case (f, _, _) =>
+                   isDeclaredMethod(f) || ((isGetter(f) || isSetter(f)) && f.getReturnType.isSome) })
          .toList.map(p => p match { case (f, replacer, _) =>
               val (sparams, apart) = ownStaticParamsApart(f)
               def arrow(receiver: Type) =
@@ -245,24 +248,8 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
       case _ => dom
     }
 
-    // a getter, as toMethodArrows reads a dotted method, its receiver its one parameter; the
-    // receiver is the plain type that declares it, at the instance that the checked type
-    // reaches, as the Return Type Rule reads a self-typed trait's signature (traits.tex,
-    // "Method Declarations"), not the self type that its bodies read
-    private def getterArrow(d: (JavaFunctional, StaticTypeReplacer, TraitType))
-                           : Option[(ArrowType,Option[Int],Option[JavaFunctional])] = d match {
-      case (f: JavaMethod, replacer, owner) if f.getReturnType.isSome =>
-        Some((NF.makeArrowType(f.getSpan,
-                               paramsToType(receiverOf(d), f.parameters, f.getSpan),
-                               replacer.replaceIn(f.getReturnType.unwrap),
-                               getStaticParameters(f, false)),
-              None,
-              Some(f)))
-      case _ => None
-    }
-
-    // a dotted method, as toMethodArrows reads it, but its receiver the plain type that declares
-    // it, at the instance that the checked type reaches, as getterArrow reads a getter's: the
+    // a dotted method, getters and setters among them, as toMethodArrows reads it, but its
+    // receiver the plain type that declares it, at the instance that the checked type reaches: the
     // Return Type Rule reads a self-typed or comprising trait's signature at the plain trait
     // type (traits.tex, "Method Declarations"), while the exclusion test keeps the self type
     private def declaredReceiverArrow(d: (JavaFunctional, StaticTypeReplacer, TraitType))
@@ -645,7 +632,13 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                       new OverloadingOracle()(typeAnalyzer) }
 	              val dottedMethods = mset.filter(x => x match { case (m, str, tt) => m.isInstanceOf[JavaMethod] &&
 	      	      		  		     	     	      m.asInstanceOf[JavaMethod].selfType.isSome })  // unsure why this second condition
-	              checkMethodOverloading(kindAndName, f, toMethodArrowsWithReceivers(dottedMethods), o)
+	              // getters, setters and the other dotted methods of the name, each kind as its own
+	              // set: the kinds never share a name in a valid program (traits.tex:555, :573)
+	              for (kindSet <- List(dottedMethods.filter(d => isGetter(d._1)),
+	                                   dottedMethods.filter(d => isSetter(d._1)),
+	                                   dottedMethods.filter(d => !isGetter(d._1) && !isSetter(d._1)))
+	                   if kindSet.nonEmpty)
+	                checkMethodOverloading(kindAndName, f, toMethodArrowsWithReceivers(kindSet), o)
 	              val functionalMethods = mset.filter(x => x match { case (m, str, tt) => m.isInstanceOf[JavaFunction]})
 	              checkMethodOverloading(kindAndName, f, toFunctionalMethodArrows(functionalMethods, o), o)
                     typeAnalyzer = outerAnalyzer
@@ -1038,7 +1031,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
      * declaring it from inheriting (STypesUtil.providedAndOverridden). Where their parameter
      * types are the same, the two are checked as the pair of an overloading was, o being the
      * more specific, two getters among them, a dotted method's receiver read as the type that
-     * declares it (declaredReceiverArrow, getterArrow) (overloading.tex, "Declarations with Static
+     * declares it (declaredReceiverArrow) (overloading.tex, "Declarations with Static
      * Parameters", the Return Type Rule); where o has the modifier override and widens p's,
      * o's return type must be a subtype of p's (traits.tex, "Method Declarations"): with static
      * parameters, at every instance of p, and where both declare as many of their own, also
@@ -1048,10 +1041,8 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                                           p: (JavaFunctional, StaticTypeReplacer, TraitType),
                                           equal: Boolean,
                                           oracle: OverloadingOracle): Unit = {
-      val getters = isGetter(o._1) && isGetter(p._1)
       def arrow(d: (JavaFunctional, StaticTypeReplacer, TraitType)) =
         if (isFunctionalMethod(d._1)) toFunctionalMethodArrows(Set(d), oracle).headOption
-        else if (getters) getterArrow(d)
         else declaredReceiverArrow(d)
       (arrow(o), arrow(p)) match {
         case (Some(oa), Some(pa)) =>
@@ -1102,7 +1093,6 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                                                              sameKind(o, p._1) && paramsWithoutSelf(p).isEmpty)) {
         val shown =
           (if (isFunctionalMethod(o)) toFunctionalMethodArrows(Set(d), oracle).headOption
-           else if (isGetter(o)) getterArrow(d)
            else toMethodArrows(Set(d)).headOption) match {
             case Some((a, _, _)) => typeAndSpanToString(a)
             case None => o.toString }
@@ -1161,6 +1151,11 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
 
     def isGetter(f: JavaFunctional) = f match {
         case SFieldGetterMethod(_,_) => true
+        case _ => false
+    }
+
+    def isSetter(f: JavaFunctional) = f match {
+        case SFieldSetterMethod(_,_) => true
         case _ => false
     }
 

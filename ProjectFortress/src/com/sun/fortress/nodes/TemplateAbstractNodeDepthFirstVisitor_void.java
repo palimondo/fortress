@@ -8234,6 +8234,7 @@ public class TemplateAbstractNodeDepthFirstVisitor_void extends AbstractNodeVisi
         recurOnExprInfo(that.getInfo());
         recur(that.getObj());
         recur(that.getField());
+        recurOnOptionOfType(that.getOverloadingType());
         forFieldRefOnly(that);
     }
 
@@ -9872,6 +9873,7 @@ public class TemplateAbstractNodeDepthFirstVisitor_void extends AbstractNodeVisi
         for_SyntaxTransformationFieldRefDoFirst(that);
         recur(that.getObj());
         recur(that.getField());
+        recurOnOptionOfType(that.getOverloadingType());
         recurOnExprInfo(that.getInfo());
         for_SyntaxTransformationFieldRefOnly(that);
     }

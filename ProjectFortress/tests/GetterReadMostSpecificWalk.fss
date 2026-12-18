@@ -1,0 +1,55 @@
+(* A getter read takes the most specific getter: through a type parameter whose bounds are a trait and a trait below it that declares the getter again, in either order, and on self in a self-typed trait that redeclares its supertrait's getters; overloading.tex, section "Overloading Resolution". *)
+component GetterReadMostSpecificWalk
+export Executable
+
+trait Animal
+  getter name(): String
+end
+object Dog extends Animal
+  getter name(): String = "dog"
+end
+object Cat extends Animal
+  getter name(): String = "cat"
+end
+
+trait A
+  getter v(): Animal
+end
+trait Sub extends A
+  getter v(): Dog
+end
+object S() extends Sub
+  getter v(): Dog = Dog
+end
+
+readASub[\T extends { A, Sub }\](x: T): Dog = x.v
+readSubA[\T extends { Sub, A }\](x: T): Dog = x.v
+
+trait AGx[\T extends AGx[\T\]\]
+  abstract getter zero(): T
+end
+trait MRx[\T extends MRx[\T\]\] extends AGx[\T\]
+  abstract getter one(): T
+end
+trait Ix[\I extends Ix[\I\]\] extends MRx[\I\]
+  abstract getter zero(): I
+  abstract getter one(): I
+  getter title(): String
+  pick(self): I = self.one
+  pick0(self): I = self.zero
+end
+object Two extends Ix[\Two\]
+  getter zero(): Two = Two
+  getter one(): Two = Two
+  getter title(): String = "two"
+end
+
+run(): () = do
+  assert(readASub(S()).name, "dog", "read through { A, Sub }")
+  assert(readSubA(S()).name, "dog", "read through { Sub, A }")
+  assert(pick(Two).title, "two", "self-typed one on self")
+  assert(pick0(Two).title, "two", "self-typed zero on self")
+  println("PASS")
+end
+
+end

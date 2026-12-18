@@ -6310,6 +6310,7 @@ public class AbstractNodeDepthFirstVisitor_void extends AbstractNodeVisitorRunna
         recurOnExprInfo(that.getInfo());
         recur(that.getObj());
         recur(that.getField());
+        recurOnOptionOfType(that.getOverloadingType());
         forFieldRefOnly(that);
     }
 
@@ -7948,6 +7949,7 @@ public class AbstractNodeDepthFirstVisitor_void extends AbstractNodeVisitorRunna
         for_SyntaxTransformationFieldRefDoFirst(that);
         recur(that.getObj());
         recur(that.getField());
+        recurOnOptionOfType(that.getOverloadingType());
         recurOnExprInfo(that.getInfo());
         for_SyntaxTransformationFieldRefOnly(that);
     }

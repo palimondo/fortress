@@ -41,7 +41,7 @@ import com.sun.fortress.scala_src.useful.STypesUtil._
  * allows this trait to implement abstract members of STypeChecker and to
  * access its protected members.)
  */
-trait Operators { self: STypeChecker with Common =>
+trait Operators { self: STypeChecker with Common with Functionals =>
 
   // ---------------------------------------------------------------------------
   // CHECK IMPLEMENTATION ------------------------------------------------------
@@ -494,22 +494,14 @@ trait Operators { self: STypeChecker with Common =>
           if (getType(checkedRhs).isNone) return expr
           (checkedLhs, checkedRhs)
 
-        case SFieldRef(SExprInfo(span, paren, _), obj, field) =>
-          // Check the receiver and lookup the setter with this name.
-          val checkedObj = checkExpr(obj)
-          val receiverType = getType(checkedObj).getOrElse(return expr)
-          val fieldType = getSetterType(field, receiverType)
-          val checkedLhs = fieldType match {
-            case Some(_) => SFieldRef(SExprInfo(span, paren, fieldType), checkedObj, field)
-            case None =>
-              signal(expr, "%s has no setter called %s".format(receiverType, field))
-              return expr
-          }
-
-          // Check the RHS with the expected type of the field ref's type.
-          val checkedRhs = checkExpr(rhs, fieldType.get, "Could not assign an expression of type %s to field "+receiverType+"."+field+" of type %s.")
-          if (getType(checkedRhs).isNone) return expr
-          (checkedLhs, checkedRhs)
+        // An assignment to a field is a call of its setter, a dotted method (traits.tex,
+        // "Method Declarations"): it is checked as a dotted call with the right-hand side as
+        // the argument, and records the setter that it calls; its domain types the field.
+        case SFieldRef(SExprInfo(span, paren, _), obj, field, _) =>
+          val (checkedObj, best, _) =
+            checkDottedCall(expr, obj, field, Nil, rhs, None, DottedKind.Setter).getOrElse(return expr)
+          val AppCandidate(arrow, _, List(checkedRhs), _, _) = best
+          (SFieldRef(SExprInfo(span, paren, Some(arrow.getDomain)), checkedObj, field, Some(arrow)), checkedRhs)
 
         case SSubscriptExpr(info @ SExprInfo(span, paren, _), obj, subs, Some(op), sargs) =>
           // Check obj and subs ahead of time to make sure they all get typed.

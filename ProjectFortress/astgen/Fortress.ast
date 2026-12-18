@@ -795,8 +795,12 @@ interface Node() extends HasAt;
                          * Names of "field" must be unqualified.
                          * Primary ::= Primary . Id
                          * e.g.) Empty.length
+                         * overloadingType: the arrow of the getter, or of the
+                         * setter where the field is assigned, that the checker
+                         * chose, as a MethodInvocation's
                          */
-                        FieldRef(Expr obj, Id field) implements Lhs;
+                        FieldRef(Expr obj, Id field,
+                                 Option<Type> overloadingType = Option.<Type>none()) implements Lhs;
                         /**
                          * named functional in functional applications
                          */

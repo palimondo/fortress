@@ -1,0 +1,4 @@
+tests=XXXTwoBoundsMemberAmbiguousChecker
+compile
+compile_err_contains=File XXXTwoBoundsMemberAmbiguousChecker.fss has 4 errors.
+compile_err_WIcontains=Ambiguous getter read X.fld

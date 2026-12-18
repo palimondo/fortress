@@ -53,36 +53,6 @@ trait Common { self: STypeChecker =>
     allMethods.getOrElse(methodName, List[Method]()).toSet
   }
 
-  def smaller(g1:FieldGetterOrSetterMethod, g2:FieldGetterOrSetterMethod): Boolean = 
-    isSubtype(g1.selfType.unwrap, g2.selfType.unwrap)
-  
-  def getGetterType(fieldName: IdOrOp, receiverType: Type): Option[Type] = {
-    // We can just assume there is a getter index for every field
-    val methods = findMethodsInTraitHierarchy(fieldName, receiverType)
-    def isGetter(m: Method): Option[FieldGetterMethod] = m match {
-      case g:FieldGetterMethod => Some(g)
-      case _ => None
-    }
-    val getters = methods.flatMap(isGetter).toList
-    
-    if (getters.isEmpty) None else 
-    toOption(getters.min(Ordering.fromLessThan(smaller)).getReturnType)
-    // getters.headOption.flatMap(g => toOption(g.getReturnType))
-  }
-
-  def getSetterType(fieldName: IdOrOp, receiverType: Type): Option[Type] = {
-    //We can just assume there is a getter for every field
-    val methods = findMethodsInTraitHierarchy(fieldName, receiverType)
-    def isSetter(m: Method): Option[FieldSetterMethod] = m match {
-      case s:FieldSetterMethod => Some(s)
-      case _ => None
-    }
-    val setters = methods.flatMap(isSetter).toList
-    if (setters.isEmpty) None else
-    makeArrowFromFunctional(setters.min(Ordering.fromLessThan(smaller))).map(_.getDomain)
-    // setters.headOption.flatMap(s => makeArrowFromFunctional(s).map(_.getDomain))
-  }
-
   /**
    * Given a type, which could be a VarType, Intersection or Union, return the TraitTypes
    * that this type could be used as for the purposes of calling methods and fields.

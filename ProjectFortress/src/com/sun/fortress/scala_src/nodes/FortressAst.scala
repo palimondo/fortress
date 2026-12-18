@@ -550,9 +550,9 @@ object SExtentRange {
 }
 object SFieldRef {
    def unapply(node:com.sun.fortress.nodes.FieldRef) = 
-      Some((scalaify(node.getInfo()).asInstanceOf[com.sun.fortress.nodes.ExprInfo], scalaify(node.getObj()).asInstanceOf[com.sun.fortress.nodes.Expr], scalaify(node.getField()).asInstanceOf[com.sun.fortress.nodes.Id]))
-   def apply(getInfo:com.sun.fortress.nodes.ExprInfo, getObj:com.sun.fortress.nodes.Expr, getField:com.sun.fortress.nodes.Id) = 
-      new com.sun.fortress.nodes.FieldRef(javaify(getInfo).asInstanceOf[com.sun.fortress.nodes.ExprInfo], javaify(getObj).asInstanceOf[com.sun.fortress.nodes.Expr], javaify(getField).asInstanceOf[com.sun.fortress.nodes.Id])
+      Some((scalaify(node.getInfo()).asInstanceOf[com.sun.fortress.nodes.ExprInfo], scalaify(node.getObj()).asInstanceOf[com.sun.fortress.nodes.Expr], scalaify(node.getField()).asInstanceOf[com.sun.fortress.nodes.Id], scalaify(node.getOverloadingType()).asInstanceOf[Option[com.sun.fortress.nodes.Type]]))
+   def apply(getInfo:com.sun.fortress.nodes.ExprInfo, getObj:com.sun.fortress.nodes.Expr, getField:com.sun.fortress.nodes.Id, getOverloadingType:Option[com.sun.fortress.nodes.Type]) = 
+      new com.sun.fortress.nodes.FieldRef(javaify(getInfo).asInstanceOf[com.sun.fortress.nodes.ExprInfo], javaify(getObj).asInstanceOf[com.sun.fortress.nodes.Expr], javaify(getField).asInstanceOf[com.sun.fortress.nodes.Id], javaify(getOverloadingType).asInstanceOf[edu.rice.cs.plt.tuple.Option[com.sun.fortress.nodes.Type]])
 }
 object SFixedPointType {
    def unapply(node:com.sun.fortress.nodes.FixedPointType) = 
@@ -1923,8 +1923,8 @@ trait Walker {
              SOpRef(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ExprInfo], walk(getStaticArgs).asInstanceOf[List[com.sun.fortress.nodes.StaticArg]], walk(getLexicalDepth).asInstanceOf[Int], walk(getOriginalName).asInstanceOf[com.sun.fortress.nodes.IdOrOp], walk(getNames).asInstanceOf[List[com.sun.fortress.nodes.IdOrOp]], walk(getInterpOverloadings).asInstanceOf[List[com.sun.fortress.nodes.Overloading]], walk(getNewOverloadings).asInstanceOf[List[com.sun.fortress.nodes.Overloading]], walk(getOverloadingType).asInstanceOf[Option[com.sun.fortress.nodes.Type]], walk(getOverloadingSchema).asInstanceOf[Option[com.sun.fortress.nodes.Type]])
          case SFnRef(getInfo, getStaticArgs, getLexicalDepth, getOriginalName, getNames, getInterpOverloadings, getNewOverloadings, getOverloadingType, getOverloadingSchema) =>
              SFnRef(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ExprInfo], walk(getStaticArgs).asInstanceOf[List[com.sun.fortress.nodes.StaticArg]], walk(getLexicalDepth).asInstanceOf[Int], walk(getOriginalName).asInstanceOf[com.sun.fortress.nodes.IdOrOp], walk(getNames).asInstanceOf[List[com.sun.fortress.nodes.IdOrOp]], walk(getInterpOverloadings).asInstanceOf[List[com.sun.fortress.nodes.Overloading]], walk(getNewOverloadings).asInstanceOf[List[com.sun.fortress.nodes.Overloading]], walk(getOverloadingType).asInstanceOf[Option[com.sun.fortress.nodes.Type]], walk(getOverloadingSchema).asInstanceOf[Option[com.sun.fortress.nodes.Type]])
-         case SFieldRef(getInfo, getObj, getField) =>
-             SFieldRef(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ExprInfo], walk(getObj).asInstanceOf[com.sun.fortress.nodes.Expr], walk(getField).asInstanceOf[com.sun.fortress.nodes.Id])
+         case SFieldRef(getInfo, getObj, getField, getOverloadingType) =>
+             SFieldRef(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ExprInfo], walk(getObj).asInstanceOf[com.sun.fortress.nodes.Expr], walk(getField).asInstanceOf[com.sun.fortress.nodes.Id], walk(getOverloadingType).asInstanceOf[Option[com.sun.fortress.nodes.Type]])
          case SVarRef(getInfo, getVarId, getStaticArgs, getLexicalDepth) =>
              SVarRef(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ExprInfo], walk(getVarId).asInstanceOf[com.sun.fortress.nodes.Id], walk(getStaticArgs).asInstanceOf[List[com.sun.fortress.nodes.StaticArg]], walk(getLexicalDepth).asInstanceOf[Int])
          case SBooleanLiteralExpr(getInfo, getText, getBooleanVal) =>

@@ -1648,7 +1648,9 @@ public class NodeReader {
         Expr read_obj = (Expr) readNode();
         readFieldDelim("field = ");
         Id read_field = (Id) readNode();
-        return new FieldRef(read_info, read_obj, read_field);
+        readFieldDelim("overloadingType = ");
+        Option<Type> read_overloadingType = readOptionOfType();
+        return new FieldRef(read_info, read_obj, read_field, read_overloadingType);
     }
 
     private FnRef readFnRefBody() throws java.io.IOException {
@@ -4472,6 +4474,8 @@ public class NodeReader {
         Expr read_obj = (Expr) readNode();
         readFieldDelim("field = ");
         Id read_field = (Id) readNode();
+        readFieldDelim("overloadingType = ");
+        Option<Type> read_overloadingType = readOptionOfType();
         readFieldDelim("info = ");
         ExprInfo read_info = (ExprInfo) readNode();
         readFieldDelim("variables = ");
@@ -4480,7 +4484,7 @@ public class NodeReader {
         java.util.List<String> read_syntaxParameters = read_java_util_ListOfString();
         readFieldDelim("syntaxTransformer = ");
         String read_syntaxTransformer = readString();
-        return new _SyntaxTransformationFieldRef(read_obj, read_field, read_info, read_variables, read_syntaxParameters, read_syntaxTransformer);
+        return new _SyntaxTransformationFieldRef(read_obj, read_field, read_overloadingType, read_info, read_variables, read_syntaxParameters, read_syntaxTransformer);
     }
 
     private _SyntaxTransformationFunctionalRef read_SyntaxTransformationFunctionalRefBody() throws java.io.IOException {

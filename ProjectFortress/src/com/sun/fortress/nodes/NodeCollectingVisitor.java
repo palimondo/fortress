@@ -350,8 +350,8 @@ public abstract class NodeCollectingVisitor<RetType> extends NodeDepthFirstVisit
         return combine(that, info_result, varId_result, combine(staticArgs_result));
     }
 
-    public RetType forFieldRefOnly(FieldRef that, RetType info_result, RetType obj_result, RetType field_result) {
-        return combine(that, info_result, obj_result, field_result);
+    public RetType forFieldRefOnly(FieldRef that, RetType info_result, RetType obj_result, RetType field_result, Option<RetType> overloadingType_result) {
+        return combine(that, info_result, obj_result, field_result, combine(overloadingType_result));
     }
 
     public RetType forFunctionalRefOnly(FunctionalRef that, RetType info_result, List<RetType> staticArgs_result, RetType originalName_result, List<RetType> names_result, List<RetType> interpOverloadings_result, List<RetType> newOverloadings_result, Option<RetType> overloadingType_result, Option<RetType> overloadingSchema_result) {
@@ -1482,8 +1482,8 @@ public abstract class NodeCollectingVisitor<RetType> extends NodeDepthFirstVisit
         return combine(that, varId_result, combine(staticArgs_result), info_result);
     }
 
-    public RetType for_SyntaxTransformationFieldRefOnly(_SyntaxTransformationFieldRef that, RetType obj_result, RetType field_result, RetType info_result) {
-        return combine(that, obj_result, field_result, info_result);
+    public RetType for_SyntaxTransformationFieldRefOnly(_SyntaxTransformationFieldRef that, RetType obj_result, RetType field_result, Option<RetType> overloadingType_result, RetType info_result) {
+        return combine(that, obj_result, field_result, combine(overloadingType_result), info_result);
     }
 
     public RetType for_SyntaxTransformationFunctionalRefOnly(_SyntaxTransformationFunctionalRef that, List<RetType> staticArgs_result, RetType originalName_result, List<RetType> names_result, List<RetType> interpOverloadings_result, List<RetType> newOverloadings_result, Option<RetType> overloadingType_result, Option<RetType> overloadingSchema_result, RetType info_result) {

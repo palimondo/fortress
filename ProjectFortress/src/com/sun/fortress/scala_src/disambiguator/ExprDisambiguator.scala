@@ -466,7 +466,7 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
           }
           // result.isDefined is now true
           var new_node = result.get
-          for (field <- fields) { new_node = SFieldRef(info, new_node, field) }
+          for (field <- fields) { new_node = SFieldRef(info, new_node, field, None) }
           new_node
         }
 

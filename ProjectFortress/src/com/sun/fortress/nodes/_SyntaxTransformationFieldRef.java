@@ -29,8 +29,8 @@ public class _SyntaxTransformationFieldRef extends FieldRef implements _SyntaxTr
      * Constructs a _SyntaxTransformationFieldRef.
      * @throws java.lang.IllegalArgumentException  If any parameter to the constructor is null.
      */
-    public _SyntaxTransformationFieldRef(Expr in_obj, Id in_field, ExprInfo in_info, java.util.Map<String, Level> in_variables, java.util.List<String> in_syntaxParameters, String in_syntaxTransformer) {
-        super(in_info, in_obj, in_field);
+    public _SyntaxTransformationFieldRef(Expr in_obj, Id in_field, Option<Type> in_overloadingType, ExprInfo in_info, java.util.Map<String, Level> in_variables, java.util.List<String> in_syntaxParameters, String in_syntaxTransformer) {
+        super(in_info, in_obj, in_field, in_overloadingType);
         if (in_variables == null) {
             throw new java.lang.IllegalArgumentException("Parameter 'variables' to the _SyntaxTransformationFieldRef constructor was null");
         }
@@ -48,8 +48,22 @@ public class _SyntaxTransformationFieldRef extends FieldRef implements _SyntaxTr
     /**
      * A constructor with some fields provided by default values.
      */
+    public _SyntaxTransformationFieldRef(Expr in_obj, Id in_field, Option<Type> in_overloadingType, java.util.Map<String, Level> in_variables, java.util.List<String> in_syntaxParameters, String in_syntaxTransformer) {
+        this(in_obj, in_field, in_overloadingType, NodeFactory.makeExprInfo(NodeFactory.macroSpan), in_variables, in_syntaxParameters, in_syntaxTransformer);
+    }
+
+    /**
+     * A constructor with some fields provided by default values.
+     */
+    public _SyntaxTransformationFieldRef(Expr in_obj, Id in_field, ExprInfo in_info, java.util.Map<String, Level> in_variables, java.util.List<String> in_syntaxParameters, String in_syntaxTransformer) {
+        this(in_obj, in_field, Option.<Type>none(), in_info, in_variables, in_syntaxParameters, in_syntaxTransformer);
+    }
+
+    /**
+     * A constructor with some fields provided by default values.
+     */
     public _SyntaxTransformationFieldRef(Expr in_obj, Id in_field, java.util.Map<String, Level> in_variables, java.util.List<String> in_syntaxParameters, String in_syntaxTransformer) {
-        this(in_obj, in_field, NodeFactory.makeExprInfo(NodeFactory.macroSpan), in_variables, in_syntaxParameters, in_syntaxTransformer);
+        this(in_obj, in_field, Option.<Type>none(), NodeFactory.makeExprInfo(NodeFactory.macroSpan), in_variables, in_syntaxParameters, in_syntaxTransformer);
     }
 
     final public java.util.Map<String, Level> getVariables() { return _variables; }
@@ -97,6 +111,9 @@ public class _SyntaxTransformationFieldRef extends FieldRef implements _SyntaxTr
             Id temp_field = getField();
             Id casted_field = casted.getField();
             if (!(temp_field == casted_field || temp_field.equals(casted_field))) return false;
+            Option<Type> temp_overloadingType = getOverloadingType();
+            Option<Type> casted_overloadingType = casted.getOverloadingType();
+            if (!(temp_overloadingType == casted_overloadingType || temp_overloadingType.equals(casted_overloadingType))) return false;
             java.util.Map<String, Level> temp_variables = getVariables();
             java.util.Map<String, Level> casted_variables = casted.getVariables();
             if (!(temp_variables == casted_variables || temp_variables.equals(casted_variables))) return false;
@@ -122,6 +139,8 @@ public class _SyntaxTransformationFieldRef extends FieldRef implements _SyntaxTr
         code ^= temp_obj.hashCode();
         Id temp_field = getField();
         code ^= temp_field.hashCode();
+        Option<Type> temp_overloadingType = getOverloadingType();
+        code ^= NodeHash.of(temp_overloadingType);
         java.util.Map<String, Level> temp_variables = getVariables();
         code ^= temp_variables.hashCode();
         java.util.List<String> temp_syntaxParameters = getSyntaxParameters();
@@ -157,7 +176,7 @@ public class _SyntaxTransformationFieldRef extends FieldRef implements _SyntaxTr
     }
 
     public void walk(TreeWalker w) {
-        if (w.visitNode(this, "_SyntaxTransformationFieldRef", 6)) {
+        if (w.visitNode(this, "_SyntaxTransformationFieldRef", 7)) {
             Expr temp_obj = getObj();
             if (w.visitNodeField("obj", temp_obj)) {
                 temp_obj.walk(w);
@@ -167,6 +186,21 @@ public class _SyntaxTransformationFieldRef extends FieldRef implements _SyntaxTr
             if (w.visitNodeField("field", temp_field)) {
                 temp_field.walk(w);
                 w.endNodeField("field", temp_field);
+            }
+            Option<Type> temp_overloadingType = getOverloadingType();
+            if (w.visitNodeField("overloadingType", temp_overloadingType)) {
+                if (temp_overloadingType.isNone()) {
+                    w.visitEmptyOption(temp_overloadingType);
+                }
+                else if (w.visitNonEmptyOption(temp_overloadingType)) {
+                    Type elt_temp_overloadingType = temp_overloadingType.unwrap();
+                    if (elt_temp_overloadingType == null) w.visitNull();
+                    else {
+                        elt_temp_overloadingType.walk(w);
+                    }
+                    w.endNonEmptyOption(temp_overloadingType);
+                }
+                w.endNodeField("overloadingType", temp_overloadingType);
             }
             ExprInfo temp_info = getInfo();
             if (w.visitNodeField("info", temp_info)) {
@@ -200,7 +234,7 @@ public class _SyntaxTransformationFieldRef extends FieldRef implements _SyntaxTr
                 w.visitString(temp_syntaxTransformer);
                 w.endNodeField("syntaxTransformer", temp_syntaxTransformer);
             }
-            w.endNode(this, "_SyntaxTransformationFieldRef", 6);
+            w.endNode(this, "_SyntaxTransformationFieldRef", 7);
         }
     }
 
