@@ -1,22 +1,36 @@
 component GenericBesidePlainTwoBounds
 export Executable
 
-(* A generic declaration whose type parameter has two bounds, beside two plain declarations one of which covers their overlap, is a valid overloading, and each call runs the most specific declaration. *)
+(* A generic declaration whose type parameter has two bounds is a valid overloading beside two plain declarations one of which covers their overlap, and beside one plain declaration over one of its bounds, in either written order of the bounds and of the declarations; each call runs the most specific declaration. *)
 
 trait Aa end
 trait Bb end
 object Both extends { Aa, Bb } end
 object Both2 extends { Aa, Bb } end
+object OnlyA extends Aa end
 
 w[\T extends { Aa, Bb }\](x: T, y: ZZ32): String = "generic"
 w(x: Both, y: Any): String = "bothAny"
 w(x: Both, y: ZZ32): String = "meet"
+
+v[\T extends { Aa, Bb }\](x: T): String = "v[T extends {Aa, Bb}]"
+v(x: Aa): String = "v(x: Aa)"
+
+u(x: Aa): String = "u(x: Aa)"
+u[\T extends { Bb, Aa }\](x: T): String = "u[T extends {Bb, Aa}]"
 
 run(): () = do
     z: ZZ32 = 3
     assert(w(Both, z), "meet", "a Both with a ZZ32 takes the declaration on Both and ZZ32, below the other two; the generic declaration and the one on Both and Any overlap only where Both and ZZ32 meet, and that declaration covers it; Specification/advanced/overloading.tex, section \"Declarations with Static Parameters\"")
     assert(w(Both2, z), "generic", "another object below both bounds with a ZZ32 takes the generic declaration")
     assert(w(Both, "s"), "bothAny", "a Both with a String takes the declaration on Both and Any")
+    ab: Aa = Both
+    assert(v(Both), "v[T extends {Aa, Bb}]", "v at a value of both bounds runs the generic declaration")
+    assert(v(OnlyA), "v(x: Aa)", "v at a value of Aa alone runs the plain declaration")
+    assert(v(ab), "v[T extends {Aa, Bb}]", "v at a value of both bounds held at Aa runs the generic declaration")
+    assert(u(Both), "u[T extends {Bb, Aa}]", "u, its bounds and declarations written in the other order, at a value of both bounds runs the generic declaration")
+    assert(u(OnlyA), "u(x: Aa)", "u at a value of Aa alone runs the plain declaration")
+    assert(u(ab), "u[T extends {Bb, Aa}]", "u at a value of both bounds held at Aa runs the generic declaration")
     println("PASS")
   end
 
