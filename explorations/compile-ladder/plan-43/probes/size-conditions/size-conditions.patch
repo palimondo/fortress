@@ -1,0 +1,874 @@
+diff --git a/ProjectFortress/src/com/sun/fortress/exceptions/ApplicationError.scala b/ProjectFortress/src/com/sun/fortress/exceptions/ApplicationError.scala
+index 33f182880d..1246d57a2c 100644
+--- a/ProjectFortress/src/com/sun/fortress/exceptions/ApplicationError.scala
++++ b/ProjectFortress/src/com/sun/fortress/exceptions/ApplicationError.scala
+@@ -153,6 +153,17 @@ case class NotApplicableError(arrow: ArrowType,
+              OverloadingError.argTypesToString(argTypes))
+ }
+ 
++/** This overloading's size condition is not met at the call. */
++case class UnmetConditionError(arrow: ArrowType,
++                               sargs: List[StaticArg],
++                               condition: String)
++    extends OverloadingError {
++
++  override def toString =
++    "%s is not applicable: its where clause requires %s.".
++      format(OverloadingError.getSignature(sargs, arrow), condition)
++}
++
+ /**
+  * We could not infer all the static arguments of this overloading. When a size
+  * is among them, `unfixedSize` is the candidate the overloading would otherwise
+diff --git a/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/BuildEnvironments.java b/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/BuildEnvironments.java
+index 2b913d418a..f3d4a12abc 100644
+--- a/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/BuildEnvironments.java
++++ b/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/BuildEnvironments.java
+@@ -23,6 +23,7 @@ import com.sun.fortress.interpreter.evaluator.values.*;
+ import com.sun.fortress.nodes.*;
+ import com.sun.fortress.nodes_util.ExprFactory;
+ import com.sun.fortress.nodes_util.NodeUtil;
++import com.sun.fortress.nodes_util.SizeConditions;
+ import com.sun.fortress.useful.HasAt;
+ import com.sun.fortress.useful.Useful;
+ import edu.rice.cs.plt.tuple.Option;
+@@ -1070,7 +1071,8 @@ public class BuildEnvironments extends NodeAbstractVisitor<Boolean> {
+                         ft = new SymbolicWhereType(string_name, interior, we);
+                         interior.putType(string_name, ft);
+                     }
+-                } else {
++                } else if (!SizeConditions.isCondition(w)) {
++                    // A size condition is decided at each instance (EvalType.checkConditions).
+                     bug(w, errorMsg("Where clause ", w));
+                 }
+             }
+@@ -1101,7 +1103,8 @@ public class BuildEnvironments extends NodeAbstractVisitor<Boolean> {
+                             // NI.nyi("need to verify constraint stated in where clause");
+                         }
+                     }
+-                } else {
++                } else if (!SizeConditions.isCondition(w)) {
++                    // A size condition is decided at each instance (EvalType.checkConditions).
+                     bug(w, errorMsg("Where clause ", w));
+                 }
+             }
+diff --git a/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/EvalType.java b/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/EvalType.java
+index b8675a36a7..09cc7097fd 100644
+--- a/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/EvalType.java
++++ b/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/EvalType.java
+@@ -25,6 +25,7 @@ import com.sun.fortress.interpreter.evaluator.values.Parameter;
+ import com.sun.fortress.interpreter.glue.Glue;
+ import com.sun.fortress.nodes.*;
+ import com.sun.fortress.nodes_util.NodeUtil;
++import com.sun.fortress.nodes_util.SizeConditions;
+ import com.sun.fortress.useful.HasAt;
+ import com.sun.fortress.useful.NI;
+ import edu.rice.cs.plt.tuple.Option;
+@@ -206,6 +207,31 @@ public class EvalType extends NodeAbstractVisitor<FType> {
+ 	}
+     }
+ 
++    /** The sizes that env binds, as a map that SizeConditions reads by name; a name bound to no number reads null. */
++    public static java.util.Map<String, java.math.BigInteger> sizesOf(final Environment env) {
++        return new java.util.AbstractMap<String, java.math.BigInteger>() {
++            @Override public java.math.BigInteger get(Object k) {
++                Number n = env.getNatNull((String) k);
++                return n == null ? null : java.math.BigInteger.valueOf(n.longValue());
++            }
++            @Override public java.util.Set<java.util.Map.Entry<String, java.math.BigInteger>> entrySet() {
++                return java.util.Collections.emptySet();
++            }
++        };
++    }
++
++    /**
++     * Refuses an instance at which a size condition of the where clause is
++     * false, at the sizes that env binds: what, then the condition at them.
++     * A condition whose sizes are not all numbers here is left open.
++     */
++    public static void checkConditions(Option<WhereClause> w, Environment env, HasAt at, String what) {
++        if (!SizeConditions.hasConditions(w)) return;
++        java.util.Map<String, java.math.BigInteger> vals = sizesOf(env);
++        WhereConstraint c = SizeConditions.firstFalse(w, vals);
++        if (c != null) error(at, errorMsg(what, SizeConditions.show(c, vals), "."));
++    }
++
+     /**
+      * @param params Parameters that need binding
+      * @param args   Instance arguments to use
+diff --git a/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/types/FTypeGeneric.java b/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/types/FTypeGeneric.java
+index a831b25852..61e0cd9169 100644
+--- a/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/types/FTypeGeneric.java
++++ b/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/types/FTypeGeneric.java
+@@ -203,6 +203,11 @@ public class FTypeGeneric extends FTraitOrObjectOrGeneric implements Factory1P<L
+                                FTypeGeneric gen) {
+         Environment clenv = gen.env.extendAt(within);
+         EvalType.bindGenericParameters(gen.params, bind_args, clenv, within, gen.genericAt);
++        if (gen.def instanceof TraitObjectDecl) {
++            String n = NodeUtil.getName((TraitObjectDecl) gen.def).getText();
++            EvalType.checkConditions(NodeUtil.getWhereClause((TraitObjectDecl) gen.def), clenv, within,
++                                     n + "[\\" + com.sun.fortress.useful.Useful.listInDelimiters("", bind_args, "") + "\\] does not meet the where clause of " + n + ": ");
++        }
+         BuildEnvironments be = new BuildEnvironments(clenv);
+ 
+         FTraitOrObject rval;
+diff --git a/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/FGenericFunction.java b/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/FGenericFunction.java
+index 06d30f13fd..026cc3b9e0 100644
+--- a/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/FGenericFunction.java
++++ b/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/FGenericFunction.java
+@@ -110,6 +110,9 @@ public class FGenericFunction extends GenericFunctionOrConstructor
+             List<StaticParam> params = getStaticParams();
+             EvalType.bindGenericParameters(params, args, clenv, location, fndef);
+             checkWhere(getWhere(), params, args, clenv, location);
++            EvalType.checkConditions(getWhere(), clenv, location,
++                                     "Function " + NodeUtil.nameString(fndef.getHeader().getName()) +
++                                     " is not applicable: its where clause requires ");
+ 
+             return newClosure(clenv, args);
+         }
+diff --git a/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/FunctionClosure.java b/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/FunctionClosure.java
+index 325d29d5c2..f83e8bec0e 100644
+--- a/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/FunctionClosure.java
++++ b/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/FunctionClosure.java
+@@ -18,6 +18,7 @@ import com.sun.fortress.exceptions.transactions.AbortedException;
+ import com.sun.fortress.exceptions.transactions.OrphanedException;
+ import com.sun.fortress.interpreter.evaluator.Environment;
+ import com.sun.fortress.interpreter.evaluator.EvalType;
++import com.sun.fortress.interpreter.evaluator.values.Parameter;
+ import com.sun.fortress.interpreter.evaluator.Evaluator;
+ import com.sun.fortress.interpreter.evaluator.scopes.Scope;
+ import com.sun.fortress.interpreter.evaluator.types.BottomType;
+@@ -26,6 +27,7 @@ import com.sun.fortress.interpreter.evaluator.types.FTypeArrow;
+ import com.sun.fortress.interpreter.glue.NativeApp;
+ import com.sun.fortress.nodes.*;
+ import com.sun.fortress.nodes_util.NodeUtil;
++import com.sun.fortress.nodes_util.SizeConditions;
+ import com.sun.fortress.useful.HasAt;
+ import com.sun.fortress.useful.NI;
+ import com.sun.fortress.useful.Useful;
+@@ -186,6 +188,7 @@ public class FunctionClosure extends NonPrimitive implements Scope {
+ 
+ 
+     public FValue applyInnerPossiblyGeneric(List<FValue> args) {
++        refuseUnmet();
+         if (def instanceof NativeApp) {
+             args = typecheckParams(args);
+             try {
+@@ -254,6 +257,21 @@ public class FunctionClosure extends NonPrimitive implements Scope {
+         setFtype(FTypeArrow.make(getDomain(), returnType));
+     }
+ 
++    /**
++     * The size condition of the declaration's where clause that is false at
++     * this instance, as it reads there; null where none is. A member whose
++     * condition fails is not formed: its declared types are not evaluated,
++     * and a call of it is refused.
++     */
++    protected String unmetCondition;
++
++    /** Refuses a call of a member whose size condition fails at this instance. */
++    protected void refuseUnmet() {
++        if (unmetCondition != null)
++            error(getDef(), errorMsg("Method ", NodeUtil.nameString(NodeUtil.getName(getDef())),
++                                     " is not applicable: its where clause requires ", unmetCondition, "."));
++    }
++
+     public void finishInitializing() {
+         // This needs to be done right with a generic.
+         Applicable x = getDef();
+@@ -261,6 +279,15 @@ public class FunctionClosure extends NonPrimitive implements Scope {
+         Option<Type> rt = NodeUtil.getReturnType(x);
+         Environment env = getEvalEnv(); // should need this for types,
+         // below.
++        if (x instanceof FnDecl && SizeConditions.hasConditions(((FnDecl) x).getHeader().getWhereClause())) {
++            java.util.Map<String, java.math.BigInteger> vals = EvalType.sizesOf(env);
++            WhereConstraint c = SizeConditions.firstFalse(((FnDecl) x).getHeader().getWhereClause(), vals);
++            if (c != null) {
++                unmetCondition = SizeConditions.show(c, vals);
++                setParamsAndReturnType(java.util.Collections.<Parameter>emptyList(), BottomType.ONLY);
++                return;
++            }
++        }
+         FType ft = EvalType.getFTypeFromOption(rt, env, BottomType.ONLY);
+         List<Parameter> fparams = EvalType.paramsToParameters(env, params);
+ 
+diff --git a/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/GenericMethod.java b/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/GenericMethod.java
+index ed20b3d1e9..0fdcb9fc40 100644
+--- a/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/GenericMethod.java
++++ b/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/GenericMethod.java
+@@ -73,6 +73,9 @@ public class GenericMethod extends MethodClosure
+             // of the trait.
+             List<StaticParam> params = NodeUtil.getStaticParams(getDef());
+             EvalType.bindGenericParameters(params, args, clenv, location, getDef());
++            EvalType.checkConditions(getDef().getHeader().getWhereClause(), clenv, location,
++                                     "Method " + NodeUtil.nameString(getDef().getHeader().getName()) +
++                                     " is not applicable: its where clause requires ");
+             clenv.bless();
+             return newClosure(clenv, args);
+         }
+diff --git a/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/MethodClosure.java b/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/MethodClosure.java
+index b5b93d810f..4bc05d2e14 100644
+--- a/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/MethodClosure.java
++++ b/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/MethodClosure.java
+@@ -66,6 +66,7 @@ public class MethodClosure extends FunctionClosure implements Method {
+     }
+ 
+     public FValue applyMethod(FObject selfValue, List<FValue> args) {
++        refuseUnmet();
+         args = conditionallyUnwrapTupledArgs(args);
+         Expr body = getBodyNull();
+ 
+diff --git a/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Numerals.java b/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Numerals.java
+index 726ce60a74..26bdb77d00 100644
+--- a/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Numerals.java
++++ b/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Numerals.java
+@@ -6,6 +6,7 @@ import static com.sun.fortress.exceptions.ProgramError.errorMsg;
+ import com.sun.fortress.compiler.WellKnownNames;
+ import com.sun.fortress.interpreter.Driver;
+ import com.sun.fortress.interpreter.evaluator.Environment;
++import com.sun.fortress.interpreter.evaluator.EvalType;
+ import com.sun.fortress.interpreter.evaluator.types.FType;
+ import com.sun.fortress.interpreter.evaluator.types.FTypeRange;
+ import com.sun.fortress.interpreter.evaluator.types.FTypeTop;
+@@ -32,6 +33,7 @@ import com.sun.fortress.nodes.TupleType;
+ import com.sun.fortress.nodes.WhereClause;
+ import com.sun.fortress.nodes.WhereConstraint;
+ import com.sun.fortress.nodes_util.NumeralNumbers;
++import com.sun.fortress.nodes_util.SizeConditions;
+ import com.sun.fortress.nodes.FloatLiteralExpr;
+ import com.sun.fortress.nodes.IntLiteralExpr;
+ import com.sun.fortress.nodes.Param;
+@@ -671,7 +673,7 @@ public final class Numerals {
+     static SingleFcn numeralCoercion(FType target, FValue v) {
+         Site s = ((Numeral) v).site();
+         for (FGenericFunction g : Coercions.numeralCoercions(target, s.radixPoint)) {
+-            if (!whereHolds(g.getFnDecl(), numbers(g.getFnDecl(), s))) continue;
++            if (!whereHolds(target, g.getFnDecl(), numbers(g.getFnDecl(), s))) continue;
+             synchronized (s) {
+                 if (!s.converted.containsKey(target)) {
+                     FValue r = convert(target, s, g);
+@@ -705,38 +707,23 @@ public final class Numerals {
+         return m;
+     }
+ 
+-    private static BigInteger evalSize(IntExpr e, Map<String, BigInteger> vals) {
+-        if (e instanceof IntBase) return ((IntBase) e).getIntVal().getIntVal();
+-        if (e instanceof IntRef) return vals.get(((IntRef) e).getName().getText());
+-        if (e instanceof IntBinaryOp) {
+-            IntBinaryOp b = (IntBinaryOp) e;
+-            BigInteger l = evalSize(b.getLeft(), vals), r = evalSize(b.getRight(), vals);
+-            if (l == null || r == null) return null;
+-            String op = b.getOp().getText();
+-            if (op.equals("+")) return l.add(r);
+-            if (op.equals("-")) return l.subtract(r);
+-            if (op.equals("^")) return l.pow(r.intValue());
+-            return l.multiply(r);
+-        }
+-        return null;
+-    }
+-
+-    /** Whether each comparison of sizes in the coercion's where clause holds at the four numbers. */
+-    private static boolean whereHolds(FnDecl fd, Map<String, BigInteger> vals) {
++    /**
++     * Whether each size condition of the coercion's where clause holds at the
++     * four numbers and at the sizes of the coercion's type, the target's
++     * (SizeConditions); a condition still open is passed over.
++     */
++    private static boolean whereHolds(FType target, FnDecl fd, final Map<String, BigInteger> numbers) {
+         Option<WhereClause> w = fd.getHeader().getWhereClause();
+-        if (w.isNone()) return true;
+-        for (WhereConstraint c : w.unwrap().getConstraints()) {
+-            if (!(c instanceof IntConstraint)) continue;
+-            IntConstraint ic = (IntConstraint) c;
+-            BigInteger l = evalSize(ic.getLeft(), vals), r = evalSize(ic.getRight(), vals);
+-            if (l == null || r == null) continue;
+-            int k = l.compareTo(r);
+-            String op = ic.getOp().getText();
+-            boolean ok = op.equals("<") ? k < 0 : op.equals("<=") ? k <= 0 : op.equals(">") ? k > 0
+-                       : op.equals(">=") ? k >= 0 : op.equals("=") ? k == 0 : true;
+-            if (!ok) return false;
+-        }
+-        return true;
++        if (!SizeConditions.hasConditions(w)) return true;
++        final Map<String, BigInteger> sizes = target.getWithin() == null ? null : EvalType.sizesOf(target.getWithin());
++        Map<String, BigInteger> vals = new java.util.AbstractMap<String, BigInteger>() {
++            @Override public BigInteger get(Object k) {
++                BigInteger v = numbers.get(k);
++                return v != null || sizes == null ? v : sizes.get(k);
++            }
++            @Override public java.util.Set<Map.Entry<String, BigInteger>> entrySet() { return numbers.entrySet(); }
++        };
++        return SizeConditions.firstFalse(w, vals) == null;
+     }
+ 
+     /**
+diff --git a/ProjectFortress/src/com/sun/fortress/nodes_util/SizeConditions.java b/ProjectFortress/src/com/sun/fortress/nodes_util/SizeConditions.java
+new file mode 100644
+index 0000000000..464e5d839c
+--- /dev/null
++++ b/ProjectFortress/src/com/sun/fortress/nodes_util/SizeConditions.java
+@@ -0,0 +1,233 @@
++/*******************************************************************************
++    Copyright 2012, Oracle and/or its affiliates.
++    All rights reserved.
++
++
++    Use is subject to license terms.
++
++    This distribution may include materials developed by third parties.
++
++ ******************************************************************************/
++
++package com.sun.fortress.nodes_util;
++
++import java.math.BigInteger;
++import java.util.HashMap;
++import java.util.List;
++import java.util.Map;
++
++import com.sun.fortress.nodes.*;
++import com.sun.fortress.runtimeSystem.Naming;
++import edu.rice.cs.plt.tuple.Option;
++
++/**
++ * The size conditions of a where clause, its comparisons of sizes and its
++ * boolean constraints, decided at sizes that are numerals. A condition is a
++ * boolean static expression (constant.tex, section "Static Expressions"),
++ * computed exactly, each operation as a size is (Naming.sizeOp). Both the
++ * checker and walk decide conditions here, from the names that they bind.
++ */
++public final class SizeConditions {
++
++    private SizeConditions() {}
++
++    /** Whether c is a size condition: a comparison of sizes or a boolean constraint. */
++    public static boolean isCondition(WhereConstraint c) {
++        return c instanceof IntConstraint || c instanceof BoolConstraintExpr;
++    }
++
++    /** Whether the where clause holds a size condition. */
++    public static boolean hasConditions(Option<WhereClause> w) {
++        if (w == null || w.isNone()) return false;
++        for (WhereConstraint c : w.unwrap().getConstraints()) if (isCondition(c)) return true;
++        return false;
++    }
++
++    /** The value of a size where each name that it reads is bound; null otherwise, or where an operation is not computed. */
++    public static BigInteger eval(IntExpr e, Map<String, BigInteger> vals) {
++        if (e instanceof IntBase) return ((IntBase) e).getIntVal().getIntVal();
++        if (e instanceof IntRef) return vals.get(((IntRef) e).getName().getText());
++        if (e instanceof IntBinaryOp) {
++            IntBinaryOp b = (IntBinaryOp) e;
++            BigInteger l = eval(b.getLeft(), vals);
++            if (l == null) return null;
++            BigInteger r = eval(b.getRight(), vals);
++            if (r == null) return null;
++            return Naming.sizeOp(b.getOp().getText(), l, r);
++        }
++        return null;
++    }
++
++    private static Boolean compare(String op, BigInteger l, BigInteger r) {
++        int k = l.compareTo(r);
++        if (op.equals("<")) return k < 0;
++        if (op.equals("<=")) return k <= 0;
++        if (op.equals(">")) return k > 0;
++        if (op.equals(">=")) return k >= 0;
++        if (op.equals("=")) return k == 0;
++        return null;
++    }
++
++    /** The value of a boolean static expression; null where it reads a name that is not bound. */
++    public static Boolean decide(BoolExpr e, Map<String, BigInteger> vals) {
++        if (e instanceof BoolBase) return ((BoolBase) e).isBoolVal();
++        if (e instanceof BoolUnaryOp) {
++            Boolean v = decide(((BoolUnaryOp) e).getBoolVal(), vals);
++            return v == null ? null : !v;
++        }
++        if (e instanceof BoolBinaryOp) {
++            BoolBinaryOp b = (BoolBinaryOp) e;
++            Boolean l = decide(b.getLeft(), vals), r = decide(b.getRight(), vals);
++            String op = b.getOp().getText();
++            if (op.equals("AND") || op.equals("\u2227")) {
++                if (Boolean.FALSE.equals(l) || Boolean.FALSE.equals(r)) return false;
++                return l == null || r == null ? null : true;
++            }
++            if (op.equals("OR") || op.equals("\u2228")) {
++                if (Boolean.TRUE.equals(l) || Boolean.TRUE.equals(r)) return true;
++                return l == null || r == null ? null : false;
++            }
++            if (l == null || r == null) return null;
++            if (op.equals("IMPLIES") || op.equals("\u2192")) return !l || r;
++            if (op.equals("=")) return l.equals(r);
++            return null;
++        }
++        // A bool static parameter: its arguments are not compared yet (R-406).
++        return null;
++    }
++
++    /**
++     * Whether the condition holds at the bindings: TRUE or FALSE where every
++     * name that it reads is bound and every operation computed; null
++     * otherwise, and for a constraint that is not a size condition.
++     */
++    public static Boolean decide(WhereConstraint c, Map<String, BigInteger> vals) {
++        if (c instanceof IntConstraint) {
++            IntConstraint ic = (IntConstraint) c;
++            BigInteger l = eval(ic.getLeft(), vals);
++            if (l == null) return null;
++            BigInteger r = eval(ic.getRight(), vals);
++            if (r == null) return null;
++            return compare(ic.getOp().getText(), l, r);
++        }
++        if (c instanceof BoolConstraintExpr) return decide(((BoolConstraintExpr) c).getConstraint(), vals);
++        return null;
++    }
++
++    /** The first size condition of the where clause that is false at the bindings; null if none is. */
++    public static WhereConstraint firstFalse(Option<WhereClause> w, Map<String, BigInteger> vals) {
++        if (w == null || w.isNone()) return null;
++        for (WhereConstraint c : w.unwrap().getConstraints())
++            if (Boolean.FALSE.equals(decide(c, vals))) return c;
++        return null;
++    }
++
++    /** The sizes that the static arguments give the nat and int parameters, by name, where an argument computes to a numeral. */
++    public static Map<String, BigInteger> bindings(List<StaticParam> params, List<StaticArg> args) {
++        Map<String, BigInteger> m = new HashMap<String, BigInteger>();
++        addBindings(m, params, args);
++        return m;
++    }
++
++    public static void addBindings(Map<String, BigInteger> m, List<StaticParam> params, List<StaticArg> args) {
++        if (params.size() != args.size()) return;
++        Map<String, BigInteger> none = new HashMap<String, BigInteger>();
++        for (int i = 0; i < params.size(); i++) {
++            StaticParam p = params.get(i);
++            StaticArg a = args.get(i);
++            if ((NodeUtil.isNatParam(p) || NodeUtil.isIntParam(p)) && a instanceof IntArg) {
++                BigInteger v = eval(((IntArg) a).getIntVal(), none);
++                if (v != null) m.put(p.getName().getText(), v);
++            }
++        }
++    }
++
++    /** The size as written, each bound name replaced by its value. */
++    public static String show(IntExpr e, Map<String, BigInteger> vals) {
++        if (e instanceof IntBase) return ((IntBase) e).getIntVal().getIntVal().toString();
++        if (e instanceof IntRef) {
++            BigInteger v = vals.get(((IntRef) e).getName().getText());
++            return v != null ? v.toString() : ((IntRef) e).getName().getText();
++        }
++        if (e instanceof IntBinaryOp) {
++            IntBinaryOp b = (IntBinaryOp) e;
++            String op = b.getOp().getText();
++            return operand(b.getLeft(), vals) + (op.equals("^") ? "^" : op.equals(" ") ? " " : " " + op + " ") + operand(b.getRight(), vals);
++        }
++        return e.toString();
++    }
++
++    // An operation as an operand is shown in parentheses, whatever was written, so that a form is shown one way.
++    private static String operand(IntExpr e, Map<String, BigInteger> vals) {
++        return e instanceof IntBinaryOp ? "(" + show(e, vals) + ")" : show(e, vals);
++    }
++
++    public static String show(BoolExpr e, Map<String, BigInteger> vals) {
++        if (e instanceof BoolBase) return ((BoolBase) e).isBoolVal() ? "true" : "false";
++        if (e instanceof BoolRef) return ((BoolRef) e).getName().getText();
++        if (e instanceof BoolUnaryOp) return "NOT " + show(((BoolUnaryOp) e).getBoolVal(), vals);
++        if (e instanceof BoolBinaryOp) {
++            BoolBinaryOp b = (BoolBinaryOp) e;
++            return show(b.getLeft(), vals) + " " + b.getOp().getText() + " " + show(b.getRight(), vals);
++        }
++        return e.toString();
++    }
++
++    /** The condition as written, each bound name replaced by its value, as 0 > 0. */
++    public static String show(WhereConstraint c, Map<String, BigInteger> vals) {
++        if (c instanceof IntConstraint) {
++            IntConstraint ic = (IntConstraint) c;
++            return show(ic.getLeft(), vals) + " " + ic.getOp().getText() + " " + show(ic.getRight(), vals);
++        }
++        if (c instanceof BoolConstraintExpr) return show(((BoolConstraintExpr) c).getConstraint(), vals);
++        return c.toString();
++    }
++
++    /** The condition with each name that args binds replaced by its size. */
++    public static WhereConstraint substitute(WhereConstraint c, Map<String, IntExpr> args) {
++        if (!(c instanceof IntConstraint) || args.isEmpty()) return c;
++        IntConstraint ic = (IntConstraint) c;
++        return new IntConstraint(ic.getInfo(), substitute(ic.getLeft(), args), substitute(ic.getRight(), args), ic.getOp());
++    }
++
++    private static IntExpr substitute(IntExpr e, Map<String, IntExpr> args) {
++        if (e instanceof IntRef) {
++            IntExpr a = args.get(((IntRef) e).getName().getText());
++            return a != null ? a : e;
++        }
++        if (e instanceof IntBinaryOp) {
++            IntBinaryOp b = (IntBinaryOp) e;
++            return new IntBinaryOp(b.getInfo(), b.isParenthesized(), substitute(b.getLeft(), args), substitute(b.getRight(), args), b.getOp());
++        }
++        return e;
++    }
++
++    /**
++     * Whether two conditions are written alike once each operation on
++     * numerals is computed: the same comparison of sizes written alike (P-55's
++     * identity of sizes, applied to conditions).
++     */
++    public static boolean alike(WhereConstraint a, WhereConstraint b) {
++        Map<String, BigInteger> none = new HashMap<String, BigInteger>();
++        return isCondition(a) && isCondition(b) && show(fold(a), none).equals(show(fold(b), none));
++    }
++
++    private static WhereConstraint fold(WhereConstraint c) {
++        if (!(c instanceof IntConstraint)) return c;
++        IntConstraint ic = (IntConstraint) c;
++        return new IntConstraint(ic.getInfo(), fold(ic.getLeft()), fold(ic.getRight()), ic.getOp());
++    }
++
++    private static IntExpr fold(IntExpr e) {
++        if (!(e instanceof IntBinaryOp)) return e;
++        IntBinaryOp b = (IntBinaryOp) e;
++        IntExpr l = fold(b.getLeft()), r = fold(b.getRight());
++        if (l instanceof IntBase && r instanceof IntBase) {
++            BigInteger v = Naming.sizeOp(b.getOp().getText(), ((IntBase) l).getIntVal().getIntVal(),
++                                         ((IntBase) r).getIntVal().getIntVal());
++            if (v != null) return NodeFactory.makeIntBase(NodeUtil.getSpan(b), false,
++                                                          ExprFactory.makeIntLiteralExpr(NodeUtil.getSpan(b), v));
++        }
++        return new IntBinaryOp(b.getInfo(), b.isParenthesized(), l, r, b.getOp());
++    }
++}
+diff --git a/ProjectFortress/src/com/sun/fortress/parser/MayNewlineHeader.rats b/ProjectFortress/src/com/sun/fortress/parser/MayNewlineHeader.rats
+index 58855920b9..99976ebd60 100644
+--- a/ProjectFortress/src/com/sun/fortress/parser/MayNewlineHeader.rats
++++ b/ProjectFortress/src/com/sun/fortress/parser/MayNewlineHeader.rats
+@@ -235,7 +235,7 @@ transient IntExpr IntVal =
+ 
+ /* IntExpr ::= (IntExpr w (+ | -) w)? SumExpr
+    SumExpr ::= (SumExpr (w DOT w | sr))? MulExpr
+-   MulExpr ::= IntBase (^ IntVal)?
++   MulExpr ::= IntBase (^ IntBase)?
+    IntBase ::= IntVal | ( w IntExpr w )
+  */
+ transient IntExpr IntExpr =
+@@ -282,7 +282,7 @@ private constant inline Action<IntExpr> ProductIntExpr =
+      };
+ 
+ transient IntExpr MulExpr =
+-     a1:IntBase caret a2:IntVal
++     a1:IntBase caret a2:IntBase
+      { Op exponent = NodeFactory.makeOpInfix(NodeUtil.getSpan(a2), "^");
+        yyValue = NodeFactory.makeIntBinaryOp(createSpan(yyStart,yyCount),
+                                              a1, a2, exponent);
+diff --git a/ProjectFortress/src/com/sun/fortress/parser/Symbol.rats b/ProjectFortress/src/com/sun/fortress/parser/Symbol.rats
+index 472ecf83d8..d3b3e30304 100644
+--- a/ProjectFortress/src/com/sun/fortress/parser/Symbol.rats
++++ b/ProjectFortress/src/com/sun/fortress/parser/Symbol.rats
+@@ -214,9 +214,9 @@ transient String closesquare = "]";
+ transient String opensquare = !(opendoublesquare) "[":leftEncloser;
+ transient String ellipses = "...";
+ 
+-transient String lessthanequal    = "<=":op / "LE":op / "\u2264":op;
++transient String lessthanequal    = "<=":compOp / "LE":op / "\u2264":op;
+ transient String lessthan         = "<":op  / "LT":op / "\u003c":op;
+-transient String greaterthanequal = ">=":op / "GE":op / "\u2265":op;
++transient String greaterthanequal = ">=":compOp / "GE":op / "\u2265":op;
+ transient String greaterthan      = ">":op  / "GT":op / "\u003e":op;
+ 
+ transient String NOT     = "NOT":op / "\u00ac":op;
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/CoercionOracle.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/CoercionOracle.scala
+index 6f11043491..2cd80f2c7f 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/CoercionOracle.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/CoercionOracle.scala
+@@ -14,6 +14,7 @@ package com.sun.fortress.scala_src.typechecker
+ import com.sun.fortress.compiler.index._
+ import com.sun.fortress.compiler.Types
+ import com.sun.fortress.nodes_util.NumeralNumbers
++import com.sun.fortress.nodes_util.SizeConditions
+ import com.sun.fortress.exceptions.CompilerError
+ import com.sun.fortress.exceptions.InterpreterBug.bug
+ import com.sun.fortress.nodes._
+@@ -240,12 +241,12 @@ class CoercionOracle(traits: TraitTable,
+       val pos = if (nn.kind == NumeralNumbers.Kind.NEGATED) NumeralConversion.positive(e) else e
+       val t = getType(pos).get
+       val inferred = getCoercionsTo(u).toList.flatMap(lc => inferStaticParams(lc._2, t, None).map(a => (lc._1, a._2)))
+-      if (inferred.nonEmpty && inferred.forall(p => !whereHolds(p._1, p._2)))
++      if (inferred.nonEmpty && inferred.forall(p => !whereHolds(p._1, p._2, toListFromImmutable(ut.getArgs))))
+         Some("The numeral %s does not meet the where clause of the coercion to %s.".format(e.asInstanceOf[Expr] match {
+           case i: IntLiteralExpr => i.getIntVal.toString
+           case f: FloatLiteralExpr => f.getText
+           case _ => e.toString }, ut.getName.getText))
+-      else if (nn.kind == NumeralNumbers.Kind.NEGATED && inferred.exists(p => whereHolds(p._1, p._2)) &&
++      else if (nn.kind == NumeralNumbers.Kind.NEGATED && inferred.exists(p => whereHolds(p._1, p._2, toListFromImmutable(ut.getArgs))) &&
+                checkCoercion(t, u, Some(pos)).flatMap(o => o).flatMap(c => negator(c, u)).isEmpty)
+         Some("The numeral %s at %s needs a prefix minus on %s, which it does not declare.".format(e match {
+           case i: IntLiteralExpr => i.getIntVal.toString
+@@ -256,48 +257,20 @@ class CoercionOracle(traits: TraitTable,
+   }
+ 
+   /**
+-   * Whether the coercion's where clause holds at its own static arguments:
+-   * each comparison of sizes, as v < 256, computed exactly; any other
+-   * constraint is left to the checks that read it.
++   * Whether the coercion's where clause holds at its own static arguments
++   * and at the static arguments of its type, the target's: each size
++   * condition, as v < 256 or v < 2^(2^b), decided exactly where its sizes
++   * are numerals (SizeConditions); any other constraint, and a condition
++   * still open, is left to the checks that read it.
+    */
+-  def whereHolds(c: Coercion, sargs: List[StaticArg]): Boolean = {
++  def whereHolds(c: Coercion, sargs: List[StaticArg], target: List[StaticArg]): Boolean = {
+     val header = c.ast.getHeader
+-    val own = toListFromImmutable(header.getStaticParams).filter(!_.isLifted)
++    val all = toListFromImmutable(header.getStaticParams)
++    val own = all.filter(!_.isLifted)
+     if (own.size != sargs.size) return true
+-    val values: Map[String, java.math.BigInteger] = own.zip(sargs).flatMap {
+-      case (sp, SIntArg(_, _, b: IntBase)) => Some(sp.getName.getText -> b.getIntVal.getIntVal)
+-      case _ => None
+-    }.toMap
+-    def eval(x: IntExpr): Option[java.math.BigInteger] = Formula.foldSize(x) match {
+-      case b: IntBase => Some(b.getIntVal.getIntVal)
+-      case r: IntRef => values.get(r.getName.getText)
+-      case SIntBinaryOp(_, _, l, rr, op) => (eval(l), eval(rr)) match {
+-        case (Some(a), Some(b)) => op.getText match {
+-          case "+" => Some(a.add(b))
+-          case "-" => Some(a.subtract(b))
+-          case "^" => Some(a.pow(b.intValue))
+-          case _ => Some(a.multiply(b))
+-        }
+-        case _ => None
+-      }
+-      case _ => None
+-    }
+-    toOption(header.getWhereClause).toList.flatMap(w => toListFromImmutable(w.getConstraints)).forall {
+-      case SIntConstraint(_, l, r, op) => (eval(l), eval(r)) match {
+-        case (Some(a), Some(b)) =>
+-          val k = a.compareTo(b)
+-          op.getText match {
+-            case "<" => k < 0
+-            case "<=" => k <= 0
+-            case ">" => k > 0
+-            case ">=" => k >= 0
+-            case "=" => k == 0
+-            case _ => true
+-          }
+-        case _ => true
+-      }
+-      case _ => true
+-    }
++    val vals = SizeConditions.bindings(toJavaList(own), toJavaList(sargs))
++    SizeConditions.addBindings(vals, toJavaList(all.filter(_.isLifted)), toJavaList(target))
++    SizeConditions.firstFalse(header.getWhereClause, vals) == null
+   }
+ 
+   /** Determines if T ~~> U and possibly builds a coercion. */
+@@ -366,7 +339,7 @@ class CoercionOracle(traits: TraitTable,
+     }
+     val allLiftedCoercions = getCoercionsTo(u).toList.sortBy(lc => place(lc._1))
+     val coercionsAndArgs = allLiftedCoercions flatMap { liftedCoercion =>
+-      inferStaticParams(liftedCoercion._2, t, None).filter(a => whereHolds(liftedCoercion._1, a._2)) map { arrowAndSargs =>
++      inferStaticParams(liftedCoercion._2, t, None).filter(a => whereHolds(liftedCoercion._1, a._2, liftedSargs)) map { arrowAndSargs =>
+         (liftedCoercion._1,
+          arrowAndSargs._1,
+          liftedSargs ++ arrowAndSargs._2, // Prepend the lifted static args.
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TypeWellFormedChecker.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TypeWellFormedChecker.scala
+index d763c69541..9e879d4964 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TypeWellFormedChecker.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TypeWellFormedChecker.scala
+@@ -21,6 +21,7 @@ import com.sun.fortress.exceptions.StaticError
+ import com.sun.fortress.exceptions.TypeError
+ import com.sun.fortress.nodes._
+ import com.sun.fortress.nodes_util.NodeUtil
++import com.sun.fortress.nodes_util.SizeConditions
+ import com.sun.fortress.nodes_util.SourceLoc
+ import com.sun.fortress.nodes_util.Span
+ import com.sun.fortress.scala_src.nodes._
+@@ -405,6 +406,14 @@ class TypeWellFormedChecker(compilation_unit: CompilationUnitIndex,
+               }
+             case _ =>
+           }
++          // Its own size conditions hold at its static arguments where they
++          // are numerals; one still open is decided where the type is made.
++          val vals = SizeConditions.bindings(sparams, toJavaList(sargs))
++          SizeConditions.firstFalse(NodeUtil.getWhereClause(si.ast), vals) match {
++            case null =>
++            case c => error("Ill-formed type: " + t + "\n    " + t + " does not meet the where clause of " +
++                            name.getText + ": " + SizeConditions.show(c, vals) + ".", t)
++          }
+         } else error("Ill-formed type: " + t +
+             "\n    The numbers of the static parameters and " +
+             "the static arguments do not match.", t)
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala
+index f79c3bdb5e..d30a57bd87 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala
+@@ -22,6 +22,7 @@ import com.sun.fortress.nodes_util.{ExprFactory => EF}
+ import com.sun.fortress.nodes_util.{NodeFactory => NF}
+ import com.sun.fortress.nodes_util.{NodeUtil => NU}
+ import com.sun.fortress.nodes_util.Span
++import com.sun.fortress.nodes_util.SizeConditions
+ import com.sun.fortress.scala_src.nodes._
+ import com.sun.fortress.scala_src.useful.Lists._
+ import com.sun.fortress.scala_src.useful.Options._
+@@ -199,11 +200,50 @@ trait Functionals { self: STypeChecker with Common =>
+         checkApplicableWithoutInference(liftedArrow, preCandidate, args)
+ 
+     // If applicable, then inject the lifted static args into the result.
++    // A declaration whose size condition is false at the call's static
++    // arguments, or open and stated by no hypothesis, is not applicable.
+     candidateOrError.left.map { c =>
+       AppCandidate(c.arrow, liftedSargs ++ c.sargs, c.args, c.overloading, c.fnl)
++    } match {
++      case Left(c) => unmetCondition(arrow, liftedArrow, liftedSargs, c.sargs.drop(liftedSargs.size)) match {
++        case Some(msg) => Right(UnmetConditionError(arrow, c.sargs.drop(liftedSargs.size), msg))
++        case None => Left(c)
++      }
++      case r => r
+     }
+   }
+ 
++  /**
++   * The first size condition of the arrow's declaration that the call does
++   * not meet, as its message: one false at the static arguments, or one that
++   * names a size still open and that no where clause around the call states
++   * alike (the design's decision 2). None where every condition is met.
++   */
++  def unmetCondition(arrow: ArrowType, liftedArrow: ArrowType,
++                     liftedSargs: List[StaticArg], sargs: List[StaticArg]): Option[String] =
++    getWhere(arrow) match {
++      case Some(SWhereClause(_, _, cs)) if cs.exists(SizeConditions.isCondition) =>
++        val vals = new java.util.HashMap[String, java.math.BigInteger]()
++        val exprs = new java.util.HashMap[String, IntExpr]()
++        def bind(ps: List[StaticParam], as: List[StaticArg]) = if (ps.size == as.size) {
++          SizeConditions.addBindings(vals, toJavaList(ps), toJavaList(as))
++          ps.zip(as).foreach { case (p, SIntArg(_, _, e)) => exprs.put(p.getName.getText, e); case _ => }
++        }
++        bind(getStaticParams(arrow).filter(_.isLifted), liftedSargs)
++        bind(getStaticParams(liftedArrow).filter(!_.isLifted), sargs)
++        cs.filter(SizeConditions.isCondition).flatMap { c =>
++          SizeConditions.decide(c, vals) match {
++            case java.lang.Boolean.TRUE => None
++            case java.lang.Boolean.FALSE => Some(SizeConditions.show(c, vals))
++            case _ =>
++              val here = SizeConditions.substitute(c, exprs)
++              if (analyzer.env.conditions.exists(h => SizeConditions.alike(h, here))) None
++              else Some(SizeConditions.show(here, vals) + ", which nothing here states")
++          }
++        }.headOption
++      case _ => None
++    }
++
+   /**
+    * Check that the arrow type is applicable to these args with static argument
+    * inference and no coercion.
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/staticenv/KindEnv.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/staticenv/KindEnv.scala
+index 5793ca7b25..c38a0d9021 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/staticenv/KindEnv.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/staticenv/KindEnv.scala
+@@ -47,7 +47,7 @@ abstract sealed class KindEnv extends StaticEnv[StaticParam] {
+                              .getOrElse(Iterable.empty)
+     val nodeBindings = KindEnv.extractNodeBindings(node)
+     val declared = whereBindings ++ nodeBindings
+-    new NestedKindEnv(this, declared ++ KindEnv.constraintBounds(this, declared, where))
++    new NestedKindEnv(this, declared ++ KindEnv.constraintBounds(this, declared, where), KindEnv.sizeConditions(where))
+   }
+ 
+   /** Extend me with the immediate bindings of the given nodes. */
+@@ -56,9 +56,16 @@ abstract sealed class KindEnv extends StaticEnv[StaticParam] {
+                              .getOrElse(Iterable.empty)
+     val nodesBindings = nodes.flatMap(KindEnv.extractNodeBindings)
+     val declared = whereBindings ++ nodesBindings
+-    new NestedKindEnv(this, declared ++ KindEnv.constraintBounds(this, declared, where))
++    new NestedKindEnv(this, declared ++ KindEnv.constraintBounds(this, declared, where), KindEnv.sizeConditions(where))
+   }
+ 
++  /**
++   * The size conditions that hold here: those of the where clauses of the
++   * declarations around, the hypotheses under which an open condition at a
++   * call is shown.
++   */
++  def conditions: List[WhereConstraint] = Nil
++
+   /**
+    * Get the type of the given variable name, if it is bound. The resulting
+    * type will only be defined if this name maps to a bool, int, or nat static
+@@ -93,9 +100,13 @@ protected object EmptyKindEnv extends KindEnv with EmptyStaticEnv[StaticParam] {
+  * @param _bindings A collection of all the bindings in this environment.
+  */
+ class NestedKindEnv (protected val parent: KindEnv,
+-                               _bindings: Iterable[KindBinding])
++                               _bindings: Iterable[KindBinding],
++                               ownConditions: List[WhereConstraint] = Nil)
+     extends KindEnv with NestedStaticEnv[StaticParam] {
+ 
++  override val conditions: List[WhereConstraint] =
++    if (ownConditions.isEmpty) parent.conditions else ownConditions ++ parent.conditions
++
+   /** Internal representation of `bindings` is a map. */
+   val bindings: Map[Name, KindBinding] =
+     Map(_bindings.map(b => (b.name, b)).toSeq:_*)
+@@ -146,6 +157,11 @@ object KindEnv extends StaticEnvCompanion[StaticParam] {
+    * variable X named by a constraint X extends B, bound in the declared
+    * bindings or outside them, rebound with B added to its bounds.
+    */
++  def sizeConditions(where: Option[WhereClause]): List[WhereConstraint] = where match {
++    case Some(SWhereClause(_, _, cs)) => cs.filter(com.sun.fortress.nodes_util.SizeConditions.isCondition)
++    case _ => Nil
++  }
++
+   def constraintBounds(outer: KindEnv, declared: Iterable[KindBinding],
+                        where: Option[WhereClause]): Iterable[KindBinding] = where match {
+     case Some(SWhereClause(_, _, constraints)) =>
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala b/ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala
+index b5873bda9a..aa512ab789 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala
+@@ -38,6 +38,8 @@ import com.sun.fortress.nodes_util.{ ExprFactory => EF }
+ import com.sun.fortress.nodes_util.{ NodeFactory => NF }
+ import com.sun.fortress.nodes_util.{ NodeUtil => NU }
+ import com.sun.fortress.nodes_util.Span
++import com.sun.fortress.nodes_util.SizeConditions
++import _root_.edu.rice.cs.plt.tuple.{Option => JavaOption}
+ import com.sun.fortress.scala_src.overloading.OverloadingOracle
+ import com.sun.fortress.scala_src.nodes._
+ import com.sun.fortress.scala_src.typechecker.CoercionOracle
+@@ -126,6 +128,13 @@ object STypesUtil {
+       case _ => f.staticParameters()
+   }
+   
++  /** The size conditions of a where clause, as a where clause of their own; none where it has none. */
++  def conditionsOf(w: JavaOption[WhereClause]): JavaOption[WhereClause] = toOption(w) match {
++    case Some(SWhereClause(i, _, cs)) if cs.exists(SizeConditions.isCondition) =>
++      some[WhereClause](SWhereClause(i, Nil, cs.filter(SizeConditions.isCondition)))
++    case _ => none[WhereClause]
++  }
++
+   def makeArrowFromFunctional(f: Functional): Option[ArrowType] = f match {
+     case _: FunctionalMethod => makeArrowFromFunctional(f, true)
+     case _ => makeArrowFromFunctional(f, false)
+@@ -189,8 +198,20 @@ object STypesUtil {
+         case None => makeArgumentType(plainTypes)
+       }
+       val effect = NF.makeEffect(f.thrownTypes)
++      // The arrow of a function or a method carries its declaration's size
++      // conditions, decided at each call (Functionals.unmetCondition). A
++      // constructor's carries its object's where clause without them: the
++      // object's conditions are decided where its type is used, at numerals
++      // (TypeWellFormedChecker), and where the type is made.
+       val where = f match {
+-        case f: Constructor => f.where
++        case f: Constructor => toOption(f.where) match {
++          case Some(SWhereClause(i, bs, cs)) if cs.exists(SizeConditions.isCondition) =>
++            some[WhereClause](SWhereClause(i, bs, cs.filterNot(SizeConditions.isCondition)))
++          case w => toJavaOption(w)
++        }
++        case d: DeclaredFunction => conditionsOf(d.ast.getHeader.getWhereClause)
++        case d: DeclaredMethod => conditionsOf(d.ast.getHeader.getWhereClause)
++        case d: FunctionalMethod => conditionsOf(d.ast.getHeader.getWhereClause)
+         case _ => none[WhereClause]
+       }
+       val info = f match {
