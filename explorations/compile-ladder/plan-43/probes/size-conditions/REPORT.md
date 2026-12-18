@@ -82,7 +82,12 @@ On the base code, `SizeWords.fss` and every program with `b <= 4` stop at the pa
 
 ### The suites, the count stage and the checker's time
 
-The suites: running when this was written; see the commit that follows.
+The suites, once each, on the prototype's last code state, in the worktree (`ant testSystem`, then `ant testQuick`, which build first):
+
+- `ant testSystem`: BUILD SUCCESSFUL, 5 minutes 10 seconds; shards 264, 258, 263 and 263 tests, 1048 in all, 0 failures, 0 errors (the batch-41 gate's four shards also sum to 1048).
+- `ant testQuick`: BUILD SUCCESSFUL, 10 minutes 19 seconds; compiler 2119 tests, library 86, othercompiler 263, 0 failures, 0 errors.
+
+So no gated test changes its verdict: the existing numeral tests, the only gated programs with a size condition, keep theirs under the shared evaluator. Not run: `ant testOneLibrary`, `testSpecData` and the demos (no example of the specification and no demo holds a size condition, by grep).
 
 The count stage (`explorations/coordinator/tools/checker-count/run.sh`), the base from `fortress-base42`, the change from the worktree, one run each: the two tables are equal (total 0, locations 0, crash none), and the two `run.txt` files are equal once each run's tree path is replaced by one word. Time: base 2m12s, change 2m04s, real; within noise. No second pass for speed was made: the change adds, on every arrow made from a declaration, one scan of its where clause for a size condition, and on every kind environment extended with a where clause, one filter; on the library, which has no size condition, nothing more. Each conditioned call costs one evaluation of a few nodes, not measured.
 
