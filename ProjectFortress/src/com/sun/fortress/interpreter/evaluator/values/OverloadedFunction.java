@@ -894,13 +894,14 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
      * declaration without static parameters is read as an own generic is,
      * the trait's static parameters standing for the method's own.
      * A pair of two dotted methods, each read with its receiver
-     * (Overload.MethodOverload), is read by the rules for dotted methods
-     * (methodPairValid).  An own generic of one parameter beside a
-     * declaration without static parameters of more parameters is read at
-     * the generic's instance at the tuple of the other's parameter types,
-     * where one holds them, its parameter's type being a type parameter that
-     * a tuple type may instantiate; where none does, the two domains do not
-     * meet.
+     * (Overload.MethodOverload), or of two generic methods' symbolic
+     * instances that an object holds, functional ones among them, is read
+     * by the rules for dotted methods (methodPairValid).  An own generic of
+     * one parameter beside a declaration without static parameters of more
+     * parameters is read at the generic's instance at the tuple of the
+     * other's parameter types, where one holds them, its parameter's type
+     * being a type parameter that a tuple type may instantiate; where none
+     * does, the two domains do not meet.
      * The reading names the rule that refuses the pair, or says that the
      * pair is not read on its declared domains.
      */
@@ -908,7 +909,8 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
         SingleFcn f1 = o1.getFn();
         SingleFcn f2 = o2.getFn();
         if (ownGeneric(f1) && ownGeneric(f2)) return genericPairValid(o1, o2, all);
-        if (o1 instanceof Overload.MethodOverload && o2 instanceof Overload.MethodOverload) {
+        if (o1 instanceof Overload.MethodOverload && o2 instanceof Overload.MethodOverload
+            || DottedMethodApplication.isSymbolicInstance(f1) && DottedMethodApplication.isSymbolicInstance(f2)) {
             return methodPairValid(o1, o2, all);
         }
         if (ownGeneric(f1) && traitMethod(f2)) return traitMethodPairValid(o1, o2, all, false);
@@ -1318,7 +1320,8 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
      * Two dotted methods, each read with its receiver, the type that declares
      * it, as the rules for dotted methods read a dotted method's declared
      * domain (Specification/advanced/overloading.tex): either two generic
-     * dotted methods' symbolic instances, each read over the instances of its
+     * methods' symbolic instances that an object holds, functional ones among
+     * them, each read over the instances of its
      * generic method, as a call reads them (preferredDeclaration), or two
      * dotted methods without static parameters.  One declared domain lies
      * inside the other where its receiver is below the other's and some
