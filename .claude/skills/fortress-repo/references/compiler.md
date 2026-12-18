@@ -213,6 +213,7 @@ A small program compiles in about 5 s and runs in about 1 s.
 - A crash of the checker prints one line and hides the Java stack. To see the stack, put `-debug stacktrace` before the file: `../bin/fortress compile -debug stacktrace <path>/P.fss`.
 - A failed compile of a program leaves a 0-byte jar in `bytecode_cache/`. A run of the program then prints "Could not load P" and "Resource not found". Read the compile's error instead.
 - Extracting a jar of `bytecode_cache/` with plain `unzip` fails: its class names are too long for file names. List the jar's entries with `unzip -Z1 <jar>`, and read one class with `javap -cp <jar> '<class>'`.
+- Each class's `SourceFile` attribute holds its source's path, which names the tree. Before you compare two trees' jars byte by byte, replace one tree's path in the class bytes with the other's. The two paths must have equal length, so that the constant pool's lengths hold. `jarcmp_norm.py`, in the appendix of `explorations/perf-probes/frames-probe/REPORT.md`, does it.
 
 ## Before an edit
 

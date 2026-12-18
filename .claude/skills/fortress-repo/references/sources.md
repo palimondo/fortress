@@ -2163,8 +2163,16 @@ The cold read of these changes, 2026-12-12, its flags settled by the writer (`ex
 
 - `SKILL.md`, the opening and the glossary's "model program": the goal is the whole language running fast, measured by microGPT. P-198, "The language is now made fast as a whole", added 2026-12-17.
 - `SKILL.md`, "Rules for every task": each load-bearing structure designed for all that the team's sources specify for it; no special case for the model program. P-198, added 2026-12-17.
-- `SKILL.md`, "Rules for every task": a consolidation deletes each copy that it replaces and the code that it leaves without a caller. The curator's words of 19:1x UTC 2026-12-17, on the held list.
+- `SKILL.md`, "Rules for every task": a consolidation deletes each copy that it replaces and the code that it leaves without a caller. The curator's words of 19:00 UTC 2026-12-17, on the held list.
 - `compiler.md`, "The compiler's prelude, until the switch-over": a defect of the prelude's text is fixed in a piece that moves into the one library. P-38, as rewritten 2026-12-16 and 2026-12-17, with P-73.
 - `compiler.md`, "What the code generator does": the class-file version raised to 69 only with the fix of the seven classes' frames, in place of "Do not raise the version"; P-200 printed before a change to the common-supertype answer. P-199 and P-200, added 2026-12-18.
 - `compiler.md`, "What the code generator does": P-192 and P-196 added to the entries printed before work on unboxed storage. P-85 as rewritten 2026-12-17, which rests on P-192; P-196, added 2026-12-17. Settled by the coordinator's task of 2026-12-18.
 - The same passages, 2026-12-18, after their cold read on commit e51f0248a7: the goal and the model program worded by run time; the structure rule bound to design for every specified case and to build what the brief asks, its examples named in the tree, the table of representations named as a design; no code keyed to the model program; callers searched in every kind of file, the prelude and `src-one` kept until the switch-over; the piece that moves into the one library defined by P-37 and its operators located; the version check before the raise, and `FortressClassWriter.getCommonSuperClass` named. Settled by the coordinator, from the cold read.
+
+## The week review's points, 2026-12-18
+
+- `records.md`, "Timings and citations": the rule to run nothing beside a kept timing cut. The curator's words of 15:42 UTC 2026-12-14, which call it folklore, and of 16:40 UTC 2026-12-14, "no timing rules for workers".
+- `gate.md`, step 5: the `system-<i>` rows and the four compiled tracks compared by their sums, and the `COUNT SUMMED` line. `explorations/coordinator/tools/gate-functions.sh`, `gate_compare`, since commit 62978c980a (the week review, w4 W4-5).
+- `compiler.md`, "Running", its last bullet: the tree's path replaced before two trees' jars are compared. `explorations/perf-probes/frames-probe/REPORT.md`, "Commands" and "Rules for the skills" (the week review, w4 W4-5).
+- `interpreter.md`, "What walk checks", the paragraph on the cache: the check against the library limited to a name that the program declares twice or more, and the filled cache's effect limited to such a pair. F-486; ledger R-1425's notes; `BuildTopLevelEnvironments.java:137-147`, which checks only a unit's own overloaded functions with the imported ones (climb batch 40b's skill writer, "R-342's scope").
+- This file, the line on the consolidation rule of 2026-12-18: its time corrected from 19:1x to 19:00 (the week review, w5 10).

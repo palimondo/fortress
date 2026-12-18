@@ -113,7 +113,7 @@ So a library edit can stop every program at load, if it does one of these:
 - gives a member a type that names its trait's `comprises`-clause variable, as `E` in `AnyList`;
 - names, in a `builtinPrimitive` string, a helper that walk refuses ("Natives").
 
-Walk checks a program's declarations against the library's only when it analyses the library, not when it loads the library's entries from the cache (ledger R-342). So a program that walk refuses with an empty cache runs with a filled one. Deleting the program's own entries does not bring the check back. To see such a refusal, run with an empty cache, as `COLD_CACHE=1` gives `harness-one.sh`.
+Walk checks a program's declarations against the library's only where the program declares two or more of one name. It does so only when it analyses the library, not when it loads the library's entries from the cache (ledger R-342, R-1425). So a program that walk refuses for such a pair with an empty cache runs with a filled one. Deleting the program's own entries does not bring the check back. To see such a refusal, run with an empty cache, as `COLD_CACHE=1` gives `harness-one.sh`.
 
 Walk compares no component with the apis that it exports. So a component that leaves out an api member, or declares it at another header, loads and runs under walk. The compiled export check refuses it (ledger R-841). `library.md`, "Designing a change", gives the step that runs the check on each component.
 

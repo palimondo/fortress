@@ -38,7 +38,7 @@ Run these steps from the tree's root. Keep the logs of steps 2 and 4 in `tmp/gat
        cp -a default_repository/caches $D/pristine
 
 4. Run `ant testFast`, then `ant testSystem`, then `ant testSpecData`. All three must have zero failures.
-5. Write the summary: `gate_summary tmp/gate tmp/gate/summary.txt`. Compare it: `gate_compare "$(last_landed_summary)" tmp/gate/summary.txt`. It prints a line for a suite with failures or errors, a suite with no tests, a suite whose count of tests fell, and a suite that is gone. Each such line makes the gate red. A count that rose prints nothing.
+5. Write the summary: `gate_summary tmp/gate tmp/gate/summary.txt`. Compare it: `gate_compare "$(last_landed_summary)" tmp/gate/summary.txt`. It prints a line for a suite with failures or errors, a suite with no tests, a suite whose count of tests fell, and a suite that is gone. Each such line makes the gate red. A count that rose prints nothing. It compares the `system-<i>` rows by their sum. It also compares the four compiled tracks, `fast-compiler`, `fast-othercompiler`, `fast-library` and `fast-onelibrary`, by their sum, since a test that moves between tracks moves its count. If a track's own count changed and the sum did not fall, a `COUNT SUMMED` line gives the counts. That line is not red.
 6. Do the atomic runs, and append their lines to the summary.
 7. Run the interpreter's suite on the compiled path (below).
 
