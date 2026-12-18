@@ -1,7 +1,9 @@
-<!-- The prototype of the getter probe's rung C, one dotted-member path in the compiled checker: what was built, the five programs before and after, the new refusals in the one library, the checker's time, and the tests the rung writes first; at base 059a990bb5 (code equal to main's at the probe's start). -->
+<!-- The prototype of the getter probe's rung C, one dotted-member path in the compiled checker: what was built, the programs before and after, the new refusals in the one library, the checker's time, and the finished patch with the rung's tests and the whole tracks; at base 059a990bb5 (code equal to main's at the probe's start). -->
 # Prototype of rung C: one dotted-member path in the checker
 
 ## Short answer
+
+**Finished (2026-12-18).** `prototype.patch` now holds the rung's tests, seen failing on the base, and passes `ant testFast` and `ant testSystem` whole. Rung C only applies it. See "The finish", at the end.
 
 Parts 1 and 2 of the draft work as drafted. They needed one fix that the draft did not name, a one-line change in the call path's comparison of declared arrows. The patch is `prototype.patch` beside this file: about 100 lines in four Scala files, plus 4 lines of the library.
 
@@ -296,6 +298,57 @@ No difference beyond the noise.
 
 ## The finish: the rung's tests, the open cases, the whole tracks
 
-The coordinator's fourth follow-up asked to finish the patch, so that rung C only applies it. Built in the scratch worktree `/home/user/fortress-gmfinish`, seeded from `fortress-base42` (`059a990bb5`), branch `gm-finish` (local, not pushed). `prototype.patch` now holds the tests below.
+The coordinator's fourth follow-up asked to finish the patch, so that rung C only applies it. Built in the scratch worktree `/home/user/fortress-gmfinish`, seeded from `fortress-base42` (`059a990bb5`), on a local branch. `prototype.patch` now holds the code of the previous round unchanged, the tests below, and `XXX6at.test`'s respelled line: 54 files, 361 lines of them tests.
 
-**Status: in progress.** The tests are written, seen failing on the base, and pass on the patch. The whole tracks are not yet run. To resume: seed a worktree from a base build at `059a990bb5`, `git apply prototype.patch`, `ant compileAll`, the library order, then the steps of "Left" below.
+**Status: done.** Rung C applies `prototype.patch` to the base, builds, runs the library order, and lands it through the gate. Nothing of the patch is left to write. What the rung still owes is under "Left", below.
+
+### The tests
+
+Each was written before the patch was applied, and run through the harness on the base's code (`ONE_JVM=1 .../junit.sh`, `harness-one.sh`) in a run that ended before the first build of the patch.
+
+| Test | Case | On the base | On the patch |
+|---|---|---|---|
+| `compiler_tests/XXXTwoBoundsMemberAmbiguousChecker` (renamed from `XXXGetterBoundOrderChecker`, as rung Q planned) | a getter read and a method call through `{ A, B }` and `{ B, A }`; keys 'has 4 errors' and 'Ambiguous getter read X.fld' | red: 'has 3 errors', 'Function body has type String' for `{ B, A }` only | green, 'Saw expected failure' |
+| `compiler_tests/SetterTwoBoundsOneApplies` (link, run) | a setter assignment of a `Cat` and of a `Dog` through `{ A, B }` and `{ B, A }`, beside the dotted `s`; a setter assignment on an object receiver and on a trait receiver; each asserts which body ran | red at link: 'Could not assign an expression of type Animal to field T.v of type Dog.' (30:60) and 'Could not assign an expression of type Cat to field Both.v of type Dog.' (52:10-11); run 'Could not load' | green: link OK, run `PASS` |
+| `compiler_tests/XXXGetterSetterMeetRuleInherited` | a trait inheriting two getters and two setters of `v` (`BothG`), and an object inheriting two getter bodies of `side` (`BothShape`); keys 'has 3 errors' and 'Invalid overloading of side in object BothShape' | red: it compiles, 'Saw wrong failure' | green, 'Saw expected failure' |
+| `compiler_tests/GetterReadMostSpecific` (link, run), guard | a read through `{ A, Sub }` and `{ Sub, A }` where `Sub` redeclares the getter; a self-typed trait's redeclared getters read on `self` (`GmSelfTypedZero`'s shape) | green | green |
+| `compiler_tests/CompoundAssignFieldIntersection` (link, run), guard | `x.n += 1` through `{ Named, Counter }`, and `c'.n += 10` on a `typecase` binder of `Named` and `Counter` | green | green |
+| `compiler_tests/XXX6at.test`, the team's | line 29's assignment of a numeral to a `String` field, respelled (below) | red with the respelled key: 'Saw wrong failure' (on the old code, through `old-fortress.sh ... junit`) | green |
+| `tests/SetterTwoBoundsOneAppliesWalk`, `CompoundAssignFieldIntersectionWalk`, `GetterReadMostSpecificWalk` | the three run programs under walk, so that both paths assert the same bodies | green (`harness-one.sh`, OK (3 tests)) | green |
+
+The walk copies pass on the base: walk checks no static types, and it already runs the bodies that the compiled tests assert. They guard the agreement of the paths (P-180). The refusals have no walk test: walk loads `BothG`, `BothShape` and the methods' `BothM` alike (run on the base: 'GmMeetInherited ran', 'binder shape side'). That is walk's Meet Rule over inherited dotted members, R-1073's note 'Walk runs it too', not rung C's.
+
+`XXX6at.test`, line 29, before:
+
+    Compiled6.at.fss:29:47:  Could not assign an expression of type NaturalNumeral[\1,10,3\] to field O.s of type String.
+
+after, placed before the line's other error, which has the same span:
+
+    Compiled6.at.fss:29:5-49:  Could not check assignment to field O.s
+                               - String->() is not applicable to an argument of type NaturalNumeral[\1,10,3\].
+
+The value it checks, a refused assignment at line 29, is kept; the error count stays 6.
+
+### The two cases that no test reached
+
+- **A compound assignment to a field on a receiver of intersection type.** The previous round expected the code generator to stop, 'Can't find the owner', because `DesugaringVisitor`'s compound branch builds the read without an arrow. It does not stop: `CompoundAssignFieldIntersection` passes on the patch. The cause is read in the code: `AssignmentAndSubscriptDesugarer` rewrites every compound assignment, `x.f += e` into `tx = x; t = tx.f + e; tx.f := t`, before the checker (`compiler/PreTypeCheckDesugarer.java:111-115`; `Shell.java`, `setAssignmentDesugaring(true)` for both libraries). So the read is a plain field read, checked with its getter's arrow, and the write a plain assignment with its setter's. `DesugaringVisitor`'s compound branch for a field, and the checker's compound case (`Operators.scala`, `lhs :: Nil, Some(op)`), are not reached by any program; they predate the patch. `CompoundAssignmentInfo` needs no new field.
+- **A setter assignment on a receiver.** `SetterTwoBoundsOneApplies` assigns through a type parameter, on an object receiver (`o.v := Cat`) and on a trait receiver (`setOnB`), and asserts at run time which body ran. The object-receiver line shows a further defect of the base, fixed by the patch: the base refuses `o.v := Cat`, 'Could not assign an expression of type Cat to field Both.v of type Dog.', because `getSetterType` takes the object's own setter over the inherited one that applies. No row holds it; R-1113's setter half is the same cause through two bounds.
+
+### The whole tracks, on the patch
+
+Run once, in the worktree, after the last edit of code (the comments of three tests were corrected afterwards, and the six compiled tests run again: OK (9 tests)).
+
+- `ant testFast`: 'BUILD SUCCESSFUL', 'Total time: 23 minutes 56 seconds'. Compiler track 2126 tests, library 86, othercompiler 263, onelibrary 243, misc 67 classes, each 'Failures: 0, Errors: 0'. `MethodSizeJUTest` 'Tests run: 2, Failures: 0', so the generated `Walker` stays under the limit with `FieldRef`'s new field.
+- `ant testSystem`: 'BUILD SUCCESSFUL', 'Total time: 9 minutes 12 seconds'. Shards 267, 262, 257 and 265 tests, 1051 in all, each 'Failures: 0, Errors: 0'.
+
+The checker's code did not change in this round, so the count and distance stages and the timing of the previous round stand.
+
+### Left for the rung
+
+- The demo driver (`tests-running.md`, "Outside the gate"): the patch edits the interpreter's library and the desugarer, a shared phase. Not run here.
+- The gather: R-1113 (both halves) and R-1073 close with `XXXTwoBoundsMemberAmbiguousChecker`, `SetterTwoBoundsOneApplies` and `XXXGetterSetterMeetRuleInherited`; DR-1 as a row closed by the last; the object-receiver setter refusal above as a row closed by `SetterTwoBoundsOneApplies`, or a note on R-1113. DR-2 stays open.
+- The skill's sentences that the patch makes false, for the rung's `record.md`.
+
+### How to resume
+
+Seed a worktree from a base build at `059a990bb5` (`fortress-base42`), `git apply prototype.patch`, then `ant compileAll` and the library order. The six compiled tests run with `ONE_JVM=1 explorations/compile-ladder/climb-batch-N/merged-tests/junit.sh <label> ProjectFortress/compiler_tests XXXTwoBoundsMemberAmbiguousChecker.test SetterTwoBoundsOneApplies.test XXXGetterSetterMeetRuleInherited.test GetterReadMostSpecific.test CompoundAssignFieldIntersection.test XXX6at.test`.

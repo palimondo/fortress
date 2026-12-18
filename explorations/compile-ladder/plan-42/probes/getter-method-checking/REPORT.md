@@ -241,3 +241,7 @@ None.
 ## Questions for the curator
 
 None of the language. The rules settle every verdict here. The batch's composition (finding 1) is the coordinator's to put to him.
+
+## The patch, finished
+
+`PROTOTYPE.md` beside this file holds the prototype of the draft rung, built in four rounds. Its last section, "The finish", says what now passes: the rung's six compiled tests and three walk tests, seen failing on the base where they test a fix, and the whole tracks on the patch, `ant testFast` and `ant testSystem`, with no failure. Left for the rung: the demo driver, the gather's rows and the skill's sentences. To resume: apply `prototype.patch` to a worktree seeded at `059a990bb5`, then build and run the library order.

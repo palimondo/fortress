@@ -247,11 +247,11 @@ index 95e1e98c20..1e83b153e2 100644
                           */
 diff --git a/ProjectFortress/compiler_tests/CompoundAssignFieldIntersection.fss b/ProjectFortress/compiler_tests/CompoundAssignFieldIntersection.fss
 new file mode 100644
-index 0000000000..44205dedd0
+index 0000000000..968246d2b1
 --- /dev/null
 +++ b/ProjectFortress/compiler_tests/CompoundAssignFieldIntersection.fss
 @@ -0,0 +1,31 @@
-+(* A compound assignment to a field reads the field by its getter and writes it by its setter on a receiver whose type is an intersection: a typecase binder, and a type parameter of two bounds; expressions/assignments.tex, section "Assignments". *)
++(* A compound assignment to a field reads the field by its getter and writes it by its setter on a receiver whose type is an intersection: a typecase binder, and a type parameter of two bounds; expressions/bindings.tex, section "Assignments". *)
 +component CompoundAssignFieldIntersection
 +export Executable
 +
@@ -489,11 +489,11 @@ index 6e94c809a9..0000000000
 -compile_err_contains=File XXXGetterBoundOrderChecker.fss has 1 error.
 diff --git a/ProjectFortress/compiler_tests/XXXGetterSetterMeetRuleInherited.fss b/ProjectFortress/compiler_tests/XXXGetterSetterMeetRuleInherited.fss
 new file mode 100644
-index 0000000000..ca55eaaa6c
+index 0000000000..b51f5daa63
 --- /dev/null
 +++ b/ProjectFortress/compiler_tests/XXXGetterSetterMeetRuleInherited.fss
 @@ -0,0 +1,28 @@
-+(* A type that inherits two getters, or two setters, of one name from unrelated traits must declare one at their meet, as for any dotted method; overloading.tex, section "Meet Rule". *)
++(* A type that inherits two getters, or two setters, of one name from unrelated traits must declare one at their meet, as for any dotted method; advanced/overloading.tex, section "Meet Rule". *)
 +component XXXGetterSetterMeetRuleInherited
 +export Executable
 +
@@ -2152,11 +2152,11 @@ index af4b21d82b..88ed7b391a 100644
          s.append(obj_result).append(".").append(field_result);
 diff --git a/ProjectFortress/tests/CompoundAssignFieldIntersectionWalk.fss b/ProjectFortress/tests/CompoundAssignFieldIntersectionWalk.fss
 new file mode 100644
-index 0000000000..933d7a0d45
+index 0000000000..07afdf5f42
 --- /dev/null
 +++ b/ProjectFortress/tests/CompoundAssignFieldIntersectionWalk.fss
 @@ -0,0 +1,31 @@
-+(* A compound assignment to a field reads the field by its getter and writes it by its setter on a receiver whose type is an intersection: a typecase binder, and a type parameter of two bounds; expressions/assignments.tex, section "Assignments". *)
++(* A compound assignment to a field reads the field by its getter and writes it by its setter on a receiver whose type is an intersection: a typecase binder, and a type parameter of two bounds; expressions/bindings.tex, section "Assignments". *)
 +component CompoundAssignFieldIntersectionWalk
 +export Executable
 +
