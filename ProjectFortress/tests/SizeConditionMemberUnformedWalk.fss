@@ -1,0 +1,14 @@
+(* An object is made at a size where a member's condition fails: the member, whose type would be ill-formed there, is not formed. *)
+component SizeConditionMemberUnformedWalk
+export Executable
+
+value object Halves[\nat b\](bits: ZZ32)
+  lowHalf(): Halves[\b-1\] where { b > 0 } = Halves[\b-1\](bits)
+  width(): ZZ32 = 2^b
+end
+
+run(): () = do
+  assert(Halves[\0\](1).width(), 1, "the object at b = 0, whose lowHalf answers a type at -1")
+end
+
+end

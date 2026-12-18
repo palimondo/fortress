@@ -1,0 +1,3 @@
+tests=SizeConditionTypeRefusedCompiled
+compile
+compile_err_contains=Word[\\9\\] does not meet the where clause of Word: 9 <= 4.

@@ -235,7 +235,7 @@ transient IntExpr IntVal =
 
 /* IntExpr ::= (IntExpr w (+ | -) w)? SumExpr
    SumExpr ::= (SumExpr (w DOT w | sr))? MulExpr
-   MulExpr ::= IntBase (^ IntVal)?
+   MulExpr ::= IntBase (^ IntBase)?
    IntBase ::= IntVal | ( w IntExpr w )
  */
 transient IntExpr IntExpr =
@@ -282,7 +282,7 @@ private constant inline Action<IntExpr> ProductIntExpr =
      };
 
 transient IntExpr MulExpr =
-     a1:IntBase caret a2:IntVal
+     a1:IntBase caret a2:IntBase
      { Op exponent = NodeFactory.makeOpInfix(NodeUtil.getSpan(a2), "^");
        yyValue = NodeFactory.makeIntBinaryOp(createSpan(yyStart,yyCount),
                                              a1, a2, exponent);

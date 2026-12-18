@@ -2,4 +2,7 @@ tests=NatArithBeyondRun
 compile
 link
 run
-run_out_equals=-1\nPASS\n
+run_exits_nonzero=true
+run_out_contains=REACHED
+run_out_does_not_contain=PASS
+run_err_contains=out of range for a nat parameter

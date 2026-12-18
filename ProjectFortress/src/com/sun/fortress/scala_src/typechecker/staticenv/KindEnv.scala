@@ -47,7 +47,7 @@ abstract sealed class KindEnv extends StaticEnv[StaticParam] {
                              .getOrElse(Iterable.empty)
     val nodeBindings = KindEnv.extractNodeBindings(node)
     val declared = whereBindings ++ nodeBindings
-    new NestedKindEnv(this, declared ++ KindEnv.constraintBounds(this, declared, where))
+    new NestedKindEnv(this, declared ++ KindEnv.constraintBounds(this, declared, where), KindEnv.sizeConditions(where))
   }
 
   /** Extend me with the immediate bindings of the given nodes. */
@@ -56,8 +56,15 @@ abstract sealed class KindEnv extends StaticEnv[StaticParam] {
                              .getOrElse(Iterable.empty)
     val nodesBindings = nodes.flatMap(KindEnv.extractNodeBindings)
     val declared = whereBindings ++ nodesBindings
-    new NestedKindEnv(this, declared ++ KindEnv.constraintBounds(this, declared, where))
+    new NestedKindEnv(this, declared ++ KindEnv.constraintBounds(this, declared, where), KindEnv.sizeConditions(where))
   }
+
+  /**
+   * The size conditions that hold here: those of the where clauses of the
+   * declarations around, the hypotheses under which an open condition at a
+   * call is shown.
+   */
+  def conditions: List[WhereConstraint] = Nil
 
   /**
    * Get the type of the given variable name, if it is bound. The resulting
@@ -93,8 +100,12 @@ protected object EmptyKindEnv extends KindEnv with EmptyStaticEnv[StaticParam] {
  * @param _bindings A collection of all the bindings in this environment.
  */
 class NestedKindEnv (protected val parent: KindEnv,
-                               _bindings: Iterable[KindBinding])
+                               _bindings: Iterable[KindBinding],
+                               ownConditions: List[WhereConstraint] = Nil)
     extends KindEnv with NestedStaticEnv[StaticParam] {
+
+  override val conditions: List[WhereConstraint] =
+    if (ownConditions.isEmpty) parent.conditions else ownConditions ++ parent.conditions
 
   /** Internal representation of `bindings` is a map. */
   val bindings: Map[Name, KindBinding] =
@@ -146,6 +157,11 @@ object KindEnv extends StaticEnvCompanion[StaticParam] {
    * variable X named by a constraint X extends B, bound in the declared
    * bindings or outside them, rebound with B added to its bounds.
    */
+  def sizeConditions(where: Option[WhereClause]): List[WhereConstraint] = where match {
+    case Some(SWhereClause(_, _, cs)) => cs.filter(com.sun.fortress.nodes_util.SizeConditions.isCondition)
+    case _ => Nil
+  }
+
   def constraintBounds(outer: KindEnv, declared: Iterable[KindBinding],
                        where: Option[WhereClause]): Iterable[KindBinding] = where match {
     case Some(SWhereClause(_, _, constraints)) =>

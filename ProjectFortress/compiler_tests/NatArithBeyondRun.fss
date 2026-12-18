@@ -1,4 +1,4 @@
-(* A size computed at instantiation beyond its kind, below 0 for a nat, is made today on the compiled path, where walk refuses it. *)
+(* A size computed at instantiation beyond its kind, below 0 for a nat, is refused where the class loader makes its class, as walk refuses it where it binds it. *)
 component NatArithBeyondRun
 export Executable
 
@@ -9,6 +9,7 @@ sz64[\nat k\](b: Box[\k\]): ZZ64 = k
 prev[\nat k\](): ZZ64 = sz64[\k - 1\](Box[\k - 1\](0))
 
 run(): () = do
+    println("REACHED")
     println(prev[\0\]())
     println("PASS")
   end

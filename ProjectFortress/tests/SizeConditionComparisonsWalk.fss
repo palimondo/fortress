@@ -1,0 +1,13 @@
+(* The comparisons <= and >= of a where clause parse and hold at their boundaries (concrete-syntax.tex, IntConstraint). *)
+component SizeConditionComparisonsWalk
+export Executable
+
+atMost4[\nat k\](): ZZ32 where { k <= 4 } = k
+atLeast2[\nat k\](): ZZ32 where { k >= 2 } = k
+
+run(): () = do
+  assert(atMost4[\4\](), 4, "k <= 4 at its boundary")
+  assert(atLeast2[\2\](), 2, "k >= 2 at its boundary")
+end
+
+end

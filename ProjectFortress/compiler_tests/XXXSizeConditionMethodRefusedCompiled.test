@@ -1,0 +1,3 @@
+tests=SizeConditionMethodRefusedCompiled
+compile
+compile_err_contains=is not applicable: its where clause requires 0 > 0.

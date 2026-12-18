@@ -38,6 +38,8 @@ import com.sun.fortress.nodes_util.{ ExprFactory => EF }
 import com.sun.fortress.nodes_util.{ NodeFactory => NF }
 import com.sun.fortress.nodes_util.{ NodeUtil => NU }
 import com.sun.fortress.nodes_util.Span
+import com.sun.fortress.nodes_util.SizeConditions
+import _root_.edu.rice.cs.plt.tuple.{Option => JavaOption}
 import com.sun.fortress.scala_src.overloading.OverloadingOracle
 import com.sun.fortress.scala_src.nodes._
 import com.sun.fortress.scala_src.typechecker.CoercionOracle
@@ -126,6 +128,13 @@ object STypesUtil {
       case _ => f.staticParameters()
   }
   
+  /** The size conditions of a where clause, as a where clause of their own; none where it has none. */
+  def conditionsOf(w: JavaOption[WhereClause]): JavaOption[WhereClause] = toOption(w) match {
+    case Some(SWhereClause(i, _, cs)) if cs.exists(SizeConditions.isCondition) =>
+      some[WhereClause](SWhereClause(i, Nil, cs.filter(SizeConditions.isCondition)))
+    case _ => none[WhereClause]
+  }
+
   def makeArrowFromFunctional(f: Functional): Option[ArrowType] = f match {
     case _: FunctionalMethod => makeArrowFromFunctional(f, true)
     case _ => makeArrowFromFunctional(f, false)
@@ -189,8 +198,20 @@ object STypesUtil {
         case None => makeArgumentType(plainTypes)
       }
       val effect = NF.makeEffect(f.thrownTypes)
+      // The arrow of a function or a method carries its declaration's size
+      // conditions, decided at each call (Functionals.unmetCondition). A
+      // constructor's carries its object's where clause without them: the
+      // object's conditions are decided where its type is used, at numerals
+      // (TypeWellFormedChecker), and where the type is made.
       val where = f match {
-        case f: Constructor => f.where
+        case f: Constructor => toOption(f.where) match {
+          case Some(SWhereClause(i, bs, cs)) if cs.exists(SizeConditions.isCondition) =>
+            some[WhereClause](SWhereClause(i, bs, cs.filterNot(SizeConditions.isCondition)))
+          case w => toJavaOption(w)
+        }
+        case d: DeclaredFunction => conditionsOf(d.ast.getHeader.getWhereClause)
+        case d: DeclaredMethod => conditionsOf(d.ast.getHeader.getWhereClause)
+        case d: FunctionalMethod => conditionsOf(d.ast.getHeader.getWhereClause)
         case _ => none[WhereClause]
       }
       val info = f match {

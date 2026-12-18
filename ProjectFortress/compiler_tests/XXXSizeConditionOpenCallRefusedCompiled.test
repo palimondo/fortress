@@ -1,0 +1,3 @@
+tests=SizeConditionOpenCallRefusedCompiled
+compile
+compile_err_contains=its where clause requires k > 0, which nothing here states.

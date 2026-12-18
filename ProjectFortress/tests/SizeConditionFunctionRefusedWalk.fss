@@ -1,0 +1,20 @@
+(* A generic function whose condition fails at its static arguments is refused at the call: k > 1 at k = 1. *)
+component SizeConditionFunctionRefusedWalk
+export Executable
+
+object Octet(n: ZZ32) end
+
+value object Word[\nat b\](bits: ZZ32) where { b <= 4 }
+  coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) where { v < 2^(2^b) } = Word[\b\](v)
+  coerce(x: Octet) where { b >= 3 } = Word[\b\](x.n)
+  lowHalf(): Word[\b-1\] where { b > 0 } = Word[\b-1\](bits MOD (2^(2^(b-1))))
+  width(): ZZ32 = 2^b
+end
+
+halfWidth[\nat k\](x: Word[\k\]): ZZ32 where { k > 1 } = 2^(k-1)
+
+half = halfWidth(Word[\1\](1))
+
+run() = println("FAIL: the refused initialiser above was accepted")
+
+end

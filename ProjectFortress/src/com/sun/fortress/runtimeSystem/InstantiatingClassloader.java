@@ -472,6 +472,8 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
             ArrayList<String> sargs, Naming.XlationData xldata,
             byte[] templateClassData) {
         List<String> xl = xldata.staticParameterNames();
+        String refused = Naming.refusedInstance(dename, xldata, sargs);
+        if (refused != null) throw new Error(refused);
 
         Map<String, String> xlation  = Useful.map(xl, sargs);
         Map<String, String> opr_xlation  = Useful.map(xl, sargs, xldata.isOprKind());

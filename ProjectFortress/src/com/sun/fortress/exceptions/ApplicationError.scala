@@ -153,6 +153,17 @@ case class NotApplicableError(arrow: ArrowType,
              OverloadingError.argTypesToString(argTypes))
 }
 
+/** This overloading's size condition is not met at the call. */
+case class UnmetConditionError(arrow: ArrowType,
+                               sargs: List[StaticArg],
+                               condition: String)
+    extends OverloadingError {
+
+  override def toString =
+    "%s is not applicable: its where clause requires %s.".
+      format(OverloadingError.getSignature(sargs, arrow), condition)
+}
+
 /**
  * We could not infer all the static arguments of this overloading. When a size
  * is among them, `unfixedSize` is the candidate the overloading would otherwise

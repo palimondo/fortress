@@ -1,0 +1,21 @@
+(* A condition still open at a call, which no where clause around it states, is refused: lowHalf at k. *)
+component SizeConditionOpenCallRefusedCompiled
+export Executable
+
+object Octet(n: ZZ32) end
+
+value object Word[\nat b\](bits: ZZ32) where { b <= 4 }
+  coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) where { v < 2^(2^b) } = Word[\b\](v)
+  coerce(x: Octet) where { b >= 3 } = Word[\b\](x.n)
+  lowHalf(): Word[\b-1\] where { b > 0 } = Word[\b-1\](bits MOD (2^(2^(b-1))))
+  width(): ZZ32 = 2^b
+end
+
+lowOfAny[\nat k\](w: Word[\k\]): Word[\k-1\] = w.lowHalf()
+
+run(): () = do
+  w: Word[\2\] = 3
+  println(lowOfAny(w).bits)
+end
+
+end

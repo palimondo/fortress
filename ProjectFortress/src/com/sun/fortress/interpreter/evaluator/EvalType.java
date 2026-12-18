@@ -25,6 +25,7 @@ import com.sun.fortress.interpreter.evaluator.values.Parameter;
 import com.sun.fortress.interpreter.glue.Glue;
 import com.sun.fortress.nodes.*;
 import com.sun.fortress.nodes_util.NodeUtil;
+import com.sun.fortress.nodes_util.SizeConditions;
 import com.sun.fortress.useful.HasAt;
 import com.sun.fortress.useful.NI;
 import edu.rice.cs.plt.tuple.Option;
@@ -204,6 +205,31 @@ public class EvalType extends NodeAbstractVisitor<FType> {
 	catch (FortressException pe) {
 	    throw pe.setContext(where, containing);
 	}
+    }
+
+    /** The sizes that env binds, as a map that SizeConditions reads by name; a name bound to no number reads null. */
+    public static java.util.Map<String, java.math.BigInteger> sizesOf(final Environment env) {
+        return new java.util.AbstractMap<String, java.math.BigInteger>() {
+            @Override public java.math.BigInteger get(Object k) {
+                Number n = env.getNatNull((String) k);
+                return n == null ? null : java.math.BigInteger.valueOf(n.longValue());
+            }
+            @Override public java.util.Set<java.util.Map.Entry<String, java.math.BigInteger>> entrySet() {
+                return java.util.Collections.emptySet();
+            }
+        };
+    }
+
+    /**
+     * Refuses an instance at which a size condition of the where clause is
+     * false, at the sizes that env binds: what, then the condition at them.
+     * A condition whose sizes are not all numbers here is left open.
+     */
+    public static void checkConditions(Option<WhereClause> w, Environment env, HasAt at, String what) {
+        if (!SizeConditions.hasConditions(w)) return;
+        java.util.Map<String, java.math.BigInteger> vals = sizesOf(env);
+        WhereConstraint c = SizeConditions.firstFalse(w, vals);
+        if (c != null) error(at, errorMsg(what, SizeConditions.explain(c, vals), "."));
     }
 
     /**

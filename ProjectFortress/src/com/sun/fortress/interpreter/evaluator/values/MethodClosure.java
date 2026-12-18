@@ -66,6 +66,7 @@ public class MethodClosure extends FunctionClosure implements Method {
     }
 
     public FValue applyMethod(FObject selfValue, List<FValue> args) {
+        refuseUnmet();
         args = conditionallyUnwrapTupledArgs(args);
         Expr body = getBodyNull();
 

@@ -14,6 +14,7 @@ package com.sun.fortress.scala_src.typechecker
 import com.sun.fortress.compiler.index._
 import com.sun.fortress.compiler.Types
 import com.sun.fortress.nodes_util.NumeralNumbers
+import com.sun.fortress.nodes_util.SizeConditions
 import com.sun.fortress.exceptions.CompilerError
 import com.sun.fortress.exceptions.InterpreterBug.bug
 import com.sun.fortress.nodes._
@@ -240,12 +241,12 @@ class CoercionOracle(traits: TraitTable,
       val pos = if (nn.kind == NumeralNumbers.Kind.NEGATED) NumeralConversion.positive(e) else e
       val t = getType(pos).get
       val inferred = getCoercionsTo(u).toList.flatMap(lc => inferStaticParams(lc._2, t, None).map(a => (lc._1, a._2)))
-      if (inferred.nonEmpty && inferred.forall(p => !whereHolds(p._1, p._2)))
+      if (inferred.nonEmpty && inferred.forall(p => !whereHolds(p._1, p._2, toListFromImmutable(ut.getArgs))))
         Some("The numeral %s does not meet the where clause of the coercion to %s.".format(e.asInstanceOf[Expr] match {
           case i: IntLiteralExpr => i.getIntVal.toString
           case f: FloatLiteralExpr => f.getText
           case _ => e.toString }, ut.getName.getText))
-      else if (nn.kind == NumeralNumbers.Kind.NEGATED && inferred.exists(p => whereHolds(p._1, p._2)) &&
+      else if (nn.kind == NumeralNumbers.Kind.NEGATED && inferred.exists(p => whereHolds(p._1, p._2, toListFromImmutable(ut.getArgs))) &&
                checkCoercion(t, u, Some(pos)).flatMap(o => o).flatMap(c => negator(c, u)).isEmpty)
         Some("The numeral %s at %s needs a prefix minus on %s, which it does not declare.".format(e match {
           case i: IntLiteralExpr => i.getIntVal.toString
@@ -256,47 +257,30 @@ class CoercionOracle(traits: TraitTable,
   }
 
   /**
-   * Whether the coercion's where clause holds at its own static arguments:
-   * each comparison of sizes, as v < 256, computed exactly; any other
+   * Whether the coercion's where clause holds at its own static arguments
+   * and at the static arguments of its type, the target's: each size
+   * condition, as v < 256 or v < 2^(2^b), decided exactly where its sizes
+   * are numerals (SizeConditions), refused where it is still not computed
+   * there; a condition still open holds only where a where clause around
+   * the coercion states it alike (the design's decision 2). Any other
    * constraint is left to the checks that read it.
    */
-  def whereHolds(c: Coercion, sargs: List[StaticArg]): Boolean = {
+  def whereHolds(c: Coercion, sargs: List[StaticArg], target: List[StaticArg]): Boolean = {
     val header = c.ast.getHeader
-    val own = toListFromImmutable(header.getStaticParams).filter(!_.isLifted)
+    val all = toListFromImmutable(header.getStaticParams)
+    val own = all.filter(!_.isLifted)
     if (own.size != sargs.size) return true
-    val values: Map[String, java.math.BigInteger] = own.zip(sargs).flatMap {
-      case (sp, SIntArg(_, _, b: IntBase)) => Some(sp.getName.getText -> b.getIntVal.getIntVal)
-      case _ => None
-    }.toMap
-    def eval(x: IntExpr): Option[java.math.BigInteger] = Formula.foldSize(x) match {
-      case b: IntBase => Some(b.getIntVal.getIntVal)
-      case r: IntRef => values.get(r.getName.getText)
-      case SIntBinaryOp(_, _, l, rr, op) => (eval(l), eval(rr)) match {
-        case (Some(a), Some(b)) => op.getText match {
-          case "+" => Some(a.add(b))
-          case "-" => Some(a.subtract(b))
-          case "^" => Some(a.pow(b.intValue))
-          case _ => Some(a.multiply(b))
-        }
-        case _ => None
-      }
-      case _ => None
+    val vals = SizeConditions.bindings(toJavaList(own), toJavaList(sargs))
+    SizeConditions.addBindings(vals, toJavaList(all.filter(_.isLifted)), toJavaList(target))
+    if (SizeConditions.firstFalse(header.getWhereClause, vals) != null) return false
+    val exprs = new java.util.HashMap[String, IntExpr]()
+    (all.filter(_.isLifted).zip(target) ++ own.zip(sargs)).foreach {
+      case (p, SIntArg(_, _, e)) => exprs.put(p.getName.getText, e)
+      case _ =>
     }
-    toOption(header.getWhereClause).toList.flatMap(w => toListFromImmutable(w.getConstraints)).forall {
-      case SIntConstraint(_, l, r, op) => (eval(l), eval(r)) match {
-        case (Some(a), Some(b)) =>
-          val k = a.compareTo(b)
-          op.getText match {
-            case "<" => k < 0
-            case "<=" => k <= 0
-            case ">" => k > 0
-            case ">=" => k >= 0
-            case "=" => k == 0
-            case _ => true
-          }
-        case _ => true
-      }
-      case _ => true
+    toOption(header.getWhereClause).toList.flatMap(w => toListFromImmutable(w.getConstraints)).forall { k =>
+      !SizeConditions.isCondition(k) || SizeConditions.decide(k, vals) != null ||
+      analyzer.env.conditions.exists(h => SizeConditions.alike(h, SizeConditions.substitute(k, exprs)))
     }
   }
 
@@ -366,7 +350,7 @@ class CoercionOracle(traits: TraitTable,
     }
     val allLiftedCoercions = getCoercionsTo(u).toList.sortBy(lc => place(lc._1))
     val coercionsAndArgs = allLiftedCoercions flatMap { liftedCoercion =>
-      inferStaticParams(liftedCoercion._2, t, None).filter(a => whereHolds(liftedCoercion._1, a._2)) map { arrowAndSargs =>
+      inferStaticParams(liftedCoercion._2, t, None).filter(a => whereHolds(liftedCoercion._1, a._2, liftedSargs)) map { arrowAndSargs =>
         (liftedCoercion._1,
          arrowAndSargs._1,
          liftedSargs ++ arrowAndSargs._2, // Prepend the lifted static args.
