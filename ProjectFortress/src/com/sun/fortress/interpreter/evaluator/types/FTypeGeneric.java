@@ -203,6 +203,11 @@ public class FTypeGeneric extends FTraitOrObjectOrGeneric implements Factory1P<L
                                FTypeGeneric gen) {
         Environment clenv = gen.env.extendAt(within);
         EvalType.bindGenericParameters(gen.params, bind_args, clenv, within, gen.genericAt);
+        if (gen.def instanceof TraitObjectDecl) {
+            String n = NodeUtil.getName((TraitObjectDecl) gen.def).getText();
+            EvalType.checkConditions(NodeUtil.getWhereClause((TraitObjectDecl) gen.def), clenv, within,
+                                     n + "[\\" + com.sun.fortress.useful.Useful.listInDelimiters("", bind_args, "") + "\\] does not meet the where clause of " + n + ": ");
+        }
         BuildEnvironments be = new BuildEnvironments(clenv);
 
         FTraitOrObject rval;

@@ -23,6 +23,7 @@ import com.sun.fortress.interpreter.evaluator.values.*;
 import com.sun.fortress.nodes.*;
 import com.sun.fortress.nodes_util.ExprFactory;
 import com.sun.fortress.nodes_util.NodeUtil;
+import com.sun.fortress.nodes_util.SizeConditions;
 import com.sun.fortress.useful.HasAt;
 import com.sun.fortress.useful.Useful;
 import edu.rice.cs.plt.tuple.Option;
@@ -1070,7 +1071,8 @@ public class BuildEnvironments extends NodeAbstractVisitor<Boolean> {
                         ft = new SymbolicWhereType(string_name, interior, we);
                         interior.putType(string_name, ft);
                     }
-                } else {
+                } else if (!SizeConditions.isCondition(w)) {
+                    // A size condition is decided at each instance (EvalType.checkConditions).
                     bug(w, errorMsg("Where clause ", w));
                 }
             }
@@ -1101,7 +1103,8 @@ public class BuildEnvironments extends NodeAbstractVisitor<Boolean> {
                             // NI.nyi("need to verify constraint stated in where clause");
                         }
                     }
-                } else {
+                } else if (!SizeConditions.isCondition(w)) {
+                    // A size condition is decided at each instance (EvalType.checkConditions).
                     bug(w, errorMsg("Where clause ", w));
                 }
             }

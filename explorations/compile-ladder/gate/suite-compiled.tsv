@@ -233,6 +233,11 @@ tests/ReplicaTest.fss	one
 tests/SequentialGeneratorMap.fss	one
 tests/ShouldRaiseNoExceptionWalk.fss	one
 tests/SignedAboveSignedRangeWalk.fss	one
+tests/SizeConditionComparisonsWalk.fss	one
+tests/SizeConditionFunctionalMethodUnformedWalk.fss	one
+tests/SizeConditionMemberUnformedWalk.fss	one
+tests/SizeConditionTypeLoadsWalk.fss	one
+tests/SizeConditionsWalk.fss	one
 tests/StrToFloatWalk.fss	one
 tests/StrictEquivalenceRuleWalk.fss	one
 tests/StridedRange3DShiftWalk.fss	one

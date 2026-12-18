@@ -6557,6 +6557,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         optionalStaticsAndClassInitForTO(classId, cnb, isSingletonObject);
         
         if (cnb.isGeneric) {
+            // the object's size conditions, which the class loader decides where it makes an instance
+            NamingCzar.addSizeConditions(xldata, header.getWhereClause());
             cw.dumpClass( cnb.fileName, xldata.setTraitObjectTag(Naming.OBJECT_GENERIC_TAG) );
         } else {
             cw.dumpClass( cnb.className );
@@ -7243,6 +7245,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         Id classId = NodeUtil.getName(x);
         
         ClassNameBundle cnb = new_ClassNameBundle(classId, original_static_params, xldata);
+        NamingCzar.addSizeConditions(xldata, header.getWhereClause());
         
         String erasedSuperI = EMIT_ERASED_GENERICS && cnb.isGeneric ?
                 cnb.stemClassName

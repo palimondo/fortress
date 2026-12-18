@@ -13371,7 +13371,7 @@ public final class TemplateParser extends ParserBase {
       yyError  = yyResult.select(yyError);
       if (yyResult.hasValue()) {
 
-        yyResult = pIntVal(yyResult.index);
+        yyResult = pIntBase(yyResult.index);
         yyError  = yyResult.select(yyError);
         if (yyResult.hasValue()) {
           IntExpr a2 = yyResult.semanticValue();
@@ -61474,6 +61474,112 @@ public final class TemplateParser extends ParserBase {
   // =========================================================================
 
   /**
+   * Parse nonterminal Symbol.compOp.
+   *
+   * @param yyStart The index.
+   * @return The result.
+   * @throws IOException Signals an I/O error.
+   */
+  private Result pcompOp(final int yyStart) throws IOException {
+    int        yyC;
+    int        yyIndex;
+    String     yyValue;
+    ParseError yyError = ParseError.DUMMY;
+
+    // Alternative 1.
+
+    yyC = character(yyStart);
+    if (-1 != yyC) {
+      yyIndex = yyStart + 1;
+
+      switch (yyC) {
+      case '=':
+        {
+          yyC = character(yyIndex);
+          if (-1 != yyC) {
+            yyIndex = yyIndex + 1;
+
+            switch (yyC) {
+            case '=':
+              {
+                yyC = character(yyIndex);
+                if (-1 != yyC) {
+                  yyIndex = yyIndex + 1;
+                  if ('=' == yyC) {
+
+                    yyValue = "===";
+
+                    return new SemanticValue(yyValue, yyIndex, yyError);
+                  }
+                }
+              }
+              break;
+
+            case '/':
+              {
+                yyC = character(yyIndex);
+                if (-1 != yyC) {
+                  yyIndex = yyIndex + 1;
+                  if ('=' == yyC) {
+
+                    yyValue = "=/=";
+
+                    return new SemanticValue(yyValue, yyIndex, yyError);
+                  }
+                }
+              }
+              break;
+
+            default:
+              /* No match. */
+            }
+          }
+        }
+        break;
+
+      case '<':
+        {
+          yyC = character(yyIndex);
+          if (-1 != yyC) {
+            yyIndex = yyIndex + 1;
+            if ('=' == yyC) {
+
+              yyValue = "<=";
+
+              return new SemanticValue(yyValue, yyIndex, yyError);
+            }
+          }
+        }
+        break;
+
+      case '>':
+        {
+          yyC = character(yyIndex);
+          if (-1 != yyC) {
+            yyIndex = yyIndex + 1;
+            if ('=' == yyC) {
+
+              yyValue = ">=";
+
+              return new SemanticValue(yyValue, yyIndex, yyError);
+            }
+          }
+        }
+        break;
+
+      default:
+        /* No match. */
+      }
+    }
+
+    // Done.
+    yyError = yyError.select("comp op expected", yyStart);
+    return yyError;
+  }
+
+  // =========================================================================
+
+  /**
    * Parse nonterminal Symbol.condOp.
    *
    * @param yyStart The index.
@@ -62861,7 +62967,7 @@ public final class TemplateParser extends ParserBase {
 
     // Alternative 1.
 
-    yyResult = pop(yyStart);
+    yyResult = pcompOp(yyStart);
     yyError  = yyResult.select(yyError);
     if (yyResult.hasValue("<=")) {
       yyValue = "<=";
@@ -62959,7 +63065,7 @@ public final class TemplateParser extends ParserBase {
 
     // Alternative 1.
 
-    yyResult = pop(yyStart);
+    yyResult = pcompOp(yyStart);
     yyError  = yyResult.select(yyError);
     if (yyResult.hasValue(">=")) {
       yyValue = ">=";

@@ -214,9 +214,9 @@ transient String closesquare = "]";
 transient String opensquare = !(opendoublesquare) "[":leftEncloser;
 transient String ellipses = "...";
 
-transient String lessthanequal    = "<=":op / "LE":op / "\u2264":op;
+transient String lessthanequal    = "<=":compOp / "LE":op / "\u2264":op;
 transient String lessthan         = "<":op  / "LT":op / "\u003c":op;
-transient String greaterthanequal = ">=":op / "GE":op / "\u2265":op;
+transient String greaterthanequal = ">=":compOp / "GE":op / "\u2265":op;
 transient String greaterthan      = ">":op  / "GT":op / "\u003e":op;
 
 transient String NOT     = "NOT":op / "\u00ac":op;

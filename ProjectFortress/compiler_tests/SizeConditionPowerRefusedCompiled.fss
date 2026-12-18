@@ -1,0 +1,12 @@
+(* A size condition whose power is not computed at numerals, an exponent above 4096, is refused (constant.tex, section "Static Expressions"). *)
+component SizeConditionPowerRefusedCompiled
+export Executable
+
+object Big[\nat b\](x: ZZ32) where { 2^b > 0 } end
+
+run(): () = do
+  big = Big[\5000\](0)
+  println(big.x)
+end
+
+end

@@ -6,6 +6,7 @@ import static com.sun.fortress.exceptions.ProgramError.errorMsg;
 import com.sun.fortress.compiler.WellKnownNames;
 import com.sun.fortress.interpreter.Driver;
 import com.sun.fortress.interpreter.evaluator.Environment;
+import com.sun.fortress.interpreter.evaluator.EvalType;
 import com.sun.fortress.interpreter.evaluator.types.FType;
 import com.sun.fortress.interpreter.evaluator.types.FTypeRange;
 import com.sun.fortress.interpreter.evaluator.types.FTypeTop;
@@ -32,6 +33,7 @@ import com.sun.fortress.nodes.TupleType;
 import com.sun.fortress.nodes.WhereClause;
 import com.sun.fortress.nodes.WhereConstraint;
 import com.sun.fortress.nodes_util.NumeralNumbers;
+import com.sun.fortress.nodes_util.SizeConditions;
 import com.sun.fortress.nodes.FloatLiteralExpr;
 import com.sun.fortress.nodes.IntLiteralExpr;
 import com.sun.fortress.nodes.Param;
@@ -671,7 +673,7 @@ public final class Numerals {
     static SingleFcn numeralCoercion(FType target, FValue v) {
         Site s = ((Numeral) v).site();
         for (FGenericFunction g : Coercions.numeralCoercions(target, s.radixPoint)) {
-            if (!whereHolds(g.getFnDecl(), numbers(g.getFnDecl(), s))) continue;
+            if (!whereHolds(target, g.getFnDecl(), numbers(g.getFnDecl(), s))) continue;
             synchronized (s) {
                 if (!s.converted.containsKey(target)) {
                     FValue r = convert(target, s, g);
@@ -705,38 +707,23 @@ public final class Numerals {
         return m;
     }
 
-    private static BigInteger evalSize(IntExpr e, Map<String, BigInteger> vals) {
-        if (e instanceof IntBase) return ((IntBase) e).getIntVal().getIntVal();
-        if (e instanceof IntRef) return vals.get(((IntRef) e).getName().getText());
-        if (e instanceof IntBinaryOp) {
-            IntBinaryOp b = (IntBinaryOp) e;
-            BigInteger l = evalSize(b.getLeft(), vals), r = evalSize(b.getRight(), vals);
-            if (l == null || r == null) return null;
-            String op = b.getOp().getText();
-            if (op.equals("+")) return l.add(r);
-            if (op.equals("-")) return l.subtract(r);
-            if (op.equals("^")) return l.pow(r.intValue());
-            return l.multiply(r);
-        }
-        return null;
-    }
-
-    /** Whether each comparison of sizes in the coercion's where clause holds at the four numbers. */
-    private static boolean whereHolds(FnDecl fd, Map<String, BigInteger> vals) {
+    /**
+     * Whether each size condition of the coercion's where clause holds at the
+     * four numbers and at the sizes of the coercion's type, the target's
+     * (SizeConditions); a condition still open is passed over.
+     */
+    private static boolean whereHolds(FType target, FnDecl fd, final Map<String, BigInteger> numbers) {
         Option<WhereClause> w = fd.getHeader().getWhereClause();
-        if (w.isNone()) return true;
-        for (WhereConstraint c : w.unwrap().getConstraints()) {
-            if (!(c instanceof IntConstraint)) continue;
-            IntConstraint ic = (IntConstraint) c;
-            BigInteger l = evalSize(ic.getLeft(), vals), r = evalSize(ic.getRight(), vals);
-            if (l == null || r == null) continue;
-            int k = l.compareTo(r);
-            String op = ic.getOp().getText();
-            boolean ok = op.equals("<") ? k < 0 : op.equals("<=") ? k <= 0 : op.equals(">") ? k > 0
-                       : op.equals(">=") ? k >= 0 : op.equals("=") ? k == 0 : true;
-            if (!ok) return false;
-        }
-        return true;
+        if (!SizeConditions.hasConditions(w)) return true;
+        final Map<String, BigInteger> sizes = target.getWithin() == null ? null : EvalType.sizesOf(target.getWithin());
+        Map<String, BigInteger> vals = new java.util.AbstractMap<String, BigInteger>() {
+            @Override public BigInteger get(Object k) {
+                BigInteger v = numbers.get(k);
+                return v != null || sizes == null ? v : sizes.get(k);
+            }
+            @Override public java.util.Set<Map.Entry<String, BigInteger>> entrySet() { return numbers.entrySet(); }
+        };
+        return SizeConditions.firstFalse(w, vals) == null;
     }
 
     /**

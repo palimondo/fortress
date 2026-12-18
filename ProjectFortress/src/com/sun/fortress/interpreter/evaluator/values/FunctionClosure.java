@@ -26,6 +26,7 @@ import com.sun.fortress.interpreter.evaluator.types.FTypeArrow;
 import com.sun.fortress.interpreter.glue.NativeApp;
 import com.sun.fortress.nodes.*;
 import com.sun.fortress.nodes_util.NodeUtil;
+import com.sun.fortress.nodes_util.SizeConditions;
 import com.sun.fortress.useful.HasAt;
 import com.sun.fortress.useful.NI;
 import com.sun.fortress.useful.Useful;
@@ -186,6 +187,7 @@ public class FunctionClosure extends NonPrimitive implements Scope {
 
 
     public FValue applyInnerPossiblyGeneric(List<FValue> args) {
+        refuseUnmet();
         if (def instanceof NativeApp) {
             args = typecheckParams(args);
             try {
@@ -254,6 +256,21 @@ public class FunctionClosure extends NonPrimitive implements Scope {
         setFtype(FTypeArrow.make(getDomain(), returnType));
     }
 
+    /**
+     * The size condition of the declaration's where clause that is false at
+     * this instance, as it reads there; null where none is. A member whose
+     * condition fails is not formed: its declared types are not evaluated,
+     * and a call of it is refused.
+     */
+    protected String unmetCondition;
+
+    /** Refuses a call of a member whose size condition fails at this instance. */
+    protected void refuseUnmet() {
+        if (unmetCondition != null)
+            error(getDef(), errorMsg("Method ", NodeUtil.nameString(NodeUtil.getName(getDef())),
+                                     " is not applicable: its where clause requires ", unmetCondition, "."));
+    }
+
     public void finishInitializing() {
         // This needs to be done right with a generic.
         Applicable x = getDef();
@@ -261,6 +278,15 @@ public class FunctionClosure extends NonPrimitive implements Scope {
         Option<Type> rt = NodeUtil.getReturnType(x);
         Environment env = getEvalEnv(); // should need this for types,
         // below.
+        if (x instanceof FnDecl && SizeConditions.hasConditions(((FnDecl) x).getHeader().getWhereClause())) {
+            java.util.Map<String, java.math.BigInteger> vals = EvalType.sizesOf(env);
+            WhereConstraint c = SizeConditions.firstFalse(((FnDecl) x).getHeader().getWhereClause(), vals);
+            if (c != null) {
+                unmetCondition = SizeConditions.explain(c, vals);
+                setParamsAndReturnType(java.util.Collections.<Parameter>emptyList(), BottomType.ONLY);
+                return;
+            }
+        }
         FType ft = EvalType.getFTypeFromOption(rt, env, BottomType.ONLY);
         List<Parameter> fparams = EvalType.paramsToParameters(env, params);
 

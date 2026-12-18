@@ -1,0 +1,13 @@
+(* An object whose where clause holds a size condition loads, and is made at a size that meets it. *)
+component SizeConditionTypeLoadsWalk
+export Executable
+
+value object Small[\nat b\](bits: ZZ32) where { b < 5 }
+  width(): ZZ32 = 2^b
+end
+
+run(): () = do
+  assert(Small[\4\](0).width(), 16, "the object at b = 4 under b < 5")
+end
+
+end

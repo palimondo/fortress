@@ -22,6 +22,7 @@ import com.sun.fortress.nodes_util.{ExprFactory => EF}
 import com.sun.fortress.nodes_util.{NodeFactory => NF}
 import com.sun.fortress.nodes_util.{NodeUtil => NU}
 import com.sun.fortress.nodes_util.Span
+import com.sun.fortress.nodes_util.SizeConditions
 import com.sun.fortress.scala_src.nodes._
 import com.sun.fortress.scala_src.useful.Lists._
 import com.sun.fortress.scala_src.useful.Options._
@@ -212,10 +213,50 @@ trait Functionals { self: STypeChecker with Common =>
         checkApplicableWithoutInference(liftedArrow, preCandidate, args)
 
     // If applicable, then inject the lifted static args into the result.
+    // A declaration whose size condition is false at the call's static
+    // arguments, or open and stated by no hypothesis, is not applicable.
     candidateOrError.left.map { c =>
       AppCandidate(c.arrow, liftedSargs ++ c.sargs, c.args, c.overloading, c.fnl)
+    } match {
+      case Left(c) => unmetCondition(arrow, liftedArrow, liftedSargs, c.sargs.drop(liftedSargs.size)) match {
+        case Some(msg) => Right(UnmetConditionError(arrow, c.sargs.drop(liftedSargs.size), msg))
+        case None => Left(c)
+      }
+      case r => r
     }
   }
+
+  /**
+   * The first size condition of the arrow's declaration that the call does
+   * not meet, as its message: one false at the static arguments, or one that
+   * names a size still open and that no where clause around the call states
+   * alike (the design's decision 2). None where every condition is met.
+   */
+  def unmetCondition(arrow: ArrowType, liftedArrow: ArrowType,
+                     liftedSargs: List[StaticArg], sargs: List[StaticArg]): Option[String] =
+    getWhere(arrow) match {
+      case Some(SWhereClause(_, _, cs)) if cs.exists(SizeConditions.isCondition) =>
+        val vals = new java.util.HashMap[String, java.math.BigInteger]()
+        val exprs = new java.util.HashMap[String, IntExpr]()
+        def bind(ps: List[StaticParam], as: List[StaticArg]) = if (ps.size == as.size) {
+          SizeConditions.addBindings(vals, toJavaList(ps), toJavaList(as))
+          ps.zip(as).foreach { case (p, SIntArg(_, _, e)) => exprs.put(p.getName.getText, e); case _ => }
+        }
+        bind(getStaticParams(arrow).filter(_.isLifted), liftedSargs)
+        bind(getStaticParams(liftedArrow).filter(!_.isLifted), sargs)
+        cs.filter(SizeConditions.isCondition).flatMap { c =>
+          SizeConditions.decide(c, vals) match {
+            case java.lang.Boolean.TRUE => None
+            case java.lang.Boolean.FALSE => Some(SizeConditions.show(c, vals))
+            case _ if SizeConditions.isClosed(c, vals) => Some(SizeConditions.explain(c, vals))
+            case _ =>
+              val here = SizeConditions.substitute(c, exprs)
+              if (analyzer.env.conditions.exists(h => SizeConditions.alike(h, here))) None
+              else Some(SizeConditions.show(here, vals) + ", which nothing here states")
+          }
+        }.headOption
+      case _ => None
+    }
 
   /**
    * Check that the arrow type is applicable to these args with static argument

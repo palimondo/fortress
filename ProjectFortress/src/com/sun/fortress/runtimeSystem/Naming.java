@@ -77,17 +77,42 @@ public class Naming {
             return Naming.xlationSerializer.toBytes(data);
         }
         
+        /** The static parameters, without the size conditions. */
+        private List<Triple<String, String, Integer>> params() {
+            List<Triple<String, String, Integer>> all = data.getB();
+            List<Triple<String, String, Integer>> ps = null;
+            for (int i = 0; i < all.size(); i++) {
+                Triple<String, String, Integer> t = all.get(i);
+                if (XL_COND.equals(t.getA())) {
+                    if (ps == null) ps = new ArrayList<Triple<String, String, Integer>>(all.subList(0, i));
+                } else if (ps != null) ps.add(t);
+            }
+            return ps == null ? all : ps;
+        }
+
+        /** The size conditions of the trait's or object's where clause, each spelled in postfix. */
+        public List<String> sizeConditions() {
+            List<String> cs = new ArrayList<String>();
+            for (Triple<String, String, Integer> t : data.getB())
+                if (XL_COND.equals(t.getA())) cs.add(t.getB());
+            return cs;
+        }
+
+        public void addSizeCondition(String spelled) {
+            data.getB().add(new Triple<String, String, Integer>(XL_COND, spelled, 0));
+        }
+
         public List<String> staticParameterNames() {
             List<String> xl =
                 new ProjectedList<Triple<String, String, Integer>, String>(
-                        data.getB(),
+                        params(),
                         new Triple.GetB<String, String, Integer>());
             return xl;
         }
         public List<String> staticParameterKinds() {
             List<String> xl =
                 new ProjectedList<Triple<String, String, Integer>, String>(
-                        data.getB(),
+                        params(),
                         new Triple.GetA<String, String, Integer>());
             return xl;
         }
@@ -103,14 +128,14 @@ public class Naming {
         public List<Boolean> isOprKind() {
             List<String> xl =
                 new ProjectedList<Triple<String, String, Integer>, String>(
-                        data.getB(),
+                        params(),
                         new Triple.GetA<String, String, Integer>());
             return Useful.applyToAll(xl, isOpr);
         }
         public List<Pair<String,String>> staticParameterKindNamePairs() {
             List<Pair<String,String>> xl =
                 new ProjectedList<Triple<String, String, Integer>, Pair<String,String>>(
-                        data.getB(),
+                        params(),
                         new Triple.GetAB<String, String, Integer>());
             return xl;
         }
@@ -213,6 +238,10 @@ public class Naming {
 
     public final static String XL_BOOL = "bool";
     public final static String XL_INTNAT = "intnat";
+    /** A nat static parameter's kind, which the class loader tells from an int's. */
+    public final static String XL_NAT = "nat";
+    /** A size condition of a trait's or object's where clause, spelled in postfix. */
+    public final static String XL_COND = "cond";
     public final static String XL_OPR = "opr";
     public final static String XL_TYPE = "type";
     public final static String XL_UNIT = "unit";
@@ -1248,6 +1277,86 @@ public class Naming {
             if (r.signum() == 0) return java.math.BigInteger.ONE;
             if (l.abs().compareTo(java.math.BigInteger.ONE) <= 0) return l.pow(r.testBit(0) ? 1 : 2);
             if (r.compareTo(java.math.BigInteger.valueOf(4096)) <= 0) return l.pow(r.intValue());
+        }
+        return null;
+    }
+
+    /**
+     * The value of a size condition's comparison of two numbers, the
+     * comparison as the parser writes it ("<", "<=", ">", ">=", "=");
+     * null for another operator.
+     */
+    public static Boolean sizeCompare(String op, java.math.BigInteger l, java.math.BigInteger r) {
+        int k = l.compareTo(r);
+        if (op.equals("<")) return k < 0;
+        if (op.equals("<=")) return k <= 0;
+        if (op.equals(">")) return k > 0;
+        if (op.equals(">=")) return k >= 0;
+        if (op.equals("=")) return k == 0;
+        return null;
+    }
+
+    private static final java.math.BigInteger NN32_MAX = java.math.BigInteger.valueOf(4294967295L);
+
+    /**
+     * Why a generic's instance at these static arguments is not made: a size
+     * outside its parameter's kind (a nat below 0 or above NN32, an int
+     * outside ZZ32), or a size condition of the generic's where clause that
+     * is false, or not computed, at its sizes; null where none applies. A
+     * size that is not a numeral here is passed over.
+     */
+    public static String refusedInstance(String stem, XlationData xl, List<String> sargs) {
+        List<String> kinds = xl.staticParameterKinds();
+        List<String> names = xl.staticParameterNames();
+        Map<String, String> sizes = new java.util.HashMap<String, String>();
+        for (int i = 0; i < kinds.size() && i < sargs.size(); i++) {
+            String k = kinds.get(i), a = sargs.get(i);
+            if (!(XL_NAT.equals(k) || XL_INTNAT.equals(k)) || !isSizeNumeral(a)) continue;
+            java.math.BigInteger v = new java.math.BigInteger(a);
+            sizes.put(names.get(i), a);
+            if (XL_NAT.equals(k) && (v.signum() < 0 || v.compareTo(NN32_MAX) > 0))
+                return stem + ": the static argument " + a + " is out of range for a nat parameter, whose values are those of NN32, 0 to 4294967295.";
+            if (XL_INTNAT.equals(k) && v.bitLength() > 31)
+                return stem + ": the static argument " + a + " is out of range for an int parameter, whose values are those of ZZ32, -2147483648 to 2147483647.";
+        }
+        for (String c : xl.sizeConditions()) {
+            String[] ts = c.split(ENTER, -1);
+            ArrayList<java.math.BigInteger> stack = new ArrayList<java.math.BigInteger>();
+            StringBuilder shown = new StringBuilder();
+            boolean open = false, uncomputed = false;
+            Boolean holds = null;
+            ArrayList<String> shownStack = new ArrayList<String>();
+            for (int i = 0; i < ts.length; i++) {
+                String t = ts[i];
+                boolean cmp = i == ts.length - 1 && sizeCompare(t, java.math.BigInteger.ZERO, java.math.BigInteger.ZERO) != null;
+                boolean op = !cmp && i > 0 && (t.equals("+") || t.equals("-") || t.equals(" ") || t.equals("^"));
+                if ((cmp || op) && stack.size() >= 2) {
+                    java.math.BigInteger r = stack.remove(stack.size() - 1), l = stack.remove(stack.size() - 1);
+                    String rs = shownStack.remove(shownStack.size() - 1), ls = shownStack.remove(shownStack.size() - 1);
+                    if (cmp) {
+                        shownStack.add(ls + " " + t + " " + rs);
+                        if (l == null || r == null) { stack.add(null); continue; }
+                        holds = sizeCompare(t, l, r);
+                        stack.add(null);
+                    } else {
+                        shownStack.add("(" + ls + (t.equals(" ") ? " " : t.equals("^") ? "^" : " " + t + " ") + rs + ")");
+                        java.math.BigInteger v = l == null || r == null ? null : sizeOp(t, l, r);
+                        if (v == null && l != null && r != null) uncomputed = true;
+                        stack.add(v);
+                    }
+                } else {
+                    String s = isSizeNumeral(t) ? t : sizes.get(t);
+                    if (s == null) open = true;
+                    stack.add(s == null ? null : new java.math.BigInteger(s));
+                    shownStack.add(s == null ? t : s);
+                }
+            }
+            if (open) continue;
+            if (uncomputed || Boolean.FALSE.equals(holds)) {
+                String w = shownStack.isEmpty() ? c : shownStack.get(shownStack.size() - 1);
+                if (w.startsWith("(") && w.endsWith(")")) w = w.substring(1, w.length() - 1);
+                return stem + " does not meet the where clause of its type: " + w + (uncomputed ? ", which is not computed." : ".");
+            }
         }
         return null;
     }

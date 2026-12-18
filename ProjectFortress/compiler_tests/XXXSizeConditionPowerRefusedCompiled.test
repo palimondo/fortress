@@ -1,0 +1,3 @@
+tests=SizeConditionPowerRefusedCompiled
+compile
+compile_err_contains=which is not computed.

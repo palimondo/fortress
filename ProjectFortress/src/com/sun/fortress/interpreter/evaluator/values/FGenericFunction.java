@@ -110,6 +110,9 @@ public class FGenericFunction extends GenericFunctionOrConstructor
             List<StaticParam> params = getStaticParams();
             EvalType.bindGenericParameters(params, args, clenv, location, fndef);
             checkWhere(getWhere(), params, args, clenv, location);
+            EvalType.checkConditions(getWhere(), clenv, location,
+                                     "Function " + NodeUtil.nameString(fndef.getHeader().getName()) +
+                                     " is not applicable: its where clause requires ");
 
             return newClosure(clenv, args);
         }

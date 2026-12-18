@@ -1,0 +1,18 @@
+(* The class loader refuses a class whose size, computed at instantiation, breaks its type's own condition: Small[\k + 1\] at k = 4 under b < 5. *)
+component SizeLoaderConditionCompiled
+export Executable
+
+value object Small[\nat b\](bits: ZZ32) where { b < 5 }
+  width(): ZZ32 = 2^b
+end
+
+grow[\nat k\](): Any = Small[\k + 1\](0)
+
+run(): () = do
+  g = grow[\3\]()
+  println("REACHED")
+  h = grow[\4\]()
+  println("PASS: the class at b = 5 under b < 5 was made")
+end
+
+end

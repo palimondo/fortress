@@ -101,6 +101,9 @@ import com.sun.fortress.useful.Triple;
 import com.sun.fortress.useful.Useful;
 
 import edu.rice.cs.plt.tuple.Option;
+import com.sun.fortress.nodes.IntConstraint;
+import com.sun.fortress.nodes.WhereClause;
+import com.sun.fortress.nodes.WhereConstraint;
 
 public class NamingCzar {
     private NamingCzar() { super(); }
@@ -2043,8 +2046,9 @@ public class NamingCzar {
 
         @Override
         public Triple<String,String,Integer> forKindNat(KindNat that) {
-            // nats and ints go with same encoding; no distinction in args
-            return p(Naming.XL_INTNAT);
+            // nats and ints go with the same encoding in arguments; a
+            // parameter's kind tells them apart, for the class loader
+            return p(Naming.XL_NAT);
         }
 
         @Override
@@ -2176,6 +2180,22 @@ public class NamingCzar {
             ) {
         return genericDecoration(null, sparams, xldata, ifMissing);
     }
+    /**
+     * Adds to xldata the size conditions of a trait's or object's where clause,
+     * each comparison spelled in postfix as a size is, its operator last, so that
+     * the class loader decides them where it makes an instance.
+     */
+    public static void addSizeConditions(Naming.XlationData xldata, Option<WhereClause> where) {
+        if (xldata == null || where == null || where.isNone()) return;
+        NodeAbstractVisitor<Triple<String,String,Integer>> t = spkTagger(null);
+        for (WhereConstraint c : where.unwrap().getConstraints()) {
+            if (!(c instanceof IntConstraint)) continue;
+            IntConstraint ic = (IntConstraint) c;
+            xldata.addSizeCondition(ic.getLeft().accept(t).getB() + Naming.ENTER +
+                                    ic.getRight().accept(t).getB() + Naming.ENTER + ic.getOp().getText());
+        }
+    }
+
     /**
      * generates string representing the genericity based on the list of static type parameters
      * adds information to xldata if non-null

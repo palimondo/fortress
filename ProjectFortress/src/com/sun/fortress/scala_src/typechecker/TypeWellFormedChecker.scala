@@ -21,6 +21,7 @@ import com.sun.fortress.exceptions.StaticError
 import com.sun.fortress.exceptions.TypeError
 import com.sun.fortress.nodes._
 import com.sun.fortress.nodes_util.NodeUtil
+import com.sun.fortress.nodes_util.SizeConditions
 import com.sun.fortress.nodes_util.SourceLoc
 import com.sun.fortress.nodes_util.Span
 import com.sun.fortress.scala_src.nodes._
@@ -404,6 +405,14 @@ class TypeWellFormedChecker(compilation_unit: CompilationUnitIndex,
                 }
               }
             case _ =>
+          }
+          // Its own size conditions hold at its static arguments where they
+          // are numerals; one still open is decided where the type is made.
+          val vals = SizeConditions.bindings(sparams, toJavaList(sargs))
+          SizeConditions.firstFalse(NodeUtil.getWhereClause(si.ast), vals) match {
+            case null =>
+            case c => error("Ill-formed type: " + t + "\n    " + t + " does not meet the where clause of " +
+                            name.getText + ": " + SizeConditions.explain(c, vals) + ".", t)
           }
         } else error("Ill-formed type: " + t +
             "\n    The numbers of the static parameters and " +

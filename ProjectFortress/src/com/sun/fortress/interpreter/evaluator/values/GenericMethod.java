@@ -73,6 +73,9 @@ public class GenericMethod extends MethodClosure
             // of the trait.
             List<StaticParam> params = NodeUtil.getStaticParams(getDef());
             EvalType.bindGenericParameters(params, args, clenv, location, getDef());
+            EvalType.checkConditions(getDef().getHeader().getWhereClause(), clenv, location,
+                                     "Method " + NodeUtil.nameString(getDef().getHeader().getName()) +
+                                     " is not applicable: its where clause requires ");
             clenv.bless();
             return newClosure(clenv, args);
         }
