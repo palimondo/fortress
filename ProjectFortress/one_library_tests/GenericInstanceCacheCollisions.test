@@ -1,0 +1,5 @@
+# Two calls whose keys meet in a cache of generic instances, a generic method's hash of its static arguments' text and a dispatch method's generic arm's sum of their serial numbers, compiled under the one library's selection, each run their own instance.
+tests=GenericInstanceCacheCollisions
+link
+run
+run_out_contains=PASS
