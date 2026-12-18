@@ -1,0 +1,10 @@
+(* A size condition in an object's where clause, which parses (b < 5): walk stops at load; the compiled path runs it. *)
+component SizeCondTypeWalk
+export Executable
+
+object W[\nat b\](x: ZZ32) where { b < 5 }
+end
+
+run(): () = println(W[\3\](1).x)
+
+end

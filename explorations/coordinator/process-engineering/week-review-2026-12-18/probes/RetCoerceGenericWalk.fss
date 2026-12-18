@@ -1,0 +1,24 @@
+(* A generic function whose body's value coerces to its declared return type, a type that names the function's static parameter: the compiled path coerces it; walk does not. The same coercion bound to a variable first, and at a return type with no static parameter, for comparison. *)
+component RetCoerceGenericWalk
+export Executable
+
+object Octet(v: ZZ32) end
+
+object Word[\nat b\](bits: ZZ32)
+  coerce(o: Octet) = Word[\b\](o.v)
+end
+
+widenBound[\nat k\](o: Octet): Word[\k\] = do
+  w: Word[\k\] = o
+  w
+end
+widen8(o: Octet): Word[\3\] = o
+widen[\nat k\](o: Octet): Word[\k\] = o
+
+run(): () = do
+  println(widenBound[\3\](Octet(5)).bits)
+  println(widen8(Octet(6)).bits)
+  println(widen[\3\](Octet(7)).bits)
+end
+
+end

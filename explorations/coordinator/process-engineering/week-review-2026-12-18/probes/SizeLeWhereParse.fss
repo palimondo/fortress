@@ -1,0 +1,10 @@
+(* The ASCII <= of a where clause's size condition: Specification/basic/types-vals-vars.tex and the binary chapter write b <= maxBinaryWordBitLog; the probe of explorations/compile-ladder/plan-43/probes/size-conditions/ found that it does not parse, where LE does. *)
+component SizeLeWhereParse
+export Executable
+
+object W[\nat b\](x: ZZ32) where { b <= 4 }
+end
+
+run(): () = println(W[\3\](1).x)
+
+end

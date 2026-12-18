@@ -1,0 +1,14 @@
+(* An object made at a size where a member's declared type would be ill-formed, the member itself conditioned on b > 0: walk forms the member's type W[\b-1\] as it makes W[\0\] and stops; the compiled path makes the object. *)
+component SizeMemberTypeWalk
+export Executable
+
+object W[\nat b\](x: ZZ32)
+  low(): W[\b-1\] where { b > 0 } = W[\b-1\](x)
+end
+
+run(): () = do
+  w = W[\0\](1)
+  println(w.x)
+end
+
+end

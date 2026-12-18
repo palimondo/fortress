@@ -1,0 +1,24 @@
+(* A setter assignment on an object receiver takes the setter that applies to its right-hand side: the object's own setter v(d: Dog) and the setter v(a: Animal) that it inherits from B; o.v := Cat applies only B's (traits.tex, "Method Declarations"; overloading.tex, "Overloading Resolution"). From SetterTwoBoundsOneApplies of explorations/compile-ladder/plan-42/probes/getter-method-checking/prototype.patch, its object-receiver line alone. *)
+component SetterObjectInherited
+export Executable
+
+trait Animal end
+object Dog extends Animal end
+object Cat extends Animal end
+
+trait B
+  getter v(): Animal = Cat
+  setter v(a: Animal): () = println("B animal")
+end
+object Both() extends B
+  getter v(): Dog = Dog
+  setter v(d: Dog): () = println("Both dog")
+end
+
+run(): () = do
+  o = Both()
+  o.v := Cat
+  o.v := Dog
+end
+
+end
