@@ -1,0 +1,13 @@
+component RunTypeCondition
+export Executable
+
+(* A constructor call at a size that breaks its type's own condition, in run's body. *)
+value object L[\nat b\](p: ZZ32) where { b <= 6 }
+end
+
+run(): () = do
+  w7 = L[\7\](0)
+  println(w7.p)
+end
+
+end
