@@ -310,6 +310,145 @@ These are decisions not taken.
 2. **May the frames model load classes?** Ways: (i) F1477a's, which loads as ASM does (a second copy of library classes in the system loader at run, the bootstrap stubs at compile); (ii) the registry of (b), which loads nothing, at the cost of section 4.3 (a second pass, cycles, 31 more stamped classes in the stress program); (iii) (i) now and (ii) when the loader pass or another step needs it. Evidence: sections 3.6, 4.
 3. **The byte oracle on the one library.** Ways: fix section 7's defect before F1477a; or exclude the four classes in F1477a's check. Evidence: section 7.
 
+## The patch, finished
+
+Climb batch 42's rung F (its section "F. Stack-map frames without the fall-back", `explorations/coordinator/CLIMB-BATCH-42.md`) applies `rung-f.patch`, beside this report, to the batch's base `059a990bb5` and lands it. This section is what the patch holds, its tests, what ran on its last code state, and what it leaves to the rung. It was finished in the scratch worktree `/home/user/fortress-rungf`, seeded detached from the base build `/home/user/fortress-base42` at `059a990bb5` (`seed-worktree.sh ... - 059a990bb5`, 5 s), and removed after. Java paths without a prefix are under `ProjectFortress/src/com/sun/fortress/`. The machine: 4 CPUs, Intel(R) Xeon(R) Processor @ 2.10GHz, family 6 model 207, boot 2026-12-18T10:00Z, JDK 25.0.5.1; another agent's builds and runs (`/home/user/fortress-wordprobe`) shared it from 12:45 UTC, so no time below is a timing.
+
+### What it holds
+
+`git apply --check rung-f.patch` on `059a990bb5` passes; `git diff --numstat 059a990bb5` of the finished tree:
+
+| file | added | removed | what |
+|---|---|---|---|
+| `compiler/codegen/ManglingClassWriter.java` | 248 | 17 | the frames fix and the registry; ASM's loading removed (code +186 −5, comments +43 −11, blank +19 −1) |
+| `compiler/codegen/CodeGenClassWriter.java` | 32 | 2 | a jar's files held until it closes, each class's frames computed again then |
+| `compiler/codegen/CodeGen.java` | 18 | 9 | way (ii) of the numeral places, `raise-69/raise-69-ii.patch`'s `CodeGen.java` hunks unchanged (code +8 −4) |
+| `runtimeSystem/InstantiatingClassloader.java` | 3 | 3 | `JVM_BYTECODE_VERSION` to `Opcodes.V25` (69); `topLevelName` and `genericTemplateName(String, char, char, ArrayList)` made `public static` for the registry |
+| `compiler/codegen/StackMapJoinJUTest.java` (new) | 161 | 0 | the two tests |
+| total | 462 | 31 | |
+
+The three steps of the section, in the code:
+
+1. **The frames fix** (R-1477; F-536). `ManglingClassWriter.visit` hands the class under construction, its mangled name, access, superclass and interfaces, to its `FortressClassWriter` (`noteThis`), and `getCommonSuperClass` reads that class from there: it is the registry's first source.
+2. **The no-load registry** (P-200; F-537). `FortressClassWriter.getCommonSuperClass` answers every join by ASM's rule over class headers and loads no class; ASM's own answer, `super.getCommonSuperClass`, which loaded both classes, and its fall-back to `java/lang/Object` on a failed load, are gone. A header comes from the first of: the class under construction; `WRITTEN`, every class that a writer of the JVM has begun, filled at each `visit`, the code generator's writers and the class loader's alike; the class's file, read with `ClassReader` from the jar being written (`PENDING`), the bytecode cache's jar of its component (`ProjectProperties.fileName(BYTECODE_CACHE_DIR, top, "jar")`, as the linker names it), or the class path; and for a name that the loader stamps from a template, the template's header put through the loader's own `Instantiater` with the code skipped, as `readAndExpandGenericThing` stamps it, without defining it. A name that none holds answers `java/lang/Object`; where one of the two is an interface, the answer is the other if it lies below it, else `java/lang/Object`, which the type-checking verifier takes wherever an interface is wanted. At compile, `CodeGenClassWriter` holds each class and translation file of a component's jar from the class's end until the root writer closes the jar, then writes them in their order, each class read back and its frames computed again by a fresh writer (`recomputeFrames`), once every class of the component is in `WRITTEN`.
+3. **The raise** (P-199; F-539, F-540). `JVM_BYTECODE_VERSION = Opcodes.V25`, the one constant that the code generator and the loader write; each numeral place keeps its `static final` field, written in `<clinit>` alone, its value made into a private field `numeral$early$k` by the place's method (way (ii), `raise-69/REPORT.md`, section 7).
+
+The probe's switches (`FORTRESS_CSC_MODE`, `FORTRESS_CLASSFILE_VERSION`), its logs (`FORTRESS_CSC_LOG`, `MainWrapper`'s `FORTRESS_VERIFY_LOG`) and its modes `old` and `current` are not in the patch: it was written on the base, from `a-current-class.patch`, `probe-switches.patch`'s mode `registry` and `raise-69-ii.patch`, so nothing of them entered. The one path that the change leaves without a caller, ASM's loading answer with its fall-back, is deleted; no other method, class or field of the base loses its last caller (read in the diff: the patch removes no other call).
+
+### The tests, written first
+
+One JUnit class of the misc track, `compiler/codegen/StackMapJoinJUTest.java`, two cases, each writing classes at version 69 itself, defining them in a fresh class loader and calling them:
+
+- `testJoinWithClassUnderConstruction`: a class that extends the run-time class `FZZ32`, as `ZZ32`'s does, returns `flag ? this : other` at `FZZ32`. The wrong outcome it catches: a frame that records `java/lang/Object` at a join with the class under construction, a `VerifyError` at 69 (R-1477). Nothing that runs catches it: at version 50 the verifier's fall-back hides it, and the suites reach such a frame only through a class that a compile happens to write so.
+- `testJoinOfClassesWrittenLaterInTheJar`: a component's class, written through `CodeGenClassWriter` into a jar, returns `flag ? left : right` at `Base`, where `Left` and `Right` extend `Base` and all three are classes of the same jar begun after that method's frames are first computed, as a component's nested classes are. The wrong outcome it catches: a frame that records `java/lang/Object` at a join of two classes that the compile wrote but cannot load, a `VerifyError` at 69 where the value is used at their common superclass. Nothing that runs catches it: ASM's loading answers `Object` for every class of the component being compiled (F-536's limits), and the tracks pass at 69 with it (F-539), so no suite reaches such a join where its type matters. It fails without the registry and without the jar's second pass alike.
+
+No test is put in for the raise or way (ii): a numeral place's field written outside `<clinit>` kills every compiled program at 69 (F-539: 768 compiled tests, all 72 atomic runs, all 3 microGPT checks), so the compiled tracks catch it; R-1531 closes with `none` and that note.
+
+Red on the base, through the unit-test harness, before any change of code (the tree: the base and the test only):
+
+    $ echo "Expected failure: StackMapJoinJUTest on the base's code: both tests red (Failures: 2), each 'fails verification: ... Bad return type', since the frame at the join records java/lang/Object"
+    $ ant testOnly -DtestPattern=StackMapJoinJUTest
+        [junit] Tests run: 2, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 0.099 sec
+        [junit] the class that joins itself with its superclass fails verification: Bad return type
+        [junit]     stackmapjoin/Num.pick(Lcom/sun/fortress/compiler/runtimeValues/FZZ32;Z)Lcom/sun/fortress/compiler/runtimeValues/FZZ32; @9: areturn
+        [junit]     Type 'java/lang/Object' (current frame, stack[0]) is not assignable to 'com/sun/fortress/compiler/runtimeValues/FZZ32' (from method signature)
+        [junit] the class that joins two classes below a third fails verification: Bad return type
+    BUILD FAILED
+
+The first run on the patch showed the first case calling `FZZ32.make`, which needs the library's `ZZ32` class (`Error: No class fortress.CompilerBuiltin$ZZ32 for the type ZZ32`), after the point where the base fails; its second value is now a second instance of its own class. The corrected test was run red again on the base build's own classes, compiled against them into the scratch tree's `tmp/` (`javac -cp $(bin/fortress_classpath of the base build)`), with a private caches folder:
+
+    $ echo "Expected failure: StackMapJoinJUTest on the base's code (the base build's classes): 'Tests run: 2,  Failures: 2', each 'fails verification: Bad return type'"
+    $ java -Dfortress.caches=<scratch>/tmp/oldjut/caches -cp "<scratch>/tmp/oldjut/classes:<base build's class path>" junit.textui.TestRunner com.sun.fortress.compiler.codegen.StackMapJoinJUTest
+    There were 2 failures:
+    1) testJoinWithClassUnderConstruction(...)junit.framework.AssertionFailedError: the class that joins itself with its superclass fails verification: Bad return type
+        stack: { 'java/lang/Object' }
+    2) testJoinOfClassesWrittenLaterInTheJar(...)junit.framework.AssertionFailedError: the class that joins two classes below a third fails verification: Bad return type
+
+Green on the patch:
+
+    $ ant testOnly -DtestPattern=StackMapJoinJUTest
+        [junit] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.118 sec
+    BUILD SUCCESSFUL
+
+and again in the misc track below (514 tests, 512 before).
+
+### What ran on the last code state
+
+The code state is `rung-f.patch` as committed; each run below is after its last change. Each JVM of every run below, compiles, run steps and ant's own alike, wrote the verifier's log (`_JAVA_OPTIONS` extended by `-Xlog:verification=info:file=<dir>/v-%p.log:none`, the raise probe's command).
+
+    $ ant testFast                                   BUILD SUCCESSFUL, Total time: 14 minutes 35 seconds
+      compiler 2,119 tests, 0 failures; othercompiler 263, 0; library 86, 0; onelibrary 243, 0; misc 514, 0
+      VerifyError lines: compiler 7, onelibrary 1, all in expected failures (the five XXX tests and R-1166's of raise-69/REPORT.md, section 5); IllegalAccessError lines: 0
+    the gate's atomic runs (gate.md's loop)          72 of 72 "PASS" (24 programs, 3 runs each, 4 threads)
+    mg-compiled.sh tmp/mg/run rungf                  all 3: passed=3 of 3; VERDICT: 7 PASS, 0 FAIL of 7 -- ALL PASS (each)
+      (the one library's jars: the copy of the onelibrary track's test-caches/fast-onelibrary)
+    suite-compiled/run.sh <list> 059a990bb5 ...      LISTED 408  PASS 408  FAIL 0  LEAVES 0  GONE 0;  CANDIDATES 0  JOINS 0;  EXIT=0
+    "Fail over" lines in the verifier's logs          0 in 1,787 JVMs' logs (library order 5, two smoke tests 4, testFast 855, atomic runs 96, microGPT 12, step 7 815); the atomic runs' logs alone hold 59,018 classes checked by the type-checking verifier, and the older verifier's "with old format" only for classes of `edu.rice.cs`, `org.objectweb.asm` and `xtc`, below version 50
+
+Not run: `testSystem` and `testSpecData`, which the section leaves out: walk writes no class of the compiled path. The class-file versions written: the one library's fourteen jars, 2,196 classes, all `(69, 0)`, 680 with a StackMapTable; the prelude's five jars, 476 classes, all `(69, 0)` (`versions.py`'s count).
+
+**Two cold compiles compared, jar by jar** (the section's step 3, done here, so the rung need not): the onelibrary track's compile of the fourteen (`OneLibraryComponents.test`, first in its JVM, into `test-caches/fast-onelibrary`) against step 7's (its one-library side, into its own private caches folder), and the library order's prelude (five compiles into the tree's emptied caches) against step 7's prelude side, each by `jarcmp_norm.py` with no path to replace (the base writes `SourceFile` without folders):
+
+    $ python3 -I jarcmp_norm.py <onelibrary track's 14 jars> <step 7's 14 jars> x x
+    TOTAL common jars 14, entries 3321, classes 2196, entries differing 0, jars differing 0
+    $ python3 -I jarcmp_norm.py <library order's 5 jars> <step 7's prelude 5 jars> x x
+    TOTAL common jars 5, entries 583, classes 476, entries differing 0, jars differing 0
+
+**A warm compile beside a cold one, not this rung's.** The registry reads a later component's jar where the bytecode cache holds one (F-537's 15 forward references of the cold order), so a component compiled with the later jars present may get other frames than in the cold order. `FortressBuiltin` was compiled again alone, with the other thirteen jars of the onelibrary track's compile present and its own jar and analyzed entry removed, and compared with its cold jar: 8 of 49 classes differ (`$Boolean`, `$Char`, `$NN32`, `$RR32`, `$Object$DefaultTraitMethods`, the component class, a closure and a `coerce_RR32` instance). The base build does the same, its own cold `caches-one` jar against the same warm recompile through `old-fortress.sh`: the same 8 classes differ, and `javap` shows the numeral places numbered otherwise (`numeral%coercion%8` and on), not only frames. So the difference is the base's, and this comparison cannot isolate the registry's part (Defects, below).
+
+### The drift check's places
+
+- One place answers a join: `FortressClassWriter.getCommonSuperClass` in `ManglingClassWriter.java`, which loads no class. Every writer of the compiled path that computes frames reaches it: the code generator's `CodeGenClassWriter`s (`CodeGen.java`, `compiler/OverloadSet.java:2426`), the native wrappers' (`compiler/nativeInterface/FortressTransformer.java:43`) and the loader's twelve `ManglingClassWriter`s. Two other writers compute frames with ASM's loading answer, both code that no run reaches: the bytecode optimizer's `compiler/asmbytecodeoptimizer/ByteCodeVisitor.java:68`, which nothing in the compiler calls, and `compiler/environments/TopLevelEnvGen.java:131`, whose phase `ENVGEN` is in no phase order (read in source).
+- It chooses no value's representation, no store's layout and no mangled name: it reads the names that the writers give.
+- The stamped names' headers are the loader's own rewrite (`Instantiater`), with the loader's own template name (`genericTemplateName`) and component name (`topLevelName`), shared, not copied. The probe's fixed shapes for the loader's arrow, tuple and union classes are left out (Decisions).
+- The version is one constant, `JVM_BYTECODE_VERSION`, read by `CodeGen.java` and the loader alone (grep). Beside it, and not this rung's (the section; the clean-up pile's N2): walk's `interpreter/env/ClosureMaker.java:105` and `TopLevelEnvGen.java:133` at `V1_5`, and the native wrappers, at 69 already (F-525).
+
+### Open rows that cite the patch's files (P-180)
+
+`ledger.py find --open --all --cites` for each file: R-1477 (`ManglingClassWriter.java`), which the gather closes with `StackMapJoinJUTest`; R-1531 (`CodeGen.java:9820-9847`), closed with `none` (above). Each other stays, since the patch does not reach its case: R-1494 and R-1244 (`CodeGenClassWriter.java`: a getter beside a method, and a twice-held method of a template's instance; the patch changes when a jar's files are written, not which methods a class holds); R-559, R-339 and R-1483 (`InstantiatingClassloader.java`: an intersection's serialized data, the void type's instances, and the component scan's ASM at version 72, which 69 does not reach); R-1493 (`CodeGen.java:724`, the entry point).
+
+### What the rung still owes
+
+- Step 1, the apply and `git diff --stat`, and step 2, the build once for the skeptic's programs; then cite this section for every run above, which is the rung's tree's code state.
+- Step 3's two cold compiles: done above, 0 differing class files; nothing left.
+- The record's sentences (the section's "For the landing"), quoted in `record.md`:
+  - F-521, "The compiled path writes its class files at class-file version 50 with stack-map tables, and seven of the one library's number classes load only through the verifier fallback that the JVM allows at version 50 alone": true with "at class-file version 69, with frames that a registry computes without loading a class, and no class falls back".
+  - F-536, "It is R-1477's repair, measured and not landed" and "today's resolver answers a join by loading": landed, inside the registry, which loads nothing.
+  - F-537, "A scratch prototype, not landed; it is needed only by a writer that must load nothing": landed as the compiled path's only answer, without the probe's fixed shapes.
+  - F-539, "once the numeral places' fields are not `final`", and F-540, "So a raise to 53 or above takes `ACC_FINAL` off each field that a method other than `<clinit>` fills": with way (ii) the fields stay `final`, written in `<clinit>` alone.
+  - F-354's stamped counts (918 against 887 for `CC64MandelbrotStored`): not measured here; the CC64 programs were not run.
+- For the skill writer: `.claude/skills/fortress-repo/references/compiler.md`, the passage that begins "The class loader rewrites a template's bytes with ASM": "Every class file is version 50", "Seven of the one library's number classes have wrong frames (F-521, ledger R-1477). They load only through the verifier fall-back.", "The JVM falls back only at version 50." and "Raise the version only in the change that fixes those frames, and then to 69 ... Before the raise, run that check and see that no class fails over." are false once the rung lands: every class is version 69, its frames from the registry.
+
+### Defects
+
+- **Drafted, not added: `FortressBuiltin` compiled alone with the one library's other jars present differs from its compile in `OneLibraryComponents.test`'s cold order in 8 classes, on the base's code too.** Measured above. Draft row:
+
+      | ? | the one library's `FortressBuiltin`, compiled alone with the other thirteen components' jars and analyzed entries present, writes 8 of its 49 classes otherwise than its compile in `OneLibraryComponents.test`'s cold order (the numeral places numbered otherwise among them) | NEGATIVE-VERIFIED | implementation gap (codegen) | silent | none | rung F's finish-up | siblings: 1484. At 059a990bb5, the base build's `caches-one` jar against `old-fortress.sh <base> <copy of caches-one without the component's jar and .tfs> compile LibraryBuiltin/FortressBuiltin.fss` with `FORTRESS_LIBRARY=one`: `jarcmp_norm.py` 8 differ, `$Boolean`, `$Char`, `$NN32`, `$RR32`, `$Object$DefaultTraitMethods`, the component class, a closure, a `coerce_RR32` instance; the same 8 with rung F's patch. Detail: `explorations/perf-probes/frames-probe/REPORT.md`, "The patch, finished". |
+
+- R-1477 and R-1531: repaired by the patch, closed at the gather.
+
+### Decisions
+
+- **The patch written on the base, not `probe-switches.patch` cut down.** The probe's modes, switches and logs never entered, so the only thing to delete was ASM's loading answer. The alternative, deleting them from the probe's patch, ends at the same code with more to check.
+- **The probe's fixed shapes left out** (its `stampedHeader` rules for `Arrow`, `Tuple`, `AnyTuple`, `Union`, `AnyConcreteTuple`, `ConcreteTuple`). They restate the headers that the loader's `instantiate...` methods write, a second place deciding a rewrite of the loader (the drift check). The loader puts each such class in `WRITTEN` when it writes it, so only a join with one not yet written answers `Object`, as today's loading does for every stamped name; the tracks, atomic runs, step 7 and microGPT pass so. Alternatives: keep them (F-537 counted 19 of 4,889 run queries answered by them); or move the headers into one method of the loader that both use, which edits six of its `instantiate` methods. How many queries this leaves to `Object` was not counted: the patch has no log.
+- **The registry's caches scoped.** The probe kept every class file that the code generator wrote for the JVM's whole life (`BYTES`); here `PENDING` holds only the jar being written, emptied as it closes and when a new root writer starts (a compile that stopped before closing its jar). A jar of the bytecode cache stays open while its file's time and length are unchanged, and is opened again, with the headers read before dropped, when they change, as in a JVM that compiles many programs. The probe's two readers of class files (`headerFromBytes`, `rawBytes`) are one (`classFile`).
+- **The loader's two name rules shared, not copied**: `topLevelName` and `genericTemplateName` made `public static` (one word each); the probe had a copy of the first and re-derived the second. Neither is rung Z's `readAndExpandGenericThing`.
+- **The jar's order kept**: a generic class's translation file is held with the classes and written after its class, as before, so the jar's entries keep the base's order.
+- **One JUnit class, two cases, in the misc track**, not a Fortress program: the join is the writer's, and a program reaches it only where a compile happens to write such a frame (the section's check "The join's test, in the patch"). The second case goes through `CodeGenClassWriter` so that it needs both the registry and the jar's second pass.
+- **No test for the raise and way (ii)** (above), and none for the registry's not loading a class, which no run observes as a wrong outcome.
+- No decision of the curator covers these choices beyond P-199, P-200 and the section's forks X3, X5 and X22, which they follow.
+
+### For FACTS
+
+1. **With rung F's patch, every class that the compiled path writes is at class-file version 69, with frames from a registry that loads no class, and testFast's five tracks, the gate's atomic runs, its step 7 and microGPT's three compiled quick checks pass with no verifier fall-back.** Limits: at `059a990bb5` plus the patch, JDK 25.0.5.1; `testSystem` and `testSpecData` not run (walk); the CC64 stress programs not run, so the stamped counts of F-354 and F-537 not measured. The choice a later worker would get wrong: taking F-537's fixed shapes as part of the landed registry; a join with a loader-made arrow, tuple or union class not yet written answers `Object`. Evidence: this section, "What ran on the last code state"; the test that fails if the frames regress: `StackMapJoinJUTest`.
+2. **Two cold compiles of the one library's fourteen components, and of the prelude's five, by the patched build give the same class files** (3,321 and 583 entries). Evidence: above.
+3. **`FortressBuiltin` compiled alone with the other jars present differs in 8 classes from its cold-order compile, on the base too** (the draft row). Evidence: above.
+
+### Commands
+
+- **A unit test on the base's code**: compile the test class against the base build's class path (`FORTRESS_HOME=<base> <base>/bin/fortress_classpath | tail -1`) into a folder under the tree's `tmp/`, then `java -Dfortress.caches=<a private folder> -cp "<that folder>:<the class path>" junit.textui.TestRunner <class>`; the private caches folder keeps `ProjectProperties` from writing into the base build.
+- **A component compiled warm, for a comparison with its cold compile**: copy the caches folder, remove the component's jar and its `analyzed_cache/<Component>-<hash>.tfs` (with the jar alone removed, `fortress compile` writes nothing), and compile it with `FORTRESS_CACHES` and `-Dfortress.caches` naming the copy.
+
 ## Appendix: the scripts, verbatim
 
 They ran from the worktree's `tmp/`, which is gitignored; `jarcmp.py` is the architecture review's (`reviews/compiler-architecture-review-2026-12-14.md`, appendix). `moderun.sh LABEL MODE VERSION` and `suite.sh LABEL MODE VERSION [nolog]` need the switchable build (`probe-switches.patch`); `minimal.sh` ran the build of `a-current-class.patch` and `a-raise-51.patch`.
