@@ -996,13 +996,16 @@ public class NamingCzar {
 
 
     /**
-     * The class name of a task of a component: the component's class name and
-     * the task's ordinal in the component, in the order in which the code
-     * generator meets the tasks.  count holds the number of tasks named so far
-     * in the component, and is shared by every CodeGen of one component.
+     * The class name of a task of a component: the component's class name,
+     * $task@ and the task's ordinal in the component, in the order in which
+     * the code generator meets the tasks.  The @, which no identifier holds,
+     * keeps the name apart from that of a type of the component
+     * (makeInnerClassName), as $fn@ keeps a function expression's class
+     * apart (gensymArrowClassName).  count holds the number of tasks named so
+     * far in the component, and is shared by every CodeGen of one component.
      */
     public static String gensymTaskName(String packageAndClassName, int[] count) {
-        return packageAndClassName + "$" + "task" + count[0]++;
+        return packageAndClassName + "$task@" + count[0]++;
     }
 
     private static int implementationCount = 0;

@@ -1,0 +1,5 @@
+# An object named task0 beside a parallel call, compiled under the one library's selection, links and runs.
+tests=ObjectNamedLikeTaskClass
+link
+run
+run_out_contains=PASS
