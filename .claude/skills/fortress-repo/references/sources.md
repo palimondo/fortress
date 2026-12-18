@@ -2158,3 +2158,12 @@ The cold read of these changes, 2026-12-12, its flags settled by the writer (`ex
 - `revival-changes.md`, "Numbers": the exponent sentence shortened; a negative power of ten written as a division; the `AnyIntegral` sentence given its subject and the place of `ZZ32`'s `^`; `nanoTime() / 1000000` is a `QQ`. The cold read of 2026-12-14; settled by the coordinator.
 - `session.md`, "Long commands": a running script keeps its old text until its next start. The cold read of 2026-12-14; settled by the coordinator.
 - `tests-writing.md`, "A test program": the `typecase` form shown as a code block. The cold read of 2026-12-14; settled by the coordinator.
+
+## The skills brought in line with the changed POSITIONS entries, 2026-12-18
+
+- `SKILL.md`, the opening and the glossary's "model program": the goal is the whole language running fast, measured by microGPT. P-198, "The language is now made fast as a whole", added 2026-12-17.
+- `SKILL.md`, "Rules for every task": each load-bearing structure designed for all that the team's sources specify for it; no special case for the model program. P-198, added 2026-12-17.
+- `SKILL.md`, "Rules for every task": a consolidation deletes each copy that it replaces and the code that it leaves without a caller. The curator's words of 19:1x UTC 2026-12-17, on the held list.
+- `compiler.md`, "The compiler's prelude, until the switch-over": a defect of the prelude's text is fixed in a piece that moves into the one library. P-38, as rewritten 2026-12-16 and 2026-12-17, with P-73.
+- `compiler.md`, "What the code generator does": the class-file version raised to 69 only with the fix of the seven classes' frames, in place of "Do not raise the version"; P-200 printed before a change to the common-supertype answer. P-199 and P-200, added 2026-12-18.
+- `compiler.md`, "What the code generator does": P-192 and P-196 added to the entries printed before work on unboxed storage. P-85 as rewritten 2026-12-17, which rests on P-192; P-196, added 2026-12-17. Settled by the coordinator's task of 2026-12-18.
