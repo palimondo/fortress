@@ -108,7 +108,7 @@ public class NamingCzar {
     private final static boolean logLoads = ProjectProperties.getBoolean("fortress.log.classloads", false);
 
     public static final String COERCION_NAME = "coerce";
-    public static final String LIFTED_COERCION_PREFIX = "coerce_";
+    public static final String LIFTED_COERCION_PREFIX = COERCION_NAME + Naming.GENERATED;
 
     /**
      * For use in equality testing only; do not incorporate this node
