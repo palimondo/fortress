@@ -1,14 +1,19 @@
-(* An object is made at a size where a member's condition fails: the member, whose type would be ill-formed there, is not formed. *)
+(* An object is made at a size where a member's condition fails: the member, whose type would be ill-formed there, is not formed, and an overload beside it runs. *)
 component SizeConditionMemberUnformedWalk
 export Executable
 
 value object Halves[\nat b\](bits: ZZ32)
   lowHalf(): Halves[\b-1\] where { b > 0 } = Halves[\b-1\](bits)
   width(): ZZ32 = 2^b
+  piece(i: ZZ32): ZZ32 where { b > 0 } = i
+  piece(s: String): ZZ32 where { b > 0 } = b
+  piece(): ZZ32 = bits
 end
 
 run(): () = do
   assert(Halves[\0\](1).width(), 1, "the object at b = 0, whose lowHalf answers a type at -1")
+  assert(Halves[\0\](7).piece(), 7, "the overload beside two that are not formed at b = 0")
+  assert(Halves[\1\](7).piece(5), 5, "an overload formed at b = 1")
 end
 
 end

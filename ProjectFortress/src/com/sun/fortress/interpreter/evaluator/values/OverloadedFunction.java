@@ -183,6 +183,8 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
             if (sfcn instanceof FunctionClosure) {
                 FunctionClosure cl = (FunctionClosure) sfcn;
                 if (!cl.getFinished()) cl.finishInitializing();
+                // A member whose size condition fails at its instance does not exist there.
+                if (cl.unmetCondition != null) pendingOverloads.remove(i--);
 
                 if (debug) {
                     System.err.println("Overload " + ps + cl);
