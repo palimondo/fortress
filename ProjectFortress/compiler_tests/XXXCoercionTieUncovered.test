@@ -1,0 +1,4 @@
+tests=CoercionTieUncovered
+compile
+compile_err_contains=CoercionTieUncovered.fss:9:3-37:
+compile_err_WIcontains=Invalid overloading of

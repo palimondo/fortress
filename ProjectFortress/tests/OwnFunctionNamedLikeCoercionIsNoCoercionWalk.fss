@@ -1,0 +1,16 @@
+(* A program's own function coerce_Box, named like a lifted coercion, is no coercion: a String at a place of type Box[\ZZ32\] is refused (conversions-coercions.tex, section "Coercion Declarations"). *)
+component OwnFunctionNamedLikeCoercionIsNoCoercionWalk
+export Executable
+
+trait Box[\T\]
+  getter v(): T
+end
+object B[\T\](v: T) extends Box[\T\] end
+
+coerce_Box(s: String): Box[\ZZ32\] = B[\ZZ32\](|s|)
+
+b: Box[\ZZ32\] = "hello"
+
+run(): () = println(b.v)
+
+end

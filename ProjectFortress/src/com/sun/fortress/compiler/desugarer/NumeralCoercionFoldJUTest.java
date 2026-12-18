@@ -7,6 +7,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import com.sun.fortress.compiler.NamingCzar;
 import com.sun.fortress.compiler.codegen.NumeralCoercionFold;
 import com.sun.fortress.nodes.APIName;
 import com.sun.fortress.nodes.Component;
@@ -53,7 +54,7 @@ public class NumeralCoercionFoldJUTest extends TestCaseWrapper {
     /** The coercion of the type from a natural numeral of these digits in radix 10. */
     private static Object natural(String type, String digits) throws Throwable {
         List<BigInteger> numbers = Arrays.asList(BigInteger.valueOf(digits.length()), BigInteger.TEN, new BigInteger(digits));
-        return NumeralCoercionFold.coercion(prelude(), "coerce_" + type, false, numbers, components);
+        return NumeralCoercionFold.coercion(prelude(), NamingCzar.LIFTED_COERCION_PREFIX + type, false, numbers, components);
     }
 
     /** The coercion of the type from a radix-point numeral of these digits in radix 10. */
@@ -63,7 +64,7 @@ public class NumeralCoercionFoldJUTest extends TestCaseWrapper {
         List<BigInteger> numbers = Arrays.asList(BigInteger.valueOf(digits.length()),
                                                  BigInteger.valueOf(numeral.length() - point - 1),
                                                  BigInteger.TEN, new BigInteger(digits));
-        return NumeralCoercionFold.coercion(prelude(), "coerce_" + type, true, numbers, components);
+        return NumeralCoercionFold.coercion(prelude(), NamingCzar.LIFTED_COERCION_PREFIX + type, true, numbers, components);
     }
 
     public void testZZ32() throws Throwable {
