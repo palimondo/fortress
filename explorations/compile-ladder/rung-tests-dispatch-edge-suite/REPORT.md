@@ -33,7 +33,7 @@ The curator's word of 2026-12-17 on a designed suite: families of cases, each fa
 
 - `tests/XXXtupleTypeParam3.fss` (the team's) to `tests/NoDuplicatesShapesRefused.fss`, with a new `.test`. No live file names the old name (a `git grep` of the tree outside past reports).
 - `tests/TwoTraitsNoMeetWalk.fss` and `.test` to `tests/MeetRuleOverlapRefused.fss` and `.test`. No live file names the old name.
-- `tests/InheritedMethod.fss` (the team's) to `tests/DottedMethodScopeInheritance.fss`. Step 7's list names the old name (`explorations/compile-ladder/gate/suite-compiled.tsv:136`, `tests/InheritedMethod.fss one`) and is not edited: the step maps the rename and judges the new name.
+- `tests/InheritedMethod.fss` (the team's) to `tests/DottedMethodScopeInheritance.fss`. Step 7's list names the old name (`explorations/compile-ladder/gate/suite-compiled.tsv:136`, `tests/InheritedMethod.fss one`) and is not edited: the step drops the gone name and tries the new one (section 2, "Step 7's driver").
 
 The team's lines of `XXXtupleTypeParam3.fss`, before and after (the team's header, `export Executable`, the pair `g` and its two calls are kept as written):
 
@@ -181,7 +181,7 @@ with the list `tests/DottedMethodScopeInheritance.fss one` (the list's `Inherite
     CANDIDATES	0	JOINS 0
     EXIT=0
 
-At the gate, with the base for `<base>`, the step maps `InheritedMethod.fss` to its new name and judges it at the one library, and tries the five refusal programs of `tests/` that the rung added or renamed under both libraries: by the keys above, `NoDuplicatesShapesRefused.fss`, `MeetRuleOverlapRefused.fss` and `LocalFunctionNamedLikeTopLevelRefused.fss` join the list under the one library, and `OprParamOverloadRefused.fss` and `DottedMethodShadowsRefused.fss` are counted.
+At the gate, with the base for `<base>`, the step maps no rename of this rung: the step's `git diff --name-status -M` pairs a deleted and an added file at git's 50 % of likeness, and the whole branch leaves `InheritedMethod.fss` and `DottedMethodScopeInheritance.fss` 44 % alike (`git diff --name-status -M30% cc98657cc4 HEAD -- ProjectFortress/tests` prints `R044` for them, `R041` for `XXXtupleTypeParam3.fss` and `NoDuplicatesShapesRefused.fss`). So `InheritedMethod.fss` prints `GONE`, which leaves the list and is not red, and `DottedMethodScopeInheritance.fss` is a candidate tried under both libraries, where it passes on each (section 2, "Each case on the three paths"), so it joins under the one library, its listed library. The step also tries the five refusal programs that the rung added or renamed under both libraries: by the keys above, `NoDuplicatesShapesRefused.fss`, `MeetRuleOverlapRefused.fss` and `LocalFunctionNamedLikeTopLevelRefused.fss` join under the one library, and `OprParamOverloadRefused.fss` and `DottedMethodShadowsRefused.fss` are counted. `GenericBesidePlainTwoBounds.fss` stays listed under the prelude and passes there.
 
 ## 3. What the runs showed beyond the cases
 
@@ -208,7 +208,7 @@ F-473, the compiled overloaded function value: no sentence of it is made false. 
 1. Each rename and its test file, and each line of the team's files that changed: section 1, "The renames, and the team's lines".
 2. Each family's cases by number, with each refusal program's key: section 1, "The families as written".
 3. Each test through the harness under walk, each key against both libraries' compile output: section 2.
-4. Step 7's run: section 2, "Step 7's driver on the two listed programs": both listed programs pass on their libraries; the new programs, tried at the gate, join or are counted as the keys' table gives.
+4. Step 7's run: section 2, "Step 7's driver on the two listed programs": both listed programs pass on their libraries; at the gate `InheritedMethod.fss` is `GONE` and its new name joins, git not pairing the two (44 % alike); the new programs join or are counted as the keys' table gives.
 5. The drift check's places: none. The rung adds no decision site of the five kinds (a value's representation or boxing, a mangled name or naming-table entry, a dispatch arm or the declaration a call runs, a rewrite of the class loader, the code a `builtinPrimitive` binding is compiled to): it edits test programs and their keys only (`git diff --name-only cc98657cc4` lists only files under `ProjectFortress/tests/`, `ProjectFortress/compiler_tests/` and this folder).
 6. A case whose answer on a path differs from the design's tables (reserved): O3's compiled failure on `OTIMES` is the code generator's 'Likely bug in static analysis', where the design's table gives the checker's 'ClassCastException: NamedOp' on `+` (section 3); the case's answer, refused by walk and not by the checker, is the design's, so O3 stays in its family (decision 4). V6's walk words differ from the design's section 6 shorthand, its answer not.
 7. A refusal key that one library's compile output does not meet (reserved): `OprParamOverloadRefused.test` and `DottedMethodShadowsRefused.test` on both libraries, as the brief foresaw.
