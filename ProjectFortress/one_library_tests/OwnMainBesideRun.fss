@@ -1,0 +1,9 @@
+(* A program's own top-level main() beside run(): execution calls run, and main does not run. *)
+component OwnMainBesideRun
+export Executable
+
+main(): () = println("own main ran")
+
+run(): () = println("PASS")
+
+end
