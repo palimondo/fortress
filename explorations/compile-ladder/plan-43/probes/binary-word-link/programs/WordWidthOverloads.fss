@@ -1,0 +1,16 @@
+(* Overloads on the plain word at two widths tell the widths apart (the design's section 7.2, test 4, third point). *)
+component WordWidthOverloads
+export Executable
+
+width(x: Word[\5\]): ZZ32 = 32
+width(x: Word[\6\]): ZZ32 = 64
+
+run(): () = do
+  a: ZZ32 = -1
+  b: ZZ64 = -1
+  assert(width(a.word) = 32, "the 32-bit word")
+  assert(width(b.word) = 64, "the 64-bit word")
+  println("PASS")
+end
+
+end

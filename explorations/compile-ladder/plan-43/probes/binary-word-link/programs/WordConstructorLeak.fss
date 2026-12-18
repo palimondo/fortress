@@ -1,0 +1,11 @@
+(* The stand-in's constructor is reachable: a plain 8-bit word made with 300 in its field (the design's section 7.4, question 10). *)
+component WordConstructorLeak
+export Executable
+
+run(): () = do
+  w = Word[\3\](300)
+  println("made Word[3] with payload " || w.asNN64)
+  println("PASS")
+end
+
+end

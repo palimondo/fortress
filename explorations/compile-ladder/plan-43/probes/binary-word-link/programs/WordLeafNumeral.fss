@@ -1,0 +1,11 @@
+(* A numeral at a place typed by the plain word, through the coercion declared on the trait (the design's section 7.4, question 8). *)
+component WordLeafNumeral
+export Executable
+
+run(): () = do
+  w: Word[\3\] = 255
+  assert(w.asNN32 = 255, "255 at the plain 8-bit word")
+  println("PASS")
+end
+
+end

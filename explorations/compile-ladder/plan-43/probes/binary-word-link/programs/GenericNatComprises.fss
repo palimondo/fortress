@@ -1,0 +1,26 @@
+(* A generic trait over nat b whose comprises clause lists its plain leaf at b and the objects that extend it at fixed sizes (the design's section 7.4, question 3). *)
+component GenericNatComprises
+export Executable
+
+trait Bw[\nat b\] comprises { L[\b\], A, B } where { b <= 6 }
+  getter word(): L[\b\]
+  width(): ZZ32 = 2^b
+end
+value object L[\nat b\](p: ZZ32) extends { Bw[\b\] } where { b <= 6 }
+  getter word(): L[\b\] = self
+end
+object A extends Bw[\5\]
+  getter word(): L[\5\] = L[\5\](1)
+end
+object B extends Bw[\6\]
+  getter word(): L[\6\] = L[\6\](2)
+end
+
+run(): () = do
+  assert(A.width() = 32, "A at 5")
+  assert(B.width() = 64, "B at 6")
+  assert(L[\3\](0).width() = 8, "the leaf at 3")
+  println("PASS")
+end
+
+end

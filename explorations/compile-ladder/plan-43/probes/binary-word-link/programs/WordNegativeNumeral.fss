@@ -1,0 +1,10 @@
+(* A negative constant at the 8-bit word trait: the coercion is a numeral coercion, so -1 is the trait's prefix - on the word for 1, which the trait does not declare (the design's section 10, item 6, at its default). *)
+component WordNegativeNumeral
+export Executable
+
+run(): () = do
+  w: BinaryWord[\3\] = -1
+  println("FAIL: -1 taken at the 8-bit word, unsigned " || w.word.asNN32)
+end
+
+end

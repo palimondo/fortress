@@ -1,0 +1,13 @@
+component UnbracedExtendsWhere
+export Executable
+
+(* An object whose single extends entry is written without braces before its where clause: the clause is the entry's, not the object's, so L[\7\] is made. *)
+trait T[\nat b\] end
+value object L[\nat b\](p: ZZ32) extends T[\b\] where { b <= 6 }
+end
+
+w7 = L[\7\](0)
+
+run(): () = println("made L[7] with " || w7.p)
+
+end

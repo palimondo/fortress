@@ -1,0 +1,14 @@
+component GetterConditionValue
+export Executable
+
+(* A getter whose size condition fails at its object's size, with a result type that is well formed there. *)
+value object G[\nat b\](p: ZZ32) where { b <= 6 }
+  getter top(): ZZ32 where { b > 0 } = p
+end
+
+run(): () = do
+  t = G[\0\](1).top
+  println("FAIL: read " || t)
+end
+
+end

@@ -1,0 +1,24 @@
+(* Slots typed by the trait: a local, a field and an array element of type BinaryWord[\6\], and a number's inherited member called (the design's section 7.4, question 6). *)
+component WordTraitSlots
+export Executable
+
+object Holder(f: BinaryWord[\6\]) end
+
+viaTrait(w: BinaryWord[\6\]): Word[\5\] = w.lowHalf
+viaNumber(x: ZZ64): Word[\5\] = x.lowHalf
+
+run(): () = do
+  x: ZZ64 = -1
+  local: BinaryWord[\6\] = x
+  h = Holder(x)
+  a = array[\BinaryWord[\6\]\](2)
+  a[0] := x
+  a[1] := x.word
+  assert(viaTrait(local).asNN32 = 4294967295, "a local typed by the trait")
+  assert(viaTrait(h.f).asNN32 = 4294967295, "a field typed by the trait")
+  assert(viaTrait(a[0]) = viaTrait(a[1]), "array elements typed by the trait")
+  assert(viaNumber(x).asNN32 = 4294967295, "an inherited member on a number")
+  println("PASS")
+end
+
+end

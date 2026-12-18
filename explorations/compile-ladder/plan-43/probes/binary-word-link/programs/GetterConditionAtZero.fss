@@ -1,0 +1,14 @@
+component GetterConditionAtZero
+export Executable
+
+(* A getter whose size condition fails at its object's size is refused at the read: the low half of the one-bit word. *)
+value object G[\nat b\](p: ZZ32) where { b <= 6 }
+  getter lowHalf(): G[\b-1\] where { b > 0 } = G[\b-1\](p)
+end
+
+run(): () = do
+  low = G[\0\](1).lowHalf
+  println(low.p)
+end
+
+end

@@ -1,0 +1,825 @@
+diff --git a/Library/FortressLibrary.fsi b/Library/FortressLibrary.fsi
+index 58d537cebb..e5df81cabe 100644
+--- a/Library/FortressLibrary.fsi
++++ b/Library/FortressLibrary.fsi
+@@ -515,9 +515,38 @@ trait Integral[\I extends Integral[\I\]\] extends { StandardTotalOrder[\I\], Mul
+     even(self): Boolean
+ end
+ 
+-value object NN64 extends { AnyIntegral, Integral[\NN64\] }
++(** A binary word of %2^b% bits (binary.tex, section "Binary Words"). Each
++    fixed-width integer type is the binary word of its width; the plain word
++    %Word[\b\]% holds bits that are not yet a number. **)
++trait BinaryWord[\nat b\] excludes { String } where { b <= 6 }
++    coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) where { v < 2^(2^b) }
++    abstract getter word(): Word[\b\]
++    getter lowHalf(): Word[\b-1\] where { b > 0 }
++    getter highHalf(): Word[\b-1\] where { b > 0 }
++    bit(m: ZZ32): Word[\0\]
++    opr ||(self, other: BinaryWord[\b\]): Word[\b+1\] where { b < 6 }
++    signedLT(other: BinaryWord[\b\]): Boolean
++    unsignedLT(other: BinaryWord[\b\]): Boolean
++    signedIndex(): ZZ32
++    unsignedIndex(): ZZ32
++end
++
++(** The plain binary word: its bits read as a number of a named type, two's
++    complement into a %ZZ% type and unsigned into an %NN% type, each checked. **)
++value object Word[\nat b\](payload: NN64) extends { BinaryWord[\b\] } where { b <= 6 }
++    getter word(): Word[\b\]
++    getter asZZ32(): ZZ32
++    getter asZZ64(): ZZ64
++    getter asNN32(): NN32
++    getter asNN64(): NN64
++    getter asZZ(): ZZ
++    opr =(self, other: Word[\b\]): Boolean
++end
++
++value object NN64 extends { AnyIntegral, Integral[\NN64\], BinaryWord[\6\] }
+     coerce(x: NN32)
+     coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\])
++    getter word(): Word[\6\]
+     getter asZZ32(): ZZ32
+     getter asZZ64(): ZZ64
+     getter asNN32(): NN32
+@@ -576,8 +605,9 @@ value object NN64 extends { AnyIntegral, Integral[\NN64\] }
+     big(self):ZZ
+ end
+ 
+-value object ZZ32 extends { AnyIntegral, Integral[\ZZ32\], Index }
++value object ZZ32 extends { AnyIntegral, Integral[\ZZ32\], Index, BinaryWord[\5\] }
+     coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\])
++    getter word(): Word[\5\]
+     getter zero(): ZZ32
+     getter one(): ZZ32
+     getter minimum(): ZZ32
+@@ -646,10 +676,11 @@ value object ZZ32 extends { AnyIntegral, Integral[\ZZ32\], Index }
+     signed(self):ZZ32
+ end
+ 
+-value object ZZ64 extends { AnyIntegral, Integral[\ZZ64\] }
++value object ZZ64 extends { AnyIntegral, Integral[\ZZ64\], BinaryWord[\6\] }
+     coerce(x: ZZ32)
+     coerce(x: NN32)
+     coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\])
++    getter word(): Word[\6\]
+     getter zero(): ZZ64
+     getter one(): ZZ64
+     getter minimum(): ZZ64
+diff --git a/Library/FortressLibrary.fss b/Library/FortressLibrary.fss
+index 9485d2523a..c14ed766bd 100644
+--- a/Library/FortressLibrary.fss
++++ b/Library/FortressLibrary.fss
+@@ -851,8 +851,54 @@ private highExponent32(isOdd:Boolean, unitBase:Boolean):ZZ32 =
+ private lowExponent32(isOdd:Boolean):ZZ32 =
+     if isOdd then -2147483647 else -2147483647 - 1 end
+ 
+-value object ZZ32 extends { AnyIntegral, Integral[\ZZ32\], Index }
++trait BinaryWord[\nat b\] excludes { String } where { b <= 6 }
++    coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) where { v < 2^(2^b) } = Word[\b\](v)
++    getter word(): Word[\b\]
++    getter lowHalf(): Word[\b-1\] where { b > 0 } = do
++        h: ZZ32 = 2^(b-1)
++        one: NN64 = 1
++        Word[\b-1\](self.word.asNN64 BITAND ((one LSHIFT h) - one))
++      end
++    getter highHalf(): Word[\b-1\] where { b > 0 } = do
++        h: ZZ32 = 2^(b-1)
++        Word[\b-1\](self.word.asNN64 RSHIFT h)
++      end
++    bit(m: ZZ32): Word[\0\] = do
++        w: ZZ32 = 2^b
++        if m < 0 OR: m >= w then Word[\0\](0)
++        else Word[\0\]((self.word.asNN64 RSHIFT m) BITAND 1) end
++      end
++    opr ||(self, other: BinaryWord[\b\]): Word[\b+1\] where { b < 6 } = do
++        w: ZZ32 = 2^b
++        Word[\b+1\]((self.word.asNN64 LSHIFT w) BITOR other.word.asNN64)
++      end
++    signedLT(other: BinaryWord[\b\]): Boolean = self.word.asZZ64 < other.word.asZZ64
++    unsignedLT(other: BinaryWord[\b\]): Boolean = self.word.asNN64 < other.word.asNN64
++    signedIndex(): ZZ32 = self.word.asZZ32
++    unsignedIndex(): ZZ32 = self.word.asNN64.asZZ32
++end
++
++value object Word[\nat b\](payload: NN64) extends { BinaryWord[\b\] } where { b <= 6 }
++    getter word(): Word[\b\] = self
++    getter asNN64(): NN64 = payload
++    getter asNN32(): NN32 = payload.asNN32
++    getter asZZ64(): ZZ64 = do
++        w: ZZ32 = 2^b
++        if w = 64 then payload.bitsAsZZ64
++        else
++            p: ZZ64 = payload.asZZ64
++            one: ZZ64 = 1
++            if p >= (one LSHIFT (w - 1)) then p - (one LSHIFT w) else p end
++        end
++      end
++    getter asZZ32(): ZZ32 = self.asZZ64.asZZ32
++    getter asZZ(): ZZ = self.asZZ64.asZZ
++    opr =(self, other: Word[\b\]): Boolean = (payload = other.payload)
++end
++
++value object ZZ32 extends { AnyIntegral, Integral[\ZZ32\], Index, BinaryWord[\5\] }
+     coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) = v
++    getter word(): Word[\5\] = Word[\5\](self.bitsAsNN32.asNN64)
+     getter zero(): ZZ32 = 0
+     getter one(): ZZ32 = 1
+     getter asString(): String =
+@@ -956,10 +1002,11 @@ value object ZZ32 extends { AnyIntegral, Integral[\ZZ32\], Index }
+     numerator(self): ZZ = do z: ZZ = self; z end
+ end
+ 
+-value object ZZ64 extends { AnyIntegral, Integral[\ZZ64\] }
++value object ZZ64 extends { AnyIntegral, Integral[\ZZ64\], BinaryWord[\6\] }
+     coerce(x: ZZ32) = widen(x)
+     coerce(x: NN32) = signed(widen(x))
+     coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) = v
++    getter word(): Word[\6\] = Word[\6\](self.bitsAsNN64)
+     getter zero(): ZZ64 = widen(0)
+     getter one(): ZZ64 = widen(1)
+     getter asString(): String =
+@@ -1068,9 +1115,10 @@ value object ZZ64 extends { AnyIntegral, Integral[\ZZ64\] }
+     numerator(self): ZZ = do z: ZZ = self; z end
+ end
+ 
+-value object NN64 extends { AnyIntegral, Integral[\NN64\] }
++value object NN64 extends { AnyIntegral, Integral[\NN64\], BinaryWord[\6\] }
+     coerce(x: NN32) = widen(x)
+     coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) = v
++    getter word(): Word[\6\] = Word[\6\](self)
+     getter zero(): NN64 = widen(unsigned(0))
+     getter one(): NN64 = widen(unsigned(1))
+     getter asString(): String =
+diff --git a/ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi b/ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi
+index dc94dc2719..e275e86654 100644
+--- a/ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi
++++ b/ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi
+@@ -120,8 +120,9 @@ value object RR32 extends { Number, StandardPartialOrder[\RR32\], StandardMinMax
+     opr MAXNUM(self, b:RR32):RR32
+ end
+ 
+-value object NN32 extends { AnyIntegral, Integral[\NN32\] }
++value object NN32 extends { AnyIntegral, Integral[\NN32\], BinaryWord[\5\] }
+     coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\])
++    getter word(): Word[\5\]
+     getter asZZ32(): ZZ32
+     getter asZZ64(): ZZ64
+     getter asNN32(): NN32
+diff --git a/ProjectFortress/LibraryBuiltin/FortressBuiltin.fss b/ProjectFortress/LibraryBuiltin/FortressBuiltin.fss
+index d84068e0ca..ae3ebe2229 100644
+--- a/ProjectFortress/LibraryBuiltin/FortressBuiltin.fss
++++ b/ProjectFortress/LibraryBuiltin/FortressBuiltin.fss
+@@ -259,8 +259,9 @@ private exponentNN32(b:AnyIntegral):ZZ32 =
+                 else c.asZZ32 end
+     end
+ 
+-value object NN32 extends { AnyIntegral, Integral[\NN32\] }
++value object NN32 extends { AnyIntegral, Integral[\NN32\], BinaryWord[\5\] }
+     coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) = v
++    getter word(): Word[\5\] = Word[\5\](self.asNN64)
+     getter zero(): NN32 = unsigned(0)
+     getter one(): NN32 = unsigned(1)
+     getter asString(): String =
+diff --git a/ProjectFortress/one_library_tests/BinaryWordConcatSixtyFourRefused.fss b/ProjectFortress/one_library_tests/BinaryWordConcatSixtyFourRefused.fss
+new file mode 100644
+index 0000000000..1366afffbb
+--- /dev/null
++++ b/ProjectFortress/one_library_tests/BinaryWordConcatSixtyFourRefused.fss
+@@ -0,0 +1,10 @@
++(* Two 64-bit words do not join: the condition b < 6 of the inherited || fails at ZZ64. *)
++component BinaryWordConcatSixtyFourRefused
++export Executable
++
++x: ZZ64 = 1
++y = x || x
++
++run(): () = println("FAIL: the refused initialiser above was accepted")
++
++end
+diff --git a/ProjectFortress/one_library_tests/BinaryWordLeafSevenRefused.fss b/ProjectFortress/one_library_tests/BinaryWordLeafSevenRefused.fss
+new file mode 100644
+index 0000000000..bab5470691
+--- /dev/null
++++ b/ProjectFortress/one_library_tests/BinaryWordLeafSevenRefused.fss
+@@ -0,0 +1,9 @@
++(* The plain word at 7 breaks the leaf's condition b <= 6 where it is made. *)
++component BinaryWordLeafSevenRefused
++export Executable
++
++w7 = Word[\7\](0)
++
++run(): () = println("FAIL: the refused initialiser above was accepted")
++
++end
+diff --git a/ProjectFortress/one_library_tests/BinaryWordLowHalfZeroRefused.fss b/ProjectFortress/one_library_tests/BinaryWordLowHalfZeroRefused.fss
+new file mode 100644
+index 0000000000..7f032e3504
+--- /dev/null
++++ b/ProjectFortress/one_library_tests/BinaryWordLowHalfZeroRefused.fss
+@@ -0,0 +1,10 @@
++(* The low half of the one-bit word is refused by its condition b > 0. *)
++component BinaryWordLowHalfZeroRefused
++export Executable
++
++w0: BinaryWord[\0\] = 1
++low = w0.lowHalf
++
++run(): () = println("FAIL: the refused initialiser above was accepted")
++
++end
+diff --git a/ProjectFortress/one_library_tests/BinaryWordNumeralBeyondRefused.fss b/ProjectFortress/one_library_tests/BinaryWordNumeralBeyondRefused.fss
+new file mode 100644
+index 0000000000..63c60fc127
+--- /dev/null
++++ b/ProjectFortress/one_library_tests/BinaryWordNumeralBeyondRefused.fss
+@@ -0,0 +1,9 @@
++(* A numeral beyond the 8-bit word's range is refused by the coercion's condition. *)
++component BinaryWordNumeralBeyondRefused
++export Executable
++
++w: BinaryWord[\3\] = 256
++
++run(): () = println("FAIL: the refused initialiser above was accepted")
++
++end
+diff --git a/ProjectFortress/one_library_tests/BinaryWordTraitSevenRefused.fss b/ProjectFortress/one_library_tests/BinaryWordTraitSevenRefused.fss
+new file mode 100644
+index 0000000000..e4426c9afb
+--- /dev/null
++++ b/ProjectFortress/one_library_tests/BinaryWordTraitSevenRefused.fss
+@@ -0,0 +1,9 @@
++(* The binary word at 7 breaks the trait's condition b <= 6 where it is used. *)
++component BinaryWordTraitSevenRefused
++export Executable
++
++w7: BinaryWord[\7\] = 1
++
++run(): () = println("FAIL: the refused initialiser above was accepted")
++
++end
+diff --git a/ProjectFortress/one_library_tests/OneLibraryRunBinaryWordLink.fss b/ProjectFortress/one_library_tests/OneLibraryRunBinaryWordLink.fss
+new file mode 100644
+index 0000000000..80d65e7b3f
+--- /dev/null
++++ b/ProjectFortress/one_library_tests/OneLibraryRunBinaryWordLink.fss
+@@ -0,0 +1,174 @@
++component OneLibraryRunBinaryWordLink
++export Executable
++
++(* The fixed-width integers are binary words of their width (binary.tex, section "Binary Words"): the plain word and its readings, the halves, concatenation, the bits, the comparisons and the numeral coercion. *)
++
++overflows(f: () -> Any): Boolean =
++  try
++    ignore(f())
++    false
++  catch e
++    IntegerOverflow => true
++  end
++
++low(w: BinaryWord[\6\]): Word[\5\] = w.lowHalf
++
++kind(x: ZZ64): String = "ZZ64"
++kind(x: NN64): String = "NN64"
++kind(x: Word[\6\]): String = "Word6"
++kind(x: BinaryWord[\6\]): String = "BinaryWord6"
++
++run(): () = do
++  (* Each value's word read back at its own type gives the value. *)
++  zmin: ZZ32 = -2147483648
++  zm1: ZZ32 = -1
++  z0: ZZ32 = 0
++  z1: ZZ32 = 1
++  zmax: ZZ32 = 2147483647
++  assert(zmin.word.asZZ32 = zmin, "ZZ32 minimum round trip")
++  assert(zm1.word.asZZ32 = zm1, "ZZ32 -1 round trip")
++  assert(z0.word.asZZ32 = z0, "ZZ32 0 round trip")
++  assert(z1.word.asZZ32 = z1, "ZZ32 1 round trip")
++  assert(zmax.word.asZZ32 = zmax, "ZZ32 maximum round trip")
++  n0: NN32 = 0
++  nmax: NN32 = 4294967295
++  assert(n0.word.asNN32 = n0, "NN32 0 round trip")
++  assert(nmax.word.asNN32 = nmax, "NN32 maximum round trip")
++  lmin: ZZ64 = -9223372036854775808
++  lm1: ZZ64 = -1
++  lmax: ZZ64 = 9223372036854775807
++  assert(lmin.word.asZZ64 = lmin, "ZZ64 minimum round trip")
++  assert(lm1.word.asZZ64 = lm1, "ZZ64 -1 round trip")
++  assert(lmax.word.asZZ64 = lmax, "ZZ64 maximum round trip")
++  u0: NN64 = 0
++  umax: NN64 = 18446744073709551615
++  assert(u0.word.asNN64 = u0, "NN64 0 round trip")
++  assert(umax.word.asNN64 = umax, "NN64 maximum round trip")
++
++  (* The word read with the other sign is today's bitsAs getter. *)
++  assert(zm1.word.asNN32 = 4294967295, "ZZ32 -1 read unsigned")
++  assert(zm1.word.asNN32 = zm1.bitsAsNN32, "ZZ32 -1 read unsigned, as bitsAsNN32")
++  n31: NN32 = 2147483648
++  assert(n31.word.asZZ32 = -2147483648, "NN32 2^31 read signed")
++  assert(n31.word.asZZ32 = n31.bitsAsZZ32, "NN32 2^31 read signed, as bitsAsZZ32")
++  assert(lm1.word.asNN64 = 18446744073709551615, "ZZ64 -1 read unsigned")
++  assert(lm1.word.asNN64 = lm1.bitsAsNN64, "ZZ64 -1 read unsigned, as bitsAsNN64")
++  u63: NN64 = 9223372036854775808
++  assert(u63.word.asZZ64 = lmin, "NN64 2^63 read signed")
++  assert(u63.word.asZZ64 = u63.bitsAsZZ64, "NN64 2^63 read signed, as bitsAsZZ64")
++
++  (* One word under two disciplines, and no = by bits between the numbers. *)
++  assert(zm1.word = nmax.word, "ZZ32 -1 and NN32 2^32-1 are one word")
++  deny(zm1.word = z1.word, "ZZ32 -1 and 1 are two words")
++  deny(lm1 = umax, "ZZ64 -1 and NN64 2^64-1 are not equal numbers")
++
++  (* A number is a word: a function over the trait takes each leaf, and dispatch tells the leaves apart. *)
++  w6: Word[\6\] = umax.word
++  assert(low(lm1) = low(umax), "the low half of ZZ64 -1 and of NN64 2^64-1")
++  assert(low(umax) = low(w6), "the low half of NN64 2^64-1 and of its word")
++  assert(kind(lm1), "ZZ64", "ZZ64 runs its own declaration")
++  assert(kind(umax), "NN64", "NN64 runs its own declaration")
++  assert(kind(w6), "Word6", "the 64-bit word runs its own declaration")
++  bw: BinaryWord[\6\] = lm1
++  assert(kind(bw), "ZZ64", "a ZZ64 held at the 64-bit word trait runs the ZZ64 declaration")
++
++  (* The halving law and the bits, on 0123456789ABCDEF. *)
++  v: NN64 = 81985529216486895
++  assert(v.highHalf.asNN64 = 19088743, "the high half")
++  assert(v.lowHalf.asNN64 = 2309737967, "the low half")
++  h: ZZ = v.highHalf.asNN64.asZZ
++  l: ZZ = v.lowHalf.asNN64.asZZ
++  assert(v.asZZ = h 4294967296 + l, "v = h 2^32 + l")
++  assert(v.lowHalf.lowHalf.asNN64 = 52719, "the low half of the low half")
++  assert(v.lowHalf.highHalf.asNN64 = 35243, "the high half of the low half")
++  assert(v.lowHalf.lowHalf.lowHalf.asNN64 = 239, "the low byte")
++  assert(v.lowHalf.lowHalf.highHalf.asNN64 = 205, "the second byte")
++  assert(v.lowHalf.lowHalf.lowHalf.lowHalf.asNN64 = 15, "the low nibble")
++  assert(v.lowHalf.lowHalf.lowHalf.highHalf.asNN64 = 14, "the second nibble")
++  for m <- 0#32 do
++    assert(v.lowHalf.bit(m) = v.bit(m), "a bit of the low half")
++    assert(v.highHalf.bit(m) = v.bit(m + 32), "a bit of the high half")
++  end
++  assert(v.bit(0).asNN64 = 1, "bit 0")
++  assert(v.bit(1).asNN64 = 1, "bit 1")
++  assert(v.bit(4).asNN64 = 0, "bit 4")
++  assert(v.bit(64).asNN64 = 0, "bit 64 is zero")
++  assert(v.bit(-1).asNN64 = 0, "bit -1 is zero")
++  assert((v.highHalf || v.lowHalf) = v.word, "the halves joined")
++  (* Two 32-bit numbers join into a 64-bit word; a 32-bit number's halves are 16-bit words. *)
++  j: Word[\6\] = zm1 || z1
++  assert(j.asNN64 = 18446744069414584321, "ZZ32 -1 joined with 1, unsigned")
++  assert(j.asZZ64 = -4294967295, "ZZ32 -1 joined with 1, signed")
++  hz: Word[\4\] = zm1.lowHalf
++  assert(hz.asNN32 = 65535, "the low half of ZZ32 -1 is a 16-bit word of ones")
++
++  (* Today's narrow, through the view. *)
++  y1: ZZ64 = 4294967301
++  y2: ZZ64 = 2147483648
++  y3: ZZ64 = -2147483649
++  assert(y1.lowHalf.asZZ32 = narrow(y1), "low half of 2^32+5, as narrow")
++  assert(y1.lowHalf.asZZ32 = 5, "low half of 2^32+5")
++  assert(y2.lowHalf.asZZ32 = narrow(y2), "low half of 2^31, as narrow")
++  assert(y2.lowHalf.asZZ32 = -2147483648, "low half of 2^31")
++  assert(y3.lowHalf.asZZ32 = narrow(y3), "low half of -2^31-1, as narrow")
++  assert(y3.lowHalf.asZZ32 = 2147483647, "low half of -2^31-1")
++  assert(lm1.lowHalf.asZZ32 = narrow(lm1), "low half of -1, as narrow")
++  assert(lm1.lowHalf.asZZ32 = -1, "low half of -1")
++  t32: NN64 = 4294967296
++  assert(umax.lowHalf.asNN32 = narrow(umax), "low half of 2^64-1, as narrow")
++  assert(umax.lowHalf.asNN32 = 4294967295, "low half of 2^64-1")
++  assert(u63.lowHalf.asNN32 = narrow(u63), "low half of 2^63, as narrow")
++  assert(u63.lowHalf.asNN32 = 0, "low half of 2^63")
++  assert(t32.lowHalf.asNN32 = narrow(t32), "low half of 2^32, as narrow")
++  assert(t32.lowHalf.asNN32 = 0, "low half of 2^32")
++  (* UnsignedTest's narrow(widen(x)), through the view. *)
++  x4: NN32 = 4
++  x1: NN32 = 1
++  xm: NN32 = DOTMINUS x1
++  xt: NN32 = x1 LSHIFT 31
++  assert(x4.asNN64.lowHalf.asNN32 = x4, "4 widened and its low half")
++  assert(xm.asNN64.lowHalf.asNN32 = xm, "DOTMINUS 1 widened and its low half")
++  assert(xt.asNN64.lowHalf.asNN32 = xt, "1 LSHIFT 31 widened and its low half")
++
++  (* The byte path, standing in for the small types. *)
++  b56: ZZ32 = -56
++  b200: ZZ32 = 200
++  assert(b56.lowHalf.lowHalf.asNN32 = 200, "the low byte of -56, unsigned")
++  assert(b56.lowHalf.lowHalf.asZZ32 = -56, "the low byte of -56, signed")
++  assert(b200.lowHalf.lowHalf.asZZ32 = -56, "the low byte of 200, signed")
++  c56: ZZ64 = -56
++  assert(c56.lowHalf.lowHalf.lowHalf.asZZ64 = -56, "the low byte of -56 at 64 bits, signed")
++  assert(c56.lowHalf.lowHalf.lowHalf.asNN64 = 200, "the low byte of -56 at 64 bits, unsigned")
++
++  (* The readings check, and one name on two layers. *)
++  p32: ZZ64 = 4294967296
++  assert(overflows(fn () => lm1.word.asNN32), "the 64-bit word of -1 read as NN32 raises")
++  assert(overflows(fn () => p32.word.asZZ32), "the 64-bit word of 2^32 read as ZZ32 raises")
++  assert(lm1.word.asZZ32 = -1, "the 64-bit word of -1 read as ZZ32")
++  assert(n31.word.asZZ64 = -2147483648, "the word of NN32 2^31 read as ZZ64 reads signed")
++  assert(n31.asZZ64 = 2147483648, "NN32 2^31 as ZZ64 keeps the value")
++
++  (* The chapter's out-direction, on the numbers. *)
++  assert(lm1.signedIndex() = -1, "signedIndex of ZZ64 -1")
++  assert(overflows(fn () => lm1.unsignedIndex()), "unsignedIndex of ZZ64 -1 raises")
++  assert(n31.signedIndex() = -2147483648, "signedIndex of NN32 2^31")
++  assert(overflows(fn () => n31.unsignedIndex()), "unsignedIndex of NN32 2^31 raises")
++  l7: ZZ64 = 7
++  assert(l7.unsignedIndex() = 7, "unsignedIndex of ZZ64 7")
++
++  (* The numeral coercion. *)
++  w3: BinaryWord[\3\] = 255
++  assert(w3.word.asNN32 = 255, "255 at the 8-bit word, unsigned")
++  assert(w3.word.asZZ32 = -1, "255 at the 8-bit word, signed")
++  w0: BinaryWord[\0\] = 1
++  assert(w0.word.asNN32 = 1, "1 at the 1-bit word, unsigned")
++  assert(w0.word.asZZ32 = -1, "1 at the 1-bit word, signed")
++
++  (* The comparisons agree with the integers'. *)
++  assert(zm1.signedLT(z0), "-1 before 0, signed")
++  deny(zm1.unsignedLT(z0), "2^32-1 not before 0, unsigned")
++  assert(z0.unsignedLT(zm1), "0 before 2^32-1, unsigned")
++  println("PASS")
++end
++
++end
+diff --git a/ProjectFortress/one_library_tests/OneLibraryRunBinaryWordLink.test b/ProjectFortress/one_library_tests/OneLibraryRunBinaryWordLink.test
+new file mode 100644
+index 0000000000..637e4e7046
+--- /dev/null
++++ b/ProjectFortress/one_library_tests/OneLibraryRunBinaryWordLink.test
+@@ -0,0 +1,5 @@
++# The fixed-width integers as binary words, compiled under the one library's selection: the word, its readings, the halves, the bits, the comparisons and the numeral coercion.
++tests=OneLibraryRunBinaryWordLink
++link
++run
++run_out_contains=PASS
+diff --git a/ProjectFortress/one_library_tests/XXXBinaryWordConcatSixtyFourRefused.test b/ProjectFortress/one_library_tests/XXXBinaryWordConcatSixtyFourRefused.test
+new file mode 100644
+index 0000000000..920628846c
+--- /dev/null
++++ b/ProjectFortress/one_library_tests/XXXBinaryWordConcatSixtyFourRefused.test
+@@ -0,0 +1,3 @@
++tests=BinaryWordConcatSixtyFourRefused
++compile
++compile_err_contains=its where clause requires 6 < 6.
+diff --git a/ProjectFortress/one_library_tests/XXXBinaryWordLeafSevenRefused.test b/ProjectFortress/one_library_tests/XXXBinaryWordLeafSevenRefused.test
+new file mode 100644
+index 0000000000..86d6d4c5db
+--- /dev/null
++++ b/ProjectFortress/one_library_tests/XXXBinaryWordLeafSevenRefused.test
+@@ -0,0 +1,3 @@
++tests=BinaryWordLeafSevenRefused
++compile
++compile_err_contains=does not meet the where clause of Word: 7 <= 6.
+diff --git a/ProjectFortress/one_library_tests/XXXBinaryWordLowHalfZeroRefused.test b/ProjectFortress/one_library_tests/XXXBinaryWordLowHalfZeroRefused.test
+new file mode 100644
+index 0000000000..30fdb38efa
+--- /dev/null
++++ b/ProjectFortress/one_library_tests/XXXBinaryWordLowHalfZeroRefused.test
+@@ -0,0 +1,3 @@
++tests=BinaryWordLowHalfZeroRefused
++compile
++compile_err_contains=Ill-formed type: Word[\\0-1\\]
+diff --git a/ProjectFortress/one_library_tests/XXXBinaryWordNumeralBeyondRefused.test b/ProjectFortress/one_library_tests/XXXBinaryWordNumeralBeyondRefused.test
+new file mode 100644
+index 0000000000..a47c533088
+--- /dev/null
++++ b/ProjectFortress/one_library_tests/XXXBinaryWordNumeralBeyondRefused.test
+@@ -0,0 +1,3 @@
++tests=BinaryWordNumeralBeyondRefused
++compile
++compile_err_contains=but declared type is BinaryWord[\\3\\].
+diff --git a/ProjectFortress/one_library_tests/XXXBinaryWordTraitSevenRefused.test b/ProjectFortress/one_library_tests/XXXBinaryWordTraitSevenRefused.test
+new file mode 100644
+index 0000000000..fc64ac06e3
+--- /dev/null
++++ b/ProjectFortress/one_library_tests/XXXBinaryWordTraitSevenRefused.test
+@@ -0,0 +1,3 @@
++tests=BinaryWordTraitSevenRefused
++compile
++compile_err_contains=does not meet the where clause of BinaryWord: 7 <= 6.
+diff --git a/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/MethodClosure.java b/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/MethodClosure.java
+index 4bc05d2e14..4aaaae8cde 100644
+--- a/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/MethodClosure.java
++++ b/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/MethodClosure.java
+@@ -55,7 +55,7 @@ public class MethodClosure extends FunctionClosure implements Method {
+      * to be called by the functional method wrapper.
+      */
+     protected List<Parameter> adjustParameterList(List<Parameter> params2) {
+-        return selfParameterIndex == -1 ? params2 : Useful.removeIndex(selfParameterIndex, params2);
++        return selfParameterIndex == -1 || params2.isEmpty() ? params2 : Useful.removeIndex(selfParameterIndex, params2);
+     }
+ 
+     // The choice of evaluation environment is the only difference between applying
+diff --git a/ProjectFortress/tests/BinaryWordConcatSixtyFourRefusedWalk.fss b/ProjectFortress/tests/BinaryWordConcatSixtyFourRefusedWalk.fss
+new file mode 100644
+index 0000000000..c66e04fddd
+--- /dev/null
++++ b/ProjectFortress/tests/BinaryWordConcatSixtyFourRefusedWalk.fss
+@@ -0,0 +1,10 @@
++(* Two 64-bit words do not join: the condition b < 6 of the inherited || fails at ZZ64. *)
++component BinaryWordConcatSixtyFourRefusedWalk
++export Executable
++
++x: ZZ64 = 1
++y = x || x
++
++run() = println("FAIL: the refused initialiser above was accepted")
++
++end
+diff --git a/ProjectFortress/tests/BinaryWordConcatSixtyFourRefusedWalk.test b/ProjectFortress/tests/BinaryWordConcatSixtyFourRefusedWalk.test
+new file mode 100644
+index 0000000000..f089d5fb23
+--- /dev/null
++++ b/ProjectFortress/tests/BinaryWordConcatSixtyFourRefusedWalk.test
+@@ -0,0 +1 @@
++load_exception_contains=Failed to find any matching overload, args = (1: ZZ64,1: ZZ64)
+diff --git a/ProjectFortress/tests/BinaryWordLeafSevenRefusedWalk.fss b/ProjectFortress/tests/BinaryWordLeafSevenRefusedWalk.fss
+new file mode 100644
+index 0000000000..f825959ad6
+--- /dev/null
++++ b/ProjectFortress/tests/BinaryWordLeafSevenRefusedWalk.fss
+@@ -0,0 +1,9 @@
++(* The plain word at 7 breaks the leaf's condition b <= 6 where it is made. *)
++component BinaryWordLeafSevenRefusedWalk
++export Executable
++
++w7 = Word[\7\](0)
++
++run() = println("FAIL: the refused initialiser above was accepted")
++
++end
+diff --git a/ProjectFortress/tests/BinaryWordLeafSevenRefusedWalk.test b/ProjectFortress/tests/BinaryWordLeafSevenRefusedWalk.test
+new file mode 100644
+index 0000000000..cb0af2e6f8
+--- /dev/null
++++ b/ProjectFortress/tests/BinaryWordLeafSevenRefusedWalk.test
+@@ -0,0 +1 @@
++load_exception_contains=does not meet the where clause of Word: 7 <= 6.
+diff --git a/ProjectFortress/tests/BinaryWordLinkWalk.fss b/ProjectFortress/tests/BinaryWordLinkWalk.fss
+new file mode 100644
+index 0000000000..440f9ea2d1
+--- /dev/null
++++ b/ProjectFortress/tests/BinaryWordLinkWalk.fss
+@@ -0,0 +1,174 @@
++component BinaryWordLinkWalk
++export Executable
++
++(* The fixed-width integers are binary words of their width (binary.tex, section "Binary Words"): the plain word and its readings, the halves, concatenation, the bits, the comparisons and the numeral coercion. *)
++
++overflows(f: () -> Any): Boolean =
++  try
++    ignore(f())
++    false
++  catch e
++    IntegerOverflow => true
++  end
++
++low(w: BinaryWord[\6\]): Word[\5\] = w.lowHalf
++
++kind(x: ZZ64): String = "ZZ64"
++kind(x: NN64): String = "NN64"
++kind(x: Word[\6\]): String = "Word6"
++kind(x: BinaryWord[\6\]): String = "BinaryWord6"
++
++run(): () = do
++  (* Each value's word read back at its own type gives the value. *)
++  zmin: ZZ32 = -2147483648
++  zm1: ZZ32 = -1
++  z0: ZZ32 = 0
++  z1: ZZ32 = 1
++  zmax: ZZ32 = 2147483647
++  assert(zmin.word.asZZ32 = zmin, "ZZ32 minimum round trip")
++  assert(zm1.word.asZZ32 = zm1, "ZZ32 -1 round trip")
++  assert(z0.word.asZZ32 = z0, "ZZ32 0 round trip")
++  assert(z1.word.asZZ32 = z1, "ZZ32 1 round trip")
++  assert(zmax.word.asZZ32 = zmax, "ZZ32 maximum round trip")
++  n0: NN32 = 0
++  nmax: NN32 = 4294967295
++  assert(n0.word.asNN32 = n0, "NN32 0 round trip")
++  assert(nmax.word.asNN32 = nmax, "NN32 maximum round trip")
++  lmin: ZZ64 = -9223372036854775808
++  lm1: ZZ64 = -1
++  lmax: ZZ64 = 9223372036854775807
++  assert(lmin.word.asZZ64 = lmin, "ZZ64 minimum round trip")
++  assert(lm1.word.asZZ64 = lm1, "ZZ64 -1 round trip")
++  assert(lmax.word.asZZ64 = lmax, "ZZ64 maximum round trip")
++  u0: NN64 = 0
++  umax: NN64 = 18446744073709551615
++  assert(u0.word.asNN64 = u0, "NN64 0 round trip")
++  assert(umax.word.asNN64 = umax, "NN64 maximum round trip")
++
++  (* The word read with the other sign is today's bitsAs getter. *)
++  assert(zm1.word.asNN32 = 4294967295, "ZZ32 -1 read unsigned")
++  assert(zm1.word.asNN32 = zm1.bitsAsNN32, "ZZ32 -1 read unsigned, as bitsAsNN32")
++  n31: NN32 = 2147483648
++  assert(n31.word.asZZ32 = -2147483648, "NN32 2^31 read signed")
++  assert(n31.word.asZZ32 = n31.bitsAsZZ32, "NN32 2^31 read signed, as bitsAsZZ32")
++  assert(lm1.word.asNN64 = 18446744073709551615, "ZZ64 -1 read unsigned")
++  assert(lm1.word.asNN64 = lm1.bitsAsNN64, "ZZ64 -1 read unsigned, as bitsAsNN64")
++  u63: NN64 = 9223372036854775808
++  assert(u63.word.asZZ64 = lmin, "NN64 2^63 read signed")
++  assert(u63.word.asZZ64 = u63.bitsAsZZ64, "NN64 2^63 read signed, as bitsAsZZ64")
++
++  (* One word under two disciplines, and no = by bits between the numbers. *)
++  assert(zm1.word = nmax.word, "ZZ32 -1 and NN32 2^32-1 are one word")
++  deny(zm1.word = z1.word, "ZZ32 -1 and 1 are two words")
++  deny(lm1 = umax, "ZZ64 -1 and NN64 2^64-1 are not equal numbers")
++
++  (* A number is a word: a function over the trait takes each leaf, and dispatch tells the leaves apart. *)
++  w6: Word[\6\] = umax.word
++  assert(low(lm1) = low(umax), "the low half of ZZ64 -1 and of NN64 2^64-1")
++  assert(low(umax) = low(w6), "the low half of NN64 2^64-1 and of its word")
++  assert(kind(lm1), "ZZ64", "ZZ64 runs its own declaration")
++  assert(kind(umax), "NN64", "NN64 runs its own declaration")
++  assert(kind(w6), "Word6", "the 64-bit word runs its own declaration")
++  bw: BinaryWord[\6\] = lm1
++  assert(kind(bw), "ZZ64", "a ZZ64 held at the 64-bit word trait runs the ZZ64 declaration")
++
++  (* The halving law and the bits, on 0123456789ABCDEF. *)
++  v: NN64 = 81985529216486895
++  assert(v.highHalf.asNN64 = 19088743, "the high half")
++  assert(v.lowHalf.asNN64 = 2309737967, "the low half")
++  h: ZZ = v.highHalf.asNN64.asZZ
++  l: ZZ = v.lowHalf.asNN64.asZZ
++  assert(v.asZZ = h 4294967296 + l, "v = h 2^32 + l")
++  assert(v.lowHalf.lowHalf.asNN64 = 52719, "the low half of the low half")
++  assert(v.lowHalf.highHalf.asNN64 = 35243, "the high half of the low half")
++  assert(v.lowHalf.lowHalf.lowHalf.asNN64 = 239, "the low byte")
++  assert(v.lowHalf.lowHalf.highHalf.asNN64 = 205, "the second byte")
++  assert(v.lowHalf.lowHalf.lowHalf.lowHalf.asNN64 = 15, "the low nibble")
++  assert(v.lowHalf.lowHalf.lowHalf.highHalf.asNN64 = 14, "the second nibble")
++  for m <- 0#32 do
++    assert(v.lowHalf.bit(m) = v.bit(m), "a bit of the low half")
++    assert(v.highHalf.bit(m) = v.bit(m + 32), "a bit of the high half")
++  end
++  assert(v.bit(0).asNN64 = 1, "bit 0")
++  assert(v.bit(1).asNN64 = 1, "bit 1")
++  assert(v.bit(4).asNN64 = 0, "bit 4")
++  assert(v.bit(64).asNN64 = 0, "bit 64 is zero")
++  assert(v.bit(-1).asNN64 = 0, "bit -1 is zero")
++  assert((v.highHalf || v.lowHalf) = v.word, "the halves joined")
++  (* Two 32-bit numbers join into a 64-bit word; a 32-bit number's halves are 16-bit words. *)
++  j: Word[\6\] = zm1 || z1
++  assert(j.asNN64 = 18446744069414584321, "ZZ32 -1 joined with 1, unsigned")
++  assert(j.asZZ64 = -4294967295, "ZZ32 -1 joined with 1, signed")
++  hz: Word[\4\] = zm1.lowHalf
++  assert(hz.asNN32 = 65535, "the low half of ZZ32 -1 is a 16-bit word of ones")
++
++  (* Today's narrow, through the view. *)
++  y1: ZZ64 = 4294967301
++  y2: ZZ64 = 2147483648
++  y3: ZZ64 = -2147483649
++  assert(y1.lowHalf.asZZ32 = narrow(y1), "low half of 2^32+5, as narrow")
++  assert(y1.lowHalf.asZZ32 = 5, "low half of 2^32+5")
++  assert(y2.lowHalf.asZZ32 = narrow(y2), "low half of 2^31, as narrow")
++  assert(y2.lowHalf.asZZ32 = -2147483648, "low half of 2^31")
++  assert(y3.lowHalf.asZZ32 = narrow(y3), "low half of -2^31-1, as narrow")
++  assert(y3.lowHalf.asZZ32 = 2147483647, "low half of -2^31-1")
++  assert(lm1.lowHalf.asZZ32 = narrow(lm1), "low half of -1, as narrow")
++  assert(lm1.lowHalf.asZZ32 = -1, "low half of -1")
++  t32: NN64 = 4294967296
++  assert(umax.lowHalf.asNN32 = narrow(umax), "low half of 2^64-1, as narrow")
++  assert(umax.lowHalf.asNN32 = 4294967295, "low half of 2^64-1")
++  assert(u63.lowHalf.asNN32 = narrow(u63), "low half of 2^63, as narrow")
++  assert(u63.lowHalf.asNN32 = 0, "low half of 2^63")
++  assert(t32.lowHalf.asNN32 = narrow(t32), "low half of 2^32, as narrow")
++  assert(t32.lowHalf.asNN32 = 0, "low half of 2^32")
++  (* UnsignedTest's narrow(widen(x)), through the view. *)
++  x4: NN32 = 4
++  x1: NN32 = 1
++  xm: NN32 = DOTMINUS x1
++  xt: NN32 = x1 LSHIFT 31
++  assert(x4.asNN64.lowHalf.asNN32 = x4, "4 widened and its low half")
++  assert(xm.asNN64.lowHalf.asNN32 = xm, "DOTMINUS 1 widened and its low half")
++  assert(xt.asNN64.lowHalf.asNN32 = xt, "1 LSHIFT 31 widened and its low half")
++
++  (* The byte path, standing in for the small types. *)
++  b56: ZZ32 = -56
++  b200: ZZ32 = 200
++  assert(b56.lowHalf.lowHalf.asNN32 = 200, "the low byte of -56, unsigned")
++  assert(b56.lowHalf.lowHalf.asZZ32 = -56, "the low byte of -56, signed")
++  assert(b200.lowHalf.lowHalf.asZZ32 = -56, "the low byte of 200, signed")
++  c56: ZZ64 = -56
++  assert(c56.lowHalf.lowHalf.lowHalf.asZZ64 = -56, "the low byte of -56 at 64 bits, signed")
++  assert(c56.lowHalf.lowHalf.lowHalf.asNN64 = 200, "the low byte of -56 at 64 bits, unsigned")
++
++  (* The readings check, and one name on two layers. *)
++  p32: ZZ64 = 4294967296
++  assert(overflows(fn () => lm1.word.asNN32), "the 64-bit word of -1 read as NN32 raises")
++  assert(overflows(fn () => p32.word.asZZ32), "the 64-bit word of 2^32 read as ZZ32 raises")
++  assert(lm1.word.asZZ32 = -1, "the 64-bit word of -1 read as ZZ32")
++  assert(n31.word.asZZ64 = -2147483648, "the word of NN32 2^31 read as ZZ64 reads signed")
++  assert(n31.asZZ64 = 2147483648, "NN32 2^31 as ZZ64 keeps the value")
++
++  (* The chapter's out-direction, on the numbers. *)
++  assert(lm1.signedIndex() = -1, "signedIndex of ZZ64 -1")
++  assert(overflows(fn () => lm1.unsignedIndex()), "unsignedIndex of ZZ64 -1 raises")
++  assert(n31.signedIndex() = -2147483648, "signedIndex of NN32 2^31")
++  assert(overflows(fn () => n31.unsignedIndex()), "unsignedIndex of NN32 2^31 raises")
++  l7: ZZ64 = 7
++  assert(l7.unsignedIndex() = 7, "unsignedIndex of ZZ64 7")
++
++  (* The numeral coercion. *)
++  w3: BinaryWord[\3\] = 255
++  assert(w3.word.asNN32 = 255, "255 at the 8-bit word, unsigned")
++  assert(w3.word.asZZ32 = -1, "255 at the 8-bit word, signed")
++  w0: BinaryWord[\0\] = 1
++  assert(w0.word.asNN32 = 1, "1 at the 1-bit word, unsigned")
++  assert(w0.word.asZZ32 = -1, "1 at the 1-bit word, signed")
++
++  (* The comparisons agree with the integers'. *)
++  assert(zm1.signedLT(z0), "-1 before 0, signed")
++  deny(zm1.unsignedLT(z0), "2^32-1 not before 0, unsigned")
++  assert(z0.unsignedLT(zm1), "0 before 2^32-1, unsigned")
++  println("PASS")
++end
++
++end
+diff --git a/ProjectFortress/tests/BinaryWordLowHalfZeroRefusedWalk.fss b/ProjectFortress/tests/BinaryWordLowHalfZeroRefusedWalk.fss
+new file mode 100644
+index 0000000000..b40bd9fa9c
+--- /dev/null
++++ b/ProjectFortress/tests/BinaryWordLowHalfZeroRefusedWalk.fss
+@@ -0,0 +1,10 @@
++(* The low half of the one-bit word is refused by its condition b > 0. *)
++component BinaryWordLowHalfZeroRefusedWalk
++export Executable
++
++w0: BinaryWord[\0\] = 1
++low = w0.lowHalf
++
++run() = println("FAIL: the refused initialiser above was accepted")
++
++end
+diff --git a/ProjectFortress/tests/BinaryWordLowHalfZeroRefusedWalk.test b/ProjectFortress/tests/BinaryWordLowHalfZeroRefusedWalk.test
+new file mode 100644
+index 0000000000..b6a829ce7a
+--- /dev/null
++++ b/ProjectFortress/tests/BinaryWordLowHalfZeroRefusedWalk.test
+@@ -0,0 +1 @@
++load_exception_contains=Method lowHalf is not applicable: its where clause requires 0 > 0.
+diff --git a/ProjectFortress/tests/BinaryWordNumeralBeyondRefusedWalk.fss b/ProjectFortress/tests/BinaryWordNumeralBeyondRefusedWalk.fss
+new file mode 100644
+index 0000000000..8c316e3b71
+--- /dev/null
++++ b/ProjectFortress/tests/BinaryWordNumeralBeyondRefusedWalk.fss
+@@ -0,0 +1,9 @@
++(* A numeral beyond the 8-bit word's range is refused by the coercion's condition. *)
++component BinaryWordNumeralBeyondRefusedWalk
++export Executable
++
++w: BinaryWord[\3\] = 256
++
++run() = println("FAIL: the refused initialiser above was accepted")
++
++end
+diff --git a/ProjectFortress/tests/BinaryWordNumeralBeyondRefusedWalk.test b/ProjectFortress/tests/BinaryWordNumeralBeyondRefusedWalk.test
+new file mode 100644
+index 0000000000..8b92a1e1da
+--- /dev/null
++++ b/ProjectFortress/tests/BinaryWordNumeralBeyondRefusedWalk.test
+@@ -0,0 +1 @@
++load_exception_contains=Type mismatch binding 256
+diff --git a/ProjectFortress/tests/BinaryWordTraitSevenRefusedWalk.fss b/ProjectFortress/tests/BinaryWordTraitSevenRefusedWalk.fss
+new file mode 100644
+index 0000000000..c897853f33
+--- /dev/null
++++ b/ProjectFortress/tests/BinaryWordTraitSevenRefusedWalk.fss
+@@ -0,0 +1,9 @@
++(* The binary word at 7 breaks the trait's condition b <= 6 where it is used. *)
++component BinaryWordTraitSevenRefusedWalk
++export Executable
++
++w7: BinaryWord[\7\] = 1
++
++run() = println("FAIL: the refused initialiser above was accepted")
++
++end
+diff --git a/ProjectFortress/tests/BinaryWordTraitSevenRefusedWalk.test b/ProjectFortress/tests/BinaryWordTraitSevenRefusedWalk.test
+new file mode 100644
+index 0000000000..c60e0e536a
+--- /dev/null
++++ b/ProjectFortress/tests/BinaryWordTraitSevenRefusedWalk.test
+@@ -0,0 +1 @@
++load_exception_contains=does not meet the where clause of BinaryWord: 7 <= 6.
+diff --git a/ProjectFortress/tests/SizeConditionFunctionalMethodUnformedWalk.fss b/ProjectFortress/tests/SizeConditionFunctionalMethodUnformedWalk.fss
+new file mode 100644
+index 0000000000..2fa6275ac3
+--- /dev/null
++++ b/ProjectFortress/tests/SizeConditionFunctionalMethodUnformedWalk.fss
+@@ -0,0 +1,18 @@
++component SizeConditionFunctionalMethodUnformedWalk
++export Executable
++
++(* An object at a size where an inherited functional method's size condition fails is made; the method is not formed there. *)
++trait W[\nat b\] excludes { String }
++  opr ||(self, other: W[\b\]): ZZ32 where { b < 6 } = 1
++end
++object Five extends W[\5\] end
++object Six extends W[\6\] end
++
++run(): () = do
++  f = Five
++  s = Six
++  assert(f || f, 1, "the method at 5")
++  println("PASS")
++end
++
++end
