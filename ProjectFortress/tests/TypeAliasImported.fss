@@ -1,0 +1,20 @@
+(* Type aliases that an api declares, used by a component that imports the api: an alias of a number type, of a trait of the api and of a tuple of aliases (types-vals-vars.tex, section "Type Aliases"). *)
+component TypeAliasImported
+import TypeAliasApi.{...}
+export Executable
+
+twice(i: Idx): Idx = inc(inc(i))
+larger(f: Figure, g: Figure): Figure = if f.area() >= g.area() then f else g end
+
+run(): () = do
+    x: Idx = 40
+    assert(twice(x), 42, "the api's alias of ZZ32")
+    a: Figure = Square(3)
+    b: Shape = Square(2)
+    assert(larger(a, b).area(), 9, "the api's alias of its own trait")
+    fs: Figures = (a, b)
+    assert(sumAreas(fs), 13, "the api's alias of a tuple of aliases")
+    println("TypeAliasImported ran")
+end
+
+end

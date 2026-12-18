@@ -62,7 +62,6 @@ import com.sun.fortress.useful.HasAt
  * in the Fortress language specification Version 1.0.
  *
  * The following declarations are not checked yet:
- *     type aliases
  *     dimensions
  *     units
  *     tests
@@ -429,6 +428,49 @@ object ExportChecker {
     errors
   }
   // End of checkExports
+
+  /* Called by com.sun.fortress.compiler.TypeAliasExpander, which expands every
+   * use of a type alias before the checker, on both paths, and then drops the
+   * component's alias declarations: so this half of the export check runs
+   * there, on each api that the component exports.
+   *
+   * From the spec:
+   * "Type aliases and dimension, unit, test and property declarations
+   *  are satisfied only by declarations that are the same."
+   * Each declaration is compared with the uses of aliases in it expanded, the
+   * api's in the api, the component's in the component.
+   */
+  def checkTypeAliases(componentName: APIName,
+                       inComp: JavaList[TypeAlias],
+                       apiName: APIName,
+                       inAPI: JavaList[TypeAlias]): JavaList[StaticError] = {
+    val errors = new ArrayList[StaticError]()
+    val comp = toListFromImmutable(inComp).map(a => (a.getName.getText, a)).toMap
+    var missing = List[TypeAlias]()
+    var wrong = List[TypeAlias]()
+    for ( a <- toListFromImmutable(inAPI) )
+      comp.get(a.getName.getText) match {
+        case Some(c) => if ( ! equalTypeAliases(a, c) ) wrong = a :: wrong
+        case None => missing = a :: missing
+      }
+    def bySpan(x: TypeAlias, y: TypeAlias) =
+      NodeUtil.getSpan(x).toString < NodeUtil.getSpan(y).toString
+    if ( ! missing.isEmpty )
+      error(errors, componentName,
+            "Component " + componentName + " exports API " + apiName +
+            "\n    but does not define all declarations in " + apiName +
+            ".\n    Missing declarations: {" +
+            missing.sortWith(bySpan).map(aliasMessage).mkString(",\n                           ") + "}")
+    if ( ! wrong.isEmpty )
+      error(errors, componentName,
+            "The following declarations in API " + apiName +
+            " are not matched\n    by the declarations in component " +
+            componentName + ".\n    Unmatched declarations: {\n        " +
+            wrong.sortWith(bySpan).map(a => "(" + aliasMessage(a) +
+                                       ",\n         due to a different declaration of the type alias)")
+                 .mkString(",\n        ") + "\n    }")
+    errors
+  }
   
   private def existsMatching(g: FnDecl, set: Set[FnDecl]): Boolean = {
     for ( f <- set ) {
@@ -452,6 +494,25 @@ object ExportChecker {
   private def getMessage(n: ASTNode) =
     if ( NodeUtil.isTraitObjectDecl(n) ) n.toString
     else n.toString + " at " + NodeUtil.getSpan(n)
+
+  /* A type alias as a message names it: its name, its static parameters, the
+   * type that it stands for, and its place.
+   */
+  private def aliasMessage(a: TypeAlias) = {
+    val sparams = toListFromImmutable(a.getStaticParams)
+    "type " + a.getName.getText +
+    (if (sparams.isEmpty) "" else sparams.mkString("[\\", ", ", "\\]")) +
+    " = " + a.getTypeDef + " at " + NodeUtil.getSpan(a)
+  }
+
+  /* Returns true if two type aliases are the same: the same name, the same
+   * static parameters and the same type.
+   */
+  private def equalTypeAliases(inAPI: TypeAlias, inComp: TypeAlias): Boolean =
+    inAPI.getName.getText == inComp.getName.getText &&
+    equalListStaticParams(toListFromImmutable(inAPI.getStaticParams),
+                          toListFromImmutable(inComp.getStaticParams)) &&
+    equalTypes(inAPI.getTypeDef, inComp.getTypeDef)
 
   private def addMessage(original: String, added: String) =
     if ( added.equals("") ) original

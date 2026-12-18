@@ -60,20 +60,23 @@ public class PreTypeCheckDesugarer {
     public static ApiResult desugarApis(Map<APIName, ApiIndex> apis,
                                         GlobalEnvironment env) {
         HashSet<Api> desugaredApis = new HashSet<Api>();
+        List<StaticError> errors = new ArrayList<StaticError>();
 
         for (ApiIndex apiIndex : apis.values()) {
-            Api api = desugarApi(apiIndex,env);
+            Api api = desugarApi(apiIndex,env,errors);
             desugaredApis.add(api);
         }
         return new ApiResult
             (IndexBuilder.buildApis(desugaredApis,
                                     env,
                                     System.currentTimeMillis()).apis(),
-             IterUtil.<StaticError>empty());
+             errors);
     }
 
-    public static Api desugarApi(ApiIndex apiIndex, GlobalEnvironment env) {
+    public static Api desugarApi(ApiIndex apiIndex, GlobalEnvironment env, List<StaticError> errors) {
         Api api = (Api)apiIndex.ast();
+        // Expand the uses of type aliases (types-vals-vars.tex, "Type Aliases").
+        api = new TypeAliasExpander(env, apiIndex, errors).expand(api);
         return api;
     }
 
@@ -93,10 +96,10 @@ public class PreTypeCheckDesugarer {
                           GlobalEnvironment env)
     {
         HashSet<Component> desugaredComponents = new HashSet<Component>();
-        Iterable<? extends StaticError> errors = new HashSet<StaticError>();
+        List<StaticError> errors = new ArrayList<StaticError>();
 
         for (Map.Entry<APIName, ComponentIndex> component : components.entrySet()) {
-            desugaredComponents.add(desugarComponent(component.getValue(), env));
+            desugaredComponents.add(desugarComponent(component.getValue(), env, errors));
         }
         return new ComponentResult
             (IndexBuilder.buildComponents(desugaredComponents,
@@ -105,8 +108,14 @@ public class PreTypeCheckDesugarer {
     }
 
     public static Component desugarComponent(ComponentIndex component,
-                                             GlobalEnvironment env) {
+                                             GlobalEnvironment env,
+                                             List<StaticError> errors) {
         Component comp = (Component) component.ast();
+
+        // Expand the uses of type aliases first, so that every later phase,
+        // the checker and walk alike, sees only the types they stand for
+        // (types-vals-vars.tex, "Type Aliases").
+        comp = new TypeAliasExpander(env, component, errors).expand(comp);
 
         // Desugar compound/tuple assignments and all uses of subscripts.
         if (Shell.getAssignmentDesugaring()) {

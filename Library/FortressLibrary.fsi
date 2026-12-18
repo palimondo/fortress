@@ -781,6 +781,16 @@ value object ZZ extends { AnyIntegral, Integral[\ZZ\] }
     shift(self, k:AnyIntegral): ZZ
 end
 
+(** The double-struck spelling of each number type, an alias of the type. **)
+type ℤ32 = ZZ32
+type ℤ64 = ZZ64
+type ℤ = ZZ
+type ℕ32 = NN32
+type ℕ64 = NN64
+type ℚ = QQ
+type ℝ32 = RR32
+type ℝ64 = RR64
+
 (************************************************************
 * \subsection*{Generator support}
 ************************************************************

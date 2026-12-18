@@ -1,0 +1,3 @@
+load_exception_WIcontains=Component ExportTypeAliasMissing exports API ExportTypeAliasMissing but does not define all declarations in ExportTypeAliasMissing.
+load_exception_contains=Missing declarations: {type Count
+load_exception_does_not_contain=type Idx

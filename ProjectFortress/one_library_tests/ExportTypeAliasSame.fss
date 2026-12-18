@@ -1,0 +1,20 @@
+(* A component that declares each type alias of the api that it exports, the same, satisfies the api (components/source-code.tex, section "Export Statements"), and the checker compares instances of its generic types beside the api's aliases. *)
+component ExportTypeAliasSame
+export ExportTypeAliasSame
+
+object Box[\T\](v: T) end
+trait Tag end
+object Red extends Tag end
+
+type Idx = ZZ32
+type Boxed[\T\] = Box[\T\]
+type Tags = Box[\Tag\]
+
+pick(b: Boxed[\Idx\]): Idx = b.v
+pick(b: Box[\String\]): Idx = 0
+name(t: Tags): String = "tag"
+
+picked(): Idx = pick(Box[\ZZ32\](3)) + pick(Box[\String\]("s"))
+named(): String = name(Box[\Tag\](Red))
+
+end

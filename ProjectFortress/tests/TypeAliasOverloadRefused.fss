@@ -1,0 +1,15 @@
+(* An alias makes no new type, so two declarations that differ only by an alias and the type it stands for are one declaration twice (types-vals-vars.tex, section "Type Aliases"; overloading.tex, section "Principles of Overloading"). *)
+component TypeAliasOverloadRefused
+export Executable
+
+type Idx = ZZ32
+
+g(x: Idx): ZZ32 = 1
+g(x: ZZ32): ZZ32 = 2
+
+run(): () = do
+    y: ZZ32 = 5
+    println("TypeAliasOverloadRefused accepted, g(y) = " g(y))
+end
+
+end

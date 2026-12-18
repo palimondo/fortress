@@ -1,0 +1,1 @@
+load_exception_matches=(?s)(?=.*Recursive type alias: R\\b)(?=.*Recursive type alias: A\\b)(?=.*Recursive type alias: B\\b).*
