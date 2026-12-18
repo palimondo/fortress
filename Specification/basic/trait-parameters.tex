@@ -383,6 +383,51 @@ occur either as a static parameter or as a \KWD{where}-clause variable.
 \appref{where-calculus} describes a Fortress core calculus with
 \KWD{where} clauses.
 
+The arithmetic constraints of a \KWD{where} clause, its comparisons and
+equations of \KWD{nat} and \KWD{int} static expressions
+(\secref{static-expr}), are its \emph{size conditions}.
+A size condition is a boolean static expression, decided at each instance
+of its declaration at that instance's static arguments, and computed
+exactly: each operation and each comparison is computed on the integers,
+not on values of \EXP{\mathbb{Z}32}, so that \EXP{2^{(2^{6})} > 0} holds.
+The exponent of a power in a size is a numeral, a name, or any size in
+parentheses, as in \EXP{2^{(b-1)}}.
+A call of a functional or a method is a static error where a size condition
+of its declaration is false at the call's static arguments and, for a
+method, at those of its receiver's type.
+A use of a trait or object type, as a declared type, in a constructor call
+or as an entry of an \KWD{extends} clause, is a static error where a size
+condition of the type's own \KWD{where} clause is false at the type's
+static arguments.
+A coercion whose size condition is false at its static arguments, those of
+the type that it coerces to among them, does not apply, so that a numeral
+outside the bound that a numeral coercion states is a static error
+(\secref{literals}).
+A size condition that is not computed where every size in it is a numeral,
+as a power that is not computed (\secref{static-expr}), is an error there
+as a false one is.
+At a call or a coercion, a size condition that names a static parameter of
+the code around it holds only where a \KWD{where} clause around it states
+the same condition, written alike once each operation on numerals is
+computed (\chapref{types}); otherwise the call is a static error, and the
+coercion does not apply.
+At a use of a type, such a condition is decided where an instance of the
+type is made: an instance whose static arguments make a size condition of
+its type false is not made, and the program fails there, with an error
+that names the condition.
+A member of a trait or object whose own size condition is false at an
+instance does not exist at that instance: none of its declared types is
+formed there, and a call of it there is a static error.
+So in an object \EXP{W\llbracket\KWD{nat}\;b\rrbracket} with a method
+\EXP{\VAR{low}()\COLON W\llbracket{}b-1\rrbracket \KWD{where} \{b > 0\}},
+the instance \EXP{W\llbracket{}0\rrbracket} is made, and \VAR{low} cannot be
+called on it.
+\revision{revival-size-conditions}{This paragraph is new. The Working Draft
+of February 2011 lists arithmetic constraints among the forms of a
+\KWD{where} clause, and says neither when one is decided nor what follows
+where one is false; its grammar takes only a numeral or a name as the
+exponent of a power in a size.}
+
 An entry of an \KWD{extends} clause may carry a \KWD{where} clause of its
 own (\secref{trait-decls}).
 If that clause introduces no \KWD{where}-clause variable and all its

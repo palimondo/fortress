@@ -7352,6 +7352,101 @@ array index.  For example:
 \item[Route C] The same under route~C.
 \end{description}
 
+\subsection{Size conditions}
+\seclabel{revival-size-conditions}
+
+\begin{description}
+\item[Affected sections] \secref{where-clauses}; the rule \emph{IntExpr} of
+the grammar in \appref{concrete-syntax}.
+\item[Change] A paragraph and a box are added to \secref{where-clauses}.
+The paragraph calls the arithmetic constraints of a \KWD{where} clause its
+size conditions, and says that each is a boolean static expression,
+decided at each instance and computed exactly; that a call, a use of a
+type and a coercion at which a size condition is false, or not computed
+where its sizes are numerals, are static errors, a coercion not applying;
+that at a call or a coercion a condition that names a static parameter of
+the code around it holds only where a \KWD{where} clause around it states
+it alike; that at a use of a type such a condition is decided where the
+instance is made, which is not made where the condition is false; and that a
+member whose own size condition is false at an instance does not exist
+there, so that \EXP{W\llbracket{}0\rrbracket} is made though its method
+\VAR{low} declares the type \EXP{W\llbracket{}b-1\rrbracket}.
+It also says that the exponent of a power in a size is any size in
+parentheses, beside a numeral or a name.
+The rule \emph{IntExpr} of the simplified grammar of
+\appref{concrete-syntax}, which the team marked as not up to date, gains
+the same, a size in parentheses as an exponent, without a box, since its
+tables hold none.
+\item[Rationale] This change does not follow from route~A; it follows the
+decision of 18~December 2026, of the curator of the revival, to build the
+first step of the revival's design of size conditions: each condition
+computed exactly wherever its sizes are numerals, by one evaluator that the
+compiled type checker and the interpreter share.
+The text lists arithmetic constraints among the forms of a \KWD{where}
+clause, and the chapter on binary words bounds its words' sizes with them
+(\chapref{lib:binary}), but it says neither when a condition is decided
+nor what follows where one is false.
+A condition is a static expression, and static expressions are built from
+literals, operators and static parameters (\secref{constant-values}), so it
+is computed exactly, as the numbers of a numeral's coercion are
+(\secref{revival-numeral-numbers}); a size used as a value is a
+\EXP{\mathbb{Z}32} (\secref{natparams}) only in a body.
+A condition whose sizes are numerals is computed by the static check.
+One that names a static parameter of the code around it is met at a call or
+a coercion where the clauses around state it alike, the identity of sizes of
+\chapref{types} applied to conditions, and at a use of a type it is left to
+the instance, as the range of a size's kind is; this reading is the
+revival's default, open to its review.
+That a member exists only where its condition holds lets a type such as the
+binary words' be made at a size where a member's declared type would be ill
+formed.
+The binary chapter writes \EXP{2^{b-1}}, a power whose exponent is a size,
+which the grammar's \emph{IntVal} does not hold; a size in parentheses is
+that exponent.
+The alternative not taken leaves every condition that names a static
+parameter of the code around it to the instance; a reversal to it would
+accept calls that the static check now refuses and decide them where the
+program runs, and would leave a function's or a method's condition
+unchecked on the compiled path, whose class loader sees only a type's.
+The full reasoning is in
+\nolinkurl{explorations/reviews/size-conditions-design-2026-12-18.md}, section
+3.1, and
+\nolinkurl{explorations/compile-ladder/rung-size-conditions-step-one/decision-record.md}
+in the revival's repository.
+\item[Effect] The compiled type checker and the interpreter decide each size
+condition through one evaluator that they share, and the compiled type
+checker refuses as the paragraph says.
+The interpreter, which checks no static types, decides each condition at
+each instance where the program makes it, and refuses there a call, a
+coercion or a type whose condition is false; where it makes an object, it
+forms no declared type of a member whose condition is false
+(\nolinkurl{ProjectFortress/tests/SizeConditionsWalk.fss},
+\nolinkurl{ProjectFortress/tests/SizeConditionMemberUnformedWalk.fss} and the
+refusals beside them, in the revival's repository).
+A call of an inherited functional method that does not exist at its
+instance then fails under the interpreter as a call that no declaration
+fits, not with the condition's words.
+On the compiled path the class loader refuses to make an instance whose
+static argument is outside its parameter's kind, or at which a size
+condition of its type's own \KWD{where} clause is false or not computed,
+with an error that no handler of the program catches
+(\nolinkurl{ProjectFortress/compiler_tests/SizeLoaderConditionCompiled.test}
+and \nolinkurl{ProjectFortress/compiler_tests/NatArithBeyondRun.test}).
+\item[Original text] No such paragraph: the list of the forms of a static
+parameter constraint and the sentences after it,
+\nolinkurl{Specification-1.0-frozen/basic/trait-parameters.tex}, lines
+319--337, are unchanged.
+The rule that the grammar extends,
+\nolinkurl{Specification-1.0-frozen/appendices/grammars/concrete-syntax.tex},
+line 546:
+\begin{quote}
+\begin{tabular}{lll}
+&$|$& \emph{IntExpr} \texttt{\^} \emph{IntVal}\\
+\end{tabular}
+\end{quote}
+\item[Route C] The same under route~C.
+\end{description}
+
 \subsection{Passages not yet revised}
 \seclabel{revival-notrevised}
 
