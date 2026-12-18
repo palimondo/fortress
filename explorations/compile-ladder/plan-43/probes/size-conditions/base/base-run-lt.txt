@@ -1,0 +1,83 @@
+===== SizeWordsBound walk
+com.sun.fortress.exceptions.InterpreterBug: TREE/tmp/probe/base-lt/SizeWordsBound.fss:5:48-51:
+Where clause IntConstraint at TREE/tmp/probe/base-lt/SizeWordsBound.fss:5.48
+Context:
+TREE/tmp/probe/base-lt/SizeWordsBound.fss:5:48-51:
+TREE/tmp/probe/base-lt/SizeWordsBound.fss:12:3-15:
+toplevel:
+
+Turn on "-debug interpreter" for Java-level stack trace.
+java.lang.Throwable
+exit=1
+===== SizeWordsBound compile
+exit=0
+===== SizeWordsBound run
+8
+REACHED: 9 at a word at 3 whose numeral bound is v < 2^b = 8
+exit=0
+===== SizeWordsCall walk
+com.sun.fortress.exceptions.InterpreterBug: TREE/tmp/probe/base-lt/SizeWordsCall.fss:5:48-51:
+Where clause IntConstraint at TREE/tmp/probe/base-lt/SizeWordsCall.fss:5.48
+Context:
+TREE/tmp/probe/base-lt/SizeWordsCall.fss:5:48-51:
+toplevel:
+
+Turn on "-debug interpreter" for Java-level stack trace.
+java.lang.Throwable
+exit=1
+===== SizeWordsCall compile
+TREE/tmp/probe/base-lt/SizeWordsCall.fss:5:1-8:2:
+    Cyclic type hierarchy: Type Word transitively extends/coerces to itself.
+File SizeWordsCall.fss has 1 error.
+exit=255
+===== SizeWordsLowZero walk
+com.sun.fortress.exceptions.InterpreterBug: TREE/tmp/probe/base-lt/SizeWordsLowZero.fss:5:48-51:
+Where clause IntConstraint at TREE/tmp/probe/base-lt/SizeWordsLowZero.fss:5.48
+Context:
+TREE/tmp/probe/base-lt/SizeWordsLowZero.fss:5:48-51:
+TREE/tmp/probe/base-lt/SizeWordsLowZero.fss:12:3-15:
+toplevel:
+
+Turn on "-debug interpreter" for Java-level stack trace.
+java.lang.Throwable
+exit=1
+===== SizeWordsLowZero compile
+TREE/tmp/probe/base-lt/SizeWordsLowZero.fss:14:7-16:
+    Ill-formed type: Word[\0-1\]
+    The static argument -1 is out of range for a nat parameter, whose values are those of NN32, 0 to 4294967295.
+File SizeWordsLowZero.fss has 1 error.
+exit=255
+===== SizeWordsNine walk
+com.sun.fortress.exceptions.InterpreterBug: TREE/tmp/probe/base-lt/SizeWordsNine.fss:5:48-51:
+Where clause IntConstraint at TREE/tmp/probe/base-lt/SizeWordsNine.fss:5.48
+Context:
+TREE/tmp/probe/base-lt/SizeWordsNine.fss:5:48-51:
+toplevel:
+
+Turn on "-debug interpreter" for Java-level stack trace.
+java.lang.Throwable
+exit=1
+===== SizeWordsNine compile
+exit=0
+===== SizeWordsNine run
+512
+REACHED: a word at 9 made
+exit=0
+===== SizeWordsZero walk
+com.sun.fortress.exceptions.InterpreterBug: TREE/tmp/probe/base-lt/SizeWordsZero.fss:5:48-51:
+Where clause IntConstraint at TREE/tmp/probe/base-lt/SizeWordsZero.fss:5.48
+Context:
+TREE/tmp/probe/base-lt/SizeWordsZero.fss:5:48-51:
+TREE/tmp/probe/base-lt/SizeWordsZero.fss:12:3-15:
+toplevel:
+
+Turn on "-debug interpreter" for Java-level stack trace.
+java.lang.Throwable
+exit=1
+===== SizeWordsZero compile
+exit=0
+===== SizeWordsZero run
+1
+REACHED: a word at 0 made
+exit=0
+EXIT=0

@@ -1,0 +1,22 @@
+(* A word over nat b holds 2^b bits; lowHalf answers the word at b-1 under where { b > 0 }; the numeral bound names the word's size. *)
+component SizeWords
+export Executable
+
+value object Word[\nat b\](bits: ZZ32) where { b <= 4 }
+  coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) where { v < 2^(2^b) } = Word[\b\](v)
+  lowHalf(): Word[\b-1\] where { b > 0 } = Word[\b-1\](bits MOD (2^(2^(b-1))))
+  width(): ZZ32 = 2^b
+end
+
+run(): () = do
+  w: Word[\3\] = 200
+  h = w.lowHalf()
+  q = h.lowHalf()
+  o = q.lowHalf()
+  assert(h.bits, 8, "the low half of 200 at 8 bits")
+  assert(q.bits, 8, "the low half of 8 at 4 bits")
+  assert(o.width(), 2, "the two-bit word")
+  println("PASS")
+end
+
+end

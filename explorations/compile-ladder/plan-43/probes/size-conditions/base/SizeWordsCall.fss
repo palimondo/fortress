@@ -1,0 +1,22 @@
+(* Probe, base: a generic function's own size condition at a call, and a coercion between widths under an order of sizes. *)
+component SizeWordsCall
+export Executable
+
+value object Word[\nat b\](bits: ZZ32) where { b <= 4 }
+  coerce[\nat c\](x: Word[\c\]) where { c < b } = Word[\b\](x.bits)
+  width(): ZZ32 = 2^b
+end
+
+halfWidth[\nat k\](x: Word[\k\]): ZZ32 where { k > 1 } = 2^(k-1)
+
+run(): () = do
+  one: Word[\1\] = Word[\1\](1)
+  println(halfWidth(one))
+  println("REACHED: halfWidth at k = 1 ran")
+  three: Word[\3\] = Word[\3\](5)
+  two: Word[\2\] = three
+  println(two.width())
+  println("REACHED: a word at 3 coerced to a word at 2")
+end
+
+end
