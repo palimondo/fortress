@@ -8785,9 +8785,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             domain_type = sigtype.getDomain();
             range_type = sigtype.getRange();
         } else {
-            // TODO: some method applications (particularly those
-            // introduced during getter desugaring) don't have an
-            // OverloadingType.  Fix?  Or live with it?
+            // A call without the checker's arrow: the read of a compound
+            // assignment to a field, whose field access holds the setter's.
             domain_type = exprType(arg);
             range_type = exprType(x);
         }
@@ -8798,20 +8797,14 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
            method's owner among the conjuncts, and the receiver is cast to it. */
         TraitType receiverCast = null;
         if (receiverType instanceof IntersectionType) {
-            receiverCast = intersectionMethodOwner(x, (IntersectionType) receiverType, method, mt, domain_type);
+            receiverCast = intersectionMethodOwner(x, (IntersectionType) receiverType, method, mt);
             receiverType = receiverCast;
         }
         /* A type variable, at a call of a generic method: the call goes to the method's
            owner among the variable's bounds, and the receiver is cast to it. */
         if (receiverType instanceof VarType && method_sargs.size() > 0) {
-            receiverCast = typeVariableMethodOwner(x, (VarType) receiverType, method, mt, domain_type);
+            receiverCast = typeVariableMethodOwner(x, (VarType) receiverType, method, mt);
             receiverType = receiverCast;
-        }
-        /* A setter's call, which the desugarer made from an assignment to a field and which
-           carries no arrow: the value is passed at the field's type. */
-        if (mt.isNone() && method_sargs.isEmpty() && !(arg instanceof VoidLiteralExpr)) {
-            Type setter = setterParamType(receiverType, method);
-            if (setter != null) domain_type = setter;
         }
 //        if (!(receiverType instanceof TraitType)) {
 //            throw sayWhat(x, "receiver type "+receiverType+" is not TraitType in " + x);
@@ -9014,56 +9007,6 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         return boxed;
     }
 
-    /*
-     * The parameter type, at the receiver's instance, of the setter that a dotted call
-     * without the checker's arrow names: the receiver type's one method of the name, without
-     * static parameters of its own, that takes one value and returns ().  An assignment to a
-     * field, c.t := v, calls the field's setter (Specification/basic/expressions/bindings.tex,
-     * section "Assignments"); the desugarer makes it the call c.t(v), which carries no arrow,
-     * and the class declares the setter at the field's type, not at the value's.  A type
-     * variable's receiver takes the setter of its bounds, read as typeVariableMethodOwner
-     * reads them.  Null where the type holds no such method or more than one.
-     */
-    private Type setterParamType(Type receiver, IdOrOp method) {
-        if (receiver instanceof VarType) {
-            scala.Option<StaticParam> sp = typeAnalyzer.env().staticParam(((VarType) receiver).getName());
-            List<TraitType> bounds = new ArrayList<TraitType>();
-            if (sp.isDefined())
-                for (BaseType b : sp.get().getExtendsClause()) traitConjuncts(b, bounds);
-            Type found = null;
-            for (TraitType b : bounds) {
-                Type instance = setterParamType(b, method);
-                if (instance == null) continue;
-                if (found != null && 0 != NodeComparator.compare(found, instance)) return null;
-                found = instance;
-            }
-            return found;
-        }
-        if (!(receiver instanceof TraitType)) return null;
-        TraitType t = (TraitType) receiver;
-        /* The replacer of a declaration that t's own trait makes holds no static argument
-         * of t; this one gives them. */
-        StaticTypeReplacer own = null;
-        Option<TypeConsIndex> oti = typeAnalyzer.traits().typeCons(t.getName());
-        if (!t.getArgs().isEmpty() && oti.isSome() && oti.unwrap() instanceof TraitIndex &&
-            ((TraitIndex) oti.unwrap()).staticParameters().size() == t.getArgs().size())
-            own = new StaticTypeReplacer(((TraitIndex) oti.unwrap()).staticParameters(), t.getArgs());
-        Type found = null;
-        for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> m :
-                 methodsNamed(t, method, Naming.NO_SELF)) {
-            Functional fnl = m._1();
-            if (!fnl.staticParameters().isEmpty() || fnl.parameters().size() != 1) continue;
-            Option<Type> rt = fnl.getReturnType();
-            if (rt.isNone() || !NodeUtil.isVoidType(rt.unwrap())) continue;
-            Type declared = NodeUtil.getParamType(fnl.parameters(), NodeUtil.getSpan(method));
-            Type instance = m._2() == null ? declared : m._2().replaceIn(declared);
-            if (own != null) instance = own.replaceIn(instance);
-            if (found != null && 0 != NodeComparator.compare(found, instance)) return null;
-            found = instance;
-        }
-        return found;
-    }
-
     /* The argument of a call, of the tuple type domain_type, as one value. */
     private void pushTupleBoxed(Expr arg, Type domain_type) {
         arg.accept(this);
@@ -9111,13 +9054,13 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * finds the method among the methods of the conjuncts that are trait types; where
      * its arrow names the trait that declares the method, only the conjuncts that have
      * that declaration qualify, so that the JVM finds the method at the call's
-     * signature; where the call has no arrow, as a getter's, only the conjuncts with a
-     * method of the name that takes the call's argument qualify.  Of several conjuncts
+     * signature; a getter's or setter's call carries the arrow too, which the checker
+     * records on the field access.  Of several conjuncts
      * that neither lies below the other, each has that declaration and the object's
      * class runs its own: the first is taken.
      */
     private TraitType intersectionMethodOwner(ASTNode x, IntersectionType it, IdOrOp method,
-                                              Option<Type> overloadingType, Type domain) {
+                                              Option<Type> overloadingType) {
         List<TraitType> conjuncts = new ArrayList<TraitType>();
         traitConjuncts(it, conjuncts);
         Id declaring = null;
@@ -9132,8 +9075,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         List<TraitType> owners = new ArrayList<TraitType>();
         for (TraitType c : conjuncts)
             for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> m : methodsNamed(c, method, Naming.NO_SELF))
-                if (declaring == null ? takesArgumentOf(m._1(), domain)
-                                      : sameTraitName(m._3().getName(), declaring)) {
+                if (declaring != null && sameTraitName(m._3().getName(), declaring)) {
                     owners.add(c);
                     break;
                 }
@@ -9157,7 +9099,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * a candidate.
      */
     private TraitType typeVariableMethodOwner(ASTNode x, VarType v, IdOrOp method,
-                                              Option<Type> overloadingType, Type domain) {
+                                              Option<Type> overloadingType) {
         scala.Option<StaticParam> sp = typeAnalyzer.env().staticParam(v.getName());
         List<TraitType> bounds = new ArrayList<TraitType>();
         if (sp.isDefined())
@@ -9166,7 +9108,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             throw sayWhat(x, "Can't find a trait among the bounds of " + v + " that has " + method.getText());
         return intersectionMethodOwner(x, NodeFactory.makeIntersectionType(NodeUtil.getSpan(v),
                                                                            new ArrayList<Type>(bounds)),
-                                       method, overloadingType, domain);
+                                       method, overloadingType);
     }
 
     /* The trait types among the conjuncts of t, nested intersections opened, in their order. */
@@ -9176,15 +9118,6 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             for (Type e : ((IntersectionType) t).getElements()) traitConjuncts(e, into);
         else if (t instanceof TraitType && !into.contains(t))
             into.add((TraitType) t);
-    }
-
-    /* Whether a method can take a call's argument of the type domain by its number of
-       parameters: none for the void type, one or the tuple's size for a tuple, else one. */
-    private static boolean takesArgumentOf(Functional fnl, Type domain) {
-        int k = fnl.parameters().size();
-        if (NodeUtil.isVoidType(domain)) return k == 0;
-        if (domain instanceof TupleType) return k == 1 || k == ((TupleType) domain).getElements().size();
-        return k == 1;
     }
 
     /* Whether two trait names are one, the api compared where both name one. */

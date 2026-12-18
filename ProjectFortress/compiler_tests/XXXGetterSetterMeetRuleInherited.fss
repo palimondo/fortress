@@ -1,0 +1,28 @@
+(* A type that inherits two getters, or two setters, of one name from unrelated traits must declare one at their meet, as for any dotted method; advanced/overloading.tex, section "Meet Rule". *)
+component XXXGetterSetterMeetRuleInherited
+export Executable
+
+trait Animal end
+object Dog extends Animal end
+
+trait A
+  getter v(): Dog
+  setter v(d: Dog): ()
+end
+trait B
+  getter v(): Animal
+  setter v(a: Animal): ()
+end
+trait BothG extends { A, B } end
+
+trait Shape
+  getter side(): String = "shape side"
+end
+trait Marked
+  getter side(): ZZ32 = 7
+end
+object BothShape extends { Shape, Marked } end
+
+run(): () = println("PASS")
+
+end

@@ -1080,6 +1080,7 @@ just(t:Any):AnyMaybe
 value trait Maybe[\T\]
         extends { AnyMaybe, Condition[\T\], UniqueItem[\T\] }
         comprises { Nothing[\T\], Just[\T\] }
+    abstract getter holds(): Boolean
     getter isNothing(): Boolean
     opr SQCAP(self, o: Maybe[\T\]): Maybe[\T\]
     opr |self| : ZZ32
@@ -1149,6 +1150,7 @@ end
 value trait UniqueItem[\T\]
         extends { AnyUniqueItem, Condition[\T\] }
         comprises { NotUnique[\T\], Maybe[\T\] }
+    abstract getter holds(): Boolean
     opr SQCAP(self, o: UniqueItem[\T\]): UniqueItem[\T\]
     opr SQCUP(self, o: UniqueItem[\T\]): UniqueItem[\T\]
     unique(self): Maybe[\T\]
@@ -2438,6 +2440,7 @@ end
 
 trait FullRange[\I extends Index\] extends { RangeWithLeft[\I\], RangeWithRight[\I\], RangeWithExtent[\I\], Indexed[\I, I\] }
     abstract getter extent(): Just[\I\]
+    getter isEmpty(): Boolean
     narrowToRange(other:OpenRange[\I\]): FullRange[\I\]
     abstract narrowToRange(other:Range[\I\]): FullRange[\I\]
     abstract opr IN(n: I, self): Boolean

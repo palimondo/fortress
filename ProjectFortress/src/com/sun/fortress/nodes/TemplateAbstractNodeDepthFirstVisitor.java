@@ -342,7 +342,7 @@ public abstract class TemplateAbstractNodeDepthFirstVisitor<RetType> extends Abs
         return forPrimaryOnly(that);
     }
 
-    public RetType forFieldRefOnly(FieldRef that, RetType obj_result, RetType field_result) {
+    public RetType forFieldRefOnly(FieldRef that, RetType obj_result, RetType field_result, Option<RetType> overloadingType_result) {
         return forPrimaryOnly(that);
     }
 
@@ -1306,8 +1306,8 @@ public abstract class TemplateAbstractNodeDepthFirstVisitor<RetType> extends Abs
         return forVarRefOnly(that, varId_result, staticArgs_result);
     }
 
-    public RetType for_SyntaxTransformationFieldRefOnly(_SyntaxTransformationFieldRef that, RetType obj_result, RetType field_result) {
-        return forFieldRefOnly(that, obj_result, field_result);
+    public RetType for_SyntaxTransformationFieldRefOnly(_SyntaxTransformationFieldRef that, RetType obj_result, RetType field_result, Option<RetType> overloadingType_result) {
+        return forFieldRefOnly(that, obj_result, field_result, overloadingType_result);
     }
 
     public RetType for_SyntaxTransformationFunctionalRefOnly(_SyntaxTransformationFunctionalRef that, List<RetType> staticArgs_result, RetType originalName_result, List<RetType> names_result, List<RetType> interpOverloadings_result, List<RetType> newOverloadings_result, Option<RetType> overloadingType_result, Option<RetType> overloadingSchema_result) {
@@ -4246,7 +4246,8 @@ public abstract class TemplateAbstractNodeDepthFirstVisitor<RetType> extends Abs
     public RetType forFieldRef(FieldRef that) {
         RetType obj_result = recur(that.getObj());
         RetType field_result = recur(that.getField());
-        return forFieldRefOnly(that, obj_result, field_result);
+        Option<RetType> overloadingType_result = recurOnOptionOfType(that.getOverloadingType());
+        return forFieldRefOnly(that, obj_result, field_result, overloadingType_result);
     }
 
     public RetType forFnRef(FnRef that) {
@@ -5446,7 +5447,8 @@ public abstract class TemplateAbstractNodeDepthFirstVisitor<RetType> extends Abs
     public RetType for_SyntaxTransformationFieldRef(_SyntaxTransformationFieldRef that) {
         RetType obj_result = recur(that.getObj());
         RetType field_result = recur(that.getField());
-        return for_SyntaxTransformationFieldRefOnly(that, obj_result, field_result);
+        Option<RetType> overloadingType_result = recurOnOptionOfType(that.getOverloadingType());
+        return for_SyntaxTransformationFieldRefOnly(that, obj_result, field_result, overloadingType_result);
     }
 
     public RetType for_SyntaxTransformationFunctionalRef(_SyntaxTransformationFunctionalRef that) {

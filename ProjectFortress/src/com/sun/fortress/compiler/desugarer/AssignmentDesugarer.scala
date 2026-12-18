@@ -152,10 +152,10 @@ class AssignmentDesugarer extends Walker {
       case e:VarRef => (e, Nil)
 
       // Eval the receiver and recompose.
-      case SFieldRef(v1, obj, v3) =>
+      case SFieldRef(v1, obj, v3, v4) =>
         val evaledObj: VarRef = naming.makeVarRef(obj)
         val objDecl = TempVarDecl(evaledObj, obj)
-        (SFieldRef(v1, evaledObj, v3), List(objDecl))
+        (SFieldRef(v1, evaledObj, v3, v4), List(objDecl))
 
       // Eval the receiver and args and recompose.
       case SSubscriptExpr(v1 @ SExprInfo(span, _, _), obj, subs, v4, v5) =>

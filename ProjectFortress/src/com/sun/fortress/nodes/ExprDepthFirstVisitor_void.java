@@ -1853,6 +1853,7 @@ public class ExprDepthFirstVisitor_void extends ExprVisitorRunnable1 {
         recurOnExprInfo(that.getInfo());
         recur(that.getObj());
         recurOnId(that.getField());
+        recurOnOptionOfType(that.getOverloadingType());
         forFieldRefOnly(that);
     }
 
@@ -2347,6 +2348,7 @@ public class ExprDepthFirstVisitor_void extends ExprVisitorRunnable1 {
         for_SyntaxTransformationFieldRefDoFirst(that);
         recur(that.getObj());
         recurOnId(that.getField());
+        recurOnOptionOfType(that.getOverloadingType());
         recurOnExprInfo(that.getInfo());
         for_SyntaxTransformationFieldRefOnly(that);
     }
@@ -3292,6 +3294,10 @@ public class ExprDepthFirstVisitor_void extends ExprVisitorRunnable1 {
         if (!that.isNone()) recurOnOp(that.unwrap());
     }
 
+    public void recurOnOptionOfType(Option<Type> that) {
+        if (!that.isNone()) recurOnType(that.unwrap());
+    }
+
     public void recurOnIdOrOp(IdOrOp that) {
     }
 
@@ -3308,10 +3314,6 @@ public class ExprDepthFirstVisitor_void extends ExprVisitorRunnable1 {
         for (Overloading elt : that) {
             recurOnOverloading(elt);
         }
-    }
-
-    public void recurOnOptionOfType(Option<Type> that) {
-        if (!that.isNone()) recurOnType(that.unwrap());
     }
 
     public void recurOnLink(Link that) {

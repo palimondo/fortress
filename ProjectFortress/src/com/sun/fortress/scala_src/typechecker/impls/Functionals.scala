@@ -46,6 +46,16 @@ import com.sun.fortress.compiler.codegen.FnNameInfo
  * allows this trait to implement abstract members of STypeChecker and to
  * access its protected members.)
  */
+/** The kinds of dotted member that one lookup gathers: a call's dotted methods, a field
+ *  read's getters, a field assignment's setters (traits.tex, "Method Declarations"). The
+ *  kinds never share a name in a valid program (traits.tex:555, :573), so each is judged
+ *  as the dotted methods are. */
+object DottedKind {
+  val Method = 0
+  val Getter = 1
+  val Setter = 2
+}
+
 trait Functionals { self: STypeChecker with Common =>
 
   // ---------------------------------------------------------------------------
@@ -102,6 +112,9 @@ trait Functionals { self: STypeChecker with Common =>
 
   // A method of an api declares no body, and is abstract only by its modifier.
   def isAbstractMethod(fnl: Functional): Boolean = fnl match {
+    // a getter or setter: its declaration, if it has one; a field's has a value
+    case g: FieldGetterOrSetterMethod => toOption(g.fnDecl).exists(f =>
+      NU.getMods(f).isAbstract || (f.getBody.isNone && !NU.getSpan(f).getFileName.endsWith(".fsi")))
     case m: HasSelfType => m.ast match {
       case f: FnDecl =>
         NU.getMods(f).isAbstract ||
@@ -1051,7 +1064,9 @@ trait Functionals { self: STypeChecker with Common =>
     def declaredOf(c: Ranked): ArrowType = {
       val schema = c._1.overloading.flatMap(o => toOption(o.getSchema)).orElse(c._2).getOrElse(c._1.arrow)
       atTrait(c._1.fnl match {
-        case Some(m: DeclaredMethod) => makeArrowFromFunctional(m.originalMethod, true).getOrElse(schema)
+        // a dotted member, getters and setters among them, at its declaration with its
+        // trait's static parameters lifted, so that they are bound where it is compared
+        case Some(m: Method) => makeArrowFromFunctional(m.originalMethod, true).getOrElse(schema)
         case _ => schema
       }).asInstanceOf[ArrowType]
     }
@@ -1488,6 +1503,9 @@ trait Functionals { self: STypeChecker with Common =>
       case _: _RewriteFnApp => "function application"
       case o: OpExpr => "call to operator %s".format(o.getOp.getOriginalName)
       case m: MethodInvocation => "method invocation %s.%s".format(errorFactory.recvrType.getOrElse(""), m.getMethod)
+      case f: FieldRef => "getter read %s.%s".format(errorFactory.recvrType.getOrElse(""), f.getField)
+      case SAssignment(_, List(f: FieldRef), _, _, _) =>
+        "setter assignment %s.%s".format(errorFactory.recvrType.getOrElse(""), f.getField)
       case o: SubscriptExpr => "call to subscript operator %s.%s".format(errorFactory.recvrType.getOrElse(""), o.getOp.unwrap)
       case _ => "call"
     }
@@ -1982,13 +2000,15 @@ trait Functionals { self: STypeChecker with Common =>
   def getCandidatesForMethod(recvrType: Type,
                              name: IdOrOp,
                              sargs: List[StaticArg],
-                             loc: HasAt): Option[List[PreAppCandidate]] = {
-    def noGetterSetter(m: Method): Option[Method] = m match {
-      case g:FieldGetterMethod => None
-      case s:FieldSetterMethod => None
-      case m => Some(m)
+                             loc: HasAt,
+                             kind: Int = DottedKind.Method): Option[List[PreAppCandidate]] = {
+    // the members of the kind asked for: a getter is read, a setter assigned, a method called
+    def ofKind(m: Method): Option[Method] = m match {
+      case g:FieldGetterMethod => if (kind == DottedKind.Getter) Some(m) else None
+      case s:FieldSetterMethod => if (kind == DottedKind.Setter) Some(m) else None
+      case m => if (kind == DottedKind.Method) Some(m) else None
     }
-    val methods = findMethodsInTraitHierarchy(name, recvrType).toList.flatMap(noGetterSetter)
+    val methods = findMethodsInTraitHierarchy(name, recvrType).toList.flatMap(ofKind)
     var arrowsAndSchemataAndMethods = methods.flatMap{ m =>
       (makeArrowFromFunctional(m), makeArrowFromFunctional(m.originalMethod)) match {
         case (Some(s), Some(t)) => Some((s,t,m))
@@ -2168,39 +2188,56 @@ trait Functionals { self: STypeChecker with Common =>
       case _ => None
     }
 
-  /** Check a method invocation with its argument as written. */
-  def checkMethodInvocation(expr: Expr, expected: Option[Type]): Expr = {
-    val SMethodInvocation(SExprInfo(span, paren, _), obj, method, sargs, arg, _, _) = expr
+  /**
+   * A dotted call: its receiver checked, its candidates of the kind gathered (the methods of
+   * a call x.m(a), the getters of a field read x.v, the setters of an assignment x.v := a,
+   * each a call of a dotted method: field-access.tex:24-27, traits.tex "Method Declarations"),
+   * judged with the argument, and the most specific one, with the call's type. None where an
+   * error was signalled.
+   */
+  def checkDottedCall(expr: Expr, obj: Expr, name: IdOrOp, sargs: List[StaticArg], arg: Expr,
+                      expected: Option[Type], kind: Int): Option[(Expr, AppCandidate, Type)] = {
     val checkedObj = defaultReceiver(checkExpr(obj),
-      t => getCandidatesForMethod(t, method, sargs, expr).exists(_.nonEmpty))
-    val recvrType = getType(checkedObj).getOrElse(return expr)
-    val preCandidates = getCandidatesForMethod(recvrType, method, sargs, expr).getOrElse(return expr)
+      t => getCandidatesForMethod(t, name, sargs, expr, kind).exists(_.nonEmpty))
+    val recvrType = getType(checkedObj).getOrElse(return None)
+    val preCandidates = getCandidatesForMethod(recvrType, name, sargs, expr, kind).getOrElse(return None)
     if (preCandidates.isEmpty) {
-      signal(new NoSuchMethod(expr, recvrType))
-      return expr
+      kind match {
+        case DottedKind.Getter => signal(expr, "%s has no getter called %s".format(recvrType, name))
+        case DottedKind.Setter => signal(expr, "%s has no setter called %s".format(recvrType, name))
+        case _ => signal(new NoSuchMethod(expr, recvrType))
+      }
+      return None
     }
     implicit val errorFactory =
       new ApplicationErrorFactory(expr,
                                   Some(recvrType),
                                   preCandidates.length > 1)
 
-    // Type check the application.
+    // Type check the application; the most specific candidate is the first.
     val (candidates, callType) =
-      typedApplicationOfArg(preCandidates, arg, expected, false).getOrElse(return expr)
-
-    // We only care about the most specific one. We know the args pattern
-    // match succeeds because all app candidates generated for method
-    // invocations include only a single arg.
-    val AppCandidate(bestArrow, bestSargs, List(bestArg), Some(bestOver), bestFnl) = candidates.head
-    val newSargs = if (sargs.isEmpty) bestSargs.filter(!_.isLifted) else sargs
+      typedApplicationOfArg(preCandidates, arg, expected, false).getOrElse(return None)
     // A receiver that is a type assumption selects the declaration that
     // runs, whatever the arguments: a dotted call's receiver is no argument,
-    // and the assumed type's declaration of the method is the one called.
-    if (checkedObj.isInstanceOf[AsIfExpr] && bestFnl.exists(isAbstractMethod)) {
+    // and the assumed type's declaration of the member is the one called.
+    if (checkedObj.isInstanceOf[AsIfExpr] && candidates.head.fnl.exists(isAbstractMethod)) {
       signal(expr, "The type assumptions of this call select an abstract declaration of " +
-                   NU.nameString(method) + ", which has no body to run.")
-      return expr
+                   NU.nameString(name) + ", which has no body to run.")
+      return None
     }
+    Some((checkedObj, candidates.head, callType))
+  }
+
+  /** Check a method invocation with its argument as written. */
+  def checkMethodInvocation(expr: Expr, expected: Option[Type]): Expr = {
+    val SMethodInvocation(SExprInfo(span, paren, _), obj, method, sargs, arg, _, _) = expr
+    val (checkedObj, best, callType) =
+      checkDottedCall(expr, obj, method, sargs, arg, expected, DottedKind.Method).getOrElse(return expr)
+
+    // We know the args pattern match succeeds because all app candidates
+    // generated for method invocations include only a single arg.
+    val AppCandidate(bestArrow, bestSargs, List(bestArg), Some(bestOver), bestFnl) = best
+    val newSargs = if (sargs.isEmpty) bestSargs.filter(!_.isLifted) else sargs
 
     if (bestFnl.isNone) {
        signal(expr, errorMsg("Method Invocation best Fnl is none"))

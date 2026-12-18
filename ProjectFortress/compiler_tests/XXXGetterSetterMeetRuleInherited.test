@@ -1,0 +1,4 @@
+tests=XXXGetterSetterMeetRuleInherited
+compile
+compile_err_contains=File XXXGetterSetterMeetRuleInherited.fss has 3 errors.
+compile_err_WIcontains=Invalid overloading of side in object BothShape

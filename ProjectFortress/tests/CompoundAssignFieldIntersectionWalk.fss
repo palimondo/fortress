@@ -1,0 +1,31 @@
+(* A compound assignment to a field reads the field by its getter and writes it by its setter on a receiver whose type is an intersection: a typecase binder, and a type parameter of two bounds; expressions/bindings.tex, section "Assignments". *)
+component CompoundAssignFieldIntersectionWalk
+export Executable
+
+trait Counter
+  getter n(): ZZ32
+  setter n(k: ZZ32): ()
+end
+trait Named
+  getter name(): String
+end
+object Cell(var n: ZZ32) extends { Counter, Named }
+  getter name(): String = "cell"
+end
+
+bump[\T extends { Named, Counter }\](x: T): () = x.n += 1
+bumpBinder(c: Named): () = typecase c of
+    c': Counter => c'.n += 10
+    else => ()
+  end
+
+run(): () = do
+  c = Cell(1)
+  bump(c)
+  assert(c.n, 2, "compound assignment through { Named, Counter }")
+  bumpBinder(c)
+  assert(c.n, 12, "compound assignment on a binder of Named and Counter")
+  println("PASS")
+end
+
+end

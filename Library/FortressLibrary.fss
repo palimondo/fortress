@@ -1830,6 +1830,7 @@ just(t:Any):AnyMaybe = Just(t)
 value trait Maybe[\T\]
         extends { AnyMaybe, Condition[\T\], UniqueItem[\T\] }
         comprises { Nothing[\T\], Just[\T\] }
+    abstract getter holds(): Boolean
     getter isNothing(): Boolean = NOT self.holds
     opr SQCAP(self, o: Maybe[\T\]): Maybe[\T\] = Nothing[\T\]    (*) semilattice "meet" operator
     opr |self|: ZZ32 = if self.holds then 1 else 0 end
@@ -1912,6 +1913,7 @@ end
 value trait UniqueItem[\T\]
         extends { AnyUniqueItem, Condition[\T\] }
         comprises { NotUnique[\T\], Maybe[\T\] }
+    abstract getter holds(): Boolean
     opr SQCAP(self, o: UniqueItem[\T\]): UniqueItem[\T\] = Nothing[\T\]    (*) lattice "meet" operator
     opr SQCUP(self, o: UniqueItem[\T\]): UniqueItem[\T\] = NotUnique[\T\]  (*) lattice "join" operator
     unique(self): Maybe[\T\] = Nothing[\T\]
@@ -4476,6 +4478,7 @@ trait RightRange[\I\] extends { RangeWithRight[\I\], PartialRange[\I\] }
 end
 
 trait FullRange[\I extends Index\] extends { RangeWithLeft[\I\], RangeWithRight[\I\], RangeWithExtent[\I\], Indexed[\I,I\] }
+    getter isEmpty(): Boolean = |self| = 0    (*) the meet of Indexed's and Range's; Indexed's body
     getter extent(): Just[\I\]
     narrowToRange(other:OpenRange[\I\]): FullRange[\I\] = do
         r = self INTERSECTION other

@@ -171,7 +171,7 @@ class AssignmentAndSubscriptDesugarer extends Walker {
 	((List(varLValue), List(lhvar)),
 	 (rhsLValue, varVar, EF.makeAssignment(assnSpan, lhvar, rhsVar)))
       }
-      case SFieldRef(info, obj, field) => {
+      case SFieldRef(info, obj, field, _) => {
 	val objSpan = NU.getSpan(obj);
 	val (objLValue, objVar) = naming.makeLValueAndVarRef(objSpan)
 	val newLhs = EF.makeFieldRef(lhSpan, objVar, field);

@@ -49,6 +49,12 @@ class ApplicationError(app: Expr,
         "method invocation %s.%s".format(recvrType.get, f.getMethod)
       case o:SubscriptExpr =>
         "call to subscript operator %s.%s".format(recvrType.get, o.getOp.unwrap)
+      case f:FieldRef =>
+        "getter read %s.%s".format(recvrType.get, f.getField)
+      case a:Assignment =>
+        "assignment to field %s.%s".format(recvrType.get, a.getLhs.get(0) match {
+          case f:FieldRef => f.getField
+          case l => l })
     }
     val sortedSubErrors = overloadingErrors.sortWith((x,y) => x.compareTo(y) < 0)
     val substrs = sortedSubErrors.map(_.toString())

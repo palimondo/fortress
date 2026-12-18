@@ -321,9 +321,9 @@ public abstract class NodeUpdateVisitor extends NodeVisitorLambda<Node> {
         else return new VarRef(info_result, varId_result, staticArgs_result, that.getLexicalDepth());
     }
 
-    public Node forFieldRefOnly(FieldRef that, ExprInfo info_result, Expr obj_result, Id field_result) {
-        if (that.getInfo() == info_result && that.getObj() == obj_result && that.getField() == field_result) return that;
-        else return new FieldRef(info_result, obj_result, field_result);
+    public Node forFieldRefOnly(FieldRef that, ExprInfo info_result, Expr obj_result, Id field_result, Option<Type> overloadingType_result) {
+        if (that.getInfo() == info_result && that.getObj() == obj_result && that.getField() == field_result && that.getOverloadingType() == overloadingType_result) return that;
+        else return new FieldRef(info_result, obj_result, field_result, overloadingType_result);
     }
 
     public Node forFnRefOnly(FnRef that, ExprInfo info_result, List<StaticArg> staticArgs_result, IdOrOp originalName_result, List<IdOrOp> names_result, List<Overloading> interpOverloadings_result, List<Overloading> newOverloadings_result, Option<Type> overloadingType_result, Option<Type> overloadingSchema_result) {
@@ -1464,9 +1464,9 @@ public abstract class NodeUpdateVisitor extends NodeVisitorLambda<Node> {
         else return new _SyntaxTransformationVarRef(varId_result, staticArgs_result, that.getLexicalDepth(), info_result, that.getVariables(), that.getSyntaxParameters(), that.getSyntaxTransformer());
     }
 
-    public Node for_SyntaxTransformationFieldRefOnly(_SyntaxTransformationFieldRef that, Expr obj_result, Id field_result, ExprInfo info_result) {
-        if (that.getObj() == obj_result && that.getField() == field_result && that.getInfo() == info_result) return that;
-        else return new _SyntaxTransformationFieldRef(obj_result, field_result, info_result, that.getVariables(), that.getSyntaxParameters(), that.getSyntaxTransformer());
+    public Node for_SyntaxTransformationFieldRefOnly(_SyntaxTransformationFieldRef that, Expr obj_result, Id field_result, Option<Type> overloadingType_result, ExprInfo info_result) {
+        if (that.getObj() == obj_result && that.getField() == field_result && that.getOverloadingType() == overloadingType_result && that.getInfo() == info_result) return that;
+        else return new _SyntaxTransformationFieldRef(obj_result, field_result, overloadingType_result, info_result, that.getVariables(), that.getSyntaxParameters(), that.getSyntaxTransformer());
     }
 
     public Node for_SyntaxTransformationFunctionalRefOnly(_SyntaxTransformationFunctionalRef that, List<StaticArg> staticArgs_result, IdOrOp originalName_result, List<IdOrOp> names_result, List<Overloading> interpOverloadings_result, List<Overloading> newOverloadings_result, Option<Type> overloadingType_result, Option<Type> overloadingSchema_result, ExprInfo info_result) {
@@ -4936,7 +4936,8 @@ public abstract class NodeUpdateVisitor extends NodeVisitorLambda<Node> {
         ExprInfo info_result = (ExprInfo) recur(that.getInfo());
         Expr obj_result = (Expr) recur(that.getObj());
         Id field_result = (Id) recur(that.getField());
-        return forFieldRefOnly(that, info_result, obj_result, field_result);
+        Option<Type> overloadingType_result = recurOnOptionOfType(that.getOverloadingType());
+        return forFieldRefOnly(that, info_result, obj_result, field_result, overloadingType_result);
     }
 
 
@@ -6711,8 +6712,9 @@ public abstract class NodeUpdateVisitor extends NodeVisitorLambda<Node> {
     public Node for_SyntaxTransformationFieldRef(_SyntaxTransformationFieldRef that) {
         Expr obj_result = (Expr) recur(that.getObj());
         Id field_result = (Id) recur(that.getField());
+        Option<Type> overloadingType_result = recurOnOptionOfType(that.getOverloadingType());
         ExprInfo info_result = (ExprInfo) recur(that.getInfo());
-        return for_SyntaxTransformationFieldRefOnly(that, obj_result, field_result, info_result);
+        return for_SyntaxTransformationFieldRefOnly(that, obj_result, field_result, overloadingType_result, info_result);
     }
 
 

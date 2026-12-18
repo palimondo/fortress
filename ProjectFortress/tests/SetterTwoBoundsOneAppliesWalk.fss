@@ -1,0 +1,59 @@
+(* A setter assignment takes the setter that applies to its right-hand side, the most specific at run time, as the same call written as a dotted method does: through a type parameter of two bounds in either order, and on a receiver of an object or trait type; traits.tex, section "Method Declarations", and overloading.tex, section "Overloading Resolution". *)
+component SetterTwoBoundsOneAppliesWalk
+export Executable
+
+trait Animal end
+object Dog extends Animal end
+object Cat extends Animal end
+
+trait Noter
+  note(s: String): ()
+end
+trait A extends Noter
+  getter v(): Dog = Dog
+  setter v(d: Dog): () = note("A dog")
+  s(d: Dog): () = note("A dog")
+end
+trait B extends Noter
+  getter v(): Animal = Cat
+  setter v(a: Animal): () = note("B animal")
+  s(a: Animal): () = note("B animal")
+end
+object Both() extends { A, B }
+  var last: String = ""
+  getter v(): Dog = Dog
+  setter v(d: Dog): () = note("Both dog")
+  note(t: String): () = last := t
+  s(d: Dog): () = note("Both dog")
+end
+
+setAB[\T extends { A, B }\](x: T, an: Animal): () = x.v := an
+setBA[\T extends { B, A }\](x: T, an: Animal): () = x.v := an
+callAB[\T extends { A, B }\](x: T, an: Animal): () = x.s(an)
+callBA[\T extends { B, A }\](x: T, an: Animal): () = x.s(an)
+setOnB(b: B, an: Animal): () = b.v := an
+
+run(): () = do
+  o = Both()
+  setAB(o, Cat)
+  assert(o.last, "B animal", "setter through { A, B }, a Cat")
+  o.last := ""
+  setBA(o, Cat)
+  assert(o.last, "B animal", "setter through { B, A }, a Cat")
+  setAB(o, Dog)
+  assert(o.last, "Both dog", "setter through { A, B }, a Dog")
+  o.last := ""
+  setBA(o, Dog)
+  assert(o.last, "Both dog", "setter through { B, A }, a Dog")
+  callAB(o, Cat)
+  assert(o.last, "B animal", "method through { A, B }, a Cat")
+  callBA(o, Dog)
+  assert(o.last, "Both dog", "method through { B, A }, a Dog")
+  o.v := Cat
+  assert(o.last, "B animal", "setter on the object, a Cat")
+  setOnB(o, Dog)
+  assert(o.last, "Both dog", "setter on a trait receiver, a Dog")
+  println("PASS")
+end
+
+end

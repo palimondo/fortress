@@ -185,6 +185,19 @@ public class ExprFactory {
         return new MethodInvocation(info, obj, field, staticArgs, expr);
     }
 
+    /** A dotted call with the arrow that the checker chose, as a getter's or setter's call. */
+    public static MethodInvocation makeMethodInvocation(Span span,
+                                                        boolean parenthesized,
+                                                        Option<Type> ty,
+                                                        Expr obj, IdOrOp field,
+                                                        List<StaticArg> staticArgs,
+                                                        Expr expr,
+                                                        Option<Type> overloadingType) {
+        ExprInfo info = NodeFactory.makeExprInfo(span, parenthesized, ty);
+        return new MethodInvocation(info, obj, field, staticArgs, expr, overloadingType,
+                                    Option.<Type>none());
+    }
+
     public static OpExpr makeOpExpr(Span span, Op op) {
         return makeOpExpr(span, makeOpRef(op));
     }

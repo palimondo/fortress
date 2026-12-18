@@ -334,8 +334,8 @@ public abstract class AbstractNodeCollectingVisitor<RetType> extends AbstractNod
         return combine(that, varId_result, combine(staticArgs_result));
     }
 
-    public RetType forFieldRefOnly(FieldRef that, RetType obj_result, RetType field_result) {
-        return combine(that, obj_result, field_result);
+    public RetType forFieldRefOnly(FieldRef that, RetType obj_result, RetType field_result, Option<RetType> overloadingType_result) {
+        return combine(that, obj_result, field_result, combine(overloadingType_result));
     }
 
     public RetType forFunctionalRefOnly(FunctionalRef that, List<RetType> staticArgs_result, RetType originalName_result, List<RetType> names_result, List<RetType> interpOverloadings_result, List<RetType> newOverloadings_result, Option<RetType> overloadingType_result, Option<RetType> overloadingSchema_result) {
@@ -1298,8 +1298,8 @@ public abstract class AbstractNodeCollectingVisitor<RetType> extends AbstractNod
         return combine(that, varId_result, combine(staticArgs_result));
     }
 
-    public RetType for_SyntaxTransformationFieldRefOnly(_SyntaxTransformationFieldRef that, RetType obj_result, RetType field_result) {
-        return combine(that, obj_result, field_result);
+    public RetType for_SyntaxTransformationFieldRefOnly(_SyntaxTransformationFieldRef that, RetType obj_result, RetType field_result, Option<RetType> overloadingType_result) {
+        return combine(that, obj_result, field_result, combine(overloadingType_result));
     }
 
     public RetType for_SyntaxTransformationFunctionalRefOnly(_SyntaxTransformationFunctionalRef that, List<RetType> staticArgs_result, RetType originalName_result, List<RetType> names_result, List<RetType> interpOverloadings_result, List<RetType> newOverloadings_result, Option<RetType> overloadingType_result, Option<RetType> overloadingSchema_result) {

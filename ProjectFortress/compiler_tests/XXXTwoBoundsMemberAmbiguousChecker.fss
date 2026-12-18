@@ -1,0 +1,20 @@
+(* A member read through a type parameter whose two bounds each give it, neither more specific, is an ambiguous call in either order of the bounds, as a getter read and as a method call; overloading.tex, section "Overloading Resolution", and expressions/field-access.tex, section "Dotted Field Accesses". *)
+component XXXTwoBoundsMemberAmbiguousChecker
+export Executable
+
+trait A
+  fld: ZZ32
+  m(): ZZ32
+end
+trait B
+  fld: String
+  m(): String
+end
+readAB[\X extends { A, B }\](x: X): ZZ32 = x.fld
+readBA[\X extends { B, A }\](x: X): ZZ32 = x.fld
+callAB[\X extends { A, B }\](x: X): ZZ32 = x.m()
+callBA[\X extends { B, A }\](x: X): ZZ32 = x.m()
+
+run(): () = println("PASS")
+
+end

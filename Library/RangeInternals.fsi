@@ -153,6 +153,7 @@ combine2D(i: OpenScalarRange, j: OpenScalarRange): OpenRange2D
 
 object OpenRange2D(str_i: ZZ32, str_j: ZZ32)
     extends { OpenRange[\(ZZ32, ZZ32)\], ActualRange2D[\OpenRange2D, OpenScalarRange, OpenScalarRange\] }
+    getter isEmpty(): Boolean
     getter stride(): (ZZ32, ZZ32)
     getter range1(): OpenScalarRange
     getter range2(): OpenScalarRange
@@ -168,6 +169,7 @@ combine3D(i: OpenScalarRange, j: OpenScalarRange, k: OpenScalarRange): OpenRange
 
 object OpenRange3D(str_i: ZZ32, str_j: ZZ32, str_k: ZZ32)
     extends { OpenRange[\(ZZ32, ZZ32, ZZ32)\], ActualRange3D[\OpenRange3D, OpenScalarRange, OpenScalarRange, OpenScalarRange\] }
+    getter isEmpty(): Boolean
     getter stride(): (ZZ32, ZZ32, ZZ32)
     getter range1(): OpenScalarRange
     getter range2(): OpenScalarRange
@@ -213,6 +215,7 @@ combine2D(i: ExtentScalarRange, j: ExtentScalarRange): ExtentRange2D
 
 object ExtentRange2D(ex_i: ZZ32, ex_j: ZZ32, str_i: ZZ32, str_j: ZZ32)
     extends { ExtentRange[\(ZZ32, ZZ32)\], ActualRange2D[\ExtentRange2D, ExtentScalarRange, ExtentScalarRange\] }
+    getter isEmpty(): Boolean
     getter stride(): (ZZ32, ZZ32)
     getter extent(): Just[\(ZZ32, ZZ32)\]
     getter range1(): ExtentScalarRange
@@ -230,6 +233,7 @@ combine3D(i: ExtentScalarRange, j: ExtentScalarRange,
 
 object ExtentRange3D(ex_i: ZZ32, ex_j: ZZ32, ex_k: ZZ32, str_i: ZZ32, str_j: ZZ32, str_k: ZZ32)
     extends { ExtentRange[\(ZZ32, ZZ32, ZZ32)\], ActualRange3D[\ExtentRange3D, ExtentScalarRange, ExtentScalarRange, ExtentScalarRange\] }
+    getter isEmpty(): Boolean
     getter stride(): (ZZ32, ZZ32, ZZ32)
     getter extent(): Just[\(ZZ32, ZZ32, ZZ32)\]
     getter range1(): ExtentScalarRange
@@ -316,6 +320,7 @@ combine2D(i: LeftScalarRange, j: LeftScalarRange): LeftRange2D
 
 object LeftRange2D(l_i: ZZ32, l_j: ZZ32, str_i: ZZ32, str_j: ZZ32)
     extends { LeftRange[\(ZZ32, ZZ32)\], BoundedRange2D, ActualRange2D[\LeftRange2D, LeftScalarRange, LeftScalarRange\] }
+    getter isEmpty(): Boolean
     getter stride(): (ZZ32, ZZ32)
     getter left(): Just[\(ZZ32, ZZ32)\]
     getter range1(): LeftScalarRange
@@ -335,6 +340,7 @@ combine3D(i: LeftScalarRange, j: LeftScalarRange, k: LeftScalarRange): LeftRange
 
 object LeftRange3D(l_i: ZZ32, l_j: ZZ32, l_k: ZZ32, str_i: ZZ32, str_j: ZZ32, str_k: ZZ32)
     extends { LeftRange[\(ZZ32, ZZ32, ZZ32)\], BoundedRange3D, ActualRange3D[\LeftRange3D, LeftScalarRange, LeftScalarRange, LeftScalarRange\] }
+    getter isEmpty(): Boolean
     getter stride(): (ZZ32, ZZ32, ZZ32)
     getter left(): Just[\(ZZ32, ZZ32, ZZ32)\]
     getter range1(): LeftScalarRange
@@ -383,6 +389,7 @@ combine2D(i: RightScalarRange, j: RightScalarRange): RightRange2D
 
 object RightRange2D(r_i: ZZ32, r_j: ZZ32, str_i: ZZ32, str_j: ZZ32)
     extends { RightRange[\(ZZ32, ZZ32)\], BoundedRange2D, ActualRange2D[\RightRange2D, RightScalarRange, RightScalarRange\] }
+    getter isEmpty(): Boolean
     getter stride(): (ZZ32, ZZ32)
     getter right(): Just[\(ZZ32, ZZ32)\]
     getter range1(): RightScalarRange
@@ -403,6 +410,7 @@ combine3D(i: RightScalarRange, j: RightScalarRange,
 
 object RightRange3D(r_i: ZZ32, r_j: ZZ32, r_k: ZZ32, str_i: ZZ32, str_j: ZZ32, str_k: ZZ32)
     extends { RightRange[\(ZZ32, ZZ32, ZZ32)\], BoundedRange3D, ActualRange3D[\RightRange3D, RightScalarRange, RightScalarRange, RightScalarRange\] }
+    getter isEmpty(): Boolean
     getter stride(): (ZZ32, ZZ32, ZZ32)
     getter right(): Just[\(ZZ32, ZZ32, ZZ32)\]
     getter range1(): RightScalarRange
@@ -447,6 +455,7 @@ end
 trait FullRange2D
     extends { FullRange[\(ZZ32, ZZ32)\], BoundedRange2D, DelegatedIndexed[\(ZZ32, ZZ32), (ZZ32, ZZ32)\],
         ActualRange2D[\FullRange2D, FullScalarRange, FullScalarRange\] }
+    getter isEmpty(): Boolean
     getter extent(): Just[\(ZZ32, ZZ32)\]
     getter generator(): Generator[\(ZZ32, ZZ32)\]
     getter indices(): Generator[\(ZZ32, ZZ32)\]
@@ -471,6 +480,7 @@ tupleFlatten[\I, J, K\](t: (I, J), k: K): (I, J, K)
 trait FullRange3D
     extends { FullRange[\(ZZ32, ZZ32, ZZ32)\], BoundedRange3D, DelegatedIndexed[\(ZZ32, ZZ32, ZZ32), (ZZ32, ZZ32, ZZ32)\],
         ActualRange3D[\FullRange3D, FullScalarRange, FullScalarRange, FullScalarRange\] }
+    getter isEmpty(): Boolean
     getter extent(): Just[\(ZZ32, ZZ32, ZZ32)\]
     getter generator(): Generator[\(ZZ32, ZZ32, ZZ32)\]
     getter indices(): Generator[\(ZZ32, ZZ32, ZZ32)\]
