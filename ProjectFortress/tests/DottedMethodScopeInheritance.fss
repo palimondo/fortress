@@ -12,6 +12,8 @@
 component DottedMethodScopeInheritance
 export Executable
 
+(* Inside a trait and every type that extends it, a dotted method's name names that method and shadows a top-level function of the name, a name that no dotted method of the trait provides names the top-level function, and a call of an inherited or declared dotted method runs the most specific declaration with its receiver read (Specification/basic/declarations.tex, section "Reach and Scope of Declarations"; basic/overloading.tex). *)
+
 trait Base
 end
 
@@ -43,6 +45,29 @@ end
 object s2 extends Sub2
 end
 
+m(x: ZZ32): String = "top-level m(x: ZZ32)"
+
+trait Tm
+  m(x: String): String = "Tm.m(x: String)"
+  inner(): String = m("s")
+end
+
+object Om extends Tm end
+
+object Ob extends Tm
+  below(): String = m("s")
+end
+
+trait Tk
+  k(x: Any): String = "Tk.k(x: Any)"
+end
+
+object Ok extends Tk
+  k(x: ZZ32): String = "Ok.k(x: ZZ32)"
+end
+
+object Pk extends Tk end
+
 t(s:String, expected:ZZ32, actual:ZZ32):() = do
  if expected = actual then
       println(s actual)
@@ -60,6 +85,17 @@ run():()=do
   t("o.f()=", 4,  o.f())            (* o.f *)
   t("o.g()=", 5,  o.g())            (* T1.g calls "f" from toplevel *)
 
+  n: ZZ32 = 3
+  assert(Om.inner(), "Tm.m(x: String)", "inside trait Tm, m names its dotted method")
+  assert(m(n), "top-level m(x: ZZ32)", "outside the trait, m names the top-level function")
+  assert(Ob.below(), "Tm.m(x: String)", "inside an object that extends Tm, m names Tm's dotted method")
+  x: Any = n
+  tk: Tk = Ok
+  pk: Tk = Pk
+  assert(tk.k(n), "Ok.k(x: ZZ32)", "Ok's own k over ZZ32 runs at a ZZ32")
+  assert(tk.k("s"), "Tk.k(x: Any)", "the inherited k over Any runs at a String")
+  assert(tk.k(x), "Ok.k(x: ZZ32)", "Ok's own k runs at a ZZ32 held at Any")
+  assert(pk.k(n), "Tk.k(x: Any)", "an object without its own k runs the inherited one")
 end
 
 end
