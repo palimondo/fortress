@@ -4010,7 +4010,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      *  <pre>
      *  private static BAlongTree sampleLookupTable = new BAlongTree();
      *  public Object sampleLookup(long hashcode, String signature) {
-     *  Object o = sampleLookupTable.get(hashcode);
+     *  Object o = RTHelpers.cachedGenericMethodClosure(sampleLookupTable, hashcode, signature);
      *  if (o == null) 
      *     o = findGenericMethodClosure(hashcode,
      *                                  sampleLookupTable,
@@ -4065,7 +4065,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         //mv.visitLineNumber(1331, l0);
         mv.visitFieldInsn(GETSTATIC, class_file, table_name, Naming.internalToDesc(Naming.CACHE_TABLE_TYPE));
         mv.visitVarInsn(LLOAD, hashOff);
-        mv.visitMethodInsn(INVOKEVIRTUAL, Naming.CACHE_TABLE_TYPE, "get", "(J)Ljava/lang/Object;");
+        mv.visitVarInsn(ALOAD, stringOff);
+        mv.visitMethodInsn(INVOKESTATIC, Naming.RT_HELPERS, "cachedGenericMethodClosure",
+                "(" + Naming.CACHE_TABLE_DESC + "JLjava/lang/String;)Ljava/lang/Object;");
         mv.visitVarInsn(ASTORE, tmpOff);
         Label l1 = new Label();
         mv.visitLabel(l1);

@@ -210,6 +210,24 @@ public class BAlongTree {
         return super.hashCode();
     }
 
+    /**
+     * An instance that a table of generic instances keeps under its key (RTHelpers), with
+     * what it was made for: the static arguments' text of a generic method's instance, or the
+     * static arguments' serial numbers of a dispatch method's generic arm's.  An instance made
+     * for other static arguments whose key is the same follows it in next.
+     */
+    public static final class Instance {
+        public final Object madeFor;
+        public final Object instance;
+        public final Instance next;
+
+        public Instance(Object madeFor, Object instance, Instance next) {
+            this.madeFor = madeFor;
+            this.instance = instance;
+            this.next = next;
+        }
+    }
+
     @SuppressWarnings ("unchecked")
     public boolean equals(Object o) {
         if (o instanceof BAlongTree) {
