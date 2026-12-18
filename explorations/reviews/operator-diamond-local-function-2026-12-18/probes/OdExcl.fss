@@ -1,0 +1,18 @@
+component OdExcl
+export Executable
+
+(* The diamond of OrphanDiamondB, with Baz excluding the library's String and arrays. *)
+trait Baz[\ opr OP \] excludes { String, HasRank }
+  opr OP(self, y: ZZ32): ZZ32 = 1
+end
+
+trait L extends Baz[\BOXTIMES\] end
+trait R extends Baz[\BOXTIMES\] end
+
+object Bar extends { L, R } end
+
+run(): () = do
+  println(Bar BOXTIMES 3)
+end
+
+end

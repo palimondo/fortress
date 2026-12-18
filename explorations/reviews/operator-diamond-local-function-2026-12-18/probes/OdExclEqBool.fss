@@ -1,0 +1,20 @@
+component OdExclEqBool
+export Executable
+
+(* OdExclEq with a Boolean OP, and a use of the library's `=` on a variable. *)
+trait Baz[\ opr OP \] excludes { String, HasRank }
+  opr OP(self, y: ZZ32): Boolean = true
+end
+
+trait L extends Baz[\BOXTIMES\] end
+trait R extends Baz[\BOXTIMES\] end
+
+object Bar extends { L, R } end
+
+run(): () = do
+  x: ZZ32 = 3
+  println(x = x)
+  println(Bar BOXTIMES 3)
+end
+
+end

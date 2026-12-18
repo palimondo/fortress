@@ -1,0 +1,16 @@
+component OdExclSingle
+export Executable
+
+(* One object below Baz[\BOXTIMES\], by one path, with Baz excluding the library's String and arrays. *)
+trait Baz[\ opr OP \] excludes { String, HasRank }
+  opr OP(self, y: ZZ32): ZZ32 = 1
+end
+
+
+object Bar extends Baz[\BOXTIMES\] end
+
+run(): () = do
+  println(Bar BOXTIMES 3)
+end
+
+end
