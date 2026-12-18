@@ -70,7 +70,18 @@ The refusals as walk makes them, each from `bin/fortress tests/<name>.fss` on th
 - `VarargsExpansionsMeetEmptyRefused.fss:7` and `:6`: 'Overloading of f(y:FortressLibrary.String...):FortressLibrary.ZZ32 ... and f(x:FortressLibrary.ZZ32...):FortressLibrary.ZZ32 ... fails because their parameter lists have the same types at their expansions to 0 arguments'; `VarargsExpansionsMeetEmptyNestedRefused.fss:7` and `:6`, the same of `g`.
 - `DottedAndFunctionalOneNameRefused.fss:12` (`O`): 'Invalid overloading of m in O: O provides the functional method m(self, ZZ32) of U and the dotted method m of T, and a trait or object must not have a functional method and a dotted method with the same name, directly or by inheritance'.
 
-The keys of K4 and A9 also name the checker's words that R-444 and R-1515 quote ('Invalid overloading of m in object O'; 'should be a subtype of the return type of'), form R. No program of these is on step 7's list.
+The keys of K4 and A9 also name the checker's words, form R, and the checker's output meets them (`cd ProjectFortress && FORTRESS_LIBRARY=one ../bin/fortress typecheck tests/<name>.fss`, at ed663e994f, the checker unchanged from the base):
+
+    DottedMethodMeetOwnWiderWalk.fss:11:3-35: ... Invalid overloading of m in object O:
+     (O, Any)->String @ ...DottedMethodMeetOwnWiderWalk.fss:11:3-35
+     and (T, ZZ32)->String @ ...DottedMethodMeetOwnWiderWalk.fss:7:3-37
+    ReturnRuleTupleInstanceRefused.fss: For f, the return type of (ZZ32, ZZ32)->Box[\ZZ32\] @ ...:9:1-49 should be a subtype of the return type of [\T\]T->Box[\T\] @ ...:8:1-35
+
+No program of these is on step 7's list. The plain tests that pin a case valid were type-checked the same way: `DottedVarargsMethodDispatch` and the respelled `MethodStaticArgDeclaredDomain` have no error; `GenericReturnRuleHoldsWalk` has two, `pin`'s, the compiled implementation's own restriction that the specification states as one (`Specification/advanced/overloading.tex:644-653`, row 398), and `swap`'s, 'the return type of (Pt, Pt)->(Pt, Pt) ... should be a subtype of the return type of [\T\]T->T', R-1048's refusal of a valid pair in its form of two parameters: every instance of `swap[\T\]` that applies to a `(Pt, Pt)` has `T` at or above it and returns `T`, so the rule holds. The file is walk's, on no list of step 7; R-1048 takes a note (record.md).
+
+The brief's probes, on the final code (ed663e994f), `bin/fortress <probe>.fss`: `DeOwnWiderMethodNoMeet` 'fails the Meet Rule'; `VarDotInherit` prints `2`; `RvVarargsSubtypeMeetEmpty` and `VarargsTwoEmpty` '... at their expansions to 0 arguments'; `DeReturnRuleTupleInstance` 'fails the Return Type Rule'; `RvDottedAndFunctionalOneName` '... must not have a functional method and a dotted method ...'. Their before is the brief's (d90e35fd11).
+
+The demo driver (`tests-running.md`, "Outside the gate"), once on the final code: `bash tmp/run-demos.sh tmp/.../demos` printed 'demos: 52 run, 52 reached their end'.
 
 ## 3. The neighbours, before and after
 

@@ -38,6 +38,10 @@ New row (`ledger.py add`, section "4. Operators and overloading under walk"), li
 
 | NEW-W1-1 | under walk, a dotted call that a subtrait's varargs `m(xs: ZZ32...)` and an inherited `m(x: ZZ32, y: ZZ32)` both take at two arguments runs either one by the order of the overloads, not the varargs one, which its receiver makes more specific | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/overloading.tex`, "Overloading Resolution" | none | climb batch 42 rung W1 | siblings: 1525, 1309. Walk's choice at a call reads no receiver (`OverloadedFunction.bestMatchInternal`, `preferredDeclaration`, `interpreter/evaluator/values/OverloadedFunction.java` at 85ec412382). With `trait U extends T`, `object O extends U`, `x: U = O`: `x.m(a, a)` printed `T.m(x, y)` in five direct `bin/fortress` runs; of three `harness-one.sh` runs of a test asserting `U.m`'s label at `x.m(1, 2)`, two passed and one failed, 'T.m(x, y) =/= U.m(xs...)'. No gated test holds a choice that varies. The load check accepts the pair since R-1525's fix. Its repair is walk's choice at a call. |
 
+A note (`ledger.py note 1048`), checked to fit (`--check`: 85 characters of the notes and 27 of the row left), the row with it linted:
+
+    Two parameters alike: `swap[\T\](x: T): T` beside `swap(x: Pt, y: Pt): (Pt, Pt)` (`tests/GenericReturnRuleHoldsWalk.fss`, typecheck at ed663e994f); walk loads it.
+
 No row is filed CONTESTED.
 
 ## The handover line
