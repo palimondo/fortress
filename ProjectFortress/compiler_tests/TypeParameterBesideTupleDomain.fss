@@ -1,0 +1,27 @@
+(* The checker refuses a dotted method over a type parameter that admits a tuple beside one whose parameters, or whose one tuple parameter, are that tuple's elements, and accepts it where the bound admits no tuple. *)
+component TypeParameterBesideTupleDomain
+export Executable
+
+object Q[\T\]
+  m(x: T): String = "generic"
+  m(a: ZZ32, b: ZZ32): String = "pair"
+end
+
+object R[\T\]
+  n(x: T): String = "generic"
+  n(p: (ZZ32, ZZ32)): String = "tuple"
+end
+
+trait W[\I\]
+  m(x: I): ZZ32 = 1
+  m(a: ZZ32, b: ZZ32): String = "two"
+end
+
+object V[\T extends Object\]
+  m(x: T): String = "object"
+  m(a: ZZ32, b: ZZ32): String = "pair"
+end
+
+run(): () = println("FAIL: Q, R and W overload a method over a type parameter at one of its tuple instances")
+
+end
