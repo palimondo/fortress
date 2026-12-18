@@ -40,65 +40,6 @@ index 9485d2523a..c02f5bdcdb 100644
  (************************************************************
  * Generator support
  ************************************************************)
-diff --git a/ProjectFortress/one_library_tests/ExportTypeAliasDiffers.fsi b/ProjectFortress/one_library_tests/ExportTypeAliasDiffers.fsi
-new file mode 100644
-index 0000000000..6ee81c3058
---- /dev/null
-+++ b/ProjectFortress/one_library_tests/ExportTypeAliasDiffers.fsi
-@@ -0,0 +1,8 @@
-+(* The api of ExportTypeAliasDiffers: three type aliases, of which its component declares the first at another type, the second with another static parameter's name, and the third the same. *)
-+api ExportTypeAliasDiffers
-+
-+type Idx = ZZ32
-+type Holder[\T\] = (T, ZZ32)
-+type Same[\T\] = (T, String)
-+
-+end
-diff --git a/ProjectFortress/one_library_tests/ExportTypeAliasDiffers.fss b/ProjectFortress/one_library_tests/ExportTypeAliasDiffers.fss
-new file mode 100644
-index 0000000000..24464c606b
---- /dev/null
-+++ b/ProjectFortress/one_library_tests/ExportTypeAliasDiffers.fss
-@@ -0,0 +1,9 @@
-+(* A type alias of an exported api is satisfied only by a declaration that is the same (components/source-code.tex, section "Export Statements"): an alias at another type, or with another static parameter's name, does not satisfy it. *)
-+component ExportTypeAliasDiffers
-+export ExportTypeAliasDiffers
-+
-+type Idx = ZZ64
-+type Holder[\U\] = (U, ZZ32)
-+type Same[\T\] = (T, String)
-+
-+end
-diff --git a/ProjectFortress/one_library_tests/ExportTypeAliasMissing.fsi b/ProjectFortress/one_library_tests/ExportTypeAliasMissing.fsi
-new file mode 100644
-index 0000000000..b622b794ad
---- /dev/null
-+++ b/ProjectFortress/one_library_tests/ExportTypeAliasMissing.fsi
-@@ -0,0 +1,9 @@
-+(* The api of ExportTypeAliasMissing: two type aliases, of which its component declares only the first. *)
-+api ExportTypeAliasMissing
-+
-+type Idx = ZZ32
-+type Count = ZZ64
-+
-+next(i: Idx): Idx
-+
-+end
-diff --git a/ProjectFortress/one_library_tests/ExportTypeAliasMissing.fss b/ProjectFortress/one_library_tests/ExportTypeAliasMissing.fss
-new file mode 100644
-index 0000000000..351d5ac3ef
---- /dev/null
-+++ b/ProjectFortress/one_library_tests/ExportTypeAliasMissing.fss
-@@ -0,0 +1,9 @@
-+(* A component that leaves out a type alias of the api that it exports does not satisfy the api (components/source-code.tex, section "Export Statements"). *)
-+component ExportTypeAliasMissing
-+export ExportTypeAliasMissing
-+
-+type Idx = ZZ32
-+
-+next(i: Idx): Idx = i + 1
-+
-+end
 diff --git a/ProjectFortress/one_library_tests/ExportTypeAliasSame.fsi b/ProjectFortress/one_library_tests/ExportTypeAliasSame.fsi
 new file mode 100644
 index 0000000000..d124215f63
@@ -155,29 +96,6 @@ index 0000000000..e8d5da7a6a
 @@ -0,0 +1,2 @@
 +tests=ExportTypeAliasSame
 +compile
-diff --git a/ProjectFortress/one_library_tests/XXXExportTypeAliasDiffers.test b/ProjectFortress/one_library_tests/XXXExportTypeAliasDiffers.test
-new file mode 100644
-index 0000000000..2c027b7e22
---- /dev/null
-+++ b/ProjectFortress/one_library_tests/XXXExportTypeAliasDiffers.test
-@@ -0,0 +1,6 @@
-+tests=ExportTypeAliasDiffers
-+compile
-+compile_err_WIcontains=The following declarations in API ExportTypeAliasDiffers are not matched by the declarations in component ExportTypeAliasDiffers.
-+compile_err_contains=type Idx
-+compile_err_matches=(?s).*type Holder.*
-+compile_err_does_not_contain=type Same
-diff --git a/ProjectFortress/one_library_tests/XXXExportTypeAliasMissing.test b/ProjectFortress/one_library_tests/XXXExportTypeAliasMissing.test
-new file mode 100644
-index 0000000000..57ce02f365
---- /dev/null
-+++ b/ProjectFortress/one_library_tests/XXXExportTypeAliasMissing.test
-@@ -0,0 +1,5 @@
-+tests=ExportTypeAliasMissing
-+compile
-+compile_err_WIcontains=Component ExportTypeAliasMissing exports API ExportTypeAliasMissing but does not define all declarations in ExportTypeAliasMissing.
-+compile_err_contains=Missing declarations: {type Count
-+compile_err_does_not_contain=type Idx
 diff --git a/ProjectFortress/src/com/sun/fortress/compiler/PreTypeCheckDesugarer.java b/ProjectFortress/src/com/sun/fortress/compiler/PreTypeCheckDesugarer.java
 index c557a4a0a4..24e52001e6 100644
 --- a/ProjectFortress/src/com/sun/fortress/compiler/PreTypeCheckDesugarer.java
@@ -517,6 +435,35 @@ index eb4e82d14f..9f3f03e52b 100644
  
    private def lookUpTypeCons(name: Id): JOption[TypeConsIndex] = {
      val simpleName: Id = NodeFactory.makeId(NodeFactory.makeSpan(name), name.getText)
+diff --git a/ProjectFortress/test_library/ExportTypeAliasDiffers.fsi b/ProjectFortress/test_library/ExportTypeAliasDiffers.fsi
+new file mode 100644
+index 0000000000..6ee81c3058
+--- /dev/null
++++ b/ProjectFortress/test_library/ExportTypeAliasDiffers.fsi
+@@ -0,0 +1,8 @@
++(* The api of ExportTypeAliasDiffers: three type aliases, of which its component declares the first at another type, the second with another static parameter's name, and the third the same. *)
++api ExportTypeAliasDiffers
++
++type Idx = ZZ32
++type Holder[\T\] = (T, ZZ32)
++type Same[\T\] = (T, String)
++
++end
+diff --git a/ProjectFortress/test_library/ExportTypeAliasMissing.fsi b/ProjectFortress/test_library/ExportTypeAliasMissing.fsi
+new file mode 100644
+index 0000000000..b622b794ad
+--- /dev/null
++++ b/ProjectFortress/test_library/ExportTypeAliasMissing.fsi
+@@ -0,0 +1,9 @@
++(* The api of ExportTypeAliasMissing: two type aliases, of which its component declares only the first. *)
++api ExportTypeAliasMissing
++
++type Idx = ZZ32
++type Count = ZZ64
++
++next(i: Idx): Idx
++
++end
 diff --git a/ProjectFortress/test_library/TypeAliasApi.fsi b/ProjectFortress/test_library/TypeAliasApi.fsi
 new file mode 100644
 index 0000000000..354c12d009
@@ -620,6 +567,58 @@ index 0000000000..ce36ab6271
 +end
 +
 +end
+diff --git a/ProjectFortress/tests/ExportTypeAliasDiffers.fss b/ProjectFortress/tests/ExportTypeAliasDiffers.fss
+new file mode 100644
+index 0000000000..de244aa486
+--- /dev/null
++++ b/ProjectFortress/tests/ExportTypeAliasDiffers.fss
+@@ -0,0 +1,11 @@
++(* A type alias of an exported api is satisfied only by a declaration that is the same (components/source-code.tex, section "Export Statements"): an alias at another type, or with another static parameter's name, does not satisfy it. *)
++component ExportTypeAliasDiffers
++export { ExportTypeAliasDiffers, Executable }
++
++type Idx = ZZ64
++type Holder[\U\] = (U, ZZ32)
++type Same[\T\] = (T, String)
++
++run(): () = println("ExportTypeAliasDiffers accepted")
++
++end
+diff --git a/ProjectFortress/tests/ExportTypeAliasDiffers.test b/ProjectFortress/tests/ExportTypeAliasDiffers.test
+new file mode 100644
+index 0000000000..1410c2044c
+--- /dev/null
++++ b/ProjectFortress/tests/ExportTypeAliasDiffers.test
+@@ -0,0 +1,3 @@
++load_exception_WIcontains=The following declarations in API ExportTypeAliasDiffers are not matched by the declarations in component ExportTypeAliasDiffers.
++load_exception_matches=(?s).*type Idx = ZZ32.*type Holder.*
++load_exception_does_not_contain=type Same
+diff --git a/ProjectFortress/tests/ExportTypeAliasMissing.fss b/ProjectFortress/tests/ExportTypeAliasMissing.fss
+new file mode 100644
+index 0000000000..4f31399bd9
+--- /dev/null
++++ b/ProjectFortress/tests/ExportTypeAliasMissing.fss
+@@ -0,0 +1,11 @@
++(* A component that leaves out a type alias of the api that it exports does not satisfy the api (components/source-code.tex, section "Export Statements"). *)
++component ExportTypeAliasMissing
++export { ExportTypeAliasMissing, Executable }
++
++type Idx = ZZ32
++
++next(i: Idx): Idx = i + 1
++
++run(): () = println("ExportTypeAliasMissing accepted, next(1) = " next(1))
++
++end
+diff --git a/ProjectFortress/tests/ExportTypeAliasMissing.test b/ProjectFortress/tests/ExportTypeAliasMissing.test
+new file mode 100644
+index 0000000000..409c9a3418
+--- /dev/null
++++ b/ProjectFortress/tests/ExportTypeAliasMissing.test
+@@ -0,0 +1,3 @@
++load_exception_WIcontains=Component ExportTypeAliasMissing exports API ExportTypeAliasMissing but does not define all declarations in ExportTypeAliasMissing.
++load_exception_contains=Missing declarations: {type Count
++load_exception_does_not_contain=type Idx
 diff --git a/ProjectFortress/tests/TypeAliasExpansion.fss b/ProjectFortress/tests/TypeAliasExpansion.fss
 new file mode 100644
 index 0000000000..96f10f1a72
