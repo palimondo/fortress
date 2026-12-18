@@ -778,8 +778,8 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                                 	      returnTypeCheck(name, declaredArrows.get(first._1), declaredArrows.get(second._1), oracle)
                                 	      returnTypeCheck(name, declaredArrows.get(second._1), declaredArrows.get(first._1), oracle)
                                        } else {
-                                	      returnTypeCheck(name, f1, s1, oracle)
-                                	      returnTypeCheck(name, s1, f1, oracle)
+                                	      returnTypeCheck(name, first, second, oracle)
+                                	      returnTypeCheck(name, second, first, oracle)
                                        } 
                                }
                                  )

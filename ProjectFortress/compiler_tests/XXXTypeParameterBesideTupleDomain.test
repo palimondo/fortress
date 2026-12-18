@@ -1,4 +1,4 @@
-# A dotted method over a type parameter that admits a tuple is refused beside one over that tuple's elements, in objects and traits; a bound that admits no tuple is accepted.
+# A dotted method over a type parameter that admits a tuple is refused beside one over that tuple's elements, in objects and traits; a bound that admits no tuple, or a method's own type parameter, is accepted.
 tests=TypeParameterBesideTupleDomain
 compile
 compile_err_contains=File TypeParameterBesideTupleDomain.fss has 3 errors.
