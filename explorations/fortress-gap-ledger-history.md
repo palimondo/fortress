@@ -23063,3 +23063,9 @@ closed by 5456aba7e
 note added
 
 | 1554 | the compiled checker accepts two varargs methods of one name whose expansions meet at no varargs argument: an object's dotted `m(xs: ZZ32...)` beside `m(ys: String...)`, both `O.m()`; a trait's `m(self, xs: ZZ32...)` beside `m(self, ys: String...)`, both `m(O)` | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/overloading.tex`, "Applicability for Functionals with Varargs and Keyword Parameters" | explorations/compile-ladder/rung-walk-load-check-overloads/probes/DottedVarargsMeetEmpty.fss | climb batch 42 rung W1's skeptic | siblings: 1501. R-1501's pair as methods: `FORTRESS_LIBRARY=one fortress typecheck` reports no error on the probe or on `tests/VarargsExpansionsMeetFunctionalMethodRefused.fss`, the checker of cc98657cc4; on the prelude `fortress compile` of either stops with `edu.rice.cs.plt.tuple.OptionUnwrapException`, where a varargs function gets 'Can't compile VarArgs yet' (R-604). Walk refuses both at load since R-1518's fix, '... at their expansions to 0 arguments' and '... to 1 argument'. |
+
+### Row 1368
+
+rewritten
+
+| 1368 | compiled, a dotted call at a pair's elements on a generic trait that an object instantiates at the pair dies, 'NoSuchMethodError: … … | FIXED | implementation gap (codegen) | `basic/expressions/method-invocation.tex`, "Dotted Method Invocations" | `ProjectFortress/one_library_tests/OneLibraryRunTupleElementsThroughGenericTrait.test` | climb batch 39 rung S's skeptic | fixed `3a681df65`; promoted from XXXOneLibraryRunTupleElementsThroughGenericTrait; full text: history, R-1368 |

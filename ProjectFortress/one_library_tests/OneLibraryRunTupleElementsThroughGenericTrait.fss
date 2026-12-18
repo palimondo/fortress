@@ -1,4 +1,4 @@
-(* A dotted call at a pair's elements, on a generic trait that an object instantiates at the pair, runs the trait's method at the pair. *)
+(* A dotted call at a pair's elements, on a generic trait over Index that an object instantiates at the pair and that also declares the method at two parameters, runs the inherited method at the pair. *)
 component OneLibraryRunTupleElementsThroughGenericTrait
 export Executable
 
@@ -6,8 +6,9 @@ trait Getter[\I\]
   get(i: I): ZZ32
   pick(i: I): ZZ32 = get(i) + 1000
 end
-trait Grid[\J\] extends Getter[\J\]
-  pick(i: ZZ32, s: String): ZZ32 = 10
+object Tag end
+trait Grid[\J extends Index\] extends Getter[\J\]
+  pick(i: ZZ32, t: Tag): ZZ32 = 10
 end
 object G extends Grid[\(ZZ32,ZZ32)\]
   get(ij: (ZZ32,ZZ32)): ZZ32 = do (i, j) = ij; 40 i + j end
