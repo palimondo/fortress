@@ -1,4 +1,4 @@
-<!-- The raise-69 probe of 2026-12-17, a scratch probe for the curator's question before climb batch 42: does the tree work with every class that the compiled path writes at class-file version 69 (JDK 25), on top of the frames probe's fix (F-536, rung F)? Written by a probe worker at the coordinator's brief, in the scratch worktree /home/user/fortress-r69, seeded (detached) from the base build /home/user/fortress-base42 at 059a990bb5 (the same code as main). Nothing of the original tree was changed on main; the scratch is raise-69.patch beside this report. Marks: "(inferred)" is reasoning with no run; "(read in source)" was read in code, with no run. Java paths without a prefix are under ProjectFortress/src/com/sun/fortress/. No timing was taken. -->
+<!-- The raise-69 probe of 2026-12-17, a scratch probe for the curator's question before climb batch 42: does the tree work with every class that the compiled path writes at class-file version 69 (JDK 25), on top of the frames probe's fix (F-536, rung F)? Written by a probe worker at the coordinator's brief, in the scratch worktree /home/user/fortress-r69, seeded (detached) from the base build /home/user/fortress-base42 at 059a990bb5 (the same code as main). Nothing of the original tree was changed on main; the scratch is raise-69.patch beside this report. Marks: "(inferred)" is reasoning with no run; "(read in source)" was read in code, with no run. Java paths without a prefix are under ProjectFortress/src/com/sun/fortress/. No timing was taken. Round 3 (2026-12-18, way (ii) of section 5, at the coordinator's message) ran in a second scratch worktree, /home/user/fortress-r69ii, seeded the same way. -->
 
 # The raise to class-file version 69: what passes, what fails, and why (2026-12-17)
 
@@ -21,9 +21,11 @@
 
 **It is not a failure of the frames, nor of a rule of version 52, nor of ASM.** Every failing test of round 1 dies with the one message `IllegalAccessError: Update to static final field ... =numeral%coercion%k attempted from a different method (=numeral%init%k) than the initializer method <clinit>`; no new `VerifyError` appears at 69 (the only ones are the six expected failures that fail at 50 and 51 alike). The version boundary, measured on the same code with the fields final: 51 passes, 52 passes, 53 fails (section 4). ASM 9.10.1 writes and reads 69 (its `ClassReader` refuses only above 71, R-1483).
 
-**What the raise costs after rung F:** the constant (`runtimeSystem/InstantiatingClassloader.java:78`, `Opcodes.V1_6` to `Opcodes.V25`) and the numeral places' fields, 1 line (measured) or about 15 to 25 lines if the field must stay final (not run; section 5). One rung, F1477b of the frames probe's table, grown by that change; the skill's sentence "Do not raise the version" (`.claude/skills/fortress-repo/references/compiler.md:102`) goes with it.
+**Round 3 verified way (ii), which keeps the field final** (section 7): each place's value is made into a private non-final field by the place's method, and `<clinit>` alone writes the final field. At 69 it passes what round 2 passed (all five tracks with 0 failures, 72 of 72 atomic runs, 3 of 3 microGPT checks, no "Fail over" line), and `javap` shows each place's final field written in `static {}` alone. It is 18 lines added and 9 removed in `CodeGen.java`, 7 and 4 of them code.
 
-**Questions for you** (last section): which fix of the numeral places; whether the raise is to 69 at once, or to 52, which needs no change of the numeral places; whether walk's two writers at version 49 rise too.
+**What the raise costs after rung F:** the constant (`runtimeSystem/InstantiatingClassloader.java:78`, `Opcodes.V1_6` to `Opcodes.V25`) and the numeral places' change: way (ii), 7 lines of code added and 4 removed, measured in round 3; or way (i), 1 line, measured in round 2, which gives up the field's `final`. One rung, F1477b of the frames probe's table, grown by that change; the skill's sentence "Do not raise the version" (`.claude/skills/fortress-repo/references/compiler.md:102`) goes with it.
+
+**Questions for you** (last section): which fix of the numeral places (round 3 has verified way (ii)); whether the raise is to 69 at once, or to 52, which needs no change of the numeral places; whether walk's two writers at version 49 rise too.
 
 ## 2. What was built and run
 
@@ -125,6 +127,55 @@ Either way, the test first is the suites themselves at 69: 768 compiled tests, t
 - **52 without the numeral change.** The boundary's two tests pass at 52 with the fields final; the whole suites at 52 were not run.
 - **What 69 opens** (dossier, section 6.1): `invokedynamic`, method-handle constants (51), interface default and static methods (52), condy (55), all with the frames that rung F gives. A value class of Valhalla needs 72.65535 and an ASM newer than 9.10.1 (R-1483).
 
+## 7. Round 3: way (ii)
+
+**Way (ii) works at 69: every compiled track, the atomic runs and microGPT pass, and the place's field stays `static final`, written in `<clinit>` alone.** Built on round 1's tree (the frames fix and 69, the field final), in place of round 2's one-liner; patch `raise-69-ii.patch`.
+
+**The change** (`compiler/codegen/CodeGen.java`, read against `raise-69-ii.patch`):
+
+- each place of a component's class gets a second field, `numeral$early$k`, `ACC_PRIVATE + ACC_STATIC`, beside its final `numeral$coercion$k`;
+- the place's method `numeral$init$k` makes the value into the private field, where that field is still null, and answers it; it no longer touches the final field;
+- `<clinit>`, at the place's turn, calls the method and writes its answer into the final field (`PUTSTATIC` where it had `POP`);
+- `readPlace` is unchanged: it reads the final field, and while that is null (a read before the place's turn in `<clinit>`) it calls the method, which answers the value already made, or makes it.
+
+So a place is made once (the method's null test on the private field), read as one value before and after its turn, and its final field has one write, in `<clinit>`. After `<clinit>` the field is final and non-null, which the JIT may fold into a constant (inferred, not timed).
+
+| file | added | removed | of them comments |
+|---|---|---|---|
+| `compiler/codegen/CodeGen.java` | 18 | 9 | 11 added, 5 removed |
+| `compiler/codegen/ManglingClassWriter.java` (the frames fix, F-536) | 78 | 0 | |
+| `runtimeSystem/InstantiatingClassloader.java` (69) | 1 | 1 | |
+
+The code of way (ii) alone is 7 lines added and 4 removed.
+
+**Places it does not serve, and what was done there.** A place whose type names a type parameter (`genericNumeralPlace`, `CodeGen.java:9763-9800` before the change) is filled at its first evaluation, inside `run()`, by a synchronized method of the instance class that the loader stamps, not in any `<clinit>`; its field `numeral$place$k` is already declared `ACC_PUBLIC + ACC_STATIC`, not final (`:9776`), so the version-53 rule does not touch it. Way (ii) leaves it as it is: the second constructor of `NumeralCoercionSite` gives it no private field (`early` null), and `emitNumeralSiteInitializers` and `emitNumeralCoercionSites` skip it as before (`site.owner != null`). A place of another class (a task class or the in-line copy of an arm reading a place that the component's class holds) reads the component's final field and calls its public method, as before; no class writes another's field.
+
+**Runs**, each with the verifier's log as in round 2 (`tmp/r3/r3.sh`, the round-2 driver with an added `javap` step):
+
+    $ ant testFast       BUILD SUCCESSFUL, Total time: 11 minutes 1 second
+      compiler 2119 tests, 0 failures; othercompiler 263, 0; library 86, 0; onelibrary 243, 0; misc 512, 0
+      VerifyError lines: compiler 7, onelibrary 1 (the expected failures of section 5); IllegalAccessError lines: 0
+    atomic runs:         72 of 72 "PASS"
+    mg-compiled.sh:      all 3: passed=3 of 3; VERDICT: 7 PASS, 0 FAIL of 7 -- ALL PASS (each)
+    verifier's logs:     fast 854 logs, atomic 72, mg 12; "Fail over" lines: 0
+
+**The written classes, and the final field's one write.** `javap -c -p -v` of the prelude's component class and of one program's, after their compile at 69 (`bin/fortress compile compiler_tests/RadixPointLeadingZerosCompiled.fss`), every `putstatic` of a numeral place with the method that holds it:
+
+    $ javap -c -p -v -cp .../RadixPointLeadingZerosCompiled.jar RadixPointLeadingZerosCompiled     # major version: 69
+     in public static RadixPointLeadingZerosCompiled$Digits \=numeral\%init\%0(); -> 29: putstatic // Field "\\=numeral\\%early\\%0"
+     in public static RadixPointLeadingZerosCompiled$Digits \=numeral\%init\%1(); -> 29: putstatic // Field "\\=numeral\\%early\\%1"
+     in static {}; -> 3: putstatic // Field "\\=numeral\\%coercion\\%0"
+     in static {}; -> 9: putstatic // Field "\\=numeral\\%coercion\\%1"
+       \=numeral\%coercion\%0  flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+       \=numeral\%early\%0     flags: (0x000a) ACC_PRIVATE, ACC_STATIC
+
+`fortress.CompilerBuiltin`'s five places read the same way (`=numeral%coercion%0` to `%4` written in `static {}` alone, at bci 73 to 97). The census: `CompilerBuiltin.jar` 241 classes, `RadixPointLeadingZerosCompiled.jar` 5, `FortressLibrary.jar` 1,575, `FortressBuiltin.jar` 49, all `(69, 0)`.
+
+**A generic place's first evaluation from four threads**, the baseline for round 4: `NumeralPlaceRace.fss` (appendix) counts the runs of a coercion whose place, `mk[\T\](): Gen[\T\] = 4`, 64 iterations of a parallel `for` evaluate first at once. On round 3's build, whose generic places are the base's (a field and a synchronized method):
+
+    $ bin/fortress compile NumeralPlaceRace.fss ; for i in 1..10: FORTRESS_THREADS=4 bin/fortress run NumeralPlaceRace
+         10 PASS: the coercion ran once
+
 ## Defects
 
 - **New, no row yet: a numeral's place is a `static final` field that its own method writes, outside `<clinit>`; from class-file version 53 the JVM refuses the write with `IllegalAccessError` at the class's initialization.** Latent at version 50 today: no run fails. Measured: round 1 (768 compiled tests, 72 atomic runs, 3 microGPT checks at 69) and the boundary (53 fails, 52 and 51 pass). Draft row (not added: the brief lands only this report and the patch):
@@ -183,6 +234,39 @@ None. Nothing of the tree was changed on `main`.
 
 These are decisions not taken.
 
-1. **How the numeral places stop writing a final field.** Ways: (i) the field not final, 1 line, measured here, giving up the JIT's folding of the place's read (inferred, not timed); (ii) the field kept final, written only in `<clinit>`, with a non-final field for an early read, about 15 to 25 lines, not run; (iii) a dynamic constant (`ldc` of a condy, version 55), which the JIT folds, but two classes that compile one place (a task class and its in-line copy, P-176) would hold two constants: a larger design. Evidence: sections 3, 5.
+1. **How the numeral places stop writing a final field.** Ways: (i) the field not final, 1 line, measured in round 2, giving up the JIT's folding of the place's read (inferred, not timed); (ii) the field kept final, written only in `<clinit>`, with a private non-final field for an early read: 7 lines of code added and 4 removed, measured in round 3 (section 7), every track, atomic run and microGPT check passing at 69; the coordinator takes (ii); (iii) a dynamic constant (`ldc` of a condy, version 55), which the JIT folds, but two classes that compile one place (a task class and its in-line copy, P-176) would hold two constants: a larger design. Evidence: sections 3, 5.
 2. **To 69 at once, or to 52 first.** Ways: (i) 69 after rung F with the numeral change, as measured here; (ii) 52 after rung F with no numeral change (only the boundary's two tests ran at 52); (iii) per class, as the dossier's section 5.5 proposes. Evidence: sections 4, 6.
 3. **Walk's two writers at 49** (`ClosureMaker`, and `TopLevelEnvGen`, whose phase runs nowhere): raise them too, or leave them. Evidence: section 2.
+
+## Appendix: `NumeralPlaceRace.fss`
+
+```
+(* A numeral at a place whose type names a type parameter, first evaluated by
+   several tasks at once: its coercion counts its runs. P-176: the place is one
+   value, made once, so the coercion runs once. *)
+component NumeralPlaceRace
+export Executable
+
+made: ZZ32 := 0
+
+bump(): () = atomic do made := made + 1 end
+
+object Gen[\T\](v: ZZ32)
+  coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) = do
+    bump()
+    Gen[\T\](v)
+  end
+end
+
+mk[\T\](): Gen[\T\] = 4
+
+run(): () = do
+  for i <- 1#64 do
+    g = mk[\RR64\]()
+    assert(g.v, 4, "the place's value")
+  end
+  if made = 1 then println("PASS: the coercion ran once") else println("FAIL: the coercion ran " made " times") end
+end
+
+end
+```
