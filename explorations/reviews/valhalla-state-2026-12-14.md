@@ -111,6 +111,8 @@ What follows for Fortress's types, as plain JDK 28 value classes in a plain arra
 | `CC64(re: RR64, im: RR64)` | 16 bytes | 17 bytes | **no** |
 | `CC64` with `@LooselyConsistentValue`, in a null-restricted array | 16 bytes | (null-free, non-atomic) | yes, by internal API only (below) |
 
+Correction, measured on 2026-12-17 (`perf-probes/valhalla-mixed/REPORT.md`, "3.2 Sub-word fields alone"): the first row holds for the 4-byte payloads only. By the same rule, the payload and its null marker rounded up to a power of two, a one-`boolean` value class takes 2 bytes a nullable atomic element, and a one-`short` or one-`char` class 4.
+
 **The internal back door.**
 
 - JDK 28 carries the null-restricted machinery as internal API:

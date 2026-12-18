@@ -19049,3 +19049,51 @@ pointers to F-352 rewritten to F-396 in: P-33
 2026-12-18 10:37Z · rewritten · from `explorations/coordinator/process-engineering/week-review-2026-12-18/w3.md`, "A2. His doubt of 12:31 on retiring `CompilerSystem` is on no record, and the harvest gate passes it as decided (kind 2, with a kind-4 face)" · by week-review record worker (Opus), at the coordinator's brief: "which the curator meant for the whole second library" was the triage's reading, which the coordinator put to him to verify at 2026-12-14T10:05:09Z ("If you meant it narrowly, say so and the item reopens"); his answer of 12:31:58Z: "Regarding retiring the compiler system, I just don't know ... So I don't know what is in the system. Maybe there is something better than in the current system." It is marked as the triage's reading, not confirmed by him; review-queue item 319's close rests on the same reading
 
 - F-293 **`CompilerSystem` is a fourth file of the compiler's library, outside its prelude, and compiled tests import it by name.** `Library/CompilerSystem.fsi` and `.fss` are the compiled path's own `System` api (`args`, `getProperty`), and `CompilerSystem.fss` imports `systemOps`' `getArgs` and `getProperty`. No program imports it by default: the compiled path's default imports are the prelude's three files and `AnyType` (`WellKnownNames.useCompilerLibraries`), or the one library's under its selection (F-381). 28 programs import it by a raw grep, 27 of `compiler_tests/` and one of `other_compiler_tests/`; in one of them, `compiler_tests/Compiled2.h.fss`, a header comment that never closes holds the import, so 27 import it live. It goes with the prelude at the switch-over, and its 27 live programs take the one library's `System`: it builds P-37, the one library, which the curator meant for the whole second library (`reviews/review-queue-triage-2026-12-08.md`, "Settled, landed right"); until then nothing deletes it. Read in the tree. Detail: `reviews/phase3-exit/zero-audit.md`, "A.2 Scope"; the live count, `perf-probes/switchover-inventory/REPORT.md`, "2. The compiled tests' exposure to the prelude, by grep".
+
+### F-326
+
+2026-12-18 10:55Z · rewritten · from `explorations/reviews/value-types-overview-2026-12-17.md`, "10. For the record" · by week-review record worker (Opus), at the coordinator's brief: the overview's probe P1 shows the flaw that the entry had read in the code only; its row is R-1530, filed with this change
+
+- F-326 **Both paths answer `SEQV` by the specification's rule.** Values of different types are never equivalent, value objects of one type compare field by field, floats by their bits, and reference objects and strings only with themselves. Walk does it in its value classes and `FTypeObject`'s field list. The compiled path does it in `equality.sEquiv`, which reads a `value` object by the mark `runtimeValues.ValueObjectMark` that the code generator adds to its class, and compares tuples element by element. Until the switch-over a compiled `===` reaches the prelude's `===` family first, which answers `ZZ32` and `ZZ64` values and booleans as the rule does, but floats and strings by `=` (R-908; P-38, the curator's rule that the prelude's text is not repaired). A float numeral bound to `RR64` under walk converts there, so it is `SEQV` a computed `RR64` of the same bits (F-341), and two string literals of one text are one object on both paths (F-343). The library's `=` on a tuple of four or more elements falls back to `SEQV` (R-923). Limit, a defect read in the code that no run shows: `equalityRule.fields`, which `sEquiv` runs on a `value` object's declared fields, compares a field value that is no Fortress object by its `equals` (`nativeHelpers/equalityRule.java:92`), so a JVM `double` field, read by reflection as a `Double`, compares by `doubleToLongBits`, which makes all NaNs one, where P-168 asks floats compared by their bit patterns, as `sEquiv` compares an `FRR64` by `doubleToRawLongBits` (`equalityRule.java:45-47`); today every field of a compiled value object is a Fortress box, so no field reaches that branch, but a flat `double` field would. No row holds it; the representation design names its test, a JUnit test of `equalityRule` with two NaNs of different bits (`representation-design/01-table-and-codegen.md`, section 4.6). Tests: `tests/StrictEquivalenceRuleWalk.fss`, `tests/ValueObjectCC64Walk.fss`, `compiler_tests/StrictEquivalenceRuleCompiled.fss`. Detail: `compile-ladder/rung-seqv-meaning/REPORT.md`.
+
+### F-502
+
+2026-12-18 10:55Z · rewritten · from `explorations/reviews/value-types-overview-2026-12-17.md`, "10. For the record" · by week-review record worker (Opus), at the coordinator's brief: the comment moved from CodeGen.java:6248 to :6280 (grep at HEAD), the overview's "Citations that moved"
+
+- F-502 **The team's traces of unboxing are a table of representations by type, a comment in the code generator, and a bytecode optimizer that does not run on today's class files.** The table, `compiler/optimization/Unbox.java`, lists what to unbox (a primitive, a singleton object, unboxed fields, and a `comprises` clause whose types are unboxable) with a JVM representation for each; it says nothing of generics, of instantiation or of arrays, and no code calls it (F-129). The comment, at the loads of an object factory's parameters, says "when we unbox, this will be type-dependent" (`compiler/codegen/CodeGen.java:6248`). The optimizer, `compiler/asmbytecodeoptimizer/`, reads a compiled jar, inlines native wrappers, removes pairs of boxing and unboxing calls by abstract interpretation (`DefUseChains.java`) and writes `optimizedbytecode_cache` (`bin/BytecodeOptimize`); its tests are switched off (F-185). Run on the expanded leaf of `Matrix.mul` at `RR64` in `ByteCodeOptimizer.optimize`'s order: `Inlining` stops with a `NullPointerException`, since it reads the compiler's prelude jars by a relative path (`Inlining.java:308-310`) and inlines only calls into `CompilerBuiltin` and `CompilerLibrary`; `AbstractInterpretation` throws "pushStack: … causes stack overflow" (`AbstractInterpretationContext.java:153`); `DefUseChains` marks no value boxed, and its removal is commented out (`DefUseChains.java:57`); the class written back fails ASM's `CheckClassAdapter`. The class loader's empty stub, `if (false)`, whose comment promises "all the magic expando-stuff" (`InstantiatingClassloader.getClass`), is in the loader's first commit, before generic instantiation was built; the expansion is in another method (F-18), and nothing read ties the stub to unboxing (inferred). The specification's future-work appendix summarises a note in which a `value` type is an unboxed type, and a field or an element of such a type carries no header (`Specification/appendices/future.tex:29-44`); the note itself is not in the tree. No source read states a design in which the class loader unboxes. So an unboxing pass on compiled bytecode cannot build on the optimizer as it is. Evidence: read in the code and in the git history; the optimizer's failures observed once, on one class, by a scratch harness (`perf-probes/unboxing-sliceH/TeamOptHarness.java`). Detail: `perf-probes/unboxing-plan/PLAN.md`, "5. The team's design: one design in two layers?"; `perf-probes/unboxing-sliceH/REPORT.md`, "The mechanism: the team's optimizer first, then ASM".
+
+### F-539
+
+2026-12-18 10:55Z · added · from `explorations/perf-probes/frames-probe/raise-69/REPORT.md`, "For FACTS" · by week-review record worker (Opus), at the coordinator's brief: owed since 2026-12-17 (BOOT.md, "Owed to the record"), its fact 1 as handed over
+
+### F-540
+
+2026-12-18 10:55Z · added · from `explorations/perf-probes/frames-probe/raise-69/REPORT.md`, "For FACTS" · by week-review record worker (Opus), at the coordinator's brief: owed since 2026-12-17 (BOOT.md, "Owed to the record"), its fact 2 as handed over
+
+### F-541
+
+2026-12-18 10:55Z · added · from `explorations/reviews/value-types-overview-2026-12-17.md`, "10. For the record" · by week-review record worker (Opus), at the coordinator's brief: owed since 2026-12-17 (BOOT.md, "Owed to the record")
+
+### F-542
+
+2026-12-18 10:55Z · added · from `explorations/reviews/value-types-overview-2026-12-17.md`, "10. For the record" · by week-review record worker (Opus), at the coordinator's brief: owed since 2026-12-17 (BOOT.md, "Owed to the record")
+
+### F-543
+
+2026-12-18 10:55Z · added · from `explorations/reviews/value-types-overview-2026-12-17.md`, "10. For the record" · by week-review record worker (Opus), at the coordinator's brief: owed since 2026-12-17 (BOOT.md, "Owed to the record")
+
+### F-544
+
+2026-12-18 10:55Z · added · from `explorations/reviews/specified-types-inventory-2026-12-17.md`, "6. For the record" · by week-review record worker (Opus), at the coordinator's brief: owed since 2026-12-17 (BOOT.md, "Owed to the record"); its second fact, the undefined types, is held by R-1526 to R-1529 and gets no entry
+
+### F-545
+
+2026-12-18 10:55Z · added · from `explorations/perf-probes/valhalla-mixed/REPORT.md`, "For FACTS" · by week-review record worker (Opus), at the coordinator's brief: owed since 2026-12-17 (BOOT.md, "Owed to the record", the Valhalla facts), its fact 1 as handed over
+
+### F-546
+
+2026-12-18 10:55Z · added · from `explorations/perf-probes/valhalla-mixed/REPORT.md`, "For FACTS" · by week-review record worker (Opus), at the coordinator's brief: owed since 2026-12-17 (BOOT.md, "Owed to the record", the Valhalla facts), its fact 2 as handed over
+
+### F-547
+
+2026-12-18 10:55Z · added · from `explorations/reviews/size-conditions-design-2026-12-18.md`, "9. For the record" · by week-review record worker (Opus), at the coordinator's brief: owed since 2026-12-18 (BOOT.md, "Owed to the record"); the design read it in the code, and the probe's base runs and this worker's run show the compiled half and narrow the walk half
