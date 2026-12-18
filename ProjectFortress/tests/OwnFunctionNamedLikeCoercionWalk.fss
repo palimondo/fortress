@@ -1,4 +1,4 @@
-(* A program's own top-level function named coerce_Celsius is a plain function that its call runs, coerce_Celsius being an identifier and no reserved word (lexical-structure.tex, section "Reserved Words"). *)
+(* A program's own top-level function named coerce_Celsius is a plain function that its call runs, coerce_Celsius being an identifier and no reserved word (lexical-structure.tex, sections "Identifiers" and "Reserved Words"). *)
 component OwnFunctionNamedLikeCoercionWalk
 export Executable
 
