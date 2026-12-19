@@ -1,0 +1,13 @@
+Record: climb batch 42b's landing: the pass on its entries, two splits and a merge, six POSITIONS lines by the fewest words, R-363's note; C4 held
+
+- F-354 split: the byte oracle across two builds moves to the new F-570; F-561 points there.
+- F-566 split: the tests' move of three folders joins F-565, which builds P-37; F-566 keeps the harness's limit (R-1560); F-496 and F-522 point to F-565.
+- F-568 merged into F-140, one function for a size's fit with its words and limits; its postfix reader into F-547.
+- F-132, F-97 and F-32: brought in line with rungs B and M2: the saturating operators raise nothing; step 7 runs 439 of its 442 programs under the one library; 402 of 430 bindings name a helper.
+- F-366 lists R-1558 as its fourth departure; F-522 reads as the inventory of its day.
+- F-561 to F-564, F-567 and F-569: plans, history, row statuses and rows' messages cut; the decisions that they build named.
+- F-122, F-308, F-378, F-435 and F-496: history, a skill pointer and restatements cut or made pointers.
+- F-87, F-250, F-320, F-380, F-408 and F-557: tests' folders after rung M1's move, and a line after rung K1's deletions.
+- P-188, P-189, P-73, P-38 and P-197: by the fewest words under the curator's rule of 2026-10-31, each decision unchanged; P-163 and P-184: line pointers.
+- R-363: a stray fragment cut; its POSITIONS citation stated in words.
+- Held: C4, F-67's `bool` claim moved to F-48, since the fix round showed P-40's refusal at a call as a worker's reading.

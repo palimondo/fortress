@@ -4,10 +4,11 @@
 
 The consequential items that stay after the triages of 2026-11-23 and 2026-12-08, grouped by the work on PLAN's road that needs his word, in PLAN's order; each line gives the question and its default, and the item's own text in (b) gives the other way, the cost, the home and its "Needed by" line. A landing files only its consequential items here, each with its "Needed by" line, and brings this section and its counts in line; its other defaults go to FACTS or the gap ledger (`coordinator/tools/record-landing/routing.md`). PLAN's order since its consolidation of 2026-12-18: climb batch 42, the house-cleaning, first; then the optimization work, which starts with the representation program (his words of 05:21 UTC on 2026-12-18, PLAN, "Climb batch 42's content").
 
-**Counts**, 68 open items, all consequential:
-- Before the amendment of climb batch 42's run 2: 3.
-- Before the amendment of climb batch 42's run 2, and at the latest before the prelude's deletion rung: 9.
-- Before the launch of climb batch 42's run 2: 1.
+**Counts**, 70 open items, all consequential:
+- Before the amendment of climb batch 42's run 3: 3.
+- Before the amendment of climb batch 42's run 3, and at the latest before the prelude's deletion rung: 9.
+- Before the launch of climb batch 42's run 3: 1.
+- Before the library rung that takes R-1559: 1.
 - Before the word rung: 10.
 - Before the rung that changes `mul`'s leaf or measures the knob's value on the landed tree: 1.
 - Before the checker rung that takes R-1348 and R-834: 1.
@@ -20,16 +21,16 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
 - Before rung L4a: 2.
 - Before the benchmark suite's design: 1.
 - Before microGPT runs fast: 2.
-- No planned work: 18.
+- No planned work: 19.
 - Held until his reading back of 2026-12-19 ends: 4.
 - Deferred by him: 1.
 
-**Before the amendment of climb batch 42's run 2** (PLAN, "Climb batch 42's content": under his rule of 05:21 UTC on 2026-12-18 a piece that he has not said waits is batch 42's; the amendment of the record before run 2 places the pieces of the later runs).
+**Before the amendment of climb batch 42's run 3** (PLAN, "Climb batch 42's content": under his rule of 05:21 UTC on 2026-12-18 a piece that he has not said waits is batch 42's; the amendment of the record before run 3 places the pieces of the later runs).
 - **685.** The size conditions' Steps 2 to 4: parked, each at its trigger, or work of batch 42; Step 3 revises P-55. Default: parked, the design's and the coordinator's, not his.
 - **690.** The library's algebraic layer (P-28) and the `covariant` keyword (P-62): wait, or work of batch 42. No default on record.
 - **689.** Whether a `String` counts code points or 16-bit units (R-912), after the sources check. No default on record.
 
-**Before the amendment of climb batch 42's run 2, and at the latest before the prelude's deletion rung** (PLAN, phase 4, step 4, and "Climb batch 42's content": a design carried into the one library is a rung of batch 42, and the team's tests that use it move with it; the deletion waits on his harvest gate, P-37; each design of the harvest's section 1.2 that the record does not decide is carried into the one library or declined by his word, and no default is on record for any).
+**Before the amendment of climb batch 42's run 3, and at the latest before the prelude's deletion rung** (PLAN, phase 4, step 4, and "Climb batch 42's content": a design carried into the one library is a rung of batch 42, and the team's tests that use it move with it; the deletion waits on his harvest gate, P-37; each design of the harvest's section 1.2 that the record does not decide is carried into the one library or declined by his word, and no default is on record for any).
 - **663.** The shifts `<<`, `>>` and the overflow-checked `<<<` (H10), with R-381 and R-383: carried or declined. No default on record.
 - **664.** `floorAverage` and `ceilingAverage` (H11): carried or declined. No default on record.
 - **665.** `MINNUMMAX` and `MINMAXNUM` (H13): carried or declined. No default on record.
@@ -40,8 +41,11 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
 - **319.** `CompilerSystem` (H4): deleted with the prelude, its importers on the one library's `System`, or its better words carried first; reopened at his doubt of 12:31 UTC on 2026-12-14. No default on record.
 - **692.** P-37's gate in his words, written at the coordinator's decision of 2026-12-15, not at his yes: confirmed? Default: confirm as landed.
 
-**Before the launch of climb batch 42's run 2** (PLAN, "Work that can start now", his go; `reviews/batch-42-review.md`, "The list for run 2 of climb batch 42", item 2).
+**Before the launch of climb batch 42's run 3** (PLAN, "Work that can start now", his go; `reviews/batch-42b-review.md`, "The list for run 3 of climb batch 42", item 2).
 - **694.** Whether his go of about 01:3x UTC on 2026-12-18 ("You have my go on all of this") waives, for batch 42, his instruction of 07:56 UTC on 2026-12-14 that the principle candidates reach POSITIONS before the launch. No default on record: either reading sets one of his words aside.
+
+**Before the library rung that takes R-1559** (PLAN, phase 4, "Beside the steps", the library's line; a rung of climb batch 42 under his rule).
+- **708.** The four `asDebugString` asserts of the team's `ComparisonTest1`: respelled to the one library's text, or the prelude's `asDebugString` given to the one library (R-363). Default: the test linked and unrun, as landed by climb batch 42b's rung S.
 
 **Before the word rung** (PLAN, "Climb batch 42's content": the binary words and the integers restated on them, in the batch after 42 or a later run of batch 42 at his words of 04:59 UTC on 2026-12-18; and the low-bits forms on the 8- and 16-bit types, which wait until batch 42 has landed by his words of 01:38 UTC; the size conditions' defaults, which rung Z of batch 42's run 1 landed and the words build on).
 - **682.** An open size condition at a call or a coercion: accepted only where the declaration's own clauses state it alike, or left to the instance on both paths. Default: the first, the design's, landed by rung Z of climb batch 42's run 1.
@@ -118,6 +122,7 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
 - **696.** The model check: an alarm also where the serving model is not the one he set, an older Opus included. Default: as landed, an alarm only on a model that is neither Opus nor Fable.
 - **697.** Whether the week's review of 2026-12-18, by six Opus reviewers, answers his ask of 07:39 UTC on 2026-12-17 for a Fable 5.1 or Fable 5 review of the conversation. Default: that review still runs, on Fable 5.1 or Fable 5, at his word on when.
 - **698.** The rule for an `opr`-parameter method within one component: at the declaration against the component's own operators, the letter, or at each instance against its actual operator's declarations. Default: (a), the letter.
+- **707.** An own member that redeclares an inherited member of the other kind, as an object's own `x()` beside an inherited getter `x`: valid by "inherits", or refused by "Getter names may not overlap ordinary method names" (R-1513). Default: valid, and hiding nothing along an extends line that does not pass through the redeclaring trait, as landed by climb batch 42b's rung G.
 
 **Held until he ends his reading back of 2026-12-19's messages; no planned work waits on them** (the coordinator's promises of 09:51 and 10:13 UTC on 2026-12-19 to put today's reports' questions to him once he has finished reading back; `HELD.md`, the line of 09:5x on 2026-12-19).
 - **702.** When the process work starts: a bounded first step now, between batch 42's runs; the whole pass after batch 42's last run; or the whole pass now, holding run 3. Default, the process map's recommendation, not his: the bounded first step now.
@@ -160,7 +165,7 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
    - Home: R-1432 (`CONTESTED`); F-143; `compile-ladder/climb-batch-40/RECORD.md`, "The merged-diff review's corrections"; `reviews/batch-40-review.md`, section 3; PLAN, "Climb batch 40, listed for his review", review.1. The P1 judgement of 2026-10-08 (its INDEX line) recommends walk's open parameter and is no decision of his.
    - Needed by: the checker rung that takes R-1432 (set by the landing workflow).
 
-### Overloading and the Meet Rule (5)
+### Overloading and the Meet Rule (6)
 
 6. **The Meet Rule's closed-trait case for generic families.** Item 26 gave the Meet Rule a case for two closed traits: declarations over the listed types cover their intersection. The text applies it to declarations with static parameters too; the checker refuses it there. The functional-method form, accepted since batch 8, died at run time until climb batch 33b's rung N closed R-566, and it runs now (`compiler_tests/ComprisesMeetGenericTrait.test`); the function form is still refused (R-546).
    - Landed: The text as batch 7b's rung S wrote it; the checker's refusal gated by expected failures; Appendix I names R-546 among the checker's departures.
@@ -194,6 +199,13 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
    - Its cost: Under (a), the specification's `PartialOrderBasedOnLE` stays refused by the letter. Under (b), a check at each instance on both paths, and the text revised in the revision form.
    - Home: `reviews/operator-diamond-local-function-2026-12-18.md`, "The rule's reach" and "An adjacent point the sources leave open"; R-1502, R-1486
    - Needed by: no planned work; R-1502's fix, a rung of climb batch 42, builds the default.
+
+707. **Does an own member that redeclares an inherited member of the other kind at its parameter type break "Getter names may not overlap ordinary method names" (G.worker.1, G.skeptic.1 and G.judge.1 of climb batch 42b's rung G; R-1513)?** The rule is `Specification/basic/traits.tex:555`. The case is an object's own `x()` beside an inherited getter `x`. By "inherits" (`traits.tex:584-591`), the redeclaration hides the inherited member, and the pair is valid. By the rule's words, the pair is refused. The one library redeclares `Object`'s getters as methods 215 times (`Library/FortressAst.fss:23` and on), and the specification declares `Any.toString()` (`Specification/basic-lib/objects.tex:125-130`); the team's `ProjectFortress/compiler_tests/Compiled17ddd.fss:31`, `Compiled17dddd` and `Compiled17ddddd` hold the pair too. The batch record's default for rung G was the refusal (`coordinator/CLIMB-BATCH-42.md:1349`); the worker's first code state refused the 215 declarations. Under the first reading, the judge asks a second question: does a trait's redeclaration hide the member along an extends line that does not pass through that trait? POSITIONS holds no decision on a getter beside an inherited method. Opened 2026-12-19 at climb batch 42b's landing.
+   - Landed: (a) with (a1) (`ProjectFortress/src/com/sun/fortress/scala_src/disambiguator/ExprDisambiguator.scala:1011-1046`): an own redeclaration is valid; along a line that does not pass through the redeclaring trait it hides nothing, so both paths refuse `object Square extends { Named, Shape }`, and the overloading check keeps its premise that a getter and a method share no name (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala:635-641`). Default: as landed.
+   - The other way: (b) the rule's words, the redeclaration refused; or, under (a), (a2) a trait's redeclaration hides the member along every extends line, the skeptic's fix that the judge reverted, `166d493167`, with its test (`git show 166d493167:ProjectFortress/tests/GetterRedeclaredAlongTwoLines.fss`).
+   - Its cost: Under (b), the one library's 215 redeclarations and the team's three `Compiled17ddd` tests refused. Under (a2), diamonds accepted that the letter of "inherits" and the overloading check's premise refuse. Under the default, nothing changes.
+   - Home: R-1513 (`CONTESTED`); F-563; `compile-ladder/rung-checker-getter-beside-method/REPORT.md`, section 9, and `JUDGE.md`, sections 2 and 5; `compile-ladder/climb-batch-42b/RECORD.md`, "Items for the curator"; `reviews/batch-42b-review.md`, Part 1, finding 1, and "For the curator", item 1; PLAN, "Climb batch 42b, listed for his review", G's fork
+   - Needed by: no planned work; G's settled fix on PLAN's checker line holds under either reading (set by the landing workflow).
 
 ### Walk's checks at load (1)
 
@@ -381,7 +393,7 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
    - Home: `coordinator/CLIMB-BATCH-42.md`, section 3, fork X23, and rung Z; `compile-ladder/plan-43/probes/size-conditions/REPORT.md`, "Decisions not taken"; `reviews/size-conditions-design-2026-12-18.md`; F-547; R-675, closed by the loader's check of a size's kind (`5ef54866ad`)
    - Needed by: no planned work; a later rung changes the landed default at his word (set by the landing workflow).
 
-### The library's generators, strings and comparisons (8)
+### The library's generators, strings and comparisons (9)
 
 658. **What does the grain knob's number N mean for the matrix product `mul`: a dimension of at most N elements in sequence, or a leaf of at most N multiply-adds (fork G1 of climb batch 41)?** P-186 decides one run-time knob, `FORTRESS_LOOP_CHUNK` read by `runtime.loopChunk()`, 16 where unset, which the scalar ranges, the strided ranges and `mul` take. What its number means for `mul` is the coordinator's proposal, not his decision. The scalar range runs a range of at most N elements in sequence (`Library/RangeInternals.fss:1348`), and the specification's blocked range bounds each generator's block element by element (`Specification/advanced/parallelism-locality/defining-generators.tex`, "Use and Definition of Generators"). microGPT's largest product is 16 by 64 by 16. His words on the knob, which no file held until the week's review of 2026-12-18 (`w1.md`, A2): at 16:40 UTC on 2026-12-11, "Whether we are using the same constants for everything. I don't know whether that's the best choice. So we can start simple and expand the number of knobs as needed, or we will go to the dynamic So let's start with one runtime knob that mul and the strides take. And then we'll think about dynamic per usage point."; at 22:23 UTC the same day, "I'm not yet jazzed about the explanation or the mechanism for the grain size. Like you were saying, one knob doesn't fit them all. ... Is the trade-off different? Of course it is different between compile path. And the interpreter." The coordinator's answer of 22:24 UTC gave three steps, the second its own proposal, which he did not answer: "If the measurements show one default is wrong for one path: give each path its own default, with still one knob name." P-186 decides one knob and says nothing of the paths.
    - Landed: (a), by climb batch 41's rung G (`47804212ca`; F-506). Default: (a), a dimension of at most N runs in sequence, so that `mm` and `mma` run their leaf where `i <= N AND j <= N AND k <= N`: a block of at most N by N by N, 4,096 multiply-adds at N = 16, and microGPT's products one to four leaves each.
@@ -439,6 +451,13 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
    - Its cost: Under (b) or (c), a design document and rungs not yet sized; under (a), nothing now.
    - Home: POSITIONS P-28, P-62, P-198; R-404; PLAN, "Off the path, parked", and "Phase 3's candidates at its end", R-404's line
    - Needed by: the amendment of climb batch 42's run 3, moved there at run 2's amendment, which needs no answer of this item (`CLIMB-BATCH-42.md`, section 2, "The questions this batch does not decide"). The landing workflow set it first.
+
+708. **Are the four `asDebugString` asserts of the team's `ComparisonTest1` respelled to the one library's text, or does the one library take the prelude's `asDebugString` (S.worker.1 and S.skeptic.1 of climb batch 42b's rung S; R-363)?** The asserts (`ProjectFortress/one_library_tests/ComparisonTest1.fss:33-36`) expect the prelude's `Object.asDebugString = self.asString` (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:356`; the article form is commented out beside it at `:357`). The one library answers `a Unordered: Unordered` (`ProjectFortress/LibraryBuiltin/FortressBuiltin.fss:41-46`), the form that R-363 files as the reference and P-91 reads as the place of a debug marker. Before this landing, P-188 and P-189 said that the test runs on the one library as written; it cannot, even with R-1559 fixed. No entry of POSITIONS says which text the asserts keep. Opened 2026-12-19 at climb batch 42b's landing.
+   - Landed: the team's test moved to `one_library_tests/` and linked there by `ComparisonTest1OneLibrary.test`; nothing runs it. Default: the test linked and unrun, as landed.
+   - The other way: (a) respell the four lines to the one library's text; (b) give the one library the prelude's `asDebugString`.
+   - Its cost: Under (a), values that a team test checks change, beyond P-38's list. Under (b), the prelude's form is carried against R-363's class, by P-37's carry-over of the prelude's later designs. Under the default, the team's test, which ran and passed under the prelude at the base, runs on neither library.
+   - Home: R-363; R-1559; F-567; `compile-ladder/climb-batch-42b/RECORD.md`, "Items for the curator"; `reviews/batch-42b-review.md`, Part 1, finding 2, section 5, and "For the curator", item 2; PLAN, "Climb batch 42b, listed for his review", S's ask
+   - Needed by: the library rung that takes R-1559 (PLAN, phase 4, "Beside the steps", the library's line), after which this answer alone keeps the team's `ComparisonTest1` from running (set by the landing workflow).
 
 ### The specification's text (2)
 
@@ -521,7 +540,7 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
    - The other way: (a) the candidates sent to him as one list, with P-193's open wording and the pipeline rule of the page of skill drafts, and the launch after his review; (b) his go read as waiving the review for batch 42, the record saying so, and the review after the launch.
    - Its cost: Under (a), the launch waits on his reading. Under (b), batch 42's workers run without the principles in POSITIONS.
    - Home: `HELD.md`, "Principle candidates for POSITIONS"; the `coordinator` skill, `SKILL.md`, the rule of the candidates before a go; PLAN, "Work that can start now", his go; `coordinator/CLIMB-BATCH-42.md`, section 6, "Before the launch"
-   - Needed by: the launch of climb batch 42's run 2, which meets it again (`reviews/batch-42-review.md`, Part 1, finding 3, and "The list for run 2 of climb batch 42", item 2).
+   - Needed by: the launch of climb batch 42's run 3, which meets it (`reviews/batch-42b-review.md`, Part 1, finding 4, and "The list for run 3 of climb batch 42", item 2).
 
 695. **Does a green-to-red watch over the components outside the distance come back, or does his strike of the monitor stand whole?** On 2026-12-14 the coordinator had proposed a monitor of the components that the distance does not count, and treated his "Agreed." of 10:16 UTC, which quoted the whole recommendation with the monitor's clause, as covering it. At 18:09 UTC he said "I care only whether something that was green goes red."; at 18:31 UTC, "You even proposing monitoring this was an error."; at 18:51 UTC, "So you proposed adding the monitor because, like, what was the motivation there? I don't want to throw the baby out with the bathwater." The coordinator gave three options and recommended option 2, a green-only binary watch at each gate, "well under a minute", then at 19:00 UTC fell back to option 1 on its own reading of the lesson of 17 November, which P-198 has since overtaken; he did not answer. The monitor was unwired (`8bb9839cad`). Opened 2026-12-18 at the week's review (`w3.md`, C1).
    - Landed: option 1, nothing standing. Default: the strike whole, as landed.

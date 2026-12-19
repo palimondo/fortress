@@ -273,3 +273,12 @@ batch 42,a2c2e06c7,2026-12-18 23:37:58Z,T,4,task class names
 batch 42,a2c2e06c7,2026-12-18 23:37:58Z,E,4,compiled entry point
 batch 42,a2c2e06c7,2026-12-18 23:37:58Z,U,4,dispatch suite families
 batch 42,a2c2e06c7,2026-12-18 23:37:58Z,W1,4,walk load check
+batch 42b,09528d13b,2026-12-19 16:37:26Z,K1,6,tuple spreading as one function
+batch 42b,09528d13b,2026-12-19 16:37:26Z,Q,4,ambiguous overloaded function value refused
+batch 42b,09528d13b,2026-12-19 16:37:26Z,G,4,getter beside inherited method refused
+batch 42b,09528d13b,2026-12-19 16:37:26Z,W2,4,walk choice at a call
+batch 42b,09528d13b,2026-12-19 16:37:26Z,M1,4,compiled tests moved to one library
+batch 42b,09528d13b,2026-12-19 16:37:26Z,M2,4,other compiled tests moved to one library
+batch 42b,09528d13b,2026-12-19 16:37:26Z,S,4,SQCAP rename
+batch 42b,09528d13b,2026-12-19 16:37:26Z,Z2,4,size decisions made once
+batch 42b,09528d13b,2026-12-19 16:37:26Z,B,4,saturating operators and prelude spellings

@@ -1,0 +1,11 @@
+Routing: climb batch 42b's landing: PLAN, PLAN-history and the review queue in line; rungs.csv appended
+
+- PLAN, "Where we stand": the walk and compiled checks at run 2's landing, run 2's gate the last landed gate, run 2 landed, and "Next." for run 3.
+- PLAN, phase 4: P-189's rename moved as built; rung B's clause off the names' line; R-1309's and R-1550's clauses off walk's line, which gains the review's settled fix for a declaration's domain at a call.
+- PLAN, phase 6: the batch's line leaves in its landed form, with run 3's line in its place; rungs K1, S, B, G, W2 and Q move as built; M1's and M2's line keeps the move's next rungs; the dependencies on K1, D, G, M1 and M2 are met.
+- PLAN, "Work that can start now": the test-first prompts moved as landed; item 694 meets run 3's launch; the dispatch suite's line loses the rungs that run 2 took; a new line for `ledger.py`'s `xxx-gone` (gather.1).
+- PLAN, "Climb batch 42b, listed for his review": G's fork and S's ask cut to pointers to review-queue items 707 and 708.
+- PLAN-history: the landing's heading, its landed line, the points landed with their defaults, and every moved or rewritten line.
+- Review queue: items 707 (G's fork, R-1513) and 708 (S's ask, R-363) new; item 694 and the head's groups before run 3; 70 open.
+- rungs.csv: the nine rungs that run 2 landed.
+- The record-landing run's folder: the sort, the evidence, the writers' files and reports, the checks, the judge's files and diff.md.
