@@ -119,12 +119,12 @@ opr SCMP(a:ZZ32, b:ZZ32): Comparison =
 
 opr SCMP(a:(ZZ32,ZZ32), b:(ZZ32,ZZ32)): Comparison = do
     (ai,aj) = a; (bi,bj) = b
-    (ai SCMP bi) SYMMETRIC_PARTIAL (aj SCMP bj)
+    (ai SCMP bi) SQCAP (aj SCMP bj)
   end
 
 opr SCMP(a:(ZZ32,ZZ32,ZZ32), b:(ZZ32,ZZ32,ZZ32)): Comparison = do
     (ai,aj,ak) = a; (bi,bj,bk) = b
-    (ai SCMP bi) SYMMETRIC_PARTIAL ((aj SCMP bj) SYMMETRIC_PARTIAL (ak SCMP bk))
+    (ai SCMP bi) SQCAP ((aj SCMP bj) SQCAP (ak SCMP bk))
   end
 
 
@@ -133,12 +133,12 @@ opr PCMP(a:ZZ32, b:ZZ32): Comparison = a CMP b
 
 opr PCMP(a:(ZZ32,ZZ32), b:(ZZ32,ZZ32)): Comparison = do
     (ai,aj) = a; (bi,bj) = b
-    (ai PCMP bi) SYMMETRIC_PARTIAL (aj PCMP bj)
+    (ai PCMP bi) SQCAP (aj PCMP bj)
   end
 
 opr PCMP(a:(ZZ32,ZZ32,ZZ32), b:(ZZ32,ZZ32,ZZ32)): Comparison = do
     (ai,aj,ak) = a; (bi,bj,bk) = b
-    (ai PCMP bi) SYMMETRIC_PARTIAL ((aj PCMP bj) SYMMETRIC_PARTIAL (ak PCMP bk))
+    (ai PCMP bi) SQCAP ((aj PCMP bj) SQCAP (ak PCMP bk))
   end
 
 
@@ -214,7 +214,7 @@ trait ScalarRange extends { Range[\ZZ32\] }
     intersectWithExtent(e:ExtentScalarRange): ScalarRangeWithExtent
     indexOf(n:ZZ32): Maybe[\ZZ32\] = fail("indexOf of a scalar range with no left or right end")
     opr CMP(self, other:Range[\ZZ32\]): Comparison =
-        ((self.stride SCMP other.stride) SYMMETRIC_PARTIAL
+        ((self.stride SCMP other.stride) SQCAP
          (self.forward() FORWARD_CMP other.forward()))
     narrowToRange(other:Range[\ZZ32\]): Range[\ZZ32\] =
         checkSelection[\Range[\ZZ32\]\](self, other, self INTERSECTION other)
@@ -271,7 +271,7 @@ trait Range2D extends Range[\(ZZ32,ZZ32)\]
     opr =(self, other:Range2D): Boolean =
         self.range1 = other.range1 AND: self.range2 = other.range2
     opr CMP(self, other:Range[\(ZZ32,ZZ32)\]): Comparison =
-        ((self.stride SCMP other.stride) SYMMETRIC_PARTIAL
+        ((self.stride SCMP other.stride) SQCAP
          (self.forward() FORWARD_CMP other.forward()))
     narrowToRange(other:Range[\(ZZ32,ZZ32)\]): Range[\(ZZ32,ZZ32)\] =
         checkSelection2D[\Range[\(ZZ32,ZZ32)\]\](self, other, self INTERSECTION other)
@@ -341,7 +341,7 @@ trait Range3D extends Range[\(ZZ32,ZZ32,ZZ32)\]
     opr =(self, other:Range3D): Boolean =
         self.range1 = other.range1 AND: self.range2 = other.range2 AND: self.range3 = other.range3
     opr CMP(self, other:Range[\(ZZ32,ZZ32,ZZ32)\]): Comparison =
-        ((self.stride SCMP other.stride) SYMMETRIC_PARTIAL
+        ((self.stride SCMP other.stride) SQCAP
          (self.forward() FORWARD_CMP other.forward()))
     narrowToRange(other:Range[\(ZZ32,ZZ32,ZZ32)\]): Range[\(ZZ32,ZZ32,ZZ32)\] =
         checkSelection3D[\Range[\(ZZ32,ZZ32,ZZ32)\]\](self, other, self INTERSECTION other)
@@ -529,7 +529,7 @@ object ExtentScalarRange(ex:ZZ32, str:ZZ32)
         ex = b.ex AND (str = b.str OR ex=1 OR ex=-1)
     opr FORWARD_CMP(self, other: Range[\ZZ32\]): Comparison =
         if ext <- other.extent then
-            ((self.extent.get PCMP ext) SYMMETRIC_PARTIAL
+            ((self.extent.get PCMP ext) SQCAP
              (if other.left.holds then GreaterThan else EqualTo end))
         elif other.left.holds OR other.right.holds then
             Unordered
@@ -571,7 +571,7 @@ object ExtentRange2D(ex_i:ZZ32, ex_j:ZZ32, str_i:ZZ32, str_j:ZZ32)
     opr IN(n:(ZZ32,ZZ32), self): Boolean = true
     opr FORWARD_CMP(self, other: Range[\(ZZ32,ZZ32)\]): Comparison =
         if ext <- other.extent then
-            ((self.extent.get PCMP ext) SYMMETRIC_PARTIAL
+            ((self.extent.get PCMP ext) SQCAP
              (if other.left.holds then GreaterThan else EqualTo end))
         elif other.left.holds OR other.right.holds then
             Unordered
@@ -604,7 +604,7 @@ object ExtentRange3D(ex_i:ZZ32, ex_j:ZZ32, ex_k:ZZ32, str_i:ZZ32, str_j:ZZ32, st
     opr IN(n:(ZZ32,ZZ32,ZZ32), self): Boolean = true
     opr FORWARD_CMP(self, other: Range[\(ZZ32,ZZ32,ZZ32)\]): Comparison =
         if ext <- other.extent then
-            ((self.extent.get PCMP ext) SYMMETRIC_PARTIAL
+            ((self.extent.get PCMP ext) SQCAP
              (if other.left.holds then GreaterThan else EqualTo end))
         elif other.left.holds OR other.right.holds then
             Unordered
@@ -1140,7 +1140,7 @@ trait FullScalarRange
         (self.left = b.left AND self.right = b.right AND
             (self.stride = b.stride OR self.left=self.right))
     opr FORWARD_CMP(self, other: FullRange[\ZZ32\]): Comparison =
-        ((other.left.get PCMP self.left.get) SYMMETRIC_PARTIAL
+        ((other.left.get PCMP self.left.get) SQCAP
          (self.right.get PCMP other.right.get))
     narrowToRange(other:Range[\ZZ32\]): FullRange[\ZZ32\] = do
         o: Range[\ZZ32\] =
@@ -1238,7 +1238,7 @@ trait FullRange2D
         n_i IN self.range1 AND: n_j IN self.range2
       end
     opr FORWARD_CMP(self, other: FullRange[\(ZZ32,ZZ32)\]): Comparison =
-        ((other.left.get PCMP self.left.get) SYMMETRIC_PARTIAL
+        ((other.left.get PCMP self.left.get) SQCAP
          (self.right.get PCMP other.right.get))
     narrowToRange(other:Range[\(ZZ32,ZZ32)\]): FullRange[\(ZZ32,ZZ32)\] = do
         o: Range[\(ZZ32,ZZ32)\] =
@@ -1328,7 +1328,7 @@ trait FullRange3D
         n_i IN self.range1 AND: n_j IN self.range2 AND: n_k IN self.range3
       end
     opr FORWARD_CMP(self, other: FullRange[\(ZZ32,ZZ32,ZZ32)\]): Comparison =
-        ((other.left.get PCMP self.left.get) SYMMETRIC_PARTIAL
+        ((other.left.get PCMP self.left.get) SQCAP
          (self.right.get PCMP other.right.get))
     narrowToRange(other:Range[\(ZZ32,ZZ32,ZZ32)\]): FullRange[\(ZZ32,ZZ32,ZZ32)\] = do
         o: Range[\(ZZ32,ZZ32,ZZ32)\] =

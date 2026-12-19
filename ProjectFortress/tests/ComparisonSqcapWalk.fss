@@ -1,5 +1,5 @@
-(* SQCAP combines two comparisons by the product order, the team's later name for SYMMETRIC_PARTIAL, as the compiler's prelude states its rule. *)
-component XXXComparisonSqcapWalk
+(* SQCAP combines two comparisons by the product order: two of one sense or EqualTo give that sense, any other pair Unordered. *)
+component ComparisonSqcapWalk
 export Executable
 
 run(): () = do

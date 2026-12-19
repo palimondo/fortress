@@ -37,8 +37,8 @@ trait Comparison
         must be compatible, or Unordered results.  Compatible means
         "all the same sense or EqualTo" in which case the sense is the
         result (EqualTo if everything's EqualTo). *)
-    opr SYMMETRIC_PARTIAL(self, other:Comparison): Comparison = Unordered
-    opr SYMMETRIC_PARTIAL(self, other:()->Comparison): Comparison = self SYMMETRIC_PARTIAL other()
+    opr SQCAP(self, other:Comparison): Comparison = Unordered
+    opr SQCAP(self, other:()->Comparison): Comparison = self SQCAP other()
     opr CONVERSE(self): Comparison
 end
 
@@ -48,7 +48,7 @@ object Unordered extends Comparison
     getter asString(): String = "Unordered"
     opr =(self, other:Unordered): Boolean = true
     opr <(self, other:Comparison): Boolean = false
-    opr SYMMETRIC_PARTIAL(self, other:()->Comparison): Comparison = Unordered
+    opr SQCAP(self, other:()->Comparison): Comparison = Unordered
     opr CONVERSE(self): Comparison = Unordered
 end
 
@@ -76,8 +76,8 @@ object LessThan extends TotalComparison
     opr CMP(self, other:TotalComparison): TotalComparison = GreaterThan
     opr <(self, other:LessThan): Boolean = false
     opr <(self, other:TotalComparison): Boolean = true
-    opr SYMMETRIC_PARTIAL(self, other:LessThan): LessThan = LessThan
-    opr SYMMETRIC_PARTIAL(self, other:EqualTo): LessThan = LessThan
+    opr SQCAP(self, other:LessThan): LessThan = LessThan
+    opr SQCAP(self, other:EqualTo): LessThan = LessThan
     opr CONVERSE(self): TotalComparison = GreaterThan
 end
 
@@ -87,8 +87,8 @@ object GreaterThan extends TotalComparison
     opr CMP(self, other:GreaterThan): TotalComparison = EqualTo
     opr CMP(self, other:TotalComparison): TotalComparison = LessThan
     opr <(self, other:TotalComparison): Boolean = false
-    opr SYMMETRIC_PARTIAL(self, other:GreaterThan): GreaterThan = GreaterThan
-    opr SYMMETRIC_PARTIAL(self, other:EqualTo): GreaterThan = GreaterThan
+    opr SQCAP(self, other:GreaterThan): GreaterThan = GreaterThan
+    opr SQCAP(self, other:EqualTo): GreaterThan = GreaterThan
     opr CONVERSE(self): TotalComparison = LessThan
 end
 
@@ -100,7 +100,7 @@ object EqualTo extends TotalComparison
     opr <(self, other:TotalComparison): Boolean = false
     opr LEXICO(self, other:TotalComparison): TotalComparison = other
     opr LEXICO(self, other:()->TotalComparison): TotalComparison = other()
-    opr SYMMETRIC_PARTIAL(self, other: Comparison): Comparison = other
+    opr SQCAP(self, other: Comparison): Comparison = other
     opr CONVERSE(self): TotalComparison = EqualTo
 end
 
