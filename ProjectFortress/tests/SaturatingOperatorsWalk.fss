@@ -1,0 +1,190 @@
+component SaturatingOperatorsWalk
+export Executable
+
+(*) BOXPLUS, BOXMINUS, BOXDOT and BOXTIMES stop at the bounds of ZZ32, ZZ64, NN32 and NN64 and are the plain operations on ZZ: opr-overview.tex, subsections "Addition and Subtraction Operators" and "Multiplication, Division, Modulo, and Remainder Operators"; basic-integers.tex, section "Integers".
+
+run(): () = do
+    zZero: ZZ32 = 0
+    zOne: ZZ32 = 1
+    zTwo: ZZ32 = 2
+    zFive: ZZ32 = 5
+    zSeven: ZZ32 = 7
+    zMinusOne: ZZ32 = -1
+    zBig: ZZ32 = 65536
+    zMinusBig: ZZ32 = -65536
+    zMax: ZZ32 = 2147483647
+    zMin: ZZ32 = -2147483648
+    zMinusMax: ZZ32 = -2147483647
+
+    assert(zMax BOXPLUS zOne, zMax, "ZZ32 MAX BOXPLUS 1 is MAX")
+    assert(zMax BOXPLUS zMax, zMax, "ZZ32 MAX BOXPLUS MAX is MAX")
+    assert(zMin BOXPLUS zMinusOne, zMin, "ZZ32 MIN BOXPLUS -1 is MIN")
+    assert(zMin BOXPLUS zMin, zMin, "ZZ32 MIN BOXPLUS MIN is MIN")
+    assert(zMax BOXPLUS zMin, zMinusOne, "ZZ32 MAX BOXPLUS MIN is -1")
+    assert(zFive BOXPLUS zSeven, 12, "ZZ32 5 BOXPLUS 7 is 12")
+    assert(zMin BOXMINUS zOne, zMin, "ZZ32 MIN BOXMINUS 1 is MIN")
+    assert(zMin BOXMINUS zMax, zMin, "ZZ32 MIN BOXMINUS MAX is MIN")
+    assert(zMax BOXMINUS zMinusOne, zMax, "ZZ32 MAX BOXMINUS -1 is MAX")
+    assert(zMax BOXMINUS zMin, zMax, "ZZ32 MAX BOXMINUS MIN is MAX")
+    assert(zMinusOne BOXMINUS zMax, zMin, "ZZ32 -1 BOXMINUS MAX is MIN")
+    assert(zSeven BOXMINUS zFive, 2, "ZZ32 7 BOXMINUS 5 is 2")
+    assert(zMax BOXDOT zTwo, zMax, "ZZ32 MAX BOXDOT 2 is MAX")
+    assert(zMin BOXDOT zTwo, zMin, "ZZ32 MIN BOXDOT 2 is MIN")
+    assert(zMin BOXDOT zMinusOne, zMax, "ZZ32 MIN BOXDOT -1 is MAX")
+    assert(zBig BOXDOT zBig, zMax, "ZZ32 2^16 BOXDOT 2^16 is MAX")
+    assert(zMinusBig BOXDOT zBig, zMin, "ZZ32 -2^16 BOXDOT 2^16 is MIN")
+    assert(zMax BOXDOT zMinusOne, zMinusMax, "ZZ32 MAX BOXDOT -1 is -MAX")
+    assert(zZero BOXDOT zMin, zZero, "ZZ32 0 BOXDOT MIN is 0")
+    assert(zSeven BOXDOT zFive, 35, "ZZ32 7 BOXDOT 5 is 35")
+    assert(zMax BOXTIMES zTwo, zMax, "ZZ32 MAX BOXTIMES 2 is MAX")
+    assert(zMin BOXTIMES zTwo, zMin, "ZZ32 MIN BOXTIMES 2 is MIN")
+    assert(zMin BOXTIMES zMinusOne, zMax, "ZZ32 MIN BOXTIMES -1 is MAX")
+    assert(zBig BOXTIMES zBig, zMax, "ZZ32 2^16 BOXTIMES 2^16 is MAX")
+    assert(zMinusBig BOXTIMES zBig, zMin, "ZZ32 -2^16 BOXTIMES 2^16 is MIN")
+    assert(zMax BOXTIMES zMinusOne, zMinusMax, "ZZ32 MAX BOXTIMES -1 is -MAX")
+    assert(zMin BOXTIMES zZero, zZero, "ZZ32 MIN BOXTIMES 0 is 0")
+    assert(zSeven BOXTIMES zFive, 35, "ZZ32 7 BOXTIMES 5 is 35")
+    assert(BOXMINUS zMin, zMax, "ZZ32 BOXMINUS MIN is MAX")
+    assert(BOXMINUS zMax, zMinusMax, "ZZ32 BOXMINUS MAX is -MAX")
+    assert(BOXMINUS zZero, zZero, "ZZ32 BOXMINUS 0 is 0")
+    assert(BOXMINUS zSeven, -7, "ZZ32 BOXMINUS 7 is -7")
+
+    lZero: ZZ64 = 0
+    lOne: ZZ64 = 1
+    lTwo: ZZ64 = 2
+    lFive: ZZ64 = 5
+    lSeven: ZZ64 = 7
+    lTwelve: ZZ64 = 12
+    lThirtyFive: ZZ64 = 35
+    lMinusOne: ZZ64 = -1
+    lMinusSeven: ZZ64 = -7
+    lBig: ZZ64 = 4294967296
+    lMinusBig: ZZ64 = -4294967296
+    lMax: ZZ64 = 9223372036854775807
+    lMin: ZZ64 = -9223372036854775808
+    lMinusMax: ZZ64 = -9223372036854775807
+
+    assert(lMax BOXPLUS lOne, lMax, "ZZ64 MAX BOXPLUS 1 is MAX")
+    assert(lMax BOXPLUS lMax, lMax, "ZZ64 MAX BOXPLUS MAX is MAX")
+    assert(lMin BOXPLUS lMinusOne, lMin, "ZZ64 MIN BOXPLUS -1 is MIN")
+    assert(lMin BOXPLUS lMin, lMin, "ZZ64 MIN BOXPLUS MIN is MIN")
+    assert(lMax BOXPLUS lMin, lMinusOne, "ZZ64 MAX BOXPLUS MIN is -1")
+    assert(lFive BOXPLUS lSeven, lTwelve, "ZZ64 5 BOXPLUS 7 is 12")
+    assert(lMin BOXMINUS lOne, lMin, "ZZ64 MIN BOXMINUS 1 is MIN")
+    assert(lMin BOXMINUS lMax, lMin, "ZZ64 MIN BOXMINUS MAX is MIN")
+    assert(lMax BOXMINUS lMinusOne, lMax, "ZZ64 MAX BOXMINUS -1 is MAX")
+    assert(lMax BOXMINUS lMin, lMax, "ZZ64 MAX BOXMINUS MIN is MAX")
+    assert(lMinusOne BOXMINUS lMax, lMin, "ZZ64 -1 BOXMINUS MAX is MIN")
+    assert(lSeven BOXMINUS lFive, lTwo, "ZZ64 7 BOXMINUS 5 is 2")
+    assert(lMax BOXDOT lTwo, lMax, "ZZ64 MAX BOXDOT 2 is MAX")
+    assert(lMin BOXDOT lTwo, lMin, "ZZ64 MIN BOXDOT 2 is MIN")
+    assert(lMin BOXDOT lMinusOne, lMax, "ZZ64 MIN BOXDOT -1 is MAX")
+    assert(lBig BOXDOT lBig, lMax, "ZZ64 2^32 BOXDOT 2^32 is MAX")
+    assert(lMinusBig BOXDOT lBig, lMin, "ZZ64 -2^32 BOXDOT 2^32 is MIN")
+    assert(lMax BOXDOT lMinusOne, lMinusMax, "ZZ64 MAX BOXDOT -1 is -MAX")
+    assert(lZero BOXDOT lMin, lZero, "ZZ64 0 BOXDOT MIN is 0")
+    assert(lSeven BOXDOT lFive, lThirtyFive, "ZZ64 7 BOXDOT 5 is 35")
+    assert(lMax BOXTIMES lTwo, lMax, "ZZ64 MAX BOXTIMES 2 is MAX")
+    assert(lMin BOXTIMES lTwo, lMin, "ZZ64 MIN BOXTIMES 2 is MIN")
+    assert(lMin BOXTIMES lMinusOne, lMax, "ZZ64 MIN BOXTIMES -1 is MAX")
+    assert(lBig BOXTIMES lBig, lMax, "ZZ64 2^32 BOXTIMES 2^32 is MAX")
+    assert(lMinusBig BOXTIMES lBig, lMin, "ZZ64 -2^32 BOXTIMES 2^32 is MIN")
+    assert(lMax BOXTIMES lMinusOne, lMinusMax, "ZZ64 MAX BOXTIMES -1 is -MAX")
+    assert(lMin BOXTIMES lZero, lZero, "ZZ64 MIN BOXTIMES 0 is 0")
+    assert(lSeven BOXTIMES lFive, lThirtyFive, "ZZ64 7 BOXTIMES 5 is 35")
+    assert(BOXMINUS lMin, lMax, "ZZ64 BOXMINUS MIN is MAX")
+    assert(BOXMINUS lMax, lMinusMax, "ZZ64 BOXMINUS MAX is -MAX")
+    assert(BOXMINUS lZero, lZero, "ZZ64 BOXMINUS 0 is 0")
+    assert(BOXMINUS lSeven, lMinusSeven, "ZZ64 BOXMINUS 7 is -7")
+
+    uZero: NN32 = 0
+    uOne: NN32 = 1
+    uTwo: NN32 = 2
+    uFive: NN32 = 5
+    uSeven: NN32 = 7
+    uTwelve: NN32 = 12
+    uThirtyFive: NN32 = 35
+    uBig: NN32 = 65536
+    uBigLess: NN32 = 65535
+    uBigMore: NN32 = 65537
+    uMax: NN32 = 4294967295
+
+    assert(uMax BOXPLUS uOne, uMax, "NN32 MAX BOXPLUS 1 is MAX")
+    assert(uMax BOXPLUS uMax, uMax, "NN32 MAX BOXPLUS MAX is MAX")
+    assert(uZero BOXPLUS uZero, uZero, "NN32 0 BOXPLUS 0 is 0")
+    assert(uFive BOXPLUS uSeven, uTwelve, "NN32 5 BOXPLUS 7 is 12")
+    assert(uZero BOXMINUS uOne, uZero, "NN32 0 BOXMINUS 1 is 0")
+    assert(uZero BOXMINUS uMax, uZero, "NN32 0 BOXMINUS MAX is 0")
+    assert(uFive BOXMINUS uSeven, uZero, "NN32 5 BOXMINUS 7 is 0")
+    assert(uMax BOXMINUS uZero, uMax, "NN32 MAX BOXMINUS 0 is MAX")
+    assert(uSeven BOXMINUS uFive, uTwo, "NN32 7 BOXMINUS 5 is 2")
+    assert(uMax BOXDOT uTwo, uMax, "NN32 MAX BOXDOT 2 is MAX")
+    assert(uBig BOXDOT uBig, uMax, "NN32 2^16 BOXDOT 2^16 is MAX")
+    assert(uBigLess BOXDOT uBigMore, uMax, "NN32 (2^16-1) BOXDOT (2^16+1) is MAX exactly")
+    assert(uZero BOXDOT uMax, uZero, "NN32 0 BOXDOT MAX is 0")
+    assert(uMax BOXDOT uZero, uZero, "NN32 MAX BOXDOT 0 is 0")
+    assert(uSeven BOXDOT uFive, uThirtyFive, "NN32 7 BOXDOT 5 is 35")
+    assert(uMax BOXTIMES uTwo, uMax, "NN32 MAX BOXTIMES 2 is MAX")
+    assert(uBig BOXTIMES uBig, uMax, "NN32 2^16 BOXTIMES 2^16 is MAX")
+    assert(uBigLess BOXTIMES uBigMore, uMax, "NN32 (2^16-1) BOXTIMES (2^16+1) is MAX exactly")
+    assert(uZero BOXTIMES uMax, uZero, "NN32 0 BOXTIMES MAX is 0")
+    assert(uMax BOXTIMES uZero, uZero, "NN32 MAX BOXTIMES 0 is 0")
+    assert(uSeven BOXTIMES uFive, uThirtyFive, "NN32 7 BOXTIMES 5 is 35")
+    assert(BOXMINUS uZero, uZero, "NN32 BOXMINUS 0 is 0")
+    assert(BOXMINUS uOne, uZero, "NN32 BOXMINUS 1 is 0")
+    assert(BOXMINUS uMax, uZero, "NN32 BOXMINUS MAX is 0")
+
+    ulZero: NN64 = 0
+    ulOne: NN64 = 1
+    ulTwo: NN64 = 2
+    ulFive: NN64 = 5
+    ulSeven: NN64 = 7
+    ulTwelve: NN64 = 12
+    ulThirtyFive: NN64 = 35
+    ulBig: NN64 = 4294967296
+    ulBigLess: NN64 = 4294967295
+    ulBigMore: NN64 = 4294967297
+    ulMax: NN64 = 18446744073709551615
+
+    assert(ulMax BOXPLUS ulOne, ulMax, "NN64 MAX BOXPLUS 1 is MAX")
+    assert(ulMax BOXPLUS ulMax, ulMax, "NN64 MAX BOXPLUS MAX is MAX")
+    assert(ulZero BOXPLUS ulZero, ulZero, "NN64 0 BOXPLUS 0 is 0")
+    assert(ulFive BOXPLUS ulSeven, ulTwelve, "NN64 5 BOXPLUS 7 is 12")
+    assert(ulZero BOXMINUS ulOne, ulZero, "NN64 0 BOXMINUS 1 is 0")
+    assert(ulZero BOXMINUS ulMax, ulZero, "NN64 0 BOXMINUS MAX is 0")
+    assert(ulFive BOXMINUS ulSeven, ulZero, "NN64 5 BOXMINUS 7 is 0")
+    assert(ulMax BOXMINUS ulZero, ulMax, "NN64 MAX BOXMINUS 0 is MAX")
+    assert(ulSeven BOXMINUS ulFive, ulTwo, "NN64 7 BOXMINUS 5 is 2")
+    assert(ulMax BOXDOT ulTwo, ulMax, "NN64 MAX BOXDOT 2 is MAX")
+    assert(ulBig BOXDOT ulBig, ulMax, "NN64 2^32 BOXDOT 2^32 is MAX")
+    assert(ulBigLess BOXDOT ulBigMore, ulMax, "NN64 (2^32-1) BOXDOT (2^32+1) is MAX exactly")
+    assert(ulZero BOXDOT ulMax, ulZero, "NN64 0 BOXDOT MAX is 0")
+    assert(ulSeven BOXDOT ulFive, ulThirtyFive, "NN64 7 BOXDOT 5 is 35")
+    assert(ulMax BOXTIMES ulTwo, ulMax, "NN64 MAX BOXTIMES 2 is MAX")
+    assert(ulBig BOXTIMES ulBig, ulMax, "NN64 2^32 BOXTIMES 2^32 is MAX")
+    assert(ulBigLess BOXTIMES ulBigMore, ulMax, "NN64 (2^32-1) BOXTIMES (2^32+1) is MAX exactly")
+    assert(ulZero BOXTIMES ulMax, ulZero, "NN64 0 BOXTIMES MAX is 0")
+    assert(ulSeven BOXTIMES ulFive, ulThirtyFive, "NN64 7 BOXTIMES 5 is 35")
+    assert(BOXMINUS ulZero, ulZero, "NN64 BOXMINUS 0 is 0")
+    assert(BOXMINUS ulOne, ulZero, "NN64 BOXMINUS 1 is 0")
+    assert(BOXMINUS ulMax, ulZero, "NN64 BOXMINUS MAX is 0")
+
+    aZ: ZZ = 9223372036854775807
+    bZ: ZZ = -9223372036854775808
+    cZ: ZZ = 9223372036854775808
+    twiceAZ: ZZ = 18446744073709551614
+    twiceBZ: ZZ = -18446744073709551616
+    squareAZ: ZZ = 85070591730234615847396907784232501249
+
+    assert(aZ BOXPLUS aZ, twiceAZ, "ZZ 2^63-1 BOXPLUS 2^63-1 does not stop at a bound")
+    assert(aZ BOXPLUS bZ, aZ + bZ, "ZZ BOXPLUS is +")
+    assert(bZ BOXMINUS aZ, bZ - aZ, "ZZ BOXMINUS is binary -")
+    assert(bZ BOXMINUS cZ, twiceBZ, "ZZ -2^63 BOXMINUS 2^63 does not stop at a bound")
+    assert(BOXMINUS bZ, -bZ, "ZZ BOXMINUS is unary -")
+    assert(aZ BOXDOT aZ, squareAZ, "ZZ (2^63-1) BOXDOT (2^63-1) does not stop at a bound")
+    assert(aZ BOXDOT bZ, aZ bZ, "ZZ BOXDOT is the product")
+    assert(aZ BOXTIMES aZ, squareAZ, "ZZ (2^63-1) BOXTIMES (2^63-1) does not stop at a bound")
+    assert(aZ BOXTIMES bZ, aZ bZ, "ZZ BOXTIMES is the product")
+  end
+
+end
