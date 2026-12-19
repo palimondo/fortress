@@ -26,7 +26,8 @@
    `jvmMethodDesc` is folded into the METHOD role. Three lines whose position holds one value keep
    PARAMETERS, the answer they gave: `OverloadSet.getSignature`, twice (OverloadSet.java:687,
    :749), and `CodeGen.forVarRef`'s imported variable (CodeGen.java:8408); at a tuple type each
-   would give two types at one position (read in the code; no run shows it).
+   would give two types at one position (read in the code; the skeptic's run shows it for the
+   imported variable, NEW-K1-1).
 3. **Two builds of different code compile the same class files, the stamped classes included,
    where the change is a consolidation.** Measured once: the base build of 2350a5d511 and K1's head
    dd28658a3a, every cache starting empty on each side, compiled the prelude's five components,
@@ -107,9 +108,14 @@ Detail: `compile-ladder/rung-compiled-flatten-one-function/REPORT.md`, sections 
 
 ## Ledger
 
-No row closes, none is rewritten and none is new. Rows that cite a file K1 edited stay open, each
+No row closes and none is rewritten. One is new, from the skeptic's run, below. Rows that cite a
+file K1 edited stay open, each
 because K1 changes no behaviour: REPORT.md, section 7. A ledger row's reproducer that names
 `tests/OverloadSingleParamUnbounded.fss`: none open (R-534 and R-1130, which cite it, are FIXED).
+
+For section 12, "The compiled path: constructs, crashes and the switch-over":
+
+| NEW-K1-1 | on the compiled path a component that reads a top-level variable of a tuple type that it imports dies as its class loads, `ClassFormatError`: `(a, b) = corner` for an api's `corner: (ZZ32, ZZ32)`; walk gives the pair | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/variables.tex`, "Top-Level Variable Declarations" | ProjectFortress/compiler_tests/XXXImportedTupleVariableCompiled.test | climb batch 42b rung K1 | siblings: R-1055. 'ClassFormatError: Field "ONLY" in class XXXImportedTupleVariableCompiled has illegal signature "L…FZZ32;L…FZZ32;"', under the prelude and the one library: the importer's binding of the variable takes its field's descriptor by the PARAMETERS role, which spreads a tuple (`CodeGen.forVarRef`, `ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:8408` at 07fcbfecd4; at 2350a5d511 `jvmTypeDesc(ty, thisApi())`, the same answer), where the declaring component's field holds the pair boxed. Alike on the base and at K1's head; walk prints `PASS` on both. No workaround tried. |
 
 ## Handover
 

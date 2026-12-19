@@ -228,8 +228,10 @@ principal member was not reached.
   role would change an answer, left as it gave it): OverloadSet.java:687 and :749, a dispatch's
   result, and CodeGen.java:8408, an imported top-level variable's field in `forVarRef`; each
   spreads a tuple as PARAMETERS do and says so in a comment. At a tuple type the spread form puts
-  two types where one belongs, so the probable answer there is a refused descriptor; read in the
-  code, no run shows it. The step-4 commit message names the third line's method
+  two types where one belongs, so the probable answer there is a refused descriptor; the skeptic's
+  run shows it for the imported variable, the importer's class refused at load on the base and at
+  the head alike (NEW-K1-1, `compiler_tests/XXXImportedTupleVariableCompiled.test`); no run shows
+  it for the dispatch's result. The step-4 commit message names the third line's method
   `forVarDeclPrePass`; it is `forVarRef` (CodeGen.java:8377). Reversible.
 - **The byte oracle**: section 3. 243 jars, 32,835 entries, 25,548 classes, 0 differing; no path
   replacement needed; Fail over lists empty both sides; each program PASS; negative control
@@ -288,11 +290,20 @@ F-521 (record.md); F-378 gains its function's name.
 
 ## 10. Defects
 
-- Read in the code, no run shows it: OverloadSet.getSignature (OverloadSet.java:687, :749) and
-  CodeGen.forVarRef (CodeGen.java:8408) give a one-value position the spread form, so a tuple
-  range of an overload set without a principal member, or an imported top-level variable of a
-  tuple type, would get a descriptor with two types at one position. The probes of section 6 did
-  not reach the first. No row: no run shows it (records.md, "Writing to the record").
+- Read in the code, no run shows it: OverloadSet.getSignature (OverloadSet.java:687, :749) gives
+  a one-value position the spread form, so a tuple range of an overload set without a principal
+  member would get a descriptor with two types at one position. The probes of section 6 did not
+  reach it. No row: no run shows it (records.md, "Writing to the record").
+- Measured by the skeptic's run, on the base and at the head alike, under the prelude and the one
+  library: CodeGen.forVarRef (CodeGen.java:8408) gives an imported top-level variable of a tuple
+  type the spread form, and the importer's class is refused as it loads, 'ClassFormatError: Field
+  "ONLY" in class XXXImportedTupleVariableCompiled has illegal signature
+  "Lcom/sun/fortress/compiler/runtimeValues/FZZ32;Lcom/sun/fortress/compiler/runtimeValues/FZZ32;"';
+  walk prints PASS. Its homes: the expected failure
+  `ProjectFortress/compiler_tests/XXXImportedTupleVariableCompiled.test`, with its link file
+  `ImportedTupleVariableCompiledLink.test` and its exporter `ImportedTupleVariableApi`, and the
+  row NEW-K1-1 (record.md); variables.tex, section "Top-Level Variable Declarations", settles its
+  answer.
 - Read in the code, no run shows it: with several parameters, the dispatch method's descriptor
   spreads a parameter whose joined type is a tuple (OverloadSet.java:957, :969), where each
   member's own method boxes it (ELEMENT). No row, for the same reason.
