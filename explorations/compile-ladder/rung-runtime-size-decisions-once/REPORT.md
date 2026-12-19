@@ -15,14 +15,14 @@ Branch `wip/rung-runtime-size-decisions-once`, base `2350a5d511`. One launch of 
 | `afaf2a9446` | 3, the postfix spelling once | `Naming.java` (+76 -49) |
 | `f1a4af6baf` | 4, the key respelled | `tests/NatPowerOutOfRangeWalk.test` (+1 -1) |
 
-The source: +128 -92 over the three files (`git diff --numstat 2350a5d511 f1a4af6baf`). Step 3 adds more lines than it removes: the reader's result is a class of five documented fields (`Naming.java:1375-1395`), where the two walks it replaces kept parallel stacks and flags.
+The source: +128 -92 over the three files (`git diff --numstat 2350a5d511 f1a4af6baf`). Step 3 adds more lines than it removes: the reader's result is a class of five documented fields (`Naming.java:1375-1394`), where the two walks it replaces kept parallel stacks and flags.
 
 ## 1. What changed and why
 
 Run 1's rung Z added the class loader's check of a size against its kind beside the checker's and walk's, each with its own bounds and words, and a second stack walk over a size's postfix spelling beside `foldSize`'s. The curator's rule for a consolidation deletes every copy that it replaces and every piece it leaves without a caller (fork X27; the record's section 3, "The rulings on tests written first").
 
 - **The fit.** `Naming.sizeOutOfKind(BigInteger v, String shown, boolean nat, boolean intKind)` (`Naming.java:1309-1317`) answers null where the size fits, else the refusal in the checker's three forms. A nat kind fits `0 <= v <= 4294967295` (`v.signum() >= 0 && v.bitLength() <= 32`), an int kind `-2147483648 <= v <= 2147483647` (`v.bitLength() <= 31`), both kinds or none either; `v` null, a size not computed, fits none. The bounds are no named constants any more: each is a bit length, as the loader's int test already was (`Naming.java:1319` at the base).
-- **The postfix spelling.** `Naming.readPostfix(String[] ts, int end, Map<String,String> sizes)` (`Naming.java:1406-1428`) reads a size's postfix spelling into `PostfixSize` entries (`:1375-1395`): the value, the spelling with known names replaced and computed operations folded, the infix form the loader shows, and two flags, open and uncomputed. An operator is one that `sizeOp` computes (`isSizeOperator`, `:1365-1367`) and a comparison one that `sizeCompare` decides (`isSizeComparison`, `:1370-1372`), so the four operators' literals are in `sizeOp` alone. `foldSize` returns the one entry's spelling (`:1436-1441`); `refusedInstance` reads a condition's two sides and compares them (`:1339-1353`).
+- **The postfix spelling.** `Naming.readPostfix(String[] ts, int end, Map<String,String> sizes)` (`Naming.java:1406-1427`) reads a size's postfix spelling into `PostfixSize` entries (`:1375-1394`): the value, the spelling with known names replaced and computed operations folded, the infix form the loader shows, and two flags, open and uncomputed. An operator is one that `sizeOp` computes (`isSizeOperator`, `:1365-1367`) and a comparison one that `sizeCompare` decides (`isSizeComparison`, `:1370-1372`), so the four operators' literals are in `sizeOp` alone. `foldSize` returns the one entry's spelling (`:1436-1441`); `refusedInstance` reads a condition's two sides and compares them (`:1339-1353`).
 - **Walk's words** become the shared ones, and the one key that spelled walk's old words is respelled.
 
 ## 2. The goal, and what shows it met
@@ -40,7 +40,7 @@ The goal: one function decides a size's fit to its kind and words its refusal, a
 `ProjectFortress/src/com/sun/fortress/runtimeSystem/Naming.java`:
 
 - `public static String sizeOutOfKind(java.math.BigInteger v, String shown, boolean nat, boolean intKind)`, `:1309-1317`.
-- `private static ArrayList<PostfixSize> readPostfix(String[] ts, int end, Map<String, String> sizes)`, `:1406-1428`, with `private static final class PostfixSize` (`:1375-1395`), `isSizeOperator` (`:1365-1367`) and `isSizeComparison` (`:1370-1372`). Private: its two callers are in Naming.
+- `private static ArrayList<PostfixSize> readPostfix(String[] ts, int end, Map<String, String> sizes)`, `:1406-1427`, with `private static final class PostfixSize` (`:1375-1394`), `isSizeOperator` (`:1365-1367`) and `isSizeComparison` (`:1370-1372`). Private: its two callers are in Naming.
 
 Each caller before and after:
 
