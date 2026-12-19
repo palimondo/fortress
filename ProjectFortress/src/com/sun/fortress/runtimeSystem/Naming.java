@@ -1296,14 +1296,32 @@ public class Naming {
         return null;
     }
 
-    private static final java.math.BigInteger NN32_MAX = java.math.BigInteger.valueOf(4294967295L);
+    /**
+     * Whether a size is a value of a size static parameter's kind, and the
+     * words that refuse it where it is not: null where it fits, else the
+     * refusal, the size shown as shown. A nat parameter's values are those
+     * of NN32 and an int parameter's those of ZZ32 (trait-parameters.tex,
+     * section "Nat and Int Parameters"); with both kinds, or none known,
+     * those of either. A size that is not computed, v null, fits no kind:
+     * an operation that sizeOp does not compute is at least 2^4097. The
+     * class loader, the compiled checker and walk each refuse a size here.
+     */
+    public static String sizeOutOfKind(java.math.BigInteger v, String shown, boolean nat, boolean intKind) {
+        boolean fitsNat = v != null && v.signum() >= 0 && v.bitLength() <= 32;
+        boolean fitsInt = v != null && v.bitLength() <= 31;
+        if (nat && !intKind)
+            return fitsNat ? null : "The static argument " + shown + " is out of range for a nat parameter, whose values are those of NN32, 0 to 4294967295.";
+        if (intKind && !nat)
+            return fitsInt ? null : "The static argument " + shown + " is out of range for an int parameter, whose values are those of ZZ32, -2147483648 to 2147483647.";
+        return fitsNat || fitsInt ? null : "The static argument " + shown + " is out of range for a nat parameter, whose values are those of NN32, and for an int parameter, whose values are those of ZZ32.";
+    }
 
     /**
      * Why a generic's instance at these static arguments is not made: a size
-     * outside its parameter's kind (a nat below 0 or above NN32, an int
-     * outside ZZ32), or a size condition of the generic's where clause that
-     * is false, or not computed, at its sizes; null where none applies. A
-     * size that is not a numeral here is passed over.
+     * outside its parameter's kind (sizeOutOfKind), or a size condition of
+     * the generic's where clause that is false, or not computed, at its
+     * sizes; null where none applies. A size that is not a numeral here is
+     * passed over.
      */
     public static String refusedInstance(String stem, XlationData xl, List<String> sargs) {
         List<String> kinds = xl.staticParameterKinds();
@@ -1311,13 +1329,12 @@ public class Naming {
         Map<String, String> sizes = new java.util.HashMap<String, String>();
         for (int i = 0; i < kinds.size() && i < sargs.size(); i++) {
             String k = kinds.get(i), a = sargs.get(i);
-            if (!(XL_NAT.equals(k) || XL_INTNAT.equals(k)) || !isSizeNumeral(a)) continue;
-            java.math.BigInteger v = new java.math.BigInteger(a);
+            boolean nat = XL_NAT.equals(k), intKind = XL_INTNAT.equals(k);
+            if (!(nat || intKind) || !isSizeNumeral(a)) continue;
             sizes.put(names.get(i), a);
-            if (XL_NAT.equals(k) && (v.signum() < 0 || v.compareTo(NN32_MAX) > 0))
-                return stem + ": the static argument " + a + " is out of range for a nat parameter, whose values are those of NN32, 0 to 4294967295.";
-            if (XL_INTNAT.equals(k) && v.bitLength() > 31)
-                return stem + ": the static argument " + a + " is out of range for an int parameter, whose values are those of ZZ32, -2147483648 to 2147483647.";
+            String out = sizeOutOfKind(new java.math.BigInteger(a), a, nat, intKind);
+            // the refusal's words continue the instance's name
+            if (out != null) return stem + ": " + Character.toLowerCase(out.charAt(0)) + out.substring(1);
         }
         for (String c : xl.sizeConditions()) {
             String[] ts = c.split(ENTER, -1);

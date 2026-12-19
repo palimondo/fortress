@@ -26,6 +26,7 @@ import com.sun.fortress.interpreter.glue.Glue;
 import com.sun.fortress.nodes.*;
 import com.sun.fortress.nodes_util.NodeUtil;
 import com.sun.fortress.nodes_util.SizeConditions;
+import com.sun.fortress.runtimeSystem.Naming;
 import com.sun.fortress.useful.HasAt;
 import com.sun.fortress.useful.NI;
 import edu.rice.cs.plt.tuple.Option;
@@ -277,12 +278,9 @@ public class EvalType extends NodeAbstractVisitor<FType> {
 	    } else if (NodeUtil.isNatParam(p)) {
 		if (a instanceof IntNat) {
 		    long l = ((IntNat) a).getValue();
-		    if (l < 0) {
-			// Move this check into the param-specific binding code.
-			error(p, errorMsg("Negative nats are unNATural: " + l));
-		    }
-		    if (l > 4294967295L) {
-			error(p, errorMsg("Static argument " + l + " is out of range for a nat parameter, whose values are those of NN32, 0 to 4294967295"));
+		    String refused = Naming.sizeOutOfKind(java.math.BigInteger.valueOf(l), String.valueOf(l), true, false);
+		    if (refused != null) {
+			error(p, errorMsg(refused));
 		    }
 
 		    guardedPutNat(NodeUtil.getName(p), ((IntNat) a).getNumber(), what, clenv);
@@ -294,8 +292,9 @@ public class EvalType extends NodeAbstractVisitor<FType> {
 	    } else if (NodeUtil.isIntParam(p)) {
 		if (a instanceof IntNat) {
 		    long l = ((IntNat) a).getValue();
-		    if (l < Integer.MIN_VALUE || l > Integer.MAX_VALUE) {
-			error(p, errorMsg("Static argument " + l + " is out of range for an int parameter, whose values are those of ZZ32, -2147483648 to 2147483647"));
+		    String refused = Naming.sizeOutOfKind(java.math.BigInteger.valueOf(l), String.valueOf(l), false, true);
+		    if (refused != null) {
+			error(p, errorMsg(refused));
 		    }
 		    guardedPutNat(NodeUtil.getName(p), ((IntNat) a).getNumber(), what, clenv);
 		} else if (a instanceof SymbolicNat) {
@@ -473,8 +472,9 @@ public class EvalType extends NodeAbstractVisitor<FType> {
 
 	    public FType forIntBase(IntBase n) {
 		java.math.BigInteger v = n.getIntVal().getIntVal();
+		// walk holds a size in a long: one beyond it is beyond every kind
 		if (v.bitLength() > 63) {
-		    return error(n, errorMsg("Static argument ", v, " is out of range for a nat parameter, whose values are those of NN32, 0 to 4294967295, and for an int parameter, whose values are those of ZZ32, -2147483648 to 2147483647"));
+		    return error(n, errorMsg(Naming.sizeOutOfKind(v, v.toString(), false, false)));
 		}
 		return IntNat.make(v.longValue());
 	    }
@@ -515,7 +515,8 @@ public class EvalType extends NodeAbstractVisitor<FType> {
 		    else return bug(n, errorMsg("EvalType: ", n.getClass(), " is not yet implemented."));
 		}
 		catch (ArithmeticException e) {
-		    return error(n, errorMsg("Static argument ", n, " is out of range for a nat parameter, whose values are those of NN32, 0 to 4294967295, and for an int parameter, whose values are those of ZZ32, -2147483648 to 2147483647"));
+		    // beyond the long that holds walk's sizes, and so not computed
+		    return error(n, errorMsg(Naming.sizeOutOfKind(null, errorMsg(n), false, false)));
 		}
 	    }
 
