@@ -1,6 +1,6 @@
 # The generator of climb batch 42's manifest blocks, made from plan-41/manifest/gen41.py. Its record,
 # CLIMB-BATCH-42.md, holds runs (its section 2, "The runs"; section 6, "The generator"): run 1, climb batch 42, the
-# rungs H, A, C, Z, F, D, L, T, E, U and W1; run 2, climb batch 42b, K1, Q, G, S, B, W2, M1 and M2; run 3, climb batch
+# rungs H, A, C, Z, F, D, L, T, E, U and W1; run 2, climb batch 42b, K1, Q, G, S, B, W2, Z2, M1 and M2 since its amendment; run 3, climb batch
 # 42c, I and the rungs that its amendment writes (lists42.RUNS). --run N (1 by default) writes run N's block;
 # --without <rung> leaves a rung of the run out of the block, given alike to check42.js; the intro's line of a rung
 # that the block does not hold, "- <id>, ...", is left out of it. A rung's id is a capital letter, with a digit where

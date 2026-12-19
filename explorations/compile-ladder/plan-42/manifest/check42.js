@@ -32,6 +32,9 @@
 // - The gate's comparand, for run 1: climb batch 41's gate, its figures as the record reads them; gate_compare, run on
 //   the comparand and on the comparand with the tracks that gain tests raised and a new suite in the misc track, finds
 //   nothing red. For a later run, the comparand is read again at its amendment, and the check notes which it is.
+// Changed at run 2's amendment (the record's section 9, "Run 2's amendment"): run 2 holds nine rungs, Z2 with the stages
+// and the checker's timing; its intro's sentences as amended; its comparand, run 1's gate, read as run 1's was, its one
+// red program answered by the gate's repair, and gate_compare run on it and on it with the moves' tracks changed.
 // - The intro is section 6's "What every agent of run N reads first", up to the next ### heading.
 // - The keys that lists42.py's PENDING holds, the two sections "The patch, finished" that the finish-ups write before
 //   the launch, are noted: lists42.py --run N says whether each is written yet.
@@ -87,15 +90,15 @@ const PER_RUN = {
   },
   '2': {
     batch: '42b', ordinal: 'second',
-    stepStages: ['Q', 'G', 'S', 'B'], timed: ['Q', 'G'], cited: [], citedOrRun: [],
+    stepStages: ['Q', 'G', 'S', 'B', 'Z2'], timed: ['Q', 'G', 'Z2'], cited: [], citedOrRun: [],
     shadow: ['K1'],
     // STypesUtil.scala (Q, G), Library/FortressLibrary.fsi and .fss (S, B).
     sharers: { Q: ['G'], G: ['Q'], S: ['B'], B: ['S'] },
     ruleFiles: ['`STypesUtil.scala` (Q, G)', '`Library/FortressLibrary.fsi` and `.fss` (S, B)'],
     introSay: ["No two rungs edit one declaration; K1 alone edits the code generator and the class loader; the files that two rungs share are named in each section's Overlaps by file.",
-      'Every skeptic makes the drift check of section 3.',
-      "No rung takes a timing of a program; Q and G take the checker's smoke timing that P-148 asks, and nothing more.",
-      "The gather applies the rungs in the script's order, expected K1, Q, G, S, B, W2, M1, M2."],
+      'Every skeptic makes the drift check of section 3, with its search of the tree for each thing that a named site decides.',
+      "No rung takes a timing of a program; Q, G and Z2 take the checker's smoke timing that P-148 asks, and nothing more.",
+      "The gather applies the rungs in the script's order, expected K1, Q, G, S, B, W2, Z2, M1, M2."],
   },
   '3': {
     batch: '42c', ordinal: 'third',
@@ -271,7 +274,7 @@ if (r) {
   say(/\*\*writes state:\*\* none: no rung changes how a program reads or writes mutable state\./.test(common) && /\*\*its test is the stage:\*\* no\./.test(common) && /\*\*joins the gate:\*\* none: every new or moved test is in a gated folder/.test(common) &&
     /\*\*expected moves:\*\* none: no program leaves step 7's list/.test(common) && /\*\*expected checker count:\*\* none declared/.test(common) && /\*\*expected checker crash:\*\* none\./.test(common) &&
     /^- \*\*lands only with:\*\* none\. Every rung lands on its own/m.test(common) && /^- \*\*phase:\*\* the column above, a field of its own in each manifest entry/m.test(common) &&
-    /\*\*the stages:\*\* a rung runs the count stage and the distance stage only where its section asks them, with the checker's timing where its section names P-148: in run 1, D with the timing, L without; A where its finished patch's report leaves them; C and Z cite their probes' runs on the same code state, and their skeptics run the count stage, as for every change of the checker; F, H, E, T, U and W1 run neither \(`STAGE_BLIND` or no edit that the stages read\)\. In run 2, Q and G with the timing, S and B without; K1, W2, M1 and M2 neither\./.test(common),
+    /\*\*the stages:\*\* a rung runs the count stage and the distance stage only where its section asks them, with the checker's timing where its section names P-148: in run 1, D with the timing, L without; A where its finished patch's report leaves them; C and Z cite their probes' runs on the same code state, and their skeptics run the count stage, as for every change of the checker; F, H, E, T, U and W1 run neither \(`STAGE_BLIND` or no edit that the stages read\)\. In run 2, Q, G and Z2 with the timing, S and B without; K1, W2, M1 and M2 neither\./.test(common),
     'the record\'s fields common to the rungs: no rung writing state, no stage as the test, no gate step (every new or moved test in a gated folder), no move, no count or crash declared, no rung landing only with another, the phase a field of each entry, and the stages run by run')
   say(ALL_IDS.every(x => !!tableRow(x)), 'section 1\'s table holds a row for each rung: ' + ALL_IDS.map(x => x + ' ' + ((tableRow(x) || {}).minutes || '?')).join(', '))
   say(Object.entries(RUNS).every(([n, rs]) => rs.every(x => (tableRow(x) || {}).run === n)), 'section 1\'s run column gives each rung the run that lists42.py\'s RUNS gives it')
@@ -447,6 +450,49 @@ if (r) {
         said += 'exit ' + g.status + (lines.length ? ', ' + lines.join(' | ').slice(0, 300) : ', no line')
       }
       say(tracksNamed && !!gateText && ok, 'the record\'s gate section names the tracks that gain tests; gate_compare on the comparand and on the comparand with CompilerJUTest, OneLibraryJUTest and the system suite one test more each and a new misc suite: ' + said + '; the gate role says a count that went up is the batch\'s new tests')
+    } else if (RUN === '2') {
+      // Run 2's comparand, read again at its amendment: run 1's gate, red at its one run on one program that the gate's
+      // repair answered (its # repair-tests lines), which gate_compare does not read, since it reads a comparand's
+      // counts and not its failures.
+      const wantDir = 'climb-batch-42'
+      const named = /^Run 2's comparands are run 1's, in `compile-ladder\/climb-batch-42\/gate\/`, its figures read there: ([0-9,]+) tests in ([0-9]+) suites, ([0-9]+) failing in one program, `([^`]+)`, which the gate's repair answered[^\n]*among them `CompilerJUTest` ([0-9,]+), `OneLibraryJUTest` ([0-9,]+), `OtherCompilerJUTest` ([0-9,]+), `LibraryJUTest` ([0-9,]+), the four system shards ([0-9,]+) and `SpecDataJUTest` ([0-9,]+) \(`summary\.txt`\); ([0-9]+) of ([0-9]+) atomic runs `PASS`/m.exec(gateSec)
+      const landed = last === 'explorations/compile-ladder/' + wantDir + '/gate/summary.txt'
+      say(!!named && landed, 'the gate\'s comparand: the record names ' + wantDir + '\'s gate for run 2, and last_landed_summary, which the gate role compares with, names ' + (last || 'nothing') +
+        (named && !landed ? '; run 1 is not the last landed gate, so the record\'s comparand is to be read again before the launch' : ''))
+      let tmpA = null
+      if (landed && named) {
+        const text = fs.readFileSync(path.join(ROOT, last), 'utf8')
+        const rows = text.split('\n').map(l => l.split('\t')).filter(f => f.length === 5 && !f[0].startsWith('#'))
+        const n = (k) => rows.filter(f => f[0].endsWith('/' + k)).reduce((a, f) => a + +f[1], 0)
+        const got = [rows.reduce((a, f) => a + +f[1], 0), rows.length, rows.reduce((a, f) => a + +f[2] + +f[3], 0), n('CompilerJUTest'), n('OneLibraryJUTest'), n('OtherCompilerJUTest'), n('LibraryJUTest'), n('SystemJUTest'), n('SpecDataJUTest'),
+          text.split('\n').filter(l => /^# atomic .* PASS$/.test(l)).length]
+        const said = [1, 2, 3, 5, 6, 7, 8, 9, 10, 11].map(i => +named[i].replace(/,/g, ''))
+        const failingRows = rows.filter(f => +f[2] || +f[3])
+        const answered = failingRows.every(f => text.split('\n').some(l => l.startsWith('# repair-tests answered\t' + f[0] + ':') && l.includes(named[4])))
+        say(JSON.stringify(got) === JSON.stringify(said) && failingRows.length === 1 && answered && +named[12] === said[9],
+          'the comparand\'s figures as the record reads them: ' + said.join(', ') + (JSON.stringify(got) !== JSON.stringify(said) ? '; the summary: ' + got.join(', ') : '') + '; ' + failingRows.length + ' suite failing, ' + (answered ? 'answered by the repair\'s line, naming ' + named[4] : 'not answered by a # repair-tests line'))
+        tmpA = text
+      }
+      // The tracks that run 2's moves change (the record's testFast line): tests move from the compiler, othercompiler and
+      // library tracks into the onelibrary track, their sum rising by the new test files only; gate_compare on the
+      // comparand and on the comparand so moved, with the system suite one test more, finds only COUNT SUMMED.
+      const tracksNamed = /^- `testFast`: the compiler track loses M1's moved tests[^\n]*the othercompiler and library tracks lose M2's moved tests; the onelibrary track gains the moved tests[^\n]*the four compiled tracks' sum rises by the new test files only; none failing\./m.test(gateSec) &&
+        /^- `testSystem`: [^\n]*$/m.test(gateSec)
+      let ok = false, said = ''
+      if (tmpA) {
+        const pa = path.join(HERE, 'gate-comparand-' + BATCH_NAME + '.txt'), pb = path.join(HERE, 'gate-moved-' + BATCH_NAME + '.txt')
+        const base = tmpA.replace(/^(fast-onelibrary\/OneLibraryJUTest\t[0-9]+)\t[0-9]+\t/m, '$1\t0\t')
+        fs.writeFileSync(pa, base)
+        const move = (k, d) => (s) => s.replace(new RegExp('^(' + k.replace('/', '\\/') + '\\t)([0-9]+)\\t', 'm'), (m, a, n) => a + (+n + d) + '\t')
+        let moved = base
+        for (const f of [move('fast-compiler/CompilerJUTest', -400), move('fast-othercompiler/OtherCompilerJUTest', -40), move('fast-library/LibraryJUTest', -8), move('fast-onelibrary/OneLibraryJUTest', 455), move('system-0/SystemJUTest', 1)]) moved = f(moved)
+        fs.writeFileSync(pb, moved)
+        const g = sh('source ' + gf + ' && gate_compare ' + JSON.stringify(pa) + ' ' + JSON.stringify(pb))
+        const lines = g.stdout.trim().split('\n').filter(Boolean)
+        ok = g.status === 0 && lines.length > 0 && lines.every(l => /^COUNT SUMMED\t/.test(l))
+        said = 'exit ' + g.status + (lines.length ? ', ' + lines.join(' | ').slice(0, 300) : ', no line')
+      }
+      say(tracksNamed && ok, 'the record\'s gate section names the tracks that run 2\'s moves change; gate_compare on the comparand (its answered failures cleared) and on the comparand with 448 compiled tests moved into the onelibrary track and seven more, and the system suite one more: ' + said)
     } else {
       note('run ' + RUN + '\'s comparand is the gate of the run before, read again at its amendment (section 6, "Before each later run"); last_landed_summary names ' + (last || 'nothing'))
     }

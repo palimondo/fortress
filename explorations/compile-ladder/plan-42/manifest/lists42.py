@@ -22,6 +22,10 @@
 # launch: the composition check on the finished patches"): the frames probe's key REPORT.md#Commands matched two places
 # once the finish-up wrote its own "Commands", so F holds it as two keys of one row each, #Commands@OneLibraryComponents
 # and #Commands@jars, and K1 as #Commands@jars; Z holds the binary-word link probe's DR-1, for the guard that it takes.
+# Changed at run 2's amendment (the record's section 9, "Run 2's amendment"): run 2 holds nine rungs, Z2 added after W2
+# (the post-batch review's decision sites 1 and 2; the record's fork X27); W2 gains R-1550's row, the dotted
+# applicability's section, walk's preferredDeclaration and the load check's reading of a receiver; K1's reasons for F-354
+# and F-521 read as those entries stand after run 1's landing.
 # KEY_FIXES: a key of the record that this file holds in another form, each with the reason; check42.js reads the
 # record's key through it. None in this record.
 # lists(ids) gives the lists of the rungs ids; LISTS and REASONS are lists(IDS).
@@ -180,8 +184,8 @@ K1_BRIEFING = [
   ('P-192', "One table of representations, triggered by representation, never by a name; the flatten is the table's function.", CHECK),
   ('P-191', 'Decisions A and B as one mechanism, which the consolidation rungs prepare.'),
   ('F-378', "Today's tuple spreading, the behaviour that the rung keeps.", CHECK),
-  ('F-354', "Two cold compiles give the same class files, RangeInternals' four classes too since 808c6ef236, so the oracle compares every class; no run has yet compared two builds.", CHECK),
-  ('F-521', 'The seven verifier fall-backs, whose Fail over list the oracle compares.'),
+  ('F-354', "Two cold compiles by one build give the same class files, RangeInternals' four classes too, so the oracle compares every class; no run has yet compared two builds, so yours is the first.", CHECK),
+  ('F-521', 'Every class at version 69, its frames from the registry and no fall-back, so a Fail over line or a VerifyError on either side is a finding.'),
   ('doc:explorations/representation-design/00-rungs.md#How each rung is verified', 'The byte oracle and the suites as the proof, no test first.', CHECK),
   ("doc:explorations/reviews/compiler-architecture-review-2026-12-14.md#1.2 A method's descriptor, and today's flatten (tuple spreading): 6 implementations, ~107 choosing call sites", 'The six places and the call lines.', CHECK),
   ('doc:explorations/reviews/compiler-architecture-review-2026-12-14.md#3.1 The definition', "The oracle's steps, the comparator and the ladder for a difference.", CHECK),
@@ -250,10 +254,27 @@ B_BRIEFING = [
 W2_BRIEFING = [
   ('ledger:1309', 'A plain declaration over a varargs expansion, the gap that closes.', CHECK),
   ('ledger:1508', 'Numerals through a pair parameter, the gap that closes.', CHECK),
+  ('ledger:1550', "A dotted call's choice that reads no receiver, the gap that closes.", CHECK),
   ('P-46', "A numeral's own coercion reaches a more specific declaration.", CHECK),
   ('doc:explorations/reviews/dispatch-edge-suite-2026-12-17.md#N. Coercion and numerals', 'The cases N1 and N6.'),
   ('doc:explorations/reviews/dispatch-edge-suite-2026-12-17.md#V. Varargs', 'V3, and the cases that later rungs add to the promoted home.'),
   ('code:' + SRC + 'interpreter/evaluator/values/OverloadedFunction.java#    private SingleFcn bestMatchForNumerals(List<FValue> args, List<Overload> someOverloads, boolean[] ownCoercion) {', "Walk's choice for numerals.", CHECK),
+  (SPEC + 'basic/overloading.tex#Applicability to Dotted Method Calls', "A dotted call's applicability, its receiver read with its arguments.", CHECK),
+  ('code:' + SRC + 'interpreter/evaluator/values/OverloadedFunction.java#    private boolean preferredDeclaration(SingleFcn f, SingleFcn inf, SingleFcn g, SingleFcn ing) {', "Walk's choice between two declarations, which reads no receiver.", CHECK),
+  ('code:' + SRC + 'interpreter/evaluator/values/Constructor.java#                    check.addOverload(m.selfParameterIndex < 0 ? new Overload.MethodOverload(m) : new Overload(m));', "The load check's reading of a dotted method with its receiver, the precedent."),
+  (DRIFT_SECTION, 'The decision sites that your skeptic names, and where to look in your rung.', CHECK),
+  (FORKS_SECTION, 'The defaults you build.', CHECK),
+]
+
+Z2_BRIEFING = [
+  ('doc:explorations/reviews/batch-42-review.md#7. Decision sites that the rungs added where code elsewhere already decides', 'The two sites, the places that decide each, and the move.', CHECK),
+  ('F-140', 'A size outside its kind refused on both paths and by the class loader, the range that you keep.', CHECK),
+  ('F-547', "The size conditions as run 1 built them, the loader's functions among them."),
+  ('code:' + SRC + 'runtimeSystem/Naming.java#    public static String refusedInstance(String stem, XlationData xl, List<String> sargs) {', "The loader's fit, its words and its walk over a condition.", CHECK),
+  ('code:' + SRC + 'runtimeSystem/Naming.java#    public static String foldSize(String spelled, Map<String, String> sizes) {', 'The other walk over the same postfix spelling.', CHECK),
+  ('code:' + SRC + 'scala_src/typechecker/TypeWellFormedChecker.scala#  private def sizeOutOfRange(sarg: StaticArg, kinds: List[StaticParamKind]): Option[String] = {', "The checker's fit and its words, which every path takes.", CHECK),
+  ('code:' + SRC + 'interpreter/evaluator/EvalType.java#    public static void bindGenericParameters(List<StaticParam> params,', "Walk's fit where it binds a size, with its own words."),
+  (REC + 'The rulings on tests written first, and the principles held for his review', 'No test first for a consolidation, which deletes every copy that it replaces.', CHECK),
   (DRIFT_SECTION, 'The decision sites that your skeptic names, and where to look in your rung.', CHECK),
   (FORKS_SECTION, 'The defaults you build.', CHECK),
 ]
@@ -305,11 +326,11 @@ I_BRIEFING = [
 KEY_FIXES = {}
 
 RUNS = {'1': ('H', 'A', 'C', 'Z', 'F', 'D', 'L', 'T', 'E', 'U', 'W1'),
-        '2': ('K1', 'Q', 'G', 'S', 'B', 'W2', 'M1', 'M2'),
+        '2': ('K1', 'Q', 'G', 'S', 'B', 'W2', 'Z2', 'M1', 'M2'),
         '3': ('I',)}
 OPTIONAL = {'1': (), '2': (), '3': ()}
 ORDER = RUNS['1'] + RUNS['2'] + RUNS['3']
-_B = {'H': H_BRIEFING, 'A': A_BRIEFING, 'C': C_BRIEFING, 'Z': Z_BRIEFING, 'F': F_BRIEFING, 'D': D_BRIEFING, 'L': L_BRIEFING, 'T': T_BRIEFING, 'E': E_BRIEFING, 'U': U_BRIEFING, 'W1': W1_BRIEFING, 'K1': K1_BRIEFING, 'Q': Q_BRIEFING, 'G': G_BRIEFING, 'S': S_BRIEFING, 'B': B_BRIEFING, 'W2': W2_BRIEFING, 'M1': M1_BRIEFING, 'M2': M2_BRIEFING, 'I': I_BRIEFING}
+_B = {'H': H_BRIEFING, 'A': A_BRIEFING, 'C': C_BRIEFING, 'Z': Z_BRIEFING, 'F': F_BRIEFING, 'D': D_BRIEFING, 'L': L_BRIEFING, 'T': T_BRIEFING, 'E': E_BRIEFING, 'U': U_BRIEFING, 'W1': W1_BRIEFING, 'K1': K1_BRIEFING, 'Q': Q_BRIEFING, 'G': G_BRIEFING, 'S': S_BRIEFING, 'B': B_BRIEFING, 'W2': W2_BRIEFING, 'Z2': Z2_BRIEFING, 'M1': M1_BRIEFING, 'M2': M2_BRIEFING, 'I': I_BRIEFING}
 IDS = tuple(r for r in ORDER if _B[r])
 assert all([e[0] for e in _B[r]].count(FORKS_SECTION) == 1 for r in IDS), 'each briefing names the forks once'
 assert all([e[0] for e in _B[r]].count(DRIFT_SECTION) == 1 for r in IDS), 'each briefing names the drift check once'
