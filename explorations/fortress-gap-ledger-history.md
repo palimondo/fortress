@@ -23081,3 +23081,15 @@ rewritten
 rewritten
 
 | 1513 | walk loads an object whose getter and method of one name overlap across its body and its supertraits, and runs one body for both: `O.x` and `O.x()` give 1 for `extends { P, Q }`, and 2 for an object's own `x()` beside an inherited getter `x` | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/traits.tex`, "Method Declarations" | explorations/reviews/dispatch-edge-suite-2026-12-17/probes/DeGetterBesideOwnMethod.fss | the dispatch edge-suite design | siblings: 1494, 1073. "Getter names may not overlap ordinary method names." The disambiguator refuses the two in one body, 'Getter/setter declarations should not be overloaded with method declarations.', not across a body and its supertraits. At d90e35fd11 the review's `explorations/reviews/jvm-name-collisions-2026-12-17/probes/CgGetterBesideMethod.fss` prints 1, 1 under walk, and the own-method probe 2, 2. The checker's half is R-1494. Batch 42's rung G is planned to fix both halves. |
+
+### Row 1308
+
+rewritten
+
+| 1308 | compiled against the one library, a call whose chosen declaration has a varargs parameter never runs another component's more specific plain declaration: `f(o)` at `o: Object = 3`, with one api's `f(xs: Object...)` and another's `f(x: ZZ32)`, runs the varargs body | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/overloading.tex`, "Applicability for Functionals with Varargs and Keyword Parameters" | ProjectFortress/one_library_tests/XXXOneLibraryCrossComponentVarargsReach.test | climb batch 38c rung D, its skeptic | siblings: 1141, 1086, 1228. The checker keeps the applicable set where one has a varargs parameter (`ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala:1234-1240` at b3d243863a): a caller's overload method groups its arms by parameter count (`CodeGen.for_RewriteFnOverloadDecl`), and with a varargs arm its class failed verification, 'VerifyError: Operand stack underflow'. Walk prints 'varargs' too, a defect of its own (`tests/XXXVarargsBesidePlainWalk.fss`). |
+
+### Row 1553
+
+rewritten
+
+| 1553 | the compiled checker refuses as ambiguous a dotted call that a subtrait's varargs `m(xs: ZZ32...)` and an inherited `m(x: ZZ32, y: ZZ32)` both take at two arguments, where the varargs one is more specific by its receiver: `x.m(n, n)` at `x: U` | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/overloading.tex`, "Overloading Resolution" | explorations/compile-ladder/rung-walk-load-check-overloads/probes/DottedVarargsTwoArgumentCall.fss | climb batch 42 rung W1's skeptic | siblings: 1525. 'Ambiguous method invocation U.m: of the declarations applicable to an argument of type (ZZ32, ZZ32), none is more specific than every other: (ZZ32, ZZ32)->String; (ZZ32...)->String.' (`FORTRESS_LIBRARY=one fortress typecheck`, the checker of cc98657cc4). The expansion at two arguments has the receiver `U`, below `T`'s (`basic/overloading.tex`, "Applicability to Dotted Method Calls"). The checker accepts the declarations, and the converse, the plain one in `U`, checks clean. Walk's half: R-1550. |

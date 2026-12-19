@@ -1,0 +1,23 @@
+(* A dotted call that a subtrait's varargs m and an inherited m of two parameters both take runs the varargs m, more specific by its receiver (overloading.tex, sections "Applicability to Dotted Method Calls" and "Overloading Resolution"). *)
+component DottedVarargsMethodChoiceWalk
+export Executable
+
+trait T
+  m(x: ZZ32, y: ZZ32): String = "T.m(x, y)"
+  w(x: ZZ64, y: ZZ64): String = "T.w(x, y)"
+end
+trait U extends T
+  m(xs: ZZ32...): String = "U.m(xs...)"
+  w(xs: ZZ64...): String = "U.w(xs...)"
+end
+object O extends U end
+
+run(): () = do
+    x: U = O
+    n: ZZ32 = 3
+    assert(x.m(n, n), "U.m(xs...)", "x.m(n, n) at x: U runs U's varargs m")
+    assert(O.m(n, n), "U.m(xs...)", "O.m(n, n) runs U's varargs m")
+    assert(x.w(n, n), "U.w(xs...)", "x.w(n, n) at x: U, its ZZ32 arguments converted to ZZ64, runs U's varargs w")
+  end
+
+end

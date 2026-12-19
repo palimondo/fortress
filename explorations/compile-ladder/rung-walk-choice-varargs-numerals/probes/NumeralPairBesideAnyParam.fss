@@ -1,0 +1,15 @@
+component NumeralPairBesideAnyParam
+export Executable
+(* Two numerals beside a declaration of one parameter of type Any: their own coercions reach the pair parameter and the two parameters of NN32, more specific. *)
+g(p: Any): String = "g(p: Any)"
+g(p: (NN32, NN32)): String = "g(p: (NN32, NN32))"
+h(p: Any): String = "h(p: Any)"
+h(a: NN32, b: NN32): String = "h(a: NN32, b: NN32)"
+run(): () = do
+  z: ZZ32 = 5
+  println("g(1, 2): " g(1, 2))
+  println("g(z, z): " g(z, z))
+  println("h(1, 2): " h(1, 2))
+  println("h(z, z): " h(z, z))
+end
+end

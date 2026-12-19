@@ -2986,8 +2986,12 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
      * every other argument as it is, and whose parameter types lie strictly
      * below those of asIs by subtyping, as a call that converts the numerals
      * and dispatches again; or null where there is none, or no one of them is
-     * more specific than the others.  None is sought where asIs has each
-     * numeral at a parameter of the numeral's default type.
+     * more specific than the others.  An overload of one tuple parameter that
+     * takes the call's arguments as one tuple is read as its elements
+     * (SingleFcn.getNormalizedDomain), the tuple's numerals converting
+     * element by element (conversions-coercions.tex, "Coercions for Tuple and
+     * Arrow Types").  None is sought where asIs has each numeral at a
+     * parameter of the numeral's default type.
      */
     private SingleFcn belowByNumerals(List<FValue> args, List<Overload> someOverloads, SingleFcn asIs,
                                       boolean[] ownCoercion) {
@@ -3016,7 +3020,7 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
             List<FValue> oargs = sfn.fixupArgCount(args);
             if (oargs == null) continue;
             List<FType> domain = sfn.getDomain();
-            if (domain.size() != asIsDomain.size()) continue;
+            if (sfn.getNormalizedDomain().size() != asIs.getNormalizedDomain().size()) continue;
             SingleFcn[] coercions = new SingleFcn[oargs.size()];
             boolean applies = true;
             boolean converts = false;
@@ -3024,10 +3028,14 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
                 FType t = Useful.clampedGet(domain, j).deRest();
                 FValue a = oargs.get(j);
                 if (!argsMatchTypes(Collections.singletonList(a), Collections.singletonList(t))) {
-                    if (!Numerals.isNumeral(a)) {
+                    boolean tuple = Numerals.hasNumeral(a) && numeralsAlone(t, a);
+                    if (!Numerals.isNumeral(a) && !tuple) {
                         applies = false;
                     } else {
                         if (Numerals.ownCoercionFrom(t, a)) ownCoercion[0] = true;
+                        // a numeral of the tuple may convert by a program's own coercion,
+                        // whose where clause the dispatch cache's key does not hold
+                        if (tuple) ownCoercion[0] = true;
                         coercions[j] = Coercions.coercionFor(t, a);
                         applies = coercions[j] != null;
                         converts = true;
@@ -3145,14 +3153,18 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
         return mostSpecificThroughOthers(below);
     }
 
-    /** As above, each two compared by their instances' domains alone. */
+    /**
+     * As above, each two compared by their instances' domains alone, one
+     * tuple parameter read as its elements (SingleFcn.getNormalizedDomain).
+     */
     private static int mostSpecificThroughOthers(List<Coercions.CoercedCall> applicable) {
         int n = applicable.size();
         boolean[][] below = new boolean[n][n];
         for (int i = 0; i < n; i++)
-            for (int j = 0; j < n; j++)
-                below[i][j] = i != j && Coercions.moreSpecific(applicable.get(i).getDomain(), applicable.get(j).getDomain(),
-                                                             applicable.get(i).arity());
+            for (int j = 0; j < n; j++) {
+                List<FType> di = applicable.get(i).getNormalizedDomain();
+                below[i][j] = i != j && Coercions.moreSpecific(di, applicable.get(j).getNormalizedDomain(), di.size());
+            }
         return mostSpecificThroughOthers(below);
     }
 
@@ -3186,7 +3198,9 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
      * the inner one, as moreSpecificDeclaration compares declarations
      * applicable without coercion (conversions-coercions.tex, "Coercion
      * Resolution": the most specific declaration among those applicable with
-     * coercion); otherwise by the domains of their instances at the call.
+     * coercion); otherwise by the domains of their instances at the call, two
+     * dotted methods without static parameters of their own with their
+     * receivers first (Overload.MethodOverload.withReceiver).
      */
     private boolean coercedMoreSpecific(int i, int j, List<Coercions.CoercedCall> applicable,
                                         List<SingleFcn> decls, List<SingleFcn> insts) {
@@ -3196,6 +3210,11 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
             boolean fg = memoDeclaredBelow(f, insts.get(i), g, insts.get(j));
             boolean gf = memoDeclaredBelow(g, insts.get(j), f, insts.get(i));
             if (fg != gf) return fg;
+        }
+        if (plainDottedMethod(f) && plainDottedMethod(g)) {
+            return Coercions.moreSpecific(Overload.MethodOverload.withReceiver((MethodClosure) f, applicable.get(i).getDomain()),
+                                          Overload.MethodOverload.withReceiver((MethodClosure) g, applicable.get(j).getDomain()),
+                                          applicable.get(i).arity() + 1);
         }
         return Coercions.moreSpecific(applicable.get(i).getDomain(), applicable.get(j).getDomain(),
                                       applicable.get(i).arity());
@@ -3246,7 +3265,7 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
             oargs = sfn.fixupArgCount(args);
 
             if (oargs != null && argsMatchTypes(oargs, sfn.getDomain()) &&
-                (best_sfn == null || preferredDeclaration(o.getFn(), sfn, best_decl, best_sfn))) {
+                (best_sfn == null || preferredDeclaration(o.getFn(), sfn, best_decl, best_sfn, args.size()))) {
                 best_sfn = sfn;
                 best_decl = o.getFn();
                 best_generic = genericOf(o.getFn());
@@ -3283,19 +3302,19 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
     }
 
     /**
-     * Whether a call should prefer the declaration f, applicable at its
-     * instance inf, to g, applicable at ing.  When one of them is the
-     * symbolic instance of a generic dotted method and exactly one of their
-     * declared domains lies inside the other, the inner one; otherwise as
-     * moreSpecificDeclaration decides.
+     * Whether a call of n arguments should prefer the declaration f,
+     * applicable at its instance inf, to g, applicable at ing.  When one of
+     * them is the symbolic instance of a generic dotted method and exactly one
+     * of their declared domains lies inside the other, the inner one;
+     * otherwise as moreSpecificDeclaration decides.
      */
-    private boolean preferredDeclaration(SingleFcn f, SingleFcn inf, SingleFcn g, SingleFcn ing) {
+    private boolean preferredDeclaration(SingleFcn f, SingleFcn inf, SingleFcn g, SingleFcn ing, int n) {
         if (DottedMethodApplication.isSymbolicInstance(f) || DottedMethodApplication.isSymbolicInstance(g)) {
             boolean fg = methodDeclaredBelow(f, g);
             boolean gf = methodDeclaredBelow(g, f);
             if (fg != gf) return fg;
         }
-        return moreSpecificDeclaration(f, inf, g, ing);
+        return moreSpecificDeclaration(f, inf, g, ing, n);
     }
 
     private final Map<List<SingleFcn>, Boolean> methodDeclaredBelowMemo =
@@ -3496,19 +3515,54 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
             Collections.synchronizedMap(new HashMap<List<SingleFcn>, Boolean>());
 
     /**
-     * Whether a call should prefer the declaration f, applicable at its
-     * instance inf, to g, applicable at ing.  When one of them is an own
-     * generic and exactly one declared domain lies inside the other, the
-     * inner one; otherwise the instance with the more specific domain, as
-     * for two plain declarations.
+     * Whether a call of n arguments should prefer the declaration f,
+     * applicable at its instance inf, to g, applicable at ing.  When one of
+     * them is an own generic and exactly one declared domain lies inside the
+     * other, the inner one; otherwise the instance with the more specific
+     * domain, as for two plain declarations, each domain read at the call
+     * (atCall).
      */
-    private boolean moreSpecificDeclaration(SingleFcn f, SingleFcn inf, SingleFcn g, SingleFcn ing) {
+    private boolean moreSpecificDeclaration(SingleFcn f, SingleFcn inf, SingleFcn g, SingleFcn ing, int n) {
         if (ownGeneric(f) || ownGeneric(g)) {
             boolean fg = memoDeclaredBelow(f, inf, g, ing);
             boolean gf = memoDeclaredBelow(g, ing, f, inf);
             if (fg != gf) return fg;
         }
-        return FTypeTuple.moreSpecificThan(inf.getDomain(), ing.getDomain());
+        boolean receivers = plainDottedMethod(f) && plainDottedMethod(g);
+        return FTypeTuple.moreSpecificThan(atCall(f, inf, n, receivers), atCall(g, ing, n, receivers));
+    }
+
+    /**
+     * The parameter types of the declaration f, applicable at its instance
+     * inf, as a call of n arguments compares them with another declaration's,
+     * as one tuple type: one tuple parameter as its elements, a varargs
+     * parameter at its expansion to the call's arguments (overloading.tex,
+     * "Applicability for Functionals with Varargs and Keyword Parameters");
+     * with receiver, a dotted method's receiver first and its parameter type,
+     * the tuple of those, second (Overload.MethodOverload.withReceiver), so
+     * that a method of one parameter that takes the call's arguments as one
+     * tuple compares with a method of as many parameters as there are
+     * arguments (overloading.tex, "Applicability to Dotted Method Calls").
+     */
+    private static List<FType> atCall(SingleFcn f, SingleFcn inf, int n, boolean receiver) {
+        List<FType> d = inf.getNormalizedDomain();
+        if (!d.isEmpty() && d.get(d.size() - 1) instanceof FTypeRest) {
+            List<FType> expansion = new ArrayList<FType>(n);
+            for (int j = 0; j < n; j++) expansion.add(Useful.clampedGet(d, j).deRest());
+            d = expansion;
+        }
+        if (!receiver) return d;
+        return Overload.MethodOverload.withReceiver((MethodClosure) f, Collections.singletonList(FTypeTuple.make(d)));
+    }
+
+    /**
+     * f is a dotted method without static parameters of its own, which a
+     * call compares with another such method with their receivers read
+     * (atCall), as the load check reads them (Overload.MethodOverload).
+     */
+    private static boolean plainDottedMethod(SingleFcn f) {
+        return f instanceof MethodClosure && ((MethodClosure) f).selfParameterIndex < 0 &&
+               !(f instanceof MethodInstance) && !(f instanceof GenericFunctionOrMethod);
     }
 
     private boolean memoDeclaredBelow(SingleFcn f, SingleFcn inf, SingleFcn g, SingleFcn ing) {
@@ -3554,6 +3608,26 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
             catch (FortressException e) {
                 return false;
             }
+        }
+        return true;
+    }
+
+    /**
+     * The tuple v reaches the tuple type t by its numerals' own coercions
+     * alone, as belowByNumerals takes a call's arguments: each element that t
+     * does not take as it is is a numeral, or a tuple that reaches its element
+     * type so; a value's coercion never changes the declaration that runs
+     * (P-46).
+     */
+    private static boolean numeralsAlone(FType t, FValue v) {
+        if (!(t instanceof FTypeTuple) || !(v instanceof FTuple)) return false;
+        List<FType> types = ((FTypeTuple) t).getTypes();
+        List<FValue> vals = ((FTuple) v).getVals();
+        if (types.size() != vals.size()) return false;
+        for (int j = 0; j < vals.size(); j++) {
+            FValue e = vals.get(j);
+            if (!Numerals.isNumeral(e) && !argsMatchTypes(Collections.singletonList(e), Collections.singletonList(types.get(j))) &&
+                !numeralsAlone(types.get(j), e)) return false;
         }
         return true;
     }
