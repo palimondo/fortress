@@ -395,16 +395,6 @@ public class NamingCzar {
     // Translate among Java type names
     // (Section 2.1.3 in ASM 3.0: A Java bytecode engineering library)
 
-    /**
-     * Strips L and ; off of type; they are assumed to exist.
-     * @param desc
-     * @return
-     */
-    public static String descToInternal(String desc) {
-        if (desc.startsWith("L") && desc.endsWith(";"))
-            return Useful.substring(desc, 1, -1);
-        throw new IllegalArgumentException(desc + " did not begin with 'L' and end with ';'");
-    }
     // Used once.
     private static String makeArrayDesc(String element) {
         return "[" + element;
@@ -1235,42 +1225,6 @@ public class NamingCzar {
         return result;
     }
 
-    /**
-     * If a type occurs in a parameter list or return type, it
-     * is necessary to determine its name for purpose of generating
-     * the signature portion of a Java method name.
-     *
-     * The Java type that is generated will be an interface type for all
-     * trait types, and a final class for all object types.
-     *
-     * Generic object types yield non-final classes; they are extended by their
-     * instantiations (which are final classes).
-     */
-    // Widely used
-    public static String jvmTypeDesc(com.sun.fortress.nodes.Type type,
-            final APIName ifNone) {
-        return jvmTypeDesc(type, ifNone, true, false);
-    }
-
-    /**
-     * This deals with the boxed case of a type descriptor, meaning for
-     * typle types, Tuple[\ stuff \].  These are for return values,
-     * and for local variables.
-     *
-     * @param type
-     * @param ifNone
-     * @return
-     */
-    public static String jvmBoxedTypeDesc(com.sun.fortress.nodes.Type type,
-            final APIName ifNone) {
-        return jvmTypeDesc(type, ifNone, true, true);
-    }
-
-    public static String jvmBoxedTypeName(com.sun.fortress.nodes.Type type,
-            final APIName ifNone) {
-        return jvmTypeDesc(type, ifNone, false, true);
-    }
-
     // Local, and Codegen.generateHigherOrderCall
     public static String makeArrowDescriptor(ArrowType t, final APIName ifNone) {
 
@@ -1575,25 +1529,6 @@ public class NamingCzar {
         return jvmTypeDesc(type, ifNone, role.descriptor, !role.spreadsTuple, role.asInterface);
     }
 
-    public static String jvmTypeDesc(final com.sun.fortress.nodes.Type type,
-            final APIName ifNone,
-            final boolean withLSemi) {
-        return jvmTypeDesc(type, ifNone, withLSemi, false, false);
-    }
-
-    public static String jvmTypeDescAsTrait(final com.sun.fortress.nodes.Type type,
-            final APIName ifNone) {
-        return jvmTypeDesc(type, ifNone, false, false, true);
-    }
-
-
-    public static String jvmTypeDesc(final com.sun.fortress.nodes.Type type,
-            final APIName ifNone,
-            final boolean withLSemi,
-            final boolean boxed) {
-        return jvmTypeDesc(type, ifNone, withLSemi, boxed, false);
-    }
-
     private static String jvmTypeDesc(final com.sun.fortress.nodes.Type type,
                                      final APIName ifNone,
                                      final boolean withLSemi,
@@ -1716,70 +1651,6 @@ public class NamingCzar {
     }
 
 
-
-    /* Clone of above, to clean things out, TYPE DESCRIPTORS != METHOD DESCRIPTORS */
-    // Codegen.resolveMethodAndSignature
-    public static String jvmMethodDesc(com.sun.fortress.nodes.Type type,
-            final APIName ifNone)  {
-        return type.accept(new NodeAbstractVisitor<String>() {
-            @Override
-            public String defaultCase(Node x) {
-                throw new CompilerError(x,"methodDesc of type "+x+" failed");
-            }
-            @Override
-            public String forArrowType(ArrowType t) {
-                if (NodeUtil.isVoidType(t.getDomain()))
-                    return Naming.makeMethodDesc("", jvmTypeDesc(t.getRange(), ifNone, true, true));
-                else return Naming.makeMethodDesc(jvmTypeDesc(t.getDomain(), ifNone, true, false),
-                                           jvmTypeDesc(t.getRange(), ifNone, true, true));
-            }
-
-            // TODO CASES BELOW OUGHT TO JUST FAIL, WILL TEST SOON.
-            @Override
-            public String forTupleType(TupleType t) {
-                if ( NodeUtil.isVoidType(t) )
-                    return descFortressVoid;
-                if (t.getVarargs().isSome())
-                    return varargsDomainAsArray(t).accept(this);
-                if (!t.getKeywords().isEmpty())
-                    throw new CompilerError(t,"Can't compile Keyword args yet");
-                String res = "";
-                StringBuilder buf = new StringBuilder();
-                for (com.sun.fortress.nodes.Type ty : t.getElements()) {
-                    buf.append(jvmTypeDesc(ty, ifNone));
-                }
-                res = buf.toString();
-                return res;
-            }
-            @Override
-            public String forAnyType (AnyType t) {
-                return descFortressAny;
-            }
-            @Override
-            public String forTraitSelfType(TraitSelfType t) {
-                return t.getNamed().accept(this);
-            }
-            @Override
-            public String forTraitType(TraitType t) {
-                String result = specialFortressDescriptors.get(t);
-                if (result != null) {
-                    Debug.debug(Debug.Type.CODEGEN, 1, "forTrait Type ", t ,
-                                " builtin ", result);
-                    return result;
-                }
-                Id id = t.getName();
-                APIName api = id.getApiName().unwrap(ifNone);
-                if (api == null) {
-                    throw new CompilerError(id,"no api name given for id");
-                }
-                result = makeInnerClassName(api,id);
-                result = Naming.internalToDesc(result);
-                Debug.debug(Debug.Type.CODEGEN, 1, "forTrait Type ", t, " = ", result);
-
-                return result;
-            }
-            });
-    }
 
     // CodegenMethodVisitor
     public static List<String> parseArgs(String desc) {

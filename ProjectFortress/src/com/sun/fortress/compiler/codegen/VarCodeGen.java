@@ -21,6 +21,7 @@ import org.objectweb.asm.Label;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.MethodVisitor;
 
+import com.sun.fortress.runtimeSystem.Flatten;
 import com.sun.fortress.exceptions.CompilerError;
 import com.sun.fortress.nodes.APIName;
 import com.sun.fortress.nodes.AbstractNode;
@@ -127,7 +128,7 @@ public abstract class VarCodeGen {
             super(name, fortressType);
             String tyDesc = null;
             if (fortressType != null) {
-                tyDesc = NamingCzar.jvmTypeDesc(fortressType, cg.thisApi(), true, true);
+                tyDesc = NamingCzar.jvmTypeDesc(fortressType, cg.thisApi(), Flatten.Role.LOCAL);
             }
             this.offset = cg.mv.createCompilerLocal(name.getText(), tyDesc);
         }
@@ -456,9 +457,9 @@ public abstract class VarCodeGen {
        as CodeGen casts a tuple. */
     static void castCellValue(MethodVisitor mv, Type fortressType, APIName ifNone) {
         if (fortressType instanceof TupleType)
-            InstantiatingClassloader.generalizedCastTo(mv, NamingCzar.jvmBoxedTypeName(fortressType, ifNone));
+            InstantiatingClassloader.generalizedCastTo(mv, NamingCzar.jvmTypeDesc(fortressType, ifNone, Flatten.Role.CAST_TARGET));
         else
-            mv.visitTypeInsn(Opcodes.CHECKCAST, NamingCzar.jvmTypeDesc(fortressType, ifNone, false));
+            mv.visitTypeInsn(Opcodes.CHECKCAST, NamingCzar.jvmTypeDesc(fortressType, ifNone, Flatten.Role.CAST_TARGET));
     }
 
     public static class LocalMutableVar extends VarCodeGen {
@@ -624,7 +625,7 @@ public abstract class VarCodeGen {
                         "Creating a new TaskVarCodeGen from VarCodeGen " + v);
 
             cw.visitField(Opcodes.ACC_PUBLIC + Opcodes.ACC_FINAL, v.name,
-                          NamingCzar.jvmBoxedTypeDesc(v.fortressType, ifNone),
+                          NamingCzar.jvmTypeDesc(v.fortressType, ifNone, Flatten.Role.FIELD),
                           null, null);
         }
 
@@ -633,7 +634,7 @@ public abstract class VarCodeGen {
             this.ifNone = ifNone;
             this.taskClass = taskClass;
             cw.visitField(Opcodes.ACC_PUBLIC + Opcodes.ACC_FINAL, name.getText(),
-                          NamingCzar.jvmBoxedTypeDesc(fortressType, ifNone),
+                          NamingCzar.jvmTypeDesc(fortressType, ifNone, Flatten.Role.FIELD),
                           null, null);
         }
 
@@ -641,7 +642,7 @@ public abstract class VarCodeGen {
             mv.visitVarInsn(Opcodes.ALOAD, mv.getThis());
             mv.visitFieldInsn(Opcodes.GETFIELD, taskClass,
                               getName(),
-                              NamingCzar.jvmBoxedTypeDesc(fortressType, ifNone)) ;
+                              NamingCzar.jvmTypeDesc(fortressType, ifNone, Flatten.Role.FIELD)) ;
 
         }
 
@@ -650,7 +651,7 @@ public abstract class VarCodeGen {
             mv.visitInsn(Opcodes.SWAP);
             mv.visitFieldInsn(Opcodes.PUTFIELD, taskClass,
                               getName(),
-                              NamingCzar.jvmBoxedTypeDesc(fortressType, ifNone)
+                              NamingCzar.jvmTypeDesc(fortressType, ifNone, Flatten.Role.FIELD)
                               );
 //            mv.visitMethodInsn(Opcodes.INVOKESTATIC, NamingCzar.internalFortressVoid, NamingCzar.make,
 //                           Naming.makeMethodDesc("", NamingCzar.descFortressVoid));

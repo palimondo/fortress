@@ -15,6 +15,7 @@ import java.util.*;
 
 import org.objectweb.asm.*;
 
+import com.sun.fortress.runtimeSystem.Flatten;
 import com.sun.fortress.compiler.codegen.CodeGen;
 import com.sun.fortress.compiler.codegen.CodeGenClassWriter;
 import com.sun.fortress.compiler.index.Function;
@@ -301,7 +302,7 @@ public class FortressMethodAdapter extends ClassVisitor {
             
             throw new Error("No Fortress type (yet) for foreign Java type descriptor '" + jvmArgType + "'");
         }
-        String fortressArgType = NamingCzar.jvmTypeDesc(ftype, null);
+        String fortressArgType = NamingCzar.jvmTypeDesc(ftype, null, Flatten.Role.ELEMENT);
         if (fortressArgType == null)
             throw new Error("No Java impl type (yet) for Fortress type " + ftype + " for foreign descriptor '" + jvmArgType + "'");
         String stripped = strip(fortressArgType);

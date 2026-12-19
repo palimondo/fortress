@@ -683,7 +683,8 @@ nameTemp + "\n" +
     public String getSignature(int param_to_skip) {
         if (principalMember != null)
             return jvmSignatureFor(principalMember);
-        return overloadedDomainSig(param_to_skip) + NamingCzar.jvmTypeDesc(getRange(), ifNone);
+        /* The result: a tuple range spreads here, as PARAMETERS spread it. */
+        return overloadedDomainSig(param_to_skip) + NamingCzar.jvmTypeDesc(getRange(), ifNone, Flatten.Role.PARAMETERS);
     }
 
     public Type getRange() {
@@ -744,7 +745,8 @@ nameTemp + "\n" +
 
         Type r = getRange(t, paramCount, ta);
 
-        s += NamingCzar.jvmTypeDesc(r, null);
+        /* The result: a tuple range spreads here, as PARAMETERS spread it. */
+        s += NamingCzar.jvmTypeDesc(r, null, Flatten.Role.PARAMETERS);
 
         return s;
     }
@@ -952,7 +954,7 @@ nameTemp + "\n" +
         StringBuilder buf = new StringBuilder();
         buf.append("(");
         for (int i = 0; i < paramCount; i++) {
-            buf.append(NamingCzar.jvmTypeDesc(getParamType(t, i, paramCount, ta), null));
+            buf.append(NamingCzar.jvmTypeDesc(getParamType(t, i, paramCount, ta), null, Flatten.Role.PARAMETERS));
         }
         buf.append(")");
         return buf.toString();
@@ -964,7 +966,7 @@ nameTemp + "\n" +
         int i = 0;
         for (Type t : overloadedDomain()) {
             if (i != param_to_skip)
-                buf.append(NamingCzar.jvmTypeDesc(t, ifNone));
+                buf.append(NamingCzar.jvmTypeDesc(t, ifNone, Flatten.Role.PARAMETERS));
             i++;
         }
         buf.append(")");
@@ -1030,7 +1032,7 @@ nameTemp + "\n" +
         String[] string_exceptions = new String[exceptions.size()];
         int i = 0;
         for (Type e : exceptions) {
-            string_exceptions[i++] = NamingCzar.jvmTypeDesc(e, ifNone, false, false);
+            string_exceptions[i++] = NamingCzar.jvmTypeDesc(e, ifNone, Flatten.Role.CLASS);
         }
         return string_exceptions;
     }
@@ -1301,7 +1303,7 @@ nameTemp + "\n" +
             int variance, int storeAtIndex,
             List<StaticParam> staticParams,
             Functional eff) {
-        String fullname = NamingCzar.jvmBoxedTypeName(t, ifNone);
+        String fullname = NamingCzar.jvmTypeDesc(t, ifNone, Flatten.Role.CAST_TARGET);
         String rttiStem = null;
         TypeStructure[] parameters = null;
         int[] variances = null;
@@ -1500,7 +1502,7 @@ nameTemp + "\n" +
         List<Param> ps = new ArrayList<Param>();
         for (Param p : f.getParameters()) ps.add((Param) p.accept(atT));
         String sig = NamingCzar.jvmSignatureFor(ps,
-                NamingCzar.jvmBoxedTypeDesc(atT.replaceIn(f.getReturnType()), f.tagA), f.tagA);
+                NamingCzar.jvmTypeDesc(atT.replaceIn(f.getReturnType()), f.tagA, Flatten.Role.RESULT), f.tagA);
         String owner = NamingCzar.javaPackageClassForApi(f.tagA);
         String arrow = instanceArrowSchema(f);
         String fname = functionName(f);
@@ -2057,7 +2059,7 @@ nameTemp + "\n" +
                 mv.visitMethodInsn(Opcodes.INVOKESTATIC, Naming.stemClassToRTTIclass(typeName),Naming.RTTI_FACTORY, Naming.rttiFactorySig(args.size()));
             } else {
                 //find component for type and grab singleton RTTI
-                String typeName = NamingCzar.jvmTypeDesc(t, this.ifNone, false);
+                String typeName = NamingCzar.jvmTypeDesc(t, this.ifNone, Flatten.Role.CLASS);
                 mv.visitFieldInsn(Opcodes.GETSTATIC, typeName + Naming.RTTI_CLASS_SUFFIX, Naming.RTTI_SINGLETON, Naming.RTTI_CONTAINER_DESC);
             }
         } else {
@@ -2143,7 +2145,7 @@ nameTemp + "\n" +
             TypeOrPattern ty = p.getIdType().unwrap();
             if (! (ty instanceof Type))
                 throw new CompilerError("Type is expected: " + ty);
-            InstantiatingClassloader.generalizedCastTo(mv,  NamingCzar.jvmBoxedTypeName((Type)ty, ifNone));
+            InstantiatingClassloader.generalizedCastTo(mv,  NamingCzar.jvmTypeDesc((Type)ty, ifNone, Flatten.Role.CAST_TARGET));
             // mv.visitTypeInsn(Opcodes.CHECKCAST, NamingCzar.jvmBoxedTypeDesc((Type)ty, ifNone));
             i++;
         }
@@ -2187,7 +2189,7 @@ nameTemp + "\n" +
     private void castArmResultToRange(MethodVisitor mv, TaggedFunctionName f) {
         if (armResultIsCastToRange(f))
             InstantiatingClassloader.generalizedCastTo(mv,
-                    NamingCzar.jvmBoxedTypeName(principalMember.getReturnType(), principalMember.tagA));
+                    NamingCzar.jvmTypeDesc(principalMember.getReturnType(), principalMember.tagA, Flatten.Role.CAST_TARGET));
     }
 
     private boolean armResultIsCastToRange(TaggedFunctionName f) {
@@ -2928,7 +2930,7 @@ nameTemp + "\n" +
             //consider refactoring the function in a better way
             // the two possibilities seem to not be very similar
             ArrowType methodArrow = methodName.functionArrowType();
-            String arrow = NamingCzar.jvmTypeDesc(methodArrow, f.tagA, false);
+            String arrow = NamingCzar.jvmTypeDesc(methodArrow, f.tagA, Flatten.Role.CLASS);
             
             return arrow;
             
@@ -3027,7 +3029,7 @@ nameTemp + "\n" +
                 mv.visitMethodInsn(Opcodes.INVOKESTATIC, ownerName, mname, aboveSig);
                 if (!sig.substring(sig.indexOf(')')).equals(aboveSig.substring(aboveSig.indexOf(')'))))
                     InstantiatingClassloader.generalizedCastTo(mv,
-                            NamingCzar.jvmBoxedTypeName(f.getReturnType(), f.tagA));
+                            NamingCzar.jvmTypeDesc(f.getReturnType(), f.tagA, Flatten.Role.CAST_TARGET));
             } else if (sargs != null) {
                 String trial_owner_name = closureClassNameForGenericOverloadArm(f, sargs,
                         ownerName, mname);
