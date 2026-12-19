@@ -4,11 +4,11 @@
 
 - problem: `app2(hh)`, `app2[\T extends Object, U extends Object\](f: T -> U)` with `hh(x: ZZ32)` and `hh(x: String)`, compiled with `T` fixed by the order of `hh`'s declarations, since the checker solves an `Or` by its first solvable branch, one branch per arrow (R-1491): `explorations/fortress-gap-ledger.md:322`
 - spec: a static parameter that nothing static fixes is a static error, and the program writes the static arguments, the mirror case of a generic function's reference: `Specification/basic/inference.tex:252-256`; a parameter's static parameter "is fixed by the argument at that position": `Specification/basic/inference.tex:73-77`
-- precedent: an overloading error that carries the overloading's candidate, so that the call is refused only where that overloading is the most specific, as `NoContextError`'s unfixed size is: `ProjectFortress/src/com/sun/fortress/exceptions/ApplicationError.scala:178`, read at `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala:1401-1408`; the coercion path's cap of 64 combinations: `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala:582`
+- precedent: an overloading error that carries the overloading's candidate, so that the call is refused only where that overloading is the most specific, as `NoContextError`'s unfixed size is: `ProjectFortress/src/com/sun/fortress/exceptions/ApplicationError.scala:178`, read at `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala:1404-1411`; the coercion path's cap of 64 combinations: `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala:582`
 - deviation: the refusal's words take the mirror case's, "nothing static fixes its static arguments, and the call writes them", with "call" for the passage's "reference": `ProjectFortress/src/com/sun/fortress/exceptions/ApplicationError.scala:202-206`
 - deviation: nested domains, `nn(x: Shape)` beside `nn(x: Circle)`, are refused, which no text covers (fork X20): `ProjectFortress/compiler_tests/OverloadedFnValueGenericArrow.fss:26`
 - deviation: the coercion path's selection is now a function of the positions' types, so that it can be asked again at each arrow: `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala:583-644`
-- historical: `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala` and `ProjectFortress/src/com/sun/fortress/exceptions/ApplicationError.scala`, both of the 2012 tree: `ProjectFortress/src/com/sun/fortress/exceptions/ApplicationError.scala:1`
+- historical: `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala` and `ProjectFortress/src/com/sun/fortress/exceptions/ApplicationError.scala`, both of the 2012 tree: `ProjectFortress/src/com/sun/fortress/exceptions/ApplicationError.scala:2`
 
 One launch worked this rung. Commits: `efe11be6d2` (step 1, the test), `e71ed19599` and `b7162ea612` (step 2, the refusal; the second takes an overloaded value inside a tuple argument at its arrows too), and the commits of this report and record.md. The stages and the suites ran on `b7162ea612`'s code.
 
@@ -23,7 +23,7 @@ The change, all in the call's inference (`scala_src/typechecker/impls/Functional
 - `ambiguousInstances` (`:380-443`): one function that makes the decision. Each argument whose type is an intersection of two or more arrow types, at a parameter whose type mentions a static parameter of the declaration other than as its whole type, is taken at one of its arrows at a time; an overloaded value that is an element of a tuple argument at a tuple parameter of its size is taken so too. Each choice of one arrow for each such value is inferred apart, by the caller's own inference; more than one distinct instance (static arguments compared by type equivalence) is the refusal. Past 64 choices, the choices of one argument at a time are tried, the other arguments whole. At a parameter whose whole type is a static parameter, the value fixes it whole (`T` is the intersection), one instance, so the value is not split there.
 - `checkApplicableWithInference` (`:353-367`): at the fixed point, the candidate is returned only where `ambiguousInstances` finds at most one instance; otherwise the overloading error `AmbiguousInstanceError`.
 - `checkApplicableWithCoercion` (`:583-644`): its selection (the attempts and the narrowest of them) is now `select(types)`, a function of the positions' types, and the candidate it selects is refused in the same way, `select` asked again at each arrow. Without this, the call that the inference by subtyping refuses compiles through the attempt with coercion, which solves the same `Or` by its first branch (section 5, run 4).
-- `resolved` (`:1401-1408`): an `AmbiguousInstanceError` whose overloading, on its declared domain, is more specific than every applicable candidate refuses the call, as `NoContextError`'s unfixed size does; where another declaration of the callee is more specific, that one is the call's.
+- `resolved` (`:1404-1411`): an `AmbiguousInstanceError` whose overloading, on its declared domain, is more specific than every applicable candidate refuses the call, as `NoContextError`'s unfixed size does; where another declaration of the callee is more specific, that one is the call's.
 - `exceptions/ApplicationError.scala:190-208`: the error `AmbiguousInstanceError(arrow, instances, candidate)`, its instances listed in sorted order, so that the words do not follow any order of the declarations.
 
 The refusal's words, as the compile prints them:
@@ -88,6 +88,8 @@ The passing run, on `b7162ea612`, the last change of code:
      Saw expected failure
     OK (1 test)
 
+Since the skeptic's fix `1c847e4aef`, the test holds a sixth refused call, `appArg(rr, 5)` (line 35), which only the attempt with coercion finds at two instances, `[\RR64\]` and `[\ZZ32\]`, and its written form `appArg[\RR64\](rr, 5)` (line 36), which compiles; its key counts `has 6 errors.` (`SKEPTIC.md`).
+
 The test is a refusal test, not an expected failure of a defect: its `XXX` name makes the compile's failure the pass (fork X18), so the "first `XXX` test shown red on a deliberate fix" is run 3's second run, the test red on code without the tuple part of the fix.
 
 The three questions. The test catches the instance chosen by the order of the declarations, in either order, at nested domains, inside a tuple argument and beside a less specific declaration of the callee, and an over-wide refusal of the written and the expected-type forms. Nothing that already ran passed an overloaded function value at a generic arrow that two declarations fit (the review's probes found it). The smallest thing is this one program.
@@ -103,7 +105,7 @@ The ways the code offers, and the choice:
 3. Each arrow taken apart at the argument, inferred by the caller's own inference: one instance per arrow by the rules within one arrow, nested domains included. Taken.
 4. Only the inference by subtyping: the attempt with coercion then accepts the call by the `Or`'s first branch (section 5, run 4). Not taken.
 
-Precedent: `NoContextError` with its `unfixedSize` candidate (`ApplicationError.scala:178`, `Functionals.scala:1404-1406`), an overloading error that refuses the call only where its overloading would be the most specific; the new error is read beside it. The cap of 64 follows the coercion path's (`Functionals.scala:582`). No earlier rung repaired this defect; one site.
+Precedent: `NoContextError` with its `unfixedSize` candidate (`ApplicationError.scala:178`, `Functionals.scala:1407-1409`), an overloading error that refuses the call only where its overloading would be the most specific; the new error is read beside it. The cap of 64 follows the coercion path's (`Functionals.scala:582`). No earlier rung repaired this defect; one site.
 
 ## 4. What the specification settles
 
@@ -170,7 +172,7 @@ None. `grep -rn '~1491' Specification --include=*.tex` prints nothing. `grep -rn
 ## 9. Points to report
 
 - The test, failing on the base with its expected failure echoed, and passing after: section 2.
-- The refusal as made: `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala:380-443` (`ambiguousInstances`), called at `:365` (`checkApplicableWithInference`) and `:637` (`checkApplicableWithCoercion`), read at `:1406` (`resolved`); the error `ProjectFortress/src/com/sun/fortress/exceptions/ApplicationError.scala:197` (`AmbiguousInstanceError`); its words in section 1.
+- The refusal as made: `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala:380-443` (`ambiguousInstances`), called at `:365` (`checkApplicableWithInference`) and `:637` (`checkApplicableWithCoercion`), read at `:1409` (`resolved`); the error `ProjectFortress/src/com/sun/fortress/exceptions/ApplicationError.scala:197` (`AmbiguousInstanceError`); its words in section 1.
 - The count's and the distance's tables against the last landed gate's, and each new refusal in the one library: section 6.
 - The checker's timing: section 6.
 - The drift check's places: section 12.
