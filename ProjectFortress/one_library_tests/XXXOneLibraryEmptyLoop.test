@@ -1,0 +1,4 @@
+# Under the one library, the walk program's for loop whose body ends in fail is refused.
+tests=../tests/emptyLoop
+compile
+compile_err_contains=ZZ32->()->() is not applicable to any type of the form _->_

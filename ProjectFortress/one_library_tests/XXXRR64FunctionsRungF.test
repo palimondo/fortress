@@ -1,0 +1,6 @@
+tests=XXXRR64FunctionsRungF
+link
+link_err_contains=Could not check call to function round
+run
+run_err_contains=Could not load XXXRR64FunctionsRungF
+run_out_does_not_contain=PASS

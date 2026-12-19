@@ -23111,3 +23111,69 @@ rewritten
 rewritten
 
 | 340 | a `typecase` tuple clause spread into a call, and the other shapes below, crash the code generator where two paths reach a coercion at unlike stacks: 'Error trying to close method scope' | NEGATIVE-VERIFIED | implementation gap (codegen) | `Specification-1.0-frozen/basic/expressions/typecase.tex:53-55, 110-111`, "Typecase Expressions" | `ProjectFortress/compiler_tests/XXXTupleClauseSpreadRungG.test` | ours (the `Maybe` fork's inference probe) | siblings: R-498, R-526. ASM's `Frame.merge` fails. Shapes, measured before the checker converted a numeral at the expected type where it stands, not run since: an `if` argument coerced to an overloaded method's parameter; a size read in a clause; a numeral-valued `try` operand (R-526); a `ZZ32` function's `try` body with a numeral `catch` value. A `typecase` body, a `try` compared with a numeral and a `label` joining a numeral with a `ZZ32` compile and run (`compiler_tests/TypecaseBodyCoerceRungG`, `TryCompareCoerceRungE`, `LabelNumeralValueCompiled`). Workaround: `do … end` around it. full text: history, R-340 |
+
+### Row 343
+
+rewritten
+
+| 343 | **under walk, a top-level variable exported through an api is undefined when the implicitly imported library declares its name too** (`shared`), and neither path reports the static error of two declarations of one name in one namespace | NEGATIVE-VERIFIED | implementation gap (walk) | `Specification-1.0-frozen/basic/declarations.tex:426-431`, "Reach and Scope of Declarations"; `Specification/basic/components/source-code.tex`, "Export Statements" | none | ours (rung X's skeptic) | Walk: `undefined variable [shared]`, against the library's function `shared` (`Library/FortressLibrary.fsi:45`). `BuildApiEnvironment.forVarDecl` (`interpreter/evaluator/BuildApiEnvironment.java:118-140`) binds it only where `getValueRaw` finds a value (`:135`). Compiled under `FORTRESS_LIBRARY=one` too: `compiler_tests/ExportVarRungX`, 'Variable 'shared' not found.' (`ExportVarRungX.fss:9`, `:10`, `:11`), at e795b7e487 (plan-41/probes/prelude-harvest, section 3.2); the prelude has no `shared`. The static error belongs in the checker. Workaround: a free name. Probes `explorations/compile-ladder/rung-export-var/probes/skeptic/SkKw*.fss`, in the parent of `ab067d9b6`. full text: history, R-343 |
+
+### Row 514
+
+rewritten
+
+| 514 | the compiled path has no strided range: `seq(0:10:3)` is refused by the checker, "(ZZ32, ZZ32)->Range is not applicable to an argument of type (Range, NaturalNumeral[\1,10,3\])", while walk runs it (4 elements) | NEGATIVE-VERIFIED | library gap vs spec (prelude) | `Specification/basic/expressions/ranges.tex`, "Ranges" | `ProjectFortress/compiler_tests/XXXStridedRangeRungT.fss` | climb batch N rung T | siblings: R-661, R-71, R-74, R-314. The compiler library declares `opr :(lo:ZZ32, hi:ZZ32)` and `opr #(lo:ZZ32, sz:ZZ32)` only (`Library/CompilerLibrary.fsi:171-172`, at c124c6b65), so `0:10:3` parses as `(0:10):3`; with a `nat` stride `0:10:n` the same. The one library declares the strided `:` at `Range[\ZZ32\]`, which is no generator, so the checker refuses `seq(a:b:c)` against it too (R-661). The test is a `compile` `.test` pinned by `compile_err_contains`. Workaround: a `#` or `:` range and a stride computed in the body. full text: history, R-514 |
+
+### Row 1000
+
+rewritten
+
+| 1000 | the one library's `RR64` declares `round(self): ZZ64` once, in its component and not in its api, so the compiled checker refuses `round` of an `RR64` and of a radix-point numeral; its helper answers `long`, and P-68 asks `ZZ` for a float's `round`, which is R-330's | NEGATIVE-BOUNDED | library bug (library) | `basic-lib/numbers.tex`, "Rational Numbers" | `ProjectFortress/one_library_tests/XXXOneLibraryRoundNumeral.test` | number-object merge probe | siblings: R-330, R-439, R-579. `Library/FortressLibrary.fss:548`, at 046c410c43, binds `simpleDoubleArith.doubleRound`; the api's `RR64` (`Library/FortressLibrary.fsi:292-387`) declares no `round`, where `RR32`'s api does (`ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi:114`). So for `round(3.5)` only `QQ`'s and `RR32`'s apply: "Ambiguous coercion in call to function round: ... QQ->ZZ; RR32->ZZ64." (the reproducer; walk runs it). Also at climb batch 36b's step 7: tests/NativeHelperFamilyFloatWalk.fss:251 (an `RR64`'s `round`), tests/NumeralTypesWalk.fss:74. Under walk `round(2.5).ilkName` prints `ZZ64`; `tests/RoundHalfEvenRungR.fss` asserts walk's values. full text: history, R-1000 |
+
+### Row 661
+
+rewritten
+
+| 661 | against the one library a strided range `a:b:c` is declared `Range[\ZZ32\]`, which is no generator and has no size, so the compiled checker refuses `seq(a:b:c)`, a `for` or a reduction over it, and `\|a:b:c\|`, where walk runs each | NEGATIVE-VERIFIED | library gap vs spec (library) | `basic/expressions/ranges.tex`, "Ranges" | none | climb batch 12 rung S | siblings: R-514. `opr :[\I\](r: Range[\I\], stride:I): Range[\I\]` (`Library/FortressLibrary.fsi:2421` at c124c6b65), under the team's comment that a `FullRange` form "doesn't obey the subtyping rule"; `Range` extends no `Generator` (`:2189`), while walk builds a strided full range, which `RangeInternals` gives `seq`. Measured at `SUFFIX_SUM`, now written over `seq((0 # (\|x\| - 1)).reverse)` (`Library/FortressLibrary.fss:4944`). Step 7 at de505ec51f: 'Could not check call to function seq', 'No such method Range[\ZZ32\].loop.' (`tests/StridedGrainWalk.fss:10`), 'Could not check call to operator \|_\|' (`tests/StridedSpanWalk.fss:10`). Workaround, for stride -1: `seq((0 # n).reverse)`. |
+
+### Row 701
+
+rewritten
+
+| 701 | the code generator refuses a function or method declaration with a contract (`requires`, `ensures`, `invariant`): `forFnDecl` stops with "Don't know how to compile this kind of FnDecl"; walk runs the contract, and a broken `requires` raises `CallerViolation` | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/functions.tex`, "Function Contracts" | `ProjectFortress/compiler_tests/XXXFunctionContractCodeGeneration.test` | territory map (spec-to-implementation) | siblings: R-304, R-352, R-650, R-781, R-867. Guard: `header.getContract().isNone()` in `forFnDecl` (`ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:3023` at c124c6b65); the object and trait guards hold the same condition (`:4384`, `:5303`), which no program reaches, as the disambiguator drops a trait's or object's contract (R-781). A declaration whose own header carries a `where` clause compiles, and nothing is emitted for its constraints, which only the checker enforces (`compiler_tests/WhereBound*Compiled`, `ComprisesWhereFunctionalMethodCompiled`); a `where`-clause variable's call dies (R-867). |
+
+### Row 604
+
+rewritten
+
+| 604 | the compiled checker's varargs: under the compiled library, which declares no `ImmutableArray`, every use of a varargs parameter, in a body, a contract or a function expression, is refused | NEGATIVE-VERIFIED | implementation gap (checker) | `Specification/basic/functions.tex`, "Function Declarations", "Function Applications" | `ProjectFortress/compiler_tests/XXXVarargsBodyIterates.test` | ours (climb batch 9, rung S) | siblings: R-314. 'The varargs parameter rest is used, whose type ImmutableArray[\ZZ32,ZZ32\] the libraries do not declare.', the `VarRef` rule (`scala_src/typechecker/impls/Misc.scala:629-640` at c124c6b65); it is bound at `ImmutableArray[\T, ZZ32\]` of the library in use (`staticenv/STypeEnv.scala:191-193`). A call with no varargs argument passes (`VarargsNoTrailingArgument`), as do the one library's `assert` calls with five and six (`Library/String.fss:446-447`, `:486`). Also `XXXVarargsParamNotItsElement`, `XXXVarargsContractUse`, `XXXVarargsFunctionExpressionUse`; all four go red at the switch-over, whose library declares `ImmutableArray`. full text: history, R-604 |
+
+### Row 73
+
+rewritten
+
+| 73 | G3 — no `exp` / `log` | FIXED | library gap vs spec (prelude) | `library/default-libraries.tex`, "FortressLibrary" (subsection Numeric hierarchy, typeset from `Library/FortressLibrary.fsi`) | `ProjectFortress/library_tests/RR64FunctionsRungF.test` | ours | fixed b70ed4590 (climb batch 1, rung F); full text: history, R-73 |
+
+### Row 330
+
+rewritten
+
+| 330 | the float types' `floor` and `ceiling` return a float where the specification returns an integer, and the brackets `⌊x⌋` and `⌈x⌉` are a `ZZ64` under walk and an `RR64` compiled | NEGATIVE-VERIFIED | library gap vs spec (library) | `Specification/basic-lib/numbers.tex`, "Rational Numbers" | `ProjectFortress/library_tests/RR64FunctionsRungF.fss:75-82` | climb batch 1 rung F | Interpreter: `floor` and `ceiling` at `RR64`, the brackets and `truncate` at `ZZ64`, in the api (`Library/FortressLibrary.fsi:375-379`) and the component's `value object RR64` (`Library/FortressLibrary.fss:538-547`), at 046c410c43; `round` `ZZ64` there (`:548`, R-1000). Compiler world: `floor`, `ceiling` and the brackets at `RR64` (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:457-458`, `:468-469`). P-68's rung makes the brackets, `round` and `truncate` `ZZ`. On both paths `round` and `truncate` are `0` at NaN and saturate at ±∞ and past `2^63`. Decision: P-68. full text: history, R-330 |
+
+### Row 747
+
+rewritten
+
+| 747 | the compiled checker types `fail`'s result-only `T` at its bound `Any` in a branch of an `if` with a generator clause, in a block as inside a reduction's body: `if r <- a then fail("…") end` for `a = Nothing[\ZZ32\]` is refused, 'Could not check call to function __cond' | NEGATIVE-BOUNDED | implementation gap (checker) | silent | `explorations/perf-probes/integer-power/REPORT.md` | integer-power probe | siblings: 560, 642, 438. Against the one library: `tests/maybeTest.fss:21`, 'not applicable to an argument of type (Nothing[\ZZ32\], ZZ32->Any)'; `:22`, `:24`, an `else fail("…")`, 'Non-last expression in a block has type Any'; `:36`, a `for` over a `Nothing` whose body ends in `fail("" \|\| x)`, 'ZZ32->()->() is not applicable to any type of the form _->_' (9ba7585988). `strToInt` writes `fail[\ZZ32\]` (`Library/FortressLibrary.fss:4597`, at c124c6b65). Which context drops the expected type is not traced. Against the prelude `if d <- e` is refused first (R-463). Workaround: `fail[\T\]`. Also `tests/naturalsTest.fss:36`, its copy. full text: history, row 747 |
+
+### Row 1277
+
+note added
+
+| 1277 | the compiled checker counts no declaration whose parameter at a numeral has a trait type that the numeral's default extends, as `AnyIntegral`, so a call that another reaches by coercion is 'Ambiguous coercion': `widen(1) LSHIFT 40` between `(ZZ64, ZZ64)` and `(ZZ, ZZ32)` | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/conversions-coercions.tex`, "Coercion Resolution" | `ProjectFortress/tests/FlatTowerRungF.fss` | climb batch 38 rung G | siblings: R-579. `ZZ64` declares `opr LSHIFT(self,b:AnyIntegral):ZZ64` (`Library/FortressLibrary.fsi:705`), which `40` takes at its default `ZZ32` (P-173), and P-46 lets the numeral reach `LSHIFT(self,b:ZZ64)`. A program's own `k(a:W,b:ZZ64)`, `k(a:W,b:AnyIntegral)` beside `k(a:V,b:ZZ32)`, `V` with `coerce(w:W)`: `fortress typecheck` under the one library at 9262c7c41, 'Ambiguous coercion in call to function k: ... (W, ZZ64)->ZZ32; (V, ZZ32)->ZZ32.'; walk runs `k(W, ZZ64)`. Without `V`'s declaration it compiles. Step 7: :132. Not traced in the checker. |
+
+### Row 1482
+
+note added
+
+| 1482 | against the one library a call of an overloaded generic dotted method at a numeral dies at run: with `g[\T\](t: T): T` beside `g[\T, V\](t1: T, t2: V): V` in an object, `Statics.g(1, "two")` raises `ClassCastException`, a `ZZ32` cast to `NaturalNumeral[\1,10,1\]`; walk runs it | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/overloading.tex`, "Overloading Resolution" | `ProjectFortress/tests/GenericMethodOverloadSetWalk.fss` | probe X, the switch-over's test move | siblings: R-495, R-1354, R-957, R-1057. At b8fccfd90d, `FORTRESS_LIBRARY=one`: `fortress compile` then `run` of a program holding only that object and `assert(Statics.g(1, "two"), "two", "k")` raises it at run; with `g[\T, V\]` alone, or with the argument a `ZZ32` variable, it prints PASS; under walk it passes. The gate's step 7 runs the test under the prelude, where it passes. Not traced: where `T` is fixed at the numeral's type while the argument arrives coerced. Workaround: a typed variable for the numeral. |

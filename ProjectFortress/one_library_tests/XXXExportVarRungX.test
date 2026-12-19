@@ -1,0 +1,4 @@
+# Under the one library, a variable that an api exports beside the library's own shared is not found at its use.
+tests=../compiler_tests/ExportVarRungX
+link
+link_err_contains=Variable 'shared' not found.
