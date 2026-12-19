@@ -1296,14 +1296,32 @@ public class Naming {
         return null;
     }
 
-    private static final java.math.BigInteger NN32_MAX = java.math.BigInteger.valueOf(4294967295L);
+    /**
+     * Whether a size is a value of a size static parameter's kind, and the
+     * words that refuse it where it is not: null where it fits, else the
+     * refusal, the size shown as shown. A nat parameter's values are those
+     * of NN32 and an int parameter's those of ZZ32 (trait-parameters.tex,
+     * section "Nat and Int Parameters"); with both kinds, or none known,
+     * those of either. A size not computed (v null: a power that sizeOp
+     * leaves uncomputed, or walk's operation beyond a long) fits no kind.
+     * The class loader, the compiled checker and walk each refuse a size here.
+     */
+    public static String sizeOutOfKind(java.math.BigInteger v, String shown, boolean nat, boolean intKind) {
+        boolean fitsNat = v != null && v.signum() >= 0 && v.bitLength() <= 32;
+        boolean fitsInt = v != null && v.bitLength() <= 31;
+        if (nat && !intKind)
+            return fitsNat ? null : "The static argument " + shown + " is out of range for a nat parameter, whose values are those of NN32, 0 to 4294967295.";
+        if (intKind && !nat)
+            return fitsInt ? null : "The static argument " + shown + " is out of range for an int parameter, whose values are those of ZZ32, -2147483648 to 2147483647.";
+        return fitsNat || fitsInt ? null : "The static argument " + shown + " is out of range for a nat parameter, whose values are those of NN32, and for an int parameter, whose values are those of ZZ32.";
+    }
 
     /**
      * Why a generic's instance at these static arguments is not made: a size
-     * outside its parameter's kind (a nat below 0 or above NN32, an int
-     * outside ZZ32), or a size condition of the generic's where clause that
-     * is false, or not computed, at its sizes; null where none applies. A
-     * size that is not a numeral here is passed over.
+     * outside its parameter's kind (sizeOutOfKind), or a size condition of
+     * the generic's where clause that is false, or not computed, at its
+     * sizes; null where none applies. A size that is not a numeral here is
+     * passed over.
      */
     public static String refusedInstance(String stem, XlationData xl, List<String> sargs) {
         List<String> kinds = xl.staticParameterKinds();
@@ -1311,49 +1329,24 @@ public class Naming {
         Map<String, String> sizes = new java.util.HashMap<String, String>();
         for (int i = 0; i < kinds.size() && i < sargs.size(); i++) {
             String k = kinds.get(i), a = sargs.get(i);
-            if (!(XL_NAT.equals(k) || XL_INTNAT.equals(k)) || !isSizeNumeral(a)) continue;
-            java.math.BigInteger v = new java.math.BigInteger(a);
+            boolean nat = XL_NAT.equals(k), intKind = XL_INTNAT.equals(k);
+            if (!(nat || intKind) || !isSizeNumeral(a)) continue;
             sizes.put(names.get(i), a);
-            if (XL_NAT.equals(k) && (v.signum() < 0 || v.compareTo(NN32_MAX) > 0))
-                return stem + ": the static argument " + a + " is out of range for a nat parameter, whose values are those of NN32, 0 to 4294967295.";
-            if (XL_INTNAT.equals(k) && v.bitLength() > 31)
-                return stem + ": the static argument " + a + " is out of range for an int parameter, whose values are those of ZZ32, -2147483648 to 2147483647.";
+            String out = sizeOutOfKind(new java.math.BigInteger(a), a, nat, intKind);
+            // the refusal's words continue the instance's name
+            if (out != null) return stem + ": " + Character.toLowerCase(out.charAt(0)) + out.substring(1);
         }
         for (String c : xl.sizeConditions()) {
+            // a condition's two sides in postfix, then its comparison (NamingCzar.addSizeConditions)
             String[] ts = c.split(ENTER, -1);
-            ArrayList<java.math.BigInteger> stack = new ArrayList<java.math.BigInteger>();
-            StringBuilder shown = new StringBuilder();
-            boolean open = false, uncomputed = false;
-            Boolean holds = null;
-            ArrayList<String> shownStack = new ArrayList<String>();
-            for (int i = 0; i < ts.length; i++) {
-                String t = ts[i];
-                boolean cmp = i == ts.length - 1 && sizeCompare(t, java.math.BigInteger.ZERO, java.math.BigInteger.ZERO) != null;
-                boolean op = !cmp && i > 0 && (t.equals("+") || t.equals("-") || t.equals(" ") || t.equals("^"));
-                if ((cmp || op) && stack.size() >= 2) {
-                    java.math.BigInteger r = stack.remove(stack.size() - 1), l = stack.remove(stack.size() - 1);
-                    String rs = shownStack.remove(shownStack.size() - 1), ls = shownStack.remove(shownStack.size() - 1);
-                    if (cmp) {
-                        shownStack.add(ls + " " + t + " " + rs);
-                        if (l == null || r == null) { stack.add(null); continue; }
-                        holds = sizeCompare(t, l, r);
-                        stack.add(null);
-                    } else {
-                        shownStack.add("(" + ls + (t.equals(" ") ? " " : t.equals("^") ? "^" : " " + t + " ") + rs + ")");
-                        java.math.BigInteger v = l == null || r == null ? null : sizeOp(t, l, r);
-                        if (v == null && l != null && r != null) uncomputed = true;
-                        stack.add(v);
-                    }
-                } else {
-                    String s = isSizeNumeral(t) ? t : sizes.get(t);
-                    if (s == null) open = true;
-                    stack.add(s == null ? null : new java.math.BigInteger(s));
-                    shownStack.add(s == null ? t : s);
-                }
-            }
-            if (open) continue;
-            if (uncomputed || Boolean.FALSE.equals(holds)) {
-                String w = shownStack.isEmpty() ? c : shownStack.get(shownStack.size() - 1);
+            String cmp = ts[ts.length - 1];
+            ArrayList<PostfixSize> sides = readPostfix(ts, ts.length - 1, sizes);
+            if (sides.size() != 2 || !isSizeComparison(cmp)) continue;
+            PostfixSize l = sides.get(0), r = sides.get(1);
+            if (l.open || r.open) continue;
+            boolean uncomputed = l.uncomputed || r.uncomputed;
+            if (uncomputed || !sizeCompare(cmp, l.value, r.value)) {
+                String w = l.shown + " " + cmp + " " + r.shown;
                 if (w.startsWith("(") && w.endsWith(")")) w = w.substring(1, w.length() - 1);
                 return stem + " does not meet the where clause of its type: " + w + (uncomputed ? ", which is not computed." : ".");
             }
@@ -1368,6 +1361,71 @@ public class Naming {
         return true;
     }
 
+    /** Whether t is an operator of sizes, one that sizeOp computes. */
+    private static boolean isSizeOperator(String t) {
+        return sizeOp(t, java.math.BigInteger.ONE, java.math.BigInteger.ONE) != null;
+    }
+
+    /** Whether t is a comparison of sizes, one that sizeCompare decides. */
+    private static boolean isSizeComparison(String t) {
+        return sizeCompare(t, java.math.BigInteger.ZERO, java.math.BigInteger.ZERO) != null;
+    }
+
+    /** A size read from its postfix spelling (readPostfix). */
+    private static final class PostfixSize {
+        /** Its value; null where it reads a name whose size is not known, or an operation that sizeOp does not compute. */
+        final java.math.BigInteger value;
+        /** Its postfix spelling, each name of a known size replaced by the size and each computed operation by its value. */
+        final String spelled;
+        /** It in infix, each operation in parentheses, each name of a known size replaced by the size. */
+        final String shown;
+        /** Whether it reads a name whose size is not known. */
+        final boolean open;
+        /** Whether it holds an operation on known sizes that sizeOp does not compute. */
+        final boolean uncomputed;
+
+        PostfixSize(java.math.BigInteger value, String spelled, String shown, boolean open, boolean uncomputed) {
+            this.value = value;
+            this.spelled = spelled;
+            this.shown = shown;
+            this.open = open;
+            this.uncomputed = uncomputed;
+        }
+    }
+
+    /**
+     * Reads ts[0] to ts[end - 1], sizes spelled in postfix, their operands and
+     * operators joined by ENTER as NamingCzar spells a size, at the sizes
+     * known: an operand is a numeral, or a name that sizes, which may be null,
+     * maps to its numeral where its size is known; an operator, one of
+     * sizeOp's, takes the two sizes before it. Returns the sizes read, one
+     * for a size's spelling. The one reader of a size's postfix spelling:
+     * foldSize spells its result, and refusedInstance decides each size
+     * condition by it.
+     */
+    private static ArrayList<PostfixSize> readPostfix(String[] ts, int end, Map<String, String> sizes) {
+        ArrayList<PostfixSize> stack = new ArrayList<PostfixSize>();
+        for (int i = 0; i < end; i++) {
+            String t = ts[i];
+            if (stack.size() >= 2 && isSizeOperator(t)) {
+                PostfixSize r = stack.remove(stack.size() - 1), l = stack.remove(stack.size() - 1);
+                boolean known = l.value != null && r.value != null;
+                java.math.BigInteger v = known ? sizeOp(t, l.value, r.value) : null;
+                stack.add(new PostfixSize(v,
+                                          v != null ? v.toString() : l.spelled + ENTER + r.spelled + ENTER + t,
+                                          "(" + l.shown + (t.equals(" ") ? " " : t.equals("^") ? "^" : " " + t + " ") + r.shown + ")",
+                                          l.open || r.open,
+                                          l.uncomputed || r.uncomputed || (known && v == null)));
+            } else {
+                String s = isSizeNumeral(t) ? t : sizes == null ? null : sizes.get(t);
+                boolean known = s != null && isSizeNumeral(s);
+                stack.add(new PostfixSize(known ? new java.math.BigInteger(s) : null,
+                                          known ? s : t, known ? s : t, !known, false));
+            }
+        }
+        return stack;
+    }
+
     /**
      * A size static argument as NamingCzar spells it, a numeral, a name, or
      * an operation in postfix, its operands and its operator joined by ENTER,
@@ -1378,21 +1436,7 @@ public class Naming {
     public static String foldSize(String spelled, Map<String, String> sizes) {
         if (!spelled.contains(ENTER)) return spelled;
         String[] parts = spelled.split(ENTER, -1);
-        ArrayList<String> stack = new ArrayList<String>();
-        for (int i = 0; i < parts.length; i++) {
-            String t = parts[i];
-            boolean isOp = i > 0 && (t.equals("+") || t.equals("-") || t.equals(" ") || t.equals("^"));
-            if (isOp && stack.size() >= 2) {
-                String r = stack.remove(stack.size() - 1);
-                String l = stack.remove(stack.size() - 1);
-                java.math.BigInteger v = isSizeNumeral(l) && isSizeNumeral(r) ?
-                    sizeOp(t, new java.math.BigInteger(l), new java.math.BigInteger(r)) : null;
-                stack.add(v != null ? v.toString() : l + ENTER + r + ENTER + t);
-            } else {
-                String s = sizes == null ? null : sizes.get(t);
-                stack.add(s != null && isSizeNumeral(s) ? s : t);
-            }
-        }
-        return stack.size() == 1 ? stack.get(0) : spelled;
+        ArrayList<PostfixSize> read = readPostfix(parts, parts.length, sizes);
+        return read.size() == 1 ? read.get(0).spelled : spelled;
     }
 }

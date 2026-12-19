@@ -1,0 +1,17 @@
+(* A size computed at instantiation beyond its kind, above ZZ32 for an int, is refused where the class loader makes its class. *)
+component IntArithBeyondRun
+export Executable
+
+object IBox[\int i\](v: ZZ32) end
+
+sz64[\int i\](b: IBox[\i\]): ZZ64 = i
+
+next[\int i\](): ZZ64 = sz64[\i + 1\](IBox[\i + 1\](0))
+
+run(): () = do
+    println("REACHED")
+    println(next[\2147483647\]())
+    println("PASS")
+  end
+
+end
