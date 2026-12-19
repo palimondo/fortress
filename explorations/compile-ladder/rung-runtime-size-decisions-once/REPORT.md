@@ -55,7 +55,7 @@ Each caller before and after:
 | `EvalType.forIntArg`'s `forIntBase` (walk) | `v.bitLength() > 63`, walk's own "either" words (`:476-478`) | the same limit, `Naming.sizeOutOfKind(v, ..., false, false)`'s words (`:474-478`) |
 | `EvalType.forIntArg`'s `forIntBinaryOp`, its overflow (walk) | walk's own "either" words, the operation shown (`:517-519`) | `Naming.sizeOutOfKind(null, errorMsg(n), false, false)` (`:517-520`) |
 
-Deleted: `Naming.NN32_MAX` (`:1299`); `refusedInstance`'s stack walk with its own operator literals (`:1332`) and its unused `StringBuilder shown` (`:1325`); `foldSize`'s stack walk with its own operator literals (`:1384`); the checker's `nn32Max`, `zz32Min`, `zz32Max` and its `outOfRange` words (`:168-170`, `:179-185`); walk's literal bounds `4294967295L`, `Integer.MIN_VALUE` and `Integer.MAX_VALUE`, its three sentences of words and the team's 'Negative nats are unNATural' (`EvalType.java:280-299`, `:477`, `:518` at the base). Nothing is left without a caller: a grep of `ProjectFortress/src`, both test corpora and the libraries for `NN32_MAX`, `nn32Max`, `zz32M`, `unNATural` and the old words finds none (section 10). Lines added and removed: +128 -92 in the source, +26 -1 in the tests.
+Deleted: `Naming.NN32_MAX` (`:1299`); `refusedInstance`'s stack walk with its own operator literals (`:1332`) and its unused `StringBuilder shown` (`:1325`); `foldSize`'s stack walk with its own operator literals (`:1384`); the checker's `nn32Max`, `zz32Min`, `zz32Max` and its `outOfRange` words (`:168-170`, `:179-185`); walk's literal bounds `4294967295L`, `Integer.MIN_VALUE` and `Integer.MAX_VALUE`, its own words in its three places and the team's 'Negative nats are unNATural' (`EvalType.java:280-299`, `:477`, `:518` at the base). Nothing is left without a caller: a grep of `ProjectFortress/src`, both test corpora and the libraries for `nn32Max`, `zz32M`, `unNATural` and the old words finds none, and for `NN32_MAX` only walk's `Numerals.java:248`, NN32's range as a number type for a numeral, another decision (section 10). Lines added and removed: +128 -92 in the source, +26 -1 in the tests.
 
 Competing declarations: `grep -rlw NAME ProjectFortress/src/com/sun/fortress ProjectFortress/tests ProjectFortress/*_tests Library` for `sizeOutOfKind`, `readPostfix`, `PostfixSize`, `isSizeOperator`, `isSizeComparison` and `IntArithBeyondRun` finds each only in the files that declare or call it.
 
@@ -98,7 +98,9 @@ Each once, on the final code `f1a4af6baf` (`afaf2a9446`'s code with the respelle
 - `ant testOneLibrary`: `BUILD SUCCESSFUL`, `Total time: 6 minutes 59 seconds`; `Tests run: 250, Failures: 0, Errors: 0`.
 - `ant testSystem`: `BUILD SUCCESSFUL`, `Total time: 5 minutes 51 seconds`; shards 279, 264, 277 and 264 tests, 1,084 in all, 0 failures, 0 errors.
 
-The demos: the change edits walk (`EvalType.java`), so the skill's demo driver ran once, after the last edit of code (`bash tmp/run-demos.sh tmp/demos`, saved from `rung-team-demos/REPORT.md`, "Commands worked out"): its result is written below when it ends.
+The demos: the change edits walk (`EvalType.java`), so the skill's demo driver ran once, after the last edit of code (`bash tmp/run-demos.sh tmp/demos`, saved from `rung-team-demos/REPORT.md`, "Commands worked out"): its last line, `demos: 52 run, 52 reached their end`, then `EXIT=0`.
+
+Threads: the loader's refusal, which the class loader runs, ran at four threads in `junit.sh` and the suites, and at one in the probes of section 9 (`FORTRESS_THREADS=1` exported, `bin/fortress run` directly): `LoaderIntBelow`, the three `LoaderCondition*` programs, each the same as on the base. The new functions hold no state. The four-thread atomic runs (`gate.md`), since `refusedInstance` runs where the loader makes an instance's class: `tmp/rung-runtime-size-decisions-once/atomic.sh`, `gate.md`'s loop, printed 72 lines `# atomic <program> run<i> threads=4 PASS`, 24 programs three times each, and no other line.
 
 ## 7. The stages, and the checker's timing (a point to report)
 
@@ -124,7 +126,7 @@ The stages against the last landed gate (`explorations/compile-ladder/climb-batc
 
 ## 8. Where the fix belongs, and the precedent
 
-`explorations/coordinator/map/modules-and-phases.md`, B.11 (the runtime) and B.6 (type checking), and fork X27 put the one place in `runtimeSystem/Naming`, beside `sizeOp` and `sizeCompare`, which `nodes_util/SizeConditions.java` already calls for the checker and walk (`SizeConditions.java:45`, `:85`) and `Formula.foldSize` for the checker (`Formula.scala:106`). The precedent is that pair: run 1's skeptic made the comparisons one in `e5b4228e84`, and its file holds no other copy of either. The class loader runs in every program's JVM, so the function sits where the loader can load it without the checker's classes, as `sizeOp` does.
+`explorations/coordinator/map/modules-and-phases.md`, B.11 (the runtime: the loader's rewrites read the names and forms that `runtimeSystem/Naming.java` defines), the feature row of `nat` and `int` parameters in `map/spec-to-implementation.md:233` (walk's `IntNat`, the code generator's spelling in `NamingCzar`), and fork X27 put the one place in `runtimeSystem/Naming`, beside `sizeOp` and `sizeCompare`, which `nodes_util/SizeConditions.java` already calls for the checker and walk (`SizeConditions.java:45`, `:90`, `:246`) and `Formula.foldSize` for the checker (`Formula.scala:106`). The precedent is that pair: run 1's skeptic made the comparisons one in `e5b4228e84`, and its file holds no other copy of either. The class loader runs in every program's JVM, so the function sits where the loader can load it without the checker's classes, as `sizeOp` does.
 
 The ways weighed, for the fit: one function returning the words or null (taken); a boolean `sizeFits` beside a words function, two entries where the brief asks one; the function in `NamingCzar`, the compile-time front, which the loader would reach for a decision that the run time makes (fork X27's way not taken); each place keeping its own words and sharing the bounds (fork X27's way not taken). For the kind: two booleans, as the checker already read its kinds (taken), since walk's literal and the checker's empty kind list both mean "either"; the loader's strings `XL_NAT` and `XL_INTNAT`, which the checker and walk do not hold. For the reader: one result class with the value, the spelling and the shown form, which each caller reads (taken); two readers sharing an operator test, which keeps two walks; the reader public, which no caller outside Naming needs.
 
@@ -141,7 +143,7 @@ The loader's condition words, the same old and new:
     LoaderConditionOneSide$One?3,3? does not meet the where clause of its type: (3 + 1) < 3.
     LoaderConditionUncomputed$Pow?2? does not meet the where clause of its type: (2^5000) > 0, which is not computed.
 
-The first is a defect, kept by the consolidation and filed (NEW-Z2-1, section 15).
+The first is a defect, kept by the consolidation and filed (NEW-Z2-1, section 17).
 
 One more, `SizeIntermediateBeyondLong` (`Box[\2^63 - 2^63\]`), echoed 'Expected failure: walk refuses Box[\2^63 - 2^63\] at the overflow of 2^63 in a long, on the base and on the change; the compiled path computes 0, compiles and prints 0 then PASS', walk on the old and new code and the compiled path on the old:
 
@@ -153,7 +155,7 @@ One more, `SizeIntermediateBeyondLong` (`Box[\2^63 - 2^63\]`), echoed 'Expected 
     0
     PASS
 
-A difference of the paths that the change neither makes nor mends: NEW-Z2-2 (section 15).
+A difference of the paths that the change neither makes nor mends: NEW-Z2-2 (section 17).
 
 ## 10. The drift check's places (a point to report)
 
@@ -203,7 +205,7 @@ None holds the push: every step is reversible and none acts against a decision o
 1. **One fit function that returns the refusal's words or null**, `sizeOutOfKind`, with the kind as two booleans. Ways not taken: a boolean fit and a words function apart; the kind as the loader's `XL_` strings; the function in `NamingCzar` (fork X27). Evidence: the checker read its kinds as two booleans already (`TypeWellFormedChecker.scala:177-178` at the base), and walk's two "either" places have no kind.
 2. **The bounds as bit lengths**, no named constant: nat `signum() >= 0 && bitLength() <= 32`, int `bitLength() <= 31`, the loader's own int test at the base (`Naming.java:1319`). Way not taken: `NN32_MAX` and the ZZ32 bounds kept as Naming's constants, which the brief deletes.
 3. **The loader keeps its words exactly**, by lower-casing the shared sentence's first letter after its instance's name (`Naming.java:1336-1337`). Ways not taken: the loader's message in the checker's capital ('X: The static argument ...'), a change of the loader's words that the section rules out ("only walk's wording changes"); the shared words in lower case, the checker's and walk's capitalising.
-4. **Walk keeps its long's limit** at `forIntBase` (`bitLength() > 63`) and the overflow at `forIntBinaryOp`, now in the shared "either" words, a size not computed. Way not taken: the fit itself at `forIntBase`, which would refuse `Box[\5000000000 - 4000000000\]`, whose value fits and which both paths run today: a changed result.
+4. **Walk keeps its long's limit** at `forIntBase` (`bitLength() > 63`) and the overflow at `forIntBinaryOp`, now in the shared "either" words, a size not computed. Way not taken: the fit itself at `forIntBase`, which would refuse `Box[\5000000000 - 4000000000\]`, whose value fits and which both paths run (a probe, `SizeLiteralBeyondKindFolds`, `sz(Box[\5000000000 - 4000000000\](0))`, under walk and compiled on the change: `1000000000`, then `PASS`, on each): a changed result.
 5. **`sizesReadAsValues` reads the one fit** (`TypeWellFormedChecker.scala:228-229`), so that the checker's constants go. Way not taken: `nn32Max` and `zz32Max` kept for it, a kind's bound left in the checker, which the drift check counts. Its own words, for a value, stay.
 6. **The reader returns entries of value, spelling and shown form, and the loader keeps its display, its outer-parenthesis strip included** (`Naming.java:1349-1350`), so that every message is as before. Way not taken: the loader's display made `SizeConditions.show`'s, which mends NEW-Z2-1 and changes the loader's words where a side is an operation: a fix, test first, outside a consolidation.
 7. **A condition that is not two sides and a comparison is passed over** (`Naming.java:1344`), as the old walk passed over one whose last token it could not read (it read it as an unknown name, so open). `NamingCzar.addSizeConditions` writes only that form (`NamingCzar.java:2191-2199`), so no program reaches the difference: the old walk also compared the top two of more than two sides, and refused a "condition" with no comparison where an operation was not computed, neither of which NamingCzar spells.
