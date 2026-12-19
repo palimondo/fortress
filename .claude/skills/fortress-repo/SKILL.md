@@ -69,9 +69,10 @@ Each path runs these phases on each component, in this order (`compiler/phases/P
 2. Bind each name to its declaration.
 3. Expand the DSL grammars that the component imports (`references/build-and-caches.md`).
 4. Fold each expression of numerals alone into one exact value: a numeral, a quotient of two numerals or a boolean (`references/revival-changes.md`, "Numbers").
-5. Check the static types. Walk's phase list holds this phase, but walk switches it off. Walk will run it after the switch-over (P-12).
-6. Desugar: comprehensions and big operators become calls, and getters and setters become methods.
-7. Mark each call of an overloaded name.
+5. Expand each type alias into the type that it stands for (`compiler/TypeAliasExpander.java`).
+6. Check the static types. Walk's phase list holds this phase, but walk switches it off. Walk will run it after the switch-over (P-12).
+7. Desugar: comprehensions and big operators become calls, and getters and setters become methods.
+8. Mark each call of an overloaded name.
 
 Walk then interprets the tree. The tree has no static types, so walk finds a type error only at run time, as a failed dispatch. A program that runs under walk can be ill-typed, unlike in Java or Scala.
 

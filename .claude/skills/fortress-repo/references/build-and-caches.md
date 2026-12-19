@@ -130,7 +130,7 @@ The compiled path sees an edit of its library only when you compile the edited c
 If you skip the step for your edit, the run shows it:
 
 - After an edit of a body, the run uses the old code and gives no warning.
-- After an edit of an api, the run stops with `NoSuchMethodError` or `NoClassDefFoundError` on a library member. Examples: `fortress.CompilerBuiltin.println`, `coerce_ZZ32`, `fortress/CompilerLibrary$GeneratorZZ32`. The run found no library jar and used the bootstrap stubs: old class files of the compiler's library that the build compiles from `ProjectFortress/src/fortress/` into `ProjectFortress/build/fortress/`.
+- After an edit of an api, the run stops with `NoSuchMethodError` or `NoClassDefFoundError` on a library member. Examples: `fortress.CompilerBuiltin.println`, `coerce✎ZZ`, `fortress/CompilerLibrary$GeneratorZZ32`. The run found no library jar and used the bootstrap stubs: old class files of the compiler's library that the build compiles from `ProjectFortress/src/fortress/` into `ProjectFortress/build/fortress/`.
 
 If you see either, do the step now: recompile the component, or run the library order. Do not delete the caches to fix it. A deletion works only because it repeats the library order and every analysis from cold. If something else looks like a stale cache, find its cause before you delete anything.
 

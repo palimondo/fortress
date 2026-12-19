@@ -50,6 +50,7 @@ These calls name library functions, but the checker, the code generator and the 
   - An object's value parameter: by its name, its position in the parameter list, its type and its modifiers other than `var`.
   - A getter written `abstract`, as `abstract getter one(): T`: by a component getter at its header, or by a component field of its name and type that is neither `hidden` nor `private`. A `hidden` field has no getter.
   - Another member written `abstract`: by a component member at the api's header, with a body or without one.
+  - A type alias: by a component alias of its name, static parameters and type, compared after expansion. Both paths make this comparison, before the checker.
 
   Each entry of the check's error names a trait or object and only its first member that differs. After you fix that member, check again to see the next. These steps run the check:
   - For a component of a compiled program or test: `fortress compile`.

@@ -2184,3 +2184,18 @@ The cold read of these changes, 2026-12-12, its flags settled by the writer (`ex
 
 - "Static parameters, `where` clauses and sizes", 2026-12-19: the list of built `where` forms gained a fourth item, a size condition or equation. Sources: P-151's title as climb batch 42 changed it; F-547.
 - The same section, 2026-12-19: walk's silent defect at a dotted call narrowed to a `T extends SomeTrait` constraint. Sources: F-433, F-446 and F-547; R-1313's note of climb batch 42; `tests/SizeConditionMethodRefusedWalk.fss`.
+
+## Climb batch 42's landing, 2026-12-19
+
+- `SKILL.md`, "The phases": a new phase 5, the expansion of each type alias before the checker. F-549; `compiler/TypeAliasExpander.java`.
+- `compiler.md`, "What the compiled path cannot compile yet": the code generator writes a trait's or object's size conditions into the template for the class loader. F-181; `NamingCzar.addSizeConditions`.
+- `compiler.md`, "What the code generator does": every class file at version 69, frames from a registry of class headers that loads no class, no verifier fall-back; the frame-computing writers named; no `static final` field filled outside `<clinit>`; the passage on version 50, the seven number classes and the raise cut. F-521, into which F-554 merged; `InstantiatingClassloader.java:78`.
+- `compiler.md`, "The runtime": the class loader refuses with a `java.lang.Error` an instance outside its kind or whose type's size condition fails. F-547; `InstantiatingClassloader.readAndExpandGenericThing`.
+- `compiler.md`, "The checker's gaps", "A `where` clause's constraint:": only the checker reads a type's trait constraints; the class loader also decides its size conditions. F-547.
+- `compiler.md`, "The checker's gaps", "Sizes:": where the checker decides a size condition, an open condition, a written static argument not decided (R-1539), the overloading check, `<=`, `>=` and the exponent. F-547.
+- `compiler.md`, "Running": the `SourceFile` attribute holds the source's base name, so two trees' classes compare without a change of paths. F-354; `ManglingClassWriter.visitSource`.
+- `build-and-caches.md`, "Symptoms of a skipped step": the example member `coerce_ZZ32` replaced by `coerce✎ZZ`. F-556.
+- `interpreter.md`, "What walk checks": the third message of the team's check for a varargs pair; two varargs declarations compared at their expansions; a generic of one parameter read at its instance at a tuple; an object's dotted methods compared with their receivers; a type with a functional and a dotted method of one name refused; a library edit that gives an object a wider own dotted method. Climb batch 42's record, rungs U and W1; R-1517; `OverloadedFunction.java`; the tests of rung W1.
+- `interpreter.md`, "What walk checks": type aliases compared with an exported api on both paths (F-550); walk decides a size condition at each instance and forms no member whose condition fails (F-547).
+- `library.md`, "Designing a change", the export check: a type alias compared after expansion, on both paths, before the checker. F-550.
+- `tests-writing.md`, "Where a test goes": walk stops at the first refused name, so a refusal family's pairs take names of their own (F-559); a backslash written twice in a `.test` file (`tests/NoDuplicatesShapesRefused.test:2`).
