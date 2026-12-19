@@ -1,4 +1,4 @@
-(* An overloaded function value passed at a generic arrow that its declarations fit at more than one instance is refused, whatever the order of the declarations, and nested domains too; the call that writes its static arguments, and one whose expected type fixes them, compile. *)
+(* An overloaded function value passed at a generic arrow that its declarations fit at more than one instance is refused, whatever the order of the declarations, at nested domains and beside a less specific declaration of the callee; the call that writes its static arguments, and one whose expected type fixes them, compile. *)
 component OverloadedFnValueGenericArrow
 export Executable
 
@@ -17,13 +17,16 @@ nn(x: Shape): ZZ32 = 1
 nn(x: Circle): ZZ32 = 2
 
 app2[\T extends Object, U extends Object\](f: T -> U): Tag[\T\] = TagO[\T\]
+app3[\T extends Object, U extends Object\](f: T -> U): Tag[\T\] = TagO[\T\]
+app3(f: Any): Object = "any"
 
-run(): () = do
-  a = app2(hh)
-  b = app2(kk)
-  c = app2(nn)
-  d = app2[\String, ZZ32\](hh)
-  e: Tag[\ZZ32\] = app2(hh)
-  println("compiled")
-end
+inOrder(): Object = app2(hh)
+inOtherOrder(): Object = app2(kk)
+atNestedDomains(): Object = app2(nn)
+besideAny(): Object = app3(hh)
+written(): Object = app2[\String, ZZ32\](hh)
+fixedByExpected(): Tag[\ZZ32\] = app2(hh)
+
+run(): () = println("compiled")
+
 end

@@ -187,6 +187,26 @@ case class NoContextError(arrow: ArrowType,
   }
 }
 
+/**
+ * This overloading fits the call at more than one instance, and no rule
+ * chooses one: an argument is an overloaded function value whose declarations
+ * fit the parameter at different static arguments. `candidate` is the
+ * overloading at one of them, so that the application can tell whether it is
+ * the most specific.
+ */
+case class AmbiguousInstanceError(arrow: ArrowType,
+                                  instances: List[List[StaticArg]],
+                                  candidate: AppCandidate)
+    extends OverloadingError {
+
+  override def toString = {
+    val shown = instances.map(s => IterUtil.toString(toJavaList(s), "[\\", ", ", "\\]")).sorted
+    "%s fits the call's arguments at more than one instance, %s, and no rule chooses one: ".
+      format(OverloadingError.getSignature(Nil, arrow), shown.init.mkString(", ") + " and " + shown.last) +
+      "nothing static fixes its static arguments, and the call writes them."
+  }
+}
+
 /** An error relating to the inferred domain type of a FnExpr. */
 case class FnInferenceError(arrow: ArrowType,
                             sargs: List[StaticArg],
