@@ -1,0 +1,13 @@
+(* Skeptic's probe: an imported top-level variable of a tuple type is read. *)
+component SkTupleVarImport
+import SkTupleVarExport.{...}
+export Executable
+
+run(): () = do
+    println("REACHED")
+    (a, b) = pr
+    assert(a + b, 11, "the imported pair's elements")
+    println("PASS")
+end
+
+end

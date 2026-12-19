@@ -1,0 +1,69 @@
+component SkTupleSites
+export Executable
+
+(* Skeptic's probe: a tuple at each site of tuple spreading that K1 rewrote. *)
+
+trait Box[\T\]
+    get(): T
+    take(x: T): ZZ32
+end
+
+object GBox[\T\](v: T) extends Box[\T\]
+    get(): T = v
+    take(x: T): ZZ32 = 7
+end
+
+object PairBx(a: ZZ32, b: ZZ32) extends Box[\(ZZ32, ZZ32)\]
+    get(): (ZZ32, ZZ32) = (a, b)
+    take(x: ZZ32, y: ZZ32): ZZ32 = 10 x + y
+end
+
+idf[\T\](x: T): T = x
+
+f(t: (ZZ32, ZZ32)): ZZ32 = 1
+f(s: String): ZZ32 = 2
+f(x: ZZ32): ZZ32 = 3
+
+trait Mixer
+    mix(self, p: (ZZ32, ZZ32)): ZZ32 = do (u, v) = p; u + v + 100 end
+end
+object MixerO extends Mixer end
+
+firstOf(t: (ZZ32, String)): ZZ32 = do (n, s) = t; n end
+
+tv: (ZZ32, ZZ32) = (5, 6)
+(ta, tb) = (8, 9)
+
+run(): () = do
+    a: ZZ32 = 3
+    b: ZZ32 = 4
+    t: (ZZ32, ZZ32) = (a, b)
+    g = GBox[\(ZZ32, ZZ32)\](t)
+    (g1, g2) = g.get()
+    assert(g1 + g2, 7, "a generic object at a pair holds the pair")
+    assert(g.take(t), 7, "a generic object's method at a pair takes it")
+    x: Box[\(ZZ32, ZZ32)\] = PairBx(a, b)
+    assert(x.take(t), 34, "a method defined at a pair's elements runs through the trait")
+    assert(PairBx(a, b).take(a, b), 34, "the same method at the elements")
+    (h1, h2) = idf[\(ZZ32, ZZ32)\](t)
+    assert(h1 + h2, 7, "a generic function at a pair answers it")
+    assert(f(t), 1, "f at a pair")
+    assert(f("s"), 2, "f at a string")
+    assert(f(a), 3, "f at a ZZ32")
+    assert(mix(MixerO, t), 107, "a functional method at a pair")
+    assert(firstOf((a, "z")), 3, "a mixed pair parameter")
+    (v1, v2) = tv
+    assert(v1 + v2 + ta + tb, 28, "top-level tuple bindings")
+    k = fn (p: (ZZ32, ZZ32)): ZZ32 => do (u, v) = p; u v end
+    assert(k(t), 12, "a function expression at a pair")
+    (w1, w2) = (f(t), f(a))
+    assert(w1 + w2, 4, "a tuple of calls that capture a pair")
+    r = typecase t of
+          (p: ZZ32, q: ZZ32) => p + q
+          else => 0
+        end
+    assert(r, 7, "a typecase at a pair")
+    println("PASS")
+  end
+
+end

@@ -1,0 +1,54 @@
+component DispatchArgumentShape
+export Executable
+
+(* Each call runs the declaration that its argument's shape selects: a single unbounded or Object-bounded generic parameter beside two, a tuple inside the argument kept one element, an abstract method defined at a tuple instance by the tuple's elements, a pair beside a triple, and a prefix operator at a pair beside an infix one. *)
+
+f[\T\](x: T): ZZ32 = 1
+f(x: ZZ32, y: ZZ32): ZZ32 = 2
+
+g[\T extends Object\](x: T): ZZ32 = 3
+g(x: ZZ32, y: ZZ32): ZZ32 = 4
+
+shaped(a: ZZ32, b: ZZ32, c: ZZ32): String = "three"
+shaped(p: (ZZ32, ZZ32), c: ZZ32): String = "pair then one"
+shaped(a: ZZ32, q: (ZZ32, ZZ32)): String = "one then pair"
+
+trait AtTuple[\T\]
+    m(x: T): String
+end
+object PairBody extends AtTuple[\(ZZ32, ZZ32)\]
+    m(a: ZZ32, b: ZZ32): String = "PairBody.m"
+end
+
+byCount(a: ZZ32, b: ZZ32): String = "pair"
+byCount(t: (ZZ32, ZZ32, ZZ32)): String = "triple"
+
+opr OTIMES(p: (ZZ32, ZZ32)): String = "prefix at a pair"
+opr OTIMES(a: ZZ32, b: ZZ32): String = "infix"
+
+run(): () = do
+    a: ZZ32 = 3
+    b: ZZ32 = 4
+    t: (ZZ32, ZZ32) = (a, b)
+    x: AtTuple[\(ZZ32, ZZ32)\] = PairBody
+    assert(f(3), 1, "a type parameter declared without an extends clause does not fall under the restriction on a bound written Any, so f loads and f(3) runs the generic declaration (advanced/overloading.tex, section \"Principles of Overloading\")")
+    assert(f(a, b), 2, "f(a, b) on two ZZ32 values runs the declaration of two parameters, more specific than the generic declaration at a pair (basic/overloading.tex, section \"Overloading Resolution\")")
+    assert(g(3), 3, "a type parameter bounded by Object does not fall under the restriction on a bound written Any, so g(3) runs the generic declaration (advanced/overloading.tex, section \"Principles of Overloading\")")
+    assert(g(a, b), 4, "g(a, b) on two ZZ32 values runs the declaration of two parameters (basic/overloading.tex, section \"Overloading Resolution\")")
+    assert(shaped(a, b, a), "three", "shaped(a, b, a) runs the declaration of three ZZ32 parameters")
+    assert(shaped((a, b), a), "pair then one", "shaped((a, b), a) keeps the inner pair one element")
+    assert(shaped(a, (a, b)), "one then pair", "shaped(a, (a, b)) keeps the inner pair one element")
+    assert(shaped(t, a), "pair then one", "shaped(t, a) at a pair variable keeps it one element")
+    assert(shaped(a, t), "one then pair", "shaped(a, t) at a pair variable keeps it one element")
+    assert(PairBody.m(a, b), "PairBody.m", "PairBody.m(a, b) runs the body that defines m at the pair instance")
+    assert(PairBody.m(t), "PairBody.m", "PairBody.m(t) at a pair runs the same body")
+    assert(x.m(t), "PairBody.m", "x.m(t) through the trait at its pair instance runs the same body")
+    assert(byCount(a, b), "pair", "byCount(a, b) runs the declaration of two parameters")
+    assert(byCount((a, b, a)), "triple", "byCount((a, b, a)) runs the declaration at a triple")
+    assert(a OTIMES b, "infix", "a OTIMES b runs the infix declaration")
+    assert(OTIMES t, "prefix at a pair", "OTIMES t runs the prefix declaration at a pair")
+    assert(OTIMES (a, b), "prefix at a pair", "OTIMES (a, b) runs the prefix declaration at a pair")
+    println("PASS")
+  end
+
+end

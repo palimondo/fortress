@@ -93,6 +93,7 @@ import com.sun.fortress.nodes_util.OprUtil;
 import com.sun.fortress.nodes_util.Span;
 import com.sun.fortress.repository.ForeignJava;
 import com.sun.fortress.repository.ProjectProperties;
+import com.sun.fortress.runtimeSystem.Flatten;
 import com.sun.fortress.runtimeSystem.Naming;
 import com.sun.fortress.useful.BATree;
 import com.sun.fortress.useful.Debug;
@@ -394,16 +395,6 @@ public class NamingCzar {
     // Translate among Java type names
     // (Section 2.1.3 in ASM 3.0: A Java bytecode engineering library)
 
-    /**
-     * Strips L and ; off of type; they are assumed to exist.
-     * @param desc
-     * @return
-     */
-    public static String descToInternal(String desc) {
-        if (desc.startsWith("L") && desc.endsWith(";"))
-            return Useful.substring(desc, 1, -1);
-        throw new IllegalArgumentException(desc + " did not begin with 'L' and end with ';'");
-    }
     // Used once.
     private static String makeArrayDesc(String element) {
         return "[" + element;
@@ -902,17 +893,9 @@ public class NamingCzar {
                 throw new CompilerError(parentType,
                               errorMsg("Invalid type ",parentType," in extends clause."));
             }
-            Id name = ((TraitType)parentType).getName();
-            Option<APIName> apiName = name.getApiName();
-            APIName api = apiName.unwrap(ifMissing);
-            String s1 =  makeInnerClassName(api,name);
-            String s2 = jvmTypeDesc(parentType, ifMissing, false);
-            if (! s1.equals(s2)) {
-                // System.err.println(s1 + " MISMATCH " + s2);
-            }
             /* A carried parent is named by its own interface, not by the class that carries it:
                the one library's private objects below JavaArrayStore and JavaBufferedReader. */
-            result[i] = specialFortressTypes.containsKey(parentType) ? s1 : s2;
+            result[i] = jvmTypeDesc(parentType, ifMissing, Flatten.Role.INTERFACE);
         }
         // The clause is a set of trait references: a repeated interface is written once, at its first place.
         LinkedHashSet<String> distinct = new LinkedHashSet<String>(Arrays.asList(result));
@@ -963,16 +946,14 @@ public class NamingCzar {
         ArrowType at = x.methodArrowType(selfIndex); // This looks wrong, too.
         String possiblyDottedName = Naming.fmDottedName(idOrOpToString(x.getName()), selfIndex);
 
-        String generic_arrow_type = NamingCzar.jvmTypeDesc(at, ifNone,
-                false);
+        String generic_arrow_type = NamingCzar.jvmTypeDesc(at, ifNone, Flatten.Role.CLASS);
         return genericMethodName(possiblyDottedName, generic_arrow_type);
     }
 
     // DRC-WIP
     // forMethodInvocation
     static public String genericMethodName(IdOrOp name, ArrowType at, APIName ifNone) {
-        String generic_arrow_type = NamingCzar.jvmTypeDesc(at, ifNone,
-                false);
+        String generic_arrow_type = NamingCzar.jvmTypeDesc(at, ifNone, Flatten.Role.CLASS);
 
         return genericMethodName(name.getText(), generic_arrow_type);
     }
@@ -1056,8 +1037,8 @@ public class NamingCzar {
     public static String jvmSignatureFor(com.sun.fortress.nodes.Type domain,
                                          com.sun.fortress.nodes.Type range,
                                          APIName ifNone) {
-        return jvmSignatureFor(domain, jvmTypeDesc(range, ifNone, true, true), ifNone);
-    } // jvmTypeDesc(type, ifNone, true, false)
+        return jvmSignatureFor(domain, jvmTypeDesc(range, ifNone, Flatten.Role.RESULT), ifNone);
+    }
 
     //
     private static String jvmSignatureFor(com.sun.fortress.nodes.Type domain,
@@ -1065,7 +1046,7 @@ public class NamingCzar {
             APIName ifNone) {
         // Changing this to do the tuple thing, seems to break "run".  Why?
         return Naming.makeMethodDesc(
-                NodeUtil.isVoidType(domain) ? "" : jvmTypeDesc(domain, ifNone),
+                NodeUtil.isVoidType(domain) ? "" : jvmTypeDesc(domain, ifNone, Flatten.Role.PARAMETERS),
                         rangeDesc);
     }
 
@@ -1112,7 +1093,7 @@ public class NamingCzar {
         String args = "";
         StringBuilder buf = new StringBuilder();
         for (Param p : domain) {
-            buf.append(jvmBoxedTypeDesc(paramType(p), ifNone));
+            buf.append(jvmTypeDesc(paramType(p), ifNone, Flatten.Role.ELEMENT));
         }
         args = buf.toString();
         return Naming.makeMethodDesc(args, rangeDesc);
@@ -1137,7 +1118,7 @@ public class NamingCzar {
         int i = 0;
         for (Param p : domain) {
             if (i != self_index_to_skip)
-                buf.append(jvmBoxedTypeDesc(paramType(p), ifNone));
+                buf.append(jvmTypeDesc(paramType(p), ifNone, Flatten.Role.ELEMENT));
             i++;
         }
         args = buf.toString();
@@ -1161,29 +1142,32 @@ public class NamingCzar {
             String rangeDesc, int spliceAt, com.sun.fortress.nodes.Type spliceType, APIName ifNone) {
         String args = "";
         if (spliceAt == 0)
-            args += jvmTypeDesc(spliceType, ifNone);
+            args += jvmTypeDesc(spliceType, ifNone, Flatten.Role.ELEMENT);
 
         if (domain instanceof TupleType && ((TupleType) domain).getVarargs().isSome())
             domain = varargsDomainAsArray((TupleType) domain);
         if (domain instanceof com.sun.fortress.nodes.TupleType) {
-            TupleType tt = (TupleType) domain;
+            /* The domain's types are the parameters: each element of the boxed tuple of them,
+               one JVM parameter each, as PARAMETERS spread it. */
+            List<String> elements = NodeUtil.isVoidType(domain) ? Collections.<String>emptyList() :
+                Flatten.tupleElements(jvmTypeDesc(domain, ifNone, Flatten.Role.CLASS));
             int i = 0;
             StringBuilder buf = new StringBuilder();
             buf.append(args);
-            for (com.sun.fortress.nodes.Type p : tt.getElements()) {
-                buf.append(jvmTypeDesc(p, ifNone, true, true));
+            for (String e : elements) {
+                buf.append(Naming.internalToDesc(e));
                 i++;
                 if (spliceAt == i)
-                    buf.append(jvmTypeDesc(spliceType, ifNone));
+                    buf.append(jvmTypeDesc(spliceType, ifNone, Flatten.Role.ELEMENT));
             }
             args = buf.toString();
         } else {
             if (spliceAt < 0)
                 return jvmSignatureFor(domain, rangeDesc, ifNone);
             else {
-                args += jvmTypeDesc(domain, ifNone, true, true);
+                args += jvmTypeDesc(domain, ifNone, Flatten.Role.ELEMENT);
                 if (spliceAt == 1)
-                    args += jvmTypeDesc(spliceType, ifNone);
+                    args += jvmTypeDesc(spliceType, ifNone, Flatten.Role.ELEMENT);
             }
         }
 
@@ -1193,7 +1177,7 @@ public class NamingCzar {
     private static String jvmSignatureFor(List<com.sun.fortress.nodes.Param> domain,
             com.sun.fortress.nodes.Type range,
             APIName ifNone) {
-        return jvmSignatureFor(domain, jvmBoxedTypeDesc(range, ifNone), ifNone);
+        return jvmSignatureFor(domain, jvmTypeDesc(range, ifNone, Flatten.Role.RESULT), ifNone);
     }
 
     // OverloadSet.jvmSignatureFor
@@ -1205,7 +1189,7 @@ public class NamingCzar {
     // OverloadSet.jvmSignatureFor (method case, no AP
     public static String jvmSignatureFor(Functional f, int self_index_to_skip, APIName ifNone) {
         com.sun.fortress.nodes.Type range = f.getReturnType().unwrap();
-        return jvmSignatureFor(f.parameters(), self_index_to_skip, jvmBoxedTypeDesc(range, ifNone), ifNone);
+        return jvmSignatureFor(f.parameters(), self_index_to_skip, jvmTypeDesc(range, ifNone, Flatten.Role.RESULT), ifNone);
     }
 
     // Codegen.dumpSigs
@@ -1239,42 +1223,6 @@ public class NamingCzar {
         Debug.debug(Debug.Type.CODEGEN, 1,
                     "jvmClassForSymbol(", fnName, ")=", result);
         return result;
-    }
-
-    /**
-     * If a type occurs in a parameter list or return type, it
-     * is necessary to determine its name for purpose of generating
-     * the signature portion of a Java method name.
-     *
-     * The Java type that is generated will be an interface type for all
-     * trait types, and a final class for all object types.
-     *
-     * Generic object types yield non-final classes; they are extended by their
-     * instantiations (which are final classes).
-     */
-    // Widely used
-    public static String jvmTypeDesc(com.sun.fortress.nodes.Type type,
-            final APIName ifNone) {
-        return jvmTypeDesc(type, ifNone, true, false);
-    }
-
-    /**
-     * This deals with the boxed case of a type descriptor, meaning for
-     * typle types, Tuple[\ stuff \].  These are for return values,
-     * and for local variables.
-     *
-     * @param type
-     * @param ifNone
-     * @return
-     */
-    public static String jvmBoxedTypeDesc(com.sun.fortress.nodes.Type type,
-            final APIName ifNone) {
-        return jvmTypeDesc(type, ifNone, true, true);
-    }
-
-    public static String jvmBoxedTypeName(com.sun.fortress.nodes.Type type,
-            final APIName ifNone) {
-        return jvmTypeDesc(type, ifNone, false, true);
     }
 
     // Local, and Codegen.generateHigherOrderCall
@@ -1453,7 +1401,7 @@ public class NamingCzar {
 //        } else
             {
             return // Naming.NORMAL_TAG +
-            jvmTypeDesc(t, ifNone, false);
+            jvmTypeDesc(t, ifNone, Flatten.Role.CLASS);
         }
     }
 
@@ -1480,7 +1428,7 @@ public class NamingCzar {
             return makeBoxedTypeName(varargsDomainAsArray(t), ifNone);
         if (!t.getKeywords().isEmpty())
             throw new CompilerError(t,"Can't compile Keyword args yet");
-        return jvmTypeDesc(t, ifNone, false, true);
+        return jvmTypeDesc(t, ifNone, Flatten.Role.CLASS);
     }
 
     private static String makeUnboxedTupleDescriptor(TupleType t, final APIName ifNone, boolean specialFortressAsInterfaces) {
@@ -1564,34 +1512,21 @@ public class NamingCzar {
         return buf.toString();
     }
 
-    private static String jvmTypeDescs(List<com.sun.fortress.nodes.Type> types,
-                                      final APIName ifNone, boolean withLSemi, boolean boxedTuples, boolean specialFortressAsInterfaces) {
-        String r = "";
-        StringBuilder buf = new StringBuilder();
-        for (com.sun.fortress.nodes.Type t : types) {
-            buf.append(jvmTypeDesc(t, ifNone, withLSemi, boxedTuples, specialFortressAsInterfaces));
+    /**
+     * The type's form at the position role: a descriptor or a class's internal name, a tuple
+     * spread into its elements (Flatten) or boxed, a special type named by its own class or by
+     * its trait's interface; at METHOD, an arrow type as a method's descriptor.
+     */
+    public static String jvmTypeDesc(final com.sun.fortress.nodes.Type type,
+                                     final APIName ifNone,
+                                     final Flatten.Role role) {
+        if (role == Flatten.Role.METHOD) {
+            if (!(type instanceof ArrowType))
+                throw new CompilerError(type, "A method's descriptor of " + type + ", which is no arrow type");
+            ArrowType t = (ArrowType) type;
+            return jvmSignatureFor(t.getDomain(), t.getRange(), ifNone);
         }
-        r = buf.toString();
-        return r;
-    }
-
-    public static String jvmTypeDesc(final com.sun.fortress.nodes.Type type,
-            final APIName ifNone,
-            final boolean withLSemi) {
-        return jvmTypeDesc(type, ifNone, withLSemi, false, false);
-    }
-
-    public static String jvmTypeDescAsTrait(final com.sun.fortress.nodes.Type type,
-            final APIName ifNone) {
-        return jvmTypeDesc(type, ifNone, false, false, true);
-    }
-
-
-    public static String jvmTypeDesc(final com.sun.fortress.nodes.Type type,
-            final APIName ifNone,
-            final boolean withLSemi,
-            final boolean boxed) {
-        return jvmTypeDesc(type, ifNone, withLSemi, boxed, false);
+        return jvmTypeDesc(type, ifNone, role.descriptor, !role.spreadsTuple, role.asInterface);
     }
 
     private static String jvmTypeDesc(final com.sun.fortress.nodes.Type type,
@@ -1633,12 +1568,11 @@ public class NamingCzar {
                     return varargsDomainAsArray(t).accept(this);
                 if (!t.getKeywords().isEmpty())
                     throw new CompilerError(t,"Can't compile Keyword args yet");
-                if (boxed) {
-                    String res = makeTupleDescriptor(t, ifNone, specialFortressAsInterfaces);
-                    if (withLSemi) res = Naming.internalToDesc(res);
-                    return res;
-                } else
-                return jvmTypeDescs(t.getElements(), ifNone, true, true, specialFortressAsInterfaces);
+                String res = makeTupleDescriptor(t, ifNone, specialFortressAsInterfaces);
+                if (!boxed)
+                    return Flatten.spread(res);
+                if (withLSemi) res = Naming.internalToDesc(res);
+                return res;
             }
             @Override
             public String forAnyType (AnyType t) {
@@ -1718,77 +1652,6 @@ public class NamingCzar {
 
 
 
-    /* Clone of above, to clean things out, TYPE DESCRIPTORS != METHOD DESCRIPTORS */
-    // Codegen.resolveMethodAndSignature
-    public static String jvmMethodDesc(com.sun.fortress.nodes.Type type,
-            final APIName ifNone)  {
-        return type.accept(new NodeAbstractVisitor<String>() {
-            @Override
-            public String defaultCase(Node x) {
-                throw new CompilerError(x,"methodDesc of type "+x+" failed");
-            }
-            @Override
-            public String forArrowType(ArrowType t) {
-                if (NodeUtil.isVoidType(t.getDomain()))
-                    return Naming.makeMethodDesc("", jvmTypeDesc(t.getRange(), ifNone, true, true));
-                else return Naming.makeMethodDesc(jvmTypeDesc(t.getDomain(), ifNone, true, false),
-                                           jvmTypeDesc(t.getRange(), ifNone, true, true));
-            }
-
-            // TODO CASES BELOW OUGHT TO JUST FAIL, WILL TEST SOON.
-            @Override
-            public String forTupleType(TupleType t) {
-                if ( NodeUtil.isVoidType(t) )
-                    return descFortressVoid;
-                if (t.getVarargs().isSome())
-                    return varargsDomainAsArray(t).accept(this);
-                if (!t.getKeywords().isEmpty())
-                    throw new CompilerError(t,"Can't compile Keyword args yet");
-                String res = "";
-                StringBuilder buf = new StringBuilder();
-                for (com.sun.fortress.nodes.Type ty : t.getElements()) {
-                    buf.append(jvmTypeDesc(ty, ifNone));
-                }
-                res = buf.toString();
-                return res;
-            }
-            @Override
-            public String forAnyType (AnyType t) {
-                return descFortressAny;
-            }
-            @Override
-            public String forTraitSelfType(TraitSelfType t) {
-                return t.getNamed().accept(this);
-            }
-            @Override
-            public String forTraitType(TraitType t) {
-                String result = specialFortressDescriptors.get(t);
-                if (result != null) {
-                    Debug.debug(Debug.Type.CODEGEN, 1, "forTrait Type ", t ,
-                                " builtin ", result);
-                    return result;
-                }
-                Id id = t.getName();
-                APIName api = id.getApiName().unwrap(ifNone);
-                if (api == null) {
-                    throw new CompilerError(id,"no api name given for id");
-                }
-                result = makeInnerClassName(api,id);
-                result = Naming.internalToDesc(result);
-                Debug.debug(Debug.Type.CODEGEN, 1, "forTrait Type ", t, " = ", result);
-
-                return result;
-            }
-            });
-    }
-
-    private static String jvmTypeDesc(Option<com.sun.fortress.nodes.Type> otype, APIName ifNone) {
-        if (!otype.isSome()) {
-            throw new CompilerError("Expected type information was absent.");
-        }
-        return jvmTypeDesc(otype.unwrap(), ifNone);
-    }
-
     // CodegenMethodVisitor
     public static List<String> parseArgs(String desc) {
         List<String> args = new ArrayList<String>();
@@ -1855,14 +1718,6 @@ public class NamingCzar {
             return desc.substring(start, ++i);
         default: throw new CompilerError("Bad Type Descriptor:" + desc);
         }
-    }
-
-    // Codegen.taskConstructorDesc
-    public static String
-            jvmTypeDescForGeneratedTaskInit(List<com.sun.fortress.nodes.Type> fvtypes,
-                                            APIName ifNone) {
-        // May need to box any tuples, not really sure yet.
-        return "(" + jvmTypeDescs(fvtypes, ifNone, true, false, false) + ")V";
     }
 
     /** Type name for class containing singleton binding of toplevel

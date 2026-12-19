@@ -74,21 +74,6 @@ public class MethodInstantiater extends MethodVisitor {
         String desc = xlation.getFieldDesc(orig_desc);
         if (owner.endsWith(FACTORY_SUFFIX) && name.equals(Naming.RTTI_SINGLETON)) {
             rttiReference(owner);
-        } else if (opcode ==  Opcodes.PUTSTATIC && name.equals(Naming.CLOSURE_FIELD_NAME)) {
-            String unwrapped_desc = xlation.getFieldDesc(orig_desc, true);
-            String wrapped_desc = xlation.getFieldDesc(orig_desc, false);
-            if (! wrapped_desc.equals(unwrapped_desc)) {
-                /* This is a hack; when a closure looks different depending on
-                 * how its descriptor translates (wrapped vs not), that means that
-                 * there will be a second closure field, and it needs to be initialized.
-                 */
-                mv.visitFieldInsn(Opcodes.PUTSTATIC, owner, name, unwrapped_desc);
-                mv.visitFieldInsn(Opcodes.GETSTATIC, owner, name, unwrapped_desc);
-                mv.visitFieldInsn(Opcodes.PUTSTATIC, owner, name, wrapped_desc);
-
-            } else {
-                mv.visitFieldInsn(opcode, owner, name, desc);
-            }
         } else {
             mv.visitFieldInsn(opcode, owner, name, desc);
         }

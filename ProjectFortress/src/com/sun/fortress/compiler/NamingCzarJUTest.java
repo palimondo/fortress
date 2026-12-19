@@ -10,6 +10,7 @@
  ******************************************************************************/
 package com.sun.fortress.compiler;
 
+import com.sun.fortress.runtimeSystem.Flatten;
 import com.sun.fortress.runtimeSystem.Naming;
 import com.sun.fortress.useful.TestCaseWrapper;
 import com.sun.fortress.useful.UsefulJUTest;
@@ -32,9 +33,9 @@ public class NamingCzarJUTest extends TestCaseWrapper {
 
     public void testForeign() {
         assertEquals("Lcom/sun/fortress/compiler/runtimeValues/FZZ32;", 
-                     NamingCzar.jvmTypeDesc(NamingCzar.fortressTypeForForeignJavaType("I"), null));
+                     NamingCzar.jvmTypeDesc(NamingCzar.fortressTypeForForeignJavaType("I"), null, Flatten.Role.ELEMENT));
         assertEquals("Lcom/sun/fortress/compiler/runtimeValues/FJavaString;",
-                NamingCzar.jvmTypeDesc(NamingCzar.fortressTypeForForeignJavaType("Ljava/lang/String;"), null));
+                NamingCzar.jvmTypeDesc(NamingCzar.fortressTypeForForeignJavaType("Ljava/lang/String;"), null, Flatten.Role.ELEMENT));
     }
     
     // In walk's world an imported Java method's types read as the one library's, else as the prelude's.

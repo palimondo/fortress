@@ -1,0 +1,14 @@
+(* A top-level variable of a tuple type that a component imports is read as the pair it holds (variables.tex, section "Top-Level Variable Declarations"; source-code.tex, subsection "Import Statements"). *)
+component XXXImportedTupleVariableCompiled
+import ImportedTupleVariableApi.{...}
+export Executable
+
+run(): () = do
+    println("REACHED")
+    (a, b) = corner
+    assert(a, 5, "the imported pair's first element")
+    assert(b, 6, "its second element")
+    println("PASS")
+end
+
+end

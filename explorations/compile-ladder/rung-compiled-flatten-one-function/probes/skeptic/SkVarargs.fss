@@ -1,0 +1,16 @@
+component SkVarargs
+export Executable
+
+(* Skeptic's probe: a varargs function called with values and with one tuple, whose elements are its arguments. *)
+
+vsum(xs: ZZ32...): ZZ32 = SUM[x <- xs] x
+
+run(): () = do
+    a: ZZ32 = 3
+    t: (ZZ32, ZZ32) = (a, 4)
+    assert(vsum(1, 2, a), 6, "three values")
+    assert(vsum(t), 7, "one tuple whose elements are the arguments")
+    println("PASS")
+  end
+
+end

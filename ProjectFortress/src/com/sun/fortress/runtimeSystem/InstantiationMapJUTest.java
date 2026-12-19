@@ -30,18 +30,18 @@ public class InstantiationMapJUTest extends TestCase {
     
     public void testMaybeVarInOxfords() {
         StringBuilder b = new StringBuilder();
-        int i = map.maybeVarInOxfords("A"+Naming.RIGHT_OXFORD, 0, b, true);
+        int i = map.maybeVarInOxfords("A"+Naming.RIGHT_OXFORD, 0, b);
   
         assertEquals(2, i);
         assertEquals("ant"+Naming.RIGHT_OXFORD, b.toString());
  
         b = new StringBuilder();
-        i = map.maybeVarInOxfords("BB"+Naming.RIGHT_OXFORD, 0, b, true);
+        i = map.maybeVarInOxfords("BB"+Naming.RIGHT_OXFORD, 0, b);
         assertEquals(3, i);
         assertEquals("BB"+Naming.RIGHT_OXFORD, b.toString());
 
         b = new StringBuilder();
-        i = map.maybeVarInOxfords("C" + Naming.GENERIC_SEPARATOR + "D"+Naming.RIGHT_OXFORD, 0, b, true);
+        i = map.maybeVarInOxfords("C" + Naming.GENERIC_SEPARATOR + "D"+Naming.RIGHT_OXFORD, 0, b);
         assertEquals(4, i);
         assertEquals("cat" + Naming.GENERIC_SEPARATOR + "dog"+Naming.RIGHT_OXFORD, b.toString());
         
@@ -58,17 +58,17 @@ public class InstantiationMapJUTest extends TestCase {
 
     public void testMaybeBareVar() {
         StringBuilder b = new StringBuilder();
-        int i = map.maybeBareVar("A", 0, b, false, false, true);
+        int i = map.maybeBareVar("A", 0, b, false, false);
         assertEquals(1, i);
         assertEquals("ant", b.toString());
  
         b = new StringBuilder();
-        i = map.maybeBareVar("B;", 0, b, false, false, true);
+        i = map.maybeBareVar("B;", 0, b, false, false);
         assertEquals(1, i);
         assertEquals("bat", b.toString());
 
         b = new StringBuilder();
-        i = map.maybeBareVar("CC;", 0, b, false, false, true);
+        i = map.maybeBareVar("CC;", 0, b, false, false);
         assertEquals(2, i);
         assertEquals("CC", b.toString());
 
