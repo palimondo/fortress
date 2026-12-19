@@ -67,6 +67,7 @@ tests/CrossComponentDispatchWalk.fss	one
 tests/CyclicGenericTraitHierarchyWalk.fss	one
 tests/CyclicSelfInstanceTraitHierarchyWalk.fss	one
 tests/CyclicTraitHierarchyWalk.fss	one
+tests/DispatchArgumentShape.fss	one
 tests/DispatchCrossingMeetWalk.fss	one
 tests/DispatchDeclaredDomain.fss	one
 tests/DispatchGenericMethodBesidePlain.fss	one
@@ -132,6 +133,9 @@ tests/GenericSizePairNestedWalk.fss	one
 tests/GenericTraitGenericFunctionalMethodWalk.fss	one
 tests/GenericTraitNumberFirstMethodWalk.fss	one
 tests/GenericTraitNumberFirstOperatorWalk.fss	one
+tests/GetterInheritedBesideMethodPQ.fss	one
+tests/GetterInheritedBesideMethodQP.fss	one
+tests/GetterInheritedBesideOwnMethod.fss	one
 tests/GetterReadMostSpecificWalk.fss	one
 tests/GrainKnobDefaultWalk.fss	one
 tests/ImportedCoverMeetRuleWalk.fss	one
@@ -218,7 +222,6 @@ tests/ObjectFieldShadowing.fss	one
 tests/OpenRangeInferredIndexWalk.fss	one
 tests/OprReturnSizeArithWalk.fss	one
 tests/OverloadConstructor1.fss	one
-tests/OverloadSingleParamUnbounded.fss	one
 tests/OverloadTwoBoundsClosedTraitExclusionWalk.fss	one
 tests/OverloadWithSuperExcludes.fss	one
 tests/OverloadZZ32BesideUserTraitWalk.fss	one
@@ -295,6 +298,7 @@ tests/UnwrittenEmptyFloatSumWalk.fss	one
 tests/UnwrittenReductionWalk.fss	one
 tests/UnwrittenSequentialReductionWalk.fss	one
 tests/ValueObjectCC64Walk.fss	one
+tests/VarargsExpansionDispatch.fss	one
 tests/Variable.VarWTypes.fss	one
 tests/VectorNormElementTypesWalk.fss	one
 tests/VectorOwnNumberScalarWalk.fss	one
@@ -339,7 +343,6 @@ tests/XXXTraitBoundGenericMethod.fss	one
 tests/XXXTraitMethodTypesFromImplementedWalk.fss	one
 tests/XXXTupleAssignNumeralsWalk.fss	one
 tests/XXXUnwrittenEmptyFloatSumUntypedWalk.fss	one
-tests/XXXVarargsBesidePlainWalk.fss	one
 tests/XXXWhereBoundImplementsAbstractMethodWalk.fss	one
 tests/XXXWhereVariableMemberWalk.fss	one
 tests/XXXWhereVariableObjectWalk.fss	one
