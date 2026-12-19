@@ -262,3 +262,14 @@ batch 41,b8fccfd90,2026-12-12 10:48:17Z,A,5,APL walls in grammar templates
 batch 41,b8fccfd90,2026-12-12 10:48:17Z,P,4,prelude designs CONVERSE and drandom
 batch 41,b8fccfd90,2026-12-12 10:48:17Z,G,6,one grain knob
 batch 41,b8fccfd90,2026-12-12 10:48:17Z,T,6,arms run in line
+batch 42,a2c2e06c7,2026-12-18 23:37:58Z,H,4,instance caches checked on a hit
+batch 42,a2c2e06c7,2026-12-18 23:37:58Z,A,6,type aliases
+batch 42,a2c2e06c7,2026-12-18 23:37:58Z,C,4,one dotted-member path in the checker
+batch 42,a2c2e06c7,2026-12-18 23:37:58Z,Z,6,size conditions Step 1
+batch 42,a2c2e06c7,2026-12-18 23:37:58Z,F,6,frames registry and class-file version 69
+batch 42,a2c2e06c7,2026-12-18 23:37:58Z,D,4,type parameter beside tuple domain refused
+batch 42,a2c2e06c7,2026-12-18 23:37:58Z,L,4,lifted coercion name
+batch 42,a2c2e06c7,2026-12-18 23:37:58Z,T,4,task class names
+batch 42,a2c2e06c7,2026-12-18 23:37:58Z,E,4,compiled entry point
+batch 42,a2c2e06c7,2026-12-18 23:37:58Z,U,4,dispatch suite families
+batch 42,a2c2e06c7,2026-12-18 23:37:58Z,W1,4,walk load check

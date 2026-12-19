@@ -1,0 +1,11 @@
+Routing: climb batch 42's run 1 landing: PLAN, PLAN-history and the review queue in line; rungs.csv appended
+
+- PLAN, "Where we stand": the walk and compiled checks at run 1's landing, the last landed gate, run 1 landed, and "Next." for run 2.
+- PLAN, phase 4: R-1073 and R-1440 off the checker's line and R-1555 on it; walk's line names R-1313's trait constraint.
+- PLAN, phase 6: the batch's line leaves in its landed form, with run 2's line in its place; rungs F, H, E, T, L, U, A, C, the size conditions' Step 1 and suite L1 move as built; G, W2, Q and DR-2 keep their open parts.
+- PLAN, "Work that can start now": its finished lines moved, and the finished parts of others cut; one new line for the library files of walk that no stage reads.
+- PLAN-history: the landing's heading, its landed line, the points landed with their defaults, and every moved or rewritten line.
+- Review queue: item 693 to (a) on his "Option 2"; items 682, 683 and 701 landed by rung Z and open, with new "Needed by"; item 694 before run 2's launch; the planner's-update group now before run 2's amendment; items 37, 101 and 420; 63 open.
+- rungs.csv: the eleven rungs that run 1 landed.
+- The dispatch suite's design: the refusal order within one name, O3's `OTIMES` forms and V6's walk words.
+- The record-landing run's folder: the sort, the evidence, the writers' files and reports, the checks, the judge's files and diff.md.

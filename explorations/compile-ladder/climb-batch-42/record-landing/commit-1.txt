@@ -1,0 +1,13 @@
+Record: climb batch 42's run 1 landing: the pass on its entries, five merges and two splits, four POSITIONS lines by the fewest words, R-841 narrowed; P-197 held
+
+- F-521, with F-539, F-540 and F-554 merged in: every class at version 69, frames from a registry that loads no class, and the JVM's `static final` rule from version 53; the base's measurements and the probe's rounds go to the history.
+- F-483 with F-555 merged in, and F-549 with F-552 merged in: one home each for the grouping by `atOneParameter` and for the trait table's skip of an api's alias.
+- F-133 split: the one library's `case` with no comparison operator (R-480) moves to the new F-560.
+- F-406 split: the setter's call moves to F-553; F-377 and F-386 point there.
+- F-435: the claims and tests that the gather dropped are restored.
+- F-257, F-294, F-297, F-370 and F-433: made false by rungs W1, A and Z, brought in line.
+- F-547: the loader's kind refusal is a pointer to F-140; its four defaults are marked the curator's to decide; it builds P-151.
+- F-181, F-182, F-222, F-347, F-354, F-502, F-525, F-532, F-536, F-537 and F-556 to F-559: history, status, restatements and an undefined handle cut or made pointers; F-502's opening bounded to its one run.
+- P-151, P-199 and P-200: by the fewest words under the curator's rule of 2026-10-31, each decision unchanged; P-102: its pointer to a skill cut.
+- R-841: walk compares an exported api's type aliases; its home stated in words.
+- Held: P-197, whose opening names P-196; its two sentences made false by rung A stay.
