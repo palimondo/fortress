@@ -20,6 +20,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
@@ -929,9 +930,48 @@ public class NamingCzar {
     }
 
 
-    public static String mangleAwayFromOverload(String mname) {
-        mname += Naming.NON_OVERLOADED_TAG;
-        return mname;
+    /**
+     * The names that the dispatch methods and classes of one scope's overload sets take: a
+     * component's top level, or one trait, object or object expression.  Each is a name at an
+     * instance, as the overload set writes it: a method's name with its JVM descriptor
+     * (method), or the name of a generic function's class or of a generic method, which holds
+     * its instance.  The overload sets of a scope, and their subsets, add to one as they split
+     * (OverloadSet.takeNamesIn), and the code generator reads the same one for the scope.
+     */
+    public static final class OverloadNames {
+        private final Set<String> taken = new HashSet<String>();
+
+        /** A method's name at its instance: its name and its JVM descriptor. */
+        public static String method(String name, String desc) {
+            return name + desc;
+        }
+
+        public void take(String nameAtInstance) {
+            taken.add(nameAtInstance);
+        }
+
+        /**
+         * Whether a declaration's own method or class, whose name at its instance is
+         * nameAtInstance, carries the pawn (ownName): whether a dispatch method or class of
+         * the scope takes that name.
+         */
+        public boolean takes(String nameAtInstance) {
+            return taken.contains(nameAtInstance);
+        }
+    }
+
+    /**
+     * The name of a declaration's own method, or of the function from which a generic one's
+     * class is named: name, followed by the pawn, Naming.NON_OVERLOADED_TAG, where pawn holds,
+     * so that it stands apart from the dispatch method or class that takes name.  pawn is
+     * OverloadNames.takes of the scope at the declaration's name at its instance; or true
+     * where a declaration's own method takes the pawned name whatever the scope takes: an
+     * object's method body, whose plain name is then the dispatch method or a forwarder to
+     * the body, and the abstract method and the forwarders that a type writes under both
+     * names.
+     */
+    public static String ownName(String name, boolean pawn) {
+        return pawn ? name + Naming.NON_OVERLOADED_TAG : name;
     }
 
     /**

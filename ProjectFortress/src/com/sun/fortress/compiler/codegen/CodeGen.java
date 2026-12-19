@@ -262,13 +262,13 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * Name+sigs that have been "taken" by overloaded functions already emitted.
      * 
      */
-    private  Set<String> topLevelOverloadedNamesAndSigs;
+    private  NamingCzar.OverloadNames topLevelOverloadedNamesAndSigs;
     /**
      * Names+sigs that have been "taken" by overloaded methods already emitted.
      * This is separate because in the case of functional methods, both may be
      * relevant.
      */
-    private  Set<String> typeLevelOverloadedNamesAndSigs;
+    private  NamingCzar.OverloadNames typeLevelOverloadedNamesAndSigs;
 
     // lexEnv does not include the top level or object right now, just
     // args and local vars.  Object fields should have been translated
@@ -623,7 +623,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         this.topLevelOverloads =
             sizePartitionedOverloads(augmentedFunctions);
 
-        this.topLevelOverloadedNamesAndSigs = new HashSet<String>();
+        this.topLevelOverloadedNamesAndSigs = new NamingCzar.OverloadNames();
         this.lexEnv = new BATree<String,VarCodeGen>(StringHashComparer.V);
         this.env = env;
 
@@ -912,7 +912,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             String sig = genericMethodClosureFinderSig;
             arity = 3; // Magic number
             // TODO This could be bogus, but for now, let's try it.
-            String from_name = forward_to_non_overload ? NamingCzar.mangleAwayFromOverload(mname): mname;
+            String from_name = NamingCzar.ownName(mname, forward_to_non_overload);
             InstantiatingClassloader.forwardingMethod(cw, from_name, ACC_PUBLIC,
 						      0,   // ZERO is also a magic number
                     receiverClass, mname + Naming.GENERIC_METHOD_FINDER_SUFFIX_IN_TRAIT, INVOKESTATIC,
@@ -959,16 +959,16 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                  * elements, one JVM parameter each. */
                 arity = new SignatureParser(from_sig).getJVMArguments().size() + (narrowing ? 1 : 0);
             }
-            String from_name = forward_to_non_overload ? NamingCzar.mangleAwayFromOverload(mname): mname;
+            String from_name = NamingCzar.ownName(mname, forward_to_non_overload);
             /* The signature of the instance method: where not narrowing, from_sig is the
              * static body's, self first, whatever the position of self in the declaration. */
             String actual_from_sig =
                 Naming.removeNthSigParameter(from_sig, st instanceof DeclaredMethod || !narrowing ? 0 : selfIndex);
             boolean already_emitted_as_overload = typeLevelOverloadedNamesAndSigs != null &&
-                typeLevelOverloadedNamesAndSigs.contains(from_name+actual_from_sig+"" ) ;
+                typeLevelOverloadedNamesAndSigs.takes(NamingCzar.OverloadNames.method(from_name, actual_from_sig));
             
             if (already_emitted_as_overload) {
-                from_name = NamingCzar.mangleAwayFromOverload(from_name);
+                /* The type's dispatch method takes from_name at actual_from_sig: no forwarder. */
             }
             else if (narrowing && selfIndex == Naming.NO_SELF &&
                      takesTupleBoxed(fromParamType) && toParamType instanceof TupleType &&
@@ -3867,11 +3867,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                     Naming.NO_SELF, traitOrObjectName);
         
         String method_name = NamingCzar.genericMethodName(new FnNameInfo(x, trait_static_parameters, thisApi()), self_index, thisApi());
-        String table_name = Naming.cacheTableName(method_name);  //closure table uses the unmangled method name
-        if (typeLevelOverloadedNamesAndSigs.contains(method_name)) {
-            method_name  = NamingCzar.mangleAwayFromOverload(method_name);
-            table_name  = NamingCzar.mangleAwayFromOverload(table_name);
-        }
+        boolean overloaded = typeLevelOverloadedNamesAndSigs.takes(method_name);
+        String table_name = NamingCzar.ownName(Naming.cacheTableName(method_name), overloaded);  //closure table uses the unmangled method name
+        method_name = NamingCzar.ownName(method_name, overloaded);
         generateGenericMethodClosureFinder(method_name, table_name, template_class_name, selfType, savedInATrait);
         
         
@@ -4159,16 +4157,6 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
  * Don't forward in the default methods after all -- do all duplication
  * in the inherited trait default class spine and in the object.
  */
-        // IF NO OVERLOAD, EMIT FORWARDING METHOD from mname -> disambig_mname
-        // Test omitted for now.
-        // context -- trait defaultmethod.
-        // need a static type replacer?  See if we can skip it for now
-//        String disambiguated_mname = NamingCzar.mangleAwayFromOverload(mname);
-//        InstantiatingClassloader.forwardingMethod(cg.cw, mname, ACC_PUBLIC, 0,
-//                springBoardClass, disambiguated_mname, INVOKESTATIC,
-//                sig, sig, null, n, true, null);
-//        mname = disambiguated_mname;
-        
         cg.generateActualMethodCode(modifiers, mname, sig, params, selfIndex,
                                     true, body, returnType);
 
@@ -4221,8 +4209,6 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         // TODO different collision rules for top-level and for
         // methods. (choice of mname)
 
-        String schema = ""; // static params?
-        
         if (selfIndex != Naming.NO_SELF) {
             sig = Naming.removeNthSigParameter(sig, selfIndex);
             mname = Naming.fmDottedName(singleName(name), selfIndex);
@@ -4230,17 +4216,18 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         } else if (inAMethod ) { // savedInAnObject) {
             mname = singleName(name);
         } else {
-            mname = nonCollidingSingleName(name, sig,schema); 
+            mname = nonCollidingSingleName(name, sig); 
         }
 
         CodeGen cg = whereClauseBodyCodeGen(x);
         
         if (savedInAnObject) {
-            // TODO if no overload, also emit forwarding method, mutilate "mname"
-            String mangled_mname = NamingCzar.mangleAwayFromOverload(mname);
+            /* An object's method body takes its own name always: its plain name is the
+               type's dispatch method where one takes it, else a forwarder to the body. */
+            String mangled_mname = NamingCzar.ownName(mname, true);
 
             
-            if (! typeLevelOverloadedNamesAndSigs.contains(mname+sig+schema)) {
+            if (! typeLevelOverloadedNamesAndSigs.takes(NamingCzar.OverloadNames.method(mname, sig))) {
             /* The forwarder passes on each JVM parameter of sig: a method whose one
              * parameter is a tuple takes its elements, one JVM parameter each. */
             int jvm_params = new SignatureParser(sig).getJVMArguments().size();
@@ -4738,7 +4725,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             // function performing a generic dispatch.
             
             // TODO different collision rules for top-level and for methods.
-            String mname = nonCollidingSingleName(name, sig, "");
+            String mname = nonCollidingSingleName(name, sig);
 
             functionalForwardingMethod(cw, mname, sig, traitOrObjectName,
                     dottedName, selfIndex, params.size(), savedInATrait);
@@ -4854,7 +4841,10 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         // This is not quite general enough, yet -- need to be clear on
         // where the static parameters go in the generic-generic case.
         
-        
+        /* The class takes the declaration's own name where a dispatch class of the component
+           takes the plain one: else the two would clash on the class file's name. */
+        mname = NamingCzar.ownName(mname, topLevelOverloadedNamesAndSigs.takes(
+                Naming.genericFunctionPkgClass(packageAndClassName, mname, sparams_part, generic_arrow_type)));
         pair.PCN =
             Naming.genericFunctionPkgClass(packageAndClassName, mname,
                                                sparams_part, generic_arrow_type);
@@ -4862,18 +4852,6 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             Naming.genericFunctionPkgClass(packageAndClassName, mname,
                         Naming.makeTemplateSParams(sparams_part) , generic_arrow_type);
         
-        if (topLevelOverloadedNamesAndSigs.contains(pair.PCN) //KBN - think we mean typeLevelOverloadedNamesAndSigs when method (always?)
-                                                              //   Even those appear to be generated incorrectly right now though
-                // topLevelOverloadedNamesAndSigs.contains(pair.PCNOuter)
-                ) { // Clash on file name, else we create a bad class file.
-            mname = NamingCzar.mangleAwayFromOverload(mname);
-            pair.PCN =
-                Naming.genericFunctionPkgClass(packageAndClassName, mname,
-                                                   sparams_part, generic_arrow_type);
-            pair.PCNOuter =
-                Naming.genericFunctionPkgClass(packageAndClassName, mname,
-                            Naming.makeTemplateSParams(sparams_part) , generic_arrow_type);
-        }
         return pair;
     }
 
@@ -5246,12 +5224,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * @param sig The jvm signature for a method, e.g., (ILjava/lang/Object;)D
      * @return
      */
-    private String nonCollidingSingleName(IdOrOpOrAnonymousName name, String sig, String schema) {
+    private String nonCollidingSingleName(IdOrOpOrAnonymousName name, String sig) {
         String mname = singleName(name);
-        if (topLevelOverloadedNamesAndSigs.contains(mname+sig+schema)) {
-            mname = NamingCzar.mangleAwayFromOverload(mname);
-        }
-        return mname;
+        return NamingCzar.ownName(mname, topLevelOverloadedNamesAndSigs.takes(NamingCzar.OverloadNames.method(mname, sig)));
     }
 
     /**
@@ -6143,7 +6118,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                     returnType, component.getName());
 
             
-            String mname = nonCollidingSingleName(name, sig, "");
+            String mname = nonCollidingSingleName(name, sig);
 
             String invoked_class_name =
                 NamingCzar.jvmClassForToplevelTypeDecl(for_class_id,
@@ -6259,7 +6234,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                 // The name is disambiguated by the class in which it appears.
                 mname = InstantiatingClassloader.closureClassPrefix(PCN, cg.cw, PCN, sig, null, isf_list);
             } else {
-                mname = nonCollidingSingleName(x.getHeader().getName(), sig, "");
+                mname = nonCollidingSingleName(x.getHeader().getName(), sig);
             }
 
             CodeGenClassWriter cw = cg.cw;
@@ -8673,15 +8648,16 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         Pair<String, String> method_and_signature = resolveMethodAndSignature(x, arrow, theFunction);
         String mname = method_and_signature.first();
         String sig = method_and_signature.second();
-        if (!topLevelOverloadedNamesAndSigs.contains(mname + sig))
+        boolean overloaded = topLevelOverloadedNamesAndSigs.takes(NamingCzar.OverloadNames.method(mname, sig));
+        if (!overloaded)
             return false; // a call of one declaration, which no argument's type changes
         if (!all) {
-            partiallyAssumedCall(x, pkgClass, mname, sig, args);
+            partiallyAssumedCall(x, pkgClass, mname, NamingCzar.ownName(mname, overloaded), sig, args);
             return true;
         }
         /* Every argument's type is known: call the declaration that the checker resolved, not its dispatch. */
         addLineNumberInfo(x);
-        mv.visitMethodInsn(INVOKESTATIC, pkgClass, NamingCzar.mangleAwayFromOverload(mname), sig);
+        mv.visitMethodInsn(INVOKESTATIC, pkgClass, NamingCzar.ownName(mname, overloaded), sig);
         return true;
     }
 
@@ -8691,7 +8667,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     /*
      * A call of an overloaded function of this component with an assumption at
      * some of its arguments and not at the others, whose arguments are on the
-     * stack; mname and sig name the declaration that the checker resolved.  The
+     * stack; mname and sig name the declaration that the checker resolved, and
+     * ownMname its own method, apart from the dispatch method mname.  The
      * call reaches the declarations that take each assumed argument at its
      * assumed type and that the others' static types do not exclude, and it
      * chooses among them by the others' run-time types, as walk does
@@ -8701,8 +8678,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * refused where one of them is a functional method, whose arm calls it through
      * its receiver, which dispatches again on every argument's run-time type.
      */
-    private void partiallyAssumedCall(FunctionalRef x, String pkgClass, String mname, String sig,
-                                      List<Expr> args) {
+    private void partiallyAssumedCall(FunctionalRef x, String pkgClass, String mname, String ownMname,
+                                      String sig, List<Expr> args) {
         OverloadSet os = topLevelOverloadSet(mname, args.size());
         OverloadSet.TaggedFunctionName resolved = os == null ? null : os.memberWithSignature(sig);
         if (resolved == null) throw sayWhat(x, ASSUMPTION_PARTIAL_CALL);
@@ -8722,7 +8699,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         if (reached == null) throw sayWhat(x, ASSUMPTION_PARTIAL_GENERIC);
         addLineNumberInfo(x);
         if (reached.size() == 1) {
-            mv.visitMethodInsn(INVOKESTATIC, pkgClass, NamingCzar.mangleAwayFromOverload(mname), sig);
+            mv.visitMethodInsn(INVOKESTATIC, pkgClass, ownMname, sig);
         } else if (reached.equals(os.membersAtOrBelow(resolved))) {
             mv.visitMethodInsn(INVOKESTATIC, pkgClass, mname, sig);
         } else {
@@ -10544,7 +10521,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * Reference overloads are rewritten into _RewriteFnOverloadDecl nodes
      * and generated in the normal visits.
      */
-    public static Set<String> generateTopLevelOverloads(APIName api_name,
+    public static NamingCzar.OverloadNames generateTopLevelOverloads(APIName api_name,
             Map<IdOrOpOrAnonymousName,MultiMap<Integer, Functional>> size_partitioned_overloads,
             TypeAnalyzer ta,
             CodeGenClassWriter cw,
@@ -10552,7 +10529,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             OverloadSet.Factory overload_factory
             ) {
 
-        Set<String> overloaded_names_and_sigs = new HashSet<String>();
+        /* The scope's names, which each of its overload sets takes as it splits. */
+        NamingCzar.OverloadNames overloaded_names_and_sigs = new NamingCzar.OverloadNames();
 
         for (Map.Entry<IdOrOpOrAnonymousName, MultiMap<Integer, Functional>> entry1 :
                  size_partitioned_overloads.entrySet()) {
@@ -10567,6 +10545,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 
                 OverloadSet os = overload_factory.make(api_name, name,
                             ta, fs, i);
+                os.takeNamesIn(overloaded_names_and_sigs);
 
                 /*
                  * Temporarily, do not generate code for generic
@@ -10595,16 +10574,6 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                      * ????
                      */
                 }
-
-                for (Map.Entry<String, OverloadSet> o_entry : os.getOverloadSubsets().entrySet()) {
-                    String ss = o_entry.getKey();
-                    OverloadSet o_s = o_entry.getValue();
-                    // Need to add Schema to the end of ss for generic overloads.
-                    // System.err.println("Adding "+s+" : "+ss);
-                    overloaded_names_and_sigs.add(ss);
-                }
-                
-                overloaded_names_and_sigs.addAll(os.getOtherKeys());
 
            }
         }
@@ -10776,8 +10745,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                         singleName(name), selfIndex) : singleName(name); 
                 abstractMethod(desc, mname);
                 // provide both overloaded and single names in abstract decl.
-                mname = NamingCzar.mangleAwayFromOverload(mname);
-                abstractMethod(desc, mname);
+                abstractMethod(desc, NamingCzar.ownName(mname, true));
             }
         }
     }

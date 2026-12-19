@@ -135,7 +135,7 @@ public class FortressMethodAdapter extends ClassVisitor {
     private Map<IdOrOpOrAnonymousName,MultiMap<Integer, Functional>> sizePartitionedOverloads;
     private TypeAnalyzer ta;
     private CodeGenClassWriter cw;
-    private Set<String> overloadedNamesAndSigs;
+    private NamingCzar.OverloadNames overloadedNamesAndSigs;
 
     // Drop nest attributes (JDK 11+ NestHost/NestMembers): copying them
     // into the rewritten wrapper class would leave them pointing at nest
@@ -251,7 +251,7 @@ public class FortressMethodAdapter extends ClassVisitor {
                 OverloadSet.localFactory);
     }
 
-    private Set<String> getOverloadedNamesAndSigs() {
+    private NamingCzar.OverloadNames getOverloadedNamesAndSigs() {
         return overloadedNamesAndSigs;
     }
 

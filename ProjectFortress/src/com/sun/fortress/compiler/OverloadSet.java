@@ -87,7 +87,6 @@ import com.sun.fortress.scala_src.overloading.OverloadingOracle;
 import com.sun.fortress.scala_src.types.TypeAnalyzer;
 import com.sun.fortress.scala_src.types.TypeSchemaAnalyzer;
 import com.sun.fortress.scala_src.useful.STypesUtil;
-import com.sun.fortress.useful.BASet;
 import com.sun.fortress.useful.BATree;
 import com.sun.fortress.useful.CycleInRelation;
 import com.sun.fortress.useful.DefaultComparator;
@@ -294,8 +293,19 @@ abstract public class OverloadSet implements Comparable<OverloadSet> {
     private BATree<String, OverloadSet> overloadSubsets =
         new BATree<String, OverloadSet>(DefaultComparator.<String>normal());
 
-    protected BASet<String> otherOverloadKeys =
-        new BASet<String>(DefaultComparator.<String>normal());
+    /*
+     * The names that the dispatch methods and classes of this set's scope take, which every
+     * set of the scope and each of its subsets share (takeNamesIn), keyed as
+     * NamingCzar.OverloadNames keys them: each subset's name at its principal member's
+     * instance, and the template class names of generic ones (addExtraKeys).  An arm asks it
+     * whether its member's own method carries the pawn (NamingCzar.ownName).
+     */
+    protected NamingCzar.OverloadNames overloadNames = new NamingCzar.OverloadNames();
+
+    /** Makes this set, before it splits, take its names in scope, its scope's other sets' names. */
+    public void takeNamesIn(NamingCzar.OverloadNames scope) {
+        overloadNames = scope;
+    }
     
     /**
      * Used to answer subtype questions.
@@ -526,7 +536,8 @@ nameTemp + "\n" +
                         String overload_name = subset.compute_overload_name(f);
                             // I don't think this key is right for generics.
                         overloadSubsets.put(overload_name , subset);
-                        subset.addExtraKeys(f, otherOverloadKeys);
+                        overloadNames.take(overload_name);
+                        subset.addExtraKeys(f, overloadNames);
                     }
                 }
             }
@@ -546,7 +557,8 @@ nameTemp + "\n" +
         if (principalMember != null) {
             String overload_name = compute_overload_name(principalMember);
             overloadSubsets.put(overload_name, this);
-            addExtraKeys(principalMember, otherOverloadKeys);
+            overloadNames.take(overload_name);
+            addExtraKeys(principalMember, overloadNames);
         }
 
         /* Split set into dispatch tree. */
@@ -582,7 +594,7 @@ nameTemp + "\n" +
         return name.stringName()+jvmSignatureFor(f);
     }
     
-    private void addExtraKeys(TaggedFunctionName f, Set<String> s) {
+    private void addExtraKeys(TaggedFunctionName f, NamingCzar.OverloadNames s) {
         String filtered_name = chooseName(name.stringName(), NodeUtil.nameSuffixString(name));
         static_parameters = staticParametersOf(f.tagF);
         if (static_parameters != null) {
@@ -599,7 +611,7 @@ nameTemp + "\n" +
                         Naming.makeTemplateSParams(sparamsType),
                         // sparamsType,
                         genericSchema);
-            s.add(PCNOuter);
+            s.take(PCNOuter);
         } 
         
     }
@@ -1503,15 +1515,21 @@ nameTemp + "\n" +
         for (Param p : f.getParameters()) ps.add((Param) p.accept(atT));
         String sig = NamingCzar.jvmSignatureFor(ps,
                 NamingCzar.jvmTypeDesc(atT.replaceIn(f.getReturnType()), f.tagA, Flatten.Role.RESULT), f.tagA);
-        String owner = NamingCzar.javaPackageClassForApi(f.tagA);
-        String arrow = instanceArrowSchema(f);
-        String fname = functionName(f);
-        if (otherOverloadKeys.contains(Naming.genericFunctionPkgClass(owner, fname,
-                Naming.LEFT_OXFORD + Naming.RIGHT_OXFORD, arrow)))
-            fname = NamingCzar.mangleAwayFromOverload(fname);
-        String armClass = Naming.genericFunctionPkgClass(owner, fname,
-                NamingCzar.genericDecoration(templateStaticParams(), null, ifNone), arrow);
+        String armClass = Naming.genericFunctionPkgClass(NamingCzar.javaPackageClassForApi(f.tagA),
+                ownGenericFunctionName(f), NamingCzar.genericDecoration(templateStaticParams(), null, ifNone),
+                instanceArrowSchema(f));
         mv.visitMethodInsn(Opcodes.INVOKESTATIC, armClass, Naming.APPLIED_METHOD, sig);
+    }
+
+    /*
+     * The function name from which the class of the generic member f is named: its own,
+     * with the pawn where a dispatch of the scope takes its template class's name.
+     */
+    private String ownGenericFunctionName(TaggedFunctionName f) {
+        String fname = functionName(f);
+        return NamingCzar.ownName(fname, overloadNames.takes(Naming.genericFunctionPkgClass(
+                NamingCzar.javaPackageClassForApi(f.tagA), fname,
+                Naming.LEFT_OXFORD + Naming.RIGHT_OXFORD, instanceArrowSchema(f))));
     }
 
     public void generateCall(MethodVisitor mv, int firstArgIndex, int one_if_method_closure) {
@@ -1891,17 +1909,8 @@ nameTemp + "\n" +
                 
                 //load template class name
                 String arrow = this.instanceArrowSchema(f); //NamingCzar.makeArrowDescriptor(f.getParameters(), f.getReturnType(),f.tagA);
-                String functionName = this.functionName(f);
-                
-                
                 String templateClass = Naming.genericFunctionPkgClass(
-                        NamingCzar.javaPackageClassForApi(f.tagA), functionName, Naming.LEFT_OXFORD + Naming.RIGHT_OXFORD, arrow);
-                
-                if (otherOverloadKeys.contains(templateClass)) {
-                    templateClass = Naming.genericFunctionPkgClass(
-                            NamingCzar.javaPackageClassForApi(f.tagA), NamingCzar.mangleAwayFromOverload(functionName), Naming.LEFT_OXFORD + Naming.RIGHT_OXFORD, arrow);
-                    //templateClass = NamingCzar.mangleAwayFromOverload(templateClass);
-                }
+                        NamingCzar.javaPackageClassForApi(f.tagA), ownGenericFunctionName(f), Naming.LEFT_OXFORD + Naming.RIGHT_OXFORD, arrow);
                 
                 mv.visitLdcInsn(templateClass);
                 
@@ -2450,9 +2459,6 @@ nameTemp + "\n" +
         return overloadSubsets;
     }
     
-    public Set<String> getOtherKeys() {
-        return otherOverloadKeys;
-    }
 
     /** The member of this set whose JVM signature is sig, or null where none is. */
     public TaggedFunctionName memberWithSignature(String sig) {
@@ -2670,7 +2676,7 @@ nameTemp + "\n" +
         protected OverloadSet makeSubset(Set<TaggedFunctionName> childLSTSF, TaggedFunctionName _principalMember, OverloadSet parent) {
             OverloadSet subset = new ForTraitOrObject(ifNone, name, ta, childLSTSF, parent, paramCount, true, selfIndex, cnb, invokeOpcode, cg);
             subset.principalMember = _principalMember;
-            subset.otherOverloadKeys = parent.otherOverloadKeys;
+            subset.overloadNames = parent.overloadNames;
             return subset;
         }
 
@@ -2727,12 +2733,7 @@ nameTemp + "\n" +
             //String ownerName = NamingCzar.apiAndMethodToMethodOwner(f.tagA, f.tagF);
             String mname = NodeUtil.nameSuffixString(name);
             // NamingCzar.apiAndMethodToMethod(f.tagA, f.tagF);
-
-            // this ought to work better here.
-            // Why is this not "mname" instead of name.stringName?
-            if (getOverloadSubsets().containsKey(mname+sig)) {
-                mname = NamingCzar.mangleAwayFromOverload(mname);
-            }
+            mname = NamingCzar.ownName(mname, overloadNames.takes(NamingCzar.OverloadNames.method(mname, sig)));
             
             if (sargs != null) {
                  genericArrowType =
@@ -2813,7 +2814,7 @@ nameTemp + "\n" +
                 String selfType = in_a_trait ? cg.traitOrObjectName +  NamingCzar.springBoard : cg.traitOrObjectName;
                 String method_name = NamingCzar.genericMethodName(fnni, selfIndex, cg.thisApi());
                 String table_name = Naming.cacheTableName(method_name); //closure table uses unmangled generic method name
-                otherOverloadKeys.add(method_name);
+                overloadNames.take(method_name);
                 
                 String template_class_name = cg.generateGenericFunctionClass(fnni_closure, gmbm, gfid, selfIndex, cg.traitOrObjectName);
                 
@@ -3031,23 +3032,19 @@ nameTemp + "\n" +
                     InstantiatingClassloader.generalizedCastTo(mv,
                             NamingCzar.jvmTypeDesc(f.getReturnType(), f.tagA, Flatten.Role.CAST_TARGET));
             } else if (sargs != null) {
-                String trial_owner_name = closureClassNameForGenericOverloadArm(f, sargs,
-                        ownerName, mname);
-                if (getOverloadSubsets().containsKey(trial_owner_name)) {
-                    trial_owner_name = closureClassNameForGenericOverloadArm(f, sargs,
-                            ownerName, NamingCzar.mangleAwayFromOverload(mname));
-                }
-                mname = Naming.APPLIED_METHOD;
-                mv.visitMethodInsn(Opcodes.INVOKESTATIC, trial_owner_name, mname, sig);
+                String armName = NamingCzar.ownName(mname, overloadNames.takes(
+                        closureClassNameForGenericOverloadArm(f, sargs, ownerName, mname)));
+                mv.visitMethodInsn(Opcodes.INVOKESTATIC,
+                        closureClassNameForGenericOverloadArm(f, sargs, ownerName, armName),
+                        Naming.APPLIED_METHOD, sig);
             } else {
                 /* A component's own overload set takes the member's name at the member's
                    signature for its dispatch method, so the arm calls the member's body,
                    renamed.  A caller's overload method (callTargets set) is written under
                    a name of its own, and each arm calls the member's plain method: its
                    component's dispatch method there, or its one body. */
-                if (callTargets == null && getOverloadSubsets().containsKey(name.stringName()+sig)) {
-                    mname = NamingCzar.mangleAwayFromOverload(mname);
-                }
+                mname = NamingCzar.ownName(mname, callTargets == null &&
+                        overloadNames.takes(NamingCzar.OverloadNames.method(name.stringName(), sig)));
                 mv.visitMethodInsn(Opcodes.INVOKESTATIC, ownerName, mname, sig);
                 
             }
@@ -3091,7 +3088,7 @@ nameTemp + "\n" +
 		protected OverloadSet makeSubset(Set<TaggedFunctionName> childLSTSF, TaggedFunctionName _principalMember, OverloadSet parent) {
             AmongApis subset = new AmongApis(ifNone, name, ta, new OverloadingOracle(ta), childLSTSF, parent, paramCount);
             subset.principalMember = _principalMember;
-            subset.otherOverloadKeys = parent.otherOverloadKeys;
+            subset.overloadNames = parent.overloadNames;
             if (parent instanceof AmongApis)
                 subset.callTargets = ((AmongApis) parent).callTargets;
             return subset;
