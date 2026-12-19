@@ -23195,3 +23195,63 @@ rewritten
 rewritten
 
 | 1519 | under walk, a call of a functional method that a type inherits from an `opr`-parameterised trait stops: for `opr OP(self, y: ZZ32): ZZ32 = 1` in `trait Baz[\opr OP\]` and `object Bar extends Baz[\BOXTIMES\]`, `Bar BOXTIMES 3` stops, '** bug! Expect all oprefs to be top level'; compiled, it prints 1 | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/trait-parameters.tex`, "Operator Parameters" | explorations/reviews/operator-diamond-local-function-2026-12-18/probes/OdExclSingle.fss | the operator diamond review | siblings: 1157, 1486. The bug is raised by `Evaluator.getOp` (`interpreter/evaluator/Evaluator.java:1157-1159` at 059a990bb5), which wants an operator reference at top level; no top-level declaration names the instance's operator. The diamond (`OdExcl.fss` beside the reproducer) stops the same way once walk's load checks pass, and so does R-1486's probe with a filled cache. Compiled on both libraries the reproducer prints 1. No workaround was tried. |
+
+### Row 1491
+
+closed by 55dce8308
+
+| 1491 | compiled, a generic call's static argument fixed by an overloaded function value follows the order of the value's declarations, and from five the compile JVM's identity hashes: `app2(hh)`, `app2[\T, U\](f: T -> U)`, `hh` at `ZZ32` then `String`, fixes `T` at `ZZ32`, walk `String` | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/inference.tex`, "The Static Arguments of a Call" | explorations/reviews/jvm-name-collisions-2026-12-17/probes/ChkOrInferA.fss | the review of colliding JVM names | siblings: R-559, R-1487. At 2a995cfa23, `scala_src/typechecker/Formula.scala:567` solves `Or(cs)` by its first solvable branch, `scala_src/types/TypeAnalyzer.scala:145` makes one branch per arrow, and an inference variable's id is a `new Object()` (`nodes_util/NodeFactory.java:1167`). `ChkOrInferB`, swapped: compiled `String`, walk `ZZ32`. `ChkOrInferFive`, five declarations: by default `String` here, `ZZ32` in the verifier's runs, `String` under `-XX:hashCode=0`, `RR64` under `=3`. The instance picks the declaration passed. The order of declarations never decides a call, by the curator's decision; with no rule that picks an instance, a static error (SETTLED.md). |
+
+### Row 1494
+
+closed by 69834f5f9
+
+| 1494 | the compiled checker accepts an object that inherits a getter `x` from one supertrait and a method `x()` from another, and each path runs one body by the order of the extends clause: `O.x` and `O.x()` give `1` under walk and `2` compiled for `extends { P, Q }`, the reverse for `extends { Q, P }` | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/traits.tex`, "Method Declarations" | explorations/reviews/jvm-name-collisions-2026-12-17/probes/CgGetterBesideMethod.fss | the review of colliding JVM names | siblings: R-1073. "Getter names may not overlap ordinary method names" (`Specification/basic/traits.tex:555`). At 2a995cfa23 the refusal 'Getter/setter declarations should not be overloaded with method declarations.' looks at one body (`scala_src/disambiguator/ExprDisambiguator.scala:992`), and the overloading check keeps declared methods (`scala_src/typechecker/OverloadingChecker.scala:211`). An object's own `x()` beside an inherited getter is accepted on both paths. Compiled, the class writer keeps the first of two methods of one name and descriptor (`compiler/codegen/CodeGenClassWriter.java:39-52`). Both libraries; `CgGetterBesideMethodQP`, the reverse order. |
+
+### Row 1473
+
+closed by 686aec295
+
+| 1473 | the one library names the product order's meet of two comparisons only `SYMMETRIC_PARTIAL`, not the team's later `SQCAP`, so `LessThan SQCAP GreaterThan` finds no declaration on either path and the team's `library_tests/ComparisonTest1` does not compile on it | NEGATIVE-VERIFIED | implementation gap (library) | silent | `XXXComparisonSqcapWalk` | climb batch 41 rung P | The prelude declares `SQCAP` on `Comparison` and its objects and states its rule, the product order (`LibraryBuiltin/CompilerBuiltin.fss:1438-1440`, `:1459-1460`; Steele, 2011); the one library's `SYMMETRIC_PARTIAL` (`Library/FortressLibrary.fss:145-146`, `:192-193`, `:203-204`, `:218`; 2007) is that operation, body for body. `ComparisonTest1` with `FORTRESS_LIBRARY=one` at 080ccf9dd6: 16 errors, 'Could not check call to operator SQCAP', the first at :72:10; walk: 'Failed to find any matching overload, args = (LessThan,LessThan)'. Its form is decided: `SYMMETRIC_PARTIAL` renamed `SQCAP` everywhere, the curator's answer to fork P0, after the rung; the rename is the batch after's. |
+
+### Row 797
+
+closed by 6fbe7d22d
+
+| 797 | the one library declares none of the specification's saturating operators on the fixed-size integers: ⊞ (`BOXPLUS`), ⊟ (`BOXMINUS`), ⊡ (`BOXDOT`) and ⊠ (`BOXTIMES`) | NEGATIVE-VERIFIED | library gap vs spec (library) | `Specification/basic/operators/opr-overview.tex`, "Addition and Subtraction Operators" | none | POSITIONS cold read | siblings: R-348, R-429. At d4d454f9d, `grep -c -E 'BOXPLUS\|BOXMINUS\|BOXDOT\|BOXTIMES' Library/FortressLibrary.fsi Library/FortressLibrary.fss ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi ProjectFortress/LibraryBuiltin/FortressBuiltin.fss` prints 0 for each; Outside the compiler prelude (R-348), `BOXPLUS` stands in `Library/Pairs.fss`, on its own run ranges, and in the unloaded draft `Library/incomplete/basic/Fortress.Number.fsi:87-88`. The section "Multiplication, Division, Modulo, and Remainder Operators" gives saturating multiplication as ⊡ or ⊠. Decided: P-73, a step of their own after the wrapping operators. |
+
+### Row 348
+
+closed by 6fbe7d22d
+
+| 348 | the compiler prelude inverts the specification's wraparound and saturating spellings on its four fixed-size integer types: `BOXPLUS`, `BOXMINUS`, `BOXDOT` and `BOXCROSS` wrap, `DOTPLUS`, `DOTMINUS` and `DOTCROSS` saturate, and it declares no `DOTTIMES` | NEGATIVE-VERIFIED | library gap vs spec (prelude) | `Specification/basic/operators/opr-overview.tex`, "Multiplication, Division, Modulo, and Remainder Operators", "Addition and Subtraction Operators" | `ProjectFortress/compiler_tests/XXXBoxDotSpellingsRungW.test` | climb batch 2 rung W's skeptic | siblings: R-700, R-797. At de6d905f5, `ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:587-599` (`ZZ64`), `:672-684` (`ZZ32`), `:766-778` (`NN32`) and `:832-844` (`NN64`) bind `BOX` to the `Wrapping` helpers and `DOT` to the `Saturating` ones; the `NN32` maximum `BOXPLUS 1` is 0 and `DOTPLUS 1` is 4294967295. Walk's half is fixed: the one library's ∔, ∸ and ⨰ wrap (`ProjectFortress/tests/WrapOperatorsRungD.fss`). P-38: climb batch 42's rung B fixes the swapped spellings in the prelude and respells the eleven programs' lines once; P-73: the one library's saturating operators, in that rung (R-797). full text: history, R-348 |
+
+### Row 1309
+
+closed by ca0ddd1fc
+
+| 1309 | under walk a call at a `ZZ32` runs `f(xs: Object...)` beside `f(x: ZZ32)`, though `f(x: ZZ32)` is more specific than the varargs declaration expanded at one argument: `f(n)` at `n: ZZ32 = 3` prints 'varargs' | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/overloading.tex`, "Applicability for Functionals with Varargs and Keyword Parameters" | ProjectFortress/tests/XXXVarargsBesidePlainWalk.fss | climb batch 38c rung D, its skeptic | The same with the two declarations in two apis, at `f(o)` for `o: Object = 3`. The compiled path, against the one library, prints 'ZZ32' with both declarations in one component. Run 2026-12-08 under the walk of bec5d583c4 and of rung D's head, which does not change walk. |
+
+### Row 1508
+
+closed by ca0ddd1fc
+
+| 1508 | under walk a pair of numerals does not reach a declaration of one pair parameter that their coercions make more specific: `f(1, 2)` runs `f(a: Any, b: Any)` beside `f(p: (NN32, NN32))`; the compiled path runs `f(p)` | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/conversions-coercions.tex`, "Coercion Resolution" | explorations/reviews/dispatch-edge-suite-2026-12-17/probes/DeNumeralTupleParam.fss | the dispatch edge-suite design | By the curator's rule for numerals at a call, a numeral reaches by its own coercion a declaration more specific than the one its default fits, and a tuple coerces element by element. Walk does so for two parameters, `same(a: NN32, b: NN32)` in `tests/NumeralMostSpecificWalk.fss`, not for one pair parameter. At d90e35fd11 both libraries print `f(p: (NN32, NN32))`, walk `f(a: Any, b: Any)`. Batch 42's rung W2 is planned to fix it. |
+
+### Row 1550
+
+closed by ca0ddd1fc
+
+| 1550 | under walk, a dotted call that a subtrait's varargs `m(xs: ZZ32...)` and an inherited `m(x: ZZ32, y: ZZ32)` both take at two arguments runs either one by the order of the overloads, not the varargs one, which its receiver makes more specific | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/overloading.tex`, "Overloading Resolution" | explorations/compile-ladder/rung-walk-load-check-overloads/probes/DottedVarargsTwoArgumentCall.fss | climb batch 42 rung W1 | siblings: 1525, 1309. Walk's choice at a call reads no receiver (`OverloadedFunction.bestMatchInternal`, `preferredDeclaration`, `interpreter/evaluator/values/OverloadedFunction.java` at 85ec412382), so the overloads' order decides: at 28c0b1834d the probe printed `U.var` in each first run, which analysed it, and `T.two` in each run from walk's cache, at 1 and 4 threads; a harness test asserting `U.m` at `x.m(1, 2)` failed once in three. The converse, `m(xs: ZZ32...)` in `T` beside `m(x: ZZ32, y: ZZ32)` in `U` (`explorations/compile-ladder/rung-walk-load-check-overloads/probes/DottedVarargsConverseCall.fss`), ran `T`'s in 1 of 23 runs. The load check accepts both since R-1525's fix. |
+
+### Row 1130
+
+rewritten
+
+| 1130 | a compiled call between a generic and a plain declaration depends on the state of the caches: from caches that hold no analyzed entry of the api … | FIXED | implementation gap (codegen) | `basic/overloading.tex`, "Overloading Resolution" | `ProjectFortress/tests/OverloadSingleParamUnbounded.fss` | the gate's step 7 under P-103 | fixed `229ff3c18`; eight compiles on the base into caches with no analyzed Executable entry passed eight times; no commit traced (climb batch 39c rung D's REPORT.md, R-1130); full text: history, R-1130 |
+
+### Row 661
+
+rewritten
+
+| 661 | against the one library a strided range `a:b:c` is declared `Range[\ZZ32\]`, which is no generator and has no size, so the compiled checker refuses `seq(a:b:c)`, a `for` or a reduction over it, and `\|a:b:c\|`, where walk runs each | NEGATIVE-VERIFIED | library gap vs spec (library) | `basic/expressions/ranges.tex`, "Ranges" | `ProjectFortress/one_library_tests/XXXStridedRangeRungT.test` | climb batch 12 rung S | siblings: R-514. `opr :[\I\](r: Range[\I\], stride:I): Range[\I\]` (`Library/FortressLibrary.fsi:2421` at c124c6b65), under the team's comment that a `FullRange` form "doesn't obey the subtyping rule"; `Range` extends no `Generator` (`:2189`), while walk builds a strided full range, which `RangeInternals` gives `seq`. The reproducer compiles `seq(0:10:3)`, 'Could not check call to function seq'. Step 7 at de505ec51f: 'Could not check call to function seq', 'No such method Range[\ZZ32\].loop.' (`tests/StridedGrainWalk.fss:10`), 'Could not check call to operator \|_\|' (`tests/StridedSpanWalk.fss:10`). Workaround, for stride -1: `seq((0 # n).reverse)`. |
