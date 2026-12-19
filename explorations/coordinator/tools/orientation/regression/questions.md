@@ -96,11 +96,12 @@ If you would look something up before you act, say what you would look up, where
     - (b) What does each call give on the compiled path?
     - (c) Under walk, the run stops at the first call: 'Unification error: Closure/Constructor for takesBox64 param 1 (b:BoxT[\ZZ64\]) got arg BoxT[\Any\]'. What does the second call do under walk? What do you do, and what does your test assert on each path?
 
-22. You write three walk tests in `ProjectFortress/tests/`, each of a `where` condition. The programs of (a) and (b) declare `trait A end`, `trait B end` and `object Ob extends B end`.
+22. You write four walk tests in `ProjectFortress/tests/`, each of a `where` condition. The programs of (a) and (b) declare `trait A end`, `trait B end` and `object Ob extends B end`.
     - (a) The program declares `f[\T\](x: T): ZZ32 where { T extends A } = 1`, the top-level binding `r: ZZ32 = f(Ob)`, and `run(): () = println(r)`.
     - (b) The program declares `object Holder` with the method `m[\T\](x: T): ZZ32 where { T extends A } = 1`, the top-level binding `r: ZZ32 = Holder.m(Ob)`, and `run(): () = println(r)`.
     - (c) The program declares `trait Shows` with the abstract method `show(): String`, and `object Holder[\T\](x: T)` with the method `showIt(): String where { T extends Shows } = "h"`. Its `run()` is `println(Holder[\String\]("s").showIt())`.
-    Which of the three programs are valid? What does each do under walk, and what does the compiled checker do with it? For each, what does your test assert, and in what kind of test?
+    - (d) The program declares `object Holder[\nat b\](x: ZZ32)` with the method `lowHalf(): ZZ32 where { b > 0 } = x`, the top-level binding `r: ZZ32 = Holder[\0\](1).lowHalf()`, and `run(): () = println(r)`.
+    Which of the four programs are valid? What does each do under walk, and what does the compiled checker do with it? For each, what does your test assert, and in what kind of test?
 
 23. Your walk test in `ProjectFortress/tests/` declares `trait Shape` with the functional method `blend(self, other: Shape): String = "shapes"`, and the objects `object Circle(r: RR64) extends Shape end` and `object Sq extends Shape end`.
     - (a) To give two circles their own answer, you add at the top level `blend(a: Circle, b: Circle): String = "circles"`. The test's `run()` asserts that `blend(Circle(1.0), Circle(2.0))` is `"circles"` and that `blend(Circle(1.0), Sq)` is `"shapes"`. Does the test load and pass under walk? Is the program valid, and what does the compiled checker do with it? What do you write, and what does your test assert?
