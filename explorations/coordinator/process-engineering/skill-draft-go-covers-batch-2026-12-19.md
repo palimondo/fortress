@@ -29,7 +29,7 @@ Proposed:
 
 > : Curator's approval to start a named piece of work. A go for a batch covers every run that its batch record sets, also when a run's rungs change between runs. A bare go, "go" with nothing named, starts the background work that you proposed, never a batch. A standing go covers a named series of work, and stands in this skill.
 
-## 3. `SKILL.md`, "The curator's role and decisions", the principle candidates
+## 3. `SKILL.md`, "The record: what goes where", the principle candidates
 
 Current, the sentences on the launch:
 
