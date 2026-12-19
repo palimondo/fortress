@@ -10,7 +10,7 @@
 : Harness's report on a test that JUnit counts as failed.
 
 **`XXX` test**
-: Gated expected failure. It asserts the answer that the specification gives, and fails today. The harness reports it green while it fails, and red when the defect is fixed.
+: Gated expected failure. It asserts the answer that the specification gives, and fails today. The harness reports it green while it fails, and red when the defect is fixed. Some `XXX` tests hold a correct refusal instead, as `compiler_tests/XXXNatRangeChecker` does: they are green while their program is refused, and red if the refusal is lost.
 
 ## A test program
 
@@ -48,14 +48,14 @@ Interpreter (walk): write `ProjectFortress/tests/Name.fss`, whose component is `
 - It is green if it throws no exception, exits 0, and neither its standard output nor its standard error contains `fail` or `FAIL`. A longer word counts too: `failure` fails the test. Only a file whose name contains `QuickCheckTest` is exempt.
 - An api that it imports, and a helper component, go in `ProjectFortress/test_library/`. In `tests/`, a helper would run as a test.
 - The harness skips files whose names end in `Syntax.fss`, `DynamicSemantics.fss` or `Satisfiability.fss`, or contain `GenomeUtil`.
-- For a refusal at load, put `Name.test` beside `tests/Name.fss`, with `load_exception_contains=<message>`. A plain test is green if walk refuses the program at load as named. A failure while the top-level variables are initialised, or a static error of the parse or of a later phase before the run, such as the disambiguator's, counts as a refusal. The library's `fail` prints `FAIL:`, so a plain test in which it runs is red. Assert such a failure as a refusal at load: raise it in a top-level variable's initialiser, not in a `do` block, with `load_exception_contains=FailCalled`, as `tests/TrivialOpenRangeEveryStop.test` does. Walk stops at the first declared name whose overloads break a rule. Within one name, it stops at the pair that its own order finds first. In a program with several refused pairs, give each pair a name of its own. In `load_exception_contains`, match the message for the pair whose name is declared first in the source text. An `XXX` test here records a refusal that walk misses: it is green while the program loads and runs clean, and red once walk refuses it.
+- For a refusal at load, put `Name.test` beside `tests/Name.fss`, with `load_exception_contains=<message>`. A plain test is green if walk refuses the program at load as named. A failure while the top-level variables are initialised, or a static error of the parse or of a later phase before the run, such as the disambiguator's, counts as a refusal. The library's `fail` prints `FAIL:`, so a plain test in which it runs is red. Assert such a failure as a refusal at load: raise it in a top-level variable's initialiser, not in a `do` block, with `load_exception_contains=FailCalled`, as `tests/TrivialOpenRangeEveryStop.test` does. Walk stops at the first declared name whose overloads break a rule. Within one name, it stops at the pair that its own order finds first. In a program with several refused pairs, give each pair a name of its own. In `load_exception_contains`, match the message for the pair whose name is declared first in the source text. If step 7 of the gate also compiles the program (`gate.md`), the key must match the checker's message too. Then use `load_exception_matches` with both messages, as `tests/ReturnRuleTupleInstanceRefused.test` does. If the checker's message breaks a line, write `\\s+` between those words. An `XXX` test here records a refusal that walk misses: it is green while the program loads and runs clean, and red once walk refuses it.
 
 Compiled: write `Name.fss` and `Name.test` in the compiled test folder that holds tests of its kind:
 
 - `library_tests/`: the compiler's library. A test of the interpreter's library is an interpreter test (above).
 - `parser_tests/`: the parser.
 - `compiler_tests/`: the rest, beside the team's numbered `CompiledN` tests.
-- `one_library_tests/`: a test whose program compiles against the one library: a test of a binding of the one library, or of a defect that only that library shows. Its tests compile with `FORTRESS_LIBRARY=one`, and `ant testOneLibrary` and `testFast` run them. A plain run test there runs against the one library's jars, as `OneLibraryRunHello.test` does. `compiler.md`, "What the compiled path cannot compile yet", lists what it cannot run, and `tests-running.md`, "Compiled tests", says how to run it.
+- `one_library_tests/`: a test whose program compiles against the one library: a test of a binding of the one library, or of a defect that only that library shows. Its tests compile with `FORTRESS_LIBRARY=one`, and `ant testOneLibrary` and `testFast` run them. A plain run test there runs against the one library's jars, as `OneLibraryRunHello.test` does. The folder also holds the team's compiled tests moved there, such as `Compiled10`, which run only on the one library. An `XXX` test there can name a program of another folder, as `tests=../tests/X`. It compiles or links that program, but cannot run it. `compiler.md`, "What the compiled path cannot compile yet", lists what it cannot run, and `tests-running.md`, "Compiled tests", says how to run it.
 - `other_compiler_tests/`: the team's compiled tests that do not fit the `CompiledN` series. Put no new test there.
 
 The `.test` files are the whole list of tests: a `.fss` that no `.test` file names never runs. A `.test` file is a Java property file, so write every backslash of a value twice: `has 4 errors\\.` reads as `has 4 errors\.`, and `BoxT[\\Any\\]` as `BoxT[\Any\]`. A `matches` check takes a regular expression. It names the commands to run and the checks on their output, as lit's RUN and CHECK lines do:
@@ -120,7 +120,7 @@ In a compiled test folder, name the component `XXXName`, in its file `XXXName.fs
   - `NameLink.test`, a plain name, with `tests=XXXName` and `link`. It is red if the link reports static errors, but green on an exception.
   - `XXXName.test`, with `tests=XXXName` and `run`, and no `link`. Its run uses the plain file's link, so run the two files in one call of `junit.sh` or `fortress junit`, the plain one first.
   - The program prints `REACHED` in `run()` before the part that fails. The `XXX` file checks it with `run_out_contains=REACHED`, or with `run_out_does_not_contain=REACHED` if the run dies before `run()` prints. Never use `run_out_contains=PASS`.
-  - Example: `compiler_tests/XXXBoxDotSpellingsRungW.test` and `BoxDotSpellingsRungWLink.test`.
+  - Example: `compiler_tests/XXXImportedTupleVariableCompiled.test` and `ImportedTupleVariableCompiledLink.test`.
 
 Show the first `XXX` test that your change adds, and only the first, working through the harness (`harness-one.sh`, `junit.sh` or `fortress junit`), from its place in a gated test folder. Run it twice:
 

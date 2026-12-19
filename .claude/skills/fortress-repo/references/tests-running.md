@@ -11,13 +11,13 @@
 
 ## The two suites
 
-`ant testFast` runs its tests in five tracks, four at once, in about 11 minutes:
+`ant testFast` runs its tests in five tracks, four at once, in about 13 to 19 minutes:
 
-- compiler: `CompilerJUTest` over `ProjectFortress/compiler_tests/` and `parser_tests/`. It is the longest track, so it sets the total time.
+- compiler: `CompilerJUTest` over `ProjectFortress/compiler_tests/` and `parser_tests/`.
 - library: `LibraryJUTest` over `library_tests/`.
 - othercompiler: `OtherCompilerJUTest` over `other_compiler_tests/`.
 - misc: the unit `*JUTest` classes, except `OneLibraryJUTest`.
-- onelibrary: `OneLibraryJUTest` over `one_library_tests/`, with `FORTRESS_LIBRARY=one`. It starts when another track ends.
+- onelibrary: `OneLibraryJUTest` over `one_library_tests/`, with `FORTRESS_LIBRARY=one`. It starts when another track ends. It is the longest track, so it sets the total time.
 
 `ant testSystem` runs `SystemJUTest` over `ProjectFortress/tests/`, the interpreter's test folder. It runs its tests in four shards, in a few minutes.
 

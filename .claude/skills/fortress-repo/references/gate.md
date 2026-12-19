@@ -1,6 +1,6 @@
 # The gate
 
-The gate runs the seven steps below on one tree, in about 30 minutes. It is green if every step passes, and red if one fails. If a step fails, run the rest, so that the summary holds every step's result.
+The gate runs the seven steps below on one tree, in about an hour. It is green if every step passes, and red if one fails. If a step fails, run the rest, so that the summary holds every step's result.
 
 ## What it writes
 
@@ -69,9 +69,9 @@ The gate is red on any FAIL, NO-PASS, COMPILE-FAILED or TIMEOUT-TWICE.
 
 Step 7 runs, on the compiled path, the programs of the interpreter's suite (`ProjectFortress/tests/`) that pass there. Its list, `explorations/compile-ladder/gate/suite-compiled.tsv`, names them; `explorations/coordinator/tools/suite-compiled/README.md` gives its form. A program passes by its own checks, as the harness judges a test without the `XXX` prefix (`tests-writing.md`, "Where a test goes, and how it passes").
 
-The step also tries, under both libraries, each program of `ProjectFortress/tests/` that changed since the base and that the list does not hold. A tried program that passes joins the list; one that fails is only counted. A listed program leaves the list if its file is gone, or if it fails and your brief declares that it leaves.
+The step also tries, under both libraries, each program of `ProjectFortress/tests/` whose `.fss` file changed since the base and that the list does not hold. A tried program that passes joins the list; one that fails is only counted. A listed program leaves the list if its file is gone, or if it fails and your brief declares that it leaves.
 
-Run it from the tree's root, in the background, with its log in `tmp/gate/suite-compiled.txt` (`session.md`, "Long commands"). It takes about 8 minutes. `<base>` is your base. After the four arguments, name each program that your brief declares leaving the list:
+Run it from the tree's root, in the background, with its log in `tmp/gate/suite-compiled.txt` (`session.md`, "Long commands"). It takes about 30 to 40 minutes. `<base>` is your base. After the four arguments, name each program that your brief declares leaving the list:
 
     explorations/coordinator/tools/suite-compiled/run.sh explorations/compile-ladder/gate/suite-compiled.tsv \
         <base> tmp/gate/suite-compiled tmp/gate/suite-out [tests/X.fss ...]

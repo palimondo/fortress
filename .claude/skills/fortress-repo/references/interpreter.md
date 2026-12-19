@@ -22,7 +22,7 @@ Walk infers a dotted generic method's static arguments from the arguments' run-t
 Walk chooses among overloads in two ways:
 
 - If they apply without coercion, and one declared domain lies strictly inside the other, it compares the declared domains.
-- Otherwise, it compares each declaration's instance at the call. Where the overloads apply only with coercion, it also takes a declaration whose declared domain lies strictly inside a generic declaration's as the more specific.
+- Otherwise, it compares each declaration's instance at the call. It reads a varargs parameter expanded to the call's arguments, and one tuple parameter as its elements. It compares two dotted methods without static parameters of their own with their receivers. Where the overloads apply only with coercion, it also takes a declaration whose declared domain lies strictly inside a generic declaration's as the more specific.
 
 A generic function passed as a value takes its instance from the arrow type that receives it: a parameter, a local or top-level variable declared with the type, or an assignment. So `app(half, v)` runs for `half[\nat n\](x: Vector[\RR64,n\]): Vector[\RR64,n\]` and `app(f: Vector[\RR64,3\] -> Vector[\RR64,3\], v: Vector[\RR64,3\])`. Where no arrow type receives it, or the arrow type leaves a static parameter open, the value stays generic. Walk then infers the static arguments at each application. The checker refuses such a program, so do not rely on this in a program for both paths (ledger R-1021). Walk departs from this in three cases:
 
@@ -57,7 +57,12 @@ Both paths run the same desugaring phases. Inside them, switches in `Shell.java`
 
 Walk evaluates those nodes itself, in `interpreter/evaluator/Evaluator.java` (`forChainExpr`, `forAssignment`, `forCaseExpr`, `forTypecase`, `forAsExpr`). It converts by coercion at dispatch, in `OverloadedFunction.bestMatchWithCoercion`. So if walk is wrong on one of these nodes, fix the evaluator, not the desugarer.
 
-Walk keeps each choice of a declaration in a dispatch cache, except a choice that asked a program's own type for its numeral coercion: that coercion's `where` clause can take one numeral and refuse another. If you change how a numeral chooses a declaration, check that the cache's key (`Numerals.Keys`) tells apart the calls that now choose differently.
+Walk keeps each choice of a declaration in a dispatch cache, except a choice whose coercion the cache's key does not hold:
+
+- a choice that asked a program's own type for its numeral coercion, whose `where` clause can take one numeral and refuse another;
+- a choice that converted a tuple that holds a numeral.
+
+If you change how a numeral chooses a declaration, check that the cache's key (`Numerals.Keys`) tells apart the calls that now choose differently.
 
 An edit of a phase that both paths run, or of the desugaring switches, can change both paths. An edit under `interpreter/` changes walk only.
 
