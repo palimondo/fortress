@@ -29,7 +29,7 @@ import com.sun.fortress.useful.MagicNumbers;
  *  We shy away from the "easiest thing of all": forking in the constructor.
  *  Given the plethora of final fields in the usual Fortress task, such a step
  *  would be a memory model disaster!  Instead, we generate code like:
- *    Fib$task0 tmp = new Fib$task0(arg);
+ *    Fib$task@0 tmp = new Fib$task@0(arg);
  *    tmp.forkIfProfitable();
  *    ... other code ...
  *    tmp.joinOrRun();

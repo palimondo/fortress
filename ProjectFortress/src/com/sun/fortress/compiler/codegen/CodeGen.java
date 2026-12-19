@@ -8769,8 +8769,11 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             domain_type = sigtype.getDomain();
             range_type = sigtype.getRange();
         } else {
-            // A call without the checker's arrow: the read of a compound
-            // assignment to a field, whose field access holds the setter's.
+            // A call without the checker's arrow, which no getter's or setter's
+            // call is: the desugarer rewrites a compound assignment to a field
+            // before the checker (PreTypeCheckDesugarer.desugarComponent), so its
+            // read is a field read with its getter's arrow.  Typed by the
+            // argument's and the call's own static types.
             domain_type = exprType(arg);
             range_type = exprType(x);
         }
@@ -10133,9 +10136,10 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * makes its value), so that the class loader is asked only for an instance that the table
      * lacks, as a dispatch method's generic arm keeps its instances in the component's table
      * (OverloadSet) and a generic method's finder in its own (generateGenericMethodClosureFinder).
-     * The key, the hash of the static arguments' descriptors (RTHelpers.loadClosureClass),
-     * names one instance of the one callee of the call.  In an interface, which holds no such
-     * method, a fresh table each time.
+     * The key, a sum of the static arguments' serial numbers (RTHelpers.loadClosureClass),
+     * finds a chain of the callee's instances, each kept with the serial numbers that it was
+     * made for, which a hit compares.  In an interface, which holds no such method, a fresh
+     * table each time.
      */
     private void openedSizeTable() {
         String owner = cw.className();

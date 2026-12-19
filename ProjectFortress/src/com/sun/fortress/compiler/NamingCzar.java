@@ -1038,11 +1038,6 @@ public class NamingCzar {
         return packageAndClassName + "$task@" + count[0]++;
     }
 
-    private static int implementationCount = 0;
-    public static String gensymArrowClassName(String desc) {
-        return desc + "$" + "implementation" + implementationCount++;
-    }
-
     /**
      * The class name of a function expression or a local function of a
      * component: the component's name and the source span.  The first of the
