@@ -1,0 +1,29 @@
+(* An overloaded function value passed at a generic arrow that its declarations fit at more than one instance is refused, whatever the order of the declarations, and nested domains too; the call that writes its static arguments, and one whose expected type fixes them, compile. *)
+component OverloadedFnValueGenericArrow
+export Executable
+
+trait Tag[\T extends Object\] end
+object TagO[\T extends Object\] extends Tag[\T\] end
+trait Shape end
+object Circle extends Shape end
+
+hh(x: ZZ32): ZZ32 = 1
+hh(x: String): ZZ32 = 2
+
+kk(x: String): ZZ32 = 2
+kk(x: ZZ32): ZZ32 = 1
+
+nn(x: Shape): ZZ32 = 1
+nn(x: Circle): ZZ32 = 2
+
+app2[\T extends Object, U extends Object\](f: T -> U): Tag[\T\] = TagO[\T\]
+
+run(): () = do
+  a = app2(hh)
+  b = app2(kk)
+  c = app2(nn)
+  d = app2[\String, ZZ32\](hh)
+  e: Tag[\ZZ32\] = app2(hh)
+  println("compiled")
+end
+end
