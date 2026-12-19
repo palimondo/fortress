@@ -1331,9 +1331,12 @@ trait Functionals { self: STypeChecker with Common =>
     val es = keptAttempt.map(_._3).getOrElse {
       // No attempt is kept: of the attempts with the context, or for a call
       // written f(x) of those without it, the first that holds a candidate,
-      // whatever its result, and otherwise the first.
+      // whatever its result, else the first that finds more than one
+      // instance (ambiguousInstances), and otherwise the first.
       val from = tried.filter(_._1 != (fallBackWithoutContext && context.isDefined))
-      from.find { case (_, coerce, a) => holds(a, coerce) }.getOrElse(from.head)._3
+      from.find { case (_, coerce, a) => holds(a, coerce) }.
+        orElse(from.find(_._3.exists { case (Right(_: AmbiguousInstanceError), _, _) => true; case _ => false })).
+        getOrElse(from.head)._3
     }
 
     // A call with a numeral argument, whose attempt by subtyping is kept: the

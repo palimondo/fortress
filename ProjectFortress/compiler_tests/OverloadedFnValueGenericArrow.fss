@@ -1,4 +1,4 @@
-(* An overloaded function value passed at a generic arrow that its declarations fit at more than one instance is refused, whatever the order of the declarations, at nested domains, inside a tuple argument and beside a less specific declaration of the callee; the call that writes its static arguments, and one whose expected type fixes them, compile. *)
+(* An overloaded function value passed at a generic arrow that its declarations fit at more than one instance is refused, whatever the order of the declarations, at nested domains, inside a tuple argument, beside a less specific declaration of the callee and where a numeral's coercion reaches an instance; the call that writes its static arguments, and one whose expected type fixes them, compile. *)
 component OverloadedFnValueGenericArrow
 export Executable
 
@@ -28,6 +28,12 @@ besideAny(): Object = app3(hh)
 inTuple(): Object = appPair((hh, 1), 2)
 written(): Object = app2[\String, ZZ32\](hh)
 fixedByExpected(): Tag[\ZZ32\] = app2(hh)
+
+rr(x: ZZ32): ZZ32 = 1
+rr(x: RR64): ZZ32 = 2
+appArg[\T extends Object\](f: T -> ZZ32, x: T): ZZ32 = 0
+byCoercion(): Object = appArg(rr, 5)
+byCoercionWritten(): Object = appArg[\RR64\](rr, 5)
 
 run(): () = println("compiled")
 
