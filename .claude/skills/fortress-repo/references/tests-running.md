@@ -17,7 +17,7 @@
 - library: `LibraryJUTest` over `library_tests/`.
 - othercompiler: `OtherCompilerJUTest` over `other_compiler_tests/`.
 - misc: the unit `*JUTest` classes, except `OneLibraryJUTest`.
-- onelibrary: `OneLibraryJUTest` over `one_library_tests/`, with `FORTRESS_LIBRARY=one`. It starts when another track ends. It is the longest track, so it sets the total time.
+- onelibrary: `OneLibraryJUTest` over `one_library_tests/`, with `FORTRESS_LIBRARY=one`. It starts when another track ends. It ends last, so it sets the total time.
 
 `ant testSystem` runs `SystemJUTest` over `ProjectFortress/tests/`, the interpreter's test folder. It runs its tests in four shards, in a few minutes.
 
