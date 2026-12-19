@@ -260,7 +260,8 @@ trait Functionals { self: STypeChecker with Common =>
 
   /**
    * Check that the arrow type is applicable to these args with static argument
-   * inference and no coercion.
+   * inference and no coercion. An overloaded function value whose arrows give
+   * more than one instance is refused at the arrow (ambiguousInstances).
    */
   def checkApplicableWithInference(
           arrow: ArrowType,
@@ -349,12 +350,22 @@ trait Functionals { self: STypeChecker with Common =>
           return Right(errorFactory.makeNoContextError(originalArrow, sargs, unfixedSize))
         }
 
-        // We've reached a fixed point and all args are checked!
-        Left(AppCandidate(resultArrow,
-                          sargs,
-                          defaultAtUnfixedEach(newArgs.map(_.left.get), resultArrow.getDomain),
-                          preCandidate.overloading,
-                          preCandidate.fnl))
+        // We've reached a fixed point and all args are checked! The call
+        // fits at one instance, unless an overloaded function value among the
+        // args fits it at another too.
+        val checked = newArgs.map(_.left.get)
+        val candidate = AppCandidate(resultArrow,
+                                     sargs,
+                                     defaultAtUnfixedEach(checked, resultArrow.getDomain),
+                                     preCandidate.overloading,
+                                     preCandidate.fnl)
+        def instance(types: List[Type]): Option[List[StaticArg]] =
+          inferStaticParams(arrow, NF.makeMaybeTupleType(NF.typeSpan, toJavaList(types)), context).
+            filter(r => !hasInferenceVars(r._1) && !hasSizeInferenceVars(r._2)).map(_._2)
+        ambiguousInstances(arrow, zipWithDomain(checked.map(e => getType(e).get), arrow.getDomain), instance) match {
+          case Some(instances) => Right(AmbiguousInstanceError(originalArrow, instances, candidate))
+          case None => Left(candidate)
+        }
       }
     }
 
@@ -364,6 +375,71 @@ trait Functionals { self: STypeChecker with Common =>
     // is refused where the declaration is the most specific, not passed over
     // to a wider one (P-40).
     recurOnArgs(args)
+  }
+
+  /**
+   * The instances at which a generic arrow fits a call, where they are more
+   * than one. An arg that is an overloaded function value, whose type is an
+   * intersection of arrow types, at a parameter whose type mentions a static
+   * parameter of the arrow other than as its whole type, is taken at one of
+   * its arrows at a time, and `instance` infers the static args from the arg
+   * types so chosen. Within one arrow the rules of inference give one
+   * instance; between the arrows no rule ranks the instances they give, so a
+   * call that they give more than one is refused, and the call writes its
+   * static arguments (P-181; inference.tex, "A reference to a generic
+   * function", the mirror case). At a parameter whose whole type is a static
+   * parameter, the value fixes it whole, at one instance. A value that is an
+   * element of a tuple arg, at a tuple parameter of its size, is taken so too.
+   * Each choice of one arrow for each such value is tried, or, past 64
+   * choices, each choice of one arg with the other args whole. None where the
+   * args give one instance.
+   */
+  private def ambiguousInstances(arrow: ArrowType,
+                                 positions: List[(Type, Type)],
+                                 instance: List[Type] => Option[List[StaticArg]])
+                                : Option[List[List[StaticArg]]] = {
+    val names: Set[IdOrOp] = getStaticParams(arrow).filter(!_.isLifted).map(_.getName).toSet
+    def mentions(t: Type): Boolean = {
+      var found = false
+      object finder extends Walker {
+        override def walk(node: Any): Any = node match {
+          case n: VarType if names(n.getName) => found = true; node
+          case n: IntRef if names(n.getName) => found = true; node
+          case _ => super.walk(node)
+        }
+      }
+      finder(t); found
+    }
+    // Each choice of one type of each list, a type whose list is empty
+    // standing for itself.
+    def product(lists: List[(List[Type], Type)]): List[List[Type]] =
+      lists.foldRight(List(List[Type]())) { case ((ts, x), acc) =>
+        for (t <- if (ts.isEmpty) List(x) else ts; m <- acc) yield t :: m }
+    // The types that an arg's type stands for, one at a time: an overloaded
+    // function value's arrows, or, for a tuple at a tuple parameter of its
+    // size, each tuple of its elements' choices; Nil where it is taken whole.
+    def arrows(a: Type, d: Type): List[Type] = (a, d) match {
+      case (_, v: VarType) if names(v.getName) => Nil
+      case (SIntersectionType(_, ts), _) if ts.size > 1 && ts.forall(_.isInstanceOf[ArrowType]) && mentions(d) => ts
+      case (STupleType(_, as, None, Nil), STupleType(_, ds, None, Nil)) if as.size == ds.size =>
+        val each = as.zip(ds).map { case (x, y) => arrows(x, y) }
+        if (each.forall(_.isEmpty)) Nil
+        else product(each.zip(as)).map(es => NF.makeTupleType(NU.getSpan(a), toJavaList(es)))
+      case _ => Nil
+    }
+    val split = positions.map { case (a, d) => arrows(a, d) }
+    if (split.forall(_.isEmpty)) return None
+    val whole = positions.map(_._1)
+    val choices =
+      if (split.foldLeft(1L)((p, ts) => (p * (ts.size max 1)) min 65) <= 64) product(split.zip(whole))
+      else split.zipWithIndex.flatMap { case (ts, i) => ts.map(t => whole.updated(i, t)) }
+    def same(a: List[StaticArg], b: List[StaticArg]) = a.size == b.size && a.zip(b).forall {
+      case (STypeArg(_, _, s), STypeArg(_, _, t)) => Formula.isTrue(analyzer.equivalent(s, t))
+      case (s, t) => s.toString == t.toString
+    }
+    val distinct = choices.flatMap(instance).foldLeft(List[List[StaticArg]]()) { (ds, s) =>
+      if (ds.exists(same(_, s))) ds else ds :+ s }
+    if (distinct.size > 1) Some(distinct) else None
   }
 
   /**
@@ -380,7 +456,9 @@ trait Functionals { self: STypeChecker with Common =>
    * (ZZ64 or ZZ by magnitude). Every
    * arg is then admitted against the instantiated parameter type by subtyping
    * or by a coercion. With `promote`, the static args inference by subtyping
-   * found: only a type parameter they bind to a union is chosen again.
+   * found: only a type parameter they bind to a union is chosen again. An
+   * overloaded function value whose arrows give more than one instance is
+   * refused at the arrow, as without coercion (ambiguousInstances).
    */
   def checkApplicableWithCoercion(
           arrow: ArrowType,
@@ -502,56 +580,65 @@ trait Functionals { self: STypeChecker with Common =>
       choices.foldRight(List(List[Option[Type]]())) { (cs, acc) => for (c <- cs; m <- acc) yield c :: m }
     val combos = combosOf(choicesOf(byDefault))
     if (combos.size > 64) return notApplicable
-    def attempt(combo: List[Option[Type]], useContext: Boolean = true): Option[AppCandidate] = {
-      val pick = Map(chosen.zip(combo): _*)
-      // Only the positions that fix a static parameter by subtyping, the
-      // chosen types and the context constrain the inference.
-      val tys = positions.map { case (a, d) => bare(d) match {
-        case Some(n) => pick.getOrElse(n, None)
-        case None => if (mentioned(d).isEmpty) None else Some(a)
-      }}
-      def constraint(inf: ArrowType, ops: Map[Op, Op]): CFormula =
-        Formula.and(context.filter(_ => useContext).map(c => analyzer.subtype(inf.getRange, c)).toList ++
-                    tys.zip(flatDomain(inf.getDomain)).collect { case (Some(t), d) => analyzer.subtype(t, d) })
-      val (resultArrow, sargs) =
-        inferStaticParamsHelper(arrow, constraint, false, true, true).getOrElse(return None)
-      if (hasInferenceVars(resultArrow) || hasSizeInferenceVars(sargs)) return None
-      val newArgs = zipWithDomain(checked.zip(argTypes), resultArrow.getDomain).map { case ((e, a), p) =>
-        if (isSubtype(a, p)) defaultAtUnfixed(e, p)
-        else numeralJoinInto(e, p).orElse(coercions.buildCoercion(e, p)).orElse(defaultFits(e, p)).
-               orElse(placedAt(e, p)).getOrElse(return None)
+    // The candidate that the types at the positions give: the args' own, or
+    // an overloaded function value's taken at one of its arrows
+    // (ambiguousInstances).
+    def select(types: List[Type]): Option[AppCandidate] = {
+      def attempt(combo: List[Option[Type]], useContext: Boolean = true): Option[AppCandidate] = {
+        val pick = Map(chosen.zip(combo): _*)
+        // Only the positions that fix a static parameter by subtyping, the
+        // chosen types and the context constrain the inference.
+        val tys = positions.zip(types).map { case ((_, d), a) => bare(d) match {
+          case Some(n) => pick.getOrElse(n, None)
+          case None => if (mentioned(d).isEmpty) None else Some(a)
+        }}
+        def constraint(inf: ArrowType, ops: Map[Op, Op]): CFormula =
+          Formula.and(context.filter(_ => useContext).map(c => analyzer.subtype(inf.getRange, c)).toList ++
+                      tys.zip(flatDomain(inf.getDomain)).collect { case (Some(t), d) => analyzer.subtype(t, d) })
+        val (resultArrow, sargs) =
+          inferStaticParamsHelper(arrow, constraint, false, true, true).getOrElse(return None)
+        if (hasInferenceVars(resultArrow) || hasSizeInferenceVars(sargs)) return None
+        val newArgs = zipWithDomain(checked.zip(argTypes), resultArrow.getDomain).map { case ((e, a), p) =>
+          if (isSubtype(a, p)) defaultAtUnfixed(e, p)
+          else numeralJoinInto(e, p).orElse(coercions.buildCoercion(e, p)).orElse(defaultFits(e, p)).
+                 orElse(placedAt(e, p)).getOrElse(return None)
+        }
+        val newArgTypes = newArgs.zip(checked.zip(argTypes)).map { case (n, (e, a)) => if (n eq e) a else getType(n).get }
+        if (!isSubtype(NF.makeMaybeTupleType(NF.typeSpan, toJavaList(newArgTypes)), resultArrow.getDomain)) return None
+        Some(AppCandidate(resultArrow, sargs, newArgs, preCandidate.overloading, preCandidate.fnl))
       }
-      val newArgTypes = newArgs.zip(checked.zip(argTypes)).map { case (n, (e, a)) => if (n eq e) a else getType(n).get }
-      if (!isSubtype(NF.makeMaybeTupleType(NF.typeSpan, toJavaList(newArgTypes)), resultArrow.getDomain)) return None
-      Some(AppCandidate(resultArrow, sargs, newArgs, preCandidate.overloading, preCandidate.fnl))
-    }
-    val found = combos.flatMap(attempt(_, !(byDefault && contextFixesNone))) match {
-      case Nil if byDefault =>
-        val plain = combosOf(choicesOf(false))
-        if (plain.size > 64) return notApplicable
-        plain.flatMap(attempt(_))
-      case f => f
-    }
-    def noWider(a: AppCandidate, b: AppCandidate) = chosen.forall { n =>
-      (valueOf(a.sargs, n), valueOf(b.sargs, n)) match {
-        case (Some(s), Some(t)) => coercions.noLessSpecific(s, t)
-        case _ => false
+      val found = combos.flatMap(attempt(_, !(byDefault && contextFixesNone))) match {
+        case Nil if byDefault =>
+          val plain = combosOf(choicesOf(false))
+          if (plain.size > 64) return None
+          plain.flatMap(attempt(_))
+        case f => f
+      }
+      def noWider(a: AppCandidate, b: AppCandidate) = chosen.forall { n =>
+        (valueOf(a.sargs, n), valueOf(b.sargs, n)) match {
+          case (Some(s), Some(t)) => coercions.noLessSpecific(s, t)
+          case _ => false
+        }
+      }
+      def narrowest(cs: List[AppCandidate]) = cs.find(a => cs.forall(noWider(a, _)))
+      narrowest(found).orElse {
+        // A parameter that numerals alone fix, with no one type narrowest: the
+        // numerals are read as ZZ32, or as ZZ64 or ZZ by magnitude.
+        val byNumerals = chosen.filter(n => own(n).nonEmpty && own(n).forall(p => isNumeral(p._2)))
+        if (byNumerals.isEmpty) None
+        else {
+          val readings = byNumerals.map(n => numeralReading(own(n).map(_._2)))
+          if (readings.exists(_.isEmpty)) None
+          else narrowest(found.filter(c => byNumerals.zip(readings.map(_.get)).forall { case (n, r) =>
+                   valueOf(c.sargs, n).exists(coercions.substitutableFor(r, _)) }))
+        }
       }
     }
-    def narrowest(cs: List[AppCandidate]) = cs.find(a => cs.forall(noWider(a, _)))
-    narrowest(found).orElse {
-      // A parameter that numerals alone fix, with no one type narrowest: the
-      // numerals are read as ZZ32, or as ZZ64 or ZZ by magnitude.
-      val byNumerals = chosen.filter(n => own(n).nonEmpty && own(n).forall(p => isNumeral(p._2)))
-      if (byNumerals.isEmpty) None
-      else {
-        val readings = byNumerals.map(n => numeralReading(own(n).map(_._2)))
-        if (readings.exists(_.isEmpty)) None
-        else narrowest(found.filter(c => byNumerals.zip(readings.map(_.get)).forall { case (n, r) =>
-                 valueOf(c.sargs, n).exists(coercions.substitutableFor(r, _)) }))
+    select(positions.map(_._1)) match {
+      case Some(c) => ambiguousInstances(arrow, positions, ts => select(ts).map(_.sargs)) match {
+        case Some(instances) => Right(AmbiguousInstanceError(preCandidate.arrow, instances, c))
+        case None => Left(c)
       }
-    } match {
-      case Some(c) => Left(c)
       case None => notApplicable
     }
   }
@@ -1244,9 +1331,12 @@ trait Functionals { self: STypeChecker with Common =>
     val es = keptAttempt.map(_._3).getOrElse {
       // No attempt is kept: of the attempts with the context, or for a call
       // written f(x) of those without it, the first that holds a candidate,
-      // whatever its result, and otherwise the first.
+      // whatever its result, else the first that finds more than one
+      // instance (ambiguousInstances), and otherwise the first.
       val from = tried.filter(_._1 != (fallBackWithoutContext && context.isDefined))
-      from.find { case (_, coerce, a) => holds(a, coerce) }.getOrElse(from.head)._3
+      from.find { case (_, coerce, a) => holds(a, coerce) }.
+        orElse(from.find(_._3.exists { case (Right(_: AmbiguousInstanceError), _, _) => true; case _ => false })).
+        getOrElse(from.head)._3
     }
 
     // A call with a numeral argument, whose attempt by subtyping is kept: the
@@ -1312,9 +1402,11 @@ trait Functionals { self: STypeChecker with Common =>
     val sorted = order.linear
 
     // An overloading more specific than every candidate, whose size the call
-    // does not fix, makes the call an error.
+    // does not fix, or whose instance no rule chooses, compared on its
+    // declared domain, makes the call an error.
     val unfixed = overloadingErrors.filter {
       case NoContextError(_, _, Some(u)) => candidates.forall(c => moreSpecificCandidate(u, c._1, None, c._2, false, c._3))
+      case AmbiguousInstanceError(d, _, u) => candidates.forall(c => moreSpecificCandidate(u, c._1, Some(d), c._2, false, c._3))
       case _ => false
     }
     if (!unfixed.isEmpty) {

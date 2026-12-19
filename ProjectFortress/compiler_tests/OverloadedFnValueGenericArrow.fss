@@ -1,0 +1,40 @@
+(* An overloaded function value passed at a generic arrow that its declarations fit at more than one instance is refused, whatever the order of the declarations, at nested domains, inside a tuple argument, beside a less specific declaration of the callee and where a numeral's coercion reaches an instance; the call that writes its static arguments, and one whose expected type fixes them, compile. *)
+component OverloadedFnValueGenericArrow
+export Executable
+
+trait Tag[\T extends Object\] end
+object TagO[\T extends Object\] extends Tag[\T\] end
+trait Shape end
+object Circle extends Shape end
+
+hh(x: ZZ32): ZZ32 = 1
+hh(x: String): ZZ32 = 2
+
+kk(x: String): ZZ32 = 2
+kk(x: ZZ32): ZZ32 = 1
+
+nn(x: Shape): ZZ32 = 1
+nn(x: Circle): ZZ32 = 2
+
+app2[\T extends Object, U extends Object\](f: T -> U): Tag[\T\] = TagO[\T\]
+app3[\T extends Object, U extends Object\](f: T -> U): Tag[\T\] = TagO[\T\]
+app3(f: Any): Object = "any"
+appPair[\T extends Object, U extends Object\](p: (T -> U, ZZ32), k: ZZ32): Tag[\T\] = TagO[\T\]
+
+inOrder(): Object = app2(hh)
+inOtherOrder(): Object = app2(kk)
+atNestedDomains(): Object = app2(nn)
+besideAny(): Object = app3(hh)
+inTuple(): Object = appPair((hh, 1), 2)
+written(): Object = app2[\String, ZZ32\](hh)
+fixedByExpected(): Tag[\ZZ32\] = app2(hh)
+
+rr(x: ZZ32): ZZ32 = 1
+rr(x: RR64): ZZ32 = 2
+appArg[\T extends Object\](f: T -> ZZ32, x: T): ZZ32 = 0
+byCoercion(): Object = appArg(rr, 5)
+byCoercionWritten(): Object = appArg[\RR64\](rr, 5)
+
+run(): () = println("compiled")
+
+end
