@@ -161,7 +161,9 @@ FACTS,2026-12-17,coordinator edit,2982,0,2982,1
 FACTS,2026-12-18,batch,21775,-29,21746,14
 FACTS,2026-12-18,coordinator edit,8233,0,8233,1
 FACTS,2026-12-18,worker (probe/judgement/review),228,0,228,1
+FACTS,2026-12-19,batch,28964,-2,28962,12
 FACTS,2026-12-19,coordinator edit,0,-3558,-3558,1
+FACTS,2026-12-19,worker (probe/judgement/review),0,-1471,-1471,1
 INDEX,2026-09-15,worker (probe/judgement/review),12328,0,12328,1
 INDEX,2026-09-16,worker (probe/judgement/review),1774,0,1774,2
 INDEX,2026-09-17,coordinator edit,2547,0,2547,4
@@ -316,8 +318,8 @@ INDEX,2026-12-17,coordinator edit,4750,0,4750,2
 INDEX,2026-12-17,worker (probe/judgement/review),2519,0,2519,5
 INDEX,2026-12-18,coordinator edit,1153,0,1153,2
 INDEX,2026-12-18,worker (probe/judgement/review),2023,0,2023,4
-INDEX,2026-12-19,coordinator edit,2645,0,2645,1
-INDEX,2026-12-19,worker (probe/judgement/review),1340,0,1340,1
+INDEX,2026-12-19,coordinator edit,4168,-3,4165,5
+INDEX,2026-12-19,worker (probe/judgement/review),6903,-235,6668,9
 POSITIONS,2026-09-15,coordinator edit,3846,0,3846,1
 POSITIONS,2026-09-15,worker (probe/judgement/review),836,0,836,3
 POSITIONS,2026-09-16,worker (probe/judgement/review),1357,0,1357,1
@@ -425,6 +427,7 @@ POSITIONS,2026-12-17,worker (probe/judgement/review),4126,0,4126,4
 POSITIONS,2026-12-18,coordinator edit,179,0,179,2
 POSITIONS,2026-12-18,worker (probe/judgement/review),3737,0,3737,4
 POSITIONS,2026-12-19,coordinator edit,0,-43,-43,1
+POSITIONS,2026-12-19,worker (probe/judgement/review),0,-234,-234,2
 ledger,2026-09-09,worker (probe/judgement/review),39643,0,39643,1
 ledger,2026-09-14,coordinator edit,5748,0,5748,1
 ledger,2026-09-14,worker (probe/judgement/review),195996,0,195996,7
@@ -575,4 +578,6 @@ ledger,2026-12-17,coordinator edit,12182,0,12182,1
 ledger,2026-12-17,worker (probe/judgement/review),16974,-403,16571,3
 ledger,2026-12-18,batch,21569,-12327,9242,10
 ledger,2026-12-18,coordinator edit,17297,0,17297,4
+ledger,2026-12-19,batch,10599,-4761,5838,9
 ledger,2026-12-19,coordinator edit,43,0,43,1
+ledger,2026-12-19,worker (probe/judgement/review),0,-13,-13,1

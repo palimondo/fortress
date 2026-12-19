@@ -1,25 +1,25 @@
 {
   "schema": 1,
-  "batch": "42",
-  "landed_at": "2026-12-18T23:37:58Z",
-  "commit": "a2c2e06c7",
+  "batch": "42b",
+  "landed_at": "2026-12-19T16:37:26Z",
+  "commit": "09528d13b",
   "phases": [
     {"n": 1, "name": "What is decided", "status": "done", "batches": 2, "rungs": 4},
     {"n": 2, "name": "The tower flips", "status": "done", "batches": 4, "rungs": 7},
     {"n": 3, "name": "The checker at zero", "status": "done", "batches": 23, "rungs": 81},
-    {"n": 4, "name": "The switch-over", "status": "active", "batches": 31, "rungs": 128},
+    {"n": 4, "name": "The switch-over", "status": "active", "batches": 32, "rungs": 136},
     {"n": 5, "name": "microGPT compiles", "status": "done", "batches": 5, "rungs": 19},
-    {"n": 6, "name": "microGPT fast", "status": "active", "batches": 4, "rungs": 8}
+    {"n": 6, "name": "microGPT fast", "status": "active", "batches": 5, "rungs": 9}
   ],
   "batches_before_plan": 7,
   "rungs_before_plan": 27,
   "checker_count": 0,
   "distance": 0,
-  "bindings": {"both": 377, "of": 405},
+  "bindings": {"both": 402, "of": 430},
   "microgpt": {"walk": {"pass": 3, "of": 3}, "compiled": {"pass": 3, "of": 3}},
-  "tests": {"run": 4474, "failed": 3},
+  "tests": {"run": 4488, "failed": 0},
   "step_ms": {"c4": 10.81, "c5": 10.05, "java": 0.113, "facts": ["F-508", "F-355"]},
-  "next": "42b",
+  "next": "42c",
   "rungs": [
     {"batch": "ladder climb", "rung": "1", "phase": "0", "label": "Equality in the compiler prelude"},
     {"batch": "ladder climb", "rung": "2", "phase": "0", "label": "HasRank in the compiler prelude"},
@@ -294,7 +294,16 @@
     {"batch": "batch 42", "rung": "T", "phase": "4", "label": "task class names"},
     {"batch": "batch 42", "rung": "E", "phase": "4", "label": "compiled entry point"},
     {"batch": "batch 42", "rung": "U", "phase": "4", "label": "dispatch suite families"},
-    {"batch": "batch 42", "rung": "W1", "phase": "4", "label": "walk load check"}
+    {"batch": "batch 42", "rung": "W1", "phase": "4", "label": "walk load check"},
+    {"batch": "batch 42b", "rung": "K1", "phase": "6", "label": "tuple spreading as one function"},
+    {"batch": "batch 42b", "rung": "Q", "phase": "4", "label": "ambiguous overloaded function value refused"},
+    {"batch": "batch 42b", "rung": "G", "phase": "4", "label": "getter beside inherited method refused"},
+    {"batch": "batch 42b", "rung": "W2", "phase": "4", "label": "walk choice at a call"},
+    {"batch": "batch 42b", "rung": "M1", "phase": "4", "label": "compiled tests moved to one library"},
+    {"batch": "batch 42b", "rung": "M2", "phase": "4", "label": "other compiled tests moved to one library"},
+    {"batch": "batch 42b", "rung": "S", "phase": "4", "label": "SQCAP rename"},
+    {"batch": "batch 42b", "rung": "Z2", "phase": "4", "label": "size decisions made once"},
+    {"batch": "batch 42b", "rung": "B", "phase": "4", "label": "saturating operators and prelude spellings"}
   ],
   "yardsticks": [
     {"program": "java", "step_ms": 0.116, "positions": 16},
