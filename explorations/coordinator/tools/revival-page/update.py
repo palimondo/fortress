@@ -258,7 +258,7 @@ def read_values(landing):
     if r.returncode:
         stop('facts-extract.sh F-32 failed: ' + r.stderr.strip())
     entry = one(r'^- F-32 \*\*(.*?)\*\*(.*)$', r.stdout, 'FACTS F-32, its entry', re.M)
-    m = one(r'\b(\d+) of the one library\'s (\d+) live bindings name a helper\.', entry.group(2), 'FACTS F-32, its count of the bindings')
+    m = one(r'\b(\d+) of the one library\'s (\d+) live bindings(?:, [^,.]*,)? name a helper\.', entry.group(2), 'FACTS F-32, its count of the bindings')
     v['bindings'], v['bindings_of'] = int(m.group(1)), int(m.group(2))
     glue = one(r'[Tt]he other (\d+) name glue classes', entry.group(2), 'FACTS F-32, its glue classes')
     if v['bindings'] + int(glue.group(1)) != v['bindings_of']:
