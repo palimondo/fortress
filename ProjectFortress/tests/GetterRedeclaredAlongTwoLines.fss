@@ -1,0 +1,45 @@
+component GetterRedeclaredAlongTwoLines
+export Executable
+
+(* An object that reaches a getter or a method along two lines, one of them through a trait that declares it again as the other kind at its parameter type, loads and runs that trait's declaration, in either order of the extends clause (basic/traits.tex, section "Method Declarations"). *)
+
+trait Top
+  getter g(): String = "Top"
+end
+trait Again extends Top
+  g(): String = "Again"
+end
+trait Plain extends Top
+  p(): String = "Plain"
+end
+object First extends { Again, Plain } end
+object Second extends { Plain, Again } end
+
+trait TopM
+  m(): String = "TopM"
+end
+trait AgainM extends TopM
+  getter m(): String = "AgainM"
+end
+trait PlainM extends TopM end
+object Third extends { PlainM, AgainM } end
+
+trait Shape
+  asString(): String = "Shape"
+end
+trait Named
+  name(): String = "Named"
+end
+object Square extends { Named, Shape } end
+
+run(): () = do
+    assert(First.g, "Again", "a getter read, the redeclaring trait first")
+    assert(First.g(), "Again", "a method call, the redeclaring trait first")
+    assert(Second.g, "Again", "a getter read, the redeclaring trait second")
+    assert(Second.g(), "Again", "a method call, the redeclaring trait second")
+    assert(Third.m, "AgainM", "a method redeclared as a getter, a getter read")
+    assert(Third.m(), "AgainM", "a method redeclared as a getter, a method call")
+    assert(Square.asString(), "Shape", "the getter asString of Object redeclared as a method")
+  end
+
+end
