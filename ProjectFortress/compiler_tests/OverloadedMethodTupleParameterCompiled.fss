@@ -1,4 +1,4 @@
-(* An object's dotted method overloaded at a pair parameter and at another type runs the overload that each argument fits (overloading.tex, section "Applicability to Dotted Method Calls"). *)
+(* A dotted method overloaded at a pair parameter and at another type, or with a pair result at two types, runs the overload that each argument fits (overloading.tex, section "Applicability to Dotted Method Calls"). *)
 component OverloadedMethodTupleParameterCompiled
 export Executable
 
@@ -18,6 +18,13 @@ object TwoPairs
     get(t: (ZZ32, ZZ32)): ZZ32 = do (a, b) = t; 10 a + b end
 end
 
+trait PairResults
+    pick(x: ZZ32): (ZZ32, ZZ32) = (x, x + 1)
+    pick(x: String): (ZZ32, ZZ32) = (0, 1)
+end
+
+object PairPicker extends PairResults end
+
 run(): () = do
     assert(Pairs.get((1, 2)), 12, "the overload at a pair")
     assert(Pairs.get("s"), 99, "the overload at a string")
@@ -31,6 +38,11 @@ run(): () = do
     r: (Any, Any) = ("u", 6)
     assert(TwoPairs.get(q), 56, "a pair of numbers at (Any, Any) runs the overload at (ZZ32, ZZ32)")
     assert(TwoPairs.get(r), 0, "a pair with a string at (Any, Any) runs the overload at (Any, Any)")
+    k: ZZ32 = 3
+    (a, b) = PairPicker.pick(k)
+    assert(10 a + b, 34, "the overload at ZZ32 with a pair result")
+    (c, d) = PairPicker.pick("s")
+    assert(10 c + d, 1, "the overload at a string with a pair result")
     println("PASS")
 end
 

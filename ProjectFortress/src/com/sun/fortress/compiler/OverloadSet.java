@@ -695,8 +695,7 @@ nameTemp + "\n" +
     public String getSignature(int param_to_skip) {
         if (principalMember != null)
             return jvmSignatureFor(principalMember);
-        /* The result: a tuple range spreads here, as PARAMETERS spread it. */
-        return overloadedDomainSig(param_to_skip) + NamingCzar.jvmTypeDesc(getRange(), ifNone, Flatten.Role.PARAMETERS);
+        return overloadedDomainSig(param_to_skip) + NamingCzar.jvmTypeDesc(getRange(), ifNone, Flatten.Role.RESULT);
     }
 
     public Type getRange() {
