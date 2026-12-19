@@ -10,7 +10,7 @@
 - deviation: the coercion path's selection is now a function of the positions' types, so that it can be asked again at each arrow: `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala:583-644`
 - historical: `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala` and `ProjectFortress/src/com/sun/fortress/exceptions/ApplicationError.scala`, both of the 2012 tree: `ProjectFortress/src/com/sun/fortress/exceptions/ApplicationError.scala:1`
 
-One launch worked this rung. Commits: `efe11be6d2` (step 1, the test), `e71ed19599` and `b7162ea612` (step 2, the refusal; the second takes an overloaded value inside a tuple argument at its arrows too), and this report's commit.
+One launch worked this rung. Commits: `efe11be6d2` (step 1, the test), `e71ed19599` and `b7162ea612` (step 2, the refusal; the second takes an overloaded value inside a tuple argument at its arrows too), and the commits of this report and record.md. The stages and the suites ran on `b7162ea612`'s code.
 
 ## 1. What changed and why
 
@@ -34,7 +34,7 @@ The refusal's words, as the compile prints them:
 
 Walk checks no static types until it runs the checker (P-12), and is unchanged.
 
-Lines: `git diff --numstat 2350a5d511 -- ProjectFortress/src` prints `20 0 .../ApplicationError.scala` and `144 55 .../Functionals.scala`; of Functionals' 144 added lines, 50 are the coercion path's selection moved, re-indented, into `select`.
+Lines: `git diff --numstat 2350a5d511 -- ProjectFortress/src` prints `20 0 .../ApplicationError.scala` and `144 55 .../Functionals.scala`; of Functionals' 144 added lines, about 50 are the coercion path's selection moved, re-indented, into `select`.
 
 ## 2. The test: failing and passing runs
 
@@ -54,7 +54,7 @@ Run 1, step 1's program (three refusals and the written and expected forms in on
 
 A direct `bin/fortress compile` of the program on the same build printed nothing and exited 0.
 
-Run 2, after step 2's first build: the program's calls stood as local bindings in one `do` block, and the first refused binding hid the rest (1 error of 3: a binding whose initialiser fails leaves its body unchecked). So each case went into its own declaration, and the callee beside a less specific declaration, `app3`, was added, to hold `resolved`'s part. This form, on the old code (the base build, `old-fortress.sh`):
+Run 2, after step 2's first build. The callee beside a less specific declaration, `app3(hh)`, was added to hold `resolved`'s part, first as a fourth binding in the same `do` block, seen red on the old code (the base build, `old-fortress.sh`: 'Saw wrong failure', `File OverloadedFnValueGenericArrow.fss has 4 errors.` not satisfied). On the change, that form showed 1 error of the 4: the first refused binding hid the rest, since a binding whose initialiser the checker refuses leaves its body unchecked. So each case went into its own declaration, a function whose body is the call. This form, on the old code:
 
     echo "Expected failure: on the old code (the base build) the harness reports XXXOverloadedFnValueGenericArrow red, 'Saw wrong failure', since the checker compiles every declaration of the final program (0 errors) and the output does not satisfy compile_err_contains=File OverloadedFnValueGenericArrow.fss has 4 errors."
     /home/user/fortress-base42b/explorations/coordinator/tools/old-fortress.sh /home/user/fortress-base42b <tree>/tmp/old-caches junit <tree>/ProjectFortress/compiler_tests/XXXOverloadedFnValueGenericArrow.test
@@ -126,7 +126,13 @@ Every path the edit changes is under `ProjectFortress/src/com/sun/fortress/scala
 
 prints nothing: every api 0, `#total 0`, `#locations 0`, `#crash none`. No declaration of the one library is refused.
 
-**The distance.** TBD-DISTANCE
+**The distance.** `explorations/coordinator/tools/distance/run.sh tmp/rung-checker-function-value-generic-arrow/distance-postedit.txt tmp/rung-checker-function-value-generic-arrow/dist-post` on `b7162ea612`, rc 0:
+
+    #total	0
+    #crash	none
+    #seconds	152	FortressLibrary 93
+
+`explorations/coordinator/tools/distance/compare.sh explorations/compile-ladder/climb-batch-42/gate/distance.txt tmp/rung-checker-function-value-generic-arrow/distance-postedit.txt` prints `DISTANCE SAME   0`. Every kind 0, as the gate's. The per-site lists, `dist-post/errors.tsv` and `explorations/compile-ladder/gate/distance-sites.tsv`, hold only their header rows: no site moved, none to read by row.
 
 **The checker's time** (`compiler.md`, "The checker's time", steps 1 to 6; P-148). Machine: nproc 4; `model name : Intel(R) Xeon(R) Processor @ 2.30GHz`, `cpu family : 6`, `model : 167`, `cpu MHz : 2300.000`; booted 2026-12-19 06:20:08; OpenJDK 25.0.5.1; FORTRESS_THREADS=1; each run under `nice -n 19` beside one other rung's agent. Load at the base run's start 1.76 2.15 3.05, at the change's 3.28 4.05 3.75 (`uptime`).
 
@@ -212,4 +218,4 @@ The site this diff adds: `Functionals.ambiguousInstances` (`:380-443`), of the k
 
 ## 15. Rules for the skills
 
-- A compiled refusal test whose cases are local bindings in one block counts one error: a binding whose initialiser the checker refuses leaves the rest of the block unchecked (section 2, run 2: 1 error of 3). Put each refused case in a declaration of its own, as a function whose body is the call.
+- A compiled refusal test whose cases are local bindings in one block counts one error: a binding whose initialiser the checker refuses leaves the rest of the block unchecked (section 2, run 2: 1 error of 4). Put each refused case in a declaration of its own, as a function whose body is the call.
