@@ -128,7 +128,7 @@ On `6d0dbe15a6`, the final code, each once, the skill's rule for a phase that bo
 
 `TypecaseBinderMethodCall`'s final respelling, which these runs did not hold (its earlier respelling, `flag` in place of `side(n)`, passed in that `testQuick`), is in section 7.
 
-The team demos (`bash tmp/run-demos.sh tmp/demos`, the driver of `explorations/compile-ladder/rung-team-demos/REPORT.md`, section 13): running at this commit; its result is in the next commit of this report.
+The team demos (`bash tmp/run-demos.sh tmp/demos`, the driver of `explorations/compile-ladder/rung-team-demos/REPORT.md`, section 13), once after the last edit of code, on `6d0dbe15a6`: `demos: 52 run, 52 reached their end`. (The run writes `tennisRanking`'s output to `ProjectFortress/demos/tennis051707`, which it leaves untracked; I removed it.)
 
 The count stage, `explorations/coordinator/tools/checker-count/run.sh`, on `6d0dbe15a6`: its table equals the last landed gate's, `explorations/compile-ladder/climb-batch-42/gate/checker-count.txt`, and the base's (`diff` prints nothing), `#total 0`, `#locations 0`, `#crash none`. No new refusal in the one library.
 
@@ -212,3 +212,4 @@ The diff adds two decision sites:
 - The reach of a refusal over the library: `bin/fortress disambiguate F` from `Library/`, for every `.fss` and `.fsi` of `Library/` and `ProjectFortress/LibraryBuiltin/`, with and without `FORTRESS_LIBRARY=one`, grepping the refusal's words with the line before it; about 4 s a file.
 - A JFR profile of the count stage without editing it: `JDK_JAVA_OPTIONS=-XX:StartFlightRecording=filename=F,settings=profile`, which the `java` launcher reads and `javac` does not; a single-file `RecordingFile` reader counts `jdk.ExecutionSample` by top frame and by any frame that matches a name.
 - A compiled test against a private library build: `FORTRESS_CACHES=<folder>` for the library order's five compiles and then `bin/fortress junit <tests>`, which leaves the tree's caches to the walk runs beside it.
+- A rule for the skills: the demo driver of `tests-running.md`, "Outside the gate", passes `tennisRanking` the path `ProjectFortress/demos/tennis051707` as its output file, which the run writes and leaves untracked in the tree (`git status --short` after the run: `?? ProjectFortress/demos/tennis051707`); remove it before committing.
