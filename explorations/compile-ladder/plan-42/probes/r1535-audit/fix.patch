@@ -1,0 +1,71 @@
+diff --git a/ProjectFortress/compiler_tests/XXXTwoBoundsMemberAmbiguousChecker.fss b/ProjectFortress/compiler_tests/XXXTwoBoundsMemberAmbiguousChecker.fss
+index a16573d95c..026e59b255 100644
+--- a/ProjectFortress/compiler_tests/XXXTwoBoundsMemberAmbiguousChecker.fss
++++ b/ProjectFortress/compiler_tests/XXXTwoBoundsMemberAmbiguousChecker.fss
+@@ -1,19 +1,32 @@
+-(* A member read through a type parameter whose two bounds each give it, neither more specific, is an ambiguous call in either order of the bounds, as a getter read and as a method call; overloading.tex, section "Overloading Resolution", and expressions/field-access.tex, section "Dotted Field Accesses". *)
++(* A member read, called or assigned through a type parameter whose two bounds each give it, neither more specific, is an ambiguous call in either order of the bounds, as a getter read, a method call and a setter assignment, also where the two declarations differ in parameter type, since a dotted declaration is compared by its receiver and its parameter types both; overloading.tex, section "Overloading Resolution", and expressions/field-access.tex, section "Dotted Field Accesses". *)
+ component XXXTwoBoundsMemberAmbiguousChecker
+ export Executable
+ 
++trait Animal end
++object Dog extends Animal end
++
+ trait A
+   fld: ZZ32
++  getter w(): Dog
++  setter w(d: Dog): ()
+   m(): ZZ32
++  s(d: Dog): ZZ32
+ end
+ trait B
+   fld: String
++  getter w(): Animal
++  setter w(a: Animal): ()
+   m(): String
++  s(a: Animal): ZZ32
+ end
+ readAB[\X extends { A, B }\](x: X): ZZ32 = x.fld
+ readBA[\X extends { B, A }\](x: X): ZZ32 = x.fld
+ callAB[\X extends { A, B }\](x: X): ZZ32 = x.m()
+ callBA[\X extends { B, A }\](x: X): ZZ32 = x.m()
++assignAB[\X extends { A, B }\](x: X): () = x.w := Dog
++assignBA[\X extends { B, A }\](x: X): () = x.w := Dog
++sendAB[\X extends { A, B }\](x: X): ZZ32 = x.s(Dog)
++sendBA[\X extends { B, A }\](x: X): ZZ32 = x.s(Dog)
+ 
+ run(): () = println("PASS")
+ 
+diff --git a/ProjectFortress/compiler_tests/XXXTwoBoundsMemberAmbiguousChecker.test b/ProjectFortress/compiler_tests/XXXTwoBoundsMemberAmbiguousChecker.test
+index abbdfea10c..52a137699d 100644
+--- a/ProjectFortress/compiler_tests/XXXTwoBoundsMemberAmbiguousChecker.test
++++ b/ProjectFortress/compiler_tests/XXXTwoBoundsMemberAmbiguousChecker.test
+@@ -1,4 +1,4 @@
+ tests=XXXTwoBoundsMemberAmbiguousChecker
+ compile
+-compile_err_contains=File XXXTwoBoundsMemberAmbiguousChecker.fss has 4 errors.
+-compile_err_WIcontains=Ambiguous getter read X.fld
++compile_err_contains=File XXXTwoBoundsMemberAmbiguousChecker.fss has 8 errors.
++compile_err_matches=(?s).*Ambiguous getter read X\\.fld.*Ambiguous setter assignment X\\.w: .*Ambiguous setter assignment X\\.w: .*Ambiguous method invocation X\\.s: .*Ambiguous method invocation X\\.s: .*
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala
+index e9be98877b..17e44e56f5 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala
+@@ -1213,9 +1213,15 @@ trait Functionals { self: STypeChecker with Common =>
+     // that the call may run has static parameters: the intersection of their
+     // return types (P-60). A tie of two declarations whose parameter types
+     // exclude each other is at a type that holds no value, which no comprises
+-    // clause covers: it is no P-60 tie (P-181).
++    // clause covers: it is no P-60 tie (P-181). Nor is a tie among dotted
++    // methods: two of them are compared by their receivers and their parameter
++    // types both (overloading.tex, "Overloading Resolution"), and the
++    // overloading check accepts a dotted method's set by the Meet Rule alone,
++    // never by coverage (OverloadingChecker.coverageRule), so no declarations
++    // are known to hold every value of the tied ones' overlap.
++    def dotted(c: Ranked) = c._1.fnl.exists(_.isInstanceOf[Method])
+     def tieType(top: List[Ranked]): Option[Type] =
+-      if (top.size > 1 && !top.exists(counted) &&
++      if (top.size > 1 && !top.exists(counted) && !top.exists(dotted) &&
+           top.forall(c => c._2.isEmpty && !c._3 && c._1.sargs.isEmpty && getStaticParams(declaredOf(c)).isEmpty) &&
+           !top.forall(c => sameTypes(paramTypes(c), paramTypes(top.head))) &&
+           !top.exists(c => top.exists(d => !(d eq c) && paramTypes(c).size == paramTypes(d).size &&

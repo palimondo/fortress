@@ -1,0 +1,125 @@
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala
+@@ -57,6 +57,27 @@
+   val Setter = 2
+ }
+ 
++/**
++ * R-1535's audit (a probe's instrumentation, not for the tree): with R1535_AUDIT=<folder>, the checker keeps the
++ * base's choice (a dotted tie stays P-60's), and at each call with a dotted method among its candidates it resolves
++ * the call twice more in try checkers, once as the base and once with the fix, and writes one line for each
++ * distinct call to <folder>/audit-<pid>.tsv. Without the variable, the checker runs the fix and writes nothing.
++ */
++object R1535Audit {
++  val dir: Option[String] = Option(System.getenv("R1535_AUDIT"))
++  val base = new scala.util.DynamicVariable[Boolean](dir.isDefined)
++  val inAudit = new scala.util.DynamicVariable[Boolean](false)
++  private lazy val out: java.io.PrintWriter = {
++    val f = new java.io.File(dir.get, "audit-" + ProcessHandle.current.pid + ".tsv")
++    new java.io.PrintWriter(new java.io.FileWriter(f, true), true)
++  }
++  private val seen = scala.collection.mutable.Set[String]()
++  def log(fields: String*): scala.Unit = synchronized {
++    val line = fields.map(f => String.valueOf(f).replace('\t', ' ').replace('\n', ' ')).mkString("\t")
++    if (seen.add(line)) out.println(line)
++  }
++}
++
+ trait Functionals { self: STypeChecker with Common =>
+ 
+   // ---------------------------------------------------------------------------
+@@ -1122,6 +1143,12 @@
+                                (implicit errorFactory: ApplicationErrorFactory)
+                                 : Option[(List[AppCandidate], Type)] = {
+ 
++    if (R1535Audit.dir.isDefined && !R1535Audit.inAudit.value &&
++        preCandidates.exists(_.fnl.exists(_.isInstanceOf[Method])))
++      R1535Audit.inAudit.withValue(true) {
++        auditDotted(preCandidates, iargs, args, context, mOpName, fallBackWithoutContext, retry)
++      }
++
+     // A candidate, with its declaration's arrow when it is compared on its
+     // declared domain, and whether the promotion instantiated it.
+     type Ranked = (AppCandidate, Option[ArrowType], Boolean)
+@@ -1213,9 +1240,15 @@
+     // that the call may run has static parameters: the intersection of their
+     // return types (P-60). A tie of two declarations whose parameter types
+     // exclude each other is at a type that holds no value, which no comprises
+-    // clause covers: it is no P-60 tie (P-181).
++    // clause covers: it is no P-60 tie (P-181). Nor is a tie among dotted
++    // methods: two of them are compared by their receivers and their parameter
++    // types both (overloading.tex, "Overloading Resolution"), and the
++    // overloading check accepts a dotted method's set by the Meet Rule alone,
++    // never by coverage (OverloadingChecker.coverageRule), so no declarations
++    // are known to hold every value of the tied ones' overlap.
++    def dotted(c: Ranked) = c._1.fnl.exists(_.isInstanceOf[Method])
+     def tieType(top: List[Ranked]): Option[Type] =
+-      if (top.size > 1 && !top.exists(counted) &&
++      if (top.size > 1 && !top.exists(counted) && (R1535Audit.base.value || !top.exists(dotted)) &&
+           top.forall(c => c._2.isEmpty && !c._3 && c._1.sargs.isEmpty && getStaticParams(declaredOf(c)).isEmpty) &&
+           !top.forall(c => sameTypes(paramTypes(c), paramTypes(top.head))) &&
+           !top.exists(c => top.exists(d => !(d eq c) && paramTypes(c).size == paramTypes(d).size &&
+@@ -1516,6 +1549,63 @@
+     numeralAttempt.flatMap(resolved(_, true)).orElse(resolved(es, false))
+   }
+ 
++  /** R-1535's audit of one call: the base's resolution and the fix's, compared (R1535Audit). */
++  private def auditDotted(preCandidates: List[PreAppCandidate],
++                          iargs: List[Expr],
++                          args: List[Either[Expr, FnExpr]],
++                          context: Option[Type],
++                          mOpName: Option[Op],
++                          fallBackWithoutContext: Boolean,
++                          retry: Boolean)
++                         (implicit errorFactory: ApplicationErrorFactory): scala.Unit = {
++    def attempt(fix: Boolean): Either[String, (List[AppCandidate], Type)] = R1535Audit.base.withValue(!fix) {
++      try {
++        STypeCheckerFactory.makeTryChecker(this).typedApplicationOfChecked(preCandidates, iargs, args, context,
++                                                                           mOpName, fallBackWithoutContext, retry) match {
++          case Some(r) => Right(r)
++          case None => Left("no result (an error held or kept quiet)")
++        }
++      } catch {
++        case e: StaticError => Left(e.getMessage)
++        case e: Exception => Left("CRASH " + e)
++      }
++    }
++    def decl(c: AppCandidate): String = c.fnl match {
++      case Some(m: HasSelfType) => NU.nameString(m.declaringTrait) + "." + c.arrow + " @" + String.valueOf(c.fnl.get.getSpan)
++      case Some(f) => c.arrow + " @" + String.valueOf(f.getSpan)
++      case None => c.arrow.toString
++    }
++    def shown(r: Either[String, (List[AppCandidate], Type)]): String = r match {
++      case Right((cs, t)) => "HEAD " + decl(cs.head) + " TYPE " + t + " APPLICABLE " + cs.size
++      case Left(m) => "ERROR " + m
++    }
++    val app = errorFactory.app
++    val where = if (app == null) "?" else String.valueOf(NU.getSpan(app))
++    val what = app match {
++      case m: MethodInvocation => "method " + m.getMethod
++      case f: FieldRef => "getter " + f.getField
++      case SAssignment(_, List(f: FieldRef), _, _, _) => "setter " + f.getField
++      case s: SubscriptExpr => "subscript " + s.getOp.unwrap
++      case o: OpExpr => "operator " + o.getOp.getOriginalName
++      case null => "?"
++      case a => a.getClass.getSimpleName
++    }
++    val recv = errorFactory.recvrType.map(normalize(_).toString).getOrElse("-")
++    val dottedCands = preCandidates.count(_.fnl.exists(_.isInstanceOf[Method]))
++    val b = attempt(false)
++    val f = attempt(true)
++    val kind = (b, f) match {
++      case (Right(x), Right(y)) if decl(x._1.head) != decl(y._1.head) => "MOVED"
++      case (Right(x), Right(y)) if x._2.toString != y._2.toString => "TYPE"
++      case (Right(x), Right(_)) => if (x._1.size > 1) "CONTESTED" else "CALL"
++      case (Right(_), Left(_)) => "REFUSED"
++      case (Left(_), Right(_)) => "ACCEPTED"
++      case (Left(x), Left(y)) => if (x != y) "ERRORDIFF" else "ERRORBOTH"
++    }
++    if (kind == "CALL") R1535Audit.log(kind, where, what, recv)
++    else R1535Audit.log(kind, where, what, recv, "dotted=" + dottedCands, "base: " + shown(b), "fix: " + shown(f))
++  }
++
+   /**
+    * The argument retry, for a call that no attempt keeps, an argument of
+    * which is itself a call whose static args it inferred with no expected

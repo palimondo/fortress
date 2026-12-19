@@ -1,0 +1,19 @@
+(* The functional-method form of R-1535: a call f(x, Dog) through a type parameter of two bounds whose functional methods differ in parameter type and have unrelated self types. Neither is more specific, so the call is ambiguous, in either order of the bounds. *)
+component FmTwoBounds
+export Executable
+
+trait Animal end
+object Dog extends Animal end
+
+trait A
+  s(self, d: Dog): ZZ32
+end
+trait B
+  s(self, a: Animal): ZZ32
+end
+
+sDogAB[\T extends { A, B }\](x: T): ZZ32 = s(x, Dog)
+sDogBA[\T extends { B, A }\](x: T): ZZ32 = s(x, Dog)
+
+run(): () = println("FmTwoBounds ran")
+end
