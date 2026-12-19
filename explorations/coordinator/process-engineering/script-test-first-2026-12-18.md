@@ -4,6 +4,8 @@ A draft for the curator. The batch workflow script, `explorations/coordinator/cl
 
 Nothing here is applied: the curator sees the words of any change to the script before it is made. Each passage below gives where it is (the function or constant, and its line at `a2c2e06c74`), its current words and the words that would replace them. A passage that changes in two places has two spans, (a) and (b). A script span is quoted as the source holds it, with its `\'` escapes; a manual span as the Markdown holds it. Each current span occurs once in its file. All the spans below, applied in order to copies of the two files, leave a script that `node --check` accepts and that holds no backtick and no non-ASCII character (the script's own rule, its header). Under each passage, one line says what it makes a worker, a skeptic or another role do differently on a rung that fixes a defect and on a pure consolidation such as K1 (climb batch 42b, `CLIMB-BATCH-42.md`, "K1": proved by the byte oracle, no test first).
 
+Revised 2026-12-19, at the coordinator's message, after a check of the patched script: each option applied to copies of the two files at `main`'s head, every span found once at its line, the copies read passage by passage in place, and `tools/workflow-scenarios.js` run on each patched script, 'problems: 0' on each before and after the revision. The revision adds one span and changes four: S3 (a)'s new words keep the clause "and nothing the build already runs catches" (`84f3077666`, the curator's word of 2026-12-17) and give "the essence of the defect" its antecedent again; S7 gains a span, (b), which keeps check 2's reading of the failing run whole for the test that comes first and for no other, and its former (b), now (c), adds that a test which does not come first is no defect for passing on the base; S14's span now reaches "one you do not gets home 2 or 3", reworded so that it cannot be read as a defect that no program can observe; M5 restates S7 (c), as the manual matches the script. The sentences that the check found and that the draft leaves, each with why, are under "Found by the check of the patched script, and left".
+
 Count: 22 passages in the script's prompt texts, 9 in the manual; and, apart, 6 in the script's own description and comments, which no agent reads.
 
 ## What was read, and what stays
@@ -21,6 +23,14 @@ Read and left as they are:
 - "Commit each fix with its test in one commit" (the skeptic): read after S11 (b), it binds only a fix that has a test.
 - The `MANIFEST` block (`BATCH_INTRO` and the rungs' sections): the batch's generator writes it from the batch record for each run, and it says rung by rung where a test comes first (run 1's U: "with no test first and no fix"; run 2's K1 in `CLIMB-BATCH-42.md`, section 3). It is outside this draft.
 - The gather, the gate, the gate's second run, the stages sent back and the commit stage: no passage on test first.
+
+## Found by the check of the patched script, and left
+
+- The `MANIFEST` block's `BATCH_INTRO` (script line 925 at `a2c2e06c74`, run 1's intro): "Take each step in its section's order, each test with its expected failure echoed and seen before its change, each step its own commit". The generator writes it from the batch record's section 6, "What every agent of run N reads first" (`compile-ladder/plan-42/manifest/gen42.py`), so it is corrected in the record, not in the script: run 2's intro in `CLIMB-BATCH-42.md` now asks the test first where a Fortress program can observe a step's goal, and no test made up where none can (`3415c162f8`), and reaches the script at run 2's splice. Run 1's intro is the record of what run 1 read.
+- The manual's "Rung worker", line 113, "... and the run must fail that way": left, since the bullet opens "Where a test comes first" (M3), which scopes it.
+- The manual's "What a batch commits", line 37, "Whether a worker wrote its test first and saw it fail is read in its transcript": left, since it says where the order is read and asks nothing of a rung.
+- `RUNG_SCHEMA.rowsClosed`, line 1426, "each row the rung fixes, with the test that closes it": left, since it asks for no failure seen first, and `ledger.py close` takes none for its test, with a note giving the reason, where no program observes a row's fix (`ledger.py`, `close_test`).
+- The skeptic's "Commit each fix with its test in one commit", line 1296: left, since, read after S11 (b), it binds only a fix that has a test (above).
 
 ## The script's prompt texts
 
@@ -57,7 +67,7 @@ Defect: no change, since step 3 asks for the test. K1: a resumed or repair-round
 ```
 
 ```new
-3. Your goal, and its test first. Say what your change makes true: its goal. Where a Fortress program can observe the goal, the test that observes it comes first, written into the suite or found there, as the skill\'s tests-writing.md says ("The order"; "Promoting an XXX test"):
+3. Your goal, and its test first. Say what your change makes true: its goal. Where a Fortress program can observe the goal, the test that observes it comes first, written into the suite or found there, as the skill\'s tests-writing.md says ("The order"; "Promoting an XXX test"). Where your change fixes a defect, a wrong outcome that a program can show and nothing the build already runs catches, you write that test:
 ```
 
 (b)
@@ -70,7 +80,7 @@ A rung whose change no program can observe writes no test first: a pure clean-up
 Where no program can observe the goal, make up no test for it: say in REPORT.md what shows the goal met, the proof your section names where it names one, and run that. Sense decides where this practice applies, not the rule\'s letter: where these lines do not fit your change, judge what the practice asks of it, and say why in REPORT.md.
 ```
 
-Defect: the worker first states the goal, the defect fixed, then keeps today's order (the expected failure echoed, the test seen failing on the base through the harness, the fix, the pass), and a test already in the suite that observes the goal may serve. K1: the worker states the goal, judges that no program can observe it, writes no test and reports the byte oracle as what shows the goal met, by the principle and not by finding K1 in a list; where it judges otherwise, it says why.
+Defect: the worker first states the goal, the defect fixed; where nothing the build already runs catches the defect, it writes the test and keeps today's order (the expected failure echoed, the test seen failing on the base through the harness, the fix, the pass), and where a test already in the suite observes the goal, such as an `XXX` test to promote, that test serves. (a) keeps today's clause "and nothing the build already runs catches", the curator's word of 2026-12-17 (`84f3077666`), and its "a defect" is the antecedent of "the essence of the defect", which follows it in the file. K1: the worker states the goal, judges that no program can observe it, writes no test and reports the byte oracle as what shows the goal met, by the principle and not by finding K1 in a list; where it judges otherwise, it says why.
 
 ### S4. `rungRole`, step 5, the edit, line 1143
 
@@ -123,14 +133,24 @@ Defect: no change. K1: a resumed skeptic does not look for a failing run of a fi
 (b)
 
 ```current
+A test the transcript does not show failing on the base\'s code,
+```
+
+```new
+A test that comes first, one that observes the goal, which the transcript does not show failing on the base\'s code,
+```
+
+(c)
+
+```current
 is a defect of the change, which you fix ("What you do with a finding"). A rung that edits only prose has no failure to see: its text is checked against the tree and the decisions on record.',
 ```
 
 ```new
-is a defect of the change, which you fix ("What you do with a finding"), and so is a goal that a program can observe and that no test observes. Where no program can observe the goal, no test is owed: check that what REPORT.md says shows the goal met does show it. A rung that edits only prose has no failure to see: its text is checked against the tree and the decisions on record.',
+is a defect of the change, which you fix ("What you do with a finding"), and so is a goal that a program can observe and that no test observes. Where no program can observe the goal, no test is owed: check that what REPORT.md says shows the goal met does show it. A test that does not come first, one a rung adds where no program can observe its goal or one that guards behaviour that already holds (a guard case beside a fix or a consolidation, a case that passes today written into its family), passes on the base as on the head, and its pass on the base is no defect: check that it passes on the head and exercises what it is there to show (check 5). A rung that edits only prose has no failure to see: its text is checked against the tree and the decisions on record.',
 ```
 
-Defect: the skeptic reads the order in the transcript as today, and now also holds as a defect a goal that a program could observe and that the worker left with no test. K1: the skeptic no longer finds K1's missing failing run a defect to fix (today only a prose rung is spared here); it checks that the byte oracle's run shows the goal met.
+Defect: the skeptic reads the order in the transcript as today for the test that observes the goal, and now also holds as a defect a goal that a program could observe and that the worker left with no test; a guard case beside the fix, green on the base and on the head (run 1's C had five beside its four red tests), is no longer a defect by the letter of check 2. K1: the skeptic no longer finds K1's missing failing run a defect to fix (today only a prose rung is spared here); it checks that the byte oracle's run shows the goal met, and that K1's guard cases (A13 to A15), like run 1's U's cases, pass on the head, with no defect found in their passing on the base. (b) was added at the revision of 2026-12-19: without it, "A test the transcript does not show failing on the base's code ... is a defect of the change" stood outside the "Where one can" sentence and held every test.
 
 ### S8. `skepticRole`, check 3, line 1271
 
@@ -219,14 +239,14 @@ Defect: no change. K1: a repair round on K1 is not told that a test of its own, 
 ### S14. `repairPrompt`, the instructions, line 1397
 
 ```current
-Every defect you repair gets its assertion in a gated test, seen failing first, as step 3 says;
+Every defect you repair gets its assertion in a gated test, seen failing first, as step 3 says; one you do not gets home 2 or 3.
 ```
 
 ```new
-Every defect you repair gets its assertion in a gated test, seen failing first, where a program can observe the repair\'s goal, as step 3 says;
+Every defect you repair gets its assertion in a gated test, seen failing first, where a program can observe the repair\'s goal, as step 3 says; a defect you leave unrepaired gets home 2 or 3.
 ```
 
-Defect: no change. K1: a defect the repair round repairs that no program can observe, such as a copy left in place, gets no made-up gated test.
+Defect: no change. K1: a defect the repair round repairs that no program can observe, such as a copy left in place, gets no made-up gated test. The span was widened at the revision of 2026-12-19: after the inserted clause, "one you do not" could be read as a defect that no program can observe, where it means one the round does not repair.
 
 ### S15. `RUNG_SCHEMA`, `landed`, line 1415
 
@@ -395,10 +415,10 @@ Restates S3 (b) and S5.
 ```
 
 ```new
-2. the goal and its test: where a Fortress program can observe the goal, test first, read in the transcript by time and call id: the `Expected failure:` line echoed in the command that first ran the test, and the run failing that way, an observable goal with no test a defect; where none can, what `REPORT.md` says shows the goal met;
+2. the goal and its test: where a Fortress program can observe the goal, test first, read in the transcript by time and call id: the `Expected failure:` line echoed in the command that first ran the test, and the run failing that way, an observable goal with no test a defect; where none can, what `REPORT.md` says shows the goal met; a test that does not come first, such as a guard of behaviour that already holds, no defect for passing on the base;
 ```
 
-Restates S7.
+Restates S7; its last clause, S7 (c)'s, was added at the revision of 2026-12-19.
 
 ### M6. "Skeptic", a correction, line 154
 
