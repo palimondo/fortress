@@ -1,0 +1,18 @@
+component DottedMethodMeetTraitOwnWiderWalk
+export Executable
+
+(* A trait's own dotted m(x: Any) beside an inherited m(x: ZZ32), neither more specific with its receiver read and none at their meet, is no valid overloading of the trait, which no object extends, so the program is refused at load (advanced/overloading.tex, section "Meet Rule"). *)
+
+trait T
+  m(x: ZZ32): String = "T.m(x: ZZ32)"
+end
+
+trait U extends T
+  m(x: Any): String = "U.m(x: Any)"
+end
+
+run(): () = do
+    println("loaded")
+  end
+
+end

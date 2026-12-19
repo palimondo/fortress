@@ -1,0 +1,1 @@
+load_exception_matches=(?s).*(Overloading of f.*fails the Return Type Rule|should be a subtype of the\\s+return type of).*
