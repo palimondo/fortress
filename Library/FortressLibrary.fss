@@ -768,15 +768,20 @@ trait Integral[\I extends Integral[\I\]\] extends { StandardTotalOrder[\I\], Mul
     even(self): Boolean = (self MOD (self.one + self.one)) = self.zero
     opr -(self):I
     opr DOTMINUS(self):I
+    opr BOXMINUS(self):I
     opr =(self,b:I):Boolean
     opr +(self,b:I):I
     opr DOTPLUS(self,b:I):I
+    opr BOXPLUS(self,b:I):I
     opr -(self,b:I):I
     opr DOTMINUS(self,b:I):I
+    opr BOXMINUS(self,b:I):I
     opr DOT(self,b:I):I
     opr TIMES(self,b:I):I
     opr juxtaposition(self,b:I):I
     opr DOTTIMES(self,b:I):I
+    opr BOXDOT(self,b:I):I
+    opr BOXTIMES(self,b:I):I
     opr DIV(self,b:I):I
     opr REM(self,b:I):I
     opr MOD(self,b:I):I
@@ -897,14 +902,20 @@ value object ZZ32 extends { AnyIntegral, Integral[\ZZ32\], Index }
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intOverflowingNeg")
     opr DOTMINUS(self):ZZ32 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intWrappingNeg")
+    opr BOXMINUS(self):ZZ32 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intSaturatingNeg")
     opr +(self,b:ZZ32):ZZ32 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intOverflowingAdd")
     opr DOTPLUS(self,b:ZZ32):ZZ32 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intWrappingAdd")
+    opr BOXPLUS(self,b:ZZ32):ZZ32 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intSaturatingAdd")
     opr -(self,b:ZZ32):ZZ32 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intOverflowingSub")
     opr DOTMINUS(self,b:ZZ32):ZZ32 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intWrappingSub")
+    opr BOXMINUS(self,b:ZZ32):ZZ32 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intSaturatingSub")
     opr DOT(self,b:ZZ32):ZZ32 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intOverflowingMul")
     opr TIMES(self,b:ZZ32):ZZ32 =
@@ -913,6 +924,10 @@ value object ZZ32 extends { AnyIntegral, Integral[\ZZ32\], Index }
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intOverflowingMul")
     opr DOTTIMES(self,b:ZZ32):ZZ32 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intWrappingMul")
+    opr BOXDOT(self,b:ZZ32):ZZ32 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intSaturatingMul")
+    opr BOXTIMES(self,b:ZZ32):ZZ32 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intSaturatingMul")
     opr DIV(self,b:ZZ32):ZZ32 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intOverflowingDiv")
     opr REM(self,b:ZZ32):ZZ32 =
@@ -1009,14 +1024,20 @@ value object ZZ64 extends { AnyIntegral, Integral[\ZZ64\] }
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleLongArith.longOverflowingNeg")
     opr DOTMINUS(self):ZZ64 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleLongArith.longWrappingNeg")
+    opr BOXMINUS(self):ZZ64 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleLongArith.longSaturatingNeg")
     opr +(self,b:ZZ64):ZZ64 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleLongArith.longOverflowingAdd")
     opr DOTPLUS(self,b:ZZ64):ZZ64 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleLongArith.longWrappingAdd")
+    opr BOXPLUS(self,b:ZZ64):ZZ64 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleLongArith.longSaturatingAdd")
     opr -(self,b:ZZ64):ZZ64 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleLongArith.longOverflowingSub")
     opr DOTMINUS(self,b:ZZ64):ZZ64 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleLongArith.longWrappingSub")
+    opr BOXMINUS(self,b:ZZ64):ZZ64 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleLongArith.longSaturatingSub")
     opr DOT(self,b:ZZ64):ZZ64 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleLongArith.longOverflowingMul")
     opr TIMES(self,b:ZZ64):ZZ64 =
@@ -1025,6 +1046,10 @@ value object ZZ64 extends { AnyIntegral, Integral[\ZZ64\] }
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleLongArith.longOverflowingMul")
     opr DOTTIMES(self,b:ZZ64):ZZ64 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleLongArith.longWrappingMul")
+    opr BOXDOT(self,b:ZZ64):ZZ64 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleLongArith.longSaturatingMul")
+    opr BOXTIMES(self,b:ZZ64):ZZ64 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleLongArith.longSaturatingMul")
     opr DIV(self,b:ZZ64):ZZ64 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleLongArith.longOverflowingDiv")
     opr REM(self,b:ZZ64):ZZ64 =
@@ -1117,14 +1142,20 @@ value object NN64 extends { AnyIntegral, Integral[\NN64\] }
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedLongArith.unsignedLongOverflowingNeg")
     opr DOTMINUS(self):NN64 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedLongArith.unsignedLongWrappingNeg")
+    opr BOXMINUS(self):NN64 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedLongArith.unsignedLongSaturatingNeg")
     opr +(self,b:NN64):NN64 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedLongArith.unsignedLongOverflowingAdd")
     opr DOTPLUS(self,b:NN64):NN64 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedLongArith.unsignedLongWrappingAdd")
+    opr BOXPLUS(self,b:NN64):NN64 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedLongArith.unsignedLongSaturatingAdd")
     opr -(self,b:NN64):NN64 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedLongArith.unsignedLongOverflowingSub")
     opr DOTMINUS(self,b:NN64):NN64 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedLongArith.unsignedLongWrappingSub")
+    opr BOXMINUS(self,b:NN64):NN64 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedLongArith.unsignedLongSaturatingSub")
     opr DOT(self,b:NN64):NN64 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedLongArith.unsignedLongOverflowingMul")
     opr TIMES(self,b:NN64):NN64 =
@@ -1133,6 +1164,10 @@ value object NN64 extends { AnyIntegral, Integral[\NN64\] }
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedLongArith.unsignedLongOverflowingMul")
     opr DOTTIMES(self,b:NN64):NN64 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedLongArith.unsignedLongWrappingMul")
+    opr BOXDOT(self,b:NN64):NN64 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedLongArith.unsignedLongSaturatingMul")
+    opr BOXTIMES(self,b:NN64):NN64 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedLongArith.unsignedLongSaturatingMul")
     opr DIV(self,b:NN64):NN64 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedLongArith.unsignedLongOverflowingDiv")
     opr REM(self,b:NN64):NN64 =
@@ -1227,13 +1262,19 @@ value object ZZ extends { AnyIntegral, Integral[\ZZ\] }
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleArbitraryPrecisionArith.neg")
     opr DOTMINUS(self): ZZ =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleArbitraryPrecisionArith.neg")
+    opr BOXMINUS(self): ZZ =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleArbitraryPrecisionArith.neg")
     opr +(self, b: ZZ): ZZ =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleArbitraryPrecisionArith.add")
     opr DOTPLUS(self, b: ZZ): ZZ =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleArbitraryPrecisionArith.add")
+    opr BOXPLUS(self, b: ZZ): ZZ =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleArbitraryPrecisionArith.add")
     opr -(self, b: ZZ): ZZ =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleArbitraryPrecisionArith.sub")
     opr DOTMINUS(self, b: ZZ): ZZ =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleArbitraryPrecisionArith.sub")
+    opr BOXMINUS(self, b: ZZ): ZZ =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleArbitraryPrecisionArith.sub")
     opr DOT(self, b: ZZ): ZZ =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleArbitraryPrecisionArith.mul")
@@ -1242,6 +1283,10 @@ value object ZZ extends { AnyIntegral, Integral[\ZZ\] }
     opr TIMES(self, b: ZZ): ZZ =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleArbitraryPrecisionArith.mul")
     opr DOTTIMES(self, b: ZZ): ZZ =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleArbitraryPrecisionArith.mul")
+    opr BOXDOT(self, b: ZZ): ZZ =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleArbitraryPrecisionArith.mul")
+    opr BOXTIMES(self, b: ZZ): ZZ =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleArbitraryPrecisionArith.mul")
     opr /(self,other:ZZ):QQ = if other < 0 then (-self)/(-other) else
         g = self GCD other

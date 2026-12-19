@@ -475,15 +475,20 @@ trait Integral[\I extends Integral[\I\]\] extends { StandardTotalOrder[\I\], Mul
     abstract getter one(): I
     abstract opr -(self):I
     abstract opr DOTMINUS(self):I
+    abstract opr BOXMINUS(self):I
     abstract opr =(self,b:I):Boolean
     abstract opr +(self,b:I):I
     abstract opr DOTPLUS(self,b:I):I
+    abstract opr BOXPLUS(self,b:I):I
     abstract opr -(self,b:I):I
     abstract opr DOTMINUS(self,b:I):I
+    abstract opr BOXMINUS(self,b:I):I
     abstract opr DOT(self,b:I):I
     abstract opr TIMES(self,b:I):I
     abstract opr juxtaposition(self,b:I):I
     abstract opr DOTTIMES(self,b:I):I
+    abstract opr BOXDOT(self,b:I):I
+    abstract opr BOXTIMES(self,b:I):I
     abstract opr DIV(self,b:I):I
     abstract opr REM(self,b:I):I
     abstract opr MOD(self,b:I):I
@@ -543,14 +548,19 @@ value object NN64 extends { AnyIntegral, Integral[\NN64\] }
     opr MAXNUM(self, other:NN64): NN64
     opr -(self):NN64
     opr DOTMINUS(self):NN64
+    opr BOXMINUS(self):NN64
     opr +(self,b:NN64):NN64
     opr DOTPLUS(self,b:NN64):NN64
+    opr BOXPLUS(self,b:NN64):NN64
     opr -(self,b:NN64):NN64
     opr DOTMINUS(self,b:NN64):NN64
+    opr BOXMINUS(self,b:NN64):NN64
     opr DOT(self,b:NN64):NN64
     opr TIMES(self,b:NN64):NN64
     opr juxtaposition(self,b:NN64):NN64
     opr DOTTIMES(self,b:NN64):NN64
+    opr BOXDOT(self,b:NN64):NN64
+    opr BOXTIMES(self,b:NN64):NN64
     opr DIV(self,b:NN64):NN64
     opr REM(self,b:NN64):NN64
     opr MOD(self,b:NN64):NN64
@@ -612,14 +622,19 @@ value object ZZ32 extends { AnyIntegral, Integral[\ZZ32\], Index }
 
     opr -(self):ZZ32
     opr DOTMINUS(self):ZZ32
+    opr BOXMINUS(self):ZZ32
     opr +(self,b:ZZ32):ZZ32
     opr DOTPLUS(self,b:ZZ32):ZZ32
+    opr BOXPLUS(self,b:ZZ32):ZZ32
     opr -(self,b:ZZ32):ZZ32
     opr DOTMINUS(self,b:ZZ32):ZZ32
+    opr BOXMINUS(self,b:ZZ32):ZZ32
     opr DOT(self,b:ZZ32):ZZ32
     opr TIMES(self,b:ZZ32):ZZ32
     opr juxtaposition(self,b:ZZ32):ZZ32
     opr DOTTIMES(self,b:ZZ32):ZZ32
+    opr BOXDOT(self,b:ZZ32):ZZ32
+    opr BOXTIMES(self,b:ZZ32):ZZ32
     opr DIV(self,b:ZZ32):ZZ32
     opr REM(self,b:ZZ32):ZZ32
     opr MOD(self,b:ZZ32):ZZ32
@@ -684,14 +699,19 @@ value object ZZ64 extends { AnyIntegral, Integral[\ZZ64\] }
 
     opr -(self):ZZ64
     opr DOTMINUS(self):ZZ64
+    opr BOXMINUS(self):ZZ64
     opr +(self,b:ZZ64):ZZ64
     opr DOTPLUS(self,b:ZZ64):ZZ64
+    opr BOXPLUS(self,b:ZZ64):ZZ64
     opr -(self,b:ZZ64):ZZ64
     opr DOTMINUS(self,b:ZZ64):ZZ64
+    opr BOXMINUS(self,b:ZZ64):ZZ64
     opr DOT(self,b:ZZ64):ZZ64
     opr TIMES(self,b:ZZ64):ZZ64
     opr juxtaposition(self,b:ZZ64):ZZ64
     opr DOTTIMES(self,b:ZZ64):ZZ64
+    opr BOXDOT(self,b:ZZ64):ZZ64
+    opr BOXTIMES(self,b:ZZ64):ZZ64
     opr DIV(self,b:ZZ64):ZZ64
     opr REM(self,b:ZZ64):ZZ64
     opr MOD(self,b:ZZ64):ZZ64
@@ -750,14 +770,19 @@ value object ZZ extends { AnyIntegral, Integral[\ZZ\] }
     opr MAXNUM(self, other:ZZ): ZZ
     opr -(self): ZZ
     opr DOTMINUS(self): ZZ
+    opr BOXMINUS(self): ZZ
     opr +(self, b: ZZ): ZZ
     opr DOTPLUS(self, b: ZZ): ZZ
+    opr BOXPLUS(self, b: ZZ): ZZ
     opr -(self, b: ZZ): ZZ
     opr DOTMINUS(self, b: ZZ): ZZ
+    opr BOXMINUS(self, b: ZZ): ZZ
     opr DOT(self, b: ZZ): ZZ
     opr juxtaposition(self, b: ZZ): ZZ
     opr TIMES(self, b: ZZ): ZZ
     opr DOTTIMES(self, b: ZZ): ZZ
+    opr BOXDOT(self, b: ZZ): ZZ
+    opr BOXTIMES(self, b: ZZ): ZZ
     opr /(self,other:ZZ):QQ
     opr DIV(self, b: ZZ): ZZ
     opr REM(self, b: ZZ): ZZ

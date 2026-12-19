@@ -147,14 +147,19 @@ value object NN32 extends { AnyIntegral, Integral[\NN32\] }
     opr MAXNUM(self, other:NN32): NN32
     opr -(self):NN32
     opr DOTMINUS(self):NN32
+    opr BOXMINUS(self):NN32
     opr +(self,b:NN32):NN32
     opr DOTPLUS(self,b:NN32):NN32
+    opr BOXPLUS(self,b:NN32):NN32
     opr -(self,b:NN32):NN32
     opr DOTMINUS(self,b:NN32):NN32
+    opr BOXMINUS(self,b:NN32):NN32
     opr DOT(self,b:NN32):NN32
     opr TIMES(self,b:NN32):NN32
     opr juxtaposition(self,b:NN32):NN32
     opr DOTTIMES(self,b:NN32):NN32
+    opr BOXDOT(self,b:NN32):NN32
+    opr BOXTIMES(self,b:NN32):NN32
     opr DIV(self,b:NN32):NN32
     opr REM(self,b:NN32):NN32
     opr MOD(self,b:NN32):NN32
