@@ -2207,3 +2207,7 @@ The cold read of these changes, 2026-12-12, its flags settled by the writer (`ex
   - `revival-changes.md`, the fourth `where` form: an example, and "checked" once the static arguments are known.
   - `build-and-caches.md`: the `✎` said to be part of the name.
   - `tests-writing.md`: every backslash of a value written twice, as the team's `compiler_tests/XXX10a.test` does; the `matches` check named; the key matches the message for the pair declared first.
+
+## The checker's whole-suite run, 2026-12-19
+
+- `tests-running.md`, "When to run a whole suite": a change to the checker's Java or Scala runs `ant testOneLibrary` after `ant testQuick`; the pointer to the tracks corrected from "below" to "above". `explorations/reviews/batch-42-review.md`, finding judge-gate.1, and its point 1 for the coordinator's practice; `build.xml`, targets `testQuick` and `testOneLibrary`. Settled by the coordinator's task of 2026-12-19.

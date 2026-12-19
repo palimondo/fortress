@@ -67,7 +67,7 @@ Put a `-D` switch on the `java` line of a run by hand; the `java` line in `harne
 
 - The gate runs every suite once, on the tree that lands (`gate.md`). Your brief says whether you run the gate.
 - If your edit changes the Java or Scala of the checker, of walk, of a phase that both paths share or of such a class under `nativeHelpers/`, run all the tests that it reaches. Run them once, after your last edit of code. The run needs no commit.
-  - For the checker, run `ant testQuick`: the compiler, othercompiler and library tracks at once (below).
+  - For the checker, run `ant testQuick`, then `ant testOneLibrary`: the compiler, othercompiler and library tracks at once, then the onelibrary track (above). The one library's programs also go through the checker.
   - For walk, run `ant testSystem`. It is the same as its four shards run by hand.
   - For a shared phase (under `compiler/`: name binding, DSL grammars, desugaring, the marking of overloaded calls in `OverloadRewriter`), the parser or such a class, run both.
 - Quote the verdict lines and the command in your report, with the commit if your code is committed.
