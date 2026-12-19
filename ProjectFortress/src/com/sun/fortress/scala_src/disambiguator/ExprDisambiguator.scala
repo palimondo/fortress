@@ -159,7 +159,9 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
         val params = extractParamNames(old_params)
         // Include trait declarations and inherited methods
         val (vars, gettersAndSetters, fns) = partitionDecls(decls, params)
-        val inheritedMs = inheritedMethods(extendsClause)
+        val (inheritedMs, inheritedAccessors) = inheritedMethods(extendsClause)
+        checkAccessorsBesideInherited(params ++ vars ++ gettersAndSetters, fns,
+                                      inheritedMs, inheritedAccessors, name)
         // Do not extend the environment with "fields", getters, or setters in a trait.
         // References to all three must have an explicit receiver.
         extendWithVars(Set(NF.makeId(span, "self")))
@@ -246,7 +248,9 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
         val params = extractParamNames(old_params)
         // Include trait declarations and inherited methods
         val (vars, gettersAndSetters, fns) = partitionDecls(decls, params)
-        val inheritedMs = inheritedMethods(extendsClause)
+        val (inheritedMs, inheritedAccessors) = inheritedMethods(extendsClause)
+        checkAccessorsBesideInherited(params ++ vars ++ gettersAndSetters, fns,
+                                      inheritedMs, inheritedAccessors, name)
         val fields = params ++ vars
         // Do not extend the environment with "fields", getters, or setters in a trait.
         // References to all three must have an explicit receiver.
@@ -326,7 +330,7 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
        * environment with all the newly bound variables and methods
        * TODO: Insert inherited method names into the environment.
        */
-      case SObjectExpr(info@SASTNodeInfo(span),
+      case oe@SObjectExpr(info@SASTNodeInfo(span),
                        STraitTypeHeader(sparams, mods, name, where,
                                         throwsC, contract, extendsC,
                                         params, decls),
@@ -334,7 +338,9 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
         val extendsClause = walk(extendsC).asInstanceOf[List[TraitTypeWhere]]
         // Include trait declarations and inherited methods
         val (vars, gettersAndSetters, fns) = partitionDecls(decls, Set[Id]())
-        val inheritedMs = inheritedMethods(extendsClause)
+        val (inheritedMs, inheritedAccessors) = inheritedMethods(extendsClause)
+        checkAccessorsBesideInherited(vars ++ gettersAndSetters, fns,
+                                      inheritedMs, inheritedAccessors, oe)
         val old_env = env
         extendWithVars(Set(NF.makeId(span, "self")))
         extendWithFields(vars)
@@ -989,8 +995,37 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
                                               case fname: Id => Set(fname.getText)
                                               case _ => Set[String]() })
     for (id <- paramFields ++ vars ++ getterAndSetterIds if (fnNames.contains(id.getText)))
-        error("Getter/setter declarations should not be overloaded with method declarations.", id)
+        error(accessorBesideMethod, id)
     (vars, getterAndSetterIds, fns)
+  }
+
+  private val accessorBesideMethod =
+    "Getter/setter declarations should not be overloaded with method declarations."
+
+  /**
+   * Getter and setter names may not overlap ordinary method names (traits.tex, "Method
+   * Declarations"), also where the trait, object or object expression inherits one of the
+   * two: its own fields, getters and setters (accessors) beside the dotted methods that it
+   * inherits, its own dotted methods (fns) beside the getters and setters that it inherits,
+   * and the two inherited, reported at the declaration (at). A name that the body declares
+   * as both is partitionDecls's.
+   */
+  private def checkAccessorsBesideInherited(accessors: Set[Id], fns: Set[FnDecl],
+                                            inheritedMs: Set[FnDecl],
+                                            inheritedAccessors: Set[String], at: HasAt): Unit = {
+    def text(n: IdOrOpOrAnonymousName): Option[String] = n match {
+      case id: Id => Some(id.getText)
+      case _ => None
+    }
+    val ownAccessors = accessors.map(_.getText)
+    val ownMethods = fns.flatMap(fd => text(NU.getName(fd)))
+    val inheritedMethodNames = inheritedMs.flatMap(fd => text(NU.getName(fd)))
+    for (id <- accessors if inheritedMethodNames(id.getText) && !ownMethods(id.getText))
+      error(accessorBesideMethod, id)
+    for (fd <- fns; n <- text(NU.getName(fd)) if inheritedAccessors(n) && !ownAccessors(n))
+      error(accessorBesideMethod, NU.getName(fd))
+    for (n <- inheritedAccessors & inheritedMethodNames if !ownAccessors(n) && !ownMethods(n))
+      error(accessorBesideMethod, at)
   }
 
   private def joinFields(vars: Set[Id], new_vars: Set[Id]) =
@@ -1005,7 +1040,7 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
 
   /**
    * Given a list of TraitTypeWhere that some trait or object extends,
-   * this method returns a pair of sets of getters/setter ids and method declarations that
+   * this method returns a pair of sets: the method declarations and the getter/setter names that
    * the trait receives through inheritance. The implementation of this method is somewhat
    * involved, since at this stage of compilation, not all types are
    * fully formed. (In particular, types in extends clauses of types that
@@ -1014,7 +1049,7 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
    * @param extended_traits
    * @return
    */
-  private def inheritedMethods(extended_traits: List[TraitTypeWhere]): Set[FnDecl] = {
+  private def inheritedMethods(extended_traits: List[TraitTypeWhere]): (Set[FnDecl], Set[String]) = {
     exprInheritedMethods(extended_traits, env)(error)
   }
 
