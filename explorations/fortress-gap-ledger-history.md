@@ -23069,3 +23069,9 @@ note added
 rewritten
 
 | 1368 | compiled, a dotted call at a pair's elements on a generic trait that an object instantiates at the pair dies, 'NoSuchMethodError: … … | FIXED | implementation gap (codegen) | `basic/expressions/method-invocation.tex`, "Dotted Method Invocations" | `ProjectFortress/one_library_tests/OneLibraryRunTupleElementsThroughGenericTrait.test` | climb batch 39 rung S's skeptic | fixed `3a681df65`; promoted from XXXOneLibraryRunTupleElementsThroughGenericTrait; full text: history, R-1368 |
+
+### Row 841
+
+rewritten
+
+| 841 | walk compares no component with the apis it exports, so a component whose trait leaves out a method its api declares, or declares it at another header, loads and runs under walk where the object defines it, where the text's export rule and the compiled export check refuse it | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/components/source-code.tex`, "Export Statements" | none | climb batch 22c rung A | siblings: R-816. Walk's check of missing exported names is commented out (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/BuildApiEnvironment.java:48-136`, at `733d73574`), and no pass of walk compares a trait's members with its api's. An api `trait T abstract f(): ZZ32; g(): ZZ32 end` with `mk(): T`, its component's `trait T g(): ZZ32 = 2 end` and `object O extends T f(): ZZ32 = 3 end`: `bin/fortress WalkAbsent.fss` prints 'mk().f() = 3, mk().g() = 2', rc 0; the component's `f(): String` against the api's `f(): ZZ32` prints 'mk().f() = other header', rc 0. Programs: `compile-ladder/rung-abstract-declared/REPORT.md`, section 7. Home: P-12's step. |
