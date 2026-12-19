@@ -247,7 +247,8 @@ testSystem's four shards hold 1,089 tests. The suites run at four threads; the o
 
 **The team demos** (`tests-running.md`, "Outside the gate": walk's `Coercions.java` and `NodeUtil` are edited), once on 42c515b9a7, `bash tmp/run-demos.sh tmp/demos`:
 
-PENDING-DEMOS
+    demos: 52 run, 52 reached their end
+    EXIT=0
 
 **The interpreter's suite on the compiled path** (step 10 of the brief): no list was written, and `suite-compiled/run.sh` was not run: no program of `ProjectFortress/tests/` that the list lacks can pass by this change (section 6, the reserved point; decision 11). The listed programs are the gate's step 7.
 
