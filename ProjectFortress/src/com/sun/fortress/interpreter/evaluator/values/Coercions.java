@@ -250,7 +250,7 @@ public final class Coercions {
         l = new ArrayList<FType>();
         Set<String> seen = new HashSet<String>();
         for (String s : e.youngestFrame()) {
-            if (!s.startsWith(NamingCzar.LIFTED_COERCION_PREFIX) || !seen.add(s)) continue;
+            if (!NamingCzar.isLiftedCoercionName(s) || !seen.add(s)) continue;
             FType t;
             try {
                 t = e.getTypeNull(s.substring(NamingCzar.LIFTED_COERCION_PREFIX.length()));

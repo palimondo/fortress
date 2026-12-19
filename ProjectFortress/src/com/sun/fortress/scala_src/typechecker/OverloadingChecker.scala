@@ -1172,7 +1172,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
 
     def isDeclaredName(f: IdOrOpOrAnonymousName) = f match {
         case SId(_,_,str) => IdentifierUtil.validId(str) ||
-                             str.startsWith(com.sun.fortress.compiler.NamingCzar.LIFTED_COERCION_PREFIX)
+                             com.sun.fortress.compiler.NamingCzar.isLiftedCoercionName(str)
         case SOp(_,_,str,_,_) => NU.validOp(str)
         case _ => false
     }

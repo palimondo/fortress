@@ -9624,7 +9624,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         FnRef ref = (FnRef) fn;
         if (localFunctionOrNull(ref) != null) return null;
         if (!(arg instanceof IntLiteralExpr || arg instanceof FloatLiteralExpr) || !numeralTyped(arg)) return null;
-        if (!ref.getOriginalName().getText().startsWith(NamingCzar.LIFTED_COERCION_PREFIX)) return null;
+        if (!NamingCzar.isLiftedCoercionName(ref.getOriginalName().getText())) return null;
         Option<Type> ft = ref.getInfo().getExprType();
         if (ft.isNone() || !(ft.unwrap() instanceof ArrowType)) return null;
         Type range = ((ArrowType) ft.unwrap()).getRange();
@@ -9638,7 +9638,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         FnRef ref = (FnRef) x.getFunction();
         Expr arg = x.getArgument();
         if (!(arg instanceof IntLiteralExpr || arg instanceof FloatLiteralExpr) || !numeralTyped(arg)) return false;
-        if (!ref.getOriginalName().getText().startsWith(NamingCzar.LIFTED_COERCION_PREFIX)) return false;
+        if (!NamingCzar.isLiftedCoercionName(ref.getOriginalName().getText())) return false;
         return ref.getStaticArgs().size() >= (arg instanceof FloatLiteralExpr ? 4 : 3);
     }
 
@@ -9869,7 +9869,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             FnDecl f = (FnDecl) d;
             FnHeader h = f.getHeader();
             String name = NodeUtil.nameString(NodeUtil.getName(f));
-            if (!name.startsWith(NamingCzar.LIFTED_COERCION_PREFIX) || f.getBody().isNone()) continue;
+            if (!NamingCzar.isLiftedCoercionName(name) || f.getBody().isNone()) continue;
             List<Param> ps = h.getParams();
             if (ps.size() != 1 || ps.get(0).getIdType().isNone() || h.getReturnType().isNone()) continue;
             Type pt = (Type) ps.get(0).getIdType().unwrap();

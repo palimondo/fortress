@@ -1826,6 +1826,14 @@ public class NamingCzar {
     }
 
     /**
+     * Whether name is a lifted coercion's: a coercion declaration that the desugarer renamed
+     * and lifted out of its type (makeLiftedCoercionName).
+     */
+    public static boolean isLiftedCoercionName(String name) {
+        return name.startsWith(LIFTED_COERCION_PREFIX);
+    }
+
+    /**
      * @param fnName
      * @return
      */
