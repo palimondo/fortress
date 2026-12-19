@@ -167,6 +167,7 @@ import com.sun.fortress.repository.ProjectProperties;
 import com.sun.fortress.runtimeSystem.BAlongTree;
 import com.sun.fortress.runtimeSystem.InitializedInstanceField;
 import com.sun.fortress.runtimeSystem.InitializedStaticField;
+import com.sun.fortress.runtimeSystem.Flatten;
 import com.sun.fortress.runtimeSystem.InstantiatingClassloader;
 import com.sun.fortress.runtimeSystem.MethodInstantiater;
 import com.sun.fortress.runtimeSystem.Naming;
@@ -1048,18 +1049,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         bmv.visitCode();
         bmv.visitVarInsn(ALOAD, 0);
         bmv.visitVarInsn(ALOAD, 1);
-        String owner = NamingCzar.jvmTypeDesc(tuple, thisApi(), false, true);
-        List<Type> elements = tuple.getElements();
-        int l = elements.size();
-        for (int i = 0; i < l; i++) {
-            Type t = elements.get(i);
-            String m = InstantiatingClassloader.TUPLE_TYPED_ELT_PFX + (i + Naming.TUPLE_ORIGIN);
-            String elementDesc = NamingCzar.jvmTypeDesc(t, thisApi(), true, true);
-            if (i < l-1) bmv.visitInsn(DUP);
-            bmv.visitMethodInsn(INVOKEINTERFACE, owner, m, "()" + elementDesc);
-            InstantiatingClassloader.generalizedCastTo(bmv, NamingCzar.jvmTypeDesc(t, thisApi(), false, true));
-            if (i < l-1) bmv.visitInsn(SWAP);
-        }
+        pushTupleElements(bmv, NamingCzar.jvmTypeDesc(tuple, thisApi(), Flatten.Role.CLASS));
         bmv.visitMethodInsn(fwdOp, fwdClass, fwdName, fwdSig);
         String returned = Naming.sigRet(thisSig);
         if (!returned.equals(Naming.sigRet(fwdSig)) ||
@@ -1068,6 +1058,24 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         bmv.visitInsn(ARETURN);
         bmv.visitMaxs(Naming.ignoredMaxsParameter, Naming.ignoredMaxsParameter);
         bmv.visitEnd();
+    }
+
+    /*
+     * Replaces the boxed tuple of the class tupleName on the stack by its elements, in order,
+     * each cast to its own type: the JVM parameters of a method that takes the tuple spread
+     * (Flatten).  The bridges above and the dispatch method's tuple arms (OverloadSet) emit it.
+     */
+    public static void pushTupleElements(MethodVisitor mv, String tupleName) {
+        List<String> elements = Flatten.tupleElements(tupleName);
+        int n = elements.size();
+        for (int k = 0; k < n; k++) {
+            String e = elements.get(k);
+            String m = InstantiatingClassloader.TUPLE_TYPED_ELT_PFX + (k + Naming.TUPLE_ORIGIN);
+            if (k < n-1) mv.visitInsn(DUP);
+            mv.visitMethodInsn(INVOKEINTERFACE, tupleName, m, "()" + Naming.internalToDesc(e));
+            InstantiatingClassloader.generalizedCastTo(mv, Naming.internalToType(e));
+            if (k < n-1) mv.visitInsn(SWAP);
+        }
     }
 
 
@@ -1562,7 +1570,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                 continue;
             byName.putItem(t._2().replaceIn(assoc.first()), t);
         }
-        String receiverClass = NamingCzar.jvmTypeDescAsTrait(tt, component.getName());
+        String receiverClass = NamingCzar.jvmTypeDesc(tt, component.getName(), Flatten.Role.INTERFACE);
         int op = springBoardClass == null ? INVOKEVIRTUAL : INVOKEINTERFACE;
         Set<String> written = new HashSet<String>();
         cw.startBridges();
@@ -1576,21 +1584,21 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                 Type boxed = paramTypeAtInstance(declared, d._2());
                 if (declared instanceof TupleType || !takesTupleBoxed(boxed)) continue;
                 TupleType tuple = (TupleType) ((TupleType) boxed).getElements().get(0);
-                String elements = NamingCzar.jvmTypeDesc(tuple, thisApi(), false);
+                String elements = NamingCzar.jvmTypeDesc(tuple, thisApi(), Flatten.Role.PARAMETERS);
                 boolean taken = false;
                 for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> m : decls) {
                     Type at = paramTypeAtInstance(NodeUtil.getParamType(m._1().parameters(), span), m._2());
                     if (m != d && !takesTupleBoxed(at) && at instanceof TupleType &&
-                        elements.equals(NamingCzar.jvmTypeDesc(at, thisApi(), false))) {
+                        elements.equals(NamingCzar.jvmTypeDesc(at, thisApi(), Flatten.Role.PARAMETERS))) {
                         taken = true;
                         break;
                     }
                 }
                 if (taken) continue;
-                String rangeDesc = NamingCzar.jvmBoxedTypeDesc(d._2().replaceIn(df.getReturnType().unwrap()),
-                                                               component.getName());
-                String elementsSig = NamingCzar.jvmSignatureFor(tuple, rangeDesc, -1, tt, component.getName());
+                String rangeDesc = NamingCzar.jvmTypeDesc(d._2().replaceIn(df.getReturnType().unwrap()),
+                                                          component.getName(), Flatten.Role.RESULT);
                 String boxedSig = NamingCzar.jvmSignatureFor(boxed, rangeDesc, -1, tt, component.getName());
+                String elementsSig = Flatten.spreadParameter(boxedSig);
                 String mname = singleName(df.name());
                 if (!written.add(mname + elementsSig)) continue;
                 if (viaFirst == null) {
@@ -1600,7 +1608,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                 MethodVisitor bmv = cw.visitMethod(ACC_PUBLIC, mname, elementsSig, null, null);
                 bmv.visitCode();
                 bmv.visitVarInsn(ALOAD, 0);
-                for (int i = 1; i <= tuple.getElements().size(); i++)
+                for (int i = 1; i <= Flatten.parameterCount(elementsSig); i++)
                     bmv.visitVarInsn(ALOAD, i);
                 makeTupleOfSpecifiedType(bmv, tuple);
                 bmv.visitMethodInsn(op, receiverClass, mname, boxedSig);
@@ -4956,8 +4964,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 
     /* The same, in the method that m writes. */
     private void makeTupleOfSpecifiedType(MethodVisitor m, Type t) {
-        String tcn =  NamingCzar.jvmTypeDesc(t, thisApi(), false, true);
-        String arg_sig = NamingCzar.jvmTypeDesc(t, thisApi(), true, false);
+        String tcn =  NamingCzar.jvmTypeDesc(t, thisApi(), Flatten.Role.CLASS);
+        String arg_sig = NamingCzar.jvmTypeDesc(t, thisApi(), Flatten.Role.PARAMETERS);
         String sig = Naming.makeMethodDesc(arg_sig,Naming.internalToDesc(tcn));
         tcn = "Concrete" + tcn;
         m.visitMethodInsn(INVOKESTATIC,
@@ -6270,14 +6278,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             // iterate, pushing parameters, beginning at zero.
            // TODO actually handle N>0 parameters.
 
-            int numParams = params.size();
-            //if only a single parameter which is a tuple, signature will give them individually
-            if (numParams == 1 && (params.get(0).getIdType().unwrap() instanceof TupleType)) {
-            	Param p0 = params.get(0);
-                TupleType tuple_type = ((TupleType) p0.getIdType().unwrap());
-                List<Type> tuple_types = tuple_type.getElements();
-                numParams = tuple_types.size();
-            }
+            /* The factory's JVM parameters are its descriptor's: one tuple parameter spread
+               into its elements (Flatten). */
+            int numParams = Flatten.parameterCount(sig);
             for (int stack_offset = 0; stack_offset < numParams; stack_offset++) {
                 // when we unbox, this will be type-dependent
                 mv.visitVarInsn(ALOAD, stack_offset);
