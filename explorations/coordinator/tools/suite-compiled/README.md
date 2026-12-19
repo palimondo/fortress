@@ -9,11 +9,11 @@ The gate's step 7, by the curator's decision P-103, "The suite's verdict is the 
 
 ## The step
 
-Each program of the list is compiled and run under its library, and one whose run then fails and that imports a helper component of `ProjectFortress/test_library/` is linked (`fortress link`), which builds that helper as `fortress compile` does not, and run again (ledger R-1284): the one library (`FORTRESS_LIBRARY=one`) where it passes there, else the compiler's prelude. Each program of `ProjectFortress/tests/` that the batch added or changed, and that the list does not hold, is tried under both. A program passes as the harness judges it under walk: the compile and the run exit 0 and neither prints `fail` or `FAIL`, unless its name holds `QuickCheckTest`; a program whose `.test` names a refusal at load passes when the compile refuses it as the keys name. The `XXX` prefix is not turned round: it marks walk's expected failure, and the list holds the programs whose own asserts pass compiled.
+Each program of the list is compiled and run under its library, and one whose run then fails and that imports a helper component of `ProjectFortress/test_library/` is linked (`fortress link`), which builds that helper as `fortress compile` does not, and run again (ledger R-1284): the one library (`FORTRESS_LIBRARY=one`) where it passes there, else the compiler's prelude. Each program of `ProjectFortress/tests/` that the batch added or changed, its `.fss` or its `.test` alone, and that the list does not hold, is tried under both. A program passes as the harness judges it under walk: the compile and the run exit 0 and neither prints `fail` or `FAIL`, unless its name holds `QuickCheckTest`; a program whose `.test` names a refusal at load passes when the compile refuses it as the keys name. The `XXX` prefix is not turned round: it marks walk's expected failure, and the list holds the programs whose own asserts pass compiled.
 
 A listed program that fails turns the gate red, unless a rung's manifest entry declares it leaving the list (`expectedMoves`, "path (library): reason"). A listed program that a judge of the batch rules leaving, where no manifest declared it, leaves by the list's edit in the repair's commit, since the gate's command takes its declared programs from the manifests alone (`climb-batch-workflow.js`, `expectedMoves`); climb batch 39b's `tests/Array2SliceAtNonzeroBase.fss` was the first, its pass on the rung's tree and its failure on the merged tree two draws of the identity-hash order of the code generator's bridge choice (`compile-ladder/climb-batch-39b/JUDGE-gate.md`). A listed program that the batch renamed, as a promotion renames a file, is judged under its new name: `run.sh` maps each rename since the base, git's own and a deleted program and an added one whose names differ by the `XXX` prefix alone, and the new name runs under both libraries as a tried program does. Its verdict at its listed library stands, after a `RENAMED` line: one that passes stays, under the one library where it passes there; one that fails prints `LEAVES` and leaves the list, declared or not, and is not red, since a rename is most often the promotion of an `XXX` walk test that the rung's fix made pass under walk, where the compiled path has no such fix yet, which is no regression of the compiled path. Climb batch 38b's promotion of the listed `tests/XXXOverrideKeepsOtherOverloadsWalk.fss`, its file rewritten past git's measure of a rename, left the list with no red line, its new name a tried program that failed (`reviews/batch-38b-review.md`, Part 1, finding 3). A listed program whose file is gone and that no rename maps leaves the list. A tried program that passes joins the list; the gate writes the new list into its outputs, and the commit stage lands it in the list's place.
 
-The list grows in two ways. The gate tries the batch's new and changed programs of `tests/`, so a new test that passes compiled joins at its landing. A rung whose change is on the compiled path runs, after its edit, the programs that its change can make pass, and adds to the list those that pass (its step 10); this is the way an old program joins when a fix of the compiled path reaches it.
+The list grows in two ways. The gate tries the batch's new and changed programs of `tests/`, and each program whose `.test` alone the batch added or changed, so a new test that passes compiled joins at its landing, and so does a refusal program whose key a rung widened to the compiled checker's words. A rung whose change is on the compiled path runs, after its edit, the programs that its change can make pass, and adds to the list those that pass (its step 10); this is the way an old program joins when a fix of the compiled path reaches it.
 
 ## The microGPT compile
 
@@ -57,3 +57,24 @@ The program fails in 8 of 8 compiles from the caches that the library order leav
     JOINS	one	tests/XXXUndeclaredChainOperatorWalk.fss
 
 The three that join are refused at compile with the message their `.test` names, as walk refuses them at load: `Operator NOTEQUIV is not defined.`, `NaturalNumeral cannot be written in a program except as a parameter's type.` and `Operator APPROX is not defined.` The count did not judge the 119 programs of `tests/` that carry such a key by it, so others of them may pass compiled by their own verdict; they join as the batches change them, or as a rung adds them.
+
+## A program whose `.test` alone changed
+
+Until climb batch 42's run 3, the step tried a program only where its `.fss` changed since the base, so a rung that widened a refusal program's key to the compiled checker's words, and left the program as it was, left it untried: climb batch 42b's rung W2 widened the key of `tests/ReturnRuleTupleInstanceRefused.test` (`ca0ddd1fcb`), and the program passed the driver under the one library and stayed off the list (`reviews/batch-42b-review.md`, process finding 5, and its list for run 3, item 16). The step now maps each `.test` of `tests/` that the batch added, changed or renamed to the `.fss` beside it, where that file exists, and tries the program as it tries a changed one.
+
+The change shown on a scratch branch, `scratch-suite-test-only`, in a worktree of its own made at `39bd2b2d70` and built by `ant compileAll`: `6dedf9bb34` sets that `.test` to W1's key, the one before `ca0ddd1fcb`, and `dc411ab3a5` sets it back to W2's, so that between the two only the `.test` changes; the list is the gate's list's `#` lines alone, so that nothing else runs. The command, the same before and after:
+
+    explorations/coordinator/tools/suite-compiled/run.sh tmp/sc/list.tsv 6dedf9bb34 tmp/sc/work tmp/sc/out-<before|after>
+
+Expected, stated before the runs: before the change no candidate, since the program's `.fss` did not change; after it one, which joins under the one library, as the review found it passing the driver there. Before (`run.sh` as at `dc411ab3a5`), `EXIT=0`:
+
+    LISTED	0	PASS 0	FAIL 0	LEAVES 0	GONE 0
+    CANDIDATES	0	JOINS 0
+
+After (`94f454208e`, the new `run.sh` on the same pair, its work folder's caches reused), `EXIT=0`:
+
+    LISTED	0	PASS 0	FAIL 0	LEAVES 0	GONE 0
+    CANDIDATES	1	JOINS 1
+    JOINS	one	tests/ReturnRuleTupleInstanceRefused.fss
+
+The compile refuses the program under both libraries with the words W2's key names, "should be a subtype of the" and, on the next line, "return type of", which W1's key, a single space between them, did not meet; `verdicts.tsv` gives "refused at compile as its .test names" for each.

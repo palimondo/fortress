@@ -6,10 +6,11 @@
 # passes compiled by its own verdict: the program as a path under ProjectFortress/, the library "one"
 # (FORTRESS_LIBRARY=one) or "prelude" (the compiler's own). The gate's list is
 # explorations/compile-ladder/gate/suite-compiled.tsv. Each listed program whose file exists is compiled and run
-# under its library. Each program of ProjectFortress/tests/ that git diff --diff-filter=AMR <base> HEAD names and
-# the list does not hold, a candidate, is tried under both libraries; with "-" for <base> there is none. A listed
-# program that the batch renamed, its old file gone, is judged under its new name, which runs as a candidate does
-# (<work-dir>/renames.tsv, below); one that fails prints LEAVES and is not red (judge.py's header).
+# under its library. Each program of ProjectFortress/tests/ that git diff --diff-filter=AMR <base> HEAD names, by its
+# .fss or by its .test alone, and the list does not hold, a candidate, is tried under both libraries; with "-" for
+# <base> there is none. A listed program that the batch renamed, its old file gone, is judged under its new name,
+# which runs as a candidate does (<work-dir>/renames.tsv, below); one that fails prints LEAVES and is not red
+# (judge.py's header).
 # judge.py beside this script judges each by its own verdict, as the suite's harness judges it under walk, never
 # against an earlier run, writes <out-dir>/verdicts.tsv and <out-dir>/list.tsv (the list after this run, which
 # the gate's commit stage lands in the list's place) and prints its lines (its header). Exit 1 when a listed
@@ -46,10 +47,15 @@ unset JAVA_TOOL_OPTIONS FORTRESS_LIBRARY FORTRESS_CACHES
 mkdir -p "$W/prelude/root" "$W/one/root" "$O"
 
 # The candidates: the programs of ProjectFortress/tests/ added, changed or renamed since <base>, a rename by its
-# new name, so that a program promoted with git mv is tried again, that the list does not hold, less the files the
-# harness does not run as tests (FileTests.interpreterSuite).
+# new name, so that a program promoted with git mv is tried again, and each program whose X.test beside it was
+# added, changed or renamed while its X.fss was not, since the keys are its verdict's (judge.py) and a rung that
+# widens a refusal's key leaves the program as it was (climb batch 42b's W2 and tests/ReturnRuleTupleInstanceRefused,
+# reviews/batch-42b-review.md, process finding 5); each whose file exists, once, that the list does not hold, less
+# the files the harness does not run as tests (FileTests.interpreterSuite).
 { [ "$BASE" = - ] || git diff --name-only --diff-filter=AMR "$BASE" HEAD -- ProjectFortress/tests ; } \
-    | sed -n 's|^ProjectFortress/\(tests/[^/]*\.fss\)$|\1|p' \
+    | sed -n -e 's|^ProjectFortress/\(tests/[^/]*\.fss\)$|\1|p' \
+             -e 's|^ProjectFortress/\(tests/[^/]*\)\.test$|\1.fss|p' \
+    | awk '!seen[$0]++' | while read -r p ; do [ -f "ProjectFortress/$p" ] && echo "$p" ; done \
     | grep -v -E '(Syntax|DynamicSemantics|Satisfiability)\.fss$|GenomeUtil' \
     | grep -v -x -F -f <(grep -v '^#' "$LIST" | cut -f1) > "$W/candidates.txt"
 

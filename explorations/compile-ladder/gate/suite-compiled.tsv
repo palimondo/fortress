@@ -245,6 +245,7 @@ tests/RangeTupleShiftWalk.fss	one
 tests/RatioReadAtQQWalk.fss	one
 tests/RationalTest.fss	one
 tests/ReplicaTest.fss	one
+tests/ReturnRuleTupleInstanceRefused.fss	one
 tests/SaturatingOperatorsWalk.fss	one
 tests/SequentialGeneratorMap.fss	one
 tests/SetterTwoBoundsOneAppliesWalk.fss	one
