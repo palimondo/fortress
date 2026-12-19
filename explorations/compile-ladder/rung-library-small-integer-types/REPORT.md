@@ -6,11 +6,12 @@
 - deviation: no narrow, widen, signed, unsigned, big or partitionL on the four (review-queue item 677), and no coercion into RR32 or RR64 (fork X26), where NN32 has the low-bits names (FortressBuiltin.fss:385-393)
 - deviation: =, < and the bitwise operators bind ZZ32's helpers (simpleIntArith.intEQ, intLT, intBitAnd, intBitOr, intBitXor), where NN32 binds unsigned ones of its own (FortressBuiltin.fss:303)
 - deviation: the four types' operations share one computing class, nativeHelpers/SmallIntegers.java:1, where each NN32 helper computes in its own body
-- historical: Library/FortressLibrary.fsi, Library/FortressLibrary.fss, ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi, ProjectFortress/LibraryBuiltin/FortressBuiltin.fss, ProjectFortress/src/com/sun/fortress/compiler/NamingCzar.java, compiler/codegen/CodeGen.java, compiler/desugarer/CoercionDesugarer.scala, compiler/nativeInterface/FortressMethodAdapter.java, compiler/runtimeValues/FZZ.java, interpreter/evaluator/BuildEnvironments.java, runtimeSystem/Naming.java, scala_src/typechecker/CoercionOracle.scala (each under ProjectFortress/src/com/sun/fortress/ where no folder is given)
+- historical: Library/FortressLibrary.fsi, Library/FortressLibrary.fss, Library/ReflectiveQuickCheck.fss, ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi, ProjectFortress/LibraryBuiltin/FortressBuiltin.fss, ProjectFortress/src/com/sun/fortress/compiler/NamingCzar.java, compiler/codegen/CodeGen.java, compiler/desugarer/CoercionDesugarer.scala, compiler/nativeInterface/FortressMethodAdapter.java, compiler/runtimeValues/FZZ.java, interpreter/evaluator/BuildEnvironments.java, runtimeSystem/Naming.java, scala_src/typechecker/CoercionOracle.scala (each under ProjectFortress/src/com/sun/fortress/ where no folder is given)
 
 One launch worked this rung. Commits on wip/rung-library-small-integer-types, from the base 47ec9dd496:
 b1dc90672b (step 1, the tests), db7276ebfc (step 2, the declarations), d56d11ec17 (the dispatch cache's cases),
-535c6ef50d (NN16 as a value refused), 8bc31057fd (the reflective generator's table), and this report's commit.
+535c6ef50d (NN16 as a value refused), 8bc31057fd (the reflective generator's table), a376210c7a (the refusal key and
+step 7's list), and the report's commits.
 
 ## 1. What changed and why
 
@@ -126,8 +127,11 @@ The dispatch cache's key element, written in step 2 before its test, was shown n
 The team's `tests/ReflectiveQuickCheckTest.fss` failed in the walk suite on db7276ebfc (`genType` drew one of the
 four types below `AnyIntegral`, and no generator was found); its fix is the table's four rows (8bc31057fd).
 
-The passing runs, on the final code (build of db7276ebfc's sources; the later commits edit tests and
-ReflectiveQuickCheck.fss only):
+The last runs after the last change of code (8bc31057fd) are the suites of section 9: the walk suite ran each of
+these programs green (`SmallIntegerTypes OK`, `NumeralOutOfRangeSmallIntegers OK Saw expected refusal at load`,
+`NumberTypeAsValueSmallRefusedWalk OK Saw expected refusal at load`, `ReflectiveQuickCheckTest OK`; 1,092 tests,
+0 failures), and step 7's runner judged the new programs under the one library. The harness runs before them, on
+the build of db7276ebfc's sources (the later commits edit tests and ReflectiveQuickCheck.fss only):
 
     harness-one.sh .../h3 SmallIntegerTypes IntegerConversionsWalk SaturatingOperatorsWalk WrapOperatorsRungD DoubleStruckNumberAliases NumeralOutOfRangeSmallIntegers(.fss, .test) NumeralDispatchCacheWalk
     OK (7 tests)
@@ -291,7 +295,51 @@ changed nothing, so `change`'s results stand for `pass`'s.
 
 ## 9. The suites
 
-SUITES-PLACEHOLDER
+The change reaches the Java of walk, of the checker, of the code generator and of nativeHelpers, so the three suites
+ran once each, one at a time, after the last edit of code (8bc31057fd; testSystem's first run, on db7276ebfc, found
+ReflectiveQuickCheckTest red, section 2, and the second run followed the fix):
+
+    ant testQuick         BUILD SUCCESSFUL, Total time: 8 minutes 30 seconds
+                          Tests run: 105, Failures: 0 / Tests run: 69, Failures: 0 / Tests run: 1688, Failures: 0
+    ant testOneLibrary    BUILD SUCCESSFUL, Total time: 20 minutes 55 seconds
+                          Tests run: 892, Failures: 0, Errors: 0
+    ant testSystem        BUILD SUCCESSFUL, Total time: 10 minutes 59 seconds
+                          Tests run: 270 / 274 / 276 / 272, Failures: 0, Errors: 0 (1,092 in four shards)
+    ant testSystem (db7276ebfc, before the generator's rows)
+                          Tests run: 271, Failures: 1 ... ReflectiveQuickCheckTest FAILED
+
+The interpreter's suite on the compiled path (step 10), for the programs that the change can make pass, each under
+both libraries, and the change's listed programs under the one library:
+
+    explorations/coordinator/tools/suite-compiled/run.sh <the list> - .../suite .../suite-out
+    LISTED  9  PASS 7  FAIL 2  LEAVES 0  GONE 0
+    tests/SmallIntegerTypes.fss                 one      PASS
+    tests/SmallIntegerTypes.fss                 prelude  FAIL  compile exit 255: File SmallIntegerTypes.fss has 41 errors.
+    tests/NumberTypeAsValueSmallRefusedWalk.fss one      PASS  refused at compile as its .test names
+    tests/NumberTypeAsValueSmallRefusedWalk.fss prelude  FAIL  refused at compile, not as its .test names
+    tests/NumeralOutOfRangeSmallIntegers.fss    one      PASS  refused at compile as its .test names
+    tests/NumeralOutOfRangeSmallIntegers.fss    prelude  PASS  refused at compile as its .test names
+    tests/SaturatingOperatorsWalk.fss, DoubleStruckNumberAliases.fss, NumeralDispatchCacheWalk.fss  one  PASS
+
+The prelude declares none of the four types, so its two failures are its 'ZZ8 is undefined'. Its pass of
+NumeralOutOfRangeSmallIntegers was a coincidence of the key, which named the checker's count alone ('has 8 errors'),
+eight 'is undefined' refusals there: the key now names the checker's first words with the count,
+`(?s).*(Type mismatch binding 128|The numeral 128 is out of range for ZZ8.*NumeralOutOfRangeSmallIntegers\.fss has
+8 errors\.).*`, which walk's run above meets, and which the second judge run checks (below). The three new programs
+join explorations/compile-ladder/gate/suite-compiled.tsv under the one library.
+
+The second judge run, after the key changed (the walk suite above ran the new key: `NumeralOutOfRangeSmallIntegers
+OK Saw expected refusal at load`):
+
+    explorations/coordinator/tools/suite-compiled/run.sh <the program under both libraries> - .../suite2 .../suite-out2
+    LISTED  2  PASS 1  FAIL 1  LEAVES 0  GONE 0
+    tests/NumeralOutOfRangeSmallIntegers.fss  one      PASS  refused at compile as its .test names
+    tests/NumeralOutOfRangeSmallIntegers.fss  prelude  FAIL  refused at compile, not as its .test names: load_exception_matches=...
+
+The team demos under walk (tests-running.md, "Outside the gate"), after the last edit of code:
+
+    bash tmp/run-demos.sh tmp/demos     (the driver of rung-team-demos/REPORT.md, "Commands worked out")
+    demos: 52 run, 52 reached their end
 
 ## 10. Defects and their homes
 
