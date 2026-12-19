@@ -2305,17 +2305,14 @@ object STypesUtil {
   }
 
   /* The getters, setters and dotted methods that the types ws provide, each as its name, its
-   * number of parameters and whether it is a getter or setter: those of each trait that ws
-   * reach, less each that a trait reached strictly below its own declares again at its name
-   * and number of parameters, which keeps it from being inherited (traits.tex, "Method
-   * Declarations", "inherits") along every line that reaches it, as both paths run the
-   * declaration of the trait that declares a method again on one of two lines. */
+   * number of parameters and whether it is a getter or setter: a trait's own, and those that
+   * its supertraits provide less each that an own one of its name and number of parameters
+   * keeps from being inherited (traits.tex, "Method Declarations", "inherits"). */
   def exprProvidedMembers(ws: Iterable[TraitTypeWhere], env: NameEnv): Set[(String, Int, Boolean)] = {
-    // each trait reached, with the traits that it reaches, strictly above it
-    val above = new java.util.IdentityHashMap[TraitIndex, Set[TraitIndex]]()
-    def ofType(b: BaseType, visiting: Set[AnyRef]): Set[TraitIndex] = b match {
+    val memo = new java.util.IdentityHashMap[TraitIndex, Set[(String, Int, Boolean)]]()
+    def ofType(b: BaseType, visiting: Set[AnyRef]): Set[(String, Int, Boolean)] = b match {
       case t@STraitType(_, id, _, _) => env.typeConsIndex(id) match {
-        case i: TraitIndex => ofIndex(i, visiting) + i
+        case i: TraitIndex => ofIndex(i, visiting)
         // an alias: the type that it stands for, as uberInheritedMethods reads it
         case a: TypeAliasIndex if !visiting(a) =>
           com.sun.fortress.compiler.TypeAliasExpander.instance(a, t.getArgs) match {
@@ -2326,23 +2323,20 @@ object STypesUtil {
       }
       case _ => Set()
     }
-    def ofIndex(t: TraitIndex, visiting: Set[AnyRef]): Set[TraitIndex] =
+    def ofIndex(t: TraitIndex, visiting: Set[AnyRef]): Set[(String, Int, Boolean)] =
       if (visiting(t)) Set()
-      else if (above.containsKey(t)) above.get(t)
+      else if (memo.containsKey(t)) memo.get(t)
       else {
-        val supers = t.extendsTypes.toList.flatMap(w => ofType(w.getBaseType, visiting + t)).toSet
-        above.put(t, supers)
-        supers
+        val own = t.getters.values.toSet.map((m: FieldGetterMethod) => (m.name.getText, m.parameters.size, true)) ++
+                  t.setters.values.toSet.map((m: FieldSetterMethod) => (m.name.getText, m.parameters.size, true)) ++
+                  toSet(t.dottedMethods.secondSet).map((m: DeclaredMethod) => (m.name.getText, m.parameters.size, false))
+        val kept = own.map(m => (m._1, m._2))
+        val inherited = t.extendsTypes.toList.flatMap(w => ofType(w.getBaseType, visiting + t))
+        val provided = own ++ inherited.filter(m => !kept((m._1, m._2)))
+        memo.put(t, provided)
+        provided
       }
-    val members = ws.toList.flatMap(w => ofType(w.getBaseType, Set())).distinct.flatMap { t =>
-      (t.getters.values.toList.map((m: FieldGetterMethod) => (m.name.getText, m.parameters.size, true)) ++
-       t.setters.values.toList.map((m: FieldSetterMethod) => (m.name.getText, m.parameters.size, true)) ++
-       toSet(t.dottedMethods.secondSet).toList.map((m: DeclaredMethod) => (m.name.getText, m.parameters.size, false)))
-        .map((_, t)) }
-    members.groupBy { case (m, _) => (m._1, m._2) }.values.flatMap { same =>
-      same.collect { case (m, t) if !same.exists { case (_, u) =>
-                       (u ne t) && Option(above.get(u)).exists(_.contains(t)) } => m }
-    }.toSet
+    ws.toList.flatMap(w => ofType(w.getBaseType, Set())).toSet
   }
   
   def oldInheritedMethods(ws: Iterable[TraitTypeWhere])(implicit ta: TypeAnalyzer): Map[IdOrOpOrAnonymousName, FnAndSArgs] = {
