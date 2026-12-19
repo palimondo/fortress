@@ -67,10 +67,10 @@ Put a `-D` switch on the `java` line of a run by hand; the `java` line in `harne
 
 - The gate runs every suite once, on the tree that lands (`gate.md`). Your brief says whether you run the gate.
 - If your edit changes the Java or Scala of the checker, of walk, of a phase that both paths share or of such a class under `nativeHelpers/`, run all the tests that it reaches. Run them once, after your last edit of code. The run needs no commit.
-  - For the checker, run `ant testQuick`, then `ant testOneLibrary`: the compiler, othercompiler and library tracks at once, then the onelibrary track (above). The one library's programs also go through the checker.
+  - For the checker, run `ant testQuick`, then `ant testOneLibrary`: the compiler, othercompiler and library tracks at once, then the onelibrary track (above). The onelibrary track compiles its tests, `one_library_tests/`, through the checker too, against the one library.
   - For walk, run `ant testSystem`. It is the same as its four shards run by hand.
-  - For a shared phase (under `compiler/`: name binding, DSL grammars, desugaring, the marking of overloaded calls in `OverloadRewriter`), the parser or such a class, run both.
-- Quote the verdict lines and the command in your report, with the commit if your code is committed.
+  - For a shared phase, the parser or such a class, run the three commands above, one at a time. The shared phases are under `compiler/`: name binding, DSL grammars, desugaring, and `OverloadRewriter`, which marks the overloaded calls.
+- Quote each command and its verdict lines in your report, with the commit if your code is committed.
 - If the gate later runs on a tree that holds other changes too, that tree is another code state. Your run and the gate's run do not repeat each other.
 - After an edit of the code generator (`codegen/`, `OverloadSet`) or the runtime (`runtimeSystem/`), run your own tests, and the four-thread atomic runs (`gate.md`) if `compiler.md` asks for them. Leave the whole tracks to the gate.
 - After every other change, run only your own tests, through the scripts below, and the demos where "Outside the gate" asks for them. Leave the rest to the gate. This includes an edit of either library, though it reaches many tests. After an edit of one of the fourteen components that `OneLibraryComponents.test` compiles, also run `ant testOneLibrary` (`library.md`, "Designing a change").
