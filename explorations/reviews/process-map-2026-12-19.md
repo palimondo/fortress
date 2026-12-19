@@ -157,7 +157,7 @@ Each process gives: what it is for; where its method is written; who changes tha
 - Written in: `fortress-repo`, `references/exploring.md` and `references/committing.md`; the coordinator skill, `references/delegating.md`, "What a brief holds", and `SKILL.md` (a probe starts without asking; a method of timing goes to you first).
 - Changed by: the coordinator writes each probe's brief. No review.
 - You see: its result in an ask, where it bears on a decision of yours.
-- By hand: the brief. On the night of 16 December, your rebukes on test first traced to such briefs (`process-engineering/test-first-timeline-2026-12-19.md`, part 3).
+- By hand: the brief. On the night of 16 December, your rebukes on test first traced to such briefs (`reviews/p102-test-first-2026-12-18.md`, section 1c).
 
 **15. Reviews, archaeology and post-mortems**
 

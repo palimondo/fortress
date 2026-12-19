@@ -1,6 +1,6 @@
 # The climb batch workflow, explained, and where its roles' rules live
 
-For the curator, at your request of 2026-12-19, about 08:5x UTC. Written from the tree at `0adc43b36e`: the batch script `explorations/coordinator/climb-batch-workflow.js` with batch 42b's block spliced in, its manual `climb-batch-workflow.md`, the skills, and the transcript scout's timeline `explorations/coordinator/process-engineering/test-first-timeline-2026-12-19.md`. "Script:N" below is a line of the batch script.
+For the curator, at your request of 2026-12-19, about 08:5x UTC. Written from the tree at `0adc43b36e`: the batch script `explorations/coordinator/climb-batch-workflow.js` with batch 42b's block spliced in, its manual `climb-batch-workflow.md`, the skills, and the transcript scout's timeline `explorations/reviews/p102-test-first-2026-12-18.md`. "Script:N" below is a line of the batch script.
 
 ## The answer in plain words
 
