@@ -3534,11 +3534,15 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
 
     /**
      * The parameter types of the declaration f, applicable at its instance
-     * inf, as a call of n arguments compares them with another declaration's:
-     * one tuple parameter as its elements, a varargs parameter at its
-     * expansion to the call's arguments (overloading.tex, "Applicability for
-     * Functionals with Varargs and Keyword Parameters"), and, with receiver,
-     * a dotted method's receiver first (Overload.MethodOverload.withReceiver).
+     * inf, as a call of n arguments compares them with another declaration's,
+     * as one tuple type: one tuple parameter as its elements, a varargs
+     * parameter at its expansion to the call's arguments (overloading.tex,
+     * "Applicability for Functionals with Varargs and Keyword Parameters");
+     * with receiver, a dotted method's receiver first and its parameter type,
+     * the tuple of those, second (Overload.MethodOverload.withReceiver), so
+     * that a method of one parameter that takes the call's arguments as one
+     * tuple compares with a method of as many parameters as there are
+     * arguments (overloading.tex, "Applicability to Dotted Method Calls").
      */
     private static List<FType> atCall(SingleFcn f, SingleFcn inf, int n, boolean receiver) {
         List<FType> d = inf.getNormalizedDomain();
@@ -3547,7 +3551,8 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
             for (int j = 0; j < n; j++) expansion.add(Useful.clampedGet(d, j).deRest());
             d = expansion;
         }
-        return receiver ? Overload.MethodOverload.withReceiver((MethodClosure) f, d) : d;
+        if (!receiver) return d;
+        return Overload.MethodOverload.withReceiver((MethodClosure) f, Collections.singletonList(FTypeTuple.make(d)));
     }
 
     /**
