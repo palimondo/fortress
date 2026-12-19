@@ -23093,3 +23093,21 @@ rewritten
 rewritten
 
 | 1553 | the compiled checker refuses as ambiguous a dotted call that a subtrait's varargs `m(xs: ZZ32...)` and an inherited `m(x: ZZ32, y: ZZ32)` both take at two arguments, where the varargs one is more specific by its receiver: `x.m(n, n)` at `x: U` | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/overloading.tex`, "Overloading Resolution" | explorations/compile-ladder/rung-walk-load-check-overloads/probes/DottedVarargsTwoArgumentCall.fss | climb batch 42 rung W1's skeptic | siblings: 1525. 'Ambiguous method invocation U.m: of the declarations applicable to an argument of type (ZZ32, ZZ32), none is more specific than every other: (ZZ32, ZZ32)->String; (ZZ32...)->String.' (`FORTRESS_LIBRARY=one fortress typecheck`, the checker of cc98657cc4). The expansion at two arguments has the receiver `U`, below `T`'s (`basic/overloading.tex`, "Applicability to Dotted Method Calls"). The checker accepts the declarations, and the converse, the plain one in `U`, checks clean. Walk's half: R-1550. |
+
+### Row 19
+
+rewritten
+
+| 19 | under walk, coercion declarations parse and are then ignored; the compiled checker applies them, so that half of the claim never held | FIXED | implementation gap (walk) | `Specification-1.0-frozen/basic/conversions-coercions.tex:152-153`, "Coercion Declarations" | `ProjectFortress/tests/CoercionCallRungC.fss` | ours | fixed `b628871a2`; walk converts at a parameter, at an overloaded call and at a typed binding or assignment (`ProjectFortress/tests/CoercionCallRungC.fss` and five more); its open sites are R-387, R-395 and R-513, and its choice by the run-time value is P-59's limit (`XXXCoercionStaticRungC`). The compiled checker applies coercion declarations through `CoercionOracle`, wired by the team (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/STypeChecker.scala:159`, `:483`; `impls/Functionals.scala:386`), gated by `compiler_tests/CoercionGenericFnCompiledRungC` and `InferCoercionShapes`; full text: history, R-19 |
+
+### Row 322
+
+rewritten
+
+| 322 | an `atomic do … end` block, a `try … catch` or a `label` block as a call's argument after the first, where the arguments run in order, produces a class that fails verification on the compiled path: `VerifyError`, the stack's size at a branch target | NEGATIVE-VERIFIED | implementation gap (codegen) | `Specification/basic/expressions/atomic.tex`, "Atomic Expressions"; `Specification/basic/expressions/try.tex`, "Try Expressions" | `ProjectFortress/compiler_tests/XXXAtomicBlockLaterArgument.test` | ours | siblings: R-526. `CodeGen.forAtomicBlock`, `forTry` and `forLabel` branch from a handler, which clears the operand stack, to a label reached with the earlier arguments on it, so each is right only on an empty stack. `two(k, atomic do … end)`, `two(k, try boomVal(k) catch e Boom => e.code end)` and `two(k, label out … end out)` fail when the class loads; the test's `bump`, `caught` and `left`. Not met in an arm of a `do … also`, nor in an argument that forks, which runs in a task on an empty stack (`compiler_tests/AtomicEndsArmCompiled`, `TryInArmRungG`). Walk is right. Workaround: bind the block's value in a statement of its own. full text: history, R-322 |
+
+### Row 340
+
+rewritten
+
+| 340 | a `typecase` tuple clause spread into a call, and the other shapes below, crash the code generator where two paths reach a coercion at unlike stacks: 'Error trying to close method scope' | NEGATIVE-VERIFIED | implementation gap (codegen) | `Specification-1.0-frozen/basic/expressions/typecase.tex:53-55, 110-111`, "Typecase Expressions" | `ProjectFortress/compiler_tests/XXXTupleClauseSpreadRungG.test` | ours (the `Maybe` fork's inference probe) | siblings: R-498, R-526. ASM's `Frame.merge` fails. Shapes, measured before the checker converted a numeral at the expected type where it stands, not run since: an `if` argument coerced to an overloaded method's parameter; a size read in a clause; a numeral-valued `try` operand (R-526); a `ZZ32` function's `try` body with a numeral `catch` value. A `typecase` body, a `try` compared with a numeral and a `label` joining a numeral with a `ZZ32` compile and run (`compiler_tests/TypecaseBodyCoerceRungG`, `TryCompareCoerceRungE`, `LabelNumeralValueCompiled`). Workaround: `do … end` around it. full text: history, R-340 |

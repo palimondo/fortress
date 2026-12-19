@@ -7,8 +7,8 @@
 #    This distribution may include materials developed by third parties.
 #
 
-tests=Compiled9.DiamondOverriding
-STATIC_TESTS_DIR=${FORTRESS_AUTOHOME}/ProjectFortress/compiler_tests
+tests=Compiled9.Overriding
+STATIC_TESTS_DIR=${FORTRESS_AUTOHOME}/ProjectFortress/one_library_tests
 
 compile
 link

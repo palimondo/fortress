@@ -7,6 +7,10 @@
 #    This distribution may include materials developed by third parties.
 #
 
-tests=Compiled5.as
-STATIC_TESTS_DIR=${FORTRESS_AUTOHOME}/ProjectFortress/compiler_tests
-api
+tests=Compiled9.RedundantOverriding
+STATIC_TESTS_DIR=${FORTRESS_AUTOHOME}/ProjectFortress/one_library_tests
+
+compile
+link
+run
+run_out_equals=O.m\n

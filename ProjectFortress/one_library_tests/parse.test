@@ -7,10 +7,6 @@
 #    This distribution may include materials developed by third parties.
 #
 
-tests=Compiled9.RedundantOverriding
-STATIC_TESTS_DIR=${FORTRESS_AUTOHOME}/ProjectFortress/compiler_tests
-
-compile
-link
-run
-run_out_equals=O.m\n
+tests=Compiled5.ba
+STATIC_TESTS_DIR=${FORTRESS_AUTOHOME}/ProjectFortress/one_library_tests
+parse
