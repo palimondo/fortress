@@ -35,6 +35,11 @@
 // Changed at run 2's amendment (the record's section 9, "Run 2's amendment"): run 2 holds nine rungs, Z2 with the stages
 // and the checker's timing; its intro's sentences as amended; its comparand, run 1's gate, read as run 1's was, its one
 // red program answered by the gate's repair, and gate_compare run on it and on it with the moves' tracks changed.
+// Changed at run 3's amendment (the record's section 9, "Run 3's amendment"): run 3 holds eleven rungs, I, D2, D3, K2,
+// K4, W3, Z3, G2, Q2, A2 and P, eight with the stages and the checker's timing and K4, W3 and P with neither; its shared
+// files and their rungs; its intro's sentences; its comparand, run 2's gate, read as run 1's was, with gate_compare run on
+// it and on it with the tracks that gain tests raised; the common field of the stages with run 3's sentence; the shared
+// files' pattern with Coercions.java, OverloadedFunction.java, Constructor.java and CoercionOracle.scala.
 // - The intro is section 6's "What every agent of run N reads first", up to the next ### heading.
 // - The keys that lists42.py's PENDING holds, the two sections "The patch, finished" that the finish-ups write before
 //   the launch, are noted: lists42.py --run N says whether each is written yet.
@@ -102,13 +107,21 @@ const PER_RUN = {
   },
   '3': {
     batch: '42c', ordinal: 'third',
-    stepStages: ['I'], timed: [], cited: [], citedOrRun: [],
-    shadow: [], sharers: {}, ruleFiles: [], introSay: [],
+    stepStages: ['I', 'D2', 'D3', 'K2', 'Z3', 'G2', 'Q2', 'A2'], timed: ['I', 'D2', 'D3', 'K2', 'Z3', 'G2', 'Q2', 'A2'], cited: [], citedOrRun: [],
+    shadow: [],
+    // CodeGen.java, NamingCzar.java and CoercionOracle.scala (I, K2), OverloadingChecker.scala (D2, D3, K2), Coercions.java
+    // (K2, W3), OverloadedFunction.java and Constructor.java (W3, G2), STypesUtil.scala (Z3, G2), Functionals.scala (Z3, Q2).
+    sharers: { I: ['K2'], D2: ['D3', 'K2'], D3: ['D2', 'K2'], K2: ['I', 'D2', 'D3', 'W3'], W3: ['K2', 'G2'], Z3: ['G2', 'Q2'], G2: ['W3', 'Z3'], Q2: ['Z3'] },
+    ruleFiles: ['`CodeGen.java`, `NamingCzar.java` and `CoercionOracle.scala` (I, K2)', '`OverloadingChecker.scala` (D2, D3, K2)', '`Coercions.java` (K2, W3)', '`OverloadedFunction.java` and `Constructor.java` (W3, G2)', '`STypesUtil.scala` (Z3, G2)', '`Functionals.scala` (Z3, Q2)'],
+    introSay: ["No two rungs edit one declaration; K2 alone edits OverloadSet.java, and CodeGen.java but for I's two tables of the number types; the files that two rungs share are named in each section's Overlaps by file.",
+      'Every skeptic makes the drift check of section 3, with its search of the tree for each thing that a named site decides.',
+      "No rung takes a timing of a program; I, D2, D3, K2, Z3, G2, Q2 and A2 take the checker's smoke timing that P-148 asks, and nothing more.",
+      "The gather applies the rungs in the script's order, expected I, D2, D3, K2, K4, W3, Z3, G2, Q2, A2, P."],
   },
 }
 const PR = PER_RUN[RUN]
 const BATCH_NAME = PR.batch
-const SHARED_FILES = /CodeGen\.java|Functionals\.scala|ApplicationError\.scala|NamingCzar\.java|InstantiatingClassloader\.java|OverloadingChecker\.scala|FortressLibrary\.fs[is]|STypesUtil\.scala/
+const SHARED_FILES = /CodeGen\.java|Functionals\.scala|ApplicationError\.scala|NamingCzar\.java|InstantiatingClassloader\.java|OverloadingChecker\.scala|FortressLibrary\.fs[is]|STypesUtil\.scala|CoercionOracle\.scala|Coercions\.java|OverloadedFunction\.java|Constructor\.java/
 // The characters outside ASCII that a section keeps from the record, as gen42.py's KEPT: none (section 6, "The
 // generator").
 const KEPT = ''
@@ -274,7 +287,7 @@ if (r) {
   say(/\*\*writes state:\*\* none: no rung changes how a program reads or writes mutable state\./.test(common) && /\*\*its test is the stage:\*\* no\./.test(common) && /\*\*joins the gate:\*\* none: every new or moved test is in a gated folder/.test(common) &&
     /\*\*expected moves:\*\* none: no program leaves step 7's list/.test(common) && /\*\*expected checker count:\*\* none declared/.test(common) && /\*\*expected checker crash:\*\* none\./.test(common) &&
     /^- \*\*lands only with:\*\* none\. Every rung lands on its own/m.test(common) && /^- \*\*phase:\*\* the column above, a field of its own in each manifest entry/m.test(common) &&
-    /\*\*the stages:\*\* a rung runs the count stage and the distance stage only where its section asks them, with the checker's timing where its section names P-148: in run 1, D with the timing, L without; A where its finished patch's report leaves them; C and Z cite their probes' runs on the same code state, and their skeptics run the count stage, as for every change of the checker; F, H, E, T, U and W1 run neither \(`STAGE_BLIND` or no edit that the stages read\)\. In run 2, Q, G and Z2 with the timing, S and B without; K1, W2, M1 and M2 neither\./.test(common),
+    /\*\*the stages:\*\* a rung runs the count stage and the distance stage only where its section asks them, with the checker's timing where its section names P-148: in run 1, D with the timing, L without; A where its finished patch's report leaves them; C and Z cite their probes' runs on the same code state, and their skeptics run the count stage, as for every change of the checker; F, H, E, T, U and W1 run neither \(`STAGE_BLIND` or no edit that the stages read\)\. In run 2, Q, G and Z2 with the timing, S and B without; K1, W2, M1 and M2 neither\. In run 3, I, D2, D3, K2, Z3, G2, Q2 and A2 with the timing; K4, W3 and P neither\./.test(common),
     'the record\'s fields common to the rungs: no rung writing state, no stage as the test, no gate step (every new or moved test in a gated folder), no move, no count or crash declared, no rung landing only with another, the phase a field of each entry, and the stages run by run')
   say(ALL_IDS.every(x => !!tableRow(x)), 'section 1\'s table holds a row for each rung: ' + ALL_IDS.map(x => x + ' ' + ((tableRow(x) || {}).minutes || '?')).join(', '))
   say(Object.entries(RUNS).every(([n, rs]) => rs.every(x => (tableRow(x) || {}).run === n)), 'section 1\'s run column gives each rung the run that lists42.py\'s RUNS gives it')
@@ -493,6 +506,44 @@ if (r) {
         said = 'exit ' + g.status + (lines.length ? ', ' + lines.join(' | ').slice(0, 300) : ', no line')
       }
       say(tracksNamed && ok, 'the record\'s gate section names the tracks that run 2\'s moves change; gate_compare on the comparand (its answered failures cleared) and on the comparand with 448 compiled tests moved into the onelibrary track and seven more, and the system suite one more: ' + said)
+    } else if (RUN === '3') {
+      // Run 3's comparand, read again at its amendment: run 2's gate, green at its one run, read as run 1's comparand
+      // was, and gate_compare on it and on it with the tracks that gain tests raised finding nothing red.
+      const wantDir = 'climb-batch-42b'
+      const named = /^Run 3's comparands are run 2's, in `compile-ladder\/climb-batch-42b\/gate\/`, its figures read there: ([0-9,]+) tests in ([0-9]+) suites, none failing, among them `CompilerJUTest` ([0-9,]+), `OneLibraryJUTest` ([0-9,]+), `OtherCompilerJUTest` ([0-9,]+), `LibraryJUTest` ([0-9,]+), the four system shards ([0-9,]+) and `SpecDataJUTest` ([0-9,]+) \(`summary\.txt`\); ([0-9]+) of ([0-9]+) atomic runs `PASS`/m.exec(gateSec)
+      const landed = last === 'explorations/compile-ladder/' + wantDir + '/gate/summary.txt'
+      say(!!named && landed, 'the gate\'s comparand: the record names ' + wantDir + '\'s gate for run 3, and last_landed_summary, which the gate role compares with, names ' + (last || 'nothing') +
+        (named && !landed ? '; run 2 is not the last landed gate, so the record\'s comparand is to be read again before the launch' : ''))
+      if (landed && named) {
+        const text = fs.readFileSync(path.join(ROOT, last), 'utf8')
+        const rows = text.split('\n').map(l => l.split('\t')).filter(f => f.length === 5 && !f[0].startsWith('#'))
+        const n = (k) => rows.filter(f => f[0].endsWith('/' + k)).reduce((a, f) => a + +f[1], 0)
+        const got = [rows.reduce((a, f) => a + +f[1], 0), rows.length, n('CompilerJUTest'), n('OneLibraryJUTest'), n('OtherCompilerJUTest'), n('LibraryJUTest'), n('SystemJUTest'), n('SpecDataJUTest'),
+          text.split('\n').filter(l => /^# atomic .* PASS$/.test(l)).length]
+        const said = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => +named[i].replace(/,/g, ''))
+        const failing = rows.filter(f => +f[2] || +f[3]).length
+        say(JSON.stringify(got) === JSON.stringify(said) && failing === 0 && +named[10] === said[8],
+          'the comparand\'s figures as the record reads them: ' + said.join(', ') + (JSON.stringify(got) !== JSON.stringify(said) ? '; the summary: ' + got.join(', ') : '') + '; ' + failing + ' suites failing')
+      }
+      // The tracks that gain tests (the record's testFast and testSystem lines for run 3): the compiler and onelibrary
+      // tracks and the system suite raised by one each.
+      const tracksNamed = /^- `testFast`: the compiler track gains D2's[^\n]*; the onelibrary track gains [^\n]*; the four compiled tracks' sum rises by the new test files only; none failing\./m.test(gateSec) &&
+        /^- `testSystem`: I's walk tests[^\n]*$/m.test(gateSec)
+      const tmpA = path.join(HERE, 'gate-comparand-' + BATCH_NAME + '.txt'), tmpB = path.join(HERE, 'gate-with-tests-' + BATCH_NAME + '.txt')
+      let ok = false, said = ''
+      if (last && fs.existsSync(path.join(ROOT, last))) {
+        const base = fs.readFileSync(path.join(ROOT, last), 'utf8')
+        fs.writeFileSync(tmpA, base)
+        const TRACKS = /^((?:fast-compiler\/CompilerJUTest|fast-onelibrary\/OneLibraryJUTest|system-0\/SystemJUTest)\t)([0-9]+)\t/mg
+        const raised = base.replace(TRACKS, (m, k, n) => k + (+n + 1) + '\t')
+        fs.writeFileSync(tmpB, raised)
+        if ((base.match(TRACKS) || []).length !== 3) said = 'the 3 tracks not found in the comparand; '
+        const g = sh('source ' + gf + ' && gate_compare ' + JSON.stringify(tmpA) + ' ' + JSON.stringify(tmpB))
+        const lines = g.stdout.trim().split('\n').filter(Boolean)
+        ok = !said && g.status === 0 && lines.every(l => /^COUNT SUMMED\t/.test(l))
+        said += 'exit ' + g.status + (lines.length ? ', ' + lines.join(' | ').slice(0, 300) : ', no line')
+      }
+      say(tracksNamed && ok, 'the record\'s gate section names the tracks that run 3 adds to; gate_compare on the comparand and on the comparand with CompilerJUTest, OneLibraryJUTest and the system suite one test more each: ' + said)
     } else {
       note('run ' + RUN + '\'s comparand is the gate of the run before, read again at its amendment (section 6, "Before each later run"); last_landed_summary names ' + (last || 'nothing'))
     }

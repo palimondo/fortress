@@ -26,8 +26,13 @@
 # (the post-batch review's decision sites 1 and 2; the record's fork X27); W2 gains R-1550's row, the dotted
 # applicability's section, walk's preferredDeclaration and the load check's reading of a receiver; K1's reasons for F-354
 # and F-521 read as those entries stand after run 1's landing.
+# Changed at run 3's amendment (the record's section 9, "Run 3's amendment"): run 3 holds eleven rungs, I, D2, D3, K2,
+# K4, W3, Z3, G2, Q2, A2 and P in that order; I's briefing gains the sources check of the inventory's Q-B, P-75, R-575,
+# P-38, the rewriter's transfer and CodeGen's NUMBER_CONVERSIONS (the record's fork X26 as corrected, and X30); K1's key
+# of NamingCzar.jvmMethodDesc, which K1 deleted, is read through KEY_FIXES at jvmTypeDesc, into which it folded (run 2's
+# post-batch review, its list for run 3, item 6; K1.skeptic.5), so that lists42.py --run 2 still checks K1's keys.
 # KEY_FIXES: a key of the record that this file holds in another form, each with the reason; check42.js reads the
-# record's key through it. None in this record.
+# record's key through it. One since run 3's amendment: K1's key of the deleted NamingCzar.jvmMethodDesc.
 # lists(ids) gives the lists of the rungs ids; LISTS and REASONS are lists(IDS).
 #   python3 -B lists42.py [--run N]   checks every key of run N (1 by default) with facts-extract.sh --check (each must
 # match exactly one place, but the PENDING keys, reported apart) and every reason's form, in $FORTRESS_HOME (this
@@ -193,7 +198,7 @@ K1_BRIEFING = [
   ('doc:explorations/representation-design/01-table-and-codegen.md#4.1 Entries, and the flatten function', 'The flatten that the new function becomes.'),
   ('doc:explorations/representation-design/01-table-and-codegen.md#2.5 Where the table lives, and who reads it', "The run-time core's rule, no class of the checker."),
   ('doc:explorations/perf-probes/frames-probe/REPORT.md#Commands@jars', "A comparison of two trees' jars replaces the trees' paths first.", CHECK),
-  ('code:' + SRC + 'compiler/NamingCzar.java#    public static String jvmMethodDesc(com.sun.fortress.nodes.Type type,', 'The clone that folds into jvmTypeDesc.'),
+  ('code:' + SRC + 'compiler/NamingCzar.java#    public static String jvmTypeDesc(final com.sun.fortress.nodes.Type type,', 'The clone that folds into jvmTypeDesc.'),
   ('code:' + SRC + 'runtimeSystem/InstantiationMap.java#    public String getFieldDesc(String s, boolean flattening_tuples) {', "The loader's flag, one of the six places."),
   (REC + 'The rulings on tests written first, and the principles held for his review', 'No test first for a consolidation, a rename or a move, and the principles held for his review.', CHECK),
   ("doc:explorations/reviews/dispatch-edge-suite-2026-12-17.md#A. The argument's shape", "The guard's cases A13, A14 and A15, their outlines, answers and probes."),
@@ -315,22 +320,171 @@ M2_BRIEFING = [
 I_BRIEFING = [
   ('ledger:1526', 'The four types declared nowhere, which closes.', CHECK),
   ('P-196', "The four types built now, and the table's byte and short kinds later.", CHECK),
-  ('P-74', 'An exact conversion is implicit.', CHECK),
+  ('P-74', 'Each wider integer type coerces from each narrower one, and an exact conversion is implicit; the float edges wait.', CHECK),
+  ('P-75', 'The rule for NN32 into RR64, unbuilt and contested, whose answer the eight float edges wait on.'),
+  ('ledger:575', "The row of P-75's conflict, beside which you file the row of the eight edges."),
+  ('doc:explorations/reviews/small-types-float-coercions-2026-12-19.md#The answer', 'Why the eight float edges are not built, and which pairs would tie.', CHECK),
   ('P-73', 'Overflow raises; the wrapping and saturating forms.'),
+  ('P-38', 'A piece of the prelude that moves is made correct; a wrong helper that your binding names is fixed in the helper, test first.', CHECK),
   ('doc:explorations/reviews/specified-types-inventory-2026-12-17.md#2.1 ZZ8, ZZ16, NN8, NN16 (P-196 builds them now)', 'The design of the four types and its traps.', CHECK),
   (SPEC + 'basic/types-vals-vars.tex#Types in the Fortress Standard Libraries', "The specification's integer types, the four among them."),
+  ('code:' + SRC + 'compiler/BuiltinPrimitiveRewriter.java#    private static String transfer(String declared, Class<?> c, String helper, boolean result) {', "The compiled path's transfer readings, where NN32's and NN64's stand.", CHECK),
+  ('code:' + SRC + 'compiler/codegen/CodeGen.java#    private static final Map<String, String[]> NUMBER_CONVERSIONS', "A numeral coercion's conversions by type, one of your two declarations of CodeGen.java."),
   (DRIFT_SECTION, 'The decision sites that your skeptic names, and where to look in your rung.', CHECK),
   (FORKS_SECTION, 'The defaults you build.', CHECK),
 ]
 
-KEY_FIXES = {}
+D2_BRIEFING = [
+  ('ledger:1501', 'Two varargs functions whose expansions meet at no argument, accepted, which closes.', CHECK),
+  ('ledger:1554', 'The same pair as dotted and functional methods, which closes.', CHECK),
+  ('ledger:1504', 'A valid set whose meet only an expansion declares, refused, which closes.', CHECK),
+  ('ledger:1543', 'A method over a type parameter beside one of no parameters, which closes.', CHECK),
+  ('ledger:1439', 'A parameter of type () read at length one, which closes.', CHECK),
+  ('doc:explorations/reviews/dispatch-edge-suite-2026-12-17.md#V. Varargs', 'The cases V7 and V8, their outlines, answers and homes.'),
+  ('code:' + SRC + 'scala_src/typechecker/OverloadingChecker.scala#    private def expandedAt(a: ArrowType, d: Int, n: Int): Option[ArrowType] = {', "The check's expansion of a varargs declaration.", CHECK),
+  ('code:' + SRC + 'scala_src/typechecker/OverloadingChecker.scala#    private def atOneParameter(first: (ArrowType,Option[Int],Option[JavaFunctional]),', "The check's reading of a lone parameter."),
+  ('P-148', "The checker's speed, timed before and after.", CHECK),
+  (DRIFT_SECTION, 'The decision sites that your skeptic names, and where to look in your rung.', CHECK),
+  (FORKS_SECTION, 'The defaults you build.', CHECK),
+]
+
+D3_BRIEFING = [
+  ('ledger:1502', "An opr-parameter method not held to the rules beside its component's operators, which closes.", CHECK),
+  ('ledger:1512', 'Restriction 1, one operator for two operator parameters, which closes.', CHECK),
+  ('ledger:1548', "Restriction 2, an operator parameter given another operator method's name, which closes.", CHECK),
+  ('ledger:1366', 'The crash at an opr static parameter, which closes.', CHECK),
+  ('doc:explorations/reviews/dispatch-edge-suite-2026-12-17.md#O. Operator parameters', "The cases O1 to O3, their outlines, answers and the family's home.", CHECK),
+  ('code:' + SRC + 'scala_src/useful/SNodeUtil.scala#  def alphaRenameTypeSchema(t: Type, env: KindEnv): Type = {', "The first site that reads an opr parameter's name as an Id."),
+  ('code:' + SRC + 'scala_src/typechecker/OverloadingChecker.scala#    def checkOverloading(): JavaList[StaticError] = {', "Where the component's declarations are gathered for the check."),
+  ('P-198', "A structure that later work rests on, designed so that every case the team's sources specify fits."),
+  ('P-148', "The checker's speed, timed before and after.", CHECK),
+  (DRIFT_SECTION, 'The decision sites that your skeptic names, and where to look in your rung.', CHECK),
+  (FORKS_SECTION, 'The defaults you build.', CHECK),
+]
+
+K2_BRIEFING = [
+  ('doc:explorations/representation-design/00-rungs.md#The table@K2, the pawn decided once', "The rung table's K2: the function, its sites and its proof.", CHECK),
+  ("doc:explorations/reviews/compiler-architecture-review-2026-12-14.md#1.3 A name's mangling: 3 method-name forms, and the pawn at 16 sites", "The pawn's 16 sites and its four sets.", CHECK),
+  ('doc:explorations/reviews/batch-42-review.md#7. Decision sites that the rungs added where code elsewhere already decides', "Run 1's sites 3 and 4, the places that decide each, and the move.", CHECK),
+  ('F-570', 'The byte oracle across two builds, its rule of work and its limits.', CHECK),
+  ('F-378', 'Tuple spreading by one function since K1, the behaviour that your Flatten sites keep.'),
+  ('ledger:1556', 'The imported tuple variable that dies at class load, which closes.', CHECK),
+  ('doc:explorations/compile-ladder/rung-compiled-flatten-one-function/SKEPTIC.md#The drift check', "K1's skeptic's sites that still decide a lone tuple parameter's spread."),
+  ('code:' + SRC + 'compiler/NamingCzar.java#    public static String mangleAwayFromOverload(String mname) {', "The pawn's one mangler, called at each site.", CHECK),
+  ('code:' + SRC + 'nodes_util/NodeUtil.java#    public static boolean isLiftedCoercion(Decl d) {', "One reader of the lifted coercion's prefix of seven."),
+  ('P-148', "The checker's speed, timed before and after.", CHECK),
+  (REC + 'The rulings on tests written first, and the principles held for his review', 'No test first for a consolidation, which deletes every copy that it replaces.', CHECK),
+  (DRIFT_SECTION, 'The decision sites that your skeptic names, and where to look in your rung.', CHECK),
+  (FORKS_SECTION, 'The defaults you build.', CHECK),
+]
+
+K4_BRIEFING = [
+  ('doc:explorations/representation-design/00-rungs.md#The table@K4, one cell-access emitter', "The rung table's K4: the emitter and its proof.", CHECK),
+  ("doc:explorations/reviews/compiler-architecture-review-2026-12-14.md#1.11 Cells and generated classes' template parameters", 'The three emitters and why they are one decision.'),
+  ('F-570', 'The byte oracle across two builds, its rule of work and its limits.', CHECK),
+  ('code:' + SRC + 'compiler/codegen/VarCodeGen.java#    public static class MutableStaticBinding extends NeedsType {', 'The cell of a static field, its read and write.', CHECK),
+  ('code:' + SRC + 'compiler/codegen/VarCodeGen.java#    public static class LocalMutableVar extends VarCodeGen {', 'The cell of a local, its read and write.'),
+  ('code:' + SRC + 'compiler/codegen/VarCodeGen.java#    public static class MutableTaskVarCodeGen extends VarCodeGen {', "The cell of a task's field, its read and write."),
+  (REC + 'The rulings on tests written first, and the principles held for his review', 'No test first for a consolidation, which deletes every copy that it replaces.', CHECK),
+  (DRIFT_SECTION, 'The decision sites that your skeptic names, and where to look in your rung.', CHECK),
+  (FORKS_SECTION, 'The defaults you build.', CHECK),
+]
+
+W3_BRIEFING = [
+  ('ledger:1545', "A generic object's dotted methods refused over its type parameter, which closes.", CHECK),
+  ('ledger:1549', 'A set whose overlap a generic bounded by both covers, wrongly refused, which closes.', CHECK),
+  ('ledger:1551', 'The Subtype Rule across two lengths, which closes.', CHECK),
+  ('ledger:1552', "A trait's own wider dotted method where no object extends it, which closes.", CHECK),
+  ('doc:explorations/reviews/batch-42b-review.md#7. Decision sites that the rungs added where code elsewhere already decides', "W2's two sites, the places that decide each, and the move.", CHECK),
+  ('code:' + SRC + 'interpreter/evaluator/values/OverloadedFunction.java#    private static List<FType> atCall(SingleFcn f, SingleFcn inf, int n, boolean receiver) {', "A declaration's domain at a call, the one reading.", CHECK),
+  ('code:' + SRC + 'interpreter/evaluator/values/OverloadedFunction.java#    static private DomainReading methodPairValid(Overload o1, Overload o2, Collection<Overload> all) {', "The load check's reading of two dotted methods.", CHECK),
+  ('code:' + SRC + 'interpreter/evaluator/values/Coercions.java#    static boolean moreSpecific(List<FType> c, List<FType> d, int n) {', 'The comparison with coercion, which reads a domain by its own idiom.'),
+  (SPEC + 'basic/overloading.tex#Applicability to Dotted Method Calls', "A dotted call's applicability, its receiver read with its arguments.", CHECK),
+  (DRIFT_SECTION, 'The decision sites that your skeptic names, and where to look in your rung.', CHECK),
+  (FORKS_SECTION, 'The defaults you build.', CHECK),
+]
+
+Z3_BRIEFING = [
+  ('ledger:1539', 'The written call whose size condition the checker does not decide, which closes.', CHECK),
+  ('ledger:1563', "The loader's garbled display of a failed condition, which closes.", CHECK),
+  ('ledger:1564', "Walk's size operations in a long, which closes.", CHECK),
+  ('F-140', "A size's range on both paths and in the loader, decided by Naming.sizeOutOfKind.", CHECK),
+  ('F-547', "The size conditions as built, the loader's functions among them.", CHECK),
+  ('code:' + SRC + 'runtimeSystem/Naming.java#    public static String sizeOutOfKind(java.math.BigInteger v, String shown, boolean nat, boolean intKind) {', "The one fit, which the value's fit calls.", CHECK),
+  ('code:' + SRC + 'scala_src/useful/STypesUtil.scala#  def clearStaticParams(typ: Type, sparams: List[StaticParam]): Type = {', "Where a written call's where clause is dropped.", CHECK),
+  ('code:' + SRC + 'scala_src/typechecker/impls/Functionals.scala#  def unmetCondition(arrow: ArrowType, liftedArrow: ArrowType,', "The checker's decision of a call's condition."),
+  ('P-148', "The checker's speed, timed before and after.", CHECK),
+  (REC + 'The rulings on tests written first, and the principles held for his review', 'No test first for a consolidation, which deletes every copy that it replaces.', CHECK),
+  (DRIFT_SECTION, 'The decision sites that your skeptic names, and where to look in your rung.', CHECK),
+  (FORKS_SECTION, 'The defaults you build.', CHECK),
+]
+
+G2_BRIEFING = [
+  ('ledger:1511', "A call that a trait's own dotted method shadows, which closes.", CHECK),
+  ('ledger:1516', "A dotted and a functional method of one name, the checker's half, which closes.", CHECK),
+  ('ledger:1557', 'A settable field beside an inherited method of another type, which closes.', CHECK),
+  ('ledger:1513', "G's fork, item 707, whose default G's collection keeps."),
+  ('doc:explorations/reviews/dispatch-edge-suite-2026-12-17.md#K. Kinds of method and their scope', 'The cases K3 and K9, their outlines, answers and homes.', CHECK),
+  (SPEC + 'advanced/overloading.tex#Principles of Overloading', 'A dotted and a functional method of one name, refused directly or by inheritance.'),
+  ('code:' + SRC + 'scala_src/useful/STypesUtil.scala#  def exprProvidedMembers(ws: Iterable[TraitTypeWhere], env: NameEnv): Set[(String, Int, Boolean)] = {', "G's collection, which counts parameters.", CHECK),
+  ('code:' + SRC + 'scala_src/useful/STypesUtil.scala#  def providedAndOverridden(tt: TraitType,', "The checker's exact reading of what a type provides."),
+  ('code:' + SRC + 'interpreter/evaluator/values/OverloadedFunction.java#    public static final class FunctionalMethodMeets {', "Walk's copy of the rule, which goes.", CHECK),
+  ('P-148', "The checker's speed, timed before and after.", CHECK),
+  (DRIFT_SECTION, 'The decision sites that your skeptic names, and where to look in your rung.', CHECK),
+  (FORKS_SECTION, 'The defaults you build.', CHECK),
+]
+
+Q2_BRIEFING = [
+  ('ledger:1535', 'The dotted call through two bounds that the checker accepts, which closes.', CHECK),
+  ('doc:explorations/compile-ladder/plan-42/probes/r1535-audit/REPORT.md#6. The rung: what a planner can brief from', 'The goal, the patch, its tests and guards, and its boundaries.', CHECK),
+  ('doc:explorations/compile-ladder/plan-42/probes/r1535-audit/REPORT.md#1. The cause', 'Why the call passes: the tie path, not the comparison.', CHECK),
+  ('doc:explorations/compile-ladder/plan-42/probes/r1535-audit/REPORT.md#4. The calls whose choice moves', 'The eight call sites that the change moves, and why.'),
+  ('doc:explorations/compile-ladder/plan-42/probes/r1535-audit/REPORT.md#Defects', 'The draft rows A and B and the replacement notes for R-1535.', CHECK),
+  ('P-60', 'The comprises tie, which stands only where coverage justifies it.'),
+  (SPEC + 'basic/overloading.tex#Overloading Resolution', "A dotted declaration's specificity, the sentence that you reword."),
+  ('code:' + SRC + 'exceptions/ApplicationError.scala#case class AmbiguousInstanceError(arrow: ArrowType,', "The checker's words for an unfixed instance, which you reword."),
+  ('P-148', "The checker's speed, timed before and after.", CHECK),
+  (DRIFT_SECTION, 'The decision sites that your skeptic names, and where to look in your rung.', CHECK),
+  (FORKS_SECTION, 'The defaults you build.', CHECK),
+]
+
+A2_BRIEFING = [
+  ('ledger:1536', "The export check's comparison after expansion, which closes.", CHECK),
+  ('ledger:1537', 'The where-clause alias that is undefined, which closes.', CHECK),
+  ('P-197', 'Aliases as the Working Draft defines them.', CHECK),
+  (SPEC + 'basic/types-vals-vars.tex#Type Aliases', 'What an alias is, may take and may not be.', CHECK),
+  (SPEC + 'basic/components/source-code.tex#Export Statements', "An api's alias satisfied only by the same declaration, by its text.", CHECK),
+  ('code:' + SRC + 'scala_src/typechecker/ExportChecker.scala#  private def equalTypeAliases(inAPI: TypeAlias, inComp: TypeAlias): Boolean =', "The export check's comparison of two aliases.", CHECK),
+  ('code:' + SRC + 'scala_src/types/TypeAnalyzer.scala#      def walkTraitTypeInner(t: TraitType, n: Id, a: List[StaticArg]) = {', "The checker's alias arm, which no type should reach."),
+  ('P-148', "The checker's speed, timed before and after.", CHECK),
+  (DRIFT_SECTION, 'The decision sites that your skeptic names, and where to look in your rung.', CHECK),
+  (FORKS_SECTION, 'The defaults you build.', CHECK),
+]
+
+P_BRIEFING = [
+  ('doc:explorations/reviews/splittable-prng-2026-12-14.md#6. Pedigree or split-at-fork, in 2026', "The draws' shapes, their dependence on the fork structure, and item 660's options.", CHECK),
+  ('F-505', 'The pedigree draws on both paths, the same at every run of one program on one path.', CHECK),
+  ('F-506', "The grain knob, FORTRESS_LOOP_CHUNK, where the library's splits stop.", CHECK),
+  ('F-357', "The weights' reader, not correctly rounded, whose values the test asserts as they stand."),
+  ('F-130', 'The wrapping operators, over which SplitMix64 and LXM are written.'),
+  ('P-102', "Each value asserted inside the test, and the suite's verdict as the check."),
+  (DRIFT_SECTION, 'The decision sites that your skeptic names, and where to look in your rung.', CHECK),
+  (FORKS_SECTION, 'The defaults you build.', CHECK),
+]
+
+KEY_FIXES = {
+  'code:' + SRC + 'compiler/NamingCzar.java#    public static String jvmMethodDesc(com.sun.fortress.nodes.Type type,':
+    ('code:' + SRC + 'compiler/NamingCzar.java#    public static String jvmTypeDesc(final com.sun.fortress.nodes.Type type,',
+     'K1 deleted jvmMethodDesc, folded into jvmTypeDesc (K1.skeptic.5); the key reads the declaration it folded into.'),
+}
+
 
 RUNS = {'1': ('H', 'A', 'C', 'Z', 'F', 'D', 'L', 'T', 'E', 'U', 'W1'),
         '2': ('K1', 'Q', 'G', 'S', 'B', 'W2', 'Z2', 'M1', 'M2'),
-        '3': ('I',)}
+        '3': ('I', 'D2', 'D3', 'K2', 'K4', 'W3', 'Z3', 'G2', 'Q2', 'A2', 'P')}
 OPTIONAL = {'1': (), '2': (), '3': ()}
 ORDER = RUNS['1'] + RUNS['2'] + RUNS['3']
-_B = {'H': H_BRIEFING, 'A': A_BRIEFING, 'C': C_BRIEFING, 'Z': Z_BRIEFING, 'F': F_BRIEFING, 'D': D_BRIEFING, 'L': L_BRIEFING, 'T': T_BRIEFING, 'E': E_BRIEFING, 'U': U_BRIEFING, 'W1': W1_BRIEFING, 'K1': K1_BRIEFING, 'Q': Q_BRIEFING, 'G': G_BRIEFING, 'S': S_BRIEFING, 'B': B_BRIEFING, 'W2': W2_BRIEFING, 'Z2': Z2_BRIEFING, 'M1': M1_BRIEFING, 'M2': M2_BRIEFING, 'I': I_BRIEFING}
+_B = {'H': H_BRIEFING, 'A': A_BRIEFING, 'C': C_BRIEFING, 'Z': Z_BRIEFING, 'F': F_BRIEFING, 'D': D_BRIEFING, 'L': L_BRIEFING, 'T': T_BRIEFING, 'E': E_BRIEFING, 'U': U_BRIEFING, 'W1': W1_BRIEFING, 'K1': K1_BRIEFING, 'Q': Q_BRIEFING, 'G': G_BRIEFING, 'S': S_BRIEFING, 'B': B_BRIEFING, 'W2': W2_BRIEFING, 'Z2': Z2_BRIEFING, 'M1': M1_BRIEFING, 'M2': M2_BRIEFING, 'I': I_BRIEFING, 'D2': D2_BRIEFING, 'D3': D3_BRIEFING, 'K2': K2_BRIEFING, 'K4': K4_BRIEFING, 'W3': W3_BRIEFING, 'Z3': Z3_BRIEFING, 'G2': G2_BRIEFING, 'Q2': Q2_BRIEFING, 'A2': A2_BRIEFING, 'P': P_BRIEFING}
 IDS = tuple(r for r in ORDER if _B[r])
 assert all([e[0] for e in _B[r]].count(FORKS_SECTION) == 1 for r in IDS), 'each briefing names the forks once'
 assert all([e[0] for e in _B[r]].count(DRIFT_SECTION) == 1 for r in IDS), 'each briefing names the drift check once'

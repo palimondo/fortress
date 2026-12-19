@@ -1,7 +1,7 @@
 # The generator of climb batch 42's manifest blocks, made from plan-41/manifest/gen41.py. Its record,
 # CLIMB-BATCH-42.md, holds runs (its section 2, "The runs"; section 6, "The generator"): run 1, climb batch 42, the
 # rungs H, A, C, Z, F, D, L, T, E, U and W1; run 2, climb batch 42b, K1, Q, G, S, B, W2, Z2, M1 and M2 since its amendment; run 3, climb batch
-# 42c, I and the rungs that its amendment writes (lists42.RUNS). --run N (1 by default) writes run N's block;
+# 42c, I, D2, D3, K2, K4, W3, Z3, G2, Q2, A2 and P since its amendment (lists42.RUNS). --run N (1 by default) writes run N's block;
 # --without <rung> leaves a rung of the run out of the block, given alike to check42.js; the intro's line of a rung
 # that the block does not hold, "- <id>, ...", is left out of it. A rung's id is a capital letter, with a digit where
 # the record gives one. A rung's section runs from its heading to the next ### heading, as check42.js reads it.
@@ -9,7 +9,7 @@
 # column; each entry carries its phase, a field that the script does not read and the record-landing does (section 1's
 # common fields); the common fields are "Fields common to the rungs"; no rung writes state, so writesState is false
 # for every rung; the intro is section 6's "What every agent of run N reads first", up to the next ### heading; run
-# 3's intro is written at its amendment, so --run 3 stops until it is there. Section 4 keeps no character outside
+# 3's intro was written at its amendment. Section 4 keeps no character outside
 # ASCII (the record's section 6, "The generator"), so KEPT is empty. The block is written to
 # $OUT42/manifest<BATCH>.js. No block is kept beside this file: the block is generated and spliced before each run's
 # launch (the record's section 6, "Before the launch" and "Before each later run").
