@@ -18,10 +18,12 @@ import java.util.Map;
 
 public class InstantiationMap  {
     private final static InstantiationMap EMPTY = new InstantiationMap(new HashMap<String, String>());
-    
-    /* Controls expansion of tuple types occurring in */
-    private final static boolean DEFAULT_TUPLE_FLATTENING = false;
-    
+
+    /* The translation of a name or a descriptor never spreads a tuple: a static argument that
+       is a tuple stays one type, within an arrow's oxfords as anywhere, and a field holds it
+       boxed (Flatten.Role.FIELD).  The loader spreads only a method's one tuple parameter
+       (Instantiater.visitMethod). */
+
     Map<String, String> p;
 
     public InstantiationMap(Map<String, String> p) {
@@ -47,7 +49,7 @@ public class InstantiationMap  {
             return s;
         s = Naming.demangleFortressIdentifier(s);
         StringBuilder b = new StringBuilder();
-        maybeBareVar(s, 0, b, false, false, true);
+        maybeBareVar(s, 0, b, false, false);
         
         s = b.toString();
        
@@ -55,18 +57,13 @@ public class InstantiationMap  {
     }
     
     public String getTypeName(String s) {
-        return getTypeName(s, DEFAULT_TUPLE_FLATTENING);
-    }
-     
-   public String getTypeName(String s,
-            boolean unwrap_expanded_tuples_in_arrows) {
         // TODO will need to rewrite into type, desc, and method variants.
         String t = s;
         if (s == null)
             return s;
         s = Naming.demangleFortressIdentifier(s);
         StringBuilder b = new StringBuilder();
-        maybeBareVar(s, 0, b, false, false, unwrap_expanded_tuples_in_arrows);
+        maybeBareVar(s, 0, b, false, false);
         
         s =  b.toString();
 
@@ -99,17 +96,8 @@ public class InstantiationMap  {
         return s;
         }
 
-    public String getFieldDesc(String s, boolean flattening_tuples) {           
-        if (s == null)
-            return s;        
-        s = Naming.demangleFortressDescriptor(s);
-
-        StringBuilder b = new StringBuilder();
-        maybeVarInTypeDesc(s, 0, b, flattening_tuples);
-
-        s = b.toString();
-       
-        return s;
+    public String getFieldDesc(String s, boolean flattening_tuples) {
+        return getFieldDesc(s);
         }
 
     public String getMethodDesc(String s) {           
@@ -229,29 +217,21 @@ public class InstantiationMap  {
      * unnested right Oxford is seen.  At semicolons, check to see if the
      * previous string is a variable, if it has not been disqualified.
      */
-    int maybeVarInOxfords(String input, int begin, StringBuilder accum,
-            boolean unwrap_expanded_tuples_in_arrows) {
-        unwrap_expanded_tuples_in_arrows = false; // Quit flattening tuples!
-        return mVIO(input, "", begin, accum,
-                unwrap_expanded_tuples_in_arrows, Naming.RIGHT_OXFORD_CHAR);
+    int maybeVarInOxfords(String input, int begin, StringBuilder accum) {
+        return mVIO(input, begin, accum, Naming.RIGHT_OXFORD_CHAR);
      }
     /**
      * 
      * @param input
-     * @param tag
      * @param begin
      * @param accum
-     * @param unwrap_expanded_tuples_in_arrows If Arrow[\T;U\] expands to
-     *        Arrow[\Tuple[\X;Y\];U\], flatten out the tuple, to Arrow[\X;Y;U\]
      * @return
      */
-    int mVIO(String input, String tag, int begin, StringBuilder accum,
-            boolean unwrap_expanded_tuples_in_arrows, char rh_bracket) {
-        int original_begin = begin;
+    int mVIO(String input, int begin, StringBuilder accum, char rh_bracket) {
         ArrayList<String> params = new ArrayList<String>();
         while (true) {
             StringBuilder one_accum = new StringBuilder();
-            int at = maybeBareVar(input, begin, one_accum, true, false, unwrap_expanded_tuples_in_arrows);
+            int at = maybeBareVar(input, begin, one_accum, true, false);
             char ch = input.charAt(at++);
         
             if (ch == Naming.GENERIC_SEPARATOR_CHAR) {
@@ -262,23 +242,6 @@ public class InstantiationMap  {
             } else if (ch == rh_bracket) {
                 params.add(one_accum.toString());
 
-                /* 
-                 * Next, process params onto accum, but first check
-                 * for the case where tag is Arrow, the number of
-                 * params is 2, and the first one is Tuple[ something ].
-                 * In that case, normalize to remove the Tuple from the
-                 * Arrow.
-                 */
-                if (tag.equals("Arrow") && params.size() == 2) {
-                     String domain = params.get(0);
-                     if (domain.startsWith(Naming.TUPLE_OX)) {
-                         String in_pat = input.substring(original_begin);
-                         if (unwrap_expanded_tuples_in_arrows && // WAS ||, seems dubious.
-                             in_pat.startsWith(Naming.TUPLE_OX))
-                             params.set(0, domain.substring(6, domain.length()-1));
-                     }
-                }
-                
                 int l = params.size(); 
                 for (int i = 0; i < l; i++) {
                     accum.append(params.get(i));
@@ -304,9 +267,8 @@ public class InstantiationMap  {
      * @param at
      * @param accum
      */
-     int maybeVarInLSemi(String input, int begin, StringBuilder accum,
-             boolean unwrap_expanded_tuples_in_arrows) {
-        int at = maybeBareVar(input, begin, accum, false, true, unwrap_expanded_tuples_in_arrows);
+     int maybeVarInLSemi(String input, int begin, StringBuilder accum) {
+        int at = maybeBareVar(input, begin, accum, false, true);
         char ch = input.charAt(at++);
         if (ch != ';')
             throw new Error("Expected semicolon, saw " + ch +
@@ -338,9 +300,7 @@ public class InstantiationMap  {
       * @return
       */
      int maybeBareVar(String input, int begin, StringBuilder accum,
-             boolean inOxfords, boolean xlate_specials,
-             boolean unwrap_expanded_tuples_in_arrows) {
-         unwrap_expanded_tuples_in_arrows = false; // quit flattening tuples in arrows
+             boolean inOxfords, boolean xlate_specials) {
          int at = begin;
          char ch = input.charAt(at++);
          boolean maybeVar = true;
@@ -361,13 +321,11 @@ public class InstantiationMap  {
              } 
              
              if (ch == Naming.LEFT_OXFORD_CHAR) {
-                 at = (disabled ? EMPTY: this).mVIO(input,
-                         input.substring(begin, at-1), at, accum,
-                         unwrap_expanded_tuples_in_arrows, Naming.RIGHT_OXFORD_CHAR);
+                 at = (disabled ? EMPTY: this).mVIO(input, at, accum,
+                         Naming.RIGHT_OXFORD_CHAR);
              } else if (ch == Naming.LEFT_HEAVY_ANGLE_CHAR) {
-                 at = (disabled ? EMPTY: this).mVIO(input,
-                         input.substring(begin, at-1), at, accum,
-                         unwrap_expanded_tuples_in_arrows, Naming.RIGHT_HEAVY_ANGLE_CHAR);
+                 at = (disabled ? EMPTY: this).mVIO(input, at, accum,
+                         Naming.RIGHT_HEAVY_ANGLE_CHAR);
              } 
              
              if (at >= input.length()) {
@@ -445,9 +403,6 @@ public class InstantiationMap  {
     }
      
     int maybeVarInMethodSig(String input, int begin, StringBuilder accum) {
-        return maybeVarInMethodSig(input, begin, accum, DEFAULT_TUPLE_FLATTENING);
-    }
-    int maybeVarInMethodSig(String input, int begin, StringBuilder accum, boolean unwrap_expanded_tuples_in_arrows) {
          int at = begin;
          char ch = input.charAt(at++);
          // Begin with "("
@@ -461,7 +416,7 @@ public class InstantiationMap  {
          while (ch != ')') {
              accum.append(ch);
              if (ch == 'L') {
-                 at = maybeVarInLSemi(input, at, accum, unwrap_expanded_tuples_in_arrows);
+                 at = maybeVarInLSemi(input, at, accum);
              }
              ch = input.charAt(at++);
          }
@@ -478,16 +433,11 @@ public class InstantiationMap  {
      * @return
      */
      private int maybeVarInTypeDesc(String input, int at, StringBuilder accum) {
-         return maybeVarInTypeDesc(input, at, accum, DEFAULT_TUPLE_FLATTENING);
-     }
-
-     private int maybeVarInTypeDesc(String input, int at, StringBuilder accum,
-            boolean unwrap_expanded_tuples_in_arrows) {
         char ch;
         ch = input.charAt(at++);
          accum.append(ch);
          if (ch == 'L') {
-             at = maybeVarInLSemi(input, at, accum, unwrap_expanded_tuples_in_arrows);
+             at = maybeVarInLSemi(input, at, accum);
          }
          return at;
     }
