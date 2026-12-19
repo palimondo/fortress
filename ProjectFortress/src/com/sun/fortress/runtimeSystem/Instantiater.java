@@ -145,44 +145,20 @@ public class Instantiater extends ClassVisitor {
         MethodVisitor mv = cv.visitMethod(access, name, newDesc, signature, exceptions);
         written.add(name + newDesc);
         
-        if (!desc.equals(newDesc)) { // catch flattened tuples
-        	String params = desc.substring(desc.indexOf("(") +1,  //TODO: wrong if nested parens
-        								   desc.indexOf(")"));
-        	String newParams = newDesc.substring(newDesc.indexOf("(") +1,
-					   							 newDesc.indexOf(")"));
-        	if(params.split(";").length == 1 && //single generic parameter 
-        			// a tuple substituted in, not a class whose name begins Tuple, nor a
-        			// parameter already a tuple, whose elements a method beside it takes
-        			newParams.startsWith("L" + Naming.TUPLE_OX) &&
-        			!Naming.demangleFortressDescriptor(params).startsWith("L" + Naming.TUPLE_OX)) {
-        		//System.out.println(access + " " + name + " " + signature + " " +this.instanceName);
+        /* Where stamping makes the template's one parameter a tuple, and not a parameter
+           already a tuple, whose elements a method beside it takes, the method at the tuple's
+           elements (Flatten): declared abstract at the end of an interface, a bridge that makes
+           the tuple and calls this method in a class. */
+        String tuple = Flatten.tupleParameter(newDesc);
+        if (!desc.equals(newDesc) && tuple != null &&
+            Flatten.tupleParameter(Naming.demangleFortressDescriptor(desc)) == null) {
+        		final String altDesc = Flatten.spreadParameter(newDesc);
         		if ( (this.access_flags & Opcodes.ACC_INTERFACE) != 0 &&  //in an interface
         			 (access & Opcodes.ACC_STATIC) == 0) {  //and not a static method: declared, abstract, at the end
-        			List<String> paramList =
-        					InstantiationMap.extractStringParameters(newParams,
-        															 newParams.indexOf(Naming.LEFT_OXFORD),
-        															 InstantiationMap.templateClosingRightOxford(newParams),
-        															 new ArrayList<String>());
-        		    String rawParams = "";
-        		    for (String p : paramList) rawParams = rawParams + Naming.internalToDesc(p);
-        		    String altDesc = newDesc.substring(0,newDesc.indexOf("(")+1) +
-        		    						rawParams +
-        		    						newDesc.substring(newDesc.indexOf(")"), newDesc.length());
         		    interfaceElementMethods.add(new ElementMethod(access, name, altDesc, exceptions));
         		} else if ( (this.access_flags & Opcodes.ACC_INTERFACE) == 0 &&  //not in an interface
         			 (access & Opcodes.ACC_STATIC) == 0) {  //and not a static method, so generate a body  
-
-        			//extract the parameters and create strings for the types 
-        			List<String> paramList = 
-        					InstantiationMap.extractStringParameters(newParams, 
-        															 newParams.indexOf(Naming.LEFT_OXFORD), 
-        															 InstantiationMap.templateClosingRightOxford(newParams), 
-        															 new ArrayList<String>());			
-        		    String rawParams = "";
-        		    for (String p : paramList) rawParams = rawParams + Naming.internalToDesc(p);
-        		    final String altDesc = newDesc.substring(0,newDesc.indexOf("(")+1) + 
-        		    						rawParams + 
-        		    						newDesc.substring(newDesc.indexOf(")"), newDesc.length());        		    
+        			List<String> paramList = Flatten.tupleElements(tuple);
         		    String tuple_params = InstantiatingClassloader.stringListToTuple(paramList);
         		    String make_sig = InstantiatingClassloader.toJvmSig(paramList, Naming.javaDescForTaggedFortressType(tuple_params));
         		    
@@ -206,7 +182,6 @@ public class Instantiater extends ClassVisitor {
                     altMv.visitMaxs(Naming.ignoredMaxsParameter, Naming.ignoredMaxsParameter);
         		    altMv.visitEnd();   
         		}
-        	} 
         }
         return new MethodInstantiater(mv, types, icl);
     }

@@ -78,21 +78,25 @@ public final class Flatten {
         return b.toString();
     }
 
+    /** The class of the boxed tuple that is the method descriptor desc's one parameter, or null. */
+    public static String tupleParameter(String desc) {
+        String params = desc.substring(desc.indexOf('(') + 1, desc.indexOf(')'));
+        if (params.length() < 2 || params.charAt(0) != 'L' || !params.endsWith(";"))
+            return null;
+        String name = params.substring(1, params.length() - 1);
+        return name.indexOf(';') < 0 && isTupleName(name) ? name : null;
+    }
+
     /**
      * The method descriptor desc with its one parameter, where that is a boxed tuple, spread
      * into the tuple's elements: the descriptor of the method that takes a declaration's one
      * tuple parameter as PARAMETERS do.  Any other descriptor as it is.
      */
     public static String spreadParameter(String desc) {
-        int open = desc.indexOf('(');
-        int close = desc.indexOf(')');
-        String params = desc.substring(open + 1, close);
-        if (params.length() < 2 || params.charAt(0) != 'L' || !params.endsWith(";"))
+        String name = tupleParameter(desc);
+        if (name == null)
             return desc;
-        String name = params.substring(1, params.length() - 1);
-        if (name.indexOf(';') >= 0 || !isTupleName(name))
-            return desc;
-        return desc.substring(0, open + 1) + spread(name) + desc.substring(close);
+        return desc.substring(0, desc.indexOf('(') + 1) + spread(name) + desc.substring(desc.indexOf(')'));
     }
 
     /**
