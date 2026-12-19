@@ -235,6 +235,17 @@ None: the rung's diff adds or widens no decision site of the five kinds (a repre
 - R-514: home 3, its reproducer `none` now, its notes the command that shows it under the prelude.
 - No new defect of the language or the implementation was measured. The harness's run of a test that names a program by a path is a limit of `FileTests.TestTest`, recorded as a fact (`record.md`, "FACTS"), not a gap of the language.
 
+## Open rows that cite the files the rung edits (fork X3, P-180)
+
+Added by the skeptic. `python3 explorations/coordinator/tools/ledger.py find --open --all --cites <path>` for the old path of each file that the rung moves, deletes or edits (`git diff --name-status -M 2350a5d511 HEAD`), and for `explorations/compile-ladder/gate/suite-compiled.tsv`, prints two rows; every other path prints 'no row holds every word and cites ...':
+
+    == ProjectFortress/library_tests/RR64FunctionsRungF.fss
+    330 | NEGATIVE-VERIFIED | library gap vs spec (library) | the float types' `floor` and `ceiling` return a float ...
+    == ProjectFortress/compiler_tests/XXXStridedRangeRungT.fss
+    514 | NEGATIVE-VERIFIED | library gap vs spec (prelude) | the compiled path has no strided range: `seq(0:10:3)` is refused ...
+
+Both stay open: the rung moves their tests and fixes no row; `record.md` gives each row's new line with its moved path (R-330) or its reproducer `none` (R-514).
+
 ## Points to report
 
 - The list of each corpus: `other_compiler_tests/` 39 test files, 26 move; kept by each clause 1: 5, 3: 3, 4: 1, 5: 5, 7: 1, 9: 1. `library_tests/` 23, 3 move; kept by each clause 1: 10, 2: 3, 3: 3, 5: 15, 8: 2, 9: 8 ("The lists", with the skeptic's correction of clause 5's pattern).
