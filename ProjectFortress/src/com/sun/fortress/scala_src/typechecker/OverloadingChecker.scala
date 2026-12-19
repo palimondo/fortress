@@ -241,10 +241,13 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
     /* A dotted method's receiver and parameters, where its one parameter has a tuple type: the
      * receiver and the tuple's elements, as a method that takes them as its parameters has them,
      * since a dotted call passes its arguments as one tuple; the Meet Rule for dotted methods
-     * then reads the two at one parameter type (overloading.tex, "Meet Rule"). */
+     * then reads the two at one parameter type (overloading.tex, "Meet Rule"). A parameter of
+     * type (), the tuple of no elements, leaves the receiver alone, as a method of no
+     * parameters has it. */
     private def tupleParamSpread(dom: Type, f: JavaFunctional): Type = dom match {
       case STupleType(info, receiver :: STupleType(_, elems, None, Nil) :: Nil, None, Nil)
-           if f.parameters.size == 1 && elems.size > 1 => STupleType(info, receiver :: elems, None, Nil)
+           if f.parameters.size == 1 && elems.size != 1 =>
+        if (elems.isEmpty) receiver else STupleType(info, receiver :: elems, None, Nil)
       case _ => dom
     }
 
@@ -901,11 +904,11 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
      * is a tuple, the calls of a method whose parameters, or whose one tuple parameter, are the
      * tuple's elements. A declaration with static parameters is read over every instance that
      * its bounds admit (overloading.tex, "Declarations with Static Parameters"), so the pair is
-     * read with the other's parameters as the one tuple that the type parameter holds: no rule
-     * then tells the two apart by their count of parameters, and they are judged as the type
-     * parameter beside any other one parameter type. A bound that admits no such tuple excludes
-     * it, as the count did. A varargs declaration is read at its expansions instead (the loop
-     * over them in checkOverloading). */
+     * read with the other's parameters as the one tuple that the type parameter holds, the empty
+     * tuple () where it has none: no rule then tells the two apart by their count of parameters,
+     * and they are judged as the type parameter beside any other one parameter type. A bound
+     * that admits no such tuple excludes it, as the count did. A varargs declaration is read at
+     * its expansions instead (the loop over them in checkOverloading). */
     private def atOneParameter(first: (ArrowType,Option[Int],Option[JavaFunctional]),
                                second: (ArrowType,Option[Int],Option[JavaFunctional]),
                                isMethod: Boolean)
@@ -919,6 +922,11 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
         case STupleType(info, receiver :: elems, None, Nil) if elems.size > 1 =>
           Some(NF.makeArrowType(NU.getSpan(a),
                                 STupleType(info, List(receiver, NF.makeTupleType(NU.getSpan(a.getDomain), toJavaList(elems))), None, Nil),
+                                a.getRange, a.getInfo.getStaticParams))
+        // no parameters: the receiver alone
+        case receiver if !receiver.isInstanceOf[TupleType] =>
+          Some(NF.makeArrowType(NU.getSpan(a),
+                                NF.makeTupleType(NU.getSpan(a.getDomain), toJavaList(List(receiver, NF.makeVoidType(NU.getSpan(a.getDomain))))),
                                 a.getRange, a.getInfo.getStaticParams))
         case _ => None
       }
