@@ -2303,6 +2303,41 @@ object STypesUtil {
     val fnsAndArgs = ws.toList.flatMap{uberInheritedMethods(_)}
     fnsAndArgs.map{case (m: DeclaredMethod, a) => m.ast}.toSet
   }
+
+  /* The getters, setters and dotted methods that the types ws provide, each as its name, its
+   * number of parameters and whether it is a getter or setter: a trait's own, and those that
+   * its supertraits provide less each that an own one of its name and number of parameters
+   * keeps from being inherited (traits.tex, "Method Declarations", "inherits"). */
+  def exprProvidedMembers(ws: Iterable[TraitTypeWhere], env: NameEnv): Set[(String, Int, Boolean)] = {
+    val memo = new java.util.IdentityHashMap[TraitIndex, Set[(String, Int, Boolean)]]()
+    def ofType(b: BaseType, visiting: Set[AnyRef]): Set[(String, Int, Boolean)] = b match {
+      case t@STraitType(_, id, _, _) => env.typeConsIndex(id) match {
+        case i: TraitIndex => ofIndex(i, visiting)
+        // an alias: the type that it stands for, as uberInheritedMethods reads it
+        case a: TypeAliasIndex if !visiting(a) =>
+          com.sun.fortress.compiler.TypeAliasExpander.instance(a, t.getArgs) match {
+            case s: BaseType => ofType(s, visiting + a)
+            case _ => Set()
+          }
+        case _ => Set()
+      }
+      case _ => Set()
+    }
+    def ofIndex(t: TraitIndex, visiting: Set[AnyRef]): Set[(String, Int, Boolean)] =
+      if (visiting(t)) Set()
+      else if (memo.containsKey(t)) memo.get(t)
+      else {
+        val own = t.getters.values.toSet.map((m: FieldGetterMethod) => (m.name.getText, m.parameters.size, true)) ++
+                  t.setters.values.toSet.map((m: FieldSetterMethod) => (m.name.getText, m.parameters.size, true)) ++
+                  toSet(t.dottedMethods.secondSet).map((m: DeclaredMethod) => (m.name.getText, m.parameters.size, false))
+        val kept = own.map(m => (m._1, m._2))
+        val inherited = t.extendsTypes.toList.flatMap(w => ofType(w.getBaseType, visiting + t))
+        val provided = own ++ inherited.filter(m => !kept((m._1, m._2)))
+        memo.put(t, provided)
+        provided
+      }
+    ws.toList.flatMap(w => ofType(w.getBaseType, Set())).toSet
+  }
   
   def oldInheritedMethods(ws: Iterable[TraitTypeWhere])(implicit ta: TypeAnalyzer): Map[IdOrOpOrAnonymousName, FnAndSArgs] = {
     implicit val gi = (i: Id) => Some(ta.typeCons(i))

@@ -19649,3 +19649,7 @@ pointers to F-352 rewritten to F-396 in: P-33
 ### F-562
 
 2026-12-19 14:39Z · added · from `explorations/compile-ladder/rung-checker-function-value-generic-arrow/REPORT.md`, "1. What changed and why" · by climb batch 42b gather: rung Q's record.md, 'FACTS.md', a new entry; the skeptic's fix 1c847e4aef named
+
+### F-563
+
+2026-12-19 14:40Z · added · from `explorations/compile-ladder/rung-checker-getter-beside-method/REPORT.md`, "1. What changed and why" · by climb batch 42b gather: rung G's record.md, 'The FACTS entry', with the judge's ruling on the second line (JUDGE.md) and R-1557 for NEW-G-1

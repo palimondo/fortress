@@ -1,0 +1,19 @@
+component GetterInheritedBesideMethodQP
+export Executable
+
+(* An object that inherits a method x() from its first supertrait and a getter x from its second is refused: getter names may not overlap ordinary method names (basic/traits.tex, section "Method Declarations"). *)
+
+trait P
+  getter x(): ZZ32 = 1
+end
+trait Q
+  x(): ZZ32 = 2
+end
+object O extends { Q, P } end
+
+run(): () = do
+    println(O.x)
+    println(O.x())
+  end
+
+end

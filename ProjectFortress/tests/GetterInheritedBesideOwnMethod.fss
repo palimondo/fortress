@@ -1,0 +1,18 @@
+component GetterInheritedBesideOwnMethod
+export Executable
+
+(* An object that declares a method x(n) and inherits a getter x is refused: getter names may not overlap ordinary method names (basic/traits.tex, section "Method Declarations"). *)
+
+trait P
+  getter x(): ZZ32 = 1
+end
+object O extends P
+  x(n: ZZ32): ZZ32 = n + 1
+end
+
+run(): () = do
+    println(O.x)
+    println(O.x(1))
+  end
+
+end
