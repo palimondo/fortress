@@ -135,7 +135,7 @@ public class simpleUnsignedIntArith {
 
     public static int unsignedIntSaturatingMul(int a, int b) {
 	long c = toLong(a) * toLong(b);
-	if (c > 0x00000000FFFFFFFFL) return -1;
+	if ((c & 0xFFFFFFFF00000000L) != 0) return -1;
 	return (int) c;
     }
 

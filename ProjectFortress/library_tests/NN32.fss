@@ -57,8 +57,8 @@ run(): () = do
   assert(seven five = 35)
   assert(three DOT seven = 21)
   assert(seven CROSS five = 35)
-  assert((seven BOXCROSS five) = 35)
-  assert((seven DOTCROSS five) = 35)
+  assert((seven BOXTIMES five) = 35)
+  assert((seven DOTTIMES five) = 35)
   assert(seven DIV two = 3)
   deny(three >= five)
   assert(three <= five)
@@ -82,8 +82,8 @@ run(): () = do
   assert(shouldDivideByZero(fn () => zero DIV zero))
   assert(shouldDivideByZero(fn () => maxValue DIV zero))
   assert(shouldOverflow(fn () => maxValue + 1))
-  assert(maxValue BOXPLUS 1 = 0)
-  assert(maxValue DOTPLUS 1 = maxValue)
+  assert(maxValue DOTPLUS 1 = 0)
+  assert(maxValue BOXPLUS 1 = maxValue)
   println("PASS")
 end
 

@@ -23183,3 +23183,15 @@ note added
 note added
 
 | 363 | **`asDebugString` of an object with no `asString` of its own differs between the paths**: walk prints `a Box: Box`, the compiled path `Box` | NEGATIVE-VERIFIED | implementation gap (prelude) | silent | none | climb batch 3 rung S | Walk's `asDebugString` is article + `ilkName` + `": "` + `asString` (`ProjectFortress/LibraryBuiltin/FortressBuiltin.fss:42-47`); the compiled `Object`'s is `self.asString` (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:357`), the article body commented out, lacking a compiled `ilkName`. `ProjectFortress/not_working_library_tests/Comparison1.fss:33-36` asserts `U.asDebugString = "Unordered"`, which the article form changes. POSITIONS, "What an object with no `asString` prints": the debug marker lives in `asDebugString`. probe and full text: history, R-363 |
+
+### Row 429
+
+rewritten
+
+| 429 | the one library declares no unary ∔ (`DOTPLUS`), which the specification lists on `ZZ`, nor unary `+` or ⊞ beside it | NEGATIVE-VERIFIED | library gap vs spec (library) | `Specification/basic-lib/basic-integers.tex`, "Integers" | none | climb batch 5 rung D's judge | siblings: R-348, R-797. At de6d905f5, `grep -rn -E 'opr (\+\|DOTPLUS\|BOXPLUS\|∔\|⊞) ?\(self ?\)' --exclude-dir=incomplete Library/ ProjectFortress/LibraryBuiltin/` prints nothing; only the unloaded draft `Library/incomplete/basic/Fortress.Number.fsi:109-111` declares them. `Library/FortressLibrary.fsi` declares unary `DOTMINUS` and binary `DOTPLUS` only (`:561-563` on `ZZ32`). The specification: unary +, ⊞ and ∔ each return their argument (`Specification/basic-lib/basic-integers.tex:391-392`). P-73 names the binary wrapping operators only, so the unary forms wait for a decision. ⊞ saturates, and the one library declares no saturating operator (R-797). full text: history, R-429 |
+
+### Row 1519
+
+rewritten
+
+| 1519 | under walk, a call of a functional method that a type inherits from an `opr`-parameterised trait stops: for `opr OP(self, y: ZZ32): ZZ32 = 1` in `trait Baz[\opr OP\]` and `object Bar extends Baz[\BOXTIMES\]`, `Bar BOXTIMES 3` stops, '** bug! Expect all oprefs to be top level'; compiled, it prints 1 | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/trait-parameters.tex`, "Operator Parameters" | explorations/reviews/operator-diamond-local-function-2026-12-18/probes/OdExclSingle.fss | the operator diamond review | siblings: 1157, 1486. The bug is raised by `Evaluator.getOp` (`interpreter/evaluator/Evaluator.java:1157-1159` at 059a990bb5), which wants an operator reference at top level; no top-level declaration names the instance's operator. The diamond (`OdExcl.fss` beside the reproducer) stops the same way once walk's load checks pass, and so does R-1486's probe with a filled cache. Compiled on both libraries the reproducer prints 1. No workaround was tried. |

@@ -126,8 +126,8 @@ value object ZZ extends { Number, Equality[\ZZ\] }
     opr DOT(self, other:ZZ): ZZ 
     opr BOXDOT(self, other:ZZ): ZZ 
     opr CROSS(self, other:ZZ): ZZ 
-    opr BOXCROSS(self, other:ZZ): ZZ 
-    opr DOTCROSS(self, other:ZZ): ZZ 
+    opr BOXTIMES(self, other:ZZ): ZZ 
+    opr DOTTIMES(self, other:ZZ): ZZ 
     opr DIV(self, other:ZZ): ZZ
     opr BITNOT(self): ZZ 
     opr BITAND(self, other:ZZ): ZZ 
@@ -170,8 +170,8 @@ value object ZZ64 extends { Number, Equality[\ZZ64\] }
     opr DOT(self, other:ZZ64): ZZ64 
     opr BOXDOT(self, other:ZZ64): ZZ64 
     opr CROSS(self, other:ZZ64): ZZ64 
-    opr BOXCROSS(self, other:ZZ64): ZZ64 
-    opr DOTCROSS(self, other:ZZ64): ZZ64 
+    opr BOXTIMES(self, other:ZZ64): ZZ64 
+    opr DOTTIMES(self, other:ZZ64): ZZ64 
     opr DIV(self, other:ZZ64): ZZ64
     opr REM(self, other:ZZ64): ZZ64
     opr MOD(self, other:ZZ64): ZZ64
@@ -233,8 +233,8 @@ value object ZZ32 extends { Number, Equality[\ZZ32\], StandardTotalOrder[\ZZ32\]
     opr DOT(self, other:ZZ32): ZZ32
     opr BOXDOT(self, other:ZZ32): ZZ32
     opr CROSS(self, other:ZZ32): ZZ32
-    opr BOXCROSS(self, other:ZZ32): ZZ32
-    opr DOTCROSS(self, other:ZZ32): ZZ32
+    opr BOXTIMES(self, other:ZZ32): ZZ32
+    opr DOTTIMES(self, other:ZZ32): ZZ32
     opr DIV(self, other:ZZ32): ZZ32
     opr REM(self, other:ZZ32): ZZ32
     opr MOD(self, other:ZZ32): ZZ32
@@ -289,8 +289,8 @@ value object NN32 extends { Number, Equality[\NN32\] }
     opr DOT(self, other:NN32): NN32
     opr BOXDOT(self, other:NN32): NN32
     opr CROSS(self, other:NN32): NN32
-    opr BOXCROSS(self, other:NN32): NN32
-    opr DOTCROSS(self, other:NN32): NN32
+    opr BOXTIMES(self, other:NN32): NN32
+    opr DOTTIMES(self, other:NN32): NN32
     opr DIV(self, other:NN32): NN32
     opr <(self, other:NN32): Boolean
     opr <=(self, other:NN32): Boolean
@@ -349,8 +349,8 @@ value object NN64 extends { Number, Equality[\NN64\] }
     opr DOT(self, other:NN64): NN64
     opr BOXDOT(self, other:NN64): NN64
     opr CROSS(self, other:NN64): NN64
-    opr BOXCROSS(self, other:NN64): NN64
-    opr DOTCROSS(self, other:NN64): NN64
+    opr BOXTIMES(self, other:NN64): NN64
+    opr DOTTIMES(self, other:NN64): NN64
     opr DIV(self, other:NN64): NN64
     opr <(self, other:NN64): Boolean
     opr <=(self, other:NN64): Boolean

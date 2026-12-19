@@ -1,6 +1,6 @@
 (* See explorations/compile-ladder/rung-int-conversions/REPORT.md. *)
 
-component XXXBoxDotSpellingsRungW
+component BoxDotSpellingsRungW
 export Executable
 
 run(): () = do

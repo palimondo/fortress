@@ -120,24 +120,24 @@ run(): () = do
   intMult: ZZ32 = 19841          (*) a prime number
   unsignedIntMult: NN32 = 19841  (*) a prime number
   for i <- seq(1:1000) do
-    intSeed := intSeed BOXCROSS intMult
+    intSeed := intSeed DOTTIMES intMult
     i1 = intSeed
-    intSeed := intSeed BOXCROSS intMult
+    intSeed := intSeed DOTTIMES intMult
     i2 = intSeed
     testIntAverage(i1, i2)
-    longSeed := longSeed BOXCROSS intMult
+    longSeed := longSeed DOTTIMES intMult
     l1 = longSeed
-    longSeed := longSeed BOXCROSS intMult
+    longSeed := longSeed DOTTIMES intMult
     l2 = longSeed
     testLongAverage(l1, l2)
-    unsignedIntSeed := unsignedIntSeed BOXCROSS unsignedIntMult
+    unsignedIntSeed := unsignedIntSeed DOTTIMES unsignedIntMult
     u1 = unsignedIntSeed
-    unsignedIntSeed := unsignedIntSeed BOXCROSS unsignedIntMult
+    unsignedIntSeed := unsignedIntSeed DOTTIMES unsignedIntMult
     u2 = unsignedIntSeed
     testUnsignedIntAverage(u1, u2)
-    unsignedLongSeed := unsignedLongSeed BOXCROSS unsignedIntMult
+    unsignedLongSeed := unsignedLongSeed DOTTIMES unsignedIntMult
     ul1 = unsignedLongSeed
-    unsignedLongSeed := unsignedLongSeed BOXCROSS unsignedIntMult
+    unsignedLongSeed := unsignedLongSeed DOTTIMES unsignedIntMult
     ul2 = unsignedLongSeed
     testUnsignedLongAverage(ul1, ul2)
   end

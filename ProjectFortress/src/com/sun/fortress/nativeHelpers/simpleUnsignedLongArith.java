@@ -147,6 +147,7 @@ public class simpleUnsignedLongArith {
 
     public static long unsignedLongSaturatingMul(long a, long b) {
     	long r = a * b;
+    	if (b == 0) return r;
     	long q = divu(r,b);
     	if (q != a) return -1;
     	return r;
