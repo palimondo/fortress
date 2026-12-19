@@ -10,6 +10,14 @@ k1(x: NN64): String = "NN64"
 k1(x: QQ): String = "QQ"
 k2(x: NN64): String = "NN64"
 k2(x: QQ): String = "QQ"
+b1(x: NN8): String = "NN8"
+b1(x: QQ): String = "QQ"
+b2(x: NN8): String = "NN8"
+b2(x: QQ): String = "QQ"
+s1(x: ZZ16): String = "ZZ16"
+s1(x: QQ): String = "QQ"
+s2(x: ZZ16): String = "ZZ16"
+s2(x: QQ): String = "QQ"
 
 run(): () = do
     first = h1(3000000000)
@@ -20,6 +28,14 @@ run(): () = do
     laterK = k1(100000000000000000000)
     aloneK = k2(100000000000000000000)
     assert(laterK, aloneK, "k1(100000000000000000000) after k1(10000000000000000000) chooses as k2(100000000000000000000) alone does")
+    firstB = b1(200)
+    laterB = b1(300)
+    aloneB = b2(300)
+    assert(laterB, aloneB, "b1(300) after b1(200) chooses as b2(300) alone does")
+    firstS = s1(-30000)
+    laterS = s1(-40000)
+    aloneS = s2(-40000)
+    assert(laterS, aloneS, "s1(-40000) after s1(-30000) chooses as s2(-40000) alone does")
     println "PASS"
   end
 
