@@ -1,3 +1,3 @@
 # The team's ComparisonTest1, which writes LEXICO, SQCAP and CONVERSE between the four comparisons, compiles and links under the one library's selection.
-tests=../library_tests/ComparisonTest1
+tests=ComparisonTest1
 link
