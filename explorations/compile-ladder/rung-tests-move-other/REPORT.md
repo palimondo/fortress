@@ -4,7 +4,7 @@
 - spec: none: the rung moves tests and turns a list's column; `grep -rln -E 'other_compiler_tests|library_tests|one_library_tests|suite-compiled' Specification Documentation` prints only `Specification/appendices/changes.tex`, whose one such line (`:5767`, `library_tests/XXXRR32EqualityRungV.fss`) names a file that stays
 - precedent: `ProjectFortress/one_library_tests/OneLibraryComponents.test:2` (a test file that names programs of other folders by a relative path); `ProjectFortress/compiler_tests/XXXFunctionContractCodeGeneration.test:3` (`compile_exception_contains` for R-701's wall); `ProjectFortress/compiler_tests/XXXExportVarRungXLinked.test:3` (`link_err_contains`)
 - deviation: `compiler_tests/ExportVarRungX` not moved, held by an in-place expected failure instead, since its api is shared with an `XXX` test that stays (`ProjectFortress/one_library_tests/XXXExportVarRungX.test:2`); no file for R-1482, since the harness runs no program named in place (`ProjectFortress/src/com/sun/fortress/tests/unit_tests/FileTests.java:552-555`); `XXXRR64FunctionsRungF`'s `run_out_contains=PASS` replaced, since a run test without a run_out check demands PASS (`FileTests.java:278-283`, the default check in `generalTestFailed`); R-661's reproducer set to its moved test, where the section asked a note (`record.md`); the walk program `emptyLoop`'s expected failure named `XXXOneLibraryEmptyLoop` (`ProjectFortress/one_library_tests/XXXOneLibraryEmptyLoop.test:1`)
-- historical: 116 of the 120 moved files are of the 2012 tree: every moved file of `ProjectFortress/other_compiler_tests/` (110) and `library_tests/Pattern.test`, `Pattern1.fss`, `Pattern2.fss`, `Pattern3.fss`, `Test1.fss`, `Test1.test`; `git cat-file -e a874948ac:<path>` on each path of `git diff --name-status -M 2350a5d511 HEAD`; the clone is not shallow
+- historical: 109 of the 111 moved files are of the 2012 tree (116 of 120 before the skeptic's `50af132a61` moved 9 back): every moved file of `ProjectFortress/other_compiler_tests/` (103) and `library_tests/Pattern.test`, `Pattern1.fss`, `Pattern2.fss`, `Pattern3.fss`, `Test1.fss`, `Test1.test`; `git cat-file -e a874948ac:<path>` on each path of `git diff --name-status -M 2350a5d511 HEAD`; the clone is not shallow
 
 ## What changed, and why
 
@@ -13,6 +13,7 @@ The section asked five steps, each its own commit, in its order:
 | step | commit | what |
 |---|---|---|
 | 1, 2 | `81aaeea8cc` | 27 test files of `other_compiler_tests/` and 4 of `library_tests/`, with their programs and helpers (120 files), moved by `git mv` into `one_library_tests/`, after they ran there under the one library at their old place |
+| 1, 2 (skeptic) | `50af132a61` | `other_compiler_tests/Go.test` and `library_tests/IntConversionsRungW.test`, with their seven programs (9 files), moved back by `git mv`: clause 5 keeps them (`explorations/coordinator/FACTS.md:161`; `explorations/fortress-gap-ledger.md:828`), so 26 and 3 test files, 111 files, stay moved |
 | 3 | `2560b56305` | R-343: `one_library_tests/XXXExportVarRungX.test`, an in-place expected failure of `compiler_tests/ExportVarRungX`, which stays (decision 1) |
 | 3 | `fe102ac3c2` | R-1000: `library_tests/RR64FunctionsRungF` moved as `one_library_tests/XXXRR64FunctionsRungF` |
 | 3 | `0fe06b07c8` | R-661: `compiler_tests/XXXStridedRangeRungT` moved, keyed on the one library's failure |
@@ -36,6 +37,8 @@ The goal: the prelude's compiled tests that pass under the one library as writte
     kept, by each clause: {'1': 10, '2': 3, '3': 3, '5': 11, '8': 2, '9': 8}
     kept, by its first clause: {'1': 10, '5': 7, '9': 2}
 
+Corrected by the skeptic: the script's citation pattern for clause 5 opened with `(?<![\w./-])`, which refuses a `/` before the folder, so a citation written from `ProjectFortress/` was never seen. With that one rule changed to `(?:(?<![\w./-])|(?<=ProjectFortress/))`, run on the base's four folders (`git archive 2350a5d511`): `other_compiler_tests: 39 test files, 26 move`, kept by each clause {1: 5, 3: 3, 4: 1, 5: 5, 7: 1, 9: 1}, by its first clause {1: 5, 3: 3, 4: 1, 5: 3, 7: 1}; `library_tests: 23 test files, 3 move`, kept by each clause {1: 10, 2: 3, 3: 3, 5: 15, 8: 2, 9: 8}, by its first clause {1: 10, 5: 9, 9: 1}. The two that it keeps more are `Go.test` (`explorations/coordinator/FACTS.md:161`, F-265, names `ProjectFortress/other_compiler_tests/Go1a.fss`) and `IntConversionsRungW.test` (`explorations/fortress-gap-ledger.md:828`, row 346's reproducer); its other new hits fall on tests that other clauses keep already (`BigSumRung8.test`, the ledger's `:1315`; `EqualityRung1.test`, `:139`; `RR32EqualityRungVLink.test` and `XXXRR32EqualityRungV.test`, `:916`). `50af132a61` moves the two back (`SKEPTIC.md`).
+
 Clauses 6 (a helper shared with a test that stays) and 8 in `other_compiler_tests/`, and 4, 6 and 7 in `library_tests/`, removed none. The files kept, with every clause that keeps each:
 
 | folder | test file | clauses |
@@ -44,6 +47,7 @@ Clauses 6 (a helper shared with a test that stays) and 8 in `other_compiler_test
 | | `Compiled2PreTest.test` | 7 (`compiler_tests/Compiled2PreTest.fss`) |
 | | `GenMet.test` | 1 (d, R-76) |
 | | `GenMet567.test` | 1 (d), 5 (FACTS.md:237) |
+| | `Go.test` | 5 (FACTS.md:161), the skeptic's correction |
 | | `MaybeTest.test` | 1 (b2), 9 (`MaybeTest16`: `CompilerAlgebra`) |
 | | `SimpleOverload.test` | 1 (c, `asJavaString`) |
 | | `TestComparison1.test`, `TestComparison2.test`, `TestComparison3.test` | 3 (`SQCAP`, in `TestComparisonLibrary`) |
@@ -57,6 +61,7 @@ Clauses 6 (a helper shared with a test that stays) and 8 in `other_compiler_test
 | | `Comparison.test` | 1, 2, 3, 5 |
 | | `EqualityRung1.test` | 5 (tests-writing.md:73), 9 |
 | | `Integer.test` | 1, 2, 3, 5 |
+| | `IntConversionsRungW.test` | 5 (the ledger's `:828`), the skeptic's correction |
 | | `IntegralOpsRungN.test` | 1 |
 | | `LineConcatRung5.test` | 1, 9 |
 | | `MaybeGetter.test` | 1, 3 (`SQCAP` in `MaybeTest9`) |
@@ -67,7 +72,7 @@ Clauses 6 (a helper shared with a test that stays) and 8 in `other_compiler_test
 | | `TimingRungT.test` | 5, 9 |
 | | `TryAtomicRungB.test` | 9 |
 
-The 31 that move: `A.B`, `Afm`, `Arrow`, `ArrowRTTI`, `Char`, `Char2`, `CompileMath`, `EqualityTest1`, `EqualityTest5`, `EqualityTest9` (with `EqualityTest9a.fsi` and `.fss`), `Funmet` (with `Funmet1` and `Funmet2`, api and component each), `Go`, `Gt`, `IGO`, `LotsOfStaticParams`, `SimpleBounds`, `TO`, `ThrowTest1`, `ThrowTest2` (with `ThrowTest2a.fsi` and `.fss`), `TupleCast`, `TupleCastGeneric`, `U`, `U23`, `VarRefTests`, `VoidGenericTests`, `pfo`, `whileTest` of `other_compiler_tests/`; `HasRankRung2`, `IntConversionsRungW`, `Pattern`, `Test1` of `library_tests/`. The planner counted about 28 and 4.
+The 29 that move (31 before the skeptic's `50af132a61`): `A.B`, `Afm`, `Arrow`, `ArrowRTTI`, `Char`, `Char2`, `CompileMath`, `EqualityTest1`, `EqualityTest5`, `EqualityTest9` (with `EqualityTest9a.fsi` and `.fss`), `Funmet` (with `Funmet1` and `Funmet2`, api and component each), `Gt`, `IGO`, `LotsOfStaticParams`, `SimpleBounds`, `TO`, `ThrowTest1`, `ThrowTest2` (with `ThrowTest2a.fsi` and `.fss`), `TupleCast`, `TupleCastGeneric`, `U`, `U23`, `VarRefTests`, `VoidGenericTests`, `pfo`, `whileTest` of `other_compiler_tests/`; `HasRankRung2`, `Pattern`, `Test1` of `library_tests/`. The planner counted about 28 and 4.
 
 ### Before the move, and the move (step 2)
 
@@ -80,7 +85,7 @@ The 31 listed test files under the one library in one JVM at their old place, `O
     Time: 413.733
     OK (199 tests)
 
-199 = the fourteen compiles and 185 tests of the 31 files (by their keys, `tmp/rung-tests-move-other/junitcount.py`). No test dropped. Then `81aaeea8cc`: `git mv` of the 120 files, no line changed; none of the 31 has a `STATIC_TESTS_DIR` key; `grep -n -E '\b(CompilerSystem|CompilerBuiltin|CompilerLibrary|CompilerAlgebra|JavaString|ZZ32Vector|StringVector)\b'` over the moved programs and helpers prints nothing (exit 1).
+199 = the fourteen compiles and 185 tests of the 31 files (by their keys, `tmp/rung-tests-move-other/junitcount.py`). No test dropped. Of the 31, 29 stay moved after the skeptic's `50af132a61` (171 of the 185 tests). Then `81aaeea8cc`: `git mv` of the 120 files, no line changed; none of the 31 has a `STATIC_TESTS_DIR` key; `grep -n -E '\b(CompilerSystem|CompilerBuiltin|CompilerLibrary|CompilerAlgebra|JavaString|ZZ32Vector|StringVector)\b'` over the moved programs and helpers prints nothing (exit 1).
 
 ### The four gaps (step 3)
 
@@ -201,7 +206,7 @@ The harness's run passes the `tests=` name to `fortress run` (`FileTests.java:55
 
 ### The counts
 
-By each test file's keys (one JUnit test per command key and per run, per program; `FileTests.java:1193-1234`), on the base and on this rung's tree: `compiler_tests/` 2,103 to 2,101, `other_compiler_tests/` 263 to 93, `library_tests/` 86 to 69, `one_library_tests/` 250 to 442. The four compiled tracks' sum, on the last gate's rows (`climb-batch-42/gate/summary.txt`: 2,146, 263, 86 and 250), goes from 2,745 to 2,748: the three in-place expected failures are new; every moved JUnit test is counted once in its new track. The gate's `COUNT SUMMED` line should show those rows, M1's moves beside them.
+By each test file's keys (one JUnit test per command key and per run, per program; `FileTests.java:1193-1234`), on the base and on this rung's tree: `compiler_tests/` 2,103 to 2,101, `other_compiler_tests/` 263 to 105, `library_tests/` 86 to 71, `one_library_tests/` 250 to 428 (with the skeptic's `50af132a61`; 93, 69 and 442 before it). The four compiled tracks' sum, on the last gate's rows (`climb-batch-42/gate/summary.txt`: 2,146, 263, 86 and 250), goes from 2,745 to 2,748: the three in-place expected failures are new; every moved JUnit test is counted once in its new track. The gate's `COUNT SUMMED` line should show those rows, M1's moves beside them.
 
 ## Where the change belongs, and the precedent
 
@@ -232,14 +237,14 @@ None: the rung's diff adds or widens no decision site of the five kinds (a repre
 
 ## Points to report
 
-- The list of each corpus: `other_compiler_tests/` 39 test files, 27 move; kept by each clause 1: 5, 3: 3, 4: 1, 5: 4, 7: 1, 9: 1. `library_tests/` 23, 4 move; kept by each clause 1: 10, 2: 3, 3: 3, 5: 11, 8: 2, 9: 8 ("The lists").
+- The list of each corpus: `other_compiler_tests/` 39 test files, 26 move; kept by each clause 1: 5, 3: 3, 4: 1, 5: 5, 7: 1, 9: 1. `library_tests/` 23, 3 move; kept by each clause 1: 10, 2: 3, 3: 3, 5: 15, 8: 2, 9: 8 ("The lists", with the skeptic's correction of clause 5's pattern).
 - The listed tests under the one library before the move: `OK (199 tests)`, no test dropped ("Before the move").
 - The four gaps: old and new names, keys before and after, expected failures echoed and seen ("The four gaps"); `ExportVarRungX` stays where it is (decision 1).
 - Step 7's 107 lines turned, the driver's `LISTED 107 PASS 107` ("Step 7's list").
 - Step 7's three: R-1277's and R-747's expected failures as made; R-1482's failing attempt and why ("Step 7's three").
 - The drift check's places: none ("The drift check's places").
 - The rows' whole new lines and notes: `record.md`, each linted with `ledger.py check --rows`.
-- The files moved or edited, for STAGE_BLIND: the 120 moved files (`ProjectFortress/other_compiler_tests/` to `one_library_tests/`, 110; `ProjectFortress/library_tests/` to `one_library_tests/`, 10); `ProjectFortress/library_tests/RR64FunctionsRungF.fss` and `.test` to `one_library_tests/XXXRR64FunctionsRungF.fss` and `.test`; `ProjectFortress/compiler_tests/XXXStridedRangeRungT.fss` and `.test` and `XXXVarargsContractUse.fss` and `.test` to `one_library_tests/`; new `one_library_tests/XXXExportVarRungX.test`, `XXXOneLibraryFixedWidthOverflowRungB.test`, `XXXOneLibraryEmptyLoop.test`; `explorations/compile-ladder/gate/suite-compiled.tsv`; this report and `record.md`.
+- The files moved or edited, for STAGE_BLIND: the 111 moved files (`ProjectFortress/other_compiler_tests/` to `one_library_tests/`, 103; `ProjectFortress/library_tests/` to `one_library_tests/`, 8; 120 before the skeptic's `50af132a61`); `ProjectFortress/library_tests/RR64FunctionsRungF.fss` and `.test` to `one_library_tests/XXXRR64FunctionsRungF.fss` and `.test`; `ProjectFortress/compiler_tests/XXXStridedRangeRungT.fss` and `.test` and `XXXVarargsContractUse.fss` and `.test` to `one_library_tests/`; new `one_library_tests/XXXExportVarRungX.test`, `XXXOneLibraryFixedWidthOverflowRungB.test`, `XXXOneLibraryEmptyLoop.test`; `explorations/compile-ladder/gate/suite-compiled.tsv`; this report and `record.md`.
 
 ## Decisions
 
