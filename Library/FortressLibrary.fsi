@@ -105,7 +105,7 @@ trait Comparison
     opr =(self, other:Comparison): Boolean
     opr LEXICO(self, other:Comparison): Comparison
     opr LEXICO(self, other:()->Comparison): Comparison
-    opr SYMMETRIC_PARTIAL(self, other:Comparison): Comparison
+    opr SQCAP(self, other:Comparison): Comparison
     abstract opr CONVERSE(self): Comparison
 end
 
@@ -146,8 +146,8 @@ object LessThan extends TotalComparison
     opr CMP(self, other:TotalComparison): TotalComparison
     opr <(self, other:LessThan): Boolean
     opr <(self, other:TotalComparison): Boolean
-    opr SYMMETRIC_PARTIAL(self, other:LessThan): LessThan
-    opr SYMMETRIC_PARTIAL(self, other:EqualTo): LessThan
+    opr SQCAP(self, other:LessThan): LessThan
+    opr SQCAP(self, other:EqualTo): LessThan
     opr CONVERSE(self): TotalComparison
 end
 
@@ -156,8 +156,8 @@ object GreaterThan extends TotalComparison
     opr CMP(self, other:GreaterThan): TotalComparison
     opr CMP(self, other:TotalComparison): TotalComparison
     opr <(self, other:TotalComparison): Boolean
-    opr SYMMETRIC_PARTIAL(self, other:GreaterThan): GreaterThan
-    opr SYMMETRIC_PARTIAL(self, other:EqualTo): GreaterThan
+    opr SQCAP(self, other:GreaterThan): GreaterThan
+    opr SQCAP(self, other:EqualTo): GreaterThan
     opr CONVERSE(self): TotalComparison
 end
 
@@ -170,7 +170,7 @@ object EqualTo extends TotalComparison
     opr LEXICO(self, other:Unordered): Comparison
     opr LEXICO(self, other:()->TotalComparison): TotalComparison
     opr LEXICO(self, other:()->Comparison): Comparison
-    opr SYMMETRIC_PARTIAL(self, other: Comparison): Comparison
+    opr SQCAP(self, other: Comparison): Comparison
     opr CONVERSE(self): TotalComparison
 end
 
