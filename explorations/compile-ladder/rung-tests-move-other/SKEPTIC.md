@@ -38,7 +38,7 @@ F-265 (`FACTS.md:161`) writes "`ProjectFortress/other_compiler_tests/Go1a.fss`",
 ## Corrections
 
 - **`95e2cc4b1b`**: `REPORT.md` and `record.md` give the counts and lists after `50af132a61` (finding 1 of `record.md`, its "For the landing" lines for F-522 and F-496, its hand-over, the report's lists, counts, points to report and provenance), with the corrected clause 5 output. R-701's new line writes `WhereBound*Compiled` without `compiler_tests/`: rung M1 moves four of those seven tests into `one_library_tests/` (`WhereBoundBesideUnboundedCompiled`, `WhereBoundMethodCompiled`, `WhereBoundObjectCompiled`, `WhereBoundTraitMethodCompiled`, at `b3e94dbd05`), and the line describes the tree after the gather, which applies M1 first; settled by the skill's rule that a citation in a text that describes the tree now is repointed (`.claude/skills/fortress-repo/references/records.md:123`). The line still passes the template.
-- **`21a71cb5a8`**: the report lists the open rows that cite the files the rung moves, as fork X3 asks (`CLIMB-BATCH-42.md:822`): R-330 and R-514, both rewritten by `record.md`, both staying open.
+- **`21a71cb5a8`**: the report lists the open rows that cite the files the rung moves, as fork X3 asks (`CLIMB-BATCH-42.md:825`): R-330 and R-514, both rewritten by `record.md`, both staying open.
 
 ## The reserved points: one program each, the base's code against the rung's
 
