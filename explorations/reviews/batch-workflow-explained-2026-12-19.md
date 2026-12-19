@@ -1,6 +1,13 @@
 # The climb batch workflow, explained, and where its roles' rules live
 
-For the curator, at your request of 2026-12-19, about 08:5x UTC. Written from the tree at `0adc43b36e`: the batch script `explorations/coordinator/climb-batch-workflow.js` with batch 42b's block spliced in, its manual `climb-batch-workflow.md`, the skills, and the transcript scout's timeline `explorations/reviews/p102-test-first-2026-12-18.md`. "Script:N" below is a line of the batch script.
+For the curator, at your request of 09:34 UTC on 2026-12-19. Written from the tree at `0adc43b36e`: the batch script `explorations/coordinator/climb-batch-workflow.js` with batch 42b's block spliced in, its manual `climb-batch-workflow.md`, the skills, and the transcript scout's timeline `explorations/reviews/p102-test-first-2026-12-18.md`. "Script:N" below is a line of the batch script. Corrected later that day, after your correction of 10:45 UTC ("Corrected on 2026-12-19", below).
+
+## Corrected on 2026-12-19
+
+*This report gave as yours a "hold" of 17 December: that every change to the batch script waits for your yes to its exact words. It was the coordinator's reading of your answer to one ask. At 10:45 UTC today you corrected it: "I don't recall stating such a thing"; a launch go covers the whole batch, and only a serious issue stops it between runs. At 10:34 you had called the script's improvement "fully delegated to the coordinator", and said that the workflow prompts should not restate what the fortress-repo skill holds (`coordinator/HELD.md`, the line of 00:0x on 12-17 and the first line of 10:34 on 12-19). The lines below that rested on the hold are corrected in place.*
+
+- The fixes that edit the script (findings 2 and 5) are the coordinator's to make between runs. They wait for no word of yours.
+- Your question stands, narrowed. Your rule of 10:34 settles, under every option, that the role texts do not restate what the skill holds; what stays is where the rules that no skill holds go. Its side point, whether the hold follows the rules to a new home, falls away. The process map puts the question as the batch script's case of its question 2 (`reviews/process-map-2026-12-19.md`).
 
 ## The answer in plain words
 
@@ -212,7 +219,7 @@ So the rule is written again in texts that are made per task, per batch or per r
 - Costs: the rules are written inside JavaScript strings, mixed with wiring and with stories of past batches. The general rules reach no worker outside a batch. Some rules are written twice: test first in five or six texts; the list of 24 atomic-run programs in both the script and `gate.md`. Six brief passages cite POSITIONS entries that were removed on 2026-10-13 (below).
 - Resume: a change to a role's text after the launch makes that agent and every later one run again. So a resume uses the script as launched, and a fixed rule waits for the next batch.
 - Prompt cache (the API's copy of a context, which makes a repeated prompt cheaper): across agents, the cache serves the first message only when the whole prompt is the same (`delegating.md:103`). No two briefs are the same, so nothing of a brief is shared. Each agent writes its whole brief into the cache once.
-- Who reads and reviews: the coordinator; you, through a diff of the script or a draft. Every change to the file waits for your yes to its exact words (`HELD.md`, the line of 00:0x on 12-17). The manual explains the rules, but it has 104,000 characters, history included.
+- Who reads and reviews: the coordinator, who changes the script between runs on its own (your words of 10:34 and 10:45 on 2026-12-19; the "hold" of 12-17 that this report gave as yours was the coordinator's reading, `HELD.md`, the line of 00:0x on 12-17). The manual explains the rules, but it has 104,000 characters, history included.
 
 **Way 2. A skill of their own** (for example a "batch roles" skill, one part per role), which each agent loads by name. The script keeps the wiring.
 
@@ -220,7 +227,7 @@ So the rule is written again in texts that are made per task, per batch or per r
 - Costs: the agent must load the part, and agents skip loads. In climb batch 25, with no part named in the head, 9 of 20 agents read the part on revival changes. In climb batch 24, with the part named, it had 20 reads in 18 agents (`climb-batch-workflow.md:92`). Naming the part helps, but it is still a step. A new skill needs a description that triggers only for these roles. The journal no longer shows the rules that an agent got; its transcript does.
 - Resume: the briefs stay the same when the skill changes. So a resume keeps every finished agent, and the agents that run live read the new text. A fix can then take effect in the middle of a run, but one batch can run under two versions of a rule.
 - Prompt cache: a loaded part of a skill is a tool result inside the conversation. It is not shared across agents, as now.
-- Who reads and reviews: you, as a page; the skill writer and a cold reader. By the coordinator skill (`SKILL.md:137`), a change to any skill but the coordinator's lands without your yes. So your hold of 12-17 on the batch prompts would not cover the rules in their new home, unless you set it again.
+- Who reads and reviews: you, as a page; the skill writer and a cold reader. By the coordinator skill (`SKILL.md:137`), a change to any skill but the coordinator's lands without your yes.
 
 **Way 3. Project agent types** (`.claude/agents/<role>.md`), named by `agentType` in each call. The file becomes the agent's system prompt.
 
@@ -236,16 +243,16 @@ So the rule is written again in texts that are made per task, per batch or per r
 - The script's role texts then point to those parts. They keep the wiring and the pipeline's own rules.
 - No agent types.
 - Gains: one home for each general rule, with its purpose. It reaches every worker, in a batch or not. The pipeline's rules keep the gains of Way 1. Fewer copies can drift.
-- Costs: the general rules follow the method of the skills, which lands without your yes. The script's new pointers wait for your yes to their words, as every change to the script does. The pipeline's rules stay as hard to read as now.
+- Costs: the general rules follow the method of the skills, which lands without your yes. The pipeline's rules stay as hard to read as now.
 - Resume and cache: as Way 1 for the pipeline's rules, and as Way 2 for the general ones.
 
 ### Findings that need no decision
 
 1. The manual lists 11 checks of the skeptic (`climb-batch-workflow.md:136-148`). The script has 12. Check 12, your three criteria, came in on 2026-12-17 (script:1179). The manual's list needs the twelfth.
-2. Six brief passages cite POSITIONS entries that the coordinator's rewrite of 2026-10-13 removed, when it moved their rules into the skills: "Reversible stops do not hold a batch." (script:946), "No re-measuring what the record holds." (script:992), "Nothing is built or run twice on the same code." (script:1183), "The specification stays the standard." (script:1256), "A tests-only repair does not rerun the gate." (script:2233), and "The specification's examples join the gate at zero red." (script:2758). About eight comments do the same, and two comments cite FACTS entries that the same rewrite removed (script:919 and 2380). An agent that looks one up finds nothing. Each citation needs the rule's present home, or no citation. The scenario checker checks the skills' headings but not these titles; it could. By your hold of 12-17, edits of the script wait for your yes to their words. So these fixes can go with the next change of the script that you approve.
+2. Six brief passages cite POSITIONS entries that the coordinator's rewrite of 2026-10-13 removed, when it moved their rules into the skills: "Reversible stops do not hold a batch." (script:946), "No re-measuring what the record holds." (script:992), "Nothing is built or run twice on the same code." (script:1183), "The specification stays the standard." (script:1256), "A tests-only repair does not rerun the gate." (script:2233), and "The specification's examples join the gate at zero red." (script:2758). About eight comments do the same, and two comments cite FACTS entries that the same rewrite removed (script:919 and 2380). An agent that looks one up finds nothing. Each citation needs the rule's present home, or no citation. The scenario checker checks the skills' headings but not these titles; it could. These fixes are the coordinator's to make between runs.
 3. The three-question rule is in the coordinator skill, but not in fortress-repo. Give it to the skill writer for fortress-repo. Your yes of 01:24 on 12-16 covers holding it for the skill writer, and the coordinator skill (`SKILL.md:137`) lands a change of fortress-repo after its cold read.
 4. The coordinator skill's `references/batch.md` defines **repair round** as "One round of fixes after the merged-diff review or the gate". The manual and the script call that a repair on the merged tree. Their repair round is the rung's, after a judge. The definition needs both.
-5. The list of 24 atomic-run programs is in the script (script:1658-1660) and in fortress-repo's `gate.md`, "The atomic runs". One home would do, such as a function in `explorations/coordinator/tools/gate-functions.sh`, which both already use. This is an edit of the script, so it waits for your yes to its words.
+5. The list of 24 atomic-run programs is in the script (script:1658-1660) and in fortress-repo's `gate.md`, "The atomic runs". One home would do, such as a function in `explorations/coordinator/tools/gate-functions.sh`, which both already use. This is an edit of the script, the coordinator's to make between runs.
 
 ### Your question, with its options
 
@@ -256,7 +263,7 @@ Where do the batch roles' rules of work live?
 3. In project agent types, one per role.
 4. A mix: the general rules in fortress-repo, the pipeline's rules and the wiring in the script, and no agent types.
 
-With option 2 or 4, one more point is yours: whether your hold on the exact words of the script (12-17) also covers the role rules in their new home. Today a change to any skill but the coordinator's lands without your yes.
+Your rule of 10:34 UTC on 2026-12-19, that the workflow prompts do not restate what the fortress-repo skill holds, settles one part under every option: the role texts cut what the skill already holds, test first among it. The question is where the rules that no skill holds go. The point that stood here, whether a hold of 12-17 covers the role rules in their new home, falls away: the hold was the coordinator's reading, not yours. Today a change to any skill but the coordinator's lands without your yes.
 
 Item 163 of the coordinator's work file is still open: "A project agent type per role. Per-role agent types under `.claude/agents/`: register them at a planned restart of the session's process, or drop the idea." (`explorations/coordinator/coordinator-work-2026-11-05.md:71`). Options 1, 2 and 4 each answer it: drop the idea.
 
