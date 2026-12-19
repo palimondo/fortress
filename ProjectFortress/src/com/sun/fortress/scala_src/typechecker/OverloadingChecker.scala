@@ -779,34 +779,63 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                                  index += 1
                            }
                            // A signature reads a varargs declaration at one varargs argument. A
-                           // declaration without varargs that takes another number of arguments, at
-                           // least its plain ones, meets it there, so the pair is read at that number,
-                           // as the expansion has it (overloading.tex, "Applicability for Functionals
-                           // with Varargs and Keyword Parameters").
-                           for (v <- signatures; d = varargsArity(v, isMethod); if d > 0;
-                                p <- signatures; if !(v eq p) && varargsArity(p, isMethod) == 0) {
-                             val n = p._1.getDomain match { case STupleType(_, es, None, Nil) => es.size; case _ => 1 }
-                             if (n >= d - 1 && n != d) expandedAt(v._1, d, n).foreach { va =>
-                               val e = exclusionArrows.get(v._1)
-                               if (e != null) expandedAt(e, d, n).foreach(exclusionArrows.put(va, _))
-                               val expanded = (va, v._2, v._3)
-                               if (oracle.equiv(va, p._1) && (v._2 == p._2 || (v._2.isDefined && p._2.isDefined)))
-                                 duplicateError(name, va, v._2, p._1, p._2, isMethod)
-                               // the Meet Rule's third can be a varargs declaration read at n
-                               else if (!validOverloading(expanded, p, signatures ++ signatures.flatMap(s => {
-                                          val k = varargsArity(s, isMethod)
-                                          if (k > 0 && n >= k - 1 && n != k) expandedAt(s._1, k, n).map((_, s._2, s._3)) else None }),
-                                        isMethod, oracle))
-                                 invalidOverloadingError(containingKindAndName, name, va, p._1)
-                               // where the signatures are ordered, as a varargs type Any holds a tuple,
-                               // the loop above checked their return types
-                               else if (!oracle.lteq(p._1, v._1) && !oracle.lteq(v._1, p._1)) {
-                                 returnTypeCheck(name, expanded, p, oracle)
-                                 returnTypeCheck(name, p, expanded, oracle)
-                               }
+                           // pair with a varargs declaration meets at each number of arguments that
+                           // both take, at least the varargs one's plain ones: a declaration without
+                           // varargs at its own number, a varargs one at each, so the pair is read at
+                           // each such number as the expansions have it, beside a varargs declaration
+                           // as beside a plain one (overloading.tex, "Applicability for Functionals
+                           // with Varargs and Keyword Parameters"). Each number past one more than
+                           // the most elements that a signature of the set has is read as that one is,
+                           // so the numbers up to it stand for every number.
+                           val past = signatures.map(s => arityOf(s._1)).max + 1
+                           for ((v, i) <- signatures.zipWithIndex; p <- signatures.drop(i + 1);
+                                dv = varargsArity(v, isMethod); dp = varargsArity(p, isMethod); if dv > 0 || dp > 0;
+                                n <- (if (dv > 0 && dp > 0) (math.max(dv, dp) - 1 to past).filter(n => n != dv || n != dp)
+                                      else if (dv > 0) List(arityOf(p._1)).filter(n => n >= dv - 1 && n != dv)
+                                      else List(arityOf(v._1)).filter(n => n >= dp - 1 && n != dp));
+                                va <- readAt(v, dv, n); pa <- readAt(p, dp, n)) {
+                             if (oracle.equiv(va._1, pa._1) && (va._2 == pa._2 || (va._2.isDefined && pa._2.isDefined)))
+                               duplicateError(name, va._1, va._2, pa._1, pa._2, isMethod)
+                             // the Meet Rule's third can be a varargs declaration read at n (meetRule)
+                             else if (!validOverloading(va, pa, signatures, isMethod, oracle))
+                               invalidOverloadingError(containingKindAndName, name, va._1, pa._1)
+                             // where the signatures are ordered, as a varargs type Any holds a tuple,
+                             // the loop above checked their return types
+                             else if (!oracle.lteq(p._1, v._1) && !oracle.lteq(v._1, p._1)) {
+                               returnTypeCheck(name, va, pa, oracle)
+                               returnTypeCheck(name, pa, va, oracle)
                              }
                            }
     }
+
+    /* The number of elements of a signature's domain: of a tuple, its elements; of any other
+     * type, one. */
+    private def arityOf(a: ArrowType): Int = a.getDomain match {
+      case STupleType(_, es, None, Nil) => es.size
+      case _ => 1
+    }
+
+    /* A declaration as a call of n arguments reads it: one without a varargs parameter (d = 0),
+     * or a varargs one at its signature's d elements, as its signature; a varargs one at another
+     * number, as its expansion there, its arrow for the exclusion test expanded beside it. */
+    private def readAt(s: (ArrowType,Option[Int],Option[JavaFunctional]), d: Int, n: Int)
+                      : Option[(ArrowType,Option[Int],Option[JavaFunctional])] =
+      if (d == 0 || n == d) Some(s)
+      else expandedAt(s._1, d, n).map { a =>
+        val e = exclusionArrows.get(s._1)
+        if (e != null) expandedAt(e, d, n).foreach(exclusionArrows.put(a, _))
+        (a, s._2, s._3)
+      }
+
+    /* The declarations of a set as the Meet Rule offers them for a pair of n arguments: each
+     * signature, and each varargs declaration's expansion at n, where its signature has another
+     * number of elements. */
+    private def declarationsAt(signatures: List[(ArrowType,Option[Int],Option[JavaFunctional])],
+                               n: Int, isMethod: Boolean)
+                              : List[(ArrowType,Option[Int],Option[JavaFunctional])] =
+      signatures ++ signatures.flatMap(s => {
+        val k = varargsArity(s, isMethod)
+        if (k > 0 && n >= k - 1 && n != k) expandedAt(s._1, k, n).map((_, s._2, s._3)) else None })
 
     private def duplicateError(name: IdOrOpOrAnonymousName, at: ArrowType, sp: Option[Int],
                                at2: ArrowType, sp2: Option[Int], isMethod: Boolean): Unit = {
@@ -908,8 +937,10 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
     }
 
     /* A pair's validity depends on its two signatures as instantiated where it is checked,
-     * on the other signatures there, on whether they are dotted methods and on the static
-     * parameters in scope, so a valid answer is reused only where all of these are equal. */
+     * on the other signatures there, each with its varargs parameter's place, since the Meet
+     * Rule reads a varargs declaration at its expansions (declarationsAt), on whether they are
+     * dotted methods and on the static parameters in scope, so a valid answer is reused only
+     * where all of these are equal. */
     private var staticParamsInScope: List[StaticParam] = Nil
 
     /* The exclusion test alone reads the self of a trait whose self type comes from its
@@ -935,7 +966,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
       if (e == null) a else e
     }
     private val validOverloadingMemo = new scala.collection.mutable.HashMap[
-        (ArrowType, Option[Int], ArrowType, Option[Int], Set[(ArrowType, Option[Int])], Boolean, List[StaticParam]), Boolean]()
+        (ArrowType, Option[Int], ArrowType, Option[Int], Set[(ArrowType, Option[Int], Int)], Boolean, List[StaticParam]), Boolean]()
 
     private def validOverloading(first: (ArrowType,Option[Int],Option[JavaFunctional]),
 				 second: (ArrowType,Option[Int],Option[JavaFunctional]),
@@ -947,7 +978,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
         val fnal2 = second._3
         if (cacheOverloadChecks && !fnal1.isEmpty && !fnal2.isEmpty) {
             val key = (first._1, first._2, second._1, second._2,
-                       signatures.map(s => (s._1, s._2)).toSet, isMethod, staticParamsInScope)
+                       signatures.map(s => (s._1, s._2, varargsArity(s, isMethod))).toSet, isMethod, staticParamsInScope)
             val cv = validOverloadingMemo.get(key)
             if (!cv.isEmpty && cv.get)
 	        true
@@ -1017,8 +1048,9 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
       val (fa, fsp, _) = first
       val (ga, gsp, _) = second
       val b1 = fsp == gsp
+      // a varargs declaration offers its expansion at the pair's number of arguments
       val b2 = (fsp == gsp) &&
-      signatures.exists(third => third match {
+      declarationsAt(signatures, arityOf(fa), isMethod).exists(third => third match {
            case (ha, hsp, _) => {
               val a1 = (hsp == fsp) 
               val a2 = a1 && oa.lteq(ha, fa) 
@@ -1057,7 +1089,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
       val (ga, gsp, _) = second
       if (fsp != gsp || (isMethod && fsp.isEmpty)) false
       else {
-        val hs = signatures.collect {
+        val hs = declarationsAt(signatures, arityOf(fa), isMethod).collect {
           case (ha, hsp, _) if hsp == fsp && !(ha eq fa) && !(ha eq ga) &&
                                oa.lteq(ha, fa) && oa.lteq(ha, ga) => ha }
         if (isMethod) {
