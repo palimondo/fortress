@@ -7,6 +7,6 @@
 #    This distribution may include materials developed by third parties.
 #
 
-tests=Compiled5.ba
-STATIC_TESTS_DIR=${FORTRESS_AUTOHOME}/ProjectFortress/compiler_tests
-parse
+tests=Compiled5.as
+STATIC_TESTS_DIR=${FORTRESS_AUTOHOME}/ProjectFortress/one_library_tests
+api

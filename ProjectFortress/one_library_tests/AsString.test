@@ -7,10 +7,10 @@
 #    This distribution may include materials developed by third parties.
 #
 
-tests=Compiled9.Overriding
-STATIC_TESTS_DIR=${FORTRESS_AUTOHOME}/ProjectFortress/compiler_tests
+tests=Compiled9.AsString
+STATIC_TESTS_DIR=${FORTRESS_AUTOHOME}/ProjectFortress/one_library_tests
 
 compile
 link
 run
-run_out_equals=O.m\n
+run_out_equals=O\n
