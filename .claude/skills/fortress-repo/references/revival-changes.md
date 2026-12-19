@@ -70,7 +70,7 @@ Two string literals of one text are one object (P-171). `≡` (`EQV`) and `≢` 
 - conditional extension: an `extends` entry under a `where` clause that binds no variable and states only constraints of the form `T extends SomeTrait`. The type extends the parent only where the constraints hold;
 - a function's or method's condition on its own static parameters, or a method's on its trait's, checked at the call;
 - a `where`-clause variable in a `comprises` clause, as `E` in `AnyList comprises List[\E\] where [\E\]`;
-- a size condition or equation, decided wherever its sizes are numerals.
+- a size condition or equation, as `b <= 4` in `where { b <= 4 }`, checked wherever its sizes are numerals once the static arguments are known.
 
 `compiler.md`, "The checker's gaps", gives the detail. **Silent defects:**
 

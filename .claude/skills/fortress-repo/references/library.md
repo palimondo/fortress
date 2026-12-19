@@ -50,7 +50,6 @@ These calls name library functions, but the checker, the code generator and the 
   - An object's value parameter: by its name, its position in the parameter list, its type and its modifiers other than `var`.
   - A getter written `abstract`, as `abstract getter one(): T`: by a component getter at its header, or by a component field of its name and type that is neither `hidden` nor `private`. A `hidden` field has no getter.
   - Another member written `abstract`: by a component member at the api's header, with a body or without one.
-  - A type alias: by a component alias of its name, static parameters and type, compared after expansion. Both paths make this comparison, before the checker.
 
   Each entry of the check's error names a trait or object and only its first member that differs. After you fix that member, check again to see the next. These steps run the check:
   - For a component of a compiled program or test: `fortress compile`.
@@ -58,6 +57,7 @@ These calls name library functions, but the checker, the code generator and the 
   - For the other thirteen components that the gate's distance stage checks: that stage. When a rung needs it, the brief gives its command.
   - For any of the fourteen, which `one_library_tests/OneLibraryComponents.test` names in its `tests` key, also `ant testOneLibrary`. Its `OneLibraryComponents.test` compiles them, so it also fails on a declaration that the code generator refuses.
   - For another component of the one library: no step, until the switch-over.
+- Before the checker, walk and `fortress compile` both compare each type alias of an api with the component's alias. They compare its name, static parameters and expanded type. A missing alias stops the run or the compile with 'Missing declarations'. A different one stops it with 'due to a different declaration of the type alias'.
 - A new overload can make walk refuse every program at load (`interpreter.md`, "What walk checks").
 - Write a new native as a public static method of a class under `nativeHelpers/`, and bind it with `builtinPrimitive("com.sun.fortress.nativeHelpers.Class.method")`. Both paths run it. Give it the Java types that carry the declared types (`interpreter.md`, "Natives"). Write a glue class under `interpreter/glue/prim/`, which only walk runs, only where no Java type carries a declared type, as for the bindings in `Library/Reflect.fss`. A native is an edit of Java: rebuild (`build-and-caches.md`, "Two layers of code"), and test it on both paths (`compiler.md`, "Natives").
 - Check microGPT under walk as `interpreter.md`, "The model program", says.
