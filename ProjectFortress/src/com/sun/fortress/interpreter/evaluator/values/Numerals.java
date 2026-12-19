@@ -247,6 +247,12 @@ public final class Numerals {
     private static final BigInteger LONG_MAX = BigInteger.valueOf(Long.MAX_VALUE);
     private static final BigInteger NN32_MAX = BigInteger.ONE.shiftLeft(32).subtract(BigInteger.ONE);
     private static final BigInteger NN64_MAX = BigInteger.ONE.shiftLeft(64).subtract(BigInteger.ONE);
+    private static final BigInteger ZZ8_MIN = BigInteger.valueOf(-128);
+    private static final BigInteger ZZ8_MAX = BigInteger.valueOf(127);
+    private static final BigInteger ZZ16_MIN = BigInteger.valueOf(-32768);
+    private static final BigInteger ZZ16_MAX = BigInteger.valueOf(32767);
+    private static final BigInteger NN8_MAX = BigInteger.valueOf(255);
+    private static final BigInteger NN16_MAX = BigInteger.valueOf(65535);
 
     /** The digit part of a numeral's text, before its radix: digit-group separators and the radix point removed. */
     private static String digitPart(String text) {
@@ -529,10 +535,18 @@ public final class Numerals {
         }
     }
 
-    /** NN32's type, which FortressBuiltin declares, so that FortressLibrary's root types do not hold it; or null. */
-    private static FType nn32Type() {
+    /**
+     * The type of an integer type that FortressBuiltin declares, NN32, ZZ8, ZZ16, NN8 or NN16, so that
+     * FortressLibrary's root types do not hold it; or null, for another name or where it is not loaded.
+     */
+    private static FType builtinIntegerType(String n) {
         try {
-            return FNN32.ZERO.type();
+            if (n.equals("NN32")) return FNN32.ZERO.type();
+            if (n.equals("ZZ8")) return FZZ8.ZERO.type();
+            if (n.equals("ZZ16")) return FZZ16.ZERO.type();
+            if (n.equals("NN8")) return FNN8.ZERO.type();
+            if (n.equals("NN16")) return FNN16.ZERO.type();
+            return null;
         }
         catch (RuntimeException ex) {
             return null;
@@ -616,8 +630,13 @@ public final class Numerals {
         else if (n.equals("ZZ64")) { lo = LONG_MIN; hi = LONG_MAX; }
         else if (n.equals("NN32")) { lo = BigInteger.ZERO; hi = NN32_MAX; }
         else if (n.equals("NN64")) { lo = BigInteger.ZERO; hi = NN64_MAX; }
+        else if (n.equals("ZZ8")) { lo = ZZ8_MIN; hi = ZZ8_MAX; }
+        else if (n.equals("ZZ16")) { lo = ZZ16_MIN; hi = ZZ16_MAX; }
+        else if (n.equals("NN8")) { lo = BigInteger.ZERO; hi = NN8_MAX; }
+        else if (n.equals("NN16")) { lo = BigInteger.ZERO; hi = NN16_MAX; }
         else return true;
-        if (target != (n.equals("NN32") ? nn32Type() : libraryType(n))) return true;
+        FType builtin = builtinIntegerType(n);
+        if (target != (builtin != null ? builtin : libraryType(n))) return true;
         BigInteger value = s.radixPoint ? s.digitValue : s.signed;
         return value.compareTo(lo) >= 0 && value.compareTo(hi) <= 0;
     }
@@ -636,9 +655,9 @@ public final class Numerals {
     }
 
     private static final java.util.Set<String> NUMBER_TYPES = new java.util.HashSet<String>(java.util.Arrays.asList(
-        "ZZ32", "ZZ64", "NN32", "NN64", "ZZ", "QQ", "RR64", "RR32"));
+        "ZZ32", "ZZ64", "NN32", "NN64", "ZZ", "QQ", "RR64", "RR32", "ZZ8", "ZZ16", "NN8", "NN16"));
 
-    /** Whether t is one of the library's eight number types, whose names no program may declare. */
+    /** Whether t is one of the library's twelve number types, whose names no program may declare. */
     public static boolean isLibraryNumber(FType t) {
         return NUMBER_TYPES.contains(t.getName());
     }
@@ -814,6 +833,10 @@ public final class Numerals {
         if (n.equals("ZZ64")) return FLong.make(num.longValue());
         if (n.equals("NN32")) return FNN32.make(num.intValue());
         if (n.equals("NN64")) return FNN64.make(num.longValue());
+        if (n.equals("ZZ8")) return FZZ8.make(num.intValue());
+        if (n.equals("ZZ16")) return FZZ16.make(num.intValue());
+        if (n.equals("NN8")) return FNN8.make(num.intValue());
+        if (n.equals("NN16")) return FNN16.make(num.intValue());
         if (n.equals("ZZ")) return FBigNum.make(num);
         return null;
     }
@@ -1115,6 +1138,8 @@ public final class Numerals {
                     if (c != 0) return c;
                     c = cmp(rangeKey(v), y, k++, ly);
                     if (c != 0) return c;
+                    c = cmp(smallRangeKey(v), y, k++, ly);
+                    if (c != 0) return c;
                 } else {
                     int c = cmp(keyType(v), y, k++, ly);
                     if (c != 0) return c;
@@ -1144,6 +1169,7 @@ public final class Numerals {
                     l.add(v.type());
                     l.add(numeralKey(v));
                     l.add(rangeKey(v));
+                    l.add(smallRangeKey(v));
                 } else l.add(keyType(v));
             }
             return l;
@@ -1182,6 +1208,29 @@ public final class Numerals {
         pair.add(key);
         pair.add(key);
         return FTypeTuple.make(pair);
+    }
+
+    /**
+     * Whether the integer numeral v lies in the range of each of ZZ8, NN8, ZZ16 and NN16, as a
+     * tuple of four, the bottom type for a type that holds it and the top type for one that does
+     * not; the bottom type alone for a numeral with a radix point: the part of a numeral's
+     * dispatch that its default's type and rangeKey do not fix, where a declaration at one of
+     * these types takes one integer numeral and not another of the same default.
+     */
+    private static FType smallRangeKey(FValue v) {
+        Site s = ((Numeral) v).site();
+        if (s.radixPoint || s.signed == null) return BottomType.ONLY;
+        BigInteger x = s.signed;
+        List<FType> fits = new ArrayList<FType>(4);
+        fits.add(within(x, ZZ8_MIN, ZZ8_MAX));
+        fits.add(within(x, BigInteger.ZERO, NN8_MAX));
+        fits.add(within(x, ZZ16_MIN, ZZ16_MAX));
+        fits.add(within(x, BigInteger.ZERO, NN16_MAX));
+        return FTypeTuple.make(fits);
+    }
+
+    private static FType within(BigInteger x, BigInteger lo, BigInteger hi) {
+        return x.compareTo(lo) >= 0 && x.compareTo(hi) <= 0 ? BottomType.ONLY : FTypeTop.ONLY;
     }
 
     /** A tuple that holds a numeral is keyed by its plain type, and is told apart from one that does not. */

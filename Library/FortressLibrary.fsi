@@ -402,6 +402,10 @@ trait QQ extends { Number, StandardPartialOrder[\QQ\], StandardMinMax[\QQ\],
     coerce(x: NN32)
     coerce(x: NN64)
     coerce(x: ZZ)
+    coerce(x: ZZ8)
+    coerce(x: ZZ16)
+    coerce(x: NN8)
+    coerce(x: NN16)
     coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\])
     coerce[\nat n, nat m, nat r, nat v\](x: RadixPointNumeral[\n, m, r, v\])
     getter zero(): QQ
@@ -415,6 +419,10 @@ trait QQ extends { Number, StandardPartialOrder[\QQ\], StandardMinMax[\QQ\],
     abstract numerator(self): ZZ
     abstract denominator(self): ZZ  (* Ideally would be NN *)
     opr |self| : QQ
+    opr =(self, b:ZZ8):Boolean
+    opr =(self, b:ZZ16):Boolean
+    opr =(self, b:NN8):Boolean
+    opr =(self, b:NN16):Boolean
     opr =(self, other:QQ):Boolean
     opr =(self, b:ZZ32):Boolean
     opr =(self, b:ZZ64):Boolean
@@ -465,7 +473,7 @@ trait NaturalNumeral[\nat n, nat r, nat v\] extends AnyNaturalNumeral end
 (** A numeral with a radix point. **)
 trait RadixPointNumeral[\nat n, nat m, nat r, nat v\] extends AnyRadixPointNumeral end
 
-trait AnyIntegral extends { Number } comprises { ZZ, ZZ64, ZZ32, NN64, NN32 }
+trait AnyIntegral extends { Number } comprises { ZZ, ZZ64, ZZ32, NN64, NN32, ZZ16, ZZ8, NN16, NN8 }
     coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\])
 end
         (** not yet: ``%comprises Integral[\I\] where [\I\]%'' *)
@@ -522,16 +530,24 @@ end
 
 value object NN64 extends { AnyIntegral, Integral[\NN64\] }
     coerce(x: NN32)
+    coerce(x: NN8)
+    coerce(x: NN16)
     coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\])
     getter asZZ32(): ZZ32
     getter asZZ64(): ZZ64
     getter asNN32(): NN32
     getter asNN64(): NN64
     getter asZZ(): ZZ
+    getter asZZ8(): ZZ8
+    getter asZZ16(): ZZ16
+    getter asNN8(): NN8
+    getter asNN16(): NN16
     getter bitsAsZZ64(): ZZ64
     (** The value as a float, the explicit conversion into %RR64%. **)
     getter asRR64(): RR64
     opr |self| : NN64
+    opr =(self, b:NN8):Boolean
+    opr =(self, b:NN16):Boolean
     opr =(self, b:NN64):Boolean
     opr =(self, b:NN32):Boolean
     opr =(self, b:QQ):Boolean
@@ -587,6 +603,10 @@ value object NN64 extends { AnyIntegral, Integral[\NN64\] }
 end
 
 value object ZZ32 extends { AnyIntegral, Integral[\ZZ32\], Index }
+    coerce(x: ZZ8)
+    coerce(x: ZZ16)
+    coerce(x: NN8)
+    coerce(x: NN16)
     coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\])
     getter zero(): ZZ32
     getter one(): ZZ32
@@ -597,6 +617,10 @@ value object ZZ32 extends { AnyIntegral, Integral[\ZZ32\], Index }
     getter asNN32(): NN32
     getter asNN64(): NN64
     getter asZZ(): ZZ
+    getter asZZ8(): ZZ8
+    getter asZZ16(): ZZ16
+    getter asNN8(): NN8
+    getter asNN16(): NN16
     getter bitsAsNN32(): NN32
     (** The value as a float, the explicit conversion into %RR64%. **)
     getter asRR64(): RR64
@@ -604,6 +628,10 @@ value object ZZ32 extends { AnyIntegral, Integral[\ZZ32\], Index }
 
 
     opr |self| : ZZ32
+    opr =(self, b:ZZ8):Boolean
+    opr =(self, b:ZZ16):Boolean
+    opr =(self, b:NN8):Boolean
+    opr =(self, b:NN16):Boolean
     opr =(self, b:ZZ32):Boolean
     opr =(self, b:RR64):Boolean
     opr =(self, b:QQ):Boolean
@@ -664,6 +692,10 @@ end
 value object ZZ64 extends { AnyIntegral, Integral[\ZZ64\] }
     coerce(x: ZZ32)
     coerce(x: NN32)
+    coerce(x: ZZ8)
+    coerce(x: ZZ16)
+    coerce(x: NN8)
+    coerce(x: NN16)
     coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\])
     getter zero(): ZZ64
     getter one(): ZZ64
@@ -674,6 +706,10 @@ value object ZZ64 extends { AnyIntegral, Integral[\ZZ64\] }
     getter asNN32(): NN32
     getter asNN64(): NN64
     getter asZZ(): ZZ
+    getter asZZ8(): ZZ8
+    getter asZZ16(): ZZ16
+    getter asNN8(): NN8
+    getter asNN16(): NN16
     getter bitsAsNN64(): NN64
     (** The value as a float, the explicit conversion into %RR64%. **)
     getter asRR64(): RR64
@@ -681,6 +717,10 @@ value object ZZ64 extends { AnyIntegral, Integral[\ZZ64\] }
 
     opr |self| : ZZ64
 
+    opr =(self, b:ZZ8):Boolean
+    opr =(self, b:ZZ16):Boolean
+    opr =(self, b:NN8):Boolean
+    opr =(self, b:NN16):Boolean
     opr =(self, b:ZZ64):Boolean
     opr =(self, b:ZZ32):Boolean
     opr =(self, b:NN32):Boolean
@@ -742,6 +782,10 @@ value object ZZ extends { AnyIntegral, Integral[\ZZ\] }
     coerce(x: ZZ64)
     coerce(x: NN32)
     coerce(x: NN64)
+    coerce(x: ZZ8)
+    coerce(x: ZZ16)
+    coerce(x: NN8)
+    coerce(x: NN16)
     coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\])
     getter zero(): ZZ
     getter one(): ZZ
@@ -750,8 +794,16 @@ value object ZZ extends { AnyIntegral, Integral[\ZZ\] }
     getter asNN32(): NN32
     getter asNN64(): NN64
     getter asZZ(): ZZ
+    getter asZZ8(): ZZ8
+    getter asZZ16(): ZZ16
+    getter asNN8(): NN8
+    getter asNN16(): NN16
     (** The value as a float, the explicit conversion into %RR64%. **)
     getter asRR64(): RR64
+    opr =(self, b:ZZ8):Boolean
+    opr =(self, b:ZZ16):Boolean
+    opr =(self, b:NN8):Boolean
+    opr =(self, b:NN16):Boolean
     opr =(self, b: ZZ):Boolean
     opr =(self, b:ZZ32):Boolean
     opr =(self, b:ZZ64):Boolean
@@ -812,6 +864,10 @@ type ℤ64 = ZZ64
 type ℤ = ZZ
 type ℕ32 = NN32
 type ℕ64 = NN64
+type ℤ8 = ZZ8
+type ℤ16 = ZZ16
+type ℕ8 = NN8
+type ℕ16 = NN16
 type ℚ = QQ
 type ℝ32 = RR32
 type ℝ64 = RR64

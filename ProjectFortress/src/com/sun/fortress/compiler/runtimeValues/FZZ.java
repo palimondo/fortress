@@ -63,6 +63,14 @@ public abstract class FZZ extends FValue {
         if (val.signum() < 0 || val.bitLength() > 64) throw Utility.makeFortressException("IntegerOverflow");
         return val.longValue();
     }
+    public int numberAsZZ8() { return numberAsInt(-128, 127); }
+    public int numberAsZZ16() { return numberAsInt(-32768, 32767); }
+    public int numberAsNN8() { return numberAsInt(0, 255); }
+    public int numberAsNN16() { return numberAsInt(0, 65535); }
+    private int numberAsInt(int lo, int hi) {
+        if (val.bitLength() > 31 || val.intValue() < lo || val.intValue() > hi) throw Utility.makeFortressException("IntegerOverflow");
+        return val.intValue();
+    }
     public double numberAsRR64() {
         double d = com.sun.fortress.nativeHelpers.simpleDoubleArith.numeralToDouble(val.abs(), 10, 0);
         return val.signum() < 0 ? -d : d;

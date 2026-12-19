@@ -238,6 +238,10 @@ private countNN32(b:AnyIntegral):ZZ32 =
         c:NN32 => do m:ZZ32 = 2147483647; signed(c MIN unsigned(m)) end
         c:NN64 => do m:ZZ64 = 2147483647; narrow(signed(c MIN unsigned(m))) end
         c:ZZ => ((c MAX (-2147483647)) MIN 2147483647).asZZ32
+        c:ZZ8 => c.asZZ32
+        c:ZZ16 => c.asZZ32
+        c:NN8 => c.asZZ32
+        c:NN16 => c.asZZ32
     end
 
 (* A power's exponent of any integer type as a ZZ32 of its sign, for the power
@@ -257,9 +261,15 @@ private exponentNN32(b:AnyIntegral):ZZ32 =
         c:ZZ => if c > 2147483647 then (if odd(c) then 2147483647 else 2147483646 end)
                 elif c < -2147483647 - 1 then (if odd(c) then -2147483647 else -2147483647 - 1 end)
                 else c.asZZ32 end
+        c:ZZ8 => c.asZZ32
+        c:ZZ16 => c.asZZ32
+        c:NN8 => c.asZZ32
+        c:NN16 => c.asZZ32
     end
 
 value object NN32 extends { AnyIntegral, Integral[\NN32\] }
+    coerce(x: NN8) = x.asNN32
+    coerce(x: NN16) = x.asNN32
     coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) = v
     getter zero(): NN32 = unsigned(0)
     getter one(): NN32 = unsigned(1)
@@ -275,6 +285,14 @@ value object NN32 extends { AnyIntegral, Integral[\NN32\] }
     getter asNN32(): NN32 = self
     getter asNN64(): NN64 = widen(self)
     getter asZZ(): ZZ = big(self)
+    getter asZZ8(): ZZ8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleByteArith.byteFromUnsignedInt")
+    getter asZZ16(): ZZ16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleShortArith.shortFromUnsignedInt")
+    getter asNN8(): NN8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedByteArith.unsignedByteFromUnsignedInt")
+    getter asNN16(): NN16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedShortArith.unsignedShortFromUnsignedInt")
     getter bitsAsZZ32(): ZZ32 = signed(self)
 
     getter asRR64(): RR64 =
@@ -287,6 +305,8 @@ value object NN32 extends { AnyIntegral, Integral[\NN32\] }
     opr =(self, b:ZZ):Boolean = do c: ZZ = self; (c = b) end
     opr =(self, b:ZZ64):Boolean = do c: ZZ64 = self; (c = b) end
     opr =(self, b:NN64):Boolean = do c: NN64 = self; (c = b) end
+    opr =(self, b:NN8):Boolean = do c: NN32 = b; (self = c) end
+    opr =(self, b:NN16):Boolean = do c: NN32 = b; (self = c) end
     opr <(self, b:NN32):Boolean =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedIntArith.unsignedIntLT")
     opr >(self, b:NN32):Boolean = b < self
@@ -372,6 +392,477 @@ value object NN32 extends { AnyIntegral, Integral[\NN32\] }
     unsigned(self):NN32 = self
     big(self):ZZ = big(signed(widen(self)))
     opr /(self, other:NN32):QQ = do a: ZZ = self; b: ZZ = other; a / b end
+    numerator(self): ZZ = do z: ZZ = self; z end
+end
+
+value object ZZ8 extends { AnyIntegral, Integral[\ZZ8\] }
+    coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) = v
+    getter zero(): ZZ8 = 0
+    getter one(): ZZ8 = 1
+    getter asString(): String =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleByteArith.byteToString")
+    getter asExprString(): String =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleByteArith.byteToString")
+    getter asZZ8(): ZZ8 = self
+    getter asZZ16(): ZZ16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleShortArith.shortFromInt")
+    getter asNN8(): NN8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedByteArith.unsignedByteFromInt")
+    getter asNN16(): NN16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedShortArith.unsignedShortFromInt")
+    getter asZZ32(): ZZ32 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleByteArith.byteToInt")
+    getter asZZ64(): ZZ64 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleByteArith.byteToLong")
+    getter asNN32(): NN32 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleByteArith.byteToNaturalInt")
+    getter asNN64(): NN64 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleByteArith.byteToNaturalLong")
+    getter asZZ(): ZZ =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleByteArith.byteToBigInteger")
+    getter bitsAsNN8(): NN8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedByteArith.unsignedByteFromBits")
+    getter asRR64(): RR64 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleByteArith.byteToDouble")
+    opr |self| : ZZ8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleByteArith.byteOverflowingAbs")
+    opr =(self, b:ZZ8):Boolean =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intEQ")
+    opr =(self, b:ZZ16):Boolean = do c: ZZ16 = self; (c = b) end
+    opr =(self, b:ZZ32):Boolean = do c: ZZ32 = self; (c = b) end
+    opr =(self, b:ZZ64):Boolean = do c: ZZ64 = self; (c = b) end
+    opr =(self, b:ZZ):Boolean = do c: ZZ = self; (c = b) end
+    opr =(self, b:QQ):Boolean = do c: QQ = self; (c = b) end
+    opr <(self, b:ZZ8):Boolean =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intLT")
+    opr >(self, b:ZZ8):Boolean = b < self
+    opr >=(self, b:ZZ8):Boolean = NOT (self < b)
+    opr <=(self, b:ZZ8):Boolean = NOT (b < self)
+    opr CMP(self, b:ZZ8): TotalComparison =
+        if self < b then LessThan
+        elif b < self then GreaterThan
+        else EqualTo end
+    opr MIN(self, other:ZZ8): ZZ8 = if other < self then other else self end
+    opr MAX(self, other:ZZ8): ZZ8 = if other < self then self else other end
+    opr MINMAX(self, other:ZZ8): (ZZ8, ZZ8) =
+        if other < self then (other, self) else (self, other) end
+    opr MINNUM(self, other:ZZ8): ZZ8 = self MIN other
+    opr MAXNUM(self, other:ZZ8): ZZ8 = self MAX other
+    opr -(self):ZZ8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleByteArith.byteOverflowingNeg")
+    opr DOTMINUS(self):ZZ8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleByteArith.byteWrappingNeg")
+    opr BOXMINUS(self):ZZ8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleByteArith.byteSaturatingNeg")
+    opr +(self,b:ZZ8):ZZ8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleByteArith.byteOverflowingAdd")
+    opr DOTPLUS(self,b:ZZ8):ZZ8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleByteArith.byteWrappingAdd")
+    opr BOXPLUS(self,b:ZZ8):ZZ8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleByteArith.byteSaturatingAdd")
+    opr -(self,b:ZZ8):ZZ8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleByteArith.byteOverflowingSub")
+    opr DOTMINUS(self,b:ZZ8):ZZ8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleByteArith.byteWrappingSub")
+    opr BOXMINUS(self,b:ZZ8):ZZ8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleByteArith.byteSaturatingSub")
+    opr DOT(self,b:ZZ8):ZZ8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleByteArith.byteOverflowingMul")
+    opr TIMES(self,b:ZZ8):ZZ8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleByteArith.byteOverflowingMul")
+    opr juxtaposition(self,b:ZZ8):ZZ8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleByteArith.byteOverflowingMul")
+    opr DOTTIMES(self,b:ZZ8):ZZ8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleByteArith.byteWrappingMul")
+    opr BOXDOT(self,b:ZZ8):ZZ8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleByteArith.byteSaturatingMul")
+    opr BOXTIMES(self,b:ZZ8):ZZ8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleByteArith.byteSaturatingMul")
+    opr DIV(self,b:ZZ8):ZZ8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleByteArith.byteOverflowingDiv")
+    opr REM(self,b:ZZ8):ZZ8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleByteArith.byteRem")
+    opr MOD(self,b:ZZ8):ZZ8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleByteArith.byteMod")
+    opr GCD(self,b:ZZ8):ZZ8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleByteArith.byteGcd")
+    opr LCM(self,b:ZZ8):ZZ8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleByteArith.byteLcm")
+    opr CHOOSE(self,b:ZZ8):ZZ8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleByteArith.byteOverflowingChoose")
+    opr BITAND(self,b:ZZ8):ZZ8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intBitAnd")
+    opr BITOR(self,b:ZZ8):ZZ8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intBitOr")
+    opr BITXOR(self,b:ZZ8):ZZ8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intBitXor")
+    opr LSHIFT(self,b:ZZ32):ZZ8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleByteArith.byteBitLeftShift")
+    opr LSHIFT(self,b:AnyIntegral):ZZ8 = self LSHIFT countNN32(b)
+    opr RSHIFT(self,b:ZZ32):ZZ8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleByteArith.byteBitRightShift")
+    opr RSHIFT(self,b:AnyIntegral):ZZ8 = self RSHIFT countNN32(b)
+    opr BITNOT(self):ZZ8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleByteArith.byteBitNot")
+    opr ^(self, b:ZZ32):ZZ8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleByteArith.bytePower")
+    opr ^(self, b:AnyIntegral):ZZ8 = self^(exponentNN32(b))
+    opr /(self, other:ZZ8):QQ = do a: ZZ = self; b: ZZ = other; a / b end
+    numerator(self): ZZ = do z: ZZ = self; z end
+end
+
+value object ZZ16 extends { AnyIntegral, Integral[\ZZ16\] }
+    coerce(x: ZZ8) = x.asZZ16
+    coerce(x: NN8) = x.asZZ16
+    coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) = v
+    getter zero(): ZZ16 = 0
+    getter one(): ZZ16 = 1
+    getter asString(): String =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleShortArith.shortToString")
+    getter asExprString(): String =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleShortArith.shortToString")
+    getter asZZ8(): ZZ8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleByteArith.byteFromInt")
+    getter asZZ16(): ZZ16 = self
+    getter asNN8(): NN8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedByteArith.unsignedByteFromInt")
+    getter asNN16(): NN16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedShortArith.unsignedShortFromInt")
+    getter asZZ32(): ZZ32 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleShortArith.shortToInt")
+    getter asZZ64(): ZZ64 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleShortArith.shortToLong")
+    getter asNN32(): NN32 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleShortArith.shortToNaturalInt")
+    getter asNN64(): NN64 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleShortArith.shortToNaturalLong")
+    getter asZZ(): ZZ =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleShortArith.shortToBigInteger")
+    getter bitsAsNN16(): NN16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedShortArith.unsignedShortFromBits")
+    getter asRR64(): RR64 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleShortArith.shortToDouble")
+    opr |self| : ZZ16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleShortArith.shortOverflowingAbs")
+    opr =(self, b:ZZ16):Boolean =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intEQ")
+    opr =(self, b:ZZ8):Boolean = do c: ZZ16 = b; (self = c) end
+    opr =(self, b:NN8):Boolean = do c: ZZ16 = b; (self = c) end
+    opr =(self, b:ZZ32):Boolean = do c: ZZ32 = self; (c = b) end
+    opr =(self, b:ZZ64):Boolean = do c: ZZ64 = self; (c = b) end
+    opr =(self, b:ZZ):Boolean = do c: ZZ = self; (c = b) end
+    opr =(self, b:QQ):Boolean = do c: QQ = self; (c = b) end
+    opr <(self, b:ZZ16):Boolean =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intLT")
+    opr >(self, b:ZZ16):Boolean = b < self
+    opr >=(self, b:ZZ16):Boolean = NOT (self < b)
+    opr <=(self, b:ZZ16):Boolean = NOT (b < self)
+    opr CMP(self, b:ZZ16): TotalComparison =
+        if self < b then LessThan
+        elif b < self then GreaterThan
+        else EqualTo end
+    opr MIN(self, other:ZZ16): ZZ16 = if other < self then other else self end
+    opr MAX(self, other:ZZ16): ZZ16 = if other < self then self else other end
+    opr MINMAX(self, other:ZZ16): (ZZ16, ZZ16) =
+        if other < self then (other, self) else (self, other) end
+    opr MINNUM(self, other:ZZ16): ZZ16 = self MIN other
+    opr MAXNUM(self, other:ZZ16): ZZ16 = self MAX other
+    opr -(self):ZZ16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleShortArith.shortOverflowingNeg")
+    opr DOTMINUS(self):ZZ16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleShortArith.shortWrappingNeg")
+    opr BOXMINUS(self):ZZ16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleShortArith.shortSaturatingNeg")
+    opr +(self,b:ZZ16):ZZ16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleShortArith.shortOverflowingAdd")
+    opr DOTPLUS(self,b:ZZ16):ZZ16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleShortArith.shortWrappingAdd")
+    opr BOXPLUS(self,b:ZZ16):ZZ16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleShortArith.shortSaturatingAdd")
+    opr -(self,b:ZZ16):ZZ16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleShortArith.shortOverflowingSub")
+    opr DOTMINUS(self,b:ZZ16):ZZ16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleShortArith.shortWrappingSub")
+    opr BOXMINUS(self,b:ZZ16):ZZ16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleShortArith.shortSaturatingSub")
+    opr DOT(self,b:ZZ16):ZZ16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleShortArith.shortOverflowingMul")
+    opr TIMES(self,b:ZZ16):ZZ16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleShortArith.shortOverflowingMul")
+    opr juxtaposition(self,b:ZZ16):ZZ16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleShortArith.shortOverflowingMul")
+    opr DOTTIMES(self,b:ZZ16):ZZ16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleShortArith.shortWrappingMul")
+    opr BOXDOT(self,b:ZZ16):ZZ16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleShortArith.shortSaturatingMul")
+    opr BOXTIMES(self,b:ZZ16):ZZ16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleShortArith.shortSaturatingMul")
+    opr DIV(self,b:ZZ16):ZZ16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleShortArith.shortOverflowingDiv")
+    opr REM(self,b:ZZ16):ZZ16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleShortArith.shortRem")
+    opr MOD(self,b:ZZ16):ZZ16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleShortArith.shortMod")
+    opr GCD(self,b:ZZ16):ZZ16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleShortArith.shortGcd")
+    opr LCM(self,b:ZZ16):ZZ16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleShortArith.shortLcm")
+    opr CHOOSE(self,b:ZZ16):ZZ16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleShortArith.shortOverflowingChoose")
+    opr BITAND(self,b:ZZ16):ZZ16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intBitAnd")
+    opr BITOR(self,b:ZZ16):ZZ16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intBitOr")
+    opr BITXOR(self,b:ZZ16):ZZ16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intBitXor")
+    opr LSHIFT(self,b:ZZ32):ZZ16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleShortArith.shortBitLeftShift")
+    opr LSHIFT(self,b:AnyIntegral):ZZ16 = self LSHIFT countNN32(b)
+    opr RSHIFT(self,b:ZZ32):ZZ16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleShortArith.shortBitRightShift")
+    opr RSHIFT(self,b:AnyIntegral):ZZ16 = self RSHIFT countNN32(b)
+    opr BITNOT(self):ZZ16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleShortArith.shortBitNot")
+    opr ^(self, b:ZZ32):ZZ16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleShortArith.shortPower")
+    opr ^(self, b:AnyIntegral):ZZ16 = self^(exponentNN32(b))
+    opr /(self, other:ZZ16):QQ = do a: ZZ = self; b: ZZ = other; a / b end
+    numerator(self): ZZ = do z: ZZ = self; z end
+end
+
+value object NN8 extends { AnyIntegral, Integral[\NN8\] }
+    coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) = v
+    getter zero(): NN8 = 0
+    getter one(): NN8 = 1
+    getter asString(): String =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedByteArith.unsignedByteToString")
+    getter asExprString(): String =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedByteArith.unsignedByteToString")
+    getter asZZ8(): ZZ8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleByteArith.byteFromInt")
+    getter asZZ16(): ZZ16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleShortArith.shortFromInt")
+    getter asNN8(): NN8 = self
+    getter asNN16(): NN16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedShortArith.unsignedShortFromInt")
+    getter asZZ32(): ZZ32 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedByteArith.unsignedByteToInt")
+    getter asZZ64(): ZZ64 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedByteArith.unsignedByteToLong")
+    getter asNN32(): NN32 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedByteArith.unsignedByteToNaturalInt")
+    getter asNN64(): NN64 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedByteArith.unsignedByteToNaturalLong")
+    getter asZZ(): ZZ =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedByteArith.unsignedByteToBigInteger")
+    getter bitsAsZZ8(): ZZ8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleByteArith.byteFromBits")
+    getter asRR64(): RR64 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedByteArith.unsignedByteToDouble")
+    opr |self| : NN8 = self
+    opr =(self, b:NN8):Boolean =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intEQ")
+    opr =(self, b:NN16):Boolean = do c: NN16 = self; (c = b) end
+    opr =(self, b:NN32):Boolean = do c: NN32 = self; (c = b) end
+    opr =(self, b:NN64):Boolean = do c: NN64 = self; (c = b) end
+    opr =(self, b:ZZ16):Boolean = do c: ZZ16 = self; (c = b) end
+    opr =(self, b:ZZ32):Boolean = do c: ZZ32 = self; (c = b) end
+    opr =(self, b:ZZ64):Boolean = do c: ZZ64 = self; (c = b) end
+    opr =(self, b:ZZ):Boolean = do c: ZZ = self; (c = b) end
+    opr =(self, b:QQ):Boolean = do c: QQ = self; (c = b) end
+    opr <(self, b:NN8):Boolean =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intLT")
+    opr >(self, b:NN8):Boolean = b < self
+    opr >=(self, b:NN8):Boolean = NOT (self < b)
+    opr <=(self, b:NN8):Boolean = NOT (b < self)
+    opr CMP(self, b:NN8): TotalComparison =
+        if self < b then LessThan
+        elif b < self then GreaterThan
+        else EqualTo end
+    opr MIN(self, other:NN8): NN8 = if other < self then other else self end
+    opr MAX(self, other:NN8): NN8 = if other < self then self else other end
+    opr MINMAX(self, other:NN8): (NN8, NN8) =
+        if other < self then (other, self) else (self, other) end
+    opr MINNUM(self, other:NN8): NN8 = self MIN other
+    opr MAXNUM(self, other:NN8): NN8 = self MAX other
+    opr -(self):NN8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedByteArith.unsignedByteOverflowingNeg")
+    opr DOTMINUS(self):NN8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedByteArith.unsignedByteWrappingNeg")
+    opr BOXMINUS(self):NN8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedByteArith.unsignedByteSaturatingNeg")
+    opr +(self,b:NN8):NN8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedByteArith.unsignedByteOverflowingAdd")
+    opr DOTPLUS(self,b:NN8):NN8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedByteArith.unsignedByteWrappingAdd")
+    opr BOXPLUS(self,b:NN8):NN8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedByteArith.unsignedByteSaturatingAdd")
+    opr -(self,b:NN8):NN8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedByteArith.unsignedByteOverflowingSub")
+    opr DOTMINUS(self,b:NN8):NN8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedByteArith.unsignedByteWrappingSub")
+    opr BOXMINUS(self,b:NN8):NN8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedByteArith.unsignedByteSaturatingSub")
+    opr DOT(self,b:NN8):NN8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedByteArith.unsignedByteOverflowingMul")
+    opr TIMES(self,b:NN8):NN8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedByteArith.unsignedByteOverflowingMul")
+    opr juxtaposition(self,b:NN8):NN8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedByteArith.unsignedByteOverflowingMul")
+    opr DOTTIMES(self,b:NN8):NN8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedByteArith.unsignedByteWrappingMul")
+    opr BOXDOT(self,b:NN8):NN8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedByteArith.unsignedByteSaturatingMul")
+    opr BOXTIMES(self,b:NN8):NN8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedByteArith.unsignedByteSaturatingMul")
+    opr DIV(self,b:NN8):NN8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedByteArith.unsignedByteOverflowingDiv")
+    opr REM(self,b:NN8):NN8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedByteArith.unsignedByteRem")
+    opr MOD(self,b:NN8):NN8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedByteArith.unsignedByteMod")
+    opr GCD(self,b:NN8):NN8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedByteArith.unsignedByteGcd")
+    opr LCM(self,b:NN8):NN8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedByteArith.unsignedByteLcm")
+    opr CHOOSE(self,b:NN8):NN8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedByteArith.unsignedByteOverflowingChoose")
+    opr BITAND(self,b:NN8):NN8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intBitAnd")
+    opr BITOR(self,b:NN8):NN8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intBitOr")
+    opr BITXOR(self,b:NN8):NN8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intBitXor")
+    opr LSHIFT(self,b:ZZ32):NN8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedByteArith.unsignedByteBitLeftShift")
+    opr LSHIFT(self,b:AnyIntegral):NN8 = self LSHIFT countNN32(b)
+    opr RSHIFT(self,b:ZZ32):NN8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedByteArith.unsignedByteBitRightShift")
+    opr RSHIFT(self,b:AnyIntegral):NN8 = self RSHIFT countNN32(b)
+    opr BITNOT(self):NN8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedByteArith.unsignedByteBitNot")
+    opr ^(self, b:ZZ32):NN8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedByteArith.unsignedBytePower")
+    opr ^(self, b:AnyIntegral):NN8 = self^(exponentNN32(b))
+    opr /(self, other:NN8):QQ = do a: ZZ = self; b: ZZ = other; a / b end
+    numerator(self): ZZ = do z: ZZ = self; z end
+end
+
+value object NN16 extends { AnyIntegral, Integral[\NN16\] }
+    coerce(x: NN8) = x.asNN16
+    coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) = v
+    getter zero(): NN16 = 0
+    getter one(): NN16 = 1
+    getter asString(): String =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedShortArith.unsignedShortToString")
+    getter asExprString(): String =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedShortArith.unsignedShortToString")
+    getter asZZ8(): ZZ8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleByteArith.byteFromInt")
+    getter asZZ16(): ZZ16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleShortArith.shortFromInt")
+    getter asNN8(): NN8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedByteArith.unsignedByteFromInt")
+    getter asNN16(): NN16 = self
+    getter asZZ32(): ZZ32 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedShortArith.unsignedShortToInt")
+    getter asZZ64(): ZZ64 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedShortArith.unsignedShortToLong")
+    getter asNN32(): NN32 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedShortArith.unsignedShortToNaturalInt")
+    getter asNN64(): NN64 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedShortArith.unsignedShortToNaturalLong")
+    getter asZZ(): ZZ =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedShortArith.unsignedShortToBigInteger")
+    getter bitsAsZZ16(): ZZ16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleShortArith.shortFromBits")
+    getter asRR64(): RR64 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedShortArith.unsignedShortToDouble")
+    opr |self| : NN16 = self
+    opr =(self, b:NN16):Boolean =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intEQ")
+    opr =(self, b:NN8):Boolean = do c: NN16 = b; (self = c) end
+    opr =(self, b:NN32):Boolean = do c: NN32 = self; (c = b) end
+    opr =(self, b:NN64):Boolean = do c: NN64 = self; (c = b) end
+    opr =(self, b:ZZ32):Boolean = do c: ZZ32 = self; (c = b) end
+    opr =(self, b:ZZ64):Boolean = do c: ZZ64 = self; (c = b) end
+    opr =(self, b:ZZ):Boolean = do c: ZZ = self; (c = b) end
+    opr =(self, b:QQ):Boolean = do c: QQ = self; (c = b) end
+    opr <(self, b:NN16):Boolean =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intLT")
+    opr >(self, b:NN16):Boolean = b < self
+    opr >=(self, b:NN16):Boolean = NOT (self < b)
+    opr <=(self, b:NN16):Boolean = NOT (b < self)
+    opr CMP(self, b:NN16): TotalComparison =
+        if self < b then LessThan
+        elif b < self then GreaterThan
+        else EqualTo end
+    opr MIN(self, other:NN16): NN16 = if other < self then other else self end
+    opr MAX(self, other:NN16): NN16 = if other < self then self else other end
+    opr MINMAX(self, other:NN16): (NN16, NN16) =
+        if other < self then (other, self) else (self, other) end
+    opr MINNUM(self, other:NN16): NN16 = self MIN other
+    opr MAXNUM(self, other:NN16): NN16 = self MAX other
+    opr -(self):NN16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedShortArith.unsignedShortOverflowingNeg")
+    opr DOTMINUS(self):NN16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedShortArith.unsignedShortWrappingNeg")
+    opr BOXMINUS(self):NN16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedShortArith.unsignedShortSaturatingNeg")
+    opr +(self,b:NN16):NN16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedShortArith.unsignedShortOverflowingAdd")
+    opr DOTPLUS(self,b:NN16):NN16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedShortArith.unsignedShortWrappingAdd")
+    opr BOXPLUS(self,b:NN16):NN16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedShortArith.unsignedShortSaturatingAdd")
+    opr -(self,b:NN16):NN16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedShortArith.unsignedShortOverflowingSub")
+    opr DOTMINUS(self,b:NN16):NN16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedShortArith.unsignedShortWrappingSub")
+    opr BOXMINUS(self,b:NN16):NN16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedShortArith.unsignedShortSaturatingSub")
+    opr DOT(self,b:NN16):NN16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedShortArith.unsignedShortOverflowingMul")
+    opr TIMES(self,b:NN16):NN16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedShortArith.unsignedShortOverflowingMul")
+    opr juxtaposition(self,b:NN16):NN16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedShortArith.unsignedShortOverflowingMul")
+    opr DOTTIMES(self,b:NN16):NN16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedShortArith.unsignedShortWrappingMul")
+    opr BOXDOT(self,b:NN16):NN16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedShortArith.unsignedShortSaturatingMul")
+    opr BOXTIMES(self,b:NN16):NN16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedShortArith.unsignedShortSaturatingMul")
+    opr DIV(self,b:NN16):NN16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedShortArith.unsignedShortOverflowingDiv")
+    opr REM(self,b:NN16):NN16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedShortArith.unsignedShortRem")
+    opr MOD(self,b:NN16):NN16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedShortArith.unsignedShortMod")
+    opr GCD(self,b:NN16):NN16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedShortArith.unsignedShortGcd")
+    opr LCM(self,b:NN16):NN16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedShortArith.unsignedShortLcm")
+    opr CHOOSE(self,b:NN16):NN16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedShortArith.unsignedShortOverflowingChoose")
+    opr BITAND(self,b:NN16):NN16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intBitAnd")
+    opr BITOR(self,b:NN16):NN16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intBitOr")
+    opr BITXOR(self,b:NN16):NN16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intBitXor")
+    opr LSHIFT(self,b:ZZ32):NN16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedShortArith.unsignedShortBitLeftShift")
+    opr LSHIFT(self,b:AnyIntegral):NN16 = self LSHIFT countNN32(b)
+    opr RSHIFT(self,b:ZZ32):NN16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedShortArith.unsignedShortBitRightShift")
+    opr RSHIFT(self,b:AnyIntegral):NN16 = self RSHIFT countNN32(b)
+    opr BITNOT(self):NN16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedShortArith.unsignedShortBitNot")
+    opr ^(self, b:ZZ32):NN16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedShortArith.unsignedShortPower")
+    opr ^(self, b:AnyIntegral):NN16 = self^(exponentNN32(b))
+    opr /(self, other:NN16):QQ = do a: ZZ = self; b: ZZ = other; a / b end
     numerator(self): ZZ = do z: ZZ = self; z end
 end
 

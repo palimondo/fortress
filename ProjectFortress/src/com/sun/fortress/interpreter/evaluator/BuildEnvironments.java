@@ -589,9 +589,9 @@ public class BuildEnvironments extends NodeAbstractVisitor<Boolean> {
         }
     }
 
-    /** The seven number types, declared by FortressLibrary and FortressBuiltin. */
+    /** The eleven number types that are objects, declared by FortressLibrary and FortressBuiltin. */
     private static final java.util.Set<String> NUMBER_TYPES = new java.util.HashSet<String>(
-            java.util.Arrays.asList("ZZ32", "ZZ64", "ZZ", "NN32", "NN64", "RR32", "RR64"));
+            java.util.Arrays.asList("ZZ32", "ZZ64", "ZZ", "NN32", "NN64", "RR32", "RR64", "ZZ8", "ZZ16", "NN8", "NN16"));
 
     /** Is the singleton fname, declared in the environment containing, one of the built-in number types? */
     protected boolean isBuiltinNumberType(String fname) {

@@ -23,14 +23,15 @@ public final class LibraryNames {
 
     /**
      * The JVM name of the class of the object that is the type t, in the one library:
-     * FortressBuiltin's NN32, RR32, Boolean and Char, FlatString's FlatString, and
+     * FortressBuiltin's NN32, RR32, Boolean, Char, ZZ8, ZZ16, NN8 and NN16, FlatString's FlatString, and
      * FortressLibrary's ZZ32, ZZ64, ZZ, NN64 and RR64; null where the one library is not
      * selected, which the first set's copy of this class serves.
      */
     public static String numberObjectClass(String t) {
         if (!ONE_LIBRARY) return null;
         switch (t) {
-            case "NN32": case "RR32": case "Boolean": case "Char": return "fortress.FortressBuiltin$" + t;
+            case "NN32": case "RR32": case "Boolean": case "Char":
+            case "ZZ8": case "ZZ16": case "NN8": case "NN16": return "fortress.FortressBuiltin$" + t;
             case "FlatString": return "FlatString$FlatString";
             default: return LIBRARY_CLASS_PREFIX + t;
         }

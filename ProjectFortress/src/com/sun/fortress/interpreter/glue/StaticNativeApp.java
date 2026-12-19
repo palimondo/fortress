@@ -60,6 +60,7 @@ public class StaticNativeApp extends NativeMeth {
     static Class<?> javaFor(String t) {
         if (t == null) return null;
         if (t.equals("ZZ32") || t.equals("NN32") || t.equals("Char")) return int.class;
+        if (t.equals("ZZ8") || t.equals("ZZ16") || t.equals("NN8") || t.equals("NN16")) return int.class;
         if (t.equals("ZZ64") || t.equals("NN64")) return long.class;
         if (t.equals("RR64")) return double.class;
         if (t.equals("RR32")) return float.class;
@@ -300,13 +301,17 @@ public class StaticNativeApp extends NativeMeth {
         return error("No interpreter value for a Java " + c.getName());
     }
 
-    /** The result at the declared type: int as ZZ32, NN32 or Char; long as ZZ64 or NN64. */
+    /** The result at the declared type: int as ZZ32, NN32, Char, ZZ8, ZZ16, NN8 or NN16; long as ZZ64 or NN64. */
     static FValue box(Class<?> c, String declared, Object r) {
         if (c == void.class) return FVoid.V;
         if (c == int.class) {
             int i = (Integer) r;
             if ("NN32".equals(declared)) return FNN32.make(i);
             if ("Char".equals(declared)) return FChar.make(i);
+            if ("ZZ8".equals(declared)) return FZZ8.make(i);
+            if ("ZZ16".equals(declared)) return FZZ16.make(i);
+            if ("NN8".equals(declared)) return FNN8.make(i);
+            if ("NN16".equals(declared)) return FNN16.make(i);
             return FInt.make(i);
         }
         if (c == long.class) {

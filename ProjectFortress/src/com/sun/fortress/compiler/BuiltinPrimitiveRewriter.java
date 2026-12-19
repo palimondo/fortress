@@ -21,7 +21,7 @@ import java.util.*;
  * parameters in order, self first for a method of a trait or object (a dotted
  * method's self added, a functional method's moved to the front), as walk's
  * NativeMeth passes them.  Where the declaration gives an argument or the result
- * the type NN32, NN64 or Char (Character in the compiler's prelude), and the helper's
+ * the type NN32, NN64, Char (Character in the compiler's prelude), ZZ8, ZZ16, NN8 or NN16, and the helper's
  * Java type there is an int or a long, which the checker reads as ZZ32 or ZZ64, that
  * argument or the call goes through the matching one of the six transfer helpers,
  * whose names the checker reads at the declared type (NamingCzar), as the prelude
@@ -173,6 +173,15 @@ public final class BuiltinPrimitiveRewriter {
     }
 
     /** The transfer helper, Class.method, that carries a declared type in the Java type c where the table reads c otherwise. */
+    /** The helper class of each 8- and 16-bit integer type, which holds its two transfer helpers. */
+    private static final Map<String, String> SMALL_INTEGER_HELPERS = new HashMap<String, String>();
+    static {
+        SMALL_INTEGER_HELPERS.put("ZZ8", "simpleByteArith");
+        SMALL_INTEGER_HELPERS.put("ZZ16", "simpleShortArith");
+        SMALL_INTEGER_HELPERS.put("NN8", "simpleUnsignedByteArith");
+        SMALL_INTEGER_HELPERS.put("NN16", "simpleUnsignedShortArith");
+    }
+
     private static String transfer(String declared, Class<?> c, String helper, boolean result) {
         if (declared == null) return null;
         String desc = c == int.class ? "I" : c == long.class ? "J" : null;
@@ -189,6 +198,10 @@ public final class BuiltinPrimitiveRewriter {
         if (desc.equals("J") && declared.equals("NN64"))
             return result ? "simpleUnsignedLongArith.makeNN64FromZZ64WithSpecialCompilerHackForNN64ResultType"
                           : "simpleUnsignedLongArith.makeZZ64FromNN64WithSpecialCompilerHackForNN64ArgumentType";
+        String small = SMALL_INTEGER_HELPERS.get(declared);
+        if (desc.equals("I") && small != null)
+            return result ? small + ".make" + declared + "FromZZ32WithSpecialCompilerHackFor" + declared + "ResultType"
+                          : small + ".makeZZ32From" + declared + "WithSpecialCompilerHackFor" + declared + "ArgumentType";
         return null;
     }
 

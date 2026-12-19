@@ -64,6 +64,10 @@ public final class NumeralCoercionFold {
         REPRESENTATION.put("NN32", Integer.class);
         REPRESENTATION.put("ZZ64", Long.class);
         REPRESENTATION.put("NN64", Long.class);
+        REPRESENTATION.put("ZZ8", Integer.class);
+        REPRESENTATION.put("ZZ16", Integer.class);
+        REPRESENTATION.put("NN8", Integer.class);
+        REPRESENTATION.put("NN16", Integer.class);
         REPRESENTATION.put("RR32", Float.class);
         REPRESENTATION.put("RR64", Double.class);
         REPRESENTATION.put("ZZ", BigInteger.class);
