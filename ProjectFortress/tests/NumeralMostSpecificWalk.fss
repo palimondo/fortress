@@ -8,6 +8,9 @@ k(x: NN32): String = "nn32"
 same(a: Any, b: Any): String = "any"
 same(a: NN32, b: NN32): String = "nn32"
 
+onePair(p: (NN32, NN32)): String = "pair"
+onePair(a: Any, b: Any): String = "any"
+
 gg[\T extends Number\](x: ZZ32, y: T): String = "zz32"
 gg(x: Any, y: Any): String = "any"
 
@@ -38,6 +41,8 @@ run(): () = do
     assert(k(5), "nn32", "conversions-coercions.tex, section \"Principles of Coercion\": the numeral's own conversion reaches the more specific declaration")
     assert(same(u, 0), "nn32", "the numeral second, beside an NN32")
     assert(same(0, u), "nn32", "the numeral first, beside an NN32")
+    assert(onePair(1, 2), "pair", "conversions-coercions.tex, section \"Coercions for Tuple and Arrow Types\": the numerals reach one pair parameter element by element")
+    assert(onePair(z, z), "any", "two ZZ32 values run the declaration over (Any, Any)")
     assert(k(c), "any", "a ZZ32 value runs the declaration over Any")
     assert(gg(5, w), "zz32", "the declaration that the numeral's default fits is the more specific")
     assert(width(1.5), "rr64", "of two declarations not ordered by subtyping, the one that the numeral's default fits")
