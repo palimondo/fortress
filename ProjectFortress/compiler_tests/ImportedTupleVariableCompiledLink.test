@@ -1,2 +1,2 @@
-tests=XXXImportedTupleVariableCompiled
+tests=ImportedTupleVariableCompiled
 link

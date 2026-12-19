@@ -8373,9 +8373,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
              * Because of bugs in static analysis, it is not.
              * For now, defer normalization till run time.
              */
-            /* A field: a tuple type spreads here, as PARAMETERS spread it, unlike the field that
-               the declaring component writes. */
-            String tyDesc = NamingCzar.jvmTypeDesc(ty, thisApi(), Flatten.Role.PARAMETERS);
+            /* The field that the declaring component writes, a tuple boxed in it
+               (generateVarDeclInnerClass). */
+            String tyDesc = NamingCzar.jvmTypeDesc(ty, thisApi(), Flatten.Role.FIELD);
             String className = NamingCzar.jvmClassForToplevelDecl(id, packageAndClassName);
             if (importedVarIsMutable(id)) {
                 vcg = new VarCodeGen.MutableStaticBinding(id, ty, className,
