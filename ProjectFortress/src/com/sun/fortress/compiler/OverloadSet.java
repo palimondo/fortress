@@ -1572,8 +1572,8 @@ nameTemp + "\n" +
             // skip parameters -- no 'this' for ordinary functions
 
             Type domain = oa.getDomainType(eff);
-            if (parameters.size() == 1 && domain instanceof TupleType
-                    && ((TupleType) domain).getElements().size() > 1 && dispatchArgCount == 1) {
+            if (parameters.size() == 1 && NamingCzar.spreadsTuple(domain, Flatten.Role.PARAMETERS)
+                    && dispatchArgCount == 1) {
                 /* The member's one parameter is a tuple.  Its own method takes the
                  * tuple's elements, one JVM parameter each, but this dispatch
                  * method takes the tuple as one value: the arm tests that value as
@@ -1586,7 +1586,8 @@ nameTemp + "\n" +
                     makeTypeStructure(tt, spmap, 1, parameters.size(), staticParams, eff) };
             } else if (parameters.size() == 1 && domain instanceof TupleType) {
                 /* This dispatch method takes the tuple's elements: the arm tests
-                 * each at its argument's local, as the call below loads it. */
+                 * each at its argument's local, as the call below loads it.  A lone
+                 * () or varargs parameter, which no role spreads, comes here too. */
                 element_arms[i] = true;
                 TupleType tt = (TupleType) oa.getDomainType(eff);
                 List<Type> tl = tt.getElements();

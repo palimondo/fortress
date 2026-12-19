@@ -4198,21 +4198,12 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 
         String mname;
         
-        int n = params.size();
-        if (n == 1 && params.get(0).getIdType().isSome() &&
-            params.get(0).getIdType().unwrap() instanceof TupleType) {
-        	Param p0 = params.get(0);
-            TupleType tuple_type = ((TupleType) p0.getIdType().unwrap());
-            if (tuple_type.getElements().size() == 0) n = 0;  //single void argument not used
-        }
-
         // TODO different collision rules for top-level and for
         // methods. (choice of mname)
 
         if (selfIndex != Naming.NO_SELF) {
             sig = Naming.removeNthSigParameter(sig, selfIndex);
             mname = Naming.fmDottedName(singleName(name), selfIndex);
-            n--;
         } else if (inAMethod ) { // savedInAnObject) {
             mname = singleName(name);
         } else {
@@ -4337,12 +4328,16 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         List<VarCodeGen> paramsGen = new ArrayList<VarCodeGen>(params.size());
         int index = 0;
         
-        if (params.size() == 1 && selfIndex == Naming.NO_SELF && params.get(0).getIdType().isSome() &&
-                (params.get(0).getIdType().unwrap() instanceof TupleType) ) {
+        /* A declaration's one parameter (), which takes no JVM parameter, and one of a tuple
+           type, which PARAMETERS spreads into the tuple's elements (Flatten). */
+        Object lone = params.size() == 1 && selfIndex == Naming.NO_SELF && params.get(0).getIdType().isSome() ?
+            params.get(0).getIdType().unwrap() : null;
+        if (lone instanceof Type && NodeUtil.isVoidType((Type) lone))
+            return paramsGen;
+        if (lone instanceof Type && NamingCzar.spreadsTuple((Type) lone, Flatten.Role.PARAMETERS)) {
             Param p0 = params.get(0);
-            TupleType tuple_type = ((TupleType) p0.getIdType().unwrap());
+            TupleType tuple_type = (TupleType) lone;
             List<Type> tuple_types = tuple_type.getElements();
-            if (tuple_types.size() == 0) return new ArrayList<VarCodeGen>(); //actually a single void parameter - don't pass it
             Id tuple_name = p0.getName();
             String tuple_name_string = tuple_name.getText();
                         
@@ -9381,7 +9376,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         } else if (arg instanceof TupleExpr) {
             TupleExpr targ = (TupleExpr) arg;
             Type arg_t = domain_type; // arg.getInfo().getExprType().unwrap();
-            if (arg_t instanceof TupleType) {
+            if (NamingCzar.spreadsTuple(arg_t, Flatten.Role.PARAMETERS)) {
                 TupleType arg_tt = (TupleType) arg_t;
                 List<Type> arg_tts = arg_tt.getElements();
                 List<Expr> exprs = targ.getExprs();
@@ -9412,7 +9407,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             // Type arg_t = domain_type;
             // Has to be the expr type so that we extract the pieces using the right methods.
             Type arg_t = arg.getInfo().getExprType().unwrap();
-            if (arg_t instanceof TupleType) {
+            if (NamingCzar.spreadsTuple(arg_t, Flatten.Role.PARAMETERS)) {
                 TupleType arg_tt = (TupleType) arg_t;
                 List<Type> arg_tts = arg_tt.getElements();
                 // First eval the tuple-typed expr.

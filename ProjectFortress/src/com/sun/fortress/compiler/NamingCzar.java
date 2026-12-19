@@ -1573,6 +1573,16 @@ public class NamingCzar {
         return jvmTypeDesc(type, ifNone, role.descriptor, !role.spreadsTuple, role.asInterface);
     }
 
+    /**
+     * Whether a value of the type travels at the position role as its elements, one JVM value
+     * each, as jvmTypeDesc gives its form there: a tuple type, neither () nor with a varargs
+     * part, at a role that spreads a tuple (Flatten.Role.spreadsTuple).
+     */
+    public static boolean spreadsTuple(com.sun.fortress.nodes.Type type, Flatten.Role role) {
+        return role.spreadsTuple && type instanceof TupleType && !NodeUtil.isVoidType(type) &&
+            ((TupleType) type).getVarargs().isNone();
+    }
+
     private static String jvmTypeDesc(final com.sun.fortress.nodes.Type type,
                                      final APIName ifNone,
                                      final boolean withLSemi,
