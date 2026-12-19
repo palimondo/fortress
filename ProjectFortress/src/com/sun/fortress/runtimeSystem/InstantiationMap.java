@@ -96,10 +96,6 @@ public class InstantiationMap  {
         return s;
         }
 
-    public String getFieldDesc(String s, boolean flattening_tuples) {
-        return getFieldDesc(s);
-        }
-
     public String getMethodDesc(String s) {           
         if (s == null)
             return s;

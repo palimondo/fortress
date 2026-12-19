@@ -107,23 +107,14 @@ public class Instantiater extends ClassVisitor {
     private final java.util.Set<String> written = new java.util.HashSet<String>();
     private final List<ElementMethod> interfaceElementMethods = new ArrayList<ElementMethod>();
 
+    /* A field holds a tuple boxed (Flatten.Role.FIELD), the closure field among them: one
+       field, at the stamped descriptor. */
     @Override
     public FieldVisitor visitField(int access, String orig_name, String orig_desc,
             String signature, Object value) {
-        // TODO Auto-generated method stub
-        String desc_flat = types.getFieldDesc(orig_desc, true);
-        String desc_wrapped = types.getFieldDesc(orig_desc, false);
+        String desc = types.getFieldDesc(orig_desc);
         String name = types.getName(orig_name);  // ? do we rewrite the name of a field?
-        FieldVisitor fv;
-        if (name.equals(Naming.CLOSURE_FIELD_NAME) && 
-            ! desc_flat.equals(desc_wrapped)) {
-            fv =  super.visitField(access, name, desc_wrapped, signature, value);
-            if (fv != null)
-                fv.visitEnd();
-        }
-            
-        fv =  super.visitField(access, name, desc_flat, signature, value);
-        return fv;
+        return super.visitField(access, name, desc, signature, value);
     }
 
     @Override
