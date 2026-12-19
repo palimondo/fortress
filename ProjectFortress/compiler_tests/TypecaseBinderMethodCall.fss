@@ -33,17 +33,17 @@ trait Sided
   getter side(): String = "sided"
 end
 trait Flagged
-  side(n: ZZ32): String = "flagged " || n
+  flag(n: ZZ32): String = "flagged " || n
 end
 object SidedFlagged extends { Sided, Flagged } end
 
 sideOf(s: Sided): String = typecase s of
-    s': Flagged => s'.side || " " || s'.side(3)
+    s': Flagged => s'.side || " " || s'.flag(3)
     else => "plain"
   end
 
 sideOfFlagged(f: Flagged): String = typecase f of
-    f': Sided => f'.side || " " || f'.side(4)
+    f': Sided => f'.side || " " || f'.flag(4)
     else => "plain"
   end
 
@@ -52,7 +52,7 @@ run(): () = do
   assert(describe(PlainSquare), "plain", "the else arm")
   assert(describeBox(MarkedBox[\String\]), "marked box", "a method on a binder typed by Box of E and Marked")
   assert(describeBox(PlainBox[\String\]), "plain", "the else arm of the generic function")
-  assert(sideOf(SidedFlagged), "sided flagged 3", "a getter of one type beside a method of its name in the other")
+  assert(sideOf(SidedFlagged), "sided flagged 3", "a getter of one type beside a method of the other")
   assert(sideOfFlagged(SidedFlagged), "sided flagged 4", "the same, the two types in the other order")
   println("PASS")
 end
