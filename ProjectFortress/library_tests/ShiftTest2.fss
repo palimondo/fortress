@@ -24,7 +24,7 @@ fakeIntLeftShift(x: ZZ32, y: ZZ32) = do
   var result: ZZ32 := x
   var k: ZZ32 := y BITAND 1F_16
   while k > 0 do
-    result := result BOXCROSS 2    (*) Overflow is ignored
+    result := result DOTTIMES 2    (*) Overflow is ignored
     k := k - 1
   end
   result
@@ -34,7 +34,7 @@ fakeUnsignedIntLeftShift(x: NN32, y: ZZ32) = do
   var result: NN32 := x
   var k: ZZ32 := y BITAND 1F_16
   while k > 0 do
-    result := result BOXCROSS 2    (*) Overflow is ignored
+    result := result DOTTIMES 2    (*) Overflow is ignored
     k := k - 1
   end
   result
@@ -44,7 +44,7 @@ fakeLongLeftShift(x: ZZ64, y: ZZ32) = do
   var result: ZZ64 := x
   var k: ZZ32 := y BITAND 3F_16
   while k > 0 do
-    result := result BOXCROSS 2    (*) Overflow is ignored
+    result := result DOTTIMES 2    (*) Overflow is ignored
     k := k - 1
   end
   result
@@ -54,7 +54,7 @@ fakeUnsignedLongLeftShift(x: NN64, y: ZZ32) = do
   var result: NN64 := x
   var k: ZZ32 := y BITAND 3F_16
   while k > 0 do
-    result := result BOXCROSS 2    (*) Overflow is ignored
+    result := result DOTTIMES 2    (*) Overflow is ignored
     k := k - 1
   end
   result
@@ -198,15 +198,15 @@ run(): () = do
   unsignedIntMult: NN32 = 19841  (*) a prime number
   ymult: ZZ32 = 92573            (*) a prime number
   for i <- seq(1:1000) do
-    yseed := yseed BOXCROSS ymult
-    yshift = (yseed DIV 1'0000_16) BITXOR (yseed BOXCROSS 1'0000_16)
-    intSeed := intSeed BOXCROSS intMult
+    yseed := yseed DOTTIMES ymult
+    yshift = (yseed DIV 1'0000_16) BITXOR (yseed DOTTIMES 1'0000_16)
+    intSeed := intSeed DOTTIMES intMult
     testIntShift(intSeed, yshift)
-    longSeed := longSeed BOXCROSS intMult
+    longSeed := longSeed DOTTIMES intMult
     testLongShift(longSeed, yshift)
-    unsignedIntSeed := unsignedIntSeed BOXCROSS unsignedIntMult
+    unsignedIntSeed := unsignedIntSeed DOTTIMES unsignedIntMult
     testUnsignedIntShift(unsignedIntSeed, yshift)
-    unsignedLongSeed := unsignedLongSeed BOXCROSS unsignedIntMult
+    unsignedLongSeed := unsignedLongSeed DOTTIMES unsignedIntMult
     testUnsignedLongShift(unsignedLongSeed, yshift)
   end
   println("PASS")
