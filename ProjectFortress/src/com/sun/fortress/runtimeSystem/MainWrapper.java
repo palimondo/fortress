@@ -12,6 +12,7 @@ package com.sun.fortress.runtimeSystem;
 
 import java.lang.reflect.InvocationTargetException;
 
+import com.sun.fortress.compiler.NamingCzar;
 import com.sun.fortress.useful.Useful;
 
 public class MainWrapper {
@@ -46,20 +47,21 @@ public class MainWrapper {
     }
 
     /**
-     * The component class's static main of descriptor ()V, which the code
-     * generator writes to start the task pool and call the component's run.
-     * A program's own top-level main() is also a static main of no
+     * The component class's springboard, the static method of the name and
+     * descriptor NamingCzar.SPRINGBOARD_NAME and SPRINGBOARD_DESC, which the
+     * code generator writes to start the task pool and call the component's
+     * run.  A program's own top-level main() is also a static main of no
      * parameters, but its result is an object, FVoid for (), so the name
      * and the parameters alone do not single the springboard out.
      */
     private static java.lang.reflect.Method springboard(Class cl) throws NoSuchMethodException {
         for (java.lang.reflect.Method m : cl.getDeclaredMethods()) {
-            if (m.getName().equals("main") && m.getParameterCount() == 0
-                && m.getReturnType() == void.class
+            if (m.getName().equals(NamingCzar.SPRINGBOARD_NAME)
+                && org.objectweb.asm.Type.getMethodDescriptor(m).equals(NamingCzar.SPRINGBOARD_DESC)
                 && java.lang.reflect.Modifier.isStatic(m.getModifiers()))
                 return m;
         }
-        throw new NoSuchMethodException(cl.getName() + ".main()V");
+        throw new NoSuchMethodException(cl.getName() + "." + NamingCzar.SPRINGBOARD_NAME + NamingCzar.SPRINGBOARD_DESC);
     }
 
     /**

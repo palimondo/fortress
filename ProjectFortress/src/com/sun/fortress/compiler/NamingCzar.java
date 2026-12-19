@@ -116,6 +116,15 @@ public class NamingCzar {
     public static final String LIFTED_COERCION_PREFIX = COERCION_NAME + Naming.GENERATED;
 
     /**
+     * The springboard's name and descriptor: the static method of an executable component's
+     * class that starts the task pool and calls the component's run, which the code generator
+     * writes (CodeGen.generateMainMethod) and MainWrapper calls.  No Fortress function has
+     * the descriptor: a compiled function answers an object, FVoid for ().
+     */
+    public static final String SPRINGBOARD_NAME = "main";
+    public static final String SPRINGBOARD_DESC = "()V";
+
+    /**
      * For use in equality testing only; do not incorporate this node
      * into any generated tress.  For that purpose, use selfName(Span).
      */

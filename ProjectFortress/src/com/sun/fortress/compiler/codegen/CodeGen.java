@@ -722,8 +722,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         // generation and the result is not reentrant (ie if we call
         // run() recursively we lose).
 
-        mv = cw.visitCGMethod(ACC_PUBLIC + ACC_STATIC, "main",
-                            "()V", null, null);
+        mv = cw.visitCGMethod(ACC_PUBLIC + ACC_STATIC, NamingCzar.SPRINGBOARD_NAME,
+                            NamingCzar.SPRINGBOARD_DESC, null, null);
         mv.visitCode();
 
         // new packageAndClassName()
