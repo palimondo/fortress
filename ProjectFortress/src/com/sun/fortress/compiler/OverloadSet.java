@@ -79,6 +79,7 @@ import com.sun.fortress.nodes_util.NodeUtil;
 import com.sun.fortress.nodes_util.Span;
 import com.sun.fortress.repository.ProjectProperties;
 import com.sun.fortress.runtimeSystem.InitializedStaticField;
+import com.sun.fortress.runtimeSystem.Flatten;
 import com.sun.fortress.runtimeSystem.InstantiatingClassloader;
 import com.sun.fortress.runtimeSystem.MethodInstantiater;
 import com.sun.fortress.runtimeSystem.Naming;
@@ -1532,8 +1533,7 @@ nameTemp + "\n" +
          * tuple type is its elements, one JVM parameter each, so a dispatch method whose
          * descriptor is such a member's takes the elements; one whose members' parameter
          * types join to another type takes the tuple as one value. */
-        int dispatchArgCount =
-            NamingCzar.parseArgs(Naming.mangleMethodSignature(getSignature(selfIndex()))).size();
+        int dispatchArgCount = Flatten.parameterCount(getSignature(selfIndex()));
 
         for (int i = 0; i < l; i++) {
             TaggedFunctionName f = functionsToCall[i];
@@ -1558,7 +1558,7 @@ nameTemp + "\n" +
                  * tuple's elements, one JVM parameter each, but this dispatch
                  * method takes the tuple as one value: the arm tests that value as
                  * the tuple, and the call below passes its elements
-                 * (pushTupleElements). */
+                 * (CodeGen.pushTupleElements). */
                 TupleType tt = (TupleType) domain;
                 if (atT != null) tt = (TupleType) atT.replaceIn(tt);
                 tuple_arms[i] = tt;
@@ -1998,7 +1998,7 @@ nameTemp + "\n" +
                         mv.visitVarInsn(Opcodes.ALOAD, argumentLocal(j, firstArgIndex));
                         InstantiatingClassloader.generalizedCastTo(mv, f_type_structures[j].fullname);
                         if (tuple_arms[i] != null)
-                            pushTupleElements(mv, tuple_arms[i], f_type_structures[j].fullname);
+                            CodeGen.pushTupleElements(mv, f_type_structures[j].fullname);
                     }
                 }
            
@@ -2032,24 +2032,6 @@ nameTemp + "\n" +
             String m = InstantiatingClassloader.TUPLE_OBJECT_ELT_PFX + (k + Naming.TUPLE_ORIGIN);
             if (k < n-1) mv.visitInsn(Opcodes.DUP);
             mv.visitMethodInsn(Opcodes.INVOKEINTERFACE, owner, m, "()" + Naming.internalToDesc(Naming.ANY_TYPE_CLASS));
-            if (k < n-1) mv.visitInsn(Opcodes.SWAP);
-        }
-    }
-
-    /*
-     * Replaces the tuple of the type tuple on the stack, cast to its interface owner,
-     * by its elements, in order, each of its element type: the JVM parameters of a
-     * member's method whose one parameter is a tuple.
-     */
-    private void pushTupleElements(MethodVisitor mv, TupleType tuple, String owner) {
-        List<Type> elements = tuple.getElements();
-        int n = elements.size();
-        for (int k = 0; k < n; k++) {
-            Type t = elements.get(k);
-            String m = InstantiatingClassloader.TUPLE_TYPED_ELT_PFX + (k + Naming.TUPLE_ORIGIN);
-            if (k < n-1) mv.visitInsn(Opcodes.DUP);
-            mv.visitMethodInsn(Opcodes.INVOKEINTERFACE, owner, m, "()" + NamingCzar.jvmBoxedTypeDesc(t, ifNone));
-            InstantiatingClassloader.generalizedCastTo(mv, NamingCzar.jvmBoxedTypeName(t, ifNone));
             if (k < n-1) mv.visitInsn(Opcodes.SWAP);
         }
     }
