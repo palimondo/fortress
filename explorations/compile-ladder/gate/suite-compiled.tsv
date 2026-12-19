@@ -164,6 +164,7 @@ tests/MethodStaticArgInference.fss	one
 tests/MethodStaticArgInheritedGeneric.fss	prelude
 tests/MethodTypesFromImplementedWalk.fss	one
 tests/NatOpenWalk.fss	one
+tests/NatPowerOutOfRangeWalk.fss	one
 tests/NatReflectTest.fss	one
 tests/NativeHelperFamilyAsFloatWalk.fss	one
 tests/NativeHelperFamilyCharWalk.fss	one
