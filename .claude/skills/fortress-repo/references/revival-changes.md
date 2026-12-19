@@ -65,17 +65,18 @@ Two string literals of one text are one object (P-171). `≡` (`EQV`) and `≢` 
 
 **Sizes are compared by their written form (P-55):** `2 3` is `6`, but `s0 s1` is not `s1 s0` (`compiler.md`, "The checker's gaps", "Sizes:").
 
-**Three `where` forms are built (P-151):**
+**Four `where` forms are built (P-151):**
 
 - conditional extension: an `extends` entry under a `where` clause that binds no variable and states only constraints of the form `T extends SomeTrait`. The type extends the parent only where the constraints hold;
 - a function's or method's condition on its own static parameters, or a method's on its trait's, checked at the call;
-- a `where`-clause variable in a `comprises` clause, as `E` in `AnyList comprises List[\E\] where [\E\]`.
+- a `where`-clause variable in a `comprises` clause, as `E` in `AnyList comprises List[\E\] where [\E\]`;
+- a size condition or equation, decided wherever its sizes are numerals.
 
 `compiler.md`, "The checker's gaps", gives the detail. **Silent defects:**
 
 - the checker reads an `extends` entry under any other `where` clause as unconditional (F-255);
 - walk and the compiled runtime apply a conditional extension at every instantiation (R-774);
-- walk runs a dotted call that breaks a method's condition (R-777, R-1313).
+- walk runs a dotted call that breaks a method's `T extends SomeTrait` constraint (R-777, R-1313).
 
 ## Numbers
 
