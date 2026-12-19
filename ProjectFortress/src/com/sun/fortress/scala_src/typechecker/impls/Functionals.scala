@@ -388,9 +388,11 @@ trait Functionals { self: STypeChecker with Common =>
    * call that they give more than one is refused, and the call writes its
    * static arguments (P-181; inference.tex, "A reference to a generic
    * function", the mirror case). At a parameter whose whole type is a static
-   * parameter, the value fixes it whole, at one instance. Each choice of one
-   * arrow for each such arg is tried, or, past 64 choices, each arrow of one
-   * arg with the other args whole. None where the args give one instance.
+   * parameter, the value fixes it whole, at one instance. A value that is an
+   * element of a tuple arg, at a tuple parameter of its size, is taken so too.
+   * Each choice of one arrow for each such value is tried, or, past 64
+   * choices, each choice of one arg with the other args whole. None where the
+   * args give one instance.
    */
   private def ambiguousInstances(arrow: ArrowType,
                                  positions: List[(Type, Type)],
@@ -408,18 +410,28 @@ trait Functionals { self: STypeChecker with Common =>
       }
       finder(t); found
     }
+    // Each choice of one type of each list, a type whose list is empty
+    // standing for itself.
+    def product(lists: List[(List[Type], Type)]): List[List[Type]] =
+      lists.foldRight(List(List[Type]())) { case ((ts, x), acc) =>
+        for (t <- if (ts.isEmpty) List(x) else ts; m <- acc) yield t :: m }
+    // The types that an arg's type stands for, one at a time: an overloaded
+    // function value's arrows, or, for a tuple at a tuple parameter of its
+    // size, each tuple of its elements' choices; Nil where it is taken whole.
     def arrows(a: Type, d: Type): List[Type] = (a, d) match {
       case (_, v: VarType) if names(v.getName) => Nil
       case (SIntersectionType(_, ts), _) if ts.size > 1 && ts.forall(_.isInstanceOf[ArrowType]) && mentions(d) => ts
+      case (STupleType(_, as, None, Nil), STupleType(_, ds, None, Nil)) if as.size == ds.size =>
+        val each = as.zip(ds).map { case (x, y) => arrows(x, y) }
+        if (each.forall(_.isEmpty)) Nil
+        else product(each.zip(as)).map(es => NF.makeTupleType(NU.getSpan(a), toJavaList(es)))
       case _ => Nil
     }
     val split = positions.map { case (a, d) => arrows(a, d) }
     if (split.forall(_.isEmpty)) return None
     val whole = positions.map(_._1)
     val choices =
-      if (split.foldLeft(1L)((p, ts) => (p * (ts.size max 1)) min 65) <= 64)
-        split.zip(whole).foldRight(List(List[Type]())) { case ((ts, a), acc) =>
-          for (t <- if (ts.isEmpty) List(a) else ts; m <- acc) yield t :: m }
+      if (split.foldLeft(1L)((p, ts) => (p * (ts.size max 1)) min 65) <= 64) product(split.zip(whole))
       else split.zipWithIndex.flatMap { case (ts, i) => ts.map(t => whole.updated(i, t)) }
     def same(a: List[StaticArg], b: List[StaticArg]) = a.size == b.size && a.zip(b).forall {
       case (STypeArg(_, _, s), STypeArg(_, _, t)) => Formula.isTrue(analyzer.equivalent(s, t))
