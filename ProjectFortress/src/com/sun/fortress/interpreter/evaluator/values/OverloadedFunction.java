@@ -3028,7 +3028,7 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
                 FType t = Useful.clampedGet(domain, j).deRest();
                 FValue a = oargs.get(j);
                 if (!argsMatchTypes(Collections.singletonList(a), Collections.singletonList(t))) {
-                    boolean tuple = a instanceof FTuple && Numerals.hasNumeral(a);
+                    boolean tuple = Numerals.hasNumeral(a) && numeralsAlone(t, a);
                     if (!Numerals.isNumeral(a) && !tuple) {
                         applies = false;
                     } else {
@@ -3608,6 +3608,26 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
             catch (FortressException e) {
                 return false;
             }
+        }
+        return true;
+    }
+
+    /**
+     * The tuple v reaches the tuple type t by its numerals' own coercions
+     * alone, as belowByNumerals takes a call's arguments: each element that t
+     * does not take as it is is a numeral, or a tuple that reaches its element
+     * type so; a value's coercion never changes the declaration that runs
+     * (P-46).
+     */
+    private static boolean numeralsAlone(FType t, FValue v) {
+        if (!(t instanceof FTypeTuple) || !(v instanceof FTuple)) return false;
+        List<FType> types = ((FTypeTuple) t).getTypes();
+        List<FValue> vals = ((FTuple) v).getVals();
+        if (types.size() != vals.size()) return false;
+        for (int j = 0; j < vals.size(); j++) {
+            FValue e = vals.get(j);
+            if (!Numerals.isNumeral(e) && !argsMatchTypes(Collections.singletonList(e), Collections.singletonList(types.get(j))) &&
+                !numeralsAlone(types.get(j), e)) return false;
         }
         return true;
     }
