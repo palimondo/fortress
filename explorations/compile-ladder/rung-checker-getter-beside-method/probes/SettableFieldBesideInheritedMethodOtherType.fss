@@ -1,0 +1,12 @@
+component SettableFieldBesideInheritedMethodOtherType
+export Executable
+trait Q
+  x(s: String): String = s
+end
+object O(var x: ZZ32) extends Q end
+run(): () = do
+  o = O(5)
+  println(o.x)
+  println(o.x("s"))
+end
+end
