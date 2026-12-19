@@ -1,0 +1,15 @@
+component SkVarargsObject
+export Executable
+
+(* Skeptic's probe: an object whose one value parameter is varargs, whose factory counts its JVM parameters. *)
+
+object VarO(xs: ZZ32...)
+    total(): ZZ32 = SUM[x <- xs] x
+end
+
+run(): () = do
+    assert(VarO(1, 2, 3).total(), 6, "the object holds its varargs")
+    println("PASS")
+  end
+
+end

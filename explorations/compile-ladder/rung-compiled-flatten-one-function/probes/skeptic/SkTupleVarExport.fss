@@ -1,0 +1,5 @@
+(* Skeptic's probe: a top-level variable of a tuple type that its api declares. *)
+component SkTupleVarExport
+export SkTupleVarExport
+pr: (ZZ32, ZZ32) = (5, 6)
+end
