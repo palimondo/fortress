@@ -16,7 +16,7 @@
 ## The ledger
 
 - **R-1473 closes** with `ComparisonSqcapWalk` (`ProjectFortress/tests/ComparisonSqcapWalk.fss`), fixed by 348130e17c; the gather's `ledger.py close`.
-- **R-363, a note**, which adds the gated team test's case to the row's notes (the row with it is 940 characters, its notes 700; `ledger.py check --rows` on the row's line with the note: clean). The text to add:
+- **R-363, a note**, which adds the moved team test's case to the row's notes (the row with it is 940 characters, its notes 700; `ledger.py check --rows` on the row's line with the note: clean). The text to add:
 
       The team's `one_library_tests/ComparisonTest1.fss:33-36` asserts the prelude's form; the one library's: `a Unordered: Unordered`.
 

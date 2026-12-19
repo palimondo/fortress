@@ -91,7 +91,7 @@ R-1472's `XXXOneLibraryRunRangeAgainstLeftRange`, whose range `CMP` reaches the 
 
 **A program's own `SQCAP` beside the one library's** (the reserved point of a refusal that the new overloads bring): the team's `other_compiler_tests/TestComparison1`, `2` and `3`, whose `TestComparisonLibrary` declares `SQCAP` on its own comparison types, compiled, linked and run with `FORTRESS_LIBRARY=one` (`junit.sh onelib-testcmp ProjectFortress/other_compiler_tests TestComparison1.test TestComparison2.test TestComparison3.test`, 09:23:55): `. run ... TestComparison1 (734ms) PASS`, the same for 2 and 3, `OK (9 tests)`. Probe X ran them passing under the one library at b8fccfd90d (none is in `perf-probes/switchover-inventory/probe-x/failures-b8fccfd90d.tsv`).
 
-**The demos**, the skill's rule after an edit of the interpreter's library (`bash tmp/run-demos.sh tmp/demos`, started 09:24:22 on bd55efb79b): DEMOS_RESULT
+**The demos**, the skill's rule after an edit of the interpreter's library (`bash tmp/run-demos.sh tmp/demos`, started 09:24:22 on bd55efb79b): ended 09:50:18, its last line `demos: 52 run, 52 reached their end`; every line of `summary.tsv` is `END`.
 
 ## Where the fix belongs, and the precedent search
 
