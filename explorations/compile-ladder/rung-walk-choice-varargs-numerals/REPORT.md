@@ -26,9 +26,9 @@ The edit, in walk's choice at a call only (`OverloadedFunction.java`, between `a
 - `coercedMoreSpecific` (`:3214-3218`) reads the receivers of two plain dotted methods, element by element as that comparison reads every domain.
 - `belowByNumerals` (`:3023`, `:3031-3038`) admits an overload of one tuple parameter that takes the call's arguments as one tuple, its numerals converted element by element by `Coercions.coercionFor`'s tuple coercion, the guard reading normalized domains; a choice that converts such a tuple is not kept in the dispatch cache, as `bestMatchWithCoercion` does for a tuple of numerals. `mostSpecificThroughOthers(applicable)` (`:3156-3169`) compares the overloads below by their normalized domains, so a pair parameter ranks beside a declaration of two parameters.
 
-R-1309's expected failure is promoted, `git mv tests/XXXVarargsBesidePlainWalk.fss tests/VarargsExpansionDispatch.fss`, its component line and its comment changed, no other line. `tests/ReturnRuleTupleInstanceRefused.test`'s key reads the checker's line-broken words, `should be a subtype of the\\s+return type of`.
+R-1309's expected failure is promoted, `git mv tests/XXXVarargsBesidePlainWalk.fss tests/VarargsExpansionDispatch.fss`, its component line changed, no other line; git reads it as a rename (`git diff -M --name-status 2350a5d511 HEAD`: 'R090 ProjectFortress/tests/XXXVarargsBesidePlainWalk.fss ProjectFortress/tests/VarargsExpansionDispatch.fss'). `tests/ReturnRuleTupleInstanceRefused.test`'s key reads the checker's line-broken words, `should be a subtype of the\\s+return type of`.
 
-Commits on `wip/rung-walk-choice-varargs-numerals`: `3e84408344` N1 (test first), `49efec9beb` N6, `9255cf8dd5` R-1550's test, `397b4c7b1b` its coerced case, `9196206c40` the choice and the promotion, `2c8b3d6ba1` the key, `1fbb3c7f87` the receiver beside the parameter type as one tuple (section 5, decision 2), and this report's commit.
+Commits on `wip/rung-walk-choice-varargs-numerals`: `3e84408344` N1 (test first), `49efec9beb` N6, `9255cf8dd5` R-1550's test, `397b4c7b1b` its coerced case, `9196206c40` the choice and the promotion, `2c8b3d6ba1` the key, `1fbb3c7f87` the receiver beside the parameter type as one tuple (section 5, decision 2), `b316e1f63a` this report, `f434896400` the promoted file's comment restored (decision 7).
 
 ## 2. The tests, failing and passing
 
@@ -89,7 +89,7 @@ After the fix was built, the same call: ' Missing expected failure', 'FAILURES!!
 
 **The system suite**, once after the last edit, on `1fbb3c7f87`: `ant testSystem`, 'BUILD SUCCESSFUL', 'Total time: 5 minutes 32 seconds'; its shards 'Tests run: 260, Failures: 0', 'Tests run: 282, Failures: 0', 'Tests run: 280, Failures: 0', 'Tests run: 263, Failures: 0'. Its first run, on `2c8b3d6ba1`, was red at `tests/QuickCheckTest.fss` alone (section 5, decision 2), which the commit `1fbb3c7f87` repaired.
 
-**The demos**, after the last edit: DEMOS-RESULT.
+**The demos**, after the last edit of code, on `1fbb3c7f87`: the demo driver of `rung-team-demos/REPORT.md`, "13. Commands worked out", saved as `tmp/run-demos.sh`, `bash tmp/run-demos.sh tmp/demos`: 'demos: 52 run, 52 reached their end', 'EXIT=0'.
 
 ## 3. The compiled runs (section step 7, and brief step 10)
 
@@ -131,7 +131,7 @@ Ways the language and the tree offer, and the choice, are in section 5.
 4. **A numeral reaches a pair parameter by the normalized-domain guard in `belowByNumerals`, not by `atCall`.** `atCall` there would also expand a varargs declaration and fix R-1509's walk half (`f(1, 2)` beside `f(xs: NN32...)`), the dispatch suite's N2, which the section gives to a later rung with its compiled half, its home being on step 7's list. Ways not taken: `atCall` in `belowByNumerals`; the size guard dropped, which admits the same declarations but says less. The guard reads one tuple parameter as its elements, the reading of `Overload.getParams`; R-1509's answer is unchanged (section 6).
 5. **A choice that converts a tuple of numerals is not cached**, as `bestMatchWithCoercion` does (`:3096-3098` at the base). Way not taken: `Numerals.ownCoercionFrom` element by element, more precise and more code, the tuple's elements being the call's own keyed arguments.
 6. **N6 reuses the file's `k` and `same`**, which are the design's `k` and `kk`; its asserts stand before N1's so that a base run reaches them. Way not taken: new names for the same declarations, a case held twice.
-7. **The promoted file's comment names its family**, the varargs declaration compared at its expansion, since the file becomes the family's home for V4, V5, V8 and V15; the section allows the comment's change.
+7. **The promoted file keeps its comment**, its component line alone renamed, so that git reads the promotion as a rename (90 % alike) and the gate's step 7 judges the listed program under its new name (`suite-compiled/run.sh`, its renames). The first form (`9196206c40`) widened the comment to name the varargs family, and git then read a deletion and an addition; `f434896400` restored it. Way not taken: the widened comment, which the family's later cases can carry when they come.
 8. **The promotion after the fix**, as the section's step 4 orders it; the skill's order (`tests-writing.md`, "Promoting an XXX test") renames first. The brief holds; the plain-named file was also run on the old code (section 2).
 9. **The expansion built in `atCall` by the tree's position idiom**, and `Coercions.moreSpecific` left reading positions itself. Way not taken: `Coercions.moreSpecific` rewritten over `atCall` lists, which changes the coercion comparison beyond the section's need.
 
@@ -198,3 +198,10 @@ Decision sites the diff adds or widens, all of the kind "the declaration that a 
 ## 12. For FACTS, commands, rules
 
 FACTS: record.md. Commands: the judge's one-liner of `reviews/dispatch-edge-suite-2026-12-17.md`, section 9, to read a key before and after against one compile output. Rules for the skills: a `.test` key that names the checker's words must allow the checker's line break, as `\\s+` (record.md).
+
+## 13. Items left open
+
+- Settled fix, for the gather or the batch after: the line `tests/ReturnRuleTupleInstanceRefused.fss	one` in `explorations/compile-ladder/gate/suite-compiled.tsv` (M2's file in this run). The program passes the gate's driver under the one library with the respelled key (section 3), but step 7 tries as a candidate only a `.fss` that the batch added, changed or renamed (`explorations/coordinator/tools/suite-compiled/run.sh:48-54`), and this rung changed its `.test` alone.
+- Settled fix, for a specification rung: `Specification/basic/overloading.tex:365-367` worded as the pair, "$(\Ps_0, \Ps) \strictsubtype (\Qs_0, \Qs)$", as the text whole reads it (section 7).
+- Settled fix, for the batch after (the drift check): the load check reads a dotted method's receiver by `getDefiner()` itself at `OverloadedFunction.java:1361-1362`, `:1406-1407`, `:1413`, `:1847-1848`, `:1854`, beside `Overload.MethodOverload.withReceiver`; moving them edits W1's side of the file (fork X19).
+
