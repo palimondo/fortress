@@ -47,7 +47,12 @@ The batch workflow is `explorations/coordinator/climb-batch-workflow.js` and its
 ## The workflow
 
 - Between batches, improve the script and the manual where a batch showed a problem.
-- Keep in the script's prompts only what belongs to the batch: each role's task, its inputs and its outputs. How the work is done belongs to `fortress-repo`, which every agent loads, so that each rule has one place. A changed decision thus reaches the workers through that skill. A prompt change that follows from it does not wait for the curator.
+- Keep in the script's prompts only what is the batch's own:
+  - each role's task, its inputs and its outputs;
+  - who builds, checks, commits and pushes;
+  - each rule that this skill gives one role, such as the skeptic's in "The roles" and the commit stage's pass (`references/record.md`).
+
+  Every other rule of how a worker works belongs to `fortress-repo`, so that each rule has one place. Before you cut a rule from a prompt, check that `fortress-repo` holds it and that the prompt's agent loads `fortress-repo`.
 - Let every step spend the fewest workers that it needs.
 - Build the base once, yourself, in a worktree where nobody compiles or runs (`args.baseBuild`). Every rung worktree is seeded from it (`explorations/coordinator/tools/seed-worktree.sh`), never built clean.
 - No stage runs a build, a suite or a measurement again on a code state that another stage ran, and no agent reads again a log that has not changed.
