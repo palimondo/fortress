@@ -71,16 +71,20 @@ wrapper is deleted, so no call can pass a flag. The `jvmSignatureFor` calls pass
 names a domain and a range, and jvmSignatureFor names PARAMETERS, ELEMENT and RESULT inside; its
 splice variant's `spliceAt` is a position, `-1` none.
 
-Each role was checked against the old flags of its line (`tmp/.../k1/roles.tsv` and a script that
-compares them). 31 lines differ, each only where its type cannot be a tuple or in a key:
-an arrow type (`forArrowType` ignores the boxed flag) at 13 lines; a trait type at 7 (the four
-INTERFACE lines' `toTrait`, `tt`, `best._3()`, CodeGen's RTTI `t`, OverloadSet's RTTI `t`);
-a receiver, an owner cast, a varargs array type, exception types, a foreign Java type's Fortress
-type and a `CHECKCAST` guarded by `!(fortressType instanceof TupleType)` at 7; the two StringVector
-owners, whose `descToInternal(jvmTypeDesc(t))` became `jvmTypeDesc(t, CLASS)` (`descToInternal`,
+Each role was checked against the old flags of its line (the skeptic's
+`probes/skeptic/rolecheck.py` beside this report pairs each base call with its head call through
+the diff). 31 lines of the four files differ in a flag, each where that flag changes no answer:
+an arrow type (`forArrowType` ignores the boxed flag) at 12 lines; a trait type at 7 (the five
+INTERFACE lines' `toTrait`, twice, `tt`, twice, and `best._3()`, CodeGen's RTTI `t`, OverloadSet's
+RTTI `t`); a receiver, an owner cast, a varargs array type, exception types, a static parameter's
+bound in `parameterTypesAtInstance` (CodeGen.java:1648), a foreign Java type's Fortress type and a
+`CHECKCAST` guarded by `!(fortressType instanceof TupleType)` at 7; `tupleElementsMethods`' two
+tuples (CodeGen.java:1587, :1592), whose old flags asked for a class name and whose PARAMETERS
+asks for a descriptor, a difference that a spread tuple's elements, each written `L...;` either
+way, do not show; the two StringVector owners, whose `descToInternal(jvmTypeDesc(t))` became `jvmTypeDesc(t, CLASS)` (`descToInternal`,
 left without a caller, deleted); `parameterTypesAtInstance`'s key (CodeGen.java:1651), whose
 non-tuple part reads `LX;` for `X` and is compared only with another such key (CodeGen.java:1484,
-:1492), so equality is unchanged; and the three reserved lines below.
+:1492), so equality is unchanged. The three reserved lines below keep their old flags.
 
 **The fold of jvmMethodDesc.** The METHOD role answers `jvmSignatureFor(t.getDomain(),
 t.getRange())` for an arrow `t`, which equals the clone's `forArrowType` answer term for term
@@ -110,7 +114,10 @@ and each call's label asserted. Commit `4937c1795f`, the branch's first, touches
 
 ## 3. The byte oracle
 
-The oracle of the architecture review, section 3.1, run by `tmp/.../oracle/oracle.sh <side>`:
+The oracle of the architecture review, section 3.1, run by `oracle/oracle.sh <side> <tree> <work-dir>`
+beside this report, with the review's `jarcmp.py` and the negative control's `negctl.py` there
+(committed by the skeptic); `<tree>` is the base build on the base side and this worktree on the
+head side, so that each side compiles its own tree's library (SKEPTIC.md, "The byte oracle"):
 for each side every cache in a folder of its own that starts empty, so both compile cold; the
 base side runs the batch's base build through `old-fortress.sh`, the head side this worktree's
 `bin/fortress` at dd28658a3a. Each side: the library order's five prelude components;
@@ -292,5 +299,6 @@ F-521 (record.md); F-378 gains its function's name.
 
 ## 11. Commands worked out
 
-- The oracle's driver, `oracle.sh <base|head> <tree> <work-dir>`, and `negctl.py`, kept in the
-  rung's scratch; the comparison is the review's `jarcmp.py`, verbatim.
+- The oracle's driver, `oracle.sh <base|head> <tree> <work-dir>`, and `negctl.py`, in `oracle/`
+  beside this report with the review's `jarcmp.py`, verbatim; the base side's `<tree>` is the base
+  build itself.
