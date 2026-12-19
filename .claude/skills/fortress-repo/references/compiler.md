@@ -214,7 +214,7 @@ A small program compiles in about 5 s and runs in about 1 s.
 - A failed compile of a program leaves a 0-byte jar in `bytecode_cache/`. A run of the program then prints "Could not load P" and "Resource not found". Read the compile's error instead.
 - Extracting a jar of `bytecode_cache/` with plain `unzip` fails: its class names are too long for file names. List the jar's entries with `unzip -Z1 <jar>`, and read one class with `javap -cp <jar> '<class>'`.
 - Each class's `SourceFile` attribute holds the base name of its source file, with no folder. A class holds no tree's path, and you can compare the classes of two trees' jars byte by byte.
-- `jarcmp_norm.py` does the comparison. Print it with `$T 'doc:explorations/perf-probes/frames-probe/REPORT.md#Appendix: the scripts, verbatim'` (12 KB), and save the code block under "`jarcmp_norm.py`:". Run it as `python3 jarcmp_norm.py DIR_A DIR_B FROM TO`, with one string as both FROM and TO: no path needs replacing. It replaces the bytes FROM with TO in the classes of the jars under `DIR_A`. Then it compares, class by class, each jar that both folders hold. It prints one line for each jar, `same` or `DIFFER`, with the differing classes under it, and a `TOTAL` line. It exits 1 if a jar differs.
+- To compare the jars of two folders, run `python3 -I explorations/coordinator/tools/byte-oracle/jarcmp.py DIR_A DIR_B`. It compares each jar, and each loose class file, with the one at the same path in the other folder, entry by entry. It prints `same` or `DIFFER` for each jar, the differing classes under it, and a `TOTAL` line. It exits 1 if a jar differs or is in one folder only.
 
 ## Before an edit
 
@@ -241,9 +241,15 @@ Two notes under `explorations/coordinator/map/` help you find where a fix belong
       bin/fortress run P
 
   For a Scala file, compile it with `java -cp "$CP" scala.tools.nsc.Main -classpath "$CP" -d $Q/classes -encoding UTF-8 X.scala`. Then put the edit into the tree and build it for real.
-- If you change the compiler and mean to keep its behaviour, as in a consolidation, show that no class file changed. A test checks only the cases that it runs. A comparison of the class files of two builds checks every class that their compiles write. Compare jar entry by jar entry, the base build's (`worktrees.md`) against your tree's. Each build compiles cold, from empty caches, and only its own tree's sources: its library, its programs and its `FORTRESS_HOME` are one tree. A component of the library compiled from another tree reads its api from `FORTRESS_HOME`, so 31 of 243 jars differed for that reason alone.
+- If you refactor the checker or the code generator, as in a consolidation, show that the compiled path's class files stay the same. `explorations/coordinator/tools/byte-oracle/oracle.sh` shows this. It compiles a fixed set of libraries and programs cold, once with the base build (`worktrees.md`) and once with your tree. Then it compares the class files entry by entry. Its header lists the set. The comparison covers the classes that the code generator writes, and those that the class loader stamps while the set's five programs run. It covers nothing of walk, and no refusal or message of the checker. If you refactor the checker, also show that the count stage's results stay the same ("The checker's time").
 
-  The scripts are in `explorations/compile-ladder/rung-compiled-flatten-one-function/oracle/`. Set `OLD` and `BASEB` in `oracle.sh` to your base build. Run `oracle.sh base <base build> <work-dir>` and `oracle.sh head <your tree> <work-dir>` in the background (`session.md`). Then, in `<work-dir>`, run the folder's `jarcmp.py` with `python3 -I` and the arguments `base head`. It prints `jars differing 0` and exits 0 if no class differs. Section 3 of `REPORT.md` beside the scripts gives a full run.
+  Each side compiles its own tree's sources, with that tree as `FORTRESS_HOME`. A component of the library reads its api from `FORTRESS_HOME`, so with another tree there, its jar differs although nothing changed. The script sets each side's `FORTRESS_HOME` and empty caches itself.
+
+  Run `explorations/coordinator/tools/byte-oracle/oracle.sh <base build> <your tree> <your tree>/tmp/oracle` in the background (`session.md`). It takes about 15 to 30 minutes. Its exit code gives the result:
+
+  - 0: no class differs. Cite its `TOTAL` line in your report.
+  - 1: a class differs. The `DIFFER` lines name the jars, and the `differs:` lines under them name the classes. Read each class on both sides with `javap -c`. Then fix your change, or say in your report why the difference keeps behaviour.
+  - 2: an argument is wrong, or a step failed. Read the message, or the step's log under `tmp/oracle/base/` or `tmp/oracle/head/`.
 - If your change is near transactions, top-level mutable state or the class loader's first load, do the four-thread atomic runs (`gate.md`).
 
 ## The checker's time

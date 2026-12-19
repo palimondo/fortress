@@ -1,0 +1,1 @@
+The scripts that REPORT.md and SKEPTIC.md cite here, `oracle.sh`, `jarcmp.py` and `negctl.py`, are now in `explorations/coordinator/tools/byte-oracle/`, where `oracle.sh` takes the base build, the tree and the work folder as arguments.
