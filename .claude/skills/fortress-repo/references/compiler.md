@@ -241,6 +241,9 @@ Two notes under `explorations/coordinator/map/` help you find where a fix belong
       bin/fortress run P
 
   For a Scala file, compile it with `java -cp "$CP" scala.tools.nsc.Main -classpath "$CP" -d $Q/classes -encoding UTF-8 X.scala`. Then put the edit into the tree and build it for real.
+- If you change the compiler and mean to keep its behaviour, as in a consolidation, show that no class file changed. A test checks only the cases that it runs. A comparison of the class files of two builds checks every class that their compiles write. Compare jar entry by jar entry, the base build's (`worktrees.md`) against your tree's. Each build compiles cold, from empty caches, and only its own tree's sources: its library, its programs and its `FORTRESS_HOME` are one tree. A component of the library compiled from another tree reads its api from `FORTRESS_HOME`, so 31 of 243 jars differed for that reason alone.
+
+  The scripts are in `explorations/compile-ladder/rung-compiled-flatten-one-function/oracle/`. Set `OLD` and `BASEB` in `oracle.sh` to your base build. Run `oracle.sh base <base build> <work-dir>` and `oracle.sh head <your tree> <work-dir>` in the background (`session.md`). Then, in `<work-dir>`, run the folder's `jarcmp.py` with `python3 -I` and the arguments `base head`. It prints `jars differing 0` and exits 0 if no class differs. Section 3 of `REPORT.md` beside the scripts gives a full run.
 - If your change is near transactions, top-level mutable state or the class loader's first load, do the four-thread atomic runs (`gate.md`).
 
 ## The checker's time
