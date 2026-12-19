@@ -2,9 +2,9 @@
 
 - problem: the pawn decided at 16 calls of `mangleAwayFromOverload` in 10 methods against four sets, explorations/reviews/compiler-architecture-review-2026-12-14.md:108-121; the readers of the prefix and the springboard, explorations/reviews/batch-42-review.md:168-169; K1's sites, explorations/compile-ladder/rung-compiled-flatten-one-function/SKEPTIC.md:172-186; R-1556, explorations/fortress-gap-ledger.md:1539
 - spec: none for steps 1 to 5, no rule changes (`grep -rn '~1556' Specification --include=*.tex` prints nothing); R-1556, Specification/basic/variables.tex, "Top-Level Variable Declarations"; the dispatch's result, Specification/basic/overloading.tex, "Applicability to Dotted Method Calls"
-- precedent: K1's roles and their entry, ProjectFortress/src/com/sun/fortress/runtimeSystem/Flatten.java:22-53 and ProjectFortress/src/com/sun/fortress/compiler/NamingCzar.java:1564-1574; the one function named in NamingCzar, NamingCzar.makeLiftedCoercionName at ProjectFortress/src/com/sun/fortress/compiler/NamingCzar.java:1836-1838
+- precedent: K1's roles and their entry, ProjectFortress/src/com/sun/fortress/runtimeSystem/Flatten.java:22-53 and ProjectFortress/src/com/sun/fortress/compiler/NamingCzar.java:1564-1574; the one function named in NamingCzar, NamingCzar.makeLiftedCoercionName at ProjectFortress/src/com/sun/fortress/compiler/NamingCzar.java:1838-1840
 - deviation: the one set is keyed by the JVM name that a dispatch takes at its instance (a method's name and descriptor, or a generic class's or generic method's name), a string, not by the declaration object, ProjectFortress/src/com/sun/fortress/compiler/NamingCzar.java:950-971
-- deviation: five definition sites name the declaration's own method by construction, not by a lookup (`NamingCzar.ownName(name, true)` or a caller's flag), ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:4218, :10747, :915, :962
+- deviation: four definition sites name the declaration's own method by construction, not by a lookup (`NamingCzar.ownName(name, true)` or a caller's flag), ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:4218, :10747, :915, :962
 - deviation: the generic dispatch's element-arm condition keeps its own test of a lone tuple-shaped domain, ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java:1586
 - deviation: the static `OverloadSet.getSignature(IntersectionType, ...)` and both overloaded-domain signatures keep PARAMETERS, no program showing a defect there, ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java:760, :968, :980
 - historical: ProjectFortress/src/com/sun/fortress/compiler/NamingCzar.java, ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java, ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java, ProjectFortress/src/com/sun/fortress/compiler/nativeInterface/FortressMethodAdapter.java, ProjectFortress/src/com/sun/fortress/nodes_util/NodeUtil.java, ProjectFortress/src/com/sun/fortress/scala_src/typechecker/CoercionOracle.scala, ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala, ProjectFortress/src/com/sun/fortress/runtimeSystem/MainWrapper.java, ProjectFortress/src/com/sun/fortress/runtimeSystem/BaseTask.java
@@ -65,7 +65,7 @@ Why the merged set answers as the four did: every key is a name at an instance, 
 
 ### Step 3: run 1's settled edits (3d76efa530)
 
-- `NamingCzar.gensymArrowClassName(String)`, uncalled, deleted with its counter `implementationCount` (a grep of `ProjectFortress/src` for both names finds only the three-argument form's two callers, `CodeGen.java:4977`, `:5133`).
+- `NamingCzar.gensymArrowClassName(String)`, uncalled, deleted with its counter `implementationCount` (a grep of `ProjectFortress/src` for both names finds only the three-argument form's two callers, `CodeGen.java:4972`, `:5128`).
 - The comment on the call without the checker's arrow (`CodeGen.java:8772-8773` at the base), before: "A call without the checker's arrow: the read of a compound assignment to a field, whose field access holds the setter's."; after (`CodeGen.java:8767-8771`): "A call without the checker's arrow, which no getter's or setter's call is: the desugarer rewrites a compound assignment to a field before the checker (PreTypeCheckDesugarer.desugarComponent), so its read is a field read with its getter's arrow.  Typed by the argument's and the call's own static types." (settled by `compiler/PreTypeCheckDesugarer.java:120-124`).
 - `openedSizeTable`'s comment, before: "The key, the hash of the static arguments' descriptors (RTHelpers.loadClosureClass), names one instance of the one callee of the call."; after (`CodeGen.java:10134-10137`): "The key, a sum of the static arguments' serial numbers (RTHelpers.loadClosureClass), finds a chain of the callee's instances, each kept with the serial numbers that it was made for, which a hit compares." (settled by `runtimeSystem/RTHelpers.java:181-191`).
 - `runtimeSystem/BaseTask.java:32`, before `Fib$task0 tmp = new Fib$task0(arg);`, after `Fib$task@0 tmp = new Fib$task@0(arg);` (settled by `NamingCzar.gensymTaskName`, `NamingCzar.java:1037-1039`).
@@ -225,16 +225,44 @@ The tables are equal: `diff count/base.txt checker-count-postedit.txt` prints no
 
 **The suites** (`tests-running.md`, "When to run a whole suite": the checker's Scala, walk's `Coercions.java` and `NodeUtil`, which both paths' phases call), once each on 42c515b9a7:
 
-PENDING-SUITES
+    $ ant testQuick
+    [junit] Tests run: 105, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 298.766 sec   (othercompiler)
+    [junit] Tests run: 69, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 309.702 sec    (library)
+    [junit] Tests run: 1689, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 777.753 sec  (compiler)
+    BUILD SUCCESSFUL
+    Total time: 13 minutes 5 seconds
+    $ ant testOneLibrary
+    [junit] Tests run: 892, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1,034.357 sec
+    BUILD SUCCESSFUL
+    Total time: 17 minutes 18 seconds
+    $ ant testSystem
+    [junit] Tests run: 268, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 421.212 sec
+    [junit] Tests run: 274, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 422.112 sec
+    [junit] Tests run: 275, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 441.685 sec
+    [junit] Tests run: 272, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 452.78 sec
+    BUILD SUCCESSFUL
+    Total time: 7 minutes 36 seconds
+
+testSystem's four shards hold 1,089 tests. The suites run at four threads; the oracle's five programs ran at one.
+
+**The team demos** (`tests-running.md`, "Outside the gate": walk's `Coercions.java` and `NodeUtil` are edited), once on 42c515b9a7, `bash tmp/run-demos.sh tmp/demos`:
+
+PENDING-DEMOS
+
+**The interpreter's suite on the compiled path** (step 10 of the brief): no list was written, and `suite-compiled/run.sh` was not run: no program of `ProjectFortress/tests/` that the list lacks can pass by this change (section 6, the reserved point; decision 11). The listed programs are the gate's step 7.
 
 ## 8. The drift check's places
 
 After the change, searched in `ProjectFortress/src` (with `src-one`, the library and walk where the thing is a name):
 
 - the pawn: `grep -rn 'mangleAwayFromOverload\|NON_OVERLOADED_TAG\|\\u2659' ProjectFortress/src ProjectFortress/src-one`: the tag's definition and `METHOD_SPECIALS`, the mangler's set of special characters (`runtimeSystem/Naming.java:1260-1263`), and `NamingCzar.ownName` (`NamingCzar.java:983`); no call of `mangleAwayFromOverload` (deleted). Every test of whether a dispatch takes a name is `OverloadNames.takes`, at the sites of section 1.
-- the prefix: `grep -rn 'LIFTED_COERCION_PREFIX' ProjectFortress/src`: its definition (`NamingCzar.java:116`), the predicate (`:1847`), the writer `makeLiftedCoercionName` (`:1837`), walk's three spellings of a lifted coercion's name, `LIFTED_COERCION_PREFIX + target.getName()` (`interpreter/evaluator/values/Coercions.java:56`, `:123`, `:157`), walk's strip of the prefix (`:256`), and the JUnit test's two names (`compiler/desugarer/NumeralCoercionFoldJUTest.java:57`, `:67`). Walk's three spellings and its strip decide a lifted coercion's name from a type's name, the inverse of the predicate's question; they are copies of `makeLiftedCoercionName` over a `String`, outside the section's member (`Coercions.java:253`), reported for the batch after, the rung not widened.
+- the prefix: `grep -rn 'LIFTED_COERCION_PREFIX' ProjectFortress/src`: its definition (`NamingCzar.java:116`), the predicate (`:1847`), the writer `makeLiftedCoercionName` (`:1839`), walk's three spellings of a lifted coercion's name, `LIFTED_COERCION_PREFIX + target.getName()` (`interpreter/evaluator/values/Coercions.java:56`, `:123`, `:157`), walk's strip of the prefix (`:256`), and the JUnit test's two names (`compiler/desugarer/NumeralCoercionFoldJUTest.java:57`, `:67`). Walk's three spellings and its strip decide a lifted coercion's name from a type's name, the inverse of the predicate's question; they are copies of `makeLiftedCoercionName` over a `String`, outside the section's member (`Coercions.java:253`), reported for the batch after, the rung not widened.
 - the springboard: `grep -rn '"main"' ProjectFortress/src/com/sun/fortress/compiler ProjectFortress/src/com/sun/fortress/runtimeSystem`: only `NamingCzar.java:124`.
 - the spread: the role's predicate at the four sites; the element arm's condition (kept, above) and `forOpExpr`'s routing test (kept, above) are the two places that still read a lone tuple-shaped type by their own test.
+
+## 8b. Competing declarations of the names added
+
+`grep -rlw NAME ProjectFortress/src/com/sun/fortress ProjectFortress/tests ProjectFortress/*_tests ProjectFortress/test_library Library ProjectFortress/LibraryBuiltin` for each: `OverloadNames`, `ownName`, `takeNamesIn`, `ownGenericFunctionName`, `isLiftedCoercionName`, `SPRINGBOARD_NAME`, `SPRINGBOARD_DESC` and `ImportedTupleVariableCompiled` occur only in the rung's own files; `PairResults` only in its test; `spreadsTuple` is also the name of `Flatten.Role`'s field (`runtimeSystem/Flatten.java:49`), which the new method of `NamingCzar` reads, another class's member, no clash. The test's object, first named `Picker`, which five other tests' components declare (`tests/CoercionOverloadRungC.fss` among them), was renamed `PairPicker` before the test's failing run on the base was repeated (section 2).
 
 ## 9. Open rows that cite a file this rung edits
 
@@ -265,7 +293,7 @@ The skill: `.claude/skills/fortress-repo/references/tests-writing.md:124`, "Exam
 ## 12. Decisions
 
 1. **The one set keyed by a name at an instance, a string, per scope** (`NamingCzar.OverloadNames`). Ways not taken: keyed by the declaration object (`Functional` or `FnDecl`) and its static-type replacer, as the review's words "not a string" read: the definition sites hold a `FnDecl` and the call sites a `TaggedFunctionName`, so the key would need a map between the two kinds of node, and a name at an instance is what decides a JVM clash (two declarations at one descriptor clash whichever is the principal), so the answer could differ; one set for the whole component, with the scope in the key: the top level and a type are different scopes by the JVM (a class each), and the base kept them apart ("in the case of functional methods, both may be relevant", `CodeGen.java:267-269`).
-2. **The one function spells the tag from a flag; the set's `takes` answers the flag** (`ownName(name, pawn)`), so the five sites that name an own method by construction (an object's body, the trait's second abstract method, the two forwarders whose caller asks for both names) pass `true` or their caller's flag. Way not taken: `ownName(name, set, key)` alone, which those sites cannot call without a fake set that takes every key.
+2. **The one function spells the tag from a flag; the set's `takes` answers the flag** (`ownName(name, pawn)`), so the four sites that name an own method by construction (an object's body, the trait's second abstract method, the two forwarders whose caller asks for both names) pass `true` or their caller's flag. Way not taken: `ownName(name, set, key)` alone, which those sites cannot call without a fake set that takes every key.
 3. **`OverloadSet` keeps its map of subsets**, read only to write the subsets' code (`generateAnOverloadDefinition`, `forwardToPrincipal`, `for_RewriteFnOverloadDecl`); its keys stay a second record of the names. Way not taken: the map's keys removed in favour of the set, which would change how the subsets are found and the order they are written in.
 4. **The tree-side spread predicate in `NamingCzar`, beside `jvmTypeDesc(type, ifNone, role)`**. Ways not taken: a method of `Flatten`, which reads no syntax tree (fork X4); comparing each site's descriptor through `Flatten.tupleParameter`, which computes a declaration's descriptor again at each site (K1's decision 7's way not taken).
 5. **The element arm and `forOpExpr`'s routing test kept** (reported as not small): moving them through the role changes the dispatch of a lone `()` or varargs parameter, an answer that no role gives (K1's skeptic). Way not taken: a new role for them.
