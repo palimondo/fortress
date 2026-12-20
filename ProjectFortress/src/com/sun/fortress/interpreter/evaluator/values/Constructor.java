@@ -751,6 +751,58 @@ public class Constructor extends NonPrimitive {
     }
 
     /**
+     * Refuses the trait t, without static parameters, where its dotted
+     * methods of a name break the rules for dotted methods, the name one that
+     * t declares a dotted method of and that t also inherits: its own and
+     * those its immediate supertraits provide (providedByTrait), less those
+     * an override of t overrides (overriddenBy) and those at the parameter
+     * types of another of the name (SingleFcn.signatureEquivalence, t's own
+     * first), each read with its receiver, the type that declares it
+     * (Overload.MethodOverload), as an object's are where its methods are
+     * built (finishInitializing).  A name one of whose methods has static
+     * parameters of its own, or parameter types walk cannot read, is not
+     * read here.
+     */
+    public static void checkTraitDottedMethods(FTypeTrait t) {
+        List<MethodClosure> own = declaredBy(t);
+        Map<FType, List<MethodClosure>> provided = new IdentityHashMap<FType, List<MethodClosure>>();
+        List<MethodClosure> inheritable = new ArrayList<MethodClosure>();
+        for (FType s : t.getExtends()) {
+            inheritable.addAll(providedByTrait(s, provided, new HashSet<FType>(), false));
+        }
+        Map<String, List<MethodClosure>> byName = new LinkedHashMap<String, List<MethodClosure>>();
+        Set<String> unread = new HashSet<String>();
+        Set<String> inherits = new HashSet<String>();
+        for (MethodClosure m : own) {
+            if (m.selfParameterIndex >= 0) continue;
+            if (m instanceof GenericMethod || m instanceof MethodInstance || unreadable(m)) unread.add(m.asMethodName());
+            List<MethodClosure> l = byName.get(m.asMethodName());
+            if (l == null) byName.put(m.asMethodName(), l = new ArrayList<MethodClosure>());
+            l.add(m);
+        }
+        for (MethodClosure m : inheritable) {
+            List<MethodClosure> l = byName.get(m.asMethodName());
+            if (l == null || m.selfParameterIndex >= 0 || unread.contains(m.asMethodName())) continue;
+            if (m instanceof GenericMethod || m instanceof MethodInstance || unreadable(m)) {
+                unread.add(m.asMethodName());
+                continue;
+            }
+            if (overriddenBy(m, own)) continue;
+            boolean same = false;
+            for (MethodClosure k : l) same |= k == m || SingleFcn.signatureEquivalence.equiv(k, m);
+            if (same) continue;
+            l.add(m);
+            inherits.add(m.asMethodName());
+        }
+        for (Map.Entry<String, List<MethodClosure>> ent : byName.entrySet()) {
+            if (!inherits.contains(ent.getKey()) || unread.contains(ent.getKey())) continue;
+            OverloadedMethod check = new OverloadedMethod(ent.getKey(), t.getWithin());
+            for (MethodClosure m : ent.getValue()) check.addOverload(new Overload.MethodOverload(m));
+            check.finishInitializingSecondPart();
+        }
+    }
+
+    /**
      * Refuses an object with static parameters whose own dotted methods of one
      * name, without static parameters of their own, break the rules for dotted
      * methods read over every instance (OverloadedFunction.refuseOverInstances).

@@ -966,8 +966,10 @@ public class BuildEnvironments extends NodeAbstractVisitor<Boolean> {
         String fname = NodeUtil.nameString(name);
         FTraitOrObjectOrGeneric ft = (FTraitOrObjectOrGeneric) containing.getRootType(fname); // toplevel
         scanForFunctionalMethodNames(ft, NodeUtil.getDecls(x));
-        if (ft instanceof FTypeTrait && declaresOverride(NodeUtil.getDecls(x))) Constructor.checkTraitOverrides((FTypeTrait) ft);
-        else if (ft instanceof FTypeGeneric) checkGenericOverrides((FTypeGeneric) ft);
+        if (ft instanceof FTypeTrait) {
+            if (declaresOverride(NodeUtil.getDecls(x))) Constructor.checkTraitOverrides((FTypeTrait) ft);
+            Constructor.checkTraitDottedMethods((FTypeTrait) ft);
+        } else if (ft instanceof FTypeGeneric) checkGenericOverrides((FTypeGeneric) ft);
     }
 
     /** decls declares a method with the modifier override. */
