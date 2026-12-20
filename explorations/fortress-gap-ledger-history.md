@@ -23513,3 +23513,15 @@ closed by 83de0a73f
 rewritten
 
 | 913 | `String`'s `<` and `CMP` order by Java's 16-bit units, so a character past U+FFFF sorts below U+E000 to U+FFFF, against `Char`'s order by code point: under walk `"😀" < "�"` (U+1F600, U+FFFD) is `true` and `'1F600' < 'FFFD'` is `false` | CONTESTED | design limit (library) | silent | none | review strings-in-fortress-2026-11-07 | `FlatString`'s `cmp` names `stringOps.compareTo`, Java's `compareTo`, which orders by units (`Library/FlatString.fss:85-86`, `nativeHelpers/stringOps.java:23-25`, at 1176c7979); `trait String`'s `CMP` compares `get(i)`, also units, for the other objects (`Library/FortressLibrary.fss:4368-4369`); `Char`'s `<` names `simpleChar.charLT` on code points (`ProjectFortress/LibraryBuiltin/FortressBuiltin.fss:621-622`). Compiled, `JavaString`'s `<` is `jCompareTo` (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:426`): 'true' and 'false' too. Contested: the specification says nothing of string order, and Java orders by units. |
+
+### Row 537
+
+rewritten
+
+| 537 | two generic declarations of one name whose parameters have different bounds compile and link, and the compiled run dies, "Unable to read serialized data" for the overload's class: `name[\T extends Shape\](x: T)` beside `name[\U extends Round\](x: U)` | NEGATIVE-VERIFIED | implementation gap (codegen) | `advanced/overloading.tex`, "Declarations with Static Parameters"; `appendices/changes.tex`, "Overloading with static parameters" | `ProjectFortress/compiler_tests/XXXOverloadTwoGenericBare.test` | the overload-static-params-ways note, defect 3 | siblings: 413. The same message ends the paper's `ArrayList`/`List` set (`m[\P\](x: ArraySeq[\P\])`, `m[\Q extends Num\](y: Seq[\Q\])`, `m[\R extends Num\](z: ArraySeq[\R\])`, gated by `XXXOverloadExistentialMeet`), the POPL 2019 set of three over `ListI` bounded by `A`, by `B` and by both (`XXXGenericBoundsMeet`), and the compiled `f[\A, B\]` of `tests/XXXGenericOverload2.fss`. With both parameters named `T` code generation stops first, a row of its own. The checker accepts these sets. PLAN phase 5 (`reviews/overloading-judgement.md` §3.7). full text: history, row 537 |
+
+### Row 1601
+
+duplicate of R-757
+
+| 1601 | `fortress compile` of a source whose analyzed entry is up to date writes no jar where the program's jar is missing, and exits 0; the next `fortress run` prints 'Could not load P' | NEGATIVE-VERIFIED | implementation gap (codegen) | silent | none | the C6 mechanism probe of plan 42 | At 8d7128af67, through `old-fortress.sh` with a private caches folder: compile `C6Plain.fss` and `C6Ctx.fss` (`compile-ladder/plan-42/probes/c6-mechanism/`), delete `bytecode_cache/C6Ctx.jar` alone, compile `C6Ctx.fss` again: exit 0, no jar; `run C6Ctx` prints 'Could not load C6Ctx', 'Resource not found : C6Ctx.class'. The reuse is not read in the code. Workaround: delete the program's entries in every cache of the folder, or compile from a fresh copy of the caches. |
