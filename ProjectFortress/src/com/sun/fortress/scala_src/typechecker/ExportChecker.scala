@@ -437,8 +437,9 @@ object ExportChecker {
    * From the spec:
    * "Type aliases and dimension, unit, test and property declarations
    *  are satisfied only by declarations that are the same."
-   * Each declaration is compared with the uses of aliases in it expanded, the
-   * api's in the api, the component's in the component.
+   * Its footnote compares them "after ASCII conversion and scanning", so each
+   * declaration is compared as written, by its text: an alias that it names is
+   * not replaced by the type that the alias stands for.
    */
   def checkTypeAliases(componentName: APIName,
                        inComp: JavaList[TypeAlias],
@@ -506,7 +507,7 @@ object ExportChecker {
   }
 
   /* Returns true if two type aliases are the same: the same name, the same
-   * static parameters and the same type.
+   * static parameters and the same type, each as written.
    */
   private def equalTypeAliases(inAPI: TypeAlias, inComp: TypeAlias): Boolean =
     inAPI.getName.getText == inComp.getName.getText &&

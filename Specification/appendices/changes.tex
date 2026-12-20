@@ -6804,8 +6804,9 @@ sizes are numerals (\secref{revival-size-conditions}); the implementations
 apply a conditional extension where its condition fails (row~774), and
 compiled code checks no \KWD{where} clause but a type's size conditions,
 which the class loader decides where it makes an instance's class.
-A type alias declared in a \KWD{where} clause is undefined in both
-implementations (row~1537).
+A type alias declared in a \KWD{where} clause is in scope in its
+declaration, but for a trait's or object's static parameters and its
+\KWD{extends} and \KWD{excludes} clauses, in both implementations.
 An abstract function declaration works in a trait, not at the top level.
 The interpreter runs a function's contract; the code generator refuses a
 function with one (row~701), and both implementations drop the contract of a
