@@ -909,7 +909,9 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
      * parameters is read at the generic's instance at the tuple of the
      * other's parameter types, where one holds them, its parameter's type
      * being a type parameter that a tuple type may instantiate; where none
-     * does, the two domains do not meet.
+     * does, the two domains do not meet.  Two top-level functions without
+     * static parameters of different numbers of parameters are read across
+     * their lengths (acrossLengths).
      * The reading names the rule that refuses the pair, or says that the
      * pair is not read on its declared domains.
      */
@@ -920,6 +922,10 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
         if (o1 instanceof Overload.MethodOverload && o2 instanceof Overload.MethodOverload
             || DottedMethodApplication.isSymbolicInstance(f1) && DottedMethodApplication.isSymbolicInstance(f2)) {
             return methodPairValid(o1, o2, all);
+        }
+        if (topLevelFunction(o1) && topLevelFunction(o2) && !(f1 instanceof GenericFunctionOrMethod)
+            && !(f2 instanceof GenericFunctionOrMethod) && o1.getParams().size() != o2.getParams().size()) {
+            return acrossLengths(f1, f2, false);
         }
         if (ownGeneric(f1) && traitMethod(f2)) return traitMethodPairValid(o1, o2, all, false);
         if (ownGeneric(f2) && traitMethod(f1)) return traitMethodPairValid(o2, o1, all, true);
