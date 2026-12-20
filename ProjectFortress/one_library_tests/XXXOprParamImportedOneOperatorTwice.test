@@ -1,0 +1,4 @@
+# An instance of an imported trait that gives two operator parameters of one fixity the same operator is refused by the compiled checker.
+tests=XXXOprParamImportedOneOperatorTwice
+compile
+compile_err_contains=The opr parameters OPA and OPB of Q2 are both given OTIMES

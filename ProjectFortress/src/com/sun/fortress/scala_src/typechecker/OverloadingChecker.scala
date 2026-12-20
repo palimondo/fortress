@@ -775,10 +775,17 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
     }
 
     /* The methods that the trait or object ti declares or inherits, as gatherMethods reads them
-     * with ti's static parameters bound. */
+     * with ti's static parameters bound. ti is named as the unit's trait table finds it: by its
+     * own name where the unit declares it, else by its name qualified with the api that declares
+     * it, as an instance names an imported api's trait. */
     private def providedBy(ti: TraitIndex): List[(JavaFunctional, StaticTypeReplacer, TraitType)] = {
       val ta = typeAnalyzer.extend(toListFromImmutable(ti.staticParameters), None)
-      toSet(allMethods(STypesUtil.declToTraitType(ti.ast), ta).secondSet).toList
+      val own = STypesUtil.declToTraitType(ti.ast)
+      val tt = if (toOption(typeAnalyzer.traits.typeCons(own.getName)).exists(_ eq ti)) own
+               else toSet(globalEnv.apis.keySet).find(a => globalEnv.lookup(a).typeConses.get(own.getName) eq ti) match {
+                 case Some(api) => NF.makeTraitType(NF.makeId(api, own.getName), own.getArgs)
+                 case None => own }
+      toSet(allMethods(tt, ta).secondSet).toList
     }
 
     /* An operator method whose name is an opr parameter of its trait or object must satisfy the
