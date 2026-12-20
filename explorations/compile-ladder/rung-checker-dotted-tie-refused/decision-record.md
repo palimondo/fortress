@@ -33,7 +33,7 @@ with the callout `\revision{revival-dotted-specificity}{...}`, and the entry of 
 - Both implementations compare the pair as one tuple:
   - the compiled type checker: `CoercionOracle.moreSpecificDeclared` (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/CoercionOracle.scala:87-90`) calls `OverloadingOracle.lteq` (`ProjectFortress/src/com/sun/fortress/scala_src/overloading/OverloadingOracle.scala:68-72`), which compares `makeDomainWithSelfFromArrow` (`ProjectFortress/src/com/sun/fortress/scala_src/types/TypeSchemaAnalyzer.scala:55-59`), the receiver first in one tuple with the domain;
   - walk at a call: `OverloadedFunction.java:3203-3216`, two plain dotted methods compared by `Coercions.moreSpecific` over `Overload.MethodOverload.withReceiver` (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Overload.java:50-52`), the receiver prepended.
-- A run that shows it, on this rung's build (`850ad7ce2a`): `tmp/.../probe/DottedSameReceiver.fss`, `trait T` with `m(x: ZZ32): String = "ZZ32"` and `m(x: Object): String = "Object"`, `object O extends T`, `println(O.m(n))` and `println(O.m("s"))` for `n: ZZ32 = 3`:
+- A run that shows it, on this rung's build (`850ad7ce2a`), of a program written for this check, `DottedSameReceiver.fss`, with `trait T` declaring `m(x: ZZ32): String = "ZZ32"` and `m(x: Object): String = "Object"`, `object O extends T`, and `println(O.m(n))` and `println(O.m("s"))` for `n: ZZ32 = 3` in `run()` (its whole text in `REPORT.md`, section 6):
 
       $ bin/fortress DottedSameReceiver.fss
       ZZ32
