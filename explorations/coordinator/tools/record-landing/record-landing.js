@@ -1,6 +1,6 @@
 export const meta = {
   name: 'record-landing',
-  description: 'The record brought in line with a landed batch, in a worktree of its own: the evidence script and an Opus sort by home and weight; the entries and routing writers as two headless Opus streams with the mechanical checks; a checker and a cold read; one fix round; a judge who applies or holds each change once, makes two commits on the branch and writes diff.md; then, past the judge\'s checks, the commits landed on main and pushed, the worktree and branch removed, and, in the same run, the orientation update run as a child workflow on the entries the landing changed; then the skill writer installs what the orientation judge accepts and brings fortress-repo in line with the landing, a cold read of its commits, the writer\'s fixes, the page of fortress-repo\'s changes, and the pushes; then the revival page\'s update script, its commit and push, and the page republished by its URL, ending in one line for the coordinator\'s chat message. A replay (args.at) stops after the judge; args.late runs the stages from the orientation update on alone, for a landing that already landed',
+  description: 'Record landing: the record, the skills and the pages brought in line with a landed batch',
   phases: [
     { title: 'Sort', detail: 'prepare.sh makes the worktree and the evidence; the sorter writes owed.md, one line per change', model: 'opus' },
     { title: 'Write', detail: 'a Sonnet driver starts the entries and routing writers, two headless Opus streams, then checks.sh 1', model: 'sonnet' },
