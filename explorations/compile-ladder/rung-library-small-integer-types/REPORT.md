@@ -377,6 +377,13 @@ words that make it true:
 - basic-integers.tex:65-71, "Each of the five methods is declared on every integer type to which it applies": stays
   true only as the brief reads it, the low-bits names not applying to the four until item 677 is answered; the
   sentence should say so.
+- basic-integers.tex:78-80, "The operators LSHIFT and RSHIFT shift the bits of an integer of any of the five types
+  by a count of any integer type" → "any of the nine types" (added by the skeptic: the four declare both shifts,
+  ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi:251-254).
+- Specification/appendices/future.tex:270-272, "a Vector where the argument is one of the eight number types ZZ32,
+  ZZ64, NN32, NN64, ZZ, QQ, RR32 and RR64, and a plain array where it is any other type": stays true of array1, which
+  gives the four a plain array (decision 10), but the number types are twelve → "one of the eight number types
+  ZZ32, …, RR64 (not ZZ8, ZZ16, NN8 or NN16)" (added by the skeptic).
 - Specification/basic-lib/numbers.tex:27-29, "the integer types Z, Z64, Z32, N64, and N32" → with Z16, Z8, N16 and N8.
 - numbers.tex:41, "QQ coerces from Z, Z64, Z32, N64, and N32" → with the four.
 - numbers.tex:47, "Each of the five integer types coerces from NaturalNumeral too." → "nine".

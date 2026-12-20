@@ -38,6 +38,12 @@
 6. **No helper that a binding of the four types names answered wrongly at a bound**: none was fixed (P-38's case did
    not arise).
 
+7. **(The skeptic's.) Compiled against the one library, an integer numeral left of an integer operator is converted
+   into the right operand's type, which cannot hold it** (NEW-I-2, a defect of the base): `5000000000 + u` for `u: NN32`
+   prints the `NN32` 705032904 at 47ec9dd496, where walk prints the `ZZ64` 5000000200; with the four types the
+   numeral's value passes into the type's helper, which raises, `300 + c` for `c: NN8` raising `IntegerOverflow` where
+   walk gives the `ZZ32` 500. The numeral on the right runs the wider type's operator on both paths.
+
 ## For FACTS
 
 **The 8- and 16-bit integer types `ZZ8`, `ZZ16`, `NN8` and `NN16` are FortressBuiltin's value objects, declared as
@@ -57,6 +63,11 @@ prelude declares none. Test: `tests/SmallIntegerTypes.fss`. Detail:
   `ledger.py check --rows` but for its number:
 
 | NEW-I-1 | the 8- and 16-bit integer types `ZZ8`, `ZZ16`, `NN8` and `NN16` declare no implicit coercion into `RR32` or `RR64`, though every value of each is exact in both, as the curator's rule makes an exact conversion implicit | CONTESTED | design limit (library) | `basic/conversions-coercions.tex`, "Principles of Coercion" | ProjectFortress/tests/SmallIntegerTypes.fss | climb batch 42 rung I | siblings: 575. With the eight edges a `ZZ8` or `ZZ16` with an `NN16` reaches `ZZ32` and `RR32`, neither coercing into the other: each operator both declare is 'Ambiguous coercion', and a generic call takes its bound, against the same rule's promotion to the narrowest common type. The team's sources do not settle it (`explorations/reviews/small-types-float-coercions-2026-12-19.md`); the overloading rules of a component's declarations (`basic/components/source-code.tex`, "Import Statements") do not, since the edges refuse calls, not declarations. Waits with R-575 on review-queue items 21 and 281; `dMax.asRR64` in the test writes the conversion. |
+
+- **NEW-I-2** (the skeptic's), in the section of R-1449 ("7. Numerals, floats and comparisons"), a defect of the
+  base that the four types reach, checked by `ledger.py check --rows` but for its number:
+
+| NEW-I-2 | compiled against the one library, an integer numeral left of an integer operator is converted into the right operand's type, which cannot hold it: `5000000000 + u`, `u: NN32`, gives the `NN32` 705032904 and `300 + c`, `c: NN8`, raises `IntegerOverflow`; walk: the `ZZ64` 5000000200, the `ZZ32` 500 | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/expressions/literals.tex`, "Literals" | none | climb batch 42 rung I's skeptic | siblings: 1449. On the right of the operator the numeral runs the wider type's operator on both paths: `u + 5000000000` gives the `ZZ64` 5000000200. At 47ec9dd496, `FORTRESS_LIBRARY=one`, compiled `100000000000000000000 + w` for `w: NN64` 1000 prints the `NN64` 7766279631452242920, walk the `ZZ` 100000000000000001000. With rung I's types the numeral's value passes the type's range into its helper, which raises: `100000 - d` for `d: NN16` 1000 raises where walk gives the `ZZ32` 99000. A numeral converts exactly or is refused, and the numeral on the right shows the reading both paths share. Not traced. |
 
 No other row changes.
 
@@ -86,6 +97,13 @@ Each quoted, then the words that make it true; none edited here.
   through `countNN32` and `exponentNN32` (SmallIntegerTypes: `aOne LSHIFT cTwo`, `zTwo^cTwo`).
 - F-331, "On `ZZ32`, `ZZ64`, `NN32`, `NN64` and `ZZ`, the getters … Of the 25, 5 are identities, 7 equal the
   coercions" → nine types and nine getters: "Of the 81, 9 are identities, 26 equal the coercions and 46 can raise".
+- F-308, "A `builtinPrimitive` binding over `NN32`, `NN64` or `Char` whose helper takes or answers a Java `int` or
+  `long` compiles on the compiled path through the six transfer helpers." → "over `NN32`, `NN64`, `Char`, `ZZ8`,
+  `ZZ16`, `NN8` or `NN16` … through the fourteen transfer helpers" (BuiltinPrimitiveRewriter.java:176-206; added by
+  the skeptic).
+- F-340, "On the compiled path a folded constant at a typed place of `ZZ32`, `ZZ64`, `NN32`, `NN64`, `ZZ`, `RR64` or
+  `RR32` is that type's constant." → with `ZZ8`, `ZZ16`, `NN8` and `NN16` (CoercionDesugarer.scala:39-46; added by
+  the skeptic).
 - F-472, "Walk binds the seven number types' names" → "the eleven" (BuildEnvironments.java:594;
   `tests/NumberTypeAsValueSmallRefusedWalk.fss`).
 - F-168, "The eight number types are siblings under `Number`", of the specification's chapters: true of the chapters,
