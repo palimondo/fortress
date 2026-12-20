@@ -7429,6 +7429,13 @@ It does not decide the condition at a reference with written static
 arguments that is passed as a value, as \EXP{\VAR{app}(g\llbracket{}1\rrbracket)},
 which compiles and runs where the interpreter refuses the reference
 (row~1586 of the revival's gap ledger).
+It does not hold an object's size condition as stated inside the object's
+own coercions, as it does inside its methods (row~1584), and it decides an
+object's condition at a constructor call whose static arguments it infers,
+where the paragraph leaves that condition to the instance (row~1585).
+On the compiled path a call among overloads runs a declaration whose size
+condition is false at the call's static arguments, where the type checker
+types the call by another declaration (row~1587).
 The interpreter, which checks no static types, decides each condition at
 each instance where the program makes it, and refuses there a call, a
 coercion or a type whose condition is false; where it makes an object, it
