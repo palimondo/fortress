@@ -1,0 +1,18 @@
+(* A trait's method of no parameters below a comprising trait's method whose one parameter has the type () is the more specific by its receiver, so the set is valid and the call runs it (basic/overloading.tex, section "Applicability to Dotted Method Calls"; advanced/overloading.tex, section "Subtype Rule"). *)
+component NullaryBelowUnitParameterCompiled
+export Executable
+
+trait Top comprises { O }
+  m(x: ()): Any = "Top"
+end
+trait Mid extends Top comprises { O }
+  m(): String = "Mid"
+end
+object O extends Mid end
+
+run(): () = do
+    assert(O.m(), "Mid", "the lower trait's m() runs")
+    println("PASS")
+  end
+
+end

@@ -264,7 +264,8 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                                     : (ArrowType,Option[Int],Option[JavaFunctional]) = m match {
       case (a, sp, f) =>
         val dom = a.getDomain match {
-          case _ if d._1.parameters.isEmpty => receiverOf(d)
+          // no parameters, or one of type () (tupleParamSpread): the receiver alone
+          case t if !t.isInstanceOf[TupleType] => receiverOf(d)
           case STupleType(info, _ :: rest, varargs, keywords) => STupleType(info, receiverOf(d) :: rest, varargs, keywords)
           case t => t
         }
