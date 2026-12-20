@@ -450,14 +450,14 @@ public abstract class VarCodeGen {
 
         if (route == CellRoute.ASK) {
             mv.visitMethodInsn(Opcodes.INVOKESTATIC,
-                               "com/sun/fortress/runtimeSystem/BaseTask",
+                               NamingCzar.fortressBaseTask,
                                "inATransaction",
                                "()Z");
             mv.visitJumpInsn(Opcodes.IFEQ, inCell);
         }
         if (route != CellRoute.CELL) {
             mv.visitMethodInsn(Opcodes.INVOKESTATIC,
-                               "com/sun/fortress/runtimeSystem/BaseTask",
+                               NamingCzar.fortressBaseTask,
                                "getCurrentTransaction",
                                "()Lcom/sun/fortress/runtimeSystem/Transaction;");
             if (access.takesValue) mv.visitInsn(Opcodes.SWAP);
