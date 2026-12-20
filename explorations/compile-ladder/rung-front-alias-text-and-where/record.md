@@ -1,0 +1,61 @@
+# Rung A2 of climb batch 42c (`rung-front-alias-text-and-where`): record
+
+The record lines that the gather folds, from `REPORT.md` beside this file. Branch `wip/rung-front-alias-text-and-where`, on the base 47ec9dd496; the code is commits 69aafc4efa (R-1536), cb15a734f2 (R-1537) and b800a0070b (the arm), the tests 559f07055a.
+
+## Findings
+
+1. **An exported type alias is compared with the component's as written, by its text, on both paths.** The expander keeps an alias declaration as written (`TypeAliasExpander.forTypeAlias`, `ProjectFortress/src/com/sun/fortress/compiler/TypeAliasExpander.java:112`), so an api keeps its alias declarations as written, and `ExportChecker.equalTypeAliases` (`scala_src/typechecker/ExportChecker.scala:512`) compares the name, the static parameters and the type as written, the names as the disambiguator resolved them. A component's `type Spelled = Inner`, with its own `type Inner = ZZ32`, no longer satisfies an api's `type Spelled = ZZ32`: 'Unmatched declarations: {... (type Spelled = ZZ32 at .../ExportTypeAliasDiffers.fsi:7:1-20, due to a different declaration of the type alias)}'. Holds from 69aafc4efa. Evidence: `ProjectFortress/tests/ExportTypeAliasDiffers.fss` with its `.test` and `test_library/ExportTypeAliasDiffers.fsi`, red on the base under walk ('Refused at load, but did not satisfy load_exception_matches') and compiled on the one library ('refused at compile, not as its .test names'), green after on both. Meaning: R-1536 closes; the specification's footnote ("compared after ASCII conversion and scanning", `Specification/basic/components/source-code.tex:325`) is built.
+2. **The checker checks an api's alias declaration through the expander.** An api's alias as written can name another alias, which the checker's well-formedness check, the team's case for an alias, read as 'Unbound type: TypeAliasApi.Figure' (a run of the expander change alone on `tests/TypeAliasImported.fss`); its case now checks the declaration that `TypeAliasExpander.expanded` gives (`scala_src/typechecker/TypeWellFormedChecker.scala:276`). Evidence: `tests/TypeAliasImported` compiled on the one library, PASS at step 7's driver. Meaning: no type that names an alias reaches the checker's types.
+3. **A type alias declared in a where clause is bound and expanded on both paths.** The disambiguator binds it through `compiler/disambiguator/LocalTypeAliasEnv.java` (`TypeDisambiguator.extendWhereAliases`, `TypeDisambiguator.java:85`): in a function's or method's whole declaration, and in a trait's or object's but for its static parameters, its extends clause and its excludes clause, where the clause's type variables are not in scope either; the expander expands it in the same scope and drops it from the clause (`TypeAliasExpander.java:149-227`). `same[\T\](x: U): U where { type U = T }`, an object's `where { type K = T }` at a value parameter, its method's `where { type G = K }` and a trait's `where { type L = T }` all run under walk and compiled. A recursive where alias is refused, 'Recursive type alias: U'; a trait's where alias named in its own extends clause is undefined, 'H is undefined.' (probes, `REPORT.md`, "Programs run old against new"). Holds from cb15a734f2. Evidence: `ProjectFortress/tests/TypeAliasExpansion.fss`, red on the base on both paths ('U is undefined.', 'File TypeAliasExpansion.fss has 7 errors.'), green after ('OK (1 test)'; step 7's driver, PASS under the one library). Meaning: R-1537 closes.
+4. **The checker has no alias arm.** `TypeAnalyzer.normalize`'s `walkTraitTypeInner` is `super.walk(t)` (`scala_src/types/TypeAnalyzer.scala:713`), from b800a0070b. A copy whose arm printed each visit met none over the alias programs, an api whose aliases name aliases at a bound, a static argument, a tuple and an arrow, its importer, the where-clause probes and the interpreter's library as the count stage checks it ('ARM-REACHED 0'; `REPORT.md`, "The alias arm"). An instrumented run, not a test: no program can observe the deletion.
+5. **An exported alias of an array type is refused though the component declares it the same** (row NEW-A2-1): the comparison's `equalTypes` has no case for an array type. On the base too.
+6. **The checker's time is unchanged by the rung**: the count stage 'real 1m46.215s' on the base build and 'real 1m55.509s' on b800a0070b, under a load of about 4 from other agents, the tables and the `run.txt` files equal; the distance stage `#total 0`, 'DISTANCE SAME   0' against climb batch 42b's gate.
+
+## FACTS
+
+- F-549, "Type aliases expand once, in the pre-type-checking desugaring ...", is made false in three places; the words that make it true:
+  - "a component's alias declarations are dropped there and an api's kept, expanded, which its importers bind and expand" becomes "a component's alias declarations are dropped there and an api's kept as written, which its importers bind and expand, and which the checker's well-formedness check reads through the expander (`TypeAliasExpander.expanded`)";
+  - "Limits: an alias in a `where` clause is refused as undefined (R-1537);" becomes "An alias declared in a `where` clause of a trait, object, function or method is bound by the disambiguator (`LocalTypeAliasEnv`) in its declaration but for a trait's or object's static parameters, extends and excludes clauses, expanded there and dropped from the clause. Limits:" (`tests/TypeAliasExpansion`);
+  - "the checker's normalisation keeps one arm for an alias, `walkTraitTypeInner`'s (`scala_src/types/TypeAnalyzer.scala:714-719`), which no run shows reached" becomes "the checker has no alias arm; its normalisation reads a trait type that named an alias as a trait".
+- F-550, "A component that exports an api declares each of the api's type aliases again, the same, ...": its limit "the two declarations are compared with their aliases expanded, where the specification compares their text, so a component's `type A = B` with `type B = ZZ32` satisfies an api's `type A = ZZ32` (R-1536)" becomes "the two declarations are compared as written, by their text, the names as the disambiguator resolved them, so a component's `type A = B` with `type B = ZZ32` does not satisfy an api's `type A = ZZ32` (`tests/ExportTypeAliasDiffers`); an alias of an array type is refused though declared the same (row NEW-A2-1)".
+- The entry this rung earns, if the gather keeps it apart from F-549: **A type alias of a `where` clause is in scope where the clause's type variables are: a function's or method's whole declaration, and a trait's or object's but for its static parameters, its extends clause and its excludes clause.** Source: `TypeDisambiguator.java:85-189`, `TypeAliasExpander.java:149-227`. The choice a later worker would get wrong: naming such an alias in an extends clause, where it is undefined, 'H is undefined.', so that no where-clause variable enters an extends clause through an alias. Test: `tests/TypeAliasExpansion` (the scope inside); the extends clause by a probe only. Detail: `REPORT.md`, "What changed and why", decision 3.
+
+## Ledger
+
+### R-1536 and R-1537: closed by the gather
+
+- R-1536: fixed by 69aafc4efa (`ledger.py close 1536 --commit <the landed hash of 69aafc4efa> --test ExportTypeAliasDiffers`).
+- R-1537: fixed by cb15a734f2 (`ledger.py close 1537 --commit <the landed hash of cb15a734f2> --test TypeAliasExpansion`).
+
+### NEW-A2-1 (new row, section 2. Types: generics, static parameters, inference and coercion)
+
+| NEW-A2-1 | both paths refuse an exported type alias of an array type that the component declares the same, 'due to a different declaration of the type alias': `type V3 = RR64[3]` in an api and in its component, with nothing else in either | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/components/source-code.tex`, "Export Statements" | none | climb batch 42 rung A2 | siblings: 1536. `ExportChecker.equalTypeAliases` compares the two declarations as written through `equalTypes`, which has no case for an `ArrayType` or a `MatrixType` and answers false (`scala_src/typechecker/ExportChecker.scala:543-578` at b800a0070b); its comment calls them removed after type checking, and the alias check runs before it. Program: api `ArrayAliasApi` with `type V3 = RR64[3]`, component `ArrayAlias` exporting it and `Executable` with the same line: walk 'Unmatched declarations: {(type V3 = ArrayType at ...', rc 255, on the base build too; compiled, one library, the same, the api's printed `Array1[\RR64,0,3\]`. |
+
+`ledger.py find --open` on 'alias', on 'export' with 'array', and on 'equalTypes' prints no row that holds the case or its cause.
+
+### Lint
+
+    python3 explorations/coordinator/tools/ledger.py check --rows tmp/rung-front-alias-text-and-where/rows.txt
+    row ? (line 1): number: the # cell is not a number: NEW-A2-1
+    ledger.py check: tmp/rung-front-alias-text-and-where/rows.txt, 1 rows, 1 fail the template; rows (or places) failing each rule: number 1
+
+## For the landing: sentences made false, with the words that make them true
+
+- FACTS F-549 and F-550: above, "FACTS".
+- The skill, `references/library.md:60`: "They compare its name, static parameters and expanded type." True after: "They compare its name, static parameters and type as written, by their text: an alias that names another alias does not satisfy one that names the type the other stands for."
+- The specification: four sentences, each saying that a where clause's alias is not built (`Specification/basic/types-vals-vars.tex:18`, `Specification/basic/declarations.tex:17-20`, `Specification/fortress/preamble.tex:106`, `Specification/appendices/changes.tex:6807-6808`, the last naming row 1537); their words after are in `REPORT.md`, "Sentences of the specification made false".
+
+## Handover line
+
+Climb batch 42c, rung A2 (type aliases, second rung): an exported alias compared with the component's by its text (R-1536), an api's alias declarations kept as written and checked through the expander; a where clause's alias bound by the disambiguator and expanded in its declaration (R-1537); the checker's alias arm, which no program reaches, deleted; an exported alias of an array type refused though the same, filed as a row.
+
+## Revival change
+
+### The change
+
+1. **A type alias of a `where` clause.** The team's disambiguator binds no alias of a where clause, so both paths refused one where its declaration used it, 'U is undefined.' (`ProjectFortress/src/com/sun/fortress/compiler/disambiguator/TypeDisambiguator.java`, `forFnDecl` extending the scope with the static parameters alone, at `a874948ac`); the specification allows one in the where clause of a trait, object, top-level function or method declaration (`Specification/basic/declarations.tex:237`) and states no scope for it. The tree binds it in a function's or method's whole declaration, and in a trait's or object's but for its static parameters, its extends clause and its excludes clause, and expands it there before the checker (`tests/TypeAliasExpansion`); named in its own trait's extends clause it is undefined. The reason: a where clause's type variables have that scope in the tree (`TypeDisambiguator.java:101-104`), and a where-clause variable may not appear as a static argument in an extends clause (`Specification/basic/traits.tex:182`), which an alias of such a variable would bring in.
+2. **An exported alias compared by its text.** The team's compiled export check did not check type aliases (its header listed them among the declarations it leaves, `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala` at `a874948ac`), and its walk compares nothing of an api. The tree compares, on both paths, an api's alias with the component's as written, so an alias that names another alias does not satisfy one that names the type the other stands for (`tests/ExportTypeAliasDiffers`). The reason: the specification's footnote, "The declarations are compared after ASCII conversion and scanning" (`Specification/basic/components/source-code.tex:325`).
+
+### Provenance
+
+Rows R-1536 and R-1537, left by climb batch 42's rung A; forks X21 (the text, settled by the specification) and X24 (the where-clause alias, built as the Working Draft has it, P-197); climb batch 42c, rung A2; the scope of the where alias is the rung's reading (`REPORT.md`, decision 3).
