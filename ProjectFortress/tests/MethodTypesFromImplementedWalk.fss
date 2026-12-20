@@ -1,4 +1,4 @@
-(* A method that leaves out its parameter types takes them from the abstract method that it implements, in an object and in a generic object. *)
+(* A method that leaves out its parameter types takes them from the abstract method that it implements, in an object, in a generic object, and in a generic object beside another method of its name. *)
 component MethodTypesFromImplementedWalk
 export Executable
 
@@ -20,11 +20,28 @@ object Cell[\T\](v: T) extends Stack[\T\]
   top() = v
 end
 
+trait Readable end
+trait Writable excludes { Readable } end
+object Page extends Readable end
+object Pen extends Writable end
+
+trait Tagged
+  abstract tag(x: Readable): ZZ32
+end
+
+object Holder[\T extends Writable\](v: T) extends Tagged
+  tag(x): ZZ32 = 1
+  tag(y: T): String = "written"
+end
+
 run(): () = do
   s: Shape = Square(3)
   assert(s.scaled(2, "side"), "side: 6", "the object's method runs at the types of the declaration that it implements")
   c: Stack[\ZZ32\] = Cell[\ZZ32\](1)
   assert(c.pushed(5).top(), 5, "the generic object's method runs at the types of the declaration that it implements")
+  h = Holder[\Pen\](Pen)
+  assert(h.tag(Page), 1, "the generic object's method beside another of its name runs at the type of the declaration that it implements")
+  assert(h.tag(Pen), "written", "the generic object's other method of the name runs at its own type")
 end
 
 end
