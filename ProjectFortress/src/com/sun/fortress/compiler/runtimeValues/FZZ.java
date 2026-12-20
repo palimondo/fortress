@@ -42,8 +42,9 @@ public abstract class FZZ extends FValue {
     /*
      * A numeral coercion's number, which this ZZ holds where the coercion's method runs,
      * converted where its body uses it into a bounded number type (literals.tex,
-     * "Literals"): exactly into ZZ32, ZZ64, NN32 or NN64, raising IntegerOverflow where it
-     * does not fit, and rounded once into RR64 or RR32.  The checker refuses statically a
+     * "Literals"): exactly into ZZ32, ZZ64, NN32 or NN64, and by the checked conversion of
+     * its type's helper into ZZ8, ZZ16, NN8 or NN16, raising IntegerOverflow where it does
+     * not fit, and rounded once into RR64 or RR32.  The checker refuses statically a
      * number that does not fit its place, where the coercion is declared in the numeral's
      * component; the code generator calls these where the checker typed the number so.
      */
@@ -63,14 +64,10 @@ public abstract class FZZ extends FValue {
         if (val.signum() < 0 || val.bitLength() > 64) throw Utility.makeFortressException("IntegerOverflow");
         return val.longValue();
     }
-    public int numberAsZZ8() { return numberAsInt(-128, 127); }
-    public int numberAsZZ16() { return numberAsInt(-32768, 32767); }
-    public int numberAsNN8() { return numberAsInt(0, 255); }
-    public int numberAsNN16() { return numberAsInt(0, 65535); }
-    private int numberAsInt(int lo, int hi) {
-        if (val.bitLength() > 31 || val.intValue() < lo || val.intValue() > hi) throw Utility.makeFortressException("IntegerOverflow");
-        return val.intValue();
-    }
+    public int numberAsZZ8() { return com.sun.fortress.nativeHelpers.simpleByteArith.byteFromBigInteger(val); }
+    public int numberAsZZ16() { return com.sun.fortress.nativeHelpers.simpleShortArith.shortFromBigInteger(val); }
+    public int numberAsNN8() { return com.sun.fortress.nativeHelpers.simpleUnsignedByteArith.unsignedByteFromBigInteger(val); }
+    public int numberAsNN16() { return com.sun.fortress.nativeHelpers.simpleUnsignedShortArith.unsignedShortFromBigInteger(val); }
     public double numberAsRR64() {
         double d = com.sun.fortress.nativeHelpers.simpleDoubleArith.numeralToDouble(val.abs(), 10, 0);
         return val.signum() < 0 ? -d : d;
