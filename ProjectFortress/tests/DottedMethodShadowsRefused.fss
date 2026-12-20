@@ -1,7 +1,7 @@
 component DottedMethodShadowsRefused
 export Executable
 
-(* Inside a trait, its dotted method shadows a top-level function and another type's functional method of its name, so a call there that only the shadowed declaration takes is refused (basic/declarations.tex, section "Reach and Scope of Declarations"; advanced/overloading.tex, section "Principles of Overloading"). *)
+(* Inside a trait or object, its dotted method shadows a top-level function and another type's functional method of its name, so a call there that only the shadowed declaration takes is refused (basic/declarations.tex, section "Reach and Scope of Declarations"; advanced/overloading.tex, section "Principles of Overloading"). *)
 
 m(x: ZZ32): String = "top-level m(x: ZZ32)"
 
@@ -25,12 +25,20 @@ end
 
 object Q extends S end
 
+p(x: ZZ32, y: ZZ32): ZZ32 = x + y
+
+object R
+  p(x: ZZ32): ZZ32 = p(x, x)
+end
+
 shadowed: String = O.inner(3)
 shadowedFunctional: String = Q.inner(P)
+shadowedInObject: ZZ32 = R.p(1)
 
 run(): () = do
     println(shadowed)
     println(shadowedFunctional)
+    println(shadowedInObject)
   end
 
 end
