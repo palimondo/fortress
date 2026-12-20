@@ -10131,10 +10131,10 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * makes its value), so that the class loader is asked only for an instance that the table
      * lacks, as a dispatch method's generic arm keeps its instances in the component's table
      * (OverloadSet) and a generic method's finder in its own (generateGenericMethodClosureFinder).
-     * The key, a sum of the static arguments' serial numbers (RTHelpers.loadClosureClass),
-     * finds a chain of the callee's instances, each kept with the serial numbers that it was
-     * made for, which a hit compares.  In an interface, which holds no such method, a fresh
-     * table each time.
+     * The key, a sum of the static arguments' serial numbers, each times a constant of its
+     * position (RTHelpers.loadClosureClass), finds a chain of the callee's instances, each
+     * kept with the serial numbers that it was made for, which a hit compares.  In an
+     * interface, which holds no such method, a fresh table each time.
      */
     private void openedSizeTable() {
         String owner = cw.className();
