@@ -192,6 +192,7 @@ tests/NativeHelperFamilyZZ32Walk.fss	one
 tests/NativeHelperFloatCarriedWalk.fss	one
 tests/NativeHelperFloatMixedWalk.fss	one
 tests/NativeHelperRationalArgumentWalk.fss	one
+tests/NativeHelperStringRopeWalk.fss	one
 tests/NativeStringsReadyAtLoadWalk.fss	one
 tests/NestedTryInnerCatchWalk.fss	one
 tests/NoDuplicatesShapesRefused.fss	one
@@ -288,6 +289,7 @@ tests/SubscriptedExpr.fss	one
 tests/SuperscriptAfterDottedAccess.fss	one
 tests/SuperscriptAfterParenthesisedCall.fss	one
 tests/SyntaxCheckRefusalAtLoad.fss	one
+tests/SystemArgsWalk.fss	one
 tests/TestCompiledEnvironments.fss	one
 tests/TestCompiledNestedImports.fss	one
 tests/TestModifierWalk.fss	one
