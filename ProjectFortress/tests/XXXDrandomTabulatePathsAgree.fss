@@ -1,0 +1,21 @@
+(* Tabulates of 4,192 and 1,000 pedigree draws, each range split at the default grain of 16, draw under walk the values that the compiled path draws. *)
+component XXXDrandomTabulatePathsAgree
+export Executable
+
+drawn(): (RR64, RR64, RR64, ZZ32, ZZ32) = do
+    a = array[\RR64\](4192).tabulate(fn (i: ZZ32): RR64 => drandom(1.0))
+    b = immutableArray[\ZZ32\](1000).tabulate(fn (i: ZZ32): ZZ32 => drandomZZ32(1000000))
+    sum: RR64 := 0.0
+    isum: ZZ32 := 0
+    for i <- seq(0#4192) do sum := sum + a[i] end
+    for i <- seq(0#1000) do isum += b[i] end
+    (sum, a[0], a[4191], isum, b[999])
+  end
+
+run(): () = do
+    (sum, first, last, isum, ilast) = drawn()
+    compiledDraws = (sum = 2090.7165679717327) AND (first = 0.6916539977443257) AND (last = 0.9724296418849325) AND (isum = 512272274) AND (ilast = 443164)
+    assert(compiledDraws, "the draws equal the compiled path's, where review-queue item 660's default (a) keeps each path on its own tree of tasks: sum " sum ", first " first ", last " last ", integer sum " isum ", last integer " ilast)
+end
+
+end
