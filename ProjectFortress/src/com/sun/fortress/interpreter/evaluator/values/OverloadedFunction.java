@@ -2437,8 +2437,11 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
      * its types.  Each position of d1 is the types whose intersection it
      * holds, one type unless o1 is an own generic.  An empty overlap needs no
      * declaration: it is empty where it is at some position, whether or not
-     * the search settles at the others.  A search that does not settle
-     * refuses.
+     * the search settles at the others.  The search does not settle at a
+     * position whose types are instances of one generic type, one of them
+     * over a static parameter, whose static arguments may be equal
+     * (instancesMayCoincide), as Box[\T\] and Box[\ZZ32\] are.  A search
+     * that does not settle refuses.
      */
     static private boolean overlapCoveredBy(Overload o1, List<List<FType>> d1, Overload o2, List<FType> d2,
                                             Collection<Overload> all) {
@@ -2449,7 +2452,9 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
         for (int k = 0; k < n; k++) {
             List<FType> both = new ArrayList<FType>(d1.get(k));
             both.add(d2.get(k));
-            List<Set<FType>> pk = intersectionPieces(both, new HashSet<List<FType>>(), steps);
+            boolean coincide = false;
+            for (FType t : d1.get(k)) coincide |= instancesMayCoincide(t, d2.get(k));
+            List<Set<FType>> pk = coincide ? null : intersectionPieces(both, new HashSet<List<FType>>(), steps);
             if (pk != null && pk.isEmpty()) return true;
             unsettled |= pk == null;
             parts.add(pk);
