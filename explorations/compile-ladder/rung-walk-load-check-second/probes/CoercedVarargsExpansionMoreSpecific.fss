@@ -1,0 +1,15 @@
+component CoercedVarargsExpansionMoreSpecific
+export Executable
+
+(* Called with two ZZ32 values, f(xs: ZZ64...) and f(a: ZZ64, b: Any) both apply only by coercion, and the varargs one's expansion (ZZ64, ZZ64) is more specific than (ZZ64, Any), so it runs (conversions-coercions.tex, section "Coercion Resolution"; overloading.tex, section "Applicability for Functionals with Varargs and Keyword Parameters"). *)
+
+f(xs: ZZ64...): String = "varargs"
+f(a: ZZ64, b: Any): String = "pair"
+
+run(): () = do
+    x: ZZ32 = 3
+    y: ZZ32 = 4
+    println(f(x, y))
+  end
+
+end
