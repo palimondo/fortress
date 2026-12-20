@@ -16,6 +16,7 @@ import edu.rice.cs.plt.tuple.Option;
 import edu.rice.cs.plt.tuple.OptionVisitor;
 
 import com.sun.fortress.nodes.*;
+import com.sun.fortress.runtimeSystem.Naming;
 import com.sun.fortress.useful.*;
 
 public class ErrorMsgMaker extends NodeAbstractVisitor<String> {
@@ -227,8 +228,11 @@ public class ErrorMsgMaker extends NodeAbstractVisitor<String> {
             return NodeUtil.nameString(node.getVarId());
     }
 
+    /** A size's operation, by the one display of a size (Naming.showSizeOp). */
     public String forIntBinaryOp(IntBinaryOp node) {
-        return node.getLeft().accept(this) + node.getOp().accept(this) + node.getRight().accept(this);
+        return Naming.showSizeOp(node.getOp().getText(),
+                                 node.getLeft().accept(this), node.getLeft() instanceof IntBinaryOp,
+                                 node.getRight().accept(this), node.getRight() instanceof IntBinaryOp);
     }
 
     public String forFieldRef(FieldRef node) {
