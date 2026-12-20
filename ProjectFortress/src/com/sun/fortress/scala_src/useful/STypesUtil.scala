@@ -2355,11 +2355,12 @@ object STypesUtil {
   def keepsOut(o: ProvidedMember, p: ProvidedMember): Boolean =
     o.name == p.name && o.self == p.self && sameParameters(o, p)
 
-  /* The getters, setters, dotted methods and functional methods that the types ws provide,
-   * each as a ProvidedMember: a trait's own, and those that its supertraits provide, at the
-   * instance that its extends clause names, less each that an own one keeps from being
-   * inherited (keepsOut; traits.tex, "Method Declarations", "inherits"). */
-  def exprProvidedMembers(ws: Iterable[TraitTypeWhere], env: NameEnv): Set[ProvidedMember] = {
+  /* The getters, setters, dotted methods and functional methods that each of the types ws
+   * provides, in their order, each as a ProvidedMember: a trait's own, and those that its
+   * supertraits provide, at the instance that its extends clause names, less each that an
+   * own one keeps from being inherited (keepsOut; traits.tex, "Method Declarations",
+   * "inherits"). */
+  def exprProvidedMembers(ws: Iterable[TraitTypeWhere], env: NameEnv): List[Set[ProvidedMember]] = {
     val memo = new java.util.IdentityHashMap[TraitIndex, Set[ProvidedMember]]()
     def ofType(b: BaseType, visiting: Set[AnyRef]): Set[ProvidedMember] = b match {
       case t@STraitType(_, id, args, _) => env.typeConsIndex(id) match {
@@ -2403,7 +2404,7 @@ object STypesUtil {
         memo.put(t, provided)
         provided
       }
-    ws.toList.flatMap(w => ofType(w.getBaseType, Set())).toSet
+    ws.toList.map(w => ofType(w.getBaseType, Set()))
   }
   
   def oldInheritedMethods(ws: Iterable[TraitTypeWhere])(implicit ta: TypeAnalyzer): Map[IdOrOpOrAnonymousName, FnAndSArgs] = {
