@@ -1,4 +1,4 @@
-(* An overloaded function's tuple-typed parameter, and an assignment to a tuple-typed field, convert the tuple element by element (conversions-coercions.tex, sections "Principles of Coercion" and "Coercions for Tuple and Arrow Types"). *)
+(* An overloaded function's tuple-typed parameter, and an assignment to a tuple-typed field, convert the tuple element by element, and a declaration of one tuple parameter is compared element by element with another where both apply only by coercion (conversions-coercions.tex, sections "Principles of Coercion", "Coercions for Tuple and Arrow Types" and "Coercion Resolution"). *)
 component CoercionTupleOverload
 export Executable
 
@@ -32,6 +32,12 @@ ov(p: (RR64, ZZ32)): String = do
   end
 ov(s: String): String = "ov(String)"
 
+pick(p: (ZZ64, ZZ64)): String = "pick((ZZ64, ZZ64))"
+pick(a: ZZ64, b: Any): String = "pick(ZZ64, Any)"
+
+tt(p: (ZZ64, ZZ64)): String = "tt((ZZ64, ZZ64))"
+tt(p: (ZZ, ZZ)): String = "tt((ZZ, ZZ))"
+
 run() = do
     println("REACHED")
     h = Holder(1)
@@ -40,6 +46,10 @@ run() = do
     assert(a.big, 10, "row 395: an assignment to a field declared with a tuple type converts element by element; conversions-coercions.tex, sections \"Principles of Coercion\" and \"Coercions for Tuple and Arrow Types\"")
     assert(over((NarrowOf(3), 4)), "over((Wide, ZZ32))", "row 395: an overloaded function's tuple-typed parameter converts its argument element by element; conversions-coercions.tex, sections \"Principles of Coercion\" and \"Coercions for Tuple and Arrow Types\"")
     assert(ov((1, 2)), "RR64 1.0", "an overloaded function's tuple-typed parameter converts a numeral element")
+    x: ZZ32 = 3
+    y: ZZ32 = 4
+    assert(pick(x, y), "pick((ZZ64, ZZ64))", "of two declarations that apply only by coercion, one of one tuple parameter whose element types lie below the other's parameter types is the more specific; conversions-coercions.tex, section \"Coercion Resolution\"")
+    assert(tt(x, y), "tt((ZZ64, ZZ64))", "of two declarations of one tuple parameter that apply only by coercion, the one whose element types are each more specific; conversions-coercions.tex, section \"Coercion Resolution\"")
     println("PASS")
   end
 
