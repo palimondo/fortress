@@ -531,13 +531,6 @@ public abstract class VarCodeGen {
             return CellRoute.CELL;
         }
 
-        // For Debugging
-        public void printString(CodeGenMethodVisitor mv, String s) {
-            mv.visitFieldInsn(Opcodes.GETSTATIC, "java/lang/System", "out", "Ljava/io/PrintStream;");
-            mv.visitLdcInsn(s);
-            mv.visitMethodInsn(Opcodes.INVOKEVIRTUAL, "java/io/PrintStream", "println", "(Ljava/lang/String;)V");
-        }
-    
         public void assignValue(CodeGenMethodVisitor mv) {
             emitCellAccess(mv, CellAccess.WRITE, this::pushHandle, route(mv));
         }

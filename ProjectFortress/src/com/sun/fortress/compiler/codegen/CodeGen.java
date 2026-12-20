@@ -2970,13 +2970,6 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                            "endTransaction", "()V");
     }
 
-    // For debugging        
-    public void printString(CodeGenMethodVisitor mv, String s) {
-        mv.visitFieldInsn(Opcodes.GETSTATIC, "java/lang/System", "out", "Ljava/io/PrintStream;");
-        mv.visitLdcInsn(s);
-        mv.visitMethodInsn(Opcodes.INVOKEVIRTUAL, "java/io/PrintStream", "println", "(Ljava/lang/String;)V");
-    }
-
     public void forAtomicBlock(Block x) {
         Label start = new Label();
         Label end = new Label();
@@ -8153,23 +8146,24 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     }
 
     /** Supposed to be called with nested codegen context. */
-    private void generateVarDeclInnerClass(VarDecl x, String classFile, String tyName, final Expr exp,
+    private void generateVarDeclInnerClass(VarDecl x, String classFile, Type ty, final Expr exp,
                                            boolean isMutable) {
         final CodeGen cg = this;
-        generateVarDeclInnerClass(x, classFile, tyName, isMutable,
+        generateVarDeclInnerClass(x, classFile, ty, isMutable,
                                   new Runnable() { public void run() { exp.accept(cg); } });
     }
 
     /** Supposed to be called with nested codegen context.  pushValue emits
      *  the code that leaves the variable's value on the stack. */
-    private void generateVarDeclInnerClass(VarDecl x, String classFile, String tyName,
+    private void generateVarDeclInnerClass(VarDecl x, String classFile, Type ty,
                                            boolean isMutable, Runnable pushValue) {
+        String tyName = NamingCzar.jvmTypeDesc(ty, thisApi(), Flatten.Role.CLASS);
         // A mutable variable's singleton field holds a MutableFValue cell and
         // the value lives in the cell, so the field is written only here in
         // <clinit> and stays final (VarCodeGen.MutableStaticBinding).
         String fieldDesc = isMutable
             ? NamingCzar.descFortressMutableFValueInternal
-            : Naming.internalToDesc(tyName);
+            : NamingCzar.jvmTypeDesc(ty, thisApi(), Flatten.Role.FIELD);
         int fieldAccess = ACC_PUBLIC + ACC_STATIC + ACC_FINAL;
         cw = new CodeGenClassWriter(ClassWriter.COMPUTE_FRAMES, cw);
         cw.visitSource(NodeUtil.getSpan(x).begin.getFileName(), null);
@@ -8215,9 +8209,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         Expr exp = oinit.unwrap();
         boolean isMutable = lv.isMutable();
         String classFile = NamingCzar.jvmClassForToplevelDecl(var, packageAndClassName);
-        String tyName = NamingCzar.jvmTypeDesc(ty, thisApi(), Flatten.Role.CLASS);
         debug("VarDeclPrePass ", var, " : ", ty, " = ", exp);
-        new CodeGen(this).generateVarDeclInnerClass(v, classFile, tyName, exp, isMutable);
+        new CodeGen(this).generateVarDeclInnerClass(v, classFile, ty, exp, isMutable);
     }
 
     /** A name of a tuple binding written as the wildcard _, which binds
@@ -8260,23 +8253,21 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             debug("VarDecl ", v, " binds no name.");
             return;
         }
-        String tupleTyName = NamingCzar.jvmTypeDesc(tupleTy, thisApi(), Flatten.Role.CLASS);
-        final String holderDesc = Naming.internalToDesc(tupleTyName);
+        final String holderDesc = NamingCzar.jvmTypeDesc(tupleTy, thisApi(), Flatten.Role.FIELD);
         final String tupleDesc = NamingCzar.makeTupleDescriptor(tupleTy, thisApi(), false);
         String[] elementTypeDescs = NamingCzar.makeTupleElementDescriptors(tupleTy, thisApi());
         debug("VarDeclPrePass tuple ", lhs, " : ", tupleTy, " = ", exp);
-        new CodeGen(this).generateVarDeclInnerClass(v, holderClass, tupleTyName, exp, false);
+        new CodeGen(this).generateVarDeclInnerClass(v, holderClass, tupleTy, exp, false);
         for (int i = 0; i < lhs.size(); i++) {
             LValue lv = lhs.get(i);
             if (isWildcard(lv)) continue;
             Id var = lv.getName();
             Type ty = (Type)lv.getIdType().unwrap();
             String classFile = NamingCzar.jvmClassForToplevelDecl(var, packageAndClassName);
-            String tyName = NamingCzar.jvmTypeDesc(ty, thisApi(), Flatten.Role.CLASS);
             final String getter = InstantiatingClassloader.TUPLE_TYPED_ELT_PFX + (Naming.TUPLE_ORIGIN + i);
             final String getterDesc = "()" + Naming.internalToDesc(elementTypeDescs[i]);
             final CodeGen cg = new CodeGen(this);
-            cg.generateVarDeclInnerClass(v, classFile, tyName, lv.isMutable(), new Runnable() {
+            cg.generateVarDeclInnerClass(v, classFile, ty, lv.isMutable(), new Runnable() {
                 public void run() {
                     cg.mv.visitFieldInsn(GETSTATIC, holderClass,
                                          NamingCzar.SINGLETON_FIELD_NAME, holderDesc);
@@ -8304,14 +8295,14 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         Id var = lv.getName();
         Type ty = (Type)lv.getIdType().unwrap();
         String classFile = NamingCzar.jvmClassForToplevelDecl(var, packageAndClassName);
-        String tyName = NamingCzar.jvmTypeDesc(ty, thisApi(), Flatten.Role.CLASS);
         addStaticVar(
             lv.isMutable()
                 ? new VarCodeGen.MutableStaticBinding(var, ty, classFile,
-                                                      NamingCzar.SINGLETON_FIELD_NAME, tyName)
+                                                      NamingCzar.SINGLETON_FIELD_NAME,
+                                                      NamingCzar.jvmTypeDesc(ty, thisApi(), Flatten.Role.CLASS))
                 : new VarCodeGen.StaticBinding(var, ty, classFile,
                                                NamingCzar.SINGLETON_FIELD_NAME,
-                                               Naming.internalToDesc(tyName)));
+                                               NamingCzar.jvmTypeDesc(ty, thisApi(), Flatten.Role.FIELD)));
     }
 
     /** Whether an imported top-level variable is declared mutable by the api
