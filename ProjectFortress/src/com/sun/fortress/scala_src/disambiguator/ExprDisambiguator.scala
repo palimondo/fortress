@@ -1085,7 +1085,7 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
    * A trait or object declaration or object expression must not have a functional method
    * declaration and a dotted method declaration with the same name, either directly or by
    * inheritance (overloading.tex, "Principles of Overloading"); a getter, a setter and a
-   * field, which declares a getter and, if settable, a setter, are dotted methods. The
+   * field that declares one (traits.tex, "Abstract Field Declarations") are dotted methods. The
    * names read are those that the overloading check reads: identifiers, and operators that
    * NodeUtil.validOp admits. A type that has both of one name is refused at at, where no
    * single supertrait provides both (provided, by extends entry), which is refused itself.
@@ -1099,8 +1099,15 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
       case n: IdOrOp => List(n.getText)
       case _ => Nil
     }
-    val ownFields = params.getOrElse(Nil).map(_.getName) ++
-      decls.flatMap { case SVarDecl(_, lhs, _) => lhs.map(_.getName); case _ => Nil }
+    // a field declares a getter unless it is hidden, and a setter if it is settable or mutable
+    val ownFields = params.getOrElse(Nil).filter(p => !p.getMods.isHidden || p.getMods.isSettable ||
+                                                     p.getMods.isVar).map(_.getName) ++
+      decls.flatMap {
+        case SVarDecl(_, lhs, _) =>
+          lhs.filter(lv => !lv.getMods.isHidden || lv.isMutable || lv.getMods.isSettable ||
+                           lv.getMods.isVar).map(_.getName)
+        case _ => Nil
+      }
     val ownFns = decls.collect { case fd: FnDecl => fd }
     val ownDotted = (ownFields.map(_.getText) ++
                      ownFns.filter(!NU.isFunctionalMethod(_)).flatMap(d => text(NU.getName(d)))).toSet
