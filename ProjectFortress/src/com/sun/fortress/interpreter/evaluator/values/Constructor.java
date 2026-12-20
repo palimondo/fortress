@@ -809,27 +809,33 @@ public class Constructor extends NonPrimitive {
      * from its declaration at t's symbolic static arguments, as t's members
      * are (BuildObjectEnvironment), without the check of each name's
      * overloads that building the members runs, which may refuse a pair at
-     * the symbolic static arguments; a method whose parameter types walk
-     * cannot read there is not read.
+     * the symbolic static arguments; a name one of whose methods walk cannot
+     * make there, as a builtinPrimitive binding whose self no Java type
+     * carries, or whose parameter types it cannot read there, is not read.
      */
     public static void checkGenericObjectDottedMethods(FTypeObject t) {
         Map<String, List<MethodClosure>> byName = new LinkedHashMap<String, List<MethodClosure>>();
+        Set<String> unread = new HashSet<String>();
         for (Decl d : t.getASTmembers()) {
             if (!(d instanceof FnDecl) || !NodeUtil.getStaticParams((FnDecl) d).isEmpty()) continue;
-            MethodClosure m = new MethodClosure(t.getMethodExecutionEnv(), (FnDecl) d, t);
-            if (!OverloadedFunction.plainDottedMethod(m)) continue;
+            MethodClosure m;
             try {
+                m = new MethodClosure(t.getMethodExecutionEnv(), (FnDecl) d, t);
+                if (!OverloadedFunction.plainDottedMethod(m)) continue;
                 m.finishInitializing();
             }
             catch (FortressException ex) {
+                unread.add(NodeUtil.nameString(NodeUtil.getName((FnDecl) d)));
                 continue;
             }
             List<MethodClosure> l = byName.get(m.asMethodName());
             if (l == null) byName.put(m.asMethodName(), l = new ArrayList<MethodClosure>());
             l.add(m);
         }
-        for (List<MethodClosure> l : byName.values()) {
-            if (l.size() > 1) OverloadedFunction.refuseOverInstances(l, t.getWithin());
+        for (Map.Entry<String, List<MethodClosure>> ent : byName.entrySet()) {
+            if (ent.getValue().size() > 1 && !unread.contains(ent.getKey())) {
+                OverloadedFunction.refuseOverInstances(ent.getValue(), t.getWithin());
+            }
         }
     }
 
