@@ -1322,8 +1322,8 @@ public class Naming {
      * refusal, the size shown as shown. A nat parameter's values are those
      * of NN32 and an int parameter's those of ZZ32 (trait-parameters.tex,
      * section "Nat and Int Parameters"); with both kinds, or none known,
-     * those of either. A size not computed (v null: a power that sizeOp
-     * leaves uncomputed, or walk's operation beyond a long) fits no kind.
+     * those of either. A size not computed (v null: an operation that
+     * sizeOp leaves uncomputed, a power at a negative exponent) fits no kind.
      * The class loader, the compiled checker and walk each refuse a size here.
      */
     public static String sizeOutOfKind(java.math.BigInteger v, String shown, boolean nat, boolean intKind) {
