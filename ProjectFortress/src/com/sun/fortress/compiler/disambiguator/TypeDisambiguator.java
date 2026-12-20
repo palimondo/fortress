@@ -77,6 +77,21 @@ public class TypeDisambiguator extends NodeUpdateVisitor {
     }
 
     /**
+     * Return a TypeDisambiguator whose environment also holds the type aliases
+     * that the given where clause declares, which name types where the clause's
+     * declaration is (declarations.tex, "type aliases in where clauses"); the
+     * expander expands them there (TypeAliasExpander).
+     */
+    private TypeDisambiguator extendWhereAliases(Option<WhereClause> where) {
+        if (where.isNone()) return this;
+        List<TypeAlias> aliases = new ArrayList<TypeAlias>();
+        for (WhereConstraint c : where.unwrap().getConstraints())
+            if (c instanceof WhereTypeAlias) aliases.add(((WhereTypeAlias) c).getAlias());
+        if (aliases.isEmpty()) return this;
+        return new TypeDisambiguator(new LocalTypeAliasEnv(_env, aliases), _onDemandImports, _errors);
+    }
+
+    /**
      * When recurring on a TraitDecl, we first need to extend the
      * environment with all the newly bound static parameters.
      */
@@ -94,7 +109,9 @@ public class TypeDisambiguator extends NodeUpdateVisitor {
                 if (b.getKind() instanceof KindType)
                     whereTypeVars.add(NodeFactory.makeTypeParam(NodeUtil.getSpan(b), b.getName(),
                                                                 b.getSupers(), Option.<Type>none(), false));
-        TypeDisambiguator vw = whereTypeVars.isEmpty() ? v : v.extend(whereTypeVars);
+        // So are the type aliases that it declares, which also name the where
+        // clause's type variables.
+        TypeDisambiguator vw = (whereTypeVars.isEmpty() ? v : v.extend(whereTypeVars)).extendWhereAliases(traitWhere);
         List<TraitTypeWhere> before = NodeUtil.getExtendsClause(that);
         List<TraitTypeWhere> after = v.recurOnListOfTraitTypeWhere(before);
 // 	System.out.print(">>>  [ ");
@@ -127,21 +144,24 @@ public class TypeDisambiguator extends NodeUpdateVisitor {
     @Override
     public Node forObjectDecl(final ObjectDecl that) {
         TypeDisambiguator v = this.extend(NodeUtil.getStaticParams(that));
+        // The type aliases that its where clause declares are in scope in the
+        // object, but for its extends clause, as a trait's are.
+        TypeDisambiguator vw = v.extendWhereAliases(NodeUtil.getWhereClause(that));
         TraitTypeHeader header =
                 (TraitTypeHeader) forTraitTypeHeaderOnly(that.getHeader(),
                                                          v.recurOnListOfStaticParam(NodeUtil.getStaticParams(that)),
                                                          (Id) NodeUtil.getName(that).accept(v),
-                                                         v.recurOnOptionOfWhereClause(NodeUtil.getWhereClause(that)),
+                                                         vw.recurOnOptionOfWhereClause(NodeUtil.getWhereClause(that)),
                                                          Option.<List<Type>>none(),
                                                          Option.<Contract>none(),
                                                          v.recurOnListOfTraitTypeWhere(NodeUtil.getExtendsClause(that)),
-                                                         v.recurOnOptionOfListOfParam(NodeUtil.getParams(that)),
-                                                         v.recurOnListOfDecl(NodeUtil.getDecls(that)));
+                                                         vw.recurOnOptionOfListOfParam(NodeUtil.getParams(that)),
+                                                         vw.recurOnListOfDecl(NodeUtil.getDecls(that)));
 
         return forObjectDeclOnly(that,
                                  that.getInfo(),
                                  header,
-                                 v.recurOnOptionOfSelfType(that.getSelfType()));
+                                 vw.recurOnOptionOfSelfType(that.getSelfType()));
     }
 
     /**
@@ -164,7 +184,9 @@ public class TypeDisambiguator extends NodeUpdateVisitor {
      */
     @Override
     public Node forFnDecl(final FnDecl that) {
-        TypeDisambiguator v = this.extend(NodeUtil.getStaticParams(that));
+        // The type aliases that its where clause declares are in scope in it.
+        TypeDisambiguator v = this.extend(NodeUtil.getStaticParams(that))
+                                  .extendWhereAliases(NodeUtil.getWhereClause(that));
 
         FnHeader header = (FnHeader) forFnHeaderOnly(that.getHeader(),
                                                      v.recurOnListOfStaticParam(NodeUtil.getStaticParams(that)),

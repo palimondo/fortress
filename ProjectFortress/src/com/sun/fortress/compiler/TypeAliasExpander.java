@@ -13,6 +13,7 @@ import com.sun.fortress.exceptions.StaticError;
 import com.sun.fortress.nodes.*;
 import com.sun.fortress.nodes_util.NodeFactory;
 import com.sun.fortress.nodes_util.NodeUtil;
+import edu.rice.cs.plt.tuple.Option;
 import com.sun.fortress.scala_src.typechecker.ExportChecker;
 
 /**
@@ -23,7 +24,8 @@ import com.sun.fortress.scala_src.typechecker.ExportChecker;
  * the disambiguator, which binds an alias's name as a type constructor
  * (a TraitType), so both walk and the compiled path see only expanded types.
  * A recursive alias, directly or through other aliases, is a static error.
- * An alias declaration itself stays as written.  An api keeps its alias
+ * An alias declared in a where clause is expanded where its declaration is,
+ * and dropped from the clause.  An alias declaration itself stays as written.  An api keeps its alias
  * declarations, which its importers' disambiguation and expansion read.  A
  * component's are compared with those of each api that it exports, as written,
  * as the export rule asks (ExportChecker.checkTypeAliases), and then dropped,
@@ -34,6 +36,8 @@ public class TypeAliasExpander extends NodeUpdateVisitor {
     private final CompilationUnitIndex current;
     private final List<StaticError> errors;
     private final List<TypeAliasIndex> expanding = new ArrayList<TypeAliasIndex>();
+    /** The type aliases that the where clauses of the declarations around the node declare, by name, innermost last. */
+    private final List<Map<String, TypeAliasIndex>> whereAliases = new ArrayList<Map<String, TypeAliasIndex>>();
 
     public TypeAliasExpander(GlobalEnvironment env, CompilationUnitIndex current, List<StaticError> errors) {
         this.env = env;
@@ -43,6 +47,11 @@ public class TypeAliasExpander extends NodeUpdateVisitor {
 
     /** The alias that a disambiguated type constructor name denotes, else null. */
     private TypeAliasIndex alias(Id name) {
+        if (name.getApiName().isNone())
+            for (int i = whereAliases.size() - 1; i >= 0; i--) {
+                TypeAliasIndex a = whereAliases.get(i).get(name.getText());
+                if (a != null) return a;
+            }
         Id plain = NodeFactory.makeId(NodeUtil.getSpan(name), name.getText());
         CompilationUnit ast = current.ast();
         Map<Id, TypeConsIndex> typeConses = null;
@@ -116,6 +125,104 @@ public class TypeAliasExpander extends NodeUpdateVisitor {
      */
     public static TypeAlias expanded(GlobalEnvironment env, CompilationUnitIndex unit, TypeAlias a) {
         return new TypeAliasExpander(env, unit, new ArrayList<StaticError>()).expandedDeclaration(a);
+    }
+
+    /**
+     * The type aliases that a where clause declares (declarations.tex, "type aliases in
+     * where clauses"), by name.  The disambiguator binds them where the clause's
+     * declaration is (TypeDisambiguator.extendWhereAliases), and they are expanded
+     * there, the same scope.
+     */
+    private static Map<String, TypeAliasIndex> whereAliasesOf(Option<WhereClause> where) {
+        Map<String, TypeAliasIndex> aliases = new HashMap<String, TypeAliasIndex>();
+        if (where.isSome())
+            for (WhereConstraint c : where.unwrap().getConstraints())
+                if (c instanceof WhereTypeAlias) {
+                    TypeAlias a = ((WhereTypeAlias) c).getAlias();
+                    aliases.put(a.getName().getText(), new TypeAliasIndex(a));
+                }
+        return aliases;
+    }
+
+    /** A function's or method's where clause's aliases are in scope in the whole declaration. */
+    @Override
+    public Node forFnDecl(FnDecl that) {
+        Map<String, TypeAliasIndex> own = whereAliasesOf(NodeUtil.getWhereClause(that));
+        if (own.isEmpty()) return super.forFnDecl(that);
+        whereAliases.add(own);
+        try {
+            return super.forFnDecl(that);
+        } finally {
+            whereAliases.remove(whereAliases.size() - 1);
+        }
+    }
+
+    /**
+     * A trait's where clause's aliases are in scope in it but for its static parameters
+     * and its extends and excludes clauses, as the disambiguator binds them.
+     */
+    @Override
+    public Node forTraitDecl(TraitDecl that) {
+        Map<String, TypeAliasIndex> own = whereAliasesOf(NodeUtil.getWhereClause(that));
+        if (own.isEmpty()) return super.forTraitDecl(that);
+        TraitTypeHeader h = that.getHeader();
+        List<StaticParam> sparams = recurOnListOfStaticParam(h.getStaticParams());
+        List<TraitTypeWhere> extendsClause = recurOnListOfTraitTypeWhere(h.getExtendsClause());
+        List<BaseType> excludesClause = recurOnListOfBaseType(that.getExcludesClause());
+        whereAliases.add(own);
+        try {
+            return forTraitDeclOnly(that, that.getInfo(), headerInWhere(h, sparams, extendsClause),
+                                    recurOnOptionOfSelfType(that.getSelfType()), excludesClause,
+                                    recurOnOptionOfListOfNamedType(that.getComprisesClause()));
+        } finally {
+            whereAliases.remove(whereAliases.size() - 1);
+        }
+    }
+
+    /** An object's, as a trait's, but for its static parameters and its extends clause. */
+    @Override
+    public Node forObjectDecl(ObjectDecl that) {
+        Map<String, TypeAliasIndex> own = whereAliasesOf(NodeUtil.getWhereClause(that));
+        if (own.isEmpty()) return super.forObjectDecl(that);
+        TraitTypeHeader h = that.getHeader();
+        List<StaticParam> sparams = recurOnListOfStaticParam(h.getStaticParams());
+        List<TraitTypeWhere> extendsClause = recurOnListOfTraitTypeWhere(h.getExtendsClause());
+        whereAliases.add(own);
+        try {
+            return forObjectDeclOnly(that, that.getInfo(), headerInWhere(h, sparams, extendsClause),
+                                     recurOnOptionOfSelfType(that.getSelfType()));
+        } finally {
+            whereAliases.remove(whereAliases.size() - 1);
+        }
+    }
+
+    /** A trait's or object's header, its static parameters and extends clause expanded already. */
+    private TraitTypeHeader headerInWhere(TraitTypeHeader h, List<StaticParam> sparams,
+                                          List<TraitTypeWhere> extendsClause) {
+        return (TraitTypeHeader) forTraitTypeHeaderOnly(h, sparams, h.getName(),
+                                                        recurOnOptionOfWhereClause(h.getWhereClause()),
+                                                        recurOnOptionOfListOfType(h.getThrowsClause()),
+                                                        recurOnOptionOfContract(h.getContract()),
+                                                        extendsClause,
+                                                        recurOnOptionOfListOfParam(h.getParams()),
+                                                        recurOnListOfDecl(h.getDecls()));
+    }
+
+    /**
+     * A where clause, its aliases dropped once their uses are expanded: a where clause
+     * declares no type alias after this phase.  The aliases are expanded all the same,
+     * for the errors that the expansion finds; a clause left empty goes.
+     */
+    @Override
+    public Option<WhereClause> recurOnOptionOfWhereClause(Option<WhereClause> that) {
+        if (that.isNone()) return that;
+        WhereClause w = (WhereClause) recur(that.unwrap());
+        List<WhereConstraint> kept = new ArrayList<WhereConstraint>();
+        for (WhereConstraint c : w.getConstraints())
+            if (!(c instanceof WhereTypeAlias)) kept.add(c);
+        if (kept.size() == w.getConstraints().size()) return (w == that.unwrap()) ? that : Option.some(w);
+        if (kept.isEmpty() && w.getBindings().isEmpty()) return Option.<WhereClause>none();
+        return Option.some(new WhereClause(w.getInfo(), w.getBindings(), kept));
     }
 
     /**
