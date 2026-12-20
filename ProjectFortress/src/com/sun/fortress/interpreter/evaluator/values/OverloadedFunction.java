@@ -2423,11 +2423,14 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
 
     /**
      * The overlap of the domains d1 of o1 and d2 of o2 is covered by
-     * declarations of all without static parameters whose domains lie below
-     * both: the overlap, position by position, is a union of parts, each part
-     * an intersection of types (intersectionPieces), and every combination of
-     * parts across the positions lies inside the domain of one such
-     * declaration.  Each position of d1 is the types whose intersection it
+     * declarations of all whose domains lie below both, without static
+     * parameters or, where o1 has none, own generics whose declared domains
+     * are read exactly (boundedDomain): the overlap, position by position, is
+     * a union of parts, each part an intersection of types
+     * (intersectionPieces), and every combination of parts across the
+     * positions lies inside the domain of one such declaration, a part
+     * inside an intersection where some type of the part is below each of
+     * its types.  Each position of d1 is the types whose intersection it
      * holds, one type unless o1 is an own generic.  An empty overlap needs no
      * declaration: it is empty where it is at some position, whether or not
      * the search settles at the others.  A search that does not settle
@@ -2453,11 +2456,16 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
             combinations *= pk.size();
             if (combinations > OVERLAP_PARTS) return false;
         }
-        List<List<FType>> covers = new ArrayList<List<FType>>();
+        List<List<List<FType>>> covers = new ArrayList<List<List<FType>>>();
         for (Overload o : all) {
             if (o == o1 || o == o2 || o instanceof Overload.MethodOverload) continue;
             SingleFcn f = o.getFn();
-            if (f instanceof GenericFunctionOrMethod) continue;
+            if (f instanceof GenericFunctionOrMethod) {
+                if (o1.getFn() instanceof GenericFunctionOrMethod) continue;
+                List<List<FType>> c = boundedDomain(f, n);
+                if (c != null && boundedBelow(c, d2, d1)) covers.add(c);
+                continue;
+            }
             List<FType> d = o.getParams();
             if (d.size() != n || hasRest(d)) continue;
             FType dt = FTypeTuple.make(d);
@@ -2474,15 +2482,17 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
             catch (FortressException ex) {
                 continue;
             }
-            covers.add(d);
+            List<List<FType>> c = new ArrayList<List<FType>>(n);
+            for (FType t : d) c.add(Collections.singletonList(t));
+            covers.add(c);
         }
         int[] index = new int[n];
         while (true) {
             boolean covered = false;
-            for (List<FType> c : covers) {
+            for (List<List<FType>> c : covers) {
                 boolean inside = true;
                 for (int k = 0; inside && k < n; k++) {
-                    inside = someBelow(parts.get(k).get(index[k]), c.get(k));
+                    for (FType u : c.get(k)) inside &= someBelow(parts.get(k).get(index[k]), u);
                 }
                 if (inside) {
                     covered = true;
@@ -2497,6 +2507,89 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
             }
             if (k == n) return true;
         }
+    }
+
+    /**
+     * The declared domain of the own generic f, without a where clause, of n
+     * parameters, read exactly, each position the types whose intersection
+     * it is: a type that mentions no static parameter as itself, and a type
+     * parameter of f's own as its bounds, which mention none, or Any.  Null
+     * where it cannot be read so: a varargs parameter, a type that mentions
+     * a static parameter otherwise, or a type parameter at two positions,
+     * which ties them.
+     */
+    static private List<List<FType>> boundedDomain(SingleFcn f, int n) {
+        if (!(f instanceof FGenericFunction) || !ownGeneric(f)) return null;
+        FGenericFunction g = (FGenericFunction) f;
+        if (whereOf(g).isSome()) return null;
+        List<StaticParam> sps = g.getStaticParams();
+        Set<String> names = new HashSet<String>();
+        for (StaticParam sp : sps) names.add(NodeUtil.getName(sp));
+        List<Type> types = new ArrayList<Type>();
+        for (Param prm : g.getParams()) {
+            if (NodeUtil.isVarargsParam(prm) || prm.getIdType().isNone()) return null;
+            types.add(NodeUtil.optTypeOrPatternToType(prm.getIdType()).unwrap());
+        }
+        if (types.size() == 1 && n != 1 && types.get(0) instanceof TupleType) {
+            TupleType tt = (TupleType) types.get(0);
+            if (tt.getVarargs().isSome() || !tt.getKeywords().isEmpty()) return null;
+            types = tt.getElements();
+        }
+        if (types.size() != n) return null;
+        try {
+            EvalType et = new EvalType(g.getWithin());
+            Set<String> seen = new HashSet<String>();
+            List<List<FType>> res = new ArrayList<List<FType>>(n);
+            for (Type ty : types) {
+                Set<String> named = staticParamsNamed(ty, names);
+                for (String v : named) if (!seen.add(v)) return null;
+                if (named.isEmpty()) {
+                    res.add(Collections.singletonList(et.evalType(ty)));
+                    continue;
+                }
+                if (!(ty instanceof VarType)) return null;
+                StaticParam tp = null;
+                for (StaticParam sp : sps) {
+                    if (NodeUtil.isTypeParam(sp) && named.contains(NodeUtil.getName(sp))) tp = sp;
+                }
+                if (tp == null) return null;
+                List<FType> bounds = new ArrayList<FType>();
+                for (BaseType b : tp.getExtendsClause()) {
+                    if (!staticParamsNamed(b, names).isEmpty()) return null;
+                    bounds.add(et.evalType(b));
+                }
+                if (bounds.isEmpty()) bounds.add(FTypeTop.ONLY);
+                res.add(bounds);
+            }
+            return res;
+        }
+        catch (FortressException ex) {
+            return null;
+        }
+    }
+
+    /**
+     * The intersection at each position of c lies below the type there of
+     * d2 and of each of d1's types there: some type of it is below each.
+     */
+    static private boolean boundedBelow(List<List<FType>> c, List<FType> d2, List<List<FType>> d1) {
+        for (int k = 0; k < c.size(); k++) {
+            List<FType> above = new ArrayList<FType>(d1.get(k));
+            above.add(d2.get(k));
+            for (FType a : above) {
+                boolean below = false;
+                for (FType u : c.get(k)) {
+                    try {
+                        below |= u.subtypeOf(a);
+                    }
+                    catch (FortressException ex) {
+                        // not known to be below
+                    }
+                }
+                if (!below) return false;
+            }
+        }
+        return true;
     }
 
     static boolean someBelow(Set<FType> part, FType t) {
