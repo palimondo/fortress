@@ -1,7 +1,8 @@
 # The generator of climb batch 42's manifest blocks, made from plan-41/manifest/gen41.py. Its record,
 # CLIMB-BATCH-42.md, holds runs (its section 2, "The runs"; section 6, "The generator"): run 1, climb batch 42, the
 # rungs H, A, C, Z, F, D, L, T, E, U and W1; run 2, climb batch 42b, K1, Q, G, S, B, W2, Z2, M1 and M2 since its amendment; run 3, climb batch
-# 42c, I, D2, D3, K2, K4, W3, Z3, G2, Q2, A2 and P since its amendment (lists42.RUNS). --run N (1 by default) writes run N's block;
+# 42c, I, D2, D3, K2, K4, W3, Z3, G2, Q2, A2 and P since its amendment; run 4, climb batch 42d, S2, I2, Z4, D4, W4, G3,
+# A3, K3 and J since its amendment of 2026-12-20 (lists42.RUNS). --run N (1 by default) writes run N's block;
 # --without <rung> leaves a rung of the run out of the block, given alike to check42.js; the intro's line of a rung
 # that the block does not hold, "- <id>, ...", is left out of it. A rung's id is a capital letter, with a digit where
 # the record gives one. A rung's section runs from its heading to the next ### heading, as check42.js reads it.
@@ -45,8 +46,8 @@ args = [a for a in argv if not a.startswith('--')]
 assert all(w in RUN_IDS for w in WITHOUT), ('--without names a rung not in the run', WITHOUT)
 IDS = tuple(r for r in RUN_IDS if r not in WITHOUT)
 LISTS, REASONS = lists(IDS)
-BATCH = {'1': '42', '2': '42b', '3': '42c'}[RUN]
-ORDINAL = {'1': 'first', '2': 'second', '3': 'third'}[RUN]
+BATCH = {'1': '42', '2': '42b', '3': '42c', '4': '42d'}[RUN]
+ORDINAL = {'1': 'first', '2': 'second', '3': 'third', '4': 'fourth'}[RUN]
 BATCH_RECORD = 'explorations/coordinator/CLIMB-BATCH-42.md'
 BRIEFING_LISTS = 'explorations/compile-ladder/plan-42/manifest/lists42.py'
 REC = args[0] if args else os.path.join(ROOT, BATCH_RECORD)
@@ -206,7 +207,8 @@ A('// CLIMB-BATCH-42.md (section 4, each rung\'s section word for word; section 
 A('// manifest fields; section 6, the intro of run ' + RUN + ') and the briefings of lists42.py;')
 A('// check42.js checks it.')
 A('// The record holds runs: run 1, climb batch 42 (' + ', '.join(RUNS['1']) + '); run 2, climb batch 42b')
-A('// (' + ', '.join(RUNS['2']) + '); run 3, climb batch 42c (' + ', '.join(RUNS['3']) + ' and the rungs of its amendment).')
+A('// (' + ', '.join(RUNS['2']) + '); run 3, climb batch 42c (' + ', '.join(RUNS['3']) + '); run 4, climb batch 42d')
+A('// (' + ', '.join(RUNS['4']) + ', since its amendment).')
 A('// Climb batch ' + BATCH + ': rungs ' + ', '.join(IDS) + ', the manifest\'s order; none lands only with another.' + (' This block leaves out ' + ', '.join(WITHOUT) + '.' if WITHOUT else ''))
 A('// Per rung: id, slug, path, branch, expectedMinutes (the scatter\'s start order only),')
 A('// phase (the phase that the rung counts to, read by the record-landing, not by this')

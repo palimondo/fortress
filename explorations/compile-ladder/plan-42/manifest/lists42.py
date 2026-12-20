@@ -31,6 +31,10 @@
 # P-38, the rewriter's transfer and CodeGen's NUMBER_CONVERSIONS (the record's fork X26 as corrected, and X30); K1's key
 # of NamingCzar.jvmMethodDesc, which K1 deleted, is read through KEY_FIXES at jvmTypeDesc, into which it folded (run 2's
 # post-batch review, its list for run 3, item 6; K1.skeptic.5), so that lists42.py --run 2 still checks K1's keys.
+# Changed at run 4's amendment (the record's section 9, "Run 4's amendment"): run 4 holds nine rungs, V, I2, Z4, D4, W4,
+# G3, A3, K3 and J in that order, written from the research of 2026-12-20 and run 3's settled fixes (the record's
+# forks X31 to X35); I's reasons for P-74, P-75 and R-575 read as the research of 2026-12-20 left them, P-75
+# withdrawn and R-575 closed, so lists42.py --run 3 no longer finds P-75 in POSITIONS, a key that no run reads again.
 # KEY_FIXES: a key of the record that this file holds in another form, each with the reason; check42.js reads the
 # record's key through it. One since run 3's amendment: K1's key of the deleted NamingCzar.jvmMethodDesc.
 # lists(ids) gives the lists of the rungs ids; LISTS and REASONS are lists(IDS).
@@ -320,9 +324,9 @@ M2_BRIEFING = [
 I_BRIEFING = [
   ('ledger:1526', 'The four types declared nowhere, which closes.', CHECK),
   ('P-196', "The four types built now, and the table's byte and short kinds later.", CHECK),
-  ('P-74', 'Each wider integer type coerces from each narrower one, and an exact conversion is implicit; the float edges wait.', CHECK),
-  ('P-75', 'The rule for NN32 into RR64, unbuilt and contested, whose answer the eight float edges wait on.'),
-  ('ledger:575', "The row of P-75's conflict, beside which you file the row of the eight edges."),
+  ('P-74', "Each wider integer type coerces from each narrower one, and an exact conversion is implicit; the float edges waited, and are run 4's I2 since 2026-12-20.", CHECK),
+  ('P-75', 'The rule for NN32 into RR64 that the float edges waited on, withdrawn on 2026-12-20 with items 21 and 281: the four types into RR64 only, R-1565, rung I2.'),
+  ('ledger:575', "The row of P-75's conflict, closed on 2026-12-20 as settled; beside it run 3 filed the row of the edges, R-1565."),
   ('doc:explorations/reviews/small-types-float-coercions-2026-12-19.md#The answer', 'Why the eight float edges are not built, and which pairs would tie.', CHECK),
   ('P-73', 'Overflow raises; the wrapping and saturating forms.'),
   ('P-38', 'A piece of the prelude that moves is made correct; a wrong helper that your binding names is fixed in the helper, test first.', CHECK),
@@ -472,6 +476,147 @@ P_BRIEFING = [
   (FORKS_SECTION, 'The defaults you build.', CHECK),
 ]
 
+V_BRIEFING = [
+  ('ledger:1600', 'The article before a type name that opens with a capital vowel, which closes.', CHECK),
+  ('ledger:1559', "The one library's Comparison with no asExprString, where the team's test stops, which closes.", CHECK),
+  ('ledger:1561', "The lazy meet missing from the api's Comparison, which closes.", CHECK),
+  ('ledger:363', "The prelude's own debug rendering, which stays until the prelude goes."),
+  ('doc:explorations/reviews/items-707-708-2026-12-20.md#3.4 Recommendation (the default): (a), respell the four asserts', 'Item 708 settled: the four asserts respelled once and the test run, and why.', CHECK),
+  ('doc:explorations/reviews/items-research-fable-read-2026-12-20.md#2.2 Item 708', "The read's addition: the article fixed first, so that one assert is respelled once.", CHECK),
+  ('P-91', 'The article form, the debug rendering on both paths.'),
+  ('P-189', "The comparisons' meet named SQCAP, and the team's ComparisonTest1 on the one library."),
+  ('F-567', "The team's ComparisonTest1 on the one library: linked and unrun, and why."),
+  ('code:ProjectFortress/LibraryBuiltin/FortressBuiltin.fss#    getter asDebugString(): String  = do', 'The article, which R-1600 fixes.', CHECK),
+  (DRIFT_SECTION, 'The decision sites that your skeptic names, and where to look in your rung.', CHECK),
+  (FORKS_SECTION, 'The defaults you build.', CHECK),
+]
+
+I2_BRIEFING = [
+  ('ledger:1565', "The four types' coercions into RR64, missing, which closes.", CHECK),
+  ('P-74', 'Exact conversions implicit; into a float, a coercion into RR64 where it leaves one narrowest type, the four types among them.', CHECK),
+  ('P-196', 'The four types built as NN32 is, the table later.'),
+  ('P-165', "Each type's = with each type it coerces into, and the norm at each number type.", CHECK),
+  ('doc:explorations/reviews/items-21-281-2026-12-20.md#6. The change in full', 'The change line by line: the library, the specification and the tests.', CHECK),
+  ('doc:explorations/reviews/items-research-fable-read-2026-12-20.md#3.3 The four small types into RR64 only', 'Why RR64 only, of the ways that keep the promotion.'),
+  (SPEC + 'basic/conversions-coercions.tex#Principles of Coercion', 'The automatic conversions into RR64, which the four join.', CHECK),
+  (SPEC + 'appendices/changes.tex#Integers in floating-point expressions', 'The Appendix I entry whose change and rationale you revise.'),
+  ('code:' + SRC + 'scala_src/typechecker/CoercionOracle.scala#  private val integerRanges', "The checker's copy of the integer types' ranges, one of three.", CHECK),
+  ('code:' + SRC + 'interpreter/evaluator/values/Numerals.java#    private static final BigInteger ZZ8_MIN', "Walk's copy of the ranges, one of three."),
+  ('code:' + SRC + 'compiler/desugarer/CoercionDesugarer.scala#  private val ranges = Map(', "The desugarer's copy of the ranges, one of three."),
+  ('code:' + SRC + 'runtimeSystem/Naming.java#    public static String sizeOutOfKind(java.math.BigInteger v, String shown, boolean nat, boolean intKind) {', "The one fit of a size to its kind, beside which the ranges' one table goes."),
+  (DRIFT_SECTION, 'The decision sites that your skeptic names, and where to look in your rung.', CHECK),
+  (FORKS_SECTION, 'The defaults you build.', CHECK),
+]
+
+Z4_BRIEFING = [
+  ('ledger:1584', "An object's condition inside its own coercions, which closes.", CHECK),
+  ('ledger:1585', 'A constructor call whose static arguments are written, which closes.', CHECK),
+  ('ledger:1586', 'A reference whose static arguments are written, passed as a value, which closes.', CHECK),
+  ('ledger:1595', "The loader's crash at a power of a negative exponent read as a value, which closes.", CHECK),
+  ('F-547', 'The size conditions as built, and where each path decides them.', CHECK),
+  ('F-140', "A size's range, decided by Naming.sizeOutOfKind."),
+  ('doc:explorations/reviews/size-conditions-design-2026-12-18.md#3.1 Step 1: compute each condition where its sizes are numerals', 'Step 1, within which you build, and its default for an open condition.', CHECK),
+  ('code:' + SRC + 'scala_src/useful/STypesUtil.scala#  def clearStaticParams(typ: Type, sparams: List[StaticParam], keepConditions: Boolean = false): Type = {', "A written call's conditions kept, which a reference does not decide.", CHECK),
+  ('code:' + SRC + 'scala_src/typechecker/staticenv/STypeEnv.scala#              // Generic arrow type for constructor.', "The constructor's arrow, which carries the object's where clause."),
+  ('code:' + SRC + 'runtimeSystem/MethodInstantiater.java#    public void visitMethodInsn(int opcode, String owner, String name,', "The loader's stamp of a size read as a value.", CHECK),
+  ('code:' + SRC + 'runtimeSystem/Naming.java#    public static String showSizeOp(String op, String left, boolean leftIsOp, String right, boolean rightIsOp) {', 'The one display of a size, which ErrorMsgMaker calls.'),
+  ('code:' + SRC + 'nodes_util/ErrorMsgMaker.java#    public String forIntBinaryOp(IntBinaryOp node) {', "ErrorMsgMaker's own display of a size, which goes."),
+  (DRIFT_SECTION, 'The decision sites that your skeptic names, and where to look in your rung.', CHECK),
+  (FORKS_SECTION, 'The defaults you build.', CHECK),
+]
+
+D4_BRIEFING = [
+  ('ledger:1596', "Walk's method of a type instantiated nowhere, unheld, which closes.", CHECK),
+  ('ledger:1597', "Walk's importer of an opr-parameterised api, stopped at its first call, which closes.", CHECK),
+  ('ledger:1598', "The checker's crash in gatherMethods at an imported trait, D3's regression, which closes.", CHECK),
+  ('ledger:1599', 'A valid importer with its own operator, refused, which closes.', CHECK),
+  ('doc:explorations/reviews/run3-questions-2026-12-20.md#2.4 Recommendation (the default): (b)', "Item 698 settled: the rule read at each instance, D3's reading, and the work it leaves.", CHECK),
+  ('doc:explorations/reviews/run3-questions-fable-read-2026-12-20.md#1. Question (a)', "The read's check of the reading, and its correction of the worked example's words."),
+  ('F-573', "The checker's reading as D3 built it."),
+  (SPEC + 'basic/trait-parameters.tex#Operator Parameters', 'The rule and its restrictions, whose text you revise.', CHECK),
+  (SPEC + 'basic/overloading.tex#Principles of Overloading', "The rule's reach and the team's note that it will be relaxed."),
+  ('code:' + SRC + 'scala_src/useful/STypesUtil.scala#  def gatherMethods(tt: TraitType, analyzer: TypeAnalyzer, includeSelf: Boolean):', 'Where the checker crashes at an imported trait.', CHECK),
+  ('code:' + SRC + 'scala_src/typechecker/OverloadingChecker.scala#    private def providedBy(ti: TraitIndex): List[(JavaFunctional, StaticTypeReplacer, TraitType)] = {', "D3's reading of a type's methods, which calls it."),
+  ('code:' + SRC + 'scala_src/typechecker/impls/Operators.scala#  def checkOperators(node: Node): Node = node match {', 'Where Operator not found is raised.'),
+  ('code:' + SRC + 'interpreter/evaluator/BuildTopLevelEnvironments.java#    public Boolean for_RewriteFnOverloadDecl(_RewriteFnOverloadDecl x) {', "Where walk's importer stops."),
+  ('code:' + SRC + 'interpreter/evaluator/BuildEnvironments.java#    public static void checkGenericFunctionalMethodMeets(FTypeGeneric g, HasAt at) {', "Walk's check of a generic type's methods, beside which your check goes."),
+  (DRIFT_SECTION, 'The decision sites that your skeptic names, and where to look in your rung.', CHECK),
+  (FORKS_SECTION, 'The defaults you build.', CHECK),
+]
+
+W4_BRIEFING = [
+  ('ledger:1578', "Map's two members, refused over every instance, which closes.", CHECK),
+  ('ledger:1577', 'Two dotted methods of different lengths unread under walk, which closes on both paths.', CHECK),
+  ('ledger:1567', 'The compiled checker grouping a lone Any parameter with no other length, which closes.', CHECK),
+  ('doc:explorations/reviews/run3-questions-2026-12-20.md#3.4 Recommendation (the default): (a), repair Map and land the wider reading', 'The Map question settled: the library first, then the wider reading.', CHECK),
+  ('doc:explorations/reviews/run3-questions-fable-read-2026-12-20.md#2. Question (b)', "The read's check, and the point it left open on IntMap and PrefixMap."),
+  ('F-435', "Walk's load check as built, its stand-in and its limit at a left-out parameter type among it.", CHECK),
+  ('P-79', 'Every team demo kept running, so the demos that call the removed member are respelled.'),
+  (SPEC + 'advanced/overloading.tex#Subtype Rule', 'The rule that reads two declarations across lengths.', CHECK),
+  (SPEC + 'basic/overloading.tex#Applicability to Dotted Method Calls', "A dotted call's argument read as one tuple."),
+  ('code:' + SRC + 'interpreter/evaluator/values/OverloadedFunction.java#    static private DomainReading acrossLengths(SingleFcn f, SingleFcn g, boolean receivers) {', "Walk's reading of two declarations across lengths.", CHECK),
+  ('code:' + SRC + 'interpreter/evaluator/values/Constructor.java#    public static void checkGenericObjectDottedMethods(FTypeObject t) {', 'The stand-in check, which reads a left-out parameter type at Any.'),
+  ('code:' + SRC + 'scala_src/typechecker/OverloadingChecker.scala#    private def atOneParameter(first: (ArrowType,Option[Int],Option[JavaFunctional]),', "The checker's reading of a lone parameter, R-1567's site.", CHECK),
+  (DRIFT_SECTION, 'The decision sites that your skeptic names, and where to look in your rung.', CHECK),
+  (FORKS_SECTION, 'The defaults you build.', CHECK),
+]
+
+G3_BRIEFING = [
+  ('ledger:1516', 'A dotted and a functional method of one name in one body, loaded, which closes.', CHECK),
+  ('ledger:1589', 'A hidden field refused beside an inherited method, which closes.', CHECK),
+  ('doc:explorations/reviews/run3-questions-2026-12-20.md#4.4 Recommendation (the default): (a), the letter', 'The XXX9c question settled: the letter, the condition to restore and the test.', CHECK),
+  ('doc:explorations/reviews/run3-questions-fable-read-2026-12-20.md#3. Question (c)', "The read's check of the letter against the team's XXX9c."),
+  (SPEC + 'advanced/overloading.tex#Principles of Overloading', 'One name for a dotted and a functional method, directly or by inheritance.', CHECK),
+  (SPEC + 'basic/traits.tex#hidden', 'A hidden field has no implicit getter.'),
+  ('F-580', 'The refusal as run 3 built it, by name binding on both paths.'),
+  ('code:' + SRC + 'scala_src/disambiguator/ExprDisambiguator.scala#  private def checkDottedBesideFunctional(params: Option[List[Param]], decls: List[Decl],', 'The refusal that the letter widens, with its own reading of fields.', CHECK),
+  ('code:' + SRC + 'scala_src/disambiguator/ExprDisambiguator.scala#  private def checkAccessorsBesideInherited(params: Option[List[Param]], decls: List[Decl],', 'The getter rule, which counts every field as a getter.', CHECK),
+  ('code:' + SRC + 'compiler/desugarer/DesugaringVisitor.java#    private LinkedList<Decl> makeGetterSetters(final Id owner,', "The desugarer's rule for which fields declare accessors."),
+  (DRIFT_SECTION, 'The decision sites that your skeptic names, and where to look in your rung.', CHECK),
+  (FORKS_SECTION, 'The defaults you build.', CHECK),
+]
+
+A3_BRIEFING = [
+  ('ledger:1590', 'An exported alias of an array type refused, which closes.', CHECK),
+  ('ledger:1591', 'An exported alias compared as parsed, not as scanned text, which closes.', CHECK),
+  ('ledger:1592', 'A type declaration in the reach of another of its name, accepted, which closes.', CHECK),
+  ('ledger:1593', "An exported header's where clause ignored, which closes.", CHECK),
+  ('P-197', 'Aliases as the Working Draft defines them.', CHECK),
+  (SPEC + 'basic/components/source-code.tex#Export Statements', 'A declaration satisfied only by the same one, its footnote on the scanned text.', CHECK),
+  (SPEC + 'basic/declarations.tex#Reach and Scope of Declarations', 'Two declarations of one name in one reach, a static error unless one shadows the other.'),
+  ('F-550', 'The export check of an alias as built.'),
+  ('code:' + SRC + 'scala_src/typechecker/ExportChecker.scala#  private def equalTypeAliases(inAPI: TypeAlias, inComp: TypeAlias): Boolean =', "The export check's comparison of two aliases.", CHECK),
+  ('code:' + SRC + 'scala_src/typechecker/ExportChecker.scala#  private def equalTraitTypeHeaders(inAPI:  TraitTypeHeader,', 'The comparison of two headers, which reads no where clause.'),
+  ('code:' + SRC + 'compiler/disambiguator/LocalTypeAliasEnv.java#public class LocalTypeAliasEnv extends DelegatingTypeNameEnv {', "A where clause's alias scope, which hides a type of the enclosing scope."),
+  (DRIFT_SECTION, 'The decision sites that your skeptic names, and where to look in your rung.', CHECK),
+  (FORKS_SECTION, 'The defaults you build.', CHECK),
+]
+
+K3_BRIEFING = [
+  ('doc:explorations/representation-design/00-rungs.md#The table@K3, one template-parameter rule', "The rung table's K3: the one function and its proof.", CHECK),
+  ("doc:explorations/reviews/compiler-architecture-review-2026-12-14.md#1.11 Cells and generated classes' template parameters", 'The three copies, and the cells beside them.', CHECK),
+  ('F-570', 'The byte oracle across two builds, its rule of work and its limits, the atomic programs among them.', CHECK),
+  ('F-575', "K4's one cell emitter, as built."),
+  ('F-561', 'A position takes a role, the field written at FIELD.'),
+  ('code:' + SRC + 'compiler/codegen/CodeGen.java#    public String delegate(Expr x, String result, String init, List<VarCodeGen> freeVars, BASet<VarType> fvts) {', 'One of the three sites of the template-parameter lines.', CHECK),
+  ('code:' + SRC + 'compiler/codegen/VarCodeGen.java#    static void castCellValue(MethodVisitor mv, Type fortressType, APIName ifNone) {', "One of the two casts after a cell's read."),
+  ('code:' + SRC + 'runtimeSystem/BaseTask.java#    public static boolean inATransaction() {', 'One of the four answers to whether a transaction runs.'),
+  ('doc:explorations/compile-ladder/rung-compiled-cell-access-emitter/SKEPTIC.md#The drift check', "K4's skeptic's places, from which the settled fixes come."),
+  (REC + 'The rulings on tests written first, and the principles held for his review', 'No test first for a consolidation, which deletes every copy that it replaces.', CHECK),
+  (DRIFT_SECTION, 'The decision sites that your skeptic names, and where to look in your rung.', CHECK),
+  (FORKS_SECTION, 'The defaults you build.', CHECK),
+]
+
+J_BRIEFING = [
+  ('ledger:1069', 'The barrier that a schedule of the pool times out, which closes.', CHECK),
+  ('doc:explorations/reviews/batch-42c-review.md#6. The gate, its red run judged, and microGPT', 'The reading of the schedule, and the three ways to repair the test.', CHECK),
+  ('doc:explorations/compile-ladder/climb-batch-42c/JUDGE-gate.md#2. ArrayStoreJUTest', "The gate judge's ruling on the test."),
+  ('code:' + SRC + 'compiler/runtimeValues/ArrayStoreJUTest.java#    public void testFourTasksAddIntoOneElementInsideAtomic() {', 'The case that you repair.', CHECK),
+  ('code:' + SRC + 'runtimeSystem/FortressTaskRunnerGroup.java#    public FortressTaskRunnerGroup(int groupSize) {', 'The pool of exactly four threads.'),
+  (DRIFT_SECTION, 'The decision sites that your skeptic names, and where to look in your rung.', CHECK),
+  (FORKS_SECTION, 'The defaults you build.', CHECK),
+]
+
 KEY_FIXES = {
   'code:' + SRC + 'compiler/NamingCzar.java#    public static String jvmMethodDesc(com.sun.fortress.nodes.Type type,':
     ('code:' + SRC + 'compiler/NamingCzar.java#    public static String jvmTypeDesc(final com.sun.fortress.nodes.Type type,',
@@ -481,10 +626,11 @@ KEY_FIXES = {
 
 RUNS = {'1': ('H', 'A', 'C', 'Z', 'F', 'D', 'L', 'T', 'E', 'U', 'W1'),
         '2': ('K1', 'Q', 'G', 'S', 'B', 'W2', 'Z2', 'M1', 'M2'),
-        '3': ('I', 'D2', 'D3', 'K2', 'K4', 'W3', 'Z3', 'G2', 'Q2', 'A2', 'P')}
-OPTIONAL = {'1': (), '2': (), '3': ()}
-ORDER = RUNS['1'] + RUNS['2'] + RUNS['3']
-_B = {'H': H_BRIEFING, 'A': A_BRIEFING, 'C': C_BRIEFING, 'Z': Z_BRIEFING, 'F': F_BRIEFING, 'D': D_BRIEFING, 'L': L_BRIEFING, 'T': T_BRIEFING, 'E': E_BRIEFING, 'U': U_BRIEFING, 'W1': W1_BRIEFING, 'K1': K1_BRIEFING, 'Q': Q_BRIEFING, 'G': G_BRIEFING, 'S': S_BRIEFING, 'B': B_BRIEFING, 'W2': W2_BRIEFING, 'Z2': Z2_BRIEFING, 'M1': M1_BRIEFING, 'M2': M2_BRIEFING, 'I': I_BRIEFING, 'D2': D2_BRIEFING, 'D3': D3_BRIEFING, 'K2': K2_BRIEFING, 'K4': K4_BRIEFING, 'W3': W3_BRIEFING, 'Z3': Z3_BRIEFING, 'G2': G2_BRIEFING, 'Q2': Q2_BRIEFING, 'A2': A2_BRIEFING, 'P': P_BRIEFING}
+        '3': ('I', 'D2', 'D3', 'K2', 'K4', 'W3', 'Z3', 'G2', 'Q2', 'A2', 'P'),
+        '4': ('V', 'I2', 'Z4', 'D4', 'W4', 'G3', 'A3', 'K3', 'J')}
+OPTIONAL = {'1': (), '2': (), '3': (), '4': ()}
+ORDER = RUNS['1'] + RUNS['2'] + RUNS['3'] + RUNS['4']
+_B = {'H': H_BRIEFING, 'A': A_BRIEFING, 'C': C_BRIEFING, 'Z': Z_BRIEFING, 'F': F_BRIEFING, 'D': D_BRIEFING, 'L': L_BRIEFING, 'T': T_BRIEFING, 'E': E_BRIEFING, 'U': U_BRIEFING, 'W1': W1_BRIEFING, 'K1': K1_BRIEFING, 'Q': Q_BRIEFING, 'G': G_BRIEFING, 'S': S_BRIEFING, 'B': B_BRIEFING, 'W2': W2_BRIEFING, 'Z2': Z2_BRIEFING, 'M1': M1_BRIEFING, 'M2': M2_BRIEFING, 'I': I_BRIEFING, 'D2': D2_BRIEFING, 'D3': D3_BRIEFING, 'K2': K2_BRIEFING, 'K4': K4_BRIEFING, 'W3': W3_BRIEFING, 'Z3': Z3_BRIEFING, 'G2': G2_BRIEFING, 'Q2': Q2_BRIEFING, 'A2': A2_BRIEFING, 'P': P_BRIEFING, 'V': V_BRIEFING, 'I2': I2_BRIEFING, 'Z4': Z4_BRIEFING, 'D4': D4_BRIEFING, 'W4': W4_BRIEFING, 'G3': G3_BRIEFING, 'A3': A3_BRIEFING, 'K3': K3_BRIEFING, 'J': J_BRIEFING}
 IDS = tuple(r for r in ORDER if _B[r])
 assert all([e[0] for e in _B[r]].count(FORKS_SECTION) == 1 for r in IDS), 'each briefing names the forks once'
 assert all([e[0] for e in _B[r]].count(DRIFT_SECTION) == 1 for r in IDS), 'each briefing names the drift check once'
