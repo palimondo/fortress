@@ -119,7 +119,9 @@ The change is in the checker's Scala and in the disambiguator and the expander, 
 - `ant testQuick`: 'BUILD SUCCESSFUL', 'Total time: 11 minutes 53 seconds'; the compiler track 'Tests run: 1688, Failures: 0, Errors: 0', the library track 'Tests run: 69, Failures: 0, Errors: 0', the othercompiler track 'Tests run: 105, Failures: 0, Errors: 0'.
 - `ant testOneLibrary`: 'BUILD SUCCESSFUL', 'Total time: 15 minutes 48 seconds'; the onelibrary track 'Tests run: 892, Failures: 0, Errors: 0'.
 - `ant testSystem`: 'BUILD SUCCESSFUL', 'Total time: 10 minutes 34 seconds'; the four shards 'Tests run: 272', '275', '268' and '274', 1,089 in all, each 'Failures: 0, Errors: 0'.
-- The demo driver (`tests-running.md`, "Outside the gate": the change edits phases that both paths run): PENDING
+- The demo driver (`tests-running.md`, "Outside the gate": the change edits phases that both paths run), `bash tmp/run-demos.sh tmp/demos` beside `testSystem`: 'demos: 52 run, 52 reached their end', `EXIT=0`.
+
+Each ran on b800a0070b, built; no code changed after it.
 
 ## The interpreter's suite on the compiled path (the brief's step 10)
 
