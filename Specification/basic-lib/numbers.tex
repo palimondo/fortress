@@ -26,7 +26,8 @@ of dividing zero by zero or of adding \EXP{-\infty} to \EXP{+\infty}.
 
 The number types of this chapter are
 the integer types \EXP{\mathbb{Z}}, \EXP{\mathbb{Z}64}, \EXP{\mathbb{Z}32},
-\EXP{\mathbb{N}64}, and \EXP{\mathbb{N}32} (\secref{basic-integers}),
+\EXP{\mathbb{Z}16}, \EXP{\mathbb{Z}8}, \EXP{\mathbb{N}64}, \EXP{\mathbb{N}32},
+\EXP{\mathbb{N}16}, and \EXP{\mathbb{N}8} (\secref{basic-integers}),
 the rational type \EXP{\mathbb{Q}},
 and the floating-point types \EXP{\mathbb{R}64} (\STR{RR64}) and \EXP{\mathbb{R}32} (\STR{RR32}).
 They are siblings under the trait \TYP{Number}:
@@ -38,13 +39,13 @@ Those among the integer types are given in \secref{basic-integers};
 the others are these:
 
 \begin{tabbing}
-\EXP{\mathbb{Q}} (\STR{QQ}) coerces from \EXP{\mathbb{Z}}, \EXP{\mathbb{Z}64}, \EXP{\mathbb{Z}32}, \EXP{\mathbb{N}64}, and \EXP{\mathbb{N}32}, and from both numeral types (\secref{literals}).
+\EXP{\mathbb{Q}} (\STR{QQ}) coerces from \EXP{\mathbb{Z}}, \EXP{\mathbb{Z}64}, \EXP{\mathbb{Z}32}, \EXP{\mathbb{Z}16}, \EXP{\mathbb{Z}8}, \EXP{\mathbb{N}64}, \EXP{\mathbb{N}32}, \EXP{\mathbb{N}16}, and \EXP{\mathbb{N}8}, and from both numeral types (\secref{literals}).
 \\
-\EXP{\mathbb{R}64} (\STR{RR64}) coerces from \EXP{\mathbb{R}32}, from \EXP{\mathbb{Z}32}, and from both numeral types.
+\EXP{\mathbb{R}64} (\STR{RR64}) coerces from \EXP{\mathbb{R}32}, from \EXP{\mathbb{Z}32}, \EXP{\mathbb{Z}16}, \EXP{\mathbb{Z}8}, \EXP{\mathbb{N}16}, and \EXP{\mathbb{N}8}, and from both numeral types.
 \\
 \EXP{\mathbb{R}32} (\STR{RR32}) coerces from both numeral types.
 \end{tabbing}
-Each of the five integer types coerces from \TYP{NaturalNumeral} too.
+Each of the nine integer types coerces from \TYP{NaturalNumeral} too.
 A coercion from a numeral type is generic over the numeral's four numbers, the
 static arguments of its type, as
 \EXP{\KWD{coerce}\llbracket\KWD{nat} n,\KWD{nat} r,\KWD{nat} v\rrbracket(x\COLON \TYP{NaturalNumeral}\llbracket{}n,r,v\rrbracket)},
@@ -54,6 +55,13 @@ of the type, into \EXP{\mathbb{R}64} and \EXP{\mathbb{R}32}.
 Since no value of a numeral type exists when a program runs, a numeral type
 declares no \EXP{=} with a number type, and no number type declares one with a
 numeral type.
+\revision{revival-small-integers}{Before this revision the passage named five
+integer types.
+\Library\ now declare the 8- and 16-bit types \EXP{\mathbb{Z}8},
+\EXP{\mathbb{Z}16}, \EXP{\mathbb{N}8} and \EXP{\mathbb{N}16} too, each of which
+coerces from \TYP{NaturalNumeral} and into \EXP{\mathbb{Q}}, and into
+\EXP{\mathbb{R}64} (\secref{revival-int-float}); no integer type coerces into
+\EXP{\mathbb{R}32}.}
 
 Every other conversion between number types is written explicitly;
 in particular, a conversion into \EXP{\mathbb{R}64} from
