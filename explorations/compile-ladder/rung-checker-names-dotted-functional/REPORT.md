@@ -2,7 +2,7 @@
 
 problem: R-1511, R-1516, R-1557 (`explorations/fortress-gap-ledger.md:802`, `:804`, `:816`), the dispatch edge-case suite's K3 and K9 (`explorations/reviews/dispatch-edge-suite-2026-12-17.md:162`, `:168`); run 2's G's settled fix (`explorations/compile-ladder/rung-checker-getter-beside-method/REPORT.md`, section 9).
 spec: `Specification/advanced/overloading.tex:37-55` ("Principles of Overloading": the two shadowing rules and "must not have a functional method declaration and a dotted method declaration with the same name, either directly or by inheritance"); `Specification/basic/declarations.tex:476-533` (shadowing, "Reach and Scope of Declarations"); `Specification/basic/traits.tex:555`, `:584-591`.
-precedent: `ProjectFortress/src/com/sun/fortress/scala_src/disambiguator/ExprDisambiguator.scala:1024-1079` (run 2's G, `checkAccessorsBesideInherited`, a refusal at name binding beside `partitionDecls`); walk's copy of the rule, `interpreter/evaluator/values/OverloadedFunction.java:2594-2599` at the base.
+precedent: `ProjectFortress/src/com/sun/fortress/scala_src/disambiguator/ExprDisambiguator.scala:1024-1079` (run 2's G, `checkAccessorsBesideInherited`, a refusal at name binding beside `partitionDecls`); walk's copy of the rule, `interpreter/evaluator/values/OverloadedFunction.java:2587-2599` at the base.
 deviation: the call that a dotted method shadows is refused by the type check and by walk's call, not with name binding's own words, since name binding has no types: name binding binds the call to the dotted methods alone, `ExprDisambiguator.scala:713-736`; the rule on a dotted and a functional method of one name refuses only a pair with an inherited member, the narrower reading of fork X29 that keeps the team's `compiler_tests/XXX9c` valid, `ExprDisambiguator.scala:1084-1130`; step 5, what a type provides read once, not taken (section 5), `STypesUtil.scala:2311-2407`.
 historical: `ProjectFortress/src/com/sun/fortress/scala_src/disambiguator/ExprDisambiguator.scala`, `ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala`, `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java`, `ProjectFortress/tests/DottedMethodScopeInheritance.fss` (a case added).
 
@@ -149,7 +149,7 @@ On `55114c94f4`, the final code, each once, the skill's rule for a change of nam
 
 An earlier `ant testQuick`, on `3f7d8ea903` (the wider reading of step 4), ended "Tests run: 1688, Failures: 1" in the compiler track, the team's `compiler_tests/XXX9c` (section 6); the runs above are on the code that followed it. Two runs of `testQuick` and one of the distance stage on `9afea5308b` were stopped when a correction of code followed their start (the hidden field, `3f7d8ea903`); none of their results is cited.
 
-DEMOS_PLACEHOLDER
+The team demos (the driver of `explorations/compile-ladder/rung-team-demos/REPORT.md`, section 13, saved as `tmp/run-demos.sh`), once after the last edit of code, on `55114c94f4`: `bash tmp/run-demos.sh tmp/rung-checker-names-dotted-functional/demos` printed `demos: 52 run, 52 reached their end`.
 
 The count stage, `explorations/coordinator/tools/checker-count/run.sh`, on `55114c94f4`, the final code: its table equals the last landed gate's, `explorations/compile-ladder/climb-batch-42b/gate/checker-count.txt` (`diff` prints nothing), `#total 0`, `#locations 0`, `#crash none`.
 
