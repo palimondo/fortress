@@ -13,6 +13,8 @@ package com.sun.fortress.compiler.runtimeValues;
 
 import java.lang.invoke.MethodHandle;
 
+import com.sun.fortress.runtimeSystem.Naming;
+
 /**
  * The payload of the value object ZZ32, its JVM int.  The code generator writes the
  * object's class, which extends this one; this class extends nothing generated, and
@@ -29,11 +31,12 @@ public abstract class FZZ32 extends FValue {
     /**
      * A size read as a value, which the class loader stamps as its text where
      * it lies beyond ZZ32: a ZZ32, which raises IntegerOverflow where the size
-     * does not fit, as a checked conversion does.
+     * does not fit, as a checked conversion does. ZZ32's values are an int
+     * parameter's, so the size fits where Naming.sizeOutOfKind fits it to one.
      */
     public static FZZ32 makeSize(String s) {
         java.math.BigInteger b = new java.math.BigInteger(s);
-        if (b.bitLength() > 31) throw Utility.makeFortressException("IntegerOverflow");
+        if (Naming.sizeOutOfKind(b, s, false, true) != null) throw Utility.makeFortressException("IntegerOverflow");
         return make(b.intValue());
     }
 
