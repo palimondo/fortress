@@ -364,7 +364,15 @@ a more specific declaration.
 Formally, a declaration $\f(\Ps)$ is \emph{more specific} than a declaration
 $\f(\Qs)$ if $\Ps \strictsubtype \Qs$.  Similarly, a declaration
 $\Ps_0.\f(\Ps)$ is more specific than a declaration $\Qs_0.\f(\Qs)$
-if $\Ps_0 \strictsubtype \Qs_0$ and $\Ps \strictsubtype \Qs$.
+if $(\Ps_0, \Ps) \strictsubtype (\Qs_0, \Qs)$, that is, if
+$\Ps_0 \Ovrsubtype \Qs_0$ and $\Ps \Ovrsubtype \Qs$ and the receiver type or the
+parameter type differs.
+\revision{revival-dotted-specificity}{The Working Draft of February 2011 asked
+here that the receiver type and the parameter type each be a strict subtype of
+the other declaration's, so that of two dotted methods of one trait, whose
+receivers are the same, neither was more specific than the other.
+The Meet Rule for Dotted Methods (\secref{more-specific-rule}) compares the
+receiver and the parameter types as one tuple, as this sentence now does.}
 (See \secref{resolving-coercion} for how coercion
 changes the definition of ``more specific''.)
 Restrictions on the definition of overloaded functionals

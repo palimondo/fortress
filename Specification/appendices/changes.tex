@@ -7455,6 +7455,78 @@ line 546:
 \item[Route C] The same under route~C.
 \end{description}
 
+\subsection{The specificity of a dotted method declaration}
+\seclabel{revival-dotted-specificity}
+
+\begin{description}
+\item[Affected section] \secref{resolving-overloading}.
+\item[Change] The sentence by which a dotted method declaration
+$\Ps_0.\f(\Ps)$ is more specific than a declaration $\Qs_0.\f(\Qs)$ compares
+the receiver type and the parameter type as one tuple,
+$(\Ps_0, \Ps) \strictsubtype (\Qs_0, \Qs)$: each is a subtype of the other
+declaration's, and the receiver type or the parameter type differs.
+The passage has a box.
+\item[Rationale] This change does not follow from route~A; it states the
+relation by which the text's own rules for dotted methods, and both
+implementations, order two dotted method declarations, where the sentence,
+read with both relations strict, disagreed with them.
+The Meet Rule for Dotted Methods applies where neither $(\Ps_0, \Ps)$ nor
+$(\Qs_0, \Qs)$ is a subtype of the other (\secref{more-specific-rule}), so it
+reads the receiver and the parameters as one tuple; and the restrictions on
+overloaded declarations guarantee that among the applicable declarations one
+is more specific than all the others (\secref{resolving-overloading}), which
+the sentence read with both relations strict could not give for two dotted
+methods of one trait, whose receivers are the same and whose parameter types
+are ordered.
+The rationale of \secref{revival-self-comprises} already counts a dotted
+method's receiver among the declared parameter types that are compared.
+Since an ambiguous call is a static error, a dotted call of whose applicable
+declarations none is more specific than every other, and of which no override
+decides one, is a static error: the overloading rules admit a set of dotted
+methods by the Subtype Rule, the Incompatibility Rule or the Meet Rule for
+Dotted Methods, and only the Meet Rules for functions and for functional
+methods are also satisfied by declarations that together cover a meet
+(\secref{more-specific-rule}), so a dotted call has none of the several most
+specific declarations that a call whose argument stands between a trait with a
+\KWD{comprises} clause and its listed types may have.
+A reversal to the Working Draft's wording would order no two dotted methods of
+one trait, so that a call applicable to both would be ambiguous; it would need
+both implementations to compare the receiver and the parameter types apart, and
+the Meet Rule for Dotted Methods to be worded to match.
+The full reasoning is in
+\nolinkurl{explorations/compile-ladder/rung-checker-dotted-tie-refused/decision-record.md}
+in the revival's repository.
+\item[Effect] Both implementations compare two dotted method declarations as
+the sentence now says, the receiver first in one tuple with the parameter
+types; a call of two overloaded dotted methods of one trait runs the one whose
+parameter type is the narrower, on both paths.
+The compiled type checker refuses a dotted call, a getter read or a setter
+assignment of whose applicable declarations none is more specific than every
+other, unless an override decides one: ``Ambiguous method invocation'',
+``Ambiguous setter assignment'' or ``Ambiguous getter read''
+(\nolinkurl{ProjectFortress/compiler_tests/XXXTwoBoundsMemberAmbiguousChecker.test}
+in the revival's repository).
+The interpreter checks no static types, and loads a program that holds such a
+call.
+Departures: the compiled type checker reads the receiver of a dotted method of
+a trait with a \KWD{comprises} clause as the trait's self type, not as the
+trait type in which the method appears (row~1438 of the revival's gap ledger),
+and refuses as ambiguous a call that a subtrait's varargs dotted method and an
+inherited dotted method take at two arguments, where the subtrait's is more
+specific by its receiver (row~1553); the interpreter, of an object's generic
+dotted method and an inherited one with equal declared parameter types, runs
+the inherited one at a call on the object, where the object's is more specific
+by its receiver (row~1271).
+\item[Original text] \nolinkurl{Specification-1.0-frozen/basic/overloading.tex},
+lines 283--285:
+\begin{quote}
+Similarly, a declaration
+$\Ps_0.\f(\Ps)$ is more specific than a declaration $\Qs_0.\f(\Qs)$
+if $\Ps_0 \strictsubtype \Qs_0$ and $\Ps \strictsubtype \Qs$.
+\end{quote}
+\item[Route C] The same under route~C.
+\end{description}
+
 \subsection{Passages not yet revised}
 \seclabel{revival-notrevised}
 
