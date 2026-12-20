@@ -232,7 +232,7 @@ Two notes under `explorations/coordinator/map/` help you find where a fix belong
 
 ## Testing an edit here
 
-- For a quick loop on an edit of the checker or the code generator, compile the edited class into a scratch directory, and run the compiler with that directory first on its class path. Give each run a fresh copy of the caches, because nothing checks the caches against the compiler that wrote them, and a compile of an unchanged program with a jar writes nothing:
+- For a quick loop on an edit of the checker or the code generator, compile the edited class into a scratch directory, and run the compiler with that directory first on its class path. Nothing checks the caches against the compiler that wrote them, and a compile of an unchanged program writes nothing. Give each run a fresh copy of the caches:
 
       Q=$PWD/tmp/quick ; export FORTRESS_CACHES=$Q/caches ; CP=$(bin/fortress_classpath | tail -1)
       mkdir -p $Q/classes && javac -nowarn -cp "$CP" -d $Q/classes ProjectFortress/src/com/sun/fortress/<path>/X.java

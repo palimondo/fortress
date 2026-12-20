@@ -141,5 +141,5 @@ Two messages look like a skipped step, but usually show a defect:
 
 Two more facts help you read a run:
 
-- A `fortress compile` of a source that did not change, and whose jar exists, writes nothing and exits 0.
+- A `fortress compile` of a source that did not change writes nothing and exits 0, also if its jar was deleted. The run then prints "Resource not found". To compile it again, delete its entries in each cache of the caches folder, or use a fresh copy of the caches.
 - A library compile that failed or was killed wrote nothing, or only its jar. Programs link the old jar with no warning until you fix the error and compile that component again.
