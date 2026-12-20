@@ -58,6 +58,11 @@ object Ob extends Tm
   below(): String = m("s")
 end
 
+object Os
+  m(x: ZZ32): String = "Os.m(x: ZZ32)"
+  inner(n: ZZ32): String = m(n)
+end
+
 trait Tk
   k(x: Any): String = "Tk.k(x: Any)"
 end
@@ -89,6 +94,7 @@ run():()=do
   assert(Om.inner(), "Tm.m(x: String)", "inside trait Tm, m names its dotted method")
   assert(m(n), "top-level m(x: ZZ32)", "outside the trait, m names the top-level function")
   assert(Ob.below(), "Tm.m(x: String)", "inside an object that extends Tm, m names Tm's dotted method")
+  assert(Os.inner(n), "Os.m(x: ZZ32)", "inside Os, m names its own dotted method, though the top-level m takes the argument too")
   x: Any = n
   tk: Tk = Ok
   pk: Tk = Pk

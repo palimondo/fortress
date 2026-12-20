@@ -160,7 +160,9 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
         // Include trait declarations and inherited methods
         val (vars, gettersAndSetters, fns) = partitionDecls(decls, params)
         val inheritedMs = inheritedMethods(extendsClause)
-        checkAccessorsBesideInherited(old_params, decls, fns, extendsClause, name)
+        val provided = exprProvidedMembers(extendsClause, env)
+        checkAccessorsBesideInherited(old_params, decls, fns, provided, name)
+        checkDottedBesideFunctional(old_params, decls, provided, name, name.getText)
         // Do not extend the environment with "fields", getters, or setters in a trait.
         // References to all three must have an explicit receiver.
         extendWithVars(Set(NF.makeId(span, "self")))
@@ -248,7 +250,9 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
         // Include trait declarations and inherited methods
         val (vars, gettersAndSetters, fns) = partitionDecls(decls, params)
         val inheritedMs = inheritedMethods(extendsClause)
-        checkAccessorsBesideInherited(old_params, decls, fns, extendsClause, name)
+        val provided = exprProvidedMembers(extendsClause, env)
+        checkAccessorsBesideInherited(old_params, decls, fns, provided, name)
+        checkDottedBesideFunctional(old_params, decls, provided, name, name.getText)
         val fields = params ++ vars
         // Do not extend the environment with "fields", getters, or setters in a trait.
         // References to all three must have an explicit receiver.
@@ -337,7 +341,9 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
         // Include trait declarations and inherited methods
         val (vars, gettersAndSetters, fns) = partitionDecls(decls, Set[Id]())
         val inheritedMs = inheritedMethods(extendsClause)
-        checkAccessorsBesideInherited(params, decls, fns, extendsClause, oe)
+        val provided = exprProvidedMembers(extendsClause, env)
+        checkAccessorsBesideInherited(params, decls, fns, provided, oe)
+        checkDottedBesideFunctional(params, decls, provided, oe, "The object expression")
         val old_env = env
         extendWithVars(Set(NF.makeId(span, "self")))
         extendWithFields(vars)
@@ -704,15 +710,29 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
 
   private def error(s:String, n:HasAt) = errors.add(StaticError.make(s,n))
 
-  private def extendWithMethods(definedDecls: Set[FnDecl]): Unit =
-    extendWithFns(definedDecls,
-                  extractDefinedFnNames(definedDecls.filter(!NU.isFunctionalMethod(_)))
-                  .map(_.asInstanceOf[IdOrOp].getText))
-
-  private def extendWithFns(definedDecls: Set[FnDecl],
-                            allowedShadowings: Set[String]): Unit = {
-    checkForShadowingFunctions(extractDefinedFnNames(definedDecls), allowedShadowings)
-    extendWithFnsNoCheck(definedDecls)
+  /**
+   * The dotted methods that a trait or object declaration or object expression declares or
+   * inherits, in scope in its body. Each one named by an identifier shadows there every
+   * other declaration of its name: a top-level function, and a functional method that
+   * another type provides (declarations.tex, "Reach and Scope of Declarations";
+   * overloading.tex, "Principles of Overloading"). So a call of that name in the body is a
+   * call of those dotted methods alone, and one that none of them takes is a static error.
+   */
+  private def extendWithMethods(definedDecls: Set[FnDecl]): Unit = {
+    checkForShadowingFunctions(extractDefinedFnNames(definedDecls),
+                               extractDefinedFnNames(definedDecls.filter(!NU.isFunctionalMethod(_)))
+                               .map(_.asInstanceOf[IdOrOp].getText))
+    def named(d: FnDecl, text: String) = NU.getName(d) match {
+      case n: Id => n.getText == text
+      case _ => false
+    }
+    env = new LocalFnEnv(env, toJavaSet(definedDecls)) {
+      override def unambiguousFunctionNames(name: IdOrOp): JSet[IdOrOp] = name match {
+        case id: Id if id.getApiName.isNone && definedDecls.exists(named(_, id.getText)) =>
+          toJavaSet(definedDecls.filter(named(_, id.getText)).map(_.getUnambiguousName: IdOrOp))
+        case _ => super.unambiguousFunctionNames(name)
+      }
+    }
   }
 
   private def extendWithFnsNoCheck(definedFunctions: Set[FnDecl]) =
@@ -1003,38 +1023,54 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
    * Getter and setter names may not overlap ordinary method names (traits.tex, "Method
    * Declarations"), among the members that a trait, object or object expression provides
    * where it inherits one of the two: its own, and the ones that its supertraits provide
-   * less each that an own declaration of its name at an equal parameter type keeps from
-   * being inherited, the parameter types read here by their number. An overlap of its own
-   * declarations is partitionDecls's. Each refusal is reported at the own declaration, or at
-   * the declaration (at) where both members are inherited.
+   * (provided, by extends entry) less each that an own declaration of its name keeps from
+   * being inherited, its
+   * parameter types read where name binding knows them, else their number
+   * (STypesUtil.keepsOut). An overlap of its own declarations is partitionDecls's. Each
+   * refusal is reported at the own declaration, or at the declaration (at) where both
+   * members are inherited.
    */
   private def checkAccessorsBesideInherited(params: Option[List[Param]], decls: List[Decl],
-                                            fns: Set[FnDecl], extendsClause: List[TraitTypeWhere],
+                                            fns: Set[FnDecl], provided: List[Set[ProvidedMember]],
                                             at: HasAt): Unit = {
     // its own fields, getters and setters, each a getter with no parameter, a setter with one
-    def accessor(name: Id, settable: Boolean) =
-      (name, 0) :: (if (settable) List((name, 1)) else Nil)
-    val ownAccessors: List[(Id, Int)] =
-      params.getOrElse(Nil).flatMap(p => accessor(p.getName, p.getMods.isSettable || p.getMods.isVar)) ++
+    def member(name: Id, ps: List[Param], types: Option[List[Type]]) =
+      ProvidedMember(name.getText, ps.size, types, true, -1)
+    def field(name: Id, settable: Boolean, t: JOption[TypeOrPattern]) =
+      (name, ProvidedMember(name.getText, 0, Some(Nil), true, -1)) ::
+      (if (settable)
+         List((name, ProvidedMember(name.getText, 1,
+                                    toOption(NU.optTypeOrPatternToType(t))
+                                      .filter(knownToNameBinding(_, env)).map(List(_)),
+                                    true, -1)))
+       else Nil)
+    val ownAccessors: List[(Id, ProvidedMember)] =
+      params.getOrElse(Nil).flatMap(p => field(p.getName, p.getMods.isSettable || p.getMods.isVar,
+                                               p.getIdType)) ++
       decls.flatMap {
         case SVarDecl(_, lhs, _) =>
-          lhs.flatMap(lv => accessor(lv.getName,
-                                     lv.isMutable || lv.getMods.isSettable || lv.getMods.isVar))
-        case SFnDecl(_, SFnHeader(_, mods, name: Id, _, _, _, ps, _), _, _, _) if mods.isGetterSetter =>
-          List((name, ps.size))
+          lhs.flatMap(lv => field(lv.getName,
+                                  lv.isMutable || lv.getMods.isSettable || lv.getMods.isVar,
+                                  lv.getIdType))
+        case SFnDecl(_, SFnHeader(sps, mods, name: Id, _, _, _, ps, _), _, _, _) if mods.isGetterSetter =>
+          List((name, member(name, ps, exprParamTypes(ps, !sps.isEmpty, env))))
         case _ => Nil
       }
-    val ownAcc = ownAccessors.map { case (id, k) => (id.getText, k) }.toSet
-    val ownMeth = fns.flatMap(fd => NU.getName(fd) match {
-      case id: Id => Some((id.getText, NU.getParams(fd).size))
+    val ownAcc = ownAccessors.map(_._2)
+    val ownMeth = fns.toList.flatMap(fd => NU.getName(fd) match {
+      case id: Id =>
+        val ps = toListFromImmutable(NU.getParams(fd))
+        Some(ProvidedMember(id.getText, ps.size,
+                            exprParamTypes(ps, !NU.getStaticParams(fd).isEmpty, env), false, -1))
       case _ => None
     })
-    val accNames = ownAcc.map(_._1)
-    val methNames = ownMeth.map(_._1)
+    val accNames = ownAcc.map(_.name).toSet
+    val methNames = ownMeth.map(_.name).toSet
     val own = ownAcc ++ ownMeth
-    val inherited = exprProvidedMembers(extendsClause, env).filter(m => !own((m._1, m._2)))
-    val inheritedAccNames = inherited.filter(_._3).map(_._1)
-    val inheritedMethNames = inherited.filter(!_._3).map(_._1)
+    val inherited = provided.flatten.toSet.filter(m =>
+      m.self < 0 && !own.exists(o => keepsOut(o, m)))
+    val inheritedAccNames = inherited.filter(_.accessor).map(_.name)
+    val inheritedMethNames = inherited.filter(!_.accessor).map(_.name)
     for (id <- ownAccessors.map(_._1).distinct
          if inheritedMethNames(id.getText) && !methNames(id.getText))
       error(accessorBesideMethod, id)
@@ -1043,6 +1079,58 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
       error(accessorBesideMethod, name)
     for (n <- inheritedAccNames & inheritedMethNames if !accNames(n) && !methNames(n))
       error(accessorBesideMethod, at)
+  }
+
+  /**
+   * A trait or object declaration or object expression must not have a functional method
+   * declaration and a dotted method declaration with the same name, either directly or by
+   * inheritance (overloading.tex, "Principles of Overloading"); a getter, a setter and a
+   * field that declares one (traits.tex, "Abstract Field Declarations") are dotted methods. The
+   * names read are those that the overloading check reads: identifiers, and operators that
+   * NodeUtil.validOp admits. A type that has both of one name, one of them or both
+   * inherited, is refused at at where they are not all declared in one body, its own or a
+   * supertrait's (provided, by extends entry, each member with the type that declares it),
+   * unless it declares none of them and one supertrait alone provides them, which is judged
+   * itself; a pair that one body declares both of is not refused here.
+   */
+  private def checkDottedBesideFunctional(params: Option[List[Param]], decls: List[Decl],
+                                          provided: List[Set[ProvidedMember]], at: HasAt,
+                                          what: String): Unit = {
+    def checked(n: String) =
+      com.sun.fortress.parser_util.IdentifierUtil.validId(n) || NU.validOp(n)
+    def text(n: IdOrOpOrAnonymousName): List[String] = n match {
+      case n: IdOrOp => List(n.getText)
+      case _ => Nil
+    }
+    // a field declares a getter unless it is hidden, and a setter if it is settable or mutable
+    val ownFields = params.getOrElse(Nil).filter(p => !p.getMods.isHidden || p.getMods.isSettable ||
+                                                     p.getMods.isVar).map(_.getName) ++
+      decls.flatMap {
+        case SVarDecl(_, lhs, _) =>
+          lhs.filter(lv => !lv.getMods.isHidden || lv.isMutable || lv.getMods.isSettable ||
+                           lv.getMods.isVar).map(_.getName)
+        case _ => Nil
+      }
+    val ownFns = decls.collect { case fd: FnDecl => fd }
+    val ownDotted = (ownFields.map(_.getText) ++
+                     ownFns.filter(!NU.isFunctionalMethod(_)).flatMap(d => text(NU.getName(d)))).toSet
+    val ownFunctional = ownFns.filter(NU.isFunctionalMethod(_)).flatMap(d => text(NU.getName(d))).toSet
+    def names(ms: Set[ProvidedMember], functional: Boolean) =
+      ms.filter(m => (m.self >= 0) == functional).map(_.name)
+    val dotted = ownDotted ++ provided.flatMap(names(_, false))
+    val functional = ownFunctional ++ provided.flatMap(names(_, true))
+    // the bodies that declare the members of the name n that the type has
+    def bodies(n: String): Set[AnyRef] =
+      (if (ownDotted(n) || ownFunctional(n)) Set[AnyRef](this) else Set[AnyRef]()) ++
+      provided.flatMap(_.filter(_.name == n).map(_.in))
+    def oneSupertrait(n: String) =
+      !ownDotted(n) && !ownFunctional(n) && provided.count(_.exists(_.name == n)) == 1
+    for (n <- (dotted & functional).filter(checked).toList.sorted
+         if bodies(n).size > 1 && !oneSupertrait(n))
+      error(what + " has a functional method and a dotted method named " + n +
+            ", and a trait or object declaration or object expression must not have a functional" +
+            " method declaration and a dotted method declaration with the same name, either" +
+            " directly or by inheritance.", at)
   }
 
   private def joinFields(vars: Set[Id], new_vars: Set[Id]) =

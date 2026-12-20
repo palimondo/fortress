@@ -76,6 +76,7 @@ tests/DispatchRenamedGenericArmWalk.fss	one
 tests/DispatchSwappedGenericArmWalk.fss	one
 tests/DispatchSymmetricSortedWalk.fss	one
 tests/DivPrecedence.fss	one
+tests/DottedAndFunctionalOneNameRefused.fss	one
 tests/DottedMethodMeetGenericObjectBoxWalk.fss	one
 tests/DottedMethodMeetGenericObjectInstancesWalk.fss	one
 tests/DottedMethodMeetGenericObjectPairWalk.fss	one
@@ -83,6 +84,7 @@ tests/DottedMethodMeetGenericObjectTraitWalk.fss	one
 tests/DottedMethodMeetOwnWiderWalk.fss	one
 tests/DottedMethodMeetTraitOwnWiderWalk.fss	one
 tests/DottedMethodScopeInheritance.fss	one
+tests/DottedMethodShadowsRefused.fss	one
 tests/DottedVarargsMethodDispatch.fss	one
 tests/DoubleStruckNumberAliases.fss	one
 tests/ExclusionArrayScalarLibraryShapeWalk.fss	one
@@ -143,6 +145,7 @@ tests/GetterInheritedBesideMethodQP.fss	one
 tests/GetterInheritedBesideOwnMethod.fss	one
 tests/GetterReadMostSpecificWalk.fss	one
 tests/GrainKnobDefaultWalk.fss	one
+tests/HiddenFieldBesideFunctionalMethod.fss	one
 tests/ImportedCoverMeetRuleWalk.fss	one
 tests/InferContravariantWalk.fss	one
 tests/InferLoneBoundWalk.fss	one
@@ -256,6 +259,7 @@ tests/ReturnRuleAnyBesideTwoParamsRefused.fss	one
 tests/ReturnRuleTupleInstanceRefused.fss	one
 tests/SaturatingOperatorsWalk.fss	one
 tests/SequentialGeneratorMap.fss	one
+tests/SettableFieldBesideInheritedMethodRefused.fss	one
 tests/SetterTwoBoundsOneAppliesWalk.fss	one
 tests/ShouldRaiseNoExceptionWalk.fss	one
 tests/SignedAboveSignedRangeWalk.fss	one
