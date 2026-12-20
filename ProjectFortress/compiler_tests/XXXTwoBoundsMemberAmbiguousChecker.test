@@ -1,4 +1,4 @@
 tests=XXXTwoBoundsMemberAmbiguousChecker
 compile
-compile_err_contains=File XXXTwoBoundsMemberAmbiguousChecker.fss has 4 errors.
-compile_err_WIcontains=Ambiguous getter read X.fld
+compile_err_contains=File XXXTwoBoundsMemberAmbiguousChecker.fss has 8 errors.
+compile_err_matches=(?s).*Ambiguous getter read X\\.fld.*Ambiguous setter assignment X\\.w: .*Ambiguous setter assignment X\\.w: .*Ambiguous method invocation X\\.s: .*Ambiguous method invocation X\\.s: .*

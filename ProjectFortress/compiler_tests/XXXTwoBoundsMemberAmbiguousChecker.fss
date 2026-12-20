@@ -1,19 +1,32 @@
-(* A member read through a type parameter whose two bounds each give it, neither more specific, is an ambiguous call in either order of the bounds, as a getter read and as a method call; overloading.tex, section "Overloading Resolution", and expressions/field-access.tex, section "Dotted Field Accesses". *)
+(* A member read, called or assigned through a type parameter whose two bounds each give it, neither more specific, is an ambiguous call in either order of the bounds, as a getter read, a method call and a setter assignment, also where the two declarations differ in parameter type, since a dotted declaration is compared by its receiver and its parameter types both; overloading.tex, section "Overloading Resolution", and expressions/field-access.tex, section "Dotted Field Accesses". *)
 component XXXTwoBoundsMemberAmbiguousChecker
 export Executable
 
+trait Animal end
+object Dog extends Animal end
+
 trait A
   fld: ZZ32
+  getter w(): Dog
+  setter w(d: Dog): ()
   m(): ZZ32
+  s(d: Dog): ZZ32
 end
 trait B
   fld: String
+  getter w(): Animal
+  setter w(a: Animal): ()
   m(): String
+  s(a: Animal): ZZ32
 end
 readAB[\X extends { A, B }\](x: X): ZZ32 = x.fld
 readBA[\X extends { B, A }\](x: X): ZZ32 = x.fld
 callAB[\X extends { A, B }\](x: X): ZZ32 = x.m()
 callBA[\X extends { B, A }\](x: X): ZZ32 = x.m()
+assignAB[\X extends { A, B }\](x: X): () = x.w := Dog
+assignBA[\X extends { B, A }\](x: X): () = x.w := Dog
+sendAB[\X extends { A, B }\](x: X): ZZ32 = x.s(Dog)
+sendBA[\X extends { B, A }\](x: X): ZZ32 = x.s(Dog)
 
 run(): () = println("PASS")
 

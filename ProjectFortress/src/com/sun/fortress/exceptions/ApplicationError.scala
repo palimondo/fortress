@@ -203,7 +203,7 @@ case class AmbiguousInstanceError(arrow: ArrowType,
     val shown = instances.map(s => IterUtil.toString(toJavaList(s), "[\\", ", ", "\\]")).sorted
     "%s fits the call's arguments at more than one instance, %s, and no rule chooses one: ".
       format(OverloadingError.getSignature(Nil, arrow), shown.init.mkString(", ") + " and " + shown.last) +
-      "nothing static fixes its static arguments, and the call writes them."
+      "nothing static fixes its static arguments, and the call must write them."
   }
 }
 
