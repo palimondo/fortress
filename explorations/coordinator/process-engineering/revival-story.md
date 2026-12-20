@@ -129,7 +129,7 @@ A reading is one interpretation of a rule where the specification's text allows 
 A script rewrites the block below at each landing, from the plan and the gate. The rest of the page changes as the story moves on; it was last brought up to date on 15 December, after batch 41.
 
 <!-- stand:begin -->
-**Where it stands, at the landing of batch 42b on 19 December 2026**
+**Where it stands, at the landing of batch 42c on 20 December 2026**
 
 - **Phase:** 6 of 6, microGPT fast, is active; so is 4, the switch-over, finished in spirit, its last steps riding phase 6's batches; phases 1 to 3 and 5 are done. Since 17 November one batch can carry work of phases 4, 5 and 6.
 - **Checker count:** 0.
@@ -138,7 +138,7 @@ A script rewrites the block below at each landing, from the plan and the gate. T
 - **microGPT under the interpreter:** the flat program, the APL program and the Fable form of C5 pass the quick check.
 - **microGPT on the compiler:** compiled against the library, the flat program, the APL program and the Fable form of C5 pass the quick check.
 - **Speed:** compiled, a training step takes 10.81 ms for the flat program and 10.05 ms for C5 at one thread, against 0.113 ms in plain Java: about 96 and 89 times as long, measured at batch 41.
-- **Next:** batch 42c, the third run of batch 42.
+- **Next:** batch 42d, the fourth run of batch 42.
 <!-- stand:end -->
 
 ## 5. What happened
