@@ -835,7 +835,7 @@ object NumeralConversion {
     val uses = scala.collection.mutable.Map[(String, Boolean), (List[String], List[(String, String)])]()
     toListFromImmutable(c.getDecls).foreach {
       case f: FnDecl if f.getBody.isSome && (NU.getName(f) match {
-          case id: Id => id.getText.startsWith(com.sun.fortress.compiler.NamingCzar.LIFTED_COERCION_PREFIX)
+          case id: Id => com.sun.fortress.compiler.NamingCzar.isLiftedCoercionName(id.getText)
           case _ => false }) =>
         val pt = toListFromImmutable(f.getHeader.getParams) match {
           case List(p) => toOption(p.getIdType).collect { case t: Type if Types.isNumeralType(t) => t }

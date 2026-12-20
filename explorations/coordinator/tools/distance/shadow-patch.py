@@ -198,8 +198,8 @@ patch("compiler/codegen/CodeGen.java", [
         }
         
         this.topLevelOverloads ="""),
-("        Set<String> overloaded_names_and_sigs = new HashSet<String>();\n",
- """        Set<String> overloaded_names_and_sigs = new HashSet<String>();
+("        NamingCzar.OverloadNames overloaded_names_and_sigs = new NamingCzar.OverloadNames();\n",
+ """        NamingCzar.OverloadNames overloaded_names_and_sigs = new NamingCzar.OverloadNames();
         // PROBE: OverloadSet.split's exclusion tests do not terminate in any
         // usable time on this library's comprises hierarchy.  With
         // -Dprobe.skipOverloads=true the overload dispatch methods are not
@@ -213,8 +213,10 @@ patch("compiler/codegen/CodeGen.java", [
  """                Functional one_f = fs.iterator().next();
                 try {   // PROBE: one refused overload set must not end the component
 """),
-("                overloaded_names_and_sigs.addAll(os.getOtherKeys());\n",
- """                overloaded_names_and_sigs.addAll(os.getOtherKeys());
+("                     * ????\n                     */\n                }\n",
+ """                     * ????
+                     */
+                }
                 } catch (Throwable __t) {
                     StackTraceElement[] __st = __t.getStackTrace();
                     String __where = __st.length > 0 ? (__st[0].getClassName() + "." + __st[0].getMethodName()

@@ -20,6 +20,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
@@ -113,6 +114,15 @@ public class NamingCzar {
 
     public static final String COERCION_NAME = "coerce";
     public static final String LIFTED_COERCION_PREFIX = COERCION_NAME + Naming.GENERATED;
+
+    /**
+     * The springboard's name and descriptor: the static method of an executable component's
+     * class that starts the task pool and calls the component's run, which the code generator
+     * writes (CodeGen.generateMainMethod) and MainWrapper calls.  No Fortress function has
+     * the descriptor: a compiled function answers an object, FVoid for ().
+     */
+    public static final String SPRINGBOARD_NAME = "main";
+    public static final String SPRINGBOARD_DESC = "()V";
 
     /**
      * For use in equality testing only; do not incorporate this node
@@ -945,9 +955,48 @@ public class NamingCzar {
     }
 
 
-    public static String mangleAwayFromOverload(String mname) {
-        mname += Naming.NON_OVERLOADED_TAG;
-        return mname;
+    /**
+     * The names that the dispatch methods and classes of one scope's overload sets take: a
+     * component's top level, or one trait, object or object expression.  Each is a name at an
+     * instance, as the overload set writes it: a method's name with its JVM descriptor
+     * (method), or the name of a generic function's class or of a generic method, which holds
+     * its instance.  The overload sets of a scope, and their subsets, add to one as they split
+     * (OverloadSet.takeNamesIn), and the code generator reads the same one for the scope.
+     */
+    public static final class OverloadNames {
+        private final Set<String> taken = new HashSet<String>();
+
+        /** A method's name at its instance: its name and its JVM descriptor. */
+        public static String method(String name, String desc) {
+            return name + desc;
+        }
+
+        public void take(String nameAtInstance) {
+            taken.add(nameAtInstance);
+        }
+
+        /**
+         * Whether a declaration's own method or class, whose name at its instance is
+         * nameAtInstance, carries the pawn (ownName): whether a dispatch method or class of
+         * the scope takes that name.
+         */
+        public boolean takes(String nameAtInstance) {
+            return taken.contains(nameAtInstance);
+        }
+    }
+
+    /**
+     * The name of a declaration's own method, or of the function from which a generic one's
+     * class is named: name, followed by the pawn, Naming.NON_OVERLOADED_TAG, where pawn holds,
+     * so that it stands apart from the dispatch method or class that takes name.  pawn is
+     * OverloadNames.takes of the scope at the declaration's name at its instance; or true
+     * where a declaration's own method takes the pawned name whatever the scope takes: an
+     * object's method body, whose plain name is then the dispatch method or a forwarder to
+     * the body, and the abstract method and the forwarders that a type writes under both
+     * names.
+     */
+    public static String ownName(String name, boolean pawn) {
+        return pawn ? name + Naming.NON_OVERLOADED_TAG : name;
     }
 
     /**
@@ -1003,11 +1052,6 @@ public class NamingCzar {
      */
     public static String gensymTaskName(String packageAndClassName, int[] count) {
         return packageAndClassName + "$task@" + count[0]++;
-    }
-
-    private static int implementationCount = 0;
-    public static String gensymArrowClassName(String desc) {
-        return desc + "$" + "implementation" + implementationCount++;
     }
 
     /**
@@ -1545,6 +1589,16 @@ public class NamingCzar {
         return jvmTypeDesc(type, ifNone, role.descriptor, !role.spreadsTuple, role.asInterface);
     }
 
+    /**
+     * Whether a value of the type travels at the position role as its elements, one JVM value
+     * each, as jvmTypeDesc gives its form there: a tuple type, neither () nor with a varargs
+     * part, at a role that spreads a tuple (Flatten.Role.spreadsTuple).
+     */
+    public static boolean spreadsTuple(com.sun.fortress.nodes.Type type, Flatten.Role role) {
+        return role.spreadsTuple && type instanceof TupleType && !NodeUtil.isVoidType(type) &&
+            ((TupleType) type).getVarargs().isNone();
+    }
+
     private static String jvmTypeDesc(final com.sun.fortress.nodes.Type type,
                                      final APIName ifNone,
                                      final boolean withLSemi,
@@ -1799,6 +1853,14 @@ public class NamingCzar {
      */
     public static String makeLiftedCoercionName(Id traitName) {
         return LIFTED_COERCION_PREFIX + traitName.getText();
+    }
+
+    /**
+     * Whether name is a lifted coercion's: a coercion declaration that the desugarer renamed
+     * and lifted out of its type (makeLiftedCoercionName).
+     */
+    public static boolean isLiftedCoercionName(String name) {
+        return name.startsWith(LIFTED_COERCION_PREFIX);
     }
 
     /**

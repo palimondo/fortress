@@ -1546,7 +1546,7 @@ public class NodeUtil {
     public static boolean isLiftedCoercion(Decl d) {
       return ( d instanceof FnDecl &&
           getName((FnDecl)d) instanceof Id &&
-          ((Id)getName((FnDecl)d)).getText().startsWith(NamingCzar.LIFTED_COERCION_PREFIX));
+          NamingCzar.isLiftedCoercionName(((Id)getName((FnDecl)d)).getText()));
     }
 
     public static void checkMembers(BufferedWriter writer, List<Decl> members) {
