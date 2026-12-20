@@ -2254,3 +2254,20 @@ The orientation workflow's update of `revival-changes.md` for climb batch 42c (`
 - "Numbers", the fold: a quotient that is not whole defaults to `QQ`, or to `RR64` with a radix point. P-173; F-339.
 - "Numbers", the integer power: `powerCount32` cited in place of F-510. `Library/FortressLibrary.fss:861`, `:1003`.
 - The opening, "Dispatch and overloading", "Sizes are compared" and the fourth `where` form: reworded at the install for the lint, with the meaning kept, as the judgement's conditions of the install ask. Settled by the skill writer.
+
+## Climb batch 42c's landing, 2026-12-20
+
+- `SKILL.md`, "Numbers are siblings, not a tower": `ZZ8`, `ZZ16`, `NN8` and `NN16` added to the list. F-131, F-571.
+- `SKILL.md`, "Functional methods": both paths load a dotted and a functional method of one name that one body declares. F-580; R-1516.
+- `interpreter.md`, the disambiguator: on both paths, name binding refuses a functional and a dotted method of one name from different bodies, one of them inherited; its message; a one-body pair loads. Moved out of walk's load check, which holds no copy of the rule. F-580; `ExprDisambiguator.scala:1096-1132`; R-1516.
+- `interpreter.md`, "What walk checks": declarations below both cover an overlap, and a generic one without a `where` clause covers by its bounds (F-27); a trait without static parameters is checked as an object is, its own methods typed from the declarations that they implement (F-435); two top-level functions of one parameter and of more, and a generic object's own dotted methods, are read across lengths (F-27, F-435); through the stand-in, a generic object's own dotted methods are checked over every instance (F-435).
+- `interpreter.md`, "Natives": the four 8- and 16-bit types carried in `int`. F-571; `interpreter/glue/StaticNativeApp.java:63`.
+- `compiler.md`, "Natives": fourteen transfer helpers and seven types. F-308; `NamingCzar.java:390-401`, `:507-521`.
+- `compiler.md`, "The checker's gaps", "Overloads:": a dotted tie is decided by an `override`, or refused, 'Ambiguous method invocation'. F-408; `scala_src/typechecker/impls/Functionals.scala:1223`, `:1308`.
+- `compiler.md`, "The checker's gaps", "Sizes:": the checker decides a condition at a call that writes its static arguments too, and a constructor's written call as its type's use; R-1539's sentences replaced by the refusal and its message. F-547; R-1539 closed.
+- `compiler.md`, "The checker's time": the count stage about 80 to 240 seconds. F-240; `explorations/reviews/batch-42c-review.md`: about 188 s and 236 s alone.
+- `library.md`, "The curator's decisions on the library": the four 8- and 16-bit types, their coercions, getters and arrays. F-571, F-331, F-131; `LibraryBuiltin/FortressBuiltin.fsi:199-209`. The orientation's admission named this section as their home.
+- `library.md`, "Designing a change": type aliases compared as written, by their text. F-550; `tests/ExportTypeAliasDiffers`.
+- `tests-writing.md`, "Writing an `XXX` test", the example: `XXXImportedTupleVariableCompiled` was promoted (R-1556); the pair `compiler_tests/XXXOverloadedFnValueCaptured.test` and `OverloadedFnValueCapturedLink.test`.
+- `tests-running.md`, "The two suites": about 13 to 32 minutes, by the machine. `explorations/reviews/batch-42c-review.md`, section 6: 31 min 15 s and 28 min 50 s on a 2.10 GHz host.
+- `gate.md`, "The suite on the compiled path": about 30 to 65 minutes, by the machine. The same review: about 54 and 63 minutes.

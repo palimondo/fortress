@@ -71,7 +71,7 @@ Step 7 runs, on the compiled path, the programs of the interpreter's suite (`Pro
 
 The step also tries, under both libraries, each unlisted program of `ProjectFortress/tests/` whose `.fss` or `.test` file changed since the base. A tried program that passes joins the list; one that fails is only counted. A listed program leaves the list if its `.fss` file is gone, or if it fails and your brief declares that it leaves.
 
-Run it from the tree's root, in the background, with its log in `tmp/gate/suite-compiled.txt` (`session.md`, "Long commands"). It takes about 30 to 40 minutes. `<base>` is your base. After the four arguments, name each program that your brief declares leaving the list:
+Run it from the tree's root, in the background, with its log in `tmp/gate/suite-compiled.txt` (`session.md`, "Long commands"). It takes about 30 to 65 minutes, by the machine. `<base>` is your base. After the four arguments, name each program that your brief declares leaving the list:
 
     explorations/coordinator/tools/suite-compiled/run.sh explorations/compile-ladder/gate/suite-compiled.tsv \
         <base> tmp/gate/suite-compiled tmp/gate/suite-out [tests/X.fss ...]
