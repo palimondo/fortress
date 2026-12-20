@@ -4943,7 +4943,28 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                 "make",
                 sig);
     }
-    
+
+    /**
+     * The class that the code generator writes for a function expression, a local function or a
+     * task, named stem: where its code names the free type variables fvts, a template over them,
+     * the class stem⟦T1,...,Tn⟧ written to the file stem⟦⟧ with translation data that gives each
+     * Ti as a type parameter, which the class loader reads to instantiate it; else the class stem
+     * itself, with no data.
+     */
+    private static PCNforClosure templateOverFreeTypes(String stem, BASet<VarType> fvts) {
+        PCNforClosure names = new PCNforClosure();
+        names.PCN = stem;
+        names.PCNOuter = stem;
+        if (fvts != null && fvts.size() > 0) {
+            names.PCN += Useful.listInDelimiters(Naming.LEFT_OXFORD, fvts, Naming.RIGHT_OXFORD);
+            names.PCNOuter += Naming.LEFT_OXFORD + Naming.RIGHT_OXFORD;
+            names.xldata = xlationData(Naming.FUNCTION_GENERIC_TAG);
+            for (VarType v : fvts)
+                names.xldata.addKindAndNameToStaticParams(Naming.XL_TYPE, v.getName().getText());
+        }
+        return names;
+    }
+
     public void forFnExpr(FnExpr x) {
         debug("forFnExpr ", x);
         FnHeader header = x.getHeader();
@@ -4969,18 +4990,10 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         cg.cw = new CodeGenClassWriter(ClassWriter.COMPUTE_FRAMES, cw);
         cg.cw.visitSource(NodeUtil.getSpan(x).begin.getFileName(), null);
 
-        String className = NamingCzar.gensymArrowClassName(Naming.deDot(thisApi().getText()), x.getInfo().getSpan(),
-                                                            closureClassNames);
-        String classFileName = className;
-        Naming.XlationData xldata = null;
-        if (fvts.size() > 0) {
-            // TODO Need to use proper conventions for this.
-            className += Useful.listInDelimiters(Naming.LEFT_OXFORD, fvts, Naming.RIGHT_OXFORD);
-            classFileName += Naming.LEFT_OXFORD + Naming.RIGHT_OXFORD;
-            xldata = xlationData(Naming.FUNCTION_GENERIC_TAG);
-            for (VarType v : fvts)
-                xldata.addKindAndNameToStaticParams(Naming.XL_TYPE, v.getName().getText());
-        }
+        PCNforClosure names = templateOverFreeTypes(
+            NamingCzar.gensymArrowClassName(Naming.deDot(thisApi().getText()), x.getInfo().getSpan(),
+                                            closureClassNames), fvts);
+        String className = names.PCN;
         debug("forFnExpr className = ", className, " desc = ", desc);
         cg.lexEnv = cg.createTaskLexEnvVariables(className, freeVars);
         cg.cw.visit(InstantiatingClassloader.JVM_BYTECODE_VERSION, ACC_PUBLIC + ACC_SUPER,
@@ -5008,7 +5021,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         cg.castToTypeBelow(body, rt);
 
         cg.methodReturnAndFinish();
-        cg.cw.dumpClass(classFileName, xldata);
+        cg.cw.dumpClass(names.PCNOuter, names.xldata);
         constructWithFreeVars(className, freeVars, init);
     }
 
@@ -5125,17 +5138,10 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         cg.cw = new CodeGenClassWriter(ClassWriter.COMPUTE_FRAMES, cw);
         cg.cw.visitSource(NodeUtil.getSpan(f).begin.getFileName(), null);
 
-        String className = NamingCzar.gensymArrowClassName(Naming.deDot(thisApi().getText()), f.getInfo().getSpan(),
-                                                            closureClassNames);
-        String classFileName = className;
-        Naming.XlationData xldata = null;
-        if (fvts.size() > 0) {
-            className += Useful.listInDelimiters(Naming.LEFT_OXFORD, fvts, Naming.RIGHT_OXFORD);
-            classFileName += Naming.LEFT_OXFORD + Naming.RIGHT_OXFORD;
-            xldata = xlationData(Naming.FUNCTION_GENERIC_TAG);
-            for (VarType v : fvts)
-                xldata.addKindAndNameToStaticParams(Naming.XL_TYPE, v.getName().getText());
-        }
+        PCNforClosure names = templateOverFreeTypes(
+            NamingCzar.gensymArrowClassName(Naming.deDot(thisApi().getText()), f.getInfo().getSpan(),
+                                            closureClassNames), fvts);
+        String className = names.PCN;
         debug("forLetFn className = ", className, " desc = ", desc);
 
         cg.lexEnv = cg.createTaskLexEnvVariables(className, freeVars);
@@ -5161,7 +5167,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         cg.castToTypeBelow(body, rt);
 
         cg.methodReturnAndFinish();
-        cg.cw.dumpClass(classFileName, xldata);
+        cg.cw.dumpClass(names.PCNOuter, names.xldata);
         constructWithFreeVars(className, freeVars, init);
         return className;
     }
@@ -6914,16 +6920,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     // Caveat: We create separate taskClasses for every task
     public String delegate(Expr x, String result, String init, List<VarCodeGen> freeVars, BASet<VarType> fvts) {
 
-        String className = NamingCzar.gensymTaskName(packageAndClassName, taskClasses);
-        String classFileName = className;
-        Naming.XlationData xldata = null;
-        if (fvts != null && fvts.size() > 0) {
-            className += Useful.listInDelimiters(Naming.LEFT_OXFORD, fvts, Naming.RIGHT_OXFORD);
-            classFileName += Naming.LEFT_OXFORD + Naming.RIGHT_OXFORD;
-            xldata = xlationData(Naming.FUNCTION_GENERIC_TAG);
-            for (VarType v : fvts)
-                xldata.addKindAndNameToStaticParams(Naming.XL_TYPE, v.getName().getText());
-        }
+        PCNforClosure names = templateOverFreeTypes(NamingCzar.gensymTaskName(packageAndClassName, taskClasses), fvts);
+        String className = names.PCN;
 
         debug("delegate creating class ", className, " node = ", x,
               " constructor type = ", init, " result type = ", result);
@@ -6945,7 +6943,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         cg.generateTaskCompute(className, x, result);
         cg.generateTaskTraceName(className);
 
-        cg.cw.dumpClass(classFileName, xldata);
+        cg.cw.dumpClass(names.PCNOuter, names.xldata);
 
         this.lexEnv = restoreFromTaskLexEnv(cg.lexEnv, this.lexEnv);
         return className;
