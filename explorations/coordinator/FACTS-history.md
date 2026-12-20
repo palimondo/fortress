@@ -20325,3 +20325,7 @@ pointers to F-352 rewritten to F-396 in: P-33
 ### F-572
 
 2026-12-20 10:34Z · added · from `explorations/compile-ladder/rung-checker-varargs-lone-parameter-refusals/record.md`, "For FACTS" · by climb batch 42c gather: rung D2: the compiled overloading check reads varargs declarations at every number of arguments and () at length zero; F-483 rewritten as the rung record quotes it
+
+### F-573
+
+2026-12-20 10:36Z · added · from `explorations/compile-ladder/rung-checker-operator-parameter-refusals/record.md`, "FACTS.md" · by climb batch 42c gather: rung D3: the compiled checker reads an opr static parameter as an operator name and holds operator parameters to the rules

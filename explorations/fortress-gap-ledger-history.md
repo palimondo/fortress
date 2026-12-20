@@ -23267,3 +23267,15 @@ rewritten
 rewritten
 
 | 1514 | walk refuses a valid overload set whose meet only a varargs declaration's expansion declares: `f(a: ZZ32, b: Any)`, `f(a: Any, b: ZZ32)` and `f(x: ZZ32...)`, '(first) a is less specific than (second) a' | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/overloading.tex`, "Applicability for Functionals with Varargs and Keyword Parameters" | explorations/compile-ladder/fix-deterministic-compile/probes/VarargsMeetOnly.fss | the dispatch edge-suite design | siblings: 1504. Valid overloadings with varargs are judged on the expansion (`advanced/overloading.tex`, "Principles of Overloading"); at two arguments it is `f(ZZ32, ZZ32)`, the meet of the other two. At d90e35fd11. The compiled checker refuses the set too, R-1504. |
+
+### Row 1367
+
+rewritten
+
+| 1367 | under walk, a call dispatched over a plain declaration and one generic in an `opr` static parameter runs the plain one where the generic one is more specific: `pickO(o)` for an `OpBox[\+\]` runs `pickO(x: Shape)`, not `pickO[\opr ODOT\](x: OpBox[\ODOT\])` | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/overloading.tex`, "Overloading Resolution" | ProjectFortress/tests/XXXGenericArmOprWalk.fss | climb batch 39 rung S | siblings: R-761, R-1157. The `bool` half is fixed (`tests/GenericArmBoolWalk.fss`). The generic arm is no candidate: inference unifies an instance's static arguments without its `opr` ones (`interpreter/evaluator/types/FTraitOrObject.java:300`, `getTypeParams()`), `FTypeOpr.unifyStaticArg` is unimplemented, and with both repaired in a trial an instance still declares `x: OpBox[\ODOT\]`, since `EvalType.forOpArg` (`interpreter/evaluator/EvalType.java:323-325`) makes the operator of the written name and reads no binding: 'got arg OpBox[\+\] of type OpBox[\+\]'. The checker crashes on it (R-1366). |
+
+### Row 1367
+
+rewritten
+
+| 1367 | under walk, a call dispatched over a plain declaration and one generic in an `opr` static parameter runs the plain one where the generic one is more specific: `pickO(o)` for an `OpBox[\+\]` runs `pickO(x: Shape)`, not `pickO[\opr ODOT\](x: OpBox[\ODOT\])` | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/overloading.tex`, "Overloading Resolution" | ProjectFortress/tests/XXXGenericArmOprWalk.fss | climb batch 39 rung S | siblings: R-761, R-1157. The `bool` half is fixed (`tests/GenericArmBoolWalk.fss`). The generic arm is no candidate: inference unifies an instance's static arguments without its `opr` ones (`interpreter/evaluator/types/FTraitOrObject.java:300`, `getTypeParams()`), `FTypeOpr.unifyStaticArg` is unimplemented, and with both repaired in a trial an instance still declares `x: OpBox[\ODOT\]`, since `EvalType.forOpArg` (`interpreter/evaluator/EvalType.java:323-325`) makes the operator of the written name and reads no binding: 'got arg OpBox[\+\] of type OpBox[\+\]'. Compiled, the checker accepts it and the dispatch runs the plain one too (NEW-D3-1). |
