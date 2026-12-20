@@ -35,7 +35,7 @@ public class runtime {
     /** Abandons the innermost atomic block, which the compiled atomic then runs
         again from its start; outside a transaction it does nothing. */
     public static void abort() {
-        if (java.lang.Thread.currentThread() instanceof FortressTaskRunner && BaseTask.inATransaction())
+        if (BaseTask.inATransaction())
             throw new TransactionAbortException();
     }
 
