@@ -1,0 +1,11 @@
+(* A trait or object declaration is satisfied only by one with the same header, its where clause too (source-code.tex, subsection "Export Statements"): a trait and an object without the api's where clauses do not satisfy the api's. *)
+component ExportTraitWhereClause
+export ExportTraitWhereClause
+
+trait Lab[\T\]
+    abstract lab(): T
+end
+
+object Tag[\T\](x: T) end
+
+end
