@@ -4,8 +4,7 @@
 
 The consequential items that stay after the triages of 2026-11-23 and 2026-12-08, grouped by the work on PLAN's road that needs his word, in PLAN's order; each line gives the question and its default, and the item's own text in (b) gives the other way, the cost, the home and its "Needed by" line. A landing files only its consequential items here, each with its "Needed by" line, and brings this section and its counts in line; its other defaults go to FACTS or the gap ledger (`coordinator/tools/record-landing/routing.md`). PLAN's order since its consolidation of 2026-12-18: climb batch 42, the house-cleaning, first; then the optimization work, which starts with the representation program (his words of 05:21 UTC on 2026-12-18, PLAN, "Climb batch 42's content").
 
-**Counts**, 70 open items, all consequential:
-- Before the launch of climb batch 42's run 3: 1.
+**Counts**, 69 open items, all consequential:
 - Before the amendment of climb batch 42's run 4: 3.
 - Before the amendment of climb batch 42's run 4, and at the latest before the prelude's deletion rung: 9.
 - Before the library rung that takes R-1559: 1.
@@ -24,9 +23,6 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
 - No planned work: 19.
 - Held until his reading back of 2026-12-19 ends: 4.
 - Deferred by him: 1.
-
-**Before the launch of climb batch 42's run 3** (PLAN, "Work that can start now", his go; `reviews/batch-42b-review.md`, "The list for run 3 of climb batch 42", item 2).
-- **694.** Whether his go of about 01:3x UTC on 2026-12-18 ("You have my go on all of this") waives, for batch 42, his instruction of 07:56 UTC on 2026-12-14 that the principle candidates reach POSITIONS before the launch. No default on record: either reading sets one of his words aside.
 
 **Before the amendment of climb batch 42's run 4** (PLAN, "Climb batch 42's content": under his rule of 05:21 UTC on 2026-12-18 a piece that he has not said waits is batch 42's; the amendment of the record before run 4 places the pieces of the later runs; run 3's amendment needed no answer of these: `CLIMB-BATCH-42.md`, section 2, "The questions this batch does not decide").
 - **685.** The size conditions' Steps 2 to 4: parked, each at its trigger, or work of batch 42; Step 3 revises P-55. Default: parked, the design's and the coordinator's, not his; run 3's rung Z3 lands it, building within Step 1.
@@ -311,11 +307,11 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
    - Home: `reviews/binary-word-link-design-2026-12-18.md`, section 10, item 6; POSITIONS P-174, P-40
    - Needed by: the word rung.
 
-700. **Are the numbers' operators written over the word's inherited operations, or not in the word view's first form (the link design's decision 8)?** The chapter says that the word's operations can be "conveniently used to implement" the integers' (`Specification/advanced-lib/binary.tex:28-29`), and that the numbers are "defined by libraries coded entirely in Fortress" (`:33-34`); his principle candidate of 02:4x UTC on 2026-12-18 on building from the bits up stands on the held list. The design leaves them out of the first form: it adds a layer of calls for no change of meaning, and the bytecode depends on the native template, not on the link (its section 5). P-190 rules out neither, since a native stays for primitive arithmetic (P-58). Opened 2026-12-18 at the week's review, from the design as revised at `06e459fa52` (`w6.md`, A1, the link design's decisions).
+700. **Are the numbers' operators written over the word's inherited operations, or not in the word view's first form (the link design's decision 8)?** The chapter says that the word's operations can be "conveniently used to implement" the integers' (`Specification/advanced-lib/binary.tex:28-29`), and that the numbers are "defined by libraries coded entirely in Fortress" (`:33-34`); his principle of building from the bits up is P-201, at his yes of 09:50 UTC on 2026-12-20, which does not settle this question. The design leaves them out of the first form: it adds a layer of calls for no change of meaning, and the bytecode depends on the native template, not on the link (its section 5). P-190 rules out neither, since a native stays for primitive arithmetic (P-58). Opened 2026-12-18 at the week's review, from the design as revised at `06e459fa52` (`w6.md`, A1, the link design's decisions).
    - Landed: nothing. Default, the design's, not his: (a) not in the first form.
    - The other way: (b) written over the inherited word operations.
    - Its cost: Under (b), a layer of calls on every integer operation until the native template removes it.
-   - Home: `reviews/binary-word-link-design-2026-12-18.md`, sections 5 and 10, item 8; `HELD.md`, the principle candidate of 02:4x; POSITIONS P-190, P-58
+   - Home: `reviews/binary-word-link-design-2026-12-18.md`, sections 5 and 10, item 8; POSITIONS P-201, P-190, P-58
    - Needed by: the word rung.
 
 ### Sizes and arrays (11)
@@ -528,7 +524,7 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
    - Home: `reviews/verifier-class-version-dossier-2026-12-14.md`, section 4 and question 2; POSITIONS P-199; `perf-probes/frames-probe/raise-69/REPORT.md`; PLAN, phase 6, "The step's other costs"
    - Needed by: the probe of the residual, after the representation batches (PLAN, phase 6).
 
-### How batches run (5)
+### How batches run (4)
 
 403. **Does a crash in the distance stage that no rung declared make a later gate red, as it does in the checker count?** The post-batch review's finding A. At climb batch 27's gate the distance held two `#crash` rows: the compiled checker crashed while it typed `value object Char`, so the zero did not cover `Char`'s body (R-929; F-334). Climb batch 28's rung K closed R-929 (`a3eba5067`; F-334), and that batch's gate reads `#crash none`, as climb batch 29's does (`reviews/batch-29-review.md`, section 1); the question stays for later gates. The distance stage is report-only until the switch-over (P-39), so it cannot fail a gate. The finding's first half, the push, is answered: his go of 14:0x UTC on 2026-11-07, "You have a go.", given after the probe of the crash (`coordinator/HELD.md`), and the row is filed as R-929.
    - Landed: (i), the distance report-only, as P-39 has it. Default: (i), the record's.
@@ -536,13 +532,6 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
    - Its cost: (ii) One step of the batch script's gate and one clause of P-39. Under (i), a crash such as R-929's never stops a push.
    - Home: `reviews/batch-27-review.md`, Findings, A, and section 7, point 6; POSITIONS P-39; F-53; R-929; PLAN, "Climb batch 27, listed for his review", finding A
    - Needed by: no planned work; each gate until the switch-over reads its distance at the default (P-39).
-
-694. **Does his go of about 01:3x UTC on 2026-12-18 waive, for climb batch 42, his instruction that the principle candidates reach POSITIONS before the launch?** His words of 07:56 UTC on 2026-12-14: "I want you to be proposing principles of mine that we are expressing here, maybe put them on the held list, so that we end up with a set of principles in positions when we are launching, not that it sits only in this conversation. So whenever we are deciding something that would help workers make the right choice, put it on the held list. We will review it before we launch." The held list keeps them "for his review before the first representation batch" (`HELD.md`, "Principle candidates for POSITIONS"); batch 42 was planned as that batch. Put to him on 2026-12-15 as "the ten-line principles review", it was never answered, and candidates have been added since. His go of 01:38 UTC on 2026-12-18: "set a scheduled reminder for yourself to start when the reset of this week happens, and then do the steps to launch the batch 42. ... You have my go on all of this." The coordinator skill, since 10:17 UTC on 2026-12-18: "Before you ask for a batch's go, send the candidates to the curator in one message, as a list. Launch the batch only after that review." Neither "Before the launch" of batch 42's record nor the reset's check-in holds the review. Opened 2026-12-18 at the week's review (`w3.md`, B2; `w4.md`, W4-17).
-   - Landed: no review; the steps before the launch go on under his go. No default on record: holding the launch for the review reads his go narrower than he gave it, and launching without it sets his instruction of 2026-12-14 aside.
-   - The other way: (a) the candidates sent to him as one list, with P-193's open wording and the pipeline rule of the page of skill drafts, and the launch after his review; (b) his go read as waiving the review for batch 42, the record saying so, and the review after the launch.
-   - Its cost: Under (a), the launch waits on his reading. Under (b), batch 42's workers run without the principles in POSITIONS.
-   - Home: `HELD.md`, "Principle candidates for POSITIONS"; the `coordinator` skill, `SKILL.md`, the rule of the candidates before a go; PLAN, "Work that can start now", his go; `coordinator/CLIMB-BATCH-42.md`, section 6, "Before the launch"
-   - Needed by: the launch of climb batch 42's run 3, which meets it (`reviews/batch-42b-review.md`, Part 1, finding 4, and "The list for run 3 of climb batch 42", item 2).
 
 695. **Does a green-to-red watch over the components outside the distance come back, or does his strike of the monitor stand whole?** On 2026-12-14 the coordinator had proposed a monitor of the components that the distance does not count, and treated his "Agreed." of 10:16 UTC, which quoted the whole recommendation with the monitor's clause, as covering it. At 18:09 UTC he said "I care only whether something that was green goes red."; at 18:31 UTC, "You even proposing monitoring this was an error."; at 18:51 UTC, "So you proposed adding the monitor because, like, what was the motivation there? I don't want to throw the baby out with the bathwater." The coordinator gave three options and recommended option 2, a green-only binary watch at each gate, "well under a minute", then at 19:00 UTC fell back to option 1 on its own reading of the lesson of 17 November, which P-198 has since overtaken; he did not answer. The monitor was unwired (`8bb9839cad`). Opened 2026-12-18 at the week's review (`w3.md`, C1).
    - Landed: option 1, nothing standing. Default: the strike whole, as landed.
@@ -1174,8 +1163,9 @@ Each with the ground that settles it: a decision of his, a landed fix, a row tha
 - **347, Should a binding over `NN32`, `NN64` or `Char` to a helper with several…**
 - **351, An allow rule for walk guards run with the base build's own `harness-one.sh`?**
 
-### Answered by a decision of his (129)
+### Answered by a decision of his (130)
 
+- **694, Does his go of about 01:3x UTC on 2026-12-18 waive, for climb batch 42, his instruction that the principle candidates reach POSITIONS before the launch?** Overtaken 2026-12-20, not answered: he reviewed the nine candidates, sent with run 3's launch at 21:26 UTC on 2026-12-19, at 09:50 UTC on 2026-12-20. His yes to candidates 1, 2, 3, 5, 6 and 7 is P-201 to P-206; his no to 4 as it stands, and his hold of 4, 8 and 9 until the benchmark suite is designed between batches, are on the held list. Home: POSITIONS P-201 to P-206; `HELD.md`, "Principle candidates for POSITIONS", the line of 09:50 on 12-20.
 - **693, Is P-102 stated by its reason, as the held-list study's fix 2 drafts it: a defect fixed leaves a test seen failing first, and a change that no program can observe gets no new test?** Answered 2026-12-18: his "Option 2" of about 15:1x UTC, to the formulations of `reviews/p102-test-first-2026-12-18.md`, after he rejected the study's draft at about 11:4x UTC. P-102 holds it, as formulation 2, "Test first, a pragmatic practice" (its block of 15:12Z): where a Fortress program can observe the goal, the test comes first; where none can, no test is made up; sense over the rule's letter. Home: POSITIONS P-102 and its history; `reviews/p102-test-first-2026-12-18.md`; `process-engineering/held-list-loop-2026-12-16.md`, fix 2; R-1484.
 - **671, May the frames model load classes?** Answered 2026-12-18: his words of 00:17 UTC, "in the context of whether we should keep loading files when there is an option to answer it once from a table, which is needed anyway. Like, why would we keep loading classes twice in memory?", to the question as the coordinator put it at 17:55 UTC on 2026-12-17 with no recommendation. P-200 holds it: the no-load registry replaces the loading, built right after the frames fix. The coordinator had closed it wrongly at 00:10 and 00:15 UTC, as loading until the loader pass needs the registry.
 - **670, Does the class-file version rise now, and how wide?** Answered 2026-12-18: his words of 00:0x UTC, "Agreed option 2.", to the coordinator's option 2 of 00:0x UTC, every class at version 69 with the numeral places' change, after the raise-to-69 probe (`perf-probes/frames-probe/raise-69/REPORT.md`). P-199 holds it. The raise riding batch 42's rung F was the coordinator's recommendation, not his word.
