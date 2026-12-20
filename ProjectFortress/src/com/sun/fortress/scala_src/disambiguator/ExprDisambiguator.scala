@@ -1022,7 +1022,8 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
   /**
    * Getter and setter names may not overlap ordinary method names (traits.tex, "Method
    * Declarations"), among the members that a trait, object or object expression provides
-   * where it inherits one of the two: its own, and the ones that its supertraits provide
+   * where it inherits one of the two: its own, a field's getter and setter where it declares
+   * them (NU.declaresGetter, NU.declaresSetter), and the ones that its supertraits provide
    * (provided, by extends entry) less each that an own declaration of its name keeps from
    * being inherited, its
    * parameter types read where name binding knows them, else their number
@@ -1033,25 +1034,25 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
   private def checkAccessorsBesideInherited(params: Option[List[Param]], decls: List[Decl],
                                             fns: Set[FnDecl], provided: List[Set[ProvidedMember]],
                                             at: HasAt): Unit = {
-    // its own fields, getters and setters, each a getter with no parameter, a setter with one
+    // its own getters and setters, a field's as NU.declaresGetter and NU.declaresSetter give
+    // them, each a getter with no parameter, a setter with one
     def member(name: Id, ps: List[Param], types: Option[List[Type]]) =
       ProvidedMember(name.getText, ps.size, types, true, -1)
-    def field(name: Id, settable: Boolean, t: JOption[TypeOrPattern]) =
-      (name, ProvidedMember(name.getText, 0, Some(Nil), true, -1)) ::
-      (if (settable)
+    def field(f: Binding): List[(Id, ProvidedMember)] = {
+      val name = f.getName
+      (if (NU.declaresGetter(f)) List((name, ProvidedMember(name.getText, 0, Some(Nil), true, -1)))
+       else Nil) ++
+      (if (NU.declaresSetter(f))
          List((name, ProvidedMember(name.getText, 1,
-                                    toOption(NU.optTypeOrPatternToType(t))
+                                    toOption(NU.optTypeOrPatternToType(f.getIdType))
                                       .filter(knownToNameBinding(_, env)).map(List(_)),
                                     true, -1)))
        else Nil)
+    }
     val ownAccessors: List[(Id, ProvidedMember)] =
-      params.getOrElse(Nil).flatMap(p => field(p.getName, p.getMods.isSettable || p.getMods.isVar,
-                                               p.getIdType)) ++
+      params.getOrElse(Nil).flatMap(field) ++
       decls.flatMap {
-        case SVarDecl(_, lhs, _) =>
-          lhs.flatMap(lv => field(lv.getName,
-                                  lv.isMutable || lv.getMods.isSettable || lv.getMods.isVar,
-                                  lv.getIdType))
+        case SVarDecl(_, lhs, _) => lhs.flatMap(field)
         case SFnDecl(_, SFnHeader(sps, mods, name: Id, _, _, _, ps, _), _, _, _) if mods.isGetterSetter =>
           List((name, member(name, ps, exprParamTypes(ps, !sps.isEmpty, env))))
         case _ => Nil
