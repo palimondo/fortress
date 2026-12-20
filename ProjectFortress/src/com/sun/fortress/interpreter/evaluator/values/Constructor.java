@@ -751,6 +751,36 @@ public class Constructor extends NonPrimitive {
     }
 
     /**
+     * Refuses an object with static parameters whose own dotted methods of one
+     * name, without static parameters of their own, break the rules for dotted
+     * methods read over every instance (OverloadedFunction.refuseOverInstances).
+     * t is the type that stands for every instance of the object
+     * (BuildEnvironments.checkGenericDottedMethods).  Nothing is checked
+     * where walk cannot build t's members at its symbolic static arguments,
+     * as where it cannot make t: each instance made is checked.
+     */
+    public static void checkGenericObjectDottedMethods(FTypeObject t) {
+        List<MethodClosure> own;
+        try {
+            t.getMembers();
+            own = declaredIn(t.getMethodExecutionEnv());
+        }
+        catch (FortressException ex) {
+            return;
+        }
+        Map<String, List<MethodClosure>> byName = new LinkedHashMap<String, List<MethodClosure>>();
+        for (MethodClosure m : own) {
+            if (m.selfParameterIndex >= 0 || m instanceof GenericMethod || m instanceof MethodInstance || unreadable(m)) continue;
+            List<MethodClosure> l = byName.get(m.asMethodName());
+            if (l == null) byName.put(m.asMethodName(), l = new ArrayList<MethodClosure>());
+            l.add(m);
+        }
+        for (List<MethodClosure> l : byName.values()) {
+            if (l.size() > 1) OverloadedFunction.refuseOverInstances(l, t.getWithin());
+        }
+    }
+
+    /**
      * Refuses a declaration of own, declared by the type owner, with the
      * modifier override that overrides none of inheritable, the declarations
      * that owner's immediate supertraits provide: none of its name and self

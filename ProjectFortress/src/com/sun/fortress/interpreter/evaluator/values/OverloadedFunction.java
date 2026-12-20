@@ -1342,21 +1342,24 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
      * the inner one (returnRuleAtEveryInstance; the Return Type Rule); where
      * neither lies inside the other, valid where a third declaration below
      * both holds their overlap (genericMeetCovered, methodOverlapCovered),
-     * and otherwise refused (the Meet Rule).  A generic method beside one
-     * without static parameters, and a pair with a varargs parameter, are
-     * not read.
+     * and otherwise refused (the Meet Rule).  Two dotted methods without
+     * static parameters of different numbers of parameters are read across
+     * their lengths (acrossLengths).  A generic method beside one without
+     * static parameters, two generic methods of different numbers of
+     * parameters, and a pair with a varargs parameter, are not read.
      */
     static private DomainReading methodPairValid(Overload o1, Overload o2, Collection<Overload> all) {
         SingleFcn f = o1.getFn();
         SingleFcn g = o2.getFn();
         List<FType> d1 = f.getNormalizedDomain();
         List<FType> d2 = g.getNormalizedDomain();
-        if (hasRest(d1) || hasRest(d2) || d1.size() != d2.size()) return DomainReading.NOT_READ;
+        if (hasRest(d1) || hasRest(d2)) return DomainReading.NOT_READ;
         boolean generic = DottedMethodApplication.isSymbolicInstance(f);
         if (generic != DottedMethodApplication.isSymbolicInstance(g)) return DomainReading.NOT_READ;
         if (!generic && (f instanceof GenericFunctionOrMethod || g instanceof GenericFunctionOrMethod)) {
             return DomainReading.NOT_READ;
         }
+        if (d1.size() != d2.size()) return generic ? DomainReading.NOT_READ : acrossLengths(f, g, true);
         try {
             FType r1 = ((MethodClosure) f).getDefiner();
             FType r2 = ((MethodClosure) g).getDefiner();
@@ -1379,6 +1382,125 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
         catch (FortressException ex) {
             return DomainReading.NOT_READ;
         }
+    }
+
+    /**
+     * Two declarations without static parameters f and g, neither with a
+     * varargs parameter, one of one parameter and the other of more, read as
+     * a call reads them (atCall), with their receivers where receivers: the
+     * one parameter takes a call's arguments as one tuple, so the other's
+     * declared domain lies inside its own where the tuple of the other's
+     * parameter types lies below its parameter type, and the Return Type
+     * Rule then reads the pair.  Where neither lies inside the other, two
+     * dotted methods meet where the one parameter's type may hold a tuple
+     * (mayHoldTuples), as Any or a static parameter bounded by Any read over
+     * every instance does, and the pair is refused by the Meet Rule; any
+     * other such pair is not read.
+     */
+    static private DomainReading acrossLengths(SingleFcn f, SingleFcn g, boolean receivers) {
+        List<FType> d1 = f.getNormalizedDomain();
+        List<FType> d2 = g.getNormalizedDomain();
+        if (hasRest(d1) || hasRest(d2) || d1.size() == d2.size() || Math.min(d1.size(), d2.size()) != 1) {
+            return DomainReading.NOT_READ;
+        }
+        try {
+            FType t1 = FTypeTuple.make(atCall(f, f, d1.size(), receivers));
+            FType t2 = FTypeTuple.make(atCall(g, g, d2.size(), receivers));
+            if (t1.subtypeOf(t2)) {
+                return f.getRange().subtypeOf(g.getRange()) ? DomainReading.VALID : DomainReading.FIRST_RETURN_TYPE;
+            }
+            if (t2.subtypeOf(t1)) {
+                return g.getRange().subtypeOf(f.getRange()) ? DomainReading.VALID : DomainReading.SECOND_RETURN_TYPE;
+            }
+            FType single = (d1.size() == 1 ? d1 : d2).get(0);
+            return receivers && mayHoldTuples(single) ? DomainReading.MEET : DomainReading.NOT_READ;
+        }
+        catch (FortressException ex) {
+            return DomainReading.NOT_READ;
+        }
+    }
+
+    /**
+     * A tuple may be a value of the type t: t is Any, or a static parameter
+     * read symbolically whose every bound is Any, which a tuple type may
+     * instantiate.
+     */
+    static private boolean mayHoldTuples(FType t) {
+        if (t == FTypeTop.ONLY) return true;
+        if (!(t instanceof SymbolicType)) return false;
+        for (FType b : t.getExtends()) {
+            if (b != FTypeTop.ONLY) return false;
+        }
+        return true;
+    }
+
+    /**
+     * Refuses the dotted methods ms of one name, without static parameters
+     * of their own, that an object with static parameters declares, read on
+     * the type that stands for every instance of the object
+     * (BuildEnvironments.symbolicInstance), so that a parameter type that
+     * mentions a static parameter is read over every instance: each with its
+     * receiver (Overload.MethodOverload), a pair of them that mentions a
+     * static parameter is read by the rules for dotted methods
+     * (methodPairValid) and refused where they refuse it.  A pair that
+     * excludes at some position at every instance (excludesAtSomePosition)
+     * is valid; a pair whose parameter types mention none is the same at
+     * every instance and is checked at each instance made
+     * (finishInitializingSecondPart).
+     */
+    public static void refuseOverInstances(List<MethodClosure> ms, Environment within) {
+        List<Overload> all = new ArrayList<Overload>(ms.size());
+        for (MethodClosure m : ms) all.add(new Overload.MethodOverload(m));
+        for (int i = 0; i < all.size(); i++) {
+            for (int j = 0; j < i; j++) {
+                Overload o1 = all.get(i);
+                Overload o2 = all.get(j);
+                List<FType> d1 = o1.getFn().getNormalizedDomain();
+                List<FType> d2 = o2.getFn().getNormalizedDomain();
+                if (!mentionsSymbolic(FTypeTuple.make(d1)) && !mentionsSymbolic(FTypeTuple.make(d2))) continue;
+                if (excludesAtSomePosition(d1, d2)) continue;
+                DomainReading read = methodPairValid(o1, o2, all);
+                if (read != DomainReading.VALID && read != DomainReading.NOT_READ) {
+                    exclDumpSkip();
+                    error(o1, o2, within, ruleFailure(read, o1, o2));
+                }
+            }
+        }
+    }
+
+    /**
+     * At some position of the parameter types d1 and d2, of one length, the
+     * two types exclude each other at every instance: two types that mention
+     * no static parameter exclude each other, or a static parameter's bound
+     * excludes the other type (SymbolicType's exclusion), unless the other is
+     * a tuple or an arrow type, which an unbounded static parameter may be.
+     * An instance of a generic type over a static parameter is not read
+     * here, but where the rules for dotted methods read the pair
+     * (methodPairValid).
+     */
+    static private boolean excludesAtSomePosition(List<FType> d1, List<FType> d2) {
+        if (d1.size() != d2.size()) return false;
+        for (int k = 0; k < d1.size(); k++) {
+            FType a = deRest(d1.get(k));
+            FType b = deRest(d2.get(k));
+            if (a == b) continue;
+            if (b instanceof SymbolicType && !(a instanceof SymbolicType)) {
+                FType t = a;
+                a = b;
+                b = t;
+            }
+            try {
+                if (a instanceof SymbolicType) {
+                    if (!(b instanceof FTypeTuple) && !(b instanceof FTypeArrow) && a.excludesOther(b)) return true;
+                } else if (!mentionsSymbolic(a) && !mentionsSymbolic(b) && a.excludesOther(b)) {
+                    return true;
+                }
+            }
+            catch (FortressException ex) {
+                // not known to exclude
+            }
+        }
+        return false;
     }
 
     /**
@@ -2307,21 +2429,27 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
      * parts across the positions lies inside the domain of one such
      * declaration.  Each position of d1 is the types whose intersection it
      * holds, one type unless o1 is an own generic.  An empty overlap needs no
-     * declaration.  A search that does not settle refuses.
+     * declaration: it is empty where it is at some position, whether or not
+     * the search settles at the others.  A search that does not settle
+     * refuses.
      */
     static private boolean overlapCoveredBy(Overload o1, List<List<FType>> d1, Overload o2, List<FType> d2,
                                             Collection<Overload> all) {
         int n = d1.size();
         int[] steps = {OVERLAP_STEPS};
         List<List<Set<FType>>> parts = new ArrayList<List<Set<FType>>>(n);
-        long combinations = 1;
+        boolean unsettled = false;
         for (int k = 0; k < n; k++) {
             List<FType> both = new ArrayList<FType>(d1.get(k));
             both.add(d2.get(k));
             List<Set<FType>> pk = intersectionPieces(both, new HashSet<List<FType>>(), steps);
-            if (pk == null) return false;
-            if (pk.isEmpty()) return true;
+            if (pk != null && pk.isEmpty()) return true;
+            unsettled |= pk == null;
             parts.add(pk);
+        }
+        if (unsettled) return false;
+        long combinations = 1;
+        for (List<Set<FType>> pk : parts) {
             combinations *= pk.size();
             if (combinations > OVERLAP_PARTS) return false;
         }
@@ -2449,13 +2577,18 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
      * of types standing for their intersection: p or q when one is a subtype
      * of the other; none when they exclude; otherwise the parts of each type
      * a comprises clause of p (else of q) lists, with the other; and p with q
-     * when neither is closed.  Null when the search meets a cycle or runs
-     * out of steps, or a type is symbolic.
+     * when neither is closed.  p where p and q are one type, a static
+     * parameter among them.  Null when the search meets a cycle or runs out
+     * of steps, or a type is symbolic.
      */
     static private List<Set<FType>> overlapPieces(FType p, FType q, Set<List<FType>> path, int[] steps) {
         if (--steps[0] < 0) return null;
-        if (p instanceof SymbolicType || q instanceof SymbolicType) return null;
         List<Set<FType>> res = new ArrayList<Set<FType>>();
+        if (p == q) {
+            res.add(Collections.singleton(p));
+            return res;
+        }
+        if (p instanceof SymbolicType || q instanceof SymbolicType) return null;
         try {
             if (p.subtypeOf(q)) {
                 res.add(Collections.singleton(p));
