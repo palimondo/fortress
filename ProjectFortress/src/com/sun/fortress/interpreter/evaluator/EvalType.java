@@ -540,7 +540,8 @@ public class EvalType extends NodeAbstractVisitor<FType> {
         synchronized (symbolicSizes) {
             SymbolicNat s = symbolicSizes.get(key);
             if (s == null) {
-                s = new SymbolicNat(op.equals(" ") ? l + " " + r : l + op + r);
+                s = new SymbolicNat(Naming.showSizeOp(op, l.toString(), symbolicSizes.containsValue(l),
+                                                      r.toString(), symbolicSizes.containsValue(r)));
                 symbolicSizes.put(key, s);
             }
             return s;
