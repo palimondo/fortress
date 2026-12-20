@@ -386,6 +386,10 @@ end
 value object RR64 extends { Number, StandardPartialOrder[\RR64\], StandardMinMax[\RR64\],
                             AdditiveGroup[\RR64\], MultiplicativeRing[\RR64\] }
     coerce(x: ZZ32) = x.asRR64
+    coerce(x: ZZ8) = x.asRR64
+    coerce(x: ZZ16) = x.asRR64
+    coerce(x: NN8) = x.asRR64
+    coerce(x: NN16) = x.asRR64
     coerce(x: RR32) = x.asRR64
     coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) = numeralRR64(v, r, 0)
     coerce[\nat n, nat m, nat r, nat v\](x: RadixPointNumeral[\n, m, r, v\]) = numeralRR64(v, r, m)
@@ -429,6 +433,10 @@ value object RR64 extends { Number, StandardPartialOrder[\RR64\], StandardMinMax
     opr =/=(self, b:RR64):Boolean =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleDoubleArith.doubleNE")
     opr =(self, b:ZZ32):Boolean = do c: RR64 = b; (self = c) end
+    opr =(self, b:ZZ8):Boolean = do c: RR64 = b; (self = c) end
+    opr =(self, b:ZZ16):Boolean = do c: RR64 = b; (self = c) end
+    opr =(self, b:NN8):Boolean = do c: RR64 = b; (self = c) end
+    opr =(self, b:NN16):Boolean = do c: RR64 = b; (self = c) end
     opr =(self, b:RR32):Boolean = do c: RR64 = b; (self = c) end
     opr <(self, b:RR64):Boolean =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleDoubleArith.doubleLT")

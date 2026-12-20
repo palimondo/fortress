@@ -294,6 +294,10 @@ end
 value object RR64 extends { Number, StandardPartialOrder[\RR64\], StandardMinMax[\RR64\],
                             AdditiveGroup[\RR64\], MultiplicativeRing[\RR64\] }
     coerce(x: ZZ32)
+    coerce(x: ZZ8)
+    coerce(x: ZZ16)
+    coerce(x: NN8)
+    coerce(x: NN16)
     coerce(x: RR32)
     coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\])
     coerce[\nat n, nat m, nat r, nat v\](x: RadixPointNumeral[\n, m, r, v\])
@@ -323,6 +327,10 @@ value object RR64 extends { Number, StandardPartialOrder[\RR64\], StandardMinMax
     getter asRR64(): RR64
     opr =(self, b:RR64):Boolean
     opr =(self, b:ZZ32):Boolean
+    opr =(self, b:ZZ8):Boolean
+    opr =(self, b:ZZ16):Boolean
+    opr =(self, b:NN8):Boolean
+    opr =(self, b:NN16):Boolean
     opr =(self, b:RR32):Boolean
     opr <(self, b:RR64):Boolean
     opr <=(self, b:RR64):Boolean

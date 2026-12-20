@@ -433,6 +433,7 @@ value object ZZ8 extends { AnyIntegral, Integral[\ZZ8\] }
     opr =(self, b:ZZ64):Boolean = do c: ZZ64 = self; (c = b) end
     opr =(self, b:ZZ):Boolean = do c: ZZ = self; (c = b) end
     opr =(self, b:QQ):Boolean = do c: QQ = self; (c = b) end
+    opr =(self, b:RR64):Boolean = do c: RR64 = self; (c = b) end
     opr <(self, b:ZZ8):Boolean =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intLT")
     opr >(self, b:ZZ8):Boolean = b < self
@@ -552,6 +553,7 @@ value object ZZ16 extends { AnyIntegral, Integral[\ZZ16\] }
     opr =(self, b:ZZ64):Boolean = do c: ZZ64 = self; (c = b) end
     opr =(self, b:ZZ):Boolean = do c: ZZ = self; (c = b) end
     opr =(self, b:QQ):Boolean = do c: QQ = self; (c = b) end
+    opr =(self, b:RR64):Boolean = do c: RR64 = self; (c = b) end
     opr <(self, b:ZZ16):Boolean =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intLT")
     opr >(self, b:ZZ16):Boolean = b < self
@@ -670,6 +672,7 @@ value object NN8 extends { AnyIntegral, Integral[\NN8\] }
     opr =(self, b:ZZ64):Boolean = do c: ZZ64 = self; (c = b) end
     opr =(self, b:ZZ):Boolean = do c: ZZ = self; (c = b) end
     opr =(self, b:QQ):Boolean = do c: QQ = self; (c = b) end
+    opr =(self, b:RR64):Boolean = do c: RR64 = self; (c = b) end
     opr <(self, b:NN8):Boolean =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intLT")
     opr >(self, b:NN8):Boolean = b < self
@@ -788,6 +791,7 @@ value object NN16 extends { AnyIntegral, Integral[\NN16\] }
     opr =(self, b:ZZ64):Boolean = do c: ZZ64 = self; (c = b) end
     opr =(self, b:ZZ):Boolean = do c: ZZ = self; (c = b) end
     opr =(self, b:QQ):Boolean = do c: QQ = self; (c = b) end
+    opr =(self, b:RR64):Boolean = do c: RR64 = self; (c = b) end
     opr <(self, b:NN16):Boolean =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intLT")
     opr >(self, b:NN16):Boolean = b < self

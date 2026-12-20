@@ -214,6 +214,7 @@ value object ZZ8 extends { AnyIntegral, Integral[\ZZ8\] }
     opr =(self, b:ZZ64):Boolean
     opr =(self, b:ZZ):Boolean
     opr =(self, b:QQ):Boolean
+    opr =(self, b:RR64):Boolean
     opr <(self, b:ZZ8):Boolean
     opr >(self, b:ZZ8):Boolean
     opr >=(self, b:ZZ8):Boolean
@@ -282,6 +283,7 @@ value object ZZ16 extends { AnyIntegral, Integral[\ZZ16\] }
     opr =(self, b:ZZ64):Boolean
     opr =(self, b:ZZ):Boolean
     opr =(self, b:QQ):Boolean
+    opr =(self, b:RR64):Boolean
     opr <(self, b:ZZ16):Boolean
     opr >(self, b:ZZ16):Boolean
     opr >=(self, b:ZZ16):Boolean
@@ -350,6 +352,7 @@ value object NN8 extends { AnyIntegral, Integral[\NN8\] }
     opr =(self, b:ZZ64):Boolean
     opr =(self, b:ZZ):Boolean
     opr =(self, b:QQ):Boolean
+    opr =(self, b:RR64):Boolean
     opr <(self, b:NN8):Boolean
     opr >(self, b:NN8):Boolean
     opr >=(self, b:NN8):Boolean
@@ -418,6 +421,7 @@ value object NN16 extends { AnyIntegral, Integral[\NN16\] }
     opr =(self, b:ZZ64):Boolean
     opr =(self, b:ZZ):Boolean
     opr =(self, b:QQ):Boolean
+    opr =(self, b:RR64):Boolean
     opr <(self, b:NN16):Boolean
     opr >(self, b:NN16):Boolean
     opr >=(self, b:NN16):Boolean
