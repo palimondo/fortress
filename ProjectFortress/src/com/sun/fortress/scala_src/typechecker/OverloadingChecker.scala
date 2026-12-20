@@ -692,8 +692,20 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
      * around it: an opr argument that names one of those fixes no operator. What an
      * instance passes for an opr parameter is read from here alone (passedOperators), by the
      * overloading of an opr-parameter method with the unit's operators and by the restrictions
-     * on what an instance passes (trait-parameters.tex, "Operator Parameters"). */
+     * on what an instance passes (trait-parameters.tex, "Operator Parameters"). The unit is not
+     * walked where neither it nor an api of its environment declares such a type, the case of
+     * every unit of the library. */
     private lazy val oprInstances: List[(TraitIndex, List[StaticArg], Span, List[StaticParam])] = {
+      def declaresOprType(index: CompilationUnitIndex) =
+        toSet(index.typeConses.keySet).exists(t => index.typeConses.get(t) match {
+          case ti: TraitIndex => !oprParameterTexts(ti.staticParameters).isEmpty
+          case _ => false })
+      if (!declaresOprType(compilation_unit) &&
+          !toSet(globalEnv.apis.keySet).exists(a => declaresOprType(globalEnv.lookup(a)))) Nil
+      else oprInstancesWalked
+    }
+
+    private def oprInstancesWalked: List[(TraitIndex, List[StaticArg], Span, List[StaticParam])] = {
       var found = List[(TraitIndex, List[StaticArg], Span, List[StaticParam])]()
       val seen = scala.collection.mutable.Set[String]()
       def add(name: IdOrOp, args: JavaList[StaticArg], at: Span, scope: List[StaticParam]): Unit = name match {
