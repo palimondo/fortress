@@ -1,0 +1,120 @@
+(* The flat program's 4,192 committed weights, read by its parser into an immutable array, hold the values that the Java port of the parser reads from their files. *)
+component FlatWeightsImmutableArray
+export Executable
+import FlatString.{FlatString}
+
+parseFloat(s: String): RR64 = do
+    neg = (s[0] = '-') OR (s[0] = '¯')
+    m: RR64 := 0.0
+    scale: ZZ32 := 0
+    ex: ZZ32 := 0
+    i: ZZ32 := if neg then 1 else 0 end
+    seenPoint: Boolean := false
+    n = |s|
+    while (i < n) AND: ((s[i] =/= 'e') AND (s[i] =/= 'E')) do
+        c = s[i]
+        if c = '.' then seenPoint := true
+        else
+            m := 10.0 m + (c.codePoint - '0'.codePoint)
+            if seenPoint then scale += 1 end
+        end
+        i += 1
+    end
+    if i < n then
+        eneg = (s[i+1] = '-') OR (s[i+1] = '¯')
+        j = if eneg OR (s[i+1] = '+') then i + 2 else i + 1 end
+        ex := strToInt(s[j # (n - j)])
+        if eneg then ex := -ex end
+    end
+    e10 = ex - scale
+    r = if e10 >= 0 then m (10.0^e10)
+        elif e10 >= -22 then m / (10.0^(-e10))
+        else (m / (10.0^22)) / (10.0^(-e10 - 22)) end
+    if neg then -r else r end
+  end
+
+parseRow(line: String, out: ImmutableArray[\RR64,ZZ32\], off: ZZ32): ZZ32 = do
+    n = |line|
+    i: ZZ32 := 0
+    k: ZZ32 := 0
+    while i < n do
+        if line[i] = ' ' then i += 1
+        else
+            j: ZZ32 := i
+            while (j < n) AND: (line[j] =/= ' ') do j += 1 end
+            out.init(off + k, parseFloat(line[i # (j - i)]))
+            k += 1
+            i := j
+        end
+    end
+    k
+  end
+
+opened(path: String): JavaBufferedReader = typecase path.asFlatString of
+    f: FlatString => makeJavaBufferedReader(f)
+    f: String => fail[\JavaBufferedReader\]("opened: asFlatString answered a string that is not flat")
+  end
+
+weightsReader(name: String): JavaBufferedReader =
+  try
+    opened("../explorations/apl/reference/dzaima/w/" name ".txt")
+  catch e
+    FileNotFoundException => opened("explorations/apl/reference/dzaima/w/" name ".txt")
+  end
+
+readLines(name: String): Array[\String,ZZ32\] = do
+    f = weightsReader(name)
+    cnt: ZZ32 := 0
+    line: String := f.readLine()
+    while |line| > 0 do cnt += 1; line := f.readLine() end
+    f.close()
+    g = weightsReader(name)
+    out = array[\String\](cnt).fill("")
+    for i <- seq(0#cnt) do out[i] := g.readLine() end
+    g.close()
+    out
+  end
+
+weightFile(i: ZZ32): String =
+    if i = 0 then "wte" elif i = 1 then "wpe" elif i = 2 then "lm_head" elif i = 3 then "attn_wq" elif i = 4 then "attn_wk"
+    elif i = 5 then "attn_wv" elif i = 6 then "attn_wo" elif i = 7 then "mlp_fc1" else "mlp_fc2" end
+
+loadWeights(total: ZZ32): (ImmutableArray[\RR64,ZZ32\], ZZ32) = do
+    p = immutableArray[\RR64\](total)
+    off: ZZ32 := 0
+    for i <- seq(0#9) do
+        for line <- seq(readLines(weightFile(i))) do off += parseRow(line, p, off) end
+    end
+    (p, off)
+  end
+
+weightIs(w: ImmutableArray[\RR64,ZZ32\], i: ZZ32, want: RR64, what: String): () =
+    assert(w[i] = want, what " at index " i " is " want ", not " w[i])
+
+run(): () = do
+    (w, count) = loadWeights(4192)
+    assert(count, 4192, "the nine files hold 4,192 weights")
+    weightIs(w, 0, -0.04273180935726127, "wte's first weight")
+    weightIs(w, 432, -0.02223609248240166, "wpe's first weight")
+    weightIs(w, 688, -0.03977203943859146, "lm_head's first weight")
+    weightIs(w, 1120, 0.045191756482706506, "attn_wq's first weight")
+    weightIs(w, 1376, -0.045615793015007726, "attn_wk's first weight")
+    weightIs(w, 1632, 0.016804647747696872, "attn_wv's first weight")
+    weightIs(w, 1888, -0.09194419703796004, "attn_wo's first weight")
+    weightIs(w, 2144, 0.1953066230290741, "mlp_fc1's first weight")
+    weightIs(w, 3168, -0.02861641983598376, "mlp_fc2's first weight")
+    weightIs(w, 4191, -0.09496111892676082, "mlp_fc2's last weight")
+    weightIs(w, 6, 0.09739277609170184, "the weight written 0.09739277609170183, one ulp above its nearest double,")
+    assert(NOT (w[6] = 0.09739277609170183), "the weight written 0.09739277609170183 is not its nearest double")
+    weightIs(w, 717, -0.00004760494799422893, "the weight written with an exponent, 4.7604947994228934E-05, one ulp from its nearest double,")
+    sum: RR64 := 0.0
+    weighted: RR64 := 0.0
+    for i <- seq(0#4192) do
+        sum := sum + w[i]
+        weighted := weighted + (i + 1) w[i]
+    end
+    assert(sum = 4.289341802239089, "the weights' sum in index order is 4.289341802239089, not " sum)
+    assert(weighted = -9142.626215821974, "the sum of (i + 1) w[i] in index order is -9142.626215821974, not " weighted)
+end
+
+end
