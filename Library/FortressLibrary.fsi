@@ -1988,6 +1988,10 @@ opr ||[\nat k\] me: Vector[\ZZ,k\]|| : RR64
 opr ||[\nat k\] me: Vector[\QQ,k\]|| : RR64
 opr ||[\nat k\] me: Vector[\RR32,k\]|| : RR64
 opr ||[\nat k\] me: Vector[\RR64,k\]|| : RR64
+opr ||[\nat k\] me: Vector[\ZZ8,k\]|| : RR64
+opr ||[\nat k\] me: Vector[\ZZ16,k\]|| : RR64
+opr ||[\nat k\] me: Vector[\NN8,k\]|| : RR64
+opr ||[\nat k\] me: Vector[\NN16,k\]|| : RR64
 
 (** %Array2[\T,b0,s0,b1,s1\]%
     is the type of 2-dimensional arrays of element type %T%, with

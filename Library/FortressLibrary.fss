@@ -3057,6 +3057,10 @@ array1[\T, nat s0\]():Array1[\T,0,s0\] =
         () -> Array1[\QQ,0,s0\] => cast[\Array1[\T,0,s0\]\](vector[\QQ,s0\]())
         () -> Array1[\RR32,0,s0\] => cast[\Array1[\T,0,s0\]\](vector[\RR32,s0\]())
         () -> Array1[\RR64,0,s0\] => cast[\Array1[\T,0,s0\]\](vector[\RR64,s0\]())
+        () -> Array1[\ZZ8,0,s0\] => cast[\Array1[\T,0,s0\]\](vector[\ZZ8,s0\]())
+        () -> Array1[\ZZ16,0,s0\] => cast[\Array1[\T,0,s0\]\](vector[\ZZ16,s0\]())
+        () -> Array1[\NN8,0,s0\] => cast[\Array1[\T,0,s0\]\](vector[\NN8,s0\]())
+        () -> Array1[\NN16,0,s0\] => cast[\Array1[\T,0,s0\]\](vector[\NN16,s0\]())
         else => PrimitiveArray[\T,s0\]()
     end
 array1[\T, nat s0\](v:T):Array1[\T,0,s0\] = array1[\T,s0\]().fill(v)
@@ -3103,6 +3107,10 @@ opr ||[\nat k\] me: Vector[\ZZ,k\]|| : RR64 = SQRT squaredNorm(me).asRR64
 opr ||[\nat k\] me: Vector[\QQ,k\]|| : RR64 = SQRT squaredNorm(me).asRR64
 opr ||[\nat k\] me: Vector[\RR32,k\]|| : RR64 = SQRT squaredNorm(me).asRR64
 opr ||[\nat k\] me: Vector[\RR64,k\]|| : RR64 = SQRT squaredNorm(me)
+opr ||[\nat k\] me: Vector[\ZZ8,k\]|| : RR64 = SQRT squaredNorm(me).asRR64
+opr ||[\nat k\] me: Vector[\ZZ16,k\]|| : RR64 = SQRT squaredNorm(me).asRR64
+opr ||[\nat k\] me: Vector[\NN8,k\]|| : RR64 = SQRT squaredNorm(me).asRR64
+opr ||[\nat k\] me: Vector[\NN16,k\]|| : RR64 = SQRT squaredNorm(me).asRR64
 
 (** Array2[\T,b0,s0,b1,s1\] is the type of 2-dimensional arrays of
     element type T, with size s0 in the first dimension and s1 in the
@@ -3486,6 +3494,10 @@ array2[\T, nat s0, nat s1\]():Array2[\T,0,s0,0,s1\] =
         () -> Array2[\QQ,0,s0,0,s1\] => cast[\Array2[\T,0,s0,0,s1\]\](matrix[\QQ,s0,s1\]())
         () -> Array2[\RR32,0,s0,0,s1\] => cast[\Array2[\T,0,s0,0,s1\]\](matrix[\RR32,s0,s1\]())
         () -> Array2[\RR64,0,s0,0,s1\] => cast[\Array2[\T,0,s0,0,s1\]\](matrix[\RR64,s0,s1\]())
+        () -> Array2[\ZZ8,0,s0,0,s1\] => cast[\Array2[\T,0,s0,0,s1\]\](matrix[\ZZ8,s0,s1\]())
+        () -> Array2[\ZZ16,0,s0,0,s1\] => cast[\Array2[\T,0,s0,0,s1\]\](matrix[\ZZ16,s0,s1\]())
+        () -> Array2[\NN8,0,s0,0,s1\] => cast[\Array2[\T,0,s0,0,s1\]\](matrix[\NN8,s0,s1\]())
+        () -> Array2[\NN16,0,s0,0,s1\] => cast[\Array2[\T,0,s0,0,s1\]\](matrix[\NN16,s0,s1\]())
         else => __DefaultArray2[\T,0,s0,0,s1\]()
     end
 array2[\T, nat s0, nat s1\](v:T):Array2[\T,0,s0,0,s1\] =
