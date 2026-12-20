@@ -759,7 +759,10 @@ public class Constructor extends NonPrimitive {
      * (Overload.MethodOverload), as an object's are where its methods are
      * built (finishInitializing).  A name one of whose methods has static
      * parameters of its own, or parameter types walk cannot read, is not
-     * read here.
+     * read here.  A method of t that leaves out a parameter's type is read at
+     * the type of the abstract declaration that it implements
+     * (typedFromImplemented; traits.tex, "Method Declarations"), not at the
+     * Any that walk binds it to.
      */
     public static void checkTraitDottedMethods(FTypeTrait t) {
         List<MethodClosure> own = declaredBy(t);
@@ -767,6 +770,12 @@ public class Constructor extends NonPrimitive {
         List<MethodClosure> inheritable = new ArrayList<MethodClosure>();
         for (FType s : t.getExtends()) {
             inheritable.addAll(providedByTrait(s, provided, new HashSet<FType>(), false));
+        }
+        Map<MethodClosure, MethodClosure> typed = typedFromImplemented(own, inheritable);
+        for (int i = 0; i < own.size(); i++) {
+            MethodClosure m = typed.get(own.get(i));
+            if (m == null) continue;
+            own.set(i, m);
         }
         Map<String, List<MethodClosure>> byName = new LinkedHashMap<String, List<MethodClosure>>();
         Set<String> unread = new HashSet<String>();
