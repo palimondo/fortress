@@ -354,12 +354,11 @@ object IndexBuilder {
     val constructor = toOption(NU.getParams(ast)) match {
       case Some(params) =>
         for (p <- params) {
-          val mods = p.getMods
           val paramName = p.getName
           fields.put(paramName, new JavaParamVariable(p))
-          if ( !mods.isHidden && ! NU.isVarargsParam(p) )
+          if (NU.declaresGetter(p))
               getters.put(paramName, new JavaFieldGetterMethod(p, ast))
-          if ( (mods.isSettable || mods.isVar) && ! NU.isVarargsParam(p) )
+          if (NU.declaresSetter(p))
               setters.put(paramName, new JavaFieldSetterMethod(p, ast))
         }
         val c = new JavaConstructor(name, NU.getStaticParams(ast),
@@ -393,11 +392,10 @@ object IndexBuilder {
                                getters: JavaMap[Id, JavaFieldGetterMethod],
                                setters: JavaMap[Id, JavaFieldSetterMethod]) =
     for (b <- ast.getLhs) {
-      val mods = b.getMods
       val name = b.getName
-      if (!mods.isHidden)
+      if (NU.declaresGetter(b))
         getters.put(name, new JavaFieldGetterMethod(b, traitDecl))
-      if (mods.isMutable)
+      if (NU.declaresSetter(b))
         setters.put(name, new JavaFieldSetterMethod(b, traitDecl))
     }
 
@@ -410,12 +408,11 @@ object IndexBuilder {
                           getters: JavaMap[Id, JavaFieldGetterMethod],
                           setters: JavaMap[Id, JavaFieldSetterMethod]) =
     for (b <- ast.getLhs) {
-      val mods = b.getMods
       val name = b.getName
       fields.put(name, new JavaDeclaredVariable(b, ast))
-      if (!mods.isHidden)
+      if (NU.declaresGetter(b))
         getters.put(name, new JavaFieldGetterMethod(b, traitDecl))
-      if (mods.isSettable || mods.isVar)
+      if (NU.declaresSetter(b))
         setters.put(name, new JavaFieldSetterMethod(b, traitDecl))
     }
 

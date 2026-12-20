@@ -78,20 +78,6 @@ public class DesugaringVisitor extends NodeUpdateVisitor {
         this.boxedRefMap = boxedRefMap;
     }
 
-    private boolean hidden(Binding field) {
-        return field.getMods().isHidden();
-    }
-
-    private boolean settable(Binding field) {
-        return field.getMods().isSettable();
-    }
-
-    private boolean mutable(Binding field) {
-        if ( field instanceof LValue )
-            return ((LValue)field).isMutable();
-        return field.getMods().isMutable();
-    }
-
     /**
      * Takes an Id and a list of declarations and determines
      * whether the list of declarations contains an explicit getter with a name equal
@@ -297,14 +283,12 @@ public class DesugaringVisitor extends NodeUpdateVisitor {
         final LinkedList<Decl> result = new LinkedList<Decl>();
         if (params.isSome()) {
             for (Param param : params.unwrap()) {
-                if ( ! NodeUtil.isVarargsParam(param) ) {
-                    if (! hidden(param) &&
-                        ! hasExplicitGetter(param.getName(), decls))
-                        result.add(makeGetter(false, owner, param));
-                    if ((settable(param) || mutable(param)) &&
-                        ! hasExplicitSetter(param.getName(), decls)) {
-                        result.add(makeSetter(false, owner, param));
-                    }
+                if (NodeUtil.declaresGetter(param) &&
+                    ! hasExplicitGetter(param.getName(), decls))
+                    result.add(makeGetter(false, owner, param));
+                if (NodeUtil.declaresSetter(param) &&
+                    ! hasExplicitSetter(param.getName(), decls)) {
+                    result.add(makeSetter(false, owner, param));
                 }
             }
         }
@@ -312,11 +296,11 @@ public class DesugaringVisitor extends NodeUpdateVisitor {
             decl.accept(new NodeAbstractVisitor_void() {
                 public void forVarDecl(VarDecl decl) {
                     for (LValue binding : decl.getLhs()) {
-                        if (! hidden(binding) &&
+                        if (NodeUtil.declaresGetter(binding) &&
                             ! hasExplicitGetter(binding.getName(), decls)) {
                             result.add(makeGetter(false, owner, binding));
                         }
-                        if ((settable(binding) || mutable(binding)) &&
+                        if (NodeUtil.declaresSetter(binding) &&
                             ! hasExplicitSetter(binding.getName(), decls)) {
                             result.add(makeSetter(false, owner, binding));
                         }
@@ -336,11 +320,11 @@ public class DesugaringVisitor extends NodeUpdateVisitor {
             decl.accept(new NodeAbstractVisitor_void() {
                 public void forVarDecl(VarDecl dec) {
                     for (LValue binding : dec.getLhs()) {
-                        if (! hidden(binding) &&
+                        if (NodeUtil.declaresGetter(binding) &&
                             ! hasExplicitGetter(binding.getName(), decls)) {
                             result.add(makeGetter(inTrait, owner, binding));
                         }
-                        if ((settable(binding) || mutable(binding)) &&
+                        if (NodeUtil.declaresSetter(binding) &&
                             ! hasExplicitSetter(binding.getName(), decls)) {
                             result.add(makeSetter(inTrait, owner, binding));
                         }
