@@ -2306,10 +2306,11 @@ object STypesUtil {
 
   /* A member that a type provides, as name binding reads it: its name, the number of its
    * parameters (count) and their types where name binding knows them (types, else None),
-   * self's not counted, whether it is a getter or setter (accessor), and the position of
-   * its self parameter, -1 but for a functional method. */
+   * self's not counted, whether it is a getter or setter (accessor), the position of its
+   * self parameter, -1 but for a functional method, and whether the type that provides it
+   * inherits it rather than declares it (inherited). */
   case class ProvidedMember(name: String, count: Int, types: Option[List[Type]],
-                            accessor: Boolean, self: Int)
+                            accessor: Boolean, self: Int, inherited: Boolean = false)
 
   /* The types of the parameters ps where name binding knows each: written, neither varargs
    * nor keyword, and naming only types that env holds as traits or objects (an alias, which
@@ -2401,6 +2402,7 @@ object STypesUtil {
                   toSet(t.functionalMethods.secondSet).map((m: FunctionalMethod) => member(m, false))
         val inherited = t.extendsTypes.toList.flatMap(w => ofType(w.getBaseType, visiting + t))
         val provided = own ++ inherited.filter(p => !own.exists(o => keepsOut(o, p)))
+                                       .map(_.copy(inherited = true))
         memo.put(t, provided)
         provided
       }

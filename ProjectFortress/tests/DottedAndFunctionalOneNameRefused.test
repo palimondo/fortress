@@ -1,2 +1,2 @@
-# An object that inherits a dotted method and a functional method of one name from two traits is refused by name binding on both paths.
-load_exception_matches=(?s).*must not have a functional method declaration and a dotted method declaration with the same name, either directly or by inheritance.*
+# A type that has a dotted method and a functional method of one name, one of them or both inherited, is refused by name binding on both paths, each type once.
+load_exception_matches=(?s)(.*must not have a functional method declaration and a dotted method declaration with the same name, either directly or by inheritance){4}.*
