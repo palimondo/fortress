@@ -2271,3 +2271,17 @@ The orientation workflow's update of `revival-changes.md` for climb batch 42c (`
 - `tests-writing.md`, "Writing an `XXX` test", the example: `XXXImportedTupleVariableCompiled` was promoted (R-1556); the pair `compiler_tests/XXXOverloadedFnValueCaptured.test` and `OverloadedFnValueCapturedLink.test`.
 - `tests-running.md`, "The two suites": about 13 to 32 minutes, by the machine. `explorations/reviews/batch-42c-review.md`, section 6: 31 min 15 s and 28 min 50 s on a 2.10 GHz host.
 - `gate.md`, "The suite on the compiled path": about 30 to 65 minutes, by the machine. The same review: about 54 and 63 minutes.
+
+## The cold read of climb batch 42c's skill changes, 2026-12-20
+
+After the cold read of `08524dec0f` and `e07a973351` (`explorations/compile-ladder/climb-batch-42c/skills/cold-read.md`), settled by the skill writer:
+
+- `SKILL.md`, "Functional methods": the sentence on the one-body pair cut, as a defect taught; it stays in `interpreter.md` with R-1516.
+- `interpreter.md`, the disambiguator: the two declarations named (the type's own and a supertype's, or two supertypes'), and the one-body load marked as against the specification. `ExprDisambiguator.scala:1085-1129`; R-1516.
+- `interpreter.md`, "What walk checks": a cover by declarations more specific than both, and a generic one covering the types within its bounds (F-27); the two pairs across lengths moved out of the varargs item, with the refusal and its message (F-27, `validOnDeclaredDomains`, `acrossLengths`; F-435); an untyped parameter of a type's own method taken from the abstract declaration (F-435); the team's check named for the pairs that the three rules do not check.
+- `compiler.md`, "Natives": the seven types named, and the test values for each. `nativeHelpers/simpleByteArith`, `simpleUnsignedByteArith` (F-571).
+- `compiler.md`, "Overloads:": the method that overrides the others decides the dotted tie. F-408, `decideByOverride`.
+- `compiler.md`, "Sizes:": the call's static arguments inferred or written; a constructor call with written static arguments counts as its type's use. F-547.
+- `library.md`: each integer type's checked getters into all nine (F-331); the four's one `bitsAs` getter each, at their own width into the other sign (`LibraryBuiltin/FortressBuiltin.fsi:208`, `:275`, `:341`, `:410`); `array2` gives no `Matrix` (F-571); aliases compared as parsed, unexpanded (F-550).
+- `revival-changes.md`: the opening's sentence on a P-N; R-342's instruction to test with an empty cache cut, as a defect taught; "at the type that it has without an expected type"; "after numeral arithmetic" (P-55); the fourth `where` form checked by the checker at a type's use, a coercion and a call, and by walk where it instantiates (F-547; R-1588's walk stop at a written call); a numeral coercion's static argument converts as a numeral does (P-173); a quotient is an `RR64` where any numeral has a radix point (`IntegerLiteralFoldingVisitor.java:192`).
+- `gate.md` and `tests-running.md`: "depending on the machine".

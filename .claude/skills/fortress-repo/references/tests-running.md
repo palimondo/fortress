@@ -11,7 +11,7 @@
 
 ## The two suites
 
-`ant testFast` runs its tests in five tracks, four at once, in about 13 to 32 minutes, by the machine:
+`ant testFast` runs its tests in five tracks, four at once, in about 13 to 32 minutes, depending on the machine:
 
 - compiler: `CompilerJUTest` over `ProjectFortress/compiler_tests/` and `parser_tests/`.
 - library: `LibraryJUTest` over `library_tests/`.

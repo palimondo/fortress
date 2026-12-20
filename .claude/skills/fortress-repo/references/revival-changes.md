@@ -1,6 +1,6 @@
 # What the revival changed in the team's Fortress
 
-This part gives the rules of revived Fortress where they differ from the team's Fortress and from Java, Scala, Haskell or Julia. A rule holds on both paths unless it names one. A POSITIONS entry (P-N) names the decision of the curator that sets a rule. A sentence without one states a fact of the tree. Build on it. To cite such a fact, cite the code or a test that shows it, not a POSITIONS entry.
+This part gives the rules of revived Fortress where they differ from the team's Fortress and from Java, Scala, Haskell or Julia. A rule holds on both paths unless it names one. A sentence that gives a POSITIONS entry (P-N) states a rule that the curator set in that entry. A sentence without one states a fact of the tree. Build on it. To cite such a fact, cite the code or a test that shows it, not a POSITIONS entry.
 
 The team's later decision wins over its earlier one (P-26). The type papers (`Papers/`) therefore win over the Working Draft, and the revival revises `Specification/` to follow them. The Working Draft is the unrevised specification, in `Specification-1.0-frozen/`. Do not copy its examples that the revised specification, `Specification/`, marks "Not allowed": they break the exclusion rule (P-97). An old note of the team, a team test and your training can be right about the team's walk and wrong here.
 
@@ -29,7 +29,7 @@ The rules hold for the one library, which walk runs and `fortress compile` reads
 - if the trait extends `Number`, declare it `excludes { HasRank }`, the trait that arrays extend;
 - declare the operator in an object.
 
-**Silent defects:** walk refuses a program's operator that overlaps the library's only with an empty cache, and loads it with a filled one (R-342). Test such a refusal with an empty cache (`interpreter.md`, "What walk checks"). The checker refuses such a pair in one component, but accepts it against an operator of `FortressLibrary` (R-918).
+**Silent defects:** walk refuses a program's operator that overlaps the library's only with an empty cache, and loads it with a filled one (R-342; `interpreter.md`, "What walk checks"). The checker refuses such a pair in one component, but accepts it against an operator of `FortressLibrary` (R-918).
 
 ## Traits and objects
 
@@ -61,16 +61,16 @@ Two string literals of one text are one object (P-171). `≡` (`EQV`) and `≢` 
 
 ## Static parameters, `where` clauses and sizes
 
-**A type parameter that a call does not fix takes its bound, narrowed by the call's expected type (P-48).** Suppose that no declaration of `f` applies to `f(g(x))` with `g(x)` at its own type. Then `g(x)` takes each declaration's parameter type at that position as its expected type, one declaration at a time (P-51). So for `takesBox64(b: BoxT[\ZZ64\])`, `takesBox64(mk())` instantiates `mk[\T\](): BoxT[\T\]` at `ZZ64`. `compiler.md`, "The checker's gaps", "Inference:", gives the detail.
+**A type parameter that a call does not fix takes its bound, narrowed by the call's expected type (P-48).** Suppose that no declaration of `f` applies to `f(g(x))` with `g(x)` at the type that it has without an expected type. Then `g(x)` takes each declaration's parameter type at that position as its expected type, one declaration at a time (P-51). So for `takesBox64(b: BoxT[\ZZ64\])`, `takesBox64(mk())` instantiates `mk[\T\](): BoxT[\T\]` at `ZZ64`. `compiler.md`, "The checker's gaps", "Inference:", gives the detail.
 
-**Sizes are compared by their written form, with numerals multiplied out (P-55):** `2 3` is `6`, but `s0 s1` is not `s1 s0`. `compiler.md`, "The checker's gaps", "Sizes:", gives the detail.
+**Sizes are compared by their written form after numeral arithmetic (P-55):** `2 3` is `6`, but `s0 s1` is not `s1 s0`. `compiler.md`, "The checker's gaps", "Sizes:", gives the detail.
 
 **Four `where` forms are built (P-151):**
 
 - conditional extension: an `extends` entry under a `where` clause that binds no variable and states only constraints of the form `T extends SomeTrait`. The type extends the parent only where the constraints hold;
 - a function's or method's condition on its own static parameters, or a method's on its trait's, checked at the call;
 - a `where`-clause variable in a `comprises` clause, as `E` in `AnyList comprises List[\E\] where [\E\]`;
-- a size condition or equation, as `b <= 4` in `where { b <= 4 }`, checked wherever its sizes are numerals once the static arguments are known. The checker checks it at the call, and walk at each instance.
+- a size condition or equation, as `b <= 4` in `where { b <= 4 }`, checked wherever its sizes are numerals once the static arguments are known. The checker checks it at a type's use, at a coercion and at a call. Walk checks it where it instantiates the generic type or function.
 
 `compiler.md`, "The checker's gaps", gives the detail. **Silent defects:**
 
@@ -90,9 +90,9 @@ A place fixes a type where its declared type has a coercion from the numeral typ
 
 Elsewhere a numeral takes its default: `ZZ32`, or `ZZ64` or `ZZ` where it does not fit, and `RR64` with a radix point. Elsewhere includes an untyped binding, a receiver, `Any`, `Object`, `Number`, `Index` and an unbounded type parameter. So `n = 3000000000` is a `ZZ64`. The default stays the value's type: for `x = 0.1`, `q: QQ = x` is refused. A type parameter that numerals alone fix, with no expected type, takes the narrowest default that holds them all.
 
-**A program's own number type takes a numeral only through a numeral coercion (P-174, P-176).** That is a coercion generic over the numeral's numbers, as `coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\])`. A numeral type is valid only as the parameter type of a coercion or an operator. The static arguments are naturals of any size. In the body, each converts where a type fixes it, not as the `ZZ32` of a plain `nat` parameter. Elsewhere it is a `ZZ`, not a numeral's default. A `where` clause on the coercion bounds the numerals that the type takes. Coercions do not chain, so a coercion from `ZZ32` never takes a numeral, unlike Haskell's `fromInteger`. `library.md` gives the form, with `Byte`.
+**A program's own number type takes a numeral only through a numeral coercion (P-174, P-176).** That is a coercion generic over the numeral's numbers, as `coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\])`. A numeral type is valid only as the parameter type of a coercion or an operator. The static arguments are naturals of any size. In the body, each converts as a numeral does at a place that fixes a type, not as the `ZZ32` of a plain `nat` parameter. Elsewhere it is a `ZZ`, not a numeral's default. A `where` clause on the coercion bounds the numerals that the type takes. Coercions do not chain, so a coercion from `ZZ32` never takes a numeral, unlike Haskell's `fromInteger`. `library.md` gives the form, with `Byte`.
 
-**An expression of numerals alone folds exactly before the checker (P-173).** The fold covers the arithmetic operators, `^`, `MIN`, `MAX`, the comparisons, and `DIV`, `REM`, `MOD`, `GCD`, `LCM`, `CHOOSE` and `MINMAX` over integers. It folds a power only where the exponent is at most 4096 in magnitude and the exponent times the base's bits is at most 65536. It folds `CHOOSE` only where `min(k, n - k)` is at most 4096 and `n` has at most 64 bits. It leaves alone the wrapping, saturating and bitwise operators, the shifts, a division by zero, an integer base at a negative exponent, and a result that can be `-0.0`. A comparison folds to a boolean. Any other result is one exact constant that converts as a numeral does at a number type, or takes its default. A quotient that is not whole defaults to `QQ`, or to `RR64` with a radix point. The string concatenation `||` of string literals folds too (P-171). So `2147483647 + 1` is the `ZZ64` 2147483648, and `(0.1 + 0.2 = 0.3)` is `true`. A test of run-time arithmetic needs a variable operand.
+**An expression of numerals alone folds exactly before the checker (P-173).** The fold covers the arithmetic operators, `^`, `MIN`, `MAX`, the comparisons, and `DIV`, `REM`, `MOD`, `GCD`, `LCM`, `CHOOSE` and `MINMAX` over integers. It folds a power only where the exponent is at most 4096 in magnitude and the exponent times the base's bits is at most 65536. It folds `CHOOSE` only where `min(k, n - k)` is at most 4096 and `n` has at most 64 bits. It leaves alone the wrapping, saturating and bitwise operators, the shifts, a division by zero, an integer base at a negative exponent, and a result that can be `-0.0`. A comparison folds to a boolean. Any other result is one exact constant that converts as a numeral does at a number type, or takes its default. A quotient that is not whole defaults to `QQ`, or to `RR64` where any numeral in the expression has a radix point. The string concatenation `||` of string literals folds too (P-171). So `2147483647 + 1` is the `ZZ64` 2147483648, and `(0.1 + 0.2 = 0.3)` is `true`. A test of run-time arithmetic needs a variable operand.
 
 A program's own number type takes a folded constant only through a coercion from the constant's default type, since coercions do not chain (P-174). So `b: Byte = 2 + 3` needs a coercion from `ZZ32`, and `h: Half = 10/20` one from `QQ`; a numeral coercion is not enough. A negated numeral, as `-3`, is the type's prefix `-` on the coercion's result for `3`.
 
