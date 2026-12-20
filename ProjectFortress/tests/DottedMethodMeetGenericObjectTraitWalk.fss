@@ -1,0 +1,21 @@
+component DottedMethodMeetGenericObjectTraitWalk
+export Executable
+
+(* In object Q[\T\], m(x: T) and m(x: Tr), read with the receiver Q[\T\] over every T, are neither more specific than the other, meet at Q[\Tr\], and none covers their meet, so the program is refused at load though each instance made is valid (advanced/overloading.tex, sections "Declarations with Static Parameters" and "Meet Rule"). *)
+
+trait Tr end
+object TrO extends Tr end
+
+object Q[\T\]()
+  m(x: T): String = "one"
+  m(x: Tr): String = "tr"
+end
+
+run(): () = do
+    q = Q[\ZZ32\]()
+    n: ZZ32 = 3
+    println(q.m(n))
+    println(q.m(TrO))
+  end
+
+end

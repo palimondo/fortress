@@ -805,22 +805,25 @@ public class Constructor extends NonPrimitive {
      * name, without static parameters of their own, break the rules for dotted
      * methods read over every instance (OverloadedFunction.refuseOverInstances).
      * t is the type that stands for every instance of the object
-     * (BuildEnvironments.checkGenericDottedMethods).  Nothing is checked
-     * where walk cannot build t's members at its symbolic static arguments,
-     * as where it cannot make t: each instance made is checked.
+     * (BuildEnvironments.checkGenericDottedMethods).  Each method is made
+     * from its declaration at t's symbolic static arguments, as t's members
+     * are (BuildObjectEnvironment), without the check of each name's
+     * overloads that building the members runs, which may refuse a pair at
+     * the symbolic static arguments; a method whose parameter types walk
+     * cannot read there is not read.
      */
     public static void checkGenericObjectDottedMethods(FTypeObject t) {
-        List<MethodClosure> own;
-        try {
-            t.getMembers();
-            own = declaredIn(t.getMethodExecutionEnv());
-        }
-        catch (FortressException ex) {
-            return;
-        }
         Map<String, List<MethodClosure>> byName = new LinkedHashMap<String, List<MethodClosure>>();
-        for (MethodClosure m : own) {
-            if (!OverloadedFunction.plainDottedMethod(m) || unreadable(m)) continue;
+        for (Decl d : t.getASTmembers()) {
+            if (!(d instanceof FnDecl) || !NodeUtil.getStaticParams((FnDecl) d).isEmpty()) continue;
+            MethodClosure m = new MethodClosure(t.getMethodExecutionEnv(), (FnDecl) d, t);
+            if (!OverloadedFunction.plainDottedMethod(m)) continue;
+            try {
+                m.finishInitializing();
+            }
+            catch (FortressException ex) {
+                continue;
+            }
             List<MethodClosure> l = byName.get(m.asMethodName());
             if (l == null) byName.put(m.asMethodName(), l = new ArrayList<MethodClosure>());
             l.add(m);
