@@ -1,11 +1,22 @@
-(* A generic function whose condition fails at its written static arguments is not applicable: n > 1 at n = 1. *)
+(* A call whose static arguments are written is not applicable where its size condition fails at them: a function, a dotted method, a functional method. *)
 component SizeConditionWrittenCallRefusedCompiled
 export Executable
 
 g[\nat n\](): ZZ32 where { n > 1 } = n
 
+object O
+  m[\nat n\](): ZZ32 where { n > 2 } = n
+end
+
+trait T
+  fm[\nat n\](self): ZZ32 where { n > 3 } = n
+end
+object P extends T end
+
 run(): () = do
   println(g[\1\]())
+  println(O.m[\2\]())
+  println(fm[\3\](P))
 end
 
 end
