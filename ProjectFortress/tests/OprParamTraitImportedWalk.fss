@@ -4,8 +4,7 @@ import OprParamTraitImportedWalkApi.{...}
 export Executable
 
 run(): () = do
-    n: ZZ32 = 4
-    assert(twice(n), 8, "twice(n), of the api that declares Baz")
+    assert(seven(), 7, "seven(), of the api that declares Baz")
     println("PASS")
 end
 

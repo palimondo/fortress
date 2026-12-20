@@ -5,6 +5,6 @@ trait Baz[\opr OP\]
     opr OP(self, y: ZZ32): ZZ32
 end
 
-twice(n: ZZ32): ZZ32
+seven(): ZZ32
 
 end
