@@ -141,5 +141,5 @@ Two messages look like a skipped step, but usually show a defect:
 
 Two more facts help you read a run:
 
-- A `fortress compile` of a source that did not change writes nothing and exits 0, also if its jar was deleted. The run then prints "Resource not found". To compile it again, delete its entries in each cache of the caches folder, or use a fresh copy of the caches.
+- If you delete a component's jar, a `fortress compile` of its unchanged source writes nothing and exits 0. The compile compares the dates of the sources and of the component's entry in `analyzed_cache/`, never the jar. For a program P, `fortress run P` then stops with 'Could not load P' and 'Resource not found : P.class'. To write the jar again, delete the component's entry in `analyzed_cache/` too, and compile.
 - A library compile that failed or was killed wrote nothing, or only its jar. Programs link the old jar with no warning until you fix the error and compile that component again.
