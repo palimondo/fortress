@@ -1,7 +1,7 @@
 component VectorNormElementTypesWalk
 export Executable
 
-(*) The vector norm ||v|| answers an RR64 at each of the library's eight number types as element type.
+(*) The vector norm ||v|| answers an RR64 at each of the library's twelve number types as element type.
 
 run(): () = do
     a: Vector[\ZZ32,2\] = vector[\ZZ32,2\]()
@@ -36,6 +36,22 @@ run(): () = do
     h[0] := 3.0
     h[1] := 4.0
     assert(||h||, 5.0, "the vector norm of an RR64 vector of 3 and 4 is 5.0")
+    i: Vector[\ZZ8,2\] = vector[\ZZ8,2\]()
+    i[0] := 3
+    i[1] := 4
+    assert(||i||, 5.0, "the vector norm of a ZZ8 vector of 3 and 4 is 5.0")
+    j: Vector[\ZZ16,2\] = vector[\ZZ16,2\]()
+    j[0] := 3
+    j[1] := 4
+    assert(||j||, 5.0, "the vector norm of a ZZ16 vector of 3 and 4 is 5.0")
+    k: Vector[\NN8,2\] = vector[\NN8,2\]()
+    k[0] := 3
+    k[1] := 4
+    assert(||k||, 5.0, "the vector norm of an NN8 vector of 3 and 4 is 5.0")
+    l: Vector[\NN16,2\] = vector[\NN16,2\]()
+    l[0] := 3
+    l[1] := 4
+    assert(||l||, 5.0, "the vector norm of an NN16 vector of 3 and 4 is 5.0")
   end
 
 end

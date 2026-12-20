@@ -1,4 +1,4 @@
-(* The 8- and 16-bit integer types ZZ8, ZZ16, NN8 and NN16: numerals at their bounds, arithmetic, overflow, comparisons, shifts, coercions into each wider integer type, ZZ and QQ, and = with those types. *)
+(* The 8- and 16-bit integer types ZZ8, ZZ16, NN8 and NN16: numerals at their bounds, arithmetic, overflow, comparisons, shifts, coercions into each wider integer type, ZZ, QQ and RR64, and = with those types. *)
 component SmallIntegerTypes
 export Executable
 
@@ -14,8 +14,11 @@ shown(v: Any): String =
     NN64 => v.asString || " : NN64"
     ZZ => v.asString || " : ZZ"
     QQ => v.asString || " : QQ"
+    RR64 => v.asString || " : RR64"
     else => "a value of another type"
   end
+
+pick[\T\](a: T, b: T): T = a
 
 overflows(f: () -> Any): Boolean =
   try
@@ -249,6 +252,33 @@ run(): () = do
 
   assert(dMax.asRR64 = 65535.0, "NN16 MAX asRR64")
   assert(aMin.asRR64 = -128.0, "ZZ8 MIN asRR64")
+
+  (*) Each of the four coerces into RR64, and = holds both ways at an RR64 of its value.
+  z16: ZZ16 = 9
+  r: RR64 = 0.5
+  rA: RR64 = -128.0
+  rB: RR64 = -32768.0
+  rC: RR64 = 255.0
+  rD: RR64 = 65535.0
+  assert(shown(aMin + r), "-127.5 : RR64", "ZZ8 + RR64 runs at RR64")
+  assert(shown(bMin + r), "-32767.5 : RR64", "ZZ16 + RR64 runs at RR64")
+  assert(shown(r + cMax), "255.5 : RR64", "RR64 + NN8 runs at RR64")
+  assert(shown(dMax + r), "65535.5 : RR64", "NN16 + RR64 runs at RR64")
+  assert(shown(SQRT d256), "16.0 : RR64", "SQRT of an NN16 runs at RR64")
+  assert(shown(SQRT z16), "3.0 : RR64", "SQRT of a ZZ16 runs at RR64, not RR32")
+  assert(shown(dOne + 1.5), "2.5 : RR64", "NN16 + 1.5 runs at RR64")
+  assert(aMin = rA, "the ZZ8 -128 = the RR64 -128.0")
+  assert(rA = aMin, "the RR64 -128.0 = the ZZ8 -128")
+  assert(bMin = rB, "the ZZ16 MIN = the RR64 -32768.0")
+  assert(rB = bMin, "the RR64 -32768.0 = the ZZ16 MIN")
+  assert(cMax = rC, "the NN8 255 = the RR64 255.0")
+  assert(rC = cMax, "the RR64 255.0 = the NN8 255")
+  assert(dMax = rD, "the NN16 MAX = the RR64 65535.0")
+  assert(rD = dMax, "the RR64 65535.0 = the NN16 MAX")
+  assert(NOT (rD = cMax), "the RR64 65535.0 is not the NN8 255")
+  (*) The RR64 edges leave the promotion of a mixed pair at ZZ32.
+  assert(shown(pick(bMin, dMax)), "-32768 : ZZ32", "pick of a ZZ16 and an NN16 runs at ZZ32")
+  assert(shown(dMax + zTwo), "65537 : ZZ32", "NN16 + ZZ32 runs at ZZ32")
   println "PASS"
 end
 

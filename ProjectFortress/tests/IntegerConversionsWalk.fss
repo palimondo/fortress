@@ -1,4 +1,4 @@
-(* The integer types' checked getters asZZ8, asZZ16, asNN8, asNN16, asZZ32, asZZ64, asNN32, asNN64 and asZZ answer at their edges and raise IntegerOverflow one past them, bitsAs keeps the bits, and the low-bits names answer on every type that declares them. *)
+(* The integer types' checked getters asZZ8, asZZ16, asNN8, asNN16, asZZ32, asZZ64, asNN32, asNN64 and asZZ answer at their edges and raise IntegerOverflow one past them, bitsAs keeps the bits, the low-bits names answer on every type that declares them, and the constants ZZ8_MIN to NN64_MAX name the edges of the eight fixed-width types. *)
 component IntegerConversionsWalk
 export Executable
 
@@ -444,6 +444,24 @@ run(): () = do
   assert(shown(sZZ16m32768.bitsAsNN16), "32768 : NN16", "bitsAsNN16 of the ZZ16 -2^15 keeps the bits")
   assert(shown(sNN16p65535.bitsAsZZ16), "-1 : ZZ16", "bitsAsZZ16 of the NN16 2^16-1 keeps the bits")
   assert(shown(sNN16p32768.bitsAsZZ16), "-32768 : ZZ16", "bitsAsZZ16 of the NN16 2^15 keeps the bits")
+
+  assert(shown(ZZ8_MIN), "-128 : ZZ8", "ZZ8_MIN")
+  assert(shown(ZZ8_MAX), "127 : ZZ8", "ZZ8_MAX")
+  assert(shown(ZZ16_MIN), "-32768 : ZZ16", "ZZ16_MIN")
+  assert(shown(ZZ16_MAX), "32767 : ZZ16", "ZZ16_MAX")
+  assert(shown(ZZ32_MIN), "-2147483648 : ZZ32", "ZZ32_MIN")
+  assert(shown(ZZ32_MAX), "2147483647 : ZZ32", "ZZ32_MAX")
+  assert(shown(ZZ64_MIN), "-9223372036854775808 : ZZ64", "ZZ64_MIN")
+  assert(shown(ZZ64_MAX), "9223372036854775807 : ZZ64", "ZZ64_MAX")
+  assert(shown(NN8_MIN), "0 : NN8", "NN8_MIN")
+  assert(shown(NN8_MAX), "255 : NN8", "NN8_MAX")
+  assert(shown(NN16_MIN), "0 : NN16", "NN16_MIN")
+  assert(shown(NN16_MAX), "65535 : NN16", "NN16_MAX")
+  assert(shown(NN32_MIN), "0 : NN32", "NN32_MIN")
+  assert(shown(NN32_MAX), "4294967295 : NN32", "NN32_MAX")
+  assert(shown(NN64_MIN), "0 : NN64", "NN64_MIN")
+  assert(shown(NN64_MAX), "18446744073709551615 : NN64", "NN64_MAX")
+  assert((ZZ32_MIN = aZero.minimum) AND (ZZ64_MAX = bZero.maximum), "the constants agree with the getters minimum and maximum")
   println "PASS"
 end
 

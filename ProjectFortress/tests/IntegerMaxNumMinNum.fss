@@ -1,10 +1,14 @@
 component IntegerMaxNumMinNum
 export Executable
 
-(*) MAXNUM and MINNUM over the integer types answer at the type the arguments promote to; row 517.
+(*) MAXNUM and MINNUM over the integer types answer at the type the arguments promote to (row 517), floorAverage and ceilingAverage answer at each of the nine integer types without overflow, and the pairs MINNUMMAX and MINMAXNUM of RR64 and RR32 put a NaN last and first.
 
 shown(v: Any): String =
   typecase v of
+    ZZ8 => v.asString || " : ZZ8"
+    ZZ16 => v.asString || " : ZZ16"
+    NN8 => v.asString || " : NN8"
+    NN16 => v.asString || " : NN16"
     ZZ32 => v.asString || " : ZZ32"
     ZZ64 => v.asString || " : ZZ64"
     NN32 => v.asString || " : NN32"
@@ -12,7 +16,93 @@ shown(v: Any): String =
     ZZ => v.asString || " : ZZ"
     QQ => v.asString || " : QQ"
     RR64 => v.asString || " : RR64"
+    RR32 => v.asString || " : RR32"
     else => v.asString || " : another type"
+  end
+
+(*) Each type's averages at its two bounds, where the sum overflows, and at its maximum and the one below it.
+averages(): () = do
+    a0: ZZ8 = -128
+    a1: ZZ8 = 127
+    a2: ZZ8 = 126
+    assert(shown(floorAverage(a0, a1)), "-1 : ZZ8", "ZZ8 floorAverage of MIN and MAX")
+    assert(shown(ceilingAverage(a0, a1)), "0 : ZZ8", "ZZ8 ceilingAverage of MIN and MAX")
+    assert(shown(floorAverage(a1, a2)), "126 : ZZ8", "ZZ8 floorAverage of 127 and 126")
+    assert(shown(ceilingAverage(a1, a2)), "127 : ZZ8", "ZZ8 ceilingAverage of 127 and 126")
+    b0: ZZ16 = -32768
+    b1: ZZ16 = 32767
+    assert(shown(floorAverage(b0, b1)), "-1 : ZZ16", "ZZ16 floorAverage of MIN and MAX")
+    assert(shown(ceilingAverage(b1, b0)), "0 : ZZ16", "ZZ16 ceilingAverage of MAX and MIN")
+    c0: NN8 = 0
+    c1: NN8 = 255
+    c2: NN8 = 254
+    assert(shown(floorAverage(c0, c1)), "127 : NN8", "NN8 floorAverage of 0 and MAX")
+    assert(shown(ceilingAverage(c0, c1)), "128 : NN8", "NN8 ceilingAverage of 0 and MAX")
+    assert(shown(floorAverage(c1, c2)), "254 : NN8", "NN8 floorAverage of 255 and 254")
+    d0: NN16 = 0
+    d1: NN16 = 65535
+    assert(shown(floorAverage(d0, d1)), "32767 : NN16", "NN16 floorAverage of 0 and MAX")
+    assert(shown(ceilingAverage(d1, d0)), "32768 : NN16", "NN16 ceilingAverage of MAX and 0")
+    e0: ZZ32 = -2147483647 - 1
+    e1: ZZ32 = 2147483647
+    assert(shown(floorAverage(e0, e1)), "-1 : ZZ32", "ZZ32 floorAverage of MIN and MAX")
+    assert(shown(ceilingAverage(e0, e1)), "0 : ZZ32", "ZZ32 ceilingAverage of MIN and MAX")
+    assert(shown(ceilingAverage(e1, e1 - 1)), "2147483647 : ZZ32", "ZZ32 ceilingAverage of MAX and the one below")
+    f0: ZZ64 = -9223372036854775807 - 1
+    f1: ZZ64 = 9223372036854775807
+    assert(shown(floorAverage(f0, f1)), "-1 : ZZ64", "ZZ64 floorAverage of MIN and MAX")
+    assert(shown(ceilingAverage(f1, f0)), "0 : ZZ64", "ZZ64 ceilingAverage of MAX and MIN")
+    g0: NN32 = 0
+    g1: NN32 = 4294967295
+    assert(shown(floorAverage(g0, g1)), "2147483647 : NN32", "NN32 floorAverage of 0 and MAX")
+    assert(shown(ceilingAverage(g0, g1)), "2147483648 : NN32", "NN32 ceilingAverage of 0 and MAX")
+    assert(shown(floorAverage(g1, g1)), "4294967295 : NN32", "NN32 floorAverage of MAX and MAX")
+    h0: NN64 = 0
+    h1: NN64 = 18446744073709551615
+    assert(shown(floorAverage(h0, h1)), "9223372036854775807 : NN64", "NN64 floorAverage of 0 and MAX")
+    assert(shown(ceilingAverage(h0, h1)), "9223372036854775808 : NN64", "NN64 ceilingAverage of 0 and MAX")
+    k0: ZZ = big(-7)
+    k1: ZZ = big(4)
+    assert(shown(floorAverage(k0, k1)), "-2 : ZZ", "ZZ floorAverage of -7 and 4")
+    assert(shown(ceilingAverage(k0, k1)), "-1 : ZZ", "ZZ ceilingAverage of -7 and 4")
+  end
+
+(*) MINNUMMAX pairs MINNUM with MAX and MINMAXNUM pairs MIN with MAXNUM, as the floats' lattices do.
+floatPairs(): () = do
+    zero: RR64 = 0.0
+    nan = zero / zero
+    x: RR64 = 2.5
+    y: RR64 = 1.5
+    (p1, q1) = x MINNUMMAX nan
+    assert((p1 = x) AND q1.isNaN, "RR64 2.5 MINNUMMAX NaN puts the NaN last")
+    (p2, q2) = nan MINNUMMAX x
+    assert((p2 = x) AND q2.isNaN, "RR64 NaN MINNUMMAX 2.5 puts the NaN last")
+    (p3, q3) = x MINMAXNUM nan
+    assert(p3.isNaN AND (q3 = x), "RR64 2.5 MINMAXNUM NaN puts the NaN first")
+    (p4, q4) = nan MINMAXNUM x
+    assert(p4.isNaN AND (q4 = x), "RR64 NaN MINMAXNUM 2.5 puts the NaN first")
+    (p5, q5) = x MINNUMMAX y
+    assert((p5 = y) AND (q5 = x), "RR64 2.5 MINNUMMAX 1.5 orders the two")
+    (p6, q6) = y MINMAXNUM x
+    assert((p6 = y) AND (q6 = x), "RR64 1.5 MINMAXNUM 2.5 orders the two")
+    (p7, q7) = nan MINNUMMAX nan
+    assert(p7.isNaN AND q7.isNaN, "RR64 NaN MINNUMMAX NaN is two NaNs")
+    assert(shown(p5) || " " || shown(q5), "1.5 : RR64 2.5 : RR64", "RR64 MINNUMMAX answers a pair of RR64")
+    zero32: RR32 = narrow(0.0)
+    nan32 = zero32 / zero32
+    x32: RR32 = narrow(2.5)
+    y32: RR32 = narrow(1.5)
+    (r1, s1) = x32 MINNUMMAX nan32
+    assert((r1 = x32) AND s1.isNaN, "RR32 2.5 MINNUMMAX NaN puts the NaN last")
+    (r2, s2) = nan32 MINNUMMAX x32
+    assert((r2 = x32) AND s2.isNaN, "RR32 NaN MINNUMMAX 2.5 puts the NaN last")
+    (r3, s3) = x32 MINMAXNUM nan32
+    assert(r3.isNaN AND (s3 = x32), "RR32 2.5 MINMAXNUM NaN puts the NaN first")
+    (r4, s4) = nan32 MINMAXNUM x32
+    assert(r4.isNaN AND (s4 = x32), "RR32 NaN MINMAXNUM 2.5 puts the NaN first")
+    (r5, s5) = x32 MINMAXNUM y32
+    assert((r5 = y32) AND (s5 = x32), "RR32 2.5 MINMAXNUM 1.5 orders the two")
+    assert(shown(r5) || " " || shown(s5), "1.5 : RR32 2.5 : RR32", "RR32 MINMAXNUM answers a pair of RR32")
   end
 
 run(): () = do
@@ -27,6 +117,8 @@ run(): () = do
     u: NN32 = unsigned(3)
     v: NN64 = unsigned(widen(4))
     assert(shown(v MAXNUM u), "4 : NN64", "basic-integers.tex, section \"Integers\", opr MAX, MIN, MAXNUM and MINNUM; conversions-coercions.tex, section \"Coercion Resolution\": NN64 MAXNUM NN32 at NN64")
+    averages()
+    floatPairs()
     println "PASS"
   end
 
