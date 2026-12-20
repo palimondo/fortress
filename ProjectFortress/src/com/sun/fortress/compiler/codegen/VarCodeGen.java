@@ -625,7 +625,7 @@ public abstract class VarCodeGen {
             this.ifNone = ifNone;
 
             cw.visitField(Opcodes.ACC_PUBLIC + Opcodes.ACC_FINAL, lmv.name,
-                          "Lcom/sun/fortress/compiler/runtimeValues/MutableFValue;",
+                          NamingCzar.descFortressMutableFValueInternal,
                           null, null);
         }
 
@@ -635,7 +635,7 @@ public abstract class VarCodeGen {
             this.taskClass = taskClass;
             this.ifNone = ifNone;
             cw.visitField(Opcodes.ACC_PUBLIC + Opcodes.ACC_FINAL, msb.getName(),
-                          "Lcom/sun/fortress/compiler/runtimeValues/MutableFValue;",
+                          NamingCzar.descFortressMutableFValueInternal,
                           null, null);
         }
 
@@ -645,7 +645,7 @@ public abstract class VarCodeGen {
             this.taskClass = taskClass;
             this.ifNone = ifNone;
             cw.visitField(Opcodes.ACC_PUBLIC + Opcodes.ACC_FINAL, mtvcg.name,
-                          "Lcom/sun/fortress/compiler/runtimeValues/MutableFValue;",
+                          NamingCzar.descFortressMutableFValueInternal,
                           null, null);
         }
 
@@ -653,7 +653,7 @@ public abstract class VarCodeGen {
             mv.visitVarInsn(Opcodes.ALOAD, mv.getThis());
             mv.visitInsn(Opcodes.SWAP);
             mv.visitFieldInsn(Opcodes.PUTFIELD, taskClass, getName(), 
-                               "Lcom/sun/fortress/compiler/runtimeValues/MutableFValue;");
+                               NamingCzar.descFortressMutableFValueInternal);
         }
 
         public void assignValue(CodeGenMethodVisitor mv) {
@@ -664,7 +664,7 @@ public abstract class VarCodeGen {
             mv.visitVarInsn(Opcodes.ALOAD, mv.getThis());
             mv.visitFieldInsn(Opcodes.GETFIELD, taskClass,
                               getName(),
-                              "Lcom/sun/fortress/compiler/runtimeValues/MutableFValue;");
+                              NamingCzar.descFortressMutableFValueInternal);
         }
 
         public void pushValue(CodeGenMethodVisitor mv) {
