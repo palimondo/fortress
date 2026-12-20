@@ -2236,3 +2236,21 @@ The cold read of these changes, 2026-12-12, its flags settled by the writer (`ex
 - `SKILL.md`, the rule of test first, its pointer restated 2026-12-19 after the same cold read (flags 1 and 2).
 - `gate.md`, "The suite on the compiled path", the programs tried: a `.test` file changed alone counts too, from 2026-12-19, by `explorations/coordinator/tools/suite-compiled/run.sh:50-57` (commit 87bf8e8f6b) and its README, "A program whose `.test` alone changed". Settled by the coordinator.
 - `gate.md`, "The suite on the compiled path", a listed program leaves the list when its `.fss` file is gone: `explorations/coordinator/tools/suite-compiled/run.sh:79` tests the listed `.fss` path alone. 2026-12-19, after the cold read of a02d0985ee.
+
+## Climb batch 42c's update, 2026-12-20
+
+The orientation workflow's update of `revival-changes.md` for climb batch 42c (`explorations/compile-ladder/climb-batch-42c/orientation/`), installed from its `orientation.md` by its `judgement.md`. The judge held "Reductions and comprehensions", which kept its text. `sources-mapping.md` in that folder gives each change's source.
+
+- "Numbers", "The number types are flat siblings": every built-in number type but `QQ` is a value object, and no type can extend one of these value objects. F-379; F-571; P-178; `LibraryBuiltin/FortressBuiltin.fsi:197`, `:262`, `:330`, `:398` declare `ZZ8`, `ZZ16`, `NN8` and `NN16` as `value object`; `Library/FortressLibrary.fsi:396` declares `QQ` a trait. For these sentences, this line supersedes the lines on "the seven" value objects in "Climb batch 31b's update" and "Climb batch 33b's update".
+- The opening: a POSITIONS entry names the decision of the curator that sets a rule. The orientation's first cold read, point 2.1.
+- "Dispatch and overloading", R-342: test such a refusal with an empty cache. `interpreter.md`, "What walk checks".
+- "Traits and objects", R-416: P-43 and P-97 moved into the bold title.
+- "Traits and objects", the `Index` bound: the same claim, reworded.
+- "Static parameters", P-51's retry: "with `g(x)` at its own type" for "as written".
+- "Static parameters", sizes: "with numerals multiplied out". P-55; the example `2 3`.
+- "Static parameters", the fourth `where` form: the checker checks it at the call, and walk at each instance. F-547.
+- "Numbers", a program's number type that is a trait with its own `+`: a pointer to "The Meet Rule reaches the library's operators".
+- "Numbers", a numeral coercion's static arguments: elsewhere each is a `ZZ`, not a numeral's default. P-173.
+- "Numbers", the fold: a quotient that is not whole defaults to `QQ`, or to `RR64` with a radix point. P-173; F-339.
+- "Numbers", the integer power: `powerCount32` cited in place of F-510. `Library/FortressLibrary.fss:861`, `:1003`.
+- The opening, "Dispatch and overloading", "Sizes are compared" and the fourth `where` form: reworded at the install for the lint, with the meaning kept, as the judgement's conditions of the install ask. Settled by the skill writer.

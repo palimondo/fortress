@@ -1,6 +1,6 @@
 # What the revival changed in the team's Fortress
 
-This part gives the rules of revived Fortress where they differ from the team's Fortress and from Java, Scala, Haskell or Julia. A rule holds on both paths unless it names one. A sentence that names a POSITIONS entry (P-N) states a decision of the curator. A sentence without one states a fact of the tree. Build on it. To cite such a fact, cite the code or a test that shows it, not a POSITIONS entry.
+This part gives the rules of revived Fortress where they differ from the team's Fortress and from Java, Scala, Haskell or Julia. A rule holds on both paths unless it names one. A POSITIONS entry (P-N) names the decision of the curator that sets a rule. A sentence without one states a fact of the tree. Build on it. To cite such a fact, cite the code or a test that shows it, not a POSITIONS entry.
 
 The team's later decision wins over its earlier one (P-26). The type papers (`Papers/`) therefore win over the Working Draft, and the revival revises `Specification/` to follow them. The Working Draft is the unrevised specification, in `Specification-1.0-frozen/`. Do not copy its examples that the revised specification, `Specification/`, marks "Not allowed": they break the exclusion rule (P-97). An old note of the team, a team test and your training can be right about the team's walk and wrong here.
 
@@ -29,11 +29,11 @@ The rules hold for the one library, which walk runs and `fortress compile` reads
 - if the trait extends `Number`, declare it `excludes { HasRank }`, the trait that arrays extend;
 - declare the operator in an object.
 
-**Silent defects:** walk refuses a program's operator that overlaps the library's only with an empty cache, and loads it with a filled one (R-342; `interpreter.md`, "What walk checks"). The checker refuses such a pair in one component, but accepts it against an operator of `FortressLibrary` (R-918).
+**Silent defects:** walk refuses a program's operator that overlaps the library's only with an empty cache, and loads it with a filled one (R-342). Test such a refusal with an empty cache (`interpreter.md`, "What walk checks"). The checker refuses such a pair in one component, but accepts it against an operator of `FortressLibrary` (R-918).
 
 ## Traits and objects
 
-**Silent defect (R-416): walk runs a type that breaks the exclusion rule.** Only the compiled checker refuses a type that extends two instantiations of one generic trait (P-43, P-97).
+**Silent defect (R-416): walk runs a type that breaks the exclusion rule (P-43, P-97).** Only the compiled checker refuses a type that extends two instantiations of one generic trait.
 
 **`override` widens.** An `override` overrides an inherited declaration only if the inherited parameter types are strictly narrower than its own. To replace one at its own parameter types, declare it again without `override`. An `override` in a trait also overrides in every type below it. The overriding return type must be a subtype. Both paths refuse an `override` that overrides nothing, so under walk a Java-style `override` in the library stops every program.
 
@@ -46,7 +46,7 @@ The rules hold for the one library, which walk runs and `fortress compile` reads
 
 In `T`'s bodies, `self` has the intersection type of `T[\X\]` and `X`. So `floor(self): I = self` in `Integral[\I extends Integral[\I\]\]` needs no cast, unlike `this` in Java's `Comparable<T>`. The checker refuses a type that extends `T[\A\]` and is not an `A`. **Silent defect (R-893):** walk runs such a type.
 
-**An indexed type's index parameter is bounded by `Index` (P-156).** An indexed type is one whose values take a subscript, as `a[i]`, and its index parameter gives the type of `i`. Write `I extends Index` in the library, and in a generic of your own that runs under walk or is checked against the one library. Walk checks no static types, so it runs the code without the bound. The checker refuses it. Of the integer types, only `ZZ32` extends `Index`. Unlike in the Working Draft, a tuple of `Index` types is an `Index`, so `m[i, j]` passes one index. `library.md` gives the details.
+**An indexed type's index parameter is bounded by `Index` (P-156).** An indexed type is one whose values take a subscript, as `a[i]`, and its index parameter gives the type of `i`. Write `I extends Index` in the library, and in a generic of your own that runs under walk or is checked against the one library. Without the bound, walk runs the code, since it checks no static types, but the checker refuses it. Of the integer types, only `ZZ32` extends `Index`. Unlike in the Working Draft, a tuple of `Index` types is an `Index`, so `m[i, j]` passes one index. `library.md` gives the details.
 
 **Where a type declares no `=`, `=` is strict equivalence, `SEQV` (P-168).** `SEQV` is spelled `≣`, `SEQV` or `===`. On both paths:
 
@@ -61,16 +61,16 @@ Two string literals of one text are one object (P-171). `≡` (`EQV`) and `≢` 
 
 ## Static parameters, `where` clauses and sizes
 
-**A type parameter that a call does not fix takes its bound, narrowed by the call's expected type (P-48).** Suppose that no declaration of `f` applies to `f(g(x))` as written. Then `g(x)` takes each declaration's parameter type at that position as its expected type, one declaration at a time (P-51). So for `takesBox64(b: BoxT[\ZZ64\])`, `takesBox64(mk())` instantiates `mk[\T\](): BoxT[\T\]` at `ZZ64`. `compiler.md`, "The checker's gaps", "Inference:", gives the detail.
+**A type parameter that a call does not fix takes its bound, narrowed by the call's expected type (P-48).** Suppose that no declaration of `f` applies to `f(g(x))` with `g(x)` at its own type. Then `g(x)` takes each declaration's parameter type at that position as its expected type, one declaration at a time (P-51). So for `takesBox64(b: BoxT[\ZZ64\])`, `takesBox64(mk())` instantiates `mk[\T\](): BoxT[\T\]` at `ZZ64`. `compiler.md`, "The checker's gaps", "Inference:", gives the detail.
 
-**Sizes are compared by their written form (P-55):** `2 3` is `6`, but `s0 s1` is not `s1 s0` (`compiler.md`, "The checker's gaps", "Sizes:").
+**Sizes are compared by their written form, with numerals multiplied out (P-55):** `2 3` is `6`, but `s0 s1` is not `s1 s0`. `compiler.md`, "The checker's gaps", "Sizes:", gives the detail.
 
 **Four `where` forms are built (P-151):**
 
 - conditional extension: an `extends` entry under a `where` clause that binds no variable and states only constraints of the form `T extends SomeTrait`. The type extends the parent only where the constraints hold;
 - a function's or method's condition on its own static parameters, or a method's on its trait's, checked at the call;
 - a `where`-clause variable in a `comprises` clause, as `E` in `AnyList comprises List[\E\] where [\E\]`;
-- a size condition or equation, as `b <= 4` in `where { b <= 4 }`, checked wherever its sizes are numerals once the static arguments are known.
+- a size condition or equation, as `b <= 4` in `where { b <= 4 }`, checked wherever its sizes are numerals once the static arguments are known. The checker checks it at the call, and walk at each instance.
 
 `compiler.md`, "The checker's gaps", gives the detail. **Silent defects:**
 
@@ -80,7 +80,7 @@ Two string literals of one text are one object (P-171). `≡` (`EQV`) and `≢` 
 
 ## Numbers
 
-**The number types are flat siblings (P-43).** Seven are value objects (P-178): `ZZ32`, `ZZ64`, `ZZ`, `NN32`, `NN64`, `RR32` and `RR64`. `QQ` is a trait whose values are the value object `Ratio` (P-166). Declare a program's own number type below `Number` (P-160). No type can extend one of the seven. Walk says 'Attempt to extend object type ZZ32', the checker 'Invalid type in extends clause: ZZ32'.
+**The number types are flat siblings (P-43).** Every built-in number type but `QQ` is a value object (P-178). `QQ` is a trait whose values are the value object `Ratio` (P-166). Declare a program's own number type below `Number` (P-160). If it is a trait with its own `+`, see "The Meet Rule reaches the library's operators". No type can extend one of these value objects. Walk says 'Attempt to extend object type ZZ32', the checker 'Invalid type in extends clause: ZZ32'.
 
 **The team's `Int`, `Long`, `Float`, `BigNum` and `UnsignedLong` do not exist.** Each is undefined: 'Float is undefined.' Write `ZZ32` for `Int`, `ZZ64` for `Long`, `RR64` for `Float`, `ZZ` for `BigNum` and `NN64` for `UnsignedLong`. A `typecase` arm at a name that names no type gets the same message. Write an arm over every value as `x: Any =>`: the team's `x =>` reads `x` as a type and is refused. A tuple arm reads each bare name as a type too, so `(first, ZZ32) =>` is refused, 'first is undefined.' Bind each element as `name: Type`, as in `(n: ZZ32, s: String) =>`. The checker and walk's load accept a bare name beside such an element, as `x` in `(x, k: ZZ32) =>`. The code generator then stops, and walk stops when the clause runs (R-1418).
 
@@ -90,9 +90,9 @@ A place fixes a type where its declared type has a coercion from the numeral typ
 
 Elsewhere a numeral takes its default: `ZZ32`, or `ZZ64` or `ZZ` where it does not fit, and `RR64` with a radix point. Elsewhere includes an untyped binding, a receiver, `Any`, `Object`, `Number`, `Index` and an unbounded type parameter. So `n = 3000000000` is a `ZZ64`. The default stays the value's type: for `x = 0.1`, `q: QQ = x` is refused. A type parameter that numerals alone fix, with no expected type, takes the narrowest default that holds them all.
 
-**A program's own number type takes a numeral only through a numeral coercion (P-174, P-176).** That is a coercion generic over the numeral's numbers, as `coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\])`. A numeral type is valid only as the parameter type of a coercion or an operator. The static arguments are naturals of any size. In the body, each converts as a numeral does where it stands, not as the `ZZ32` of a plain `nat` parameter, and is a `ZZ` where nothing fixes a type. A `where` clause on the coercion bounds the numerals that the type takes. Coercions do not chain, so a coercion from `ZZ32` never takes a numeral, unlike Haskell's `fromInteger`. `library.md` gives the form, with `Byte`.
+**A program's own number type takes a numeral only through a numeral coercion (P-174, P-176).** That is a coercion generic over the numeral's numbers, as `coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\])`. A numeral type is valid only as the parameter type of a coercion or an operator. The static arguments are naturals of any size. In the body, each converts where a type fixes it, not as the `ZZ32` of a plain `nat` parameter. Elsewhere it is a `ZZ`, not a numeral's default. A `where` clause on the coercion bounds the numerals that the type takes. Coercions do not chain, so a coercion from `ZZ32` never takes a numeral, unlike Haskell's `fromInteger`. `library.md` gives the form, with `Byte`.
 
-**An expression of numerals alone folds exactly before the checker (P-173).** The fold covers the arithmetic operators, `^`, `MIN`, `MAX`, the comparisons, and `DIV`, `REM`, `MOD`, `GCD`, `LCM`, `CHOOSE` and `MINMAX` over integers. It folds a power only where the exponent is at most 4096 in magnitude and the exponent times the base's bits is at most 65536. It folds `CHOOSE` only where `min(k, n - k)` is at most 4096 and `n` has at most 64 bits. It leaves alone the wrapping, saturating and bitwise operators, the shifts, a division by zero, an integer base at a negative exponent, and a result that can be `-0.0`. A comparison folds to a boolean. Any other result is one exact constant that converts as a numeral does at a number type, or takes its default. A quotient that is not whole stays `n / d` and defaults to `QQ`. The string concatenation `||` of string literals folds too (P-171). So `2147483647 + 1` is the `ZZ64` 2147483648, and `(0.1 + 0.2 = 0.3)` is `true`. A test of run-time arithmetic needs a variable operand.
+**An expression of numerals alone folds exactly before the checker (P-173).** The fold covers the arithmetic operators, `^`, `MIN`, `MAX`, the comparisons, and `DIV`, `REM`, `MOD`, `GCD`, `LCM`, `CHOOSE` and `MINMAX` over integers. It folds a power only where the exponent is at most 4096 in magnitude and the exponent times the base's bits is at most 65536. It folds `CHOOSE` only where `min(k, n - k)` is at most 4096 and `n` has at most 64 bits. It leaves alone the wrapping, saturating and bitwise operators, the shifts, a division by zero, an integer base at a negative exponent, and a result that can be `-0.0`. A comparison folds to a boolean. Any other result is one exact constant that converts as a numeral does at a number type, or takes its default. A quotient that is not whole defaults to `QQ`, or to `RR64` with a radix point. The string concatenation `||` of string literals folds too (P-171). So `2147483647 + 1` is the `ZZ64` 2147483648, and `(0.1 + 0.2 = 0.3)` is `true`. A test of run-time arithmetic needs a variable operand.
 
 A program's own number type takes a folded constant only through a coercion from the constant's default type, since coercions do not chain (P-174). So `b: Byte = 2 + 3` needs a coercion from `ZZ32`, and `h: Half = 10/20` one from `QQ`; a numeral coercion is not enough. A negated numeral, as `-3`, is the type's prefix `-` on the coercion's result for `3`.
 
@@ -108,7 +108,7 @@ A program's own number type takes a folded constant only through a coercion from
 
 **`Number` declares nothing (P-165).** Generic code over `T extends Number` can call on a `T` no method or operator that the number types declare, unlike code over Haskell's `Num`. Declare such a function once for each number type. At a known number type, `x.asRR64` converts into `RR64`. Two numbers of different types are `=` only where a coercion carries one into the other. A `ZZ32` and a `ZZ64` are such a pair, and so are a `ZZ32` and an `RR64`. Otherwise `=` is `SEQV` and answers `false` with no error, as for a `ZZ64` against an equal `RR64`. A numeral reaches a type's own `=` by its coercion, so `u = 0` is `true` for a zero `u: NN32`.
 
-**An integer power answers its base's type (P-153).** The exponent is of any integer type. At a negative exponent, 1 and -1 give their power, 0 raises `DivisionByZero`, and other bases raise `IntegerOverflow`, so `10^(-k)` raises. For a fraction, write `2.0^(-1)` or `(2/3)^(-1)`. In a number type that a program declares, an `opr ^(self, other: AnyIntegral)` cannot compare its exponent or subtract from it. `AnyIntegral`, the library's trait above every integer type, declares no `<=` and no `-`. Walk runs such a body, and the compiled checker refuses it. Dispatch on the exponent with a `typecase`, as `ZZ32`'s `^` does in `Library/FortressLibrary.fss` (F-510).
+**An integer power answers its base's type (P-153).** The exponent is of any integer type. At a negative exponent, 1 and -1 give their power, 0 raises `DivisionByZero`, and other bases raise `IntegerOverflow`, so `10^(-k)` raises. For a fraction, write `2.0^(-1)` or `(2/3)^(-1)`. In a number type that a program declares, an `opr ^(self, other: AnyIntegral)` cannot compare its exponent or subtract from it. `AnyIntegral`, the library's trait above every integer type, declares no `<=` and no `-`. Walk runs such a body, and the compiled checker refuses it. Dispatch on the exponent with a `typecase`, as `ZZ32`'s `^` does through `powerCount32` (`Library/FortressLibrary.fss`).
 
 **`/` on two integers answers a `QQ`.** So `7 / 2` is `7/2`, not 3. Truncate with `DIV`: it keeps its operands' type and rounds toward zero. For a float, make one operand a float, as `(1.0 s) / n` for `ZZ32` values. Convert each `ZZ64` operand with `asRR64`, as `s.asRR64 / n.asRR64`. The one library's `nanoTime()` answers a `ZZ64` (`Library/FortressLibrary.fsi`), and `nanoTime() / 1000000` is a `QQ`. Write `nanoTime() DIV 1000000` for whole milliseconds.
 
