@@ -161,6 +161,7 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
         val (vars, gettersAndSetters, fns) = partitionDecls(decls, params)
         val inheritedMs = inheritedMethods(extendsClause)
         checkAccessorsBesideInherited(old_params, decls, fns, extendsClause, name)
+        checkDottedBesideFunctional(old_params, decls, extendsClause, name, name.getText)
         // Do not extend the environment with "fields", getters, or setters in a trait.
         // References to all three must have an explicit receiver.
         extendWithVars(Set(NF.makeId(span, "self")))
@@ -249,6 +250,7 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
         val (vars, gettersAndSetters, fns) = partitionDecls(decls, params)
         val inheritedMs = inheritedMethods(extendsClause)
         checkAccessorsBesideInherited(old_params, decls, fns, extendsClause, name)
+        checkDottedBesideFunctional(old_params, decls, extendsClause, name, name.getText)
         val fields = params ++ vars
         // Do not extend the environment with "fields", getters, or setters in a trait.
         // References to all three must have an explicit receiver.
@@ -338,6 +340,7 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
         val (vars, gettersAndSetters, fns) = partitionDecls(decls, Set[Id]())
         val inheritedMs = inheritedMethods(extendsClause)
         checkAccessorsBesideInherited(params, decls, fns, extendsClause, oe)
+        checkDottedBesideFunctional(params, decls, extendsClause, oe, "The object expression")
         val old_env = env
         extendWithVars(Set(NF.makeId(span, "self")))
         extendWithFields(vars)
@@ -1072,6 +1075,43 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
       error(accessorBesideMethod, name)
     for (n <- inheritedAccNames & inheritedMethNames if !accNames(n) && !methNames(n))
       error(accessorBesideMethod, at)
+  }
+
+  /**
+   * A trait or object declaration or object expression must not have a functional method
+   * declaration and a dotted method declaration with the same name, either directly or by
+   * inheritance (overloading.tex, "Principles of Overloading"); a getter, a setter and a
+   * field, which declares a getter and, if settable, a setter, are dotted methods. The
+   * names read are those that the overloading check reads: identifiers, and operators that
+   * NodeUtil.validOp admits. A type that has both of one name is refused at at, where no
+   * single supertrait provides both, which is refused itself.
+   */
+  private def checkDottedBesideFunctional(params: Option[List[Param]], decls: List[Decl],
+                                          extendsClause: List[TraitTypeWhere], at: HasAt,
+                                          what: String): Unit = {
+    def checked(n: IdOrOp): Option[String] = n match {
+      case id: Id if com.sun.fortress.parser_util.IdentifierUtil.validId(id.getText) => Some(id.getText)
+      case op: Op if NU.validOp(op.getText) => Some(op.getText)
+      case _ => None
+    }
+    val ownFields = params.getOrElse(Nil).map(_.getName) ++
+      decls.flatMap { case SVarDecl(_, lhs, _) => lhs.map(_.getName); case _ => Nil }
+    val ownFns = decls.collect { case fd: FnDecl => fd }
+    val ownDotted = (ownFields ++ ownFns.filter(!NU.isFunctionalMethod(_)).map(NU.getName(_)))
+                      .flatMap { case n: IdOrOp => checked(n); case _ => None }.toSet
+    val ownFunctional = ownFns.filter(NU.isFunctionalMethod(_)).map(NU.getName(_))
+                          .flatMap { case n: IdOrOp => checked(n); case _ => None }.toSet
+    val bySuper = extendsClause.map(w => exprProvidedMembers(List(w), env))
+    def names(ms: Set[ProvidedMember], functional: Boolean) =
+      ms.filter(m => (m.self >= 0) == functional).map(_.name)
+    val dotted = ownDotted ++ bySuper.flatMap(names(_, false))
+    val functional = ownFunctional ++ bySuper.flatMap(names(_, true))
+    for (n <- (dotted & functional).toList.sorted
+         if !bySuper.exists(ms => names(ms, false)(n) && names(ms, true)(n)))
+      error(what + " has a functional method and a dotted method named " + n +
+            ", and a trait or object declaration or object expression must not have a functional" +
+            " method declaration and a dotted method declaration with the same name, either" +
+            " directly or by inheritance.", at)
   }
 
   private def joinFields(vars: Set[Id], new_vars: Set[Id]) =

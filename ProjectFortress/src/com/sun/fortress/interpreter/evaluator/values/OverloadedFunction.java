@@ -2499,10 +2499,9 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
     }
 
     /**
-     * A method that a trait or object provides: declared in type, its self
-     * parameter at self, -1 for a dotted method, params its parameter types,
-     * the self parameter's type being type; params is null for a dotted
-     * method, which is read by its name alone, and where they cannot be read
+     * A functional method that a trait or object provides: declared in type,
+     * its self parameter at self, params its parameter types, the self
+     * parameter's type being type; params is null where they cannot be read
      * without an instance (static parameters of its own, a varargs or keyword
      * parameter, a type walk cannot evaluate or a symbolic one).
      */
@@ -2518,7 +2517,7 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
             this.name = NodeUtil.nameString(NodeUtil.getName(decl));
             this.self = self;
             this.type = type;
-            this.params = self < 0 ? null : paramTypes(decl, self, type);
+            this.params = paramTypes(decl, self, type);
         }
 
         static private List<FType> paramTypes(FnDecl decl, int self, FTraitOrObject type) {
@@ -2573,11 +2572,7 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
      * parameter types cannot be read, or whose overlap the search does not
      * settle, is not refused.  The names checked are those the compiled
      * checker checks (OverloadingChecker.isDeclaredName): identifiers, and
-     * operators whose names NodeUtil.validOp admits.  A trait or object that
-     * provides, declared or inherited, both a functional method and a dotted
-     * method of one such name is refused: it must not have both
-     * (Specification/basic/overloading.tex, section "Principles of
-     * Overloading").
+     * operators whose names NodeUtil.validOp admits.
      */
     public static final class FunctionalMethodMeets {
         private final Map<FType, Map<String, List<Provided>>> provided =
@@ -2585,23 +2580,11 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
 
         public void check(FTraitOrObject c, HasAt at) {
             for (List<Provided> l : providedBy(c, new HashSet<FType>()).values()) {
-                Provided functional = null;
-                Provided dotted = null;
-                for (Provided p : l) {
-                    if (p.self >= 0 && functional == null) functional = p;
-                    if (p.self < 0 && dotted == null) dotted = p;
-                }
-                if (functional != null && dotted != null) {
-                    error(at, errorMsg("Invalid overloading of ", functional.name, " in ", c, ": ", c,
-                                       " provides the functional method ", functional, " and the dotted method ",
-                                       dotted, ", and a trait or object must not have a functional method and a",
-                                       " dotted method with the same name, directly or by inheritance"));
-                }
                 for (int i = 0; i < l.size(); i++) {
                     for (int j = i + 1; j < l.size(); j++) {
                         Provided a = l.get(i);
                         Provided b = l.get(j);
-                        if (a.type == b.type || a.self != b.self || a.self < 0 || a.params == null ||
+                        if (a.type == b.type || a.self != b.self || a.params == null ||
                             b.params == null || a.params.size() != b.params.size()) continue;
                         if (!meetNeeded(a, b) || meetProvided(a, b, l)) continue;
                         error(at, errorMsg("Invalid overloading of ", a.name, " in ", c, ": ", c,
@@ -2612,7 +2595,7 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
             }
         }
 
-        /** The functional and dotted methods of checked names that t provides, by name. */
+        /** The functional methods of checked names that t provides, by name. */
         private Map<String, List<Provided>> providedBy(FType t, Set<FType> path) {
             Map<String, List<Provided>> res = provided.get(t);
             if (res != null) return res;
@@ -2624,7 +2607,8 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
             if (members != null) {
                 for (Decl m : members) {
                     if (!(m instanceof FnDecl) || !checkedName(NodeUtil.getName((FnDecl) m))) continue;
-                    own.add(new Provided((FnDecl) m, NodeUtil.selfParameterIndex((FnDecl) m), d));
+                    int self = NodeUtil.selfParameterIndex((FnDecl) m);
+                    if (self >= 0) own.add(new Provided((FnDecl) m, self, d));
                 }
             }
             for (Provided p : own) add(res, p);
