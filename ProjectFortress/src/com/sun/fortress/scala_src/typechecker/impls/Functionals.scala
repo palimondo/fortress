@@ -2517,6 +2517,25 @@ trait Functionals { self: STypeChecker with Common =>
         return expr
       }
 
+      // A reference whose static arguments are written decides its
+      // declarations' size conditions at them where it is made, as a call
+      // does (unmetCondition), also where it is passed as a value: one at
+      // which no declaration meets its conditions is refused. An object's
+      // condition is decided where its type is used, and a functional
+      // method's whose arrow keeps its type's lifted static parameters at the
+      // call that fixes them.
+      if (!sargs.isEmpty && !constructs) {
+        val unmet = checkedOverloadings.map {
+          case SOverloading(_, _, _, Some(t: ArrowType), _) if getStaticParams(t).isEmpty =>
+            unmetCondition(t, t, Nil, Nil).map(UnmetConditionError(t, sargs, _))
+          case _ => None
+        }
+        if (unmet.forall(_.isDefined)) {
+          signal(expr, "Could not check reference to function %s\n    - %s".format(name, unmet.head.get))
+          return expr
+        }
+      }
+
       // Make the intersection type of all the overloadings, its arrows in the
       // order of their declarations (declaredBefore).
       val byPlace = checkedOverloadings.sortWith(declaredBefore)
