@@ -629,7 +629,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 
 
         String extendedJavaClass =
-            exportsExecutable ? "com/sun/fortress/runtimeSystem/BaseTask" :
+            exportsExecutable ? NamingCzar.fortressBaseTask :
                                 NamingCzar.fortressComponent ;
 
         cw.visit(InstantiatingClassloader.JVM_BYTECODE_VERSION, ACC_PUBLIC + ACC_SUPER,
@@ -729,7 +729,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         // new packageAndClassName()
         mv.visitTypeInsn(NEW, "com/sun/fortress/runtimeSystem/FortressTaskRunnerGroup");
         mv.visitInsn(DUP);
-        mv.visitMethodInsn(INVOKESTATIC, "com/sun/fortress/runtimeSystem/BaseTask", "getNumThreads", "()I");
+        mv.visitMethodInsn(INVOKESTATIC, NamingCzar.fortressBaseTask, "getNumThreads", "()I");
         mv.visitMethodInsn(INVOKESPECIAL, "com/sun/fortress/runtimeSystem/FortressTaskRunnerGroup",
                            "<init>",
                            "(I)V");
@@ -752,7 +752,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
          mv.visitCode();
 
          mv.visitVarInsn(ALOAD, mv.getThis());
-         mv.visitMethodInsn(INVOKESTATIC, "com/sun/fortress/runtimeSystem/BaseTask", "setTask", "(Lcom/sun/fortress/runtimeSystem/BaseTask;)V");
+         mv.visitMethodInsn(INVOKESTATIC, NamingCzar.fortressBaseTask, "setTask", "(" + NamingCzar.descFortressBaseTask + ")V");
 
          mv.visitVarInsn(ALOAD, mv.getThis());
          // Call through to static run method in this component.
@@ -761,7 +761,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
          // Discard the FVoid that results
          mv.visitInsn(POP);
          mv.visitVarInsn(ALOAD, mv.getThis());
-         mv.visitMethodInsn(INVOKEVIRTUAL, "com/sun/fortress/runtimeSystem/BaseTask", "printStatistics", "()V");
+         mv.visitMethodInsn(INVOKEVIRTUAL, NamingCzar.fortressBaseTask, "printStatistics", "()V");
          voidEpilogue();
     }
 
@@ -2645,7 +2645,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * inside the arm comes first.
      */
     private void runArmInLine(Expr arm, Type domain, int gammaHigh, int gammaLow, String task) {
-        final String baseTaskDesc = Naming.internalToDesc(NamingCzar.fortressBaseTask);
+        final String baseTaskDesc = NamingCzar.descFortressBaseTask;
         int saved = mv.createCompilerLocal("armInLine$saved", baseTaskDesc);
         mv.visitVarInsn(ILOAD, gammaHigh);
         mv.visitVarInsn(ILOAD, gammaLow);
@@ -2966,7 +2966,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     /** The body of an atomic block and its commit, inside the transaction that forAtomicBlock began. */
     public void forAtomicBlockHelper(Block x) {
         forBlockHelper(x);
-        mv.visitMethodInsn(INVOKESTATIC, "com/sun/fortress/runtimeSystem/BaseTask", 
+        mv.visitMethodInsn(INVOKESTATIC, NamingCzar.fortressBaseTask, 
                            "endTransaction", "()V");
     }
 
@@ -2986,7 +2986,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 
         mv.visitLabel(startOver);
         mv.visitMethodInsn(INVOKESTATIC, 
-                           "com/sun/fortress/runtimeSystem/BaseTask", 
+                           NamingCzar.fortressBaseTask, 
                            "startTransaction", "()V");     
         mv.visitLabel(start);
         mv.atomicDepth++;
@@ -3003,10 +3003,10 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         // Exception Handler: the transaction ends.  leaveTransaction returns for an abort of
         // this block's own transaction, and throws on what leaves the block.
         mv.visitLabel(handler);
-        mv.visitMethodInsn(INVOKESTATIC, "com/sun/fortress/runtimeSystem/BaseTask", 
+        mv.visitMethodInsn(INVOKESTATIC, NamingCzar.fortressBaseTask, 
                            "leaveTransaction", "(Ljava/lang/Throwable;)V");
         // Wait a randomized exponential amount of time after an error
-        mv.visitMethodInsn(INVOKESTATIC, "com/sun/fortress/runtimeSystem/BaseTask",
+        mv.visitMethodInsn(INVOKESTATIC, NamingCzar.fortressBaseTask,
                            "delayTransaction", "()V");
         mv.visitJumpInsn(GOTO, startOver);
 
@@ -6799,9 +6799,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         // Call task superclass constructor
         mv.visitVarInsn(ALOAD, mv.getThis());
 
-        mv.visitMethodInsn(INVOKESTATIC, baseClass, "getCurrentTask", "()Lcom/sun/fortress/runtimeSystem/BaseTask;");
+        mv.visitMethodInsn(INVOKESTATIC, baseClass, "getCurrentTask", "()" + NamingCzar.descFortressBaseTask);
         mv.visitMethodInsn(INVOKESPECIAL, baseClass,
-                           "<init>", "(Lcom/sun/fortress/runtimeSystem/BaseTask;)V");
+                           "<init>", "(" + NamingCzar.descFortressBaseTask + ")V");
 
         // mv.visitVarInsn(ALOAD, mv.getThis());
 
@@ -6828,10 +6828,6 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 
         // Call task superclass constructor
         mv.visitVarInsn(ALOAD, mv.getThis());
-
-        //        mv.visitMethodInsn(INVOKESTATIC, baseClass, "getCurrentTask", "()Lcom/sun/fortress/runtimeSystem/BaseTask;");
-        //        mv.visitMethodInsn(INVOKESPECIAL, baseClass,
-        //                           "<init>", "(Lcom/sun/fortress/runtimeSystem/BaseTask;)V");
 
         mv.visitMethodInsn(INVOKESPECIAL, baseClass, "<init>", "()V");
         // mv.visitVarInsn(ALOAD, mv.getThis());
@@ -6871,9 +6867,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 
         mv.visitVarInsn(ALOAD, mv.getThis());
         mv.visitMethodInsn(INVOKESTATIC, 
-                           "com/sun/fortress/runtimeSystem/BaseTask",
+                           NamingCzar.fortressBaseTask,
                            "setTask", 
-                           "(Lcom/sun/fortress/runtimeSystem/BaseTask;)V");
+                           "(" + NamingCzar.descFortressBaseTask + ")V");
 
         // Nothing stays on the operand stack across the arm's body: a try or
         // an atomic block in it branches from a handler, which clears the stack.
@@ -8191,7 +8187,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         }
         if (isMutable) {
             mv.visitMethodInsn(INVOKESTATIC,
-                               "com/sun/fortress/compiler/runtimeValues/MutableFValue",
+                               NamingCzar.internalFortressMutableFValue,
                                "make",
                                "(" + NamingCzar.descFortressAny + ")" +
                                NamingCzar.descFortressMutableFValueInternal);
