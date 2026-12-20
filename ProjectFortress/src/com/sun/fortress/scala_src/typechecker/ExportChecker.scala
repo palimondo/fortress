@@ -527,10 +527,10 @@ object ExportChecker {
     errors.add(TypeError.make(msg, loc))
 
   /* Returns true if two types are same.
+   * An array type and a matrix type, which an api and its component can each
+   * write, are the same where their element types and their extents are.
    * If any of the following types are compared, returns false:
    *
-   *     ArrayType        : removed after type checking
-   *     MatrixType       : removed after type checking
    *     _InferenceVarType: removed after type checking
    *     TaggedDimType    : not supported yet
    *     TaggedUnitType   : not supported yet
@@ -574,8 +574,41 @@ object ExportChecker {
         equalEffects(effL, effR) &&
         ioL == ioR &&
         equalOptMethodInfos(miL, miR)
+      case (SArrayType(_, elemL, SIndices(_, extentsL)),
+            SArrayType(_, elemR, SIndices(_, extentsR))) =>
+        equalTypes(elemL, elemR) && equalListExtentRanges(extentsL, extentsR)
+      case (SMatrixType(_, elemL, dimsL), SMatrixType(_, elemR, dimsR)) =>
+        equalTypes(elemL, elemR) && equalListExtentRanges(dimsL, dimsR)
       case _ => false
   }
+
+  /* Returns true if two lists of an array's or a matrix's extents are same. */
+  private def equalListExtentRanges(left: List[ExtentRange],
+                                    right: List[ExtentRange]): Boolean =
+    left.length == right.length &&
+    (left, right).zipped.forall((l, r) => equalExtentRanges(l, r))
+
+  /* Returns true if two extents are same: their bases, their sizes and their
+   * operators, as in 2#3 or 3:5.
+   */
+  private def equalExtentRanges(left: ExtentRange, right: ExtentRange): Boolean =
+    (left, right) match {
+      case (SExtentRange(_, baseL, sizeL, opL), SExtentRange(_, baseR, sizeR, opR)) =>
+        equalOptStaticArgs(baseL, baseR) && equalOptStaticArgs(sizeL, sizeR) &&
+        ((opL, opR) match {
+           case (None, None) => true
+           case (Some(l), Some(r)) => equalIdOrOps(l, r)
+           case _ => false
+         })
+    }
+
+  /* Returns true if two optional static arguments are same. */
+  private def equalOptStaticArgs(left: Option[StaticArg], right: Option[StaticArg]): Boolean =
+    (left, right) match {
+      case (None, None) => true
+      case (Some(l), Some(r)) => equalStaticArgs(l, r)
+      case _ => false
+    }
 
   /* Returns true if two optional types are same. */
   private def equalOptTypes(left: Option[Type], right: Option[Type]): Boolean =
