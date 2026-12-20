@@ -4330,7 +4330,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         
         /* A declaration's one parameter (), which takes no JVM parameter, and one of a tuple
            type, which PARAMETERS spreads into the tuple's elements (Flatten). */
-        Object lone = params.size() == 1 && selfIndex == Naming.NO_SELF && params.get(0).getIdType().isSome() ?
+        TypeOrPattern lone = params.size() == 1 && selfIndex == Naming.NO_SELF && params.get(0).getIdType().isSome() ?
             params.get(0).getIdType().unwrap() : null;
         if (lone instanceof Type && NodeUtil.isVoidType((Type) lone))
             return paramsGen;
