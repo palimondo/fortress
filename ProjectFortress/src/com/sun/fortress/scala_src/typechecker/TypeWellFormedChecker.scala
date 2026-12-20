@@ -13,6 +13,7 @@ package com.sun.fortress.scala_src.typechecker
 
 import _root_.java.util.ArrayList
 import com.sun.fortress.compiler.GlobalEnvironment
+import com.sun.fortress.compiler.TypeAliasExpander
 import com.sun.fortress.compiler.Types
 import com.sun.fortress.compiler.index.CompilationUnitIndex
 import com.sun.fortress.compiler.index.TraitIndex
@@ -269,7 +270,11 @@ class TypeWellFormedChecker(compilation_unit: CompilationUnitIndex,
     node match {
       // Static parameters and where-clause variables may be introduced.
       // To Do: Check for the where-clause variables.
-      case STypeAlias(_, _, sparams, typeDef) =>
+      // An api keeps its alias declarations as written, for the export check's
+      // comparison by text; the type that one stands for is checked with the
+      // aliases that it names expanded.
+      case a:TypeAlias =>
+        val STypeAlias(_, _, sparams, typeDef) = TypeAliasExpander.expanded(globalEnv, compilation_unit, a)
         val oldAnalyzer = analyzer
         analyzer = analyzer.extend(sparams, None)
         walk(typeDef)

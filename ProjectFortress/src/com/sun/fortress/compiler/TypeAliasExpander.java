@@ -5,7 +5,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import com.sun.fortress.compiler.index.ApiIndex;
 import com.sun.fortress.compiler.index.CompilationUnitIndex;
 import com.sun.fortress.compiler.index.TypeAliasIndex;
 import com.sun.fortress.compiler.index.TypeConsIndex;
@@ -24,11 +23,11 @@ import com.sun.fortress.scala_src.typechecker.ExportChecker;
  * the disambiguator, which binds an alias's name as a type constructor
  * (a TraitType), so both walk and the compiled path see only expanded types.
  * A recursive alias, directly or through other aliases, is a static error.
- * An api keeps its alias declarations, expanded, which its importers'
- * disambiguation and expansion read.  A component's are compared with the
- * aliases of each api that it exports, as the export rule asks
- * (ExportChecker.checkTypeAliases), and then dropped, so that no later phase
- * meets one.
+ * An alias declaration itself stays as written.  An api keeps its alias
+ * declarations, which its importers' disambiguation and expansion read.  A
+ * component's are compared with those of each api that it exports, as written,
+ * as the export rule asks (ExportChecker.checkTypeAliases), and then dropped,
+ * so that no later phase meets one.
  */
 public class TypeAliasExpander extends NodeUpdateVisitor {
     private final GlobalEnvironment env;
@@ -95,6 +94,31 @@ public class TypeAliasExpander extends NodeUpdateVisitor {
     }
 
     /**
+     * An alias declaration stays as written: an exported alias is satisfied only by a
+     * declaration that is the same, compared by its text (components/source-code.tex,
+     * "Export Statements", its footnote).  The aliases that it names are expanded all
+     * the same, for the errors that the expansion finds, a recursive alias among them.
+     */
+    @Override
+    public Node forTypeAlias(TypeAlias that) {
+        expandedDeclaration(that);
+        return that;
+    }
+
+    private TypeAlias expandedDeclaration(TypeAlias that) {
+        return (TypeAlias) super.forTypeAlias(that);
+    }
+
+    /**
+     * An api's alias declaration with the aliases that it names expanded, as the
+     * checker checks the type that it stands for (TypeWellFormedChecker); the
+     * expansion's errors are those that the api's own expansion found.
+     */
+    public static TypeAlias expanded(GlobalEnvironment env, CompilationUnitIndex unit, TypeAlias a) {
+        return new TypeAliasExpander(env, unit, new ArrayList<StaticError>()).expandedDeclaration(a);
+    }
+
+    /**
      * A type where only a trait type may stand, expanded (traits.tex, "Trait
      * Declarations"): an alias there that stands for another kind of type is
      * refused, and kept as written.
@@ -150,8 +174,8 @@ public class TypeAliasExpander extends NodeUpdateVisitor {
     }
 
     /**
-     * Expands the aliases in a component, checks its alias declarations against
-     * those of the apis that it exports, and drops them.
+     * Expands the aliases in a component, checks its alias declarations, as written,
+     * against those of the apis that it exports, and drops them.
      */
     public Component expand(Component c) {
         Component e = (Component) c.accept(this);
@@ -164,10 +188,9 @@ public class TypeAliasExpander extends NodeUpdateVisitor {
         refuseTypeNamedTwice(e.getDecls());
         for (APIName exported : e.getExports()) {
             if (!env.definesApi(exported)) continue;
-            ApiIndex api = env.api(exported);
             List<TypeAlias> inApi = new ArrayList<TypeAlias>();
-            for (TypeConsIndex t : api.typeConses().values())
-                if (t instanceof TypeAliasIndex) inApi.add(expandedIn(api, ((TypeAliasIndex) t).ast()));
+            for (TypeConsIndex t : env.api(exported).typeConses().values())
+                if (t instanceof TypeAliasIndex) inApi.add(((TypeAliasIndex) t).ast());
             if (!inApi.isEmpty())
                 errors.addAll(ExportChecker.checkTypeAliases(e.getName(), aliases, exported, inApi));
         }
@@ -176,12 +199,7 @@ public class TypeAliasExpander extends NodeUpdateVisitor {
                              e.getComprises(), e.is_native(), e.getExports());
     }
 
-    /** An api's alias declaration with the uses of the api's aliases in it expanded. */
-    private TypeAlias expandedIn(ApiIndex api, TypeAlias a) {
-        return (TypeAlias) a.accept(new TypeAliasExpander(env, api, new ArrayList<StaticError>()));
-    }
-
-    /** Expands the aliases in an api; its alias declarations stay, expanded. */
+    /** Expands the aliases in an api; its alias declarations stay, as written. */
     public Api expand(Api a) {
         refuseTypeNamedTwice(a.getDecls());
         return (Api) a.accept(this);
