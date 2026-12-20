@@ -195,6 +195,7 @@ tests/NumberOwnTypeArrayWalk.fss	one
 tests/NumberOwnTypeNoAsFloatWalk.fss	one
 tests/NumberTypeAsValueBuiltinRefusedWalk.fss	one
 tests/NumberTypeAsValueRefusedWalk.fss	one
+tests/NumberTypeAsValueSmallRefusedWalk.fss	one
 tests/NumeralAtFnExprReturnWalk.fss	one
 tests/NumeralBeyondZZ32AtRR64.fss	one
 tests/NumeralCoercionBodyWalk.fss	one
@@ -207,6 +208,7 @@ tests/NumeralListDisplayDeclaredWalk.fss	one
 tests/NumeralMeetingRuleWalk.fss	one
 tests/NumeralMinusOnceWalk.fss	one
 tests/NumeralMostSpecificWalk.fss	one
+tests/NumeralOutOfRangeSmallIntegers.fss	one
 tests/NumeralTest.fss	one
 tests/NumeralTypeBoundWalk.fss	one
 tests/NumeralTypeFieldTypeWalk.fss	one
@@ -258,6 +260,7 @@ tests/SizeConditionPowerRefusedWalk.fss	one
 tests/SizeConditionTypeLoadsWalk.fss	one
 tests/SizeConditionTypeRefusedWalk.fss	one
 tests/SizeConditionsWalk.fss	one
+tests/SmallIntegerTypes.fss	one
 tests/StrToFloatWalk.fss	one
 tests/StrictEquivalenceRuleWalk.fss	one
 tests/StridedRange3DShiftWalk.fss	one

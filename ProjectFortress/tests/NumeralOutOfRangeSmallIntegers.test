@@ -1,0 +1,1 @@
+load_exception_matches=(?s).*(Type mismatch binding 128|The numeral 128 is out of range for ZZ8.*NumeralOutOfRangeSmallIntegers\\.fss has 8 errors\\.).*

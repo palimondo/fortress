@@ -1,0 +1,9 @@
+(* The built-in number type NN16 of FortressBuiltin has many values, so its name denotes no value (objects.tex, section "Object Declarations"). *)
+component NumberTypeAsValueSmallRefusedWalk
+export Executable
+
+x: Object = NN16
+
+run(): () = println(x)
+
+end

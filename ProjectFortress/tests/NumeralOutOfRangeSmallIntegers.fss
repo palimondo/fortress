@@ -1,0 +1,19 @@
+(* A numeral one past either bound of ZZ8, ZZ16, NN8 or NN16 at a binding of that type is refused. *)
+component NumeralOutOfRangeSmallIntegers
+export Executable
+
+a: ZZ8 = 128
+b: ZZ8 = -129
+c: ZZ16 = 32768
+d: ZZ16 = -32769
+e: NN8 = 256
+f: NN8 = -1
+g: NN16 = 65536
+h: NN16 = -1
+
+run(): () = do
+    println(a)
+    println "PASS"
+  end
+
+end

@@ -121,12 +121,18 @@ value object RR32 extends { Number, StandardPartialOrder[\RR32\], StandardMinMax
 end
 
 value object NN32 extends { AnyIntegral, Integral[\NN32\] }
+    coerce(x: NN8)
+    coerce(x: NN16)
     coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\])
     getter asZZ32(): ZZ32
     getter asZZ64(): ZZ64
     getter asNN32(): NN32
     getter asNN64(): NN64
     getter asZZ(): ZZ
+    getter asZZ8(): ZZ8
+    getter asZZ16(): ZZ16
+    getter asNN8(): NN8
+    getter asNN16(): NN16
     getter bitsAsZZ32(): ZZ32
     getter asRR64(): RR64
     opr |self| : NN32
@@ -135,6 +141,8 @@ value object NN32 extends { AnyIntegral, Integral[\NN32\] }
     opr =(self, b:ZZ):Boolean
     opr =(self, b:ZZ64):Boolean
     opr =(self, b:NN64):Boolean
+    opr =(self, b:NN8):Boolean
+    opr =(self, b:NN16):Boolean
     opr <(self, b:NN32):Boolean
     opr >(self, b:NN32):Boolean
     opr >=(self, b:NN32):Boolean
@@ -184,6 +192,275 @@ value object NN32 extends { AnyIntegral, Integral[\NN32\] }
     narrow(self):NN32
     unsigned(self):NN32
     big(self):ZZ
+end
+
+value object ZZ8 extends { AnyIntegral, Integral[\ZZ8\] }
+    coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\])
+    getter asZZ8(): ZZ8
+    getter asZZ16(): ZZ16
+    getter asNN8(): NN8
+    getter asNN16(): NN16
+    getter asZZ32(): ZZ32
+    getter asZZ64(): ZZ64
+    getter asNN32(): NN32
+    getter asNN64(): NN64
+    getter asZZ(): ZZ
+    getter bitsAsNN8(): NN8
+    getter asRR64(): RR64
+    opr |self| : ZZ8
+    opr =(self, b:ZZ8):Boolean
+    opr =(self, b:ZZ16):Boolean
+    opr =(self, b:ZZ32):Boolean
+    opr =(self, b:ZZ64):Boolean
+    opr =(self, b:ZZ):Boolean
+    opr =(self, b:QQ):Boolean
+    opr <(self, b:ZZ8):Boolean
+    opr >(self, b:ZZ8):Boolean
+    opr >=(self, b:ZZ8):Boolean
+    opr <=(self, b:ZZ8):Boolean
+    opr CMP(self, b:ZZ8): TotalComparison
+    opr MIN(self, other:ZZ8): ZZ8
+    opr MAX(self, other:ZZ8): ZZ8
+    opr MINMAX(self, other:ZZ8): (ZZ8, ZZ8)
+    opr MINNUM(self, other:ZZ8): ZZ8
+    opr MAXNUM(self, other:ZZ8): ZZ8
+    opr -(self):ZZ8
+    opr DOTMINUS(self):ZZ8
+    opr BOXMINUS(self):ZZ8
+    opr +(self,b:ZZ8):ZZ8
+    opr DOTPLUS(self,b:ZZ8):ZZ8
+    opr BOXPLUS(self,b:ZZ8):ZZ8
+    opr -(self,b:ZZ8):ZZ8
+    opr DOTMINUS(self,b:ZZ8):ZZ8
+    opr BOXMINUS(self,b:ZZ8):ZZ8
+    opr DOT(self,b:ZZ8):ZZ8
+    opr TIMES(self,b:ZZ8):ZZ8
+    opr juxtaposition(self,b:ZZ8):ZZ8
+    opr DOTTIMES(self,b:ZZ8):ZZ8
+    opr BOXDOT(self,b:ZZ8):ZZ8
+    opr BOXTIMES(self,b:ZZ8):ZZ8
+    opr DIV(self,b:ZZ8):ZZ8
+    opr REM(self,b:ZZ8):ZZ8
+    opr MOD(self,b:ZZ8):ZZ8
+    opr GCD(self,b:ZZ8):ZZ8
+    opr LCM(self,b:ZZ8):ZZ8
+    opr CHOOSE(self,b:ZZ8):ZZ8
+    opr BITAND(self,b:ZZ8):ZZ8
+    opr BITOR(self,b:ZZ8):ZZ8
+    opr BITXOR(self,b:ZZ8):ZZ8
+    opr LSHIFT(self,b:ZZ32):ZZ8
+    opr LSHIFT(self,b:AnyIntegral):ZZ8
+    opr RSHIFT(self,b:ZZ32):ZZ8
+    opr RSHIFT(self,b:AnyIntegral):ZZ8
+    opr BITNOT(self):ZZ8
+    opr ^(self, b:ZZ32):ZZ8
+    opr ^(self, b:AnyIntegral):ZZ8
+    opr /(self, other:ZZ8):QQ
+    numerator(self): ZZ
+end
+
+value object ZZ16 extends { AnyIntegral, Integral[\ZZ16\] }
+    coerce(x: ZZ8)
+    coerce(x: NN8)
+    coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\])
+    getter asZZ8(): ZZ8
+    getter asZZ16(): ZZ16
+    getter asNN8(): NN8
+    getter asNN16(): NN16
+    getter asZZ32(): ZZ32
+    getter asZZ64(): ZZ64
+    getter asNN32(): NN32
+    getter asNN64(): NN64
+    getter asZZ(): ZZ
+    getter bitsAsNN16(): NN16
+    getter asRR64(): RR64
+    opr |self| : ZZ16
+    opr =(self, b:ZZ16):Boolean
+    opr =(self, b:ZZ8):Boolean
+    opr =(self, b:NN8):Boolean
+    opr =(self, b:ZZ32):Boolean
+    opr =(self, b:ZZ64):Boolean
+    opr =(self, b:ZZ):Boolean
+    opr =(self, b:QQ):Boolean
+    opr <(self, b:ZZ16):Boolean
+    opr >(self, b:ZZ16):Boolean
+    opr >=(self, b:ZZ16):Boolean
+    opr <=(self, b:ZZ16):Boolean
+    opr CMP(self, b:ZZ16): TotalComparison
+    opr MIN(self, other:ZZ16): ZZ16
+    opr MAX(self, other:ZZ16): ZZ16
+    opr MINMAX(self, other:ZZ16): (ZZ16, ZZ16)
+    opr MINNUM(self, other:ZZ16): ZZ16
+    opr MAXNUM(self, other:ZZ16): ZZ16
+    opr -(self):ZZ16
+    opr DOTMINUS(self):ZZ16
+    opr BOXMINUS(self):ZZ16
+    opr +(self,b:ZZ16):ZZ16
+    opr DOTPLUS(self,b:ZZ16):ZZ16
+    opr BOXPLUS(self,b:ZZ16):ZZ16
+    opr -(self,b:ZZ16):ZZ16
+    opr DOTMINUS(self,b:ZZ16):ZZ16
+    opr BOXMINUS(self,b:ZZ16):ZZ16
+    opr DOT(self,b:ZZ16):ZZ16
+    opr TIMES(self,b:ZZ16):ZZ16
+    opr juxtaposition(self,b:ZZ16):ZZ16
+    opr DOTTIMES(self,b:ZZ16):ZZ16
+    opr BOXDOT(self,b:ZZ16):ZZ16
+    opr BOXTIMES(self,b:ZZ16):ZZ16
+    opr DIV(self,b:ZZ16):ZZ16
+    opr REM(self,b:ZZ16):ZZ16
+    opr MOD(self,b:ZZ16):ZZ16
+    opr GCD(self,b:ZZ16):ZZ16
+    opr LCM(self,b:ZZ16):ZZ16
+    opr CHOOSE(self,b:ZZ16):ZZ16
+    opr BITAND(self,b:ZZ16):ZZ16
+    opr BITOR(self,b:ZZ16):ZZ16
+    opr BITXOR(self,b:ZZ16):ZZ16
+    opr LSHIFT(self,b:ZZ32):ZZ16
+    opr LSHIFT(self,b:AnyIntegral):ZZ16
+    opr RSHIFT(self,b:ZZ32):ZZ16
+    opr RSHIFT(self,b:AnyIntegral):ZZ16
+    opr BITNOT(self):ZZ16
+    opr ^(self, b:ZZ32):ZZ16
+    opr ^(self, b:AnyIntegral):ZZ16
+    opr /(self, other:ZZ16):QQ
+    numerator(self): ZZ
+end
+
+value object NN8 extends { AnyIntegral, Integral[\NN8\] }
+    coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\])
+    getter asZZ8(): ZZ8
+    getter asZZ16(): ZZ16
+    getter asNN8(): NN8
+    getter asNN16(): NN16
+    getter asZZ32(): ZZ32
+    getter asZZ64(): ZZ64
+    getter asNN32(): NN32
+    getter asNN64(): NN64
+    getter asZZ(): ZZ
+    getter bitsAsZZ8(): ZZ8
+    getter asRR64(): RR64
+    opr |self| : NN8
+    opr =(self, b:NN8):Boolean
+    opr =(self, b:NN16):Boolean
+    opr =(self, b:NN32):Boolean
+    opr =(self, b:NN64):Boolean
+    opr =(self, b:ZZ16):Boolean
+    opr =(self, b:ZZ32):Boolean
+    opr =(self, b:ZZ64):Boolean
+    opr =(self, b:ZZ):Boolean
+    opr =(self, b:QQ):Boolean
+    opr <(self, b:NN8):Boolean
+    opr >(self, b:NN8):Boolean
+    opr >=(self, b:NN8):Boolean
+    opr <=(self, b:NN8):Boolean
+    opr CMP(self, b:NN8): TotalComparison
+    opr MIN(self, other:NN8): NN8
+    opr MAX(self, other:NN8): NN8
+    opr MINMAX(self, other:NN8): (NN8, NN8)
+    opr MINNUM(self, other:NN8): NN8
+    opr MAXNUM(self, other:NN8): NN8
+    opr -(self):NN8
+    opr DOTMINUS(self):NN8
+    opr BOXMINUS(self):NN8
+    opr +(self,b:NN8):NN8
+    opr DOTPLUS(self,b:NN8):NN8
+    opr BOXPLUS(self,b:NN8):NN8
+    opr -(self,b:NN8):NN8
+    opr DOTMINUS(self,b:NN8):NN8
+    opr BOXMINUS(self,b:NN8):NN8
+    opr DOT(self,b:NN8):NN8
+    opr TIMES(self,b:NN8):NN8
+    opr juxtaposition(self,b:NN8):NN8
+    opr DOTTIMES(self,b:NN8):NN8
+    opr BOXDOT(self,b:NN8):NN8
+    opr BOXTIMES(self,b:NN8):NN8
+    opr DIV(self,b:NN8):NN8
+    opr REM(self,b:NN8):NN8
+    opr MOD(self,b:NN8):NN8
+    opr GCD(self,b:NN8):NN8
+    opr LCM(self,b:NN8):NN8
+    opr CHOOSE(self,b:NN8):NN8
+    opr BITAND(self,b:NN8):NN8
+    opr BITOR(self,b:NN8):NN8
+    opr BITXOR(self,b:NN8):NN8
+    opr LSHIFT(self,b:ZZ32):NN8
+    opr LSHIFT(self,b:AnyIntegral):NN8
+    opr RSHIFT(self,b:ZZ32):NN8
+    opr RSHIFT(self,b:AnyIntegral):NN8
+    opr BITNOT(self):NN8
+    opr ^(self, b:ZZ32):NN8
+    opr ^(self, b:AnyIntegral):NN8
+    opr /(self, other:NN8):QQ
+    numerator(self): ZZ
+end
+
+value object NN16 extends { AnyIntegral, Integral[\NN16\] }
+    coerce(x: NN8)
+    coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\])
+    getter asZZ8(): ZZ8
+    getter asZZ16(): ZZ16
+    getter asNN8(): NN8
+    getter asNN16(): NN16
+    getter asZZ32(): ZZ32
+    getter asZZ64(): ZZ64
+    getter asNN32(): NN32
+    getter asNN64(): NN64
+    getter asZZ(): ZZ
+    getter bitsAsZZ16(): ZZ16
+    getter asRR64(): RR64
+    opr |self| : NN16
+    opr =(self, b:NN16):Boolean
+    opr =(self, b:NN8):Boolean
+    opr =(self, b:NN32):Boolean
+    opr =(self, b:NN64):Boolean
+    opr =(self, b:ZZ32):Boolean
+    opr =(self, b:ZZ64):Boolean
+    opr =(self, b:ZZ):Boolean
+    opr =(self, b:QQ):Boolean
+    opr <(self, b:NN16):Boolean
+    opr >(self, b:NN16):Boolean
+    opr >=(self, b:NN16):Boolean
+    opr <=(self, b:NN16):Boolean
+    opr CMP(self, b:NN16): TotalComparison
+    opr MIN(self, other:NN16): NN16
+    opr MAX(self, other:NN16): NN16
+    opr MINMAX(self, other:NN16): (NN16, NN16)
+    opr MINNUM(self, other:NN16): NN16
+    opr MAXNUM(self, other:NN16): NN16
+    opr -(self):NN16
+    opr DOTMINUS(self):NN16
+    opr BOXMINUS(self):NN16
+    opr +(self,b:NN16):NN16
+    opr DOTPLUS(self,b:NN16):NN16
+    opr BOXPLUS(self,b:NN16):NN16
+    opr -(self,b:NN16):NN16
+    opr DOTMINUS(self,b:NN16):NN16
+    opr BOXMINUS(self,b:NN16):NN16
+    opr DOT(self,b:NN16):NN16
+    opr TIMES(self,b:NN16):NN16
+    opr juxtaposition(self,b:NN16):NN16
+    opr DOTTIMES(self,b:NN16):NN16
+    opr BOXDOT(self,b:NN16):NN16
+    opr BOXTIMES(self,b:NN16):NN16
+    opr DIV(self,b:NN16):NN16
+    opr REM(self,b:NN16):NN16
+    opr MOD(self,b:NN16):NN16
+    opr GCD(self,b:NN16):NN16
+    opr LCM(self,b:NN16):NN16
+    opr CHOOSE(self,b:NN16):NN16
+    opr BITAND(self,b:NN16):NN16
+    opr BITOR(self,b:NN16):NN16
+    opr BITXOR(self,b:NN16):NN16
+    opr LSHIFT(self,b:ZZ32):NN16
+    opr LSHIFT(self,b:AnyIntegral):NN16
+    opr RSHIFT(self,b:ZZ32):NN16
+    opr RSHIFT(self,b:AnyIntegral):NN16
+    opr BITNOT(self):NN16
+    opr ^(self, b:ZZ32):NN16
+    opr ^(self, b:AnyIntegral):NN16
+    opr /(self, other:NN16):QQ
+    numerator(self): ZZ
 end
 
 value object Boolean

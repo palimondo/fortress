@@ -5866,12 +5866,17 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         debug("forIntLiteral ", x);
         BigInteger bi = x.getIntVal();
         String typed = numeralTarget(x);
-        if (typed.equals("ZZ32") || typed.equals("NN32")) {
-            boolean zz = typed.equals("ZZ32");
+        String intCarried = typed.equals("ZZ32") ? NamingCzar.internalFortressZZ32
+                          : typed.equals("NN32") ? NamingCzar.internalFortressNN32
+                          : typed.equals("ZZ8") ? NamingCzar.internalFortressZZ8
+                          : typed.equals("ZZ16") ? NamingCzar.internalFortressZZ16
+                          : typed.equals("NN8") ? NamingCzar.internalFortressNN8
+                          : typed.equals("NN16") ? NamingCzar.internalFortressNN16 : null;
+        if (intCarried != null) {
             addLineNumberInfo(x);
             pushInteger(bi.intValue());
-            mv.visitMethodInsn(INVOKESTATIC, zz ? NamingCzar.internalFortressZZ32 : NamingCzar.internalFortressNN32, NamingCzar.make,
-                               Naming.makeMethodDesc(NamingCzar.descInt, zz ? NamingCzar.descFortressZZ32 : NamingCzar.descFortressNN32));
+            mv.visitMethodInsn(INVOKESTATIC, intCarried, NamingCzar.make,
+                               Naming.makeMethodDesc(NamingCzar.descInt, Naming.internalToDesc(intCarried)));
             return;
         }
         if (typed.equals("ZZ64") || typed.equals("NN64")) {
@@ -9848,6 +9853,10 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         NUMBER_CONVERSIONS.put("ZZ64", new String[] { "numberAsZZ64", NamingCzar.descLong });
         NUMBER_CONVERSIONS.put("NN32", new String[] { "numberAsNN32", NamingCzar.descInt });
         NUMBER_CONVERSIONS.put("NN64", new String[] { "numberAsNN64", NamingCzar.descLong });
+        NUMBER_CONVERSIONS.put("ZZ8", new String[] { "numberAsZZ8", NamingCzar.descInt });
+        NUMBER_CONVERSIONS.put("ZZ16", new String[] { "numberAsZZ16", NamingCzar.descInt });
+        NUMBER_CONVERSIONS.put("NN8", new String[] { "numberAsNN8", NamingCzar.descInt });
+        NUMBER_CONVERSIONS.put("NN16", new String[] { "numberAsNN16", NamingCzar.descInt });
         NUMBER_CONVERSIONS.put("RR64", new String[] { "numberAsRR64", NamingCzar.descDouble });
         NUMBER_CONVERSIONS.put("RR32", new String[] { "numberAsRR32", NamingCzar.descFloat });
     }

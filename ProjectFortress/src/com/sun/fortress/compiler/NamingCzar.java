@@ -199,6 +199,10 @@ public class NamingCzar {
     public static final String internalFortressZZ64  = makeFortressInternal("ZZ64");
     public static final String internalFortressNN32  = makeFortressInternal("NN32");
     public static final String internalFortressNN64  = makeFortressInternal("NN64");
+    public static final String internalFortressZZ8  = makeFortressInternal("ZZ8");
+    public static final String internalFortressZZ16  = makeFortressInternal("ZZ16");
+    public static final String internalFortressNN8  = makeFortressInternal("NN8");
+    public static final String internalFortressNN16  = makeFortressInternal("NN16");
     public static final String internalFortressRR32  = makeFortressInternal("RR32");
     public static final String internalFortressRR64  = makeFortressInternal("RR64");
     public static final String internalFortressBoolean  = makeFortressInternal("Boolean");
@@ -456,7 +460,7 @@ public class NamingCzar {
      }
     /* The same reading in walk's world, where the checker reads a helper that a builtinPrimitive body names against
      * the one library's types: ZZ32, ZZ64, RR64, String, ZZ, NN64, JavaBufferedReader, JavaBufferedWriter,
-     * JavaArrayStore and JavaRR64ArrayStore are FortressLibrary's, Boolean, RR32, NN32 and Char FortressBuiltin's.  A type the one library lacks keeps the prelude's reading above, and the
+     * JavaArrayStore and JavaRR64ArrayStore are FortressLibrary's, Boolean, RR32, NN32, Char, ZZ8, ZZ16, NN8 and NN16 FortressBuiltin's.  A type the one library lacks keeps the prelude's reading above, and the
      * compiler's world keeps the prelude's names.
      */
     private static final APIName oneLib = NodeFactory.makeAPIName(span, "FortressLibrary");
@@ -500,6 +504,10 @@ public class NamingCzar {
         if ((isResultType && method_name.equals("makeNN64FromZZ64WithSpecialCompilerHackForNN64ResultType")
              || !isResultType && method_name.equals("makeZZ64FromNN64WithSpecialCompilerHackForNN64ArgumentType")) && s.equals("J"))
             return ss(oneLib, "NN64");
+        for (String t : new String[] { "ZZ8", "ZZ16", "NN8", "NN16" })
+            if ((isResultType && method_name.equals("make" + t + "FromZZ32WithSpecialCompilerHackFor" + t + "ResultType")
+                 || !isResultType && method_name.equals("makeZZ32From" + t + "WithSpecialCompilerHackFor" + t + "ArgumentType")) && s.equals("I"))
+                return ss(oneBuiltin, t);
         return oneLibraryForeignJavaTranslations.get(s);
     }
 
@@ -615,6 +623,10 @@ public class NamingCzar {
             bl(oneLib, "JavaArrayStore", "FJavaArrayStore");
             bl(oneLib, "JavaRR64ArrayStore", "FJavaRR64ArrayStore");
             bl(oneBuiltin, "Char", "FCharacter");
+            bl(oneBuiltin, "ZZ8", "FZZ8");
+            bl(oneBuiltin, "ZZ16", "FZZ16");
+            bl(oneBuiltin, "NN8", "FNN8");
+            bl(oneBuiltin, "NN16", "FNN16");
             bl(oneFlatString, "FlatString", "FJavaString");
         }
     }
@@ -625,8 +637,8 @@ public class NamingCzar {
      * declares the object, its name, its payload class, and the JVM type of the payload, which
      * the object's constructor and its factory make take.  Descriptors still name each type by
      * its payload class, as the table of carried types above does.  The compiler's prelude has
-     * its seven number types; the one library has its seven, FortressLibrary's ZZ32, ZZ64, ZZ,
-     * NN64 and RR64 and FortressBuiltin's NN32 and RR32, with FortressBuiltin's Boolean and Char
+     * its seven number types; the one library has its eleven, FortressLibrary's ZZ32, ZZ64, ZZ,
+     * NN64 and RR64 and FortressBuiltin's NN32, RR32, ZZ8, ZZ16, NN8 and NN16, with FortressBuiltin's Boolean and Char
      * and FlatString's FlatString, whose payload classes are the second set's (src-one).
      */
     private static final String[][] payloadObjects = {
@@ -646,6 +658,10 @@ public class NamingCzar {
         { "FortressBuiltin", "RR32",    runtimeValues + "FRR32",       "F" },
         { "FortressBuiltin", "Boolean", runtimeValues + "FBoolean",    "Z" },
         { "FortressBuiltin", "Char",    runtimeValues + "FCharacter",  "I" },
+        { "FortressBuiltin", "ZZ8",     runtimeValues + "FZZ8",        "I" },
+        { "FortressBuiltin", "ZZ16",    runtimeValues + "FZZ16",       "I" },
+        { "FortressBuiltin", "NN8",     runtimeValues + "FNN8",        "I" },
+        { "FortressBuiltin", "NN16",    runtimeValues + "FNN16",       "I" },
         { oneFlatStringApi,  "FlatString", runtimeValues + "FJavaString", "Ljava/lang/String;" },
     };
 

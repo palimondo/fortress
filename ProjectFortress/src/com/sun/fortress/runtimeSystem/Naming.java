@@ -364,6 +364,10 @@ public class Naming {
         bl("FortressBuiltin", "$NN32", "FNN32");
         bl("FortressBuiltin", "$RR32", "FRR32");
         bl("FortressBuiltin", "$Char", "FCharacter");
+        bl("FortressBuiltin", "$ZZ8", "FZZ8");
+        bl("FortressBuiltin", "$ZZ16", "FZZ16");
+        bl("FortressBuiltin", "$NN8", "FNN8");
+        bl("FortressBuiltin", "$NN16", "FNN16");
         bl("FlatString", "$FlatString", "FJavaString");
     }
 

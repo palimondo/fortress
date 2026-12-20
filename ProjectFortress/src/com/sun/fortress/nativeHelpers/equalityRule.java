@@ -9,6 +9,10 @@ import com.sun.fortress.compiler.runtimeValues.FCharacter;
 import com.sun.fortress.compiler.runtimeValues.FJavaString;
 import com.sun.fortress.compiler.runtimeValues.FNN32;
 import com.sun.fortress.compiler.runtimeValues.FNN64;
+import com.sun.fortress.compiler.runtimeValues.FNN8;
+import com.sun.fortress.compiler.runtimeValues.FNN16;
+import com.sun.fortress.compiler.runtimeValues.FZZ8;
+import com.sun.fortress.compiler.runtimeValues.FZZ16;
 import com.sun.fortress.compiler.runtimeValues.FRR32;
 import com.sun.fortress.compiler.runtimeValues.FRR64;
 import com.sun.fortress.compiler.runtimeValues.FZZ;
@@ -40,6 +44,10 @@ final class equalityRule {
         if (a instanceof FZZ) return ((FZZ) a).getValue().equals(((FZZ) b).getValue());
         if (a instanceof FNN32) return ((FNN32) a).getValue() == ((FNN32) b).getValue();
         if (a instanceof FNN64) return ((FNN64) a).getValue() == ((FNN64) b).getValue();
+        if (a instanceof FZZ8) return ((FZZ8) a).getValue() == ((FZZ8) b).getValue();
+        if (a instanceof FZZ16) return ((FZZ16) a).getValue() == ((FZZ16) b).getValue();
+        if (a instanceof FNN8) return ((FNN8) a).getValue() == ((FNN8) b).getValue();
+        if (a instanceof FNN16) return ((FNN16) a).getValue() == ((FNN16) b).getValue();
         if (a instanceof FBoolean) return ((FBoolean) a).getValue() == ((FBoolean) b).getValue();
         if (a instanceof FCharacter) return ((FCharacter) a).getValue() == ((FCharacter) b).getValue();
         if (a instanceof FRR64)

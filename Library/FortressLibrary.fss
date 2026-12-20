@@ -518,6 +518,10 @@ value object RR64 extends { Number, StandardPartialOrder[\RR64\], StandardMinMax
         c:NN32 ⇒ self^(c.asRR64)
         c:NN64 ⇒ self^(c.asRR64)
         c:ZZ ⇒ self^(c.asRR64)
+        c:ZZ8 ⇒ self^(c.asRR64)
+        c:ZZ16 ⇒ self^(c.asRR64)
+        c:NN8 ⇒ self^(c.asRR64)
+        c:NN16 ⇒ self^(c.asRR64)
       end
     sin(self):RR64 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleDoubleArith.doubleSin")
@@ -633,6 +637,10 @@ trait QQ extends { Number, StandardPartialOrder[\QQ\], StandardMinMax[\QQ\],
     coerce(x: NN32) = Ratio(x, 1)
     coerce(x: NN64) = Ratio(x, 1)
     coerce(x: ZZ) = Ratio(x, 1)
+    coerce(x: ZZ8) = Ratio(x, 1)
+    coerce(x: ZZ16) = Ratio(x, 1)
+    coerce(x: NN8) = Ratio(x, 1)
+    coerce(x: NN16) = Ratio(x, 1)
     coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) = Ratio(v, 1)
     coerce[\nat n, nat m, nat r, nat v\](x: RadixPointNumeral[\n, m, r, v\]) = v / r^m
     getter zero(): QQ = Ratio(0, 1)
@@ -646,6 +654,10 @@ trait QQ extends { Number, StandardPartialOrder[\QQ\], StandardMinMax[\QQ\],
     denominator(self): ZZ  (* Ideally would be NN *)
     opr |self| : QQ = |numerator(self)| / denominator(self)
     (* Note that 0/0 = 0/0 is supposed to be true (//unlike// the behavior of floating-point NaN) *)
+    opr =(self, b:ZZ8):Boolean = do c: QQ = b; (self = c) end
+    opr =(self, b:ZZ16):Boolean = do c: QQ = b; (self = c) end
+    opr =(self, b:NN8):Boolean = do c: QQ = b; (self = c) end
+    opr =(self, b:NN16):Boolean = do c: QQ = b; (self = c) end
     opr =(self, other:QQ):Boolean =
         numerator(self) = numerator(other) AND: denominator(self) = denominator(other)
     opr =(self, b:ZZ32):Boolean = do c: QQ = b; (self = c) end
@@ -702,6 +714,10 @@ trait QQ extends { Number, StandardPartialOrder[\QQ\], StandardMinMax[\QQ\],
             e: ZZ32 => if e < 0 then (denominator(self)/numerator(self))^(-(widen(e))) else (numerator(self))^e / (denominator(self))^e end
             e: ZZ64 => if e < 0 then (denominator(self)/numerator(self))^(-e) else (numerator(self))^e / (denominator(self))^e end
             e: ZZ => if e < 0 then (denominator(self)/numerator(self))^(-e) else (numerator(self))^e / (denominator(self))^e end
+            e: ZZ8 => self^(e.asZZ32)
+            e: ZZ16 => self^(e.asZZ32)
+            e: NN8 => self^(e.asZZ32)
+            e: NN16 => self^(e.asZZ32)
         end
     floor(self):ZZ = if self < 0 then -ceiling(-self) else truncate(self) end
     opr |\self/| : ZZ = floor(self)
@@ -741,7 +757,7 @@ trait AnyRadixPointNumeral extends Numeral end
 trait NaturalNumeral[\nat n, nat r, nat v\] extends AnyNaturalNumeral end
 trait RadixPointNumeral[\nat n, nat m, nat r, nat v\] extends AnyRadixPointNumeral end
 
-trait AnyIntegral extends { Number } comprises { ZZ, ZZ64, ZZ32, NN64, NN32 }
+trait AnyIntegral extends { Number } comprises { ZZ, ZZ64, ZZ32, NN64, NN32, ZZ16, ZZ8, NN16, NN8 }
     coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) = do
         z = v
         if z <= big(2147483647) then z.asZZ32
@@ -817,6 +833,10 @@ private shiftCount32(b:AnyIntegral):ZZ32 =
         c:NN32 => do m:ZZ32 = 2147483647; signed(c MIN unsigned(m)) end
         c:NN64 => do m:ZZ64 = 2147483647; narrow(signed(c MIN unsigned(m))) end
         c:ZZ => ((c MAX (-2147483647)) MIN 2147483647).asZZ32
+        c:ZZ8 => c.asZZ32
+        c:ZZ16 => c.asZZ32
+        c:NN8 => c.asZZ32
+        c:NN16 => c.asZZ32
     end
 
 (* A shift's count of any integer type as a ZZ64, for the shifts of a ZZ64 and
@@ -828,6 +848,10 @@ private shiftCount64(b:AnyIntegral):ZZ64 =
         c:NN32 => signed(widen(c))
         c:NN64 => do m:ZZ64 = 9223372036854775807; signed(c MIN unsigned(m)) end
         c:ZZ => widen(shiftCount32(c))
+        c:ZZ8 => c.asZZ64
+        c:ZZ16 => c.asZZ64
+        c:NN8 => c.asZZ64
+        c:NN16 => c.asZZ64
     end
 
 (* A power's exponent of any integer type as a ZZ32 of its sign. Beyond the
@@ -848,6 +872,10 @@ private powerCount32(b:AnyIntegral, unitBase:Boolean):ZZ32 =
         c:ZZ => if c > 2147483647 then highExponent32(odd(c), unitBase)
                 elif c < -2147483647 - 1 then lowExponent32(odd(c))
                 else c.asZZ32 end
+        c:ZZ8 => c.asZZ32
+        c:ZZ16 => c.asZZ32
+        c:NN8 => c.asZZ32
+        c:NN16 => c.asZZ32
     end
 
 private highExponent32(isOdd:Boolean, unitBase:Boolean):ZZ32 =
@@ -857,6 +885,10 @@ private lowExponent32(isOdd:Boolean):ZZ32 =
     if isOdd then -2147483647 else -2147483647 - 1 end
 
 value object ZZ32 extends { AnyIntegral, Integral[\ZZ32\], Index }
+    coerce(x: ZZ8) = x.asZZ32
+    coerce(x: ZZ16) = x.asZZ32
+    coerce(x: NN8) = x.asZZ32
+    coerce(x: NN16) = x.asZZ32
     coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) = v
     getter zero(): ZZ32 = 0
     getter one(): ZZ32 = 1
@@ -871,11 +903,23 @@ value object ZZ32 extends { AnyIntegral, Integral[\ZZ32\], Index }
     getter asNN32(): NN32 = if self < 0 then throw IntegerOverflow else unsigned(self) end
     getter asNN64(): NN64 = if self < 0 then throw IntegerOverflow else widen(unsigned(self)) end
     getter asZZ(): ZZ = big(self)
+    getter asZZ8(): ZZ8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleByteArith.byteFromInt")
+    getter asZZ16(): ZZ16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleShortArith.shortFromInt")
+    getter asNN8(): NN8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedByteArith.unsignedByteFromInt")
+    getter asNN16(): NN16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedShortArith.unsignedShortFromInt")
     getter bitsAsNN32(): NN32 = unsigned(self)
     getter asRR64(): RR64 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intToDouble")
 
     opr |self| : ZZ32 = if self>=0 then self else -self end
+    opr =(self, b:ZZ8):Boolean = do c: ZZ32 = b; (self = c) end
+    opr =(self, b:ZZ16):Boolean = do c: ZZ32 = b; (self = c) end
+    opr =(self, b:NN8):Boolean = do c: ZZ32 = b; (self = c) end
+    opr =(self, b:NN16):Boolean = do c: ZZ32 = b; (self = c) end
     opr =(self, b:ZZ32):Boolean =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intEQ")
     opr =(self, b:RR64):Boolean = do c: RR64 = self; (c = b) end
@@ -974,6 +1018,10 @@ end
 value object ZZ64 extends { AnyIntegral, Integral[\ZZ64\] }
     coerce(x: ZZ32) = widen(x)
     coerce(x: NN32) = signed(widen(x))
+    coerce(x: ZZ8) = x.asZZ64
+    coerce(x: ZZ16) = x.asZZ64
+    coerce(x: NN8) = x.asZZ64
+    coerce(x: NN16) = x.asZZ64
     coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) = v
     getter zero(): ZZ64 = widen(0)
     getter one(): ZZ64 = widen(1)
@@ -990,12 +1038,24 @@ value object ZZ64 extends { AnyIntegral, Integral[\ZZ64\] }
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedIntArith.longOverflowingToUnsignedInt")
     getter asNN64(): NN64 = if self < 0 then throw IntegerOverflow else unsigned(self) end
     getter asZZ(): ZZ = big(self)
+    getter asZZ8(): ZZ8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleByteArith.byteFromLong")
+    getter asZZ16(): ZZ16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleShortArith.shortFromLong")
+    getter asNN8(): NN8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedByteArith.unsignedByteFromLong")
+    getter asNN16(): NN16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedShortArith.unsignedShortFromLong")
     getter bitsAsNN64(): NN64 = unsigned(self)
     getter asRR64(): RR64 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleLongArith.longToDouble")
 
     opr |self| : ZZ64 = if self>=0 then self else -self end
 
+    opr =(self, b:ZZ8):Boolean = do c: ZZ64 = b; (self = c) end
+    opr =(self, b:ZZ16):Boolean = do c: ZZ64 = b; (self = c) end
+    opr =(self, b:NN8):Boolean = do c: ZZ64 = b; (self = c) end
+    opr =(self, b:NN16):Boolean = do c: ZZ64 = b; (self = c) end
     opr =(self, b:ZZ64):Boolean =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleLongArith.longEQ")
     opr =(self, b:ZZ32):Boolean = do c: ZZ64 = b; (self = c) end
@@ -1095,6 +1155,8 @@ end
 
 value object NN64 extends { AnyIntegral, Integral[\NN64\] }
     coerce(x: NN32) = widen(x)
+    coerce(x: NN8) = x.asNN64
+    coerce(x: NN16) = x.asNN64
     coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) = v
     getter zero(): NN64 = widen(unsigned(0))
     getter one(): NN64 = widen(unsigned(1))
@@ -1114,10 +1176,20 @@ value object NN64 extends { AnyIntegral, Integral[\NN64\] }
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedIntArith.longOverflowingToUnsignedInt")
     getter asNN64(): NN64 = self
     getter asZZ(): ZZ = big(self)
+    getter asZZ8(): ZZ8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleByteArith.byteFromUnsignedLong")
+    getter asZZ16(): ZZ16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleShortArith.shortFromUnsignedLong")
+    getter asNN8(): NN8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedByteArith.unsignedByteFromUnsignedLong")
+    getter asNN16(): NN16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedShortArith.unsignedShortFromUnsignedLong")
     getter bitsAsZZ64(): ZZ64 = signed(self)
     getter asRR64(): RR64 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedLongArith.unsignedLongToDouble")
     opr |self| : NN64 = self
+    opr =(self, b:NN8):Boolean = do c: NN64 = b; (self = c) end
+    opr =(self, b:NN16):Boolean = do c: NN64 = b; (self = c) end
     opr =(self, b:NN64):Boolean =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedLongArith.unsignedLongEQ")
     opr =(self, b:NN32):Boolean = do c: NN64 = b; (self = c) end
@@ -1218,6 +1290,10 @@ value object ZZ extends { AnyIntegral, Integral[\ZZ\] }
         b = big(signed(x))
         if b < 0 then b + (big(1) LSHIFT 64) else b end
       end
+    coerce(x: ZZ8) = x.asZZ
+    coerce(x: ZZ16) = x.asZZ
+    coerce(x: NN8) = x.asZZ
+    coerce(x: NN16) = x.asZZ
     coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) = v
     getter zero(): ZZ =
         1934791870947204798109283471902037419 - 1934791870947204798109283471902037419
@@ -1233,10 +1309,22 @@ value object ZZ extends { AnyIntegral, Integral[\ZZ\] }
     getter asNN64(): NN64 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleArbitraryPrecisionArith.bigOverflowingToUnsignedLong")
     getter asZZ(): ZZ = self
+    getter asZZ8(): ZZ8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleByteArith.byteFromBigInteger")
+    getter asZZ16(): ZZ16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleShortArith.shortFromBigInteger")
+    getter asNN8(): NN8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedByteArith.unsignedByteFromBigInteger")
+    getter asNN16(): NN16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedShortArith.unsignedShortFromBigInteger")
     getter asRR64(): RR64 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleArbitraryPrecisionArith.toDouble")
     numerator(self):ZZ = self
     opr |self| : ZZ = if self>=0 then self else -self end
+    opr =(self, b:ZZ8):Boolean = do c: ZZ = b; (self = c) end
+    opr =(self, b:ZZ16):Boolean = do c: ZZ = b; (self = c) end
+    opr =(self, b:NN8):Boolean = do c: ZZ = b; (self = c) end
+    opr =(self, b:NN16):Boolean = do c: ZZ = b; (self = c) end
     opr =(self, b: ZZ):Boolean =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleArbitraryPrecisionArith.eq")
     opr =(self, b:ZZ32):Boolean = do c: ZZ = b; (self = c) end
@@ -1337,6 +1425,10 @@ type ℤ64 = ZZ64
 type ℤ = ZZ
 type ℕ32 = NN32
 type ℕ64 = NN64
+type ℤ8 = ZZ8
+type ℤ16 = ZZ16
+type ℕ8 = NN8
+type ℕ16 = NN16
 type ℚ = QQ
 type ℝ32 = RR32
 type ℝ64 = RR64
@@ -3789,6 +3881,18 @@ additiveIdentity[\T extends AdditiveGroup[\T\]\](): T =
         () -> ZZ64 => cast[\T\](widen(0))
         () -> NN32 => cast[\T\](unsigned(0))
         () -> NN64 => cast[\T\](widen(unsigned(0)))
+        () -> ZZ8 =>
+            v: ZZ8 = 0
+            cast[\T\](v)
+        () -> ZZ16 =>
+            v: ZZ16 = 0
+            cast[\T\](v)
+        () -> NN8 =>
+            v: NN8 = 0
+            cast[\T\](v)
+        () -> NN16 =>
+            v: NN16 = 0
+            cast[\T\](v)
         () -> ZZ => cast[\T\](big(0))
         () -> QQ => cast[\T\](Ratio(0, 1))
         () -> RR32 => cast[\T\](narrow(0.0))
@@ -3806,6 +3910,18 @@ multiplicativeIdentity[\T extends MultiplicativeRing[\T\]\](): T =
         () -> ZZ64 => cast[\T\](widen(1))
         () -> NN32 => cast[\T\](unsigned(1))
         () -> NN64 => cast[\T\](widen(unsigned(1)))
+        () -> ZZ8 =>
+            v: ZZ8 = 1
+            cast[\T\](v)
+        () -> ZZ16 =>
+            v: ZZ16 = 1
+            cast[\T\](v)
+        () -> NN8 =>
+            v: NN8 = 1
+            cast[\T\](v)
+        () -> NN16 =>
+            v: NN16 = 1
+            cast[\T\](v)
         () -> ZZ => cast[\T\](big(1))
         () -> QQ => cast[\T\](Ratio(1, 1))
         () -> RR32 => cast[\T\](narrow(1.0))

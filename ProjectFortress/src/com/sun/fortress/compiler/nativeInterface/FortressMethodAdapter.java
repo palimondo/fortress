@@ -175,6 +175,10 @@ public class FortressMethodAdapter extends ClassVisitor {
         initializeEntry("FZZ64",    "getValue", "()J", "make", "(J)L" + prefix + "FZZ64;");
         initializeEntry("FNN32",    "getValue", "()I", "make", "(I)L" + prefix + "FNN32;");
         initializeEntry("FNN64",    "getValue", "()J", "make", "(J)L" + prefix + "FNN64;");
+        initializeEntry("FZZ8",     "getValue", "()I", "make", "(I)L" + prefix + "FZZ8;");
+        initializeEntry("FZZ16",    "getValue", "()I", "make", "(I)L" + prefix + "FZZ16;");
+        initializeEntry("FNN8",     "getValue", "()I", "make", "(I)L" + prefix + "FNN8;");
+        initializeEntry("FNN16",    "getValue", "()I", "make", "(I)L" + prefix + "FNN16;");
         initializeEntry("FRR32",    "getValue", "()F", "make", "(F)L" + prefix + "FRR32;");
         initializeEntry("FRR64",    "getValue", "()D", "make", "(D)L" + prefix + "FRR64;");
         initializeEntry("FBoolean", "getValue", "()Z", "make", "(Z)L" + prefix + "FBoolean;");

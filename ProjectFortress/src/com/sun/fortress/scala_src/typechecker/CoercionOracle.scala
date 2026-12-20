@@ -603,7 +603,7 @@ object NumeralConversion {
   val numbersAsZZ = new scala.util.DynamicVariable[Boolean](false)
 
   /** The bounded number types into which a numeral coercion's number converts where it stands. */
-  private val numberTargetNames = Set("ZZ32", "ZZ64", "NN32", "NN64", "RR64", "RR32")
+  private val numberTargetNames = Set("ZZ32", "ZZ64", "NN32", "NN64", "RR64", "RR32", "ZZ8", "ZZ16", "NN8", "NN16")
 
   /**
    * Whether u is a library number type whose constant the code generator
@@ -678,11 +678,15 @@ object NumeralConversion {
     "ZZ32" -> (big(Int.MinValue), big(Int.MaxValue)),
     "ZZ64" -> (big(Long.MinValue), big(Long.MaxValue)),
     "NN32" -> (java.math.BigInteger.ZERO, big(4294967295L)),
-    "NN64" -> (java.math.BigInteger.ZERO, java.math.BigInteger.ONE.shiftLeft(64).subtract(java.math.BigInteger.ONE)))
+    "NN64" -> (java.math.BigInteger.ZERO, java.math.BigInteger.ONE.shiftLeft(64).subtract(java.math.BigInteger.ONE)),
+    "ZZ8" -> (big(-128), big(127)),
+    "ZZ16" -> (big(-32768), big(32767)),
+    "NN8" -> (java.math.BigInteger.ZERO, big(255)),
+    "NN16" -> (java.math.BigInteger.ZERO, big(65535)))
 
   /**
    * The refusal of a numeral at a place of a bounded number type that cannot
-   * hold it: an integer numeral outside ZZ32, ZZ64, NN32 or NN64, and a
+   * hold it: an integer numeral outside ZZ32, ZZ64, NN32, NN64, ZZ8, ZZ16, NN8 or NN16, and a
    * numeral whose one rounding into RR64 or RR32 is an infinity.
    */
   def outOfRange(e: Expr, u: Type): Option[String] = outOfRangeAt(e, u).map(_._2)

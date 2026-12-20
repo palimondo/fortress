@@ -5,6 +5,10 @@ export Executable
 
 shown(v: Any): String =
   typecase v of
+    ZZ8 => v.asString || " : ZZ8"
+    ZZ16 => v.asString || " : ZZ16"
+    NN8 => v.asString || " : NN8"
+    NN16 => v.asString || " : NN16"
     ZZ32 => v.asString || " : ZZ32"
     NN32 => v.asString || " : NN32"
     ZZ64 => v.asString || " : ZZ64"
@@ -69,6 +73,51 @@ run() = do
     assert(shown(DOTMINUS zeroUL), "0 : NN64", "opr-overview.tex, subsection \"Addition and Subtraction Operators\": NN64 DOTMINUS 0")
     assert(shown(maxUL DOTTIMES maxUL), "1 : NN64", "opr-overview.tex, subsection \"Multiplication, Division, Modulo, and Remainder Operators\": NN64 MAX DOTTIMES MAX wraps")
     assert(shown(bigUL DOTTIMES bigUL), "0 : NN64", "opr-overview.tex, subsection \"Multiplication, Division, Modulo, and Remainder Operators\": NN64 2^32 DOTTIMES 2^32 wraps")
+
+    minB: ZZ8 = -128
+    maxB: ZZ8 = 127
+    oneB: ZZ8 = 1
+    twoB: ZZ8 = 2
+    bigB: ZZ8 = 16
+
+    assert(shown(maxB DOTPLUS oneB), "-128 : ZZ8", "opr-overview.tex, subsection \"Addition and Subtraction Operators\": ZZ8 MAX DOTPLUS 1 wraps")
+    assert(shown(minB DOTMINUS oneB), "127 : ZZ8", "opr-overview.tex, subsection \"Addition and Subtraction Operators\": ZZ8 MIN DOTMINUS 1 wraps")
+    assert(shown(DOTMINUS minB), "-128 : ZZ8", "opr-overview.tex, subsection \"Addition and Subtraction Operators\": ZZ8 DOTMINUS MIN wraps")
+    assert(shown(maxB DOTTIMES twoB), "-2 : ZZ8", "opr-overview.tex, subsection \"Multiplication, Division, Modulo, and Remainder Operators\": ZZ8 MAX DOTTIMES 2 wraps")
+    assert(shown(bigB DOTTIMES bigB), "0 : ZZ8", "opr-overview.tex, subsection \"Multiplication, Division, Modulo, and Remainder Operators\": ZZ8 2^4 DOTTIMES 2^4 wraps")
+
+    minS: ZZ16 = -32768
+    maxS: ZZ16 = 32767
+    oneS: ZZ16 = 1
+    bigS: ZZ16 = 256
+
+    assert(shown(maxS DOTPLUS oneS), "-32768 : ZZ16", "opr-overview.tex, subsection \"Addition and Subtraction Operators\": ZZ16 MAX DOTPLUS 1 wraps")
+    assert(shown(minS DOTMINUS oneS), "32767 : ZZ16", "opr-overview.tex, subsection \"Addition and Subtraction Operators\": ZZ16 MIN DOTMINUS 1 wraps")
+    assert(shown(DOTMINUS minS), "-32768 : ZZ16", "opr-overview.tex, subsection \"Addition and Subtraction Operators\": ZZ16 DOTMINUS MIN wraps")
+    assert(shown(maxS DOTTIMES maxS), "1 : ZZ16", "opr-overview.tex, subsection \"Multiplication, Division, Modulo, and Remainder Operators\": ZZ16 MAX DOTTIMES MAX wraps")
+    assert(shown(bigS DOTTIMES bigS), "0 : ZZ16", "opr-overview.tex, subsection \"Multiplication, Division, Modulo, and Remainder Operators\": ZZ16 2^8 DOTTIMES 2^8 wraps")
+
+    zeroUB: NN8 = 0
+    oneUB: NN8 = 1
+    maxUB: NN8 = 255
+    bigUB: NN8 = 16
+
+    assert(shown(maxUB DOTPLUS oneUB), "0 : NN8", "opr-overview.tex, subsection \"Addition and Subtraction Operators\": NN8 MAX DOTPLUS 1 wraps")
+    assert(shown(zeroUB DOTMINUS oneUB), "255 : NN8", "opr-overview.tex, subsection \"Addition and Subtraction Operators\": NN8 0 DOTMINUS 1 wraps")
+    assert(shown(DOTMINUS oneUB), "255 : NN8", "opr-overview.tex, subsection \"Addition and Subtraction Operators\": NN8 DOTMINUS 1 wraps")
+    assert(shown(maxUB DOTTIMES maxUB), "1 : NN8", "opr-overview.tex, subsection \"Multiplication, Division, Modulo, and Remainder Operators\": NN8 MAX DOTTIMES MAX wraps")
+    assert(shown(bigUB DOTTIMES bigUB), "0 : NN8", "opr-overview.tex, subsection \"Multiplication, Division, Modulo, and Remainder Operators\": NN8 2^4 DOTTIMES 2^4 wraps")
+
+    zeroUS: NN16 = 0
+    oneUS: NN16 = 1
+    maxUS: NN16 = 65535
+    bigUS: NN16 = 256
+
+    assert(shown(maxUS DOTPLUS oneUS), "0 : NN16", "opr-overview.tex, subsection \"Addition and Subtraction Operators\": NN16 MAX DOTPLUS 1 wraps")
+    assert(shown(zeroUS DOTMINUS oneUS), "65535 : NN16", "opr-overview.tex, subsection \"Addition and Subtraction Operators\": NN16 0 DOTMINUS 1 wraps")
+    assert(shown(DOTMINUS oneUS), "65535 : NN16", "opr-overview.tex, subsection \"Addition and Subtraction Operators\": NN16 DOTMINUS 1 wraps")
+    assert(shown(maxUS DOTTIMES maxUS), "1 : NN16", "opr-overview.tex, subsection \"Multiplication, Division, Modulo, and Remainder Operators\": NN16 MAX DOTTIMES MAX wraps")
+    assert(shown(bigUS DOTTIMES bigUS), "0 : NN16", "opr-overview.tex, subsection \"Multiplication, Division, Modulo, and Remainder Operators\": NN16 2^8 DOTTIMES 2^8 wraps")
 
     oneZ: ZZ = big(oneL)
     minZ: ZZ = big(minL)

@@ -1,7 +1,7 @@
 component SaturatingOperatorsWalk
 export Executable
 
-(*) BOXPLUS, BOXMINUS, BOXDOT and BOXTIMES stop at the bounds of ZZ32, ZZ64, NN32 and NN64 and are the plain operations on ZZ: opr-overview.tex, subsections "Addition and Subtraction Operators" and "Multiplication, Division, Modulo, and Remainder Operators"; basic-integers.tex, section "Integers".
+(*) BOXPLUS, BOXMINUS, BOXDOT and BOXTIMES stop at the bounds of ZZ8, ZZ16, NN8, NN16, ZZ32, ZZ64, NN32 and NN64 and are the plain operations on ZZ: opr-overview.tex, subsections "Addition and Subtraction Operators" and "Multiplication, Division, Modulo, and Remainder Operators"; basic-integers.tex, section "Integers".
 
 run(): () = do
     zZero: ZZ32 = 0
@@ -172,6 +172,71 @@ run(): () = do
     assert(BOXMINUS ulZero, ulZero, "NN64 BOXMINUS 0 is 0")
     assert(BOXMINUS ulOne, ulZero, "NN64 BOXMINUS 1 is 0")
     assert(BOXMINUS ulMax, ulZero, "NN64 BOXMINUS MAX is 0")
+
+    sbMin: ZZ8 = -128
+    sbMax: ZZ8 = 127
+    sbZero: ZZ8 = 0
+    sbOne: ZZ8 = 1
+    sbMinusOne: ZZ8 = -1
+    sbTwo: ZZ8 = 2
+    sbSixteen: ZZ8 = 16
+    sbMinusMax: ZZ8 = -127
+
+    assert(sbMax BOXPLUS sbOne, sbMax, "ZZ8 MAX BOXPLUS 1 is MAX")
+    assert(sbMin BOXPLUS sbMinusOne, sbMin, "ZZ8 MIN BOXPLUS -1 is MIN")
+    assert(sbMax BOXPLUS sbMin, sbMinusOne, "ZZ8 MAX BOXPLUS MIN is -1")
+    assert(sbMin BOXMINUS sbOne, sbMin, "ZZ8 MIN BOXMINUS 1 is MIN")
+    assert(sbMax BOXMINUS sbMin, sbMax, "ZZ8 MAX BOXMINUS MIN is MAX")
+    assert(sbMax BOXDOT sbTwo, sbMax, "ZZ8 MAX BOXDOT 2 is MAX")
+    assert(sbMin BOXDOT sbMinusOne, sbMax, "ZZ8 MIN BOXDOT -1 is MAX")
+    assert(sbSixteen BOXDOT sbSixteen, sbMax, "ZZ8 16 BOXDOT 16 is MAX")
+    assert(sbMin BOXTIMES sbTwo, sbMin, "ZZ8 MIN BOXTIMES 2 is MIN")
+    assert(sbMax BOXTIMES sbMinusOne, sbMinusMax, "ZZ8 MAX BOXTIMES -1 is -MAX")
+    assert(BOXMINUS sbMin, sbMax, "ZZ8 BOXMINUS MIN is MAX")
+    assert(BOXMINUS sbZero, sbZero, "ZZ8 BOXMINUS 0 is 0")
+
+    ssMin: ZZ16 = -32768
+    ssMax: ZZ16 = 32767
+    ssOne: ZZ16 = 1
+    ssMinusOne: ZZ16 = -1
+    ssTwo: ZZ16 = 2
+    ssBig: ZZ16 = 256
+
+    assert(ssMax BOXPLUS ssOne, ssMax, "ZZ16 MAX BOXPLUS 1 is MAX")
+    assert(ssMin BOXPLUS ssMinusOne, ssMin, "ZZ16 MIN BOXPLUS -1 is MIN")
+    assert(ssMin BOXMINUS ssMax, ssMin, "ZZ16 MIN BOXMINUS MAX is MIN")
+    assert(ssMax BOXMINUS ssMinusOne, ssMax, "ZZ16 MAX BOXMINUS -1 is MAX")
+    assert(ssBig BOXDOT ssBig, ssMax, "ZZ16 2^8 BOXDOT 2^8 is MAX")
+    assert(ssMin BOXDOT ssTwo, ssMin, "ZZ16 MIN BOXDOT 2 is MIN")
+    assert(ssMin BOXTIMES ssMinusOne, ssMax, "ZZ16 MIN BOXTIMES -1 is MAX")
+    assert(BOXMINUS ssMin, ssMax, "ZZ16 BOXMINUS MIN is MAX")
+
+    ubZero: NN8 = 0
+    ubOne: NN8 = 1
+    ubTwo: NN8 = 2
+    ubSixteen: NN8 = 16
+    ubMax: NN8 = 255
+
+    assert(ubMax BOXPLUS ubOne, ubMax, "NN8 MAX BOXPLUS 1 is MAX")
+    assert(ubMax BOXPLUS ubMax, ubMax, "NN8 MAX BOXPLUS MAX is MAX")
+    assert(ubZero BOXMINUS ubOne, ubZero, "NN8 0 BOXMINUS 1 is 0")
+    assert(ubMax BOXMINUS ubZero, ubMax, "NN8 MAX BOXMINUS 0 is MAX")
+    assert(ubSixteen BOXDOT ubSixteen, ubMax, "NN8 16 BOXDOT 16 is MAX")
+    assert(ubMax BOXDOT ubZero, ubZero, "NN8 MAX BOXDOT 0 is 0")
+    assert(ubMax BOXTIMES ubTwo, ubMax, "NN8 MAX BOXTIMES 2 is MAX")
+    assert(BOXMINUS ubMax, ubZero, "NN8 BOXMINUS MAX is 0")
+
+    usZero: NN16 = 0
+    usOne: NN16 = 1
+    usBig: NN16 = 256
+    usMax: NN16 = 65535
+
+    assert(usMax BOXPLUS usOne, usMax, "NN16 MAX BOXPLUS 1 is MAX")
+    assert(usZero BOXMINUS usMax, usZero, "NN16 0 BOXMINUS MAX is 0")
+    assert(usBig BOXDOT usBig, usMax, "NN16 2^8 BOXDOT 2^8 is MAX")
+    assert(usMax BOXTIMES usMax, usMax, "NN16 MAX BOXTIMES MAX is MAX")
+    assert(usMax BOXTIMES usOne, usMax, "NN16 MAX BOXTIMES 1 is MAX")
+    assert(BOXMINUS usOne, usZero, "NN16 BOXMINUS 1 is 0")
 
     aZ: ZZ = 9223372036854775807
     bZ: ZZ = -9223372036854775808

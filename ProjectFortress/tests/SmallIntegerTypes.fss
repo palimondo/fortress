@@ -1,0 +1,255 @@
+(* The 8- and 16-bit integer types ZZ8, ZZ16, NN8 and NN16: numerals at their bounds, arithmetic, overflow, comparisons, shifts, coercions into each wider integer type, ZZ and QQ, and = with those types. *)
+component SmallIntegerTypes
+export Executable
+
+shown(v: Any): String =
+  typecase v of
+    ZZ8 => v.asString || " : ZZ8"
+    ZZ16 => v.asString || " : ZZ16"
+    NN8 => v.asString || " : NN8"
+    NN16 => v.asString || " : NN16"
+    ZZ32 => v.asString || " : ZZ32"
+    ZZ64 => v.asString || " : ZZ64"
+    NN32 => v.asString || " : NN32"
+    NN64 => v.asString || " : NN64"
+    ZZ => v.asString || " : ZZ"
+    QQ => v.asString || " : QQ"
+    else => "a value of another type"
+  end
+
+overflows(f: () -> Any): Boolean =
+  try
+    ignore(f())
+    false
+  catch e
+    IntegerOverflow => true
+  end
+
+run(): () = do
+  aMin: ZZ8 = -128
+  aMax: ZZ8 = 127
+  aZero: ZZ8 = 0
+  aOne: ZZ8 = 1
+  aMOne: ZZ8 = -1
+  aTwo: ZZ8 = 2
+  a11: ZZ8 = 11
+  a12: ZZ8 = 12
+  bMin: ZZ16 = -32768
+  bMax: ZZ16 = 32767
+  bOne: ZZ16 = 1
+  bMOne: ZZ16 = -1
+  bTwo: ZZ16 = 2
+  b181: ZZ16 = 181
+  b182: ZZ16 = 182
+  cZero: NN8 = 0
+  cMax: NN8 = 255
+  cOne: NN8 = 1
+  cTwo: NN8 = 2
+  c15: NN8 = 15
+  c16: NN8 = 16
+  dZero: NN16 = 0
+  dMax: NN16 = 65535
+  dOne: NN16 = 1
+  dTwo: NN16 = 2
+  d255: NN16 = 255
+  d256: NN16 = 256
+  zOne: ZZ32 = 1
+  zTwo: ZZ32 = 2
+
+  assert(shown(aMin), "-128 : ZZ8", "the numeral -128 at ZZ8")
+  assert(shown(aMax), "127 : ZZ8", "the numeral 127 at ZZ8")
+  assert(shown(bMin), "-32768 : ZZ16", "the numeral -32768 at ZZ16")
+  assert(shown(bMax), "32767 : ZZ16", "the numeral 32767 at ZZ16")
+  assert(shown(cZero), "0 : NN8", "the numeral 0 at NN8")
+  assert(shown(cMax), "255 : NN8", "the numeral 255 at NN8")
+  assert(shown(dZero), "0 : NN16", "the numeral 0 at NN16")
+  assert(shown(dMax), "65535 : NN16", "the numeral 65535 at NN16")
+
+  assert(shown(aMax + aMin), "-1 : ZZ8", "ZZ8 MAX + MIN")
+  assert(shown(aMax - aMax), "0 : ZZ8", "ZZ8 MAX - MAX")
+  assert(shown(-aMax), "-127 : ZZ8", "ZZ8 -MAX")
+  assert(shown(|aMOne|), "1 : ZZ8", "ZZ8 |-1|")
+  assert(overflows(fn () => aMax + aOne), "ZZ8 MAX + 1 raises")
+  assert(overflows(fn () => aMin - aOne), "ZZ8 MIN - 1 raises")
+  assert(overflows(fn () => -aMin), "ZZ8 -MIN raises")
+  assert(overflows(fn () => |aMin|), "ZZ8 |MIN| raises")
+  assert(shown(bMax + bMin), "-1 : ZZ16", "ZZ16 MAX + MIN")
+  assert(shown(bMin - bMin), "0 : ZZ16", "ZZ16 MIN - MIN")
+  assert(shown(-bMax), "-32767 : ZZ16", "ZZ16 -MAX")
+  assert(overflows(fn () => bMax + bOne), "ZZ16 MAX + 1 raises")
+  assert(overflows(fn () => bMin - bOne), "ZZ16 MIN - 1 raises")
+  assert(overflows(fn () => -bMin), "ZZ16 -MIN raises")
+  assert(overflows(fn () => |bMin|), "ZZ16 |MIN| raises")
+  assert(shown(cMax - cOne), "254 : NN8", "NN8 MAX - 1")
+  assert(shown(cMax - cMax), "0 : NN8", "NN8 MAX - MAX")
+  assert(shown(-cZero), "0 : NN8", "NN8 -0")
+  assert(overflows(fn () => cMax + cOne), "NN8 MAX + 1 raises")
+  assert(overflows(fn () => cZero - cOne), "NN8 0 - 1 raises")
+  assert(overflows(fn () => -cOne), "NN8 -1 raises")
+  assert(shown(dMax - dOne), "65534 : NN16", "NN16 MAX - 1")
+  assert(shown(dMax - dMax), "0 : NN16", "NN16 MAX - MAX")
+  assert(overflows(fn () => dMax + dOne), "NN16 MAX + 1 raises")
+  assert(overflows(fn () => dZero - dOne), "NN16 0 - 1 raises")
+  assert(overflows(fn () => -dOne), "NN16 -1 raises")
+
+  assert(shown(a11 DOT a11), "121 : ZZ8", "ZZ8 11 DOT 11")
+  assert(shown(a11 TIMES aMOne), "-11 : ZZ8", "ZZ8 11 TIMES -1")
+  assert(shown(a11 a11), "121 : ZZ8", "ZZ8 11 juxtaposed with 11")
+  assert(shown(aMin DOT aOne), "-128 : ZZ8", "ZZ8 MIN DOT 1")
+  assert(overflows(fn () => a12 DOT a11), "ZZ8 12 DOT 11 raises")
+  assert(overflows(fn () => aMin DOT aMOne), "ZZ8 MIN DOT -1 raises")
+  assert(shown(aMin DIV aTwo), "-64 : ZZ8", "ZZ8 MIN DIV 2")
+  assert(shown(aMax DIV aMOne), "-127 : ZZ8", "ZZ8 MAX DIV -1")
+  assert(overflows(fn () => aMin DIV aMOne), "ZZ8 MIN DIV -1 raises")
+  assert(shown(aMin REM a11), "-7 : ZZ8", "ZZ8 MIN REM 11")
+  assert(shown(aMin MOD a11), "4 : ZZ8", "ZZ8 MIN MOD 11")
+  assert(shown(aMax / aTwo), "127/2 : QQ", "ZZ8 MAX / 2")
+  assert(shown(b181 DOT b181), "32761 : ZZ16", "ZZ16 181 DOT 181")
+  assert(shown(bMin TIMES bOne), "-32768 : ZZ16", "ZZ16 MIN TIMES 1")
+  assert(overflows(fn () => b182 DOT b181), "ZZ16 182 DOT 181 raises")
+  assert(overflows(fn () => b182 b182), "ZZ16 182 juxtaposed with 182 raises")
+  assert(shown(bMin DIV bTwo), "-16384 : ZZ16", "ZZ16 MIN DIV 2")
+  assert(overflows(fn () => bMin DIV bMOne), "ZZ16 MIN DIV -1 raises")
+  assert(shown(bMax / bTwo), "32767/2 : QQ", "ZZ16 MAX / 2")
+  assert(shown(c15 DOT c16), "240 : NN8", "NN8 15 DOT 16")
+  assert(shown(c15 TIMES c15), "225 : NN8", "NN8 15 TIMES 15")
+  assert(shown(cMax cOne), "255 : NN8", "NN8 MAX juxtaposed with 1")
+  assert(overflows(fn () => c16 DOT c16), "NN8 16 DOT 16 raises")
+  assert(shown(cMax DIV cTwo), "127 : NN8", "NN8 MAX DIV 2")
+  assert(shown(cMax REM c16), "15 : NN8", "NN8 MAX REM 16")
+  assert(shown(cMax / cTwo), "255/2 : QQ", "NN8 MAX / 2")
+  assert(shown(d255 DOT d256), "65280 : NN16", "NN16 255 DOT 256")
+  assert(shown(dMax TIMES dOne), "65535 : NN16", "NN16 MAX TIMES 1")
+  assert(overflows(fn () => d256 DOT d256), "NN16 256 DOT 256 raises")
+  assert(overflows(fn () => dMax dMax), "NN16 MAX juxtaposed with MAX raises")
+  assert(shown(dMax DIV dTwo), "32767 : NN16", "NN16 MAX DIV 2")
+  assert(shown(dMax / d256), "65535/256 : QQ", "NN16 MAX / 256")
+
+  assert(aMin < aMax, "ZZ8 MIN < MAX")
+  assert(aMax > aMin, "ZZ8 MAX > MIN")
+  assert(aMin <= aMin, "ZZ8 MIN <= MIN")
+  assert(aMax >= aMOne, "ZZ8 MAX >= -1")
+  assert(NOT (aMax < aMin), "ZZ8 not MAX < MIN")
+  assert((aMin CMP aMax) = LessThan, "ZZ8 MIN CMP MAX")
+  assert(shown(aMin MAX aMax), "127 : ZZ8", "ZZ8 MIN MAX MAX")
+  assert(shown(aMin MIN aMax), "-128 : ZZ8", "ZZ8 MIN MIN MAX")
+  assert(aMin = aMin, "ZZ8 MIN = MIN")
+  assert(NOT (aMin = aMax), "ZZ8 MIN is not MAX")
+  assert(bMin < bMOne, "ZZ16 MIN < -1")
+  assert((bMax CMP bMin) = GreaterThan, "ZZ16 MAX CMP MIN")
+  assert(cMax > cOne, "NN8 255 > 1")
+  assert(NOT (cMax < cZero), "NN8 not 255 < 0")
+  assert(shown(cMax MIN cOne), "1 : NN8", "NN8 MAX MIN 1")
+  assert(dMax > dOne, "NN16 65535 > 1")
+  assert((dMax CMP dMax) = EqualTo, "NN16 MAX CMP MAX")
+  assert(shown(dMax MAX dOne), "65535 : NN16", "NN16 MAX MAX 1")
+
+  assert(shown(BITNOT aZero), "-1 : ZZ8", "ZZ8 BITNOT 0")
+  assert(shown(BITNOT cZero), "255 : NN8", "NN8 BITNOT 0")
+  assert(shown(BITNOT dMax), "0 : NN16", "NN16 BITNOT MAX")
+  assert(shown(aMOne BITAND a11), "11 : ZZ8", "ZZ8 -1 BITAND 11")
+  assert(shown(cMax BITXOR c15), "240 : NN8", "NN8 255 BITXOR 15")
+  assert(shown(aOne LSHIFT 7), "-128 : ZZ8", "ZZ8 1 LSHIFT 7 keeps the low 8 bits")
+  assert(shown(aMin RSHIFT 1), "-64 : ZZ8", "ZZ8 MIN RSHIFT 1 keeps the sign")
+  assert(shown(cOne LSHIFT 7), "128 : NN8", "NN8 1 LSHIFT 7")
+  assert(shown(cMax RSHIFT 4), "15 : NN8", "NN8 255 RSHIFT 4")
+  assert(shown(dOne LSHIFT 16), "0 : NN16", "NN16 1 LSHIFT 16")
+  assert(shown(bMOne LSHIFT 15), "-32768 : ZZ16", "ZZ16 -1 LSHIFT 15")
+  assert(shown(aOne LSHIFT cTwo), "4 : ZZ8", "ZZ8 1 LSHIFT the NN8 2")
+  assert(shown(zOne LSHIFT cTwo), "4 : ZZ32", "ZZ32 1 LSHIFT the NN8 2")
+  assert(shown(zTwo^cTwo), "4 : ZZ32", "ZZ32 2 to the NN8 2")
+  assert(shown(aTwo^6), "64 : ZZ8", "ZZ8 2^6")
+  assert(overflows(fn () => aTwo^7), "ZZ8 2^7 raises")
+  assert(shown(cTwo^7), "128 : NN8", "NN8 2^7")
+  assert(overflows(fn () => cTwo^8), "NN8 2^8 raises")
+  assert(shown(dTwo^bTwo), "4 : NN16", "NN16 2 to the ZZ16 2")
+  assert(shown(cMax GCD c15), "15 : NN8", "NN8 255 GCD 15")
+  assert(shown(c16 LCM c15), "240 : NN8", "NN8 16 LCM 15")
+  assert(overflows(fn () => cMax LCM cTwo), "NN8 255 LCM 2 raises")
+  assert(shown(c16 CHOOSE cTwo), "120 : NN8", "NN8 16 CHOOSE 2")
+  assert(overflows(fn () => aMin GCD aMin), "ZZ8 MIN GCD MIN raises")
+
+  aTo16: ZZ16 = aMin
+  aTo32: ZZ32 = aMin
+  aTo64: ZZ64 = aMin
+  aToZ: ZZ = aMin
+  aToQ: QQ = aMin
+  bTo32: ZZ32 = bMin
+  bTo64: ZZ64 = bMin
+  bToZ: ZZ = bMin
+  bToQ: QQ = bMin
+  cTo16: NN16 = cMax
+  cTo32: NN32 = cMax
+  cTo64: NN64 = cMax
+  cToZ16: ZZ16 = cMax
+  cToZ32: ZZ32 = cMax
+  cToZ64: ZZ64 = cMax
+  cToZ: ZZ = cMax
+  cToQ: QQ = cMax
+  dTo32: NN32 = dMax
+  dTo64: NN64 = dMax
+  dToZ32: ZZ32 = dMax
+  dToZ64: ZZ64 = dMax
+  dToZ: ZZ = dMax
+  dToQ: QQ = dMax
+  assert(shown(aTo16), "-128 : ZZ16", "ZZ8 into ZZ16")
+  assert(shown(aTo32), "-128 : ZZ32", "ZZ8 into ZZ32")
+  assert(shown(aTo64), "-128 : ZZ64", "ZZ8 into ZZ64")
+  assert(shown(aToZ), "-128 : ZZ", "ZZ8 into ZZ")
+  assert(shown(aToQ), "-128 : QQ", "ZZ8 into QQ")
+  assert(shown(bTo32), "-32768 : ZZ32", "ZZ16 into ZZ32")
+  assert(shown(bTo64), "-32768 : ZZ64", "ZZ16 into ZZ64")
+  assert(shown(bToZ), "-32768 : ZZ", "ZZ16 into ZZ")
+  assert(shown(bToQ), "-32768 : QQ", "ZZ16 into QQ")
+  assert(shown(cTo16), "255 : NN16", "NN8 into NN16")
+  assert(shown(cTo32), "255 : NN32", "NN8 into NN32")
+  assert(shown(cTo64), "255 : NN64", "NN8 into NN64")
+  assert(shown(cToZ16), "255 : ZZ16", "NN8 into ZZ16")
+  assert(shown(cToZ32), "255 : ZZ32", "NN8 into ZZ32")
+  assert(shown(cToZ64), "255 : ZZ64", "NN8 into ZZ64")
+  assert(shown(cToZ), "255 : ZZ", "NN8 into ZZ")
+  assert(shown(cToQ), "255 : QQ", "NN8 into QQ")
+  assert(shown(dTo32), "65535 : NN32", "NN16 into NN32")
+  assert(shown(dTo64), "65535 : NN64", "NN16 into NN64")
+  assert(shown(dToZ32), "65535 : ZZ32", "NN16 into ZZ32")
+  assert(shown(dToZ64), "65535 : ZZ64", "NN16 into ZZ64")
+  assert(shown(dToZ), "65535 : ZZ", "NN16 into ZZ")
+  assert(shown(dToQ), "65535 : QQ", "NN16 into QQ")
+
+  assert(shown(aMin + cMax), "127 : ZZ16", "ZZ8 + NN8 runs at ZZ16")
+  assert(shown(cMax + dOne), "256 : NN16", "NN8 + NN16 runs at NN16")
+  assert(shown(bMin + dMax), "32767 : ZZ32", "ZZ16 + NN16 runs at ZZ32")
+  assert(shown(aMin + dMax), "65407 : ZZ32", "ZZ8 + NN16 runs at ZZ32")
+  assert(shown(aTo32 + cMax), "127 : ZZ32", "ZZ32 + NN8 runs at ZZ32")
+
+  assert(aMin = aTo16, "the ZZ8 -128 = the ZZ16 -128")
+  assert(aTo16 = aMin, "the ZZ16 -128 = the ZZ8 -128")
+  assert(aMin = aTo32, "the ZZ8 -128 = the ZZ32 -128")
+  assert(aTo32 = aMin, "the ZZ32 -128 = the ZZ8 -128")
+  assert(aTo64 = aMin, "the ZZ64 -128 = the ZZ8 -128")
+  assert(aToZ = aMin, "the ZZ -128 = the ZZ8 -128")
+  assert(aMin = aToQ, "the ZZ8 -128 = the QQ -128")
+  assert(bMin = bTo64, "the ZZ16 MIN = the ZZ64 MIN")
+  assert(bToQ = bMin, "the QQ -32768 = the ZZ16 MIN")
+  assert(cMax = cTo16, "the NN8 255 = the NN16 255")
+  assert(cTo16 = cMax, "the NN16 255 = the NN8 255")
+  assert(cMax = cToZ16, "the NN8 255 = the ZZ16 255")
+  assert(cToZ16 = cMax, "the ZZ16 255 = the NN8 255")
+  assert(cTo32 = cMax, "the NN32 255 = the NN8 255")
+  assert(cTo64 = cMax, "the NN64 255 = the NN8 255")
+  assert(dMax = dToZ32, "the NN16 MAX = the ZZ32 65535")
+  assert(dToZ32 = dMax, "the ZZ32 65535 = the NN16 MAX")
+  assert(dTo32 = dMax, "the NN32 65535 = the NN16 MAX")
+  assert(dToQ = dMax, "the QQ 65535 = the NN16 MAX")
+  assert(cMax = 255, "the NN8 255 = the numeral 255")
+  assert(NOT (aOne = cOne), "a ZZ8 and an NN8 are not =, neither coercing into the other")
+
+  assert(shown(SUM[\ZZ8\][j <- 0#0] aTwo), "0 : ZZ8", "an empty SUM at ZZ8")
+  assert(shown(PROD[\NN16\][j <- 0#0] dTwo), "1 : NN16", "an empty PROD at NN16")
+
+  assert(dMax.asRR64 = 65535.0, "NN16 MAX asRR64")
+  assert(aMin.asRR64 = -128.0, "ZZ8 MIN asRR64")
+  println "PASS"
+end
+
+end

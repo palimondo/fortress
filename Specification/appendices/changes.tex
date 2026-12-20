@@ -1643,7 +1643,7 @@ traits that extend a trait with such a clause
 \nolinkurl{Papers/Welterweight/fig-wellformeddecls.tick}, lines 38--62).
 The draft note restated the rule of the compiled type checker of 2009,
 under which \library\ could not close their marker of the integer types as
-the team meant to: \TYP{AnyIntegral} lists the five integer types, and the
+the team meant to: \TYP{AnyIntegral} lists the nine integer types, and the
 parameterized trait \EXP{\TYP{Integral}\llbracket{}I\rrbracket}, which each
 of them extends at itself, stands between them unlisted, as the team's
 comment on the declaration records (``not yet: comprises
@@ -1651,7 +1651,7 @@ comment on the declaration records (``not yet: comprises
 \EXP{\llbracket{}I\rrbracket}'', \nolinkurl{Library/FortressLibrary.fsi},
 the comment after the declaration of \TYP{AnyIntegral}).
 \TYP{Integral} has a static parameter that \TYP{AnyIntegral} does not have,
-so it can be listed only at particular static arguments, and every value of it is a value of one of the five.
+so it can be listed only at particular static arguments, and every value of it is a value of one of the nine.
 The full reasoning is in
 \nolinkurl{explorations/compile-ladder/rung-spec-comprises/decision-record.md}
 in the revival's repository.

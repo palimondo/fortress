@@ -29,7 +29,7 @@ import com.sun.fortress.useful.Useful
  * A coercion of a folded constant into a library number type, a negative
  * constant among them, folds into the constant typed at that type, which
  * the code generator converts from its exact value (P-173): an integer in the
- * range of ZZ32, ZZ64, NN32 or NN64, any integer into ZZ, and any constant
+ * range of ZZ32, ZZ64, NN32, NN64, ZZ8, ZZ16, NN8 or NN16, any integer into ZZ, and any constant
  * into RR64 or RR32, rounded once. A numeral as written keeps its call of
  * the type's own numeral coercion, which the code generator folds from the
  * coercion's body (NumeralCoercionFold); only a numeral as written reaches a
@@ -39,7 +39,11 @@ object CoercionDesugarer {
   private val ranges = Map("ZZ32" -> (BigInt(Int.MinValue), BigInt(Int.MaxValue)),
                            "ZZ64" -> (BigInt(Long.MinValue), BigInt(Long.MaxValue)),
                            "NN32" -> (BigInt(0), BigInt(4294967295L)),
-                           "NN64" -> (BigInt(0), (BigInt(1) << 64) - 1))
+                           "NN64" -> (BigInt(0), (BigInt(1) << 64) - 1),
+                           "ZZ8" -> (BigInt(-128), BigInt(127)),
+                           "ZZ16" -> (BigInt(-32768), BigInt(32767)),
+                           "NN8" -> (BigInt(0), BigInt(255)),
+                           "NN16" -> (BigInt(0), BigInt(65535)))
   private val libraries = Set("CompilerBuiltin", "FortressBuiltin", "FortressLibrary")
   def foldsTo(e: Expr, t: Type): Boolean = t match {
     case tt: TraitType if tt.getArgs.isEmpty && tt.getName.getApiName.isSome &&

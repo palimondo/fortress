@@ -14,6 +14,14 @@ run(): () = do
     q: ℚ = 1/3
     r: ℝ32 = 1.5
     s: ℝ64 = 2.25
+    f8: ℤ8 = -128
+    f16: ℤ16 = -32768
+    g8: ℕ8 = 255
+    g16: ℕ16 = 65535
+    h8: ZZ8 = -64
+    h16: ZZ16 = -16384
+    k8: NN8 = 127
+    k16: NN16 = 32767
     a2: ZZ32 = a + a
     b2: ZZ64 = b + b
     c2: ZZ = c + c
@@ -22,6 +30,10 @@ run(): () = do
     q2: QQ = q + q
     r2: RR32 = r + r
     s2: RR64 = s s
+    f82: ZZ8 = f8 DIV 2
+    f162: ZZ16 = f16 DIV 2
+    g82: NN8 = g8 DIV 2
+    g162: NN16 = g16 DIV 2
     assert(a2 = 42, "ℤ32 is ZZ32")
     assert(b2 = 6000000000, "ℤ64 is ZZ64")
     assert(c2 = 24691357802469135780, "ℤ is ZZ")
@@ -32,6 +44,10 @@ run(): () = do
     assert(r2 = 3.0, "ℝ32 is RR32")
     assert(s2 = 5.0625, "ℝ64 is RR64")
     assert(widened(a) = 21, "ℤ32 to ℤ64 by widen")
+    assert(f82 = h8, "ℤ8 is ZZ8")
+    assert(f162 = h16, "ℤ16 is ZZ16")
+    assert(g82 = k8, "ℕ8 is NN8")
+    assert(g162 = k16, "ℕ16 is NN16")
     println("ℤ32 " a2)
     println("ℤ64 " b2)
     println("ℤ " c2)
@@ -40,6 +56,10 @@ run(): () = do
     println("ℚ " q2)
     println("ℝ32 " r2)
     println("ℝ64 " s2)
+    println("ℤ8 " f82)
+    println("ℤ16 " f162)
+    println("ℕ8 " g82)
+    println("ℕ16 " g162)
 end
 
 end

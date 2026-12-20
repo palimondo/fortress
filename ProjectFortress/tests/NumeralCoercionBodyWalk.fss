@@ -1,4 +1,4 @@
-(* A numeral coercion's four numbers, used as values in its body, convert where they stand, with no getter: v at a ZZ32 or an RR64 parameter, also in a do block and in the branches of an if and a case, n at a ZZ32 parameter, and v where nothing fixes a type an exact ZZ (literals.tex, section "Literals"). *)
+(* A numeral coercion's four numbers, used as values in its body, convert where they stand, with no getter: v at a ZZ32, an RR64, an NN8 or a ZZ16 parameter, also in a do block and in the branches of an if and a case, n at a ZZ32 parameter, and v where nothing fixes a type an exact ZZ (literals.tex, section "Literals"). *)
 component NumeralCoercionBodyWalk
 export Executable
 
@@ -32,6 +32,14 @@ value object Wide64(w: ZZ64)
     end
 end
 
+value object Octet(b: NN8)
+    coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) = Octet(v)
+end
+
+value object Half(h: ZZ16)
+    coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) = Half(v)
+end
+
 value object Big(z: ZZ)
     coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) = do
         w = v
@@ -58,6 +66,10 @@ run(): () = do
     assert(c5.w, 42, "v converts in an if's branch beside a ZZ32 variable, which coerces, at Wide64's parameter")
     c6: Wide64 = 500
     assert(c6.w, 5, "the ZZ32 variable in the if's other branch coerces at Wide64's parameter")
+    o: Octet = 255
+    assert(o.b = 255, "v converts into NN8 at Octet's parameter")
+    h: Half = 32767
+    assert(h.h = 32767, "v converts into ZZ16 at Half's parameter")
     g: Big = 123456789012345678901234567890
     assert(g.z, 123456789012345678901234567890, "v, bound where nothing fixes a type, is an exact ZZ")
     println("PASS")
