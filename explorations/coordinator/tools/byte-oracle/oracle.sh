@@ -14,48 +14,86 @@
 #   - the one library's fourteen components, by FORTRESS_LIBRARY=one junit OneLibraryComponents.test;
 #   - explorations/cc64-stress's CC64Mandelbrot and CC64MandelbrotStored, compiled on the one library and run;
 #   - microGPT's three quick checks (C4's MicroGptFlatQuick, the APL program's MicroGptAplQuick, C5's MicroGptQuick),
-#     laid out as ../mg-compiled.sh lays them out, compiled on the one library and run.
-# The five programs run at FORTRESS_THREADS=1. Their runs save every class that the class loader stamps
-# (-Dfortress.bytecodes.expanded.directory, one expanded.jar each), and the native wrappers' classes are kept too.
-# So the comparison covers the classes that the code generator writes and those that the loader stamps for these
-# five programs. It covers nothing of walk, no refusal or message of the checker, the run time's own Java classes,
-# and no program outside the five.
+#     laid out as ../mg-compiled.sh lays them out, compiled on the one library and run;
+#   - the gate's atomic programs: the ones that the gate's atomic runs compile, read from the batch script's
+#     ATOMIC_COMPILER (compiler_tests/) and ATOMIC_OTHER (other_compiler_tests/), ../../climb-batch-workflow.js, in
+#     the gate's order; copied into one folder, compiled there on the compiler's prelude, as the gate compiles them,
+#     one after another into one caches folder that starts as a copy of the side's prelude caches, then each run
+#     once. Each compile has 300 s and each run 120 s, the gate's limits. A program that is not in both trees is
+#     named and left out on both sides. These alone emit an access of a cell through the transaction route and a
+#     cell in a task's class (FACTS.md, F-570), which the libraries and the five programs above do not.
+# Every program runs at FORTRESS_THREADS=1, as the oracle's runs always have (F-354: two runs of one program stamp
+# the same classes), the atomic programs too, though the gate runs them at four. The runs save every class that the
+# class loader stamps (-Dfortress.bytecodes.expanded.directory, one expanded.jar each, where the run stamped any), and
+# the native wrappers' classes are kept too. So the comparison covers the classes that the code generator writes and
+# those that the loader stamps for these programs. It covers nothing of walk, no refusal or message of the checker,
+# the run time's own Java classes, and no program outside the set.
+#
+# The negative control, in place: after the comparison, jarcmp.py runs again with --flip for one jar of each earlier
+# part of the set (the prelude's CompilerBuiltin, the one library's FortressLibrary, CC64MandelbrotStored's and
+# MicroGptQuick's stamped classes) and for each atomic program's jar and stamped classes: each is read on the head
+# side with one bit flipped, nothing on disk changing, and must then differ. It shows that those jars are compared,
+# at the same path on both sides. For a change that a part of the set alone emits, also show that the oracle sees
+# the change itself: a one-line change of the emitter in a scratch copy of the tree, built, then this script against
+# it, must print DIFFER for the jars that hold it. At 8d7128af67, the line
+#     if (route == CellRoute.TRANSACTION) mv.visitInsn(Opcodes.NOP);
+# put before the transaction route's getCurrentTransaction in VarCodeGen.emitCellAccess gave "jars differing 5", the
+# jars of AtomicOwnWriteNestedCompiled, AtomicThrowRevertsCompiled, AtomicTopLevelObjectVar, NestedAtomicAbortCompiled
+# and nestedTransactions0, and no other jar of the 339.
 #
 # Needs: both trees built; the base build as worktrees.md of the fortress-repo skill describes it; both trees holding
-# the five programs' sources. <work-dir> is outside the base build: put it in your tree's tmp/. The script deletes
-# <work-dir>/base and <work-dir>/head first, and nothing else.
+# the programs' sources. <work-dir> is outside the base build: put it in your tree's tmp/. The script deletes
+# <work-dir>/base and <work-dir>/head first, and nothing else. Nothing that it runs leaves a file in either tree: the
+# parser's logs beside a library source that it parses are deleted again (../old-fortress.sh's header).
 #
-# Time: the two sides run one after the other. In its one measured run, each side's one-library step took 210 s and
-# 244 s; the whole run was not timed. Expect about 15 to 30 minutes in all (an estimate), more under load. Run it in
-# the background.
+# Time: the two sides run one after the other. In its first measured run, each side's one-library step took 210 s and
+# 244 s; the whole run was not timed. With the atomic programs, a run of 2026-12-20 on this 4-CPU machine, beside
+# another agent's oracle and suite, took 31.5 minutes: each side's one-library step 454 s and 518 s, its atomic
+# programs 108 s and 109 s. Expect about 15 to 35 minutes in all, more under load. Run it in the background.
 #
-# Output: one line for each step, "<side> <step> exit=<code> <seconds>s", and each run's PASS count; the step's
-# output is in <work-dir>/<side>/log-<step>.txt. Then jarcmp.py's lines: for each jar, "same <jar>: ..." or
-# "DIFFER <jar>: N entries (M classes), D differ, O in one only", with up to 20 "differs: <class>" and
-# "in one only: <entry>" lines under it; a jar on one side only is "ONLY-IN-A" (base) or "ONLY-IN-B" (head).
-# Last, "TOTAL jars ..., jars differing N".
+# Output: one line for each step, "<side> <step> exit=<code> <seconds>s", each run's PASS count, and for the atomic
+# programs "<side> atomic runs PASS without FAIL: <n> of <m>"; the step's output is in <work-dir>/<side>/log-<step>.txt.
+# Then jarcmp.py's lines: for each jar, "same <jar>: ..." or "DIFFER <jar>: N entries (M classes), D differ, O in one
+# only", with up to 20 "differs: <class>" and "in one only: <entry>" lines under it; a jar on one side only is
+# "ONLY-IN-A" (base) or "ONLY-IN-B" (head). Then "TOTAL jars ..., jars differing N". Last, the negative control's
+# "FLIPS n, caught m", with a line for each flip not caught; its whole output is <work-dir>/negative-control.txt.
 #
-# Exit: 0 if every step exited 0 and no class differs; 1 if a class differs; 2 for wrong arguments, a tree that is
-# not built, or a step that failed on either side (then read its log: a failed step writes no jar to compare).
+# Exit: 0 if every step exited 0, no class differs and every flip was caught; 1 if a class differs; 2 for wrong
+# arguments, a tree that is not built, the atomic programs not read from the batch script, a step that failed on
+# either side (then read its log: a failed step writes no jar to compare), or a flip not caught.
 # With -n, it checks the arguments, prints what each side would run, and exits 0 without compiling.
 #
-# negctl.py SRC_JAR DST_JAR beside it flips one bit in a copy of a jar, to show that jarcmp.py catches a difference.
+# negctl.py SRC_JAR DST_JAR beside it flips one bit in a copy of a jar, as --flip does in place.
 set -u
 USAGE='usage: oracle.sh [-n] <base-build> <tree> <work-dir>'
 DRY=0; [ "${1:-}" = -n ] && { DRY=1; shift; }
 [ $# -eq 3 ] || { echo "$USAGE" >&2; exit 2; }
 TOOLS=$(cd "$(dirname "$0")" && pwd)
 OLD=$TOOLS/../old-fortress.sh
+WF=$TOOLS/../../climb-batch-workflow.js
 built () { [ -x "$1/bin/fortress" ] && [ -e "$1/ProjectFortress/build/com/sun/fortress/Shell.class" ]; }
 BASEB=$(realpath -e "$1" 2>/dev/null) && built "$BASEB" || { echo "oracle: $1 is not a built tree" >&2; exit 2; }
 HEAD=$(realpath -e "$2" 2>/dev/null) && built "$HEAD" || { echo "oracle: $2 is not a built tree" >&2; exit 2; }
 W=$(realpath -m "$3")
 case "$W/" in "$BASEB"/*) echo "oracle: $W is inside the base build $BASEB" >&2; exit 2 ;; esac
 [ "$BASEB" != "$HEAD" ] || { echo "oracle: the base build and the tree are one folder" >&2; exit 2; }
+
+# The gate's atomic programs, "folder/name" under ProjectFortress/, in the gate's order: those in both trees.
+atomic_names () { sed -n "s/^const $1 = '\([A-Za-z0-9_ ]*\)'\$/\1/p" "$WF" 2>/dev/null; }
+AC=$(atomic_names ATOMIC_COMPILER) AO=$(atomic_names ATOMIC_OTHER)
+[ -n "$AC" ] && [ -n "$AO" ] || { echo "oracle: ATOMIC_COMPILER and ATOMIC_OTHER not read from $WF" >&2; exit 2; }
+ATOMIC=()
+for p in $AC $AO; do
+  case " $AC " in *" $p "*) d=compiler_tests ;; *) d=other_compiler_tests ;; esac
+  if [ -f "$BASEB/ProjectFortress/$d/$p.fss" ] && [ -f "$HEAD/ProjectFortress/$d/$p.fss" ]; then ATOMIC+=("$d/$p")
+  else echo "oracle: atomic program $d/$p.fss is not in both trees: left out"; fi
+done
+
 if [ $DRY = 1 ]; then
   echo "base: sources and FORTRESS_HOME $BASEB, through $OLD; caches under $W/base/"
   echo "head: sources and FORTRESS_HOME $HEAD, through $HEAD/bin/fortress; caches under $W/head/"
-  echo "then: python3 -I $TOOLS/jarcmp.py $W/base $W/head"
+  echo "atomic programs (${#ATOMIC[@]}): ${ATOMIC[*]}"
+  echo "then: python3 -I $TOOLS/jarcmp.py $W/base $W/head, and again with --flip for the negative control"
   exit 0
 fi
 export JAVA_HOME=/usr/lib/jvm/java-25-openjdk-amd64 PATH=/usr/lib/jvm/java-25-openjdk-amd64/bin:$PATH
@@ -63,13 +101,17 @@ unset JAVA_TOOL_OPTIONS FORTRESS_LIBRARY FORTRESS_CACHES FORTRESS_SOURCE_PATH FO
 export FORTRESS_THREADS=1
 FAILED=0
 
-fx () {   # fx <caches> <fortress args...>: the side's own tree, its FORTRESS_HOME and the caches named
-  local c=$1; shift
-  if [ "$SIDE" = base ]; then "$OLD" "$H" "$c" "$@"
-  else FORTRESS_HOME="$H" FORTRESS_CACHES="$c" "$H/bin/fortress" "$@"; fi
+fx () {   # fx <caches> <fortress args...>: the side's own tree, its FORTRESS_HOME and the caches named; under timeout $TO where set
+  local c=$1 t=(); shift
+  [ -n "${TO:-}" ] && t=(timeout -k 5 "$TO")
+  if [ "$SIDE" = base ]; then "${t[@]}" "$OLD" "$H" "$c" "$@"
+  else FORTRESS_HOME="$H" FORTRESS_CACHES="$c" "${t[@]}" "$H/bin/fortress" "$@"; fi
 }
-onefx () {   # onefx <caches> <args...>: fx with FORTRESS_LIBRARY=one, JAVA_FLAGS=$XF and TMPDIR=$XT where set
-  ( export FORTRESS_LIBRARY=one; [ -n "${XF:-}" ] && export JAVA_FLAGS="$XF"; [ -n "${XT:-}" ] && export TMPDIR="$XT"; fx "$@" )
+xfx () {   # xfx <caches> <args...>: fx with JAVA_FLAGS=$XF and TMPDIR=$XT where set
+  ( [ -n "${XF:-}" ] && export JAVA_FLAGS="$XF"; [ -n "${XT:-}" ] && export TMPDIR="$XT"; fx "$@" )
+}
+onefx () {   # onefx <caches> <args...>: xfx with FORTRESS_LIBRARY=one
+  ( export FORTRESS_LIBRARY=one; xfx "$@" )
 }
 step () {
   local n=$1; shift; local t0=$(date +%s)
@@ -97,6 +139,20 @@ qc () {   # qc <program> <layout> [components to compile first...]: one quick ch
   XT=$R/tmp XF="-Xmx4g -Xss64m -Djava.io.tmpdir=$R/tmp -Dfortress.bytecodes.expanded.directory=$Q/exp/$t -Xlog:verification=info:file=$Q/verif/$t.verif" step qc-$t-run onefx "$C" run $t
   rm -rf "$R/tmp"/fortress*rats 2>/dev/null
   grep -c -- '-- ALL PASS' "$Q/log-qc-$t-run.txt" | sed "s/^/$SIDE qc-$t ALL PASS lines: /"
+}
+atomic () {   # the gate's atomic programs: copied, compiled on the prelude into one caches folder in order, each run once
+  local A=$Q/atomic p n=0 ok=0
+  mkdir -p "$A/src"; cp -a "$Q/prelude" "$A/caches"
+  for p in "${ATOMIC[@]}"; do cp "$H/ProjectFortress/$p.fss" "$A/src/"; done
+  cd "$A/src"
+  for p in "${ATOMIC[@]##*/}"; do TO=300 step atomic-compile-$p fx "$A/caches" compile $p.fss; done
+  for p in "${ATOMIC[@]##*/}"; do
+    mkdir -p "$Q/exp/$p"
+    TO=120 XF="$BASEFLAGS -Dfortress.bytecodes.expanded.directory=$Q/exp/$p -Xlog:verification=info:file=$Q/verif/$p.verif" step atomic-run-$p xfx "$A/caches" run $p
+    n=$((n+1))
+    grep -q PASS "$Q/log-atomic-run-$p.txt" && ! grep -q FAIL "$Q/log-atomic-run-$p.txt" && ok=$((ok+1))
+  done
+  echo "$SIDE atomic runs PASS without FAIL: $ok of $n"
 }
 side () {   # side <base|head> <tree>
   SIDE=$1 H=$2 Q=$W/$1
@@ -128,6 +184,8 @@ side () {   # side <base|head> <tree>
   qc MicroGptFlatQuick c4
   qc MicroGptAplQuick apl
   qc MicroGptQuick c5 ArrayAlgebra MicroGptData MicroGpt
+  # the gate's atomic programs
+  atomic
   echo "$SIDE verif Fail over lines: $(cat "$Q"/verif/*.verif 2>/dev/null | grep -c 'Fail over')"
   echo "$SIDE VerifyError lines: $(cat "$Q"/log-*.txt | grep -c VerifyError)"
   echo "$SIDE done"
@@ -139,4 +197,15 @@ side head "$HEAD"
 cd "$W"
 python3 -I "$TOOLS/jarcmp.py" base head; CMP=$?
 if [ $FAILED -gt 0 ]; then echo "oracle: $FAILED steps failed; read their logs under $W"; exit 2; fi
+# The negative control, in place: one jar of each earlier part of the set, and every atomic program's jars.
+FLIPS=(prelude/bytecode_cache/fortress.CompilerBuiltin.jar one/bytecode_cache/fortress.FortressLibrary.jar
+       exp/CC64MandelbrotStored/expanded.jar exp/MicroGptQuick/expanded.jar)
+for p in "${ATOMIC[@]##*/}"; do
+  FLIPS+=(atomic/caches/bytecode_cache/$p.jar)
+  [ -f "head/exp/$p/expanded.jar" ] && FLIPS+=(exp/$p/expanded.jar)
+done
+FA=(); for f in "${FLIPS[@]}"; do FA+=(--flip "$f"); done
+python3 -I "$TOOLS/jarcmp.py" "${FA[@]}" base head > negative-control.txt; NEG=$?
+grep '^FLIP' negative-control.txt | grep -v '^FLIP caught '
+if [ $NEG = 2 ]; then echo "oracle: the negative control missed a flip; read $W/negative-control.txt"; exit 2; fi
 exit $CMP
