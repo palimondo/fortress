@@ -1,4 +1,4 @@
-# A varargs function's expansion at three arguments beside an overlapping function of three parameters, with no declaration at their meet, is refused.
+# A varargs function's expansion at three arguments beside an overlapping function of three parameters, or beside another varargs function's expansion there, with no declaration at their meet, is refused.
 tests=XXXVarargsExpansionMeet
 compile
-compile_err_contains=Invalid overloading of f in component XXXVarargsExpansionMeet
+compile_err_matches=(?s)(?=.*Invalid overloading of f in component XXXVarargsExpansionMeet)(?=.*Invalid overloading of g in component XXXVarargsExpansionMeet).*

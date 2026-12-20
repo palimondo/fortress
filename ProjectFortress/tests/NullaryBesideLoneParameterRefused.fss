@@ -1,0 +1,28 @@
+component NullaryBesideLoneParameterRefused
+export Executable
+
+(* A dotted method of no parameters beside one whose lone parameter can be the empty tuple, over a type parameter, at the instance () or of type (), is one domain of length zero there, so each pair is refused, walk at the instance Q[\()\] that a top-level variable makes (basic/overloading.tex, section "Applicability to Dotted Method Calls"; advanced/overloading.tex, sections "Declarations with Static Parameters" and "Meet Rule"). *)
+
+object Q[\T\]
+  m(x: T): String = "m(x: T)"
+  m(): String = "m()"
+end
+
+trait Wide[\I\]
+  n(x: I): ZZ32 = 1
+end
+trait Nullary
+  n(): String = "Nullary"
+end
+object Both() extends { Wide[\()\], Nullary } end
+
+object R
+  p(x: ()): String = "p(x: ())"
+  p(): String = "p()"
+end
+
+q = Q[\()\]
+
+run(): () = println("refused at load")
+
+end

@@ -23261,3 +23261,9 @@ rewritten
 rewritten
 
 | 363 | **`asDebugString` of an object with no `asString` of its own differs between the paths**: walk prints `a Box: Box`, the compiled path `Box` | NEGATIVE-VERIFIED | implementation gap (prelude) | silent | none | climb batch 3 rung S | Walk's `asDebugString` is article + `ilkName` + `": "` + `asString` (`ProjectFortress/LibraryBuiltin/FortressBuiltin.fss:42-47`); the compiled `Object`'s is `self.asString` (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:357`), the article body commented out, lacking a compiled `ilkName`. `ProjectFortress/not_working_library_tests/Comparison1.fss:33-36` asserts `U.asDebugString = "Unordered"`, which the article form changes. POSITIONS, "What an object with no `asString` prints": the debug marker lives in `asDebugString`. probe and The team's `one_library_tests/ComparisonTest1.fss:33-36` asserts the prelude's form; the one library's: `a Unordered: Unordered`. full text: history, R-363 |
+
+### Row 1514
+
+rewritten
+
+| 1514 | walk refuses a valid overload set whose meet only a varargs declaration's expansion declares: `f(a: ZZ32, b: Any)`, `f(a: Any, b: ZZ32)` and `f(x: ZZ32...)`, '(first) a is less specific than (second) a' | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/overloading.tex`, "Applicability for Functionals with Varargs and Keyword Parameters" | explorations/compile-ladder/fix-deterministic-compile/probes/VarargsMeetOnly.fss | the dispatch edge-suite design | siblings: 1504. Valid overloadings with varargs are judged on the expansion (`advanced/overloading.tex`, "Principles of Overloading"); at two arguments it is `f(ZZ32, ZZ32)`, the meet of the other two. At d90e35fd11. The compiled checker refuses the set too, R-1504. |
