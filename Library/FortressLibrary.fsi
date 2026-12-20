@@ -893,6 +893,24 @@ type ℚ = QQ
 type ℝ32 = RR32
 type ℝ64 = RR64
 
+(** The least and the greatest value of each fixed-width integer type. **)
+ZZ8_MIN: ZZ8
+ZZ8_MAX: ZZ8
+ZZ16_MIN: ZZ16
+ZZ16_MAX: ZZ16
+ZZ32_MIN: ZZ32
+ZZ32_MAX: ZZ32
+ZZ64_MIN: ZZ64
+ZZ64_MAX: ZZ64
+NN8_MIN: NN8
+NN8_MAX: NN8
+NN16_MIN: NN16
+NN16_MAX: NN16
+NN32_MIN: NN32
+NN32_MAX: NN32
+NN64_MIN: NN64
+NN64_MAX: NN64
+
 (************************************************************
 * \subsection*{Generator support}
 ************************************************************

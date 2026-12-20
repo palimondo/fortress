@@ -1456,6 +1456,24 @@ type ℚ = QQ
 type ℝ32 = RR32
 type ℝ64 = RR64
 
+(** The least and the greatest value of each fixed-width integer type. **)
+ZZ8_MIN: ZZ8 = -7F_16 - 1
+ZZ8_MAX: ZZ8 = 7F_16
+ZZ16_MIN: ZZ16 = -7FFF_16 - 1
+ZZ16_MAX: ZZ16 = 7FFF_16
+ZZ32_MIN: ZZ32 = -7FFF'FFFF_16 - 1
+ZZ32_MAX: ZZ32 = 7FFF'FFFF_16
+ZZ64_MIN: ZZ64 = -7FFF'FFFF'FFFF'FFFF_16 - 1
+ZZ64_MAX: ZZ64 = 7FFF'FFFF'FFFF'FFFF_16
+NN8_MIN: NN8 = 00_16
+NN8_MAX: NN8 = FF_16
+NN16_MIN: NN16 = 0000_16
+NN16_MAX: NN16 = FFFF_16
+NN32_MIN: NN32 = 0000'0000_16
+NN32_MAX: NN32 = FFFF'FFFF_16
+NN64_MIN: NN64 = 0000'0000'0000'0000_16
+NN64_MAX: NN64 = FFFF'FFFF'FFFF'FFFF_16
+
 (************************************************************
 * Generator support
 ************************************************************)
