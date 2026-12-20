@@ -909,7 +909,9 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
      * parameters is read at the generic's instance at the tuple of the
      * other's parameter types, where one holds them, its parameter's type
      * being a type parameter that a tuple type may instantiate; where none
-     * does, the two domains do not meet.
+     * does, the two domains do not meet.  Two top-level functions without
+     * static parameters of different numbers of parameters are read across
+     * their lengths (acrossLengths).
      * The reading names the rule that refuses the pair, or says that the
      * pair is not read on its declared domains.
      */
@@ -920,6 +922,10 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
         if (o1 instanceof Overload.MethodOverload && o2 instanceof Overload.MethodOverload
             || DottedMethodApplication.isSymbolicInstance(f1) && DottedMethodApplication.isSymbolicInstance(f2)) {
             return methodPairValid(o1, o2, all);
+        }
+        if (topLevelFunction(o1) && topLevelFunction(o2) && !(f1 instanceof GenericFunctionOrMethod)
+            && !(f2 instanceof GenericFunctionOrMethod) && o1.getParams().size() != o2.getParams().size()) {
+            return acrossLengths(f1, f2, false);
         }
         if (ownGeneric(f1) && traitMethod(f2)) return traitMethodPairValid(o1, o2, all, false);
         if (ownGeneric(f2) && traitMethod(f1)) return traitMethodPairValid(o2, o1, all, true);
@@ -1343,8 +1349,8 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
      * neither lies inside the other, valid where a third declaration below
      * both holds their overlap (genericMeetCovered, methodOverlapCovered),
      * and otherwise refused (the Meet Rule).  A generic method beside one
-     * without static parameters, and a pair with a varargs parameter, are
-     * not read.
+     * without static parameters, a pair of different numbers of parameters,
+     * and a pair with a varargs parameter, are not read.
      */
     static private DomainReading methodPairValid(Overload o1, Overload o2, Collection<Overload> all) {
         SingleFcn f = o1.getFn();
@@ -1354,12 +1360,10 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
         if (hasRest(d1) || hasRest(d2) || d1.size() != d2.size()) return DomainReading.NOT_READ;
         boolean generic = DottedMethodApplication.isSymbolicInstance(f);
         if (generic != DottedMethodApplication.isSymbolicInstance(g)) return DomainReading.NOT_READ;
-        if (!generic && (f instanceof GenericFunctionOrMethod || g instanceof GenericFunctionOrMethod)) {
-            return DomainReading.NOT_READ;
-        }
+        if (!generic && !(plainDottedMethod(f) && plainDottedMethod(g))) return DomainReading.NOT_READ;
         try {
-            FType r1 = ((MethodClosure) f).getDefiner();
-            FType r2 = ((MethodClosure) g).getDefiner();
+            FType r1 = Overload.MethodOverload.receiver((MethodClosure) f);
+            FType r2 = Overload.MethodOverload.receiver((MethodClosure) g);
             SingleFcn gHolding = r1.subtypeOf(r2) ? methodHolding(g, d2, d1) : null;
             SingleFcn fHolding = r2.subtypeOf(r1) ? methodHolding(f, d1, d2) : null;
             if (gHolding != null && fHolding != null) return DomainReading.NO_DUPLICATES;
@@ -1379,6 +1383,128 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
         catch (FortressException ex) {
             return DomainReading.NOT_READ;
         }
+    }
+
+    /**
+     * Two declarations without static parameters f and g, neither with a
+     * varargs parameter, one of one parameter and the other of more, read as
+     * a call reads them (atCall), with their receivers where receivers: the
+     * one parameter takes a call's arguments as one tuple, so the other's
+     * declared domain lies inside its own where the tuple of the other's
+     * parameter types lies below its parameter type, and the Return Type
+     * Rule then reads the pair.  Where neither lies inside the other, two
+     * dotted methods meet where the one parameter's type may hold a tuple
+     * (mayHoldTuples), as Any or a static parameter bounded by Any read over
+     * every instance does, and the pair is refused by the Meet Rule; any
+     * other such pair is not read.
+     */
+    static private DomainReading acrossLengths(SingleFcn f, SingleFcn g, boolean receivers) {
+        List<FType> d1 = f.getNormalizedDomain();
+        List<FType> d2 = g.getNormalizedDomain();
+        if (hasRest(d1) || hasRest(d2) || d1.size() == d2.size() || Math.min(d1.size(), d2.size()) != 1) {
+            return DomainReading.NOT_READ;
+        }
+        try {
+            FType t1 = FTypeTuple.make(atCall(f, f, d1.size(), receivers));
+            FType t2 = FTypeTuple.make(atCall(g, g, d2.size(), receivers));
+            if (t1.subtypeOf(t2)) {
+                return f.getRange().subtypeOf(g.getRange()) ? DomainReading.VALID : DomainReading.FIRST_RETURN_TYPE;
+            }
+            if (t2.subtypeOf(t1)) {
+                return g.getRange().subtypeOf(f.getRange()) ? DomainReading.VALID : DomainReading.SECOND_RETURN_TYPE;
+            }
+            FType single = (d1.size() == 1 ? d1 : d2).get(0);
+            return receivers && mayHoldTuples(single) ? DomainReading.MEET : DomainReading.NOT_READ;
+        }
+        catch (FortressException ex) {
+            return DomainReading.NOT_READ;
+        }
+    }
+
+    /**
+     * A tuple may be a value of the type t: t is Any, or a static parameter
+     * read symbolically whose every bound is Any, which a tuple type may
+     * instantiate.
+     */
+    static private boolean mayHoldTuples(FType t) {
+        if (t == FTypeTop.ONLY) return true;
+        if (!(t instanceof SymbolicType)) return false;
+        for (FType b : t.getExtends()) {
+            if (b != FTypeTop.ONLY) return false;
+        }
+        return true;
+    }
+
+    /**
+     * Refuses the dotted methods ms of one name, without static parameters
+     * of their own, that an object with static parameters declares, read on
+     * the type that stands for every instance of the object
+     * (BuildEnvironments.symbolicInstance), so that a parameter type that
+     * mentions a static parameter is read over every instance: each with its
+     * receiver (Overload.MethodOverload), a pair of them that mentions a
+     * static parameter is read by the rules for dotted methods
+     * (methodPairValid), two of different numbers of parameters across
+     * their lengths (acrossLengths), and refused where they refuse it.  A
+     * pair that
+     * excludes at some position at every instance (excludesAtSomePosition)
+     * is valid; a pair whose parameter types mention none is the same at
+     * every instance and is checked at each instance made
+     * (finishInitializingSecondPart).
+     */
+    public static void refuseOverInstances(List<MethodClosure> ms, Environment within) {
+        List<Overload> all = new ArrayList<Overload>(ms.size());
+        for (MethodClosure m : ms) all.add(new Overload.MethodOverload(m));
+        for (int i = 0; i < all.size(); i++) {
+            for (int j = 0; j < i; j++) {
+                Overload o1 = all.get(i);
+                Overload o2 = all.get(j);
+                List<FType> d1 = o1.getFn().getNormalizedDomain();
+                List<FType> d2 = o2.getFn().getNormalizedDomain();
+                if (!mentionsSymbolic(FTypeTuple.make(d1)) && !mentionsSymbolic(FTypeTuple.make(d2))) continue;
+                if (excludesAtSomePosition(d1, d2)) continue;
+                DomainReading read = d1.size() == d2.size() ? methodPairValid(o1, o2, all) :
+                                     acrossLengths(o1.getFn(), o2.getFn(), true);
+                if (read != DomainReading.VALID && read != DomainReading.NOT_READ) {
+                    exclDumpSkip();
+                    error(o1, o2, within, ruleFailure(read, o1, o2));
+                }
+            }
+        }
+    }
+
+    /**
+     * At some position of the parameter types d1 and d2, of one length, the
+     * two types exclude each other at every instance: two types that mention
+     * no static parameter exclude each other, or a static parameter's bound
+     * excludes the other type (SymbolicType's exclusion), unless the other is
+     * a tuple or an arrow type, which an unbounded static parameter may be.
+     * An instance of a generic type over a static parameter is not read
+     * here, but where the rules for dotted methods read the pair
+     * (methodPairValid).
+     */
+    static private boolean excludesAtSomePosition(List<FType> d1, List<FType> d2) {
+        if (d1.size() != d2.size()) return false;
+        for (int k = 0; k < d1.size(); k++) {
+            FType a = deRest(d1.get(k));
+            FType b = deRest(d2.get(k));
+            if (a == b) continue;
+            if (b instanceof SymbolicType && !(a instanceof SymbolicType)) {
+                FType t = a;
+                a = b;
+                b = t;
+            }
+            try {
+                if (a instanceof SymbolicType) {
+                    if (!(b instanceof FTypeTuple) && !(b instanceof FTypeArrow) && a.excludesOther(b)) return true;
+                } else if (!mentionsSymbolic(a) && !mentionsSymbolic(b) && a.excludesOther(b)) {
+                    return true;
+                }
+            }
+            catch (FortressException ex) {
+                // not known to exclude
+            }
+        }
+        return false;
     }
 
     /**
@@ -1403,14 +1529,14 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
      * through comprises clauses, is covered as overlapCoveredBy covers it.
      */
     static private boolean methodOverlapCovered(Overload o1, Overload o2, Collection<Overload> all) {
-        FType r1 = ((MethodClosure) o1.getFn()).getDefiner();
-        FType r2 = ((MethodClosure) o2.getFn()).getDefiner();
+        FType r1 = Overload.MethodOverload.receiver((MethodClosure) o1.getFn());
+        FType r2 = Overload.MethodOverload.receiver((MethodClosure) o2.getFn());
         List<Overload> below = new ArrayList<Overload>();
         for (Overload o : all) {
             if (o == o1 || o == o2 || !(o instanceof Overload.MethodOverload)) continue;
             SingleFcn h = o.getFn();
             if (h instanceof GenericFunctionOrMethod || DottedMethodApplication.isSymbolicInstance(h)) continue;
-            FType rh = ((MethodClosure) h).getDefiner();
+            FType rh = Overload.MethodOverload.receiver((MethodClosure) h);
             try {
                 if (rh.subtypeOf(r1) && rh.subtypeOf(r2)) below.add(new Overload(h));
             }
@@ -1844,14 +1970,14 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
     static private boolean methodMeetCovered(Overload o1, Overload o2, List<FType> meet, Collection<Overload> all) {
         SingleFcn f = o1.getFn();
         SingleFcn g = o2.getFn();
-        FType r1 = ((MethodClosure) f).getDefiner();
-        FType r2 = ((MethodClosure) g).getDefiner();
+        FType r1 = Overload.MethodOverload.receiver((MethodClosure) f);
+        FType r2 = Overload.MethodOverload.receiver((MethodClosure) g);
         for (Overload o : all) {
             if (o == o1 || o == o2) continue;
             SingleFcn h = o.getFn();
             List<FType> hd = h.getNormalizedDomain();
             if (!(h instanceof MethodClosure) || hd.size() != meet.size() || hasRest(hd)) continue;
-            FType rh = ((MethodClosure) h).getDefiner();
+            FType rh = Overload.MethodOverload.receiver((MethodClosure) h);
             if (!rh.subtypeOf(r1) || !rh.subtypeOf(r2)) continue;
             boolean holds;
             if (DottedMethodApplication.isSymbolicInstance(h)) holds = methodInstanceHolding(h, meet) != null;
@@ -2301,35 +2427,54 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
 
     /**
      * The overlap of the domains d1 of o1 and d2 of o2 is covered by
-     * declarations of all without static parameters whose domains lie below
-     * both: the overlap, position by position, is a union of parts, each part
-     * an intersection of types (intersectionPieces), and every combination of
-     * parts across the positions lies inside the domain of one such
-     * declaration.  Each position of d1 is the types whose intersection it
+     * declarations of all whose domains lie below both, without static
+     * parameters or, where o1 has none, own generics whose declared domains
+     * are read exactly (boundedDomain): the overlap, position by position, is
+     * a union of parts, each part an intersection of types
+     * (intersectionPieces), and every combination of parts across the
+     * positions lies inside the domain of one such declaration, a part
+     * inside an intersection where some type of the part is below each of
+     * its types.  Each position of d1 is the types whose intersection it
      * holds, one type unless o1 is an own generic.  An empty overlap needs no
-     * declaration.  A search that does not settle refuses.
+     * declaration: it is empty where it is at some position, whether or not
+     * the search settles at the others.  The search does not settle at a
+     * position whose types are instances of one generic type, one of them
+     * over a static parameter, whose static arguments may be equal
+     * (instancesMayCoincide), as Box[\T\] and Box[\ZZ32\] are.  A search
+     * that does not settle refuses.
      */
     static private boolean overlapCoveredBy(Overload o1, List<List<FType>> d1, Overload o2, List<FType> d2,
                                             Collection<Overload> all) {
         int n = d1.size();
         int[] steps = {OVERLAP_STEPS};
         List<List<Set<FType>>> parts = new ArrayList<List<Set<FType>>>(n);
-        long combinations = 1;
+        boolean unsettled = false;
         for (int k = 0; k < n; k++) {
             List<FType> both = new ArrayList<FType>(d1.get(k));
             both.add(d2.get(k));
-            List<Set<FType>> pk = intersectionPieces(both, new HashSet<List<FType>>(), steps);
-            if (pk == null) return false;
-            if (pk.isEmpty()) return true;
+            boolean coincide = false;
+            for (FType t : d1.get(k)) coincide |= instancesMayCoincide(t, d2.get(k));
+            List<Set<FType>> pk = coincide ? null : intersectionPieces(both, new HashSet<List<FType>>(), steps);
+            if (pk != null && pk.isEmpty()) return true;
+            unsettled |= pk == null;
             parts.add(pk);
+        }
+        if (unsettled) return false;
+        long combinations = 1;
+        for (List<Set<FType>> pk : parts) {
             combinations *= pk.size();
             if (combinations > OVERLAP_PARTS) return false;
         }
-        List<List<FType>> covers = new ArrayList<List<FType>>();
+        List<List<List<FType>>> covers = new ArrayList<List<List<FType>>>();
         for (Overload o : all) {
             if (o == o1 || o == o2 || o instanceof Overload.MethodOverload) continue;
             SingleFcn f = o.getFn();
-            if (f instanceof GenericFunctionOrMethod) continue;
+            if (f instanceof GenericFunctionOrMethod) {
+                if (o1.getFn() instanceof GenericFunctionOrMethod) continue;
+                List<List<FType>> c = boundedDomain(f, n);
+                if (c != null && boundedBelow(c, d2, d1)) covers.add(c);
+                continue;
+            }
             List<FType> d = o.getParams();
             if (d.size() != n || hasRest(d)) continue;
             FType dt = FTypeTuple.make(d);
@@ -2346,15 +2491,17 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
             catch (FortressException ex) {
                 continue;
             }
-            covers.add(d);
+            List<List<FType>> c = new ArrayList<List<FType>>(n);
+            for (FType t : d) c.add(Collections.singletonList(t));
+            covers.add(c);
         }
         int[] index = new int[n];
         while (true) {
             boolean covered = false;
-            for (List<FType> c : covers) {
+            for (List<List<FType>> c : covers) {
                 boolean inside = true;
                 for (int k = 0; inside && k < n; k++) {
-                    inside = someBelow(parts.get(k).get(index[k]), c.get(k));
+                    for (FType u : c.get(k)) inside &= someBelow(parts.get(k).get(index[k]), u);
                 }
                 if (inside) {
                     covered = true;
@@ -2369,6 +2516,89 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
             }
             if (k == n) return true;
         }
+    }
+
+    /**
+     * The declared domain of the own generic f, without a where clause, of n
+     * parameters, read exactly, each position the types whose intersection
+     * it is: a type that mentions no static parameter as itself, and a type
+     * parameter of f's own as its bounds, which mention none, or Any.  Null
+     * where it cannot be read so: a varargs parameter, a type that mentions
+     * a static parameter otherwise, or a type parameter at two positions,
+     * which ties them.
+     */
+    static private List<List<FType>> boundedDomain(SingleFcn f, int n) {
+        if (!(f instanceof FGenericFunction) || !ownGeneric(f)) return null;
+        FGenericFunction g = (FGenericFunction) f;
+        if (whereOf(g).isSome()) return null;
+        List<StaticParam> sps = g.getStaticParams();
+        Set<String> names = new HashSet<String>();
+        for (StaticParam sp : sps) names.add(NodeUtil.getName(sp));
+        List<Type> types = new ArrayList<Type>();
+        for (Param prm : g.getParams()) {
+            if (NodeUtil.isVarargsParam(prm) || prm.getIdType().isNone()) return null;
+            types.add(NodeUtil.optTypeOrPatternToType(prm.getIdType()).unwrap());
+        }
+        if (types.size() == 1 && n != 1 && types.get(0) instanceof TupleType) {
+            TupleType tt = (TupleType) types.get(0);
+            if (tt.getVarargs().isSome() || !tt.getKeywords().isEmpty()) return null;
+            types = tt.getElements();
+        }
+        if (types.size() != n) return null;
+        try {
+            EvalType et = new EvalType(g.getWithin());
+            Set<String> seen = new HashSet<String>();
+            List<List<FType>> res = new ArrayList<List<FType>>(n);
+            for (Type ty : types) {
+                Set<String> named = staticParamsNamed(ty, names);
+                for (String v : named) if (!seen.add(v)) return null;
+                if (named.isEmpty()) {
+                    res.add(Collections.singletonList(et.evalType(ty)));
+                    continue;
+                }
+                if (!(ty instanceof VarType)) return null;
+                StaticParam tp = null;
+                for (StaticParam sp : sps) {
+                    if (NodeUtil.isTypeParam(sp) && named.contains(NodeUtil.getName(sp))) tp = sp;
+                }
+                if (tp == null) return null;
+                List<FType> bounds = new ArrayList<FType>();
+                for (BaseType b : tp.getExtendsClause()) {
+                    if (!staticParamsNamed(b, names).isEmpty()) return null;
+                    bounds.add(et.evalType(b));
+                }
+                if (bounds.isEmpty()) bounds.add(FTypeTop.ONLY);
+                res.add(bounds);
+            }
+            return res;
+        }
+        catch (FortressException ex) {
+            return null;
+        }
+    }
+
+    /**
+     * The intersection at each position of c lies below the type there of
+     * d2 and of each of d1's types there: some type of it is below each.
+     */
+    static private boolean boundedBelow(List<List<FType>> c, List<FType> d2, List<List<FType>> d1) {
+        for (int k = 0; k < c.size(); k++) {
+            List<FType> above = new ArrayList<FType>(d1.get(k));
+            above.add(d2.get(k));
+            for (FType a : above) {
+                boolean below = false;
+                for (FType u : c.get(k)) {
+                    try {
+                        below |= u.subtypeOf(a);
+                    }
+                    catch (FortressException ex) {
+                        // not known to be below
+                    }
+                }
+                if (!below) return false;
+            }
+        }
+        return true;
     }
 
     static boolean someBelow(Set<FType> part, FType t) {
@@ -2449,13 +2679,18 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
      * of types standing for their intersection: p or q when one is a subtype
      * of the other; none when they exclude; otherwise the parts of each type
      * a comprises clause of p (else of q) lists, with the other; and p with q
-     * when neither is closed.  Null when the search meets a cycle or runs
-     * out of steps, or a type is symbolic.
+     * when neither is closed.  p where p and q are one type, a static
+     * parameter among them.  Null when the search meets a cycle or runs out
+     * of steps, or a type is symbolic.
      */
     static private List<Set<FType>> overlapPieces(FType p, FType q, Set<List<FType>> path, int[] steps) {
         if (--steps[0] < 0) return null;
-        if (p instanceof SymbolicType || q instanceof SymbolicType) return null;
         List<Set<FType>> res = new ArrayList<Set<FType>>();
+        if (p == q) {
+            res.add(Collections.singleton(p));
+            return res;
+        }
+        if (p instanceof SymbolicType || q instanceof SymbolicType) return null;
         try {
             if (p.subtypeOf(q)) {
                 res.add(Collections.singleton(p));
@@ -3115,15 +3350,15 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
             decls.add(o.getFn());
             insts.add(sfn);
             int at = applicable.size() - 1;
-            if (best == null || coercedMoreSpecific(at, bestAt, applicable, decls, insts)) {
+            if (best == null || coercedMoreSpecific(at, bestAt, applicable, decls, insts, args.size())) {
                 best = c;
                 bestAt = at;
                 bestUnconverted = converts ? null : sfn;
             }
         }
         for (int i = 0; i < applicable.size(); i++) {
-            if (i != bestAt && !coercedMoreSpecific(bestAt, i, applicable, decls, insts)) {
-                int through = mostSpecificThroughOthers(applicable, decls, insts);
+            if (i != bestAt && !coercedMoreSpecific(bestAt, i, applicable, decls, insts, args.size())) {
+                int through = mostSpecificThroughOthers(applicable, decls, insts, args.size());
                 if (through >= 0) return unconverted.get(through) != null ? unconverted.get(through) : applicable.get(through);
                 return error(errorMsg("Ambiguous coercion, args = ",
                                       Useful.listInParens(args),
@@ -3144,26 +3379,27 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
      * there is none or more than one.  Two are compared by coercedMoreSpecific.
      */
     private int mostSpecificThroughOthers(List<Coercions.CoercedCall> applicable, List<SingleFcn> decls,
-                                          List<SingleFcn> insts) {
+                                          List<SingleFcn> insts, int arguments) {
         int n = applicable.size();
         boolean[][] below = new boolean[n][n];
         for (int i = 0; i < n; i++)
             for (int j = 0; j < n; j++)
-                below[i][j] = i != j && coercedMoreSpecific(i, j, applicable, decls, insts);
+                below[i][j] = i != j && coercedMoreSpecific(i, j, applicable, decls, insts, arguments);
         return mostSpecificThroughOthers(below);
     }
 
     /**
      * As above, each two compared by their instances' domains alone, one
-     * tuple parameter read as its elements (SingleFcn.getNormalizedDomain).
+     * tuple parameter read as its elements, at as many positions as the
+     * first has parameters (atCall).
      */
     private static int mostSpecificThroughOthers(List<Coercions.CoercedCall> applicable) {
         int n = applicable.size();
         boolean[][] below = new boolean[n][n];
         for (int i = 0; i < n; i++)
             for (int j = 0; j < n; j++) {
-                List<FType> di = applicable.get(i).getNormalizedDomain();
-                below[i][j] = i != j && Coercions.moreSpecific(di, applicable.get(j).getNormalizedDomain(), di.size());
+                int k = applicable.get(i).getNormalizedDomain().size();
+                below[i][j] = i != j && Coercions.moreSpecific(atCall(applicable.get(i), k), atCall(applicable.get(j), k));
             }
         return mostSpecificThroughOthers(below);
     }
@@ -3198,12 +3434,15 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
      * the inner one, as moreSpecificDeclaration compares declarations
      * applicable without coercion (conversions-coercions.tex, "Coercion
      * Resolution": the most specific declaration among those applicable with
-     * coercion); otherwise by the domains of their instances at the call, two
-     * dotted methods without static parameters of their own with their
-     * receivers first (Overload.MethodOverload.withReceiver).
+     * coercion); otherwise by the domains of their instances at a call of n
+     * arguments, as the call reads them (atCall), compared argument by
+     * argument (Coercions.moreSpecific), two dotted methods without static
+     * parameters of their own with their receivers first
+     * (Overload.MethodOverload.withReceiver), their parameter types as one
+     * tuple where they have different numbers of parameters.
      */
     private boolean coercedMoreSpecific(int i, int j, List<Coercions.CoercedCall> applicable,
-                                        List<SingleFcn> decls, List<SingleFcn> insts) {
+                                        List<SingleFcn> decls, List<SingleFcn> insts, int n) {
         SingleFcn f = decls.get(i);
         SingleFcn g = decls.get(j);
         if (ownGeneric(f) || ownGeneric(g)) {
@@ -3211,13 +3450,17 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
             boolean gf = memoDeclaredBelow(g, insts.get(j), f, insts.get(i));
             if (fg != gf) return fg;
         }
+        List<FType> c = atCall(insts.get(i), n);
+        List<FType> d = atCall(insts.get(j), n);
         if (plainDottedMethod(f) && plainDottedMethod(g)) {
-            return Coercions.moreSpecific(Overload.MethodOverload.withReceiver((MethodClosure) f, applicable.get(i).getDomain()),
-                                          Overload.MethodOverload.withReceiver((MethodClosure) g, applicable.get(j).getDomain()),
-                                          applicable.get(i).arity() + 1);
+            if (c.size() != d.size()) {
+                c = Collections.singletonList(FTypeTuple.make(c));
+                d = Collections.singletonList(FTypeTuple.make(d));
+            }
+            c = Overload.MethodOverload.withReceiver((MethodClosure) f, c);
+            d = Overload.MethodOverload.withReceiver((MethodClosure) g, d);
         }
-        return Coercions.moreSpecific(applicable.get(i).getDomain(), applicable.get(j).getDomain(),
-                                      applicable.get(i).arity());
+        return Coercions.moreSpecific(c, d);
     }
 
     /**
@@ -3545,14 +3788,22 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
      * arguments (overloading.tex, "Applicability to Dotted Method Calls").
      */
     private static List<FType> atCall(SingleFcn f, SingleFcn inf, int n, boolean receiver) {
-        List<FType> d = inf.getNormalizedDomain();
-        if (!d.isEmpty() && d.get(d.size() - 1) instanceof FTypeRest) {
-            List<FType> expansion = new ArrayList<FType>(n);
-            for (int j = 0; j < n; j++) expansion.add(Useful.clampedGet(d, j).deRest());
-            d = expansion;
-        }
+        List<FType> d = atCall(inf, n);
         if (!receiver) return d;
         return Overload.MethodOverload.withReceiver((MethodClosure) f, Collections.singletonList(FTypeTuple.make(d)));
+    }
+
+    /**
+     * The parameter types of the declaration or instance inf at a call of n
+     * arguments: one tuple parameter as its elements, a varargs parameter
+     * repeated to the call's arguments.
+     */
+    private static List<FType> atCall(SingleFcn inf, int n) {
+        List<FType> d = inf.getNormalizedDomain();
+        if (!hasRest(d)) return d;
+        List<FType> expansion = new ArrayList<FType>(n);
+        for (int j = 0; j < n; j++) expansion.add(Useful.clampedGet(d, j).deRest());
+        return expansion;
     }
 
     /**
@@ -3560,9 +3811,8 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
      * call compares with another such method with their receivers read
      * (atCall), as the load check reads them (Overload.MethodOverload).
      */
-    private static boolean plainDottedMethod(SingleFcn f) {
-        return f instanceof MethodClosure && ((MethodClosure) f).selfParameterIndex < 0 &&
-               !(f instanceof MethodInstance) && !(f instanceof GenericFunctionOrMethod);
+    static boolean plainDottedMethod(SingleFcn f) {
+        return Overload.MethodOverload.dotted(f) && !(f instanceof MethodInstance) && !(f instanceof GenericFunctionOrMethod);
     }
 
     private boolean memoDeclaredBelow(SingleFcn f, SingleFcn inf, SingleFcn g, SingleFcn ing) {

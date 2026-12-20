@@ -1,0 +1,20 @@
+component TraitTwoInheritedDottedNoObject
+export Executable
+
+(* Trait U inherits m(x: ZZ32) from T1 and m(x: Any) from T2, which meet at U with nothing to cover the meet, and no object extends U: the Meet Rule for dotted methods refuses U (advanced/overloading.tex, section "Meet Rule"). *)
+
+trait T1
+  m(x: ZZ32): String = "T1.m"
+end
+trait T2
+  m(x: Any): String = "T2.m"
+end
+trait U extends { T1, T2 }
+  k(): String = "k"
+end
+
+run(): () = do
+    println("loaded")
+  end
+
+end

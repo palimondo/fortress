@@ -432,14 +432,20 @@ public final class Coercions {
     }
 
     /**
-     * The domain c is more specific than the domain d over the first n
-     * parameter positions, element by element.
+     * The domain c is more specific than the domain d, each read at a call
+     * (OverloadedFunction.atCall): element by element, or, where they have
+     * different numbers of parameters, as one tuple each, one parameter
+     * taking the call's arguments as one tuple.
      */
-    static boolean moreSpecific(List<FType> c, List<FType> d, int n) {
+    static boolean moreSpecific(List<FType> c, List<FType> d) {
+        if (c.size() != d.size()) {
+            c = Collections.singletonList(FTypeTuple.make(c));
+            d = Collections.singletonList(FTypeTuple.make(d));
+        }
         boolean differ = false;
-        for (int j = 0; j < n; j++) {
-            FType t = Useful.clampedGet(c, j).deRest();
-            FType u = Useful.clampedGet(d, j).deRest();
+        for (int j = 0; j < c.size(); j++) {
+            FType t = c.get(j);
+            FType u = d.get(j);
             if (!noLessSpecific(t, u)) return false;
             if (t != u) differ = true;
         }

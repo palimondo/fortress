@@ -1,0 +1,20 @@
+component GenericWhereCoverBesidePlainPair
+export Executable
+
+(* v[\T extends Aa\](x: T) where { T extends Bb } is applicable to every call to which both v(x: Aa) and v(x: Bb) are, and more specific than each, so it covers their meet and the set is valid (advanced/overloading.tex, sections "Meet Rule" and "Declarations with Static Parameters"). *)
+
+trait Aa end
+trait Bb end
+object Both extends { Aa, Bb } end
+object OnlyA extends Aa end
+
+v[\T extends Aa\](x: T): String where { T extends Bb } = "generic"
+v(x: Aa): String = "a"
+v(x: Bb): String = "b"
+
+run(): () = do
+    println(v(Both))
+    println(v(OnlyA))
+  end
+
+end

@@ -672,7 +672,10 @@ public class BuildEnvironments extends NodeAbstractVisitor<Boolean> {
         String fname = NodeUtil.nameString(name);
         FTraitOrObjectOrGeneric ft = (FTraitOrObjectOrGeneric) containing.getRootType(fname); // toplevel
         if (!staticParams.isEmpty()) {
-            if (ft instanceof FTypeGeneric) checkGenericOverrides((FTypeGeneric) ft);
+            if (ft instanceof FTypeGeneric) {
+                checkGenericOverrides((FTypeGeneric) ft);
+                checkGenericDottedMethods((FTypeGeneric) ft);
+            }
         } else if (params.isSome()) {
             //FTypeObject fto = (FTypeObject) ft;
             Fcn cl = (Fcn) containing.getLeafValue(fname);
@@ -963,8 +966,10 @@ public class BuildEnvironments extends NodeAbstractVisitor<Boolean> {
         String fname = NodeUtil.nameString(name);
         FTraitOrObjectOrGeneric ft = (FTraitOrObjectOrGeneric) containing.getRootType(fname); // toplevel
         scanForFunctionalMethodNames(ft, NodeUtil.getDecls(x));
-        if (ft instanceof FTypeTrait && declaresOverride(NodeUtil.getDecls(x))) Constructor.checkTraitOverrides((FTypeTrait) ft);
-        else if (ft instanceof FTypeGeneric) checkGenericOverrides((FTypeGeneric) ft);
+        if (ft instanceof FTypeTrait) {
+            if (declaresOverride(NodeUtil.getDecls(x))) Constructor.checkTraitOverrides((FTypeTrait) ft);
+            Constructor.checkTraitDottedMethods((FTypeTrait) ft);
+        } else if (ft instanceof FTypeGeneric) checkGenericOverrides((FTypeGeneric) ft);
     }
 
     /** decls declares a method with the modifier override. */
@@ -988,6 +993,18 @@ public class BuildEnvironments extends NodeAbstractVisitor<Boolean> {
         if (!declaresOverride(g.getASTmembers())) return;
         FTraitOrObject t = symbolicInstance(g);
         if (t != null) Constructor.checkTypeOverrides(t);
+    }
+
+    /**
+     * Refuses an object with static parameters, declared as g, whose own
+     * dotted methods of one name break the rules for dotted methods read over
+     * every instance: checks them once, through the type that stands for
+     * every instance (symbolicInstance; Constructor.checkGenericObjectDottedMethods).
+     * Nothing is checked where walk cannot make that type.
+     */
+    public static void checkGenericDottedMethods(FTypeGeneric g) {
+        FTraitOrObject t = symbolicInstance(g);
+        if (t instanceof FTypeObject) Constructor.checkGenericObjectDottedMethods((FTypeObject) t);
     }
 
     private void forTraitDecl4(TraitDecl x) {

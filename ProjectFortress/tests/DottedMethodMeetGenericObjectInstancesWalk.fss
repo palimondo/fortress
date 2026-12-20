@@ -1,0 +1,19 @@
+component DottedMethodMeetGenericObjectInstancesWalk
+export Executable
+
+(* In object Q[\T\], m(x: Box[\T\]) and m(x: Box[\ZZ32\]), read with the receiver Q[\T\] over every T, are neither more specific than the other, meet at Q[\ZZ32\], and none covers their meet, so the program is refused at load though each instance made is valid (advanced/overloading.tex, sections "Declarations with Static Parameters" and "Meet Rule"). *)
+
+object Box[\T\]() end
+
+object Q[\T\]()
+  m(x: Box[\T\]): String = "boxT"
+  m(x: Box[\ZZ32\]): String = "box32"
+end
+
+run(): () = do
+    q = Q[\String\]()
+    println(q.m(Box[\String\]()))
+    println(q.m(Box[\ZZ32\]()))
+  end
+
+end

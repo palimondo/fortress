@@ -1,13 +1,14 @@
 component GenericBesidePlainTwoBounds
 export Executable
 
-(* A generic declaration whose type parameter has two bounds is a valid overloading beside two plain declarations one of which covers their overlap, and beside one plain declaration over one of its bounds, in either written order of the bounds and of the declarations; each call runs the most specific declaration. *)
+(* A generic declaration whose type parameter has two bounds is a valid overloading beside two plain declarations one of which covers their overlap, beside one plain declaration over one of its bounds, in either written order of the bounds and of the declarations, and beside two plain declarations over its two bounds, whose overlap it covers; each call runs the most specific declaration. *)
 
 trait Aa end
 trait Bb end
 object Both extends { Aa, Bb } end
 object Both2 extends { Aa, Bb } end
 object OnlyA extends Aa end
+object OnlyB extends Bb end
 
 w[\T extends { Aa, Bb }\](x: T, y: ZZ32): String = "generic"
 w(x: Both, y: Any): String = "bothAny"
@@ -18,6 +19,10 @@ v(x: Aa): String = "v(x: Aa)"
 
 u(x: Aa): String = "u(x: Aa)"
 u[\T extends { Bb, Aa }\](x: T): String = "u[T extends {Bb, Aa}]"
+
+cover[\T extends { Aa, Bb }\](x: T): String = "cover[T extends {Aa, Bb}]"
+cover(x: Aa): String = "cover(x: Aa)"
+cover(x: Bb): String = "cover(x: Bb)"
 
 run(): () = do
     z: ZZ32 = 3
@@ -31,6 +36,12 @@ run(): () = do
     assert(u(Both), "u[T extends {Bb, Aa}]", "u, its bounds and declarations written in the other order, at a value of both bounds runs the generic declaration")
     assert(u(OnlyA), "u(x: Aa)", "u at a value of Aa alone runs the plain declaration")
     assert(u(ab), "u[T extends {Bb, Aa}]", "u at a value of both bounds held at Aa runs the generic declaration")
+    bb: Bb = Both
+    assert(cover(Both), "cover[T extends {Aa, Bb}]", "cover at a value of both bounds runs the generic declaration, more specific than the declarations over Aa and over Bb and applicable to every call to which both are, which covers their overlap; Specification/advanced/overloading.tex, section \"Declarations with Static Parameters\", the Meet Rule")
+    assert(cover(OnlyA), "cover(x: Aa)", "cover at a value of Aa alone runs the declaration over Aa")
+    assert(cover(OnlyB), "cover(x: Bb)", "cover at a value of Bb alone runs the declaration over Bb")
+    assert(cover(ab), "cover[T extends {Aa, Bb}]", "cover at a value of both bounds held at Aa runs the generic declaration")
+    assert(cover(bb), "cover[T extends {Aa, Bb}]", "cover at a value of both bounds held at Bb runs the generic declaration")
     println("PASS")
   end
 
