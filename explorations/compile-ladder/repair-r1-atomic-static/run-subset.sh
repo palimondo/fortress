@@ -78,21 +78,37 @@ prune_cache () {
     done
 }
 
-# A program whose compiled run fails, and that imports an api whose component is a helper in
-# ProjectFortress/test_library/, is linked and run again: fortress compile builds no component that the program
-# imports, so its run dies at the helper's first class, as tests/GenericMethodBoundSameNameWalk.fss did at climb
-# batch 38's gate step 7, 'NoClassDefFoundError: BoundSameNameTrait$Wd' (ledger R-1284). fortress link compiles
-# the program and the components that implement the apis it imports (Shell.java, link); walk loads such a helper
+# A program whose compiled run fails, and that imports an api whose component is on the source path and has no jar in
+# the pristine caches, is linked and run again, as fortress link links it: fortress compile builds no component that
+# the program imports, so its run dies at that component's first class. So died tests/GenericMethodBoundSameNameWalk.fss
+# at climb batch 38's gate step 7, its helper in ProjectFortress/test_library/, 'NoClassDefFoundError:
+# BoundSameNameTrait$Wd' (ledger R-1284), and a program of tests/ that imports the library's System, which no jar of
+# the one library's fourteen components holds, 'NoClassDefFoundError: System' (ledger R-1594). fortress link compiles
+# each component that implements an api that the program imports and has no analysis in the caches, then the program
+# (Shell.java, link; GraphRepository.java, getLinkedComponent and addRootComponents); walk loads such a component
 # itself. The linked attempt's outputs and codes stand for the program, the first run's output is kept as
 # <name>.fss.unlinked.run, and the driver's line names the command. A program whose compiled run passes is never
 # linked, so no verdict that passes today changes: tests/oddJuxt.fss passes compiled, and linked its helper
 # oddJuxtComp is refused, 'The following declarations in API oddJuxtComp are not matched by the declarations in
 # component oddJuxtComp ... due to different excludes clauses for traits'.
-imports_helper () {
-    local names
-    names=$(cd "$FORTRESS_HOME/ProjectFortress/test_library" 2>/dev/null && ls -- *.fss 2>/dev/null \
-                | sed -e 's/\.fss$//' -e 's/\./\\./g' | paste -sd'|')
-    [ -n "$names" ] && grep -q -E "^[[:space:]]*import[[:space:]]+(api[[:space:]]+)?($names)([.[:space:]]|$)" "$1"
+#
+# The components without a jar: each X.fss of the source path's folders (default_repository/configuration,
+# fortress.source.path: the driver's directory ProjectFortress/, LibraryBuiltin/, Library/ and test_library/) whose
+# jar, X.jar or fortress.X.jar, is not in the pristine caches' bytecode_cache/: every helper of test_library/, and
+# every library component outside the library that the pristine caches hold (the prelude's five, or the one
+# library's fourteen of one_library_tests/OneLibraryComponents.test). Read once, after the pristine caches are made.
+unbuilt_components () {
+    local d c
+    for d in "$FORTRESS_HOME/ProjectFortress" "$FORTRESS_HOME/ProjectFortress/LibraryBuiltin" \
+             "$FORTRESS_HOME/Library" "$FORTRESS_HOME/ProjectFortress/test_library" ; do
+        ( cd "$d" 2>/dev/null && ls -- *.fss 2>/dev/null )
+    done | sed 's/\.fss$//' | sort -u | while read -r c ; do
+        [ -e "$PRISTINE/bytecode_cache/$c.jar" ] || [ -e "$PRISTINE/bytecode_cache/fortress.$c.jar" ] || echo "$c"
+    done | sed 's/\./\\./g' | paste -sd'|'
+}
+
+imports_unbuilt () {
+    [ -n "$UNBUILT" ] && grep -q -E "^[[:space:]]*import[[:space:]]+(api[[:space:]]+)?($UNBUILT)([.[:space:]]|$)" "$1"
 }
 
 component_of () {
@@ -109,7 +125,7 @@ run_one () {
     [ -n "$comp" ] || comp="$name"
 
     attempt "$cmd"
-    if [ "${base##*.}" = "fss" ] && [ "$crc" -eq 0 ] && [ "$rrc" != 0 ] && imports_helper "$path"; then
+    if [ "${base##*.}" = "fss" ] && [ "$crc" -eq 0 ] && [ "$rrc" != 0 ] && imports_unbuilt "$path"; then
         mv -f "$RAW/$corpus/$base.run" "$RAW/$corpus/$base.unlinked.run"
         cmd=link
         attempt "$cmd"
@@ -149,6 +165,7 @@ main () {
     sanity || { echo "SANITY FAILED: library_tests/Integer1 did not print PASS"; exit 1; }
     echo "sanity ok: library_tests/Integer1 compiles and prints PASS"
     prune_cache
+    UNBUILT=$(unbuilt_components)
 
     : > "$TSV"
     cd "$FORTRESS_HOME/ProjectFortress" || exit 1
