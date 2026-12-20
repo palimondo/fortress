@@ -3345,15 +3345,15 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
             decls.add(o.getFn());
             insts.add(sfn);
             int at = applicable.size() - 1;
-            if (best == null || coercedMoreSpecific(at, bestAt, applicable, decls, insts)) {
+            if (best == null || coercedMoreSpecific(at, bestAt, applicable, decls, insts, args.size())) {
                 best = c;
                 bestAt = at;
                 bestUnconverted = converts ? null : sfn;
             }
         }
         for (int i = 0; i < applicable.size(); i++) {
-            if (i != bestAt && !coercedMoreSpecific(bestAt, i, applicable, decls, insts)) {
-                int through = mostSpecificThroughOthers(applicable, decls, insts);
+            if (i != bestAt && !coercedMoreSpecific(bestAt, i, applicable, decls, insts, args.size())) {
+                int through = mostSpecificThroughOthers(applicable, decls, insts, args.size());
                 if (through >= 0) return unconverted.get(through) != null ? unconverted.get(through) : applicable.get(through);
                 return error(errorMsg("Ambiguous coercion, args = ",
                                       Useful.listInParens(args),
@@ -3374,26 +3374,27 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
      * there is none or more than one.  Two are compared by coercedMoreSpecific.
      */
     private int mostSpecificThroughOthers(List<Coercions.CoercedCall> applicable, List<SingleFcn> decls,
-                                          List<SingleFcn> insts) {
+                                          List<SingleFcn> insts, int arguments) {
         int n = applicable.size();
         boolean[][] below = new boolean[n][n];
         for (int i = 0; i < n; i++)
             for (int j = 0; j < n; j++)
-                below[i][j] = i != j && coercedMoreSpecific(i, j, applicable, decls, insts);
+                below[i][j] = i != j && coercedMoreSpecific(i, j, applicable, decls, insts, arguments);
         return mostSpecificThroughOthers(below);
     }
 
     /**
      * As above, each two compared by their instances' domains alone, one
-     * tuple parameter read as its elements (SingleFcn.getNormalizedDomain).
+     * tuple parameter read as its elements, at as many positions as the
+     * first has parameters (atCall).
      */
     private static int mostSpecificThroughOthers(List<Coercions.CoercedCall> applicable) {
         int n = applicable.size();
         boolean[][] below = new boolean[n][n];
         for (int i = 0; i < n; i++)
             for (int j = 0; j < n; j++) {
-                List<FType> di = applicable.get(i).getNormalizedDomain();
-                below[i][j] = i != j && Coercions.moreSpecific(di, applicable.get(j).getNormalizedDomain(), di.size());
+                int k = applicable.get(i).getNormalizedDomain().size();
+                below[i][j] = i != j && Coercions.moreSpecific(atCall(applicable.get(i), k), atCall(applicable.get(j), k));
             }
         return mostSpecificThroughOthers(below);
     }
@@ -3428,12 +3429,15 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
      * the inner one, as moreSpecificDeclaration compares declarations
      * applicable without coercion (conversions-coercions.tex, "Coercion
      * Resolution": the most specific declaration among those applicable with
-     * coercion); otherwise by the domains of their instances at the call, two
-     * dotted methods without static parameters of their own with their
-     * receivers first (Overload.MethodOverload.withReceiver).
+     * coercion); otherwise by the domains of their instances at a call of n
+     * arguments, as the call reads them (atCall), compared argument by
+     * argument (Coercions.moreSpecific), two dotted methods without static
+     * parameters of their own with their receivers first
+     * (Overload.MethodOverload.withReceiver), their parameter types as one
+     * tuple where they have different numbers of parameters.
      */
     private boolean coercedMoreSpecific(int i, int j, List<Coercions.CoercedCall> applicable,
-                                        List<SingleFcn> decls, List<SingleFcn> insts) {
+                                        List<SingleFcn> decls, List<SingleFcn> insts, int n) {
         SingleFcn f = decls.get(i);
         SingleFcn g = decls.get(j);
         if (ownGeneric(f) || ownGeneric(g)) {
@@ -3441,13 +3445,17 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
             boolean gf = memoDeclaredBelow(g, insts.get(j), f, insts.get(i));
             if (fg != gf) return fg;
         }
+        List<FType> c = atCall(insts.get(i), n);
+        List<FType> d = atCall(insts.get(j), n);
         if (plainDottedMethod(f) && plainDottedMethod(g)) {
-            return Coercions.moreSpecific(Overload.MethodOverload.withReceiver((MethodClosure) f, applicable.get(i).getDomain()),
-                                          Overload.MethodOverload.withReceiver((MethodClosure) g, applicable.get(j).getDomain()),
-                                          applicable.get(i).arity() + 1);
+            if (c.size() != d.size()) {
+                c = Collections.singletonList(FTypeTuple.make(c));
+                d = Collections.singletonList(FTypeTuple.make(d));
+            }
+            c = Overload.MethodOverload.withReceiver((MethodClosure) f, c);
+            d = Overload.MethodOverload.withReceiver((MethodClosure) g, d);
         }
-        return Coercions.moreSpecific(applicable.get(i).getDomain(), applicable.get(j).getDomain(),
-                                      applicable.get(i).arity());
+        return Coercions.moreSpecific(c, d);
     }
 
     /**
@@ -3775,14 +3783,22 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
      * arguments (overloading.tex, "Applicability to Dotted Method Calls").
      */
     private static List<FType> atCall(SingleFcn f, SingleFcn inf, int n, boolean receiver) {
-        List<FType> d = inf.getNormalizedDomain();
-        if (!d.isEmpty() && d.get(d.size() - 1) instanceof FTypeRest) {
-            List<FType> expansion = new ArrayList<FType>(n);
-            for (int j = 0; j < n; j++) expansion.add(Useful.clampedGet(d, j).deRest());
-            d = expansion;
-        }
+        List<FType> d = atCall(inf, n);
         if (!receiver) return d;
         return Overload.MethodOverload.withReceiver((MethodClosure) f, Collections.singletonList(FTypeTuple.make(d)));
+    }
+
+    /**
+     * The parameter types of the declaration or instance inf at a call of n
+     * arguments: one tuple parameter as its elements, a varargs parameter
+     * repeated to the call's arguments.
+     */
+    private static List<FType> atCall(SingleFcn inf, int n) {
+        List<FType> d = inf.getNormalizedDomain();
+        if (!hasRest(d)) return d;
+        List<FType> expansion = new ArrayList<FType>(n);
+        for (int j = 0; j < n; j++) expansion.add(Useful.clampedGet(d, j).deRest());
+        return expansion;
     }
 
     /**
