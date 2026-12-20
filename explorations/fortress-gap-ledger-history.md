@@ -23465,3 +23465,39 @@ rewritten
 rewritten
 
 | 1069 | `ArrayStoreJUTest.testFourTasksAddIntoOneElementInsideAtomic` can fail in `ant testFast` on a loaded machine: its four tasks wait 60 s at a barrier on a pool of four threads, and the case ends in `AssertionError`; alone it passes in 0.08 s | NEGATIVE-BOUNDED | implementation gap (tests) | silent | `ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/ArrayStoreJUTest.java` | climb batch 33 rung Q | Seen once, in testFast at `3f3984e82f` (load average 9 to 12 on 4 CPUs): 'testFourTasksAddIntoOneElementInsideAtomic took 60.01 sec … java.lang.AssertionError', at `onPool` (`ArrayStoreJUTest.java:197`); the barrier is `:204`, the forks and in-order joins `:218-219`. `ant testOnly -DtestPattern=ArrayStoreJUTest` right after: 8 run, 0 failures. The class reaches no code generator or class loader. Not tried: a pool whose primordial task joins a stolen task while a fourth stays queued, leaving three tasks at the barrier. Seen in climb batch 42c's gate at 7030dbaf41, beside the distance stage, load 1.66 4.91 4.66 after: TimeoutException at ArrayStoreJUTest.java:207; nothing it reaches changed. |
+
+### Row 1599
+
+rewritten
+
+| 1599 | the compiled checker refuses a component that imports an api declaring a trait with an `opr`-parameter method and declares a top-level operator of its own, 'Operator not found', at the api's method: `opr OTIMES(a: ZZ32, b: ZZ32): String` beside `object Qux extends Baz[\OTIMES\]` | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/trait-parameters.tex`, "Operator Parameters" | none | the run-3 questions research | siblings: 1569. `fortress typecheck OprB5.fss` at 8d7128af67, and at 47ec9dd496 by the research's run: 'OprA2.fsi:3:7-8: Operator not found: ...OprA2.fsi:3:3-4:1', 'File OprB5.fss has 1 error.' The program is valid: `ZZ32` excludes `Baz[\OTIMES\]`. Without its own operator the importer gets the checker's crash on an imported `opr` trait instead. Programs `OprA2.fsi`, `OprA2.fss`, `OprB5.fss`: `explorations/reviews/run3-questions-2026-12-20.md`, section 5. |
+
+### Row 1565
+
+rewritten
+
+| 1565 | the 8- and 16-bit integer types `ZZ8`, `ZZ16`, `NN8` and `NN16` declare no implicit coercion into `RR32` or `RR64`, though every value of each is exact in both, as the curator's rule makes an exact conversion implicit | CONTESTED | design limit (library) | `basic/conversions-coercions.tex`, "Principles of Coercion" | ProjectFortress/tests/SmallIntegerTypes.fss | climb batch 42 rung I | siblings: 575. With the eight edges a `ZZ8` or `ZZ16` with an `NN16` reaches `ZZ32` and `RR32`, neither coercing into the other: each operator both declare is 'Ambiguous coercion', and a generic call takes its bound, against the same rule's promotion to the narrowest common type. The team's sources do not settle it (`explorations/reviews/small-types-float-coercions-2026-12-19.md`); the overloading rules of a component's declarations (`basic/components/source-code.tex`, "Import Statements") do not, since the edges refuse calls, not declarations. Waits with R-575 on review-queue items 21 and 281; `dMax.asRR64` in the test writes the conversion. |
+
+### Row 1513
+
+rewritten
+
+| 1513 | both paths load an object whose own method `x()` redeclares an inherited getter `x`, or whose own field or getter `x` redeclares an inherited `x()`, and run the object's declaration for `O.x` and `O.x()`; whether a redeclaration at the getter's parameter type breaks the getter rule is open | CONTESTED | implementation gap (checker) | `basic/traits.tex`, "Method Declarations" | explorations/reviews/dispatch-edge-suite-2026-12-17/probes/DeGetterBesideOwnMethod.fss | the dispatch edge-suite design | "Getter names may not overlap ordinary method names." It turns on "inherits" (same section): an own declaration at an inherited one's parameter type keeps it from being inherited, so the object provides no getter `x` (accepted, the reading of `ExprDisambiguator.checkAccessorsBesideInherited`); or the rule spans a type and its supertraits (refused). The overloading rules (`components/source-code.tex`, "Import Statements") do not settle it: the pair is no overload. `Object` declares getters `asString` and `toString`, which the library redeclares as methods 215 times (`Library/FortressAst.fss`, 203); `basic-lib/objects.tex` declares `toString()` a method. Siblings: 1494. |
+
+### Row 1516
+
+rewritten
+
+| 1516 | both paths load a type that declares a dotted and a functional method of one name in its own body, `m(x: String)` beside `m(self, x: ZZ32)`, or a field beside a functional method of its name, and a type below it that inherits the pair from it alone; `O.m("s")` and `m(O, a)` each run | NEGATIVE-VERIFIED | implementation gap (checker) | `advanced/overloading.tex`, "Principles of Overloading" | explorations/reviews/dispatch-edge-suite-2026-12-17/probes/RvDottedAndFunctionalOneBody.fss | the dispatch edge-suite design's review | siblings: 1517. Name binding refuses the pair on both paths where one is inherited and its members come from two bodies or more (`tests/DottedAndFunctionalOneNameRefused`), not a pair of one body, which the team's `compiler_tests/XXX9c` pins valid (`Compiled9.c.fss:77-87`): fork X29's narrower reading, the repair the curator's. Walk refused it on the base. Field: `explorations/compile-ladder/rung-walk-load-check-overloads/probes/FieldBesideFunctionalMethod.fss`. A pair of one body beside an own redeclaration of an inherited member of its name is refused: `O extends T` declaring `m(self, x: ZZ32)` and `m(x: String)`, `T` `m(self, x: ZZ32)`. |
+
+### Row 1577
+
+rewritten
+
+| 1577 | under walk, an object's two dotted methods of different numbers of parameters are not read by the Subtype Rule: `m(x: Any): String` beside `m(a: ZZ32, b: ZZ32): ZZ32` in `object O` loads, and `O.m(n, n)` runs the second; the compiled checker accepts the object too | NEGATIVE-VERIFIED | implementation gap (walk) | `advanced/overloading.tex`, "Subtype Rule" | none | climb batch 42c rung W3 | siblings: 1551, 1545. A dotted call's tuple `(ZZ32, ZZ32)` lies below `Any` (`basic/overloading.tex`, "Applicability to Dotted Method Calls"), so the second is more specific and `ZZ32` must lie below `String`. Walk reads two lengths only over a generic object's instances (`OverloadedFunction.refuseOverInstances`); read at every object it refuses the library's `Map` (R-1578), so the narrower reading stands by fork X29. Probe `object O`: walk prints `6`, `any`; `FORTRESS_LIBRARY=one fortress typecheck` exits 0, though it refuses the top-level form (R-1551). The trait form, `trait U extends T`'s own `m(x: Any)` beside `T`'s two-parameter `m`, loads on both paths. |
+
+### Row 1578
+
+rewritten
+
+| 1578 | the library's trait `Map` declares `member(x: Key): Maybe[\Val\]` beside `member(x: Key, v: Val): Val`, which the rules refuse over every instance: where `Key` holds a pair the second is more specific and `Val` is not below `Maybe[\Val\]`; the checker refuses `Library/Map.fss`; walk loads it | NEGATIVE-VERIFIED | implementation gap (library) | `advanced/overloading.tex`, "Subtype Rule" | none | climb batch 42c rung W3 | siblings: 1577, 1545. `FORTRESS_LIBRARY=one fortress typecheck Map.fss` on a copy: 'Invalid overloading of member in trait Map', 1 error. Walk's dotted reading across two lengths at each instance made refused it at its first map whose `Key` holds a pair, and `tests/QuickCheckTest.fss`, `tests/ReflectiveQuickCheckTest.fss` and `tests/CovariantCollectionArmsWalk.fss` stopped there (`ant testSystem` at b21c822cc6); the repair changes the library's api (`Library/Map.fsi:32-36`) and its callers, the curator's to decide (fork X29). |
