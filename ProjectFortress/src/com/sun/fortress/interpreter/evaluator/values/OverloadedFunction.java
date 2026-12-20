@@ -1348,24 +1348,21 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
      * the inner one (returnRuleAtEveryInstance; the Return Type Rule); where
      * neither lies inside the other, valid where a third declaration below
      * both holds their overlap (genericMeetCovered, methodOverlapCovered),
-     * and otherwise refused (the Meet Rule).  Two dotted methods without
-     * static parameters of different numbers of parameters are read across
-     * their lengths (acrossLengths).  A generic method beside one without
-     * static parameters, two generic methods of different numbers of
-     * parameters, and a pair with a varargs parameter, are not read.
+     * and otherwise refused (the Meet Rule).  A generic method beside one
+     * without static parameters, a pair of different numbers of parameters,
+     * and a pair with a varargs parameter, are not read.
      */
     static private DomainReading methodPairValid(Overload o1, Overload o2, Collection<Overload> all) {
         SingleFcn f = o1.getFn();
         SingleFcn g = o2.getFn();
         List<FType> d1 = f.getNormalizedDomain();
         List<FType> d2 = g.getNormalizedDomain();
-        if (hasRest(d1) || hasRest(d2)) return DomainReading.NOT_READ;
+        if (hasRest(d1) || hasRest(d2) || d1.size() != d2.size()) return DomainReading.NOT_READ;
         boolean generic = DottedMethodApplication.isSymbolicInstance(f);
         if (generic != DottedMethodApplication.isSymbolicInstance(g)) return DomainReading.NOT_READ;
         if (!generic && (f instanceof GenericFunctionOrMethod || g instanceof GenericFunctionOrMethod)) {
             return DomainReading.NOT_READ;
         }
-        if (d1.size() != d2.size()) return generic ? DomainReading.NOT_READ : acrossLengths(f, g, true);
         try {
             FType r1 = ((MethodClosure) f).getDefiner();
             FType r2 = ((MethodClosure) g).getDefiner();
@@ -1448,7 +1445,9 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
      * mentions a static parameter is read over every instance: each with its
      * receiver (Overload.MethodOverload), a pair of them that mentions a
      * static parameter is read by the rules for dotted methods
-     * (methodPairValid) and refused where they refuse it.  A pair that
+     * (methodPairValid), two of different numbers of parameters across
+     * their lengths (acrossLengths), and refused where they refuse it.  A
+     * pair that
      * excludes at some position at every instance (excludesAtSomePosition)
      * is valid; a pair whose parameter types mention none is the same at
      * every instance and is checked at each instance made
@@ -1465,7 +1464,8 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
                 List<FType> d2 = o2.getFn().getNormalizedDomain();
                 if (!mentionsSymbolic(FTypeTuple.make(d1)) && !mentionsSymbolic(FTypeTuple.make(d2))) continue;
                 if (excludesAtSomePosition(d1, d2)) continue;
-                DomainReading read = methodPairValid(o1, o2, all);
+                DomainReading read = d1.size() == d2.size() ? methodPairValid(o1, o2, all) :
+                                     acrossLengths(o1.getFn(), o2.getFn(), true);
                 if (read != DomainReading.VALID && read != DomainReading.NOT_READ) {
                     exclDumpSkip();
                     error(o1, o2, within, ruleFailure(read, o1, o2));
