@@ -76,7 +76,10 @@ tests/DispatchRenamedGenericArmWalk.fss	one
 tests/DispatchSwappedGenericArmWalk.fss	one
 tests/DispatchSymmetricSortedWalk.fss	one
 tests/DivPrecedence.fss	one
+tests/DottedMethodMeetGenericObjectBoxWalk.fss	one
+tests/DottedMethodMeetGenericObjectPairWalk.fss	one
 tests/DottedMethodMeetOwnWiderWalk.fss	one
+tests/DottedMethodMeetTraitOwnWiderWalk.fss	one
 tests/DottedMethodScopeInheritance.fss	one
 tests/DottedVarargsMethodDispatch.fss	one
 tests/DoubleStruckNumberAliases.fss	one
@@ -245,6 +248,7 @@ tests/RangeTupleShiftWalk.fss	one
 tests/RatioReadAtQQWalk.fss	one
 tests/RationalTest.fss	one
 tests/ReplicaTest.fss	one
+tests/ReturnRuleAnyBesideTwoParamsRefused.fss	one
 tests/ReturnRuleTupleInstanceRefused.fss	one
 tests/SaturatingOperatorsWalk.fss	one
 tests/SequentialGeneratorMap.fss	one
