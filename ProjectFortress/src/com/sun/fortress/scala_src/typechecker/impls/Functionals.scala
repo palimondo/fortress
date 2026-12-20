@@ -218,7 +218,8 @@ trait Functionals { self: STypeChecker with Common =>
     candidateOrError.left.map { c =>
       AppCandidate(c.arrow, liftedSargs ++ c.sargs, c.args, c.overloading, c.fnl)
     } match {
-      case Left(c) => unmetCondition(arrow, liftedArrow, liftedSargs, c.sargs.drop(liftedSargs.size)) match {
+      case Left(c) => unmetCondition(arrow, liftedArrow, liftedSargs, c.sargs.drop(liftedSargs.size),
+                                     preCandidate.overloading.exists(o => namesConstructor(o.getOriginalName))) match {
         case Some(msg) => Right(UnmetConditionError(arrow, c.sargs.drop(liftedSargs.size), msg))
         case None => Left(c)
       }
@@ -230,10 +231,14 @@ trait Functionals { self: STypeChecker with Common =>
    * The first size condition of the arrow's declaration that the call does
    * not meet, as its message: one false at the static arguments, or one that
    * names a size still open and that no where clause around the call states
-   * alike (the design's decision 2). None where every condition is met.
+   * alike (the design's decision 2). None where every condition is met. At
+   * an object's constructor, whose arrow carries the object's where clause,
+   * the condition is decided as at a use of the object's type: an open one
+   * where the instance is made.
    */
   def unmetCondition(arrow: ArrowType, liftedArrow: ArrowType,
-                     liftedSargs: List[StaticArg], sargs: List[StaticArg]): Option[String] =
+                     liftedSargs: List[StaticArg], sargs: List[StaticArg],
+                     atConstructor: Boolean = false): Option[String] =
     getWhere(arrow) match {
       case Some(SWhereClause(_, _, cs)) if cs.exists(SizeConditions.isCondition) =>
         val vals = new java.util.HashMap[String, java.math.BigInteger]()
@@ -249,6 +254,7 @@ trait Functionals { self: STypeChecker with Common =>
             case java.lang.Boolean.TRUE => None
             case java.lang.Boolean.FALSE => Some(SizeConditions.show(c, vals))
             case _ if SizeConditions.isClosed(c, vals) => Some(SizeConditions.explain(c, vals))
+            case _ if atConstructor => None
             case _ =>
               val here = SizeConditions.substitute(c, exprs)
               if (analyzer.env.conditions.exists(h => SizeConditions.alike(h, here))) None
@@ -257,6 +263,17 @@ trait Functionals { self: STypeChecker with Common =>
         }.headOption
       case _ => None
     }
+
+  /**
+   * Whether a functional's name is an object's, so that a reference to it is
+   * the object's constructor, whose arrow carries the object's where clause
+   * (STypeEnv): its size conditions are decided as at a use of the object's
+   * type.
+   */
+  def namesConstructor(name: IdOrOpOrAnonymousName): Boolean = name match {
+    case id: Id => toOption(traits.typeCons(id)).exists(_.isInstanceOf[ObjectTraitIndex])
+    case _ => false
+  }
 
   /**
    * Check that the arrow type is applicable to these args with static argument
@@ -2457,10 +2474,7 @@ trait Functionals { self: STypeChecker with Common =>
       // decided at the written args, at the call (unmetCondition); an object's,
       // which its constructor's arrow carries, where the type that the
       // constructor makes is used (TypeWellFormedChecker).
-      lazy val constructs = name match {
-        case id: Id => toOption(traits.typeCons(id)).exists(_.isInstanceOf[ObjectTraitIndex])
-        case _ => false
-      }
+      lazy val constructs = namesConstructor(name)
       def rewriteOverloading(o: Overloading): Option[Overloading] = {
         o match {
         case ov@SOverloading(_, _, _, Some(ty), _) if sargs.isEmpty => Some(ov)

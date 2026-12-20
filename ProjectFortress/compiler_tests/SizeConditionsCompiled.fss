@@ -20,7 +20,7 @@ widen[\nat k\](o: Octet): Word[\k\] where { k >= 3 } = do
 end
 halfWidth[\nat k\](x: Word[\k\]): ZZ32 where { k > 1 } = 2^(k-1)
 
-under4[\nat n\](x: Bytes[\n\]): ZZ32 where { n < 4 } = x.n
+under4[\nat j\](x: Bytes[\j\]): ZZ32 where { j < 4 } = x.n
 
 object Cell[\nat k\](w: ZZ32) where { k < 4 }
   coerce(x: Bytes[\k\]) = Cell[\k\](under4(x))
