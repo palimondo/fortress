@@ -45,6 +45,7 @@ public final class simpleShortArith {
     public static int shortLcm(int a, int b) { return SmallIntegers.lcm(a, b, MIN, MAX); }
     public static int shortOverflowingChoose(int n, int k) { return SmallIntegers.choose(n, k, MIN, MAX); }
     public static int shortPower(int a, int b) { return SmallIntegers.power(a, b, MIN, MAX); }
+    public static int shortShift(int a, int b) { return SmallIntegers.shift(a, b, MIN, MAX); }
 
     /* Arithmetic that keeps the low bits. */
     public static int shortWrappingAdd(int a, int b) { return SmallIntegers.wrap((long) a + b, MIN, MAX); }

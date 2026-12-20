@@ -519,6 +519,7 @@ trait Integral[\I extends Integral[\I\]\] extends { StandardTotalOrder[\I\], Mul
     abstract opr BITXOR(self,b:I):I
     abstract opr LSHIFT(self,b:AnyIntegral):I
     abstract opr RSHIFT(self,b:AnyIntegral):I
+    abstract opr <<<(self,b:AnyIntegral):I
     abstract opr BITNOT(self):I
     abstract opr ^(self, b:AnyIntegral):I
     abstract opr /(self, other:I):QQ
@@ -598,6 +599,8 @@ value object NN64 extends { AnyIntegral, Integral[\NN64\] }
     opr LSHIFT(self,b:AnyIntegral):NN64
     opr RSHIFT(self,b:ZZ64):NN64
     opr RSHIFT(self,b:AnyIntegral):NN64
+    opr <<<(self,b:ZZ32):NN64
+    opr <<<(self,b:AnyIntegral):NN64
     opr BITNOT(self):NN64
     opr ^(self, b:ZZ32):NN64
     opr ^(self, b:AnyIntegral):NN64
@@ -684,6 +687,8 @@ value object ZZ32 extends { AnyIntegral, Integral[\ZZ32\], Index }
     opr LSHIFT(self,b:AnyIntegral):ZZ32
     opr RSHIFT(self,b:ZZ32):ZZ32
     opr RSHIFT(self,b:AnyIntegral):ZZ32
+    opr <<<(self,b:ZZ32):ZZ32
+    opr <<<(self,b:AnyIntegral):ZZ32
     opr BITNOT(self):ZZ32
     opr ^(self, b:ZZ32):ZZ32
     opr ^(self, b:AnyIntegral):ZZ32
@@ -773,6 +778,8 @@ value object ZZ64 extends { AnyIntegral, Integral[\ZZ64\] }
     opr LSHIFT(self,b:AnyIntegral):ZZ64
     opr RSHIFT(self,b:ZZ64):ZZ64
     opr RSHIFT(self,b:AnyIntegral):ZZ64
+    opr <<<(self,b:ZZ32):ZZ64
+    opr <<<(self,b:AnyIntegral):ZZ64
     opr BITNOT(self):ZZ64
     opr ^(self, b:ZZ32):ZZ64
     opr ^(self, b:AnyIntegral):ZZ64
@@ -857,6 +864,8 @@ value object ZZ extends { AnyIntegral, Integral[\ZZ\] }
     opr LSHIFT(self, b:AnyIntegral): ZZ
     opr RSHIFT(self, b:ZZ32): ZZ
     opr RSHIFT(self, b:AnyIntegral): ZZ
+    opr <<<(self, b:ZZ32): ZZ
+    opr <<<(self, b:AnyIntegral): ZZ
     opr BITNOT(self): ZZ
     opr ^(self, b:ZZ32):ZZ
     opr ^(self, b:AnyIntegral):ZZ

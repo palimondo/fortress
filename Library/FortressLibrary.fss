@@ -824,6 +824,7 @@ trait Integral[\I extends Integral[\I\]\] extends { StandardTotalOrder[\I\], Mul
     opr BITXOR(self,b:I):I
     opr LSHIFT(self,b:AnyIntegral):I
     opr RSHIFT(self,b:AnyIntegral):I
+    opr <<<(self,b:AnyIntegral):I
     opr BITNOT(self):I
     opr ^(self, b:AnyIntegral):I
     opr |\self/|: I = self
@@ -832,8 +833,9 @@ trait Integral[\I extends Integral[\I\]\] extends { StandardTotalOrder[\I\], Mul
 end
 
 (* A shift's count of any integer type as a ZZ32: a count beyond the ZZ32 range
-   saturates at 2^31-1 in magnitude, which each shift of a ZZ32 or a ZZ reads as
-   a count beyond the width of what it shifts. *)
+   saturates at 2^31-1 in magnitude, which each shift of a ZZ32 or a ZZ, and the
+   checked shift <<< of a ZZ64 or an NN64, reads as a count beyond the width of
+   what it shifts. *)
 private shiftCount32(b:AnyIntegral):ZZ32 =
     typecase b of
         c:ZZ32 => c
@@ -1004,6 +1006,9 @@ value object ZZ32 extends { AnyIntegral, Integral[\ZZ32\], Index }
     opr RSHIFT(self,b:ZZ32):ZZ32 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intBitRightShift")
     opr RSHIFT(self,b:AnyIntegral):ZZ32 = self RSHIFT shiftCount32(b)
+    opr <<<(self,b:ZZ32):ZZ32 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intShift")
+    opr <<<(self,b:AnyIntegral):ZZ32 = self <<< shiftCount32(b)
     opr BITNOT(self):ZZ32 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intBitNot")
     opr ^(self, b:ZZ32):ZZ32 =
@@ -1142,6 +1147,9 @@ value object ZZ64 extends { AnyIntegral, Integral[\ZZ64\] }
     opr RSHIFT(self,b:ZZ64):ZZ64 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleLongArith.longBitRightShift")
     opr RSHIFT(self,b:AnyIntegral):ZZ64 = self RSHIFT shiftCount64(b)
+    opr <<<(self,b:ZZ32):ZZ64 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleLongArith.longShift")
+    opr <<<(self,b:AnyIntegral):ZZ64 = self <<< shiftCount32(b)
     opr BITNOT(self):ZZ64 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleLongArith.longBitNot")
     opr ^(self, b:ZZ32):ZZ64 =
@@ -1272,6 +1280,9 @@ value object NN64 extends { AnyIntegral, Integral[\NN64\] }
     opr RSHIFT(self,b:ZZ64):NN64 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedLongArith.unsignedLongBitRightShift")
     opr RSHIFT(self,b:AnyIntegral):NN64 = self RSHIFT shiftCount64(b)
+    opr <<<(self,b:ZZ32):NN64 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedLongArith.unsignedLongShift")
+    opr <<<(self,b:AnyIntegral):NN64 = self <<< shiftCount32(b)
     opr BITNOT(self):NN64 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedLongArith.unsignedLongBitNot")
     opr ^(self, b:ZZ32):NN64 =
@@ -1416,6 +1427,8 @@ value object ZZ extends { AnyIntegral, Integral[\ZZ\] }
     opr RSHIFT(self, b:ZZ32): ZZ =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleArbitraryPrecisionArith.bigBitRightShift")
     opr RSHIFT(self, b:AnyIntegral): ZZ = self RSHIFT shiftCount32(b)
+    opr <<<(self, b:ZZ32): ZZ = shift(self, b)
+    opr <<<(self, b:AnyIntegral): ZZ = shift(self, b)
     shift(self, k:ZZ32): ZZ =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleArbitraryPrecisionArith.shiftLeft")
     shift(self, k:AnyIntegral): ZZ = shift(self, shiftCount32(k))

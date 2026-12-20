@@ -377,6 +377,9 @@ value object NN32 extends { AnyIntegral, Integral[\NN32\] }
     opr RSHIFT(self,b:ZZ32):NN32 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedIntArith.unsignedIntBitRightShift")
     opr RSHIFT(self,b:AnyIntegral):NN32 = self RSHIFT countNN32(b)
+    opr <<<(self,b:ZZ32):NN32 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedIntArith.unsignedIntShift")
+    opr <<<(self,b:AnyIntegral):NN32 = self <<< countNN32(b)
     opr BITNOT(self):NN32 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedIntArith.unsignedIntBitNot")
     opr ^(self, b:ZZ32):NN32 =
@@ -503,6 +506,9 @@ value object ZZ8 extends { AnyIntegral, Integral[\ZZ8\] }
     opr RSHIFT(self,b:ZZ32):ZZ8 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleByteArith.byteBitRightShift")
     opr RSHIFT(self,b:AnyIntegral):ZZ8 = self RSHIFT countNN32(b)
+    opr <<<(self,b:ZZ32):ZZ8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleByteArith.byteShift")
+    opr <<<(self,b:AnyIntegral):ZZ8 = self <<< countNN32(b)
     opr BITNOT(self):ZZ8 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleByteArith.byteBitNot")
     opr ^(self, b:ZZ32):ZZ8 =
@@ -623,6 +629,9 @@ value object ZZ16 extends { AnyIntegral, Integral[\ZZ16\] }
     opr RSHIFT(self,b:ZZ32):ZZ16 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleShortArith.shortBitRightShift")
     opr RSHIFT(self,b:AnyIntegral):ZZ16 = self RSHIFT countNN32(b)
+    opr <<<(self,b:ZZ32):ZZ16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleShortArith.shortShift")
+    opr <<<(self,b:AnyIntegral):ZZ16 = self <<< countNN32(b)
     opr BITNOT(self):ZZ16 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleShortArith.shortBitNot")
     opr ^(self, b:ZZ32):ZZ16 =
@@ -742,6 +751,9 @@ value object NN8 extends { AnyIntegral, Integral[\NN8\] }
     opr RSHIFT(self,b:ZZ32):NN8 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedByteArith.unsignedByteBitRightShift")
     opr RSHIFT(self,b:AnyIntegral):NN8 = self RSHIFT countNN32(b)
+    opr <<<(self,b:ZZ32):NN8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedByteArith.unsignedByteShift")
+    opr <<<(self,b:AnyIntegral):NN8 = self <<< countNN32(b)
     opr BITNOT(self):NN8 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedByteArith.unsignedByteBitNot")
     opr ^(self, b:ZZ32):NN8 =
@@ -861,6 +873,9 @@ value object NN16 extends { AnyIntegral, Integral[\NN16\] }
     opr RSHIFT(self,b:ZZ32):NN16 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedShortArith.unsignedShortBitRightShift")
     opr RSHIFT(self,b:AnyIntegral):NN16 = self RSHIFT countNN32(b)
+    opr <<<(self,b:ZZ32):NN16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedShortArith.unsignedShortShift")
+    opr <<<(self,b:AnyIntegral):NN16 = self <<< countNN32(b)
     opr BITNOT(self):NN16 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedShortArith.unsignedShortBitNot")
     opr ^(self, b:ZZ32):NN16 =

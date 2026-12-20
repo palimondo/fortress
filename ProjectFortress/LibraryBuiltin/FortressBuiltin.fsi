@@ -181,6 +181,8 @@ value object NN32 extends { AnyIntegral, Integral[\NN32\] }
     opr LSHIFT(self,b:AnyIntegral):NN32
     opr RSHIFT(self,b:ZZ32):NN32
     opr RSHIFT(self,b:AnyIntegral):NN32
+    opr <<<(self,b:ZZ32):NN32
+    opr <<<(self,b:AnyIntegral):NN32
     opr BITNOT(self):NN32
     opr ^(self, b:ZZ32):NN32
     opr ^(self, b:AnyIntegral):NN32
@@ -253,6 +255,8 @@ value object ZZ8 extends { AnyIntegral, Integral[\ZZ8\] }
     opr LSHIFT(self,b:AnyIntegral):ZZ8
     opr RSHIFT(self,b:ZZ32):ZZ8
     opr RSHIFT(self,b:AnyIntegral):ZZ8
+    opr <<<(self,b:ZZ32):ZZ8
+    opr <<<(self,b:AnyIntegral):ZZ8
     opr BITNOT(self):ZZ8
     opr ^(self, b:ZZ32):ZZ8
     opr ^(self, b:AnyIntegral):ZZ8
@@ -322,6 +326,8 @@ value object ZZ16 extends { AnyIntegral, Integral[\ZZ16\] }
     opr LSHIFT(self,b:AnyIntegral):ZZ16
     opr RSHIFT(self,b:ZZ32):ZZ16
     opr RSHIFT(self,b:AnyIntegral):ZZ16
+    opr <<<(self,b:ZZ32):ZZ16
+    opr <<<(self,b:AnyIntegral):ZZ16
     opr BITNOT(self):ZZ16
     opr ^(self, b:ZZ32):ZZ16
     opr ^(self, b:AnyIntegral):ZZ16
@@ -391,6 +397,8 @@ value object NN8 extends { AnyIntegral, Integral[\NN8\] }
     opr LSHIFT(self,b:AnyIntegral):NN8
     opr RSHIFT(self,b:ZZ32):NN8
     opr RSHIFT(self,b:AnyIntegral):NN8
+    opr <<<(self,b:ZZ32):NN8
+    opr <<<(self,b:AnyIntegral):NN8
     opr BITNOT(self):NN8
     opr ^(self, b:ZZ32):NN8
     opr ^(self, b:AnyIntegral):NN8
@@ -460,6 +468,8 @@ value object NN16 extends { AnyIntegral, Integral[\NN16\] }
     opr LSHIFT(self,b:AnyIntegral):NN16
     opr RSHIFT(self,b:ZZ32):NN16
     opr RSHIFT(self,b:AnyIntegral):NN16
+    opr <<<(self,b:ZZ32):NN16
+    opr <<<(self,b:AnyIntegral):NN16
     opr BITNOT(self):NN16
     opr ^(self, b:ZZ32):NN16
     opr ^(self, b:AnyIntegral):NN16
