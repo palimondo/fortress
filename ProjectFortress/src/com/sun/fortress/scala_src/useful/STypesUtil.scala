@@ -2304,15 +2304,66 @@ object STypesUtil {
     fnsAndArgs.map{case (m: DeclaredMethod, a) => m.ast}.toSet
   }
 
-  /* The getters, setters and dotted methods that the types ws provide, each as its name, its
-   * number of parameters and whether it is a getter or setter: a trait's own, and those that
-   * its supertraits provide less each that an own one of its name and number of parameters
-   * keeps from being inherited (traits.tex, "Method Declarations", "inherits"). */
-  def exprProvidedMembers(ws: Iterable[TraitTypeWhere], env: NameEnv): Set[(String, Int, Boolean)] = {
-    val memo = new java.util.IdentityHashMap[TraitIndex, Set[(String, Int, Boolean)]]()
-    def ofType(b: BaseType, visiting: Set[AnyRef]): Set[(String, Int, Boolean)] = b match {
-      case t@STraitType(_, id, _, _) => env.typeConsIndex(id) match {
-        case i: TraitIndex => ofIndex(i, visiting)
+  /* A member that a type provides, as name binding reads it: its name, the number of its
+   * parameters (count) and their types where name binding knows them (types, else None),
+   * self's not counted, whether it is a getter or setter (accessor), and the position of
+   * its self parameter, -1 but for a functional method. */
+  case class ProvidedMember(name: String, count: Int, types: Option[List[Type]],
+                            accessor: Boolean, self: Int)
+
+  /* The types of the parameters ps where name binding knows each: written, neither varargs
+   * nor keyword, and naming only types that env holds as traits or objects (an alias, which
+   * the expansion has not yet replaced, is not known) or static parameters; None if the
+   * declaration has static parameters of its own, or if any one is not known. */
+  def exprParamTypes(ps: List[Param], ownStaticParams: Boolean, env: NameEnv): Option[List[Type]] =
+    if (ownStaticParams) None
+    else {
+      val ts = ps.map(p =>
+        if (p.getVarargsType.isSome || p.getDefaultExpr.isSome) None
+        else toOption(NU.optTypeOrPatternToType(p.getIdType)).filter(knownToNameBinding(_, env)))
+      if (ts.forall(_.isDefined)) Some(ts.map(_.get)) else None
+    }
+
+  def knownToNameBinding(t: Type, env: NameEnv): Boolean = {
+    var known = true
+    object names extends Walker {
+      override def walk(x: Any): Any = x match {
+        case STraitType(_, id, _, _) =>
+          (try { env.typeConsIndex(id) } catch { case _: Exception => null }) match {
+            case _: TraitIndex =>
+            case _ => known = false
+          }
+          super.walk(x)
+        case _ => super.walk(x)
+      }
+    }
+    names(t)
+    known
+  }
+
+  /* Whether the parameter lists of the members a and b are one, as name binding can tell:
+   * their types where it knows both's, each pair the same type, else their number. */
+  def sameParameters(a: ProvidedMember, b: ProvidedMember): Boolean =
+    a.count == b.count && ((a.types, b.types) match {
+      case (Some(x), Some(y)) => x.zip(y).forall { case (s, t) =>
+        try { com.sun.fortress.nodes_util.NodeComparator.compare(s, t) == 0 }
+        catch { case _: Exception => true } }
+      case _ => true })
+
+  /* Whether the member o, declared by a type, keeps the member p of a supertrait from being
+   * inherited: one name, self at one position, and one parameter list. */
+  def keepsOut(o: ProvidedMember, p: ProvidedMember): Boolean =
+    o.name == p.name && o.self == p.self && sameParameters(o, p)
+
+  /* The getters, setters, dotted methods and functional methods that the types ws provide,
+   * each as a ProvidedMember: a trait's own, and those that its supertraits provide, at the
+   * instance that its extends clause names, less each that an own one keeps from being
+   * inherited (keepsOut; traits.tex, "Method Declarations", "inherits"). */
+  def exprProvidedMembers(ws: Iterable[TraitTypeWhere], env: NameEnv): Set[ProvidedMember] = {
+    val memo = new java.util.IdentityHashMap[TraitIndex, Set[ProvidedMember]]()
+    def ofType(b: BaseType, visiting: Set[AnyRef]): Set[ProvidedMember] = b match {
+      case t@STraitType(_, id, args, _) => env.typeConsIndex(id) match {
+        case i: TraitIndex => atInstance(ofIndex(i, visiting), i, t.getArgs)
         // an alias: the type that it stands for, as uberInheritedMethods reads it
         case a: TypeAliasIndex if !visiting(a) =>
           com.sun.fortress.compiler.TypeAliasExpander.instance(a, t.getArgs) match {
@@ -2323,16 +2374,32 @@ object STypesUtil {
       }
       case _ => Set()
     }
-    def ofIndex(t: TraitIndex, visiting: Set[AnyRef]): Set[(String, Int, Boolean)] =
+    // the members of the trait i, read over its static parameters, at the arguments args
+    def atInstance(ms: Set[ProvidedMember], i: TraitIndex, args: JList[StaticArg]): Set[ProvidedMember] = {
+      val ps = i.staticParameters
+      if (ps.isEmpty) ms
+      else if (ps.size != args.size) ms.map(_.copy(types = None))
+      else {
+        val r = new StaticTypeReplacer(ps, args)
+        ms.map(m => m.copy(types = m.types.map(_.map(r.replaceIn(_)))))
+      }
+    }
+    def member(f: Functional, accessor: Boolean): ProvidedMember = {
+      val self = f match { case h: HasSelfType => h.selfPosition; case _ => -1 }
+      val ps = toListFromImmutable(f.parameters).zipWithIndex.filter(_._2 != self).map(_._1)
+      ProvidedMember(f.name.getText, ps.size, exprParamTypes(ps, !f.staticParameters.isEmpty, env),
+                     accessor, self)
+    }
+    def ofIndex(t: TraitIndex, visiting: Set[AnyRef]): Set[ProvidedMember] =
       if (visiting(t)) Set()
       else if (memo.containsKey(t)) memo.get(t)
       else {
-        val own = t.getters.values.toSet.map((m: FieldGetterMethod) => (m.name.getText, m.parameters.size, true)) ++
-                  t.setters.values.toSet.map((m: FieldSetterMethod) => (m.name.getText, m.parameters.size, true)) ++
-                  toSet(t.dottedMethods.secondSet).map((m: DeclaredMethod) => (m.name.getText, m.parameters.size, false))
-        val kept = own.map(m => (m._1, m._2))
+        val own = t.getters.values.toSet.map((m: FieldGetterMethod) => member(m, true)) ++
+                  t.setters.values.toSet.map((m: FieldSetterMethod) => member(m, true)) ++
+                  toSet(t.dottedMethods.secondSet).map((m: DeclaredMethod) => member(m, false)) ++
+                  toSet(t.functionalMethods.secondSet).map((m: FunctionalMethod) => member(m, false))
         val inherited = t.extendsTypes.toList.flatMap(w => ofType(w.getBaseType, visiting + t))
-        val provided = own ++ inherited.filter(m => !kept((m._1, m._2)))
+        val provided = own ++ inherited.filter(p => !own.exists(o => keepsOut(o, p)))
         memo.put(t, provided)
         provided
       }

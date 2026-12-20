@@ -1003,38 +1003,53 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
    * Getter and setter names may not overlap ordinary method names (traits.tex, "Method
    * Declarations"), among the members that a trait, object or object expression provides
    * where it inherits one of the two: its own, and the ones that its supertraits provide
-   * less each that an own declaration of its name at an equal parameter type keeps from
-   * being inherited, the parameter types read here by their number. An overlap of its own
-   * declarations is partitionDecls's. Each refusal is reported at the own declaration, or at
-   * the declaration (at) where both members are inherited.
+   * less each that an own declaration of its name keeps from being inherited, its
+   * parameter types read where name binding knows them, else their number
+   * (STypesUtil.keepsOut). An overlap of its own declarations is partitionDecls's. Each
+   * refusal is reported at the own declaration, or at the declaration (at) where both
+   * members are inherited.
    */
   private def checkAccessorsBesideInherited(params: Option[List[Param]], decls: List[Decl],
                                             fns: Set[FnDecl], extendsClause: List[TraitTypeWhere],
                                             at: HasAt): Unit = {
     // its own fields, getters and setters, each a getter with no parameter, a setter with one
-    def accessor(name: Id, settable: Boolean) =
-      (name, 0) :: (if (settable) List((name, 1)) else Nil)
-    val ownAccessors: List[(Id, Int)] =
-      params.getOrElse(Nil).flatMap(p => accessor(p.getName, p.getMods.isSettable || p.getMods.isVar)) ++
+    def member(name: Id, ps: List[Param], types: Option[List[Type]]) =
+      ProvidedMember(name.getText, ps.size, types, true, -1)
+    def field(name: Id, settable: Boolean, t: JOption[TypeOrPattern]) =
+      (name, ProvidedMember(name.getText, 0, Some(Nil), true, -1)) ::
+      (if (settable)
+         List((name, ProvidedMember(name.getText, 1,
+                                    toOption(NU.optTypeOrPatternToType(t))
+                                      .filter(knownToNameBinding(_, env)).map(List(_)),
+                                    true, -1)))
+       else Nil)
+    val ownAccessors: List[(Id, ProvidedMember)] =
+      params.getOrElse(Nil).flatMap(p => field(p.getName, p.getMods.isSettable || p.getMods.isVar,
+                                               p.getIdType)) ++
       decls.flatMap {
         case SVarDecl(_, lhs, _) =>
-          lhs.flatMap(lv => accessor(lv.getName,
-                                     lv.isMutable || lv.getMods.isSettable || lv.getMods.isVar))
-        case SFnDecl(_, SFnHeader(_, mods, name: Id, _, _, _, ps, _), _, _, _) if mods.isGetterSetter =>
-          List((name, ps.size))
+          lhs.flatMap(lv => field(lv.getName,
+                                  lv.isMutable || lv.getMods.isSettable || lv.getMods.isVar,
+                                  lv.getIdType))
+        case SFnDecl(_, SFnHeader(sps, mods, name: Id, _, _, _, ps, _), _, _, _) if mods.isGetterSetter =>
+          List((name, member(name, ps, exprParamTypes(ps, !sps.isEmpty, env))))
         case _ => Nil
       }
-    val ownAcc = ownAccessors.map { case (id, k) => (id.getText, k) }.toSet
-    val ownMeth = fns.flatMap(fd => NU.getName(fd) match {
-      case id: Id => Some((id.getText, NU.getParams(fd).size))
+    val ownAcc = ownAccessors.map(_._2)
+    val ownMeth = fns.toList.flatMap(fd => NU.getName(fd) match {
+      case id: Id =>
+        val ps = toListFromImmutable(NU.getParams(fd))
+        Some(ProvidedMember(id.getText, ps.size,
+                            exprParamTypes(ps, !NU.getStaticParams(fd).isEmpty, env), false, -1))
       case _ => None
     })
-    val accNames = ownAcc.map(_._1)
-    val methNames = ownMeth.map(_._1)
+    val accNames = ownAcc.map(_.name).toSet
+    val methNames = ownMeth.map(_.name).toSet
     val own = ownAcc ++ ownMeth
-    val inherited = exprProvidedMembers(extendsClause, env).filter(m => !own((m._1, m._2)))
-    val inheritedAccNames = inherited.filter(_._3).map(_._1)
-    val inheritedMethNames = inherited.filter(!_._3).map(_._1)
+    val inherited = exprProvidedMembers(extendsClause, env).filter(m =>
+      m.self < 0 && !own.exists(o => keepsOut(o, m)))
+    val inheritedAccNames = inherited.filter(_.accessor).map(_.name)
+    val inheritedMethNames = inherited.filter(!_.accessor).map(_.name)
     for (id <- ownAccessors.map(_._1).distinct
          if inheritedMethNames(id.getText) && !methNames(id.getText))
       error(accessorBesideMethod, id)
