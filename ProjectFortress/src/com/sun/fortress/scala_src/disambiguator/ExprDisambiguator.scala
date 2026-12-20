@@ -704,15 +704,29 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
 
   private def error(s:String, n:HasAt) = errors.add(StaticError.make(s,n))
 
-  private def extendWithMethods(definedDecls: Set[FnDecl]): Unit =
-    extendWithFns(definedDecls,
-                  extractDefinedFnNames(definedDecls.filter(!NU.isFunctionalMethod(_)))
-                  .map(_.asInstanceOf[IdOrOp].getText))
-
-  private def extendWithFns(definedDecls: Set[FnDecl],
-                            allowedShadowings: Set[String]): Unit = {
-    checkForShadowingFunctions(extractDefinedFnNames(definedDecls), allowedShadowings)
-    extendWithFnsNoCheck(definedDecls)
+  /**
+   * The dotted methods that a trait or object declaration or object expression declares or
+   * inherits, in scope in its body. Each one named by an identifier shadows there every
+   * other declaration of its name: a top-level function, and a functional method that
+   * another type provides (declarations.tex, "Reach and Scope of Declarations";
+   * overloading.tex, "Principles of Overloading"). So a call of that name in the body is a
+   * call of those dotted methods alone, and one that none of them takes is a static error.
+   */
+  private def extendWithMethods(definedDecls: Set[FnDecl]): Unit = {
+    checkForShadowingFunctions(extractDefinedFnNames(definedDecls),
+                               extractDefinedFnNames(definedDecls.filter(!NU.isFunctionalMethod(_)))
+                               .map(_.asInstanceOf[IdOrOp].getText))
+    def named(d: FnDecl, text: String) = NU.getName(d) match {
+      case n: Id => n.getText == text
+      case _ => false
+    }
+    env = new LocalFnEnv(env, toJavaSet(definedDecls)) {
+      override def unambiguousFunctionNames(name: IdOrOp): JSet[IdOrOp] = name match {
+        case id: Id if id.getApiName.isNone && definedDecls.exists(named(_, id.getText)) =>
+          toJavaSet(definedDecls.filter(named(_, id.getText)).map(_.getUnambiguousName: IdOrOp))
+        case _ => super.unambiguousFunctionNames(name)
+      }
+    }
   }
 
   private def extendWithFnsNoCheck(definedFunctions: Set[FnDecl]) =
