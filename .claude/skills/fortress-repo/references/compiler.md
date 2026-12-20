@@ -241,7 +241,7 @@ Two notes under `explorations/coordinator/map/` help you find where a fix belong
       bin/fortress run P
 
   For a Scala file, compile it with `java -cp "$CP" scala.tools.nsc.Main -classpath "$CP" -d $Q/classes -encoding UTF-8 X.scala`. Then put the edit into the tree and build it for real.
-- If you refactor the checker or the code generator, as in a consolidation, show that the compiled path's class files stay the same. `explorations/coordinator/tools/byte-oracle/oracle.sh` shows this. It compiles a fixed set of libraries and programs cold, once with the base build (`worktrees.md`) and once with your tree. Then it compares the class files entry by entry. Its header lists the set. The comparison covers the classes that the code generator writes, and those that the class loader stamps while the set's programs run. It covers nothing of walk, and no refusal or message of the checker. If you refactor the checker, also show that the count stage's results stay the same ("The checker's time").
+- If you refactor the checker or the code generator, as in a consolidation, show that the compiled path's class files stay the same. `explorations/coordinator/tools/byte-oracle/oracle.sh` shows this. It compiles a fixed set of libraries and programs cold, once with the base build (`worktrees.md`) and once with your tree. Then it compares the class files entry by entry. Its header lists the set. The comparison covers the classes that the code generator writes, and those that the class loader makes while the set's programs run. It covers nothing of walk, and no refusal or message of the checker. If you refactor the checker, also show that the count stage's results stay the same ("The checker's time").
 
   Each side compiles its own tree's sources, with that tree as `FORTRESS_HOME`. A component of the library reads its api from `FORTRESS_HOME`, so with another tree there, its jar differs although nothing changed. The script sets each side's `FORTRESS_HOME` and empty caches itself.
 
@@ -249,7 +249,7 @@ Two notes under `explorations/coordinator/map/` help you find where a fix belong
 
   - 0: no class differs. Cite its `TOTAL` line in your report.
   - 1: a class differs. The `DIFFER` lines name the jars, and the `differs:` lines under them name the classes. Read each class on both sides with `javap -c`. Then fix your change, or say in your report why the difference keeps behaviour.
-  - 2: an argument is wrong, a step failed, or the comparison missed a bit that the script flipped in a jar to test itself. Read the message, the step's log under `tmp/oracle/base/` or `tmp/oracle/head/`, or `tmp/oracle/negative-control.txt`.
+  - 2: an argument is wrong, a step failed, or the negative control failed. In the negative control, the script reads some of your jars with one bit flipped in memory, and checks that the comparison finds each flip. The jars on disk do not change. Read the message, the step's log under `tmp/oracle/base/` or `tmp/oracle/head/`, or `tmp/oracle/negative-control.txt`. If the negative control failed, the run shows nothing about your change. Claim no result from it, and say so in your report.
 - If your change is near transactions, top-level mutable state or the class loader's first load, do the four-thread atomic runs (`gate.md`).
 
 ## The checker's time
