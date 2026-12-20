@@ -23525,3 +23525,9 @@ rewritten
 duplicate of R-757
 
 | 1601 | `fortress compile` of a source whose analyzed entry is up to date writes no jar where the program's jar is missing, and exits 0; the next `fortress run` prints 'Could not load P' | NEGATIVE-VERIFIED | implementation gap (codegen) | silent | none | the C6 mechanism probe of plan 42 | At 8d7128af67, through `old-fortress.sh` with a private caches folder: compile `C6Plain.fss` and `C6Ctx.fss` (`compile-ladder/plan-42/probes/c6-mechanism/`), delete `bytecode_cache/C6Ctx.jar` alone, compile `C6Ctx.fss` again: exit 0, no jar; `run C6Ctx` prints 'Could not load C6Ctx', 'Resource not found : C6Ctx.class'. The reuse is not read in the code. Workaround: delete the program's entries in every cache of the folder, or compile from a fresh copy of the caches. |
+
+### Row 1594
+
+closed by 02e975c84
+
+| 1594 | the gate's step 7 builds under the one library only the fourteen components of `OneLibraryComponents.test`, and links a program only where it imports a helper of `test_library/`, so a `tests/` program that imports another library component, as `System`, dies at run: 'NoClassDefFoundError: System' | NEGATIVE-VERIFIED | implementation gap (tools) | silent | none | climb batch 42c rung P | siblings: 1284. The driver links only where `imports_helper` finds a `test_library/` component (`explorations/compile-ladder/repair-r1-atomic-static/run-subset.sh:91-96`, `:112`, at 47ec9dd496). At 47ec9dd496, `suite-compiled/run.sh` on a probe in `tests/` that imports `System`: 'FAIL one tests/SystemImportProbe.fss run exit 1: java.lang.NoClassDefFoundError', its run 'Resource not found : System.class'; by hand, `fortress link` builds `System` and the probe's run passes. 89 of the 1,092 programs of `tests/` import such a component, 9 `System`, 11 `File`. Workaround: read files through `FortressLibrary`'s `makeJavaBufferedReader`, as `tests/FlatWeightsImmutableArray.fss` does. |
