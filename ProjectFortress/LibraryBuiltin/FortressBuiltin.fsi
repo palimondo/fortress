@@ -118,6 +118,10 @@ value object RR32 extends { Number, StandardPartialOrder[\RR32\], StandardMinMax
         that %MAXNUM% and %MIN% form a lattice with NaN at the bottom.  **)
     opr MINNUM(self, b:RR32):RR32
     opr MAXNUM(self, b:RR32):RR32
+    (** %MINNUMMAX% pairs %MINNUM% with %MAX%, a NaN last, and %MINMAXNUM% pairs
+        %MIN% with %MAXNUM%, a NaN first: the ordered pair of each lattice. **)
+    opr MINNUMMAX(self, b:RR32):(RR32,RR32)
+    opr MINMAXNUM(self, b:RR32):(RR32,RR32)
 end
 
 value object NN32 extends { AnyIntegral, Integral[\NN32\] }

@@ -227,6 +227,10 @@ value object RR32 extends { Number, StandardPartialOrder[\RR32\], StandardMinMax
             r
         end
       end
+    opr MINNUMMAX(self, b:RR32):(RR32,RR32) =
+        if self <= b then (self, b) elif b <= self then (b, self) elif b.isNaN then (self, b) else (b, self) end
+    opr MINMAXNUM(self, b:RR32):(RR32,RR32) =
+        if self <= b then (self, b) elif b <= self then (b, self) elif self.isNaN then (self, b) else (b, self) end
 end
 
 (* A shift's count of any integer type as a ZZ32, for the shifts of an NN32: a
