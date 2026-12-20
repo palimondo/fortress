@@ -23447,3 +23447,9 @@ closed by f84eda392
 closed by f84eda392
 
 | 1537 | a type alias declared in a `where` clause is undefined where its declaration uses it, on both paths: `same[\T\](x: U): U where { type U = T } = x` gives 'U is undefined.' at the parameter and the return type, under walk at load and in the compiled checker on both libraries | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/trait-parameters.tex`, "Where Clauses" | `explorations/compile-ladder/plan-42/probes/type-aliases/AliasWhere.fss` | type-alias probe, plan 42 | siblings: R-18. The clause holds a `WhereTypeAlias` (`ProjectFortress/astgen/Fortress.ast`), which the disambiguator binds in no scope of its declaration and `compiler/TypeAliasExpander.java` does not expand. Workaround: a top-level alias with the same static parameters. |
+
+### Row 1069
+
+note added
+
+| 1069 | `ArrayStoreJUTest.testFourTasksAddIntoOneElementInsideAtomic` can fail in `ant testFast` on a loaded machine: its four tasks wait 60 s at a barrier on a pool of four threads, and the case ends in `AssertionError`; alone it passes in 0.08 s | NEGATIVE-BOUNDED | implementation gap (tests) | silent | `ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/ArrayStoreJUTest.java` | climb batch 33 rung Q | Seen once, in testFast at `3f3984e82f` (load average 9 to 12 on 4 CPUs): 'testFourTasksAddIntoOneElementInsideAtomic took 60.01 sec … java.lang.AssertionError', at `onPool` (`ArrayStoreJUTest.java:197`); the barrier is `:204`, the forks and in-order joins `:218-219`. `ant testOnly -DtestPattern=ArrayStoreJUTest` right after: 8 run, 0 failures. The class reaches no code generator or class loader. Not tried: a pool whose primordial task joins a stolen task while a fourth stays queued, leaving three tasks at the barrier. |
