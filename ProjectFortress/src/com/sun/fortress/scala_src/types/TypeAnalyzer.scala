@@ -25,7 +25,6 @@ import com.sun.fortress.compiler.index.TraitIndex
 import com.sun.fortress.compiler.index.TypeConsIndex
 import com.sun.fortress.compiler.index.ObjectTraitIndex
 import com.sun.fortress.compiler.index.ProperTraitIndex
-import com.sun.fortress.compiler.index.TypeAliasIndex
 
 import com.sun.fortress.compiler.WellKnownNames
 import com.sun.fortress.compiler.Types.ANY
@@ -699,7 +698,7 @@ class TypeAnalyzer(val traits: TraitTable, val env: KindEnv) extends BoundedLatt
                 case Some(v) => noteNorm((n, a)); v
                 case _ =>
                   val before = traits.contextReads
-                  walkTraitTypeInner(t, n, a) match {
+                  walkTraitTypeInner(t) match {
                     case result@STraitType(_, _, aa, _) =>
                        normalizeTraitTypeMemo += ((n, a) -> result)
                        normalizeTraitTypeMemo += ((n, aa) -> result)
@@ -708,17 +707,10 @@ class TypeAnalyzer(val traits: TraitTable, val env: KindEnv) extends BoundedLatt
                   }
               }
             }
-            else walkTraitTypeInner(t, n, a)
+            else walkTraitTypeInner(t)
         }
       }
-      def walkTraitTypeInner(t: TraitType, n: Id, a: List[StaticArg]) = {
-        typeCons(n) match {
-          case ti: TypeAliasIndex =>
-            val params = toListFromImmutable(ti.staticParameters)
-            walk(substitute(a, params, ti.ast.getTypeDef))
-          case _ => super.walk(t)
-        }
-      }
+      def walkTraitTypeInner(t: TraitType) = super.walk(t)
       def walkTupleType(t: TupleType) = {
         if (cacheNormalizeTuple)
           t match { case STupleType(_, e, vt, _) =>
