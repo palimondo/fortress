@@ -1,1 +1,1 @@
-load_exception_contains=has the negative exponent -1
+load_exception_contains=The static argument 2^-1 is out of range for a nat parameter, whose values are those of NN32, and for an int parameter
