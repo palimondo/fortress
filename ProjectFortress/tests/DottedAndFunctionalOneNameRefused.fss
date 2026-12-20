@@ -1,7 +1,7 @@
 component DottedAndFunctionalOneNameRefused
 export Executable
 
-(* A trait or object that has a dotted m(x: String) and a functional m(self, x: ZZ32), in one body or inherited from two traits, is refused: it must not have a functional method and a dotted method of one name, directly or by inheritance (advanced/overloading.tex, section "Principles of Overloading"). *)
+(* A trait or object that has a dotted method and a functional method of one name, in one body, inherited from two traits, or a field's getter beside a functional method, is refused: it must not have a functional method and a dotted method of one name, directly or by inheritance (advanced/overloading.tex, section "Principles of Overloading"). *)
 
 trait T
   m(x: String): String = "dotted"
@@ -17,12 +17,18 @@ trait V
 end
 object W extends V end
 
+object F(j: ZZ32)
+  j(self, x: ZZ32): ZZ32 = x
+end
+
 run(): () = do
     a: ZZ32 = 3
     println(O.m("s"))
     println(m(O, a))
     println(W.k("s"))
     println(k(W, a))
+    println(F(5).j)
+    println(j(F(5), a))
   end
 
 end
