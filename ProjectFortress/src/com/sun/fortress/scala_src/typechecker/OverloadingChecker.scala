@@ -540,8 +540,9 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
             staticParamsInScope = Nil
           }
 
-        // each opr-parameter method beside the unit's operators (trait-parameters.tex,
-        // "Operator Parameters")
+        // what each instance of a type with opr parameters passes, and each opr-parameter
+        // method beside the unit's operators (trait-parameters.tex, "Operator Parameters")
+        checkOprInstances()
         checkOprParameterMethods(kindAndName)
         toJavaList(errors)
     }
@@ -831,6 +832,38 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
             errors = before ++ errors.drop(before.size).filterNot(e => without(e.toString))
           }
         }
+      }
+    }
+
+    /* The two restrictions on the operators that an instance of a trait or object T with opr
+     * parameters passes (trait-parameters.tex, "Operator Parameters"), at each instance that the
+     * unit makes (oprInstances): 1) where T declares or inherits operator methods of one fixity
+     * for two of its opr parameters, the operators passed for them differ; 2) where T declares or
+     * inherits an operator method for an opr parameter and one of the same fixity for an operator
+     * that is not an opr parameter, the operator passed for the parameter is not that operator.
+     * An inherited method's name is the one T gives it (StaticTypeReplacer.replaceIn), and a
+     * method's fixity is that of its operator name. */
+    private def checkOprInstances(): Unit = {
+      val methodsOf = scala.collection.mutable.Map[String, List[(String, Class[_])]]()
+      for (instance@(ti, _, at, _) <- oprInstances) {
+        val tn = NU.nameString(NU.getName(ti.ast))
+        val ops = methodsOf.getOrElseUpdate(tn, providedBy(ti).flatMap {
+          case (f, replacer, _) => replacer.replaceIn(f.name) match {
+            case op: Op => List((op.getText, op.getFixity.getClass: Class[_]))
+            case _ => Nil } }.distinct)
+        val params = oprParameterTexts(ti.staticParameters)
+        def fixities(n: String) = ops.filter(_._1 == n).map(_._2).toSet
+        val passed = passedOperators(instance)
+        for (((p, a, _), i) <- passed.zipWithIndex ; (q, b, _) <- passed.drop(i + 1) ;
+             if a == b && !(fixities(p) & fixities(q)).isEmpty)
+          error(at, "The opr parameters " + p + " and " + q + " of " + tn + " are both given " + a +
+                    ", though " + tn + " declares or inherits operator methods of one fixity for both:" +
+                    "\n    the operators passed for them must differ.")
+        for ((p, a, _) <- passed ;
+             if !params(a) && ops.exists { case (n, fx) => n == a && fixities(p).contains(fx) })
+          error(at, "The opr parameter " + p + " of " + tn + " is given " + a + ", the name of an operator" +
+                    " method of the same fixity that " + tn + " also declares or inherits:" +
+                    "\n    an opr parameter must not be given such a name.")
       }
     }
 
