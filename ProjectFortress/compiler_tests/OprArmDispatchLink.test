@@ -1,0 +1,3 @@
+# The compiled checker accepts a function overloaded by a declaration generic in an opr static parameter, whose return type names that parameter, and the program links.
+tests=OprArmDispatch
+link

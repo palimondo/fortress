@@ -193,12 +193,18 @@ object SNodeUtil {
     if (t.getInfo.getStaticParams.isEmpty) return t
     
     // Make a substitution of [Ti -> Xi] for each static parameter Ti where
-    // Xi is fresh in the static environment.
-    val subst = getStaticParams(t).map(sp => (sp.getName, makeFreshName(sp.getName, env).asInstanceOf[Id]))
+    // Xi is fresh in the static environment: an operator name for an opr
+    // parameter, an identifier for the others (makeFreshName keeps the kind of name).
+    val subst = getStaticParams(t).map(sp => (sp.getName, makeFreshName(sp.getName, env)))
     val renamedType = alphaRename(subst, t).asInstanceOf[Type]
     val renamedStaticParams = getStaticParams(t).zip(subst.map(_._2)).map(x => x match { case (a, b) =>
         val renamedExtendsClause = toList(a.getExtendsClause).map(ty => alphaRename(subst, ty).asInstanceOf[BaseType])
-        NF.makeStaticParam(a, b, toJavaList(renamedExtendsClause))
+        b match {
+          case id: Id => NF.makeStaticParam(a, id, toJavaList(renamedExtendsClause))
+          case _ => new StaticParam(a.getInfo, a.getVariance, b, toJavaList(renamedExtendsClause),
+                                    java.util.Collections.emptyList[BaseType](), a.getDimParam,
+                                    a.isAbsorbsParam, a.getKind)
+        }
     })
     insertStaticParams(clearStaticParams(renamedType), toJavaList(renamedStaticParams))
   }

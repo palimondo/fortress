@@ -348,9 +348,11 @@ class TypeSchemaAnalyzer(implicit val ta: TypeAnalyzer) {
     val e = insertStaticParams(ta.extend(spd, getWhere(ty)).normalize(clearStaticParams(ty)), spd)
     val sp = getStaticParams(e)
     val ia = sp.map(s => NF.make_InferenceVarType(NU.getSpan(s)))
+    // a parameter named by an identifier is read as an inference variable; an opr
+    // parameter names an operator, not a type, and stays itself, as in reduceED
     val temp = (sp, ia).zipped.flatMap{
-      case (SStaticParam(info, _, n, _, _, _, _, _, _), i) =>       // TODO: variance needs to be addressed
-        Some((NF.makeVarType(info.getSpan, n.asInstanceOf[Id]), i))
+      case (SStaticParam(info, _, n: Id, _, _, _, _, _, _), i) =>       // TODO: variance needs to be addressed
+        Some((NF.makeVarType(info.getSpan, n), i))
       case _ => None
     }
     val vi: Type => Type = liftSubstitution(Map[VarType, Type](temp.toSeq:_*))
@@ -371,8 +373,8 @@ class TypeSchemaAnalyzer(implicit val ta: TypeAnalyzer) {
     val sp = getStaticParams(e)
     val ia = sp.map(s => NF.make_InferenceVarType(NU.getSpan(s)))
     val temp = (ia, sp).zipped.flatMap{
-      case (i, SStaticParam(info, _, n, _, _, _, _, _, _)) =>       // TODO: variance needs to be addressed
-        Some((i, NF.makeVarType(info.getSpan, n.asInstanceOf[Id])))
+      case (i, SStaticParam(info, _, n: Id, _, _, _, _, _, _)) =>       // TODO: variance needs to be addressed
+        Some((i, NF.makeVarType(info.getSpan, n)))
       case _ => None
     }
     val iv: Type => Type = liftSubstitution(Map[_InferenceVarType, Type](temp.toSeq:_*))
@@ -493,8 +495,8 @@ class TypeSchemaAnalyzer(implicit val ta: TypeAnalyzer) {
     val sp = getStaticParams(e)
     val ia = sp.map(s => NF.make_InferenceVarType(NU.getSpan(s)))
     val temp = (ia, sp).zipped.flatMap{
-      case (i, SStaticParam(info, _, n, _, _, _, _, _, _)) =>
-        Some((i, NF.makeVarType(info.getSpan, n.asInstanceOf[Id])))
+      case (i, SStaticParam(info, _, n: Id, _, _, _, _, _, _)) =>
+        Some((i, NF.makeVarType(info.getSpan, n)))
       case _ => None
     }
     val iv: Type => Type = liftSubstitution(Map[_InferenceVarType, Type](temp.toSeq:_*))
@@ -633,8 +635,10 @@ class TypeSchemaAnalyzer(implicit val ta: TypeAnalyzer) {
     // Verify that the image environment can prove that each variable's image
     // is a subtype of all its bounds' images, one bound at a time. An image
     // variable is a subtype of each bound it was given above without a proof.
-    // Sizes have no bounds; a nat or int parameter is kept as it is.
-    val sizeSparams = sparams.filter(sp => sp.getKind.isInstanceOf[KindNat] || sp.getKind.isInstanceOf[KindInt])
+    // Sizes have no bounds; a nat or int parameter is kept as it is, and so is an
+    // opr parameter, which names an operator and is read as no inference variable.
+    val sizeSparams = sparams.filter(sp => sp.getKind.isInstanceOf[KindNat] || sp.getKind.isInstanceOf[KindInt] ||
+                                           sp.getKind.isInstanceOf[KindOp])
     def declared(y: Type, b: Type) = rimageSparams.exists {
       case SStaticParam(_, _, n, bds, _, _, _, _:KindType, _) =>
         y.isInstanceOf[VarType] && y.asInstanceOf[VarType].getName == n && bds.contains(b)

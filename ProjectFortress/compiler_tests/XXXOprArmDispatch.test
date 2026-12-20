@@ -1,4 +1,4 @@
-# The compiled checker crashes on a function overloaded by a declaration generic in an opr static parameter; the program is valid and runs its generic arm.
-tests=XXXOprArmDispatch
-compile
-compile_exception_contains=NamedOp
+# Compiled, a call dispatched over a plain declaration and one generic in an opr static parameter runs the generic one where it is more specific; today it runs the plain one.
+tests=OprArmDispatch
+run
+run_out_contains=REACHED
