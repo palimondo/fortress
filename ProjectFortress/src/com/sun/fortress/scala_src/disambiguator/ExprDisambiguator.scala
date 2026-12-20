@@ -16,7 +16,6 @@ import _root_.java.util.{List => JList}
 import _root_.java.util.{Set => JSet}
 import edu.rice.cs.plt.collect.CollectUtil
 import edu.rice.cs.plt.iter.IterUtil
-import edu.rice.cs.plt.tuple.{Option => JOption}
 import edu.rice.cs.plt.tuple.{Pair => JPair}
 import com.sun.fortress.compiler.NamingCzar
 import com.sun.fortress.compiler.disambiguator.LocalFnEnv
@@ -1088,11 +1087,9 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
    * inheritance (overloading.tex, "Principles of Overloading"); a getter, a setter and a
    * field that declares one (traits.tex, "Abstract Field Declarations") are dotted methods. The
    * names read are those that the overloading check reads: identifiers, and operators that
-   * NodeUtil.validOp admits. A type that has both of one name, one of them or both
-   * inherited, is refused at at where they are not all declared in one body, its own or a
-   * supertrait's (provided, by extends entry, each member with the type that declares it),
-   * unless it declares none of them and one supertrait alone provides them, which is judged
-   * itself; a pair that one body declares both of is not refused here.
+   * NodeUtil.validOp admits. A type that has both of one name, declared in its own body or
+   * inherited, is refused at at, unless it declares none of them and one supertrait alone
+   * provides them (provided, by extends entry), which is judged itself.
    */
   private def checkDottedBesideFunctional(params: Option[List[Param]], decls: List[Decl],
                                           provided: List[Set[ProvidedMember]], at: HasAt,
@@ -1103,13 +1100,11 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
       case n: IdOrOp => List(n.getText)
       case _ => Nil
     }
-    // a field declares a getter unless it is hidden, and a setter if it is settable or mutable
-    val ownFields = params.getOrElse(Nil).filter(p => !p.getMods.isHidden || p.getMods.isSettable ||
-                                                     p.getMods.isVar).map(_.getName) ++
+    // a field is a dotted method where it declares a getter or a setter
+    def accessed(f: Binding) = NU.declaresGetter(f) || NU.declaresSetter(f)
+    val ownFields = params.getOrElse(Nil).filter(accessed).map(_.getName) ++
       decls.flatMap {
-        case SVarDecl(_, lhs, _) =>
-          lhs.filter(lv => !lv.getMods.isHidden || lv.isMutable || lv.getMods.isSettable ||
-                           lv.getMods.isVar).map(_.getName)
+        case SVarDecl(_, lhs, _) => lhs.filter(accessed).map(_.getName)
         case _ => Nil
       }
     val ownFns = decls.collect { case fd: FnDecl => fd }
@@ -1120,14 +1115,9 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
       ms.filter(m => (m.self >= 0) == functional).map(_.name)
     val dotted = ownDotted ++ provided.flatMap(names(_, false))
     val functional = ownFunctional ++ provided.flatMap(names(_, true))
-    // the bodies that declare the members of the name n that the type has
-    def bodies(n: String): Set[AnyRef] =
-      (if (ownDotted(n) || ownFunctional(n)) Set[AnyRef](this) else Set[AnyRef]()) ++
-      provided.flatMap(_.filter(_.name == n).map(_.in))
     def oneSupertrait(n: String) =
       !ownDotted(n) && !ownFunctional(n) && provided.count(_.exists(_.name == n)) == 1
-    for (n <- (dotted & functional).filter(checked).toList.sorted
-         if bodies(n).size > 1 && !oneSupertrait(n))
+    for (n <- (dotted & functional).filter(checked).toList.sorted if !oneSupertrait(n))
       error(what + " has a functional method and a dotted method named " + n +
             ", and a trait or object declaration or object expression must not have a functional" +
             " method declaration and a dotted method declaration with the same name, either" +
