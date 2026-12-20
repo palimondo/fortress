@@ -397,9 +397,7 @@ public class Constructor extends NonPrimitive {
                 // (Overload.MethodOverload), as the rules for dotted methods
                 // read it (Specification/advanced/overloading.tex).
                 OverloadedMethod check = new OverloadedMethod(ent.getKey(), getWithin());
-                for (MethodClosure m : s) {
-                    check.addOverload(m.selfParameterIndex < 0 ? new Overload.MethodOverload(m) : new Overload(m));
-                }
+                for (MethodClosure m : s) check.addOverload(Overload.MethodOverload.of(m));
                 check.finishInitializingSecondPart();
 
                 for (MethodClosure m : s) {
@@ -774,16 +772,16 @@ public class Constructor extends NonPrimitive {
         Set<String> unread = new HashSet<String>();
         Set<String> inherits = new HashSet<String>();
         for (MethodClosure m : own) {
-            if (m.selfParameterIndex >= 0) continue;
-            if (m instanceof GenericMethod || m instanceof MethodInstance || unreadable(m)) unread.add(m.asMethodName());
+            if (!Overload.MethodOverload.dotted(m)) continue;
+            if (!OverloadedFunction.plainDottedMethod(m) || unreadable(m)) unread.add(m.asMethodName());
             List<MethodClosure> l = byName.get(m.asMethodName());
             if (l == null) byName.put(m.asMethodName(), l = new ArrayList<MethodClosure>());
             l.add(m);
         }
         for (MethodClosure m : inheritable) {
             List<MethodClosure> l = byName.get(m.asMethodName());
-            if (l == null || m.selfParameterIndex >= 0 || unread.contains(m.asMethodName())) continue;
-            if (m instanceof GenericMethod || m instanceof MethodInstance || unreadable(m)) {
+            if (l == null || !Overload.MethodOverload.dotted(m) || unread.contains(m.asMethodName())) continue;
+            if (!OverloadedFunction.plainDottedMethod(m) || unreadable(m)) {
                 unread.add(m.asMethodName());
                 continue;
             }
@@ -822,7 +820,7 @@ public class Constructor extends NonPrimitive {
         }
         Map<String, List<MethodClosure>> byName = new LinkedHashMap<String, List<MethodClosure>>();
         for (MethodClosure m : own) {
-            if (m.selfParameterIndex >= 0 || m instanceof GenericMethod || m instanceof MethodInstance || unreadable(m)) continue;
+            if (!OverloadedFunction.plainDottedMethod(m) || unreadable(m)) continue;
             List<MethodClosure> l = byName.get(m.asMethodName());
             if (l == null) byName.put(m.asMethodName(), l = new ArrayList<MethodClosure>());
             l.add(m);

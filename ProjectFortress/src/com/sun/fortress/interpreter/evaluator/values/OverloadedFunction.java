@@ -1360,12 +1360,10 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
         if (hasRest(d1) || hasRest(d2) || d1.size() != d2.size()) return DomainReading.NOT_READ;
         boolean generic = DottedMethodApplication.isSymbolicInstance(f);
         if (generic != DottedMethodApplication.isSymbolicInstance(g)) return DomainReading.NOT_READ;
-        if (!generic && (f instanceof GenericFunctionOrMethod || g instanceof GenericFunctionOrMethod)) {
-            return DomainReading.NOT_READ;
-        }
+        if (!generic && !(plainDottedMethod(f) && plainDottedMethod(g))) return DomainReading.NOT_READ;
         try {
-            FType r1 = ((MethodClosure) f).getDefiner();
-            FType r2 = ((MethodClosure) g).getDefiner();
+            FType r1 = Overload.MethodOverload.receiver((MethodClosure) f);
+            FType r2 = Overload.MethodOverload.receiver((MethodClosure) g);
             SingleFcn gHolding = r1.subtypeOf(r2) ? methodHolding(g, d2, d1) : null;
             SingleFcn fHolding = r2.subtypeOf(r1) ? methodHolding(f, d1, d2) : null;
             if (gHolding != null && fHolding != null) return DomainReading.NO_DUPLICATES;
@@ -1531,14 +1529,14 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
      * through comprises clauses, is covered as overlapCoveredBy covers it.
      */
     static private boolean methodOverlapCovered(Overload o1, Overload o2, Collection<Overload> all) {
-        FType r1 = ((MethodClosure) o1.getFn()).getDefiner();
-        FType r2 = ((MethodClosure) o2.getFn()).getDefiner();
+        FType r1 = Overload.MethodOverload.receiver((MethodClosure) o1.getFn());
+        FType r2 = Overload.MethodOverload.receiver((MethodClosure) o2.getFn());
         List<Overload> below = new ArrayList<Overload>();
         for (Overload o : all) {
             if (o == o1 || o == o2 || !(o instanceof Overload.MethodOverload)) continue;
             SingleFcn h = o.getFn();
             if (h instanceof GenericFunctionOrMethod || DottedMethodApplication.isSymbolicInstance(h)) continue;
-            FType rh = ((MethodClosure) h).getDefiner();
+            FType rh = Overload.MethodOverload.receiver((MethodClosure) h);
             try {
                 if (rh.subtypeOf(r1) && rh.subtypeOf(r2)) below.add(new Overload(h));
             }
@@ -1972,14 +1970,14 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
     static private boolean methodMeetCovered(Overload o1, Overload o2, List<FType> meet, Collection<Overload> all) {
         SingleFcn f = o1.getFn();
         SingleFcn g = o2.getFn();
-        FType r1 = ((MethodClosure) f).getDefiner();
-        FType r2 = ((MethodClosure) g).getDefiner();
+        FType r1 = Overload.MethodOverload.receiver((MethodClosure) f);
+        FType r2 = Overload.MethodOverload.receiver((MethodClosure) g);
         for (Overload o : all) {
             if (o == o1 || o == o2) continue;
             SingleFcn h = o.getFn();
             List<FType> hd = h.getNormalizedDomain();
             if (!(h instanceof MethodClosure) || hd.size() != meet.size() || hasRest(hd)) continue;
-            FType rh = ((MethodClosure) h).getDefiner();
+            FType rh = Overload.MethodOverload.receiver((MethodClosure) h);
             if (!rh.subtypeOf(r1) || !rh.subtypeOf(r2)) continue;
             boolean holds;
             if (DottedMethodApplication.isSymbolicInstance(h)) holds = methodInstanceHolding(h, meet) != null;
@@ -3792,9 +3790,8 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
      * call compares with another such method with their receivers read
      * (atCall), as the load check reads them (Overload.MethodOverload).
      */
-    private static boolean plainDottedMethod(SingleFcn f) {
-        return f instanceof MethodClosure && ((MethodClosure) f).selfParameterIndex < 0 &&
-               !(f instanceof MethodInstance) && !(f instanceof GenericFunctionOrMethod);
+    static boolean plainDottedMethod(SingleFcn f) {
+        return Overload.MethodOverload.dotted(f) && !(f instanceof MethodInstance) && !(f instanceof GenericFunctionOrMethod);
     }
 
     private boolean memoDeclaredBelow(SingleFcn f, SingleFcn inf, SingleFcn g, SingleFcn ing) {

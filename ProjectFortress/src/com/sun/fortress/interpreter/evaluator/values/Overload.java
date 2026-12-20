@@ -42,13 +42,37 @@ public class Overload implements Comparable, HasAt {
 
         /**
          * The parameter types params of the dotted method mc with its
-         * receiver, the type that declares it, first, as the rules for dotted
-         * methods read a dotted method's declaration (overloading.tex,
-         * "Applicability to Dotted Method Calls"): the load check reads it so,
-         * and a call's choice among dotted methods.
+         * receiver first (receiver), as the rules for dotted methods read a
+         * dotted method's declaration (overloading.tex, "Applicability to
+         * Dotted Method Calls"): the load check reads it so, and a call's
+         * choice among dotted methods.
          */
         static List<FType> withReceiver(MethodClosure mc, List<FType> params) {
-            return Useful.prepend(mc.getDefiner(), params);
+            return Useful.prepend(receiver(mc), params);
+        }
+
+        /**
+         * The receiver of the dotted method mc, the type that declares it, as
+         * the rules for dotted methods read it beside its parameter types.
+         */
+        static FType receiver(MethodClosure mc) {
+            return mc.getDefiner();
+        }
+
+        /**
+         * f is a dotted method, read with its receiver: a method whose self
+         * parameter is not among its parameters.
+         */
+        static boolean dotted(SingleFcn f) {
+            return f instanceof MethodClosure && ((MethodClosure) f).selfParameterIndex < 0;
+        }
+
+        /**
+         * The overload by which the load check reads the method m: a dotted
+         * method with its receiver (dotted), a functional method as itself.
+         */
+        static Overload of(MethodClosure m) {
+            return dotted(m) ? new MethodOverload(m) : new Overload(m);
         }
 
         public int getSelfParameterIndex() {
