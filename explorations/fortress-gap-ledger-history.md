@@ -23297,3 +23297,153 @@ rewritten
 rewritten
 
 | 1469 | `drandomZZ32`'s draws differ between the paths: the team's tree of draws, `draws(12)` of `DrandomScheduleFreeCompiled`, sums to 4093851 under walk and 4114035 compiled, each the same at every schedule, since each path numbers tasks by its own fork tree | CONTESTED | implementation gap (walk) | `basic/evaluation/parallelism.tex`, "Threads and Parallelism" | `DrandomScheduleFreeWalk` | climb batch 41 rung P | Walk numbers a child at each block of a `do … also do` and each element of a list of two or more, forked or not (`interpreter/evaluator/Evaluator.java:355-371`, `tasks/BaseTask.java:77`, at 873cef6244); compiled, a group's first arm stays in its parent and arguments fork only where `ParallelismAnalyzer` marks them. `tests/DrandomRangeWalk`'s sum: 489792 walk, 502372 compiled. It turns on which tree places a draw: the text's implicit threads, every element and argument one, or each path's forks; the text defines no draw, the paths' duty to agree names no tree, and the overloading rules (`source-code.tex`, "Import Statements") do not reach it. Repair: the curator's. |
+
+### Row 1526
+
+closed by e143d45f0
+
+| 1526 | the specification's 8- and 16-bit integer types `ZZ8`, `ZZ16`, `NN8` and `NN16` are declared nowhere: a program that names one is refused on both paths, "NN8 is undefined" | NEGATIVE-VERIFIED | library gap vs spec (library) | `basic/types-vals-vars.tex`, "Types in the Fortress Standard Libraries" | none | specified-types inventory | `x: NN8 = 5` and its three twins in a `run()`, at `7bce26dd40`: walk, `compile` and `compile` with `FORTRESS_LIBRARY=one` each print 'ZZ8 is undefined.', 'ZZ16 is undefined.', 'NN8 is undefined.', 'NN16 is undefined.', exit 255. No library, built-in or run-time class declares them (`grep -rlw` over `Library` and `ProjectFortress/LibraryBuiltin`: 0 files). The team's unboxing sketch has `ZZ8` and `ZZ16` with JVM kinds `B` and `S` (`compiler/optimization/Unbox.java:23`, `:46-64`), called by no code. The restart of 2012 lists the same types (`Documentation/Specification/Prose/Language/types.tick:988-992`). |
+
+### Row 1501
+
+closed by 53f6f57e8
+
+| 1501 | the compiled checker accepts two varargs functions of one name whose expansions meet, `f(x: ZZ32...)` beside `f(y: String...)`, both `f()` at no arguments, and the code generator then stops: 'Likely bug in static analysis, apparently malformed overload set not rejected' | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/overloading.tex`, "Applicability for Functionals with Varargs and Keyword Parameters" | explorations/compile-ladder/fix-deterministic-compile/probes/VarargsTwoEmpty.fss | the varargs expansion fix | siblings: 1485, 1518. The overloading check reads a varargs declaration at one varargs argument (`STypesUtil.paramToType`); R-1485's fix (c39d3ee3f5) reads it at other numbers only beside a declaration without varargs (`OverloadingChecker.checkOverloading`). `CodeGen.partitionByArgCount` expands both at no arguments. At d90e35fd11 on both libraries, and so for `f(xs: ZZ32...)` beside `f(ys: Any...)`, whose element types nest (`explorations/reviews/dispatch-edge-suite-2026-12-17/probes/RvVarargsSubtypeMeetEmpty.fss`). Walk refuses the pair at load, `tests/VarargsExpansionsMeetEmptyRefused.fss`. Workaround: give one of the two another name. |
+
+### Row 1554
+
+closed by 53f6f57e8
+
+| 1554 | the compiled checker accepts two varargs methods of one name whose expansions meet at no varargs argument: an object's dotted `m(xs: ZZ32...)` beside `m(ys: String...)`, both `O.m()`; a trait's `m(self, xs: ZZ32...)` beside `m(self, ys: String...)`, both `m(O)` | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/overloading.tex`, "Applicability for Functionals with Varargs and Keyword Parameters" | explorations/compile-ladder/rung-walk-load-check-overloads/probes/DottedVarargsMeetEmpty.fss | climb batch 42 rung W1's skeptic | siblings: 1501. R-1501's pair as methods: `FORTRESS_LIBRARY=one fortress typecheck` reports no error on the probe or on `tests/VarargsExpansionsMeetFunctionalMethodRefused.fss`, the checker of cc98657cc4; on the prelude `fortress compile` of either stops with `edu.rice.cs.plt.tuple.OptionUnwrapException`, where a varargs function gets 'Can't compile VarArgs yet' (R-604). Walk refuses both at load since R-1518's fix, '... at their expansions to 0 arguments' and '... to 1 argument'. Step 7 of climb batch 42's gate: the one library's compile of the test stops so too (`OverloadSet.java:174` at 5456aba7eb). |
+
+### Row 1504
+
+closed by 53f6f57e8
+
+| 1504 | the compiled checker refuses a valid overload set whose meet only a varargs declaration's expansion declares: `f(a: ZZ32, b: Any)`, `f(a: Any, b: ZZ32)` and `f(x: ZZ32...)`, whose expansion at two arguments is the meet, 'Invalid overloading of f' | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/overloading.tex`, "Applicability for Functionals with Varargs and Keyword Parameters" | explorations/compile-ladder/fix-deterministic-compile/probes/VarargsMeetOnly.fss | the varargs expansion fix | siblings: 1485, 1514. The Meet Rule's third declarations are the signatures, which read a varargs declaration at one varargs argument (`OverloadingChecker.meetRule`); R-1485's fix, with its skeptic's (b1767ebc6a), adds the varargs declarations read at one arity as thirds only for a pair that a varargs declaration forms with a plain one, not for a pair of two plain ones. At d90e35fd11 on both libraries. Walk refuses the set too, R-1514. Workaround: declare the meet, `f(a: ZZ32, b: ZZ32)`. |
+
+### Row 1543
+
+closed by 53f6f57e8
+
+| 1543 | the compiled checker accepts, in `object Q[\T\]`, `m(x: T)` beside `m()`, one domain at `T = ()`, then refuses `Q[\()\].m()` as ambiguous, where it refuses `m(x: T)` beside `m(x: String)` or `m(a: ZZ32, b: ZZ32)` | NEGATIVE-VERIFIED | implementation gap (checker) | `advanced/overloading.tex`, "Declarations with Static Parameters" | none | climb batch 42 rung D | siblings: R-1439, R-1497. `OverloadingChecker.atOneParameter` reads a dotted method over a type parameter beside one of two or more parameters at one tuple (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala:887` at 95a97936e0); `m()`'s domain is the receiver alone, which excludes `(Q[\T\], T)` by its length. At 95a97936e0 `fortress compile`, with `run` calling `Q[\()\].m()`: 'Ambiguous method invocation Q[\()\].m: of the declarations applicable to an argument of type (), none is more specific than every other: T->String; ()->String.' Walk refuses the instance. |
+
+### Row 1439
+
+closed by 53f6f57e8
+
+| 1439 | the compiled checker reads a dotted method whose one parameter has the type `()` at another length than one with no parameters: it accepts `object Both() extends { Wide[\()\], Nullary }`, `m(x: I)` in `Wide[\I\]` beside `m()` in `Nullary`, then refuses `Both().m()` as ambiguous | NEGATIVE-VERIFIED | implementation gap (checker) | `advanced/overloading.tex`, "Meet Rule" | none | climb batch 40b rung C's skeptic | siblings: R-1382. `OverloadingChecker.tupleParamSpread` spreads a tuple of two or more elements only (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala:242` at 6cf31b398c), so the domains are `(Wide[\()\], ())` and `Nullary`, which exclude by their lengths. At 0f595ad34f and 6cf31b398c `fortress typecheck`: 'Ambiguous method invocation Both.m: of the declarations applicable to an argument of type (), none is more specific than every other: I->ZZ32; ()->String.' Walk prints 1, `Wide`'s (R-735). |
+
+### Row 1366
+
+closed by 27f87c7aa
+
+| 1366 | the compiled checker crashes, 'ClassCastException: NamedOp cannot be cast to Id', comparing a declaration whose type has an `opr` static parameter: `pick[\opr ODOT\](x: OpBox[\ODOT\])` beside `pick(x: Shape)`, or an object `OpBox[\opr ODOT\]` with a trait's method | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/overloading.tex`, "Overloading Resolution" | ProjectFortress/compiler_tests/XXXOprArmDispatch.test | climb batch 39 rung S | siblings: R-366, R-1157. Four sites read the parameter's name as an `Id`: `SNodeUtil.alphaRenameTypeSchema` (`scala_src/useful/SNodeUtil.scala:197`) and the inference variables of `TypeSchemaAnalyzer` (`scala_src/types/TypeSchemaAnalyzer.scala:353`, `:375`, `:497`), at 921b98d2b6. With the first renamed as an operator name and the others skipping it, in a scratch build, the checker refuses the valid pair by the Return Type Rule: 'the return type of [\opr ODOT\]OpBox[\ODOT\]->OpBox[\ODOT\] ... should be a subtype of the return type of Shape->Shape'. Walk runs both forms, its dispatch apart (R-1367). So does an `opr`-generic object's functional method beside a top-level operator of its name. |
+
+### Row 1502
+
+closed by 27f87c7aa
+
+| 1502 | the compiled checker does not hold an `opr`-parameter method to the overloading rules beside its component's operators: `opr OP(self, y: ZZ32): ZZ32` in `trait Baz[\opr OP\]` beside a top-level `opr BOXTIMES(a: Any, b: ZZ32): String` compiles, and `Bar BOXTIMES 3` prints 4 | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/trait-parameters.tex`, "Operator Parameters" | explorations/compile-ladder/fix-deterministic-compile/probes/OprOwnOperator.fss | the varargs expansion fix | siblings: 918, 1486, 1512. The specification asks such a method to satisfy the rules with every operator declaration of its component. At d90e35fd11 on both libraries; walk refuses the probe at load: 'fails the Return Type Rule: the second is more specific'. Against the library's operators walk refuses, with an empty cache, any such method of a trait that excludes nothing (probe OrphanSingle.fss, against the array-and-number `+`); the checker judges against the library by the No Duplicates Rule only (R-918). Walk's refusal against the library is a walk defect, R-1520: the rule names the component's operators (reviews/operator-diamond-local-function-2026-12-18.md). |
+
+### Row 1512
+
+closed by 27f87c7aa
+
+| 1512 | the compiled checker accepts one operator passed for two operator parameters with infix methods, `object O extends Q[\BOXTIMES, BOXTIMES\]` for `trait Q[\opr OPA, opr OPB\]`; the code generator then stops: 'Likely bug in static analysis, apparently malformed overload set not rejected' | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/trait-parameters.tex`, "Operator Parameters" | explorations/reviews/dispatch-edge-suite-2026-12-17/probes/DeOprSameActual.fss | the dispatch edge-suite design | siblings: 1366, 1486, 1502, 1548. Restriction 1: where a trait declares or inherits operator methods of one fixity for two operator parameters, the actual operators of an instantiation must differ. At d90e35fd11 walk refuses the object at load, its two methods 'fails because their parameter lists have the same types'; both libraries stop in the code generator. Restriction 2 is R-1548. Walk's refusal is gated by `tests/OprParamOverloadRefused.fss`, which holds R-1502's case and restriction 2's beside it on `OTIMES`. |
+
+### Row 1548
+
+closed by 27f87c7aa
+
+| 1548 | the compiled checker accepts an operator parameter given the name of another operator method of its type: `R[\OTIMES\]` for `object R[\opr ODOT\]` with infix methods `opr ODOT` and `opr OTIMES`; the code generator stops, 'Likely bug in static analysis, apparently malformed overload set not rejected' | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/trait-parameters.tex`, "Operator Parameters" | explorations/compile-ladder/rung-tests-dispatch-edge-suite/probes/OprO3.fss | climb batch 42 rung U | siblings: 1366, 1512. Restriction 2: the operator passed for an operator parameter must not be one for which the type also declares or inherits an operator method of the same fixity. At cc98657cc4 both libraries compile the probe to that stop, 'File OprO3.fss has 1 error.'; walk refuses it at load, 'fails because their parameter lists have the same types', a refusal that no gated test holds. With `+`, beside a top-level `opr OTIMES`, or where a trait declares both methods and an object extends its instance (`OprParamOwnMethodTrait.fss` beside the probe), the checker crashes first (R-1366). |
+
+### Row 1556
+
+closed by 53ad3c359
+
+| 1556 | on the compiled path a component that reads a top-level variable of a tuple type that it imports dies as its class loads, `ClassFormatError`: `(a, b) = corner` for an api's `corner: (ZZ32, ZZ32)`; walk gives the pair | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/variables.tex`, "Top-Level Variable Declarations" | ProjectFortress/compiler_tests/XXXImportedTupleVariableCompiled.test | climb batch 42b rung K1 | siblings: R-1055. 'ClassFormatError: Field "ONLY" in class XXXImportedTupleVariableCompiled has illegal signature "L…FZZ32;L…FZZ32;"', under the prelude and the one library: the importer's binding of the variable takes its field's descriptor by the PARAMETERS role, which spreads a tuple (`CodeGen.forVarRef`, `ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:8408` at 07fcbfecd4; at 2350a5d511 `jvmTypeDesc(ty, thisApi())`, the same answer), where the declaring component's field holds the pair boxed. Alike on the base and at K1's head; walk prints `PASS` on both. No workaround tried. |
+
+### Row 1575
+
+closed by 53ad3c359
+
+| 1575 | compiled, a trait's or object's method overloaded at two types with one tuple result and no declaration below the others dies as the type's class loads, `ClassFormatError`: the dispatch method's descriptor spreads the tuple at its result | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/overloading.tex`, "Applicability to Dotted Method Calls" | ProjectFortress/compiler_tests/OverloadedMethodTupleParameterCompiled.test | climb batch 42c rung K2 | 'ClassFormatError: Method "pick" in class ...$PairResults$DefaultTraitMethods has illegal signature "(Lfortress/AnyType$Any;)L...FZZ32;L...FZZ32;"', prelude, on 47ec9dd496; walk prints PASS. `OverloadSet.getSignature` wrote the joined range of a set without a principal member at the PARAMETERS role, which spreads a tuple; a functional method `pick(self, x: ...)` died alike. |
+
+### Row 1545
+
+closed by ee67d58ee
+
+| 1545 | walk loads and runs a generic object's two dotted methods that are valid at each instance made but that the overloading rules, read over the object's type parameter, refuse: `m(x: T)` beside `m(x: Box[\T\])` or `m(a: T, b: T)` in `object Q[\T\]`, which both libraries refuse | NEGATIVE-VERIFIED | implementation gap (walk) | `advanced/overloading.tex`, "Declarations with Static Parameters" | none | climb batch 42 rung D's skeptic | siblings: R-1269, R-1497. Read with the receiver `Q[\T\]` over every `T`, neither declaration is applicable to every call of the other (at `Q[\ZZ32\]` only one takes a `Box[\ZZ32\]`), they meet at `Q[\Any\]`, and nothing covers the meet, so the Meet Rule refuses the set: 'Invalid overloading of m in object Q' (both libraries: the `Box` form at cc98657cc4, both forms at 95a97936e0; the prelude at 6659c41856). Walk checks the pair at each instance made, where it is valid: `Q[\ZZ32\]` prints `one` and `box`, or `one` and `two`. |
+
+### Row 1549
+
+closed by ee67d58ee
+
+| 1549 | walk's load check refuses two declarations over unrelated traits whose overlap a generic declaration bounded by both covers: `v(x: Aa)` and `v(x: Bb)` beside `v[\T extends {Aa, Bb}\](x: T)`, 'first parameters x:[Bb] and x:[Aa] are unrelated'; both compiled libraries accept and run it | NEGATIVE-VERIFIED | implementation gap (walk) | `advanced/overloading.tex`, "Declarations with Static Parameters" | explorations/compile-ladder/rung-tests-dispatch-edge-suite/probes/PlainPairGenericMeetCover.fss | climb batch 42 rung U | siblings: 97, 539. The Meet Rule holds for a pair where some declaration of the set is more specific than both and applicable to every call to which both are applicable: the generic is, its declared domain their meet. At cc98657cc4 walk refuses the probe at load: its cover search for a pair without static parameters skips every generic declaration (`interpreter/evaluator/values/OverloadedFunction.java:2176`). Both libraries compile the probe and pass its five calls, the generic's at `Both` held at `Aa` or `Bb` too. The generic beside `v(x: Aa)` alone loads (`tests/GenericBesidePlainTwoBounds.fss`). |
+
+### Row 1551
+
+closed by ee67d58ee
+
+| 1551 | walk loads `f(x: Any): String` beside `f(a: ZZ32, b: ZZ32): ZZ32`, which the Subtype Rule refuses: the pair's parameter type `(ZZ32, ZZ32)` lies below `Any`, and `ZZ32` does not lie below `String`; `f(n, n)` runs the second | NEGATIVE-VERIFIED | implementation gap (walk) | `advanced/overloading.tex`, "Subtype Rule" | explorations/compile-ladder/rung-walk-load-check-overloads/probes/PlainAnyBesideTwoParamsReturnRule.fss | climb batch 42 rung W1's skeptic | siblings: 1515, 806. Walk's load check reads no pair of declarations without static parameters whose parameter lists differ in length and hold no varargs (`OverloadedFunction.validOnDeclaredDomains`, NOT_READ, `interpreter/evaluator/values/OverloadedFunction.java:934` at 28c0b1834d): R-1515's fix reads only an own generic of one parameter so. Both libraries refuse it, 'the return type of (ZZ32, ZZ32)->ZZ32 ... should be a subtype of the return type of Any->String'. Walk prints `6`, `any`, alike on cc98657cc4. |
+
+### Row 1552
+
+closed by ee67d58ee
+
+| 1552 | under walk, a trait whose own dotted `m(x: Any)` stands beside an inherited `m(x: ZZ32)`, which the Meet Rule for dotted methods refuses in the trait, loads where no object extends it: `trait U extends T` | NEGATIVE-VERIFIED | implementation gap (walk) | `advanced/overloading.tex`, "Meet Rule" | explorations/compile-ladder/rung-walk-load-check-overloads/probes/TraitOwnWiderNoObject.fss | climb batch 42 rung W1's skeptic | siblings: 444, 1269. Walk compares a type's dotted methods with their receivers only in an object's `Constructor` (`interpreter/evaluator/values/Constructor.java:399-403` at 28c0b1834d). Both libraries refuse it, 'Invalid overloading of m in trait U'. With `object O extends U` walk refuses it at load, 'fails the Meet Rule' (R-444's fix). Alike on cc98657cc4: walk prints `loaded`. |
+
+### Row 1535
+
+closed by 5e5b0a261
+
+| 1535 | the compiled checker accepts a dotted call through a type parameter of two bounds whose declarations differ in parameter type and have unrelated receivers: `x.s(Dog)` for `s(d: Dog)` in `A`, `s(a: Animal)` in `B`, `T extends { A, B }` or `{ B, A }`; neither is more specific, so the call is ambiguous | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/overloading.tex`, "Overloading Resolution" | explorations/compile-ladder/plan-42/probes/getter-method-checking/GmCallTwoBounds.fss | the probe of getter and method checking | siblings: R-1113. A dotted declaration is more specific only where its receiver and its parameter types both lie below (`basic/overloading.tex:364-367`), so the call is a static error, as `x.m()` at equal parameter types already is. Compiled at 059a990bb5 against the prelude: 'has 4 errors', none at lines 34-37 (`x.v := Dog`, `x.s(Dog)`, both orders). The comparison is `moreSpecificDeclared` (`Functionals.scala:1115`); cause not traced. Its fix changes every dotted call's choice, after an audit. |
+
+### Row 1539
+
+closed by f8e028957
+
+| 1539 | the compiled checker does not decide a function's size condition at a call whose static arguments are written: `g[\1\]()` for `g[\nat n\](): ZZ32 where { n > 1 } = n` compiles and runs, printing 1, where walk refuses it, 'Function g is not applicable: its where clause requires 1 > 1.' | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/trait-parameters.tex`, "Where Clauses" | none | climb batch 42 rung Z | siblings: R-1313. Written static arguments instantiate the arrow before `Functionals.checkApplicable`, and `STypesUtil.clearStaticParams` drops the arrow's where clause there (`scala_src/useful/STypesUtil.scala:494-497`), so `unmetCondition` finds none (read in the code). Inferred arguments are decided (`compiler_tests/XXXSizeConditionFunctionRefusedCompiled`). On the base both paths ran the call. Command: `bin/fortress compile P.fss` exits 0, `bin/fortress run P` prints 'REACHED  1'; `bin/fortress P.fss` exits 1. |
+
+### Row 1564
+
+closed by f8e028957
+
+| 1564 | under walk, a size whose operation passes 2^63 on the way is refused though its value fits its kind: `Box[\2^63 - 2^63\]` for `object Box[\nat k\]` stops, 'The static argument 2^63 is out of range for a nat parameter, ...', where the compiled path computes 0 and runs | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/trait-parameters.tex`, "Nat and Int Parameters" | none | climb batch 42b rung Z2 | Walk computes a size's sum, difference, product and power in a long, each operator recognised by its own literal, and refuses at a long's overflow (`interpreter/evaluator/EvalType.java:502-519`, forIntBinaryOp, at f1a4af6baf), where the checker, the class loader and `SizeConditions` compute exactly through `runtimeSystem/Naming.java`'s sizeOp. Probe: `sz[\nat k\](b: Box[\k\]): ZZ64 = k`, `println(sz(Box[\2^63 - 2^63\](0)))` in run(): walk stops at 6:19-21 with the words above (the base's words: 'Static argument 2^63 is out of range ...'); compiled on the prelude it prints 0 and PASS. Fix: walk's operations through sizeOp, exactly. |
+
+### Row 1563
+
+closed by f8e028957
+
+| 1563 | the compiled class loader's refusal of an instance whose type's size condition fails garbles the condition where both its sides are operations: `Two[\3,3\]` under `where { a + 1 < b + 1 }` reads 'does not meet the where clause of its type: 3 + 1) < (3 + 1.' | NEGATIVE-VERIFIED | implementation gap (runtime) | silent | none | climb batch 42b rung Z2 | The loader shows each operation of a side in parentheses, then strips the first and last character of the whole condition where it starts with '(' and ends with ')' (`runtimeSystem/Naming.java:1350`, refusedInstance, at f1a4af6baf; `:1357` at 2350a5d511). With one side an operation it reads '(3 + 1) < 3.', where walk and the checker show '3 + 1 < 3' (`nodes_util/SizeConditions.java`, show). Probe, compiled on the prelude: `value object Two[\nat a, nat b\](v: ZZ32) where { a + 1 < b + 1 } end`, `mk[\nat k\](): Any = Two[\k, k\](0)`, `mk[\3\]()` in run(): REACHED, then java.lang.Error with the words above. Fix: one display of a condition, SizeConditions.show's form, for the loader too. |
+
+### Row 1511
+
+closed by 0ae139f8a
+
+| 1511 | the compiled checker accepts, inside a trait whose dotted `m(x: String)` shadows a top-level `m(x: ZZ32)`, a call `m(n)` at `n: ZZ32`, and the run calls the shadowed top-level function; so for another type's functional method `m(self)`; walk stops the call | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/declarations.tex`, "Reach and Scope of Declarations" | explorations/reviews/dispatch-edge-suite-2026-12-17/probes/DeNakedCallShadowedRefused.fss | the dispatch edge-suite design | siblings: 1336. A dotted method declaration in a trait shadows a top-level declaration of its name, and a functional method of its name that another type provides, within the trait, so `m` there names only the dotted method, which the argument does not fit: a static error. At d90e35fd11 both libraries compile the probe and print `top-level m(x: ZZ32)`, and `functional U.m(self)` for `m(u)` (`RvDottedShadowsFunctional.fss` beside the probe); walk stops each, 'Unification error: Closure/Constructor for m param 1 (x:String) got arg'. Where the calls fit (`DeNakedCallShadowed.fss`), the paths agree. Walk's half is gated by `tests/DottedMethodShadowsRefused.fss`. |
+
+### Row 1557
+
+closed by 0ae139f8a
+
+| 1557 | both paths load an object whose settable field `x` beside an inherited one-parameter method `x(s: String)` overlaps the getter rule, and run `o.x` and `o.x("s")`; the refusal reads parameter types by their number, so the field's setter keeps the method from counting as inherited | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/traits.tex`, "Method Declarations" | explorations/compile-ladder/rung-checker-getter-beside-method/probes/SettableFieldBesideInheritedMethodOtherType.fss | climb batch 42b rung G | "Getter names may not overlap ordinary method names": the field's getter `x` and the inherited `x(s: String)`, whose parameter type is not the setter's `ZZ32`, are both provided. `object O(var x: ZZ32) extends Q`, `Q` declaring `x(s: String): String = s`, prints `5` and `s` under walk and compiles against the prelude (`ExprDisambiguator.checkAccessorsBesideInherited`, `STypesUtil.exprProvidedMembers`, which compare parameter lists by length: the disambiguator has no type analyzer). The same reading misses a one-parameter method beside an inherited setter at another type. |
+
+### Row 1336
+
+closed by 0ae139f8a
+
+| 1336 | on the compiled path, inside an object, a naked call of the name of one of its dotted methods runs the top-level function of that name, which the method shadows: `pick(x, k, 100)` in `O`'s `pick(x: ZZ32)` prints PASS; walk calls the method and stops, 'Unification error ... got arg (1,5,100)' | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/declarations.tex`, "Reach and Scope of Declarations" | explorations/compile-ladder/plan-39/probes/static-hyperparameters/ShpShadow.fss | plan-39 static-hyperparameters probe | siblings: 1511. A dotted method declared in an object shadows a top-level function of its name within the object (`basic/declarations.tex`, "Reach and Scope of Declarations"), and a call without a receiver there is a naked method invocation (`basic/expressions/function-calls.tex`), so the call is a static error of arity. The checker accepts it and the code runs the top-level `pick`; not traced. Where both fit, it refuses the valid call as ambiguous (explorations/compile-ladder/rung-tests-dispatch-edge-suite/probes/DottedOwnBesideShadowed.fss, at cc98657cc4). Walk's answer is the rule's. Workaround: give the method and the function different names. |
+
+### Row 1536
+
+closed by f84eda392
+
+| 1536 | both paths compare an exported type alias with the component's after expansion, not as written: a component's `type A = B`, with `type B = ZZ32`, satisfies its api's `type A = ZZ32`, which the export rule refuses, the declarations differing as text | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/components/source-code.tex`, "Export Statements" | `explorations/compile-ladder/plan-42/probes/type-aliases/AliasExportText.fss` | climb batch 42 rung A | `TypeAliasExpander.expand(Component)` expands the component and each exported api's aliases, each in its own unit, then calls `ExportChecker.checkTypeAliases`, whose `equalTypeAliases` compares the static parameters and the expanded types (`compiler/TypeAliasExpander.java:90-115`, `scala_src/typechecker/ExportChecker.scala:443-515` at d6e0c7ad15). The rule's footnote compares the declarations after ASCII conversion and scanning. Walk prints 'AliasExportText accepted: type A = B satisfied type A = ZZ32', rc 0; with the one library, compile rc 0 and run the same. The fix keeps an api's alias declarations unexpanded for the comparison. |
+
+### Row 1537
+
+closed by f84eda392
+
+| 1537 | a type alias declared in a `where` clause is undefined where its declaration uses it, on both paths: `same[\T\](x: U): U where { type U = T } = x` gives 'U is undefined.' at the parameter and the return type, under walk at load and in the compiled checker on both libraries | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/trait-parameters.tex`, "Where Clauses" | `explorations/compile-ladder/plan-42/probes/type-aliases/AliasWhere.fss` | type-alias probe, plan 42 | siblings: R-18. The clause holds a `WhereTypeAlias` (`ProjectFortress/astgen/Fortress.ast`), which the disambiguator binds in no scope of its declaration and `compiler/TypeAliasExpander.java` does not expand. Workaround: a top-level alias with the same static parameters. |
