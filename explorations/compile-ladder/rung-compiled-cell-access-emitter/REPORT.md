@@ -142,6 +142,8 @@ The emitter decides how a cell's access reaches the transaction: whether to ask 
 
 Untouched dead code beside the change: `LocalMutableVar.printString` ("For Debugging", `VarCodeGen.java:535-539`) has no caller, before and after.
 
+The skeptic's search for the names that the emitter writes (`SKEPTIC.md`, "The drift check") found two more sites of this kind inside the section, both moved since: the emitter wrote `BaseTask`'s internal name as text where the naming table holds `NamingCzar.fortressBaseTask` (`NamingCzar.java:157`), fixed by `3a8e29b541`; and `MutableTaskVarCodeGen`, whose `pushHandle` is the emitter's reach of a task's or a closure's cell, wrote the cell's descriptor as text at the five lines of place 3, fixed by `8ad221f684`, so place 3's descriptor half no longer holds. `BaseTask`'s name stays written as text at `CodeGen.java:632`, `:732`, `:755`, `:764`, `:2969`, `:2989`, `:3006`, `:3009`, `:6893` and in `VarCodeGen.BaseTaskVar` (`:688`, `:693`), for the batch after.
+
 ## 9. Decisions
 
 1. **The reach as a functional interface passed by method reference.** Ways not taken: the variable passed and read by `pushHandle`, which recurses for a variable without a cell, since `VarCodeGen.pushHandle` defaults to `pushValue` (`VarCodeGen.java:109-111`); a common superclass with an abstract `pushCell`, which changes the three classes' hierarchy (`MutableStaticBinding extends NeedsType`); a class of the emitter for each reach, three classes where one method serves. Evidence: each class's push already exists and pushes the cell (`MutableStaticBinding.pushCell`, `:327-329`; `LocalMutableVar.pushHandle`, `:549-551`; `MutableTaskVarCodeGen.pushHandle`, `:663-667`).
