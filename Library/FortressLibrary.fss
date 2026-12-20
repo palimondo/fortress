@@ -790,6 +790,8 @@ trait Integral[\I extends Integral[\I\]\] extends { StandardTotalOrder[\I\], Mul
     opr MAXNUM(self, other:I):I = self MAX other
     odd(self): Boolean = NOT (even self)
     even(self): Boolean = (self MOD (self.one + self.one)) = self.zero
+    floorAverage(self, other:I): I = (self BITAND other) + ((self BITXOR other) RSHIFT 1)
+    ceilingAverage(self, other:I): I = (self BITOR other) - ((self BITXOR other) RSHIFT 1)
     opr -(self):I
     opr DOTMINUS(self):I
     opr BOXMINUS(self):I

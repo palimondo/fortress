@@ -535,6 +535,10 @@ trait Integral[\I extends Integral[\I\]\] extends { StandardTotalOrder[\I\], Mul
     opr MAXNUM(self, other:I):I
     odd(self): Boolean
     even(self): Boolean
+    (** %floorAverage% and %ceilingAverage% are the floor and the ceiling of the
+        mean of their two arguments, computed without overflow. **)
+    floorAverage(self, other:I): I
+    ceilingAverage(self, other:I): I
 end
 
 value object NN64 extends { AnyIntegral, Integral[\NN64\] }
