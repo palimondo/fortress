@@ -1,0 +1,3 @@
+# A component that instantiates an imported trait with an operator parameter at OCIRC compiles against the one library.
+tests=OprParamImportedInstance
+compile

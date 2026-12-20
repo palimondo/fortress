@@ -1,0 +1,16 @@
+(* A component that instantiates an imported api's trait with an operator parameter's method at OTIMES, and declares an OTIMES of its own whose parameter types exclude the instance, compiles and runs its own OTIMES (Specification/basic/trait-parameters.tex, section "Operator Parameters"; components/source-code.tex, section "Import Statements"). *)
+component OprParamImportedOwnOperator
+import OprParamImportedTrait.{...}
+export Executable
+
+object Qux extends Baz[\OTIMES\] end
+
+opr OTIMES(a: ZZ32, b: ZZ32): String = "own OTIMES"
+
+run(): () = do
+    x: ZZ32 = 2
+    assert(x OTIMES 3, "own OTIMES", "x OTIMES 3 at ZZ32")
+    println("PASS")
+end
+
+end

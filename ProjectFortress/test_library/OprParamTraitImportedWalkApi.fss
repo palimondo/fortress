@@ -1,0 +1,11 @@
+(* The component of OprParamTraitImportedWalkApi. *)
+component OprParamTraitImportedWalkApi
+export OprParamTraitImportedWalkApi
+
+trait Baz[\opr OP\]
+    opr OP(self, y: ZZ32): ZZ32 = y
+end
+
+twice(n: ZZ32): ZZ32 = 2 n
+
+end

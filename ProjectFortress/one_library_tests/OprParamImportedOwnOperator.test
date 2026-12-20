@@ -1,0 +1,6 @@
+# A component that instantiates an imported trait with an operator parameter at OTIMES beside its own OTIMES at ZZ32 compiles, links and runs against the one library.
+tests=OprParamImportedOwnOperator
+compile
+link
+run
+run_out_contains=PASS
