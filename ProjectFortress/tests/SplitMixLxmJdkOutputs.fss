@@ -1,0 +1,90 @@
+(* SplitMix64 and L64X128MixRandom, written over the wrapping operators, give the first outputs of the JDK's SplittableRandom and L64X128MixRandom from two seeds. *)
+component SplitMixLxmJdkOutputs
+export Executable
+
+goldenGamma: NN64 = 9E3779B97F4A7C15_16
+silverRatio: NN64 = 6A09E667F3BCC909_16
+lcgMultiplier: NN64 = D1342543DE82EF95_16
+stafford13First: NN64 = BF58476D1CE4E5B9_16
+stafford13Second: NN64 = 94D049BB133111EB_16
+murmur64First: NN64 = FF51AFD7ED558CCD_16
+murmur64Second: NN64 = C4CEB9FE1A85EC53_16
+lea64Multiplier: NN64 = DABA0B6EB09322E3_16
+oddBit: NN64 = 1
+
+ushr(x: NN64, k: ZZ32): NN64 = x RSHIFT k
+shl(x: NN64, k: ZZ32): NN64 = x LSHIFT k
+
+mixStafford13(z0: NN64): NN64 = do
+    z1 = (z0 BITXOR ushr(z0, 30)) DOTTIMES stafford13First
+    z2 = (z1 BITXOR ushr(z1, 27)) DOTTIMES stafford13Second
+    z2 BITXOR ushr(z2, 31)
+  end
+
+mixMurmur64(z0: NN64): NN64 = do
+    z1 = (z0 BITXOR ushr(z0, 33)) DOTTIMES murmur64First
+    z2 = (z1 BITXOR ushr(z1, 33)) DOTTIMES murmur64Second
+    z2 BITXOR ushr(z2, 33)
+  end
+
+mixLea64(z0: NN64): NN64 = do
+    z1 = (z0 BITXOR ushr(z0, 32)) DOTTIMES lea64Multiplier
+    z2 = (z1 BITXOR ushr(z1, 32)) DOTTIMES lea64Multiplier
+    z2 BITXOR ushr(z2, 32)
+  end
+
+rotateLeft(x: NN64, k: ZZ32): NN64 = shl(x, k) BITOR ushr(x, 64 - k)
+
+object SplitMix64(var state: NN64, step: NN64)
+    nextLong(): NN64 = do
+        state := state DOTPLUS step
+        mixStafford13(state)
+      end
+end
+
+splitMix64(seed: NN64): SplitMix64 = SplitMix64(seed, goldenGamma)
+
+object L64X128Mix(a: NN64, var s: NN64, var x0: NN64, var x1: NN64)
+    nextLong(): NN64 = do
+        result = mixLea64(s DOTPLUS x0)
+        s := (lcgMultiplier DOTTIMES s) DOTPLUS a
+        q1 = x1 BITXOR x0
+        q0 = (rotateLeft(x0, 24) BITXOR q1) BITXOR shl(q1, 16)
+        x0 := q0
+        x1 := rotateLeft(q1, 37)
+        result
+      end
+end
+
+l64x128Mix(seed: NN64): L64X128Mix = do
+    t = seed BITXOR silverRatio
+    L64X128Mix(mixMurmur64(t) BITOR oddBit, 1, mixStafford13(t), mixStafford13(t DOTPLUS goldenGamma))
+  end
+
+outputIs(what: String, k: ZZ32, got: NN64, want: NN64): () =
+    assert(got = want, what " output " k " is " want ", not " got)
+
+run(): () = do
+    sm0 = splitMix64(0)
+    outputIs("SplitMix64 from seed 0", 1, sm0.nextLong(), 16294208416658607535)
+    outputIs("SplitMix64 from seed 0", 2, sm0.nextLong(), 7960286522194355700)
+    outputIs("SplitMix64 from seed 0", 3, sm0.nextLong(), 487617019471545679)
+    outputIs("SplitMix64 from seed 0", 4, sm0.nextLong(), 17909611376780542444)
+    sm1 = splitMix64(DEADBEEFCAFEBABE_16)
+    outputIs("SplitMix64 from seed DEADBEEFCAFEBABE_16", 1, sm1.nextLong(), 972095092378118610)
+    outputIs("SplitMix64 from seed DEADBEEFCAFEBABE_16", 2, sm1.nextLong(), 5268643614968304703)
+    outputIs("SplitMix64 from seed DEADBEEFCAFEBABE_16", 3, sm1.nextLong(), 4787937682015542909)
+    outputIs("SplitMix64 from seed DEADBEEFCAFEBABE_16", 4, sm1.nextLong(), 15477334834514230341)
+    lx0 = l64x128Mix(0)
+    outputIs("L64X128MixRandom from seed 0", 1, lx0.nextLong(), 5462611082047578805)
+    outputIs("L64X128MixRandom from seed 0", 2, lx0.nextLong(), 6542559582828032015)
+    outputIs("L64X128MixRandom from seed 0", 3, lx0.nextLong(), 3684453750024441887)
+    outputIs("L64X128MixRandom from seed 0", 4, lx0.nextLong(), 9858913235383984852)
+    lx1 = l64x128Mix(DEADBEEFCAFEBABE_16)
+    outputIs("L64X128MixRandom from seed DEADBEEFCAFEBABE_16", 1, lx1.nextLong(), 720821224502885309)
+    outputIs("L64X128MixRandom from seed DEADBEEFCAFEBABE_16", 2, lx1.nextLong(), 3623878904766665204)
+    outputIs("L64X128MixRandom from seed DEADBEEFCAFEBABE_16", 3, lx1.nextLong(), 17783035439161962393)
+    outputIs("L64X128MixRandom from seed DEADBEEFCAFEBABE_16", 4, lx1.nextLong(), 9862487615419106195)
+end
+
+end
