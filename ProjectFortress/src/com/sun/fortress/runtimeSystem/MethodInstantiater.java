@@ -220,10 +220,11 @@ public class MethodInstantiater extends MethodVisitor {
                 mv.visitLdcInsn(s);
             } else if (op.equals(Naming.natMethod)) {
                 // s is the instantiated size between oxfords; a size read as a
-                // value is a ZZ32 (P-173), and one beyond it raises IntegerOverflow there
+                // value is a ZZ32 (P-173), whose values are an int parameter's
+                // (Naming.sizeOutOfKind), and one beyond it raises IntegerOverflow there
                 BigInteger bi = new BigInteger(s.substring(1, s.length() - 1));
                 String zz32 = Naming.RT_VALUES_PKG + "FZZ32";
-                if (bi.bitLength() <= 31) {
+                if (Naming.sizeOutOfKind(bi, bi.toString(), false, true) == null) {
                     mv.visitLdcInsn(Integer.valueOf(bi.intValue()));
                     mv.visitMethodInsn(Opcodes.INVOKESTATIC, zz32, "make", "(I)L" + zz32 + ";", false);
                 } else {

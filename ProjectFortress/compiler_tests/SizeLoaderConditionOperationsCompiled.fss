@@ -1,0 +1,15 @@
+(* The class loader shows a failed condition whose two sides are operations whole: a + 1 < b + 1 at a = b = 3. *)
+component SizeLoaderConditionOperationsCompiled
+export Executable
+
+value object Two[\nat a, nat b\](v: ZZ32) where { a + 1 < b + 1 } end
+
+pair[\nat k\](): Any = Two[\k, k\](0)
+
+run(): () = do
+  println("REACHED")
+  t = pair[\3\]()
+  println("PASS: the class at a = b = 3 under a + 1 < b + 1 was made")
+end
+
+end

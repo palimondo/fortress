@@ -171,15 +171,10 @@ public final class SizeConditions {
         }
         if (e instanceof IntBinaryOp) {
             IntBinaryOp b = (IntBinaryOp) e;
-            String op = b.getOp().getText();
-            return operand(b.getLeft(), vals) + (op.equals("^") ? "^" : op.equals(" ") ? " " : " " + op + " ") + operand(b.getRight(), vals);
+            return Naming.showSizeOp(b.getOp().getText(), show(b.getLeft(), vals), b.getLeft() instanceof IntBinaryOp,
+                                     show(b.getRight(), vals), b.getRight() instanceof IntBinaryOp);
         }
         return e.toString();
-    }
-
-    // An operation as an operand is shown in parentheses, whatever was written, so that a form is shown one way.
-    private static String operand(IntExpr e, Map<String, BigInteger> vals) {
-        return e instanceof IntBinaryOp ? "(" + show(e, vals) + ")" : show(e, vals);
     }
 
     public static String show(BoolExpr e, Map<String, BigInteger> vals) {
@@ -197,7 +192,7 @@ public final class SizeConditions {
     public static String show(WhereConstraint c, Map<String, BigInteger> vals) {
         if (c instanceof IntConstraint) {
             IntConstraint ic = (IntConstraint) c;
-            return show(ic.getLeft(), vals) + " " + ic.getOp().getText() + " " + show(ic.getRight(), vals);
+            return Naming.showSizeCondition(show(ic.getLeft(), vals), ic.getOp().getText(), show(ic.getRight(), vals));
         }
         if (c instanceof BoolConstraintExpr) return show(((BoolConstraintExpr) c).getConstraint(), vals);
         return c.toString();

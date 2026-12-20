@@ -462,68 +462,61 @@ public class EvalType extends NodeAbstractVisitor<FType> {
     @Override
     public FType forIntArg(IntArg intArg) {
 	IntExpr i = intArg.getIntVal();
-	return i.accept(new NodeAbstractVisitor<FType>() {
-	    private long longify(IntExpr ie, FType t) {
-		if (!(t instanceof IntNat)) {
-		    error(ie, errorMsg("IntExpr ", ie, " evaluated to ", t, " (instead of IntNat)"));
-		}
-		return ((IntNat) t).getValue();
-	    }
+	Object size = sizeOf(i);
+	return size instanceof FType ? (FType) size : held(i, (java.math.BigInteger) size);
+    }
 
-	    public FType forIntBase(IntBase n) {
-		java.math.BigInteger v = n.getIntVal().getIntVal();
-		// walk holds a size in a long: one beyond it is beyond every kind
-		if (v.bitLength() > 63) {
-		    return error(n, errorMsg(Naming.sizeOutOfKind(v, v.toString(), false, false)));
-		}
-		return IntNat.make(v.longValue());
+    /**
+     * The size that e denotes here: its exact value where each name that it
+     * reads binds a number, each operation computed by Naming.sizeOp, as the
+     * checker and the class loader compute it; else the type that a name binds,
+     * or the symbolic size that an operation on a symbolic size makes, where
+     * walk checks a generic declaration through a stand-in. An operation that
+     * sizeOp leaves uncomputed is a size of no kind (Naming.sizeOutOfKind).
+     */
+    private Object sizeOf(IntExpr e) {
+	if (e instanceof IntBase) return ((IntBase) e).getIntVal().getIntVal();
+	if (e instanceof IntRef) {
+	    Id q = ((IntRef) e).getName();
+	    FType t;
+	    try {
+		t = env.getType(q);
 	    }
+	    catch (FortressException p) {
+		throw p.setContext(q, env);
+	    }
+	    return t instanceof IntNat ? java.math.BigInteger.valueOf(((IntNat) t).getValue()) : t;
+	}
+	if (e instanceof IntBinaryOp) {
+	    IntBinaryOp n = (IntBinaryOp) e;
+	    String op = n.getOp().getText();
+	    Object l = sizeOf(n.getLeft());
+	    Object r = sizeOf(n.getRight());
+	    if (l instanceof java.math.BigInteger && r instanceof java.math.BigInteger) {
+		java.math.BigInteger v = Naming.sizeOp(op, (java.math.BigInteger) l, (java.math.BigInteger) r);
+		if (v == null)
+		    return error(n, errorMsg(Naming.sizeOutOfKind(null, SizeConditions.show(n, sizesOf(env)), false, false)));
+		return v;
+	    }
+	    FType lt = l instanceof FType ? (FType) l : held(n.getLeft(), (java.math.BigInteger) l);
+	    FType rt = r instanceof FType ? (FType) r : held(n.getRight(), (java.math.BigInteger) r);
+	    // a symbolic size, where walk checks a declaration through a stand-in, makes a symbolic size
+	    if (isSize(lt) && isSize(rt) && (lt.isSymbolic() || rt.isSymbolic()))
+		return symbolicSize(op, lt, rt);
+	    if (!isSize(lt)) return error(n.getLeft(), errorMsg("IntExpr ", n.getLeft(), " evaluated to ", lt, " (instead of IntNat)"));
+	    return error(n.getRight(), errorMsg("IntExpr ", n.getRight(), " evaluated to ", rt, " (instead of IntNat)"));
+	}
+	return bug(e, errorMsg("EvalType: ", e.getClass(), " is not a subtype of IntExpr."));
+    }
 
-	    public FType forIntRef(IntRef n) {
-		Id q = n.getName();
-		try {
-		    FType result = env.getType(q);
-		    return result;
-		}
-		catch (FortressException p) {
-		    throw p.setContext(q, env);
-		}
-	    }
-
-	    public FType forIntBinaryOp(IntBinaryOp n) {
-		FType l = n.getLeft().accept(this);
-		FType r = n.getRight().accept(this);
-		// a symbolic size, where walk checks a declaration through a stand-in, makes a symbolic size
-		if (isSize(l) && isSize(r) && (l.isSymbolic() || r.isSymbolic()))
-		    return symbolicSize(n.getOp().getText(), l, r);
-		long left = longify(n.getLeft(), l);
-		long right = longify(n.getRight(), r);
-		try {
-		    if (n.getOp().getText().equals("+")) return IntNat.make(Math.addExact(left, right));
-		    else if (n.getOp().getText().equals("-")) return IntNat.make(Math.subtractExact(left, right));
-		    else if (n.getOp().getText().equals(" ")) return IntNat.make(Math.multiplyExact(left, right));
-		    else if (n.getOp().getText().equals("^")) {
-			if (right < 0) return error(n, errorMsg("Static argument ", n, " has the negative exponent ", right, ", and a power in a size takes an exponent of 0 or above"));
-			long result = 1;
-			for (long base = left, exponent = right; exponent > 0; ) {
-			    if ((exponent & 1) != 0) result = Math.multiplyExact(result, base);
-			    exponent >>>= 1;
-			    if (exponent > 0) base = Math.multiplyExact(base, base);
-			}
-			return IntNat.make(result);
-		    }
-		    else return bug(n, errorMsg("EvalType: ", n.getClass(), " is not yet implemented."));
-		}
-		catch (ArithmeticException e) {
-		    // beyond the long that holds walk's sizes, and so not computed
-		    return error(n, errorMsg(Naming.sizeOutOfKind(null, errorMsg(n), false, false)));
-		}
-	    }
-
-	    public FType defaultCase(Node x) {
-		return bug(x, errorMsg("EvalType: ", x.getClass(), " is not a subtype of IntExpr."));
-	    }
-	});
+    /** The size v of e as walk holds it, in a long; one beyond a long is beyond every kind. */
+    private static FType held(IntExpr e, java.math.BigInteger v) {
+	try {
+	    return IntNat.make(v.longValueExact());
+	}
+	catch (ArithmeticException beyondLong) {
+	    return error(e, errorMsg(Naming.sizeOutOfKind(v, v.toString(), false, false)));
+	}
     }
 
     /** t is a size: a number, or a symbolic size. */
@@ -547,7 +540,8 @@ public class EvalType extends NodeAbstractVisitor<FType> {
         synchronized (symbolicSizes) {
             SymbolicNat s = symbolicSizes.get(key);
             if (s == null) {
-                s = new SymbolicNat(op.equals(" ") ? l + " " + r : l + op + r);
+                s = new SymbolicNat(Naming.showSizeOp(op, l.toString(), symbolicSizes.containsValue(l),
+                                                      r.toString(), symbolicSizes.containsValue(r)));
                 symbolicSizes.put(key, s);
             }
             return s;

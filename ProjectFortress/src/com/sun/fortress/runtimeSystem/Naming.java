@@ -1286,6 +1286,26 @@ public class Naming {
     }
 
     /**
+     * A size operation as a message shows it, from its operands as shown,
+     * each with whether it is itself an operation: such an operand in
+     * parentheses, whatever was written, so that a form is shown one way; a
+     * product as juxtaposition and a power with ^, else the operator between
+     * spaces. With showSizeCondition, the one display of a size and of a size
+     * condition: the checker's and walk's (SizeConditions.show), the class
+     * loader's (refusedInstance) and walk's symbolic sizes (EvalType).
+     */
+    public static String showSizeOp(String op, String left, boolean leftIsOp, String right, boolean rightIsOp) {
+        return (leftIsOp ? "(" + left + ")" : left)
+            + (op.equals("^") ? "^" : op.equals(" ") ? " " : " " + op + " ")
+            + (rightIsOp ? "(" + right + ")" : right);
+    }
+
+    /** A size condition as a message shows it, from its two sides as shown (showSizeOp) and its comparison. */
+    public static String showSizeCondition(String left, String cmp, String right) {
+        return left + " " + cmp + " " + right;
+    }
+
+    /**
      * The value of a size condition's comparison of two numbers, the
      * comparison as the parser writes it ("<", "<=", ">", ">=", "=");
      * null for another operator.
@@ -1306,8 +1326,8 @@ public class Naming {
      * refusal, the size shown as shown. A nat parameter's values are those
      * of NN32 and an int parameter's those of ZZ32 (trait-parameters.tex,
      * section "Nat and Int Parameters"); with both kinds, or none known,
-     * those of either. A size not computed (v null: a power that sizeOp
-     * leaves uncomputed, or walk's operation beyond a long) fits no kind.
+     * those of either. A size not computed (v null: an operation that
+     * sizeOp leaves uncomputed, a power at a negative exponent) fits no kind.
      * The class loader, the compiled checker and walk each refuse a size here.
      */
     public static String sizeOutOfKind(java.math.BigInteger v, String shown, boolean nat, boolean intKind) {
@@ -1349,11 +1369,9 @@ public class Naming {
             PostfixSize l = sides.get(0), r = sides.get(1);
             if (l.open || r.open) continue;
             boolean uncomputed = l.uncomputed || r.uncomputed;
-            if (uncomputed || !sizeCompare(cmp, l.value, r.value)) {
-                String w = l.shown + " " + cmp + " " + r.shown;
-                if (w.startsWith("(") && w.endsWith(")")) w = w.substring(1, w.length() - 1);
-                return stem + " does not meet the where clause of its type: " + w + (uncomputed ? ", which is not computed." : ".");
-            }
+            if (uncomputed || !sizeCompare(cmp, l.value, r.value))
+                return stem + " does not meet the where clause of its type: " + showSizeCondition(l.shown, cmp, r.shown)
+                    + (uncomputed ? ", which is not computed." : ".");
         }
         return null;
     }
@@ -1381,17 +1399,20 @@ public class Naming {
         final java.math.BigInteger value;
         /** Its postfix spelling, each name of a known size replaced by the size and each computed operation by its value. */
         final String spelled;
-        /** It in infix, each operation in parentheses, each name of a known size replaced by the size. */
+        /** It as a message shows it (showSizeOp), each name of a known size replaced by the size. */
         final String shown;
+        /** Whether it is an operation. */
+        final boolean operation;
         /** Whether it reads a name whose size is not known. */
         final boolean open;
         /** Whether it holds an operation on known sizes that sizeOp does not compute. */
         final boolean uncomputed;
 
-        PostfixSize(java.math.BigInteger value, String spelled, String shown, boolean open, boolean uncomputed) {
+        PostfixSize(java.math.BigInteger value, String spelled, String shown, boolean operation, boolean open, boolean uncomputed) {
             this.value = value;
             this.spelled = spelled;
             this.shown = shown;
+            this.operation = operation;
             this.open = open;
             this.uncomputed = uncomputed;
         }
@@ -1417,14 +1438,15 @@ public class Naming {
                 java.math.BigInteger v = known ? sizeOp(t, l.value, r.value) : null;
                 stack.add(new PostfixSize(v,
                                           v != null ? v.toString() : l.spelled + ENTER + r.spelled + ENTER + t,
-                                          "(" + l.shown + (t.equals(" ") ? " " : t.equals("^") ? "^" : " " + t + " ") + r.shown + ")",
+                                          showSizeOp(t, l.shown, l.operation, r.shown, r.operation),
+                                          true,
                                           l.open || r.open,
                                           l.uncomputed || r.uncomputed || (known && v == null)));
             } else {
                 String s = isSizeNumeral(t) ? t : sizes == null ? null : sizes.get(t);
                 boolean known = s != null && isSizeNumeral(s);
                 stack.add(new PostfixSize(known ? new java.math.BigInteger(s) : null,
-                                          known ? s : t, known ? s : t, !known, false));
+                                          known ? s : t, known ? s : t, false, !known, false));
             }
         }
         return stack;

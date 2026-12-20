@@ -7418,12 +7418,16 @@ The full reasoning is in
 in the revival's repository.
 \item[Effect] The compiled type checker and the interpreter decide each size
 condition through one evaluator that they share, and the compiled type
-checker refuses as the paragraph says, except at a call whose static
-arguments are written: it accepts
+checker refuses as the paragraph says, also at a call whose static
+arguments are written, as
 \EXP{g\llbracket{}1\rrbracket()} for
-\EXP{g\llbracket\KWD{nat}\;n\rrbracket()\COLON\mathbb{Z}32\;\KWD{where}\;\{n > 1\}},
-and the compiled program runs, where the interpreter refuses the call
-(row~1539 of the revival's gap ledger).
+\EXP{g\llbracket\KWD{nat}\;n\rrbracket()\COLON\mathbb{Z}32\;\KWD{where}\;\{n > 1\}};
+at a constructor call whose static arguments are written, it decides the
+object's condition as at a use of its type.
+It does not decide the condition at a reference with written static
+arguments that is passed as a value, as \EXP{\VAR{app}(g\llbracket{}1\rrbracket)},
+which compiles and runs where the interpreter refuses the reference
+(row~1586 of the revival's gap ledger).
 The interpreter, which checks no static types, decides each condition at
 each instance where the program makes it, and refuses there a call, a
 coercion or a type whose condition is false; where it makes an object, it

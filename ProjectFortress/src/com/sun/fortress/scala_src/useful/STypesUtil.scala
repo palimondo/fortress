@@ -484,20 +484,32 @@ object STypesUtil {
     toOption(typ.getInfo.getWhereClause)
 
   /**
-   * Return an identical type but with the given static params removed from it.
-   * TodDo: Handle where clauses
+   * Return an identical type but with the given static params removed from it,
+   * and its where clause dropped. With keepConditions, its where clause keeps
+   * its comparisons of sizes, which the static instantiation of a call that
+   * writes its static arguments then reads at them: the call decides its size
+   * conditions on the instantiated arrow (Functionals.unmetCondition), as a
+   * call that infers them does on the generic one.
    */
-  def clearStaticParams(typ: Type, sparams: List[StaticParam]): Type = {
+  def clearStaticParams(typ: Type, sparams: List[StaticParam], keepConditions: Boolean = false): Type = {
 
     // A walker that clears static params out of TypeInfos.
     object paramWalker extends Walker {
       override def walk(node: Any): Any = node match {
-        case STypeInfo(a, b, existingSparams, _) =>
-          STypeInfo(a, b, existingSparams filterNot (sparams.contains(_)), None)
+        case STypeInfo(a, b, existingSparams, where) =>
+          STypeInfo(a, b, existingSparams filterNot (sparams.contains(_)),
+                    if (keepConditions) sizeComparisons(where) else None)
         case _ => super.walk(node)
       }
     }
     paramWalker(typ).asInstanceOf[Type]
+  }
+
+  /** The comparisons of sizes of a where clause, as a where clause of their own; None where it has none. */
+  private def sizeComparisons(w: Option[WhereClause]): Option[WhereClause] = w match {
+    case Some(SWhereClause(i, _, cs)) if cs.exists(_.isInstanceOf[IntConstraint]) =>
+      Some(SWhereClause(i, Nil, cs.filter(_.isInstanceOf[IntConstraint])))
+    case _ => None
   }
 
   /** Returns an identical type but with no static params. */
@@ -703,6 +715,9 @@ object STypesUtil {
    * @param checkBounds If true, the static args are those written at a call,
    *     and each type arg must meet its param's bounds (unmetStaticArgBound).
    *     Should always be given as a named arg. Default is false.
+   * @param keepConditions If true, the result keeps the comparisons of sizes
+   *     of body's where clause, read at the static args (clearStaticParams).
+   *     Should always be given as a named arg. Default is false.
    * @return An option of a type identical to body but with every occurrence of
    *         one of its declared static parameters replaced by corresponding
    *         static args. If None, then the instantiation failed.
@@ -713,7 +728,8 @@ object STypesUtil {
     body: Type,
     applyLifted: Boolean = false,
     applyUnlifted: Boolean = true,
-    checkBounds: Boolean = false)(implicit analyzer: TypeAnalyzer): Option[Type] = {
+    checkBounds: Boolean = false,
+    keepConditions: Boolean = false)(implicit analyzer: TypeAnalyzer): Option[Type] = {
 
     val sparams = getStaticParams(body)
     val sparamsAndSargs = sparams.filter { s =>
@@ -727,7 +743,8 @@ object STypesUtil {
 
     // Clear the static params.
 
-    val cleared = clearStaticParams(body,sparams.filter { s => (s.isLifted && applyLifted) || (!s.isLifted && applyUnlifted) })
+    val cleared = clearStaticParams(body,sparams.filter { s => (s.isLifted && applyLifted) || (!s.isLifted && applyUnlifted) },
+                                    keepConditions)
 
     //    val cleared =
 //    		if (applyUnlifted)
@@ -825,8 +842,9 @@ object STypesUtil {
       case _ => bug("unexpected kind of static arg")
     }
 
-    // Clear the static params.
-    val cleared = clearStaticParams(body)
+    // Clear the static params; the args are written at a method call, whose
+    // size conditions are decided at them (clearStaticParams).
+    val cleared = clearStaticParams(body, sparams, keepConditions = true)
 
     // Replaces all the occurrences of static params as variables with args.
     object staticReplacer extends Walker {

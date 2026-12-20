@@ -2453,6 +2453,14 @@ trait Functionals { self: STypeChecker with Common =>
       // Check all the overloadings and filter out any that have the wrong
       // number or kind of static parameters.
       var hadNoType = false
+      // The size conditions of a function's or a method's own where clause are
+      // decided at the written args, at the call (unmetCondition); an object's,
+      // which its constructor's arrow carries, where the type that the
+      // constructor makes is used (TypeWellFormedChecker).
+      lazy val constructs = name match {
+        case id: Id => toOption(traits.typeCons(id)).exists(_.isInstanceOf[ObjectTraitIndex])
+        case _ => false
+      }
       def rewriteOverloading(o: Overloading): Option[Overloading] = {
         o match {
         case ov@SOverloading(_, _, _, Some(ty), _) if sargs.isEmpty => Some(ov)
@@ -2462,7 +2470,7 @@ trait Functionals { self: STypeChecker with Common =>
           // from the written args first, so that an arg named as one of them
           // stays the caller's.
           staticInstantiation(sargs, renameStaticParamsApart(ty, sargs, _.isLifted),
-                              checkBounds = true).map { t =>
+                              checkBounds = true, keepConditions = !constructs).map { t =>
             SOverloading(info, name, origName, Some(t.asInstanceOf[ArrowType]), schema)
           }
 
