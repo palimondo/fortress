@@ -1,4 +1,4 @@
-(* A type alias of an exported api is satisfied only by a declaration that is the same, compared after ASCII conversion and scanning (components/source-code.tex, section "Export Statements", and its footnote): an alias at another type, with another static parameter's name, by another text of the same type or without the api's parenthesis does not satisfy it; one of the same text does, of an array or a matrix type too, and whatever type its names denote. *)
+(* A type alias of an exported api is satisfied only by a declaration that is the same, compared after ASCII conversion and scanning (components/source-code.tex, section "Export Statements", and its footnote): an alias at another type, with another static parameter's name, by another text of the same type or without the api's parenthesis does not satisfy it; one of the same text does, of an array or a matrix type too, whatever type its names denote, in ASCII shorthand or with other characters within its whitespace. *)
 component ExportTypeAliasDiffers
 export { ExportTypeAliasDiffers, Executable }
 
@@ -12,6 +12,8 @@ type Vec3 = RR64[3]
 type Mat23 = RR64[2, 3]
 trait T end
 type OneText = T
+type Arrow = ZZ32 → ZZ32
+type Spaced = (ZZ32, (* two *) ZZ32)
 
 run(): () = println("ExportTypeAliasDiffers accepted")
 

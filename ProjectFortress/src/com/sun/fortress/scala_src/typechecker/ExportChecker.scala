@@ -438,8 +438,9 @@ object ExportChecker {
    * "Type aliases and dimension, unit, test and property declarations
    *  are satisfied only by declarations that are the same."
    * Its footnote compares them "after ASCII conversion and scanning", so each
-   * declaration is compared as written, by its text: an alias that it names is
-   * not replaced by the type that the alias stands for.
+   * declaration is compared by its scanned text (ScannedText): an alias that it
+   * names is not replaced by the type that the alias stands for, a parenthesis
+   * counts, and a name counts as written, whatever type it denotes.
    */
   def checkTypeAliases(componentName: APIName,
                        inComp: JavaList[TypeAlias],
@@ -506,14 +507,172 @@ object ExportChecker {
     " = " + a.getTypeDef + " at " + NodeUtil.getSpan(a)
   }
 
-  /* Returns true if two type aliases are the same: the same name, the same
-   * static parameters and the same type, each as written.
+  /* Returns true if two type aliases are the same: the same scanned text, so
+   * the same name, static parameters and type as written, whatever types the
+   * names denote where each is declared.
    */
   private def equalTypeAliases(inAPI: TypeAlias, inComp: TypeAlias): Boolean =
-    inAPI.getName.getText == inComp.getName.getText &&
-    equalListStaticParams(toListFromImmutable(inAPI.getStaticParams),
-                          toListFromImmutable(inComp.getStaticParams)) &&
-    equalTypes(inAPI.getTypeDef, inComp.getTypeDef)
+    ScannedText.of(inAPI) == ScannedText.of(inComp)
+
+  /* A declaration as the export rule compares it: its source text, read by its
+   * span, scanned into input elements after ASCII conversion (lexical-structure.tex,
+   * "ASCII Conversion", "Input Elements and Scanning", "Comments" and "Whitespace
+   * Elements"; ascii-to-unicode.tex).  Each token is converted as the parser reads
+   * it: an operator's ASCII name or shorthand to the operator's character, as the
+   * parser does by PrecedenceMap, and the shorthand of a special token, such as
+   * [\ or ->, to its character, as the parser takes either (Symbol.rats).  An
+   * identifier stays as written: the parser converts no restricted word that names
+   * a character.  A string or character literal stays as written.  Each whitespace
+   * element, comments included, is one element that keeps only whether it breaks
+   * the line, so that the characters within it may differ.
+   */
+  private object ScannedText {
+    private val BREAKING = "\u0000whitespace, line-breaking"
+    private val SPACING = "\u0000whitespace"
+
+    /* The special tokens whose ASCII shorthand the parser takes beside their
+     * characters, longest first; operators are PrecedenceMap's.
+     */
+    private val shorthand = List("|->" -> "\u21a6", "..." -> "\u2026", "[\\" -> "\u27e6", "\\]" -> "\u27e7",
+                                 "->" -> "\u2192", "<-" -> "\u2190", "=>" -> "\u21d2", "~>" -> "\u219d",
+                                 "<|" -> "\u27e8", "|>" -> "\u27e9", ":=" -> "\u2254")
+    private val words = Map("BY" -> "\u2a2f", "SUM" -> "\u2211", "PROD" -> "\u220f")
+    private val ops = com.sun.fortress.parser_util.precedence_resolver.PrecedenceMap.ONLY
+
+    /* An operator's one spelling, as the parser takes it; any other token as it is. */
+    private def canonical(t: String) = if (ops.isOperator(t)) ops.canon(t) else t
+
+    def of(d: TypeAlias): List[String] = {
+      val span = NodeUtil.getSpan(d)
+      source(span) match {
+        case Some(text) => declaration(text)
+        case None => throw StaticError.make("The text of the type alias " + d.getName.getText +
+                                            " cannot be read for the export check.", d)
+      }
+    }
+
+    /* The text from the span's first character to the end of its file, its line
+     * terminators each one line feed; none where the file cannot be read.  The
+     * span's last column is not exact (Fortress.rats, createSpan), so the scan
+     * finds where the declaration ends (declaration).
+     */
+    private def source(span: Span): Option[String] = {
+      val name = span.getFileName
+      val candidates = List(new _root_.java.io.File(name),
+                            new _root_.java.io.File(com.sun.fortress.repository.ProjectProperties.FORTRESS_AUTOHOME, name),
+                            new _root_.java.io.File(com.sun.fortress.repository.ProjectProperties.BASEDIR, name))
+      candidates.find(_.isFile).flatMap(f => {
+        val lines = new String(_root_.java.nio.file.Files.readAllBytes(f.toPath), "UTF-8").split("\r\n|\r|\n", -1)
+        val (line, column) = (span.getBegin.getLine, span.getBegin.column)
+        if (line < 1 || line > lines.length || column < 1 || column - 1 > lines(line - 1).length) None
+        else Some((lines(line - 1).substring(column - 1) :: lines.drop(line).toList).mkString("\n"))
+      })
+    }
+
+    private def isWordChar(c: Char) =
+      Character.isLetterOrDigit(c) || c == '_' || c == '\'' || ('\u2032' <= c && c <= '\u2034') ||
+      Character.getType(c) == Character.CONNECTOR_PUNCTUATION
+    private def isLineTerminator(c: Char) =
+      c == '\n' || c == '\r' || c == '\u0085' || c == '\u2028' || c == '\u2029'
+
+    /* The first step, words pasted across line terminators by an ampersand at
+     * each side (ascii-to-unicode.tex, "Word Pasting across Line Terminators").
+     */
+    private val pasting =
+      "(?<=[\\p{L}\\p{N}_'\u2032-\u2034])&[ \\f\\x0B]*(?:\r\n|\r|\n)\\s*&(?=[\\p{L}\\p{N}_'\u2032-\u2034])".r
+
+    private val openers = Set("(", "[", "{", "\u27e6", "\u27e8")
+    private val closers = Set(")", "]", "}", "\u27e7", "\u27e9")
+
+    /* The input elements of a type alias's declaration, from the start of the text:
+     * a type alias ends at the first line break, comma or closing bracket outside
+     * the brackets that it opens, as its type is written on one line but within
+     * brackets (OtherDecl.rats, TypeAlias, its NoNewlineType), and in a where clause
+     * before the comma or brace that follows it.
+     */
+    private def declaration(raw: String): List[String] = {
+      val text = pasting.replaceAllIn(raw, "")
+      val out = new scala.collection.mutable.ListBuffer[String]()
+      val n = text.length
+      var i = 0
+      var inSpace = false
+      var breaking = false
+      var ampersand = false
+      var depth = 0
+      var done = false
+      def space(lineEnds: Boolean) = {
+        inSpace = true
+        if (lineEnds) { if (!ampersand) breaking = true; ampersand = false }
+      }
+      def token(t: String) = {
+        if ((inSpace && breaking && depth == 0) || (depth == 0 && (t == "," || closers(t)))) done = true
+        else {
+          if (inSpace) out += (if (breaking) BREAKING else SPACING)
+          inSpace = false; breaking = false; ampersand = false
+          if (openers(t)) depth += 1 else if (closers(t)) depth -= 1
+          out += t
+        }
+      }
+      while (i < n && !done) {
+        val c = text.charAt(i)
+        if (text.startsWith("(*)", i)) {
+          var j = i + 3
+          while (j < n && !isLineTerminator(text.charAt(j))) j += 1
+          space(false); i = j
+        } else if (text.startsWith("(*", i)) {
+          var depth = 0
+          var j = i
+          var ends = false
+          do {
+            if (text.startsWith("(*", j)) { depth += 1; j += 2 }
+            else if (text.startsWith("*)", j)) { depth -= 1; j += 2 }
+            else { if (isLineTerminator(text.charAt(j))) ends = true; j += 1 }
+          } while (depth > 0 && j < n)
+          space(ends); i = j
+        } else if (c == '&') {
+          inSpace = true; ampersand = true; i += 1
+        } else if (isLineTerminator(c)) {
+          space(true); i += 1
+        } else if (Character.isWhitespace(c) || Character.isSpaceChar(c)) {
+          space(false); i += 1
+        } else if (c == '"' || c == '\u201c') {
+          var j = i + 1
+          while (j < n && !((text.charAt(j) == '"' || text.charAt(j) == '\u201d') && text.charAt(j - 1) != '\\')) j += 1
+          token(text.substring(i, math.min(j + 1, n))); i = j + 1
+        } else if (c == '\'' ) {
+          var j = i + 1
+          while (j < n && text.charAt(j) != '\'') j += 1
+          token(text.substring(i, math.min(j + 1, n))); i = j + 1
+        } else if (isWordChar(c)) {
+          var j = i
+          while (j < n && isWordChar(text.charAt(j))) j += 1
+          // A numeral's words joined by one radix point, its apostrophes digit-group separators.
+          if (Character.isDigit(c) && j + 1 < n && text.charAt(j) == '.' && Character.isDigit(text.charAt(j + 1))) {
+            j += 1
+            while (j < n && isWordChar(text.charAt(j))) j += 1
+          }
+          val w = text.substring(i, j)
+          token(if (Character.isDigit(c)) w.replace('\'', '\u202f') else canonical(words.getOrElse(w, w)))
+          i = j
+        } else {
+          // A chunk of symbols: its longest shorthand or operator first.
+          var end = i
+          while (end < n && !isWordChar(text.charAt(end)) && !Character.isWhitespace(text.charAt(end)) &&
+                 text.charAt(end) != '&' && text.charAt(end) != '"' && !text.startsWith("(*", end)) end += 1
+          val chunk = text.substring(i, math.max(end, i + 1))
+          val known = (chunk.length to 1 by -1).map(k => chunk.substring(0, k)).find(p =>
+            shorthand.exists(_._1 == p) || (p.length > 1 && ops.isOperator(p)))
+          known match {
+            case Some(p) =>
+              token(canonical(shorthand.find(_._1 == p).map(_._2).getOrElse(p))); i += p.length
+            case None =>
+              token(canonical(chunk.substring(0, 1))); i += 1
+          }
+        }
+      }
+      out.toList
+    }
+  }
 
   private def addMessage(original: String, added: String) =
     if ( added.equals("") ) original
