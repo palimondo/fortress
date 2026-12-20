@@ -1087,8 +1087,10 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
    * inheritance (overloading.tex, "Principles of Overloading"); a getter, a setter and a
    * field that declares one (traits.tex, "Abstract Field Declarations") are dotted methods. The
    * names read are those that the overloading check reads: identifiers, and operators that
-   * NodeUtil.validOp admits. A type that has both of one name is refused at at, where no
-   * single supertrait provides both (provided, by extends entry), which is refused itself.
+   * NodeUtil.validOp admits. A type that has both of one name, one of them or both
+   * inherited, is refused at at, where no single supertrait provides both (provided, by
+   * extends entry), which is refused itself; a pair that the type declares both of in its
+   * own body is not refused here.
    */
   private def checkDottedBesideFunctional(params: Option[List[Param]], decls: List[Decl],
                                           provided: List[Set[ProvidedMember]], at: HasAt,
@@ -1114,10 +1116,13 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
     val ownFunctional = ownFns.filter(NU.isFunctionalMethod(_)).flatMap(d => text(NU.getName(d))).toSet
     def names(ms: Set[ProvidedMember], functional: Boolean) =
       ms.filter(m => (m.self >= 0) == functional).map(_.name)
-    val dotted = ownDotted ++ provided.flatMap(names(_, false))
-    val functional = ownFunctional ++ provided.flatMap(names(_, true))
+    val inheritedDotted = provided.flatMap(names(_, false)).toSet
+    val inheritedFunctional = provided.flatMap(names(_, true)).toSet
+    val dotted = ownDotted ++ inheritedDotted
+    val functional = ownFunctional ++ inheritedFunctional
     for (n <- (dotted & functional).filter(checked).toList.sorted
-         if !provided.exists(ms => names(ms, false)(n) && names(ms, true)(n)))
+         if (inheritedDotted(n) || inheritedFunctional(n)) &&
+            !provided.exists(ms => names(ms, false)(n) && names(ms, true)(n)))
       error(what + " has a functional method and a dotted method named " + n +
             ", and a trait or object declaration or object expression must not have a functional" +
             " method declaration and a dotted method declaration with the same name, either" +
