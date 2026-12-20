@@ -23453,3 +23453,15 @@ closed by f84eda392
 note added
 
 | 1069 | `ArrayStoreJUTest.testFourTasksAddIntoOneElementInsideAtomic` can fail in `ant testFast` on a loaded machine: its four tasks wait 60 s at a barrier on a pool of four threads, and the case ends in `AssertionError`; alone it passes in 0.08 s | NEGATIVE-BOUNDED | implementation gap (tests) | silent | `ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/ArrayStoreJUTest.java` | climb batch 33 rung Q | Seen once, in testFast at `3f3984e82f` (load average 9 to 12 on 4 CPUs): 'testFourTasksAddIntoOneElementInsideAtomic took 60.01 sec … java.lang.AssertionError', at `onPool` (`ArrayStoreJUTest.java:197`); the barrier is `:204`, the forks and in-order joins `:218-219`. `ant testOnly -DtestPattern=ArrayStoreJUTest` right after: 8 run, 0 failures. The class reaches no code generator or class loader. Not tried: a pool whose primordial task joins a stolen task while a fourth stays queued, leaving three tasks at the barrier. |
+
+### Row 1576
+
+rewritten
+
+| 1576 | on the compiled path one source compiled by one build gives two sets of class files: a numeral at a built-in number type compiles to a constant where the compile reads the prelude's apis from `analyzed_cache`, and through a numeral coercion place where it analyzes them in its own JVM | NEGATIVE-BOUNDED | implementation gap (codegen) | silent | none | climb batch 42c rung K4 | At 47ec9dd496, the old code compiled one component, with a top-level `var total: ZZ32 := 0` and other numerals at `ZZ32`, four ways: into a copy of the base build's caches, `C$total.<clinit>` reads `iconst_0; invokestatic FZZ32.make`; into an empty folder, or the copy less `analyzed_cache/*`, `getstatic C."\=numeral\%coercion\%0"` and a call of `\=numeral\%init\%0`; into the copy less its jars, the constant. 5 of the program's 8 classes differ; both run `PASS`. Two cold compiles agree, so a byte oracle compiles both sides alike. The cause was not looked for. |
+
+### Row 1069
+
+rewritten
+
+| 1069 | `ArrayStoreJUTest.testFourTasksAddIntoOneElementInsideAtomic` can fail in `ant testFast` on a loaded machine: its four tasks wait 60 s at a barrier on a pool of four threads, and the case ends in `AssertionError`; alone it passes in 0.08 s | NEGATIVE-BOUNDED | implementation gap (tests) | silent | `ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/ArrayStoreJUTest.java` | climb batch 33 rung Q | Seen once, in testFast at `3f3984e82f` (load average 9 to 12 on 4 CPUs): 'testFourTasksAddIntoOneElementInsideAtomic took 60.01 sec … java.lang.AssertionError', at `onPool` (`ArrayStoreJUTest.java:197`); the barrier is `:204`, the forks and in-order joins `:218-219`. `ant testOnly -DtestPattern=ArrayStoreJUTest` right after: 8 run, 0 failures. The class reaches no code generator or class loader. Not tried: a pool whose primordial task joins a stolen task while a fourth stays queued, leaving three tasks at the barrier. Seen in climb batch 42c's gate at 7030dbaf41, beside the distance stage, load 1.66 4.91 4.66 after: TimeoutException at ArrayStoreJUTest.java:207; nothing it reaches changed. |
