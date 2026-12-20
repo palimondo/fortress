@@ -798,7 +798,9 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                                       else if (dv > 0) List(arityOf(p._1)).filter(n => n >= dv - 1 && n != dv)
                                       else List(arityOf(v._1)).filter(n => n >= dp - 1 && n != dp));
                                 va <- readAt(v, dv, n); pa <- readAt(p, dp, n)) {
-                             if (oracle.equiv(va._1, pa._1) && (va._2 == pa._2 || (va._2.isDefined && pa._2.isDefined)))
+                             // the one declared lower is the more specific by its receiver, as above
+                             lazy val lower = lowerByReceiver(va._1, pa._1, oracle)
+                             if (oracle.equiv(va._1, pa._1) && (va._2 == pa._2 || (va._2.isDefined && pa._2.isDefined)) && !lower)
                                duplicateError(name, va._1, va._2, pa._1, pa._2, isMethod)
                              // the Meet Rule's third can be a varargs declaration read at n (meetRule)
                              else if (!validOverloading(va, pa, signatures, isMethod, oracle))
@@ -806,8 +808,9 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                              // where the signatures are ordered, as a varargs type Any holds a tuple,
                              // the loop above checked their return types
                              else if (!oracle.lteq(p._1, v._1) && !oracle.lteq(v._1, p._1)) {
-                               returnTypeCheck(name, va, pa, oracle)
-                               returnTypeCheck(name, pa, va, oracle)
+                               val (fa, ga) = if (lower) (declaredArrows.get(va._1), declaredArrows.get(pa._1)) else (va, pa)
+                               returnTypeCheck(name, fa, ga, oracle)
+                               returnTypeCheck(name, ga, fa, oracle)
                              }
                            }
     }
@@ -821,13 +824,16 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
 
     /* A declaration as a call of n arguments reads it: one without a varargs parameter (d = 0),
      * or a varargs one at its signature's d elements, as its signature; a varargs one at another
-     * number, as its expansion there, its arrow for the exclusion test expanded beside it. */
+     * number, as its expansion there, its arrows for the exclusion test and with its declaring
+     * receiver (declaredArrows) expanded beside it. */
     private def readAt(s: (ArrowType,Option[Int],Option[JavaFunctional]), d: Int, n: Int)
                       : Option[(ArrowType,Option[Int],Option[JavaFunctional])] =
       if (d == 0 || n == d) Some(s)
       else expandedAt(s._1, d, n).map { a =>
         val e = exclusionArrows.get(s._1)
         if (e != null) expandedAt(e, d, n).foreach(exclusionArrows.put(a, _))
+        val r = declaredArrows.get(s._1)
+        if (r != null) expandedAt(r._1, d, n).foreach(x => declaredArrows.put(a, (x, r._2, r._3)))
         (a, s._2, s._3)
       }
 

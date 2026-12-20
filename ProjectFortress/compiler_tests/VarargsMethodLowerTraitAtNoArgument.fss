@@ -1,0 +1,15 @@
+(* Two varargs methods of one name, in a comprising trait and in a trait below it, whose expansions are each the method of no parameters, are a valid set: there the lower one is the more specific by its receiver (basic/overloading.tex, section "Applicability for Functionals with Varargs and Keyword Parameters"; advanced/overloading.tex, section "Declarations with Static Parameters"). *)
+component VarargsMethodLowerTraitAtNoArgument
+export Executable
+
+trait Top comprises { O }
+  m(xs: ZZ32...): String = "Top"
+end
+trait Mid extends Top comprises { O }
+  m(ys: String...): String = "Mid"
+end
+object O extends Mid end
+
+run(): () = println(O.m(3) " " O.m("s"))
+
+end
