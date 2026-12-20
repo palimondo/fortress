@@ -30,9 +30,6 @@ trait Map[\Key,Val\]
     opr | self | : ZZ32
     opr[k:Key]: Val throws NotFound
     member(x:Key): Maybe[\Val\]
-    (** The two-argument version of %member% returns the default value %v%
-        if the key is absent from the map. **)
-    member(x:Key, v:Val): Val
     (** %minimum% and %maximum% refer to the key. **)
     minimum():Maybe[\(Key,Val)\]
     deleteMinimum():Map[\Key,Val\]

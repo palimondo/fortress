@@ -21,7 +21,7 @@ export Executable
 
 delimiters : String= " ,.?*\t-/[]"
 delimMap : Map[\Char,Boolean\] = { c |-> true | c <- delimiters }
-isDelimiter(c:Char):Boolean = delimMap.member(c,false)
+isDelimiter(c:Char):Boolean = delimMap.member(c).getDefault(false)
 (*
 This is much slower, even for the relatively short string above.
 isDelimiter(c:Char):Boolean = c IN delimiters

@@ -49,7 +49,6 @@ trait PrefixMap[\E extends StandardTotalOrder[\E\], F extends List[\E\],
     dom(self): PrefixSet[\E, F\]
     opr [ k: F ]: V throws NotFound
     member(k: F): Maybe[\V\]
-    member(k: F, v: V): V
     minimum(): Maybe[\(F, V)\]
     getMinimum(): (F, V) throws NotFound
     maximum(): Maybe[\(F, V)\]

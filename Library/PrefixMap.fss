@@ -90,12 +90,6 @@ trait PrefixMap[\E extends StandardTotalOrder[\E\], F extends List[\E\], V\]
         end
     end
 
-    (** The two-argument version of member returns the default value v
-        if the key is absent from the map. **)
-    member(k:F, v:V): V = do
-        if x <- member(k) then x else v end
-    end
-
 
     (** minimum and maximum refer to the key **)
 

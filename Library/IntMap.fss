@@ -40,9 +40,6 @@ trait IntMap[\Val\]
     opr |self|: ZZ32
     opr[k:ZZ64]: Val throws NotFound
     member(x:ZZ64): Maybe[\Val\]
-    (** The two-argument version of %member% returns the default value %v%
-        if the key is absent from the map. **)
-    member(x:ZZ64, v:Val): Val
     (** %minimum% and %maximum% refer to the key. **)
     minimum():Maybe[\(ZZ64,Val)\]
     deleteMinimum():IntMap[\Val\]
@@ -151,9 +148,6 @@ private object EmptyIM[\Val\] extends IntMap[\Val\]
     opr =(self, other:EmptyIM[\Val\]): Boolean = true
     opr[k:ZZ64]: Val throws NotFound = throw NotFound
     member(x:ZZ64): Nothing[\Val\] = Nothing[\Val\]
-    (** The two-argument version of %member% returns the default value %v%
-        if the key is absent from the map. **)
-    member(x:ZZ64, v:Val): Val = v
     (** %minimum% and %maximum% refer to the key. **)
     minimum(): Nothing[\(ZZ64,Val)\] = Nothing[\(ZZ64,Val)\]
     deleteMinimum(): IntMap[\Val\] = self
@@ -277,10 +271,6 @@ private object SingletonIM[\Val\](key:ZZ64, val:Val) extends NonEmptyIntMap[\Val
     opr[k:ZZ64]: Val throws NotFound = if k=key then val else throw NotFound end
     member(x:ZZ64): Maybe[\Val\] =
         if x=key then Just[\Val\](val) else Nothing[\Val\] end
-    (** The two-argument version of %member% returns the default value %v%
-        if the key is absent from the map. **)
-    member(x:ZZ64, v:Val): Val =
-        if x=key then val else v end
     (** %minimum% and %maximum% refer to the key. **)
     minimum():Just[\(ZZ64,Val)\] = Just[\(ZZ64,Val)\](key,val)
     deleteMinimum():IntMap[\Val\] = EmptyIM[\Val\]
@@ -460,9 +450,6 @@ private object NodeIM[\Val\](left: NonEmptyIntMap[\Val\], key:ZZ64, right: NonEm
         key=other.key AND: (left=other.left AND right=other.right)
     opr[k:ZZ64]: Val throws NotFound = (self.seek(k))[k]
     member(x:ZZ64): Maybe[\Val\] = self.seek(x).member(x)
-    (** The two-argument version of %member% returns the default value %v%
-        if the key is absent from the map. **)
-    member(x:ZZ64, v:Val): Val = self.seek(x).member(x,v)
     (** %minimum% and %maximum% refer to the key. **)
     minimum():Just[\(ZZ64,Val)\] = left.minimum()
     deleteMinimum():IntMap[\Val\] = left.deleteMinimum().ordJoin(key,right)

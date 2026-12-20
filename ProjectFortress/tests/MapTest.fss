@@ -60,7 +60,7 @@ run():() = do
     db3 = BIG UNION [i <- expect.indices] { expect[v] asif String |-> v asif ZZ32 | v <- 0:i }
     check(db3)
     assert(db.member("Empty"),Nothing[\ZZ32\],"absent member")
-    assert(db.member("Empty",77),77,"absent member with default 77")
+    assert(db.member("Empty").getDefault(77),77,"absent member with default 77")
     for (v,k) <- expect.indexValuePairs do
         assert(db.member(k),Just[\ZZ32\](v),"present member")
         assert(db[k],v,"present member")
