@@ -2,7 +2,7 @@
 
 - problem: the curator's words of 2026-12-14, "pin down using weights with several benchmark programs the path that we are now on, so that the workers cannot take shortcuts", and his JDK question of the same day, placed as the pinning programs' correctness halves (`explorations/coordinator/PLAN.md:136`, `:204`); the draws' cross-path half is review-queue item 660 (`explorations/coordinator/review-queue.md:482`)
 - spec: `Specification/basic/operators/opr-overview.tex:172` (wraparound multiplication) and `:205` (wraparound addition and subtraction), which the generators' program runs; the draws and the weights' reader have no passage in `Specification/basic` or `basic-lib`: `grep -rn 'drandom\|pedigree' Specification --include=*.tex` prints only the Appendix I entry `Specification/appendices/changes.tex:5146`
-- precedent: `ProjectFortress/tests/DrandomScheduleFreeWalk.fss:1` (draws pinned at a run and asserted at four threads); `explorations/run-c4/src/FlatData.fss:14-60` and its Java port `explorations/java-baseline/FlatData.java:23-69` (the weights' reader and the oracle); `ProjectFortress/tests/CharCodePointOutOfRangeWalk.fss:5-11` (a `try` that step 7 runs on the one library); `Library/File.fss:18-20` (a file opened by `makeJavaBufferedReader`)
+- precedent: `ProjectFortress/tests/DrandomScheduleFreeWalk.fss:1` (draws pinned at a run and asserted at four threads); `explorations/run-c4/src/FlatData.fss:13-59` and its Java port `explorations/java-baseline/FlatData.java:23-70` (the weights' reader and the oracle); `ProjectFortress/tests/CharCodePointOutOfRangeWalk.fss:5-11` (a `try` that step 7 runs on the one library); `Library/File.fss:18-20` (a file opened by `makeJavaBufferedReader`)
 - deviation: the reader is carried in the weights' program, its row store the immutable array's `init` (FlatData is on no source path that a test sees, `default_repository/configuration:44`); its files are opened by `FortressLibrary`'s `makeJavaBufferedReader` under a path relative to the run's directory, not by `File` and `System` (step 7 builds neither, NEW-P-1); the draws' program asserts that its values are one path's of two pinned sets; the generators pass their shift counts through `ZZ32` parameters (R-1277)
 - historical: none: the rung adds four files to `ProjectFortress/tests/` and edits no file of the original 2012 tree
 
@@ -63,7 +63,7 @@ That each plain program's asserts run: a copy of each with one expected value ch
 
 (The weights' message spells its expected sum as text, so the changed copy prints the unchanged text beside the value it read.)
 
-The compiled path, by step 7's own driver on a list of the four, each under each library (`tmp/rung-tests-pinning-programs/suite-list.tsv`), at the code state before the generators' helpers were renamed:
+The compiled path, by step 7's own driver on a list of the four, each under each library (a list of eight lines, each program under `one` and under `prelude`), at the code state before the generators' helpers were renamed:
 
     explorations/coordinator/tools/suite-compiled/run.sh tmp/rung-tests-pinning-programs/suite-list.tsv - tmp/rung-tests-pinning-programs/suite tmp/rung-tests-pinning-programs/suite-out
     LISTED	8	PASS 4	FAIL 4	LEAVES 0	GONE 0
@@ -86,7 +86,7 @@ Under the compiler's prelude each stops at the compile (`File FlatWeightsImmutab
 
 ### The draws' values, and the split
 
-The values come from a probe whose `drawn()` is the test's, printed, at one thread and at four on each path (`tmp/rung-tests-pinning-programs/probe/DrandomTabulateSplitsProbe.fss`, run from its folder):
+The values come from a probe whose `drawn()` is the test's, printed, at one thread and at four on each path (the probe is the test's `drawn()` and one `println` of its six values, run from a scratch folder):
 
     walk threads 1:     sum 2131.686904704348 first 0.5554056366496434 last 0.5415391027334184 isum 493567863 ilast 421986 inRange 5192
     walk threads 4:     sum 2131.686904704348 first 0.5554056366496434 last 0.5415391027334184 isum 493567863 ilast 421986 inRange 5192
@@ -97,7 +97,7 @@ That the ranges split at the default: with `FORTRESS_LOOP_CHUNK=5000`, where nei
 
 ## 2. The JDK's values, and the weights' oracle
 
-`tmp/rung-tests-pinning-programs/oracle/PinningOracle.java`, compiled with the Java port of the flat program's reader beside it (`javac -d out --release 21 explorations/java-baseline/FlatData.java PinningOracle.java`):
+`PinningOracle.java`, whose whole text follows, compiled with the Java port of the flat program's reader beside it (`javac -d out --release 21 explorations/java-baseline/FlatData.java PinningOracle.java`):
 
 ```java
 // The expected values of the three pinning programs, computed outside them:
@@ -232,7 +232,7 @@ None: the rung adds tests only and closes no row.
 
 ## 8. Decisions
 
-1. **The reader carried in the weights' program.** FlatData's api is on no source path that a test sees (`default_repository/configuration:44`: the run's directory, `LibraryBuiltin`, `Library`, `test_library`), the harness reads no source-path key, and the section's files are the three programs in `tests/`. So the program holds FlatData's `parseFloat` (`explorations/run-c4/src/FlatData.fss:14-42`) and its row tokenizer (`:45-60`) line for line, and its `readLines` (`:69-80`) with the file opened as decision 2 says. Ways not taken: a copy of FlatData in `test_library/`, a second copy of model code on every program's source path and a file outside the section's list; reading the weights with `Double.parseDouble`'s rounding, which is not the model's reader (F-357).
+1. **The reader carried in the weights' program.** FlatData's api is on no source path that a test sees (`default_repository/configuration:44`: the run's directory, `LibraryBuiltin`, `Library`, `test_library`), the harness reads no source-path key, and the section's files are the three programs in `tests/`. So the program holds FlatData's `parseFloat` (`explorations/run-c4/src/FlatData.fss:13-41`) and its row tokenizer (`:44-59`) line for line, and its `readLines` (`:68-79`) with the file opened as decision 2 says. Ways not taken: a copy of FlatData in `test_library/`, a second copy of model code on every program's source path and a file outside the section's list; reading the weights with `Double.parseDouble`'s rounding, which is not the model's reader (F-357).
 2. **The files opened through `FortressLibrary`'s own `makeJavaBufferedReader`, not `File` and `System`.** The step 7 driver builds no library component outside the fourteen that `OneLibraryComponents.test` compiles and links only a program that imports a `test_library/` helper, so a draft that imported `File` and `System` as FlatData does compiled and died at its run, 'Resource not found : System.class' (NEW-P-1). `File`'s `FileReadStream` is that reader under a wrapper (`Library/File.fss:18-20`, `:34`). Ways not taken: the imports, walk only, off step 7's list; an edit of the step 7 driver, a tool outside the rung.
 3. **The weights' path relative to the run's directory, tried from `ProjectFortress/` first and from the tree's root after a `FileNotFoundException`.** `harness-one.sh` and step 7's driver run from `ProjectFortress/` (`explorations/compile-ladder/rung-inference-walk/harness-one.sh:36`, `explorations/compile-ladder/repair-r1-atomic-static/run-subset.sh:154`); `ant testSystem`'s junit task names no directory (`build.xml:1514-1536`), so its JVM runs where ant runs, the tree's root by `gate.md`. Shown from both: rc=0 under walk from each. Ways not taken: `System`'s `getProperty("fortress.autohome")`, as `tests/FileConversion.fss:116` reads its file, refused by decision 2; one fixed relative path, red under one of the two runners.
 4. **The write-once store is the loader's own store.** The tokenizer's `out[off + k] := v` is `out.init(off + k, v)` on `immutableArray[\RR64\](4192)`, so each weight is written once, by the loader, into the store at real size. Ways not taken: `loadParams` into a `Vector` and a copy into an immutable array, where the write-once store holds a copy; `freeze()` of the vector.
