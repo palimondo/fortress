@@ -1,0 +1,11 @@
+(* A generic function whose condition fails at its written static arguments is not applicable: n > 1 at n = 1. *)
+component SizeConditionWrittenCallRefusedCompiled
+export Executable
+
+g[\nat n\](): ZZ32 where { n > 1 } = n
+
+run(): () = do
+  println(g[\1\]())
+end
+
+end
