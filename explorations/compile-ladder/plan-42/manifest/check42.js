@@ -40,8 +40,8 @@
 // files and their rungs; its intro's sentences; its comparand, run 2's gate, read as run 1's was, with gate_compare run on
 // it and on it with the tracks that gain tests raised; the common field of the stages with run 3's sentence; the shared
 // files' pattern with Coercions.java, OverloadedFunction.java, Constructor.java and CoercionOracle.scala.
-// Changed at run 4's amendment (the record's section 9, "Run 4's amendment"): run 4 holds nine rungs, V, I2, Z4, D4, W4,
-// G3, A3, K3 and J, six with the stages and the checker's timing, V and K3 with the stages and none, J with neither, K3
+// Changed at run 4's amendment (the record's section 9, "Run 4's amendment"): run 4 holds ten rungs, V, I2, N, Z4, D4,
+// W4, G3, A3, K3 and J, seven with the stages and the checker's timing, V and K3 with the stages and none, J with neither, K3
 // naming the distance stage's shadow patch; its shared files and their rungs, the shared files' pattern with
 // FortressBuiltin and Appendix I's changes.tex; its intro's sentences; its comparand, run 3's gate, read as run 3's was,
 // with gate_compare run on it and on it with the tracks that gain tests raised; the common field of the stages with run
@@ -126,16 +126,16 @@ const PER_RUN = {
   },
   '4': {
     batch: '42d', ordinal: 'fourth',
-    stepStages: ['V', 'I2', 'Z4', 'D4', 'W4', 'G3', 'A3', 'K3'], timed: ['I2', 'Z4', 'D4', 'W4', 'G3', 'A3'], cited: [], citedOrRun: [],
+    stepStages: ['V', 'I2', 'N', 'Z4', 'D4', 'W4', 'G3', 'A3', 'K3'], timed: ['I2', 'N', 'Z4', 'D4', 'W4', 'G3', 'A3'], cited: [], citedOrRun: [],
     shadow: ['K3'],
-    // Library/FortressLibrary.fsi and .fss and FortressBuiltin.fss (V, I2), Specification/appendices/changes.tex (I2, D4),
+    // Library/FortressLibrary.fsi and .fss and FortressBuiltin.fsi and .fss (V, I2), Specification/appendices/changes.tex (I2, D4),
     // STypesUtil.scala (Z4, D4), OverloadingChecker.scala (D4, W4).
     sharers: { V: ['I2'], I2: ['V', 'D4'], Z4: ['D4'], D4: ['I2', 'Z4', 'W4'], W4: ['D4'] },
-    ruleFiles: ['`Library/FortressLibrary.fsi` and `.fss` and `FortressBuiltin.fss` (V, I2)', '`Specification/appendices/changes.tex` (I2, D4)', '`STypesUtil.scala` (Z4, D4)', '`OverloadingChecker.scala` (D4, W4)'],
+    ruleFiles: ['`Library/FortressLibrary.fsi` and `.fss` and `FortressBuiltin.fsi` and `.fss` (V, I2)', '`Specification/appendices/changes.tex` (I2, D4)', '`STypesUtil.scala` (Z4, D4)', '`OverloadingChecker.scala` (D4, W4)'],
     introSay: ["No two rungs edit one declaration; K3 alone edits CodeGen.java and VarCodeGen.java; the files that two rungs share are named in each section's Overlaps by file.",
       'Every skeptic makes the drift check of section 3, with its search of the tree for each thing that a named site decides.',
-      "No rung takes a timing of a program; I2, Z4, D4, W4, G3 and A3 take the checker's smoke timing that P-148 asks, and nothing more.",
-      "The gather applies the rungs in the script's order, expected V, I2, Z4, D4, W4, G3, A3, K3, J."],
+      "No rung takes a timing of a program; I2, N, Z4, D4, W4, G3 and A3 take the checker's smoke timing that P-148 asks, and nothing more.",
+      "The gather applies the rungs in the script's order, expected V, I2, N, Z4, D4, W4, G3, A3, K3, J."],
   },
 }
 const PR = PER_RUN[RUN]
@@ -306,7 +306,7 @@ if (r) {
   say(/\*\*writes state:\*\* none: no rung changes how a program reads or writes mutable state\./.test(common) && /\*\*its test is the stage:\*\* no\./.test(common) && /\*\*joins the gate:\*\* none: every new or moved test is in a gated folder/.test(common) &&
     /\*\*expected moves:\*\* none: no program leaves step 7's list/.test(common) && /\*\*expected checker count:\*\* none declared/.test(common) && /\*\*expected checker crash:\*\* none\./.test(common) &&
     /^- \*\*lands only with:\*\* none\. Every rung lands on its own/m.test(common) && /^- \*\*phase:\*\* the column above, a field of its own in each manifest entry/m.test(common) &&
-    /\*\*the stages:\*\* a rung runs the count stage and the distance stage only where its section asks them, with the checker's timing where its section names P-148: in run 1, D with the timing, L without; A where its finished patch's report leaves them; C and Z cite their probes' runs on the same code state, and their skeptics run the count stage, as for every change of the checker; F, H, E, T, U and W1 run neither \(`STAGE_BLIND` or no edit that the stages read\)\. In run 2, Q, G and Z2 with the timing, S and B without; K1, W2, M1 and M2 neither\. In run 3, I, D2, D3, K2, Z3, G2, Q2 and A2 with the timing; K4, W3 and P neither\. In run 4, I2, Z4, D4, W4, G3 and A3 with the timing, V and K3 without; J neither\./.test(common),
+    /\*\*the stages:\*\* a rung runs the count stage and the distance stage only where its section asks them, with the checker's timing where its section names P-148: in run 1, D with the timing, L without; A where its finished patch's report leaves them; C and Z cite their probes' runs on the same code state, and their skeptics run the count stage, as for every change of the checker; F, H, E, T, U and W1 run neither \(`STAGE_BLIND` or no edit that the stages read\)\. In run 2, Q, G and Z2 with the timing, S and B without; K1, W2, M1 and M2 neither\. In run 3, I, D2, D3, K2, Z3, G2, Q2 and A2 with the timing; K4, W3 and P neither\. In run 4, I2, N, Z4, D4, W4, G3 and A3 with the timing, V and K3 without; J neither\./.test(common),
     'the record\'s fields common to the rungs: no rung writing state, no stage as the test, no gate step (every new or moved test in a gated folder), no move, no count or crash declared, no rung landing only with another, the phase a field of each entry, and the stages run by run')
   say(ALL_IDS.every(x => !!tableRow(x)), 'section 1\'s table holds a row for each rung: ' + ALL_IDS.map(x => x + ' ' + ((tableRow(x) || {}).minutes || '?')).join(', '))
   say(Object.entries(RUNS).every(([n, rs]) => rs.every(x => (tableRow(x) || {}).run === n)), 'section 1\'s run column gives each rung the run that lists42.py\'s RUNS gives it')

@@ -31,8 +31,8 @@
 # P-38, the rewriter's transfer and CodeGen's NUMBER_CONVERSIONS (the record's fork X26 as corrected, and X30); K1's key
 # of NamingCzar.jvmMethodDesc, which K1 deleted, is read through KEY_FIXES at jvmTypeDesc, into which it folded (run 2's
 # post-batch review, its list for run 3, item 6; K1.skeptic.5), so that lists42.py --run 2 still checks K1's keys.
-# Changed at run 4's amendment (the record's section 9, "Run 4's amendment"): run 4 holds nine rungs, V, I2, Z4, D4, W4,
-# G3, A3, K3 and J in that order, written from the research of 2026-12-20 and run 3's settled fixes (the record's
+# Changed at run 4's amendment (the record's section 9, "Run 4's amendment"): run 4 holds ten rungs, V, I2, N, Z4, D4,
+# W4, G3, A3, K3 and J in that order, written from the research of 2026-12-20 and run 3's settled fixes (the record's
 # forks X31 to X35); I's reasons for P-74, P-75 and R-575 read as the research of 2026-12-20 left them, P-75
 # withdrawn and R-575 closed, so lists42.py --run 3 no longer finds P-75 in POSITIONS, a key that no run reads again.
 # KEY_FIXES: a key of the record that this file holds in another form, each with the reason; check42.js reads the
@@ -487,6 +487,8 @@ V_BRIEFING = [
   ('P-189', "The comparisons' meet named SQCAP, and the team's ComparisonTest1 on the one library."),
   ('F-567', "The team's ComparisonTest1 on the one library: linked and unrun, and why."),
   ('code:ProjectFortress/LibraryBuiltin/FortressBuiltin.fss#    getter asDebugString(): String  = do', 'The article, which R-1600 fixes.', CHECK),
+  ('doc:explorations/reviews/harvest-items-2026-12-20.md#8.5 Cost', 'The character categories carried: 57 names beside Char and their tests.'),
+  ('doc:explorations/reviews/harvest-items-2026-12-20.md#9.3 The specification and the one library', "String's three methods and indexOf's first index, against the one library's today.", CHECK),
   (DRIFT_SECTION, 'The decision sites that your skeptic names, and where to look in your rung.', CHECK),
   (FORKS_SECTION, 'The defaults you build.', CHECK),
 ]
@@ -495,15 +497,27 @@ I2_BRIEFING = [
   ('ledger:1565', "The four types' coercions into RR64, missing, which closes.", CHECK),
   ('P-74', 'Exact conversions implicit; into a float, a coercion into RR64 where it leaves one narrowest type, the four types among them.', CHECK),
   ('P-196', 'The four types built as NN32 is, the table later.'),
+  ('P-202', 'Each conversion at every width of the integer family, or at none.'),
   ('P-165', "Each type's = with each type it coerces into, and the norm at each number type.", CHECK),
   ('doc:explorations/reviews/items-21-281-2026-12-20.md#6. The change in full', 'The change line by line: the library, the specification and the tests.', CHECK),
   ('doc:explorations/reviews/items-research-fable-read-2026-12-20.md#3.3 The four small types into RR64 only', 'Why RR64 only, of the ways that keep the promotion.'),
+  ('doc:explorations/reviews/harvest-items-2026-12-20.md#3.7 What carrying costs', 'The checked shift carried: its declarations, helpers, text and tests, and the team tests that wait.', CHECK),
+  ('doc:explorations/reviews/harvest-items-2026-12-20.md#12. The pieces for batch 42', "The harvest's integer piece and its files."),
   (SPEC + 'basic/conversions-coercions.tex#Principles of Coercion', 'The automatic conversions into RR64, which the four join.', CHECK),
   (SPEC + 'appendices/changes.tex#Integers in floating-point expressions', 'The Appendix I entry whose change and rationale you revise.'),
+  (DRIFT_SECTION, 'The decision sites that your skeptic names, and where to look in your rung.', CHECK),
+  (FORKS_SECTION, 'The defaults you build.', CHECK),
+]
+
+N_BRIEFING = [
+  ('P-204', 'A decision made in several places made one before new design lands on it.', CHECK),
+  ('F-140', "A size's range decided by Naming.sizeOutOfKind, beside which the table goes."),
+  ('F-571', "The four types' ranges as rung I wrote them into each table."),
   ('code:' + SRC + 'scala_src/typechecker/CoercionOracle.scala#  private val integerRanges', "The checker's copy of the integer types' ranges, one of three.", CHECK),
-  ('code:' + SRC + 'interpreter/evaluator/values/Numerals.java#    private static final BigInteger ZZ8_MIN', "Walk's copy of the ranges, one of three."),
-  ('code:' + SRC + 'compiler/desugarer/CoercionDesugarer.scala#  private val ranges = Map(', "The desugarer's copy of the ranges, one of three."),
+  ('code:' + SRC + 'interpreter/evaluator/values/Numerals.java#    private static final BigInteger ZZ8_MIN', "Walk's copy of the ranges, one of three.", CHECK),
+  ('code:' + SRC + 'compiler/desugarer/CoercionDesugarer.scala#  private val ranges = Map(', "The desugarer's copy of the ranges, one of three.", CHECK),
   ('code:' + SRC + 'runtimeSystem/Naming.java#    public static String sizeOutOfKind(java.math.BigInteger v, String shown, boolean nat, boolean intKind) {', "The one fit of a size to its kind, beside which the ranges' one table goes."),
+  (REC + 'The rulings on tests written first, and the principles held for his review', 'No test first for a consolidation, which deletes every copy that it replaces.', CHECK),
   (DRIFT_SECTION, 'The decision sites that your skeptic names, and where to look in your rung.', CHECK),
   (FORKS_SECTION, 'The defaults you build.', CHECK),
 ]
@@ -627,10 +641,10 @@ KEY_FIXES = {
 RUNS = {'1': ('H', 'A', 'C', 'Z', 'F', 'D', 'L', 'T', 'E', 'U', 'W1'),
         '2': ('K1', 'Q', 'G', 'S', 'B', 'W2', 'Z2', 'M1', 'M2'),
         '3': ('I', 'D2', 'D3', 'K2', 'K4', 'W3', 'Z3', 'G2', 'Q2', 'A2', 'P'),
-        '4': ('V', 'I2', 'Z4', 'D4', 'W4', 'G3', 'A3', 'K3', 'J')}
+        '4': ('V', 'I2', 'N', 'Z4', 'D4', 'W4', 'G3', 'A3', 'K3', 'J')}
 OPTIONAL = {'1': (), '2': (), '3': (), '4': ()}
 ORDER = RUNS['1'] + RUNS['2'] + RUNS['3'] + RUNS['4']
-_B = {'H': H_BRIEFING, 'A': A_BRIEFING, 'C': C_BRIEFING, 'Z': Z_BRIEFING, 'F': F_BRIEFING, 'D': D_BRIEFING, 'L': L_BRIEFING, 'T': T_BRIEFING, 'E': E_BRIEFING, 'U': U_BRIEFING, 'W1': W1_BRIEFING, 'K1': K1_BRIEFING, 'Q': Q_BRIEFING, 'G': G_BRIEFING, 'S': S_BRIEFING, 'B': B_BRIEFING, 'W2': W2_BRIEFING, 'Z2': Z2_BRIEFING, 'M1': M1_BRIEFING, 'M2': M2_BRIEFING, 'I': I_BRIEFING, 'D2': D2_BRIEFING, 'D3': D3_BRIEFING, 'K2': K2_BRIEFING, 'K4': K4_BRIEFING, 'W3': W3_BRIEFING, 'Z3': Z3_BRIEFING, 'G2': G2_BRIEFING, 'Q2': Q2_BRIEFING, 'A2': A2_BRIEFING, 'P': P_BRIEFING, 'V': V_BRIEFING, 'I2': I2_BRIEFING, 'Z4': Z4_BRIEFING, 'D4': D4_BRIEFING, 'W4': W4_BRIEFING, 'G3': G3_BRIEFING, 'A3': A3_BRIEFING, 'K3': K3_BRIEFING, 'J': J_BRIEFING}
+_B = {'H': H_BRIEFING, 'A': A_BRIEFING, 'C': C_BRIEFING, 'Z': Z_BRIEFING, 'F': F_BRIEFING, 'D': D_BRIEFING, 'L': L_BRIEFING, 'T': T_BRIEFING, 'E': E_BRIEFING, 'U': U_BRIEFING, 'W1': W1_BRIEFING, 'K1': K1_BRIEFING, 'Q': Q_BRIEFING, 'G': G_BRIEFING, 'S': S_BRIEFING, 'B': B_BRIEFING, 'W2': W2_BRIEFING, 'Z2': Z2_BRIEFING, 'M1': M1_BRIEFING, 'M2': M2_BRIEFING, 'I': I_BRIEFING, 'D2': D2_BRIEFING, 'D3': D3_BRIEFING, 'K2': K2_BRIEFING, 'K4': K4_BRIEFING, 'W3': W3_BRIEFING, 'Z3': Z3_BRIEFING, 'G2': G2_BRIEFING, 'Q2': Q2_BRIEFING, 'A2': A2_BRIEFING, 'P': P_BRIEFING, 'V': V_BRIEFING, 'I2': I2_BRIEFING, 'N': N_BRIEFING, 'Z4': Z4_BRIEFING, 'D4': D4_BRIEFING, 'W4': W4_BRIEFING, 'G3': G3_BRIEFING, 'A3': A3_BRIEFING, 'K3': K3_BRIEFING, 'J': J_BRIEFING}
 IDS = tuple(r for r in ORDER if _B[r])
 assert all([e[0] for e in _B[r]].count(FORKS_SECTION) == 1 for r in IDS), 'each briefing names the forks once'
 assert all([e[0] for e in _B[r]].count(DRIFT_SECTION) == 1 for r in IDS), 'each briefing names the drift check once'
