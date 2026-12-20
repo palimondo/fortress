@@ -1088,9 +1088,10 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
    * field that declares one (traits.tex, "Abstract Field Declarations") are dotted methods. The
    * names read are those that the overloading check reads: identifiers, and operators that
    * NodeUtil.validOp admits. A type that has both of one name, one of them or both
-   * inherited, is refused at at, unless a supertrait provides both and inherits one of them
-   * (provided, by extends entry), which is refused itself; a pair that the type declares
-   * both of in its own body is not refused here.
+   * inherited, is refused at at where they are not all declared in one body, its own or a
+   * supertrait's (provided, by extends entry, each member with the type that declares it),
+   * unless it declares none of them and one supertrait alone provides them, which is judged
+   * itself; a pair that one body declares both of is not refused here.
    */
   private def checkDottedBesideFunctional(params: Option[List[Param]], decls: List[Decl],
                                           provided: List[Set[ProvidedMember]], at: HasAt,
@@ -1116,14 +1117,16 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
     val ownFunctional = ownFns.filter(NU.isFunctionalMethod(_)).flatMap(d => text(NU.getName(d))).toSet
     def names(ms: Set[ProvidedMember], functional: Boolean) =
       ms.filter(m => (m.self >= 0) == functional).map(_.name)
-    def refusedItself(ms: Set[ProvidedMember], n: String) =
-      names(ms, false)(n) && names(ms, true)(n) && ms.exists(m => m.name == n && m.inherited)
-    val inheritedDotted = provided.flatMap(names(_, false)).toSet
-    val inheritedFunctional = provided.flatMap(names(_, true)).toSet
-    val dotted = ownDotted ++ inheritedDotted
-    val functional = ownFunctional ++ inheritedFunctional
+    val dotted = ownDotted ++ provided.flatMap(names(_, false))
+    val functional = ownFunctional ++ provided.flatMap(names(_, true))
+    // the bodies that declare the members of the name n that the type has
+    def bodies(n: String): Set[AnyRef] =
+      (if (ownDotted(n) || ownFunctional(n)) Set[AnyRef](this) else Set[AnyRef]()) ++
+      provided.flatMap(_.filter(_.name == n).map(_.in))
+    def oneSupertrait(n: String) =
+      !ownDotted(n) && !ownFunctional(n) && provided.count(_.exists(_.name == n)) == 1
     for (n <- (dotted & functional).filter(checked).toList.sorted
-         if (inheritedDotted(n) || inheritedFunctional(n)) && !provided.exists(refusedItself(_, n)))
+         if bodies(n).size > 1 && !oneSupertrait(n))
       error(what + " has a functional method and a dotted method named " + n +
             ", and a trait or object declaration or object expression must not have a functional" +
             " method declaration and a dotted method declaration with the same name, either" +
