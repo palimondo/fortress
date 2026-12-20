@@ -1,10 +1,12 @@
-(* A type alias of an exported api is satisfied only by a declaration that is the same (components/source-code.tex, section "Export Statements"): an alias at another type, or with another static parameter's name, does not satisfy it. *)
+(* A type alias of an exported api is satisfied only by a declaration that is the same (components/source-code.tex, section "Export Statements"): an alias at another type, with another static parameter's name, or written as another alias of the same type, its text differing, does not satisfy it. *)
 component ExportTypeAliasDiffers
 export { ExportTypeAliasDiffers, Executable }
 
 type Idx = ZZ64
 type Holder[\U\] = (U, ZZ32)
 type Same[\T\] = (T, String)
+type Inner = ZZ32
+type Spelled = Inner
 
 run(): () = println("ExportTypeAliasDiffers accepted")
 
