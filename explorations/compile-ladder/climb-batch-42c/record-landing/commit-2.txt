@@ -1,0 +1,11 @@
+Climb batch 42c's record-landing: PLAN, the review queue and rungs.csv routed after the landing at 8d7128af67, and the run's folder
+
+PLAN: "Where we stand" rewritten for run 3's landing and run 4, climb batch 42d, as next.
+PLAN: climb batch 42c's phase 6 line moved to PLAN-history in its landed form, and 42d's planned line put in its place.
+PLAN: the built lines of DR-2, the 8- and 16-bit types, K2, K4, suite C3 and the pinning programs' correctness halves moved to PLAN-history.
+PLAN: the checker's, walk's, the code generator's and the specification's lines in phase 4 cut to their open parts; the library's, R-1069's and the machinery's lines brought up to date.
+PLAN: climb batch 42c's three questions for his review moved to a research line under "Work that can start now", by his rule of 10:0x UTC on 2026-12-20.
+PLAN: a line for climb batch 42c's gather.1, review.1 and Z3.worker.4; his go's line loses its sentence on item 694, which his review at 09:50 UTC overtook.
+Review queue: item 709 filed, whether rung P's four tests stay; items 698, 685, 660, 707, 21 and 281 brought up to the landing.
+rungs.csv: the eleven rungs of climb batch 42c.
+The run's folder: the sort, the evidence, the writers' files and reports, the check, the cold read, the mechanical checks, the judge's final files and diff.md.

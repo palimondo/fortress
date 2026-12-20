@@ -282,3 +282,14 @@ batch 42b,09528d13b,2026-12-19 16:37:26Z,M2,4,other compiled tests moved to one 
 batch 42b,09528d13b,2026-12-19 16:37:26Z,S,4,SQCAP rename
 batch 42b,09528d13b,2026-12-19 16:37:26Z,Z2,4,size decisions made once
 batch 42b,09528d13b,2026-12-19 16:37:26Z,B,4,saturating operators and prelude spellings
+batch 42c,8d7128af6,2026-12-20 15:38:50Z,I,6,8- and 16-bit integer types
+batch 42c,8d7128af6,2026-12-20 15:38:50Z,D2,4,varargs and lone-parameter refusals in the checker
+batch 42c,8d7128af6,2026-12-20 15:38:50Z,D3,4,operator-parameter refusals in the checker
+batch 42c,8d7128af6,2026-12-20 15:38:50Z,K2,6,overload tag decided once
+batch 42c,8d7128af6,2026-12-20 15:38:50Z,K4,6,one cell-access emitter
+batch 42c,8d7128af6,2026-12-20 15:38:50Z,W3,4,walk load check widened again
+batch 42c,8d7128af6,2026-12-20 15:38:50Z,Q2,4,dotted tie refused
+batch 42c,8d7128af6,2026-12-20 15:38:50Z,Z3,4,sizes decided once more
+batch 42c,8d7128af6,2026-12-20 15:38:50Z,G2,4,dotted and functional names refused by name binding
+batch 42c,8d7128af6,2026-12-20 15:38:50Z,A2,6,alias text and where-clause aliases
+batch 42c,8d7128af6,2026-12-20 15:38:50Z,P,6,pinning programs' correctness tests

@@ -1,0 +1,13 @@
+Climb batch 42c's record-landing: FACTS, POSITIONS and two rows brought in line with the landing at 8d7128af67
+
+FACTS: the 8- and 16-bit integer types written into the entries that counted five integer types or eight number types (F-24, F-131, F-151, F-168, F-172, F-229, F-264, F-298, F-312, F-314, F-316, F-324, F-379, F-388, F-510, F-551, F-569).
+FACTS: the entries that the landing made false rewritten: F-27 (walk's load check, three kinds of pair), F-366 (R-1566), F-376 (the opr arm compiles), F-408 (the dotted tie), F-553, F-357 (the weights read to the bit).
+FACTS: F-578 merged into F-408, F-579 into F-547, F-576 into F-435 with its claims moved to F-27 and F-564; F-581 removed, its claims moved to F-357, F-130, F-505 and F-97.
+FACTS: F-571, F-572, F-573 and F-580 split, their claims moved to F-366, F-483, F-376, F-27 and the new F-582, the shadowing of a name by a type's dotted methods.
+FACTS: F-97's step 7 list counted at the landing, 462 of 465 programs; F-435 gains the trait's methods typed from what they implement.
+FACTS: plans, state words and deleted code cut from F-326, F-472, F-482, F-492, F-556, F-561, F-567 and F-574.
+FACTS: held, F-549's split into an entry on a where clause's alias; F-549 keeps its text.
+POSITIONS: P-44, P-47 and P-76 count nine integer types and twelve number types, which the tree made false; the decisions are unchanged.
+POSITIONS: P-173, P-202, P-203, P-205 and P-206 cut, the curator's quoted words left in the history; the decisions are unchanged.
+Gap ledger: R-1069 names the barrier's schedule, its cause inferred; R-1576 names its sibling R-1540.
+The checks of the run (mech-final.md) pass: record.py check, ledger.py check and landing-check, check-index.sh, plan-moves.py, queue-check.py.
