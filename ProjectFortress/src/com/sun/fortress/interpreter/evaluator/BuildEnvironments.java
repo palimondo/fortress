@@ -24,15 +24,19 @@ import com.sun.fortress.nodes.*;
 import com.sun.fortress.nodes_util.ExprFactory;
 import com.sun.fortress.nodes_util.NodeUtil;
 import com.sun.fortress.nodes_util.SizeConditions;
+import com.sun.fortress.nodes_util.TypeInstances;
 import com.sun.fortress.useful.HasAt;
 import com.sun.fortress.useful.Useful;
 import edu.rice.cs.plt.tuple.Option;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.TreeMap;
 
 /**
  * This comment is not yet true; it is a goal.
@@ -1170,6 +1174,170 @@ public class BuildEnvironments extends NodeAbstractVisitor<Boolean> {
     public static void checkGenericFunctionalMethodMeets(FTypeGeneric g, HasAt at) {
         FTraitOrObject t = symbolicInstance(g);
         if (t != null) new OverloadedFunction.FunctionalMethodMeets().check(t, at);
+    }
+
+    /**
+     * Refuses a trait or object of the component c with an opr static parameter that c makes
+     * no instance of (TypeInstances), one of whose operator methods named by an opr parameter
+     * breaks the overloading rules beside c's declarations of an operator that c declares:
+     * such a method "must satisfy the overloading rules with every operator declaration in
+     * the same component" (Specification/basic/trait-parameters.tex, "Operator Parameters"),
+     * and with no instance in c to fix the operator it is read at each one, over its type's
+     * static parameters.  The method and each of c's declarations of the operator with a body
+     * and of the method's fixity, less those that the method's own type declares or inherits
+     * from c's types and the other opr-parameter methods, are read as a pair by the load
+     * check's pair rules (OverloadedFunction.OverloadComparisonResult), as a set of the
+     * operator's overloads reads its pairs.  top is c's top-level environment.  A type that
+     * c instantiates is read where walk makes each instance.
+     */
+    public static void checkOprParameterMethodsUninstantiated(Component c, Environment top) {
+        List<TraitObjectDecl> types = new ArrayList<TraitObjectDecl>();
+        List<FnDecl> functions = new ArrayList<FnDecl>();
+        boolean oprTypes = false;
+        for (Decl d : c.getDecls()) {
+            if (d instanceof TraitObjectDecl) {
+                types.add((TraitObjectDecl) d);
+                oprTypes |= !oprParameterTexts((TraitObjectDecl) d).isEmpty();
+            } else if (d instanceof FnDecl) functions.add((FnDecl) d);
+        }
+        if (!oprTypes) return;
+        String unit = NodeUtil.nameString(c.getName());
+        Set<String> instantiated = new HashSet<String>();
+        for (TypeInstances.Made i : TypeInstances.of(c)) {
+            Option<APIName> api = i.name.getApiName();
+            if (api.isNone() || NodeUtil.nameString(api.unwrap()).equals(unit)) instantiated.add(i.name.getText());
+        }
+        // the operators that c declares, each with a fixity, as c's declarations name them
+        Map<String, Op> operators = new TreeMap<String, Op>();
+        for (FnDecl f : functions) {
+            if (NodeUtil.getName(f) instanceof Op) operators.put(operatorKey((Op) NodeUtil.getName(f)), (Op) NodeUtil.getName(f));
+        }
+        for (TraitObjectDecl t : types) {
+            for (FnDecl m : functionalMethods(t)) {
+                if (!oprParameterTexts(t).contains(((Op) NodeUtil.getName(m)).getText())) {
+                    operators.put(operatorKey((Op) NodeUtil.getName(m)), (Op) NodeUtil.getName(m));
+                }
+            }
+        }
+        for (TraitObjectDecl g : types) {
+            Set<String> params = oprParameterTexts(g);
+            String gname = NodeUtil.nameString(NodeUtil.getName(g));
+            if (params.isEmpty() || instantiated.contains(gname)) continue;
+            FType gt = top.getRootTypeNull(gname);
+            if (!(gt instanceof FTypeGeneric)) continue;
+            Set<FnDecl> own = providedFrom(g, types);
+            for (FnDecl m : functionalMethods(g)) {
+                if (!params.contains(((Op) NodeUtil.getName(m)).getText())) continue;
+                Overload method = new Overload(new GenericFunctionalMethod(((FTypeGeneric) gt).getWithin(), m,
+                                                                           NodeUtil.selfParameterIndex(m),
+                                                                           (FTypeGeneric) gt));
+                Class<?> fixity = ((Op) NodeUtil.getName(m)).getFixity().getClass();
+                for (Op n : operators.values()) {
+                    if (n.getFixity().getClass() != fixity) continue;
+                    List<Overload> others = new ArrayList<Overload>();
+                    for (FnDecl f : functions) {
+                        if (declares(f, n)) others.add(new Overload(closure(f, top)));
+                    }
+                    for (TraitObjectDecl t : types) {
+                        for (FnDecl f : functionalMethods(t)) {
+                            if (declares(f, n) && !own.contains(f) && !oprParameterTexts(t).contains(n.getText())) {
+                                others.add(new Overload(functionalMethod(t, f, top)));
+                            }
+                        }
+                    }
+                    if (others.isEmpty()) continue;
+                    List<Overload> all = new ArrayList<Overload>(others);
+                    all.add(method);
+                    for (Overload o : others) {
+                        // the load check reads a pair with the longer parameter list first
+                        boolean methodFirst = method.getParams().size() >= o.getParams().size();
+                        new OverloadedFunction.OverloadComparisonResult().completeOverloadingCheck(methodFirst ? method : o,
+                                                                                                   methodFirst ? o : method,
+                                                                                                   all, top);
+                    }
+                }
+            }
+        }
+    }
+
+    /** The texts of the opr static parameters of the trait or object t. */
+    private static Set<String> oprParameterTexts(TraitObjectDecl t) {
+        Set<String> texts = new HashSet<String>();
+        for (StaticParam sp : NodeUtil.getStaticParams(t)) {
+            if (NodeUtil.isOpParam(sp)) texts.add(NodeUtil.nameString(sp.getName()));
+        }
+        return texts;
+    }
+
+    /** The functional operator methods with a body that the trait or object t declares. */
+    private static List<FnDecl> functionalMethods(TraitObjectDecl t) {
+        List<FnDecl> ms = new ArrayList<FnDecl>();
+        for (Decl d : NodeUtil.getDecls(t)) {
+            if (d instanceof FnDecl && NodeUtil.selfParameterIndex((FnDecl) d) >= 0 &&
+                NodeUtil.getName((FnDecl) d) instanceof Op && NodeUtil.getBody((FnDecl) d).isSome()) {
+                ms.add((FnDecl) d);
+            }
+        }
+        return ms;
+    }
+
+    private static String operatorKey(Op n) {
+        return n.getText() + " " + n.getFixity().getClass().getSimpleName();
+    }
+
+    /** f, with a body, declares the operator n at n's fixity. */
+    private static boolean declares(FnDecl f, Op n) {
+        IdOrOpOrAnonymousName name = NodeUtil.getName(f);
+        return name instanceof Op && NodeUtil.getBody(f).isSome() &&
+               operatorKey((Op) name).equals(operatorKey(n));
+    }
+
+    /**
+     * The methods that the trait or object g declares, and those that it inherits from the
+     * traits of types that it extends, by name, transitively.
+     */
+    private static Set<FnDecl> providedFrom(TraitObjectDecl g, List<TraitObjectDecl> types) {
+        Set<FnDecl> provided = Collections.newSetFromMap(new IdentityHashMap<FnDecl, Boolean>());
+        List<TraitObjectDecl> todo = new ArrayList<TraitObjectDecl>();
+        Set<TraitObjectDecl> seen = Collections.newSetFromMap(new IdentityHashMap<TraitObjectDecl, Boolean>());
+        todo.add(g);
+        while (!todo.isEmpty()) {
+            TraitObjectDecl t = todo.remove(todo.size() - 1);
+            if (!seen.add(t)) continue;
+            for (Decl d : NodeUtil.getDecls(t)) {
+                if (d instanceof FnDecl) provided.add((FnDecl) d);
+            }
+            for (TraitTypeWhere tw : NodeUtil.getExtendsClause(t)) {
+                if (!(tw.getBaseType() instanceof TraitType)) continue;
+                Id sup = ((TraitType) tw.getBaseType()).getName();
+                if (sup.getApiName().isSome()) continue;
+                for (TraitObjectDecl u : types) {
+                    if (NodeUtil.nameString(NodeUtil.getName(u)).equals(sup.getText())) todo.add(u);
+                }
+            }
+        }
+        return provided;
+    }
+
+    /** The top-level function f of the environment top, as the load check reads it. */
+    private static SingleFcn closure(FnDecl f, Environment top) {
+        if (!NodeUtil.getStaticParams(f).isEmpty()) return new FGenericFunction(top, f);
+        FunctionClosure cl = new FunctionClosure(top, f);
+        cl.finishInitializing();
+        return cl;
+    }
+
+    /** The functional method f of the trait or object t of the environment top, as the load check reads it. */
+    private static SingleFcn functionalMethod(TraitObjectDecl t, FnDecl f, Environment top) {
+        FType tt = top.getRootType(NodeUtil.nameString(NodeUtil.getName(t)));
+        int spi = NodeUtil.selfParameterIndex(f);
+        if (tt instanceof FTypeGeneric) {
+            return new GenericFunctionalMethod(((FTypeGeneric) tt).getWithin(), f, spi, (FTypeGeneric) tt);
+        }
+        FunctionalMethod fm = new FunctionalMethod(((FTraitOrObjectOrGeneric) tt).getWithin(), f, spi,
+                                                   (FTraitOrObjectOrGeneric) tt);
+        fm.finishInitializing();
+        return fm;
     }
 
     /**
