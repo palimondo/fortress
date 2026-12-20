@@ -23,7 +23,7 @@ import java.util.*;
  * NativeMeth passes them.  Where the declaration gives an argument or the result
  * the type NN32, NN64, Char (Character in the compiler's prelude), ZZ8, ZZ16, NN8 or NN16, and the helper's
  * Java type there is an int or a long, which the checker reads as ZZ32 or ZZ64, that
- * argument or the call goes through the matching one of the six transfer helpers,
+ * argument or the call goes through the matching one of the fourteen transfer helpers,
  * whose names the checker reads at the declared type (NamingCzar), as the prelude
  * composes them: makeNN32FromZZ32(unsignedIntOverflowingAdd(makeZZ32FromNN32(self),
  * makeZZ32FromNN32(b))); a position that the helper's own name already reads at the
@@ -172,7 +172,6 @@ public final class BuiltinPrimitiveRewriter {
         return null;
     }
 
-    /** The transfer helper, Class.method, that carries a declared type in the Java type c where the table reads c otherwise. */
     /** The helper class of each 8- and 16-bit integer type, which holds its two transfer helpers. */
     private static final Map<String, String> SMALL_INTEGER_HELPERS = new HashMap<String, String>();
     static {
@@ -182,6 +181,7 @@ public final class BuiltinPrimitiveRewriter {
         SMALL_INTEGER_HELPERS.put("NN16", "simpleUnsignedShortArith");
     }
 
+    /** The transfer helper, Class.method, that carries a declared type in the Java type c where the table reads c otherwise. */
     private static String transfer(String declared, Class<?> c, String helper, boolean result) {
         if (declared == null) return null;
         String desc = c == int.class ? "I" : c == long.class ? "J" : null;
