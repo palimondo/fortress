@@ -1213,9 +1213,15 @@ trait Functionals { self: STypeChecker with Common =>
     // that the call may run has static parameters: the intersection of their
     // return types (P-60). A tie of two declarations whose parameter types
     // exclude each other is at a type that holds no value, which no comprises
-    // clause covers: it is no P-60 tie (P-181).
+    // clause covers: it is no P-60 tie (P-181). Nor is a tie among dotted
+    // methods: two of them are compared by their receivers and their parameter
+    // types both (overloading.tex, "Overloading Resolution"), and the
+    // overloading check accepts a dotted method's set by the Meet Rule alone,
+    // never by coverage (OverloadingChecker.coverageRule), so no declarations
+    // are known to hold every value of the tied ones' overlap.
+    def dotted(c: Ranked) = c._1.fnl.exists(_.isInstanceOf[Method])
     def tieType(top: List[Ranked]): Option[Type] =
-      if (top.size > 1 && !top.exists(counted) &&
+      if (top.size > 1 && !top.exists(counted) && !top.exists(dotted) &&
           top.forall(c => c._2.isEmpty && !c._3 && c._1.sargs.isEmpty && getStaticParams(declaredOf(c)).isEmpty) &&
           !top.forall(c => sameTypes(paramTypes(c), paramTypes(top.head))) &&
           !top.exists(c => top.exists(d => !(d eq c) && paramTypes(c).size == paramTypes(d).size &&
