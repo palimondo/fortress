@@ -123,7 +123,7 @@ The change edits the checker's Scala, walk's Java, code both paths run (`nodes_u
     ant testSystem        BUILD SUCCESSFUL, Total time: 7 minutes 21 seconds
         shards        Tests run: 268, 274, 272, 275 (1,089), Failures: 0, Errors: 0
 
-The demo driver, after the last edit of walk (`bash tmp/run-demos.sh tmp/demos`): running at this commit; its result follows in the next.
+The demo driver, after the last edit of walk, on `eae2497ba5` (`bash tmp/run-demos.sh tmp/demos`, 03:48 to 04:24 UTC): 'demos: 52 run, 52 reached their end'.
 
 The class loader's change is a message's words and a fit of the same values; no transaction, mutable state or first load of a class changes, so the four-thread atomic runs are not asked.
 
