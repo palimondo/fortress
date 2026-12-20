@@ -1,4 +1,4 @@
-(* A call whose static arguments are written is not applicable where its size condition fails at them: a function, a dotted method, a functional method. *)
+(* A call or a reference whose static arguments are written is not applicable where its size condition fails at them: a function, a dotted method, a functional method, a reference passed as a value. *)
 component SizeConditionWrittenCallRefusedCompiled
 export Executable
 
@@ -13,10 +13,13 @@ trait T
 end
 object P extends T end
 
+app(f: () -> ZZ32): ZZ32 = f()
+
 run(): () = do
   println(g[\1\]())
   println(O.m[\2\]())
   println(fm[\3\](P))
+  println(app(g[\0\]))
 end
 
 end
