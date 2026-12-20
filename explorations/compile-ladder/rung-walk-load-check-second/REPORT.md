@@ -51,7 +51,7 @@ The passing runs, each row's test after its commit's build, through `harness-one
 
 Steps 3 and 4 have no test first: each changes no program's result. Their proof: after step 3's build, W1's tests (`DottedAndFunctionalOneNameRefused`, `DottedMethodMeetOwnWiderWalk`, `DottedVarargsMethodDispatch`, `ReturnRuleTupleInstanceRefused`, `VarargsExpansionsMeetEmptyRefused`), W2's three (`VarargsExpansionDispatch`, `DottedVarargsMethodChoiceWalk`, `NumeralMostSpecificWalk`), `QuickCheckTest` and the rung's five, 'OK (14 tests)' (tree `3de4d1a663` with step 3's edit); after step 4's build, W2's three, `XXXCoercionStaticRungC`, `XXXCoercionStaticNarrowRungC`, `QuickCheckTest` and `DottedVarargsMethodDispatch`, 'OK (7 tests)'; and the suite above, on step 4's tree.
 
-The team demos under walk, the driver of `rung-team-demos/REPORT.md`, section 13, on `bcd4e7d36c` (the code of `739556f4a1`): see section 10.
+The team demos under walk, the driver of `rung-team-demos/REPORT.md`, section 13, on `bcd4e7d36c` (the code of `739556f4a1`): 'demos: 52 run, 52 reached their end'.
 
 ## 3. Where the fix belongs, and the precedent
 
@@ -111,4 +111,4 @@ None: the specification states the rules that walk now reads, and no `\note` or 
 - R-1545, R-1549, R-1551, R-1552: home 1, fixed, each by its plain gated test (section 2); the gather closes them.
 - NEW-W3-1, an object's two dotted methods of different lengths not read by the Subtype Rule, on both paths: home 3, a row with its program in its notes, no test, since the fix waits on fork X29's question (fork X18: a case that a defect still breaks waits for the rung that fixes it).
 - NEW-W3-2, the library's `Map` declares a `member` pair that the rules refuse, which the checker refuses: home 3, a row; its repair is the curator's (fork X29).
-- The demos: see the line below, once the driver has run.
+- The team demos under walk: the driver of `rung-team-demos/REPORT.md`, section 13, on `bcd4e7d36c`, `bash tmp/run-demos.sh tmp/demos`: 'demos: 52 run, 52 reached their end'. No defect.
