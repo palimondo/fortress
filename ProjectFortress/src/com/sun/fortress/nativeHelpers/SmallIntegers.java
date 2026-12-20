@@ -48,35 +48,14 @@ final class SmallIntegers {
         return fit((long) a / b, lo, hi);
     }
 
-    /** REM, the remainder of the truncating division. */
-    static int rem(int a, int b) {
-        if (b == 0) throw divisionByZero();
-        return a % b;
-    }
-
-    /** MOD, the remainder of the floor division, which has the sign of the divisor. */
-    static int mod(int a, int b) {
-        if (b == 0) throw divisionByZero();
-        return Math.floorMod(a, b);
-    }
-
-    private static long gcd(long u, long v) {
-        while (v != 0) {
-            long t = u % v;
-            u = v;
-            v = t;
-        }
-        return u;
-    }
-
     static int gcd(int a, int b, int lo, int hi) {
-        return fit(gcd(Math.abs((long) a), Math.abs((long) b)), lo, hi);
+        return fit(simpleUnsignedLongArith.unsignedLongGcd(Math.abs((long) a), Math.abs((long) b)), lo, hi);
     }
 
     static int lcm(int a, int b, int lo, int hi) {
         if (a == 0 || b == 0) return 0;
         long u = Math.abs((long) a), v = Math.abs((long) b);
-        return fit(u / gcd(u, v) * v, lo, hi);
+        return fit(u / simpleUnsignedLongArith.unsignedLongGcd(u, v) * v, lo, hi);
     }
 
     static int choose(int n, int k, int lo, int hi) {
@@ -97,12 +76,6 @@ final class SmallIntegers {
 
     /** a^b: at a negative exponent the bases 1 and -1 give their power, 0 raises DivisionByZero and any other base IntegerOverflow. */
     static int power(int a, int b, int lo, int hi) {
-        if (b < 0) {
-            if (a == 1) return 1;
-            if (a == -1) return ((b & 1) == 0) ? 1 : -1;
-            if (a == 0) throw divisionByZero();
-            throw overflow();
-        }
         return fit(simpleLongArith.longPower(a, b), lo, hi);
     }
 

@@ -4,7 +4,7 @@ import java.math.BigInteger;
 
 /**
  * The helpers of ZZ16, which the library binds by builtinPrimitive.  A ZZ16 is an int within
- * its range, -32768 to 32767, sign-extended; SmallIntegers computes each operation.
+ * its range, -32768 to 32767, sign-extended; SmallIntegers computes each operation, and simpleIntArith REM and MOD.
  */
 public final class simpleShortArith {
     private simpleShortArith() {}
@@ -39,8 +39,8 @@ public final class simpleShortArith {
     public static int shortOverflowingNeg(int a) { return SmallIntegers.fit(-(long) a, MIN, MAX); }
     public static int shortOverflowingAbs(int a) { return SmallIntegers.fit(Math.abs((long) a), MIN, MAX); }
     public static int shortOverflowingDiv(int a, int b) { return SmallIntegers.div(a, b, MIN, MAX); }
-    public static int shortRem(int a, int b) { return SmallIntegers.rem(a, b); }
-    public static int shortMod(int a, int b) { return SmallIntegers.mod(a, b); }
+    public static int shortRem(int a, int b) { return simpleIntArith.intRem(a, b); }
+    public static int shortMod(int a, int b) { return simpleIntArith.intMod(a, b); }
     public static int shortGcd(int a, int b) { return SmallIntegers.gcd(a, b, MIN, MAX); }
     public static int shortLcm(int a, int b) { return SmallIntegers.lcm(a, b, MIN, MAX); }
     public static int shortOverflowingChoose(int n, int k) { return SmallIntegers.choose(n, k, MIN, MAX); }

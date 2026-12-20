@@ -4,7 +4,7 @@ import java.math.BigInteger;
 
 /**
  * The helpers of NN16, which the library binds by builtinPrimitive.  A NN16 is an int within
- * its range, 0 to 65535, zero-extended; SmallIntegers computes each operation.
+ * its range, 0 to 65535, zero-extended; SmallIntegers computes each operation, and simpleIntArith REM and MOD.
  */
 public final class simpleUnsignedShortArith {
     private simpleUnsignedShortArith() {}
@@ -38,8 +38,8 @@ public final class simpleUnsignedShortArith {
     public static int unsignedShortOverflowingMul(int a, int b) { return SmallIntegers.fit((long) a * b, MIN, MAX); }
     public static int unsignedShortOverflowingNeg(int a) { return SmallIntegers.fit(-(long) a, MIN, MAX); }
     public static int unsignedShortOverflowingDiv(int a, int b) { return SmallIntegers.div(a, b, MIN, MAX); }
-    public static int unsignedShortRem(int a, int b) { return SmallIntegers.rem(a, b); }
-    public static int unsignedShortMod(int a, int b) { return SmallIntegers.mod(a, b); }
+    public static int unsignedShortRem(int a, int b) { return simpleIntArith.intRem(a, b); }
+    public static int unsignedShortMod(int a, int b) { return simpleIntArith.intMod(a, b); }
     public static int unsignedShortGcd(int a, int b) { return SmallIntegers.gcd(a, b, MIN, MAX); }
     public static int unsignedShortLcm(int a, int b) { return SmallIntegers.lcm(a, b, MIN, MAX); }
     public static int unsignedShortOverflowingChoose(int n, int k) { return SmallIntegers.choose(n, k, MIN, MAX); }

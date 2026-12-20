@@ -4,7 +4,7 @@ import java.math.BigInteger;
 
 /**
  * The helpers of ZZ8, which the library binds by builtinPrimitive.  A ZZ8 is an int within
- * its range, -128 to 127, sign-extended; SmallIntegers computes each operation.
+ * its range, -128 to 127, sign-extended; SmallIntegers computes each operation, and simpleIntArith REM and MOD.
  */
 public final class simpleByteArith {
     private simpleByteArith() {}
@@ -39,8 +39,8 @@ public final class simpleByteArith {
     public static int byteOverflowingNeg(int a) { return SmallIntegers.fit(-(long) a, MIN, MAX); }
     public static int byteOverflowingAbs(int a) { return SmallIntegers.fit(Math.abs((long) a), MIN, MAX); }
     public static int byteOverflowingDiv(int a, int b) { return SmallIntegers.div(a, b, MIN, MAX); }
-    public static int byteRem(int a, int b) { return SmallIntegers.rem(a, b); }
-    public static int byteMod(int a, int b) { return SmallIntegers.mod(a, b); }
+    public static int byteRem(int a, int b) { return simpleIntArith.intRem(a, b); }
+    public static int byteMod(int a, int b) { return simpleIntArith.intMod(a, b); }
     public static int byteGcd(int a, int b) { return SmallIntegers.gcd(a, b, MIN, MAX); }
     public static int byteLcm(int a, int b) { return SmallIntegers.lcm(a, b, MIN, MAX); }
     public static int byteOverflowingChoose(int n, int k) { return SmallIntegers.choose(n, k, MIN, MAX); }
