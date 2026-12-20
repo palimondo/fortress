@@ -87,6 +87,7 @@ tests/DottedMethodScopeInheritance.fss	one
 tests/DottedMethodShadowsRefused.fss	one
 tests/DottedVarargsMethodDispatch.fss	one
 tests/DoubleStruckNumberAliases.fss	one
+tests/DrandomTabulateSplits.fss	one
 tests/ExclusionArrayScalarLibraryShapeWalk.fss	one
 tests/ExclusionSelfTypeScalarRightWalk.fss	one
 tests/ExclusionVectorScalarWalk.fss	one
@@ -101,6 +102,7 @@ tests/FieldInitializerLaterFieldRefusedWalk.fss	one
 tests/FinallyOnEscapeWalk.fss	one
 tests/FixedWidthOverflowRungB.fss	prelude
 tests/FlatStringSplit.fss	one
+tests/FlatWeightsImmutableArray.fss	one
 tests/FloatNextUpSignedZeroWalk.fss	one
 tests/FoldedQuotientAtRR64Walk.fss	one
 tests/ForbidClauseWalk.fss	one
@@ -197,6 +199,7 @@ tests/NonValueBelowValueTypeWalk.fss	one
 tests/NonValueOfValue.fss	one
 tests/NotEqualNumeral.fss	one
 tests/NotEquivShorthandWalk.fss	one
+tests/NullaryBesideLoneParameterRefused.fss	one
 tests/NumberEqualityOwnTypeWalk.fss	one
 tests/NumberMixedEqualityWalk.fss	one
 tests/NumberOwnTypeArrayWalk.fss	one
@@ -230,6 +233,7 @@ tests/NumeratorPerType.fss	one
 tests/ObjectExprFieldLaterFieldRefusedWalk.fss	one
 tests/ObjectFieldShadowing.fss	one
 tests/OpenRangeInferredIndexWalk.fss	one
+tests/OprParamOverloadRefused.fss	one
 tests/OprReturnSizeArithWalk.fss	one
 tests/OverloadConstructor1.fss	one
 tests/OverloadTwoBoundsClosedTraitExclusionWalk.fss	one
@@ -271,6 +275,7 @@ tests/SizeConditionTypeLoadsWalk.fss	one
 tests/SizeConditionTypeRefusedWalk.fss	one
 tests/SizeConditionsWalk.fss	one
 tests/SmallIntegerTypes.fss	one
+tests/SplitMixLxmJdkOutputs.fss	one
 tests/StrToFloatWalk.fss	one
 tests/StrictEquivalenceRuleWalk.fss	one
 tests/StridedRange3DShiftWalk.fss	one
@@ -313,6 +318,9 @@ tests/UnwrittenReductionWalk.fss	one
 tests/UnwrittenSequentialReductionWalk.fss	one
 tests/ValueObjectCC64Walk.fss	one
 tests/VarargsExpansionDispatch.fss	one
+tests/VarargsExpansionsMeetEmptyNestedRefused.fss	one
+tests/VarargsExpansionsMeetEmptyRefused.fss	one
+tests/VarargsExpansionsMeetFunctionalMethodRefused.fss	one
 tests/Variable.VarWTypes.fss	one
 tests/VectorNormElementTypesWalk.fss	one
 tests/VectorOwnNumberScalarWalk.fss	one
@@ -327,6 +335,7 @@ tests/XXXCoercionStaticNarrowRungC.fss	one
 tests/XXXCoercionStaticRungC.fss	one
 tests/XXXComprisesCoverNestedWalk.fss	one
 tests/XXXDispatchTwoCommonParentsWalk.fss	one
+tests/XXXDrandomTabulatePathsAgree.fss	one
 tests/XXXExpectedTypeFieldSetterWalk.fss	one
 tests/XXXExpectedTypeSupertypeWalk.fss	one
 tests/XXXExpectedTypeThroughIfWalk.fss	one
