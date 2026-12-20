@@ -35,6 +35,8 @@
 # W4, G3, A3, K3 and J in that order, written from the research of 2026-12-20 and run 3's settled fixes (the record's
 # forks X31 to X35); I's reasons for P-74, P-75 and R-575 read as the research of 2026-12-20 left them, P-75
 # withdrawn and R-575 closed, so lists42.py --run 3 no longer finds P-75 in POSITIONS, a key that no run reads again.
+# Changed at run 4's addendum (the record's section 9, "Run 4's addendum: C6"): C6's briefing, and run 4 at eleven
+# rungs, V, I2, N, Z4, K3, C6, D4, W4, G3, A3 and J, K3 before C6 and C6 before D4 by their lowest edited lines.
 # KEY_FIXES: a key of the record that this file holds in another form, each with the reason; check42.js reads the
 # record's key through it. One since run 3's amendment: K1's key of the deleted NamingCzar.jvmMethodDesc.
 # lists(ids) gives the lists of the rungs ids; LISTS and REASONS are lists(IDS).
@@ -631,6 +633,26 @@ J_BRIEFING = [
   (FORKS_SECTION, 'The defaults you build.', CHECK),
 ]
 
+C6_BRIEFING = [
+  ('ledger:1492', "The caller's own more specific plain declaration never reached at a generic call, which closes.", CHECK),
+  ('ledger:1306', "A third component's more specific plain declaration never reached at a generic call, which closes.", CHECK),
+  ('ledger:537', 'A set of two generic members, whose first failure the one reading reaches; it stays open.'),
+  ('P-181', 'A compiled call dispatches over every visible declaration that its arguments reach, as walk does.', CHECK),
+  ('P-46', 'The declaration that runs is chosen on declared parameter types; a generic one applies where an instance takes the arguments.'),
+  ('P-204', 'The places that decide a set with a generic member made one before the change adds to them.', CHECK),
+  ('F-444', 'The compiled reach at a generic call, whose limit the probe found narrower than the base.', CHECK),
+  ('doc:explorations/compile-ladder/plan-42/probes/c6-mechanism/REPORT.md#3.3 What the guard keeps out: the obstacles, one change at a time', 'The four obstacles and the second check, one change at a time.', CHECK),
+  ('doc:explorations/compile-ladder/plan-42/probes/c6-mechanism/REPORT.md#4. Where the decision is made, and in how many places (P-204)', 'The four sites that choose the set and the five that name and type it.', CHECK),
+  ('doc:explorations/compile-ladder/plan-42/probes/c6-mechanism/REPORT.md#6. Every way to fix it', "Way A and way A', and the ways not taken.", CHECK),
+  ('doc:explorations/compile-ladder/plan-42/probes/c6-mechanism/REPORT.md#8. The tests that observe the goal first', 'The tests first and their homes.', CHECK),
+  (SPEC + 'basic/overloading.tex#Overloading Resolution', 'The declarations applicable at run time, a generic one by some instance.'),
+  ('code:' + SRC + 'scala_src/useful/STypesUtil.scala#  def rewriteApplicand(fn: Expr,', 'The guard whose static-arguments clause goes.', CHECK),
+  ('code:' + SRC + 'compiler/OverloadRewriteVisitor.java#    public Node forFnRefOnly(FnRef that, ExprInfo info,', "The rewrite's first copy of a set's name and type.", CHECK),
+  ('code:' + SRC + 'compiler/codegen/CodeGen.java#    public void forFnRef(FnRef x) {', 'The first of the two readings of a template that a reference names.', CHECK),
+  (DRIFT_SECTION, 'The decision sites that your skeptic names, and where to look in your rung.', CHECK),
+  (FORKS_SECTION, 'The defaults you build.', CHECK),
+]
+
 KEY_FIXES = {
   'code:' + SRC + 'compiler/NamingCzar.java#    public static String jvmMethodDesc(com.sun.fortress.nodes.Type type,':
     ('code:' + SRC + 'compiler/NamingCzar.java#    public static String jvmTypeDesc(final com.sun.fortress.nodes.Type type,',
@@ -641,10 +663,10 @@ KEY_FIXES = {
 RUNS = {'1': ('H', 'A', 'C', 'Z', 'F', 'D', 'L', 'T', 'E', 'U', 'W1'),
         '2': ('K1', 'Q', 'G', 'S', 'B', 'W2', 'Z2', 'M1', 'M2'),
         '3': ('I', 'D2', 'D3', 'K2', 'K4', 'W3', 'Z3', 'G2', 'Q2', 'A2', 'P'),
-        '4': ('V', 'I2', 'N', 'Z4', 'D4', 'W4', 'G3', 'A3', 'K3', 'J')}
+        '4': ('V', 'I2', 'N', 'Z4', 'K3', 'C6', 'D4', 'W4', 'G3', 'A3', 'J')}
 OPTIONAL = {'1': (), '2': (), '3': (), '4': ()}
 ORDER = RUNS['1'] + RUNS['2'] + RUNS['3'] + RUNS['4']
-_B = {'H': H_BRIEFING, 'A': A_BRIEFING, 'C': C_BRIEFING, 'Z': Z_BRIEFING, 'F': F_BRIEFING, 'D': D_BRIEFING, 'L': L_BRIEFING, 'T': T_BRIEFING, 'E': E_BRIEFING, 'U': U_BRIEFING, 'W1': W1_BRIEFING, 'K1': K1_BRIEFING, 'Q': Q_BRIEFING, 'G': G_BRIEFING, 'S': S_BRIEFING, 'B': B_BRIEFING, 'W2': W2_BRIEFING, 'Z2': Z2_BRIEFING, 'M1': M1_BRIEFING, 'M2': M2_BRIEFING, 'I': I_BRIEFING, 'D2': D2_BRIEFING, 'D3': D3_BRIEFING, 'K2': K2_BRIEFING, 'K4': K4_BRIEFING, 'W3': W3_BRIEFING, 'Z3': Z3_BRIEFING, 'G2': G2_BRIEFING, 'Q2': Q2_BRIEFING, 'A2': A2_BRIEFING, 'P': P_BRIEFING, 'V': V_BRIEFING, 'I2': I2_BRIEFING, 'N': N_BRIEFING, 'Z4': Z4_BRIEFING, 'D4': D4_BRIEFING, 'W4': W4_BRIEFING, 'G3': G3_BRIEFING, 'A3': A3_BRIEFING, 'K3': K3_BRIEFING, 'J': J_BRIEFING}
+_B = {'H': H_BRIEFING, 'A': A_BRIEFING, 'C': C_BRIEFING, 'Z': Z_BRIEFING, 'F': F_BRIEFING, 'D': D_BRIEFING, 'L': L_BRIEFING, 'T': T_BRIEFING, 'E': E_BRIEFING, 'U': U_BRIEFING, 'W1': W1_BRIEFING, 'K1': K1_BRIEFING, 'Q': Q_BRIEFING, 'G': G_BRIEFING, 'S': S_BRIEFING, 'B': B_BRIEFING, 'W2': W2_BRIEFING, 'Z2': Z2_BRIEFING, 'M1': M1_BRIEFING, 'M2': M2_BRIEFING, 'I': I_BRIEFING, 'D2': D2_BRIEFING, 'D3': D3_BRIEFING, 'K2': K2_BRIEFING, 'K4': K4_BRIEFING, 'W3': W3_BRIEFING, 'Z3': Z3_BRIEFING, 'G2': G2_BRIEFING, 'Q2': Q2_BRIEFING, 'A2': A2_BRIEFING, 'P': P_BRIEFING, 'V': V_BRIEFING, 'I2': I2_BRIEFING, 'N': N_BRIEFING, 'Z4': Z4_BRIEFING, 'D4': D4_BRIEFING, 'W4': W4_BRIEFING, 'G3': G3_BRIEFING, 'A3': A3_BRIEFING, 'K3': K3_BRIEFING, 'J': J_BRIEFING, 'C6': C6_BRIEFING}
 IDS = tuple(r for r in ORDER if _B[r])
 assert all([e[0] for e in _B[r]].count(FORKS_SECTION) == 1 for r in IDS), 'each briefing names the forks once'
 assert all([e[0] for e in _B[r]].count(DRIFT_SECTION) == 1 for r in IDS), 'each briefing names the drift check once'
