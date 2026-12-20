@@ -1,0 +1,2 @@
+# An object's settable field beside an inherited method of its name at another parameter type than its setter's is refused by name binding on both paths.
+load_exception_contains=Getter/setter declarations should not be overloaded with method declarations.

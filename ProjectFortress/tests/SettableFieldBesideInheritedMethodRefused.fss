@@ -1,0 +1,18 @@
+component SettableFieldBesideInheritedMethodRefused
+export Executable
+
+(* An object whose settable field x stands beside an inherited method x(s: String) of another parameter type than its setter's is refused: getter names may not overlap ordinary method names (basic/traits.tex, section "Method Declarations"). *)
+
+trait Q
+  x(s: String): String = s
+end
+
+object O(var x: ZZ32) extends Q end
+
+run(): () = do
+    o = O(5)
+    println(o.x)
+    println(o.x("s"))
+  end
+
+end
