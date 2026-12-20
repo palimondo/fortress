@@ -1,0 +1,15 @@
+(* Which contexts of a call keep its reached set: the call bound, printed, passed and juxtaposed. *)
+component C6Ctx
+import C6Plain.{...}
+export Executable
+pick[\T extends Object\](x: T): String = "generic"
+show1(s: String): () = println(s)
+run(): () = do
+  o: Object = 3
+  x: String = pick(o)
+  println("bound " x)
+  println(pick(o))
+  show1(pick(o))
+  println("juxt " pick(o))
+end
+end

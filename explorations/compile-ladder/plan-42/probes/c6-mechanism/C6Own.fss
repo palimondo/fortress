@@ -1,0 +1,18 @@
+(* C6's mirror of R-1492: the caller's own generic pick, another component's plain pick(x: ZZ32) below it;
+   two(x, y) and CIRCLEDAST: another component's generic, the caller's own plain at ZZ32 below it. *)
+component C6Own
+import C6Plain.{...}
+export Executable
+pick[\T extends Object\](x: T): String = "generic"
+two(x: ZZ32, y: ZZ32): String = "own two"
+opr CIRCLEDAST(a: ZZ32, b: ZZ32): String = "own opr"
+run(): () = do
+  o: Object = 3
+  r: Object = "s"
+  println("pick(o) " pick(o) " pick(r) " pick(r))
+  a: Object = 1
+  b: Object = 2
+  println("two(a, b) " two(a, b) " two(a, r) " two(a, r))
+  println("a CIRCLEDAST b " (a CIRCLEDAST b) " a CIRCLEDAST r " (a CIRCLEDAST r))
+end
+end

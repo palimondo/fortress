@@ -1,0 +1,6 @@
+component C6Plain
+export C6Plain
+pick(x: ZZ32): String = "ZZ32"
+two[\T extends Object\](x: T, y: T): String = "generic two"
+opr CIRCLEDAST[\T extends Object\](a: T, b: T): String = "generic opr"
+end

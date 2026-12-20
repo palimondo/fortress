@@ -1,0 +1,150 @@
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/OverloadRewriteVisitor.java b/ProjectFortress/src/com/sun/fortress/compiler/OverloadRewriteVisitor.java
+index d430bf65eb..2e82020e60 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/OverloadRewriteVisitor.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/OverloadRewriteVisitor.java
+@@ -111,18 +111,8 @@ public class OverloadRewriteVisitor extends NodeUpdateVisitor {
+         fns = Useful.applyToAll(the_overloads, overloadingToIdOrOp);
+ 
+         if (the_overloads.size() > 1) {
+-            // Collections.<IdOrOp>sort(fns, NodeComparator.idOrOpComparer);
+-            StringBuilder buffer = new StringBuilder();
+-            buffer.append(NodeUtil.nameString(originalName));
+-            buffer.append('{');
+-            for(int i = 0; i < fns.size(); i++) {
+-                buffer.append(NodeUtil.nameString(fns.get(i)));
+-                if (i < (fns.size() - 1)) {
+-                    buffer.append(',');
+-                }
+-            }
+-            buffer.append('}');
+-            String overloadingName = Naming.withoutFolders(buffer.toString());
++            Overloading g = genericMember(the_overloads);
++            String overloadingName = setName(originalName, fns, g != null);
+             // Type mismatch!!
+             //if (!overloadedFunctions.containsKey(overloadingName)) {
+                 overloadedFunctions.put(the_overloads,
+@@ -132,6 +122,10 @@ public class OverloadRewriteVisitor extends NodeUpdateVisitor {
+             //}
+             IdOrOp overloadingId = NodeFactory.makeId(NodeUtil.getSpan(that), overloadingName);
+             fns = Collections.singletonList(overloadingId);
++            if (g != null && !staticArgs.isEmpty()) {
++                type_result = Option.<Type>wrap(g.getType().unwrap());
++                schema_result = Option.<Type>wrap(g.getSchema().unwrap());
++            }
+         } else if (the_overloads.size() == 1 ){
+             Overloading the_overload = the_overloads.get(0);
+             IdOrOp thename = the_overload.getUnambiguousName();
+@@ -176,19 +170,12 @@ public class OverloadRewriteVisitor extends NodeUpdateVisitor {
+         the_overloads = newNewOverloadings;
+ 
+         if (the_overloads.size() > 1) {
+-            // Collections.<IdOrOp>sort(ops, NodeComparator.idOrOpComparer);
+-
+-            StringBuilder buffer = new StringBuilder();
+-            buffer.append(NodeUtil.nameString(originalName));
+-            buffer.append('{');
+-            for(int i = 0; i < ops.size(); i++) {
+-                buffer.append(NodeUtil.nameString(ops.get(i)));
+-                if (i < (ops.size() - 1)) {
+-                    buffer.append(',');
+-                }
++            Overloading g = genericMember(the_overloads);
++            String overloadingName = setName(originalName, ops, g != null);
++            if (g != null && !staticArgs.isEmpty()) {
++                type_result = Option.<Type>wrap(g.getType().unwrap());
++                schema_result = Option.<Type>wrap(g.getSchema().unwrap());
+             }
+-            buffer.append('}');
+-            String overloadingName = Naming.withoutFolders(buffer.toString());
+             // Type mismatch!!
+             //if (!overloadedOperators.containsKey(overloadingName)) {
+                 overloadedOperators.put(the_overloads, new TypedIdOrOpList(NodeUtil.getSpan(that),
+@@ -214,6 +201,49 @@ public class OverloadRewriteVisitor extends NodeUpdateVisitor {
+     }
+ 
+ 
++    /*
++     * The name of a call's overload set: the call's name, then its members' names.  The name
++     * is a function of the members alone, since one declaration is made for each list of
++     * members (OverloadRewriter.rewriteComponent).  Where a member is generic (genericMember),
++     * the set is written as a template class (OverloadSet, generateAnOverloadDefinition),
++     * whose name the class loader reads: there the members are parted by a middle dot, and a
++     * dot of a member's name is a low line, since the loader reads a comma as the static
++     * arguments' separator and a dot as a package's.  Each member's name leaves out the
++     * folders of its source file (Naming.withoutFolders) first.
++     */
++    private static String setName(IdOrOp originalName, List<IdOrOp> members, boolean template) {
++        StringBuilder buffer = new StringBuilder();
++        buffer.append(NodeUtil.nameString(originalName));
++        buffer.append('{');
++        for (int i = 0; i < members.size(); i++) {
++            String m = Naming.withoutFolders(NodeUtil.nameString(members.get(i)));
++            buffer.append(template ? m.replace('.', '_') : m);
++            if (i < (members.size() - 1)) {
++                buffer.append(template ? '\u00b7' : ',');
++            }
++        }
++        buffer.append('}');
++        return Naming.withoutFolders(buffer.toString());
++    }
++
++    /*
++     * The one member of a call's overload set whose schema has static parameters: the
++     * declaration that the call chose at its static arguments, less specific than each other
++     * member, at whose schema the set's template is written (OverloadSet, principalMember).
++     * Null where no member has static parameters, or several do.
++     */
++    private static Overloading genericMember(List<Overloading> set) {
++        Overloading found = null;
++        for (Overloading o : set) {
++            Option<ArrowType> s = o.getSchema();
++            if (s.isSome() && !s.unwrap().getInfo().getStaticParams().isEmpty() && o.getType().isSome()) {
++                if (found != null) return null;
++                found = o;
++            }
++        }
++        return found;
++    }
++
+     public Map<List<? extends Overloading>, TypedIdOrOpList> getOverloadedFunctions() {
+         return overloadedFunctions;
+     }
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala
+index 80f2dbd7da..f92ccb0886 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala
+@@ -2431,6 +2431,12 @@ trait Functionals { self: STypeChecker with Common =>
+     case SMethodInvocation(_, _, _, _, _, _, _) =>
+       subscriptAssignmentAtOneIndex(expr, expected).getOrElse(checkMethodInvocation(expr, expected))
+ 
++    // A reference that this checker has typed, with the static arguments that it
++    // inferred or that the call wrote, stands as it is when it is checked again, as
++    // the operands of a loose juxtaposition are: its overloadings are those that its
++    // first check gave it, and inferred static arguments are not read as written.
++    case fn@SFunctionalRef(_, sargs, _, _, _, _, _, _, _) if !sargs.isEmpty && getType(fn).isDefined => fn
++
+     case fn@SFunctionalRef(_, sargs, _, name, _, _, overloadings, _, _) => {
+       // Error if this is a getter
+       val thisEnv = getRealName(name, toListFromImmutable(current.ast.getImports)) match {
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala b/ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala
+index a6279201d7..f27598331a 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala
+@@ -1478,12 +1478,12 @@ object STypesUtil {
+             isDynamicallyApplicable(o, bestArrow, unliftedSargs, liftedSargs)
+           }
+         }
+-        // A call whose chosen declaration takes static arguments, written or
+-        // inferred, keeps its applicable overloadings: a caller's overload method
+-        // with a generic member does not load yet.  So does a call with a type
+-        // assumption among its arguments, which dispatches at the assumed type.
++        // A call with a type assumption among its arguments keeps its applicable
++        // overloadings: it dispatches at the assumed type.  A call whose chosen
++        // declaration takes static arguments reaches the plain declarations below
++        // its instance, as any other call does.
+         val overloadings =
+-          if (skipOverloads || !bestSargs.isEmpty || sma.args.exists(assumesType)) applicable
++          if (skipOverloads || sma.args.exists(assumesType)) applicable
+           else reachedOverloadings(fn, applicable, bestArrow)
+ 
+         // Add in the filtered overloadings, the inferred static args,

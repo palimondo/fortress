@@ -1,0 +1,28 @@
+(* Three owners: GenTab's generic ident and ident(x: ZZ32), C6Str's ident(x: Tk), the caller's own
+   ident(x: Sq); calls at two instances, Object and Shape. *)
+component C6Three
+import GenTab.{ ident }
+import C6Str.{ Tk, ident }
+export Executable
+trait Shape end
+object Sq(k: ZZ32) extends Shape end
+object Ci extends Shape end
+ident(x: Sq): Sq = Sq(x.k + 100)
+show(v: Any): String = typecase v of
+    q: Sq => "sq" q.k
+    t: Tk => t.s
+    n: ZZ32 => "n" n
+    Ci => "ci"
+    else => "other"
+  end
+run(): () = do
+  vs: Object = Sq(1)
+  vn: Object = 3
+  vt: Object = Tk("t")
+  vc: Object = Ci
+  println("Object: " show(ident(vs)) " " show(ident(vn)) " " show(ident(vt)) " " show(ident(vc)))
+  hs: Shape = Sq(2)
+  hc: Shape = Ci
+  println("Shape: " show(ident(hs)) " " show(ident(hc)))
+end
+end
