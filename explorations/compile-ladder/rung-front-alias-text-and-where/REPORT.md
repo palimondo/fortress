@@ -43,7 +43,7 @@ Compiled with the one library on the base's code, through step 7's driver, which
 
 The step-by-step passes: after step 2, `harness-one.sh` over the export and alias family, 'Tests run: 11,  Failures: 1', the one failure `TypeAliasExpansion`'s 'U is undefined.' as expected before step 3, and `run.sh` over the five export and api-alias programs, 'LISTED 5 PASS 5 FAIL 0', the refusal listing '(type Spelled = ZZ32 at ProjectFortress/test_library/ExportTypeAliasDiffers.fsi:7:1-20, due to a different declaration of the type alias)'; after step 3, `TypeAliasExpansion` under walk 'OK (1 test)' and the family of eleven compiled 'LISTED 11 PASS 11 FAIL 0'.
 
-The last runs, on the final code (b800a0070b, built):
+The last runs, on the final code: b800a0070b's, built before that commit was made, so the harness's header names the tree cb15a734f2 with the arm's deletion uncommitted in it (03:16 UTC); nothing of the code changed after:
 
     echo "Expected: on the final code under walk, the alias family and the team's whereTest green: OK (12 tests)"
     explorations/compile-ladder/rung-inference-walk/harness-one.sh $PWD/tmp/rung-front-alias-text-and-where/h-final <the eleven alias programs of tests/ with their .test files> ProjectFortress/tests/whereTest.fss
