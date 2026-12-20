@@ -539,6 +539,10 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
             typeAnalyzer = oldTypeAnalyzer
             staticParamsInScope = Nil
           }
+
+        // each opr-parameter method beside the unit's operators (trait-parameters.tex,
+        // "Operator Parameters")
+        checkOprParameterMethods(kindAndName)
         toJavaList(errors)
     }
 
@@ -678,6 +682,156 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
       }
       finder(ast)
       found.reverse
+    }
+
+    /* Each instance of a trait or object with an opr static parameter that the unit makes: an
+     * entry of the extends clause of a trait, an object or an object expression, and a reference
+     * to a generic object's constructor with its static arguments. Each comes with its type's
+     * index, its static arguments, its place, and the static parameters of the declarations
+     * around it: an opr argument that names one of those fixes no operator. What an
+     * instance passes for an opr parameter is read from here alone (passedOperators), by the
+     * overloading of an opr-parameter method with the unit's operators and by the restrictions
+     * on what an instance passes (trait-parameters.tex, "Operator Parameters"). */
+    private lazy val oprInstances: List[(TraitIndex, List[StaticArg], Span, List[StaticParam])] = {
+      var found = List[(TraitIndex, List[StaticArg], Span, List[StaticParam])]()
+      val seen = scala.collection.mutable.Set[String]()
+      def add(name: IdOrOp, args: JavaList[StaticArg], at: Span, scope: List[StaticParam]): Unit = name match {
+        case id: Id if !args.isEmpty => toOption(typeAnalyzer.traits.typeCons(id)) match {
+          case Some(ti: TraitIndex) if !oprParameterTexts(ti.staticParameters).isEmpty &&
+                                       ti.staticParameters.size == args.size &&
+                                       seen.add(NU.nameString(id) + " " + at) =>
+            found = (ti, toListFromImmutable(args), at, scope) :: found
+          case _ =>
+        }
+        case _ =>
+      }
+      def entries(clause: JavaList[TraitTypeWhere], scope: List[StaticParam]): Unit =
+        for (tw <- toListFromImmutable(clause)) tw.getBaseType match {
+          case tt: TraitType => add(tt.getName, tt.getArgs, NU.getSpan(tt), scope)
+          case _ =>
+        }
+      object finder extends Walker {
+        var scope = List[StaticParam]()
+        private def within(sparams: JavaList[StaticParam], node: Any): Any = {
+          val outer = scope
+          scope = scope ++ toListFromImmutable(sparams)
+          node match {
+            case d: TraitObjectDecl => entries(NU.getExtendsClause(d), scope)
+            case _ =>
+          }
+          super.walk(node)
+          scope = outer
+          node
+        }
+        override def walk(node: Any): Any = node match {
+          case d: TraitObjectDecl => within(NU.getStaticParams(d), node)
+          case f: FnDecl => within(NU.getStaticParams(f), node)
+          case o: ObjectExpr => entries(NU.getExtendsClause(o), scope) ; super.walk(node)
+          case r: FnRef => add(r.getOriginalName, r.getStaticArgs, NU.getSpan(r), scope) ; super.walk(node)
+          case v: VarRef => add(v.getVarId, v.getStaticArgs, NU.getSpan(v), scope) ; super.walk(node)
+          case _ => super.walk(node)
+        }
+      }
+      finder(compilation_unit.ast)
+      found.reverse
+    }
+
+    private def oprParameterTexts(sparams: JavaList[StaticParam]): Set[String] =
+      toListFromImmutable(sparams).filter(_.getKind.isInstanceOf[KindOp]).map(_.getName.getText).toSet
+
+    /* What an instance of oprInstances passes for each opr parameter of its type: the
+     * parameter's text, the operator's text, and whether the operator is one that the instance
+     * fixes, not an opr parameter of a declaration around it. */
+    private def passedOperators(instance: (TraitIndex, List[StaticArg], Span, List[StaticParam]))
+                               : List[(String, String, Boolean)] = instance match {
+      case (ti, args, _, scope) =>
+        val around = oprParameterTexts(toJavaList(scope))
+        toListFromImmutable(ti.staticParameters).zip(args).collect {
+          case (p, SOpArg(_, _, op)) if p.getKind.isInstanceOf[KindOp] =>
+            (p.getName.getText, op.getText, !around(op.getText)) }
+    }
+
+    /* Whether f is an operator method whose name is an opr parameter of its trait or object. */
+    private def isOprParameterMethod(f: JavaFunctional): Boolean = f match {
+      case m: JavaFunctionalMethod => oprParameterTexts(m.traitStaticParameters).contains(m.name.getText)
+      case _ => false
+    }
+
+    /* The methods that the trait or object ti declares or inherits, as gatherMethods reads them
+     * with ti's static parameters bound. */
+    private def providedBy(ti: TraitIndex): List[(JavaFunctional, StaticTypeReplacer, TraitType)] = {
+      val ta = typeAnalyzer.extend(toListFromImmutable(ti.staticParameters), None)
+      toSet(allMethods(STypesUtil.declToTraitType(ti.ast), ta).secondSet).toList
+    }
+
+    /* An operator method whose name is an opr parameter of its trait or object must satisfy the
+     * overloading rules with every operator declaration of its unit (trait-parameters.tex,
+     * "Operator Parameters"). Each such method is read at each instance of its type that the unit
+     * makes (oprInstances), its type's static arguments in place: at the operator that the
+     * instance passes for the parameter, or, where it passes an opr parameter of a declaration
+     * around it, at each operator that the unit declares; where the unit makes no instance of the
+     * type, over the type's static parameters at each operator that the unit declares. So read,
+     * the method is checked with the unit's declarations of the operator, less those that the
+     * method's own type declares or inherits, which the restrictions on what an instance passes
+     * judge (checkOprInstances), and less the opr-parameter methods, whose names are parameters:
+     * the refusals that the set gives with the method and not without it. */
+    private def checkOprParameterMethods(kindAndName: String): Unit = {
+      val declared = toSet(compilation_unit.functions.firstSet).toList.flatMap(n =>
+        toSet(compilation_unit.functions.matchFirst(n)).toList.map(_.asInstanceOf[JavaFunctional]))
+      val oprMethods = declared.filter(isOprParameterMethod).map(_.asInstanceOf[JavaFunctionalMethod])
+      if (oprMethods.isEmpty) return
+      lazy val unitOperators = declared.filter(f => f.name.isInstanceOf[Op] && !isOprParameterMethod(f))
+                                       .map(_.name.getText).distinct.sorted
+      def key(f: JavaFunctional) = f.name.getText + " " + f.getSpan
+      def lifted(p: StaticParam) = p match {
+        case SStaticParam(i, v, x, e, d, dim, abs, k, _) => SStaticParam(i, v, x, e, d, dim, abs, k, true) }
+      for (m <- oprMethods.sortBy(key) ;
+           owner <- toOption(typeAnalyzer.traits.typeCons(m.declaringTrait)).toList.collect { case ti: TraitIndex => ti }) {
+        val param = toListFromImmutable(m.traitStaticParameters).find(p =>
+                      p.getKind.isInstanceOf[KindOp] && p.getName.getText == m.name.getText).get
+        val (a, sp, f) = toFunctionArrows(Set[JavaFunctional](m), false).head
+        val ownerParams = toListFromImmutable(owner.staticParameters)
+        // the method at the static arguments args of an instance, the parameter's own given by op,
+        // over the static parameters of the declarations around the instance and its own; or,
+        // where there is no instance, over its type's static parameters too
+        def at(op: Op, instance: Option[(List[StaticArg], List[StaticParam])]): (ArrowType,Option[Int],Option[JavaFunctional]) = {
+          val opArg: StaticArg = NF.makeOpArg(NU.getSpan(a), op)
+          val (sub, kept) = instance match {
+            case Some((args, around)) =>
+              val placed = ownerParams.zip(args).map { case (p, x) =>
+                if (p.getName.getText == param.getName.getText) opArg else x }
+              (new StaticTypeReplacer(toJavaList(ownerParams), toJavaList(placed)),
+               around.map(lifted) ++ toListFromImmutable(a.getInfo.getStaticParams).filterNot(p =>
+                 p.isLifted && ownerParams.exists(_.getName.getText == p.getName.getText)))
+            case None =>
+              (new StaticTypeReplacer(toJavaList(List(param)), toJavaList(List(opArg))),
+               toListFromImmutable(a.getInfo.getStaticParams).filterNot(_.getName.getText == param.getName.getText))
+          }
+          val sparams = kept.map {
+            case SStaticParam(i, v, x, e, d, dim, abs, k, l) =>
+              SStaticParam(i, v, x, e.map(b => sub.replaceIn(b).asInstanceOf[BaseType]), d, dim, abs, k, l) }
+          (NF.makeArrowType(NU.getSpan(a), sub.replaceIn(a.getDomain), sub.replaceIn(a.getRange), toJavaList(sparams)), sp, f)
+        }
+        val instances = oprInstances.filter(_._1 eq owner)
+        val readings: List[(Option[(List[StaticArg], List[StaticParam])], List[String])] =
+          if (instances.isEmpty) List((None, unitOperators))
+          else instances.flatMap(i => passedOperators(i).filter(_._1 == param.getName.getText).map {
+                 case (_, actual, fixed) => (Some((i._2, i._4)), if (fixed) List(actual) else unitOperators) })
+        lazy val own = providedBy(owner).map(d => key(d._1)).toSet
+        for ((instance, names) <- readings ; n <- names) {
+          val op = NF.makeOp(m.name.asInstanceOf[Op], n)
+          val others = getFunctionsFromCompilationUnit(compilation_unit, op).filter(_._3.forall(g =>
+                         !isOprParameterMethod(g) && !own(key(g))))
+          if (!others.isEmpty) {
+            val before = errors
+            checkFunctionOverloading(kindAndName, op, others, globalOracle)
+            val without = errors.drop(before.size).map(_.toString).toSet ++ before.map(_.toString)
+            errors = before
+            checkFunctionOverloading(kindAndName, op, others :+ at(op, instance), globalOracle)
+            errors = before ++ errors.drop(before.size).filterNot(e => without(e.toString))
+          }
+        }
+      }
     }
 
     private def checkFancyRule(name: IdOrOpOrAnonymousName,
