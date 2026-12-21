@@ -294,6 +294,28 @@ where both \OPR{IDENTITY} and \EXP{+} are top-level operator declarations
 in the same component.
 Therefore, the declaration of the operator \EXP{\odot} in \TYP{IdentityOp}
 must satisfy the overloading rules with \OPR{IDENTITY} and with \EXP{+}.
+\revision{revival-opr-parameter-reach}{This paragraph and its example are kept
+as the Working Draft of February 2011 wrote them.
+The revival reads the rule as relaxed in the way that the note of
+\secref{overloading-terms}, ``This restriction will be relaxed'', announces:
+such a method is checked at each instance of its trait or object that the
+component makes, at the operator that the instance passes for the parameter,
+the instance's static arguments in place; and over the type's static
+parameters at every operator that the component declares only where no
+instance fixes the operator, because the component makes no instance of the
+type, or an instance passes an operator parameter of a declaration around it.
+An API makes no instance, so it is held to the rule as written here at every
+operator that it declares.
+The declarations that the method's own trait or object declares or inherits
+are judged by the two restrictions above, not by this rule.
+The rule reaches the operators of the method's own component: in a component
+that imports its API, an instance is judged with that component's declarations
+by the rule of \secref{components}, ``Import Statements'', that the declarations
+that a component declares or imports satisfy the overloading rules.
+With \TYP{MyIdentity}, an instance at \OPR{IDENTITY}, in view, the last
+sentence above states the rule unrelaxed; read as built, \EXP{\odot} is checked
+at \OPR{IDENTITY} alone, and the example is valid either way, since the type of
+its self parameter excludes \EXP{\mathbb{Z}}.}
 
 
 Here are the things programmers can do with an operator parameter:

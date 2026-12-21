@@ -7539,6 +7539,97 @@ if $\Ps_0 \strictsubtype \Qs_0$ and $\Ps \strictsubtype \Qs$.
 \item[Route C] The same under route~C.
 \end{description}
 
+\subsection{The reach of the rule for an operator parameter's method}
+\seclabel{revival-opr-parameter-reach}
+
+\begin{description}
+\item[Affected sections] \secref{opr-ident}; \secref{overloading-terms}.
+\item[Change] No sentence changes; each passage gets a box.
+The rule that an operator method whose name is an operator parameter of its
+trait or object ``must satisfy the overloading rules with every operator
+declaration in the same component'' is read as relaxed: such a method is
+checked at each instance of its trait or object that the component makes, at
+the operator that the instance passes for the parameter, the instance's static
+arguments in place; and over the type's static parameters at every operator
+that the component declares only where no instance fixes the operator, because
+the component makes no instance of the type, or an instance passes an operator
+parameter of a declaration around it.
+An API makes no instance, so it is held to the rule as written at every
+operator that it declares.
+The declarations that the method's own trait or object declares or inherits
+are judged by the two restrictions of \secref{opr-ident}.
+The rule reaches the operators of the method's own component; an instance that
+a component makes of a trait that it imports is judged with that component's
+declarations by the rule of \secref{components}, ``Import Statements''.
+The rule's restatement in \secref{principles-overloading} is read the same
+way; it has no box.
+The box at \secref{opr-ident} says that the worked example's last sentence,
+with the instance \TYP{MyIdentity} in view, states the rule unrelaxed, and that
+the example is valid under either reading.
+\item[Rationale] The team marked the rule as unfinished: the note ``This
+restriction will be relaxed.'' follows it in the Working Draft of February
+2011, is absent from the 1.0 release of March 2008, and is kept, with the rule,
+in the team's 2012 restart of the specification.
+The team's later word wins over its earlier text, and the implementers' later
+word also outweighs unfinished text.
+The only implementer's word on the point is the team's compiled test
+\nolinkurl{ProjectFortress/other_compiler_tests/OprPa3.fss} of February 2012,
+which the letter refuses and the reading here accepts.
+Of the readings considered, this is the smallest relaxation that keeps the
+paragraph's own purpose, that an operator parameter ``may be instantiated with
+any operator in the same component'': every instance that the component makes
+is checked, and the letter holds where the component sees none, so at every
+API.
+Every case that the team's sources give is valid under it: the worked example,
+\nolinkurl{OprPa3}, and the two restrictions.
+The reading was settled by the revival's research of 20 December 2026 on its
+review queue's item 698, the reading that its compiled type checker already
+built.
+A reversal to the letter would need the compiled type checker to read every
+such method at every operator of its component whatever the instances pass,
+refusing \nolinkurl{OprPa3}, and the interpreter's check below to read the
+types that the component instantiates too.
+The full reasoning is in
+\nolinkurl{explorations/compile-ladder/rung-operator-parameters-second/decision-record.md}
+in the revival's repository.
+\item[Effect] The compiled type checker checks such a method at each instance
+that its component makes, and over the type's static parameters where no
+instance fixes the operator; a component that instantiates an imported API's
+trait or object with an operator parameter is checked by the two restrictions.
+The interpreter refuses at load such a method of a trait or object that its
+component instantiates nowhere, beside the component's declarations of each
+operator that it declares
+(\nolinkurl{ProjectFortress/tests/OprParamNoInstanceOverloadRefused.fss} in
+the revival's repository), and loads and runs a component that imports an API
+declaring such a trait.
+Departures: the interpreter checks a method of a type that its component
+instantiates only where the program runs a call of the operator that the
+instance passes (row~NEW-D4-1 of the revival's gap ledger), and, where it
+analyses the library, also checks such a method of its own component against
+the library's operators (row~1520); neither implementation judges an instance
+that a component makes of an imported API's trait, at an operator that the
+component declares, with that component's declarations of the operator
+(row~NEW-D4-2); the compiled type checker reads a method that a type inherits
+through an operator parameter under the parameter's name (row~1569), checks
+neither restriction at an instantiation written as a type (row~1571), and
+crashes on a method whose own operator parameter has the name of its type's
+(row~1570).
+\item[Original text] \nolinkurl{Specification-1.0-frozen/basic/trait-parameters.tex},
+lines 231--237:
+\begin{quote}
+An operator method declaration whose name is one of the operator parameters
+of its enclosing trait or object may be overloaded with other operator
+declarations in the same component; the operator parameter may be instantiated
+with any operator in the same component.  Therefore, such an operator method
+declaration must satisfy the overloading rules
+(described in \chapref{multiple-dispatch}) with every operator declaration
+in the same component.
+\end{quote}
+and \nolinkurl{Specification-1.0-frozen/basic/overloading.tex}, lines 89--98,
+the same rule followed by the note ``This restriction will be relaxed.''
+\item[Route C] The same under route~C.
+\end{description}
+
 \subsection{Passages not yet revised}
 \seclabel{revival-notrevised}
 
