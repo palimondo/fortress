@@ -216,8 +216,9 @@ public class ArrayStoreJUTest extends TestCaseWrapper {
                     }
                 }};
             }
-            for (Task t : tasks) t.fork();
-            for (Task t : tasks) t.join();
+            for (int t = TASKS - 1; t > 0; t--) tasks[t].fork();
+            tasks[0].invoke();   // the forking task runs one of the four itself, as generated code runs a group's first arm
+            for (int t = 1; t < TASKS; t++) tasks[t].join();
             BaseTask.setTask(primordial);
         }});
         assertEquals("the element's total", TASKS * ADDS, zz(arrayOps.get(s, 0)));
