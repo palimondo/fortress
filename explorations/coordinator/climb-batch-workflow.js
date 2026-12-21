@@ -100,9 +100,9 @@ const LEDGER = TOOLS + '/ledger.py'
 // No rung brings a gate step: every new or moved test is in a gated folder.
 // Every string here is ASCII: the record's sections hold no other character.
 // No value is set at launch. The base and the base build are args.base and
-// args.baseBuild. At most two agents run at once on this box, FIFO (FACTS.md, "The
-// Workflow harness runs two agents at once on this box"); the scatter starts the
-// longest expected worker first.
+// args.baseBuild. The rungs run in two lanes, first come first served (LANES, below), and the
+// scatter starts the longest expected worker first. args.holdSkeptics ends the run once every
+// rung's worker has returned, before the first skeptic (HOLD_SKEPTICS, below).
 // ===========================================================================
 
 const BATCH = '42d'
@@ -2838,15 +2838,39 @@ const rungFilesMissing = (verdict) => strings(verdict && verdict.missing)
 const filesCause = (rung, missing, attempt) => 'ended without what the script reads: ' + (attempt === 2 ? 'it' : 'the last of them') + ' returned its result, but its branch lacked ' + missing.join(' and ') + ' at its head, as its skeptic found. The script, the skeptic and the gather read a rung\'s REPORT.md and record.md from its branch only, and no stage composes them, so that attempt counts as one that returned nothing. Before you return, write each file the branch lacks in explorations/compile-ladder/' + rung.slug + '/, as the brief\'s "What you write" says, from the branch, tmp/' + rung.slug + '/ and the earlier attempt\'s transcript, and commit and push it'
 const FILES_NEXT = 'Launch the batch again with the same args once the cause is gone: a new launch, not resumeFromRunId, which would return the skeptic\'s finding from the journal and stop here again; its rung workers and skeptics take over the branches this launch pushed.'
 
+// The lanes. The Workflow tool ran at most two agents at once, first come first served, in every
+// batch run from 2026-09-18 to 2026-12-19, and eight at once in climb batch 42d's first launch
+// (2026-12-20), on the same machine of 4 CPUs and 15 GB. So the script holds the rungs' work to two
+// lanes itself: a rung's worker, and later its skeptic with its judge and repair, takes a lane, and
+// the next waiting one takes it in the order asked. Every worker asks for its lane at the start and
+// each skeptic only when its worker returns, so the workers run in the scatter's order before any
+// skeptic, as in 70 of the 74 earlier runs, and a resume replays them in that order.
+const LANES = 2
+let lanesFree = LANES
+const laneQueue = []
+const inLane = async (work) => {
+  if (lanesFree > 0) lanesFree--
+  else await new Promise(resolve => laneQueue.push(resolve))
+  try { return await work() } finally { const next = laneQueue.shift(); if (next) next(); else lanesFree++ }
+}
+
+// args.holdSkeptics: the run ends once every rung's worker has returned, before any skeptic, judge
+// or later stage, at the curator's word of 01:4x UTC on 2026-12-21 (the weekly limit near; run 4's
+// skeptics wait for its reset). A resume without it replays the workers and goes on.
+const HOLD_SKEPTICS = !!(args && args.holdSkeptics)
+
 const results = await pipeline(
   SCATTER,
 
-  // Stage 1: the rung worker.
-  (rung) => { const w = workerCall(rung, 'first'); return callAgent(w.prompt, w.opts, w.recovery, true) },
+  // Stage 1: the rung worker, in a lane.
+  (rung) => inLane(() => { const w = workerCall(rung, 'first'); return callAgent(w.prompt, w.opts, w.recovery, true) }),
 
   // Stage 2: the skeptic, which fixes what it finds; a judge only on a contested fix, a refusal
-  // or a worker's stop; one repair round only on the judge's word.
+  // or a worker's stop; one repair round only on the judge's word. It runs in a lane, or not at
+  // all where args.holdSkeptics holds it.
   async (worker, rung) => {
+    if (HOLD_SKEPTICS) return { rung: rung.id, slug: rung.slug, branch: rung.branch, state: 'held', worker }
+    return inLane(async () => {
     let stopJudge = null
     let call = workerCall(rung, 'first')
     const out = (state, extra) => Object.assign({ rung: rung.id, slug: rung.slug, branch: rung.branch, state, stopJudge }, extra)
@@ -2900,12 +2924,19 @@ const results = await pipeline(
       label: 'repair:' + rung.id, phase: 'Rung', schema: RUNG_SCHEMA, model: OPUS,
     }, recoverRungRepair(rung), true)
     return out((repaired.landed && !repaired.stopped) ? 'approved-after-repair' : 'dropped', { worker: repaired, verdict, judge: decision, repaired: true })
+    })
   },
 )
 
 // A run stopped inside the scatter has a rung whose stage threw: nothing is read from it, so no
 // rung is marked dropped, withheld or not landed, and the gather does not start.
 if (runStop) throw stopRun()
+
+if (HOLD_SKEPTICS) {
+  const held = results.filter(Boolean)
+  log('Held before the skeptics (args.holdSkeptics): ' + held.map(r => r.rung + (r.worker && r.worker.stopped ? ' (stopped)' : r.worker && r.worker.landed ? ' (landed)' : '')).join(', ') + '. Resume without holdSkeptics to run the skeptics and the rest.')
+  return { held: true, batch: BATCH, rungs: held.map(r => ({ rung: r.rung, branch: r.branch, landed: !!(r.worker && r.worker.landed), stopped: !!(r.worker && r.worker.stopped) })) }
+}
 
 const byId = {}
 for (const r of results.filter(Boolean)) byId[r.rung] = r
