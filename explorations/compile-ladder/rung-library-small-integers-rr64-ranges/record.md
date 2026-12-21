@@ -7,9 +7,10 @@
 3. **`floorAverage` and `ceilingAverage` are one body each in Integral** (Library/FortressLibrary.fss:797-798), ⌊(x+y)/2⌋ and ⌈(x+y)/2⌉ at all nine integer types without overflow. Test: `ProjectFortress/tests/IntegerMaxNumMinNum.fss`, `averages`. Item 664's carry.
 4. **The sixteen constants `ZZ8_MIN` to `NN64_MAX`** are top-level constants of FortressLibrary (Library/FortressLibrary.fsi:900-916), the getters `minimum` and `maximum` of ZZ32 and ZZ64 kept. Test: `ProjectFortress/tests/IntegerConversionsWalk.fss`. Item 666's carry.
 5. **RR64 and RR32 declare `MINNUMMAX` and `MINMAXNUM`**, the ordered pairs of their two lattices, a NaN last and first (Library/FortressLibrary.fsi:397-398; ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi:123-124). Test: `IntegerMaxNumMinNum.fss`, `floatPairs`. Item 665's carry.
-6. **The team's `library_tests/AverageTest.fss` runs as written on the one library under walk** (`harness-one.sh … ProjectFortress/library_tests/AverageTest.fss`: `OK (8 tests)` with the rung's seven, on e7ffb5d304); compiled on the one library: REPORT.md section 9. `library_tests/Integer.test`, which also runs ShiftTest and ShiftTest2, stays on the prelude until item 663's decline is answered.
+6. **The team's `library_tests/AverageTest.fss` runs as written on the one library under walk** (`harness-one.sh … ProjectFortress/library_tests/AverageTest.fss`: `OK (8 tests)` with the rung's seven, on e7ffb5d304); and compiled and run on the one library against the onelibrary track's jars (`FORTRESS_LIBRARY=one … fortress compile library_tests/AverageTest.fss`, then `run AverageTest`: `compile rc=0`, `run rc=0`, output `PASS`), on 97e7d92a28. `library_tests/Integer.test`, which also runs ShiftTest and ShiftTest2, stays on the prelude until item 663's decline is answered.
 7. **array1 and array2 give a Vector and a Matrix at ZZ8, ZZ16, NN8 and NN16, and the vector norm of each is an RR64** (Library/FortressLibrary.fss:3060-3063, :3497-3500; .fsi:1991-1994). Tests: `ProjectFortress/tests/ArrayFactoryNumberTypes.fss`, `VectorNormElementTypesWalk.fss`. Rung I's settled fix I.worker.1 is done.
-8. **The checker count stays `#total 0`** with the rung's declarations: the change's table equals the last gate's (`diff explorations/compile-ladder/climb-batch-42c/gate/checker-count.txt` the change's table: no output), so the four coercions make no call of FortressLibrary or its apis ambiguous. The timing and the distance: REPORT.md section 6.
+8. **The checker count stays `#total 0`** with the rung's declarations: the change's table equals the last gate's (`diff explorations/compile-ladder/climb-batch-42c/gate/checker-count.txt` the change's table: no output), so the four coercions make no call of FortressLibrary or its apis ambiguous. The distance stage on the final code (97e7d92a28, code d81113740a) is `#total 0`, `#crash none`, and `compare.sh` against climb batch 42c's gate prints `DISTANCE SAME   0`; `ant testOneLibrary` on the same code: 'Tests run: 892, Failures: 0, Errors: 0', `BUILD SUCCESSFUL`. The checker's timing, base 452 s and change 591 s real under a load of 16 to 25, no slowdown of several times: REPORT.md section 6.
+9. **Compiled on the one library, the rung's extended programs pass and its RR32 refusal is the checker's.** `explorations/coordinator/tools/suite-compiled/run.sh` on 97e7d92a28: `tests/SmallIntegerTypes.fss` and `tests/VectorNormElementTypesWalk.fss`, listed, PASS with their new cases; `tests/SmallIntegerNotIntoRR32Refused.fss` PASS, refused at compile as its `.test` names, and joins `explorations/compile-ladder/gate/suite-compiled.tsv` under `one`. The rung's four other family files still fail compiled on lines older than it (R-1293, R-1277, NEW-I2-1). The 52 demos reach their end on the change, `Generator2Demo` on its second run (R-986's random overflow on the first).
 
 ## The FACTS entry the rung earns
 
@@ -20,9 +21,14 @@
 ## Changes to existing ledger rows
 
 - R-1565: closes with `ProjectFortress/tests/SmallIntegerTypes.fss` (the gather's close; fixed by d39556f460).
-- R-453, a note (its notes stay within 700 characters, about 670 with it): "The one library declares this split as `floorAverage` and `ceilingAverage` in `Integral` (`Library/FortressLibrary.fss:797-798`)."
+- R-453, a note (with it the notes are 665 characters and the row 1,049; the row with the note passes `ledger.py check --rows`, 0 failing the template): "The one library declares this split as `floorAverage` and `ceilingAverage` in `Integral` (`Library/FortressLibrary.fss:797-798`)."
 
-No new row: no defect was measured that the rung does not fix (REPORT.md, section 10).
+## New rows
+
+- NEW-I2-1: `tests/ArrayFactoryNumberTypes.fss:40` is ill-typed under the static rules (`b DOT b` over `array1`'s result). Measured by the rung's compiled suite run; the line is older than the rung and its repair is the test's, outside the section (REPORT.md, section 10). Linted with `ledger.py check --rows`: only the number rule fails, as for every NEW- number.
+
+| NEW-I2-1 | `tests/ArrayFactoryNumberTypes.fss:40` is ill-typed under the static rules: `b DOT b` for `b = array1[\ZZ32,2\]().fill(2)`, typed `Array1[\ZZ32,0,2\]`, names the library's `DOT`, declared over vectors and matrices, so the compiled checker refuses it where walk dispatches on the run-time `Vector` | NEGATIVE-VERIFIED | library bug (tests) | `basic/overloading.tex`, "Applicability to Named Functional Calls" | `ProjectFortress/tests/ArrayFactoryNumberTypes.fss` | climb batch 42d rung I2 | siblings: R-1276. `array1[\T, nat s0\]():Array1[\T,0,s0\]` (`Library/FortressLibrary.fsi:1948`) builds a `Vector` by a `typecase` at run time (F-229). Step 10 at 97e7d92a28, one library: 'Could not check call to operator DOT', each declaration 'not applicable to an argument of type (Array1[\ZZ32,0,2\], Array1[\ZZ32,0,2\])'. The line dates from a0f839ad7e2; the program stopped so on 2026-11-24 (`explorations/compile-ladder/suite-compiled-2026-11-24/programs.tsv:99`). Fix: take `v DOT v` in a `typecase` arm `v: Vector[\ZZ32,2\] =>`. |
+
 
 ## For the landing: sentences of FACTS and of the skill that the rung makes false, with the words that make each true (edit none here)
 
@@ -47,7 +53,7 @@ No new row: no defect was measured that the rung does not fix (REPORT.md, sectio
 
 ## Handover
 
-Rung I2 landed the four small integer types' coercions into RR64 with `=` both ways (R-1565), the prelude harvest's integer and float carries (`<<<` at nine types, the averages, the sixteen bounds, the floats' pairs), the four types' vector rows and the specification's sentences, with tests first; AverageTest runs on the one library; `Integer.test` waits for item 663's decline.
+Rung I2 landed the four small integer types' coercions into RR64 with `=` both ways (R-1565), the prelude harvest's integer and float carries (`<<<` at nine types, the averages, the sixteen bounds, the floats' pairs), the four types' vector rows and the specification's sentences, with tests first; AverageTest runs on the one library under walk and compiled; the checker count and the distance stay 0; `Integer.test` waits for item 663's decline.
 
 ## Revival change
 
