@@ -1,7 +1,7 @@
 component NullaryBesideLoneParameterRefused
 export Executable
 
-(* A dotted method of no parameters beside one whose lone parameter can be the empty tuple, over a type parameter, at the instance () or of type (), is one domain of length zero there, so each pair is refused, walk at the instance Q[\()\] that a top-level variable makes (basic/overloading.tex, section "Applicability to Dotted Method Calls"; advanced/overloading.tex, sections "Declarations with Static Parameters" and "Meet Rule"). *)
+(* A dotted method of no parameters beside one whose lone parameter can be the empty tuple, over a type parameter, at the instance () or of type (), is one domain of length zero there, so each pair is refused, walk at the instance Q[\()\] that a top-level variable makes, and beside one whose lone parameter has the type Any, which holds (), it is the more specific, so the Subtype Rule refuses k(): ZZ32 beside k(x: Any): String (basic/overloading.tex, section "Applicability to Dotted Method Calls"; advanced/overloading.tex, sections "Declarations with Static Parameters", "Meet Rule" and "Subtype Rule"). *)
 
 object Q[\T\]
   m(x: T): String = "m(x: T)"
@@ -19,6 +19,11 @@ object Both() extends { Wide[\()\], Nullary } end
 object R
   p(x: ()): String = "p(x: ())"
   p(): String = "p()"
+end
+
+object AnyBesideNullary
+  k(x: Any): String = "k(x: Any)"
+  k(): ZZ32 = 7
 end
 
 q = Q[\()\]

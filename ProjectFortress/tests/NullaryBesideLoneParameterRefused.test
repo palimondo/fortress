@@ -1,2 +1,2 @@
 # A dotted method of no parameters beside one whose lone parameter can be the empty tuple is refused: walk at its first pair, the checker at each.
-load_exception_matches=(?s)(?:.*Overloading of\\s+(\\(first\\) )?[mp]\\b.*fails.*|(?=.*Invalid overloading of m in object Q)(?=.*Invalid overloading of n in object Both)(?=.*There are multiple declarations of p with the same parameter type: \\(\\)).*)
+load_exception_matches=(?s)(?:.*Overloading of\\s+(\\(first\\) )?[mp]\\b.*fails.*|(?=.*Invalid overloading of m in object Q)(?=.*Invalid overloading of n in object Both)(?=.*There are multiple declarations of p with the same parameter type: \\(\\))(?=.*For k,\\s+the return type of).*)
