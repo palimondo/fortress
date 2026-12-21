@@ -104,7 +104,7 @@ The reserved points: a size that one path accepts or refuses otherwise after the
 
 ## 6. The stages and the checker's time
 
-The count, timed, on the base build and on `57d03643e3`, in this session, each `time nice -n 19 explorations/coordinator/tools/checker-count/run.sh <out> <scratch>`, the base's from `/home/user/fortress-base42d` with its scratch under this tree's `tmp/`. The machine: `nproc` 4; `model name: Intel(R) Xeon(R) Processor @ 2.10GHz`, `cpu family: 6`, `model: 207`, `cpu MHz: 2100.000`; booted 2026-12-20 06:43:11; load average 16.67 to 19.38 at the starts, other rungs' JVMs beside; OpenJDK 25.0.5.1; `FORTRESS_THREADS=1`.
+The count, timed, on the base build and on `57d03643e3`, both in the first launch's session, each `time nice -n 19 explorations/coordinator/tools/checker-count/run.sh <out> <scratch>`, the base's from `/home/user/fortress-base42d` with its scratch under this tree's `tmp/`. The machine: `nproc` 4; `model name: Intel(R) Xeon(R) Processor @ 2.10GHz`, `cpu family: 6`, `model: 207`, `cpu MHz: 2100.000`; booted 2026-12-20 06:43:11; load average 16.67 to 19.38 at the starts, other rungs' JVMs beside; OpenJDK 25.0.5.1; `FORTRESS_THREADS=1`.
 
 | run | real | user | table |
 |---|---|---|---|
@@ -115,7 +115,11 @@ The count, timed, on the base build and on `57d03643e3`, in this session, each `
 
 The second pass (`compiler.md`, "The checker's time", step 3), by the second launch: a JFR profile of the count stage on `57d03643e3`, untimed, from a copy of `run.sh` with `-XX:StartFlightRecording=filename=<scratch>/prof.jfr,settings=profile` after `java`, as run 3's Z3 made it (`explorations/compile-ladder/rung-sizes-decided-once-more/REPORT.md:196`); its table equals `change`'s but for its `#seconds` and `#machine` lines. `jfr print --events jdk.ExecutionSample --stack-depth 200`, each pattern counted over the stacks: of 13,348 samples, `unmetCondition` is on 1, `namesConstructor` on 2, `liftedCoercionOwnerWhere` on 0, `ErrorMsgMaker.forIntBinaryOp` and `showSizeOp` on 0; `checkExprFunctionals` is on 1,037 and `clearStaticParams` on 988, callers that the base has too. `jfr view hot-methods`, the top self frames, the generated walker's and its helper's: `Walker.walkCases7$` 9.18%, `walkCases0` 5.42%, `ASTGenHelper$.scalaify` 5.33%, `walkCases2` 5.16%, `walkCases5` 4.89%, `walkCases4` 4.84%. No gain in the change's code: its one candidate, `namesConstructor`'s lookup made for every applicable candidate before `unmetCondition` knows whether it needs it (`Functionals.scala:221-222`), is 2 samples in 13,348, 0.015%. So the pass changed nothing, `change`'s results stand for `pass`'s, no count stage, `ant testQuick` or `ant testOneLibrary` ran again for it, and no memo was added, so no audit.
 
-PENDING-DISTANCE
+The distance stage, on `57d03643e3` (the code of the branch's head, whose later commits edit only this report and record.md), by the second launch: `nice -n 19 explorations/coordinator/tools/distance/run.sh tmp/rung-sizes-coercion-written-loader/distance-postedit.txt tmp/rung-sizes-coercion-written-loader/dist-post`, 06:01 to 06:07 UTC, `EXIT=0`, 395 s (FortressLibrary 226 s), load 5.54 at its start. Its table: `#total 0`, every kind 0, `#crash none`. `explorations/coordinator/tools/distance/compare.sh explorations/compile-ladder/climb-batch-42c/gate/distance.txt tmp/rung-sizes-coercion-written-loader/distance-postedit.txt`:
+
+    DISTANCE SAME   0
+
+`dist-post/errors.tsv` holds its header alone, as the per-site list `explorations/compile-ladder/gate/distance-sites.tsv` does: no site moved, and no new refusal in the one library. The first launch's two runs of the stage were killed by the kernel for memory (rc 137, at a load of 14.82 at the start of the second), and neither wrote a table; their logs are kept apart in the scratch.
 
 ## 7. Suites
 
@@ -129,7 +133,15 @@ The run-time edit, `MethodInstantiater`'s stamp, changes only its branch for a s
 
 ## 8. The interpreter's suite on the compiled path
 
-PENDING-STEP7
+The change is on the compiled path (the checker and the run time). The list, `tmp/rung-sizes-coercion-written-loader/step7-list.tsv`, written after the edit, holds the programs of `ProjectFortress/tests/` that `explorations/compile-ladder/gate/suite-compiled.tsv` does not hold and that the change can reach, each once under each library: the six that state a size condition (a search of `tests/*.fss` for `where { ... }` with a comparison, less the listed ones) and `NatPowerNegativeExponentWalk`, the power at a negative exponent; none is in `explorations/compile-ladder/suite-compiled-2026-11-24/programs.tsv` but `NumeralStaticDesignWalk` (stopped at disambiguate under the prelude, at link under the one library) and `NumeralWhereRefusedWalk` (at typecheck under both), the others being newer. Beside them, the eleven listed programs that hold a size condition, each under its listed library, the one library, to see that none fails on the change. `nice -n 19 explorations/coordinator/tools/suite-compiled/run.sh tmp/rung-sizes-coercion-written-loader/step7-list.tsv - tmp/rung-sizes-coercion-written-loader/suite tmp/rung-sizes-coercion-written-loader/suite-out`, 06:07 to about 06:20 UTC, on `57d03643e3`'s code, each judged by its own verdict (P-103):
+
+    LISTED	25	PASS 11	FAIL 14	LEAVES 0	GONE 0
+    FAIL	one	tests/NatPowerNegativeExponentWalk.fss	compiled, not refused as its .test names
+    FAIL	one	tests/NumeralStaticDesignWalk.fss	compile exit 255: File NumeralStaticDesignWalk.fss has 1 error.
+    FAIL	one	tests/SizeConditionFunctionRefusedWalk.fss	refused at compile, not as its .test names: load_exception_contains=Function halfWidth is not applicable: its where clause requires 1 > 1.
+
+- The eleven listed size programs pass under the one library (`suite-out/verdicts.tsv`): `NumeralCoercionBodyWalk`, `NumeralMostSpecificWalk`, `SizeConditionComparisonsWalk`, `SizeConditionFunctionalMethodUnformedWalk`, `SizeConditionMemberUnformedWalk`, `SizeConditionPowerRefusedWalk`, `SizeConditionTypeLoadsWalk`, `SizeConditionTypeRefusedWalk`, `SizeConditionsWalk`, `TypeAliasExpansion`, `NatPowerOutOfRangeWalk`.
+- None of the seven candidates passes under either library, so the list gains nothing and `suite-compiled.tsv` is not edited. The five refusal programs (`NumeralWhereRefusedWalk`, `SizeConditionCoercionRefusedWalk`, `SizeConditionFunctionRefusedWalk`, `SizeConditionMethodRefusedWalk`, `SizeConditionNumeralRefusedWalk`) are refused at compile, as their keys ask, but by the checker's words, which are not walk's ('Type mismatch binding', 'Function halfWidth is not applicable'); `NatPowerNegativeExponentWalk` compiles, its key a refusal at load, and its run stops at the class loader, 'java.lang.Error: The static argument 2⎆-1⎆^ is out of range for a nat parameter, ...' (`suite/one/raw/tests/NatPowerNegativeExponentWalk.fss.run`), this rung's R-1595 refusal; `NumeralStaticDesignWalk`'s one error is in the library component that it imports, `Library/QuickSort.fss:56:81-85`, 'Could not check call to operator <' at an unbounded `T`, no size condition, coercion, constructor or written reference of the change's.
 
 ## 9. Sentences made false
 
@@ -174,6 +186,8 @@ The sites that the diff adds or widens, each with the search of `ProjectFortress
 ## 12. Open rows citing the edited files, beyond the section's
 
 `python3 explorations/coordinator/tools/ledger.py find --open --all --cites FILE` for each edited file: `Decls.scala`, R-773, R-1010, R-781; `Functionals.scala`, R-506, R-507, R-756, R-764, R-805, R-1007, R-1012, R-1015, R-400, R-1009, R-1286, R-1292, R-1390, R-1582, R-1583, R-579, R-1017, R-1444, R-1456, R-1008, R-480, R-482, R-1085, R-1298; `MethodInstantiater.java`, R-408, R-1595 (the section's), R-446, R-1483; `ErrorMsgMaker.java`, none. Each stays: none is a size condition at a coercion, a constructor call, a written reference or the stamp of an uncomputed size, the gaps this rung closes (P-180; fork X3). R-773 is the conditional extension's condition that the rung keeps out of a coercion's body (decision 2); R-1009 and R-1012 are references without written static arguments.
+
+Competing declarations (step 9): `grep -rlw` of each name that the rung adds, `liftedCoercionOwnerWhere`, `namesConstructor`, `IntPowerNegativeExponentRun`, `IBox`, `isz`, `pow2`, `under4`, `Cell`, `Pack`, `packInferred`, `packWritten` and `app`, over `ProjectFortress/src` and every test folder, finds the two Scala functions in their own files alone, and each Fortress name in its own test component or in other components, each its own scope; the apis of both libraries (`Library/*.fsi`, `ProjectFortress/LibraryBuiltin/*.fsi`) declare none of them.
 
 ## 13. Decisions
 
