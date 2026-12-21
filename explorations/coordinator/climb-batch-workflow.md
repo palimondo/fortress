@@ -24,7 +24,7 @@ Per rung, the manifest gives:
 
 The script refuses at load a rung without its required fields, a key holding a double quote, backtick, dollar sign, backslash or newline (each is rendered in double quotes), a `checks` key not in the briefing, and `reasons` that are not one line per key.
 
-The scatter starts the longest expected worker first. Two agents run at once on this box and a freed slot goes to the next queued agent (the `cloud-container` skill's `references/machine.md`, "The machine"), so the longest-first order saves up to the shortest worker's time at the end. The gather keeps the manifest's order for its own reading and applies the rungs in its own order (below).
+The scatter starts the longest expected worker first. The script runs the rungs' work in lanes, one for each CPU, 4 on this box (`args.lanes`, else 4; the Workflow tool itself no longer holds a run to two agents, and ran eight at once on 2026-12-20), and a freed lane goes to the next queued agent, so the longest-first order saves up to the shortest worker's time at the end. The gather keeps the manifest's order for its own reading and applies the rungs in its own order (below).
 
 `landsOnlyWith` names the rungs a rung lands only with. After the scatter, a rung any of whose named rungs is not approved is withheld, repeated until nothing moves; it reaches the gather as not landed, and its expected moves and checker declarations stop counting at the gate. Batch 6's T, the number chapters, landed only with F, the flat library they describe. The gather applies such a rung after the rungs it names ("Gather", "The order").
 

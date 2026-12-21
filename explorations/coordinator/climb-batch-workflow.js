@@ -100,12 +100,15 @@ const LEDGER = TOOLS + '/ledger.py'
 // No rung brings a gate step: every new or moved test is in a gated folder.
 // Every string here is ASCII: the record's sections hold no other character.
 // No value is set at launch. The base and the base build are args.base and
-// args.baseBuild. The rungs run in two lanes, first come first served (LANES, below), and the
+// args.baseBuild. The rungs run in lanes, one for each CPU, first come first served (LANES, below), and the
 // scatter starts the longest expected worker first. args.holdSkeptics ends the run once every
 // rung's worker has returned, before the first skeptic (HOLD_SKEPTICS, below).
 // ===========================================================================
 
 const BATCH = '42d'
+// The lanes: one for each CPU (args.lanes, else this machine's 4), at the curator's word of 10:2x UTC
+// on 2026-12-21; how they run is at the scatter, below.
+const LANES = (args && Number.isInteger(args.lanes) && args.lanes > 0) ? args.lanes : 4
 const BATCH_RECORD = 'explorations/coordinator/CLIMB-BATCH-42.md'
 const BRIEFING_LISTS = 'explorations/compile-ladder/plan-42/manifest/lists42.py'
 
@@ -2812,7 +2815,7 @@ function dfAvailableKB(out) {
   log('The disk: ' + DISK_PATH + ' has ' + freeG + ' G free, at or above the floor of ' + floorText + ' ("' + read.line + '")')
 }
 
-log('Climb batch ' + BATCH + ': ' + RUNGS.length + ' rungs (' + RUNGS.map(r => r.id).join(', ') + '), two agents at a time, the workers in the order '
+log('Climb batch ' + BATCH + ': ' + RUNGS.length + ' rungs (' + RUNGS.map(r => r.id).join(', ') + '), ' + LANES + ' agents at a time, the workers in the order '
     + SCATTER.map(r => r.id).join(', ') + '; each rung checked by a skeptic that fixes what it finds; then gather, review beside the gate, commit. Base ' + BASE + '.')
 
 // A rung worker's call, its brief, options and recover lines: the scatter's first pass ('first'), and the
@@ -2840,12 +2843,14 @@ const FILES_NEXT = 'Launch the batch again with the same args once the cause is 
 
 // The lanes. The Workflow tool ran at most two agents at once, first come first served, in every
 // batch run from 2026-09-18 to 2026-12-19, and eight at once in climb batch 42d's first launch
-// (2026-12-20), on the same machine of 4 CPUs and 15 GB. So the script holds the rungs' work to two
-// lanes itself: a rung's worker, and later its skeptic with its judge and repair, takes a lane, and
-// the next waiting one takes it in the order asked. Every worker asks for its lane at the start and
+// (2026-12-20), on the same machine of 4 CPUs and 15 GB. So the script sets the number of lanes
+// itself, one for each CPU, at the curator's word of 10:2x UTC on 2026-12-21 (eight was too many,
+// two too few for 4 cores): args.lanes where the launch passes it (the coordinator passes nproc's
+// count), else 4, this machine's (LANES, at the head). Each lane holds one agent's work at a time: a
+// rung's worker, and later its skeptic with its judge and repair; a freed lane goes to the next one
+// waiting, in the order asked. Every worker asks for its lane at the start and
 // each skeptic only when its worker returns, so the workers run in the scatter's order before any
 // skeptic, as in 70 of the 74 earlier runs, and a resume replays them in that order.
-const LANES = 2
 let lanesFree = LANES
 const laneQueue = []
 const inLane = async (work) => {
