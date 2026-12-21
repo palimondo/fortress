@@ -1,4 +1,4 @@
-(* The api of OprParamImportedInstance, OprParamImportedOwnOperator and XXXOprParamImportedOneOperatorTwice: traits with operator parameters' methods. *)
+(* The api of OprParamImportedInstance, OprParamImportedOwnOperator and OprParamImportedOneOperatorTwice: traits with operator parameters' methods. *)
 api OprParamImportedTrait
 
 trait Baz[\opr OP\]
