@@ -600,8 +600,7 @@ nameTemp + "\n" +
         if (static_parameters != null) {
             xldata = CodeGen.xlationData(Naming.FUNCTION_GENERIC_TAG);
             String sparamsType = NamingCzar.genericDecoration(static_parameters, xldata, ifNone);
-            genericSchema =
-                NamingCzar.makeArrowDescriptor(ifNone, overloadedDomain(), getRange());
+            genericSchema = templateSchema();
             String packageAndClassName = NamingCzar.javaPackageClassForApi(ifNone);
             // Believe that this will matter for the closures (generic functions)
             // that are generated for generic methods, hence okay to treat
@@ -1495,6 +1494,36 @@ nameTemp + "\n" +
         return principalMember == null ? null : staticParametersOf(principalMember.tagF);
     }
 
+    /*
+     * The schema at which this set's template class is named, where its principal member is
+     * generic: the principal member's parameter types and return type over its static
+     * parameters.  The template is written at it (generateAnOverloadDefinitionInner), and a
+     * call or a reference that names the set names it at it (CodeGen.genericTemplate).  Null
+     * where the set is written as no template.
+     */
+    public String templateSchema() {
+        if (templateStaticParams() == null) return null;
+        return NamingCzar.makeArrowDescriptor(ifNone, overloadedDomain(), getRange());
+    }
+
+    /*
+     * The descriptor of the closure field of this set's template at the static arguments
+     * sargs: the principal member's arrow with each of its static parameters replaced by its
+     * argument, as the class loader instantiates the template's schema.  Null where the set
+     * is written as no template.
+     */
+    public String templateFieldDesc(List<StaticArg> sargs) {
+        List<StaticParam> sps = templateStaticParams();
+        if (sps == null || sps.size() != sargs.size()) return null;
+        StaticTypeReplacer atArgs = new StaticTypeReplacer(sps, sargs);
+        List<Param> params = principalMember.getParameters();
+        List<Type> domain = new ArrayList<Type>(paramCount);
+        for (int i = 0; i < paramCount; i++)
+            domain.add(atArgs.replaceIn(normalizeSelfType((Type) params.get(i).getIdType().unwrap())));
+        Type range = atArgs.replaceIn(normalizeSelfType(principalMember.getReturnType()));
+        return Naming.internalToDesc(NamingCzar.makeArrowDescriptor(ifNone, domain, range));
+    }
+
     private StaticTypeReplacer atTemplateParams(TaggedFunctionName f) {
         List<StaticParam> tsp = templateStaticParams();
         List<StaticParam> fsp = staticParametersOf(f.getF());
@@ -2380,8 +2409,7 @@ nameTemp + "\n" +
                         
             String sparamsType = NamingCzar.genericDecoration(sargs, xldata, ifNone);
             // TODO: which signature is which?  One needs to not have generics info in it.
-            genericSchema =
-                NamingCzar.makeArrowDescriptor(ifNone, overloadedDomain(), getRange());
+            genericSchema = templateSchema();
             
             /* Save this for later, to forestall collisions with
              * single functions that hit the generic type.

@@ -108,7 +108,7 @@ public class OverloadRewriteVisitor extends NodeUpdateVisitor {
         List<Overloading> the_overloads = forInterpreter ? interp_overloadings : newOverloadings;
 
         Collections.<Overloading>sort(the_overloads, overloadComparator);
-        NamedSet named = nameSet(that, staticArgs, originalName, the_overloads, overloadedFunctions,
+        NamedSet named = nameSet(that, originalName, the_overloads, overloadedFunctions,
                                  type_result, schema_result);
         return super.forFnRefOnly(that, info, staticArgs , originalName, named.names,
                 Collections.<Overloading>emptyList(), Collections.<Overloading>emptyList(),
@@ -135,7 +135,7 @@ public class OverloadRewriteVisitor extends NodeUpdateVisitor {
                 newNewOverloadings.add(o);
         }
 
-        NamedSet named = nameSet(that, staticArgs, originalName, newNewOverloadings, overloadedOperators,
+        NamedSet named = nameSet(that, originalName, newNewOverloadings, overloadedOperators,
                                  type_result, schema_result);
         return super.forOpRefOnly(that, info, staticArgs, originalName, named.names,
                                   // interp_overloadings, newOverloadings,
@@ -159,27 +159,23 @@ public class OverloadRewriteVisitor extends NodeUpdateVisitor {
      * The one place that names a reference's overload set, for a function and an operator
      * alike: a set of several members is recorded in sets, under its members, for the
      * declaration that OverloadRewriter writes, and the reference names it (setName); a set
-     * of one member is named by that member, with its schema.  Where the set has one generic
-     * member (genericMember) and the reference has static arguments, the reference gets that
-     * member's type and schema, at which the set's template is written.
+     * of one member is named by that member, with its schema.  The template class at which a
+     * set with a generic principal member is written, and named, is the code generator's
+     * reading of the set (CodeGen.genericTemplate, OverloadSet.templateSchema), so the
+     * reference keeps the type and schema that the checker gave it.
      */
-    private NamedSet nameSet(FunctionalRef that, List<StaticArg> staticArgs, IdOrOp originalName,
+    private NamedSet nameSet(FunctionalRef that, IdOrOp originalName,
                              List<Overloading> the_overloads,
                              Map<List<? extends Overloading>, TypedIdOrOpList> sets,
                              Option<Type> type_result, Option<Type> schema_result) {
         List<IdOrOp> members = Useful.applyToAll(the_overloads, overloadingToIdOrOp);
         if (the_overloads.size() > 1) {
-            Overloading g = genericMember(the_overloads);
-            String overloadingName = setName(originalName, members, g != null);
+            String overloadingName = setName(originalName, members, hasOneGenericMember(the_overloads));
             sets.put(the_overloads, new TypedIdOrOpList(NodeUtil.getSpan(that), overloadingName, members,
                                                         that.getInfo().getExprType()));
             IdOrOp overloadingName_ = that instanceof OpRef
                 ? NodeFactory.makeOp(NodeUtil.getSpan(that), overloadingName)
                 : NodeFactory.makeId(NodeUtil.getSpan(that), overloadingName);
-            if (g != null && !staticArgs.isEmpty()) {
-                type_result = Option.<Type>wrap(g.getType().unwrap());
-                schema_result = Option.<Type>wrap(g.getSchema().unwrap());
-            }
             return new NamedSet(Collections.singletonList(overloadingName_), type_result, schema_result);
         } else if (the_overloads.size() == 1) {
             Overloading the_overload = the_overloads.get(0);
@@ -196,8 +192,8 @@ public class OverloadRewriteVisitor extends NodeUpdateVisitor {
      * The name of a call's overload set: the call's name, then its members' names.  The name
      * is a function of the members alone, since one declaration is made for each list of
      * members (OverloadRewriter.rewriteComponent), and walk binds the set by its name.  Where
-     * a member is generic (genericMember), the set is written as a template class (OverloadSet,
-     * generateAnOverloadDefinition), whose name the class loader reads: there the members are
+     * one member is generic (hasOneGenericMember), the set is written as a template class
+     * (OverloadSet, generateAnOverloadDefinition), whose name the class loader reads: there the members are
      * parted by a middle dot, and a dot of a member's name is a low line, since the loader
      * reads a comma as the static arguments' separator and a dot as a package's.  Each
      * member's name leaves out the folders of its source file (Naming.withoutFolders) first.
@@ -218,21 +214,19 @@ public class OverloadRewriteVisitor extends NodeUpdateVisitor {
     }
 
     /*
-     * The one member of a call's overload set whose schema has static parameters: the
-     * declaration that the call chose at its static arguments, less specific than each other
-     * member, at whose schema the set's template is written (OverloadSet, principalMember).
-     * Null where no member has static parameters, or several do.
+     * Whether exactly one member of a call's overload set has static parameters in its
+     * schema: the set's principal member then, less specific than each other member, at whose
+     * schema the set's template is written (OverloadSet.templateSchema).  A set of two or
+     * more generic members keeps a name that the class loader cannot read.
      */
-    private static Overloading genericMember(List<Overloading> set) {
-        Overloading found = null;
+    private static boolean hasOneGenericMember(List<Overloading> set) {
+        int found = 0;
         for (Overloading o : set) {
             Option<ArrowType> s = o.getSchema();
-            if (s.isSome() && !s.unwrap().getInfo().getStaticParams().isEmpty() && o.getType().isSome()) {
-                if (found != null) return null;
-                found = o;
-            }
+            if (s.isSome() && !s.unwrap().getInfo().getStaticParams().isEmpty() && o.getType().isSome())
+                found++;
         }
-        return found;
+        return found == 1;
     }
 
 
