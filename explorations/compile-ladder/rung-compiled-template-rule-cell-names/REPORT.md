@@ -64,7 +64,30 @@ A top-level variable's field: `generateVarDeclInnerClass` took the CLASS role's 
 
 ## 2. What shows the goal met: the byte oracle
 
-@@ORACLE@@
+No Fortress program can observe the goal: a consolidation changes no class file and nothing that a program does. What shows it met is the byte oracle, `explorations/coordinator/tools/byte-oracle/oracle.sh` (K1's script, moved there at `2489c1ab0b`), run once on the final tree, the last commit of code `9350d22731`, against the run's base build, each side compiling its own tree cold into empty caches (F-570's rule of work), with the gate's 24 atomic programs among its corpus, which alone emit a cell's transaction route and a task's cell:
+
+    nohup nice -n 19 bash -c '( explorations/coordinator/tools/byte-oracle/oracle.sh /home/user/fortress-base42d /home/user/fortress-compiled-template-rule-cell-names /home/user/fortress-compiled-template-rule-cell-names/tmp/rung-compiled-template-rule-cell-names/oracle ) > tmp/rung-compiled-template-rule-cell-names/oracle-run.txt 2>&1; echo EXIT=$? >> ...' &
+
+Its lines (started 23:02 UTC, ended about 00:43 UTC; each side's one-library step 1136 s and 1224 s, at a load average of 15 to 26 on 4 CPUs):
+
+    base one-library exit=0 1136s
+    base atomic runs PASS without FAIL: 24 of 24
+    head one-library exit=0 1224s
+    head atomic runs PASS without FAIL: 24 of 24
+    TOTAL jars 339, entries 34740, classes 27257, jars differing 0
+    FLIPS 52, caught 52
+    EXIT=0
+
+Every step exited 0 on both sides; the five programs' runs printed their PASS lines on both. The 339 jars are the prelude's, the one library's fourteen components, the CC64 programs' and the three quick checks' own, their native wrappers, the classes that each run stamped (`expanded.jar`), and the 24 atomic programs' jars and stamped classes, for instance:
+
+    same atomic/caches/bytecode_cache/fortress.CompilerBuiltin.jar: 305 entries (241 classes), 0 differ, 0 in one only
+    same cc-CC64Mandelbrot/bytecode_cache/fortress.FortressLibrary.jar: 2559 entries (1585 classes), 0 differ, 0 in one only
+    same atomic/caches/bytecode_cache/AtomicFieldCompiled.jar: 18 entries (16 classes), 0 differ, 0 in one only
+    same exp/AtomicFieldCompiled/expanded.jar: 32 entries (32 classes), 0 differ, 0 in one only
+
+The negative control read one jar of each earlier part of the set and each atomic program's jar and stamped classes with one bit flipped, on the head side in memory: 52 flips, 52 caught (`tmp/.../oracle/negative-control.txt`, its first lines `DIFFER atomic/caches/bytecode_cache/AlsoArmThrowsJoinsCompiled.jar: 13 entries (13 classes), 1 differ, 0 in one only` and `differs: AlsoArmThrowsJoinsCompiled$Boom.class`).
+
+What the corpus emits of each step's sites, from the head side's jars (`unzip -Z1` of every jar under its `bytecode_cache/` folders): 788 closure classes (`$fn@`, function expressions and local functions), 409 of them templates `...⟦⟧.class`, each with its `...⟦⟧.xlation` entry, the translation data that `templateOverFreeTypes` makes; 40 task classes (`$task@`), 8 of them templates, `CovariantCollection$task@0⟦⟧.class` among them. So each branch of the one function is compared, the template and the plain class, for closures and tasks; the corpus's cells and transactions are the atomic programs' (F-570), and the top-level variables' fields are every component's. No class file differs, so no step of the ladder needs a difference explained.
 
 ## 3. The stages
 
@@ -200,6 +223,13 @@ Places left, for the batch after: `FortressTaskRunnerGroup`'s name as text (`Cod
 - Tests: none added. A consolidation has no wrong behaviour that a test written first could catch (the curator's rulings of 2026-12-16); the oracle shows the goal, and the step-4 program's case waits for its fixing rung (section 11). No whole suite was run: the edit changes no Java or Scala of the checker or of walk, nor a phase that both share; the gate runs the suites and the four-thread atomic runs, and the oracle compiled and ran the atomic programs at one thread (section 2).
 - Names added, each grepped in `ProjectFortress/src/com/sun/fortress/`, both test corpora, `Library/` and `ProjectFortress/LibraryBuiltin/` for a competing declaration: `templateOverFreeTypes` (only `CodeGen.java`), `descFortressBaseTask`, `fortressTransaction`, `descFortressTransaction`, `internalFortressMutableFValue` (only `NamingCzar.java`, where declared, and their readers in `CodeGen.java` and `VarCodeGen.java`). None competes.
 
-## 15. Revival change
+## 15. The checks, and their three answers
+
+- **The byte oracle** (section 2): it catches a generated class with other static parameters or names, a transaction read otherwise in emitted code, a cast that differs, or a field at another descriptor, each a different class file; nothing else that runs catches a class file that changes while every program still passes; it is the smallest such check, as the section gives it.
+- **The program of step 4** (section 4): it catches a cast that the two readings give differently at a union or an arrow type, which no program of the oracle's corpus holds; nothing that runs catches it; four small programs, one per kind of cell, are the smallest that show each reading.
+- **The stages** (section 3): they catch an anchor of the distance stage's shadow patch in `CodeGen.java` that the edits move, which the gate's distance stage would show as a crash; nothing earlier runs them on this tree; one count and one distance run.
+- **`ArrayStoreJUTest`** (section 1, step 3): it catches the store reading a transaction otherwise, inside one, outside one or off the pool; the gate's unit tests run it too, later; `compiler.md`, "The runtime", gives it for an edit of the store, one class of 8 tests, 22 s.
+
+## 16. Revival change
 
 None: the rung changes no behaviour of the team's Fortress on either path; the defect that its program shows is recorded, not changed.
