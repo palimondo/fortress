@@ -2745,6 +2745,9 @@ trait String extends { StandardTotalOrder[\String\], ZeroIndexed[\Char\], Delega
 
     upto(c: Char): String
     beyond(c: Char): String
+    backto(c: Char): String
+    before(c: Char): String
+    lastIndexOf(c: Char): Maybe[\ZZ32\]
 
     (** The operator %||% with at least one String argument converts to string and
         appends **)
