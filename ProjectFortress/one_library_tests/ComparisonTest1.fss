@@ -30,10 +30,10 @@ run(): () = do
   assert(E.asExprString = "EqualTo")
   assert(G.asExprString = "GreaterThan")
 
-  assert(U.asDebugString = "Unordered")
-  assert(L.asDebugString = "LessThan")
-  assert(E.asDebugString = "EqualTo")
-  assert(G.asDebugString = "GreaterThan")
+  assert(U.asDebugString = "a Unordered: Unordered")
+  assert(L.asDebugString = "a LessThan: LessThan")
+  assert(E.asDebugString = "an EqualTo: EqualTo")
+  assert(G.asDebugString = "a GreaterThan: GreaterThan")
 
   assert((U LEXICO U) = U, "Wanted (U LEXICO U) = U")
   assert((U LEXICO L) = U, "Wanted (U LEXICO L) = U")

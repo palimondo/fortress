@@ -1,3 +1,5 @@
-# The team's ComparisonTest1, which writes LEXICO, SQCAP and CONVERSE between the four comparisons, compiles and links under the one library's selection.
+# The team's ComparisonTest1, which writes LEXICO, SQCAP and CONVERSE between the four comparisons and reads their asString, asExprString and asDebugString, compiles, links and runs under the one library's selection.
 tests=ComparisonTest1
 link
+run
+run_out_WIcontains=PASS
