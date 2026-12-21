@@ -107,6 +107,7 @@ trait Comparison
     opr LEXICO(self, other:Comparison): Comparison
     opr LEXICO(self, other:()->Comparison): Comparison
     opr SQCAP(self, other:Comparison): Comparison
+    opr SQCAP(self, other:()->Comparison): Comparison
     abstract opr CONVERSE(self): Comparison
 end
 

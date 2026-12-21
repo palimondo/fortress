@@ -1,12 +1,17 @@
-(* SQCAP combines two comparisons by the product order: two of one sense or EqualTo give that sense, any other pair Unordered. *)
+(* SQCAP combines two comparisons by the product order: two of one sense or EqualTo give that sense, any other pair Unordered, also where the second comes as a thunk. *)
 component ComparisonSqcapWalk
 export Executable
+
+lazyMeet(a: Comparison, b: Comparison): Comparison = a SQCAP: b
 
 run(): () = do
   assert(LessThan SQCAP LessThan, LessThan, "LessThan SQCAP LessThan")
   assert(LessThan SQCAP GreaterThan, Unordered, "LessThan SQCAP GreaterThan")
   assert(EqualTo SQCAP GreaterThan, GreaterThan, "EqualTo SQCAP GreaterThan")
   assert(Unordered SQCAP EqualTo, Unordered, "Unordered SQCAP EqualTo")
+  assert(lazyMeet(LessThan, EqualTo), LessThan, "LessThan SQCAP: EqualTo, the lazy meet")
+  c: Comparison = GreaterThan
+  assert(c SQCAP (fn (): Comparison => LessThan), Unordered, "GreaterThan SQCAP a thunk of LessThan")
 end
 
 end
