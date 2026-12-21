@@ -1088,8 +1088,10 @@ public class BuildEnvironments extends NodeAbstractVisitor<Boolean> {
                         ft = new SymbolicWhereType(string_name, interior, we);
                         interior.putType(string_name, ft);
                     }
-                } else if (!SizeConditions.isCondition(w)) {
-                    // A size condition is decided at each instance (EvalType.checkConditions).
+                } else if (!SizeConditions.isCondition(w) && !(w instanceof WhereTypeAlias)) {
+                    // A size condition is decided at each instance (EvalType.checkConditions);
+                    // a type alias of a trait's or object's own where clause is expanded where
+                    // it is used, and stays only for the export check (TypeAliasExpander).
                     bug(w, errorMsg("Where clause ", w));
                 }
             }
@@ -1120,8 +1122,10 @@ public class BuildEnvironments extends NodeAbstractVisitor<Boolean> {
                             // NI.nyi("need to verify constraint stated in where clause");
                         }
                     }
-                } else if (!SizeConditions.isCondition(w)) {
-                    // A size condition is decided at each instance (EvalType.checkConditions).
+                } else if (!SizeConditions.isCondition(w) && !(w instanceof WhereTypeAlias)) {
+                    // A size condition is decided at each instance (EvalType.checkConditions);
+                    // a type alias of a trait's or object's own where clause is expanded where
+                    // it is used, and stays only for the export check (TypeAliasExpander).
                     bug(w, errorMsg("Where clause ", w));
                 }
             }

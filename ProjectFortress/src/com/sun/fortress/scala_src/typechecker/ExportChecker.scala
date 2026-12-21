@@ -75,7 +75,10 @@ import com.sun.fortress.useful.HasAt
  *     DimArg
  *     UnitArg
  *
- * Where clauses, contracts, and default expressions are ignored for now.
+ * A trait's or object's own where clause is compared, its type aliases by
+ * their text as every alias is; the where clauses of a function's or a
+ * method's header and of an extends clause's entry, contracts, and default
+ * expressions are ignored for now.
  */
 
 /* From the spec:
@@ -1011,11 +1014,17 @@ object ExportChecker {
       case _ => false
     }
 
-  /* Returns true if two BoolExprs are same: two values, or two names. */
+  /* Returns true if two BoolExprs are same: two values, two names, or two
+   * operations on the same.
+   */
   private def equalBoolExprs(left: BoolExpr, right: BoolExpr): Boolean =
     (left, right) match {
       case (SBoolBase(_, _, valL), SBoolBase(_, _, valR)) => valL == valR
       case (SBoolRef(_, _, nameL, _), SBoolRef(_, _, nameR, _)) => equalIds(nameL, nameR)
+      case (SBoolUnaryOp(_, _, valL, opL), SBoolUnaryOp(_, _, valR, opR)) =>
+        equalBoolExprs(valL, valR) && equalIdOrOps(opL, opR)
+      case (SBoolBinaryOp(_, _, leftL, rightL, opL), SBoolBinaryOp(_, _, leftR, rightR, opR)) =>
+        equalBoolExprs(leftL, leftR) && equalBoolExprs(rightL, rightR) && equalIdOrOps(opL, opR)
       case _ => false
     }
 
@@ -1077,6 +1086,8 @@ object ExportChecker {
           cause = addMessage(cause, "different modifiers")
         if ( ! equalOptListTypes(throwsL, throwsR) )
           cause = addMessage(cause, "different throws clauses")
+        if ( ! equalOptWhereClauses(whereL, whereR) )
+          cause = addMessage(cause, "different where clauses")
         if ( ! equalListTraitTypeWheres(extendsL, extendsR) )
           cause = addMessage(cause, "different extends clauses")
         if ( ! equalOptListParams(paramsL, paramsR) )
@@ -1088,6 +1099,53 @@ object ExportChecker {
         if ( ! abstractOK._1 )
           cause = addMessage(cause, abstractOK._2)  
         (cause.equals(""), cause)
+    }
+
+  /* Returns true if two optional where clauses are same: their bindings and their
+   * constraints, in order, each compared as the rest of a header is, and a type
+   * alias of the clause as every type alias is, by its scanned text.
+   */
+  private def equalOptWhereClauses(left: Option[WhereClause],
+                                   right: Option[WhereClause]): Boolean =
+    (left, right) match {
+      case (None, None) => true
+      case (Some(SWhereClause(_, bindingsL, constraintsL)),
+            Some(SWhereClause(_, bindingsR, constraintsR))) =>
+        bindingsL.length == bindingsR.length &&
+        (bindingsL, bindingsR).zipped.forall((l, r) => equalWhereBindings(l, r)) &&
+        constraintsL.length == constraintsR.length &&
+        (constraintsL, constraintsR).zipped.forall((l, r) => equalWhereConstraints(l, r))
+      case _ => false
+    }
+
+  /* Returns true if two where-clause variables are same: their names, their
+   * bounds and their kinds.
+   */
+  private def equalWhereBindings(left: WhereBinding, right: WhereBinding): Boolean =
+    (left, right) match {
+      case (SWhereBinding(_, nameL, supersL, kindL), SWhereBinding(_, nameR, supersR, kindR)) =>
+        equalIds(nameL, nameR) && equalListTypes(supersL, supersR) &&
+        kindL.getClass == kindR.getClass
+    }
+
+  /* Returns true if two constraints of a where clause are same. */
+  private def equalWhereConstraints(left: WhereConstraint, right: WhereConstraint): Boolean =
+    (left, right) match {
+      case (SWhereExtends(_, nameL, supersL), SWhereExtends(_, nameR, supersR)) =>
+        equalIds(nameL, nameR) && equalListTypes(supersL, supersR)
+      case (SWhereTypeAlias(_, aliasL), SWhereTypeAlias(_, aliasR)) =>
+        equalTypeAliases(aliasL, aliasR)
+      case (SWhereCoerces(_, fromL, toL, coercesL, widensL), SWhereCoerces(_, fromR, toR, coercesR, widensR)) =>
+        equalTypes(fromL, fromR) && equalTypes(toL, toR) && coercesL == coercesR && widensL == widensR
+      case (SWhereEquals(_, leftL, rightL), SWhereEquals(_, leftR, rightR)) =>
+        equalIds(leftL, leftR) && equalIds(rightL, rightR)
+      case (SUnitConstraint(_, nameL), SUnitConstraint(_, nameR)) =>
+        equalIds(nameL, nameR)
+      case (SIntConstraint(_, leftL, rightL, opL), SIntConstraint(_, leftR, rightR, opR)) =>
+        equalIntExprs(leftL, leftR) && equalIntExprs(rightL, rightR) && equalIdOrOps(opL, opR)
+      case (SBoolConstraintExpr(_, boolL), SBoolConstraintExpr(_, boolR)) =>
+        equalBoolExprs(boolL, boolR)
+      case _ => false
     }
 
    /* Returns true if two lists of TraitTypeWheres are same. */

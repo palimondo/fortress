@@ -1,4 +1,4 @@
-(* A trait or object declaration is satisfied only by one with the same header, its where clause too (source-code.tex, subsection "Export Statements"): a trait and an object without the api's where clauses do not satisfy the api's. *)
+(* A trait or object declaration is satisfied only by one with the same header, its where clause too (source-code.tex, subsection "Export Statements"): a trait and an object without the api's where clauses do not satisfy the api's, and a trait with the same where clause does. *)
 component ExportTraitWhereClause
 export ExportTraitWhereClause
 
@@ -7,5 +7,9 @@ trait Lab[\T\]
 end
 
 object Tag[\T\](x: T) end
+
+trait Keyed[\T\] where { type K = T }
+    abstract key(): K
+end
 
 end

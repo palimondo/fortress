@@ -1,4 +1,4 @@
-(* The api of ExportTraitWhereClause: a trait and an object whose headers declare a type alias in a where clause. *)
+(* The api of ExportTraitWhereClause: two traits and an object whose headers declare a type alias in a where clause. *)
 api ExportTraitWhereClause
 
 trait Lab[\T\] where { type L = T }
@@ -6,5 +6,9 @@ trait Lab[\T\] where { type L = T }
 end
 
 object Tag[\T\](x: K) where { type K = T } end
+
+trait Keyed[\T\] where { type K = T }
+    abstract key(): K
+end
 
 end
