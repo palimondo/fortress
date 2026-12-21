@@ -4944,6 +4944,12 @@ trait String extends { StandardTotalOrder[\String\], ZeroIndexed[\Char\], Delega
         Just[\ZZ32\](BIG MAX[\ZZ32\][i <- self.indices, self[i]=c] i)
       else Nothing[\ZZ32\] end
 
+    (** A string's indexOf answers the first index at which c can be found. **)
+    indexOf(c: Char): Maybe[\ZZ32\] =
+      if c IN self then
+        Just[\ZZ32\](BIG MIN[\ZZ32\][i <- self.indices, self[i]=c] i)
+      else Nothing[\ZZ32\] end
+
     (** The operator %||% with at least one String argument converts
         to String and concatenates **)
     opr ||(self, b:Number):String = self || b.asString

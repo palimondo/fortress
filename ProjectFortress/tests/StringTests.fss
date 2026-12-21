@@ -300,6 +300,13 @@ test testLastOccurrence(): () = do
   assert(rope.before('b'), ("ab"^39) || "a", "before on a rope")
 end
 
+test testIndexOfFirst(): () = do
+  rope: String = ("ab"^40) || "c" || ("ac"^40)
+  assert(rope.depth > 0, "the concatenation is a rope")
+  assert(rope.indexOf('c').get, 80, "indexOf on a rope answers the first index")
+  assert(rope.indexOf('x').isEmpty, "indexOf of an absent character is Nothing")
+end
+
 run():() = do
   testStringification()
   testDepth()
@@ -322,6 +329,7 @@ run():() = do
   testEquality()
   testRegExpSplit()
   testLastOccurrence()
+  testIndexOfFirst()
 end
 
 end StringTests
