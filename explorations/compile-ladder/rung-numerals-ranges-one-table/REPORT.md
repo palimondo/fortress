@@ -43,7 +43,7 @@ No Fortress program can observe the goal: a consolidation changes no program's r
 - **The table's rows are the copies' rows.** Each of the eight bounded rows equals the row that each copy held, by reading: walk's constants (`Integer.MIN_VALUE`, `Long.MAX_VALUE`, `2^32 - 1`, `2^64 - 1`, -128, 127, -32768, 32767, 255, 65535), the checker's and the desugarer's (the same numbers). `ZZ`'s row, which holds every integer, answers as the desugarer's `name == "ZZ"` did, as walk's `inRange`'s `else return true` did for `ZZ` (its `holds` reads no bound, so a null value is never read), and as the checker's `None` arm did (`roundsToInfinity` answers `None` at `ZZ`).
 - **The checker's results on the library are the same:** the count stage's table and its `run.txt` at `d18ae413c8` equal the base's (section 6).
 - **The suites,** whose tests hold numerals at each bound of each integer type on both paths (`tests/NumeralOutOfRangeSmallIntegers`, `NumeralOutOfRangeNN32Walk`, `NumeralOutOfRangeWalk`, `NumeralAtReturnOutOfRangeWalk`, `SmallIntegerTypes`, `NumeralCoercionBodyWalk`, `NumeralFoldWalk`, `IntegerConversionsWalk` and their families; `compiler_tests/XXXNumeralBeyondZZ32Range`, `XXXNumeralBeyondRangeInTuple`, `XXXNumeralJoinBeyondRange`, `XXXNumeralCoercionNumberRangeCompiled`, `XXXNatRangeChecker`, `XXXNatArithRangeChecker`, `XXXSizeAsValueTooLargeRefused`, eleven `.test` files pinning the refusals' words 'is out of range for'), all pass (section 5).
-- **The byte oracle** (section 7).
+- **The byte oracle:** jars differing 0 of 339, the negative control 52 of 52 (section 7).
 
 ## 3. Where the fix belongs, and the precedent
 
@@ -59,7 +59,29 @@ Nothing changes: the ranges are the types' (`Specification/basic-lib/basic-integ
 
 The change edits Java and Scala of walk, the checker and the desugarer (a phase that the compiled path runs) and the run time's `Naming`, which walk, the checker and the loader read, so the three commands ran once each on `d18ae413c8`, after the last edit of code (`tests-running.md`, "When to run a whole suite"):
 
-SUITES-PLACEHOLDER
+- `ant testQuick` (the compiler, othercompiler and library tracks), 18 minutes 26 seconds:
+
+      [junit] Tests run: 105, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 300.751 sec
+      [junit] Tests run: 69, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 318.785 sec
+      [junit] Tests run: 1697, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1,093.381 sec
+      BUILD SUCCESSFUL
+
+- `ant testOneLibrary` (the onelibrary track), 46 minutes 38 seconds under a load of 7 to 11:
+
+      [junit] Tests run: 892, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2,787.287 sec
+      BUILD SUCCESSFUL
+
+- `ant testSystem` (walk's suite, four shards), 15 minutes 22 seconds:
+
+      [junit] Tests run: 270, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 872.989 sec
+      [junit] Tests run: 280, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 890.87 sec
+      [junit] Tests run: 271, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 912.551 sec
+      [junit] Tests run: 284, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 916.129 sec
+      BUILD SUCCESSFUL
+
+- The demos, since walk changed (`tests-running.md`, "Outside the gate"): `bash tmp/run-demos.sh tmp/demos`, the driver of `rung-team-demos/REPORT.md`, "Commands worked out", printed `demos: 52 run, 52 reached their end`.
+
+The four-thread atomic runs are not asked: the change is not near transactions, top-level mutable state or the class loader's first load (`compiler.md`, "Testing an edit here").
 
 ## 6. The stages and the checker's time
 
@@ -100,7 +122,13 @@ A count over every sample's whole stack (`jfr print --events jdk.ExecutionSample
 
 ## 7. The byte oracle
 
-ORACLE-PLACEHOLDER
+`explorations/coordinator/tools/byte-oracle/oracle.sh /home/user/fortress-base42d /home/user/fortress-numerals-ranges-one-table /home/user/fortress-numerals-ranges-one-table/tmp/rung-numerals-ranges-one-table/oracle`, on `d18ae413c8`'s code, exit 0:
+
+    TOTAL jars 339, entries 34740, classes 27257, jars differing 0
+    FLIPS 52, caught 52
+    EXIT=0
+
+No class that the code generator writes or the class loader stamps for the oracle's set (the prelude, the one library's fourteen components, the two `CC64Mandelbrot` programs, microGPT's three quick checks and the gate's atomic programs) differs, and the negative control caught every flip. It covers nothing of walk and no refusal of the checker; the suites and the count stage cover those.
 
 ## 8. The drift check's places
 
@@ -139,7 +167,7 @@ None: the rung adds no program. The count stage ran on the base's code and on th
 ## 13. Points to report
 
 1. **The table as made:** `Naming.IntegerRange` (`Naming.java:1323-1339`), `INTEGER_RANGES` (`:1349-1360`) and `public static IntegerRange integerRange(String type)` (`:1366-1368`); the readers before and after and each copy deleted, section 1's table; 77 lines added and 69 removed.
-2. **The suites:** section 5.
+2. **The suites:** `ant testQuick` 105, 69 and 1697 tests, `ant testOneLibrary` 892, `ant testSystem` 270, 280, 271 and 284, each with no failure and `BUILD SUCCESSFUL`; the demos 52 of 52 (section 5).
 3. **The stages and the checker's time:** count `#total 0`, the gate's table; distance `DISTANCE SAME 0`, no site moved; base 4m44.486s, change 4m56.723s, tables and `run.txt` equal; the second pass changed nothing, by the profile (section 6).
 4. **The drift check's places:** section 8, three findings for the batch after.
 5. **The open rows that cite the edited files:** R-1451, R-1414, R-1131, R-1083, R-1084, each staying (section 9).
