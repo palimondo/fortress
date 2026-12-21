@@ -41,7 +41,7 @@
 ## Other open work, after the reset
 
 - The Workflow tool's concurrency: `coordinator` `references/delegating.md`, "The Workflow tool" ("at most two agents at once in each Workflow run") and `cloud-container`'s machine part are false since run 4's first launch (eight at once, 22:33 UTC 12-20); the script holds two lanes itself since `4287802c34`. For the skill writer, with `HELD.md`'s line of 12-21.
-- The transcript backup lacks his messages from 2026-11-07 16:55 to 2026-12-06 23:34 UTC: find why, from the backup's branches and parts. Its workflow journals of that span are there (`/home/user/fortress-transcripts-blinded/projects/-home-user-fortress/*/subagents/workflows/`).
+- The coordinator's transcript of 2026-11-07 06:44 to 2026-12-06 23:28 UTC is in the backup's git history, not its tree: commit `077ca259a5` of `transcripts-blinded` (2026-12-06 23:29 UTC) holds it in `projects/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d.jsonl.parts/000.jsonl` to `003.jsonl` (`git show 077ca259a5:<path>`). The live file restarted at 23:34 that day, and the next snapshot replaced the parts without the `until-…` copy that earlier restarts got: why, for the backup script, after the reset.
 - The lines that call F-570 "the oracle's rule of work" (`CLIMB-BATCH-42.md:2449`, `:2479`, `:2861`; the script's `:239`, `:269`): for run 5's amendment.
 - Probe trees `/home/user/fortress-sizeprobe` and `/home/user/fortress-wordprobe`: remove after a check that their branches are merged or dropped.
 
