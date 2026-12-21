@@ -96,7 +96,16 @@ with `verdicts.tsv` reading `tests/AnyNativesIntrinsicWalk.fss one listed PASS`,
     . run one_library_tests/ComparisonTest1 (3785ms) PASS
     OK (2 tests)
 
-**The onelibrary track and the demos:** running on `15e89cbc55`; their verdicts follow in the next commit of this file.
+**The onelibrary track**, the suite that an edit of the fourteen components asks (`tests-running.md`, "When to run a whole suite"), once on `15e89cbc55`, after the last edit, under `nice -n 19` on a machine at load 5 to 7: `ant testOneLibrary`:
+
+    [junit]  run /home/user/fortress-library-comparison-test-both-paths/ProjectFortress/one_library_tests/ComparisonTest1 (3939ms) Passed
+    [junit] Tests run: 893, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2,315.471 sec
+    BUILD SUCCESSFUL
+    Total time: 38 minutes 45 seconds
+
+**The demos**, which an edit of the interpreter's library asks (`tests-running.md`, "Outside the gate"), the driver of `rung-team-demos/REPORT.md`, section 13, saved as `tmp/run-demos.sh`, once on `15e89cbc55`: `bash tmp/run-demos.sh tmp/demos`:
+
+    demos: 52 run, 52 reached their end
 
 ## 3. Where the fix belongs, and the precedent
 
