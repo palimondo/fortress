@@ -18,6 +18,7 @@ import com.sun.fortress.nodes_util.{NodeFactory => NF}
 import com.sun.fortress.nodes_util.{NodeUtil => NU}
 import com.sun.fortress.nodes_util.Modifiers
 import com.sun.fortress.nodes_util.Span
+import com.sun.fortress.runtimeSystem.Naming
 import com.sun.fortress.scala_src.nodes._
 import com.sun.fortress.scala_src.useful.Lists._
 import com.sun.fortress.scala_src.useful.Options._
@@ -36,14 +37,6 @@ import com.sun.fortress.useful.Useful
  * numeral coercion. A constant out of range keeps its coercion call.
  */
 object CoercionDesugarer {
-  private val ranges = Map("ZZ32" -> (BigInt(Int.MinValue), BigInt(Int.MaxValue)),
-                           "ZZ64" -> (BigInt(Long.MinValue), BigInt(Long.MaxValue)),
-                           "NN32" -> (BigInt(0), BigInt(4294967295L)),
-                           "NN64" -> (BigInt(0), (BigInt(1) << 64) - 1),
-                           "ZZ8" -> (BigInt(-128), BigInt(127)),
-                           "ZZ16" -> (BigInt(-32768), BigInt(32767)),
-                           "NN8" -> (BigInt(0), BigInt(255)),
-                           "NN16" -> (BigInt(0), BigInt(65535)))
   private val libraries = Set("CompilerBuiltin", "FortressBuiltin", "FortressLibrary")
   def foldsTo(e: Expr, t: Type): Boolean = t match {
     case tt: TraitType if tt.getArgs.isEmpty && tt.getName.getApiName.isSome &&
@@ -53,9 +46,7 @@ object CoercionDesugarer {
       if (numbers != null && numbers.kind == com.sun.fortress.nodes_util.NumeralNumbers.Kind.WRITTEN) false
       else e match {
         case i: IntLiteralExpr =>
-          val v = BigInt(i.getIntVal)
-          name == "ZZ" || name == "RR64" || name == "RR32" ||
-          ranges.get(name).exists { case (lo, hi) => lo <= v && v <= hi }
+          name == "RR64" || name == "RR32" || Option(Naming.integerRange(name)).exists(_.holds(i.getIntVal))
         case _: FloatLiteralExpr => name == "RR64" || name == "RR32"
         case _ => false
       }
