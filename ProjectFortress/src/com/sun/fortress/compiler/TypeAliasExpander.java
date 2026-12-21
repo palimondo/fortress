@@ -292,7 +292,6 @@ public class TypeAliasExpander extends NodeUpdateVisitor {
             if (d instanceof TypeAlias) aliases.add((TypeAlias) d);
             else decls.add(d);
         }
-        refuseTypeNamedTwice(e.getDecls());
         for (APIName exported : e.getExports()) {
             if (!env.definesApi(exported)) continue;
             List<TypeAlias> inApi = new ArrayList<TypeAlias>();
@@ -308,27 +307,6 @@ public class TypeAliasExpander extends NodeUpdateVisitor {
 
     /** Expands the aliases in an api; its alias declarations stay, as written. */
     public Api expand(Api a) {
-        refuseTypeNamedTwice(a.getDecls());
         return (Api) a.accept(this);
-    }
-
-    /**
-     * An alias is a type declaration, and no two type declarations of a unit declare
-     * one name (declarations.tex, "Reach and Scope of Declarations"); the disambiguator
-     * refuses two traits or objects of one name, not an alias.  A compound api holds a
-     * constituent's declaration once for each way that it comprises it, at one place.
-     */
-    private void refuseTypeNamedTwice(List<Decl> decls) {
-        Map<String, Decl> declared = new HashMap<String, Decl>();
-        for (Decl d : decls) {
-            Id name = (d instanceof TypeAlias) ? ((TypeAlias) d).getName()
-                : (d instanceof TraitObjectDecl) ? NodeUtil.getName((TraitObjectDecl) d) : null;
-            if (name == null) continue;
-            Decl earlier = declared.get(name.getText());
-            if (earlier == null) declared.put(name.getText(), d);
-            else if ((earlier instanceof TypeAlias || d instanceof TypeAlias)
-                     && !NodeUtil.getSpan(earlier).equals(NodeUtil.getSpan(d)))
-                errors.add(StaticError.make("Type " + name.getText() + " is already declared.", name));
-        }
     }
 }

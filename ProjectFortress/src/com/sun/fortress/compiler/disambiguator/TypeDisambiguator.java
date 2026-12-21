@@ -72,8 +72,61 @@ public class TypeDisambiguator extends NodeUpdateVisitor {
      * that includes the given type variables in its environment.
      */
     private TypeDisambiguator extend(List<StaticParam> typeVars) {
+        List<IdOrOp> names = new ArrayList<IdOrOp>();
+        for (StaticParam p : typeVars) names.add(p.getName());
+        refuseDeclaredInReach(names);
         TypeNameEnv newEnv = new LocalStaticParamEnv(_env, typeVars);
         return new TypeDisambiguator(newEnv, _onDemandImports, _errors);
+    }
+
+    /**
+     * Refuses each of the given names of one declaration's static parameters, its
+     * where clause's type variables or its where clause's type aliases, that a type
+     * declaration of overlapping reach declares: one of the unit's or of an api that
+     * it imports, or one around the declaration.  Two declarations of one name in one
+     * namespace whose reaches overlap are a static error unless one shadows the
+     * other, and no type declaration shadows another (declarations.tex, "Reach and
+     * Scope of Declarations"); every static-variable declaration declares its name in
+     * the type namespace (ibid., "Namespaces").
+     */
+    private void refuseDeclaredInReach(List<? extends IdOrOp> names) {
+        for (IdOrOp name : names)
+            if (_env.hasTypeParam(name).isSome()
+                || (name instanceof Id && !_env.explicitTypeConsNames((Id) name).isEmpty()))
+                error("Type " + name.getText() + " is already declared.", name);
+    }
+
+    /**
+     * Refuses a type alias that shares its name with another type declaration of the
+     * unit, an alias, a trait or an object (declarations.tex, "Reach and Scope of
+     * Declarations"); two traits or objects of one name the expression pass refuses
+     * (ExprDisambiguator).  A compound api holds a constituent's declaration once for
+     * each way that it comprises it, at one place.
+     */
+    private void refuseAliasNamedTwice(List<Decl> decls) {
+        Map<String, Decl> declared = new HashMap<String, Decl>();
+        for (Decl d : decls) {
+            Id name = (d instanceof TypeAlias) ? ((TypeAlias) d).getName()
+                : (d instanceof TraitObjectDecl) ? NodeUtil.getName((TraitObjectDecl) d) : null;
+            if (name == null) continue;
+            Decl earlier = declared.get(name.getText());
+            if (earlier == null) declared.put(name.getText(), d);
+            else if ((earlier instanceof TypeAlias || d instanceof TypeAlias)
+                     && !NodeUtil.getSpan(earlier).equals(NodeUtil.getSpan(d)))
+                error("Type " + name.getText() + " is already declared.", name);
+        }
+    }
+
+    @Override
+    public Node forComponent(Component that) {
+        refuseAliasNamedTwice(that.getDecls());
+        return super.forComponent(that);
+    }
+
+    @Override
+    public Node forApi(Api that) {
+        refuseAliasNamedTwice(that.getDecls());
+        return super.forApi(that);
     }
 
     /**
@@ -88,6 +141,9 @@ public class TypeDisambiguator extends NodeUpdateVisitor {
         for (WhereConstraint c : where.unwrap().getConstraints())
             if (c instanceof WhereTypeAlias) aliases.add(((WhereTypeAlias) c).getAlias());
         if (aliases.isEmpty()) return this;
+        List<IdOrOp> names = new ArrayList<IdOrOp>();
+        for (TypeAlias a : aliases) names.add(a.getName());
+        refuseDeclaredInReach(names);
         return new TypeDisambiguator(new LocalTypeAliasEnv(_env, aliases), _onDemandImports, _errors);
     }
 
