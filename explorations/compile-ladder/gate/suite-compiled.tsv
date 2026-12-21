@@ -17,6 +17,7 @@ tests/AfterTypeChecking.fss	one
 tests/AliasedGetterTest.fss	one
 tests/AnyNativesIntrinsicWalk.fss	one
 tests/Array2SliceAtNonzeroBase.fss	one
+tests/Array3SliceAtNonzeroBase.fss	one
 tests/ArrayFactoryAbstractNumber.fss	one
 tests/ArrayInferredElementVectorWalk.fss	one
 tests/ArrayLiteralWholeStaticArgsSizeWalk.fss	one
@@ -68,6 +69,7 @@ tests/CyclicGenericTraitHierarchyWalk.fss	one
 tests/CyclicSelfInstanceTraitHierarchyWalk.fss	one
 tests/CyclicTraitHierarchyWalk.fss	one
 tests/DispatchArgumentShape.fss	one
+tests/DispatchConvertedAgain.fss	one
 tests/DispatchCrossingMeetWalk.fss	one
 tests/DispatchDeclaredDomain.fss	one
 tests/DispatchGenericMethodBesidePlain.fss	one
