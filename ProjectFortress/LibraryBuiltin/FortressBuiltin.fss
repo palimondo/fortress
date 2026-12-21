@@ -40,7 +40,7 @@ trait Object extends Any
     getter asString(): String = self.ilkName
     getter asDebugString(): String  = do  (* for debugging; may contain more information *)
         ilk = self.ilkName
-        firstChar = ilk[0]
+        firstChar = toLowerCase(ilk[0])
         article = if firstChar = 'a' OR: firstChar = 'e' OR: firstChar = 'i' OR: firstChar = 'o' then "an " else "a " end
         article ilk ": " self.asString
       end
