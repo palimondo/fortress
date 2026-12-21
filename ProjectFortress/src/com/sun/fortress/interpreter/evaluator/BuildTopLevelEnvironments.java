@@ -208,18 +208,11 @@ public class BuildTopLevelEnvironments extends BuildEnvironments {
         NonApiWrapper exporter = linker.get(api);
         APIWrapper a = exporter == null ? null : exporter.getExportedCW(api);
         if (a == null || !(a.getCompilationUnit() instanceof Api)) return false;
-        String text = ((Op) fn).getText();
         for (Decl d : ((Api) a.getCompilationUnit()).getDecls()) {
             if (!(d instanceof TraitObjectDecl)) continue;
-            boolean param = false;
-            for (StaticParam sp : NodeUtil.getStaticParams((TraitObjectDecl) d)) {
-                param |= NodeUtil.isOpParam(sp) && NodeUtil.nameString(sp.getName()).equals(text);
-            }
-            if (!param) continue;
-            for (Decl m : NodeUtil.getDecls((TraitObjectDecl) d)) {
-                if (m instanceof FnDecl && NodeUtil.selfParameterIndex((FnDecl) m) >= 0 &&
-                    NodeUtil.getName((FnDecl) m) instanceof Op &&
-                    ((Op) NodeUtil.getName((FnDecl) m)).getText().equals(text)) return true;
+            for (FnDecl m : functionalOperatorMethods((TraitObjectDecl) d)) {
+                if (oprParameterMethod((TraitObjectDecl) d, m) &&
+                    ((Op) NodeUtil.getName(m)).getText().equals(((Op) fn).getText())) return true;
             }
         }
         return false;

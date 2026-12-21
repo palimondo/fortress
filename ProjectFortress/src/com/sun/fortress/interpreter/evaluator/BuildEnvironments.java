@@ -1213,21 +1213,20 @@ public class BuildEnvironments extends NodeAbstractVisitor<Boolean> {
             if (NodeUtil.getName(f) instanceof Op) operators.put(operatorKey((Op) NodeUtil.getName(f)), (Op) NodeUtil.getName(f));
         }
         for (TraitObjectDecl t : types) {
-            for (FnDecl m : functionalMethods(t)) {
-                if (!oprParameterTexts(t).contains(((Op) NodeUtil.getName(m)).getText())) {
+            for (FnDecl m : functionalOperatorMethods(t)) {
+                if (NodeUtil.getBody(m).isSome() && !oprParameterMethod(t, m)) {
                     operators.put(operatorKey((Op) NodeUtil.getName(m)), (Op) NodeUtil.getName(m));
                 }
             }
         }
         for (TraitObjectDecl g : types) {
-            Set<String> params = oprParameterTexts(g);
             String gname = NodeUtil.nameString(NodeUtil.getName(g));
-            if (params.isEmpty() || instantiated.contains(gname)) continue;
+            if (oprParameterTexts(g).isEmpty() || instantiated.contains(gname)) continue;
             FType gt = top.getRootTypeNull(gname);
             if (!(gt instanceof FTypeGeneric)) continue;
             Set<FnDecl> own = providedFrom(g, types);
-            for (FnDecl m : functionalMethods(g)) {
-                if (!params.contains(((Op) NodeUtil.getName(m)).getText())) continue;
+            for (FnDecl m : functionalOperatorMethods(g)) {
+                if (NodeUtil.getBody(m).isNone() || !oprParameterMethod(g, m)) continue;
                 Overload method = new Overload(new GenericFunctionalMethod(((FTypeGeneric) gt).getWithin(), m,
                                                                            NodeUtil.selfParameterIndex(m),
                                                                            (FTypeGeneric) gt));
@@ -1239,8 +1238,8 @@ public class BuildEnvironments extends NodeAbstractVisitor<Boolean> {
                         if (declares(f, n)) others.add(new Overload(closure(f, top)));
                     }
                     for (TraitObjectDecl t : types) {
-                        for (FnDecl f : functionalMethods(t)) {
-                            if (declares(f, n) && !own.contains(f) && !oprParameterTexts(t).contains(n.getText())) {
+                        for (FnDecl f : functionalOperatorMethods(t)) {
+                            if (declares(f, n) && !own.contains(f) && !oprParameterMethod(t, f)) {
                                 others.add(new Overload(functionalMethod(t, f, top)));
                             }
                         }
@@ -1269,16 +1268,24 @@ public class BuildEnvironments extends NodeAbstractVisitor<Boolean> {
         return texts;
     }
 
-    /** The functional operator methods with a body that the trait or object t declares. */
-    private static List<FnDecl> functionalMethods(TraitObjectDecl t) {
+    /** The functional operator methods that the trait or object t declares, with a body or without. */
+    static List<FnDecl> functionalOperatorMethods(TraitObjectDecl t) {
         List<FnDecl> ms = new ArrayList<FnDecl>();
         for (Decl d : NodeUtil.getDecls(t)) {
             if (d instanceof FnDecl && NodeUtil.selfParameterIndex((FnDecl) d) >= 0 &&
-                NodeUtil.getName((FnDecl) d) instanceof Op && NodeUtil.getBody((FnDecl) d).isSome()) {
+                NodeUtil.getName((FnDecl) d) instanceof Op) {
                 ms.add((FnDecl) d);
             }
         }
         return ms;
+    }
+
+    /**
+     * The functional operator method m of the trait or object t is named by an opr static
+     * parameter of t: walk's one reading of such a method, for t of a component or of an api.
+     */
+    static boolean oprParameterMethod(TraitObjectDecl t, FnDecl m) {
+        return oprParameterTexts(t).contains(((Op) NodeUtil.getName(m)).getText());
     }
 
     private static String operatorKey(Op n) {
