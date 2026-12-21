@@ -102,6 +102,7 @@ trait Comparison
         extends { StandardPartialOrder[\Comparison\] }
         comprises { Unordered, TotalComparison }
     abstract getter asString(): String
+    getter asExprString(): String
     opr =(self, other:Comparison): Boolean
     opr LEXICO(self, other:Comparison): Comparison
     opr LEXICO(self, other:()->Comparison): Comparison

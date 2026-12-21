@@ -134,6 +134,7 @@ trait Comparison
         extends { StandardPartialOrder[\Comparison\] }
         comprises { Unordered, TotalComparison }
     getter asString(): String
+    getter asExprString(): String = self.asString
     opr =(self, other:Comparison): Boolean = false
     (** Lexicographic ordering.  First non-equal comparison dictates result. *)
     opr LEXICO(self, other:Comparison): Comparison = Unordered
