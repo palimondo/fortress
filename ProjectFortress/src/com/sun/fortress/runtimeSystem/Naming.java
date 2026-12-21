@@ -1320,6 +1320,53 @@ public class Naming {
         return null;
     }
 
+    /** The values of an integer type: its least and its greatest value, each null where the type has none. */
+    public static final class IntegerRange {
+        /** The least value; null where no value is least. */
+        public final java.math.BigInteger least;
+        /** The greatest value; null where no value is greatest. */
+        public final java.math.BigInteger greatest;
+
+        IntegerRange(String least, String greatest) {
+            this.least = least == null ? null : new java.math.BigInteger(least);
+            this.greatest = greatest == null ? null : new java.math.BigInteger(greatest);
+        }
+
+        /** Whether v is one of the values. */
+        public boolean holds(java.math.BigInteger v) {
+            return (least == null || v.compareTo(least) >= 0) && (greatest == null || v.compareTo(greatest) <= 0);
+        }
+    }
+
+    /**
+     * The values of each of the nine integer types, by name: a numeral
+     * converts into the type only where its value is one of them
+     * (literals.tex, "Literals"), and a nat or int size's values are NN32's
+     * or ZZ32's (sizeOutOfKind). ZZ's are every integer. The one table of
+     * them: walk (Numerals), the compiled checker (NumeralConversion) and the
+     * desugarer (CoercionDesugarer) read it here.
+     */
+    private static final Map<String, IntegerRange> INTEGER_RANGES = new HashMap<String, IntegerRange>();
+    static {
+        INTEGER_RANGES.put("ZZ8", new IntegerRange("-128", "127"));
+        INTEGER_RANGES.put("ZZ16", new IntegerRange("-32768", "32767"));
+        INTEGER_RANGES.put("ZZ32", new IntegerRange("-2147483648", "2147483647"));
+        INTEGER_RANGES.put("ZZ64", new IntegerRange("-9223372036854775808", "9223372036854775807"));
+        INTEGER_RANGES.put("NN8", new IntegerRange("0", "255"));
+        INTEGER_RANGES.put("NN16", new IntegerRange("0", "65535"));
+        INTEGER_RANGES.put("NN32", new IntegerRange("0", "4294967295"));
+        INTEGER_RANGES.put("NN64", new IntegerRange("0", "18446744073709551615"));
+        INTEGER_RANGES.put("ZZ", new IntegerRange(null, null));
+    }
+
+    /**
+     * The values of the integer type of this name, one of ZZ8, ZZ16, ZZ32,
+     * ZZ64, NN8, NN16, NN32, NN64 and ZZ; null for any other name.
+     */
+    public static IntegerRange integerRange(String type) {
+        return INTEGER_RANGES.get(type);
+    }
+
     /**
      * Whether a size is a value of a size static parameter's kind, and the
      * words that refuse it where it is not: null where it fits, else the
@@ -1331,12 +1378,13 @@ public class Naming {
      * The class loader, the compiled checker and walk each refuse a size here.
      */
     public static String sizeOutOfKind(java.math.BigInteger v, String shown, boolean nat, boolean intKind) {
-        boolean fitsNat = v != null && v.signum() >= 0 && v.bitLength() <= 32;
-        boolean fitsInt = v != null && v.bitLength() <= 31;
+        IntegerRange nn32 = integerRange("NN32"), zz32 = integerRange("ZZ32");
+        boolean fitsNat = v != null && nn32.holds(v);
+        boolean fitsInt = v != null && zz32.holds(v);
         if (nat && !intKind)
-            return fitsNat ? null : "The static argument " + shown + " is out of range for a nat parameter, whose values are those of NN32, 0 to 4294967295.";
+            return fitsNat ? null : "The static argument " + shown + " is out of range for a nat parameter, whose values are those of NN32, " + nn32.least + " to " + nn32.greatest + ".";
         if (intKind && !nat)
-            return fitsInt ? null : "The static argument " + shown + " is out of range for an int parameter, whose values are those of ZZ32, -2147483648 to 2147483647.";
+            return fitsInt ? null : "The static argument " + shown + " is out of range for an int parameter, whose values are those of ZZ32, " + zz32.least + " to " + zz32.greatest + ".";
         return fitsNat || fitsInt ? null : "The static argument " + shown + " is out of range for a nat parameter, whose values are those of NN32, and for an int parameter, whose values are those of ZZ32.";
     }
 
