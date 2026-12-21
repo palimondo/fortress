@@ -10,7 +10,7 @@
 
 ## 1. Two launches
 
-Two launches worked this rung. The first seeded the worktree (`seed-worktree.sh`, exit 0, at `e95e207f4e`), wrote the tests and saw them fail on the base, made steps 2 to 6 and a consolidation (commits `ee810213d1` to `a83474f2e2`), timed the count stage on the base and the change and profiled it, and started `ant testSystem` on its last code; the machine restarted at about 01:31 UTC on 2026-12-21 (`uptime`: up 1:32 at 03:03) and cut that run (its log has no `EXIT=` line). The second launch took over at `a83474f2e2`, verified the commits, found the build current (`ant compileAll`, 11 s, 'Caches ... kept'), renamed the compiled refusal test's component to the plain form (`7035bd5b6f`), and ran on the final code what had no whole log: the suites, the distance stage, the demos, the interpreter's suite on the compiled path, and the first `XXX` test's deliberate red run. Nothing whose log was whole ran again: the failing runs on the base, the count stage's timed pair and its profile.
+Two launches worked this rung. The first seeded the worktree (`seed-worktree.sh`, exit 0, at `e95e207f4e`), wrote the tests and saw them fail on the base, made steps 2 to 6 and a consolidation (commits `ee810213d1` to `a83474f2e2`), timed the count stage on the base and the change and profiled it, and started `ant testSystem` on its last code; the machine restarted at about 01:31 UTC on 2026-12-21 (`uptime`: up 1:32 at 03:03) and cut that run (its log has no `EXIT=` line). The second launch took over at `a83474f2e2`, verified the commits, found the build current (`ant compileAll`, 11 s, 'Caches ... kept'), renamed the compiled refusal test's component to the plain form (`7035bd5b6f`), and ran on the final code what had no whole log: the suites, the distance stage, the demos, the interpreter's suite on the compiled path, the first `XXX` test's deliberate red run, and the two new rows' probes (`OprAOnlyNoCall`, `OprB9`), whose last runs were on `4801d1466c`. Nothing whose log was whole ran again: the failing runs on the base, the count stage's timed pair and its profile.
 
 ## 2. What changed, and why
 
@@ -21,7 +21,7 @@ The goal: walk holds an opr-parameter method of a trait or object that its compo
 3. `24cb2d4158`, R-1599 (and the cause of R-1597). Name binding, which both paths run, lists the parametric operators in scope (`TopLevelEnv.getParametricOperators`, `compiler/disambiguator/TopLevelEnv.java:488-499`): the unit's own and each imported api's on demand. It listed the imported api's unqualified, so the disambiguator (`scala_src/disambiguator/ExprDisambiguator.scala:939`) bound the api's method name to the importer's own environment: the checker's `checkOperators` then looked it up there, 'Operator not found' (R-1599, and the same refusal for an importer that only writes a library operator, probe `OprB8`), and walk looked it up at the importer's top level, '** bug! Failed to find overload member OP' (R-1597). Each imported api's parametric operator is now qualified with its api, name and unambiguous name, by the `addApi` that `unambiguousFunctionNames` uses for an imported function (`:443-470`). The lambda `second`, left without a caller, is deleted.
 4. `78b0fcec69`, R-1596. `BuildEnvironments.checkOprParameterMethodsUninstantiated` (`interpreter/evaluator/BuildEnvironments.java:1193-1260`), beside `checkGenericFunctionalMethodMeets` (`:1174`) and called from `Driver` after the `comprises` check (`interpreter/Driver.java:229-231`), reads each operator method named by an opr parameter of a trait or object that its component makes no instance of with the component's declarations, with a body, of each operator that the component declares at the method's fixity, less those that the method's own type declares or inherits within the component and the other opr-parameter methods, as one pair each, by the load check's pair rules: `OverloadedFunction.OverloadComparisonResult.completeOverloadingCheck` (`interpreter/evaluator/values/OverloadedFunction.java:385`), which it calls and does not edit, the longer parameter list first as the load check reads a pair (`:297`). The instances that a unit makes are read in one new place, `nodes_util/TypeInstances.java` (an extends entry of a trait, an object or an object expression, and a function or variable reference with static arguments, each with the static parameters around it), which the compiled checker's `oprInstancesWalked` (`OverloadingChecker.scala:715-724`) now reads in place of its own walker: one reading of a unit's instances for both paths (the drift check's site, section 12).
 5. `4801d1466c`, R-1597's walk half. With step 3, walk found the imported api's method, and `BuildTopLevelEnvironments.for_RewriteFnOverloadDecl` joined it to the importer's operator set of that name, where, from an empty cache, it met the library's operators (R-1520's reach) and refused the importer's first call. A member that names, in the imported api, an operator method named by an opr parameter of its trait or object is now skipped (`importedOprParameterMethod`, `BuildTopLevelEnvironments.java:206-219`): the rule holds such a method to its own component's operators, and an instance that the importer makes brings its own method of the operator that it passes. The test's api function was respelled without an operator (`twice(n) = 2 n` became `seven(): ZZ32 = 7`), which had put the api's own uninstantiated method beside the library's juxtaposition in the api's component under R-1520; the respelled test was seen failing on the base's code by `old-fortress.sh` (section 3).
-6. `35dc93fa5a`, the text (section 9), with its decision record.
+6. `35dc93fa5a`, the text (section 10), with its decision record.
 7. `a83474f2e2`, a consolidation: walk's one reading of an operator method named by an opr parameter, `BuildEnvironments.oprParameterMethod` and `functionalOperatorMethods` (`:1272`, `:1287`), which steps 4 and 5 both read in place of a reading each. No behaviour changes; walk only, so no byte oracle applies (the oracle covers no walk code).
 8. `7035bd5b6f`, the compiled refusal test's component renamed to the plain form (section 3).
 
@@ -86,7 +86,7 @@ The R-1599 importer was expected with 1 error and got 3: after step 2 added the 
 
 ### The passing runs on the final code
 
-Walk, `ant testSystem` on `a83474f2e2` (section 6), the three walk tests:
+Walk, `ant testSystem` on `a83474f2e2` (section 7), the three walk tests:
 
     [junit]  interpret /home/user/fortress-operator-parameters-second/ProjectFortress/tests/OprParamNoInstanceOverloadRefused  OK Saw expected refusal at load
     [junit]  interpret /home/user/fortress-operator-parameters-second/ProjectFortress/tests/OprParamTraitImportedWalk  OK (time = 3278ms)
@@ -94,7 +94,26 @@ Walk, `ant testSystem` on `a83474f2e2` (section 6), the three walk tests:
 
 The first launch also ran the walk tests through `harness-one.sh` with an empty cache on `a83474f2e2` (`h4`, 00:48:07Z): `OK (3 tests)`, `OprParamNoInstanceOverloadRefused` 'OK Saw expected refusal at load' and `OprParamTraitImportedWalk` printing `PASS`. With the new check, walk refuses R-1596's program at `OTIMES` with an empty cache as with a filled one: 'Overloading of Baz[\opr OP\](uninstantiated)[\opr OP\].OP(self:Baz[\OP\],y:FortressLibrary.ZZ32):FortressLibrary.ZZ32 ... and OTIMES(a:Any,b:FortressLibrary.ZZ32)...', before the library's juxtaposition is reached.
 
-The compiled tests: COMPILED-PASS-PLACEHOLDER
+The compiled tests: `ant testOneLibrary` on the final code (`7035bd5b6f`, the code of `a83474f2e2`), the onelibrary track, against the one library:
+
+    [junit]  compile .../one_library_tests/OprParamImportedOwnOperator  OK (time = 428ms)
+    [junit]  link .../one_library_tests/OprParamImportedOwnOperator  OK (time = 890ms)
+    [junit]  compile .../one_library_tests/OprParamImportedInstance  OK (time = 107ms)
+    [junit]  compile .../one_library_tests/OprParamImportedOneOperatorTwice  Saw expected failure
+    [junit]  run .../one_library_tests/OprParamImportedOwnOperator (3039ms) Passed
+
+The first launch's own compiled pass (`junit.sh d4pass`, 2026-12-20T23:53Z) was killed by the cgroup's out-of-memory killer while it compiled `FortressLibrary` (`exit=137`; `dmesg`: 'Memory cgroup out of memory: Killed process 16093 (java)'), so the suite's run is the passing run.
+
+The first `XXX` test the rung adds, `XXXOprParamImportedOneOperatorTwice.test`, shown red on a deliberate change, through the harness, its program changed for one run so that the restriction does not break (`Q2[\OTIMES, ODOT\]`), then restored (`git diff --stat` empty), against the onelibrary track's caches:
+
+    echo "Expected outcome: XXXOprParamImportedOneOperatorTwice red with the defect's refusal removed for one run (Q2[\\OTIMES, ODOT\\] compiles): 'Saw wrong failure' or an unmet compile_err_contains"
+    cd ProjectFortress && FORTRESS_LIBRARY=one FORTRESS_CACHES=$PWD/test-caches/fast-onelibrary ../bin/fortress junit one_library_tests/XXXOprParamImportedOneOperatorTwice.test
+     Saw failure, but did not satisfy compile_err_contains; expected
+    The opr parameters OPA and OPB of Q2 are both given OTIMES
+    1) one_library_tests/OprParamImportedOneOperatorTwice(com.sun.fortress.tests.unit_tests.FileTests$CommandTest)junit.framework.AssertionFailedError: Saw wrong failure. compile
+    Tests run: 1,  Failures: 1,  Errors: 0
+
+As it is, it is green in the suite ('Saw expected failure', above). The changed program's compile printed the code generator's diagnostic 'Orphaned functional method, trait O, fmethod O.OTIMES(...)' (`compiler/codegen/CodeGen.java:6105`, a print of every orphaned method it writes), which is no error.
 
 ## 4. Where each fix belongs, and the precedent search
 
@@ -109,7 +128,7 @@ The maps (`explorations/coordinator/map/modules-and-phases.md`, B.4 disambiguati
 
 - The rule: "such an operator method declaration must satisfy the overloading rules ... with every operator declaration in the same component" (`Specification/basic/trait-parameters.tex:278-284`; `basic/overloading.tex:89-96`), with the team's note "This restriction will be relaxed." (`overloading.tex:98`). Review-queue item 698, answered (b) by the research of 2026-12-20 (`explorations/reviews/run3-questions-2026-12-20.md`, section 2.4), reviewed by its Fable read (`explorations/reviews/run3-questions-fable-read-2026-12-20.md`, section 1): at each instance that the unit makes, at the operator it passes, and over the type's parameters at every operator of the unit only where no instance fixes it; an api, which makes no instance, at every operator it declares. R-1596's program makes no instance, so the rule as written applies: `opr OP(self, y: ZZ32): ZZ32` in `Baz[\opr OP\]` at `OTIMES` is more specific than `opr OTIMES(a: Any, b: ZZ32): String` and its return type `ZZ32` is not a subtype of `String`: the Return Type Rule refuses it (`basic/overloading.tex`, "Principles of Overloading").
 - The importer: "the declarations that a component declares or imports must satisfy the overloading rules" (`Specification/basic/components/source-code.tex:257-259`, "Import Statements"). `OprParamImportedOwnOperator` is valid: `Qux` inherits `opr OTIMES(self: Qux, y: ZZ32): ZZ32` and the importer's `OTIMES(a: ZZ32, b: ZZ32): String` has `ZZ32` first, and `ZZ32`, a value object, excludes `Qux`. `OprParamImportedInstance` instantiates at `OCIRC`, which nothing else in the unit declares. `OprParamImportedOneOperatorTwice` breaks restriction 1 (`trait-parameters.tex:245-268`): `Q2`'s two parameters, each with an infix method, given one operator.
-- The rule reaches the method's own component's operators; it does not reach an importer's. An importer's instance is judged by the import rule with the importer's declarations: the case that neither path judges yet (NEW-D4-2, section 11).
+- The rule reaches the method's own component's operators; it does not reach an importer's. An importer's instance is judged by the import rule with the importer's declarations: the case that neither path judges yet (NEW-D4-2, section 13).
 
 ## 6. Programs run old against new
 
@@ -131,7 +150,13 @@ Each probe program is under the first launch's `tmp/` and its text is in the row
 
 ## 7. Suites, demos and the specification's examples (final code)
 
-SUITES-PLACEHOLDER
+All on the final code, one at a time but for the distance stage and the demos, under `nice -n 19`, after `ant compileAll` (11 s, 'Caches ... kept'), each a whole log:
+
+- `ant testSystem` (`a83474f2e2`, 2026-12-21T03:04Z): 'BUILD SUCCESSFUL', 'Total time: 11 minutes 8 seconds'; shards `Tests run: 273, Failures: 0, Errors: 0`, `285, 0, 0`, `285, 0, 0`, `264, 0, 0`: 1,107 tests.
+- `ant testSpecData` (`a83474f2e2`, 03:15Z): 'BUILD SUCCESSFUL', 'Total time: 1 minute 55 seconds'; `Tests run: 130, Failures: 0, Errors: 0`. The first launch's run (00:33Z, 'BUILD SUCCESSFUL', 7 minutes 0 seconds) was on the code before `a83474f2e2`'s consolidation of walk, so it ran again.
+- `ant testQuick` (`7035bd5b6f`, the code of `a83474f2e2`, 03:23Z): 'BUILD SUCCESSFUL', 'Total time: 17 minutes 2 seconds'; `Tests run: 105, Failures: 0, Errors: 0`, `69, 0, 0`, `1697, 0, 0`.
+- `ant testOneLibrary` (`7035bd5b6f`, 03:40Z): 'BUILD SUCCESSFUL', 'Total time: 31 minutes 28 seconds'; `Tests run: 897, Failures: 0, Errors: 0`.
+- The demos, the driver of `explorations/compile-ladder/rung-team-demos/REPORT.md`, "Commands worked out", saved as `tmp/run-demos.sh` (`a83474f2e2`, 03:18Z): 'demos: 52 run, 52 reached their end'. Its `tennisRanking` writes its output file `ProjectFortress/demos/tennis051707`, which the run left untracked in the tree and which was removed.
 
 ## 8. The stages, with the checker's timing
 
@@ -168,7 +193,16 @@ No site moved: `dist-post/errors.tsv` holds its header line alone, as the per-si
 
 ## 9. The interpreter's suite on the compiled path
 
-SUITECOMPILED-PLACEHOLDER
+The rung edits the checker and name binding, so the list's programs that this change can make pass were tried: the programs of `ProjectFortress/tests/` that the list `explorations/compile-ladder/gate/suite-compiled.tsv` does not hold and that the change reaches are the rung's two walk tests; no other program of `tests/` imports an api with an `opr`-parameterised trait (section 15), and the `opr` programs that stopped at the checker (`tests/XXXextendOprParam2.fss`, `conditionalExtension.fss`; `explorations/compile-ladder/suite-compiled-2026-11-24/programs.tsv`) stop at the checker's type check of their own component's declarations, which import no api with an `opr` parameter, so the rung's two changes there (an imported api's names and traits) do not reach them and its third (`oprInstancesWalked` reading `TypeInstances`) keeps the checker's results, as the count stage shows on the library (section 8). The list, each program on two lines, once under each library, in `tmp/rung-operator-parameters-second/suite-list.tsv`, run on the final code (`7035bd5b6f`, 04:12Z):
+
+    explorations/coordinator/tools/suite-compiled/run.sh tmp/rung-operator-parameters-second/suite-list.tsv - tmp/rung-operator-parameters-second/suite tmp/rung-operator-parameters-second/suite-out
+    LISTED	4	PASS 4	FAIL 0	LEAVES 0	GONE 0
+    tests/OprParamNoInstanceOverloadRefused.fss	one	listed	PASS	refused at compile as its .test names
+    tests/OprParamNoInstanceOverloadRefused.fss	prelude	listed	PASS	refused at compile as its .test names
+    tests/OprParamTraitImportedWalk.fss	one	listed	PASS
+    tests/OprParamTraitImportedWalk.fss	prelude	listed	PASS
+
+Both join the gate's list under the one library, where each passes (`explorations/compile-ladder/gate/suite-compiled.tsv`, in the rung's last commit). No listed program leaves it.
 
 ## 10. The text (step 6), before and after
 
@@ -189,7 +223,7 @@ Each sentence that says what walk or the compiled path does is shown by a progra
 ## 11. Sentences of the specification made false
 
 - None outside step 6's passages. `grep -rn '~1596\|~1597\|~1598\|~1599' Specification --include=*.tex` prints nothing (each of the four rows, run as the brief gives it). No Appendix I entry or `\revision` box but step 6's speaks of an operator parameter's method under walk or of an importer of an `opr`-parameterised api: `grep -n 'opr-ident\|operator parameter' Specification/appendices/changes.tex` names only `:92` (the exclusion rule's entry, where operator arguments do not count, untouched) and the new entry.
-- The new entry's Effect names two placeholders, `row~NEW-D4-1` and `row~NEW-D4-2` (`Specification/appendices/changes.tex:7606`, `:7611`), which the gather replaces with the rows' numbers.
+- The new entry's Effect names two placeholders, `row~NEW-D4-1` and `row~NEW-D4-2` (`Specification/appendices/changes.tex:7607`, `:7612`), which the gather replaces with the rows' numbers.
 
 ## 12. The drift check's places
 
@@ -266,3 +300,17 @@ No step taken cannot be undone or acts against a decision on record; nothing hol
 - The stages with the checker's timing: they catch a declaration of the one library that the checker now refuses or reads otherwise, and a slowdown. The smallest thing: one count stage timed on base and change, one distance stage.
 - The demos: the rung edits walk and a shared phase; the driver checks each of the 52 demos reaches its end.
 - The interpreter's suite on the compiled path: the rung edits the checker and name binding, so a listed program's verdict could move.
+
+## 19. Commands, rules for the skills, questions
+
+Commands worked out:
+
+- A compiled `.test` of `one_library_tests/` run by hand after `ant testOneLibrary`, against the track's jars, with no library compile: `cd ProjectFortress && FORTRESS_LIBRARY=one FORTRESS_CACHES=$PWD/test-caches/fast-onelibrary ../bin/fortress junit one_library_tests/X.test` (section 3's deliberate red run, 2.8 s).
+- The count stage profiled by JFR, its table unchanged: `JAVA_TOOL_OPTIONS="-XX:StartFlightRecording:filename=$W/jfr/rec-%p.jfr,settings=profile" explorations/coordinator/tools/checker-count/run.sh ...`, then `jfr view --width 200 hot-methods rec-<pid>.jfr` and `jfr print --events jdk.ExecutionSample rec-<pid>.jfr | grep -E '<the rung's methods>' | sort | uniq -c` (section 8).
+
+Rules for the skills, each with its evidence:
+
+- `junit.sh` with `FORTRESS_LIBRARY=one ONE_JVM=1` and `OneLibraryComponents.test` first can be killed by the cgroup's out-of-memory killer while it compiles `FortressLibrary` when the batch's other agents run JVMs: the first launch's `d4pass` ended `exit=137`, `dmesg` 'Memory cgroup out of memory: Killed process 16093 (java) total-vm:8005968kB, anon-rss:3886396kB'. Where `ant testOneLibrary` runs anyway, its track is the compiled tests' passing run.
+- The demo driver's `tennisRanking` writes its second argument, `ProjectFortress/demos/tennis051707`, an untracked file in the tree (`tennisRanking.fss:609`, 'Usage: ... inFile outFile gamesFile'); remove it after the driver, or name an output file under `tmp/` in the driver's `tennisRanking` line.
+
+Questions for the curator: none. Two settled fixes wait for the batch after: NEW-D4-1 (walk's check of an instantiated type's method at load, at each instance's operator) and NEW-D4-2 (an importer's instance judged by the import rule on both paths), each settled by `Specification/basic/trait-parameters.tex:278-284` with review-queue item 698's answer, and `Specification/basic/components/source-code.tex:257-259`.

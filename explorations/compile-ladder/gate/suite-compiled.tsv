@@ -234,7 +234,9 @@ tests/NumeratorPerType.fss	one
 tests/ObjectExprFieldLaterFieldRefusedWalk.fss	one
 tests/ObjectFieldShadowing.fss	one
 tests/OpenRangeInferredIndexWalk.fss	one
+tests/OprParamNoInstanceOverloadRefused.fss	one
 tests/OprParamOverloadRefused.fss	one
+tests/OprParamTraitImportedWalk.fss	one
 tests/OprReturnSizeArithWalk.fss	one
 tests/OverloadConstructor1.fss	one
 tests/OverloadTwoBoundsClosedTraitExclusionWalk.fss	one
