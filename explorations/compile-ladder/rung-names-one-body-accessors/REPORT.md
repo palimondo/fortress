@@ -137,6 +137,7 @@ No sentence of the specification is made false: no `\revision`, `\note` or Appen
 - **The suites, the count's and the distance's tables, the checker's timing**: section 7: `testQuick`, `testOneLibrary` and `testSystem` green, the demos 52 of 52; the count's table equal to the base's and the gate's, total 0; the distance 0, `DISTANCE SAME`, no site moved; the timing, its run.txt comparison and the second pass, which changed nothing.
 - **The drift check's places**: section 8.
 - **Each open row that cites a file I edited**: section 9.
+- **No competing declaration of a name the rung adds** (step 9): `grep -rn 'declaresGetter\|declaresSetter\|isVarargsField' ProjectFortress/src ProjectFortress/tests ProjectFortress/compiler_tests ProjectFortress/one_library_tests Library` prints the three declarations in `NodeUtil.java:707-719` and their readers alone; the test objects `V`, `S`, `F` and `G` are each declared once in their own component.
 
 ## 7. The suites, the stages and the checker's time
 
