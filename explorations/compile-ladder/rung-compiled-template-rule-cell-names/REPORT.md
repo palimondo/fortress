@@ -6,7 +6,7 @@
 - deviation: the one answer to whether a transaction runs takes the pool's guard into `BaseTask.getCurrentTransaction`, so off the compiled pool it and `inATransaction` answer no transaction where their cast threw `ClassCastException` (`ProjectFortress/src/com/sun/fortress/runtimeSystem/BaseTask.java:361-376`); the dead `CodeGen.printString`, beside the `LocalMutableVar.printString` that the section names, is deleted too (`ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:2974-2978` at the base); none from the specification's spelling
 - historical: `ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java`, `ProjectFortress/src/com/sun/fortress/compiler/codegen/VarCodeGen.java`, `ProjectFortress/src/com/sun/fortress/compiler/NamingCzar.java`, `ProjectFortress/src/com/sun/fortress/runtimeSystem/BaseTask.java`, `ProjectFortress/src/com/sun/fortress/runtimeSystem/FortressTaskRunner.java`, `ProjectFortress/src/com/sun/fortress/nativeHelpers/runtime.java` (each of the 2012 tree); `compiler/runtimeValues/FortressArrayStore.java` is the revival's: `ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FortressArrayStore.java:1`
 
-Branch `wip/rung-compiled-template-rule-cell-names`, from the base `e95e207f4e`. One launch worked the rung. Four code commits, one a step: step 1 `6b30bd5d1f`, step 2 `66aa6ee5e7`, step 3 `6268724453`, step 5 `9350d22731`; step 4 stopped and changed no code. Its goal throughout: the compiler does exactly what it did, each decision in one place (P-204). Every class file stays as it was, which the byte oracle shows (section 2); no Fortress program can observe the goal, so no test comes first (the curator's rulings of 2026-12-16; `explorations/coordinator/CLIMB-BATCH-42.md:1584-1593`).
+Branch `wip/rung-compiled-template-rule-cell-names`, from the base `e95e207f4e`. Two launches worked the rung. The first made the four code commits, ran step 4's programs, the byte oracle and the count stage, and wrote this report; it was stopped while the distance stage ran, and that run was killed at 01:02 UTC (rc=137, its table without a total). The second took over at that head, verified the commits against the tree and the oracle's log, ran nothing again whose log was whole, ran the distance stage again on the same code, ran step 4's programs on the one library, and filled sections 3 and 4. Four code commits, one a step: step 1 `6b30bd5d1f`, step 2 `66aa6ee5e7`, step 3 `6268724453`, step 5 `9350d22731`; step 4 stopped and changed no code. Its goal throughout: the compiler does exactly what it did, each decision in one place (P-204). Every class file stays as it was, which the byte oracle shows (section 2); no Fortress program can observe the goal, so no test comes first (the curator's rulings of 2026-12-16; `explorations/coordinator/CLIMB-BATCH-42.md:1584-1593`).
 
 ## 1. What changed and why
 
@@ -91,7 +91,29 @@ What the corpus emits of each step's sites, from the head side's jars (`unzip -Z
 
 ## 3. The stages
 
-@@STAGES@@
+Both stages ran once on the final code, `9350d22731`, with no checker timing: the rung edits the code generator and the run time, not the checker (the section's "The stages"). No code changed after either start.
+
+The count, started 00:44 UTC by the first launch on `9350d22731` (`explorations/coordinator/tools/checker-count/run.sh tmp/.../checker-count-postedit.txt tmp/.../cc-post`, EXIT=0), against the last landed gate's table, `explorations/compile-ladder/climb-batch-42c/gate/checker-count.txt`:
+
+    diff explorations/compile-ladder/climb-batch-42c/gate/checker-count.txt tmp/.../checker-count-postedit.txt && echo "count tables equal"
+    count tables equal
+
+Its table: each of the fourteen apis 0, `#total 0`, `#locations 0`, `#crash none`, `#shadow matches the tracked StaticChecker`.
+
+The distance, started 06:00 UTC by the second launch on `9350d22731` (`explorations/coordinator/tools/distance/run.sh tmp/.../distance-postedit.txt tmp/.../dist-post`, EXIT=0; the first launch's run, started 00:54, was killed at 01:02 with rc=137 and no total, and is not used):
+
+    #total	0
+    #crash	none
+    #seconds	410	FortressLibrary 238
+    #machine	nproc=4; Intel(R) Xeon(R) Processor @ 2.10GHz; 2100.000 MHz; load at start 6.96 7.92 5.91; openjdk version "25.0.5.1" 2026-11-17; FORTRESS_THREADS=1
+    #shadow	every shadow edit matched the tracked sources
+
+Every `#kind` row is 0. Against the last landed gate's table:
+
+    explorations/coordinator/tools/distance/compare.sh explorations/compile-ladder/climb-batch-42c/gate/distance.txt tmp/.../distance-postedit.txt
+    DISTANCE SAME   0
+
+No site moved: `dist-post/errors.tsv` holds its header line alone, as the per-site list `explorations/compile-ladder/gate/distance-sites.tsv` does. The shadow patch's anchors in `CodeGen.java` matched the edited sources (`#shadow every shadow edit matched the tracked sources`), so the gate's distance stage meets no moved anchor.
 
 ## 4. The cast after a cell's read: the programs, and the step stopped
 
@@ -122,7 +144,18 @@ On the base, through the old code (`OLD=explorations/coordinator/tools/old-fortr
 
 On the rung's tree at step 3's commit `6268724453`, after the library order, by `bin/fortress compile P.fss` and `bin/fortress run P`: the same four lines, word for word. The captured case dies in the closure's `apply` (`at CellArrowCaptured$\=fn@7\!7-9\!2.apply(CellArrowCaptured.fss:7)`), where `MutableTaskVarCodeGen` reads the cell. Under walk on the base (`$OLD /home/user/fortress-base42d tmp/.../old-caches P.fss`), each of the four prints `PASS`, exit 0.
 
-@@ONELIB@@
+On the one library, base and tree alike: each side compiled and ran the four programs with `FORTRESS_LIBRARY=one` and a copy of the one-library caches that the byte oracle built for it (`tmp/.../oracle/base/one`, `tmp/.../oracle/head/one`), the base through the old code (`FORTRESS_LIBRARY=one $OLD /home/user/fortress-base42d <copy> compile P.fss`, then `run P`), the tree at its final code `9350d22731` by `bin/fortress` with `FORTRESS_CACHES` the copy, each under `timeout -k 5 120`:
+
+    base one CellArrowTop compile=0 run=0: PASS
+    base one CellArrowField compile=0 run=0: PASS
+    base one CellArrowLocal compile=0 run=1: ClassCastException
+    base one CellArrowCaptured compile=0 run=1: ClassCastException
+    head one CellArrowTop compile=0 run=0: PASS
+    head one CellArrowField compile=0 run=0: PASS
+    head one CellArrowLocal compile=0 run=1: ClassCastException
+    head one CellArrowCaptured compile=0 run=1: ClassCastException
+
+The cause lines are the prelude's, word for word, as `Caused by: java.lang.ClassCastException: class CellArrowLocal$\=fn@6\!8-8\!2 cannot be cast to class \=Arrow?com\|sun\|fortress\|compiler\|runtimeValues\|FZZ32,com\|sun\|fortress\|compiler\|runtimeValues\|FZZ32?` at `CellArrowLocal.run(CellArrowLocal.fss:7)`, and the captured case in `CellArrowCaptured$\=fn@7\!7-9\!2.apply(CellArrowCaptured.fss:7)`. The cast is the code generator's, not the library's, so the library changes nothing of it.
 
 So the two readings differ, and by the section the step stops: no cast is made one, `castCellValue` and `generalizedCastTo` both stay, and the program goes to the batch after. Which cast is right the program settles: the specification makes the assignment valid and walk, the top-level `var` and the `var` field run it, so the one cast is `generalizedCastTo`'s, and `castCellValue`'s non-tuple arm is the defect, draft row NEW-K3-1 (section 11). Its fix and the consolidation are one change for the batch after: `castCellValue` replaced by `generalizedCastTo` of the CAST_TARGET name, every cell then casting the same way; it changes the class files of every program with a mutable local or captured cell of arrow type, which none of the oracle's corpus holds by the corpus's emitted casts (not counted), and needs its test written first, since a program observes it.
 
@@ -139,7 +172,7 @@ No rule of the language changes. The program of section 4 reads `Specification/b
 ## 7. The old code against the new
 
 - The byte oracle, base build against the final tree (section 2).
-- The four programs of section 4: compiled on the base and on the tree, the same results; under walk on the base, each `PASS`.
+- The four programs of section 4: compiled on the base and on the tree, on the compiler's prelude and on the one library, the same results; under walk on the base, each `PASS`.
 - `ArrayStoreJUTest` on step 3's build (section 1).
 
 ## 8. Sentences made false
@@ -184,6 +217,9 @@ Each is a point of the brief's list; none holds the push: every step is reversib
 12. **Not moved: `FortressTaskRunnerGroup`'s name** (`CodeGen.java:730`, `:733`, `:743`), the payload classes' names across the compiler, and the unit tests' literal owners (`ArmInLineJUTest.java:89`, `LocalTransactionCheckJUTest.java:75`). The section names three classes; a unit test's literal checks the emitted owner against a text of its own, which reading the table would make check nothing. Reported for the batch after (section 13).
 13. **The rows that cite the edited files stay** (section 12), by fork X3: a consolidation's section fixes no row.
 14. **The interpreter's suite on the compiled path was not run:** no class file changes, so no program can start to pass (section 14).
+15. **The second launch ran the distance stage again and nothing else of the first's.** The first's distance log ended without a total (rc=137, killed at 01:02 UTC), so its step was not done; the count's and the oracle's logs were whole (EXIT=0, their verdict lines present) on the same code, so neither ran again (the skill's session.md, "After an interrupt or a stop of the process"). Way not taken: the oracle and the count run again, a repeat of whole results on unchanged code.
+16. **Step 4's programs run on the one library too, each side with a copy of the one-library caches that the oracle built for it.** The report held a place for it, and the row's claim is the compiled path's, which moves onto the one library at the switch-over; the copies need no build. Ways not taken: the row left as the prelude's alone; a fresh one-library build in the worktree, about 20 minutes, for caches that the oracle had made from the same code.
+17. **R-1478's and R-1533's moved citations given as whole lines, not notes.** Each note took its row past the ledger's limits by `ledger.py check --rows` (section 12). Way not taken: the citations left stale for a later rewrite.
 
 No decision of the curator is acted against; each choice is within P-204 and the section.
 
@@ -203,7 +239,7 @@ No other defect was measured. Read in the code, no run shows it: off the compile
 - `compiler/runtimeValues/FortressArrayStore.java`: R-1478 (a read of an element never written stops the program with an error that no `catch` takes), R-1533 (a failed block's writes to an object that it allocated are discarded).
 - `compiler/codegen/VarCodeGen.java`, `runtimeSystem/FortressTaskRunner.java`, `nativeHelpers/runtime.java`: none.
 
-Each stays. Each is a defect of a construct that the rung's edits do not reach (an object expression, a `tryatomic`, a contract, a typecase's pattern, a generic or overloaded function's value, a draw, an element's read), or of a place that they reach without changing what it does: the rung changes no class file and no answer on the pool, and its section, a consolidation, fixes no row (fork X3, P-180: "Each rung fixes the open ledger rows that cite the files that it edits and need no decision, or says in its report why a row stays"). R-1478 and R-1533 cite lines of `FortressArrayStore.java` that step 3 moved by six (`:45-50` now `:39-44`, `:52-57` now `:46-51`); `record.md` offers each a note. NEW-K3-1, which the rung files, stays: its step stopped.
+Each stays. Each is a defect of a construct that the rung's edits do not reach (an object expression, a `tryatomic`, a contract, a typecase's pattern, a generic or overloaded function's value, a draw, an element's read), or of a place that they reach without changing what it does: the rung changes no class file and no answer on the pool, and its section, a consolidation, fixes no row (fork X3, P-180: "Each rung fixes the open ledger rows that cite the files that it edits and need no decision, or says in its report why a row stays"). R-1478 and R-1533 cite lines of `FortressArrayStore.java` that step 3 moved by six (`:45-50` now `:39-44`, `:52-57` now `:46-51`); `record.md` gives each row's whole new line with the citation moved, linted, since a note would pass the ledger's limits. NEW-K3-1, which the rung files, stays: its step stopped.
 
 ## 13. The drift check's places
 
