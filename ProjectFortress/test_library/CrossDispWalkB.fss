@@ -1,7 +1,9 @@
-(* The bodies of choose at T and at V. *)
+(* The bodies of choose at T and at V, and of echo at Tk. *)
 component CrossDispWalkB
 import CrossDispWalkTraits.{...}
 export CrossDispWalkB
 choose(t: T): RightResult = RightOnly
 choose(v: V): BothResult = BothResult
+object Tk(s: String) end
+echo(x: Tk): Tk = Tk(x.s || "!")
 end

@@ -1,6 +1,13 @@
-(* The body of choose at S. *)
+(* The body of choose at S, and the bodies of the generic declarations and of the plain ones at ZZ32. *)
 component CrossDispWalkA
 import CrossDispWalkTraits.{...}
 export CrossDispWalkA
 choose(s: S): LeftResult = LeftOnly
+ident[\X extends Object\](x: X): X = x
+ident(x: ZZ32): ZZ32 = x + 1
+echo[\X extends Object\](x: X): X = x
+echo(x: ZZ32): ZZ32 = x + 1
+pick(x: ZZ32): String = "ZZ32"
+two[\X extends Object\](x: X, y: X): String = "generic two"
+opr CIRCLEDAST[\X extends Object\](a: X, b: X): String = "generic opr"
 end

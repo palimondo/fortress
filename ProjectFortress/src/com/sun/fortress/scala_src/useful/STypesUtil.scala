@@ -1478,12 +1478,12 @@ object STypesUtil {
             isDynamicallyApplicable(o, bestArrow, unliftedSargs, liftedSargs)
           }
         }
-        // A call whose chosen declaration takes static arguments, written or
-        // inferred, keeps its applicable overloadings: a caller's overload method
-        // with a generic member does not load yet.  So does a call with a type
-        // assumption among its arguments, which dispatches at the assumed type.
+        // A call with a type assumption among its arguments keeps its applicable
+        // overloadings: it dispatches at the assumed type.  A call whose chosen
+        // declaration takes static arguments reaches the plain declarations below
+        // its instance, as any other call does.
         val overloadings =
-          if (skipOverloads || !bestSargs.isEmpty || sma.args.exists(assumesType)) applicable
+          if (skipOverloads || sma.args.exists(assumesType)) applicable
           else reachedOverloadings(fn, applicable, bestArrow)
 
         // Add in the filtered overloadings, the inferred static args,
