@@ -99,7 +99,8 @@ An interrupt or a process stop kills every running Workflow agent and Agent-tool
 
 ## The Workflow tool
 
-- The tool can start eight agents of a run at once, more than this machine's memory carries. Have each script set its own number of lanes. A lane runs one agent at a time, and the other agents wait for a free lane. The batch script takes the number from `args.lanes`, else 4. Use 4 lanes for skeptics and 3 for rung workers, which run more heavy commands side by side. The measurements: `explorations/coordinator/process-engineering/parallel-lanes-2026-12-22.md`.
+- The tool can start eight agents of a run at once. If they build or run programs, that is more than this machine's memory carries. Have the script of such a run set its number of lanes. A lane runs one agent at a time, and the other agents wait for a free lane. The batch script takes one number for the whole run, `args.lanes`, else 4. Pass 3 for a run with rung workers in it, and 4 for a run that has only skeptics left.
+- The agents of all the runs and the Agent-tool workers share the memory. Count together those that build or run programs, and keep the sum within the same numbers. An agent that only reads and writes text does not count.
 - Across agents, the cache serves the first message only when the whole prompt is identical. A project agent type's system prompt is cached for every agent of the type, so put text that every agent needs there.
 - A project agent type written during the session is found only after a process stop. A project skill appears at once.
 - `agent()` can return null for an agent that the harness marks failed after it delivered its result. Read its branch before you run it again.
@@ -107,7 +108,7 @@ An interrupt or a process stop kills every running Workflow agent and Agent-tool
 
 ## A long writing pass
 
-A long writing pass, such as a run of the record or ledger clarity workflow, rewrites many entries or rows in chunks. To make it fast, run several Workflow runs side by side. In October 2026, eight or nine writing agents at once, two in each run, ran to the end on this machine. More has not been tried. The clarity scripts set no lanes, so count the agents that all the runs can start, not the runs. The orientation workflow takes no chunks, so it runs as one run.
+A long writing pass, such as a run of the record or ledger clarity workflow, rewrites many entries or rows in chunks. To make it fast, run several Workflow runs side by side. Start at most nine writing agents in all: more has not been tried on this machine. A clarity script sets no lanes, so its run can start one agent for each of its chunks. The orientation workflow takes no chunks, so it runs as one run.
 
 - Split the items into chunks of about ten, or of the size that the workflow's README gives.
 - Share the chunks evenly among the runs. Pass each run its share in its `chunks` argument.
