@@ -1269,7 +1269,7 @@ public class BuildEnvironments extends NodeAbstractVisitor<Boolean> {
     }
 
     /** The functional operator methods that the trait or object t declares, with a body or without. */
-    static List<FnDecl> functionalOperatorMethods(TraitObjectDecl t) {
+    private static List<FnDecl> functionalOperatorMethods(TraitObjectDecl t) {
         List<FnDecl> ms = new ArrayList<FnDecl>();
         for (Decl d : NodeUtil.getDecls(t)) {
             if (d instanceof FnDecl && NodeUtil.selfParameterIndex((FnDecl) d) >= 0 &&
@@ -1282,9 +1282,9 @@ public class BuildEnvironments extends NodeAbstractVisitor<Boolean> {
 
     /**
      * The functional operator method m of the trait or object t is named by an opr static
-     * parameter of t: walk's one reading of such a method, for t of a component or of an api.
+     * parameter of t: walk's one reading of such a method.
      */
-    static boolean oprParameterMethod(TraitObjectDecl t, FnDecl m) {
+    private static boolean oprParameterMethod(TraitObjectDecl t, FnDecl m) {
         return oprParameterTexts(t).contains(((Op) NodeUtil.getName(m)).getText());
     }
 

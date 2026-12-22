@@ -6,6 +6,12 @@ trait Baz[\opr OP\]
     opr OP(self, y: ZZ32): ZZ32 = y
 end
 
+trait Caz[\opr OTIMES\]
+    opr OTIMES(self, y: ZZ32): ZZ32 = y
+end
+
+opr OTIMES(a: String, b: String): String = "the api's OTIMES"
+
 seven(): ZZ32 = 7
 
 end

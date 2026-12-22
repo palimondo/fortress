@@ -5,6 +5,7 @@ export Executable
 
 run(): () = do
     assert(seven(), 7, "seven(), of the api that declares Baz")
+    assert("a" OTIMES "b", "the api's OTIMES", "the api's OTIMES, beside Caz's operator parameter of that name")
     println("PASS")
 end
 

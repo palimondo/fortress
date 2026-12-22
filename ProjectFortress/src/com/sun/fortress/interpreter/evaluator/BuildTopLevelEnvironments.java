@@ -12,7 +12,6 @@
 package com.sun.fortress.interpreter.evaluator;
 
 import static com.sun.fortress.exceptions.InterpreterBug.bug;
-import com.sun.fortress.interpreter.env.APIWrapper;
 import com.sun.fortress.interpreter.env.CUWrapper;
 import com.sun.fortress.interpreter.env.NonApiWrapper;
 import com.sun.fortress.interpreter.evaluator.types.FTypeTrait;
@@ -153,7 +152,6 @@ public class BuildTopLevelEnvironments extends BuildEnvironments {
                 OverloadedFunction of = (OverloadedFunction) bindInto.getRootValue(s);
                 for (IdOrOp fn : x.getFns()) {
                     Option<APIName> oapi = fn.getApiName();
-                    if (oapi.isSome() && importedOprParameterMethod(NodeUtil.nameString(oapi.unwrap()), fn)) continue;
                     FValue oapi_val = null;
 
                     if (fn instanceof Id) {
@@ -193,29 +191,6 @@ public class BuildTopLevelEnvironments extends BuildEnvironments {
 
         }
         return Boolean.valueOf(false);
-    }
-
-    /**
-     * fn names, in the api api that the unit imports, an operator method named by an opr
-     * parameter of its trait or object, which the set of an operator in the importer does not
-     * take: the rule that holds such a method to the operators of its own component
-     * (Specification/basic/trait-parameters.tex, "Operator Parameters") does not reach the
-     * importer's, and an instance that the importer makes brings its own method of the
-     * operator that it passes.
-     */
-    private boolean importedOprParameterMethod(String api, IdOrOp fn) {
-        if (!(fn instanceof Op)) return false;
-        NonApiWrapper exporter = linker.get(api);
-        APIWrapper a = exporter == null ? null : exporter.getExportedCW(api);
-        if (a == null || !(a.getCompilationUnit() instanceof Api)) return false;
-        for (Decl d : ((Api) a.getCompilationUnit()).getDecls()) {
-            if (!(d instanceof TraitObjectDecl)) continue;
-            for (FnDecl m : functionalOperatorMethods((TraitObjectDecl) d)) {
-                if (oprParameterMethod((TraitObjectDecl) d, m) &&
-                    ((Op) NodeUtil.getName(m)).getText().equals(((Op) fn).getText())) return true;
-            }
-        }
-        return false;
     }
 
     /*

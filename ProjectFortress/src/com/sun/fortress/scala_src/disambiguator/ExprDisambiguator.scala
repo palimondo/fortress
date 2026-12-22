@@ -930,16 +930,24 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
   /**
    * Disambiguates an OpRef, but instead of reporting an error if it cannot be
    * disambiguated, it returns NONE, which other methods can then use to decide
-   * if they want to report an error.
+   * if they want to report an error.  Among the operators that walk reads (the
+   * interpreter's overloadings), an operator method named by an opr parameter is
+   * the unit's own: the rule that holds such a method to its component's
+   * operators (Specification/basic/trait-parameters.tex, "Operator Parameters")
+   * does not reach an importer's, and an instance that the importer makes brings
+   * its own method of the operator that it passes.
    */
   private def opRefHelper(op: FunctionalRef) = op match {
     case SOpRef(info, sargs, depth, _, names, oldOvl, overloadings, _, _) =>
       val op_name = names.head.asInstanceOf[Op]
       val parametric_ops: Set[(IdOrOp, IdOrOp)] = 
         toSet(env.getParametricOperators).map(toPair(_))
+      val named_ops: Set[(IdOrOp, IdOrOp)] =
+        toSet(env.explicitFunctionNames(op_name)).map((op_name, _))
       val explicit_ops: List[(IdOrOp, IdOrOp)] = 
-        (toSet(env.explicitFunctionNames(op_name)).map((op_name, _)) ++
-          parametric_ops.map{case (a, b) => (a, a)}).toList
+        (named_ops ++ parametric_ops.map{case (a, b) => (a, a)}).toList
+      val interpreter_ops: List[(IdOrOp, IdOrOp)] =
+        (named_ops ++ parametric_ops.collect{case (a, b) if a.getApiName.isNone => (a, a)}).toList
       val unambiguous_ops: List[(IdOrOp, IdOrOp)] =
         (toSet(env.unambiguousFunctionNames(op_name)).map((op_name, _)) ++
           parametric_ops).toList
@@ -948,7 +956,7 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
       else {
         Some(SOpRef(info, sargs, depth, op_name,
                     explicit_ops.map(_._1),
-                    explicit_ops.map{case (a,b) => SOverloading(info, b, a, None, None)},
+                    interpreter_ops.map{case (a,b) => SOverloading(info, b, a, None, None)},
                     unambiguous_ops.map{case (a,b) => SOverloading(info, b, a, None, None)},
                     None, None))
       }
