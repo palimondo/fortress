@@ -193,10 +193,12 @@ public class OverloadRewriteVisitor extends NodeUpdateVisitor {
      * is a function of the members alone, since one declaration is made for each list of
      * members (OverloadRewriter.rewriteComponent), and walk binds the set by its name.  Where
      * one member is generic (hasOneGenericMember), the set is written as a template class
-     * (OverloadSet, generateAnOverloadDefinition), whose name the class loader reads: there the members are
-     * parted by a middle dot, and a dot of a member's name is a low line, since the loader
-     * reads a comma as the static arguments' separator and a dot as a package's.  Each
-     * member's name leaves out the folders of its source file (Naming.withoutFolders) first.
+     * (OverloadSet, generateAnOverloadDefinition), whose name the class loader reads: there
+     * the members are parted by a middle dot, and a dot of a member's name is a character
+     * that no api's name holds, since the loader reads a comma as the static arguments'
+     * separator and a dot as a package's, and a low line would give the members of A.B and
+     * A_B one name.  Each member's name leaves out the folders of its source file
+     * (Naming.withoutFolders) first.
      */
     private static String setName(IdOrOp originalName, List<IdOrOp> members, boolean template) {
         StringBuilder buffer = new StringBuilder();
@@ -204,7 +206,7 @@ public class OverloadRewriteVisitor extends NodeUpdateVisitor {
         buffer.append('{');
         for (int i = 0; i < members.size(); i++) {
             String m = Naming.withoutFolders(NodeUtil.nameString(members.get(i)));
-            buffer.append(template ? m.replace('.', '_') : m);
+            buffer.append(template ? m.replace('.', '\u2726') : m);
             if (i < (members.size() - 1)) {
                 buffer.append(template ? '\u00b7' : ',');
             }

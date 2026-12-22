@@ -1,0 +1,6 @@
+(* The plain nm at Ob, of an api whose name has a low line. *)
+component CrossDisp_DotPlain
+import CrossDispDotTraits.{...}
+export CrossDisp_DotPlain
+nm(x: Ob): String = "plain at Ob"
+end

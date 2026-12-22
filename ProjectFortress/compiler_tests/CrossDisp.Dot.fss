@@ -1,0 +1,6 @@
+(* The generic nm below Aa, of an api whose name has a dot. *)
+component CrossDisp.Dot
+import CrossDispDotTraits.{...}
+export CrossDisp.Dot
+nm[\X extends Aa\](x: X): String = "generic below Aa"
+end
