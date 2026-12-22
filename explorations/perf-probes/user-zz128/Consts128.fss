@@ -1,0 +1,16 @@
+(* A constant expression beside a program's ZZ128 value, and at its places. The twin Consts64 holds the same text at ZZ64, where each line is true or accepted. *)
+component Consts128
+import UserZZ128.{...}
+export Executable
+seven(): ZZ128 = 7
+take(a: ZZ128): String = "taken at " a
+run(): () = do
+    println("seven() = 7          " (seven() = 7))
+    println("seven() = 3 + 4      " (seven() = 3 + 4))
+    println("3 + 4 = seven()      " (3 + 4 = seven()))
+    println("seven() =/= 3 + 4    " (seven() =/= 3 + 4))
+    println("seven() = 14/2       " (seven() = 14/2))
+    println("0 <= seven() < 100   " (0 <= seven() < 100))
+    println("|-seven()|           " |-seven()|)
+end
+end

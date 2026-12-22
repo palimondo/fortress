@@ -1,0 +1,65 @@
+--- a/Library/FortressLibrary.fss
++++ b/Library/FortressLibrary.fss
+@@ -718,6 +718,7 @@
+             e: ZZ16 => self^(e.asZZ32)
+             e: NN8 => self^(e.asZZ32)
+             e: NN16 => self^(e.asZZ32)
++            else => self^(numerator(other))
+         end
+     floor(self):ZZ = if self < 0 then -ceiling(-self) else truncate(self) end
+     opr |\self/| : ZZ = floor(self)
+@@ -837,6 +838,7 @@
+         c:ZZ16 => c.asZZ32
+         c:NN8 => c.asZZ32
+         c:NN16 => c.asZZ32
++        else => shiftCount32(numerator(b))
+     end
+ 
+ (* A shift's count of any integer type as a ZZ64, for the shifts of a ZZ64 and
+@@ -852,6 +854,7 @@
+         c:ZZ16 => c.asZZ64
+         c:NN8 => c.asZZ64
+         c:NN16 => c.asZZ64
++        else => shiftCount64(numerator(b))
+     end
+ 
+ (* A power's exponent of any integer type as a ZZ32 of its sign. Beyond the
+@@ -876,6 +879,7 @@
+         c:ZZ16 => c.asZZ32
+         c:NN8 => c.asZZ32
+         c:NN16 => c.asZZ32
++        else => powerCount32(numerator(b), unitBase)
+     end
+ 
+ private highExponent32(isOdd:Boolean, unitBase:Boolean):ZZ32 =
+@@ -3012,7 +3016,11 @@
+         () -> Array1[\QQ,0,s0\] => cast[\Array1[\T,0,s0\]\](vector[\QQ,s0\]())
+         () -> Array1[\RR32,0,s0\] => cast[\Array1[\T,0,s0\]\](vector[\RR32,s0\]())
+         () -> Array1[\RR64,0,s0\] => cast[\Array1[\T,0,s0\]\](vector[\RR64,s0\]())
+-        else => PrimitiveArray[\T,s0\]()
++        () -> Array1[\Number,0,s0\] => PrimitiveArray[\T,s0\]()
++        else => typecase __thrower[\T\] of
++                () -> Number => vector[\T,s0\]()
++                else => PrimitiveArray[\T,s0\]()
++            end
+     end
+ array1[\T, nat s0\](v:T):Array1[\T,0,s0\] = array1[\T,s0\]().fill(v)
+ tabulatedArray1[\T, nat s0\](f:ZZ32->T):Array1[\T,0,s0\] = array1[\T,s0\]().tabulate(f)
+@@ -3899,7 +3907,7 @@
+         () -> RR64 =>
+             v: RR64 = 0.0
+             cast[\T\](v)
+-        else => cast[\T\](0)
++        else => do z: T = 0; z end
+     end
+ 
+ multiplicativeIdentity[\T extends MultiplicativeRing[\T\]\](): T =
+@@ -3928,7 +3936,7 @@
+         () -> RR64 =>
+             v: RR64 = 1.0
+             cast[\T\](v)
+-        else => cast[\T\](1)
++        else => do z: T = 1; z end
+     end
+ 
+ object SumProdReductionPair[\T extends MultiplicativeRing[\T\]\] extends ReductionPair[\T,T\]

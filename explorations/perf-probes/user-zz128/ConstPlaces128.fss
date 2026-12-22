@@ -1,0 +1,16 @@
+(* Where a constant expression meets a place of the type ZZ128: each function one place. *)
+component ConstPlaces128
+import UserZZ128.{...}
+export Executable
+seven(): ZZ128 = 7
+take(a: ZZ128): String = "taken at " a
+p1(): ZZ128 = do a: ZZ128 = 3 + 4; a end
+p2(): String = take(3 + 4)
+p3(): ZZ128 = seven() + (3 + 4)
+p4(): Boolean = seven() < 3 + 4
+p5(): ZZ128 = do a: ZZ128 := 1; a := 3 + 4; a end
+p6(): ZZ128 = -9223372036854775808
+p7(): ZZ128 = 9223372036854775807
+top: ZZ128 = 3 + 4
+run(): () = println("checked")
+end

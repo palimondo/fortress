@@ -1,0 +1,15 @@
+(* A numeral coercion whose number goes into a field of a program's own number type, beside one whose field is the library's. *)
+component Nested
+export Executable
+value object Cents(c: ZZ32) extends { Number }
+    coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) where { v < 2^31 } = Cents(v)
+end
+value object Price(p: Cents)
+    coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) where { v < 2^31 } = Price(v)
+end
+run(): () = do
+    a: Cents = 5
+    b: Price = 7
+    println(a.c " " b.p.c)
+end
+end

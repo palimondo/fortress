@@ -1,0 +1,9 @@
+(* The numeral past the greatest value is refused where it stands. *)
+component Over128
+import UserZZ128.{...}
+export Executable
+run(): () = do
+    m: ZZ128 = 170141183460469231731687303715884105728
+    println(m)
+end
+end

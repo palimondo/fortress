@@ -1,0 +1,19 @@
+(* The operators and the order of a program's own ZZ128, as an Integral, and its numerals. *)
+component Basics128
+import UserZZ128.{...}
+export Executable
+
+run(): () = do
+    x: ZZ128 = 170141183460469231731687303715884105727
+    y: ZZ128 = 3
+    z: ZZ128 = -5
+    println("x = " x.asString)
+    println("-5 = " z.asString)
+    println("x - y = " (x - y).asString)
+    println("2^63 * 2^63 = " (checked128((big(2))^63) checked128((big(2))^63)).asString)
+    println("y < x " (y < x) ", y MIN x = " (y MIN x).asString)
+    println("DIV, REM, MOD: " (z DIV y).asString " " (z REM y).asString " " (z MOD y).asString)
+    println("even, odd, MAXNUM, DIVIDES: " (even y) " " (odd y) " " (y MAXNUM z).asString " " (y DIVIDES x))
+    println("y / 2 = " (y / checked128(big(2))).asString)
+end
+end

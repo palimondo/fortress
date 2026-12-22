@@ -21123,3 +21123,11 @@ pointers to F-352 rewritten to F-396 in: P-33
 2026-12-22 11:40Z · rewritten · from `explorations/reviews/checker-explained-2026-12-22.md`, "3. One use of `=`" · by the worker of the checker page: the unread half: at a call, both
 
 - F-586 **At every reference to an overloaded name the compiled checker compares each two of the name's declarations in reach, so a type that adds declarations of `=` or coercions costs the check more than its share of the library.** Counted in syntax-tree nodes walked, which the machine's load does not change, the count stage's work over `FortressLibrary` is 383 million without `ZZ8`, `ZZ16`, `NN8` and `NN16` and 603 million with them (F-571, the 8- and 16-bit types). Three questions that the checker answers again and again make 86 % of the rise: the duplicates among a reference's declarations, 55 %; the arrows of the coercions into a type, 17 %; and the ranking of a call's candidates, 14 %. `=` has 118 declarations in reach with the four types and 68 without, so one reference to it makes 27,612 comparisons against 9,112, and half of them compute a result that nothing reads. So a change that adds declarations to a name that has many, `=` first, slows each check that reads the library, and its cost grows with the square of the name's declarations. Limits: one state of the checker; the cost of a generic number type is not counted. Measured on `e95e207f4e`'s checker with counters, over that commit's library with and without the four types; no test checks it. Detail: `perf-probes/checker-library-growth/REPORT.md`, "3. The causes" and "6. What the next number types cost".
+
+### F-597
+
+2026-12-22 12:50Z · added · from `explorations/reviews/library-special-cases-2026-12-22.md`, "3. The test: a program's own `ZZ128`" · by Opus worker on library special cases: established by the probe perf-probes/user-zz128
+
+### F-598
+
+2026-12-22 12:50Z · added · from `explorations/reviews/library-special-cases-2026-12-22.md`, "2. The inventory" · by Opus worker on library special cases: the inventory and the count against the team's last tree

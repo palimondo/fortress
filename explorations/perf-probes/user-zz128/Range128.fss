@@ -1,0 +1,7 @@
+(* A range over the program's integer. ZZ64 has none either. *)
+component Range128
+import UserZZ128.{...}
+export Executable
+three(): ZZ128 = 3
+run(): () = for i <- three()#2 do println(i) end
+end

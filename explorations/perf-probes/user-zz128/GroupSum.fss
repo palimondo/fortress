@@ -1,0 +1,19 @@
+(* A sum over a program's own additive group that is no number: no term, some terms. *)
+component GroupSum
+export Executable
+object M7(v: ZZ32) extends AdditiveGroup[\M7\]
+    getter zero(): M7 = M7(0)
+    opr +(self, o: M7): M7 = M7((v + o.v) MOD 7)
+    opr -(self): M7 = M7((7 - v) MOD 7)
+end
+sum(n: ZZ32): String = try
+        "" (SUM[\M7\][i <- 0#n] M7(i)).v
+      catch e
+        Exception => "" e
+    end
+run(): () = do
+    println("0 terms: " sum(0))
+    println("4 terms: " sum(4))
+    println("40 terms: " sum(40))
+end
+end

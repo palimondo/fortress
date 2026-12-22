@@ -1,0 +1,12 @@
+(* An array literal at the program's number type, under walk: the array that it builds is no vector. *)
+component ArrayLiteral128
+import UserZZ128.{...}
+export Executable
+run(): () = do
+    a: ZZ128[3] = [1 2 3]
+    println("a[2] = " a[2])
+    println("a vector " (instanceOf[\AnyVector\](a)))
+    b: Any = a + a
+    println("a + a built")
+end
+end

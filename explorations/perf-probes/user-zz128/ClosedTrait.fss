@@ -1,0 +1,7 @@
+(* The header that the library writes for ZZ64: AnyIntegral named beside Integral. *)
+component ClosedTrait
+export Executable
+trait MyInt[\I extends MyInt[\I\]\] extends { AnyIntegral, Integral[\I\] } end
+trait MyAny extends { AnyIntegral } end
+run(): () = println("accepted")
+end

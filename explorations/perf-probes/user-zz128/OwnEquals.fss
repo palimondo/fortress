@@ -1,0 +1,20 @@
+(* The pairs of = that the library declares for each two types that a coercion joins, declared by the program's own type: one with self on each side. *)
+component OwnEquals
+export Executable
+value object Big2(z: ZZ) extends { Number }
+    coerce(x: ZZ32) = Big2(x.asZZ)
+    coerce(x: ZZ64) = Big2(x.asZZ)
+    coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) = Big2(v)
+    opr =(self, b: Big2): Boolean = z = b.z
+    opr =(self, b: ZZ32): Boolean = do c: Big2 = b; (self = c) end
+    opr =(self, b: ZZ64): Boolean = do c: Big2 = b; (self = c) end
+    opr =(a: ZZ32, self): Boolean = do c: Big2 = a; (c = self) end
+    opr =(a: ZZ64, self): Boolean = do c: Big2 = a; (c = self) end
+end
+run(): () = do
+    y: Big2 = 7
+    k: ZZ32 = 7
+    n: ZZ64 = 7
+    println("y = k " (y = k) ", k = y " (k = y) ", y = n " (y = n) ", n = y " (n = y) ", y = 7 " (y = 7) ", y = 8 " (y = 8))
+end
+end

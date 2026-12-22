@@ -1,0 +1,17 @@
+(* The static argument that walk infers from a value whose object holds the values of a trait: the library's Ratio below QQ, and a program's Dot below Mark. *)
+component TraitArg
+export Executable
+trait Mark comprises { Dot } end
+value object Dot(n: ZZ32) extends Mark end
+object Cell[\T\](v: T) end
+keep[\T\](x: T): Cell[\T\] = Cell[\T\](x)
+takesQ(c: Cell[\QQ\]): String = "a Cell of QQ"
+takesM(c: Cell[\Mark\]): String = "a Cell of Mark"
+q(): QQ = 1/2
+m(): Mark = Dot(1)
+run(): () = do
+    println(takesQ(keep(q())))
+    println("q().ilkName " q().ilkName ", m().ilkName " m().ilkName)
+    println(takesM(keep(m())))
+end
+end

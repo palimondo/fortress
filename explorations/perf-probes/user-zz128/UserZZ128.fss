@@ -1,0 +1,87 @@
+(* A program's own 128-bit integer: the high 64 bits, signed, and the low 64 bits, unsigned, of its two's complement. Its products, quotients and bit operations go through ZZ, for the text's sake. *)
+component UserZZ128
+export UserZZ128
+
+private two64(): ZZ = (big(2))^64
+private low64(z: ZZ): ZZ = z MOD two64()
+
+(* The low 128 bits of z, as DOTPLUS and its siblings keep them. *)
+private wrapped128(z: ZZ): ZZ128 = do
+    l: ZZ = low64(z)
+    h: ZZ = low64((z - l) DIV two64())
+    s: ZZ = if h < (big(2))^63 then h else h - two64() end
+    ZZ128(s.asZZ64, l.asNN64)
+  end
+
+private fits128(z: ZZ): Boolean = z < (big(2))^127 AND: z >= -((big(2))^127)
+
+checked128(z: ZZ): ZZ128 = if fits128(z) then wrapped128(z) else throw IntegerOverflow end
+
+private saturated128(z: ZZ): ZZ128 =
+    if fits128(z) then wrapped128(z)
+    elif z < big(0) then wrapped128(-((big(2))^127))
+    else wrapped128((big(2))^127 - big(1)) end
+
+value object ZZ128(hi: ZZ64, lo: NN64) extends { Integral[\ZZ128\] }
+    coerce(x: ZZ8) = wrapped128(x.asZZ)
+    coerce(x: ZZ16) = wrapped128(x.asZZ)
+    coerce(x: NN8) = wrapped128(x.asZZ)
+    coerce(x: NN16) = wrapped128(x.asZZ)
+    coerce(x: ZZ32) = wrapped128(x.asZZ)
+    coerce(x: NN32) = wrapped128(x.asZZ)
+    coerce(x: ZZ64) = ZZ128(if x < 0 then -1 else 0 end, unsigned(x))
+    coerce(x: NN64) = ZZ128(0, x)
+    coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) where { v < 2^127 } = wrapped128(v)
+    getter zero(): ZZ128 = ZZ128(0, 0)
+    getter one(): ZZ128 = ZZ128(0, 1)
+    getter minimum(): ZZ128 = wrapped128(-((big(2))^127))
+    getter maximum(): ZZ128 = wrapped128((big(2))^127 - big(1))
+    getter asString(): String = self.asZZ.asString
+    getter asZZ(): ZZ = big(hi) two64() + big(lo)
+    getter asZZ32(): ZZ32 = self.asZZ.asZZ32
+    getter asZZ64(): ZZ64 = self.asZZ.asZZ64
+    getter asRR64(): RR64 = self.asZZ.asRR64
+    numerator(self): ZZ = self.asZZ
+    opr |self| : ZZ128 = if self < self.zero then -self else self end
+    opr =(self, b: ZZ128): Boolean = hi = b.hi AND: lo = b.lo
+    opr <(self, b: ZZ128): Boolean = hi < b.hi OR: (hi = b.hi AND: lo < b.lo)
+    opr >(self, b: ZZ128): Boolean = b < self
+    opr >=(self, b: ZZ128): Boolean = NOT (self < b)
+    opr <=(self, b: ZZ128): Boolean = NOT (b < self)
+    opr CMP(self, b: ZZ128): TotalComparison =
+        if self < b then LessThan elif b < self then GreaterThan else EqualTo end
+    opr MIN(self, b: ZZ128): ZZ128 = if b < self then b else self end
+    opr MAX(self, b: ZZ128): ZZ128 = if b < self then self else b end
+    opr MINMAX(self, b: ZZ128): (ZZ128, ZZ128) = if b < self then (b, self) else (self, b) end
+    opr -(self): ZZ128 = checked128(-(self.asZZ))
+    opr DOTMINUS(self): ZZ128 = wrapped128(-(self.asZZ))
+    opr BOXMINUS(self): ZZ128 = saturated128(-(self.asZZ))
+    opr +(self, b: ZZ128): ZZ128 = checked128(self.asZZ + b.asZZ)
+    opr DOTPLUS(self, b: ZZ128): ZZ128 = wrapped128(self.asZZ + b.asZZ)
+    opr BOXPLUS(self, b: ZZ128): ZZ128 = saturated128(self.asZZ + b.asZZ)
+    opr -(self, b: ZZ128): ZZ128 = checked128(self.asZZ - b.asZZ)
+    opr DOTMINUS(self, b: ZZ128): ZZ128 = wrapped128(self.asZZ - b.asZZ)
+    opr BOXMINUS(self, b: ZZ128): ZZ128 = saturated128(self.asZZ - b.asZZ)
+    opr DOT(self, b: ZZ128): ZZ128 = checked128(self.asZZ DOT b.asZZ)
+    opr TIMES(self, b: ZZ128): ZZ128 = self DOT b
+    opr juxtaposition(self, b: ZZ128): ZZ128 = self DOT b
+    opr DOTTIMES(self, b: ZZ128): ZZ128 = wrapped128(self.asZZ DOT b.asZZ)
+    opr BOXDOT(self, b: ZZ128): ZZ128 = saturated128(self.asZZ DOT b.asZZ)
+    opr BOXTIMES(self, b: ZZ128): ZZ128 = self BOXDOT b
+    opr DIV(self, b: ZZ128): ZZ128 = checked128(self.asZZ DIV b.asZZ)
+    opr REM(self, b: ZZ128): ZZ128 = checked128(self.asZZ REM b.asZZ)
+    opr MOD(self, b: ZZ128): ZZ128 = checked128(self.asZZ MOD b.asZZ)
+    opr GCD(self, b: ZZ128): ZZ128 = checked128(self.asZZ GCD b.asZZ)
+    opr LCM(self, b: ZZ128): ZZ128 = checked128(self.asZZ LCM b.asZZ)
+    opr CHOOSE(self, b: ZZ128): ZZ128 = checked128(self.asZZ CHOOSE b.asZZ)
+    opr BITAND(self, b: ZZ128): ZZ128 = ZZ128(hi BITAND b.hi, lo BITAND b.lo)
+    opr BITOR(self, b: ZZ128): ZZ128 = ZZ128(hi BITOR b.hi, lo BITOR b.lo)
+    opr BITXOR(self, b: ZZ128): ZZ128 = ZZ128(hi BITXOR b.hi, lo BITXOR b.lo)
+    opr LSHIFT(self, b: AnyIntegral): ZZ128 = wrapped128(self.asZZ LSHIFT b)
+    opr RSHIFT(self, b: AnyIntegral): ZZ128 = wrapped128(self.asZZ RSHIFT b)
+    opr BITNOT(self): ZZ128 = ZZ128(BITNOT hi, BITNOT lo)
+    opr ^(self, b: AnyIntegral): ZZ128 = checked128(self.asZZ^b)
+    opr /(self, b: ZZ128): QQ = self.asZZ / b.asZZ
+end
+
+end

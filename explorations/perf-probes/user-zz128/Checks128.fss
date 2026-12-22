@@ -1,0 +1,117 @@
+(* Each function states one thing that a library integer does, at the program's ZZ128. The compiled checker refuses n3, n4, n5, n7, n9, q1, q4, s9, v4 and m8; values.py makes from this text the program that prints the others, and the twin at ZZ64. *)
+component Checks128
+import UserZZ128.{...}
+import List.{...}
+export Executable
+
+val(): ZZ128 = 7
+small(): ZZ64 = 5
+idT[\T\](a: T, b: T): T = b
+twice[\I extends Integral[\I\]\](a: I): I = a + a
+anyInt(a: AnyIntegral): String = "taken"
+show(a: ZZ32): String = "ZZ32"
+show(a: ZZ128): String = "ZZ128"
+kind(a: Any): String =
+    typecase a of
+        x: ZZ32 => "a ZZ32"
+        x: ZZ128 => "a ZZ128"
+        else => "other"
+    end
+
+n1(): ZZ128 = 100
+n2(): ZZ128 = -100
+n3(): ZZ128 = 2 + 3
+n4(): ZZ128 = 2^40
+n5(): ZZ128 = -(2^40)
+n6(): ZZ128 = 3000000000
+n7(): ZZ128 = 4 DIV 2
+n8(): Boolean = val() = 2^40
+n9(): ZZ128 = val() + 2^40
+b1(): ZZ128 = val() + 1
+b2(): ZZ128 = 1 + val()
+b3(): ZZ128 = 2 val()
+b4(): Boolean = val() = 7
+b5(): Boolean = 7 = val()
+b6(): Boolean = val() < 100
+b7(): Boolean = 100 > val()
+b8(): Boolean = val() =/= 0
+b9(): ZZ128 = val() MAX 100
+b10(): ZZ128 = val() + 3000000000
+b11(): Boolean = val() < 3000000000
+b12(): ZZ128 = (val())^2
+b13(): ZZ128 = val() DIV 2
+b14(): ZZ128 = -val()
+b15(): ZZ128 = val() - 100
+b16(): ZZ128 = val() LSHIFT 3
+c1(): String = case val() of
+        7 => "seven"
+        else => "other"
+    end
+c2(): String = show(val())
+c3(): String = kind(val())
+c4(): String = kind(5)
+c5(): ZZ128 = idT(val(), 1)
+c6(): ZZ128 = idT(1, val())
+c7(): ZZ128 = twice(val())
+c8(): String = anyInt(val())
+c9(): ZZ128 = if true then val() else 1 end
+c10(): ZZ128 = do
+    a: ZZ128 := 1
+    a += 1
+    a := a + val()
+    a
+  end
+q1(): QQ = val()
+q2(): QQ = val() / 2
+q3(): QQ = 1 / val()
+q4(): QQ = 1/2 + val()
+q5(): Boolean = val() = 7/1
+r1(): RR64 = val().asRR64
+r2(): Boolean = val().asRR64 = 7
+s1(): ZZ128 = SUM[\ZZ128\][i <- 0#4] val()
+s2(): ZZ128 = SUM[i <- 0#4] val()
+s3(): ZZ128 = SUM[i <- 0#4] i
+s4(): ZZ128 = PROD[\ZZ128\][i <- 0#4] val()
+s5(): ZZ128 = BIG MAX[\ZZ128\][i <- 0#4] val()
+s6(): ZZ128 = SUM[\ZZ128\][i <- 0#0] val()
+s7(): ZZ128 = PROD[\ZZ128\][i <- 0#0] val()
+s8(): ZZ128 = SUM[\ZZ128\][i <- 0#4, i > 9] val()
+s9(): ZZ128 = BIG BITXOR[\ZZ128\][i <- 0#3] val()
+s10(): ZZ128 = SUM <|[\ZZ128\] val() | i <- 0#3 |>
+v1(): ZZ128 = do a = vector[\ZZ128,3\](val()); a DOT a end
+v2(): ZZ128 = do a = array1[\ZZ128,3\](val()); a[0] end
+v3(): ZZ128 = do a: Vector[\ZZ128,3\] = vector[\ZZ128,3\](1); a[2] end
+v4(): RR64 = do a = vector[\ZZ128,3\](val()); ||a|| end
+v5(): ZZ128 = do m = matrix[\ZZ128,2,2\](val()); (m m)[0,0] end
+v6(): ZZ128 = do a = array1[\ZZ128,3\]().tabulate(fn (i: ZZ32): ZZ128 => i); a[2] end
+v7(): ZZ128 = do a = vector[\ZZ128,3\](val()); (a + a)[1] end
+v8(): ZZ128 = do a = vector[\ZZ128,3\](val()); (a val())[1] end
+m1(): ZZ128 = do k: ZZ32 = 3; val() + k end
+m2(): ZZ128 = do k: ZZ32 = 3; k + val() end
+m3(): Boolean = do k: ZZ32 = 7; (val() = k) end
+m4(): Boolean = do k: ZZ32 = 7; (k = val()) end
+m5(): Boolean = do k: ZZ32 = 7; k < val() end
+m6(): Boolean = do z: ZZ = big(7); (val() = z) end
+m7(): Boolean = do z: ZZ = big(7); (z = val()) end
+m8(): ZZ = do z: ZZ = big(7); z + val() end
+m9(): Boolean = do k: NN32 = 7; (k = val()) end
+e1(): ZZ128 = (val())^(val())
+e2(): ZZ64 = (small())^(val())
+e3(): ZZ64 = small() LSHIFT val()
+e4(): QQ = (1/2)^(val())
+o1(): Boolean = val() SEQV val()
+o2(): Boolean = do
+    a = <|[\ZZ128\] val() |>
+    b = <|[\ZZ128\] val(), val() |>
+    a < b
+  end
+o3(): String = "" val()
+
+try1(name: String, f: () -> String): () = try
+        println(name " " f())
+      catch e
+        Exception => println(name " raised " e)
+    end
+
+run(): () = println("checked")
+end

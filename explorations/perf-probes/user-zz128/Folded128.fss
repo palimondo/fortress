@@ -1,0 +1,15 @@
+(* A constant expression at a place of the type ZZ128, for walk: up to 63 bits it is a ZZ32 or a ZZ64, which the type takes; beyond, a ZZ, which it cannot take. *)
+component Folded128
+import UserZZ128.{...}
+export Executable
+val(): ZZ128 = 7
+n3(): ZZ128 = 2 + 3
+n4(): ZZ128 = 2^40
+n5(): ZZ128 = -(2^40)
+n9(): ZZ128 = val() + 2^40
+n10(): ZZ128 = 2^100
+run(): () = do
+    println("2 + 3 " n3() ", 2^40 " n4() ", -(2^40) " n5() ", val() + 2^40 " n9())
+    println("2^100 " n10())
+end
+end

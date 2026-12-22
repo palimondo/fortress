@@ -1,0 +1,35 @@
+(* Generic code over the library's integers, run at the program's type, and the library's own closed lists of integer types. *)
+component Conversions128
+import UserZZ128.{...}
+import List.{...}
+export Executable
+seven(): ZZ128 = 7
+name(a: AnyIntegral): String =
+    typecase a of
+        x: ZZ32 => "ZZ32"
+        x: ZZ64 => "ZZ64"
+        x: ZZ => "ZZ"
+        x: NN32 => "NN32"
+        x: NN64 => "NN64"
+        x: ZZ8 => "ZZ8"
+        x: ZZ16 => "ZZ16"
+        x: NN8 => "NN8"
+        x: NN16 => "NN16"
+    end
+horner[\I extends Integral[\I\]\](a: I, n: ZZ32): I = if n = 0 then a.one else a horner(a, n - 1) end
+promoted[\I extends Integral[\I\]\](a: I, b: I): I = a + b
+guard(s: String, f: () -> String): () = try println(s ": " f()) catch e
+        Exception => println(s ": " e)
+    end
+run(): () = do
+    n: ZZ64 = 5
+    guard("generic", fn (): String => "" horner(seven(), 30))
+    guard("promoted", fn (): String => "" promoted(n, seven()))
+    guard("a typecase that names every listed type", fn (): String => name(seven()))
+    guard("ilkName", fn (): String => seven().ilkName)
+    guard("max", fn (): String => "" (BIG MAX <|[\ZZ128\] seven(), 9, -3 |>))
+    guard("sorted compare", fn (): String => "" (seven() CMP 9))
+    guard("wrap", fn (): String => "" (seven().maximum DOTPLUS 1))
+    guard("raise", fn (): String => "" (seven().maximum + 1))
+end
+end
