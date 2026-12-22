@@ -219,7 +219,7 @@ trait Functionals { self: STypeChecker with Common =>
       AppCandidate(c.arrow, liftedSargs ++ c.sargs, c.args, c.overloading, c.fnl)
     } match {
       case Left(c) => unmetCondition(arrow, liftedArrow, liftedSargs, c.sargs.drop(liftedSargs.size),
-                                     preCandidate.overloading.exists(isConstructor)) match {
+                                     preCandidate.overloading.exists(isConstructor(_))) match {
         case Some(msg) => Right(UnmetConditionError(arrow, c.sargs.drop(liftedSargs.size), msg))
         case None => Left(c)
       }
@@ -263,17 +263,6 @@ trait Functionals { self: STypeChecker with Common =>
         }.headOption
       case _ => None
     }
-
-  /**
-   * Whether the overloading is an object's constructor, whose arrow carries
-   * the object's where clause (STypeEnv): its unambiguous name is the
-   * object's, with its api where it is imported; that of a function or a
-   * functional method which shares the object's name is its own.
-   */
-  def isConstructor(o: Overloading): Boolean = o.getUnambiguousName match {
-    case id: Id => toOption(traits.typeCons(id)).exists(_.isInstanceOf[ObjectTraitIndex])
-    case _ => false
-  }
 
   /**
    * Why a reference to the overloading at these static arguments is refused,

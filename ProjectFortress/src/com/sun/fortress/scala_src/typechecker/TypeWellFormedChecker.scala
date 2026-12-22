@@ -31,6 +31,7 @@ import com.sun.fortress.scala_src.typechecker.Formula._
 import com.sun.fortress.scala_src.types.TypeAnalyzer
 import com.sun.fortress.scala_src.useful.Lists._
 import com.sun.fortress.scala_src.useful.Options._
+import com.sun.fortress.scala_src.useful.STypesUtil
 
 class TypeWellFormedChecker(compilation_unit: CompilationUnitIndex,
     globalEnv: GlobalEnvironment,
@@ -437,11 +438,11 @@ class TypeWellFormedChecker(compilation_unit: CompilationUnitIndex,
         if (numeral) args.foreach { case _: IntArg => ; case a => walk(a) }
         else walkStaticArgs(args, kindsAt(schemas, args.size))
         if (schemas.isEmpty) sizesReadAsValues(name, args)
-        // A constructor's reference, whose unambiguous name is its object's, is
-        // a use of the object's type, also where it is passed as a value.
+        // A constructor's reference is a use of its object's type, also where
+        // it is passed as a value.
         newOverloadings.foreach {
-          case SOverloading(_, id, _, Some(a@SArrowType(_, _, t@STraitType(_, obj, _, _), _, _, _)), _)
-            if id.getText == obj.getText && a.getInfo.getStaticParams.isEmpty => walk(t)
+          case o@SOverloading(_, _, _, Some(a: ArrowType), _)
+            if a.getInfo.getStaticParams.isEmpty && STypesUtil.isConstructor(o)(analyzer) => walk(a.getRange)
           case _ =>
         }
       case SFunctionalRef(_, args, _, _, _, _, _, _, _) =>
