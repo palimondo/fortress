@@ -2302,3 +2302,10 @@ From section 9 of `explorations/reviews/disk-caches-2026-12-22/REPORT.md` and of
 - `compiler.md`, "The `fortress` commands": a private caches folder for the commands of an early phase (R-757, R-1614), and what `link` does (F-449).
 - `compiler.md`, "Running": `link` in place of the library order and the compile.
 - `tests-running.md`, "One unit-test class, or one track": the classes that `-DtestPattern=CompilerJUTest` matches, and the threads. `build.xml`, target `testOnly`; `NightlyCompilerJUTest.java:33`; the checker report, section 5.
+
+After the cold read of `f39d15d50a`, `bb4d581dea` and `368856911d`, 2026-12-22, settled by the coordinator:
+
+- `build-and-caches.md`: a current entry defined; where and how to run `link`, and what still needs the library order; the sentence on the top type `Any` cut; the check of the five jars bound to the library order; the ways out for two programs of one name; which entries to delete after a kill.
+- `build-and-caches.md`, "The library order" and "After an edit of the library": `link` compiles again a library component whose source is newer than its entry. Read in `GraphRepository.java`, `addRootComponents` (`:892-900`), `addComponentGraph` and `isStale` (`:609-616`), and in F-449. No run shows it for a library component: `e12-link-builds-the-library.sh` edits an imported component of the program's own.
+- `build-and-caches.md`, "After an edit of the library": a numeral's old value kept after a coercion's body changed. R-1611.
+- `compiler.md`: `FORTRESS_CACHES` for the one command; when to use `link`. `tests-running.md`: `FORTRESS_THREADS=4` in the command, and the tracks run by their targets.

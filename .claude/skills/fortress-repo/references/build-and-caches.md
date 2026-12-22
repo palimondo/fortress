@@ -50,7 +50,7 @@ The Fortress code is the library, the tests and the programs: the `.fss` and `.f
 - Walk runs the phases on each component that a run needs. It needs no `fortress compile`.
 - `fortress compile` writes a component's jar. It is for the compiled path's components only: the compiler's library, compiled tests and compiled programs.
 - `fortress run` compiles no Fortress source.
-- A command reuses an entry if no source that the entry depends on is newer than the entry: its own source, and the `.fsi` files of the apis that it imports, at any depth. After `mv`, `cp -p` or an unpacked archive, `touch` the source: its old date hides the change, and the old program runs with no warning.
+- A command reuses an entry if no source that the entry depends on is newer than the entry: its own source, and the `.fsi` files of the apis that it imports, at any depth. Such an entry is current. Some library entries do not follow this rule ("After an edit of the library"). After `mv`, `cp -p` or an unpacked archive, `touch` the source: its old date hides the change, and the old program runs with no warning.
 
 An edit makes stale what was built from it:
 
@@ -74,18 +74,19 @@ With `FORTRESS_LIBRARY=one`, a run that names no private caches folder uses `def
 
 ## The library order
 
-To run a program of your own, `../bin/fortress link P.fss` replaces the library order and the compile of P. It compiles each component that P needs and that has no current entry, the library's too, and then P. It also compiles again an imported component that you edited, which `fortress compile P.fss` does not. Its limits:
+To run a program of your own, `../bin/fortress link P.fss`, from `ProjectFortress/`, replaces the library order and the compile of P. It compiles each component that P needs and that has no current entry, the library's too, and then P. An edited component has no current entry, so `link` compiles it again. `fortress compile P.fss` does not. With empty caches, run it in the background (`session.md`, "Long commands").
 
-- It compiles CompilerSystem only for a program that imports it. For compiled tests and a base build, run the library order.
-- Some of its library classes differ from the library order's (ledger R-1540). For class files that you compare, run the library order.
-- It is not tried with `FORTRESS_LIBRARY=one`.
+Do not use `link` with `FORTRESS_LIBRARY=one`: nobody has tried it. Run the library order instead of `link` for these:
 
-Run the library order only when the caches lack the library's jars, or hold stale ones:
+- compiled tests and a base build (`worktrees.md`), since `link` compiles CompilerSystem only for a program that imports it;
+- class files that you compare, since some of `link`'s library classes differ (ledger R-1540).
+
+They need the library order only when the caches lack the library's jars, or hold stale ones:
 
 - after a build that printed `Caches <tree>/default_repository/caches started again, empty`, and in a tree whose caches are empty;
-- after a library `.fsi` edit that the section "After an edit of the library" names.
+- after you edit the `.fsi` of AnyType, CompilerBuiltin, CompilerLibrary or CompilerAlgebra.
 
-The first compile, `LibraryBuiltin/AnyType`, holds the top type `Any`, which both libraries share. The other four are the compiler's own. All five take about 100 to 110 s after `ant compileAll`:
+The five commands take about 100 to 110 s after `ant compileAll`:
 
     cd ProjectFortress
     ../bin/fortress compile LibraryBuiltin/AnyType.fss            # 17 s
@@ -94,7 +95,7 @@ The first compile, `LibraryBuiltin/AnyType`, holds the top type `Any`, which bot
     ../bin/fortress compile ../Library/CompilerAlgebra.fss        # 2 s
     ../bin/fortress compile ../Library/CompilerSystem.fss         # 2 s
 
-Before the first compiled run, check that `default_repository/caches/bytecode_cache/` holds five jars: `fortress.AnyType.jar`, `fortress.CompilerBuiltin.jar`, `fortress.CompilerLibrary.jar`, `fortress.CompilerAlgebra.jar` and `CompilerSystem.jar`, which has no prefix. Sometimes all five compiles exit 0 and a jar is missing. The cause is not known.
+After the library order, check that `default_repository/caches/bytecode_cache/` holds five jars: `fortress.AnyType.jar`, `fortress.CompilerBuiltin.jar`, `fortress.CompilerLibrary.jar`, `fortress.CompilerAlgebra.jar` and `CompilerSystem.jar`, which has no prefix. Sometimes all five compiles exit 0 and a jar is missing. The cause is not known.
 
 - If a jar is missing, run the five commands again. Once, this made the jars.
 - If a jar is still missing, report it as a defect. Quote the commands, their exit codes and the folder's listing.
@@ -104,7 +105,7 @@ Before the first compiled run, check that `default_repository/caches/bytecode_ca
 
 - `fortress.source.path` searches `.` (the current directory) first, then `ProjectFortress/LibraryBuiltin`, `Library/` and `ProjectFortress/test_library`. The first `Foo.fsi` or `Foo.fss` that it finds wins. So a file in the directory that you run from hides the library's file of the same name.
 - A component's file name without `.fss` must be the component's name.
-- A jar is named by its component alone. If two programs in two folders have one name, give each a private caches folder, or `fortress run` can run the other one (ledger R-1612).
+- A jar is named by its component alone. If two programs in two folders have one name, `fortress run` can run the wrong one (ledger R-1612). Give them different names, or set `FORTRESS_CACHES` to a separate folder for each and `link` it there.
 - If both libraries use one api name, one of them breaks. For this reason, the compiler's apis have the `Compiler` prefix.
 - The top-level `CompilerLibrary/` holds `.fsi`-only stubs, not `Library/CompilerLibrary.fss`. `lib/` holds Fortress sources, not jars.
 - If paths behave wrongly, read `repository/ProjectProperties.java`. It resolves `FORTRESS_HOME`, `BASEDIR` and the cache paths.
@@ -118,17 +119,17 @@ Run `ant compileAll` from the tree's root. It is the only build: `ProjectFortres
 - It decides by a stamp whether it deletes the caches. `ProjectFortress/build/implementation.stamp` is a hash of the built implementation, and each caches folder holds the stamp of the build that filled it. At its end, the build keeps `default_repository/caches` and `default_repository/caches-one`, each if its stamp equals the new one, and empties it if not. It does not touch a private caches folder. It prints `Caches <folder> kept` or `Caches <folder> started again, empty`. The comment "The caches and the implementation" in `build.xml` gives the rule.
 - `ant cleanCache` deletes both folders, whatever their stamp.
 - With nothing changed, it takes about 4 s. After an edit, it takes about 25 to 60 s on an idle machine, scalac about 19 s of it, and about 50 to 80 s on a new or cleaned tree. While other agents build, it takes up to about 140 s.
-- After a build that started the caches again, yours or a test target's, `link` your program, or run the library order ("The library order"). A compiled run after a Java or Scala edit thus waits about 2 to 3 minutes.
+- After a build that started the caches again, yours or a test target's, `link` your program, or run the library order ("The library order"). After a Java or Scala edit, allow 2 to 3 minutes before a compiled run.
 - If it fails, fix the error and run the same command again. Clear nothing by hand.
 
 ## After an edit of the library
 
-The compiled path sees an edit of its library only when you compile the edited component itself. Compiling your own program never recompiles the library under it.
+The compiled path sees a library edit only when the edited component is compiled again. `fortress compile P.fss` never does that for the library under P. `fortress link P.fss` does.
 
-- If you edited the `.fss` of one of the five library components, and not its `.fsi`: run `fortress compile` on that component only. Programs need no recompile.
+- If you edited the `.fss` of one of the five library components, and not its `.fsi`: run `fortress compile` on that component only. Programs need no recompile, unless you edited the body of a coercion from a numeral. A program then keeps its numerals' old values until you `touch` and compile it (ledger R-1611).
 - If you edited the `.fsi` of AnyType, CompilerBuiltin, CompilerLibrary or CompilerAlgebra: `touch` the `.fsi` of the other three, then run the whole library order. Every api depends on these four. The entry of one of them stays as it was when an api that it imports changes (ledger R-1615).
 - If you edited `CompilerSystem.fsi`: compile CompilerSystem only.
-- If you edited `Stream.fsi`, `FlatString.fsi` or `String.fsi` of `Library/`: `touch Library/FortressLibrary.fsi`, which imports them, for the same reason.
+- If you edited `Stream.fsi`, `FlatString.fsi` or `String.fsi` of `Library/`: run `touch Library/FortressLibrary.fsi` from the tree's root. `FortressLibrary` imports these three, and its entry also stays as it was when one of them changes.
 - If you edited any other file of `Library/` or `ProjectFortress/LibraryBuiltin/`: it is walk's library. Do nothing: walk reads it again, and compiled programs do not link it yet.
 
 ## Symptoms of a skipped step
@@ -147,6 +148,6 @@ Two messages look like a skipped step, but usually show a defect:
 
 More facts help you read a run:
 
-- 'bug! Error reading node type ...' after a killed run means that the kill left a half-written entry. Delete the entries with the date of the kill, not the folder (ledger R-1616).
+- 'bug! Error reading node type ...' after a killed run means that the kill left a half-written entry. In that run's caches folder, delete only the entries last written within a minute of the kill (ledger R-1616).
 - If you delete a component's jar, a `fortress compile` or `link` of its unchanged source writes nothing and exits 0. The compile compares the dates of the sources and of the component's entry in `analyzed_cache/`, never the jar. For a program P, `fortress run P` then stops with 'Could not load P' and 'Resource not found : P.class'. To write the jar again, delete the component's entry in `analyzed_cache/` too, and compile.
 - A library compile that failed wrote nothing, or only its jar. Programs link the old jar with no warning until you fix the error and compile that component again.
