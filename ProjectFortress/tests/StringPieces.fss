@@ -53,6 +53,7 @@ firstIndex(): () = do
     assert(rope.depth > 0, "the concatenation is a rope")
     assert(rope.indexOf('c').get, 80, "indexOf on a rope answers the first index")
     assert(rope.indexOf('x').isEmpty, "indexOf of an absent character is Nothing")
+    assert((rope || char(128512)).indexOf(char(128512)).get, 161, "indexOf on a rope answers the first index of a character past U+FFFF, as on its flat form")
 end
 
 run() = do

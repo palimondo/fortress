@@ -4939,10 +4939,7 @@ trait String extends { StandardTotalOrder[\String\], ZeroIndexed[\Char\], Delega
       else Nothing[\ZZ32\] end
 
     (** A string's indexOf answers the first index at which c can be found. **)
-    indexOf(c: Char): Maybe[\ZZ32\] =
-      if c IN self then
-        Just[\ZZ32\](BIG MIN[\ZZ32\][i <- self.indices, self[i]=c] i)
-      else Nothing[\ZZ32\] end
+    indexOf(c: Char): Maybe[\ZZ32\] = self.asFlatString.indexOf(c)
 
     (** The operator %||% with at least one String argument converts
         to String and concatenates **)
