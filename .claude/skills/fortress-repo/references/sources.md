@@ -2368,3 +2368,17 @@ After the cold read of `911bb66c50` and `888bf85109` (`explorations/compile-ladd
 - `tests-writing.md`: the two sentences on names joined.
 - `revival-changes.md`, "Silent defects" of dispatch: the run that analyses a component, and the library's entries in the cache. F-269; R-342; R-918.
 - `revival-changes.md`, "Numbers": "another argument or operand" for "a value beside it"; `f(n, 7)` told as what the rule asks; `h` for the second function; `n SEQV 7` stated as what both paths do, under the calls that the first rule does not reach. P-46; R-1628; the probe in `orientation/preserve.md`.
+
+## Points of 22 December after climb batch 42d, 2026-12-22
+
+From the coordinator's brief of 2026-12-22. The wording and the cuts were settled by the skill writer.
+
+- `revival-changes.md`, "Numbers", the numeral's rule: the three cases and the three clauses, in the words that the curator signed off on 2026-12-22. P-173, "A numeral has no type of its own. It gets one from where it stands."
+- `revival-changes.md`, "Numbers", the cases where a numeral does not take the value's type, and `n SEQV 7`: P-173. That both paths take the default at `n SEQV 7`: the probe in `orientation/preserve.md`, as before.
+- `revival-changes.md`, "Numbers", the two defects beside the rule: R-1628; R-1017.
+- `revival-changes.md`, "Numbers", the numeral types told as what gives a coercion the exact value, the places that fix no type, and the numerals in an ambiguous call, brought in line with the rule: P-173; P-174; P-46, "A conversion only makes a call possible".
+- `SKILL.md`, "Numbers are siblings, not a tower": the numeral's rule in short, and the sentence on conversions kept for values. P-173; P-46.
+- `revival-changes.md`, "Each number type declares its own `=`": P-165, "`asFloat` and the `=` built on it leave `trait Number`"; P-209. The defect: R-1661. The 82 declarations were counted in `Library/FortressLibrary.fsi` (45) and `ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi` (37).
+- `exploring.md`, "The procedure", step 4: the team's last collections. `ProjectFortress/BirdyLib/`; its last commit `5a68404fdf`, 2012-07-19; R-1649.
+- `tests-writing.md`, "Names, comments, citations": a new case in a program that the checker refuses at an older line. R-1293; R-1653; `explorations/compile-ladder/gate/suite-compiled.tsv`.
+- Cut as restatements, to hold the skill's length: in `revival-changes.md`, "Numbers", the examples `u: NN32 = 5`, `q: QQ = 0.1` as `1/10`, `n = 3000000000`, `u = 0` and `10^(-9)`, the definition of a more specific declaration, the variable operand of an arithmetic test and the getter `asRR64`; in `exploring.md`, the opening sentence and the step on a probe's files; in `tests-writing.md`, the sentence on a goal that no program can observe; in `interpreter.md` and `library.md`, walk's refusal of a numeral out of range; in `library.md`, when the compiled path computes a numeral coercion, which `compiler.md` gives.

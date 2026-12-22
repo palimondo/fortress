@@ -30,13 +30,13 @@ A generic function passed as a value takes its instance from the arrow type that
 - For `appT[\T\](f: T -> T, x: T)`, `appT(half, v)` is refused, 'Unification error': `v` fixes `T` by its run-time type. Write the static argument, as `appT(half[\3\], v)` (ledger R-1018).
 - A generic function declared inside a block stops at its declaration, whether it is passed or not: 'Missing type T' (ledger R-1020). Declare it at the top level.
 
-Walk chooses a coercion by the value at run time. The specification and the compiled path choose it statically. Walk has no static types, so it cannot choose statically. The expected-failure tests `ProjectFortress/tests/XXXCoercionStaticRungC.fss` and `XXXCoercionStaticNarrowRungC.fss` record the difference.
+Walk has no static types, so it chooses a coercion by the value at run time. The specification and the compiled path choose it statically. The expected-failure tests `ProjectFortress/tests/XXXCoercionStaticRungC.fss` and `XXXCoercionStaticNarrowRungC.fss` record the difference.
 
 Walk, like the checker, takes only a `Boolean` as an `if` condition. On any other value, walk stops when the `if` runs: 'If clause did not return boolean'. To test a `Maybe` value `m`, write `if r <- m then ... else ... end`. The `then` branch runs with `r` bound to the value in a `Just`, and the `else` branch runs for `Nothing`. Or test `m.holds`, which is `true` for a `Just`.
 
 A `tryatomic` expression acts as `atomic`, except that it can throw `TryAtomicFailure` and discard the effects of its body (`Specification/basic/expressions/atomic.tex:45-48`). The library's `abort()` aborts the current transaction. Walk runs a `tryatomic` inside an `atomic` block as a nested transaction (`Evaluator.forTryAtomicExpr`). A conflict in its body, or `abort()`, throws `TryAtomicFailure` for that `tryatomic` alone. An exception out of it discards its writes. To count the attempts of such a `tryatomic` in a test, add its successes to its `TryAtomicFailure`s, as `tests/nestedTransactions3.fss` does.
 
-Walk refuses a numeral outside its place's range when the place runs. The message depends on the place: 'Type mismatch binding' at a top-level binding, 'got arg' at a parameter.
+Walk's message for a numeral outside its place's range depends on the place: 'Type mismatch binding' at a top-level binding, 'got arg' at a parameter.
 
 Walk departs from the rules of `revival-changes.md`, "Numbers", in these ways, until each fix lands. A test of one of these cases asserts the rules' answer, as an `XXX` test (`tests-writing.md`), unless the case says otherwise.
 

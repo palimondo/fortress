@@ -99,15 +99,14 @@ If your brief does not let you edit the original tree, say in your report which 
 
 ## The order: the test, its failure, the fix, the pass
 
-This order holds where your change makes true something that a Fortress program can observe and that does not hold on the base. That is your change's goal: the defect fixed or the behaviour added. Where the goal already holds on the base, write no new test: say in your report what shows that it still holds. Where no Fortress program can observe the goal, write no test: say in your report what shows the goal met.
-
+This order holds where your change makes true something that a Fortress program can observe and that does not hold on the base. That is your change's goal: the defect fixed or the behaviour added. Where the goal already holds on the base, write no new test: say in your report what shows that it still holds.
 1. Write the test, with a plain name. Write the essence of the defect as a clean, minimal program, not the shape in which a probe met it.
 2. Run the test's program through the harness before you run it any other way. If your tree already holds the fix, first run the test on the old code instead, as `worktrees.md`, "Running the old code", says. In that Bash call, echo a line that starts `Expected failure:` before the command. In that line, say how the harness should report the failure, or, for a walk run on the old code, what the run should print and its exit code. Then see the test fail that way on the base's code (`harness-one.sh` or `junit.sh`, `tests-running.md`). Do this in a run that ends before you first build or compile your edit. Under walk, do it before you edit a library source that the test reads. If the test passes, or fails another way, find out why and correct it before you make the fix. Then echo the expected failure again in the Bash call that runs the test again. If the run meets a second defect, record it as "How a defect is recorded" says.
 3. Make the fix. See the test pass in your last run after your last change of code.
 
 The test needs no commit of its own. A test that comes with no fix has no failing run: see it pass through the harness.
 
-In your report, quote each `Expected failure:` line as the call echoed it, two to five lines of each failing run, and the passing line, each run with its command. Give the cause of each run that failed another way. When you edit the original tree, put each check that a Fortress program can make into a gated test, never into a one-off script. A check that no Fortress program can make, and a task that only measures, may use a script. Give its command and output in your report. Assert a value with `assert` in an interpreter test. In a compiled test, assert it with `assert` (above), or print it and check it with a `run_out_equals` key.
+In your report, quote each `Expected failure:` line as the call echoed it, two to five lines of each failing run, and the passing line, each run with its command. Give the cause of each run that failed another way. When you edit the original tree, put each check that a Fortress program can make into a gated test, never into a one-off script. A check that no Fortress program can make, and a task that only measures, may use a script. Give its command and output in your report. Assert a value with `assert` (above). A compiled test can instead print it and check it with a `run_out_equals` key.
 
 An edit of prose in `Specification/` or `Documentation/` has no test. Check it as `specification.md`, "Changing the text: the revision form", says.
 
@@ -145,7 +144,7 @@ A run-time pair keeps its three files, renamed without `XXX`. For example, `comp
 ## Names, comments, citations
 
 - Name a test by its topic. Give it one comment line that says what it checks, with no pointer to a record.
-- Assert each case in one test only. Add a new case to the test that already asserts cases of its kind: `git grep` for the case's name or value finds it. A case that fails today goes in an `XXX` test, since it would turn a plain test red.
+- Assert each case in one test only. Add a new case to the test that already asserts cases of its kind: `git grep` for the case's name or value finds it. A case that fails today goes in an `XXX` test. A program of `ProjectFortress/tests/` takes the case even if the checker refuses the program at an older line. The gate then runs it only under walk. If step 7's list, `explorations/compile-ladder/gate/suite-compiled.tsv` (`gate.md`), lacks the program, name in your report each operation that no gated compiled test holds.
 - Write an assertion's message as one short line that says what was checked. Put a reason that several assertions share in one comment line above them.
 - In a test, cite the specification by file and section or entry, never by line: `opr-overview.tex, subsection "GCD, LCM, and CHOOSE Operators"`. In the library chapters, name the entry too: `basic-integers.tex, section "Integers", opr CHOOSE`.
 - If your change breaks a line of a test that the team wrote, respell the line and keep the value that it checks. Keep every assertion. List each line's before and after in your report.
