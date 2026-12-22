@@ -2324,3 +2324,16 @@ The curator's words of 2026-12-22, about 13:50 UTC, at the coordinator's task: "
 - `tests-running.md`, "Outside the gate": in a climb batch, the demo driver only for the agent that merges the rungs or edits the merged tree, by the curator's words above. The record of each batch from 21b to 42c holds the driver's last line on the merged tree. Climb batch 39d's gather found `tennisRanking` stopped and respelled it (`358f9dbc87`). In climb batch 42d, eight of the eleven workers ran the driver in their own trees, and the last skeptic ran it for 32 minutes, 27 of them after every other rung was checked.
 - `tests-running.md`, "In a climb batch": the bullets on a brief that still asks for a suite and on a suite that a worker did not run are cut, since the batch script's prompts no longer ask for one.
 - `tests-running.md`, "Outside the gate": the driver is a script in place of a text to copy out of its report, runs two demos at a time and takes single demos by name, at the coordinator's task of 2026-12-22. Climb batch 42d's gather ran the 52 one at a time for 32 minutes, 13 of them with nothing else to do. Memory, by the runs on file: in climb batch 42d two trees ran the 52 at once three times, each JVM with the set-up's 4 GB heap (C6 and W4 from 05:05 to 05:15 UTC on 2026-12-21, G3 and A3 from 07:21 to 07:39, V and N from 09:16 to 09:42), and no demo was killed.
+
+## Climb batch 42d's update of `revival-changes.md`, 2026-12-22
+
+The orientation workflow's text after the landing at `386ad87512`, installed as its judge passed it (`explorations/compile-ladder/climb-batch-42d/orientation/`, `judgement.md` and `sources-mapping.md`):
+
+- The opening: "unless the passage calls it a defect". `cold-read.md` 2.3.
+- "Dispatch and overloading", "The Meet Rule": "counts as an overload too" for "is such an overload". `cold-read.md` 2.15.
+- "Dispatch and overloading", "Silent defects": walk refuses two operators that break the Meet Rule or the Return Type Rule only on the run that analyses them. F-269; R-342; `OverloadedFunction.java:516-520`, the two fixities compared by identity; the runs in `admission.md`, "Inputs", for the two rules named.
+- "Numbers", the default: "unless a value beside it at a call gives it a type". P-173; P-46.
+- "Numbers", the fold: the default of a folded constant, for every result. `IntegerLiteralFoldingVisitor.java:191-195`, `:227-249`, `:312-318`; `NumeralFoldJUTest.java:160`; P-173; the judge's probe, the same types under walk and compiled on the one library (`judgement.md`, "Inputs"). "At a built-in number type": P-174.
+- "Numbers", "Arguments convert by declared coercions": a numeral at the type of a value beside it, and why `1.0 s` is `RR64`'s product. P-46; F-366.
+- "Numbers", "Beside a value of a known type", a new paragraph: the rule, its condition, `Any` and `Number`, and `f(n, 7)`: P-46. The silent defect: R-1628, F-599, F-366; that the rule gives `true`: P-173. The case that the rule does not settle, `n SEQV 7`: P-46; its answer on both paths: the probe in `preserve.md`. The judge's words for this case replace the workflow's two bullets. The second bullet, on values of two different types, is not installed.
+- "Numbers", "Elsewhere at a call", the old paragraph with P-46's scope and `g(n, 5)`: P-46; `only(n, 7)` in `preserve.md`. What the rule gives for `g(5)`: P-46; R-1017.
