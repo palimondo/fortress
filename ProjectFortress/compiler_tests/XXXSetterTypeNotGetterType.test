@@ -1,0 +1,4 @@
+# A setter whose parameter type is not the return type of the getter of its name is refused, one error for each type.
+tests=SetterTypeNotGetterType
+typecheck
+typecheck_err_matches=(?s)(.*The parameter type of a setter must be){4}.*File SetterTypeNotGetterType\\.fss has 4 errors\\..*

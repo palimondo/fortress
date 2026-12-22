@@ -357,9 +357,9 @@ object IndexBuilder {
           val paramName = p.getName
           fields.put(paramName, new JavaParamVariable(p))
           if (NU.declaresGetter(p))
-              getters.put(paramName, new JavaFieldGetterMethod(p, ast))
+              getters.putIfAbsent(paramName, new JavaFieldGetterMethod(p, ast))
           if (NU.declaresSetter(p))
-              setters.put(paramName, new JavaFieldSetterMethod(p, ast))
+              setters.putIfAbsent(paramName, new JavaFieldSetterMethod(p, ast))
         }
         val c = new JavaConstructor(name, NU.getStaticParams(ast),
                                     NU.getParams(ast), NU.getThrowsClause(ast),
@@ -386,7 +386,8 @@ object IndexBuilder {
 
   /**
    * Create and add to the given maps implicit getters and setters for a trait's
-   * abstract fields.
+   * abstract fields, each where no explicit one of its name, added before, stands in
+   * its place (traits.tex, "Abstract Field Declarations").
    */
   private def buildTraitFields(ast: VarDecl, traitDecl: TraitObjectDecl,
                                getters: JavaMap[Id, JavaFieldGetterMethod],
@@ -394,14 +395,14 @@ object IndexBuilder {
     for (b <- ast.getLhs) {
       val name = b.getName
       if (NU.declaresGetter(b))
-        getters.put(name, new JavaFieldGetterMethod(b, traitDecl))
+        getters.putIfAbsent(name, new JavaFieldGetterMethod(b, traitDecl))
       if (NU.declaresSetter(b))
-        setters.put(name, new JavaFieldSetterMethod(b, traitDecl))
+        setters.putIfAbsent(name, new JavaFieldSetterMethod(b, traitDecl))
     }
 
   /**
    * Create field variables and add them to the given map; also create implicit
-   * getters and setters.
+   * getters and setters, as buildTraitFields does.
    */
   private def buildFields(ast: VarDecl, traitDecl: TraitObjectDecl,
                           fields: JavaMap[Id, Variable],
@@ -411,9 +412,9 @@ object IndexBuilder {
       val name = b.getName
       fields.put(name, new JavaDeclaredVariable(b, ast))
       if (NU.declaresGetter(b))
-        getters.put(name, new JavaFieldGetterMethod(b, traitDecl))
+        getters.putIfAbsent(name, new JavaFieldGetterMethod(b, traitDecl))
       if (NU.declaresSetter(b))
-        setters.put(name, new JavaFieldSetterMethod(b, traitDecl))
+        setters.putIfAbsent(name, new JavaFieldSetterMethod(b, traitDecl))
     }
 
   /**
