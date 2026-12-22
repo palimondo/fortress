@@ -4928,16 +4928,10 @@ trait String extends { StandardTotalOrder[\String\], ZeroIndexed[\Char\], Delega
       else "" end
 
     backto(c: Char): String =
-      if c IN self then
-        n = BIG MAX[\ZZ32\][i <- self.indices, self[i]=c] i
-        self[ (n+1): ]
-      else self end
+      if n <- self.lastIndexOf(c) then self[ (n+1): ] else self end
 
     before(c: Char): String =
-      if c IN self then
-        n = BIG MAX[\ZZ32\][i <- self.indices, self[i]=c] i
-        self[ 0#n ]
-      else "" end
+      if n <- self.lastIndexOf(c) then self[ 0#n ] else "" end
 
     lastIndexOf(c: Char): Maybe[\ZZ32\] =
       if c IN self then
