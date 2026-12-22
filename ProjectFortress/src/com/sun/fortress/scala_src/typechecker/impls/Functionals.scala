@@ -278,12 +278,14 @@ trait Functionals { self: STypeChecker with Common =>
   /**
    * Why a reference to the overloading at these static arguments is refused,
    * where a size condition of its declaration is not met at them, as at a
-   * call (unmetCondition). None also for a functional method of a generic
-   * type, whose lifted static parameters its call fixes.
+   * call (unmetCondition). None also for a constructor, whose reference uses
+   * its object's type (TypeWellFormedChecker), and for a functional method of
+   * a generic type, whose lifted static parameters its call fixes.
    */
   def unmetAtReference(o: Overloading, sargs: List[StaticArg]): Option[OverloadingError] =
-    toOption(o.getSchema).filter(!getStaticParams(_).exists(_.isLifted)).flatMap(arrow =>
-      unmetCondition(arrow, arrow, Nil, sargs, isConstructor(o)).map(UnmetConditionError(arrow, sargs, _)))
+    if (isConstructor(o)) None
+    else toOption(o.getSchema).filter(!getStaticParams(_).exists(_.isLifted)).flatMap(arrow =>
+      unmetCondition(arrow, arrow, Nil, sargs).map(UnmetConditionError(arrow, sargs, _)))
 
   private def signalUnmetReference(fn: FunctionalRef, unmet: OverloadingError) =
     signal(fn, "Could not check reference to function %s\n    - %s".format(fn.getOriginalName, unmet))
@@ -2494,8 +2496,7 @@ trait Functionals { self: STypeChecker with Common =>
           // from the written args first, so that an arg named as one of them
           // stays the caller's. A function's or a method's arrow keeps its
           // size conditions, which each call decides; a constructor's are
-          // decided at this reference, and an open one where the instance is
-          // made (unmetAtReference).
+          // decided where its object's type is used (TypeWellFormedChecker).
           staticInstantiation(sargs, renameStaticParamsApart(ty, sargs, _.isLifted),
                               checkBounds = true, keepConditions = !isConstructor(o)).map { t =>
             SOverloading(info, name, origName, Some(t.asInstanceOf[ArrowType]), schema)
