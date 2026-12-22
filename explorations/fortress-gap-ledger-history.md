@@ -23891,3 +23891,15 @@ rewritten
 rewritten
 
 | 1649 | the library's `Map` compares its keys by `CMP` and `<` though `Key` is unbounded: the compiled checker refuses `Library/Map.fss`, and under walk a `Map[\Any, ZZ32\]` holding the key `"a"` stops at `member(("b", 7))`, 'Failed to find any matching overload' at `Map.fss:53` | NEGATIVE-VERIFIED | library bug (library) | `basic/overloading.tex`, "Applicability to Named Functional Calls" | none | climb batch 42d rung W4 | siblings: 1578, 1448, 1660. The api's refused `member` pair masked the component's errors: on a copy, `FORTRESS_LIBRARY=one fortress typecheck Map.fss` gives 'Missing parameter type for kv1' (`Map.fss:151`, R-405's form), and with `lt` typed 14 errors, 'Could not check call to operator CMP ... not applicable to an argument of type (Key, Key)' (`:53`, `:336`, `:343`, `:350`, `:357`, `:386`), `<` (`:152`), `fromCovariantCollection` (`:185`), 'No such method ... ivgen' (`:281-282`). The repair, a bound on `Key` or another order, is a design. |
+
+### Row 1635
+
+note added
+
+| 1635 | compiled, a call whose chosen declaration is plain never runs another component's more specific generic declaration: `gb(s)` at `s: Any = "s"`, with the caller's own `gb(x: Any)` and an api's `gb[\X extends Object\](x: X)`, runs the plain body | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/overloading.tex`, "Overloading Resolution" | explorations/compile-ladder/rung-compiled-generic-call-reaches-plain/probes/skeptic/GenBelowPlain.fss | climb batch 42d rung C6 | siblings: R-1306, R-538. The mirror of R-1306. Compile `GenBelowA.fss` first, from `probes/skeptic/`. Walk prints 'generic plain', both libraries 'plain plain', on the base e95e207f4e and after C6. The checker adds to a call's set no declaration whose static parameters the call does not fix (`STypesUtil.reachedOverloadings`, `scala_src/useful/STypesUtil.scala`); an arm for one would run at the value's type, R-538's reading. With both declarations in one component the dispatch reaches the generic one. |
+
+### Row 1611
+
+note added
+
+| 1611 | a compiled program keeps the constant that its numeral was folded to when the library component whose coercion body gave it changes and is compiled again: `fortress compile` of the program writes nothing, and it runs with the old value beside a new program with the new one | NEGATIVE-VERIFIED | implementation gap (codegen) | silent | `explorations/reviews/disk-caches-2026-12-22/scripts/e10-coercion-body.sh` | probe disk-caches-2026-12-22 | siblings: 1576. At e95e207f4e, over a copy of the prelude: `x: RR64 = 7` in `Seven`, then `RR64`'s coercion edited to divide by the radix and `CompilerBuiltin` compiled: `Seven`, compiled again, prints 7.0, and `Later`, the same text, 0.7. `NumeralCoercionFold.cached` (`compiler/codegen/NumeralCoercionFold.java:108-124`) tells the repository nothing, and a component's staleness follows apis alone (`repository/GraphRepository.java:576-640`). Any fact read from another component's tree has the same fault. |

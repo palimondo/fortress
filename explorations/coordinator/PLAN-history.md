@@ -5885,3 +5885,29 @@ The items for him that climb batch 42d, run 4 of `coordinator/CLIMB-BATCH-42.md`
 ### From "Climb batch 42's content", the line of the checker's growth with the library: its end, now a line of its own
 
 Beside it, two rungs on a numeral beside a typed value, from the review made at the curator's ask, `reviews/numerals-beside-typed-values-2026-12-22.md`, section 5.2, in this order. First the rule, which is the curator's and decided (P-46): the numeral takes the value's type, in the checker and in walk (R-1628), with the specification's text and the other texts that review-queue item 712 lists; it waits for no answer, takes the defaults of item 713 unless the curator says otherwise, and comes before the switch-over. Then, only with the curator's yes to item 712, the library's 82 declarations of `=` between two number types struck and the catch-all `=` made generic, which waits for the first and for R-1444's repair. The second takes the declarations of `=` from 117 to 35; before the last eight came, it took the checker's work over the library from 603 to 337 million nodes as the code is, and its gain after the four patches is not measured. It serves a program's own number types too, as the review of the special cases for the library's types asks (the line of the technical debt above), so the three are planned together.
+
+## Changed on 2026-12-22 at the results of two probes (the disk caches' step S2, and a compiled call that reaches another component's functional method)
+
+Each text as it stood in PLAN, under its line; the work stays in PLAN, in the new words.
+
+### The code generator's line of phase 4
+
+- R-1307, R-1308 and R-1310, a compiled call that does not reach another component's more specific declaration where that one is a functional method, varargs or of another number of parameters, as one mechanism with R-1141's fix
+- R-537's next obstacle, the name of a set of two or more generic members, whose comma the class loader cuts at, `compiler_tests/XXXOverloadTwoGenericBare`, by the compact names' one encoder and decoder or by the middle-dot name that C6 gave a set of one generic member, widened (C6.worker.1, C6.skeptic.3, settled by the C6 mechanism probe, `compile-ladder/plan-42/probes/c6-mechanism/REPORT.md`, section 3.3, step 2, and fork X37);
+- and R-1635, a compiled call whose chosen declaration is plain never running another component's more specific generic one, whose cause is `STypesUtil.reachedOverloadings` with an arm for such a declaration to add, beside R-538, test first from its probe `explorations/compile-ladder/rung-compiled-generic-call-reaches-plain/probes/skeptic/GenBelowPlain.fss` (C6.skeptic.1, settled by `Specification/basic/overloading.tex:319-323` and P-181). Climb batch 42d's merged-diff review adds (`compile-ladder/climb-batch-42d/RECORD.md`, "The merged-diff review's corrections"), a test owed, not a question, for climb batch 43's code-generator rung beside R-1635: review-routed.1, a program run first, then a row and its test if it dies, of a caller's set in which one member alone has its number of parameters, that member an api's plain declaration which its component meets by a generic one alone, called from another component: the method that `CodeGen.forwardToMember` writes there (`ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:10480-10501`) asks `apiDeclarationAbove` alone, so by reading it calls a method that the component does not have, where the set's arm asks `genericCoverAbove` too since rung C6's skeptic's fix (settled by P-182).
+
+### "Climb batch 42's content", the line of the compiled path's technical debt
+
+- Three of its rungs need a short probe before a batch can hold them (P-205; its section 2): rung 10, from which tree a component's summary is made; rung 15, the code generator's visitor that says what an expression leaves on the stack, tried on `if`, `typecase` and a call; rung 18, the compact names' code table and back-references. The first of them runs since 2026-12-22 (`perf-probes/component-summary/`), since the disk caches' step S2 needs it too; the other two serve the representation program and wait for its planning.
+
+### "Climb batch 42's content", the line of the disk caches
+
+- S2, a compile split into a check and a generate step, with a file of facts that each component publishes and only the repository hands out, 2 rungs, after S1 and a short probe of the facts' form;
+
+### The line of the algebraic layer's design
+
+- it places `HasIdentity` and the empty sum's identity (R-436)
+
+### The line on `where` clauses
+
+- and the text's `HasIdentity`, until which an empty `SUM` or `PROD` over another algebra fails under walk (P-78; R-436).
