@@ -828,8 +828,7 @@ public class Constructor extends NonPrimitive {
      * walk cannot read the declarations of t's supertraits there, at Any.
      */
     public static void checkGenericObjectDottedMethods(FTypeObject t) {
-        List<MethodClosure> own = new ArrayList<MethodClosure>();
-        Map<String, Integer> count = new HashMap<String, Integer>();
+        Map<String, List<MethodClosure>> byName = new LinkedHashMap<String, List<MethodClosure>>();
         Set<String> unread = new HashSet<String>();
         for (Decl d : t.getASTmembers()) {
             if (!(d instanceof FnDecl) || !NodeUtil.getStaticParams((FnDecl) d).isEmpty()) continue;
@@ -843,38 +842,32 @@ public class Constructor extends NonPrimitive {
                 unread.add(NodeUtil.nameString(NodeUtil.getName((FnDecl) d)));
                 continue;
             }
-            own.add(m);
-            Integer c = count.get(m.asMethodName());
-            count.put(m.asMethodName(), c == null ? 1 : c + 1);
-        }
-        boolean overloaded = false;
-        for (Map.Entry<String, Integer> ent : count.entrySet()) {
-            overloaded |= ent.getValue() > 1 && !unread.contains(ent.getKey());
-        }
-        if (!overloaded) return;
-        List<MethodClosure> inheritable = new ArrayList<MethodClosure>();
-        try {
-            Map<FType, List<MethodClosure>> provided = new IdentityHashMap<FType, List<MethodClosure>>();
-            for (FType s : t.getExtends()) {
-                inheritable.addAll(providedByTrait(s, provided, new HashSet<FType>(), false));
-            }
-        }
-        catch (FortressException ex) {
-            inheritable.clear();
-        }
-        Map<MethodClosure, MethodClosure> typed = typedFromImplemented(own, inheritable);
-        Map<String, List<MethodClosure>> byName = new LinkedHashMap<String, List<MethodClosure>>();
-        for (MethodClosure m : own) {
-            MethodClosure k = typed.get(m);
-            if (k != null) m = k;
             List<MethodClosure> l = byName.get(m.asMethodName());
             if (l == null) byName.put(m.asMethodName(), l = new ArrayList<MethodClosure>());
             l.add(m);
         }
+        List<MethodClosure> inheritable = null; // read where some name has two methods
         for (Map.Entry<String, List<MethodClosure>> ent : byName.entrySet()) {
-            if (ent.getValue().size() > 1 && !unread.contains(ent.getKey())) {
-                OverloadedFunction.refuseOverInstances(ent.getValue(), t.getWithin());
+            List<MethodClosure> own = ent.getValue();
+            if (own.size() < 2 || unread.contains(ent.getKey())) continue;
+            if (inheritable == null) {
+                inheritable = new ArrayList<MethodClosure>();
+                try {
+                    Map<FType, List<MethodClosure>> provided = new IdentityHashMap<FType, List<MethodClosure>>();
+                    for (FType s : t.getExtends()) {
+                        inheritable.addAll(providedByTrait(s, provided, new HashSet<FType>(), false));
+                    }
+                }
+                catch (FortressException ex) {
+                    inheritable.clear();
+                }
             }
+            Map<MethodClosure, MethodClosure> typed = typedFromImplemented(own, inheritable);
+            for (int i = 0; i < own.size(); i++) {
+                MethodClosure k = typed.get(own.get(i));
+                if (k != null) own.set(i, k);
+            }
+            OverloadedFunction.refuseOverInstances(own, t.getWithin());
         }
     }
 
