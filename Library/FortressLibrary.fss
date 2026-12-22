@@ -387,6 +387,10 @@ end
 value object RR64 extends { Number, StandardPartialOrder[\RR64\], StandardMinMax[\RR64\],
                             AdditiveGroup[\RR64\], MultiplicativeRing[\RR64\] }
     coerce(x: ZZ32) = x.asRR64
+    coerce(x: ZZ8) = x.asRR64
+    coerce(x: ZZ16) = x.asRR64
+    coerce(x: NN8) = x.asRR64
+    coerce(x: NN16) = x.asRR64
     coerce(x: RR32) = x.asRR64
     coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) = numeralRR64(v, r, 0)
     coerce[\nat n, nat m, nat r, nat v\](x: RadixPointNumeral[\n, m, r, v\]) = numeralRR64(v, r, m)
@@ -430,6 +434,10 @@ value object RR64 extends { Number, StandardPartialOrder[\RR64\], StandardMinMax
     opr =/=(self, b:RR64):Boolean =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleDoubleArith.doubleNE")
     opr =(self, b:ZZ32):Boolean = do c: RR64 = b; (self = c) end
+    opr =(self, b:ZZ8):Boolean = do c: RR64 = b; (self = c) end
+    opr =(self, b:ZZ16):Boolean = do c: RR64 = b; (self = c) end
+    opr =(self, b:NN8):Boolean = do c: RR64 = b; (self = c) end
+    opr =(self, b:NN16):Boolean = do c: RR64 = b; (self = c) end
     opr =(self, b:RR32):Boolean = do c: RR64 = b; (self = c) end
     opr <(self, b:RR64):Boolean =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleDoubleArith.doubleLT")
@@ -577,6 +585,8 @@ value object RR64 extends { Number, StandardPartialOrder[\RR64\], StandardMinMax
             r
         end
       end
+    opr MINNUMMAX(self, b:RR64):(RR64,RR64) = (self MINNUM b, self MAX b)
+    opr MINMAXNUM(self, b:RR64):(RR64,RR64) = (self MIN b, self MAXNUM b)
     (** returns a value of type RR32 **)
     narrow(self): RR32 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleDoubleArith.doubleToFloat")
@@ -783,6 +793,8 @@ trait Integral[\I extends Integral[\I\]\] extends { StandardTotalOrder[\I\], Mul
     opr MAXNUM(self, other:I):I = self MAX other
     odd(self): Boolean = NOT (even self)
     even(self): Boolean = (self MOD (self.one + self.one)) = self.zero
+    floorAverage(self, other:I): I = (self BITAND other) + ((self BITXOR other) RSHIFT 1)
+    ceilingAverage(self, other:I): I = (self BITOR other) - ((self BITXOR other) RSHIFT 1)
     opr -(self):I
     opr DOTMINUS(self):I
     opr BOXMINUS(self):I
@@ -817,6 +829,7 @@ trait Integral[\I extends Integral[\I\]\] extends { StandardTotalOrder[\I\], Mul
     opr BITXOR(self,b:I):I
     opr LSHIFT(self,b:AnyIntegral):I
     opr RSHIFT(self,b:AnyIntegral):I
+    opr <<<(self,b:AnyIntegral):I
     opr BITNOT(self):I
     opr ^(self, b:AnyIntegral):I
     opr |\self/|: I = self
@@ -825,8 +838,9 @@ trait Integral[\I extends Integral[\I\]\] extends { StandardTotalOrder[\I\], Mul
 end
 
 (* A shift's count of any integer type as a ZZ32: a count beyond the ZZ32 range
-   saturates at 2^31-1 in magnitude, which each shift of a ZZ32 or a ZZ reads as
-   a count beyond the width of what it shifts. *)
+   saturates at 2^31-1 in magnitude, which each shift of a ZZ32 or a ZZ, and the
+   checked shift <<< of a ZZ64 or an NN64, reads as a count beyond the width of
+   what it shifts. *)
 private shiftCount32(b:AnyIntegral):ZZ32 =
     typecase b of
         c:ZZ32 => c
@@ -942,6 +956,8 @@ value object ZZ32 extends { AnyIntegral, Integral[\ZZ32\], Index }
         if other < self then (other, self) else (self, other) end
     opr MINNUM(self, other:ZZ32): ZZ32 = self MIN other
     opr MAXNUM(self, other:ZZ32): ZZ32 = self MAX other
+    floorAverage(self, other:ZZ32): ZZ32 = (self BITAND other) + ((self BITXOR other) <<< (-1))
+    ceilingAverage(self, other:ZZ32): ZZ32 = (self BITOR other) - ((self BITXOR other) <<< (-1))
 
     opr -(self):ZZ32 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intOverflowingNeg")
@@ -997,6 +1013,9 @@ value object ZZ32 extends { AnyIntegral, Integral[\ZZ32\], Index }
     opr RSHIFT(self,b:ZZ32):ZZ32 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intBitRightShift")
     opr RSHIFT(self,b:AnyIntegral):ZZ32 = self RSHIFT shiftCount32(b)
+    opr <<<(self,b:ZZ32):ZZ32 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intShift")
+    opr <<<(self,b:AnyIntegral):ZZ32 = self <<< shiftCount32(b)
     opr BITNOT(self):ZZ32 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intBitNot")
     opr ^(self, b:ZZ32):ZZ32 =
@@ -1080,6 +1099,8 @@ value object ZZ64 extends { AnyIntegral, Integral[\ZZ64\] }
         if other < self then (other, self) else (self, other) end
     opr MINNUM(self, other:ZZ64): ZZ64 = self MIN other
     opr MAXNUM(self, other:ZZ64): ZZ64 = self MAX other
+    floorAverage(self, other:ZZ64): ZZ64 = (self BITAND other) + ((self BITXOR other) <<< (-1))
+    ceilingAverage(self, other:ZZ64): ZZ64 = (self BITOR other) - ((self BITXOR other) <<< (-1))
 
     opr -(self):ZZ64 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleLongArith.longOverflowingNeg")
@@ -1135,6 +1156,9 @@ value object ZZ64 extends { AnyIntegral, Integral[\ZZ64\] }
     opr RSHIFT(self,b:ZZ64):ZZ64 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleLongArith.longBitRightShift")
     opr RSHIFT(self,b:AnyIntegral):ZZ64 = self RSHIFT shiftCount64(b)
+    opr <<<(self,b:ZZ32):ZZ64 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleLongArith.longShift")
+    opr <<<(self,b:AnyIntegral):ZZ64 = self <<< shiftCount32(b)
     opr BITNOT(self):ZZ64 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleLongArith.longBitNot")
     opr ^(self, b:ZZ32):ZZ64 =
@@ -1211,6 +1235,8 @@ value object NN64 extends { AnyIntegral, Integral[\NN64\] }
         if other < self then (other, self) else (self, other) end
     opr MINNUM(self, other:NN64): NN64 = self MIN other
     opr MAXNUM(self, other:NN64): NN64 = self MAX other
+    floorAverage(self, other:NN64): NN64 = (self BITAND other) + ((self BITXOR other) <<< (-1))
+    ceilingAverage(self, other:NN64): NN64 = (self BITOR other) - ((self BITXOR other) <<< (-1))
     opr -(self):NN64 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedLongArith.unsignedLongOverflowingNeg")
     opr DOTMINUS(self):NN64 =
@@ -1265,6 +1291,9 @@ value object NN64 extends { AnyIntegral, Integral[\NN64\] }
     opr RSHIFT(self,b:ZZ64):NN64 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedLongArith.unsignedLongBitRightShift")
     opr RSHIFT(self,b:AnyIntegral):NN64 = self RSHIFT shiftCount64(b)
+    opr <<<(self,b:ZZ32):NN64 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedLongArith.unsignedLongShift")
+    opr <<<(self,b:AnyIntegral):NN64 = self <<< shiftCount32(b)
     opr BITNOT(self):NN64 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedLongArith.unsignedLongBitNot")
     opr ^(self, b:ZZ32):NN64 =
@@ -1344,6 +1373,8 @@ value object ZZ extends { AnyIntegral, Integral[\ZZ\] }
         if other < self then (other, self) else (self, other) end
     opr MINNUM(self, other:ZZ): ZZ = self MIN other
     opr MAXNUM(self, other:ZZ): ZZ = self MAX other
+    floorAverage(self, other:ZZ): ZZ = (self BITAND other) + ((self BITXOR other) <<< (-1))
+    ceilingAverage(self, other:ZZ): ZZ = (self BITOR other) - ((self BITXOR other) <<< (-1))
     cmp(b:ZZ): ZZ32 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleArbitraryPrecisionArith.cmp")
 
@@ -1409,6 +1440,8 @@ value object ZZ extends { AnyIntegral, Integral[\ZZ\] }
     opr RSHIFT(self, b:ZZ32): ZZ =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleArbitraryPrecisionArith.bigBitRightShift")
     opr RSHIFT(self, b:AnyIntegral): ZZ = self RSHIFT shiftCount32(b)
+    opr <<<(self, b:ZZ32): ZZ = shift(self, b)
+    opr <<<(self, b:AnyIntegral): ZZ = shift(self, b)
     shift(self, k:ZZ32): ZZ =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleArbitraryPrecisionArith.shiftLeft")
     shift(self, k:AnyIntegral): ZZ = shift(self, shiftCount32(k))
@@ -1433,6 +1466,24 @@ type ℕ16 = NN16
 type ℚ = QQ
 type ℝ32 = RR32
 type ℝ64 = RR64
+
+(** The least and the greatest value of each fixed-width integer type. **)
+ZZ8_MIN: ZZ8 = -7F_16 - 1
+ZZ8_MAX: ZZ8 = 7F_16
+ZZ16_MIN: ZZ16 = -7FFF_16 - 1
+ZZ16_MAX: ZZ16 = 7FFF_16
+ZZ32_MIN: ZZ32 = -7FFF'FFFF_16 - 1
+ZZ32_MAX: ZZ32 = 7FFF'FFFF_16
+ZZ64_MIN: ZZ64 = -7FFF'FFFF'FFFF'FFFF_16 - 1
+ZZ64_MAX: ZZ64 = 7FFF'FFFF'FFFF'FFFF_16
+NN8_MIN: NN8 = 00_16
+NN8_MAX: NN8 = FF_16
+NN16_MIN: NN16 = 0000_16
+NN16_MAX: NN16 = FFFF_16
+NN32_MIN: NN32 = 0000'0000_16
+NN32_MAX: NN32 = FFFF'FFFF_16
+NN64_MIN: NN64 = 0000'0000'0000'0000_16
+NN64_MAX: NN64 = FFFF'FFFF'FFFF'FFFF_16
 
 (************************************************************
 * Generator support
@@ -3013,6 +3064,10 @@ array1[\T, nat s0\]():Array1[\T,0,s0\] =
         () -> Array1[\QQ,0,s0\] => cast[\Array1[\T,0,s0\]\](vector[\QQ,s0\]())
         () -> Array1[\RR32,0,s0\] => cast[\Array1[\T,0,s0\]\](vector[\RR32,s0\]())
         () -> Array1[\RR64,0,s0\] => cast[\Array1[\T,0,s0\]\](vector[\RR64,s0\]())
+        () -> Array1[\ZZ8,0,s0\] => cast[\Array1[\T,0,s0\]\](vector[\ZZ8,s0\]())
+        () -> Array1[\ZZ16,0,s0\] => cast[\Array1[\T,0,s0\]\](vector[\ZZ16,s0\]())
+        () -> Array1[\NN8,0,s0\] => cast[\Array1[\T,0,s0\]\](vector[\NN8,s0\]())
+        () -> Array1[\NN16,0,s0\] => cast[\Array1[\T,0,s0\]\](vector[\NN16,s0\]())
         else => PrimitiveArray[\T,s0\]()
     end
 array1[\T, nat s0\](v:T):Array1[\T,0,s0\] = array1[\T,s0\]().fill(v)
@@ -3059,6 +3114,10 @@ opr ||[\nat k\] me: Vector[\ZZ,k\]|| : RR64 = SQRT squaredNorm(me).asRR64
 opr ||[\nat k\] me: Vector[\QQ,k\]|| : RR64 = SQRT squaredNorm(me).asRR64
 opr ||[\nat k\] me: Vector[\RR32,k\]|| : RR64 = SQRT squaredNorm(me).asRR64
 opr ||[\nat k\] me: Vector[\RR64,k\]|| : RR64 = SQRT squaredNorm(me)
+opr ||[\nat k\] me: Vector[\ZZ8,k\]|| : RR64 = SQRT squaredNorm(me).asRR64
+opr ||[\nat k\] me: Vector[\ZZ16,k\]|| : RR64 = SQRT squaredNorm(me).asRR64
+opr ||[\nat k\] me: Vector[\NN8,k\]|| : RR64 = SQRT squaredNorm(me).asRR64
+opr ||[\nat k\] me: Vector[\NN16,k\]|| : RR64 = SQRT squaredNorm(me).asRR64
 
 (** Array2[\T,b0,s0,b1,s1\] is the type of 2-dimensional arrays of
     element type T, with size s0 in the first dimension and s1 in the
@@ -3442,6 +3501,10 @@ array2[\T, nat s0, nat s1\]():Array2[\T,0,s0,0,s1\] =
         () -> Array2[\QQ,0,s0,0,s1\] => cast[\Array2[\T,0,s0,0,s1\]\](matrix[\QQ,s0,s1\]())
         () -> Array2[\RR32,0,s0,0,s1\] => cast[\Array2[\T,0,s0,0,s1\]\](matrix[\RR32,s0,s1\]())
         () -> Array2[\RR64,0,s0,0,s1\] => cast[\Array2[\T,0,s0,0,s1\]\](matrix[\RR64,s0,s1\]())
+        () -> Array2[\ZZ8,0,s0,0,s1\] => cast[\Array2[\T,0,s0,0,s1\]\](matrix[\ZZ8,s0,s1\]())
+        () -> Array2[\ZZ16,0,s0,0,s1\] => cast[\Array2[\T,0,s0,0,s1\]\](matrix[\ZZ16,s0,s1\]())
+        () -> Array2[\NN8,0,s0,0,s1\] => cast[\Array2[\T,0,s0,0,s1\]\](matrix[\NN8,s0,s1\]())
+        () -> Array2[\NN16,0,s0,0,s1\] => cast[\Array2[\T,0,s0,0,s1\]\](matrix[\NN16,s0,s1\]())
         else => __DefaultArray2[\T,0,s0,0,s1\]()
     end
 array2[\T, nat s0, nat s1\](v:T):Array2[\T,0,s0,0,s1\] =

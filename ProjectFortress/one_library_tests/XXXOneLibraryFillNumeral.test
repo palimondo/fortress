@@ -1,0 +1,4 @@
+# Under the one library the checker refuses today a numeral at the fill of an array whose element type is not the numeral's default, where the program should compile.
+tests=XXXOneLibraryFillNumeral
+compile
+compile_err_contains=Ambiguous coercion in method invocation Array1[\\ZZ64,0,2\\].fill

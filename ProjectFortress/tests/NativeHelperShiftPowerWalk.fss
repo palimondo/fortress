@@ -1,4 +1,4 @@
-(* The shifts and powers of ZZ32, ZZ64, NN32, NN64 and ZZ give their values at a count or an exponent of each integer type: negative, at and beyond the width, beyond 64 bits, and at unsigned values with the top bit set. *)
+(* The shifts and powers of ZZ32, ZZ64, NN32, NN64 and ZZ give their values at a count or an exponent of each integer type: negative, at and beyond the width, beyond 64 bits, and at unsigned values with the top bit set; and the checked shift <<< of each of the nine integer types gives the floor of x times 2^k at its bounds and raises IntegerOverflow where that leaves the type. *)
 component NativeHelperShiftPowerWalk
 export Executable
 
@@ -20,6 +20,10 @@ dividesByZero(f: () -> Any): Boolean =
 
 shown(v: Any): String =
   typecase v of
+    ZZ8 => v.asString || " : ZZ8"
+    ZZ16 => v.asString || " : ZZ16"
+    NN8 => v.asString || " : NN8"
+    NN16 => v.asString || " : NN16"
     ZZ32 => v.asString || " : ZZ32"
     ZZ64 => v.asString || " : ZZ64"
     NN32 => v.asString || " : NN32"
@@ -431,6 +435,92 @@ powersZZ(): () = do
     assert(overflows(fn () => two^min64), "ZZ 2^(the ZZ64 minimum) throws IntegerOverflow")
   end
 
+checkedShifts(): () = do
+    c64: ZZ64 = widen(3)
+    cn8: NN8 = 2
+    a1: ZZ8 = 1
+    aM1: ZZ8 = -1
+    aMin: ZZ8 = -128
+    aMax: ZZ8 = 127
+    assert(shown(a1 <<< 6), "64 : ZZ8", "ZZ8 1 <<< 6")
+    assert(overflows(fn () => a1 <<< 7), "ZZ8 1 <<< 7 raises")
+    assert(shown(aM1 <<< 7), "-128 : ZZ8", "ZZ8 -1 <<< 7 is the minimum")
+    assert(shown(aMin <<< 0), "-128 : ZZ8", "ZZ8 MIN <<< 0")
+    assert(overflows(fn () => aMax <<< 1), "ZZ8 MAX <<< 1 raises")
+    assert(shown(aMin <<< (-1)), "-64 : ZZ8", "ZZ8 MIN <<< -1 shifts right")
+    assert(shown(aMin <<< (-8)), "-1 : ZZ8", "ZZ8 MIN <<< -8 is the floor, -1")
+    assert(shown(aMax <<< (-7)), "0 : ZZ8", "ZZ8 MAX <<< -7")
+    assert(shown(a1 <<< c64), "8 : ZZ8", "ZZ8 1 <<< a ZZ64 3")
+    b1: ZZ16 = 1
+    bM1: ZZ16 = -1
+    bMin: ZZ16 = -32768
+    bMax: ZZ16 = 32767
+    assert(shown(b1 <<< 14), "16384 : ZZ16", "ZZ16 1 <<< 14")
+    assert(overflows(fn () => b1 <<< 15), "ZZ16 1 <<< 15 raises")
+    assert(shown(bM1 <<< 15), "-32768 : ZZ16", "ZZ16 -1 <<< 15 is the minimum")
+    assert(overflows(fn () => bMax <<< 1), "ZZ16 MAX <<< 1 raises")
+    assert(overflows(fn () => bMin <<< 1), "ZZ16 MIN <<< 1 raises")
+    assert(shown(bMin <<< (-16)), "-1 : ZZ16", "ZZ16 MIN <<< -16 is the floor, -1")
+    assert(shown(bMax <<< (-1)), "16383 : ZZ16", "ZZ16 MAX <<< -1")
+    assert(shown(b1 <<< cn8), "4 : ZZ16", "ZZ16 1 <<< an NN8 2")
+    c1: NN8 = 1
+    cMax: NN8 = 255
+    assert(shown(c1 <<< 7), "128 : NN8", "NN8 1 <<< 7")
+    assert(overflows(fn () => c1 <<< 8), "NN8 1 <<< 8 raises")
+    assert(shown(cMax <<< 0), "255 : NN8", "NN8 MAX <<< 0")
+    assert(overflows(fn () => cMax <<< 1), "NN8 MAX <<< 1 raises")
+    assert(shown(cMax <<< (-4)), "15 : NN8", "NN8 MAX <<< -4")
+    assert(shown(cMax <<< (-8)), "0 : NN8", "NN8 MAX <<< -8")
+    assert(shown(c1 <<< c64), "8 : NN8", "NN8 1 <<< a ZZ64 3")
+    d1: NN16 = 1
+    dMax: NN16 = 65535
+    assert(shown(d1 <<< 15), "32768 : NN16", "NN16 1 <<< 15")
+    assert(overflows(fn () => d1 <<< 16), "NN16 1 <<< 16 raises")
+    assert(overflows(fn () => dMax <<< 1), "NN16 MAX <<< 1 raises")
+    assert(shown(dMax <<< (-1)), "32767 : NN16", "NN16 MAX <<< -1")
+    assert(shown(d1 <<< cn8), "4 : NN16", "NN16 1 <<< an NN8 2")
+    e1: ZZ32 = 1
+    eM1: ZZ32 = -1
+    eMin: ZZ32 = -2147483647 - 1
+    eMax: ZZ32 = 2147483647
+    assert(shown(e1 <<< 30), "1073741824 : ZZ32", "ZZ32 1 <<< 30")
+    assert(overflows(fn () => e1 <<< 31), "ZZ32 1 <<< 31 raises")
+    assert(shown(eM1 <<< 31), "-2147483648 : ZZ32", "ZZ32 -1 <<< 31 is the minimum")
+    assert(overflows(fn () => eMax <<< 1), "ZZ32 MAX <<< 1 raises")
+    assert(shown(eMin <<< (-31)), "-1 : ZZ32", "ZZ32 MIN <<< -31")
+    assert(shown(eMax <<< (-1)), "1073741823 : ZZ32", "ZZ32 MAX <<< -1")
+    assert(shown(e1 <<< c64), "8 : ZZ32", "ZZ32 1 <<< a ZZ64 3")
+    f1: ZZ64 = 1
+    fM1: ZZ64 = -1
+    fMax: ZZ64 = 9223372036854775807
+    assert(shown(f1 <<< 62), "4611686018427387904 : ZZ64", "ZZ64 1 <<< 62")
+    assert(overflows(fn () => f1 <<< 63), "ZZ64 1 <<< 63 raises")
+    assert(shown(fM1 <<< 63), "-9223372036854775808 : ZZ64", "ZZ64 -1 <<< 63 is the minimum")
+    assert(overflows(fn () => fMax <<< 1), "ZZ64 MAX <<< 1 raises")
+    assert(shown(fMax <<< (-62)), "1 : ZZ64", "ZZ64 MAX <<< -62")
+    assert(shown(f1 <<< c64), "8 : ZZ64", "ZZ64 1 <<< a ZZ64 3")
+    g1: NN32 = 1
+    gMax: NN32 = 4294967295
+    assert(shown(g1 <<< 31), "2147483648 : NN32", "NN32 1 <<< 31")
+    assert(overflows(fn () => g1 <<< 32), "NN32 1 <<< 32 raises")
+    assert(overflows(fn () => gMax <<< 1), "NN32 MAX <<< 1 raises")
+    assert(shown(gMax <<< (-1)), "2147483647 : NN32", "NN32 MAX <<< -1")
+    assert(shown(g1 <<< c64), "8 : NN32", "NN32 1 <<< a ZZ64 3")
+    h1: NN64 = 1
+    hMax: NN64 = 18446744073709551615
+    assert(shown(h1 <<< 63), "9223372036854775808 : NN64", "NN64 1 <<< 63")
+    assert(overflows(fn () => h1 <<< 64), "NN64 1 <<< 64 raises")
+    assert(overflows(fn () => hMax <<< 1), "NN64 MAX <<< 1 raises")
+    assert(shown(hMax <<< (-1)), "9223372036854775807 : NN64", "NN64 MAX <<< -1")
+    assert(shown(h1 <<< c64), "8 : NN64", "NN64 1 <<< a ZZ64 3")
+    k1: ZZ = big(1)
+    kM5: ZZ = big(-5)
+    kc: ZZ = big(3)
+    assert(shown(k1 <<< 100), "1267650600228229401496703205376 : ZZ", "ZZ 1 <<< 100 does not overflow")
+    assert(shown(kM5 <<< (-1)), "-3 : ZZ", "ZZ -5 <<< -1 is the floor, -3")
+    assert(shown(k1 <<< kc), "8 : ZZ", "ZZ 1 <<< a ZZ 3")
+  end
+
 run(): () = do
     shiftsZZ32()
     shiftsZZ64()
@@ -442,6 +532,7 @@ run(): () = do
     powersNN32()
     powersNN64()
     powersZZ()
+    checkedShifts()
     println("shifts and powers done")
   end
 

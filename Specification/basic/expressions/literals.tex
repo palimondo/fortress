@@ -178,7 +178,7 @@ in Fortress).
 \Library\ define coercions
 from numerals to integers (for simple numerals)
 and rational numbers (for compound numerals).
-In \library, each of the eight number types (\secref{basic-rationals}) declares
+In \library, each of the twelve number types (\secref{basic-rationals}) declares
 a coercion from \TYP{NaturalNumeral}, and \EXP{\mathbb{Q}}, \EXP{\mathbb{R}64}
 and \EXP{\mathbb{R}32} declare one from \TYP{RadixPointNumeral}, each generic
 over the four numbers, as \EXP{\mathbb{Z}32} declares
@@ -203,9 +203,13 @@ wherever they stand, so that a coercion converted each by a method, as
 \EXP{v.\VAR{asZZ32}}.
 The revival decided on 23~November 2026 that each is converted where it stands,
 as a numeral is, and is a \EXP{\mathbb{Z}} only where nothing fixes a type.}
-The conversion is exact into the five integer types (\secref{basic-integers})
+The conversion is exact into the nine integer types (\secref{basic-integers})
 and \EXP{\mathbb{Q}}, and rounds once, to the nearest value of the type, into
 \EXP{\mathbb{R}64} and \EXP{\mathbb{R}32}.
+\revision{revival-small-integers}{Before this revision this passage named eight
+number types and five integer types; \library\ now declare \EXP{\mathbb{Z}8},
+\EXP{\mathbb{Z}16}, \EXP{\mathbb{N}8} and \EXP{\mathbb{N}16} too, each with a
+coercion from \TYP{NaturalNumeral}.}
 At a numeral, the compiler instantiates the coercion at the numeral's four
 numbers and evaluates it: a value that the Java Virtual Machine holds as an
 \texttt{int}, a \texttt{long}, a \texttt{float} or a \texttt{double} is a

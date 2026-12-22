@@ -118,6 +118,10 @@ value object RR32 extends { Number, StandardPartialOrder[\RR32\], StandardMinMax
         that %MAXNUM% and %MIN% form a lattice with NaN at the bottom.  **)
     opr MINNUM(self, b:RR32):RR32
     opr MAXNUM(self, b:RR32):RR32
+    (** %MINNUMMAX% pairs %MINNUM% with %MAX%, a NaN last, and %MINMAXNUM% pairs
+        %MIN% with %MAXNUM%, a NaN first: the ordered pair of each lattice. **)
+    opr MINNUMMAX(self, b:RR32):(RR32,RR32)
+    opr MINMAXNUM(self, b:RR32):(RR32,RR32)
 end
 
 value object NN32 extends { AnyIntegral, Integral[\NN32\] }
@@ -153,6 +157,8 @@ value object NN32 extends { AnyIntegral, Integral[\NN32\] }
     opr MINMAX(self, other:NN32): (NN32, NN32)
     opr MINNUM(self, other:NN32): NN32
     opr MAXNUM(self, other:NN32): NN32
+    floorAverage(self, other:NN32): NN32
+    ceilingAverage(self, other:NN32): NN32
     opr -(self):NN32
     opr DOTMINUS(self):NN32
     opr BOXMINUS(self):NN32
@@ -181,6 +187,8 @@ value object NN32 extends { AnyIntegral, Integral[\NN32\] }
     opr LSHIFT(self,b:AnyIntegral):NN32
     opr RSHIFT(self,b:ZZ32):NN32
     opr RSHIFT(self,b:AnyIntegral):NN32
+    opr <<<(self,b:ZZ32):NN32
+    opr <<<(self,b:AnyIntegral):NN32
     opr BITNOT(self):NN32
     opr ^(self, b:ZZ32):NN32
     opr ^(self, b:AnyIntegral):NN32
@@ -214,6 +222,7 @@ value object ZZ8 extends { AnyIntegral, Integral[\ZZ8\] }
     opr =(self, b:ZZ64):Boolean
     opr =(self, b:ZZ):Boolean
     opr =(self, b:QQ):Boolean
+    opr =(self, b:RR64):Boolean
     opr <(self, b:ZZ8):Boolean
     opr >(self, b:ZZ8):Boolean
     opr >=(self, b:ZZ8):Boolean
@@ -224,6 +233,8 @@ value object ZZ8 extends { AnyIntegral, Integral[\ZZ8\] }
     opr MINMAX(self, other:ZZ8): (ZZ8, ZZ8)
     opr MINNUM(self, other:ZZ8): ZZ8
     opr MAXNUM(self, other:ZZ8): ZZ8
+    floorAverage(self, other:ZZ8): ZZ8
+    ceilingAverage(self, other:ZZ8): ZZ8
     opr -(self):ZZ8
     opr DOTMINUS(self):ZZ8
     opr BOXMINUS(self):ZZ8
@@ -252,6 +263,8 @@ value object ZZ8 extends { AnyIntegral, Integral[\ZZ8\] }
     opr LSHIFT(self,b:AnyIntegral):ZZ8
     opr RSHIFT(self,b:ZZ32):ZZ8
     opr RSHIFT(self,b:AnyIntegral):ZZ8
+    opr <<<(self,b:ZZ32):ZZ8
+    opr <<<(self,b:AnyIntegral):ZZ8
     opr BITNOT(self):ZZ8
     opr ^(self, b:ZZ32):ZZ8
     opr ^(self, b:AnyIntegral):ZZ8
@@ -282,6 +295,7 @@ value object ZZ16 extends { AnyIntegral, Integral[\ZZ16\] }
     opr =(self, b:ZZ64):Boolean
     opr =(self, b:ZZ):Boolean
     opr =(self, b:QQ):Boolean
+    opr =(self, b:RR64):Boolean
     opr <(self, b:ZZ16):Boolean
     opr >(self, b:ZZ16):Boolean
     opr >=(self, b:ZZ16):Boolean
@@ -292,6 +306,8 @@ value object ZZ16 extends { AnyIntegral, Integral[\ZZ16\] }
     opr MINMAX(self, other:ZZ16): (ZZ16, ZZ16)
     opr MINNUM(self, other:ZZ16): ZZ16
     opr MAXNUM(self, other:ZZ16): ZZ16
+    floorAverage(self, other:ZZ16): ZZ16
+    ceilingAverage(self, other:ZZ16): ZZ16
     opr -(self):ZZ16
     opr DOTMINUS(self):ZZ16
     opr BOXMINUS(self):ZZ16
@@ -320,6 +336,8 @@ value object ZZ16 extends { AnyIntegral, Integral[\ZZ16\] }
     opr LSHIFT(self,b:AnyIntegral):ZZ16
     opr RSHIFT(self,b:ZZ32):ZZ16
     opr RSHIFT(self,b:AnyIntegral):ZZ16
+    opr <<<(self,b:ZZ32):ZZ16
+    opr <<<(self,b:AnyIntegral):ZZ16
     opr BITNOT(self):ZZ16
     opr ^(self, b:ZZ32):ZZ16
     opr ^(self, b:AnyIntegral):ZZ16
@@ -350,6 +368,7 @@ value object NN8 extends { AnyIntegral, Integral[\NN8\] }
     opr =(self, b:ZZ64):Boolean
     opr =(self, b:ZZ):Boolean
     opr =(self, b:QQ):Boolean
+    opr =(self, b:RR64):Boolean
     opr <(self, b:NN8):Boolean
     opr >(self, b:NN8):Boolean
     opr >=(self, b:NN8):Boolean
@@ -360,6 +379,8 @@ value object NN8 extends { AnyIntegral, Integral[\NN8\] }
     opr MINMAX(self, other:NN8): (NN8, NN8)
     opr MINNUM(self, other:NN8): NN8
     opr MAXNUM(self, other:NN8): NN8
+    floorAverage(self, other:NN8): NN8
+    ceilingAverage(self, other:NN8): NN8
     opr -(self):NN8
     opr DOTMINUS(self):NN8
     opr BOXMINUS(self):NN8
@@ -388,6 +409,8 @@ value object NN8 extends { AnyIntegral, Integral[\NN8\] }
     opr LSHIFT(self,b:AnyIntegral):NN8
     opr RSHIFT(self,b:ZZ32):NN8
     opr RSHIFT(self,b:AnyIntegral):NN8
+    opr <<<(self,b:ZZ32):NN8
+    opr <<<(self,b:AnyIntegral):NN8
     opr BITNOT(self):NN8
     opr ^(self, b:ZZ32):NN8
     opr ^(self, b:AnyIntegral):NN8
@@ -418,6 +441,7 @@ value object NN16 extends { AnyIntegral, Integral[\NN16\] }
     opr =(self, b:ZZ64):Boolean
     opr =(self, b:ZZ):Boolean
     opr =(self, b:QQ):Boolean
+    opr =(self, b:RR64):Boolean
     opr <(self, b:NN16):Boolean
     opr >(self, b:NN16):Boolean
     opr >=(self, b:NN16):Boolean
@@ -428,6 +452,8 @@ value object NN16 extends { AnyIntegral, Integral[\NN16\] }
     opr MINMAX(self, other:NN16): (NN16, NN16)
     opr MINNUM(self, other:NN16): NN16
     opr MAXNUM(self, other:NN16): NN16
+    floorAverage(self, other:NN16): NN16
+    ceilingAverage(self, other:NN16): NN16
     opr -(self):NN16
     opr DOTMINUS(self):NN16
     opr BOXMINUS(self):NN16
@@ -456,6 +482,8 @@ value object NN16 extends { AnyIntegral, Integral[\NN16\] }
     opr LSHIFT(self,b:AnyIntegral):NN16
     opr RSHIFT(self,b:ZZ32):NN16
     opr RSHIFT(self,b:AnyIntegral):NN16
+    opr <<<(self,b:ZZ32):NN16
+    opr <<<(self,b:AnyIntegral):NN16
     opr BITNOT(self):NN16
     opr ^(self, b:ZZ32):NN16
     opr ^(self, b:AnyIntegral):NN16

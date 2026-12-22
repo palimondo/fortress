@@ -283,6 +283,7 @@ tests/SizeConditionPowerRefusedWalk.fss	one
 tests/SizeConditionTypeLoadsWalk.fss	one
 tests/SizeConditionTypeRefusedWalk.fss	one
 tests/SizeConditionsWalk.fss	one
+tests/SmallIntegerNotIntoRR32Refused.fss	one
 tests/SmallIntegerTypes.fss	one
 tests/SplitMixLxmJdkOutputs.fss	one
 tests/StrToFloatWalk.fss	one

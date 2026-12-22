@@ -74,6 +74,14 @@ final class SmallIntegers {
         return b >= bits ? (a < 0 ? -1 : 0) : a >> b;
     }
 
+    /** The checked shift: the floor of a times 2^b, IntegerOverflow where it leaves lo to hi; a negative count shifts right. */
+    static int shift(int a, int b, int lo, int hi) {
+        if (b < 0) return b <= -31 ? a >> 31 : a >> -b;
+        if (a == 0) return 0;
+        if (b >= 31) throw overflow();
+        return fit((long) a << b, lo, hi);
+    }
+
     /** a^b: at a negative exponent the bases 1 and -1 give their power, 0 raises DivisionByZero and any other base IntegerOverflow. */
     static int power(int a, int b, int lo, int hi) {
         return fit(simpleLongArith.longPower(a, b), lo, hi);

@@ -296,6 +296,10 @@ end
 value object RR64 extends { Number, StandardPartialOrder[\RR64\], StandardMinMax[\RR64\],
                             AdditiveGroup[\RR64\], MultiplicativeRing[\RR64\] }
     coerce(x: ZZ32)
+    coerce(x: ZZ8)
+    coerce(x: ZZ16)
+    coerce(x: NN8)
+    coerce(x: NN16)
     coerce(x: RR32)
     coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\])
     coerce[\nat n, nat m, nat r, nat v\](x: RadixPointNumeral[\n, m, r, v\])
@@ -325,6 +329,10 @@ value object RR64 extends { Number, StandardPartialOrder[\RR64\], StandardMinMax
     getter asRR64(): RR64
     opr =(self, b:RR64):Boolean
     opr =(self, b:ZZ32):Boolean
+    opr =(self, b:ZZ8):Boolean
+    opr =(self, b:ZZ16):Boolean
+    opr =(self, b:NN8):Boolean
+    opr =(self, b:NN16):Boolean
     opr =(self, b:RR32):Boolean
     opr <(self, b:RR64):Boolean
     opr <=(self, b:RR64):Boolean
@@ -386,6 +394,10 @@ value object RR64 extends { Number, StandardPartialOrder[\RR64\], StandardMinMax
         that %MAXNUM% and %MIN% form a lattice with NaN at the bottom.  **)
     opr MINNUM(self, b:RR64):RR64
     opr MAXNUM(self, b:RR64):RR64
+    (** %MINNUMMAX% pairs %MINNUM% with %MAX%, a NaN last, and %MINMAXNUM% pairs
+        %MIN% with %MAXNUM%, a NaN first: the ordered pair of each lattice. **)
+    opr MINNUMMAX(self, b:RR64):(RR64,RR64)
+    opr MINMAXNUM(self, b:RR64):(RR64,RR64)
     (** returns a value of type RR32 **)
     narrow(self): RR32
 end
@@ -513,6 +525,7 @@ trait Integral[\I extends Integral[\I\]\] extends { StandardTotalOrder[\I\], Mul
     abstract opr BITXOR(self,b:I):I
     abstract opr LSHIFT(self,b:AnyIntegral):I
     abstract opr RSHIFT(self,b:AnyIntegral):I
+    abstract opr <<<(self,b:AnyIntegral):I
     abstract opr BITNOT(self):I
     abstract opr ^(self, b:AnyIntegral):I
     abstract opr /(self, other:I):QQ
@@ -528,6 +541,10 @@ trait Integral[\I extends Integral[\I\]\] extends { StandardTotalOrder[\I\], Mul
     opr MAXNUM(self, other:I):I
     odd(self): Boolean
     even(self): Boolean
+    (** %floorAverage% and %ceilingAverage% are the floor and the ceiling of the
+        mean of their two arguments, computed without overflow. **)
+    floorAverage(self, other:I): I
+    ceilingAverage(self, other:I): I
 end
 
 value object NN64 extends { AnyIntegral, Integral[\NN64\] }
@@ -564,6 +581,8 @@ value object NN64 extends { AnyIntegral, Integral[\NN64\] }
     opr MINMAX(self, other:NN64): (NN64, NN64)
     opr MINNUM(self, other:NN64): NN64
     opr MAXNUM(self, other:NN64): NN64
+    floorAverage(self, other:NN64): NN64
+    ceilingAverage(self, other:NN64): NN64
     opr -(self):NN64
     opr DOTMINUS(self):NN64
     opr BOXMINUS(self):NN64
@@ -592,6 +611,8 @@ value object NN64 extends { AnyIntegral, Integral[\NN64\] }
     opr LSHIFT(self,b:AnyIntegral):NN64
     opr RSHIFT(self,b:ZZ64):NN64
     opr RSHIFT(self,b:AnyIntegral):NN64
+    opr <<<(self,b:ZZ32):NN64
+    opr <<<(self,b:AnyIntegral):NN64
     opr BITNOT(self):NN64
     opr ^(self, b:ZZ32):NN64
     opr ^(self, b:AnyIntegral):NN64
@@ -649,6 +670,8 @@ value object ZZ32 extends { AnyIntegral, Integral[\ZZ32\], Index }
     opr MINMAX(self, other:ZZ32): (ZZ32, ZZ32)
     opr MINNUM(self, other:ZZ32): ZZ32
     opr MAXNUM(self, other:ZZ32): ZZ32
+    floorAverage(self, other:ZZ32): ZZ32
+    ceilingAverage(self, other:ZZ32): ZZ32
 
     opr -(self):ZZ32
     opr DOTMINUS(self):ZZ32
@@ -678,6 +701,8 @@ value object ZZ32 extends { AnyIntegral, Integral[\ZZ32\], Index }
     opr LSHIFT(self,b:AnyIntegral):ZZ32
     opr RSHIFT(self,b:ZZ32):ZZ32
     opr RSHIFT(self,b:AnyIntegral):ZZ32
+    opr <<<(self,b:ZZ32):ZZ32
+    opr <<<(self,b:AnyIntegral):ZZ32
     opr BITNOT(self):ZZ32
     opr ^(self, b:ZZ32):ZZ32
     opr ^(self, b:AnyIntegral):ZZ32
@@ -738,6 +763,8 @@ value object ZZ64 extends { AnyIntegral, Integral[\ZZ64\] }
     opr MINMAX(self, other:ZZ64): (ZZ64, ZZ64)
     opr MINNUM(self, other:ZZ64): ZZ64
     opr MAXNUM(self, other:ZZ64): ZZ64
+    floorAverage(self, other:ZZ64): ZZ64
+    ceilingAverage(self, other:ZZ64): ZZ64
 
     opr -(self):ZZ64
     opr DOTMINUS(self):ZZ64
@@ -767,6 +794,8 @@ value object ZZ64 extends { AnyIntegral, Integral[\ZZ64\] }
     opr LSHIFT(self,b:AnyIntegral):ZZ64
     opr RSHIFT(self,b:ZZ64):ZZ64
     opr RSHIFT(self,b:AnyIntegral):ZZ64
+    opr <<<(self,b:ZZ32):ZZ64
+    opr <<<(self,b:AnyIntegral):ZZ64
     opr BITNOT(self):ZZ64
     opr ^(self, b:ZZ32):ZZ64
     opr ^(self, b:AnyIntegral):ZZ64
@@ -822,6 +851,8 @@ value object ZZ extends { AnyIntegral, Integral[\ZZ\] }
     opr MINMAX(self, other:ZZ): (ZZ, ZZ)
     opr MINNUM(self, other:ZZ): ZZ
     opr MAXNUM(self, other:ZZ): ZZ
+    floorAverage(self, other:ZZ): ZZ
+    ceilingAverage(self, other:ZZ): ZZ
     opr -(self): ZZ
     opr DOTMINUS(self): ZZ
     opr BOXMINUS(self): ZZ
@@ -851,6 +882,8 @@ value object ZZ extends { AnyIntegral, Integral[\ZZ\] }
     opr LSHIFT(self, b:AnyIntegral): ZZ
     opr RSHIFT(self, b:ZZ32): ZZ
     opr RSHIFT(self, b:AnyIntegral): ZZ
+    opr <<<(self, b:ZZ32): ZZ
+    opr <<<(self, b:AnyIntegral): ZZ
     opr BITNOT(self): ZZ
     opr ^(self, b:ZZ32):ZZ
     opr ^(self, b:AnyIntegral):ZZ
@@ -873,6 +906,24 @@ type ℕ16 = NN16
 type ℚ = QQ
 type ℝ32 = RR32
 type ℝ64 = RR64
+
+(** The least and the greatest value of each fixed-width integer type. **)
+ZZ8_MIN: ZZ8
+ZZ8_MAX: ZZ8
+ZZ16_MIN: ZZ16
+ZZ16_MAX: ZZ16
+ZZ32_MIN: ZZ32
+ZZ32_MAX: ZZ32
+ZZ64_MIN: ZZ64
+ZZ64_MAX: ZZ64
+NN8_MIN: NN8
+NN8_MAX: NN8
+NN16_MIN: NN16
+NN16_MAX: NN16
+NN32_MIN: NN32
+NN32_MAX: NN32
+NN64_MIN: NN64
+NN64_MAX: NN64
 
 (************************************************************
 * \subsection*{Generator support}
@@ -1947,6 +1998,10 @@ opr ||[\nat k\] me: Vector[\ZZ,k\]|| : RR64
 opr ||[\nat k\] me: Vector[\QQ,k\]|| : RR64
 opr ||[\nat k\] me: Vector[\RR32,k\]|| : RR64
 opr ||[\nat k\] me: Vector[\RR64,k\]|| : RR64
+opr ||[\nat k\] me: Vector[\ZZ8,k\]|| : RR64
+opr ||[\nat k\] me: Vector[\ZZ16,k\]|| : RR64
+opr ||[\nat k\] me: Vector[\NN8,k\]|| : RR64
+opr ||[\nat k\] me: Vector[\NN16,k\]|| : RR64
 
 (** %Array2[\T,b0,s0,b1,s1\]%
     is the type of 2-dimensional arrays of element type %T%, with

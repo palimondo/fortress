@@ -1155,19 +1155,51 @@ and \EXP{\mathbb{Q}^\#}.
 \seclabel{revival-int-float}
 
 \begin{description}
-\item[Affected section] \secref{coercion}.
+\item[Affected sections] \secref{coercion}; \secref{basic-rationals};
+\secref{basic-integers}.
 \item[Change] The automatic conversion of integer values to floating-point values
-becomes that of \EXP{\mathbb{Z}32} values and of integer numerals to
+becomes that of \EXP{\mathbb{Z}32}, \EXP{\mathbb{Z}16}, \EXP{\mathbb{Z}8},
+\EXP{\mathbb{N}16} and \EXP{\mathbb{N}8} values and of integer numerals to
 \EXP{\mathbb{R}64}; any other integer type converts to \EXP{\mathbb{R}64}
-explicitly.
+explicitly, and no value of an integer type converts to \EXP{\mathbb{R}32}
+automatically.
+The list of the coercions into \EXP{\mathbb{R}64} in \secref{basic-rationals}, and
+the passage on the integer types' coercions in \secref{basic-integers}, name the
+same types.
 \item[Rationale] \secref{revival-numbers}: an exact conversion is a coercion and one
 that can lose precision stays explicit, and the decision names \EXP{\mathbb{Z}32}
 and the numerals.
+The revival read that decision anew on 20~December 2026: into a floating-point
+type, an exact conversion is a coercion into \EXP{\mathbb{R}64}, declared where it
+leaves a call over two integer types one narrowest type to infer
+(\secref{static-arg-inference}), and no integer type coerces into
+\EXP{\mathbb{R}32}.
+Every value of \EXP{\mathbb{Z}8}, \EXP{\mathbb{Z}16}, \EXP{\mathbb{N}8} and
+\EXP{\mathbb{N}16} is exact in \EXP{\mathbb{R}64}, and their coercions into it
+leave every pair of integer types one narrowest type: a value of
+\EXP{\mathbb{Z}16} and one of \EXP{\mathbb{N}16} still meet at \EXP{\mathbb{Z}32}.
+A coercion from \EXP{\mathbb{N}32} would not: a value of \EXP{\mathbb{Z}32}, or of
+an 8- or 16-bit signed type, and one of \EXP{\mathbb{N}32} would both reach
+\EXP{\mathbb{Z}64} and \EXP{\mathbb{R}64}, neither of which converts into the other.
+A coercion into \EXP{\mathbb{R}32} would make the square root of a
+\EXP{\mathbb{Z}16} value single precision where that of a \EXP{\mathbb{Z}32} value
+is double, and neither of the team's libraries declares an integer type's coercion
+into \EXP{\mathbb{R}32}.
+The full reasoning is in
+\nolinkurl{explorations/compile-ladder/rung-library-small-integers-rr64-ranges/decision-record.md}
+in the revival's repository.
 \item[Effect] The paragraph's examples convert numerals and are unchanged, and
 Example~1 of \secref{coercion}, that a decimal integer literal argument may be
 used for any floating-point parameter, stands as written.
 A program converts a \EXP{\mathbb{Z}64}, \EXP{\mathbb{Z}}, \EXP{\mathbb{N}64} or
 \EXP{\mathbb{N}32} value to \EXP{\mathbb{R}64} explicitly.
+The interpreter, and the compiled type checker against \library, apply the
+coercions of the four 8- and 16-bit types into \EXP{\mathbb{R}64}
+(\nolinkurl{ProjectFortress/tests/SmallIntegerTypes.fss}) and refuse a value of
+any of them where \EXP{\mathbb{R}32} is declared
+(\nolinkurl{ProjectFortress/tests/SmallIntegerNotIntoRR32Refused.fss}); the
+compiled path's own library, until it is built on \library, declares none of
+the four types.
 \item[Original text] \nolinkurl{Specification-1.0-frozen/basic/conversions-coercions.tex},
 lines 64--66:
 \begin{quote}
@@ -1854,7 +1886,7 @@ in the revival's repository.
 result, and so has \VAR{narrow} of a value that does not fit.
 Both implementations of the revival compute these results on \EXP{\mathbb{Z}32} and
 \EXP{\mathbb{Z}64} for a count of the shifted value's own type, and the interpreter
-on all five types for a count of any integer type; the compiled path, which until it
+on all nine types for a count of any integer type; the compiled path, which until it
 is built on \library\ compiles against a smaller library of its own, declares
 \OPR{LSHIFT} and \OPR{RSHIFT} on \EXP{\mathbb{Z}32} and \EXP{\mathbb{Z}64} only, with
 a count of the shifted value's own type, and no \VAR{shift} (rows~381, 383 and~442
@@ -1872,6 +1904,127 @@ on the two's-complement representation of the integer;
 positive values of \VAR{k} shifts the bits to the left,
 and negative values of \VAR{k} shifts the bits to the right.
 \end{quote}
+\item[Route C] The same under route~C.
+\end{description}
+
+\subsection{The 8- and 16-bit integer types in the library chapters}
+\seclabel{revival-small-integers}
+
+\begin{description}
+\item[Affected sections] \secref{basic-integers}; \secref{basic-rationals};
+\secref{literals}; the box on overloading with different static parameters in the
+appendix of proposed features.
+\item[Change] The list of the integer types in \secref{basic-integers} names nine
+integer types, eight of fixed size: \EXP{\mathbb{Z}16}, \EXP{\mathbb{Z}8},
+\EXP{\mathbb{N}16} and \EXP{\mathbb{N}8} join it, each with the coercions from the
+narrower integer types all of whose values it holds, and each wider type's entry
+names its coercions from them.
+The passage adds that \EXP{\mathbb{Z}32} and the four coerce into
+\EXP{\mathbb{R}64} and no integer type into \EXP{\mathbb{R}32}.
+The paragraph on the getters names the getters \VAR{asZZ8}, \VAR{asZZ16},
+\VAR{asNN8} and \VAR{asNN16} of each of the nine types and the four getters that
+keep the bits of the new types; the paragraph on the methods that keep bits says
+that the types of 8 and 16 bits declare none of \VAR{narrow}, \VAR{widen},
+\VAR{signed}, \VAR{unsigned} and \VAR{big}; and the paragraph on the shifts names
+nine types.
+In \secref{basic-rationals} the number types of the chapter, the coercions into
+\EXP{\mathbb{Q}} and \EXP{\mathbb{R}64}, and the sentence on the coercions from
+\TYP{NaturalNumeral} name the four, \secref{literals} counts them among the twelve
+number types that declare a coercion from \TYP{NaturalNumeral} and the nine
+integer types into which it is exact, and the box on the factory
+\EXP{{array}_{1}} names them among the twelve number types at which it gives a
+\TYP{Vector}.
+\item[Rationale] This change does not follow from route~A.
+\secref{types-libraries} names \EXP{\mathbb{Z}8}, \EXP{\mathbb{Z}16},
+\EXP{\mathbb{N}8} and \EXP{\mathbb{N}16} among the fixed-size integers, as the
+team's restart of 2012 does, and the revival decided in December 2026 to build
+them now, so that the representation of values is designed with their byte and
+short kinds in it.
+Their coercions follow \secref{revival-numbers}: each wider integer type coerces
+from each narrower one; and \secref{revival-int-float} gives their coercion into
+\EXP{\mathbb{R}64}.
+Whether they take the methods that keep the low bits the revival has not yet
+decided, so the passage states their conversions by the getters.
+\Library\ give the factories and the vector norm a row for each of the four, as
+for the other number types, so that a vector of one of them is a \TYP{Vector}.
+\item[Effect] The interpreter, and the compiled type checker against \library,
+declare the four types as the passages say
+(\nolinkurl{ProjectFortress/tests/SmallIntegerTypes.fss},
+\nolinkurl{ProjectFortress/tests/IntegerConversionsWalk.fss},
+\nolinkurl{ProjectFortress/tests/ArrayFactoryNumberTypes.fss}); the compiled
+path's own library, until it is built on \library, declares none of them.
+\item[Original text] None: the passages are the revival's
+(\secref{revival-numbers}, \secref{revival-int-conversions},
+\secref{revival-shifts}).
+The Working Draft named the four types only in the list of the fixed-size
+integers, \nolinkurl{Specification-1.0-frozen/basic/types-vals-vars.tex},
+lines 512--516, which this revision leaves as it is:
+\begin{quote}
+fixed-size representations for integers including the types
+{$\mathbb{Z}$8}, {$\mathbb{Z}$16}, {$\mathbb{Z}$32}, {$\mathbb{Z}$64},
+{$\mathbb{Z}$128}, their unsigned equivalents
+{$\mathbb{N}$8}, {$\mathbb{N}$16}, {$\mathbb{N}$32}, {$\mathbb{N}$64},
+{$\mathbb{N}$128},
+\end{quote}
+\item[Route C] The same under route~C.
+\end{description}
+
+\subsection{The checked shift, the averages and the bounds of the integer types}
+\seclabel{revival-checked-shift}
+
+\begin{description}
+\item[Affected sections] \secref{basic-integers}; \secref{precedence:relops}.
+\item[Change] Three entries after the entry of \VAR{shift} in
+\secref{basic-integers} state the checked shift \EXP{x \lll k}, spelled
+\texttt{<<<}, which is \EXP{\lfloor x \cdot 2^k \rfloor} at the type of \VAR{x}
+and throws \TYP{IntegerOverflow} where that leaves a fixed-size type, and is
+\VAR{shift} on \EXP{\mathbb{Z}}; the methods \VAR{floorAverage} and
+\VAR{ceilingAverage}, the floor and the ceiling of the mean of two integers,
+which throw no \TYP{IntegerOverflow}; and the sixteen constants from
+\STR{ZZ8{\char'137}MIN} to \STR{NN64{\char'137}MAX}, the least and the greatest
+value of each fixed-size integer type.
+A box after the less-than operators of \secref{precedence:relops} says that
+\library\ declare VERY MUCH LESS-THAN as the checked shift on the integer types,
+that it still parses as a less-than operator, and that VERY MUCH GREATER-THAN has
+no declaration.
+\item[Rationale] This change does not follow from route~A.
+The team's compiled path declared \texttt{<<<}, the two averages and the eight
+constants of its four fixed-size types in 2012, its later word on each
+(the compiled path's library, \nolinkurl{ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss}
+and \nolinkurl{Library/CompilerLibrary.fss}), and the revival decided on
+20~December 2026 to carry each into \library, at every integer type or every
+fixed-size one, with the same meaning at every width.
+The checked shift is \VAR{shift} at a fixed width under the rule that an integer
+operation whose result leaves its type throws \TYP{IntegerOverflow}; the revival
+kept the team's glyph, which the team's tests write, and states in the operators
+appendix that it is a shift on the integer types.
+The averages are written over the bitwise operators and a shift by one, which
+cannot overflow; each integer type declares its own pair, as it declares its own
+\OPR{MIN} and \OPR{MAX}, so that a call over two integer types answers at the
+type into which both arguments coerce, as an addition does and as the compiled
+path's library answers it.
+\Library\ declare no \texttt{<<} and \texttt{>>}, the team's compiled shifts that
+read the count modulo the width: \OPR{LSHIFT} and \OPR{RSHIFT} are its bit shifts,
+with the rule of \secref{revival-shifts}.
+The full reasoning is in
+\nolinkurl{explorations/compile-ladder/rung-library-small-integers-rr64-ranges/decision-record.md}
+in the revival's repository.
+\item[Effect] The interpreter, and the compiled type checker against \library,
+declare the three as the entries say
+(\nolinkurl{ProjectFortress/tests/NativeHelperShiftPowerWalk.fss},
+\nolinkurl{ProjectFortress/tests/IntegerMaxNumMinNum.fss},
+\nolinkurl{ProjectFortress/tests/IntegerConversionsWalk.fss}).
+The compiled path's own library, until it is built on \library, declares
+\texttt{<<<} and the averages on \EXP{\mathbb{Z}32}, \EXP{\mathbb{Z}64},
+\EXP{\mathbb{N}32}, \EXP{\mathbb{N}64} and \EXP{\mathbb{Z}} only, and the
+constants of those four fixed-size types only.
+\item[Original text] None for the three entries: no chapter of the Working Draft
+names the checked shift, the averages or the constants.
+The two rows of the operators appendix are unchanged,
+\nolinkurl{Specification-1.0-frozen/appendices/operators.tex}, lines 476
+and 518: U+22D8, VERY MUCH LESS-THAN, $\lll$, \texttt{<<<}, among the
+less-than operators, and U+22D9, VERY MUCH GREATER-THAN, $\ggg$, \texttt{>>>},
+among the greater-than operators.
 \item[Route C] The same under route~C.
 \end{description}
 
@@ -2950,11 +3103,12 @@ With \TYP{Number} open to a program's own number types, an abstract
 \EXP{=} on \TYP{Number} built on it would call two different complex numbers
 equal.
 \Library\ now declare the getter \VAR{asRR64} on \EXP{\mathbb{R}64}, \EXP{\mathbb{R}32},
-\EXP{\mathbb{Q}}, \EXP{\mathbb{Z}32}, \EXP{\mathbb{Z}64}, \EXP{\mathbb{N}32},
+\EXP{\mathbb{Q}}, \EXP{\mathbb{Z}8}, \EXP{\mathbb{Z}16}, \EXP{\mathbb{Z}32},
+\EXP{\mathbb{Z}64}, \EXP{\mathbb{N}8}, \EXP{\mathbb{N}16}, \EXP{\mathbb{N}32},
 \EXP{\mathbb{N}64} and \EXP{\mathbb{Z}}, and no \VAR{asFloat}
 (\nolinkurl{Library/FortressLibrary.fsi};
 \nolinkurl{ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi}), and the vector
-norm at each of the eight number types as its element type.
+norm at each of the twelve number types as its element type.
 The revival decided on 9~November 2026 that the numeral types declare none,
 since no value of a numeral type exists when a program runs
 (\secref{revival-numerals}).
@@ -2969,16 +3123,16 @@ library into \EXP{\mathbb{R}64}: a value of an integer type exactly where
 rational as the quotient of the floats of its numerator and denominator;
 \EXP{\VAR{asFloat}(x)} is no longer declared, with no other name in its place.
 On the interpreter and on the compiled code checked against \library, the getter
-is declared at all eight types.
+is declared at all twelve types.
 Until the compiled code moves onto \library, the compiler's own library declares
 \VAR{asRR64} as a method called with parentheses, \EXP{x.\VAR{asRR64}()}, on
 \EXP{\mathbb{Z}32} and \EXP{\mathbb{N}32} only.
 Two numbers of different types compare by \EXP{=} where a coercion carries one
-into the other: for each of the library's fourteen coercions between number
+into the other: for each of the library's forty-one coercions between number
 types, the type converted to declares \EXP{=} at the type converted from, and
 that type declares \EXP{=} at the first, each converting the narrower operand as
 the coercion does.
-The library's eleven coercions from the two numeral types have no such pairs,
+The library's fifteen coercions from the two numeral types have no such pairs,
 since no value of a numeral type exists when a program runs
 (\secref{revival-numerals}).
 Two numbers of different types that no coercion joins, as a \EXP{\mathbb{Q}}
@@ -3051,7 +3205,7 @@ A later revision states the section's No Duplicates Rule on the relation without
 every call to which the other is applicable, with a box, and the box on Jan's
 example in the internal document gives that rule as its reason.
 A further revision has that box say that the factory of \library\ gives a
-\TYP{Vector} where its type argument is one of the eight number types and a
+\TYP{Vector} where its type argument is one of the twelve number types and a
 plain array where it is any other type, \TYP{Number} among them: the factory
 called the vector factory at its own type argument, which has no bound, an
 instance that the bound of a \TYP{Vector}'s element type refuses
@@ -5423,7 +5577,7 @@ The full reasoning is in
 \nolinkurl{explorations/reviews/integer-conversions-2026-11-06.md} in the
 revival's repository.
 \item[Effect] The interpreter computes each getter and each method as the text
-states, on all five types, and refuses \VAR{narrow} or \VAR{widen} of a value of
+states, on all nine types, and refuses \VAR{narrow} or \VAR{widen} of a value of
 \EXP{\mathbb{Z}} at the call, which finds no declaration.
 The compiled path, which until it is built on \library\ compiles against a
 smaller library of its own, declares of the getters only \VAR{asZZ32} of

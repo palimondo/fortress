@@ -227,6 +227,8 @@ value object RR32 extends { Number, StandardPartialOrder[\RR32\], StandardMinMax
             r
         end
       end
+    opr MINNUMMAX(self, b:RR32):(RR32,RR32) = (self MINNUM b, self MAX b)
+    opr MINMAXNUM(self, b:RR32):(RR32,RR32) = (self MIN b, self MAXNUM b)
 end
 
 (* A shift's count of any integer type as a ZZ32, for the shifts of an NN32: a
@@ -322,6 +324,8 @@ value object NN32 extends { AnyIntegral, Integral[\NN32\] }
         if other < self then (other, self) else (self, other) end
     opr MINNUM(self, other:NN32): NN32 = self MIN other
     opr MAXNUM(self, other:NN32): NN32 = self MAX other
+    floorAverage(self, other:NN32): NN32 = (self BITAND other) + ((self BITXOR other) <<< (-1))
+    ceilingAverage(self, other:NN32): NN32 = (self BITOR other) - ((self BITXOR other) <<< (-1))
 
     opr -(self):NN32 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedIntArith.unsignedIntOverflowingNeg")
@@ -377,6 +381,9 @@ value object NN32 extends { AnyIntegral, Integral[\NN32\] }
     opr RSHIFT(self,b:ZZ32):NN32 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedIntArith.unsignedIntBitRightShift")
     opr RSHIFT(self,b:AnyIntegral):NN32 = self RSHIFT countNN32(b)
+    opr <<<(self,b:ZZ32):NN32 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedIntArith.unsignedIntShift")
+    opr <<<(self,b:AnyIntegral):NN32 = self <<< countNN32(b)
     opr BITNOT(self):NN32 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedIntArith.unsignedIntBitNot")
     opr ^(self, b:ZZ32):NN32 =
@@ -433,6 +440,7 @@ value object ZZ8 extends { AnyIntegral, Integral[\ZZ8\] }
     opr =(self, b:ZZ64):Boolean = do c: ZZ64 = self; (c = b) end
     opr =(self, b:ZZ):Boolean = do c: ZZ = self; (c = b) end
     opr =(self, b:QQ):Boolean = do c: QQ = self; (c = b) end
+    opr =(self, b:RR64):Boolean = do c: RR64 = self; (c = b) end
     opr <(self, b:ZZ8):Boolean =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intLT")
     opr >(self, b:ZZ8):Boolean = b < self
@@ -448,6 +456,8 @@ value object ZZ8 extends { AnyIntegral, Integral[\ZZ8\] }
         if other < self then (other, self) else (self, other) end
     opr MINNUM(self, other:ZZ8): ZZ8 = self MIN other
     opr MAXNUM(self, other:ZZ8): ZZ8 = self MAX other
+    floorAverage(self, other:ZZ8): ZZ8 = (self BITAND other) + ((self BITXOR other) <<< (-1))
+    ceilingAverage(self, other:ZZ8): ZZ8 = (self BITOR other) - ((self BITXOR other) <<< (-1))
     opr -(self):ZZ8 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleByteArith.byteOverflowingNeg")
     opr DOTMINUS(self):ZZ8 =
@@ -502,6 +512,9 @@ value object ZZ8 extends { AnyIntegral, Integral[\ZZ8\] }
     opr RSHIFT(self,b:ZZ32):ZZ8 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleByteArith.byteBitRightShift")
     opr RSHIFT(self,b:AnyIntegral):ZZ8 = self RSHIFT countNN32(b)
+    opr <<<(self,b:ZZ32):ZZ8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleByteArith.byteShift")
+    opr <<<(self,b:AnyIntegral):ZZ8 = self <<< countNN32(b)
     opr BITNOT(self):ZZ8 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleByteArith.byteBitNot")
     opr ^(self, b:ZZ32):ZZ8 =
@@ -552,6 +565,7 @@ value object ZZ16 extends { AnyIntegral, Integral[\ZZ16\] }
     opr =(self, b:ZZ64):Boolean = do c: ZZ64 = self; (c = b) end
     opr =(self, b:ZZ):Boolean = do c: ZZ = self; (c = b) end
     opr =(self, b:QQ):Boolean = do c: QQ = self; (c = b) end
+    opr =(self, b:RR64):Boolean = do c: RR64 = self; (c = b) end
     opr <(self, b:ZZ16):Boolean =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intLT")
     opr >(self, b:ZZ16):Boolean = b < self
@@ -567,6 +581,8 @@ value object ZZ16 extends { AnyIntegral, Integral[\ZZ16\] }
         if other < self then (other, self) else (self, other) end
     opr MINNUM(self, other:ZZ16): ZZ16 = self MIN other
     opr MAXNUM(self, other:ZZ16): ZZ16 = self MAX other
+    floorAverage(self, other:ZZ16): ZZ16 = (self BITAND other) + ((self BITXOR other) <<< (-1))
+    ceilingAverage(self, other:ZZ16): ZZ16 = (self BITOR other) - ((self BITXOR other) <<< (-1))
     opr -(self):ZZ16 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleShortArith.shortOverflowingNeg")
     opr DOTMINUS(self):ZZ16 =
@@ -621,6 +637,9 @@ value object ZZ16 extends { AnyIntegral, Integral[\ZZ16\] }
     opr RSHIFT(self,b:ZZ32):ZZ16 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleShortArith.shortBitRightShift")
     opr RSHIFT(self,b:AnyIntegral):ZZ16 = self RSHIFT countNN32(b)
+    opr <<<(self,b:ZZ32):ZZ16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleShortArith.shortShift")
+    opr <<<(self,b:AnyIntegral):ZZ16 = self <<< countNN32(b)
     opr BITNOT(self):ZZ16 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleShortArith.shortBitNot")
     opr ^(self, b:ZZ32):ZZ16 =
@@ -670,6 +689,7 @@ value object NN8 extends { AnyIntegral, Integral[\NN8\] }
     opr =(self, b:ZZ64):Boolean = do c: ZZ64 = self; (c = b) end
     opr =(self, b:ZZ):Boolean = do c: ZZ = self; (c = b) end
     opr =(self, b:QQ):Boolean = do c: QQ = self; (c = b) end
+    opr =(self, b:RR64):Boolean = do c: RR64 = self; (c = b) end
     opr <(self, b:NN8):Boolean =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intLT")
     opr >(self, b:NN8):Boolean = b < self
@@ -685,6 +705,8 @@ value object NN8 extends { AnyIntegral, Integral[\NN8\] }
         if other < self then (other, self) else (self, other) end
     opr MINNUM(self, other:NN8): NN8 = self MIN other
     opr MAXNUM(self, other:NN8): NN8 = self MAX other
+    floorAverage(self, other:NN8): NN8 = (self BITAND other) + ((self BITXOR other) <<< (-1))
+    ceilingAverage(self, other:NN8): NN8 = (self BITOR other) - ((self BITXOR other) <<< (-1))
     opr -(self):NN8 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedByteArith.unsignedByteOverflowingNeg")
     opr DOTMINUS(self):NN8 =
@@ -739,6 +761,9 @@ value object NN8 extends { AnyIntegral, Integral[\NN8\] }
     opr RSHIFT(self,b:ZZ32):NN8 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedByteArith.unsignedByteBitRightShift")
     opr RSHIFT(self,b:AnyIntegral):NN8 = self RSHIFT countNN32(b)
+    opr <<<(self,b:ZZ32):NN8 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedByteArith.unsignedByteShift")
+    opr <<<(self,b:AnyIntegral):NN8 = self <<< countNN32(b)
     opr BITNOT(self):NN8 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedByteArith.unsignedByteBitNot")
     opr ^(self, b:ZZ32):NN8 =
@@ -788,6 +813,7 @@ value object NN16 extends { AnyIntegral, Integral[\NN16\] }
     opr =(self, b:ZZ64):Boolean = do c: ZZ64 = self; (c = b) end
     opr =(self, b:ZZ):Boolean = do c: ZZ = self; (c = b) end
     opr =(self, b:QQ):Boolean = do c: QQ = self; (c = b) end
+    opr =(self, b:RR64):Boolean = do c: RR64 = self; (c = b) end
     opr <(self, b:NN16):Boolean =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intLT")
     opr >(self, b:NN16):Boolean = b < self
@@ -803,6 +829,8 @@ value object NN16 extends { AnyIntegral, Integral[\NN16\] }
         if other < self then (other, self) else (self, other) end
     opr MINNUM(self, other:NN16): NN16 = self MIN other
     opr MAXNUM(self, other:NN16): NN16 = self MAX other
+    floorAverage(self, other:NN16): NN16 = (self BITAND other) + ((self BITXOR other) <<< (-1))
+    ceilingAverage(self, other:NN16): NN16 = (self BITOR other) - ((self BITXOR other) <<< (-1))
     opr -(self):NN16 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedShortArith.unsignedShortOverflowingNeg")
     opr DOTMINUS(self):NN16 =
@@ -857,6 +885,9 @@ value object NN16 extends { AnyIntegral, Integral[\NN16\] }
     opr RSHIFT(self,b:ZZ32):NN16 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedShortArith.unsignedShortBitRightShift")
     opr RSHIFT(self,b:AnyIntegral):NN16 = self RSHIFT countNN32(b)
+    opr <<<(self,b:ZZ32):NN16 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedShortArith.unsignedShortShift")
+    opr <<<(self,b:AnyIntegral):NN16 = self <<< countNN32(b)
     opr BITNOT(self):NN16 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedShortArith.unsignedShortBitNot")
     opr ^(self, b:ZZ32):NN16 =

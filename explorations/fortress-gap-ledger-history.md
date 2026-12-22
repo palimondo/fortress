@@ -23669,3 +23669,21 @@ note added
 note added
 
 | 1331 | against the one library the checker refuses a list display of one value of a type parameter: `wrap[\T\](x: T): List[\T\] = <\|x\|>` gives 'Could not check call to operator <\|_\|> - [\E\](E...)->List.List[\E\] is not applicable to an argument of type T.'; walk runs it | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/expressions/aggregate.tex`, "List Expressions" | `explorations/reviews/numeral-places-audit/chk/NpSideListTC.fss` | numeral places audit | The generic varargs operator `opr <\|[\E\] xs: E... \|>` (`Library/List.fsi:114`) is not applicable to one argument of an unbounded type parameter `T`. Not traced. Workaround: a generic of another shape, as `wrapB[\T\](x: T): Box[\T\]`. |
+
+### Row 1444
+
+rewritten
+
+| 1444 | the compiled checker meets a `ZZ32` value and a float numeral at `RR64` in an array literal or a join, but at one type parameter at their union, the value unconverted: `[k 2.5]` is an `RR64[2]`, `firstA(k, 2.5)` for `firstA[\T\](x: T, y: T): T` an `OR(ZZ32,RR64)` | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/expressions/aggregate.tex`, "Array Expressions" | none | climb batch 40b rung N's skeptic | siblings: 1373, 1413, 1415. A literal's element type is chosen as a type parameter's arguments are (aggregate.tex). The candidates tie, `QQ` and `RR64` for `k` and 2.5: `numeralMeeting` (`impls/Functionals.scala`) reads the numeral at its default there, as row 1413 reads 2.5's tie, but the promotion in `checkApplicableWithCoercion` reads numerals only where numerals alone fix the parameter, so the union instance stands. The same with 3000000000 at `OR(ZZ32,ZZ64)`. Walk gives `RR64` 3.0 and `ZZ64` 3. `FORTRESS_LIBRARY=one fortress typecheck` of `x1 = firstA(k, 2.5); y1: String = x1`: 'Right-hand side has type OR(ZZ32,RR64), but declared type is String.' |
+
+### Row 453
+
+note added
+
+| 453 | on the compiled path the compiler prelude's range generators split at the midpoint `z = lo+hi`, so a range whose bounds sum beyond `ZZ32` raises `IntegerOverflow` before its first element | NEGATIVE-VERIFIED | library bug (prelude) | `Specification/basic/expressions/ranges.tex`, "Ranges" | `ProjectFortress/compiler_tests/XXXSeqMidpointRungO.fss` | climb batch 6b rung O | At c124c6b65 the splits are `Library/CompilerLibrary.fss:361`, `:375`, `:385`, `:393`, `:402`, `:412`, each under "Danger of overflow here". `seq(1073741824:1073741826)` raises in `countedseqloop` (`:375`), where walk counts 3; so do ranges near the minimum and the parallel form. The range's `#` is a row of its own. Fix: the switch-over; the prelude's text is not repaired (P-38). Its overflow-free `floorAverage` (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:746-747`) shows a split without `lo+hi`. full text: history, R-453 |
+
+### Row 1307
+
+note added
+
+| 1307 | a compiled call never runs another component's more specific functional method: `choose(s)` at `s: S = Vo`, with an api's `choose(s: S)` and another api's trait `V extends S` that declares `choose(self)`, runs `choose(s: S)` | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/components/source-code.tex`, "Cross-Component Overloading" | ProjectFortress/compiler_tests/XXXCrossComponentDispatchMethod.test | climb batch 38c rung D, its skeptic | siblings: 1141, 894. The call's set adds no functional method (`ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala:1248` at b3d243863a), and a caller's overload method has no arm for one. With the trait and both declarations in one component, the compiled call runs the method. Walk prints 'method at V'; the base's compiled run 'top-level at S', as the rung's. |

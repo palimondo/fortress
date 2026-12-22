@@ -1,0 +1,16 @@
+(* A value of an 8- or 16-bit integer type does not coerce into RR32: a ZZ16, a ZZ8, an NN8 and an NN16 at an RR32 binding are each refused. *)
+component SmallIntegerNotIntoRR32Refused
+export Executable
+
+z16: ZZ16 = 3
+x16: RR32 = z16
+z8: ZZ8 = 3
+x8: RR32 = z8
+n8: NN8 = 3
+y8: RR32 = n8
+n16: NN16 = 3
+y16: RR32 = n16
+
+run(): () = println(x16 + x8 + y8 + y16)
+
+end

@@ -44,6 +44,7 @@ public final class simpleUnsignedShortArith {
     public static int unsignedShortLcm(int a, int b) { return SmallIntegers.lcm(a, b, MIN, MAX); }
     public static int unsignedShortOverflowingChoose(int n, int k) { return SmallIntegers.choose(n, k, MIN, MAX); }
     public static int unsignedShortPower(int a, int b) { return SmallIntegers.power(a, b, MIN, MAX); }
+    public static int unsignedShortShift(int a, int b) { return SmallIntegers.shift(a, b, MIN, MAX); }
 
     /* Arithmetic that keeps the low bits. */
     public static int unsignedShortWrappingAdd(int a, int b) { return SmallIntegers.wrap((long) a + b, MIN, MAX); }

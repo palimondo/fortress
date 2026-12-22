@@ -502,6 +502,14 @@ with each other and with equivalence operators
 \UnicodeOp{U+FE64}{SMALL LESS-THAN SIGN}{}{} \\
 \UnicodeOp{U+FF1C}{FULLWIDTH LESS-THAN SIGN}{}{}
 \end{tabbing}
+\revision{revival-checked-shift}{On the integer types \library\ declare
+VERY MUCH LESS-THAN, \EXP{\lll} (\texttt{<<<}), as the checked shift of
+\secref{basic-integers}, which answers an integer, not a boolean.
+It parses as a less-than operator all the same, so that a checked shift beside a
+comparison or another checked shift is written in parentheses, as
+\EXP{(x \lll k) = y}.
+VERY MUCH GREATER-THAN, \EXP{\ggg} (\texttt{>>>}), has no declaration in
+\library; the checked shift at a negative count shifts to the right.}
 
 The following are greater-than operators.  They may be mixed and chained
 with each other and with equivalence operators

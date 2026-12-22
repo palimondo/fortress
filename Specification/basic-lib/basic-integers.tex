@@ -16,36 +16,58 @@
 The trait \EXP{\mathbb{Z}} (\STR{ZZ}) encompasses all finite integers,
 the results of starting from \EXP{0} and repeatedly adding or subtracting \EXP{1} a finite number of times.
 
-\Library\ also declare four integer types of fixed size.
-The five integer types are these:
+\Library\ also declare eight integer types of fixed size.
+The nine integer types are these:
 
 \begin{tabbing}
-\EXP{\mathbb{Z}} (\STR{ZZ}) is the set of integers (it coerces from \EXP{\mathbb{Z}64}, \EXP{\mathbb{Z}32}, \EXP{\mathbb{N}64}, and \EXP{\mathbb{N}32}).
+\EXP{\mathbb{Z}} (\STR{ZZ}) is the set of integers (it coerces from \EXP{\mathbb{Z}64}, \EXP{\mathbb{Z}32}, \EXP{\mathbb{Z}16}, \EXP{\mathbb{Z}8}, \EXP{\mathbb{N}64}, \EXP{\mathbb{N}32}, \EXP{\mathbb{N}16}, and \EXP{\mathbb{N}8}).
 \\
-\EXP{\mathbb{Z}64} (\STR{ZZ64}) is the set of integers representable in 64-bit two's-complement form (it coerces from \EXP{\mathbb{Z}32} and \EXP{\mathbb{N}32}).
+\EXP{\mathbb{Z}64} (\STR{ZZ64}) is the set of integers representable in 64-bit two's-complement form (it coerces from \EXP{\mathbb{Z}32}, \EXP{\mathbb{Z}16}, \EXP{\mathbb{Z}8}, \EXP{\mathbb{N}32}, \EXP{\mathbb{N}16}, and \EXP{\mathbb{N}8}).
 \\
-\EXP{\mathbb{Z}32} (\STR{ZZ32}) is the set of integers representable in 32-bit two's-complement form.
+\EXP{\mathbb{Z}32} (\STR{ZZ32}) is the set of integers representable in 32-bit two's-complement form (it coerces from \EXP{\mathbb{Z}16}, \EXP{\mathbb{Z}8}, \EXP{\mathbb{N}16}, and \EXP{\mathbb{N}8}).
 \\
-\EXP{\mathbb{N}64} (\STR{NN64}) is the set of integers representable in 64-bit unsigned binary form (it coerces from \EXP{\mathbb{N}32}).
+\EXP{\mathbb{Z}16} (\STR{ZZ16}) is the set of integers representable in 16-bit two's-complement form (it coerces from \EXP{\mathbb{Z}8} and \EXP{\mathbb{N}8}).
 \\
-\EXP{\mathbb{N}32} (\STR{NN32}) is the set of integers representable in 32-bit unsigned binary form.
+\EXP{\mathbb{Z}8} (\STR{ZZ8}) is the set of integers representable in 8-bit two's-complement form.
+\\
+\EXP{\mathbb{N}64} (\STR{NN64}) is the set of integers representable in 64-bit unsigned binary form (it coerces from \EXP{\mathbb{N}32}, \EXP{\mathbb{N}16}, and \EXP{\mathbb{N}8}).
+\\
+\EXP{\mathbb{N}32} (\STR{NN32}) is the set of integers representable in 32-bit unsigned binary form (it coerces from \EXP{\mathbb{N}16} and \EXP{\mathbb{N}8}).
+\\
+\EXP{\mathbb{N}16} (\STR{NN16}) is the set of integers representable in 16-bit unsigned binary form (it coerces from \EXP{\mathbb{N}8}).
+\\
+\EXP{\mathbb{N}8} (\STR{NN8}) is the set of integers representable in 8-bit unsigned binary form.
 \end{tabbing}
 
 Like every number type, each of them is a subtype of \TYP{Number} and of no other
 number type (\secref{basic-rationals}), and each coerces into \EXP{\mathbb{Q}}.
 An integer type coerces from each other integer type all of whose values it holds,
 as listed above; every other conversion between integer types is written explicitly.
+\EXP{\mathbb{Z}32}, \EXP{\mathbb{Z}16}, \EXP{\mathbb{Z}8}, \EXP{\mathbb{N}16} and
+\EXP{\mathbb{N}8} also coerce into \EXP{\mathbb{R}64}, and no integer type coerces
+into \EXP{\mathbb{R}32} (\secref{basic-rationals}).
+\revision{revival-small-integers}{Before this revision the passage named five
+integer types, and \library\ declared no integer type of 8 or 16 bits, though
+\secref{types-libraries} names \EXP{\mathbb{Z}8}, \EXP{\mathbb{Z}16},
+\EXP{\mathbb{N}8} and \EXP{\mathbb{N}16} among the fixed-size integers.
+\Library\ now declare the four, with the coercions listed above, their coercion
+into \EXP{\mathbb{R}64} (\secref{revival-int-float}), the getters of the next
+paragraph, and the shifts.}
 
-Among the explicit conversions, each of the five integer types has the getters
-\VAR{asZZ32}, \VAR{asZZ64}, \VAR{asNN32}, \VAR{asNN64} and \VAR{asZZ}, which
-convert a value to \EXP{\mathbb{Z}32}, \EXP{\mathbb{Z}64}, \EXP{\mathbb{N}32},
+Among the explicit conversions, each of the nine integer types has the getters
+\VAR{asZZ8}, \VAR{asZZ16}, \VAR{asNN8}, \VAR{asNN16}, \VAR{asZZ32},
+\VAR{asZZ64}, \VAR{asNN32}, \VAR{asNN64} and \VAR{asZZ}, which
+convert a value to \EXP{\mathbb{Z}8}, \EXP{\mathbb{Z}16}, \EXP{\mathbb{N}8},
+\EXP{\mathbb{N}16}, \EXP{\mathbb{Z}32}, \EXP{\mathbb{Z}64}, \EXP{\mathbb{N}32},
 \EXP{\mathbb{N}64} and \EXP{\mathbb{Z}} and keep the value: where the type
 converted to does not hold the value, \TYP{IntegerOverflow} is thrown.
 The getter to a value's own type returns the value, and a getter to a type that
 coerces from the value's type gives the value of the coercion.
 Each fixed-size type also has a getter that keeps the bits of a value and reads
-them at the same width with the other sign: \VAR{bitsAsNN32} of
-\EXP{\mathbb{Z}32}, \VAR{bitsAsNN64} of \EXP{\mathbb{Z}64}, \VAR{bitsAsZZ32} of
+them at the same width with the other sign: \VAR{bitsAsNN8} of
+\EXP{\mathbb{Z}8}, \VAR{bitsAsNN16} of \EXP{\mathbb{Z}16}, \VAR{bitsAsNN32} of
+\EXP{\mathbb{Z}32}, \VAR{bitsAsNN64} of \EXP{\mathbb{Z}64}, \VAR{bitsAsZZ8} of
+\EXP{\mathbb{N}8}, \VAR{bitsAsZZ16} of \EXP{\mathbb{N}16}, \VAR{bitsAsZZ32} of
 \EXP{\mathbb{N}32} and \VAR{bitsAsZZ64} of \EXP{\mathbb{N}64}.
 
 The methods \VAR{narrow}, \VAR{widen}, \VAR{signed}, \VAR{unsigned} and
@@ -57,13 +79,16 @@ congruent to the argument modulo \EXP{2^{32}}.
 A value that the narrower type holds is unchanged; any other wraps.
 The method \VAR{widen} converts a value of \EXP{\mathbb{Z}32} to
 \EXP{\mathbb{Z}64} and a value of \EXP{\mathbb{N}32} to \EXP{\mathbb{N}64}, and
-\VAR{big} a value of any integer type to \EXP{\mathbb{Z}}, each keeping the value.
+\VAR{big} a value of \EXP{\mathbb{Z}} or of any integer type of 32 or 64 bits to
+\EXP{\mathbb{Z}}, each keeping the value.
 The method \VAR{unsigned} converts a value of \EXP{\mathbb{Z}32} to
 \EXP{\mathbb{N}32} and a value of \EXP{\mathbb{Z}64} to \EXP{\mathbb{N}64}, and
 \VAR{signed} converts the other way, each keeping the bits as the getters
 \VAR{bitsAsNN32}, \VAR{bitsAsNN64}, \VAR{bitsAsZZ32} and \VAR{bitsAsZZ64} do.
-Each of the five methods is declared on every integer type to which it applies,
-and returns a value of its result type unchanged: \VAR{narrow} of
+Each of the five methods is declared on every integer type of 32 or 64 bits and
+on \EXP{\mathbb{Z}} to which it applies, and on no integer type of 8 or 16 bits,
+which has the getters alone for its explicit conversions; each
+returns a value of its result type unchanged: \VAR{narrow} of
 \EXP{\mathbb{Z}32} and of \EXP{\mathbb{N}32}, \VAR{widen} of \EXP{\mathbb{Z}64}
 and of \EXP{\mathbb{N}64}, \VAR{signed} of \EXP{\mathbb{Z}32} and of
 \EXP{\mathbb{Z}64}, \VAR{unsigned} of \EXP{\mathbb{N}32} and of
@@ -76,7 +101,7 @@ two paragraphs above state the getters and the methods the revival decided for
 them, and \VAR{narrow} no longer converts a value of \EXP{\mathbb{Z}}.}
 
 The operators \OPR{LSHIFT} and \OPR{RSHIFT} shift the bits of an integer of any of
-the five types by a count of any integer type, and return a value of the type of
+the nine types by a count of any integer type, and return a value of the type of
 the integer shifted.
 On \EXP{\mathbb{Z}}, \EXP{x \OPR{LSHIFT} k} is \EXP{\VAR{shift}(x,k)} and
 \EXP{x \OPR{RSHIFT} k} is \EXP{\VAR{shift}(x,-k)}.
@@ -773,6 +798,46 @@ On \EXP{\mathbb{Z}}, the operators \OPR{LSHIFT} and \OPR{RSHIFT} compute this
 shift with the count and with its negation.
 \revision{revival-shifts}{The Working Draft of February 2011 did not say how
 large a count may be or what happens when the result cannot be represented.}
+
+
+%%   opr <<<(self, k: AnyIntegral): ZZ
+\Method{\EXP{\KWD{opr} \mathord{\lll}(\KWD{self}, k\COLON \TYP{AnyIntegral})\COLON \mathbb{Z}}}
+
+The checked shift \EXP{x \lll k}, spelled \texttt{<<<}, is
+\EXP{\lfloor x \cdot 2^k \rfloor}, the value of \EXP{\VAR{shift}(x,k)}, as a value
+of the type of \VAR{x}; every integer type declares it, with a count of any
+integer type, read by its value.
+On \EXP{\mathbb{Z}} it is \VAR{shift}.
+On a fixed-size type, where that value lies outside the type,
+\TYP{IntegerOverflow} is thrown: unlike \OPR{LSHIFT}, the checked shift loses no
+bit silently.
+A negative count shifts to the right, and one whose magnitude is at or beyond the
+width gives \EXP{0}, or \EXP{-1} for a negative \VAR{x}.
+Since \EXP{\lll} is also a less-than operator (\secref{precedence:relops}), a
+checked shift beside a comparison is written in parentheses, as
+\EXP{(x \lll k) = y}.
+
+%%   floorAverage(self, other: ZZ): ZZ
+\Method{\EXP{\VAR{floorAverage}(\KWD{self}, \VAR{other}\COLON \mathbb{Z})\COLON \mathbb{Z}}}
+%%   ceilingAverage(self, other: ZZ): ZZ
+\Method{\EXP{\VAR{ceilingAverage}(\KWD{self}, \VAR{other}\COLON \mathbb{Z})\COLON \mathbb{Z}}}
+
+The result of \EXP{\VAR{floorAverage}(x,y)} is \EXP{\lfloor (x+y)/2 \rfloor}, and
+the result of \EXP{\VAR{ceilingAverage}(x,y)} is \EXP{\lceil (x+y)/2 \rceil}.
+Every integer type declares both, at its own type, so that a call over two integer
+types answers at the type into which both arguments coerce, and neither throws
+\TYP{IntegerOverflow}: the result lies between the two arguments, also where their
+sum does not fit the type.
+
+\Library\ also declare the least and the greatest value of each fixed-size integer
+type as a constant of that type: \STR{ZZ8{\char'137}MIN} and \STR{ZZ8{\char'137}MAX}, \STR{ZZ16{\char'137}MIN} and \STR{ZZ16{\char'137}MAX}, \STR{ZZ32{\char'137}MIN} and \STR{ZZ32{\char'137}MAX}, \STR{ZZ64{\char'137}MIN} and \STR{ZZ64{\char'137}MAX}, \STR{NN8{\char'137}MIN} and \STR{NN8{\char'137}MAX}, \STR{NN16{\char'137}MIN} and \STR{NN16{\char'137}MAX}, \STR{NN32{\char'137}MIN} and \STR{NN32{\char'137}MAX}, and \STR{NN64{\char'137}MIN} and \STR{NN64{\char'137}MAX}.
+\revision{revival-checked-shift}{The Working Draft of February 2011 named neither
+the checked shift, nor \VAR{floorAverage} and \VAR{ceilingAverage}, nor these
+constants.
+The three entries above state them as \library\ declare them, on every integer type
+and every fixed-size integer type, from the designs of the team's compiled path,
+which declared them on \EXP{\mathbb{Z}}, \EXP{\mathbb{Z}64}, \EXP{\mathbb{Z}32},
+\EXP{\mathbb{N}64} and \EXP{\mathbb{N}32}.}
 
 
 %%   bit(self, k: IndexInt): Bit

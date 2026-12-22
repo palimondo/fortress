@@ -45,6 +45,7 @@ public final class simpleByteArith {
     public static int byteLcm(int a, int b) { return SmallIntegers.lcm(a, b, MIN, MAX); }
     public static int byteOverflowingChoose(int n, int k) { return SmallIntegers.choose(n, k, MIN, MAX); }
     public static int bytePower(int a, int b) { return SmallIntegers.power(a, b, MIN, MAX); }
+    public static int byteShift(int a, int b) { return SmallIntegers.shift(a, b, MIN, MAX); }
 
     /* Arithmetic that keeps the low bits. */
     public static int byteWrappingAdd(int a, int b) { return SmallIntegers.wrap((long) a + b, MIN, MAX); }

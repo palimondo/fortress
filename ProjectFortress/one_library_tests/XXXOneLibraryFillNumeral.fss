@@ -1,0 +1,10 @@
+(* A numeral at the fill of an array takes the array's element type, ZZ64 here. *)
+component XXXOneLibraryFillNumeral
+export Executable
+
+run(): () = do
+    a = array1[\ZZ64,2\]().fill(1)
+    println(a[0])
+  end
+
+end
