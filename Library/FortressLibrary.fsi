@@ -102,10 +102,12 @@ trait Comparison
         extends { StandardPartialOrder[\Comparison\] }
         comprises { Unordered, TotalComparison }
     abstract getter asString(): String
+    getter asExprString(): String
     opr =(self, other:Comparison): Boolean
     opr LEXICO(self, other:Comparison): Comparison
     opr LEXICO(self, other:()->Comparison): Comparison
     opr SQCAP(self, other:Comparison): Comparison
+    opr SQCAP(self, other:()->Comparison): Comparison
     abstract opr CONVERSE(self): Comparison
 end
 
@@ -2743,6 +2745,9 @@ trait String extends { StandardTotalOrder[\String\], ZeroIndexed[\Char\], Delega
 
     upto(c: Char): String
     beyond(c: Char): String
+    backto(c: Char): String
+    before(c: Char): String
+    lastIndexOf(c: Char): Maybe[\ZZ32\]
 
     (** The operator %||% with at least one String argument converts to string and
         appends **)

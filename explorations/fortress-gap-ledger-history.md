@@ -23591,3 +23591,15 @@ rewritten
 rewritten
 
 | 436 | under walk, an empty or filtered `SUM` over an additive group that is not a number type ends in `CastError`: the identity's fallback casts the numeral `0` to the group, not its `zero` | NEGATIVE-VERIFIED | library gap vs spec (library) | `basic/expressions/reductions.tex`, "Summations and Other Reduction Expressions"; `basic/evaluation/reduction.tex`, "Reduction Variables"; `Specification-1.0-frozen/advanced-lib/algebraic-constraints.tex:794-797`, "Operators and Their Properties" | `ProjectFortress/tests/XXXEmptyGroupSumRungF.fss` | climb batch 6 rung F | `SUM[\M7\][i <- 0#0] M7(i)` (a user `AdditiveGroup[\M7\]` with its `zero`) ends in `CastError`, and so does `SUM[\M5\][i <- 1#4, i > 2] M5(i)`; an unfiltered nonempty sum runs. `SumReduction.empty()` (`Library/FortressLibrary.fss:3702` at 5657631793) calls `additiveIdentity`, whose `else => cast[\T\](0)` (`:3663`) casts a numeral; `multiplicativeIdentity`'s `else => cast[\T\](1)` (`:3680`) does so for `PROD`. Workaround: accumulate in a `seq` loop that starts from the group's `zero`. Repair: `HasIdentity` (P-78; `perf-probes/where-clauses/REPORT.md` B.4). full text: history, R-436 |
+
+### Row 363
+
+rewritten
+
+| 363 | **`asDebugString` of an object with no `asString` of its own differs between the paths**: walk prints `a Box: Box`, the compiled path `Box` | NEGATIVE-VERIFIED | implementation gap (prelude) | silent | none | climb batch 3 rung S | Walk's `asDebugString` is article + `ilkName` + `": "` + `asString` (`ProjectFortress/LibraryBuiltin/FortressBuiltin.fss:42-47`); the compiled `Object`'s is `self.asString` (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:357`), the article body commented out, lacking a compiled `ilkName`. `ProjectFortress/not_working_library_tests/Comparison1.fss:33-36` asserts `U.asDebugString = "Unordered"`, which the article form changes. By the curator's decision, a debug marker belongs in `asDebugString`, not in the printed form. The team's `one_library_tests/ComparisonTest1.fss:33-36` asserts the prelude's form; the one library's: `a Unordered: Unordered`. full text: history, R-363 |
+
+### Row 914
+
+rewritten
+
+| 914 | under walk `String`'s `upto` and `beyond` stop with `EmptyReduction` at a character past U+FFFF that the string holds, as `"a😀b".upto('1F600')`; compiled, the prelude's `beyond` cuts one unit early and answers a string that starts with the lone surrogate U+DE00 | NEGATIVE-VERIFIED | library bug (library) | silent | none | review strings-in-fortress-2026-11-07 | `upto` and `beyond` test `c IN self`, which a `FlatString` answers by `javaIndexOf`, Java's `indexOf(int)`, which finds the code point; then `BIG MIN` takes each `i` with `self[i]=c`, but `self[i]` is a unit, so none matches (`Library/FortressLibrary.fss:4408-4418`, `Library/FlatString.fss:115`, at 1176c7979). Expected: 'a' and 'b'. The prelude's `beyond` takes `substring(k+1, \|self\|)` (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:446`): size 2, first code point 56832. `bin/fortress` on `println("a😀b".upto('1F600').size)`: 'EmptyReduction' at `Library/FortressLibrary.fss:3308`. |

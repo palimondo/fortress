@@ -34,6 +34,28 @@ pieceKind(s: String): String = typecase s of
     else => "String"
   end
 
+lastOccurrence(): () = do
+    s = "a/b/c"
+    assert(s.backto('/'), "c", "backto, the text after the last slash")
+    assert(s.before('/'), "a/b", "before, the text before the last slash")
+    assert(s.lastIndexOf('/').get, 3, "lastIndexOf, the last slash")
+    assert(s.backto('x'), s, "backto an absent character is the whole string")
+    assert(s.before('x'), "", "before an absent character is empty")
+    assert(s.lastIndexOf('x').isEmpty, "lastIndexOf of an absent character is Nothing")
+    rope: String = ("ab"^40) || "c" || ("ac"^40)
+    assert(rope.lastIndexOf('c').get, 160, "lastIndexOf on a rope")
+    assert(rope.backto('b'), "c" || ("ac"^40), "backto on a rope")
+    assert(rope.before('b'), ("ab"^39) || "a", "before on a rope")
+end
+
+firstIndex(): () = do
+    rope: String = ("ab"^40) || "c" || ("ac"^40)
+    assert(rope.depth > 0, "the concatenation is a rope")
+    assert(rope.indexOf('c').get, 80, "indexOf on a rope answers the first index")
+    assert(rope.indexOf('x').isEmpty, "indexOf of an absent character is Nothing")
+    assert((rope || char(128512)).indexOf(char(128512)).get, 161, "indexOf on a rope answers the first index of a character past U+FFFF, as on its flat form")
+end
+
 run() = do
     a = "a"^20
     b = "bcdefghijklmnopqrstu"
@@ -160,6 +182,8 @@ run() = do
     assert(out.collected, "abc1(2,3)", "print writes its arguments' strings in order")
     out.println("x")
     assert(out.collected, "abc1(2,3)x" || newline, "println writes its argument and a newline")
+    firstIndex()
+    lastOccurrence()
     println("pieces " cs " " sub)
     println("PASS")
 end

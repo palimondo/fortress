@@ -134,6 +134,7 @@ trait Comparison
         extends { StandardPartialOrder[\Comparison\] }
         comprises { Unordered, TotalComparison }
     getter asString(): String
+    getter asExprString(): String = self.asString
     opr =(self, other:Comparison): Boolean = false
     (** Lexicographic ordering.  First non-equal comparison dictates result. *)
     opr LEXICO(self, other:Comparison): Comparison = Unordered
@@ -4925,6 +4926,20 @@ trait String extends { StandardTotalOrder[\String\], ZeroIndexed[\Char\], Delega
         n = BIG MIN[\ZZ32\][i <- self.indices, self[i]=c] i
         self[ (n+1): ]
       else "" end
+
+    backto(c: Char): String =
+      if n <- self.lastIndexOf(c) then self[ (n+1): ] else self end
+
+    before(c: Char): String =
+      if n <- self.lastIndexOf(c) then self[ 0#n ] else "" end
+
+    lastIndexOf(c: Char): Maybe[\ZZ32\] =
+      if c IN self then
+        Just[\ZZ32\](BIG MAX[\ZZ32\][i <- self.indices, self[i]=c] i)
+      else Nothing[\ZZ32\] end
+
+    (** A string's indexOf answers the first index at which c can be found. **)
+    indexOf(c: Char): Maybe[\ZZ32\] = self.asFlatString.indexOf(c)
 
     (** The operator %||% with at least one String argument converts
         to String and concatenates **)

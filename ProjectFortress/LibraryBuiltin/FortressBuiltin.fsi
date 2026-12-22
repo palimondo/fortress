@@ -525,6 +525,69 @@ value object Char extends { StandardTotalOrder[\Char\] }
     toUpperCase(self): Char
 end
 
+(*) Character properties
+characterMinSupplementaryCodePoint: ZZ32
+characterMinRadix: ZZ32
+characterMaxRadix: ZZ32
+
+(*) Character categories, which getType answers
+characterUnassigned: ZZ32
+characterUppercaseLetter: ZZ32
+characterLowercaseLetter: ZZ32
+characterTitlecaseLetter: ZZ32
+characterModifierLetter: ZZ32
+characterOtherLetter: ZZ32
+characterNonSpacingMark: ZZ32
+characterEnclosingMark: ZZ32
+characterCombiningSpacingMark: ZZ32
+characterDecimalDigitNumber: ZZ32
+characterLetterNumber: ZZ32
+characterOtherNumber: ZZ32
+characterSpaceSeparator: ZZ32
+characterLineSeparator: ZZ32
+characterParagraphSeparator: ZZ32
+characterControl: ZZ32
+characterFormat: ZZ32
+characterPrivateUse: ZZ32
+characterSurrogate: ZZ32
+characterDashPunctuation: ZZ32
+characterStartPunctuation: ZZ32
+characterEndPunctuation: ZZ32
+characterConnectorPunctuation: ZZ32
+characterOtherPunctuation: ZZ32
+characterMathSymbol: ZZ32
+characterCurrencySymbol: ZZ32
+characterModifierSymbol: ZZ32
+characterOtherSymbol: ZZ32
+characterInitialQuotePunctuation: ZZ32
+characterFinalQuotePunctuation: ZZ32
+
+(*) Character directionality, which getDirectionality answers
+characterDirectionalityUndefined: ZZ32
+characterDirectionalityLeftToRight: ZZ32
+characterDirectionalityRightToLeft: ZZ32
+characterDirectionalityRightToLeftArabic: ZZ32
+characterDirectionalityEuropeanNumber: ZZ32
+characterDirectionalityEuropeanNumberSeparator: ZZ32
+characterDirectionalityEuropeanNumberTerminator: ZZ32
+characterDirectionalityArabicNumber: ZZ32
+characterDirectionalityCommonNumberSeparator: ZZ32
+characterDirectionalityNonspacingMark: ZZ32
+characterDirectionalityBoundaryNeutral: ZZ32
+characterDirectionalityParagraphSeparator: ZZ32
+characterDirectionalitySegmentSeparator: ZZ32
+characterDirectionalityWhitespace: ZZ32
+characterDirectionalityOtherNeutrals: ZZ32
+characterDirectionalityLeftToRightEmbedding: ZZ32
+characterDirectionalityLeftToRightOverride: ZZ32
+characterDirectionalityRightToLeftEmbedding: ZZ32
+characterDirectionalityRightToLeftOverride: ZZ32
+characterDirectionalityPopDirectionalFormat: ZZ32
+characterDirectionalityLeftToRightIsolate: ZZ32
+characterDirectionalityRightToLeftIsolate: ZZ32
+characterDirectionalityFirstStrongIsolate: ZZ32
+characterDirectionalityPopDirectionalIsolate: ZZ32
+
 object Thread[\T\](fcn:()->T)
     val():T
     ready():Boolean
