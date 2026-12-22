@@ -1,0 +1,16 @@
+(* An abstract field declares an abstract getter, so an object that inherits the field and defines neither it nor a getter of its name is refused (basic/traits.tex, section "Abstract Field Declarations"). *)
+component XXXAbstractFieldUndefined
+export Executable
+
+trait R
+  y: ZZ32
+end
+object I extends R end
+
+run(): () = do
+    r: R = I
+    println("REACHED")
+    println(r.y)
+  end
+
+end

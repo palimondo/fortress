@@ -1,0 +1,15 @@
+component XXXFieldGetterTypeRefusedWalk
+export Executable
+
+(* The type of a field is a subtype of the return type of its explicit getter, so a getter of type String beside a field of type ZZ32 is refused (basic/declarations.tex, section "Reach and Scope of Declarations"). *)
+
+object O
+  x: ZZ32 = 5
+  getter x(): String = "a"
+end
+
+run(): () = do
+    println(O.x)
+  end
+
+end
