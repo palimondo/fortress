@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "batch": "42c",
-  "landed_at": "2026-12-20T15:38:50Z",
-  "commit": "8d7128af6",
+  "batch": "42d",
+  "landed_at": "2026-12-22T19:03:00Z",
+  "commit": "386ad8751",
   "phases": [
     {"n": 1, "name": "What is decided", "status": "done", "batches": 2, "rungs": 4},
     {"n": 2, "name": "The tower flips", "status": "done", "batches": 4, "rungs": 7},
     {"n": 3, "name": "The checker at zero", "status": "done", "batches": 23, "rungs": 81},
-    {"n": 4, "name": "The switch-over", "status": "active", "batches": 33, "rungs": 142},
+    {"n": 4, "name": "The switch-over", "status": "active", "batches": 34, "rungs": 149},
     {"n": 5, "name": "microGPT compiles", "status": "done", "batches": 5, "rungs": 19},
-    {"n": 6, "name": "microGPT fast", "status": "active", "batches": 6, "rungs": 14}
+    {"n": 6, "name": "microGPT fast", "status": "active", "batches": 7, "rungs": 18}
   ],
   "batches_before_plan": 7,
   "rungs_before_plan": 27,
@@ -17,9 +17,9 @@
   "distance": 0,
   "bindings": {"both": 402, "of": 430},
   "microgpt": {"walk": {"pass": 3, "of": 3}, "compiled": {"pass": 3, "of": 3}},
-  "tests": {"run": 4513, "failed": 0},
+  "tests": {"run": 4551, "failed": 0},
   "step_ms": {"c4": 10.81, "c5": 10.05, "java": 0.113, "facts": ["F-508", "F-355"]},
-  "next": "42d",
+  "next": null,
   "rungs": [
     {"batch": "ladder climb", "rung": "1", "phase": "0", "label": "Equality in the compiler prelude"},
     {"batch": "ladder climb", "rung": "2", "phase": "0", "label": "HasRank in the compiler prelude"},
@@ -314,7 +314,18 @@
     {"batch": "batch 42c", "rung": "Z3", "phase": "4", "label": "sizes decided once more"},
     {"batch": "batch 42c", "rung": "G2", "phase": "4", "label": "dotted and functional names refused by name binding"},
     {"batch": "batch 42c", "rung": "A2", "phase": "6", "label": "alias text and where-clause aliases"},
-    {"batch": "batch 42c", "rung": "P", "phase": "6", "label": "pinning programs' correctness tests"}
+    {"batch": "batch 42c", "rung": "P", "phase": "6", "label": "pinning programs' correctness tests"},
+    {"batch": "batch 42d", "rung": "V", "phase": "4", "label": "ComparisonTest1 on both paths and prelude names carried"},
+    {"batch": "batch 42d", "rung": "I2", "phase": "6", "label": "8- and 16-bit types into RR64 and prelude integer designs carried"},
+    {"batch": "batch 42d", "rung": "N", "phase": "6", "label": "integer ranges in one table"},
+    {"batch": "batch 42d", "rung": "Z4", "phase": "4", "label": "sizes decided at coercions constructors and references"},
+    {"batch": "batch 42d", "rung": "K3", "phase": "6", "label": "one template-parameter rule"},
+    {"batch": "batch 42d", "rung": "C6", "phase": "4", "label": "compiled generic call reaches a plain declaration"},
+    {"batch": "batch 42d", "rung": "D4", "phase": "4", "label": "operator-parameter methods under walk"},
+    {"batch": "batch 42d", "rung": "W4", "phase": "4", "label": "Map's one member and dotted methods of two lengths"},
+    {"batch": "batch 42d", "rung": "G3", "phase": "4", "label": "dotted and functional names in one body refused"},
+    {"batch": "batch 42d", "rung": "A3", "phase": "6", "label": "aliases and exported where clauses compared"},
+    {"batch": "batch 42d", "rung": "J", "phase": "4", "label": "array store unit test repaired"}
   ],
   "yardsticks": [
     {"program": "java", "step_ms": 0.116, "positions": 16},
