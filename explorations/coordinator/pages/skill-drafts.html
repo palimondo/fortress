@@ -1,7 +1,7 @@
 <title>Held rule drafts</title>
 <meta name="claude:search" content="A review page of changes to a project&#39;s coordinator skill, each a numbered item with its place, the changed sentences struck through or underlined, and a short reason. A reader goes through the landed changes oldest first and selects an item to have it read aloud. It looks like a change log or a tracked-changes review, with references and a glossary at the end.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Version 77, 22 December 2026: seventy-five landed changes of the coordinator skill, none read, each in the fixed frame that the curator approved: title, legend, place, the changed sentences, and a short reason for each change; no draft waits for the curator&#39;s yes.">
+<meta name="description" content="Version 78, 22 December 2026: eighty landed changes of the coordinator skill, none read, each in the fixed frame that the curator approved: title, legend, place, the changed sentences, and a short reason for each change; five drafts wait for the curator&#39;s yes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
@@ -123,8 +123,8 @@ section.part.group > details.beside { margin-top: 22px; }
 
 <div class="page">
 <header class="masthead">
-<p class="eyebrow">Fortress revival &middot; coordinator skill &middot; skill drafts &middot; version 77 &middot; 22 December 2026</p>
-<h1>Held rule drafts, version 77</h1>
+<p class="eyebrow">Fortress revival &middot; coordinator skill &middot; skill drafts &middot; version 78 &middot; 22 December 2026</p>
+<h1>Held rule drafts, version 78</h1>
 <p class="standfirst">Each change of the coordinator skill, as it reads now. A landed change stays here until the curator has read it, and a draft until the curator&rsquo;s yes.</p>
 </header>
 
@@ -212,16 +212,25 @@ section.part.group > details.beside { margin-top: 22px; }
 <li><a href="#l194">194 &middot; The bullet on commits gives one form of the command</a></li>
 <li><a href="#l203">203 &middot; Only a question that is the curator&rsquo;s to decide is put to the curator</a></li>
 <li><a href="#l204">204 &middot; An Agent-tool worker&rsquo;s wait is the only tool call of its message</a></li>
+<li><a href="#l205">205 &middot; The record is searched before a brief and before an explanation, by one sentence in one place</a></li>
+<li><a href="#l206">206 &middot; A fix starts at once, and only the part that must wait waits</a></li>
+<li><a href="#l207">207 &middot; What a landing changes in FACTS and POSITIONS is read at each landing</a></li>
+<li><a href="#l208">208 &middot; The merged-diff review happens once in each run</a></li>
+<li><a href="#l209">209 &middot; Sentences cut that say again what stands beside them or elsewhere in the skill</a></li>
 </ul>
 <h3>Proposed changes</h3>
 <ul>
-<li>None: no draft waits.</li>
+<li><a href="#d210">210 &middot; A reply is no larger than what the message asks for</a></li>
+<li><a href="#d211">211 &middot; The coordinator is a partner in the design discussion</a></li>
+<li><a href="#d212">212 &middot; A yes to an entry of POSITIONS rests on what the entry means, in plain words</a></li>
+<li><a href="#d213">213 &middot; The curator&rsquo;s words in an entry&rsquo;s history hold over the entry&rsquo;s text</a></li>
+<li><a href="#d214">214 &middot; The curator gets only what is the curator&rsquo;s to decide, in eight more passages</a></li>
 </ul>
 </nav>
 
 <section id="s1" class="part">
 <h2>Landed since the curator&rsquo;s last approval</h2>
-<p>Seventy-five items, oldest first, none read yet. Items 188 to 194, 203 and 204 are new on 22 December, and items 140 and 174 have a new fold. You have read every earlier item, and item 148. Each reason opens with its kind: a new rule, a changed rule, or no new rule. In the quoted skill text, &ldquo;you&rdquo; is the coordinator.</p>
+<p>Eighty items, oldest first, none read yet. Items 188 to 194 and 203 to 209 are new on 22 December, and items 130, 140 and 174 have a new fold. You have read every earlier item, and item 148. Each reason opens with its kind: a new rule, a changed rule, or no new rule. In the quoted skill text, &ldquo;you&rdquo; is the coordinator.</p>
 <p>An item headed &ldquo;Landed with its default, for your review&rdquo; holds a change of a kind that waits for your yes to its exact words. It landed on 18 December by your go of about 01:3x UTC that day, for your review after the fact. Say which to revert, on its item or in chat.</p>
 <section id="l103" class="part item">
 <h3><span class="num">Change 103</span>How an entry cites a gap, and how a row cites a decision</h3>
@@ -475,15 +484,16 @@ section.part.group > details.beside { margin-top: 22px; }
 <p class="where-in">SKILL.md, &ldquo;The boot&rdquo;, step 1, line 265</p>
 <ol start="1"><li><span class="cut">Run</span><span class="add">Load <code>references/record.md</code> and <code>fortress-repo</code>&rsquo;s <code>references/records.md</code>: they give the terms that you need to read the record. Then run</span> <code>explorations/coordinator/tools/positions-facts.sh<span class="add"> --boot</span></code>. It prints <span class="cut">the FACTS entries</span><span class="add"><code>FACTS.md</code> section by section: each entry</span> that POSITIONS cites <span class="cut">in numbered slices: with no argument,</span><span class="add">whole, and every other entry by its opening, the bold sentence that holds its main claim. It prints</span> slice 1 and the number of slices. Print each later slice with <code><span class="add">--boot </span>--part N</code>, to the last. Then read <code>POSITIONS.md</code> whole, in pages: it exceeds one page of the Read tool. So you read the decisions with the facts that they rest on.</li></ol>
 <p class="where-in">SKILL.md, &ldquo;The boot&rdquo;, line 282, the paragraph after the steps</p>
-<p><span class="cut"><code>FACTS.md</code>, apart from step 1&rsquo;s entries, and <code>INDEX.md</code> stay unread.</span><span class="add">To read FACTS whole is to read every entry&rsquo;s opening, as step 1 does.</span> Before you state a fact, <span class="add">act on it, </span>or put anything to the curator, search <span class="cut">them</span><span class="add">FACTS and <code>INDEX.md</code></span> with <code>facts-extract.sh</code>. <span class="add">Print each entry that you use whole. </span>Never read INDEX whole. <span class="cut">Read FACTS whole only at a batch landing:</span><span class="add">At each batch landing, when the record-landing workflow of step 4 of <code>references/batch.md</code>, &ldquo;The landing&rdquo;, ends, read what it changed in FACTS and POSITIONS.</span></p>
+<p><span class="cut"><code>FACTS.md</code>, apart from step 1&rsquo;s entries, and <code>INDEX.md</code> stay unread.</span><span class="add">To read FACTS whole is to read every entry&rsquo;s opening, as step 1 does.</span> <span class="cut">Before you state a fact, or put anything to the curator, search them with <code>facts-extract.sh</code>. </span>Never read INDEX whole. <span class="cut">Read FACTS whole only at a batch landing:</span></p>
 <ol><li><span class="cut">At the first batch landing after the boot, unless the boot was full, read <code>FACTS.md</code> whole, in pages. Do it before step 1 of <code>references/batch.md</code>, &ldquo;The landing&rdquo;. If the boot falls inside a batch landing, take the boot&rsquo;s steps, read FACTS whole, then go on with the landing. Ask the curator nothing about the boot.</span></li>
 <li><span class="cut">When the record-landing workflow of step 4 of &ldquo;The landing&rdquo; ends, read what it changed in FACTS and POSITIONS.</span></li>
 <li><span class="cut">At a later batch landing before the next compaction, read only what it changed in the two files.</span></li></ol>
 </div></div>
 <div class="note"><p><strong>Changed rule.</strong> Step 1 read only the openings of the entries that POSITIONS cites, to save context after a compaction.</p></div>
 <div class="note fold"><p><strong>Fold: reverted.</strong> That change went back, since an opening lacks the limits and defects of the facts that the decisions rest on, against the curator&rsquo;s word that the decisions be read grounded in their facts.</p></div>
-<div class="note fold"><p><strong>Fold: new rule.</strong> After the reversal, the boot read the cited entries whole and nothing of the others, so it did not use the openings that the re-sort had rewritten to state each entry&rsquo;s main claim. By the curator&rsquo;s rule, the openings are the compressed FACTS, and to read FACTS whole is to read every opening. Step 1 now prints every other entry by its opening and the cited ones whole, and the coordinator prints whole each entry that it uses before acting on it.</p></div>
+<div class="note fold"><p><strong>Fold: new rule.</strong> After the reversal, the boot read the cited entries whole and nothing of the others, so it did not use the openings that the re-sort had rewritten to state each entry&rsquo;s main claim. By the curator&rsquo;s rule, the openings are the compressed FACTS, and to read FACTS whole is to read every opening. Step 1 now prints every other entry by its opening and the cited ones whole.</p></div>
 <div class="note fold"><p><strong>Fold: changed rule.</strong> The boot loaded the two parts that define an entry, a pointer and a ledger row only after it had read the record. The curator asked that they load first. Step 1 now loads them before it prints FACTS and reads POSITIONS.</p></div>
+<div class="note fold"><p><strong>Fold: no new rule.</strong> The paragraph after the steps also held when to search the record and what to read after a landing, where nobody looks once the boot is done. Both moved to the place where the work meets them: the bullet on the search of the record, and the part on batches.</p></div>
 </section>
 <section id="l131" class="part item">
 <h3><span class="num">Change 131</span>What the full boot reads of FACTS</h3>
@@ -983,6 +993,62 @@ section.part.group > details.beside { margin-top: 22px; }
 </div></div>
 <div class="note"><p><strong>Changed rule.</strong> A worker that sent several waits in one message kept each wait under 240 s, but the calls ran one after another, so its prompt cache expired and its whole context was written again. The bullet now also asks that a wait be the only tool call of its message, as fortress-repo does.</p></div>
 </section>
+<section id="l205" class="part item">
+<h3><span class="num">Change 205</span>The record is searched before a brief and before an explanation, by one sentence in one place</h3>
+<div class="change solo"><div><span class="side legend"></span>
+<p class="where-in">SKILL.md, &ldquo;The record: what goes where&rdquo;, line 246, the bullet on the search of the record</p>
+<ul><li>Search the record with <code>explorations/coordinator/tools/facts-extract.sh</code><span class="add"> before stating or using a fact, measuring, briefing a worker, explaining how something arose or putting anything to the curator. Look in INDEX for a report that already holds the answer, so that no one works it out again. Print whole each entry that you use</span>. <span class="add"><code>&#39;index:WORDS&#39;</code> prints the INDEX lines that hold the words, </span><code>&#39;F-87&#39;</code> <span class="cut">prints </span>an entry, and <code>&#39;R-307&#39;</code> a ledger row. ... <code>&#39;history:F-87&#39;</code> and <code>&#39;history:R-307&#39;</code> print its history<span class="cut">, and <code>&#39;index:WORDS&#39;</code> INDEX lines</span>.</li></ul>
+<p class="where-in">references/delegating.md, &ldquo;What a brief holds&rdquo;, line 60, the bullet on the research on file</p>
+<ul><li>A pointer to the research on file, <span class="add">found through INDEX. Do </span>not <span class="cut">a restatement of</span><span class="add">restate</span> it.</li></ul>
+</div></div>
+<div class="note"><p><strong>Changed rule.</strong> The sentence on when to search stood in &ldquo;The boot&rdquo;, and named neither a brief nor an account of how something came about, so the coordinator had a worker dig up what reports on file already held. The bullet on a brief asked for a pointer to those reports, not how they are found. One bullet now says before what the coordinator searches, and why, and a brief finds its reports through INDEX.</p></div>
+</section>
+<section id="l206" class="part item">
+<h3><span class="num">Change 206</span>A fix starts at once, and only the part that must wait waits</h3>
+<div class="change solo"><div><span class="side legend"></span>
+<p class="where-in">SKILL.md, &ldquo;The standing goal&rdquo;, line 82, the bullet on work that may start</p>
+<ul><li>Start at once any work that may start<span class="cut"> and does not wait on a running job.</span><span class="add">, a fix included. Only the part that must wait for a running job waits.</span></li></ul>
+</div></div>
+<div class="note"><p><strong>No new rule.</strong> The coordinator put the repair of a wrong instruction to workers into the plan for after a landing, though only the repair&rsquo;s own landing had to wait. The sentence that is there held the rule, but not in words that made the coordinator see a fix in it. It now names a fix, and lets only the part wait that has to.</p></div>
+</section>
+<section id="l207" class="part item">
+<h3><span class="num">Change 207</span>What a landing changes in FACTS and POSITIONS is read at each landing</h3>
+<div class="change solo"><div><span class="side legend"></span>
+<p class="where-in">references/batch.md, &ldquo;The landing&rdquo;, step 4, line 131, its last sentence</p>
+<p>... Once the reviews show the workflow sound, <span class="cut">stop this review, and rely on what the workflow does.</span><span class="add">read only its changes to FACTS and POSITIONS.</span></p>
+</div></div>
+<div class="note"><p><strong>No new rule.</strong> &ldquo;The boot&rdquo; asked for this reading at each landing, and the part on batches let it end with the wider review of the workflow. One rule stood in two places, and the two did not agree. It now stands in the part on batches alone, and has no end.</p></div>
+</section>
+<section id="l208" class="part item">
+<h3><span class="num">Change 208</span>The merged-diff review happens once in each run</h3>
+<div class="change solo"><div><span class="side legend"></span>
+<p class="where-in">references/batch.md, &ldquo;Reserved points and repairs&rdquo;, line 89, its last sentence</p>
+<ul><li>... The <span class="cut">review runs</span><span class="add">merged-diff review happens</span> once in each <span class="cut">batch</span><span class="add">run</span>.</li></ul>
+</div></div>
+<div class="note"><p><strong>No new rule.</strong> By the words that the curator approved on 22 December, a batch can be several runs. &ldquo;Once in each batch&rdquo; would then leave the later runs without this review. The sentence now says once in each run.</p></div>
+</section>
+<section id="l209" class="part item">
+<h3><span class="num">Change 209</span>Sentences cut that say again what stands beside them or elsewhere in the skill</h3>
+<div class="change solo"><div><span class="side legend"></span>
+<p class="where-in">SKILL.md, &ldquo;The standing goal&rdquo;, line 84, the bullet on the goals, its end</p>
+<ul><li>... Weigh the step&rsquo;s competing aims by them: what the step is for, what it must bring about and what it gives up.<span class="cut"> Without this reminder, you weigh the trade-offs of the work without its goals.</span></li></ul>
+<p class="where-in">SKILL.md, &ldquo;The facts of this environment&rdquo;, line 151, the bullet on the git-check switch</p>
+<ul><li>The git-check <span class="cut">switch, <code>.claude/hooks/git-check-off.sh</code>, turns the platform&rsquo;s git-check hook off at every start of the process</span><span class="add">switch runs each time the process starts</span> and at every turn&rsquo;s end (<code>cloud-container</code>, its hooks part).<span class="cut"> Its reminders are advisory.</span> If a git-check reminder still comes, the switch missed that turn<span class="cut">: answer it as &ldquo;Quiet times&rdquo; says</span>.</li></ul>
+<p class="where-in">SKILL.md, &ldquo;The boot&rdquo;, step 7, line 271</p>
+<ol start="7"><li>... Add a line for each<span class="cut">, without reading INDEX whole</span>.</li></ol>
+<p class="where-in">references/delegating.md, &ldquo;Watching a run&rdquo;, line 81, the bullet on check-ins, its end</p>
+<ul><li>... arm its check-ins: <code>send_later</code> reminders 45 minutes apart, in one turn (<code>cloud-container</code>, its stops part).<span class="cut"> An hourly check-in would let the cache expire.</span></li></ul>
+<p class="where-in">references/skill-rewrite.md, &ldquo;The method&rdquo;, step 6, line 18</p>
+<ol start="6"><li>Settle the writer&rsquo;s minor decisions from the record.<span class="cut"> <code>SKILL.md</code>, &ldquo;The curator&rsquo;s role and decisions&rdquo;, says which changes wait for the curator, and how a new rule is named.</span></li></ol>
+<p class="where-in">references/skill-rewrite.md, &ldquo;The method&rdquo;, step 7, line 19</p>
+<ol start="7"><li>... Give the worker the page&rsquo;s URL, and have it publish by that URL.<span class="cut"> The record-landing workflow runs this update itself for the changes to <code>fortress-repo</code> that follow a landing (<code>references/batch.md</code>, &ldquo;The landing&rdquo;, step 4).</span> ...</li></ol>
+<p class="where-in">references/skill-rewrite.md, &ldquo;The method&rdquo;, line 38, the last bullet</p>
+<ul><li><span class="cut">After each landing, the orientation workflow updates <code>fortress-repo</code>&rsquo;s <code>references/revival-changes.md</code> (<code>references/batch.md</code>, &ldquo;The landing&rdquo;, step 4). <code>fortress-repo</code>&rsquo;s <code>SKILL.md</code> keeps</span><span class="add">Keep in <code>fortress-repo</code>&rsquo;s <code>SKILL.md</code></span> only what does not change from batch to batch.</li></ul>
+<p class="where-in">references/analysis.md, &ldquo;Measuring&rdquo;, after line 7, a bullet</p>
+<ul><li><span class="cut">Read a run&rsquo;s spend with <code>spend.py</code> (the core, &ldquo;tokens written&rdquo;).</span></li></ul>
+</div></div>
+<div class="note"><p><strong>No new rule.</strong> Each of these passages said again what the sentence before it says, or what stands elsewhere in the skill, and the coordinator does nothing otherwise without it. They are cut so that the skill gets no longer with the changes of 22 December. Every rule stays as it was.</p></div>
+</section>
 <div class="sources"><span class="label">References</span>
 <ul>
 <li>103 to 108: <code>2a46ab298</code>, and the cold read&rsquo;s fixes, <code>bfbc8cf6a</code>, on main on 2 December, shown against <code>91a454afa</code>. Provenance: references/sources.md, &ldquo;The curator&rsquo;s held rules, 2026-12-02&rdquo;.</li>
@@ -1059,6 +1125,11 @@ section.part.group > details.beside { margin-top: 22px; }
 <li>140&rsquo;s second fold: <code>62489b0792</code>, 22 December, the landing of drafts 201 and 202.</li>
 <li>203: <code>bb72a64a18</code>, 22 December, found by the cold read of drafts 201 and 202 in their places. Provenance: references/sources.md, the end of &ldquo;The points of 19 to 22 December, 2026-12-22&rdquo;.</li>
 <li>204: <code>4d4a4e3975</code>, 22 December, after fortress-repo&rsquo;s <code>e126371c8c</code>, change 339 of the page of fortress-repo changes.</li>
+<li>205 to 209, and 130&rsquo;s last fold: <code>ba5d9ad23c</code>, <code>f834861ce8</code> and <code>6574099456</code>, with the cold read&rsquo;s fixes, <code>359a249ee4</code>, on main on 22 December, shown against <code>7560ba9968</code>. Provenance: references/sources.md, &ldquo;The curator&rsquo;s points of 22 December, 2026-12-22&rdquo;.</li>
+<li>205: the curator&rsquo;s words in chat, 22 December, 15:43 UTC: &ldquo;Sure, you need a second Opus worker. You already have reports in index that should cover that.&rdquo;; and 18:51 UTC: &ldquo;Just get that context so that we don&rsquo;t reinvent the wheel here.&rdquo;</li>
+<li>206: the curator&rsquo;s words in chat, 22 December, 16:22 UTC: &ldquo;Why it fix it now?&rdquo;, read by the coordinator as &ldquo;why not fix it now&rdquo;.</li>
+<li>207: the sentence that left &ldquo;The boot&rdquo; is in the last fold of change 130.</li>
+<li>208: the words of the curator&rsquo;s yes are those of draft 201, <code>62489b0792</code>.</li>
 <li>Not on this page: <code>bf8e946da</code>, 24 November, which struck three contradictions in references/batch.md and references/record.md at the curator&rsquo;s order, with no skill writer and no cold read.</li>
 </ul>
 </div>
@@ -1066,9 +1137,79 @@ section.part.group > details.beside { margin-top: 22px; }
 
 <section id="s2" class="part">
 <h2>Proposed changes</h2>
-<p>No draft waits for the curator&rsquo;s yes.</p>
+<p>Five drafts wait for the curator&rsquo;s yes, each on its own. In the quoted skill text, &ldquo;you&rdquo; is the coordinator.</p>
+<section id="d210" class="part item">
+<h3><span class="num">Draft 210</span>A reply is no larger than what the message asks for</h3>
+<p class="outcome">A usage screen gets &ldquo;noted&rdquo;, and an order gets one line when the work starts.</p>
+<div class="change solo"><div><span class="side legend"></span>
+<p class="where-in">SKILL.md, &ldquo;Talking to the curator&rdquo;, line 158, the first bullet, its end</p>
+<ul><li>... Keep replies brief<span class="cut">.</span><span class="add">, no larger than the message asks for. When you start work that the curator ordered, write at most one line. If a message needs no answer, such as a usage or context screen or words to record, reply &ldquo;noted&rdquo;.</span></li></ul>
+<p class="where-in">SKILL.md, &ldquo;Quiet times&rdquo;, line 192, the second bullet, its end</p>
+<ul><li>... Tell the curator of no other edit to the record, apart from naming each decision that landed (&ldquo;The curator&rsquo;s role and decisions&rdquo;).<span class="cut"> When the curator asks you to record words, reply &ldquo;noted&rdquo;.</span></li></ul>
+</div></div>
+<div class="note"><p><strong>Changed rule.</strong> The coordinator took a pasted usage screen for a question and counted tokens to answer it, and it answered an order with a page on how it had briefed the workers. The skill said to keep replies brief, but not by what measure. The measure is now the message: at most one line for an order, and &ldquo;noted&rdquo; where no answer is needed.</p></div>
+</section>
+<section id="d211" class="part item">
+<h3><span class="num">Draft 211</span>The coordinator is a partner in the design discussion</h3>
+<p class="outcome">The coordinator argues a position of its own, from the full context and from cases, and names the reason when it changes its mind.</p>
+<div class="change solo"><div><span class="side legend"></span>
+<p class="where-in">SKILL.md, &ldquo;Talking to the curator&rdquo;, line 169, the bullet on a curator who is wrong</p>
+<ul><li><span class="add">As a partner in the design discussion, form your position from the full context and from the cases that the design must serve. Do not form it from a rule&rsquo;s wording or the curator&rsquo;s last message. </span>If you think the curator is wrong, say so and show why.<span class="add"> Change your position only for a reason, and name it.</span></li></ul>
+</div></div>
+<div class="note"><p><strong>New rule.</strong> The coordinator made a law of one direction that the curator gave, and judged the whole compiler by it, and the curator asked it neither to hold to the law nor to drop its view at the first objection, but to argue from the full context. The bullet spoke only of a curator who is wrong. It now says what a position rests on, and that only a reason changes it.</p></div>
+</section>
+<section id="d212" class="part item">
+<h3><span class="num">Draft 212</span>A yes to an entry of POSITIONS rests on what the entry means, in plain words</h3>
+<p class="outcome">Before a yes to an entry, the curator sees the whole rule, what it changes, what stays, and what goes beyond the curator&rsquo;s words.</p>
+<div class="change solo"><div><span class="side legend"></span>
+<p class="where-in">SKILL.md, &ldquo;An ask&rdquo;, line 181, a new passage after the five parts of an ask</p>
+<p><span class="add">To ask for a yes to a POSITIONS entry, show in plain words, in place of the five parts:</span></p>
+<ol><li><span class="add">The whole rule, in about three sentences.</span></li><li><span class="add">Each change that it makes, as a short example with its result before and after.</span></li><li><span class="add">What still works as today.</span></li><li><span class="add">Each point where the entry goes beyond the curator&rsquo;s words.</span></li></ol>
+<p class="where-in">SKILL.md, &ldquo;Quiet times&rdquo;, line 192, the second bullet, its first sentences</p>
+<ul><li>Tell the curator of each change to POSITIONS in your next message<span class="cut">, with its old and its new words. Past three changes, give each in one line, with the entry&rsquo;s number and what changed, and link</span><span class="add">. Say in a line or two of plain words what the entry now says and what that changes. Link</span> the commit on GitHub for the <span class="add">exact </span>words. ...</li></ul>
+</div></div>
+<div class="note"><p><strong>New rule and changed rule.</strong> The coordinator sent the curator the old and the new sentences of three entries, as the skill asks, and the curator could not tell from them what the rule was or what it would change. An ask for a yes now shows four things in plain words, and the report of a change says what the entry now says and what that changes.</p></div>
+</section>
+<section id="d213" class="part item">
+<h3><span class="num">Draft 213</span>The curator&rsquo;s words in an entry&rsquo;s history hold over the entry&rsquo;s text</h3>
+<p class="outcome">The curator is not asked again for a rule already given, also where an agent wrote the entry otherwise.</p>
+<div class="change solo"><div><span class="side legend"></span>
+<p class="where-in">SKILL.md, &ldquo;The curator&rsquo;s role and decisions&rdquo;, line 124, the bullet on the search before a question</p>
+<ul><li><span class="cut">Before you ask the curator anything, or measure anything, search the record (below). If it settles the question, act on it. An entry&rsquo;s history is part of that search, and is read before any claim about the entry&rsquo;s reasons, since the history keeps the ground and the curator&rsquo;s words that the entry&rsquo;s text leaves out.</span><span class="add">If the record (below) settles a question, act on it and do not ask. Read also each entry&rsquo;s history, which keeps its reasons and the curator&rsquo;s words. If the curator&rsquo;s latest words there differ from the entry&rsquo;s text, the words hold: correct the entry.</span></li></ul>
+</div></div>
+<div class="note"><p><strong>Changed rule.</strong> Agents had written another rule on numerals into three entries, and the coordinator then asked for a yes to a rule that the curator had given three times. The bullet had the history read, but did not say which text holds where the two differ. The curator&rsquo;s latest words now hold, and the coordinator corrects the entry.</p></div>
+</section>
+<section id="d214" class="part item">
+<h3><span class="num">Draft 214</span>The curator gets only what is the curator&rsquo;s to decide, in eight more passages</h3>
+<p class="outcome">A question that evidence has settled no longer goes into the review queue.</p>
+<div class="change solo"><div><span class="side legend"></span>
+<p class="where-in">SKILL.md, the glossary, line 29, the entry for the review queue</p>
+<p>... A question is a <span class="cut">consequential decision</span><span class="add">decision for the curator</span>, a re-approval row that the work has reached, or a landed decision that the curator objected to. ...</p>
+<p class="where-in">SKILL.md, &ldquo;The curator&rsquo;s role and decisions&rdquo;, line 117, the second way, its end</p>
+<ol start="2"><li>... Put <span class="add">to the curator </span>first the question on whose answer the most later work rests.</li></ol>
+<p class="where-in">SKILL.md, the same section, line 125, on a decision in a worker&rsquo;s report</p>
+<ul><li>If a decision that a worker wrote in one line of its report is <span class="cut">consequential</span><span class="add">the curator&rsquo;s to decide</span>, it is not made until the curator sees it. ...</li></ul>
+<p class="where-in">SKILL.md, the same section, line 134, on something that goes wrong</p>
+<ul><li>... If that choice is <span class="cut">consequential</span><span class="add">the curator&rsquo;s to decide</span>, bring it by one of the three ways. ...</li></ul>
+<p class="where-in">references/batch.md, line 3, the opening paragraph</p>
+<p>... Its stages run in this order: the scatter of the rungs, ... the gate, and the commit stage. <span class="add">Each run goes through these stages and then every step of &ldquo;The landing&rdquo;. </span>...</p>
+<p class="where-in">references/batch.md, &ldquo;Reserved points and repairs&rdquo;, line 87</p>
+<ul><li>... If the point is <span class="cut">consequential</span><span class="add">the curator&rsquo;s to decide</span>, such as a line of microGPT, its question also goes in the review queue. ...</li></ul>
+<p class="where-in">references/batch.md, &ldquo;The landing&rdquo;, step 4, line 131; references/delegating.md, &ldquo;A long writing pass&rdquo;, line 120; references/record.md, &ldquo;The consolidation tools&rdquo;, line 123: the same words in each</p>
+<p>... as any decision: only <span class="cut">a consequential one</span><span class="add">one that is the curator&rsquo;s</span> goes in the review queue. ...</p>
+<p class="where-in">references/record.md, &ldquo;What an entry is&rdquo;, line 26, the bullet on a worker&rsquo;s choice, its end</p>
+<ul><li>... If the choice is <span class="cut">consequential</span><span class="add">the curator&rsquo;s to decide</span>, its review-queue item names that entry.</li></ul>
+</div></div>
+<div class="note"><p><strong>Changed rule.</strong> By the rule that the curator approved on 22 December, evidence settles a consequential question where it can, and only what stays open is the curator&rsquo;s, but eight passages still sent every consequential question to the curator or into the review queue. They now send only what is the curator&rsquo;s to decide. Two more sentences could be read two ways, and now say which question goes to the curator first, and what each run of a batch goes through.</p></div>
+</section>
 <div class="sources"><span class="label">References</span>
 <ul>
+<li>210 to 214: each waits because it changes the register of the replies to the curator (210, 211), the asks (212), the curator&rsquo;s role and decisions (213, 214) or the review queue (214). All five have had their cold read. With all five, the skill without references/sources.md is 118,586 bytes; it was 118,590 before the changes of 22 December that this page shows as 205 to 209.</li>
+<li>210: the curator&rsquo;s words in chat, 22 December, 15:27 UTC: &ldquo;it is my standard practice to note the spend in the transcript&rdquo;; and 15:40 UTC: &ldquo;I didn&rsquo;t need the full report of what you briefed the worker with. I know what I just sent you.&rdquo;</li>
+<li>211: the curator&rsquo;s words in chat, 22 December, 15:38 UTC: &ldquo;argue your case, stand your ground, get full context and get to a reasoned position, not just abdicate ... I need you to be a partner in the design discussion&rdquo;; and 12:14 UTC: &ldquo;You start to sound dogmatic where I meant to be pragmatic.&rdquo; The law was P-208, which has left POSITIONS.</li>
+<li>212: the curator&rsquo;s words in chat, 22 December, 19:28 UTC: &ldquo;I don&rsquo;t know what the actual record will be and what the implied changes are. I cannot sign off unless I understand we are aligned.&rdquo; The four things are those of the message that then got the yes, at 20:05 UTC. The old words of the bullet in &ldquo;Quiet times&rdquo; came from the curator&rsquo;s word of 31 October: &ldquo;It is nice to be aware of what changed.&rdquo;</li>
+<li>213: the curator&rsquo;s words in chat, 22 December, 18:51 UTC: &ldquo;I think I gave you the good rules before. Did my positions cause this, or did the workers deviate?&rdquo; The entries were P-46, P-49 and P-173. When to search stands in the bullet of change 205, so this bullet no longer says it.</li>
+<li>214: the replacement of &ldquo;consequential&rdquo; was made in five other passages at the landing of draft 202, change 203. The sentence on the runs of a batch follows from draft 201. &ldquo;Put first&rdquo; could be read as the order inside the review queue. Its passage in references/record.md, line 26, is the end of the bullet of change 111.</li>
 <li>201 and 202: both left this section on 22 December. Their words landed as shown on version 76, <code>62489b0792</code>, by the curator&rsquo;s yes in chat that day, 13:43 UTC: &ldquo;You have my yes for the two wordings of 201 and 202.&rdquo; Provenance: references/sources.md, the end of &ldquo;The points of 19 to 22 December, 2026-12-22&rdquo;.</li>
 </ul>
 </div>
@@ -1082,6 +1223,8 @@ section.part.group > details.beside { margin-top: 22px; }
 <dt>skill writer</dt><dd>Headless session that makes every edit of the project skills.</dd>
 <dt>ledger row, R- number</dt><dd>Numbered entry of the gap ledger, the list of the known gaps of the tree; and the number by which a row is cited, as R-307.</dd>
 <dt>FACTS entry, POSITIONS entry</dt><dd>Entry of the record&rsquo;s list of facts about the tree, cited by its F- number; and entry of its list of the curator&rsquo;s decisions, cited by its P- number.</dd>
+<dt>INDEX</dt><dd>List of the record&rsquo;s reports and notes, one line for each, which the coordinator searches by its words.</dd>
+<dt>history of an entry</dt><dd>Earlier texts of an entry, with the reasons of each change and the curator&rsquo;s words that it rests on.</dd>
 <dt>split, repoint</dt><dd>Division of a ledger row or an entry that holds more than one defect or subject, each into a row or entry of its own; and change of a citation of the old number to the number that it means after the split.</dd>
 <dt>tier, alias</dt><dd>Family of Claude models that a worker runs on, as Opus, Sonnet or Fable; and short name of a tier that selects its newest version, as <code>&#39;fable&#39;</code>.</dd>
 <dt>model identifier</dt><dd>API&rsquo;s name for one version of a model, which starts with <code>claude-</code>.</dd>
@@ -1115,7 +1258,9 @@ section.part.group > details.beside { margin-top: 22px; }
 <dt>principle candidate</dt><dd>Principle that the coordinator drew from the conversation and that the curator has not stated as a decision, held for his review before a launch.</dd>
 <dt>go</dt><dd>Curator&rsquo;s word that lets a launch or a landing proceed.</dd>
 <dt>manifest, rung</dt><dd>First section of a batch&rsquo;s record, in which the planner gives each rung its fields; and one task of a climb batch, which changes the tree on one subject.</dd>
+<dt>merged-diff review</dt><dd>Stage of a run that reads the rungs&rsquo; merged changes beside the gate, the full check of the tree.</dd>
 <dt>gather</dt><dd>Stage of a batch that collects the rungs&rsquo; work into one tree before its push.</dd>
+<dt>git-check switch</dt><dd>Hook of the revival that keeps off the platform&rsquo;s hook, which asks for a commit at each turn&rsquo;s end.</dd>
 <dt>calibration check</dt><dd>Few lines after a compaction in which the coordinator gives its picture of the work, for the curator to correct.</dd>
 <dt>scout</dt><dd>Sonnet worker that fetches evidence, such as the curator&rsquo;s exact words, without judging it.</dd>
 <dt>effort, xhigh</dt><dd>Setting of how far a model reasons before it answers; and the level of it that the curator keeps for this session and the Opus workers.</dd>
@@ -1131,6 +1276,7 @@ section.part.group > details.beside { margin-top: 22px; }
 </dl>
 </section>
 <footer class="colophon">
+<p>Version 78, 22 December 2026: the curator&rsquo;s points of that day. Changes 205 to 209 are added, change 130 has a new fold, and drafts 210 to 214 are proposed. The glossary gains INDEX, history of an entry, merged-diff review and git-check switch. No comment of the curator since version 77. The next item is 215.</p>
 <p>Version 77, 22 December 2026: drafts 201 and 202 landed as written, <code>62489b0792</code>, at the curator&rsquo;s yes in chat, and left &ldquo;Proposed changes&rdquo;. Change 140 has a new fold, and changes 203 and 204 are added. The line numbers of the items whose passages the new lines moved are brought up to date. The glossary loses hold. No comment of the curator since version 76. The next item is 205.</p>
 <p>Version 76, 22 December 2026: the section &ldquo;Proposed changes&rdquo; pruned at the curator&rsquo;s comment on draft 180, 12:31 UTC. Drafts 180 and 181 are deleted at that word, and draft 199 as a rule for one case. Draft 200 landed as written, <code>5cec424377</code>. Draft 201 replaces drafts 183 to 187, and draft 202 drafts 195 to 198. The next item is 203.</p>
 <p>Version 75, 22 December 2026: draft 200 proposed, first under &ldquo;Proposed changes&rdquo;: why the coordinator sends a copy of itself, and for what. The glossary gains copy of the coordinator. No comment of the curator since version 74. The next item is 201.</p>
