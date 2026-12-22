@@ -355,9 +355,9 @@ public abstract class BaseTask extends FortressExecutable {
     }
 
     /** The transaction that the current thread runs in: its compiled task's, or null outside an
-     *  atomic block and off the compiled pool.  The one answer to whether a transaction runs: compiled
-     *  code reads it through inATransaction and here, an array's store (FortressArrayStore) and abort
-     *  (nativeHelpers.runtime) here. */
+     *  atomic block and off the compiled pool.  The one answer to whether a transaction runs:
+     *  inATransaction reads it, for compiled code and for abort (nativeHelpers.runtime), and
+     *  compiled code and an array's store (FortressArrayStore) read it here. */
     public static Transaction getCurrentTransaction() {
         Thread thread = Thread.currentThread();
         BaseTask task = thread instanceof FortressTaskRunner ? ((FortressTaskRunner) thread).task : null;

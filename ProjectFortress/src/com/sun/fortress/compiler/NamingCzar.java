@@ -171,6 +171,9 @@ public class NamingCzar {
     public static final String fortressTransaction = "com/sun/fortress/runtimeSystem/Transaction";
     public static final String descFortressTransaction = Naming.internalToDesc(fortressTransaction);
 
+    // The pool that runs a program's tasks
+    public static final String fortressTaskRunnerGroup = "com/sun/fortress/runtimeSystem/FortressTaskRunnerGroup";
+
     // Base class for misc RTS routines
     public static final String miscCodegen = "com/sun/fortress/runtimeSystem/MiscCodegenFunctions";
     public static final String matchFailure = "overloadMatchFailure";

@@ -727,10 +727,10 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         mv.visitCode();
 
         // new packageAndClassName()
-        mv.visitTypeInsn(NEW, "com/sun/fortress/runtimeSystem/FortressTaskRunnerGroup");
+        mv.visitTypeInsn(NEW, NamingCzar.fortressTaskRunnerGroup);
         mv.visitInsn(DUP);
         mv.visitMethodInsn(INVOKESTATIC, NamingCzar.fortressBaseTask, "getNumThreads", "()I");
-        mv.visitMethodInsn(INVOKESPECIAL, "com/sun/fortress/runtimeSystem/FortressTaskRunnerGroup",
+        mv.visitMethodInsn(INVOKESPECIAL, NamingCzar.fortressTaskRunnerGroup,
                            "<init>",
                            "(I)V");
 
@@ -740,7 +740,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                            "<init>",
                            "()V");
         mv.visitMethodInsn(INVOKEVIRTUAL, 
-                           "com/sun/fortress/runtimeSystem/FortressTaskRunnerGroup",                           
+                           NamingCzar.fortressTaskRunnerGroup,                           
                            "invoke",
                            "(Ljava/util/concurrent/ForkJoinTask;)Ljava/lang/Object;");
         mv.visitInsn(POP);
