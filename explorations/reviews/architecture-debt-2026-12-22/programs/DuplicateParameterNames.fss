@@ -1,0 +1,14 @@
+(* Two parameters, and two static parameters, of one name, which the specification makes a static error. *)
+component DuplicateParameterNames
+export Executable
+
+second(x: ZZ32, x: ZZ32): ZZ32 = x
+same[\T, T\](x: T): T = x
+
+run(): () = do
+    println(second(1, 2))
+    println(same[\ZZ32, ZZ32\](3))
+    println("PASS")
+end
+
+end
